@@ -1,3 +1,7 @@
+## Current next player check · Black Altar identity consistency
+
+Pull main; F6 `scenes/dev/travel_rescue_v5_preview.tscn`. At Black Altar, select rescue_blood/rescue_gold with Mage in the resolved party, then choose a party without Mage (Q/E or 1/2) and abandon_loot; arrows change action, R replay. Same white-haired reclining Mage before choice and after the loss outcome, original pouch, no party joining on loss. Ordinary rituals/leave never duplicate Mage. 128 / 21,490 preview checks, 86 / 1,360 production checks and 9 missing-atlas fallback checks PASS; native motion review pending. All 24 live; the separate Well Mage revision remains staged until approved.
+
 ## Current next player check · all Travel V5 live; Well Mage candidate
 
 Player accepted the last three rescue films and asked to use the same Mage in the magical well. Pull main; F6 `scenes/dev/travel_road_v5_preview.tscn`, X once to Whispering Well, arrows rescue_blood/rescue_gold, R replay. Check wet white-haired Mage, hands on original lip, knee, seated edge, descent to real walkway, waiting party unobstructed, natural following and staff. Existing approved Well in normal F5 remains unchanged until this revision is accepted; then enable preview flag in production. F5 normal events now use 24/24 approved V5 including Altar/Prisoner/Jack; preserve committed outcomes, V4 fallback and saves. 86 / 1,331 live checks + 15 fallback PASS, Road 109 / 9,721 PASS; native motion/audio still pending. [Well QA](qa/travel_road_v5/well_mage.md).

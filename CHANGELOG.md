@@ -1,3 +1,8 @@
+## Cinematic Travel V5 — canonical Mage in every Black Altar branch — 29 Nov 2026
+
+- Reuse the accepted reclining Mage in abandonment, including after handoff; preserve the exact source loot pouch without the dark-haired stand-in. Both rescue paths and ordinary rites retain their actual party, with no duplicate hero.
+- 128 preview contexts / 21,490 checks; 86 live / 1,360 checks; 9 missing-atlas fallback checks PASS. No game rules or other scenes changed; Well revision still staged.
+
 ## Cinematic Travel V5 — all 24 live; Well Mage preview — 29 Nov 2026
 
 - Activate approved Black Altar, Chained Prisoner and Jack, completing 24/24 production V5. Actual committed party/actions, accepted audio and V4 fallback retained.

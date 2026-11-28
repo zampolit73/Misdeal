@@ -12,6 +12,8 @@ const ALTAR_WALK_START := 4.34
 const ALTAR_LAND := 4.66
 const ALTAR_CONTACT := 3.96
 const ALTAR_RECOVERY_ATLAS := "res://assets/pixel/travel/cinematic_v5/rescue_batch/altar_recovery.webp.b64"
+# The abandoned outcome adds only this pouch to the original entry cel.
+const ALTAR_LOOT_REGION := Rect2i(916, 298, 90, 50)
 const ALTAR_POSE_TIMES := [0.0, HANDOFF, 3.44, 3.70, ALTAR_CONTACT, 4.16]
 const DOG_JOIN := 5.10
 # The four open-cell outcomes share the exact original open painting.
@@ -52,6 +54,7 @@ var dog_pose_index := 0
 var iron_gate: Node2D
 var gate_opening := 0.0
 var altar_recovery: Array[Texture2D] = []
+var altar_abandoned := false
 
 static func scene_actions(id: String, party: Array) -> Array[String]:
 	var result: Array[String] = []
@@ -125,6 +128,40 @@ func _load_altar_recovery() -> bool:
 	altar_recovery = decoded
 	return true
 
+# Original abandon_loot contains the old dark-haired body plus the pouch.
+# Within the exact pouch bounds, remove pixels shared with the old entry.
+# This preserves the approved local prop without bringing back the old body.
+func _altar_loot_layer(path: String) -> Sprite2D:
+	var folder := CATALOG.ROOT.path_join(scene_data.folder)
+	var outcome := _load_image(folder.path_join(path))
+	var entry := _load_image(folder.path_join(str(scene_data.phases.entry)))
+	if outcome == null or entry == null or outcome.get_size() != Vector2i(1280,720) or entry.get_size() != outcome.get_size(): return null
+	var pouch := outcome.get_region(ALTAR_LOOT_REGION)
+	var old_body := entry.get_region(ALTAR_LOOT_REGION)
+	pouch.convert(Image.FORMAT_RGBA8)
+	old_body.convert(Image.FORMAT_RGBA8)
+	for y in pouch.get_height():
+		for x in pouch.get_width():
+			if pouch.get_pixel(x,y) == old_body.get_pixel(x,y):
+				pouch.set_pixel(x,y,Color.TRANSPARENT)
+	if pouch.get_used_rect().size == Vector2i.ZERO: return null
+	var sprite := _sprite(ImageTexture.create_from_image(pouch),world,4,Vector2(ALTAR_LOOT_REGION.position),false)
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	return sprite
+
+func _place_altar_waiting() -> bool:
+	# Exactly the same cel, anchor, projection and warm lighting used by the
+	# approved rescue opening, even when Mage never joins the actual party.
+	var source := VIS.side_frames("mage")
+	if source == null or source.get_frame_count("walk") != 6: return false
+	var foot := _p(profile.recovery_anchors[0])
+	var factor := _ppm(maxf(foot.y,float(profile.elevated_support))) * float(STATURE_M["mage"]) / _walk_height(source)
+	var bounds := VIS.logical_image(altar_recovery[0]).get_used_rect()
+	waiting_layer.position = foot-Vector2(0,(float(bounds.end.y)-48.0)*factor)
+	waiting_layer.scale = Vector2.ONE*factor
+	waiting_layer.modulate = Color(0.88,0.82,0.78)
+	return true
+
 func _altar_pose(t: float) -> int:
 	for i in range(ALTAR_POSE_TIMES.size()-1,0,-1):
 		if t >= float(ALTAR_POSE_TIMES[i]): return i
@@ -144,7 +181,8 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	roles.assign(party)
 	order.assign(roles)
 	joining = str(state.party).substr(1) if str(state.party).begins_with("+") and id != "jack" else ""
-	if id == "black_altar" and joining == "mage":
+	altar_abandoned = id == "black_altar" and str(state.party) == "mage lost"
+	if id == "black_altar" and (joining == "mage" or altar_abandoned):
 		if not _load_altar_recovery() or profile.get("recovery_anchors",[]).size()!=6: return false
 	action_role = "ranger" if id == "jack" else (action if action in roles else "")
 	if not action_role.is_empty():
@@ -179,16 +217,17 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	# The outcome layers are registered to the exact approved plate. Only the
 	# three action-dependent layers can replace the current state.
 	if not str(state.overlay).is_empty():
-		state_layer = _layer(str(state.overlay), 2)
+		state_layer = _altar_loot_layer(str(state.overlay)) if altar_abandoned else _layer(str(state.overlay), 2)
 		if state_layer == null: return false
 	if id == "chained_prisoner" and action in GATE_OPEN_ACTIONS:
 		_build_iron_gate(texture)
 	if not joining.is_empty() or str(state.party).ends_with(" lost") or id == "jack":
-		if scene_id == "black_altar" and joining == "mage":
+		if scene_id == "black_altar" and (joining == "mage" or altar_abandoned):
 			# Match the actual playable Mage from the opening shot, not an
 			# unrelated dark-haired painted stand-in. No second body on the altar.
 			waiting_layer = _sprite(altar_recovery[0],world,3,Vector2.ZERO)
 			waiting_layer.texture_filter = VIS.filter_for(waiting_layer.texture)
+			if not _place_altar_waiting(): return false
 		else:
 			waiting_layer = _layer(str(scene_data.phases.entry), 3)
 			if waiting_layer == null: return false
@@ -467,7 +506,7 @@ func seek(time: float) -> void:
 		# The original open-cell state is the clean interior behind the moving grille.
 		state_layer.modulate.a = 1.0 if scene_id == "chained_prisoner" or is_instance_valid(waiting_layer) else smoothstep(HANDOFF,HANDOFF+0.18,t)
 	if is_instance_valid(waiting_layer):
-		waiting_layer.visible = not after
+		waiting_layer.visible = altar_abandoned or not after
 		if is_instance_valid(treatment_layer):
 			waiting_layer.visible = t < ARRIVAL
 			treatment_layer.visible = t >= ARRIVAL and not after

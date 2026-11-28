@@ -15,3 +15,10 @@ Built-in ChatGPT ImageGen, single transparent six-pose sheet, project-only refer
 - Review image `docs/qa/travel_rescue_v5/altar_recovery_review.jpg` SHA-256 `19fd5180b39132fe1769cd60fbe5cc98f28ea4013eab9db53c64c85600bdb24c`.
 
 Project-origin only; reference provenance and generation tool/terms review remain open for commercial release per License Compliance 1.0. No external dependency. Previous offline rescue-review image also registered separately with its original evidence, without alteration.
+
+
+## All outcomes — follow-up (2026-11-29)
+
+At player request, the abandoned Mage uses the approved same reclining cel at the exact recovery anchor and scale before and after handoff. The registered original abandon overlay has differences from the original entry exclusively in the pouch bounds x=916..1005, y=298..347; preserve only these source differences, no old dark-haired body. The original two rescue branches retain their approved recovery, while ordinary rites/leave use the actual party without spawning a second Mage or resurrecting one who was lost. All 24 V5 IDs remain live; separate Well revision still staged.
+
+Godot 4.7.2: 128 preview contexts / 21,490 checks; 86 live contexts / 1,360 checks; 9 missing-atlas fallback checks, all PASS. Sampled scene-layer composites of abandonment before/after, rescue opening and ordinary knight rite inspected; native F6 motion not performed here. [Log](altar_all_outcomes.log). No new art or media.

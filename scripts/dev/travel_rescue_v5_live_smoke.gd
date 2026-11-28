@@ -57,7 +57,7 @@ func _route(router: Script, probe: Node, id: String, party: Array, action: Strin
 	_check(view.caption.text==ctx.narration_text and view.wizard.text==ctx.wizard_line,"real narration retained")
 	view._process(3.21)
 	_check(film.visible_roles.size()==party.size()-int(not film.joining.is_empty()) and not film.prop_changed,"pre-handoff party")
-	if id=="black_altar" and action.begins_with("rescue_"):
+	if id=="black_altar" and (action.begins_with("rescue_") or action=="abandon_loot"):
 		_check(film.waiting_layer.texture==film.altar_recovery[0],"approved canonical reclining Mage in production")
 	var metal := _cue_count(view,"metal")
 	var coins := _cue_count(view,"coins")
@@ -74,6 +74,11 @@ func _route(router: Script, probe: Node, id: String, party: Array, action: Strin
 	_check(_cue_count(view,"metal")==metal+int(expected_metal) and _cue_count(view,"coins")==coins+int(expected_coins),"cue once")
 	if id=="black_altar" and action.begins_with("rescue_"):
 		_check(film.actors.mage.texture==film.altar_recovery[1] and not film.waiting_layer.visible,"one same Mage during recovery")
+	elif id=="black_altar" and action=="abandon_loot":
+		_check(film.waiting_layer.visible and film.waiting_layer.texture==film.altar_recovery[0] and not film.actors.has("mage"),"abandoned Mage retains approved face without joining")
+		_check(film.state_layer.texture.get_size()==Vector2(RESCUE.ALTAR_LOOT_REGION.size),"only the original loot pouch remains")
+	elif id=="black_altar":
+		_check(not is_instance_valid(film.waiting_layer),"no second Mage on the altar during ordinary rituals")
 	elif id=="chained_prisoner" and action in RESCUE.GATE_OPEN_ACTIONS:
 		_check(film.iron_gate.visible,"approved animated gate")
 	elif id=="jack" and action=="recruited":
@@ -117,6 +122,7 @@ func _run() -> void:
 	if "--missing-altar-atlas" in OS.get_cmdline_user_args():
 		for action in ["rescue_blood","rescue_gold"]:
 			await _fallback(router,probe,_context("black_altar",["knight","mage"],action,false))
+		await _fallback(router,probe,_context("black_altar",["knight"],"abandon_loot",false))
 	elif "--fallback-only" in OS.get_cmdline_user_args():
 		for id in RESCUE.IDS:
 			var party := ["ranger"] if id=="jack" else ["knight"]

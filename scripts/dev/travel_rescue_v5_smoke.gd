@@ -28,6 +28,14 @@ func _run() -> void:
 					if not stage.available: continue
 					_check(stage.actors.size()==party.size() and stage.roles==party,name+" actual party")
 					_check(is_instance_valid(stage.jack)==(action=="recruited" if id=="jack" else companion),name+" authoritative Jack")
+					if id=="black_altar":
+						var waiting_expected := action.begins_with("rescue_") or action=="abandon_loot"
+						_check(is_instance_valid(stage.waiting_layer)==waiting_expected,name+" canonical Mage only for actual trapped Mage")
+						if waiting_expected:
+							_check(stage.waiting_layer.texture==stage.altar_recovery[0],name+" same approved reclining cel")
+						if action=="abandon_loot":
+							_check(not stage.actors.has("mage") and stage.joining.is_empty(),name+" lost Mage never joins")
+							_check(stage.state_layer.texture.get_size()==Vector2(RESCUE.ALTAR_LOOT_REGION.size),name+" pouch-only outcome, no old body")
 					var initial := stage.party_feet.duplicate()
 					var opens: bool = id=="chained_prisoner" and action in RESCUE.GATE_OPEN_ACTIONS
 					_check(is_instance_valid(stage.iron_gate)==opens,name+" gate only for original open-cell outcomes")
@@ -49,7 +57,7 @@ func _run() -> void:
 						var expected: int = party.size()-int(not stage.joining.is_empty() and not after)
 						_check(stage.visible_roles.size()==expected,name+" actual party at handoff")
 						if is_instance_valid(stage.waiting_layer):
-							_check(not stage.waiting_layer.visible if after else (stage.waiting_layer.visible or (is_instance_valid(stage.treatment_layer) and stage.treatment_layer.visible)),name+" waiting actor once")
+							_check(stage.waiting_layer.visible==stage.altar_abandoned if after else (stage.waiting_layer.visible or (is_instance_valid(stage.treatment_layer) and stage.treatment_layer.visible)),name+" waiting actor once")
 						if is_instance_valid(stage.state_layer):
 							_check(stage.state_layer.visible==after,name+" authored outcome only after handoff")
 						if id=="chained_prisoner" and action=="recruit" and after:
