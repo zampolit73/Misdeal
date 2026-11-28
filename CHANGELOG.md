@@ -1,3 +1,8 @@
+## Act I — recruitment-focused control and XIII comparison — 29 Nov 2026
+
+- Added opt-in recruitment-first policy to actual New Game route driver and isolated matched XIII battle fixture for bare/equipped/default/staged inputs. Three natural non-solo routes reach XII then lose XIII; 27/27 matched fixtures complete, one equipped solo Ranger win. Evidence supports investigation of recruitment difficulty inversion; not a balance certification.
+- No production gameplay, presentation, save or art changes. [Evidence](docs/qa/act1_recruitment_boss_2026_11_29/README.md).
+
 ## Act I — accurate HP consequences on event cards — 29 Nov 2026
 
 - Fixed misleading Well gift price: Mage 176 → 66 max HP (−110), with the Glass Heart reward's damage multiplier shown before commitment. Show per-hero effective HP for deterministic blood prices, Broken Crown and siege-story HP effects; explicitly distinguish the price before a random relic. Preserve gold prices, rules and accepted artwork.

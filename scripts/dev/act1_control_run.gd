@@ -2,6 +2,8 @@ extends SceneTree
 # External control-run driver; no gameplay writes and no injected outcomes.
 var role := "knight"
 var run_seed := 29001
+var policy := "baseline"
+const RECRUIT_CARDS := {"ash_rest": "ranger", "rattling_bridge": "ranger", "whispering_well": "mage", "black_altar": "mage", "chained_prisoner": "knight", "last_camp": "knight"}
 var state: Node
 var scene_key := -1
 var scene_frames := 0
@@ -22,7 +24,7 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 func _log(kind: String, fields: Dictionary = {}) -> void:
-	var data := {"kind":kind,"role":role,"seed":run_seed,"frame":total_frames}
+	var data := {"kind":kind,"role":role,"seed":run_seed,"policy":policy,"frame":total_frames}
 	data.merge(fields,true)
 	print("CONTROL "+JSON.stringify(data))
 
@@ -53,6 +55,11 @@ func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size()>=1: role=args[0]
 	if args.size()>=2: run_seed=int(args[1])
+	if args.size()>=3: policy=args[2]
+	if policy not in ["baseline", "recruit"]:
+		push_error("Unknown driver policy: "+policy)
+		quit(2)
+		return
 	if not OS.get_user_data_dir().begins_with("/tmp/misdeal-control-"):
 		push_error("Control run requires isolated user-data dir: "+OS.get_user_data_dir())
 		quit(2)
@@ -62,7 +69,7 @@ func _run() -> void:
 	load("res://scripts/memory/memory_profile.gd").instance().open_profile("user://memory_glass.json")
 	load("res://scripts/core/wizard_archive.gd").instance().open_profile("user://wizard_archive.json")
 	seed(run_seed)
-	_log("begin",{"user_data":OS.get_user_data_dir(),"policy":"event-first, first enabled choice/default plans, decline wager; Knight declines recruit; Ranger/Mage recruit, accept Last Deal if offered"})
+	_log("begin",{"user_data":OS.get_user_data_dir(),"rules":"Recruit policy prioritizes naturally offered eligible companion encounters, gold rescue if possible; otherwise existing baseline choices. Both use default plans, decline wager, accept Last Deal if offered."})
 	change_scene_to_file("res://scenes/main/main.tscn")
 	while total_frames<500000:
 		await process_frame
@@ -119,6 +126,12 @@ func _run() -> void:
 						var pick: Array = options[0]
 						for option in options:
 							if option[1].resolution_type!="combat": pick=option;break
+						if policy=="recruit":
+							for option in options:
+								var candidate: String = RECRUIT_CARDS.get(option[1].card_id, "")
+								if not candidate.is_empty() and state.can_recruit_companion(candidate):
+									pick=option
+									break
 						var offers := []
 						for option in options: offers.append(option[1].card_id)
 						if _click(pick[0],"deal",{"slot":state.cards_resolved+1,"offered":offers,"chosen":pick[1].card_id,"state":_snapshot()}):
@@ -127,15 +140,15 @@ func _run() -> void:
 				if s.resolved: _click(s.continue_button,"event_continue",_snapshot())
 				else:
 					var choices: Array = [s.choice_a,s.choice_b,s.choice_c,s.leave_button]
-					var recruits := {"black_altar":"mage","last_camp":"knight","chained_prisoner":"knight","rattling_bridge":"ranger"}
 					var cardid: String = state.active_card_id
+					var recruits := RECRUIT_CARDS if policy=="recruit" else {"black_altar":"mage","last_camp":"knight","chained_prisoner":"knight","rattling_bridge":"ranger"}
 					if recruits.has(cardid) and state.can_recruit_companion(recruits[cardid]):
-						if role=="knight": choices=[s.choice_c,s.leave_button,s.choice_a,s.choice_b]
+						if policy=="baseline" and role=="knight": choices=[s.choice_c,s.leave_button,s.choice_a,s.choice_b]
 						else: choices=[s.choice_b,s.choice_a,s.choice_c,s.leave_button] if cardid in ["black_altar","last_camp"] else [s.choice_a,s.choice_b,s.choice_c,s.leave_button]
 					_first(choices,"event_choice",_snapshot())
 			"whispering_well":
 				var choices: Array = [s.pay_button,s.accept_button,s.leave_button]
-				if role=="knight" and state.can_recruit_companion("mage"): choices=[s.leave_button]
+				if policy=="baseline" and role=="knight" and state.can_recruit_companion("mage"): choices=[s.leave_button]
 				_first(choices,"well_choice",_snapshot())
 			"prototype_card": _click(s.continue_button,"prototype_continue",_snapshot())
 			"battle":

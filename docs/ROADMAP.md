@@ -144,7 +144,9 @@
 - [x] Publish [auditable F5/F6 playtest matrix](ACT1_GAMEPLAY_AUDIT_2026-11-19.md) with recording fields, QA cases, triage and safeguards.
 - [x] Automated first-pass production-scene control routes for Knight/Ranger/Mage; two reached XIII, Ranger won; all reached real RunEnd. [Evidence](qa/act1_control_2026_11_29/README.md).
 - [x] Correct effective HP price clarity identified by Well gift and analogous fixed-party HP prices, preserving rules; 21/21 targeted GUT tests PASS.
-- [ ] Execute at least three **real** human F5 runs (Knight/Ranger/Mage), targeted fixed-condition comparisons and boss XIII route; collect empirical findings.
+- [x] Recruitment-first automated campaign evidence (three natural routes reaching XIII) and 27 matched boss fixtures; P1 recruitment inversion signal.
+- [ ] Isolate tactical deployment/targeting and test fixture-only duo/trio compensation alternative, also ordinary tier-II; review player evidence before tuning.
+- [ ] Execute at least three **real** human F5 runs (Knight/Ranger/Mage), save/resume and larger independent campaign sampling before balance changes.
 - [ ] Review evidence, prioritize reproducible P0/P1/P2 observations and agree on smallest corrections before touching gameplay.
 
 ## Next focus — full Act 1 playability audit (2026-11-19)
