@@ -518,7 +518,8 @@ func _configure_moon_seal() -> void:
 	choice_a.text = "СОХРАНИТЬ ПЕЧАТЬ\n\n+10 золота\nСклеп запомнит знак"
 	choice_b.text = "ПРОДАТЬ ПЕЧАТЬ\n\n+30 золота"
 	choice_c.set_meta("event_kind", "РИТУАЛ")
-	choice_c.text = "СЖЕЧЬ СИГИЛ\n\nУрон отряда +1\nЗдоровье отряда -10"
+	choice_c.text = "СЖЕЧЬ СИГИЛ\n\nУрон отряда +1"
+	CHOICE_COPY.max_hp(choice_c, -10.0)
 	leave_button.text = "ОСТАВИТЬ В ЧАШЕ"
 	choice_a.pressed.connect(_resolve_moon_seal.bind("keep"))
 	choice_b.pressed.connect(_resolve_moon_seal.bind("sell"))
@@ -532,11 +533,13 @@ func _configure_echo_crypt() -> void:
 		choice_a.text = "ПУСТОЙ РЕЛИКВАРИЙ\n\n+35 золота вместо реликвии"
 	else:
 		choice_a.text = ("ОТКРЫТЬ ПЕЧАТЬЮ\n\nСлучайная реликвия бесплатно" if remembered
-			else "ВСКРЫТЬ ГРОБ\n\nСлучайная реликвия\nЗдоровье отряда -15")
+			else "ВСКРЫТЬ ГРОБ\n\nСлучайная реликвия")
+		if not remembered:
+			CHOICE_COPY.max_hp(choice_a, -15.0, "", true)
 	choice_b.text = ("ВЗЯТЬ ПОДНОШЕНИЯ\n\n+40 золота" if remembered
 		else "ВЗЯТЬ ПОДНОШЕНИЯ\n\n+25 золота")
-	choice_c.text = ("СЛУШАТЬ ОТЗВУК\n\nУрон отряда +1.5\nЗдоровье отряда -5" if remembered
-		else "СЛУШАТЬ ОТЗВУК\n\nУрон отряда +1.5\nЗдоровье отряда -15")
+	choice_c.text = "СЛУШАТЬ ОТЗВУК\n\nУрон отряда +1.5"
+	CHOICE_COPY.max_hp(choice_c, -5.0 if remembered else -15.0)
 	if remembered:
 		wizard_line.text = "— Неужели ты сохранил печать? Что ж, склеп умеет ценить вежливость."
 	leave_button.text = "ЗАКРЫТЬ СКЛЕП"
@@ -634,9 +637,12 @@ func _configure_black_altar() -> void:
 		choice_c.pressed.connect(_resolve_black_altar.bind("abandon_loot"))
 		return
 
-	_set_role_upgrade_button(choice_a, "knight", "КРОВЬ РЫЦАРЯ", "-20 здоровья отряда")
-	_set_role_upgrade_button(choice_b, "ranger", "КРОВЬ СЛЕДОПЫТА", "-15 здоровья отряда")
-	_set_role_upgrade_button(choice_c, "mage", "КРОВЬ МАГА", "-20 здоровья отряда")
+	_set_role_upgrade_button(choice_a, "knight", "КРОВЬ РЫЦАРЯ")
+	_set_role_upgrade_button(choice_b, "ranger", "КРОВЬ СЛЕДОПЫТА")
+	_set_role_upgrade_button(choice_c, "mage", "КРОВЬ МАГА")
+	CHOICE_COPY.max_hp(choice_a, -20.0, String(choice_a.get_meta("choice_upgrade_id", "")))
+	CHOICE_COPY.max_hp(choice_b, -15.0, String(choice_b.get_meta("choice_upgrade_id", "")))
+	CHOICE_COPY.max_hp(choice_c, -20.0, String(choice_c.get_meta("choice_upgrade_id", "")))
 	leave_button.text = "НЕ КАСАТЬСЯ АЛТАРЯ"
 
 	choice_a.pressed.connect(_resolve_black_altar.bind("knight"))
@@ -694,11 +700,14 @@ func _configure_chained_prisoner() -> void:
 	CHOICE_COPY.gold(choice_a, 25)
 
 	if RunState.get_available_artifact_ids().is_empty():
-		choice_b.text = "СОРВАТЬ ЦЕПИ\n\n-15 здоровья отряду\n+35 золота — реликвий больше нет"
+		choice_b.text = "СОРВАТЬ ЦЕПИ\n\n+35 золота — реликвий больше нет"
+		CHOICE_COPY.max_hp(choice_b, -15.0)
 	else:
-		choice_b.text = "СОРВАТЬ ЦЕПИ\n\n-15 здоровья отряду\nСлучайная реликвия"
+		choice_b.text = "СОРВАТЬ ЦЕПИ\n\nСлучайная реликвия"
+		CHOICE_COPY.max_hp(choice_b, -15.0, "", true)
 
-	choice_c.text = "ОБЫСКАТЬ ПЛЕННИКА\n\n+25 золота\n-10 здоровья отряда"
+	choice_c.text = "ОБЫСКАТЬ ПЛЕННИКА\n\n+25 золота"
+	CHOICE_COPY.max_hp(choice_c, -10.0)
 	leave_button.text = "ОСТАВИТЬ В ЦЕПЯХ"
 
 	choice_a.pressed.connect(_resolve_chained_prisoner.bind("mentor"))
@@ -708,7 +717,8 @@ func _configure_chained_prisoner() -> void:
 func _configure_debtor_bones() -> void:
 	choice_a.text = "БРОСИТЬ КОСТИ\n\n50%: +45 золота\n50%: проклятие"
 	choice_b.text = "ВЗЯТЬ МЕЛОЧЬ\n\nГарантированно +15 золота"
-	choice_c.text = "РАЗБИТЬ КОСТИ\n\n+25 золота\n-10 здоровья"
+	choice_c.text = "РАЗБИТЬ КОСТИ\n\n+25 золота"
+	CHOICE_COPY.max_hp(choice_c, -10.0)
 	leave_button.text = "НЕ ТРОГАТЬ ДОЛГ"
 
 	choice_a.pressed.connect(_resolve_debtor_bones.bind("gamble"))
@@ -727,7 +737,8 @@ func _configure_wizard_tithe() -> void:
 		wizard_line.text = "— Долги разговаривают друг с другом. Твой уже успел похвастаться."
 
 	choice_a.text = "ЗАПЛАТИТЬ %d ЗОЛОТА\n\nДолг закрыт сразу" % gold_price
-	choice_b.text = "ЗАПЛАТИТЬ КРОВЬЮ\n\n-20 здоровья отряду\nДолг закрыт сразу"
+	choice_b.text = "ЗАПЛАТИТЬ КРОВЬЮ\n\nДолг закрыт сразу"
+	CHOICE_COPY.max_hp(choice_b, -20.0)
 	choice_c.text = "ОТКАЗАТЬ\n\nВраги +25% урона\nСледующая обычная награда x2"
 	choice_a.disabled = RunState.gold < gold_price
 	CHOICE_COPY.gold(choice_a, gold_price)
@@ -785,9 +796,11 @@ func _configure_blood_ledger() -> void:
 
 	var blood_cost: int = 10 if RunState.has_rescue_scar("mage") else 25
 	if RunState.get_available_artifact_ids().is_empty():
-		_set_least_developed_upgrade_button(choice_b, "ПОДПИСАТЬ КРОВЬЮ", "-%d здоровья. Реликвий больше нет — книга предложит развитие." % blood_cost)
+		_set_least_developed_upgrade_button(choice_b, "ПОДПИСАТЬ КРОВЬЮ", "Реликвий больше нет — книга предложит развитие.")
+		CHOICE_COPY.max_hp(choice_b, -float(blood_cost), String(choice_b.get_meta("choice_upgrade_id", "")))
 	else:
-		choice_b.text = "ПОДПИСАТЬ КРОВЬЮ\n\n-%d здоровья отряду\nСлучайная реликвия" % blood_cost
+		choice_b.text = "ПОДПИСАТЬ КРОВЬЮ\n\nСлучайная реликвия"
+		CHOICE_COPY.max_hp(choice_b, -float(blood_cost), "", true)
 
 	if RunState.has_rescue_scar("mage"):
 		wizard_line.text = "— Книга уже слышит ШЁПОТ ПОД КОЖЕЙ. На этот раз крови ей нужно меньше."
@@ -809,10 +822,12 @@ func _configure_blood_ledger() -> void:
 	choice_c.pressed.connect(_resolve_blood_ledger.bind("erase"))
 
 func _configure_broken_crown() -> void:
-	choice_a.text = "НАДЕТЬ КОРОНУ\n\n+22% урона всей партии\n-10 здоровья каждому герою"
+	choice_a.text = "НАДЕТЬ КОРОНУ\n\n+22% урона всей партии"
 	choice_a.disabled = RunState.has_artifact("broken_crown")
 	if choice_a.disabled:
 		CHOICE_COPY.restrict(choice_a, "Корона уже получена")
+	else:
+		CHOICE_COPY.max_hp(choice_a, RunState.get_artifact("broken_crown").hp_bonus)
 	choice_b.text = "РАЗЛОМАТЬ КОРОНУ\n\n+40 золота"
 	if RunState.has_blood_ledger_knowledge():
 		wizard_line.text = "— Книга уже показывала тебе, как переписывать вещи. Посмотрим, научился ли ты."
@@ -865,7 +880,8 @@ func _configure_rattling_bridge() -> void:
 		return
 
 	choice_a.text = "ПЕРЕБЕЖАТЬ\n\n50%: +25 золота\n50%: -20 здоровья"
-	choice_b.text = "СОБРАТЬ МОНЕТЫ С ПЕРИЛ\n\n+15 золота\n-5 здоровья"
+	choice_b.text = "СОБРАТЬ МОНЕТЫ С ПЕРИЛ\n\n+15 золота"
+	CHOICE_COPY.max_hp(choice_b, -5.0)
 	choice_c.text = "ИДТИ МЕДЛЕННО\n\nБез награды и без риска"
 	leave_button.visible = false
 
@@ -875,8 +891,10 @@ func _configure_rattling_bridge() -> void:
 
 func _configure_lost_purse() -> void:
 	choice_a.text = "ВЗЯТЬ ВЕРХНИЕ МОНЕТЫ\n\n+15 золота"
-	choice_b.text = "ЗАПУСТИТЬ РУКУ ГЛУБЖЕ\n\n+35 золота\n-10 здоровья"
-	choice_c.text = "ВЫРВАТЬ КОШЕЛЬ ЦЕЛИКОМ\n\n+55 золота\n-25 здоровья"
+	choice_b.text = "ЗАПУСТИТЬ РУКУ ГЛУБЖЕ\n\n+35 золота"
+	CHOICE_COPY.max_hp(choice_b, -10.0)
+	choice_c.text = "ВЫРВАТЬ КОШЕЛЬ ЦЕЛИКОМ\n\n+55 золота"
+	CHOICE_COPY.max_hp(choice_c, -25.0)
 	leave_button.text = "ОСТАВИТЬ МЕРТВЕЦУ"
 
 	choice_a.pressed.connect(_resolve_lost_purse.bind("safe"))
@@ -907,8 +925,10 @@ func _configure_bone_tax() -> void:
 		choice_b.text = "ПОКАЗАТЬ ШРАМ ЦЕПЕЙ\n\nСтраж узнаёт Шрам цепей, полученный при спасении рыцаря, и пропустит бесплатно."
 		wizard_line.text = "— Некоторые цепи всё-таки открывают двери."
 	else:
-		choice_b.text = "ЗАПЛАТИТЬ КРОВЬЮ\n\n-15 здоровья отряду\nСтраж пропустит отряд."
-	_set_least_developed_upgrade_button(choice_c, "ПРОРВАТЬСЯ СИЛОЙ", "-25 здоровья, но драка закалит самого отстающего героя.")
+		choice_b.text = "ЗАПЛАТИТЬ КРОВЬЮ\n\nСтраж пропустит отряд."
+		CHOICE_COPY.max_hp(choice_b, -15.0)
+	_set_least_developed_upgrade_button(choice_c, "ПРОРВАТЬСЯ СИЛОЙ")
+	CHOICE_COPY.max_hp(choice_c, -25.0, String(choice_c.get_meta("choice_upgrade_id", "")))
 	leave_button.visible = false
 
 	choice_a.pressed.connect(_resolve_bone_tax.bind("gold"))
@@ -1075,7 +1095,7 @@ func _resolve_black_altar(choice: String) -> void:
 		return
 
 	RunState.party_hp_bonus += hp_cost
-	_finish("Алтарь принимает кровь. Здоровье отряда %d. %s" % [int(hp_cost), _format_upgrade_gain(upgrade_id)], choice)
+	_finish("Алтарь принимает кровь. %s" % _format_upgrade_gain(upgrade_id), choice)
 
 func _resolve_chained_prisoner(choice: String) -> void:
 	if resolved:
@@ -1113,14 +1133,14 @@ func _resolve_chained_prisoner(choice: String) -> void:
 			var artifact_id := RunState.add_random_available_artifact()
 			if artifact_id.is_empty():
 				RunState.gold += 35
-				_finish("Цепи ломаются, но тайник пуст. Здоровье -15, получено 35 золота.", "chains_empty")
+				_finish("Цепи ломаются, но тайник пуст. Получено 35 золота.", "chains_empty")
 			else:
 				var artifact := RunState.get_artifact(artifact_id)
-				_finish("За цепями спрятана реликвия: %s. Здоровье отряда -15." % artifact.title, "chains_relic")
+				_finish("За цепями спрятана реликвия: %s." % artifact.title, "chains_relic")
 		"loot":
 			RunState.gold += 25
 			RunState.party_hp_bonus -= 10.0
-			_finish("Монеты ваши. Цепи оставляют след. Получено 25 золота, здоровье -10.", "loot")
+			_finish("Монеты ваши. Цепи оставляют след. Получено 25 золота.", "loot")
 
 func _resolve_debtor_bones(choice: String) -> void:
 	if resolved:
@@ -1145,7 +1165,7 @@ func _resolve_debtor_bones(choice: String) -> void:
 			RunState.gold += 25
 			RunState.party_hp_bonus -= 10.0
 			RunState.set_event_outcome("debtor_bones", "break")
-			_finish("Кости трескаются вместе с обещаниями. +25 золота, здоровье -10.")
+			_finish("Кости трескаются вместе с обещаниями. +25 золота.")
 
 func _resolve_wizard_tithe(choice: String) -> void:
 	if resolved:
@@ -1162,7 +1182,7 @@ func _resolve_wizard_tithe(choice: String) -> void:
 		"blood":
 			RunState.party_hp_bonus -= 20.0
 			RunState.set_event_outcome("wizard_tithe", "blood")
-			_finish("Кровь исчезает с ладони хозяина стола. Здоровье отряда -20.")
+			_finish("Кровь исчезает с ладони хозяина стола. Долг закрыт.")
 		"refuse":
 			RunState.activate_wizard_debt()
 			RunState.set_event_outcome("wizard_tithe", "refuse")
@@ -1241,12 +1261,12 @@ func _resolve_blood_ledger(choice: String) -> void:
 				var upgrade_id := _grant_least_developed_upgrade()
 				if upgrade_id.is_empty():
 					RunState.gold += 40
-					_finish("Книга забирает кровь, но страниц больше нет. Здоровье -%d, получено 40 золота." % int(blood_cost))
+					_finish("Книга забирает кровь, но страниц больше нет. Получено 40 золота.")
 				else:
-					_finish("Книга забирает кровь и переписывает героя. Здоровье -%d. %s" % [int(blood_cost), _format_upgrade_gain(upgrade_id)])
+					_finish("Книга забирает кровь и переписывает героя. %s" % _format_upgrade_gain(upgrade_id))
 			else:
 				var artifact := RunState.get_artifact(artifact_id)
-				_finish("Книга забирает кровь и выдаёт реликвию: %s. Здоровье -%d." % [artifact.title, int(blood_cost)])
+				_finish("Книга забирает кровь и выдаёт реликвию: %s." % artifact.title)
 		"erase":
 			var removed_id := RunState.remove_last_hero_upgrade()
 			if removed_id.is_empty():
@@ -1346,7 +1366,7 @@ func _resolve_rattling_bridge(choice: String) -> void:
 		"scavenge":
 			RunState.gold += 15
 			RunState.party_hp_bonus -= 5.0
-			_finish("Переход занимает вечность. Получено 15 золота, здоровье -5.")
+			_finish("Переход занимает вечность. Получено 15 золота.")
 		"careful":
 			_finish("Вы переходите мост медленно и скучно. Даже волшебник зевает.")
 
@@ -1371,7 +1391,7 @@ func _resolve_moon_seal(choice: String) -> void:
 			RunState.party_damage_bonus += 1.0
 			RunState.set_event_outcome("moon_seal", "burned")
 			RunState.record_castle_fact(RunState.CASTLE_FACT_PROMISE, "moon_seal")
-			_finish("Печать становится пеплом: урон отряда +1, здоровье отряда -10.", choice)
+			_finish("Печать становится пеплом: урон отряда +1.", choice)
 
 
 func _resolve_echo_crypt(choice: String) -> void:
@@ -1392,7 +1412,7 @@ func _resolve_echo_crypt(choice: String) -> void:
 				if not remembered:
 					RunState.party_hp_bonus -= 15.0
 				var artifact := RunState.get_artifact(artifact_id)
-				var cost_text := "Под печатью найдены два несовместимых приказа. Дверь открылась без крови." if remembered else "Открытие стоило 15 здоровья."
+				var cost_text := "Под печатью найдены два несовместимых приказа. Дверь открылась без крови." if remembered else "Дверь открылась за кровь."
 				_finish("%s Получена реликвия: %s." % [cost_text, artifact.title], "relic_kept" if remembered else "relic_forced")
 		"gold":
 			var gain: int = 40 if remembered else 25
@@ -1405,7 +1425,7 @@ func _resolve_echo_crypt(choice: String) -> void:
 			RunState.party_damage_bonus += 1.5
 			RunState.set_event_outcome("echo_crypt", "listened")
 			RunState.record_castle_fact(RunState.CASTLE_FACT_CONFLICT, "echo_crypt")
-			_finish("Шёпот выдаёт два противоречивых приказа. Урон отряда +1.5, здоровье отряда -%d." % int(hp_cost), "listen_kept" if remembered else "listen_plain")
+			_finish("Шёпот выдаёт два противоречивых приказа. Урон отряда +1.5.", "listen_kept" if remembered else "listen_plain")
 
 
 func _resolve_lost_purse(choice: String) -> void:
@@ -1422,13 +1442,13 @@ func _resolve_lost_purse(choice: String) -> void:
 			RunState.party_hp_bonus -= 10.0
 			RunState.set_event_outcome("lost_purse", "greedy")
 			RunState.record_wizard_memory("greed", "lost_purse")
-			_finish("Мёртвые пальцы сжимаются. +35 золота, здоровье -10.")
+			_finish("Мёртвые пальцы сжимаются. +35 золота.")
 		"all_in":
 			RunState.gold += 55
 			RunState.party_hp_bonus -= 25.0
 			RunState.set_event_outcome("lost_purse", "all_in")
 			RunState.record_wizard_memory("greed", "lost_purse")
-			_finish("Кошель ваш. Кусок руки тоже. +55 золота, здоровье -25.")
+			_finish("Кошель ваш. Кусок руки тоже. +55 золота.")
 
 func _resolve_candle_seller(role: String) -> void:
 	var price := RunState.get_merchant_price(25)
@@ -1460,13 +1480,13 @@ func _resolve_bone_tax(choice: String) -> void:
 				_finish("Страж видит ШРАМ ЦЕПЕЙ и отступает. Сегодня уже было заплачено достаточно.", "scar")
 			else:
 				RunState.party_hp_bonus -= 15.0
-				_finish("Страж принимает кровь вместо монет. Здоровье отряда -15.", "blood")
+				_finish("Страж принимает кровь вместо монет.", "blood")
 		"force":
 			var upgrade_id := _grant_least_developed_upgrade()
 			if upgrade_id.is_empty():
 				return
 			RunState.party_hp_bonus -= 25.0
-			_finish("Пошлина превращается в драку. Здоровье -25. %s" % _format_upgrade_gain(upgrade_id), "force")
+			_finish("Пошлина превращается в драку. %s" % _format_upgrade_gain(upgrade_id), "force")
 
 
 func _resolve_leave() -> void:
@@ -1640,6 +1660,10 @@ func _configure_final_five() -> void:
 					CHOICE_COPY.restrict(buttons[index], "У вас нет долга Волшебнику")
 			if FINAL_FIVE.GOLD_COSTS.has(active_card.card_id):
 				CHOICE_COPY.gold(buttons[index], FINAL_FIVE.GOLD_COSTS[active_card.card_id])
+		var hp_key := active_card.card_id + ":" + String(entry[0])
+		if FINAL_FIVE.HP_DELTAS.has(hp_key):
+			var hp_delta: float = FINAL_FIVE.HP_DELTAS[hp_key]
+			CHOICE_COPY.max_hp(buttons[index], hp_delta, "", false, hp_delta > 0.0)
 		buttons[index].pressed.connect(_resolve_final_five.bind(index))
 
 

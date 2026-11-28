@@ -8,6 +8,71 @@ static func gold(button: Button, price: int) -> void:
 		restrict(button, "Недостаточно золота")
 
 
+## Do not expose an unscaled party bonus as the player's HP loss.
+## If a random relic follows, the numbers describe the price BEFORE that reward.
+static func max_hp(button: Button, raw_delta: float, upgrade_id: String = "", before_random_reward: bool = false, keep_cost: bool = false) -> void:
+	if button.disabled:
+		return
+	var changes: Dictionary = RunState.preview_max_hp_changes(raw_delta, upgrade_id)
+	var rows := PackedStringArray()
+	var common_delta := 0.0
+	var same := true
+	for role in changes:
+		var before: float = changes[role].before
+		var after: float = changes[role].after
+		var delta := after - before
+		if rows.is_empty():
+			common_delta = delta
+		elif not is_equal_approx(delta, common_delta):
+			same = false
+		var role_name: String = {"knight": "Рыцарь", "ranger": "Следопыт", "mage": "Маг"}.get(role, role)
+		rows.append("%s: %s → %s" % [role_name, _hp_number(before), _hp_number(after)])
+	var price := "Макс. HP по героям"
+	if before_random_reward:
+		price = "Макс. HP до реликвии"
+	elif same:
+		if is_zero_approx(common_delta):
+			price = "Макс. HP без изменений"
+		else:
+			var sign := "−" if common_delta < 0.0 else "+"
+			price = "%s%s макс. HP" % [sign, _hp_number(absf(common_delta))]
+			if rows.size() > 1:
+				price += "/герой"
+	var parts := button.text.split("\n\n", true, 1)
+	var detail := String(button.get_meta("event_outcome", parts[1] if parts.size() > 1 else ""))
+	if not upgrade_id.is_empty():
+		var upgrade := RunState.get_hero_upgrade(upgrade_id)
+		if upgrade != null and not is_zero_approx(upgrade.hp_bonus):
+			# HP is already included in the exact before/after rows. Keep only
+			# the other effects, rather than showing a contradictory raw HP bonus.
+			var effects := PackedStringArray()
+			if not is_equal_approx(upgrade.damage_multiplier, 1.0):
+				effects.append("Урон ×%s" % _hp_number(upgrade.damage_multiplier))
+			if not is_equal_approx(upgrade.attack_interval_multiplier, 1.0):
+				effects.append("Интервал атак ×%s" % _hp_number(upgrade.attack_interval_multiplier))
+			if not is_equal_approx(upgrade.move_speed_multiplier, 1.0):
+				effects.append("Скорость ×%s" % _hp_number(upgrade.move_speed_multiplier))
+			if not is_zero_approx(upgrade.minimum_range_bonus):
+				effects.append("Дистанция отступления %+d" % int(upgrade.minimum_range_bonus))
+			var effects_text := ", ".join(effects)
+			if detail.contains(upgrade.description):
+				detail = detail.replace(upgrade.description, effects_text)
+			elif not effects_text.is_empty():
+				detail += "\n" + effects_text
+	if not keep_cost:
+		button.set_meta("event_cost", price)
+		button.set_meta("event_kind", "КРОВЬ")
+	else:
+		rows.insert(0, price + ":")
+	button.set_meta("event_outcome", ("\n".join(rows) + "\n" + detail).strip_edges())
+
+
+static func _hp_number(value: float) -> String:
+	if is_equal_approx(value, roundf(value)):
+		return str(roundi(value))
+	return String.num(value, 2).replace(".", ",")
+
+
 static func restrict(button: Button, reason: String) -> void:
 	button.set_meta("event_restriction", reason)
 

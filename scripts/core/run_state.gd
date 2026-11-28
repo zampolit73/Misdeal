@@ -895,7 +895,7 @@ func get_hero_unit_data(role: String) -> UnitData:
 	push_warning("Could not load hero UnitData: %s" % path)
 	return null
 
-func get_effective_hero_stats(role: String) -> Dictionary:
+func get_effective_hero_stats(role: String, raw_hp_delta: float = 0.0) -> Dictionary:
 	if not is_role_in_party(role):
 		return {}
 
@@ -912,7 +912,7 @@ func get_effective_hero_stats(role: String) -> Dictionary:
 	var base_splash_damage := data.splash_damage_multiplier
 	var base_move_speed := data.move_speed
 
-	var hp := base_hp + party_hp_bonus
+	var hp := base_hp + party_hp_bonus + raw_hp_delta
 	var damage := base_damage + party_damage_bonus
 	var attack_interval := base_attack_interval
 	var attack_range := base_attack_range
@@ -986,6 +986,22 @@ func get_effective_hero_stats(role: String) -> Dictionary:
 
 func get_hero_max_hp(role: String) -> float:
 	return float(get_effective_hero_stats(role).get("hp", 0.0))
+
+## Read-only projection for a fixed party, including one known development.
+## Uses the combat formula before its multiplier, protagonist scars and HP floor.
+func preview_max_hp_changes(party_hp_delta: float, upgrade_id: String = "") -> Dictionary:
+	var changes := {}
+	var upgrade: HeroUpgradeData = get_hero_upgrade(upgrade_id) if not upgrade_id.is_empty() else null
+	for role in party_roles:
+		var raw_delta := party_hp_delta
+		if upgrade != null and upgrade.target_role == role and not has_hero_upgrade(upgrade_id):
+			raw_delta += upgrade.hp_bonus
+		changes[role] = {
+			"before": get_hero_max_hp(role),
+			"after": float(get_effective_hero_stats(role, raw_delta).get("hp", 0.0)),
+		}
+	return changes
+
 
 
 func get_hero_current_hp(role: String) -> float:

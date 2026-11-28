@@ -133,9 +133,78 @@ func test_echo_displays_both_tradeoffs_and_specific_restrictions() -> void:
 	_reset("banner_seamstress", 100)
 	event = _open(ACT)
 	var bandages := _card(event, "Panel/Choices/ChoiceA")
-	assert_string_contains(_text(bandages, "Outcome"), "+12 макс. HP")
+	assert_string_contains(_text(bandages, "Outcome"), "+26,4 макс. HP")
 	assert_string_contains(_text(bandages, "Outcome"), "−0,5 урона")
 	assert_string_contains(_text(bandages, "Outcome"), "до конца забега")
+	var before := RunState.get_hero_max_hp("knight")
+	bandages.pressed.emit()
+	assert_almost_eq(RunState.get_hero_max_hp("knight"), before + 26.4, 0.001)
+
+
+func test_well_gift_shows_exact_glass_heart_cost_and_commits_it() -> void:
+	_reset("whispering_well", 25, "mage")
+	var event := _open(WELL)
+	var gift := _card(event, "Choices/AcceptGift")
+	assert_eq(_text(gift, "Cost"), "−110 макс. HP")
+	assert_string_contains(_text(gift, "Outcome"), "Маг: 176 → 66")
+	assert_string_contains(_text(gift, "Outcome"), "СТЕКЛЯННОЕ СЕРДЦЕ")
+	assert_string_contains(_text(gift, "Outcome"), "Урон ×1,65")
+	assert_almost_eq(RunState.get_hero_max_hp("mage"), 176.0, 0.001)
+	assert_eq(RunState.hero_upgrade_ids.size(), 0)
+	gift.pressed.emit()
+	assert_almost_eq(RunState.get_hero_max_hp("mage"), 66.0, 0.001)
+	assert_true(RunState.has_hero_upgrade("mage_glass_heart"))
+
+
+func test_altar_cost_matches_actual_max_hp_for_each_party_size() -> void:
+	for count in [1, 2, 3]:
+		_reset("black_altar", 100, "mage")
+		if count >= 2:
+			RunState.recruit_companion("knight", "QA")
+			RunState.add_rescue_scar("knight")
+		if count == 3:
+			RunState.recruit_companion("ranger", "QA")
+		var projected := RunState.preview_max_hp_changes(-20.0, "mage_glass_heart")
+		var event := _open(ACT)
+		var blood := _card(event, "Panel/Choices/ChoiceC")
+		assert_false(blood.disabled)
+		assert_eq(_text(blood, "Cost"), "−121 макс. HP" if count == 1 else "Макс. HP по героям")
+		assert_string_contains(_text(blood, "Outcome"), "Маг:")
+		if count >= 2:
+			assert_string_contains(_text(blood, "Outcome"), "Рыцарь:")
+		if count == 3:
+			assert_string_contains(_text(blood, "Outcome"), "Следопыт:")
+		blood.pressed.emit()
+		for role in projected:
+			assert_almost_eq(RunState.get_hero_max_hp(role), float(projected[role].after), 0.001, role)
+		event.queue_free()
+
+
+func test_hp_projection_respects_floor_without_mutating_state() -> void:
+	_reset("bone_tax", 100, "mage")
+	RunState.party_hp_bonus = -100.0
+	var old_hp := RunState.get_hero_current_hp("mage")
+	var projected := RunState.preview_max_hp_changes(-25.0, "mage_glass_heart")
+	assert_almost_eq(float(projected.mage.before), 20.0, 0.001)
+	assert_almost_eq(float(projected.mage.after), 20.0, 0.001)
+	assert_eq(RunState.party_hp_bonus, -100.0)
+	assert_eq(RunState.hero_upgrade_ids.size(), 0)
+	assert_eq(RunState.get_hero_current_hp("mage"), old_hp)
+	var event := _open(ACT)
+	var force := _card(event, "Panel/Choices/ChoiceC")
+	assert_eq(_text(force, "Cost"), "Макс. HP без изменений")
+	assert_string_contains(_text(force, "Outcome"), "Маг: 20 → 20")
+	force.pressed.emit()
+	assert_almost_eq(RunState.get_hero_max_hp("mage"), 20.0, 0.001)
+
+
+func test_random_relic_price_not_misrepresented_as_final_max_hp() -> void:
+	_reset("blood_ledger", 100, "mage")
+	var event := _open(ACT)
+	var blood := _card(event, "Panel/Choices/ChoiceB")
+	assert_eq(_text(blood, "Cost"), "Макс. HP до реликвии")
+	assert_string_contains(_text(blood, "Outcome"), "Маг: 176 → 121")
+	assert_string_contains(_text(blood, "Outcome"), "Случайная реликвия")
 
 
 func _reset(id: String, amount: int, role: String = "knight") -> void:

@@ -1,3 +1,8 @@
+## Act I — accurate HP consequences on event cards — 29 Nov 2026
+
+- Fixed misleading Well gift price: Mage 176 → 66 max HP (−110), with the Glass Heart reward's damage multiplier shown before commitment. Show per-hero effective HP for deterministic blood prices, Broken Crown and siege-story HP effects; explicitly distinguish the price before a random relic. Preserve gold prices, rules and accepted artwork.
+- Godot 4.7.2 targeted GUT suites: 21/21 tests, 3,269 assertions; solo/duo/trio, floor, scars, actual commits and event-card layout covered. Native F5 and controlled balance comparisons still pending.
+
 ## Act I — initial integrated control-run evidence — 29 Nov 2026
 
 - Add isolated production-scene control runner and three actual outcome logs, all 3 RunEnd states reached: Ranger victory XIII, Knight defeat XIII, Mage defeat IX; 13 fights, 24 V5 event visits across 16 locations.

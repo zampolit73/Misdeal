@@ -105,10 +105,11 @@ func _refresh_choice_text() -> void:
 	else:
 		var upgrade_id := RunState.get_next_extra_hero_upgrade_id(gift_role)
 		var upgrade := RunState.get_hero_upgrade(upgrade_id)
-		accept_button.text = "ПРИНЯТЬ ДАР\n\n-15 здоровья отряду\n%s: %s" % [
+		accept_button.text = "ПРИНЯТЬ ДАР\n\n%s: %s" % [
 			_get_role_label(gift_role),
 			upgrade.title
 		]
+		CHOICE_COPY.max_hp(accept_button, -15.0, upgrade_id)
 
 	var has_artifact := not RunState.get_available_artifact_ids().is_empty()
 	var fallback_role := RunState.get_least_developed_extra_role()
@@ -213,7 +214,7 @@ func _on_accept_gift() -> void:
 	RunState.resolve_whispering_well()
 
 	var upgrade := RunState.get_hero_upgrade(upgrade_id)
-	result_label.text = "Вода обжигает горло. Здоровье отряда -15.\n%s получает развитие: %s." % [
+	result_label.text = "Вода обжигает горло.\n%s получает развитие: %s." % [
 		_get_role_label(role),
 		upgrade.title
 	]

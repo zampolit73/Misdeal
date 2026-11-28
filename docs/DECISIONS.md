@@ -1,3 +1,7 @@
+## Act I · effective fixed-party maximum HP choice preview
+
+Show the actual before → after maximum HP for each current hero, including deterministic party HP bonus plus the selected development, using the existing combat stat computation with a read-only raw HP delta. Never present an unscaled base penalty or an unclamped forecast as the net cost. Preserve the 20 HP minimum, party-size scaling, protagonist scars, existing gold prices and other consequences. Random relic rewards are explicitly labelled as a pre-relic HP projection; direct recruitment scars and chance outcomes retain their own semantics. No gameplay, save, art or travel change. Apply the same rule to deterministic siege-story HP changes and Broken Crown. Continue with human Act I F5 and matched comparisons rather than balancing from the initial three dissimilar solo runs.
+
 ## Cinematic Travel V5 · final Well approval and rollout complete
 
 Player approved the exact three-branch Well candidate. Enable it solely through existing production Road routing for whispering_well; the branch predicates restrict the same six recovery cels or rim-grip loss to rescue_blood/rescue_gold/leave_lost only. F6 preview unchanged; legacy layering remains available and missing atlas uses existing V4 fallback. All 24 V5 locations are accepted and live. Next focus is genuine integrated Act I control runs, not another unsolicited visual revision or balance rewrite.
