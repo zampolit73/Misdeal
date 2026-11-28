@@ -1,3 +1,7 @@
+## Living Arenas V5 · physical environmental motion pilot
+
+Refine the existing approved arena art by source-registered cloth folds, local water crests, and motivated flame/rain motion, not overlays or global shake. First opt-in is QA only for firing_square, black_crossing, threadbare_theatre. V5 is explicitly reversible in the existing real battle preview; all source bytes/masks, floor, input, combat/saves and local clocks remain unchanged. Preserve exact old shader when the toggle is off. No campaign rollout before native motion approval. [Evidence](qa/living_arenas_v5/README.md).
+
 ## Squad dossier · accepted open-book Codex direction
 
 Player chose the exact dark leather book concept. Implement the composition as native controls over a text-free original painting, retaining the existing D413 role portraits and D414 glyphs/actual relic art. Horizontal hero tabs; left page portrait, specialization and effective/base comparison; right page diamonds and circular relic slots, scrollable descriptions; party summaries and real modifiers in footer. Portraits, state, acquisition, stats/combat/saves and shortcuts remain unchanged. Prior D413/D414 layout retained on missing book; no baked text or screenshot-derived values. The design is approved; native visual execution awaits F5 review. [Reference and origin](qa/squad_dossier_codex/README.md).

@@ -1,3 +1,9 @@
+## Living Arenas V5 · next motion pass
+
+- [x] Stage three representative source-preserving animation profiles with same-scene A/B toggle.
+- [ ] Player review in native F6, then opt-in only accepted profiles.
+- [ ] Extend physical movement selectively to remaining arenas after the pilot is accepted.
+
 ## Commercial distribution readiness · License Compliance 1.0
 
 - [x] Project-wide policy, historical evidence index, notice file, local preflight and seven isolated fixture tests.

@@ -2,6 +2,8 @@ extends RefCounted
 ## Coordinates traced from the immutable 1280x720 production paintings.
 ## R: local displacement; G: distant atmosphere; B: existing lights; A: dust.
 const PILOTS := ["firing_square", "black_crossing", "threadbare_theatre"]
+# Higher-motion visual candidate only; enabled by the dedicated QA playtest.
+const V5_PREVIEW := PILOTS
 const BATTLE_REACTIONS := {
 	"graveyard": {"cue": &"start", "area": Vector4(53, 337, 60, 52), "gain": Vector2(0.25, 0.0)},
 	"iron_wall": {"cue": &"wave", "area": Vector4(178, 284, 120, 66), "gain": Vector2(0.27, 0.0)},

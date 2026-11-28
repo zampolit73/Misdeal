@@ -15,6 +15,8 @@ uniform float wave_strength = 0.0;
 uniform float reaction_strength = 0.0;
 uniform vec4 reaction_area = vec4(0.0, 0.0, 1.0, 1.0);
 uniform vec2 reaction_gain = vec2(0.0);
+// V5 is opt-in from the real F6 living-arena playtest. The campaign remains V4.1.
+uniform bool motion_v5 = false;
 uniform int visible_motion = 0;
 uniform vec4 visible_area = vec4(0.0, 0.0, 1.0, 1.0);
 const vec2 PLATE = vec2(1280.0, 720.0);
@@ -31,6 +33,53 @@ float hot_flame(vec3 pixel) {
 	return smoothstep(0.58, 0.88, pixel.r) * smoothstep(0.36, 0.68, pixel.g)
 		* smoothstep(0.16, 0.50, pixel.r - pixel.b);
 }
+// Source-registered fold inside a hanging textile. The fixed top and silhouette
+// do not borrow pixels from the stone: only the cloth interior is warped.
+vec2 cloth_fold(vec2 p, vec4 bounds, float phase, float amplitude) {
+	if (p.y <= bounds.y || p.y >= bounds.w || abs(p.x - bounds.x) >= bounds.z) {
+		return vec2(0.0);
+	}
+	float h = (p.y - bounds.y) / (bounds.w - bounds.y);
+	float across = (p.x - bounds.x) / bounds.z;
+	// The source's tattered hem has open gaps to the stone; do not sample
+	// across those gaps. Fold motion tapers before the damaged silhouette.
+	float w = (1.0 - smoothstep(0.34, 0.86, abs(across)))
+		* smoothstep(0.03, 0.30, h) * (1.0 - smoothstep(0.60, 0.85, h));
+	float gust = sin(elapsed * 1.12 - h * 5.2 + phase)
+		+ 0.30 * sin(elapsed * 2.07 - h * 8.3 + phase);
+	return vec2(amplitude * gust, amplitude * 0.15 * sin(elapsed * 1.12 - h * 6.0 + phase)) * w;
+}
+
+// Short slanted, backlit rain tracks only inside the existing distant sky mask.
+// Stable cell seeds and a moving coordinate field, no nodes or game RNG.
+float rain_tracks(vec2 p) {
+	vec2 moving = vec2(p.x - p.y * 0.30, p.y - elapsed * 220.0);
+	vec2 cell = floor(moving / vec2(31.0, 62.0));
+	vec2 local = fract(moving / vec2(31.0, 62.0));
+	float seed = fract(sin(dot(cell, vec2(127.1, 311.7))) * 43758.5453);
+	float x = 0.12 + 0.76 * fract(seed * 19.0);
+	float y = 0.18 + 0.55 * fract(seed * 43.0);
+	float streak = (1.0 - smoothstep(0.008, 0.024, abs(local.x - x)))
+		* (1.0 - smoothstep(0.025, 0.13, abs(local.y - y)));
+	return streak * step(0.52, seed);
+}
+
+// Bend warm painted fire tips around their fixed brazier base. The receptacle,
+// floor, and stone stay still. Sample only local variations of the source.
+vec3 brazier_tip(vec3 base, vec3 original, vec2 p, vec2 anchor, float phase) {
+	vec2 q = (p - anchor) / vec2(18.0, 26.0);
+	if (abs(q.x) >= 1.0 || q.y >= 0.0 || q.y <= -1.0) {
+		return base;
+	}
+	float shape = (1.0 - smoothstep(0.44, 1.0, abs(q.x)))
+		* smoothstep(0.04, 0.42, -q.y) * (1.0 - smoothstep(0.74, 1.0, -q.y));
+	float sway = sin(elapsed * 5.0 + q.y * 2.5 + phase) * 4.2;
+	float rise = sin(elapsed * 6.7 + phase) * 3.1;
+	vec3 shifted = texture(source_plate, (p + vec2(sway, rise) * shape) / PLATE).rgb;
+	float light = max(hot_flame(original), hot_flame(shifted));
+	return mix(base, shifted, shape * light * 0.83);
+}
+
 void fragment() {
 	vec2 p = UV*PLATE;
 	vec4 mask = texture(region_mask, UV);
@@ -41,10 +90,26 @@ void fragment() {
 			+packet(p,vec2(930.0,331.0),vec2(91.0,37.0),2.2)
 			+packet(p,vec2(1160.0,328.0),vec2(145.0,35.0),4.3);
 		offset = vec2(sin(elapsed*0.63+p.y*0.06)*0.42, wave*2.0)*mask.r;
+		if (motion_v5 && p.y < 360.0) {
+			// Nonrigid swells across the registered open-water packets, not the pier.
+			float protected_edge = 1.0 - smoothstep(342.0, 356.0, p.y);
+			offset += vec2(wave * 1.1, wave * 3.2) * mask.r * protected_edge;
+		}
 	} else if (arena_mode == 3) {
 		float weight = smoothstep(12.0,350.0,p.y);
 		offset.x = (sin(elapsed*0.52+p.y*0.012)*1.25+sin(elapsed*0.31+p.y*0.021)*0.45)*weight*mask.r;
 		offset.y = sin(elapsed*0.41+p.x*0.02)*0.25*mask.r;
+		if (motion_v5 && p.y < 360.0) {
+			// Heavy theatre fabric: slow folds with independent phases at the
+			// left, right, and torn central curtain; attachments do not move.
+			float cloth_height = smoothstep(24.0, 222.0, p.y);
+			float phase = p.x < 300.0 ? 0.25 : (p.x > 1000.0 ? 2.7 : 4.35);
+			float gust = sin(elapsed * 1.43 - p.y * 0.021 + phase)
+				+ 0.26 * sin(elapsed * 2.18 - p.y * 0.032 + phase);
+			float edge = 1.0 - smoothstep(338.0, 360.0, p.y);
+			offset += vec2(gust * 6.7, sin(elapsed * 1.43 - p.y * 0.018 + phase) * 0.9)
+				* cloth_height * mask.r * edge;
+		}
 	}
 	vec4 original = texture(TEXTURE,UV);
 	vec4 color = arena_mode >= 4 ? original : texture(source_plate,UV+offset/PLATE);
@@ -62,6 +127,14 @@ void fragment() {
 		// Reveal only foam already painted in the sea. Smooth breaking/recession.
 		float foam = smoothstep(0.27,0.68,max(original.r,max(original.g,original.b)));
 		color.rgb *= 1.0+mask.r*foam*max(0.0,wave)*0.065;
+		if (motion_v5 && p.y < 356.0) {
+			float edge = 1.0 - smoothstep(339.0, 356.0, p.y);
+			color.rgb *= 1.0 + mask.r * foam * max(0.0,wave) * 0.12 * edge;
+			if (max(mask.g, mask.r) > 0.001) {
+				float rain = rain_tracks(p) * max(mask.g, mask.r * 0.60) * edge;
+				color.rgb += vec3(0.10, 0.16, 0.22) * rain * 0.43;
+			}
+		}
 		// Rare distant cloud illumination, broad gentle rise/fall; no bolt/flash.
 		float storm = pow(max(0.0,cos(elapsed*0.202+1.7)),64.0);
 		color.rgb *= 1.0+mask.g*storm*0.028;
@@ -99,6 +172,20 @@ void fragment() {
 			float breath = 0.056*sin(cycle*5.0 + p.x*0.025) + 0.022*sin(cycle*13.0 + p.y*0.047);
 			color.rgb *= 1.0 + mask.b*local_motion.z*(breath + 0.055*wave_strength);
 		}
+	}
+	if (motion_v5 && arena_mode == 1 && p.y < 360.0) {
+		// Three existing banners on the castle wall. Bounds are measured in
+		// pixels from the approved source; the emblems and creases deform locally.
+		vec2 cloth_shift = cloth_fold(p, vec4(882.0, 35.0, 25.0, 325.0), 0.4, 7.5)
+			+ cloth_fold(p, vec4(1198.0, 5.0, 25.0, 284.0), 2.2, 6.5)
+			+ cloth_fold(p, vec4(639.0, 124.0, 15.0, 281.0), 1.2, 3.9);
+		if (length(cloth_shift) > 0.01) {
+			vec3 folded = texture(source_plate, UV + cloth_shift / PLATE).rgb;
+			color.rgb += folded - original.rgb;
+		}
+		color.rgb = brazier_tip(color.rgb, original.rgb, p, vec2(651.0, 345.0), 0.1);
+		color.rgb = brazier_tip(color.rgb, original.rgb, p, vec2(825.0, 342.0), 1.8);
+		color.rgb = brazier_tip(color.rgb, original.rgb, p, vec2(1082.0, 343.0), 3.3);
 	}
 	if (arena_mode != 2 && mask.a > 0.001) {
 		float dust = 0.0;

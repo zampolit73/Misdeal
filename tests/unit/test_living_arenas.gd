@@ -271,3 +271,31 @@ func _battle_result(encounter: EncounterData, profile_id: String, enabled: bool,
 	battle.free()
 	await get_tree().process_frame
 	return result
+
+
+func test_v5_preview_is_reversible_and_never_defaults_to_campaign() -> void:
+	var node := BACKDROP.new()
+	add_child_autofree(node)
+	for id in PROFILE.V5_PREVIEW:
+		node.set_arena_id(id)
+		node.set_process(false)
+		assert_false(node.living_motion_v5, "Campaign uses the existing motion")
+		var source := node.texture
+		node.advance_living(0.5)
+		var clock := node.living_elapsed
+		node.set_living_motion_v5(true)
+		assert_true(node.living_motion_v5)
+		assert_eq(node.living_material.get_shader_parameter("motion_v5"), true)
+		assert_same(node.texture, source, "The approved painting never changes")
+		assert_eq(node.living_elapsed, clock)
+		node.set_living_paused(true)
+		node.set_living_motion_v5(false)
+		node.advance_living(0.5)
+		assert_false(node.living_motion_v5)
+		assert_eq(node.living_elapsed, clock, "A/B preserves local time and pause")
+		node.set_living_motion_v5(true)
+		node.set_arena_id(id)
+		assert_false(node.living_motion_v5, "A new battle resets the preview")
+	node.set_arena_id("crypt")
+	node.set_living_motion_v5(true)
+	assert_false(node.living_motion_v5, "Unreviewed profiles stay on V4.1")

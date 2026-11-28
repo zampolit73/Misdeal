@@ -43,6 +43,15 @@ func _initialize() -> void:
 	enabled.button_pressed = true
 	enabled.toggled.connect(func(value: bool): battle.battle_backdrop.set_living_enabled(value))
 	bar.add_child(enabled)
+	if arena_id in PROFILE.V5_PREVIEW:
+		var revision := CheckButton.new()
+		revision.name = "MotionV5"
+		revision.text = "V5 · движение"
+		revision.tooltip_text = "Сравнить усиленное движение с текущей версией. Выключите для V4.1."
+		revision.button_pressed = true
+		battle.battle_backdrop.set_living_motion_v5(true)
+		revision.toggled.connect(func(value: bool): battle.battle_backdrop.set_living_motion_v5(value))
+		bar.add_child(revision)
 	var pause := CheckButton.new()
 	pause.text = "Пауза фона"
 	pause.toggled.connect(func(value: bool): battle.battle_backdrop.set_living_paused(value))

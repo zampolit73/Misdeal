@@ -1,3 +1,8 @@
+## Living Arenas V5 — preview pilot — 29 Nov 2026
+
+- QA-only V5 movement for Firing Square (banners/fire), Black Crossing (crests/rain) and Threadbare Theatre (curtains). Existing F6 real battle preview supports immediate V4.1/V5 comparison; campaign unchanged.
+- 49/49 isolated Godot backdrop checks; 72 exact-plate software OpenGL A/B pairs, protected floor unchanged, V5 off equals original. Native F6 and full license inventory pending. [Evidence](docs/qa/living_arenas_v5/README.md).
+
 ## Squad dossier — open-book Codex — 29 Nov 2026
 
 - Implement the player-selected dark, gold-edged open-book composition with real tab controls, original portraits, actual effective/base statistics, three live progression/relic positions and all existing descriptions/party modifiers. Preserve all gameplay and save behavior.

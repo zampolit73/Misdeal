@@ -1,3 +1,7 @@
+## Living Arenas V5 · queued visual review
+
+Player requested improved arena animation. Three QA-only profiles: firing_square (anchored flag folds, brazier tips), black_crossing (localized sea crests and distant rain), threadbare_theatre (heavy curtain folds). F6 Living Arenas has reversible V5 motion toggle, V4.1 continues in campaign. Original paintings/masks, combat and timing unchanged. Actual backdrop fixture 49/49 checks and 72 software-render A/B pairs (zero new protected floor pixels; disabled shader equals original). Native F6 motion approval remains pending. [Motion evidence and review](qa/living_arenas_v5/README.md).
+
 ## Squad dossier · selected open-book codex integrated
 
 Player selected the gilded, dark open-book layout. Production dossier now has a text-free painted book with real horizontal hero tabs, original D413 portraits, effective/base stats and health, right-page progression and relics (including legacy and modern icons), real modifiers/footer and existing shortcuts. No gameplay, acquisition, combat or save changes; prior dossier if book unavailable. Isolated Godot 4.7.2 scene fixture: 580 checks, zero failures; missing-book fallback PASS; full native F5 visual review and complete license inventory pending (partial connector checkout). [Selected reference and evidence](qa/squad_dossier_codex/README.md).

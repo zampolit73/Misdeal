@@ -3,6 +3,7 @@ extends TextureRect
 const LIVING_PROFILE := preload("res://scripts/battle/living_arena_profile.gd")
 const LIVING_SHADER := preload("res://shaders/living_arena.gdshader")
 var living_enabled := true
+var living_motion_v5 := false
 var living_paused := false
 var living_finished := false
 var living_elapsed := 0.0
@@ -99,6 +100,7 @@ func reveal_empty_warden_throne() -> void:
 		living_material.set_shader_parameter("source_plate", texture)
 
 func _configure_living_arena() -> void:
+	living_motion_v5 = false
 	_reaction_age = REACTION_DURATION
 	_reaction_cue = &""
 	living_elapsed = 0.0
@@ -137,6 +139,12 @@ func _configure_living_arena() -> void:
 			living_material.set_shader_parameter("cycle_seconds", profile.cycle_seconds)
 			living_material.set_shader_parameter("local_motion", profile.motion)
 	set_living_enabled(living_enabled)
+
+# QA-only reversible comparison; no campaign or persistence setting.
+func set_living_motion_v5(enabled: bool) -> void:
+	living_motion_v5 = enabled and living_profile_id in LIVING_PROFILE.V5_PREVIEW and living_material != null
+	if living_material != null:
+		living_material.set_shader_parameter("motion_v5", living_motion_v5)
 
 func set_living_phase_two(active: bool) -> void:
 	if _living_reacts_to_phase and not living_finished:

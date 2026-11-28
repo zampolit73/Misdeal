@@ -694,6 +694,25 @@
         "assets/pixel/ui/squad_dossier_codex/book.webp": "2c19f9a8ea61c4ba2d3c3d824dd8aca1c565eef785850c5fe9f3446ec5d60c64",
         "docs/qa/squad_dossier_codex/approved_reference.webp": "84a02a58e6d21c9f686592b85534f07e53b1f9b85bc3cadbfa416d693f54b55a"
       }
+    },
+    {
+      "id": "living-arenas-v5-motion-pilot",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / original Godot canvas shader and software OpenGL review",
+      "revision": "Motion candidate from 65d98def2c6dd1606c2602267b60f2be6f68900e; selected three existing painting profiles",
+      "obtained_on": "2026-11-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original project shader extension and diagnostic renders of the existing approved paintings and masks, no outside assets/code copied; historical rights review remains open.",
+      "evidence": "docs/qa/living_arenas_v5/README.md",
+      "files": {
+        "shaders/living_arena.gdshader": "8b09343b3f41f152d0c29f3bcf7d30284830deab2b32e87b56fa2b2eac14745c",
+        "docs/qa/living_arenas_v5/firing_square_motion_compare.webp": "669bfbfeb0dc1ec0a9ca94874559991500b4656069973a96f06da8eb2ede8098",
+        "docs/qa/living_arenas_v5/black_crossing_motion_compare.webp": "6cc3d359b0ff567b32fbb0f99c76751fe22cfe57876ed86e52208ccfbdbcf506",
+        "docs/qa/living_arenas_v5/threadbare_theatre_motion_compare.webp": "63f002e591cc41fd706e9540bba20cc0cb7d6b6f205d83988696d52edce26821"
+      }
     }
   ],
   "release": {

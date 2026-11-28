@@ -1,3 +1,7 @@
+## Current visual review · Living Arenas V5 pilot
+
+F6 `scenes/dev/qa_hub.tscn` → ЖИВЫЕ АРЕНЫ → Расстрельная площадь / Чёрная переправа / Ветхий театр. Toggle «V5 · движение» at same time to compare. Default on for these three QA entries only; campaign V4.1 remains. After native player approval, opt in these exact three and prepare next small batch. [Evidence, limits and source](qa/living_arenas_v5/README.md).
+
 ## Current visual review · Squad dossier Codex integrated
 
 Player approved the exact open-book reference after further Chronicle variants. The production dossier now uses the new blank book, preserved original portraits and live controls in the accepted layout. See [reference and evidence](qa/squad_dossier_codex/README.md). Next player F5 check: open Отряд, inspect all three selections, actual recruited heroes and relic/development details; visual approval of native layout still pending. Godot 4.7.2 isolated fixture only, no full project checkout/graphical render in this session. Full license inventory needs the pinned Git history. Resume the pending Act I diagnosis after the visual review.

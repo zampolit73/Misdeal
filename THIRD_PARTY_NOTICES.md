@@ -111,3 +111,7 @@ Six new local cinematic Mage poses for the two recruitment outcomes, built-in Im
 ## Project-origin Squad dossier Codex
 
 `squad-dossier-codex`: Misdeal project / ChatGPT ImageGen, 2026-11-29. Open-book concept selected by player, blank book painting and resized QA reference. No external art or dependency. [Source hash and rights review](docs/qa/squad_dossier_codex/README.md).
+
+## Project-origin Living Arenas V5 motion pilot
+
+`living-arenas-v5-motion-pilot`: original project canvas shader additions and diagnostic clips from existing approved source plates/masks. No external asset or dependency. [Origin and evidence](docs/qa/living_arenas_v5/README.md).
