@@ -7,7 +7,7 @@
 ## Travel actor source-detail rollout
 
 - [x] Shared HD detail for Knight/Ranger/Mage/Jack across 24 V4 renderers and all existing V5 movies; 98 cels, unchanged logical geometry and gameplay. All 24 locations and targeted cinematic QA PASS.
-- [ ] Native visual acceptance of actor detail and consistent Jack (all Travel, not Battle); rescue V5 still staged until accepted.
+- [ ] Native integrated F5 check of actor detail and consistent Jack (all Travel, not Battle); all V5 rescue previews accepted and live.
 
 ## Cinematic Travel V5 — approved forge, incremental rollout
 
@@ -50,7 +50,8 @@
 - [x] Player accepted Black Altar, Chained Prisoner and Jack; 24/24 Travel V5 production live, 86 / 1,331 checks + 15 fallback checks PASS.
 - [x] Stage the canonical Mage climbing out of Whispering Well; 109 / 9,721 checks PASS. [QA](qa/travel_road_v5/well_mage.md).
 - [x] Black Altar identity follow-up accepted; stage the same Well Mage for leave_lost with physical stone-rim occlusion, 109 / 9,846 checks PASS.
-- [ ] Native F6 acceptance of revised Well Mage, then activate all three trapped-Mage outcomes in production. Native integrated F5 visual/audio review pending.
+- [x] Player accepted revised Well Mage; enable all three trapped-Mage outcomes in production, 112 / 2,207 checks + 9 missing-atlas fallback checks PASS. Exact 24/24 approved V5 locations live.
+- [ ] Native integrated F5 control run through I-XII and boss XIII (see Act 1 gameplay audit below).
 
 ## Travel Staging V4
 

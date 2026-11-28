@@ -64,7 +64,12 @@ func _route(router: Script, probe: Node, id: String, party: Array, action: Strin
 	_check(is_equal_approx(view.duration(),ROAD.DURATION),"approved movie clock")
 	_check(view.composition.get_node_or_null("RoadV5Picture")!=null and view.skip_button.get_parent()==view.composition,"movie below travel UI")
 	_check(view.caption.text==ctx.narration_text and view.wizard.text==ctx.wizard_line,"real narration retained")
+	var canonical_rescue := id=="whispering_well" and action.begins_with("rescue_")
+	var canonical_loss := id=="whispering_well" and action=="leave_lost"
+	_check(film.well_recovery_preview==canonical_rescue and film.well_loss_preview==canonical_loss,"canonical Mage only in three accepted Well branches")
 	view._process(3.21)
+	if canonical_rescue or canonical_loss:
+		_check(film.waiting_layer.visible and film.waiting_layer.texture==film.well_mage_poses[0],"same approved Mage before committed outcome")
 	_check(film.visible_roles.size()==party.size()-int(not film.joining.is_empty()),"pre-handoff party")
 	_check(not film.prop_changed,"no premature outcome")
 	var creak := _cue_count(view,"creak")
@@ -75,6 +80,10 @@ func _route(router: Script, probe: Node, id: String, party: Array, action: Strin
 	_check(is_equal_approx(view.elapsed,3.21),"pause holds clock")
 	paused = false
 	view._process(0.02)
+	if canonical_rescue:
+		_check(film.actors.mage.visible and film.actors.mage.texture==film.well_mage_poses[1] and not film.waiting_layer.visible,"same Mage climbs, no duplicate")
+	elif canonical_loss:
+		_check(film.waiting_layer.visible and film.well_rim.visible and not film.actors.has("mage") and not is_instance_valid(film.sink_layer),"canonical Mage sinks, never joins party")
 	_check(film.visible_roles.size()==party.size(),"actual post-handoff party")
 	_check(film.prop_changed==(action not in ["careful","abandon","leave","untouched"]),"actual outcome state")
 	var expect_creak := id=="rattling_bridge" and action in ["rush_failure","recruit"]
@@ -102,13 +111,13 @@ func _route(router: Script, probe: Node, id: String, party: Array, action: Strin
 	_check(root.get_node_or_null("TravelTransition")==null,"overlay cleaned")
 	owner.free()
 
-func _fallback(router: Script, probe: Node, id: String, action: String) -> void:
+func _fallback(router: Script, probe: Node, id: String, action: String, party: Array = ["knight"]) -> void:
 	var owner := Node.new()
 	root.add_child(owner)
 	var before: int = probe.paths.size()
-	router.after_resolution(owner,_context(id,["knight"],action,false))
+	router.after_resolution(owner,_context(id,party,action,false))
 	var view := root.get_node_or_null("TravelTransition")
-	_check(view!=null and view.available and not is_instance_valid(view.road_v5) and is_equal_approx(view.duration(),4.0),"missing V5 profile falls back to V4")
+	_check(view!=null and view.available and not is_instance_valid(view.road_v5) and is_equal_approx(view.duration(),4.0),"missing V5 profile or Mage atlas falls back to V4")
 	if view!=null:
 		_check(view.composition.get_node_or_null("RoadV5Picture")==null and view.panorama!=null,"only legacy picture remains")
 		view.finish()
@@ -125,7 +134,11 @@ func _run() -> void:
 	root.add_child(probe)
 	var fallback_only := "--fallback-only" in OS.get_cmdline_user_args()
 	var basic := ["careful","leave","untouched"]
-	if fallback_only:
+	if "--missing-well-atlas" in OS.get_cmdline_user_args():
+		for action in ["rescue_blood","rescue_gold"]:
+			await _fallback(router,probe,"whispering_well",action,["knight","mage"])
+		await _fallback(router,probe,"whispering_well","leave_lost")
+	elif fallback_only:
 		# Temporarily remove road_batch.json only in a disposable fixture.
 		for i in ROAD.IDS.size():
 			await _fallback(router,probe,ROAD.IDS[i],basic[i])

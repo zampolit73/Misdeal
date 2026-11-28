@@ -23,3 +23,8 @@ Project-origin only; original reference rights and generation tool terms remain 
 The player accepted the Black Altar consistency correction. The Well candidate now also uses the same first rim-grip cel at the identical anchor, projection and lighting for leave_lost. At handoff, the physical body descends behind the original handoff_occlusion.png stone front, entirely disappearing within 0.85s; no old painted sink/entry or Mage party actor. Both companions wait clear on the real right path. No new raster; rescue cels, ordinary outcomes, previous approved live Well and game rules are intact.
 
 Godot 4.7.2: 109 contexts / 9,846 checks / zero failures, including same canonical loss cel, actual party, downward movement/occlusion, disappearance and deterministic replay, legacy live loss unchanged. [Log](well_all_outcomes.log). Sampled layer composites for loss before and through handoff and rescue opening inspected; native F6 review pending.
+
+
+## Production approval — 2026-11-29
+
+Player accepted the complete Well Mage candidate. Existing production Road V5 route opts in only for whispering_well; internal action predicates select the exact two rescue and one loss visual branches. The actual resolved party, committed actions, timing, cue/pause/skip and single return-to-table remain unchanged. Original layers retained; missing atlas falls back to V4. Godot 4.7.2: **112 live contexts / 2,207 checks + 9 missing-atlas fallback checks, zero failures**; catalog set equals all 24 unique V5 allowlist locations. [Log](well_production.log). Native full Act I F5 control run pending; Travel V5 rollout complete.

@@ -1,3 +1,7 @@
+## Cinematic Travel V5 · final Well approval and rollout complete
+
+Player approved the exact three-branch Well candidate. Enable it solely through existing production Road routing for whispering_well; the branch predicates restrict the same six recovery cels or rim-grip loss to rescue_blood/rescue_gold/leave_lost only. F6 preview unchanged; legacy layering remains available and missing atlas uses existing V4 fallback. All 24 V5 locations are accepted and live. Next focus is genuine integrated Act I control runs, not another unsolicited visual revision or balance rewrite.
+
 ## Cinematic Travel V5 · one canonical Mage in every trapped Well branch
 
 Following the player's acceptance of Black Altar consistency, extend the separate Well candidate to leave_lost. Use the exact first approved-identity climbing cel and its source anchor/scale/lighting, lower behind the registered original front rim at handoff and hide after 0.85s. Do not show the old painted entry/sink or add a party actor on loss; preserve outcome clock, ripples, sound, actual party and routes. Keep existing production Well until native acceptance, then opt in all three trapped-Mage branches together.

@@ -1,3 +1,8 @@
+## Cinematic Travel V5 — final Well approval; 24/24 live — 29 Nov 2026
+
+- Enable the accepted canonical Well Mage for rescue_blood, rescue_gold and leave_lost in the production Road renderer. Retain all other outcomes, original art, cue/timing/party behavior and V4 fallback.
+- Godot 4.7.2: 112 contexts / 2,207 checks, 9 missing-atlas checks, zero failures; exact 24/24 catalog coverage. All Travel V5 locations approved and live. Native integrated Act I control run next.
+
 ## Cinematic Travel V5 — canonical Well Mage in all trapped branches — 29 Nov 2026
 
 - Player accepted the Black Altar identity fix. Extend the separate Well preview to leave_lost: same Mage as both rescue choices, registered stone-rim occlusion and continuous descent, no party addition. No new bitmap or change to approved live scene.

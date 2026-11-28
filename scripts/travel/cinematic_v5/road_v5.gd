@@ -19,8 +19,8 @@ const INSERT_OUT := 4.15
 const MAGE_RIM := 3.48
 const MAGE_EDGE := 3.74
 const MAGE_LAND := 4.16
-# Local review of the approved Altar Mage identity; the accepted live
-# Well movie is unchanged until the new climb receives visual approval.
+# Approved canonical Well Mage: both actual rescue outcomes and loss.
+# Production and F6 opt in explicitly; the original layers remain for rollback.
 const WELL_MAGE_ATLAS := ROAD_ROOT + "well_mage_recovery.webp.b64"
 const WELL_MAGE_TIMES := [0.0, HANDOFF, 3.43, 3.68, 3.91, 4.18]
 const WELL_MAGE_WALK := 4.42

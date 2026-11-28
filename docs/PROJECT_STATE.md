@@ -1,3 +1,7 @@
+## Cinematic Travel V5 · complete, all 24 accepted and live
+
+Player accepted the final Well Mage climb/loss on 2026-11-29. Production Road V5 now opts in to the exact canonical three-branch Well presentation (rescue_blood/rescue_gold/leave_lost); all 24 catalog locations have their accepted V5 renderer, with no duplicate/missing ID. Other road outcomes, other 23 movies, actual committed party, event rules, save data, sound, pause/skip and V4 missing-asset fallback are unchanged. Godot 4.7.2: 112 live road contexts / 2,207 checks and 9 missing Well atlas fallback checks, zero failures. **Travel V5 visual rollout complete.** Native integrated F5 full Act I control runs remain the next milestone, not completed by isolated headless tests. [QA](qa/travel_road_v5/well_mage.md).
+
 ## Cinematic Travel V5 · Altar accepted, all trapped Well Mage branches staged
 
 Player accepted the Black Altar identity follow-up on 2026-11-29. Extend the separately staged Whispering Well candidate to the loss outcome too: the same canonical rim-grip cel is present before handoff and lowers behind the existing stone-front occlusion, then disappears without joining the party. Both rescue outcomes retain the six approved-identity climbing poses; non-recruitment rites use actual party only. The staged waiting lane stays clear for the loss as well. 109 road preview contexts / 9,846 checks PASS in Godot 4.7.2, sampled layer composites reviewed. All 24 V5 locations remain live; prior approved Well in F5 unchanged until explicit acceptance of this revised three-branch presentation.

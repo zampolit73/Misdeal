@@ -183,6 +183,9 @@ func _build_cinematic_v5() -> bool:
 	var configured: bool
 	if id == "curse_forge":
 		configured = film.configure(roles, action, jack)
+	elif id in LIVE_ROAD_IDS:
+		# Player accepted the canonical Well Mage climb and loss together.
+		configured = film.configure_scene(id, roles, action, jack, id == "whispering_well")
 	else:
 		configured = film.configure_scene(id, roles, action, jack)
 	if not configured:
