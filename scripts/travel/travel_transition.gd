@@ -12,12 +12,14 @@ const ROAD_V5 := preload("res://scripts/travel/cinematic_v5/road_v5.gd")
 const CAMP_V5 := preload("res://scripts/travel/cinematic_v5/camp_v5.gd")
 const RELIC_V5 := preload("res://scripts/travel/cinematic_v5/relic_v5.gd")
 const RITUAL_V5 := preload("res://scripts/travel/cinematic_v5/ritual_v5.gd")
+const FINAL_V5 := preload("res://scripts/travel/cinematic_v5/final_v5.gd")
 # Explicit production allowlist; future F6 candidates are not auto-activated.
 const LIVE_MERCHANT_IDS := ["candle_seller", "blood_ledger", "gravedigger_shop"]
 const LIVE_ROAD_IDS := ["rattling_bridge", "whispering_well", "lost_purse"]
 const LIVE_CAMP_IDS := ["last_camp", "ash_rest", "borrowed_boots"]
 const LIVE_RELIC_IDS := ["debtor_bones", "wizard_tithe", "broken_crown"]
 const LIVE_RITUAL_IDS := ["bone_tax", "moon_seal", "echo_crypt"]
+const LIVE_FINAL_IDS := ["unsent_letters", "banner_seamstress", "false_weights", "last_signal", "faceless_card"]
 const WALK_FPS := 6.5
 const BODY_SPEED := 20.0
 static var _soles: Dictionary = {}
@@ -31,6 +33,7 @@ var road_v5: Node2D
 var camp_v5: Node2D
 var relic_v5: Node2D
 var ritual_v5: Node2D
+var final_v5: Node2D
 var _cinematic_step := -1
 var data_path := ""
 var data: Resource
@@ -144,7 +147,7 @@ func _ready() -> void:
 func _build_cinematic_v5() -> bool:
 	var id := str(context.get("resolved_card_id", ""))
 	# Only explicitly accepted scene IDs may replace their V4 presentation.
-	if id != "curse_forge" and id not in LIVE_MERCHANT_IDS and id not in LIVE_ROAD_IDS and id not in LIVE_CAMP_IDS and id not in LIVE_RELIC_IDS and id not in LIVE_RITUAL_IDS: return false
+	if id != "curse_forge" and id not in LIVE_MERCHANT_IDS and id not in LIVE_ROAD_IDS and id not in LIVE_CAMP_IDS and id not in LIVE_RELIC_IDS and id not in LIVE_RITUAL_IDS and id not in LIVE_FINAL_IDS: return false
 	# Render the authored z-order into one texture. The existing CanvasGroup
 	# can then cross-dissolve it once, keeping captions/skip above the movie.
 	var viewport := SubViewport.new()
@@ -164,8 +167,10 @@ func _build_cinematic_v5() -> bool:
 		film = CAMP_V5.new()
 	elif id in LIVE_RELIC_IDS:
 		film = RELIC_V5.new()
-	else:
+	elif id in LIVE_RITUAL_IDS:
 		film = RITUAL_V5.new()
+	else:
+		film = FINAL_V5.new()
 	viewport.add_child(film)
 	var roles: Array = context.get("party_roles", [])
 	var action := str(context.get("visual_action", ""))
@@ -190,12 +195,16 @@ func _build_cinematic_v5() -> bool:
 	elif id in LIVE_RELIC_IDS:
 		relic_v5 = film
 		SoundDirector.play_scene_cue(self, "dungeon" if id=="debtor_bones" else "wind", -26.0, 1.0, RELIC_V5.DURATION)
-	else:
+	elif id in LIVE_RITUAL_IDS:
 		ritual_v5 = film
 		SoundDirector.play_scene_cue(self, "dungeon" if id=="echo_crypt" else "wind", -26.0, 1.0, RITUAL_V5.DURATION)
+	else:
+		final_v5 = film
+		SoundDirector.play_scene_cue(self, "dungeon" if id in ["false_weights","faceless_card"] else "wind", -26.0, 1.0, FINAL_V5.DURATION)
 	var picture := TextureRect.new()
 	picture.name = "ForgeV5Picture" if id == "curse_forge" else ("MerchantV5Picture" if id in LIVE_MERCHANT_IDS else ("RoadV5Picture" if id in LIVE_ROAD_IDS else ("CampV5Picture" if id in LIVE_CAMP_IDS else "RelicV5Picture")))
 	if id in LIVE_RITUAL_IDS: picture.name = "RitualV5Picture"
+	if id in LIVE_FINAL_IDS: picture.name = "FinalV5Picture"
 	picture.texture = viewport.get_texture()
 	picture.size = stage.size
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -346,6 +355,20 @@ func _play_travel_cues(previous: float) -> void:
 					SoundDirector.play_scene_cue(self, "stone-door", -15.0)
 				elif action.begins_with("listen_"):
 					SoundDirector.play_scene_cue(self, "paper", -18.0)
+		elif film == final_v5:
+			# Exact accepted final-five F6 handoff samples and gains.
+			if previous < FINAL_V5.HANDOFF and elapsed >= FINAL_V5.HANDOFF:
+				var action: String = final_v5.action
+				if action in ["silence","reveal_gold","burn_gold","bribe","bribe_scar","witnessless"] or action.ends_with("_empty"):
+					SoundDirector.play_scene_cue(self, "coins", -12.0)
+				elif action in ["salvage","standard","reveal_relic","scarred_relic"]:
+					SoundDirector.play_scene_cue(self, "metal", -15.0)
+				elif action=="bandages":
+					SoundDirector.play_scene_cue(self, "cloth-hit", -22.0)
+				elif action=="fair":
+					SoundDirector.play_scene_cue(self, "stone-door", -15.0)
+				elif action not in ["leave","passed"]:
+					SoundDirector.play_scene_cue(self, "paper", -18.0)
 		elif previous < MERCHANT_V5.HANDOFF and elapsed >= MERCHANT_V5.HANDOFF:
 			# Exact approved F6 cues, now using the common in-game Ambient bus.
 			# Ledger refusal closes its book; other refusals have no purchase cue.
@@ -414,7 +437,8 @@ func _active_cinematic() -> Node2D:
 	if is_instance_valid(road_v5): return road_v5
 	if is_instance_valid(camp_v5): return camp_v5
 	if is_instance_valid(relic_v5): return relic_v5
-	return ritual_v5 if is_instance_valid(ritual_v5) else null
+	if is_instance_valid(ritual_v5): return ritual_v5
+	return final_v5 if is_instance_valid(final_v5) else null
 
 func duration() -> float:
 	if is_instance_valid(_active_cinematic()):

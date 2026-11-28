@@ -43,7 +43,9 @@
 - [x] Stage remaining five scene-first V5 movies (27 outcomes); 79 contexts / 6,825 checks PASS. [QA](qa/travel_final_v5/README.md).
 - [x] Replace rejected generated final-five plates with original art, exact state layers and close watchman; 79 / 6,539 PASS. [QA](qa/travel_final_v5/source_revision.md).
 - [x] Reframe close-source revision into cleaned continuous V5 staging with registered original NPC/outcome pixels; 79 / 6,530 PASS. [QA](qa/travel_final_v5/polish_revision.md).
-- [ ] Native F6 review of revised final five and separate acceptance of three prior rescue previews; opt in only approved IDs, retain V4 fallback.
+- [x] Player approved the final five after the granary grain/hinged-door polish; production opt-in with V4 fallback. 84 contexts / 2,196 checks, 24 fallback checks, ritual regression 54 / 1,410 PASS. [QA](qa/travel_final_v5/live.md).
+- [ ] Native integrated F5 visual/audio playback review for the approved final five.
+- [ ] Native F6 review and separate acceptance of the three prior rescue previews (Black Altar, Chained Prisoner, Jack); opt in only with approval, retaining V4 fallback.
 
 ## Travel Staging V4
 

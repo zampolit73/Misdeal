@@ -1,3 +1,7 @@
+## Cinematic Travel V5 · approved final five production opt-in
+
+After explicit player acceptance of the last granary revision, opt in precisely unsent_letters, banner_seamstress, false_weights, last_signal and faceless_card. Use actual committed outcome metadata for the first four and retain Batch03 action metadata for Faceless Card; preserve actual party, accepted F6 art/timeline/cues, shared footsteps, pause/skip, single navigation and V4 fallback. Earlier rescue candidates stay staged until separately accepted. No rules, saves or media changes. [QA](qa/travel_final_v5/live.md).
+
 ## Cinematic Travel V5 · balanced final-five reframing
 
 Player rejected both prior wide noisy generation and literal close-up master projection. Use accepted V5 style/scale as benchmark, simplify surrounding geometry and preserve source identity/action detail through local registered original-art masks. Keep wall-side worksites and closer original watchman; original states only, same continuous scene/party/movie timing. New preview asset/profile root `final_polish`; previous variants retained for rollback. No live opt-in until explicit player acceptance.

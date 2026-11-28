@@ -1,3 +1,9 @@
+## Cinematic Travel V5 — approved final five live — 28 Nov 2026
+
+- Activate Unsent Letters, Banner Seamstress, False Weights, Last Signal and Faceless Card in production using the player-approved art, committed outcomes/party, matching F6 audio cues, pause/skip and V4 fallback. Preserve the corrected grain spill and hinged storage.
+- 21/24 V5 movies live; three earlier rescue candidates remain staged for separate acceptance.
+- Godot 4.7.2: 84 contexts / 2,196 checks, 15 missing-profile and 9 missing-gate fallback checks; ritual regression 54 / 1,410 checks; zero failures. Native integrated F5 visual/audio check pending. [QA](docs/qa/travel_final_v5/live.md).
+
 ## Cinematic Travel V5 — granary hinged storage — 28 Nov 2026
 
 - False Weights: source-wood grille swings open on fixed hinge, revealing the in-place torn sack within the original aperture. Preserve source frame, lamp, scale and grain timing; re-register emission to the new sack.

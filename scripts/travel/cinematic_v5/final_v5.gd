@@ -1,5 +1,5 @@
 extends "res://scripts/travel/cinematic_v5/relic_v5.gd"
-## Final five continuous Travel V5 candidates; never implicitly opt into live play.
+## Approved final-five continuous Travel V5; production selects only its explicit allowlist.
 const FINAL_IDS := ["unsent_letters","banner_seamstress","false_weights","last_signal","faceless_card"]
 const FINAL_ROOT := "res://assets/pixel/travel/cinematic_v5/final_polish/"
 const FINAL_PROFILE := "res://resources/travel/cinematic_v5/final_polish.json"
