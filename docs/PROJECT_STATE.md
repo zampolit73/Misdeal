@@ -1,3 +1,7 @@
+## Relic V5 — production opt-in (2026-11-28)
+
+Player accepted all three corrected relic V5 scenes (Debtor Bones, Wizard Tithe, Broken Crown). Production explicit allowlist now includes these three; committed actions and party/Jack, 6.6s playback, shared cues and V4 fallback retained. 13/24 opted in, three rescue candidates still awaiting explicit acceptance, eight unstaged. Production runtime regression not yet executed; F5 verification pending. No gameplay or asset changes.
+
 ## Cinematic Travel V5 · relic wall-side staging correction
 
 Player requested the Debtor Bones worksite against a wall and a smaller Broken Crown. Repainted the integrated debtor plate with a right-wall alcove, re-registered the local hand gesture, tabletop props, lights and hero routes. Crown width 67→43 px (−36%), all derived states and cloth trace reduced. Wizard Tithe unchanged. Godot 4.7.2 isolated 132 contexts / 26,589 checks / zero failures. Native F6 acceptance pending; 10/24 live, six staged, eight unstaged. [Correction QA](qa/travel_relic_v5/alcove_revision.md).

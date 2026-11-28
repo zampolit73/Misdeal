@@ -1,3 +1,7 @@
+## Relic V5 — production opt-in (2026-11-28)
+
+Player accepted all three corrected relic V5 scenes (Debtor Bones, Wizard Tithe, Broken Crown). Production explicit allowlist now includes these three; committed actions and party/Jack, 6.6s playback, shared cues and V4 fallback retained. 13/24 opted in, three rescue candidates still awaiting explicit acceptance, eight unstaged. Production runtime regression not yet executed; F5 verification pending. No gameplay or asset changes.
+
 ## Cinematic Travel V5 - continuous relic cinematic polish - 28 Nov 2026
 
 ## Cinematic Travel V5 — wall-side debtor and smaller crown — 28 Nov 2026

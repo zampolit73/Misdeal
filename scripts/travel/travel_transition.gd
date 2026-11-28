@@ -10,6 +10,8 @@ const FORGE_V5 := preload("res://scripts/travel/cinematic_v5/forge_v5.gd")
 const MERCHANT_V5 := preload("res://scripts/travel/cinematic_v5/merchant_v5.gd")
 const ROAD_V5 := preload("res://scripts/travel/cinematic_v5/road_v5.gd")
 const CAMP_V5 := preload("res://scripts/travel/cinematic_v5/camp_v5.gd")
+const RELIC_V5 := preload("res://scripts/travel/cinematic_v5/relic_v5.gd")
+const LIVE_RELIC_IDS := ["debtor_bones", "wizard_tithe", "broken_crown"]
 # Explicit production allowlist; future F6 candidates are not auto-activated.
 const LIVE_MERCHANT_IDS := ["candle_seller", "blood_ledger", "gravedigger_shop"]
 const LIVE_ROAD_IDS := ["rattling_bridge", "whispering_well", "lost_purse"]
@@ -25,6 +27,7 @@ var forge_v5: Node2D
 var merchant_v5: Node2D
 var road_v5: Node2D
 var camp_v5: Node2D
+var relic_v5: Node2D
 var _cinematic_step := -1
 var data_path := ""
 var data: Resource
@@ -138,7 +141,7 @@ func _ready() -> void:
 func _build_cinematic_v5() -> bool:
 	var id := str(context.get("resolved_card_id", ""))
 	# Only explicitly accepted scene IDs may replace their V4 presentation.
-	if id != "curse_forge" and id not in LIVE_MERCHANT_IDS and id not in LIVE_ROAD_IDS and id not in LIVE_CAMP_IDS: return false
+	if id != "curse_forge" and id not in LIVE_MERCHANT_IDS and id not in LIVE_ROAD_IDS and id not in LIVE_CAMP_IDS and id not in LIVE_RELIC_IDS: return false
 	# Render the authored z-order into one texture. The existing CanvasGroup
 	# can then cross-dissolve it once, keeping captions/skip above the movie.
 	var viewport := SubViewport.new()
@@ -154,6 +157,8 @@ func _build_cinematic_v5() -> bool:
 		film = MERCHANT_V5.new()
 	elif id in LIVE_ROAD_IDS:
 		film = ROAD_V5.new()
+	elif id in LIVE_RELIC_IDS:
+		film = RELIC_V5.new()
 	else:
 		film = CAMP_V5.new()
 	viewport.add_child(film)
@@ -175,10 +180,13 @@ func _build_cinematic_v5() -> bool:
 		merchant_v5 = film
 	elif id in LIVE_ROAD_IDS:
 		road_v5 = film
+	elif id in LIVE_RELIC_IDS:
+		relic_v5 = film
 	else:
 		camp_v5 = film
 	var picture := TextureRect.new()
 	picture.name = "ForgeV5Picture" if id == "curse_forge" else ("MerchantV5Picture" if id in LIVE_MERCHANT_IDS else ("RoadV5Picture" if id in LIVE_ROAD_IDS else "CampV5Picture"))
+	if id in LIVE_RELIC_IDS: picture.name = "RelicV5Picture"
 	picture.texture = viewport.get_texture()
 	picture.size = stage.size
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -302,6 +310,18 @@ func _play_travel_cues(previous: float) -> void:
 					SoundDirector.play_scene_cue(self, "metal", -15.0)
 				elif camp_v5.action in ["repair","ranger","rescue_blood","recruit"]:
 					SoundDirector.play_scene_cue(self, "cloth-hit", -22.0)
+		elif film == relic_v5:
+			if previous < RELIC_V5.DETAIL_IN and elapsed >= RELIC_V5.DETAIL_IN and relic_v5.action.begins_with("gamble"):
+				SoundDirector.play_scene_cue(self, "dice", -13.0)
+			if previous < RELIC_V5.HANDOFF and elapsed >= RELIC_V5.HANDOFF:
+				if relic_v5.action in ["gold", "safe", "gamble_success"]:
+					SoundDirector.play_scene_cue(self, "coins", -12.0)
+				elif relic_v5.action == "break" and relic_v5.scene_id == "debtor_bones":
+					SoundDirector.play_scene_cue(self, "bones", -15.0)
+				elif relic_v5.action in ["break", "melt", "wear", "refuse"]:
+					SoundDirector.play_scene_cue(self, "metal", -15.0)
+				elif relic_v5.action in ["blood", "gamble_failure"]:
+					SoundDirector.play_scene_cue(self, "cloth-hit", -22.0)
 		elif previous < MERCHANT_V5.HANDOFF and elapsed >= MERCHANT_V5.HANDOFF:
 			# Exact approved F6 cues, now using the common in-game Ambient bus.
 			# Ledger refusal closes its book; other refusals have no purchase cue.
@@ -368,7 +388,8 @@ func _active_cinematic() -> Node2D:
 	if is_instance_valid(forge_v5): return forge_v5
 	if is_instance_valid(merchant_v5): return merchant_v5
 	if is_instance_valid(road_v5): return road_v5
-	return camp_v5 if is_instance_valid(camp_v5) else null
+	if is_instance_valid(camp_v5): return camp_v5
+	return relic_v5 if is_instance_valid(relic_v5) else null
 
 func duration() -> float:
 	if is_instance_valid(_active_cinematic()):

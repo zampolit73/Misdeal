@@ -1,3 +1,7 @@
+## Relic V5 — production opt-in (2026-11-28)
+
+Player accepted all three corrected relic V5 scenes (Debtor Bones, Wizard Tithe, Broken Crown). Production explicit allowlist now includes these three; committed actions and party/Jack, 6.6s playback, shared cues and V4 fallback retained. 13/24 opted in, three rescue candidates still awaiting explicit acceptance, eight unstaged. Production runtime regression not yet executed; F5 verification pending. No gameplay or asset changes.
+
 ## Next player check · debtor alcove and smaller crown
 
 Pull main, F6 `scenes/dev/travel_relic_v5_preview.tscn`. Debtor Bones: now at right-hand wall with a free central passage, seated bone-hand gesture and all four dice actions registered to the new table. X twice to Broken Crown: 43px crown, check relative to helmet, all outcomes and pickup. Wizard Tithe unchanged. 132 contexts / 26,589 checks passed in isolated Godot 4.7.2; native visual/audio check pending. Still staged; do not activate any unaccepted IDs.
