@@ -1,3 +1,7 @@
+## Cinematic Travel V5 · Black Altar Mage recovery correction
+
+Player rejected the Mage at the altar. Rescue gold/blood now use six scene-specific cels of the canonical white-haired playable Mage from the opening shot: rest, wake, sit on edge, supported slide, crouch on dais, then rise/step down and join party. Original master/bowl/outcomes, non-recruit actions and other two scenes unchanged. Godot 4.7.2 isolated 128 contexts / 21,419 checks / zero failures; sampled layer composites reviewed, native F6 approval pending. **21/24 live, three staged.** [QA](qa/travel_rescue_v5/altar_recovery.md).
+
 ## Cinematic Travel V5 · last three rescue scenes polished for review
 
 The remaining three staged previews (Black Altar, Chained Prisoner, Jack) retain original art and dedicated living cels. The rescued Mage now catches up on the left exit route; the prison grille swings toward the right hinge using UV-registered original ironwork, for recruit/mentor/chains_relic/chains_empty only. Exact open/closed outcome paintings and previous adult Jack scale retained. Godot 4.7.2: 128 contexts / 21,189 checks / zero failures; offline sampled layer composites reviewed, native F6 motion/audio approval pending. **21/24 live, 3 staged**, no rules/save/routing changes. [QA](qa/travel_rescue_v5/polish.md).

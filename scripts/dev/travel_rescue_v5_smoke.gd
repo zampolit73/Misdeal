@@ -66,11 +66,17 @@ func _run() -> void:
 								_check(info.clip==("attack" if role=="mage" else "kneel"),name+" correct ritual gesture")
 							if info.clip in ["kneel","rise","step_down"]:
 								_check(unit.texture==stage.living_poses[role][info.frame],name+" dedicated living cel")
+							if info.clip=="altar_recovery":
+								_check(id=="black_altar" and role==stage.joining and unit.texture==stage.altar_recovery[info.frame],name+" six dedicated altar poses")
+								_check(info.frame<4 or foot.y>=480.0,name+" no standing on top of altar")
+								if not after: _check(stage.waiting_layer.texture==unit.texture,name+" same Mage from the opening frame")
+							if id=="black_altar" and role==stage.joining and t>=RESCUE.ALTAR_WALK_START:
+								_check(unit.flip_h,name+" exit-facing Mage on the steps")
 							_check(foot.is_finite() and float(info.height)>0 and is_finite(info.height),name+" valid projection")
 							_check(unit.visible==(role in stage.visible_roles),name+" actual actors")
 							_check(absf(unit.position.y+(float(bounds.end.y)-48.0)*unit.scale.y-foot.y)<0.03,name+" authored sole")
 							if not stage.joining.is_empty() and role==stage.joining and after and t<RESCUE.RISE_END:
-								_check(info.clip=="rise",name+" distinct authored recovery poses")
+								_check(info.clip==("altar_recovery" if id=="black_altar" else "rise"),name+" distinct authored recovery poses")
 						if is_instance_valid(stage.jack):
 							_check(stage.jack.visible==("ranger" in stage.visible_roles and (id!="jack" or after)),name+" one companion after rescue")
 							var b := VIS.logical_image(stage.jack.texture).get_used_rect()

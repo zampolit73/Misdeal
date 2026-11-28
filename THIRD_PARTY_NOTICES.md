@@ -99,3 +99,7 @@ Relic V5 debtor alcove and crown scale correction (2026-11-28): project-origin I
 `travel-v5-final-five-continuous`: Misdeal project / ChatGPT, 2026-11-28. Continuous plates, local work/result cels and card/prop atlases from project-only sources. [Recovered source receipts](docs/qa/travel_final_v5/README.md). No new third-party asset or dependency; historical rights audit remains open.
 
 `travel-v5-final-five-source-art-evidence`: Misdeal project / ChatGPT, 2026-11-28. Source-art preview QA composite, existing project art only. [Provenance](docs/qa/travel_final_v5/source_revision.md).
+
+## Project-origin Black Altar recovery poses
+
+Six new local cinematic Mage poses (recruitment only), built-in ImageGen using pinned Misdeal original altar/entry and canonical HD Mage. Source hash, preparation, rights caveat and original rescue proof in [QA](docs/qa/travel_rescue_v5/altar_recovery.md). No external dependency.

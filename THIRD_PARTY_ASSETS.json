@@ -627,6 +627,39 @@
         "assets/pixel/travel/cinematic_v5/final_polish/false_weights/storage_open.webp": "3f2601d9ef204630d42232039367b56ac11de1d526452e0fa556e9cd5a12f4d8",
         "docs/qa/travel_final_v5/door_review.jpg": "e75a9ee3f61e3b1e2f3ca694ab4c9d34cb35bc8b38f7e62e328ceec0f802461b"
       }
+    },
+    {
+      "id": "travel-rescue-v5-polish-review",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / offline Godot layer composition",
+      "revision": "c12dfe1d44a0d1a119ea5664183231677dba9c63",
+      "obtained_on": "2026-11-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Project-only rendered review proof from existing registered assets. No external source; legacy rights audit remains open.",
+      "evidence": "docs/qa/travel_rescue_v5/polish.md",
+      "files": {
+        "docs/qa/travel_rescue_v5/polish_review.jpg": "6ee9977429eca8618790d676ff8c4ac4dee2984adc1a79311914831445041ddc"
+      }
+    },
+    {
+      "id": "travel-altar-recovery-v5",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT localized character pose artwork",
+      "revision": "Black Altar correction from c12dfe1d44a0d1a119ea5664183231677dba9c63",
+      "obtained_on": "2026-11-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Project-origin generation from original Misdeal altar entry and canonical Mage HD cel only, plus registered offline sample proof. No new external asset. Historical original-source rights and generation tool terms review remain open.",
+      "evidence": "docs/qa/travel_rescue_v5/altar_recovery.md",
+      "files": {
+        "assets/pixel/travel/cinematic_v5/rescue_batch/altar_recovery.webp.b64": "7d17d7eef3dad0edaad515341528209468ecdc5dea305b694c6fac3e89ee7ad4",
+        "docs/qa/travel_rescue_v5/altar_recovery_review.jpg": "19fd5180b39132fe1769cd60fbe5cc98f28ea4013eab9db53c64c85600bdb24c"
+      }
     }
   ],
   "release": {

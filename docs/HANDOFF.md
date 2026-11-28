@@ -1,3 +1,7 @@
+## Current next player check · Black Altar corrected Mage
+
+Pull main; F6 `scenes/dev/travel_rescue_v5_preview.tscn` at Black Altar, arrows select rescue blood/gold; R replay. Canonical white-haired Mage now starts reclining and goes through six local cels at exact altar/step anchors, then joins the exit. Review identity, seated edge, supported descent and grounded standing in motion. Chained Prisoner and Jack unchanged; X switches location. 128 / 21,419 checks PASS, offline samples inspected, native F6 approval pending. Still 21/24 live; do not activate any unaccepted IDs. [QA](qa/travel_rescue_v5/altar_recovery.md).
+
 ## Current next player check · last three Travel V5 previews
 
 Pull main and run F6 `scenes/dev/travel_rescue_v5_preview.tscn`. Z/X switches Black Altar / Chained Prisoner / Jack; arrows change legal outcomes; R replay, P pause, H hide HUD, 1/2/3 and Q/E party, J existing companion, M mute. Check Mage joining the left exit, prison grille swinging on its right hinge only in open outcomes, Knight rising before crossing threshold and normal-sized Jack after treatment. Original art, live actor cels and outcome states retained. 128 contexts / 21,189 checks PASS; offline frame samples reviewed, native F6 playback/audio awaiting player acceptance. 21/24 production V5 live; these three remain staged and V4 in F5 until explicitly accepted. Then opt in these IDs with committed Batch03 outcomes and V4 fallback; verify actual Catalog→Router→Transition. No save reset. [QA](qa/travel_rescue_v5/polish.md).

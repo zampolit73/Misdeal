@@ -8,7 +8,11 @@ const IDS := ["black_altar", "chained_prisoner", "jack"]
 const ARRIVAL := 2.45
 const DEPARTURE := 4.02
 const RISE_END := 3.86
-const ALTAR_LAND := 4.55
+const ALTAR_WALK_START := 4.34
+const ALTAR_LAND := 4.66
+const ALTAR_CONTACT := 3.96
+const ALTAR_RECOVERY_ATLAS := "res://assets/pixel/travel/cinematic_v5/rescue_batch/altar_recovery.webp.b64"
+const ALTAR_POSE_TIMES := [0.0, HANDOFF, 3.44, 3.70, ALTAR_CONTACT, 4.16]
 const DOG_JOIN := 5.10
 # The four open-cell outcomes share the exact original open painting.
 # The moving grille samples the closed master itself (no generated overlay).
@@ -47,6 +51,7 @@ var dog_track: Dictionary = {}
 var dog_pose_index := 0
 var iron_gate: Node2D
 var gate_opening := 0.0
+var altar_recovery: Array[Texture2D] = []
 
 static func scene_actions(id: String, party: Array) -> Array[String]:
 	var result: Array[String] = []
@@ -104,6 +109,27 @@ func _load_living_poses() -> bool:
 	living_poses = decoded
 	return true
 
+func _load_altar_recovery() -> bool:
+	if altar_recovery.size() == 6: return true
+	if not FileAccess.file_exists(ALTAR_RECOVERY_ATLAS): return false
+	var atlas := Image.new()
+	if atlas.load_webp_from_buffer(Marshalls.base64_to_raw(FileAccess.get_file_as_string(ALTAR_RECOVERY_ATLAS).strip_edges())) != OK: return false
+	if atlas.get_size() != Vector2i(864,576): return false
+	var decoded: Array[Texture2D] = []
+	for i in 6:
+		var detail := atlas.get_region(Rect2i((i%3)*288,(i/3)*288,288,288))
+		if detail.get_used_rect().size == Vector2i.ZERO: return false
+		var logical := detail.duplicate() as Image
+		logical.resize(96,96,Image.INTERPOLATE_LANCZOS)
+		decoded.append(VIS._texture(detail,ImageTexture.create_from_image(logical)))
+	altar_recovery = decoded
+	return true
+
+func _altar_pose(t: float) -> int:
+	for i in range(ALTAR_POSE_TIMES.size()-1,0,-1):
+		if t >= float(ALTAR_POSE_TIMES[i]): return i
+	return 0
+
 func configure_scene(id: String, party: Array, resolved_action: String, has_jack := false) -> bool:
 	available = false
 	var state := CATALOG.action_for(id, resolved_action, party)
@@ -118,6 +144,8 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	roles.assign(party)
 	order.assign(roles)
 	joining = str(state.party).substr(1) if str(state.party).begins_with("+") and id != "jack" else ""
+	if id == "black_altar" and joining == "mage":
+		if not _load_altar_recovery() or profile.get("recovery_anchors",[]).size()!=6: return false
 	action_role = "ranger" if id == "jack" else (action if action in roles else "")
 	if not action_role.is_empty():
 		order.erase(action_role)
@@ -156,8 +184,14 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	if id == "chained_prisoner" and action in GATE_OPEN_ACTIONS:
 		_build_iron_gate(texture)
 	if not joining.is_empty() or str(state.party).ends_with(" lost") or id == "jack":
-		waiting_layer = _layer(str(scene_data.phases.entry), 3)
-		if waiting_layer == null: return false
+		if scene_id == "black_altar" and joining == "mage":
+			# Match the actual playable Mage from the opening shot, not an
+			# unrelated dark-haired painted stand-in. No second body on the altar.
+			waiting_layer = _sprite(altar_recovery[0],world,3,Vector2.ZERO)
+			waiting_layer.texture_filter = VIS.filter_for(waiting_layer.texture)
+		else:
+			waiting_layer = _layer(str(scene_data.phases.entry), 3)
+			if waiting_layer == null: return false
 	if id == "jack" and action == "recruited":
 		treatment_layer = _layer(str(scene_data.phases.treatment), 4)
 		if treatment_layer == null: return false
@@ -282,12 +316,15 @@ func _route(role: String) -> Dictionary:
 func _hero_foot(time: float, role: String) -> Vector2:
 	if role == joining:
 		var path := _points(profile.join)
-		if time <= RISE_END: return path[0]
 		if scene_id == "black_altar":
+			# Recline and sit at the table edge, lower to the upper dais,
+			# regain balance there, then walk the existing two stone steps.
+			if time < ALTAR_WALK_START:
+				return _p(profile.recovery_anchors[_altar_pose(time)])
 			if time < ALTAR_LAND:
-				# Step across the front edge, lower onto the dais, then descend.
-				return _path(path.slice(0,5), smoothstep(RISE_END, ALTAR_LAND, time))
-			return _path(path.slice(4), smoothstep(ALTAR_LAND, DURATION, time))
+				return _path(path.slice(0,3), smoothstep(ALTAR_WALK_START,ALTAR_LAND,time))
+			return _path(path.slice(2), smoothstep(ALTAR_LAND,DURATION,time))
+		if time <= RISE_END: return path[0]
 		return _path(path, smoothstep(RISE_END, DURATION, time))
 	var route: Dictionary = routes[role]
 	if time < ARRIVAL:
@@ -342,13 +379,13 @@ func _place_hero(role: String, t: float) -> void:
 	# Dedicated living poses are independent of the combat animation library.
 	# A planted kneel and a supported rise retain the physical limb lengths.
 	var pose_index := -1
-	if role == joining and t >= HANDOFF and t < RISE_END:
+	var altar_pose := role == joining and scene_id == "black_altar" and t < ALTAR_WALK_START
+	if altar_pose:
+		clip = "altar_recovery"
+		pose_index = _altar_pose(t)
+	elif role == joining and t >= HANDOFF and t < RISE_END:
 		clip = "rise"
 		pose_index = 2 if t < HANDOFF+0.23 else (3 if t < RISE_END-0.15 else 0)
-	elif role == joining and scene_id == "black_altar" and t >= RISE_END and t < ALTAR_LAND:
-		if t >= 4.11 and t < 4.43:
-			clip = "step_down"
-			pose_index = 1
 	elif role == action_role and t > ARRIVAL+0.11 and t < HANDOFF+0.45 and action not in ["passed","leave","abandon"]:
 		if role == "mage":
 			# Preserve the previously authored staff-cast, not a defeat pose.
@@ -362,7 +399,7 @@ func _place_hero(role: String, t: float) -> void:
 	var factor := height / float(rear_heights[role] if rear and pose_index < 0 else walk_heights[role])
 	if pose_index >= 0:
 		frame = pose_index
-		actor.texture = living_poses[role][pose_index]
+		actor.texture = altar_recovery[pose_index] if altar_pose else living_poses[role][pose_index]
 		actor.texture_filter = VIS.filter_for(actor.texture)
 	else:
 		actor.texture = set.get_frame_texture("walk", 0) if rear and clip == "idle" else set.get_frame_texture(clip, frame)
@@ -371,13 +408,21 @@ func _place_hero(role: String, t: float) -> void:
 	actor.position = foot - Vector2(0,(float(bounds.end.y)-48.0)*factor)
 	actor.scale = Vector2.ONE*factor
 	# Hold the action-facing orientation when velocity drops to zero.
-	actor.flip_h = facing.x < -0.5 if moving or t > DEPARTURE else false
+	actor.flip_h = false if altar_pose else (facing.x < -0.5 if moving or t > DEPARTURE else false)
+	# On the altar steps his movement is mostly along the depth axis. Keep
+	# his exit-facing side rather than turn toward the wall for one stride.
+	if scene_id == "black_altar" and role == joining and not altar_pose:
+		actor.flip_h = true
 	actor.visible = present
 	actor.z_index = 30+int(foot.y)
 	actor.modulate = Color(0.88,0.82,0.78) if scene_id == "black_altar" else (Color(0.94,0.86,0.78) if scene_id == "chained_prisoner" else Color(0.94,0.92,0.89))
 	shade.position = foot
 	shade.scale = Vector2(height*0.55/64.0,height*0.10/20.0)
-	shade.visible = present and not (role == joining and scene_id == "black_altar" and t < ALTAR_LAND)
+	shade.visible = present and not (role == joining and scene_id == "black_altar" and t < ALTAR_CONTACT)
+	if altar_pose and t < HANDOFF:
+		waiting_layer.position = actor.position
+		waiting_layer.scale = actor.scale
+		waiting_layer.modulate = actor.modulate
 	party_feet[role] = foot
 	current_frame[role] = {"clip":clip,"frame":frame,"phase":phase,"foot":foot,"height":height}
 	if present: visible_roles.append(role)

@@ -46,6 +46,7 @@
 - [x] Player approved the final five after the granary grain/hinged-door polish; production opt-in with V4 fallback. 84 contexts / 2,196 checks, 24 fallback checks, ritual regression 54 / 1,410 PASS. [QA](qa/travel_final_v5/live.md).
 - [ ] Native integrated F5 visual/audio playback review for the approved final five.
 - [x] Finish the final three staged rescue movies using source ironwork hinge animation, joined Mage exit and preserved adult Jack; 128 contexts / 21,189 checks PASS. [QA](qa/travel_rescue_v5/polish.md).
+- [x] Correct the rejected Black Altar Mage with canonical same-character recovery cels and grounded descent; 128 contexts / 21,419 checks PASS. [QA](qa/travel_rescue_v5/altar_recovery.md).
 - [ ] Native F6 review and separate acceptance of the three prior rescue previews (Black Altar, Chained Prisoner, Jack); opt in only with approval, retaining V4 fallback.
 
 ## Travel Staging V4

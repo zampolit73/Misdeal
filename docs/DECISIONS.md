@@ -1,3 +1,7 @@
+## Cinematic Travel V5 · Black Altar recovery identity
+
+For the two Mage recruitment outcomes only, remove the discontinuity between dark-haired entry and canonical white-haired playable Mage; use same actor identity throughout, with six source-guided living recovery poses and grounded physical descent before standing. Preserve original scene/other state art, group exit, source-detail walk and 6.6s duration; no change to choices, party effects or live routing.
+
 ## Cinematic Travel V5 · rescue preview finishing pass
 
 Retain source paintings and existing living poses for the last three V5 candidates. Extend only rescued Mage's exit path to the actual party lane; animate original prison ironwork as a right-hinged registered leaf between the committed handoff and the end of the rise, retaining the exact existing terminal overlay. Only the four existing open-cell outcomes open the grille. Jack retains the adult-size standing reference, all original outcome metadata remains intact. No opt-in until explicit player approval.

@@ -1,3 +1,6 @@
+## Travel V5 · Black Altar recovery poses
+`assets/pixel/travel/cinematic_v5/rescue_batch/altar_recovery.webp.b64`: six 288px native-detail pose cels (96px logical) for the same playable Mage reclining, waking, sitting, sliding down, crouching and standing on dais. Only the two rescue outcomes use this local animation. Original master, card art and other scenes unchanged. [Provenance/QA](qa/travel_rescue_v5/altar_recovery.md).
+
 ## Travel V5 · granary hinged storage
 Three local assets in `final_polish/false_weights/`: `storage_gate.webp` (source-timber transparent grille), `storage_gate_occlusion.webp` (original jamb/scale), `storage_open.webp` (only the registered original aperture interior; local ImageGen edit). Previous storage layer and plate intact. [Provenance/QA](qa/travel_final_v5/polish_revision.md).
 

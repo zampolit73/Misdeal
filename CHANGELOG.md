@@ -1,3 +1,8 @@
+## Cinematic Travel V5 — Black Altar Mage recovery — 29 Nov 2026
+
+- Replace generic upright tableau recovery only on rescue_blood/rescue_gold with six local poses of canonical Mage: recline, wake, sit, slide, crouch on upper step, stand, then use existing walking route. Same character from the opening frame; no standing on altar.
+- 128 contexts / 21,419 checks PASS. Other rescue scenes and production routing unchanged. [QA](docs/qa/travel_rescue_v5/altar_recovery.md).
+
 ## Cinematic Travel V5 — last three rescue previews — 29 Nov 2026
 
 - Black Altar: released Mage descends and catches up with the party on the left exit lane.
