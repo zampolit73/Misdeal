@@ -40,7 +40,8 @@
 - [x] Stage Bone Tax, Moon Seal and Echo Crypt as continuous scene-first V5 movies (17 outcomes); 51 contexts / 3,967 checks PASS. [QA](qa/travel_ritual_v5/README.md).
 - [x] Player approved ritual/crypt batch; production opt-in for three IDs with V4 fallback; 54 contexts / 1,410 checks + 9 fallback, relic regression 39 / 1,020 PASS.
 - [ ] Native integrated F5 playback review for Bone Tax, Moon Seal and Echo Crypt; prior rescue batch remains staged.
-- [ ] Apply the approved scene-first V5 direction to five remaining unstaged scenes in coherent batches; preserve the original art identity, actual outcomes and V4 fallback. No automatic scene conversion.
+- [x] Stage remaining five scene-first V5 movies (27 outcomes); 79 contexts / 6,825 checks PASS. [QA](qa/travel_final_v5/README.md).
+- [ ] Native F6 review for final five and separate acceptance of three prior rescue previews; opt in only approved IDs, retain V4 fallback.
 
 ## Travel Staging V4
 

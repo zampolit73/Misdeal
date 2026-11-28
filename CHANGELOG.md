@@ -1,3 +1,8 @@
+## Cinematic Travel V5 — final five staged — 28 Nov 2026
+
+- Add Posthouse, Seamstress, Granary, Signal and Faceless Card continuous previews, 27 committed outcomes, original bone pigeon and scene-registered local action cels. All 15 faceless face/reward states cross-checked against original outcome art.
+- Godot 4.7.2: 79 contexts / 6,825 checks, zero failures. Eight staged, 16/24 live; native F6 approval pending. Keep production allowlist, rules, saves and card art unchanged. [QA](docs/qa/travel_final_v5/README.md).
+
 ## Cinematic Travel V5 — approved ritual/crypt opt-in — 28 Nov 2026
 
 - Player approved Bone Tax, Moon Seal and Echo Crypt. Activate only these three IDs, all 17 committed outcomes, matching cinematic cue beats, real party/Jack, pause/skip and one-shot Table navigation; V4 fallback retained.

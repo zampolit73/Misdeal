@@ -1,3 +1,7 @@
+## Travel V5 · final five continuous scenes
+
+`assets/pixel/travel/cinematic_v5/final_batch/`: five 1280×720 continuous generated plates, five localized motion/result patches, shared 192px-cell props, card face and original card reward atlases. Reuse original source-detail characters, 20-cel bone pigeon, beak anchors and previously approved cinematic shaders/audio. No original card or V4 replacement. Preview only. [Source receipts and QA](qa/travel_final_v5/README.md).
+
 ## Travel V5 · gate toll, moon seal and echo crypt
 
 `assets/pixel/travel/cinematic_v5/ritual_batch/`: three integrated generated 1280×720 continuous plates, two 201×327 registered guard patches, two 220×281 door patches, eight independently repainted 192px-cell props in a 768×384 atlas. Source-detail project heroes and adult Jack, previous standing gestures and scene shaders reused. Preview-only; original Batch03 card/scene sources intact. [Provenance](qa/travel_ritual_v5/README.md).

@@ -86,7 +86,7 @@ func _configure_continuous(id: String, party: Array, resolved_action: String, ha
 	roles.assign(party)
 	order.assign(roles)
 	joining = ""
-	action_role = "" if action=="leave" else order[0]
+	action_role = "" if _pass_through() else order[0]
 	jack_present = has_jack and "ranger" in roles
 	if is_instance_valid(world): world.free()
 	world = Node2D.new()
@@ -155,10 +155,14 @@ func _configure_continuous(id: String, party: Array, resolved_action: String, ha
 	seek(0.0)
 	return true
 
+## Scene families may map an existing pass action without changing its ID.
+func _pass_through() -> bool:
+	return action=="leave"
+
 func _route(role: String) -> Dictionary:
 	var rank := order.find(role)
 	var start := _p(profile.entry)+_p(profile.entry_spacing)*rank
-	if action=="leave":
+	if _pass_through():
 		var road := _points(profile.road)
 		road[0]=start
 		return {"road":road}
@@ -176,7 +180,7 @@ func _route(role: String) -> Dictionary:
 func _hero_foot(t: float, role: String) -> Vector2:
 	var rank := order.find(role)
 	var route: Dictionary = routes[role]
-	if action=="leave":
+	if _pass_through():
 		return _path(route.road,clampf(t/DURATION*(1.0-rank*0.16),0.0,1.0))
 	if t<ARRIVAL: return _path(route["in"],smoothstep(0.0,ARRIVAL,t))
 	var reversed := bool(profile.exit_reversed)
@@ -195,7 +199,7 @@ func _camera(t: float) -> Transform2D:
 	# A modest continuous dolly: the whole scene, everyone and all objects share
 	# one transform. No second painting, change of perspective or fullscreen cut.
 	var e := smoothstep(0.50,ARRIVAL+0.25,t)*(1.0-smoothstep(RELIC_DEPART,6.35,t))
-	if action=="leave": e *= 0.24
+	if _pass_through(): e *= 0.24
 	var zoom := 1.014+e*float(profile.get("zoom",0.145))
 	var focus := Vector2(640,360).lerp(_p(profile.focus),e*0.78)
 	return Transform2D(0,Vector2.ONE*zoom,0,Vector2(clampf(640-focus.x*zoom,1280-1280*zoom,0),clampf(360-focus.y*zoom,720-720*zoom,0)))
@@ -230,9 +234,9 @@ func _place_hero(role: String, t: float) -> void:
 	var phase := V3.phase(tracks[role],t,float(order.find(role))*0.53)
 	var facing := velocity
 	if not moving:
-		if t<RELIC_DEPART and action!="leave": facing=_p(profile.look_at)-foot
+		if t<RELIC_DEPART and not _pass_through(): facing=_p(profile.look_at)-foot
 		else: facing=foot-_hero_foot(maxf(0.0,t-0.32),role)
-	var rear := moving and velocity.y < -absf(velocity.x)*0.54 and (t>=HANDOFF or action=="leave")
+	var rear := moving and velocity.y < -absf(velocity.x)*0.54 and (t>=HANDOFF or _pass_through())
 	var set: SpriteFrames = rear_frames[role] if rear else side_frames[role]
 	var clip := "walk" if moving else "idle"
 	var frame := int(phase)%6 if moving else int(t*2.4)%4
@@ -266,7 +270,7 @@ func seek(time: float) -> void:
 	var t := elapsed
 	world.visible=true
 	world.transform=_camera(t)
-	var gesture := 0.0 if action=="leave" else smoothstep(2.47,2.79,t)*(1.0-smoothstep(3.35,3.88,t))
+	var gesture := 0.0 if _pass_through() else smoothstep(2.47,2.79,t)*(1.0-smoothstep(3.35,3.88,t))
 	var mat := plate.material as ShaderMaterial
 	mat.set_shader_parameter("elapsed",t)
 	mat.set_shader_parameter("gesture",gesture*0.24)

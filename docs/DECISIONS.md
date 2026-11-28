@@ -1,3 +1,7 @@
+## Cinematic Travel V5 · final five preview scope
+
+Preserve all original Final Five/Batch03 outcomes and original location identities. Single continuous plate, human-scale wall-side workstations, localized state cels, existing bone pigeon with beak registration, original Faceless Card result props. Extend the shared continuous renderer with a default-equivalent pass-through predicate; only the preview family treats 'passed' as a non-interaction. No new production IDs until explicit player acceptance; rules and save data untouched. [QA](qa/travel_final_v5/README.md).
+
 ## Cinematic Travel V5 · approved toll, moon seal and echo crypt opt-in
 
 After explicit player approval, add only bone_tax, moon_seal and echo_crypt to the production allowlist. Preserve their exact continuous approved art and timing, use the committed Batch03 action and real party/Jack, match preview cue samples and gain via the existing Ambient bus, retain skip/pause, one navigation and V4 fallback. No gameplay or media change. Other candidate scenes remain opt-in separately. [QA](qa/travel_ritual_v5/live.md).

@@ -1,3 +1,7 @@
+## Cinematic Travel V5 · final five staged
+
+Recovered and completed the previous five-location work: Unsent Letters, Banner Seamstress, False Weights, Last Signal and Faceless Card. Continuous 6.6s human-scale movies, original bone pigeon, sewing/warehouse/signal state cels and all 15 exact faceless card outcomes (27 total). Shared HD party, adult Jack, scene-local audio, pass-through behavior. **16/24 live, eight staged, zero unstaged.** Godot 4.7.2 isolated 79 contexts / 6,825 checks, zero failures; player native F6 visual/audio review pending. Preserve earlier three rescue candidates and all production V4 fallbacks. No gameplay, saves or card art changes. [QA](qa/travel_final_v5/README.md).
+
 ## Cinematic Travel V5 · approved toll, moon seal and echo crypt live
 
 Player explicitly accepted the three ritual/crypt previews on 2026-11-28. Enabled Bone Tax, Moon Seal and Echo Crypt through the production router, preserving all 17 committed outcomes, real party/Jack, 6.6s timeline, matching scene-specific cues, skip/pause and V4 fallback. **16/24 live, three earlier rescue candidates staged, five unstaged.** Godot 4.7.2 isolated production smoke 54 contexts / 1,410 checks, 9 missing-profile checks, prior relic regression 39 / 1,020; no failures. Native integrated F5 visual/audio check pending. No gameplay, saves or asset changes. [QA](qa/travel_ritual_v5/live.md).

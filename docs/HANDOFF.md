@@ -1,3 +1,7 @@
+## Next player check · final five Travel V5 previews
+
+Pull main, F6 `scenes/dev/travel_final_v5_preview.tscn`. Z/X Posthouse / Seamstress / Granary / Signal / Faceless Card; arrows outcome; 1/2/3 and Q/E party, J Jack, R replay, P pause, H hide HUD, M audio. Check pigeon carries one letter, cut vs intact standard, warehouse actually opens with sacks and spilled grain, signal bowl disappears only on salvage, and card faces/rewards (including rare variants). 79 contexts / 6,825 checks PASS; native F6 motion/audio and proportions awaiting user acceptance. **16/24 live, eight staged, zero unstaged.** Earlier Black Altar, Chained Prisoner and Jack still await separate acceptance. Only opt in explicitly accepted scenes; never alter actual rules or saves. [QA and provenance](qa/travel_final_v5/README.md).
+
 ## Next step · approved ritual/crypt live; finish remaining five Travel scenes
 
 Player accepted the new three previews. Pull main; normal F5 Bone Tax, Moon Seal and Echo Crypt now use the approved V5 films after their actual choices. Check cues, skip and return to Table; F6 `scenes/dev/travel_ritual_v5_preview.tscn` remains the review reference. 16/24 live, three previously staged rescue candidates (Black Altar, Chained Prisoner, Jack) still awaiting explicit acceptance, five unstaged. Continue with remaining unstaged locations; keep rescue V4 until accepted. Isolated production router checks PASS, integrated F5 visual/audio check pending. [QA](qa/travel_ritual_v5/live.md).

@@ -95,3 +95,5 @@ Relic V5 debtor alcove and crown scale correction (2026-11-28): project-origin I
 ## Project-origin ritual and crypt V5
 
 `travel-v5-ritual-crypt-continuous`: Misdeal project / ChatGPT, 2026-11-28. Continuous plates, registered guard/door motion and local props from existing project references. [Source receipts](docs/qa/travel_ritual_v5/README.md). No new third-party asset or dependency; historical rights review remains open.
+
+`travel-v5-final-five-continuous`: Misdeal project / ChatGPT, 2026-11-28. Continuous plates, local work/result cels and card/prop atlases from project-only sources. [Recovered source receipts](docs/qa/travel_final_v5/README.md). No new third-party asset or dependency; historical rights audit remains open.
