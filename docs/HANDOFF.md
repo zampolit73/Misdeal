@@ -1,3 +1,7 @@
+## Current visual review · Squad dossier redesign (options only)
+
+Player asked to revisit the old D413/D414 dossier after the integrated boss audit. Three full-size design mockups, [1 Hero / 2 Chronicle / 3 Three Fates](qa/squad_dossier_redesign_v4/README.md), use actual approved portraits, icon kit and screenshot values, no production changes. Wait for choice, implement selected layout in native Godot with all RunState data, signals, tooltips, focus/empty/filled/recruited/lost states intact. Then native visual check at 1280×720. Existing Act I recruitment inversion diagnosis remains pending below.
+
 ## Current next task · Act I recruitment inversion diagnosis
 
 Current main includes corrected HP preview and two isolated QA drivers. Recruitment-first actual routes: Knight/Ranger/Mage all reached XIII with trio/duo/trio but lost both attempts. 27 real production boss fixtures (18 Assault bare/equipped and 9 Staged equipped): 1 win, equipped solo Ranger; bare solo 3/3 entered phase II vs 0/3 each duo/trio. Stage improvements alone did not remove disparity. See [evidence and exact commands](qa/act1_recruitment_boss_2026_11_29/README.md). No gameplay change authorized. Next smallest comparison: deployment/backline spread and phase-II targets, then an isolated experimental duo/trio compensation alternative, validate representative ordinary tier-II fight too. Keep viable solo; propose smallest data change only after evidence, preserve art and approved mechanics. Native human F5, save/resume, 12+ additional independent routes for tuning decision remain open.
