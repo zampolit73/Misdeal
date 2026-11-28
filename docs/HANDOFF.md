@@ -1,6 +1,6 @@
-## Current visual review · Squad dossier redesign (options only)
+## Current visual review · Squad dossier Codex integrated
 
-Player asked to revisit the old D413/D414 dossier after the integrated boss audit. Three full-size design mockups, [1 Hero / 2 Chronicle / 3 Three Fates](qa/squad_dossier_redesign_v4/README.md), use actual approved portraits, icon kit and screenshot values, no production changes. Wait for choice, implement selected layout in native Godot with all RunState data, signals, tooltips, focus/empty/filled/recruited/lost states intact. Then native visual check at 1280×720. Existing Act I recruitment inversion diagnosis remains pending below.
+Player approved the exact open-book reference after further Chronicle variants. The production dossier now uses the new blank book, preserved original portraits and live controls in the accepted layout. See [reference and evidence](qa/squad_dossier_codex/README.md). Next player F5 check: open Отряд, inspect all three selections, actual recruited heroes and relic/development details; visual approval of native layout still pending. Godot 4.7.2 isolated fixture only, no full project checkout/graphical render in this session. Full license inventory needs the pinned Git history. Resume the pending Act I diagnosis after the visual review.
 
 ## Current next task · Act I recruitment inversion diagnosis
 

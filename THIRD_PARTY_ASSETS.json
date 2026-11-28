@@ -677,6 +677,23 @@
         "assets/pixel/travel/cinematic_v5/road_batch/well_mage_recovery.webp.b64": "2e3e68585ea5826de74f8468754c263cc4a1f3617f78d78b101b8489b9a75376",
         "docs/qa/travel_road_v5/well_mage_review.jpg": "34f37488d8692f5c134f956e91427f01564cd8b52f49e3024658f738d51b3b35"
       }
+    },
+    {
+      "id": "squad-dossier-codex",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT ImageGen original concept and localized UI background edit",
+      "revision": "Codex selected by player from Misdeal dossier concepts; base 5c3c38b1b220614d2d6d94fa630f3fd1e92821e2",
+      "obtained_on": "2026-11-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Project-only references and original generated book artwork; no new third-party materials. User-selected design; source and hashes documented. Legacy reference and generation tool terms remain release review items.",
+      "evidence": "docs/qa/squad_dossier_codex/README.md",
+      "files": {
+        "assets/pixel/ui/squad_dossier_codex/book.webp": "2c19f9a8ea61c4ba2d3c3d824dd8aca1c565eef785850c5fe9f3446ec5d60c64",
+        "docs/qa/squad_dossier_codex/approved_reference.webp": "84a02a58e6d21c9f686592b85534f07e53b1f9b85bc3cadbfa416d693f54b55a"
+      }
     }
   ],
   "release": {

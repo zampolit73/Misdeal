@@ -8,6 +8,8 @@ const SQUAD_DOSSIER_V3 := preload("res://scripts/ui/squad_dossier_v3.gd")
 const DOSSIER_ART := preload("res://scripts/ui/squad_dossier_d413.gd")
 const DOSSIER_REFERENCE := preload("res://scripts/ui/squad_dossier_d414.gd")
 
+const DOSSIER_CODEX := preload("res://scripts/ui/squad_dossier_codex.gd")
+
 const ROLE_PORTRAIT_PATHS := SQUAD_DOSSIER_V3.PORTRAITS
 
 @onready var dim: ColorRect = $Dim
@@ -33,6 +35,7 @@ func _ready() -> void:
 	SQUAD_DOSSIER_V3.apply(self)
 	DOSSIER_ART.apply(self)
 	DOSSIER_REFERENCE.apply(self)
+	DOSSIER_CODEX.apply(self)
 	if RunState.has_chosen_protagonist():
 		current_role = RunState.protagonist_role
 
@@ -197,6 +200,7 @@ func _refresh_hero() -> void:
 		relics_label.text = "[color=#756b68]Реликвии не назначаются героям вне отряда.[/color]"
 		SQUAD_DOSSIER_V3.refresh_details(self, current_role, false)
 		DOSSIER_REFERENCE.refresh(self, current_role, false)
+		DOSSIER_CODEX.refresh(self, current_role, false)
 		return
 
 	portrait.modulate = Color.WHITE
@@ -217,6 +221,7 @@ func _refresh_hero() -> void:
 	relics_label.text = _build_relics_text(current_role)
 	SQUAD_DOSSIER_V3.refresh_details(self, current_role, true)
 	DOSSIER_REFERENCE.refresh(self, current_role, true)
+	DOSSIER_CODEX.refresh(self, current_role, true)
 
 func _build_stats_text(stats: Dictionary, role: String) -> String:
 	var lines: Array[String] = []

@@ -1,3 +1,8 @@
+## Squad dossier — open-book Codex — 29 Nov 2026
+
+- Implement the player-selected dark, gold-edged open-book composition with real tab controls, original portraits, actual effective/base statistics, three live progression/relic positions and all existing descriptions/party modifiers. Preserve all gameplay and save behavior.
+- Isolated Godot 4.7.2 scene fixture: 580 checks, zero failures; missing-book fallback PASS. Native F5 review and full license inventory pending. [Reference and evidence](docs/qa/squad_dossier_codex/README.md).
+
 ## Act I — recruitment-focused control and XIII comparison — 29 Nov 2026
 
 - Added opt-in recruitment-first policy to actual New Game route driver and isolated matched XIII battle fixture for bare/equipped/default/staged inputs. Three natural non-solo routes reach XII then lose XIII; 27/27 matched fixtures complete, one equipped solo Ranger win. Evidence supports investigation of recruitment difficulty inversion; not a balance certification.

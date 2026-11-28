@@ -1,3 +1,7 @@
+## Squad dossier · Codex book plate
+
+`assets/pixel/ui/squad_dossier_codex/book.webp` — text-free 1280×720 generated open-book background from the player's selected project reference, no character/relic art in the plate. D413 portraits and gilded frames, D414 icons and existing reliquary illustrations remain live layers. [QA, source hashes and rights review](qa/squad_dossier_codex/README.md).
+
 ## Travel V5 · Whispering Well canonical Mage (approved and live)
 `assets/pixel/travel/cinematic_v5/road_batch/well_mage_recovery.webp.b64`: six 288px native-detail cels of the accepted Altar Mage gripping the existing lip, lifting himself, swinging his legs and recovering on the path. Production and preview select these cels for both rescue outcomes and leave_lost (reuse the rim-grip cel sinking behind the original stone rim); original art preserved. [QA/provenance](qa/travel_road_v5/well_mage.md).
 

@@ -107,3 +107,7 @@ Six new local cinematic Mage poses (recruitment only), built-in ImageGen using p
 ## Project-origin Whispering Well Mage recovery poses
 
 Six new local cinematic Mage poses for the two recruitment outcomes, built-in ImageGen using original Well and approved canonical Mage references. [Source hashes, preparation and rights review](docs/qa/travel_road_v5/well_mage.md). No external dependency.
+
+## Project-origin Squad dossier Codex
+
+`squad-dossier-codex`: Misdeal project / ChatGPT ImageGen, 2026-11-29. Open-book concept selected by player, blank book painting and resized QA reference. No external art or dependency. [Source hash and rights review](docs/qa/squad_dossier_codex/README.md).
