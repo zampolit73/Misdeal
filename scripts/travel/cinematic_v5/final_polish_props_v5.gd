@@ -2,7 +2,9 @@ extends "res://scripts/travel/cinematic_v5/final_source_props_v5.gd"
 ## Registered local original-art overlays on the five newly framed plates.
 const POLISH := ROOT+"cinematic_v5/final_polish/"
 const GRAIN := preload("res://scripts/travel/cinematic_v5/granary_grain_v5.gd")
+const STORAGE := preload("res://scripts/travel/cinematic_v5/granary_storage_v5.gd")
 var grain_spill: Node2D
+var storage_door: Node2D
 
 func _registered(key: String, file: String) -> bool:
 	return _layer(key,POLISH+id+"/"+file+".webp",Vector2.ZERO,Vector2.ONE)!=null
@@ -35,8 +37,15 @@ func build(scene_id: String, resolved_action: String, data: Dictionary, _shadow:
 			reaction.scissors.position=(Vector2(246,410)-reaction.position)/reaction.scale
 			reaction.rolls.position=(Vector2(180,445)-reaction.position)/reaction.scale
 		"false_weights":
-			for key in ["source_scarecrows","storage_fair","ledger_fair","floor_fair","bribe_silence"]:
+			for key in ["source_scarecrows","ledger_fair","floor_fair","bribe_silence","storage_gate_occlusion"]:
 				if not _registered(key,key): return false
+			if not _registered("storage_fair","storage_open"): return false
+			var gate_tex := _tex(POLISH+id+"/storage_gate.webp")
+			if gate_tex==null: return false
+			storage_door=STORAGE.new()
+			storage_door.name="StorageDoor"
+			add_child(storage_door)
+			storage_door.build(gate_tex,layers.storage_fair,layers.storage_gate_occlusion)
 			if action=="fair":
 				grain_spill=GRAIN.new()
 				grain_spill.name="GrainSpill"
@@ -78,8 +87,9 @@ func seek(t: float, _hand: Vector2) -> void:
 			reaction.update_time(maxf(0.0,t-IMPACT+0.95))
 		"false_weights":
 			layers.source_scarecrows.visible=true
-			for key in ["storage_fair","ledger_fair","floor_fair"]:
+			for key in ["ledger_fair","floor_fair"]:
 				layers[key].visible=resolved and action=="fair"
+			storage_door.seek(t,action=="fair")
 			layers.bribe_silence.visible=resolved and action=="silence"
 			if is_instance_valid(grain_spill): grain_spill.seek(t-IMPACT)
 		"last_signal":

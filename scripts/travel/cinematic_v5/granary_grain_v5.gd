@@ -54,7 +54,7 @@ func seek(age: float) -> void:
 				"alpha":smoothstep(arrival,arrival+0.14,age)*0.86})
 	if age>=0.0 and age<2.62:
 		# A slightly fanned, gravity-driven pour from the actual torn sack
-		# (x=433,y=290). Kernels pass over the shelf lip and disappear into
+		# (x=445,y=300). Kernels pass over the shelf lip and disappear into
 		# the narrow gap behind the counter; the scarecrow is never painted over.
 		for i in 168:
 			var born := AIR_EMIT*(float(i)+_unit(i,1))/168.0
@@ -62,8 +62,8 @@ func seek(age: float) -> void:
 			var u := (age-born)/life
 			if u<0.0 or u>=1.0: continue
 			var spread := _unit(i,3)-0.5
-			var x := 433.0+35.0*(1.0-pow(1.0-u,3.0))+spread*lerpf(8.0,12.0,u)
-			var y := 289.0+145.0*u*u+11.0*u+(_unit(i,4)-0.5)*4.0
+			var x := 445.0+23.0*(1.0-pow(1.0-u,3.0))+spread*lerpf(8.0,12.0,u)
+			var y := 300.0+134.0*u*u+11.0*u+(_unit(i,4)-0.5)*4.0
 			# Keep the vertical fall inside the free slot, left of the straw
 			# bodies, and soften it as it drops behind the counter.
 			x=minf(x,474.0)

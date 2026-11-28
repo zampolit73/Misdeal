@@ -1,3 +1,8 @@
+## Cinematic Travel V5 — granary hinged storage — 28 Nov 2026
+
+- False Weights: source-wood grille swings open on fixed hinge, revealing the in-place torn sack within the original aperture. Preserve source frame, lamp, scale and grain timing; re-register emission to the new sack.
+- Godot 4.7.2: 79 contexts / 6,938 checks, zero failures. No other scene or live routing changes.
+
 ## Cinematic Travel V5 — granary grain motion — 28 Nov 2026
 
 - False Weights/fair: animate the source sack spill through the shelf gap, ground-side bounce and rolling, gradual source trail reveal and settled scatter; no changes to other outcomes or scenes.

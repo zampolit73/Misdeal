@@ -1,3 +1,6 @@
+## Cinematic Travel V5 · Granary hinged storage
+Player accepted grain motion and requested door/aperture integration. False Weights uses an actual hinged source-material grille and a local registered interior repaint confined behind the unchanged original frame, lantern, shelf and balance. Grain emission origin follows the new sack; previous grain timing retained. Other films unchanged. 79 / 6,938 checks, zero failures. Native F6 review pending; 16/24 live and eight staged.
+
 ## Cinematic Travel V5 · Granary grain motion
 Player requested the grain pour polish after the five reframed previews. Only False Weights/fair now uses deterministic local falling grains, low rolling/bounce, and progressive reveal of the source trail, with a settled end state. Other four films and non-fair outcomes unchanged. Headless 79 / 6,650 checks / 0 failures; native F6 visual review pending. Still 16/24 live and eight staged.
 

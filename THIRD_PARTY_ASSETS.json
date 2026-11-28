@@ -608,6 +608,25 @@
       "files": {
         "shaders/travel_granary_grain.gdshader": "45c8e0c539adac81a5b8c5e5cb69c8f6b2622257259c1104a0e325ec951478b0"
       }
+    },
+    {
+      "id": "travel-granary-hinged-storage-v5",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT localized artwork and deterministic source-material registration",
+      "revision": "door follow-up from 46659373e86372b6c23cdb49afc6210ddb543e7f",
+      "obtained_on": "2026-11-28",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Project-origin only: local edit from existing project art, original wood/foreground source crops, offline sampled composition. No external media. Historical rights review remains open.",
+      "evidence": "docs/qa/travel_final_v5/polish_revision.md",
+      "files": {
+        "assets/pixel/travel/cinematic_v5/final_polish/false_weights/storage_gate.webp": "9b9ca15679fb8ea02d086670c1d454bb4f630c36ceb65956e333889f56e83e69",
+        "assets/pixel/travel/cinematic_v5/final_polish/false_weights/storage_gate_occlusion.webp": "7ee71663f3e30f5bd07dc7fb6b90934492286ae4d1675362637ef5d9aee245e5",
+        "assets/pixel/travel/cinematic_v5/final_polish/false_weights/storage_open.webp": "3f2601d9ef204630d42232039367b56ac11de1d526452e0fa556e9cd5a12f4d8",
+        "docs/qa/travel_final_v5/door_review.jpg": "e75a9ee3f61e3b1e2f3ca694ab4c9d34cb35bc8b38f7e62e328ceec0f802461b"
+      }
     }
   ],
   "release": {

@@ -1,3 +1,6 @@
+## Travel V5 · granary hinged storage
+Three local assets in `final_polish/false_weights/`: `storage_gate.webp` (source-timber transparent grille), `storage_gate_occlusion.webp` (original jamb/scale), `storage_open.webp` (only the registered original aperture interior; local ImageGen edit). Previous storage layer and plate intact. [Provenance/QA](qa/travel_final_v5/polish_revision.md).
+
 ## Travel V5 · final-five continuous visual polish
 
 `assets/pixel/travel/cinematic_v5/final_polish/`: five independent 1280×720 plates based on project masters and accepted V5 art references, registered original-source alpha regions for granary queue, fair/bribe, cloth/hand state, guard salvage and paper result. Original bird and exact card result textures reused directly. Replaces preview projection only; prior art retained. [Provenance and QA](qa/travel_final_v5/polish_revision.md).

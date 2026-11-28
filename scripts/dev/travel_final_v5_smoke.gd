@@ -66,8 +66,19 @@ func _run() -> void:
 								_check(_visible(stage,"station_"+state)==(state==(action if after else "passed")),context+" exact source station state")
 						"false_weights":
 							_check(_visible(stage,"source_scarecrows"),context+" original registered scarecrow pixels")
-							for key in ["storage_fair","ledger_fair","floor_fair"]:
+							for key in ["ledger_fair","floor_fair"]:
 								_check(_visible(stage,key)==(after and action=="fair"),context+" actual sacks/ledger/spilled grain")
+							var door: Node2D=stage.transactions.storage_door
+							_check(is_instance_valid(door) and door.gate.polygon.size()==4,context+" hinged grille")
+							_check(door.gate.polygon[0]==door.HINGE_TOP and door.gate.polygon[3]==door.HINGE_BOTTOM,context+" fixed door hinge")
+							_check(_visible(stage,"storage_fair")==(action=="fair" and t>door.INTERIOR_START),context+" open sack behind grille")
+							_check(_visible(stage,"storage_gate_occlusion"),context+" original frame and scale occlusion")
+							if action!="fair" or t<door.OPEN_START:
+								_check(door.opening==0.0 and door.interior_alpha==0.0,context+" store remains closed")
+							elif t>=door.OPEN_END:
+								_check(door.opening==1.0 and door.interior_alpha==1.0 and door.gate.polygon[1].x<door.HINGE_TOP.x,context+" fully open gate visible")
+							else:
+								_check(door.opening>0.0 and door.opening<1.0,context+" actual hinged motion")
 							_check(_visible(stage,"bribe_silence")==(after and action=="silence"),context+" original payment")
 							var spill: Node2D=stage.transactions.grain_spill
 							_check(is_instance_valid(spill)==(action=="fair"),context+" spill only on opened storage")
@@ -93,10 +104,10 @@ func _run() -> void:
 				if id=="false_weights" and action=="fair":
 					stage.seek(4.2)
 					var spill: Node2D=stage.transactions.grain_spill
-					var snapshot: Array=[spill.airborne.duplicate(true),spill.rolling.duplicate(true),spill.floor_progress,spill.settled_connector.duplicate(true)]
+					var snapshot: Array=[spill.airborne.duplicate(true),spill.rolling.duplicate(true),spill.floor_progress,spill.settled_connector.duplicate(true),stage.transactions.storage_door.gate.polygon.duplicate()]
 					stage.seek(6.6)
 					stage.seek(4.2)
-					_check(snapshot==[spill.airborne,spill.rolling,spill.floor_progress,spill.settled_connector],context+" deterministic spill on rewind")
+					_check(snapshot==[spill.airborne,spill.rolling,spill.floor_progress,spill.settled_connector,stage.transactions.storage_door.gate.polygon],context+" deterministic spill and gate on rewind")
 				stage.seek(0)
 				_check(stage.party_feet==initial and not stage.prop_changed,context+" deterministic replay")
 	_check(not stage.configure_scene("unsent_letters",["knight"],"leave"),"reject invalid action")
