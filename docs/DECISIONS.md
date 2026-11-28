@@ -1,3 +1,7 @@
+## Cinematic Travel V5 · approved relic opt-in and next continuous batch
+
+After explicit player approval, add only Debtor Bones, Wizard Tithe and Broken Crown to the live allowlist. New toll/altar/crypt movies reuse the existing continuous-scene projection/layering and registered physical local gestures; use one shared base, no cutaways, scene-specific profiles and props, validate exact Batch03 actions. Preview only until approved. No alteration to rule data; keep V4 fallback. [QA](qa/travel_ritual_v5/README.md).
+
 ## Cinematic Travel V5 · logical worksite placement and relic scale
 
 The player explicitly rejected the debtor sitting in the middle of the dungeon and a crown larger than the helmet. Put the entire debtor workstation in an architectural alcove, not just translate a detached sprite; keep the central passage free and re-register every local effect. Use 43px crown width and proportionally derived prop states, matching human-scale gear. No change to campaign or relic rules.

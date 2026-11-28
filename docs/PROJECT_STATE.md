@@ -1,6 +1,6 @@
-## Relic V5 — production opt-in (2026-11-28)
+## Cinematic Travel V5 · relics live, ritual and crypt staged
 
-Player accepted all three corrected relic V5 scenes (Debtor Bones, Wizard Tithe, Broken Crown). Production explicit allowlist now includes these three; committed actions and party/Jack, 6.6s playback, shared cues and V4 fallback retained. 13/24 opted in, three rescue candidates still awaiting explicit acceptance, eight unstaged. Production runtime regression not yet executed; F5 verification pending. No gameplay or asset changes.
+Player accepted corrected Debtor Bones, Wizard Tithe and Broken Crown; enabled precisely those IDs in production (12 committed outcomes, actual party/Jack, matching accepted cues, V4 fallback). **13/24 live, six staged (three rescue and three new ritual/crypt), five unstaged.** New continuous Bone Tax, Moon Seal and Echo Crypt preview: three human-scale plates, two guard poses, two door poses and eight prop cels, 17 exact action IDs, shared HD actors and adult Jack, scene-local sound and grounding. Godot 4.7.2 isolated 39 live contexts / 1,020 checks + 9 fallback checks; 51 new preview contexts / 3,967 checks; zero failures. Native F6 review of new three pending. No changes to rules, saves or card art. [Live QA](qa/travel_relic_v5/live.md), [new preview QA](qa/travel_ritual_v5/README.md).
 
 ## Cinematic Travel V5 · relic wall-side staging correction
 

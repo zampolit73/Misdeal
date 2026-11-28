@@ -71,10 +71,16 @@ func _make_reflection(key: String) -> void:
 func configure_scene(id: String, party: Array, resolved_action: String, has_jack := false) -> bool:
 	available = false
 	if resolved_action not in relic_actions(id,party): return false
-	if not FileAccess.file_exists(RELIC_PROFILE) or not _load_gestures(): return false
+	if not FileAccess.file_exists(RELIC_PROFILE): return false
 	var json: Variant = JSON.parse_string(FileAccess.get_file_as_string(RELIC_PROFILE))
 	if not json is Dictionary or not json.has(id): return false
-	profile = json[id]
+	return _configure_continuous(id,party,resolved_action,has_jack,json[id],RELIC_ROOT,PROP)
+
+# Shared continuous-world stage; scene families supply their own exact
+# action validator, profile, asset root and local prop renderer.
+func _configure_continuous(id: String, party: Array, resolved_action: String, has_jack: bool, data: Dictionary, asset_root: String, props_script: Script) -> bool:
+	if not _load_gestures(): return false
+	profile = data
 	scene_id = id
 	action = resolved_action
 	roles.assign(party)
@@ -97,7 +103,7 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 		dict.clear()
 	visible_roles.clear()
 	dog_track.clear()
-	var texture := _cached(RELIC_ROOT+id+"/plate.webp",Vector2(1280,720))
+	var texture := _cached(asset_root+id+"/plate.webp",Vector2(1280,720))
 	if texture==null: return false
 	plate = _sprite(texture,world,0,Vector2.ZERO,false)
 	plate.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -111,12 +117,12 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	plate.material = mat
 	if profile.has("npc_rect"):
 		var rect := _mask("npc_rect")
-		var patch := _cached(RELIC_ROOT+id+"/npc_gesture.webp",Vector2(rect.z,rect.w))
+		var patch := _cached(asset_root+id+"/npc_gesture.webp",Vector2(rect.z,rect.w))
 		if patch==null: return false
 		npc_patch = _sprite(patch,world,1,Vector2(rect.x,rect.y),false)
 		npc_patch.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	shadow_texture = _make_shadow()
-	transactions = PROP.new()
+	transactions = props_script.new()
 	transactions.name = "LocalTransactions"
 	world.add_child(transactions)
 	if not transactions.build(id,action,profile,shadow_texture): return false
@@ -190,7 +196,7 @@ func _camera(t: float) -> Transform2D:
 	# one transform. No second painting, change of perspective or fullscreen cut.
 	var e := smoothstep(0.50,ARRIVAL+0.25,t)*(1.0-smoothstep(RELIC_DEPART,6.35,t))
 	if action=="leave": e *= 0.24
-	var zoom := 1.014+e*0.145
+	var zoom := 1.014+e*float(profile.get("zoom",0.145))
 	var focus := Vector2(640,360).lerp(_p(profile.focus),e*0.78)
 	return Transform2D(0,Vector2.ONE*zoom,0,Vector2(clampf(640-focus.x*zoom,1280-1280*zoom,0),clampf(360-focus.y*zoom,720-720*zoom,0)))
 

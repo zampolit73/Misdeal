@@ -489,6 +489,30 @@
         "docs/qa/travel_relic_v5/polish_samples.jpg": "53ea2c5d6cc6bf10ebadcb3330ceaf67091c8dcfcb49ec1c9798dad3001273f4",
         "docs/qa/travel_relic_v5/alcove_samples.jpg": "5c8b0741e69bd5c356776b1b3d0b4928b0d023ee1a832e2a4531661163794239"
       }
+    },
+    {
+      "id": "travel-v5-ritual-crypt-continuous",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT generated from project references and deterministic preparation",
+      "revision": "ritual-crypt-v5-01 from c9fdbeff5c0c88b597333b930d03e5f5ee438a12",
+      "obtained_on": "2026-11-28",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Project-only development origin: three integrated wide plates, four local registered motion patches, eight local props and offline QA evidence. No external images or dependencies; historical source and tool rights audit remains open for distribution.",
+      "evidence": "docs/qa/travel_ritual_v5/README.md",
+      "files": {
+        "assets/pixel/travel/cinematic_v5/ritual_batch/bone_tax/npc_gesture.webp": "3c49431a35f61a2eecc6e68d61bd2698328d8dae6c7a88be520485127d058865",
+        "assets/pixel/travel/cinematic_v5/ritual_batch/bone_tax/plate.webp": "698cca1c72d3eee565bcf5c7e4971e320e3154ab4450a0473b5323633a6beafc",
+        "assets/pixel/travel/cinematic_v5/ritual_batch/bone_tax/resolved.webp": "ef239f792aa1d6bd284914d317d0ee006e39d707c1cc199599b07bbe18c3541c",
+        "assets/pixel/travel/cinematic_v5/ritual_batch/echo_crypt/middle.webp": "4991be9b382a3014b437baf4c0efec606d993c0b80ed0b26f822ec2328854d3b",
+        "assets/pixel/travel/cinematic_v5/ritual_batch/echo_crypt/plate.webp": "300bd4fe7453d4ceb4b9ced6346eabb83ef0253073e7c524b9c973a49fb2a343",
+        "assets/pixel/travel/cinematic_v5/ritual_batch/echo_crypt/resolved.webp": "0d36d881eb1f57c3b7812d9c809d8d9f43a7809f894b00949281f9a8a9181cde",
+        "assets/pixel/travel/cinematic_v5/ritual_batch/moon_seal/plate.webp": "74a09de6dd9ccfc97fe765309fbc4ff9fc03748104cef8d18e3c8c90be54f5f9",
+        "assets/pixel/travel/cinematic_v5/ritual_batch/props.webp": "c0b642e1b7b8ef00154f8359809c733bae604ac9628e77822c77735c33ea657a",
+        "docs/qa/travel_ritual_v5/samples.jpg": "22c0c50c44294a1c132c337345ac3e47f7e50ec68b6121ba9897c0b300347032"
+      }
     }
   ],
   "release": {

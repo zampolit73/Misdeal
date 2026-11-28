@@ -91,3 +91,7 @@ upstream license verbatim in the original license file rather than
 reconstructing it from this summary.
 
 Relic V5 debtor alcove and crown scale correction (2026-11-28): project-origin ImageGen edits of pinned Misdeal plate and hand crop; local authored shader and sampled frame proof. [Correction origin and rights review](docs/qa/travel_relic_v5/alcove_revision.md). No external new asset or dependency.
+
+## Project-origin ritual and crypt V5
+
+`travel-v5-ritual-crypt-continuous`: Misdeal project / ChatGPT, 2026-11-28. Continuous plates, registered guard/door motion and local props from existing project references. [Source receipts](docs/qa/travel_ritual_v5/README.md). No new third-party asset or dependency; historical rights review remains open.

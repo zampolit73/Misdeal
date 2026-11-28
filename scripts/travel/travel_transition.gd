@@ -11,11 +11,11 @@ const MERCHANT_V5 := preload("res://scripts/travel/cinematic_v5/merchant_v5.gd")
 const ROAD_V5 := preload("res://scripts/travel/cinematic_v5/road_v5.gd")
 const CAMP_V5 := preload("res://scripts/travel/cinematic_v5/camp_v5.gd")
 const RELIC_V5 := preload("res://scripts/travel/cinematic_v5/relic_v5.gd")
-const LIVE_RELIC_IDS := ["debtor_bones", "wizard_tithe", "broken_crown"]
 # Explicit production allowlist; future F6 candidates are not auto-activated.
 const LIVE_MERCHANT_IDS := ["candle_seller", "blood_ledger", "gravedigger_shop"]
 const LIVE_ROAD_IDS := ["rattling_bridge", "whispering_well", "lost_purse"]
 const LIVE_CAMP_IDS := ["last_camp", "ash_rest", "borrowed_boots"]
+const LIVE_RELIC_IDS := ["debtor_bones", "wizard_tithe", "broken_crown"]
 const WALK_FPS := 6.5
 const BODY_SPEED := 20.0
 static var _soles: Dictionary = {}
@@ -157,10 +157,10 @@ func _build_cinematic_v5() -> bool:
 		film = MERCHANT_V5.new()
 	elif id in LIVE_ROAD_IDS:
 		film = ROAD_V5.new()
-	elif id in LIVE_RELIC_IDS:
-		film = RELIC_V5.new()
-	else:
+	elif id in LIVE_CAMP_IDS:
 		film = CAMP_V5.new()
+	else:
+		film = RELIC_V5.new()
 	viewport.add_child(film)
 	var roles: Array = context.get("party_roles", [])
 	var action := str(context.get("visual_action", ""))
@@ -180,13 +180,13 @@ func _build_cinematic_v5() -> bool:
 		merchant_v5 = film
 	elif id in LIVE_ROAD_IDS:
 		road_v5 = film
-	elif id in LIVE_RELIC_IDS:
-		relic_v5 = film
-	else:
+	elif id in LIVE_CAMP_IDS:
 		camp_v5 = film
+	else:
+		relic_v5 = film
+		SoundDirector.play_scene_cue(self, "dungeon" if id=="debtor_bones" else "wind", -26.0, 1.0, RELIC_V5.DURATION)
 	var picture := TextureRect.new()
-	picture.name = "ForgeV5Picture" if id == "curse_forge" else ("MerchantV5Picture" if id in LIVE_MERCHANT_IDS else ("RoadV5Picture" if id in LIVE_ROAD_IDS else "CampV5Picture"))
-	if id in LIVE_RELIC_IDS: picture.name = "RelicV5Picture"
+	picture.name = "ForgeV5Picture" if id == "curse_forge" else ("MerchantV5Picture" if id in LIVE_MERCHANT_IDS else ("RoadV5Picture" if id in LIVE_ROAD_IDS else ("CampV5Picture" if id in LIVE_CAMP_IDS else "RelicV5Picture")))
 	picture.texture = viewport.get_texture()
 	picture.size = stage.size
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -311,16 +311,17 @@ func _play_travel_cues(previous: float) -> void:
 				elif camp_v5.action in ["repair","ranger","rescue_blood","recruit"]:
 					SoundDirector.play_scene_cue(self, "cloth-hit", -22.0)
 		elif film == relic_v5:
+			# Same beats and samples as the accepted continuous relic preview.
 			if previous < RELIC_V5.DETAIL_IN and elapsed >= RELIC_V5.DETAIL_IN and relic_v5.action.begins_with("gamble"):
 				SoundDirector.play_scene_cue(self, "dice", -13.0)
 			if previous < RELIC_V5.HANDOFF and elapsed >= RELIC_V5.HANDOFF:
-				if relic_v5.action in ["gold", "safe", "gamble_success"]:
+				if relic_v5.action in ["gold","safe","gamble_success"]:
 					SoundDirector.play_scene_cue(self, "coins", -12.0)
-				elif relic_v5.action == "break" and relic_v5.scene_id == "debtor_bones":
+				elif relic_v5.action=="break" and relic_v5.scene_id=="debtor_bones":
 					SoundDirector.play_scene_cue(self, "bones", -15.0)
-				elif relic_v5.action in ["break", "melt", "wear", "refuse"]:
+				elif relic_v5.action in ["break","melt","wear","refuse"]:
 					SoundDirector.play_scene_cue(self, "metal", -15.0)
-				elif relic_v5.action in ["blood", "gamble_failure"]:
+				elif relic_v5.action in ["blood","gamble_failure"]:
 					SoundDirector.play_scene_cue(self, "cloth-hit", -22.0)
 		elif previous < MERCHANT_V5.HANDOFF and elapsed >= MERCHANT_V5.HANDOFF:
 			# Exact approved F6 cues, now using the common in-game Ambient bus.
