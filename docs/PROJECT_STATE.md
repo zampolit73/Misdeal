@@ -1,3 +1,7 @@
+## Cinematic Travel V5 · last three rescue scenes polished for review
+
+The remaining three staged previews (Black Altar, Chained Prisoner, Jack) retain original art and dedicated living cels. The rescued Mage now catches up on the left exit route; the prison grille swings toward the right hinge using UV-registered original ironwork, for recruit/mentor/chains_relic/chains_empty only. Exact open/closed outcome paintings and previous adult Jack scale retained. Godot 4.7.2: 128 contexts / 21,189 checks / zero failures; offline sampled layer composites reviewed, native F6 motion/audio approval pending. **21/24 live, 3 staged**, no rules/save/routing changes. [QA](qa/travel_rescue_v5/polish.md).
+
 ## Cinematic Travel V5 · approved final five live
 
 Player explicitly accepted the final-five visuals after the granary door revision on 2026-11-28. Unsent Letters, Banner Seamstress, False Weights, Last Signal and Faceless Card now play in production using their approved continuous scenes, actual committed outcomes and party, exact F6 action cues, 6.6s timing, pause/skip and V4 fallback. **21/24 live; three earlier rescue candidates (Black Altar, Chained Prisoner, Jack) remain staged, pending separate acceptance; zero unstaged.** Godot 4.7.2 isolated production smoke: 84 contexts / 2,196 checks; 15 missing-profile + 9 missing-storage-gate fallback checks; prior ritual regression 54 / 1,410; zero failures. Native integrated F5 visual/audio playback pending. No gameplay, saves or new media changes. [QA](qa/travel_final_v5/live.md).

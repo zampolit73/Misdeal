@@ -1,3 +1,9 @@
+## Cinematic Travel V5 — last three rescue previews — 29 Nov 2026
+
+- Black Altar: released Mage descends and catches up with the party on the left exit lane.
+- Chained Prisoner: source-art iron grille swings on fixed right hinge for recruit/mentor/both chains outcomes; exact existing open/closed states retained. Jack's dedicated living poses and adult scale retained.
+- Godot 4.7.2: 128 contexts / 21,189 checks, zero failures; offline frame samples reviewed. Native F6 acceptance pending. Production stays 21/24 V5. [QA](docs/qa/travel_rescue_v5/polish.md).
+
 ## Cinematic Travel V5 — approved final five live — 28 Nov 2026
 
 - Activate Unsent Letters, Banner Seamstress, False Weights, Last Signal and Faceless Card in production using the player-approved art, committed outcomes/party, matching F6 audio cues, pause/skip and V4 fallback. Preserve the corrected grain spill and hinged storage.

@@ -10,6 +10,11 @@ const DEPARTURE := 4.02
 const RISE_END := 3.86
 const ALTAR_LAND := 4.55
 const DOG_JOIN := 5.10
+# The four open-cell outcomes share the exact original open painting.
+# The moving grille samples the closed master itself (no generated overlay).
+const GATE_OPEN_ACTIONS := ["recruit", "mentor", "chains_relic", "chains_empty"]
+const GATE_OPEN_END := 3.86
+const GATE_HINGE_X := 1128.0
 # Standing head-to-ground stature, not the tallest mid-stride bounding box.
 # At the shelter the original 69-pixel-wide idle silhouette projects to 115 px,
 # matching the existing painted animal (114 px). The same scale follows him.
@@ -40,6 +45,8 @@ var dog_height := 0.0
 var dog_clip := "idle"
 var dog_track: Dictionary = {}
 var dog_pose_index := 0
+var iron_gate: Node2D
+var gate_opening := 0.0
 
 static func scene_actions(id: String, party: Array) -> Array[String]:
 	var result: Array[String] = []
@@ -127,6 +134,8 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	world.name = "RescueWorld"
 	add_child(world)
 	waiting_layer = null
+	iron_gate = null
+	gate_opening = 0.0
 	state_layer = null
 	treatment_layer = null
 	jack = null
@@ -144,6 +153,8 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	if not str(state.overlay).is_empty():
 		state_layer = _layer(str(state.overlay), 2)
 		if state_layer == null: return false
+	if id == "chained_prisoner" and action in GATE_OPEN_ACTIONS:
+		_build_iron_gate(texture)
 	if not joining.is_empty() or str(state.party).ends_with(" lost") or id == "jack":
 		waiting_layer = _layer(str(scene_data.phases.entry), 3)
 		if waiting_layer == null: return false
@@ -182,6 +193,53 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	available = true
 	seek(0.0)
 	return true
+
+# Registered ironwork strips from the approved closed-cell master. Their
+# UVs are the original pixel coordinates, so no new raster painting or
+# opaque rectangle is carried with the leaf. Frame/hinge/lantern stay in the
+# settled outcome plate. Transform the strips together toward the right jamb.
+func _gate_strip(texture: Texture2D, points: Array) -> void:
+	var strip := Polygon2D.new()
+	strip.polygon = PackedVector2Array(points)
+	strip.uv = strip.polygon
+	strip.texture = texture
+	strip.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	strip.antialiased = true
+	iron_gate.add_child(strip)
+
+func _build_iron_gate(texture: Texture2D) -> void:
+	iron_gate = Node2D.new()
+	iron_gate.name = "SourceIronGrille"
+	# The kneeling prisoner is behind the leaf; the approaching visitor is
+	# on the corridor side. This is the threshold's existing depth plane.
+	iron_gate.z_index = 610
+	world.add_child(iron_gate)
+	# The arched transom and fixed hinge post are part of the station,
+	# not the rectangular hinged leaf.
+	for bar in [[527,538],[573,585],[625,637],[679,692],[735,747],[793,805],[852,866],[916,930],[980,996],[1046,1061],[1115,1127]]:
+		var x := float(bar[0])
+		var r := float(bar[1])
+		var top := 161.0 - (x-527.0)*0.142
+		var bottom := 551.0 + (x-527.0)*0.059
+		_gate_strip(texture,[Vector2(x,top),Vector2(r,top-2.0),Vector2(r,bottom+4.0),Vector2(x,bottom+3.0)])
+	for points in [
+		[Vector2(529,147),Vector2(1126,63),Vector2(1126,78),Vector2(528,161)],
+		[Vector2(526,258),Vector2(1127,212),Vector2(1127,229),Vector2(526,274)],
+		[Vector2(526,538),Vector2(1127,574),Vector2(1127,590),Vector2(526,554)]
+	]:
+		_gate_strip(texture,points)
+	iron_gate.hide()
+
+func _seek_iron_gate(t: float) -> void:
+	if not is_instance_valid(iron_gate): return
+	gate_opening = smoothstep(HANDOFF,GATE_OPEN_END,t)
+	iron_gate.visible = t >= HANDOFF and t < GATE_OPEN_END
+	# Right hinge is fixed; slight downward perspective as the leaf swings
+	# toward the corridor. At the end use the exact source open-edge painting.
+	var angle := gate_opening*deg_to_rad(86.0)
+	var scale_x := cos(angle)
+	var slope := -0.045*sin(angle)
+	iron_gate.transform = Transform2D(Vector2(scale_x,slope),Vector2(0.0,1.0),Vector2(GATE_HINGE_X*(1.0-scale_x),-GATE_HINGE_X*slope))
 
 func _ppm(y: float) -> float:
 	return maxf(1.0, (y - float(profile.horizon)) * float(profile.ppm_per_y))
@@ -312,7 +370,8 @@ func _place_hero(role: String, t: float) -> void:
 	var bounds := VIS.logical_image(actor.texture).get_used_rect()
 	actor.position = foot - Vector2(0,(float(bounds.end.y)-48.0)*factor)
 	actor.scale = Vector2.ONE*factor
-	actor.flip_h = facing.x < -0.5
+	# Hold the action-facing orientation when velocity drops to zero.
+	actor.flip_h = facing.x < -0.5 if moving or t > DEPARTURE else false
 	actor.visible = present
 	actor.z_index = 30+int(foot.y)
 	actor.modulate = Color(0.88,0.82,0.78) if scene_id == "black_altar" else (Color(0.94,0.86,0.78) if scene_id == "chained_prisoner" else Color(0.94,0.92,0.89))
@@ -360,13 +419,14 @@ func seek(time: float) -> void:
 	# Never show a painted recruit and the matching live one together.
 	if is_instance_valid(state_layer):
 		state_layer.visible = after
-		# The cell opening is a clean cut, not transparent bars on the freed knight.
+		# The original open-cell state is the clean interior behind the moving grille.
 		state_layer.modulate.a = 1.0 if scene_id == "chained_prisoner" or is_instance_valid(waiting_layer) else smoothstep(HANDOFF,HANDOFF+0.18,t)
 	if is_instance_valid(waiting_layer):
 		waiting_layer.visible = not after
 		if is_instance_valid(treatment_layer):
 			waiting_layer.visible = t < ARRIVAL
 			treatment_layer.visible = t >= ARRIVAL and not after
+	_seek_iron_gate(t)
 	visible_roles.clear()
 	for role in order: _place_hero(role,t)
 	if is_instance_valid(jack): _place_dog(t)

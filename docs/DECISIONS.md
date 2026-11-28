@@ -1,3 +1,7 @@
+## Cinematic Travel V5 · rescue preview finishing pass
+
+Retain source paintings and existing living poses for the last three V5 candidates. Extend only rescued Mage's exit path to the actual party lane; animate original prison ironwork as a right-hinged registered leaf between the committed handoff and the end of the rise, retaining the exact existing terminal overlay. Only the four existing open-cell outcomes open the grille. Jack retains the adult-size standing reference, all original outcome metadata remains intact. No opt-in until explicit player approval.
+
 ## Cinematic Travel V5 · approved final five production opt-in
 
 After explicit player acceptance of the last granary revision, opt in precisely unsent_letters, banner_seamstress, false_weights, last_signal and faceless_card. Use actual committed outcome metadata for the first four and retain Batch03 action metadata for Faceless Card; preserve actual party, accepted F6 art/timeline/cues, shared footsteps, pause/skip, single navigation and V4 fallback. Earlier rescue candidates stay staged until separately accepted. No rules, saves or media changes. [QA](qa/travel_final_v5/live.md).

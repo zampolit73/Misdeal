@@ -29,6 +29,20 @@ func _run() -> void:
 					_check(stage.actors.size()==party.size() and stage.roles==party,name+" actual party")
 					_check(is_instance_valid(stage.jack)==(action=="recruited" if id=="jack" else companion),name+" authoritative Jack")
 					var initial := stage.party_feet.duplicate()
+					var opens: bool = id=="chained_prisoner" and action in RESCUE.GATE_OPEN_ACTIONS
+					_check(is_instance_valid(stage.iron_gate)==opens,name+" gate only for original open-cell outcomes")
+					if opens:
+						stage.seek(RESCUE.HANDOFF)
+						_check(stage.iron_gate.visible and stage.gate_opening==0.0,name+" original closed geometry begins opening")
+						stage.seek((RESCUE.HANDOFF+RESCUE.GATE_OPEN_END)*0.5)
+						var halfway: Transform2D = stage.iron_gate.transform
+						var pivot := Vector2(RESCUE.GATE_HINGE_X,325.0)
+						_check(stage.iron_gate.visible and stage.gate_opening>0.0 and stage.gate_opening<1.0,name+" non-instant hinge motion")
+						_check((halfway*pivot).distance_to(pivot)<0.01 and halfway.x.x<1.0,name+" fixed right hinge")
+						stage.seek(RESCUE.GATE_OPEN_END)
+						_check(not stage.iron_gate.visible and stage.gate_opening==1.0,name+" exact settled source open state")
+						stage.seek(0.0)
+						_check(not stage.iron_gate.visible and stage.gate_opening==0.0,name+" rewind restores closed source plate")
 					for t in [0.0,1.2,2.44,2.82,3.21,3.22,3.55,3.87,4.25,4.55,5.12,6.6]:
 						stage.seek(t)
 						var after: bool = t>=RESCUE.HANDOFF
@@ -71,6 +85,8 @@ func _run() -> void:
 							if id=="jack" and after and t<RESCUE.RISE_END:
 								_check(stage.dog_clip=="rise",name+" dog rising poses")
 					stage.seek(6.6)
+					if id=="black_altar" and not stage.joining.is_empty():
+						_check(stage.party_feet[stage.joining].x-stage.party_feet[stage.order[0]].x<150.0,name+" rescued Mage joins exit lane")
 					for role in party:
 						if id=="jack":
 							_check(stage.party_feet[role].x>initial[role].x,name+" forward progression")
