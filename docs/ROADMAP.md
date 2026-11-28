@@ -142,7 +142,9 @@
 
 - [x] Inspect current `main`, real RunState/Battle/planning, historical diagnostics and boss phase variants; record known-versus-untested boundaries.
 - [x] Publish [auditable F5/F6 playtest matrix](ACT1_GAMEPLAY_AUDIT_2026-11-19.md) with recording fields, QA cases, triage and safeguards.
-- [ ] Execute at least three **real** F5 runs (Knight/Ranger/Mage), targeted fixed-condition comparisons and boss XIII route; collect empirical findings.
+- [x] Automated first-pass production-scene control routes for Knight/Ranger/Mage; two reached XIII, Ranger won; all reached real RunEnd. [Evidence](qa/act1_control_2026_11_29/README.md).
+- [ ] Correct effective HP price clarity identified by Well gift, preserving rules.
+- [ ] Execute at least three **real** human F5 runs (Knight/Ranger/Mage), targeted fixed-condition comparisons and boss XIII route; collect empirical findings.
 - [ ] Review evidence, prioritize reproducible P0/P1/P2 observations and agree on smallest corrections before touching gameplay.
 
 ## Next focus — full Act 1 playability audit (2026-11-19)

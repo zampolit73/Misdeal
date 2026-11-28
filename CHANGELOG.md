@@ -1,3 +1,8 @@
+## Act I — initial integrated control-run evidence — 29 Nov 2026
+
+- Add isolated production-scene control runner and three actual outcome logs, all 3 RunEnd states reached: Ranger victory XIII, Knight defeat XIII, Mage defeat IX; 13 fights, 24 V5 event visits across 16 locations.
+- Prioritize actual effective HP price clarity based on Mage Well gift (176→66); no production mechanics or art changed. Native player F5 and matched balance testing pending. [Evidence](docs/qa/act1_control_2026_11_29/README.md).
+
 ## Cinematic Travel V5 — final Well approval; 24/24 live — 29 Nov 2026
 
 - Enable the accepted canonical Well Mage for rescue_blood, rescue_gold and leave_lost in the production Road renderer. Retain all other outcomes, original art, cue/timing/party behavior and V4 fallback.
