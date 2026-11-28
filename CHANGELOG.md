@@ -1,3 +1,8 @@
+## Cinematic Travel V5 — final five continuous visual polish — 28 Nov 2026
+
+- Reframe five locations against accepted continuous V5 art direction; registered original granary scarecrow head/torso and quartermaster pixels, station state regions, original close watchman and moved basket, bone pigeon, and original 15 Faceless Card states. Clean walkable routes and coherent scale.
+- Godot 4.7.2: 79 preview contexts / 6,530 checks; live ritual 54 / 1,410 and relic 39 / 1,020; zero failures. Native F6 review pending. No live routing, rules, saves, or card illustration changes. [QA](docs/qa/travel_final_v5/polish_revision.md).
+
 ## Cinematic Travel V5 — final five source-art revision — 28 Nov 2026
 
 - Revert the five regenerated continuous plates to exact project source art and original outcomes; restore original granary scarecrows/quartermaster and close watchman. Original three salvage cels, station layers, pigeon and 15 Faceless Card result paintings retain their identity.

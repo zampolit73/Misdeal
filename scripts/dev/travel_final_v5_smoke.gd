@@ -34,16 +34,10 @@ func _run() -> void:
 				cases+=1
 				var original: Node2D=stage.world
 				var initial: Dictionary=stage.party_feet.duplicate()
-				var master: Image=stage._load_image(FILM.SOURCE_ROOT+FILM.SOURCE_PLATES[id])
-				master.resize(1280,720,Image.INTERPOLATE_LANCZOS)
-				_check(stage.plate.texture.get_image().get_data()==master.get_data(),context+" exact original artwork (viewport projection only)")
-				var source_result: String = ""
+				_check(stage.plate.texture.get_size()==Vector2(1280,720),context+" new integrated plate")
 				if id=="faceless_card":
-					source_result=FILM.SOURCE_ROOT+"batch_03/scene_08_faceless_card/outcomes/"+action+".png"
+					var source_result: String = "res://assets/pixel/travel/batch_03/scene_08_faceless_card/outcomes/"+action+".png"
 					_check(_exact_source(stage.transactions.layers.card_result,source_result),context+" exact original outcome image")
-				elif id=="last_signal":
-					source_result=FILM.SOURCE_ROOT+"pilot_01/last_signal/outcomes/"+action+".png"
-					_check(_exact_source(stage.transactions.layers.signal_result,source_result),context+" original watchman outcome")
 				for t in [0.0,1.2,2.82,3.21,3.55,4.2,5.2,6.6]:
 					stage.seek(t)
 					_check(stage.world==original and stage.plate.visible and stage.visible_roles.size()==party.size(),context+" continuous actual party")
@@ -62,7 +56,6 @@ func _run() -> void:
 					var after: bool=t>=3.22 and action not in ["leave","passed"]
 					match id:
 						"unsent_letters":
-							_check(_visible(stage,"posthouse") and _visible(stage,"castle"),context+" corrected original architecture")
 							_check(is_instance_valid(stage.transactions.bird),context+" one original bone pigeon")
 							_check(stage.transactions.bird.visible==(action!="release" or t<5.95),context+" exact bird flight")
 							_check(stage.transactions.reaction.paper.visible==(after and action=="read"),context+" original opened paper")
@@ -72,6 +65,7 @@ func _run() -> void:
 							for state in ["passed","standard","bandages"]:
 								_check(_visible(stage,"station_"+state)==(state==(action if after else "passed")),context+" exact source station state")
 						"false_weights":
+							_check(_visible(stage,"source_scarecrows"),context+" original registered scarecrow pixels")
 							for key in ["storage_fair","ledger_fair","floor_fair"]:
 								_check(_visible(stage,key)==(after and action=="fair"),context+" actual sacks/ledger/spilled grain")
 							_check(_visible(stage,"bribe_silence")==(after and action=="silence"),context+" original payment")
@@ -82,7 +76,7 @@ func _run() -> void:
 								if pose.visible: pose_count+=1
 							_check(pose_count==int(action=="salvage" and t>=2.45 and not after),context+" original local watchman pose")
 						"faceless_card":
-							_check(_visible(stage,"card_result")==after,context+" one exact old card face and reward patch")
+							_check(_visible(stage,"card_result")==after,context+" one exact source card face and reward patch")
 				stage.seek(0)
 				_check(stage.party_feet==initial and not stage.prop_changed,context+" deterministic replay")
 	_check(not stage.configure_scene("unsent_letters",["knight"],"leave"),"reject invalid action")

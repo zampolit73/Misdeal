@@ -1,3 +1,7 @@
+## Travel V5 · final-five continuous visual polish
+
+`assets/pixel/travel/cinematic_v5/final_polish/`: five independent 1280×720 plates based on project masters and accepted V5 art references, registered original-source alpha regions for granary queue, fair/bribe, cloth/hand state, guard salvage and paper result. Original bird and exact card result textures reused directly. Replaces preview projection only; prior art retained. [Provenance and QA](qa/travel_final_v5/polish_revision.md).
+
 ## Travel V5 · final five source-art revision
 
 Original approved masters from `last_dawn_posthouse`, `last_dressing_station`, `dead_rations_granary`, `pilot_01/last_signal` and `batch_03/scene_08_faceless_card` are directly projected into the continuous V5 scene. Existing source-local poses and state layers reused byte-for-byte, no new runtime art. The rejected regenerated `final_batch` bitmaps remain archived for rollback, no longer active in the preview. [QA](qa/travel_final_v5/source_revision.md).

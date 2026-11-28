@@ -558,6 +558,40 @@
       "files": {
         "docs/qa/travel_final_v5/source_review.jpg": "75158a4aad3d5b005c11e71e82b5c4cb2746ed03249bf497a7d5e2c53ed84b4a"
       }
+    },
+    {
+      "id": "travel-v5-final-five-continuous-polish",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT generated from project references and registered original source art",
+      "revision": "final-five-v5-polish from c2948282a6468b79e9e9a9db59210175e4488ce0",
+      "obtained_on": "2026-11-28",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Development project-origin only. Five reframed project environments and source-derived local state masks, offline QA from sampled geometry. No external media. Historical rights audit remains open for distribution.",
+      "evidence": "docs/qa/travel_final_v5/polish_revision.md",
+      "files": {
+        "assets/pixel/travel/cinematic_v5/final_polish/banner_seamstress/plate.webp": "94d62395115678c252aea89b237e5a6cdd51ef2b91ec6f6f65306ecfa0f74ead",
+        "assets/pixel/travel/cinematic_v5/final_polish/banner_seamstress/station_bandages.webp": "569c1bfd3ba4b312bf19e23879304e5066361a7f29eba8caa36e2f1687ae1c33",
+        "assets/pixel/travel/cinematic_v5/final_polish/banner_seamstress/station_passed.webp": "f589616248d352b95b541f5fc993dd0c70764ecfe5f647abe555d0f1948ddd8a",
+        "assets/pixel/travel/cinematic_v5/final_polish/banner_seamstress/station_standard.webp": "747026bd591cb32b048f72d86105396b48f74bf3a9d438e9b8bc1a8d381a761c",
+        "assets/pixel/travel/cinematic_v5/final_polish/faceless_card/plate.webp": "be48699fb0c0c60a469ccd89ff0239c71c65f19f74c7d87ebcb9f1db419759d4",
+        "assets/pixel/travel/cinematic_v5/final_polish/false_weights/bribe_silence.webp": "6d18bb0167ef42cdf5285a5785d3685de6a85d224eb2337ec58a8269c4454133",
+        "assets/pixel/travel/cinematic_v5/final_polish/false_weights/floor_fair.webp": "60aa3c625e4c030b64a43b13dfc96185213ca42d9850662ed8823926f75b3e87",
+        "assets/pixel/travel/cinematic_v5/final_polish/false_weights/ledger_fair.webp": "2b108975a1b0ff68464536457019249b7cdd625f5a0a6f1e1b5f45d4de208ca0",
+        "assets/pixel/travel/cinematic_v5/final_polish/false_weights/plate.webp": "43ef518c00727ed2c201c87b8054a3cbfbf8964bc4c2a10a1dc67b5c04caaec9",
+        "assets/pixel/travel/cinematic_v5/final_polish/false_weights/source_scarecrows.webp": "ca0d585c5a11b855c7064a06bb9fdd886fc27ccfe88b66aeb7dd517946b37ff5",
+        "assets/pixel/travel/cinematic_v5/final_polish/false_weights/storage_fair.webp": "6578b4eaddb7b687b852f8d938fb6c74129d463f95bda77b595db5691ba40d9e",
+        "assets/pixel/travel/cinematic_v5/final_polish/last_signal/plate.webp": "c9600e0c0ede5b93aab52c69881e8b02b324c1697a11324d1d3d51fe0406a809",
+        "assets/pixel/travel/cinematic_v5/final_polish/last_signal/salvage.webp": "41995c2c18f809b5fd32f4c6029365a9cd0f309b47b90cd7cd8f212dacc31c97",
+        "assets/pixel/travel/cinematic_v5/final_polish/last_signal/salvage_0.webp": "15025b7e02e8bd888ae1a346a99e936ef69212d83cb25530fd559f58fce5e9f9",
+        "assets/pixel/travel/cinematic_v5/final_polish/last_signal/salvage_1.webp": "2cb2b7e29e97f1a694f017301783c4ec4ef6b02c3e73cb4e24ebd1174f433574",
+        "assets/pixel/travel/cinematic_v5/final_polish/last_signal/salvage_2.webp": "8b6ad9256d10c8f4dcf93759ebd6c8fe306b543b526263cf7a4490da79b33bfe",
+        "assets/pixel/travel/cinematic_v5/final_polish/last_signal/truth.webp": "5ce034ab6f81ae9675a0fd48e0444e20b369c2d547308147fb617ca679d7bffd",
+        "assets/pixel/travel/cinematic_v5/final_polish/unsent_letters/plate.webp": "b4ab38cd550bc4f85fba2af492c9b057d106e9b384f468a6b3608b2491b78500",
+        "docs/qa/travel_final_v5/polish_review.jpg": "6da584b7e5328b6fae647138397cc1e961729f799f26f4a59fe760cc7e9c8629"
+      }
     }
   ],
   "release": {

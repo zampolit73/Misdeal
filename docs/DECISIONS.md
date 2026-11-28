@@ -1,3 +1,7 @@
+## Cinematic Travel V5 · balanced final-five reframing
+
+Player rejected both prior wide noisy generation and literal close-up master projection. Use accepted V5 style/scale as benchmark, simplify surrounding geometry and preserve source identity/action detail through local registered original-art masks. Keep wall-side worksites and closer original watchman; original states only, same continuous scene/party/movie timing. New preview asset/profile root `final_polish`; previous variants retained for rollback. No live opt-in until explicit player acceptance.
+
 ## Cinematic Travel V5 · final five reuse approved sources
 
 Player rejected the regenerated wide images, specifically the substitute scarecrows, and requested a closer watchman. Reuse the five exact approved project masters, already-authored source-registered outcome and pose layers, original bone pigeon and canonical heraldry. Recalibrate routes/scale to their foreground depth; keep the original close Watchman shot, no additional generation or sharpening/noise. Preserve generated prior revision as rollback, not active artwork. Source plate override affects only this preview family; other V5 renderers use the default. No rule/save/allowlist changes.
