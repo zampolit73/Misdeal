@@ -103,7 +103,7 @@ func _configure_continuous(id: String, party: Array, resolved_action: String, ha
 		dict.clear()
 	visible_roles.clear()
 	dog_track.clear()
-	var texture := _cached(asset_root+id+"/plate.webp",Vector2(1280,720))
+	var texture := _continuous_plate(asset_root,id)
 	if texture==null: return false
 	plate = _sprite(texture,world,0,Vector2.ZERO,false)
 	plate.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -154,6 +154,11 @@ func _configure_continuous(id: String, party: Array, resolved_action: String, ha
 	available = true
 	seek(0.0)
 	return true
+
+# Default keeps the previously approved plates. Final source-art previews
+# may supply an original project master through this presentation-only hook.
+func _continuous_plate(asset_root: String, id: String) -> Texture2D:
+	return _cached(asset_root+id+"/plate.webp",Vector2(1280,720))
 
 ## Scene families may map an existing pass action without changing its ID.
 func _pass_through() -> bool:

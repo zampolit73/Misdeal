@@ -1,19 +1,6 @@
 extends SceneTree
 const FILM := preload("res://scripts/travel/cinematic_v5/final_v5.gd")
 const VIS := preload("res://scripts/travel/travel_actor_visuals.gd")
-# Read against the committed Batch03 paintings, not the displayed choice label.
-# Several choices share the same initial action but yield different physical results.
-const CARD_EXPECTED := {
-	"reveal_gold":["mask","old_coins"], "reveal_relic":["empty_face","wrapped_relic"],
-	"reveal_relic_empty":["empty_face","old_coins"],
-	"reveal_upgrade":["lines","upgrade_reward"], "reveal_upgrade_empty":["shattered","old_coins"],
-	"bribe":["lines","old_coins"], "bribe_scar":["red_lines","old_coins"],
-	"burn_debt":["burnt",""], "burn_gold":["shattered","old_coins"],
-	"witnessless":["witnesses","old_coins"],
-	"scarred_relic":["red_lines","wrapped_relic"], "scarred_empty":["red_lines","old_coins"],
-	"riskbound_upgrade":["risk_lines","risk_reward"], "riskbound_empty":["risk_lines","old_coins"],
-	"leave":["blank",""]
-}
 const PARTIES := [["knight"],["mage","ranger"],["knight","ranger","mage"]]
 var cases := 0
 var checks := 0
@@ -25,9 +12,15 @@ func _check(ok: bool, what: String) -> void:
 	if not ok:
 		failures+=1
 		push_error(what)
-func _key(stage: Node2D, slot: String) -> String:
-	var prop: Sprite2D=stage.transactions.pieces.get(slot)
-	return str(prop.get_meta("prop_key")) if is_instance_valid(prop) and prop.visible else ""
+func _visible(stage: Node2D, key: String) -> bool:
+	var prop: Sprite2D=stage.transactions.layers.get(key)
+	return is_instance_valid(prop) and prop.visible
+
+func _exact_source(layer: Sprite2D, path: String) -> bool:
+	if layer.get_meta("source_path","")!=path: return false
+	var img := Image.new()
+	if img.load_png_from_buffer(FileAccess.get_file_as_bytes(path))!=OK: return false
+	return layer.texture.get_image().get_data()==img.get_data()
 func _run() -> void:
 	var stage := FILM.new()
 	root.add_child(stage)
@@ -41,6 +34,16 @@ func _run() -> void:
 				cases+=1
 				var original: Node2D=stage.world
 				var initial: Dictionary=stage.party_feet.duplicate()
+				var master: Image=stage._load_image(FILM.SOURCE_ROOT+FILM.SOURCE_PLATES[id])
+				master.resize(1280,720,Image.INTERPOLATE_LANCZOS)
+				_check(stage.plate.texture.get_image().get_data()==master.get_data(),context+" exact original artwork (viewport projection only)")
+				var source_result: String = ""
+				if id=="faceless_card":
+					source_result=FILM.SOURCE_ROOT+"batch_03/scene_08_faceless_card/outcomes/"+action+".png"
+					_check(_exact_source(stage.transactions.layers.card_result,source_result),context+" exact original outcome image")
+				elif id=="last_signal":
+					source_result=FILM.SOURCE_ROOT+"pilot_01/last_signal/outcomes/"+action+".png"
+					_check(_exact_source(stage.transactions.layers.signal_result,source_result),context+" original watchman outcome")
 				for t in [0.0,1.2,2.82,3.21,3.55,4.2,5.2,6.6]:
 					stage.seek(t)
 					_check(stage.world==original and stage.plate.visible and stage.visible_roles.size()==party.size(),context+" continuous actual party")
@@ -51,41 +54,35 @@ func _run() -> void:
 						var foot: Vector2=stage.party_feet[role]
 						var bounds:=VIS.logical_image(actor.texture).get_used_rect()
 						_check(absf(actor.position.y+(float(bounds.end.y)-48.0)*actor.scale.y-foot.y)<0.03,context+" planted soles")
-						_check(actor.texture.get_image().get_width()==288 and stage.current_frame[role].height*stage.world.scale.x<280.0,context+" HD human scale")
+						_check(actor.texture.get_image().get_width()==288 and stage.current_frame[role].height*stage.world.scale.x<390.0,context+" HD human scale")
 					if dog:
 						_check(absf(stage.jack.scale.x*56.0-stage._ppm(stage.dog_foot.y)*0.95)<0.02,context+" adult dog")
 					if action in ["leave","passed"]:
 						_check(stage.action_role.is_empty(),context+" no forced interaction on pass")
-					if id=="unsent_letters":
-						_check(is_instance_valid(stage.transactions.bird),context+" one actual bird")
-						_check(stage.transactions.bird.visible==(action!="release" or t<5.72),context+" exact pigeon flight")
-						if t>=4.2 and t<5.72 and action=="release":
-							_check(_key(stage,"letter")=="envelope",context+" one carried letter")
-					if id=="faceless_card" and t<3.22:
-						_check(_key(stage,"card")=="blank" and _key(stage,"coins")=="" and _key(stage,"upgrade")=="" and _key(stage,"reliquary")=="",context+" no premature resolved state")
-					if t>=3.55:
-						match id:
-							"banner_seamstress":
-								_check(stage.result_patch.visible==(action=="bandages"),context+" cut banner only on bandages")
-							"false_weights":
-								_check(stage.result_patch.visible==(action=="fair"),context+" opened storage only on fair")
-								_check((_key(stage,"bribe")=="coins")== (action=="silence"),context+" bribe coins")
-							"last_signal":
-								_check(stage.result_patch.visible==(action=="salvage"),context+" empty pole only on salvage")
-								_check((_key(stage,"torn")=="torn")== (action=="truth"),context+" torn promise")
-							"faceless_card":
-								var expected: Array=CARD_EXPECTED[action]
-								_check(_key(stage,"card")==expected[0],context+" exact original card face")
-								var reward_keys: Array[String]=[]
-								for slot in ["coins","upgrade","reliquary"]:
-									var key := _key(stage,slot)
-									if not key.is_empty(): reward_keys.append(key)
-								_check(reward_keys==([] if expected[1]=="" else [expected[1]]),context+" exact original reward object (no duplicate)")
-								_check((_key(stage,"card") in ["burnt","shattered"])==(action.begins_with("burn_") or action=="reveal_upgrade_empty"),context+" burnt state")
-								_check((_key(stage,"card")=="witnesses")==(action=="witnessless"),context+" witnesses")
-								_check((_key(stage,"upgrade")!="")== (action in ["reveal_upgrade","riskbound_upgrade"]),context+" upgrade outcome")
-								_check((_key(stage,"reliquary")=="wrapped_relic")== (action in ["reveal_relic","scarred_relic"]),context+" relic outcome")
-								_check((_key(stage,"coins")=="old_coins")== (action in ["reveal_gold","reveal_relic_empty","reveal_upgrade_empty","burn_gold","scarred_empty","riskbound_empty","bribe","bribe_scar","witnessless"]),context+" coin outcome")
+					var after: bool=t>=3.22 and action not in ["leave","passed"]
+					match id:
+						"unsent_letters":
+							_check(_visible(stage,"posthouse") and _visible(stage,"castle"),context+" corrected original architecture")
+							_check(is_instance_valid(stage.transactions.bird),context+" one original bone pigeon")
+							_check(stage.transactions.bird.visible==(action!="release" or t<5.95),context+" exact bird flight")
+							_check(stage.transactions.reaction.paper.visible==(after and action=="read"),context+" original opened paper")
+							if t>=3.55 and t<5.95 and action=="release":
+								_check(stage.transactions.reaction.letter.visible,context+" one carried envelope")
+						"banner_seamstress":
+							for state in ["passed","standard","bandages"]:
+								_check(_visible(stage,"station_"+state)==(state==(action if after else "passed")),context+" exact source station state")
+						"false_weights":
+							for key in ["storage_fair","ledger_fair","floor_fair"]:
+								_check(_visible(stage,key)==(after and action=="fair"),context+" actual sacks/ledger/spilled grain")
+							_check(_visible(stage,"bribe_silence")==(after and action=="silence"),context+" original payment")
+						"last_signal":
+							_check(_visible(stage,"signal_result")==after,context+" exact settled watchman state")
+							var pose_count := 0
+							for pose in stage.transactions.signal_poses:
+								if pose.visible: pose_count+=1
+							_check(pose_count==int(action=="salvage" and t>=2.45 and not after),context+" original local watchman pose")
+						"faceless_card":
+							_check(_visible(stage,"card_result")==after,context+" one exact old card face and reward patch")
 				stage.seek(0)
 				_check(stage.party_feet==initial and not stage.prop_changed,context+" deterministic replay")
 	_check(not stage.configure_scene("unsent_letters",["knight"],"leave"),"reject invalid action")

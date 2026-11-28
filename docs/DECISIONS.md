@@ -1,3 +1,7 @@
+## Cinematic Travel V5 · final five reuse approved sources
+
+Player rejected the regenerated wide images, specifically the substitute scarecrows, and requested a closer watchman. Reuse the five exact approved project masters, already-authored source-registered outcome and pose layers, original bone pigeon and canonical heraldry. Recalibrate routes/scale to their foreground depth; keep the original close Watchman shot, no additional generation or sharpening/noise. Preserve generated prior revision as rollback, not active artwork. Source plate override affects only this preview family; other V5 renderers use the default. No rule/save/allowlist changes.
+
 ## Cinematic Travel V5 · final five preview scope
 
 Preserve all original Final Five/Batch03 outcomes and original location identities. Single continuous plate, human-scale wall-side workstations, localized state cels, existing bone pigeon with beak registration, original Faceless Card result props. Extend the shared continuous renderer with a default-equivalent pass-through predicate; only the preview family treats 'passed' as a non-interaction. No new production IDs until explicit player acceptance; rules and save data untouched. [QA](qa/travel_final_v5/README.md).

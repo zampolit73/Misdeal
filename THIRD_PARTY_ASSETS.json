@@ -542,6 +542,22 @@
         "assets/pixel/travel/cinematic_v5/final_batch/unsent_letters/plate.webp": "d95dbc286fde6ba14efe2c8219f820a1d9c9ec16a95ed04b858fd504c7a7cdcc",
         "docs/qa/travel_final_v5/samples.jpg": "621e4152fe0585f7351811d30c101fa83a216fd771314ed2e88d46938ceaaea4"
       }
+    },
+    {
+      "id": "travel-v5-final-five-source-art-evidence",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / ChatGPT offline QA from existing project art",
+      "revision": "source-art preview from b7a0e9e85ff7a379df3f64fb6c635b8a1923732b",
+      "obtained_on": "2026-11-28",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Offline QA composite of existing project-only art and actual sampled Godot geometry. No imported external media or new runtime assets. Historical rights review remains open.",
+      "evidence": "docs/qa/travel_final_v5/source_revision.md",
+      "files": {
+        "docs/qa/travel_final_v5/source_review.jpg": "75158a4aad3d5b005c11e71e82b5c4cb2746ed03249bf497a7d5e2c53ed84b4a"
+      }
     }
   ],
   "release": {

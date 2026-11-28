@@ -41,7 +41,8 @@
 - [x] Player approved ritual/crypt batch; production opt-in for three IDs with V4 fallback; 54 contexts / 1,410 checks + 9 fallback, relic regression 39 / 1,020 PASS.
 - [ ] Native integrated F5 playback review for Bone Tax, Moon Seal and Echo Crypt; prior rescue batch remains staged.
 - [x] Stage remaining five scene-first V5 movies (27 outcomes); 79 contexts / 6,825 checks PASS. [QA](qa/travel_final_v5/README.md).
-- [ ] Native F6 review for final five and separate acceptance of three prior rescue previews; opt in only approved IDs, retain V4 fallback.
+- [x] Replace rejected generated final-five plates with original art, exact state layers and close watchman; 79 / 6,539 PASS. [QA](qa/travel_final_v5/source_revision.md).
+- [ ] Native F6 review of revised final five and separate acceptance of three prior rescue previews; opt in only approved IDs, retain V4 fallback.
 
 ## Travel Staging V4
 

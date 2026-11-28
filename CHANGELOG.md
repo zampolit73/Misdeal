@@ -1,3 +1,8 @@
+## Cinematic Travel V5 — final five source-art revision — 28 Nov 2026
+
+- Revert the five regenerated continuous plates to exact project source art and original outcomes; restore original granary scarecrows/quartermaster and close watchman. Original three salvage cels, station layers, pigeon and 15 Faceless Card result paintings retain their identity.
+- Recalibrate party depth, routes and dog spacing; 6.6s continuous camera, original audio, actual action identifiers. 79 contexts / 6,539 checks; ritual live 54 / 1,410 and relic live 39 / 1,020; zero failures. Preview-only, pending native acceptance.
+
 ## Cinematic Travel V5 — final five staged — 28 Nov 2026
 
 - Add Posthouse, Seamstress, Granary, Signal and Faceless Card continuous previews, 27 committed outcomes, original bone pigeon and scene-registered local action cels. All 15 faceless face/reward states cross-checked against original outcome art.

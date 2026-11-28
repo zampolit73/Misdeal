@@ -1,3 +1,5 @@
+**Superseded by [source-art revision](source_revision.md)** after player feedback. The generated plates below are retained only as the previous preview/rollback evidence. The current F6 uses original approved masters and outcome art.
+
 # Final five Travel V5 candidates — 2026-11-28
 
 **Preview only.** Five previously unstaged Act I locations; pull main, open

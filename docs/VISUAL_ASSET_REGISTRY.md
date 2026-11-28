@@ -1,3 +1,7 @@
+## Travel V5 · final five source-art revision
+
+Original approved masters from `last_dawn_posthouse`, `last_dressing_station`, `dead_rations_granary`, `pilot_01/last_signal` and `batch_03/scene_08_faceless_card` are directly projected into the continuous V5 scene. Existing source-local poses and state layers reused byte-for-byte, no new runtime art. The rejected regenerated `final_batch` bitmaps remain archived for rollback, no longer active in the preview. [QA](qa/travel_final_v5/source_revision.md).
+
 ## Travel V5 · final five continuous scenes
 
 `assets/pixel/travel/cinematic_v5/final_batch/`: five 1280×720 continuous generated plates, five localized motion/result patches, shared 192px-cell props, card face and original card reward atlases. Reuse original source-detail characters, 20-cel bone pigeon, beak anchors and previously approved cinematic shaders/audio. No original card or V4 replacement. Preview only. [Source receipts and QA](qa/travel_final_v5/README.md).
