@@ -1,6 +1,6 @@
 # Travel V5: toll, moon seal and echo crypt (2026-11-28)
 
-**Preview only.** Pull main; open `scenes/dev/travel_ritual_v5_preview.tscn`
+**Approved and live in production (2026-11-28).** [Production QA](live.md). Pull main; open `scenes/dev/travel_ritual_v5_preview.tscn`
 and F6. Z/X changes scene, arrows outcome, 1/2/3 size, Q/E composition, J
 Jack, P pause, R replay, H HUD, M audio.
 
@@ -15,8 +15,8 @@ Jack, P pause, R replay, H HUD, M audio.
 
 Three 1280×720 continuous bases. 6.6s, shared HD actor/standing gestures and
 adult Jack, calibrated ground routes, local light and wet floor contacts.
-Only the explicitly approved 13/24 V5 scenes are live; the new batch and
-previous rescue batch remain staged (6), 5 unstaged.
+All three of these scenes are approved and live: 16/24 live; previous rescue
+batch remains staged (3), 5 unstaged.
 
 ## Evidence
 
@@ -25,7 +25,7 @@ zero failures ([log](smoke.log)). Includes all 17 resolved action IDs,
 party/Jack variants, sampled actor and prop scale, scene bounds and local
 patch/action logic. [Sampled compositions](samples.jpg) use actual Godot
 texture, transform, pivot, modulate and z-order samples; live shader output
-and audio are not reproduced. Native F6 visual/audio approval pending.
+and audio are not reproduced. Player approved the F6 preview; integrated F5 visual/audio review pending.
 
 ## Project-only art provenance
 

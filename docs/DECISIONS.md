@@ -1,3 +1,7 @@
+## Cinematic Travel V5 · approved toll, moon seal and echo crypt opt-in
+
+After explicit player approval, add only bone_tax, moon_seal and echo_crypt to the production allowlist. Preserve their exact continuous approved art and timing, use the committed Batch03 action and real party/Jack, match preview cue samples and gain via the existing Ambient bus, retain skip/pause, one navigation and V4 fallback. No gameplay or media change. Other candidate scenes remain opt-in separately. [QA](qa/travel_ritual_v5/live.md).
+
 ## Cinematic Travel V5 · approved relic opt-in and next continuous batch
 
 After explicit player approval, add only Debtor Bones, Wizard Tithe and Broken Crown to the live allowlist. New toll/altar/crypt movies reuse the existing continuous-scene projection/layering and registered physical local gestures; use one shared base, no cutaways, scene-specific profiles and props, validate exact Batch03 actions. Preview only until approved. No alteration to rule data; keep V4 fallback. [QA](qa/travel_ritual_v5/README.md).

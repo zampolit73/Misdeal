@@ -38,7 +38,8 @@
 - [x] Supersede rejected relic inserts with integrated continuous compositions, standing hero/NPC gestures, independent animated local props, light and sound; 132 contexts / 26,215 checks PASS. [Polish QA](qa/travel_relic_v5/polish.md).
 - [x] Player accepted corrected relic transactions; production opt-in for three IDs with V4 fallback, 39 contexts / 1,020 checks + 9 fallback checks PASS.
 - [x] Stage Bone Tax, Moon Seal and Echo Crypt as continuous scene-first V5 movies (17 outcomes); 51 contexts / 3,967 checks PASS. [QA](qa/travel_ritual_v5/README.md).
-- [ ] Native F6 visual/audio review of the new ritual/crypt batch before opt-in; prior rescue batch remains staged.
+- [x] Player approved ritual/crypt batch; production opt-in for three IDs with V4 fallback; 54 contexts / 1,410 checks + 9 fallback, relic regression 39 / 1,020 PASS.
+- [ ] Native integrated F5 playback review for Bone Tax, Moon Seal and Echo Crypt; prior rescue batch remains staged.
 - [ ] Apply the approved scene-first V5 direction to five remaining unstaged scenes in coherent batches; preserve the original art identity, actual outcomes and V4 fallback. No automatic scene conversion.
 
 ## Travel Staging V4

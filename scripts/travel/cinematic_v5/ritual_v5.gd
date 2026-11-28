@@ -1,5 +1,5 @@
 extends "res://scripts/travel/cinematic_v5/relic_v5.gd"
-## Review-only next Batch03 films. Exact committed result, continuous scene.
+## Approved Batch03 films. Exact committed result, continuous scene.
 const RITUAL_IDS := ["bone_tax","moon_seal","echo_crypt"]
 const RITUAL_PROFILE := "res://resources/travel/cinematic_v5/ritual_batch.json"
 const RITUAL_ROOT := "res://assets/pixel/travel/cinematic_v5/ritual_batch/"

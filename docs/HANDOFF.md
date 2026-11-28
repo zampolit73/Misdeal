@@ -1,3 +1,7 @@
+## Next step · approved ritual/crypt live; finish remaining five Travel scenes
+
+Player accepted the new three previews. Pull main; normal F5 Bone Tax, Moon Seal and Echo Crypt now use the approved V5 films after their actual choices. Check cues, skip and return to Table; F6 `scenes/dev/travel_ritual_v5_preview.tscn` remains the review reference. 16/24 live, three previously staged rescue candidates (Black Altar, Chained Prisoner, Jack) still awaiting explicit acceptance, five unstaged. Continue with remaining unstaged locations; keep rescue V4 until accepted. Isolated production router checks PASS, integrated F5 visual/audio check pending. [QA](qa/travel_ritual_v5/live.md).
+
 ## Next player check · toll, moon seal and echo crypt
 
 Pull main, F6 `scenes/dev/travel_ritual_v5_preview.tscn`. Z/X scene, arrows outcome, J Jack, P pause, R replay, Q/E party. Check guard by gate/post, hand-level seal and burning at brazier, door motion and offering/reward in the crypt; cinematic-only staging and shared HD units. Three approved relics are already live. 13/24 live, six staged (earlier rescue three plus these three), five unstaged. Keep both staged batches V4 in production until explicit player approval. Native F5/F6 sound and motion pending; automated isolated checks pass. [QA](qa/travel_ritual_v5/README.md).

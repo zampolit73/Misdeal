@@ -1,3 +1,8 @@
+## Cinematic Travel V5 — approved ritual/crypt opt-in — 28 Nov 2026
+
+- Player approved Bone Tax, Moon Seal and Echo Crypt. Activate only these three IDs, all 17 committed outcomes, matching cinematic cue beats, real party/Jack, pause/skip and one-shot Table navigation; V4 fallback retained.
+- Godot 4.7.2: 54 live contexts / 1,410 checks, 9 missing-profile fallback checks, 39 prior relic contexts / 1,020 checks; zero failures. 16/24 live, three rescue candidates staged, five unstaged. No rules, saves, media or card art changes.
+
 ## Cinematic Travel V5 — approved relics live and ritual/crypt preview — 28 Nov 2026
 
 - Enable three corrected and approved relic scenes in live Travel; preserve committed actions, party/Jack, cues, caption, pause/skip, V4 fallback and single navigation.

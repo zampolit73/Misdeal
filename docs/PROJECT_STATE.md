@@ -1,3 +1,7 @@
+## Cinematic Travel V5 · approved toll, moon seal and echo crypt live
+
+Player explicitly accepted the three ritual/crypt previews on 2026-11-28. Enabled Bone Tax, Moon Seal and Echo Crypt through the production router, preserving all 17 committed outcomes, real party/Jack, 6.6s timeline, matching scene-specific cues, skip/pause and V4 fallback. **16/24 live, three earlier rescue candidates staged, five unstaged.** Godot 4.7.2 isolated production smoke 54 contexts / 1,410 checks, 9 missing-profile checks, prior relic regression 39 / 1,020; no failures. Native integrated F5 visual/audio check pending. No gameplay, saves or asset changes. [QA](qa/travel_ritual_v5/live.md).
+
 ## Cinematic Travel V5 · relics live, ritual and crypt staged
 
 Player accepted corrected Debtor Bones, Wizard Tithe and Broken Crown; enabled precisely those IDs in production (12 committed outcomes, actual party/Jack, matching accepted cues, V4 fallback). **13/24 live, six staged (three rescue and three new ritual/crypt), five unstaged.** New continuous Bone Tax, Moon Seal and Echo Crypt preview: three human-scale plates, two guard poses, two door poses and eight prop cels, 17 exact action IDs, shared HD actors and adult Jack, scene-local sound and grounding. Godot 4.7.2 isolated 39 live contexts / 1,020 checks + 9 fallback checks; 51 new preview contexts / 3,967 checks; zero failures. Native F6 review of new three pending. No changes to rules, saves or card art. [Live QA](qa/travel_relic_v5/live.md), [new preview QA](qa/travel_ritual_v5/README.md).
