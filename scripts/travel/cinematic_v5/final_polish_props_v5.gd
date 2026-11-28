@@ -1,6 +1,8 @@
 extends "res://scripts/travel/cinematic_v5/final_source_props_v5.gd"
 ## Registered local original-art overlays on the five newly framed plates.
 const POLISH := ROOT+"cinematic_v5/final_polish/"
+const GRAIN := preload("res://scripts/travel/cinematic_v5/granary_grain_v5.gd")
+var grain_spill: Node2D
 
 func _registered(key: String, file: String) -> bool:
 	return _layer(key,POLISH+id+"/"+file+".webp",Vector2.ZERO,Vector2.ONE)!=null
@@ -35,6 +37,12 @@ func build(scene_id: String, resolved_action: String, data: Dictionary, _shadow:
 		"false_weights":
 			for key in ["source_scarecrows","storage_fair","ledger_fair","floor_fair","bribe_silence"]:
 				if not _registered(key,key): return false
+			if action=="fair":
+				grain_spill=GRAIN.new()
+				grain_spill.name="GrainSpill"
+				grain_spill.z_index=4
+				add_child(grain_spill)
+				grain_spill.build(layers.floor_fair)
 		"last_signal":
 			for i in 3:
 				if not _registered("salvage_"+str(i),"salvage_"+str(i)): return false
@@ -73,6 +81,7 @@ func seek(t: float, _hand: Vector2) -> void:
 			for key in ["storage_fair","ledger_fair","floor_fair"]:
 				layers[key].visible=resolved and action=="fair"
 			layers.bribe_silence.visible=resolved and action=="silence"
+			if is_instance_valid(grain_spill): grain_spill.seek(t-IMPACT)
 		"last_signal":
 			if resolved:
 				layers.signal_result.visible=true

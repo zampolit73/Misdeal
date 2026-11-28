@@ -1,3 +1,8 @@
+## Cinematic Travel V5 — granary grain motion — 28 Nov 2026
+
+- False Weights/fair: animate the source sack spill through the shelf gap, ground-side bounce and rolling, gradual source trail reveal and settled scatter; no changes to other outcomes or scenes.
+- Godot 4.7.2: 79 contexts / 6,650 checks, zero failures, deterministic rewind. F6 review pending; no live opt-in.
+
 ## Cinematic Travel V5 — final five continuous visual polish — 28 Nov 2026
 
 - Reframe five locations against accepted continuous V5 art direction; registered original granary scarecrow head/torso and quartermaster pixels, station state regions, original close watchman and moved basket, bone pigeon, and original 15 Faceless Card states. Clean walkable routes and coherent scale.

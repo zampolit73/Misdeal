@@ -592,6 +592,22 @@
         "assets/pixel/travel/cinematic_v5/final_polish/unsent_letters/plate.webp": "b4ab38cd550bc4f85fba2af492c9b057d106e9b384f468a6b3608b2491b78500",
         "docs/qa/travel_final_v5/polish_review.jpg": "6da584b7e5328b6fae647138397cc1e961729f799f26f4a59fe760cc7e9c8629"
       }
+    },
+    {
+      "id": "travel-granary-grain-motion-v5",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / ChatGPT",
+      "revision": "granary-grain-motion from 1c1cd462fa238eec35b4c7bd8bf689b5cbcd9fbc",
+      "obtained_on": "2026-11-28",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original native canvas shader revealing the previously registered project-only source floor layer. No external media. Existing historical rights review remains open.",
+      "evidence": "docs/qa/travel_final_v5/polish_revision.md",
+      "files": {
+        "shaders/travel_granary_grain.gdshader": "45c8e0c539adac81a5b8c5e5cb69c8f6b2622257259c1104a0e325ec951478b0"
+      }
     }
   ],
   "release": {

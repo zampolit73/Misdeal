@@ -1,3 +1,6 @@
+## Cinematic Travel V5 · Granary grain motion
+Player requested the grain pour polish after the five reframed previews. Only False Weights/fair now uses deterministic local falling grains, low rolling/bounce, and progressive reveal of the source trail, with a settled end state. Other four films and non-fair outcomes unchanged. Headless 79 / 6,650 checks / 0 failures; native F6 visual review pending. Still 16/24 live and eight staged.
+
 ## Cinematic Travel V5 · final five continuous visual polish
 
 Player rejected direct close-source projection too; match previously accepted V5 continuous environments instead. Five cleaner reframed location plates with registered original scarecrow pixels, quartermaster head, station states, close watchman and local salvage poses, original 20-cel bone pigeon, all 15 exact Faceless Card state art textures. Recalibrated human-scale walking space and contact points; no cutaways, gameplay/save/routing changes. Godot 4.7.2 final preview 79 / 6,530 checks; live ritual 54 / 1,410 and relic 39 / 1,020; zero failures. 16 live / eight staged. Native F6 acceptance pending. [QA](qa/travel_final_v5/polish_revision.md).

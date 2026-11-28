@@ -19,3 +19,8 @@ QA (Godot 4.7.2 headless):
 - Development license inventory only; historical release audit remains open.
 
 F6 `scenes/dev/travel_final_v5_preview.tscn`, previous controls unchanged. Production 16/24 V5, eight staged. Do not opt in on assistant-only review.
+
+## Granary spill animation — local follow-up
+
+Player requested improved falling grain, other four scenes unchanged. Fair only: original open sack stays anchored; deterministic, gravity-driven ochre kernels spill through the shelf gap and disappear behind the counter. Low bouncing/rolling floor kernels begin 0.48s after impact, a few settled kernels bridge the edge, and the exact original floor texture is revealed progressively by its own path, reaching full coverage at impact+2.18s. At impact+2.62s no animated kernels remain; grounded spill persists. No global RNG, timers, gameplay, sound-cue or allowlist changes.
+Godot 4.7.2 smoke: 79 contexts / 6,650 checks / 0 failures. Original texture and deterministic rewind verified; offline sample geometry inspected. Native graphical F6 review still pending. [Log](grain_smoke.log).

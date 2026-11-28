@@ -69,6 +69,19 @@ func _run() -> void:
 							for key in ["storage_fair","ledger_fair","floor_fair"]:
 								_check(_visible(stage,key)==(after and action=="fair"),context+" actual sacks/ledger/spilled grain")
 							_check(_visible(stage,"bribe_silence")==(after and action=="silence"),context+" original payment")
+							var spill: Node2D=stage.transactions.grain_spill
+							_check(is_instance_valid(spill)==(action=="fair"),context+" spill only on opened storage")
+							if is_instance_valid(spill):
+								_check(spill.floor_progress>=0.0 and spill.floor_progress<=1.0,context+" bounded trail reveal")
+								if not after:
+									_check(spill.floor_progress==0.0 and spill.airborne.is_empty() and spill.rolling.is_empty(),context+" no grain before opening")
+								if t==3.55:
+									_check(not spill.airborne.is_empty() and spill.floor_progress==0.0,context+" falling kernels precede floor")
+								if t==4.2:
+									_check(not spill.airborne.is_empty() and not spill.rolling.is_empty() and spill.floor_progress>0.0 and spill.floor_progress<1.0,context+" active pour/bouncing and progressive trail")
+								if t==6.6:
+									_check(spill.floor_progress==1.0 and spill.airborne.is_empty() and spill.rolling.is_empty() and spill.settled_connector.size()==38,context+" settled original trail and connector")
+
 						"last_signal":
 							_check(_visible(stage,"signal_result")==after,context+" exact settled watchman state")
 							var pose_count := 0
@@ -77,6 +90,13 @@ func _run() -> void:
 							_check(pose_count==int(action=="salvage" and t>=2.45 and not after),context+" original local watchman pose")
 						"faceless_card":
 							_check(_visible(stage,"card_result")==after,context+" one exact source card face and reward patch")
+				if id=="false_weights" and action=="fair":
+					stage.seek(4.2)
+					var spill: Node2D=stage.transactions.grain_spill
+					var snapshot: Array=[spill.airborne.duplicate(true),spill.rolling.duplicate(true),spill.floor_progress,spill.settled_connector.duplicate(true)]
+					stage.seek(6.6)
+					stage.seek(4.2)
+					_check(snapshot==[spill.airborne,spill.rolling,spill.floor_progress,spill.settled_connector],context+" deterministic spill on rewind")
 				stage.seek(0)
 				_check(stage.party_feet==initial and not stage.prop_changed,context+" deterministic replay")
 	_check(not stage.configure_scene("unsent_letters",["knight"],"leave"),"reject invalid action")
