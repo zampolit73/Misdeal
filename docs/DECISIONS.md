@@ -1,3 +1,7 @@
+## Cinematic Travel V5 · one canonical Mage in every trapped Well branch
+
+Following the player's acceptance of Black Altar consistency, extend the separate Well candidate to leave_lost. Use the exact first approved-identity climbing cel and its source anchor/scale/lighting, lower behind the registered original front rim at handoff and hide after 0.85s. Do not show the old painted entry/sink or add a party actor on loss; preserve outcome clock, ripples, sound, actual party and routes. Keep existing production Well until native acceptance, then opt in all three trapped-Mage branches together.
+
 ## Cinematic Travel V5 · one Mage identity in all Black Altar branches
 
 Extend the already accepted canonical Mage identity to the loss branch too: reuse the same reclining cel, anchor, scale and lighting and keep him on the altar after abandonment. Subtract shared old-body pixels from the exact registered pouch region of the original loss overlay, retaining its consequence without the old portrait. Ordinary rituals and leaving represent the actual committed party, never a second Mage or a revived lost companion. No rules, new art, or save changes; continue the existing V4 missing-asset fallback. Well revision remains a separate pending approval.

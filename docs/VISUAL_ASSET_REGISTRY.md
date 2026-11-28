@@ -1,8 +1,8 @@
 ## Travel V5 · Whispering Well canonical Mage candidate
-`assets/pixel/travel/cinematic_v5/road_batch/well_mage_recovery.webp.b64`: six 288px native-detail cels of the accepted Altar Mage gripping the existing lip, lifting himself, swinging his legs and recovering on the path. Preview opt-in for the two rescue outcomes only, no original art or production Well change. [QA/provenance](qa/travel_road_v5/well_mage.md).
+`assets/pixel/travel/cinematic_v5/road_batch/well_mage_recovery.webp.b64`: six 288px native-detail cels of the accepted Altar Mage gripping the existing lip, lifting himself, swinging his legs and recovering on the path. Preview opt-in for both rescue outcomes and leave_lost (reuse the rim-grip cel sinking behind the original stone rim), no original art or production Well change. [QA/provenance](qa/travel_road_v5/well_mage.md).
 
 ## Travel V5 · Black Altar recovery poses
-`assets/pixel/travel/cinematic_v5/rescue_batch/altar_recovery.webp.b64`: six 288px native-detail pose cels (96px logical) for the same playable Mage reclining, waking, sitting, sliding down, crouching and standing on dais. Only the two rescue outcomes use this local animation. Original master, card art and other scenes unchanged. [Provenance/QA](qa/travel_rescue_v5/altar_recovery.md).
+`assets/pixel/travel/cinematic_v5/rescue_batch/altar_recovery.webp.b64`: six 288px native-detail pose cels (96px logical) for the same playable Mage reclining, waking, sitting, sliding down, crouching and standing on dais. The two rescue outcomes use the six-pose animation; abandonment retains the same reclining cel. Original master, card art and other scenes unchanged. [Provenance/QA](qa/travel_rescue_v5/altar_recovery.md).
 
 ## Travel V5 · granary hinged storage
 Three local assets in `final_polish/false_weights/`: `storage_gate.webp` (source-timber transparent grille), `storage_gate_occlusion.webp` (original jamb/scale), `storage_open.webp` (only the registered original aperture interior; local ImageGen edit). Previous storage layer and plate intact. [Provenance/QA](qa/travel_final_v5/polish_revision.md).

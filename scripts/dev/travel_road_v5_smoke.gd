@@ -28,6 +28,18 @@ func _run() -> void:
 				var initial := stage.party_feet.duplicate()
 				var new_climb: bool = id=="whispering_well" and action.begins_with("rescue_")
 				_check(stage.well_recovery_preview==new_climb,caption+" new mage only for actual rescue outcomes")
+				var new_loss: bool = id=="whispering_well" and action=="leave_lost"
+				_check(stage.well_loss_preview==new_loss,caption+" canonical loss only for actual loss outcome")
+				if new_loss:
+					var start: Vector2 = stage.waiting_layer.position
+					_check(stage.waiting_layer.texture==stage.well_mage_poses[0] and not stage.actors.has("mage"),caption+" same approved Mage without new party actor")
+					_check(not is_instance_valid(stage.state_layer) and not is_instance_valid(stage.sink_layer),caption+" no old painted Mage")
+					stage.seek(ROAD.HANDOFF+0.35)
+					_check(stage.waiting_layer.visible and stage.well_rim.visible and stage.waiting_layer.position.y>start.y,caption+" real descent behind original rim")
+					stage.seek(ROAD.WELL_SINK_END)
+					_check(not stage.waiting_layer.visible,caption+" Mage disappears into well")
+					stage.seek(0.0)
+					_check(stage.waiting_layer.visible and stage.waiting_layer.position==start,caption+" deterministic loss replay")
 				if new_climb:
 					for f in range(6):
 						var time: float = ROAD.WELL_MAGE_TIMES[f]+0.001
@@ -91,6 +103,7 @@ func _run() -> void:
 	_check(not stage.configure_scene("whispering_well",["knight"],"rescue_gold"),"no rescue without actual mage")
 	_check(not stage.configure_scene("lost_purse",["knight","knight"],"safe"),"duplicate party rejected")
 	_check(stage.configure_scene("whispering_well",["knight","mage"],"rescue_gold") and not stage.well_recovery_preview,"already approved live Well stays intact")
+	_check(stage.configure_scene("whispering_well",["knight"],"leave_lost") and not stage.well_loss_preview and is_instance_valid(stage.sink_layer),"approved live loss stays intact until separate approval")
 	print("TRAVEL_ROAD_V5_SMOKE: %d contexts · %d checks · %d failures"%[cases,checks,errors])
 	stage.free()
 	quit(0 if errors==0 else 1)

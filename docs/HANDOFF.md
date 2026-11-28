@@ -1,3 +1,7 @@
+## Current next player check · canonical Mage in every Well outcome
+
+Black Altar identity correction explicitly accepted. Pull main; F6 `scenes/dev/travel_road_v5_preview.tscn`, X once to Whispering Well. Arrows select rescue_blood/rescue_gold with Mage in the resolved party; choose a party without Mage for leave_lost. R replays. Same white-haired Mage, original lip/stone/water, six climbing poses on rescue, descending behind rim on loss; no duplicate or lost hero in party. 109 / 9,846 checks PASS, sampled layer composites reviewed; native F6 review pending. All 24 live; revised Well preview only. Once accepted, activate precisely the three affected Well branches in production and run short production smoke, then return to integrated Act I control run.
+
 ## Current next player check · Black Altar identity consistency
 
 Pull main; F6 `scenes/dev/travel_rescue_v5_preview.tscn`. At Black Altar, select rescue_blood/rescue_gold with Mage in the resolved party, then choose a party without Mage (Q/E or 1/2) and abandon_loot; arrows change action, R replay. Same white-haired reclining Mage before choice and after the loss outcome, original pouch, no party joining on loss. Ordinary rituals/leave never duplicate Mage. 128 / 21,490 preview checks, 86 / 1,360 production checks and 9 missing-atlas fallback checks PASS; native motion review pending. All 24 live; the separate Well Mage revision remains staged until approved.

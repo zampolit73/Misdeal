@@ -1,3 +1,8 @@
+## Cinematic Travel V5 — canonical Well Mage in all trapped branches — 29 Nov 2026
+
+- Player accepted the Black Altar identity fix. Extend the separate Well preview to leave_lost: same Mage as both rescue choices, registered stone-rim occlusion and continuous descent, no party addition. No new bitmap or change to approved live scene.
+- Godot 4.7.2: 109 contexts / 9,846 checks PASS; staged pending native F6 review.
+
 ## Cinematic Travel V5 — canonical Mage in every Black Altar branch — 29 Nov 2026
 
 - Reuse the accepted reclining Mage in abandonment, including after handoff; preserve the exact source loot pouch without the dark-haired stand-in. Both rescue paths and ordinary rites retain their actual party, with no duplicate hero.

@@ -16,3 +16,10 @@ Built-in ChatGPT ImageGen, transparent 3×2 sheet, pinned project-only reference
 - Review image `docs/qa/travel_road_v5/well_mage_review.jpg` SHA-256 `34f37488d8692f5c134f956e91427f01564cd8b52f49e3024658f738d51b3b35`
 
 Project-origin only; original reference rights and generation tool terms remain subject to release review. No third-party inputs or new dependencies.
+
+
+## All trapped Mage outcomes follow-up (2026-11-29)
+
+The player accepted the Black Altar consistency correction. The Well candidate now also uses the same first rim-grip cel at the identical anchor, projection and lighting for leave_lost. At handoff, the physical body descends behind the original handoff_occlusion.png stone front, entirely disappearing within 0.85s; no old painted sink/entry or Mage party actor. Both companions wait clear on the real right path. No new raster; rescue cels, ordinary outcomes, previous approved live Well and game rules are intact.
+
+Godot 4.7.2: 109 contexts / 9,846 checks / zero failures, including same canonical loss cel, actual party, downward movement/occlusion, disappearance and deterministic replay, legacy live loss unchanged. [Log](well_all_outcomes.log). Sampled layer composites for loss before and through handoff and rescue opening inspected; native F6 review pending.
