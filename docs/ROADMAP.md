@@ -47,7 +47,9 @@
 - [ ] Native integrated F5 visual/audio playback review for the approved final five.
 - [x] Finish the final three staged rescue movies using source ironwork hinge animation, joined Mage exit and preserved adult Jack; 128 contexts / 21,189 checks PASS. [QA](qa/travel_rescue_v5/polish.md).
 - [x] Correct the rejected Black Altar Mage with canonical same-character recovery cels and grounded descent; 128 contexts / 21,419 checks PASS. [QA](qa/travel_rescue_v5/altar_recovery.md).
-- [ ] Native F6 review and separate acceptance of the three prior rescue previews (Black Altar, Chained Prisoner, Jack); opt in only with approval, retaining V4 fallback.
+- [x] Player accepted Black Altar, Chained Prisoner and Jack; 24/24 Travel V5 production live, 86 / 1,331 checks + 15 fallback checks PASS.
+- [x] Stage the canonical Mage climbing out of Whispering Well; 109 / 9,721 checks PASS. [QA](qa/travel_road_v5/well_mage.md).
+- [ ] Native F6 acceptance of revised Well Mage, then activate the exact two recruitment outcomes in production. Native integrated F5 visual/audio review pending.
 
 ## Travel Staging V4
 

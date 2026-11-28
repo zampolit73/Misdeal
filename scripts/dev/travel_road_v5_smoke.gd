@@ -23,9 +23,23 @@ func _run() -> void:
 			for action in ROAD.scene_actions(id,party):
 				cases+=1
 				var caption := "%s/%s/%s" % [id,action,str(party)]
-				_check(stage.configure_scene(id,party,action,"ranger" in party),caption+" config")
+				_check(stage.configure_scene(id,party,action,"ranger" in party,true),caption+" config")
 				if not stage.available: continue
 				var initial := stage.party_feet.duplicate()
+				var new_climb: bool = id=="whispering_well" and action.begins_with("rescue_")
+				_check(stage.well_recovery_preview==new_climb,caption+" new mage only for actual rescue outcomes")
+				if new_climb:
+					for f in range(6):
+						var time: float = ROAD.WELL_MAGE_TIMES[f]+0.001
+						stage.seek(time)
+						_check(stage.actors["mage"].texture==stage.well_mage_poses[f],caption+" dedicated climb cel")
+						_check(stage.actors["mage"].visible==(f>0) and stage.waiting_layer.visible==(f==0),caption+" one same Mage through handoff")
+					stage.seek(4.19)
+					_check(stage.party_feet.mage.y>=550.0 and stage.shadows.mage.visible,caption+" grounded before walk")
+					stage.seek(ROAD.ARRIVAL)
+					for role in party:
+						if role!="mage": _check(stage.party_feet[role].x>=805.0,caption+" waiting party clears climbing lane")
+					stage.seek(0.0)
 				_check(stage.actors.size()==party.size(),caption+" actual party only")
 				for t in [0.0,1.2,2.54,3.21,3.23,3.7,4.3,5.5,6.6]:
 					stage.seek(t)
@@ -76,6 +90,7 @@ func _run() -> void:
 	_check(not stage.configure_scene("rattling_bridge",["knight","ranger"],"abandon"),"no lost Ranger in party")
 	_check(not stage.configure_scene("whispering_well",["knight"],"rescue_gold"),"no rescue without actual mage")
 	_check(not stage.configure_scene("lost_purse",["knight","knight"],"safe"),"duplicate party rejected")
+	_check(stage.configure_scene("whispering_well",["knight","mage"],"rescue_gold") and not stage.well_recovery_preview,"already approved live Well stays intact")
 	print("TRAVEL_ROAD_V5_SMOKE: %d contexts · %d checks · %d failures"%[cases,checks,errors])
 	stage.free()
 	quit(0 if errors==0 else 1)

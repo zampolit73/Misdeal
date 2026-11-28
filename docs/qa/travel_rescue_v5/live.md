@@ -1,0 +1,5 @@
+# Approved rescue films live (2026-11-29)
+
+Player accepted the last rescue batch after the Altar Mage correction. Black Altar, Chained Prisoner and Jack are opted into production explicitly. The committed Batch03 action, real party and entitlement, six original scene-specific recovery cels, hinged ironwork, adult dog scale, F6 handoff samples/gain, shared steps, 6.6s clock, pause/skip, one Table navigation and V4 fallback are preserved. **24/24 Travel V5 live.** No gameplay/save changes.
+
+Godot 4.7.2 isolated Catalog → Router → Transition smoke: 86 contexts / 1,331 checks / zero failures; missing profile 9 checks, missing Altar atlas 6 checks; zero failures. [Live log](live_smoke.log), [profile fallback](live_fallback.log), [atlas fallback](live_atlas_fallback.log). Actual Table replaced by navigation probe; native integrated F5 picture/audio pending. Direct QA V4 remains available. Removed obsolete historical assertions that Black Altar was unapproved, retaining the dedicated fallback cases.

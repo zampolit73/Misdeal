@@ -1,3 +1,7 @@
+## Cinematic Travel V5 · all 24 live, Well Mage revision staged
+
+Player approved final rescue batch on 2026-11-29. Black Altar, Chained Prisoner and Jack now use approved V5 in production: actual committed Batch03 outcome and party, 6.6s, original F6 cues, pause/skip and V4 fallback. **24/24 V5 locations live.** 86 live contexts / 1,331 checks; missing profile 9 and missing Altar atlas 6 checks; zero failures. Player requested same accepted Mage in Whispering Well; six localized identity-matched climb poses and cleared waiting lane staged for both actual recruitment outcomes in Road F6, original live Well until accepted. Road preview 109 contexts / 9,721 checks PASS. Native F5/F6 motion/audio review pending, no rules/saves changes. [Live QA](qa/travel_rescue_v5/live.md), [Well QA](qa/travel_road_v5/well_mage.md).
+
 ## Cinematic Travel V5 · Black Altar Mage recovery correction
 
 Player rejected the Mage at the altar. Rescue gold/blood now use six scene-specific cels of the canonical white-haired playable Mage from the opening shot: rest, wake, sit on edge, supported slide, crouch on dais, then rise/step down and join party. Original master/bowl/outcomes, non-recruit actions and other two scenes unchanged. Godot 4.7.2 isolated 128 contexts / 21,419 checks / zero failures; sampled layer composites reviewed, native F6 approval pending. **21/24 live, three staged.** [QA](qa/travel_rescue_v5/altar_recovery.md).

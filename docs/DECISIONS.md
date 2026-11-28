@@ -1,3 +1,7 @@
+## Cinematic Travel V5 · complete rollout, Well Mage consistency
+
+Explicit player approval enables black_altar, chained_prisoner, jack only, using real Batch03 outcome and party, F6 cue contract, original duration/pause/skip and V4 fallback. All 24 IDs now live. At the player's request reuse the accepted canonical Mage identity in a separate Well climb sequence, not the altar choreography. Preserve the approved live Well until revised F6 visual acceptance. New poses only in the two Mage recruitment outcomes; all other road outcomes and rules remain unchanged.
+
 ## Cinematic Travel V5 · Black Altar recovery identity
 
 For the two Mage recruitment outcomes only, remove the discontinuity between dark-haired entry and canonical white-haired playable Mage; use same actor identity throughout, with six source-guided living recovery poses and grounded physical descent before standing. Preserve original scene/other state art, group exit, source-detail walk and 6.6s duration; no change to choices, party effects or live routing.

@@ -133,7 +133,6 @@ func _run() -> void:
 			root.add_child(legacy)
 			_check(legacy.available and not is_instance_valid(legacy.ritual_v5) and is_equal_approx(legacy.duration(),4.0),"direct F6 remains V4")
 			legacy.free()
-		await _fallback(router,probe,CATALOG.context_for("black_altar","leave",["knight"],"",false,{"batch_03_action":"leave"}))
 	probe.free()
 	if original!=null: original.name="SceneTransition"
 	print("TRAVEL_RITUAL_V5_LIVE_SMOKE: %d contexts · %d checks · %d failures"%[cases,checks,failures])

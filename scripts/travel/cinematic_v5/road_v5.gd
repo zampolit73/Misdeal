@@ -19,6 +19,11 @@ const INSERT_OUT := 4.15
 const MAGE_RIM := 3.48
 const MAGE_EDGE := 3.74
 const MAGE_LAND := 4.16
+# Local review of the approved Altar Mage identity; the accepted live
+# Well movie is unchanged until the new climb receives visual approval.
+const WELL_MAGE_ATLAS := ROAD_ROOT + "well_mage_recovery.webp.b64"
+const WELL_MAGE_TIMES := [0.0, HANDOFF, 3.43, 3.68, 3.91, 4.18]
+const WELL_MAGE_WALK := 4.42
 var scene_id := ""
 var profile: Dictionary
 var joining := ""
@@ -41,6 +46,8 @@ var routes: Dictionary = {}
 var visible_roles: Array[String] = []
 var prop_changed := false
 var shot := "wide"
+var well_recovery_preview := false
+var well_mage_poses: Array[Texture2D] = []
 
 static func scene_actions(id: String, party: Array) -> Array[String]:
 	var valid: Array[String] = []
@@ -59,7 +66,27 @@ static func scene_actions(id: String, party: Array) -> Array[String]:
 func _p(value: Array) -> Vector2:
 	return Vector2(float(value[0]),float(value[1]))
 
-func configure_scene(id: String, party: Array, resolved_action: String, has_jack := false) -> bool:
+func _load_well_mage() -> bool:
+	if well_mage_poses.size()==6: return true
+	if not FileAccess.file_exists(WELL_MAGE_ATLAS): return false
+	var image := Image.new()
+	if image.load_webp_from_buffer(Marshalls.base64_to_raw(FileAccess.get_file_as_string(WELL_MAGE_ATLAS).strip_edges()))!=OK or image.get_size()!=Vector2i(864,576): return false
+	var poses: Array[Texture2D] = []
+	for i in 6:
+		var detail := image.get_region(Rect2i((i%3)*288,(i/3)*288,288,288))
+		if detail.get_used_rect().size==Vector2i.ZERO: return false
+		var logical := detail.duplicate() as Image
+		logical.resize(96,96,Image.INTERPOLATE_LANCZOS)
+		poses.append(VIS._texture(detail,ImageTexture.create_from_image(logical)))
+	well_mage_poses=poses
+	return true
+
+func _well_pose(t: float) -> int:
+	for i in range(WELL_MAGE_TIMES.size()-1,0,-1):
+		if t>=float(WELL_MAGE_TIMES[i]): return i
+	return 0
+
+func configure_scene(id: String, party: Array, resolved_action: String, has_jack := false, preview_well_mage := false) -> bool:
 	available = false
 	if id not in IDS or party.is_empty() or party.size()>3 or resolved_action not in scene_actions(id,party): return false
 	roles.clear()
@@ -73,6 +100,8 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	scene_id = id
 	action = resolved_action
 	joining = "ranger" if id=="rattling_bridge" and action=="recruit" else ("mage" if id=="whispering_well" and action.begins_with("rescue_") else "")
+	well_recovery_preview = preview_well_mage and id=="whispering_well" and joining=="mage"
+	if well_recovery_preview and (not _load_well_mage() or profile.get("recovery_anchors",[]).size()!=6): return false
 	order.assign(roles)
 	if not joining.is_empty():
 		order.erase(joining)
@@ -181,8 +210,12 @@ func _load_scene_layers() -> bool:
 				state_layer = _layer(WELL+"outcomes/"+action+".png",3)
 				if state_layer==null: return false
 			if not joining.is_empty() or action=="leave_lost":
-				waiting_layer = _layer(WELL+"layers/entry.png",4)
-				if waiting_layer==null: return false
+				if well_recovery_preview:
+					waiting_layer = _sprite(well_mage_poses[0],world,4,Vector2.ZERO)
+					waiting_layer.texture_filter = VIS.filter_for(waiting_layer.texture)
+				else:
+					waiting_layer = _layer(WELL+"layers/entry.png",4)
+					if waiting_layer==null: return false
 			if action=="leave_lost":
 				sink_layer = _layer(WELL+"layers/sink.png",4)
 				if sink_layer==null: return false
@@ -228,6 +261,12 @@ func _road_height(foot: Vector2, role: String) -> float:
 
 func _role_route(role: String) -> Array[Vector2]:
 	var rank := order.find(role)
+	if well_recovery_preview and role!=joining:
+		# Keep the climbing figure unobstructed. Both companions wait on
+		# the real right-hand path, rather than in front of the rim.
+		if rank==0:
+			return [Vector2(109,653),Vector2(280,616),Vector2(500,575),Vector2(950,535),Vector2(1035,485),Vector2(1185,356)]
+		return [Vector2(-35,675),Vector2(125,642),Vector2(345,605),Vector2(805,585),Vector2(950,555),Vector2(1130,420)]
 	var points: Array[Vector2] = []
 	for p in profile.entry: points.append(_p(p))
 	points.append(stop_point)
@@ -263,6 +302,10 @@ func _road_foot(time: float, role: String) -> Vector2:
 		return _polyline(points,clampf(time/DURATION,0.0,1.0))
 	if role==joining:
 		var start := _p(profile.recruit_foot)
+		if well_recovery_preview:
+			if time<WELL_MAGE_WALK:
+				return _p(profile.recovery_anchors[_well_pose(time)])
+			return _polyline([_p(profile.recovery_anchors[-1]),Vector2(785,565),Vector2(935,545),Vector2(1060,469)],smoothstep(WELL_MAGE_WALK,DURATION,time))
 		if time<=HANDOFF: return start
 		if scene_id=="whispering_well":
 			# Start submerged at the painted waiting torso height. Rise to
@@ -310,14 +353,20 @@ func _place_hero(role: String,t: float) -> void:
 	var present := role!=joining or t>=HANDOFF
 	var velocity := _road_foot(minf(DURATION,t+0.06),role)-_road_foot(maxf(0,t-0.06),role)
 	var moving := velocity.length()>0.7
-	var is_rear := scene_id!="lost_purse" and moving and not (role==joining and scene_id=="whispering_well" and t<MAGE_LAND)
+	var local_pose := well_recovery_preview and role==joining and t<WELL_MAGE_WALK
+	var is_rear := scene_id!="lost_purse" and moving and not (role==joining and scene_id=="whispering_well" and t<(WELL_MAGE_WALK if well_recovery_preview else MAGE_LAND))
 	# The recruited mage faces the actual route when clearing the rim;
 	# the side pose is used only during the initial standing transition.
 	var set: SpriteFrames = rear_frames[role] if is_rear else side_frames[role]
 	var phase := V3.phase(tracks[role],t,float(order.find(role))*0.53)
 	var label := "walk" if moving else "idle"
 	var frame := int(phase)%6 if label=="walk" else int(t*2.7)%4
-	actor.texture = set.get_frame_texture(label,frame)
+	if local_pose:
+		label="well_recovery"
+		frame=_well_pose(t)
+		actor.texture=well_mage_poses[frame]
+	else:
+		actor.texture = set.get_frame_texture(label,frame)
 	actor.texture_filter = VIS.filter_for(actor.texture)
 	var bounds := VIS.logical_image(actor.texture).get_used_rect()
 	var height := _road_height(foot,role)
@@ -333,9 +382,13 @@ func _place_hero(role: String,t: float) -> void:
 	actor.visible = present
 	shadow.position = foot
 	shadow.scale = Vector2(height*0.55/64,height*0.10/20)
-	shadow.visible = present and not (role==joining and scene_id=="whispering_well" and t<MAGE_LAND)
+	shadow.visible = present and not (role==joining and scene_id=="whispering_well" and t<(4.18 if well_recovery_preview else MAGE_LAND))
+	if local_pose and t<HANDOFF:
+		waiting_layer.position=actor.position
+		waiting_layer.scale=actor.scale
+		waiting_layer.modulate=actor.modulate
 	party_feet[role] = foot
-	current_frame[role] = {"clip":"walk" if moving else "idle","frame":frame,"phase":phase,"foot":foot,"height":height}
+	current_frame[role] = {"clip":label,"frame":frame,"phase":phase,"foot":foot,"height":height}
 	if present: visible_roles.append(role)
 
 func _draw_ripples() -> void:
@@ -361,7 +414,9 @@ func seek(time: float) -> void:
 		sink_layer.visible = t>=HANDOFF and t<HANDOFF+0.85
 		sink_layer.modulate.a = 1.0-smoothstep(HANDOFF+0.22,HANDOFF+0.85,t)
 	if is_instance_valid(well_rim):
-		well_rim.visible = joining=="mage" and t>=HANDOFF and t<MAGE_RIM
+		# The new torso cels terminate exactly at the source lip, with the
+		# hands overlapping the stone. Do not draw a full rim over their fingers.
+		well_rim.visible = not well_recovery_preview and joining=="mage" and t>=HANDOFF and t<MAGE_RIM
 	if is_instance_valid(ripple): ripple.queue_redraw()
 	visible_roles.clear()
 	for role in order: _place_hero(role,t)

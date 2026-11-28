@@ -103,3 +103,7 @@ Relic V5 debtor alcove and crown scale correction (2026-11-28): project-origin I
 ## Project-origin Black Altar recovery poses
 
 Six new local cinematic Mage poses (recruitment only), built-in ImageGen using pinned Misdeal original altar/entry and canonical HD Mage. Source hash, preparation, rights caveat and original rescue proof in [QA](docs/qa/travel_rescue_v5/altar_recovery.md). No external dependency.
+
+## Project-origin Whispering Well Mage recovery poses
+
+Six new local cinematic Mage poses for the two recruitment outcomes, built-in ImageGen using original Well and approved canonical Mage references. [Source hashes, preparation and rights review](docs/qa/travel_road_v5/well_mage.md). No external dependency.

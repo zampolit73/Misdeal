@@ -83,7 +83,7 @@ func _replay() -> void:
 	for p in [metal,coins,step]:
 		p.stop()
 		p.stream_paused = false
-	if not stage.configure_scene(FORGE.IDS[scene_index],PARTIES[party_index],action,companion):
+	if not stage.configure_scene(FORGE.IDS[scene_index],PARTIES[party_index],action,companion,true):
 		readout.text = "Не удалось загрузить пилот. Проверьте импорт ресурсов."
 		finished = true
 		fade.color.a = 0.0

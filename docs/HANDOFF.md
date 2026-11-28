@@ -1,3 +1,7 @@
+## Current next player check · all Travel V5 live; Well Mage candidate
+
+Player accepted the last three rescue films and asked to use the same Mage in the magical well. Pull main; F6 `scenes/dev/travel_road_v5_preview.tscn`, X once to Whispering Well, arrows rescue_blood/rescue_gold, R replay. Check wet white-haired Mage, hands on original lip, knee, seated edge, descent to real walkway, waiting party unobstructed, natural following and staff. Existing approved Well in normal F5 remains unchanged until this revision is accepted; then enable preview flag in production. F5 normal events now use 24/24 approved V5 including Altar/Prisoner/Jack; preserve committed outcomes, V4 fallback and saves. 86 / 1,331 live checks + 15 fallback PASS, Road 109 / 9,721 PASS; native motion/audio still pending. [Well QA](qa/travel_road_v5/well_mage.md).
+
 ## Current next player check · Black Altar corrected Mage
 
 Pull main; F6 `scenes/dev/travel_rescue_v5_preview.tscn` at Black Altar, arrows select rescue blood/gold; R replay. Canonical white-haired Mage now starts reclining and goes through six local cels at exact altar/step anchors, then joins the exit. Review identity, seated edge, supported descent and grounded standing in motion. Chained Prisoner and Jack unchanged; X switches location. 128 / 21,419 checks PASS, offline samples inspected, native F6 approval pending. Still 21/24 live; do not activate any unaccepted IDs. [QA](qa/travel_rescue_v5/altar_recovery.md).

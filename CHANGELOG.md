@@ -1,3 +1,9 @@
+## Cinematic Travel V5 — all 24 live; Well Mage preview — 29 Nov 2026
+
+- Activate approved Black Altar, Chained Prisoner and Jack, completing 24/24 production V5. Actual committed party/actions, accepted audio and V4 fallback retained.
+- Stage the same canonical Mage in Whispering Well with six rim-grip/climb/recovery poses, clear waiting party and original environment; revised climb F6 only until approved.
+- Godot 4.7.2: 86 live contexts / 1,331 checks + 15 fallback checks; road preview 109 / 9,721 checks; zero failures. Native F5/F6 visual/audio check pending. [Rescue](docs/qa/travel_rescue_v5/live.md) · [Well](docs/qa/travel_road_v5/well_mage.md).
+
 ## Cinematic Travel V5 — Black Altar Mage recovery — 29 Nov 2026
 
 - Replace generic upright tableau recovery only on rescue_blood/rescue_gold with six local poses of canonical Mage: recline, wake, sit, slide, crouch on upper step, stand, then use existing walking route. Same character from the opening frame; no standing on altar.

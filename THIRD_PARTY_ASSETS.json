@@ -660,6 +660,23 @@
         "assets/pixel/travel/cinematic_v5/rescue_batch/altar_recovery.webp.b64": "7d17d7eef3dad0edaad515341528209468ecdc5dea305b694c6fac3e89ee7ad4",
         "docs/qa/travel_rescue_v5/altar_recovery_review.jpg": "19fd5180b39132fe1769cd60fbe5cc98f28ea4013eab9db53c64c85600bdb24c"
       }
+    },
+    {
+      "id": "travel-well-mage-recovery-v5",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT local character pose artwork",
+      "revision": "Well recovery from cd7bfaf0f63aaf71abd963c9b7bf4cf0cee746c8",
+      "obtained_on": "2026-11-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Project-origin only from original Well art and previously accepted canonical Mage poses. No external assets; historic source rights and generation tool terms remain release-review items.",
+      "evidence": "docs/qa/travel_road_v5/well_mage.md",
+      "files": {
+        "assets/pixel/travel/cinematic_v5/road_batch/well_mage_recovery.webp.b64": "2e3e68585ea5826de74f8468754c263cc4a1f3617f78d78b101b8489b9a75376",
+        "docs/qa/travel_road_v5/well_mage_review.jpg": "34f37488d8692f5c134f956e91427f01564cd8b52f49e3024658f738d51b3b35"
+      }
     }
   ],
   "release": {

@@ -1,5 +1,5 @@
 extends "res://scripts/travel/cinematic_v5/forge_v5.gd"
-## Isolated V5 ritual/rescue/companion films. No gameplay, saves or live routing.
+## Approved V5 ritual/rescue/companion films; presentation only.
 ## Scene-owned world paths and exact existing painted outcome states.
 const CATALOG := preload("res://scripts/travel/batch_03_catalog.gd")
 const REAR := preload("res://scripts/travel/campfire_walk.gd")

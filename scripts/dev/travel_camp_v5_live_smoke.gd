@@ -151,8 +151,6 @@ func _run() -> void:
 			root.add_child(legacy)
 			_check(legacy.available and not is_instance_valid(legacy.camp_v5) and is_equal_approx(legacy.duration(),4.0),"direct F6 remains V4")
 			legacy.free()
-		# Unaccepted rescue preview stays V4.
-		await _fallback(router,probe,"black_altar","leave")
 	probe.free()
 	if original!=null: original.name="SceneTransition"
 	print("TRAVEL_CAMP_V5_LIVE_SMOKE: %d contexts · %d checks · %d failures (fallback-only=%s, missing-boots=%s)"%[cases,checks,failures,fallback_only,missing_boots])
