@@ -115,3 +115,8 @@ Six new local cinematic Mage poses for the two recruitment outcomes, built-in Im
 ## Project-origin Living Arenas V5 motion pilot
 
 `living-arenas-v5-motion-pilot`: original project canvas shader additions and diagnostic clips from existing approved source plates/masks. No external asset or dependency. [Origin and evidence](docs/qa/living_arenas_v5/README.md).
+
+
+## Project-origin Act II Gateway roadside preview
+
+`act2-gateway-roadside-preview`: project-approved hybrid ImageGen reference, scenery-only plate, original project matte and shaders, unchanged D281 source and diagnostic composite. [Origin and evidence](docs/qa/act2_roadside/README.md). No external asset or dependency; existing source/output rights review remains open.

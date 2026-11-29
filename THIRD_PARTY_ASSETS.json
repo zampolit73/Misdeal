@@ -779,6 +779,27 @@
       "files": {
         "docs/act2_southern_road/table_hybrid_1_3.png": "d2b5400b79f0b46d1a9f5f0eb15978f23e2c1719c36e8ba2099d92ef1188e17c"
       }
+    },
+    {
+      "id": "act2-gateway-roadside-preview",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ChatGPT ImageGen; project-authored matte and shaders",
+      "revision": "2026-11-29, approved project hybrid, scenic-only edit, source matte and static diagnostic",
+      "obtained_on": "2026-11-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Only project-provided original/confirmed hybrid references; new backdrop, documentation review, project matte and shaders. No imported third party asset or code; underlying original reference and generated output terms remain subject to release audit. No legal clearance assertion.",
+      "evidence": "docs/qa/act2_roadside/README.md",
+      "files": {
+        "assets/pixel/table/act2_roadside/roadside_background.webp": "20c323a3ac2d6396576ed15c0a3f7f881282cc55b9a814b42da2894627fee8c8",
+        "assets/pixel/table/act2_roadside/foreground_matte.svg": "829e0ebf8d929825fbd9984bfe15e8ad56ff7fe5cd338c387119ad813b511eb3",
+        "docs/act2_southern_road/table_hybrid_approved.webp": "39c4ee7252afbe1830ef44ec96234b38851766e326b3cdbc62867b354b01ade7",
+        "docs/qa/act2_roadside/diagnostic_composite.webp": "05d428831b115e46db9fbf371448d7753f9ca47776c0b37b2cb418dd85bf5d21",
+        "shaders/act2_roadside_foreground.gdshader": "96cc85965b70ef63dd35c2cece2dca3aab8f509724f0f0460d1628e8ec50f086",
+        "shaders/act2_roadside_wind.gdshader": "ceab8b54a4e7006d8897cc13aff5cee548139108d0faedfc8e427d51a75b1a4f"
+      }
     }
   ],
   "release": {

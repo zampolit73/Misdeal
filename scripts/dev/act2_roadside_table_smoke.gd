@@ -1,0 +1,65 @@
+extends SceneTree
+## godot --headless --path . --script res://scripts/dev/act2_roadside_table_smoke.gd
+const PREVIEW := preload("res://scenes/dev/act2_roadside_table.tscn")
+const SOURCE_PATH := "res://assets/pixel/class_select/d281_clean_table_hd.webp"
+const EXPECTED_SHA := "7464edde5990b53a6d1ec8d1646e96080c9944be0a4a79e04bdba6689d5f28e1"
+var checks := 0
+var failures := 0
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _check(value: bool, label: String) -> void:
+	checks += 1
+	if not value:
+		failures += 1
+		push_error(label)
+
+func _run() -> void:
+	var screen = PREVIEW.instantiate()
+	root.add_child(screen)
+	await process_frame
+	_check(FileAccess.get_sha256(SOURCE_PATH) == EXPECTED_SHA, "Unchanged source file bytes")
+	_check(screen.SOURCE.resource_path == SOURCE_PATH, "Direct original reference")
+	_check(screen.SOURCE.get_size() == Vector2(1280, 720), "Source resolution")
+	_check(screen.BACKGROUND.get_size() == Vector2(1280, 720), "Plate resolution")
+	_check(screen.MATTE.get_size() == Vector2(1280, 720), "Matte resolution")
+	var mask: Image = screen.MATTE.get_image()
+	# Face, hood, beard, robes, both hands, wax, props and tabletop use source pixels.
+	for p: Vector2i in [Vector2i(635, 40), Vector2i(635, 112), Vector2i(650, 201), Vector2i(510, 215), Vector2i(450, 270), Vector2i(903, 295), Vector2i(55, 246), Vector2i(108, 245), Vector2i(222, 256), Vector2i(1103, 273), Vector2i(1172, 260), Vector2i(1235, 249), Vector2i(50, 500), Vector2i(640, 450), Vector2i(1240, 660)]:
+		_check(mask.get_pixelv(p).a == 1.0, "Opaque original region %s" % p)
+	# Old stone architecture and sky must not leak into the new scene.
+	for p: Vector2i in [Vector2i(200, 40), Vector2i(310, 100), Vector2i(404, 124), Vector2i(470, 80), Vector2i(510, 20), Vector2i(750, 45), Vector2i(825, 84), Vector2i(850, 140), Vector2i(1000, 184), Vector2i(1110, 150), Vector2i(1200, 50), Vector2i(270, 250)]:
+		_check(mask.get_pixelv(p).a == 0.0, "Transparent background region %s" % p)
+	_check(screen.layer == 0 and screen._front.visible and screen._background.visible, "Default composite")
+	_check(screen._front.texture == screen.SOURCE, "Original texture used for foreground")
+	_check(screen._front.material.get_shader_parameter("source_matte") == screen.MATTE, "Registered matte")
+	_check(screen._background.material == screen._wind, "Only background has wind")
+	for i in range(4):
+		screen.set_review_layer(i)
+		_check(screen._wind.get_shader_parameter("backdrop_offset_px") == (40.0 if i == 0 else 0.0), "Backdrop registration")
+		_check(screen._background.visible == (i == 0 or i == 2), "Background visibility")
+		_check(screen._front.visible == (i == 0 or i == 1), "Foreground visibility")
+		_check(screen._matte_debug.visible == (i == 3), "Matte diagnostic visibility")
+		_check((screen._front.material == null) == (i == 1), "Source compare bypasses matte")
+	screen.set_review_layer(0)
+	screen.set_motion(false)
+	_check(screen._wind.get_shader_parameter("motion_strength") == 0.0, "Motion disabled")
+	screen.set_motion(true)
+	_check(screen._wind.get_shader_parameter("motion_strength") == 1.0, "Motion enabled")
+	screen.set_paused(true)
+	var before: float = screen.elapsed
+	screen._process(0.5)
+	_check(screen.elapsed == before, "Pause freezes time")
+	screen.set_paused(false)
+	screen._process(0.5)
+	_check(is_equal_approx(screen.elapsed, before + 0.5), "Time resumes")
+	screen.restart_motion()
+	_check(screen.elapsed == 0.0 and screen._wind.get_shader_parameter("elapsed") == 0.0, "Reset motion")
+	# Optional offline QA contact sheet. Does not rerender/replace any source artwork.
+	if OS.get_environment("MISDEAL_ROADSIDE_MATTE_DUMP") != "":
+		mask.save_png(OS.get_environment("MISDEAL_ROADSIDE_MATTE_DUMP"))
+	screen.queue_free()
+	await process_frame
+	print("ACT2_ROADSIDE_TABLE: %d checks, %d failures" % [checks, failures])
+	quit(0 if failures == 0 else 1)
