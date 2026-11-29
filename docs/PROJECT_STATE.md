@@ -1,3 +1,7 @@
+## Акт II «Южная дорога» · утверждённое направление
+
+Согласованы 45 карт в пуле, 12 позиций за забег и отдельная XIII с Гартом. Маршрут ведёт из замка через поля, речную переправу и ярмарку к городским воротам. Зафиксированы концепт-лист, история, боевой пул, карта восстановления и переход-комикс на новый стол Волшебника. Статус второго акта в этой записи — дизайн. [Документ второго акта](ACT2_SOUTHERN_ROAD.md).
+
 ## Living Arenas V5 · queued visual review
 
 Player requested improved arena animation. Three QA-only profiles: firing_square (anchored flag folds, brazier tips), black_crossing (localized sea crests and distant rain), threadbare_theatre (heavy curtain folds). F6 Living Arenas has reversible V5 motion toggle, V4.1 continues in campaign. Original paintings/masks, combat and timing unchanged. Actual backdrop fixture 49/49 checks and 72 software-render A/B pairs (zero new protected floor pixels; disabled shader equals original). Native F6 motion approval remains pending. [Motion evidence and review](qa/living_arenas_v5/README.md).

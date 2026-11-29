@@ -1,3 +1,7 @@
+## Акт II «Южная дорога»
+
+[История Гарта, концепт-лист, 45 карт, новый стол и план](ACT2_SOUTHERN_ROAD.md) · [Первый пакет работы](ACT2_SOUTHERN_ROAD.md#7-как-продолжить-работу-из-нового-чата)
+
 ## Commercial licensing
 
 [License policy and local preflight](LICENSE_POLICY.md) · [machine-readable third-party registry](../THIRD_PARTY_ASSETS.json) · [distribution notices](../THIRD_PARTY_NOTICES.md). Open legacy review; no clearance claim.

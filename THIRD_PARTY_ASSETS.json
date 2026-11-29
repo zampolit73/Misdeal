@@ -713,6 +713,22 @@
         "docs/qa/living_arenas_v5/black_crossing_motion_compare.webp": "6cc3d359b0ff567b32fbb0f99c76751fe22cfe57876ed86e52208ccfbdbcf506",
         "docs/qa/living_arenas_v5/threadbare_theatre_motion_compare.webp": "63f002e591cc41fd706e9540bba20cc0cb7d6b6f205d83988696d52edce26821"
       }
+    },
+    {
+      "id": "act2-southern-road-concept",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ChatGPT ImageGen",
+      "revision": "Selected four-panel Southern Road concept; documentation-only WebP encoding from pinned PNG",
+      "obtained_on": "2026-11-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original project prompt and generated artwork. No external image references or imported assets. Output terms and visual source recorded in provenance. Documentation-only reference.",
+      "evidence": "docs/act2_southern_road/PROVENANCE.md",
+      "files": {
+        "docs/act2_southern_road/concept.webp": "7c8e7c3f5a48f480bd8559398ea4f8a531074fc67aa0208a4e1f22a390a5ea6e"
+      }
     }
   ],
   "release": {

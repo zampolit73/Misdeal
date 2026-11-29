@@ -1,3 +1,7 @@
+## Акт II «Южная дорога» · дизайн · 29 ноября 2026
+
+- Зафиксированы маршрут от замка к городу, история Гарта, пул обычных карт, карта восстановления и переход на новый стол Волшебника. [Дизайн и концепт-лист](docs/ACT2_SOUTHERN_ROAD.md).
+
 ## Living Arenas V5 — preview pilot — 29 Nov 2026
 
 - QA-only V5 movement for Firing Square (banners/fire), Black Crossing (crests/rain) and Threadbare Theatre (curtains). Existing F6 real battle preview supports immediate V4.1/V5 comparison; campaign unchanged.

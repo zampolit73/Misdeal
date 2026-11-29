@@ -1,3 +1,7 @@
+## Акт II · Южная дорога и переход из замка
+
+Акт ведёт к населённому городу через поля «Золотой жатвы», переправу «Красных парусов» и предместье «Вольной ярмарки». 45 карт в пуле, 12 позиций за забег, XIII — живой командир разбойников Гарт. Основные враги — люди, включая дезертиров обеих армий. Сохраняем тактический автобатл и знакомый Расклад Судьбы. Пятикадровый комикс использует подтверждённый исход забега и приводит к столу Волшебника под дорожным навесом. Походная карта — основа восстановления дороги между забегами. Детали карточек, наград и исходов описаны как рабочие варианты. [Документ второго акта](ACT2_SOUTHERN_ROAD.md).
+
 ## Living Arenas V5 · physical environmental motion pilot
 
 Refine the existing approved arena art by source-registered cloth folds, local water crests, and motivated flame/rain motion, not overlays or global shake. First opt-in is QA only for firing_square, black_crossing, threadbare_theatre. V5 is explicitly reversible in the existing real battle preview; all source bytes/masks, floor, input, combat/saves and local clocks remain unchanged. Preserve exact old shader when the toggle is off. No campaign rollout before native motion approval. [Evidence](qa/living_arenas_v5/README.md).

@@ -1,3 +1,7 @@
+## Акт II «Южная дорога» · откуда продолжать дизайн
+
+Если пользователь просит продолжить **второй акт**, открой [утверждённое направление, концепт и полный пул](ACT2_SOUTHERN_ROAD.md). Первый пакет в разделе 7 — раскадровка «За южные ворота», варианты последствий реального забега и визуальный концепт нового стола с фоном Расклада. Начни с этого пакета. Пример боёв и порядок дальнейшей работы там же. Текущие проверки первого акта и его задачи перечислены ниже.
+
 ## Current visual review · Living Arenas V5 pilot
 
 F6 `scenes/dev/qa_hub.tscn` → ЖИВЫЕ АРЕНЫ → Расстрельная площадь / Чёрная переправа / Ветхий театр. Toggle «V5 · движение» at same time to compare. Default on for these three QA entries only; campaign V4.1 remains. After native player approval, opt in these exact three and prepare next small batch. [Evidence, limits and source](qa/living_arenas_v5/README.md).
