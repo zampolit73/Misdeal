@@ -1,5 +1,5 @@
 extends Control
-## Independent F6 cinematic candidate. Fixture outcomes are not run/save data.
+## F6 cinematic candidate. Optional validated read-only real completion context.
 const STORY := preload("res://scripts/dev/act2_gateway_storyboard.gd")
 const TABLE := preload("res://assets/pixel/class_select/d281_clean_table_hd.webp")
 const BACKDROP := preload("res://assets/pixel/table/act2_roadside/roadside_background.webp")
@@ -35,10 +35,13 @@ const SOURCES := {
 }
 const ATLAS := "res://assets/pixel/travel/actors_hd/rear_ne.webp.b64"
 const ACTOR_ROLES := ["knight", "ranger", "mage"]
+const JACK_ATLAS := "res://assets/pixel/travel/actors_hd/side_jack.webp.b64"
 const CEL := 288
 var textures: Dictionary = {}
 var rear_cels: Dictionary = {}
 var missing: Array[String] = []
+var jack_cel: Texture2D
+var completion_review: Dictionary = {}
 var frame_index := 0
 var fixture_index := 0
 var clock := 0.0
@@ -53,6 +56,8 @@ var heading := SystemFont.new()
 var title_label: Label
 var caption_label: Label
 var legend: Label
+var caption_panel: Panel
+var summary_label: Label
 
 func _ready() -> void:
 	heading.font_names = PackedStringArray(["Georgia", "Liberation Serif", "DejaVu Serif"])
@@ -66,6 +71,7 @@ func _ready() -> void:
 		else:
 			textures[key] = ImageTexture.create_from_image(img)
 	_load_rear_cels()
+	_load_jack_cel()
 	stage = Control.new()
 	stage.size = SIZE
 	stage.clip_contents = true
@@ -91,6 +97,7 @@ func _ready() -> void:
 	curtain.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.add_child(curtain)
 	var panel := Panel.new()
+	caption_panel = panel
 	panel.position = Vector2(32, 608)
 	panel.size = Vector2(1216, 96)
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -103,6 +110,9 @@ func _ready() -> void:
 	title_label = _label(Rect2(54, 615, 1172, 28), 19, GOLD)
 	caption_label = _label(Rect2(54, 644, 1172, 51), 25, BONE)
 	caption_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	summary_label = _label(Rect2(54, 643, 1172, 55), 18, GOLD)
+	summary_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	summary_label.hide()
 	legend = _label(Rect2(18, 10, 1244, 24), 15, BONE)
 	legend.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	legend.add_theme_color_override("font_outline_color", Color("100e0e"))
@@ -125,6 +135,29 @@ func _load_rear_cels() -> void:
 			missing.append(ACTOR_ROLES[row] + "_rear")
 		else:
 			rear_cels[ACTOR_ROLES[row]] = ImageTexture.create_from_image(crop.get_region(used))
+
+func _load_jack_cel() -> void:
+	var atlas := Image.new()
+	var bytes := Marshalls.base64_to_raw(FileAccess.get_file_as_string(JACK_ATLAS).strip_edges())
+	if atlas.load_webp_from_buffer(bytes) != OK or atlas.get_size() != Vector2i(CEL * 6, CEL * 2):
+		missing.append("side_jack")
+		return
+	var crop := atlas.get_region(Rect2i(0, CEL, CEL, CEL))
+	var used := crop.get_used_rect()
+	if used.size == Vector2i.ZERO:
+		missing.append("jack_walk")
+		return
+	jack_cel = ImageTexture.create_from_image(crop.get_region(used))
+
+## Only the validated bridge supplies this copy, before the scene enters the tree.
+func configure_completion(presentation: Dictionary) -> void:
+	completion_review = presentation.duplicate(true)
+
+func _active_context() -> Dictionary:
+	return FIXTURES[fixture_index] if completion_review.is_empty() else completion_review
+
+func shows_jack() -> bool:
+	return bool(_active_context().get("jack", false)) and current_roles().has("ranger")
 
 func _layer(tex: Texture2D, mat: ShaderMaterial) -> TextureRect:
 	var item := TextureRect.new()
@@ -154,6 +187,8 @@ func _fit() -> void:
 	stage.position = (size - SIZE * factor) / 2.0
 
 func set_fixture(index: int) -> void:
+	if not completion_review.is_empty():
+		return
 	fixture_index = posmod(index, FIXTURES.size())
 	playing = true
 	set_frame(0)
@@ -190,14 +225,14 @@ func _process(delta: float) -> void:
 	_refresh()
 
 func current_roles() -> Array:
-	return FIXTURES[fixture_index].roles
+	return _active_context().roles
 
 func confirmed_well() -> bool:
-	var fixture: Dictionary = FIXTURES[fixture_index]
-	return (fixture.well in ["rescue_blood", "rescue_gold"] and fixture.roles.has("mage")) or (fixture.well == "leave_lost" and not fixture.roles.has("mage"))
+	var fixture: Dictionary = _active_context()
+	return (fixture.well in ["rescue", "rescue_blood", "rescue_gold"] and fixture.roles.has("mage")) or (fixture.well == "leave_lost" and not fixture.roles.has("mage"))
 
 func _refresh() -> void:
-	var fixture: Dictionary = FIXTURES[fixture_index]
+	var fixture: Dictionary = _active_context()
 	var lines := [
 		"Страж пал. Последняя карта замка перевёрнута.",
 		STORY.recap_text(fixture.roles, fixture.well),
@@ -207,7 +242,16 @@ func _refresh() -> void:
 	]
 	title_label.text = "АКТ II   ·   %s   ·   %d/5" % [TITLES[frame_index].to_upper(), frame_index + 1]
 	caption_label.text = lines[frame_index]
-	legend.text = "%s  |  1–4 исход · ←/→ кадр · P пауза · R заново · H скрыть" % fixture.name
+	var real := not completion_review.is_empty()
+	legend.text = "%s  |  %s←/→ кадр · P пауза · R заново · H скрыть" % [fixture.name, "" if real else "1–4 исход · "]
+	var landing := real and frame_index == 4
+	caption_panel.position.y = 560 if landing else 608
+	caption_panel.size.y = 144 if landing else 96
+	title_label.position.y = 568 if landing else 615
+	caption_label.position.y = 597 if landing else 644
+	summary_label.visible = landing
+	if landing:
+		summary_label.text = "%s\n%s  ·  Снимок на выходе из I акта, новая колода ещё не запущена." % [fixture.summary, fixture.health]
 	table_background.visible = frame_index == 4
 	table_foreground.visible = frame_index == 4
 	wind.set_shader_parameter("elapsed", clock)
@@ -317,3 +361,12 @@ func _paint_road() -> void:
 		art.draw_circle(Vector2.ZERO, 13.0, Color(0.06, 0.04, 0.03, reveal * 0.28))
 		art.draw_set_transform(Vector2.ZERO)
 		art.draw_texture_rect(tex, Rect2(feet - Vector2(dims.x * 0.5, dims.y), dims), false, Color(0.86, 0.83, 0.80, reveal))
+
+	# Reuse Jack's exact approved HD side walk cel. At the same road depth
+	# his withers are roughly half the human stature, not a fourth party hero.
+	if shows_jack() and jack_cel != null:
+		var ranger_index := current_roles().find("ranger")
+		var feet := Vector2(626 + ranger_index * 98, 603 - ranger_index * 51)
+		var height := (152.0 - ranger_index * 20.0) * 0.53
+		var dims := jack_cel.get_size() * (height / jack_cel.get_height())
+		art.draw_texture_rect(jack_cel, Rect2(feet - Vector2(dims.x * 0.5, dims.y), dims), false, Color(0.86, 0.83, 0.80, reveal))

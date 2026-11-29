@@ -121,7 +121,7 @@ func _button(copy: String, area: Rect2, action: Callable) -> Button:
 	return b
 
 static func recap_text(roles: Array, well: String) -> String:
-	if well in ["rescue_blood", "rescue_gold"] and roles.has("mage"):
+	if well in ["rescue", "rescue_blood", "rescue_gold"] and roles.has("mage"):
 		return "Ты вытащил Мага из колодца. Теперь он идёт рядом."
 	if well == "leave_lost" and not roles.has("mage"):
 		return "Ты оставил Мага в колодце. Дальше — без него."
