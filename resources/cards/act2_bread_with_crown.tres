@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RunCardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/run_card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_id = "act2_bread_with_crown"
+title = "ХЛЕБ С КОРОНОЙ"
+card_text = "Гарт возвращает отнятое зерно деревням. У мельницы хлеба пока хватает не всем."
+wizard_line = "Твой приказ когда-то увёз отсюда хлеб. Интересно, кому достанется этот?"
+type_label = "СОБЫТИЕ"
+tier = 0
+resolution_type = "event"
+target_path = "res://scenes/dev/act2_gart_bread_preview.tscn"
+art_path = ""

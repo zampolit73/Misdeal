@@ -1,3 +1,7 @@
+## Act II · Golden Harvest 1.1 — accepted battle, source-preserving Gart scene
+
+Player accepted Golden Harvest 1.0 original arena and both 25-pose humans. `gart_mill.webp` directly reused in the F6 story and as two AtlasTexture crops for decision art; established Black & Gold UI frame. No new stored art in this event. [Event QA](qa/act2_gart_bread/README.md). Three new D168 card-image options rendered and shown; selection pending, no runtime bitmap until selected. [Candidate receipts](qa/act2_golden_harvest/CARD_OPTIONS.md).
+
 ## Act II · Golden Harvest — Two Uniforms candidate
 
 `assets/pixel/battle/arenas/act2_golden_harvest/two_uniforms.webp`: original muted outdoor field plate, 1280×720. `assets/pixel/units/act2_golden_harvest/{royal_deserter_shield,road_deserter_crossbow}.webp.b64`: original independent human packs (6×5, 96px, 25 separate poses). Old original scene references and D412 hero art not altered; F6-only, visual review pending. [Generation, source and runtime checksums](qa/act2_golden_harvest/README.md).

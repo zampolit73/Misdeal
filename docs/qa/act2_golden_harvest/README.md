@@ -32,3 +32,5 @@ Runtime paths, SHA256 (registered PROJECT-ORIGIN):
 `godot --headless --path . --script res://scripts/dev/act2_two_uniforms_smoke.gd`
 
 Godot 4.7.2 actual Battle, not a mock: **177 passed, 0 failed**, no script/runtime errors or audio leak at exit in final headless run. Six combinations (1/2/3 heroes × 2 formations) loaded native Battle, both authored atlas roles, arena, roster and production planning. 50 actual frame regions checked. Solo/formation 0 and trio/formation 1 naturally resolved through the real combat loop (both victories); remaining four cases explicitly exercise victory/defeat return branches, not four additional simulated fights. Paths of RunSaveService, MemoryProfile, WizardArchive stayed empty; Act I card list unchanged and no active card/Last Deal. This proves functional review, not native GPU visual acceptance, sound mix, or balance for all team builds.
+
+2026-11-29: user accepted battle/arena/both human sprites ("все ок. продолжай"); no repaint. New card art options awaiting separate D168 selection: [source receipts](CARD_OPTIONS.md). Next isolated event [Gart Bread](../act2_gart_bread/README.md).
