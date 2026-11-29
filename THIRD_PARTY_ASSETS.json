@@ -801,6 +801,24 @@
         "shaders/act2_roadside_wind.gdshader": "136a8dd7728134fbfa77d8a813b0ed33b4b3dfdc216630e225fdcafacccf60fa",
         "docs/qa/act2_roadside/color_ab.webp": "d92bf48496bfc1709f4d9076dc3bdaef79211248d9bad4451a069436694f8b83"
       }
+    },
+    {
+      "id": "act2-gateway-fate-roadside-preview",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project",
+      "revision": "2026-11-29 source-registered Fate Spread window matte, shader, diagnostic from pinned project paintings",
+      "obtained_on": "2026-11-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original local matte and shader, direct existing approved Misdeal plate and reference. No external assets or code and no new generated art. Legacy source and output/reference rights review remains open.",
+      "evidence": "docs/qa/act2_roadside_fate/README.md",
+      "files": {
+        "assets/pixel/table/act2_roadside/fate_window_matte.svg": "ec4c79a2b72031b342166cd195108dfadf9d3d56cd8b42e869b45eae0ff8146e",
+        "shaders/act2_fate_roadside_window.gdshader": "6cb6fde50a4711ed6c9a35765812750bf2b0fdb8b933d180f9f3d1a0930bf570",
+        "docs/qa/act2_roadside_fate/diagnostic_composite.webp": "d235876423b048c12575a57831ea66650f12dd164c98c771fb7230585918f06c"
+      }
     }
   ],
   "release": {

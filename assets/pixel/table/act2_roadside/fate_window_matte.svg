@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <!-- White alpha: only the old window opening. The soft left edge leaves
+       the painted header emblem, table rim, jug, candle flames and wax intact. -->
+  <defs>
+    <linearGradient id="windowBlend" gradientUnits="userSpaceOnUse" x1="944" y1="0" x2="981" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#windowBlend)" d="M944 0 H1259 L1258 9 1255 17 1255 20 1244 21 1237 24 1233 29 1229 36 1227 47 1224 59 1221 70 1219 54 1217 46 1213 42 1209 50 1206 61 1204 73 1200 78 1195 77 1189 78 1180 80 1172 84 1166 88 1162 95 1160 106 1160 116 1157 127 1153 132 1150 126 1146 121 1141 121 1137 124 1134 130 1133 134 1129 132 1124 130 1120 125 1115 121 1110 118 1102 116 1095 116 1091 118 1087 116 1084 111 1081 107 1077 105 1073 106 1069 108 1066 112 1065 115 1055 110 1044 106 1030 102 1015 98 1000 95 984 91 967 87 954 84 944 82 Z"/>
+  <!-- Tiny far corner above the rear candle, outside its flame. -->
+  <path fill="#fff" d="M1270 0 H1280 V27 L1274 23 1270 21 1270 13 Z"/>
+</svg>

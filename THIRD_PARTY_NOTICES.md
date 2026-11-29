@@ -120,3 +120,7 @@ Six new local cinematic Mage poses for the two recruitment outcomes, built-in Im
 ## Project-origin Act II Gateway roadside preview
 
 `act2-gateway-roadside-preview`: project-approved hybrid ImageGen reference, scenery-only plate, original project matte and shaders, unchanged D281 source and diagnostic composite. [Origin and evidence](docs/qa/act2_roadside/README.md). No external asset or dependency; existing source/output rights review remains open.
+
+## Project-origin Act II Fate Spread background
+
+`act2-gateway-fate-roadside-preview`: original matte, local shader and diagnostic from existing exact Misdeal Fate Spread/roadside plate. [Provenance](docs/qa/act2_roadside_fate/README.md). No external dependency or new artwork.
