@@ -97,10 +97,11 @@ func _show_summary(next_stage: String, message: String) -> void:
 	screen.add_child(panel)
 	panel.position = Vector2(215, 290)
 	panel.size = Vector2(850, 398)
-	var titles := {"complete":"ЗОЛОТАЯ ЖАТВА · ОТРЕЗОК ПРОЙДЕН", "defeated":"ЗОЛОТАЯ ЖАТВА · ПОРАЖЕНИЕ", "blocked":"ЗОЛОТАЯ ЖАТВА · ПРОВЕРКА"}
+	var prefix := _summary_prefix()
+	var titles := {"complete":prefix + " · ОТРЕЗОК ПРОЙДЕН", "defeated":prefix + " · ПОРАЖЕНИЕ", "blocked":prefix + " · ПРОВЕРКА"}
 	_label(panel, titles[next_stage], Rect2(26,22,798,55), 27, Color("ddbe85"), true)
 	summary_label = _label(panel,message,Rect2(30,88,790,198),20,Color("e8d8c0"))
-	_label(panel,"Два эпизода · тестовый маршрут · без изменения сохранений",Rect2(30,285,790,36),15,Color("c5b3a4"))
+	_label(panel,_summary_footer(),Rect2(30,285,790,36),15,Color("c5b3a4"))
 	if next_stage != "blocked":
 		restart_button = Button.new()
 		restart_button.text = "НАЧАТЬ ОТРЕЗОК ЗАНОВО"
@@ -110,6 +111,12 @@ func _show_summary(next_stage: String, message: String) -> void:
 		UI.apply_action_button(restart_button, UI.GOLD, true)
 		restart_button.pressed.connect(start_review)
 		restart_button.grab_focus()
+
+func _summary_prefix() -> String:
+	return "ЗОЛОТАЯ ЖАТВА"
+
+func _summary_footer() -> String:
+	return "Два эпизода · тестовый маршрут · без изменения сохранений"
 
 func _label(parent: Control, copy: String, bounds: Rect2, point: int, ink: Color, bold: bool = false) -> Label:
 	var label := Label.new()

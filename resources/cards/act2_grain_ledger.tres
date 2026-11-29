@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RunCardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/run_card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_id = "act2_grain_ledger"
+title = "ХЛЕБНАЯ ВЕДОМОСТЬ"
+card_text = "Писарь сверяет обе печати. Рядом договариваются о подводах."
+wizard_line = "Назови того, кто видел груз. Остальное покажут печати."
+type_label = "СОБЫТИЕ"
+tier = 1
+resolution_type = "event"

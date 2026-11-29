@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EncounterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/encounter_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+encounter_id = "act2_closing_market"
+title = "РЫНОК ЗАКРЫВАЕТСЯ"
+card_text = "Ряды пустеют. За тентом слышно, как взводят арбалеты."
+wizard_line = "За полотном они уже выбрали себе место."
+arena_id = "act2_golden_harvest"
+enemy_unit_paths = PackedStringArray("res://resources/units/royal_deserter_shield.tres", "res://resources/units/road_deserter_crossbow.tres")
+enemy_names = PackedStringArray("Заслон", "Стрелок верхнего ряда")
+enemy_positions = PackedVector2Array(835, 280, 1045, 180)
+formation_hint = "Верхний прострел сейчас. Нижний стрелок выйдет после падения заслона."
+second_wave_unit_paths = PackedStringArray("res://resources/units/road_deserter_crossbow.tres")
+second_wave_names = PackedStringArray("Стрелок нижнего ряда")
+second_wave_positions = PackedVector2Array(930, 368)
+second_wave_hint = "Полотнище откроет нижний ряд. Проверьте ближний фланг."
+wave_one_status = "ВЕРХНИЙ РЯД — под тентом остаётся заслон."
+wave_intermission_status = "ТЕНТ ПОДНЯТ — открыт нижний ряд. Перестройтесь."
+wave_two_status = "НИЖНИЙ РЯД — новая линия обстрела."
+wave_intermission_wizard_line = "Слышишь, как уходят кольца по верёвке?"
+wave_two_wizard_line = "Теперь они видят дорогу насквозь."

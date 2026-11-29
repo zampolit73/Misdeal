@@ -870,6 +870,27 @@
       "files": {
         "assets/pixel/card_unification_v1/run/act2_two_uniforms_approved_option3.webp.b64": "9eec83f002500da7f5f3e6ce303edcb6ea48249ce6f16b46c529da2e4e0b1e96"
       }
+    },
+    {
+      "id": "act2-red-sails-preview-10",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Red Sails 1.0 isolated F6 plates and paired D168 review sheets",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original text-only project briefs, no third-party image sources or assets embedded. Output terms and source hashes documented. D168 options are for review.",
+      "evidence": "docs/qa/act2_red_sails/README.md",
+      "files": {
+        "assets/pixel/act2_red_sails/crossing.webp": "e2a8ceae89969ecafeac3573cd2d1bd3259641d031a067de5fe48d1dfe624257",
+        "assets/pixel/act2_red_sails/infirmary.webp": "ca45ade469d22988912c046438c81027cb1fa8456bbadc081afbf4c7328c312e",
+        "assets/pixel/act2_red_sails/market.webp": "8fbe821f3a95dd23d6c68d2c20f0e1452b34f5f527131123765b7a15d6976a90",
+        "assets/pixel/act2_red_sails/warehouse.webp": "f5d3318b459d1dae9385f64ad05e67ead388d6164e60386bbd6510320c87a386",
+        "docs/qa/act2_red_sails/cards_a.webp": "8210a30819bf3bc1cf0e1bfb01f6c2ed1965441de1b864612b08209c4a7791ce",
+        "docs/qa/act2_red_sails/cards_b.webp": "1040575b70743d00ec4aeda345ee3d47aca9e40c91f7e612cecae39ea4821305"
+      }
     }
   ],
   "release": {

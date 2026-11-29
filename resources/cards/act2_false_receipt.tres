@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RunCardData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/run_card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_id = "act2_false_receipt"
+title = "ПОДДЕЛЬНАЯ РАСПИСКА"
+card_text = "Сборщик пытается уйти с книгой поборов. Его прикрывают на настиле."
+wizard_line = "Посмотри, кто прижимает книгу к груди."
+type_label = "БОЙ"
+tier = 1
+resolution_type = "combat"
+target_path = "res://resources/encounters/act2_false_receipt.tres"
