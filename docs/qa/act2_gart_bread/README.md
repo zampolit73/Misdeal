@@ -15,3 +15,5 @@ User accepted the Golden Harvest 1.0 battle, arena and two human atlases ("вс�
 Godot 4.7.2 headless, actual RunState + native EventChoicePresentation: **69 passed, 0 failed**, no runtime errors in final run. Four fixtures: solo no gold, duo pay, trio near-full heal, trio exact funds/full HP pay. Checked original texture reference, choice availability, actual HP/gold, caps, exact cost, duplicate inputs, story outcome and consequence navigation, no active card, persistent paths empty, Act I pool unchanged.
 `godot --headless --path . --script res://scripts/dev/act2_gart_bread_smoke.gd`.
 Native GPU/visual review, full II act persistence and subsequent river story remain open.
+
+1.3 linked mode reuses this exact scene, rule and source with the post-battle party; no fixture reset in linked mode, no replay at individual event, one exit via «К итогу». Standalone default remains unchanged, original 69/69 regression passes. See [linked route QA](../act2_golden_harvest/README.md#linked-f6-route-13).

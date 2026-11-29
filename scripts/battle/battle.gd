@@ -141,6 +141,7 @@ var deployment_floor_markers: Node2D
 @export var combat_planning_disabled := false
 # Dev scene only. Ordinary battles retain their exact reward/Last Deal routes.
 @export var isolated_encounter_review := false
+var isolated_review_action_label := "К ОБЗОРУ"
 var combat_plan_controller: Node
 var warden_intro: WARDEN_INTRO
 
@@ -1781,13 +1782,13 @@ func _finish_battle(player_won: bool) -> void:
 		_set_status("Пробный бой · прогресс не сохранён")
 		_play_battle_audio("victory" if player_won else "defeat")
 		if player_won:
-			continue_button.text = "К ОБЗОРУ"
+			continue_button.text = isolated_review_action_label
 			continue_button.visible = true
 			continue_button.disabled = false
 		else:
 			last_deal_price_label.text = "ПРОБНЫЙ БОЙ · БЕЗ ПОСЛЕДНЕЙ СДЕЛКИ"
 			last_deal_price_label.visible = true
-			last_deal_refuse_button.text = "К ОБЗОРУ"
+			last_deal_refuse_button.text = isolated_review_action_label
 			last_deal_refuse_button.visible = true
 			last_deal_refuse_button.disabled = false
 	elif player_won:

@@ -1,5 +1,8 @@
 extends Control
 ## Native F6 review only; no actual campaign routing or persistent writes.
+signal linked_event_finished
+
+var linked_route := false
 const EVENT := preload("res://scripts/event/act2_gart_bread.gd")
 const CARD: RunCardData = preload("res://resources/cards/act2_bread_with_crown.tres")
 const PLATE := preload("res://assets/pixel/intro/act2_gateway/gart_mill.webp")
@@ -31,13 +34,21 @@ func _ready() -> void:
 		_new_page("blocked")
 		_label(page, "Откройте сцену отдельно через F6. Сохранения не изменены.", Rect2(180, 300, 920, 100), 24)
 		return
-	reset_review(2, 35, 26.0)
+	if linked_route:
+		# A linked route enters with the real post-battle party. No re-seeding.
+		if not state.last_battle_won or state.has_active_card() or state.party_roles.is_empty() or state.has_event_outcome(EVENT.ID):
+			_new_page("blocked")
+			_label(page, "Сначала завершите бой отрезка.", Rect2(180, 300, 920, 100), 24)
+			return
+		_show_intro()
+	else:
+		reset_review(2, 35, 26.0)
 
 func safe_to_preview() -> bool:
 	return state != null and not state.CARD_PATHS.has(CARD.card_id) and SAVE.instance().path.is_empty() and MEMORY.instance().path.is_empty() and ARCHIVE.instance().path.is_empty()
 
 func reset_review(party_size: int = 2, initial_gold: int = 35, missing_hp: float = 26.0) -> bool:
-	if not safe_to_preview() or party_size < 1 or party_size > 3 or initial_gold < 0 or missing_hp < 0.0:
+	if linked_route or not safe_to_preview() or party_size < 1 or party_size > 3 or initial_gold < 0 or missing_hp < 0.0:
 		return false
 	state.reset_run()
 	if not state.choose_protagonist("knight"):
@@ -71,7 +82,7 @@ func _new_page(value: String) -> void:
 
 func _show_intro() -> void:
 	_new_page("intro")
-	_banner("АКТ II  /  ЗОЛОТАЯ ЖАТВА  ·  ПРОБНОЕ СОБЫТИЕ")
+	_banner("АКТ II  /  ЗОЛОТАЯ ЖАТВА  ·  2 ИЗ 2" if linked_route else "АКТ II  /  ЗОЛОТАЯ ЖАТВА  ·  ПРОБНОЕ СОБЫТИЕ")
 	_dialogue("ГАРТ У МЕЛЬНИЦЫ",
 		"«Когда сборщики забрали посевное зерно, я вернул деревне мешки. Но хлеб всё ещё приходится делить».",
 		"Женщина, получившая хлеб, прижимает его к груди. Гарт спрашивает, нужна ли доля вашему отряду.",
@@ -177,12 +188,21 @@ func show_consequence() -> void:
 		_dialogue("ХЛЕБ ОСТАЛСЯ СЕМЬЕ",
 			"«У амбара Трёх Дворов хранят старые записи. Спросите хозяйку мельницы, откуда пришли мешки. Она вас вспомнит».",
 			"Зацепка сохранена: свидетель происхождения зерна. Её можно будет использовать в истории «Хлебная ведомость».",
-			"ПОВТОРИТЬ ТЕСТ", func() -> void: reset_review())
+			"К ИТОГУ" if linked_route else "ПОВТОРИТЬ ТЕСТ", _finish_consequence)
 	else:
 		_dialogue("ПАЁК В ДОРОГУ",
 			"«Держите. Впереди путь длиннее, чем кажется». Гарт возвращается к раздаче.",
 			"Отряд восстановил здоровье. Свидетель происхождения зерна не найден; дальнейшая история остаётся открытой.",
-			"ПОВТОРИТЬ ТЕСТ", func() -> void: reset_review())
+			"К ИТОГУ" if linked_route else "ПОВТОРИТЬ ТЕСТ", _finish_consequence)
+
+func _finish_consequence() -> void:
+	if stage != "consequence" or not safe_to_preview():
+		return
+	if linked_route:
+		stage = "completed"
+		linked_event_finished.emit()
+	else:
+		reset_review()
 
 func _refresh_stats() -> void:
 	gold_label.text = "ЗОЛОТО  %d" % state.gold
