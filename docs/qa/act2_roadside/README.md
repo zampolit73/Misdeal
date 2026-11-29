@@ -6,7 +6,7 @@
 
 Pull main; in Godot 4.7.x open `scenes/dev/act2_roadside_table.tscn`, F6. Keys:
 1 composite; 2 unchanged original D281 texture (no mask); 3 full background; 4 source matte.
-M toggles local wind; P pauses the animation clock; R resets it; H hides the diagnostic footer.
+C toggles the muted (default) and original backdrop palettes; M toggles local wind; P pauses the animation clock; R resets it; H hides the diagnostic footer.
 Check edges of hood/shoulders, hands, candle flames, cup/skull and rim; original table alignment; road, wheat, cloth and mill motion. The mill has a small bounded painted-sail oscillation, not full blade rotation. Outside the local patches the backdrop is static. No newly generated character, hand, tabletop or prop pixels are used. The matte's antialiased boundary is a blend, not a pixel-identical edge; fully opaque regions directly sample the original texture.
 
 ![Offline diagnostic composite, static](diagnostic_composite.webp)
@@ -31,3 +31,12 @@ godot --headless --path . --script res://scripts/dev/act2_roadside_table_smoke.g
 Offline diagnostic composite visually inspected; edge of right sleeve refined. Native GPU display/motion, different aspect ratios, actual F5/full project and Fate Spread have not been tested here. F6 review by player required before actual Act II routing.
 
 Next: once native table is approved, stage the Act II Fate Spread background while preserving exact UI geometry and 12+XIII; then complete other Gateway panels, and wire only the agreed actual transition/outcomes.
+
+
+## Palette review
+
+Player's native F6 screenshot showed overly bright and saturated scenery. Default is now a reversible shader grade, confined to the **new background**: luminance mix with 70% original chroma, RGB multipliers 0.86/0.91/0.96, so the sunset remains warm but softer. C restores the exact old sample path; original D281 foreground, its material/matte and all textures remain unchanged. No global grade, no changes to wind or layout.
+
+![Offline A/B: previous on left; muted on right](color_ab.webp)
+
+The comparison is a software diagnostic of the same color equation over the existing decoded plate/actual imported alpha at static offset -40, not a native GPU screenshot. The player supplied native evidence for the previous version only. Isolated Godot 4.7.2 smoke **72 checks / 0 failures**, including unchanged backdrop/matte hashes, default + bypass/restoration, unmodified foreground material and independence from layer/motion toggles. Native color acceptance pending. Existing art/license review boundaries unchanged.

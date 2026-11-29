@@ -785,7 +785,7 @@
       "status": "verified",
       "origin": "generated",
       "author": "Misdeal project / OpenAI ChatGPT ImageGen; project-authored matte and shaders",
-      "revision": "2026-11-29, approved project hybrid, scenic-only edit, source matte and static diagnostic",
+      "revision": "2026-11-29, approved project hybrid, scenic-only edit, source matte and static diagnostic; reversible palette review A/B",
       "obtained_on": "2026-11-29",
       "licenses": [
         "PROJECT-ORIGIN"
@@ -798,7 +798,8 @@
         "docs/act2_southern_road/table_hybrid_approved.webp": "39c4ee7252afbe1830ef44ec96234b38851766e326b3cdbc62867b354b01ade7",
         "docs/qa/act2_roadside/diagnostic_composite.webp": "05d428831b115e46db9fbf371448d7753f9ca47776c0b37b2cb418dd85bf5d21",
         "shaders/act2_roadside_foreground.gdshader": "96cc85965b70ef63dd35c2cece2dca3aab8f509724f0f0460d1628e8ec50f086",
-        "shaders/act2_roadside_wind.gdshader": "ceab8b54a4e7006d8897cc13aff5cee548139108d0faedfc8e427d51a75b1a4f"
+        "shaders/act2_roadside_wind.gdshader": "136a8dd7728134fbfa77d8a813b0ed33b4b3dfdc216630e225fdcafacccf60fa",
+        "docs/qa/act2_roadside/color_ab.webp": "d92bf48496bfc1709f4d9076dc3bdaef79211248d9bad4451a069436694f8b83"
       }
     }
   ],

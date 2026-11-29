@@ -9,6 +9,7 @@ const WIND_SHADER := preload("res://shaders/act2_roadside_wind.gdshader")
 var elapsed: float = 0.0
 var paused: bool = false
 var motion_enabled: bool = true
+var muted_palette: bool = true
 var layer := 0 # 0 composite; 1 original source; 2 background; 3 matte.
 var _wind: ShaderMaterial
 var _front_material: ShaderMaterial
@@ -64,6 +65,10 @@ func set_motion(value: bool) -> void:
 	motion_enabled = value
 	_refresh()
 
+func set_muted_palette(value: bool) -> void:
+	muted_palette = value
+	_refresh()
+
 func set_paused(value: bool) -> void:
 	paused = value
 	_refresh()
@@ -80,8 +85,9 @@ func _refresh() -> void:
 	_matte_debug.visible = layer == 3
 	_wind.set_shader_parameter("backdrop_offset_px", 40.0 if layer == 0 else 0.0)
 	_wind.set_shader_parameter("motion_strength", 1.0 if motion_enabled else 0.0)
+	_wind.set_shader_parameter("muted_palette", muted_palette)
 	var states := ["ACT II · composite", "ACT I · exact source", "ACT II · background", "Source matte"]
-	_legend.text = "%s   |   1/2/3/4 layers   M wind %s   P %s   R restart   H hide" % [states[layer], "on" if motion_enabled else "off", "paused" if paused else "pause"]
+	_legend.text = "%s   |   1/2/3/4 layers   C color %s   M wind %s   P %s   R restart   H hide" % [states[layer], "muted" if muted_palette else "original", "on" if motion_enabled else "off", "paused" if paused else "pause"]
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:
@@ -91,6 +97,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_2: set_review_layer(1)
 		KEY_3: set_review_layer(2)
 		KEY_4: set_review_layer(3)
+		KEY_C: set_muted_palette(not muted_palette)
 		KEY_M: set_motion(not motion_enabled)
 		KEY_P: set_paused(not paused)
 		KEY_R: restart_motion()

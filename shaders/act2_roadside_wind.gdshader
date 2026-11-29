@@ -2,6 +2,7 @@ shader_type canvas_item;
 render_mode unshaded;
 uniform float elapsed = 0.0;
 uniform float backdrop_offset_px = 40.0;
+uniform bool muted_palette = true;
 uniform float motion_strength : hint_range(0.0, 1.0) = 1.0;
 const vec2 SIZE = vec2(1280.0, 720.0);
 
@@ -33,5 +34,13 @@ void fragment() {
     float a = 0.035 * sin(t * 0.9) * mill;
     vec2 rotated = vec2(cos(a) * d.x - sin(a) * d.y, sin(a) * d.x + cos(a) * d.y);
     shift += rotated - d;
-    COLOR = texture(TEXTURE, clamp((p + shift * motion_strength) / SIZE, vec2(0.0), vec2(1.0)));
+    vec4 original = texture(TEXTURE, clamp((p + shift * motion_strength) / SIZE, vec2(0.0), vec2(1.0)));
+    // Art-direction grade on the NEW environment only. Original D281 foreground
+    // has its own independent material and is never color-graded here.
+    if (muted_palette) {
+        float luminance = dot(original.rgb, vec3(0.2126, 0.7152, 0.0722));
+        vec3 restrained = mix(vec3(luminance), original.rgb, 0.70);
+        original.rgb = restrained * vec3(0.86, 0.91, 0.96);
+    }
+    COLOR = original;
 }
