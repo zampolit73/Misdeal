@@ -1,6 +1,9 @@
 extends Control
 ## Isolated F6 slice, using native Battle, UnitData and production planning.
 const CARD: RunCardData = preload("res://resources/cards/act2_two_uniforms.tres")
+const CARD_ART := preload("res://scripts/ui/card_art_catalog.gd")
+const CARD_SKIN := preload("res://scripts/ui/card_ds3_skin.gd")
+const TABLE_SKIN := preload("res://scripts/table/table_offer_skin.gd")
 const ANIMATION_LIBRARY := preload("res://scripts/battle/unit_animation_library.gd")
 const ROLES := ["royal_deserter_shield", "road_deserter_crossbow"]
 const COUNTS := {"idle":4, "walk":6, "attack":6, "hit":3, "death":6}
@@ -11,6 +14,7 @@ const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
 var party_picker: OptionButton
 var formation_picker: OptionButton
 var menu: Control
+var card_preview: Button
 var error_label: Label
 var review_battle: Control
 
@@ -26,9 +30,14 @@ func _ready() -> void:
 	scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(scrim)
-	menu = PanelContainer.new()
-	menu.position = Vector2(305, 130)
-	menu.size = Vector2(670, 460)
+	menu = Control.new()
+	menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(menu)
+	_build_card_preview()
+	var panel := PanelContainer.new()
+	panel.position = Vector2(590, 130)
+	panel.size = Vector2(530, 460)
+	menu.add_child(panel)
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("201612")
 	style.border_color = Color("846342")
@@ -37,14 +46,12 @@ func _ready() -> void:
 	style.content_margin_right = 28
 	style.content_margin_top = 22
 	style.content_margin_bottom = 22
-	menu.add_theme_stylebox_override("panel", style)
-	add_child(menu)
+	panel.add_theme_stylebox_override("panel", style)
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 12)
-	menu.add_child(content)
+	panel.add_child(content)
 	content.add_child(_label("АКТ II · ЗОЛОТАЯ ЖАТВА", 17))
 	content.add_child(_label(CARD.title, 33))
-	content.add_child(_label(CARD.card_text, 18))
 	content.add_child(_label("Состав отряда (тестовый, без наград)", 17))
 	party_picker = OptionButton.new()
 	party_picker.add_item("Рыцарь",1)
@@ -60,12 +67,43 @@ func _ready() -> void:
 	var launch := Button.new()
 	launch.text = "НАЧАТЬ ПРОБНЫЙ БОЙ"
 	launch.custom_minimum_size.y = 48
-	launch.pressed.connect(func() -> void: launch_review(party_picker.get_selected_id(), formation_picker.get_selected_id()))
+	launch.pressed.connect(_launch_selected)
+	card_preview.pressed.connect(_launch_selected)
 	content.add_child(launch)
 	content.add_child(_label("Нативный боевой план MISDEAL. Победа или поражение возвращают к обзору. Сохранения I акта не изменяются.", 15))
 	error_label = _label("", 15)
 	error_label.add_theme_color_override("font_color", Color("f1af9b"))
 	content.add_child(error_label)
+	if (card_preview.get_node("Art") as TextureRect).texture == null:
+		_fail("Не найден утверждённый арт карты.")
+		launch.disabled = true
+		card_preview.disabled = true
+
+func _build_card_preview() -> void:
+	# Reuse the production Table face and catalog, not a baked card mockup.
+	card_preview = Button.new()
+	card_preview.name = "ApprovedCard"
+	menu.add_child(card_preview)
+	var art := TextureRect.new()
+	art.name = "Art"
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.texture = CARD_ART.get_run_card_texture(CARD.card_id)
+	card_preview.add_child(art)
+	var copies := {"Title": CARD.title, "Type": CARD.type_label, "Description": TABLE_SKIN.short_description(CARD.card_text, 56), "Hint": "НАЧАТЬ БОЙ", "Mark": ""}
+	for copy: String in copies:
+		var label := Label.new()
+		label.name = copy
+		label.text = copies[copy]
+		card_preview.add_child(label)
+	CARD_SKIN.apply_table(card_preview)
+	CARD_SKIN.fit_table_copy(card_preview.get_node("Title"), 18, 15, 2)
+	CARD_SKIN.fit_table_copy(card_preview.get_node("Description"), 15, 13, 3)
+	CARD_SKIN.grade(art)
+	card_preview.position = Vector2(168, 132)
+	card_preview.scale = Vector2(1.35, 1.35)
+
+func _launch_selected() -> void:
+	launch_review(party_picker.get_selected_id(), formation_picker.get_selected_id())
 
 func _label(message: String, point: int) -> Label:
 	var label := Label.new()

@@ -854,6 +854,22 @@
         "assets/pixel/units/act2_golden_harvest/royal_deserter_shield.webp.b64": "fc1e2318bd62defff0667406ed161eae1f2057c61a5aa1dc5463f69ad811e760",
         "assets/pixel/units/act2_golden_harvest/road_deserter_crossbow.webp.b64": "cb7f4aa112584c4d65591b4d320d77bd904648d3310945e118204dc443dbca5f"
       }
+    },
+    {
+      "id": "act2-two-uniforms-approved-card",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ChatGPT ImageGen",
+      "revision": "2026-11-29 exact player-selected option 3; original source RGB 1604x981 prepared to WebP 448x274 Q94, Base64 packaging only after selection",
+      "obtained_on": "2026-11-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Existing project arena, two original human role poses and Iron Wall style reference only. No third-party art imported. Source and output rights remain subject to release audit; visual approval not legal clearance.",
+      "evidence": "docs/qa/act2_golden_harvest/CARD_OPTIONS.md",
+      "files": {
+        "assets/pixel/card_unification_v1/run/act2_two_uniforms_approved_option3.webp.b64": "9eec83f002500da7f5f3e6ce303edcb6ea48249ce6f16b46c529da2e4e0b1e96"
+      }
     }
   ],
   "release": {

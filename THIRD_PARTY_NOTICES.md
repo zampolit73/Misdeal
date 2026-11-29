@@ -133,3 +133,7 @@ Six new local cinematic Mage poses for the two recruitment outcomes, built-in Im
 ## Project-origin Act II Golden Harvest — Two Uniforms
 
 `act2-golden-harvest-two-uniforms-review`: Misdeal / OpenAI ChatGPT ImageGen, one new arena and two independent 25-pose human atlases, using only original Misdeal references for scale and continuity. [Source checksums, generation and QA](docs/qa/act2_golden_harvest/README.md). Existing approved hero art and original arena files unchanged. Rights audit remains open.
+
+## Project-origin Act II Two Uniforms approved card
+
+`act2-two-uniforms-approved-card`: Misdeal project / OpenAI ChatGPT ImageGen, 2026-11-29. Exact player-selected option 3, original project arena and enemy frames as references, Iron Wall style reference only. [Source and output hashes, approval](docs/qa/act2_golden_harvest/CARD_OPTIONS.md). No external artwork introduced or new generation after approval. Rights review remains open.

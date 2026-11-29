@@ -47,6 +47,20 @@ func _run() -> void:
 	var screen: Control = scene.instantiate()
 	root.add_child(screen)
 	await process_frame
+	var card: RunCardData = load("res://resources/cards/act2_two_uniforms.tres")
+	var catalog := load("res://scripts/ui/card_art_catalog.gd")
+	var art: Texture2D = catalog.get_run_card_texture(card.card_id)
+	check(not state.CARD_PATHS.has(card.card_id), "approved art is not an Act I card")
+	check(card.art_path.ends_with("act2_two_uniforms_approved_option3.webp.b64"), "selected source path")
+	check(art != null and art.get_size() == Vector2(448,274), "approved art decodes at native size")
+	var source := Marshalls.base64_to_raw(FileAccess.get_file_as_string(card.art_path).strip_edges())
+	var digest := HashingContext.new()
+	digest.start(HashingContext.HASH_SHA256)
+	digest.update(source)
+	check(digest.finish().hex_encode() == "1d107ff527f5877e1392f14c13e2033e98f362bc1366a98da3b53bb59b363435", "exact selected WebP bytes")
+	check(screen.card_preview.has_node("DS3CardFrame"), "native production card skin")
+	check(screen.card_preview.get_node("Art").texture == art, "visible art uses production catalog")
+	check(screen.card_preview.get_node("Title").text == card.title and screen.card_preview.get_node("Type").text == card.type_label, "actual card data")
 	# Native engine simulation at 4x, solo and three-hero party. All six
 	# combinations must load/return, but two run their actual combat to result.
 	Engine.time_scale = 4.0

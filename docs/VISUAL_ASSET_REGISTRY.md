@@ -1,6 +1,10 @@
+## Act II · Golden Harvest 1.2 — selected Two Uniforms card
+
+`assets/pixel/card_unification_v1/run/act2_two_uniforms_approved_option3.webp.b64` — only the player-selected third, exact prepared 448×274 WebP; no repaint, no crop or color change after approval. Original RGB source matched player attachment pixel-for-pixel. Existing production DS3 card frame and catalog, isolated F6. [Hashes, approval and QA](qa/act2_golden_harvest/CARD_OPTIONS.md).
+
 ## Act II · Golden Harvest 1.1 — accepted battle, source-preserving Gart scene
 
-Player accepted Golden Harvest 1.0 original arena and both 25-pose humans. `gart_mill.webp` directly reused in the F6 story and as two AtlasTexture crops for decision art; established Black & Gold UI frame. No new stored art in this event. [Event QA](qa/act2_gart_bread/README.md). Three new D168 card-image options rendered and shown; selection pending, no runtime bitmap until selected. [Candidate receipts](qa/act2_golden_harvest/CARD_OPTIONS.md).
+Player accepted Golden Harvest 1.0 original arena and both 25-pose humans. `gart_mill.webp` directly reused in the F6 story and as two AtlasTexture crops for decision art; established Black & Gold UI frame. No new stored art in this event. [Event QA](qa/act2_gart_bread/README.md). Three new D168 card-image options rendered and shown; option 3 selected and installed in 1.2; other options remain uninstalled. [Candidate receipts](qa/act2_golden_harvest/CARD_OPTIONS.md).
 
 ## Act II · Golden Harvest — Two Uniforms candidate
 

@@ -23,6 +23,8 @@ const D261_COURT_CARD_WEBP_B64 := "res://assets/pixel/card_unification_v1/run/co
 const D350_DEBTOR_BONES_WEBP_B64 := "res://assets/pixel/card_unification_v1/run/debtor_bones_d350_approved_bone_dice.webp.b64"
 
 const RUN_CARDS := {
+	# Act II D168: player selected the exact third image; isolated F6 only.
+	"act2_two_uniforms": "run/act2_two_uniforms_approved_option3.webp.b64",
 	# D331 user-approved individual card scene compositions.
 	"bone_crush": "run/bone_crush_d331_approved_option2.webp",
 	"blood_ledger": "run/blood_ledger_d331_approved_scribe.webp",
@@ -337,7 +339,7 @@ static func _get_texture(paths: Dictionary, art_id: String, expected_size: Vecto
 	if _texture_cache.has(path):
 		return _texture_cache[path] as Texture2D
 
-	var data := FileAccess.get_file_as_bytes(path)
+	var data := Marshalls.base64_to_raw(FileAccess.get_file_as_string(path).strip_edges()) if path.ends_with(".b64") else FileAccess.get_file_as_bytes(path)
 	if data.is_empty():
 		push_warning("Wave 1 card art is empty, using previous approved texture: %s" % path)
 		return null
