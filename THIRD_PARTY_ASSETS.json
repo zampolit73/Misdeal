@@ -729,6 +729,40 @@
       "files": {
         "docs/act2_southern_road/concept.webp": "7c8e7c3f5a48f480bd8559398ea4f8a531074fc67aa0208a4e1f22a390a5ea6e"
       }
+    },
+    {
+      "id": "squad-dossier-redesign-v4-review-composites",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project",
+      "revision": "5c3c38b1 — three documented review-only layout composites using existing project artwork",
+      "obtained_on": "2026-11-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Provenance: preexisting review README and commit 5c3c38b1 document direct reuse of original Misdeal D413 portraits/thumbnails, D414 glyphs, D287 corners/crest and D416 table backdrop. No new imported runtime font, third-party artwork or new production resource; documentation-only mockups. Existing component rights remain part of the unresolved legacy release review; this entry records the exact composite files, not clearance of underlying legacy assets.",
+      "evidence": "docs/qa/squad_dossier_redesign_v4/README.md",
+      "files": {
+        "docs/qa/squad_dossier_redesign_v4/variant_1_hero.webp": "f118489517fc462bbad631d5af43ebcfe63c52fc028c93583cad946d48f5943a",
+        "docs/qa/squad_dossier_redesign_v4/variant_2_chronicle.webp": "bc1055e3f11c25077177a067265279290870bfb16d0566104c92f85a2cf6d7ea",
+        "docs/qa/squad_dossier_redesign_v4/variant_3_fates.webp": "62070f4ea2ac22b87c9e97d123ec8d883486e13ee632bfe553ec5c6b4ea499df"
+      }
+    },
+    {
+      "id": "act2-gateway-table-variants-review",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ChatGPT ImageGen",
+      "revision": "2026-11-29 review board, original generated 1024x1536 PNG",
+      "obtained_on": "2026-11-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Documentary visual direction only, generated using two pinned project-owned approved visual references; no external assets imported. Final production foreground must use exact original layers, not the approximated generated foreground. Tool and legacy reference rights remain subject to release review; no clearance assertion.",
+      "evidence": "docs/act2_southern_road/TABLE_VARIANTS.md",
+      "files": {
+        "docs/act2_southern_road/table_variants.png": "ea688e77eead9fa49ef10cc5d5fda9c569d02a64f5e3a68451ba33298c1bcaf7"
+      }
     }
   ],
   "release": {
