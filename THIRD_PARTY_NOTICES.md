@@ -124,3 +124,8 @@ Six new local cinematic Mage poses for the two recruitment outcomes, built-in Im
 ## Project-origin Act II Fate Spread background
 
 `act2-gateway-fate-roadside-preview`: original matte, local shader and diagnostic from existing exact Misdeal Fate Spread/roadside plate. [Provenance](docs/qa/act2_roadside_fate/README.md). No external dependency or new artwork.
+
+
+## Project-origin Act II Gateway comic plates
+
+`act2-gateway-comic-plates`: Misdeal / OpenAI ChatGPT ImageGen, new Southern Road and Gart mill plates using existing project concept and roadside references. No external asset or dependency; exact source and delivery hashes and generation briefs in [Gateway 1.5 QA](docs/qa/act2_gateway_comic/README.md). Legacy/source/output rights review remains open.

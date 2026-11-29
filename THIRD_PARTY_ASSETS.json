@@ -819,6 +819,23 @@
         "shaders/act2_fate_roadside_window.gdshader": "6cb6fde50a4711ed6c9a35765812750bf2b0fdb8b933d180f9f3d1a0930bf570",
         "docs/qa/act2_roadside_fate/diagnostic_composite.webp": "d235876423b048c12575a57831ea66650f12dd164c98c771fb7230585918f06c"
       }
+    },
+    {
+      "id": "act2-gateway-comic-plates",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ChatGPT ImageGen",
+      "revision": "2026-11-29, full-screen new Southern Road and Gart mill plates; exact project visual references, RGB WebP preparation",
+      "obtained_on": "2026-11-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Only existing project concept and roadside references; two new location/Act II character plates. No imported third-party artwork or code. Reference and generated output rights remain subject to release audit; no claim of legal clearance.",
+      "evidence": "docs/qa/act2_gateway_comic/README.md",
+      "files": {
+        "assets/pixel/intro/act2_gateway/road.webp": "487517baf7d0f09451e92906468fe6925b89e6b7c31ac3fbd1ac6226ee6da02d",
+        "assets/pixel/intro/act2_gateway/gart_mill.webp": "aae16fa48709270452a790c50a880b481ad22489349c05ee44007b66d8dadf24"
+      }
     }
   ],
   "release": {
