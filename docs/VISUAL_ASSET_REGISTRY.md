@@ -1,3 +1,7 @@
+## Act II · Golden Harvest — Two Uniforms candidate
+
+`assets/pixel/battle/arenas/act2_golden_harvest/two_uniforms.webp`: original muted outdoor field plate, 1280×720. `assets/pixel/units/act2_golden_harvest/{royal_deserter_shield,road_deserter_crossbow}.webp.b64`: original independent human packs (6×5, 96px, 25 separate poses). Old original scene references and D412 hero art not altered; F6-only, visual review pending. [Generation, source and runtime checksums](qa/act2_golden_harvest/README.md).
+
 ## Squad dossier · Codex book plate
 
 `assets/pixel/ui/squad_dossier_codex/book.webp` — text-free 1280×720 generated open-book background from the player's selected project reference, no character/relic art in the plate. D413 portraits and gilded frames, D414 icons and existing reliquary illustrations remain live layers. [QA, source hashes and rights review](qa/squad_dossier_codex/README.md).

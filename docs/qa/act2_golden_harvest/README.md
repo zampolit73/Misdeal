@@ -1,0 +1,34 @@
+# Act II · Golden Harvest 1.0 — Two Uniforms
+
+## F6 review
+
+Open `scenes/dev/act2_two_uniforms_preview.tscn`. Choose 1–3 existing heroes and either enemy deployment. Native Battle, native per-hero tactical plan or classic orders, movable heroes, attacks and defeat/death. Native result/review returns to the selector. No active campaign card, Last Deal, reward, persistent profile or Act I route. The card resource is deliberately NOT present in CARD_PATHS/ACT1_CARD_IDS; its final card illustration needs the established D168 variant-selection process. This is not the live Act II transition or a balance approval. Gart's event is next.
+
+- `act2_two_uniforms.tres` card → encounter → 2 UnitData resources, two fixed formations, ordinary movement/collision/targeting and physical hits. Shield 150 HP, 13 damage / 1.15s, 54 range; crossbow 88 HP, 15 damage / 1.6s, 250 range (min 100). Values are provisional review tuning; no new shielding/mechanical cover rule. New actors use standard Hunt target role and the normal melee/ranged attack flow.
+- Runtime atlas loader opts in ONLY the two new human roles. Exactly 25 unique authored cels, 96×96, 6×5, 5 clear slots: idle4 / walk6 / attack6 / hit3 / death6. Each uses actual authored motion/grounding (sole y92.5), material-aware foley/hit/death, no skeleton fragments. Reuse existing melee/cloth/armor/bow SFX and courtyard bed, pending dedicated crossbow/field sound.
+- New arena 1280×720, muted late-day palette, ground compatible with Act I combat bounds; no crypt haze or imported overlay; no environment movement yet. Existing hero D412 packs, native UI and tactical combat logic are reused directly, no source-art overwrite.
+
+## Provenance
+
+All three original generated source PNGs (ImageGen, 2026-11-29, from project references only):
+- Arena source 1672×941 RGB, SHA256 `594c242631d399d7f44013e41e3c9e4456c2d41a98238284cc5e170034f1c398`. Brief: original Southern Road threshing yard amid wheat and windmill, muted dusk from existing road, broad empty hard-packed earth with arena camera/floor from Act I graveyard; trees, cart and fences outside playable ground, no figures/no UI. Resize 1280×720 LANCZOS, WebP Q92.
+- Shield source 1374×1145 RGBA, SHA256 `9b987955131cdf1ead837c3af2dc48ffc03ba197b4f1ee7b7dc82f2beb94339e`. Brief: new live bearded human in open helmet, tarnished armor, worn wine-red surcoat, kite shield with stripe, sword; full 25 individually painted poses, consistent face and gear, same grid/camera as crypt guard only (not reskin).
+- Crossbow source 1374×1145 RGBA, SHA256 `635b5d3af15aa2c0d29bdec38782d6034971fc5317e94a4c7c5101a4f39e0669`. Brief: new live bearded hooded soldier, muted grey-brown tunic, wooden horizontal-prod crossbow, 25 same-layout individual poses, bone archer used only for pose layout, not reskin.
+- Pack construction: raw 229px row strips, largest distinct alpha-connected actor components sorted by x (4/6/6/3/6), component-adjacent two-pixel edge retention and alpha noise cleanup, crop/scale 0.397 max with 90px envelope, horizontal centering, common y93 exclusive floor, lossless RGBA WebP→base64. No duplicated pose, automated tween or interpolated frame. Raw source PNGs are generation receipts; shipped encoded paths/hashes below.
+
+Pinned original project reference blob SHAs (all untouched at base b535977e):
+- Graveyard `assets/pixel/battle/arenas/arena_redraw_v2/graveyard.webp` — `340afa922f3d0dd7decc7fea75470c34b2c3cb6b`.
+- Southern Road `assets/pixel/intro/act2_gateway/road.webp` — `4726dc7ca93e3482e2bb43cb3d5b71ed4748fb91`.
+- `assets/pixel/units/enemy_visual_polish/crypt_guard.webp.b64` — `1c0112fc8cb0dadec9220a6998908179942b34d8`.
+- `assets/pixel/units/enemy_visual_polish/bone_archer.webp.b64` — `58e82ce3f874645e449ff93183bdb75db8b68900`.
+
+Runtime paths, SHA256 (registered PROJECT-ORIGIN):
+- `assets/pixel/battle/arenas/act2_golden_harvest/two_uniforms.webp` — `8159d4259d1014003656101494e0dff156c432f0c6e5814abbf2ca029073d6ca`.
+- `assets/pixel/units/act2_golden_harvest/royal_deserter_shield.webp.b64` — `fc1e2318bd62defff0667406ed161eae1f2057c61a5aa1dc5463f69ad811e760`.
+- `assets/pixel/units/act2_golden_harvest/road_deserter_crossbow.webp.b64` — `cb7f4aa112584c4d65591b4d320d77bd904648d3310945e118204dc443dbca5f`.
+
+## QA
+
+`godot --headless --path . --script res://scripts/dev/act2_two_uniforms_smoke.gd`
+
+Godot 4.7.2 actual Battle, not a mock: **177 passed, 0 failed**, no script/runtime errors or audio leak at exit in final headless run. Six combinations (1/2/3 heroes × 2 formations) loaded native Battle, both authored atlas roles, arena, roster and production planning. 50 actual frame regions checked. Solo/formation 0 and trio/formation 1 naturally resolved through the real combat loop (both victories); remaining four cases explicitly exercise victory/defeat return branches, not four additional simulated fights. Paths of RunSaveService, MemoryProfile, WizardArchive stayed empty; Act I card list unchanged and no active card/Last Deal. This proves functional review, not native GPU visual acceptance, sound mix, or balance for all team builds.

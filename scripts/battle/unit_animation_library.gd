@@ -67,6 +67,8 @@ const COURT_STAGED_ROLES := ["mute_magistrate", "ash_scrivener", "bone_bailiff"]
 const COURT_ATLAS_DIR := "res://assets/pixel/units/court_of_the_mute_qa/"
 const D151_ROLES := ["funeral_priest", "pallbearer"]
 const ROLES := ["knight", "ranger", "mage", "skeleton", "bone_archer", "bone_thrall", "grave_bellkeeper", "crypt_guard", "bone_warden", "bone_shepherd", "ossuary_lamb", "funeral_priest", "pallbearer", "plague_alchemist", "unstable_homunculus", "threadbare_puppeteer", "bone_marionette", "drowned_ferryman", "drowned_hand", "road_sentinel", "lantern_bearer", "extinguished_guide", "oil_acolyte", "lantern_archer", "mute_magistrate", "ash_scrivener", "bone_bailiff"]
+const ACT2_HUMAN_DIR := "res://assets/pixel/units/act2_golden_harvest/"
+const ACT2_HUMAN_ROLES := ["royal_deserter_shield", "road_deserter_crossbow"]
 const POLISHED_ENEMY_DIR := "res://assets/pixel/units/enemy_visual_polish/"
 static var _polished_enemy_frames: Dictionary = {}
 static var _polished_enemy_idle_top: Dictionary = {}
@@ -126,6 +128,8 @@ static func get_frames(role: String, use_approved: bool = true, use_enemy_polish
 		var approved := _get_approved_frames(role)
 		if approved != null:
 			return approved
+	if role in ACT2_HUMAN_ROLES:
+		return _get_polished_enemy_frames(role) # No legacy/skeletal fallback for new humans.
 	if not ROLES.has(role):
 		return null
 	if use_enemy_polish and not C3_HERO_ROLES.has(role):
@@ -350,7 +354,8 @@ static func _get_polished_enemy_frames(role: String) -> SpriteFrames:
 	if _polished_enemy_frames.has(role):
 		return _polished_enemy_frames[role] as SpriteFrames
 	var image := Image.new()
-	var raw := Marshalls.base64_to_raw(FileAccess.get_file_as_string(POLISHED_ENEMY_DIR + role + ".webp.b64").strip_edges())
+	var directory := ACT2_HUMAN_DIR if role in ACT2_HUMAN_ROLES else POLISHED_ENEMY_DIR
+	var raw := Marshalls.base64_to_raw(FileAccess.get_file_as_string(directory + role + ".webp.b64").strip_edges())
 	if image.load_webp_from_buffer(raw) == OK and image.get_size() == Vector2i(576, 480):
 		image.convert(Image.FORMAT_RGBA8)
 		if _all_authored_deck_frames_visible(image) and _all_authored_deck_frames_padded(image) and _all_authored_deck_frames_distinct(image) and _unused_deck_cells_clear(image):
@@ -363,7 +368,7 @@ static func _get_polished_enemy_frames(role: String) -> SpriteFrames:
 			_polished_enemy_frames[role] = frames
 			return frames
 	_polished_enemy_frames[role] = null
-	push_warning("D420 invalid atlas; using original enemy art: "+role)
+	push_warning(("Act II atlas invalid; review blocked: " if role in ACT2_HUMAN_ROLES else "D420 invalid atlas; using original enemy art: ") + role)
 	return null
 
 # The D398 pilot is a transparent illustration-derived atlas, not one of

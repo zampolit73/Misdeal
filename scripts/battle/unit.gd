@@ -2,6 +2,7 @@ class_name BattleUnit
 extends Node2D
 
 const COMBAT_SOUND := preload("res://scripts/battle/combat_audio.gd")
+const HUMAN_ENEMY_ROLES := ["royal_deserter_shield", "road_deserter_crossbow"]
 const CREATURE_AUDIO_ROLES := ["ossuary_lamb", "drowned_hand", "unstable_homunculus", "jack"]
 const SKELETAL_STEP_ROLES := ["skeleton", "crypt_guard", "grave_bellkeeper", "road_sentinel",
 	"lantern_bearer", "lantern_archer", "funeral_priest", "pallbearer", "mute_magistrate", "ash_scrivener"]
@@ -1233,7 +1234,7 @@ func _attack_target() -> void:
 		cue = "boss_attack"
 	elif visual_role in CREATURE_AUDIO_ROLES:
 		cue = "creature_attack"
-	elif team == 1 and visual_role not in COMBAT_SOUND.RANGED_ROLES and visual_role not in COMBAT_SOUND.MAGIC_ROLES:
+	elif team == 1 and visual_role not in HUMAN_ENEMY_ROLES and visual_role not in COMBAT_SOUND.RANGED_ROLES and visual_role not in COMBAT_SOUND.MAGIC_ROLES:
 		cue = "enemy_attack"
 	elif visual_role == "mage" and unit_data != null and (splash_radius > unit_data.splash_radius
 			or splash_damage_multiplier > unit_data.splash_damage_multiplier):
@@ -1334,7 +1335,7 @@ func _finish_attack_feedback() -> void:
 
 func _get_attack_style() -> String:
 	match visual_role:
-		"ranger", "bone_archer":
+		"ranger", "bone_archer", "road_deserter_crossbow":
 			return "ranged"
 		"mage", "grave_bellkeeper":
 			return "magic"
@@ -1393,8 +1394,8 @@ func take_damage(amount: float, source_role: String = "", source_position: Vecto
 	_play_hit_feedback(source_position, source_role, strong_hit)
 	_spawn_impact_sparks(source_role, source_position, strong_hit)
 	if applied_amount > 0.0:
-		var armor := visual_role in ["knight", "bone_warden", "crypt_guard", "road_sentinel", "bone_bailiff"]
-		var cue := "hit_armor" if armor else ("hit_cloth" if team == 0 or visual_role in CREATURE_AUDIO_ROLES else "enemy_hit")
+		var armor := visual_role in ["knight", "bone_warden", "crypt_guard", "road_sentinel", "bone_bailiff", "royal_deserter_shield"]
+		var cue := "hit_armor" if armor else ("hit_cloth" if team == 0 or visual_role in CREATURE_AUDIO_ROLES or visual_role in HUMAN_ENEMY_ROLES else "enemy_hit")
 		if source_role in COMBAT_SOUND.RANGED_ROLES:
 			cue = "hit_arrow"
 		elif source_role in COMBAT_SOUND.MAGIC_ROLES:
@@ -1513,7 +1514,7 @@ func _play_hit_feedback(
 	var hit_tint := Color(1.0, 0.62, 0.52, 1.0)
 	if source_role == "mage" or source_role == "grave_bellkeeper":
 		hit_tint = Color(0.86, 0.62, 1.0, 1.0)
-	elif source_role == "ranger" or source_role == "bone_archer":
+	elif source_role in ["ranger", "bone_archer", "road_deserter_crossbow"]:
 		hit_tint = Color(1.0, 0.84, 0.54, 1.0)
 
 	var punch_scale := 1.16 if strong_hit else 1.10
@@ -1548,7 +1549,7 @@ func _spawn_impact_sparks(source_role: String, source_position: Vector2, strong_
 	var spark_color := Color(1.0, 0.70, 0.34, 0.92)
 	if source_role == "mage" or source_role == "grave_bellkeeper":
 		spark_color = Color(0.74, 0.48, 1.0, 0.96)
-	elif source_role == "ranger" or source_role == "bone_archer":
+	elif source_role in ["ranger", "bone_archer", "road_deserter_crossbow"]:
 		spark_color = Color(1.0, 0.86, 0.52, 0.94)
 
 	var spark_count := 5 if strong_hit else 3
@@ -1659,10 +1660,10 @@ func _die() -> void:
 	var cue := "enemy_death" if team == 1 else ("death_armor" if visual_role == "knight" else "death_cloth")
 	if is_boss:
 		cue = "boss_death"
-	elif visual_role in CREATURE_AUDIO_ROLES:
-		cue = "death_cloth"
+	elif visual_role in CREATURE_AUDIO_ROLES or visual_role in HUMAN_ENEMY_ROLES:
+		cue = "death_armor" if visual_role == "royal_deserter_shield" else "death_cloth"
 	_play_combat_audio(cue)
-	if team == 1:
+	if team == 1 and visual_role not in HUMAN_ENEMY_ROLES:
 		_spawn_death_fragments()
 
 	if hit_pulse_tween != null and hit_pulse_tween.is_valid():

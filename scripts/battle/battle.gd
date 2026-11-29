@@ -3,6 +3,7 @@ extends Control
 const RUN_SAVE := preload("res://scripts/core/run_save_service.gd")
 const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
 signal combat_beginning
+signal isolated_review_finished
 
 const SCENE_ROUTER := preload("res://scripts/core/scene_router.gd")
 
@@ -138,6 +139,8 @@ var court_verdict_controller: CourtVerdictController
 var target_preview: BattleTargetPreview
 var deployment_floor_markers: Node2D
 @export var combat_planning_disabled := false
+# Dev scene only. Ordinary battles retain their exact reward/Last Deal routes.
+@export var isolated_encounter_review := false
 var combat_plan_controller: Node
 var warden_intro: WARDEN_INTRO
 
@@ -194,8 +197,10 @@ func _ready() -> void:
 		arena_visual.call("set_boss_mode", _is_boss_encounter())
 	title_label.text = encounter.title.to_upper()
 	HUD.fit_battle_title(title_label)
-	deal_label.text = RunState.get_progress_text()
-	if _is_boss_encounter():
+	deal_label.text = "АКТ II · ПРОБНЫЙ БОЙ" if isolated_encounter_review else RunState.get_progress_text()
+	if encounter.arena_id == "act2_golden_harvest":
+		enemy_label.text = "ДЕЗЕРТИРЫ"
+	elif _is_boss_encounter():
 		enemy_label.text = "БОСС • ФАЗА I"
 		title_label.add_theme_color_override("font_color", Color(1.0, 0.72, 0.42, 1.0))
 	elif _is_death_wager_encounter():
@@ -1311,6 +1316,8 @@ func _play_combat_intro(caption: String = "СХВАТКА") -> void:
 	intro_encounter.visible = false
 
 func _get_combat_start_wizard_line() -> String:
+	if encounter.encounter_id == "act2_two_uniforms":
+		return encounter.wizard_line
 	match encounter.encounter_id:
 		"graveyard_ambush":
 			return "Кладбище любит тех, кто приходит неподготовленным."
@@ -1702,6 +1709,10 @@ func _on_last_deal_accept_pressed() -> void:
 	SCENE_ROUTER.reload_current(self)
 
 func _on_last_deal_refuse_pressed() -> void:
+	if isolated_encounter_review:
+		last_deal_refuse_button.disabled = true
+		isolated_review_finished.emit()
+		return
 	last_deal_accept_button.disabled = true
 	last_deal_refuse_button.disabled = true
 	var reason := "Вы приняли поражение в бою «%s»." % encounter.title
@@ -1764,7 +1775,22 @@ func _finish_battle(player_won: bool) -> void:
 	last_deal_accept_button.visible = false
 	last_deal_refuse_button.visible = false
 
-	if player_won:
+	if isolated_encounter_review:
+		result_label.text = "ПОБЕДА" if player_won else "ПОРАЖЕНИЕ"
+		result_subtitle.text = "Дорога свободна. Но на мундирах — разные знаки." if player_won else "Дезертиры удержали дорогу."
+		_set_status("Пробный бой · прогресс не сохранён")
+		_play_battle_audio("victory" if player_won else "defeat")
+		if player_won:
+			continue_button.text = "К ОБЗОРУ"
+			continue_button.visible = true
+			continue_button.disabled = false
+		else:
+			last_deal_price_label.text = "ПРОБНЫЙ БОЙ · БЕЗ ПОСЛЕДНЕЙ СДЕЛКИ"
+			last_deal_price_label.visible = true
+			last_deal_refuse_button.text = "К ОБЗОРУ"
+			last_deal_refuse_button.visible = true
+			last_deal_refuse_button.disabled = false
+	elif player_won:
 		for unit in units:
 			if unit.team == 0 and unit.visual_role != "jack":
 				RunState.record_battle_health(unit.visual_role, unit.hp if unit.alive else 0.0)
@@ -1841,6 +1867,9 @@ func _on_restart_pressed() -> void:
 
 func _on_continue_pressed() -> void:
 	continue_button.disabled = true
+	if isolated_encounter_review:
+		isolated_review_finished.emit()
+		return
 
 	if RunState.last_battle_won:
 		SCENE_ROUTER.change_to(self, "res://scenes/reward/reward.tscn")

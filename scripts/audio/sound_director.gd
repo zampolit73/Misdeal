@@ -17,7 +17,7 @@ const LOCATION_PATHS := {
 }
 const OUTDOOR_ARENAS := [
 	"graveyard", "gallows", "grave_crossfire", "firing_square",
-	"black_lantern_road", "black_crossing",
+	"black_lantern_road", "black_crossing", "act2_golden_harvest",
 ]
 const OSSUARY_ARENAS := [
 	"crypt", "ossuary", "warden", "bone_crush", "bone_swarm",

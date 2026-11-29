@@ -836,6 +836,24 @@
         "assets/pixel/intro/act2_gateway/road.webp": "487517baf7d0f09451e92906468fe6925b89e6b7c31ac3fbd1ac6226ee6da02d",
         "assets/pixel/intro/act2_gateway/gart_mill.webp": "aae16fa48709270452a790c50a880b481ad22489349c05ee44007b66d8dadf24"
       }
+    },
+    {
+      "id": "act2-golden-harvest-two-uniforms-review",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ChatGPT ImageGen",
+      "revision": "2026-11-29 new Southern Road battle plate and two original 25-pose human enemy packs, isolated F6 review",
+      "obtained_on": "2026-11-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "New characters and location; pinned project-owned arena, palette and pose-layout references only, never redrawn or replaced. No third-party art imported. Original source/output terms remain subject to release audit; no legal clearance assertion.",
+      "evidence": "docs/qa/act2_golden_harvest/README.md",
+      "files": {
+        "assets/pixel/battle/arenas/act2_golden_harvest/two_uniforms.webp": "8159d4259d1014003656101494e0dff156c432f0c6e5814abbf2ca029073d6ca",
+        "assets/pixel/units/act2_golden_harvest/royal_deserter_shield.webp.b64": "fc1e2318bd62defff0667406ed161eae1f2057c61a5aa1dc5463f69ad811e760",
+        "assets/pixel/units/act2_golden_harvest/road_deserter_crossbow.webp.b64": "cb7f4aa112584c4d65591b4d320d77bd904648d3310945e118204dc443dbca5f"
+      }
     }
   ],
   "release": {

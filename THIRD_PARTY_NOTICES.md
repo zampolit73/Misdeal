@@ -129,3 +129,7 @@ Six new local cinematic Mage poses for the two recruitment outcomes, built-in Im
 ## Project-origin Act II Gateway comic plates
 
 `act2-gateway-comic-plates`: Misdeal / OpenAI ChatGPT ImageGen, new Southern Road and Gart mill plates using existing project concept and roadside references. No external asset or dependency; exact source and delivery hashes and generation briefs in [Gateway 1.5 QA](docs/qa/act2_gateway_comic/README.md). Legacy/source/output rights review remains open.
+
+## Project-origin Act II Golden Harvest — Two Uniforms
+
+`act2-golden-harvest-two-uniforms-review`: Misdeal / OpenAI ChatGPT ImageGen, one new arena and two independent 25-pose human atlases, using only original Misdeal references for scale and continuity. [Source checksums, generation and QA](docs/qa/act2_golden_harvest/README.md). Existing approved hero art and original arena files unchanged. Rights audit remains open.

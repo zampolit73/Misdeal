@@ -16,6 +16,7 @@ const ARENA_BONE_RITUAL := "bone_ritual"
 const ARENA_THREADBARE_THEATRE := "threadbare_theatre"
 const ARENA_BLACK_CROSSING := "black_crossing"
 const ARENA_BLACK_LANTERN_ROAD := "black_lantern_road"
+const ARENA_GOLDEN_HARVEST := "act2_golden_harvest"
 const ARENA_COURT_OF_THE_MUTE := "court_of_the_mute" # D268: Court has its own plate; no crypt glow.
 
 var pulse: float = 0.0
@@ -29,7 +30,7 @@ var court_ambience_enabled := true
 
 func set_arena_id(value: String, encounter_id: String = "") -> void:
 	match value:
-		ARENA_GRAVEYARD, ARENA_GALLOWS, ARENA_OSSUARY, ARENA_WARDEN, ARENA_BONE_CRUSH, ARENA_BONE_SWARM, ARENA_GRAVE_CROSSFIRE, ARENA_IRON_WALL, ARENA_LAST_BELL, ARENA_FIRING_SQUARE, ARENA_BONE_RITUAL, ARENA_THREADBARE_THEATRE, ARENA_BLACK_CROSSING, ARENA_BLACK_LANTERN_ROAD, ARENA_COURT_OF_THE_MUTE:
+		ARENA_GRAVEYARD, ARENA_GALLOWS, ARENA_OSSUARY, ARENA_WARDEN, ARENA_BONE_CRUSH, ARENA_BONE_SWARM, ARENA_GRAVE_CROSSFIRE, ARENA_IRON_WALL, ARENA_LAST_BELL, ARENA_FIRING_SQUARE, ARENA_BONE_RITUAL, ARENA_THREADBARE_THEATRE, ARENA_BLACK_CROSSING, ARENA_BLACK_LANTERN_ROAD, ARENA_COURT_OF_THE_MUTE, ARENA_GOLDEN_HARVEST:
 			arena_id = value
 		_:
 			arena_id = ARENA_CRYPT
@@ -80,6 +81,8 @@ func _draw() -> void:
 		ARENA_COURT_OF_THE_MUTE:
 			if court_ambience_enabled:
 				_draw_court_ambience()
+		ARENA_GOLDEN_HARVEST:
+			pass # Open-air dusk; no crypt atmosphere.
 		ARENA_BLACK_CROSSING:
 			# Approved storm artwork already contains rain and sea spray.
 			# Reserve battle overlays for the future encounter-specific wave warning.

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EncounterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/encounter_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+encounter_id = "act2_two_uniforms"
+title = "ДВА МУНДИРА"
+card_text = "На Южной дороге двое в разных мундирах. Оба требуют плату."
+wizard_line = "Живые. Как быстро они учатся быть друг другу врагами."
+arena_id = "act2_golden_harvest"
+enemy_unit_paths = PackedStringArray("res://resources/units/royal_deserter_shield.tres", "res://resources/units/road_deserter_crossbow.tres")
+enemy_names = PackedStringArray("Щитоносец", "Арбалетчик")
+enemy_positions = PackedVector2Array(900, 260, 1050, 180)
+alternate_enemy_positions = PackedVector2Array(900, 235, 1050, 365)
+formation_hint = "Щитоносец впереди, арбалетчик держит дальний верхний фланг."
+alternate_formation_hint = "Щитоносец впереди, арбалетчик отведён на ближний фланг."
