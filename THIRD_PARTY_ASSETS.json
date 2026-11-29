@@ -763,6 +763,22 @@
       "files": {
         "docs/act2_southern_road/table_variants.png": "ea688e77eead9fa49ef10cc5d5fda9c569d02a64f5e3a68451ba33298c1bcaf7"
       }
+    },
+    {
+      "id": "act2-gateway-table-hybrid-1-3-review",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ChatGPT ImageGen",
+      "revision": "2026-11-29 player-directed table hybrid 1+3 original generated PNG; documentation only",
+      "obtained_on": "2026-11-29",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Project-origin review concept generated from pinned original Misdeal table and prior generated review board. No external art imported. Not a runtime asset; references and generator terms remain under existing release review. Actual game must retain exact original foreground.",
+      "evidence": "docs/act2_southern_road/TABLE_VARIANTS.md",
+      "files": {
+        "docs/act2_southern_road/table_hybrid_1_3.png": "d2b5400b79f0b46d1a9f5f0eb15978f23e2c1719c36e8ba2099d92ef1188e17c"
+      }
     }
   ],
   "release": {
