@@ -217,3 +217,7 @@ Misdeal project / OpenAI ImageGen, 2026-11-30. Four original 25-pose actor atlas
 ## Act II — spear and cutthroat diversity
 
 Misdeal project / OpenAI ImageGen, 2026-11-30. Two original 25-pose human actor atlases, lossless source rows, registered internal cleaver and scout reference art only, PROJECT-ORIGIN. [Provenance and QA](docs/qa/act2_enemy_diversity/README.md). Commercial release audit outstanding.
+
+## Act II — Cinematic Travel II batch 1 (act2-travel-batch1)
+
+Misdeal project / OpenAI ImageGen, 2026-11-30. Three original environments and three original transparent character/prop sheets from registered internal cards only; PROJECT-ORIGIN. [Provenance and QA](docs/qa/act2_travel_batch1/README.md). Commercial release audit outstanding.

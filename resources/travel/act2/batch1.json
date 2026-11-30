@@ -1,0 +1,23 @@
+{
+  "act2_southern_ruts": {
+    "asset": "ruts", "actions": ["guide", "wheel"],
+    "npc_foot": [240, 474], "npc_height": 170, "npc_pose_heights": [112, 146, 170, 170],
+    "lead_stop": [320, 527], "lane_y": 535, "gap": 126,
+    "prop_foot": [335, 461], "prop_height": 122, "extra_foot": [290, 450], "extra_height": 23,
+    "tone": [0.88, 0.85, 0.81]
+  },
+  "act2_seed_sack": {
+    "asset": "seed", "actions": ["save_seed", "rations"],
+    "npc_foot": [743, 494], "npc_height": 186, "npc_pose_heights": [186, 180, 186],
+    "lead_stop": [656, 536], "lane_y": 553, "gap": 131,
+    "prop_foot": [618, 419], "prop_height": 72, "extra_foot": [676, 418], "extra_height": 38,
+    "tone": [0.92, 0.88, 0.85]
+  },
+  "act2_horseshoe_on_door": {
+    "asset": "smith", "actions": ["repair", "iron"],
+    "npc_foot": [255, 455], "npc_height": 213, "npc_pose_heights": [213, 243, 213, 213],
+    "lead_stop": [423, 535], "lane_y": 542, "gap": 142,
+    "prop_foot": [382, 323], "prop_height": 24, "extra_foot": [568, 341], "extra_height": 43,
+    "tone": [1.0, 0.90, 0.77]
+  }
+}

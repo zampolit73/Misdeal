@@ -7,6 +7,7 @@ const BATTLE := preload("res://scenes/battle/battle.tscn")
 const DECK_BATTLE := preload("res://scripts/dev/act2_deck_battle.gd")
 const RED_BATTLE := preload("res://scripts/dev/act2_red_sails_battle.gd")
 const RED_RULES := preload("res://scripts/event/act2_red_sails_rules.gd")
+const TRAVEL_BATCH1 := preload("res://scripts/dev/act2_travel_batch1_player.gd")
 const RED_TRAVEL := preload("res://scripts/dev/act2_red_sails_travel.gd")
 const ART := preload("res://scripts/ui/card_art_catalog.gd")
 const CARD_SKIN := preload("res://scripts/ui/card_ds3_skin.gd")
@@ -309,7 +310,7 @@ func choose_event(choice: String) -> bool:
 	var message := route.resolve_event(state, choice)
 	if message.is_empty():
 		return false
-	_continue_after(id, message)
+	_continue_after(id, message, state.get_event_outcome(id))
 	return true
 
 func start_battle() -> void:
@@ -362,8 +363,18 @@ func _after_battle() -> void:
 	else:
 		_continue_after(id, message)
 
-func _continue_after(id: String, message: String) -> void:
+func _continue_after(id: String, message: String, resolved_action := "") -> void:
 	last_message = message
+	if TRAVEL_BATCH1.FILM.supports(id, resolved_action):
+		var movie := TRAVEL_BATCH1.new()
+		if movie.prepare(id, state.party_roles, resolved_action, message):
+			_new_screen("travel")
+			movie.finished.connect(_show_offers, CONNECT_DEFERRED)
+			screen.add_child(movie)
+			movie.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			return
+		movie.free() # Result is already committed; missing art must not block progress.
+
 	if not RIVER_PLATES.has(id):
 		_show_offers()
 		return

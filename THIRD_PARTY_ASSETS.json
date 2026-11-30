@@ -969,7 +969,7 @@
       "status": "verified",
       "origin": "generated",
       "author": "Misdeal project / OpenAI ImageGen",
-      "revision": "Golden Harvest cards 9\u201311 D168 review pairs",
+      "revision": "Golden Harvest cards 9–11 D168 review pairs",
       "obtained_on": "2026-11-30",
       "licenses": [
         "PROJECT-ORIGIN"
@@ -1005,7 +1005,7 @@
       "status": "verified",
       "origin": "generated",
       "author": "Misdeal project / OpenAI ImageGen",
-      "revision": "Golden Harvest cards 12\u201315 D168 review pairs",
+      "revision": "Golden Harvest cards 12–15 D168 review pairs",
       "obtained_on": "2026-11-30",
       "licenses": [
         "PROJECT-ORIGIN"
@@ -1663,6 +1663,50 @@
         "assets/source_archive/act2_road_cutthroat_animation/idle.webp": "54c0d70474b1ac9b068402658f9658a0ffd45b54976ea5d68f895e3e2bd39910",
         "assets/source_archive/act2_road_cutthroat_animation/walk.webp": "1d8e1d6ad3f2f906db0f87edbe72c34e37e9e50effed5244ba85c520adc9e177",
         "assets/source_archive/act2_road_cutthroat_animation/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "act2-travel-batch1",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Cinematic Travel II Batch 1; three internal card references at 7bd77fde69bb7e85486801b8f55e8294659130ed",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Three original 1672x941 empty environments and three original RGBA pose/prop sheets from registered internal cards. Lossless archived sources, reproducible runtime packing. Commercial release audit outstanding.",
+      "evidence": "docs/qa/act2_travel_batch1/README.md",
+      "files": {
+        "assets/pixel/travel/act2_batch1/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/pixel/travel/act2_batch1/ruts/cel_0.webp": "c7d47fadc6a53972c54cc2e5276e16574d3b7a6097db8068fa4d3e7c50bb1636",
+        "assets/pixel/travel/act2_batch1/ruts/cel_1.webp": "2a73ab6f97e44d7d5e30efa4a2c8f709c1d09cf3f2640c98107f044a8e174704",
+        "assets/pixel/travel/act2_batch1/ruts/cel_2.webp": "612d00f4058adf6396bf68e50216b339e6506a4332fd06dc15a3571cedf1285b",
+        "assets/pixel/travel/act2_batch1/ruts/cel_3.webp": "f16cc2d637dd28a28dbcca0ceb10c3d5c2c98279f0ce837d2bbf1121472c313b",
+        "assets/pixel/travel/act2_batch1/ruts/cel_4.webp": "2b1b9702936108389fa6b73127496941220f1e4f63ea06151fa809707c749b0a",
+        "assets/pixel/travel/act2_batch1/ruts/cel_5.webp": "038f28f426172bf99e20f60a362b2736c1ed52a0c2c65a195f38f5330b746c41",
+        "assets/pixel/travel/act2_batch1/ruts/plate.webp": "b1bb32ae6b657e79ef012caec17d0b33ff71265f0a15466d0b550dddf8c08d90",
+        "assets/pixel/travel/act2_batch1/seed/cel_0.webp": "d162554645632bd2370d30d5a4eb1180e71b13c703bab1a06dfc9ad8deda5d43",
+        "assets/pixel/travel/act2_batch1/seed/cel_1.webp": "d13521df4a1a40521fd71ab2fa87cb88e5cc669d4d2450a53e3c1bb216110903",
+        "assets/pixel/travel/act2_batch1/seed/cel_2.webp": "00c09041102975e5c04a38b7f991852ecfafe7c9cb98b0135b3b3b4d9751d33f",
+        "assets/pixel/travel/act2_batch1/seed/cel_3.webp": "6a2716c5044f1dde46f1dd0b333a0923ada8ba61b1f146eeb96b2fb96b59d5a6",
+        "assets/pixel/travel/act2_batch1/seed/cel_4.webp": "ca89b61c9e04f859f5e2b976cda665be90afd3a396ce9574bf3080ada994d3c8",
+        "assets/pixel/travel/act2_batch1/seed/cel_5.webp": "f82427a736f69b79651f40e173a901ff5320ac2942ef0ce46954f4e34b6511eb",
+        "assets/pixel/travel/act2_batch1/seed/plate.webp": "6c9fd82b990e5a3cdef447af108de85cb7a031fa264d191c294e3738f6c46d6d",
+        "assets/pixel/travel/act2_batch1/smith/cel_0.webp": "3bac5cd180b4ae9a78c729113e39954d5cbbe9816b8bb54d56305abf8841d46c",
+        "assets/pixel/travel/act2_batch1/smith/cel_1.webp": "f7eb1c64d635d87207e8951f74e87d07a03aa2e241b01be4124178e2a012342c",
+        "assets/pixel/travel/act2_batch1/smith/cel_2.webp": "54f89374505010f45b62a7cd5da9c650c1e0a0b6b8286c5d3704fb7e759aa2b6",
+        "assets/pixel/travel/act2_batch1/smith/cel_3.webp": "f87e0cd92637b18263a47b0d7a6df773e1412d53cbb8087dcb11a15827c067ce",
+        "assets/pixel/travel/act2_batch1/smith/cel_4.webp": "0f102d715414dcce978a14dc886ccb9f9b63f8cd120b4398f003ed0b772168ca",
+        "assets/pixel/travel/act2_batch1/smith/cel_5.webp": "de4f7e6b51ae5340f2f2330619d82929534661470dfc07a57be84a857d455353",
+        "assets/pixel/travel/act2_batch1/smith/plate.webp": "6362dfe94c72b4a932fc2afc001eee072b33df61f4fceb9aa9642894ccc662f7",
+        "assets/source_archive/act2_travel_batch1/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/act2_travel_batch1/ruts_plate.webp": "a14f1f4dbd243c423373a0c072c073ded98aa853a600fa21b926eef268538c2c",
+        "assets/source_archive/act2_travel_batch1/ruts_sheet.webp": "b3271adf6e14617eae09119505d2e051edc355b990dbbe158a45cd0b809aa745",
+        "assets/source_archive/act2_travel_batch1/seed_plate.webp": "d42d51ae896b501ebbbf2bf858132aca400f9fe687415073384c2eaef6b51bc4",
+        "assets/source_archive/act2_travel_batch1/seed_sheet.webp": "86058bb1646bb9b4ca461e0ac22824e7e2ccd105003eab5ddac15f4fe0a1a906",
+        "assets/source_archive/act2_travel_batch1/smith_plate.webp": "466cbe83073240c4700b4f91ccf7974e10b4062d8c07d96cfc10186813836181",
+        "assets/source_archive/act2_travel_batch1/smith_sheet.webp": "16bf604e4d460a898f2a32a9644011256d9568ffcde5caf588e2a3152fb7eba4"
       }
     }
   ],

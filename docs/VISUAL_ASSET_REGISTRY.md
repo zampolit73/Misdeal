@@ -1,3 +1,7 @@
+## Акт II · Cinematic Travel II — batch 1 (кандидат)
+
+`assets/pixel/travel/act2_batch1/`: три 1280×720 plate, 18 изолированных cels, исходные полные без потерь plate/sheet в `assets/source_archive/act2_travel_batch1/`; происхождение — точные внутренние лица №1/7/9. Профили, стопы и размеры по локации, шесть истинных веток. Оригинальные лица и HD-герои неизменны. Нативная приёмка открыта. [QA и упаковка](qa/act2_travel_batch1/README.md).
+
 ## Акт II · копейщик и головорез — в полной F6-колоде
 
 `assets/pixel/units/act2_golden_harvest/road_{spearman,cutthroat}.webp.b64`: 2 полных оригинальных атласа 576×480/96×96, 25 уникальных кадров на роль, 5 пустых клеток, стопы y93. Lossless источники в `assets/source_archive/act2_road_{spearman,cutthroat}_animation/`; воспроизводимая упаковка, копейщик scale .35 + native art multiplier 1.16 для длинного оружия (рост 92.8–98.6 px), головорез .40 (95–100 px). Слоты №4/15 и №8/43. Без изменения коллизий/утверждённых ресурсов. Нативная приёмка открыта. [QA и происхождение](qa/act2_enemy_diversity/README.md).
