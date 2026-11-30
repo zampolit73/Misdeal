@@ -1,3 +1,7 @@
+## 2026-12-01 — Act II Travel batch 2 storyboard
+
+- Added isolated F6 camera/storyboard for three approved cards and all nine real outcome branches; smoke script included, execution pending. No live routing or asset changes.
+
 ## Акт II · Cinematic Travel II — направление и постановка · 1 декабря 2026
 
 - Исправлено зеркальное направление всех трёх героев: ходьба соответствует движению, остановка лицом к NPC, разворот перед уходом.
