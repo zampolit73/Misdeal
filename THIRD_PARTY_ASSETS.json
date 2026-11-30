@@ -1432,6 +1432,24 @@
         "assets/pixel/battle/arenas/act2_southern_road/burning_hay.webp": "b30e36ad4fa92afb3f5853a52b247ea7ef67e002882dae8fcb20f5ade047e7cd",
         "assets/pixel/battle/arenas/act2_southern_road/guard_change.webp": "c044a29aea5af3fd2acbf0da1924d5a777268cb9b472f3218e3d0c80c94c3dac"
       }
+    },
+    {
+      "id": "act2-city-gates-arena-pilot",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Southern Road Arenas 1.6 candidates 39A/43A/44B; exact accepted internal cards and native scale/camera at d81db3a85f6e3e55e4b24ff4d6f19ad93da8b894",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generated environments from registered internal card art, accepted camera and native sprite scale reference only; no external art, baked actors or text. Exact source and runtime hashes recorded. Commercial release audit outstanding.",
+      "evidence": "docs/qa/act2_arena_city_pilot/README.md",
+      "files": {
+        "assets/pixel/battle/arenas/act2_southern_road/signal_horn.webp": "ea3e5cf570700f856560e912d3f7a102f94071b7ac536f85e83fa1674273c880",
+        "assets/pixel/battle/arenas/act2_southern_road/false_pass.webp": "4d399ad5b4087b62840c0a1b840a8cb5bc9fe7548ad2c327237c55cdf9539187",
+        "assets/pixel/battle/arenas/act2_southern_road/two_captains_yard.webp": "3ef0f639538f7c4d3336af51d169eedbff7e8204aa7b64d1506a418e921286e4"
+      }
     }
   ],
   "release": {

@@ -39,3 +39,7 @@ Ordinary F6 deck: **3073/3073**, twelve direct ordinary Battle plate/floor/roste
 Static composites of exact plates with imported actual idle sprite textures, flip, transform and visible boot band reviewed. Door, fence, sacks, barrels and hay appear at human scale, floor continuous; no window/display available for native screenshot. Player F6 visual review outstanding; on acceptance use exact candidate profiles in the normal deck. Next #39/43/44 then XIII separately.
 
 License inventory: 271 changed resources and 271 registered paths, zero errors, eight unchanged legacy release warnings.
+
+## Integration
+
+The player requested continuation after this batch. The exact three plates and native floor are now in the ordinary F6 deck (18/22 distinct arenas); deck smoke 3099/3099. No separate native screenshot evidence was supplied. [Next batch](../act2_arena_city_pilot/README.md).

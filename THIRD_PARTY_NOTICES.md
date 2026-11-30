@@ -193,3 +193,7 @@ Misdeal project / OpenAI ImageGen, 2026-11-30, three original environments from 
 ## Free Fair arena pilot — act2-free-fair-arena-pilot
 
 Misdeal project / OpenAI ImageGen, 2026-11-30. Three original environments from registered internal cards and native scale/camera reference only. [Provenance and QA](docs/qa/act2_arena_free_fair_pilot/README.md). Commercial-release audit outstanding.
+
+## City gates arena pilot — act2-city-gates-arena-pilot
+
+Misdeal project / OpenAI ImageGen, 2026-11-30. Three original environments from registered internal cards and native scale/camera reference only. [Provenance and QA](docs/qa/act2_arena_city_pilot/README.md). Commercial-release audit outstanding.

@@ -1,7 +1,7 @@
 extends SceneTree
 ## Real native scene fixture; no claim of native window visual approval.
 
-const SCENES := ["res://scenes/dev/act2_arena_pilot.tscn", "res://scenes/dev/act2_arena_mills_pilot.tscn", "res://scenes/dev/act2_arena_red_sails_pilot.tscn", "res://scenes/dev/act2_arena_stone_road_pilot.tscn", "res://scenes/dev/act2_arena_free_fair_pilot.tscn"]
+const SCENES := ["res://scenes/dev/act2_arena_pilot.tscn", "res://scenes/dev/act2_arena_mills_pilot.tscn", "res://scenes/dev/act2_arena_red_sails_pilot.tscn", "res://scenes/dev/act2_arena_stone_road_pilot.tscn", "res://scenes/dev/act2_arena_free_fair_pilot.tscn", "res://scenes/dev/act2_arena_city_pilot.tscn"]
 const PILOT := "res://scripts/dev/act2_arena_pilot_battle.gd"
 const DECK := "res://scripts/dev/act2_deck_battle.gd"
 # Authored at the native 1280×720 Battle canvas, not UnitsLayer-local origins.
@@ -40,12 +40,17 @@ func _run() -> void:
 
 func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 	for id in host.card_ids():
-		var configs := [Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0)]
+		var configs := [Vector3i(1, 0, 0), Vector3i(2, 0, 0), Vector3i(3, 0, 0)]
 		if id == "act2_guard_change":
-			configs.append_array([Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1)])
+			configs.append_array([Vector3i(1, 1, 0), Vector3i(2, 1, 0), Vector3i(3, 1, 0)])
+		if id == "act2_signal_horn":
+			# Extra trio fixture: expire only the objective clock once combat is
+			# live. The authored units still fight and the full reserve arrives.
+			configs.append(Vector3i(3, 0, 1))
 		for config in configs:
 			var count: int = config.x
 			var variant: int = config.y
+			var expired_fixture: bool = config.z == 1
 			if not _check(host.launch_review(id, count, variant), "launch " + id):
 				continue
 			await process_frame
@@ -73,7 +78,7 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 			var boot_band := Rect2(units_to_canvas * (floor.position + contact_offset), units_to_canvas.basis_xform(floor.size))
 			_check(boot_band.is_equal_approx(SCREEN_BOOT_BAND), "same native screen boot band")
 			_check(b._get_placement_regions() == [b.PLAYER_PLACEMENT_BOUNDS.intersection(floor)], "same native deployment")
-			_check(deck.APPROVED_ARENAS.has(id) == (host.review_batch != 5), "only accepted candidates route to full deck")
+			_check(deck.APPROVED_ARENAS.has(id) == (host.review_batch != 6), "only accepted candidates route to full deck")
 			for region in b._get_placement_regions():
 				_check(floor.encloses(region), "placement on floor")
 			var enemies: Array[BattleUnit] = []
@@ -105,11 +110,21 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 				b.combat_plan_controller.start_planned_battle()
 				var deadline := Time.get_ticks_msec() + 30000
 				var wave_seen := false
+				var wave_spawn_count := -1
+				var clock_expired := false
 				var all_feet_inside := true
 				while not b.battle_finished and Time.get_ticks_msec() < deadline:
+					if expired_fixture and b.combat_live and not clock_expired:
+						b.combat_elapsed = float(card.fight.time) + 0.1
+						clock_expired = true
 					if b.wave_intermission:
 						wave_seen = true
 						b.fight_button.pressed.emit()
+					if b.battle_wave_index == 2 and wave_spawn_count < 0:
+						wave_spawn_count = 0
+						for actor in b.units:
+							if actor.alive and actor.team == 1:
+								wave_spawn_count += 1
 					await process_frame
 					for actor in b.units:
 						if actor.alive and not SCREEN_BOOT_BAND.grow(1.0).has_point(actor.get_global_transform_with_canvas() * contact_offset):
@@ -117,10 +132,16 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 				_check(all_feet_inside, "live actor ground contacts remain in screen boot band throughout combat")
 				if original.has_second_wave():
 					_check(wave_seen and b.battle_wave_index == 2, "actual intermission and second wave")
-					_check(b.encounter.second_wave_unit_paths == original.second_wave_unit_paths, "original wave roster")
+					var expected_wave := original.second_wave_unit_paths
+					if card.fight.get("quiet_wave", false) and b.objective_recovered:
+						expected_wave = expected_wave.slice(0, 1)
+					_check(b.encounter.second_wave_unit_paths == expected_wave and wave_spawn_count == expected_wave.size(), "authored reserve size and actual arrivals")
+					if id == "act2_signal_horn":
+						_check(b.objective_recovered != expired_fixture, "signal intercept and expired-clock branch")
+						_check(not expired_fixture or clock_expired, "deadline-expiry fixture activated")
 				_check(b.battle_finished, "real battle resolves: " + id)
 				if b.battle_finished:
-					print("PILOT_REAL_RESULT ", id, " formation=", variant, " won=", state.last_battle_won, " objective=", b.objective_recovered)
+					print("PILOT_REAL_RESULT ", id, " formation=", variant, " won=", state.last_battle_won, " objective=", b.objective_recovered, " reserve=", wave_spawn_count, " expired_fixture=", expired_fixture)
 					b.continue_button.pressed.emit()
 					for frame in 4:
 						await process_frame

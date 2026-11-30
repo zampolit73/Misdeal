@@ -1,6 +1,10 @@
-## Акт II · Southern Road Arenas 1.5 · Вольная ярмарка (preview)
+## Акт II · Southern Road Arenas 1.6 · городские ворота (preview)
 
-`sealed_granary.webp`, `burning_hay.webp`, `guard_change.webp`: 1280×720, точные исходники 33B/35A/38B, прежний масштаб бойцов и непрерывная ходовая полоса. Только отдельный F6 до приёмки. [QA и источники](qa/act2_arena_free_fair_pilot/README.md).
+`signal_horn.webp`, `false_pass.webp`, `two_captains_yard.webp`: 1280×720 по точным лицам 39A/43A/44B, непрерывная ходовая полоса и принятые размеры бойцов. Только отдельный F6 до приёмки. [QA и источники](qa/act2_arena_city_pilot/README.md).
+
+## Акт II · Southern Road Arenas 1.5 · Вольная ярмарка (подключены)
+
+`sealed_granary.webp`, `burning_hay.webp`, `guard_change.webp`: 1280×720, точные исходники 33B/35A/38B, прежний масштаб бойцов и непрерывная ходовая полоса. Приняты игроком и подключены точными профилями к обычной колоде. [QA и источники](qa/act2_arena_free_fair_pilot/README.md).
 
 ## Акт II · Southern Road Arenas 1.4 · дорога к ярмарке (подключены)
 
