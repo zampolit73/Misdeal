@@ -10,6 +10,13 @@ const PLATES := [
 	"res://assets/pixel/act2_red_sails/crossing.webp",
 	"res://assets/pixel/act2_red_sails/market.webp",
 ]
+# Opt in only to user-accepted per-card arena plates. Other encounters retain
+# their original tier fallback, native resource and placement contracts.
+const APPROVED_ARENAS := {
+	"act2_sack_under_canvas": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/sack_under_canvas.webp", "floor": Rect2(110, 310, 1060, 132)},
+	"act2_broken_signpost": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/broken_signpost.webp", "floor": Rect2(110, 310, 1060, 132)},
+	"act2_night_collectors": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/night_collectors.webp", "floor": Rect2(110, 310, 1060, 132)},
+}
 const FORMATIONS := [
 	[Vector2(825, 258), Vector2(1010, 220), Vector2(1090, 345)],
 	[Vector2(855, 343), Vector2(1030, 176), Vector2(1070, 305)],
@@ -66,12 +73,29 @@ func _names(pattern: String) -> Array[String]:
 		names.append({"c": "Арбалетчик", "s": "Щитоносец", "g": "Гарт"}.get(token, "Налётчик"))
 	return names
 
+func _arena_profile() -> Dictionary:
+	return APPROVED_ARENAS.get(road_card.id, {})
+
+func _active_arena_profile() -> Dictionary:
+	var profile := _arena_profile()
+	# If the texture is absent, retain BOTH the old floor and old plate.
+	if not profile.is_empty() and ResourceLoader.exists(String(profile.plate)):
+		return profile
+	return {}
+
 func _get_combat_bounds() -> Rect2:
+	var profile := _active_arena_profile()
+	if not profile.is_empty():
+		return profile.floor
 	if int(road_card.tier) == 1 and not road_card.fight.get("native", false):
 		return Rect2(110.0, 311.0, 1060.0, 101.0)
 	return super._get_combat_bounds()
 
 func _get_placement_regions() -> Array[Rect2]:
+	var profile := _active_arena_profile()
+	if not profile.is_empty():
+		var region: Rect2 = profile.get("placement", PLAYER_PLACEMENT_BOUNDS)
+		return [region.intersection(_get_combat_bounds())]
 	if int(road_card.tier) == 1 and not road_card.fight.get("native", false):
 		return [PLAYER_PLACEMENT_BOUNDS.intersection(_get_combat_bounds())]
 	return super._get_placement_regions()
@@ -90,7 +114,8 @@ func _spawn_unit(data: UnitData, team: int, spawn_position: Vector2, name_overri
 
 func _ready() -> void:
 	super._ready()
-	battle_backdrop.texture = load(PLATES[int(road_card.tier)])
+	var profile := _active_arena_profile()
+	battle_backdrop.texture = load(profile.plate if not profile.is_empty() else PLATES[int(road_card.tier)])
 	if not road_card.fight.has("target"):
 		return
 	var enemies: Array[BattleUnit] = []

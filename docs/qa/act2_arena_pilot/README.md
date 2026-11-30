@@ -39,3 +39,7 @@ godot --headless --path . --script res://scripts/dev/act2_arena_pilot_smoke.gd
 Godot 4.7.2: 163 checks, zero failures. Nine actual Battle setups (3 locations × 1/2/3 heroes), exact imported textures and sizes, enemy roster/formation/wave comparison against preexisting deck battle, all spawn feet and deployment zones inside floor, same 11s Night Collectors target, existing polished atlases, no Act I progression or persistent paths. Three natural trio battles completed with victories, Night Collectors objective recovered, real result button returned to selector. The images and floor/perimeter were inspected statically, NOT a native visible-window or motion acceptance. User should verify feet, scale and UI in F6 once; only then integrate into full deck. No proof of campaign balance from these fixtures.
 
 License inventory: 256 changed resources / 256 registered paths; zero errors, eight unchanged legacy release warnings.
+
+## Native acceptance and deck opt-in
+
+Player accepted all three in F6. Exact original plates and floor reused via the base deck script; 2992/2992 full deck smoke, three direct entries through the ordinary deck start_battle route, spawn feet, target and 11s timer verified. Existing selector uses the same routing. No change to Act I, enemies, economy or persistence.

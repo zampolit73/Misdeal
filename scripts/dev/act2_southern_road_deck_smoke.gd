@@ -72,6 +72,10 @@ func _run() -> void:
 	root.add_child(host)
 	_check(host.start_review(3, 713), "F6 launch")
 	await _verify_table(host)
+	await _verify_approved_arenas(host)
+	# The direct encounter fixtures use the same host, then restart the seeded route.
+	host._show_start()
+	_check(host.start_review(3, 713), "full route resumes from clean fixture")
 	Engine.time_scale = 4.0
 	for slot in range(13):
 		var options: Array = host.route.deal()
@@ -197,6 +201,45 @@ func _verify_table(host: Control) -> void:
 		host.route.active = {}
 		host._show_offers()
 	_check(host.route.deal() == offers, "checking all 45 approved faces keeps the offer pair")
+
+func _verify_approved_arenas(host: Control) -> void:
+	var expected := {
+		"act2_sack_under_canvas": "sack_under_canvas.webp",
+		"act2_broken_signpost": "broken_signpost.webp",
+		"act2_night_collectors": "night_collectors.webp",
+	}
+	var deck := load(DECK_BATTLE) as Script
+	for card in RUN.CATALOG.data:
+		if not expected.has(card.id):
+			continue
+		# Direct fixture: the normal deck's card and start_battle path, not the
+		# pilot subclass or an injected texture. Do not resolve a synthetic win.
+		host.route.active = card
+		host._show_card()
+		host.start_battle()
+		await process_frame
+		var b: Control = host.battle
+		_check(is_instance_valid(b) and b.get_script() == deck, "normal deck Battle " + card.id)
+		var path := "res://assets/pixel/battle/arenas/act2_southern_road/" + str(expected[card.id])
+		var floor := Rect2(110, 310, 1060, 132)
+		_check(b.battle_backdrop.texture == load(path) and b._get_combat_bounds() == floor, "exact accepted plate and floor " + card.id)
+		_check(b.encounter.encounter_id == card.id and b.units.size() == 5, "full deck roster")
+		for actor in b.units:
+			_check(floor.has_point(actor.position), "actor feet on accepted floor")
+		if card.fight.has("target"):
+			var enemies: Array[BattleUnit] = []
+			for actor in b.units:
+				if actor.team == 1:
+					enemies.append(actor)
+			_check(b.objective_actor == enemies[int(card.fight.target)] and b.objective_panel.text.contains("11.0"), "same intercept target and duration")
+		for child in b.find_children("*", "AudioStreamPlayer", true, false):
+			var player := child as AudioStreamPlayer
+			player.stop()
+			player.stream = null
+		host.battle = null
+		host._show_start()
+		await process_frame
+		_check(host.start_review(3, 713), "fresh preview state")
 
 func _validate_encounter(card: Dictionary) -> void:
 	if card.fight.get("native", false):

@@ -173,3 +173,7 @@ Six new local cinematic Mage poses for the two recruitment outcomes, built-in Im
 ## Project-origin Southern Road arena pilots
 
 `act2-southern-road-arena-pilot`: Misdeal project / OpenAI ImageGen, 2026-11-30. Three original backgrounds, using only registered project card and arena references. [Provenance and hashes](docs/qa/act2_arena_pilot/README.md). Commercial release audit remains outstanding.
+
+## Project-origin mill district arena pilots
+
+`act2-southern-road-arena-mills-pilot`: Misdeal project / OpenAI ImageGen, 2026-11-30, three new original background plates from registered internal card and camera references only. [Provenance](docs/qa/act2_arena_mills_pilot/README.md). Not commercial release clearance.

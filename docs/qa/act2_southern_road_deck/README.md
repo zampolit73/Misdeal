@@ -71,3 +71,7 @@ Godot 4.7.2 headless: 2666 проверок без ошибок. Провере�
 ## Вольная ярмарка · заключительный выбор и полный комплект
 
 43A / 44B / 45B / XIIIB подключены. Все 45 обычных карт и XIII имеют утверждённые иллюстрации. Godot 4.7.2 headless: 2963/2963; inventory 0 ошибок (8 прежних предупреждений о релизе); нативное окно не проверялось. Реальная XIII проверена при завершении полного пробного маршрута, все лица обычных карт проверены в раздаче, чтении и действии. [Выбор и точные листы](free_fair_batch_4/README.md).
+
+## Individual arenas · first accepted package
+
+№3 / №4 / №8 use the exact native-approved pilot plates and safe floor in the ordinary F6 deck; №2/29/30 preserved. Full smoke 2992/2992. [Review](../act2_arena_pilot/README.md).

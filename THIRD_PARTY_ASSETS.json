@@ -1342,6 +1342,24 @@
         "assets/pixel/battle/arenas/act2_southern_road/broken_signpost.webp": "dbbfe38222d7e1336a67f5492841d123d528eb8d0693ca01971e51f84beaccd3",
         "assets/pixel/battle/arenas/act2_southern_road/night_collectors.webp": "a6ecb25b1b766d99aed9ebf21239df289fbb5eee0b745746b78b75df19090af0"
       }
+    },
+    {
+      "id": "act2-southern-road-arena-mills-pilot",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Southern Road Arenas 1.1 candidate batch 12/13/15, exact accepted card and existing combat camera references at 931a872578872e83d89a0f70f1ff892675a15b62",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generated backgrounds from already registered internal Misdeal cards and camera plates only; no third-party source or audio; source PNG and runtime hashes recorded; commercial release audit remains outstanding.",
+      "evidence": "docs/qa/act2_arena_mills_pilot/README.md",
+      "files": {
+        "assets/pixel/battle/arenas/act2_southern_road/mill_channel.webp": "ac94fe9cc4b887900874d775d53b124aefa9e08b90faf534983d4be3898aaefd",
+        "assets/pixel/battle/arenas/act2_southern_road/flour_on_boots.webp": "363b842df3b0820efaaa2cf81c26369ab4a67f8a6c35d413ca9af3918550f3ba",
+        "assets/pixel/battle/arenas/act2_southern_road/water_gate.webp": "87df54a0795fece68879564a6e6f2663fd192bc1976a41a178e318bf9273d769"
+      }
     }
   ],
   "release": {

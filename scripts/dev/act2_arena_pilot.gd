@@ -9,6 +9,12 @@ const MEMORY := preload("res://scripts/memory/memory_profile.gd")
 const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
 const SKIN := preload("res://scripts/ui/event_choice_skin.gd")
 const CARD_IDS := ["act2_sack_under_canvas", "act2_broken_signpost", "act2_night_collectors"]
+const MILL_CARD_IDS := ["act2_mill_channel", "act2_flour_on_boots", "act2_water_gate"]
+
+@export_enum("Road:1", "Mills:2") var review_batch: int = 1
+
+func card_ids() -> Array:
+	return MILL_CARD_IDS if review_batch == 2 else CARD_IDS
 
 var menu: Control
 var party: OptionButton
@@ -27,7 +33,7 @@ func _ready() -> void:
 	menu.add_child(background)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var heading := _label("ЮЖНАЯ ДОРОГА · ПРОБНЫЕ АРЕНЫ", 30)
+	var heading := _label("ЗОЛОТАЯ ЖАТВА · МЕЛЬНИЧНЫЕ АРЕНЫ" if review_batch == 2 else "ЮЖНАЯ ДОРОГА · ПРОБНЫЕ АРЕНЫ", 30)
 	heading.position = Vector2(40, 24)
 	heading.size = Vector2(1200, 50)
 	menu.add_child(heading)
@@ -35,8 +41,9 @@ func _ready() -> void:
 	subtitle.position = Vector2(40, 78)
 	subtitle.size = Vector2(1200, 50)
 	menu.add_child(subtitle)
-	for i in CARD_IDS.size():
-		var card := _find_card(CARD_IDS[i])
+	var ids := card_ids()
+	for i in ids.size():
+		var card := _find_card(ids[i])
 		var panel := Panel.new()
 		panel.add_theme_stylebox_override("panel", SKIN.plate_style())
 		panel.position = Vector2(30 + i * 410, 150)
@@ -47,7 +54,7 @@ func _ready() -> void:
 		picture.size = Vector2(384, 216)
 		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		picture.texture = load(PILOT.PILOT_PLATES[CARD_IDS[i]]) as Texture2D
+		picture.texture = load(PILOT.PILOT_PLATES[ids[i]]) as Texture2D
 		picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		panel.add_child(picture)
 		var title := _label("%d · %s" % [card.number, card.title], 21)
@@ -59,7 +66,7 @@ func _ready() -> void:
 		launch.position = Vector2(24, 280)
 		launch.size = Vector2(352, 52)
 		launch.disabled = not _safe() or picture.texture == null
-		launch.pressed.connect(_launch_from_menu.bind(CARD_IDS[i]))
+		launch.pressed.connect(_launch_from_menu.bind(ids[i]))
 		panel.add_child(launch)
 	var party_label := _label("Состав отряда", 20)
 	party_label.position = Vector2(200, 530)
@@ -98,7 +105,7 @@ func _launch_from_menu(id: String) -> void:
 	launch_review(id, party.selected + 1)
 
 func launch_review(id: String, party_count: int) -> bool:
-	if not _safe() or is_instance_valid(battle) or id not in CARD_IDS or party_count < 1 or party_count > 3:
+	if not _safe() or is_instance_valid(battle) or id not in card_ids() or party_count < 1 or party_count > 3:
 		return false
 	var card := _find_card(id)
 	var state := get_node_or_null("/root/RunState")
