@@ -1,6 +1,10 @@
-## Акт II · Southern Road Arenas 1.6 · городские ворота (preview)
+## Акт II · Southern Road Arenas 1.7 · XIII (preview)
 
-`signal_horn.webp`, `false_pass.webp`, `two_captains_yard.webp`: 1280×720 по точным лицам 39A/43A/44B, непрерывная ходовая полоса и принятые размеры бойцов. Только отдельный F6 до приёмки. [QA и источники](qa/act2_arena_city_pilot/README.md).
+`gart_xiii.webp`: 1280×720, по точному выбранному XIIIB, вечерний городской въезд, два зерновых обоза, прежняя полоса стоп. Отдельный F6 до принятия фона; спрайт Гарта пока временный и не входит в эту приёмку. [QA и источники](qa/act2_arena_gart_pilot/README.md).
+
+## Акт II · Southern Road Arenas 1.6 · городские ворота (подключены)
+
+`signal_horn.webp`, `false_pass.webp`, `two_captains_yard.webp`: 1280×720 по точным лицам 39A/43A/44B, непрерывная ходовая полоса и принятые размеры бойцов. Точные профили подключены после команды игрока продолжать. [QA и источники](qa/act2_arena_city_pilot/README.md).
 
 ## Акт II · Southern Road Arenas 1.5 · Вольная ярмарка (подключены)
 

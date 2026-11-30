@@ -1450,6 +1450,22 @@
         "assets/pixel/battle/arenas/act2_southern_road/false_pass.webp": "4d399ad5b4087b62840c0a1b840a8cb5bc9fe7548ad2c327237c55cdf9539187",
         "assets/pixel/battle/arenas/act2_southern_road/two_captains_yard.webp": "3ef0f639538f7c4d3336af51d169eedbff7e8204aa7b64d1506a418e921286e4"
       }
+    },
+    {
+      "id": "act2-gart-xiii-arena-pilot",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Southern Road Arenas 1.7 candidate XIII B, exact internal approved card and native scale/camera at 8cd282a79041637c6c415180b4737b7e4a3aa8cf",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generated environment from registered internal Misdeal card, accepted arena and native sprite scale only; no external artwork, baked actors or UI. Source and runtime hashes recorded. Commercial release audit outstanding.",
+      "evidence": "docs/qa/act2_arena_gart_pilot/README.md",
+      "files": {
+        "assets/pixel/battle/arenas/act2_southern_road/gart_xiii.webp": "9b7163f5c517a41514610a9466c0a65719dba224274a50748474e5af3f59e37d"
+      }
     }
   ],
   "release": {

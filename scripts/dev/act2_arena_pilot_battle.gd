@@ -20,6 +20,7 @@ const PILOT_PLATES := {
 	"act2_signal_horn": "res://assets/pixel/battle/arenas/act2_southern_road/signal_horn.webp",
 	"act2_false_pass": "res://assets/pixel/battle/arenas/act2_southern_road/false_pass.webp",
 	"act2_two_captains_yard": "res://assets/pixel/battle/arenas/act2_southern_road/two_captains_yard.webp",
+	"act2_gart_xiii": "res://assets/pixel/battle/arenas/act2_southern_road/gart_xiii.webp",
 }
 # Retain the existing isolated review route with exactly the accepted floor.
 # The full deck now owns the same art/floor contract; this preview no longer
@@ -27,14 +28,12 @@ const PILOT_PLATES := {
 const PILOT_FLOOR := Rect2(110, 310, 1060, 132)
 
 
-# Final ordinary city candidates: paint the dry floor to the accepted native boot band, not
+# XIII candidate: paint the dry floor to the accepted native boot band, not
 # the local unit origins. UnitsLayer (20,96) + FLOOR_CONTACT_Y (36) shifts
 # PILOT_FLOOR to visible boot positions x=130..1190, y=442..574.
 # Inherit the existing placement and sprite scale; never resize the actors.
 const CANDIDATE_ARENAS := {
-	"act2_signal_horn": {"plate": PILOT_PLATES["act2_signal_horn"], "floor": PILOT_FLOOR},
-	"act2_false_pass": {"plate": PILOT_PLATES["act2_false_pass"], "floor": PILOT_FLOOR},
-	"act2_two_captains_yard": {"plate": PILOT_PLATES["act2_two_captains_yard"], "floor": PILOT_FLOOR},
+	"act2_gart_xiii": {"plate": PILOT_PLATES["act2_gart_xiii"], "floor": PILOT_FLOOR},
 }
 
 func _arena_profile() -> Dictionary:

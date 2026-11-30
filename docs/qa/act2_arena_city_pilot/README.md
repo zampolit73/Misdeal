@@ -39,3 +39,7 @@ Ordinary F6 deck: **3099/3099**, fifteen direct ordinary Battle plate/floor/rost
 Static visual composites of exact runtime plates with actual native idle textures, flip, transforms and screen boot band reviewed: human-sized props, unobstructed walking surface. No native window/display screenshot available; user F6 visual review is outstanding. On acceptance integrate exact three profiles, leaving XIII as separate arena and boss art review.
 
 License inventory: 274 changed resources / 274 registered paths, zero errors, eight pre-existing release warnings.
+
+## Integration
+
+The player requested continuation. The three exact plates and native floor profiles are now in the ordinary F6 deck (all 21 ordinary individual arenas, 21/22 including XIII); deck smoke 3127/3127. No separate native window proof supplied. [Final XIII pilot](../act2_arena_gart_pilot/README.md).

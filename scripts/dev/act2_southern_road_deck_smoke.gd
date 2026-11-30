@@ -219,6 +219,9 @@ func _verify_approved_arenas(host: Control) -> void:
 		"act2_sealed_granary": "sealed_granary.webp",
 		"act2_burning_hay": "burning_hay.webp",
 		"act2_guard_change": "guard_change.webp",
+		"act2_signal_horn": "signal_horn.webp",
+		"act2_false_pass": "false_pass.webp",
+		"act2_two_captains_yard": "two_captains_yard.webp",
 	}
 	var deck := load(DECK_BATTLE) as Script
 	for card in RUN.CATALOG.data:
