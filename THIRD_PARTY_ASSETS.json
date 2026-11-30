@@ -1207,6 +1207,26 @@
         "assets/pixel/act2_southern_road/cards/act2_sealed_granary.webp": "fceddc0b940106e5a10ab98953960c1a9944bd04e3c52f05817357042e50f39d",
         "assets/pixel/act2_southern_road/cards/act2_white_flag.webp": "a58d8134105a32614d8636c91f4f5421bb182e4930c34afe41d5b2b9bc434e9a"
       }
+    },
+    {
+      "id": "act2-free-fair-second-card-options",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "2026-11-30 Free Fair D168 options 35–38, four exact lossless sheets and derived review",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original text-only project prompts, new anonymous living people and places. No external references or assets imported. Exact source PNG and lossless WebP hashes, prompts, provenance and derived review recorded; runtime selection and commercial release audit remain outstanding.",
+      "evidence": "docs/qa/act2_southern_road_deck/free_fair_batch_2/README.md",
+      "files": {
+        "docs/qa/act2_southern_road_deck/free_fair_batch_2/burning_hay.webp": "a07f05e0a51832e12387b9669c2401cddd0bb5e51ee817b74ecc4e74cc486e58",
+        "docs/qa/act2_southern_road_deck/free_fair_batch_2/detainee_yard.webp": "a9ca1d9e3aad9992e4cb2fb05c6e5d98218893e0a441c0fe16185bc475354962",
+        "docs/qa/act2_southern_road_deck/free_fair_batch_2/price_of_protection.webp": "19f24f69dbfd1c6b154efa79541b4f52c345e64cec3d830098749921c22adf31",
+        "docs/qa/act2_southern_road_deck/free_fair_batch_2/guard_change.webp": "788df63fafccc0f3839bc3cc20a9fba30ec6294135c8ddecd216cf12ea0d7065",
+        "docs/qa/act2_southern_road_deck/free_fair_batch_2/review.jpg": "7086356b0d2c1ee0cffa166cec09280551618df95c34131dc86a908fec4aa691"
+      }
     }
   ],
   "release": {
