@@ -1056,6 +1056,25 @@
         "assets/pixel/act2_southern_road/cards/act2_false_receipt.webp": "f4ae45a2670cf316c8f2b58e20ecb49b8d1788c727f4f17522e360fb85e77541",
         "assets/pixel/act2_southern_road/cards/act2_closing_market.webp": "5efb51c3623f85a46fa8e5fe1ffbc134ca0ac92a4b0da608acb091f4028e4481"
       }
+    },
+    {
+      "id": "act2-red-sails-second-card-options",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "2026-11-30 Red Sails card options 16–19, four exact lossless D168 sheets",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original text-only project prompts, new unnamed people and places. No external references or assets imported. Exact PNG and lossless WebP hashes, prompt and provenance recorded; not approved for runtime or legal release.",
+      "evidence": "docs/qa/act2_southern_road_deck/red_sails_batch_2/README.md",
+      "files": {
+        "docs/qa/act2_southern_road_deck/red_sails_batch_2/forest_share.webp": "fdf6bcdb2c56078d3cb1155774f968abf65dc3c52d532e533c66455e21796f1b",
+        "docs/qa/act2_southern_road_deck/red_sails_batch_2/watchtower_whistle.webp": "b071f8d2462ac25238fed671155129e20a1166cf66d2401681a7e2ab832a02bf",
+        "docs/qa/act2_southern_road_deck/red_sails_batch_2/snare_on_trail.webp": "8260992a415c5ed3163588808703e390b0ec0018f66b060a2627dea1d3106a43",
+        "docs/qa/act2_southern_road_deck/red_sails_batch_2/pine_marks.webp": "1cb2268350481dbd95067ec9f8d9b28134781cf54c5a3f68b3261e5fe45dc30d"
+      }
     }
   ],
   "release": {
