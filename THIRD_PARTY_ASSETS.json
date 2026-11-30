@@ -945,6 +945,24 @@
         "docs/qa/act2_southern_road_deck/golden_harvest_batch_2/seed.webp": "642df8a3de4b66f5e419e8c5785e6eee274ee779c2bbea65375ff91183f7159b",
         "docs/qa/act2_southern_road_deck/golden_harvest_batch_2/collectors.webp": "3610a34b24f38312287a1618520fd499eeba744ed35eda504403306bc8748349"
       }
+    },
+    {
+      "id": "act2-golden-harvest-second-approved-card-faces",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Approved B/B/B at 5a0d6a0cd3d7317f851964bcf4253e7e9f38a525; exact lossless panels",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Lossless crops from the registered original Golden Harvest sheets, with no new generation or external references. Decoded pixels verified against approved regions.",
+      "evidence": "docs/qa/act2_southern_road_deck/golden_harvest_batch_2/README.md",
+      "files": {
+        "assets/pixel/act2_southern_road/cards/act2_wheel_wager.webp": "b633894f3a67e92d659526c1030562f9d8aa1afe7d147209a38302578a04ac7d",
+        "assets/pixel/act2_southern_road/cards/act2_seed_sack.webp": "29ad7d23a44dc0b22f2faf2de8e3a735e327e25f611bedeb0b8be14bc30f6759",
+        "assets/pixel/act2_southern_road/cards/act2_night_collectors.webp": "cc2b8a2d1bf4d625dd6db6b1f289b186ff145b08eb3b5f1660d355157a4606db"
+      }
     }
   ],
   "release": {

@@ -1,6 +1,6 @@
-## Act II · Golden Harvest — second card-art review batch
+## Act II · Golden Harvest — second approved card faces
 
-Pairs for `act2_wheel_wager`, `act2_seed_sack` and `act2_night_collectors` are archived for review. [Options and origin](qa/act2_southern_road_deck/golden_harvest_batch_2/README.md).
+Approved B/B/B panels for `act2_wheel_wager`, `act2_seed_sack` and `act2_night_collectors` are lossless crops. The offer, reader and action screen share the deck asset. [Options and origin](qa/act2_southern_road_deck/golden_harvest_batch_2/README.md).
 
 ## Act II · Golden Harvest — first approved card faces
 

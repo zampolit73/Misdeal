@@ -68,6 +68,7 @@
   },
   {
     "id": "act2_wheel_wager",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_wheel_wager.webp",
     "title": "Ставка на колесо",
     "description": "Волшебник даёт деньги сейчас. Часть следующей боевой награды уйдёт ему.",
     "tier": 0,
@@ -111,6 +112,7 @@
   },
   {
     "id": "act2_seed_sack",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_seed_sack.webp",
     "title": "Посевной мешок",
     "description": "В амбаре осталось зерно на посев. Староста готов поделиться с путниками.",
     "tier": 0,
@@ -133,6 +135,7 @@
   },
   {
     "id": "act2_night_collectors",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_night_collectors.webp",
     "title": "Сборщики по ночам",
     "description": "За заслоном уносит паёк сборщик. Перехватите его, чтобы вернуть припасы.",
     "tier": 0,
