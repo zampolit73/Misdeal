@@ -1,0 +1,678 @@
+{
+  "act2_borrowed_bed": {
+    "folder": "bed",
+    "npc_foot": [
+      275,
+      494
+    ],
+    "npc_height": 180,
+    "side": 1,
+    "stop": [
+      630,
+      548
+    ],
+    "gap": 175,
+    "clear": 505,
+    "road_y": 560,
+    "layers": {
+      "helper": {
+        "files": [
+          "helper_idle.webp",
+          "helper_bend.webp",
+          "helper_tie.webp",
+          "helper_stand.webp"
+        ],
+        "at": [
+          302,
+          506
+        ],
+        "height": 185,
+        "depth": 535
+      },
+      "cart": {
+        "files": [
+          "cart.webp"
+        ],
+        "at": [
+          390,
+          535
+        ],
+        "height": 115,
+        "depth": 545
+      },
+      "blanket": {
+        "files": [
+          "blanket.webp"
+        ],
+        "at": [
+          422,
+          469
+        ],
+        "height": 36,
+        "depth": 548
+      },
+      "purse": {
+        "files": [
+          "purse.webp"
+        ],
+        "at": [
+          490,
+          449
+        ],
+        "height": 23,
+        "depth": 600,
+        "hidden": true
+      },
+      "kit": {
+        "files": [
+          "medical_kit.webp"
+        ],
+        "at": [
+          318,
+          431
+        ],
+        "height": 42,
+        "depth": 560,
+        "hidden": true
+      }
+    },
+    "branches": {
+      "rest": {
+        "helper": [
+          [
+            3.2,
+            0
+          ],
+          [
+            3.6,
+            3
+          ],
+          [
+            4.6,
+            1
+          ],
+          [
+            5.3,
+            3
+          ]
+        ],
+        "purse": [
+          [
+            3.2,
+            0,
+            575,
+            450,
+            1
+          ],
+          [
+            3.9,
+            0,
+            324,
+            420,
+            1
+          ],
+          [
+            4.2,
+            0,
+            324,
+            420,
+            0
+          ]
+        ],
+        "kit": [
+          [
+            4.2,
+            0,
+            318,
+            431,
+            1
+          ],
+          [
+            4.8,
+            0,
+            530,
+            440,
+            1
+          ],
+          [
+            5.3,
+            0,
+            530,
+            440,
+            0
+          ]
+        ]
+      },
+      "help": {
+        "helper": [
+          [
+            3.2,
+            0
+          ],
+          [
+            3.6,
+            1
+          ],
+          [
+            4.1,
+            2
+          ],
+          [
+            4.6,
+            1
+          ],
+          [
+            5.3,
+            3
+          ]
+        ],
+        "blanket": [
+          [
+            3.2,
+            0,
+            422,
+            469,
+            1
+          ],
+          [
+            3.7,
+            0,
+            410,
+            425,
+            1
+          ],
+          [
+            4.6,
+            0,
+            422,
+            469,
+            1
+          ],
+          [
+            5.4,
+            0,
+            422,
+            469,
+            1
+          ]
+        ],
+        "cart": [
+          [
+            5.4,
+            0,
+            390,
+            535,
+            1
+          ],
+          [
+            8.8,
+            0,
+            -250,
+            535,
+            1
+          ]
+        ],
+        "helper_motion": [
+          [
+            5.4,
+            0,
+            302,
+            506,
+            1
+          ],
+          [
+            8.8,
+            3,
+            -338,
+            506,
+            1
+          ]
+        ],
+        "blanket_motion": [
+          [
+            5.4,
+            0,
+            422,
+            469,
+            1
+          ],
+          [
+            8.8,
+            0,
+            -218,
+            469,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "act2_silent_millstone": {
+    "folder": "mill",
+    "npc_foot": [
+      785,
+      488
+    ],
+    "npc_height": 181,
+    "side": -1,
+    "stop": [
+      485,
+      542
+    ],
+    "gap": 170,
+    "clear": 592,
+    "road_y": 555,
+    "layers": {
+      "miller": {
+        "files": [
+          "miller_seated.webp",
+          "miller_stand.webp",
+          "miller_work.webp",
+          "miller_hand.webp"
+        ],
+        "at": [
+          785,
+          488
+        ],
+        "height": 181,
+        "depth": 515,
+        "pose_heights": [
+          126,
+          181,
+          180,
+          181
+        ]
+      },
+      "gear": {
+        "files": [
+          "gear.webp"
+        ],
+        "at": [
+          970,
+          260
+        ],
+        "height": 144,
+        "depth": 360,
+        "center": true
+      },
+      "stone": {
+        "files": [
+          "stone_0.webp",
+          "stone_1.webp",
+          "stone_2.webp",
+          "stone_3.webp"
+        ],
+        "at": [
+          980,
+          455
+        ],
+        "height": 105,
+        "depth": 478
+      },
+      "meal": {
+        "files": [
+          "meal.webp"
+        ],
+        "at": [
+          695,
+          447
+        ],
+        "height": 39,
+        "depth": 530
+      },
+      "iron": {
+        "files": [
+          "iron.webp"
+        ],
+        "at": [
+          537,
+          452
+        ],
+        "height": 32,
+        "depth": 590,
+        "hidden": true
+      },
+      "flour": {
+        "files": [
+          "flour_0.webp",
+          "flour_1.webp",
+          "flour_2.webp",
+          "flour_3.webp"
+        ],
+        "at": [
+          966,
+          515
+        ],
+        "height": 80,
+        "depth": 525,
+        "hidden": true
+      }
+    },
+    "branches": {
+      "restore": {
+        "miller": [
+          [
+            3.2,
+            0
+          ],
+          [
+            3.6,
+            3
+          ],
+          [
+            4.1,
+            1
+          ],
+          [
+            4.5,
+            2
+          ],
+          [
+            5.5,
+            1
+          ]
+        ],
+        "miller_motion": [
+          [
+            3.8,
+            1,
+            785,
+            488,
+            1
+          ],
+          [
+            4.5,
+            2,
+            892,
+            488,
+            1
+          ],
+          [
+            5.5,
+            1,
+            892,
+            488,
+            1
+          ]
+        ],
+        "spin": true
+      },
+      "restore_iron": {
+        "miller": [
+          [
+            3.2,
+            0
+          ],
+          [
+            3.6,
+            3
+          ],
+          [
+            4.1,
+            1
+          ],
+          [
+            4.5,
+            2
+          ],
+          [
+            5.5,
+            1
+          ]
+        ],
+        "miller_motion": [
+          [
+            3.8,
+            1,
+            785,
+            488,
+            1
+          ],
+          [
+            4.5,
+            2,
+            892,
+            488,
+            1
+          ],
+          [
+            5.5,
+            1,
+            892,
+            488,
+            1
+          ]
+        ],
+        "iron": [
+          [
+            3.2,
+            0,
+            537,
+            452,
+            1
+          ],
+          [
+            4.1,
+            0,
+            815,
+            405,
+            1
+          ],
+          [
+            4.9,
+            0,
+            950,
+            332,
+            1
+          ]
+        ],
+        "spin": true
+      },
+      "buy": {
+        "miller": [
+          [
+            3.2,
+            0
+          ],
+          [
+            3.8,
+            3
+          ],
+          [
+            5.3,
+            0
+          ]
+        ],
+        "meal": [
+          [
+            3.2,
+            0,
+            695,
+            447,
+            1
+          ],
+          [
+            4.4,
+            0,
+            535,
+            448,
+            1
+          ],
+          [
+            4.7,
+            0,
+            535,
+            448,
+            0
+          ]
+        ]
+      },
+      "pass": {}
+    }
+  },
+  "act2_fisher_smokehouse": {
+    "folder": "fish",
+    "npc_foot": [
+      305,
+      495
+    ],
+    "npc_height": 178,
+    "side": 1,
+    "stop": [
+      640,
+      538
+    ],
+    "gap": 174,
+    "clear": 518,
+    "road_y": 550,
+    "layers": {
+      "fisher": {
+        "files": [
+          "fisher_idle.webp",
+          "fisher_offer.webp",
+          "fisher_rope.webp",
+          "fisher_stand.webp"
+        ],
+        "at": [
+          305,
+          495
+        ],
+        "height": 178,
+        "depth": 525
+      },
+      "fish": {
+        "files": [
+          "fish.webp"
+        ],
+        "at": [
+          395,
+          449
+        ],
+        "height": 31,
+        "depth": 550
+      },
+      "boat": {
+        "files": [
+          "boat.webp"
+        ],
+        "at": [
+          410,
+          589
+        ],
+        "height": 130,
+        "depth": 535
+      },
+      "hull_front": {
+        "files": [
+          "hull_front.webp"
+        ],
+        "at": [
+          410,
+          589
+        ],
+        "height": 63,
+        "depth": 700
+      },
+      "rope": {
+        "files": [
+          "rope.webp"
+        ],
+        "at": [
+          476,
+          545
+        ],
+        "height": 25,
+        "depth": 550
+      },
+      "smoke": {
+        "files": [
+          "smoke_0.webp",
+          "smoke_1.webp",
+          "smoke_2.webp",
+          "smoke_3.webp"
+        ],
+        "at": [
+          235,
+          280
+        ],
+        "height": 106,
+        "depth": 300
+      }
+    },
+    "branches": {
+      "meal": {
+        "fisher": [
+          [
+            3.2,
+            0
+          ],
+          [
+            3.7,
+            1
+          ],
+          [
+            5.3,
+            3
+          ]
+        ],
+        "fish": [
+          [
+            3.2,
+            0,
+            395,
+            449,
+            1
+          ],
+          [
+            4.4,
+            0,
+            580,
+            449,
+            1
+          ],
+          [
+            4.7,
+            0,
+            580,
+            449,
+            0
+          ]
+        ]
+      },
+      "boat": {
+        "fisher": [
+          [
+            3.2,
+            0
+          ],
+          [
+            3.7,
+            2
+          ],
+          [
+            4.4,
+            3
+          ]
+        ],
+        "rope": [
+          [
+            3.2,
+            0,
+            476,
+            545,
+            1
+          ],
+          [
+            4.4,
+            0,
+            476,
+            545,
+            0
+          ]
+        ],
+        "boat_route": true
+      },
+      "pass": {}
+    }
+  }
+}
