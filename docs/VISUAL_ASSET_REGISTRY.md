@@ -1,3 +1,7 @@
+## Act II · Golden Harvest — fourth card-art review batch
+
+Review pairs for `act2_mill_channel`, `act2_flour_on_boots`, `act2_fisher_smokehouse` and `act2_water_gate`. [Options and provenance](qa/act2_southern_road_deck/golden_harvest_batch_4/README.md).
+
 ## Act II · Golden Harvest — third approved card faces
 
 Approved B/B/B panels for `act2_horseshoe_on_door`, `act2_borrowed_bed` and `act2_silent_millstone` are exact lossless crops reused across all three card views. [Options and provenance](qa/act2_southern_road_deck/golden_harvest_batch_3/README.md).

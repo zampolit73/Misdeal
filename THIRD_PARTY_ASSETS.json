@@ -999,6 +999,25 @@
         "assets/pixel/act2_southern_road/cards/act2_borrowed_bed.webp": "5e893efeda7348a788f80899a98f412b0b893b974d3e6f53fb89610e2f4e74af",
         "assets/pixel/act2_southern_road/cards/act2_silent_millstone.webp": "fe07d0dcacee48af34fce70fb6497d6e8cabbad5f66aff680d51ef71da5dc9c3"
       }
+    },
+    {
+      "id": "act2-golden-harvest-fourth-card-options",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Golden Harvest cards 12\u201315 D168 review pairs",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original text-only project prompts with no imported reference files. Exact source hashes, review hashes and prompts recorded. D168 review only.",
+      "evidence": "docs/qa/act2_southern_road_deck/golden_harvest_batch_4/README.md",
+      "files": {
+        "docs/qa/act2_southern_road_deck/golden_harvest_batch_4/channel.webp": "61a82d983d0e4592241c97e48f9da47b1ddb25aa48a7ac4e3a4d87fb1451eed3",
+        "docs/qa/act2_southern_road_deck/golden_harvest_batch_4/flour.webp": "c4e0ec9538508ba15c33e27efbab110f2ea3f337e7843e4cb72fea14dd201a91",
+        "docs/qa/act2_southern_road_deck/golden_harvest_batch_4/smokehouse.webp": "7b7508d4170a1810abc8714cf5846ee4060b55610d4216cfe7dd8748da1ff84c",
+        "docs/qa/act2_southern_road_deck/golden_harvest_batch_4/water_gate.webp": "a69ccaf0ce61e7fd6eb24d3c6a8485881292fe91bb21b29941415dadd5de68c6"
+      }
     }
   ],
   "release": {
