@@ -1414,6 +1414,24 @@
         "assets/pixel/battle/arenas/act2_southern_road/three_stone_knocks.webp": "6eaa1bcf5e05c98b346401d1accf13eb10ef39db7485a36185a193f657076e82",
         "assets/pixel/battle/arenas/act2_southern_road/convoy_in_ditch.webp": "2ac257cd8ef66c9fec06b7e8cc0587c2747cafe02720f227e1bbdecd9cdbd0e8"
       }
+    },
+    {
+      "id": "act2-free-fair-arena-pilot",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Southern Road Arenas 1.5 candidates 33B/35A/38B; exact accepted internal cards and native scale/camera at 38ad50f395dbfb780ce13b98fe4b389701154684",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generated environments from registered internal Misdeal card art, an accepted project arena and measured native sprite scale reference only; no external artwork, baked actors, or UI. Source and runtime SHA256 recorded. Commercial release audit outstanding.",
+      "evidence": "docs/qa/act2_arena_free_fair_pilot/README.md",
+      "files": {
+        "assets/pixel/battle/arenas/act2_southern_road/sealed_granary.webp": "44aaab319dcf4db8e96eb377082f38da9cbc4a63b6c373b8087c98c16746d34e",
+        "assets/pixel/battle/arenas/act2_southern_road/burning_hay.webp": "b30e36ad4fa92afb3f5853a52b247ea7ef67e002882dae8fcb20f5ade047e7cd",
+        "assets/pixel/battle/arenas/act2_southern_road/guard_change.webp": "c044a29aea5af3fd2acbf0da1924d5a777268cb9b472f3218e3d0c80c94c3dac"
+      }
     }
   ],
   "release": {

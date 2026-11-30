@@ -39,3 +39,7 @@ Full ordinary deck: **3046/3046**, nine direct ordinary Battle plate, floor, ros
 Static visual composites use exact imported plates and actual native idle sprite texture, flip, scale and screen positions. Verified distinct ground materials, human scale and clear contiguous boot strip across all three. No new native window visual approval claimed. On player acceptance migrate exact profiles; next candidates #33/35/38.
 
 License inventory: 268 changed resources, 268 registered paths, zero errors; 8 unchanged legacy release warnings.
+
+## Acceptance
+
+The player approved the batch and requested continuation. The exact three plates and native floor profile are now integrated in the ordinary F6 deck (15/22 distinct arenas); deck smoke 3073/3073. [Next batch](../act2_arena_free_fair_pilot/README.md).

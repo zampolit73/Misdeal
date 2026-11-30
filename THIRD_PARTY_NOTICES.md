@@ -189,3 +189,7 @@ Misdeal project / OpenAI ImageGen, 2026-11-30. Three original candidates from re
 ## Stone road and convoy arena pilot — act2-stone-road-convoy-arena-pilot
 
 Misdeal project / OpenAI ImageGen, 2026-11-30, three original environments from internal registered cards and native scale/camera reference only. [Provenance and QA](docs/qa/act2_arena_stone_road_pilot/README.md). Commercial-release audit outstanding.
+
+## Free Fair arena pilot — act2-free-fair-arena-pilot
+
+Misdeal project / OpenAI ImageGen, 2026-11-30. Three original environments from registered internal cards and native scale/camera reference only. [Provenance and QA](docs/qa/act2_arena_free_fair_pilot/README.md). Commercial-release audit outstanding.

@@ -15,13 +15,16 @@ const FOREST_CARD_IDS := ["act2_watchtower_whistle", "act2_snare_on_trail", "act
 
 const STONE_ROAD_CARD_IDS := ["act2_white_dust", "act2_three_stone_knocks", "act2_convoy_in_ditch"]
 
-@export_enum("Road:1", "Mills:2", "Forest:3", "StoneRoad:4") var review_batch: int = 1
+const FAIR_CARD_IDS := ["act2_sealed_granary", "act2_burning_hay", "act2_guard_change"]
+
+@export_enum("Road:1", "Mills:2", "Forest:3", "StoneRoad:4", "FreeFair:5") var review_batch: int = 1
 
 func card_ids() -> Array:
 	match review_batch:
 		2: return MILL_CARD_IDS
 		3: return FOREST_CARD_IDS
 		4: return STONE_ROAD_CARD_IDS
+		5: return FAIR_CARD_IDS
 		_: return CARD_IDS
 
 var menu: Control
@@ -41,7 +44,7 @@ func _ready() -> void:
 	menu.add_child(background)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var title_by_batch := {1: "ЮЖНАЯ ДОРОГА · ПРОБНЫЕ АРЕНЫ", 2: "ЗОЛОТАЯ ЖАТВА · МЕЛЬНИЧНЫЕ АРЕНЫ", 3: "КРАСНЫЕ ПАРУСА · ЛЕСНЫЕ АРЕНЫ", 4: "ДОРОГА К ЯРМАРКЕ · ПРОБНЫЕ АРЕНЫ"}
+	var title_by_batch := {1: "ЮЖНАЯ ДОРОГА · ПРОБНЫЕ АРЕНЫ", 2: "ЗОЛОТАЯ ЖАТВА · МЕЛЬНИЧНЫЕ АРЕНЫ", 3: "КРАСНЫЕ ПАРУСА · ЛЕСНЫЕ АРЕНЫ", 4: "ДОРОГА К ЯРМАРКЕ · ПРОБНЫЕ АРЕНЫ", 5: "ВОЛЬНАЯ ЯРМАРКА · ПРОБНЫЕ АРЕНЫ"}
 	var heading := _label(title_by_batch[review_batch], 30)
 	heading.position = Vector2(40, 24)
 	heading.size = Vector2(1200, 50)
@@ -77,6 +80,16 @@ func _ready() -> void:
 		launch.disabled = not _safe() or picture.texture == null
 		launch.pressed.connect(_launch_from_menu.bind(ids[i]))
 		panel.add_child(launch)
+		if review_batch == 5 and card.fight.get("alternate", false):
+			launch.text = "ОСНОВНОЙ"
+			launch.size.x = 172
+			var alternate := Button.new()
+			alternate.text = "БОКОВОЙ"
+			alternate.position = Vector2(204, 280)
+			alternate.size = Vector2(172, 52)
+			alternate.disabled = launch.disabled
+			alternate.pressed.connect(_launch_from_menu.bind(ids[i], 1))
+			panel.add_child(alternate)
 	var party_label := _label("Состав отряда", 20)
 	party_label.position = Vector2(200, 530)
 	party_label.size = Vector2(300, 45)
@@ -110,15 +123,17 @@ func _find_card(id: String) -> Dictionary:
 			return card
 	return {}
 
-func _launch_from_menu(id: String) -> void:
-	launch_review(id, party.selected + 1)
+func _launch_from_menu(id: String, formation: int = 0) -> void:
+	launch_review(id, party.selected + 1, formation)
 
-func launch_review(id: String, party_count: int) -> bool:
+func launch_review(id: String, party_count: int, formation: int = 0) -> bool:
 	if not _safe() or is_instance_valid(battle) or id not in card_ids() or party_count < 1 or party_count > 3:
 		return false
 	var card := _find_card(id)
 	var state := get_node_or_null("/root/RunState")
 	if state == null or card.is_empty() or not ResourceLoader.exists(PILOT.PILOT_PLATES[id]):
+		return false
+	if formation < 0 or formation > 1 or (formation == 1 and not card.fight.get("alternate", false)):
 		return false
 	state.reset_run()
 	if not state.choose_protagonist("knight"):
@@ -128,7 +143,7 @@ func launch_review(id: String, party_count: int) -> bool:
 			return false
 	state.select_encounter("")
 	state.last_battle_won = false
-	state.combat_formation_by_card[id] = 0
+	state.combat_formation_by_card[id] = formation
 	battle = BATTLE.instantiate() as Control
 	battle.set_script(PILOT)
 	battle.set("road_card", card)

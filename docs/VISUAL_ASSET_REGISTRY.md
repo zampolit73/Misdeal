@@ -1,6 +1,10 @@
-## Акт II · Southern Road Arenas 1.4 · дорога к ярмарке (preview)
+## Акт II · Southern Road Arenas 1.5 · Вольная ярмарка (preview)
 
-`white_dust.webp`, `three_stone_knocks.webp`, `convoy_in_ditch.webp`: 1280×720, по исходникам 22A/24B/31A, принятому масштабу и разным материалам земли. Только отдельный F6 до приёмки. [QA и источники](qa/act2_arena_stone_road_pilot/README.md).
+`sealed_granary.webp`, `burning_hay.webp`, `guard_change.webp`: 1280×720, точные исходники 33B/35A/38B, прежний масштаб бойцов и непрерывная ходовая полоса. Только отдельный F6 до приёмки. [QA и источники](qa/act2_arena_free_fair_pilot/README.md).
+
+## Акт II · Southern Road Arenas 1.4 · дорога к ярмарке (подключены)
+
+`white_dust.webp`, `three_stone_knocks.webp`, `convoy_in_ditch.webp`: 1280×720, по исходникам 22A/24B/31A, принятому масштабу и разным материалам земли. Приняты игроком и подключены точными профилями к обычной колоде. [QA и источники](qa/act2_arena_stone_road_pilot/README.md).
 
 ## Акт II · Southern Road Arenas 1.3 · лесные арены (подключены)
 

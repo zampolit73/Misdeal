@@ -22,6 +22,9 @@ const APPROVED_ARENAS := {
 	"act2_watchtower_whistle": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/watchtower_whistle.webp", "floor": Rect2(110, 310, 1060, 132)},
 	"act2_snare_on_trail": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/snare_on_trail.webp", "floor": Rect2(110, 310, 1060, 132)},
 	"act2_pine_marks": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/pine_marks.webp", "floor": Rect2(110, 310, 1060, 132)},
+	"act2_white_dust": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/white_dust.webp", "floor": Rect2(110, 310, 1060, 132)},
+	"act2_three_stone_knocks": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/three_stone_knocks.webp", "floor": Rect2(110, 310, 1060, 132)},
+	"act2_convoy_in_ditch": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/convoy_in_ditch.webp", "floor": Rect2(110, 310, 1060, 132)},
 }
 const FORMATIONS := [
 	[Vector2(825, 258), Vector2(1010, 220), Vector2(1090, 345)],

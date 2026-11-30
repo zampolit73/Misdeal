@@ -1,7 +1,7 @@
 extends SceneTree
 ## Real native scene fixture; no claim of native window visual approval.
 
-const SCENES := ["res://scenes/dev/act2_arena_pilot.tscn", "res://scenes/dev/act2_arena_mills_pilot.tscn", "res://scenes/dev/act2_arena_red_sails_pilot.tscn", "res://scenes/dev/act2_arena_stone_road_pilot.tscn"]
+const SCENES := ["res://scenes/dev/act2_arena_pilot.tscn", "res://scenes/dev/act2_arena_mills_pilot.tscn", "res://scenes/dev/act2_arena_red_sails_pilot.tscn", "res://scenes/dev/act2_arena_stone_road_pilot.tscn", "res://scenes/dev/act2_arena_free_fair_pilot.tscn"]
 const PILOT := "res://scripts/dev/act2_arena_pilot_battle.gd"
 const DECK := "res://scripts/dev/act2_deck_battle.gd"
 # Authored at the native 1280×720 Battle canvas, not UnitsLayer-local origins.
@@ -40,8 +40,13 @@ func _run() -> void:
 
 func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 	for id in host.card_ids():
-		for count in range(1, 4):
-			if not _check(host.launch_review(id, count), "launch " + id):
+		var configs := [Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0)]
+		if id == "act2_guard_change":
+			configs.append_array([Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1)])
+		for config in configs:
+			var count: int = config.x
+			var variant: int = config.y
+			if not _check(host.launch_review(id, count, variant), "launch " + id):
 				continue
 			await process_frame
 			var b: Control = host.battle
@@ -58,6 +63,9 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 			_check(b.encounter.enemy_unit_paths == original.enemy_unit_paths and b.encounter.enemy_positions == original.enemy_positions and b.encounter.enemy_names == original.enemy_names, "same source formation and roster")
 			_check(b.encounter.second_wave_unit_paths == original.second_wave_unit_paths and b.encounter.second_wave_positions == original.second_wave_positions, "same wave")
 			_check(b.units.size() == count + original.enemy_unit_paths.size(), "complete roster")
+			_check(b.encounter.alternate_enemy_positions == original.alternate_enemy_positions and b.enemy_formation_variant == variant, "authored formation variant")
+			if id == "act2_guard_change":
+				_check(b.encounter.get_formation_count() == 2 and b.encounter.get_enemy_positions_for_formation(0) != b.encounter.get_enemy_positions_for_formation(1), "both guard formations distinct")
 			var floor: Rect2 = pilot.CANDIDATE_ARENAS[id].floor if pilot.CANDIDATE_ARENAS.has(id) else pilot.PILOT_FLOOR
 			_check(b._get_combat_bounds() == floor, "continuous floor")
 			var units_to_canvas: Transform2D = b.units_layer.get_global_transform_with_canvas()
@@ -65,7 +73,7 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 			var boot_band := Rect2(units_to_canvas * (floor.position + contact_offset), units_to_canvas.basis_xform(floor.size))
 			_check(boot_band.is_equal_approx(SCREEN_BOOT_BAND), "same native screen boot band")
 			_check(b._get_placement_regions() == [b.PLAYER_PLACEMENT_BOUNDS.intersection(floor)], "same native deployment")
-			_check(deck.APPROVED_ARENAS.has(id) == (host.review_batch != 4), "only accepted candidates route to full deck")
+			_check(deck.APPROVED_ARENAS.has(id) == (host.review_batch != 5), "only accepted candidates route to full deck")
 			for region in b._get_placement_regions():
 				_check(floor.encloses(region), "placement on floor")
 			var enemies: Array[BattleUnit] = []
@@ -82,6 +90,11 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 				if actor.team == 1:
 					enemies.append(actor)
 					_check(actor.uses_polished_enemy_art, "existing human atlas")
+			if id == "act2_guard_change":
+				var expected := original.get_enemy_positions_for_formation(variant)
+				for i in enemies.size():
+					var projected: Vector2 = b._project_spawn_on_floor(expected[i])
+					_check(enemies[i].position.is_equal_approx(projected), "guard native formation placement")
 			if card.fight.has("target"):
 				_check(b.objective_actor == enemies[int(card.fight.target)], "unchanged objective actor")
 				_check(b.objective_panel.text.contains("%.1f" % float(card.fight.time)), "authored objective duration unchanged")
@@ -107,7 +120,7 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 					_check(b.encounter.second_wave_unit_paths == original.second_wave_unit_paths, "original wave roster")
 				_check(b.battle_finished, "real battle resolves: " + id)
 				if b.battle_finished:
-					print("PILOT_REAL_RESULT ", id, " won=", state.last_battle_won, " objective=", b.objective_recovered)
+					print("PILOT_REAL_RESULT ", id, " formation=", variant, " won=", state.last_battle_won, " objective=", b.objective_recovered)
 					b.continue_button.pressed.emit()
 					for frame in 4:
 						await process_frame

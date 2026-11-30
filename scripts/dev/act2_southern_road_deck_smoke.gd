@@ -213,6 +213,9 @@ func _verify_approved_arenas(host: Control) -> void:
 		"act2_watchtower_whistle": "watchtower_whistle.webp",
 		"act2_snare_on_trail": "snare_on_trail.webp",
 		"act2_pine_marks": "pine_marks.webp",
+		"act2_white_dust": "white_dust.webp",
+		"act2_three_stone_knocks": "three_stone_knocks.webp",
+		"act2_convoy_in_ditch": "convoy_in_ditch.webp",
 	}
 	var deck := load(DECK_BATTLE) as Script
 	for card in RUN.CATALOG.data:
