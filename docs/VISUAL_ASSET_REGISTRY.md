@@ -1,3 +1,7 @@
+## Act II · Golden Harvest — third card-art review batch
+
+Review pairs for `act2_horseshoe_on_door`, `act2_borrowed_bed` and `act2_silent_millstone`. [Options and provenance](qa/act2_southern_road_deck/golden_harvest_batch_3/README.md).
+
 ## Act II · Golden Harvest — second approved card faces
 
 Approved B/B/B panels for `act2_wheel_wager`, `act2_seed_sack` and `act2_night_collectors` are lossless crops. The offer, reader and action screen share the deck asset. [Options and origin](qa/act2_southern_road_deck/golden_harvest_batch_2/README.md).

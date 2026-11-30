@@ -963,6 +963,24 @@
         "assets/pixel/act2_southern_road/cards/act2_seed_sack.webp": "29ad7d23a44dc0b22f2faf2de8e3a735e327e25f611bedeb0b8be14bc30f6759",
         "assets/pixel/act2_southern_road/cards/act2_night_collectors.webp": "cc2b8a2d1bf4d625dd6db6b1f289b186ff145b08eb3b5f1660d355157a4606db"
       }
+    },
+    {
+      "id": "act2-golden-harvest-third-card-options",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Golden Harvest cards 9\u201311 D168 review pairs",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original text-only project prompts with no imported reference files. Exact source hashes, review hashes and prompts recorded. D168 review only.",
+      "evidence": "docs/qa/act2_southern_road_deck/golden_harvest_batch_3/README.md",
+      "files": {
+        "docs/qa/act2_southern_road_deck/golden_harvest_batch_3/horseshoe.webp": "0d45fb1ec410bbe1144f509208e861a921d551538f0bb2e2d1761a72d6313516",
+        "docs/qa/act2_southern_road_deck/golden_harvest_batch_3/bed.webp": "7fc43ad7e8a9e30e05fb76f232c3c1e6b2c20c3fe52cc869cb42eb035791b2fa",
+        "docs/qa/act2_southern_road_deck/golden_harvest_batch_3/mill.webp": "0363de29b4e8dd10673b6751cbbf606ee64f2513b69a1d8489e9be858f35e2d4"
+      }
     }
   ],
   "release": {
