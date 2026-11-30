@@ -2,7 +2,7 @@ class_name BattleUnit
 extends Node2D
 
 const COMBAT_SOUND := preload("res://scripts/battle/combat_audio.gd")
-const HUMAN_ENEMY_ROLES := ["royal_deserter_shield", "road_deserter_crossbow"]
+const HUMAN_ENEMY_ROLES := ["royal_deserter_shield", "road_deserter_crossbow", "gart"]
 const CREATURE_AUDIO_ROLES := ["ossuary_lamb", "drowned_hand", "unstable_homunculus", "jack"]
 const SKELETAL_STEP_ROLES := ["skeleton", "crypt_guard", "grave_bellkeeper", "road_sentinel",
 	"lantern_bearer", "lantern_archer", "funeral_priest", "pallbearer", "mute_magistrate", "ash_scrivener"]

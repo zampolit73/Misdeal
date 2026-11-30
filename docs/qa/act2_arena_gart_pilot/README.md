@@ -1,5 +1,7 @@
 # Act II · Southern Road Arenas 1.7 — XIII, Gart
 
+**Follow-up:** the exact XIII plate and floor are now integrated into the ordinary deck after continuation (22/22). This is the historical background-only review. The separate 25-frame human Gart combat art candidate is documented in [the next pilot](../act2_gart_animation_pilot/README.md).
+
 The player requested continuation after #39/43/44; integrate the exact art and floor profiles in the ordinary F6 deck, not independent proof of native window approval. Now all 21 ordinary combat cards have distinct arenas (3 original native + 18 accepted). The final candidate XIII is isolated in `scenes/dev/act2_arena_gart_pilot.tscn` (batch 7). Two menu buttons choose the already-authored conditions, not new gameplay: first shield bearer + crossbowman; second Gart + crossbowman in the default branch, or Gart alone with `deserters_left`. Original stats, waves, deployment, reward and persistence remain unchanged. Gart uses the existing provisional shield-bearer atlas; unique boss art/weapon/animations are explicitly separate work.
 
 ## Origin and scale

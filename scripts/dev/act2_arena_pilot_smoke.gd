@@ -39,6 +39,8 @@ func _run() -> void:
 	quit(1 if failures else 0)
 
 func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
+	if host.review_batch == 7:
+		await _verify_animation_review(host, pilot, deck)
 	for id in host.card_ids():
 		var configs := [Vector3i(1, 0, 0), Vector3i(2, 0, 0), Vector3i(3, 0, 0)]
 		if id == "act2_guard_change":
@@ -64,12 +66,16 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 			legacy.road_facts = b.road_facts.duplicate()
 			var original: EncounterData = legacy._load_selected_encounter()
 			legacy.free()
+			var expected_wave_paths := original.second_wave_unit_paths.duplicate()
+			if id == "act2_gart_xiii":
+				_check(original.second_wave_names[0] == "Гарт" and expected_wave_paths[0] == deck.SHIELD, "only ordinary Gart uses provisional shield body")
+				expected_wave_paths[0] = pilot.GART_UNIT
 			var exact := load(pilot.PILOT_PLATES[id]) as Texture2D
 			_check(exact != null and exact.get_size() == Vector2(1280, 720), "asset size")
 			_check(b.battle_backdrop.texture == exact, "exact backdrop loaded")
 			_check(b.encounter.encounter_id == id, "encounter identity")
 			_check(b.encounter.enemy_unit_paths == original.enemy_unit_paths and b.encounter.enemy_positions == original.enemy_positions and b.encounter.enemy_names == original.enemy_names, "same source formation and roster")
-			_check(b.encounter.second_wave_unit_paths == original.second_wave_unit_paths and b.encounter.second_wave_positions == original.second_wave_positions, "same wave")
+			_check(b.encounter.second_wave_unit_paths == expected_wave_paths and b.encounter.second_wave_positions == original.second_wave_positions and b.encounter.second_wave_names == original.second_wave_names, "same wave")
 			_check(b.units.size() == count + original.enemy_unit_paths.size(), "complete roster")
 			if id == "act2_gart_xiii":
 				_check(card == host.RUN.BOSS and b.road_facts.has("deserters_left") == deserters_left, "exact XIII and route facts")
@@ -79,14 +85,14 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 			_check(b.encounter.alternate_enemy_positions == original.alternate_enemy_positions and b.enemy_formation_variant == variant, "authored formation variant")
 			if id == "act2_guard_change":
 				_check(b.encounter.get_formation_count() == 2 and b.encounter.get_enemy_positions_for_formation(0) != b.encounter.get_enemy_positions_for_formation(1), "both guard formations distinct")
-			var floor: Rect2 = pilot.CANDIDATE_ARENAS[id].floor if pilot.CANDIDATE_ARENAS.has(id) else pilot.PILOT_FLOOR
+			var floor: Rect2 = pilot.PILOT_FLOOR
 			_check(b._get_combat_bounds() == floor, "continuous floor")
 			var units_to_canvas: Transform2D = b.units_layer.get_global_transform_with_canvas()
 			var contact_offset := Vector2(0, BattleUnit.FLOOR_CONTACT_Y)
 			var boot_band := Rect2(units_to_canvas * (floor.position + contact_offset), units_to_canvas.basis_xform(floor.size))
 			_check(boot_band.is_equal_approx(SCREEN_BOOT_BAND), "same native screen boot band")
 			_check(b._get_placement_regions() == [b.PLAYER_PLACEMENT_BOUNDS.intersection(floor)], "same native deployment")
-			_check(deck.APPROVED_ARENAS.has(id) == (host.review_batch != 7), "only accepted candidates route to full deck")
+			_check(deck.APPROVED_ARENAS.has(id) and deck.APPROVED_ARENAS[id].plate == pilot.PILOT_PLATES[id], "all accepted backgrounds route to full deck")
 			for region in b._get_placement_regions():
 				_check(floor.encloses(region), "placement on floor")
 			var enemies: Array[BattleUnit] = []
@@ -138,6 +144,13 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 									gart_arrival_seen = true
 									_check(is_equal_approx(actor.max_hp, 175.0) and is_equal_approx(actor.damage, 15.0), "unchanged Gart trio stats")
 									_check(floor.has_point(actor.position), "Gart arrives on safe floor")
+									_check(actor.visual_role == "gart" and actor.uses_polished_enemy_art and actor.sprite_frames != null, "unique living Gart atlas")
+									_check(is_equal_approx(actor.attack_interval, 1.15) and is_equal_approx(actor.attack_range, 54.0) and is_equal_approx(actor.move_speed, 65.0) and is_equal_approx(actor.body_radius, 24.0), "unchanged Gart melee movement and collision")
+									var sprite: Sprite2D = actor.art_sprite
+									var sole := sprite.get_global_transform_with_canvas() * Vector2(0, actor.get_animation_sole_y() + sprite.get_rect().position.y)
+									_check(SCREEN_BOOT_BAND.grow(1.0).has_point(sole), "Gart visible boots on floor")
+									var ink: float = sprite.texture.get_image().get_used_rect().size.y * sprite.get_global_transform_with_canvas().y.length()
+									_check(ink >= 90.0 and ink <= 125.0, "Gart native human height")
 					await process_frame
 					for actor in b.units:
 						if actor.alive and not SCREEN_BOOT_BAND.grow(1.0).has_point(actor.get_global_transform_with_canvas() * contact_offset):
@@ -145,7 +158,7 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 				_check(all_feet_inside, "live actor ground contacts remain in screen boot band throughout combat")
 				if original.has_second_wave():
 					_check(wave_seen and b.battle_wave_index == 2, "actual intermission and second wave")
-					var expected_wave := original.second_wave_unit_paths
+					var expected_wave := expected_wave_paths
 					if card.fight.get("quiet_wave", false) and b.objective_recovered:
 						expected_wave = expected_wave.slice(0, 1)
 					_check(b.encounter.second_wave_unit_paths == expected_wave and wave_spawn_count == expected_wave.size(), "authored reserve size and actual arrivals")
@@ -165,3 +178,44 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 				host._return_to_menu()
 			await process_frame
 	_check(host._safe(), "persistent paths remain empty")
+
+
+func _verify_animation_review(host: Control, pilot: Script, deck: Script) -> void:
+	var original := load(deck.SHIELD) as UnitData
+	var candidate := load(pilot.GART_UNIT) as UnitData
+	# Every exported property except display name/role matches the old body.
+	for property in original.get_property_list():
+		var key: String = property.name
+		if int(property.usage) & PROPERTY_USAGE_SCRIPT_VARIABLE and key not in ["unit_name", "visual_role"]:
+			_check(original.get(key) == candidate.get(key), "unchanged UnitData " + key)
+	for child in host.menu.get_children():
+		if child is Button and child.text.begins_with("АНИМАЦИИ ГАРТА"):
+			child.pressed.emit()
+			break
+	await process_frame
+	if not _check(is_instance_valid(host.animation_review) and not host.menu.visible and host.animation_sprites.size() == 2, "animation review opens from actual button"):
+		return
+	var frames: SpriteFrames = host.animation_sprites[0].sprite_frames
+	var counts := {"idle": 4, "walk": 6, "attack": 6, "hit": 3, "death": 6}
+	var signatures: Dictionary = {}
+	for name in counts:
+		_check(frames.get_frame_count(name) == counts[name], "exact " + name + " pose count")
+		_check(frames.get_animation_loop(name) == (name in ["idle", "walk"]), "correct loop " + name)
+		for index in counts[name]:
+			var image := frames.get_frame_texture(name, index).get_image()
+			var bounds := image.get_used_rect()
+			_check(image.get_size() == Vector2i(96, 96) and bounds.position.x >= 2 and bounds.position.y >= 2 and bounds.end.x <= 94 and bounds.end.y == 93, "padded common ground contact " + name)
+			var fingerprint := hash(image.get_data())
+			_check(not signatures.has(fingerprint), "distinct frame " + name)
+			signatures[fingerprint] = true
+		host._play_review_animation(name)
+		for sprite in host.animation_sprites:
+			_check(sprite.sprite_frames == frames and sprite.animation == name and sprite.is_playing(), "actual animation playback " + name)
+	_check(signatures.size() == 25, "all 25 genuinely different cells")
+	_check(not host.launch_review("act2_gart_xiii", 3), "no battle launched over animation review")
+	for child in host.animation_review.get_children():
+		if child is Button and child.text == "К АРЕНЕ XIII":
+			child.pressed.emit()
+			break
+	await process_frame
+	_check(host.menu.visible and host.animation_review == null and host.animation_sprites.is_empty(), "animation review returns through actual back button")

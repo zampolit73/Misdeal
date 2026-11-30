@@ -1466,6 +1466,28 @@
       "files": {
         "assets/pixel/battle/arenas/act2_southern_road/gart_xiii.webp": "9b7163f5c517a41514610a9466c0a65719dba224274a50748474e5af3f59e37d"
       }
+    },
+    {
+      "id": "act2-gart-animation-pilot",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Gart combat animation candidate; internal XIII B, mill portrait and shield atlas reference at 25927507f0d4f3fe1c2bf49947f7e5e6446b4f9c",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generated 25-pose actor art using only registered internal Misdeal references. Lossless source rows plus archive import marker; exact source and runtime hashes recorded. Commercial release audit outstanding.",
+      "evidence": "docs/qa/act2_gart_animation_pilot/README.md",
+      "files": {
+        "assets/pixel/units/act2_golden_harvest/gart.webp.b64": "4d2a170c32b372ba4564c6dd0d3365f22705788f1c2747d8f011039d61d7c453",
+        "assets/source_archive/act2_gart_animation/attack.webp": "111630927b27de48cdba2627b2088f12045772fa8809d57626bfdf15a9ea74b5",
+        "assets/source_archive/act2_gart_animation/death.webp": "79392d2a4a6e94344e0de7a7e00cc25d2935103feae281002af5732903c970a0",
+        "assets/source_archive/act2_gart_animation/hit.webp": "5e7192e8da94c1c23010245f4daadd326b7da0e08cfcb8ed1a0741b67c874786",
+        "assets/source_archive/act2_gart_animation/idle.webp": "d09a500a6111d348be6e4f7eb098564b885ff0913186d34e42d47dcbaece6fa0",
+        "assets/source_archive/act2_gart_animation/walk.webp": "2b7e627b1f0310326c354111c158896062df8bb5f79b7c1bd659848d65775c61",
+        "assets/source_archive/act2_gart_animation/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
     }
   ],
   "release": {

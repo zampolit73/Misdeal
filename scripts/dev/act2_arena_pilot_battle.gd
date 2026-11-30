@@ -1,5 +1,5 @@
 extends "res://scripts/dev/act2_deck_battle.gd"
-## Review accepted arenas plus isolated candidates; the normal deck never sees candidate IDs.
+## Review accepted arenas and the isolated Gart combat art candidate.
 
 const PILOT_PLATES := {
 	"act2_sack_under_canvas": "res://assets/pixel/battle/arenas/act2_southern_road/sack_under_canvas.webp",
@@ -22,21 +22,15 @@ const PILOT_PLATES := {
 	"act2_two_captains_yard": "res://assets/pixel/battle/arenas/act2_southern_road/two_captains_yard.webp",
 	"act2_gart_xiii": "res://assets/pixel/battle/arenas/act2_southern_road/gart_xiii.webp",
 }
-# Retain the existing isolated review route with exactly the accepted floor.
-# The full deck now owns the same art/floor contract; this preview no longer
-# overrides it.
+# All accepted arena profiles now belong to the normal deck.
 const PILOT_FLOOR := Rect2(110, 310, 1060, 132)
+const GART_UNIT := "res://resources/units/gart.tres"
 
-
-# XIII candidate: paint the dry floor to the accepted native boot band, not
-# the local unit origins. UnitsLayer (20,96) + FLOOR_CONTACT_Y (36) shifts
-# PILOT_FLOOR to visible boot positions x=130..1190, y=442..574.
-# Inherit the existing placement and sprite scale; never resize the actors.
-const CANDIDATE_ARENAS := {
-	"act2_gart_xiii": {"plate": PILOT_PLATES["act2_gart_xiii"], "floor": PILOT_FLOOR},
-}
-
-func _arena_profile() -> Dictionary:
-	if CANDIDATE_ARENAS.has(road_card.id):
-		return CANDIDATE_ARENAS[road_card.id]
-	return super._arena_profile()
+func _paths(pattern: String) -> Array[String]:
+	var paths := super._paths(pattern)
+	# Only XIII's g slot changes visual identity; escort and mechanics stay.
+	if road_card.id == RUN.BOSS_ID:
+		for index in pattern.length():
+			if pattern[index] == "g":
+				paths[index] = GART_UNIT
+	return paths

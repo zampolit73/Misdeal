@@ -31,6 +31,7 @@ const APPROVED_ARENAS := {
 	"act2_signal_horn": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/signal_horn.webp", "floor": Rect2(110, 310, 1060, 132)},
 	"act2_false_pass": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/false_pass.webp", "floor": Rect2(110, 310, 1060, 132)},
 	"act2_two_captains_yard": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/two_captains_yard.webp", "floor": Rect2(110, 310, 1060, 132)},
+	"act2_gart_xiii": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/gart_xiii.webp", "floor": Rect2(110, 310, 1060, 132)},
 }
 const FORMATIONS := [
 	[Vector2(825, 258), Vector2(1010, 220), Vector2(1090, 345)],

@@ -1,6 +1,10 @@
-## Акт II · Southern Road Arenas 1.7 · XIII (preview)
+## Акт II · Gart combat animation (F6 candidate)
 
-`gart_xiii.webp`: 1280×720, по точному выбранному XIIIB, вечерний городской въезд, два зерновых обоза, прежняя полоса стоп. Отдельный F6 до принятия фона; спрайт Гарта пока временный и не входит в эту приёмку. [QA и источники](qa/act2_arena_gart_pilot/README.md).
+`assets/pixel/units/act2_golden_harvest/gart.webp.b64`: оригинальный образ по XIIIB и `gart_mill.webp`, короткий топор, латаный плащ, бордовый шарф. 576×480, 25 кадров 96×96 (4/6/6/3/6), пять пустых клеток, общий уровень стоп 93. Исходные RGBA-строки сохранены в `assets/source_archive/act2_gart_animation/`, проверка воспроизведения в `tools/art/pack_gart_atlas.py`. Новый атлас используется только в XIII F6 пилоте до приёмки, без изменения геймплея. [QA и происхождение](qa/act2_gart_animation_pilot/README.md).
+
+## Акт II · Southern Road Arenas 1.7 · XIII (подключена)
+
+`gart_xiii.webp`: 1280×720, по точному выбранному XIIIB, вечерний городской въезд, два зерновых обоза, прежняя полоса стоп. Точный профиль подключён после команды продолжать; все 22 арены готовы. Боевой образ Гарта отдельно. [QA и источники](qa/act2_arena_gart_pilot/README.md).
 
 ## Акт II · Southern Road Arenas 1.6 · городские ворота (подключены)
 

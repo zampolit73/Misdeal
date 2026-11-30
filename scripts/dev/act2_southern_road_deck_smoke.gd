@@ -222,9 +222,12 @@ func _verify_approved_arenas(host: Control) -> void:
 		"act2_signal_horn": "signal_horn.webp",
 		"act2_false_pass": "false_pass.webp",
 		"act2_two_captains_yard": "two_captains_yard.webp",
+		"act2_gart_xiii": "gart_xiii.webp",
 	}
 	var deck := load(DECK_BATTLE) as Script
-	for card in RUN.CATALOG.data:
+	var all_cards: Array = RUN.CATALOG.data.duplicate()
+	all_cards.append(RUN.BOSS)
+	for card in all_cards:
 		if not expected.has(card.id):
 			continue
 		# Direct fixture: the normal deck's card and start_battle path, not the
@@ -239,6 +242,8 @@ func _verify_approved_arenas(host: Control) -> void:
 		var floor := Rect2(110, 310, 1060, 132)
 		_check(b.battle_backdrop.texture == load(path) and b._get_combat_bounds() == floor, "exact accepted plate and floor " + card.id)
 		_check(b.encounter.encounter_id == card.id and b.units.size() == 3 + str(card.fight.pattern).length(), "full deck roster")
+		if card.id == RUN.BOSS_ID:
+			_check(b.encounter.second_wave_names[0] == "Гарт" and b.encounter.second_wave_unit_paths[0] == deck.SHIELD, "ordinary deck retains provisional Gart body until acceptance")
 		for actor in b.units:
 			_check(floor.has_point(actor.position), "actor feet on accepted floor")
 		if card.fight.has("target"):

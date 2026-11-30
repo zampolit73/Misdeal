@@ -7,6 +7,7 @@ const PILOT := preload("res://scripts/dev/act2_arena_pilot_battle.gd")
 const SAVE := preload("res://scripts/core/run_save_service.gd")
 const MEMORY := preload("res://scripts/memory/memory_profile.gd")
 const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
+const ANIMATION_LIBRARY := preload("res://scripts/battle/unit_animation_library.gd")
 const SKIN := preload("res://scripts/ui/event_choice_skin.gd")
 const CARD_IDS := ["act2_sack_under_canvas", "act2_broken_signpost", "act2_night_collectors"]
 const MILL_CARD_IDS := ["act2_mill_channel", "act2_flour_on_boots", "act2_water_gate"]
@@ -35,6 +36,8 @@ var menu: Control
 var party: OptionButton
 var battle: Control
 var error_label: Label
+var animation_review: Control
+var animation_sprites: Array[AnimatedSprite2D] = []
 
 func _safe() -> bool:
 	return SAVE.instance().path.is_empty() and MEMORY.instance().path.is_empty() and ARCHIVE.instance().path.is_empty()
@@ -54,7 +57,7 @@ func _ready() -> void:
 	heading.size = Vector2(1200, 50)
 	menu.add_child(heading)
 	var boss_review := review_batch == 7
-	var subtitle := _label("Два варианта финального боя. Проверяем фон; спрайт Гарта пока временный. Только F6." if boss_review else "Три локации из утверждённых карт. Настоящий боевой план и живые противники. Только F6.", 18)
+	var subtitle := _label("Два варианта финального боя. Новый Гарт с топором и полным набором анимаций. Только F6." if boss_review else "Три локации из утверждённых карт. Настоящий боевой план и живые противники. Только F6.", 18)
 	subtitle.position = Vector2(40, 78)
 	subtitle.size = Vector2(1200, 50)
 	menu.add_child(subtitle)
@@ -118,9 +121,93 @@ func _ready() -> void:
 	party.select(2)
 	menu.add_child(party)
 	error_label = _label("" if _safe() else "Откройте эту сцену отдельно через F6.", 18)
-	error_label.position = Vector2(40, 610 if boss_review else 600)
-	error_label.size = Vector2(1200, 70)
+	error_label.position = Vector2(40, 668 if boss_review else 600)
+	error_label.size = Vector2(1200, 42 if boss_review else 70)
 	menu.add_child(error_label)
+	if boss_review:
+		var animation_button := Button.new()
+		animation_button.text = "АНИМАЦИИ ГАРТА · 25 КАДРОВ"
+		animation_button.position = Vector2(352, 613)
+		animation_button.size = Vector2(576, 48)
+		animation_button.disabled = not _safe()
+		animation_button.pressed.connect(_show_animation_review)
+		menu.add_child(animation_button)
+
+func _show_animation_review() -> void:
+	if review_batch != 7 or not _safe() or is_instance_valid(battle) or is_instance_valid(animation_review):
+		return
+	var frames := ANIMATION_LIBRARY.get_frames("gart")
+	if frames == null:
+		error_label.text = "Атлас Гарта не прошёл проверку."
+		return
+	animation_review = Control.new()
+	add_child(animation_review)
+	animation_review.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var bg := ColorRect.new()
+	bg.color = Color("140e0c")
+	animation_review.add_child(bg)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var title := _label("ГАРТ · ПРОСМОТР АНИМАЦИЙ", 30)
+	title.position = Vector2(40, 24)
+	title.size = Vector2(1200, 50)
+	animation_review.add_child(title)
+	var subtitle := _label("Исходные кадры из боевого атласа. Нажмите состояние для повторного воспроизведения.", 18)
+	subtitle.position = Vector2(40, 80)
+	subtitle.size = Vector2(1200, 40)
+	animation_review.add_child(subtitle)
+	for i in range(2):
+		var panel := Panel.new()
+		panel.add_theme_stylebox_override("panel", SKIN.plate_style())
+		panel.position = Vector2(40 + i * 610, 138)
+		panel.size = Vector2(590, 380)
+		animation_review.add_child(panel)
+		var hint := _label("БОЕВОЙ МАСШТАБ · 1.25×" if i == 0 else "ДЕТАЛИ · 3.5×", 20)
+		hint.position = Vector2(10, 8)
+		hint.size = Vector2(570, 36)
+		panel.add_child(hint)
+		var floor_line := ColorRect.new()
+		floor_line.position = Vector2(45, 344)
+		floor_line.size = Vector2(500, 1)
+		floor_line.color = Color("9a7850")
+		panel.add_child(floor_line)
+		var sprite := AnimatedSprite2D.new()
+		sprite.sprite_frames = frames
+		sprite.centered = false
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		var magnification := BattleUnit.ENEMY_DISPLAY_SCALE if i == 0 else 3.5
+		sprite.scale = Vector2.ONE * magnification
+		sprite.position = Vector2(295 - 48 * magnification, 344 - 92.5 * magnification)
+		panel.add_child(sprite)
+		animation_sprites.append(sprite)
+	var states := ["idle", "walk", "attack", "hit", "death"]
+	var captions := ["ПОКОЙ · 4", "ХОДЬБА · 6", "УДАР · 6", "ПОПАДАНИЕ · 3", "ГИБЕЛЬ · 6"]
+	for i in states.size():
+		var button := Button.new()
+		button.text = captions[i]
+		button.position = Vector2(40 + i * 242, 544)
+		button.size = Vector2(232, 52)
+		button.pressed.connect(_play_review_animation.bind(states[i]))
+		animation_review.add_child(button)
+	var back := Button.new()
+	back.text = "К АРЕНЕ XIII"
+	back.position = Vector2(470, 620)
+	back.size = Vector2(340, 52)
+	back.pressed.connect(_close_animation_review)
+	animation_review.add_child(back)
+	menu.hide()
+	_play_review_animation("idle")
+
+func _play_review_animation(state: String) -> void:
+	for sprite in animation_sprites:
+		sprite.stop()
+		sprite.play(state)
+
+func _close_animation_review() -> void:
+	animation_sprites.clear()
+	if is_instance_valid(animation_review):
+		animation_review.queue_free()
+	animation_review = null
+	menu.show()
 
 func _label(copy: String, point: int) -> Label:
 	var label := Label.new()
@@ -145,7 +232,7 @@ func _launch_from_menu(id: String, formation: int = 0, deserters_left: bool = fa
 	launch_review(id, party.selected + 1, formation, deserters_left)
 
 func launch_review(id: String, party_count: int, formation: int = 0, deserters_left: bool = false) -> bool:
-	if not _safe() or is_instance_valid(battle) or id not in card_ids() or party_count < 1 or party_count > 3:
+	if not _safe() or is_instance_valid(battle) or is_instance_valid(animation_review) or id not in card_ids() or party_count < 1 or party_count > 3:
 		return false
 	var card := _find_card(id)
 	var state := get_node_or_null("/root/RunState")
