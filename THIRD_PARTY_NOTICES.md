@@ -137,3 +137,7 @@ Six new local cinematic Mage poses for the two recruitment outcomes, built-in Im
 ## Project-origin Act II Two Uniforms approved card
 
 `act2-two-uniforms-approved-card`: Misdeal project / OpenAI ChatGPT ImageGen, 2026-11-29. Exact player-selected option 3, original project arena and enemy frames as references, Iron Wall style reference only. [Source and output hashes, approval](docs/qa/act2_golden_harvest/CARD_OPTIONS.md). No external artwork introduced or new generation after approval. Rights review remains open.
+
+## Project-origin Act II Golden Harvest — cards 12–15
+
+`act2-golden-harvest-fourth-approved-card-faces`: Misdeal project / OpenAI ChatGPT ImageGen, 2026-11-30. Exact lossless crops of approved 12B, 13A, 14B and 15B from the original project sheets. [Source and approval](docs/qa/act2_southern_road_deck/golden_harvest_batch_4/README.md).

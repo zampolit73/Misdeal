@@ -1018,6 +1018,25 @@
         "docs/qa/act2_southern_road_deck/golden_harvest_batch_4/smokehouse.webp": "7b7508d4170a1810abc8714cf5846ee4060b55610d4216cfe7dd8748da1ff84c",
         "docs/qa/act2_southern_road_deck/golden_harvest_batch_4/water_gate.webp": "a69ccaf0ce61e7fd6eb24d3c6a8485881292fe91bb21b29941415dadd5de68c6"
       }
+    },
+    {
+      "id": "act2-golden-harvest-fourth-approved-card-faces",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Approved 12B / 13A / 14B / 15B from 4f0aa3bb061ae6fb4fdfd2bccb7db4353dfd4bf5; exact lossless panels",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Lossless crops from the registered original Golden Harvest sheets, with no new generation or external references. Decoded pixels verified against approved regions.",
+      "evidence": "docs/qa/act2_southern_road_deck/golden_harvest_batch_4/README.md",
+      "files": {
+        "assets/pixel/act2_southern_road/cards/act2_mill_channel.webp": "22eaf1d268253f2e614a6c9d0fac69773c4ad5592d5ed9650c30ad55048f2cf1",
+        "assets/pixel/act2_southern_road/cards/act2_flour_on_boots.webp": "7b1c73829f7cb62d0f0f81dbb130a6cc9e1cba404ccd3ce221047860ecc394f5",
+        "assets/pixel/act2_southern_road/cards/act2_fisher_smokehouse.webp": "c99b17f15ed7e8a0ed02a19b0201a9b525e91d3250a7c1f959f63bb7adf24c34",
+        "assets/pixel/act2_southern_road/cards/act2_water_gate.webp": "8f67c8a0dd6c84f943d79720366deef526fe08ea6640b9f32d7643737892ba3c"
+      }
     }
   ],
   "release": {

@@ -1,6 +1,6 @@
-## Act II · Golden Harvest — fourth card-art review batch
+## Act II · Golden Harvest — fourth approved card faces
 
-Review pairs for `act2_mill_channel`, `act2_flour_on_boots`, `act2_fisher_smokehouse` and `act2_water_gate`. [Options and provenance](qa/act2_southern_road_deck/golden_harvest_batch_4/README.md).
+Approved panels 12B / 13A / 14B / 15B for `act2_mill_channel`, `act2_flour_on_boots`, `act2_fisher_smokehouse` and `act2_water_gate` are exact lossless crops reused across all three card views. [Options and provenance](qa/act2_southern_road_deck/golden_harvest_batch_4/README.md).
 
 ## Act II · Golden Harvest — third approved card faces
 

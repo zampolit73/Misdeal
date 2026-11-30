@@ -237,6 +237,7 @@
   },
   {
     "id": "act2_mill_channel",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_mill_channel.webp",
     "title": "Мельничный рукав",
     "description": "У настила встречает дозор. Стрелок стоит в стороне от заслона.",
     "tier": 0,
@@ -250,6 +251,7 @@
   },
   {
     "id": "act2_flour_on_boots",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_flour_on_boots.webp",
     "title": "Мука на сапогах",
     "description": "Ворота мельницы открыты с двух сторон. Заслон и стрелок стоят в разных рядах.",
     "tier": 0,
@@ -264,6 +266,7 @@
   },
   {
     "id": "act2_fisher_smokehouse",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_fisher_smokehouse.webp",
     "title": "Рыбачья коптильня",
     "description": "Рыбак предлагает горячую рыбу или лодку для перевозки.",
     "tier": 0,
@@ -291,6 +294,7 @@
   },
   {
     "id": "act2_water_gate",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_water_gate.webp",
     "title": "Под воротами воды",
     "description": "Бой у узкого настила. Вторая группа подходит по соседним доскам.",
     "tier": 0,
