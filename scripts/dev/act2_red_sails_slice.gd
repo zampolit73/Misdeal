@@ -71,15 +71,32 @@ func _show_episode() -> void:
 	panel.size = Vector2(1030, 500)
 	_label(panel, "КРАСНЫЕ ПАРУСА · %d / 4" % (episode + 1), Rect2(25, 22, 980, 32), 19, Color("d8b47b"))
 	_label(panel, card.title, Rect2(25, 53, 980, 57), 34, Color("e8d8c0"), true)
-	_label(panel, _party_summary(), Rect2(25, 112, 980, 55), 16, Color("e8d8c0"))
-	_label(panel, _description(), Rect2(75, 176, 880, 98), 19, Color("e8d8c0"))
+	# The location plate stays separate from the exact player-selected card face.
+	var art_well := Panel.new()
+	art_well.add_theme_stylebox_override("panel", SKIN.plate_style())
+	art_well.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(art_well)
+	art_well.position = Vector2(27, 114)
+	art_well.size = Vector2(486, 270)
+	var illustration := TextureRect.new()
+	illustration.name = "ActiveCardArt"
+	illustration.texture = load(card.art_path) as Texture2D
+	illustration.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	illustration.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	illustration.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	illustration.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	art_well.add_child(illustration)
+	illustration.position = Vector2(7, 7)
+	illustration.size = Vector2(472, 256)
+	_label(panel, _description(), Rect2(29, 394, 482, 102), 17, Color("e8d8c0"))
+	_label(panel, _party_summary(), Rect2(544, 114, 455, 98), 17, Color("e8d8c0"))
 	option_buttons.clear()
 	if RULES.LAYOUT.has(card.card_id):
 		_build_options(panel)
 	else:
 		var encounter := load(card.target_path) as EncounterData
-		_label(panel, encounter.formation_hint, Rect2(75, 274, 880, 55), 18, Color("d8b47b"))
-		_button(panel, "РАССТАВИТЬ ОТРЯД", Rect2(325, 365, 380, 56), _start_battle)
+		_label(panel, encounter.formation_hint, Rect2(544, 222, 455, 112), 18, Color("d8b47b"))
+		_button(panel, "РАССТАВИТЬ ОТРЯД", Rect2(544, 350, 455, 56), _start_battle).grab_focus()
 
 func _description() -> String:
 	if card.card_id != RULES.LEDGER:
@@ -90,14 +107,18 @@ func _description() -> String:
 
 func _build_options(panel: Control) -> void:
 	var options: Array = RULES.LAYOUT[card.card_id]
+	var focused := false
 	for index in options.size():
 		var choice: String = options[index][0]
 		var title: String = options[index][1]
 		var cost := RULES.price(state, card.card_id, choice)
 		var button := _button(panel, title + (" · %d золота" % cost if cost > 0 else ""),
-			Rect2(33 + 324 * index, 338, 312, 60), _choose.bind(choice))
+			Rect2(544, 228 + 66 * index, 455, 56), _choose.bind(choice))
 		button.disabled = not RULES.available(state, card.card_id, choice)
 		option_buttons[choice] = button
+		if not button.disabled and not focused:
+			button.grab_focus()
+			focused = true
 		if choice == "treat":
 			var amounts := RULES.healing_preview(state)
 			var detail: PackedStringArray = []

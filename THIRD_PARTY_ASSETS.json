@@ -1037,6 +1037,25 @@
         "assets/pixel/act2_southern_road/cards/act2_fisher_smokehouse.webp": "c99b17f15ed7e8a0ed02a19b0201a9b525e91d3250a7c1f959f63bb7adf24c34",
         "assets/pixel/act2_southern_road/cards/act2_water_gate.webp": "8f67c8a0dd6c84f943d79720366deef526fe08ea6640b9f32d7643737892ba3c"
       }
+    },
+    {
+      "id": "act2-red-sails-approved-card-faces",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Approved 27A / 28B / 29B / 30A from 88aa12b629fb3759451b4c57356d12d2501952de; exact lossless quadrants",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Lossless crops of previously registered original Red Sails review sheets (act2-red-sails-preview-10). No new generation or external references; decoded pixels verified against approved source regions. Existing release audit remains outstanding.",
+      "evidence": "docs/qa/act2_red_sails/README.md",
+      "files": {
+        "assets/pixel/act2_southern_road/cards/act2_grain_ledger.webp": "a7d63cf6e378d81825a87918efeaacca8a89ca4cf04630b1c0a7ca6ab9667c08",
+        "assets/pixel/act2_southern_road/cards/act2_river_healer.webp": "a7ed4775456d2836fed11580dbebe23eaafb18ba981eacc5660c765eff1fa9a4",
+        "assets/pixel/act2_southern_road/cards/act2_false_receipt.webp": "f4ae45a2670cf316c8f2b58e20ecb49b8d1788c727f4f17522e360fb85e77541",
+        "assets/pixel/act2_southern_road/cards/act2_closing_market.webp": "5efb51c3623f85a46fa8e5fe1ffbc134ca0ac92a4b0da608acb091f4028e4481"
+      }
     }
   ],
   "release": {

@@ -148,13 +148,19 @@ func _verify_table(host: Control) -> void:
 		"act2_wheel_wager", "act2_seed_sack", "act2_night_collectors",
 		"act2_horseshoe_on_door", "act2_borrowed_bed", "act2_silent_millstone",
 		"act2_mill_channel", "act2_flour_on_boots", "act2_fisher_smokehouse", "act2_water_gate",
+		"act2_grain_ledger", "act2_river_healer", "act2_false_receipt", "act2_closing_market",
 	]
 	var first_batch := ["act2_southern_ruts", "act2_sack_under_canvas", "act2_broken_signpost"]
 	for card in RUN.CATALOG.data:
 		if card.id not in first_batch and card.id not in action_batch:
 			continue
 		var approved: Texture2D = load("res://assets/pixel/act2_southern_road/cards/%s.webp" % card.id)
-		_check(approved != null and approved.get_size() == Vector2(1254, 627), "approved panel imports: " + card.id)
+		var expected_size := Vector2(1254, 627)
+		if int(card.number) >= 27:
+			expected_size = Vector2(836, 470 if int(card.number) < 29 else 471)
+			var native_card := load("res://resources/cards/%s.tres" % card.id) as RunCardData
+			_check(native_card.art_path == card.art_path, "shared Red Sails card resource path: " + card.id)
+		_check(approved != null and approved.get_size() == expected_size, "approved panel imports: " + card.id)
 		var offer: Button = host._offer_card(card, Vector2(15, 235), 1)
 		_check(approved != null and offer.get_node("Art").texture == approved, "approved offer face: " + card.id)
 		_check(host._inspect_card(offer, card, "ЮЖНАЯ ДОРОГА"), "reader opens: " + card.id)

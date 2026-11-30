@@ -1,3 +1,7 @@
+## Act II · Red Sails — first approved card faces
+
+Approved 27A / 28B / 29B / 30A for `act2_grain_ledger`, `act2_river_healer`, `act2_false_receipt` and `act2_closing_market` are exact lossless quadrants from the registered D168 sheets. Both F6 scenes share the same files. [Selection and provenance](qa/act2_red_sails/README.md).
+
 ## Act II · Golden Harvest — fourth approved card faces
 
 Approved panels 12B / 13A / 14B / 15B for `act2_mill_channel`, `act2_flour_on_boots`, `act2_fisher_smokehouse` and `act2_water_gate` are exact lossless crops reused across all three card views. [Options and provenance](qa/act2_southern_road_deck/golden_harvest_batch_4/README.md).

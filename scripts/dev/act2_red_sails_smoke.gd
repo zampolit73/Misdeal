@@ -26,6 +26,12 @@ func _frames() -> void:
 	for index in 4:
 		await process_frame
 
+func _check_card_art(route: Control, id: String) -> void:
+	var illustration := route.screen.find_child("ActiveCardArt", true, false) as TextureRect
+	var expected: Texture2D = load("res://assets/pixel/act2_southern_road/cards/%s.webp" % id)
+	_check(illustration != null and expected != null and illustration.texture == expected, "exact selected card face: " + id)
+	_check(expected != null and route.card.art_path == expected.resource_path, "native card resource uses shared face: " + id)
+
 func _fight(battle: Control) -> bool:
 	if not _check(is_instance_valid(battle), "native Battle instance"):
 		return false
@@ -74,6 +80,7 @@ func _run() -> void:
 	if not _check(route.stage == "red_card" and route.card.card_id == rules.LEDGER, "linked opening passes to ledger"):
 		quit(1)
 		return
+	_check_card_art(route, rules.LEDGER)
 	_check(state.get_event_outcome(gart.ID) == gart.FAMILY, "actual family outcome")
 	_check(not state.has_event_outcome(rules.LEDGER), "lead is not proof")
 	_check(rules.price(state, rules.LEDGER, "check") == 5, "lead changes price")
@@ -85,6 +92,7 @@ func _run() -> void:
 	route.screen._finish()
 	await _frames()
 	_check(route.card.card_id == rules.HEALER, "healer opens")
+	_check_card_art(route, rules.HEALER)
 	var amounts: Dictionary = rules.healing_preview(state)
 	var before_hp: Dictionary = {}
 	for role in state.party_roles:
@@ -97,6 +105,7 @@ func _run() -> void:
 	await _frames()
 	for id in [rules.RECEIPT, rules.MARKET]:
 		_check(route.card.card_id == id, "ordered card: " + id)
+		_check_card_art(route, id)
 		_button(route.screen, "РАССТАВИТЬ ОТРЯД")
 		await _frames()
 		var battle: Control = route.battle

@@ -31,3 +31,7 @@ Godot 4.7.2 headless: 2666 проверок без ошибок. Провере�
 Все 15 карт «Золотой жатвы» приняты 30 ноября 2026 года. Последние варианты 12B / 13A / 14B / 15B подключены в [`bbd05ec`](https://github.com/zampolit73/Misdeal/commit/bbd05ec21d59ca9adc2390e1661ba0ec5115ae0b). Godot 4.7.2 headless — 2746 проверок без ошибок.
 
 [Первый пакет](first_cards/README.md) · [Второй пакет](golden_harvest_batch_2/README.md) · [Третий пакет](golden_harvest_batch_3/README.md) · [Карты 12–15](golden_harvest_batch_4/README.md).
+
+## Красные паруса · карты 27–30
+
+Выбраны 27A / 28B / 29B / 30A. Иллюстрации зарегистрированы и используются в трёх представлениях карты и в отдельной сцене Red Sails. [Листы и ресурсы](../act2_red_sails/README.md). Godot 4.7.2 headless: 2770 проверок, 0 ошибок.

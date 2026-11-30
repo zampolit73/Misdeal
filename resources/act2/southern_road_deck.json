@@ -533,6 +533,7 @@
   },
   {
     "id": "act2_grain_ledger",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_grain_ledger.webp",
     "title": "Хлебная ведомость",
     "description": "Писарь может сверить печати. Возчики предлагают нанять подводы.",
     "tier": 1,
@@ -554,6 +555,7 @@
   },
   {
     "id": "act2_river_healer",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_river_healer.webp",
     "title": "Приём у лекаря",
     "description": "Лекарь принимает раненых и собирает припасы для второй койки.",
     "tier": 1,
@@ -575,6 +577,7 @@
   },
   {
     "id": "act2_false_receipt",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_false_receipt.webp",
     "title": "Поддельная расписка",
     "description": "Главарь с книгой поборов у настила. Его прикрывают на подходе к парому.",
     "tier": 1,
@@ -588,6 +591,7 @@
   },
   {
     "id": "act2_closing_market",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_closing_market.webp",
     "title": "Рынок закрывается",
     "description": "После падения заслона тент поднимется и откроет нижний ряд.",
     "tier": 1,
