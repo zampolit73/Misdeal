@@ -1,0 +1,218 @@
+extends RefCounted
+## Act II progression for the playable F6 route. RunState remains the source
+## for the actual party, health, gold, artifacts and event outcomes.
+
+const CATALOG := preload("res://resources/act2/southern_road_deck.json")
+const RIVER := preload("res://scripts/event/act2_red_sails_rules.gd")
+const GART_BREAD := preload("res://scripts/event/act2_gart_bread.gd")
+const BOSS_ID := "act2_gart_xiii"
+const ACT_LENGTH := 12
+const BOSS := {
+	"id": BOSS_ID, "number": 13, "tier": 2, "title": "Гарт, хозяин Южной дороги",
+	"description": "Гарт удерживает возчиков и обоз у городских ворот. Разбейте заслон и освободите дорогу.",
+	"fight": {"pattern": "sc", "wave": "gc", "formation": 1, "reward": 0},
+}
+
+var rng := RandomNumberGenerator.new()
+var remaining: Array = []
+var offered: Array[Dictionary] = []
+var history: Array[Dictionary] = []
+var active: Dictionary = {}
+var facts: Dictionary = {}
+var debt := 0
+var defeated := false
+var boss_won := false
+var ending := ""
+
+func setup(route_seed: int) -> void:
+	rng.seed = route_seed
+	remaining = CATALOG.data.duplicate()
+	offered.clear()
+	history.clear()
+	active = {}
+	facts.clear()
+	debt = 0
+	defeated = false
+	boss_won = false
+	ending = ""
+
+func deal() -> Array[Dictionary]:
+	if defeated or boss_won or not active.is_empty():
+		return []
+	if not offered.is_empty():
+		return offered.duplicate()
+	if history.size() == ACT_LENGTH:
+		offered.append(BOSS)
+		return offered.duplicate()
+	var tier := history.size() / 4
+	var events: Array[Dictionary] = []
+	var combats: Array[Dictionary] = []
+	for card in remaining:
+		if int(card.tier) == tier:
+			if card.has("fight"):
+				combats.append(card)
+			else:
+				events.append(card)
+	match history.size() % 4:
+		0:
+			_draw(events)
+			_draw(events)
+		1:
+			_draw(combats)
+			_draw(combats)
+		_:
+			_draw(events)
+			_draw(combats)
+			if rng.randi_range(0, 1) == 1:
+				offered.reverse()
+	return offered.duplicate()
+
+func _draw(pool: Array[Dictionary]) -> void:
+	var index := rng.randi_range(0, pool.size() - 1)
+	offered.append(pool.pop_at(index))
+
+func choose(card_id: String) -> bool:
+	if defeated or boss_won or not active.is_empty():
+		return false
+	for candidate in offered:
+		if candidate.id == card_id:
+			active = candidate
+			break
+	if active.is_empty():
+		return false
+	for candidate in offered:
+		remaining.erase(candidate)
+	offered.clear()
+	return true
+
+func options(state: Node) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for option in active.get("options", []):
+		var entry: Dictionary = option.duplicate()
+		entry.enabled = _available(state, entry)
+		if active.id == RIVER.LEDGER or active.id == RIVER.HEALER:
+			entry.gold = -RIVER.price(state, active.id, entry.id)
+			if entry.id == "treat":
+				entry.heal = RIVER.TREATMENT
+		elif active.id == GART_BREAD.ID:
+			match entry.id:
+				GART_BREAD.TAKE: entry.heal = GART_BREAD.RATION_HP
+				GART_BREAD.FAMILY: entry.gold = -GART_BREAD.FAMILY_GOLD
+		result.append(entry)
+	return result
+
+func _available(state: Node, option: Dictionary) -> bool:
+	match active.id:
+		RIVER.LEDGER, RIVER.HEALER:
+			return RIVER.available(state, active.id, option.id)
+		GART_BREAD.ID:
+			return GART_BREAD.available(state, option.id) or option.id == "leave"
+	if state.gold + int(option.get("gold", 0)) < 0:
+		return false
+	if option.has("relic") and (state.has_artifact(option.relic) or state.get_artifact(option.relic) == null):
+		return false
+	for flag in option.get("requires", []):
+		if not facts.has(flag):
+			return false
+	return true
+
+func resolve_event(state: Node, option_id: String) -> String:
+	for option in options(state):
+		if option.id != option_id or not option.enabled:
+			continue
+		var title: String = option.label
+		var original_gold: int = state.gold
+		var healed := 0.0
+		match active.id:
+			GART_BREAD.ID:
+				if option_id == "leave":
+					state.set_event_outcome(active.id, option_id)
+				else:
+					var result := GART_BREAD.resolve(state, option_id)
+					if result.is_empty():
+						return ""
+					for amount in result.healed.values():
+						healed += float(amount)
+			RIVER.LEDGER, RIVER.HEALER:
+				var result := RIVER.resolve(state, active.id, option_id)
+				if result.is_empty():
+					return ""
+				match result.outcome:
+					RIVER.PROOF:
+						facts["grain_proof"] = true
+						title = "Печати сверены. Получена копия ведомости."
+					RIVER.WAGONS:
+						facts["transport"] = true
+					"infirmary_supplied":
+						facts["infirmary_supplied"] = true
+				for amount in result.healed.values():
+					healed += float(amount)
+			_:
+				if option.has("relic") and not state.add_artifact(option.relic):
+					return ""
+				state.gold += int(option.get("gold", 0))
+				debt += int(option.get("debt", 0))
+				for role in state.party_roles:
+					if option.has("heal"):
+						healed += state.change_hero_hp(role, float(option.heal))
+				for flag in option.get("flags", []):
+					facts[flag] = true
+				state.set_event_outcome(active.id, option_id)
+		var gold_delta: int = state.gold - original_gold
+		var summary := title
+		if gold_delta != 0:
+			summary += " · %+d золота" % gold_delta
+		if healed > 0.0:
+			summary += " · +%s HP отряду" % String.num(healed, 1)
+		_complete(summary)
+		return summary
+	return ""
+
+func resolve_fight(state: Node, won: bool, objective: bool) -> String:
+	if not active.has("fight"):
+		return ""
+	if not won:
+		defeated = true
+		active = {}
+		return "Отряд потерпел поражение."
+	if active.id == BOSS_ID:
+		boss_won = true
+		state.set_event_outcome(BOSS_ID, "carters_freed")
+		active = {}
+		return "Гарт разбит. Возчики свободны."
+	var fight: Dictionary = active.fight
+	var gross := int(fight.reward)
+	var repayment := mini(debt, gross)
+	debt -= repayment
+	state.gold += gross - repayment
+	var outcome := "victory"
+	var summary := "Победа · +%d золота" % (gross - repayment)
+	if repayment > 0:
+		summary += " · %d в счёт долга" % repayment
+	if fight.has("flag") and (not fight.has("target") or objective):
+		facts[fight.flag] = true
+		outcome = fight.flag
+		summary += " · " + ("Цель выполнена" if fight.has("target") else "Результат записан")
+	if active.id == RIVER.RECEIPT:
+		outcome = "book_recovered" if objective else "book_lost"
+		if objective:
+			facts["toll_book"] = true
+		summary += " · " + ("Книга поборов у отряда" if objective else "Книгу увезли")
+	state.set_event_outcome(active.id, outcome)
+	_complete(summary)
+	return summary
+
+func _complete(summary: String) -> void:
+	history.append({"id": active.id, "title": active.title, "result": summary})
+	active = {}
+
+func finish(state: Node, choice: String) -> bool:
+	if not boss_won or not ending.is_empty():
+		return false
+	if choice == "divide" and not (facts.has("grain_proof") and facts.has("transport")):
+		return false
+	if choice not in ["city", "villages", "divide"]:
+		return false
+	ending = choice
+	state.set_event_outcome("act2_gate_grain", choice)
+	return true

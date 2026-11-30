@@ -1,0 +1,339 @@
+extends Control
+## End-to-end F6 act with real offers, native battles and one in-memory party.
+
+const RUN := preload("res://scripts/core/act2_southern_road_run.gd")
+const TABLE := preload("res://scenes/dev/act2_roadside_table.tscn")
+const BATTLE := preload("res://scenes/battle/battle.tscn")
+const DECK_BATTLE := preload("res://scripts/dev/act2_deck_battle.gd")
+const RED_BATTLE := preload("res://scripts/dev/act2_red_sails_battle.gd")
+const RED_RULES := preload("res://scripts/event/act2_red_sails_rules.gd")
+const RED_TRAVEL := preload("res://scripts/dev/act2_red_sails_travel.gd")
+const ART := preload("res://scripts/ui/card_art_catalog.gd")
+const CARD_SKIN := preload("res://scripts/ui/card_ds3_skin.gd")
+const SKIN := preload("res://scripts/ui/event_choice_skin.gd")
+const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
+const SAVE := preload("res://scripts/core/run_save_service.gd")
+const MEMORY := preload("res://scripts/memory/memory_profile.gd")
+const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
+const TITLES := ["ЗОЛОТАЯ ЖАТВА", "КРАСНЫЕ ПАРУСА", "ВОЛЬНАЯ ЯРМАРКА"]
+const ROLES := {"knight":"Рыцарь", "ranger":"Следопыт", "mage":"Маг"}
+const RIVER_PLATES := {
+	RED_RULES.LEDGER: "warehouse", RED_RULES.HEALER: "infirmary",
+	RED_RULES.RECEIPT: "crossing", RED_RULES.MARKET: "market"
+}
+
+var route := RUN.new()
+var state: Node
+var screen: Control
+var battle: Control
+var formation: OptionButton
+var phase := ""
+var last_message := ""
+var active_seed := 0
+
+func _ready() -> void:
+	state = get_node_or_null("/root/RunState")
+	_show_start()
+
+func _safe() -> bool:
+	return state != null and SAVE.instance().path.is_empty() and MEMORY.instance().path.is_empty() and ARCHIVE.instance().path.is_empty()
+
+func _new_screen(next: String) -> void:
+	if is_instance_valid(screen):
+		remove_child(screen)
+		screen.queue_free()
+	phase = next
+	screen = Control.new()
+	add_child(screen)
+	screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+func _show_start() -> void:
+	_new_screen("setup")
+	_mount_table()
+	var panel := _panel(Rect2(250, 230, 780, 418))
+	_label(panel, "ЮЖНАЯ ДОРОГА · АКТ II", Rect2(24, 17, 732, 52), 31)
+	if not _safe():
+		_label(panel, "Запустите сцену отдельно через F6.", Rect2(24, 96, 732, 60), 20)
+		return
+	_label(panel, "Двенадцать выборов на дороге. Гарт ждёт у городских ворот.", Rect2(34, 84, 712, 57), 19)
+	var party := OptionButton.new()
+	party.position = Vector2(200, 169)
+	party.size = Vector2(380, 50)
+	for pick in ["Рыцарь", "Рыцарь + Следопыт", "Рыцарь + Следопыт + Маг"]:
+		party.add_item(pick)
+	party.select(2)
+	panel.add_child(party)
+	_button(panel, "НАЧАТЬ ЗАБЕГ", Rect2(200, 276, 380, 57), func(): start_review(party.selected + 1, randi()))
+
+func start_review(count: int, route_seed: int) -> bool:
+	if not _safe() or phase != "setup" or count < 1 or count > 3:
+		return false
+	state.reset_run()
+	if not state.choose_protagonist("knight"):
+		return false
+	for index in range(1, count):
+		if not state.recruit_companion(state.HERO_ROLES[index], "Состав пробного забега Южной дороги"):
+			return false
+	state.gold = 40
+	route.setup(route_seed)
+	active_seed = route_seed
+	last_message = ""
+	_show_offers()
+	return true
+
+func _mount_table() -> void:
+	var table := TABLE.instantiate() as Control
+	screen.add_child(table)
+	table.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	table.get_node("ReviewLegend").hide()
+	table.set_process_unhandled_key_input(false)
+
+func _show_offers() -> void:
+	_new_screen("offer")
+	_mount_table()
+	var offers := route.deal()
+	var header := _panel(Rect2(190, 23, 900, 158))
+	var slot := route.history.size() + 1
+	var chapter: String = TITLES[mini((slot - 1) / 4, 2)]
+	_label(header, ("XIII · ГОРОДСКИЕ ВОРОТА" if slot == 13 else "%s · %02d / XII" % [chapter, slot]), Rect2(12, 11, 876, 45), 27)
+	_label(header, _status(), Rect2(12, 62, 876, 34), 17)
+	var excerpt: String = last_message
+	if slot in [1, 5, 9, 13]:
+		excerpt = [
+			"У мельницы Гарт раздаёт хлеб. Дорога к городу всё ещё открыта.",
+			"Люди Гарта открыли переправу. Теперь они берут плату даже с рыбаков.",
+			"Семьи покидают ярмарку. Гарт удерживает обоз и возчиков у заставы.",
+			"Гарт просит гарантий для деревень. Герой требует сначала отпустить людей."
+		][(slot - 1) / 4]
+	_label(header, excerpt, Rect2(24, 103, 852, 43), 16)
+	for index in offers.size():
+		var position := Vector2(490.0, 247.0) if offers.size() == 1 else Vector2(319.0 + 344.0 * index, 247.0)
+		_offer_card(offers[index], position)
+	_button(screen, "ЖУРНАЛ ДОРОГИ", Rect2(975, 641, 245, 48), _show_journal)
+
+func _offer_card(data: Dictionary, position: Vector2) -> void:
+	var button := Button.new()
+	screen.add_child(button)
+	var art := TextureRect.new()
+	art.name = "Art"
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	if data.id == "act2_two_uniforms":
+		art.texture = ART.get_run_card_texture(data.id)
+	button.add_child(art)
+	var kind := "БОЙ" if data.has("fight") else "СОБЫТИЕ"
+	var copies := {
+		"Title": data.title.to_upper(), "Type": kind, "Description": data.description,
+		"Hint": "ВЫБРАТЬ", "Mark": ""
+	}
+	for key: String in copies:
+		var label := Label.new()
+		label.name = key
+		label.text = copies[key]
+		button.add_child(label)
+	CARD_SKIN.apply_table(button)
+	CARD_SKIN.fit_table_copy(button.get_node("Title"), 17, 13, 2)
+	CARD_SKIN.fit_table_copy(button.get_node("Description"), 15, 12, 4)
+	CARD_SKIN.grade(art)
+	button.position = position
+	button.scale = Vector2.ONE * 1.16
+	button.pressed.connect(choose_card.bind(data.id))
+
+func choose_card(id: String) -> bool:
+	if phase != "offer" or screen.has_node("JourneyJournal") or not _safe() or not route.choose(id):
+		return false
+	_show_card()
+	return true
+
+func _show_card() -> void:
+	_new_screen("card")
+	_mount_table()
+	var panel := _panel(Rect2(140, 197, 1000, 485))
+	var data: Dictionary = route.active
+	_label(panel, data.title, Rect2(30, 14, 940, 53), 31)
+	var copy: String = data.description
+	if data.id == RED_RULES.LEDGER:
+		var lead: String = RUN.GART_BREAD.story_context(state).grain_source_lead
+		if lead == "three_yards_miller_witness":
+			copy += "\nМельник подскажет, какую печать сверить. Копии пока нет."
+	_label(panel, copy, Rect2(45, 79, 910, 84), 20)
+	_label(panel, _status(), Rect2(35, 163, 930, 44), 16)
+	if data.has("fight"):
+		formation = null
+		if data.fight.get("alternate", false):
+			formation = OptionButton.new()
+			formation.add_item("Прямая позиция")
+			formation.add_item("Боковой подход")
+			panel.add_child(formation)
+			formation.position = Vector2(300, 226)
+			formation.size = Vector2(400, 45)
+		_button(panel, "РАССТАВИТЬ ОТРЯД", Rect2(300, 325, 400, 56), start_battle)
+		return
+	var options := route.options(state)
+	for index in options.size():
+		var option := options[index]
+		var copy_option: String = option.label
+		if int(option.get("gold", 0)) < 0:
+			copy_option += " · %d золота" % -int(option.gold)
+		if option.has("debt"):
+			copy_option += " · долг %d золота" % int(option.debt)
+		if option.has("heal"):
+			copy_option += " · до +%d HP каждому" % int(option.heal)
+		var choice := _button(panel, copy_option, Rect2(135, 223 + 53 * index, 730, 45), choose_event.bind(option.id))
+		choice.disabled = not option.enabled
+		if choice.disabled:
+			choice.tooltip_text = "Условия этого выбора пока не выполнены."
+
+func choose_event(choice: String) -> bool:
+	if phase != "card" or not _safe():
+		return false
+	var id: String = route.active.id
+	var message := route.resolve_event(state, choice)
+	if message.is_empty():
+		return false
+	_continue_after(id, message)
+	return true
+
+func start_battle() -> void:
+	if phase != "card" or not _safe() or not route.active.has("fight"):
+		return
+	var id: String = route.active.id
+	var variant := 0 if not is_instance_valid(formation) else formation.selected
+	_new_screen("battle")
+	battle = BATTLE.instantiate() as Control
+	if route.active.fight.get("native", false):
+		var card := load("res://resources/cards/%s.tres" % id) as RunCardData
+		state.select_encounter(card.target_path)
+	else:
+		state.select_encounter("")
+	state.last_battle_won = false
+	state.combat_formation_by_card[id] = variant
+	if id in [RED_RULES.RECEIPT, RED_RULES.MARKET]:
+		battle.set_script(RED_BATTLE)
+	else:
+		battle.set_script(DECK_BATTLE)
+		battle.set("road_card", route.active)
+		battle.set("road_facts", route.facts)
+	battle.set("isolated_encounter_review", true)
+	battle.set("isolated_review_action_label", "ДАЛЬШЕ")
+	battle.connect("isolated_review_finished", _after_battle, CONNECT_DEFERRED)
+	screen.add_child(battle)
+	battle.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+func _after_battle() -> void:
+	if phase != "battle" or not is_instance_valid(battle) or not battle.get("battle_finished") or not _safe():
+		return
+	var id: String = route.active.id
+	var won: bool = state.last_battle_won
+	if won:
+		for actor in battle.get("units"):
+			if actor.team == 0 and actor.visual_role != "jack":
+				state.record_battle_health(actor.visual_role, actor.hp if actor.alive else 0.0)
+		state.heal_party_after_victory()
+	var objective := bool(battle.get("book_recovered") if id == RED_RULES.RECEIPT else battle.get("objective_recovered") if id != RED_RULES.MARKET else false)
+	var message := route.resolve_fight(state, won, objective)
+	for child in battle.find_children("*", "AudioStreamPlayer", true, false):
+		var player := child as AudioStreamPlayer
+		player.stop()
+		player.stream = null
+	battle = null
+	if not won:
+		_show_end(false, message)
+	elif id == RUN.BOSS_ID:
+		_show_ending()
+	else:
+		_continue_after(id, message)
+
+func _continue_after(id: String, message: String) -> void:
+	last_message = message
+	if not RIVER_PLATES.has(id):
+		_show_offers()
+		return
+	_new_screen("travel")
+	var travel := RED_TRAVEL.new()
+	travel.plate = load("res://assets/pixel/act2_red_sails/%s.webp" % RIVER_PLATES[id])
+	travel.caption = message
+	travel.party.assign(state.party_roles)
+	travel.finished.connect(_show_offers, CONNECT_DEFERRED)
+	screen.add_child(travel)
+	travel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+func _show_ending() -> void:
+	_new_screen("epilogue")
+	_mount_table()
+	var panel := _panel(Rect2(190, 207, 900, 439))
+	_label(panel, "ГОРОДСКИЕ ВОРОТА ОТКРЫТЫ", Rect2(25, 20, 850, 57), 29)
+	_label(panel, "Гарт разбит. Возчики свободны. Куда отправить уцелевшее зерно?", Rect2(45, 96, 810, 61), 20)
+	_button(panel, "Отправить в город", Rect2(180, 190, 540, 54), choose_ending.bind("city"))
+	_button(panel, "Вернуть деревням", Rect2(180, 256, 540, 54), choose_ending.bind("villages"))
+	var divide := _button(panel, "Разделить зерно по происхождению", Rect2(180, 322, 540, 54), choose_ending.bind("divide"))
+	divide.disabled = not (route.facts.has("grain_proof") and route.facts.has("transport"))
+	divide.tooltip_text = "Нужны сверенная ведомость и транспорт."
+
+func choose_ending(choice: String) -> bool:
+	if phase != "epilogue" or not _safe() or not route.finish(state, choice):
+		return false
+	var copy := {"city": "Зерно отправили к городским пекарям.", "villages": "Зерно вернули деревням.", "divide": "Зерно разделили по происхождению."}
+	_show_end(true, copy[choice])
+	return true
+
+func _show_end(victory: bool, message: String) -> void:
+	_new_screen("done")
+	_mount_table()
+	var panel := _panel(Rect2(220, 220, 840, 420))
+	_label(panel, "АКТ II ПРОЙДЕН" if victory else "ОТРЯД ПОТЕРПЕЛ ПОРАЖЕНИЕ", Rect2(30, 18, 780, 67), 30)
+	_label(panel, message, Rect2(40, 104, 760, 74), 21)
+	_label(panel, _status(), Rect2(40, 187, 760, 52), 16)
+	_button(panel, "НОВЫЙ ЗАБЕГ", Rect2(220, 294, 400, 54), _show_start)
+	_button(panel, "Журнал дороги", Rect2(280, 360, 280, 43), _show_journal)
+
+func _show_journal() -> void:
+	if phase not in ["offer", "done"] or screen.has_node("JourneyJournal"):
+		return
+	var covered := _panel(Rect2(130, 30, 1020, 659))
+	covered.name = "JourneyJournal"
+	_label(covered, "ЖУРНАЛ ЮЖНОЙ ДОРОГИ · %d / XII" % route.history.size(), Rect2(30, 11, 960, 47), 24)
+	if route.history.is_empty():
+		_label(covered, "Дорога ещё впереди.", Rect2(30, 150, 960, 74), 20)
+	for index in route.history.size():
+		var record: Dictionary = route.history[index]
+		_label(covered, "%02d · %s — %s" % [index+1, record.title, record.result],
+			Rect2(22, 65 + 42 * index, 976, 40), 16)
+	_button(covered, "ЗАКРЫТЬ", Rect2(330, 588, 360, 46), covered.queue_free)
+
+func _status() -> String:
+	var parts: PackedStringArray = ["Золото %d" % state.gold]
+	for role in state.party_roles:
+		parts.append("%s %s/%s HP" % [ROLES.get(role, role), String.num(state.get_hero_current_hp(role), 1), String.num(state.get_hero_max_hp(role), 1)])
+	return "  ·  ".join(parts)
+
+func _panel(bounds: Rect2) -> Panel:
+	var panel := Panel.new()
+	panel.add_theme_stylebox_override("panel", SKIN.plate_style())
+	screen.add_child(panel)
+	panel.position = bounds.position
+	panel.size = bounds.size
+	return panel
+
+func _label(parent: Control, copy: String, bounds: Rect2, points: int) -> void:
+	var label := Label.new()
+	label.text = copy
+	label.position = bounds.position
+	label.size = bounds.size
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_override("font", SKIN.serif())
+	label.add_theme_font_size_override("font_size", points)
+	label.add_theme_color_override("font_color", Color("e8d8c0"))
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(label)
+
+func _button(parent: Control, copy: String, bounds: Rect2, action: Callable) -> Button:
+	var button := Button.new()
+	button.text = copy
+	button.position = bounds.position
+	button.size = bounds.size
+	UI.apply_action_button(button, UI.GOLD, true)
+	parent.add_child(button)
+	button.pressed.connect(action)
+	return button

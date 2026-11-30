@@ -1,0 +1,162 @@
+extends SceneTree
+
+const RUN := preload("res://scripts/core/act2_southern_road_run.gd")
+const DECK_BATTLE := "res://scripts/dev/act2_deck_battle.gd"
+const SCENE := "res://scenes/dev/act2_southern_road_deck.tscn"
+var failures := 0
+var checks := 0
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _check(ok: bool, copy: String) -> bool:
+	checks += 1
+	if not ok:
+		failures += 1
+		push_error("SOUTHERN_ROAD: " + copy)
+	return ok
+
+func _run() -> void:
+	var state := root.get_node("RunState")
+	var original_ids: Array = state.ACT1_CARD_IDS.duplicate()
+	var model := RUN.new()
+	var cards: Array = RUN.CATALOG.data
+	var identifiers := {}
+	var battles := 0
+	_check(cards.size() == 45, "45 regular cards")
+	for card in cards:
+		_check(not identifiers.has(card.id) and int(card.tier) == (int(card.number) - 1) / 15, "unique id and proper tier: " + card.id)
+		identifiers[card.id] = true
+		_check(not state.CARD_PATHS.has(card.id), "Act I has no new card: " + card.id)
+		if card.has("fight"):
+			battles += 1
+			_validate_encounter(card)
+			continue
+		for option in card.options:
+			state.reset_run()
+			state.choose_protagonist("knight")
+			state.gold = 100
+			state.change_hero_hp("knight", -35)
+			model.setup(23)
+			model.active = card
+			for flag in option.get("requires", []):
+				model.facts[flag] = true
+			var summary: String = model.resolve_event(state, option.id)
+			_check(not summary.is_empty() and state.has_event_outcome(card.id), card.id + "/" + option.id)
+			_check(model.resolve_event(state, option.id).is_empty() and model.history.size() == 1, "choice commits once")
+	_check(battles == 21, "21 actual encounter entries")
+	_check_links(model, state)
+
+	var seen := {}
+	for route_seed in range(32):
+		model.setup(route_seed)
+		for slot in range(12):
+			var cards_now := model.deal()
+			if not _check(cards_now.size() == 2 and cards_now[0].id != cards_now[1].id, "two distinct offers"):
+				quit(1)
+				return
+			for card in cards_now:
+				seen[card.id] = true
+				_check(int(card.tier) == slot / 4, "slot stays in tier")
+			_check(cards_now == model.deal(), "refresh leaves current offers unchanged")
+			_check(not model.choose(RUN.BOSS_ID), "cannot select unopened boss")
+			var id: String = cards_now[route_seed % 2].id
+			_check(model.choose(id) and not model.choose(id), "only one choice")
+			# Validate dealer independent of combat outcome or balance.
+			model._complete("fixture")
+		_check(model.deal().size() == 1 and model.offered[0].id == RUN.BOSS_ID, "XIII opens only after XII")
+	_check(seen.size() == 45, "all cards can actually be dealt")
+
+	var scene := load(SCENE) as PackedScene
+	var host: Control = scene.instantiate()
+	root.add_child(host)
+	_check(host.start_review(3, 713), "F6 launch")
+	Engine.time_scale = 4.0
+	for slot in range(13):
+		var options: Array = host.route.deal()
+		if not _check(not options.is_empty(), "complete route slot %d" % (slot + 1)):
+			break
+		var card: Dictionary = options[0]
+		# This is a moderate route with one required fight per chapter.
+		for offer in options:
+			if not offer.has("fight"):
+				card = offer
+				break
+		_check(host.choose_card(card.id), "choose live " + card.id)
+		if card.has("fight"):
+			host.start_battle()
+			var battle: Control = host.battle
+			if not await _fight(battle):
+				break
+			battle.continue_button.pressed.emit()
+			for i in 4:
+				await process_frame
+		else:
+			for option in host.route.options(state):
+				if option.enabled:
+					_check(host.choose_event(option.id), "play live choice")
+					break
+		if host.phase == "travel":
+			for travel in host.screen.get_children():
+				if travel.has_method("_finish"):
+					travel._finish()
+			for i in 4:
+				await process_frame
+	_check(host.route.history.size() == 12 and host.route.boss_won and host.phase == "epilogue", "natural XIII victory and epilogue")
+	if host.phase == "epilogue":
+		_check(host.choose_ending("city") and state.get_event_outcome("act2_gate_grain") == "city", "remember final decision")
+	_check(original_ids == state.ACT1_CARD_IDS and state.cards_resolved == 0 and not state.has_active_card(), "keep Act I progression untouched")
+	Engine.time_scale = 1.0
+	print("ACT2_SOUTHERN_ROAD_DECK: %d checks, %d failures" % [checks, failures])
+	host.queue_free()
+	await process_frame
+	await create_timer(0.5, true, false, true).timeout
+	quit(1 if failures else 0)
+
+func _validate_encounter(card: Dictionary) -> void:
+	if card.fight.get("native", false):
+		var source := load("res://resources/cards/%s.tres" % card.id) as RunCardData
+		var encounter := load(source.target_path) as EncounterData
+		_check(encounter != null and encounter.encounter_id == card.id, "reuse native fight")
+		return
+	var battle := (load(DECK_BATTLE) as Script).new() as Control
+	battle.set("road_card", card)
+	battle.set("road_facts", {})
+	var data := battle.call("_load_selected_encounter") as EncounterData
+	_check(data.enemy_unit_paths.size() == data.enemy_positions.size(), "authored formation")
+	for path in data.enemy_unit_paths + data.second_wave_unit_paths:
+		var unit := load(path) as UnitData
+		_check(unit != null and unit.visual_role in ["royal_deserter_shield", "road_deserter_crossbow"], "living actor")
+	battle.free()
+
+func _check_links(model: RefCounted, state: Node) -> void:
+	state.reset_run()
+	state.choose_protagonist("knight")
+	state.gold = 40
+	model.setup(0)
+	model.active = RUN.CATALOG.data[4]
+	model.resolve_event(state, "wager")
+	_check(model.debt == 9 and state.gold == 46 and model.facts.has("wheel"), "wager actual advance")
+	model.active = RUN.CATALOG.data[1]
+	model.resolve_fight(state, true, false)
+	_check(model.debt == 0 and state.gold == 46, "next battle repays promised gold")
+	model.active = RUN.CATALOG.data[31]
+	_check(not model.resolve_event(state, "fix").is_empty() and model.facts.has("transport"), "wheel unlocks transport")
+	model.active = RUN.CATALOG.data[5]
+	model.resolve_event(state, "pay_for_family")
+	model.active = RUN.CATALOG.data[26]
+	_check(not model.facts.has("grain_proof") and model.options(state)[0].gold == -5, "witness gives clue only")
+	model.resolve_event(state, "check")
+	_check(model.facts.has("grain_proof"), "verification unlocks proof")
+	model.active = RUN.BOSS
+	model.resolve_fight(state, true, false)
+	_check(model.finish(state, "divide") and not model.finish(state, "city"), "verified divided ending commits once")
+
+func _fight(battle: Control) -> bool:
+	battle.combat_plan_controller.start_planned_battle()
+	var deadline := Time.get_ticks_msec() + 30000
+	while not battle.battle_finished and Time.get_ticks_msec() < deadline:
+		if battle.wave_intermission:
+			battle.fight_button.pressed.emit()
+		await process_frame
+	return _check(battle.battle_finished and root.get_node("RunState").last_battle_won, "natural victory: " + battle.encounter.encounter_id)

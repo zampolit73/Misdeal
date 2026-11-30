@@ -1,0 +1,926 @@
+[
+  {
+    "id": "act2_southern_ruts",
+    "title": "Колеи на юг",
+    "description": "Разбитая подвода перегородила разбитый тракт. Дезертир за колесом просит не выдавать его.",
+    "tier": 0,
+    "number": 1,
+    "options": [
+      {
+        "id": "guide",
+        "label": "Помочь дезертиру",
+        "flags": [
+          "guide"
+        ],
+        "gold": -5
+      },
+      {
+        "id": "wheel",
+        "label": "Снять целое колесо",
+        "flags": [
+          "wheel"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "act2_two_uniforms",
+    "title": "Два мундира",
+    "description": "Двое в разных мундирах требуют плату. Обойдите щитоносца, чтобы добраться до стрелка.",
+    "tier": 0,
+    "number": 2,
+    "fight": {
+      "pattern": "sc",
+      "reward": 9,
+      "wave": "",
+      "native": true
+    }
+  },
+  {
+    "id": "act2_sack_under_canvas",
+    "title": "Мешок под брезентом",
+    "description": "Налётчики бросаются к краю дороги. Выбрали укрытие в канаве и ждут путников.",
+    "tier": 0,
+    "number": 3,
+    "fight": {
+      "pattern": "ss",
+      "reward": 9,
+      "wave": "",
+      "formation": 1
+    }
+  },
+  {
+    "id": "act2_broken_signpost",
+    "title": "Сломанный указатель",
+    "description": "Дорожный заслон прикрывает подход к указателю. Отбейте перекрёсток.",
+    "tier": 0,
+    "number": 4,
+    "fight": {
+      "pattern": "cs",
+      "reward": 9,
+      "wave": "",
+      "flag": "road_cleared",
+      "formation": 2
+    }
+  },
+  {
+    "id": "act2_wheel_wager",
+    "title": "Ставка на колесо",
+    "description": "Волшебник даёт деньги сейчас. Часть следующей боевой награды уйдёт ему.",
+    "tier": 0,
+    "number": 5,
+    "options": [
+      {
+        "id": "wager",
+        "label": "Взять 6 золота на колесо",
+        "gold": 6,
+        "debt": 9,
+        "flags": [
+          "wheel"
+        ]
+      },
+      {
+        "id": "refuse",
+        "label": "Отказаться"
+      }
+    ]
+  },
+  {
+    "id": "act2_bread_with_crown",
+    "title": "Хлеб с короной",
+    "description": "Гарт раздаёт хлеб у мельницы. Он замечает печать героя и режет ещё один ломоть.",
+    "tier": 0,
+    "number": 6,
+    "options": [
+      {
+        "id": "take_ration",
+        "label": "Взять паёк"
+      },
+      {
+        "id": "pay_for_family",
+        "label": "Оплатить хлеб семье"
+      },
+      {
+        "id": "leave",
+        "label": "Продолжить путь"
+      }
+    ]
+  },
+  {
+    "id": "act2_seed_sack",
+    "title": "Посевной мешок",
+    "description": "В амбаре осталось зерно на посев. Староста готов поделиться с путниками.",
+    "tier": 0,
+    "number": 7,
+    "options": [
+      {
+        "id": "save_seed",
+        "label": "Выкупить зерно для посева",
+        "gold": -8,
+        "flags": [
+          "seed_saved"
+        ]
+      },
+      {
+        "id": "rations",
+        "label": "Взять немного провизии",
+        "heal": 9
+      }
+    ]
+  },
+  {
+    "id": "act2_night_collectors",
+    "title": "Сборщики по ночам",
+    "description": "За заслоном уносит паёк сборщик. Перехватите его, чтобы вернуть припасы.",
+    "tier": 0,
+    "number": 8,
+    "fight": {
+      "pattern": "ss",
+      "reward": 9,
+      "wave": "",
+      "flag": "village_rations",
+      "target": 1,
+      "time": 11,
+      "formation": 0
+    }
+  },
+  {
+    "id": "act2_horseshoe_on_door",
+    "title": "Подкова на двери",
+    "description": "Кузнец предлагает поправить снаряжение или передать железо бригаде с тракта.",
+    "tier": 0,
+    "number": 9,
+    "options": [
+      {
+        "id": "repair",
+        "label": "Починить снаряжение",
+        "gold": -7,
+        "heal": 16
+      },
+      {
+        "id": "iron",
+        "label": "Оставить железо дорожным мастерам",
+        "flags": [
+          "repair_iron"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "act2_borrowed_bed",
+    "title": "Чужая койка",
+    "description": "У лекаря освободилась койка. Помощник как раз запрягает телегу за раненым.",
+    "tier": 0,
+    "number": 10,
+    "options": [
+      {
+        "id": "rest",
+        "label": "Заплатить за лечение",
+        "gold": -9,
+        "heal": 20
+      },
+      {
+        "id": "help",
+        "label": "Помочь с перевозкой раненого",
+        "heal": 8,
+        "flags": [
+          "carter_helped"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "act2_silent_millstone",
+    "title": "Жернов в тишине",
+    "description": "Мельница не работает. Последняя мука уже сложена к двери.",
+    "tier": 0,
+    "number": 11,
+    "options": [
+      {
+        "id": "restore",
+        "label": "Помочь запустить жернов",
+        "gold": -8,
+        "flags": [
+          "mill_repaired"
+        ]
+      },
+      {
+        "id": "restore_iron",
+        "label": "Пустить в дело железо кузнеца",
+        "requires": [
+          "repair_iron"
+        ],
+        "flags": [
+          "mill_repaired"
+        ]
+      },
+      {
+        "id": "buy",
+        "label": "Купить паёк и продолжить",
+        "gold": -4,
+        "heal": 12
+      },
+      {
+        "id": "pass",
+        "label": "Пройти дальше"
+      }
+    ]
+  },
+  {
+    "id": "act2_mill_channel",
+    "title": "Мельничный рукав",
+    "description": "У настила встречает дозор. Стрелок стоит в стороне от заслона.",
+    "tier": 0,
+    "number": 12,
+    "fight": {
+      "pattern": "sc",
+      "reward": 9,
+      "wave": "",
+      "formation": 1
+    }
+  },
+  {
+    "id": "act2_flour_on_boots",
+    "title": "Мука на сапогах",
+    "description": "Ворота мельницы открыты с двух сторон. Заслон и стрелок стоят в разных рядах.",
+    "tier": 0,
+    "number": 13,
+    "fight": {
+      "pattern": "cs",
+      "reward": 9,
+      "wave": "",
+      "formation": 2,
+      "flag": "mill_recovered_sacks"
+    }
+  },
+  {
+    "id": "act2_fisher_smokehouse",
+    "title": "Рыбачья коптильня",
+    "description": "Рыбак предлагает горячую рыбу или лодку для перевозки.",
+    "tier": 0,
+    "number": 14,
+    "options": [
+      {
+        "id": "meal",
+        "label": "Купить припасы",
+        "heal": 14,
+        "gold": -5
+      },
+      {
+        "id": "boat",
+        "label": "Нанять лодку",
+        "gold": -9,
+        "flags": [
+          "boat"
+        ]
+      },
+      {
+        "id": "pass",
+        "label": "Пройти мимо"
+      }
+    ]
+  },
+  {
+    "id": "act2_water_gate",
+    "title": "Под воротами воды",
+    "description": "Бой у узкого настила. Вторая группа подходит по соседним доскам.",
+    "tier": 0,
+    "number": 15,
+    "fight": {
+      "pattern": "s",
+      "reward": 11,
+      "wave": "c",
+      "formation": 1
+    }
+  },
+  {
+    "id": "act2_forest_share",
+    "title": "Лесная доля",
+    "description": "Люди Гарта делят зерно. Возчики ждут, какую долю им оставят.",
+    "tier": 1,
+    "number": 16,
+    "options": [
+      {
+        "id": "share",
+        "label": "Помочь раздать мешки",
+        "flags": [
+          "villagers_fed"
+        ]
+      },
+      {
+        "id": "reserve",
+        "label": "Выкупить долю для возчиков",
+        "gold": -6,
+        "flags": [
+          "carter_helped",
+          "grain_reserved"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "act2_watchtower_whistle",
+    "title": "Свист с вышки",
+    "description": "Остановите дозорного, пока он ещё держит сигнальный свисток.",
+    "tier": 1,
+    "number": 17,
+    "fight": {
+      "pattern": "cs",
+      "reward": 9,
+      "wave": "",
+      "flag": "quiet_road",
+      "target": 0,
+      "time": 8,
+      "formation": 1
+    }
+  },
+  {
+    "id": "act2_snare_on_trail",
+    "title": "Капкан у тропы",
+    "description": "После ловушки два бойца выходят навстречу с разных сторон прохода.",
+    "tier": 1,
+    "number": 18,
+    "fight": {
+      "pattern": "ss",
+      "reward": 9,
+      "wave": "",
+      "formation": 2
+    }
+  },
+  {
+    "id": "act2_pine_marks",
+    "title": "Метки на соснах",
+    "description": "Две группы используют старые метки. Стрелки разнесены по краям прохода.",
+    "tier": 1,
+    "number": 19,
+    "fight": {
+      "pattern": "cc",
+      "reward": 9,
+      "wave": "",
+      "formation": 0
+    }
+  },
+  {
+    "id": "act2_hunter_shelter",
+    "title": "Охотничий навес",
+    "description": "Навес вместит отряд или семью, которая идёт без припасов.",
+    "tier": 1,
+    "number": 20,
+    "options": [
+      {
+        "id": "rest",
+        "label": "Отдохнуть под навесом",
+        "gold": -6,
+        "heal": 17
+      },
+      {
+        "id": "shelter",
+        "label": "Оставить укрытие семье",
+        "flags": [
+          "shelter_open"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "act2_no_banners_fire",
+    "title": "Костёр без знамён",
+    "description": "Двое бывших солдат хотят уйти из шайки Гарта.",
+    "tier": 1,
+    "number": 21,
+    "options": [
+      {
+        "id": "escort",
+        "label": "Дать припасы беглецам",
+        "gold": -7,
+        "flags": [
+          "deserters_left",
+          "guide"
+        ]
+      },
+      {
+        "id": "hire",
+        "label": "Нанять проводников",
+        "gold": -4,
+        "flags": [
+          "guide"
+        ]
+      },
+      {
+        "id": "pass",
+        "label": "Оставить их у костра"
+      }
+    ]
+  },
+  {
+    "id": "act2_white_dust",
+    "title": "Белая пыль",
+    "description": "Стрелок держит прямой подъём. Щитоносец прикрыл обход под уступом.",
+    "tier": 1,
+    "number": 22,
+    "fight": {
+      "pattern": "sc",
+      "reward": 9,
+      "wave": "",
+      "formation": 2
+    }
+  },
+  {
+    "id": "act2_debt_board",
+    "title": "Долговая доска",
+    "description": "Люди Гарта записывают поборы напротив домов.",
+    "tier": 1,
+    "number": 23,
+    "options": [
+      {
+        "id": "list",
+        "label": "Переписать список поборов",
+        "flags": [
+          "debt_list"
+        ]
+      },
+      {
+        "id": "redeem",
+        "label": "Выкупить долг семьи",
+        "gold": -9,
+        "flags": [
+          "family_released"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "act2_three_stone_knocks",
+    "title": "Три удара по камню",
+    "description": "Первая группа удерживает уступ. После короткой передышки дозор выходит сбоку.",
+    "tier": 1,
+    "number": 24,
+    "fight": {
+      "pattern": "s",
+      "reward": 14,
+      "wave": "cs",
+      "formation": 2
+    }
+  },
+  {
+    "id": "act2_marked_contractor",
+    "title": "Подрядчик с клеймом",
+    "description": "Мастер просит выкупить инструменты для бригады с дороги.",
+    "tier": 1,
+    "number": 25,
+    "options": [
+      {
+        "id": "tools",
+        "label": "Выкупить инструменты",
+        "gold": -8,
+        "flags": [
+          "road_crew"
+        ]
+      },
+      {
+        "id": "supplies",
+        "label": "Отдать железо кузнеца",
+        "requires": [
+          "repair_iron"
+        ],
+        "flags": [
+          "road_crew"
+        ]
+      },
+      {
+        "id": "pass",
+        "label": "Пройти мимо"
+      }
+    ]
+  },
+  {
+    "id": "act2_salt_for_flour",
+    "title": "Соль за муку",
+    "description": "На речном рынке есть припасы и военное снаряжение.",
+    "tier": 1,
+    "number": 26,
+    "options": [
+      {
+        "id": "food",
+        "label": "Купить провизию",
+        "gold": -6,
+        "heal": 17
+      },
+      {
+        "id": "gear",
+        "label": "Купить защитный талисман",
+        "gold": -18,
+        "relic": "shieldbond"
+      },
+      {
+        "id": "pass",
+        "label": "Оставить золото"
+      }
+    ]
+  },
+  {
+    "id": "act2_grain_ledger",
+    "title": "Хлебная ведомость",
+    "description": "Писарь может сверить печати. Возчики предлагают нанять подводы.",
+    "tier": 1,
+    "number": 27,
+    "options": [
+      {
+        "id": "check",
+        "label": "Сверить ведомость"
+      },
+      {
+        "id": "wagons",
+        "label": "Нанять подводы"
+      },
+      {
+        "id": "leave",
+        "label": "Пройти мимо"
+      }
+    ]
+  },
+  {
+    "id": "act2_river_healer",
+    "title": "Приём у лекаря",
+    "description": "Лекарь принимает раненых и собирает припасы для второй койки.",
+    "tier": 1,
+    "number": 28,
+    "options": [
+      {
+        "id": "treat",
+        "label": "Получить лечение"
+      },
+      {
+        "id": "fund",
+        "label": "Помочь лазарету"
+      },
+      {
+        "id": "leave",
+        "label": "Пройти мимо"
+      }
+    ]
+  },
+  {
+    "id": "act2_false_receipt",
+    "title": "Поддельная расписка",
+    "description": "Главарь с книгой поборов у настила. Его прикрывают на подходе к парому.",
+    "tier": 1,
+    "number": 29,
+    "fight": {
+      "pattern": "ss",
+      "reward": 9,
+      "wave": "",
+      "native": true
+    }
+  },
+  {
+    "id": "act2_closing_market",
+    "title": "Рынок закрывается",
+    "description": "После падения заслона тент поднимется и откроет нижний ряд.",
+    "tier": 1,
+    "number": 30,
+    "fight": {
+      "pattern": "sc",
+      "reward": 9,
+      "wave": "",
+      "native": true
+    }
+  },
+  {
+    "id": "act2_convoy_in_ditch",
+    "title": "Обоз под откосом",
+    "description": "Разбойники уносят мешки. Перехватите носильщика до его ухода.",
+    "tier": 2,
+    "number": 31,
+    "fight": {
+      "pattern": "ss",
+      "reward": 9,
+      "wave": "",
+      "flag": "grain_kept",
+      "target": 1,
+      "time": 9,
+      "formation": 1
+    }
+  },
+  {
+    "id": "act2_carters_in_ditch",
+    "title": "Возчики у канавы",
+    "description": "Сломанная ось остановила подводу. Можно починить её или договориться с другим возчиком.",
+    "tier": 2,
+    "number": 32,
+    "options": [
+      {
+        "id": "fix",
+        "label": "Поставить колесо со старого тракта",
+        "requires": [
+          "wheel"
+        ],
+        "flags": [
+          "transport"
+        ]
+      },
+      {
+        "id": "hire",
+        "label": "Нанять другую подводу",
+        "gold": -10,
+        "flags": [
+          "transport"
+        ]
+      },
+      {
+        "id": "pass",
+        "label": "Пройти мимо"
+      }
+    ]
+  },
+  {
+    "id": "act2_sealed_granary",
+    "title": "Запечатанный амбар",
+    "description": "Щиты удерживают дверь. Стрелок прикрывает проход сбоку.",
+    "tier": 2,
+    "number": 33,
+    "fight": {
+      "pattern": "sc",
+      "reward": 9,
+      "wave": "",
+      "flag": "grain_reserved",
+      "formation": 0
+    }
+  },
+  {
+    "id": "act2_white_flag",
+    "title": "Белый флажок",
+    "description": "Караван просит помочь довезти раненых до заставы.",
+    "tier": 2,
+    "number": 34,
+    "options": [
+      {
+        "id": "escort",
+        "label": "Сопроводить раненых",
+        "flags": [
+          "carters_safe"
+        ]
+      },
+      {
+        "id": "rent",
+        "label": "Нанять подводы отряду",
+        "gold": -9,
+        "flags": [
+          "transport"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "act2_burning_hay",
+    "title": "Подожжённое сено",
+    "description": "За первым заслоном дым редеет. Второй стрелок выходит на другую линию.",
+    "tier": 2,
+    "number": 35,
+    "fight": {
+      "pattern": "s",
+      "reward": 11,
+      "wave": "c",
+      "formation": 1
+    }
+  },
+  {
+    "id": "act2_detainee_yard",
+    "title": "Двор задержанных",
+    "description": "Люди Гарта держат семьи до уплаты долга.",
+    "tier": 2,
+    "number": 36,
+    "options": [
+      {
+        "id": "ransom",
+        "label": "Выкупить задержанных",
+        "gold": -10,
+        "flags": [
+          "family_released"
+        ]
+      },
+      {
+        "id": "back_way",
+        "label": "Провести их дорогой беглецов",
+        "requires": [
+          "guide"
+        ],
+        "flags": [
+          "family_released"
+        ]
+      },
+      {
+        "id": "pass",
+        "label": "Оставить двор"
+      }
+    ]
+  },
+  {
+    "id": "act2_price_of_protection",
+    "title": "Плата за защиту",
+    "description": "На дороге требуют сбор. Книгой поборов можно оспорить плату.",
+    "tier": 2,
+    "number": 37,
+    "options": [
+      {
+        "id": "book",
+        "label": "Показать запись о поборах",
+        "requires": [
+          "toll_book"
+        ],
+        "flags": [
+          "toll_disputed"
+        ]
+      },
+      {
+        "id": "list",
+        "label": "Показать список должников",
+        "requires": [
+          "debt_list"
+        ],
+        "flags": [
+          "toll_disputed"
+        ]
+      },
+      {
+        "id": "pay",
+        "label": "Заплатить за проводника",
+        "gold": -7,
+        "flags": [
+          "guide"
+        ]
+      },
+      {
+        "id": "pass",
+        "label": "Отказаться"
+      }
+    ]
+  },
+  {
+    "id": "act2_guard_change",
+    "title": "Караул меняется",
+    "description": "Старая смена разделилась. Выберите прямую позицию или боковой подход при расстановке.",
+    "tier": 2,
+    "number": 38,
+    "fight": {
+      "pattern": "cs",
+      "reward": 9,
+      "wave": "",
+      "formation": 0,
+      "alternate": true
+    }
+  },
+  {
+    "id": "act2_signal_horn",
+    "title": "Сигнальный рог",
+    "description": "Прервите сигнал. Если дозорный успеет, стрелки выйдут на фланг.",
+    "tier": 2,
+    "number": 39,
+    "fight": {
+      "pattern": "cs",
+      "reward": 15,
+      "wave": "cs",
+      "target": 0,
+      "time": 8,
+      "flag": "horn_stopped",
+      "quiet_wave": true,
+      "formation": 2
+    }
+  },
+  {
+    "id": "act2_two_wagon_seats",
+    "title": "Два места в телеге",
+    "description": "На подводу поместятся двое раненых или двое свидетелей.",
+    "tier": 2,
+    "number": 40,
+    "options": [
+      {
+        "id": "carters",
+        "label": "Вывезти раненых возчиков",
+        "flags": [
+          "carters_safe"
+        ]
+      },
+      {
+        "id": "witnesses",
+        "label": "Вывезти свидетелей поборов",
+        "flags": [
+          "witnesses_safe"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "act2_last_lodging",
+    "title": "Последняя ночлежка",
+    "description": "У заставы остались свободные койки. Снаружи ждут семьи без денег.",
+    "tier": 2,
+    "number": 41,
+    "options": [
+      {
+        "id": "rest",
+        "label": "Снять койки отряду",
+        "gold": -7,
+        "heal": 24
+      },
+      {
+        "id": "help",
+        "label": "Оплатить ночлег семьям",
+        "gold": -5,
+        "flags": [
+          "shelter_open"
+        ]
+      },
+      {
+        "id": "pass",
+        "label": "Продолжить путь"
+      }
+    ]
+  },
+  {
+    "id": "act2_rope_under_bridge",
+    "title": "Канат под мостом",
+    "description": "Мастер чинит перила и знает сухой проход под настилом.",
+    "tier": 2,
+    "number": 42,
+    "options": [
+      {
+        "id": "repair",
+        "label": "Оплатить недостающий настил",
+        "gold": -9,
+        "flags": [
+          "bridge_repaired"
+        ]
+      },
+      {
+        "id": "crew",
+        "label": "Позвать дорожную бригаду",
+        "requires": [
+          "road_crew"
+        ],
+        "flags": [
+          "bridge_repaired"
+        ]
+      },
+      {
+        "id": "path",
+        "label": "Спросить о сухом проходе",
+        "flags": [
+          "guide"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "act2_false_pass",
+    "title": "Ложный пропуск",
+    "description": "Переодетая стража держит подход. Её стрелок ждёт во дворе.",
+    "tier": 2,
+    "number": 43,
+    "fight": {
+      "pattern": "cs",
+      "reward": 9,
+      "wave": "",
+      "flag": "genuine_seal",
+      "formation": 1
+    }
+  },
+  {
+    "id": "act2_two_captains_yard",
+    "title": "Двор двух капитанов",
+    "description": "Один капитан держит строй, другой командует стрелками из отдельного ряда.",
+    "tier": 2,
+    "number": 44,
+    "fight": {
+      "pattern": "ss",
+      "reward": 16,
+      "wave": "cc",
+      "formation": 2
+    }
+  },
+  {
+    "id": "act2_gart_last_offer",
+    "title": "Последнее предложение Гарта",
+    "description": "Гарт готов пропустить героя одного. Возчиков он удерживает у городских ворот.",
+    "tier": 2,
+    "number": 45,
+    "options": [
+      {
+        "id": "evacuate",
+        "label": "Нанять подводы для раненых",
+        "gold": -8,
+        "flags": [
+          "carters_safe",
+          "transport"
+        ]
+      },
+      {
+        "id": "stay",
+        "label": "Остаться с людьми",
+        "flags": [
+          "stand_with_carters"
+        ]
+      }
+    ]
+  }
+]
