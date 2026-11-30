@@ -15,6 +15,19 @@ func _check(ok: bool, label: String) -> void:
 		failures += 1
 		push_error("TRAVEL II: "+label)
 
+# Actual opaque HD texture bounds (not the full transparent logical cell).
+# Side art was inspected: Knight/Ranger/Mage source idle/walk all face right.
+func _silhouette(node: Sprite2D) -> Rect2:
+	var image := node.texture.get_image()
+	var used := image.get_used_rect()
+	var logical := node.texture.get_size()
+	var ratio := logical / Vector2(image.get_size())
+	var local := Vector2(used.position)*ratio-logical*0.5
+	var extent := Vector2(used.size)*ratio
+	if node.flip_h:
+		local.x = -local.x-extent.x
+	return Rect2(node.position+local*node.scale,extent*node.scale)
+
 func _run() -> void:
 	var view: Control = (load(PREVIEW) as PackedScene).instantiate()
 	root.add_child(view)
@@ -47,7 +60,7 @@ func _run() -> void:
 					_check(facts.has("seed_saved" if choice=="save_seed" else "repair_iron" if choice=="iron" else choice),"actual path fact")
 				else:
 					_check(not view.movie.caption.is_empty() and "+%s" % (9 if choice=="rations" else 16) in view.movie.caption if film.roles.size()==1 else "HP" in view.movie.caption, "actual healing text")
-				for t in [0.0,FILM.ARRIVE,FILM.EXCHANGE+0.3,FILM.LEAVE,FILM.LENGTH]:
+				for t in [0.0,0.55,1.4,2.3,FILM.ARRIVE-0.02,FILM.ARRIVE,FILM.EXCHANGE-0.1,FILM.EXCHANGE+0.3,FILM.LEAVE,FILM.LEAVE+0.02,5.9,7.2,FILM.LENGTH]:
 					film.seek(t)
 					var tr: Transform2D = film.world.transform
 					_check(tr.origin.x<=0.01 and tr.origin.y<=0.01 and tr.origin.x+1280*tr.x.length()>=1279.9 and tr.origin.y+720*tr.y.length()>=719.9,"camera covers frame")
@@ -58,6 +71,22 @@ func _run() -> void:
 						var sole:=float(VIS.logical_image(actor.texture).get_used_rect().end.y)
 						_check(absf(actor.position.y+(sole-48)*actor.scale.y-foot.y)<0.02 and foot.y>=520 and foot.y<=580,"grounded original actor")
 						_check(film.current_frame[role].frame>=0 and film.current_frame[role].frame<(6 if film.current_frame[role].clip=="walk" else 4),"valid authored frame")
+						var rank: int = film.roles.find(role)
+						var bounds := _silhouette(actor)
+						var edge: float = film.profile.clear_edge
+						var on_right: bool = film.profile.approach_side>0
+						_check(bounds.position.x>=edge if on_right else bounds.end.x<=edge,
+							"hero silhouette stays outside action zone: %s %s %s" % [id,role,t])
+						var previous: Vector2 = film._path(maxf(0.0,t-0.03),rank)
+						var next: Vector2 = film._path(minf(FILM.LENGTH,t+0.03),rank)
+						var faces_left: bool = next.x<previous.x if film.current_frame[role].clip=="walk" else film._point("npc_foot").x<foot.x
+						_check(actor.flip_h==faces_left,"original right-facing artwork follows motion / faces NPC")
+						if t>=FILM.ARRIVE and t<=FILM.LEAVE:
+							_check(bounds.position.x>=0.0 and bounds.end.x<=1280.0,"all stopped heroes are in frame")
+							_check(not bounds.intersects(_silhouette(film.npc)),"NPC silhouette remains unobstructed during action")
+							for other in film.roles:
+								if film.roles.find(other)<rank:
+									_check(not bounds.intersects(_silhouette(film.actors[other])),"waiting heroes keep separate silhouettes")
 				var expected: String=["deserter_helped","wheel_removed","seed_saved","ration_taken","equipment_repaired","road_iron_left"][s*2+b]
 				_check(film.prop_state==expected,"distinct physical branch: "+expected)
 				if choice=="wheel":
