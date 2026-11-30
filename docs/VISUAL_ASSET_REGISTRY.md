@@ -1,3 +1,7 @@
+## Act II · all approved card faces
+
+Approved 43A / 44B / 45B / XIIIB across `act2_false_pass`, `act2_two_captains_yard`, `act2_gart_last_offer` and `act2_gart_xiii`. Exact lossless panels, shared offer/reader/action asset; 45/45 ordinary cards and separate XIII. [Selection, sources and QA](qa/act2_southern_road_deck/free_fair_batch_4/README.md). Keep these accepted faces unchanged; arena views are separate new scene plates based on the approved card concepts.
+
 ## Act II · Free Fair — third approved card faces
 
 Approved 39A / 40B / 41B / 42B across `act2_signal_horn`, `act2_two_wagon_seats`, `act2_last_lodging` and `act2_rope_under_bridge`. Exact lossless panels, shared offer/reader/action asset. [Selection and provenance](qa/act2_southern_road_deck/free_fair_batch_3/README.md). Final D168 options 43–45 and XIII staged, not runtime assets: [review](qa/act2_southern_road_deck/free_fair_batch_4/README.md); new Gart poses use exact registered mill portrait as reference, not replacement.

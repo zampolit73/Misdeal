@@ -165,3 +165,7 @@ Six new local cinematic Mage poses for the two recruitment outcomes, built-in Im
 ## Project-origin final Free Fair option sheets
 
 `act2-free-fair-final-card-options`: Misdeal project / OpenAI ImageGen, 2026-11-30. Original D168 options 43–45 and XIII; 45/XIII use registered internal Gart identity reference. All sources, hashes and prompts in [the review package](docs/qa/act2_southern_road_deck/free_fair_batch_4/README.md). No external asset imported; awaiting player visual selection; commercial release audit remains outstanding.
+
+## Project-origin final Free Fair approved card faces
+
+`act2-free-fair-final-approved-card-faces`: Misdeal project / OpenAI ImageGen, 2026-11-30. Exact lossless crops 43A, 44B, 45B, XIIIB from registered original illustrations; no new external references. [Source, selections and provenance](docs/qa/act2_southern_road_deck/free_fair_batch_4/README.md). Existing commercial release audit remains outstanding.

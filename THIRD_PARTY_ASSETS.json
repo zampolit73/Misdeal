@@ -1305,6 +1305,25 @@
         "docs/qa/act2_southern_road_deck/free_fair_batch_4/gart_xiii.webp": "f9575d9cf0d533a680e79a0fb0712f4700a7d93536b7513c41c2741b75a04564",
         "docs/qa/act2_southern_road_deck/free_fair_batch_4/review.jpg": "c80440579b755a87ad309315f1b81924f3ee57d12ca0ea229725edfe32c1a1d8"
       }
+    },
+    {
+      "id": "act2-free-fair-final-approved-card-faces",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Approved 43A / 44B / 45B / XIIIB from 9eb02feb75c578a4195d46eff1ea9791f6f8da03; exact lossless panels",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Lossless crops of registered final Free Fair D168 sheets (act2-free-fair-final-card-options); exact decoded RGB verified, no new generation or external reference. Cards 45/XIII retain the registered internal Gart identity reference. Commercial release audit remains outstanding.",
+      "evidence": "docs/qa/act2_southern_road_deck/free_fair_batch_4/README.md",
+      "files": {
+        "assets/pixel/act2_southern_road/cards/act2_false_pass.webp": "0b21bd21b074bd21398a1e905091d001c10f0225e4e6d039e1db83b8467212ce",
+        "assets/pixel/act2_southern_road/cards/act2_two_captains_yard.webp": "292491569d9df171857118556e2d4d6e800cd379b4bcf216ed2ccf4c66d3ed1b",
+        "assets/pixel/act2_southern_road/cards/act2_gart_last_offer.webp": "856871f021f810a8501b425a0f95a19c6e34a82baca86e37ff1cfede67b098b6",
+        "assets/pixel/act2_southern_road/cards/act2_gart_xiii.webp": "5fb9186d233229bc63d4880c1319ca81ec8002a338ceb805c0a4f8e0f83fe9bc"
+      }
     }
   ],
   "release": {

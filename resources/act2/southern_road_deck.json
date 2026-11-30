@@ -913,6 +913,7 @@
   },
   {
     "id": "act2_false_pass",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_false_pass.webp",
     "title": "Ложный пропуск",
     "description": "Переодетая стража держит подход. Её стрелок ждёт во дворе.",
     "tier": 2,
@@ -927,6 +928,7 @@
   },
   {
     "id": "act2_two_captains_yard",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_two_captains_yard.webp",
     "title": "Двор двух капитанов",
     "description": "Один капитан держит строй, другой командует стрелками из отдельного ряда.",
     "tier": 2,
@@ -940,6 +942,7 @@
   },
   {
     "id": "act2_gart_last_offer",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_gart_last_offer.webp",
     "title": "Последнее предложение Гарта",
     "description": "Гарт готов пропустить героя одного. Возчиков он удерживает у городских ворот.",
     "tier": 2,

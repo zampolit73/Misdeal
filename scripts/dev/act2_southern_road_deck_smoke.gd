@@ -83,7 +83,24 @@ func _run() -> void:
 			if not offer.has("fight"):
 				card = offer
 				break
+		var boss_art: Texture2D
+		if slot == 12:
+			_check(options.size() == 1 and card.id == RUN.BOSS_ID and host.route.history.size() == 12, "only XIII follows twelve resolved cards")
+			boss_art = load("res://assets/pixel/act2_southern_road/cards/act2_gart_xiii.webp") as Texture2D
+			_check(boss_art != null and boss_art.get_size() == Vector2(1254, 627), "approved XIII imports")
+			var boss_offer := host.screen.get_node("Offer_" + RUN.BOSS_ID) as Button
+			_check(boss_offer.get_node("Art").texture == boss_art and boss_offer.get_node("DS3Roman").text == "XIII" and boss_offer.get_node("Type").text == "БОСС", "actual XIII uses approved face and boss label")
+			_check(host._inspect_card(boss_offer, card, "БОСС"), "actual XIII reader opens")
+			var boss_reader: Control = host.screen.get_node("JourneyCardReader")
+			_check(boss_reader.lore_art.texture == boss_art and not host.choose_card(card.id), "XIII reader retains exact art and prevents premature choice")
+			boss_reader.close()
+			await process_frame
+			await process_frame
+			_check(host.route.deal() == options and root.gui_get_focus_owner() == boss_offer, "XIII reader preserves offer and restores focus")
 		_check(host.choose_card(card.id), "choose live " + card.id)
+		if slot == 12:
+			var boss_active_art := host.screen.find_child("ActiveCardArt", true, false) as TextureRect
+			_check(boss_active_art.texture == boss_art, "actual XIII action screen uses approved art")
 		if slot <= 1:
 			var panel: Control = host.screen.get_node("ActiveCard")
 			var illustration := panel.find_child("ActiveCardArt", true, false) as TextureRect
@@ -144,29 +161,26 @@ func _verify_table(host: Control) -> void:
 	await process_frame
 	_check(not host._offer_modal_open() and root.gui_get_focus_owner() == first, "reader restores card focus")
 
-	var action_batch := [
-		"act2_wheel_wager", "act2_seed_sack", "act2_night_collectors",
-		"act2_horseshoe_on_door", "act2_borrowed_bed", "act2_silent_millstone",
-		"act2_mill_channel", "act2_flour_on_boots", "act2_fisher_smokehouse", "act2_water_gate",
-		"act2_forest_share", "act2_watchtower_whistle", "act2_snare_on_trail", "act2_pine_marks",
-		"act2_hunter_shelter", "act2_no_banners_fire", "act2_white_dust", "act2_debt_board",
-		"act2_three_stone_knocks", "act2_marked_contractor", "act2_salt_for_flour",
-		"act2_grain_ledger", "act2_river_healer", "act2_false_receipt", "act2_closing_market",
-		"act2_convoy_in_ditch", "act2_carters_in_ditch", "act2_sealed_granary", "act2_white_flag",
-		"act2_burning_hay", "act2_detainee_yard", "act2_price_of_protection", "act2_guard_change",
-		"act2_signal_horn", "act2_two_wagon_seats", "act2_last_lodging", "act2_rope_under_bridge",
-	]
-	var first_batch := ["act2_southern_ruts", "act2_sack_under_canvas", "act2_broken_signpost"]
+	# Every ordinary card now has a final face. Two accepted source images
+	# predate the per-card catalogue path and must remain exact.
 	for card in RUN.CATALOG.data:
-		if card.id not in first_batch and card.id not in action_batch:
-			continue
-		var approved: Texture2D = load("res://assets/pixel/act2_southern_road/cards/%s.webp" % card.id)
+		var approved: Texture2D
 		var expected_size := Vector2(1254, 627)
-		if int(card.number) >= 27 and int(card.number) <= 30:
-			expected_size = Vector2(836, 470 if int(card.number) < 29 else 471)
-			var native_card := load("res://resources/cards/%s.tres" % card.id) as RunCardData
-			_check(native_card.art_path == card.art_path, "shared Red Sails card resource path: " + card.id)
-		_check(approved != null and approved.get_size() == expected_size, "approved panel imports: " + card.id)
+		if card.id == "act2_two_uniforms":
+			approved = host.ART.get_run_card_texture(card.id)
+			expected_size = Vector2(448, 274)
+		elif card.id == RUN.GART_BREAD.ID:
+			approved = host.GART_MILL
+			expected_size = Vector2(1280, 720)
+		else:
+			var path := "res://assets/pixel/act2_southern_road/cards/%s.webp" % card.id
+			_check(card.get("art_path", "") == path, "catalogue art path: " + card.id)
+			approved = load(path) as Texture2D
+			if int(card.number) >= 27 and int(card.number) <= 30:
+				expected_size = Vector2(836, 470 if int(card.number) < 29 else 471)
+				var native_card := load("res://resources/cards/%s.tres" % card.id) as RunCardData
+				_check(native_card.art_path == card.art_path, "shared Red Sails card resource path: " + card.id)
+		_check(approved != null and approved.get_size() == expected_size, "approved art imports: " + card.id)
 		var offer: Button = host._offer_card(card, Vector2(15, 235), 1)
 		_check(approved != null and offer.get_node("Art").texture == approved, "approved offer face: " + card.id)
 		_check(host._inspect_card(offer, card, "ЮЖНАЯ ДОРОГА"), "reader opens: " + card.id)
@@ -176,14 +190,13 @@ func _verify_table(host: Control) -> void:
 		await process_frame
 		await process_frame
 		offer.queue_free()
-		if card.id in action_batch:
-			host.route.active = card
-			host._show_card()
-			var active_art := host.screen.find_child("ActiveCardArt", true, false) as TextureRect
-			_check(approved != null and active_art.texture == approved, "approved art on action screen: " + card.id)
-			host.route.active = {}
-			host._show_offers()
-	_check(host.route.deal() == offers, "checking all approved art keeps the offer pair")
+		host.route.active = card
+		host._show_card()
+		var active_art := host.screen.find_child("ActiveCardArt", true, false) as TextureRect
+		_check(approved != null and active_art.texture == approved, "approved art on action screen: " + card.id)
+		host.route.active = {}
+		host._show_offers()
+	_check(host.route.deal() == offers, "checking all 45 approved faces keeps the offer pair")
 
 func _validate_encounter(card: Dictionary) -> void:
 	if card.fight.get("native", false):

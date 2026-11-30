@@ -9,6 +9,7 @@ const BOSS_ID := "act2_gart_xiii"
 const ACT_LENGTH := 12
 const BOSS := {
 	"id": BOSS_ID, "number": 13, "tier": 2, "title": "Гарт, хозяин Южной дороги",
+	"art_path": "res://assets/pixel/act2_southern_road/cards/act2_gart_xiii.webp",
 	"description": "Гарт удерживает возчиков и обоз у городских ворот. Разбейте заслон и освободите дорогу.",
 	"fight": {"pattern": "sc", "wave": "gc", "formation": 1, "reward": 0},
 }
