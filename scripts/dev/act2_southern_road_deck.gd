@@ -10,6 +10,15 @@ const RED_RULES := preload("res://scripts/event/act2_red_sails_rules.gd")
 const RED_TRAVEL := preload("res://scripts/dev/act2_red_sails_travel.gd")
 const ART := preload("res://scripts/ui/card_art_catalog.gd")
 const CARD_SKIN := preload("res://scripts/ui/card_ds3_skin.gd")
+const OFFER_COPY := preload("res://scripts/table/table_offer_skin.gd")
+const READER := preload("res://scenes/table/card_lore_inspect.tscn")
+const GART_MILL := preload("res://assets/pixel/intro/act2_gateway/gart_mill.webp")
+const CHAPTER_PLATES := [
+	"res://assets/pixel/table/act2_roadside/roadside_background.webp",
+	"res://assets/pixel/act2_red_sails/crossing.webp",
+	"res://assets/pixel/act2_red_sails/market.webp",
+]
+const ROMAN := ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII"]
 const SKIN := preload("res://scripts/ui/event_choice_skin.gd")
 const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
 const SAVE := preload("res://scripts/core/run_save_service.gd")
@@ -92,11 +101,11 @@ func _show_offers() -> void:
 	_new_screen("offer")
 	_mount_table()
 	var offers := route.deal()
-	var header := _panel(Rect2(190, 23, 900, 158))
+	var header := _panel(Rect2(190, 20, 900, 142))
 	var slot := route.history.size() + 1
 	var chapter: String = TITLES[mini((slot - 1) / 4, 2)]
-	_label(header, ("XIII · ГОРОДСКИЕ ВОРОТА" if slot == 13 else "%s · %02d / XII" % [chapter, slot]), Rect2(12, 11, 876, 45), 27)
-	_label(header, _status(), Rect2(12, 62, 876, 34), 17)
+	_label(header, "ГОРОДСКИЕ ВОРОТА" if slot == 13 else chapter, Rect2(12, 8, 876, 41), 28)
+	_label(header, _status(), Rect2(12, 51, 876, 30), 17)
 	var excerpt: String = last_message
 	if slot in [1, 5, 9, 13]:
 		excerpt = [
@@ -105,24 +114,63 @@ func _show_offers() -> void:
 			"Семьи покидают ярмарку. Гарт удерживает обоз и возчиков у заставы.",
 			"Гарт просит гарантий для деревень. Герой требует сначала отпустить людей."
 		][(slot - 1) / 4]
-	_label(header, excerpt, Rect2(24, 103, 852, 43), 16)
+	_label(header, excerpt, Rect2(24, 87, 852, 43), 16)
+	_show_progress(slot)
+	var first: Button
 	for index in offers.size():
-		var position := Vector2(490.0, 247.0) if offers.size() == 1 else Vector2(319.0 + 344.0 * index, 247.0)
-		_offer_card(offers[index], position)
+		var position := Vector2(482.0, 231.0) if offers.size() == 1 else Vector2(302.0 + 360.0 * index, 231.0)
+		var card := _offer_card(offers[index], position, slot)
+		if index == 0:
+			first = card
 	_button(screen, "ЖУРНАЛ ДОРОГИ", Rect2(975, 641, 245, 48), _show_journal)
+	_label(screen, "Описание карты · ПКМ / I", Rect2(515, 641, 250, 35), 15)
+	if is_instance_valid(first):
+		first.grab_focus()
 
-func _offer_card(data: Dictionary, position: Vector2) -> void:
+func _show_progress(slot: int) -> void:
+	var track := _panel(Rect2(332, 170, 616, 46))
+	track.name = "RoadProgress"
+	track.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for index in ROMAN.size():
+		var step := Label.new()
+		step.name = "Step" + ROMAN[index]
+		step.text = ROMAN[index]
+		var x := 15 + index * 42 + (index / 4) * 12
+		step.position = Vector2(x, 6)
+		step.size = Vector2(38, 32)
+		step.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		step.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		step.add_theme_font_override("font", SKIN.serif(index == slot - 1))
+		step.add_theme_font_size_override("font_size", 15)
+		var ink := Color("a79988")
+		if index < route.history.size():
+			ink = Color("cb9e64")
+		elif index == slot - 1:
+			ink = Color("ffe7b2")
+			var outline := StyleBoxFlat.new()
+			outline.bg_color = Color("502c24")
+			outline.border_color = Color("c39c61")
+			outline.set_border_width_all(1)
+			outline.set_corner_radius_all(3)
+			step.add_theme_stylebox_override("normal", outline)
+		step.add_theme_color_override("font_color", ink)
+		step.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		track.add_child(step)
+
+func _offer_card(data: Dictionary, position: Vector2, slot: int) -> Button:
 	var button := Button.new()
+	button.name = "Offer_" + data.id
 	screen.add_child(button)
 	var art := TextureRect.new()
 	art.name = "Art"
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	if data.id == "act2_two_uniforms":
-		art.texture = ART.get_run_card_texture(data.id)
+	art.texture = _offer_art(data)
 	button.add_child(art)
 	var kind := "БОЙ" if data.has("fight") else "СОБЫТИЕ"
+	if data.id == RUN.BOSS_ID:
+		kind = "БОСС"
 	var copies := {
-		"Title": data.title.to_upper(), "Type": kind, "Description": data.description,
+		"Title": data.title.to_upper(), "Type": kind, "Description": OFFER_COPY.short_description(data.description, 92),
 		"Hint": "ВЫБРАТЬ", "Mark": ""
 	}
 	for key: String in copies:
@@ -131,15 +179,48 @@ func _offer_card(data: Dictionary, position: Vector2) -> void:
 		label.text = copies[key]
 		button.add_child(label)
 	CARD_SKIN.apply_table(button)
-	CARD_SKIN.fit_table_copy(button.get_node("Title"), 17, 13, 2)
-	CARD_SKIN.fit_table_copy(button.get_node("Description"), 15, 12, 4)
+	CARD_SKIN.fit_table_copy(button.get_node("Title"), 18, 13, 2)
+	CARD_SKIN.fit_table_copy(button.get_node("Description"), 15, 12, 3)
+	CARD_SKIN.update_table_roman(button, slot)
 	CARD_SKIN.grade(art)
 	button.position = position
 	button.scale = Vector2.ONE * 1.16
 	button.pressed.connect(choose_card.bind(data.id))
+	button.gui_input.connect(_offer_input.bind(button, data, kind))
+	return button
+
+func _offer_art(data: Dictionary) -> Texture2D:
+	if data.id == "act2_two_uniforms":
+		var approved := ART.get_run_card_texture(data.id)
+		if approved != null:
+			return approved
+	if data.id == RUN.GART_BREAD.ID:
+		return GART_MILL
+	if RIVER_PLATES.has(data.id):
+		return load("res://assets/pixel/act2_red_sails/%s.webp" % RIVER_PLATES[data.id]) as Texture2D
+	return load(CHAPTER_PLATES[int(data.tier)]) as Texture2D
+
+func _offer_input(event: InputEvent, button: Button, data: Dictionary, kind: String) -> void:
+	var secondary_click: bool = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT
+	var keyboard: bool = event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_I
+	if (secondary_click or keyboard) and _inspect_card(button, data, kind):
+		button.accept_event()
+
+func _inspect_card(button: Button, data: Dictionary, kind: String) -> bool:
+	if phase != "offer" or _offer_modal_open():
+		return false
+	button.grab_focus()
+	var reader := READER.instantiate() as Control
+	reader.name = "JourneyCardReader"
+	screen.add_child(reader)
+	reader.call("present", data.title, kind, data.description, button.get_node("Art").texture)
+	return true
+
+func _offer_modal_open() -> bool:
+	return screen.has_node("JourneyJournal") or screen.has_node("JourneyCardReader")
 
 func choose_card(id: String) -> bool:
-	if phase != "offer" or screen.has_node("JourneyJournal") or not _safe() or not route.choose(id):
+	if phase != "offer" or _offer_modal_open() or not _safe() or not route.choose(id):
 		return false
 	_show_card()
 	return true
@@ -287,8 +368,9 @@ func _show_end(victory: bool, message: String) -> void:
 	_button(panel, "Журнал дороги", Rect2(280, 360, 280, 43), _show_journal)
 
 func _show_journal() -> void:
-	if phase not in ["offer", "done"] or screen.has_node("JourneyJournal"):
+	if phase not in ["offer", "done"] or _offer_modal_open():
 		return
+	var previous := get_viewport().gui_get_focus_owner()
 	var covered := _panel(Rect2(130, 30, 1020, 659))
 	covered.name = "JourneyJournal"
 	_label(covered, "ЖУРНАЛ ЮЖНОЙ ДОРОГИ · %d / XII" % route.history.size(), Rect2(30, 11, 960, 47), 24)
@@ -298,7 +380,13 @@ func _show_journal() -> void:
 		var record: Dictionary = route.history[index]
 		_label(covered, "%02d · %s — %s" % [index+1, record.title, record.result],
 			Rect2(22, 65 + 42 * index, 976, 40), 16)
-	_button(covered, "ЗАКРЫТЬ", Rect2(330, 588, 360, 46), covered.queue_free)
+	var close := _button(covered, "ЗАКРЫТЬ", Rect2(330, 588, 360, 46), func():
+		covered.queue_free()
+		if is_instance_valid(previous):
+			previous.grab_focus())
+	close.focus_next = NodePath(".")
+	close.focus_previous = NodePath(".")
+	close.grab_focus()
 
 func _status() -> String:
 	var parts: PackedStringArray = ["Золото %d" % state.gold]

@@ -891,6 +891,24 @@
         "docs/qa/act2_red_sails/cards_a.webp": "8210a30819bf3bc1cf0e1bfb01f6c2ed1965441de1b864612b08209c4a7791ce",
         "docs/qa/act2_red_sails/cards_b.webp": "1040575b70743d00ec4aeda345ee3d47aca9e40c91f7e612cecae39ea4821305"
       }
+    },
+    {
+      "id": "act2-southern-road-first-card-options",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Golden Harvest first-card review, 2 options each on 3 sheets",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original text-only project prompts, no imported reference media or copied art. Prompts and source hashes documented. D168 review only.",
+      "evidence": "docs/qa/act2_southern_road_deck/first_cards/README.md",
+      "files": {
+        "docs/qa/act2_southern_road_deck/first_cards/ruts.webp": "40b129e7a45e6b29796419892bb9bdd1ce4895824b6327fb818680a0edd21039",
+        "docs/qa/act2_southern_road_deck/first_cards/sack.webp": "cef5e786492d8a3d36a9e72da7de01e56a345d9f0da08a98509291e1f0922471",
+        "docs/qa/act2_southern_road_deck/first_cards/sign.webp": "a77883adb5e3b7ea7506db07456d5a6b9cdc76ffa546eff55b921fd92f6f0f71"
+      }
     }
   ],
   "release": {

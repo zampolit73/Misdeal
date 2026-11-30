@@ -71,6 +71,7 @@ func _run() -> void:
 	var host: Control = scene.instantiate()
 	root.add_child(host)
 	_check(host.start_review(3, 713), "F6 launch")
+	await _verify_table(host)
 	Engine.time_scale = 4.0
 	for slot in range(13):
 		var options: Array = host.route.deal()
@@ -112,6 +113,29 @@ func _run() -> void:
 	await process_frame
 	await create_timer(0.5, true, false, true).timeout
 	quit(1 if failures else 0)
+
+func _verify_table(host: Control) -> void:
+	await process_frame
+	var offers: Array = host.route.deal()
+	var track := host.screen.get_node("RoadProgress") as Control
+	_check(track.get_child_count() == 13 and track.get_node("StepI").has_theme_stylebox_override("normal"), "active I and all thirteen positions")
+	var first := host.screen.get_node("Offer_" + offers[0].id) as Button
+	var second := host.screen.get_node("Offer_" + offers[1].id) as Button
+	var viewport := Rect2(0, 0, 1280, 720)
+	_check(viewport.encloses(first.get_global_rect()) and viewport.encloses(second.get_global_rect()), "offers fit 1280x720")
+	_check(not first.get_global_rect().intersects(second.get_global_rect()) and not first.get_global_rect().intersects(track.get_global_rect()), "offer spacing fits progress")
+	for button in [first, second]:
+		_check(button.get_node("Art").texture != null and button.get_node("DS3Roman").text == "I", "physical cards carry scenery and slot")
+	var exact_art: Texture2D = host._offer_art({"id": "act2_two_uniforms", "tier": 0})
+	_check(exact_art == host.ART.get_run_card_texture("act2_two_uniforms"), "approved source retained")
+	_check(host._inspect_card(first, offers[0], "СОБЫТИЕ"), "production reader opens")
+	var reader: Control = host.screen.get_node("JourneyCardReader")
+	_check(reader.lore_body.text == offers[0].description, "reader shows full card copy")
+	_check(not host.choose_card(offers[0].id) and host.route.deal() == offers, "reader preserves the current offer")
+	reader.close()
+	await process_frame
+	await process_frame
+	_check(not host._offer_modal_open() and root.gui_get_focus_owner() == first, "reader restores card focus")
 
 func _validate_encounter(card: Dictionary) -> void:
 	if card.fight.get("native", false):
