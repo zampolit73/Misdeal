@@ -45,7 +45,7 @@
     "tier": 0,
     "number": 3,
     "fight": {
-      "pattern": "ss",
+      "pattern": "ks",
       "reward": 9,
       "wave": "",
       "formation": 1
@@ -357,7 +357,7 @@
     "tier": 1,
     "number": 18,
     "fight": {
-      "pattern": "ss",
+      "pattern": "ts",
       "reward": 9,
       "wave": "",
       "formation": 2
@@ -713,7 +713,7 @@
     "fight": {
       "pattern": "s",
       "reward": 11,
-      "wave": "c",
+      "wave": "f",
       "formation": 1
     }
   },
@@ -934,7 +934,7 @@
     "tier": 2,
     "number": 44,
     "fight": {
-      "pattern": "ss",
+      "pattern": "sb",
       "reward": 16,
       "wave": "cc",
       "formation": 2

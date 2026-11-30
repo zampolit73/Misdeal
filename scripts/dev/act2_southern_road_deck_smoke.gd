@@ -257,6 +257,16 @@ func _verify_approved_arenas(host: Control) -> void:
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SCOUT, deck.SHIELD]) and b.objective_actor.visual_role == "road_scout" and b.objective_actor.uses_polished_enemy_art, "normal deck spawns the exact scout atlas on the same target")
 		elif card.id == "act2_three_stone_knocks":
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD]) and b.encounter.second_wave_unit_paths == PackedStringArray([deck.CROSSBOW, deck.MEDIC]) and b.encounter.second_wave_hint.contains("Охота"), "normal deck reserves the medic and explains its counterplay")
+		elif card.id == "act2_sack_under_canvas":
+			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CLEAVER, deck.SHIELD]) and b.role_notice.text.contains("РУБАКА"), "ordinary deck cleaver and warning")
+		elif card.id == "act2_snare_on_trail":
+			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.TRAPPER, deck.SHIELD]) and is_instance_valid(b.trap_marker) and b.trap_marker.visible and b.role_notice.text.contains("СИЛОК"), "ordinary deck trapper visible before battle")
+		elif card.id == "act2_burning_hay":
+			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD]) and b.encounter.second_wave_unit_paths == PackedStringArray([deck.FIREPOT]) and b.encounter.second_wave_hint.contains("горшки"), "ordinary deck firepot reserve and counterplay")
+		elif card.id == "act2_two_captains_yard":
+			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD, deck.BANNER]) and b.encounter.second_wave_unit_paths == PackedStringArray([deck.CROSSBOW, deck.CROSSBOW]) and is_instance_valid(b.banner_actor) and b.banner_actor.uses_polished_enemy_art and b.banner_actor.is_support_role(), "ordinary deck banner and unchanged reserve")
+		else:
+			_check(not is_instance_valid(b.role_notice) and not is_instance_valid(b.trap_marker) and not is_instance_valid(b.banner_actor), "no extra role effects in unrelated ordinary encounters")
 		if card.fight.has("target"):
 			var enemies: Array[BattleUnit] = []
 			for actor in b.units:
@@ -290,6 +300,14 @@ func _validate_encounter(card: Dictionary) -> void:
 			expected_roles.append("road_scout")
 		elif card.id == "act2_three_stone_knocks":
 			expected_roles.append("road_field_medic")
+		elif card.id == "act2_sack_under_canvas":
+			expected_roles.append("road_cleaver")
+		elif card.id == "act2_snare_on_trail":
+			expected_roles.append("road_trapper")
+		elif card.id == "act2_burning_hay":
+			expected_roles.append("road_firepot")
+		elif card.id == "act2_two_captains_yard":
+			expected_roles.append("road_banner")
 		_check(unit != null and unit.visual_role in expected_roles, "living actor on scoped card " + card.id)
 	battle.free()
 

@@ -1,5 +1,5 @@
 extends SceneTree
-## Four native review battles and controlled spacing fixtures at normal game time.
+## Shared deck rules through four native review battles at normal game time.
 const SCENE := "res://scenes/dev/act2_enemy_roles_batch2.tscn"
 const DECK_PATH := "res://scripts/dev/act2_deck_battle.gd"
 const ROLES_PATH := "res://scripts/dev/act2_enemy_roles_batch2_battle.gd"
@@ -99,16 +99,16 @@ func _fight(host: Control, state: Node, id: String) -> void:
 	ordinary.free()
 	var role: String = {"act2_snare_on_trail": "road_trapper", "act2_sack_under_canvas": "road_cleaver", "act2_burning_hay": "road_firepot", "act2_two_captains_yard": "road_banner"}[id]
 	var wave_two := role == "road_firepot"
-	var slot := 1 if role == "road_banner" else 0
-	var expected_first := original.enemy_unit_paths.duplicate()
-	var expected_second := original.second_wave_unit_paths.duplicate()
-	var path := "res://resources/units/%s.tres" % role
-	if wave_two:
-		expected_second[slot] = path
-	else:
-		expected_first[slot] = path
+	var expected := {
+		"act2_snare_on_trail": [[DECK.TRAPPER, DECK.SHIELD], []],
+		"act2_sack_under_canvas": [[DECK.CLEAVER, DECK.SHIELD], []],
+		"act2_burning_hay": [[DECK.SHIELD], [DECK.FIREPOT]],
+		"act2_two_captains_yard": [[DECK.SHIELD, DECK.BANNER], [DECK.CROSSBOW, DECK.CROSSBOW]],
+	}
+	var expected_first := PackedStringArray(expected[id][0])
+	var expected_second := PackedStringArray(expected[id][1])
 	_check(b.encounter.enemy_positions == original.enemy_positions and b.encounter.second_wave_positions == original.second_wave_positions, "same authored formations")
-	_check(b.encounter.enemy_unit_paths == expected_first and b.encounter.second_wave_unit_paths == expected_second, "only exact slot replaced")
+	_check(b.encounter.enemy_unit_paths == expected_first and b.encounter.second_wave_unit_paths == expected_second and original.enemy_unit_paths == expected_first and original.second_wave_unit_paths == expected_second, "exact ordinary and review slot roster")
 	_check(b.battle_backdrop.texture == load(ROLES.PILOT_PLATES[id]), "exact accepted arena")
 	var actor: BattleUnit = _find_role(b, role)
 	if not wave_two:
