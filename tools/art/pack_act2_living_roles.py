@@ -18,7 +18,9 @@ ROOT = Path(__file__).resolve().parents[2]
 DIR = ROOT / "assets/source_archive"
 OUTPUT = ROOT / "assets/pixel/units/act2_golden_harvest"
 CLIPS = (("idle", 4), ("walk", 6), ("attack", 6), ("hit", 3), ("death", 6))
-SCALES = {"road_scout": .38, "road_field_medic": .39}
+SCALES = {"road_scout": .38, "road_field_medic": .39,
+          "road_trapper": .40, "road_cleaver": .395,
+          "road_banner": .395, "road_firepot": .40}
 
 
 def digest(data):

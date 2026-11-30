@@ -1532,6 +1532,94 @@
         "assets/source_archive/act2_road_field_medic_animation/walk.webp": "4497a0ee9d8885034511109b7a2a990a450e2ff1bd8176f5e4b275beca68f408",
         "assets/source_archive/act2_road_field_medic_animation/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
+    },
+    {
+      "id": "act2-road-trapper-animation-pilot",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Act II second human role pilot, registered internal shield and crossbow atlas references at 4c9f2194b27b55ef240a3c41eeecdac30bf9cf35",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generated 25-pose actor from registered internal references only; exact lossless RGBA archived in five rows. Commercial release audit outstanding.",
+      "evidence": "docs/qa/act2_enemy_roles_batch2/README.md",
+      "files": {
+        "assets/pixel/units/act2_golden_harvest/road_trapper.webp.b64": "7c4d8d14259600aa45b50ffd01ba5d44a3e51fe9607034920044b6779d55c718",
+        "assets/source_archive/act2_road_trapper_animation/attack.webp": "380a99e48ffd19002eadaa81002c4ad7dabd8ec055427a927170fb8357139305",
+        "assets/source_archive/act2_road_trapper_animation/death.webp": "98aaeda1da00d537d92e0247f04a031a3052ac91a8875bdbe3a7a095bd6ba505",
+        "assets/source_archive/act2_road_trapper_animation/hit.webp": "b03d4675a0cab96dc84bae0548931b20c64efe385bbb1791fa091b3a6118b7bb",
+        "assets/source_archive/act2_road_trapper_animation/idle.webp": "90831d0dce7b93c95ce03c2d98fa0e0ab87324162eda6b4dee371379145be0a6",
+        "assets/source_archive/act2_road_trapper_animation/walk.webp": "788ebcd6d3ec56c12632a777fa2910de091eae2b6a4e75cbc460c289228ac8db",
+        "assets/source_archive/act2_road_trapper_animation/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "act2-road-cleaver-animation-pilot",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Act II second human role pilot, registered internal shield and crossbow atlas references at 4c9f2194b27b55ef240a3c41eeecdac30bf9cf35",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generated 25-pose actor from registered internal references only; exact lossless RGBA archived in five rows. Commercial release audit outstanding.",
+      "evidence": "docs/qa/act2_enemy_roles_batch2/README.md",
+      "files": {
+        "assets/pixel/units/act2_golden_harvest/road_cleaver.webp.b64": "e32f27334f934e4a8386051792bdbddf80f74a69ec0cf69c8ce60e5565d10f29",
+        "assets/source_archive/act2_road_cleaver_animation/attack.webp": "7072833c12f625955c2eedf39d53cf16b35db3b22116b42fe845a6c79b9f8fdf",
+        "assets/source_archive/act2_road_cleaver_animation/death.webp": "0df378d7ab77f7d7c0b5c13e8fc9f5bd2609fe167a2359505a3ae759d36e69d9",
+        "assets/source_archive/act2_road_cleaver_animation/hit.webp": "8a06392fcb282ab7dc5e6f2d3a5a58643c0b9d0377f94fe3edd1a14be3ec4c55",
+        "assets/source_archive/act2_road_cleaver_animation/idle.webp": "167bc02d08a1610e35b74c93d3b1664278da548c14906363afc1a4ebff155494",
+        "assets/source_archive/act2_road_cleaver_animation/walk.webp": "fb79e37966b4d809ad42d18c889d3d0697e6891121303c098a53b773671810b2",
+        "assets/source_archive/act2_road_cleaver_animation/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "act2-road-firepot-animation-pilot",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Act II second human role pilot, registered internal shield and crossbow atlas references at 4c9f2194b27b55ef240a3c41eeecdac30bf9cf35",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generated 25-pose actor from registered internal references only; exact lossless RGBA archived in five rows. Commercial release audit outstanding.",
+      "evidence": "docs/qa/act2_enemy_roles_batch2/README.md",
+      "files": {
+        "assets/pixel/units/act2_golden_harvest/road_firepot.webp.b64": "bd27e8ad99e6ef4135ad720e75a6bcda09f6fa32521f0b0b52e51227f0799ebf",
+        "assets/source_archive/act2_road_firepot_animation/attack.webp": "4ecac281dfcb2920af6c0073ff87bb8ea6bee67653479e0ff8d4a9c73b5fe538",
+        "assets/source_archive/act2_road_firepot_animation/death.webp": "85f0a649a0b4bf784c24d9b63130c898ec329dee2bdac28c46d016bdc67a3a0d",
+        "assets/source_archive/act2_road_firepot_animation/hit.webp": "4c0308761c1832238c031897425b1856d14ce7a00899c66a2006a44303ab5b41",
+        "assets/source_archive/act2_road_firepot_animation/idle.webp": "14ddc6f80e68345b57e722e8a531c513db600cbaa8a161d13b79312da603038d",
+        "assets/source_archive/act2_road_firepot_animation/walk.webp": "949d815bfebe424773957528d853ae22b7caef11af732fd6e79199f4745d1ebc",
+        "assets/source_archive/act2_road_firepot_animation/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "act2-road-banner-animation-pilot",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Act II second human role pilot, registered internal shield and crossbow atlas references at 4c9f2194b27b55ef240a3c41eeecdac30bf9cf35",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generated 25-pose actor from registered internal references only; exact lossless RGBA archived in five rows. Commercial release audit outstanding.",
+      "evidence": "docs/qa/act2_enemy_roles_batch2/README.md",
+      "files": {
+        "assets/pixel/units/act2_golden_harvest/road_banner.webp.b64": "1da9005172e911139ab160338792b60d1fcb34f9f79c5b21ed01435e650cf5c5",
+        "assets/source_archive/act2_road_banner_animation/attack.webp": "da0496b3b10f131ca2c4e73143f48851103fd78ac219c81467406a8c204bcfb7",
+        "assets/source_archive/act2_road_banner_animation/death.webp": "e5a95ca6e95abd5a3ce3ea861b30c0af45ad20e083cba9e6709b381db4bb9b33",
+        "assets/source_archive/act2_road_banner_animation/hit.webp": "f12212417fcabb84d9c775da705f24a9abad6d32df13d98e75ca61cb0bb3acf0",
+        "assets/source_archive/act2_road_banner_animation/idle.webp": "dcf78d45c2be7da6a1fc43f679fea73dc06122a7e2b671e4edd5cff42f6cb20e",
+        "assets/source_archive/act2_road_banner_animation/walk.webp": "40c8d79765fd2829339c867c09c08b57e038f4615a4cc43a78f3d357c5e848ab",
+        "assets/source_archive/act2_road_banner_animation/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
     }
   ],
   "release": {

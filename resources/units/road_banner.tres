@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+unit_name = "Знаменосец"
+visual_role = "road_banner"
+max_hp = 61.0
+damage = 7.0
+attack_interval = 1.45
+attack_range = 50.0
+minimum_range = 0.0
+splash_radius = 0.0
+splash_damage_multiplier = 0.0
+move_speed = 67.0
+body_radius = 21.0
+separation_padding = 10.0
+separation_strength = 120.0
+show_enemy_name = true

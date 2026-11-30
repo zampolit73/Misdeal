@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+unit_name = "Поджигатель"
+visual_role = "road_firepot"
+max_hp = 52.0
+damage = 12.0
+attack_interval = 2.1
+attack_range = 205.0
+minimum_range = 80.0
+splash_radius = 72.0
+splash_damage_multiplier = 0.55
+move_speed = 73.0
+body_radius = 21.0
+separation_padding = 10.0
+separation_strength = 120.0
+show_enemy_name = true

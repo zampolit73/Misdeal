@@ -18,6 +18,8 @@ const CUES := {
 	"attack_melee": ["blade", 105, 2, -7.0],
 	"attack_ranged": ["", 155, 2, -8.0],
 	"attack_magic": ["spell", 145, 2, -8.0],
+	# Clay pot burst reuses the existing compact impact; never a bow release.
+	"attack_firepot": ["spell-hit", 190, 2, -10.0],
 	"strong_magic": ["spell-heavy", 250, 4, -5.0],
 	"enemy_attack": ["skeleton-swing", 155, 2, -12.0],
 	"creature_attack": ["spell-hit", 195, 2, -11.0],
@@ -128,6 +130,8 @@ func _choose_voice(incoming_priority: int) -> int:
 
 
 func _get_attack_stream_key(role: String) -> String:
+	if role == "road_firepot":
+		return "attack_firepot"
 	if role in RANGED_ROLES:
 		return "attack_ranged"
 	if role in MAGIC_ROLES:

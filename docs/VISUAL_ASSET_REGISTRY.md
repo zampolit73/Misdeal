@@ -1,3 +1,7 @@
+## Акт II · 4 новые роли — пилот второй партии
+
+`assets/pixel/units/act2_golden_harvest/road_{trapper,cleaver,firepot,banner}.webp.b64`: 4 полных оригинальных атласа 576×480, 96×96, 25 кадров на роль (100), 5 пустых клеток, общая линия стоп y93, единый масштаб на роль. Исходные lossless RGBA-строки в `assets/source_archive/act2_road_*_animation/`, скрипт воспроизводимой упаковки `tools/art/pack_act2_living_roles.py`. Нативная визуальная приёмка открыта; точные арены и лица не изменены. [QA](qa/act2_enemy_roles_batch2/README.md).
+
 ## Акт II · Scout + Field Medic — подключены
 
 `assets/pixel/units/act2_golden_harvest/road_scout.webp.b64` — лёгкий дозорный с луком, колчаном и рогом; `road_field_medic.webp.b64` — лекарь с перевязочной сумкой и дубинкой. По 25 оригинальных кадров, атласы 576×480, клетки 96×96, общая линия стоп y93, 5 пустых клеток. `assets/source_archive/act2_road_{scout,field_medic}_animation/` — точные lossless RGBA-строки; `tools/art/pack_act2_living_roles.py` воспроизводит атлас. Точные прежние ресурсы подключены в полной F6-колоде №17/39/24, 50 кадров проверены; отдельная нативная визуальная приёмка впереди. [Происхождение и QA](qa/act2_enemy_roles_pilot/README.md).

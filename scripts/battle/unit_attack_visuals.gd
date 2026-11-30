@@ -15,6 +15,11 @@ static func spawn(role: String, canvas: Node, target_position: Vector2) -> void:
 		return
 
 	match role:
+		"road_firepot":
+			# Use the authentic impact event, not a delayed second damage source.
+			var floor_position := target_position + Vector2(0.0, FLOOR_Y)
+			_ring(canvas, floor_position, Color(0.91, 0.43, 0.17, 0.68), 72.0, 0.32, 1.0)
+			_ring(canvas, floor_position, Color(0.98, 0.72, 0.37, 0.74), 22.0, 0.20, 0.42)
 		"grave_bellkeeper":
 			# Bell's metallic resonance blooms across the ground.
 			var floor_position := target_position + Vector2(0.0, FLOOR_Y)

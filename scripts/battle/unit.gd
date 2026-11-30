@@ -2,7 +2,7 @@ class_name BattleUnit
 extends Node2D
 
 const COMBAT_SOUND := preload("res://scripts/battle/combat_audio.gd")
-const HUMAN_ENEMY_ROLES := ["royal_deserter_shield", "road_deserter_crossbow", "gart", "road_scout", "road_field_medic"]
+const HUMAN_ENEMY_ROLES := ["royal_deserter_shield", "road_deserter_crossbow", "gart", "road_scout", "road_field_medic", "road_trapper", "road_cleaver", "road_firepot", "road_banner"]
 const CREATURE_AUDIO_ROLES := ["ossuary_lamb", "drowned_hand", "unstable_homunculus", "jack"]
 const SKELETAL_STEP_ROLES := ["skeleton", "crypt_guard", "grave_bellkeeper", "road_sentinel",
 	"lantern_bearer", "lantern_archer", "funeral_priest", "pallbearer", "mute_magistrate", "ash_scrivener"]
@@ -929,6 +929,10 @@ func _find_nearest_enemy() -> BattleUnit:
 
 	return nearest
 
+func is_support_role() -> bool:
+	return support_heal_interval > 0.0 or visual_role == "road_banner"
+
+
 func _find_hunt_enemy() -> BattleUnit:
 	# All hunters evaluate support from the same party center, rather than
 	# separately choosing the closest of two bellkeepers and splitting damage.
@@ -959,7 +963,7 @@ func _find_hunt_enemy() -> BattleUnit:
 			continue
 
 		var rank: int = 2
-		if unit.support_heal_interval > 0.0:
+		if unit.is_support_role():
 			rank = 0
 		elif unit.minimum_range > 0.0:
 			rank = 1
@@ -1338,7 +1342,7 @@ func _finish_attack_feedback() -> void:
 
 func _get_attack_style() -> String:
 	match visual_role:
-		"ranger", "bone_archer", "road_deserter_crossbow", "road_scout":
+		"ranger", "bone_archer", "road_deserter_crossbow", "road_scout", "road_firepot":
 			return "ranged"
 		"mage", "grave_bellkeeper":
 			return "magic"
@@ -1433,7 +1437,7 @@ func _get_relic_strike_damage(victim: BattleUnit) -> float:
 		result *= whetstone.effect_value
 	var fletching := relic_effects.get("hunt_targets") as ArtifactData
 	if fletching != null and tactical_order == TACTICAL_ORDER_HUNT:
-		if victim.support_heal_interval > 0.0 or victim.visual_role in COMBAT_SOUND.RANGED_ROLES:
+		if victim.is_support_role() or victim.visual_role in COMBAT_SOUND.RANGED_ROLES or victim.visual_role == "road_firepot":
 			result *= fletching.effect_value
 	if starting_style == "shadow_hunter" and tactical_order == TACTICAL_ORDER_HUNT and victim.hp <= victim.max_hp * 0.50:
 		result *= 1.12
@@ -1767,7 +1771,7 @@ func _draw() -> void:
 		draw_circle(Vector2.ZERO, ring_radius + 11.0, Color(boss_color.r, boss_color.g, boss_color.b, 0.06 + pulse * 0.05))
 		draw_arc(Vector2.ZERO, ring_radius + 6.0, 0.0, TAU, 40, boss_color, 3.0)
 		draw_arc(Vector2.ZERO, ring_radius + 12.0, 0.0, TAU, 40, Color(boss_color.r, boss_color.g, boss_color.b, 0.34), 1.5)
-	elif support_heal_interval > 0.0:
+	elif is_support_role():
 		draw_arc(Vector2.ZERO, ring_radius + 5.0, 0.0, TAU, 36, Color(0.34, 0.90, 0.62, 0.82), 2.0)
 	elif visual_role == "crypt_guard":
 		draw_arc(Vector2.ZERO, ring_radius + 5.0, 0.0, TAU, 36, Color(0.92, 0.58, 0.20, 0.82), 2.0)

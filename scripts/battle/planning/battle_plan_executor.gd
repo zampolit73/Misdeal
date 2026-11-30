@@ -134,7 +134,7 @@ func choose_target(current: BattleUnit) -> BattleUnit:
 			match str(orders[index].priority):
 				"weakest": candidate_score=node.hp
 				"farthest": candidate_score=-distance
-				"support": candidate_score=0.0 if node.support_heal_interval>0 else (1.0 if node.minimum_range>0 or node.attack_range>=100 else 2.0)
+				"support": candidate_score=0.0 if node.is_support_role() else (1.0 if node.minimum_range>0 or node.attack_range>=100 else 2.0)
 			if candidate_score<score or (is_equal_approx(candidate_score,score) and distance<best_distance):
 				score=candidate_score
 				best_distance=distance
