@@ -379,6 +379,7 @@
   },
   {
     "id": "act2_hunter_shelter",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_hunter_shelter.webp",
     "title": "Охотничий навес",
     "description": "Навес вместит отряд или семью, которая идёт без припасов.",
     "tier": 1,
@@ -401,6 +402,7 @@
   },
   {
     "id": "act2_no_banners_fire",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_no_banners_fire.webp",
     "title": "Костёр без знамён",
     "description": "Двое бывших солдат хотят уйти из шайки Гарта.",
     "tier": 1,
@@ -431,6 +433,7 @@
   },
   {
     "id": "act2_white_dust",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_white_dust.webp",
     "title": "Белая пыль",
     "description": "Стрелок держит прямой подъём. Щитоносец прикрыл обход под уступом.",
     "tier": 1,
@@ -444,6 +447,7 @@
   },
   {
     "id": "act2_debt_board",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_debt_board.webp",
     "title": "Долговая доска",
     "description": "Люди Гарта записывают поборы напротив домов.",
     "tier": 1,

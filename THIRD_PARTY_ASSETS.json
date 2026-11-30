@@ -1113,6 +1113,25 @@
         "docs/qa/act2_southern_road_deck/red_sails_batch_3/white_dust.webp": "6d7d9f41b3e135f6d03dc189e424e46ecdf13d5c0e13e6fdf710ea5bbf9165e0",
         "docs/qa/act2_southern_road_deck/red_sails_batch_3/debt_board.webp": "ee44d419b4e4b77bb873e090ce33c3833fad28a08ed7d67f98fa5d8970be7580"
       }
+    },
+    {
+      "id": "act2-red-sails-third-approved-card-faces",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Approved 20A / 21B / 22A / 23B from 30c4724bf1a2356f21e8e76631aecfda95be7c56; exact lossless panels",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Lossless crops of previously registered original Red Sails D168 sheets (act2-red-sails-third-card-options); exact decoded RGB verified, no new generation or external reference. Existing commercial release audit remains outstanding.",
+      "evidence": "docs/qa/act2_southern_road_deck/red_sails_batch_3/README.md",
+      "files": {
+        "assets/pixel/act2_southern_road/cards/act2_hunter_shelter.webp": "9fa405807633ac430a7e8a90af27a7c4eada3894f6b54602b9795a4c1b1d781b",
+        "assets/pixel/act2_southern_road/cards/act2_no_banners_fire.webp": "51916e9ab77e7d5db6047c41766a81d815e7a0bbd49ec6074cf4c3281705be75",
+        "assets/pixel/act2_southern_road/cards/act2_white_dust.webp": "156eb74e82d6bf38695d64defdf6cd7922a49a4349bd81efb9b167682da03c5f",
+        "assets/pixel/act2_southern_road/cards/act2_debt_board.webp": "d123f0e744bc5cfee93aefe92dbbc6e7f4b0f2fa13cc66c890fec1b0ea4e0ba7"
+      }
     }
   ],
   "release": {
