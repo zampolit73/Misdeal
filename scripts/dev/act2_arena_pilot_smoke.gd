@@ -4,6 +4,8 @@ extends SceneTree
 const SCENES := ["res://scenes/dev/act2_arena_pilot.tscn", "res://scenes/dev/act2_arena_mills_pilot.tscn"]
 const PILOT := "res://scripts/dev/act2_arena_pilot_battle.gd"
 const DECK := "res://scripts/dev/act2_deck_battle.gd"
+# Authored at the native 1280×720 Battle canvas, not UnitsLayer-local origins.
+const SCREEN_BOOT_BAND := Rect2(130, 442, 1060, 132)
 var checks := 0
 var failures := 0
 
@@ -58,12 +60,25 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 			_check(b.units.size() == count + original.enemy_unit_paths.size(), "complete roster")
 			var floor: Rect2 = pilot.CANDIDATE_ARENAS[id].floor if pilot.CANDIDATE_ARENAS.has(id) else pilot.PILOT_FLOOR
 			_check(b._get_combat_bounds() == floor, "continuous floor")
+			var units_to_canvas: Transform2D = b.units_layer.get_global_transform_with_canvas()
+			var contact_offset := Vector2(0, BattleUnit.FLOOR_CONTACT_Y)
+			var boot_band := Rect2(units_to_canvas * (floor.position + contact_offset), units_to_canvas.basis_xform(floor.size))
+			_check(boot_band.is_equal_approx(SCREEN_BOOT_BAND), "same native screen boot band")
+			_check(b._get_placement_regions() == [b.PLAYER_PLACEMENT_BOUNDS.intersection(floor)], "same native deployment")
 			_check(deck.APPROVED_ARENAS.has(id) == (host.review_batch == 1), "only accepted candidates route to full deck")
 			for region in b._get_placement_regions():
 				_check(floor.encloses(region), "placement on floor")
 			var enemies: Array[BattleUnit] = []
 			for actor in b.units:
-				_check(floor.has_point(actor.position), "spawn feet in floor: " + actor.visual_role)
+				_check(floor.has_point(actor.position), "spawn origin in floor: " + actor.visual_role)
+				var boot: Vector2 = actor.get_global_transform_with_canvas() * contact_offset
+				var sprite: Sprite2D = actor.art_sprite
+				var sprite_transform := sprite.get_global_transform_with_canvas()
+				var sprite_sole := sprite_transform * Vector2(0, actor.get_animation_sole_y() + sprite.get_rect().position.y)
+				_check(SCREEN_BOOT_BAND.grow(1.0).has_point(sprite_sole), "visible spawn soles on painted floor")
+				_check(absf(sprite_sole.y - boot.y) <= 1.0, "sprite sole contact matches actor contact")
+				var ink_height: float = sprite.texture.get_image().get_used_rect().size.y * sprite_transform.y.length()
+				_check(ink_height >= 90.0 and ink_height <= 125.0, "preserve native human sprite height")
 				if actor.team == 1:
 					enemies.append(actor)
 					_check(actor.uses_polished_enemy_art, "existing human atlas")
@@ -84,9 +99,9 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 						b.fight_button.pressed.emit()
 					await process_frame
 					for actor in b.units:
-						if actor.alive and not floor.grow(1.0).has_point(actor.position):
+						if actor.alive and not SCREEN_BOOT_BAND.grow(1.0).has_point(actor.get_global_transform_with_canvas() * contact_offset):
 							all_feet_inside = false
-				_check(all_feet_inside, "live actor feet remain in floor throughout combat")
+				_check(all_feet_inside, "live actor ground contacts remain in screen boot band throughout combat")
 				if original.has_second_wave():
 					_check(wave_seen and b.battle_wave_index == 2, "actual intermission and second wave")
 					_check(b.encounter.second_wave_unit_paths == original.second_wave_unit_paths, "original wave roster")

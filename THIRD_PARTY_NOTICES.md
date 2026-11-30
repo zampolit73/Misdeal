@@ -177,3 +177,7 @@ Six new local cinematic Mage poses for the two recruitment outcomes, built-in Im
 ## Project-origin mill district arena pilots
 
 `act2-southern-road-arena-mills-pilot`: Misdeal project / OpenAI ImageGen, 2026-11-30, three new original background plates from registered internal card and camera references only. [Provenance](docs/qa/act2_arena_mills_pilot/README.md). Not commercial release clearance.
+
+## Human-scale mill arena revision — act2-mill-arena-scale-v2
+
+Misdeal project / OpenAI ImageGen. Three new original candidate battle backgrounds based on exact internal cards and measured native actor/camera reference; no baked sprites, UI or external assets. [Source and QA](docs/qa/act2_arena_mills_pilot/scale_v2.md). Original plates preserved; commercial release audit outstanding.

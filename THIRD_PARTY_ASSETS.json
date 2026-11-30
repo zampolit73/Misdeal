@@ -1360,6 +1360,24 @@
         "assets/pixel/battle/arenas/act2_southern_road/flour_on_boots.webp": "363b842df3b0820efaaa2cf81c26369ab4a67f8a6c35d413ca9af3918550f3ba",
         "assets/pixel/battle/arenas/act2_southern_road/water_gate.webp": "87df54a0795fece68879564a6e6f2663fd192bc1976a41a178e318bf9273d769"
       }
+    },
+    {
+      "id": "act2-mill-arena-scale-v2",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Human-scale redraw of mill candidate 12/13/15 from exact accepted cards and actual native Misdeal actor/camera reference at 262e6fb0826fda2b82500bc400722b78e73d00a2",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generated backgrounds from already registered internal Misdeal cards and the accepted native Battle camera/actor frames only; no external assets. Actual sprite frames are scale reference only and not baked into art. Exact source PNG and runtime hashes recorded; commercial release audit remains outstanding.",
+      "evidence": "docs/qa/act2_arena_mills_pilot/scale_v2.md",
+      "files": {
+        "assets/pixel/battle/arenas/act2_southern_road/mill_channel_scale_v2.webp": "6df5347a24589e04ed844a0576b4316eff796c513944084ef331cbb0a0791a67",
+        "assets/pixel/battle/arenas/act2_southern_road/flour_on_boots_scale_v2.webp": "030fbbc6d7880cc6bb432bd7ac33690b02ce76a352a3c07072db13277b0781db",
+        "assets/pixel/battle/arenas/act2_southern_road/water_gate_scale_v2.webp": "a1a12296dd807d9da972b2aac7b5dac2f1f8477d39dc36670ddbe9661c91038a"
+      }
     }
   ],
   "release": {

@@ -5,9 +5,9 @@ const PILOT_PLATES := {
 	"act2_sack_under_canvas": "res://assets/pixel/battle/arenas/act2_southern_road/sack_under_canvas.webp",
 	"act2_broken_signpost": "res://assets/pixel/battle/arenas/act2_southern_road/broken_signpost.webp",
 	"act2_night_collectors": "res://assets/pixel/battle/arenas/act2_southern_road/night_collectors.webp",
-	"act2_mill_channel": "res://assets/pixel/battle/arenas/act2_southern_road/mill_channel.webp",
-	"act2_flour_on_boots": "res://assets/pixel/battle/arenas/act2_southern_road/flour_on_boots.webp",
-	"act2_water_gate": "res://assets/pixel/battle/arenas/act2_southern_road/water_gate.webp",
+	"act2_mill_channel": "res://assets/pixel/battle/arenas/act2_southern_road/mill_channel_scale_v2.webp",
+	"act2_flour_on_boots": "res://assets/pixel/battle/arenas/act2_southern_road/flour_on_boots_scale_v2.webp",
+	"act2_water_gate": "res://assets/pixel/battle/arenas/act2_southern_road/water_gate_scale_v2.webp",
 }
 # Retain the existing isolated review route with exactly the accepted floor.
 # The full deck now owns the same art/floor contract; this preview no longer
@@ -15,12 +15,14 @@ const PILOT_PLATES := {
 const PILOT_FLOOR := Rect2(110, 310, 1060, 132)
 
 
-# The mill landscapes have a lower horizon. Translate the same-height walkable
-# strip and deployment region down onto dry gravel or intact floorboards.
+# Scale revision: paint the dry floor to the accepted native boot band, not
+# the local unit origins. UnitsLayer (20,96) + FLOOR_CONTACT_Y (36) shifts
+# PILOT_FLOOR to visible boot positions x=130..1190, y=442..574.
+# Inherit the existing placement and sprite scale; never resize the actors.
 const CANDIDATE_ARENAS := {
-	"act2_mill_channel": {"plate": PILOT_PLATES["act2_mill_channel"], "floor": Rect2(110, 385, 1060, 132), "placement": Rect2(140, 391, 395, 124)},
-	"act2_flour_on_boots": {"plate": PILOT_PLATES["act2_flour_on_boots"], "floor": Rect2(110, 410, 1060, 132), "placement": Rect2(140, 416, 395, 124)},
-	"act2_water_gate": {"plate": PILOT_PLATES["act2_water_gate"], "floor": Rect2(110, 390, 1060, 132), "placement": Rect2(140, 396, 395, 124)},
+	"act2_mill_channel": {"plate": PILOT_PLATES["act2_mill_channel"], "floor": PILOT_FLOOR},
+	"act2_flour_on_boots": {"plate": PILOT_PLATES["act2_flour_on_boots"], "floor": PILOT_FLOOR},
+	"act2_water_gate": {"plate": PILOT_PLATES["act2_water_gate"], "floor": PILOT_FLOOR},
 }
 
 func _arena_profile() -> Dictionary:

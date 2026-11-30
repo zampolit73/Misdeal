@@ -1,5 +1,7 @@
 # Act II · Southern Road Arenas 1.1 — mill district
 
+**Historical first version** — native player review requested human-scale correction. The active isolated F6 now uses the [scale revision 1.2](scale_v2.md); the following retains 1.1 provenance and historical QA, not current profiles.
+
 F6: `scenes/dev/act2_arena_mills_pilot.tscn` (shared pilot selector, batch 2). Cards #12, #13, #15 remain candidate profiles only in the derived pilot Battle; the normal deck includes only the already-native-approved #3/4/8, in addition to native #2/29/30. Current hero and enemy atlases, formations, counts, wave order, HP, rewards, objectives and approved card art preserved. #15 retains two actual waves, not two fake units in an illustration. The background route and water are scenery; all feet use one intact strip on near platform/ground. No new navigation or water mechanics.
 
 ## Provenance
