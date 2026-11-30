@@ -1132,6 +1132,24 @@
         "assets/pixel/act2_southern_road/cards/act2_white_dust.webp": "156eb74e82d6bf38695d64defdf6cd7922a49a4349bd81efb9b167682da03c5f",
         "assets/pixel/act2_southern_road/cards/act2_debt_board.webp": "d123f0e744bc5cfee93aefe92dbbc6e7f4b0f2fa13cc66c890fec1b0ea4e0ba7"
       }
+    },
+    {
+      "id": "act2-red-sails-final-card-options",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "2026-11-30 Red Sails card options 24–26, three exact lossless D168 sheets",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original text-only project prompts, new unnamed people and places. No external references or assets imported. Exact PNG and lossless WebP hashes, prompt and provenance recorded; not approved for runtime or legal release.",
+      "evidence": "docs/qa/act2_southern_road_deck/red_sails_batch_4/README.md",
+      "files": {
+        "docs/qa/act2_southern_road_deck/red_sails_batch_4/three_stone_knocks.webp": "7ccbb9e3ae443d51e4b57cb6e032576d1640fe5868d0654cf82027ac065d0963",
+        "docs/qa/act2_southern_road_deck/red_sails_batch_4/marked_contractor.webp": "2d135bc82187997509ac53e464b53815a70c0771714cb9c9af15720f3bc9d46e",
+        "docs/qa/act2_southern_road_deck/red_sails_batch_4/salt_for_flour.webp": "cbb6fb5fad071c5c79e81b08e5d7775a2b75ccc96f73880908df4a6ed45aba8f"
+      }
     }
   ],
   "release": {
