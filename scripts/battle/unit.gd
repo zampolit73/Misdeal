@@ -2,7 +2,7 @@ class_name BattleUnit
 extends Node2D
 
 const COMBAT_SOUND := preload("res://scripts/battle/combat_audio.gd")
-const HUMAN_ENEMY_ROLES := ["royal_deserter_shield", "road_deserter_crossbow", "gart", "road_scout", "road_field_medic", "road_trapper", "road_cleaver", "road_firepot", "road_banner"]
+const HUMAN_ENEMY_ROLES := ["royal_deserter_shield", "road_deserter_crossbow", "gart", "road_scout", "road_field_medic", "road_trapper", "road_cleaver", "road_firepot", "road_banner", "road_spearman", "road_cutthroat"]
 const CREATURE_AUDIO_ROLES := ["ossuary_lamb", "drowned_hand", "unstable_homunculus", "jack"]
 const SKELETAL_STEP_ROLES := ["skeleton", "crypt_guard", "grave_bellkeeper", "road_sentinel",
 	"lantern_bearer", "lantern_archer", "funeral_priest", "pallbearer", "mute_magistrate", "ash_scrivener"]
@@ -62,6 +62,8 @@ const HERO_ROLE_VISUAL_SCALES := {
 }
 const ENEMY_DISPLAY_SCALE := 1.25
 const ENEMY_ROLE_VISUAL_SCALES := {
+	# Wider spear pose needs a smaller atlas scale, not a shorter human.
+	"road_spearman": 1.16,
 	"skeleton": 1.081,
 	"bone_archer": 1.005,
 	"bone_thrall": 1.049,
@@ -671,6 +673,8 @@ func _process(delta: float) -> void:
 	var should_refresh_target := not _is_valid_target(target)
 	if plan_executor==null and team == 0 and tactical_order != TACTICAL_ORDER_ASSAULT and target_refresh_cooldown <= 0.0:
 		should_refresh_target = true
+	if team == 1 and visual_role == "road_cutthroat" and target_refresh_cooldown <= 0.0:
+		should_refresh_target = true
 
 	if should_refresh_target:
 		target = plan_executor.choose_target(target) if plan_executor!=null else _find_preferred_enemy()
@@ -899,6 +903,8 @@ func _is_valid_target(candidate: Variant) -> bool:
 func _find_preferred_enemy() -> BattleUnit:
 	if team == 1 and visual_role == "ossuary_lamb" and shepherd_rush_speed_multiplier > 1.0 and _is_valid_target(shepherd_rush_target):
 		return shepherd_rush_target
+	if team == 1 and visual_role == "road_cutthroat":
+		return _find_cutthroat_target()
 	if team != 0:
 		return _find_nearest_enemy()
 
@@ -909,6 +915,31 @@ func _find_preferred_enemy() -> BattleUnit:
 			return _find_formation_enemy()
 		_:
 			return _find_nearest_enemy()
+
+# Cutthroat: pursue the nearest ranged hero, unless a Knight has actually
+# closed to intercept. Uses native movement, collision and damage; no teleport.
+func _find_cutthroat_target() -> BattleUnit:
+	var ranged_hero: BattleUnit
+	var guard: BattleUnit
+	var ranged_distance := INF
+	var guard_distance := 100.0 * 100.0
+	for node in get_tree().get_nodes_in_group("combat_units"):
+		var unit := node as BattleUnit
+		if unit == null or not _is_valid_target(unit) or unit.team != 0:
+			continue
+		var distance := global_position.distance_squared_to(unit.global_position)
+		if unit.visual_role == "knight" and distance <= guard_distance:
+			guard = unit
+			guard_distance = distance
+		elif unit.visual_role in ["ranger", "mage"] and distance < ranged_distance:
+			ranged_hero = unit
+			ranged_distance = distance
+	if is_instance_valid(guard):
+		return guard
+	if is_instance_valid(ranged_hero):
+		return ranged_hero
+	return _find_nearest_enemy()
+
 
 func _find_nearest_enemy() -> BattleUnit:
 	var nearest: BattleUnit = null

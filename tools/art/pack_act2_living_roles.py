@@ -20,7 +20,8 @@ OUTPUT = ROOT / "assets/pixel/units/act2_golden_harvest"
 CLIPS = (("idle", 4), ("walk", 6), ("attack", 6), ("hit", 3), ("death", 6))
 SCALES = {"road_scout": .38, "road_field_medic": .39,
           "road_trapper": .40, "road_cleaver": .395,
-          "road_banner": .395, "road_firepot": .40}
+          "road_banner": .395, "road_firepot": .40,
+          "road_spearman": .35, "road_cutthroat": .40}
 
 
 def digest(data):

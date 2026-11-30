@@ -213,3 +213,7 @@ Misdeal project / OpenAI ImageGen. Two original 25-pose human actor atlases, exa
 ## Act II — four living enemy role candidates
 
 Misdeal project / OpenAI ImageGen, 2026-11-30. Four original 25-pose actor atlases (trapper, cleaver, firepot, banner), exact lossless source rows, registered internal reference art only, PROJECT-ORIGIN. [Provenance and QA](docs/qa/act2_enemy_roles_batch2/README.md). Commercial release audit outstanding.
+
+## Act II — spear and cutthroat diversity
+
+Misdeal project / OpenAI ImageGen, 2026-11-30. Two original 25-pose human actor atlases, lossless source rows, registered internal cleaver and scout reference art only, PROJECT-ORIGIN. [Provenance and QA](docs/qa/act2_enemy_diversity/README.md). Commercial release audit outstanding.

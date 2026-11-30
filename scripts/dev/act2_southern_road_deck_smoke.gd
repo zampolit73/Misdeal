@@ -23,6 +23,7 @@ func _run() -> void:
 	var cards: Array = RUN.CATALOG.data
 	var identifiers := {}
 	var battles := 0
+	var special_fights := 0
 	_check(cards.size() == 45, "45 regular cards")
 	for card in cards:
 		_check(not identifiers.has(card.id) and int(card.tier) == (int(card.number) - 1) / 15, "unique id and proper tier: " + card.id)
@@ -30,6 +31,11 @@ func _run() -> void:
 		_check(not state.CARD_PATHS.has(card.id), "Act I has no new card: " + card.id)
 		if card.has("fight"):
 			battles += 1
+			var tokens := str(card.fight.pattern) + str(card.fight.get("wave", ""))
+			for token in tokens:
+				if token not in ["s", "c"]:
+					special_fights += 1
+					break
 			_validate_encounter(card)
 			continue
 		for option in card.options:
@@ -45,6 +51,7 @@ func _run() -> void:
 			_check(not summary.is_empty() and state.has_event_outcome(card.id), card.id + "/" + option.id)
 			_check(model.resolve_event(state, option.id).is_empty() and model.history.size() == 1, "choice commits once")
 	_check(battles == 21, "21 actual encounter entries")
+	_check(special_fights == 14, "14 of 21 cards now use special living roles")
 	_check_links(model, state)
 
 	var seen := {}
@@ -265,6 +272,20 @@ func _verify_approved_arenas(host: Control) -> void:
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD]) and b.encounter.second_wave_unit_paths == PackedStringArray([deck.FIREPOT]) and b.encounter.second_wave_hint.contains("горшки"), "ordinary deck firepot reserve and counterplay")
 		elif card.id == "act2_two_captains_yard":
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD, deck.BANNER]) and b.encounter.second_wave_unit_paths == PackedStringArray([deck.CROSSBOW, deck.CROSSBOW]) and is_instance_valid(b.banner_actor) and b.banner_actor.uses_polished_enemy_art and b.banner_actor.is_support_role(), "ordinary deck banner and unchanged reserve")
+		elif card.id == "act2_broken_signpost":
+			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CROSSBOW, deck.SPEARMAN]) and b.role_notice.text.contains("КОПЕЙЩИК"), "ordinary deck crossbow and spear")
+		elif card.id == "act2_night_collectors":
+			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CUTTHROAT, deck.SHIELD]) and b.objective_actor.visual_role == "royal_deserter_shield" and b.role_notice.text.contains("ГОЛОВОРЕЗ"), "ordinary deck cutthroat preserves runner")
+		elif card.id == "act2_water_gate":
+			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SPEARMAN]) and b.encounter.second_wave_unit_paths == PackedStringArray([deck.CROSSBOW]), "ordinary deck spear with unchanged reserve")
+		elif card.id == "act2_convoy_in_ditch":
+			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CLEAVER, deck.SHIELD]) and b.objective_actor.visual_role == "royal_deserter_shield", "ordinary deck cleaver preserves carrier")
+		elif card.id == "act2_sealed_granary":
+			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD, deck.MEDIC]) and b.role_notice.text.contains("ЛЕКАРЬ"), "ordinary deck shield and medic")
+		elif card.id == "act2_guard_change":
+			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CROSSBOW, deck.BANNER]) and b.encounter.alternate_enemy_positions.size() == 2 and is_instance_valid(b.banner_actor), "ordinary deck banner with both formations")
+		elif card.id == "act2_false_pass":
+			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CROSSBOW, deck.CUTTHROAT]) and b.role_notice.text.contains("ГОЛОВОРЕЗ"), "ordinary deck crossbow and cutthroat")
 		else:
 			_check(not is_instance_valid(b.role_notice) and not is_instance_valid(b.trap_marker) and not is_instance_valid(b.banner_actor), "no extra role effects in unrelated ordinary encounters")
 		if card.fight.has("target"):
@@ -298,16 +319,20 @@ func _validate_encounter(card: Dictionary) -> void:
 		var expected_roles: Array[String] = ["royal_deserter_shield", "road_deserter_crossbow"]
 		if card.id in ["act2_watchtower_whistle", "act2_signal_horn"]:
 			expected_roles.append("road_scout")
-		elif card.id == "act2_three_stone_knocks":
+		elif card.id in ["act2_three_stone_knocks", "act2_sealed_granary"]:
 			expected_roles.append("road_field_medic")
-		elif card.id == "act2_sack_under_canvas":
+		elif card.id in ["act2_sack_under_canvas", "act2_convoy_in_ditch"]:
 			expected_roles.append("road_cleaver")
 		elif card.id == "act2_snare_on_trail":
 			expected_roles.append("road_trapper")
 		elif card.id == "act2_burning_hay":
 			expected_roles.append("road_firepot")
-		elif card.id == "act2_two_captains_yard":
+		elif card.id in ["act2_two_captains_yard", "act2_guard_change"]:
 			expected_roles.append("road_banner")
+		elif card.id in ["act2_broken_signpost", "act2_water_gate"]:
+			expected_roles.append("road_spearman")
+		elif card.id in ["act2_night_collectors", "act2_false_pass"]:
+			expected_roles.append("road_cutthroat")
 		_check(unit != null and unit.visual_role in expected_roles, "living actor on scoped card " + card.id)
 	battle.free()
 

@@ -1620,6 +1620,50 @@
         "assets/source_archive/act2_road_banner_animation/walk.webp": "40c8d79765fd2829339c867c09c08b57e038f4615a4cc43a78f3d357c5e848ab",
         "assets/source_archive/act2_road_banner_animation/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
+    },
+    {
+      "id": "act2-road-spearman-animation-diversity",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Act II diversity, internal cleaver and scout atlas references at a2661f497679cdd6440825cfca30b1579ae58c33",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original 25-pose generated actor using only registered internal references; exact RGBA archived in five lossless rows. Commercial release audit outstanding.",
+      "evidence": "docs/qa/act2_enemy_diversity/README.md",
+      "files": {
+        "assets/pixel/units/act2_golden_harvest/road_spearman.webp.b64": "2348027cd77aa1e692873301b4529f5d74cded0179f3a363cd04912a069d22a5",
+        "assets/source_archive/act2_road_spearman_animation/attack.webp": "3b94a31acc8e0fcd0c0a7a99d2c917bfc673c09325836ac6b4c80b60a201868f",
+        "assets/source_archive/act2_road_spearman_animation/death.webp": "118cbc5aed25257911d61286d480079023674f9dcef8760cf119207a211f9e72",
+        "assets/source_archive/act2_road_spearman_animation/hit.webp": "f77b28374d1689b0e82c7b8899d3ccd419e9569a9baf81d6086cfd00efd06519",
+        "assets/source_archive/act2_road_spearman_animation/idle.webp": "55c84b9f2ff931c680dbccb07cff7b99582ac1ebcf11586e5ce7ad64ed0d062f",
+        "assets/source_archive/act2_road_spearman_animation/walk.webp": "7c10d5bc7e3c329f1207ec859ff2f3d5157f205e341832677265a3380fcaa042",
+        "assets/source_archive/act2_road_spearman_animation/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "act2-road-cutthroat-animation-diversity",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Act II diversity, internal cleaver and scout atlas references at a2661f497679cdd6440825cfca30b1579ae58c33",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original 25-pose generated actor using only registered internal references; exact RGBA archived in five lossless rows. Commercial release audit outstanding.",
+      "evidence": "docs/qa/act2_enemy_diversity/README.md",
+      "files": {
+        "assets/pixel/units/act2_golden_harvest/road_cutthroat.webp.b64": "d237cd0a097e1c6bd92be33e01461a4494d3450ce3ccd5b396208dd59b082143",
+        "assets/source_archive/act2_road_cutthroat_animation/attack.webp": "eb13606b790ac3f6435e78e3647ad6b2123fed61813896c479746357b64486db",
+        "assets/source_archive/act2_road_cutthroat_animation/death.webp": "a7e05d554ffda3b949eb3eeff689fe346f914c3652eadd328024b68d3ee8c0ae",
+        "assets/source_archive/act2_road_cutthroat_animation/hit.webp": "e3b5ff577c535fafaaef5c2fb0c935609921e4174a6543259ff636e78d24ceb4",
+        "assets/source_archive/act2_road_cutthroat_animation/idle.webp": "54c0d70474b1ac9b068402658f9658a0ffd45b54976ea5d68f895e3e2bd39910",
+        "assets/source_archive/act2_road_cutthroat_animation/walk.webp": "1d8e1d6ad3f2f906db0f87edbe72c34e37e9e50effed5244ba85c520adc9e177",
+        "assets/source_archive/act2_road_cutthroat_animation/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
     }
   ],
   "release": {

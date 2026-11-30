@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+unit_name = "Головорез"
+visual_role = "road_cutthroat"
+max_hp = 48.0
+damage = 9.0
+attack_interval = 1.05
+attack_range = 45.0
+minimum_range = 0.0
+move_speed = 112.0
+body_radius = 21.0
+separation_padding = 10.0
+separation_strength = 120.0
+show_enemy_name = true

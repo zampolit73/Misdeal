@@ -1,3 +1,7 @@
+## Акт II · копейщик и головорез — в полной F6-колоде
+
+`assets/pixel/units/act2_golden_harvest/road_{spearman,cutthroat}.webp.b64`: 2 полных оригинальных атласа 576×480/96×96, 25 уникальных кадров на роль, 5 пустых клеток, стопы y93. Lossless источники в `assets/source_archive/act2_road_{spearman,cutthroat}_animation/`; воспроизводимая упаковка, копейщик scale .35 + native art multiplier 1.16 для длинного оружия (рост 92.8–98.6 px), головорез .40 (95–100 px). Слоты №4/15 и №8/43. Без изменения коллизий/утверждённых ресурсов. Нативная приёмка открыта. [QA и происхождение](qa/act2_enemy_diversity/README.md).
+
 ## Акт II · 4 новые роли — подключены в полной F6-колоде
 
 `assets/pixel/units/act2_golden_harvest/road_{trapper,cleaver,firepot,banner}.webp.b64`: 4 полных оригинальных атласа 576×480, 96×96, 25 кадров на роль (100), 5 пустых клеток, общая линия стоп y93, единый масштаб на роль. Исходные lossless RGBA-строки в `assets/source_archive/act2_road_*_animation/`, скрипт воспроизводимой упаковки `tools/art/pack_act2_living_roles.py`. Точные прежние ресурсы подключены в полной F6-колоде №3/18/35/44; нативная визуальная приёмка открыта, арены и лица не изменены. [QA](qa/act2_enemy_roles_batch2/README.md).

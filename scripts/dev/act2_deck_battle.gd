@@ -11,6 +11,8 @@ const TRAPPER := "res://resources/units/road_trapper.tres"
 const CLEAVER := "res://resources/units/road_cleaver.tres"
 const FIREPOT := "res://resources/units/road_firepot.tres"
 const BANNER := "res://resources/units/road_banner.tres"
+const SPEARMAN := "res://resources/units/road_spearman.tres"
+const CUTTHROAT := "res://resources/units/road_cutthroat.tres"
 const TRAP_CENTER := Vector2(645, 375)
 const TRAP_HALF_WIDTH := 60.0
 const TRAP_HALF_HEIGHT := 26.0
@@ -87,7 +89,7 @@ func _load_selected_encounter() -> EncounterData:
 	data.enemy_positions = PackedVector2Array(FORMATIONS[int(fight.formation)].slice(0, fight.pattern.length()))
 	if fight.get("alternate", false):
 		data.alternate_enemy_positions = PackedVector2Array(FORMATIONS[2].slice(0, fight.pattern.length()))
-		data.alternate_formation_hint = "Стрелок выходит с ближней стороны, заслон держит дальнюю."
+		data.alternate_formation_hint = "Стрелок выходит с ближней стороны, знаменосец меняет позицию." if BANNER in data.enemy_unit_paths else "Стрелок выходит с ближней стороны, заслон держит дальнюю."
 	if fight.has("target"):
 		var index := int(fight.target)
 		data.enemy_names[index] = "Дозорный" if data.enemy_unit_paths[index] == SCOUT or fight.get("quiet_wave", false) else "Бегущий налётчик"
@@ -122,6 +124,8 @@ func _paths(pattern: String) -> Array[String]:
 			"k": paths.append(CLEAVER)
 			"f": paths.append(FIREPOT)
 			"b": paths.append(BANNER)
+			"p": paths.append(SPEARMAN)
+			"d": paths.append(CUTTHROAT)
 			"g": paths.append(GART_UNIT)
 			_: paths.append(SHIELD)
 	return paths
@@ -129,7 +133,7 @@ func _paths(pattern: String) -> Array[String]:
 func _names(pattern: String) -> Array[String]:
 	var names: Array[String] = []
 	for token in pattern:
-		names.append({"c": "Арбалетчик", "s": "Щитоносец", "g": "Гарт", "a": "Дозорный", "m": "Полевой лекарь", "t": "Ловчий", "k": "Рубака", "f": "Поджигатель", "b": "Знаменосец"}.get(token, "Налётчик"))
+		names.append({"c": "Арбалетчик", "s": "Щитоносец", "g": "Гарт", "a": "Дозорный", "m": "Полевой лекарь", "t": "Ловчий", "k": "Рубака", "f": "Поджигатель", "b": "Знаменосец", "p": "Копейщик", "d": "Головорез"}.get(token, "Налётчик"))
 	return names
 
 func _arena_profile() -> Dictionary:
@@ -200,10 +204,10 @@ func _ready() -> void:
 
 func _setup_role_notice() -> void:
 	var paths := encounter.enemy_unit_paths
-	if TRAPPER not in paths and CLEAVER not in paths and BANNER not in paths and FIREPOT not in encounter.second_wave_unit_paths:
+	if TRAPPER not in paths and CLEAVER not in paths and BANNER not in paths and SPEARMAN not in paths and CUTTHROAT not in paths and MEDIC not in paths and FIREPOT not in encounter.second_wave_unit_paths:
 		return
 	role_notice = Label.new()
-	role_notice.position = Vector2(25, 130)
+	role_notice.position = Vector2(25, 156 if road_card.fight.has("target") else 130)
 	role_notice.size = Vector2(750, 40)
 	role_notice.z_index = 15
 	role_notice.add_theme_color_override("font_color", Color("f4d8ab"))
@@ -217,6 +221,12 @@ func _setup_role_notice() -> void:
 		role_notice.text = "РУБАКА · сильный одиночный удар; держите его у рыцаря."
 	elif FIREPOT in encounter.second_wave_unit_paths:
 		role_notice.text = "ПОДЖИГАТЕЛЬ В РЕЗЕРВЕ · рассредоточьте отряд."
+	elif SPEARMAN in paths:
+		role_notice.text = "КОПЕЙЩИК · держит дистанцию; используйте дальний урон."
+	elif CUTTHROAT in paths:
+		role_notice.text = "ГОЛОВОРЕЗ · ищет стрелка или мага; перехватите рыцарем."
+	elif MEDIC in paths:
+		role_notice.text = "ЛЕКАРЬ · лечит союзника; назначьте его первой целью."
 	elif BANNER in paths:
 		role_notice.text = "ЗНАМЕНОСЕЦ · ускоряет атаки рядом; поставьте его целью."
 		for actor: BattleUnit in units:

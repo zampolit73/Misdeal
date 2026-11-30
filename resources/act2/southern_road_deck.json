@@ -59,7 +59,7 @@
     "tier": 0,
     "number": 4,
     "fight": {
-      "pattern": "cs",
+      "pattern": "cp",
       "reward": 9,
       "wave": "",
       "flag": "road_cleared",
@@ -141,7 +141,7 @@
     "tier": 0,
     "number": 8,
     "fight": {
-      "pattern": "ss",
+      "pattern": "ds",
       "reward": 9,
       "wave": "",
       "flag": "village_rations",
@@ -300,7 +300,7 @@
     "tier": 0,
     "number": 15,
     "fight": {
-      "pattern": "s",
+      "pattern": "p",
       "reward": 11,
       "wave": "c",
       "formation": 1
@@ -622,7 +622,7 @@
     "tier": 2,
     "number": 31,
     "fight": {
-      "pattern": "ss",
+      "pattern": "ks",
       "reward": 9,
       "wave": "",
       "flag": "grain_kept",
@@ -667,11 +667,11 @@
     "id": "act2_sealed_granary",
     "art_path": "res://assets/pixel/act2_southern_road/cards/act2_sealed_granary.webp",
     "title": "Запечатанный амбар",
-    "description": "Щиты удерживают дверь. Стрелок прикрывает проход сбоку.",
+    "description": "Щитоносец удерживает дверь. Лекарь поддерживает его с другой стороны.",
     "tier": 2,
     "number": 33,
     "fight": {
-      "pattern": "sc",
+      "pattern": "sm",
       "reward": 9,
       "wave": "",
       "flag": "grain_reserved",
@@ -799,7 +799,7 @@
     "tier": 2,
     "number": 38,
     "fight": {
-      "pattern": "cs",
+      "pattern": "cb",
       "reward": 9,
       "wave": "",
       "formation": 0,
@@ -919,7 +919,7 @@
     "tier": 2,
     "number": 43,
     "fight": {
-      "pattern": "cs",
+      "pattern": "cd",
       "reward": 9,
       "wave": "",
       "flag": "genuine_seal",

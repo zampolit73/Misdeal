@@ -24,9 +24,12 @@ const CITY_CARD_IDS := ["act2_signal_horn", "act2_false_pass", "act2_two_captain
 const ROLES_CARD_IDS := ["act2_watchtower_whistle", "act2_three_stone_knocks", "act2_signal_horn"]
 const BATCH2_CARD_IDS := ["act2_snare_on_trail", "act2_sack_under_canvas", "act2_burning_hay", "act2_two_captains_yard"]
 const BATCH2_ROLES := ["road_trapper", "road_cleaver", "road_firepot", "road_banner"]
-const ROLE_TITLES := {"gart": "ГАРТ", "road_scout": "ДОЗОРНЫЙ", "road_field_medic": "ПОЛЕВОЙ ЛЕКАРЬ", "road_trapper": "ЛОВЧИЙ", "road_cleaver": "РУБАКА", "road_firepot": "ПОДЖИГАТЕЛЬ", "road_banner": "ЗНАМЕНОСЕЦ"}
+const DIVERSITY_CARD_IDS := ["act2_broken_signpost", "act2_night_collectors", "act2_water_gate", "act2_convoy_in_ditch", "act2_sealed_granary", "act2_guard_change", "act2_false_pass"]
+const DIVERSITY_ROLES := ["road_spearman", "road_cutthroat"]
+const DIVERSITY_COMBOS := ["АРБАЛЕТ · КОПЬЁ", "ГОЛОВОРЕЗ · ЗАСЛОН", "КОПЬЁ · РЕЗЕРВ", "РУБАКА · ПЕРЕХВАТ", "ЩИТ · ЛЕКАРЬ", "АРБАЛЕТ · ЗНАМЯ", "АРБАЛЕТ · ГОЛОВОРЕЗ"]
+const ROLE_TITLES := {"gart": "ГАРТ", "road_scout": "ДОЗОРНЫЙ", "road_field_medic": "ПОЛЕВОЙ ЛЕКАРЬ", "road_trapper": "ЛОВЧИЙ", "road_cleaver": "РУБАКА", "road_firepot": "ПОДЖИГАТЕЛЬ", "road_banner": "ЗНАМЕНОСЕЦ", "road_spearman": "КОПЕЙЩИК", "road_cutthroat": "ГОЛОВОРЕЗ"}
 
-@export_enum("Road:1", "Mills:2", "Forest:3", "StoneRoad:4", "FreeFair:5", "City:6", "Gart:7", "HumanRoles:8", "HumanRoles2:9") var review_batch: int = 1
+@export_enum("Road:1", "Mills:2", "Forest:3", "StoneRoad:4", "FreeFair:5", "City:6", "Gart:7", "HumanRoles:8", "HumanRoles2:9", "HumanDiversity:10") var review_batch: int = 1
 
 func card_ids() -> Array:
 	match review_batch:
@@ -38,6 +41,7 @@ func card_ids() -> Array:
 		7: return [RUN.BOSS_ID]
 		8: return ROLES_CARD_IDS
 		9: return BATCH2_CARD_IDS
+		10: return DIVERSITY_CARD_IDS
 		_: return CARD_IDS
 
 var menu: Control
@@ -59,7 +63,7 @@ func _ready() -> void:
 	menu.add_child(background)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var title_by_batch := {1: "ЮЖНАЯ ДОРОГА · ПРОБНЫЕ АРЕНЫ", 2: "ЗОЛОТАЯ ЖАТВА · МЕЛЬНИЧНЫЕ АРЕНЫ", 3: "КРАСНЫЕ ПАРУСА · ЛЕСНЫЕ АРЕНЫ", 4: "ДОРОГА К ЯРМАРКЕ · ПРОБНЫЕ АРЕНЫ", 5: "ВОЛЬНАЯ ЯРМАРКА · ПРОБНЫЕ АРЕНЫ", 6: "ГОРОДСКИЕ ВОРОТА · ПРОБНЫЕ АРЕНЫ", 7: "XIII · ВОРОТА ЮЖНОЙ ДОРОГИ", 8: "ЮЖНАЯ ДОРОГА · НОВЫЕ ПРОТИВНИКИ", 9: "ЮЖНАЯ ДОРОГА · 4 НОВЫЕ РОЛИ"}
+	var title_by_batch := {1: "ЮЖНАЯ ДОРОГА · ПРОБНЫЕ АРЕНЫ", 2: "ЗОЛОТАЯ ЖАТВА · МЕЛЬНИЧНЫЕ АРЕНЫ", 3: "КРАСНЫЕ ПАРУСА · ЛЕСНЫЕ АРЕНЫ", 4: "ДОРОГА К ЯРМАРКЕ · ПРОБНЫЕ АРЕНЫ", 5: "ВОЛЬНАЯ ЯРМАРКА · ПРОБНЫЕ АРЕНЫ", 6: "ГОРОДСКИЕ ВОРОТА · ПРОБНЫЕ АРЕНЫ", 7: "XIII · ВОРОТА ЮЖНОЙ ДОРОГИ", 8: "ЮЖНАЯ ДОРОГА · НОВЫЕ ПРОТИВНИКИ", 9: "ЮЖНАЯ ДОРОГА · 4 НОВЫЕ РОЛИ", 10: "ЮЖНАЯ ДОРОГА · БОЕВОЕ РАЗНООБРАЗИЕ"}
 	var heading := _label(title_by_batch[review_batch], 30)
 	heading.position = Vector2(40, 24)
 	heading.size = Vector2(1200, 50)
@@ -67,8 +71,11 @@ func _ready() -> void:
 	var boss_review := review_batch == 7
 	var roles_review := review_batch == 8
 	var batch2_review := review_batch == 9
+	var diversity_review := review_batch == 10
 	var subtitle := _label("Гарт усилен: широкий удар топора и ярость при половине здоровья. Два варианта боя. F6." if boss_review else "Три локации из утверждённых карт. Настоящий боевой план и живые противники. Только F6.", 18)
-	if roles_review:
+	if diversity_review:
+		subtitle.text = "Семь составов из полной колоды: длинное копьё, охота на тыл и новые сочетания."
+	elif roles_review:
 		subtitle.text = "Дозорный: лук и перехват сигнала. Лекарь: лечение союзников. Изолированная проверка F6."
 	elif batch2_review:
 		subtitle.text = "Силок · тяжёлый удар · поджог · знамя. Четыре полных атласа и настоящие бои."
@@ -85,6 +92,9 @@ func _ready() -> void:
 		if batch2_review:
 			panel.position = Vector2(20 + i * 315, 150)
 			panel.size = Vector2(295, 345)
+		elif diversity_review:
+			panel.position = Vector2(20 + (i % 4) * 315, 130 + int(i / 4) * 202)
+			panel.size = Vector2(295, 192)
 		menu.add_child(panel)
 		var picture := TextureRect.new()
 		picture.position = Vector2(8, 8)
@@ -92,6 +102,8 @@ func _ready() -> void:
 		if batch2_review:
 			picture.position = Vector2(8, 25)
 			picture.size = Vector2(279, 196)
+		elif diversity_review:
+			picture.size = Vector2(279, 105)
 		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		picture.texture = load(PILOT.PILOT_PLATES[ids[i]]) as Texture2D
@@ -103,6 +115,10 @@ func _ready() -> void:
 		if batch2_review:
 			title.size.x = 279
 			title.add_theme_font_size_override("font_size", 18)
+		elif diversity_review:
+			title.position = Vector2(8, 113)
+			title.size = Vector2(279, 30)
+			title.add_theme_font_size_override("font_size", 16)
 		panel.add_child(title)
 		var launch := Button.new()
 		launch.text = ("ПЕРЕХВАТ ДОЗОРНОГО" if i != 1 else "РЕЗЕРВ С ЛЕКАРЕМ") if roles_review else "ПРОБНЫЙ БОЙ"
@@ -112,6 +128,11 @@ func _ready() -> void:
 			launch.text = ROLE_TITLES[BATCH2_ROLES[i]]
 			launch.position.x = 12
 			launch.size.x = 271
+		elif diversity_review:
+			launch.text = DIVERSITY_COMBOS[i]
+			launch.position = Vector2(12, 148)
+			launch.size = Vector2(271, 36)
+			launch.add_theme_font_size_override("font_size", 14)
 		launch.disabled = not _safe() or picture.texture == null
 		launch.pressed.connect(_launch_from_menu.bind(ids[i]))
 		panel.add_child(launch)
@@ -126,13 +147,18 @@ func _ready() -> void:
 			deserters.disabled = launch.disabled
 			deserters.pressed.connect(_launch_from_menu.bind(ids[i], 0, true))
 			panel.add_child(deserters)
-		elif review_batch == 5 and card.fight.get("alternate", false):
+		elif (review_batch == 5 or diversity_review) and card.fight.get("alternate", false):
 			launch.text = "ОСНОВНОЙ"
 			launch.size.x = 172
 			var alternate := Button.new()
 			alternate.text = "БОКОВОЙ"
 			alternate.position = Vector2(204, 280)
 			alternate.size = Vector2(172, 52)
+			if diversity_review:
+				launch.size.x = 130
+				alternate.position = Vector2(151, 148)
+				alternate.size = Vector2(132, 36)
+				alternate.add_theme_font_size_override("font_size", 14)
 			alternate.disabled = launch.disabled
 			alternate.pressed.connect(_launch_from_menu.bind(ids[i], 1))
 			panel.add_child(alternate)
@@ -148,7 +174,7 @@ func _ready() -> void:
 	party.select(2)
 	menu.add_child(party)
 	error_label = _label("" if _safe() else "Откройте эту сцену отдельно через F6.", 18)
-	error_label.position = Vector2(40, 668 if boss_review or roles_review or batch2_review else 600)
+	error_label.position = Vector2(40, 668 if boss_review or roles_review or batch2_review or diversity_review else 600)
 	error_label.size = Vector2(1200, 42 if boss_review or roles_review else 70)
 	menu.add_child(error_label)
 	if boss_review:
@@ -159,9 +185,9 @@ func _ready() -> void:
 		animation_button.disabled = not _safe()
 		animation_button.pressed.connect(_show_animation_review.bind("gart"))
 		menu.add_child(animation_button)
-	elif roles_review:
+	elif roles_review or diversity_review:
 		for i in 2:
-			var role: String = ["road_scout", "road_field_medic"][i]
+			var role: String = DIVERSITY_ROLES[i] if diversity_review else ["road_scout", "road_field_medic"][i]
 			var button := Button.new()
 			button.text = "%s · 25 КАДРОВ" % ROLE_TITLES[role]
 			button.position = Vector2(120 + i * 530, 610)
@@ -183,7 +209,7 @@ func _ready() -> void:
 func _show_animation_review(role: String = "gart") -> void:
 	if not _safe() or is_instance_valid(battle) or is_instance_valid(animation_review):
 		return
-	if not ((review_batch == 7 and role == "gart") or (review_batch == 8 and role in ["road_scout", "road_field_medic"]) or (review_batch == 9 and role in BATCH2_ROLES)):
+	if not ((review_batch == 7 and role == "gart") or (review_batch == 8 and role in ["road_scout", "road_field_medic"]) or (review_batch == 9 and role in BATCH2_ROLES) or (review_batch == 10 and role in DIVERSITY_ROLES)):
 		return
 	var frames := ANIMATION_LIBRARY.get_frames(role)
 	if frames == null:
@@ -211,7 +237,8 @@ func _show_animation_review(role: String = "gart") -> void:
 		panel.position = Vector2(40 + i * 610, 138)
 		panel.size = Vector2(590, 380)
 		animation_review.add_child(panel)
-		var hint := _label("БОЕВОЙ МАСШТАБ · 1.25×" if i == 0 else "ДЕТАЛИ · 3.5×", 20)
+		var native_scale := BattleUnit.ENEMY_DISPLAY_SCALE * float(BattleUnit.ENEMY_ROLE_VISUAL_SCALES.get(role, 1.0))
+		var hint := _label("БОЕВОЙ МАСШТАБ · %.2f×" % native_scale if i == 0 else "ДЕТАЛИ · 3.5×", 20)
 		hint.position = Vector2(10, 8)
 		hint.size = Vector2(570, 36)
 		panel.add_child(hint)
@@ -224,7 +251,7 @@ func _show_animation_review(role: String = "gart") -> void:
 		sprite.sprite_frames = frames
 		sprite.centered = false
 		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		var magnification := BattleUnit.ENEMY_DISPLAY_SCALE if i == 0 else 3.5
+		var magnification := native_scale if i == 0 else 3.5
 		sprite.scale = Vector2.ONE * magnification
 		sprite.position = Vector2(295 - 48 * magnification, 344 - 92.5 * magnification)
 		panel.add_child(sprite)
