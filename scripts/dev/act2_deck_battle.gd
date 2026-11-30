@@ -122,7 +122,7 @@ func _get_placement_regions() -> Array[Rect2]:
 	return super._get_placement_regions()
 
 func _spawn_unit(data: UnitData, team: int, spawn_position: Vector2, name_override: String = "") -> void:
-	if team == 1 and not road_card.fight.get("native", false) and data.visual_role != "gart":
+	if team == 1 and not road_card.fight.get("native", false) and data.visual_role in ["royal_deserter_shield", "road_deserter_crossbow"]:
 		data = data.duplicate() as UnitData
 		var tier := int(road_card.tier)
 		var ranged := data.visual_role == "road_deserter_crossbow"

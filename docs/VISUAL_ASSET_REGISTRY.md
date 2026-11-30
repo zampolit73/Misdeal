@@ -1,3 +1,7 @@
+## Акт II · Scout + Field Medic — кандидаты
+
+`assets/pixel/units/act2_golden_harvest/road_scout.webp.b64` — лёгкий дозорный с луком, колчаном и рогом; `road_field_medic.webp.b64` — лекарь с перевязочной сумкой и дубинкой. По 25 оригинальных кадров, атласы 576×480, клетки 96×96, общая линия стоп y93, 5 пустых клеток. `assets/source_archive/act2_road_{scout,field_medic}_animation/` — точные lossless RGBA-строки; `tools/art/pack_act2_living_roles.py` воспроизводит атлас. Изолированный F6, 50 кадров проверены; нативная визуальная приёмка впереди. [Происхождение и QA](qa/act2_enemy_roles_pilot/README.md).
+
 ## Акт II · Gart combat animation (подключён)
 
 `assets/pixel/units/act2_golden_harvest/gart.webp.b64`: оригинальный образ по XIIIB и `gart_mill.webp`, короткий топор, латаный плащ, бордовый шарф. 576×480, 25 кадров 96×96 (4/6/6/3/6), пять пустых клеток, общий уровень стоп 93. Исходные RGBA-строки сохранены в `assets/source_archive/act2_gart_animation/`, проверка воспроизведения в `tools/art/pack_gart_atlas.py`. Точный атлас подключён в штатной колоде и XIII F6 после теста игрока; усиление босса не меняет рисунки, рост или коллизии. [QA и происхождение](qa/act2_gart_animation_pilot/README.md).

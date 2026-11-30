@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+unit_name = "Полевой лекарь"
+visual_role = "road_field_medic"
+max_hp = 60.0
+damage = 6.0
+attack_interval = 1.45
+attack_range = 48.0
+move_speed = 64.0
+body_radius = 21.0
+separation_padding = 10.0
+separation_strength = 120.0
+show_enemy_name = true
+support_heal_interval = 3.0
+support_heal_radius = 205.0
+support_heal_amount = 18.0

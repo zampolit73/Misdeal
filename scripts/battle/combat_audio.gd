@@ -9,7 +9,7 @@ const ARCHERY_STREAMS := {
 	"bow_b": "bow-release-b.wav",
 	"hit_arrow": "arrow-impact.wav",
 }
-const RANGED_ROLES := ["ranger", "bone_archer", "lantern_archer", "road_deserter_crossbow"]
+const RANGED_ROLES := ["ranger", "bone_archer", "lantern_archer", "road_deserter_crossbow", "road_scout"]
 const MAGIC_ROLES := ["mage", "grave_bellkeeper", "funeral_priest", "plague_alchemist",
 	"ash_scrivener", "threadbare_puppeteer", "mute_magistrate"]
 

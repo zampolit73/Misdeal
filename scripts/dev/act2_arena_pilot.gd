@@ -4,6 +4,7 @@ extends Control
 const RUN := preload("res://scripts/core/act2_southern_road_run.gd")
 const BATTLE := preload("res://scenes/battle/battle.tscn")
 const PILOT := preload("res://scripts/dev/act2_arena_pilot_battle.gd")
+const ROLES_PILOT := preload("res://scripts/dev/act2_enemy_roles_pilot_battle.gd")
 const SAVE := preload("res://scripts/core/run_save_service.gd")
 const MEMORY := preload("res://scripts/memory/memory_profile.gd")
 const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
@@ -19,8 +20,10 @@ const STONE_ROAD_CARD_IDS := ["act2_white_dust", "act2_three_stone_knocks", "act
 const FAIR_CARD_IDS := ["act2_sealed_granary", "act2_burning_hay", "act2_guard_change"]
 
 const CITY_CARD_IDS := ["act2_signal_horn", "act2_false_pass", "act2_two_captains_yard"]
+const ROLES_CARD_IDS := ["act2_watchtower_whistle", "act2_three_stone_knocks", "act2_signal_horn"]
+const ROLE_TITLES := {"gart": "ГАРТ", "road_scout": "ДОЗОРНЫЙ", "road_field_medic": "ПОЛЕВОЙ ЛЕКАРЬ"}
 
-@export_enum("Road:1", "Mills:2", "Forest:3", "StoneRoad:4", "FreeFair:5", "City:6", "Gart:7") var review_batch: int = 1
+@export_enum("Road:1", "Mills:2", "Forest:3", "StoneRoad:4", "FreeFair:5", "City:6", "Gart:7", "HumanRoles:8") var review_batch: int = 1
 
 func card_ids() -> Array:
 	match review_batch:
@@ -30,6 +33,7 @@ func card_ids() -> Array:
 		5: return FAIR_CARD_IDS
 		6: return CITY_CARD_IDS
 		7: return [RUN.BOSS_ID]
+		8: return ROLES_CARD_IDS
 		_: return CARD_IDS
 
 var menu: Control
@@ -51,13 +55,16 @@ func _ready() -> void:
 	menu.add_child(background)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var title_by_batch := {1: "ЮЖНАЯ ДОРОГА · ПРОБНЫЕ АРЕНЫ", 2: "ЗОЛОТАЯ ЖАТВА · МЕЛЬНИЧНЫЕ АРЕНЫ", 3: "КРАСНЫЕ ПАРУСА · ЛЕСНЫЕ АРЕНЫ", 4: "ДОРОГА К ЯРМАРКЕ · ПРОБНЫЕ АРЕНЫ", 5: "ВОЛЬНАЯ ЯРМАРКА · ПРОБНЫЕ АРЕНЫ", 6: "ГОРОДСКИЕ ВОРОТА · ПРОБНЫЕ АРЕНЫ", 7: "XIII · ВОРОТА ЮЖНОЙ ДОРОГИ"}
+	var title_by_batch := {1: "ЮЖНАЯ ДОРОГА · ПРОБНЫЕ АРЕНЫ", 2: "ЗОЛОТАЯ ЖАТВА · МЕЛЬНИЧНЫЕ АРЕНЫ", 3: "КРАСНЫЕ ПАРУСА · ЛЕСНЫЕ АРЕНЫ", 4: "ДОРОГА К ЯРМАРКЕ · ПРОБНЫЕ АРЕНЫ", 5: "ВОЛЬНАЯ ЯРМАРКА · ПРОБНЫЕ АРЕНЫ", 6: "ГОРОДСКИЕ ВОРОТА · ПРОБНЫЕ АРЕНЫ", 7: "XIII · ВОРОТА ЮЖНОЙ ДОРОГИ", 8: "ЮЖНАЯ ДОРОГА · НОВЫЕ ПРОТИВНИКИ"}
 	var heading := _label(title_by_batch[review_batch], 30)
 	heading.position = Vector2(40, 24)
 	heading.size = Vector2(1200, 50)
 	menu.add_child(heading)
 	var boss_review := review_batch == 7
+	var roles_review := review_batch == 8
 	var subtitle := _label("Гарт усилен: широкий удар топора и ярость при половине здоровья. Два варианта боя. F6." if boss_review else "Три локации из утверждённых карт. Настоящий боевой план и живые противники. Только F6.", 18)
+	if roles_review:
+		subtitle.text = "Дозорный: лук и перехват сигнала. Лекарь: лечение союзников. Изолированная проверка F6."
 	subtitle.position = Vector2(40, 78)
 	subtitle.size = Vector2(1200, 50)
 	menu.add_child(subtitle)
@@ -82,7 +89,7 @@ func _ready() -> void:
 		title.size = Vector2(560, 30) if boss_review else Vector2(384, 44)
 		panel.add_child(title)
 		var launch := Button.new()
-		launch.text = "ПРОБНЫЙ БОЙ"
+		launch.text = ("ПЕРЕХВАТ ДОЗОРНОГО" if i != 1 else "РЕЗЕРВ С ЛЕКАРЕМ") if roles_review else "ПРОБНЫЙ БОЙ"
 		launch.position = Vector2(24, 280)
 		launch.size = Vector2(352, 52)
 		launch.disabled = not _safe() or picture.texture == null
@@ -121,8 +128,8 @@ func _ready() -> void:
 	party.select(2)
 	menu.add_child(party)
 	error_label = _label("" if _safe() else "Откройте эту сцену отдельно через F6.", 18)
-	error_label.position = Vector2(40, 668 if boss_review else 600)
-	error_label.size = Vector2(1200, 42 if boss_review else 70)
+	error_label.position = Vector2(40, 668 if boss_review or roles_review else 600)
+	error_label.size = Vector2(1200, 42 if boss_review or roles_review else 70)
 	menu.add_child(error_label)
 	if boss_review:
 		var animation_button := Button.new()
@@ -130,15 +137,27 @@ func _ready() -> void:
 		animation_button.position = Vector2(352, 613)
 		animation_button.size = Vector2(576, 48)
 		animation_button.disabled = not _safe()
-		animation_button.pressed.connect(_show_animation_review)
+		animation_button.pressed.connect(_show_animation_review.bind("gart"))
 		menu.add_child(animation_button)
+	elif roles_review:
+		for i in 2:
+			var role: String = ["road_scout", "road_field_medic"][i]
+			var button := Button.new()
+			button.text = "%s · 25 КАДРОВ" % ROLE_TITLES[role]
+			button.position = Vector2(120 + i * 530, 610)
+			button.size = Vector2(510, 48)
+			button.disabled = not _safe()
+			button.pressed.connect(_show_animation_review.bind(role))
+			menu.add_child(button)
 
-func _show_animation_review() -> void:
-	if review_batch != 7 or not _safe() or is_instance_valid(battle) or is_instance_valid(animation_review):
+func _show_animation_review(role: String = "gart") -> void:
+	if not _safe() or is_instance_valid(battle) or is_instance_valid(animation_review):
 		return
-	var frames := ANIMATION_LIBRARY.get_frames("gart")
+	if not ((review_batch == 7 and role == "gart") or (review_batch == 8 and role in ["road_scout", "road_field_medic"])):
+		return
+	var frames := ANIMATION_LIBRARY.get_frames(role)
 	if frames == null:
-		error_label.text = "Атлас Гарта не прошёл проверку."
+		error_label.text = "Атлас не прошёл проверку."
 		return
 	animation_review = Control.new()
 	add_child(animation_review)
@@ -147,10 +166,11 @@ func _show_animation_review() -> void:
 	bg.color = Color("140e0c")
 	animation_review.add_child(bg)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var title := _label("ГАРТ · ПРОСМОТР АНИМАЦИЙ", 30)
+	var title := _label("%s · ПРОСМОТР АНИМАЦИЙ" % ROLE_TITLES[role], 30)
 	title.position = Vector2(40, 24)
 	title.size = Vector2(1200, 50)
 	animation_review.add_child(title)
+	var roles_review := review_batch == 8
 	var subtitle := _label("Исходные кадры из боевого атласа. Нажмите состояние для повторного воспроизведения.", 18)
 	subtitle.position = Vector2(40, 80)
 	subtitle.size = Vector2(1200, 40)
@@ -189,7 +209,7 @@ func _show_animation_review() -> void:
 		button.pressed.connect(_play_review_animation.bind(states[i]))
 		animation_review.add_child(button)
 	var back := Button.new()
-	back.text = "К АРЕНЕ XIII"
+	back.text = "К АРЕНЕ XIII" if review_batch == 7 else "К АРЕНАМ"
 	back.position = Vector2(470, 620)
 	back.size = Vector2(340, 52)
 	back.pressed.connect(_close_animation_review)
@@ -252,7 +272,7 @@ func launch_review(id: String, party_count: int, formation: int = 0, deserters_l
 	state.last_battle_won = false
 	state.combat_formation_by_card[id] = formation
 	battle = BATTLE.instantiate() as Control
-	battle.set_script(PILOT)
+	battle.set_script(ROLES_PILOT if review_batch == 8 else PILOT)
 	battle.set("road_card", card)
 	battle.set("road_facts", {"deserters_left": true} if deserters_left else {})
 	battle.set("isolated_encounter_review", true)

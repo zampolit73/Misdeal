@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="UnitData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/unit_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+unit_name = "Дозорный"
+visual_role = "road_scout"
+max_hp = 53.0
+damage = 8.0
+attack_interval = 1.25
+attack_range = 210.0
+minimum_range = 75.0
+move_speed = 90.0
+body_radius = 21.0
+separation_padding = 10.0
+separation_strength = 120.0
+show_enemy_name = true

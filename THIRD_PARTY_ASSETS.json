@@ -1488,6 +1488,50 @@
         "assets/source_archive/act2_gart_animation/walk.webp": "2b7e627b1f0310326c354111c158896062df8bb5f79b7c1bd659848d65775c61",
         "assets/source_archive/act2_gart_animation/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
+    },
+    {
+      "id": "act2-road-scout-animation-pilot",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Act II human role pilot, internal human atlas and approved card references at 7f8d221484c13d0db1ad204a66ed6d6fa72ff782",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original 25-pose generated actor art using registered internal references only. Exact decoded RGBA preserved in five lossless rows; runtime and provenance registered; commercial release audit outstanding.",
+      "evidence": "docs/qa/act2_enemy_roles_pilot/README.md",
+      "files": {
+        "assets/pixel/units/act2_golden_harvest/road_scout.webp.b64": "c4d635333b90d3730b7c3546e761155ade0818504880bcf428332899982f64d0",
+        "assets/source_archive/act2_road_scout_animation/attack.webp": "544ac22e9fa38147e1b44c19da280a4506bbe846176b50f3dbac06fada3160e8",
+        "assets/source_archive/act2_road_scout_animation/death.webp": "2cfb3e346a7478dda27b03db29e6e5f3c15ac6acf9b914ba40f77e45a08154c6",
+        "assets/source_archive/act2_road_scout_animation/hit.webp": "1f6aac6bc41ad326d7abbdf2ed95660cb21e1461460647f64733215bd4f5f65d",
+        "assets/source_archive/act2_road_scout_animation/idle.webp": "e0121945766b89c3581bc6498027ea7af8e485c8221f953472daca5c12e1a7b4",
+        "assets/source_archive/act2_road_scout_animation/walk.webp": "7ed85d62836a53916596bc81d969aae6bb0041927134335e09afd76924a54811",
+        "assets/source_archive/act2_road_scout_animation/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "act2-road-field-medic-animation-pilot",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Act II human role pilot, internal human atlas and approved card references at 7f8d221484c13d0db1ad204a66ed6d6fa72ff782",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original 25-pose generated actor art using registered internal references only. Exact decoded RGBA preserved in five lossless rows; runtime and provenance registered; commercial release audit outstanding.",
+      "evidence": "docs/qa/act2_enemy_roles_pilot/README.md",
+      "files": {
+        "assets/pixel/units/act2_golden_harvest/road_field_medic.webp.b64": "81b08194589c6b19affaf2a857ad23f3ad1fc86960c8fe80410941428980369c",
+        "assets/source_archive/act2_road_field_medic_animation/attack.webp": "4654758c76ef85790acefd510414d3fb1910dfeaf2471f08d06507a95777c186",
+        "assets/source_archive/act2_road_field_medic_animation/death.webp": "43e4c63a9387b0020cbd676e598422507731ba541525ed7bb0a103cf72a3df4c",
+        "assets/source_archive/act2_road_field_medic_animation/hit.webp": "0939438d8aa14430f6a1f40d3a854e709de4157319e18c53bc161c5828b63335",
+        "assets/source_archive/act2_road_field_medic_animation/idle.webp": "8ce3826851891a9f8116356a801f5884106294c45ce2111ae73df9e8421724fd",
+        "assets/source_archive/act2_road_field_medic_animation/walk.webp": "4497a0ee9d8885034511109b7a2a990a450e2ff1bd8176f5e4b275beca68f408",
+        "assets/source_archive/act2_road_field_medic_animation/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
     }
   ],
   "release": {
