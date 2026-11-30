@@ -139,7 +139,14 @@ func _run() -> void:
 	print("ACT2_SOUTHERN_ROAD_DECK: %d checks, %d failures" % [checks, failures])
 	host.queue_free()
 	await process_frame
-	await create_timer(0.5, true, false, true).timeout
+	# Let the actual mixer tear down voices even under --fixed-fps.
+	for child in root.find_children("*", "AudioStreamPlayer", true, false):
+		var player := child as AudioStreamPlayer
+		player.stop()
+		player.stream = null
+	var audio_settle_until := Time.get_ticks_msec() + 500
+	while Time.get_ticks_msec() < audio_settle_until:
+		await process_frame
 	quit(1 if failures else 0)
 
 func _verify_table(host: Control) -> void:
@@ -243,7 +250,7 @@ func _verify_approved_arenas(host: Control) -> void:
 		_check(b.battle_backdrop.texture == load(path) and b._get_combat_bounds() == floor, "exact accepted plate and floor " + card.id)
 		_check(b.encounter.encounter_id == card.id and b.units.size() == 3 + str(card.fight.pattern).length(), "full deck roster")
 		if card.id == RUN.BOSS_ID:
-			_check(b.encounter.second_wave_names[0] == "Гарт" and b.encounter.second_wave_unit_paths[0] == deck.SHIELD, "ordinary deck retains provisional Gart body until acceptance")
+			_check(b.encounter.second_wave_names[0] == "Гарт" and b.encounter.second_wave_unit_paths[0] == deck.GART_UNIT, "ordinary deck uses the same unique Gart as F6 review")
 		for actor in b.units:
 			_check(floor.has_point(actor.position), "actor feet on accepted floor")
 		if card.fight.has("target"):
@@ -301,10 +308,27 @@ func _check_links(model: RefCounted, state: Node) -> void:
 	_check(model.finish(state, "divide") and not model.finish(state, "city"), "verified divided ending commits once")
 
 func _fight(battle: Control) -> bool:
+	var gart_battle: bool = battle.encounter.encounter_id == RUN.BOSS_ID
+	if gart_battle:
+		Engine.time_scale = 1.0
 	battle.combat_plan_controller.start_planned_battle()
-	var deadline := Time.get_ticks_msec() + 30000
+	var deadline := Time.get_ticks_msec() + (60000 if battle.encounter.encounter_id == RUN.BOSS_ID else 30000)
 	while not battle.battle_finished and Time.get_ticks_msec() < deadline:
 		if battle.wave_intermission:
+			if gart_battle:
+				# Use the readable counterplay instead of the old always-assault
+				# fixture; no synthetic health, rewards, damage or wins.
+				battle.formation_order_button.pressed.emit()
+				var positions := {"knight": Vector2(510, 365), "ranger": Vector2(410, 406), "mage": Vector2(360, 334)}
+				for hero: BattleUnit in battle.units:
+					if hero.team == 0 and hero.alive and positions.has(hero.visual_role):
+						print("ROUTE_GART_WAVE2 ", hero.visual_role, " hp=", hero.hp, "/", hero.max_hp)
+						hero.position = hero._clamp_to_placement_regions(positions[hero.visual_role])
+						hero.z_index = int(hero.position.y)
 			battle.fight_button.pressed.emit()
 		await process_frame
+	if gart_battle:
+		for actor: BattleUnit in battle.units:
+			if actor.team == 0 or actor.visual_role == "gart":
+				print("ROUTE_GART_RESULT ", actor.visual_role, " hp=", actor.hp, "/", actor.max_hp)
 	return _check(battle.battle_finished and root.get_node("RunState").last_battle_won, "natural victory: " + battle.encounter.encounter_id)

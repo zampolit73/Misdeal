@@ -24,6 +24,8 @@ extends Resource
 
 @export_group("Boss")
 @export var is_boss: bool = false
+# Optional enrage phase without giant boss presentation or Act I encounter flow.
+@export var has_enrage_phase: bool = false
 @export_range(0.0, 1.0, 0.05) var enrage_threshold: float = 0.0
 @export var enrage_damage_multiplier: float = 1.0
 @export var enrage_attack_interval_multiplier: float = 1.0

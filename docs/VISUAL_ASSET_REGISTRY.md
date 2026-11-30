@@ -1,6 +1,6 @@
-## Акт II · Gart combat animation (F6 candidate)
+## Акт II · Gart combat animation (подключён)
 
-`assets/pixel/units/act2_golden_harvest/gart.webp.b64`: оригинальный образ по XIIIB и `gart_mill.webp`, короткий топор, латаный плащ, бордовый шарф. 576×480, 25 кадров 96×96 (4/6/6/3/6), пять пустых клеток, общий уровень стоп 93. Исходные RGBA-строки сохранены в `assets/source_archive/act2_gart_animation/`, проверка воспроизведения в `tools/art/pack_gart_atlas.py`. Новый атлас используется только в XIII F6 пилоте до приёмки, без изменения геймплея. [QA и происхождение](qa/act2_gart_animation_pilot/README.md).
+`assets/pixel/units/act2_golden_harvest/gart.webp.b64`: оригинальный образ по XIIIB и `gart_mill.webp`, короткий топор, латаный плащ, бордовый шарф. 576×480, 25 кадров 96×96 (4/6/6/3/6), пять пустых клеток, общий уровень стоп 93. Исходные RGBA-строки сохранены в `assets/source_archive/act2_gart_animation/`, проверка воспроизведения в `tools/art/pack_gart_atlas.py`. Точный атлас подключён в штатной колоде и XIII F6 после теста игрока; усиление босса не меняет рисунки, рост или коллизии. [QA и происхождение](qa/act2_gart_animation_pilot/README.md).
 
 ## Акт II · Southern Road Arenas 1.7 · XIII (подключена)
 

@@ -142,6 +142,8 @@ var uses_polished_enemy_art := false
 @export var support_heal_radius: float = 0.0
 @export var support_heal_amount: float = 0.0
 @export var is_boss: bool = false
+# Optional enrage phase without giant boss presentation or Act I encounter flow.
+@export var has_enrage_phase: bool = false
 @export var enrage_threshold: float = 0.0
 @export var enrage_damage_multiplier: float = 1.0
 @export var enrage_attack_interval_multiplier: float = 1.0
@@ -238,6 +240,7 @@ func configure(data: UnitData, unit_team: int, spawn_position: Vector2, name_ove
 	support_heal_radius = data.support_heal_radius
 	support_heal_amount = data.support_heal_amount
 	is_boss = data.is_boss
+	has_enrage_phase = data.has_enrage_phase
 	enrage_threshold = data.enrage_threshold
 	enrage_damage_multiplier = data.enrage_damage_multiplier
 	enrage_attack_interval_multiplier = data.enrage_attack_interval_multiplier
@@ -1410,7 +1413,8 @@ func take_damage(amount: float, source_role: String = "", source_position: Vecto
 		critical_announced = true
 		health_critical.emit(self)
 
-	if is_boss and not enraged and enrage_threshold > 0.0 and hp > 0.0:
+	# An authored phase threshold is independent of giant-boss art/layout.
+	if (is_boss or has_enrage_phase) and not enraged and enrage_threshold > 0.0 and hp > 0.0:
 		if hp / max_hp <= enrage_threshold:
 			_trigger_enrage()
 
@@ -1757,7 +1761,7 @@ func _draw() -> void:
 	draw_circle(Vector2.ZERO, ring_radius + 4.0, Color(0.0, 0.0, 0.0, 0.40))
 	draw_circle(Vector2.ZERO, ring_radius * 0.66, Color(0.0, 0.0, 0.0, 0.24))
 	draw_arc(Vector2.ZERO, ring_radius, 0.0, TAU, 36, Color(team_color.r, team_color.g, team_color.b, 0.73), 2.0)
-	if is_boss:
+	if is_boss or has_enrage_phase:
 		var pulse := 0.5 + 0.5 * sin(float(Time.get_ticks_msec()) / 120.0)
 		var boss_color := Color(1.0, 0.20 + pulse * 0.08, 0.10, 0.98) if enraged else Color(0.95, 0.58 + pulse * 0.08, 0.16, 0.92)
 		draw_circle(Vector2.ZERO, ring_radius + 11.0, Color(boss_color.r, boss_color.g, boss_color.b, 0.06 + pulse * 0.05))

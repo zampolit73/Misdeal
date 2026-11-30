@@ -1,5 +1,7 @@
 # Act II · Gart XIII — full human combat animation pilot
 
+**Follow-up:** user tested the boss and reported he was too easy. The exact atlas is now shared by the full deck and isolated pilot, and difficulty is revised below; the initial preview record is preserved for provenance.
+
 Continuation after the XIII background review is treated as acceptance of the **exact** existing plate and floor, not independent evidence of native-window review. All 22 distinct Act II F6 deck battle arenas are now connected (3 previously native, 19 per-card profiles). No other backdrop was redrawn. The new Gart character is a separate candidate: only the `g` slot in the isolated XIII pilot becomes `resources/units/gart.tres`; ordinary deck still uses the previous shield body until approval.
 
 ## Native review
@@ -23,3 +25,21 @@ Brief: one bearded curly-haired man in patched, ragged olive-brown cloak, burgun
 - `godot --headless --path . --script res://scripts/dev/act2_southern_road_deck_smoke.gd`: **3137/3137**, nineteen exact per-card ordinary deck profile fixtures including XIII, which retains the shield proxy until acceptance.
 - Source reconstruction verifies the exact runtime RGBA; packed contact sheet visually checked. License preflight: 282 changed resources / 282 registered paths, 0 errors, 8 inherited release warnings.
 - A separate headless battle probe exported actual Wave II sprite textures and transforms, including Gart flipped toward the player. Static composite against XIII inspected for human scale/contact; the disposable probe exited without teardown (resource warnings), not the smoke runs. No native-window visual approval: player reviews the full animation pack and both supported boss branches in the existing F6 scene. After confirmation replace the `g` slot in the normal deck, retain temporary shield roles for other actors until their own art is ready, then continue Act II living enemies and Travel.
+
+
+## Follow-up — boss balance pass (player: «Гарт очень лёгкий»)
+
+New shared `gart.tres`: trio base HP 340 (was 175), hit 22 (15), interval 1.0 (1.15), range 60 (54), speed 78 (65), splash 72 world px around primary target / 45% damage to nearby living heroes only. Existing solo/duo enemy multipliers apply exactly once. New explicit `has_enrage_phase` is false for all other roles; true for Gart while `is_boss=false` preserves the human art/size. At ≤50% HP, if alive, once-only ×1.25 damage, ×0.82 interval and ×1.15 move speed. No new units summoned, no alteration of wave counts, route facts, Act I boss, cards, rewards, saves or art. Card action, wave intermission, enemy label and phase status describe threats. The no-escort branch remains easier.
+
+Balance fixtures: real Battle, Godot 4.7.2, fixed-fps 60 at **Engine.time_scale=1.0** for XIII; seed 713, standard review Knight/Ranger/Mage, no upgrades, initial default assault. These are limited reproducible outcomes rather than a player win-rate estimate. Earlier 420/26 and 350/23 candidates were too punishing for duos/full seeded route and were not shipped. Final observed combined survivor HP at result (zero for fallen members):
+
+| Party | Escort | Before (old) | Revised (new) |
+|---|---|---:|---:|
+| Solo Knight | yes | 223.6 | 110.8 |
+| Solo Knight | no | 255.6 | 155.2 |
+| Duo | yes | 176.4 | 45.9 |
+| Duo | no | 212.4 | 72.9 |
+| Trio | yes | 196.0 | 35.25 |
+| Trio | no | 236.0 | 131.0 |
+
+Trio additionally won with Formation and legal spread at intermission (35.25 HP in this fixture). Seven real XIII fixtures, 459/459 assertions: shared source resource, party scaling, exact branches, live phase, damage/stats, arena/floor, full 25-frame preview, unchanged Act I and result return. `godot --headless --fixed-fps 60 --path . --script res://scripts/dev/act2_arena_pilot_smoke.gd -- --gart-only`. Full deck including seeded route 713: 3137/3137, actual XIII at 1× with Formation/spread, no injected wins/health/loot; lone Ranger ~20 HP, epilogue reached. GUT `test_boss_enrage.gd,test_party_scaling.gd`: 13/13 tests, 63 assertions, including true Gart cleave proximity/ally exclusion, no lethal/double phase, exact threshold, legacy Bone Warden and hero exclusion. No native-window balance approval yet.

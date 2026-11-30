@@ -3,6 +3,7 @@ extends "res://scripts/battle/battle.gd"
 ## exact authored encounter resources and presentation.
 
 const SHIELD := "res://resources/units/royal_deserter_shield.tres"
+const GART_UNIT := "res://resources/units/gart.tres"
 const CROSSBOW := "res://resources/units/road_deserter_crossbow.tres"
 const RUN := preload("res://scripts/core/act2_southern_road_run.gd")
 const PLATES := [
@@ -74,13 +75,17 @@ func _load_selected_encounter() -> EncounterData:
 		data.second_wave_hint = "Вторая группа выходит с соседней линии."
 		data.wave_intermission_status = "ПЕРЕДЫШКА · проверьте новую линию противника."
 		if road_card.id == RUN.BOSS_ID:
-			data.second_wave_hint = "Гарт выходит к обозу. Перестройте отряд."
+			data.second_wave_hint = "Гарт: широкий удар топора. Разведите бойцов; при 50% здоровья — ярость."
+			data.wave_two_status = "ВОЛНА II — Гарт. Берегитесь широкого удара топора."
 	return data
 
 func _paths(pattern: String) -> Array[String]:
 	var paths: Array[String] = []
 	for token in pattern:
-		paths.append(CROSSBOW if token == "c" else SHIELD)
+		match token:
+			"c": paths.append(CROSSBOW)
+			"g": paths.append(GART_UNIT)
+			_: paths.append(SHIELD)
 	return paths
 
 func _names(pattern: String) -> Array[String]:
@@ -117,16 +122,22 @@ func _get_placement_regions() -> Array[Rect2]:
 	return super._get_placement_regions()
 
 func _spawn_unit(data: UnitData, team: int, spawn_position: Vector2, name_override: String = "") -> void:
-	if team == 1 and not road_card.fight.get("native", false):
+	if team == 1 and not road_card.fight.get("native", false) and data.visual_role != "gart":
 		data = data.duplicate() as UnitData
 		var tier := int(road_card.tier)
 		var ranged := data.visual_role == "road_deserter_crossbow"
 		data.max_hp = (41.0 if ranged else 69.0) + 8.0 * tier
 		data.damage = (8.0 if ranged else 7.0) + tier
-		if name_override == "Гарт":
-			data.max_hp = 175.0
-			data.damage = 15.0
 	super._spawn_unit(data, team, spawn_position, name_override)
+	if team == 1 and data.visual_role == "gart":
+		var gart: BattleUnit = units.back()
+		gart.boss_enraged.connect(_on_gart_enraged)
+
+func _on_gart_enraged(_gart: BattleUnit) -> void:
+	# The human commander uses phase stats without Bone Warden summons,
+	# giant scale, or Act I verdict logic.
+	enemy_label.text = "ГАРТ · ЯРОСТЬ"
+	_set_status("Гарт в ярости — удары сильнее и чаще!")
 
 func _ready() -> void:
 	super._ready()
@@ -176,3 +187,5 @@ func _finish_battle(player_won: bool) -> void:
 	if is_instance_valid(objective_panel):
 		objective_panel.hide()
 	super._finish_battle(player_won)
+	if road_card.id == RUN.BOSS_ID and isolated_encounter_review:
+		result_subtitle.text = "Гарт повержен. Дорога в город открыта." if player_won else "Гарт удержал ворота и обоз."

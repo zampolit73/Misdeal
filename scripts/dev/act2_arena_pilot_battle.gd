@@ -1,5 +1,5 @@
 extends "res://scripts/dev/act2_deck_battle.gd"
-## Review accepted arenas and the isolated Gart combat art candidate.
+## Review accepted arenas and the exact same Gart fight as the Southern Road deck.
 
 const PILOT_PLATES := {
 	"act2_sack_under_canvas": "res://assets/pixel/battle/arenas/act2_southern_road/sack_under_canvas.webp",
@@ -24,13 +24,3 @@ const PILOT_PLATES := {
 }
 # All accepted arena profiles now belong to the normal deck.
 const PILOT_FLOOR := Rect2(110, 310, 1060, 132)
-const GART_UNIT := "res://resources/units/gart.tres"
-
-func _paths(pattern: String) -> Array[String]:
-	var paths := super._paths(pattern)
-	# Only XIII's g slot changes visual identity; escort and mechanics stay.
-	if road_card.id == RUN.BOSS_ID:
-		for index in pattern.length():
-			if pattern[index] == "g":
-				paths[index] = GART_UNIT
-	return paths

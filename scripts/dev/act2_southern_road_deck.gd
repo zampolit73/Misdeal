@@ -261,6 +261,8 @@ func _show_card() -> void:
 	_label(panel, copy, Rect2(32, 344, 466, 139), 19)
 	_label(panel, _status(), Rect2(542, 83, 470, 66), 16)
 	if data.has("fight"):
+		if data.id == RUN.BOSS_ID:
+			_label(panel, "Широкий удар топора задевает бойцов рядом с целью. При 50% здоровья Гарт впадает в ярость.", Rect2(542, 151, 470, 100), 18)
 		formation = null
 		if data.fight.get("alternate", false):
 			formation = OptionButton.new()

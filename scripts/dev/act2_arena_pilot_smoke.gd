@@ -25,7 +25,11 @@ func _run() -> void:
 	var pilot := load(PILOT) as Script
 	var deck := load(DECK) as Script
 	Engine.time_scale = 4.0
-	for scene in SCENES:
+	var scenes := [SCENES.back()] if "--gart-only" in OS.get_cmdline_user_args() else SCENES
+	for scene in scenes:
+		# Balance fixtures must use normal game time; accelerated combat changes
+		# hit-stop/attack feedback timing. Fixed-fps CLI can speed wall time only.
+		Engine.time_scale = 1.0 if scene.ends_with("act2_arena_gart_pilot.tscn") else 4.0
 		var host := (load(scene) as PackedScene).instantiate()
 		root.add_child(host)
 		await process_frame
@@ -34,7 +38,14 @@ func _run() -> void:
 		await process_frame
 	_check(prior_ids == state.ACT1_CARD_IDS and state.cards_resolved == 0 and not state.has_active_card(), "Act I unchanged")
 	Engine.time_scale = 1.0
-	await create_timer(0.4).timeout
+	# Fixed-fps may finish simulation faster than the real audio mixer.
+	for child in root.find_children("*", "AudioStreamPlayer", true, false):
+		var player := child as AudioStreamPlayer
+		player.stop()
+		player.stream = null
+	var audio_settle_until := Time.get_ticks_msec() + 500
+	while Time.get_ticks_msec() < audio_settle_until:
+		await process_frame
 	print("ACT2_ARENA_PILOT: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
@@ -50,12 +61,15 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 			# live. The authored units still fight and the full reserve arrives.
 			configs.append(Vector3i(3, 0, 1))
 		if id == "act2_gart_xiii":
-			configs.append_array([Vector3i(1, 0, 2), Vector3i(2, 0, 2), Vector3i(3, 0, 2)])
+			configs.append_array([Vector3i(1, 0, 2), Vector3i(2, 0, 2), Vector3i(3, 0, 2), Vector3i(3, 0, 3)])
 		for config in configs:
 			var count: int = config.x
 			var variant: int = config.y
 			var expired_fixture: bool = config.z == 1
 			var deserters_left: bool = config.z == 2
+			var spread_fixture: bool = config.z == 3
+			if id == "act2_gart_xiii":
+				seed(713)
 			if not _check(host.launch_review(id, count, variant, deserters_left), "launch " + id):
 				continue
 			await process_frame
@@ -68,8 +82,7 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 			legacy.free()
 			var expected_wave_paths := original.second_wave_unit_paths.duplicate()
 			if id == "act2_gart_xiii":
-				_check(original.second_wave_names[0] == "Гарт" and expected_wave_paths[0] == deck.SHIELD, "only ordinary Gart uses provisional shield body")
-				expected_wave_paths[0] = pilot.GART_UNIT
+				_check(original.second_wave_names[0] == "Гарт" and expected_wave_paths[0] == deck.GART_UNIT, "ordinary deck and pilot share the same Gart resource")
 			var exact := load(pilot.PILOT_PLATES[id]) as Texture2D
 			_check(exact != null and exact.get_size() == Vector2(1280, 720), "asset size")
 			_check(b.battle_backdrop.texture == exact, "exact backdrop loaded")
@@ -120,12 +133,14 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 			else:
 				_check(b.objective_actor == null, "no new objective")
 			_check(state.cards_resolved == 0 and not state.has_active_card() and host._safe(), "no campaign progression")
-			if count == 3:
+			if count == 3 or id == "act2_gart_xiii":
 				b.combat_plan_controller.start_planned_battle()
-				var deadline := Time.get_ticks_msec() + 30000
+				var deadline := Time.get_ticks_msec() + (60000 if id == "act2_gart_xiii" else 30000)
 				var wave_seen := false
 				var wave_spawn_count := -1
 				var clock_expired := false
+				var gart_actor: BattleUnit
+				var wave_one_hp := 0.0
 				var gart_arrival_seen := false
 				var all_feet_inside := true
 				while not b.battle_finished and Time.get_ticks_msec() < deadline:
@@ -133,6 +148,15 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 						b.combat_elapsed = float(card.fight.time) + 0.1
 						clock_expired = true
 					if b.wave_intermission:
+						if not wave_seen:
+							wave_one_hp = _party_hp(b)
+							if spread_fixture:
+								b.formation_order_button.pressed.emit()
+								var positions := {"knight": Vector2(510, 365), "ranger": Vector2(410, 406), "mage": Vector2(360, 334)}
+								for hero: BattleUnit in b.units:
+									if hero.team == 0 and hero.alive and positions.has(hero.visual_role):
+										hero.position = hero._clamp_to_placement_regions(positions[hero.visual_role])
+										hero.z_index = int(hero.position.y)
 						wave_seen = true
 						b.fight_button.pressed.emit()
 					if b.battle_wave_index == 2 and wave_spawn_count < 0:
@@ -142,10 +166,12 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 								wave_spawn_count += 1
 								if id == "act2_gart_xiii" and actor.display_name == "Гарт":
 									gart_arrival_seen = true
-									_check(is_equal_approx(actor.max_hp, 175.0) and is_equal_approx(actor.damage, 15.0), "unchanged Gart trio stats")
+									gart_actor = actor
+									_check(is_equal_approx(actor.max_hp, 340.0 * state.get_enemy_hp_multiplier()) and is_equal_approx(actor.damage, 22.0 * state.get_enemy_damage_multiplier()), "Gart uses authored stats and existing party scaling")
+									_check(is_equal_approx(actor.splash_radius, 72.0) and is_equal_approx(actor.splash_damage_multiplier, 0.45) and actor.has_enrage_phase and not actor.is_boss, "wide axe and human-sized opt-in phase")
 									_check(floor.has_point(actor.position), "Gart arrives on safe floor")
 									_check(actor.visual_role == "gart" and actor.uses_polished_enemy_art and actor.sprite_frames != null, "unique living Gart atlas")
-									_check(is_equal_approx(actor.attack_interval, 1.15) and is_equal_approx(actor.attack_range, 54.0) and is_equal_approx(actor.move_speed, 65.0) and is_equal_approx(actor.body_radius, 24.0), "unchanged Gart melee movement and collision")
+									_check(is_equal_approx(actor.attack_interval, 1.0) and is_equal_approx(actor.attack_range, 60.0) and is_equal_approx(actor.move_speed, 78.0) and is_equal_approx(actor.body_radius, 24.0), "Gart quicker movement and reach but unchanged collision size")
 									var sprite: Sprite2D = actor.art_sprite
 									var sole := sprite.get_global_transform_with_canvas() * Vector2(0, actor.get_animation_sole_y() + sprite.get_rect().position.y)
 									_check(SCREEN_BOOT_BAND.grow(1.0).has_point(sole), "Gart visible boots on floor")
@@ -164,13 +190,23 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 					_check(b.encounter.second_wave_unit_paths == expected_wave and wave_spawn_count == expected_wave.size(), "authored reserve size and actual arrivals")
 					if id == "act2_gart_xiii":
 						_check(gart_arrival_seen and wave_spawn_count == (1 if deserters_left else 2), "actual Gart arrival and escort branch")
+					if is_instance_valid(gart_actor):
+						_check(gart_actor.enraged and is_equal_approx(gart_actor.damage, 22.0 * state.get_enemy_damage_multiplier() * 1.25) and is_equal_approx(gart_actor.attack_interval, 0.82), "Gart enrages once in actual battle")
+						_check(not b.boss_reinforcements_spawned, "no Bone Warden phase reinforcements")
+						_check(wave_one_hp > _party_hp(b), "Gart inflicts actual party attrition")
+						if spread_fixture:
+							_check(state.last_battle_won and b.tactical_order == "formation", "spread formation can beat escorted Gart")
+						print("GART_BALANCE count=", count, " deserters_left=", deserters_left, " spread=", spread_fixture, " before_wave2=", wave_one_hp, " after=", _party_hp(b), " won=", state.last_battle_won)
 					if id == "act2_signal_horn":
 						_check(b.objective_recovered != expired_fixture, "signal intercept and expired-clock branch")
 						_check(not expired_fixture or clock_expired, "deadline-expiry fixture activated")
 				_check(b.battle_finished, "real battle resolves: " + id)
 				if b.battle_finished:
 					print("PILOT_REAL_RESULT ", id, " formation=", variant, " won=", state.last_battle_won, " objective=", b.objective_recovered, " reserve=", wave_spawn_count, " expired_fixture=", expired_fixture, " deserters_left=", deserters_left)
-					b.continue_button.pressed.emit()
+					if state.last_battle_won:
+						b.continue_button.pressed.emit()
+					else:
+						b.last_deal_refuse_button.pressed.emit()
 					for frame in 4:
 						await process_frame
 					_check(host.battle == null and host.menu.visible, "result returns to selector")
@@ -183,11 +219,9 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 func _verify_animation_review(host: Control, pilot: Script, deck: Script) -> void:
 	var original := load(deck.SHIELD) as UnitData
 	var candidate := load(pilot.GART_UNIT) as UnitData
-	# Every exported property except display name/role matches the old body.
-	for property in original.get_property_list():
-		var key: String = property.name
-		if int(property.usage) & PROPERTY_USAGE_SCRIPT_VARIABLE and key not in ["unit_name", "visual_role"]:
-			_check(original.get(key) == candidate.get(key), "unchanged UnitData " + key)
+	_check(candidate.max_hp == 340.0 and candidate.damage == 22.0 and candidate.has_enrage_phase and candidate.enrage_threshold == 0.5, "authored human commander balance")
+	for key in ["body_radius", "separation_padding", "separation_strength", "visual_scale", "is_boss", "show_enemy_name"]:
+		_check(original.get(key) == candidate.get(key), "unchanged human scale/collision " + key)
 	for child in host.menu.get_children():
 		if child is Button and child.text.begins_with("АНИМАЦИИ ГАРТА"):
 			child.pressed.emit()
@@ -219,3 +253,11 @@ func _verify_animation_review(host: Control, pilot: Script, deck: Script) -> voi
 			break
 	await process_frame
 	_check(host.menu.visible and host.animation_review == null and host.animation_sprites.is_empty(), "animation review returns through actual back button")
+
+
+func _party_hp(battle: Control) -> float:
+	var total := 0.0
+	for hero: BattleUnit in battle.units:
+		if hero.team == 0 and hero.alive:
+			total += hero.hp
+	return total

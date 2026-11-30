@@ -3,6 +3,7 @@ extends GutTest
 # Original Bone Warden Resource drives enrage thresholds and multipliers.
 const UNIT := preload("res://scenes/battle/unit.tscn")
 const WARDEN := preload("res://resources/units/bone_warden.tres")
+const GART := preload("res://resources/units/gart.tres")
 const KNIGHT := preload("res://resources/units/knight.tres")
 
 var arena: Node2D
@@ -63,3 +64,53 @@ func test_non_boss_with_configured_threshold_never_enrages() -> void:
 	hero.take_damage(hero.max_hp * 0.7)
 	assert_false(hero.enraged)
 	assert_eq(hero.damage, base_damage)
+
+func _spawn_gart() -> BattleUnit:
+	var gart := UNIT.instantiate() as BattleUnit
+	gart.configure(GART, 1, Vector2(450, 320))
+	arena.add_child(gart)
+	gart.set_process(false)
+	return gart
+
+func test_gart_enrages_at_half_hp_without_giant_boss_presentation() -> void:
+	var gart := _spawn_gart()
+	assert_false(gart.is_boss)
+	assert_true(gart.has_enrage_phase)
+	assert_true(gart.uses_polished_enemy_art)
+	assert_almost_eq(gart.art_sprite.scale.x, BattleUnit.ENEMY_DISPLAY_SCALE, 0.001)
+	gart.take_damage(169.0)
+	assert_false(gart.enraged)
+	gart.take_damage(1.0)
+	assert_true(gart.enraged)
+	assert_almost_eq(gart.damage, 22.0 * 1.25, 0.001)
+	assert_almost_eq(gart.attack_interval, 0.82, 0.001)
+	assert_almost_eq(gart.move_speed, 78.0 * 1.15, 0.001)
+	gart.take_damage(20.0)
+	assert_almost_eq(gart.damage, 22.0 * 1.25, 0.001)
+	assert_almost_eq(gart.attack_interval, 0.82, 0.001)
+
+func test_gart_lethal_hit_does_not_start_phase() -> void:
+	var gart := _spawn_gart()
+	gart.take_damage(gart.max_hp)
+	assert_false(gart.alive)
+	assert_false(gart.enraged)
+
+func _spawn_knight_at(position: Vector2, team: int = 0) -> BattleUnit:
+	var knight := UNIT.instantiate() as BattleUnit
+	knight.configure(KNIGHT, team, position)
+	arena.add_child(knight)
+	knight.set_process(false)
+	return knight
+
+func test_gart_axe_cleave_only_damages_heroes_near_primary_target() -> void:
+	var gart := _spawn_gart()
+	var target := _spawn_knight_at(Vector2(400, 320))
+	var near := _spawn_knight_at(Vector2(400, 380))
+	var far := _spawn_knight_at(Vector2(310, 320))
+	var ally := _spawn_knight_at(Vector2(410, 330), 1)
+	gart.target = target
+	gart._attack_target()
+	assert_almost_eq(target.hp, target.max_hp - 22.0, 0.001)
+	assert_almost_eq(near.hp, near.max_hp - 22.0 * 0.45, 0.001)
+	assert_eq(far.hp, far.max_hp)
+	assert_eq(ally.hp, ally.max_hp)

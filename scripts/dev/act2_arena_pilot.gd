@@ -57,7 +57,7 @@ func _ready() -> void:
 	heading.size = Vector2(1200, 50)
 	menu.add_child(heading)
 	var boss_review := review_batch == 7
-	var subtitle := _label("Два варианта финального боя. Новый Гарт с топором и полным набором анимаций. Только F6." if boss_review else "Три локации из утверждённых карт. Настоящий боевой план и живые противники. Только F6.", 18)
+	var subtitle := _label("Гарт усилен: широкий удар топора и ярость при половине здоровья. Два варианта боя. F6." if boss_review else "Три локации из утверждённых карт. Настоящий боевой план и живые противники. Только F6.", 18)
 	subtitle.position = Vector2(40, 78)
 	subtitle.size = Vector2(1200, 50)
 	menu.add_child(subtitle)
