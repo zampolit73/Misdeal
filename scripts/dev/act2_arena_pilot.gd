@@ -11,10 +11,15 @@ const SKIN := preload("res://scripts/ui/event_choice_skin.gd")
 const CARD_IDS := ["act2_sack_under_canvas", "act2_broken_signpost", "act2_night_collectors"]
 const MILL_CARD_IDS := ["act2_mill_channel", "act2_flour_on_boots", "act2_water_gate"]
 
-@export_enum("Road:1", "Mills:2") var review_batch: int = 1
+const FOREST_CARD_IDS := ["act2_watchtower_whistle", "act2_snare_on_trail", "act2_pine_marks"]
+
+@export_enum("Road:1", "Mills:2", "Forest:3") var review_batch: int = 1
 
 func card_ids() -> Array:
-	return MILL_CARD_IDS if review_batch == 2 else CARD_IDS
+	match review_batch:
+		2: return MILL_CARD_IDS
+		3: return FOREST_CARD_IDS
+		_: return CARD_IDS
 
 var menu: Control
 var party: OptionButton
@@ -33,7 +38,8 @@ func _ready() -> void:
 	menu.add_child(background)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var heading := _label("ЗОЛОТАЯ ЖАТВА · МЕЛЬНИЧНЫЕ АРЕНЫ" if review_batch == 2 else "ЮЖНАЯ ДОРОГА · ПРОБНЫЕ АРЕНЫ", 30)
+	var title_by_batch := {1: "ЮЖНАЯ ДОРОГА · ПРОБНЫЕ АРЕНЫ", 2: "ЗОЛОТАЯ ЖАТВА · МЕЛЬНИЧНЫЕ АРЕНЫ", 3: "КРАСНЫЕ ПАРУСА · ЛЕСНЫЕ АРЕНЫ"}
+	var heading := _label(title_by_batch[review_batch], 30)
 	heading.position = Vector2(40, 24)
 	heading.size = Vector2(1200, 50)
 	menu.add_child(heading)

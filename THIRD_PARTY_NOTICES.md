@@ -181,3 +181,7 @@ Six new local cinematic Mage poses for the two recruitment outcomes, built-in Im
 ## Human-scale mill arena revision — act2-mill-arena-scale-v2
 
 Misdeal project / OpenAI ImageGen. Three new original candidate battle backgrounds based on exact internal cards and measured native actor/camera reference; no baked sprites, UI or external assets. [Source and QA](docs/qa/act2_arena_mills_pilot/scale_v2.md). Original plates preserved; commercial release audit outstanding.
+
+## Red Sails forest arena pilot — act2-red-sails-forest-arena-pilot
+
+Misdeal project / OpenAI ImageGen, 2026-11-30. Three original candidates from registered internal cards and measured native actor/camera reference only. [Provenance and QA](docs/qa/act2_arena_red_sails_pilot/README.md). Commercial-release audit outstanding.

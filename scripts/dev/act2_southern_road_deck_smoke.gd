@@ -207,6 +207,9 @@ func _verify_approved_arenas(host: Control) -> void:
 		"act2_sack_under_canvas": "sack_under_canvas.webp",
 		"act2_broken_signpost": "broken_signpost.webp",
 		"act2_night_collectors": "night_collectors.webp",
+		"act2_mill_channel": "mill_channel_scale_v2.webp",
+		"act2_flour_on_boots": "flour_on_boots_scale_v2.webp",
+		"act2_water_gate": "water_gate_scale_v2.webp",
 	}
 	var deck := load(DECK_BATTLE) as Script
 	for card in RUN.CATALOG.data:
@@ -223,7 +226,7 @@ func _verify_approved_arenas(host: Control) -> void:
 		var path := "res://assets/pixel/battle/arenas/act2_southern_road/" + str(expected[card.id])
 		var floor := Rect2(110, 310, 1060, 132)
 		_check(b.battle_backdrop.texture == load(path) and b._get_combat_bounds() == floor, "exact accepted plate and floor " + card.id)
-		_check(b.encounter.encounter_id == card.id and b.units.size() == 5, "full deck roster")
+		_check(b.encounter.encounter_id == card.id and b.units.size() == 3 + str(card.fight.pattern).length(), "full deck roster")
 		for actor in b.units:
 			_check(floor.has_point(actor.position), "actor feet on accepted floor")
 		if card.fight.has("target"):

@@ -16,6 +16,9 @@ const APPROVED_ARENAS := {
 	"act2_sack_under_canvas": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/sack_under_canvas.webp", "floor": Rect2(110, 310, 1060, 132)},
 	"act2_broken_signpost": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/broken_signpost.webp", "floor": Rect2(110, 310, 1060, 132)},
 	"act2_night_collectors": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/night_collectors.webp", "floor": Rect2(110, 310, 1060, 132)},
+	"act2_mill_channel": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/mill_channel_scale_v2.webp", "floor": Rect2(110, 310, 1060, 132)},
+	"act2_flour_on_boots": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/flour_on_boots_scale_v2.webp", "floor": Rect2(110, 310, 1060, 132)},
+	"act2_water_gate": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/water_gate_scale_v2.webp", "floor": Rect2(110, 310, 1060, 132)},
 }
 const FORMATIONS := [
 	[Vector2(825, 258), Vector2(1010, 220), Vector2(1090, 345)],

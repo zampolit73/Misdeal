@@ -1,6 +1,10 @@
-## Акт II · Southern Road Arenas 1.2 · мельницы, масштаб (preview)
+## Акт II · Southern Road Arenas 1.3 · лесные кандидаты (preview)
 
-Три новые подложки `mill_channel_scale_v2.webp`, `flour_on_boots_scale_v2.webp`, `water_gate_scale_v2.webp`, 1280×720, только отдельный F6. Рисовались по утверждённым карточным лицам и фактическим размерам боевых спрайтов; исходники карт и старые подложки сохранены. [Пропорции, источники, QA](qa/act2_arena_mills_pilot/scale_v2.md).
+`watchtower_whistle.webp`, `snare_on_trail.webp`, `pine_marks.webp`: оригинальные подложки 1280×720 по выбранным 17B/18A/19B и принятому масштабу, в изолированном F6 до приёмки. [QA и источники](qa/act2_arena_red_sails_pilot/README.md).
+
+## Акт II · Southern Road Arenas 1.2 · мельницы, масштаб (принято)
+
+Три новые подложки `mill_channel_scale_v2.webp`, `flour_on_boots_scale_v2.webp`, `water_gate_scale_v2.webp`, 1280×720, приняты пользователем и подключены к обычной колоде. Рисовались по утверждённым карточным лицам и фактическим размерам боевых спрайтов; исходники карт и старые подложки сохранены. [Пропорции, источники, QA](qa/act2_arena_mills_pilot/scale_v2.md).
 
 ## Акт II · Southern Road Arenas 1.1 · мельницы (preview)
 

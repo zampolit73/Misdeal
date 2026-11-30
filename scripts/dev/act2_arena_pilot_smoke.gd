@@ -1,7 +1,7 @@
 extends SceneTree
 ## Real native scene fixture; no claim of native window visual approval.
 
-const SCENES := ["res://scenes/dev/act2_arena_pilot.tscn", "res://scenes/dev/act2_arena_mills_pilot.tscn"]
+const SCENES := ["res://scenes/dev/act2_arena_pilot.tscn", "res://scenes/dev/act2_arena_mills_pilot.tscn", "res://scenes/dev/act2_arena_red_sails_pilot.tscn"]
 const PILOT := "res://scripts/dev/act2_arena_pilot_battle.gd"
 const DECK := "res://scripts/dev/act2_deck_battle.gd"
 # Authored at the native 1280×720 Battle canvas, not UnitsLayer-local origins.
@@ -65,7 +65,7 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 			var boot_band := Rect2(units_to_canvas * (floor.position + contact_offset), units_to_canvas.basis_xform(floor.size))
 			_check(boot_band.is_equal_approx(SCREEN_BOOT_BAND), "same native screen boot band")
 			_check(b._get_placement_regions() == [b.PLAYER_PLACEMENT_BOUNDS.intersection(floor)], "same native deployment")
-			_check(deck.APPROVED_ARENAS.has(id) == (host.review_batch == 1), "only accepted candidates route to full deck")
+			_check(deck.APPROVED_ARENAS.has(id) == (host.review_batch != 3), "only accepted candidates route to full deck")
 			for region in b._get_placement_regions():
 				_check(floor.encloses(region), "placement on floor")
 			var enemies: Array[BattleUnit] = []
@@ -84,7 +84,7 @@ func _review(host: Control, pilot: Script, deck: Script, state: Node) -> void:
 					_check(actor.uses_polished_enemy_art, "existing human atlas")
 			if card.fight.has("target"):
 				_check(b.objective_actor == enemies[int(card.fight.target)], "unchanged objective actor")
-				_check(b.objective_panel.text.contains("11.0"), "11s unchanged")
+				_check(b.objective_panel.text.contains("%.1f" % float(card.fight.time)), "authored objective duration unchanged")
 			else:
 				_check(b.objective_actor == null, "no new objective")
 			_check(state.cards_resolved == 0 and not state.has_active_card() and host._safe(), "no campaign progression")

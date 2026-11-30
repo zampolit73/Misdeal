@@ -1,5 +1,7 @@
 # Mill district · human-scale revision
 
+**Accepted:** player confirmed scale-v2, 2026-11-30. Exact plates and geometry now in the ordinary deck; [integration and next batch](../act2_arena_red_sails_pilot/README.md). Historical candidate-validation details follow.
+
 User's native F6 review of 1.1: the fighting people looked like dwarfs compared with mill architecture and props. Scope is only candidate cards 12B / 13A / 15B, not their approved card images, the six accepted arenas, the canonical sprite atlases, or combat rules.
 
 ## Measured scale

@@ -1378,6 +1378,24 @@
         "assets/pixel/battle/arenas/act2_southern_road/flour_on_boots_scale_v2.webp": "030fbbc6d7880cc6bb432bd7ac33690b02ce76a352a3c07072db13277b0781db",
         "assets/pixel/battle/arenas/act2_southern_road/water_gate_scale_v2.webp": "a1a12296dd807d9da972b2aac7b5dac2f1f8477d39dc36670ddbe9661c91038a"
       }
+    },
+    {
+      "id": "act2-red-sails-forest-arena-pilot",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Southern Road Arenas 1.3 forest candidates 17B/18A/19B, exact accepted internal cards and native scale/camera at 4ca5aad0aa1de0e69e90f2a12ccd4f21361501e4",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generated backgrounds from registered Misdeal cards, accepted project arena and native sprite scale reference only; no external artwork, characters or UI baked into plates. Source PNG hashes and exact WebP hashes recorded. Commercial release audit remains outstanding.",
+      "evidence": "docs/qa/act2_arena_red_sails_pilot/README.md",
+      "files": {
+        "assets/pixel/battle/arenas/act2_southern_road/watchtower_whistle.webp": "94d532db572206e73d5cd6b4959ef9a68e9f8edc077ec889ae8339aa7ef96359",
+        "assets/pixel/battle/arenas/act2_southern_road/snare_on_trail.webp": "458feee6e83a636f8644df6baf810cb0e92678068669d2dbf457bbea8408eaab",
+        "assets/pixel/battle/arenas/act2_southern_road/pine_marks.webp": "977e83f892c7bb2f4b3eb05f1d60f9cc1249f94842c5cf41f3e58480dcc71b1f"
+      }
     }
   ],
   "release": {
