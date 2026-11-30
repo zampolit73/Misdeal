@@ -1,3 +1,7 @@
+## 2026-12-01 — Act II Travel batch 2 motion candidate
+
+- Added isolated layered animation timeline, asset manifest, F6 candidate and smoke script for nine real outcomes. Art import and Godot execution pending; no changes to live routing.
+
 ## 2026-12-01 — Act II Travel batch 2 storyboard
 
 - Added isolated F6 camera/storyboard for three approved cards and all nine real outcome branches; smoke script included, execution pending. No live routing or asset changes.
