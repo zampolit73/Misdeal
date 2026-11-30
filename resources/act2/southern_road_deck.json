@@ -808,6 +808,7 @@
   },
   {
     "id": "act2_signal_horn",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_signal_horn.webp",
     "title": "Сигнальный рог",
     "description": "Прервите сигнал. Если дозорный успеет, стрелки выйдут на фланг.",
     "tier": 2,
@@ -825,6 +826,7 @@
   },
   {
     "id": "act2_two_wagon_seats",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_two_wagon_seats.webp",
     "title": "Два места в телеге",
     "description": "На подводу поместятся двое раненых или двое свидетелей.",
     "tier": 2,
@@ -848,6 +850,7 @@
   },
   {
     "id": "act2_last_lodging",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_last_lodging.webp",
     "title": "Последняя ночлежка",
     "description": "У заставы остались свободные койки. Снаружи ждут семьи без денег.",
     "tier": 2,
@@ -875,6 +878,7 @@
   },
   {
     "id": "act2_rope_under_bridge",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_rope_under_bridge.webp",
     "title": "Канат под мостом",
     "description": "Мастер чинит перила и знает сухой проход под настилом.",
     "tier": 2,
