@@ -705,6 +705,7 @@
   },
   {
     "id": "act2_burning_hay",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_burning_hay.webp",
     "title": "Подожжённое сено",
     "description": "За первым заслоном дым редеет. Второй стрелок выходит на другую линию.",
     "tier": 2,
@@ -718,6 +719,7 @@
   },
   {
     "id": "act2_detainee_yard",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_detainee_yard.webp",
     "title": "Двор задержанных",
     "description": "Люди Гарта держат семьи до уплаты долга.",
     "tier": 2,
@@ -749,6 +751,7 @@
   },
   {
     "id": "act2_price_of_protection",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_price_of_protection.webp",
     "title": "Плата за защиту",
     "description": "На дороге требуют сбор. Книгой поборов можно оспорить плату.",
     "tier": 2,
@@ -790,6 +793,7 @@
   },
   {
     "id": "act2_guard_change",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_guard_change.webp",
     "title": "Караул меняется",
     "description": "Старая смена разделилась. Выберите прямую позицию или боковой подход при расстановке.",
     "tier": 2,

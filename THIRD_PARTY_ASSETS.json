@@ -1227,6 +1227,45 @@
         "docs/qa/act2_southern_road_deck/free_fair_batch_2/guard_change.webp": "788df63fafccc0f3839bc3cc20a9fba30ec6294135c8ddecd216cf12ea0d7065",
         "docs/qa/act2_southern_road_deck/free_fair_batch_2/review.jpg": "7086356b0d2c1ee0cffa166cec09280551618df95c34131dc86a908fec4aa691"
       }
+    },
+    {
+      "id": "act2-free-fair-second-approved-card-faces",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Approved 35A / 36B / 37A / 38B from 61a3971e7824acec55a21ec46e79c70fab0c3100; exact lossless panels",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Lossless crops of registered original Free Fair D168 sheets (act2-free-fair-second-card-options); exact decoded RGB verified, no new generation or external reference. Commercial release audit remains outstanding.",
+      "evidence": "docs/qa/act2_southern_road_deck/free_fair_batch_2/README.md",
+      "files": {
+        "assets/pixel/act2_southern_road/cards/act2_burning_hay.webp": "0ea043b6d816028981039c8fee272f4d9e114e94e83dc321a36423db581f041c",
+        "assets/pixel/act2_southern_road/cards/act2_detainee_yard.webp": "0a8e7aa92c350c66d7b5c5e2c69ff192f77eb6f6c1c4ac926177c5b2a33d6a15",
+        "assets/pixel/act2_southern_road/cards/act2_price_of_protection.webp": "075b532df351601e848819ac6d8776054a9985a5c73064d95da0d9f2182967de",
+        "assets/pixel/act2_southern_road/cards/act2_guard_change.webp": "2101bd6fb0036f8492abe0d6bde449f6b180e93cb1b252fb4af2dec8609a5883"
+      }
+    },
+    {
+      "id": "act2-free-fair-third-card-options",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "2026-11-30 Free Fair D168 options 39–42, four exact lossless sheets and derived review",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original text-only project prompts, new anonymous living people and places. No external references or assets imported. Exact source PNG and lossless WebP hashes, prompts, provenance and derived review recorded; runtime selection and commercial release audit remain outstanding.",
+      "evidence": "docs/qa/act2_southern_road_deck/free_fair_batch_3/README.md",
+      "files": {
+        "docs/qa/act2_southern_road_deck/free_fair_batch_3/signal_horn.webp": "a1d1d3a2b9345bdf3d21d7c852e190915f0d337d485ddd6562fcfabb0f1413c2",
+        "docs/qa/act2_southern_road_deck/free_fair_batch_3/two_wagon_seats.webp": "88819e7f599e963b1763167a3127411603622aaed9bf7bb44cd511caf4b54dbb",
+        "docs/qa/act2_southern_road_deck/free_fair_batch_3/last_lodging.webp": "ddf0bda280ff6b9d64a4c3dcf67fd152168f42b24bafc0ad775970b29806f25c",
+        "docs/qa/act2_southern_road_deck/free_fair_batch_3/rope_under_bridge.webp": "18caa488563096d22812553ac0d36fdd64343c71888b1e8f3589c634ced02a00",
+        "docs/qa/act2_southern_road_deck/free_fair_batch_3/review.jpg": "23bea8bc1c8582fbea353ecea6a2599fc99c6cd29dd49c8b87059d4a3ef21e8f"
+      }
     }
   ],
   "release": {

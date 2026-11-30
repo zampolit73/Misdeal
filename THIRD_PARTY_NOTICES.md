@@ -149,3 +149,11 @@ Six new local cinematic Mage poses for the two recruitment outcomes, built-in Im
 ## Project-origin first Free Fair card faces
 
 `act2-free-fair-first-approved-card-faces`: Misdeal project / OpenAI ImageGen, 2026-11-30. Exact lossless crops 31A, 32A, 33B, 34B from registered original text-only illustrations; no new external references. [Source, selections and provenance](docs/qa/act2_southern_road_deck/free_fair_batch_1/README.md). Existing commercial release audit remains outstanding.
+
+## Project-origin second Free Fair card faces
+
+`act2-free-fair-second-approved-card-faces`: Misdeal project / OpenAI ImageGen, 2026-11-30. Exact lossless crops 35A, 36B, 37A, 38B from registered original text-only illustrations; no new external references. [Source, selections and provenance](docs/qa/act2_southern_road_deck/free_fair_batch_2/README.md). Existing commercial release audit remains outstanding.
+
+## Project-origin third Free Fair option sheets
+
+`act2-free-fair-third-card-options`: Misdeal project / OpenAI ImageGen, 2026-11-30. Original text-only D168 card options 39–42; all sources, hashes and prompts in [the review package](docs/qa/act2_southern_road_deck/free_fair_batch_3/README.md). No external asset imported; awaiting player visual selection; commercial release audit remains outstanding.

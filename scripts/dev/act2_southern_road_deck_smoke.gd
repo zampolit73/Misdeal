@@ -153,6 +153,7 @@ func _verify_table(host: Control) -> void:
 		"act2_three_stone_knocks", "act2_marked_contractor", "act2_salt_for_flour",
 		"act2_grain_ledger", "act2_river_healer", "act2_false_receipt", "act2_closing_market",
 		"act2_convoy_in_ditch", "act2_carters_in_ditch", "act2_sealed_granary", "act2_white_flag",
+		"act2_burning_hay", "act2_detainee_yard", "act2_price_of_protection", "act2_guard_change",
 	]
 	var first_batch := ["act2_southern_ruts", "act2_sack_under_canvas", "act2_broken_signpost"]
 	for card in RUN.CATALOG.data:

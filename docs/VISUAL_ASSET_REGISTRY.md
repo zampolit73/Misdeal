@@ -1,3 +1,7 @@
+## Act II · Free Fair — second approved card faces
+
+Approved 35A / 36B / 37A / 38B across `act2_burning_hay`, `act2_detainee_yard`, `act2_price_of_protection` and `act2_guard_change`. Exact lossless panels from registered D168 sheets, shared offer/reader/action asset. [Source and selection](qa/act2_southern_road_deck/free_fair_batch_2/README.md). D168 options 39–42 staged, not runtime assets: [review](qa/act2_southern_road_deck/free_fair_batch_3/README.md).
+
 ## Act II · Free Fair — first approved card faces
 
 Approved 31A / 32A / 33B / 34B across `act2_convoy_in_ditch`, `act2_carters_in_ditch`, `act2_sealed_granary` and `act2_white_flag`. Exact lossless panels from registered D168 sheets, shared offer/reader/action asset. [Source and selection](qa/act2_southern_road_deck/free_fair_batch_1/README.md).
