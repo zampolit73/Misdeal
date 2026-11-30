@@ -1,0 +1,137 @@
+extends Control
+## Direct F6 review of three candidate arenas with native Battle.
+
+const RUN := preload("res://scripts/core/act2_southern_road_run.gd")
+const BATTLE := preload("res://scenes/battle/battle.tscn")
+const PILOT := preload("res://scripts/dev/act2_arena_pilot_battle.gd")
+const SAVE := preload("res://scripts/core/run_save_service.gd")
+const MEMORY := preload("res://scripts/memory/memory_profile.gd")
+const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
+const SKIN := preload("res://scripts/ui/event_choice_skin.gd")
+const CARD_IDS := ["act2_sack_under_canvas", "act2_broken_signpost", "act2_night_collectors"]
+
+var menu: Control
+var party: OptionButton
+var battle: Control
+var error_label: Label
+
+func _safe() -> bool:
+	return SAVE.instance().path.is_empty() and MEMORY.instance().path.is_empty() and ARCHIVE.instance().path.is_empty()
+
+func _ready() -> void:
+	menu = Control.new()
+	add_child(menu)
+	menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var background := ColorRect.new()
+	background.color = Color("140e0c")
+	menu.add_child(background)
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var heading := _label("ЮЖНАЯ ДОРОГА · ПРОБНЫЕ АРЕНЫ", 30)
+	heading.position = Vector2(40, 24)
+	heading.size = Vector2(1200, 50)
+	menu.add_child(heading)
+	var subtitle := _label("Три локации из утверждённых карт. Настоящий боевой план и живые противники. Только F6.", 18)
+	subtitle.position = Vector2(40, 78)
+	subtitle.size = Vector2(1200, 50)
+	menu.add_child(subtitle)
+	for i in CARD_IDS.size():
+		var card := _find_card(CARD_IDS[i])
+		var panel := Panel.new()
+		panel.add_theme_stylebox_override("panel", SKIN.plate_style())
+		panel.position = Vector2(30 + i * 410, 150)
+		panel.size = Vector2(400, 345)
+		menu.add_child(panel)
+		var picture := TextureRect.new()
+		picture.position = Vector2(8, 8)
+		picture.size = Vector2(384, 216)
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		picture.texture = load(PILOT.PILOT_PLATES[CARD_IDS[i]]) as Texture2D
+		picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		panel.add_child(picture)
+		var title := _label("%d · %s" % [card.number, card.title], 21)
+		title.position = Vector2(8, 224)
+		title.size = Vector2(384, 44)
+		panel.add_child(title)
+		var launch := Button.new()
+		launch.text = "ПРОБНЫЙ БОЙ"
+		launch.position = Vector2(24, 280)
+		launch.size = Vector2(352, 52)
+		launch.disabled = not _safe() or picture.texture == null
+		launch.pressed.connect(_launch_from_menu.bind(CARD_IDS[i]))
+		panel.add_child(launch)
+	var party_label := _label("Состав отряда", 20)
+	party_label.position = Vector2(200, 530)
+	party_label.size = Vector2(300, 45)
+	menu.add_child(party_label)
+	party = OptionButton.new()
+	party.position = Vector2(510, 530)
+	party.size = Vector2(540, 48)
+	for pick in ["Рыцарь", "Рыцарь + Следопыт", "Рыцарь + Следопыт + Маг"]:
+		party.add_item(pick)
+	party.select(2)
+	menu.add_child(party)
+	error_label = _label("" if _safe() else "Откройте эту сцену отдельно через F6.", 18)
+	error_label.position = Vector2(40, 600)
+	error_label.size = Vector2(1200, 70)
+	menu.add_child(error_label)
+
+func _label(copy: String, point: int) -> Label:
+	var label := Label.new()
+	label.text = copy
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_override("font", SKIN.serif(true))
+	label.add_theme_color_override("font_color", Color("e4cfad"))
+	label.add_theme_font_size_override("font_size", point)
+	return label
+
+func _find_card(id: String) -> Dictionary:
+	for card in RUN.CATALOG.data:
+		if card.id == id:
+			return card
+	return {}
+
+func _launch_from_menu(id: String) -> void:
+	launch_review(id, party.selected + 1)
+
+func launch_review(id: String, party_count: int) -> bool:
+	if not _safe() or is_instance_valid(battle) or id not in CARD_IDS or party_count < 1 or party_count > 3:
+		return false
+	var card := _find_card(id)
+	var state := get_node_or_null("/root/RunState")
+	if state == null or card.is_empty() or not ResourceLoader.exists(PILOT.PILOT_PLATES[id]):
+		return false
+	state.reset_run()
+	if not state.choose_protagonist("knight"):
+		return false
+	for index in range(1, party_count):
+		if not state.recruit_companion(state.HERO_ROLES[index], "Пробная арена"):
+			return false
+	state.select_encounter("")
+	state.last_battle_won = false
+	state.combat_formation_by_card[id] = 0
+	battle = BATTLE.instantiate() as Control
+	battle.set_script(PILOT)
+	battle.set("road_card", card)
+	battle.set("road_facts", {})
+	battle.set("isolated_encounter_review", true)
+	battle.set("isolated_review_action_label", "К АРЕНАМ")
+	battle.connect("isolated_review_finished", _return_to_menu, CONNECT_DEFERRED)
+	menu.hide()
+	add_child(battle)
+	battle.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	return true
+
+func _return_to_menu() -> void:
+	if is_instance_valid(battle):
+		for child in battle.find_children("*", "AudioStreamPlayer", true, false):
+			var player := child as AudioStreamPlayer
+			player.stop()
+			player.stream = null
+		remove_child(battle)
+		battle.queue_free()
+	battle = null
+	menu.show()

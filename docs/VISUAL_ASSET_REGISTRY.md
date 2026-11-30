@@ -1,3 +1,7 @@
+## Акт II · Southern Road Arenas 1.0 (pilot)
+
+Новые кандидатные 1280×720 подложки 3/4/8 находятся в `assets/pixel/battle/arenas/act2_southern_road/`, только отдельный F6, не в полной колоде. Точные карточные источники и принятый ракурс «Два мундира», без нарисованных бойцов. [Пилот и QA](qa/act2_arena_pilot/README.md).
+
 ## Act II · all approved card faces
 
 Approved 43A / 44B / 45B / XIIIB across `act2_false_pass`, `act2_two_captains_yard`, `act2_gart_last_offer` and `act2_gart_xiii`. Exact lossless panels, shared offer/reader/action asset; 45/45 ordinary cards and separate XIII. [Selection, sources and QA](qa/act2_southern_road_deck/free_fair_batch_4/README.md). Keep these accepted faces unchanged; arena views are separate new scene plates based on the approved card concepts.

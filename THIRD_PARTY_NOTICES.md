@@ -169,3 +169,7 @@ Six new local cinematic Mage poses for the two recruitment outcomes, built-in Im
 ## Project-origin final Free Fair approved card faces
 
 `act2-free-fair-final-approved-card-faces`: Misdeal project / OpenAI ImageGen, 2026-11-30. Exact lossless crops 43A, 44B, 45B, XIIIB from registered original illustrations; no new external references. [Source, selections and provenance](docs/qa/act2_southern_road_deck/free_fair_batch_4/README.md). Existing commercial release audit remains outstanding.
+
+## Project-origin Southern Road arena pilots
+
+`act2-southern-road-arena-pilot`: Misdeal project / OpenAI ImageGen, 2026-11-30. Three original backgrounds, using only registered project card and arena references. [Provenance and hashes](docs/qa/act2_arena_pilot/README.md). Commercial release audit remains outstanding.

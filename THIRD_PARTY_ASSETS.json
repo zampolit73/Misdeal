@@ -1324,6 +1324,24 @@
         "assets/pixel/act2_southern_road/cards/act2_gart_last_offer.webp": "856871f021f810a8501b425a0f95a19c6e34a82baca86e37ff1cfede67b098b6",
         "assets/pixel/act2_southern_road/cards/act2_gart_xiii.webp": "5fb9186d233229bc63d4880c1319ca81ec8002a338ceb805c0a4f8e0f83fe9bc"
       }
+    },
+    {
+      "id": "act2-southern-road-arena-pilot",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Southern Road Arenas 1.0 candidate batch 3/4/8, from accepted internal cards at 4caded871901565cc36631f1b153197821cb3591 and accepted Two Uniforms camera",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "New original generated backgrounds from registered Misdeal internal generated references only, no third-party source or audio. Source PNG and runtime SHA256 recorded; commercial release audit remains outstanding.",
+      "evidence": "docs/qa/act2_arena_pilot/README.md",
+      "files": {
+        "assets/pixel/battle/arenas/act2_southern_road/sack_under_canvas.webp": "03783370736330c39913537cfbd09a04fdca3fce35a1db5af4a2e40941aa1c55",
+        "assets/pixel/battle/arenas/act2_southern_road/broken_signpost.webp": "dbbfe38222d7e1336a67f5492841d123d528eb8d0693ca01971e51f84beaccd3",
+        "assets/pixel/battle/arenas/act2_southern_road/night_collectors.webp": "a6ecb25b1b766d99aed9ebf21239df289fbb5eee0b745746b78b75df19090af0"
+      }
     }
   ],
   "release": {
