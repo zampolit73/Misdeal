@@ -472,6 +472,7 @@
   },
   {
     "id": "act2_three_stone_knocks",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_three_stone_knocks.webp",
     "title": "Три удара по камню",
     "description": "Первая группа удерживает уступ. После короткой передышки дозор выходит сбоку.",
     "tier": 1,
@@ -485,6 +486,7 @@
   },
   {
     "id": "act2_marked_contractor",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_marked_contractor.webp",
     "title": "Подрядчик с клеймом",
     "description": "Мастер просит выкупить инструменты для бригады с дороги.",
     "tier": 1,
@@ -516,6 +518,7 @@
   },
   {
     "id": "act2_salt_for_flour",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_salt_for_flour.webp",
     "title": "Соль за муку",
     "description": "На речном рынке есть припасы и военное снаряжение.",
     "tier": 1,

@@ -1,3 +1,7 @@
+## Act II · Red Sails — final approved card faces
+
+Approved 24B / 25B / 26A across `act2_three_stone_knocks`, `act2_marked_contractor` and `act2_salt_for_flour`. Exact lossless panels from registered D168 sheets, shared offer/reader/action asset. All 15 Red Sails faces approved. [Source and selection](qa/act2_southern_road_deck/red_sails_batch_4/README.md).
+
 ## Act II · Red Sails — third approved card faces
 
 Approved 20A / 21B / 22A / 23B across `act2_hunter_shelter`, `act2_no_banners_fire`, `act2_white_dust` and `act2_debt_board`. Exact lossless panels from registered D168 sheets, shared offer/reader/action asset. [Source and selection](qa/act2_southern_road_deck/red_sails_batch_3/README.md).

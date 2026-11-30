@@ -141,3 +141,7 @@ Six new local cinematic Mage poses for the two recruitment outcomes, built-in Im
 ## Project-origin Act II Golden Harvest — cards 12–15
 
 `act2-golden-harvest-fourth-approved-card-faces`: Misdeal project / OpenAI ChatGPT ImageGen, 2026-11-30. Exact lossless crops of approved 12B, 13A, 14B and 15B from the original project sheets. [Source and approval](docs/qa/act2_southern_road_deck/golden_harvest_batch_4/README.md).
+
+## Project-origin final Red Sails card faces
+
+`act2-red-sails-final-approved-card-faces`: Misdeal project / OpenAI ImageGen, 2026-11-30. Exact lossless crops 24B, 25B, 26A from registered original text-only illustrations; no new external references. [Source, selections and provenance](docs/qa/act2_southern_road_deck/red_sails_batch_4/README.md). Existing commercial release audit remains outstanding.

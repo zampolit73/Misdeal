@@ -150,6 +150,7 @@ func _verify_table(host: Control) -> void:
 		"act2_mill_channel", "act2_flour_on_boots", "act2_fisher_smokehouse", "act2_water_gate",
 		"act2_forest_share", "act2_watchtower_whistle", "act2_snare_on_trail", "act2_pine_marks",
 		"act2_hunter_shelter", "act2_no_banners_fire", "act2_white_dust", "act2_debt_board",
+		"act2_three_stone_knocks", "act2_marked_contractor", "act2_salt_for_flour",
 		"act2_grain_ledger", "act2_river_healer", "act2_false_receipt", "act2_closing_market",
 	]
 	var first_batch := ["act2_southern_ruts", "act2_sack_under_canvas", "act2_broken_signpost"]

@@ -1150,6 +1150,24 @@
         "docs/qa/act2_southern_road_deck/red_sails_batch_4/marked_contractor.webp": "2d135bc82187997509ac53e464b53815a70c0771714cb9c9af15720f3bc9d46e",
         "docs/qa/act2_southern_road_deck/red_sails_batch_4/salt_for_flour.webp": "cbb6fb5fad071c5c79e81b08e5d7775a2b75ccc96f73880908df4a6ed45aba8f"
       }
+    },
+    {
+      "id": "act2-red-sails-final-approved-card-faces",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Approved 24B / 25B / 26A from ee8720f5c7718d04c52b771edb33c61ca1bb852c; exact lossless panels",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Lossless crops of previously registered original Red Sails D168 sheets (act2-red-sails-final-card-options); exact decoded RGB verified, no new generation or external reference. Existing commercial release audit remains outstanding.",
+      "evidence": "docs/qa/act2_southern_road_deck/red_sails_batch_4/README.md",
+      "files": {
+        "assets/pixel/act2_southern_road/cards/act2_three_stone_knocks.webp": "9714d00a4b96d31eab8658eef440b2645e68d6cf25f60fff8a5eee0a18b372c6",
+        "assets/pixel/act2_southern_road/cards/act2_marked_contractor.webp": "ef4638a5056dc81427f18af5671d66ecefb8d3b79edf52dafe5cbb1146fecfdc",
+        "assets/pixel/act2_southern_road/cards/act2_salt_for_flour.webp": "92f3e6a0938493e367c874d2c39c682f48985c158e2192935b7341cd2b952ffa"
+      }
     }
   ],
   "release": {
