@@ -1,3 +1,7 @@
+## Act II · Red Sails — second approved card faces
+
+Approved 16A / 17B / 18A / 19B across `act2_forest_share`, `act2_watchtower_whistle`, `act2_snare_on_trail` and `act2_pine_marks`. Exact lossless panels from registered D168 sheets, shared offer/reader/action asset. [Source and selection](qa/act2_southern_road_deck/red_sails_batch_2/README.md).
+
 ## Act II · Red Sails — first approved card faces
 
 Approved 27A / 28B / 29B / 30A for `act2_grain_ledger`, `act2_river_healer`, `act2_false_receipt` and `act2_closing_market` are exact lossless quadrants from the registered D168 sheets. Both F6 scenes share the same files. [Selection and provenance](qa/act2_red_sails/README.md).
