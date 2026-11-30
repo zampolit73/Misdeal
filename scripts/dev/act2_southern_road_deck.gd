@@ -190,6 +190,9 @@ func _offer_card(data: Dictionary, position: Vector2, slot: int) -> Button:
 	return button
 
 func _offer_art(data: Dictionary) -> Texture2D:
+	var approved_path: String = data.get("art_path", "")
+	if not approved_path.is_empty():
+		return load(approved_path) as Texture2D
 	if data.id == "act2_two_uniforms":
 		var approved := ART.get_run_card_texture(data.id)
 		if approved != null:

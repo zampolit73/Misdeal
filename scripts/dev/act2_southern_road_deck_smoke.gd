@@ -137,6 +137,21 @@ func _verify_table(host: Control) -> void:
 	await process_frame
 	_check(not host._offer_modal_open() and root.gui_get_focus_owner() == first, "reader restores card focus")
 
+	for card in RUN.CATALOG.data:
+		if card.id not in ["act2_southern_ruts", "act2_sack_under_canvas", "act2_broken_signpost"]:
+			continue
+		var approved: Texture2D = load("res://assets/pixel/act2_southern_road/cards/%s.webp" % card.id)
+		_check(approved != null and approved.get_size() == Vector2(1254, 627), "approved panel imports: " + card.id)
+		var offer: Button = host._offer_card(card, Vector2(15, 235), 1)
+		_check(approved != null and offer.get_node("Art").texture == approved, "approved offer face: " + card.id)
+		_check(host._inspect_card(offer, card, "ЮЖНАЯ ДОРОГА"), "reader opens: " + card.id)
+		reader = host.screen.get_node("JourneyCardReader")
+		_check(approved != null and reader.lore_art.texture == approved, "approved reader art: " + card.id)
+		reader.close()
+		await process_frame
+		await process_frame
+		offer.queue_free()
+
 func _validate_encounter(card: Dictionary) -> void:
 	if card.fight.get("native", false):
 		var source := load("res://resources/cards/%s.tres" % card.id) as RunCardData

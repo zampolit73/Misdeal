@@ -909,6 +909,24 @@
         "docs/qa/act2_southern_road_deck/first_cards/sack.webp": "cef5e786492d8a3d36a9e72da7de01e56a345d9f0da08a98509291e1f0922471",
         "docs/qa/act2_southern_road_deck/first_cards/sign.webp": "a77883adb5e3b7ea7506db07456d5a6b9cdc76ffa546eff55b921fd92f6f0f71"
       }
+    },
+    {
+      "id": "act2-southern-road-first-card-approved",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Approved A/B/A at 43d8edaa0aed4cc0b2f64654ad83efd940a690d5; exact lossless panels",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Lossless crops from the three already registered original project sheets. No new generation or references. Decoded pixels checked against approved panels.",
+      "evidence": "docs/qa/act2_southern_road_deck/first_cards/README.md",
+      "files": {
+        "assets/pixel/act2_southern_road/cards/act2_southern_ruts.webp": "84d8f42d6cb71b7223c0f608f567e4f2f46768f2daf2a050947d332217f403c3",
+        "assets/pixel/act2_southern_road/cards/act2_sack_under_canvas.webp": "f01c67b92b90b7db01c769f010007a91dad739398a8a2f667a91eaa0db585cbe",
+        "assets/pixel/act2_southern_road/cards/act2_broken_signpost.webp": "2c98bfc8f6f2acebf9ef69fe5cc6ddf2927c002699ec301769f9b68a19a84d38"
+      }
     }
   ],
   "release": {

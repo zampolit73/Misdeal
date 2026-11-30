@@ -1,3 +1,7 @@
+## Act II · Golden Harvest — first approved card faces
+
+Original approved panels A/B/A for `act2_southern_ruts`, `act2_sack_under_canvas` and `act2_broken_signpost` are exact lossless crops. Paths live on the deck entries and are shared by the offer and reader. [Selection and provenance](qa/act2_southern_road_deck/first_cards/README.md).
+
 ## Act II · Golden Harvest 1.2 — selected Two Uniforms card
 
 `assets/pixel/card_unification_v1/run/act2_two_uniforms_approved_option3.webp.b64` — only the player-selected third, exact prepared 448×274 WebP; no repaint, no crop or color change after approval. Original RGB source matched player attachment pixel-for-pixel. Existing production DS3 card frame and catalog, isolated F6. [Hashes, approval and QA](qa/act2_golden_harvest/CARD_OPTIONS.md).

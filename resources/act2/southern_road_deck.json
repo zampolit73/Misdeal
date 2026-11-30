@@ -1,6 +1,7 @@
 [
   {
     "id": "act2_southern_ruts",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_southern_ruts.webp",
     "title": "Колеи на юг",
     "description": "Разбитая подвода перегородила разбитый тракт. Дезертир за колесом просит не выдавать его.",
     "tier": 0,
@@ -38,6 +39,7 @@
   },
   {
     "id": "act2_sack_under_canvas",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_sack_under_canvas.webp",
     "title": "Мешок под брезентом",
     "description": "Налётчики бросаются к краю дороги. Выбрали укрытие в канаве и ждут путников.",
     "tier": 0,
@@ -51,6 +53,7 @@
   },
   {
     "id": "act2_broken_signpost",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_broken_signpost.webp",
     "title": "Сломанный указатель",
     "description": "Дорожный заслон прикрывает подход к указателю. Отбейте перекрёсток.",
     "tier": 0,
