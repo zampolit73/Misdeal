@@ -13,12 +13,15 @@ const MILL_CARD_IDS := ["act2_mill_channel", "act2_flour_on_boots", "act2_water_
 
 const FOREST_CARD_IDS := ["act2_watchtower_whistle", "act2_snare_on_trail", "act2_pine_marks"]
 
-@export_enum("Road:1", "Mills:2", "Forest:3") var review_batch: int = 1
+const STONE_ROAD_CARD_IDS := ["act2_white_dust", "act2_three_stone_knocks", "act2_convoy_in_ditch"]
+
+@export_enum("Road:1", "Mills:2", "Forest:3", "StoneRoad:4") var review_batch: int = 1
 
 func card_ids() -> Array:
 	match review_batch:
 		2: return MILL_CARD_IDS
 		3: return FOREST_CARD_IDS
+		4: return STONE_ROAD_CARD_IDS
 		_: return CARD_IDS
 
 var menu: Control
@@ -38,7 +41,7 @@ func _ready() -> void:
 	menu.add_child(background)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var title_by_batch := {1: "ЮЖНАЯ ДОРОГА · ПРОБНЫЕ АРЕНЫ", 2: "ЗОЛОТАЯ ЖАТВА · МЕЛЬНИЧНЫЕ АРЕНЫ", 3: "КРАСНЫЕ ПАРУСА · ЛЕСНЫЕ АРЕНЫ"}
+	var title_by_batch := {1: "ЮЖНАЯ ДОРОГА · ПРОБНЫЕ АРЕНЫ", 2: "ЗОЛОТАЯ ЖАТВА · МЕЛЬНИЧНЫЕ АРЕНЫ", 3: "КРАСНЫЕ ПАРУСА · ЛЕСНЫЕ АРЕНЫ", 4: "ДОРОГА К ЯРМАРКЕ · ПРОБНЫЕ АРЕНЫ"}
 	var heading := _label(title_by_batch[review_batch], 30)
 	heading.position = Vector2(40, 24)
 	heading.size = Vector2(1200, 50)

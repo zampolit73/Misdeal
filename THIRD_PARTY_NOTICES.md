@@ -185,3 +185,7 @@ Misdeal project / OpenAI ImageGen. Three new original candidate battle backgroun
 ## Red Sails forest arena pilot — act2-red-sails-forest-arena-pilot
 
 Misdeal project / OpenAI ImageGen, 2026-11-30. Three original candidates from registered internal cards and measured native actor/camera reference only. [Provenance and QA](docs/qa/act2_arena_red_sails_pilot/README.md). Commercial-release audit outstanding.
+
+## Stone road and convoy arena pilot — act2-stone-road-convoy-arena-pilot
+
+Misdeal project / OpenAI ImageGen, 2026-11-30, three original environments from internal registered cards and native scale/camera reference only. [Provenance and QA](docs/qa/act2_arena_stone_road_pilot/README.md). Commercial-release audit outstanding.

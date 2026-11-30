@@ -11,6 +11,9 @@ const PILOT_PLATES := {
 	"act2_watchtower_whistle": "res://assets/pixel/battle/arenas/act2_southern_road/watchtower_whistle.webp",
 	"act2_snare_on_trail": "res://assets/pixel/battle/arenas/act2_southern_road/snare_on_trail.webp",
 	"act2_pine_marks": "res://assets/pixel/battle/arenas/act2_southern_road/pine_marks.webp",
+	"act2_white_dust": "res://assets/pixel/battle/arenas/act2_southern_road/white_dust.webp",
+	"act2_three_stone_knocks": "res://assets/pixel/battle/arenas/act2_southern_road/three_stone_knocks.webp",
+	"act2_convoy_in_ditch": "res://assets/pixel/battle/arenas/act2_southern_road/convoy_in_ditch.webp",
 }
 # Retain the existing isolated review route with exactly the accepted floor.
 # The full deck now owns the same art/floor contract; this preview no longer
@@ -18,14 +21,14 @@ const PILOT_PLATES := {
 const PILOT_FLOOR := Rect2(110, 310, 1060, 132)
 
 
-# Forest candidates: paint the dry floor to the accepted native boot band, not
+# Stone-road candidates: paint the dry floor to the accepted native boot band, not
 # the local unit origins. UnitsLayer (20,96) + FLOOR_CONTACT_Y (36) shifts
 # PILOT_FLOOR to visible boot positions x=130..1190, y=442..574.
 # Inherit the existing placement and sprite scale; never resize the actors.
 const CANDIDATE_ARENAS := {
-	"act2_watchtower_whistle": {"plate": PILOT_PLATES["act2_watchtower_whistle"], "floor": PILOT_FLOOR},
-	"act2_snare_on_trail": {"plate": PILOT_PLATES["act2_snare_on_trail"], "floor": PILOT_FLOOR},
-	"act2_pine_marks": {"plate": PILOT_PLATES["act2_pine_marks"], "floor": PILOT_FLOOR},
+	"act2_white_dust": {"plate": PILOT_PLATES["act2_white_dust"], "floor": PILOT_FLOOR},
+	"act2_three_stone_knocks": {"plate": PILOT_PLATES["act2_three_stone_knocks"], "floor": PILOT_FLOOR},
+	"act2_convoy_in_ditch": {"plate": PILOT_PLATES["act2_convoy_in_ditch"], "floor": PILOT_FLOOR},
 }
 
 func _arena_profile() -> Dictionary:

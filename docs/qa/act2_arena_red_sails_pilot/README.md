@@ -1,5 +1,7 @@
 # Act II · Southern Road Arenas 1.3 — Red Sails forest district
 
+**Integrated:** the player requested continuation after the review. Exact profiles now in the ordinary deck. [Next batch and integration QA](../act2_arena_stone_road_pilot/README.md). Historical candidate evidence below.
+
 Player accepted the exact mill scale-v2 backgrounds 12/13/15 on 2026-11-30. They now route through the ordinary deck Battle, with the same approved floor, placement and assets. The six prior and native arenas remain unchanged. Total accepted/native: 9/22. New forest #17/18/19 are only in the isolated F6 scene `scenes/dev/act2_arena_red_sails_pilot.tscn` (review_batch=3). No new enemy art, rules, rewards, or save routes. #17 retains its original 8-second intercept; #18 trap is only background storytelling, not a new hazard.
 
 ## Scale and origin

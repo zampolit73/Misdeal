@@ -1,6 +1,10 @@
-## Акт II · Southern Road Arenas 1.3 · лесные кандидаты (preview)
+## Акт II · Southern Road Arenas 1.4 · дорога к ярмарке (preview)
 
-`watchtower_whistle.webp`, `snare_on_trail.webp`, `pine_marks.webp`: оригинальные подложки 1280×720 по выбранным 17B/18A/19B и принятому масштабу, в изолированном F6 до приёмки. [QA и источники](qa/act2_arena_red_sails_pilot/README.md).
+`white_dust.webp`, `three_stone_knocks.webp`, `convoy_in_ditch.webp`: 1280×720, по исходникам 22A/24B/31A, принятому масштабу и разным материалам земли. Только отдельный F6 до приёмки. [QA и источники](qa/act2_arena_stone_road_pilot/README.md).
+
+## Акт II · Southern Road Arenas 1.3 · лесные арены (подключены)
+
+`watchtower_whistle.webp`, `snare_on_trail.webp`, `pine_marks.webp`: оригинальные подложки 1280×720 по выбранным 17B/18A/19B и принятому масштабу, точные фоны подключены к обычной колоде после команды продолжать. [QA и источники](qa/act2_arena_red_sails_pilot/README.md).
 
 ## Акт II · Southern Road Arenas 1.2 · мельницы, масштаб (принято)
 

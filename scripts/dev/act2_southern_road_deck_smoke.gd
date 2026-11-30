@@ -210,6 +210,9 @@ func _verify_approved_arenas(host: Control) -> void:
 		"act2_mill_channel": "mill_channel_scale_v2.webp",
 		"act2_flour_on_boots": "flour_on_boots_scale_v2.webp",
 		"act2_water_gate": "water_gate_scale_v2.webp",
+		"act2_watchtower_whistle": "watchtower_whistle.webp",
+		"act2_snare_on_trail": "snare_on_trail.webp",
+		"act2_pine_marks": "pine_marks.webp",
 	}
 	var deck := load(DECK_BATTLE) as Script
 	for card in RUN.CATALOG.data:
@@ -234,7 +237,7 @@ func _verify_approved_arenas(host: Control) -> void:
 			for actor in b.units:
 				if actor.team == 1:
 					enemies.append(actor)
-			_check(b.objective_actor == enemies[int(card.fight.target)] and b.objective_panel.text.contains("11.0"), "same intercept target and duration")
+			_check(b.objective_actor == enemies[int(card.fight.target)] and b.objective_panel.text.contains("%.1f" % float(card.fight.time)), "same intercept target and duration")
 		for child in b.find_children("*", "AudioStreamPlayer", true, false):
 			var player := child as AudioStreamPlayer
 			player.stop()
