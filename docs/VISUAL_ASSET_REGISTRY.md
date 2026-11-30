@@ -1,3 +1,7 @@
+## Act II · Golden Harvest — second card-art review batch
+
+Pairs for `act2_wheel_wager`, `act2_seed_sack` and `act2_night_collectors` are archived for review. [Options and origin](qa/act2_southern_road_deck/golden_harvest_batch_2/README.md).
+
 ## Act II · Golden Harvest — first approved card faces
 
 Original approved panels A/B/A for `act2_southern_ruts`, `act2_sack_under_canvas` and `act2_broken_signpost` are exact lossless crops. Paths live on the deck entries and are shared by the offer and reader. [Selection and provenance](qa/act2_southern_road_deck/first_cards/README.md).

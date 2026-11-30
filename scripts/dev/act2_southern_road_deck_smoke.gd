@@ -84,6 +84,13 @@ func _run() -> void:
 				card = offer
 				break
 		_check(host.choose_card(card.id), "choose live " + card.id)
+		if slot <= 1:
+			var panel: Control = host.screen.get_node("ActiveCard")
+			var illustration := panel.find_child("ActiveCardArt", true, false) as TextureRect
+			_check(illustration.texture != null and illustration.texture == host._offer_art(card), "same card illustration on action screen")
+			_check(Rect2(0, 0, 1280, 720).encloses(panel.get_global_rect()), "action screen fits 1280x720")
+			for action in panel.find_children("*", "Button", true, false):
+				_check(not action.get_global_rect().intersects(illustration.get_global_rect()), "illustration stays clear of action buttons")
 		if card.has("fight"):
 			host.start_battle()
 			var battle: Control = host.battle

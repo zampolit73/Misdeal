@@ -231,16 +231,35 @@ func choose_card(id: String) -> bool:
 func _show_card() -> void:
 	_new_screen("card")
 	_mount_table()
-	var panel := _panel(Rect2(140, 197, 1000, 485))
+	var panel := _panel(Rect2(116, 168, 1048, 520))
+	panel.name = "ActiveCard"
 	var data: Dictionary = route.active
-	_label(panel, data.title, Rect2(30, 14, 940, 53), 31)
+	_label(panel, data.title, Rect2(30, 15, 988, 56), 31)
+
+	var art_well := Panel.new()
+	art_well.add_theme_stylebox_override("panel", SKIN.plate_style())
+	art_well.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(art_well)
+	art_well.position = Vector2(28, 83)
+	art_well.size = Vector2(474, 244)
+	var illustration := TextureRect.new()
+	illustration.name = "ActiveCardArt"
+	illustration.texture = _offer_art(data)
+	illustration.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	illustration.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	illustration.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	illustration.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	art_well.add_child(illustration)
+	illustration.position = Vector2(7, 7)
+	illustration.size = Vector2(460, 230)
+
 	var copy: String = data.description
 	if data.id == RED_RULES.LEDGER:
 		var lead: String = RUN.GART_BREAD.story_context(state).grain_source_lead
 		if lead == "three_yards_miller_witness":
 			copy += "\nМельник подскажет, какую печать сверить. Копии пока нет."
-	_label(panel, copy, Rect2(45, 79, 910, 84), 20)
-	_label(panel, _status(), Rect2(35, 163, 930, 44), 16)
+	_label(panel, copy, Rect2(32, 344, 466, 139), 19)
+	_label(panel, _status(), Rect2(542, 83, 470, 66), 16)
 	if data.has("fight"):
 		formation = null
 		if data.fight.get("alternate", false):
@@ -248,11 +267,14 @@ func _show_card() -> void:
 			formation.add_item("Прямая позиция")
 			formation.add_item("Боковой подход")
 			panel.add_child(formation)
-			formation.position = Vector2(300, 226)
-			formation.size = Vector2(400, 45)
-		_button(panel, "РАССТАВИТЬ ОТРЯД", Rect2(300, 325, 400, 56), start_battle)
+			formation.position = Vector2(542, 173)
+			formation.size = Vector2(470, 47)
+		var advance := _button(panel, "РАССТАВИТЬ ОТРЯД", Rect2(542, 260, 470, 56), start_battle)
+		advance.grab_focus()
 		return
+
 	var options := route.options(state)
+	var focused := false
 	for index in options.size():
 		var option := options[index]
 		var copy_option: String = option.label
@@ -262,10 +284,21 @@ func _show_card() -> void:
 			copy_option += " · долг %d золота" % int(option.debt)
 		if option.has("heal"):
 			copy_option += " · до +%d HP каждому" % int(option.heal)
-		var choice := _button(panel, copy_option, Rect2(135, 223 + 53 * index, 730, 45), choose_event.bind(option.id))
+		var choice := _button(panel, copy_option, Rect2(542, 168 + 65 * index, 470, 52), choose_event.bind(option.id))
 		choice.disabled = not option.enabled
+		choice.clip_text = true
 		if choice.disabled:
-			choice.tooltip_text = "Условия этого выбора пока не выполнены."
+			choice.tooltip_text = copy_option + "\nУсловия этого выбора пока не выполнены."
+		elif not focused:
+			choice.grab_focus()
+			focused = true
+		var font := choice.get_theme_font("font")
+		for point in range(17, 12, -1):
+			choice.add_theme_font_size_override("font_size", point)
+			if font.get_string_size(copy_option, HORIZONTAL_ALIGNMENT_LEFT, -1, point).x <= choice.size.x - 30:
+				break
+		if not choice.disabled and font.get_string_size(copy_option, HORIZONTAL_ALIGNMENT_LEFT, -1, choice.get_theme_font_size("font_size")).x > choice.size.x - 30:
+			choice.tooltip_text = copy_option
 
 func choose_event(choice: String) -> bool:
 	if phase != "card" or not _safe():
