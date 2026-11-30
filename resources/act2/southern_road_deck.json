@@ -152,6 +152,7 @@
   },
   {
     "id": "act2_horseshoe_on_door",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_horseshoe_on_door.webp",
     "title": "Подкова на двери",
     "description": "Кузнец предлагает поправить снаряжение или передать железо бригаде с тракта.",
     "tier": 0,
@@ -174,6 +175,7 @@
   },
   {
     "id": "act2_borrowed_bed",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_borrowed_bed.webp",
     "title": "Чужая койка",
     "description": "У лекаря освободилась койка. Помощник как раз запрягает телегу за раненым.",
     "tier": 0,
@@ -197,6 +199,7 @@
   },
   {
     "id": "act2_silent_millstone",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_silent_millstone.webp",
     "title": "Жернов в тишине",
     "description": "Мельница не работает. Последняя мука уже сложена к двери.",
     "tier": 0,

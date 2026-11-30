@@ -144,10 +144,13 @@ func _verify_table(host: Control) -> void:
 	await process_frame
 	_check(not host._offer_modal_open() and root.gui_get_focus_owner() == first, "reader restores card focus")
 
-	var second_batch := ["act2_wheel_wager", "act2_seed_sack", "act2_night_collectors"]
+	var action_batch := [
+		"act2_wheel_wager", "act2_seed_sack", "act2_night_collectors",
+		"act2_horseshoe_on_door", "act2_borrowed_bed", "act2_silent_millstone",
+	]
 	var first_batch := ["act2_southern_ruts", "act2_sack_under_canvas", "act2_broken_signpost"]
 	for card in RUN.CATALOG.data:
-		if card.id not in first_batch and card.id not in second_batch:
+		if card.id not in first_batch and card.id not in action_batch:
 			continue
 		var approved: Texture2D = load("res://assets/pixel/act2_southern_road/cards/%s.webp" % card.id)
 		_check(approved != null and approved.get_size() == Vector2(1254, 627), "approved panel imports: " + card.id)
@@ -160,7 +163,7 @@ func _verify_table(host: Control) -> void:
 		await process_frame
 		await process_frame
 		offer.queue_free()
-		if card.id in second_batch:
+		if card.id in action_batch:
 			host.route.active = card
 			host._show_card()
 			var active_art := host.screen.find_child("ActiveCardArt", true, false) as TextureRect

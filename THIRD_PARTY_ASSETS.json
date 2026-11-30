@@ -981,6 +981,24 @@
         "docs/qa/act2_southern_road_deck/golden_harvest_batch_3/bed.webp": "7fc43ad7e8a9e30e05fb76f232c3c1e6b2c20c3fe52cc869cb42eb035791b2fa",
         "docs/qa/act2_southern_road_deck/golden_harvest_batch_3/mill.webp": "0363de29b4e8dd10673b6751cbbf606ee64f2513b69a1d8489e9be858f35e2d4"
       }
+    },
+    {
+      "id": "act2-golden-harvest-third-approved-card-faces",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Approved B/B/B at 6268afddf239cce28bcd280c62d7a66378252905; exact lossless panels",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Lossless crops from the registered original Golden Harvest sheets, with no new generation or external references. Decoded pixels verified against approved regions.",
+      "evidence": "docs/qa/act2_southern_road_deck/golden_harvest_batch_3/README.md",
+      "files": {
+        "assets/pixel/act2_southern_road/cards/act2_horseshoe_on_door.webp": "7735ce93d8976cc8d337d75d19ff1f219b3a832b5fecb0c2c3121ce1d2bcb2fb",
+        "assets/pixel/act2_southern_road/cards/act2_borrowed_bed.webp": "5e893efeda7348a788f80899a98f412b0b893b974d3e6f53fb89610e2f4e74af",
+        "assets/pixel/act2_southern_road/cards/act2_silent_millstone.webp": "fe07d0dcacee48af34fce70fb6497d6e8cabbad5f66aff680d51ef71da5dc9c3"
+      }
     }
   ],
   "release": {
