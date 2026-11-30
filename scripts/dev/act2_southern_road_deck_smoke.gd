@@ -253,6 +253,10 @@ func _verify_approved_arenas(host: Control) -> void:
 			_check(b.encounter.second_wave_names[0] == "Гарт" and b.encounter.second_wave_unit_paths[0] == deck.GART_UNIT, "ordinary deck uses the same unique Gart as F6 review")
 		for actor in b.units:
 			_check(floor.has_point(actor.position), "actor feet on accepted floor")
+		if card.id in ["act2_watchtower_whistle", "act2_signal_horn"]:
+			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SCOUT, deck.SHIELD]) and b.objective_actor.visual_role == "road_scout" and b.objective_actor.uses_polished_enemy_art, "normal deck spawns the exact scout atlas on the same target")
+		elif card.id == "act2_three_stone_knocks":
+			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD]) and b.encounter.second_wave_unit_paths == PackedStringArray([deck.CROSSBOW, deck.MEDIC]) and b.encounter.second_wave_hint.contains("Охота"), "normal deck reserves the medic and explains its counterplay")
 		if card.fight.has("target"):
 			var enemies: Array[BattleUnit] = []
 			for actor in b.units:
@@ -281,7 +285,12 @@ func _validate_encounter(card: Dictionary) -> void:
 	_check(data.enemy_unit_paths.size() == data.enemy_positions.size(), "authored formation")
 	for path in data.enemy_unit_paths + data.second_wave_unit_paths:
 		var unit := load(path) as UnitData
-		_check(unit != null and unit.visual_role in ["royal_deserter_shield", "road_deserter_crossbow"], "living actor")
+		var expected_roles: Array[String] = ["royal_deserter_shield", "road_deserter_crossbow"]
+		if card.id in ["act2_watchtower_whistle", "act2_signal_horn"]:
+			expected_roles.append("road_scout")
+		elif card.id == "act2_three_stone_knocks":
+			expected_roles.append("road_field_medic")
+		_check(unit != null and unit.visual_role in expected_roles, "living actor on scoped card " + card.id)
 	battle.free()
 
 func _check_links(model: RefCounted, state: Node) -> void:

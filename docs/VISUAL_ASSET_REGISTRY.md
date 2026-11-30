@@ -1,6 +1,6 @@
-## Акт II · Scout + Field Medic — кандидаты
+## Акт II · Scout + Field Medic — подключены
 
-`assets/pixel/units/act2_golden_harvest/road_scout.webp.b64` — лёгкий дозорный с луком, колчаном и рогом; `road_field_medic.webp.b64` — лекарь с перевязочной сумкой и дубинкой. По 25 оригинальных кадров, атласы 576×480, клетки 96×96, общая линия стоп y93, 5 пустых клеток. `assets/source_archive/act2_road_{scout,field_medic}_animation/` — точные lossless RGBA-строки; `tools/art/pack_act2_living_roles.py` воспроизводит атлас. Изолированный F6, 50 кадров проверены; нативная визуальная приёмка впереди. [Происхождение и QA](qa/act2_enemy_roles_pilot/README.md).
+`assets/pixel/units/act2_golden_harvest/road_scout.webp.b64` — лёгкий дозорный с луком, колчаном и рогом; `road_field_medic.webp.b64` — лекарь с перевязочной сумкой и дубинкой. По 25 оригинальных кадров, атласы 576×480, клетки 96×96, общая линия стоп y93, 5 пустых клеток. `assets/source_archive/act2_road_{scout,field_medic}_animation/` — точные lossless RGBA-строки; `tools/art/pack_act2_living_roles.py` воспроизводит атлас. Точные прежние ресурсы подключены в полной F6-колоде №17/39/24, 50 кадров проверены; отдельная нативная визуальная приёмка впереди. [Происхождение и QA](qa/act2_enemy_roles_pilot/README.md).
 
 ## Акт II · Gart combat animation (подключён)
 

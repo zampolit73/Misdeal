@@ -97,22 +97,23 @@ func _fight(host: Control, state: Node, id: String, expire_clock: bool) -> void:
 		return
 	await process_frame
 	var b: Control = host.battle
-	var legacy: Control = DECK.new()
-	legacy.road_card = b.road_card
-	legacy.road_facts = {}
-	var original: EncounterData = legacy._load_selected_encounter()
-	legacy.free()
+	var ordinary: Control = DECK.new()
+	ordinary.road_card = b.road_card
+	ordinary.road_facts = {}
+	var original: EncounterData = ordinary._load_selected_encounter()
+	ordinary.free()
 	_check(b.encounter.enemy_positions == original.enemy_positions and b.encounter.second_wave_positions == original.second_wave_positions, "same authored formations")
+	_check(b.encounter.enemy_unit_paths == original.enemy_unit_paths and b.encounter.second_wave_unit_paths == original.second_wave_unit_paths and b.encounter.enemy_names == original.enemy_names and b.encounter.second_wave_names == original.second_wave_names, "review and ordinary deck share the exact roster")
 	_check(b.battle_backdrop.texture == load(ROLES.PILOT_PLATES[id]), "exact accepted arena")
 	var scout_card := id != "act2_three_stone_knocks"
 	if scout_card:
-		_check(original.enemy_unit_paths[0] == DECK.CROSSBOW and b.encounter.enemy_unit_paths[0] == ROLES.SCOUT and b.encounter.enemy_unit_paths[1] == original.enemy_unit_paths[1], "only pilot replaces crossbow")
+		_check(b.encounter.enemy_unit_paths == PackedStringArray([DECK.SCOUT, DECK.SHIELD]) and b.encounter.enemy_names[0] == "Дозорный", "exact scout replaces only the target crossbow")
 		var scout: BattleUnit = b.objective_actor
 		_verify_actor(scout, "road_scout")
 		_check(is_equal_approx(scout.max_hp, 53 * state.get_enemy_hp_multiplier()) and scout.minimum_range == 75 and scout.move_speed == 90 and scout._get_attack_style() == "ranged", "scout native data and ranged feedback")
 		_check(b.objective_panel.text.contains("ДОЗОРНЫЙ") and b.objective_panel.text.contains("8.0"), "same authored 8 sec clock")
 	else:
-		_check(b.encounter.enemy_unit_paths == original.enemy_unit_paths and original.second_wave_unit_paths[1] == DECK.SHIELD and b.encounter.second_wave_unit_paths == PackedStringArray([DECK.CROSSBOW, ROLES.MEDIC]), "only pilot substitutes reserve shield")
+		_check(b.encounter.enemy_unit_paths == PackedStringArray([DECK.SHIELD]) and b.encounter.second_wave_unit_paths == PackedStringArray([DECK.CROSSBOW, DECK.MEDIC]), "exact medic replaces only the second-wave shield")
 		b.hunt_order_button.pressed.emit()
 	b.combat_plan_controller.start_planned_battle()
 	var deadline := Time.get_ticks_msec() + 30000

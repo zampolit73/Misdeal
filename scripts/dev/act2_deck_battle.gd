@@ -5,6 +5,8 @@ extends "res://scripts/battle/battle.gd"
 const SHIELD := "res://resources/units/royal_deserter_shield.tres"
 const GART_UNIT := "res://resources/units/gart.tres"
 const CROSSBOW := "res://resources/units/road_deserter_crossbow.tres"
+const SCOUT := "res://resources/units/road_scout.tres"
+const MEDIC := "res://resources/units/road_field_medic.tres"
 const RUN := preload("res://scripts/core/act2_southern_road_run.gd")
 const PLATES := [
 	"res://assets/pixel/battle/arenas/act2_golden_harvest/two_uniforms.webp",
@@ -64,7 +66,7 @@ func _load_selected_encounter() -> EncounterData:
 		data.alternate_formation_hint = "Стрелок выходит с ближней стороны, заслон держит дальнюю."
 	if fight.has("target"):
 		var index := int(fight.target)
-		data.enemy_names[index] = "Дозорный" if fight.get("quiet_wave", false) else "Бегущий налётчик"
+		data.enemy_names[index] = "Дозорный" if data.enemy_unit_paths[index] == SCOUT or fight.get("quiet_wave", false) else "Бегущий налётчик"
 	var wave: String = fight.get("wave", "")
 	if road_card.id == RUN.BOSS_ID and road_facts.has("deserters_left"):
 		wave = "g"
@@ -74,6 +76,9 @@ func _load_selected_encounter() -> EncounterData:
 		data.second_wave_positions = PackedVector2Array(FORMATIONS[(int(fight.formation) + 1) % 3].slice(0, wave.length()))
 		data.second_wave_hint = "Вторая группа выходит с соседней линии."
 		data.wave_intermission_status = "ПЕРЕДЫШКА · проверьте новую линию противника."
+		if MEDIC in data.second_wave_unit_paths:
+			data.second_wave_hint = "Лекарь лечит раненых рядом. Охота позволит сосредоточиться на нём."
+			data.wave_two_status = "ВОЛНА II · Полевой лекарь лечит своих."
 		if road_card.id == RUN.BOSS_ID:
 			data.second_wave_hint = "Гарт: широкий удар топора. Разведите бойцов; при 50% здоровья — ярость."
 			data.wave_two_status = "ВОЛНА II — Гарт. Берегитесь широкого удара топора."
@@ -84,6 +89,8 @@ func _paths(pattern: String) -> Array[String]:
 	for token in pattern:
 		match token:
 			"c": paths.append(CROSSBOW)
+			"a": paths.append(SCOUT)
+			"m": paths.append(MEDIC)
 			"g": paths.append(GART_UNIT)
 			_: paths.append(SHIELD)
 	return paths
@@ -91,7 +98,7 @@ func _paths(pattern: String) -> Array[String]:
 func _names(pattern: String) -> Array[String]:
 	var names: Array[String] = []
 	for token in pattern:
-		names.append({"c": "Арбалетчик", "s": "Щитоносец", "g": "Гарт"}.get(token, "Налётчик"))
+		names.append({"c": "Арбалетчик", "s": "Щитоносец", "g": "Гарт", "a": "Дозорный", "m": "Полевой лекарь"}.get(token, "Налётчик"))
 	return names
 
 func _arena_profile() -> Dictionary:
@@ -170,7 +177,7 @@ func _update_objective() -> void:
 	if objective_recovered:
 		objective_panel.text = "ПЕРЕХВАТ УДАЛСЯ"
 	elif left > 0.0:
-		objective_panel.text = "ПЕРЕХВАТ · %.1f сек." % left
+		objective_panel.text = ("ДОЗОРНЫЙ · ПЕРЕХВАТ %.1f сек." if is_instance_valid(objective_actor) and objective_actor.visual_role == "road_scout" else "ПЕРЕХВАТ · %.1f сек.") % left
 	else:
 		objective_panel.text = "ВРЕМЯ ИСТЕКЛО · бой продолжается"
 
