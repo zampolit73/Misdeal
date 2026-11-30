@@ -122,7 +122,7 @@ func _route(t: float, rank: int) -> Vector2:
 		return start.lerp(stop,t/IN_END)
 	if motion.get("boat_route",false):
 		var board_at := _board_time(rank)
-		var deck := Vector2(480.0-60.0*rank,518.0)
+		var deck := Vector2(350.0+120.0*rank,518.0)
 		if t<=board_at:
 			return stop
 		if t<SAIL_START:
@@ -172,20 +172,20 @@ func _sample(keys: Array,t: float,base: Dictionary) -> Dictionary:
 	if keys.is_empty() or t<float(keys[0][0]):
 		return base
 	var prev: Array=keys[0]
-	var next: Array=prev
+	var following: Array=prev
 	for key in keys:
 		if float(key[0])<=t:
 			prev=key
-			next=key
+			following=key
 		else:
-			next=key
+			following=key
 			break
 	var result := base.duplicate()
 	result.pose=int(prev[1])
 	if prev.size()>=5:
 		var a := Vector2(float(prev[2]),float(prev[3]))
-		var b := Vector2(float(next[2]),float(next[3])) if next.size()>=5 else a
-		var f := clampf((t-float(prev[0]))/maxf(0.001,float(next[0])-float(prev[0])),0.0,1.0)
+		var b := Vector2(float(following[2]),float(following[3])) if following.size()>=5 else a
+		var f := clampf((t-float(prev[0]))/maxf(0.001,float(following[0])-float(prev[0])),0.0,1.0)
 		result.at=a.lerp(b,smoothstep(0.0,1.0,f))
 		result.show=bool(prev[4])
 	return result
