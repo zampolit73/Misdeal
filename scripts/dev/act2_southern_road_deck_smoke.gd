@@ -152,6 +152,7 @@ func _verify_table(host: Control) -> void:
 		"act2_hunter_shelter", "act2_no_banners_fire", "act2_white_dust", "act2_debt_board",
 		"act2_three_stone_knocks", "act2_marked_contractor", "act2_salt_for_flour",
 		"act2_grain_ledger", "act2_river_healer", "act2_false_receipt", "act2_closing_market",
+		"act2_convoy_in_ditch", "act2_carters_in_ditch", "act2_sealed_granary", "act2_white_flag",
 	]
 	var first_batch := ["act2_southern_ruts", "act2_sack_under_canvas", "act2_broken_signpost"]
 	for card in RUN.CATALOG.data:
@@ -159,7 +160,7 @@ func _verify_table(host: Control) -> void:
 			continue
 		var approved: Texture2D = load("res://assets/pixel/act2_southern_road/cards/%s.webp" % card.id)
 		var expected_size := Vector2(1254, 627)
-		if int(card.number) >= 27:
+		if int(card.number) >= 27 and int(card.number) <= 30:
 			expected_size = Vector2(836, 470 if int(card.number) < 29 else 471)
 			var native_card := load("res://resources/cards/%s.tres" % card.id) as RunCardData
 			_check(native_card.art_path == card.art_path, "shared Red Sails card resource path: " + card.id)

@@ -1,3 +1,7 @@
+## Act II · Free Fair — first approved card faces
+
+Approved 31A / 32A / 33B / 34B across `act2_convoy_in_ditch`, `act2_carters_in_ditch`, `act2_sealed_granary` and `act2_white_flag`. Exact lossless panels from registered D168 sheets, shared offer/reader/action asset. [Source and selection](qa/act2_southern_road_deck/free_fair_batch_1/README.md).
+
 ## Act II · Red Sails — final approved card faces
 
 Approved 24B / 25B / 26A across `act2_three_stone_knocks`, `act2_marked_contractor` and `act2_salt_for_flour`. Exact lossless panels from registered D168 sheets, shared offer/reader/action asset. All 15 Red Sails faces approved. [Source and selection](qa/act2_southern_road_deck/red_sails_batch_4/README.md).

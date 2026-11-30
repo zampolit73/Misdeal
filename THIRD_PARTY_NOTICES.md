@@ -145,3 +145,7 @@ Six new local cinematic Mage poses for the two recruitment outcomes, built-in Im
 ## Project-origin final Red Sails card faces
 
 `act2-red-sails-final-approved-card-faces`: Misdeal project / OpenAI ImageGen, 2026-11-30. Exact lossless crops 24B, 25B, 26A from registered original text-only illustrations; no new external references. [Source, selections and provenance](docs/qa/act2_southern_road_deck/red_sails_batch_4/README.md). Existing commercial release audit remains outstanding.
+
+## Project-origin first Free Fair card faces
+
+`act2-free-fair-first-approved-card-faces`: Misdeal project / OpenAI ImageGen, 2026-11-30. Exact lossless crops 31A, 32A, 33B, 34B from registered original text-only illustrations; no new external references. [Source, selections and provenance](docs/qa/act2_southern_road_deck/free_fair_batch_1/README.md). Existing commercial release audit remains outstanding.

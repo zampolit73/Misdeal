@@ -1188,6 +1188,25 @@
         "docs/qa/act2_southern_road_deck/free_fair_batch_1/white_flag.webp": "678271697e7c24265b02b900d9d7c5661350441c593be3e2b63b8b303908fd4f",
         "docs/qa/act2_southern_road_deck/free_fair_batch_1/review.jpg": "d8b9fc97198ff481a631a91cd965e2bbb33e853054301bf249cb06db3b974244"
       }
+    },
+    {
+      "id": "act2-free-fair-first-approved-card-faces",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Approved 31A / 32A / 33B / 34B from 4d1a42efbc2af2f0f78dac030718947769a88b71; exact lossless panels",
+      "obtained_on": "2026-11-30",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Lossless crops of registered original Free Fair D168 sheets (act2-free-fair-first-card-options); exact decoded RGB verified, no new generation or external reference. Commercial release audit remains outstanding.",
+      "evidence": "docs/qa/act2_southern_road_deck/free_fair_batch_1/README.md",
+      "files": {
+        "assets/pixel/act2_southern_road/cards/act2_convoy_in_ditch.webp": "61c4d816452b2e6b14b3f9348fa508c6074bae8d5e06cb2fd04a75dbfb05ccb3",
+        "assets/pixel/act2_southern_road/cards/act2_carters_in_ditch.webp": "7519c4ec07638fbc2ff4c78f7da6274b19ea2b7f5c06f72629fa14817a423d12",
+        "assets/pixel/act2_southern_road/cards/act2_sealed_granary.webp": "fceddc0b940106e5a10ab98953960c1a9944bd04e3c52f05817357042e50f39d",
+        "assets/pixel/act2_southern_road/cards/act2_white_flag.webp": "a58d8134105a32614d8636c91f4f5421bb182e4930c34afe41d5b2b9bc434e9a"
+      }
     }
   ],
   "release": {

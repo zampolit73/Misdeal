@@ -616,6 +616,7 @@
   },
   {
     "id": "act2_convoy_in_ditch",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_convoy_in_ditch.webp",
     "title": "Обоз под откосом",
     "description": "Разбойники уносят мешки. Перехватите носильщика до его ухода.",
     "tier": 2,
@@ -632,6 +633,7 @@
   },
   {
     "id": "act2_carters_in_ditch",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_carters_in_ditch.webp",
     "title": "Возчики у канавы",
     "description": "Сломанная ось остановила подводу. Можно починить её или договориться с другим возчиком.",
     "tier": 2,
@@ -663,6 +665,7 @@
   },
   {
     "id": "act2_sealed_granary",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_sealed_granary.webp",
     "title": "Запечатанный амбар",
     "description": "Щиты удерживают дверь. Стрелок прикрывает проход сбоку.",
     "tier": 2,
@@ -677,6 +680,7 @@
   },
   {
     "id": "act2_white_flag",
+    "art_path": "res://assets/pixel/act2_southern_road/cards/act2_white_flag.webp",
     "title": "Белый флажок",
     "description": "Караван просит помочь довезти раненых до заставы.",
     "tier": 2,
