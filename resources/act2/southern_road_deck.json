@@ -552,6 +552,8 @@
     "options": [
       {
         "id": "tools",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_marked_contractor/tools.webp",
+        "choice_preview": "Выкупить инструменты, чтобы собрать дорожную бригаду.",
         "label": "Выкупить инструменты",
         "gold": -8,
         "flags": [
@@ -560,6 +562,8 @@
       },
       {
         "id": "supplies",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_marked_contractor/supplies.webp",
+        "choice_preview": "Дать мастерам железо. Бригада сможет помочь на дороге.",
         "label": "Отдать железо кузнеца",
         "requires": [
           "repair_iron"
@@ -570,6 +574,8 @@
       },
       {
         "id": "pass",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_marked_contractor/pass.webp",
+        "choice_preview": "Оставить подрядчика у мастерской и идти дальше.",
         "label": "Пройти мимо"
       }
     ]
@@ -584,18 +590,24 @@
     "options": [
       {
         "id": "food",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_salt_for_flour/food.webp",
+        "choice_preview": "Пополнить отрядные припасы на рынке.",
         "label": "Купить провизию",
         "gold": -6,
         "heal": 17
       },
       {
         "id": "gear",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_salt_for_flour/gear.webp",
+        "choice_preview": "Получить защитный талисман.",
         "label": "Купить защитный талисман",
         "gold": -18,
         "relic": "shieldbond"
       },
       {
         "id": "pass",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_salt_for_flour/pass.webp",
+        "choice_preview": "Уйти с рынка без покупки.",
         "label": "Оставить золото"
       }
     ]
@@ -610,14 +622,20 @@
     "options": [
       {
         "id": "check",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_grain_ledger/check.webp",
+        "choice_preview": "Сверить печати и получить документальное подтверждение происхождения зерна.",
         "label": "Сверить ведомость"
       },
       {
         "id": "wagons",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_grain_ledger/wagons.webp",
+        "choice_preview": "Договориться с возчиками о подводах. Копии ведомости не будет.",
         "label": "Нанять подводы"
       },
       {
         "id": "leave",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_grain_ledger/leave.webp",
+        "choice_preview": "Продолжить путь без подвод и копии ведомости.",
         "label": "Пройти мимо"
       }
     ]
@@ -632,14 +650,20 @@
     "options": [
       {
         "id": "treat",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_river_healer/treat.webp",
+        "choice_preview": "Лекарь перевяжет раны членов отряда.",
         "label": "Получить лечение"
       },
       {
         "id": "fund",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_river_healer/fund.webp",
+        "choice_preview": "Оплатить припасы для лазарета. Лечение отряда сюда не входит.",
         "label": "Помочь лазарету"
       },
       {
         "id": "leave",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_river_healer/leave.webp",
+        "choice_preview": "Уйти без лечения и без взноса лазарету.",
         "label": "Пройти мимо"
       }
     ]

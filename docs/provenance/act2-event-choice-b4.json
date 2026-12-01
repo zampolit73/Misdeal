@@ -1,0 +1,106 @@
+{
+  "batch": "b4",
+  "generator": "OpenAI ImageGen",
+  "reference_revision": "e45ddd0ef4263d17f328bdcdd7c6fc26737254e4",
+  "output": "Each authored row is cropped at its own edges, inset 3px vertically, center-fit to 576×256 using Lanczos, and stored as WebP quality 90. No external imagery.",
+  "entries": [
+    {
+      "event": "act2_marked_contractor",
+      "top_to_bottom": [
+        "tools",
+        "supplies",
+        "pass"
+      ],
+      "prompt": "Produce one Misdeal game production art proof sheet of 3 distinct landscapes. Exact layout: one vertical column from top to bottom with 3 equal-height strictly horizontal rows. Rows meet at straight horizontal edges, with no borders. Wide, edge-to-edge action panel per row; portrait canvas. The first reference sets the precise medieval location and cast. Optional middle reference locks the exact recurring character. The last reference sets only technique: fine-textured pixel-painted dark fantasy, restrained dark umber, muted amber, readable and realistic proportions. No writing, frames, decorative clutter, tags or UI. Each row is a fully separate composition. Keep key focal action in the central part of each row. Top to bottom: Row 1: Under the referenced work shed at market, contractor accepts coins and slides a set of blacksmith and carpenter tools toward the traveler. Row 2: Same contractor receives several old iron bars for the road crew, close view of rusty inspected ends on a workbench; coins absent. Row 3: A worker with his own tools remains still in the workshop doorway as a traveler passes outside on the market lane.",
+      "reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_marked_contractor.webp",
+        "assets/pixel/events/final_five/false_weights/choices/fair.webp"
+      ],
+      "source_sheet_sha256": "0459398e9c57c18f177bfaf57282b52e586cfba59d6062fd93669cd8dfbd44e1",
+      "source_dimensions": [
+        1024,
+        1536
+      ],
+      "row_edges_y": [
+        0,
+        512,
+        1024,
+        1536
+      ]
+    },
+    {
+      "event": "act2_salt_for_flour",
+      "top_to_bottom": [
+        "food",
+        "gear",
+        "pass"
+      ],
+      "prompt": "Produce one Misdeal game production art proof sheet of 3 distinct landscapes. Exact layout: one vertical column from top to bottom with 3 equal-height strictly horizontal rows. Rows meet at straight horizontal edges, with no borders. Wide, edge-to-edge action panel per row; portrait canvas. The first reference sets the precise medieval location and cast. Optional middle reference locks the exact recurring character. The last reference sets only technique: fine-textured pixel-painted dark fantasy, restrained dark umber, muted amber, readable and realistic proportions. No writing, frames, decorative clutter, tags or UI. Each row is a fully separate composition. Keep key focal action in the central part of each row. Top to bottom: Row 1: At the market stall, visibly distinct flour, rough travel bread and bundled provisions are bought in a practical cloth sack. Row 2: Close-up at the same stall of the existing game's defensive heraldic talisman being purchased, worn steel shield-shaped pendant on a folded dark cloth, layered market behind. Row 3: A traveler closes their own small purse and leaves past the edge of the same market stall, with the merchandise visibly left on display.",
+      "reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_salt_for_flour.webp",
+        "assets/pixel/travel/act2_batch4/market/talisman.webp",
+        "assets/pixel/events/final_five/false_weights/choices/fair.webp"
+      ],
+      "source_sheet_sha256": "7c6196eb3eb807f6aefca3d47b07391b033f747183fe20a3636454e8b8eba2ce",
+      "source_dimensions": [
+        1024,
+        1536
+      ],
+      "row_edges_y": [
+        0,
+        512,
+        1024,
+        1536
+      ]
+    },
+    {
+      "event": "act2_grain_ledger",
+      "top_to_bottom": [
+        "check",
+        "wagons",
+        "leave"
+      ],
+      "prompt": "Produce one Misdeal game production art proof sheet of 3 distinct landscapes. Exact layout: one vertical column from top to bottom with 3 equal-height strictly horizontal rows. Rows meet at straight horizontal edges, with no borders. Wide, edge-to-edge action panel per row; portrait canvas. The first reference sets the precise medieval location and cast. Optional middle reference locks the exact recurring character. The last reference sets only technique: fine-textured pixel-painted dark fantasy, restrained dark umber, muted amber, readable and realistic proportions. No writing, frames, decorative clutter, tags or UI. Each row is a fully separate composition. Keep key focal action in the central part of each row. Top to bottom: Row 1: Close at the existing granary desk: compare two distinct wax seals against a ledger, a clear simple hand checks one seal. Paper has faint texture without readable lettering. Row 2: Outside the same granary, a worker prepares two hired wooden wagons, one tying a load; the traveler agrees with the granary keeper beside the nearer tailgate. Row 3: The traveler walks past the granary door toward the open road; the enclosure and untouched document behind the door anchor continuity.",
+      "reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_grain_ledger.webp",
+        "assets/pixel/events/final_five/false_weights/choices/fair.webp"
+      ],
+      "source_sheet_sha256": "bd86fa00883800bacbd572641aa0818fcae1180c357db41c71d8f36a9eb68884",
+      "source_dimensions": [
+        1024,
+        1536
+      ],
+      "row_edges_y": [
+        0,
+        512,
+        1024,
+        1536
+      ]
+    },
+    {
+      "event": "act2_river_healer",
+      "top_to_bottom": [
+        "treat",
+        "fund",
+        "leave"
+      ],
+      "prompt": "Produce one Misdeal game production art proof sheet of 3 distinct landscapes. Exact layout: one vertical column from top to bottom with 3 equal-height strictly horizontal rows. Rows meet at straight horizontal edges, with no borders. Wide, edge-to-edge action panel per row; portrait canvas. The first reference sets the precise medieval location and cast. Optional middle reference locks the exact recurring character. The last reference sets only technique: fine-textured pixel-painted dark fantasy, restrained dark umber, muted amber, readable and realistic proportions. No writing, frames, decorative clutter, tags or UI. Each row is a fully separate composition. Keep key focal action in the central part of each row. Top to bottom: Row 1: Inside the existing infirmary, its established middle-aged healer carefully wraps a real injured traveler's forearm with a linen bandage. Row 2: The healer receives money for the infirmary; to the right a water jug and folded clean linen for patients stay on the counter, waiting adult patient in background. Row 3: The traveler's back crosses away from the open infirmary door. Through the doorway the same healer remains beside a patient in dim window light.",
+      "reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_river_healer.webp",
+        "assets/pixel/travel/act2_batch5/healer/healer_idle.webp",
+        "assets/pixel/events/final_five/false_weights/choices/fair.webp"
+      ],
+      "source_sheet_sha256": "fee1e51d209ce4ebc93f5f5fcd9ff77747f8290b815db4141ced5d72470311b9",
+      "source_dimensions": [
+        1024,
+        1536
+      ],
+      "row_edges_y": [
+        0,
+        512,
+        1024,
+        1536
+      ]
+    }
+  ]
+}

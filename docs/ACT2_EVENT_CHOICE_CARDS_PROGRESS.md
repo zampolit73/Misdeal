@@ -22,10 +22,10 @@ F5: победа в I акте → «На Южную дорогу» → разд
 | 20 | Охотничий навес | [rest](../assets/pixel/events/act2/choices/act2_hunter_shelter/rest.webp) — Отдохнуть под навесом / [shelter](../assets/pixel/events/act2/choices/act2_hunter_shelter/shelter.webp) — Оставить укрытие семье | В игре |
 | 21 | Костёр без знамён | [escort](../assets/pixel/events/act2/choices/act2_no_banners_fire/escort.webp) — Дать припасы беглецам / [hire](../assets/pixel/events/act2/choices/act2_no_banners_fire/hire.webp) — Нанять проводников / [pass](../assets/pixel/events/act2/choices/act2_no_banners_fire/pass.webp) — Оставить их у костра | В игре |
 | 23 | Долговая доска | [list](../assets/pixel/events/act2/choices/act2_debt_board/list.webp) — Переписать список поборов / [redeem](../assets/pixel/events/act2/choices/act2_debt_board/redeem.webp) — Выкупить долг семьи | В игре |
-| 25 | Подрядчик с клеймом | `tools` — Выкупить инструменты / `supplies` — Отдать железо кузнеца / `pass` — Пройти мимо | Ожидает |
-| 26 | Соль за муку | `food` — Купить провизию / `gear` — Купить защитный талисман / `pass` — Оставить золото | Ожидает |
-| 27 | Хлебная ведомость | `check` — Сверить ведомость / `wagons` — Нанять подводы / `leave` — Пройти мимо | Ожидает |
-| 28 | Приём у лекаря | `treat` — Получить лечение / `fund` — Помочь лазарету / `leave` — Пройти мимо | Ожидает |
+| 25 | Подрядчик с клеймом | [tools](../assets/pixel/events/act2/choices/act2_marked_contractor/tools.webp) — Выкупить инструменты / [supplies](../assets/pixel/events/act2/choices/act2_marked_contractor/supplies.webp) — Отдать железо кузнеца / [pass](../assets/pixel/events/act2/choices/act2_marked_contractor/pass.webp) — Пройти мимо | В игре |
+| 26 | Соль за муку | [food](../assets/pixel/events/act2/choices/act2_salt_for_flour/food.webp) — Купить провизию / [gear](../assets/pixel/events/act2/choices/act2_salt_for_flour/gear.webp) — Купить защитный талисман / [pass](../assets/pixel/events/act2/choices/act2_salt_for_flour/pass.webp) — Оставить золото | В игре |
+| 27 | Хлебная ведомость | [check](../assets/pixel/events/act2/choices/act2_grain_ledger/check.webp) — Сверить ведомость / [wagons](../assets/pixel/events/act2/choices/act2_grain_ledger/wagons.webp) — Нанять подводы / [leave](../assets/pixel/events/act2/choices/act2_grain_ledger/leave.webp) — Пройти мимо | В игре |
+| 28 | Приём у лекаря | [treat](../assets/pixel/events/act2/choices/act2_river_healer/treat.webp) — Получить лечение / [fund](../assets/pixel/events/act2/choices/act2_river_healer/fund.webp) — Помочь лазарету / [leave](../assets/pixel/events/act2/choices/act2_river_healer/leave.webp) — Пройти мимо | В игре |
 | 32 | Возчики у канавы | `fix` — Поставить колесо со старого тракта / `hire` — Нанять другую подводу / `pass` — Пройти мимо | Ожидает |
 | 34 | Белый флажок | `escort` — Сопроводить раненых / `rent` — Нанять подводы отряду | Ожидает |
 | 36 | Двор задержанных | `ransom` — Выкупить задержанных / `back_way` — Провести их дорогой беглецов / `pass` — Оставить двор | Ожидает |
@@ -43,6 +43,8 @@ F5: победа в I акте → «На Южную дорогу» → разд
 
 - Пакет 3. Godot 4.7.2 headless: 717/717 по всем опубликованным вариантам. Проверены раскладка четырёх карт, текст в узкой рамке и оба состояния решения с кузнечным железом. [Референсы и запросы](provenance/act2-event-choice-b3.json).
 
+- Пакет 4. Godot 4.7.2 headless: 1002/1002 по всем опубликованным вариантам. Проверены скидка у ведомости (14 → 5 при подсказке мельника), цена, описание реликвии и условия недоступности. [Референсы и запросы](provenance/act2-event-choice-b4.json).
+
 ## Продолжение
 
-В игре **12/24 событий, 29/63 карточек**. Следующий пакет — события № 25, 26, 27, 28. Ожидают событий: 12.
+В игре **16/24 событий, 41/63 карточек**. Следующий пакет — события № 32, 34, 36, 37. Ожидают событий: 8.

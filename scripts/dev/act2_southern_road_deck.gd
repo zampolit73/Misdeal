@@ -468,7 +468,10 @@ func _show_illustrated_event(data: Dictionary, options: Array[Dictionary]) -> vo
 		var gold := int(option.get("gold", 0))
 		card.set_meta("event_action", option.label)
 		card.set_meta("event_cost", "%d золота" % -gold if gold < 0 else "Без платы")
-		card.set_meta("event_kind", "МОНЕТА" if gold < 0 else "ВЫБОР")
+		var kind := "МОНЕТА" if gold < 0 else "ВЫБОР"
+		if option.id in ["pass", "leave", "refuse"]:
+			kind = "ОТКАЗ"
+		card.set_meta("event_kind", kind)
 		var outcome := PackedStringArray([option.choice_preview])
 		if gold > 0:
 			outcome.append("+%d золота" % gold)
@@ -476,6 +479,10 @@ func _show_illustrated_event(data: Dictionary, options: Array[Dictionary]) -> vo
 			outcome.append("Долг: %d золота" % int(option.debt))
 		if option.has("heal"):
 			outcome.append("До +%d HP каждому" % int(option.heal))
+		if option.has("relic"):
+			var relic := state.get_artifact(option.relic) as ArtifactData
+			if relic != null:
+				outcome.append(relic.description)
 		card.set_meta("event_outcome", "\n".join(outcome))
 		if card.disabled:
 			card.set_meta("event_restriction", _choice_restriction(option, gold))

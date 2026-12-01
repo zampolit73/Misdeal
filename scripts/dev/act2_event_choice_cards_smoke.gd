@@ -56,6 +56,8 @@ func _run() -> void:
 			_check(not button.disabled, "supplied road resource or fact unlocks " + option.id)
 			deck.route.facts.clear()
 			deck._show_card()
+		if event.id == "act2_grain_ledger":
+			_check_ledger_discount(deck)
 
 	# Drive keyboard confirmation through a real focused Button, then the real Travel route.
 	# The opening event is in the first published packet and has one blocked choice at zero gold.
@@ -92,6 +94,17 @@ func _run() -> void:
 	deck.free()
 	print("ACT II event choice cards: %d events, %d choices, %d/%d checks" % [events, choices, checks - failures, checks])
 	quit(1 if failures > 0 or events == 0 else 0)
+
+func _check_ledger_discount(deck: Control) -> void:
+	var path := "EventChoices/check"
+	deck.state.gold = 5
+	deck._show_card()
+	var button := deck.screen.get_node(path) as Button
+	_check(button.disabled and button.get_node("Copy/Cost").text == "14 золота", "ledger requires the full price without the miller's lead")
+	deck.state.set_event_outcome("act2_bread_with_crown", "pay_for_family")
+	deck._show_card()
+	button = deck.screen.get_node(path) as Button
+	_check(not button.disabled and button.get_node("Copy/Cost").text == "5 золота", "the miller's lead updates the live ledger price and gate")
 
 
 func _inspect(deck: Control, event: Dictionary, gold: int) -> void:

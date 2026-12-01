@@ -218,6 +218,33 @@
   ],
   "new_resources": [
     {
+      "id": "act2-event-choice-b4",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Act II Event Choice Cards 1.0 / b4",
+      "obtained_on": "2026-12-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generated paintings using only project-internal Act I style and existing approved Act II location/character references. No external image intake. Output and commercial-release review follow the project policy.",
+      "evidence": "docs/ACT2_EVENT_CHOICE_CARDS_PROGRESS.md",
+      "files": {
+        "assets/pixel/events/act2/choices/act2_marked_contractor/tools.webp": "74794bc7e5f189bf9c183bc540fa2ac4fa9fa939ba6f67e32f67546c0a333824",
+        "assets/pixel/events/act2/choices/act2_marked_contractor/supplies.webp": "cfdd0e226b676899a9dabec3a90fb76dc0d09323e6448f6a68a418e8839384a6",
+        "assets/pixel/events/act2/choices/act2_marked_contractor/pass.webp": "c8b95b73f39158bffde2bd62170d1b719c21f9cf0d5ef56dfca3de2dd92d16ba",
+        "assets/pixel/events/act2/choices/act2_salt_for_flour/food.webp": "a6f2947d5100428cf504d01e0807175b5f7250143504535cd7322bc9811da510",
+        "assets/pixel/events/act2/choices/act2_salt_for_flour/gear.webp": "d1141abdad84bd964ead5c5257e93e4caa990ce6c96e7f09781930525b237d51",
+        "assets/pixel/events/act2/choices/act2_salt_for_flour/pass.webp": "43fbd654d1a23d508504d0be7f1c347304ca2f093dc4124a6f1970d3fd9d80a4",
+        "assets/pixel/events/act2/choices/act2_grain_ledger/check.webp": "0a3044bb5272c8c508246ba2d81b39605a83d1e462de9319906896fa69c52243",
+        "assets/pixel/events/act2/choices/act2_grain_ledger/wagons.webp": "2d752722fc569e8045202d5cac06b46ba407172372012ea100054f5791bf47fb",
+        "assets/pixel/events/act2/choices/act2_grain_ledger/leave.webp": "a26f8d727aaf4945f705e048c94411e2f707706100c48d1e2f51e29cc1354e3f",
+        "assets/pixel/events/act2/choices/act2_river_healer/treat.webp": "cbe487ba436af760d94fe3158f8eed778f6bd5362ff36e1739820fd54745b2eb",
+        "assets/pixel/events/act2/choices/act2_river_healer/fund.webp": "16fbd30df4c96f6ee8db3493691a5d561aaa891ce7d83cbd8bcf5d7610fa7ae5",
+        "assets/pixel/events/act2/choices/act2_river_healer/leave.webp": "4c6567411f6c8fe8bdb6ef2a32a5f9f0b086336ee34bf7c6f942426a610d1e1d"
+      }
+    },
+    {
       "id": "act2-event-choice-b3",
       "status": "verified",
       "origin": "generated",
