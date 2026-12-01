@@ -1,0 +1,1008 @@
+{
+  "act2_two_wagon_seats": {
+    "folder": "wagon",
+    "scale_reference": {
+      "kind": "wagon wheel",
+      "px": 137,
+      "metres": 1.3,
+      "floor_y": 480,
+      "depth_slope": 0.45
+    },
+    "npc_foot": [
+      610,
+      552
+    ],
+    "npc_height": 222.092,
+    "side": 1,
+    "stop": [
+      867,
+      566
+    ],
+    "gap": 170,
+    "road_y": 580,
+    "clear": 760,
+    "rank_depth": -32,
+    "tone": [
+      0.93,
+      0.9,
+      0.86
+    ],
+    "layers": {
+      "carters": {
+        "files": [
+          "carters_wait.webp",
+          "carters_walk.webp",
+          "carters_seated.webp"
+        ],
+        "at": [
+          245,
+          560
+        ],
+        "depth": 562,
+        "actor": true,
+        "hidden": false,
+        "ground_track": true,
+        "seat_pose": 2,
+        "seat_floor_y": 480,
+        "seat_depth": 465,
+        "height": 225.692,
+        "pose_heights": [
+          225.692,
+          223.435,
+          171.526
+        ]
+      },
+      "witnesses": {
+        "files": [
+          "witnesses_wait.webp",
+          "witnesses_walk.webp",
+          "witnesses_seated.webp"
+        ],
+        "at": [
+          610,
+          555
+        ],
+        "depth": 557,
+        "actor": true,
+        "hidden": false,
+        "ground_track": true,
+        "seat_pose": 2,
+        "seat_floor_y": 480,
+        "seat_depth": 465,
+        "height": 223.442,
+        "pose_heights": [
+          223.442,
+          221.208,
+          169.816
+        ]
+      }
+    },
+    "branches": {
+      "carters": {
+        "carters": [
+          [
+            3.35,
+            1,
+            245,
+            560,
+            true
+          ],
+          [
+            4.35,
+            1,
+            460,
+            542,
+            true
+          ],
+          [
+            4.9,
+            1,
+            590,
+            475,
+            true
+          ],
+          [
+            5.2,
+            2,
+            642,
+            375,
+            true
+          ],
+          [
+            9.6,
+            2,
+            642,
+            375,
+            true
+          ]
+        ]
+      },
+      "witnesses": {
+        "witnesses": [
+          [
+            3.35,
+            1,
+            610,
+            555,
+            true
+          ],
+          [
+            4.65,
+            1,
+            609,
+            470,
+            true
+          ],
+          [
+            5.2,
+            2,
+            642,
+            375,
+            true
+          ],
+          [
+            9.6,
+            2,
+            642,
+            375,
+            true
+          ]
+        ]
+      }
+    },
+    "foreground_parts": [
+      {
+        "name": "WagonRightPost",
+        "depth": 485,
+        "polygon": [
+          [
+            725,
+            243
+          ],
+          [
+            735,
+            237
+          ],
+          [
+            749,
+            242
+          ],
+          [
+            752,
+            358
+          ],
+          [
+            742,
+            376
+          ],
+          [
+            728,
+            369
+          ]
+        ]
+      },
+      {
+        "name": "WagonStepForeground",
+        "depth": 485,
+        "polygon": [
+          [
+            557,
+            377
+          ],
+          [
+            667,
+            377
+          ],
+          [
+            678,
+            397
+          ],
+          [
+            676,
+            439
+          ],
+          [
+            558,
+            439
+          ]
+        ]
+      }
+    ]
+  },
+  "act2_rope_under_bridge": {
+    "folder": "bridge",
+    "scale_reference": {
+      "kind": "bridge upright",
+      "px": 190,
+      "metres": 2.15,
+      "floor_y": 470,
+      "depth_slope": 0.43
+    },
+    "npc_foot": [
+      656,
+      520
+    ],
+    "npc_height": 180.57,
+    "side": 1,
+    "stop": [
+      863,
+      565
+    ],
+    "gap": 174,
+    "road_y": 585,
+    "clear": 755,
+    "rank_depth": -29,
+    "tone": [
+      0.93,
+      0.9,
+      0.86
+    ],
+    "layers": {
+      "maker": {
+        "files": [
+          "maker_idle.webp",
+          "maker_work.webp",
+          "maker_point.webp"
+        ],
+        "at": [
+          650,
+          510
+        ],
+        "depth": 512,
+        "actor": true,
+        "hidden": false,
+        "ground_track": true,
+        "height": 176.27,
+        "pose_heights": [
+          176.27,
+          123.389,
+          176.27
+        ]
+      },
+      "crew": {
+        "files": [
+          "crew_carry.webp",
+          "crew_fit.webp"
+        ],
+        "at": [
+          330,
+          525
+        ],
+        "depth": 527,
+        "actor": true,
+        "hidden": true,
+        "ground_track": true,
+        "height": 182.72,
+        "pose_heights": [
+          182.72,
+          126.077
+        ]
+      },
+      "plank": {
+        "files": [
+          "plank.webp"
+        ],
+        "at": [
+          503,
+          504
+        ],
+        "height": 23,
+        "depth": 503,
+        "hidden": true
+      },
+      "purse": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch1/ruts/cel_5.webp"
+        ],
+        "at": [
+          770,
+          432
+        ],
+        "height": 22,
+        "depth": 700,
+        "hidden": true
+      }
+    },
+    "branches": {
+      "repair": {
+        "maker": [
+          [
+            3.5,
+            1,
+            650,
+            510,
+            true
+          ],
+          [
+            4.35,
+            1,
+            530,
+            494,
+            true
+          ],
+          [
+            4.8,
+            1,
+            530,
+            494,
+            true
+          ],
+          [
+            5.5,
+            2,
+            650,
+            510,
+            true
+          ]
+        ],
+        "plank": [
+          [
+            4.8,
+            0,
+            503,
+            504,
+            true
+          ]
+        ],
+        "purse": [
+          [
+            3.25,
+            0,
+            770,
+            444,
+            true
+          ],
+          [
+            3.48,
+            0,
+            660,
+            390,
+            true
+          ],
+          [
+            3.55,
+            0,
+            660,
+            390,
+            false
+          ]
+        ]
+      },
+      "crew": {
+        "maker": [
+          [
+            3.4,
+            2,
+            650,
+            510,
+            true
+          ],
+          [
+            4.8,
+            1,
+            650,
+            510,
+            true
+          ],
+          [
+            5.8,
+            2,
+            650,
+            510,
+            true
+          ]
+        ],
+        "crew": [
+          [
+            3.5,
+            0,
+            330,
+            525,
+            true
+          ],
+          [
+            4.3,
+            0,
+            480,
+            505,
+            true
+          ],
+          [
+            4.8,
+            1,
+            503,
+            504,
+            true
+          ],
+          [
+            5.5,
+            1,
+            503,
+            504,
+            true
+          ],
+          [
+            5.85,
+            0,
+            410,
+            508,
+            true
+          ],
+          [
+            6,
+            0,
+            395,
+            505,
+            false
+          ]
+        ],
+        "plank": [
+          [
+            4.8,
+            0,
+            503,
+            504,
+            true
+          ]
+        ]
+      },
+      "path": {
+        "maker": [
+          [
+            3.5,
+            2,
+            650,
+            510,
+            true
+          ],
+          [
+            5.8,
+            2,
+            650,
+            510,
+            true
+          ],
+          [
+            6.1,
+            0,
+            650,
+            510,
+            true
+          ]
+        ]
+      }
+    }
+  },
+  "act2_gart_last_offer": {
+    "folder": "gart",
+    "scale_reference": {
+      "kind": "wagon wheel",
+      "px": 135,
+      "metres": 1.3,
+      "floor_y": 430,
+      "depth_slope": 0.4
+    },
+    "npc_foot": [
+      560,
+      550
+    ],
+    "npc_height": 234.923,
+    "side": 1,
+    "stop": [
+      805,
+      559
+    ],
+    "gap": 185,
+    "road_y": 580,
+    "clear": 685,
+    "rank_depth": -30,
+    "tone": [
+      0.93,
+      0.9,
+      0.86
+    ],
+    "layers": {
+      "gart": {
+        "files": [
+          "gart_idle.webp",
+          "gart_offer.webp",
+          "gart_stern.webp"
+        ],
+        "at": [
+          560,
+          530
+        ],
+        "depth": 532,
+        "actor": true,
+        "hidden": false,
+        "ground_track": true,
+        "height": 226.923,
+        "pose_heights": [
+          226.923,
+          226.923,
+          226.923
+        ]
+      },
+      "carters": {
+        "files": [
+          "carters_seated.webp",
+          "carters_support.webp",
+          "carters_walk.webp"
+        ],
+        "at": [
+          305,
+          525
+        ],
+        "depth": 527,
+        "actor": true,
+        "hidden": false,
+        "ground_track": true,
+        "height": 224.923,
+        "pose_heights": [
+          157.446,
+          224.923,
+          222.674
+        ]
+      },
+      "cart": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch2/bed/cart.webp"
+        ],
+        "at": [
+          345,
+          619
+        ],
+        "height": 155,
+        "depth": 600,
+        "hidden": true
+      },
+      "purse": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch1/ruts/cel_5.webp"
+        ],
+        "at": [
+          720,
+          435
+        ],
+        "height": 26,
+        "depth": 700,
+        "hidden": true
+      }
+    },
+    "branches": {
+      "evacuate": {
+        "gart": [
+          [
+            3.3,
+            1,
+            560,
+            530,
+            true
+          ],
+          [
+            5.7,
+            0,
+            560,
+            530,
+            true
+          ]
+        ],
+        "purse": [
+          [
+            3.35,
+            0,
+            720,
+            450,
+            true
+          ],
+          [
+            4.0,
+            0,
+            649,
+            407,
+            true
+          ],
+          [
+            4.15,
+            0,
+            649,
+            407,
+            false
+          ]
+        ],
+        "cart": [
+          [
+            4.2,
+            0,
+            345,
+            619,
+            true
+          ],
+          [
+            5.3,
+            0,
+            345,
+            619,
+            true
+          ],
+          [
+            9.6,
+            0,
+            345,
+            619,
+            true
+          ]
+        ],
+        "carters": [
+          [
+            3.35,
+            1,
+            305,
+            525,
+            true
+          ],
+          [
+            4.2,
+            2,
+            305,
+            565,
+            true
+          ],
+          [
+            5.0,
+            0,
+            300,
+            553,
+            true
+          ],
+          [
+            9.6,
+            0,
+            300,
+            553,
+            true
+          ]
+        ]
+      },
+      "stay": {
+        "gart": [
+          [
+            3.5,
+            1,
+            560,
+            530,
+            true
+          ],
+          [
+            4.8,
+            2,
+            560,
+            530,
+            true
+          ],
+          [
+            6.5,
+            2,
+            625,
+            455,
+            true
+          ],
+          [
+            8.0,
+            2,
+            625,
+            455,
+            true
+          ]
+        ],
+        "carters": [
+          [
+            3.5,
+            1,
+            305,
+            525,
+            true
+          ],
+          [
+            4.6,
+            1,
+            385,
+            525,
+            true
+          ],
+          [
+            6.3,
+            0,
+            385,
+            525,
+            true
+          ]
+        ]
+      }
+    }
+  },
+  "act2_last_lodging": {
+    "folder": "lodging",
+    "scale_reference": {
+      "kind": "inn doorway",
+      "px": 408,
+      "metres": 2.9,
+      "floor_y": 537,
+      "depth_slope": 0.3
+    },
+    "npc_foot": [
+      285,
+      560
+    ],
+    "npc_height": 260.141,
+    "side": 1,
+    "stop": [
+      735,
+      562
+    ],
+    "gap": 240,
+    "road_y": 590,
+    "clear": 620,
+    "rank_depth": -29,
+    "tone": [
+      0.93,
+      0.9,
+      0.86
+    ],
+    "layers": {
+      "keeper": {
+        "files": [
+          "keeper_idle.webp",
+          "keeper_coin.webp",
+          "keeper_welcome.webp"
+        ],
+        "at": [
+          285,
+          558
+        ],
+        "depth": 560,
+        "actor": true,
+        "hidden": false,
+        "ground_track": true,
+        "height": 259.541,
+        "pose_heights": [
+          259.541,
+          259.541,
+          259.541
+        ]
+      },
+      "family": {
+        "files": [
+          "family_wait.webp",
+          "family_walk.webp",
+          "family_seated.webp"
+        ],
+        "at": [
+          475,
+          548
+        ],
+        "depth": 550,
+        "actor": true,
+        "hidden": false,
+        "ground_track": true,
+        "height": 256.541,
+        "pose_heights": [
+          256.541,
+          251.41,
+          189.84
+        ]
+      },
+      "purse": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch1/ruts/cel_5.webp"
+        ],
+        "at": [
+          685,
+          430
+        ],
+        "height": 27,
+        "depth": 700,
+        "hidden": true
+      }
+    },
+    "branches": {
+      "rest": {
+        "keeper": [
+          [
+            3.4,
+            0,
+            285,
+            558,
+            true
+          ],
+          [
+            4.25,
+            2,
+            285,
+            558,
+            true
+          ],
+          [
+            5.65,
+            0,
+            285,
+            558,
+            true
+          ]
+        ],
+        "purse": [
+          [
+            3.4,
+            0,
+            626,
+            450,
+            true
+          ],
+          [
+            4.1,
+            0,
+            363,
+            405,
+            true
+          ],
+          [
+            4.25,
+            0,
+            363,
+            405,
+            false
+          ]
+        ]
+      },
+      "help": {
+        "keeper": [
+          [
+            3.4,
+            0,
+            285,
+            558,
+            true
+          ],
+          [
+            4.25,
+            2,
+            390,
+            568,
+            true
+          ],
+          [
+            6.0,
+            0,
+            390,
+            568,
+            true
+          ]
+        ],
+        "purse": [
+          [
+            3.4,
+            0,
+            626,
+            450,
+            true
+          ],
+          [
+            4.1,
+            0,
+            363,
+            405,
+            true
+          ],
+          [
+            4.25,
+            0,
+            363,
+            405,
+            false
+          ]
+        ],
+        "family": [
+          [
+            3.8,
+            0,
+            475,
+            548,
+            true
+          ],
+          [
+            4.15,
+            1,
+            430,
+            536,
+            true
+          ],
+          [
+            5.1,
+            1,
+            370,
+            520,
+            true
+          ],
+          [
+            5.65,
+            1,
+            287,
+            509,
+            true
+          ],
+          [
+            6.1,
+            1,
+            256,
+            470,
+            false
+          ]
+        ]
+      },
+      "pass": {
+        "keeper": [
+          [
+            3.5,
+            0,
+            285,
+            558,
+            true
+          ],
+          [
+            5.8,
+            0,
+            285,
+            558,
+            true
+          ]
+        ]
+      }
+    },
+    "foreground_parts": [
+      {
+        "name": "DoorOpenLeaf",
+        "depth": 540,
+        "polygon": [
+          [
+            365,
+            139
+          ],
+          [
+            445,
+            131
+          ],
+          [
+            447,
+            531
+          ],
+          [
+            369,
+            532
+          ]
+        ]
+      },
+      {
+        "name": "DoorLeftJamb",
+        "depth": 540,
+        "polygon": [
+          [
+            189,
+            120
+          ],
+          [
+            215,
+            129
+          ],
+          [
+            216,
+            543
+          ],
+          [
+            191,
+            544
+          ]
+        ]
+      }
+    ]
+  }
+}

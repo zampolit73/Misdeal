@@ -1,3 +1,7 @@
+## Акт II · Cinematic Travel II — Batch 7 кандидат у ворот
+
+`assets/pixel/travel/act2_batch7/`: четыре 1280×720 plate + 24 независимых alpha cels; восемь lossless оригиналов в `assets/source_archive/act2_travel_batch7/`; точные внутренние источники №40/41/42/45. 2 несоответствующих cels ночлежки не задействованы; прежние тележка, кошель и living HD poses переиспользованы. Калибровка от геометрии, foreground, реальные branch-only props. [QA, briefs, композиции](qa/act2_travel_batch7/README.md). Изолированный F6, native review open, карты не менялись.
+
 ## Акт II · Cinematic Travel II — Batch 6 кандидат у города
 
 `assets/pixel/travel/act2_batch6/`: 3 plate 1280×720 и 16 alpha cels по точным №34/36/37, для отдельной книги дополнительно #29. 6 lossless оригиналов `assets/source_archive/act2_travel_batch6/`. Переиспользованы телега, точный список #23, кошель и утверждённые HD герои. Измеренный масштаб, движущиеся NPC с depth и foreground ворот/стола. [QA, prompt set и композиции](qa/act2_travel_batch6/README.md). Отдельный F6 сохранён; точные девять исходов подключены к полной тестовой F6, native review pending.

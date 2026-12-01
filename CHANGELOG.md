@@ -1,3 +1,8 @@
+## 2026-12-01 — Act II Travel batch 7 gate approach F6
+
+- Added four original calibrated cinematic plates, 24 alpha cels (22 staged/available; two unused lodging variants), ten actual outcomes #40/41/42/45. Separate passenger choices, paid rest and family shelter, real #25 tool prerequisite, bridge work and stationary evacuation cart; stay holds the party with the carters.
+- Godot 4.7.2: 17485/17485 isolated (70 cases), Batch 6 deck 804/804; 50 static CPU composites, 20 selected for review. License inventory 558/558, no errors. Standalone F6 only; native review and deck integration remain open. No Act I, card, campaign, combat, rule, balance or save changes.
+
 ## 2026-12-01 — Act II Travel batch 6 deck integration
 
 - Restore the exact prepared city-road candidate and route all nine committed outcomes through the shared presentation-only player, preserving original assets, depth, scale, actual party, previous #1/#23/#29 prerequisites and single resolve.
