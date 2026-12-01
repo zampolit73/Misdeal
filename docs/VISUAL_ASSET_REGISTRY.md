@@ -1,6 +1,6 @@
 ## Акт II · Cinematic Travel II — Batch 6 кандидат у города
 
-`assets/pixel/travel/act2_batch6/`: 3 plate 1280×720 и 16 alpha cels по точным №34/36/37, для отдельной книги дополнительно #29. 6 lossless оригиналов `assets/source_archive/act2_travel_batch6/`. Переиспользованы телега, точный список #23, кошель и утверждённые HD герои. Измеренный масштаб, движущиеся NPC с depth и foreground ворот/стола. [QA, prompt set и композиции](qa/act2_travel_batch6/README.md). Только отдельный F6, native review pending.
+`assets/pixel/travel/act2_batch6/`: 3 plate 1280×720 и 16 alpha cels по точным №34/36/37, для отдельной книги дополнительно #29. 6 lossless оригиналов `assets/source_archive/act2_travel_batch6/`. Переиспользованы телега, точный список #23, кошель и утверждённые HD герои. Измеренный масштаб, движущиеся NPC с depth и foreground ворот/стола. [QA, prompt set и композиции](qa/act2_travel_batch6/README.md). Отдельный F6 сохранён; точные девять исходов подключены к полной тестовой F6, native review pending.
 
 ## Акт II · Cinematic Travel II — Batch 5 речной кандидат
 

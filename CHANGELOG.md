@@ -1,3 +1,8 @@
+## 2026-12-01 — Act II Travel batch 6 deck integration
+
+- Restore the exact prepared city-road candidate and route all nine committed outcomes through the shared presentation-only player, preserving original assets, depth, scale, actual party, previous #1/#23/#29 prerequisites and single resolve.
+- Godot 4.7.2: 804/804 deck checks (27 cases), 18466/18466 isolated, Batch 5 765/765; full route 3157/3157 (XIII Ranger still 20.125 HP). Native visual review open. No Act I, card art, campaign, balance, rules or save changes.
+
 ## 2026-12-01 — Act II Travel batch 6 city road F6
 
 - Added three original calibrated plates and 16 alpha cels for nine actual caravan, detainee-yard and toll outcomes; exact prior guide/list/book outcome gates, reusable cart and parchment, moving civilian depth and precise foreground layers.

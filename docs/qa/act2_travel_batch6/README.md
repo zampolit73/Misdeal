@@ -33,5 +33,13 @@ Original built-in ImageGen outputs from exact internal refs at `5d909e8fc0f920a4
 
 - Godot 4.7.2 headless: `godot --headless --path . --script scripts/dev/act2_travel_batch6_smoke.gd` **18466/18466**, 63 real choice/party combinations, 18 sampled times, no errors. Exact costs/facts/previous outcomes, gate rejections including book lost, no mutation on seek, silhouette scale independently pinned to plate measurements, depth and sole anchor, clear waiting silhouettes, foreground UVs, party and moving civilian grounded scale, correct directional walk, branch-only props. Initial tests caught 547 clearance failures; repositioned guard and formation without arbitrary height multipliers; subsequent runs removed overlap and edge clipping. Batch 5 integrated deck regression **765/765**.
 - License inventory: 519/519 registered changed resources, zero errors, eight existing legacy-release warnings.
-- Native visual motion/contact and audio review open. Full development deck routing unchanged; 15 locations/39 films still integrated. Original cards, Act I, campaign, rules, combat, balance and saves unchanged.
-- Next command to continue: integrate exact nine supported outcomes after authoritative resolve into full F6 via shared player (no new resolver). Test true previous #1 guide, #23 list, #29 recovered and lost, gold gates and automatic/skip exits. Next package №40/41/42/45 plus early №5/6.
+- Native visual motion/contact and audio review open. At the isolated candidate stage, full development deck routing was unchanged (15 locations/39 films). Integration is documented below. Original cards, Act I, campaign, rules, combat, balance and saves unchanged.
+- The subsequent continue command authorized integration of the exact nine outcomes (below). Next package №40/41/42/45 plus early №5/6.
+
+
+## Full development deck integration
+
+`scenes/dev/act2_southern_road_deck.tscn` now selects CITY_FILM only for its nine actual resolved outcomes via the existing shared player. The candidate and all source art remain unchanged. 18 locations / 48 films total.
+
+- Godot 4.7.2: `godot --headless --path . --script scripts/dev/act2_travel_batch6_deck_smoke.gd` **804/804**, 27 cases (nine outcomes × three sizes). Actual #1 guide and #23 list events; controlled #29 real battle scene uses enemy death signals at 8.99 or 9.0 seconds, then actual continue/result resolver. Both objective outcomes verified; this is a controlled fixture, not a natural battle victory. Exact gates/costs, actual party, branch-specific props, foreground, unchanged post-resolve state, failed option handling, invalid film fallback and once-only automatic/skip exits.
+- Re-run isolated Batch 6: **18466/18466**, 63 cases; Batch 5 deck **765/765**; `act2_southern_road_deck_smoke.gd` **3157/3157**, natural control route through XIII, unchanged Ranger 20.125 HP. Native graphical motion/audio review remains open; static review does not prove hand-to-object continuity. No changes to Act I, combat, cards, rules, balance, campaign or saves.
