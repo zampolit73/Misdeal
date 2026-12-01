@@ -1,3 +1,9 @@
+## 2026-12-01 — Fix Act II Travel batch 4 human scale
+
+- Recalibrate all three roadside films against measured table, cart wheel and market counter dimensions, with depth-aware adult heights and separated roster formation; re-anchor seated/standing NPCs, transfer props and road contact.
+- Exact plate UV foreground for cart and counter; merchant stands behind counter and goods rest above it. No asset redraw or gameplay/integration change.
+- Godot 4.7.2: 16597/16597, 56 cases; Batch 2 7588/7588 and Batch 3 8206/8206. Static scale evidence updated; repeated native review pending.
+
 ## 2026-12-01 — Act II Travel batch 4 trade F6
 
 - Original debt, road contractor and river market assets, 3 plates / 16 alpha cels, eight real outcomes, actual smith iron prerequisite and shieldbond artifact; separate F6 presentation candidate only.

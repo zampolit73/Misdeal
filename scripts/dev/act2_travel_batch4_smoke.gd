@@ -34,6 +34,11 @@ func _run() -> void:
 	if not is_instance_valid(view.stage):
 		quit(1)
 		return
+	# Independently measured geometry in the accepted 1280×720 plates. These
+	# reference ranges must not silently follow an arbitrary manifest scale.
+	var reference_px := [150.0, 132.0, 145.0]
+	var reference_m := [0.95, 1.10, 0.90]
+	var reference_y := [612.0, 401.0, 532.0]
 	var cases := 0
 	var story: Array = view._story()
 	for s in story.size():
@@ -51,6 +56,21 @@ func _run() -> void:
 					return
 				var stage: Node2D=view.stage
 				var state: Node=view.state
+				var calibrated: Dictionary = stage.profile.scale_reference
+				_check(absf(float(calibrated.px)-reference_px[s])<1.0 and absf(float(calibrated.metres)-reference_m[s])<0.01 and absf(float(calibrated.floor_y)-reference_y[s])<1.0,"measured environment reference, not NPC height")
+				for key in stage.npc_shadows:
+					var spec: Dictionary = stage.profile.layers[key]
+					var expected: float = reference_px[s]*1.8/reference_m[s]+(float(spec.at[1])-reference_y[s])*0.42
+					_check(absf(float(spec.height)/expected-1.0)<0.08,"NPC adult stature at its own depth")
+					for pose_height in spec.pose_heights:
+						_check(float(pose_height)/expected>0.70 and float(pose_height)/expected<1.10,"seated/bent pose keeps adult proportions")
+				if s==1:
+					var cart: Polygon2D = stage.world.get_node_or_null("CartForeground")
+					_check(is_instance_valid(cart) and cart.texture==stage.plate.texture and cart.uv==cart.polygon and cart.z_index>stage.layer_nodes.tools.z_index and cart.z_index<stage.layer_nodes.foreman.z_index,"tools sit behind cart front; workers in front")
+				if s==2:
+					var front: Polygon2D = stage.world.get_node_or_null("CounterForeground")
+					_check(is_instance_valid(front) and front.texture==stage.plate.texture and front.uv==front.polygon,"counter reuses exactly the original plate pixels")
+					_check(is_instance_valid(front) and front.z_index>stage.layer_nodes.merchant.z_index and front.z_index<stage.layer_nodes.stock.z_index and front.z_index<stage.layer_nodes.food.z_index,"merchant behind countertop, goods above it")
 				var gold: int=state.gold
 				var health: Dictionary=state.hero_current_hp.duplicate()
 				var facts: Dictionary=view.model.facts.duplicate()
@@ -76,6 +96,9 @@ func _run() -> void:
 						var before: Vector2=stage._route(maxf(0.0,t-0.01),rank)
 						var after: Vector2=stage._route(minf(FILM.FILM_END,t+0.01),rank)
 						var moving: bool=stage.current_frame[role].clip=="walk"
+						var expected_height: float = (reference_px[s]*1.8/reference_m[s]+(foot.y-reference_y[s])*0.42)*float(FILM.STATURE_M[role])/1.8
+						_check(absf(float(stage.current_frame[role].height)/expected_height-1.0)<0.015,"hero/environment adult scale")
+						_check(absf(bounds.size.y/expected_height-1.0)<0.18,"actual visible adult silhouette scale")
 						_check(stage.current_frame[role].clip in ["walk","idle"],"approved living locomotion only")
 						var sole:=float(VIS.logical_image(actor.texture).get_used_rect().end.y)
 						_check(absf(actor.position.y+(sole-48)*actor.scale.y-foot.y)<0.02,"grounded approved hero")
@@ -101,6 +124,7 @@ func _run() -> void:
 						_check(stage.layer_nodes.iron.visible==(branch.id=="supplies" and t>=3.45),"only genuine smith iron on supplies")
 						_check(stage.layer_nodes.tools.visible!= (branch.id=="tools" and t>=4.2 and t<5.2),"tools exist exactly once")
 					if s==2:
+						_check(not stage.npc_shadows.merchant.visible,"counter conceals merchant ground shadow")
 						_check(stage.layer_nodes.food.visible!= (branch.id=="food" and t>=4.2),"food handoff only on food")
 						_check(stage.layer_nodes.talisman.visible==(branch.id=="gear" and t>=4.65 and t<5.5),"talisman handoff only on gear")
 					var paid: bool=branch.id in ["redeem","tools","food","gear"] and t>=3.4 and t<4.5
