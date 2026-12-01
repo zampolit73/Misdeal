@@ -1,6 +1,6 @@
 # Act II · Cinematic Travel Batch 4 — roadside trade candidate
 
-Standalone F6 `scenes/dev/act2_travel_batch4.tscn`: Z/X location, arrows real choice, 1/2/3 party size, Q/E exact roster, P pause, R replay, H captions. Real isolated catalog resolution with normal gold, HP, facts and artifact state; no production deck routing yet. These are 9.6 s staged motion candidates, not fully authored continuous NPC walk/hand animation.
+Standalone F6 `scenes/dev/act2_travel_batch4.tscn`: Z/X location, arrows real choice, 1/2/3 party size, Q/E exact roster, P pause, R replay, H captions. Real isolated catalog resolution with normal gold, HP, facts and artifact state. The corrected films are now opt-in in the full development F6 deck (not the campaign). These are 9.6 s staged motion candidates, not fully authored continuous NPC walk/hand animation.
 
 | Event | Outcome | Staging |
 |---|---|---|
@@ -37,4 +37,12 @@ The original arbitrary NPC-based heights were inadequate: the table was near sho
 - Existing motion previews: Batch 2 **7588/7588** and Batch 3 **8206/8206** passed on the same revision and engine.
 - [Historical composition evidence (rejected scale)](composition_review.jpg): 32 actual-runtime transform snapshots CPU-composited from real textures/resolved rosters, eight representative frames shown. These are offline static reviews, not native graphical screenshots or human playtest. Native motion, audio and hand/prop contacts still await F6 player review.
 
-No Act I, accepted card art, live campaign, save, combat, balance or full test-deck routing changes. Next: native F6 review; after instruction to continue, opt in these exact eight branches using the existing presentation-only player.
+## Full development deck integration
+
+After the player's instruction to continue, route exactly these eight corrected outcomes in `scenes/dev/act2_southern_road_deck.tscn` via the existing presentation-only player. Keep the same 3 plates, 16 cels, scale references and foreground polygons; do not duplicate the resolver. Gold, HP, actual outcome, artifact IDs and route facts/history are snapshotted before and after presentation, skip/automatic completion and subsequent offer.
+
+- Godot 4.7.2 headless: `godot --headless --path . --script scripts/dev/act2_travel_batch4_deck_smoke.gd` **504/504**, 24 actual outcomes across three party sizes. Actual #9 iron prerequisite, insufficient gold for four paid options, duplicate shieldbond rejection, exact reward/HP/flags and committed fallback. Corrected scale/foreground retained in the integrated movie. Skip and time completion emit once.
+- Batch 2 deck **434/434**, Batch 3 deck **349/349**, full southern road **3157/3157**. Seeded XIII result unchanged (Ranger 20.125 HP); exits and native battles tested headless.
+- Native graphical review is still pending; the earlier corrected static compositions and motion tests on unchanged inputs remain the evidence for the scale.
+
+No Act I, accepted card art, live campaign, save, combat or balance changes.

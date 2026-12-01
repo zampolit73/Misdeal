@@ -1,3 +1,8 @@
+## 2026-12-01 — Act II Travel batch 4 deck integration
+
+- Route the eight corrected debt, contractor and market outcomes through the shared post-resolve presentation-only player. Preserve exact environment-calibrated scales, foreground layers and independent F6.
+- Godot 4.7.2: 504/504 (24 real choice/party cases and gates), previous batches 434/434 and 349/349, full route 3157/3157; unchanged XIII result. Native visual review remains open. No campaign, card art, balance, rule or save change.
+
 ## 2026-12-01 — Fix Act II Travel batch 4 human scale
 
 - Recalibrate all three roadside films against measured table, cart wheel and market counter dimensions, with depth-aware adult heights and separated roster formation; re-anchor seated/standing NPCs, transfer props and road contact.
