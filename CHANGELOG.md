@@ -1,3 +1,8 @@
+## 2026-12-01 — Act II Travel batch 5 riverside F6
+
+- Three original environment-calibrated plates, 17 alpha cels, nine resolved outcomes for ledger, healer and stranded carters. Exact prior wheel and previous family witness gates. Independent F6 only.
+- Godot 4.7.2: 18617/18617, 63 combinations plus seven witness cases; 36 static runtime composites. Native review and full deck integration pending. No card art, campaign, rule, balance or save changes.
+
 ## 2026-12-01 — Act II Travel batch 4 deck integration
 
 - Route the eight corrected debt, contractor and market outcomes through the shared post-resolve presentation-only player. Preserve exact environment-calibrated scales, foreground layers and independent F6.

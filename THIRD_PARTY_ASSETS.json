@@ -1848,6 +1848,50 @@
         "docs/qa/act2_travel_batch4/composition_review.jpg": "0ea5d8073ce4b20a167c837aec3f69269bb487945b4fafcba5595e5824fe18ab",
         "docs/qa/act2_travel_batch4/scale_review.jpg": "ed4a786747935622a083827209a3362da502ae74d47744e5d1b92998957b92ce"
       }
+    },
+    {
+      "id": "act2-travel-batch5",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Travel II Batch 5 original art from exact internal refs at 81c3ac17c7e29a5d935c4233e40a049f0218d9c0",
+      "obtained_on": "2026-12-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Generated using registered internal card art only; lossless originals and reproducible crops; previously registered wheel/cart/purse reused. No external intake. Commercial release review outstanding.",
+      "evidence": "docs/qa/act2_travel_batch5/README.md",
+      "files": {
+        "assets/pixel/travel/act2_batch5/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/pixel/travel/act2_batch5/ditch/carter_crouch.webp": "21867b608434879bef81e3136b9ed7a6d19ad5fc329dd46b7f88be5ba487146f",
+        "assets/pixel/travel/act2_batch5/ditch/carter_idle.webp": "48ebc69f310a61bb6693907bc271c2bbd83f0587dd54f9652796ea6bbb79ebfc",
+        "assets/pixel/travel/act2_batch5/ditch/carter_relief.webp": "150825525ffc09e5e40752208184eb83752d718fd976199f2b0cbcefd650abd2",
+        "assets/pixel/travel/act2_batch5/ditch/driver_hire.webp": "886b99638fac7c01a43d3423d85d17e59f9fc76334ee0b3352a223dddb9f19cd",
+        "assets/pixel/travel/act2_batch5/ditch/driver_idle.webp": "ef5f294ef20e26312eb504e17fee23f62d93758be9fe54ba4666db85045fbf02",
+        "assets/pixel/travel/act2_batch5/ditch/plate.webp": "3d199d92917cc8d3fb38db9fb521d2682b2208802829656629d71510f60bf47d",
+        "assets/pixel/travel/act2_batch5/healer/bandages.webp": "f76dfefc1849648275f12f363472cfe7f9a7a2933fe4ed2cd41c44bbce284555",
+        "assets/pixel/travel/act2_batch5/healer/healer_accept.webp": "6ed6ce1c4b8b462d721c04ea17b47c795a89804ee82d3b21e29a4832ae9a804e",
+        "assets/pixel/travel/act2_batch5/healer/healer_idle.webp": "a61fb8940cfb039e27e057e64cca50dfcfdc00d81107f1685cfc6cac21d3c1e1",
+        "assets/pixel/travel/act2_batch5/healer/healer_treat.webp": "214eaeb383c143047bd4410d548dcdeb8e73ed3e96d9803451b5ddef1d8bb965",
+        "assets/pixel/travel/act2_batch5/healer/plate.webp": "d0f75986d50f88b966b87e510435171f9497bb184816c482c0822d2246925559",
+        "assets/pixel/travel/act2_batch5/healer/refugee.webp": "e996d8b29aa8e7a9d12ad785e9930c1edf9ebe8386fbdf3b0e9cee8866ac205b",
+        "assets/pixel/travel/act2_batch5/healer/supplies.webp": "86750e82c9ccf3ff81fadb505e870a141726810c9b0d1fbf7bba2e4b505d8ed7",
+        "assets/pixel/travel/act2_batch5/ledger/parchment.webp": "fbda980331f077042dc1ede07626f88e34c3bcd8205a25cd99708e07b9551170",
+        "assets/pixel/travel/act2_batch5/ledger/plate.webp": "8c0787b662fd9967a704fad264ac4bb5f715a89ca6012bd858211bd7f7d17643",
+        "assets/pixel/travel/act2_batch5/ledger/porter_contract.webp": "0e0669c8fea1f3c93ec5a35f1a294521f349540d091c7ca9a1a4cbffdeb5b5ec",
+        "assets/pixel/travel/act2_batch5/ledger/porter_idle.webp": "241f014c06737fb938bf74420f1c925d3a91ee3c72a496e9a548fd2cad80a979",
+        "assets/pixel/travel/act2_batch5/ledger/scribe_offer.webp": "1883a5c0dd2061bed70c4f36edf3a261b00334e904b0d544098b81723b5e4bcb",
+        "assets/pixel/travel/act2_batch5/ledger/scribe_seal.webp": "5b20d0b61265c3314a8dece772625a0894ac967992ad34bde90a6dcb9154758b",
+        "assets/pixel/travel/act2_batch5/ledger/scribe_write.webp": "0bbca98191c4706056362a533de24bf1c10e077a1bb2747a1bba5cdfe2057eb6",
+        "assets/source_archive/act2_travel_batch5/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/act2_travel_batch5/ditch_plate.webp": "7756dd0f0fab60718dff82ebb80c18cb4443260c908e3e2d27eef5eb8695bba6",
+        "assets/source_archive/act2_travel_batch5/ditch_sheet.webp": "02bda371a3c6cff150c64bc376d85d8c9c5e0ee249bab9ce67d050d76bb0a8c0",
+        "assets/source_archive/act2_travel_batch5/healer_plate.webp": "dc41719c729d2dd07b790c79044e77f41996e5fe15e5dbe8dfefa13797f18d22",
+        "assets/source_archive/act2_travel_batch5/healer_sheet.webp": "0ac4e80d349c343492e86639eae9166bb61c4d7753895c796dfa2975bea5a164",
+        "assets/source_archive/act2_travel_batch5/ledger_plate.webp": "4656008dafbadb3830286c61a5e6d2642bf40688289e1f0da002caeb2a39eb14",
+        "assets/source_archive/act2_travel_batch5/ledger_sheet.webp": "14ca29bdf5ca93643de0bb8031a50de2a0a924eb240a68b1d826598ca5a9b217",
+        "docs/qa/act2_travel_batch5/composition_review.jpg": "12fd8f443b10016a92e8f9fe553dde6d8d68fec9dea4ffaf26aa73c428746bc2"
+      }
     }
   ],
   "release": {

@@ -1,0 +1,738 @@
+{
+  "act2_grain_ledger": {
+    "folder": "ledger",
+    "scale_reference": {
+      "kind": "table top to ground",
+      "px": 181,
+      "metres": 0.95,
+      "floor_y": 645,
+      "depth_slope": 0.62
+    },
+    "npc_foot": [
+      302,
+      578
+    ],
+    "npc_height": 301,
+    "side": 1,
+    "stop": [
+      746,
+      530
+    ],
+    "gap": 204,
+    "road_y": 541,
+    "clear": 620,
+    "rank_depth": -12,
+    "tone": [
+      0.93,
+      0.9,
+      0.86
+    ],
+    "layers": {
+      "scribe": {
+        "files": [
+          "scribe_write.webp",
+          "scribe_seal.webp",
+          "scribe_offer.webp"
+        ],
+        "at": [
+          302,
+          578
+        ],
+        "height": 301,
+        "depth": 580,
+        "hidden": false,
+        "actor": true,
+        "pose_heights": [
+          291,
+          301,
+          301
+        ]
+      },
+      "porter": {
+        "files": [
+          "porter_idle.webp",
+          "porter_contract.webp"
+        ],
+        "at": [
+          491,
+          465
+        ],
+        "height": 230,
+        "depth": 467,
+        "hidden": false,
+        "actor": true,
+        "pose_heights": [
+          230,
+          230
+        ]
+      },
+      "parchment": {
+        "files": [
+          "parchment.webp"
+        ],
+        "at": [
+          470,
+          426
+        ],
+        "height": 30,
+        "depth": 680,
+        "hidden": true
+      },
+      "purse": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch1/ruts/cel_5.webp"
+        ],
+        "at": [
+          650,
+          410
+        ],
+        "height": 28,
+        "depth": 681,
+        "hidden": true
+      }
+    },
+    "branches": {
+      "grain_provenance_documented": {
+        "purse": [
+          [
+            3.4,
+            0,
+            633,
+            430,
+            true
+          ],
+          [
+            4.03,
+            0,
+            475,
+            415,
+            true
+          ],
+          [
+            4.45,
+            0,
+            475,
+            415,
+            false
+          ]
+        ],
+        "scribe": [
+          [
+            3.28,
+            1
+          ],
+          [
+            4.4,
+            2
+          ],
+          [
+            4.75,
+            0
+          ]
+        ],
+        "parchment": [
+          [
+            4.75,
+            0,
+            470,
+            410,
+            true
+          ],
+          [
+            5.220000000000001,
+            0,
+            635,
+            427,
+            true
+          ],
+          [
+            5.4,
+            0,
+            635,
+            427,
+            false
+          ]
+        ]
+      },
+      "wagons_hired": {
+        "purse": [
+          [
+            3.4,
+            0,
+            633,
+            430,
+            true
+          ],
+          [
+            4.03,
+            0,
+            556,
+            348,
+            true
+          ],
+          [
+            4.45,
+            0,
+            556,
+            348,
+            false
+          ]
+        ],
+        "porter": [
+          [
+            3.9,
+            1
+          ],
+          [
+            5.35,
+            0
+          ]
+        ]
+      },
+      "leave": {}
+    },
+    "foreground": {
+      "name": "DeskForeground",
+      "depth": 600,
+      "polygon": [
+        [
+          0,
+          315
+        ],
+        [
+          22,
+          313
+        ],
+        [
+          47,
+          327
+        ],
+        [
+          55,
+          344
+        ],
+        [
+          57,
+          325
+        ],
+        [
+          80,
+          318
+        ],
+        [
+          116,
+          322
+        ],
+        [
+          134,
+          339
+        ],
+        [
+          131,
+          354
+        ],
+        [
+          157,
+          345
+        ],
+        [
+          179,
+          342
+        ],
+        [
+          195,
+          352
+        ],
+        [
+          210,
+          366
+        ],
+        [
+          227,
+          374
+        ],
+        [
+          245,
+          376
+        ],
+        [
+          265,
+          384
+        ],
+        [
+          282,
+          396
+        ],
+        [
+          293,
+          416
+        ],
+        [
+          309,
+          412
+        ],
+        [
+          339,
+          411
+        ],
+        [
+          365,
+          411
+        ],
+        [
+          388,
+          415
+        ],
+        [
+          402,
+          410
+        ],
+        [
+          407,
+          389
+        ],
+        [
+          416,
+          371
+        ],
+        [
+          429,
+          355
+        ],
+        [
+          433,
+          365
+        ],
+        [
+          424,
+          398
+        ],
+        [
+          417,
+          412
+        ],
+        [
+          425,
+          433
+        ],
+        [
+          466,
+          441
+        ],
+        [
+          468,
+          472
+        ],
+        [
+          449,
+          484
+        ],
+        [
+          443,
+          600
+        ],
+        [
+          419,
+          646
+        ],
+        [
+          0,
+          651
+        ]
+      ]
+    }
+  },
+  "act2_river_healer": {
+    "folder": "healer",
+    "scale_reference": {
+      "kind": "front cot mattress top to floor",
+      "px": 100,
+      "metres": 0.7,
+      "floor_y": 495,
+      "depth_slope": 0.42
+    },
+    "npc_foot": [
+      465,
+      515
+    ],
+    "npc_height": 255,
+    "side": 1,
+    "stop": [
+      750,
+      545
+    ],
+    "gap": 214,
+    "road_y": 555,
+    "clear": 620,
+    "rank_depth": -13,
+    "tone": [
+      0.93,
+      0.9,
+      0.86
+    ],
+    "layers": {
+      "healer": {
+        "files": [
+          "healer_idle.webp",
+          "healer_treat.webp",
+          "healer_accept.webp"
+        ],
+        "at": [
+          465,
+          515
+        ],
+        "height": 255,
+        "depth": 517,
+        "hidden": false,
+        "actor": true,
+        "pose_heights": [
+          255,
+          226,
+          255
+        ]
+      },
+      "refugee": {
+        "files": [
+          "refugee.webp"
+        ],
+        "at": [
+          238,
+          545
+        ],
+        "height": 277,
+        "depth": 547,
+        "hidden": false,
+        "actor": true,
+        "pose_heights": [
+          277
+        ]
+      },
+      "bandages": {
+        "files": [
+          "bandages.webp"
+        ],
+        "at": [
+          430,
+          412
+        ],
+        "height": 36,
+        "depth": 548,
+        "hidden": true
+      },
+      "supplies": {
+        "files": [
+          "supplies.webp"
+        ],
+        "at": [
+          630,
+          434
+        ],
+        "height": 65,
+        "depth": 680,
+        "hidden": true
+      },
+      "purse": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch1/ruts/cel_5.webp"
+        ],
+        "at": [
+          650,
+          430
+        ],
+        "height": 27,
+        "depth": 681,
+        "hidden": true
+      }
+    },
+    "branches": {
+      "treat": {
+        "purse": [
+          [
+            3.4,
+            0,
+            634,
+            435,
+            true
+          ],
+          [
+            4.03,
+            0,
+            510,
+            365,
+            true
+          ],
+          [
+            4.45,
+            0,
+            510,
+            365,
+            false
+          ]
+        ],
+        "healer": [
+          [
+            3.95,
+            1
+          ],
+          [
+            4.95,
+            0
+          ]
+        ],
+        "bandages": [
+          [
+            4.4,
+            0,
+            565,
+            385,
+            true
+          ],
+          [
+            5.17,
+            0,
+            635,
+            430,
+            true
+          ],
+          [
+            5.35,
+            0,
+            635,
+            430,
+            false
+          ]
+        ]
+      },
+      "infirmary_supplied": {
+        "purse": [
+          [
+            3.4,
+            0,
+            634,
+            435,
+            true
+          ],
+          [
+            4.03,
+            0,
+            519,
+            366,
+            true
+          ],
+          [
+            4.45,
+            0,
+            519,
+            366,
+            false
+          ]
+        ],
+        "healer": [
+          [
+            4.0,
+            2
+          ],
+          [
+            5.2,
+            0
+          ]
+        ],
+        "supplies": [
+          [
+            4.2,
+            0,
+            635,
+            450,
+            true
+          ],
+          [
+            4.85,
+            0,
+            535,
+            374,
+            true
+          ],
+          [
+            5.35,
+            0,
+            447,
+            414,
+            true
+          ]
+        ]
+      },
+      "leave": {}
+    }
+  },
+  "act2_carters_in_ditch": {
+    "folder": "ditch",
+    "scale_reference": {
+      "kind": "large cargo wagon wheel diameter",
+      "px": 240,
+      "metres": 1.5,
+      "floor_y": 605,
+      "depth_slope": 0.42
+    },
+    "npc_foot": [
+      280,
+      565
+    ],
+    "npc_height": 271,
+    "side": 1,
+    "stop": [
+      778,
+      545
+    ],
+    "gap": 202,
+    "road_y": 555,
+    "clear": 665,
+    "rank_depth": -16,
+    "tone": [
+      0.93,
+      0.9,
+      0.86
+    ],
+    "layers": {
+      "carter": {
+        "files": [
+          "carter_idle.webp",
+          "carter_crouch.webp",
+          "carter_relief.webp"
+        ],
+        "at": [
+          282,
+          565
+        ],
+        "height": 271,
+        "depth": 567,
+        "hidden": false,
+        "actor": true,
+        "pose_heights": [
+          271,
+          170,
+          271
+        ]
+      },
+      "driver": {
+        "files": [
+          "driver_idle.webp",
+          "driver_hire.webp"
+        ],
+        "at": [
+          534,
+          547
+        ],
+        "height": 264,
+        "depth": 549,
+        "hidden": false,
+        "actor": true,
+        "pose_heights": [
+          264,
+          264
+        ]
+      },
+      "spare_cart": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch2/bed/cart.webp"
+        ],
+        "at": [
+          760,
+          448
+        ],
+        "height": 165,
+        "depth": 448,
+        "hidden": false
+      },
+      "wheel": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch1/ruts/cel_4.webp"
+        ],
+        "at": [
+          650,
+          558
+        ],
+        "height": 215,
+        "depth": 530,
+        "hidden": true
+      },
+      "purse": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch1/ruts/cel_5.webp"
+        ],
+        "at": [
+          667,
+          435
+        ],
+        "height": 28,
+        "depth": 681,
+        "hidden": true
+      }
+    },
+    "branches": {
+      "fix": {
+        "carter": [
+          [
+            3.4,
+            1
+          ],
+          [
+            4.85,
+            2
+          ]
+        ],
+        "wheel": [
+          [
+            3.4,
+            0,
+            652,
+            558,
+            true
+          ],
+          [
+            4.55,
+            0,
+            476,
+            543,
+            true
+          ]
+        ]
+      },
+      "hire": {
+        "driver": [
+          [
+            3.5,
+            1
+          ],
+          [
+            5.5,
+            0
+          ]
+        ],
+        "purse": [
+          [
+            3.4,
+            0,
+            669,
+            430,
+            true
+          ],
+          [
+            4.03,
+            0,
+            623,
+            389,
+            true
+          ],
+          [
+            4.45,
+            0,
+            623,
+            389,
+            false
+          ]
+        ]
+      },
+      "pass": {}
+    }
+  }
+}
