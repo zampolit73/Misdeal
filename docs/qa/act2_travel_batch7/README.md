@@ -1,6 +1,6 @@
 # Act II · Cinematic Travel Batch 7 — gate approach candidate
 
-Standalone F6: `scenes/dev/act2_travel_batch7.tscn`. Z/X location, Left/Right outcome, 1/2/3 party size, Q/E roster, P pause, R replay, H interface. Presentation only: actual catalog/model resolver in isolated state, no saves, no integration into full development deck yet (18 locations / 48 films).
+Standalone F6: `scenes/dev/act2_travel_batch7.tscn`. Z/X location, Left/Right outcome, 1/2/3 party size, Q/E roster, P pause, R replay, H interface. Presentation only: actual catalog/model resolver in isolated state, no saves, at the initial candidate stage the full development deck had 18 locations / 48 films; subsequent integration is documented below.
 
 | Card | Real outcomes | Staging |
 |---|---|---|
@@ -38,4 +38,13 @@ Exact approved internal refs from main `0b4b0ae394f775c07407f7e5e017f4a6d0f8f499
 - License inventory: 558/558 registered changed resources, zero errors, eight pre-existing release warnings.
 - Native visual review open: movement interpolation, hand-to-prop contact, seating and occlusion, actual doorway entry, crew placement and stay framing. No display/GPU window available in this environment. Act I, campaign, combat, rules, balance, cards and saves unchanged.
 
-Next command to continue: integrate the exact ten films into the existing shared presentation-only F6 deck player after successful resolve, preserving standalone F6. Then early #5/#6. Do not count "continue" as native playtest evidence.
+The subsequent continue command authorized integration (below). Do not count "continue" as native playtest evidence.
+
+
+## Full development deck integration
+
+`scenes/dev/act2_southern_road_deck.tscn` selects the exact Batch 7 profile only for its ten actual outcomes via the existing shared player: 22 locations / 58 films total. Source art, motion profiles and standalone F6 remain unchanged.
+
+- Godot 4.7.2: `godot --headless --path . --script scripts/dev/act2_travel_batch7_deck_smoke.gd` **843/843**, 31 cases (ten outcomes × three party sizes plus alternate crew prerequisite). Real #25 tools and #9 iron → #25 supplies, all paid-choice boundaries, capped healing, exact facts, real roster, branch-only seats/poses/props, stay route, exact foreground, no state mutation during presentation, invalid-film fallback, single automatic/skip exit.
+- Standalone Batch 7 **17485/17485**, 70 cases; Batch 6 deck **804/804**, 27 cases; full route `act2_southern_road_deck_smoke.gd` **3157/3157**, natural control route through XIII with unchanged Ranger 20.125 HP.
+- Native visual review still open; headless tests do not prove hand-to-prop contact, poses and animation continuity in the rendered game. No Act I, campaign, cards, combat, rules, balance or saves changed. Next: early #5/6 standalone candidate.

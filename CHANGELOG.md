@@ -1,3 +1,8 @@
+## 2026-12-01 — Act II Travel batch 7 deck integration
+
+- Route ten exact gate-approach outcomes (#40/#41/#42/#45) through the existing presentation-only player after the single successful event resolve. Full F6: 22 cinematic locations / 58 outcomes. Keep all original plates, cels, calibrated scale and standalone F6 unchanged.
+- Godot 4.7.2: 843/843 deck checks (30 branch/party-size combinations and alternate crew prerequisite through real #9 iron / #25 supplies), 17485/17485 standalone, Batch 6 deck 804/804, full route 3157/3157 (XIII Ranger 20.125 HP). Native visual review open; no Act I, campaign, card art, combat, rule, balance or save changes.
+
 ## 2026-12-01 — Act II Travel batch 7 gate approach F6
 
 - Added four original calibrated cinematic plates, 24 alpha cels (22 staged/available; two unused lodging variants), ten actual outcomes #40/41/42/45. Separate passenger choices, paid rest and family shelter, real #25 tool prerequisite, bridge work and stationary evacuation cart; stay holds the party with the carters.
