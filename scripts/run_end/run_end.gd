@@ -18,10 +18,13 @@ const INK := Color("#301f18")
 const DEFEAT_TEXT := Color("#e3a695")
 
 var _new_run: Button
+var _can_continue_campaign := false
+var _save_notice: Label
 
 
 func _ready() -> void:
 	SAVE.instance().write_slot(RunState)
+	_can_continue_campaign=not SAVE.instance().path.is_empty() and RunState.boss_defeated and not RunState.run_failed
 	var design: Dictionary = LAYOUT.data
 	var regions: Dictionary = design.regions
 	var failed := RunState.run_failed
@@ -156,7 +159,7 @@ func _build_relics(parent: Control, slots: Array) -> void:
 func _build_action(bounds: Array) -> void:
 	_new_run = UI.hotspot(self, UI.rect(bounds), "Новый забег")
 	_new_run.name = "NewRunButton"
-	_new_run.text = "НОВЫЙ ЗАБЕГ"
+	_new_run.text = "НА ЮЖНУЮ ДОРОГУ" if _can_continue_campaign else "НОВЫЙ ЗАБЕГ"
 	_new_run.add_theme_font_override("font", UI.CARD_SKIN.heading_font())
 	_new_run.add_theme_font_size_override("font_size", 27)
 	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color"]:
@@ -218,5 +221,19 @@ func _enable_new_run() -> void:
 
 func _on_new_run_pressed() -> void:
 	_new_run.disabled = true
+	if _can_continue_campaign:
+		if not SAVE.instance().write_slot(RunState) or not SAVE.instance().can_continue(RunState,SAVE.instance().read_slot(RunState)):
+			if _save_notice==null:
+				_save_notice=Label.new()
+				_save_notice.position=Vector2(220,8)
+				_save_notice.size=Vector2(840,44)
+				_save_notice.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+				_save_notice.add_theme_color_override("font_color",DEFEAT_TEXT)
+				add_child(_save_notice)
+			_save_notice.text="Не сохранено: "+SAVE.instance().error_message+" · повторите переход."
+			_new_run.disabled=false
+			return
+		SCENE_ROUTER.change_to(self,SAVE.CAMPAIGN)
+		return
 	RunState.reset_run()
 	SCENE_ROUTER.change_to(self, "res://scenes/class_select/class_select.tscn")

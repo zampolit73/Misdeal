@@ -67,18 +67,22 @@ func _setup_save_menu() -> void:
 	var service := preload("res://scripts/core/run_save_service.gd").instance()
 	var data: Dictionary=service.read_slot(RunState)
 	if not data.is_empty() and data.finished:
-		ARCHIVE.instance().observe_checkpoint(data.state, data.memory_run, data.saved_at)
+		if data.version == service.CAMPAIGN_SCHEMA:
+			ARCHIVE.instance().observe_act2_checkpoint(data)
+		else:
+			ARCHIVE.instance().observe_checkpoint(data.state, data.memory_run, data.saved_at)
 	var resume:=Button.new()
 	resume.name="ContinueButton"
 	resume.text="ПРОДОЛЖИТЬ"
-	resume.disabled=data.is_empty() or data.get("finished",true)
+	resume.disabled=not service.can_continue(RunState,data)
 	add_child(resume)
 	_style_menu_button(resume, 363, SECONDARY)
 	move_child(resume, archive.get_index())
 	_style_menu_button(archive, 440, SECONDARY)
 	resume.pressed.connect(func():
 		var current: Dictionary=service.read_slot(RunState)
-		if service.apply_slot(RunState,current): SCENE_ROUTER.change_to(self,current.scene)
+		var target: String=service.continue_scene(RunState,current)
+		if not target.is_empty(): SCENE_ROUTER.change_to(self,target)
 		else: status_label.text=service.error_message)
 	var exit_button:=Button.new()
 	exit_button.name = "ExitButton"
@@ -104,7 +108,11 @@ func _setup_save_menu() -> void:
 	status_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	status_label.text=service.error_message
 	if not data.is_empty() and not data.finished:
-		status_label.text="%s · Пройдено %d/12 · %s" % [{"knight":"Рыцарь","ranger":"Следопыт","mage":"Маг"}[data.state.protagonist_role],data.state.cards_resolved,data.saved_at.replace("T"," ")]
+		var road: bool=data.version==service.CAMPAIGN_SCHEMA
+		var count: int=data.road.history.size() if road else data.state.cards_resolved
+		status_label.text="%s · Акт %s · %d/12 · %s" % [{"knight":"Рыцарь","ranger":"Следопыт","mage":"Маг"}[data.state.protagonist_role],"II" if road else "I",count,data.saved_at.replace("T"," ")]
+	elif not data.is_empty() and not resume.disabled:
+		status_label.text="Акт I завершён · Южная дорога ждёт"
 
 
 func _style_menu_button(button: Button, y: float, plate: Texture2D) -> void:

@@ -1,0 +1,248 @@
+extends "res://scripts/dev/act2_campaign_handoff_smoke.gd"
+## Production scenes and atomic slot, isolated QA path. Controlled battle results.
+var CODEC: GDScript
+var service: RefCounted
+var path: String
+var host: Control
+var view: Control
+
+func _read() -> Dictionary:
+	return service.read_slot(state)
+
+func _dispose_view() -> void:
+	if not is_instance_valid(view):return
+	for child in view.find_children("*","AudioStreamPlayer",true,false):
+		child.stop()
+		child.stream=null
+	view.free()
+	view=null
+
+func _mount(scene: String) -> Control:
+	_dispose_view()
+	view=load(scene).instantiate()
+	root.add_child(view)
+	current_scene=view
+	await process_frame
+	return view
+
+func _wait_scene(scene: String) -> bool:
+	var transition:=root.get_node("SceneTransition")
+	var deadline:=Time.get_ticks_msec()+15000
+	while Time.get_ticks_msec()<deadline:
+		RenderingServer.frame_post_draw.emit()
+		await process_frame
+		if is_instance_valid(current_scene) and current_scene.scene_file_path==scene and not transition.get("_busy"):
+			view=current_scene
+			return true
+	return _check(false,"scene routing timed out: "+scene)
+
+func _reopen() -> bool:
+	var saved:=_read()
+	if not _check(not saved.is_empty(),"read valid v4 checkpoint: "+service.error_message): return false
+	await _mount(SAVE.CAMPAIGN)
+	if not _check(is_instance_valid(view.deck),"production resume: "+service.error_message): return false
+	host=view.deck
+	_check(CODEC.route_snapshot(host.route)==saved.road,"exact route, RNG, offered and history restored")
+	_check(MEMORY.instance().run_uid==saved.memory_run,"unchanged run UID")
+	_check(_read()==saved,"loading is read-only")
+	return true
+
+func _start(index: int, route_through_menu: bool=false, no_relic: bool=false) -> bool:
+	_dispose_view()
+	for suffix in ["",".bak",".tmp"]:
+		DirAccess.remove_absolute(path+suffix)
+	_finish(state,["ranger","knight"],index)
+	if no_relic: state.remove_artifact("harvest_ring")
+	# Act I route completed by a controlled legitimate RunState fixture.
+	await _mount("res://scenes/run_end/run_end.tscn")
+	if not _check(view._new_run.text=="НА ЮЖНУЮ ДОРОГУ","normal victory action"): return false
+	var source:=_read()
+	if not _check(not source.is_empty() and source.version==3 and service.continue_scene(state,source)==SAVE.CAMPAIGN,"finished Act I eligible from actual slot"): return false
+	if route_through_menu:
+		await _mount("res://scenes/main/main.tscn")
+		_check(not view.get_node("ContinueButton").disabled,"main Continue accepts completed Act I")
+		view.get_node("ContinueButton").pressed.emit()
+	else:
+		view._enable_new_run()
+		view._new_run.pressed.emit()
+	if not await _wait_scene(SAVE.CAMPAIGN): return false
+	source=_read()
+	if not _check(is_instance_valid(view.comic),"production gateway shows comic"): return false
+	view.route_seed=713
+	view.comic.step(4)
+	await process_frame
+	_check(_read()==source,"comic not yet writes v4")
+	if not _check(view.continue_to_road(),"production landing: "+service.error_message): return false
+	host=view.deck
+	var data:=_read()
+	if not _check(not data.is_empty() and data.version==4,"first v4 valid"): return false
+	_check(data.source==source and data.memory_run==source.memory_run,"exact immutable Act I source")
+	_check(data.state.gold==source.state.gold and data.state.hero_current_hp==source.state.hero_current_hp and data.state.party_roles==source.state.party_roles,"no reset or free heal")
+	_check(service.read_slot(state,path+".bak")==source,"Act I backup preserved at handoff")
+	_check(service.continue_scene(state,data)==SAVE.CAMPAIGN,"v4 Continue target")
+	if not await _reopen(): return false
+	var pause:=root.get_node("RunMenu")
+	_check(pause.safe_scene()==SAVE.CAMPAIGN and pause.checkpoint(),"normal pause accepts persisted Act II")
+	pause.open_menu()
+	pause.load_now()
+	if not await _wait_scene(SAVE.CAMPAIGN):return false
+	host=view.deck
+	_check(CODEC.route_snapshot(host.route)==data.road and _read()==data,"pause Load uses actual scene routing and identical checkpoint")
+	return true
+
+func _block_write() -> void:
+	DirAccess.remove_absolute(path+".tmp")
+	_check(DirAccess.make_dir_absolute(path+".tmp")==OK,"forced temp write failure")
+
+func _unblock_write() -> void:
+	DirAccess.remove_absolute(path+".tmp")
+
+func _event(failure: bool=false) -> bool:
+	var saved:=_read()
+	var card: Dictionary=host.route.offered[0]
+	if failure:
+		_block_write()
+		_check(not host.choose_card(card.id) and _read()==saved and CODEC.route_snapshot(host.route)==saved.road,"failed choice rolls back pair and RNG")
+		_unblock_write()
+	if not _check(host.choose_card(card.id),"event card selection: "+service.error_message): return false
+	var active:=_read()
+	_check(active.phase=="card" and active.road.active==card.id,"active card checkpoint")
+	if not await _reopen(): return false
+	var option: Dictionary=host.route.options(state).filter(func(o):return o.enabled)[0]
+	if failure:
+		_block_write()
+		_check(not host.choose_event(option.id) and _read()==active and CODEC.route_snapshot(host.route)==active.road and state.gold==active.state.gold and state.hero_current_hp==active.state.hero_current_hp,"failed event rolls back payment and route")
+		_unblock_write()
+	if not _check(host.choose_event(option.id),"event resolved: "+service.error_message): return false
+	var done:=_read()
+	_check(done.phase=="offer" and done.road.history.size()==active.road.history.size()+1,"event checkpoint before travel")
+	_check(not host.choose_event(option.id) and _read()==done,"no duplicate event")
+	return await _reopen()
+
+func _combat_card() -> bool:
+	var cards: Array=host.route.offered.filter(func(c):return c.has("fight"))
+	if not _check(not cards.is_empty(),"fight offered"):return false
+	if not _check(host.choose_card(cards[0].id),"choose fight: "+service.error_message):return false
+	if not await _reopen():return false
+	host.start_battle()
+	_check(root.get_node("RunMenu").safe_scene().is_empty(),"pause cannot save partial battle")
+	return _check(is_instance_valid(host.battle),"actual combat opens: "+service.error_message)
+
+func _win(failure: bool=false) -> bool:
+	if not await _combat_card():return false
+	var before:=_read()
+	if failure:
+		_block_write()
+		host.battle._on_target_preview_toggled(true)
+	host.battle._finish_battle(true)
+	if failure:
+		_check(_read()==before and state.gold==before.state.gold and CODEC.route_snapshot(host.route)==before.road,"failed fight save rolls back reward and route")
+		_unblock_write()
+		host.battle.continue_button.pressed.emit()
+		await process_frame
+	var after:=_read()
+	if not _check(not after.is_empty() and after.phase in ["offer","epilogue"],"fight result saved before continue: "+service.error_message):return false
+	_check(after.state.deals_survived==before.state.deals_survived+1,"one cumulative battle win")
+	return await _reopen()
+
+func _run() -> void:
+	state=root.get_node("RunState")
+	SAVE=load("res://scripts/core/run_save_service.gd")
+	MEMORY=load("res://scripts/memory/memory_profile.gd")
+	ARCHIVE=load("res://scripts/core/wizard_archive.gd")
+	ENTRY=load(ENTRY_PATH)
+	CODEC=load("res://scripts/core/act2_campaign_save.gd")
+	SAVE.shared=SAVE.new()
+	MEMORY.shared=MEMORY.new()
+	ARCHIVE.shared=ARCHIVE.new()
+	service=SAVE.instance()
+	path="user://act2_campaign_v4_qa_%d.json" % Time.get_ticks_usec()
+	service.path=path
+	ARCHIVE.instance().open_profile(path+".archive")
+	Engine.time_scale=4.0
+	state.reset_run()
+	state.choose_protagonist("knight")
+	state.get_offer_cards()
+	_check(service.write_slot(state),"legacy unfinished slot writes")
+	var legacy:=_read()
+	_check(legacy.version==3 and service.continue_scene(state,legacy)==SAVE.TABLE,"legacy unfinished Continue routes to normal Act I table")
+	state.run_failed=true
+	_check(service.write_slot(state) and not service.can_continue(state,_read()),"legacy defeat remains terminal")
+	if await _start(1):
+		var initial:=_read()
+		var bad:=initial.duplicate(true)
+		bad.road.offered[0]="unknown"
+		_check(not service.validate(bad,state),"invalid card ID rejected")
+		bad=initial.duplicate(true)
+		bad.state.hero_current_hp.ranger=999999.0
+		_check(not service.validate(bad,state),"invalid HP rejected")
+		bad=initial.duplicate(true)
+		bad.road.remaining[0]=bad.road.remaining[1]
+		_check(not service.validate(bad,state),"duplicate card rejected")
+		bad=initial.duplicate(true)
+		bad.state.protagonist_role="mage"
+		_check(not service.validate(bad,state),"identity change rejected")
+		SAVE.new().restore_values(state,initial.source.state)
+		_check(not service.write_slot(state) and _read()==initial,"stale v3 cannot overwrite v4")
+		if await _reopen() and await _event(true) and await _win(true):
+			var current:=_read()
+			_check(current.state.battle_target_preview_enabled,"battle target preference persists")
+			_check(not service.write_campaign(state,host.campaign_source,host.route,current.phase,current.message,current.formation,initial) and _read()==current,"stale campaign cannot overwrite a newer committed boundary")
+			while host.route.history.size()<12:
+				var cards: Array=host.route.offered
+				var ok: bool
+				if cards[0].has("fight"):
+					ok=await _win()
+				else:
+					ok=await _event()
+				if not ok: break
+			if _check(host.route.history.size()==12 and host.route.offered[0].id==host.RUN.BOSS_ID,"exact XIII after twelve"):
+				if await _win():
+					_check(host.phase=="epilogue","boss result resumes epilogue")
+					_check(host.choose_ending("city"),"terminal ending: "+service.error_message)
+					var final:=_read()
+					_check(final.finished and final.road.ending=="city" and not service.can_continue(state,final),"terminal state cannot Continue")
+					await _mount("res://scenes/main/main.tscn")
+					_check(view.get_node("ContinueButton").disabled,"main disables Continue at terminal")
+	if await _start(3,true) and await _event() and await _combat_card():
+		_block_write()
+		var before:=_read()
+		host.battle._finish_battle(false)
+		_check(_read()==before and not state.last_deal_pending and host.battle.continue_button.visible,"failed defeat save retains retry action")
+		_unblock_write()
+		host.battle.continue_button.pressed.emit()
+		await process_frame
+		var pending:=_read()
+		if _check(not pending.is_empty() and pending.phase=="last_deal" and pending.state.last_deal_pending,"real pending Last Deal: "+service.error_message):
+			if await _reopen():
+				_check(host.battle.battle_finished and host.battle.last_deal_accept_button.visible,"offer UI restored")
+				_check(state.last_deal_offer_artifact_id==pending.state.last_deal_offer_artifact_id,"same payment on reload")
+				host.battle.last_deal_accept_button.pressed.emit()
+				await process_frame
+				var paid:=_read()
+				_check(paid.phase=="card" and paid.state.last_deal_used and not paid.state.last_deal_pending,"payment committed before retry: "+service.error_message)
+				_check(not paid.state.artifact_ids.has(pending.state.last_deal_offer_artifact_id),"relic paid once")
+				if await _reopen():
+					host.start_battle()
+					if _check(is_instance_valid(host.battle),"paid retry restored"):
+						host.battle._finish_battle(false)
+						var terminal:=_read()
+						_check(terminal.finished and terminal.road.defeated and not terminal.state.last_deal_pending and not service.can_continue(state,terminal),"second defeat terminal")
+	if await _start(5,true,true) and await _event() and await _combat_card():
+		host.battle._finish_battle(false)
+		var pending:=_read()
+		if _check(pending.phase=="last_deal" and pending.state.last_deal_offer_artifact_id.is_empty(),"no relic preserves HP price"):
+			host.battle.last_deal_refuse_button.pressed.emit()
+			await process_frame
+			var declined:=_read()
+			_check(declined.finished and declined.road.defeated and not declined.state.last_deal_used,"refused Last Deal terminal")
+			var reopened: RefCounted=ARCHIVE.new()
+			reopened.open_profile(path+".archive")
+			_check(reopened.history.has(declined.memory_run) and reopened.history[declined.memory_run].act2.finished and not reopened.history[declined.memory_run].act2.won,"one archived UID carries terminal Act II outcome")
+	_dispose_view()
+	await process_frame
+	await process_frame
+	for suffix in ["",".bak",".tmp",".archive",".archive.bak",".archive.tmp"]:DirAccess.remove_absolute(path+suffix)
+	service.path=""
+	print("ACT II production save: %d/%d checks; %d failures" % [checks-failures,checks,failures])
+	quit(0 if failures==0 else 1)

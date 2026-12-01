@@ -3,6 +3,8 @@ extends Control
 
 const RUN := preload("res://scripts/core/act2_southern_road_run.gd")
 const CAMPAIGN_ENTRY := preload("res://scripts/core/act2_campaign_entry.gd")
+const CAMPAIGN_SAVE := preload("res://scripts/core/act2_campaign_save.gd")
+const ROUTER := preload("res://scripts/core/scene_router.gd")
 const TABLE := preload("res://scenes/dev/act2_roadside_table.tscn")
 const BATTLE := preload("res://scenes/battle/battle.tscn")
 const DECK_BATTLE := preload("res://scripts/dev/act2_deck_battle.gd")
@@ -50,14 +52,23 @@ var last_message := ""
 var active_seed := 0
 # Exact Act I checkpoint retained separately from the active Act II route.
 var campaign_source: Dictionary = {}
+var campaign_persisted: Dictionary = {}
 var campaign_entry_error := ""
+# Enabled exclusively by the production campaign wrapper before _ready.
+var campaign_live := false
+var campaign_formation := 0
+var campaign_battle_phase := ""
+var campaign_battle_id := ""
+var campaign_battle_message := ""
 
 func _ready() -> void:
 	state = get_node_or_null("/root/RunState")
 	_show_start()
 
 func _safe() -> bool:
-	return state != null and SAVE.instance().path.is_empty() and MEMORY.instance().path.is_empty() and ARCHIVE.instance().path.is_empty()
+	if state == null: return false
+	if campaign_live: return not SAVE.instance().path.is_empty()
+	return SAVE.instance().path.is_empty() and MEMORY.instance().path.is_empty() and ARCHIVE.instance().path.is_empty()
 
 func _new_screen(next: String) -> void:
 	if is_instance_valid(screen):
@@ -87,7 +98,7 @@ func _show_start() -> void:
 	_button(panel, "НАЧАТЬ ЗАБЕГ", Rect2(200, 276, 380, 57), func(): start_review(party.selected + 1, randi()))
 
 func start_review(count: int, route_seed: int) -> bool:
-	if not _safe() or phase != "setup" or not campaign_source.is_empty() or count < 1 or count > 3:
+	if campaign_live or not _safe() or phase != "setup" or not campaign_source.is_empty() or count < 1 or count > 3:
 		return false
 	state.reset_run()
 	if not state.choose_protagonist("knight"):
@@ -102,18 +113,21 @@ func start_review(count: int, route_seed: int) -> bool:
 	_show_offers()
 	return true
 
-## In-memory bridge only. Source and profile files remain untouched.
+## F6 stays in-memory; production commits the new road to the campaign slot.
 func start_from_checkpoint(checkpoint: Dictionary, route_seed: int) -> bool:
 	campaign_entry_error = ""
 	if not _safe() or phase != "setup" or not campaign_source.is_empty():
-		campaign_entry_error = "Переход доступен только один раз в изолированной F6."
+		campaign_entry_error = "Переход доступен только один раз."
 		return false
 	var prepared := CAMPAIGN_ENTRY.prepare(state, checkpoint)
 	if not prepared.error.is_empty():
 		campaign_entry_error = prepared.error
 		return false
 	# The complete preparation succeeded before the first mutation.
+	var previous: Dictionary = SAVE.new().snapshot(state).state
+	var previous_uid: String = MEMORY.instance().run_uid
 	campaign_source = prepared.handoff.checkpoint
+	campaign_persisted=campaign_source
 	SAVE.new().restore_values(state, prepared.values)
 	state.set_meta("battle_plan_drafts", {})
 	if state.has_meta("build_feedback"):
@@ -124,8 +138,91 @@ func start_from_checkpoint(checkpoint: Dictionary, route_seed: int) -> bool:
 	route.setup(route_seed)
 	active_seed = route_seed
 	last_message = ""
+	if campaign_live and not _commit_campaign("offer", ""):
+		SAVE.new().restore_values(state,previous)
+		MEMORY.instance().restore_run(previous_uid)
+		campaign_source = {}
+		campaign_persisted = {}
+		campaign_entry_error = SAVE.instance().error_message
+		return false
+	if campaign_live:
+		SAVE.instance().loading=false
+		SAVE.instance().resume_phase=""
 	_show_offers()
 	return true
+
+func resume_campaign(data: Dictionary) -> bool:
+	if not campaign_live or not _safe() or phase!="setup" or not campaign_source.is_empty() or not CAMPAIGN_SAVE.validate(data,state):
+		return false
+	campaign_source=data.source.duplicate(true)
+	campaign_persisted=data.duplicate(true)
+	SAVE.instance().loading=false
+	SAVE.instance().resume_phase=""
+	ARCHIVE.instance().observe_act2_checkpoint(data)
+	SAVE.new().restore_values(state,data.state)
+	state.set_meta("battle_plan_drafts",{})
+	if state.has_meta("build_feedback"): state.remove_meta("build_feedback")
+	MEMORY.instance().restore_run(data.memory_run)
+	CAMPAIGN_SAVE.restore_route(route,data.road)
+	active_seed=data.road.seed
+	last_message=data.message
+	campaign_formation=data.formation
+	match data.phase:
+		"offer": _show_offers()
+		"card": _show_card()
+		"last_deal":
+			_show_card()
+			_open_battle()
+		"epilogue": _show_ending()
+		"done": _show_end(route.boss_won,last_message)
+	return true
+
+func _transaction() -> Dictionary:
+	return {"state":SAVE.new().snapshot(state).state,"road":CAMPAIGN_SAVE.route_snapshot(route),
+		"formation":campaign_formation,"message":last_message}
+
+func _rollback(transaction: Dictionary) -> void:
+	SAVE.new().restore_values(state,transaction.state)
+	CAMPAIGN_SAVE.restore_route(route,transaction.road)
+	campaign_formation=transaction.formation
+	last_message=transaction.message
+
+func _commit_campaign(next: String, message: String) -> bool:
+	if not campaign_live: return true
+	# Materialize the next pair once before writing; resume never rerolls.
+	if next=="offer": route.deal()
+	if not SAVE.instance().write_campaign(state,campaign_source,route,next,message,campaign_formation,campaign_persisted):
+		return false
+	campaign_persisted=SAVE.instance().last_written_campaign.duplicate(true)
+	return true
+
+func _show_save_error() -> void:
+	var notice:=screen.get_node_or_null("CampaignSaveError") as Label
+	if notice==null:
+		notice=Label.new()
+		notice.name="CampaignSaveError"
+		notice.position=Vector2(170,5)
+		notice.size=Vector2(940,38)
+		notice.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		notice.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		notice.add_theme_color_override("font_color",Color("ffb2a2"))
+		notice.add_theme_color_override("font_outline_color",Color.BLACK)
+		notice.add_theme_constant_override("outline_size",5)
+		notice.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		notice.z_index=100
+		screen.add_child(notice)
+	notice.text="Не сохранено: "+SAVE.instance().error_message+" · повторите действие."
+
+# The persisted checkpoint is written at every data boundary; pause does not
+# serialize partial animation or combat. During a committed film, save/exit
+# simply uses the already persisted next offer.
+func campaign_checkpoint_available() -> bool:
+	return campaign_live and not campaign_source.is_empty() and (phase in ["offer","card","travel","epilogue","done"] or (phase=="battle" and not campaign_battle_phase.is_empty()))
+
+func campaign_checkpoint() -> bool:
+	if not campaign_checkpoint_available(): return false
+	var data: Dictionary=SAVE.instance().read_slot(state)
+	return not data.is_empty() and data.version==SAVE.CAMPAIGN_SCHEMA and data==campaign_persisted
 
 func _mount_table() -> void:
 	var table := TABLE.instantiate() as Control
@@ -260,7 +357,14 @@ func _offer_modal_open() -> bool:
 	return screen.has_node("JourneyJournal") or screen.has_node("JourneyCardReader")
 
 func choose_card(id: String) -> bool:
-	if phase != "offer" or _offer_modal_open() or not _safe() or not route.choose(id):
+	if phase != "offer" or _offer_modal_open() or not _safe():
+		return false
+	var before:=_transaction() if campaign_live else {}
+	if not route.choose(id): return false
+	campaign_formation=0
+	if campaign_live and not _commit_campaign("card",last_message):
+		_rollback(before)
+		_show_save_error()
 		return false
 	_show_card()
 	return true
@@ -305,6 +409,7 @@ func _show_card() -> void:
 			formation = OptionButton.new()
 			formation.add_item("Прямая позиция")
 			formation.add_item("Боковой подход")
+			if campaign_live: formation.select(campaign_formation)
 			panel.add_child(formation)
 			formation.position = Vector2(542, 173)
 			formation.size = Vector2(470, 47)
@@ -343,8 +448,13 @@ func choose_event(choice: String) -> bool:
 	if phase != "card" or not _safe():
 		return false
 	var id: String = route.active.id
+	var before:=_transaction() if campaign_live else {}
 	var message := route.resolve_event(state, choice)
 	if message.is_empty():
+		return false
+	if campaign_live and not _commit_campaign("offer",message):
+		_rollback(before)
+		_show_save_error()
 		return false
 	_continue_after(id, message, state.get_event_outcome(id))
 	return true
@@ -352,8 +462,21 @@ func choose_event(choice: String) -> bool:
 func start_battle() -> void:
 	if phase != "card" or not _safe() or not route.active.has("fight"):
 		return
+	var before:=_transaction() if campaign_live else {}
+	if campaign_live:
+		campaign_formation=0 if not is_instance_valid(formation) else formation.selected
+		if not _commit_campaign("card",last_message):
+			_rollback(before)
+			_show_save_error()
+			return
+	_open_battle()
+
+func _open_battle() -> void:
 	var id: String = route.active.id
-	var variant := 0 if not is_instance_valid(formation) else formation.selected
+	var variant := campaign_formation if campaign_live else (0 if not is_instance_valid(formation) else formation.selected)
+	campaign_battle_phase=""
+	campaign_battle_id=id
+	campaign_battle_message=""
 	_new_screen("battle")
 	battle = BATTLE.instantiate() as Control
 	if route.active.fight.get("native", false):
@@ -371,12 +494,18 @@ func start_battle() -> void:
 		battle.set("road_facts", route.facts)
 	battle.set("isolated_encounter_review", true)
 	battle.set("isolated_review_action_label", "ДАЛЬШЕ")
+	if campaign_live:
+		battle.set("campaign_result_callback",_campaign_battle_result)
+		battle.set("campaign_accept_callback",_accept_campaign_last_deal)
 	battle.connect("isolated_review_finished", _after_battle, CONNECT_DEFERRED)
 	screen.add_child(battle)
 	battle.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 func _after_battle() -> void:
 	if phase != "battle" or not is_instance_valid(battle) or not battle.get("battle_finished") or not _safe():
+		return
+	if campaign_live:
+		_after_campaign_battle()
 		return
 	var id: String = route.active.id
 	var won: bool = state.last_battle_won
@@ -398,6 +527,118 @@ func _after_battle() -> void:
 		_show_ending()
 	else:
 		_continue_after(id, message)
+
+# Called synchronously by the shared battle before the result UI is presented.
+# Reward, healing, route and save form one transaction; never replay on Continue.
+func _campaign_battle_result(won: bool) -> void:
+	if not campaign_battle_phase.is_empty(): return
+	if state.last_deal_pending:
+		campaign_battle_phase="last_deal"
+		battle._show_last_deal_offer()
+		return
+	var before:=_transaction()
+	var id: String=route.active.id
+	var next: String
+	var message: String
+	if won:
+		for actor in battle.units:
+			if actor.team==0 and actor.visual_role!="jack":
+				state.record_battle_health(actor.visual_role,actor.hp if actor.alive else 0.0)
+		state.heal_party_after_victory()
+		var objective:=bool(battle.get("book_recovered") if id==RED_RULES.RECEIPT else battle.get("objective_recovered") if id!=RED_RULES.MARKET else false)
+		message=route.resolve_fight(state,true,objective)
+		state.deals_survived+=1
+		next="epilogue" if id==RUN.BOSS_ID else "offer"
+	elif state.begin_last_deal():
+		state.record_wizard_memory("battle_defeat",id)
+		next="last_deal"
+		message="Последняя сделка"
+	else:
+		state.record_wizard_memory("battle_defeat",id)
+		state.record_wizard_memory("run_defeat",id)
+		message=route.resolve_fight(state,false,false)
+		next="done"
+	if not _commit_campaign(next,message):
+		_rollback(before)
+		_retry_result_save()
+		return
+	campaign_battle_phase=next
+	campaign_battle_message=message
+	last_message=message
+	if next=="last_deal":
+		battle._show_last_deal_offer()
+	elif next=="done":
+		battle._show_final_defeat()
+	else:
+		battle.continue_button.text="ДАЛЬШЕ"
+		battle.result_subtitle.text=message
+		battle._set_status("Результат сохранён")
+
+func _retry_result_save() -> void:
+	battle.last_deal_price_label.visible=false
+	battle.last_deal_accept_button.visible=false
+	battle.last_deal_refuse_button.visible=false
+	battle.continue_button.text="ПОВТОРИТЬ СОХРАНЕНИЕ"
+	battle.continue_button.visible=true
+	battle.continue_button.disabled=false
+	battle._set_status("Не сохранено: "+SAVE.instance().error_message)
+	battle.RESULT_VISUAL.show_save_error(battle.get_node("ResultOverlay"),battle.status_label.text)
+	_show_save_error()
+
+func _accept_campaign_last_deal() -> void:
+	if campaign_battle_phase!="last_deal" or not state.last_deal_pending: return
+	var before:=_transaction()
+	if not state.accept_last_deal() or not _commit_campaign("card","Последняя сделка оплачена"):
+		_rollback(before)
+		battle.last_deal_accept_button.disabled=false
+		battle.last_deal_refuse_button.disabled=false
+		battle.RESULT_VISUAL.show_save_error(battle.get_node("ResultOverlay"),SAVE.instance().error_message)
+		_show_save_error()
+		return
+	last_message="Последняя сделка оплачена"
+	_cleanup_campaign_battle()
+	_show_card()
+	_open_battle()
+
+func _after_campaign_battle() -> void:
+	if campaign_battle_phase.is_empty():
+		_campaign_battle_result(state.last_battle_won)
+		if campaign_battle_phase.is_empty(): return
+		if campaign_battle_phase=="last_deal":
+			# A failed defeat save originally used a single retry action.
+			# Rebuild the real two-choice result after the retry succeeds.
+			battle.RESULT_VISUAL.present(battle.get_node("ResultOverlay"),false,battle.encounter.title,battle.status_label.text)
+			return
+	if campaign_battle_phase=="last_deal":
+		var before:=_transaction()
+		state.last_deal_pending=false
+		state.last_deal_offer_artifact_id=""
+		state.record_wizard_memory("last_deal_refuse",campaign_battle_id)
+		state.record_wizard_memory("run_defeat",campaign_battle_id)
+		var message:=route.resolve_fight(state,false,false)
+		if not _commit_campaign("done",message):
+			_rollback(before)
+			battle.last_deal_refuse_button.disabled=false
+			_show_save_error()
+			return
+		campaign_battle_phase="done"
+		campaign_battle_message=message
+	var next:=campaign_battle_phase
+	var id:=campaign_battle_id
+	var message:=campaign_battle_message
+	_cleanup_campaign_battle()
+	match next:
+		"offer": _continue_after(id,message)
+		"epilogue": _show_ending()
+		"done": _show_end(false,message)
+
+func _cleanup_campaign_battle() -> void:
+	for child in battle.find_children("*","AudioStreamPlayer",true,false):
+		var player:=child as AudioStreamPlayer
+		player.stop()
+		player.stream=null
+	battle=null
+	campaign_battle_phase=""
 
 func _continue_after(id: String, message: String, resolved_action := "") -> void:
 	last_message = message
@@ -461,9 +702,14 @@ func _show_ending() -> void:
 	divide.tooltip_text = "Нужны сверенная ведомость и транспорт."
 
 func choose_ending(choice: String) -> bool:
-	if phase != "epilogue" or not _safe() or not route.finish(state, choice):
-		return false
+	if phase != "epilogue" or not _safe(): return false
+	var before:=_transaction() if campaign_live else {}
+	if not route.finish(state,choice): return false
 	var copy := {"city": "Зерно отправили к городским пекарям.", "villages": "Зерно вернули деревням.", "divide": "Зерно разделили по происхождению."}
+	if campaign_live and not _commit_campaign("done",copy[choice]):
+		_rollback(before)
+		_show_save_error()
+		return false
 	_show_end(true, copy[choice])
 	return true
 
@@ -474,7 +720,9 @@ func _show_end(victory: bool, message: String) -> void:
 	_label(panel, "АКТ II ПРОЙДЕН" if victory else "ОТРЯД ПОТЕРПЕЛ ПОРАЖЕНИЕ", Rect2(30, 18, 780, 67), 30)
 	_label(panel, message, Rect2(40, 104, 760, 74), 21)
 	_label(panel, _status(), Rect2(40, 187, 760, 52), 16)
-	if campaign_source.is_empty():
+	if campaign_live:
+		_button(panel,"В ГЛАВНОЕ МЕНЮ",Rect2(220,294,400,54),func(): ROUTER.change_to(self,"res://scenes/main/main.tscn"))
+	elif campaign_source.is_empty():
 		_button(panel, "НОВЫЙ ЗАБЕГ", Rect2(220, 294, 400, 54), _show_start)
 	else:
 		_button(panel, "ЗАКРЫТЬ ПРОВЕРКУ", Rect2(220, 294, 400, 54), func(): get_tree().quit())

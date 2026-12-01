@@ -164,6 +164,25 @@ func observe_checkpoint(state: Dictionary, run_uid: String, saved_at: String) ->
 	_commit()
 
 
+func observe_act2_checkpoint(data: Dictionary) -> void:
+	if path.is_empty(): return
+	# Act I completion remains a real record and retains existing achievements.
+	observe_checkpoint(data.source.state,data.memory_run,data.source.saved_at)
+	for id in data.state.artifact_ids:
+		if not relics.has(id):
+			relics[id]=true
+			_dirty=true
+	var record: Dictionary=history.get(data.memory_run,{})
+	if not record.is_empty():
+		var act2: Dictionary={"cards":data.road.history.size(),"won":data.road.boss_won,
+			"finished":data.finished,"ending":data.road.ending,"relics":data.state.artifact_ids.duplicate(),
+			"last_deal":data.state.last_deal_used,"date":data.saved_at}
+		if record.get("act2",{})!=act2:
+			record["act2"]=act2
+			history[data.memory_run]=record
+			_dirty=true
+	_commit()
+
 func _evaluate_achievements(state: Dictionary, run_uid: String, earned_at: String, notify: bool = true) -> void:
 	var relic_count := 0
 	for id in RunState.ARTIFACT_PATHS:

@@ -8,8 +8,11 @@ const TABLE := "res://scenes/table/table.tscn"
 const REWARD := "res://scenes/reward/reward.tscn"
 const BATTLE := "res://scenes/battle/battle.tscn"
 const SCHEMA := 3
+const CAMPAIGN_SCHEMA := 4
+const CAMPAIGN := "res://scenes/campaign/act2_campaign.tscn"
 static var shared: RefCounted
 var path := ""
+var last_written_campaign: Dictionary = {}
 var error_message := ""
 var resume_phase := ""
 var loading := false
@@ -47,6 +50,8 @@ func _migrate(data: Variant) -> Variant:
 
 
 func validate(data: Variant, state: Node) -> bool:
+	if data is Dictionary and data.get("version") == CAMPAIGN_SCHEMA:
+		return load("res://scripts/core/act2_campaign_save.gd").validate(data,state)
 	data = _migrate(data)
 	if not data is Dictionary or data.get("version") != SCHEMA or data.get("scene") not in [TABLE,REWARD,BATTLE] or not data.get("state") is Dictionary:
 		return false
@@ -140,9 +145,37 @@ func read_slot(state: Node, filename: String = "") -> Dictionary:
 
 func write_slot(state: Node, scene: String = TABLE, phase: String = "") -> bool:
 	if path.is_empty(): return true # explicit QA isolation
-	var data := snapshot(state,scene,phase)
+	return _write_data(state,snapshot(state,scene,phase))
+
+func write_campaign(state: Node, source: Dictionary, route: RefCounted, phase: String, message: String, formation: int, expected: Dictionary = {}) -> bool:
+	if path.is_empty():
+		error_message = "Сохранение кампании недоступно."
+		return false
+	var data: Dictionary = load("res://scripts/core/act2_campaign_save.gd").snapshot(state,source,route,phase,message,formation)
+	return _write_data(state,data,expected)
+
+func _write_data(state: Node, data: Dictionary, expected_previous: Dictionary = {}) -> bool:
 	if not validate(data,state):
 		error_message = "Сейчас нельзя создать безопасное сохранение."
+		return false
+	# Prevent a stale Act I scene or another campaign overwriting Act II.
+	var previous := {}
+	if FileAccess.file_exists(path):
+		previous = read_slot(state)
+		if previous.is_empty(): return false
+		if not expected_previous.is_empty() and previous!=expected_previous:
+			error_message = "Сохранение изменилось. Загрузите актуальный прогресс."
+			return false
+		if previous.version == CAMPAIGN_SCHEMA and data.version != CAMPAIGN_SCHEMA:
+			error_message = "Сохранение уже относится ко II акту."
+			return false
+		if data.version == CAMPAIGN_SCHEMA:
+			var expected: Dictionary = previous.source if previous.version == CAMPAIGN_SCHEMA else previous
+			if data.source != expected:
+				error_message = "Исходное сохранение кампании изменилось."
+				return false
+	elif data.version == CAMPAIGN_SCHEMA:
+		error_message = "Исходное сохранение первого акта не найдено."
 		return false
 	var payload := Marshalls.raw_to_base64(var_to_bytes(data))
 	var temp := path + ".tmp"
@@ -157,7 +190,9 @@ func write_slot(state: Node, scene: String = TABLE, phase: String = "") -> bool:
 	if status != OK or read_slot(state,temp).is_empty(): return false
 	if FileAccess.file_exists(path):
 		# Never replace a corrupt original implicitly.
-		if read_slot(state).is_empty(): return false
+		if read_slot(state) != previous:
+			error_message = "Сохранение изменилось во время записи."
+			return false
 		if DirAccess.copy_absolute(path,path+".bak") != OK:
 			error_message = "Не удалось создать резервную копию."
 			return false
@@ -165,12 +200,16 @@ func write_slot(state: Node, scene: String = TABLE, phase: String = "") -> bool:
 		error_message = "Не удалось заменить сохранение."
 		return false
 	error_message = ""
-	ARCHIVE.instance().observe_checkpoint(data.state, data.memory_run, data.saved_at)
+	if data.version == CAMPAIGN_SCHEMA:
+		last_written_campaign=data.duplicate(true)
+		ARCHIVE.instance().observe_act2_checkpoint(data)
+	else:
+		ARCHIVE.instance().observe_checkpoint(data.state, data.memory_run, data.saved_at)
 	return true
 
 func apply_slot(state: Node, data: Dictionary) -> bool:
 	var current: Variant = _migrate(data)
-	if not validate(current,state) or current.finished: return false
+	if not current is Dictionary or current.get("version") != SCHEMA or not validate(current,state) or current.finished: return false
 	restore_values(state, current.state)
 	state.clamp_party_health()
 	# Encounter-local tactic drafts must never leak from a previously open run.
@@ -184,6 +223,22 @@ func apply_slot(state: Node, data: Dictionary) -> bool:
 	loading = true
 	return true
 
+
+func can_continue(state: Node, data: Dictionary) -> bool:
+	if not validate(data,state): return false
+	if not data.finished: return true
+	if data.version == CAMPAIGN_SCHEMA: return false
+	return load("res://scripts/core/act2_campaign_entry.gd").prepare(state,data).error.is_empty()
+
+# Act II scene reads and applies the atomic slot itself. No stale in-memory
+# pending handoff, no mutation on an invalid or terminal campaign.
+func continue_scene(state: Node, data: Dictionary) -> String:
+	if not can_continue(state,data):
+		if error_message.is_empty(): error_message = "Нет доступного продолжения."
+		return ""
+	if data.version == CAMPAIGN_SCHEMA or data.finished:
+		return CAMPAIGN
+	return data.scene if apply_slot(state,data) else ""
 
 func restore_values(state: Node, values: Dictionary) -> void:
 	for key in FIELDS:

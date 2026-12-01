@@ -17,6 +17,8 @@ func safe_scene() -> String:
 	var scene := get_tree().current_scene
 	if scene == null: return ""
 	var path := scene.scene_file_path
+	if path==SAVE.CAMPAIGN:
+		return path if scene.campaign_checkpoint_available() else ""
 	if path==SAVE.TABLE:
 		if not RunState.camp_stop.is_empty(): return path
 		if scene.get("selection_locked") or scene.get("deal_in_progress"): return ""
@@ -32,6 +34,7 @@ func safe_scene() -> String:
 func checkpoint() -> bool:
 	var path := safe_scene()
 	if path.is_empty(): return false
+	if path==SAVE.CAMPAIGN: return get_tree().current_scene.campaign_checkpoint()
 	var phase := ""
 	if path==SAVE.REWARD: phase=str(get_tree().current_scene.get("reward_mode"))
 	var ok: bool=SAVE.instance().write_slot(RunState,path,phase)
@@ -46,7 +49,7 @@ func _process(delta: float) -> void:
 	timer+=delta
 	if timer<0.5: return
 	timer=0
-	if safe_scene().is_empty() or not RunState.has_chosen_protagonist(): return
+	if safe_scene().is_empty() or safe_scene()==SAVE.CAMPAIGN or not RunState.has_chosen_protagonist(): return
 	# Time is excluded from the change detector.
 	var data: Dictionary=SAVE.instance().snapshot(RunState,safe_scene())
 	data.erase("saved_at")
@@ -118,11 +121,12 @@ func save_exit() -> void:
 
 func load_now() -> void:
 	var data: Dictionary=SAVE.instance().read_slot(RunState)
-	if data.is_empty() or data.finished or not SAVE.instance().apply_slot(RunState,data):
+	var target: String=SAVE.instance().continue_scene(RunState,data)
+	if target.is_empty():
 		status.text=SAVE.instance().error_message if not SAVE.instance().error_message.is_empty() else "Нет незавершённого сохранения."
 		return
 	close_menu()
-	ROUTER.change_to(self,data.scene)
+	ROUTER.change_to(self,target)
 
 func main_menu() -> void:
 	if not is_instance_valid(menu) or menu.get_node_or_null("SystemDialog") != null:

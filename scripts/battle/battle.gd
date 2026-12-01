@@ -142,6 +142,8 @@ var deployment_floor_markers: Node2D
 # Dev scene only. Ordinary battles retain their exact reward/Last Deal routes.
 @export var isolated_encounter_review := false
 var isolated_review_action_label := "К ОБЗОРУ"
+var campaign_result_callback: Callable
+var campaign_accept_callback: Callable
 var combat_plan_controller: Node
 var warden_intro: WARDEN_INTRO
 
@@ -198,7 +200,7 @@ func _ready() -> void:
 		arena_visual.call("set_boss_mode", _is_boss_encounter())
 	title_label.text = encounter.title.to_upper()
 	HUD.fit_battle_title(title_label)
-	deal_label.text = "АКТ II · ПРОБНЫЙ БОЙ" if isolated_encounter_review else RunState.get_progress_text()
+	deal_label.text = ("АКТ II · ЮЖНАЯ ДОРОГА" if campaign_result_callback.is_valid() else "АКТ II · ПРОБНЫЙ БОЙ") if isolated_encounter_review else RunState.get_progress_text()
 	if encounter.arena_id == "act2_golden_harvest":
 		enemy_label.text = "ДЕЗЕРТИРЫ"
 	elif _is_boss_encounter():
@@ -1677,6 +1679,8 @@ func _show_last_deal_offer() -> void:
 	last_deal_price_label.visible = true
 	last_deal_accept_button.visible = true
 	last_deal_accept_button.disabled = false
+	if campaign_accept_callback.is_valid():
+		last_deal_refuse_button.text = "ПРИНЯТЬ ПОРАЖЕНИЕ"
 	last_deal_refuse_button.visible = true
 	last_deal_refuse_button.disabled = false
 	restart_button.visible = false
@@ -1701,6 +1705,9 @@ func _show_final_defeat() -> void:
 func _on_last_deal_accept_pressed() -> void:
 	last_deal_accept_button.disabled = true
 	last_deal_refuse_button.disabled = true
+	if campaign_accept_callback.is_valid():
+		campaign_accept_callback.call()
+		return
 	if not RunState.accept_last_deal():
 		last_deal_accept_button.disabled = false
 		last_deal_refuse_button.disabled = false
@@ -1852,6 +1859,8 @@ func _finish_battle(player_won: bool) -> void:
 	if combat_plan_controller != null:
 		combat_plan_controller.on_battle_finished(player_won)
 		review = combat_plan_controller.review_button
+	if campaign_result_callback.is_valid():
+		campaign_result_callback.call(player_won)
 	RESULT_VISUAL.present($ResultOverlay, player_won, encounter.title, status_label.text, review)
 
 func _play_battle_audio(event_name: String) -> void:

@@ -90,7 +90,11 @@ static func present(overlay: CanvasLayer, won: bool, encounter_title: String, st
 		else:
 			_fit_label(description, description.text, Rect2(margin, 300, body_width, 52), 22, COPY)
 			_fit_label(price, price.text, Rect2(margin, 350, body_width, 30), 19, NEGATIVE)
-		var primary := proceed if won else refuse
+			if proceed.visible:
+				price.hide()
+				_fit_label(note, status, Rect2(margin, 350, body_width, 42), 19, NEGATIVE)
+				note.show()
+		var primary := proceed if won or proceed.visible else refuse
 		var button_width := 280 if won else 300
 		if has_report:
 			_style_action(review, Rect2(margin, 432, button_width, 64), false, 21)

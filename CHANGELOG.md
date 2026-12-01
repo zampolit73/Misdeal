@@ -1,3 +1,9 @@
+## 2026-12-01 — Main campaign continuation and Act II save v4
+
+- Wire the genuine Act I victory and main Continue to the existing gateway comic and Southern Road. Preserve the exact inherited party, HP, gold, relics, development, decisions, one-use flags and run UID. Retain complete Act I v3 source; use v4 only after landing.
+- Persist the exact next offers, RNG, current card, confirmed formation, road history/facts/debt, battle result, Last Deal payment and terminal ending in the one atomic slot. Roll back failed writes, prevent stale/duplicate commits, restore via the actual Main/Pause Load paths. Keep completed I archive history and record Act II under the same UID; legacy I saves and F6 remain compatible.
+- Godot 4.7.2: 351/351 production checkpoint checks (controlled combat results, real scene routes), 12/12 GUT save (232 assertions), full GUT 413/418 (all five failures reproduced on base 0e79c1d), 709/709 handoff, 193/193 gateway, 466/466 Batch 8, 3157/3157 natural standalone II. Native F5 review/full inherited natural route pending; headless exit cleanup warnings remain in production smoke. No art or authored encounter/event balance changes.
+
 ## 2026-12-01 — Isolated Act I → II campaign continuation
 
 - Added F6 entry from a genuine completed Act I save, existing comic and the real Southern Road deck. Preserve exact protagonist/party/HP, items/build, gold, past decisions, paid penalties, used one-shot state and run UID; separate Act I checkpoint from the fresh Act II dealer. Reject missing/invalid health and incomplete saves; no heal, reset or save writes.

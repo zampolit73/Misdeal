@@ -13,7 +13,7 @@ var continue_button: Button
 var launching := false
 
 func _ready() -> void:
-	if not _isolated():
+	if not _entry_allowed():
 		_show_error("Запустите переход отдельно через F6. Сохранение не изменено.")
 		return
 	var state := get_node_or_null("/root/RunState")
@@ -51,6 +51,12 @@ func _ready() -> void:
 	comic.stage.add_child(continue_button)
 	continue_button.hide()
 
+func _entry_allowed() -> bool:
+	return _isolated()
+
+func _configure_deck(_candidate: Control) -> void:
+	pass
+
 func _isolated() -> bool:
 	return SAVE.instance().path.is_empty() and MEMORY.instance().path.is_empty() and ARCHIVE.instance().path.is_empty()
 
@@ -64,11 +70,12 @@ func _process(_delta: float) -> void:
 			continue_button.grab_focus()
 
 func continue_to_road() -> bool:
-	if launching or is_instance_valid(deck) or not _isolated() or not is_instance_valid(comic) or comic.frame_index != 4 or comic.playing:
+	if launching or is_instance_valid(deck) or not _entry_allowed() or not is_instance_valid(comic) or comic.frame_index != 4 or comic.playing:
 		return false
 	launching = true
 	continue_button.disabled = true
 	var candidate: Control = DECK.instantiate()
+	_configure_deck(candidate)
 	add_child(candidate)
 	candidate.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if not candidate.start_from_checkpoint(handoff.checkpoint, randi() if route_seed < 0 else route_seed):

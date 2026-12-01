@@ -1,6 +1,12 @@
 # Run save system
 
-Gameplay 2.0 uses schema 3. The legacy schema 1 field audit below remains a migration reference. Schema 2 added hero HP, pending stops and paid Last Deal checkpoints. Schema 3 stores the starting style and oath. Both legacy versions are read and migrated before validation. The Wizard Archive has a separate profile and survives either New Game choice. [Gameplay 2.0 checkpoints and QA](GAMEPLAY_2_0.md)
+Gameplay 2.0 uses schema 3 for Act I. The joined campaign uses schema 4 from the confirmed Act II landing onward (see below). The legacy schema 1 field audit below remains a migration reference. Schema 2 added hero HP, pending stops and paid Last Deal checkpoints. Schema 3 stores the starting style and oath. Both legacy versions are read and migrated before validation. The Wizard Archive has a separate profile and survives either New Game choice. [Gameplay 2.0 checkpoints and QA](GAMEPLAY_2_0.md)
+
+## Campaign v4 — Act II (2026-12-01)
+
+One slot and one run UID. Completed, authentic Act I v3 is eligible for Continue to the gateway; a lost run is not. The comic is read-only until the player confirms landing. At that moment v4 stores the exact v3 source checkpoint, normalized RunState and the new road state (RNG seed/state, remaining/offered/active by stable card IDs, history, facts, debt, boss, ending), phase and confirmed formation. Schema 1/2 migrations and Act I schema 3 writer remain unchanged. v4 source and earlier checkpoint identity guard against stale writes. Same SHA256 envelope, safe temp validation, backup and atomic replace; failed transitions roll back before UI continuation.
+
+Phases: `offer`, `card`, `last_deal`, `epilogue`, `done`. The next offer is dealt once before commit. Save/Load from Pause uses the persisted stable phase; no partial combat, SFX or movie state. A resolved event/battle never reapplies, a partially played battle restarts the chosen encounter, a committed movie is skipped on reload. Pending Last Deal preserves the same artifact or HP price; payment is committed before retry. Both acts share the once-per-run limit. Terminal II cannot Continue. F6 previews do not write real slots. [Campaign v4 QA and known limits](qa/act2_gateway_handoff/CAMPAIGN_SAVE_V4.md).
 
 ## New Game means a clean collection — user correction
 
