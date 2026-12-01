@@ -1,3 +1,7 @@
+
+## Act II Event Choice Cards 1.0 · Batch 1
+
+- Пакет 1: 4/24 событий, 9/63 карточек в кампании и F6. Следующие события № 9, 10, 11, 14. [Реестр, иллюстрации и проверки](docs/ACT2_EVENT_CHOICE_CARDS_PROGRESS.md).
 ## 2026-12-01 — Main campaign continuation and Act II save v4
 
 - Wire the genuine Act I victory and main Continue to the existing gateway comic and Southern Road. Preserve the exact inherited party, HP, gold, relics, development, decisions, one-use flags and run UID. Retain complete Act I v3 source; use v4 only after landing.

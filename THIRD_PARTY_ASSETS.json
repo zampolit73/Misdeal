@@ -218,6 +218,30 @@
   ],
   "new_resources": [
     {
+      "id": "act2-event-choice-b1",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Act II Event Choice Cards 1.0 / b1",
+      "obtained_on": "2026-12-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generated paintings using only project-internal Act I style and existing approved Act II location/character references. No external image intake. Output and commercial-release review follow the project policy.",
+      "evidence": "docs/ACT2_EVENT_CHOICE_CARDS_PROGRESS.md",
+      "files": {
+        "assets/pixel/events/act2/choices/act2_southern_ruts/guide.webp": "99a464c80533fd25d0d7d51f1a650050503664912008f088a85b7432f1e82b03",
+        "assets/pixel/events/act2/choices/act2_southern_ruts/wheel.webp": "a6de663eaded6227e29f7499345e2e136fc3724ff9460a4121976988124ab3b0",
+        "assets/pixel/events/act2/choices/act2_wheel_wager/wager.webp": "b3b6a387cdf53a3d1acb756a275527d09bfbf57dd7722d0ae4c5937a37ac9925",
+        "assets/pixel/events/act2/choices/act2_wheel_wager/refuse.webp": "5eed4146a7e11e12ebe624ccedd10549dd700b96bbc2d35790d9c4edaec72d10",
+        "assets/pixel/events/act2/choices/act2_bread_with_crown/take_ration.webp": "52e045eb26923d6b6eb42001c6e5425995874b6bb216c9614ace4c1ae4dcd891",
+        "assets/pixel/events/act2/choices/act2_bread_with_crown/pay_for_family.webp": "c0b3e7ff92c8ed5dabcf4835eb1d50a79962867e0d1788ed06943006514e9159",
+        "assets/pixel/events/act2/choices/act2_bread_with_crown/leave.webp": "4dd558eaa39e247479e78f871f37e7f2aba8d2d28ca3f22d5d7cf000f98d701c",
+        "assets/pixel/events/act2/choices/act2_seed_sack/save_seed.webp": "08d562a11b5e0a19394855a85a71d58ffd266afe0e4b5305e65f8e26448fc91a",
+        "assets/pixel/events/act2/choices/act2_seed_sack/rations.webp": "7a0ffb2a2801888b6d4bc6afda4078a892541eabf6d70d2211f3d758b0c20f28"
+      }
+    },
+    {
       "id": "travel-v5-blood_ledger-generated",
       "status": "verified",
       "origin": "generated",

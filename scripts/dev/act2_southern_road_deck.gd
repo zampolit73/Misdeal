@@ -31,12 +31,21 @@ const CHAPTER_PLATES := [
 ]
 const ROMAN := ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII"]
 const SKIN := preload("res://scripts/ui/event_choice_skin.gd")
+const CHOICE_VIEW := preload("res://scripts/ui/event_choice_presentation.gd")
 const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
 const SAVE := preload("res://scripts/core/run_save_service.gd")
 const MEMORY := preload("res://scripts/memory/memory_profile.gd")
 const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
 const TITLES := ["ЗОЛОТАЯ ЖАТВА", "КРАСНЫЕ ПАРУСА", "ВОЛЬНАЯ ЯРМАРКА"]
 const ROLES := {"knight":"Рыцарь", "ranger":"Следопыт", "mage":"Маг"}
+const CHOICE_REQUIREMENTS := {
+	"repair_iron": "Требуется железо кузнеца",
+	"wheel": "Требуется колесо со старого тракта",
+	"guide": "Требуется проводник",
+	"toll_book": "Требуется запись о поборах",
+	"debt_list": "Требуется список должников",
+	"road_crew": "Требуется дорожная бригада",
+}
 const RIVER_PLATES := {
 	RED_RULES.LEDGER: "warehouse", RED_RULES.HEALER: "infirmary",
 	RED_RULES.RECEIPT: "crossing", RED_RULES.MARKET: "market"
@@ -372,9 +381,13 @@ func choose_card(id: String) -> bool:
 func _show_card() -> void:
 	_new_screen("card")
 	_mount_table()
+	var data: Dictionary = route.active
+	var options := route.options(state)
+	if not options.is_empty() and options[0].has("choice_art"):
+		_show_illustrated_event(data, options)
+		return
 	var panel := _panel(Rect2(116, 168, 1048, 520))
 	panel.name = "ActiveCard"
-	var data: Dictionary = route.active
 	_label(panel, data.title, Rect2(30, 15, 988, 56), 31)
 
 	var art_well := Panel.new()
@@ -417,7 +430,6 @@ func _show_card() -> void:
 		advance.grab_focus()
 		return
 
-	var options := route.options(state)
 	var focused := false
 	for index in options.size():
 		var option := options[index]
@@ -443,6 +455,66 @@ func _show_card() -> void:
 				break
 		if not choice.disabled and font.get_string_size(copy_option, HORIZONTAL_ALIGNMENT_LEFT, -1, choice.get_theme_font_size("font_size")).x > choice.size.x - 30:
 			choice.tooltip_text = copy_option
+
+func _show_illustrated_event(data: Dictionary, options: Array[Dictionary]) -> void:
+	var row := HBoxContainer.new()
+	row.name = "EventChoices"
+	screen.add_child(row)
+	var cards: Array[Button] = []
+	for option in options:
+		var card := Button.new()
+		card.name = option.id
+		card.disabled = not option.enabled
+		var gold := int(option.get("gold", 0))
+		card.set_meta("event_action", option.label)
+		card.set_meta("event_cost", "%d золота" % -gold if gold < 0 else "Без платы")
+		card.set_meta("event_kind", "МОНЕТА" if gold < 0 else "ВЫБОР")
+		var outcome := PackedStringArray([option.choice_preview])
+		if gold > 0:
+			outcome.append("+%d золота" % gold)
+		if option.has("debt"):
+			outcome.append("Долг: %d золота" % int(option.debt))
+		if option.has("heal"):
+			outcome.append("До +%d HP каждому" % int(option.heal))
+		card.set_meta("event_outcome", "\n".join(outcome))
+		if card.disabled:
+			card.set_meta("event_restriction", _choice_restriction(option, gold))
+		var art := TextureRect.new()
+		art.name = "ChoiceArt"
+		art.texture = load(option.choice_art) as Texture2D
+		art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		card.add_child(art)
+		row.add_child(card)
+		cards.append(card)
+
+	var title := Label.new()
+	var quote := Label.new()
+	var description := Label.new()
+	var result := Label.new()
+	var stats := Label.new()
+	title.text = data.title
+	description.text = data.description
+	if data.id == RED_RULES.LEDGER and RUN.GART_BREAD.story_context(state).grain_source_lead == "three_yards_miller_witness":
+		quote.text = "Мельник подскажет, какую печать сверить. Копии пока нет."
+	stats.text = _status()
+	for label in [title, quote, description, result, stats]:
+		screen.add_child(label)
+	var presentation := CHOICE_VIEW.new()
+	screen.add_child(presentation)
+	presentation.track(cards)
+	presentation.build(screen, row, title, quote, description, result, [stats], cards)
+	for index in cards.size():
+		cards[index].pressed.connect(choose_event.bind(options[index].id))
+
+func _choice_restriction(option: Dictionary, gold: int) -> String:
+	if state.gold + gold < 0:
+		return "Не хватает золота"
+	if option.has("relic") and state.has_artifact(option.relic):
+		return "Реликвия уже есть у отряда"
+	for fact in option.get("requires", []):
+		if not route.facts.has(fact) and CHOICE_REQUIREMENTS.has(fact):
+			return CHOICE_REQUIREMENTS[fact]
+	return "Условия этого выбора пока не выполнены"
 
 func choose_event(choice: String) -> bool:
 	if phase != "card" or not _safe():

@@ -1,0 +1,85 @@
+{
+  "batch": "01",
+  "generator": "OpenAI ImageGen",
+  "reference_revision": "e45ddd0ef4263d17f328bdcdd7c6fc26737254e4",
+  "style_reference": "assets/pixel/events/final_five/false_weights/choices/fair.webp",
+  "output": "576×256 WebP quality 90, centered crop with Lanczos resampling",
+  "entries": [
+    {
+      "event": "act2_southern_ruts",
+      "choice": "guide",
+      "references": [
+        "assets/pixel/act2_southern_road/cards/act2_southern_ruts.webp"
+      ],
+      "brief": "Help the deserter. The traveler offers his forearm to hoist a mud-stained deserter with simple worn military coat from behind the tipped wagon, a covert act, close three-quarter shot by the broken wagon. Two anatomically plausible hands only if needed."
+    },
+    {
+      "event": "act2_southern_ruts",
+      "choice": "wheel",
+      "references": [
+        "assets/pixel/act2_southern_road/cards/act2_southern_ruts.webp"
+      ],
+      "brief": "Salvage the intact wheel. Focus on a whole wooden wheel with iron tire being eased off the broken hub of this very wagon; one gloved traveler braces the wooden rim. Low, distinct composition, muddy track behind, silent deserted roadside."
+    },
+    {
+      "event": "act2_wheel_wager",
+      "choice": "wager",
+      "references": [
+        "assets/pixel/act2_southern_road/cards/act2_wheel_wager.webp"
+      ],
+      "brief": "Accept the Wizard's wager for the wheel. Close view of six dull coins set on the weathered flat wheel hub and a traveler's gloved palm accepting them, dusk wagon and wheelwright in the distance. The wizard is suggested through a shadow and the old coins, keep figures secondary."
+    },
+    {
+      "event": "act2_wheel_wager",
+      "choice": "refuse",
+      "references": [
+        "assets/pixel/act2_southern_road/cards/act2_wheel_wager.webp"
+      ],
+      "brief": "Decline the wager. Unclaimed coins sit on the wheel hub in the left foreground while a muted cloaked traveler walks uphill away from them, the wheelwright and damaged wagon at dusk. Clear separation of the untouched wager from the traveler leaving."
+    },
+    {
+      "event": "act2_bread_with_crown",
+      "choice": "take_ration",
+      "references": [
+        "assets/pixel/travel/act2_batch8/bread/plate.webp",
+        "assets/pixel/travel/act2_batch8/bread/gart_loaf.webp"
+      ],
+      "brief": "Accept a ration from Gart. Exact bearded brown-haired Gart and his worn earth-brown cloak as referenced. At his mill door, he holds out one coarse cut piece of bread to the traveler. Close on Gart's recognizable face and the offering, communal bread table in the background."
+    },
+    {
+      "event": "act2_bread_with_crown",
+      "choice": "pay_for_family",
+      "references": [
+        "assets/pixel/travel/act2_batch8/bread/plate.webp",
+        "assets/pixel/travel/act2_batch8/bread/gart_loaf.webp",
+        "assets/pixel/travel/act2_batch8/bread/family_bread.webp"
+      ],
+      "brief": "Pay for the family's bread. Exact Gart at the mill in the background, same brown cloak and face. In focus mother beside child receives a rustic loaf at adult waist height, payment already resting on the table. Realistic child proportion and warm loaf against deep soot and outdoor dusk."
+    },
+    {
+      "event": "act2_bread_with_crown",
+      "choice": "leave",
+      "references": [
+        "assets/pixel/travel/act2_batch8/bread/plate.webp",
+        "assets/pixel/travel/act2_batch8/bread/gart_loaf.webp"
+      ],
+      "brief": "Continue without taking the bread. Over-shoulder road view, the windmill and the recognizable brown-cloaked Gart recede by the weathered bread table to one side as a traveler takes the darker fork. Show both the abandoned offer and the direction away."
+    },
+    {
+      "event": "act2_seed_sack",
+      "choice": "save_seed",
+      "references": [
+        "assets/pixel/act2_southern_road/cards/act2_seed_sack.webp"
+      ],
+      "brief": "Buy seed grain so villagers can plant it. Inside the referenced rough wooden barn, the same brown-cloaked farmer ties the purchase's large seed sack and leaves it beside two remaining sacks; loose seed and a handful of payment coins share the foreground. Barn arch and farmer match."
+    },
+    {
+      "event": "act2_seed_sack",
+      "choice": "rations",
+      "references": [
+        "assets/pixel/act2_southern_road/cards/act2_seed_sack.webp"
+      ],
+      "brief": "Take a small portion of provisions. Inside the same rough wood barn, a traveler scoops a modest handful from the big grain sack into a clearly small travel pouch, close low side view, the same farmer watching behind. Make the contrast between a small portion and the large untouched reserve legible."
+    }
+  ]
+}

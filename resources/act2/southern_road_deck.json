@@ -9,6 +9,8 @@
     "options": [
       {
         "id": "guide",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_southern_ruts/guide.webp",
+        "choice_preview": "Дезертир укажет дорогу и станет проводником.",
         "label": "Помочь дезертиру",
         "flags": [
           "guide"
@@ -17,6 +19,8 @@
       },
       {
         "id": "wheel",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_southern_ruts/wheel.webp",
+        "choice_preview": "Колесо пригодится, если на дороге встретится сломанная подвода.",
         "label": "Снять целое колесо",
         "flags": [
           "wheel"
@@ -76,6 +80,8 @@
     "options": [
       {
         "id": "wager",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_wheel_wager/wager.webp",
+        "choice_preview": "Колесо остаётся у отряда. Часть следующей боевой награды пойдёт в счёт долга.",
         "label": "Взять 6 золота на колесо",
         "gold": 6,
         "debt": 9,
@@ -85,6 +91,8 @@
       },
       {
         "id": "refuse",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_wheel_wager/refuse.webp",
+        "choice_preview": "Оставить монеты на ступице и уйти без сделки.",
         "label": "Отказаться"
       }
     ]
@@ -98,14 +106,20 @@
     "options": [
       {
         "id": "take_ration",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_bread_with_crown/take_ration.webp",
+        "choice_preview": "Разделить хлеб Гарта между ранеными членами отряда.",
         "label": "Взять паёк"
       },
       {
         "id": "pay_for_family",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_bread_with_crown/pay_for_family.webp",
+        "choice_preview": "Купить хлеб семье. Мельник подскажет, какую печать искать в ведомости.",
         "label": "Оплатить хлеб семье"
       },
       {
         "id": "leave",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_bread_with_crown/leave.webp",
+        "choice_preview": "Миновав мельницу, продолжить путь без хлеба.",
         "label": "Продолжить путь"
       }
     ]
@@ -120,6 +134,8 @@
     "options": [
       {
         "id": "save_seed",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_seed_sack/save_seed.webp",
+        "choice_preview": "Староста сохранит зерно для будущего посева.",
         "label": "Выкупить зерно для посева",
         "gold": -8,
         "flags": [
@@ -128,6 +144,8 @@
       },
       {
         "id": "rations",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_seed_sack/rations.webp",
+        "choice_preview": "Взять только столько зерна, сколько нужно в дорогу.",
         "label": "Взять немного провизии",
         "heal": 9
       }
