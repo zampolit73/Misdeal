@@ -218,6 +218,33 @@
   ],
   "new_resources": [
     {
+      "id": "act2-event-choice-b5",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Act II Event Choice Cards 1.0 / b5",
+      "obtained_on": "2026-12-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generated paintings using only project-internal Act I style and existing approved Act II location/character references. No external image intake. Output and commercial-release review follow the project policy.",
+      "evidence": "docs/ACT2_EVENT_CHOICE_CARDS_PROGRESS.md",
+      "files": {
+        "assets/pixel/events/act2/choices/act2_carters_in_ditch/fix.webp": "01265f1bc61b3dcb783c60a3b98f555f050a82f370ac77de256db7a0dc59fb97",
+        "assets/pixel/events/act2/choices/act2_carters_in_ditch/hire.webp": "6f7b5dcc0e937460f67b00924b957f01831e29b9ce2ed615850fb0b28a5bf0d6",
+        "assets/pixel/events/act2/choices/act2_carters_in_ditch/pass.webp": "c0d89e458b372c7ce4dac471497efa8e16f5ca3af43cd48922d7d7ed852e71ac",
+        "assets/pixel/events/act2/choices/act2_white_flag/escort.webp": "6d239168c9632b02bef753592971c982a58603bbf5a7c510842d23d0f926af99",
+        "assets/pixel/events/act2/choices/act2_white_flag/rent.webp": "caadd88c314705ac04161b57d3dc890270f64c5ea44fbbb524473b9596144e08",
+        "assets/pixel/events/act2/choices/act2_detainee_yard/ransom.webp": "ed7d678ea24c3ac6f0d0fed309e7b5f589702ee818d291bc1f8b98d08324ec7d",
+        "assets/pixel/events/act2/choices/act2_detainee_yard/back_way.webp": "d9e616c5e7e620c78c5e06594907e5a61d617e21bb1ac3bef0a5851d1c3cc880",
+        "assets/pixel/events/act2/choices/act2_detainee_yard/pass.webp": "bd956de9d91024f3f1bbb2c88885e99f2d3327e1168a04ce2abd97f2f51ad8e5",
+        "assets/pixel/events/act2/choices/act2_price_of_protection/book.webp": "237c94ed65737019b5f1524737e5dab0ee3a48b1fe497c5df12d8945c1ab5a34",
+        "assets/pixel/events/act2/choices/act2_price_of_protection/list.webp": "0062052a82d26d7d23a230084f925b270bab2d41d777f51c79c7e361c6acd7d2",
+        "assets/pixel/events/act2/choices/act2_price_of_protection/pay.webp": "7d55da72f7345083a2b544788b742a9f9a7143e3d77a74a945fd9c56d643d90b",
+        "assets/pixel/events/act2/choices/act2_price_of_protection/pass.webp": "f2a775d89acebffac9e2235d217218e7821e6d9454b621ec91c2cd4ff68ebcd2"
+      }
+    },
+    {
       "id": "act2-event-choice-b4",
       "status": "verified",
       "origin": "generated",

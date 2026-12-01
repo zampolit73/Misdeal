@@ -1,0 +1,120 @@
+{
+  "batch": "b5",
+  "generator": "OpenAI ImageGen",
+  "reference_revision": "e45ddd0ef4263d17f328bdcdd7c6fc26737254e4",
+  "output": "Each authored row is cropped at its own edges, inset 3px vertically, center-fit to 576×256 using Lanczos, and stored as WebP quality 90. No external imagery.",
+  "entries": [
+    {
+      "event": "act2_carters_in_ditch",
+      "top_to_bottom": [
+        "fix",
+        "hire",
+        "pass"
+      ],
+      "prompt": "Produce one Misdeal game production art proof sheet of 3 distinct landscapes. Exact layout: one vertical column from top to bottom with 3 equal-height strictly horizontal rows. Rows meet at straight horizontal edges, with no borders. Wide, edge-to-edge action panel per row; portrait canvas. The first reference sets the precise medieval location and cast. Optional middle reference locks the exact recurring character. The last reference sets only technique: fine-textured pixel-painted dark fantasy, restrained dark umber, muted amber, readable and realistic proportions. No writing, frames, decorative clutter, tags or UI. Each row is a fully separate composition. Keep key focal action in the central part of each row. Top to bottom: Row 1: In the original ditch, two carters lift a wagon axle with a lever and fit the exact spare wooden wheel, focus on the hub and planted boots. Row 2: On solid ground by the ditch, a carter pulls up a second intact rental wagon, the traveler reaches for the reins while the broken wagon remains behind. Row 3: From behind, the traveler continues along the same sunken muddy road; the stranded carters and damaged wagon remain still in the ditch.",
+      "reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_carters_in_ditch.webp",
+        "assets/pixel/events/final_five/false_weights/choices/fair.webp"
+      ],
+      "source_sheet_sha256": "2ba12078f33305eaee7e87b608ea0262d0c32984140b49690a9b97d4c806dad1",
+      "source_dimensions": [
+        1024,
+        1536
+      ],
+      "row_edges_y": [
+        0,
+        512,
+        1024,
+        1536
+      ]
+    },
+    {
+      "event": "act2_white_flag",
+      "top_to_bottom": [
+        "escort",
+        "rent"
+      ],
+      "prompt": "Produce one Misdeal game production art proof sheet of 2 distinct landscapes. Exact layout: one vertical column from top to bottom with 2 equal-height strictly horizontal rows. Rows meet at straight horizontal edges, with no borders. Wide, edge-to-edge action panel per row; square canvas. The first reference sets the precise medieval location and cast. Optional middle reference locks the exact recurring character. The last reference sets only technique: fine-textured pixel-painted dark fantasy, restrained dark umber, muted amber, readable and realistic proportions. No writing, frames, decorative clutter, tags or UI. Each row is a fully separate composition. Keep key focal action in the central part of each row. Top to bottom: Row 1: Same white pennant and roadside post. A traveler walks beside the wounded carters as they leave, specifically guiding their wagon in a slow escort. Row 2: Close on a rental transaction at the white-flag marker. A carter hands the traveler reins to empty wagons for the party, canvas and wood echo the reference.",
+      "reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_white_flag.webp",
+        "assets/pixel/events/final_five/false_weights/choices/fair.webp"
+      ],
+      "source_sheet_sha256": "4ab849237e3c1300fb0e7396db713bd435c25627fbf154dae2fc720c999f6e3f",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "row_edges_y": [
+        0,
+        627,
+        1254
+      ]
+    },
+    {
+      "event": "act2_detainee_yard",
+      "top_to_bottom": [
+        "ransom",
+        "back_way",
+        "pass"
+      ],
+      "prompt": "Produce one Misdeal game production art proof sheet of 3 distinct landscapes. Exact layout: one vertical column from top to bottom with 3 equal-height strictly horizontal rows. Rows meet at straight horizontal edges, with no borders. Wide, edge-to-edge action panel per row; portrait canvas. The first reference sets the precise medieval location and cast. Optional middle reference locks the exact recurring character. The last reference sets only technique: fine-textured pixel-painted dark fantasy, restrained dark umber, muted amber, readable and realistic proportions. No writing, frames, decorative clutter, tags or UI. Each row is a fully separate composition. Keep key focal action in the central part of each row. Top to bottom: Row 1: At the referenced holding-yard gate, a guard accepts the ransom; behind him two exhausted captives wait at the open wooden gate. Row 2: From the back wall of the same yard, a guide leads several freed people through a narrow side passage around the barricade, protective low-key dusk. Row 3: Outside the yard, the traveler walks away along the public lane; the captive silhouettes stay visibly behind the barred gate.",
+      "reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_detainee_yard.webp",
+        "assets/pixel/events/final_five/false_weights/choices/fair.webp"
+      ],
+      "source_sheet_sha256": "ddc97e620852c31500f5e4639ca21d571dd4a6b6bbce34d11adfe6e8401b9aad",
+      "source_dimensions": [
+        1024,
+        1536
+      ],
+      "row_edges_y": [
+        0,
+        512,
+        1024,
+        1536
+      ]
+    },
+    {
+      "event": "act2_price_of_protection",
+      "top_to_bottom": [
+        "book",
+        "list",
+        "pay",
+        "pass"
+      ],
+      "prompt": "Produce one Misdeal game production art proof sheet of 4 distinct landscapes. Exact layout: one vertical column from top to bottom with 4 equal-height strictly horizontal rows. Rows meet at straight horizontal edges, with no borders. Wide, edge-to-edge action panel per row; portrait canvas. The first reference sets the precise medieval location and cast. Optional middle reference locks the exact recurring character. The last reference sets only technique: fine-textured pixel-painted dark fantasy, restrained dark umber, muted amber, readable and realistic proportions. No writing, frames, decorative clutter, tags or UI. Each row is a fully separate composition. Keep key focal action in the central part of each row. Top to bottom: Row 1: Close of the traveler opening a thick leather toll book before the guard, worn sewn binding visually dominant, illegible paper only. Row 2: A separately folded loose list is presented beneath the same checkpoint lamp, single thin creased sheaf and a simple dented weight, no ledger, no legible text. Row 3: A traveler pays several coins to a local guide seated beside checkpoint arch, who picks up a lantern and prepares to lead onward. Row 4: Road view from behind, the traveler turns away from the waiting guide and the payment table under the checkpoint arch.",
+      "reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_price_of_protection.webp",
+        "assets/pixel/events/final_five/false_weights/choices/fair.webp"
+      ],
+      "source_sheet_sha256": "1580185efa4f82f336339cd28fd74f9a4a0cc630381edcf88cc979659986ec61",
+      "source_dimensions": [
+        1086,
+        1448
+      ],
+      "row_edges_y": [
+        0,
+        362,
+        724,
+        1086,
+        1448
+      ]
+    }
+  ],
+  "independent_revisions": [
+    {
+      "event": "act2_carters_in_ditch",
+      "choice": "pass",
+      "prompt": "The player decides to PASS without a wagon. Show an individual adult traveler in a brown hood from behind WALKING ON FOOT away along the road, with both boots on the path. His small backpack and unmistakable walking stride are clear at reading size. He has no horse, no riding or cart of any kind. Off the road in the opposite foreground, the same BR​OKEN stationary cart leans into the ditch and two stranded carters sit there. Contrast walking away with the stranded people. Keep distance alignment precise.",
+      "source_sha256": "7b132edc3a4adb4b04f026ddecab07ac64c04700a92ac66f9fd73e3261900310",
+      "selection": "Independent ImageGen rendering from same reference paths. Replaces the corresponding sheet row."
+    },
+    {
+      "event": "act2_price_of_protection",
+      "choice": "pass",
+      "prompt": "The player refuses to pay for a guide. One adult traveler is already several footsteps down a muddy road on the right of the picture with an untouched closed purse by his belt. On the far left, an old toll checkpoint arch with a small payment desk. The guide and the toll man clearly remain behind seated AT THE DESK while the traveler goes away entirely alone. No companion follows him, no exchange, no group heading away.",
+      "source_sha256": "5deadd39a89cc6746957b06c3d8dc9e9ccbcf5bc917655854c10861dff70cad9",
+      "selection": "Independent ImageGen rendering from same reference paths. Replaces the corresponding sheet row."
+    }
+  ]
+}

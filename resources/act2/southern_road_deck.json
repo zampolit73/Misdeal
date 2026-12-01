@@ -723,6 +723,8 @@
     "options": [
       {
         "id": "fix",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_carters_in_ditch/fix.webp",
+        "choice_preview": "Починить подводу найденным колесом и получить транспорт.",
         "label": "Поставить колесо со старого тракта",
         "requires": [
           "wheel"
@@ -733,6 +735,8 @@
       },
       {
         "id": "hire",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_carters_in_ditch/hire.webp",
+        "choice_preview": "Получить транспорт у других возчиков.",
         "label": "Нанять другую подводу",
         "gold": -10,
         "flags": [
@@ -741,6 +745,8 @@
       },
       {
         "id": "pass",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_carters_in_ditch/pass.webp",
+        "choice_preview": "Оставить подводу в канаве и идти пешком.",
         "label": "Пройти мимо"
       }
     ]
@@ -770,6 +776,8 @@
     "options": [
       {
         "id": "escort",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_white_flag/escort.webp",
+        "choice_preview": "Доставить раненых возчиков в безопасное место.",
         "label": "Сопроводить раненых",
         "flags": [
           "carters_safe"
@@ -777,6 +785,8 @@
       },
       {
         "id": "rent",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_white_flag/rent.webp",
+        "choice_preview": "Получить транспорт для отряда.",
         "label": "Нанять подводы отряду",
         "gold": -9,
         "flags": [
@@ -809,6 +819,8 @@
     "options": [
       {
         "id": "ransom",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_detainee_yard/ransom.webp",
+        "choice_preview": "Заплатить страже, чтобы задержанных выпустили.",
         "label": "Выкупить задержанных",
         "gold": -10,
         "flags": [
@@ -817,6 +829,8 @@
       },
       {
         "id": "back_way",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_detainee_yard/back_way.webp",
+        "choice_preview": "Воспользоваться дорогой беглецов, чтобы увести задержанных.",
         "label": "Провести их дорогой беглецов",
         "requires": [
           "guide"
@@ -827,6 +841,8 @@
       },
       {
         "id": "pass",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_detainee_yard/pass.webp",
+        "choice_preview": "Покинуть двор, оставив задержанных за оградой.",
         "label": "Оставить двор"
       }
     ]
@@ -841,6 +857,8 @@
     "options": [
       {
         "id": "book",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_price_of_protection/book.webp",
+        "choice_preview": "Оспорить поборы с помощью записи о них.",
         "label": "Показать запись о поборах",
         "requires": [
           "toll_book"
@@ -851,6 +869,8 @@
       },
       {
         "id": "list",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_price_of_protection/list.webp",
+        "choice_preview": "Оспорить поборы, предъявив список должников.",
         "label": "Показать список должников",
         "requires": [
           "debt_list"
@@ -861,6 +881,8 @@
       },
       {
         "id": "pay",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_price_of_protection/pay.webp",
+        "choice_preview": "Нанять проводника, который покажет дорогу.",
         "label": "Заплатить за проводника",
         "gold": -7,
         "flags": [
@@ -869,6 +891,8 @@
       },
       {
         "id": "pass",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_price_of_protection/pass.webp",
+        "choice_preview": "Продолжить путь без сделки.",
         "label": "Отказаться"
       }
     ]

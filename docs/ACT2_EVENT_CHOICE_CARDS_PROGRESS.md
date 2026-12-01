@@ -26,10 +26,10 @@ F5: победа в I акте → «На Южную дорогу» → разд
 | 26 | Соль за муку | [food](../assets/pixel/events/act2/choices/act2_salt_for_flour/food.webp) — Купить провизию / [gear](../assets/pixel/events/act2/choices/act2_salt_for_flour/gear.webp) — Купить защитный талисман / [pass](../assets/pixel/events/act2/choices/act2_salt_for_flour/pass.webp) — Оставить золото | В игре |
 | 27 | Хлебная ведомость | [check](../assets/pixel/events/act2/choices/act2_grain_ledger/check.webp) — Сверить ведомость / [wagons](../assets/pixel/events/act2/choices/act2_grain_ledger/wagons.webp) — Нанять подводы / [leave](../assets/pixel/events/act2/choices/act2_grain_ledger/leave.webp) — Пройти мимо | В игре |
 | 28 | Приём у лекаря | [treat](../assets/pixel/events/act2/choices/act2_river_healer/treat.webp) — Получить лечение / [fund](../assets/pixel/events/act2/choices/act2_river_healer/fund.webp) — Помочь лазарету / [leave](../assets/pixel/events/act2/choices/act2_river_healer/leave.webp) — Пройти мимо | В игре |
-| 32 | Возчики у канавы | `fix` — Поставить колесо со старого тракта / `hire` — Нанять другую подводу / `pass` — Пройти мимо | Ожидает |
-| 34 | Белый флажок | `escort` — Сопроводить раненых / `rent` — Нанять подводы отряду | Ожидает |
-| 36 | Двор задержанных | `ransom` — Выкупить задержанных / `back_way` — Провести их дорогой беглецов / `pass` — Оставить двор | Ожидает |
-| 37 | Плата за защиту | `book` — Показать запись о поборах / `list` — Показать список должников / `pay` — Заплатить за проводника / `pass` — Отказаться | Ожидает |
+| 32 | Возчики у канавы | [fix](../assets/pixel/events/act2/choices/act2_carters_in_ditch/fix.webp) — Поставить колесо со старого тракта / [hire](../assets/pixel/events/act2/choices/act2_carters_in_ditch/hire.webp) — Нанять другую подводу / [pass](../assets/pixel/events/act2/choices/act2_carters_in_ditch/pass.webp) — Пройти мимо | В игре |
+| 34 | Белый флажок | [escort](../assets/pixel/events/act2/choices/act2_white_flag/escort.webp) — Сопроводить раненых / [rent](../assets/pixel/events/act2/choices/act2_white_flag/rent.webp) — Нанять подводы отряду | В игре |
+| 36 | Двор задержанных | [ransom](../assets/pixel/events/act2/choices/act2_detainee_yard/ransom.webp) — Выкупить задержанных / [back_way](../assets/pixel/events/act2/choices/act2_detainee_yard/back_way.webp) — Провести их дорогой беглецов / [pass](../assets/pixel/events/act2/choices/act2_detainee_yard/pass.webp) — Оставить двор | В игре |
+| 37 | Плата за защиту | [book](../assets/pixel/events/act2/choices/act2_price_of_protection/book.webp) — Показать запись о поборах / [list](../assets/pixel/events/act2/choices/act2_price_of_protection/list.webp) — Показать список должников / [pay](../assets/pixel/events/act2/choices/act2_price_of_protection/pay.webp) — Заплатить за проводника / [pass](../assets/pixel/events/act2/choices/act2_price_of_protection/pass.webp) — Отказаться | В игре |
 | 40 | Два места в телеге | `carters` — Вывезти раненых возчиков / `witnesses` — Вывезти свидетелей поборов | Ожидает |
 | 41 | Последняя ночлежка | `rest` — Снять койки отряду / `help` — Оплатить ночлег семьям / `pass` — Продолжить путь | Ожидает |
 | 42 | Канат под мостом | `repair` — Оплатить недостающий настил / `crew` — Позвать дорожную бригаду / `path` — Спросить о сухом проходе | Ожидает |
@@ -45,6 +45,8 @@ F5: победа в I акте → «На Южную дорогу» → разд
 
 - Пакет 4. Godot 4.7.2 headless: 1002/1002 по всем опубликованным вариантам. Проверены скидка у ведомости (14 → 5 при подсказке мельника), цена, описание реликвии и условия недоступности. [Референсы и запросы](provenance/act2-event-choice-b4.json).
 
+- Пакет 5. Godot 4.7.2 headless: 1294/1294 по всем опубликованным вариантам. Проверены две, три и четыре карты, доступность колеса, проводника и двух документов. Переработаны две композиции отказа, чтобы было видно, что путник уходит один. [Референсы и запросы](provenance/act2-event-choice-b5.json).
+
 ## Продолжение
 
-В игре **16/24 событий, 41/63 карточек**. Следующий пакет — события № 32, 34, 36, 37. Ожидают событий: 8.
+В игре **20/24 событий, 53/63 карточек**. Следующий пакет — события № 40, 41, 42, 45. Ожидают событий: 4.
