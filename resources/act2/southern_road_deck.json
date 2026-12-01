@@ -940,6 +940,8 @@
     "options": [
       {
         "id": "carters",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_two_wagon_seats/carters.webp",
+        "choice_preview": "Отдать оба места раненым возчикам и вывезти их отсюда.",
         "label": "Вывезти раненых возчиков",
         "flags": [
           "carters_safe"
@@ -947,6 +949,8 @@
       },
       {
         "id": "witnesses",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_two_wagon_seats/witnesses.webp",
+        "choice_preview": "Отдать оба места свидетелям поборов и вывезти их отсюда.",
         "label": "Вывезти свидетелей поборов",
         "flags": [
           "witnesses_safe"
@@ -964,12 +968,16 @@
     "options": [
       {
         "id": "rest",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_last_lodging/rest.webp",
+        "choice_preview": "Отряд сможет отдохнуть и перевязать раны.",
         "label": "Снять койки отряду",
         "gold": -7,
         "heal": 24
       },
       {
         "id": "help",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_last_lodging/help.webp",
+        "choice_preview": "Дать семьям место для ночлега.",
         "label": "Оплатить ночлег семьям",
         "gold": -5,
         "flags": [
@@ -978,6 +986,8 @@
       },
       {
         "id": "pass",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_last_lodging/pass.webp",
+        "choice_preview": "Уйти без ночлега и не задерживаться на дороге.",
         "label": "Продолжить путь"
       }
     ]
@@ -992,6 +1002,8 @@
     "options": [
       {
         "id": "repair",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_rope_under_bridge/repair.webp",
+        "choice_preview": "Купить доски и закончить настил моста.",
         "label": "Оплатить недостающий настил",
         "gold": -9,
         "flags": [
@@ -1000,6 +1012,8 @@
       },
       {
         "id": "crew",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_rope_under_bridge/crew.webp",
+        "choice_preview": "Вызвать дорожных мастеров для ремонта моста.",
         "label": "Позвать дорожную бригаду",
         "requires": [
           "road_crew"
@@ -1010,6 +1024,8 @@
       },
       {
         "id": "path",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_rope_under_bridge/path.webp",
+        "choice_preview": "Найти проводника, который покажет сухой обход.",
         "label": "Спросить о сухом проходе",
         "flags": [
           "guide"
@@ -1056,6 +1072,8 @@
     "options": [
       {
         "id": "evacuate",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_gart_last_offer/evacuate.webp",
+        "choice_preview": "Получить подводы и увезти раненых возчиков в безопасное место.",
         "label": "Нанять подводы для раненых",
         "gold": -8,
         "flags": [
@@ -1065,6 +1083,8 @@
       },
       {
         "id": "stay",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_gart_last_offer/stay.webp",
+        "choice_preview": "Остаться рядом с возчиками, пока они ждут у ворот.",
         "label": "Остаться с людьми",
         "flags": [
           "stand_with_carters"

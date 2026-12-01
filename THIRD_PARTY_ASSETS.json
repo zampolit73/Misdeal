@@ -218,6 +218,31 @@
   ],
   "new_resources": [
     {
+      "id": "act2-event-choice-b6",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Act II Event Choice Cards 1.0 / b6",
+      "obtained_on": "2026-12-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generated paintings using only project-internal Act I style and existing approved Act II location/character references. No external image intake. Output and commercial-release review follow the project policy.",
+      "evidence": "docs/ACT2_EVENT_CHOICE_CARDS_PROGRESS.md",
+      "files": {
+        "assets/pixel/events/act2/choices/act2_two_wagon_seats/carters.webp": "fe4ef1696e5d190064830e693be0242993ba527a686f6a896cac9ca9017dd5f1",
+        "assets/pixel/events/act2/choices/act2_two_wagon_seats/witnesses.webp": "6988d0c7b2c40ed162fcfc53a75e3363f2fb087356a0ab185980a34bc4c48d9d",
+        "assets/pixel/events/act2/choices/act2_last_lodging/rest.webp": "5774e0688cf8bf34e2e94ffeb0cf740eef2374d09cc115d4678ffbfe6075e3cc",
+        "assets/pixel/events/act2/choices/act2_last_lodging/help.webp": "b0b7592fe7c9cf54befe5ea63afa7bbf2865008622b1575d55979421c1823ecd",
+        "assets/pixel/events/act2/choices/act2_last_lodging/pass.webp": "598e423d542a56fa47c3b08295ac96e1a50dc9ba7ff6806e454fd5f1f74a0d0c",
+        "assets/pixel/events/act2/choices/act2_rope_under_bridge/repair.webp": "5980394439b60b20cf2cd780c2b89e639158d5f06328a536ac7670675bb45798",
+        "assets/pixel/events/act2/choices/act2_rope_under_bridge/crew.webp": "eec014030af2737fd8ee0541e6bc2c2e11797d09a7beb875cb1be8379da35f9d",
+        "assets/pixel/events/act2/choices/act2_rope_under_bridge/path.webp": "7e522a937cf8b51f53d98eae4734a035df604c4ee4004d565c7336eb352a5295",
+        "assets/pixel/events/act2/choices/act2_gart_last_offer/evacuate.webp": "808af896dd8fa52a89d978a8143b2df7b23138cac4b56d21852bd4999847045d",
+        "assets/pixel/events/act2/choices/act2_gart_last_offer/stay.webp": "64ff255b9d00a494d3a9c7c48c52304c394421308ae2d0bfb708b849e01051d4"
+      }
+    },
+    {
       "id": "act2-event-choice-b5",
       "status": "verified",
       "origin": "generated",

@@ -30,10 +30,10 @@ F5: победа в I акте → «На Южную дорогу» → разд
 | 34 | Белый флажок | [escort](../assets/pixel/events/act2/choices/act2_white_flag/escort.webp) — Сопроводить раненых / [rent](../assets/pixel/events/act2/choices/act2_white_flag/rent.webp) — Нанять подводы отряду | В игре |
 | 36 | Двор задержанных | [ransom](../assets/pixel/events/act2/choices/act2_detainee_yard/ransom.webp) — Выкупить задержанных / [back_way](../assets/pixel/events/act2/choices/act2_detainee_yard/back_way.webp) — Провести их дорогой беглецов / [pass](../assets/pixel/events/act2/choices/act2_detainee_yard/pass.webp) — Оставить двор | В игре |
 | 37 | Плата за защиту | [book](../assets/pixel/events/act2/choices/act2_price_of_protection/book.webp) — Показать запись о поборах / [list](../assets/pixel/events/act2/choices/act2_price_of_protection/list.webp) — Показать список должников / [pay](../assets/pixel/events/act2/choices/act2_price_of_protection/pay.webp) — Заплатить за проводника / [pass](../assets/pixel/events/act2/choices/act2_price_of_protection/pass.webp) — Отказаться | В игре |
-| 40 | Два места в телеге | `carters` — Вывезти раненых возчиков / `witnesses` — Вывезти свидетелей поборов | Ожидает |
-| 41 | Последняя ночлежка | `rest` — Снять койки отряду / `help` — Оплатить ночлег семьям / `pass` — Продолжить путь | Ожидает |
-| 42 | Канат под мостом | `repair` — Оплатить недостающий настил / `crew` — Позвать дорожную бригаду / `path` — Спросить о сухом проходе | Ожидает |
-| 45 | Последнее предложение Гарта | `evacuate` — Нанять подводы для раненых / `stay` — Остаться с людьми | Ожидает |
+| 40 | Два места в телеге | [carters](../assets/pixel/events/act2/choices/act2_two_wagon_seats/carters.webp) — Вывезти раненых возчиков / [witnesses](../assets/pixel/events/act2/choices/act2_two_wagon_seats/witnesses.webp) — Вывезти свидетелей поборов | В игре |
+| 41 | Последняя ночлежка | [rest](../assets/pixel/events/act2/choices/act2_last_lodging/rest.webp) — Снять койки отряду / [help](../assets/pixel/events/act2/choices/act2_last_lodging/help.webp) — Оплатить ночлег семьям / [pass](../assets/pixel/events/act2/choices/act2_last_lodging/pass.webp) — Продолжить путь | В игре |
+| 42 | Канат под мостом | [repair](../assets/pixel/events/act2/choices/act2_rope_under_bridge/repair.webp) — Оплатить недостающий настил / [crew](../assets/pixel/events/act2/choices/act2_rope_under_bridge/crew.webp) — Позвать дорожную бригаду / [path](../assets/pixel/events/act2/choices/act2_rope_under_bridge/path.webp) — Спросить о сухом проходе | В игре |
+| 45 | Последнее предложение Гарта | [evacuate](../assets/pixel/events/act2/choices/act2_gart_last_offer/evacuate.webp) — Нанять подводы для раненых / [stay](../assets/pixel/events/act2/choices/act2_gart_last_offer/stay.webp) — Остаться с людьми | В игре |
 
 ## Проверки пакетов
 
@@ -47,6 +47,8 @@ F5: победа в I акте → «На Южную дорогу» → разд
 
 - Пакет 5. Godot 4.7.2 headless: 1294/1294 по всем опубликованным вариантам. Проверены две, три и четыре карты, доступность колеса, проводника и двух документов. Переработаны две композиции отказа, чтобы было видно, что путник уходит один. [Референсы и запросы](provenance/act2-event-choice-b5.json).
 
+- Пакет 6. Итог: Godot 4.7.2 headless — 1581/1581 для экрана выбора, 351/351 для основной кампании с сохранением (контролируемые исходы боёв), 3156/3156 для полного естественного пути F6 до победы над Гартом (у следопыта 20.125 HP). Регрессии общего интерфейса Акта I и единой рамки — 15/15 GUT. Подтверждены 63 разных WebP 576×256 и совпадение всех 45 игровых определений с исходной версией после снятия двух полей оформления. Основной арт события отображается фоном под решениями. Нативные скриншоты недоступны в этой среде; headless-раннеры выводят предупреждения очистки при завершении. [Референсы и запросы](provenance/act2-event-choice-b6.json).
+
 ## Продолжение
 
-В игре **20/24 событий, 53/63 карточек**. Следующий пакет — события № 40, 41, 42, 45. Ожидают событий: 4.
+В игре **24/24 событий, 63/63 карточек**. Выполнен полный реестр.

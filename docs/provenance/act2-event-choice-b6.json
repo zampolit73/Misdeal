@@ -1,0 +1,110 @@
+{
+  "batch": "b6",
+  "generator": "OpenAI ImageGen",
+  "reference_revision": "e45ddd0ef4263d17f328bdcdd7c6fc26737254e4",
+  "output": "Each authored row is cropped at its own edges, inset 3px vertically, center-fit to 576×256 using Lanczos, and stored as WebP quality 90. No external imagery.",
+  "entries": [
+    {
+      "event": "act2_two_wagon_seats",
+      "top_to_bottom": [
+        "carters",
+        "witnesses"
+      ],
+      "prompt": "Produce one Misdeal game production art proof sheet of 2 distinct landscapes. Exact layout: one vertical column from top to bottom with 2 equal-height strictly horizontal rows. Rows meet at straight horizontal edges, with no borders. Wide, edge-to-edge action panel per row; square canvas. The first reference sets the precise medieval location and cast. Optional middle reference locks the exact recurring character. The last reference sets only technique: fine-textured pixel-painted dark fantasy, restrained dark umber, muted amber, readable and realistic proportions. No writing, frames, decorative clutter, tags or UI. Each row is a fully separate composition. Keep key focal action in the central part of each row. Top to bottom: Row 1: On the referenced wagon bed two injured adult carters are helped aboard, simple arm sling and visible rough workers' clothing. Row 2: In that exact wagon two witnesses climb in holding a folded sheaf that will let them tell of extortion, travel bags and uninjured postures.",
+      "reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_two_wagon_seats.webp",
+        "assets/pixel/events/final_five/false_weights/choices/fair.webp"
+      ],
+      "source_sheet_sha256": "8b1fb1cadf7ba701edc47a0e17e5ba04b1c3763f49b9b6f881a7f830bb979cb6",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "row_edges_y": [
+        0,
+        627,
+        1254
+      ]
+    },
+    {
+      "event": "act2_last_lodging",
+      "top_to_bottom": [
+        "rest",
+        "help",
+        "pass"
+      ],
+      "prompt": "Produce one Misdeal game production art proof sheet of 3 distinct landscapes. Exact layout: one vertical column from top to bottom with 3 equal-height strictly horizontal rows. Rows meet at straight horizontal edges, with no borders. Wide, edge-to-edge action panel per row; portrait canvas. The first reference sets the precise medieval location and cast. Optional middle reference locks the exact recurring character. The last reference sets only technique: fine-textured pixel-painted dark fantasy, restrained dark umber, muted amber, readable and realistic proportions. No writing, frames, decorative clutter, tags or UI. Each row is a fully separate composition. Keep key focal action in the central part of each row. Top to bottom: Row 1: Inside the roadside inn, a row of rough clean beds under a low timber ceiling. A member of the traveling party places their pack beside a rented bed. Row 2: At the lodge counter the traveler pays for the waiting families; an innkeeper hands a blanket to one grateful adult, realistic children behind. Row 3: A lone adult traveler walks away on the night road outside the inn, its candlelit windows receding conspicuously behind him.",
+      "reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_last_lodging.webp",
+        "assets/pixel/events/final_five/false_weights/choices/fair.webp"
+      ],
+      "source_sheet_sha256": "877b1204cc8689033fd8e2e13cb5402d4178df059aad095f8dd791fce417db2b",
+      "source_dimensions": [
+        1024,
+        1536
+      ],
+      "row_edges_y": [
+        0,
+        512,
+        1024,
+        1536
+      ]
+    },
+    {
+      "event": "act2_rope_under_bridge",
+      "top_to_bottom": [
+        "repair",
+        "crew",
+        "path"
+      ],
+      "prompt": "Produce one Misdeal game production art proof sheet of 3 distinct landscapes. Exact layout: one vertical column from top to bottom with 3 equal-height strictly horizontal rows. Rows meet at straight horizontal edges, with no borders. Wide, edge-to-edge action panel per row; portrait canvas. The first reference sets the precise medieval location and cast. Optional middle reference locks the exact recurring character. The last reference sets only technique: fine-textured pixel-painted dark fantasy, restrained dark umber, muted amber, readable and realistic proportions. No writing, frames, decorative clutter, tags or UI. Each row is a fully separate composition. Keep key focal action in the central part of each row. Top to bottom: Row 1: Foreground stacks of newly paid-for thick rough deck planks beside the original broken span, a missing section still apparent, traveler and bridge keeper nearby. Row 2: Same bridge, three adult workers lift one heavy plank into place from the ground with a rope, real posture and balanced plank, no crowd. Row 3: A local points out the raised dry footpath skirting the broken bridge up the bank; the traveler looks to the route rather than toward the damaged span.",
+      "reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_rope_under_bridge.webp",
+        "assets/pixel/events/final_five/false_weights/choices/fair.webp"
+      ],
+      "source_sheet_sha256": "33425f1a0b6c3abca7e1168d76f4cb59a40bf1cb4542692789f44e6c3218ac53",
+      "source_dimensions": [
+        1024,
+        1536
+      ],
+      "row_edges_y": [
+        0,
+        512,
+        1024,
+        1536
+      ]
+    },
+    {
+      "event": "act2_gart_last_offer",
+      "top_to_bottom": [
+        "evacuate",
+        "stay"
+      ],
+      "prompt": "Produce one Misdeal game production art proof sheet of 2 distinct landscapes. Exact layout: one vertical column from top to bottom with 2 equal-height strictly horizontal rows. Rows meet at straight horizontal edges, with no borders. Wide, edge-to-edge action panel per row; square canvas. The first reference sets the precise medieval location and cast. Optional middle reference locks the exact recurring character. The last reference sets only technique: fine-textured pixel-painted dark fantasy, restrained dark umber, muted amber, readable and realistic proportions. No writing, frames, decorative clutter, tags or UI. Each row is a fully separate composition. Keep key focal action in the central part of each row. Top to bottom: Row 1: At the same gate, exact Gart faces the arrival of hired wagons, in the foreground quiet transport of one injured carter, medium contextual shot. Row 2: At the same gate, exact Gart in weathered earth brown and the traveler stand beside the actual stranded carters, grounded human scale, spare wooden wagon stationary at a distance.",
+      "reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_gart_last_offer.webp",
+        "assets/pixel/travel/act2_batch8/bread/gart_loaf.webp",
+        "assets/pixel/events/final_five/false_weights/choices/fair.webp"
+      ],
+      "source_sheet_sha256": "d491418821f31a29b0ea30324f3d93dde315e6e3e2ba00ec49d6ea3e0eb63fe9",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "row_edges_y": [
+        0,
+        627,
+        1254
+      ]
+    }
+  ],
+  "independent_revisions": [
+    {
+      "event": "act2_two_wagon_seats",
+      "choice": "carters",
+      "prompt": "One Misdeal dark-fantasy event card panel, 2.25:1. The choice is to evacuate the injured wagon drivers first. Closely frame an injured adult carter with a clear ivory cloth sling across his chest and bandaged forearm. He is seated in the exact canvas-covered wagon from the first reference. A second adult carter visibly limps while an escort from outside the wagon supports his elbow to help him onto the tailboard, beneath a quiet dawn. The wagon bed is the right half of the image, wheel and muddy city wall on the left. Keep the injured arm and boarding action clear at thumbnail scale. Honor the first reference's wagon, horses and practical wardrobe. Match the second reference's finely textured pixel-painted Act I style, weathered earth palette, natural scale and believable limbs. No text, frames, generic flashy objects or visible wounds.",
+      "source_sha256": "0c259211682d7173e551a3eb11314af7fecddba48ca199394497b3b8fc53a68f",
+      "selection": "Independent ImageGen rendering from same reference paths. Replaces the corresponding sheet row."
+    }
+  ]
+}

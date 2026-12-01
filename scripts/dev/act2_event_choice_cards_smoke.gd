@@ -110,6 +110,9 @@ func _check_ledger_discount(deck: Control) -> void:
 func _inspect(deck: Control, event: Dictionary, gold: int) -> void:
 	var options: Array[Dictionary] = deck.route.options(deck.state)
 	var row := deck.screen.get_node("EventChoices") as HBoxContainer
+	var backdrop := deck.screen.get_node("ActiveCardArt") as TextureRect
+	_check(backdrop.texture == deck._offer_art(event) and backdrop.z_index < row.z_index
+		and backdrop.mouse_filter == Control.MOUSE_FILTER_IGNORE, "original event backdrop stays behind input: " + event.id)
 	_check(row.get_child_count() == options.size(), "one Button per choice: " + event.id)
 	var enabled: Array[Button] = []
 	for option in options:

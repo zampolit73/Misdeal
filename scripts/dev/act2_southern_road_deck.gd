@@ -457,6 +457,17 @@ func _show_card() -> void:
 			choice.tooltip_text = copy_option
 
 func _show_illustrated_event(data: Dictionary, options: Array[Dictionary]) -> void:
+	var backdrop := TextureRect.new()
+	backdrop.name = "ActiveCardArt"
+	backdrop.texture = _offer_art(data)
+	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	backdrop.self_modulate = Color(0.48, 0.45, 0.43)
+	screen.add_child(backdrop)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
 	var row := HBoxContainer.new()
 	row.name = "EventChoices"
 	screen.add_child(row)

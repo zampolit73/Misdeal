@@ -113,12 +113,7 @@ func _run() -> void:
 			var boss_active_art := host.screen.find_child("ActiveCardArt", true, false) as TextureRect
 			_check(boss_active_art.texture == boss_art, "actual XIII action screen uses approved art")
 		if slot <= 1:
-			var panel: Control = host.screen.get_node("ActiveCard")
-			var illustration := panel.find_child("ActiveCardArt", true, false) as TextureRect
-			_check(illustration.texture != null and illustration.texture == host._offer_art(card), "same card illustration on action screen")
-			_check(Rect2(0, 0, 1280, 720).encloses(panel.get_global_rect()), "action screen fits 1280x720")
-			for action in panel.find_children("*", "Button", true, false):
-				_check(not action.get_global_rect().intersects(illustration.get_global_rect()), "illustration stays clear of action buttons")
+			_verify_action_layout(host, card)
 		if card.has("fight"):
 			host.start_battle()
 			var battle: Control = host.battle
@@ -211,10 +206,24 @@ func _verify_table(host: Control) -> void:
 		host.route.active = card
 		host._show_card()
 		var active_art := host.screen.find_child("ActiveCardArt", true, false) as TextureRect
-		_check(approved != null and active_art.texture == approved, "approved art on action screen: " + card.id)
+		_check(approved != null and active_art != null and active_art.texture == approved, "approved art on action screen: " + card.id)
 		host.route.active = {}
 		host._show_offers()
 	_check(host.route.deal() == offers, "checking all 45 approved faces keeps the offer pair")
+
+func _verify_action_layout(host: Control, card: Dictionary) -> void:
+	var illustration := host.screen.find_child("ActiveCardArt", true, false) as TextureRect
+	_check(illustration != null and illustration.texture == host._offer_art(card), "same card illustration on action screen")
+	var row := host.screen.get_node_or_null("EventChoices") as HBoxContainer
+	if row != null:
+		_check(Rect2(0, 0, 1280, 720).encloses(row.get_global_rect()), "choice row fits 1280x720")
+		_check(illustration != null and illustration.z_index < row.z_index
+			and illustration.mouse_filter == Control.MOUSE_FILTER_IGNORE, "approved backdrop stays behind the choice cards and does not intercept input")
+		return
+	var panel: Control = host.screen.get_node("ActiveCard")
+	_check(Rect2(0, 0, 1280, 720).encloses(panel.get_global_rect()), "action screen fits 1280x720")
+	for action in panel.find_children("*", "Button", true, false):
+		_check(illustration != null and not action.get_global_rect().intersects(illustration.get_global_rect()), "illustration stays clear of action buttons")
 
 func _verify_approved_arenas(host: Control) -> void:
 	var expected := {
