@@ -71,14 +71,19 @@ func _wheel(host: Control) -> bool:
 	return _check(host.phase=="offer","previous wheel film returns to offers")
 
 func _witness(host: Control) -> bool:
-	return _check(_offer(host,BREAD) and host.choose_event("pay_for_family") and host.phase=="offer" and host.state.get_event_outcome(BREAD)=="pay_for_family" and host.state.gold==25,"actual #6 payment earns witness and costs 15")
+	if not _check(_offer(host,BREAD) and host.choose_event("pay_for_family") and host.phase=="travel" and host.state.get_event_outcome(BREAD)=="pay_for_family" and host.state.gold==25,"actual #6 payment earns witness and costs 15"):
+		return false
+	host.screen.get_child(0)._finish()
+	await process_frame
+	await process_frame
+	return _check(host.phase=="offer","previous family film returns to offers")
 
 func _case(host: Control, profile: Dictionary, choice: String, count: int, witness: bool) -> void:
 	if not _check(_fixture(host,count),"actual deck fixture"):
 		return
 	if choice=="fix" and not await _wheel(host):
 		return
-	if witness and not _witness(host):
+	if witness and not await _witness(host):
 		return
 	if choice=="treat" and count==3:
 		# One hero has only seven missing HP; the actual resolver must clamp.
@@ -160,7 +165,9 @@ func _run() -> void:
 	_blocked(host,"check","without witness cannot pay 13")
 	host.state.gold=11
 	_blocked(host,"wagons","cannot hire wagons with 11")
-	_check(_fixture(host,1) and _witness(host) and _offer(host,LEDGER),"discount gate fixture")
+	_check(_fixture(host,1),"discount fixture")
+	_check(await _witness(host),"actual family witness")
+	_check(_offer(host,LEDGER),"discount gate fixture")
 	host.state.gold=4
 	_blocked(host,"check","witness still needs five")
 	host.state.gold=5

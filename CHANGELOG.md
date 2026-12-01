@@ -1,3 +1,9 @@
+## 2026-12-01 — Act II Travel II technical integration complete
+
+- Route five committed early-road outcomes through the existing shared presentation-only player; all eight packs, 24 event locations / 63 exact outcomes now wired in the isolated full F6 deck. No art, campaign, Act I, combat, balance, rules or save changes.
+- Godot 4.7.2: 466/466 deck checks (15 cases plus real cross-batch links, controlled battle reward repayment, exact gold gate and one-shot exits), 8317/8317 isolated, Batch 5 771/771, Batch 7 843/843; full natural route 3157/3157, XIII Ranger still 20.125 HP.
+- Added unified native Travel I/II review checklist; native visual acceptance still open.
+
 ## 2026-12-01 — Act II Travel batch 8 early road F6
 
 - Added two calibrated original clean concept plates, nine independent alpha cels, and five actual #5/#6 outcomes. Reuse the exact earlier empty-hand Gart pose and purse; physical crate anchors, working wheelwright, bread offer and paid family handover. No floating bread on the hero shield or flying purse; no claim of complete physical repair/hero eating animation.

@@ -1,6 +1,6 @@
-# Act II · Cinematic Travel Batch 8 — early road candidate
+# Act II · Cinematic Travel Batch 8 — early road candidate and integration
 
-Standalone F6: `scenes/dev/act2_travel_batch8.tscn`. Z/X switches location, Left/Right outcome, 1/2/3 party size, Q/E roster, P pause, R replay, H hides interface. The authoritative run resolver commits the choice in an isolated in-memory run; no changes to the integrated deck routing, campaign or saves.
+Standalone F6: `scenes/dev/act2_travel_batch8.tscn`. Z/X switches location, Left/Right outcome, 1/2/3 party size, Q/E roster, P pause, R replay, H hides interface. The authoritative run resolver commits the choice in an isolated in-memory run; no changes to campaign or saves. The exact five outcomes are now also routed in the full isolated development deck.
 
 | Card | Actual outcome | Staging |
 |---|---|---|
@@ -27,6 +27,14 @@ Exact art references unchanged from main `8ad8dc1e9df78dc0c38feeacdf147e5118779f
 
 - Godot 4.7.2 headless: `godot --headless --path . --script scripts/dev/act2_travel_batch8_smoke.gd` **8317/8317** (35 exact outcomes/rosters across 17 samples), no failures. Exact prices, capped healing, wheel fact/debt, geometric scale and sole contact, direction, clear waiting silhouettes, exact foreground, branch-only props, grounded purse/loaf, presentation cannot mutate state.
 - True event resolver #6 changes the later ledger price only on family payment; invalid 14-gold payment rejected, exact 15-gold boundary works, no grain proof. #5 debt repayment verified through the actual next battle-result resolver with controlled victory, not a natural fight.
-- Previous integrated Batch 7 deck regression **843/843** (31 cases). No change to full F6 (22 locations / 58 films), cards, campaign, Act I, rules, combat, balance or saves.
+- Previous integrated Batch 7 deck regression **843/843** (31 cases). At the time of the standalone candidate, full F6 had 22 locations / 58 films; now 24/63. Cards, campaign, Act I, rules, combat, balance and saves unchanged.
 - License inventory: **576/576**, 0 errors; eight pre-existing release warnings.
-- Native visual acceptance open. Next continue integrates the exact five outcomes into the full F6 via existing presentation-only player after a single successful resolve; then 24 / 63.
+- Native visual acceptance open. The exact five outcomes are integrated in full F6 via the existing presentation-only player after a single successful resolve; 24 / 63.
+
+
+## Full F6 integration — 2026-12-01
+
+- `godot --headless --path . --script scripts/dev/act2_travel_batch8_deck_smoke.gd`: **466/466**, 15 outcome/party-size cases, actual #5→#32 wheel prerequisite, #6→#27 actual ledger discount and documented proof only on check, exact 15-gold gate, capped HP, actual battle signal repayment (controlled fixture), exact props, single skip/timeout, committed fallback.
+- Standalone **8317/8317**; Batch 5 deck **771/771** (actual #6 witness test now waits for its film); Batch 7 deck **843/843**.
+- Full natural route `act2_southern_road_deck_smoke.gd`: **3157/3157**, XIII victory with Ranger 20.125 HP, unchanged. All zero failures.
+- Existing assets/standalone scenes preserved. [Combined native review checklist](../TRAVEL_I_II_NATIVE_REVIEW.md). Native visual acceptance remains open; no campaign integration.
