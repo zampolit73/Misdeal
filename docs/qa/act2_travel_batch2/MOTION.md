@@ -1,13 +1,68 @@
-# Travel II batch 2 — layered motion candidate
+# Travel II Batch 2 — layered F6 candidate
 
-**Not a finished film.** The existing storyboard F6 is unchanged. This candidate provides a deterministic timeline and a required-file manifest for all nine real outcomes. It is not referenced by the live deck. Art paths are intentionally unpopulated until authored layers are available. `configure_event` returns false and exposes `missing_assets` instead of drawing a card with duplicated NPCs.
+Playable presentation candidate, not visual acceptance or campaign integration. Use
+`scenes/dev/act2_travel_batch2_motion.tscn`: Z/X event, arrows outcome, 1/2/3 party size,
+Q/E exact party, P pause, R replay, H hide labels. Real in-memory resolver, no save I/O.
+All nine outcomes use their genuine costs, healing and flags. Preceding #9 iron
+choice is actually resolved for restore_iron. Original cards, full Act II deck,
+batch 1, Act I, campaign and saves unchanged.
 
-- Bed: actual helper poses, cart/blanket movement, separate payment and treatment kit.
-- Mill: distinct repair with/without iron, separate gear/stone/flour animation only after repair; buy/pass never restart it.
-- Smokehouse: individual fish transfer, rope release, per-hero boarding and a shared boat displacement; passengers idle, not walk while sailing. Hull foreground is a separate layer.
+| Event | Outcomes | Visible staging |
+|---|---|---|
+| #10 Чужая койка | rest / help | Open cottage with visible bed; helper takes purse and gives linen/herbs. Help uses the carter's tying pose and blanket on the stationary handcart (no false sliding of cart or standing NPC). |
+| #11 Жернов в тишине | restore / restore_iron / buy / pass | Purse or exact smith iron, miller work pose, rotating gear, locally animated upper stone surface and falling flour only on repair. Buy transfers food; pass leaves machine still. |
+| #14 Рыбачья коптильня | meal / boat / pass | Fish platter offer, or rope release, sequential party boarding, actual two rowing poses, common boat/hull/passenger displacement. Pass keeps ferry tied. |
 
-Required files and preliminary positions are in `resources/travel/act2/batch2_motion.json`. All PNG/WebP layers must be isolated, trimmed and transparent except the clean 1280×720 plate. Gear uses a center anchor; other objects use their bottom center. NPC pose heights are preliminary and require actual art calibration. The boat deck and hull must be calibrated together. Hero movement uses the existing right-facing side assets; the fixed road-side approach is mirrored only by horizontal velocity. No shared hero assets or batch 1 changed.
+## Source, prompts and reproducibility
 
-Runtime has not been executed: Godot is unavailable. The generated bed background is an unregistered local candidate; it has not been added to the repository. A second generation returned an unrelated progress poster and was discarded; no claimed test figures or commit shown in it are valid. No asset license records changed because no asset was imported.
+Original generated bitmap inputs from built-in ImageGen, 2026-12-01, using these
+exact approved internal card references in main at `9e07eff8c06577922a6aa61bf47440864ef1be0b`:
 
-Next: author each exact plate and transparent layer against the approved card, review alignment and source/rights, register SHA-256, run inventory, run native/headless with actual layers for all nine outcomes and seven party combinations, then connect the candidate to an F6 player and only after verification to the full deck.
+- `assets/pixel/act2_southern_road/cards/act2_borrowed_bed.webp` — blob `0f2020bacc83b8ce93cf15642fb3c0e6434c3bf8`
+- `assets/pixel/act2_southern_road/cards/act2_silent_millstone.webp` — blob `2477e40e4588ee8922743a8a85e1893bbe065002`
+- `assets/pixel/act2_southern_road/cards/act2_fisher_smokehouse.webp` — blob `9c7eb028c97acc0d5968200e7b09958f7c308a95`
+
+Prompt set (production constraints): wide 16:9 fixed side-view clean cinematic plates in the
+exact reference's detailed autumn HD pixel-art style; cottage/open door/visible bed and
+open road; mill's stone base, timber, masonry, open left floor, clear gear area; smokehouse
+with uninterrupted wooden quay and empty water for the ferry. No baked actors/UI/text.
+Three alpha sheets: same card NPC identities, consistent full-body scale and feet;
+3×2 isolated poses and props. Carter idle, rope tying, offer, handcart, blanket, linen/herbs.
+Miller seated, stand/offer, working on hopper, gear, stone and meal. Fisher idle, offer,
+kneel/untie, platter, rope, chimney smoke. Separate broadside left-bow boat with three
+benches for four passengers, and two authored seated rowing poses based on the generated
+fisherman sheet. No outside art references. The mill sheet contains an unused stone,
+because the clean plate already has a coherent upper stone; its surface is animated in place.
+
+Eight intact lossless source WebPs: `assets/source_archive/act2_travel_batch2/`.
+`python tools/art/pack_act2_travel_batch2.py` derives the 1280×720 plates, trimmed isolated
+alpha sprites, and foreground hull mask on the **identical** boat canvas. Trim thresholds
+remove isolation noise; mill grid lines excluded by crop margin. The two rowing poses
+use explicit boot anchors so an oar cannot become a fake sole. The exact original
+purse and iron textures are referenced from batch 1, not duplicated. The local mill
+shader and deterministic flour particles are original project code, not imported VFX.
+Rights registry: PROJECT-ORIGIN; no third party intake; release review still outstanding.
+
+## Observed verification
+
+Godot **4.7.2**: `godot --headless --path . --script scripts/dev/act2_travel_batch2_motion_smoke.gd`
+— **7588/7588 checks**, zero failures. 63 actual outcome×party combinations, 14
+time samples each. Includes genuine healing and cost, prior iron choice, grounded
+HD actors, actual alpha bounds outside protected action zones, non-overlapping waiting
+silhouettes, direction from signed motion, repair-only gear/stone/dust state, shared
+boat/hull transform, boat-bound driver and party, no passenger walk/shadow at sea,
+and no state mutation by seek/replay.
+
+[Offline composition proof](composition_review.jpg): frames derived from Godot's actual
+layer positions, texture sizes, pose choices and alpha masks. 72 composites created;
+inspected scene/outcome contact sheets, corrected the rower anchor and passenger positions.
+These are static CPU composites, **not** native GPU/window captures or a player playtest;
+the mill surface shader is not reproduced in the CPU composite. Native graphical display
+could not be opened in this environment, so on-screen animation continuity, the shader
+appearance, handoff contact and sound remain for F6 player review. NPC animation is
+authored pose switching, not a full continuous NPC walk cycle.
+
+License inventory: DEV; **403/403** registered, **0 errors**, 8 existing legacy release-review warnings.
+
+Next: inspect F6, then integrate the exact accepted candidate with the full F6 deck
+after user visual feedback. No campaign/saves changes.

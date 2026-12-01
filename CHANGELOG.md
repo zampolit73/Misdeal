@@ -1,3 +1,8 @@
+## 2026-12-01 — Act II Travel batch 2 layered F6
+
+- Added three original cinematic plates, authored NPC/prop cels, shared ferry/hull/rowing animation, local mill motion and flour. Nine real outcomes, seven party rosters, direction and protected action staging.
+- Godot 4.7.2 headless: 7588/7588 checks; 72 offline compositions created, native visual review pending. No live route or save changes.
+
 ## 2026-12-01 — Act II Travel batch 2 motion candidate
 
 - Added isolated layered animation timeline, asset manifest, F6 candidate and smoke script for nine real outcomes. Art import and Godot execution pending; no changes to live routing.

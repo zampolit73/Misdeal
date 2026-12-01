@@ -1708,6 +1708,57 @@
         "assets/source_archive/act2_travel_batch1/smith_plate.webp": "466cbe83073240c4700b4f91ccf7974e10b4062d8c07d96cfc10186813836181",
         "assets/source_archive/act2_travel_batch1/smith_sheet.webp": "16bf604e4d460a898f2a32a9644011256d9568ffcde5caf588e2a3152fb7eba4"
       }
+    },
+    {
+      "id": "act2-travel-batch2",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Travel II Batch 2 original art based on exact internal references at 9e07eff8c06577922a6aa61bf47440864ef1be0b; local original presentation code",
+      "obtained_on": "2026-12-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Eight original generated source images from registered internal card references only; lossless archive, exact cutouts and original mill shader, internal QA composite. No external content intake. Commercial release audit outstanding.",
+      "evidence": "docs/qa/act2_travel_batch2/MOTION.md",
+      "files": {
+        "assets/pixel/travel/act2_batch2/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/pixel/travel/act2_batch2/bed/blanket.webp": "89d669e642a62beee8d72db5e8191d93ab459dbc1843e757c00ace6d21b7c49a",
+        "assets/pixel/travel/act2_batch2/bed/cart.webp": "9be5dd573c1c5789b5bfcae5f340f3cc98009f99ded3ddd2985ef400f37d0fa8",
+        "assets/pixel/travel/act2_batch2/bed/helper_idle.webp": "c8f35a5ae5d4d6f2ace12cc3ef034a2bd3a2857a044ecedb4269298e3cb81248",
+        "assets/pixel/travel/act2_batch2/bed/helper_offer.webp": "22b559097bc0fb7265b47a8beeceec7276b4100ef47f05efa42f0ddcf4677869",
+        "assets/pixel/travel/act2_batch2/bed/helper_tie.webp": "1026f22012faaf232f1a372856a97cef4ef393178d1e34efbfbefee2e15509c2",
+        "assets/pixel/travel/act2_batch2/bed/medical_kit.webp": "e14fdf5415890da6bc484b31942059ab189dceb4a661a388fcc983b7c8a34350",
+        "assets/pixel/travel/act2_batch2/bed/plate.webp": "e2d0d2efbb90a49e4e5c347ca97e33a9bf9f2a2ac6d2bf2550acf498a67c7dfe",
+        "assets/pixel/travel/act2_batch2/fish/boat.webp": "0ea78f696214aebe3579dc51eddb04d7cc1e2942df1b1ca805f3a8591c39698f",
+        "assets/pixel/travel/act2_batch2/fish/fish.webp": "fbfa2f1c4170a826473ae05e1614755b60900cba5000d5de19e4ac125de9eab3",
+        "assets/pixel/travel/act2_batch2/fish/fisher_idle.webp": "3b525c7d7db37fd8d969a30599f364bfa8ccbd46c485e6d057b60509e1a1996d",
+        "assets/pixel/travel/act2_batch2/fish/fisher_offer.webp": "08b3e4c1f6741dc5f7f10d81dd8d1138d33a194646f7b6ac299581e7b63ab675",
+        "assets/pixel/travel/act2_batch2/fish/fisher_rope.webp": "20c3a97678b571bffd88eecfc938778ce9ff379424f1cc2462c35f82ec4489f8",
+        "assets/pixel/travel/act2_batch2/fish/hull_front.webp": "33178f69d5d4549a9b70d9ba3bdaae869869e1af3015c1374873af1449cccd97",
+        "assets/pixel/travel/act2_batch2/fish/plate.webp": "0ecd311ab2865b133f6d0c03c117af508db74541df1dc7ea9117138cb09600a6",
+        "assets/pixel/travel/act2_batch2/fish/rope.webp": "1cc47382939a89650023f375e339d6c6c6e49b0faea6b25450fcecb618715cc7",
+        "assets/pixel/travel/act2_batch2/fish/rower_0.webp": "5ebd3e0f7900060757ebf2287471c14b7401188abdc2af070d428d5eb7955329",
+        "assets/pixel/travel/act2_batch2/fish/rower_1.webp": "8744de0773a341390ea023cadcce07b93884c61032c4121cc71c842b1adeb45b",
+        "assets/pixel/travel/act2_batch2/fish/smoke.webp": "e5ee52e1a2e40f76aad555b71d0067d858949bf3b84101a1a7634f5534cc1b82",
+        "assets/pixel/travel/act2_batch2/mill/gear.webp": "65348ffc57493bb8fa76574ae5ba1c6a7183ec413bbb65f675a841ecd8b93c3a",
+        "assets/pixel/travel/act2_batch2/mill/meal.webp": "a9e769cf0396624ffb4e75232383b626d185fe2df623de1995ee782b9fa4605f",
+        "assets/pixel/travel/act2_batch2/mill/miller_hand.webp": "3edd9801cc5b0ec7dd82626864221762abdcbbd41cb12f5e95efbc78710b0b87",
+        "assets/pixel/travel/act2_batch2/mill/miller_seated.webp": "841bacf0fbdde2d8fa2d9beffbc668ef6a27bd7bbbf7b38fac9d9b0d916837fa",
+        "assets/pixel/travel/act2_batch2/mill/miller_work.webp": "6b41c5e01560026368bc1f5d4c942921cc5072c1cad19d4de86d9e987a1318da",
+        "assets/pixel/travel/act2_batch2/mill/plate.webp": "abe1c1c284ece10d2c6d62b831ea62f461dce3531058e1f6e6c9c6ef48cf6648",
+        "assets/source_archive/act2_travel_batch2/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/act2_travel_batch2/bed_plate.webp": "8de76c94eb9ccb1f965306dfb750d1a6b4fd94e4330ea07f7bef60c5d54e3d56",
+        "assets/source_archive/act2_travel_batch2/bed_sheet.webp": "9f58d75d9639ab8e811d7a6c30dd77a6211af4893eb7a9115b13972a78ebee92",
+        "assets/source_archive/act2_travel_batch2/boat.webp": "f85965b8ccb39f6f332046f7c8136d1720bf3f114963375089021e9d8971cd00",
+        "assets/source_archive/act2_travel_batch2/fish_plate.webp": "1730f1501f1e8f02e0379bc6b68574a01d6b8114a9b8c9b2d4266fef752b64b6",
+        "assets/source_archive/act2_travel_batch2/fish_sheet.webp": "f0b33a188c22748a047cfeaa73cc9ea276cad2267cf85d44cf47e66040945776",
+        "assets/source_archive/act2_travel_batch2/mill_plate.webp": "86d4ca5e1ba7988fd544d4b5acb2a47654a6af68db1cec5193ada2c5f740537e",
+        "assets/source_archive/act2_travel_batch2/mill_sheet.webp": "f1e52b4c74fce8814edc73eba60709e269d1d979dbf299b5b101a5532def993d",
+        "assets/source_archive/act2_travel_batch2/rower.webp": "3bb6eb09d4c059fff9e772673b628a0e8f4b98b26c69b83bdb226f9be8dbb4a7",
+        "docs/qa/act2_travel_batch2/composition_review.jpg": "c58aa2a1b1b3e9c2e5fedef094a0998feadb75d2cdc2b6077c914a2ae254985d",
+        "shaders/act2_batch2_mill_motion.gdshader": "c780bf055f0ad4c1a9e17ed32f7597d3e5c51924e237c0522cfde07c68c95dae"
+      }
     }
   ],
   "release": {

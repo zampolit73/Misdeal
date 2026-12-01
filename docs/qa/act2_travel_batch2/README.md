@@ -1,3 +1,5 @@
+> Историческая раскадровка. Актуальный графический F6-кандидат, исходники и запущенные проверки: [MOTION.md](MOTION.md).
+
 # Travel II — Batch 2 previsualization (not final cinematic)
 
 Three exact approved card references, nine outcomes, three shots per outcome. Data is checked against the catalog. F6 `scenes/dev/act2_travel_batch2.tscn`; Z/X scene, arrows branch, Q/E roster, P pause, R replay. The real resolver is used in an in-memory fixture; restore_iron first resolves the existing smith iron choice. No live-deck integration, no new assets, no changes to batch 1, saves or game economy.

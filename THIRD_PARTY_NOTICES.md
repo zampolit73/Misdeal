@@ -221,3 +221,7 @@ Misdeal project / OpenAI ImageGen, 2026-11-30. Two original 25-pose human actor 
 ## Act II — Cinematic Travel II batch 1 (act2-travel-batch1)
 
 Misdeal project / OpenAI ImageGen, 2026-11-30. Three original environments and three original transparent character/prop sheets from registered internal cards only; PROJECT-ORIGIN. [Provenance and QA](docs/qa/act2_travel_batch1/README.md). Commercial release audit outstanding.
+
+## Act II — Cinematic Travel II batch 2 (act2-travel-batch2)
+
+Misdeal project / OpenAI ImageGen, 2026-12-01. Original three backgrounds and five alpha source sheets/boat/rower inputs from registered internal reference cards, reproducible runtime cutouts; original local mill motion shader. PROJECT-ORIGIN; no third-party intake. [Provenance and QA](docs/qa/act2_travel_batch2/MOTION.md). Commercial release audit outstanding.

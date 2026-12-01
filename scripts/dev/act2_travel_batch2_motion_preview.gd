@@ -22,8 +22,8 @@ var elapsed := 0.0
 func _ready() -> void:
 	state=get_node_or_null("/root/RunState")
 	safe=state!=null and SAVE.instance().path.is_empty() and MEMORY.instance().path.is_empty() and ARCHIVE.instance().path.is_empty()
-	caption=_label(Rect2(22,627,1236,72),19)
-	controls=_label(Rect2(22,12,1236,600),18)
+	caption=_label(Rect2(22,682,1236,34),19)
+	controls=_label(Rect2(22,12,1236,80),18)
 	replay()
 
 func _label(rect: Rect2,size_px: int) -> Label:
@@ -55,7 +55,7 @@ func replay() -> bool:
 		stage=null
 	elapsed=0.0
 	paused=false
-	caption.text="Z/X сцена · ←/→ исход · Q/E состав · P пауза · R повтор"
+	caption.text="Z/X сцена · ←/→ исход · 1/2/3 размер · Q/E состав · P пауза · R повтор · H интерфейс"
 	var p: Dictionary=STORY.data[scene_index]
 	var branch: Dictionary=p.branches[branch_index]
 	var party: Array=PARTIES[party_index]
@@ -94,7 +94,7 @@ func replay() -> bool:
 		stage.free()
 		stage=null
 		return false
-	controls.text="№%d %s · %s" % [int(p.number),p.title,result]
+	controls.text="№%d %s · %s\n%s" % [int(p.number),p.title,result," / ".join(party)]
 	return true
 
 func _process(delta: float) -> void:
@@ -116,5 +116,17 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_Q,KEY_E:
 			party_index=posmod(party_index+(-1 if event.keycode==KEY_Q else 1),PARTIES.size())
 			replay()
+		KEY_1:
+			party_index=posmod(party_index+1,3) if party_index<3 else 0
+			replay()
+		KEY_2:
+			party_index=3+posmod(party_index-3+1,3) if party_index in [3,4,5] else 3
+			replay()
+		KEY_3:
+			party_index=6
+			replay()
+		KEY_H:
+			controls.visible=not controls.visible
+			caption.visible=controls.visible
 		KEY_P: paused=not paused
 		KEY_R: replay()
