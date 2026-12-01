@@ -1,3 +1,9 @@
+## 2026-12-01 — Isolated Act I → II campaign continuation
+
+- Added F6 entry from a genuine completed Act I save, existing comic and the real Southern Road deck. Preserve exact protagonist/party/HP, items/build, gold, past decisions, paid penalties, used one-shot state and run UID; separate Act I checkpoint from the fresh Act II dealer. Reject missing/invalid health and incomplete saves; no heal, reset or save writes.
+- Keep the legacy wizard debt separate from the road debt and settle at first positive battle reward using existing multiplier. Existing F5, schema 3, approved visuals and ordinary F6 unchanged.
+- Godot 4.7.2: 709/709 (7 rosters, 3 controlled native battle fixtures), gateway 193/193 with corrected test load order, Batch 8 466/466, natural ordinary deck 3157/3157. Native visual review and versioned campaign saves/resume pending.
+
 ## 2026-12-01 — Act II Travel II technical integration complete
 
 - Route five committed early-road outcomes through the existing shared presentation-only player; all eight packs, 24 event locations / 63 exact outcomes now wired in the isolated full F6 deck. No art, campaign, Act I, combat, balance, rules or save changes.

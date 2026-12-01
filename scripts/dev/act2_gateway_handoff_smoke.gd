@@ -1,11 +1,10 @@
 extends SceneTree
-const STATE := preload("res://scripts/core/run_state.gd")
-const SAVE := preload("res://scripts/core/run_save_service.gd")
-const MEMORY := preload("res://scripts/memory/memory_profile.gd")
-const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
-const BRIDGE := preload("res://scripts/core/act2_gateway_handoff.gd")
-const REVIEW := preload("res://scenes/dev/act2_gateway_completed_run.tscn")
-const COMIC := preload("res://scenes/dev/act2_gateway_comic.tscn")
+var SAVE: GDScript
+var MEMORY: GDScript
+var ARCHIVE: GDScript
+var BRIDGE: GDScript
+var REVIEW: PackedScene
+var COMIC: PackedScene
 const HISTORY := ["whispering_well", "moon_seal", "bone_patrol", "graveyard_ambush", "ash_rest", "rattling_bridge", "lost_purse", "bone_crush", "black_altar", "chained_prisoner", "iron_wall", "last_bell"]
 var checks := 0
 var failures := 0
@@ -57,11 +56,17 @@ func _write_envelope(path: String, data: Dictionary) -> void:
 	file.close()
 
 func _verify() -> void:
+	COMIC = load("res://scenes/dev/act2_gateway_comic.tscn")
+	REVIEW = load("res://scenes/dev/act2_gateway_completed_run.tscn")
+	BRIDGE = load("res://scripts/core/act2_gateway_handoff.gd")
+	ARCHIVE = load("res://scripts/core/wizard_archive.gd")
+	MEMORY = load("res://scripts/memory/memory_profile.gd")
+	SAVE = load("res://scripts/core/run_save_service.gd")
 	SAVE.shared = SAVE.new()
 	MEMORY.shared = MEMORY.new()
 	ARCHIVE.shared = ARCHIVE.new()
-	var service := SAVE.new()
-	var state := STATE.new()
+	var service: RefCounted = SAVE.new()
+	var state: Node = root.get_node("RunState").get_script().new()
 	filename = "user://act2_gateway_qa_%d.json" % Time.get_ticks_usec()
 	check(BRIDGE.from_state(state).is_empty(), "Unstarted state blocked")
 	check(not BRIDGE.read_completed_slot(state, filename).error.is_empty(), "Missing file blocked")
@@ -75,9 +80,9 @@ func _verify() -> void:
 	for item in scenarios:
 		_finish(state, item[0], item[1], item[2])
 		check(state.cards_resolved == 12 and state.boss_defeated and state.last_battle_won, "Actual completion methods reached XIII")
-		var checkpoint := service.snapshot(state)
+		var checkpoint: Dictionary = service.snapshot(state)
 		check(service.validate(checkpoint, state), "Valid actual RunState snapshot")
-		var data := BRIDGE.from_state(state)
+		var data: Dictionary = BRIDGE.from_state(state)
 		check(not data.is_empty(), "Actual victory accepted")
 		if data.is_empty():
 			continue
@@ -99,7 +104,7 @@ func _verify() -> void:
 		check(checkpoint.state.gold == 87, "Original checkpoint unchanged")
 		_write_envelope(filename, checkpoint)
 		var original_bytes := FileAccess.get_file_as_bytes(filename)
-		var read := BRIDGE.read_completed_slot(state, filename)
+		var read: Dictionary = BRIDGE.read_completed_slot(state, filename)
 		check(read.error.is_empty() and not read.handoff.is_empty(), "Real slot read")
 		check(read.handoff.checkpoint == checkpoint, "Disk exact roundtrip")
 		check(FileAccess.get_file_as_bytes(filename) == original_bytes, "Read does not rewrite")
@@ -145,21 +150,21 @@ func _verify() -> void:
 		await process_frame
 		check(service.snapshot(state).state == checkpoint.state, "Comic did not mutate actual state")
 	# Test a genuine legacy migration, unknown historical wounds are not invented.
-	var legacy := service.snapshot(state)
+	var legacy: Dictionary = service.snapshot(state)
 	legacy.version = 1
 	for key in ["hero_current_hp", "camp_stop", "starting_style", "oath_rank"]:
 		legacy.state.erase(key)
 	_write_envelope(filename, legacy)
-	var migrated := BRIDGE.read_completed_slot(state, filename)
+	var migrated: Dictionary = BRIDGE.read_completed_slot(state, filename)
 	check(migrated.error.is_empty(), "Legacy finished slot migrated by existing reader")
 	if not migrated.handoff.is_empty():
 		check(migrated.handoff.presentation.health.contains("— HP"), "Unknown legacy HP remains unknown")
 	# Exercise actual wrapper from disk with fresh default global RunState.
-	var valid := service.snapshot(state)
+	var valid: Dictionary = service.snapshot(state)
 	# Exercise the same atomic writer as the real game, against this QA-only file.
 	service.path = filename
 	check(service.write_slot(state), "Production writer creates a finished checkpoint")
-	var written := service.read_slot(state)
+	var written: Dictionary = service.read_slot(state)
 	check(not written.is_empty() and written.state == valid.state, "Real finished save written")
 	valid = written
 	var wrapper = REVIEW.instantiate()
@@ -174,7 +179,7 @@ func _verify() -> void:
 	var file := FileAccess.open(filename, FileAccess.WRITE)
 	file.store_string("broken save")
 	file.close()
-	var rejected := BRIDGE.read_completed_slot(state, filename)
+	var rejected: Dictionary = BRIDGE.read_completed_slot(state, filename)
 	check(rejected.handoff.is_empty() and not rejected.error.is_empty(), "Corrupt save blocked")
 	check(FileAccess.get_file_as_string(filename) == "broken save", "Corrupt original untouched")
 	wrapper = REVIEW.instantiate()

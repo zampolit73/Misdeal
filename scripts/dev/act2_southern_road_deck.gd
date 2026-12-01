@@ -2,6 +2,7 @@ extends Control
 ## End-to-end F6 act with real offers, native battles and one in-memory party.
 
 const RUN := preload("res://scripts/core/act2_southern_road_run.gd")
+const CAMPAIGN_ENTRY := preload("res://scripts/core/act2_campaign_entry.gd")
 const TABLE := preload("res://scenes/dev/act2_roadside_table.tscn")
 const BATTLE := preload("res://scenes/battle/battle.tscn")
 const DECK_BATTLE := preload("res://scripts/dev/act2_deck_battle.gd")
@@ -47,6 +48,9 @@ var formation: OptionButton
 var phase := ""
 var last_message := ""
 var active_seed := 0
+# Exact Act I checkpoint retained separately from the active Act II route.
+var campaign_source: Dictionary = {}
+var campaign_entry_error := ""
 
 func _ready() -> void:
 	state = get_node_or_null("/root/RunState")
@@ -83,7 +87,7 @@ func _show_start() -> void:
 	_button(panel, "НАЧАТЬ ЗАБЕГ", Rect2(200, 276, 380, 57), func(): start_review(party.selected + 1, randi()))
 
 func start_review(count: int, route_seed: int) -> bool:
-	if not _safe() or phase != "setup" or count < 1 or count > 3:
+	if not _safe() or phase != "setup" or not campaign_source.is_empty() or count < 1 or count > 3:
 		return false
 	state.reset_run()
 	if not state.choose_protagonist("knight"):
@@ -92,6 +96,31 @@ func start_review(count: int, route_seed: int) -> bool:
 		if not state.recruit_companion(state.HERO_ROLES[index], "Состав пробного забега Южной дороги"):
 			return false
 	state.gold = 40
+	route.setup(route_seed)
+	active_seed = route_seed
+	last_message = ""
+	_show_offers()
+	return true
+
+## In-memory bridge only. Source and profile files remain untouched.
+func start_from_checkpoint(checkpoint: Dictionary, route_seed: int) -> bool:
+	campaign_entry_error = ""
+	if not _safe() or phase != "setup" or not campaign_source.is_empty():
+		campaign_entry_error = "Переход доступен только один раз в изолированной F6."
+		return false
+	var prepared := CAMPAIGN_ENTRY.prepare(state, checkpoint)
+	if not prepared.error.is_empty():
+		campaign_entry_error = prepared.error
+		return false
+	# The complete preparation succeeded before the first mutation.
+	campaign_source = prepared.handoff.checkpoint
+	SAVE.new().restore_values(state, prepared.values)
+	state.set_meta("battle_plan_drafts", {})
+	if state.has_meta("build_feedback"):
+		state.remove_meta("build_feedback")
+	if MEMORY.instance().run_uid != campaign_source.memory_run:
+		MEMORY.instance().restore_run(campaign_source.memory_run)
+	# Route.setup only modifies the Act II dealer, never the carried RunState.
 	route.setup(route_seed)
 	active_seed = route_seed
 	last_message = ""
@@ -445,7 +474,10 @@ func _show_end(victory: bool, message: String) -> void:
 	_label(panel, "АКТ II ПРОЙДЕН" if victory else "ОТРЯД ПОТЕРПЕЛ ПОРАЖЕНИЕ", Rect2(30, 18, 780, 67), 30)
 	_label(panel, message, Rect2(40, 104, 760, 74), 21)
 	_label(panel, _status(), Rect2(40, 187, 760, 52), 16)
-	_button(panel, "НОВЫЙ ЗАБЕГ", Rect2(220, 294, 400, 54), _show_start)
+	if campaign_source.is_empty():
+		_button(panel, "НОВЫЙ ЗАБЕГ", Rect2(220, 294, 400, 54), _show_start)
+	else:
+		_button(panel, "ЗАКРЫТЬ ПРОВЕРКУ", Rect2(220, 294, 400, 54), func(): get_tree().quit())
 	_button(panel, "Журнал дороги", Rect2(280, 360, 280, 43), _show_journal)
 
 func _show_journal() -> void:
@@ -471,6 +503,8 @@ func _show_journal() -> void:
 
 func _status() -> String:
 	var parts: PackedStringArray = ["Золото %d" % state.gold]
+	if not campaign_source.is_empty() and state.wizard_debt_active:
+		parts.append("Долг I акта")
 	for role in state.party_roles:
 		parts.append("%s %s/%s HP" % [ROLES.get(role, role), String.num(state.get_hero_current_hp(role), 1), String.num(state.get_hero_max_hp(role), 1)])
 	return "  ·  ".join(parts)

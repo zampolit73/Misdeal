@@ -182,7 +182,12 @@ func resolve_fight(state: Node, won: bool, objective: bool) -> String:
 		active = {}
 		return "Гарт разбит. Возчики свободны."
 	var fight: Dictionary = active.fight
-	var gross := int(fight.reward)
+	# An outstanding Act I wizard wager is a different contract from the
+	# road's numeric debt. Keep its danger/multiplier until the first paid win.
+	var gross := int(fight.reward) * int(state.get_reward_multiplier())
+	var inherited_debt: bool = state.wizard_debt_active and gross > 0
+	if inherited_debt:
+		state.clear_wizard_debt()
 	var repayment := mini(debt, gross)
 	debt -= repayment
 	state.gold += gross - repayment
@@ -190,6 +195,8 @@ func resolve_fight(state: Node, won: bool, objective: bool) -> String:
 	var summary := "Победа · +%d золота" % (gross - repayment)
 	if repayment > 0:
 		summary += " · %d в счёт долга" % repayment
+	if inherited_debt:
+		summary += " · долг I акта закрыт"
 	if fight.has("flag") and (not fight.has("target") or objective):
 		facts[fight.flag] = true
 		outcome = fight.flag
