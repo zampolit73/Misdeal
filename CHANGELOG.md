@@ -1,3 +1,8 @@
+## 2026-12-01 — Act II Travel batch 4 trade F6
+
+- Original debt, road contractor and river market assets, 3 plates / 16 alpha cels, eight real outcomes, actual smith iron prerequisite and shieldbond artifact; separate F6 presentation candidate only.
+- Godot 4.7.2: 12350/12350 (56 cases); Batch 2 7588/7588, Batch 3 8206/8206. Static runtime compositions reviewed; native motion outstanding. No campaign, deck routing, card, balance or save change.
+
 ## 2026-12-01 — Act II Travel batch 3 deck integration
 
 - Full F6 plays the seven resolved forest outcomes after the authoritative resolver, via the shared presentation-only player. Nine cinematic locations and 22 outcomes total. Original art, isolated F6, game rules and campaign/save unchanged.

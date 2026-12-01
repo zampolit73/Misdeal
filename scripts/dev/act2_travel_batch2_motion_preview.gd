@@ -88,7 +88,7 @@ func replay() -> bool:
 		state.change_hero_hp(role,-30)
 	state.gold=40
 	model.setup(713)
-	if branch.id=="restore_iron":
+	if "repair_iron" in branch.get("requires",[]) or branch.id=="restore_iron":
 		model.active=_card("act2_horseshoe_on_door")
 		if model.resolve_event(state,"iron").is_empty():
 			stage.free()

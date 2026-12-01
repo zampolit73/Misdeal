@@ -1804,6 +1804,49 @@
         "assets/source_archive/act2_travel_batch3/shelter_sheet.webp": "2d158793174fa9f94799900a47e7fda1901842085868be3aafb5bee61eae6b2f",
         "docs/qa/act2_travel_batch3/composition_review.jpg": "47e3a4462af1422630e605bc182dceedce49a0c3a945286d9b44bc4a209deb76"
       }
+    },
+    {
+      "id": "act2-travel-batch4",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Travel II Batch 4 original art based on exact internal refs at 32485c9fe5f54c20b8ce08f284d71179b31d6177",
+      "obtained_on": "2026-12-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Six generated source images from registered internal cards only; lossless source archives, reproducible crops, exact previous registered props reused, CPU-composite evidence. No external asset intake. Commercial release review outstanding.",
+      "evidence": "docs/qa/act2_travel_batch4/README.md",
+      "files": {
+        "assets/pixel/travel/act2_batch4/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/pixel/travel/act2_batch4/debt/family_relief.webp": "acbc9c1e12f5f40031c9a66dd12baba09bba4071543dcb0022c490a7784fc04b",
+        "assets/pixel/travel/act2_batch4/debt/family_wait.webp": "0e21bd07ee27aedfbccfcc5de37740d3d655b5c70ccd566cfa3dafc919962cd7",
+        "assets/pixel/travel/act2_batch4/debt/parchment.webp": "2614398b1730c66a324ca7731b8dc57f3f969186c9c1221876f69fe051b13da2",
+        "assets/pixel/travel/act2_batch4/debt/plate.webp": "6f0fd80296fe3b3d7e4b7d9d1c4dcf1a21fdc20fb52a50e8c2cc73ad12b5c952",
+        "assets/pixel/travel/act2_batch4/debt/scribe_offer.webp": "89df930f5e7f5fe3a61536ece27986662f56e57af141a09c01567639e8de4449",
+        "assets/pixel/travel/act2_batch4/debt/scribe_sit.webp": "cb996fc5f8cbf2fc0df3eff5ecff56ef68b0d7caa8590267dea24213c2f74936",
+        "assets/pixel/travel/act2_batch4/market/food.webp": "b981fc7295d016f62d4cbffffdb652297529be466ada1a302393125a1a11fd49",
+        "assets/pixel/travel/act2_batch4/market/merchant_food.webp": "0c53c28c6651039ff29e4ff36eca74d018a0944c94578f76f5b5d0fbadcbae3e",
+        "assets/pixel/travel/act2_batch4/market/merchant_gear.webp": "8809338bfd4996ac0051af9f5a883ed2044e1032969aa03479750925bbd03942",
+        "assets/pixel/travel/act2_batch4/market/merchant_idle.webp": "36b750ca0bfc914b2d4ca2a5569b5a6c5bc7aa6bc6323f90926340182b8ec85e",
+        "assets/pixel/travel/act2_batch4/market/plate.webp": "4732ae0d26da80cc0d1536b5dd31cd982cf20c8780beeea48a765a89489c2db7",
+        "assets/pixel/travel/act2_batch4/market/stock.webp": "e252497fe7a8e1a46258a6dd5f126f72c9f588f6b6da3f92b1f71a621c86f02a",
+        "assets/pixel/travel/act2_batch4/market/talisman.webp": "2ead79da064addda80516a52cabb30c7231499af32e5365b5cbdeda0f9d54ad9",
+        "assets/pixel/travel/act2_batch4/tools/contractor_idle.webp": "8646ebc21d98be3867c361b42a223786064a38fcd2181af50277dec374b66018",
+        "assets/pixel/travel/act2_batch4/tools/contractor_tools.webp": "a3aa0577f47fc02da0b32db22df02e494865ef04048beb78e99cf321a963e0e7",
+        "assets/pixel/travel/act2_batch4/tools/foreman_accept.webp": "233a2eb22b7816c2853bd7f2596058ac9e794eb76c394cf8ba74e901770b09b1",
+        "assets/pixel/travel/act2_batch4/tools/foreman_idle.webp": "e73307c93150d6f23b8418713ace5c17fc86417c3e9147663d348267481bf758",
+        "assets/pixel/travel/act2_batch4/tools/plate.webp": "8980245b78db82e664c27e6e9bba49c6b2985c5b001a64867ea3c03d6567f965",
+        "assets/pixel/travel/act2_batch4/tools/tools.webp": "d9554a7df1f6394fe85d48f0b80429791a4a016f785d4371676ba6b14ed98137",
+        "assets/source_archive/act2_travel_batch4/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/act2_travel_batch4/debt_plate.webp": "7db1c7eafa7fef89cbc7206e8756523a636106b7dcf951b1d95fb62b80d0a54a",
+        "assets/source_archive/act2_travel_batch4/debt_sheet.webp": "c4fbfcf7f0e77ddc941505d1255dea03fce38ac99573ff5f67be9ed1cd296c51",
+        "assets/source_archive/act2_travel_batch4/market_plate.webp": "126159721f6bb929129eb63381d8f6704c0cde6125911ee4902170883208400b",
+        "assets/source_archive/act2_travel_batch4/market_sheet.webp": "8a2e6b14946401a79a90d869862828b1b9b75f3333d07d5295e7dbdfe0e5a9cc",
+        "assets/source_archive/act2_travel_batch4/tools_plate.webp": "0638d5543bed47ce91e5ddcb87405892991fc9b1e11d07d8b9601c6b16ec3f83",
+        "assets/source_archive/act2_travel_batch4/tools_sheet.webp": "592a7aa8871d3021d058a2d93c00c21898f7f6042951785e7f7ed5628edddf9f",
+        "docs/qa/act2_travel_batch4/composition_review.jpg": "0ea5d8073ce4b20a167c837aec3f69269bb487945b4fafcba5595e5824fe18ab"
+      }
     }
   ],
   "release": {

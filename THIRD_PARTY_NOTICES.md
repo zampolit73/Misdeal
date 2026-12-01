@@ -228,3 +228,6 @@ Misdeal project / OpenAI ImageGen, 2026-12-01. Original three backgrounds and fi
 
 ### Travel II Batch 3 · Forest
 Original project ImageGen artwork based on exact internal approved card art #16/#20/#21; lossless original plates and alpha sheets, derived runtime crops and QA composite. Existing Misdeal purse and living cels reused. Provenance: `docs/qa/act2_travel_batch3/README.md`, exact SHA-256 in `THIRD_PARTY_ASSETS.json`. Commercial release review pending.
+
+### Travel II Batch 4 · Roadside trade (act2-travel-batch4)
+Original Misdeal project / OpenAI ImageGen art, 2026-12-01, based only on registered internal #23/#25/#26 art. Six original lossless plates/sheets, derived alpha cels and QA composite; approved iron/purse and HD hero assets reused. Provenance: `docs/qa/act2_travel_batch4/README.md`; exact SHA-256 in `THIRD_PARTY_ASSETS.json`. PROJECT-ORIGIN, commercial release review pending.

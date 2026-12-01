@@ -1,3 +1,7 @@
+## Акт II · Cinematic Travel II — Batch 4 торговый кандидат
+
+`assets/pixel/travel/act2_batch4/`: 3 empty plate 1280×720 + 16 alpha cels, шесть lossless источников `assets/source_archive/act2_travel_batch4/` по точным внутренним картам №23/25/26. Прежние железо/кошель и HD hero cels переиспользованы. [Source and QA](qa/act2_travel_batch4/README.md). Native review open; original cards unchanged.
+
 ## Акт II · Cinematic Travel II — Batch 3 лесной кандидат
 
 `assets/pixel/travel/act2_batch3/`: 3 plate 1280×720 + 18 alpha cels, 6 intact lossless originals in `assets/source_archive/act2_travel_batch3/`; exact refs #16/#20/#21; reused approved purse and HD living poses. [Source and QA](qa/act2_travel_batch3/README.md). Native review open; original cards unchanged.

@@ -1,0 +1,548 @@
+{
+  "act2_debt_board": {
+    "folder": "debt",
+    "npc_foot": [
+      433,
+      612
+    ],
+    "npc_height": 208,
+    "side": 1,
+    "stop": [
+      716,
+      612
+    ],
+    "gap": 173,
+    "clear": 610,
+    "road_y": 622,
+    "tone": [
+      0.93,
+      0.9,
+      0.85
+    ],
+    "layers": {
+      "scribe": {
+        "files": [
+          "scribe_sit.webp",
+          "scribe_offer.webp"
+        ],
+        "at": [
+          429,
+          611
+        ],
+        "height": 208,
+        "depth": 614,
+        "actor": true,
+        "pose_heights": [
+          164,
+          208
+        ]
+      },
+      "family": {
+        "files": [
+          "family_wait.webp",
+          "family_relief.webp"
+        ],
+        "at": [
+          183,
+          637
+        ],
+        "height": 207,
+        "depth": 637,
+        "actor": true,
+        "pose_heights": [
+          207,
+          207
+        ]
+      },
+      "copy": {
+        "files": [
+          "parchment.webp"
+        ],
+        "at": [
+          423,
+          466
+        ],
+        "height": 23,
+        "depth": 640,
+        "hidden": true
+      },
+      "purse": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch1/ruts/cel_5.webp"
+        ],
+        "at": [
+          629,
+          485
+        ],
+        "height": 22,
+        "depth": 641,
+        "hidden": true
+      }
+    },
+    "branches": {
+      "list": {
+        "scribe": [
+          [
+            3.3,
+            1
+          ],
+          [
+            4.35,
+            0
+          ]
+        ],
+        "copy": [
+          [
+            4.35,
+            0,
+            518,
+            470,
+            true
+          ],
+          [
+            5.15,
+            0,
+            645,
+            514,
+            true
+          ],
+          [
+            5.4,
+            0,
+            645,
+            514,
+            false
+          ]
+        ]
+      },
+      "redeem": {
+        "scribe": [
+          [
+            3.25,
+            1
+          ],
+          [
+            4.55,
+            0
+          ]
+        ],
+        "purse": [
+          [
+            3.4,
+            0,
+            645,
+            515,
+            true
+          ],
+          [
+            4.07,
+            0,
+            516,
+            470,
+            true
+          ],
+          [
+            4.5,
+            0,
+            516,
+            470,
+            false
+          ]
+        ],
+        "family": [
+          [
+            4.5,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "act2_marked_contractor": {
+    "folder": "tools",
+    "npc_foot": [
+      527,
+      552
+    ],
+    "npc_height": 181,
+    "side": 1,
+    "stop": [
+      834,
+      577
+    ],
+    "gap": 154,
+    "clear": 705,
+    "road_y": 583,
+    "tone": [
+      0.93,
+      0.9,
+      0.85
+    ],
+    "layers": {
+      "foreman": {
+        "files": [
+          "foreman_idle.webp",
+          "foreman_accept.webp"
+        ],
+        "at": [
+          527,
+          552
+        ],
+        "height": 181,
+        "depth": 554,
+        "actor": true,
+        "pose_heights": [
+          181,
+          181
+        ]
+      },
+      "contractor": {
+        "files": [
+          "contractor_idle.webp",
+          "contractor_tools.webp"
+        ],
+        "at": [
+          661,
+          551
+        ],
+        "height": 181,
+        "depth": 556,
+        "actor": true,
+        "pose_heights": [
+          181,
+          172
+        ]
+      },
+      "tools": {
+        "files": [
+          "tools.webp"
+        ],
+        "at": [
+          477,
+          275
+        ],
+        "height": 98,
+        "depth": 559,
+        "hidden": false
+      },
+      "iron": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch1/smith/cel_5.webp"
+        ],
+        "at": [
+          629,
+          485
+        ],
+        "height": 27,
+        "depth": 641,
+        "hidden": true
+      },
+      "purse": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch1/ruts/cel_5.webp"
+        ],
+        "at": [
+          629,
+          485
+        ],
+        "height": 22,
+        "depth": 641,
+        "hidden": true
+      }
+    },
+    "branches": {
+      "tools": {
+        "purse": [
+          [
+            3.4,
+            0,
+            750,
+            481,
+            true
+          ],
+          [
+            4.07,
+            0,
+            640,
+            445,
+            true
+          ],
+          [
+            4.5,
+            0,
+            640,
+            445,
+            false
+          ]
+        ],
+        "contractor": [
+          [
+            4.2,
+            1
+          ],
+          [
+            5.2,
+            0
+          ]
+        ],
+        "foreman": [
+          [
+            4.25,
+            1
+          ],
+          [
+            5.5,
+            0
+          ]
+        ],
+        "tools": [
+          [
+            4.2,
+            0,
+            477,
+            275,
+            false
+          ],
+          [
+            5.2,
+            0,
+            596,
+            555,
+            true
+          ]
+        ]
+      },
+      "supplies": {
+        "foreman": [
+          [
+            3.3,
+            1
+          ],
+          [
+            5.4,
+            0
+          ]
+        ],
+        "iron": [
+          [
+            3.45,
+            0,
+            750,
+            482,
+            true
+          ],
+          [
+            4.3,
+            0,
+            598,
+            422,
+            true
+          ],
+          [
+            5.25,
+            0,
+            580,
+            550,
+            true
+          ]
+        ]
+      },
+      "pass": {}
+    }
+  },
+  "act2_salt_for_flour": {
+    "folder": "market",
+    "npc_foot": [
+      568,
+      556
+    ],
+    "npc_height": 181,
+    "side": 1,
+    "stop": [
+      806,
+      574
+    ],
+    "gap": 155,
+    "clear": 684,
+    "road_y": 582,
+    "tone": [
+      0.93,
+      0.9,
+      0.85
+    ],
+    "layers": {
+      "merchant": {
+        "files": [
+          "merchant_idle.webp",
+          "merchant_food.webp",
+          "merchant_gear.webp"
+        ],
+        "at": [
+          568,
+          556
+        ],
+        "height": 181,
+        "depth": 558,
+        "actor": true,
+        "pose_heights": [
+          181,
+          165,
+          181
+        ]
+      },
+      "stock": {
+        "files": [
+          "stock.webp"
+        ],
+        "at": [
+          308,
+          412
+        ],
+        "height": 79,
+        "depth": 556,
+        "hidden": false
+      },
+      "food": {
+        "files": [
+          "food.webp"
+        ],
+        "at": [
+          470,
+          394
+        ],
+        "height": 48,
+        "depth": 556,
+        "hidden": false
+      },
+      "talisman": {
+        "files": [
+          "talisman.webp"
+        ],
+        "at": [
+          648,
+          448
+        ],
+        "height": 30,
+        "depth": 641,
+        "hidden": true
+      },
+      "purse": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch1/ruts/cel_5.webp"
+        ],
+        "at": [
+          629,
+          485
+        ],
+        "height": 22,
+        "depth": 641,
+        "hidden": true
+      }
+    },
+    "branches": {
+      "food": {
+        "purse": [
+          [
+            3.4,
+            0,
+            724,
+            480,
+            true
+          ],
+          [
+            4.07,
+            0,
+            630,
+            440,
+            true
+          ],
+          [
+            4.5,
+            0,
+            630,
+            440,
+            false
+          ]
+        ],
+        "merchant": [
+          [
+            4.2,
+            1
+          ],
+          [
+            4.65,
+            0
+          ]
+        ],
+        "food": [
+          [
+            4.2,
+            0,
+            470,
+            394,
+            false
+          ]
+        ]
+      },
+      "gear": {
+        "purse": [
+          [
+            3.4,
+            0,
+            724,
+            480,
+            true
+          ],
+          [
+            4.07,
+            0,
+            630,
+            440,
+            true
+          ],
+          [
+            4.5,
+            0,
+            630,
+            440,
+            false
+          ]
+        ],
+        "merchant": [
+          [
+            4.2,
+            2
+          ],
+          [
+            4.65,
+            0
+          ]
+        ],
+        "talisman": [
+          [
+            4.65,
+            0,
+            650,
+            433,
+            true
+          ],
+          [
+            5.3,
+            0,
+            724,
+            484,
+            true
+          ],
+          [
+            5.5,
+            0,
+            724,
+            484,
+            false
+          ]
+        ]
+      },
+      "pass": {}
+    }
+  }
+}
