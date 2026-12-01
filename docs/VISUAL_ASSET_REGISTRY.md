@@ -1,3 +1,7 @@
+## Акт II · Cinematic Travel II — Batch 8 ранняя дорога
+
+`assets/pixel/travel/act2_batch8/`: две чистые plate 1280×720 + девять независимых alpha cels, четыре lossless источника `assets/source_archive/act2_travel_batch8/`; точный №5 и действующее лицо №6 gateway art, точный прошлый empty-hand Gart и кошель переиспользованы. Калибровка по колесу и дверному проёму, реальные ящики для props, branch-only семейная передача. [QA и композиции](qa/act2_travel_batch8/README.md). Изолированный F6, native review open, карты не менялись.
+
 ## Акт II · Cinematic Travel II — Batch 7 кандидат у ворот
 
 `assets/pixel/travel/act2_batch7/`: четыре 1280×720 plate + 24 независимых alpha cels; восемь lossless оригиналов в `assets/source_archive/act2_travel_batch7/`; точные внутренние источники №40/41/42/45. 2 несоответствующих cels ночлежки не задействованы; прежние тележка, кошель и living HD poses переиспользованы. Калибровка от геометрии, foreground, реальные branch-only props. [QA, briefs, композиции](qa/act2_travel_batch7/README.md). Отдельный F6 сохранён; точные десять исходов подключены к полной тестовой F6, native review open, карты не менялись.

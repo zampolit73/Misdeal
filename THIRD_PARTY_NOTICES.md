@@ -231,3 +231,6 @@ Original project ImageGen artwork based on exact internal approved card art #16/
 
 ### Travel II Batch 4 · Roadside trade (act2-travel-batch4)
 Original Misdeal project / OpenAI ImageGen art, 2026-12-01, based only on registered internal #23/#25/#26 art. Six original lossless plates/sheets, derived alpha cels and QA composite; approved iron/purse and HD hero assets reused. Provenance: `docs/qa/act2_travel_batch4/README.md`; exact SHA-256 in `THIRD_PARTY_ASSETS.json`. PROJECT-ORIGIN, commercial release review pending.
+
+### Travel II Batch 8 · Early road (act2-travel-batch8)
+Original Misdeal project / OpenAI ImageGen, 2026-12-01, exact approved #5 and #6 internal art and earlier Gart pose reference. Four lossless originals, two runtime plates, nine alpha cels and QA composite, prior exact Gart pose/purse/HD heroes reused. PROJECT-ORIGIN; [provenance and QA](docs/qa/act2_travel_batch8/README.md). Commercial release audit outstanding.

@@ -1,3 +1,8 @@
+## 2026-12-01 — Act II Travel batch 8 early road F6
+
+- Added two calibrated original clean concept plates, nine independent alpha cels, and five actual #5/#6 outcomes. Reuse the exact earlier empty-hand Gart pose and purse; physical crate anchors, working wheelwright, bread offer and paid family handover. No floating bread on the hero shield or flying purse; no claim of complete physical repair/hero eating animation.
+- Godot 4.7.2: 8317/8317 isolated (35 cases), Batch 7 deck 843/843; 35 static CPU compositions (15 selected), license 576/576 with no errors. Standalone F6 only, native review and integration open. No card art, Act I, campaign, combat, balance, rule or save changes.
+
 ## 2026-12-01 — Act II Travel batch 7 deck integration
 
 - Route ten exact gate-approach outcomes (#40/#41/#42/#45) through the existing presentation-only player after the single successful event resolve. Full F6: 22 cinematic locations / 58 outcomes. Keep all original plates, cels, calibrated scale and standalone F6 unchanged.

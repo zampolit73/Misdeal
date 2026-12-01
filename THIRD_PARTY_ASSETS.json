@@ -1989,6 +1989,39 @@
         "assets/source_archive/act2_travel_batch7/wagon_sheet.webp": "10aea5e5d52ceeb00ad49f3c913aefd37440a06d6d5ad85a24dbe963d7875fcd",
         "docs/qa/act2_travel_batch7/composition_review.jpg": "02f7f8dfaf09b73deb3bca9d3461f98658ea0ad379346ab96c8f2cc398529d92"
       }
+    },
+    {
+      "id": "act2-travel-batch8",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Travel II Batch 8 original art from exact internal refs at 8ad8dc1e9df78dc0c38feeacdf147e5118779f6b",
+      "obtained_on": "2026-12-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generation from registered internal card and exact earlier Gart actor only; briefs and lossless originals, reproducible crops. Approved prior Gart pose, purse and HD hero poses reused. No external intake; commercial release rights audit remains outstanding.",
+      "evidence": "docs/qa/act2_travel_batch8/README.md",
+      "files": {
+        "assets/pixel/travel/act2_batch8/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/pixel/travel/act2_batch8/bread/family_bread.webp": "7b1652d13900590478dd96a958b13ef6d08478270f02e733a90af02a3a0c0bf0",
+        "assets/pixel/travel/act2_batch8/bread/family_wait.webp": "ee7886795fc388e9399e9535144fd15fd2528e2b040f83e8705fc1eec7157b1c",
+        "assets/pixel/travel/act2_batch8/bread/gart_extend.webp": "6b81b5b647e3c323fcb18891bef52fc51e070bf56bb34a910bb29e3baa69dd22",
+        "assets/pixel/travel/act2_batch8/bread/gart_loaf.webp": "c0736afc79ac01cc8888cca575092afde1ff8eeb26caae394037b740b0d5458a",
+        "assets/pixel/travel/act2_batch8/bread/loaf.webp": "3f258093189db2759998adad3672f3662a79afc0486439dd65d83d0489b52548",
+        "assets/pixel/travel/act2_batch8/bread/plate.webp": "1c6f767872972ebab18ebce333c7ef025c6ae15119647ef1f0167ea21a8267b9",
+        "assets/pixel/travel/act2_batch8/wheel/coins.webp": "b29b6b3844db575b6d72e58dce203d11916795481045c06da184a555ff3bf96a",
+        "assets/pixel/travel/act2_batch8/wheel/plate.webp": "e379f8553e1e6500705b4b7246daf5894541a5fdbbe42cbdbe4987276d225d8b",
+        "assets/pixel/travel/act2_batch8/wheel/wright_crouch.webp": "e857c579ea4eb433ac02c50760400fab931c1768d346a26342c1eb1c221f8c97",
+        "assets/pixel/travel/act2_batch8/wheel/wright_idle.webp": "805156f2b7b8e89a92f6a634119b320ba85ee2e37162b9f7ddace72464f73b8f",
+        "assets/pixel/travel/act2_batch8/wheel/wright_reach.webp": "dfe7cc78b58b48c275b57f90966bb5d07b5b979b5cca5809993f4a996bf20e4b",
+        "assets/source_archive/act2_travel_batch8/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/act2_travel_batch8/bread_plate.webp": "410f52658308dce172e5ef78f5e7ca3a934bbcb299cfb36a74e51235f180d013",
+        "assets/source_archive/act2_travel_batch8/bread_sheet.webp": "b30e10da7d1718b56ccaca7b670d397ec6b5766e6d853e278438bf21e1938d59",
+        "assets/source_archive/act2_travel_batch8/wheel_plate.webp": "11d261910b43a1431d0c76b00284fe3fc252b7734080656e4d832430a0f4c76c",
+        "assets/source_archive/act2_travel_batch8/wheel_sheet.webp": "6e262050ffe742c5c43be6aadb778e0a8b61155e16d46b3ba9f3c1bfdcd6b57c",
+        "docs/qa/act2_travel_batch8/composition_review.jpg": "1d29803ef04c6b38c25270898c74867364bcd323eea639e7205008cd989ad01d"
+      }
     }
   ],
   "release": {

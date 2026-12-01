@@ -1,0 +1,344 @@
+{
+  "act2_wheel_wager": {
+    "folder": "wheel",
+    "scale_reference": {
+      "kind": "attached wagon wheel, diameter",
+      "px": 130,
+      "metres": 1.3,
+      "floor_y": 491,
+      "depth_slope": 0.43
+    },
+    "npc_foot": [
+      465,
+      527
+    ],
+    "npc_height": 195.48,
+    "side": 1,
+    "stop": [
+      751,
+      583
+    ],
+    "gap": 171,
+    "road_y": 597,
+    "clear": 600,
+    "rank_depth": -27,
+    "tone": [
+      0.95,
+      0.9,
+      0.83
+    ],
+    "layers": {
+      "wright": {
+        "files": [
+          "wright_idle.webp",
+          "wright_reach.webp",
+          "wright_crouch.webp"
+        ],
+        "at": [
+          465,
+          527
+        ],
+        "height": 195.48,
+        "depth": 529,
+        "actor": true,
+        "pose_heights": [
+          195.48,
+          184.984,
+          135.458
+        ]
+      },
+      "coins": {
+        "files": [
+          "coins.webp"
+        ],
+        "at": [
+          564,
+          454
+        ],
+        "height": 13,
+        "depth": 541,
+        "hidden": true
+      }
+    },
+    "branches": {
+      "wager": {
+        "wright": [
+          [
+            3.3,
+            1
+          ],
+          [
+            4.5,
+            2
+          ],
+          [
+            5.6,
+            0
+          ]
+        ],
+        "coins": [
+          [
+            3.3,
+            0,
+            564,
+            454,
+            true
+          ],
+          [
+            4.5,
+            0,
+            564,
+            454,
+            false
+          ]
+        ]
+      },
+      "refuse": {}
+    },
+    "foreground_parts": [
+      {
+        "name": "ToolCrateFront",
+        "depth": 540,
+        "polygon": [
+          [
+            516,
+            453
+          ],
+          [
+            627,
+            462
+          ],
+          [
+            627,
+            509
+          ],
+          [
+            519,
+            510
+          ]
+        ]
+      }
+    ]
+  },
+  "act2_bread_with_crown": {
+    "folder": "bread",
+    "scale_reference": {
+      "kind": "mill doorway, lintel to threshold",
+      "px": 190,
+      "metres": 2.1,
+      "floor_y": 450,
+      "depth_slope": 0.4
+    },
+    "npc_foot": [
+      465,
+      550
+    ],
+    "npc_height": 202.857,
+    "side": 1,
+    "stop": [
+      770,
+      579
+    ],
+    "gap": 165,
+    "road_y": 601,
+    "clear": 650,
+    "rank_depth": -27,
+    "tone": [
+      0.95,
+      0.91,
+      0.85
+    ],
+    "layers": {
+      "gart": {
+        "files": [
+          "gart_loaf.webp",
+          "gart_extend.webp",
+          "res://assets/pixel/travel/act2_batch7/gart/gart_offer.webp"
+        ],
+        "at": [
+          465,
+          550
+        ],
+        "height": 202.857,
+        "depth": 552,
+        "actor": true,
+        "ground_track": true
+      },
+      "family": {
+        "files": [
+          "family_wait.webp",
+          "family_bread.webp"
+        ],
+        "at": [
+          604,
+          550
+        ],
+        "height": 202.857,
+        "depth": 552,
+        "actor": true,
+        "ground_track": true
+      },
+      "purse": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch1/ruts/cel_5.webp"
+        ],
+        "at": [
+          704,
+          405
+        ],
+        "height": 24,
+        "depth": 680,
+        "hidden": true
+      },
+      "loaf": {
+        "files": [
+          "loaf.webp"
+        ],
+        "at": [
+          684,
+          409
+        ],
+        "height": 22,
+        "depth": 680,
+        "hidden": true
+      }
+    },
+    "branches": {
+      "take_ration": {
+        "gart": [
+          [
+            0,
+            0,
+            580,
+            550,
+            true
+          ],
+          [
+            3.3,
+            1,
+            580,
+            550,
+            true
+          ],
+          [
+            4.0,
+            2,
+            580,
+            550,
+            true
+          ]
+        ],
+        "family": [
+          [
+            0,
+            0,
+            312,
+            540,
+            true
+          ]
+        ],
+        "loaf": [
+          [
+            4.0,
+            0,
+            684,
+            409,
+            true
+          ],
+          [
+            5.2,
+            0,
+            684,
+            409,
+            false
+          ]
+        ]
+      },
+      "pay_for_family": {
+        "gart": [
+          [
+            3.3,
+            0
+          ],
+          [
+            4.1,
+            1
+          ],
+          [
+            4.8,
+            2
+          ]
+        ],
+        "family": [
+          [
+            4.8,
+            1
+          ]
+        ],
+        "purse": [
+          [
+            3.3,
+            0,
+            704,
+            405,
+            true
+          ],
+          [
+            4.1,
+            0,
+            704,
+            405,
+            false
+          ]
+        ]
+      },
+      "leave": {}
+    },
+    "foreground_parts": [
+      {
+        "name": "BreadCounterFront",
+        "depth": 508,
+        "polygon": [
+          [
+            8,
+            405
+          ],
+          [
+            266,
+            405
+          ],
+          [
+            267,
+            495
+          ],
+          [
+            10,
+            499
+          ]
+        ]
+      },
+      {
+        "name": "GrainCrateFront",
+        "depth": 490,
+        "polygon": [
+          [
+            653,
+            405
+          ],
+          [
+            735,
+            402
+          ],
+          [
+            733,
+            467
+          ],
+          [
+            653,
+            472
+          ]
+        ]
+      }
+    ]
+  }
+}
