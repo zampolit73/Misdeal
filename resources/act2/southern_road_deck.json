@@ -233,6 +233,8 @@
     "options": [
       {
         "id": "restore",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_silent_millstone/restore.webp",
+        "choice_preview": "Оплатить работу мастеров. Мельница снова сможет молоть зерно.",
         "label": "Помочь запустить жернов",
         "gold": -8,
         "flags": [
@@ -241,6 +243,8 @@
       },
       {
         "id": "restore_iron",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_silent_millstone/restore_iron.webp",
+        "choice_preview": "Починить мельницу с помощью железа, оставленного дорожным мастерам.",
         "label": "Пустить в дело железо кузнеца",
         "requires": [
           "repair_iron"
@@ -251,12 +255,16 @@
       },
       {
         "id": "buy",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_silent_millstone/buy.webp",
+        "choice_preview": "Запастись пайком у мельницы и продолжить путь.",
         "label": "Купить паёк и продолжить",
         "gold": -4,
         "heal": 12
       },
       {
         "id": "pass",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_silent_millstone/pass.webp",
+        "choice_preview": "Уйти без пайка. Жернов останется неподвижным.",
         "label": "Пройти дальше"
       }
     ]
@@ -348,6 +356,8 @@
     "options": [
       {
         "id": "share",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_forest_share/share.webp",
+        "choice_preview": "Раздать зерно жителям лесного поселения.",
         "label": "Помочь раздать мешки",
         "flags": [
           "villagers_fed"
@@ -355,6 +365,8 @@
       },
       {
         "id": "reserve",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_forest_share/reserve.webp",
+        "choice_preview": "Оставить отдельный запас зерна возчикам.",
         "label": "Выкупить долю для возчиков",
         "gold": -6,
         "flags": [
@@ -419,12 +431,16 @@
     "options": [
       {
         "id": "rest",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_hunter_shelter/rest.webp",
+        "choice_preview": "Передохнуть и дать отряду время на перевязку.",
         "label": "Отдохнуть под навесом",
         "gold": -6,
         "heal": 17
       },
       {
         "id": "shelter",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_hunter_shelter/shelter.webp",
+        "choice_preview": "Освободить сухое место под навесом для семьи.",
         "label": "Оставить укрытие семье",
         "flags": [
           "shelter_open"
@@ -442,6 +458,8 @@
     "options": [
       {
         "id": "escort",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_no_banners_fire/escort.webp",
+        "choice_preview": "Беглецы получат припасы и покинут стоянку. Отряд найдёт проводника.",
         "label": "Дать припасы беглецам",
         "gold": -7,
         "flags": [
@@ -451,6 +469,8 @@
       },
       {
         "id": "hire",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_no_banners_fire/hire.webp",
+        "choice_preview": "Договориться с беглецами, чтобы они показали дорогу.",
         "label": "Нанять проводников",
         "gold": -4,
         "flags": [
@@ -459,6 +479,8 @@
       },
       {
         "id": "pass",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_no_banners_fire/pass.webp",
+        "choice_preview": "Не заключать сделку. Беглецы останутся у огня.",
         "label": "Оставить их у костра"
       }
     ]
@@ -487,6 +509,8 @@
     "options": [
       {
         "id": "list",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_debt_board/list.webp",
+        "choice_preview": "Сохранить список должников, чтобы предъявить его при споре о поборах.",
         "label": "Переписать список поборов",
         "flags": [
           "debt_list"
@@ -494,6 +518,8 @@
       },
       {
         "id": "redeem",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_debt_board/redeem.webp",
+        "choice_preview": "Погасить долг семьи и освободить её от взыскания.",
         "label": "Выкупить долг семьи",
         "gold": -9,
         "flags": [

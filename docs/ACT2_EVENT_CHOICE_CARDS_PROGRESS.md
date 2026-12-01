@@ -16,12 +16,12 @@ F5: победа в I акте → «На Южную дорогу» → разд
 | 7 | Посевной мешок | [save_seed](../assets/pixel/events/act2/choices/act2_seed_sack/save_seed.webp) — Выкупить зерно для посева / [rations](../assets/pixel/events/act2/choices/act2_seed_sack/rations.webp) — Взять немного провизии | В игре |
 | 9 | Подкова на двери | [repair](../assets/pixel/events/act2/choices/act2_horseshoe_on_door/repair.webp) — Починить снаряжение / [iron](../assets/pixel/events/act2/choices/act2_horseshoe_on_door/iron.webp) — Оставить железо дорожным мастерам | В игре |
 | 10 | Чужая койка | [rest](../assets/pixel/events/act2/choices/act2_borrowed_bed/rest.webp) — Заплатить за лечение / [help](../assets/pixel/events/act2/choices/act2_borrowed_bed/help.webp) — Помочь с перевозкой раненого | В игре |
-| 11 | Жернов в тишине | `restore` — Помочь запустить жернов / `restore_iron` — Пустить в дело железо кузнеца / `buy` — Купить паёк и продолжить / `pass` — Пройти дальше | Ожидает |
+| 11 | Жернов в тишине | [restore](../assets/pixel/events/act2/choices/act2_silent_millstone/restore.webp) — Помочь запустить жернов / [restore_iron](../assets/pixel/events/act2/choices/act2_silent_millstone/restore_iron.webp) — Пустить в дело железо кузнеца / [buy](../assets/pixel/events/act2/choices/act2_silent_millstone/buy.webp) — Купить паёк и продолжить / [pass](../assets/pixel/events/act2/choices/act2_silent_millstone/pass.webp) — Пройти дальше | В игре |
 | 14 | Рыбачья коптильня | [meal](../assets/pixel/events/act2/choices/act2_fisher_smokehouse/meal.webp) — Купить припасы / [boat](../assets/pixel/events/act2/choices/act2_fisher_smokehouse/boat.webp) — Нанять лодку / [pass](../assets/pixel/events/act2/choices/act2_fisher_smokehouse/pass.webp) — Пройти мимо | В игре |
-| 16 | Лесная доля | `share` — Помочь раздать мешки / `reserve` — Выкупить долю для возчиков | Ожидает |
-| 20 | Охотничий навес | `rest` — Отдохнуть под навесом / `shelter` — Оставить укрытие семье | Ожидает |
-| 21 | Костёр без знамён | `escort` — Дать припасы беглецам / `hire` — Нанять проводников / `pass` — Оставить их у костра | Ожидает |
-| 23 | Долговая доска | `list` — Переписать список поборов / `redeem` — Выкупить долг семьи | Ожидает |
+| 16 | Лесная доля | [share](../assets/pixel/events/act2/choices/act2_forest_share/share.webp) — Помочь раздать мешки / [reserve](../assets/pixel/events/act2/choices/act2_forest_share/reserve.webp) — Выкупить долю для возчиков | В игре |
+| 20 | Охотничий навес | [rest](../assets/pixel/events/act2/choices/act2_hunter_shelter/rest.webp) — Отдохнуть под навесом / [shelter](../assets/pixel/events/act2/choices/act2_hunter_shelter/shelter.webp) — Оставить укрытие семье | В игре |
+| 21 | Костёр без знамён | [escort](../assets/pixel/events/act2/choices/act2_no_banners_fire/escort.webp) — Дать припасы беглецам / [hire](../assets/pixel/events/act2/choices/act2_no_banners_fire/hire.webp) — Нанять проводников / [pass](../assets/pixel/events/act2/choices/act2_no_banners_fire/pass.webp) — Оставить их у костра | В игре |
+| 23 | Долговая доска | [list](../assets/pixel/events/act2/choices/act2_debt_board/list.webp) — Переписать список поборов / [redeem](../assets/pixel/events/act2/choices/act2_debt_board/redeem.webp) — Выкупить долг семьи | В игре |
 | 25 | Подрядчик с клеймом | `tools` — Выкупить инструменты / `supplies` — Отдать железо кузнеца / `pass` — Пройти мимо | Ожидает |
 | 26 | Соль за муку | `food` — Купить провизию / `gear` — Купить защитный талисман / `pass` — Оставить золото | Ожидает |
 | 27 | Хлебная ведомость | `check` — Сверить ведомость / `wagons` — Нанять подводы / `leave` — Пройти мимо | Ожидает |
@@ -41,6 +41,8 @@ F5: победа в I акте → «На Южную дорогу» → разд
 
 - Пакет 2. Godot 4.7.2 headless: 408/408 по всем опубликованным вариантам. Проверены обрезка иллюстраций, читаемость, цена лечения и найма лодки, фокус и недоступность платных вариантов. [Референсы и запросы](provenance/act2-event-choice-b2.json).
 
+- Пакет 3. Godot 4.7.2 headless: 717/717 по всем опубликованным вариантам. Проверены раскладка четырёх карт, текст в узкой рамке и оба состояния решения с кузнечным железом. [Референсы и запросы](provenance/act2-event-choice-b3.json).
+
 ## Продолжение
 
-В игре **7/24 событий, 16/63 карточек**. Следующий пакет — события № 11, 16, 20, 21. Ожидают событий: 17.
+В игре **12/24 событий, 29/63 карточек**. Следующий пакет — события № 25, 26, 27, 28. Ожидают событий: 12.

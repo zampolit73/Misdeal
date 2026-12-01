@@ -43,6 +43,19 @@ func _run() -> void:
 			await process_frame
 			await process_frame
 			_inspect(deck, event, gold)
+		for option in event.options:
+			if not option.has("requires"):
+				continue
+			var name := "EventChoices/%s" % option.id
+			var button := deck.screen.get_node(name) as Button
+			_check(button.disabled, "missing road resource or fact locks " + option.id)
+			for fact in option.requires:
+				deck.route.facts[fact] = true
+			deck._show_card()
+			button = deck.screen.get_node(name) as Button
+			_check(not button.disabled, "supplied road resource or fact unlocks " + option.id)
+			deck.route.facts.clear()
+			deck._show_card()
 
 	# Drive keyboard confirmation through a real focused Button, then the real Travel route.
 	# The opening event is in the first published packet and has one blocked choice at zero gold.

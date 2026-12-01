@@ -218,6 +218,34 @@
   ],
   "new_resources": [
     {
+      "id": "act2-event-choice-b3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Act II Event Choice Cards 1.0 / b3",
+      "obtained_on": "2026-12-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generated paintings using only project-internal Act I style and existing approved Act II location/character references. No external image intake. Output and commercial-release review follow the project policy.",
+      "evidence": "docs/ACT2_EVENT_CHOICE_CARDS_PROGRESS.md",
+      "files": {
+        "assets/pixel/events/act2/choices/act2_silent_millstone/restore.webp": "df77dcd0f184f6405dda5589b31ec5a960f81ac74da5077ae0ffef69484272e2",
+        "assets/pixel/events/act2/choices/act2_silent_millstone/restore_iron.webp": "26afe710861a888f749984572e87879ce0978d952b6f7f1c084e8ea48878e72c",
+        "assets/pixel/events/act2/choices/act2_silent_millstone/buy.webp": "5f4856fbacbafea421d3a81860c6211d39984ee831efb33c72aecc130401ea4c",
+        "assets/pixel/events/act2/choices/act2_silent_millstone/pass.webp": "b8ba7934e7b3d8620d7f6099b6fecb0f28caeff52565b898700f91acabb4ce13",
+        "assets/pixel/events/act2/choices/act2_forest_share/share.webp": "b06158250d2ef74577f9ff72bb951f6a020fd37cb7d3dc3527389fb4b4c86f8e",
+        "assets/pixel/events/act2/choices/act2_forest_share/reserve.webp": "a2db9938e80a5c7668a058f98ad389e487445cc27737313ae36e9a3e17e1d3a0",
+        "assets/pixel/events/act2/choices/act2_hunter_shelter/rest.webp": "82cec9ee1fea49408d30a34962a2cc16959d0b29406c7f458b6643da763ec43d",
+        "assets/pixel/events/act2/choices/act2_hunter_shelter/shelter.webp": "91565b0afe034224ae746c936149d4c04bab6b57b44cd47a5b053c966ea8312f",
+        "assets/pixel/events/act2/choices/act2_no_banners_fire/escort.webp": "3d92f8b8061e554f72a121d166e59fa8c96e0d1aa03bd737060060b90e01ff31",
+        "assets/pixel/events/act2/choices/act2_no_banners_fire/hire.webp": "1b4dd882ebf65077642b9a7b16c32fb81dfd1ba5f874771ec5cbe3523c678fc5",
+        "assets/pixel/events/act2/choices/act2_no_banners_fire/pass.webp": "899facaab36bb6a83010cdc4b801ae9efe3d632844d17b7dc46ea8e35c638d84",
+        "assets/pixel/events/act2/choices/act2_debt_board/list.webp": "54406e20a106f581b8637eed1a8ca21f8541ef270595b8295ee8b708fb8a066d",
+        "assets/pixel/events/act2/choices/act2_debt_board/redeem.webp": "888fd5ad88f734bc0e5ba4884cb2db36a782622b34eef0057d2ce983ef782d9e"
+      }
+    },
+    {
       "id": "act2-event-choice-b2",
       "status": "verified",
       "origin": "generated",

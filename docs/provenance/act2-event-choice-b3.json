@@ -1,0 +1,124 @@
+{
+  "batch": "b3",
+  "generator": "OpenAI ImageGen",
+  "reference_revision": "e45ddd0ef4263d17f328bdcdd7c6fc26737254e4",
+  "output": "Each authored row is cropped at its own edges, inset 3px vertically, center-fit to 576×256 using Lanczos, and stored as WebP quality 90. No external imagery.",
+  "entries": [
+    {
+      "event": "act2_silent_millstone",
+      "top_to_bottom": [
+        "restore",
+        "restore_iron",
+        "buy",
+        "pass"
+      ],
+      "prompt": "Produce one Misdeal game production art proof sheet of 4 distinct landscapes. Exact layout: one vertical column from top to bottom with 4 equal-height strictly horizontal rows. The rows touch along straight knife-cut horizontal edges. Wide action panel per row. Portrait canvas. The first reference sets the precise medieval location and cast, the second is exact approved Act I technique: fine textured pixel-painted dark fantasy, muted earth, muted amber, no decorative noise, proportions true to life. Leave no blank space, no writing, no frames, no borders, no tags, no UI. Each row forms a fully separate composition. Top to bottom: Row 1: At the mill, an artisan prepares a wooden winch to restart the millstone after payment, with a few coins visible on the workbench. Row 2: Close shot of reused dark iron from the roadside smith being seated into the mill axle, a smith's hammer and iron bracket are the focus. Row 3: In the mill doorway the traveler receives a humble travel ration in cloth, the old idle millstone visible behind them. Row 4: From the road, a traveler walks away past the idle mill toward the fields, empty-handed.",
+      "reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_silent_millstone.webp",
+        "assets/pixel/events/final_five/false_weights/choices/fair.webp"
+      ],
+      "source_sheet_sha256": "d0462a220b2f034f638aba17f321b109699380018f9a8051b83810fa1bd924ae",
+      "source_dimensions": [
+        1086,
+        1448
+      ],
+      "row_edges_y": [
+        0,
+        362,
+        724,
+        1086,
+        1448
+      ]
+    },
+    {
+      "event": "act2_forest_share",
+      "top_to_bottom": [
+        "share",
+        "reserve"
+      ],
+      "prompt": "Produce one Misdeal game production art proof sheet of 2 distinct landscapes. Exact layout: one vertical column from top to bottom with 2 equal-height strictly horizontal rows. Rows meet at straight horizontal edges, with no borders. Wide, edge-to-edge action panel per row; square canvas. The first reference sets the precise medieval location and cast. Optional middle reference locks the exact recurring character. The last reference sets only technique: fine-textured pixel-painted dark fantasy, restrained dark umber, muted amber, readable and realistic proportions. No writing, frames, decorative clutter, tags or UI. Each row is a fully separate composition. Keep key focal action in the central part of each row. Top to bottom: Row 1: Two villagers distribute humble grain sacks amongst adults at the existing forest clearing, one is passed over low plank counter. Row 2: A wooden cart waits at the same clearing; the traveler pays the villager beside one large sack separately set on the cart and tied with rope for the carters.",
+      "reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_forest_share.webp",
+        "assets/pixel/events/final_five/false_weights/choices/fair.webp"
+      ],
+      "source_sheet_sha256": "1e2e08e78344133166b31fdaaeb8431578b9ea12573348060e6f9d8dfb26f629",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "row_edges_y": [
+        0,
+        627,
+        1254
+      ]
+    },
+    {
+      "event": "act2_hunter_shelter",
+      "top_to_bottom": [
+        "rest",
+        "shelter"
+      ],
+      "prompt": "Produce one Misdeal game production art proof sheet of 2 distinct landscapes. Exact layout: one vertical column from top to bottom with 2 equal-height strictly horizontal rows. Rows meet at straight horizontal edges, with no borders. Wide, edge-to-edge action panel per row; square canvas. The first reference sets the precise medieval location and cast. Optional middle reference locks the exact recurring character. The last reference sets only technique: fine-textured pixel-painted dark fantasy, restrained dark umber, muted amber, readable and realistic proportions. No writing, frames, decorative clutter, tags or UI. Each row is a fully separate composition. Keep key focal action in the central part of each row. Top to bottom: Row 1: Tight interior of the existing shelter, a weary adult traveler on a rough bench unfastens his pack, warm hearth on one side and wet forest beyond. Row 2: From under the shelter ridge, a parent and a child in practical proportions step out of the rain onto dry floor while the traveler holds the latch and stands aside.",
+      "reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_hunter_shelter.webp",
+        "assets/pixel/events/final_five/false_weights/choices/fair.webp"
+      ],
+      "source_sheet_sha256": "f9de733b2887993dd2e4bef2b7d53c079dd59fb3527a49b0638588a4b902286e",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "row_edges_y": [
+        0,
+        627,
+        1254
+      ]
+    },
+    {
+      "event": "act2_no_banners_fire",
+      "top_to_bottom": [
+        "escort",
+        "hire",
+        "pass"
+      ],
+      "prompt": "Produce one Misdeal game production art proof sheet of 3 distinct landscapes. Exact layout: one vertical column from top to bottom with 3 equal-height strictly horizontal rows. Rows meet at straight horizontal edges, with no borders. Wide, edge-to-edge action panel per row; portrait canvas. The first reference sets the precise medieval location and cast. Optional middle reference locks the exact recurring character. The last reference sets only technique: fine-textured pixel-painted dark fantasy, restrained dark umber, muted amber, readable and realistic proportions. No writing, frames, decorative clutter, tags or UI. Each row is a fully separate composition. Keep key focal action in the central part of each row. Top to bottom: Row 1: At the same fire, a traveler hands a cloth bundle of provisions to the refugees. A road pack and quiet morning light suggest they can depart. Row 2: At the fire, a guide with a worn travelling coat points toward a real footpath while the traveler hands over payment, purposeful clear fingers and no map lettering. Row 3: People remain sitting by the same small fire while a traveler with a pack recedes on the forest track, composition led by the path.",
+      "reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_no_banners_fire.webp",
+        "assets/pixel/events/final_five/false_weights/choices/fair.webp"
+      ],
+      "source_sheet_sha256": "cc07a3696487d11bc2b97aee13abfddae59609f4def356e445ff0fb6809d0fda",
+      "source_dimensions": [
+        1024,
+        1536
+      ],
+      "row_edges_y": [
+        0,
+        512,
+        1024,
+        1536
+      ]
+    },
+    {
+      "event": "act2_debt_board",
+      "top_to_bottom": [
+        "list",
+        "redeem"
+      ],
+      "prompt": "Produce one Misdeal game production art proof sheet of 2 distinct landscapes. Exact layout: one vertical column from top to bottom with 2 equal-height strictly horizontal rows. Rows meet at straight horizontal edges, with no borders. Wide, edge-to-edge action panel per row; square canvas. The first reference sets the precise medieval location and cast. Optional middle reference locks the exact recurring character. The last reference sets only technique: fine-textured pixel-painted dark fantasy, restrained dark umber, muted amber, readable and realistic proportions. No writing, frames, decorative clutter, tags or UI. Each row is a fully separate composition. Keep key focal action in the central part of each row. Top to bottom: Row 1: Close rough plank board with indistinct paper tally marks, a traveler copies the account onto a dull blank-looking slip with charcoal; deliberate documentary action without legible marks. Row 2: By the same debt board, a collector accepts a small stack of gold on a ledge while a relieved parent and their child wait to move on.",
+      "reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_debt_board.webp",
+        "assets/pixel/events/final_five/false_weights/choices/fair.webp"
+      ],
+      "source_sheet_sha256": "fa3d847e90d84f796059730a8eb56f056139e9e6ee4481d5c5dbfecb1d45cfa9",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "row_edges_y": [
+        0,
+        627,
+        1254
+      ]
+    }
+  ]
+}
