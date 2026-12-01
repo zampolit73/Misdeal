@@ -35,6 +35,10 @@ F5: победа в I акте → «На Южную дорогу» → разд
 | 42 | Канат под мостом | [repair](../assets/pixel/events/act2/choices/act2_rope_under_bridge/repair.webp) — Оплатить недостающий настил / [crew](../assets/pixel/events/act2/choices/act2_rope_under_bridge/crew.webp) — Позвать дорожную бригаду / [path](../assets/pixel/events/act2/choices/act2_rope_under_bridge/path.webp) — Спросить о сухом проходе | В игре |
 | 45 | Последнее предложение Гарта | [evacuate](../assets/pixel/events/act2/choices/act2_gart_last_offer/evacuate.webp) — Нанять подводы для раненых / [stay](../assets/pixel/events/act2/choices/act2_gart_last_offer/stay.webp) — Остаться с людьми | В игре |
 
+## Визуальная правка персонажей
+
+Визуальная правка: из 22 иллюстраций выбора в 14 событиях удалены полускелет из «Неверной гири» и его узнаваемые детали. Сверены все 63 изображения и версии до/после; Godot 4.7.2 headless — 1581/1581. [Список замен и происхождение](provenance/act2-event-choice-human-continuity.json).
+
 ## Проверки пакетов
 
 - Пакет 1. Godot 4.7.2 headless: 242/242 (варианты, арт, тексты, доступность, фокус, Enter, мышь и однократное применение); интеграция кампании и слота — 351/351. Композиции WebP проверены при размере окна иллюстрации. Нативный скриншот в этой среде недоступен. [Референсы и запросы](provenance/act2-event-choice-b1.json).

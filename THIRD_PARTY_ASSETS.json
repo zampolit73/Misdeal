@@ -218,6 +218,43 @@
   ],
   "new_resources": [
     {
+      "id": "act2-event-choice-human-continuity",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Act II Event Choice Cards 1.0 / human continuity fix",
+      "obtained_on": "2026-12-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Localized edits of the previous project-owned Act II choice art with only the corresponding game illustrations as references. No external image inputs. Commercial-release review continues under the project policy.",
+      "evidence": "docs/provenance/act2-event-choice-human-continuity.json",
+      "files": {
+        "assets/pixel/events/act2/choices/act2_southern_ruts/wheel.webp": "9d8b79a080e983ad49727255083baf1611f0e8262852fcb9cea0a6a77270cbbf",
+        "assets/pixel/events/act2/choices/act2_bread_with_crown/take_ration.webp": "507d6a2c915e10fa82ef67f34f2633884c281d1de1843e711c53693a9dff9e80",
+        "assets/pixel/events/act2/choices/act2_horseshoe_on_door/iron.webp": "916967f80887e53eef84d81f3e8ead1febaab4382e0435dbded5dad99d4c5e73",
+        "assets/pixel/events/act2/choices/act2_silent_millstone/buy.webp": "1cc3316c0b13b095060bbe167a1cb842c2925884bc32b48b03f6132e0c9a9e1a",
+        "assets/pixel/events/act2/choices/act2_silent_millstone/pass.webp": "da985908425e68c7366abd5f7ee22adc93f08c73501d1c06cb1ff899e51fe52e",
+        "assets/pixel/events/act2/choices/act2_fisher_smokehouse/meal.webp": "bc8c237c46a168c975889f33731ba23dc8545f1cd70768513c9a75c4ede762cc",
+        "assets/pixel/events/act2/choices/act2_fisher_smokehouse/pass.webp": "4cee0dd9124552b4774d8173f10de696fb10561d5a370f196bbbdb23d7cd0a67",
+        "assets/pixel/events/act2/choices/act2_forest_share/reserve.webp": "599bcba3be1c5b02d1ab40cc16f9238fc1436fa991176cc0c9caac9742b5c08e",
+        "assets/pixel/events/act2/choices/act2_debt_board/list.webp": "3b377107455a35a68db9f36df3186a4273f7172b81c03e8beb51c2721fdc7a5b",
+        "assets/pixel/events/act2/choices/act2_debt_board/redeem.webp": "6f5bd4285a099016a3ab5a63ec1a1cefbc673b26b1a48c36a2434f9ee96aa8ab",
+        "assets/pixel/events/act2/choices/act2_marked_contractor/tools.webp": "17c978dce2734ff6a14bc9d64ab8530f3d429788810ffa29e185cd70fa7212c9",
+        "assets/pixel/events/act2/choices/act2_marked_contractor/supplies.webp": "fe9ec221443049d0ac329f18d237a5372bc2b3ee50e977f8f5698340d4974dd9",
+        "assets/pixel/events/act2/choices/act2_carters_in_ditch/hire.webp": "f1e72a451b96592aa91f914433471277725c1c23e0de0c051ca7884b549a772b",
+        "assets/pixel/events/act2/choices/act2_white_flag/escort.webp": "3b8d6c7b819123b2e84090ce025d74a29a2758bda20cedc2ec6e6554ddd776d0",
+        "assets/pixel/events/act2/choices/act2_white_flag/rent.webp": "4cd76a61b9b7b4beb5db893fb4941ab44b8ba69f02db014165d09c8c1d082f60",
+        "assets/pixel/events/act2/choices/act2_detainee_yard/ransom.webp": "12fbafc54d4a058a3b261d65a15dae145f22fb192879139636d84cf7d4512d4a",
+        "assets/pixel/events/act2/choices/act2_detainee_yard/pass.webp": "272ed60a613aa3f20e4ca298e94689d2d046be0fd581bf4996f9e9df294b6bf3",
+        "assets/pixel/events/act2/choices/act2_price_of_protection/pay.webp": "0c3aa53fbb6fd9a85d4dd8aab8bab136c58fc3911a1d23824421e9e4bdbd6648",
+        "assets/pixel/events/act2/choices/act2_rope_under_bridge/repair.webp": "0a7fb47b7e6b95dd1d40c043c27f7c4e191c4d7a7006e338af9970f4d1acf591",
+        "assets/pixel/events/act2/choices/act2_rope_under_bridge/path.webp": "b9a6e9a9fae62bad6b2da00aee3d28056abf18b1f1572563fed96d748fe4871e",
+        "assets/pixel/events/act2/choices/act2_wheel_wager/wager.webp": "8be65ee58a7cf043898dfbe7f395f5e02dc088035d407258557343ca2d4b23e3",
+        "assets/pixel/events/act2/choices/act2_wheel_wager/refuse.webp": "101f9490edfbacaaac9a5d07e26c9f907e6eb3f4eeda1ad7b7093eb4d9d6dc23"
+      }
+    },
+    {
       "id": "act2-event-choice-b6",
       "status": "verified",
       "origin": "generated",
@@ -235,9 +272,7 @@
         "assets/pixel/events/act2/choices/act2_last_lodging/rest.webp": "5774e0688cf8bf34e2e94ffeb0cf740eef2374d09cc115d4678ffbfe6075e3cc",
         "assets/pixel/events/act2/choices/act2_last_lodging/help.webp": "b0b7592fe7c9cf54befe5ea63afa7bbf2865008622b1575d55979421c1823ecd",
         "assets/pixel/events/act2/choices/act2_last_lodging/pass.webp": "598e423d542a56fa47c3b08295ac96e1a50dc9ba7ff6806e454fd5f1f74a0d0c",
-        "assets/pixel/events/act2/choices/act2_rope_under_bridge/repair.webp": "5980394439b60b20cf2cd780c2b89e639158d5f06328a536ac7670675bb45798",
         "assets/pixel/events/act2/choices/act2_rope_under_bridge/crew.webp": "eec014030af2737fd8ee0541e6bc2c2e11797d09a7beb875cb1be8379da35f9d",
-        "assets/pixel/events/act2/choices/act2_rope_under_bridge/path.webp": "7e522a937cf8b51f53d98eae4734a035df604c4ee4004d565c7336eb352a5295",
         "assets/pixel/events/act2/choices/act2_gart_last_offer/evacuate.webp": "808af896dd8fa52a89d978a8143b2df7b23138cac4b56d21852bd4999847045d",
         "assets/pixel/events/act2/choices/act2_gart_last_offer/stay.webp": "64ff255b9d00a494d3a9c7c48c52304c394421308ae2d0bfb708b849e01051d4"
       }
@@ -256,16 +291,10 @@
       "evidence": "docs/ACT2_EVENT_CHOICE_CARDS_PROGRESS.md",
       "files": {
         "assets/pixel/events/act2/choices/act2_carters_in_ditch/fix.webp": "01265f1bc61b3dcb783c60a3b98f555f050a82f370ac77de256db7a0dc59fb97",
-        "assets/pixel/events/act2/choices/act2_carters_in_ditch/hire.webp": "6f7b5dcc0e937460f67b00924b957f01831e29b9ce2ed615850fb0b28a5bf0d6",
         "assets/pixel/events/act2/choices/act2_carters_in_ditch/pass.webp": "c0d89e458b372c7ce4dac471497efa8e16f5ca3af43cd48922d7d7ed852e71ac",
-        "assets/pixel/events/act2/choices/act2_white_flag/escort.webp": "6d239168c9632b02bef753592971c982a58603bbf5a7c510842d23d0f926af99",
-        "assets/pixel/events/act2/choices/act2_white_flag/rent.webp": "caadd88c314705ac04161b57d3dc890270f64c5ea44fbbb524473b9596144e08",
-        "assets/pixel/events/act2/choices/act2_detainee_yard/ransom.webp": "ed7d678ea24c3ac6f0d0fed309e7b5f589702ee818d291bc1f8b98d08324ec7d",
         "assets/pixel/events/act2/choices/act2_detainee_yard/back_way.webp": "d9e616c5e7e620c78c5e06594907e5a61d617e21bb1ac3bef0a5851d1c3cc880",
-        "assets/pixel/events/act2/choices/act2_detainee_yard/pass.webp": "bd956de9d91024f3f1bbb2c88885e99f2d3327e1168a04ce2abd97f2f51ad8e5",
         "assets/pixel/events/act2/choices/act2_price_of_protection/book.webp": "237c94ed65737019b5f1524737e5dab0ee3a48b1fe497c5df12d8945c1ab5a34",
         "assets/pixel/events/act2/choices/act2_price_of_protection/list.webp": "0062052a82d26d7d23a230084f925b270bab2d41d777f51c79c7e361c6acd7d2",
-        "assets/pixel/events/act2/choices/act2_price_of_protection/pay.webp": "7d55da72f7345083a2b544788b742a9f9a7143e3d77a74a945fd9c56d643d90b",
         "assets/pixel/events/act2/choices/act2_price_of_protection/pass.webp": "f2a775d89acebffac9e2235d217218e7821e6d9454b621ec91c2cd4ff68ebcd2"
       }
     },
@@ -282,8 +311,6 @@
       "rights_review": "Original generated paintings using only project-internal Act I style and existing approved Act II location/character references. No external image intake. Output and commercial-release review follow the project policy.",
       "evidence": "docs/ACT2_EVENT_CHOICE_CARDS_PROGRESS.md",
       "files": {
-        "assets/pixel/events/act2/choices/act2_marked_contractor/tools.webp": "74794bc7e5f189bf9c183bc540fa2ac4fa9fa939ba6f67e32f67546c0a333824",
-        "assets/pixel/events/act2/choices/act2_marked_contractor/supplies.webp": "cfdd0e226b676899a9dabec3a90fb76dc0d09323e6448f6a68a418e8839384a6",
         "assets/pixel/events/act2/choices/act2_marked_contractor/pass.webp": "c8b95b73f39158bffde2bd62170d1b719c21f9cf0d5ef56dfca3de2dd92d16ba",
         "assets/pixel/events/act2/choices/act2_salt_for_flour/food.webp": "a6f2947d5100428cf504d01e0807175b5f7250143504535cd7322bc9811da510",
         "assets/pixel/events/act2/choices/act2_salt_for_flour/gear.webp": "d1141abdad84bd964ead5c5257e93e4caa990ce6c96e7f09781930525b237d51",
@@ -311,17 +338,12 @@
       "files": {
         "assets/pixel/events/act2/choices/act2_silent_millstone/restore.webp": "df77dcd0f184f6405dda5589b31ec5a960f81ac74da5077ae0ffef69484272e2",
         "assets/pixel/events/act2/choices/act2_silent_millstone/restore_iron.webp": "26afe710861a888f749984572e87879ce0978d952b6f7f1c084e8ea48878e72c",
-        "assets/pixel/events/act2/choices/act2_silent_millstone/buy.webp": "5f4856fbacbafea421d3a81860c6211d39984ee831efb33c72aecc130401ea4c",
-        "assets/pixel/events/act2/choices/act2_silent_millstone/pass.webp": "b8ba7934e7b3d8620d7f6099b6fecb0f28caeff52565b898700f91acabb4ce13",
         "assets/pixel/events/act2/choices/act2_forest_share/share.webp": "b06158250d2ef74577f9ff72bb951f6a020fd37cb7d3dc3527389fb4b4c86f8e",
-        "assets/pixel/events/act2/choices/act2_forest_share/reserve.webp": "a2db9938e80a5c7668a058f98ad389e487445cc27737313ae36e9a3e17e1d3a0",
         "assets/pixel/events/act2/choices/act2_hunter_shelter/rest.webp": "82cec9ee1fea49408d30a34962a2cc16959d0b29406c7f458b6643da763ec43d",
         "assets/pixel/events/act2/choices/act2_hunter_shelter/shelter.webp": "91565b0afe034224ae746c936149d4c04bab6b57b44cd47a5b053c966ea8312f",
         "assets/pixel/events/act2/choices/act2_no_banners_fire/escort.webp": "3d92f8b8061e554f72a121d166e59fa8c96e0d1aa03bd737060060b90e01ff31",
         "assets/pixel/events/act2/choices/act2_no_banners_fire/hire.webp": "1b4dd882ebf65077642b9a7b16c32fb81dfd1ba5f874771ec5cbe3523c678fc5",
-        "assets/pixel/events/act2/choices/act2_no_banners_fire/pass.webp": "899facaab36bb6a83010cdc4b801ae9efe3d632844d17b7dc46ea8e35c638d84",
-        "assets/pixel/events/act2/choices/act2_debt_board/list.webp": "54406e20a106f581b8637eed1a8ca21f8541ef270595b8295ee8b708fb8a066d",
-        "assets/pixel/events/act2/choices/act2_debt_board/redeem.webp": "888fd5ad88f734bc0e5ba4884cb2db36a782622b34eef0057d2ce983ef782d9e"
+        "assets/pixel/events/act2/choices/act2_no_banners_fire/pass.webp": "899facaab36bb6a83010cdc4b801ae9efe3d632844d17b7dc46ea8e35c638d84"
       }
     },
     {
@@ -338,12 +360,9 @@
       "evidence": "docs/ACT2_EVENT_CHOICE_CARDS_PROGRESS.md",
       "files": {
         "assets/pixel/events/act2/choices/act2_horseshoe_on_door/repair.webp": "577cc3fc9c860b894ee874a6555183fc35d4e053d8c5fc826a9d43f59096cbd3",
-        "assets/pixel/events/act2/choices/act2_horseshoe_on_door/iron.webp": "00a4843e21dd740f174578fcb9ca0bafa9cd046df3b699245ae1a30f7f424c41",
         "assets/pixel/events/act2/choices/act2_borrowed_bed/rest.webp": "ccafe939952d2c6e73ceff818d35837330dd965d59b64f0404fb6e665f3ab39f",
         "assets/pixel/events/act2/choices/act2_borrowed_bed/help.webp": "dad28091d736d93e2fa1aba93c7f39d4c01c3a49e7f35e728e9865fe08300145",
-        "assets/pixel/events/act2/choices/act2_fisher_smokehouse/meal.webp": "9af44b8ca9463fbb1d4c4c6e280455a6d948bd36045ca58584385323b7c10b65",
-        "assets/pixel/events/act2/choices/act2_fisher_smokehouse/boat.webp": "bf32a8ee0df6c5476386512f5bff0994e86152563fa5ebb90c2a4a6d4b7d1210",
-        "assets/pixel/events/act2/choices/act2_fisher_smokehouse/pass.webp": "4eb2fe073347ecc2fda6f9f7fce83283fa19b6b75bdc075be1564b603d5ebbee"
+        "assets/pixel/events/act2/choices/act2_fisher_smokehouse/boat.webp": "bf32a8ee0df6c5476386512f5bff0994e86152563fa5ebb90c2a4a6d4b7d1210"
       }
     },
     {
@@ -360,10 +379,6 @@
       "evidence": "docs/ACT2_EVENT_CHOICE_CARDS_PROGRESS.md",
       "files": {
         "assets/pixel/events/act2/choices/act2_southern_ruts/guide.webp": "99a464c80533fd25d0d7d51f1a650050503664912008f088a85b7432f1e82b03",
-        "assets/pixel/events/act2/choices/act2_southern_ruts/wheel.webp": "a6de663eaded6227e29f7499345e2e136fc3724ff9460a4121976988124ab3b0",
-        "assets/pixel/events/act2/choices/act2_wheel_wager/wager.webp": "b3b6a387cdf53a3d1acb756a275527d09bfbf57dd7722d0ae4c5937a37ac9925",
-        "assets/pixel/events/act2/choices/act2_wheel_wager/refuse.webp": "5eed4146a7e11e12ebe624ccedd10549dd700b96bbc2d35790d9c4edaec72d10",
-        "assets/pixel/events/act2/choices/act2_bread_with_crown/take_ration.webp": "52e045eb26923d6b6eb42001c6e5425995874b6bb216c9614ace4c1ae4dcd891",
         "assets/pixel/events/act2/choices/act2_bread_with_crown/pay_for_family.webp": "c0b3e7ff92c8ed5dabcf4835eb1d50a79962867e0d1788ed06943006514e9159",
         "assets/pixel/events/act2/choices/act2_bread_with_crown/leave.webp": "4dd558eaa39e247479e78f871f37e7f2aba8d2d28ca3f22d5d7cf000f98d701c",
         "assets/pixel/events/act2/choices/act2_seed_sack/save_seed.webp": "08d562a11b5e0a19394855a85a71d58ffd266afe0e4b5305e65f8e26448fc91a",

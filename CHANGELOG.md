@@ -1,4 +1,8 @@
 
+## Act II Event Choice Cards 1.0 · Human continuity fix
+
+- Визуальная правка: из 22 иллюстраций выбора в 14 событиях удалены полускелет из «Неверной гири» и его узнаваемые детали. [Реестр и проверки](docs/ACT2_EVENT_CHOICE_CARDS_PROGRESS.md).
+
 ## Act II Event Choice Cards 1.0 · Batch 6
 
 - Пакет 6: 24/24 событий, 63/63 карточек в кампании и F6. [Реестр, иллюстрации и проверки](docs/ACT2_EVENT_CHOICE_CARDS_PROGRESS.md).

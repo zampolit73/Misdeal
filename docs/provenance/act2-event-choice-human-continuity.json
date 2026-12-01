@@ -1,0 +1,234 @@
+{
+  "reference_revision": "762f51ed8764a12ef482cd594cc204a27ee13cdb",
+  "generator": "OpenAI ImageGen edit",
+  "reason": "Act I merchant likeness carried over through the original style reference.",
+  "references": "Image inputs contain only the previous art from the listed paths and, where recorded, approved Act II event cards from the same revision.",
+  "export": "Cut the returned source sheet into its panels; center fit each panel to RGB 576×256 with Lanczos and export WebP at quality 90.",
+  "edits": [
+    {
+      "prompt": "Edit the attached Misdeal source ART SHEET strictly in place. It has independent panoramic picture rows, each exactly 576×256 in the source, stacked edge to edge. Keep exact canvas ratio, unchanged equal horizontal panel divisions, no margin and no labels; return exactly the same number of panels in the same order. This is a local character continuity correction. In each row, repaint ONLY the described imported undead figure as a convincingly living medieval human with normal skin, cheeks, lips, nose, eyes, hair, and natural human hands with five fingers. Replace the red embroidered turban, false gold occult badges, and ragged maroon costume with a simple dark brown wool hood or cap and muted olive-brown plain clothing, neat rough hems. Use practical local outfits and a traveler pack only where already present. Keep the figure's placement, task, hands' action, scale, direction, and pose. Preserve every other person's identity, especially Gart. Preserve all props including wagons, wheels, bread, reins and intended exchanges, lighting, detailed pixel-painted texture, landscape, background and exact framing. Never leave undead features, visible skull teeth, the red occult cap, decorative badges, text, borders or a watermark. There are 3 distinct equal-height rows. Row 1: edit the LEFT kneeling wheel salvager. Row 2: edit the RIGHT traveler accepting bread. Row 3: edit the RIGHT traveler at the door.",
+      "additional_reference_paths": [],
+      "master_sha256": "5c60a138061c48ce4958106b0da3b6255ff15b3f51b3274c618b54f646c5ccb1",
+      "master_dimensions": [
+        1086,
+        1448
+      ],
+      "rows_top_to_bottom": [
+        {
+          "path": "assets/pixel/events/act2/choices/act2_southern_ruts/wheel.webp",
+          "subject": "LEFT kneeling wheel salvager",
+          "prior_sha256": "a6de663eaded6227e29f7499345e2e136fc3724ff9460a4121976988124ab3b0",
+          "updated_sha256": "9d8b79a080e983ad49727255083baf1611f0e8262852fcb9cea0a6a77270cbbf"
+        },
+        {
+          "path": "assets/pixel/events/act2/choices/act2_bread_with_crown/take_ration.webp",
+          "subject": "RIGHT traveler accepting bread",
+          "prior_sha256": "52e045eb26923d6b6eb42001c6e5425995874b6bb216c9614ace4c1ae4dcd891",
+          "updated_sha256": "507d6a2c915e10fa82ef67f34f2633884c281d1de1843e711c53693a9dff9e80"
+        },
+        {
+          "path": "assets/pixel/events/act2/choices/act2_horseshoe_on_door/iron.webp",
+          "subject": "RIGHT traveler at the door",
+          "prior_sha256": "00a4843e21dd740f174578fcb9ca0bafa9cd046df3b699245ae1a30f7f424c41",
+          "updated_sha256": "916967f80887e53eef84d81f3e8ead1febaab4382e0435dbded5dad99d4c5e73"
+        }
+      ]
+    },
+    {
+      "prompt": "Edit the attached Misdeal source ART SHEET strictly in place. It has independent panoramic picture rows, each exactly 576×256 in the source, stacked edge to edge. Keep exact canvas ratio, unchanged equal horizontal panel divisions, no margin and no labels; return exactly the same number of panels in the same order. This is a local character continuity correction. In each row, repaint ONLY the described imported undead figure as a convincingly living medieval human with normal skin, cheeks, lips, nose, eyes, hair, and natural human hands with five fingers. Replace the red embroidered turban, false gold occult badges, and ragged maroon costume with a simple dark brown wool hood or cap and muted olive-brown plain clothing, neat rough hems. Use practical local outfits and a traveler pack only where already present. Keep the figure's placement, task, hands' action, scale, direction, and pose. Preserve every other person's identity, especially Gart. Preserve all props including wagons, wheels, bread, reins and intended exchanges, lighting, detailed pixel-painted texture, landscape, background and exact framing. Never leave undead features, visible skull teeth, the red occult cap, decorative badges, text, borders or a watermark. There are 3 distinct equal-height rows. Row 1: edit the RIGHT traveler accepting the parcel of bread. Row 2: edit the distant traveler walking right away from the mill. Row 3: edit the RIGHT traveler accepting the smoked fish.",
+      "additional_reference_paths": [],
+      "master_sha256": "9381f43c279feb5f1a1e32cda995c1e7069cc5bfe326f4afe60a004a05cb5bc4",
+      "master_dimensions": [
+        1086,
+        1448
+      ],
+      "rows_top_to_bottom": [
+        {
+          "path": "assets/pixel/events/act2/choices/act2_silent_millstone/buy.webp",
+          "subject": "RIGHT traveler accepting the parcel of bread",
+          "prior_sha256": "5f4856fbacbafea421d3a81860c6211d39984ee831efb33c72aecc130401ea4c",
+          "updated_sha256": "1cc3316c0b13b095060bbe167a1cb842c2925884bc32b48b03f6132e0c9a9e1a"
+        },
+        {
+          "path": "assets/pixel/events/act2/choices/act2_silent_millstone/pass.webp",
+          "subject": "distant traveler walking right away from the mill",
+          "prior_sha256": "b8ba7934e7b3d8620d7f6099b6fecb0f28caeff52565b898700f91acabb4ce13",
+          "updated_sha256": "da985908425e68c7366abd5f7ee22adc93f08c73501d1c06cb1ff899e51fe52e"
+        },
+        {
+          "path": "assets/pixel/events/act2/choices/act2_fisher_smokehouse/meal.webp",
+          "subject": "RIGHT traveler accepting the smoked fish",
+          "prior_sha256": "9af44b8ca9463fbb1d4c4c6e280455a6d948bd36045ca58584385323b7c10b65",
+          "updated_sha256": "bc8c237c46a168c975889f33731ba23dc8545f1cd70768513c9a75c4ede762cc"
+        }
+      ]
+    },
+    {
+      "prompt": "Edit the attached Misdeal source ART SHEET strictly in place. It has independent panoramic picture rows, each exactly 576×256 in the source, stacked edge to edge. Keep exact canvas ratio, unchanged equal horizontal panel divisions, no margin and no labels; return exactly the same number of panels in the same order. This is a local character continuity correction. In each row, repaint ONLY the described imported undead figure as a convincingly living medieval human with normal skin, cheeks, lips, nose, eyes, hair, and natural human hands with five fingers. Replace the red embroidered turban, false gold occult badges, and ragged maroon costume with a simple dark brown wool hood or cap and muted olive-brown plain clothing, neat rough hems. Use practical local outfits and a traveler pack only where already present. Keep the figure's placement, task, hands' action, scale, direction, and pose. Preserve every other person's identity, especially Gart. Preserve all props including wagons, wheels, bread, reins and intended exchanges, lighting, detailed pixel-painted texture, landscape, background and exact framing. Never leave undead features, visible skull teeth, the red occult cap, decorative badges, text, borders or a watermark. There are 3 distinct equal-height rows. Row 1: edit the back of traveler walking away at right center. Row 2: edit the LEFT buyer paying for the sack. Row 3: edit the CENTER writer copying the debt record.",
+      "additional_reference_paths": [],
+      "master_sha256": "e3950c9780ebf67c85ac7f68b6aca04f51facc742d9bdba93447bc271adcf9d0",
+      "master_dimensions": [
+        1086,
+        1448
+      ],
+      "rows_top_to_bottom": [
+        {
+          "path": "assets/pixel/events/act2/choices/act2_fisher_smokehouse/pass.webp",
+          "subject": "back of traveler walking away at right center",
+          "prior_sha256": "4eb2fe073347ecc2fda6f9f7fce83283fa19b6b75bdc075be1564b603d5ebbee",
+          "updated_sha256": "4cee0dd9124552b4774d8173f10de696fb10561d5a370f196bbbdb23d7cd0a67"
+        },
+        {
+          "path": "assets/pixel/events/act2/choices/act2_forest_share/reserve.webp",
+          "subject": "LEFT buyer paying for the sack",
+          "prior_sha256": "a2db9938e80a5c7668a058f98ad389e487445cc27737313ae36e9a3e17e1d3a0",
+          "updated_sha256": "599bcba3be1c5b02d1ab40cc16f9238fc1436fa991176cc0c9caac9742b5c08e"
+        },
+        {
+          "path": "assets/pixel/events/act2/choices/act2_debt_board/list.webp",
+          "subject": "CENTER writer copying the debt record",
+          "prior_sha256": "54406e20a106f581b8637eed1a8ca21f8541ef270595b8295ee8b708fb8a066d",
+          "updated_sha256": "3b377107455a35a68db9f36df3186a4273f7172b81c03e8beb51c2721fdc7a5b"
+        }
+      ]
+    },
+    {
+      "prompt": "Edit the first attached art proof in place. It is three equal height panoramic rows stacked with no separators. Preserve every prop, action, light and framing. Replace the imported undead merchant in each row precisely with the intended living human from the other reference images. TOP row: right-side seated collector matches the seated ordinary human in second image, gray-brown hair, plain russet brown cap, short beard, worn reddish wool mantle and gray undershirt. He receives the exact same coins with a natural human hand. MIDDLE and BOTTOM rows: the left-side contractor matches the standing man on the right in third image, a middle-aged olive-skinned human with black beard, plain dark flat cap, slate work tunic and subdued plain rust mantle. Maintain all original seller poses, tools, hands, ingot positions; only repaint the formerly skeletal man. No skeletal anatomy, ornate cap, occult marks or gold embroidery. Keep independent exact equal-height rows.",
+      "additional_reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_debt_board.webp",
+        "assets/pixel/act2_southern_road/cards/act2_marked_contractor.webp"
+      ],
+      "master_sha256": "53d576d74eb0b71a5975cdfd11a546550bd55ad365c5cda4acdb3eb83e3f0fe2",
+      "master_dimensions": [
+        1086,
+        1448
+      ],
+      "rows_top_to_bottom": [
+        {
+          "path": "assets/pixel/events/act2/choices/act2_debt_board/redeem.webp",
+          "subject": "RIGHT seated collector accepting payment",
+          "prior_sha256": "888fd5ad88f734bc0e5ba4884cb2db36a782622b34eef0057d2ce983ef782d9e",
+          "updated_sha256": "6f5bd4285a099016a3ab5a63ec1a1cefbc673b26b1a48c36a2434f9ee96aa8ab"
+        },
+        {
+          "path": "assets/pixel/events/act2/choices/act2_marked_contractor/tools.webp",
+          "subject": "LEFT seated contractor selling plain tools",
+          "prior_sha256": "74794bc7e5f189bf9c183bc540fa2ac4fa9fa939ba6f67e32f67546c0a333824",
+          "updated_sha256": "17c978dce2734ff6a14bc9d64ab8530f3d429788810ffa29e185cd70fa7212c9"
+        },
+        {
+          "path": "assets/pixel/events/act2/choices/act2_marked_contractor/supplies.webp",
+          "subject": "LEFT seated contractor holding the iron bar",
+          "prior_sha256": "cfdd0e226b676899a9dabec3a90fb76dc0d09323e6448f6a68a418e8839384a6",
+          "updated_sha256": "fe9ec221443049d0ac329f18d237a5372bc2b3ee50e977f8f5698340d4974dd9"
+        }
+      ]
+    },
+    {
+      "prompt": "Edit the attached Misdeal source ART SHEET strictly in place. It has independent panoramic picture rows, each exactly 576×256 in the source, stacked edge to edge. Keep exact canvas ratio, unchanged equal horizontal panel divisions, no margin and no labels; return exactly the same number of panels in the same order. This is a local character continuity correction. In each row, repaint ONLY the described imported undead figure as a convincingly living medieval human with normal skin, cheeks, lips, nose, eyes, hair, and natural human hands with five fingers. Replace the red embroidered turban, false gold occult badges, and ragged maroon costume with a simple dark brown wool hood or cap and muted olive-brown plain clothing, neat rough hems. Use practical local outfits and a traveler pack only where already present. Keep the figure's placement, task, hands' action, scale, direction, and pose. Preserve every other person's identity, especially Gart. Preserve all props including wagons, wheels, bread, reins and intended exchanges, lighting, detailed pixel-painted texture, landscape, background and exact framing. Never leave undead features, visible skull teeth, the red occult cap, decorative badges, text, borders or a watermark. There are 3 distinct equal-height rows. Row 1: edit the LEFT traveler accepting the reins. Row 2: edit the traveler on foot at center right guiding the cart. Row 3: edit the LEFT traveler accepting the reins.",
+      "additional_reference_paths": [],
+      "master_sha256": "6ee1a7df906d95909a0d7ccf6066cc03b3f0f713e07ac126857472a23b617f7b",
+      "master_dimensions": [
+        1086,
+        1448
+      ],
+      "rows_top_to_bottom": [
+        {
+          "path": "assets/pixel/events/act2/choices/act2_carters_in_ditch/hire.webp",
+          "subject": "LEFT traveler accepting the reins",
+          "prior_sha256": "6f7b5dcc0e937460f67b00924b957f01831e29b9ce2ed615850fb0b28a5bf0d6",
+          "updated_sha256": "f1e72a451b96592aa91f914433471277725c1c23e0de0c051ca7884b549a772b"
+        },
+        {
+          "path": "assets/pixel/events/act2/choices/act2_white_flag/escort.webp",
+          "subject": "traveler on foot at center right guiding the cart",
+          "prior_sha256": "6d239168c9632b02bef753592971c982a58603bbf5a7c510842d23d0f926af99",
+          "updated_sha256": "3b8d6c7b819123b2e84090ce025d74a29a2758bda20cedc2ec6e6554ddd776d0"
+        },
+        {
+          "path": "assets/pixel/events/act2/choices/act2_white_flag/rent.webp",
+          "subject": "LEFT traveler accepting the reins",
+          "prior_sha256": "caadd88c314705ac04161b57d3dc890270f64c5ea44fbbb524473b9596144e08",
+          "updated_sha256": "4cd76a61b9b7b4beb5db893fb4941ab44b8ba69f02db014165d09c8c1d082f60"
+        }
+      ]
+    },
+    {
+      "prompt": "Edit the first attached art proof in place. It is three equal-height panoramic strips stacking edge to edge, no labels, do not create margins, keep the exact panel arrangement and framing. Only replace that imported undead figure in each strip. TOP left traveler at the table: living bearded ordinary traveler wearing a plain olive-brown hood and coat, natural human hand offering coins to the guard; keep other people as is. MIDDLE center-left walking traveler: same ordinary traveler, same pose, living face and muted practical tan and olive garb, keep the courtyard and captives. BOTTOM right seated man with lantern: specifically the middle-aged dark-haired bearded human on the RIGHT in the second reference image, in the very same dark dull plain rust hood and gray scarf. Keep original lantern and hand positions. Change exact skull and outfit, keep other people as is. Also remove the small gold occult circle in the BOTTOM rear fabric flag; retain the weathered red cloth itself. Art remains dark old-world pixel-painting. No gold occult badges, skull anatomy or patterned burgundy turban.",
+      "additional_reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_price_of_protection.webp"
+      ],
+      "master_sha256": "8748c58c3cbca9eff2a1f3fead5fd7c35ba897f5158152656bd0b47c78b2a926",
+      "master_dimensions": [
+        1086,
+        1448
+      ],
+      "rows_top_to_bottom": [
+        {
+          "path": "assets/pixel/events/act2/choices/act2_detainee_yard/ransom.webp",
+          "subject": "LEFT traveler paying the guard",
+          "prior_sha256": "ed7d678ea24c3ac6f0d0fed309e7b5f589702ee818d291bc1f8b98d08324ec7d",
+          "updated_sha256": "12fbafc54d4a058a3b261d65a15dae145f22fb192879139636d84cf7d4512d4a"
+        },
+        {
+          "path": "assets/pixel/events/act2/choices/act2_detainee_yard/pass.webp",
+          "subject": "LEFT-CENTER traveler walking away from the bars",
+          "prior_sha256": "bd956de9d91024f3f1bbb2c88885e99f2d3327e1168a04ce2abd97f2f51ad8e5",
+          "updated_sha256": "272ed60a613aa3f20e4ca298e94689d2d046be0fd581bf4996f9e9df294b6bf3"
+        },
+        {
+          "path": "assets/pixel/events/act2/choices/act2_price_of_protection/pay.webp",
+          "subject": "RIGHT seated paid guide with the lantern",
+          "prior_sha256": "7d55da72f7345083a2b544788b742a9f9a7143e3d77a74a945fd9c56d643d90b",
+          "updated_sha256": "0c3aa53fbb6fd9a85d4dd8aab8bab136c58fc3911a1d23824421e9e4bdbd6648"
+        }
+      ]
+    },
+    {
+      "prompt": "Edit the attached Misdeal source ART SHEET strictly in place. It has independent panoramic picture rows, each exactly 576×256 in the source, stacked edge to edge. Keep exact canvas ratio, unchanged equal horizontal panel divisions, no margin and no labels; return exactly the same number of panels in the same order. This is a local character continuity correction. In each row, repaint ONLY the described imported undead figure as a convincingly living medieval human with normal skin, cheeks, lips, nose, eyes, hair, and natural human hands with five fingers. Replace the red embroidered turban, false gold occult badges, and ragged maroon costume with a simple dark brown wool hood or cap and muted olive-brown plain clothing, neat rough hems. Use practical local outfits and a traveler pack only where already present. Keep the figure's placement, task, hands' action, scale, direction, and pose. Preserve every other person's identity, especially Gart. Preserve all props including wagons, wheels, bread, reins and intended exchanges, lighting, detailed pixel-painted texture, landscape, background and exact framing. Never leave undead features, visible skull teeth, the red occult cap, decorative badges, text, borders or a watermark. There are 2 distinct equal-height rows. Row 1: edit the LEFT traveler paying the bridge keeper. Row 2: edit the LEFT traveler listening to the local guide.",
+      "additional_reference_paths": [],
+      "master_sha256": "a83a4891a8ec350ec67e1fc7c19079f3f9db998568fa104697921b65a7114b72",
+      "master_dimensions": [
+        1330,
+        1182
+      ],
+      "rows_top_to_bottom": [
+        {
+          "path": "assets/pixel/events/act2/choices/act2_rope_under_bridge/repair.webp",
+          "subject": "LEFT traveler paying the bridge keeper",
+          "prior_sha256": "5980394439b60b20cf2cd780c2b89e639158d5f06328a536ac7670675bb45798",
+          "updated_sha256": "0a7fb47b7e6b95dd1d40c043c27f7c4e191c4d7a7006e338af9970f4d1acf591"
+        },
+        {
+          "path": "assets/pixel/events/act2/choices/act2_rope_under_bridge/path.webp",
+          "subject": "LEFT traveler listening to the local guide",
+          "prior_sha256": "7e522a937cf8b51f53d98eae4734a035df604c4ee4004d565c7336eb352a5295",
+          "updated_sha256": "b9a6e9a9fae62bad6b2da00aee3d28056abf18b1f1572563fed96d748fe4871e"
+        }
+      ]
+    },
+    {
+      "prompt": "Make a strictly localized correction of this two-row 576×512 art sheet. Preserve exactly its two equal-height wide panels and framing. Upper panel: replace only the LEFT person's ragged occult burgundy sleeve with a simple charcoal wool wizard sleeve with no visible emblem, and replace the unhealthy long hand with a normal anatomical living human adult hand of the exact same pose. Preserve all six coins, right hand, wheel and landscape. Lower panel: replace only the little distant maroon walker near the center-left road sign with a same-position ordinary living human medieval traveller in brown hood, simple olive wool coat and leather pack walking away. Keep wagon, wheelwright, coins, landscape and all original composition/lighting. Fine pixel-oil painting, subdued dark fantasy, no UI or border.",
+      "additional_reference_paths": [],
+      "master_sha256": "a91e444e44b1c69b10918801384505c36e5491e8ab1dbcf9e7c5a37849574b6a",
+      "master_dimensions": [
+        1330,
+        1182
+      ],
+      "rows_top_to_bottom": [
+        {
+          "path": "assets/pixel/events/act2/choices/act2_wheel_wager/wager.webp",
+          "subject": "left wizard sleeve and hand",
+          "prior_sha256": "b3b6a387cdf53a3d1acb756a275527d09bfbf57dd7722d0ae4c5937a37ac9925",
+          "updated_sha256": "8be65ee58a7cf043898dfbe7f395f5e02dc088035d407258557343ca2d4b23e3"
+        },
+        {
+          "path": "assets/pixel/events/act2/choices/act2_wheel_wager/refuse.webp",
+          "subject": "distant traveler",
+          "prior_sha256": "5eed4146a7e11e12ebe624ccedd10549dd700b96bbc2d35790d9c4edaec72d10",
+          "updated_sha256": "101f9490edfbacaaac9a5d07e26c9f907e6eb3f4eeda1ad7b7093eb4d9d6dc23"
+        }
+      ]
+    }
+  ]
+}
