@@ -66,3 +66,9 @@ License inventory: DEV; **403/403** registered, **0 errors**, 8 existing legacy 
 
 Next: inspect F6, then integrate the exact accepted candidate with the full F6 deck
 after user visual feedback. No campaign/saves changes.
+
+## Full F6 deck integration · 2026-12-01
+
+After the player's instruction to continue, the exact layered films are routed by the already resolved outcome and actual party in the isolated full deck. The player adapter displays the actual summary at arrival, supports the native Continue button and automatic 9.6-second completion, and emits completion once. Failed prepare falls back to the next offer without re-resolving the event. No sources, choreography, game rules, campaign or saves changed. The independent motion scene remains available.
+
+`godot --headless --path . --script scripts/dev/act2_travel_batch2_deck_smoke.gd`: **434/434**, 27 real deck card/outcome/party routes; includes previous smith choice, conditional and affordability gating, exact costs/heals/facts/roster, auto and skip, one completion, stable next offers and unsupported-presentation fallback. Full deck smoke: **3157/3157**, seeded route 713 defeated Gart, Ranger 20.125 HP. Native visual feedback still pending. Next proposed forest packet #16/#20/#21 (7 outcomes).

@@ -1,3 +1,8 @@
+## 2026-12-01 — Act II Travel batch 2 deck integration
+
+- Routed all nine real outcomes of #10/#11/#14 into the full isolated F6 deck with a presentation-only player, live result caption, automatic completion and skip; independent preview retained.
+- Godot 4.7.2: 434/434 targeted checks (27 cases), 3157/3157 full route, unchanged XIII outcome. Native visual acceptance pending; no campaign, save, combat, or art changes.
+
 ## 2026-12-01 — Act II Travel batch 2 layered F6
 
 - Added three original cinematic plates, authored NPC/prop cels, shared ferry/hull/rowing animation, local mill motion and flour. Nine real outcomes, seven party rosters, direction and protected action staging.
