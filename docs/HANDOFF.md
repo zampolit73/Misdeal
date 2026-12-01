@@ -1,3 +1,9 @@
+## Точка продолжения · Travel II — Batch 6 отдельный кандидат, 1 декабря 2026
+
+№34/36/37 готовы к самостоятельному F6 `scenes/dev/act2_travel_batch6.tscn`. Девять исходов, 18466/18466 (63 сочетания), Batch 5 deck 765/765, 36 CPU-композиций. Масштаб по колесу/воротам/столу; moving civilian depth, точные foreground masks, реальные #1 guide, #23 list, #29 book_recovered через изолированный battle-result resolver fixture. Нативная приёмка открыта. [QA](qa/act2_travel_batch6/README.md).
+
+Следующая команда «продолжай» — подключить именно девять outcome ID escort/rent, ransom/back_way/pass, book/list/pay/pass к полной F6 через общий presentation-only player после единственного успешного resolve. Не повторять resolver. Проверить реальные предшествующие #1 guide, #23 list, #29 win objective recovered/lost, gold gates и полный маршрут. В отдельном F6 battle-result fixture не утверждает живую победу. Дальше №40/41/42/45 и ранние №5/6. Не менять Act I, кампанию, правила, баланс, карты или сейвы.
+
 ## Точка продолжения · Travel II — Batch 5 подключён, 1 декабря 2026
 
 После «продолжай» точные №27/28/32 (9 исходов) подключены к полной тестовой F6 `scenes/dev/act2_southern_road_deck.tscn` через существующий presentation-only player; old RED_TRAVEL остаётся fallback для речных карт. 15 локаций, 39 исходов; Godot 4.7.2 **765/765** (30 реальных комбинаций, в т.ч. история #6, колесо #1), Batch 4 **504/504**; полный маршрут **3157/3157**, XIII — прежние 20.125 HP следопыта. Прежний масштаб и графика сохранены, нативная приёмка открыта. [QA](qa/act2_travel_batch5/README.md).

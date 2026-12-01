@@ -1892,6 +1892,49 @@
         "assets/source_archive/act2_travel_batch5/ledger_sheet.webp": "14ca29bdf5ca93643de0bb8031a50de2a0a924eb240a68b1d826598ca5a9b217",
         "docs/qa/act2_travel_batch5/composition_review.jpg": "12fd8f443b10016a92e8f9fe553dde6d8d68fec9dea4ffaf26aa73c428746bc2"
       }
+    },
+    {
+      "id": "act2-travel-batch6",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Travel II Batch 6 original art from exact internal refs at 5d909e8fc0f920a4ac2934ae2c54cad5a0f4a611",
+      "obtained_on": "2026-12-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generation against registered internal card art only, exact prompt set and lossless originals, reproducible crops. Exact previously registered props reused. No external intake; commercial release audit remains outstanding.",
+      "evidence": "docs/qa/act2_travel_batch6/README.md",
+      "files": {
+        "assets/pixel/travel/act2_batch6/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/pixel/travel/act2_batch6/flag/carter_escort.webp": "3a36fbda7ef07262d31dab922d77ba474a63fc40855f9a217547d539d6b18a00",
+        "assets/pixel/travel/act2_batch6/flag/carter_idle.webp": "8e9303ec5b88d94ffb75c0fed28299e4ebb68d914741477084745dc9e7d28cc8",
+        "assets/pixel/travel/act2_batch6/flag/carter_reins.webp": "fb529b389abea8773b8bed98404f1397e013683f4ee0205a89102351c634437b",
+        "assets/pixel/travel/act2_batch6/flag/patient_seated.webp": "2d589b07460d0ed2a7b1ebb801f8cd82e0affc87a04c5d52e4d471c5bdf4d438",
+        "assets/pixel/travel/act2_batch6/flag/patient_support.webp": "4c27cb7733c8a550c1fa7744e780b0d609fc676022b575dc67ad3df4fbb412e0",
+        "assets/pixel/travel/act2_batch6/flag/plate.webp": "84fa6af71c06405c47f501baa8aa40fd27bcc0b6cd45e7fd9f7fa89d995f4a1c",
+        "assets/pixel/travel/act2_batch6/toll/collector_accept.webp": "e4d6c2d1db9bbc5fa070aa0df2e824afb2c07390e0c50fbfce1552e78e809cff",
+        "assets/pixel/travel/act2_batch6/toll/collector_idle.webp": "b1c8e8e48d727b70ece46c6dba149aee7b3acde01ffa48b69eb066e05ac3dae6",
+        "assets/pixel/travel/act2_batch6/toll/collector_wave.webp": "c4c3ccc3ebd33e84cd55f9df661e95e95595e39a83ff68590b220d36a32c307d",
+        "assets/pixel/travel/act2_batch6/toll/guard_away.webp": "e3435759f1644936102db25ed2321223a50e96df2049ce3fe7169fb4c9868146",
+        "assets/pixel/travel/act2_batch6/toll/guard_idle.webp": "9214d0837d91577cdf1bdd644c46abb5c0a24f3d4d998e27317024909adbc05b",
+        "assets/pixel/travel/act2_batch6/toll/plate.webp": "7172cb6005763360148bb88b0d1884b4cd5c2e52925114912558f4c6c18d7287",
+        "assets/pixel/travel/act2_batch6/toll/toll_book.webp": "97cea58a9ef0c81b21f1324990e6d628f545f90dddf8002d02203de02906b2b2",
+        "assets/pixel/travel/act2_batch6/yard/family_escape.webp": "76f6f5f8442f745821bbf7b541636777cc76304cd2b428603779c87ea690250c",
+        "assets/pixel/travel/act2_batch6/yard/family_wait.webp": "57a6ace8ca621342354e09a76d66af24774715295a7e2da9e0145418240e7660",
+        "assets/pixel/travel/act2_batch6/yard/guard_distracted.webp": "03d6cdd0c0414074b93ffaa8df481eda52d695297a3f8aec4dc26f86935a5043",
+        "assets/pixel/travel/act2_batch6/yard/guard_idle.webp": "38958e82ba2b1d88fadec4aa78528c12b5a4162e5bc4971d5457b966ebaa9c34",
+        "assets/pixel/travel/act2_batch6/yard/guard_release.webp": "993b4455572e8c1f5012ed56f4d81f3d5284b08291ce55202e33f21fd3422b05",
+        "assets/pixel/travel/act2_batch6/yard/plate.webp": "3fd02af8a98947d82c61e2588ec49975e844b40cbd18d00667d5408212eb7e34",
+        "assets/source_archive/act2_travel_batch6/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/act2_travel_batch6/flag_plate.webp": "fbd63506f7e11188614e40df8474901f02cf6c0bc20632962b4eeadd1ebf654e",
+        "assets/source_archive/act2_travel_batch6/flag_sheet.webp": "c44ec6b3e42c5586fbaa276ec2ec9829571886796340e0bc6128287a7e3a6496",
+        "assets/source_archive/act2_travel_batch6/toll_plate.webp": "516bb5dc43b0a51dbe2a7a5ca4fef40e611c48baa5e889238c4682dd49569bae",
+        "assets/source_archive/act2_travel_batch6/toll_sheet.webp": "84ee4fcb07746ed2ebd1deb84f96b326930a99cd75138ca1cea6654b4d29b44e",
+        "assets/source_archive/act2_travel_batch6/yard_plate.webp": "ccd155c52b2b90759b6607456a702609ed0843a302cc9363e8a92c0913fe601d",
+        "assets/source_archive/act2_travel_batch6/yard_sheet.webp": "e726da3138f369a3eba1193c7a3922d898dca03efdfd946c8d66b472f0668838",
+        "docs/qa/act2_travel_batch6/composition_review.jpg": "64b9fce1f2156d5c9ef54d63781c099cdb78132ef41580ad2b0f3686d1944fd3"
+      }
     }
   ],
   "release": {

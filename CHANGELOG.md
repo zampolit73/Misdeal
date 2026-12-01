@@ -1,3 +1,8 @@
+## 2026-12-01 — Act II Travel batch 6 city road F6
+
+- Added three original calibrated plates and 16 alpha cels for nine actual caravan, detainee-yard and toll outcomes; exact prior guide/list/book outcome gates, reusable cart and parchment, moving civilian depth and precise foreground layers.
+- Godot 4.7.2: 18466/18466 (63 cases), Batch 5 deck 765/765; 36 static runtime composites. Isolated F6 only; native review and deck integration pending. No cards, campaign, combat, balance, rules or save change.
+
 ## 2026-12-01 — Act II Travel batch 5 deck integration
 
 - Route nine resolved river-road outcomes through the shared post-resolve player, retaining the legacy river fallback. Preserve exact scale-calibrated art, previous #6 witness discount and #1 wheel, real party and independent F6.

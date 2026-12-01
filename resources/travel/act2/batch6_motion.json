@@ -1,0 +1,940 @@
+{
+  "act2_white_flag": {
+    "folder": "flag",
+    "scale_reference": {
+      "kind": "freight wagon wheel",
+      "px": 130,
+      "metres": 1.15,
+      "floor_y": 538,
+      "depth_slope": 0.42
+    },
+    "npc_foot": [
+      564,
+      570
+    ],
+    "npc_height": 217,
+    "side": 1,
+    "stop": [
+      765,
+      585
+    ],
+    "gap": 190,
+    "road_y": 590,
+    "clear": 650,
+    "rank_depth": -12,
+    "tone": [
+      0.93,
+      0.9,
+      0.86
+    ],
+    "layers": {
+      "carter": {
+        "files": [
+          "carter_idle.webp",
+          "carter_escort.webp",
+          "carter_reins.webp"
+        ],
+        "at": [
+          564,
+          570
+        ],
+        "height": 217,
+        "depth": 572,
+        "hidden": false,
+        "actor": true,
+        "pose_heights": [
+          217,
+          217,
+          217
+        ]
+      },
+      "patient": {
+        "files": [
+          "patient_seated.webp",
+          "patient_support.webp"
+        ],
+        "at": [
+          345,
+          610
+        ],
+        "height": 234,
+        "depth": 612,
+        "hidden": false,
+        "actor": true,
+        "pose_heights": [
+          185,
+          234
+        ],
+        "ground_track": true
+      },
+      "cart": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch2/bed/cart.webp"
+        ],
+        "at": [
+          155,
+          650
+        ],
+        "height": 160,
+        "depth": 652,
+        "hidden": true
+      },
+      "purse": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch1/ruts/cel_5.webp"
+        ],
+        "at": [
+          650,
+          430
+        ],
+        "height": 28,
+        "depth": 680,
+        "hidden": true
+      }
+    },
+    "branches": {
+      "escort": {
+        "carter": [
+          [
+            3.5,
+            1,
+            564,
+            570,
+            true
+          ],
+          [
+            5.6,
+            0,
+            564,
+            570,
+            true
+          ]
+        ],
+        "patient": [
+          [
+            4,
+            1,
+            345,
+            610,
+            true
+          ],
+          [
+            5.6,
+            1,
+            470,
+            610,
+            true
+          ],
+          [
+            6.5,
+            1,
+            578,
+            620,
+            true
+          ],
+          [
+            9.6,
+            1,
+            1130,
+            620,
+            true
+          ]
+        ]
+      },
+      "rent": {
+        "carter": [
+          [
+            3.5,
+            2,
+            564,
+            570,
+            true
+          ],
+          [
+            5.6,
+            0,
+            564,
+            570,
+            true
+          ]
+        ],
+        "cart": [
+          [
+            4.2,
+            0,
+            155,
+            650,
+            true
+          ],
+          [
+            5.8,
+            0,
+            200,
+            650,
+            true
+          ],
+          [
+            9.6,
+            0,
+            200,
+            650,
+            true
+          ]
+        ],
+        "purse": [
+          [
+            3.4,
+            0,
+            668,
+            452,
+            true
+          ],
+          [
+            4.05,
+            0,
+            615,
+            452,
+            true
+          ],
+          [
+            4.45,
+            0,
+            615,
+            452,
+            false
+          ]
+        ]
+      }
+    }
+  },
+  "act2_detainee_yard": {
+    "folder": "yard",
+    "scale_reference": {
+      "kind": "open gate upright post",
+      "px": 342,
+      "metres": 1.85,
+      "floor_y": 674,
+      "depth_slope": 0.42
+    },
+    "npc_foot": [
+      521,
+      520
+    ],
+    "npc_height": 268,
+    "side": 1,
+    "stop": [
+      783,
+      522
+    ],
+    "gap": 208,
+    "road_y": 535,
+    "clear": 643,
+    "rank_depth": -36,
+    "tone": [
+      0.93,
+      0.9,
+      0.86
+    ],
+    "layers": {
+      "guard": {
+        "files": [
+          "guard_idle.webp",
+          "guard_release.webp",
+          "guard_distracted.webp"
+        ],
+        "at": [
+          521,
+          520
+        ],
+        "height": 268,
+        "depth": 522,
+        "hidden": false,
+        "actor": true,
+        "pose_heights": [
+          281,
+          268,
+          281
+        ]
+      },
+      "family": {
+        "files": [
+          "family_wait.webp",
+          "family_escape.webp"
+        ],
+        "at": [
+          250,
+          430
+        ],
+        "height": 230,
+        "depth": 432,
+        "hidden": false,
+        "actor": true,
+        "pose_heights": [
+          230,
+          230
+        ],
+        "ground_track": true
+      },
+      "purse": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch1/ruts/cel_5.webp"
+        ],
+        "at": [
+          696,
+          421
+        ],
+        "height": 29,
+        "depth": 680,
+        "hidden": true
+      }
+    },
+    "branches": {
+      "ransom": {
+        "guard": [
+          [
+            3.9,
+            1,
+            521,
+            520,
+            true
+          ],
+          [
+            5.6,
+            0,
+            521,
+            520,
+            true
+          ]
+        ],
+        "purse": [
+          [
+            3.4,
+            0,
+            689,
+            418,
+            true
+          ],
+          [
+            4.05,
+            0,
+            590,
+            412,
+            true
+          ],
+          [
+            4.45,
+            0,
+            590,
+            412,
+            false
+          ]
+        ],
+        "family": [
+          [
+            4.4,
+            1,
+            250,
+            430,
+            true
+          ],
+          [
+            5.6,
+            1,
+            405,
+            440,
+            true
+          ],
+          [
+            6.6,
+            1,
+            605,
+            510,
+            true
+          ],
+          [
+            7.4,
+            1,
+            650,
+            555,
+            true
+          ],
+          [
+            9.6,
+            1,
+            1010,
+            570,
+            true
+          ]
+        ]
+      },
+      "back_way": {
+        "guard": [
+          [
+            3.55,
+            2,
+            521,
+            520,
+            true
+          ],
+          [
+            6.7,
+            0,
+            521,
+            520,
+            true
+          ]
+        ],
+        "family": [
+          [
+            4.4,
+            1,
+            250,
+            430,
+            true
+          ],
+          [
+            5.6,
+            1,
+            435,
+            442,
+            true
+          ],
+          [
+            6.7,
+            1,
+            610,
+            510,
+            true
+          ],
+          [
+            7.5,
+            1,
+            690,
+            548,
+            true
+          ],
+          [
+            9.6,
+            1,
+            1030,
+            550,
+            true
+          ]
+        ]
+      },
+      "pass": {}
+    },
+    "foreground": {
+      "name": "YardGateForeground",
+      "depth": 550,
+      "polygon": [
+        [
+          0,
+          511
+        ],
+        [
+          142,
+          475
+        ],
+        [
+          145,
+          472
+        ],
+        [
+          160,
+          473
+        ],
+        [
+          160,
+          483
+        ],
+        [
+          253,
+          458
+        ],
+        [
+          253,
+          447
+        ],
+        [
+          270,
+          443
+        ],
+        [
+          290,
+          453
+        ],
+        [
+          336,
+          442
+        ],
+        [
+          337,
+          321
+        ],
+        [
+          345,
+          313
+        ],
+        [
+          381,
+          313
+        ],
+        [
+          400,
+          325
+        ],
+        [
+          400,
+          370
+        ],
+        [
+          552,
+          337
+        ],
+        [
+          559,
+          339
+        ],
+        [
+          559,
+          562
+        ],
+        [
+          403,
+          658
+        ],
+        [
+          402,
+          674
+        ],
+        [
+          0,
+          720
+        ]
+      ]
+    }
+  },
+  "act2_price_of_protection": {
+    "folder": "toll",
+    "scale_reference": {
+      "kind": "toll desk top to floor",
+      "px": 206,
+      "metres": 0.95,
+      "floor_y": 626,
+      "depth_slope": 0.65
+    },
+    "npc_foot": [
+      320,
+      570
+    ],
+    "npc_height": 354,
+    "side": 1,
+    "stop": [
+      764,
+      477
+    ],
+    "gap": 215,
+    "road_y": 490,
+    "clear": 640,
+    "rank_depth": -35,
+    "tone": [
+      0.93,
+      0.9,
+      0.86
+    ],
+    "layers": {
+      "collector": {
+        "files": [
+          "collector_idle.webp",
+          "collector_accept.webp",
+          "collector_wave.webp"
+        ],
+        "at": [
+          320,
+          570
+        ],
+        "height": 354,
+        "depth": 572,
+        "hidden": false,
+        "actor": true,
+        "pose_heights": [
+          354,
+          319,
+          354
+        ]
+      },
+      "guard": {
+        "files": [
+          "guard_idle.webp",
+          "guard_away.webp"
+        ],
+        "at": [
+          561,
+          465
+        ],
+        "height": 286,
+        "depth": 467,
+        "hidden": false,
+        "actor": true,
+        "pose_heights": [
+          300,
+          300
+        ]
+      },
+      "book": {
+        "files": [
+          "toll_book.webp"
+        ],
+        "at": [
+          620,
+          430
+        ],
+        "height": 40,
+        "depth": 680,
+        "hidden": true
+      },
+      "list": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch4/debt/parchment.webp"
+        ],
+        "at": [
+          620,
+          430
+        ],
+        "height": 38,
+        "depth": 680,
+        "hidden": true
+      },
+      "purse": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch1/ruts/cel_5.webp"
+        ],
+        "at": [
+          665,
+          435
+        ],
+        "height": 27,
+        "depth": 680,
+        "hidden": true
+      }
+    },
+    "branches": {
+      "book": {
+        "collector": [
+          [
+            3.8,
+            1,
+            320,
+            570,
+            true
+          ],
+          [
+            5.35,
+            2,
+            320,
+            570,
+            true
+          ],
+          [
+            5.7,
+            0,
+            320,
+            570,
+            true
+          ]
+        ],
+        "guard": [
+          [
+            4.7,
+            1,
+            561,
+            465,
+            true
+          ],
+          [
+            5.6,
+            0,
+            561,
+            465,
+            true
+          ]
+        ],
+        "book": [
+          [
+            3.8,
+            0,
+            679,
+            380,
+            true
+          ],
+          [
+            4.45,
+            0,
+            480,
+            421,
+            true
+          ],
+          [
+            5.05,
+            0,
+            480,
+            421,
+            true
+          ],
+          [
+            5.35,
+            0,
+            679,
+            380,
+            false
+          ]
+        ]
+      },
+      "list": {
+        "collector": [
+          [
+            3.8,
+            1,
+            320,
+            570,
+            true
+          ],
+          [
+            5.35,
+            2,
+            320,
+            570,
+            true
+          ],
+          [
+            5.7,
+            0,
+            320,
+            570,
+            true
+          ]
+        ],
+        "guard": [
+          [
+            4.7,
+            1,
+            561,
+            465,
+            true
+          ],
+          [
+            5.6,
+            0,
+            561,
+            465,
+            true
+          ]
+        ],
+        "list": [
+          [
+            3.8,
+            0,
+            679,
+            380,
+            true
+          ],
+          [
+            4.45,
+            0,
+            480,
+            421,
+            true
+          ],
+          [
+            5.05,
+            0,
+            480,
+            421,
+            true
+          ],
+          [
+            5.35,
+            0,
+            679,
+            380,
+            false
+          ]
+        ]
+      },
+      "pay": {
+        "collector": [
+          [
+            3.7,
+            1,
+            320,
+            570,
+            true
+          ],
+          [
+            5.6,
+            0,
+            320,
+            570,
+            true
+          ]
+        ],
+        "purse": [
+          [
+            3.4,
+            0,
+            679,
+            380,
+            true
+          ],
+          [
+            4.05,
+            0,
+            480,
+            421,
+            true
+          ],
+          [
+            4.45,
+            0,
+            480,
+            421,
+            false
+          ]
+        ]
+      },
+      "pass": {
+        "collector": [
+          [
+            3.8,
+            2,
+            320,
+            570,
+            true
+          ],
+          [
+            5.6,
+            0,
+            320,
+            570,
+            true
+          ]
+        ]
+      }
+    },
+    "foreground": {
+      "name": "TollDeskForeground",
+      "depth": 610,
+      "polygon": [
+        [
+          111,
+          409
+        ],
+        [
+          516,
+          404
+        ],
+        [
+          577,
+          440
+        ],
+        [
+          579,
+          455
+        ],
+        [
+          548,
+          458
+        ],
+        [
+          546,
+          472
+        ],
+        [
+          115,
+          465
+        ],
+        [
+          112,
+          449
+        ]
+      ]
+    },
+    "foreground_parts": [
+      {
+        "name": "TollLeftLeg",
+        "depth": 610,
+        "polygon": [
+          [
+            140,
+            460
+          ],
+          [
+            171,
+            460
+          ],
+          [
+            176,
+            610
+          ],
+          [
+            149,
+            623
+          ],
+          [
+            140,
+            618
+          ]
+        ]
+      },
+      {
+        "name": "TollRightLeg",
+        "depth": 610,
+        "polygon": [
+          [
+            506,
+            459
+          ],
+          [
+            540,
+            462
+          ],
+          [
+            548,
+            622
+          ],
+          [
+            518,
+            634
+          ],
+          [
+            501,
+            627
+          ]
+        ]
+      },
+      {
+        "name": "TollCrossbar",
+        "depth": 610,
+        "polygon": [
+          [
+            151,
+            550
+          ],
+          [
+            516,
+            548
+          ],
+          [
+            518,
+            579
+          ],
+          [
+            151,
+            582
+          ]
+        ]
+      }
+    ]
+  }
+}
