@@ -14,10 +14,10 @@ F5: победа в I акте → «На Южную дорогу» → разд
 | 5 | Ставка на колесо | [wager](../assets/pixel/events/act2/choices/act2_wheel_wager/wager.webp) — Взять 6 золота на колесо / [refuse](../assets/pixel/events/act2/choices/act2_wheel_wager/refuse.webp) — Отказаться | В игре |
 | 6 | Хлеб с короной | [take_ration](../assets/pixel/events/act2/choices/act2_bread_with_crown/take_ration.webp) — Взять паёк / [pay_for_family](../assets/pixel/events/act2/choices/act2_bread_with_crown/pay_for_family.webp) — Оплатить хлеб семье / [leave](../assets/pixel/events/act2/choices/act2_bread_with_crown/leave.webp) — Продолжить путь | В игре |
 | 7 | Посевной мешок | [save_seed](../assets/pixel/events/act2/choices/act2_seed_sack/save_seed.webp) — Выкупить зерно для посева / [rations](../assets/pixel/events/act2/choices/act2_seed_sack/rations.webp) — Взять немного провизии | В игре |
-| 9 | Подкова на двери | `repair` — Починить снаряжение / `iron` — Оставить железо дорожным мастерам | Ожидает |
-| 10 | Чужая койка | `rest` — Заплатить за лечение / `help` — Помочь с перевозкой раненого | Ожидает |
+| 9 | Подкова на двери | [repair](../assets/pixel/events/act2/choices/act2_horseshoe_on_door/repair.webp) — Починить снаряжение / [iron](../assets/pixel/events/act2/choices/act2_horseshoe_on_door/iron.webp) — Оставить железо дорожным мастерам | В игре |
+| 10 | Чужая койка | [rest](../assets/pixel/events/act2/choices/act2_borrowed_bed/rest.webp) — Заплатить за лечение / [help](../assets/pixel/events/act2/choices/act2_borrowed_bed/help.webp) — Помочь с перевозкой раненого | В игре |
 | 11 | Жернов в тишине | `restore` — Помочь запустить жернов / `restore_iron` — Пустить в дело железо кузнеца / `buy` — Купить паёк и продолжить / `pass` — Пройти дальше | Ожидает |
-| 14 | Рыбачья коптильня | `meal` — Купить припасы / `boat` — Нанять лодку / `pass` — Пройти мимо | Ожидает |
+| 14 | Рыбачья коптильня | [meal](../assets/pixel/events/act2/choices/act2_fisher_smokehouse/meal.webp) — Купить припасы / [boat](../assets/pixel/events/act2/choices/act2_fisher_smokehouse/boat.webp) — Нанять лодку / [pass](../assets/pixel/events/act2/choices/act2_fisher_smokehouse/pass.webp) — Пройти мимо | В игре |
 | 16 | Лесная доля | `share` — Помочь раздать мешки / `reserve` — Выкупить долю для возчиков | Ожидает |
 | 20 | Охотничий навес | `rest` — Отдохнуть под навесом / `shelter` — Оставить укрытие семье | Ожидает |
 | 21 | Костёр без знамён | `escort` — Дать припасы беглецам / `hire` — Нанять проводников / `pass` — Оставить их у костра | Ожидает |
@@ -39,6 +39,8 @@ F5: победа в I акте → «На Южную дорогу» → разд
 
 - Пакет 1. Godot 4.7.2 headless: 242/242 (варианты, арт, тексты, доступность, фокус, Enter, мышь и однократное применение); интеграция кампании и слота — 351/351. Композиции WebP проверены при размере окна иллюстрации. Нативный скриншот в этой среде недоступен. [Референсы и запросы](provenance/act2-event-choice-b1.json).
 
+- Пакет 2. Godot 4.7.2 headless: 408/408 по всем опубликованным вариантам. Проверены обрезка иллюстраций, читаемость, цена лечения и найма лодки, фокус и недоступность платных вариантов. [Референсы и запросы](provenance/act2-event-choice-b2.json).
+
 ## Продолжение
 
-В игре **4/24 событий, 9/63 карточек**. Следующий пакет — события № 9, 10, 11, 14. Ожидают событий: 20.
+В игре **7/24 событий, 16/63 карточек**. Следующий пакет — события № 11, 16, 20, 21. Ожидают событий: 17.

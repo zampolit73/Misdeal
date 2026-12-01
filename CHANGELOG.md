@@ -1,4 +1,8 @@
 
+## Act II Event Choice Cards 1.0 · Batch 2
+
+- Пакет 2: 7/24 событий, 16/63 карточек в кампании и F6. Следующие события № 11, 16, 20, 21. [Реестр, иллюстрации и проверки](docs/ACT2_EVENT_CHOICE_CARDS_PROGRESS.md).
+
 ## Act II Event Choice Cards 1.0 · Batch 1
 
 - Пакет 1: 4/24 событий, 9/63 карточек в кампании и F6. Следующие события № 9, 10, 11, 14. [Реестр, иллюстрации и проверки](docs/ACT2_EVENT_CHOICE_CARDS_PROGRESS.md).

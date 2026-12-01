@@ -218,6 +218,28 @@
   ],
   "new_resources": [
     {
+      "id": "act2-event-choice-b2",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Act II Event Choice Cards 1.0 / b2",
+      "obtained_on": "2026-12-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generated paintings using only project-internal Act I style and existing approved Act II location/character references. No external image intake. Output and commercial-release review follow the project policy.",
+      "evidence": "docs/ACT2_EVENT_CHOICE_CARDS_PROGRESS.md",
+      "files": {
+        "assets/pixel/events/act2/choices/act2_horseshoe_on_door/repair.webp": "577cc3fc9c860b894ee874a6555183fc35d4e053d8c5fc826a9d43f59096cbd3",
+        "assets/pixel/events/act2/choices/act2_horseshoe_on_door/iron.webp": "00a4843e21dd740f174578fcb9ca0bafa9cd046df3b699245ae1a30f7f424c41",
+        "assets/pixel/events/act2/choices/act2_borrowed_bed/rest.webp": "ccafe939952d2c6e73ceff818d35837330dd965d59b64f0404fb6e665f3ab39f",
+        "assets/pixel/events/act2/choices/act2_borrowed_bed/help.webp": "dad28091d736d93e2fa1aba93c7f39d4c01c3a49e7f35e728e9865fe08300145",
+        "assets/pixel/events/act2/choices/act2_fisher_smokehouse/meal.webp": "9af44b8ca9463fbb1d4c4c6e280455a6d948bd36045ca58584385323b7c10b65",
+        "assets/pixel/events/act2/choices/act2_fisher_smokehouse/boat.webp": "bf32a8ee0df6c5476386512f5bff0994e86152563fa5ebb90c2a4a6d4b7d1210",
+        "assets/pixel/events/act2/choices/act2_fisher_smokehouse/pass.webp": "4eb2fe073347ecc2fda6f9f7fce83283fa19b6b75bdc075be1564b603d5ebbee"
+      }
+    },
+    {
       "id": "act2-event-choice-b1",
       "status": "verified",
       "origin": "generated",

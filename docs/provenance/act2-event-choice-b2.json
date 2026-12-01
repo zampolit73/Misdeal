@@ -1,0 +1,86 @@
+{
+  "batch": "b2",
+  "generator": "OpenAI ImageGen",
+  "reference_revision": "e45ddd0ef4263d17f328bdcdd7c6fc26737254e4",
+  "output": "Each authored row is cropped at its own edges, inset 3px vertically, center-fit to 576×256 using Lanczos, and stored as WebP quality 90. No external imagery.",
+  "entries": [
+    {
+      "event": "act2_horseshoe_on_door",
+      "top_to_bottom": [
+        "repair",
+        "iron"
+      ],
+      "prompt": [
+        "On the blacksmith's bench a battered harness buckle is hammered back into alignment, close view of smith at work.",
+        "At the workshop door, a bundle of old bars wrapped in leather is left beside the horseshoe, with the smith receiving it at threshold."
+      ],
+      "reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_horseshoe_on_door.webp",
+        "assets/pixel/events/final_five/false_weights/choices/fair.webp"
+      ],
+      "source_sheet_sha256": "17a52c6e03d15ab5583508da1f6f029814432460c751eb6e28c7fb8571b62c34",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "row_edges_y": [
+        0,
+        627,
+        1254
+      ]
+    },
+    {
+      "event": "act2_borrowed_bed",
+      "top_to_bottom": [
+        "rest",
+        "help"
+      ],
+      "prompt": [
+        "Warm bedside view inside the roadside shelter, the medic in existing clothing binds a wounded traveler's forearm beside the paid coins.",
+        "Outside the same shelter, two human adults carry a single blanket-covered wounded carter on a simple wooden stretcher toward a cart, caught side-on."
+      ],
+      "reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_borrowed_bed.webp",
+        "assets/pixel/events/final_five/false_weights/choices/fair.webp"
+      ],
+      "source_sheet_sha256": "7ff19a3407c7fe3b2495fe624865078acf75f861c1bbd0f2813a82e813110d0c",
+      "source_dimensions": [
+        1254,
+        1254
+      ],
+      "row_edges_y": [
+        0,
+        627,
+        1254
+      ]
+    },
+    {
+      "event": "act2_fisher_smokehouse",
+      "top_to_bottom": [
+        "meal",
+        "boat",
+        "pass"
+      ],
+      "prompt": [
+        "Close-up in the river smokehouse, smoked fish in a bundle handed to a traveler over the counter, same rustic owner and structure as reference.",
+        "From the small quay of the smokehouse, a boatman steadies a rented timber rowboat, coarse mooring rope, dark river behind.",
+        "The cloaked traveler's back on the bank path beyond the smokehouse, a bundle of unbought fish hanging under roof left behind toward the edge."
+      ],
+      "reference_paths": [
+        "assets/pixel/act2_southern_road/cards/act2_fisher_smokehouse.webp",
+        "assets/pixel/events/final_five/false_weights/choices/fair.webp"
+      ],
+      "source_sheet_sha256": "6d06ad1ab4c21d63c3788718b68c1d9592dc229ab429e32db7cc4a733cd4e1c7",
+      "source_dimensions": [
+        1024,
+        1536
+      ],
+      "row_edges_y": [
+        0,
+        512,
+        1024,
+        1536
+      ]
+    }
+  ]
+}

@@ -178,12 +178,16 @@
     "options": [
       {
         "id": "repair",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_horseshoe_on_door/repair.webp",
+        "choice_preview": "Отремонтировать снаряжение у дорожного кузнеца.",
         "label": "Починить снаряжение",
         "gold": -7,
         "heal": 16
       },
       {
         "id": "iron",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_horseshoe_on_door/iron.webp",
+        "choice_preview": "Оставить железо мастерам. Оно пригодится для следующих работ на дороге.",
         "label": "Оставить железо дорожным мастерам",
         "flags": [
           "repair_iron"
@@ -201,12 +205,16 @@
     "options": [
       {
         "id": "rest",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_borrowed_bed/rest.webp",
+        "choice_preview": "Уложить раненых и дать лекарю осмотреть отряд.",
         "label": "Заплатить за лечение",
         "gold": -9,
         "heal": 20
       },
       {
         "id": "help",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_borrowed_bed/help.webp",
+        "choice_preview": "Помочь доставить раненого возчика. Отряд тоже получит немного помощи.",
         "label": "Помочь с перевозкой раненого",
         "heal": 8,
         "flags": [
@@ -292,12 +300,16 @@
     "options": [
       {
         "id": "meal",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_fisher_smokehouse/meal.webp",
+        "choice_preview": "Купить копчёную рыбу для отряда.",
         "label": "Купить припасы",
         "heal": 14,
         "gold": -5
       },
       {
         "id": "boat",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_fisher_smokehouse/boat.webp",
+        "choice_preview": "Договориться с рыбаком о лодке на переправе.",
         "label": "Нанять лодку",
         "gold": -9,
         "flags": [
@@ -306,6 +318,8 @@
       },
       {
         "id": "pass",
+        "choice_art": "res://assets/pixel/events/act2/choices/act2_fisher_smokehouse/pass.webp",
+        "choice_preview": "Оставить припасы и лодку рыбаку и идти по берегу.",
         "label": "Пройти мимо"
       }
     ]
