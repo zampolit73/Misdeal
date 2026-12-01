@@ -1,3 +1,8 @@
+## 2026-12-01 — Act II Travel batch 5 deck integration
+
+- Route nine resolved river-road outcomes through the shared post-resolve player, retaining the legacy river fallback. Preserve exact scale-calibrated art, previous #6 witness discount and #1 wheel, real party and independent F6.
+- Godot 4.7.2: 765/765 (30 cases and gates), Batch 4 504/504; full route **3157/3157**, unchanged XIII Ranger 20.125 HP. Native visual acceptance pending; no Act I, card art, campaign, balance, rules or save changes.
+
 ## 2026-12-01 — Act II Travel batch 5 riverside F6
 
 - Three original environment-calibrated plates, 17 alpha cels, nine resolved outcomes for ledger, healer and stranded carters. Exact prior wheel and previous family witness gates. Independent F6 only.

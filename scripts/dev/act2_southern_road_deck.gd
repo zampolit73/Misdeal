@@ -11,6 +11,7 @@ const TRAVEL_BATCH1 := preload("res://scripts/dev/act2_travel_batch1_player.gd")
 const TRAVEL_BATCH2 := preload("res://scripts/dev/act2_travel_batch2_player.gd")
 const TRAVEL_BATCH3_FILM := preload("res://scripts/travel/act2_batch3_motion.gd")
 const TRAVEL_BATCH4_FILM := preload("res://scripts/travel/act2_batch4_motion.gd")
+const TRAVEL_BATCH5_FILM := preload("res://scripts/travel/act2_batch5_motion.gd")
 const RED_TRAVEL := preload("res://scripts/dev/act2_red_sails_travel.gd")
 const ART := preload("res://scripts/ui/card_art_catalog.gd")
 const CARD_SKIN := preload("res://scripts/ui/card_ds3_skin.gd")
@@ -385,6 +386,8 @@ func _continue_after(id: String, message: String, resolved_action := "") -> void
 		film_script = TRAVEL_BATCH3_FILM
 	elif TRAVEL_BATCH4_FILM.supports_market_event(id, resolved_action):
 		film_script = TRAVEL_BATCH4_FILM
+	elif TRAVEL_BATCH5_FILM.supports_river_road_event(id, resolved_action):
+		film_script = TRAVEL_BATCH5_FILM
 	if film_script != null:
 		var movie := TRAVEL_BATCH2.new()
 		if movie.prepare(id, state.party_roles, resolved_action, message, film_script):

@@ -1,6 +1,6 @@
 # Act II · Cinematic Travel Batch 5 — river road candidate
 
-Independent F6: `scenes/dev/act2_travel_batch5.tscn`. Z/X location, arrows choice, 1/2/3 party size, Q/E roster, C actual previous-record witness, P pause, R replay, H captions. Full deck integration and native visual approval are separate next steps. These are staged moving films, with discrete authored NPC poses and item tracks, not a full continuous skeletal character animation.
+Independent F6: `scenes/dev/act2_travel_batch5.tscn`. Z/X location, arrows choice, 1/2/3 party size, Q/E roster, C actual previous-record witness, P pause, R replay, H captions. The exact films are now integrated into the full development F6 deck; native visual approval remains open. These are staged moving films, with discrete authored NPC poses and item tracks, not a full continuous skeletal character animation.
 
 | Card | Actual outcome ID | Staging |
 |---|---|---|
@@ -24,9 +24,14 @@ Generated 2026-12-01 solely from exact approved internal card pixels at base `81
 
 Production prompt set: reference #27 autumn riverside grain warehouse, blank ledger table with sacks and empty dry wharf, long camera-level lateral lane; #28 timber infirmary with empty cot, warm lanterns, cold wet river street and raised plank floor; #32 autumn country road, stranded freight cart with exposed axle, ditch and clear approach. Exact original mood/materials, finely textured HD pixel-art, believable adult-scale environment, no baked people, no UI. Three genuine alpha sheets against same exact card refs: ledger scribe writing/sealing/offering, porter idle/contract, parchment; healer idle/treat/accept, refugee, bandages and supplies; carter idle/crouch/relief, driver idle/hire, spare chocks. Full silhouette with visible soles, native proportions, no labels, transparent gutters. Six intact lossless source WebPs in `assets/source_archive/act2_travel_batch5/`; repeat crops using `python tools/art/pack_act2_travel_batch5.py`. Central plate crop, no anisotropic scaling; alpha threshold and measured cell boundaries; unused chocks retained only in original sheet. Exact existing wheel `act2_batch1/ruts/cel_4.webp`, ferry-road cart `act2_batch2/bed/cart.webp`, prior purse and approved HD hero variants reused, not regenerated. No external assets.
 
-## QA
+## Isolated candidate QA
 
 - Godot 4.7.2 headless: `godot --headless --path . --script scripts/dev/act2_travel_batch5_smoke.gd` **18617/18617 checks**, 63 outcomes × rosters in total, 18 time slices for each combination, plus seven witness cases. Real prices, normalized outcomes, flags, HP, no presentation mutation, exact earlier wheel, direction and sole anchors, adult-size bounds independent of prior arbitrary sprite sizes, action/hero clearance, branch-only props, insufficient gold and unavailable-wheel gates. Initial clearance check found 24 overlaps; route gap increased in the infirmary and ditch and checks re-run.
 - Final regression after asset packing cleanup: Batch 5 **18617/18617**, Batch 4 integrated deck **504/504** (24 cases). License inventory: **491/491**, zero errors and eight pre-existing legacy-release warnings.
-- Native visual/motion/audio review is open. Original card faces, game rules, full deck routing, Act I, campaign and saves remain unchanged.
-- Next step after explicit instruction: route exactly nine actual outcomes through shared post-resolve player, bypass old RED_TRAVEL only for matching #27/#28 resolved branches, with a deck regression exercising actual previous #6 witness and #1 wheel. Never repeat resolve or fake discounts/flags.
+- Native visual/motion/audio review is open. Original card faces, game rules, Act I, campaign and saves remain unchanged. The original candidate did not change full deck routing; integration is documented below.
+## Full development deck integration
+
+After the player's instruction to continue, the shared post-resolve player selects exactly nine committed outcomes in `scenes/dev/act2_southern_road_deck.tscn`. Actual outcome IDs, original resolver result captions, real roster, scale profile, desk foreground and previous wheel are retained. For #27/#28 legacy RED_TRAVEL remains available if the layered film is unsupported/unavailable; #32 falls through to offers. No repeat resolve or game state change on playback, finish or fallback.
+
+- Godot 4.7.2: `godot --headless --path . --script scripts/dev/act2_travel_batch5_deck_smoke.gd` **765/765** checks (30 cases: nine outcomes × three party sizes, plus three discounted ledger choices). Genuine #6 family payment, 14/5 ledger gates, exact five-gold boundary, earlier #1 wheel, treatment clamping, actual flags, branch-only props, desk layer and no presentation mutation; each skip/automatic finish emits once. Both committed fallback paths tested. Batch 4 deck regression **504/504**; full route **3157/3157**, unchanged XIII Ranger 20.125 HP.
+- Native graphical movement and visual acceptance remain open. The 36 static compositions are still evidence for the unchanged art and scale, not native graphical screenshots.
