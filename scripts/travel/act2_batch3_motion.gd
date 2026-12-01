@@ -3,6 +3,9 @@ extends "res://scripts/travel/act2_batch2_motion.gd"
 const FOREST := preload("res://resources/travel/act2/batch3_motion.json")
 const FOREST_ROOT := "res://assets/pixel/travel/act2_batch3/"
 
+static func supports_forest_event(id: String, outcome: String) -> bool:
+	return FOREST.data.has(id) and FOREST.data[id].branches.has(outcome)
+
 func _event_profile(id: String) -> Dictionary:
 	return FOREST.data.get(id, {})
 

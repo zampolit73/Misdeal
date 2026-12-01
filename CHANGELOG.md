@@ -1,3 +1,8 @@
+## 2026-12-01 — Act II Travel batch 3 deck integration
+
+- Full F6 plays the seven resolved forest outcomes after the authoritative resolver, via the shared presentation-only player. Nine cinematic locations and 22 outcomes total. Original art, isolated F6, game rules and campaign/save unchanged.
+- Godot 4.7.2 headless: forest deck 349/349 (21 cases), previous batch 434/434, full route 3157/3157. Native visual review remains open.
+
 ## 2026-12-01 — Act II Travel batch 3 forest F6
 
 - Three original forest plates, 18 discrete NPC/prop cels, seven real outcomes, exact Act I living kneel/rise pose reuse and grounded hero staging. Isolated F6 only.

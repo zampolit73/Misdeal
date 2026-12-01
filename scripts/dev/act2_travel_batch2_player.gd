@@ -2,7 +2,7 @@ extends Control
 ## Presentation only. The full F6 deck resolves the event before preparing this player.
 signal finished
 const FILM := preload("res://scripts/travel/act2_batch2_motion.gd")
-const STORY := preload("res://resources/travel/act2/batch2_storyboard.json")
+const STORY := preload("res://resources/act2/southern_road_deck.json")
 const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
 
 var stage: Node2D
@@ -12,8 +12,8 @@ var caption := ""
 var scene_title := ""
 var text: Label
 
-func prepare(id: String, roles: Array, outcome: String, summary: String) -> bool:
-	stage = FILM.new()
+func prepare(id: String, roles: Array, outcome: String, summary: String, film_script: GDScript = FILM) -> bool:
+	stage = film_script.new()
 	add_child(stage)
 	if not stage.configure_event(id, roles, outcome):
 		stage.free()

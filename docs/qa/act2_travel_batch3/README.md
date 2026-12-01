@@ -1,6 +1,6 @@
 # Act II · Cinematic Travel Batch 3 — forest candidate
 
-Isolated F6 `scenes/dev/act2_travel_batch3.tscn`; Z/X event, arrows choice, 1/2/3 party size, Q/E exact roster, P pause, R replay, H labels. Real catalog options resolved once in memory. The full deck still uses Batch 1+2, with no new routing, economy, campaign, combat or save changes.
+Isolated F6 `scenes/dev/act2_travel_batch3.tscn`; Z/X event, arrows choice, 1/2/3 party size, Q/E exact roster, P pause, R replay, H labels. Real catalog options resolved once in memory. The original candidate was isolated; see the integration update below. No economy, campaign, combat or save changes.
 
 | Event | Outcome | Staging |
 |---|---|---|
@@ -24,6 +24,10 @@ Reproduce runtime crops with `python tools/art/pack_act2_travel_batch3.py`. Meas
 
 ## Observed QA
 
-Godot 4.7.2 headless `godot --headless --path . --script scripts/dev/act2_travel_batch3_smoke.gd`: **8206/8206 checks**, 49 actual outcome × party configurations, 14 time samples apiece. Checks exact resolved gold, HP, flags, actor roster and original grounded cels; signed direction; actual alpha bounds of waiting heroes outside NPC zone and each other; paid rest cels only at rest; genuine prop/pose differences; no mutation on seek. Shared Batch 2 data-source hooks regression: **7588/7588** (63 cases). No Batch 3 routing.
+Godot 4.7.2 headless `godot --headless --path . --script scripts/dev/act2_travel_batch3_smoke.gd`: **8206/8206 checks**, 49 actual outcome × party configurations, 14 time samples apiece. Checks exact resolved gold, HP, flags, actor roster and original grounded cels; signed direction; actual alpha bounds of waiting heroes outside NPC zone and each other; paid rest cels only at rest; genuine prop/pose differences; no mutation on seek. Shared Batch 2 data-source hooks regression: **7588/7588** (63 cases). These motion tests preceded full-deck routing.
 
 [Composition evidence](composition_review.jpg), 42 CPU composites from actual Godot runtime sprite transforms, texture pixels and depth; final review shows one frame per outcome. Corrected fire contact, family shelter placement and hero spacing for resting cels. These are static/offline compositions, not native GPU screenshots or a human playtest. Native animation continuity, sound and hand/prop contact remain for the player's review.
+
+## Full-deck integration update · 2026-12-01
+
+Exact candidate connected after the player's instruction to continue. `godot --headless --path . --fixed-fps 60 --script scripts/dev/act2_travel_batch3_deck_smoke.gd`: **349/349**, 21 real outcome / party-size combinations with exact resolved cost, healing, flags, living kneel, unsupported path fallback, gold gate, one completion on skip or timeout, stable next offers and no mutation by presentation. Previous batch deck smoke **434/434**; full southern road deck smoke **3157/3157** with previous XIII result (Ranger 20.125 HP). No asset changes. Player assent to proceed is not an independent native graphics or human playtest report.

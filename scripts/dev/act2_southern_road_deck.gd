@@ -9,6 +9,7 @@ const RED_BATTLE := preload("res://scripts/dev/act2_red_sails_battle.gd")
 const RED_RULES := preload("res://scripts/event/act2_red_sails_rules.gd")
 const TRAVEL_BATCH1 := preload("res://scripts/dev/act2_travel_batch1_player.gd")
 const TRAVEL_BATCH2 := preload("res://scripts/dev/act2_travel_batch2_player.gd")
+const TRAVEL_BATCH3_FILM := preload("res://scripts/travel/act2_batch3_motion.gd")
 const RED_TRAVEL := preload("res://scripts/dev/act2_red_sails_travel.gd")
 const ART := preload("res://scripts/ui/card_art_catalog.gd")
 const CARD_SKIN := preload("res://scripts/ui/card_ds3_skin.gd")
@@ -376,9 +377,14 @@ func _continue_after(id: String, message: String, resolved_action := "") -> void
 			return
 		movie.free() # Result is already committed; missing art must not block progress.
 
+	var film_script: GDScript
 	if TRAVEL_BATCH2.FILM.supports_event(id, resolved_action):
+		film_script = TRAVEL_BATCH2.FILM
+	elif TRAVEL_BATCH3_FILM.supports_forest_event(id, resolved_action):
+		film_script = TRAVEL_BATCH3_FILM
+	if film_script != null:
 		var movie := TRAVEL_BATCH2.new()
-		if movie.prepare(id, state.party_roles, resolved_action, message):
+		if movie.prepare(id, state.party_roles, resolved_action, message, film_script):
 			_new_screen("travel")
 			movie.finished.connect(_show_offers, CONNECT_DEFERRED)
 			screen.add_child(movie)
