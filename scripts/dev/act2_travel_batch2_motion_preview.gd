@@ -46,6 +46,12 @@ func _card(id: String) -> Dictionary:
 			return card
 	return {}
 
+func _story() -> Array:
+	return STORY.data
+
+func _create_stage() -> Node2D:
+	return FILM.new()
+
 func replay() -> bool:
 	if not safe:
 		controls.text="Запустите отдельно через F6. Сохранения не затрагиваются."
@@ -56,10 +62,10 @@ func replay() -> bool:
 	elapsed=0.0
 	paused=false
 	caption.text="Z/X сцена · ←/→ исход · 1/2/3 размер · Q/E состав · P пауза · R повтор · H интерфейс"
-	var p: Dictionary=STORY.data[scene_index]
+	var p: Dictionary=_story()[scene_index]
 	var branch: Dictionary=p.branches[branch_index]
 	var party: Array=PARTIES[party_index]
-	stage=FILM.new()
+	stage=_create_stage()
 	add_child(stage)
 	if not stage.configure_event(p.id,party,branch.id):
 		var missing: Array[String]=stage.missing_assets
@@ -107,11 +113,11 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 	match event.keycode:
 		KEY_Z,KEY_X:
-			scene_index=posmod(scene_index+(-1 if event.keycode==KEY_Z else 1),STORY.data.size())
+			scene_index=posmod(scene_index+(-1 if event.keycode==KEY_Z else 1),_story().size())
 			branch_index=0
 			replay()
 		KEY_LEFT,KEY_RIGHT:
-			branch_index=posmod(branch_index+(-1 if event.keycode==KEY_LEFT else 1),STORY.data[scene_index].branches.size())
+			branch_index=posmod(branch_index+(-1 if event.keycode==KEY_LEFT else 1),_story()[scene_index].branches.size())
 			replay()
 		KEY_Q,KEY_E:
 			party_index=posmod(party_index+(-1 if event.keycode==KEY_Q else 1),PARTIES.size())

@@ -1,3 +1,8 @@
+## 2026-12-01 — Act II Travel batch 3 forest F6
+
+- Three original forest plates, 18 discrete NPC/prop cels, seven real outcomes, exact Act I living kneel/rise pose reuse and grounded hero staging. Isolated F6 only.
+- Godot 4.7.2: 8206/8206 (49 cases), Batch 2 regression 7588/7588; 42 offline composites. License inventory 433/433, 0 errors; native visual review pending. No deck route, rules, campaign or save changes.
+
 ## 2026-12-01 — Act II Travel batch 2 deck integration
 
 - Routed all nine real outcomes of #10/#11/#14 into the full isolated F6 deck with a presentation-only player, live result caption, automatic completion and skip; independent preview retained.

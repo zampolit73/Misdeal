@@ -1759,6 +1759,51 @@
         "docs/qa/act2_travel_batch2/composition_review.jpg": "c58aa2a1b1b3e9c2e5fedef094a0998feadb75d2cdc2b6077c914a2ae254985d",
         "shaders/act2_batch2_mill_motion.gdshader": "c780bf055f0ad4c1a9e17ed32f7597d3e5c51924e237c0522cfde07c68c95dae"
       }
+    },
+    {
+      "id": "act2-travel-batch3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Travel II Batch 3 original art based on exact internal references at 3baef38224e5e888d471b9380aac8b30cb8421f6",
+      "obtained_on": "2026-12-01",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Six original generated source images based only on registered internal card references; lossless archived sources, reproducible crops and internal QA composite. No external content intake. Commercial release review outstanding.",
+      "evidence": "docs/qa/act2_travel_batch3/README.md",
+      "files": {
+        "assets/pixel/travel/act2_batch3/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/pixel/travel/act2_batch3/fire/fire.webp": "a7928a5700ad5175902203e6ab8f2387fcdfd90b63a7e6751b61565f2376f9a3",
+        "assets/pixel/travel/act2_batch3/fire/plate.webp": "7cf9a7c64ec62095092aeff6b5e1af0458f5c8d3c45d9532bdcf427add807f5d",
+        "assets/pixel/travel/act2_batch3/fire/runner_pack.webp": "58920390b6c2a2ba53bfab0a694107320a6f5cddbab33c034baac5b07249bc0c",
+        "assets/pixel/travel/act2_batch3/fire/runner_stand.webp": "e1a639e8fba2bb160a29ff47e165ff10122751fda3052d244c34e8171de1aa3e",
+        "assets/pixel/travel/act2_batch3/fire/soldier_offer.webp": "faa5b60f8edbb0a0cbfdbaa8da9efcb767ef80fe6ac66f26cb1d8d5c2b719ed0",
+        "assets/pixel/travel/act2_batch3/fire/soldier_sit.webp": "c72f1190c0219493ed5f26f99df0be774f5d57499fa31458ae9e908a24b1c74e",
+        "assets/pixel/travel/act2_batch3/fire/supplies.webp": "d1e09be17bac7b129b492d24e386dc7133c5cb8fd5feb4231fe4669a36882a8d",
+        "assets/pixel/travel/act2_batch3/share/carter_carry.webp": "5b7e5d8a7a04d1cb022a8357927c5963773deeaea2ce387cdbeeafdb3d291b7e",
+        "assets/pixel/travel/act2_batch3/share/carter_idle.webp": "269b67e6fd19bb11190d3f3cbf1244a0267a80e4988897040d21a19507729acd",
+        "assets/pixel/travel/act2_batch3/share/foreman_idle.webp": "2a121142079ba0d7504e76f8df7088f1fc6dbfa30a39b7e8be90ce7cb2f03038",
+        "assets/pixel/travel/act2_batch3/share/foreman_offer.webp": "8206c1c57ae7029d011899712aecd525cf542b8bdebdb3e8b20b2e5d9cd3ced8",
+        "assets/pixel/travel/act2_batch3/share/grain.webp": "79dd56f8e414c1ab2b646fe1d48f7b9fb7fd1758a81d5d0b192b07454c7294b9",
+        "assets/pixel/travel/act2_batch3/share/plate.webp": "bf984dee0bf3dffe5471dd35d1568271f9ee8a09010193636f57294136e69ec6",
+        "assets/pixel/travel/act2_batch3/share/table.webp": "9bd3f606cd12f677cbe62208d7f4392b600f51ab5c0a4564549858665b5331b7",
+        "assets/pixel/travel/act2_batch3/shelter/blanket.webp": "1c5730e1e04f89f53369b8fe93e6a4bcac47c375166188e6720e753b4769f89c",
+        "assets/pixel/travel/act2_batch3/shelter/family_rest.webp": "70ad2cda803f0d01f27b9e7a326eb345f148a933d474f112a2c8178eb9a85a41",
+        "assets/pixel/travel/act2_batch3/shelter/family_stand.webp": "ea426eb8a852f89e074bfc9890241d315707daa50ecd21d3b9807a7d86046dea",
+        "assets/pixel/travel/act2_batch3/shelter/fire.webp": "1c65bd7c35e5701f9ea104c0f1b99ea93cda7a5f21888538748694c40919671e",
+        "assets/pixel/travel/act2_batch3/shelter/hunter_offer.webp": "6c936312d9b83dcee8917b29188260893828c9d73eda0c90c1cbacdb687aabb1",
+        "assets/pixel/travel/act2_batch3/shelter/hunter_sit.webp": "c83b7bb4690533dca057117241ecb3855635d9ed15db0ae9ab4fac085823c8d5",
+        "assets/pixel/travel/act2_batch3/shelter/plate.webp": "eb54c491333e8d3df8b820267905c1d1e83d57714091f85ec96bac341964455b",
+        "assets/source_archive/act2_travel_batch3/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/act2_travel_batch3/fire_plate.webp": "2e3f57681444e6d2223edb878d12454e682a72518f7b5cfe24a7a5bac13fab5f",
+        "assets/source_archive/act2_travel_batch3/fire_sheet.webp": "0b26c74f2ed9cba98736c951bae49934726fb118a138456e07fc3df7ecebf00d",
+        "assets/source_archive/act2_travel_batch3/share_plate.webp": "c9a53250db869a423b20d340fa795e4719dfb6d29364b5d224702caf6adb14ab",
+        "assets/source_archive/act2_travel_batch3/share_sheet.webp": "5dd4e81194288ba8910fca72cac553702952b19cce75201fc83d4c0d4654cac9",
+        "assets/source_archive/act2_travel_batch3/shelter_plate.webp": "252498018b60eac2eca1a39aecf71725f3988fda4122ab5a61050a682634794e",
+        "assets/source_archive/act2_travel_batch3/shelter_sheet.webp": "2d158793174fa9f94799900a47e7fda1901842085868be3aafb5bee61eae6b2f",
+        "docs/qa/act2_travel_batch3/composition_review.jpg": "47e3a4462af1422630e605bc182dceedce49a0c3a945286d9b44bc4a209deb76"
+      }
     }
   ],
   "release": {

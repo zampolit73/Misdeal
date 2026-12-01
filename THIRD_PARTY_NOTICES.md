@@ -225,3 +225,6 @@ Misdeal project / OpenAI ImageGen, 2026-11-30. Three original environments and t
 ## Act II — Cinematic Travel II batch 2 (act2-travel-batch2)
 
 Misdeal project / OpenAI ImageGen, 2026-12-01. Original three backgrounds and five alpha source sheets/boat/rower inputs from registered internal reference cards, reproducible runtime cutouts; original local mill motion shader. PROJECT-ORIGIN; no third-party intake. [Provenance and QA](docs/qa/act2_travel_batch2/MOTION.md). Commercial release audit outstanding.
+
+### Travel II Batch 3 · Forest
+Original project ImageGen artwork based on exact internal approved card art #16/#20/#21; lossless original plates and alpha sheets, derived runtime crops and QA composite. Existing Misdeal purse and living cels reused. Provenance: `docs/qa/act2_travel_batch3/README.md`, exact SHA-256 in `THIRD_PARTY_ASSETS.json`. Commercial release review pending.

@@ -1,0 +1,498 @@
+{
+  "act2_forest_share": {
+    "folder": "share",
+    "npc_foot": [
+      245,
+      540
+    ],
+    "npc_height": 186,
+    "side": 1,
+    "stop": [
+      736,
+      563
+    ],
+    "gap": 167,
+    "clear": 610,
+    "road_y": 570,
+    "tone": [
+      0.94,
+      0.9,
+      0.85
+    ],
+    "layers": {
+      "foreman": {
+        "files": [
+          "foreman_idle.webp",
+          "foreman_offer.webp"
+        ],
+        "at": [
+          245,
+          540
+        ],
+        "height": 186,
+        "depth": 542,
+        "actor": true,
+        "pose_heights": [
+          186,
+          186
+        ]
+      },
+      "carter": {
+        "files": [
+          "carter_idle.webp",
+          "carter_carry.webp"
+        ],
+        "at": [
+          475,
+          555
+        ],
+        "height": 184,
+        "depth": 568,
+        "actor": true,
+        "pose_heights": [
+          184,
+          184
+        ]
+      },
+      "table": {
+        "files": [
+          "table.webp"
+        ],
+        "at": [
+          335,
+          570
+        ],
+        "height": 86,
+        "depth": 565
+      },
+      "grain": {
+        "files": [
+          "grain.webp"
+        ],
+        "at": [
+          335,
+          484
+        ],
+        "height": 45,
+        "depth": 569
+      },
+      "purse": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch1/ruts/cel_5.webp"
+        ],
+        "at": [
+          620,
+          476
+        ],
+        "height": 22,
+        "depth": 641,
+        "hidden": true
+      }
+    },
+    "branches": {
+      "share": {
+        "foreman": [
+          [
+            3.25,
+            1
+          ],
+          [
+            5.25,
+            0
+          ]
+        ],
+        "carter": [
+          [
+            4.65,
+            1
+          ]
+        ],
+        "grain": [
+          [
+            4.65,
+            0,
+            335,
+            484,
+            false
+          ]
+        ]
+      },
+      "reserve": {
+        "foreman": [
+          [
+            3.25,
+            1
+          ],
+          [
+            5.25,
+            0
+          ]
+        ],
+        "carter": [
+          [
+            5.05,
+            1
+          ]
+        ],
+        "purse": [
+          [
+            3.45,
+            0,
+            624,
+            474,
+            true
+          ],
+          [
+            4.2,
+            0,
+            305,
+            473,
+            true
+          ],
+          [
+            4.75,
+            0,
+            305,
+            473,
+            false
+          ]
+        ],
+        "grain": [
+          [
+            5.05,
+            0,
+            335,
+            484,
+            false
+          ]
+        ]
+      }
+    }
+  },
+  "act2_hunter_shelter": {
+    "folder": "shelter",
+    "npc_foot": [
+      125,
+      535
+    ],
+    "npc_height": 182,
+    "side": 1,
+    "stop": [
+      736,
+      563
+    ],
+    "gap": 182,
+    "clear": 610,
+    "road_y": 570,
+    "tone": [
+      0.96,
+      0.91,
+      0.84
+    ],
+    "layers": {
+      "hunter": {
+        "files": [
+          "hunter_sit.webp",
+          "hunter_offer.webp"
+        ],
+        "at": [
+          151,
+          537
+        ],
+        "height": 182,
+        "depth": 543,
+        "actor": true,
+        "pose_heights": [
+          142,
+          182
+        ]
+      },
+      "family": {
+        "files": [
+          "family_stand.webp",
+          "family_rest.webp"
+        ],
+        "at": [
+          437,
+          475
+        ],
+        "height": 155,
+        "depth": 475,
+        "actor": true,
+        "pose_heights": [
+          155,
+          115
+        ]
+      },
+      "blanket": {
+        "files": [
+          "blanket.webp"
+        ],
+        "at": [
+          512,
+          475
+        ],
+        "height": 34,
+        "depth": 476
+      },
+      "fire": {
+        "files": [
+          "fire.webp"
+        ],
+        "at": [
+          244,
+          548
+        ],
+        "height": 63,
+        "depth": 559
+      },
+      "purse": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch1/ruts/cel_5.webp"
+        ],
+        "at": [
+          620,
+          476
+        ],
+        "height": 22,
+        "depth": 641,
+        "hidden": true
+      }
+    },
+    "branches": {
+      "rest": {
+        "hunter": [
+          [
+            3.25,
+            1
+          ],
+          [
+            5.3,
+            0
+          ]
+        ],
+        "purse": [
+          [
+            3.4,
+            0,
+            624,
+            470,
+            true
+          ],
+          [
+            4.2,
+            0,
+            212,
+            466,
+            true
+          ],
+          [
+            4.75,
+            0,
+            212,
+            466,
+            false
+          ]
+        ]
+      },
+      "shelter": {
+        "hunter": [
+          [
+            3.25,
+            1
+          ],
+          [
+            5.3,
+            0
+          ]
+        ],
+        "family": [
+          [
+            4.5,
+            1
+          ]
+        ],
+        "blanket": [
+          [
+            4.5,
+            0,
+            512,
+            475,
+            false
+          ]
+        ]
+      }
+    }
+  },
+  "act2_no_banners_fire": {
+    "folder": "fire",
+    "npc_foot": [
+      255,
+      493
+    ],
+    "npc_height": 164,
+    "side": 1,
+    "stop": [
+      736,
+      563
+    ],
+    "gap": 167,
+    "clear": 610,
+    "road_y": 570,
+    "tone": [
+      0.78,
+      0.78,
+      0.77
+    ],
+    "layers": {
+      "soldier": {
+        "files": [
+          "soldier_sit.webp",
+          "soldier_offer.webp"
+        ],
+        "at": [
+          254,
+          493
+        ],
+        "height": 164,
+        "depth": 500,
+        "actor": true,
+        "pose_heights": [
+          124,
+          164
+        ]
+      },
+      "runner": {
+        "files": [
+          "runner_stand.webp",
+          "runner_pack.webp"
+        ],
+        "at": [
+          507,
+          507
+        ],
+        "height": 170,
+        "depth": 520,
+        "actor": true,
+        "pose_heights": [
+          170,
+          126
+        ]
+      },
+      "fire": {
+        "files": [
+          "fire.webp"
+        ],
+        "at": [
+          343,
+          450
+        ],
+        "height": 55,
+        "depth": 482
+      },
+      "supplies": {
+        "files": [
+          "supplies.webp"
+        ],
+        "at": [
+          620,
+          472
+        ],
+        "height": 33,
+        "depth": 565,
+        "hidden": true
+      },
+      "purse": {
+        "files": [
+          "res://assets/pixel/travel/act2_batch1/ruts/cel_5.webp"
+        ],
+        "at": [
+          620,
+          477
+        ],
+        "height": 22,
+        "depth": 641,
+        "hidden": true
+      }
+    },
+    "branches": {
+      "escort": {
+        "soldier": [
+          [
+            3.25,
+            1
+          ]
+        ],
+        "runner": [
+          [
+            3.55,
+            1
+          ],
+          [
+            5.25,
+            0
+          ]
+        ],
+        "supplies": [
+          [
+            3.4,
+            0,
+            621,
+            478,
+            true
+          ],
+          [
+            4.35,
+            0,
+            445,
+            507,
+            true
+          ],
+          [
+            5.25,
+            0,
+            445,
+            507,
+            false
+          ]
+        ]
+      },
+      "hire": {
+        "soldier": [
+          [
+            3.25,
+            1
+          ],
+          [
+            5.3,
+            0
+          ]
+        ],
+        "purse": [
+          [
+            3.4,
+            0,
+            621,
+            470,
+            true
+          ],
+          [
+            4.2,
+            0,
+            310,
+            427,
+            true
+          ],
+          [
+            4.75,
+            0,
+            310,
+            427,
+            false
+          ]
+        ]
+      },
+      "pass": {}
+    }
+  }
+}

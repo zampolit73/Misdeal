@@ -1,3 +1,7 @@
+## Акт II · Cinematic Travel II — Batch 3 лесной кандидат
+
+`assets/pixel/travel/act2_batch3/`: 3 plate 1280×720 + 18 alpha cels, 6 intact lossless originals in `assets/source_archive/act2_travel_batch3/`; exact refs #16/#20/#21; reused approved purse and HD living poses. [Source and QA](qa/act2_travel_batch3/README.md). Native review open; original cards unchanged.
+
 ## Акт II · Cinematic Travel II — batch 2 (F6 candidate)
 
 `assets/pixel/travel/act2_batch2/`: три оригинальных plate 1280×720, прозрачные NPC и предметы, лодка с совпадающим передним слоем и двумя позами гребца; восемь lossless исходников в `assets/source_archive/act2_travel_batch2/`. По точным внутренним картам №10/11/14. Девять исходов, размеры и опоры по реальным силуэтам; переиспользованы кошель и железо из batch1. [Происхождение и QA](qa/act2_travel_batch2/MOTION.md). Native F6 review открыт; карта и боевые атласы неизменны.

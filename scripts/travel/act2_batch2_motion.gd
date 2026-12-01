@@ -24,12 +24,19 @@ var flour_particles: Array[Sprite2D] = []
 static func supports_event(id: String, outcome: String) -> bool:
 	return MANIFEST.data.has(id) and MANIFEST.data[id].branches.has(outcome)
 
+# Data-source hooks let later staged packages reuse identical pose/gait logic.
+func _event_profile(id: String) -> Dictionary:
+	return MANIFEST.data.get(id, {})
+
+func _asset_root() -> String:
+	return ASSET_ROOT
+
 func required_missing(id: String) -> Array[String]:
 	var result: Array[String] = []
-	if not MANIFEST.data.has(id):
+	var config := _event_profile(id)
+	if config.is_empty():
 		return result
-	var config: Dictionary = MANIFEST.data[id]
-	var folder := ASSET_ROOT + str(config.folder) + "/"
+	var folder := _asset_root() + str(config.folder) + "/"
 	if not FileAccess.file_exists(folder+"plate.webp"):
 		result.append(folder+"plate.webp")
 	for key in config.layers:
@@ -48,7 +55,8 @@ func _vec(value: Array) -> Vector2:
 func configure_event(id: String, party: Array, outcome: String) -> bool:
 	available = false
 	missing_assets.clear()
-	if not supports_event(id,outcome) or party.is_empty() or party.size()>3:
+	var candidate := _event_profile(id)
+	if candidate.is_empty() or not candidate.branches.has(outcome) or party.is_empty() or party.size()>3:
 		return false
 	var seen := {}
 	for role in party:
@@ -60,7 +68,7 @@ func configure_event(id: String, party: Array, outcome: String) -> bool:
 		return false
 	event_id = id
 	action = outcome
-	profile = MANIFEST.data[id]
+	profile = candidate
 	motion = profile.branches[outcome]
 	roles.assign(party)
 	if is_instance_valid(world):
@@ -78,7 +86,7 @@ func configure_event(id: String, party: Array, outcome: String) -> bool:
 	npc_shadows.clear()
 	texture_bounds.clear()
 	flour_particles.clear()
-	var folder := ASSET_ROOT + str(profile.folder) + "/"
+	var folder := _asset_root() + str(profile.folder) + "/"
 	var background := _load_texture(folder+"plate.webp")
 	if background == null or background.get_size()!=Vector2(1280,720):
 		return false
