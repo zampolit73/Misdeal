@@ -1,0 +1,135 @@
+{
+  "battle_results": [
+    {
+      "boss": false,
+      "card": "bone_patrol",
+      "encounter": "bone_patrol",
+      "failed": false,
+      "gold": 35,
+      "hp": {
+        "ranger": 163.78
+      },
+      "party": [
+        "ranger"
+      ],
+      "seconds": 9.8333333333334,
+      "slot": 1,
+      "units": [
+        {
+          "alive": true,
+          "hp": 114.28,
+          "role": "ranger"
+        }
+      ],
+      "won": true
+    },
+    {
+      "boss": false,
+      "card": "black_lantern_road",
+      "encounter": "black_lantern_road",
+      "failed": false,
+      "gold": 20,
+      "hp": {
+        "ranger": 165.0
+      },
+      "party": [
+        "ranger"
+      ],
+      "seconds": 7.03333333333331,
+      "slot": 6,
+      "units": [
+        {
+          "alive": true,
+          "hp": 165.0,
+          "role": "ranger"
+        }
+      ],
+      "won": true
+    },
+    {
+      "boss": false,
+      "card": "crypt_guard",
+      "encounter": "crypt_guard",
+      "failed": false,
+      "gold": 8,
+      "hp": {
+        "ranger": 200.2
+      },
+      "party": [
+        "ranger"
+      ],
+      "seconds": 7.73333333333331,
+      "slot": 8,
+      "units": [
+        {
+          "alive": true,
+          "hp": 200.2,
+          "role": "ranger"
+        }
+      ],
+      "won": true
+    },
+    {
+      "boss": false,
+      "card": "bone_warden",
+      "encounter": "bone_warden",
+      "failed": false,
+      "gold": 30,
+      "hp": {
+        "ranger": 131.11
+      },
+      "party": [
+        "ranger"
+      ],
+      "seconds": 15.4000000000003,
+      "slot": 12,
+      "units": [
+        {
+          "alive": true,
+          "hp": 97.56,
+          "role": "ranger"
+        }
+      ],
+      "won": true
+    }
+  ],
+  "battles": 4,
+  "frame": 15895,
+  "kind": "summary",
+  "last_deals": 0,
+  "policy": "baseline",
+  "reason": "",
+  "role": "ranger",
+  "seed": 29002,
+  "selected": [
+    "lost_purse",
+    "bone_patrol",
+    "ash_rest",
+    "moon_seal",
+    "gravedigger_shop",
+    "bone_tax",
+    "black_lantern_road",
+    "false_weights",
+    "crypt_guard",
+    "broken_crown",
+    "wizard_tithe",
+    "last_signal",
+    "bone_warden"
+  ],
+  "state": {
+    "boss": true,
+    "card": "",
+    "failed": false,
+    "gold": 55,
+    "hp": {
+      "ranger": 131.11
+    },
+    "party": [
+      "ranger"
+    ],
+    "slot": 12
+  },
+  "status": "ended",
+  "travel": 12,
+  "wins": 4
+}

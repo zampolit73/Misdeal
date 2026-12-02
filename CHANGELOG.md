@@ -1,3 +1,8 @@
+## 2026-12-02 — Combat Gameplay Audit 1.0 (QA/docs only)
+
+- Added a repeatable isolated real-Battle benchmark and evidence for 75 resolved controlled fights on `a435e37`; no injected combat outcomes.
+- Re-ran the scripted production Act I→II Ranger route: 126/126 transition/save checkpoints; documented Hunt counterplay, party-size inversion and Act II ordinary pressure hypotheses. No player-facing balance, asset, UI or save changes.
+
 ## Battle · Objective & Action B
 
 - User-selected translucent engraving replaces the old Wizard plaque with a native beveled shade, isolated Wizard crest, live gold/ivory/amber copy and failure feedback. Slim burgundy strike plate with fine gold edge and end diamonds is shared by campaign/QA planning and classic Fight.

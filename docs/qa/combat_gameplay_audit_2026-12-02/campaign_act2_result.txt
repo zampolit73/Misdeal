@@ -1,0 +1,16 @@
+LANDING party=["ranger"] HP={ "ranger": 131.11 } gold=55
+EVENT 01 act2_horseshoe_on_door repair HP={ "ranger": 134.2 } gold=48
+BATTLE 02 act2_mill_channel phase=offer HP={ "ranger": 134.2 } gold=57
+EVENT 03 act2_southern_ruts guide HP={ "ranger": 134.2 } gold=52
+EVENT 04 act2_seed_sack rations HP={ "ranger": 134.2 } gold=52
+EVENT 05 act2_grain_ledger check HP={ "ranger": 134.2 } gold=38
+BATTLE 06 act2_white_dust phase=offer HP={ "ranger": 134.2 } gold=47
+EVENT 07 act2_salt_for_flour food HP={ "ranger": 134.2 } gold=41
+EVENT 08 act2_debt_board list HP={ "ranger": 134.2 } gold=41
+EVENT 09 act2_gart_last_offer evacuate HP={ "ranger": 134.2 } gold=33
+BATTLE 10 act2_signal_horn phase=offer HP={ "ranger": 134.2 } gold=48
+EVENT 11 act2_carters_in_ditch hire HP={ "ranger": 134.2 } gold=38
+EVENT 12 act2_detainee_yard ransom HP={ "ranger": 134.2 } gold=28
+BATTLE 13 act2_gart_xiii phase=epilogue HP={ "ranger": 134.2 } gold=28
+ACT II natural campaign: 126/126 checks; 0 failures
+WARNING: 44 ObjectDB instances were leaked at exit (run with `--verbose` for details).
