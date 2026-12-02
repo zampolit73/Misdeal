@@ -46,3 +46,9 @@ func _show_error(message: String) -> void:
 	back.pressed.connect(func(): ROUTER.change_to(self,"res://scenes/main/main.tscn"))
 	add_child(back)
 	back.grab_focus()
+
+func has_table_modal() -> bool:
+	return is_instance_valid(deck) and deck.has_table_modal()
+
+func close_table_modal() -> bool:
+	return is_instance_valid(deck) and deck.close_table_modal()

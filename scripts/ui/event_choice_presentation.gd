@@ -10,6 +10,7 @@ const BONE := Color("e1d0b8")
 const INK := UNIFIED.GOLD
 const MUTED := Color("c5b3a4")
 const ROMAN := ["I", "II", "III", "IV"]
+const BACKDROP_GRADE := Color(0.91, 0.86, 0.83)
 const ROW_BOUNDS := Rect2(96, 169, 1088, SKIN.HEIGHT)
 
 var _cards: Array[Button] = []
@@ -22,6 +23,20 @@ var _reader_button: Button
 var _reader_text := ""
 var _finished := false
 var _hovered: Button
+
+
+# Both acts share the same live event readout, not a second set of labels.
+static func run_stats(state: Node, extra_conditions := "") -> PackedStringArray:
+	var gold := "ЗОЛОТО: %d" % state.gold
+	var party := "ОТРЯД: %d/3   |   РАЗВИТИЕ: %d   |   ДОП.: %s   |   РЕЛИКВИИ: %d" % [
+		state.get_party_size(), state.hero_upgrade_ids.size(), state.get_extra_upgrade_progress_text(), state.artifact_ids.size()
+	]
+	var conditions: String = state.get_run_condition_text()
+	if not extra_conditions.is_empty():
+		conditions += (" • " if not conditions.is_empty() else "") + extra_conditions
+	if not conditions.is_empty():
+		party += "   |   " + conditions
+	return PackedStringArray([gold, party])
 
 
 func track(buttons: Array[Button]) -> void:

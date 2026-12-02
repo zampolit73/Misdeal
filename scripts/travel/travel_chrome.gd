@@ -1,0 +1,59 @@
+extends RefCounted
+## Shared, unchanged Act I cinematic captions and skip control.
+const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
+
+static func build(composition: Node, scene_title: String, narration: String, wizard_line: String, finish: Callable) -> Dictionary:
+	var gradient := Gradient.new()
+	gradient.set_color(0,Color(0.016,0.018,0.025,0))
+	gradient.set_color(1,Color(0.016,0.018,0.025,0.88))
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.width = 2
+	texture.height = 128
+	texture.fill_from = Vector2(0,0)
+	texture.fill_to = Vector2(0,1)
+	var scrim := TextureRect.new()
+	scrim.name = "NarrativeGradient"
+	scrim.texture = texture
+	scrim.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	scrim.position = Vector2(0,584)
+	scrim.size = Vector2(1280,136)
+	scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	composition.add_child(scrim)
+	var caption := _text(composition, narration,Vector2(160,622),Vector2(960,52),UI.TYPE_SECTION)
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var serif := SystemFont.new()
+	serif.font_names = PackedStringArray(["Georgia","Liberation Serif","DejaVu Serif","Times New Roman"])
+	caption.add_theme_font_override("font",serif)
+	var wizard := _text(composition, wizard_line,Vector2(180,682),Vector2(920,24),UI.TYPE_META)
+	wizard.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	wizard.add_theme_color_override("font_color",UI.TEXT_SECONDARY)
+	var title := _text(composition, scene_title,Vector2(52,34),Vector2(920,28),UI.TYPE_BODY)
+	title.add_theme_color_override("font_color",UI.TEXT_SECONDARY)
+	var skip_button := Button.new()
+	skip_button.text = "ПРОПУСТИТЬ · ESC"
+	skip_button.position = Vector2(1072,30)
+	skip_button.size = Vector2(164,34)
+	UI.apply_action_button(skip_button,UI.AGED_BRONZE,false)
+	skip_button.modulate.a = 0.78
+	skip_button.add_theme_font_size_override("font_size",UI.TYPE_CAPTION)
+	composition.add_child(skip_button)
+	skip_button.pressed.connect(finish)
+	return {"caption": caption, "wizard": wizard, "title": title, "skip": skip_button}
+
+static func _text(composition: Node, value: String, pos: Vector2, dimensions: Vector2, points: int) -> Label:
+	var label := Label.new()
+	label.text = value
+	label.position = pos
+	label.size = dimensions
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size",points)
+	label.add_theme_color_override("font_color",UI.TEXT)
+	label.add_theme_color_override("font_shadow_color",Color(0.01,0.01,0.02,0.95))
+	label.add_theme_constant_override("shadow_offset_y",2)
+	label.add_theme_constant_override("shadow_outline_size",2)
+	composition.add_child(label)
+	return label
+

@@ -14,13 +14,13 @@ const CARD_DS3_SKIN := preload("res://scripts/ui/card_ds3_skin.gd")
 const CARD_LORE_INSPECT_SCENE := preload("res://scenes/table/card_lore_inspect.tscn")
 const NAVIGATION := preload("res://scripts/table/table_navigation_v5.gd")
 
-const LEFT_CARD_POSITION := Vector2(349.0, 329.0)
-const RIGHT_CARD_POSITION := Vector2(659.0, 329.0)
-const SINGLE_CARD_POSITION := Vector2(504.0, 329.0)
+const LEFT_CARD_POSITION := TABLE_OFFER_SKIN.LEFT_CARD_POSITION
+const RIGHT_CARD_POSITION := TABLE_OFFER_SKIN.RIGHT_CARD_POSITION
+const SINGLE_CARD_POSITION := TABLE_OFFER_SKIN.SINGLE_CARD_POSITION
 const DEAL_SOURCE_POSITION := Vector2(94.0, 408.0)
 const DISCARD_TARGET_POSITION := Vector2(956.0, 408.0)
-const LEFT_CARD_ROTATION := -0.010
-const RIGHT_CARD_ROTATION := 0.010
+const LEFT_CARD_ROTATION := TABLE_OFFER_SKIN.LEFT_CARD_ROTATION
+const RIGHT_CARD_ROTATION := TABLE_OFFER_SKIN.RIGHT_CARD_ROTATION
 
 @onready var wizard_line: Label = $WizardLine
 @onready var stats_label: Label = $Stats

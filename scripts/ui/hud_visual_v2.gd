@@ -22,7 +22,7 @@ static var _bold: SystemFont
 static var _italic: SystemFont
 
 
-static func apply_table(scene: Control) -> void:
+static func apply_table(scene: Control, progress_override := "", condition_override := "") -> void:
 	var panel := scene.get_node("HudPanel") as Panel
 	var wizard := scene.get_node("WizardLinePanel") as Panel
 	_style_plate(panel, TABLE_STATS)
@@ -39,15 +39,15 @@ static func apply_table(scene: Control) -> void:
 	_rule(panel, "ConditionRule", Rect2(24, 39, 608, 1)).hide()
 	_make_label(wizard, "Speaker", "ВОЛШЕБНИК", Rect2(18, 5, 104, 30), 13, GOLD, true, HORIZONTAL_ALIGNMENT_LEFT)
 	_rule(wizard, "SpeakerRule", Rect2(123, 11, 1, 20))
-	refresh_table_stats(scene)
+	refresh_table_stats(scene, progress_override, condition_override)
 	fit_wizard_line(scene.get_node("WizardLine") as Label)
 
 
-static func refresh_table_stats(scene: Control) -> void:
+static func refresh_table_stats(scene: Control, progress_override := "", condition_override := "") -> void:
 	var panel := scene.get_node("HudPanel") as Panel
 	var source := scene.get_node("Stats") as Label
-	var progress: String = RunState.get_progress_text()
-	var condition_text: String = RunState.get_run_condition_text()
+	var progress: String = RunState.get_progress_text() if progress_override.is_empty() else progress_override
+	var condition_text: String = RunState.get_run_condition_text() if progress_override.is_empty() else condition_override
 	var values := [
 		progress.trim_prefix("КАРТА "),
 		str(RunState.gold),

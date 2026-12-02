@@ -6,6 +6,9 @@ const MATTE := preload("res://assets/pixel/table/act2_roadside/foreground_matte.
 const FOREGROUND_SHADER := preload("res://shaders/act2_roadside_foreground.gdshader")
 const WIND_SHADER := preload("res://shaders/act2_roadside_wind.gdshader")
 
+# Review defaults to the approved clean plate; the shared campaign table
+# supplies the exact Act I deck/discard foreground without repainting it.
+var foreground_texture: Texture2D = SOURCE
 var elapsed: float = 0.0
 var paused: bool = false
 var motion_enabled: bool = true
@@ -25,7 +28,7 @@ func _ready() -> void:
 	_front_material.shader = FOREGROUND_SHADER
 	_front_material.set_shader_parameter("source_matte", MATTE)
 	_background = _make_layer("RoadsideBackground", BACKGROUND, _wind)
-	_front = _make_layer("OriginalD281Foreground", SOURCE, _front_material)
+	_front = _make_layer("OriginalD281Foreground", foreground_texture, _front_material)
 	_matte_debug = _make_layer("MatteDiagnostic", MATTE, null)
 	_matte_debug.hide()
 	_legend = Label.new()

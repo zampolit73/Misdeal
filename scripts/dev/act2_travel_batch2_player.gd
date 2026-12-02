@@ -3,7 +3,6 @@ extends Control
 signal finished
 const FILM := preload("res://scripts/travel/act2_batch2_motion.gd")
 const STORY := preload("res://resources/act2/southern_road_deck.json")
-const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
 
 var stage: Node2D
 var elapsed := 0.0
@@ -27,31 +26,14 @@ func prepare(id: String, roles: Array, outcome: String, summary: String, film_sc
 	return true
 
 func _ready() -> void:
-	# Preserve the boat/action silhouette: only the bottom 64 px are covered.
-	var strip := ColorRect.new()
-	strip.position = Vector2(0, 656)
-	strip.size = Vector2(1280, 64)
-	strip.color = Color(0.04, 0.027, 0.018, 0.88)
-	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	strip.z_index = 900
-	add_child(strip)
-	text = Label.new()
-	text.position = Vector2(28, 4)
-	text.size = Vector2(1040, 56)
-	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	text.add_theme_font_size_override("font_size", 19)
-	text.add_theme_color_override("font_color", Color("f2dfbb"))
-	text.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	strip.add_child(text)
-	var skip := Button.new()
-	skip.name = "Continue"
-	skip.position = Vector2(1100, 8)
-	skip.size = Vector2(145, 48)
-	skip.text = "ДАЛЬШЕ"
-	UI.apply_action_button(skip, UI.GOLD, true)
-	strip.add_child(skip)
-	skip.pressed.connect(_finish)
+	var controls := Control.new()
+	controls.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	controls.size = Vector2(1280, 720)
+	controls.z_index = 900
+	add_child(controls)
+	var chrome := preload("res://scripts/travel/travel_chrome.gd").build(controls, "ЮЖНАЯ ДОРОГА", "", "", _finish)
+	text = chrome.caption
+	chrome.skip.name = "Continue"
 	_update_copy()
 
 func _update_copy() -> void:
@@ -72,3 +54,8 @@ func _finish() -> void:
 	completed = true
 	set_process(false)
 	finished.emit()
+
+func _input(event: InputEvent) -> void:
+	if not completed and event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER, KEY_ESCAPE]:
+		get_viewport().set_input_as_handled()
+		_finish()

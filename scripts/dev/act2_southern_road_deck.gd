@@ -29,14 +29,19 @@ const CHAPTER_PLATES := [
 	"res://assets/pixel/act2_red_sails/crossing.webp",
 	"res://assets/pixel/act2_red_sails/market.webp",
 ]
-const ROMAN := ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII"]
 const SKIN := preload("res://scripts/ui/event_choice_skin.gd")
 const CHOICE_VIEW := preload("res://scripts/ui/event_choice_presentation.gd")
-const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
+const TABLE_CHROME := preload("res://scripts/table/table_ds3_pass.gd")
+const HUD := preload("res://scripts/ui/hud_visual_v2.gd")
+const NAV := preload("res://scripts/table/table_navigation_v5.gd")
+const FATE := preload("res://scenes/table/fate_spread_overlay.tscn")
+const SQUAD := preload("res://scenes/table/squad_status.tscn")
+const MEMORY_VIEW := preload("res://scripts/memory/memory_viewer.gd")
+const RESULT_STYLE := preload("res://scripts/battle/battle_result_visual.gd")
+const MENU := preload("res://scripts/ui/system_dialog.gd")
 const SAVE := preload("res://scripts/core/run_save_service.gd")
 const MEMORY := preload("res://scripts/memory/memory_profile.gd")
 const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
-const TITLES := ["ЗОЛОТАЯ ЖАТВА", "КРАСНЫЕ ПАРУСА", "ВОЛЬНАЯ ЯРМАРКА"]
 const ROLES := {"knight":"Рыцарь", "ranger":"Следопыт", "mage":"Маг"}
 const CHOICE_REQUIREMENTS := {
 	"repair_iron": "Требуется железо кузнеца",
@@ -69,9 +74,15 @@ var campaign_formation := 0
 var campaign_battle_phase := ""
 var campaign_battle_id := ""
 var campaign_battle_message := ""
+var table_view: Control
+var _table_modal: Control
+var _return_focus: Control
+var table_audio: Node
 
 func _ready() -> void:
 	state = get_node_or_null("/root/RunState")
+	table_audio = preload("res://scripts/table/table_audio.gd").new()
+	add_child(table_audio)
 	_show_start()
 
 func _safe() -> bool:
@@ -80,6 +91,8 @@ func _safe() -> bool:
 	return SAVE.instance().path.is_empty() and MEMORY.instance().path.is_empty() and ARCHIVE.instance().path.is_empty()
 
 func _new_screen(next: String) -> void:
+	_table_modal = null
+	table_view = null
 	if is_instance_valid(screen):
 		remove_child(screen)
 		screen.queue_free()
@@ -104,6 +117,7 @@ func _show_start() -> void:
 		party.add_item(pick)
 	party.select(2)
 	panel.add_child(party)
+	RESULT_STYLE._style_action(party, Rect2(200, 169, 380, 50), false, 18, true)
 	_button(panel, "НАЧАТЬ ЗАБЕГ", Rect2(200, 276, 380, 57), func(): start_review(party.selected + 1, randi()))
 
 func start_review(count: int, route_seed: int) -> bool:
@@ -240,15 +254,71 @@ func _mount_table() -> void:
 	table.get_node("ReviewLegend").hide()
 	table.set_process_unhandled_key_input(false)
 
+func _mount_offer_table(slot: int, excerpt: String) -> void:
+	# The packed Act I Table is the shared visual template. Its root controller
+	# is removed BEFORE entering the tree; no Act I deals, awards or saves run.
+	table_view = (load("res://scenes/table/table.tscn") as PackedScene).instantiate() as Control
+	table_view.set_script(null)
+	table_view.name = "SharedTableChrome"
+	table_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	table_view.get_node("WizardBackdrop").hide()
+	table_view.get_node("Cards").hide()
+	table_view.get_node("WagerOverlay/Root").hide()
+	table_view.get_node("TableSpreadVisual").set_process(false)
+	table_view.get_node("TableAudio").free()
+	screen.add_child(table_view)
+	table_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var roadside := TABLE.instantiate() as Control
+	roadside.foreground_texture = load("res://assets/pixel/table/d416_clean_center/table_clean.webp") as Texture2D
+	roadside.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	table_view.add_child(roadside)
+	table_view.move_child(roadside, 1)
+	roadside.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	roadside.get_node("ReviewLegend").hide()
+	roadside.set_process_unhandled_key_input(false)
+	var conditions: String = state.get_run_condition_text()
+	if route.debt > 0:
+		conditions += (" • " if not conditions.is_empty() else "") + "ДОЛГ ДОРОГИ: %d" % route.debt
+	TABLE_CHROME.apply(table_view, "БОСС" if slot == 13 else "КАРТА %d/12" % slot, conditions)
+	CARD_SKIN.apply_table_backs(table_view)
+	var wizard := table_view.get_node("WizardLine") as Label
+	wizard.text = excerpt
+	HUD.fit_wizard_line(wizard)
+	table_view.get_node("DeckCount").text = "%02d" % maxi(0, route.remaining.size() - (0 if slot == 13 else route.offered.size()))
+	table_view.get_node("DiscardCount").text = "%02d" % _rejected_count()
+	table_view.get_node("CardInspectHint").text = "ПКМ ПО КАРТЕ — ЧИТАТЬ ПОДРОБНЕЕ"
+	# Use the same exact navigation props and native overlays as the castle.
+	var squad := table_view.get_node("SquadButton") as Button
+	NAV.apply(squad, "squad")
+	squad.pressed.connect(_show_squad)
+	var archive := Button.new()
+	archive.name = "ArchiveGrimoire"
+	table_view.add_child(archive)
+	NAV.apply(archive, "archive")
+	archive.pressed.connect(_show_archive)
+	var memory := Button.new()
+	memory.name = "MemoryWindow"
+	table_view.add_child(memory)
+	NAV.apply(memory, "memory")
+	var count: int = MEMORY.instance().unlocked.size()
+	var memory_caption := memory.get_node("Caption") as Label
+	memory_caption.text = memory_caption.text.replace("{found}", str(count))
+	memory.accessibility_name = memory_caption.text
+	memory.get_node("GlassLight").modulate.a = clampf(count / 24.0, 0.0, 1.0)
+	memory.pressed.connect(_show_memory)
+	var fate := table_view.get_node("FateSpreadButton") as Button
+	fate.pressed.connect(_show_journal)
+
+func _rejected_count() -> int:
+	# Each ordinary choice removes both offered cards; only chosen history and
+	# active card are accounted for separately. XIII is outside the pool.
+	var active_count := 1 if not route.active.is_empty() and route.active.id != RUN.BOSS_ID else 0
+	return maxi(0, RUN.CATALOG.data.size() - route.remaining.size() - route.history.size() - active_count)
+
 func _show_offers() -> void:
 	_new_screen("offer")
-	_mount_table()
 	var offers := route.deal()
-	var header := _panel(Rect2(190, 20, 900, 142))
 	var slot := route.history.size() + 1
-	var chapter: String = TITLES[mini((slot - 1) / 4, 2)]
-	_label(header, "ГОРОДСКИЕ ВОРОТА" if slot == 13 else chapter, Rect2(12, 8, 876, 41), 28)
-	_label(header, _status(), Rect2(12, 51, 876, 30), 17)
 	var excerpt: String = last_message
 	if slot in [1, 5, 9, 13]:
 		excerpt = [
@@ -257,48 +327,17 @@ func _show_offers() -> void:
 			"Семьи покидают ярмарку. Гарт удерживает обоз и возчиков у заставы.",
 			"Гарт просит гарантий для деревень. Герой требует сначала отпустить людей."
 		][(slot - 1) / 4]
-	_label(header, excerpt, Rect2(24, 87, 852, 43), 16)
-	_show_progress(slot)
+	_mount_offer_table(slot, excerpt)
 	var first: Button
 	for index in offers.size():
-		var position := Vector2(482.0, 231.0) if offers.size() == 1 else Vector2(302.0 + 360.0 * index, 231.0)
+		var position := OFFER_COPY.SINGLE_CARD_POSITION if offers.size() == 1 else (OFFER_COPY.LEFT_CARD_POSITION if index == 0 else OFFER_COPY.RIGHT_CARD_POSITION)
 		var card := _offer_card(offers[index], position, slot)
+		card.rotation = 0.0 if offers.size() == 1 else (OFFER_COPY.LEFT_CARD_ROTATION if index == 0 else OFFER_COPY.RIGHT_CARD_ROTATION)
 		if index == 0:
 			first = card
-	_button(screen, "ЖУРНАЛ ДОРОГИ", Rect2(975, 641, 245, 48), _show_journal)
-	_label(screen, "Описание карты · ПКМ / I", Rect2(515, 641, 250, 35), 15)
 	if is_instance_valid(first):
 		first.grab_focus()
-
-func _show_progress(slot: int) -> void:
-	var track := _panel(Rect2(332, 170, 616, 46))
-	track.name = "RoadProgress"
-	track.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for index in ROMAN.size():
-		var step := Label.new()
-		step.name = "Step" + ROMAN[index]
-		step.text = ROMAN[index]
-		var x := 15 + index * 42 + (index / 4) * 12
-		step.position = Vector2(x, 6)
-		step.size = Vector2(38, 32)
-		step.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		step.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		step.add_theme_font_override("font", SKIN.serif(index == slot - 1))
-		step.add_theme_font_size_override("font_size", 15)
-		var ink := Color("a79988")
-		if index < route.history.size():
-			ink = Color("cb9e64")
-		elif index == slot - 1:
-			ink = Color("ffe7b2")
-			var outline := StyleBoxFlat.new()
-			outline.bg_color = Color("502c24")
-			outline.border_color = Color("c39c61")
-			outline.set_border_width_all(1)
-			outline.set_corner_radius_all(3)
-			step.add_theme_stylebox_override("normal", outline)
-		step.add_theme_color_override("font_color", ink)
-		step.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		track.add_child(step)
+		table_audio.play_event("deal")
 
 func _offer_card(data: Dictionary, position: Vector2, slot: int) -> Button:
 	var button := Button.new()
@@ -313,8 +352,8 @@ func _offer_card(data: Dictionary, position: Vector2, slot: int) -> Button:
 	if data.id == RUN.BOSS_ID:
 		kind = "БОСС"
 	var copies := {
-		"Title": data.title.to_upper(), "Type": kind, "Description": OFFER_COPY.short_description(data.description, 92),
-		"Hint": "ВЫБРАТЬ", "Mark": ""
+		"Title": data.title, "Type": kind, "Description": OFFER_COPY.short_description(data.description, 56),
+		"Hint": "ПРИНЯТЬ ВЫЗОВ" if data.id == RUN.BOSS_ID else "ВЫБРАТЬ", "Mark": ""
 	}
 	for key: String in copies:
 		var label := Label.new()
@@ -322,12 +361,16 @@ func _offer_card(data: Dictionary, position: Vector2, slot: int) -> Button:
 		label.text = copies[key]
 		button.add_child(label)
 	CARD_SKIN.apply_table(button)
-	CARD_SKIN.fit_table_copy(button.get_node("Title"), 18, 13, 2)
-	CARD_SKIN.fit_table_copy(button.get_node("Description"), 15, 12, 3)
+	CARD_SKIN.fit_table_copy(button.get_node("Title"), 18, 15, 2)
+	CARD_SKIN.fit_table_copy(button.get_node("Description"), 15, 13, 3)
 	CARD_SKIN.update_table_roman(button, slot)
 	CARD_SKIN.grade(art)
 	button.position = position
-	button.scale = Vector2.ONE * 1.16
+	button.scale = Vector2.ONE
+	button.pivot_offset = button.size * 0.5
+	button.z_index = 2
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.get_node("Mark").hide()
 	button.pressed.connect(choose_card.bind(data.id))
 	button.gui_input.connect(_offer_input.bind(button, data, kind))
 	return button
@@ -358,12 +401,73 @@ func _inspect_card(button: Button, data: Dictionary, kind: String) -> bool:
 	button.grab_focus()
 	var reader := READER.instantiate() as Control
 	reader.name = "JourneyCardReader"
-	screen.add_child(reader)
+	_mount_modal(reader, button)
 	reader.call("present", data.title, kind, data.description, button.get_node("Art").texture)
 	return true
 
 func _offer_modal_open() -> bool:
-	return screen.has_node("JourneyJournal") or screen.has_node("JourneyCardReader")
+	return is_instance_valid(_table_modal)
+
+func has_table_modal() -> bool:
+	return _offer_modal_open()
+
+func close_table_modal() -> bool:
+	if not _offer_modal_open():
+		return false
+	if _table_modal.has_method("close"):
+		_table_modal.close()
+	elif _table_modal.has_method("_close"):
+		_table_modal._close()
+	else:
+		_table_modal.queue_free()
+	return true
+
+func _mount_modal(modal: Control, focus_return: Control) -> void:
+	_table_modal = modal
+	_return_focus = focus_return
+	screen.focus_behavior_recursive = FOCUS_BEHAVIOR_DISABLED
+	screen.mouse_behavior_recursive = MOUSE_BEHAVIOR_DISABLED
+	modal.focus_behavior_recursive = FOCUS_BEHAVIOR_ENABLED
+	modal.mouse_behavior_recursive = MOUSE_BEHAVIOR_ENABLED
+	modal.z_index = 4095
+	modal.tree_exited.connect(_modal_exited.bind(screen))
+	screen.add_child(modal)
+
+func _modal_exited(owner: Control) -> void:
+	_table_modal = null
+	if not is_instance_valid(owner) or not owner.is_inside_tree() or owner != screen:
+		return
+	owner.focus_behavior_recursive = FOCUS_BEHAVIOR_INHERITED
+	owner.mouse_behavior_recursive = MOUSE_BEHAVIOR_INHERITED
+	if is_instance_valid(_return_focus):
+		_return_focus.grab_focus.call_deferred()
+	_return_focus = null
+
+func _show_squad() -> void:
+	if phase == "offer" and not _offer_modal_open():
+		_mount_modal(SQUAD.instantiate() as Control, table_view.get_node("SquadButton"))
+
+func _show_archive() -> void:
+	if phase != "offer" or _offer_modal_open():
+		return
+	var archive := (load("res://scenes/archive/wizard_archive.tscn") as PackedScene).instantiate() as Control
+	archive.opens_over_table = true
+	_mount_modal(archive, table_view.get_node("ArchiveGrimoire"))
+
+func _show_memory() -> void:
+	if phase == "offer" and not _offer_modal_open():
+		_mount_modal(MEMORY_VIEW.new(), table_view.get_node("MemoryWindow"))
+
+func _input(event: InputEvent) -> void:
+	if phase != "offer" or _offer_modal_open() or get_tree().paused or not event is InputEventKey or not event.pressed or event.echo:
+		return
+	match event.keycode:
+		KEY_TAB: _show_squad()
+		KEY_A: _show_archive()
+		KEY_M: _show_memory()
+		KEY_R: _show_journal()
+		_: return
+	get_viewport().set_input_as_handled()
 
 func choose_card(id: String) -> bool:
 	if phase != "offer" or _offer_modal_open() or not _safe():
@@ -375,6 +479,7 @@ func choose_card(id: String) -> bool:
 		_rollback(before)
 		_show_save_error()
 		return false
+	table_audio.play_event("select")
 	_show_card()
 	return true
 
@@ -426,6 +531,7 @@ func _show_card() -> void:
 			panel.add_child(formation)
 			formation.position = Vector2(542, 173)
 			formation.size = Vector2(470, 47)
+			RESULT_STYLE._style_action(formation, Rect2(542, 173, 470, 47), false, 18, true)
 		var advance := _button(panel, "РАССТАВИТЬ ОТРЯД", Rect2(542, 260, 470, 56), start_battle)
 		advance.grab_focus()
 		return
@@ -464,9 +570,15 @@ func _show_illustrated_event(data: Dictionary, options: Array[Dictionary]) -> vo
 	backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	backdrop.self_modulate = Color(0.48, 0.45, 0.43)
+	backdrop.self_modulate = CHOICE_VIEW.BACKDROP_GRADE
 	screen.add_child(backdrop)
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var shade := ColorRect.new()
+	shade.name = "EventBackdropShade"
+	shade.color = Color(0.02, 0.015, 0.018, 0.27)
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(shade)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var row := HBoxContainer.new()
 	row.name = "EventChoices"
@@ -509,18 +621,22 @@ func _show_illustrated_event(data: Dictionary, options: Array[Dictionary]) -> vo
 	var quote := Label.new()
 	var description := Label.new()
 	var result := Label.new()
+	var gold_readout := Label.new()
 	var stats := Label.new()
 	title.text = data.title
 	description.text = data.description
 	if data.id == RED_RULES.LEDGER and RUN.GART_BREAD.story_context(state).grain_source_lead == "three_yards_miller_witness":
 		quote.text = "Мельник подскажет, какую печать сверить. Копии пока нет."
-	stats.text = _status()
-	for label in [title, quote, description, result, stats]:
+	var readouts := CHOICE_VIEW.run_stats(state, "ДОЛГ ДОРОГИ: %d" % route.debt if route.debt > 0 else "")
+	gold_readout.text = readouts[0]
+	stats.text = readouts[1]
+	for label in [title, quote, description, result, gold_readout, stats]:
 		screen.add_child(label)
 	var presentation := CHOICE_VIEW.new()
 	screen.add_child(presentation)
 	presentation.track(cards)
-	presentation.build(screen, row, title, quote, description, result, [stats], cards)
+	presentation.build(screen, row, title, quote, description, result, [gold_readout, stats], cards)
+	stats.tooltip_text += "\n" + _status()
 	for index in cards.size():
 		cards[index].pressed.connect(choose_event.bind(options[index].id))
 
@@ -736,7 +852,7 @@ func _continue_after(id: String, message: String, resolved_action := "") -> void
 		var movie := TRAVEL_BATCH1.new()
 		if movie.prepare(id, state.party_roles, resolved_action, message):
 			_new_screen("travel")
-			movie.finished.connect(_show_offers, CONNECT_DEFERRED)
+			movie.finished.connect(_finish_travel.bind(movie), CONNECT_DEFERRED)
 			screen.add_child(movie)
 			movie.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 			return
@@ -761,7 +877,7 @@ func _continue_after(id: String, message: String, resolved_action := "") -> void
 		var movie := TRAVEL_BATCH2.new()
 		if movie.prepare(id, state.party_roles, resolved_action, message, film_script):
 			_new_screen("travel")
-			movie.finished.connect(_show_offers, CONNECT_DEFERRED)
+			movie.finished.connect(_finish_travel.bind(movie), CONNECT_DEFERRED)
 			screen.add_child(movie)
 			movie.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 			return
@@ -775,9 +891,14 @@ func _continue_after(id: String, message: String, resolved_action := "") -> void
 	travel.plate = load("res://assets/pixel/act2_red_sails/%s.webp" % RIVER_PLATES[id])
 	travel.caption = message
 	travel.party.assign(state.party_roles)
-	travel.finished.connect(_show_offers, CONNECT_DEFERRED)
+	travel.finished.connect(_finish_travel.bind(travel), CONNECT_DEFERRED)
 	screen.add_child(travel)
 	travel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+func _finish_travel(movie: Control) -> void:
+	# A deferred signal from a disposed film cannot overwrite a newer screen.
+	if phase == "travel" and is_instance_valid(movie) and movie.get_parent() == screen:
+		_show_offers()
 
 func _show_ending() -> void:
 	_new_screen("epilogue")
@@ -786,8 +907,8 @@ func _show_ending() -> void:
 	_label(panel, "ГОРОДСКИЕ ВОРОТА ОТКРЫТЫ", Rect2(25, 20, 850, 57), 29)
 	_label(panel, "Гарт разбит. Возчики свободны. Куда отправить уцелевшее зерно?", Rect2(45, 96, 810, 61), 20)
 	_button(panel, "Отправить в город", Rect2(180, 190, 540, 54), choose_ending.bind("city"))
-	_button(panel, "Вернуть деревням", Rect2(180, 256, 540, 54), choose_ending.bind("villages"))
-	var divide := _button(panel, "Разделить зерно по происхождению", Rect2(180, 322, 540, 54), choose_ending.bind("divide"))
+	_button(panel, "Вернуть деревням", Rect2(180, 256, 540, 54), choose_ending.bind("villages"), false)
+	var divide := _button(panel, "Разделить зерно по происхождению", Rect2(180, 322, 540, 54), choose_ending.bind("divide"), false)
 	divide.disabled = not (route.facts.has("grain_proof") and route.facts.has("transport"))
 	divide.tooltip_text = "Нужны сверенная ведомость и транспорт."
 
@@ -816,28 +937,23 @@ func _show_end(victory: bool, message: String) -> void:
 		_button(panel, "НОВЫЙ ЗАБЕГ", Rect2(220, 294, 400, 54), _show_start)
 	else:
 		_button(panel, "ЗАКРЫТЬ ПРОВЕРКУ", Rect2(220, 294, 400, 54), func(): get_tree().quit())
-	_button(panel, "Журнал дороги", Rect2(280, 360, 280, 43), _show_journal)
+	_button(panel, "РАСКЛАД СУДЬБЫ", Rect2(280, 360, 280, 43), _show_journal, false)
 
 func _show_journal() -> void:
 	if phase not in ["offer", "done"] or _offer_modal_open():
 		return
 	var previous := get_viewport().gui_get_focus_owner()
-	var covered := _panel(Rect2(130, 30, 1020, 659))
-	covered.name = "JourneyJournal"
-	_label(covered, "ЖУРНАЛ ЮЖНОЙ ДОРОГИ · %d / XII" % route.history.size(), Rect2(30, 11, 960, 47), 24)
-	if route.history.is_empty():
-		_label(covered, "Дорога ещё впереди.", Rect2(30, 150, 960, 74), 20)
-	for index in route.history.size():
-		var record: Dictionary = route.history[index]
-		_label(covered, "%02d · %s — %s" % [index+1, record.title, record.result],
-			Rect2(22, 65 + 42 * index, 976, 40), 16)
-	var close := _button(covered, "ЗАКРЫТЬ", Rect2(330, 588, 360, 46), func():
-		covered.queue_free()
-		if is_instance_valid(previous):
-			previous.grab_focus())
-	close.focus_next = NodePath(".")
-	close.focus_previous = NodePath(".")
-	close.grab_focus()
+	var textures := {}
+	for record in route.history:
+		for data in RUN.CATALOG.data:
+			if data.id == record.id:
+				textures[record.id] = _offer_art(data)
+				break
+	var spread := FATE.instantiate() as Control
+	spread.name = "JourneyJournal"
+	spread.road_view = {"history": route.history.duplicate(true), "rejected": _rejected_count(),
+		"art": textures, "boss_art": _offer_art(RUN.BOSS), "boss_won": route.boss_won}
+	_mount_modal(spread, previous)
 
 func _status() -> String:
 	var parts: PackedStringArray = ["Золото %d" % state.gold]
@@ -849,7 +965,7 @@ func _status() -> String:
 
 func _panel(bounds: Rect2) -> Panel:
 	var panel := Panel.new()
-	panel.add_theme_stylebox_override("panel", SKIN.plate_style())
+	panel.add_theme_stylebox_override("panel", MENU.plate_style(MENU.SECONDARY))
 	screen.add_child(panel)
 	panel.position = bounds.position
 	panel.size = bounds.size
@@ -863,18 +979,18 @@ func _label(parent: Control, copy: String, bounds: Rect2, points: int) -> void:
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_override("font", SKIN.serif())
+	label.add_theme_font_override("font", MENU.MENU_TYPE.heading_font())
 	label.add_theme_font_size_override("font_size", points)
-	label.add_theme_color_override("font_color", Color("e8d8c0"))
+	label.add_theme_color_override("font_color", MENU.BONE if points >= 24 else MENU.COPY)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(label)
 
-func _button(parent: Control, copy: String, bounds: Rect2, action: Callable) -> Button:
+func _button(parent: Control, copy: String, bounds: Rect2, action: Callable, primary := true) -> Button:
 	var button := Button.new()
 	button.text = copy
 	button.position = bounds.position
 	button.size = bounds.size
-	UI.apply_action_button(button, UI.GOLD, true)
 	parent.add_child(button)
+	RESULT_STYLE._style_action(button, bounds, primary, 19, true)
 	button.pressed.connect(action)
 	return button

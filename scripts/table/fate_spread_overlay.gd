@@ -44,6 +44,19 @@ const BOSS_BORDER := Color(0.92, 0.18, 0.10, 1.0)
 @onready var detail_title: Label = $Frame/DetailPanel/Title
 @onready var detail_body: Label = $Frame/DetailPanel/Body
 
+# Presentation-only snapshot, set before _ready by the Act II table.
+# Never populate the Act I deck/history fields to impersonate a road run.
+var road_view: Dictionary = {}
+
+func _resolved_count() -> int:
+	return road_view.history.size() if not road_view.is_empty() else RunState.cards_resolved
+
+func _boss_active() -> bool:
+	return _resolved_count() >= 12 if not road_view.is_empty() else RunState.is_boss_due() or RunState.active_card_id == RunState.BOSS_CARD_ID or RunState.boss_defeated
+
+func _boss_due() -> bool:
+	return _resolved_count() >= 12 if not road_view.is_empty() else RunState.is_boss_due()
+
 var _closing := false
 var slot_panels: Array[Panel] = []
 var boss_panel: Panel
@@ -73,6 +86,23 @@ func _ready() -> void:
 
 
 func refresh() -> void:
+	if not road_view.is_empty():
+		var remaining_road := maxi(0, 12 - _resolved_count())
+		subtitle.text = "ГАРТ ПОВЕРЖЕН" if road_view.boss_won else ("ГАРТ ЖДЁТ У ВОРОТ" if remaining_road == 0 else "ДО ГАРТА: %d %s" % [remaining_road, _card_word(remaining_road)])
+		phase_label.text = _get_phase_text()
+		_apply_phase_style()
+		counts_label.text = "ПРОЙДЕНО: %d   |   ОТВЕРГНУТО: %d   |   АКТ II" % [_resolved_count(), road_view.rejected]
+		reference_cleanup.set("resolved_override", _resolved_count())
+		reference_cleanup.set("boss_override", _boss_active())
+		seal_visual.set("resolved_override", _resolved_count())
+		reference_cleanup.refresh()
+		seal_visual.refresh()
+		corrected_sixth_roman.visible = _resolved_count() < 5
+		_refresh_slots()
+		_refresh_boss()
+		_refresh_held()
+		_refresh_discard()
+		return
 	var remaining: int = maxi(0, RunState.ACT_CARD_TARGET - RunState.cards_resolved)
 	subtitle.text = (
 		"КОСТЯНОЙ НАДЗИРАТЕЛЬ ЖДЁТ"
@@ -250,7 +280,7 @@ func _build_slots() -> void:
 func _on_slot_mouse_entered(index: int) -> void:
 	if index < 0 or index >= slot_panels.size():
 		return
-	if index >= RunState.resolved_card_ids.size():
+	if index >= (_resolved_count() if not road_view.is_empty() else RunState.resolved_card_ids.size()):
 		return
 
 	var panel := slot_panels[index]
@@ -277,6 +307,15 @@ func _on_slot_mouse_exited(index: int) -> void:
 
 
 func _show_history_detail(index: int) -> void:
+	if not road_view.is_empty():
+		if index >= _resolved_count():
+			return
+		var record: Dictionary = road_view.history[index]
+		detail_title.text = "%s  •  %s" % [_roman(index + 1), record.title]
+		detail_body.text = record.result
+		_position_history_detail()
+		detail_panel.show()
+		return
 	var entry: Dictionary = RunState.get_fate_choice_history_entry(index)
 	if entry.is_empty():
 		return
@@ -378,7 +417,13 @@ func _refresh_slots() -> void:
 
 		var card_id := ""
 		var state := "future"
-		if index < RunState.resolved_card_ids.size():
+		if not road_view.is_empty():
+			if index < _resolved_count():
+				card_id = road_view.history[index].id
+				state = "done"
+			elif index == _resolved_count() and not _boss_due():
+				state = "current"
+		elif index < RunState.resolved_card_ids.size():
 			card_id = RunState.resolved_card_ids[index]
 			state = "done"
 		elif index == RunState.cards_resolved and RunState.has_active_card() and RunState.active_card_id != RunState.BOSS_CARD_ID:
@@ -388,11 +433,15 @@ func _refresh_slots() -> void:
 			state = "current"
 
 		if not card_id.is_empty():
-			var card := RunState.get_card(card_id)
-			art.texture = CARD_ART_CATALOG.get_run_card_texture(card_id)
+			if not road_view.is_empty():
+				art.texture = road_view.art.get(card_id) as Texture2D
+				title.text = road_view.history[index].title
+			else:
+				var card := RunState.get_card(card_id)
+				art.texture = CARD_ART_CATALOG.get_run_card_texture(card_id)
+				title.text = card.title if card != null else card_id
 			art.visible = art.texture != null
 			symbol.visible = false
-			title.text = card.title if card != null else card_id
 		else:
 			art.texture = null
 			art.visible = false
@@ -449,7 +498,7 @@ func _fit_spread_title(title: Label) -> void:
 
 
 func _refresh_boss() -> void:
-	var active: bool = RunState.is_boss_due() or RunState.active_card_id == RunState.BOSS_CARD_ID or RunState.boss_defeated
+	var active: bool = _boss_active()
 
 	# Before XIII becomes active, use the approved reference's chained skull card
 	# directly. It is part of the visual target and is not run-specific state.
@@ -465,15 +514,22 @@ func _refresh_boss() -> void:
 	if boss_seal_visual != null:
 		boss_seal_visual.visible = true
 		if boss_seal_visual.has_method("configure"):
-			boss_seal_visual.call("configure", RunState.cards_resolved, true)
+			boss_seal_visual.call("configure", _resolved_count(), true)
 
 	boss_title.add_theme_color_override("font_color", CARD_DS3_SKIN.INK_TEXT if boss_panel.has_node("DS3CardFrame") else Color(1.0, 0.72, 0.48, 1.0))
-	boss_art.texture = CARD_ART_CATALOG.get_run_card_texture(RunState.BOSS_CARD_ID)
+	boss_art.texture = road_view.boss_art as Texture2D if not road_view.is_empty() else CARD_ART_CATALOG.get_run_card_texture(RunState.BOSS_CARD_ID)
 	boss_art.visible = boss_art.texture != null
-	boss_title.text = "КОСТЯНОЙ\nНАДЗИРАТЕЛЬ"
+	boss_title.text = "ГАРТ" if not road_view.is_empty() else "КОСТЯНОЙ\nНАДЗИРАТЕЛЬ"
 
 
 func _refresh_held() -> void:
+	if not road_view.is_empty():
+		CARD_DS3_SKIN.set_mini_revealed($Frame/HeldPanel, false, true)
+		held_art.hide()
+		held_title.hide()
+		held_title_plate.hide()
+		held_status.text = "НЕДОСТУПНО ВО II"
+		return
 	CARD_DS3_SKIN.set_mini_revealed($Frame/HeldPanel, RunState.has_held_card(), true)
 	if RunState.has_held_card():
 		var card_id: String = RunState.held_card_id
@@ -498,6 +554,15 @@ func _refresh_held() -> void:
 
 
 func _refresh_discard() -> void:
+	if not road_view.is_empty():
+		# The v4 route saves the pool/history, not rejection order. Do not invent a last discarded face.
+		var count: int = road_view.rejected
+		discard_status.text = "%d %s" % [count, _card_word(count)]
+		CARD_DS3_SKIN.set_mini_revealed(discard_card_layer, false, true)
+		discard_art.hide()
+		discard_title.hide()
+		discard_title_plate.hide()
+		return
 	var rejected_count: int = RunState.rejected_card_ids.size()
 	discard_status.text = "%d %s" % [rejected_count, _card_word(rejected_count)]
 	discard_card_layer.visible = true
@@ -572,13 +637,13 @@ func _pulse_current_slot_after_entry() -> void:
 	if not is_inside_tree():
 		return
 
-	if RunState.is_boss_due() and boss_panel != null and boss_panel.visible:
+	if _boss_due() and boss_panel != null and boss_panel.visible:
 		var boss_pulse := boss_panel.create_tween()
 		boss_pulse.tween_property(boss_panel, "scale", Vector2(1.045, 1.045), 0.10).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		boss_pulse.tween_property(boss_panel, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		return
 
-	var current_index := RunState.cards_resolved
+	var current_index := _resolved_count()
 	if current_index < 0 or current_index >= slot_panels.size():
 		return
 
@@ -628,11 +693,11 @@ func _apply_panel_style(panel: Panel, accent: Color, strong: bool, state := "fut
 
 func _apply_phase_style() -> void:
 	var color := Color(0.88, 0.56, 0.28, 1.0)
-	if RunState.cards_resolved >= 8:
+	if _resolved_count() >= 8:
 		color = Color(1.0, 0.30, 0.14, 1.0)
-	elif RunState.cards_resolved >= 4:
+	elif _resolved_count() >= 4:
 		color = Color(0.94, 0.42, 0.20, 1.0)
-	if RunState.is_boss_due() or RunState.cards_resolved >= RunState.ACT_CARD_TARGET:
+	if _boss_due() or _resolved_count() >= RunState.ACT_CARD_TARGET:
 		color = Color(1.0, 0.20, 0.08, 1.0)
 	phase_label.add_theme_color_override("font_color", color)
 	phase_label.add_theme_color_override("font_shadow_color", Color(0.22, 0.02, 0.01, 0.90))
@@ -641,11 +706,13 @@ func _apply_phase_style() -> void:
 
 
 func _get_phase_text() -> String:
-	if RunState.cards_resolved < 4:
+	if not road_view.is_empty():
+		return ["I–IV  •  ЗОЛОТАЯ ЖАТВА", "V–VIII  •  КРАСНЫЕ ПАРУСА", "IX–XII  •  ВОЛЬНАЯ ЯРМАРКА", "XIII  •  ПРИГОВОР"][mini(_resolved_count() / 4, 3)]
+	if _resolved_count() < 4:
 		return "I–IV  •  ПЕРВАЯ РАЗДАЧА"
-	if RunState.cards_resolved < 8:
+	if _resolved_count() < 8:
 		return "V–VIII  •  СТОЛ ПОМНИТ"
-	if RunState.cards_resolved < RunState.ACT_CARD_TARGET:
+	if _resolved_count() < RunState.ACT_CARD_TARGET:
 		return "IX–XII  •  ПОСЛЕДНЯЯ РАЗДАЧА"
 	return "XIII  •  ПРИГОВОР"
 

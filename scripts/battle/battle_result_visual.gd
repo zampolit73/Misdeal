@@ -122,7 +122,7 @@ static func show_save_error(overlay: CanvasLayer, message: String) -> void:
 		note.show()
 
 
-static func _style_action(button: Button, bounds: Rect2, primary: bool, point: int) -> void:
+static func _style_action(button: Button, bounds: Rect2, primary: bool, point: int, local := false) -> void:
 	var texture := MENU.PRIMARY if primary else MENU.SECONDARY
 	var font := TYPE.heading_font()
 	while point > 14 and font.get_string_size(button.text, HORIZONTAL_ALIGNMENT_LEFT, -1, point).x > bounds.size.x - 42:
@@ -153,7 +153,12 @@ static func _style_action(button: Button, bounds: Rect2, primary: bool, point: i
 	button.focus_mode = Control.FOCUS_ALL
 	button.z_index = 3
 	_hide_old_chrome(button)
-	_place(button, bounds)
+	if local:
+		button.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+		button.position = bounds.position
+		button.size = bounds.size
+	else:
+		_place(button, bounds)
 
 
 static func _hide_old_chrome(control: Control) -> void:

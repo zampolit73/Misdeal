@@ -11,6 +11,9 @@ const NUMERAL_MASK_SIZE := FATE_GEOMETRY.NUMERAL_MASK_SIZE
 const SLOT_CENTERS := FATE_GEOMETRY.SLOT_CENTERS
 const SLOT_ROTATIONS_DEG := FATE_GEOMETRY.SLOT_ROTATIONS_DEG
 
+var resolved_override := -1
+var boss_override := false
+
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	queue_redraw()
@@ -33,7 +36,7 @@ func _draw() -> void:
 		draw_rect(FATE_GEOMETRY.PRINTED_SIXTH_ROMAN_MASK,
 			Color(CLOTH.r, CLOTH.g, CLOTH.b, 1.0))
 
-	if RunState.is_boss_due() or RunState.active_card_id == RunState.BOSS_CARD_ID or RunState.boss_defeated:
+	if boss_override if resolved_override >= 0 else (RunState.is_boss_due() or RunState.active_card_id == RunState.BOSS_CARD_ID or RunState.boss_defeated):
 		draw_rect(Rect2(312.0, 154.0, 156.0, 214.0), Color(0.026, 0.010, 0.014, 0.96))
 
 
@@ -45,7 +48,7 @@ func _slot_needs_live_cover(index: int) -> bool:
 
 	# V–XII are already clean/generic card-backs in the reference. Mask them
 	# only once that position becomes the current step or part of run history.
-	return index <= RunState.cards_resolved
+	return index <= (resolved_override if resolved_override >= 0 else RunState.cards_resolved)
 
 
 func _draw_slot_mask(index: int) -> void:

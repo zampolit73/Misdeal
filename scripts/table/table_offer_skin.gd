@@ -6,6 +6,11 @@ const ENGRAVING_SCRIPT: Script = preload("res://scripts/table/table_offer_engrav
 const ART_FRAME_ASSET := preload("res://scripts/table/table_offer_frame_asset.gd")
 const DS3_CARD := preload("res://scripts/ui/card_ds3_skin.gd")
 const CARD_SIZE := Vector2(272.0, 338.0)
+const LEFT_CARD_POSITION := Vector2(349.0, 329.0)
+const RIGHT_CARD_POSITION := Vector2(659.0, 329.0)
+const SINGLE_CARD_POSITION := Vector2(504.0, 329.0)
+const LEFT_CARD_ROTATION := -0.010
+const RIGHT_CARD_ROTATION := 0.010
 const BRONZE := Color("#a66b3d")
 
 static func prepare(button: Button) -> void:

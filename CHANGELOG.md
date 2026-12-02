@@ -1,3 +1,9 @@
+## Acts I–II · unified campaign interface
+
+- Reused the approved Act I table presentation, HUD, card geometry, navigation and Fate Spread in the Southern Road, with actual Act II route and history data.
+- Unified event stats and backdrop grading, travel chrome, gateway and preparation/result action styling. Preserved content, mechanics, balance and v4 saves.
+- Headless checks: road 3163/3163, events 1581/1581, production save/navigation 362/362, handoff 709/709, travel 434/434. Full GUT 413/418 (five existing failures); native F5 visual/audio review pending.
+
 
 ## Campaign I → II · natural continuity QA
 

@@ -16,14 +16,14 @@ const MATTE_WOOD := Color("#100c0c")
 const FRAME_BRONZE := Color("#69503c")
 const FOCUS_BRONZE := Color("#987552")
 
-static func apply(scene: Control) -> void:
+static func apply(scene: Control, progress_override := "", condition_override := "") -> void:
 	for path in ["FateSpreadButton", "Cards/HoldAButton", "Cards/HoldBButton", "WagerOverlay/Root/WagerPanel/AcceptButton", "WagerOverlay/Root/WagerPanel/RefuseButton"]:
 		UI_MOTION.bind_button(scene.get_node(path) as Button)
 	# The DS2 system and scene nodes run first. This one screen opts in last.
 	# Existing authored geometry (including two 272x338 offer cards) remains.
 	var hud := scene.get_node("HudPanel") as Panel
 	var wizard := scene.get_node("WizardLinePanel") as Panel
-	HUD.apply_table(scene)
+	HUD.apply_table(scene, progress_override, condition_override)
 
 	var spread := scene.get_node("FateSpreadButton") as Button
 	_skin_action(spread, 14)

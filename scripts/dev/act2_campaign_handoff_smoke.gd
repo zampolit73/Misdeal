@@ -175,7 +175,7 @@ func _case(index: int, path: String) -> Dictionary:
 	_check(deck.campaign_source == checkpoint and deck.campaign_source.state.resolved_card_ids.size() == 13,"Act I history archived exactly")
 	_check(MEMORY.instance().run_uid == checkpoint.memory_run and not state.is_run_complete(),"same run UID, new act unfinished")
 	_check(deck.route.history.is_empty() and deck.route.remaining.size() == 45 and deck.route.offered.size() == 2 and deck.route.debt == 0 and deck.route.facts.is_empty(),"separate clean Act II dealer")
-	_check(deck.screen.find_child("StepI",true,false) != null and deck.route.offered.all(func(c): return c.tier == 0 and c.has("options")),"I of actual first chapter")
+	_check(deck.screen.get_node("SharedTableChrome/HudPanel/MetricValue0").text == "1/12" and deck.route.offered.all(func(c): return c.tier == 0 and c.has("options")),"I of actual first chapter")
 	var arrived := _snapshot()
 	_check(not review.continue_to_road() and not deck.start_from_checkpoint(checkpoint,999) and not deck.start_review(3,999) and _snapshot() == arrived,"double entry/reset rejected")
 	# Take a genuine offered choice rather than a synthetic outcome.

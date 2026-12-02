@@ -15,6 +15,8 @@ const EMBER := Color(0.95, 0.20, 0.08, 0.92)
 const BLOOD := Color(0.55, 0.035, 0.025, 0.30)
 
 
+var resolved_override := -1
+
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	queue_redraw()
@@ -25,7 +27,7 @@ func refresh() -> void:
 
 
 func _draw() -> void:
-	var resolved: int = clampi(RunState.cards_resolved, 0, SLOT_COUNT)
+	var resolved: int = clampi(resolved_override if resolved_override >= 0 else RunState.cards_resolved, 0, SLOT_COUNT)
 	var chapter: int = mini(3, int(resolved / 4))
 
 	_draw_outer_thread(resolved)

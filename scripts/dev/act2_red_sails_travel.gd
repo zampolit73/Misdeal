@@ -4,7 +4,6 @@ extends Control
 signal finished
 const ACTORS := preload("res://scripts/travel/travel_actor_visuals.gd")
 const DURATION := 4.0
-const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
 const MOTION := preload("res://scripts/travel/travel_v3_motion.gd")
 const WALK_DISTANCE := 470.0
 
@@ -40,21 +39,12 @@ func _ready() -> void:
 		add_child(actor)
 		actors.append(actor)
 	_update_walk()
-	var ink := Label.new()
-	ink.text = caption
-	ink.position = Vector2(45, 644)
-	ink.add_theme_font_size_override("font_size", 22)
-	ink.add_theme_color_override("font_color", Color("f4dfbf"))
-	ink.add_theme_color_override("font_shadow_color", Color("1c1310"))
-	ink.add_theme_constant_override("shadow_offset_y", 2)
-	add_child(ink)
-	var skip := Button.new()
-	skip.text = "ДАЛЬШЕ"
-	skip.position = Vector2(1090, 633)
-	skip.size = Vector2(145, 52)
-	add_child(skip)
-	UI.apply_action_button(skip, UI.GOLD, true)
-	skip.pressed.connect(_finish)
+	var controls := Control.new()
+	controls.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	controls.size = Vector2(1280, 720)
+	controls.z_index = 900
+	add_child(controls)
+	preload("res://scripts/travel/travel_chrome.gd").build(controls, "ЮЖНАЯ ДОРОГА", caption, "", _finish)
 
 func _process(delta: float) -> void:
 	elapsed = minf(elapsed + delta, DURATION)
@@ -78,3 +68,8 @@ func _finish() -> void:
 	completed = true
 	set_process(false)
 	finished.emit()
+
+func _input(event: InputEvent) -> void:
+	if not completed and event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER, KEY_ESCAPE]:
+		get_viewport().set_input_as_handled()
+		_finish()

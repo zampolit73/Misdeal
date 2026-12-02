@@ -154,13 +154,26 @@ func _run() -> void:
 func _verify_table(host: Control) -> void:
 	await process_frame
 	var offers: Array = host.route.deal()
-	var track := host.screen.get_node("RoadProgress") as Control
-	_check(track.get_child_count() == 13 and track.get_node("StepI").has_theme_stylebox_override("normal"), "active I and all thirteen positions")
+	var chrome := host.screen.get_node("SharedTableChrome") as Control
+	var track := chrome.get_node("FateSpreadButton") as Control
+	_check(chrome.get_node("HudPanel/MetricValue0").text == "1/12" and track.visible, "shared Act I HUD and Fate control")
 	var first := host.screen.get_node("Offer_" + offers[0].id) as Button
 	var second := host.screen.get_node("Offer_" + offers[1].id) as Button
 	var viewport := Rect2(0, 0, 1280, 720)
 	_check(viewport.encloses(first.get_global_rect()) and viewport.encloses(second.get_global_rect()), "offers fit 1280x720")
 	_check(not first.get_global_rect().intersects(second.get_global_rect()) and not first.get_global_rect().intersects(track.get_global_rect()), "offer spacing fits progress")
+	_check(first.position == host.OFFER_COPY.LEFT_CARD_POSITION and second.position == host.OFFER_COPY.RIGHT_CARD_POSITION and first.size == Vector2(272,338) and second.size == first.size and first.scale == Vector2.ONE and second.scale == Vector2.ONE, "exact Act I deal geometry")
+	_check(chrome.get_node("HudPanel").position == Vector2(312,13) and chrome.get_node("HudPanel").size == Vector2(656,54), "approved shared HUD geometry")
+	_check(chrome.get_node("SquadButton/Caption").text == "Отряд [Tab]" and chrome.get_node("ArchiveGrimoire/Caption").text == "Архив [A]", "identical navigation props")
+	_check(not chrome.get_node("Cards").visible and not chrome.get_node("WagerOverlay/Root").visible, "no inactive Act I controls")
+	host._show_journal()
+	var spread: Control = host.screen.get_node("JourneyJournal")
+	_check(spread.slot_panels.size() == 12 and not spread.boss_panel.visible and spread.subtitle.text.begins_with("ДО ГАРТА"), "shared 12+XIII Fate Spread with true Act II state")
+	_check(not host.choose_card(offers[0].id) and host.route.deal() == offers, "Fate modal blocks underlying card choice")
+	spread.close()
+	for frame in range(30):
+		await process_frame
+	_check(not host._offer_modal_open(), "Fate modal closes")
 	for button in [first, second]:
 		_check(button.get_node("Art").texture != null and button.get_node("DS3Roman").text == "I", "physical cards carry scenery and slot")
 	var exact_art: Texture2D = host._offer_art({"id": "act2_two_uniforms", "tier": 0})

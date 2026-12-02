@@ -414,7 +414,7 @@ func _apply_event_backdrop() -> void:
 	backdrop.hide()
 	feature_scene_art.call("load_webp_path", path, Vector2i(1280, 720))
 	feature_scene_art.size = Vector2(1280, 720)
-	feature_scene_art.modulate = Color(0.91, 0.86, 0.83)
+	feature_scene_art.modulate = CHOICE_VIEW.BACKDROP_GRADE
 	feature_scene_art.show()
 	screen_visual.modulate = Color(1, 1, 1, 0.27)
 
@@ -1622,16 +1622,9 @@ func _set_choices_visible(value: bool) -> void:
 	choice_c.visible = value
 
 func _refresh_run_labels() -> void:
-	gold_label.text = "ЗОЛОТО: %d" % RunState.gold
-	artifacts_label.text = "ОТРЯД: %d/3   |   РАЗВИТИЕ: %d   |   ДОП.: %s   |   РЕЛИКВИИ: %d" % [
-		RunState.get_party_size(),
-		RunState.hero_upgrade_ids.size(),
-		RunState.get_extra_upgrade_progress_text(),
-		RunState.artifact_ids.size()
-	]
-	var condition_text := RunState.get_run_condition_text()
-	if not condition_text.is_empty():
-		artifacts_label.text += "   |   %s" % condition_text
+	var stats := CHOICE_VIEW.run_stats(RunState)
+	gold_label.text = stats[0]
+	artifacts_label.text = stats[1]
 	gold_label.tooltip_text = gold_label.text
 	artifacts_label.tooltip_text = artifacts_label.text
 

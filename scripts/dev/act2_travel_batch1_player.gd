@@ -2,7 +2,6 @@ extends Control
 ## Presentation adapter. No RunState calls: the caller already committed the event.
 signal finished
 const FILM := preload("res://scripts/travel/act2_batch1.gd")
-const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
 
 var stage: Node2D
 var elapsed := 0.0
@@ -37,27 +36,9 @@ func _ready() -> void:
 	controls.size = Vector2(1280,720)
 	controls.z_index = 900
 	add_child(controls)
-	var strip := ColorRect.new()
-	strip.position = Vector2(0,635)
-	strip.size = Vector2(1280,85)
-	strip.color = Color(0.04,0.027,0.018,0.88)
-	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	controls.add_child(strip)
-	text = Label.new()
-	text.position = Vector2(35,645)
-	text.size = Vector2(950,62)
-	text.add_theme_font_size_override("font_size",20)
-	text.add_theme_color_override("font_color",Color("f2dfbb"))
-	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	text.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	controls.add_child(text)
-	var skip := Button.new()
-	skip.position = Vector2(1100,647)
-	skip.size = Vector2(145,49)
-	skip.text = "ДАЛЬШЕ"
-	UI.apply_action_button(skip,UI.GOLD,true)
-	controls.add_child(skip)
-	skip.pressed.connect(_finish)
+	var chrome := preload("res://scripts/travel/travel_chrome.gd").build(controls, "ЮЖНАЯ ДОРОГА", "", "", _finish)
+	text = chrome.caption
+	chrome.skip.name = "Continue"
 	step = _sound("stone-step.ogg",-23.0)
 	cue = _sound("metal.ogg" if stage.event_id == FILM.EVENT_IDS[2] else "coins.ogg" if stage.action in ["guide","save_seed"] else "cloth-hit.ogg",-19.0)
 	_update_copy()
@@ -111,3 +92,8 @@ func _exit_tree() -> void:
 		if is_instance_valid(sound):
 			sound.stop()
 			sound.stream = null
+
+func _input(event: InputEvent) -> void:
+	if not completed and event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER, KEY_ESCAPE]:
+		get_viewport().set_input_as_handled()
+		_finish()

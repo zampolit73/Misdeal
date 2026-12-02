@@ -5,7 +5,6 @@ const DECK := preload("res://scenes/dev/act2_southern_road_deck.tscn")
 const SAVE := preload("res://scripts/core/run_save_service.gd")
 const MEMORY := preload("res://scripts/memory/memory_profile.gd")
 const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
-const SKIN := preload("res://scripts/ui/event_choice_skin.gd")
 
 var route_seed := -1
 var deck: Control
@@ -44,11 +43,9 @@ func _ready() -> void:
 	continue_button.text = "НА ЮЖНУЮ ДОРОГУ"
 	continue_button.position = Vector2(948, 505)
 	continue_button.size = Vector2(292, 48)
-	continue_button.add_theme_stylebox_override("normal", SKIN.plate_style())
-	continue_button.add_theme_font_override("font", SKIN.serif())
-	continue_button.add_theme_font_size_override("font_size", 19)
-	continue_button.pressed.connect(continue_to_road)
 	comic.stage.add_child(continue_button)
+	preload("res://scripts/battle/battle_result_visual.gd")._style_action(continue_button, Rect2(948, 505, 292, 48), true, 19, true)
+	continue_button.pressed.connect(continue_to_road)
 	continue_button.hide()
 
 func _entry_allowed() -> bool:

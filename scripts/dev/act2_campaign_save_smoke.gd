@@ -82,6 +82,21 @@ func _start(index: int, route_through_menu: bool=false, no_relic: bool=false) ->
 	_check(service.continue_scene(state,data)==SAVE.CAMPAIGN,"v4 Continue target")
 	if not await _reopen(): return false
 	var pause:=root.get_node("RunMenu")
+	if index == 1:
+		for key in [KEY_R, KEY_TAB, KEY_A, KEY_M]:
+			var input := InputEventKey.new()
+			input.keycode = key
+			input.pressed = true
+			root.push_input(input)
+			await process_frame
+			_check(view.has_table_modal() and not host.choose_card(host.route.offered[0].id), "shared navigation key opens a safe modal: " + str(key))
+			var escape := InputEventKey.new()
+			escape.keycode = KEY_ESCAPE
+			escape.pressed = true
+			root.push_input(escape)
+			for frame in range(30):
+				await process_frame
+			_check(not view.has_table_modal() and not is_instance_valid(pause.menu) and _read() == data, "Escape closes modal before pause and preserves checkpoint: " + str(key))
 	_check(pause.safe_scene()==SAVE.CAMPAIGN and pause.checkpoint(),"normal pause accepts persisted Act II")
 	pause.open_menu()
 	pause.load_now()
@@ -186,6 +201,14 @@ func _run() -> void:
 		_check(not service.write_slot(state) and _read()==initial,"stale v3 cannot overwrite v4")
 		if await _reopen() and await _event(true) and await _win(true):
 			var current:=_read()
+			host._show_journal()
+			var spread: Control = host.screen.get_node("JourneyJournal")
+			_check(spread.slot_panels[0].get_node("CardTitle").text == host.route.history[0].title and spread.slot_panels[0].get_node("Art").texture != null, "road history renders real chosen face")
+			_check(spread.road_view.rejected == 2 and not spread.boss_panel.visible, "real rejected count and secret XIII")
+			spread.close()
+			for frame in range(30):
+				await process_frame
+			_check(_read()==current and not view.has_table_modal(), "Fate review never changes persisted route")
 			_check(current.state.battle_target_preview_enabled,"battle target preference persists")
 			_check(not service.write_campaign(state,host.campaign_source,host.route,current.phase,current.message,current.formation,initial) and _read()==current,"stale campaign cannot overwrite a newer committed boundary")
 			while host.route.history.size()<12:

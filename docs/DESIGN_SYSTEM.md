@@ -1,3 +1,7 @@
+## Campaign UI parity · Acts I & II (2026-12-02)
+
+Use approved Act I table scene and shared skin, 1280×720 coordinate system, 272×338 offer cards at (349,329)/(659,329), boss at (504,329), existing HUD, squad/archive/memory props and physical Fate Spread. Keep the Act II road backdrop as story context, not a divergent interface. HUD and Fate Spread accept real act-specific progress/state/history. Reuse event-choice presentation, common travel title/gradient/caption/skip, Menu V2 and battle result action materials for shared screens. Do not reproduce a screenshot as interactive UI or introduce Act I rules in Act II merely for appearance. Native review pending.
+
 ## Squad dossier · open-book Codex (selected 2026-11-29)
 
 The chosen gilded leather codex replaces only the live dossier presentation. Native 1280×720 grid: horizontal roster, left hero portrait/stats; right development and relics, native scrollable details; full-width party footer. Preserve serif hierarchy and aged gold on charcoal pages. Use live labels and controls, never a painted UI screenshot. D413/D414 asset identity and prior layout fallback preserved. [Approved reference](qa/squad_dossier_codex/approved_reference.webp).
