@@ -40,7 +40,7 @@ func test_every_production_event_has_readable_cards_for_solo_and_trio() -> void:
 				if frame != null:
 					assert_eq(frame.get_global_rect(), card.get_global_rect(), definition.card_id)
 					assert_eq(frame.mouse_filter, Control.MOUSE_FILTER_IGNORE)
-					assert_eq(frame.texture.resource_path, "res://assets/pixel/ui/physical_cards_c2/tarot_face.webp")
+					assert_eq(frame.texture, SKIN.FRAME)
 					assert_not_null(frame.get_node_or_null("PaperStock"))
 					assert_lt(frame.z_index, art.z_index)
 				assert_true(row.get_global_rect().encloses(card.get_global_rect()), definition.card_id)
@@ -234,7 +234,7 @@ func test_tarot_purse_real_card_copy_and_all_outcomes() -> void:
 				event.queue_free()
 				continue
 			var frame := card.get_node("DecisionFrame") as TextureRect
-			assert_eq(frame.texture.resource_path, "res://assets/pixel/ui/physical_cards_c2/tarot_face.webp")
+			assert_eq(frame.texture, SKIN.FRAME)
 			assert_not_null(frame.get_node_or_null("PaperStock"))
 			assert_eq(_text(card, "Reward"), "+%d золота" % spec[2] if spec[2] > 0 else "Нет награды")
 			if spec[3] == 0.0:

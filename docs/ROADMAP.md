@@ -1,3 +1,9 @@
+## Physical Cards C · user bronze face 1.4
+
+- [x] Поставить именно присланную игроком основу на shared open cards I/II; архив точных RGBA пикселей, C2 rollback, исходные закрытые/unknown backs и motion 1.3.
+- [x] 46/46 card GUT, D274/D289/D315/D316, II choices 1859/1859; license DEV inventory 652/652, 0 ошибок.
+- [ ] Новый GitHub Actions, native F5/F6 visual acceptance; устранить реальные дефекты перед демонстрацией (включая отдельно legacy Travel Batch03 capture gate), без дальнейшего редизайна карт без причины.
+
 ## Physical Cards C · contact polish 1.3
 
 - [x] Сохранить текущий C2 без новых форм/иллюстраций; развести lean и подъём на общем helper и столе, плавная тень покой/подъём/контакт.

@@ -1,3 +1,7 @@
+## Physical Cards C · user bronze face 1.4
+
+User-supplied existing Misdeal blank 971×1619 RGBA, lossless source archive and 520×908 runtime derivative `assets/pixel/ui/physical_cards_c2/bronze_face.webp` (SHA-256 `26070e80575afb9b5c22eeb20590a33a7d59d0ee20f6f7fa00c20fde631d8b13`). User selected the exact material for **open** cards; shared runtime face only changed, earlier ornate C2 and existing back/unknown stay tracked. No external intake or new illustration. [Provenance](../assets/source_archive/physical_cards_c14/README.md), registry `physical-cards-c14-user-face`. Development-use review; original creator and commercial clearance remain open.
+
 ## Physical Cards 1.1 · C2 working rollout
 
 ## Physical Cards C · 1.2 runtime behavior

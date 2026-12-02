@@ -1,4 +1,5 @@
 extends SceneTree
+const SKIN := preload("res://scripts/ui/unified_card_skin.gd")
 ## Exercises the shared event UI on the same deck controller used by the campaign.
 
 var failures := 0
@@ -119,7 +120,7 @@ func _inspect(deck: Control, event: Dictionary, gold: int) -> void:
 		var label: String = "%s/%s at %d gold" % [event.id, option.id, gold]
 		var button := row.get_node(option.id) as Button
 		var frame := button.get_node("DecisionFrame") as TextureRect
-		_check(frame.texture.resource_path == "res://assets/pixel/ui/physical_cards_c2/tarot_face.webp" and frame.has_node("PaperStock"), "shared C2 face: " + label)
+		_check(frame.texture == SKIN.FRAME and frame.has_node("PaperStock"), "shared C2 face: " + label)
 		_check(button.has_node("Copy/CostHeader") and button.has_node("Copy/EffectHeader"), "explicit cost/effect: " + label)
 		var art := button.get_node("ChoiceArt") as TextureRect
 		_check(art.texture != null and art.texture.resource_path == option.choice_art, "mapped texture: " + label)

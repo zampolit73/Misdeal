@@ -241,3 +241,7 @@ Original Misdeal project / OpenAI ImageGen concept, 2026-12-02, from the project
 ## Battle Objective & Action B (project-origin reference)
 
 Original Misdeal ImageGen concept from the player's Grave Bell screenshot and approved project references, selected 2026-12-02. [Provenance and QA](assets/source_archive/battle_objective_action_b/README.md). Source-only image excluded from engine import; runtime uses native geometry and existing Wizard crest. Exact file hashes recorded in the registry; no claim of completed commercial clearance.
+
+## Physical Cards C 1.4 — physical-cards-c14-user-face
+
+User-provided existing Misdeal card surface, used by project-owner direction; exact RGBA source and technical derivative provenance in [source record](assets/source_archive/physical_cards_c14/README.md). Original creator/tool is not independently established; no external intake, no commercial clearance claimed.

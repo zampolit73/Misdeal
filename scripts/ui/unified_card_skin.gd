@@ -1,6 +1,6 @@
 extends RefCounted
 ## Physical Cards C — shared stock, tactile motion and live card states. No gameplay actions.
-const FRAME := preload("res://assets/pixel/ui/physical_cards_c2/tarot_face.webp")
+const FRAME := preload("res://assets/pixel/ui/physical_cards_c2/bronze_face.webp")
 const MOTION := preload("res://scripts/ui/ui_motion.gd")
 const CARD_BACK := preload("res://assets/pixel/ui/cursed_deck_v2/card_back.webp")
 const UNKNOWN := preload("res://assets/pixel/ui/cursed_deck_v2/card_unknown.webp")

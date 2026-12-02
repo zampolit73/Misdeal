@@ -2260,6 +2260,24 @@
         "assets/source_archive/physical_cards_c2/approved_c2_reference.webp": "8bfbf531d41cf5e00c4e57d98917692718fbaa0fc1af5278963367bca5e1df9f",
         "assets/source_archive/physical_cards_c2/tarot_face_source.webp": "715d387f316442937abc913c9ba94008dea34de9ac66e1fb141e7fb46d04b171"
       }
+    },
+    {
+      "id": "physical-cards-c14-user-face",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project (user-supplied existing project card face; original creator not independently established)",
+      "revision": "2026-12-03 user-provided reference image(20261202-195647).png; selected by project owner for the shared open-card face",
+      "obtained_on": "2026-12-03",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "User identified this as a previously used Misdeal card surface and explicitly asked to continue with this exact material. No external website, brand, or third-party asset was added. Original author/tool not independently established; review covers project development use only, not commercial clearance. Original upload SHA-256 and exact lossless RGBA archive retained; legacy and release rights audit remains outstanding.",
+      "evidence": "assets/source_archive/physical_cards_c14/README.md",
+      "files": {
+        "assets/pixel/ui/physical_cards_c2/bronze_face.webp": "26070e80575afb9b5c22eeb20590a33a7d59d0ee20f6f7fa00c20fde631d8b13",
+        "assets/source_archive/physical_cards_c14/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/physical_cards_c14/bronze_face_source.webp": "30ac44ebb0e8e698adb5ec38c57b4aec0efa7153c83ec56af0307b5a3c6be2e9"
+      }
     }
   ],
   "release": {

@@ -118,6 +118,9 @@ func test_future_and_empty_held_miniatures_do_not_reveal_art() -> void:
 		assert_false(slot.get_node("DS3ArtWell").visible)
 
 func test_c2_face_assets_and_gold_action() -> void:
+	assert_eq(SKIN.FRAME.resource_path, "res://assets/pixel/ui/physical_cards_c2/bronze_face.webp")
+	assert_eq(SKIN.CARD_BACK.resource_path, "res://assets/pixel/ui/cursed_deck_v2/card_back.webp")
+	assert_eq(SKIN.UNKNOWN.resource_path, "res://assets/pixel/ui/cursed_deck_v2/card_unknown.webp")
 	assert_eq(SKIN.FRAME.get_size(), Vector2(520, 908))
 	assert_eq(SKIN.CARD_BACK.get_size(), Vector2(512, 768))
 	assert_eq(SKIN.UNKNOWN.get_size(), Vector2(512, 768))

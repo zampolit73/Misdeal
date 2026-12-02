@@ -1,3 +1,9 @@
+## 2026-12-03 — Physical Cards C 1.4 / user bronze face
+
+- Switch common open-card face in both acts to the player's exact supplied matte-black and worn-bronze surface; lossless technical derivative with unchanged 520×908 contract. Retain earlier C2 and closed/unknown backs; no individual art, text, behavior, rules or geometry changes.
+- Record source RGBA identity, provenance, hashes and resource import metadata; verify the current face and existing hidden paths in regression gates.
+- Godot 4.7.2 headless: 46/46 GUT (3377), D274/D289/D315/D316 PASS, II 1859/1859; DEV license inventory 652/652, 0 errors. New CI/native visual review and full commercial rights review pending.
+
 ## 2026-12-02 — Physical Cards C 1.3 / contact polish
 
 - Keep current C2 face and card shape per player feedback. Independently animate lean and elevation, interpolate the existing stock shadow between resting, raised and pressed contact; reset on resolution. Preserve original Table deal transforms and shared-card hitboxes.
