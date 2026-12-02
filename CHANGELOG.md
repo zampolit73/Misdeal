@@ -1,3 +1,10 @@
+## 2026-12-02 — Physical Cards C 1.2.1 / stabilization
+
+- Separate protagonist selected/rest z-order from shared tactile lift so the screen cannot overwrite hover depth; do not interrupt press with pointer motion on standalone cards or Table. Preserve input signals, dealing and approved art.
+- Correct D289 typing and autoload-safe save load; verify current C2 material, resting bounds versus visual transform, selected order/pose, Warden-specific advice and approved Result V2 positioning.
+- Align three old GUT failures with actual Codex book/ink and Act I/II Living Arenas profile scope; preserve real battle comparisons for all 25 encounter resources. No changes to combat or authored art.
+- Full checkout Godot 4.7.2: 45/45 targeted card GUT (3345), D274/D289/D315/D316 and 22-encounter planner PASS; II 1859/1859. Full GUT initially 424/427; remaining three fixed and dossier 4/4, Living 9/9 targeted PASS. Final full CI, framebuffer/audio/player acceptance pending; archived reference import errors and teardown warnings unchanged.
+
 ## 2026-12-02 — Physical Cards 1.1 / provisional C2 rollout
 
 ## 2026-12-02 — Physical Cards C 1.2 / tactile interaction

@@ -200,22 +200,33 @@ func test_identical_real_battle_results_with_fx_on_and_off() -> void:
 	var encounters := DirAccess.get_files_at("res://resources/encounters")
 	var tested_arenas := {}
 	var tested_encounters := 0
+	var act2_unprofiled: Array[String] = []
 	for file: String in encounters:
 		if not file.ends_with(".tres"): continue
 		var encounter := load("res://resources/encounters/"+file) as EncounterData
 		# This directory also holds mechanics resources for Last Rite and Whistle.
 		if encounter == null: continue
 		var profile_id := PROFILE.for_encounter(encounter.arena_id, encounter.encounter_id)
-		assert_false(profile_id.is_empty(), encounter.encounter_id)
+		# Southern Road has its own arena pipeline and no Act I Living
+		# Arenas profile. Keep that contract explicit and never silently
+		# skip an unprofiled Act I encounter.
+		if encounter.arena_id == BACKDROP.ARENA_GOLDEN_HARVEST:
+			assert_eq(profile_id, "", encounter.encounter_id + " does not use Act I FX")
+			act2_unprofiled.append(encounter.encounter_id)
+		else:
+			assert_false(profile_id.is_empty(), encounter.encounter_id)
 		var baseline: Array = await _battle_result(encounter, profile_id, false)
 		var animated: Array = await _battle_result(encounter, profile_id, true)
 		assert_eq(animated,baseline,encounter.encounter_id+" same fixed-step real combat")
 		var original_art: Array = await _battle_result(encounter, profile_id, true, false)
 		assert_eq(animated,original_art,encounter.encounter_id+" same combat and damage ticks with original/D420 art")
-		tested_encounters += 1
-		tested_arenas[encounter.arena_id] = true
+		if encounter.arena_id != BACKDROP.ARENA_GOLDEN_HARVEST:
+			tested_encounters += 1
+			tested_arenas[encounter.arena_id] = true
 	assert_eq(tested_arenas.size(), 16)
 	assert_eq(tested_encounters, 22)
+	act2_unprofiled.sort()
+	assert_eq(act2_unprofiled, ["act2_closing_market", "act2_false_receipt", "act2_two_uniforms"])
 
 func _battle_result(encounter: EncounterData, profile_id: String, enabled: bool, polished := true) -> Array:
 	RunState.reset_run()

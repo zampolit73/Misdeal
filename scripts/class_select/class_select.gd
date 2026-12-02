@@ -181,7 +181,7 @@ func _refresh_cards() -> void:
 		stats.visible = show_stats
 		desc.visible = not show_stats
 		CARD_SKIN.set_state(button, active, preview)
-		button.z_index = 15 if (preview or active) else 0
+		CARD_SKIN.UNIFIED.set_rest_z_index(button, 15 if active else 0)
 
 
 func _animate_cards_in() -> void:

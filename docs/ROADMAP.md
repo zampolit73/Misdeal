@@ -1,3 +1,10 @@
+## Physical Cards C · stabilization 1.2.1
+
+- [x] Исправить конфликт слоёв карточек выбора героя и перебивание press движением курсора.
+- [x] Актуализировать D274/D289 и GUT к C2/Result V2/Codex; проверить настоящий совет Warden, оставить покрытие всех 25 встреч Living Arenas с корректным разграничением I/II.
+- [x] Полный checkout Godot 4.7.2: 45/45 card GUT; D274/D289/D315/D316, 22 planner, II 1859/1859; полный GUT 424/427, три оставшиеся старые ошибки исправлены и соответствующие группы отдельно зелёные.
+- [ ] Итоговый полный GitHub Actions и native visual/audio review. C2 material provisional, no new art. Не менять внешний вид отдельных карт до оценки общего.
+
 ## Physical Cards 1.1 (player feedback before demo)
 
 ## Physical Cards C · tactile pass 1.2

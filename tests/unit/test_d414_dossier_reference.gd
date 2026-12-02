@@ -26,7 +26,9 @@ func test_real_relic_art_tracks_selected_role_without_stale_icons_or_inventory_c
 	assert_null(art.texture)
 	assert_true(slot.get_node("Symbol").visible)
 	for role in ["knight", "ranger", "mage"]:
-		assert_eq(scene.get_node("Frame/" + role.capitalize() + "Button/D414SelectedBar").visible, role == "mage")
+		var tab := scene.get_node("Frame/" + role.capitalize() + "Button")
+		assert_eq(tab.get_node("CodexSelectedInk").visible, role == "mage")
+		assert_false(tab.get_node("D414SelectedBar").visible, "Old marker is superseded by Codex")
 	scene.call("_select_role", "knight", false)
 	assert_true(art.visible)
 	assert_eq(RunState.artifact_ids, inventory)

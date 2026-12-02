@@ -723,7 +723,7 @@ func _finish_deal_animation(duration: float) -> void:
 		call_deferred("_maybe_show_fate_milestone")
 
 func _on_offer_button_gui_input(event: InputEvent, button: Button) -> void:
-	if event is InputEventMouseMotion and button.is_hovered() and not selection_locked and not deal_in_progress:
+	if event is InputEventMouseMotion and button.is_hovered() and not button.is_pressed() and can_open_table_modal():
 		var tilt := _offer_pointer_tilt(button)
 		if absf(tilt - float(button.get_meta("table_last_tilt", 99.0))) > 0.0015:
 			button.set_meta("table_last_tilt", tilt)
@@ -731,7 +731,7 @@ func _on_offer_button_gui_input(event: InputEvent, button: Button) -> void:
 
 
 func _on_offer_button_down(button: Button) -> void:
-	if selection_locked or deal_in_progress or not card_rest_positions.has(button.name):
+	if button.disabled or not can_open_table_modal() or not card_rest_positions.has(button.name):
 		return
 	_kill_card_motion(button)
 	var rest_position: Vector2 = card_rest_positions[button.name]

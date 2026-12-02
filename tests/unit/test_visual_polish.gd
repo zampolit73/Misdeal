@@ -169,5 +169,7 @@ func test_victory_action_draws_in_front_of_its_result_scrim() -> void:
 	assert_false(button.disabled)
 	assert_true(button.get_canvas() == scrim.get_canvas())
 	assert_gt(button.z_index,scrim.z_index)
-	assert_eq(button.position,Vector2(964,619))
+	var result_panel := battle.get_node("ResultOverlay/ResultBackdrop") as Panel
+	assert_true(result_panel.get_rect().encloses(button.get_rect()), "Victory V2 action lies inside its real result plate")
+	assert_eq(button.position, Vector2(650, 432))
 	assert_false(button.pressed.get_connections().is_empty())

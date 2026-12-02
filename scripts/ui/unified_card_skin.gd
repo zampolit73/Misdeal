@@ -223,11 +223,16 @@ static func animate_physical_layers(button: Button, layers: Array, raised: bool,
 		tween.tween_property(layer, "position", rest + lift, duration)
 		tween.tween_property(layer, "scale", scale_value, duration)
 		tween.tween_property(layer, "rotation", rotation_value, duration)
-	var rest_z := int(button.get_meta("physical_rest_z_index", button.z_index))
-	button.z_index = maxi(rest_z, PHYSICAL_Z_INDEX) if enabled and (raised or held) else rest_z
+	button.set_meta("physical_raised", enabled and (raised or held))
+	set_rest_z_index(button, int(button.get_meta("physical_rest_z_index", button.z_index)))
 	var frame := _physical_frame(button)
 	if frame != null:
 		set_card_shadow(frame, enabled and raised and not held)
+
+# The screen owns the idle/selected order; tactile feedback owns temporary lift.
+static func set_rest_z_index(button: Button, rest_z: int) -> void:
+	button.set_meta("physical_rest_z_index", rest_z)
+	button.z_index = maxi(rest_z, PHYSICAL_Z_INDEX) if bool(button.get_meta("physical_raised", false)) else rest_z
 
 static func reset_physical_layers(button: Button, layers: Array) -> void:
 	MOTION.stop(button, &"physical_card_feedback")
@@ -239,7 +244,8 @@ static func reset_physical_layers(button: Button, layers: Array) -> void:
 		layer.position = rest
 		layer.scale = Vector2.ONE
 		layer.rotation = 0.0
-	button.z_index = int(button.get_meta("physical_rest_z_index", button.z_index))
+	button.set_meta("physical_raised", false)
+	set_rest_z_index(button, int(button.get_meta("physical_rest_z_index", button.z_index)))
 	var frame := _physical_frame(button)
 	if frame != null:
 		set_card_shadow(frame, false)
@@ -303,7 +309,7 @@ static func bind_physical_feedback(button: Button, excluded: Array[String] = [])
 	button.mouse_exited.connect(func() -> void:
 		pose.call(button.has_focus() and not button.disabled, false, 0.0))
 	button.focus_entered.connect(func() -> void:
-		pose.call(not button.disabled, false, 0.0))
+		pose.call(not button.disabled, button.is_pressed() and not button.disabled, 0.0))
 	button.focus_exited.connect(func() -> void:
 		pose.call(button.is_hovered() and not button.disabled, false,
 			pointer_tilt(button) if button.is_hovered() and not button.disabled else 0.0))
@@ -322,5 +328,8 @@ static func bind_physical_feedback(button: Button, excluded: Array[String] = [])
 			pose.call(button.is_hovered() or button.has_focus(), false,
 				pointer_tilt(button) if button.is_hovered() else 0.0))
 	button.gui_input.connect(func(event: InputEvent) -> void:
-		if event is InputEventMouseMotion and button.is_hovered() and not button.disabled:
-			pose.call(true, false, pointer_tilt(button)))
+		if event is InputEventMouseMotion and button.is_hovered() and not button.disabled and not button.is_pressed():
+			var tilt := pointer_tilt(button)
+			if absf(tilt - float(button.get_meta("physical_last_tilt", 99.0))) > 0.0015:
+				button.set_meta("physical_last_tilt", tilt)
+				pose.call(true, false, tilt))

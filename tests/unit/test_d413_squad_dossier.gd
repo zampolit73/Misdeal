@@ -37,7 +37,13 @@ func test_real_dossier_switching_preserves_stats_upgrades_relics_and_run() -> vo
 		assert_eq(scene.get_node("Frame/RelicCount").text, str(RunState.get_artifacts_for_role(role).size()))
 		assert_eq(_snapshot(), before, "Viewing/switching must never modify the game")
 	assert_true(scene.get_node("Frame/Stats").text.contains("[table=3]"))
-	assert_true((scene.get_node("Frame") as Panel).get_theme_stylebox("panel") is StyleBoxTexture)
+	var frame := scene.get_node("Frame") as Panel
+	var book := frame.get_node_or_null("CodexBook") as TextureRect
+	assert_not_null(book, "Approved Codex replaces the historical D413 panel texture")
+	if book != null:
+		assert_not_null(book.texture)
+		assert_eq(book.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	assert_true(frame.get_theme_stylebox("panel") is StyleBoxEmpty)
 	assert_eq(scene.get_node("Frame/PortraitFrame/D413PortraitBorder").mouse_filter, Control.MOUSE_FILTER_IGNORE)
 
 func test_unavailable_and_lost_companions_remain_unavailable_and_tab_closes() -> void:

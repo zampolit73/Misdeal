@@ -10,18 +10,21 @@ const FATE := preload("res://scenes/table/fate_spread_overlay.tscn")
 func after_each() -> void:
 	RunState.reset_run()
 
+func _rest_rect(layer: Control) -> Rect2:
+	return Rect2(layer.get_meta("physical_rest", layer.position), layer.size)
+
 func _assert_face(button: Button) -> void:
 	var face := button.get_node("UnifiedCardFrame") as TextureRect
-	assert_eq(face.get_rect(), Rect2(Vector2.ZERO, button.size))
+	assert_eq(_rest_rect(face), Rect2(Vector2.ZERO, button.size))
 	assert_eq(face.texture, SKIN.face())
 	assert_not_null(face.get_node_or_null("PaperStock"))
 	assert_eq(face.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 	var cta := button.get_node("UnifiedAction") as TextureRect
-	assert_true(face.get_rect().encloses(cta.get_rect()))
+	assert_true(_rest_rect(face).encloses(_rest_rect(cta)))
 	assert_eq(cta.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 	for child in button.get_children():
 		if child is Label:
-			assert_true(face.get_rect().encloses(child.get_rect()), str(child.name))
+			assert_true(_rest_rect(face).encloses(_rest_rect(child)), str(child.name))
 			assert_lte(float(child.get_line_count() * child.get_line_height()), child.size.y + 1, child.text)
 
 func test_development_and_wager_use_same_face_and_keep_real_selection() -> void:
@@ -195,6 +198,15 @@ func test_protagonist_cards_share_c2_stock_and_stable_click_area() -> void:
 	assert_eq(frame.scale, Vector2.ONE)
 	assert_eq(frame.rotation, 0.0)
 	assert_eq(button.z_index, rest_z)
+	# The previously selected card remains raised above neutral cards when
+	# pointer feedback ends, without selecting a protagonist.
+	button.pressed.emit()
+	button.mouse_entered.emit()
+	await get_tree().create_timer(0.20).timeout
+	assert_eq(button.z_index, SKIN.PHYSICAL_Z_INDEX)
+	button.mouse_exited.emit()
+	await get_tree().create_timer(0.20).timeout
+	assert_eq(button.z_index, 15)
 	assert_false(RunState.has_chosen_protagonist())
 
 func test_ds3_table_faces_use_stock_without_replacing_live_art() -> void:

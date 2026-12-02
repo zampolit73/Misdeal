@@ -1,6 +1,7 @@
 extends SceneTree
 
 const SKIN := preload("res://scripts/table/table_offer_skin.gd")
+const CARD := preload("res://scripts/ui/unified_card_skin.gd")
 const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
 const LORE_SCENE := preload("res://scenes/table/card_lore_inspect.tscn")
 
@@ -34,7 +35,8 @@ func _verify() -> void:
 		valid = valid and skin != null and skin.texture != null
 		if skin != null and skin.texture != null:
 			var pixels: Image = skin.texture.get_image()
-			valid = valid and pixels.get_size() == Vector2i(512, 768)
+			valid = valid and skin.texture == CARD.FRAME and pixels.get_size() == Vector2i(520, 908)
+			valid = valid and skin.get_node_or_null("PaperStock") is Panel
 			valid = valid and pixels.get_pixel(200, 200).a > 0.95
 			valid = valid and skin.mouse_filter == Control.MOUSE_FILTER_IGNORE
 		valid = valid and card.get_node_or_null("DS3Roman") != null
@@ -69,5 +71,5 @@ func _verify() -> void:
 		quit(1)
 		return
 	table.free()
-	print("D278_TABLE_UI_PASS: artist-authored transparent frame on both real Buttons, live copy and LMB/RMB preserved")
+	print("D278_TABLE_UI_PASS: current shared physical face and stock on both real Buttons, live copy and LMB/RMB preserved")
 	quit(0)

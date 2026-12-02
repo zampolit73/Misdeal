@@ -121,9 +121,9 @@ func _verify() -> void:
 	await create_timer(1.0).timeout
 	# Physical Cards C: Table cards rise, compress on press and return to their
 	# authored deal pose without changing the two-offer contract.
-	var physical_card := cards[0]
-	var home_position := physical_card.position
-	var home_rotation := physical_card.rotation
+	var physical_card: Button = cards[0]
+	var home_position: Vector2 = physical_card.position
+	var home_rotation: float = physical_card.rotation
 	physical_card.mouse_entered.emit()
 	await create_timer(0.20).timeout
 	if physical_card.z_index != 20 or physical_card.position.y > home_position.y - 7.0 or physical_card.scale.x < 1.01:
@@ -131,7 +131,7 @@ func _verify() -> void:
 		return
 	physical_card.button_down.emit()
 	await create_timer(0.10).timeout
-	if physical_card.scale.x >= 1.018 or physical_card.position.y <= home_position.y - 8.0:
+	if not is_equal_approx(physical_card.scale.x, 1.004) or not is_equal_approx(physical_card.position.y, home_position.y - 6.0):
 		_fail("Physical Cards C press did not compress the card")
 		return
 	physical_card.button_up.emit()
@@ -141,7 +141,7 @@ func _verify() -> void:
 	if physical_card.position != home_position or physical_card.rotation != home_rotation or physical_card.scale != Vector2.ONE or physical_card.z_index != 2:
 		_fail("Physical Cards C did not restore the original Table pose")
 		return
-	var save := preload("res://scripts/core/run_save_service.gd").instance()
+	var save = (load("res://scripts/core/run_save_service.gd") as Script).instance()
 	var before: Dictionary = save.snapshot(state).state
 	table.archive_button.pressed.emit()
 	if not table.has_table_modal() or not table._table_modal.opens_over_table:
