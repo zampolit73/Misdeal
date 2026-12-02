@@ -1,3 +1,9 @@
+## Battle HUD · Cinematic B (approved direction)
+
+- Replaced the previous technical-looking rectangular upper panels in both acts with a native atmospheric gradient, centered encounter and progress, engraved hairline ornaments, flank captions and Wizard epigraph.
+- Orders and transitions remain data-backed, with a diffuse borderless shade; preparation modifiers, full copy/tooltips and encounter role notices retain their original meaning and safe areas. No battlefield, sprite, rules, save or lower-UI changes.
+- User selected B; archived the concept separately from runtime. Targeted GUT 10/10 (472 assertions), D291 smoke PASS. Native visual review pending.
+
 ## Battle HUD · compact shared header
 
 - Reflowed the common Act I/II battle header with full-length progress and enemy/wave labels, smaller panels and no overhanging heraldry.

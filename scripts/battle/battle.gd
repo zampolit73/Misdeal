@@ -1369,7 +1369,7 @@ func _show_wizard_line(message: String, urgent: bool = false) -> void:
 
 	wizard_commentary_panel.visible = true
 	wizard_commentary_label.visible = true
-	wizard_commentary_label.text = "ВОЛШЕБНИК: %s" % message
+	wizard_commentary_label.text = message
 	HUD.fit_battle_commentary(wizard_commentary_label)
 	wizard_commentary_label.modulate = Color(1.0, 0.80, 0.65, 1.0) if urgent else Color.WHITE
 	wizard_commentary_panel.modulate.a = 0.0

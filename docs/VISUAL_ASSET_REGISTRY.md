@@ -1,3 +1,7 @@
+## Battle HUD · Cinematic B
+
+User selected B on 2026-12-02. [Approved source-only concept and provenance](../assets/source_archive/battle_hud_cinematic/README.md) in .gdignore directory; only project screenshot/arena inputs. Actual runtime uses native gradient/linework, localized Labels, existing role emblems. No generated UI bitmap in gameplay; no changes to arena or characters. Native visual review pending.
+
 ## Акт II · Cinematic Travel II — Batch 8 ранняя дорога
 
 `assets/pixel/travel/act2_batch8/`: две чистые plate 1280×720 + девять независимых alpha cels, четыре lossless источника `assets/source_archive/act2_travel_batch8/`; точный №5 и действующее лицо №6 gateway art, точный прошлый empty-hand Gart и кошель переиспользованы. Калибровка по колесу и дверному проёму, реальные ящики для props, branch-only семейная передача. [QA и композиции](qa/act2_travel_batch8/README.md). Отдельный F6 сохранён; точные пять исходов также подключены в полную isolated F6 (24/63, 466/466 deck). Native review open; карты и ассеты не менялись.

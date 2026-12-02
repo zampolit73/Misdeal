@@ -218,6 +218,23 @@
   ],
   "new_resources": [
     {
+      "id": "battle-hud-cinematic-b-reference",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Battle HUD Cinematic B / selected from three concept variants 2026-12-02",
+      "obtained_on": "2026-12-02",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Reference-only concept generated using two user-provided Misdeal screenshots and the existing project-owned Pine Marks arena. No external reference intake. Not imported into player runtime. Commercial release rights audit remains outstanding.",
+      "evidence": "assets/source_archive/battle_hud_cinematic/README.md",
+      "files": {
+        "assets/source_archive/battle_hud_cinematic/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/battle_hud_cinematic/approved_reference.webp": "5be9080679b94b317525beb4d67d7813c852025ed892ad0f04775f5d929e5caa"
+      }
+    },
+    {
       "id": "act2-event-choice-human-continuity",
       "status": "verified",
       "origin": "generated",

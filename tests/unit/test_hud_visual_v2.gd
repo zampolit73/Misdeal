@@ -46,6 +46,13 @@ func _plate(panel: Panel, bounds: Rect2) -> void:
 	assert_true(chrome == null or not chrome.visible)
 
 
+func _frame_free(panel: Panel, bounds: Rect2) -> void:
+	assert_eq(panel.get_rect(), bounds)
+	assert_true(panel.get_theme_stylebox("panel") is StyleBoxEmpty)
+	var chrome := panel.get_node_or_null("_MisdealChrome") as CanvasItem
+	assert_true(chrome == null or not chrome.visible)
+
+
 func _fits(outer: Control, child: Control) -> void:
 	assert_true(outer.get_global_rect().encloses(child.get_global_rect()), child.name)
 
@@ -116,8 +123,8 @@ func test_battle_solo_header_exact_guidance_and_actual_modifiers() -> void:
 	var battle := _battle("grave_crossfire")
 	await get_tree().process_frame
 	await get_tree().process_frame
-	_plate(battle.top_hud_panel, Rect2(20, 8, 774, 74))
-	_plate(battle.run_hud_panel, Rect2(802, 8, 458, 120))
+	_frame_free(battle.top_hud_panel, Rect2(20, 6, 910, 123))
+	_frame_free(battle.run_hud_panel, Rect2(930, 42, 330, 94))
 	assert_eq(battle.title_label.text, battle.encounter.title.to_upper())
 	assert_false(battle.status_label.text.begins_with(battle.encounter.title.to_upper() + " — "))
 	assert_true(battle.status_label.text.contains("два лучника") or battle.status_label.text.contains("Два лучника"))
@@ -140,8 +147,18 @@ func test_battle_solo_header_exact_guidance_and_actual_modifiers() -> void:
 	assert_eq(battle.bottom_hud_panel.position, Vector2(251, 575))
 	battle._hide_preparation_hud()
 	assert_false(modifiers.get_node("ModifierValue0").is_visible_in_tree())
-	_plate(battle.run_hud_panel, Rect2(802, 8, 458, 74))
-	assert_false(battle.run_hud_panel.get_node("ConditionRule").visible)
+	_frame_free(battle.run_hud_panel, Rect2(930, 42, 330, 43))
+	assert_true(battle.run_hud_panel.get_node("ProgressRule").visible)
+	var shade: TextureRect = battle.get_node("BattleHeaderShade")
+	assert_eq(shade.get_rect(), Rect2(0, 0, 1280, 236))
+	assert_eq(shade.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	assert_gt(shade.texture.gradient.sample(0.0).a, 0.8)
+	assert_eq(shade.texture.gradient.sample(1.0).a, 0.0)
+	assert_lt(shade.get_index(), battle.top_hud_panel.get_index())
+	assert_eq(battle.title_label.horizontal_alignment, HORIZONTAL_ALIGNMENT_CENTER)
+	assert_eq(battle.title_label.get_rect().get_center().x, 640.0)
+	assert_eq(battle.deal_label.get_rect().get_center().x, 640.0)
+	assert_false(battle.has_node("PartyCaptionPlate"))
 
 
 func test_duo_and_trio_modifier_data_and_long_battle_status() -> void:
@@ -161,7 +178,7 @@ func test_duo_and_trio_modifier_data_and_long_battle_status() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	assert_eq(battle.status_label.text, message)
-	assert_lte(battle.status_label.get_visible_line_count(), 2)
+	assert_lte(battle.status_label.get_visible_line_count(), 3)
 	_fits(battle.top_hud_panel, battle.status_label)
 	# Presentation only: feed the genuine trio format using live RunState.
 	RunState.recruit_companion("mage", "HUD test")
@@ -174,7 +191,7 @@ func test_duo_and_trio_modifier_data_and_long_battle_status() -> void:
 
 
 func test_act2_screenshot_encounters_fit_real_progress_and_wave_copy() -> void:
-	for id in ["act2_pine_marks", "act2_three_stone_knocks"]:
+	for id in ["act2_pine_marks", "act2_white_dust", "act2_three_stone_knocks", "act2_snare_on_trail", "act2_watchtower_whistle"]:
 		RunState.reset_run()
 		RunState.choose_protagonist("ranger")
 		RunState.recruit_companion("knight", "HUD test")
@@ -195,12 +212,18 @@ func test_act2_screenshot_encounters_fit_real_progress_and_wave_copy() -> void:
 		_assert_single_line(battle.deal_label)
 		_assert_single_line(battle.title_label)
 		_assert_single_line(battle.enemy_label)
-		_fits(battle.run_hud_panel, battle.deal_label)
+		_fits(battle.top_hud_panel, battle.deal_label)
 		_fits(battle.run_hud_panel, battle.enemy_label)
 		battle._hide_preparation_hud()
-		_plate(battle.run_hud_panel, Rect2(802, 8, 458, 74))
+		_frame_free(battle.run_hud_panel, Rect2(930, 42, 330, 43))
 		assert_false(battle.run_hud_panel.get_rect().intersects(battle.wizard_commentary_panel.get_rect()))
-		assert_false(battle.get_node("PartyCaptionPlate").get_rect().intersects(battle.wizard_commentary_panel.get_rect()))
+		assert_false(battle.get_node("PartyLabel").get_rect().intersects(battle.wizard_commentary_panel.get_rect()))
+		assert_false(battle.status_label.get_rect().intersects(battle.wizard_commentary_panel.get_rect()))
+		if is_instance_valid(battle.role_notice):
+			assert_false(battle.role_notice.get_rect().intersects(battle.wizard_commentary_panel.get_rect()))
+			assert_false(battle.role_notice.get_rect().intersects(battle.status_label.get_rect()))
+		if is_instance_valid(battle.objective_panel):
+			assert_false(battle.objective_panel.get_rect().intersects(battle.wizard_commentary_panel.get_rect()))
 		if id == "act2_three_stone_knocks":
 			assert_eq(battle.enemy_label.text, "ВОЛНА I / II · ДЕЗЕРТИРЫ")
 			battle._begin_wave_intermission()
@@ -213,7 +236,11 @@ func test_act2_screenshot_encounters_fit_real_progress_and_wave_copy() -> void:
 		_assert_single_line(battle.enemy_label)
 		_fits(battle.run_hud_panel, battle.enemy_label)
 		_fits(battle.wizard_commentary_panel, battle.wizard_commentary_label)
-		assert_true(battle.wizard_commentary_label.text.begins_with("ВОЛШЕБНИК:"))
+		assert_true(battle.wizard_commentary_panel.get_theme_stylebox("panel") is StyleBoxEmpty)
+		assert_eq(battle.wizard_commentary_panel.get_node("Speaker").text, "ВОЛШЕБНИК")
+		assert_false(battle.wizard_commentary_panel.get_node("Speaker").get_global_rect().intersects(battle.wizard_commentary_label.get_global_rect()))
+		assert_false(battle.wizard_commentary_label.text.begins_with("ВОЛШЕБНИК:"))
+		assert_false(battle.wizard_commentary_label.text.is_empty())
 		assert_lte(battle.wizard_commentary_label.get_visible_line_count(), 2)
 		battle.queue_free()
 		await get_tree().process_frame
@@ -222,3 +249,30 @@ func test_act2_screenshot_encounters_fit_real_progress_and_wave_copy() -> void:
 func _assert_single_line(label: Label) -> void:
 	var width := label.get_theme_font("font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x
 	assert_lte(width, label.size.x, label.text)
+
+
+func test_cinematic_header_fits_authored_encounter_titles_and_progress() -> void:
+	var battle := _battle("bone_patrol")
+	await get_tree().process_frame
+	for card: Dictionary in ROAD.CATALOG.data:
+		if not card.has("fight"):
+			continue
+		battle.title_label.text = String(card.title).to_upper()
+		HUD.fit_battle_title(battle.title_label)
+		_assert_single_line(battle.title_label)
+		assert_false(battle.title_label.get_rect().intersects(battle.enemy_label.get_rect()), card.id)
+	for path in DirAccess.get_files_at("res://resources/encounters"):
+		if not path.ends_with(".tres"):
+			continue
+		var encounter := load("res://resources/encounters/" + path) as EncounterData
+		if encounter == null:
+			continue
+		battle.title_label.text = encounter.title.to_upper()
+		HUD.fit_battle_title(battle.title_label)
+		_assert_single_line(battle.title_label)
+		_fits(battle.top_hud_panel, battle.title_label)
+	for progress in ["КАРТА 12/12", "КАРТА XIII", "АКТ II · ЮЖНАЯ ДОРОГА", "АКТ II · ПРОБНЫЙ БОЙ"]:
+		battle.deal_label.text = progress
+		HUD.fit_battle_progress(battle.deal_label)
+		_assert_single_line(battle.deal_label)
+		assert_false(battle.deal_label.get_rect().intersects(battle.title_label.get_rect()), progress)

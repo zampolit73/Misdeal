@@ -16,7 +16,7 @@ Use `scripts/ui/wizard_archive_visual_v3.gd` with the local `wizard_archive_grad
 
 ## HUD Visual V2
 
-Use `scripts/ui/hud_visual_v2.gd` and the shared alpha-contoured `SystemDialog.plate_style`. At 1280×720: Table statistics (312,13,656,54), expanding upward to (312,0,656,67) for conditions; Wizard (336,66,608,40). Five 13/24 pt label/value groups, gold/bone hierarchy, thin rules, 16 pt italic live dialogue with fit and overflow tooltip. Battle shared compact header: encounter/status (20,8,774,74), progress/enemy or wave (802,8,458,74), expands to height 120 only while preparation modifiers are visible. 24 pt encounter, 16 pt guidance, 21 pt progress, 16 pt enemy/phase; fit actual localized values after assignment. Preserve banner/medallion source art but hide the large decorations. Quiet bronze/charcoal party caption (20,88,188,30) and Wizard (218,88,576,40), 15 pt italic dialogue with two-line fit/overflow tooltip. Extra conditions summarized only in visible space, always available in the full modifier tooltip. Native review of compact layout pending. Keep existing card/arena/planner geometry and input behavior. [Approved references](../assets/source_archive/hud_visual_v2/README.md).
+Use `scripts/ui/hud_visual_v2.gd` and the shared alpha-contoured `SystemDialog.plate_style`. At 1280×720: Table statistics (312,13,656,54), expanding upward to (312,0,656,67) for conditions; Wizard (336,66,608,40). Five 13/24 pt label/value groups, gold/bone hierarchy, thin rules, 16 pt italic live dialogue with fit and overflow tooltip. Battle Cinematic B (user selected, [reference](../assets/source_archive/battle_hud_cinematic/README.md)): frame-free native header with vertical gradient (0,0,1280,236), centered 19pt progress (440,6,400,23) and 36pt encounter (350,29,580,44), understated engraved leaf/diamond rules, 20pt side captions, 16pt italic status at (26,85,308,44) fitting up to three lines, full overflow tooltip. Real modifier rows at (934,84,322,51) visible only during preparation; all actual values retained. Wizard epigraph (350,83,580,46) with speaker + 17pt italic copy, fits in two lines; ends before y130 special role and objective notices. All native text fits after assignment. Preserve historical decorations and table HUD unchanged; no solid upper panels. Native approval of implementation pending. Keep existing card/arena/planner geometry and input behavior. [Approved references](../assets/source_archive/hud_visual_v2/README.md).
 
 ## Combat Intro Visual V1
 
@@ -68,7 +68,7 @@ Use the supplied panel and layout at 1280×720. Put bone text on dark surfaces a
 
 ## Combat HUD Visual V1
 
-Compact shared-header revision: a passive bronze and charcoal panel at (900,88), width 360, height 48/69/90 for actual living heroes. Reuse V4 role emblems, a quiet integrated caption and bone serif copy; Roman stage, tactic and right-aligned time remain separate real labels. The 2.7-second transition strip follows the last row. Keep the original arena and all other Battle DS3/V4 components intact. [Reference](qa/combat_hud_v1/README.md).
+Cinematic B revision: a passive borderless overlay at (932,85), width 328, height 51/72/93 for actual living heroes; radial diffuse shade, V4 role emblems, engraved caption ornaments and bone serif copy; Roman stage, tactic and right-aligned time remain separate real labels. The 2.7-second transition strip follows the last row. Keep the original arena and all other Battle DS3/V4 components intact. [Reference](qa/combat_hud_v1/README.md).
 
 ## Camp Rest Visual V2
 
