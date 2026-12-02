@@ -1,3 +1,7 @@
+## Combat Counterplay 1.1 — Last Bell: preparation advice, not an AI rewrite
+
+The existing staged plan (Assault/Nearest first, ranged Hunt/Support after 6 s, Knight remains Assault) and plain Assault both won 36/36 controlled cases; instant Hunt lost 36/36. Direct common focus still fails in most cases. Retain explicit target commitment, default formations, hero/enemy attributes and combat timing. Optional encounter-local preparation copy for Last Bell clarifies approaching the raiders first; detailed advice in existing board hint tooltip, not auto-applied orders or a prescribed universal optimum. Existing fallback notices win; no first-wave tip between waves. Keep approved Ribbon A/Cinematic B/Objective B styles. Reconsider general pursuit behavior only with distinct measured reproductions. [Evidence](qa/combat_counterplay_2026-12-02/README.md).
+
 ## Условие Волшебника и primary action B (2 декабря 2026)
 
 Утверждён вариант **B — «Полупрозрачная гравировка»** для двух элементов боя ([точный референс](../assets/source_archive/battle_objective_action_b/README.md)). Только нативная плашка условия и primary-кнопка: лёгкий гранёный фон, один медальон, живая иерархия заголовок/правило/бонус, тонкий золотой контур на бордовом лаке, состояния наведения и нажатия. Общий материал I/II, кампания и F6. Верх Cinematic B и нижняя Command Ribbon A остаются утверждёнными. Не менять игровые правила, QA shortcuts и размещение персонажей; визуальная приёмка нативной реализации открыта.

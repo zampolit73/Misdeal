@@ -7,7 +7,7 @@ const LIVE_HUD := preload("res://scripts/battle/planning/battle_live_hud.gd")
 const STAGES := ["I", "II", "III"]
 const PRIORITIES := ["Ближайший", "Слабейший", "Самый дальний", "Поддержка"]
 const CONDITIONS := ["По времени", "После нанесения урона", "После получения урона", "После личного убийства", "При здоровье ≤ 50%"]
-const TACTIC_HINTS := ["Быстро сближается с целью.", "Удерживает позицию, с которой начал приказ.", "Преследует цель и старается обойти врагов."]
+const TACTIC_HINTS := ["Быстро сближается с целью.", "Удерживает позицию, с которой начал приказ.", "Обходит врагов; не меняет цель на ближайшего."]
 const PREPARATION_WIDTH := 1224.0
 const PREPARATION_BOTTOM := 714.0
 
@@ -441,8 +441,14 @@ func _draw_order(tile: Button, role: String, stage: int) -> void:
 func refresh_board() -> void:
 	if board_hint == null:
 		return
-	board_hint.text = fallback_message
-	board_hint.tooltip_text = fallback_message
+	var advice := ""
+	var detail_advice := ""
+	var encounter: EncounterData = pilot.battle.encounter
+	if encounter != null and not pilot.battle.wave_intermission:
+		advice = encounter.planning_hint
+		detail_advice = encounter.planning_hint_detail
+	board_hint.text = fallback_message if not fallback_message.is_empty() else advice
+	board_hint.tooltip_text = fallback_message if not fallback_message.is_empty() else (detail_advice if not detail_advice.is_empty() else advice)
 	for role in hero_roles:
 		if not tiles.has(role):
 			continue

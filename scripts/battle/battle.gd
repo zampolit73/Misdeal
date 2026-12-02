@@ -793,7 +793,7 @@ func _begin_preparation_phase() -> void:
 	elif encounter.encounter_id == "iron_wall":
 		_set_status("ЖЕЛЕЗНАЯ СТЕНА — часовые держат узкий проход. Приказ «ОХОТА» помогает добраться до стрелков.")
 	elif encounter.encounter_id == "last_bell":
-		_set_status("ПОСЛЕДНИЙ ЗВОН — два звонаря лечат друг друга. Затянутый бой работает против вас.")
+		_set_status("ПОСЛЕДНИЙ ЗВОН — звонари лечат друг друга. Сначала налётчики, затем звонари.")
 	elif encounter.encounter_id == "firing_square":
 		_set_status("РАССТРЕЛЬНАЯ ПЛОЩАДЬ — часовой прикрывает дальних стрелков. Разведите героев по полу.")
 	elif encounter.encounter_id == "bone_ritual":

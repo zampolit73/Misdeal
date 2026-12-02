@@ -70,6 +70,15 @@ func _run() -> void:
 			driver.ui.open_plan_button.pressed.emit()
 		if not verify(driver.ui.overview.visible, encounter_id + " overview missing"): return
 		if not verify(driver.plans.has("knight") and driver.plans.size() == 1, encounter_id + " solo roles wrong"): return
+		if encounter_id == "last_bell":
+			var hint: Label = driver.ui.board_hint
+			if not verify(hint.text == battle.encounter.planning_hint and hint.tooltip_text.contains("6 с"), "Last Bell scoped advice missing"): return
+			if not verify(hint.get_theme_font("font").get_string_size(hint.text, HORIZONTAL_ALIGNMENT_LEFT, -1, hint.get_theme_font_size("font_size")).x <= 401.0, "Last Bell hint must fit narrow ribbon"): return
+			if not verify(driver.plans.knight.orders.size() == 1 and driver.plans.knight.orders[0].tactic == "assault", "Advice must not apply new orders"): return
+			driver.show_setup()
+			if not verify(hint.text == driver.ui.fallback_message and hint.tooltip_text == driver.ui.fallback_message, "Reset notice retains precedence"): return
+		else:
+			if not verify(driver.ui.board_hint.text.is_empty(), encounter_id + " leaked Last Bell advice"): return
 		if not verify(driver.first_wave_enemies.size() >= 1, encounter_id + " enemy roster empty"): return
 		if not verify(driver.ui.preparation.position.y >= 559.0, encounter_id + " panel outside lower strip"): return
 		count += 1

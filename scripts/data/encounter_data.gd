@@ -16,6 +16,9 @@ extends Resource
 @export var alternate_enemy_positions: PackedVector2Array = PackedVector2Array()
 @export var formation_hint: String = ""
 @export var alternate_formation_hint: String = ""
+# Optional preparation copy, never an automatic order or stat modifier.
+@export var planning_hint: String = ""
+@export_multiline var planning_hint_detail: String = ""
 
 
 @export_group("Reinforcements")

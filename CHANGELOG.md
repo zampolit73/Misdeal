@@ -1,3 +1,9 @@
+## 2026-12-02 — Combat Counterplay 1.1 (Last Bell)
+
+- Added encounter-local optional preparation advice to the existing Command Ribbon and tooltip; explained Hunt target commitment; preserved all approved visual geometry and combat rules.
+- 186 real isolated Last Bell battles: Assault and staged front-then-Hunt 36/36 each, immediate Hunt 0/36. Measured attack exposure, healing and deaths; default and alternate deployment, all leaders and party sizes. No balance or AI changes warranted from this sample.
+- Production planner 22-encounter smoke, GUT planner 12/12 and 12 Act II battles resolved; full sparse GUT 411/420 (see QA caveats), native visual/audio review pending; teardown warnings remain.
+
 ## 2026-12-02 — Combat Gameplay Audit 1.0 (QA/docs only)
 
 - Added a repeatable isolated real-Battle benchmark and evidence for 75 resolved controlled fights on `a435e37`; no injected combat outcomes.
