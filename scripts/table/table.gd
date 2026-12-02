@@ -12,6 +12,8 @@ const HUD := preload("res://scripts/ui/hud_visual_v2.gd")
 const TABLE_OFFER_SKIN := preload("res://scripts/table/table_offer_skin.gd")
 const CARD_DS3_SKIN := preload("res://scripts/ui/card_ds3_skin.gd")
 const CARD_LORE_INSPECT_SCENE := preload("res://scenes/table/card_lore_inspect.tscn")
+const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
+const CARD_MOTION := preload("res://scripts/ui/ui_motion.gd")
 const NAVIGATION := preload("res://scripts/table/table_navigation_v5.gd")
 
 const LEFT_CARD_POSITION := TABLE_OFFER_SKIN.LEFT_CARD_POSITION
@@ -724,10 +726,7 @@ func _finish_deal_animation(duration: float) -> void:
 
 func _on_offer_button_gui_input(event: InputEvent, button: Button) -> void:
 	if event is InputEventMouseMotion and button.is_hovered() and not button.is_pressed() and can_open_table_modal():
-		var tilt := _offer_pointer_tilt(button)
-		if absf(tilt - float(button.get_meta("table_last_tilt", 99.0))) > 0.0015:
-			button.set_meta("table_last_tilt", tilt)
-			_animate_card_hover(button, true)
+		_animate_offer_lean(button, _offer_pointer_tilt(button))
 
 
 func _on_offer_button_down(button: Button) -> void:
@@ -737,6 +736,7 @@ func _on_offer_button_down(button: Button) -> void:
 	var rest_position: Vector2 = card_rest_positions[button.name]
 	var rest_rotation := float(card_rest_rotations.get(button.name, 0.0))
 	button.z_index = 20
+	_offer_shadow(button, false, true)
 	var tween := button.create_tween()
 	card_motion_tweens[button.name] = tween
 	tween.set_parallel(true)
@@ -765,31 +765,53 @@ func _offer_pointer_tilt(button: Button) -> float:
 	return (ratio - 0.5) * 0.026
 
 
+# Separate lean from the deal/height/scale tween so mouse movement never
+# resets the authored lift. Keep the Table's existing card transforms.
+func _animate_offer_lean(button: Button, tilt: float, force: bool = false) -> void:
+	if not card_rest_positions.has(button.name):
+		return
+	if not force and absf(tilt - float(button.get_meta("table_last_tilt", 99.0))) <= 0.0015:
+		return
+	button.set_meta("table_last_tilt", tilt)
+	var rest_rotation := float(card_rest_rotations.get(button.name, 0.0))
+	var tween := CARD_MOTION.replace_tween(button, &"table_offer_lean")
+	tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.tween_property(button, "rotation", rest_rotation + tilt, UNIFIED.PHYSICAL_TILT_TIME)
+
+
+func _offer_shadow(button: Button, raised: bool, held: bool = false, immediate: bool = false) -> void:
+	var frame := button.get_node_or_null("DS3CardFrame") as TextureRect
+	if frame != null:
+		UNIFIED.set_card_shadow(frame, raised, held, immediate)
+
+
 func _animate_card_hover(button: Button, raised: bool) -> void:
 	if not card_rest_positions.has(button.name):
 		return
-
+	if raised and button.is_pressed():
+		_on_offer_button_down(button)
+		return
 	_kill_card_motion(button)
 	var rest_position: Vector2 = card_rest_positions[button.name]
-	var rest_rotation := float(card_rest_rotations.get(button.name, 0.0))
 	var tilt := _offer_pointer_tilt(button) if raised and button.is_hovered() else 0.0
+	_animate_offer_lean(button, tilt, true)
+	_offer_shadow(button, raised)
 	var tween := button.create_tween()
 	card_motion_tweens[button.name] = tween
-	tween.set_parallel(true)
-
+	tween.set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	if raised:
 		button.z_index = 20
-		tween.tween_property(button, "position", rest_position + Vector2(0.0, -8.0), 0.16).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		tween.tween_property(button, "rotation", rest_rotation + tilt, 0.16)
-		tween.tween_property(button, "scale", Vector2(1.018, 1.018), 0.16).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tween.tween_property(button, "position", rest_position + Vector2(0.0, -8.0), 0.16)
+		tween.tween_property(button, "scale", Vector2(1.018, 1.018), 0.16)
 	else:
 		button.z_index = 2
-		tween.tween_property(button, "position", rest_position, 0.16).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		tween.tween_property(button, "rotation", rest_rotation, 0.16)
+		tween.tween_property(button, "position", rest_position, 0.16)
 		tween.tween_property(button, "scale", Vector2.ONE, 0.16)
+
 
 func _restore_card_pose_immediate(button: Button) -> void:
 	_kill_card_motion(button)
+	_offer_shadow(button, false, false, true)
 	if card_rest_positions.has(button.name):
 		button.position = card_rest_positions[button.name]
 		button.rotation = float(card_rest_rotations.get(button.name, 0.0))
@@ -798,6 +820,8 @@ func _restore_card_pose_immediate(button: Button) -> void:
 	button.z_index = 2
 
 func _kill_card_motion(button: Button) -> void:
+	CARD_MOTION.stop(button, &"table_offer_lean")
+	button.remove_meta("table_last_tilt")
 	var tween_value = card_motion_tweens.get(button.name)
 	if tween_value is Tween:
 		var tween := tween_value as Tween

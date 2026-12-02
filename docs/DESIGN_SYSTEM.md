@@ -1,3 +1,7 @@
+## Physical Cards C · contact polish 1.3
+
+Keep the C2 face and current shape. The paper stock style is retained per card; its shadow interpolates between resting (6 px), raised (12 px) and pressed/contact (3 px), scaled by card width, with matching offset and opacity. Pointer lean has its own short tween; rapid mouse motion must not restart lift/scale or shadow. Keep original Table deal transforms and stable hitboxes for shared choice cards. No new art, card geometry or gameplay. Native player feedback pending.
+
 ## Physical Cards C2 Tarot — provisional shared rollout (2 декабря 2026)
 
 ## Physical Cards C · tactile interaction 1.2

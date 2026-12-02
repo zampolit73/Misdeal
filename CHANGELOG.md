@@ -1,3 +1,10 @@
+## 2026-12-02 — Physical Cards C 1.3 / contact polish
+
+- Keep current C2 face and card shape per player feedback. Independently animate lean and elevation, interpolate the existing stock shadow between resting, raised and pressed contact; reset on resolution. Preserve original Table deal transforms and shared-card hitboxes.
+- Fix focus/hover ink refresh interfering with pressed shadow; retain approved art, literal payoff/cost, gameplay and signals.
+- Refresh legacy D285 production dossier smoke for the approved Codex rather than the replaced tall panel; verify real portraits, live stats and role/close behavior.
+- Godot 4.7.2 headless: 46/46 GUT (3374), D274/D285/D289/D315/D316 PASS, II choices 1859/1859. Previous full CI GUT 427/427; new CI and native/player acceptance pending.
+
 ## 2026-12-02 — Physical Cards C 1.2.1 / stabilization
 
 - Separate protagonist selected/rest z-order from shared tactile lift so the screen cannot overwrite hover depth; do not interrupt press with pointer motion on standalone cards or Table. Preserve input signals, dealing and approved art.

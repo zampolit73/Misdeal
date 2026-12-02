@@ -52,39 +52,29 @@ func _verify() -> void:
 			return
 	var main_portrait := dossier.get_node("Frame/PortraitFrame/Portrait") as TextureRect
 	var frame := dossier.get_node("Frame/PortraitFrame") as Panel
-	if main_portrait.texture == null or frame.size.y < 440 or main_portrait.size.y < 420 or main_portrait.stretch_mode != TextureRect.STRETCH_KEEP_ASPECT_COVERED or not frame.clip_contents:
-		_fail("variant 3 portrait dimensions are not tall")
+	# The approved Codex supersedes the old D285/D287 tall panel. Verify
+	# the production book, live portrait, readable stats and real slots.
+	var book := dossier.get_node_or_null("Frame/CodexBook") as TextureRect
+	if book == null or book.texture == null or book.mouse_filter != Control.MOUSE_FILTER_IGNORE:
+		_fail("approved Codex book missing")
+		return
+	if main_portrait.texture == null or main_portrait.texture.get_size() != Vector2(640, 960) or frame.size != Vector2(242, 380) or main_portrait.size != Vector2(232, 370) or not frame.clip_contents:
+		_fail("Codex portrait source or visible bounds changed")
 		return
 	var stats := dossier.get_node("Frame/Stats") as RichTextLabel
 	var role_caption := dossier.get_node("Frame/RoleDescription") as Label
-	if stats.get_theme_font_size("normal_font_size") < 14 or stats.size.y < 210:
-		_fail("D286 screenshot legibility regression: small or cramped stats")
+	if stats.get_theme_font_size("normal_font_size") < 14 or stats.size.y < 200 or not stats.scroll_active:
+		_fail("Codex stats legibility regression")
 		return
-	# D287 visual-art contract: isolated ornamental images and interactive
-	# real-state widgets. Full poster with baked statistics must never be used.
-	for art_name in ["PortraitRubyCrest"]:
-		var art := dossier.get_node_or_null("Frame/" + art_name) as TextureRect
-		if art == null or art.texture == null or art.texture.get_size() != Vector2(103, 103):
-			_fail("D287 approved hero crest absent or not decoded")
-			return
-	var relief := dossier.get_node_or_null("Frame/BuildPanel/DevelopmentStoneRelief") as TextureRect
-	var filigree := dossier.get_node_or_null("Frame/BuildPanel/DevelopmentFiligree0") as TextureRect
-	if relief == null or relief.texture == null or relief.texture.get_size() != Vector2(138, 91) or filigree == null or filigree.texture == null or filigree.texture.get_size() != Vector2(53, 53):
-		_fail("D287 relief/filigree are missing or wrong size")
+	if dossier.get_node("Frame/PortraitRubyCrest").visible or dossier.get_node("Frame/HeroInfoRule").visible:
+		_fail("historical ornaments overlap the Codex")
 		return
 	for idx in 3:
 		var gem := dossier.get_node_or_null("Frame/UpgradeGem%d" % (idx + 1)) as Panel
 		var slot := dossier.get_node_or_null("Frame/RelicSlot%d" % (idx + 1)) as Panel
-		if gem == null or slot == null or slot.get_node_or_null("Medallion") == null:
-			_fail("D287 decorated progression/relic slot hierarchy missing")
+		if gem == null or slot == null or slot.get_node_or_null("D414ArtifactImage") == null:
+			_fail("live Codex progression/relic slot hierarchy missing")
 			return
-	if not (dossier.get_node("Frame/UpgradeCount") as Label).text == "0 / 3":
-		_fail("D287 decorative progression falsely unlocked a perk")
-		return
-	var relic_slot := dossier.get_node("Frame/RelicSlot1") as Panel
-	if relic_slot.size.y < 70 or dossier.get_node_or_null("Frame/HeroInfoRule") == null:
-		_fail("D286 screenshot panel hierarchy regression")
-		return
 	if dossier.get_node("Frame/HeroName").text != "Рыцарь" or stats.text.is_empty():
 		_fail("Knight/real stats absent")
 		return

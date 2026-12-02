@@ -23,6 +23,7 @@ const PHYSICAL_PRESS_SINK := 2.0
 const PHYSICAL_TILT_MAX := 0.014
 const PHYSICAL_HOVER_TIME := 0.16
 const PHYSICAL_PRESS_TIME := 0.08
+const PHYSICAL_TILT_TIME := 0.10
 const PHYSICAL_Z_INDEX := 20
 
 static var _fonts: Dictionary = {}
@@ -163,21 +164,45 @@ static func stock_style(raised: bool, extent: Vector2) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("60452f")
 	style.set_corner_radius_all(clampi(roundi(extent.x * 0.042), 3, 11))
-	# The right and lower edge expose the paper stack without adding a second
-	# decorative frame around the printed face.
+	# The paper edge stays the same material at every elevation.
 	style.border_width_right = 1
 	style.border_width_bottom = 1
-	style.border_color = Color(0.61, 0.45, 0.29, 0.46 if raised else 0.26)
-	style.shadow_color = Color(0.02, 0.01, 0.0, 0.80 if raised else 0.66)
-	var depth := clampf(extent.x / 260.0, 0.30, 1.0)
-	style.shadow_size = maxi(1, roundi((12 if raised else 6) * depth))
-	style.shadow_offset = Vector2(2, 9 if raised else 5) * depth
+	_apply_stock_depth(style, extent, 1.0 if raised else 0.0)
 	return style
 
-static func set_card_shadow(frame: TextureRect, raised: bool) -> void:
+# -1 = pressed/contact, 0 = resting, 1 = raised. Interpolate the existing
+# style rather than replacing it on each pointer event.
+static func _apply_stock_depth(style: StyleBoxFlat, extent: Vector2, elevation: float) -> void:
+	var depth := clampf(extent.x / 260.0, 0.30, 1.0)
+	var spread := 6.0 + elevation * (6.0 if elevation >= 0.0 else 3.0)
+	var distance := 5.0 + elevation * (4.0 if elevation >= 0.0 else 3.0)
+	style.shadow_size = maxi(1, roundi(spread * depth))
+	style.shadow_offset = Vector2(2.0 + minf(elevation, 0.0), distance) * depth
+	style.shadow_color = Color(0.02, 0.01, 0.0, 0.66 + elevation * (0.14 if elevation >= 0.0 else 0.12))
+	style.border_color = Color(0.61, 0.45, 0.29, 0.26 + elevation * (0.20 if elevation >= 0.0 else 0.08))
+
+static func set_card_shadow(frame: TextureRect, raised: bool, held: bool = false, immediate: bool = false) -> void:
 	var stock := frame.get_node_or_null("PaperStock") as Panel
-	if stock != null:
-		stock.add_theme_stylebox_override("panel", stock_style(raised, frame.size))
+	if stock == null:
+		return
+	var elevation := -1.0 if held else (1.0 if raised else 0.0)
+	if not immediate and float(stock.get_meta("shadow_target", 0.0)) == elevation:
+		return
+	stock.set_meta("shadow_target", elevation)
+	var style := stock.get_theme_stylebox("panel") as StyleBoxFlat
+	if style == null:
+		return
+	var update := func(value: float) -> void:
+		stock.set_meta("shadow_elevation", value)
+		_apply_stock_depth(style, frame.size, value)
+	if immediate or not stock.is_inside_tree():
+		MOTION.stop(stock, &"physical_shadow")
+		update.call(elevation)
+		return
+	var tween := MOTION.replace_tween(stock, &"physical_shadow")
+	tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.tween_method(update, float(stock.get_meta("shadow_elevation", 0.0)), elevation,
+		PHYSICAL_PRESS_TIME if held else PHYSICAL_HOVER_TIME)
 
 static func shade_frame(frame: TextureRect, brightness: float, raised: bool = false) -> void:
 	var value := clampf(brightness, 0.87, 1.06)
@@ -185,7 +210,10 @@ static func shade_frame(frame: TextureRect, brightness: float, raised: bool = fa
 	var edge := frame.get_node_or_null("PaperFocus") as Panel
 	if edge != null:
 		edge.visible = brightness > 1.01
-	set_card_shadow(frame, raised)
+	# When the card has a physical pose controller, that alone drives its
+	# shadow. A focus/selection ink refresh must not cancel a held pose.
+	if not frame.get_parent().has_meta("physical_layers"):
+		set_card_shadow(frame, raised)
 
 static func prepare_physical_layers(button: Button, node_names: Array) -> Array:
 	var layers: Array = []
@@ -208,26 +236,39 @@ static func pointer_tilt(button: Button) -> float:
 	return (ratio - 0.5) * PHYSICAL_TILT_MAX * 2.0
 
 static func animate_physical_layers(button: Button, layers: Array, raised: bool, held: bool, tilt: float = 0.0) -> void:
-	var tween := MOTION.replace_tween(button, &"physical_card_feedback")
-	tween.set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	var enabled := not button.disabled
-	var scale_value := Vector2.ONE * (PHYSICAL_PRESS_SCALE if held and enabled else (PHYSICAL_HOVER_SCALE if raised and enabled else 1.0))
-	var lift := Vector2(0.0, PHYSICAL_PRESS_SINK if held and enabled else (-PHYSICAL_LIFT if raised and enabled else 0.0))
-	var rotation_value := clampf(tilt, -PHYSICAL_TILT_MAX, PHYSICAL_TILT_MAX) if raised and enabled and not held else 0.0
-	var duration := PHYSICAL_PRESS_TIME if held else PHYSICAL_HOVER_TIME
-	for value in layers:
-		var layer := value as Control
-		if layer == null or not is_instance_valid(layer):
-			continue
-		var rest: Vector2 = layer.get_meta("physical_rest", layer.position)
-		tween.tween_property(layer, "position", rest + lift, duration)
-		tween.tween_property(layer, "scale", scale_value, duration)
-		tween.tween_property(layer, "rotation", rotation_value, duration)
-	button.set_meta("physical_raised", enabled and (raised or held))
-	set_rest_z_index(button, int(button.get_meta("physical_rest_z_index", button.z_index)))
-	var frame := _physical_frame(button)
-	if frame != null:
-		set_card_shadow(frame, enabled and raised and not held)
+	var mode := -1 if held and enabled else (1 if raised and enabled else 0)
+	var previous_mode := int(button.get_meta("physical_pose", 0))
+	var duration := PHYSICAL_PRESS_TIME if mode == -1 else PHYSICAL_HOVER_TIME
+	# Horizontal pointer motion retargets only lean, not the lift, scale,
+	# shadow or z-order. The elevation reaches its target even during a sweep.
+	if previous_mode != mode:
+		button.set_meta("physical_pose", mode)
+		var tween := MOTION.replace_tween(button, &"physical_card_feedback")
+		tween.set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		var scale_value := Vector2.ONE * (PHYSICAL_PRESS_SCALE if mode == -1 else (PHYSICAL_HOVER_SCALE if mode == 1 else 1.0))
+		var lift := Vector2(0.0, PHYSICAL_PRESS_SINK if mode == -1 else (-PHYSICAL_LIFT if mode == 1 else 0.0))
+		for value in layers:
+			var layer := value as Control
+			if layer == null or not is_instance_valid(layer):
+				continue
+			var rest: Vector2 = layer.get_meta("physical_rest", layer.position)
+			tween.tween_property(layer, "position", rest + lift, duration)
+			tween.tween_property(layer, "scale", scale_value, duration)
+		button.set_meta("physical_raised", mode != 0)
+		set_rest_z_index(button, int(button.get_meta("physical_rest_z_index", button.z_index)))
+		var frame := _physical_frame(button)
+		if frame != null:
+			set_card_shadow(frame, mode == 1, mode == -1)
+	var rotation_value := clampf(tilt, -PHYSICAL_TILT_MAX, PHYSICAL_TILT_MAX) if mode == 1 else 0.0
+	if previous_mode != mode or absf(rotation_value - float(button.get_meta("physical_target_tilt", 0.0))) > 0.0015:
+		button.set_meta("physical_target_tilt", rotation_value)
+		var lean := MOTION.replace_tween(button, &"physical_card_lean")
+		lean.set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		for value in layers:
+			var layer := value as Control
+			if layer != null and is_instance_valid(layer):
+				lean.tween_property(layer, "rotation", rotation_value, PHYSICAL_TILT_TIME if mode == 1 else duration)
 
 # The screen owns the idle/selected order; tactile feedback owns temporary lift.
 static func set_rest_z_index(button: Button, rest_z: int) -> void:
@@ -236,6 +277,9 @@ static func set_rest_z_index(button: Button, rest_z: int) -> void:
 
 static func reset_physical_layers(button: Button, layers: Array) -> void:
 	MOTION.stop(button, &"physical_card_feedback")
+	MOTION.stop(button, &"physical_card_lean")
+	button.set_meta("physical_pose", 0)
+	button.set_meta("physical_target_tilt", 0.0)
 	for value in layers:
 		var layer := value as Control
 		if layer == null or not is_instance_valid(layer):
@@ -248,7 +292,7 @@ static func reset_physical_layers(button: Button, layers: Array) -> void:
 	set_rest_z_index(button, int(button.get_meta("physical_rest_z_index", button.z_index)))
 	var frame := _physical_frame(button)
 	if frame != null:
-		set_card_shadow(frame, false)
+		set_card_shadow(frame, false, false, true)
 
 static func _physical_frame(button: Button) -> TextureRect:
 	for child in button.get_children():
@@ -305,13 +349,13 @@ static func bind_physical_feedback(button: Button, excluded: Array[String] = [])
 		if button.disabled:
 			pose.call(false, false, 0.0)
 		else:
-			pose.call(true, false, pointer_tilt(button)))
+			pose.call(true, button.is_pressed(), pointer_tilt(button)))
 	button.mouse_exited.connect(func() -> void:
 		pose.call(button.has_focus() and not button.disabled, false, 0.0))
 	button.focus_entered.connect(func() -> void:
 		pose.call(not button.disabled, button.is_pressed() and not button.disabled, 0.0))
 	button.focus_exited.connect(func() -> void:
-		pose.call(button.is_hovered() and not button.disabled, false,
+		pose.call(button.is_hovered() and not button.disabled, button.is_hovered() and button.is_pressed() and not button.disabled,
 			pointer_tilt(button) if button.is_hovered() and not button.disabled else 0.0))
 	button.button_down.connect(func() -> void:
 		pose.call(false, not button.disabled, 0.0))
@@ -329,7 +373,4 @@ static func bind_physical_feedback(button: Button, excluded: Array[String] = [])
 				pointer_tilt(button) if button.is_hovered() else 0.0))
 	button.gui_input.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseMotion and button.is_hovered() and not button.disabled and not button.is_pressed():
-			var tilt := pointer_tilt(button)
-			if absf(tilt - float(button.get_meta("physical_last_tilt", 99.0))) > 0.0015:
-				button.set_meta("physical_last_tilt", tilt)
-				pose.call(true, false, tilt))
+			pose.call(true, false, pointer_tilt(button)))

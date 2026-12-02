@@ -334,7 +334,7 @@ func _bind(button: Button) -> void:
 func _enter(button: Button) -> void:
 	_hovered = button
 	_update_hint()
-	_lift(button, false)
+	_lift(button, button.is_pressed())
 
 
 func _exit(button: Button) -> void:
@@ -361,15 +361,12 @@ func _tarot_pointer(event: InputEvent, button: Button) -> void:
 	if _finished or button.disabled or _hovered != button or bool(button.get_meta("tarot_held", false)):
 		return
 	if event is InputEventMouseMotion:
-		var tilt := _tarot_tilt(button)
-		if absf(tilt - float(button.get_meta("tarot_last_tilt", 0.0))) > 0.0015:
-			button.set_meta("tarot_last_tilt", tilt)
-			PHYSICAL.animate(button, true, false, tilt)
+		PHYSICAL.animate(button, true, false, _tarot_tilt(button))
 
 
 func _focus_changed(button: Button) -> void:
 	_update_hint()
-	_refresh_frame(button)
+	_refresh_frame(button, bool(button.get_meta("tarot_held", false)))
 
 
 func _refresh_frame(button: Button, held: bool = false) -> void:

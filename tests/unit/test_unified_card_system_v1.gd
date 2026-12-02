@@ -228,3 +228,41 @@ func test_ds3_table_faces_use_stock_without_replacing_live_art() -> void:
 	assert_eq(art.texture, SKIN.CARD_BACK)
 	assert_eq(button.get_node("Art"), art)
 	assert_eq(frame.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+
+
+func test_continuous_pointer_motion_only_retargets_lean_and_shadow_tracks_contact() -> void:
+	var button := Button.new()
+	add_child_autofree(button)
+	button.size = Vector2(260, 454)
+	var frame := SKIN.mount(button, Rect2(Vector2.ZERO, button.size))
+	var layers := SKIN.prepare_physical_layers(button, ["UnifiedCardFrame"])
+	var stock := frame.get_node("PaperStock") as Panel
+	var style := stock.get_theme_stylebox("panel") as StyleBoxFlat
+	var rest_shadow := style.shadow_size
+	var hitbox := button.get_global_rect()
+	SKIN.animate_physical_layers(button, layers, true, false, -SKIN.PHYSICAL_TILT_MAX)
+	var elevation_tween: Tween = button.get_meta("physical_card_feedback")
+	var shadow_tween: Tween = stock.get_meta("physical_shadow")
+	assert_eq(style.shadow_size, rest_shadow, "The shadow does not jump when lift begins")
+	# Simulated cursor sweep faster than the full hover duration.
+	for i in 8:
+		SKIN.animate_physical_layers(button, layers, true, false, lerpf(-SKIN.PHYSICAL_TILT_MAX, SKIN.PHYSICAL_TILT_MAX, float(i) / 7.0))
+		assert_eq(button.get_meta("physical_card_feedback"), elevation_tween)
+		assert_eq(stock.get_meta("physical_shadow"), shadow_tween)
+		await get_tree().create_timer(0.025).timeout
+	assert_almost_eq(frame.position.y, -SKIN.PHYSICAL_LIFT, 0.1)
+	assert_eq(style.shadow_size, 12)
+	assert_eq(stock.get_theme_stylebox("panel"), style, "Reuse one stock style")
+	await get_tree().create_timer(0.12).timeout
+	assert_almost_eq(frame.rotation, SKIN.PHYSICAL_TILT_MAX, 0.001)
+	SKIN.animate_physical_layers(button, layers, false, true)
+	await get_tree().create_timer(0.12).timeout
+	assert_eq(style.shadow_size, 3, "Pressed card makes a tight contact shadow")
+	assert_almost_eq(frame.position.y, SKIN.PHYSICAL_PRESS_SINK, 0.1)
+	assert_eq(button.get_global_rect(), hitbox)
+	SKIN.reset_physical_layers(button, layers)
+	assert_eq(style.shadow_size, rest_shadow)
+	assert_eq(frame.position, Vector2.ZERO)
+	assert_eq(frame.rotation, 0.0)
+	assert_eq(frame.scale, Vector2.ONE)
+	assert_eq(button.get_global_rect(), hitbox)
