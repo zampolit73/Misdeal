@@ -3,12 +3,16 @@ extends "res://scripts/dev/act2_campaign_save_smoke.gd"
 
 const ROAD := preload("res://scripts/core/act2_southern_road_run.gd")
 const ARCHIVE_PATH := "user://wizard_archive.json"
+var test_route_seed := 713
 
 func _run() -> void:
 	if not OS.get_user_data_dir().begins_with("/tmp/misdeal-control-"):
 		push_error("Natural campaign QA requires an isolated control profile.")
 		quit(2)
 		return
+	var args := OS.get_cmdline_user_args()
+	if not args.is_empty():
+		test_route_seed = int(args[0])
 	state = root.get_node("RunState")
 	SAVE = load("res://scripts/core/run_save_service.gd")
 	MEMORY = load("res://scripts/memory/memory_profile.gd")
@@ -45,7 +49,7 @@ func _resume_act1_victory() -> bool:
 		return false
 	if not _check(is_instance_valid(view.comic), "campaign gateway displays comic"):
 		return false
-	view.route_seed = 713
+	view.route_seed = test_route_seed
 	view.comic.step(4)
 	await process_frame
 	_check(_read() == source, "reading comic has not upgraded the slot")
@@ -86,8 +90,14 @@ func _drive_road() -> void:
 			if not _check(is_instance_valid(host.battle), "real battle loads " + id):
 				return
 			var battle: Control = host.battle
+			print("BEFORE %02d %s HP=%s" % [slot + 1, id, state.hero_current_hp])
 			if not await _natural_fight(battle):
 				return
+			var terminal := {}
+			for actor: BattleUnit in battle.units:
+				if actor.team == 0 and actor.visual_role != "jack":
+					terminal[actor.visual_role] = maxf(0.0, actor.hp)
+			print("TERMINAL %02d %s HP=%s" % [slot + 1, id, terminal])
 			var after := _read()
 			if not _check(after.get("phase") in ["offer", "epilogue"]
 					and after.state.deals_survived == before.state.deals_survived + 1, "natural win persisted once " + id):

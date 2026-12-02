@@ -102,8 +102,8 @@ func _fight(host: Control, state: Node, id: String, formation := 0, party_count 
 		"act2_night_collectors": [[DECK.CUTTHROAT, DECK.SHIELD], []],
 		"act2_water_gate": [[DECK.SPEARMAN], [DECK.CROSSBOW]],
 		"act2_convoy_in_ditch": [[DECK.CLEAVER, DECK.SHIELD], []],
-		"act2_sealed_granary": [[DECK.SHIELD, DECK.MEDIC], []],
-		"act2_guard_change": [[DECK.CROSSBOW, DECK.BANNER], []],
+		"act2_sealed_granary": [[DECK.SHIELD, DECK.MEDIC, DECK.CROSSBOW], []],
+		"act2_guard_change": [[DECK.SHIELD, DECK.CROSSBOW, DECK.BANNER], []],
 		"act2_false_pass": [[DECK.CROSSBOW, DECK.CUTTHROAT], []],
 	}
 	_check(b.encounter.enemy_unit_paths == PackedStringArray(expected[id][0]) and b.encounter.second_wave_unit_paths == PackedStringArray(expected[id][1]), "exact roster")
@@ -167,7 +167,7 @@ func _fight(host: Control, state: Node, id: String, formation := 0, party_count 
 	if id == "act2_guard_change":
 		ally = _find_role(b, "road_deserter_crossbow")
 		original_interval = ally.attack_interval
-		_check(b.encounter.alternate_enemy_positions.size() == 2 and is_instance_valid(b.banner_actor), "both formations and banner exist")
+		_check(b.encounter.alternate_enemy_positions.size() == 3 and is_instance_valid(b.banner_actor), "both formations and banner exist")
 	if id in ["act2_night_collectors", "act2_convoy_in_ditch"]:
 		_check(b.objective_actor.visual_role == "royal_deserter_shield" and int(b.road_card.fight.target) == 1, "original target preserved")
 		_check(b.objective_panel.text.contains("11.0" if id == "act2_night_collectors" else "9.0"), "original time unchanged")

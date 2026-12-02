@@ -1,0 +1,141 @@
+
+=== solo baseline 713 ===
+LANDING party=["ranger"] HP={ "ranger": 131.11 } gold=55
+EVENT 01 act2_horseshoe_on_door repair HP={ "ranger": 134.2 } gold=48
+BATTLE 02 act2_mill_channel phase=offer HP={ "ranger": 134.2 } gold=57
+EVENT 03 act2_southern_ruts guide HP={ "ranger": 134.2 } gold=52
+EVENT 04 act2_seed_sack rations HP={ "ranger": 134.2 } gold=52
+EVENT 05 act2_grain_ledger check HP={ "ranger": 134.2 } gold=38
+BATTLE 06 act2_white_dust phase=offer HP={ "ranger": 134.2 } gold=47
+EVENT 07 act2_salt_for_flour food HP={ "ranger": 134.2 } gold=41
+EVENT 08 act2_debt_board list HP={ "ranger": 134.2 } gold=41
+EVENT 09 act2_gart_last_offer evacuate HP={ "ranger": 134.2 } gold=33
+BATTLE 10 act2_signal_horn phase=offer HP={ "ranger": 134.2 } gold=48
+EVENT 11 act2_carters_in_ditch hire HP={ "ranger": 134.2 } gold=38
+EVENT 12 act2_detainee_yard ransom HP={ "ranger": 134.2 } gold=28
+BATTLE 13 act2_gart_xiii phase=epilogue HP={ "ranger": 134.2 } gold=28
+ACT II natural campaign: 126/126 checks; 0 failures
+WARNING: 44 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+
+=== trio baseline 713 ===
+LANDING party=["ranger", "mage", "knight"] HP={ "ranger": 38.5, "mage": 37.8, "knight": 75.6 } gold=55
+EVENT 01 act2_horseshoe_on_door repair HP={ "ranger": 54.5, "mage": 53.8, "knight": 91.6 } gold=48
+BATTLE 02 act2_mill_channel phase=offer HP={ "ranger": 66.0, "mage": 74.8, "knight": 110.6 } gold=57
+EVENT 03 act2_southern_ruts guide HP={ "ranger": 66.0, "mage": 74.8, "knight": 110.6 } gold=52
+EVENT 04 act2_seed_sack rations HP={ "ranger": 66.0, "mage": 83.8, "knight": 119.6 } gold=52
+EVENT 05 act2_grain_ledger check HP={ "ranger": 66.0, "mage": 83.8, "knight": 119.6 } gold=38
+BATTLE 06 act2_white_dust phase=offer HP={ "ranger": 66.0, "mage": 84.0, "knight": 135.6 } gold=47
+EVENT 07 act2_salt_for_flour food HP={ "ranger": 66.0, "mage": 84.0, "knight": 152.6 } gold=41
+EVENT 08 act2_debt_board list HP={ "ranger": 66.0, "mage": 84.0, "knight": 152.6 } gold=41
+EVENT 09 act2_gart_last_offer evacuate HP={ "ranger": 66.0, "mage": 84.0, "knight": 152.6 } gold=33
+BATTLE 10 act2_signal_horn phase=offer HP={ "ranger": 66.0, "mage": 84.0, "knight": 160.6 } gold=48
+EVENT 11 act2_carters_in_ditch hire HP={ "ranger": 66.0, "mage": 84.0, "knight": 160.6 } gold=38
+EVENT 12 act2_detainee_yard ransom HP={ "ranger": 66.0, "mage": 84.0, "knight": 160.6 } gold=28
+BATTLE 13 act2_gart_xiii phase=epilogue HP={ "ranger": 66.0, "mage": 84.0, "knight": 44.6 } gold=28
+ACT II natural campaign: 126/126 checks; 0 failures
+WARNING: 44 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+
+=== solo selected 700 ===
+LANDING party=["ranger"] HP={ "ranger": 131.11 } gold=55
+EVENT 01 act2_silent_millstone buy HP={ "ranger": 134.2 } gold=51
+BEFORE 02 act2_mill_channel HP={ "ranger": 134.2 }
+TERMINAL 02 act2_mill_channel HP={ "ranger": 127.8 }
+BATTLE 02 act2_mill_channel phase=offer HP={ "ranger": 134.2 } gold=60
+EVENT 03 act2_fisher_smokehouse meal HP={ "ranger": 134.2 } gold=55
+EVENT 04 act2_bread_with_crown take_ration HP={ "ranger": 134.2 } gold=55
+EVENT 05 act2_river_healer treat HP={ "ranger": 134.2 } gold=45
+BEFORE 06 act2_white_dust HP={ "ranger": 134.2 }
+TERMINAL 06 act2_white_dust HP={ "ranger": 119.8 }
+BATTLE 06 act2_white_dust phase=offer HP={ "ranger": 134.2 } gold=54
+EVENT 07 act2_debt_board list HP={ "ranger": 134.2 } gold=54
+EVENT 08 act2_no_banners_fire escort HP={ "ranger": 134.2 } gold=47
+EVENT 09 act2_price_of_protection list HP={ "ranger": 134.2 } gold=47
+BEFORE 10 act2_guard_change HP={ "ranger": 134.2 }
+TERMINAL 10 act2_guard_change HP={ "ranger": 122.2 }
+BATTLE 10 act2_guard_change phase=offer HP={ "ranger": 134.2 } gold=56
+EVENT 11 act2_white_flag escort HP={ "ranger": 134.2 } gold=56
+EVENT 12 act2_detainee_yard ransom HP={ "ranger": 134.2 } gold=46
+BEFORE 13 act2_gart_xiii HP={ "ranger": 134.2 }
+TERMINAL 13 act2_gart_xiii HP={ "ranger": 126.2 }
+BATTLE 13 act2_gart_xiii phase=epilogue HP={ "ranger": 134.2 } gold=46
+ACT II natural campaign: 126/126 checks; 0 failures
+WARNING: 44 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+
+=== trio selected 700 ===
+LANDING party=["ranger", "mage", "knight"] HP={ "ranger": 38.5, "mage": 37.8, "knight": 75.6 } gold=55
+EVENT 01 act2_silent_millstone buy HP={ "ranger": 50.5, "mage": 49.8, "knight": 87.6 } gold=51
+BEFORE 02 act2_mill_channel HP={ "ranger": 50.5, "mage": 49.8, "knight": 87.6 }
+TERMINAL 02 act2_mill_channel HP={ "ranger": 50.5, "mage": 49.8, "knight": 64.6 }
+BATTLE 02 act2_mill_channel phase=offer HP={ "ranger": 66.0, "mage": 70.8, "knight": 106.6 } gold=60
+EVENT 03 act2_fisher_smokehouse meal HP={ "ranger": 66.0, "mage": 84.0, "knight": 120.6 } gold=55
+EVENT 04 act2_bread_with_crown take_ration HP={ "ranger": 66.0, "mage": 84.0, "knight": 138.6 } gold=55
+EVENT 05 act2_river_healer treat HP={ "ranger": 66.0, "mage": 84.0, "knight": 160.6 } gold=45
+BEFORE 06 act2_white_dust HP={ "ranger": 66.0, "mage": 84.0, "knight": 160.6 }
+TERMINAL 06 act2_white_dust HP={ "ranger": 66.0, "mage": 84.0, "knight": 107.6 }
+BATTLE 06 act2_white_dust phase=offer HP={ "ranger": 66.0, "mage": 84.0, "knight": 149.6 } gold=54
+EVENT 07 act2_debt_board list HP={ "ranger": 66.0, "mage": 84.0, "knight": 149.6 } gold=54
+EVENT 08 act2_no_banners_fire escort HP={ "ranger": 66.0, "mage": 84.0, "knight": 149.6 } gold=47
+EVENT 09 act2_price_of_protection list HP={ "ranger": 66.0, "mage": 84.0, "knight": 149.6 } gold=47
+BEFORE 10 act2_guard_change HP={ "ranger": 66.0, "mage": 84.0, "knight": 149.6 }
+TERMINAL 10 act2_guard_change HP={ "ranger": 66.0, "mage": 84.0, "knight": 56.6 }
+BATTLE 10 act2_guard_change phase=offer HP={ "ranger": 66.0, "mage": 84.0, "knight": 98.6 } gold=56
+EVENT 11 act2_white_flag escort HP={ "ranger": 66.0, "mage": 84.0, "knight": 98.6 } gold=56
+EVENT 12 act2_detainee_yard ransom HP={ "ranger": 66.0, "mage": 84.0, "knight": 98.6 } gold=46
+BEFORE 13 act2_gart_xiii HP={ "ranger": 66.0, "mage": 84.0, "knight": 98.6 }
+TERMINAL 13 act2_gart_xiii HP={ "ranger": 66.0, "mage": 84.0, "knight": 0.0 }
+BATTLE 13 act2_gart_xiii phase=epilogue HP={ "ranger": 66.0, "mage": 84.0, "knight": 75.6 } gold=46
+ACT II natural campaign: 126/126 checks; 0 failures
+WARNING: 58 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+
+=== trio selected 878 ===
+LANDING party=["ranger", "mage", "knight"] HP={ "ranger": 38.5, "mage": 37.8, "knight": 75.6 } gold=55
+EVENT 01 act2_fisher_smokehouse meal HP={ "ranger": 52.5, "mage": 51.8, "knight": 89.6 } gold=50
+BEFORE 02 act2_mill_channel HP={ "ranger": 52.5, "mage": 51.8, "knight": 89.6 }
+TERMINAL 02 act2_mill_channel HP={ "ranger": 52.5, "mage": 51.8, "knight": 66.6 }
+BATTLE 02 act2_mill_channel phase=offer HP={ "ranger": 66.0, "mage": 72.8, "knight": 108.6 } gold=59
+EVENT 03 act2_horseshoe_on_door repair HP={ "ranger": 66.0, "mage": 84.0, "knight": 124.6 } gold=52
+EVENT 04 act2_silent_millstone buy HP={ "ranger": 66.0, "mage": 84.0, "knight": 136.6 } gold=48
+EVENT 05 act2_river_healer treat HP={ "ranger": 66.0, "mage": 84.0, "knight": 158.6 } gold=38
+BEFORE 06 act2_white_dust HP={ "ranger": 66.0, "mage": 84.0, "knight": 158.6 }
+TERMINAL 06 act2_white_dust HP={ "ranger": 66.0, "mage": 84.0, "knight": 105.6 }
+BATTLE 06 act2_white_dust phase=offer HP={ "ranger": 66.0, "mage": 84.0, "knight": 147.6 } gold=47
+EVENT 07 act2_no_banners_fire escort HP={ "ranger": 66.0, "mage": 84.0, "knight": 147.6 } gold=40
+EVENT 08 act2_salt_for_flour food HP={ "ranger": 66.0, "mage": 84.0, "knight": 164.6 } gold=34
+EVENT 09 act2_last_lodging rest HP={ "ranger": 66.0, "mage": 84.0, "knight": 168.0 } gold=27
+BEFORE 10 act2_sealed_granary HP={ "ranger": 66.0, "mage": 84.0, "knight": 168.0 }
+TERMINAL 10 act2_sealed_granary HP={ "ranger": 66.0, "mage": 84.0, "knight": 91.0 }
+BATTLE 10 act2_sealed_granary phase=offer HP={ "ranger": 66.0, "mage": 84.0, "knight": 133.0 } gold=36
+EVENT 11 act2_carters_in_ditch hire HP={ "ranger": 66.0, "mage": 84.0, "knight": 133.0 } gold=26
+EVENT 12 act2_white_flag escort HP={ "ranger": 66.0, "mage": 84.0, "knight": 133.0 } gold=26
+BEFORE 13 act2_gart_xiii HP={ "ranger": 66.0, "mage": 84.0, "knight": 133.0 }
+TERMINAL 13 act2_gart_xiii HP={ "ranger": 66.0, "mage": 84.0, "knight": 5.0 }
+BATTLE 13 act2_gart_xiii phase=epilogue HP={ "ranger": 66.0, "mage": 84.0, "knight": 47.0 } gold=26
+ACT II natural campaign: 126/126 checks; 0 failures
+WARNING: 44 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+
+=== trio selected 713 ===
+LANDING party=["ranger", "mage", "knight"] HP={ "ranger": 38.5, "mage": 37.8, "knight": 75.6 } gold=55
+EVENT 01 act2_horseshoe_on_door repair HP={ "ranger": 54.5, "mage": 53.8, "knight": 91.6 } gold=48
+BEFORE 02 act2_mill_channel HP={ "ranger": 54.5, "mage": 53.8, "knight": 91.6 }
+TERMINAL 02 act2_mill_channel HP={ "ranger": 54.5, "mage": 53.8, "knight": 68.6 }
+BATTLE 02 act2_mill_channel phase=offer HP={ "ranger": 66.0, "mage": 74.8, "knight": 110.6 } gold=57
+EVENT 03 act2_southern_ruts guide HP={ "ranger": 66.0, "mage": 74.8, "knight": 110.6 } gold=52
+EVENT 04 act2_seed_sack rations HP={ "ranger": 66.0, "mage": 83.8, "knight": 119.6 } gold=52
+EVENT 05 act2_grain_ledger check HP={ "ranger": 66.0, "mage": 83.8, "knight": 119.6 } gold=38
+BEFORE 06 act2_white_dust HP={ "ranger": 66.0, "mage": 83.8, "knight": 119.6 }
+TERMINAL 06 act2_white_dust HP={ "ranger": 66.0, "mage": 83.8, "knight": 66.6 }
+BATTLE 06 act2_white_dust phase=offer HP={ "ranger": 66.0, "mage": 84.0, "knight": 108.6 } gold=47
+EVENT 07 act2_salt_for_flour food HP={ "ranger": 66.0, "mage": 84.0, "knight": 125.6 } gold=41
+EVENT 08 act2_debt_board list HP={ "ranger": 66.0, "mage": 84.0, "knight": 125.6 } gold=41
+EVENT 09 act2_gart_last_offer evacuate HP={ "ranger": 66.0, "mage": 84.0, "knight": 125.6 } gold=33
+BEFORE 10 act2_signal_horn HP={ "ranger": 66.0, "mage": 84.0, "knight": 125.6 }
+TERMINAL 10 act2_signal_horn HP={ "ranger": 56.0, "mage": 84.0, "knight": 91.6 }
+BATTLE 10 act2_signal_horn phase=offer HP={ "ranger": 66.0, "mage": 84.0, "knight": 133.6 } gold=48
+EVENT 11 act2_carters_in_ditch hire HP={ "ranger": 66.0, "mage": 84.0, "knight": 133.6 } gold=38
+EVENT 12 act2_detainee_yard ransom HP={ "ranger": 66.0, "mage": 84.0, "knight": 133.6 } gold=28
+BEFORE 13 act2_gart_xiii HP={ "ranger": 66.0, "mage": 84.0, "knight": 133.6 }
+TERMINAL 13 act2_gart_xiii HP={ "ranger": 66.0, "mage": 84.0, "knight": 0.0 }
+BATTLE 13 act2_gart_xiii phase=epilogue HP={ "ranger": 66.0, "mage": 84.0, "knight": 75.6 } gold=28
+ACT II natural campaign: 126/126 checks; 0 failures
+WARNING: 44 ObjectDB instances were leaked at exit (run with `--verbose` for details).

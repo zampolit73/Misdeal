@@ -1,3 +1,9 @@
+## 2026-12-02 — Act II Tactical Pressure 1.0
+
+- Local compositions: White Dust two crossbows behind shield, Sealed Granary shield/medic/crossbow, Guard Change shield/crossbow/banner with both formations. Two late garrison encounters retain authored shield/crossbow resource stats; lighter patrols, Gart, global scaling, recovery, rewards, save schema and arts unchanged.
+- Data-driven encounter preparation hints in approved Command Ribbon; explain protecting the approach before targeting support.
+- Matched real-checkpoint matrix (60 completed/won), 12 equipped synthetic Knight wins, 4 actual production continuations 126/126 each. Deck 3180/3180, enemy diversity 258/258, targeted GUT 25/25. Native playtest pending; no full suite rerun. [Evidence](docs/qa/act2_pressure_2026-12-02/README.md).
+
 ## 2026-12-02 — Recruitment Incentive 1.0
 
 - Rebalanced hero-side group compensation: duo +50% HP/+45% damage, trio +20% HP/damage; solo and enemy coefficients unchanged. Existing absolute HP and rescue costs preserved; no AI, layout, art or save schema changes.

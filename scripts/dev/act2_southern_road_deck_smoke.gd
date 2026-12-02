@@ -278,6 +278,18 @@ func _verify_approved_arenas(host: Control) -> void:
 		var floor := Rect2(110, 310, 1060, 132)
 		_check(b.battle_backdrop.texture == load(path) and b._get_combat_bounds() == floor, "exact accepted plate and floor " + card.id)
 		_check(b.encounter.encounter_id == card.id and b.units.size() == 3 + str(card.fight.pattern).length(), "full deck roster")
+		if card.id in ["act2_white_dust", "act2_sealed_granary", "act2_guard_change"]:
+			_check(not b.encounter.planning_hint.is_empty() and not b.encounter.planning_hint_detail.is_empty(), "scoped counterplay copy " + card.id)
+			if card.id == "act2_white_dust":
+				_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD, deck.CROSSBOW, deck.CROSSBOW]), "two distinct firing lines")
+			for actor in b.units:
+				if actor.team != 1 or not actor.visual_role in ["royal_deserter_shield", "road_deserter_crossbow"]:
+					continue
+				var ranged: bool = actor.visual_role == "road_deserter_crossbow"
+				var garrison: bool = card.id != "act2_white_dust"
+				var expected_hp := (88.0 if ranged else 150.0) if garrison else (49.0 if ranged else 77.0)
+				var expected_damage := (15.0 if ranged else 13.0) if garrison else (9.0 if ranged else 8.0)
+				_check(is_equal_approx(actor.max_hp, expected_hp) and is_equal_approx(actor.damage, expected_damage), "scoped authored stats " + card.id)
 		if card.id == RUN.BOSS_ID:
 			_check(b.encounter.second_wave_names[0] == "Гарт" and b.encounter.second_wave_unit_paths[0] == deck.GART_UNIT, "ordinary deck uses the same unique Gart as F6 review")
 		for actor in b.units:
@@ -303,9 +315,9 @@ func _verify_approved_arenas(host: Control) -> void:
 		elif card.id == "act2_convoy_in_ditch":
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CLEAVER, deck.SHIELD]) and b.objective_actor.visual_role == "royal_deserter_shield", "ordinary deck cleaver preserves carrier")
 		elif card.id == "act2_sealed_granary":
-			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD, deck.MEDIC]) and b.role_notice.text.contains("ЛЕКАРЬ"), "ordinary deck shield and medic")
+			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD, deck.MEDIC, deck.CROSSBOW]) and b.role_notice.text.contains("ЛЕКАРЬ"), "ordinary deck shield and medic")
 		elif card.id == "act2_guard_change":
-			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CROSSBOW, deck.BANNER]) and b.encounter.alternate_enemy_positions.size() == 2 and is_instance_valid(b.banner_actor), "ordinary deck banner with both formations")
+			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.SHIELD, deck.CROSSBOW, deck.BANNER]) and b.encounter.alternate_enemy_positions.size() == 3 and is_instance_valid(b.banner_actor), "ordinary deck banner with both formations")
 		elif card.id == "act2_false_pass":
 			_check(b.encounter.enemy_unit_paths == PackedStringArray([deck.CROSSBOW, deck.CUTTHROAT]) and b.role_notice.text.contains("ГОЛОВОРЕЗ"), "ordinary deck crossbow and cutthroat")
 		else:

@@ -83,13 +83,15 @@ func _load_selected_encounter() -> EncounterData:
 	data.title = road_card.title
 	data.card_text = road_card.description
 	data.wizard_line = road_card.description
+	data.planning_hint = road_card.get("planning_hint", "")
+	data.planning_hint_detail = road_card.get("planning_hint_detail", "")
 	data.arena_id = "act2_golden_harvest"
 	data.enemy_unit_paths = PackedStringArray(_paths(fight.pattern))
 	data.enemy_names = PackedStringArray(_names(fight.pattern))
 	data.enemy_positions = PackedVector2Array(FORMATIONS[int(fight.formation)].slice(0, fight.pattern.length()))
 	if fight.get("alternate", false):
 		data.alternate_enemy_positions = PackedVector2Array(FORMATIONS[2].slice(0, fight.pattern.length()))
-		data.alternate_formation_hint = "Стрелок выходит с ближней стороны, знаменосец меняет позицию." if BANNER in data.enemy_unit_paths else "Стрелок выходит с ближней стороны, заслон держит дальнюю."
+		data.alternate_formation_hint = "Щитоносец меняет подход, стрелок и знаменосец меняют линии." if BANNER in data.enemy_unit_paths else "Стрелок выходит с ближней стороны, заслон держит дальнюю."
 	if fight.has("target"):
 		var index := int(fight.target)
 		data.enemy_names[index] = "Дозорный" if data.enemy_unit_paths[index] == SCOUT or fight.get("quiet_wave", false) else "Бегущий налётчик"
@@ -164,7 +166,9 @@ func _get_placement_regions() -> Array[Rect2]:
 	return super._get_placement_regions()
 
 func _spawn_unit(data: UnitData, team: int, spawn_position: Vector2, name_override: String = "") -> void:
-	if team == 1 and not road_card.fight.get("native", false) and data.visual_role in ["royal_deserter_shield", "road_deserter_crossbow"]:
+	# Garrison encounters explicitly retain authored shield/crossbow stats.
+	# Road patrols keep their existing lighter tier-specific values.
+	if team == 1 and not road_card.fight.get("native", false) and not road_card.fight.get("garrison", false) and data.visual_role in ["royal_deserter_shield", "road_deserter_crossbow"]:
 		data = data.duplicate() as UnitData
 		var tier := int(road_card.tier)
 		var ranged := data.visual_role == "road_deserter_crossbow"
@@ -226,9 +230,9 @@ func _setup_role_notice() -> void:
 	elif CUTTHROAT in paths:
 		role_notice.text = "ГОЛОВОРЕЗ · ищет стрелка или мага; перехватите рыцарем."
 	elif MEDIC in paths:
-		role_notice.text = "ЛЕКАРЬ · лечит союзника; назначьте его первой целью."
+		role_notice.text = "ЛЕКАРЬ · лечит рядом; не бросайте переднюю линию." if road_card.fight.get("garrison", false) else "ЛЕКАРЬ · лечит союзника; назначьте его первой целью."
 	elif BANNER in paths:
-		role_notice.text = "ЗНАМЕНОСЕЦ · ускоряет атаки рядом; поставьте его целью."
+		role_notice.text = "ЗНАМЕНОСЕЦ · ускоряет атаки рядом; сначала сближение." if road_card.fight.get("garrison", false) else "ЗНАМЕНОСЕЦ · ускоряет атаки рядом; поставьте его целью."
 		for actor: BattleUnit in units:
 			if actor.team == 1 and actor.visual_role == "road_banner":
 				banner_actor = actor
