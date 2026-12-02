@@ -1,5 +1,5 @@
 extends RefCounted
-## Text-free DS3 materials for the Combat Planning dock only.
+## Cinematic Command Ribbon A: native translucent shades, restrained gold and live text.
 const DS3 := preload("res://scripts/ui/misdeal_ds3.gd")
 const FRAGMENTS := preload("res://scripts/ui/battle_reference_fragments.gd")
 const DOSSIER := preload("res://assets/pixel/ui/squad_dossier_d413/panel.webp")
@@ -8,6 +8,10 @@ const METAL_SOURCE := preload("res://assets/pixel/ui/battle_ds3_d303/idle_game.w
 const BATTLE_RED := preload("res://assets/pixel/ui/battle_ds3_d303/fight_button_game.webp")
 const SEAL := preload("res://assets/pixel/ui/squad_dossier_d287/ruby_crest.webp")
 const INK := Color("#24160e")
+const COPY := Color("#ead4b0")
+const MUTED := Color("#c5ae90")
+static var _tile_styles: Dictionary = {}
+static var _dock_style: StyleBoxTexture
 const PALE := Color("#f4d4a2")
 const GILT := Color("#bd8c56")
 const PAPER := Rect2(91, 354, 204, 29)
@@ -36,15 +40,52 @@ static func textured(texture: Texture2D, edge: float, tint: Color = Color.WHITE)
 		box.set_content_margin(side, 5.0 if side in [SIDE_LEFT, SIDE_RIGHT] else 0.0)
 	return box
 
-static func frame(compact: bool) -> StyleBoxTexture:
-	var box := textured(slice(DOSSIER, Rect2(7, 8, 754, 497)), 31, Color(1.02, 0.95, 0.88))
-	if compact:
-		box.texture_margin_top = 16
-		box.texture_margin_bottom = 16
-	box.expand_margin_left = 20
-	box.expand_margin_right = 20
-	box.expand_margin_top = 5
-	box.expand_margin_bottom = 4
+static func frame(_compact: bool) -> StyleBoxTexture:
+	if _dock_style == null:
+		var fade := Gradient.new()
+		fade.offsets = PackedFloat32Array([0.0, 0.23, 0.62, 1.0])
+		fade.colors = PackedColorArray([Color(0.035, 0.026, 0.022, 0.08), Color(0.035, 0.026, 0.022, 0.56),
+			Color(0.023, 0.018, 0.016, 0.74), Color(0.023, 0.018, 0.016, 0.82)])
+		var texture := GradientTexture2D.new()
+		texture.gradient = fade
+		texture.width = 4
+		texture.height = 160
+		texture.fill_from = Vector2(0.0, 0.0)
+		texture.fill_to = Vector2(0.0, 1.0)
+		_dock_style = textured(texture, 0)
+		_dock_style.expand_margin_left = 28
+		_dock_style.expand_margin_right = 28
+		_dock_style.expand_margin_bottom = 6
+		for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+			_dock_style.set_content_margin(side, 0)
+	return _dock_style
+
+static func diamond(canvas: CanvasItem, point: Vector2, color: Color, size: float = 3.0) -> void:
+	var points := PackedVector2Array([point + Vector2(0,-size), point + Vector2(size,0),
+		point + Vector2(0,size), point + Vector2(-size,0), point + Vector2(0,-size)])
+	canvas.draw_polyline(points, color, 1.0, true)
+
+static func ribbon_rule(canvas: CanvasItem, start: Vector2, finish: Vector2) -> void:
+	var color := Color(GILT, 0.72)
+	canvas.draw_line(start + Vector2(4,0), finish - Vector2(4,0), color, 1.0, true)
+	diamond(canvas, start, PALE, 3.0)
+	diamond(canvas, finish, PALE, 3.0)
+
+static func hero_rule(canvas: Control) -> void:
+	canvas.draw_line(Vector2(8, canvas.size.y + 1), Vector2(1185, canvas.size.y + 1), Color(GILT, 0.32), 1.0, true)
+
+static func _light_plate(fill: Color, rim: Color, bottom_only: bool = false) -> StyleBoxFlat:
+	var box := StyleBoxFlat.new()
+	box.bg_color = fill
+	box.border_color = rim
+	box.border_width_bottom = 1
+	if not bottom_only:
+		box.border_width_left = 1
+		box.border_width_right = 1
+		box.border_width_top = 1
+		box.set_corner_radius_all(3)
+	box.content_margin_left = 7.0
+	box.content_margin_right = 7.0
 	return box
 
 static func mount(parent: Control, texture: Texture2D, at: Vector2, dimensions: Vector2, flip: bool = false) -> TextureRect:
@@ -60,46 +101,76 @@ static func mount(parent: Control, texture: Texture2D, at: Vector2, dimensions: 
 	return art
 
 static func action(button: Button, font: Font, primary: bool = false) -> void:
-	var texture := slice(BATTLE_RED, RED_PLATE) if primary else slice(METAL_SOURCE, METAL)
-	var tones := [Color("#d4ac9c"), Color("#f0cbb3"), Color("#a27d71")] if primary else [
-		Color("#cdc0ae"), Color("#f4e1ca"), Color("#a99886")]
-	for state in ["normal", "hover", "pressed", "hover_pressed"]:
-		var tone: Color = tones[0 if state == "normal" else (1 if state == "hover" else 2)]
-		button.add_theme_stylebox_override(state, textured(texture, 10 if primary else 12, tone))
-	button.add_theme_stylebox_override("disabled", textured(texture, 10 if primary else 12, Color("#786c65")))
+	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		var active: bool = state == "hover" or state == "hover_pressed"
+		var down: bool = state == "pressed" or state == "hover_pressed"
+		var style: StyleBox
+		if primary:
+			var tone := Color("#cba393") if not active else Color("#f0cbb3")
+			if down:
+				tone = Color("#a27d71")
+			if state == "disabled":
+				tone = Color("#786c65")
+			style = textured(slice(BATTLE_RED, RED_PLATE), 10, tone)
+		else:
+			var fill := Color(0.06, 0.043, 0.03, 0.22)
+			if active:
+				fill = Color(0.23, 0.15, 0.09, 0.68)
+			if down:
+				fill = Color(0.27, 0.15, 0.08, 0.82)
+			style = _light_plate(fill, Color(GILT, 0.82 if active else 0.43), true)
+		button.add_theme_stylebox_override(state, style)
 	button.add_theme_stylebox_override("focus", focus())
 	button.add_theme_font_override("font", font)
 	for name in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		button.add_theme_color_override(name, PALE)
+	button.add_theme_color_override("font_disabled_color", Color(MUTED, 0.65))
 
 static func focus() -> StyleBoxFlat:
 	var box := DS3.make_plate(Color.TRANSPARENT, PALE, 1, 0)
 	box.draw_center = false
 	return box
 
+static func _tile_style(filled: bool, selected: bool, state: String) -> StyleBoxTexture:
+	# Procedural nine-slot artwork, not a baked screenshot: chamfered edges,
+	# a translucent gradient and a dashed add-slot perimeter.
+	var key := "%s/%s/%s" % [filled, selected, state]
+	if _tile_styles.has(key):
+		return _tile_styles[key]
+	var highlighted := selected or state == "hover" or state == "focus"
+	var stroke := "#c89d65" if highlighted else "#796142"
+	var rim_alpha := "0.88" if highlighted else ("0.74" if not filled else "0.43")
+	var fill := "#35271b" if highlighted else "#211d18"
+	var alpha := "0.78" if highlighted else ("0.50" if filled else "0.16")
+	if state == "pressed":
+		fill = "#56351e"
+		alpha = "0.82"
+	var dash := "" if filled else ' stroke-dasharray="5 5"'
+	var svg := '<svg xmlns="http://www.w3.org/2000/svg" width="328" height="35" viewBox="0 0 328 35">' \
+		+ '<defs><linearGradient id="ink" x2="0" y2="1"><stop offset="0" stop-color="%s" stop-opacity="%s"/><stop offset="1" stop-color="#100d0b" stop-opacity="0.39"/></linearGradient></defs>' % [fill, alpha] \
+		+ '<path d="M10 1 H318 L326 10 L323 17 L326 25 L318 34 H10 L2 25 L5 17 L2 10 Z" fill="url(#ink)" stroke="%s" stroke-opacity="%s" stroke-width="1"%s/></svg>' % [stroke, rim_alpha, dash]
+	var image := Image.new()
+	image.load_svg_from_string(svg)
+	var box := textured(ImageTexture.create_from_image(image), 0)
+	_tile_styles[key] = box
+	return box
+
 static func order(button: Button, filled: bool, selected: bool) -> void:
-	var paper := slice(PARCHMENT_SOURCE, PAPER)
-	var metal := slice(METAL_SOURCE, METAL)
-	var texture: Texture2D = paper if filled else metal
-	var normal := Color("#e8e3db") if selected else Color(0.99, 1.0, 1.02)
-	if not filled:
-		normal = Color("#b5a291")
-	button.add_theme_stylebox_override("normal", textured(texture, 8, normal))
-	button.add_theme_stylebox_override("hover", textured(texture, 8, Color(1.06, 1.04, 1.02) if filled else Color("#ebd4b7")))
-	button.add_theme_stylebox_override("pressed", textured(texture, 8, Color("#d1c0ac")))
+	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		button.add_theme_stylebox_override(state, _tile_style(filled, selected, "pressed" if state == "hover_pressed" else state))
 	button.add_theme_stylebox_override("focus", focus())
 
 static func field(control: Control, font: Font) -> void:
-	var paper := slice(PARCHMENT_SOURCE, PAPER)
-	for state in ["normal", "hover", "pressed"]:
-		var style := textured(paper, 8, Color(1.06, 1.04, 1.02) if state == "hover" else Color.WHITE)
+	for state in ["normal", "hover", "pressed", "read_only"]:
+		var highlight: bool = state == "hover" or state == "pressed"
+		var style := _light_plate(Color(0.09, 0.067, 0.05, 0.81 if highlight else 0.59), Color(GILT, 0.9 if highlight else 0.55))
 		style.content_margin_left = 9
 		style.content_margin_right = 9
 		control.add_theme_stylebox_override(state, style)
 	control.add_theme_stylebox_override("focus", focus())
 	control.add_theme_font_override("font", font)
-	for name in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		control.add_theme_color_override(name, INK)
+	for name in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_uneditable_color", "caret_color"]:
+		control.add_theme_color_override(name, COPY)
 	if control is OptionButton:
 		control.add_theme_constant_override("modulate_arrow", 1)
 		var choices: PopupMenu = control.get_popup()

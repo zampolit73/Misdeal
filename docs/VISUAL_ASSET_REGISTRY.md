@@ -1,3 +1,7 @@
+## Combat Planning · Command Ribbon A
+
+[Exact user-selected concept A](../assets/source_archive/combat_planning_ribbon_a/README.md) is source-only, .gdignore, project-generated from Misdeal inputs. Native dock/slots/labels use code-created gradients and chamfered vector primitives, existing burgundy plate and class glyphs. No new external art or runtime screenshot. Native review pending.
+
 ## Battle HUD · Cinematic B
 
 User selected B on 2026-12-02. [Approved source-only concept and provenance](../assets/source_archive/battle_hud_cinematic/README.md) in .gdignore directory; only project screenshot/arena inputs. Actual runtime uses native gradient/linework, localized Labels, existing role emblems. No generated UI bitmap in gameplay; no changes to arena or characters. Native visual review pending.

@@ -1,3 +1,9 @@
+## Battle Planning · Command Ribbon A
+
+- Replaced the heavy V4 parchment and bronze board with the exact selected A direction: soft translucent dock, dark chamfered stages, gilded typography, fine separators, dashed add slot and retained burgundy start plate. Styled editor fields, target picker and compact field consistently.
+- Overview/edit/target cancellation, remove/add, classic/special actions, live order data and wave replanning remain intact in the shared planner for both acts. Cinematic B upper HUD is unchanged.
+- Extended campaign smoke PASS on Godot 4.7.2 using the current planner in an earlier project fixture; 22 Act I encounters + solo/duo/trio + style/geometry/interaction assertions. Current-main Act II runtime and native visual acceptance pending.
+
 ## Battle HUD · Cinematic B (approved direction)
 
 - Replaced the previous technical-looking rectangular upper panels in both acts with a native atmospheric gradient, centered encounter and progress, engraved hairline ornaments, flank captions and Wizard epigraph.

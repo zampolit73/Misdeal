@@ -83,6 +83,39 @@ func _run() -> void:
 		await process_frame
 		var driver: Node = battle.combat_plan_controller
 		if not verify(driver.plans.size() == roles.size(), "wrong party planning count"): return
+		# The approved ribbon is presentation-only: one shared lower dock, a
+		# translucent gradient, distinct stage materials and intact edit flow.
+		var view: CanvasLayer = driver.ui
+		if view.field.visible:
+			view.open_plan_button.pressed.emit()
+		var dock := view.preparation.get_theme_stylebox("panel") as StyleBoxTexture
+		if not verify(dock != null and dock.texture is GradientTexture2D, "ribbon dock fades into the arena"): return
+		var fade: Gradient = dock.texture.gradient
+		if not verify(fade.sample(0.0).a < fade.sample(1.0).a and fade.sample(1.0).a < 1.0, "dock is translucent at both ends"): return
+		var ribbon_role: String = roles[0]
+		driver.resize_plan(ribbon_role, 2)
+		view.refresh_board()
+		var filled: Button = view.tiles[ribbon_role][0]
+		var empty: Button = view.tiles[ribbon_role][2]
+		if not verify(empty.visible and view.tile_stages[ribbon_role][2].visible, "visible add-stage numeral"): return
+		if not verify(filled.get_theme_stylebox("normal").texture != empty.get_theme_stylebox("normal").texture, "filled versus dashed add stage"): return
+		if not verify(filled.get_theme_stylebox("normal").texture != filled.get_theme_stylebox("hover").texture, "hover has distinct material"): return
+		if not verify(view.tile_headings[ribbon_role][0].get_theme_color("font_color").r > 0.8, "gold copy on dark stage"): return
+		for row in roles:
+			for tile in view.tiles[row]:
+				if not verify(tile.get_global_rect().end.x <= 1280.0 and tile.get_global_rect().end.y <= 720.0, "stage within viewport"): return
+		filled.pressed.emit()
+		if not verify(view.detail.visible and view.current_role() == ribbon_role, "order opens native editor"): return
+		view.target_button.pressed.emit()
+		if not verify(view.picker.visible and driver.picking_target, "target picker remains reachable"): return
+		view.cancel_button.pressed.emit()
+		if not verify(view.detail.visible and not driver.picking_target, "target cancel returns to editor"): return
+		view.back_button.pressed.emit()
+		empty.pressed.emit()
+		if not verify(view.detail.visible and driver.plans[ribbon_role].orders.size() == 3, "add stage opens editor"): return
+		view.back_button.pressed.emit()
+		view.remove_buttons[ribbon_role].pressed.emit()
+		if not verify(view.overview.visible and driver.plans[ribbon_role].orders.size() == 2, "remove stage preserves overview"): return
 		driver.plans[roles[0]].resize_orders(2)
 		driver.plans[roles[0]].orders[0].condition = "time"
 		driver.plans[roles[0]].orders[0].limit = 2

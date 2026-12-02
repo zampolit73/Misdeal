@@ -218,6 +218,23 @@
   ],
   "new_resources": [
     {
+      "id": "combat-planning-ribbon-a-reference",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Original Command Ribbon A, exact image supplied by player 2026-12-02",
+      "obtained_on": "2026-12-02",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Reference-only original Misdeal ImageGen concept created from the project Grave Bell screenshot and prior approved Cinematic B reference; exact user-selected attachment preserved. No external inputs or player-runtime import. Commercial release audit remains outstanding.",
+      "evidence": "assets/source_archive/combat_planning_ribbon_a/README.md",
+      "files": {
+        "assets/source_archive/combat_planning_ribbon_a/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/combat_planning_ribbon_a/approved_reference.webp": "b55521367e15c4f1251f7bbdd155c351a069de9ca1d9c1358c2d160a6fc5bce9"
+      }
+    },
+    {
       "id": "battle-hud-cinematic-b-reference",
       "status": "verified",
       "origin": "generated",

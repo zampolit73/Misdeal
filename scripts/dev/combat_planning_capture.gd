@@ -62,7 +62,8 @@ func verify_editor(pilot: Control) -> void:
 			assert(not view.tile_headings[role][index].text.is_empty())
 			assert(tile.get_theme_stylebox("normal") is StyleBoxTexture)
 			assert(view.tile_stages[role][index].is_visible_in_tree())
-	assert(view.tiles.mage[2].get_theme_stylebox("normal").texture.region != view.tiles.mage[0].get_theme_stylebox("normal").texture.region, "Unused slot keeps its own metal material")
+	assert(view.tiles.mage[2].get_theme_stylebox("normal").texture != view.tiles.mage[0].get_theme_stylebox("normal").texture, "Unused slot keeps a distinct dashed material")
+	assert(view.preparation.get_theme_stylebox("panel").texture is GradientTexture2D, "Dock uses a translucent cinematic gradient")
 	await capture("visual_v4_overview_trio")
 	var start: Button = view.start_button
 	var idle: StyleBoxTexture = start.get_theme_stylebox("normal")

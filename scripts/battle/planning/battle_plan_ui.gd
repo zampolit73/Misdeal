@@ -61,8 +61,6 @@ var hovered_plan_unit: BattleUnit
 var hover_source: Control
 var panel_font: Font
 var order_font: Font
-var banners: Array[TextureRect] = []
-var bottom_seal: TextureRect
 
 func panel(at: Vector2, dimensions: Vector2) -> Panel:
 	var item := Panel.new()
@@ -113,49 +111,42 @@ func build(owner_pilot: Node) -> void:
 	preparation = panel(Vector2(28, 563), Vector2(PREPARATION_WIDTH, 151))
 	panel_font = SKIN.serif()
 	order_font = SKIN.serif(true)
-	var banner := SKIN.FRAGMENTS.get_fragment("banner")
-	banners = [
-		SKIN.mount(preparation, banner, Vector2(-5, 27), Vector2(43, 119)),
-		SKIN.mount(preparation, banner, Vector2(1187, 27), Vector2(43, 119), true),
-	]
-	bottom_seal = SKIN.mount(preparation, SKIN.SEAL, Vector2(600, 139), Vector2(24, 24))
 	overview = _preparation_content()
 	detail = _preparation_content()
 	picker = _preparation_content()
 	field = _preparation_content()
-	var title_plate := Panel.new()
-	title_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	title_plate.position = Vector2(22, 0)
-	title_plate.size = Vector2(222, 32)
-	title_plate.add_theme_stylebox_override("panel", SKIN.textured(SKIN.slice(SKIN.METAL_SOURCE, SKIN.METAL), 12))
-	overview.add_child(title_plate)
-	SKIN.mount(overview, SKIN.FRAGMENTS.get_fragment("medallion"), Vector2(22, -1), Vector2(34, 43))
-	var board_title := _etched_label(overview, "БОЕВОЙ ПЛАН", Vector2(62, 4), Vector2(176, 26), 19)
+	var board_title := _etched_label(overview, "БОЕВОЙ ПЛАН", Vector2(24, 0), Vector2(219, 32), 22, true)
 	board_title.add_theme_color_override("font_color", SKIN.PALE)
-	board_hint = _etched_label(overview, "", Vector2(255, 6), Vector2(437, 24), 13)
+	board_hint = _etched_label(overview, "", Vector2(247, 0), Vector2(502, 20), 13)
 	board_hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	board_hint.mouse_filter = Control.MOUSE_FILTER_PASS
 	header_engraving = Control.new()
-	header_engraving.position = Vector2(698, 8)
+	header_engraving.position = Vector2(247, 23)
+	header_engraving.size = Vector2(528, 6)
 	header_engraving.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	overview.add_child(header_engraving)
 	header_engraving.draw.connect(func():
-		for index in range(4):
-			SKIN.glyph(header_engraving, "end", Vector2(10 + index * 20, 8), 0.65, Color(SKIN.GILT, 0.53))
+		SKIN.ribbon_rule(header_engraving, Vector2(0, 3), Vector2(501, 3))
 	)
-	var hub := button(overview, "Классика" if pilot.has_method("is_production_mode") and pilot.is_production_mode() else "В хаб · F10", Vector2(790, 1), Vector2(114, 31), pilot.return_to_hub)
-	var settings := button(overview, "Сброс плана" if pilot.has_method("is_production_mode") and pilot.is_production_mode() else "Настройки", Vector2(911, 1), Vector2(118, 31), pilot.show_setup)
-	field_button = button(overview, "Поле боя", Vector2(695, 1), Vector2(88, 31), show_field)
+
+	var hub := button(overview, "Классика" if pilot.has_method("is_production_mode") and pilot.is_production_mode() else "В хаб · F10", Vector2(755, 1), Vector2(116, 31), pilot.return_to_hub)
+	var settings := button(overview, "Сброс плана" if pilot.has_method("is_production_mode") and pilot.is_production_mode() else "Настройки", Vector2(880, 1), Vector2(118, 31), pilot.show_setup)
+	field_button = button(overview, "Поле боя", Vector2(655, 1), Vector2(95, 31), show_field)
 	SKIN.action(field_button, panel_font)
 	field_button.hide()
-	start_button = button(overview, "Начать бой", Vector2(1036, 1), Vector2(164, 31), pilot.start_planned_battle)
+	start_button = button(overview, "НАЧАТЬ БОЙ", Vector2(1007, 0), Vector2(202, 33), pilot.start_planned_battle)
 	SKIN.action(hub, panel_font)
 	SKIN.action(settings, panel_font)
 	SKIN.action(start_button, panel_font, true)
-	start_button.add_theme_font_size_override("font_size", 17)
-	start_button.draw.connect(func(): SKIN.glyph(start_button, "assault", Vector2(20, 16), 0.70, SKIN.PALE))
+	start_button.add_theme_font_size_override("font_size", 18)
+	start_button.draw.connect(func(): SKIN.glyph(start_button, "assault", Vector2(20, 17), 0.70, SKIN.PALE))
 	back_button = button(detail, "← К плану", Vector2(43, 8), Vector2(120, 29), close_detail)
 	SKIN.action(back_button, panel_font)
 	title = _etched_label(detail, "", Vector2(178, 9), Vector2(1000, 28), 19)
+	var detail_rule := Control.new()
+	detail_rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	detail.add_child(detail_rule)
+	detail_rule.draw.connect(func(): SKIN.ribbon_rule(detail_rule, Vector2(43, 39), Vector2(1180, 39)))
 	_etched_label(detail, "Тактика", Vector2(43, 43), Vector2(160, 18), 14)
 	_etched_label(detail, "Приоритет", Vector2(213, 43), Vector2(164, 18), 14)
 	_etched_label(detail, "Конкретная цель", Vector2(389, 43), Vector2(240, 18), 14)
@@ -178,10 +169,8 @@ func build(owner_pilot: Node) -> void:
 	limit.size = Vector2(104, 32)
 	detail.add_child(limit)
 	SKIN.field(limit.get_line_edit(), panel_font)
-	limit.get_line_edit().draw.connect(SKIN.etched_border.bind(limit.get_line_edit()))
 	for choice in [tactic, priority, condition]:
 		SKIN.field(choice, panel_font)
-		choice.draw.connect(SKIN.etched_border.bind(choice))
 		choice.item_selected.connect(func(_n: int): _edited())
 	limit.value_changed.connect(func(_n: float): _edited())
 	explanation = _etched_label(detail, "", Vector2(43, 98), Vector2(1137, 23), 14)
@@ -203,6 +192,10 @@ func build(owner_pilot: Node) -> void:
 func _etched_label(parent: Node, value: String, at: Vector2, dimensions: Vector2, font_size: int, bold: bool = false) -> Label:
 	var item := label(parent, value, at, dimensions, font_size)
 	item.add_theme_font_override("font", order_font if bold else panel_font)
+	item.add_theme_color_override("font_color", SKIN.COPY)
+	item.add_theme_color_override("font_shadow_color", Color(0.015, 0.010, 0.008, 0.94))
+	item.add_theme_constant_override("shadow_offset_x", 1)
+	item.add_theme_constant_override("shadow_offset_y", 1)
 	return item
 
 func _preparation_content() -> Control:
@@ -228,11 +221,7 @@ func _set_preparation_mode(mode: PreparationMode) -> void:
 	preparation.size.y = height
 	preparation.position.y = PREPARATION_BOTTOM - height
 	preparation.add_theme_stylebox_override("panel", SKIN.frame(compact))
-	for banner in banners:
-		banner.visible = not compact and height >= 75
-		banner.size.y = maxf(38.0, height - 26)
-	bottom_seal.visible = mode in [PreparationMode.OVERVIEW, PreparationMode.EDIT]
-	bottom_seal.position.y = height - 20
+
 
 func hide_preparation() -> void:
 	_set_preparation_mode(PreparationMode.HIDDEN)
@@ -241,7 +230,7 @@ func show_field() -> void:
 	_set_preparation_mode(PreparationMode.FIELD)
 
 func preserve_deployment_view() -> void:
-	# The approved frame extends five pixels above the dock. Open compactly if
+	# Keep the established five-pixel deployment safety margin. Open compactly if
 	# a living actor's ring/name reaches it on the authored preparation floor.
 	var frame_top := PREPARATION_BOTTOM - (37.0 + hero_roles.size() * 38.0) - 5.0
 	var overlaps := false
@@ -251,6 +240,7 @@ func preserve_deployment_view() -> void:
 			break
 	field_button.visible = overlaps
 	header_engraving.visible = not overlaps
+	board_hint.size.x = 401 if overlaps else 502
 	if overlaps:
 		show_field()
 
@@ -286,23 +276,23 @@ func set_heroes(roles: Array[String]) -> void:
 		var role := roles[row]
 		var y := 32 + row * 38
 		var identity := Control.new()
-		identity.position = Vector2(42, y)
-		identity.size = Vector2(178, 35)
+		identity.position = Vector2(20, y)
+		identity.size = Vector2(172, 35)
 		identity.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		overview.add_child(identity)
-		SKIN.mount(identity, SKIN.slice(SKIN.METAL_SOURCE, SKIN.METAL), Vector2.ZERO, identity.size)
+		identity.draw.connect(SKIN.hero_rule.bind(identity))
 		var badge := Control.new()
 		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		badge.position = Vector2(3, 2)
 		badge.size = Vector2(31, 31)
 		identity.add_child(badge)
 		badge.draw.connect(SKIN.emblem.bind(badge, role))
-		var caption := _etched_label(identity, pilot.role_name(role), Vector2(44, 3), Vector2(98, 25), 16)
+		var caption := _etched_label(identity, pilot.role_name(role), Vector2(45, 3), Vector2(104, 25), 16)
 		caption.mouse_filter = Control.MOUSE_FILTER_PASS
 		caption.mouse_entered.connect(_hover_hero.bind(role, caption))
 		caption.mouse_exited.connect(_exit_plan_hover.bind(caption))
 		hero_caption[role] = caption
-		var remove := button(identity, "", Vector2(145, 5), Vector2(25, 24), _remove_last.bind(role))
+		var remove := button(identity, "", Vector2(149, 5), Vector2(22, 24), _remove_last.bind(role))
 		SKIN.action(remove, panel_font)
 		remove.draw.connect(_draw_remove_icon.bind(remove))
 		remove_buttons[role] = remove
@@ -311,18 +301,20 @@ func set_heroes(roles: Array[String]) -> void:
 		var endings: Array[Label] = []
 		var numerals: Array[Label] = []
 		for stage in range(3):
-			var tile := button(overview, "", Vector2(225 + stage * 315, y), Vector2(311, 35), select_order.bind(role, stage))
+			var tile := button(overview, "", Vector2(192 + stage * 340, y), Vector2(328, 35), select_order.bind(role, stage))
 			tile.mouse_entered.connect(_hover_order.bind(role, stage, tile))
 			tile.mouse_exited.connect(_exit_plan_hover.bind(tile))
 			tile.draw.connect(_draw_order.bind(tile, role, stage))
 			var numeral := _etched_label(tile, STAGES[stage], Vector2(8, 5), Vector2(31, 25), 17, true)
 			numeral.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			numeral.add_theme_color_override("font_color", SKIN.INK)
+			numeral.add_theme_color_override("font_color", SKIN.COPY)
 			numerals.append(numeral)
-			var heading := _etched_label(tile, "", Vector2(70, 0), Vector2(233, 18), 14, true)
+			var heading := _etched_label(tile, "", Vector2(82, 0), Vector2(238, 18), 14, true)
 			heading.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			headings.append(heading)
-			endings.append(_etched_label(tile, "", Vector2(84, 16), Vector2(219, 18), 14))
+			var ending := _etched_label(tile, "", Vector2(82, 16), Vector2(238, 18), 13)
+			ending.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			endings.append(ending)
 			row_tiles.append(tile)
 		tiles[role] = row_tiles
 		tile_headings[role] = headings
@@ -440,26 +432,22 @@ func _summary_end(order: Dictionary, final: bool) -> String:
 
 func _draw_order(tile: Button, role: String, stage: int) -> void:
 	var orders: Array = pilot.plans[role].orders
+	if stage > 0:
+		SKIN.diamond(tile, Vector2(-6, 17.5), Color(SKIN.GILT, 0.76), 3.0)
 	if stage >= orders.size():
 		return
-	var selected := role == selected_role and stage == slot
-	SKIN.etched_border(tile, selected)
-	SKIN.glyph(tile, orders[stage].tactic, Vector2(50, 17), 0.90, SKIN.INK)
-	var foe := DATA.target_of(orders[stage])
-	var marker := "end" if stage == orders.size() - 1 else "time"
-	if is_instance_valid(foe) and foe.alive:
-		marker = "hunt"
-	SKIN.glyph(tile, marker, Vector2(74, 25), 0.53, SKIN.INK)
+	SKIN.glyph(tile, orders[stage].tactic, Vector2(52, 17), 0.90, SKIN.PALE)
 
 func refresh_board() -> void:
 	if board_hint == null:
 		return
-	board_hint.text = fallback_message if not fallback_message.is_empty() else "Приказы идут по порядку. Нажмите на приказ, чтобы изменить его."
+	board_hint.text = fallback_message
+	board_hint.tooltip_text = fallback_message
 	for role in hero_roles:
 		if not tiles.has(role):
 			continue
 		var orders: Array = pilot.plans[role].orders
-		hero_caption[role].add_theme_color_override("font_color", DS3.PARCHMENT if role == selected_role else DS3.TEXT)
+		hero_caption[role].add_theme_color_override("font_color", SKIN.PALE if role == selected_role else SKIN.COPY)
 		var remove: Button = remove_buttons[role]
 		remove.visible = orders.size() > 1
 		remove.tooltip_text = "Убрать приказ " + STAGES[orders.size() - 1]
@@ -468,14 +456,17 @@ func refresh_board() -> void:
 			var tile: Button = tiles[role][stage]
 			var heading: Label = tile_headings[role][stage]
 			var ending: Label = tile_endings[role][stage]
-			tile_stages[role][stage].visible = stage < orders.size()
+			tile_stages[role][stage].visible = stage <= orders.size()
 			tile.visible = stage <= orders.size()
 			var selected := role == selected_role and stage == slot
 			SKIN.order(tile, stage < orders.size(), selected)
 			tile.queue_redraw()
 			if stage >= orders.size():
 				heading.text = "+ Приказ " + STAGES[stage]
-				heading.position.y = 9
+				heading.position.y = 8
+				heading.position.x = 82
+				heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				heading.add_theme_font_size_override("font_size", 14)
 				heading.add_theme_color_override("font_color", SKIN.PALE)
 				ending.text = ""
 				tile.tooltip_text = "Добавить приказ " + STAGES[stage]
@@ -490,10 +481,11 @@ func refresh_board() -> void:
 			heading.text = "%s · %s" % [tactic_name, end if assigned else target_text]
 			heading.add_theme_font_size_override("font_size", 13 if assigned else 14)
 			heading.position.y = 0
-			heading.add_theme_color_override("font_color", SKIN.INK)
+			heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			heading.add_theme_color_override("font_color", SKIN.COPY)
 			ending.text = target_text if assigned else end
-			ending.add_theme_color_override("font_color", Color("#60261a") if assigned else SKIN.INK)
-			tile.tooltip_text = "%s · %s\n%s%s\n%s" % [STAGES[stage], tactic_name,
+			ending.add_theme_color_override("font_color", SKIN.PALE if assigned else SKIN.MUTED)
+			tile.tooltip_text = "%s · %s\n%s%s\n%s\nНажмите, чтобы изменить приказ." % [STAGES[stage], tactic_name,
 				"Цель: " if assigned else "Приоритет: ", target_text, end]
 			tile.accessibility_name = pilot.role_name(role) + " · " + tile.tooltip_text
 
