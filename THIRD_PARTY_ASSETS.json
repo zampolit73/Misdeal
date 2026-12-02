@@ -2241,6 +2241,25 @@
         "assets/source_archive/act2_travel_batch8/wheel_sheet.webp": "6e262050ffe742c5c43be6aadb778e0a8b61155e16d46b3ba9f3c1bfdcd6b57c",
         "docs/qa/act2_travel_batch8/composition_review.jpg": "1d29803ef04c6b38c25270898c74867364bcd323eea639e7205008cd989ad01d"
       }
+    },
+    {
+      "id": "physical-cards-c2-pilot",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "2026-12-02 C2 Tarot, user-selected internal comparison on 5f80a0e; isolated blank face",
+      "obtained_on": "2026-12-02",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generation from the user-approved internal Misdeal C2 comparison only; no external assets or dependencies; source reference, prompt, source and runtime hashes recorded. Development use reviewed; legacy and commercial release rights audit remains outstanding.",
+      "evidence": "assets/source_archive/physical_cards_c2/README.md",
+      "files": {
+        "assets/pixel/ui/physical_cards_c2/tarot_face.webp": "c429ad5fb758d2d5b50c3eb4b0dec8b972cfc734f4d162a380b21b45e238f4aa",
+        "assets/source_archive/physical_cards_c2/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/physical_cards_c2/approved_c2_reference.webp": "8bfbf531d41cf5e00c4e57d98917692718fbaa0fc1af5278963367bca5e1df9f",
+        "assets/source_archive/physical_cards_c2/tarot_face_source.webp": "715d387f316442937abc913c9ba94008dea34de9ac66e1fb141e7fb46d04b171"
+      }
     }
   ],
   "release": {

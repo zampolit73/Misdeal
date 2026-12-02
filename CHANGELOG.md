@@ -1,3 +1,9 @@
+## 2026-12-02 — Physical Cards 1.0 / C2 Tarot pilot
+
+- Implement selected C2 worn matte paper card face, printed corners, depth/shadow, hover lift/tilt and press compression in Lost Purse only. Visual layers move independently of the stable button hitbox; old exact art, rules and action signals remain.
+- Display semantically separate live reward and price with old-gold/red/neutral symbols and before/after HP rows. Refusal is neutral; floor does not show a false HP loss. Share existing actual price/reward constants, preserve exact outcomes.
+- GUT 11/11 (2391 assertions), Act II event choices 24/63, 1581/1581 checks. Native F6 and audio acceptance pending; legacy rights audit open. [Reference/provenance](assets/source_archive/physical_cards_c2/README.md).
+
 ## 2026-12-02 — Bone Warden Counterplay 1.0
 
 - Warden rage damage multiplier 1.45 → 1.25, faster cadence, HP, splash, threshold, summons and risk prices unchanged. Warden-only knight duo role-based stagger on existing floor; other layouts unchanged.

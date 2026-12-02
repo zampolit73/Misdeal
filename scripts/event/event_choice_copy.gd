@@ -1,6 +1,14 @@
 extends RefCounted
 ## Separates authored event copy from the button skin. The scene supplies live prices and gates.
 
+# Explicit reward metadata for the C2 pilot, never inferred from localized text.
+static func reward_gold(button: Button, amount: int) -> void:
+	var reward := "+%d золота" % amount
+	button.set_meta("event_reward", reward)
+	button.set_meta("event_reward_kind", "gold")
+	button.text += "\n\n" + reward
+
+
 static func gold(button: Button, price: int) -> void:
 	button.set_meta("event_cost", "−%d золота" % price)
 	button.set_meta("event_kind", "МОНЕТА")
@@ -27,6 +35,7 @@ static func max_hp(button: Button, raw_delta: float, upgrade_id: String = "", be
 			same = false
 		var role_name: String = {"knight": "Рыцарь", "ranger": "Следопыт", "mage": "Маг"}.get(role, role)
 		rows.append("%s: %s → %s" % [role_name, _hp_number(before), _hp_number(after)])
+	button.set_meta("event_hp_projection", "\n".join(rows))
 	var price := "Макс. HP по героям"
 	if before_random_reward:
 		price = "Макс. HP до реликвии"

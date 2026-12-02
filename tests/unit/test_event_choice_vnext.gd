@@ -207,6 +207,81 @@ func test_random_relic_price_not_misrepresented_as_final_max_hp() -> void:
 	assert_string_contains(_text(blood, "Outcome"), "Случайная реликвия")
 
 
+func test_tarot_purse_real_card_copy_and_all_outcomes() -> void:
+	var cases := [
+		["ChoiceA", "safe", 15, 0.0],
+		["ChoiceB", "greedy", 35, -10.0],
+		["ChoiceC", "all_in", 55, -25.0],
+		["Leave", "untouched", 0, 0.0],
+	]
+	for count in [1, 3]:
+		for spec in cases:
+			_reset("lost_purse", 0)
+			if count == 3:
+				RunState.recruit_companion("ranger", "QA")
+				RunState.recruit_companion("mage", "QA")
+			var projected := RunState.preview_max_hp_changes(spec[3])
+			var event := _open(ACT)
+			await get_tree().process_frame
+			var card: Button
+			for child: Button in event.get_node("Panel/Choices").get_children():
+				if child.visible and (child.name == spec[0] or (spec[1] == "untouched" and child.get_meta("event_action") == "ОСТАВИТЬ МЕРТВЕЦУ")):
+					card = child
+			assert_not_null(card, spec[1])
+			if card == null:
+				event.queue_free()
+				continue
+			var frame := card.get_node("DecisionFrame") as TextureRect
+			assert_eq(frame.texture.resource_path, "res://assets/pixel/ui/physical_cards_c2/tarot_face.webp")
+			assert_not_null(frame.get_node_or_null("PaperStock"))
+			assert_eq(_text(card, "Reward"), "+%d золота" % spec[2] if spec[2] > 0 else "Нет награды")
+			if spec[3] == 0.0:
+				assert_eq(_text(card, "Cost"), "Без платы")
+				assert_null(card.get_node_or_null("Copy/PrintedBlood"))
+			else:
+				assert_not_null(card.get_node_or_null("Copy/PrintedBlood"))
+				assert_eq((card.get_node("Copy/Cost") as Label).get_theme_color("font_color"), SKIN.NEGATIVE)
+				assert_eq(_text(card, "Outcome"), String(card.get_meta("event_hp_projection")))
+			if spec[1] == "untouched":
+				assert_eq(card.get_node("ActionType").text, "IV  /  ОТКАЗ")
+				assert_eq(_text(card, "RewardHeader"), "ИСХОД")
+				assert_string_contains(_text(card, "Outcome"), "Кошелёк останется у мертвеца")
+			var bounds := card.get_global_rect()
+			card.mouse_entered.emit()
+			await get_tree().create_timer(0.19).timeout
+			assert_eq(card.get_global_rect(), bounds, "Stable clickable rectangle")
+			assert_almost_eq(frame.position.y, -5.0, 0.1)
+			assert_almost_eq(frame.scale.x, 1.016, 0.001)
+			card.button_down.emit()
+			await get_tree().create_timer(0.13).timeout
+			assert_almost_eq(frame.scale.x, 0.985, 0.001)
+			card.mouse_exited.emit()
+			await get_tree().create_timer(0.19).timeout
+			assert_eq(frame.scale, Vector2.ONE)
+			assert_eq(frame.position, Vector2.ZERO)
+			card.pressed.emit()
+			card.pressed.emit()
+			assert_eq(RunState.gold, spec[2], "Exactly-once reward")
+			assert_eq(RunState.get_event_outcome("lost_purse"), spec[1])
+			for role in projected:
+				assert_almost_eq(RunState.get_hero_max_hp(role), float(projected[role].after), 0.001)
+			assert_eq(_text(card, "Availability"), "ВЫБРАНО")
+			assert_eq(frame.scale, Vector2.ONE)
+			event.queue_free()
+			await get_tree().process_frame
+
+
+func test_tarot_hp_floor_is_not_marked_as_actual_loss() -> void:
+	_reset("lost_purse", 0, "mage")
+	RunState.party_hp_bonus = -100.0
+	var event := _open(ACT)
+	var card := _card(event, "Panel/Choices/ChoiceC")
+	assert_eq(_text(card,"Cost"), "Макс. HP без изменений")
+	assert_eq((card.get_node("Copy/Cost") as Label).get_theme_color("font_color"), SKIN.COPY)
+	assert_null(card.get_node_or_null("Copy/PrintedBlood"))
+	assert_string_contains(_text(card,"Outcome"), "Маг: 20 → 20")
+
+
 func _reset(id: String, amount: int, role: String = "knight") -> void:
 	RunState.reset_run()
 	RunState.choose_protagonist(role)

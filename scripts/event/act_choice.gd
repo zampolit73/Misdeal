@@ -13,6 +13,8 @@ const ARTIFACT_ART_CATALOG := preload("res://scripts/ui/artifact_art_catalog.gd"
 const APPROVED_EVENT_CHOICE_ART := preload("res://scripts/ui/approved_event_choice_art.gd")
 const CHOICE_VIEW := preload("res://scripts/ui/event_choice_presentation.gd")
 const CHOICE_COPY := preload("res://scripts/event/event_choice_copy.gd")
+const LOST_PURSE_GOLD := {"safe": 15, "greedy": 35, "all_in": 55}
+const LOST_PURSE_HP_COST := {"greedy": -10.0, "all_in": -25.0}
 const EVENT_SCENE_ART_PATHS := {
 	"curse_forge": "res://assets/pixel/event/v7/curse_forge.webp",
 	"chained_prisoner": "res://assets/pixel/event/v7/chained_prisoner.webp",
@@ -119,7 +121,7 @@ func _build_choice_view() -> void:
 					exit_detail = "+35 золота: свободных реликвий больше нет." if RunState.get_available_artifact_ids().is_empty() else "Случайная реликвия."
 				"riskbound":
 					exit_detail = "Развитие отстающему герою." if RunState.can_claim_extra_hero_upgrade() and not RunState.get_least_developed_extra_role().is_empty() else "+35 золота: развивать больше некого."
-			if exit_detail != "Без изменений.":
+			if exit_detail != "Без изменений." and active_card.card_id != "lost_purse":
 				leave_button.set_meta("event_kind", "СУДЬБА")
 		leave_button.set_meta("event_outcome", exit_detail)
 		cards.append(leave_button)
@@ -127,7 +129,7 @@ func _build_choice_view() -> void:
 		if button.visible:
 			CHOICE_COPY.prepare(button)
 	choice_view.build(panel, row, title_label, wizard_line, description_label, result_label,
-		[gold_label, artifacts_label], cards)
+		[gold_label, artifacts_label], cards, active_card.card_id == "lost_purse")
 
 
 func _apply_approved_choice_art() -> void:
@@ -890,11 +892,14 @@ func _configure_rattling_bridge() -> void:
 	choice_c.pressed.connect(_resolve_rattling_bridge.bind("careful"))
 
 func _configure_lost_purse() -> void:
-	choice_a.text = "ВЗЯТЬ ВЕРХНИЕ МОНЕТЫ\n\n+15 золота"
-	choice_b.text = "ЗАПУСТИТЬ РУКУ ГЛУБЖЕ\n\n+35 золота"
-	CHOICE_COPY.max_hp(choice_b, -10.0)
-	choice_c.text = "ВЫРВАТЬ КОШЕЛЬ ЦЕЛИКОМ\n\n+55 золота"
-	CHOICE_COPY.max_hp(choice_c, -25.0)
+	choice_a.text = "ВЗЯТЬ ВЕРХНИЕ МОНЕТЫ"
+	CHOICE_COPY.reward_gold(choice_a, LOST_PURSE_GOLD.safe)
+	choice_b.text = "ЗАПУСТИТЬ РУКУ ГЛУБЖЕ"
+	CHOICE_COPY.reward_gold(choice_b, LOST_PURSE_GOLD.greedy)
+	CHOICE_COPY.max_hp(choice_b, LOST_PURSE_HP_COST.greedy)
+	choice_c.text = "ВЫРВАТЬ КОШЕЛЬ ЦЕЛИКОМ"
+	CHOICE_COPY.reward_gold(choice_c, LOST_PURSE_GOLD.all_in)
+	CHOICE_COPY.max_hp(choice_c, LOST_PURSE_HP_COST.all_in)
 	leave_button.text = "ОСТАВИТЬ МЕРТВЕЦУ"
 
 	choice_a.pressed.connect(_resolve_lost_purse.bind("safe"))
@@ -1434,18 +1439,18 @@ func _resolve_lost_purse(choice: String) -> void:
 
 	match choice:
 		"safe":
-			RunState.gold += 15
+			RunState.gold += LOST_PURSE_GOLD.safe
 			RunState.set_event_outcome("lost_purse", "safe")
 			_finish("Вы берёте только то, что лежит сверху. Получено 15 золота.")
 		"greedy":
-			RunState.gold += 35
-			RunState.party_hp_bonus -= 10.0
+			RunState.gold += LOST_PURSE_GOLD.greedy
+			RunState.party_hp_bonus += LOST_PURSE_HP_COST.greedy
 			RunState.set_event_outcome("lost_purse", "greedy")
 			RunState.record_wizard_memory("greed", "lost_purse")
 			_finish("Мёртвые пальцы сжимаются. +35 золота.")
 		"all_in":
-			RunState.gold += 55
-			RunState.party_hp_bonus -= 25.0
+			RunState.gold += LOST_PURSE_GOLD.all_in
+			RunState.party_hp_bonus += LOST_PURSE_HP_COST.all_in
 			RunState.set_event_outcome("lost_purse", "all_in")
 			RunState.record_wizard_memory("greed", "lost_purse")
 			_finish("Кошель ваш. Кусок руки тоже. +55 золота.")

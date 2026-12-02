@@ -1,3 +1,7 @@
+## Physical Cards 1.0 · C2 Tarot pilot
+
+User-selected C2 material concept archived at `assets/source_archive/physical_cards_c2/approved_c2_reference.webp`. New isolated blank generated matte card face `assets/pixel/ui/physical_cards_c2/tarot_face.webp` (520×908 with alpha, SHA-256 `c429ad5fb758d2d5b50c3eb4b0dec8b972cfc734f4d162a380b21b45e238f4aa`), only lost_purse opt-in. All four prior card illustration texture identities untouched. Original reference/source and provenance [here](../assets/source_archive/physical_cards_c2/README.md), new resource record `physical-cards-c2-pilot`; native approval pending.
+
 ## Battle · Objective & Action B
 
 [Exact selected B reference](../assets/source_archive/battle_objective_action_b/README.md), generated from original Misdeal inputs; source-only .gdignore. Runtime uses procedural native translucent plates, D311 crest region masked at runtime, existing sword glyph and live text; no new runtime artwork. No changes to arenas or characters. Native visual review pending.
