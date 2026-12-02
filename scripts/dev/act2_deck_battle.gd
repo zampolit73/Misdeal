@@ -178,7 +178,7 @@ func _spawn_unit(data: UnitData, team: int, spawn_position: Vector2, name_overri
 func _on_gart_enraged(_gart: BattleUnit) -> void:
 	# The human commander uses phase stats without Bone Warden summons,
 	# giant scale, or Act I verdict logic.
-	enemy_label.text = "ГАРТ · ЯРОСТЬ"
+	_set_enemy_label("ГАРТ · ЯРОСТЬ")
 	_set_status("Гарт в ярости — удары сильнее и чаще!")
 
 func _ready() -> void:

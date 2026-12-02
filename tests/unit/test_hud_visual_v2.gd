@@ -2,6 +2,8 @@ extends GutTest
 
 const TABLE := preload("res://scenes/table/table.tscn")
 const BATTLE := preload("res://scenes/battle/battle.tscn")
+const ROAD := preload("res://scripts/core/act2_southern_road_run.gd")
+const ROAD_BATTLE := preload("res://scripts/dev/act2_deck_battle.gd")
 const HUD := preload("res://scripts/ui/hud_visual_v2.gd")
 const MENU := preload("res://scripts/ui/system_dialog.gd")
 const SAVE := preload("res://scripts/core/run_save_service.gd")
@@ -114,8 +116,8 @@ func test_battle_solo_header_exact_guidance_and_actual_modifiers() -> void:
 	var battle := _battle("grave_crossfire")
 	await get_tree().process_frame
 	await get_tree().process_frame
-	_plate(battle.top_hud_panel, Rect2(23, 12, 837, 96))
-	_plate(battle.run_hud_panel, Rect2(873, 12, 385, 96))
+	_plate(battle.top_hud_panel, Rect2(20, 8, 774, 74))
+	_plate(battle.run_hud_panel, Rect2(802, 8, 458, 120))
 	assert_eq(battle.title_label.text, battle.encounter.title.to_upper())
 	assert_false(battle.status_label.text.begins_with(battle.encounter.title.to_upper() + " — "))
 	assert_true(battle.status_label.text.contains("два лучника") or battle.status_label.text.contains("Два лучника"))
@@ -132,12 +134,14 @@ func test_battle_solo_header_exact_guidance_and_actual_modifiers() -> void:
 	_fits(battle.run_hud_panel, modifiers)
 	for node in ["ModifierName0", "ModifierValue0", "ModifierName1", "ModifierValue1"]:
 		_fits(modifiers, modifiers.get_node(node))
-	assert_true(battle.top_hud_panel.get_node("DS3PaintedBanner").visible)
-	assert_true(battle.run_hud_panel.get_node("DS3PaintedMedallion").visible)
+	assert_false(battle.top_hud_panel.get_node("DS3PaintedBanner").visible)
+	assert_false(battle.run_hud_panel.get_node("DS3PaintedMedallion").visible)
 	assert_eq(battle.arena_visual.get_rect(), Rect2(20, 96, 1240, 478))
 	assert_eq(battle.bottom_hud_panel.position, Vector2(251, 575))
 	battle._hide_preparation_hud()
 	assert_false(modifiers.get_node("ModifierValue0").is_visible_in_tree())
+	_plate(battle.run_hud_panel, Rect2(802, 8, 458, 74))
+	assert_false(battle.run_hud_panel.get_node("ConditionRule").visible)
 
 
 func test_duo_and_trio_modifier_data_and_long_battle_status() -> void:
@@ -167,3 +171,54 @@ func test_duo_and_trio_modifier_data_and_long_battle_status() -> void:
 	assert_eq(modifiers.get_node("ModifierValue0").text, "ПОЛНОЕ ДАВЛЕНИЕ")
 	assert_false(modifiers.get_node("ModifierName1").visible)
 	assert_eq(modifiers.tooltip_text, full)
+
+
+func test_act2_screenshot_encounters_fit_real_progress_and_wave_copy() -> void:
+	for id in ["act2_pine_marks", "act2_three_stone_knocks"]:
+		RunState.reset_run()
+		RunState.choose_protagonist("ranger")
+		RunState.recruit_companion("knight", "HUD test")
+		RunState.recruit_companion("mage", "HUD test")
+		var battle := BATTLE.instantiate() as Control
+		battle.set_script(ROAD_BATTLE)
+		for card: Dictionary in ROAD.CATALOG.data:
+			if card.id == id:
+				battle.road_card = card
+				break
+		battle.road_facts = {}
+		battle.isolated_encounter_review = true
+		battle.campaign_result_callback = func(_won): pass
+		add_child_autofree(battle)
+		await get_tree().process_frame
+		assert_eq(battle.title_label.text, String(battle.road_card.title).to_upper())
+		assert_eq(battle.deal_label.text, "АКТ II · ЮЖНАЯ ДОРОГА")
+		_assert_single_line(battle.deal_label)
+		_assert_single_line(battle.title_label)
+		_assert_single_line(battle.enemy_label)
+		_fits(battle.run_hud_panel, battle.deal_label)
+		_fits(battle.run_hud_panel, battle.enemy_label)
+		battle._hide_preparation_hud()
+		_plate(battle.run_hud_panel, Rect2(802, 8, 458, 74))
+		assert_false(battle.run_hud_panel.get_rect().intersects(battle.wizard_commentary_panel.get_rect()))
+		assert_false(battle.get_node("PartyCaptionPlate").get_rect().intersects(battle.wizard_commentary_panel.get_rect()))
+		if id == "act2_three_stone_knocks":
+			assert_eq(battle.enemy_label.text, "ВОЛНА I / II · ДЕЗЕРТИРЫ")
+			battle._begin_wave_intermission()
+			assert_true(battle.wave_intermission)
+			assert_eq(battle.enemy_label.text, "ВОЛНА I / II — ОТБИТА")
+		else:
+			assert_eq(battle.enemy_label.text, "ДЕЗЕРТИРЫ")
+			battle._show_wizard_line("Ну же. Покажите мне, зачем я вас вернул.")
+		await get_tree().process_frame
+		_assert_single_line(battle.enemy_label)
+		_fits(battle.run_hud_panel, battle.enemy_label)
+		_fits(battle.wizard_commentary_panel, battle.wizard_commentary_label)
+		assert_true(battle.wizard_commentary_label.text.begins_with("ВОЛШЕБНИК:"))
+		assert_lte(battle.wizard_commentary_label.get_visible_line_count(), 2)
+		battle.queue_free()
+		await get_tree().process_frame
+
+
+func _assert_single_line(label: Label) -> void:
+	var width := label.get_theme_font("font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x
+	assert_lte(width, label.size.x, label.text)

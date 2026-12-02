@@ -1,3 +1,9 @@
+## Battle HUD · compact shared header
+
+- Reflowed the common Act I/II battle header with full-length progress and enemy/wave labels, smaller panels and no overhanging heraldry.
+- Preserved full preparation modifiers, shrank the context panel when they are hidden, improved Wizard copy fitting and contrast, and compacted live orders without losing their values or transition reasons.
+- Targeted headless GUT 9/9, including the two reported Act II encounters and actual wave-intermission presentation; D291 Battle smoke PASS. Native visual review pending.
+
 ## QA Hub 2.0 · campaign manual review
 
 - Rebuilt the F6 navigator around Act I / Act II / Shared filters, categorized search, exact Travel outcome selection, persistent selection, previous/next/replay and isolated profile.

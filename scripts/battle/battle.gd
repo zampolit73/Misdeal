@@ -201,17 +201,18 @@ func _ready() -> void:
 	title_label.text = encounter.title.to_upper()
 	HUD.fit_battle_title(title_label)
 	deal_label.text = ("АКТ II · ЮЖНАЯ ДОРОГА" if campaign_result_callback.is_valid() else "АКТ II · ПРОБНЫЙ БОЙ") if isolated_encounter_review else RunState.get_progress_text()
+	HUD.fit_battle_progress(deal_label)
 	if encounter.arena_id == "act2_golden_harvest":
-		enemy_label.text = "ДЕЗЕРТИРЫ"
+		_set_enemy_label("ВОЛНА I / II · ДЕЗЕРТИРЫ" if encounter.has_second_wave() else "ДЕЗЕРТИРЫ")
 	elif _is_boss_encounter():
-		enemy_label.text = "БОСС • ФАЗА I"
+		_set_enemy_label("БОСС • ФАЗА I")
 		title_label.add_theme_color_override("font_color", Color(1.0, 0.72, 0.42, 1.0))
 	elif _is_death_wager_encounter():
-		enemy_label.text = "СТАВКА"
+		_set_enemy_label("СТАВКА")
 	elif _is_elite_encounter():
-		enemy_label.text = "ЭЛИТА"
+		_set_enemy_label("ЭЛИТА")
 	else:
-		enemy_label.text = "ВОЛНА I / II" if encounter.has_second_wave() else "НЕЖИТЬ"
+		_set_enemy_label("ВОЛНА I / II" if encounter.has_second_wave() else "НЕЖИТЬ")
 	result_scrim.visible = false
 	result_backdrop.visible = false
 	last_deal_price_label.visible = false
@@ -807,6 +808,7 @@ func _begin_preparation_phase() -> void:
 	# D297: compact presentation only. Complete authentic modifiers stay in tooltip.
 	BATTLE_DS3_PASS.present_run_conditions(self)
 	run_condition_label.visible = not run_condition_label.text.is_empty()
+	HUD.refresh_battle_context(self)
 	var authored_hint: String = encounter.get_formation_hint(enemy_formation_variant)
 	placement_hint.text = authored_hint if not authored_hint.is_empty() else _get_placement_hint_text()
 	placement_hint.visible = true
@@ -1119,7 +1121,7 @@ func _on_boss_enraged(_unit: BattleUnit) -> void:
 		return
 
 	boss_reinforcements_spawned = true
-	enemy_label.text = "БОСС • ЯРОСТЬ"
+	_set_enemy_label("БОСС • ЯРОСТЬ")
 	var verdict := RunState.get_act1_reckoning_label()
 	_set_status("ФАЗА II — надзиратель зовёт подкрепление!")
 	if not verdict.is_empty():
@@ -1243,6 +1245,7 @@ func _hide_preparation_hud() -> void:
 	bottom_hud_panel.visible = false
 	fight_hud_panel.visible = false
 	run_condition_label.visible = false
+	HUD.refresh_battle_context(self)
 	placement_hint.visible = false
 	deployment_zone_a.visible = false
 	deployment_zone_b.visible = false
@@ -1355,6 +1358,11 @@ func _get_combat_start_wizard_line() -> String:
 		_:
 			return "Ну же. Покажите мне, зачем я вас вернул."
 
+func _set_enemy_label(value: String) -> void:
+	enemy_label.text = value
+	HUD.fit_battle_enemy(enemy_label)
+
+
 func _show_wizard_line(message: String, urgent: bool = false) -> void:
 	if message.is_empty():
 		return
@@ -1362,7 +1370,8 @@ func _show_wizard_line(message: String, urgent: bool = false) -> void:
 	wizard_commentary_panel.visible = true
 	wizard_commentary_label.visible = true
 	wizard_commentary_label.text = "ВОЛШЕБНИК: %s" % message
-	wizard_commentary_label.modulate = Color(1.0, 0.72, 0.52, 1.0) if urgent else Color(0.84, 0.68, 0.62, 1.0)
+	HUD.fit_battle_commentary(wizard_commentary_label)
+	wizard_commentary_label.modulate = Color(1.0, 0.80, 0.65, 1.0) if urgent else Color.WHITE
 	wizard_commentary_panel.modulate.a = 0.0
 	wizard_commentary_label.modulate.a = 0.0
 
@@ -1601,7 +1610,7 @@ func _begin_wave_intermission() -> void:
 	_separate_wave_survivors()
 	_separate_jack_from_heroes()
 
-	enemy_label.text = "ВОЛНА I / II — ОТБИТА"
+	_set_enemy_label("ВОЛНА I / II — ОТБИТА")
 	_set_status(encounter.wave_intermission_status)
 	placement_hint.text = encounter.second_wave_hint
 	placement_hint.visible = true
@@ -1656,7 +1665,7 @@ func _start_second_wave() -> void:
 			enemy_name = encounter.second_wave_names[index]
 		_spawn_unit(enemy_data, 1, encounter.second_wave_positions[index], enemy_name)
 
-	enemy_label.text = "ВОЛНА II / II"
+	_set_enemy_label("ВОЛНА II / II")
 	_set_status(encounter.wave_two_status)
 	battle_backdrop.call("start_living_wave_two")
 	await _play_combat_intro("ВОЛНА II")

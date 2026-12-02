@@ -16,7 +16,7 @@ Use `scripts/ui/wizard_archive_visual_v3.gd` with the local `wizard_archive_grad
 
 ## HUD Visual V2
 
-Use `scripts/ui/hud_visual_v2.gd` and the shared alpha-contoured `SystemDialog.plate_style`. At 1280×720: Table statistics (312,13,656,54), expanding upward to (312,0,656,67) for conditions; Wizard (336,66,608,40). Five 13/24 pt label/value groups, gold/bone hierarchy, thin rules, 16 pt italic live dialogue with fit and overflow tooltip. Battle encounter/status (23,12,837,96), progress/modifiers (873,12,385,96); 26 pt encounter, 17 pt guidance, 23 pt progress, 14–15 pt modifier hierarchy. Keep actual banner, medallion, team labels and conditional data; extra conditions summarized only in visible space, always available in the full modifier tooltip. Keep existing card/arena/planner geometry and input behavior. [Approved references](../assets/source_archive/hud_visual_v2/README.md).
+Use `scripts/ui/hud_visual_v2.gd` and the shared alpha-contoured `SystemDialog.plate_style`. At 1280×720: Table statistics (312,13,656,54), expanding upward to (312,0,656,67) for conditions; Wizard (336,66,608,40). Five 13/24 pt label/value groups, gold/bone hierarchy, thin rules, 16 pt italic live dialogue with fit and overflow tooltip. Battle shared compact header: encounter/status (20,8,774,74), progress/enemy or wave (802,8,458,74), expands to height 120 only while preparation modifiers are visible. 24 pt encounter, 16 pt guidance, 21 pt progress, 16 pt enemy/phase; fit actual localized values after assignment. Preserve banner/medallion source art but hide the large decorations. Quiet bronze/charcoal party caption (20,88,188,30) and Wizard (218,88,576,40), 15 pt italic dialogue with two-line fit/overflow tooltip. Extra conditions summarized only in visible space, always available in the full modifier tooltip. Native review of compact layout pending. Keep existing card/arena/planner geometry and input behavior. [Approved references](../assets/source_archive/hud_visual_v2/README.md).
 
 ## Combat Intro Visual V1
 
@@ -68,7 +68,7 @@ Use the supplied panel and layout at 1280×720. Put bone text on dark surfaces a
 
 ## Combat HUD Visual V1
 
-A passive bronze and charcoal panel at (838,156), width 414, height 48/72/96 for actual living heroes. Reuse V4 role emblems, compact red title plaque and bone serif copy; Roman stage, tactic and right-aligned time remain separate real labels. The 2.7-second transition strip follows the last row. Keep the original arena and all other Battle DS3/V4 components intact. [Reference](qa/combat_hud_v1/README.md).
+Compact shared-header revision: a passive bronze and charcoal panel at (900,88), width 360, height 48/69/90 for actual living heroes. Reuse V4 role emblems, a quiet integrated caption and bone serif copy; Roman stage, tactic and right-aligned time remain separate real labels. The 2.7-second transition strip follows the last row. Keep the original arena and all other Battle DS3/V4 components intact. [Reference](qa/combat_hud_v1/README.md).
 
 ## Camp Rest Visual V2
 

@@ -48,11 +48,15 @@ func _check() -> void:
 		# duplicate the approved painted frame. Verify the artwork nodes too.
 		var wizard_plaque := plate.get_node_or_null("D307WizardArt") as Control
 		var plate_style := plate.get_theme_stylebox("panel")
-		var header_panel: bool = path == "TopHudPanel" or path == "RunHudPanel"
-		if header_panel:
+		var header_panel: bool = path in ["TopHudPanel", "RunHudPanel", "WizardCommentaryPanel"]
+		if header_panel and path != "WizardCommentaryPanel":
 			var menu := preload("res://scripts/ui/system_dialog.gd")
 			if not (plate_style is StyleBoxTexture) or plate_style.texture != menu.plate_style(menu.SECONDARY).texture:
 				_fail("HUD V2 header must use the approved menu material")
+				return
+		elif path == "WizardCommentaryPanel":
+			if not (plate_style is StyleBoxFlat) or plate_style.border_width_left != 1:
+				_fail("Compact Wizard commentary must use the quiet bronze plate")
 				return
 		elif wizard_plaque != null:
 			if not (plate_style is StyleBoxEmpty):
@@ -95,9 +99,12 @@ func _check() -> void:
 		if scene.get_node_or_null(old_path) != null:
 			_fail("D299 stale vector artwork overlaps approved painted fragment: " + old_path)
 			return
+	for hidden_path in ["TopHudPanel/DS3PaintedBanner", "RunHudPanel/DS3PaintedMedallion"]:
+		var decor := scene.get_node_or_null(hidden_path) as TextureRect
+		if decor == null or decor.visible:
+			_fail("Legacy header ornament must remain available but hidden: " + hidden_path)
+			return
 	var painted := {
-		"TopHudPanel/DS3PaintedBanner": Vector2(96, 165),
-		"RunHudPanel/DS3PaintedMedallion": Vector2(62, 82),
 		"BottomHudPanel/DS3PaintedCandles": Vector2(51, 150),
 		"FightHudPanel/DS3PaintedWaxRibbon": Vector2(73, 157),
 		"BottomHudPanel/DS3CommandPlate": Vector2(691, 133),
@@ -166,8 +173,8 @@ func _check() -> void:
 				_fail("D304 duplicate old SVG/painted fragment overlaps approved module: " + art_path)
 				return
 	var header := scene.get_node("Title") as Label
-	if header.position.x < 100.0 or header.size.x < 730.0:
-		_fail("D298 header title no longer clears physical red hanging banner")
+	if header.position.x != 35.0 or header.size.x < 730.0:
+		_fail("Compact header title misses its enlarged text well")
 		return
 	var hint_label := scene.get_node("PlacementHint") as Label
 	if hint_label.position != Vector2(30, 580) or hint_label.size.x > 215.0:
@@ -175,7 +182,7 @@ func _check() -> void:
 		return
 	var run_plate := scene.get_node("RunHudPanel") as Panel
 	var run_modifiers := scene.get_node("RunConditionLabel") as Label
-	if run_plate.position != Vector2(873, 12) or run_plate.size != Vector2(385, 96):
+	if run_plate.position != Vector2(802, 8) or run_plate.size != Vector2(458, 120):
 		_fail("D297 right progress panel does not leave room for modifiers")
 		return
 	var first := run_modifiers.get_node("ModifierValue0") as Label
@@ -197,7 +204,7 @@ func _check() -> void:
 	var fight_plate := scene.get_node("FightHudPanel") as Panel
 	var objective := scene.get_node("SideObjectivePanel") as Panel
 	var fight_action := scene.get_node("FightButton") as Button
-	if top.size != Vector2(837, 96) or top.position != Vector2(23, 12) or commands.position != Vector2(251, 575):
+	if top.size != Vector2(774, 74) or top.position != Vector2(20, 8) or commands.position != Vector2(251, 575):
 		_fail("D295 slim title / centered command geometry wrong")
 		return
 	if commands.size != Vector2(691, 133) or fight_plate.position != Vector2(949, 575) or fight_action.position != Vector2(964, 619):
@@ -247,7 +254,7 @@ func _check() -> void:
 			if not button.has_theme_stylebox_override(style_name):
 				_fail("DS3 tactical state missing: " + path + " " + style_name)
 				return
-	if scene.get_node_or_null("TopHudPanel/EncounterKicker") == null or scene.get_node_or_null("RunHudPanel/ProgressRule") == null:
+	if scene.get_node_or_null("TopHudPanel/HeaderRule") == null or scene.get_node_or_null("RunHudPanel/ProgressRule") == null:
 		_fail("HUD V2 encounter/progress hierarchy missing")
 		return
 	var hint := scene.get_node("PlacementHint") as Label

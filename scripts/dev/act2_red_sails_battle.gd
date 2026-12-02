@@ -25,7 +25,7 @@ func _ready() -> void:
 	var is_receipt: bool = encounter.encounter_id == RULES.RECEIPT
 	var plate_name := "crossing" if is_receipt else "market"
 	battle_backdrop.texture = load("res://assets/pixel/act2_red_sails/%s.webp" % plate_name)
-	enemy_label.text = "ЛЮДИ ПЕРЕПРАВЫ" if is_receipt else "ЛЮДИ РЫНКА"
+	_set_enemy_label("ЛЮДИ ПЕРЕПРАВЫ" if is_receipt else "ЛЮДИ РЫНКА")
 	if not is_receipt:
 		_add_market_screen()
 		return

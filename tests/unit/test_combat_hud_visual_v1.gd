@@ -11,11 +11,11 @@ func test_hud_geometry_emblems_and_empty_rows() -> void:
 	var hud := HUD.new()
 	add_child_autofree(hud)
 	hud.build()
-	assert_eq(hud.position, Vector2(838, 156))
+	assert_eq(hud.position, Vector2(900, 88))
 	assert_false(hud.visible)
 	assert_eq(hud.mouse_filter, Control.MOUSE_FILTER_IGNORE)
-	assert_true(hud.get_theme_stylebox("panel") is StyleBoxTexture)
-	assert_eq(hud.get_theme_stylebox("panel").texture.get_size(), Vector2(377, 249))
+	assert_true(hud.get_theme_stylebox("panel") is StyleBoxFlat)
+	assert_eq(hud.get_theme_stylebox("panel").border_width_left, 1)
 	var entries: Array[Dictionary] = [
 		_row("knight", "Рыцарь", "II", "Оборона", "1.8 с"),
 		_row("ranger", "Следопыт", "I", "Охота", "5.8 с"),
@@ -23,7 +23,7 @@ func test_hud_geometry_emblems_and_empty_rows() -> void:
 	]
 	hud.show()
 	hud.present_rows(entries)
-	assert_eq(hud.size, Vector2(414, 96))
+	assert_eq(hud.size, Vector2(360, 90))
 	for index in entries.size():
 		var row: Control = hud.get_node("OrderRow%d" % (index + 1))
 		assert_true(row.visible)
@@ -40,7 +40,7 @@ func test_hud_geometry_emblems_and_empty_rows() -> void:
 	assert_false(hud.get_node("OrderRow3/RowRule").visible)
 	entries.remove_at(1)
 	hud.present_rows(entries)
-	assert_eq(hud.size.y, 72.0)
+	assert_eq(hud.size.y, 69.0)
 	assert_eq(hud.get_node("OrderRow2/RoleEmblem").get_meta("role"), "mage")
 	assert_false(hud.get_node("OrderRow3").visible)
 	entries.remove_at(0)
@@ -111,7 +111,7 @@ func test_live_campaign_reads_executors_and_transition_notice() -> void:
 	ui.update_live(0.0)
 	assert_false(hud.get_node("OrderRow3").visible)
 	assert_eq(hud.get_node("OrderRow2/Hero").text, "Маг")
-	assert_eq(hud.size.y, 72.0)
+	assert_eq(hud.size.y, 69.0)
 	battle.combat_live = false
 	ui.update_live(0.0)
 	assert_false(hud.visible, "No HUD during a wave break")

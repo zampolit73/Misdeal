@@ -13,9 +13,15 @@ const BENEFIT := Color("c4d5a6")
 const TABLE_STATS := Rect2(312, 13, 656, 54)
 const TABLE_WIZARD := Rect2(336, 66, 608, 40)
 const WIZARD_COPY := Rect2(471, 70, 453, 32)
-const BATTLE_STATUS := Rect2(105, 69, 732, 31)
-const BATTLE_TITLE := Rect2(105, 32, 732, 31)
-const BATTLE_CONDITIONS := Rect2(949, 47, 290, 51)
+const BATTLE_HEADER := Rect2(20, 8, 774, 74)
+const BATTLE_CONTEXT := Rect2(802, 8, 458, 74)
+const BATTLE_TITLE := Rect2(35, 12, 744, 30)
+const BATTLE_STATUS := Rect2(35, 44, 744, 34)
+const BATTLE_PROGRESS := Rect2(816, 12, 430, 28)
+const BATTLE_ENEMY := Rect2(816, 41, 430, 28)
+const BATTLE_CONDITIONS := Rect2(816, 72, 430, 51)
+const BATTLE_WIZARD := Rect2(218, 88, 576, 40)
+const BATTLE_WIZARD_COPY := Rect2(227, 91, 558, 34)
 const METRIC_NAMES := ["КАРТА", "ЗОЛОТО", "ОТРЯД", "РАЗВИТИЕ", "РЕЛИКВИИ"]
 
 static var _bold: SystemFont
@@ -91,22 +97,16 @@ static func fit_wizard_line(label: Label) -> void:
 static func apply_battle(scene: Control) -> void:
 	var top := scene.get_node("TopHudPanel") as Panel
 	var run := scene.get_node("RunHudPanel") as Panel
-	_style_plate(top, Rect2(23, 12, 837, 96), "DS3PaintedBanner")
-	_style_plate(run, Rect2(873, 12, 385, 96), "DS3PaintedMedallion")
-	var banner := top.get_node_or_null("DS3PaintedBanner") as TextureRect
-	if banner != null:
-		_place(banner, Rect2(-24, -15, 96, 165))
-	var medallion := run.get_node_or_null("DS3PaintedMedallion") as TextureRect
-	if medallion != null:
-		_place(medallion, Rect2(4, 7, 62, 82))
-	_make_label(top, "EncounterKicker", "СТОЛКНОВЕНИЕ", Rect2(82, 7, 732, 15), 12, MUTED, false, HORIZONTAL_ALIGNMENT_LEFT)
-	_rule(top, "HeaderRule", Rect2(82, 53, 732, 1))
-	_rule(run, "ProgressRule", Rect2(76, 33, 290, 1))
+	# Both acts use the same compact material frame. The legacy heraldry
+	# stays in the asset library, not over the live battlefield.
+	_style_plate(top, BATTLE_HEADER)
+	_style_plate(run, BATTLE_CONTEXT)
+	_rule(top, "HeaderRule", Rect2(15, 34, 744, 1))
+	_rule(run, "ProgressRule", Rect2(14, 31, 430, 1))
+	_rule(run, "ConditionRule", Rect2(14, 62, 430, 1))
 	fit_battle_title(scene.get_node("Title") as Label)
 	fit_battle_status(scene.get_node("Status") as Label)
-	var deal := scene.get_node("DealLabel") as Label
-	_style_text(deal, 23, GOLD, _font(true), HORIZONTAL_ALIGNMENT_CENTER)
-	_fit_single(deal, Rect2(949, 17, 286, 28), 23, 16)
+	fit_battle_progress(scene.get_node("DealLabel") as Label)
 	var condition := scene.get_node("RunConditionLabel") as Label
 	_style_text(condition, 12, COPY, _font(), HORIZONTAL_ALIGNMENT_LEFT)
 	_place(condition, BATTLE_CONDITIONS)
@@ -115,27 +115,74 @@ static func apply_battle(scene: Control) -> void:
 	for index in range(2):
 		_make_label(condition, "ModifierName%d" % index, "", Rect2(0, 0, 1, 1), 14, GOLD, true, HORIZONTAL_ALIGNMENT_LEFT)
 		_make_label(condition, "ModifierValue%d" % index, "", Rect2(0, 0, 1, 1), 15, COPY, false, HORIZONTAL_ALIGNMENT_LEFT)
-	_make_label(condition, "MoreModifiers", "", Rect2(0, 34, 290, 16), 12, MUTED, false, HORIZONTAL_ALIGNMENT_LEFT).hide()
+	_make_label(condition, "MoreModifiers", "", Rect2(0, 34, 430, 16), 12, MUTED, false, HORIZONTAL_ALIGNMENT_LEFT).hide()
 	for label_name in ["PartyLabel", "EnemyLabel"]:
 		var caption := scene.get_node(label_name) as Label
 		var old := caption.get_node_or_null("DS3SideDivider") as CanvasItem
 		if old != null:
 			old.hide()
-		var x := 101.0 if label_name == "PartyLabel" else 1066.0
-		var width := 194.0 if label_name == "PartyLabel" else 208.0
-		_style_text(caption, 16, GOLD, _font(true), HORIZONTAL_ALIGNMENT_CENTER)
-		_fit_single(caption, Rect2(x, 113, width, 25), 16, 12)
-		_rule(caption, "SideRuleV2", Rect2((width - 124.0) * 0.5, 26, 124, 1))
+	var party := scene.get_node("PartyLabel") as Label
+	_style_text(party, 15, GOLD, _font(true), HORIZONTAL_ALIGNMENT_CENTER)
+	_fit_single(party, Rect2(28, 90, 172, 26), 15, 12)
+	var party_plate := Panel.new()
+	party_plate.name = "PartyCaptionPlate"
+	party_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	party_plate.add_theme_stylebox_override("panel", quiet_plate())
+	scene.add_child(party_plate)
+	scene.move_child(party_plate, party.get_index())
+	_place(party_plate, Rect2(20, 88, 188, 30))
+	fit_battle_enemy(scene.get_node("EnemyLabel") as Label)
+	var wizard := scene.get_node("WizardCommentaryPanel") as Panel
+	_style_plate(wizard, BATTLE_WIZARD)
+	wizard.add_theme_stylebox_override("panel", quiet_plate())
+	fit_battle_commentary(scene.get_node("WizardCommentary") as Label)
+	refresh_battle_context(scene)
+
+
+static func refresh_battle_context(scene: Control) -> void:
+	var run := scene.get_node("RunHudPanel") as Panel
+	var condition := scene.get_node("RunConditionLabel") as Label
+	var bounds := BATTLE_CONTEXT
+	if condition.visible:
+		bounds.size.y = 120.0
+	_place(run, bounds)
+	run.get_node("ConditionRule").visible = condition.visible
 
 
 static func fit_battle_title(label: Label) -> void:
-	_style_text(label, 26, GOLD, _font(true), HORIZONTAL_ALIGNMENT_LEFT)
-	_fit_single(label, BATTLE_TITLE, 26, 17)
+	_style_text(label, 24, GOLD, _font(true), HORIZONTAL_ALIGNMENT_LEFT)
+	_fit_single(label, BATTLE_TITLE, 24, 17)
 
 
 static func fit_battle_status(label: Label) -> void:
-	_style_text(label, 17, COPY, _font(), HORIZONTAL_ALIGNMENT_LEFT)
-	_fit_copy(label, BATTLE_STATUS, 17, 13, 2, COPY)
+	_style_text(label, 16, COPY, _font(), HORIZONTAL_ALIGNMENT_LEFT)
+	_fit_copy(label, BATTLE_STATUS, 16, 12, 2, COPY)
+
+
+static func fit_battle_progress(label: Label) -> void:
+	_style_text(label, 21, GOLD, _font(true), HORIZONTAL_ALIGNMENT_CENTER)
+	_fit_single(label, BATTLE_PROGRESS, 21, 16)
+
+
+static func fit_battle_enemy(label: Label) -> void:
+	_style_text(label, 16, BONE, _font(true), HORIZONTAL_ALIGNMENT_CENTER)
+	_fit_single(label, BATTLE_ENEMY, 16, 12)
+
+
+static func fit_battle_commentary(label: Label) -> void:
+	_style_text(label, 15, COPY, _font(false, true), HORIZONTAL_ALIGNMENT_CENTER)
+	_fit_copy(label, BATTLE_WIZARD_COPY, 15, 12, 2, COPY)
+
+
+static func quiet_plate() -> StyleBoxFlat:
+	var plate := StyleBoxFlat.new()
+	plate.bg_color = Color(0.075, 0.055, 0.047, 0.94)
+	plate.border_color = Color("8a6849")
+	plate.set_border_width_all(1)
+	plate.set_corner_radius_all(2)
+	plate.shadow_color = Color(0, 0, 0, 0.5)
+	plate.shadow_size = 2
+	return plate
 
 
 static func strip_duplicate_prefix(value: String, encounter_title: String) -> String:
@@ -168,17 +215,17 @@ static func present_modifiers(scene: Control, full_text: String) -> void:
 		var parts := lines[index].split(" • ", false, 1)
 		name.text = parts[0].replace("ДАВЛЕНИЕ ВРАГОВ", "ВРАГИ")
 		value.text = parts[1].replace(" • ", " · ").replace(" -", " −") if parts.size() > 1 else ""
-		var name_width := 96.0 if name.text.begins_with("ОТРЯД") else 53.0 if index == 1 else 46.0
+		var name_width := 110.0 if name.text.begins_with("ОТРЯД") else 62.0
 		var row_height := 17.0 if extra > 0 else 23.0
 		var y := index * row_height + 1
 		_fit_single(name, Rect2(0, y, name_width, row_height), 14, 11)
-		_fit_single(value, Rect2(name_width, y, 290 - name_width, row_height), 15 if extra == 0 else 14, 11)
+		_fit_single(value, Rect2(name_width, y, BATTLE_CONDITIONS.size.x - name_width, row_height), 15 if extra == 0 else 14, 11)
 		value.add_theme_color_override("font_color", BENEFIT if index == 0 else COPY)
 		name.add_theme_color_override("font_color", GOLD if index == 0 else MUTED)
 	var more := condition.get_node("MoreModifiers") as Label
 	more.visible = extra > 0
 	more.text = "+%d УСЛОВИЙ · ПОДРОБНОСТИ ПРИ НАВЕДЕНИИ" % extra
-	_fit_single(more, Rect2(0, base_count * 17 + 1, 290, 16), 12, 10)
+	_fit_single(more, Rect2(0, base_count * 17 + 1, BATTLE_CONDITIONS.size.x, 16), 12, 10)
 	condition.tooltip_text = full_text
 
 
