@@ -762,7 +762,7 @@ func _on_offer_button_focus_exited(button: Button) -> void:
 
 func _offer_pointer_tilt(button: Button) -> float:
 	var ratio := clampf(button.get_local_mouse_position().x / maxf(1.0, button.size.x), 0.0, 1.0)
-	return (ratio - 0.5) * 0.026
+	return (ratio - 0.5) * UNIFIED.PHYSICAL_TILT_MAX * 2.0
 
 
 # Separate lean from the deal/height/scale tween so mouse movement never
@@ -801,8 +801,8 @@ func _animate_card_hover(button: Button, raised: bool) -> void:
 	tween.set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	if raised:
 		button.z_index = 20
-		tween.tween_property(button, "position", rest_position + Vector2(0.0, -8.0), 0.16)
-		tween.tween_property(button, "scale", Vector2(1.018, 1.018), 0.16)
+		tween.tween_property(button, "position", rest_position + Vector2(0.0, -10.0), 0.16)
+		tween.tween_property(button, "scale", Vector2.ONE * UNIFIED.PHYSICAL_HOVER_SCALE, 0.16)
 	else:
 		button.z_index = 2
 		tween.tween_property(button, "position", rest_position, 0.16)

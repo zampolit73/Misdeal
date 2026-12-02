@@ -1,3 +1,7 @@
+## Physical Cards C · material depth 1.5 (3 декабря 2026)
+
+По запросу игрока углубляем физическое ощущение, не меняем одобренный bronze face, пропорции, illustration IDs, copy или игровые действия. В 2D выделять срез реального alpha-контура тремя тёплыми слоями, а не отдельной декоративной рамкой. Runtime маски общие и создаются из копии текстуры. Hover/press меняют видимую толщину согласованно с тенью; независимый lean, прежние скрытые лица, стабильные hitboxes shared choice cards и authored Table deal сохраняются. Native acceptance по фактическим кадрам остаётся обязательной; без перехода на 3D и новых ассетов в этом pass.
+
 ## Physical Cards C · user bronze face 1.4 (3 декабря 2026)
 
 Уточнение игрока supersedes provisional C2 material: использовать присланную тёмную текстуру с потёртой бронзовой кромкой, тонким орнаментом и скруглёнными углами именно как общий лицевой blank для открытых карт, не рубашку закрытой колоды. Не перерисовывать и не заменять индивидуальные арты. Сохранять исходный рисунок в lossless source archive, runtime crop/resize 520×908 для сохранения geometry/контракта, прежний C2 для rollback. Closed CARD_BACK/UNKNOWN, live semantic copy, hover/press/shadow 1.3 и правила прежние. Native acceptance и коммерческий rights review отдельно. [Источник](../assets/source_archive/physical_cards_c14/README.md).

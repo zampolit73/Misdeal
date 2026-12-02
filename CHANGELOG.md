@@ -1,3 +1,9 @@
+## 2026-12-03 — Physical Cards C 1.5 / material depth
+
+- Keep the exact player-supplied bronze face. Add a visible three-ply paper cut following its actual alpha silhouette, with upper/left focus light instead of a second frame.
+- Synchronize exposed material thickness with contact/raised/pressed shadow; increase restrained lift and independent lean. Preserve original visual dimensions, art, semantics, hidden faces and gameplay.
+- Godot 4.7.2: 47/47 GUT (3414), D274/D289/D315/D316 PASS, II 1859/1859. Previous native regression green; new framebuffer and player acceptance pending.
+
 ## 2026-12-03 — Physical Cards C 1.4 / user bronze face
 
 - Switch common open-card face in both acts to the player's exact supplied matte-black and worn-bronze surface; lossless technical derivative with unchanged 520×908 contract. Retain earlier C2 and closed/unknown backs; no individual art, text, behavior, rules or geometry changes.

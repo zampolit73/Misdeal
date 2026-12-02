@@ -256,7 +256,7 @@ static func _mini(host: Control, art: TextureRect, title_plate: ColorRect, title
 static func set_mini_revealed(host: Control, revealed: bool, sidebar: bool = false) -> void:
     var frame := host.get_node_or_null("DS3SidebarFrame" if sidebar else "DS3CardFrame") as TextureRect
     if frame != null:
-        frame.texture = UNIFIED.face(UNIFIED.MINI_SPLIT, not revealed)
+        UNIFIED.set_face_texture(frame, UNIFIED.face(UNIFIED.MINI_SPLIT, not revealed))
     var well := host.get_node_or_null("DS3SidebarArtWell" if sidebar else "DS3ArtWell") as Panel
     if well != null:
         well.visible = revealed

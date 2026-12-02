@@ -127,27 +127,32 @@ func _verify() -> void:
 	var stock := physical_card.get_node("DS3CardFrame/PaperStock") as Panel
 	var stock_style := stock.get_theme_stylebox("panel") as StyleBoxFlat
 	var rest_shadow := stock_style.shadow_size
+	var cut := physical_card.get_node("DS3CardFrame/PaperCut/EndGrain") as TextureRect
+	var rest_cut := cut.position
+	if not cut.is_visible_in_tree() or rest_cut.x <= 0.0 or rest_cut.y <= 0.0:
+		_fail("Physical Cards C stock cut missing at rest")
+		return
 	physical_card.mouse_entered.emit()
 	var lift_tween: Tween = table.card_motion_tweens[physical_card.name]
 	for i in 8:
-		table._animate_offer_lean(physical_card, lerpf(-0.013, 0.013, float(i) / 7.0))
+		table._animate_offer_lean(physical_card, lerpf(-0.026, 0.026, float(i) / 7.0))
 		if table.card_motion_tweens[physical_card.name] != lift_tween:
 			_fail("Pointer motion restarted Table elevation")
 			return
 		await create_timer(0.025).timeout
-	if physical_card.z_index != 20 or physical_card.position.y > home_position.y - 7.0 or physical_card.scale.x < 1.01 or stock_style.shadow_size <= rest_shadow:
+	if physical_card.z_index != 20 or physical_card.position.y > home_position.y - 7.0 or physical_card.scale.x < 1.01 or stock_style.shadow_size <= rest_shadow or cut.position.y <= rest_cut.y:
 		_fail("Physical Cards C hover lift/scale/shadow did not engage")
 		return
 	physical_card.button_down.emit()
 	await create_timer(0.12).timeout
-	if not is_equal_approx(physical_card.scale.x, 1.004) or not is_equal_approx(physical_card.position.y, home_position.y - 6.0) or stock_style.shadow_size >= rest_shadow:
+	if not is_equal_approx(physical_card.scale.x, 1.004) or not is_equal_approx(physical_card.position.y, home_position.y - 6.0) or stock_style.shadow_size >= rest_shadow or cut.position.y >= rest_cut.y or cut.position.y <= 0.0:
 		_fail("Physical Cards C press did not compress the card/shadow")
 		return
 	physical_card.button_up.emit()
 	await create_timer(0.20).timeout
 	physical_card.mouse_exited.emit()
 	await create_timer(0.20).timeout
-	if physical_card.position != home_position or physical_card.rotation != home_rotation or physical_card.scale != Vector2.ONE or physical_card.z_index != 2 or stock_style.shadow_size != rest_shadow:
+	if physical_card.position != home_position or physical_card.rotation != home_rotation or physical_card.scale != Vector2.ONE or physical_card.z_index != 2 or stock_style.shadow_size != rest_shadow or cut.position != rest_cut:
 		_fail("Physical Cards C did not restore the original Table pose")
 		return
 	var save = (load("res://scripts/core/run_save_service.gd") as Script).instance()

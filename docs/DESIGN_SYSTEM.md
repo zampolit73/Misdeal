@@ -1,3 +1,7 @@
+## Physical Cards C · material depth 1.5 (3 December 2026)
+
+Keep the exact 1.4 bronze face. `PaperStock` retains the existing contact shadow; `PaperCut` is three alpha-matched colored plies behind the face: dark end grain #30221a, muted core #8b6844, face seam #493428. At width 260 the nominal displacement is (1.7, 3.2) px, scaled by width; core and seam use .74 and .42, respectively. Raise/press interpolate displacement with the existing shadow tween. The light mask follows the actual upper/left contour on hover/focus, not an inner printed or geometric frame. Shared 9 px lift (Table 10), 1.022 hover scale and independent ±0.026 rad lean. Retain art/copy, card dimensions, input regions and authored dealing. Closed/unknown faces do not receive the new cut or edge light. No new asset or 3D dependency. Native approval pending.
+
 ## Physical Cards C · user bronze face 1.4 (3 December 2026)
 
 The project owner supplied the exact earlier dark card surface: quiet thin bronze inner line, worn rounded cut and matte charcoal grain. Shared open face is now `assets/pixel/ui/physical_cards_c2/bronze_face.webp` 520×908 lossless; this supersedes the ornate provisional C2 material, not the 1.3 behavior. Keep all existing card rectangles, art regions, typography, semantics, motion and CTA. Closed moon-seal back and unknown resource are unchanged. Old C2 is retained as rollback. [Source](../assets/source_archive/physical_cards_c14/README.md); native visual review pending.

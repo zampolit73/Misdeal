@@ -109,10 +109,12 @@ func test_future_and_empty_held_miniatures_do_not_reveal_art() -> void:
 	for slot in spread.slot_panels:
 		assert_null(slot.get_node("Art").texture)
 		assert_eq(slot.get_node("DS3CardFrame").texture, SKIN.face(SKIN.MINI_SPLIT, true))
+		assert_false(slot.get_node("DS3CardFrame/PaperCut").visible, "Unknown cards retain the old silhouette")
 	assert_eq(spread.get_node("Frame/HeldPanel/DS3SidebarFrame").texture, SKIN.face(SKIN.MINI_SPLIT, true))
 	assert_false(spread.boss_panel.visible)
 	assert_false(spread.get_node("Frame/HeldPanel/DS3SidebarArtWell").visible)
 	assert_eq(spread.get_node("Frame/DiscardPanel/CardLayer/DS3SidebarFrame").texture, SKIN.CARD_BACK)
+	assert_false(spread.get_node("Frame/DiscardPanel/CardLayer/DS3SidebarFrame/PaperCut").visible)
 	assert_null(spread.get_node("Frame/DiscardPanel/CardLayer/Art").texture)
 	for slot in spread.slot_panels:
 		assert_false(slot.get_node("DS3ArtWell").visible)
@@ -167,6 +169,7 @@ func test_c2_copy_contrast_and_semantic_colors_on_actual_face() -> void:
 	var title := spread.slot_panels[0].get_node("CardTitle") as Label
 	assert_eq(title.get_theme_color("font_color"), SKIN.GOLD)
 	assert_eq(spread.slot_panels[0].get_node("DS3CardFrame").texture, SKIN.FRAME)
+	assert_true(spread.slot_panels[0].get_node("DS3CardFrame/PaperCut").visible)
 
 func test_protagonist_cards_share_c2_stock_and_stable_click_area() -> void:
 	RunState.reset_run()
@@ -242,6 +245,8 @@ func test_continuous_pointer_motion_only_retargets_lean_and_shadow_tracks_contac
 	var stock := frame.get_node("PaperStock") as Panel
 	var style := stock.get_theme_stylebox("panel") as StyleBoxFlat
 	var rest_shadow := style.shadow_size
+	var cut := frame.get_node("PaperCut/EndGrain") as TextureRect
+	var rest_cut := cut.position
 	var hitbox := button.get_global_rect()
 	SKIN.animate_physical_layers(button, layers, true, false, -SKIN.PHYSICAL_TILT_MAX)
 	var elevation_tween: Tween = button.get_meta("physical_card_feedback")
@@ -255,17 +260,57 @@ func test_continuous_pointer_motion_only_retargets_lean_and_shadow_tracks_contac
 		await get_tree().create_timer(0.025).timeout
 	assert_almost_eq(frame.position.y, -SKIN.PHYSICAL_LIFT, 0.1)
 	assert_eq(style.shadow_size, 12)
+	assert_gt(cut.position.y, rest_cut.y, "Lift reveals more of the real cut")
 	assert_eq(stock.get_theme_stylebox("panel"), style, "Reuse one stock style")
 	await get_tree().create_timer(0.12).timeout
 	assert_almost_eq(frame.rotation, SKIN.PHYSICAL_TILT_MAX, 0.001)
 	SKIN.animate_physical_layers(button, layers, false, true)
 	await get_tree().create_timer(0.12).timeout
 	assert_eq(style.shadow_size, 3, "Pressed card makes a tight contact shadow")
+	assert_lt(cut.position.y, rest_cut.y)
+	assert_gt(cut.position.y, 0.0, "Stock remains solid when pressed")
 	assert_almost_eq(frame.position.y, SKIN.PHYSICAL_PRESS_SINK, 0.1)
 	assert_eq(button.get_global_rect(), hitbox)
 	SKIN.reset_physical_layers(button, layers)
 	assert_eq(style.shadow_size, rest_shadow)
+	assert_eq(cut.position, rest_cut)
 	assert_eq(frame.position, Vector2.ZERO)
 	assert_eq(frame.rotation, 0.0)
 	assert_eq(frame.scale, Vector2.ONE)
+	assert_eq(button.get_global_rect(), hitbox)
+
+
+func test_open_card_cut_uses_face_silhouette_not_a_second_rectangle() -> void:
+	var button := Button.new()
+	add_child_autofree(button)
+	button.size = Vector2(260, 454)
+	var hitbox := button.get_global_rect()
+	var frame := SKIN.mount(button, Rect2(Vector2.ZERO, button.size))
+	var paper := frame.get_node("PaperCut") as Control
+	var bottom := paper.get_node("EndGrain") as TextureRect
+	var core := paper.get_node("PaperCore") as TextureRect
+	var seam := paper.get_node("FaceSeam") as TextureRect
+	assert_eq(SKIN.FRAME.get_image().get_size(), Vector2i(520, 908), "Deriving masks cannot resize approved art")
+	assert_eq(frame.texture, SKIN.FRAME)
+	assert_true(paper.show_behind_parent)
+	assert_eq(bottom.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	assert_eq(core.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	assert_eq(seam.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	assert_eq(bottom.size, frame.size)
+	assert_eq(bottom.texture, core.texture)
+	assert_eq(core.texture, seam.texture)
+	assert_gt(bottom.position.y, core.position.y)
+	assert_gt(core.position.y, seam.position.y)
+	assert_gt(bottom.position.y + bottom.size.y, frame.size.y, "Actual cut is exposed below the face")
+	assert_gt(bottom.position.x + bottom.size.x, frame.size.x, "Actual cut is exposed on the side")
+	var alpha := bottom.texture.get_image()
+	assert_lt(alpha.get_pixel(0, 0).a, 0.1, "Rounded transparent corner, not a solid box")
+	assert_gt(alpha.get_pixel(130, 227).a, 0.99)
+	var focus := frame.get_node("PaperFocus") as TextureRect
+	var light := focus.texture.get_image()
+	assert_lt(light.get_pixel(130, 227).a, 0.05, "No glow over art/copy")
+	SKIN.set_face_texture(frame, SKIN.UNKNOWN)
+	assert_false(paper.visible)
+	SKIN.set_face_texture(frame, SKIN.FRAME)
+	assert_true(paper.visible)
 	assert_eq(button.get_global_rect(), hitbox)

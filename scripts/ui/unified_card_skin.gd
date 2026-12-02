@@ -16,11 +16,11 @@ const MUTED := Color("#c7b69b")
 const STONE := Color("#161211")
 const SPLIT := 0.45
 const MINI_SPLIT := 0.72
-const PHYSICAL_LIFT := 7.0
-const PHYSICAL_HOVER_SCALE := 1.018
+const PHYSICAL_LIFT := 9.0
+const PHYSICAL_HOVER_SCALE := 1.022
 const PHYSICAL_PRESS_SCALE := 0.986
 const PHYSICAL_PRESS_SINK := 2.0
-const PHYSICAL_TILT_MAX := 0.014
+const PHYSICAL_TILT_MAX := 0.026
 const PHYSICAL_HOVER_TIME := 0.16
 const PHYSICAL_PRESS_TIME := 0.08
 const PHYSICAL_TILT_TIME := 0.10
@@ -28,6 +28,8 @@ const PHYSICAL_Z_INDEX := 20
 
 static var _fonts: Dictionary = {}
 static var _buttons: Dictionary = {}
+static var _cut_mask: Texture2D
+static var _edge_light: Texture2D
 
 static func face(_split: float = SPLIT, hidden: bool = false) -> Texture2D:
 	# The matte face is continuous; art/copy proportions change without deforming the print.
@@ -65,16 +67,35 @@ static func mount(host: Control, area: Rect2, split: float = SPLIT, node_name :=
 	frame.add_child(stock)
 	place(stock, Rect2(Vector2(2, 3), area.size - Vector2(3, 3)))
 	stock.add_theme_stylebox_override("panel", stock_style(false, area.size))
-	var highlight := Panel.new()
+	# Use the real alpha silhouette for the exposed, layered cut, not a
+	# larger rounded rectangle that would read as a second frame.
+	var cut := Control.new()
+	cut.name = "PaperCut"
+	cut.show_behind_parent = true
+	frame.add_child(cut)
+	place(cut, Rect2(Vector2.ZERO, area.size))
+	for spec in [["EndGrain", Color("30221a")], ["PaperCore", Color("8b6844")], ["FaceSeam", Color("493428")]]:
+		var ply := TextureRect.new()
+		ply.name = spec[0]
+		ply.texture = _paper_cut_mask()
+		ply.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ply.stretch_mode = TextureRect.STRETCH_SCALE
+		ply.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		ply.self_modulate = spec[1]
+		cut.add_child(ply)
+		place(ply, Rect2(Vector2.ZERO, area.size))
+	_apply_cut_depth(frame, 0.0)
+	# A light on the actual upper/left silhouette replaces the geometric
+	# focus rectangle. The printed bronze border itself is not redrawn.
+	var highlight := TextureRect.new()
 	highlight.name = "PaperFocus"
-	var edge := StyleBoxFlat.new()
-	edge.draw_center = false
-	edge.set_border_width_all(1)
-	edge.border_color = Color("f0d8b4b5")
-	edge.set_corner_radius_all(clampi(roundi(area.size.x * 0.046), 3, 12))
-	highlight.add_theme_stylebox_override("panel", edge)
+	highlight.texture = _paper_edge_light()
+	highlight.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	highlight.stretch_mode = TextureRect.STRETCH_SCALE
+	highlight.self_modulate = Color("edc69aa8")
+	highlight.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	frame.add_child(highlight)
-	place(highlight, Rect2(Vector2(2, 2), area.size - Vector2(4, 4)))
+	place(highlight, Rect2(Vector2.ZERO, area.size))
 	highlight.hide()
 	if mask_baked:
 		var backing := ColorRect.new()
@@ -84,6 +105,71 @@ static func mount(host: Control, area: Rect2, split: float = SPLIT, node_name :=
 		place(backing, area)
 		host.move_child(backing, 0)
 	return frame
+
+# Generate two tiny shared runtime textures from the approved face alpha.
+# The actual card face and the painted art are never modified. At 260x454
+# one shared mask is adequate for all full cards and smaller Fate slots.
+static func _ensure_stock_masks() -> void:
+	if _cut_mask != null:
+		return
+	var source := FRAME.get_image().duplicate() as Image
+	source.resize(260, 454, Image.INTERPOLATE_LANCZOS)
+	source.convert(Image.FORMAT_RGBA8)
+	var bytes := source.get_data()
+	var cut := bytes.duplicate()
+	var light := bytes.duplicate()
+	var width := source.get_width()
+	var height := source.get_height()
+	for y in height:
+		for x in width:
+			var i := (y * width + x) * 4
+			var a := int(bytes[i + 3])
+			var solid := mini(255, roundi(float(a) * 255.0 / 246.0))
+			var left := int(bytes[i - 1]) if x > 0 else 0
+			var top := int(bytes[i - width * 4 + 3]) if y > 0 else 0
+			# The exposed cut is solid paper, and edge light follows only
+			# the actual upper/left contour, never an inner decorative line.
+			cut[i] = 255
+			cut[i + 1] = 255
+			cut[i + 2] = 255
+			cut[i + 3] = solid
+			light[i] = 255
+			light[i + 1] = 255
+			light[i + 2] = 255
+			light[i + 3] = maxi(0, a - mini(left, top))
+	_cut_mask = ImageTexture.create_from_image(Image.create_from_data(width, height, false, Image.FORMAT_RGBA8, cut))
+	_edge_light = ImageTexture.create_from_image(Image.create_from_data(width, height, false, Image.FORMAT_RGBA8, light))
+
+static func _paper_cut_mask() -> Texture2D:
+	_ensure_stock_masks()
+	return _cut_mask
+
+static func _paper_edge_light() -> Texture2D:
+	_ensure_stock_masks()
+	return _edge_light
+
+# The thickness exists even at rest. Apparent offset changes slightly
+# with presentation height, but the frame/illustration/hitbox never resize.
+static func _apply_cut_depth(frame: TextureRect, elevation: float) -> void:
+	var cut := frame.get_node_or_null("PaperCut") as Control
+	if cut == null:
+		return
+	var factor := clampf(frame.size.x / 260.0, 0.30, 1.2)
+	var offset := (Vector2(1.7, 3.2) + elevation * (Vector2(1.1, 1.6) if elevation >= 0.0 else Vector2(0.8, 1.4))) * factor
+	(cut.get_node("EndGrain") as Control).position = offset
+	(cut.get_node("PaperCore") as Control).position = offset * 0.74
+	(cut.get_node("FaceSeam") as Control).position = offset * 0.42
+
+# Hidden and sealed cards retain their former surfaces and stock.
+static func set_face_texture(frame: TextureRect, texture: Texture2D) -> void:
+	frame.texture = texture
+	var cut := frame.get_node_or_null("PaperCut") as Control
+	if cut != null:
+		cut.visible = texture == FRAME
+	if texture != FRAME:
+		var light := frame.get_node_or_null("PaperFocus") as CanvasItem
+		if light != null:
+			light.hide()
 
 static func art_rect(extent: Vector2, split: float = SPLIT, tag: bool = true) -> Rect2:
 	var top := 0.105 if tag else 0.060
@@ -195,6 +281,7 @@ static func set_card_shadow(frame: TextureRect, raised: bool, held: bool = false
 	var update := func(value: float) -> void:
 		stock.set_meta("shadow_elevation", value)
 		_apply_stock_depth(style, frame.size, value)
+		_apply_cut_depth(frame, value)
 	if immediate or not stock.is_inside_tree():
 		MOTION.stop(stock, &"physical_shadow")
 		update.call(elevation)
@@ -207,9 +294,9 @@ static func set_card_shadow(frame: TextureRect, raised: bool, held: bool = false
 static func shade_frame(frame: TextureRect, brightness: float, raised: bool = false) -> void:
 	var value := clampf(brightness, 0.87, 1.06)
 	frame.modulate = Color(value, value, value)
-	var edge := frame.get_node_or_null("PaperFocus") as Panel
+	var edge := frame.get_node_or_null("PaperFocus") as CanvasItem
 	if edge != null:
-		edge.visible = brightness > 1.01
+		edge.visible = brightness > 1.01 and frame.texture == FRAME
 	# When the card has a physical pose controller, that alone drives its
 	# shadow. A focus/selection ink refresh must not cancel a held pose.
 	if not frame.get_parent().has_meta("physical_layers"):
