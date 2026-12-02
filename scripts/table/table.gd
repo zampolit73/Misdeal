@@ -78,6 +78,11 @@ func _ready() -> void:
 		button.pressed.connect(_on_offer_button_pressed.bind(button))
 		button.mouse_entered.connect(_on_offer_button_mouse_entered.bind(button))
 		button.mouse_exited.connect(_on_offer_button_mouse_exited.bind(button))
+		button.gui_input.connect(_on_offer_button_gui_input.bind(button))
+		button.button_down.connect(_on_offer_button_down.bind(button))
+		button.button_up.connect(_on_offer_button_up.bind(button))
+		button.focus_entered.connect(_on_offer_button_focus_entered.bind(button))
+		button.focus_exited.connect(_on_offer_button_focus_exited.bind(button))
 		button.connect("inspect_requested", _on_offer_inspect_requested.bind(button))
 
 	hidden_card_a.visible = false
@@ -547,7 +552,7 @@ func _on_offer_button_mouse_exited(button: Button) -> void:
 	if has_table_modal():
 		return
 	if not selection_locked and not deal_in_progress:
-		_animate_card_hover(button, false)
+		_animate_card_hover(button, button.has_focus())
 	_restore_wizard_line()
 
 func _on_offer_inspect_requested(button: Button) -> void:
@@ -717,6 +722,49 @@ func _finish_deal_animation(duration: float) -> void:
 		_enable_offer_buttons()
 		call_deferred("_maybe_show_fate_milestone")
 
+func _on_offer_button_gui_input(event: InputEvent, button: Button) -> void:
+	if event is InputEventMouseMotion and button.is_hovered() and not selection_locked and not deal_in_progress:
+		var tilt := _offer_pointer_tilt(button)
+		if absf(tilt - float(button.get_meta("table_last_tilt", 99.0))) > 0.0015:
+			button.set_meta("table_last_tilt", tilt)
+			_animate_card_hover(button, true)
+
+
+func _on_offer_button_down(button: Button) -> void:
+	if selection_locked or deal_in_progress or not card_rest_positions.has(button.name):
+		return
+	_kill_card_motion(button)
+	var rest_position: Vector2 = card_rest_positions[button.name]
+	var rest_rotation := float(card_rest_rotations.get(button.name, 0.0))
+	button.z_index = 20
+	var tween := button.create_tween()
+	card_motion_tweens[button.name] = tween
+	tween.set_parallel(true)
+	tween.tween_property(button, "position", rest_position + Vector2(0.0, -6.0), 0.08).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.tween_property(button, "rotation", rest_rotation, 0.08)
+	tween.tween_property(button, "scale", Vector2(1.004, 1.004), 0.08).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
+func _on_offer_button_up(button: Button) -> void:
+	if not selection_locked and not deal_in_progress:
+		_animate_card_hover(button, button.is_hovered() or button.has_focus())
+
+
+func _on_offer_button_focus_entered(button: Button) -> void:
+	if not selection_locked and not deal_in_progress:
+		_animate_card_hover(button, true)
+
+
+func _on_offer_button_focus_exited(button: Button) -> void:
+	if not selection_locked and not deal_in_progress:
+		_animate_card_hover(button, button.is_hovered())
+
+
+func _offer_pointer_tilt(button: Button) -> float:
+	var ratio := clampf(button.get_local_mouse_position().x / maxf(1.0, button.size.x), 0.0, 1.0)
+	return (ratio - 0.5) * 0.026
+
+
 func _animate_card_hover(button: Button, raised: bool) -> void:
 	if not card_rest_positions.has(button.name):
 		return
@@ -724,6 +772,7 @@ func _animate_card_hover(button: Button, raised: bool) -> void:
 	_kill_card_motion(button)
 	var rest_position: Vector2 = card_rest_positions[button.name]
 	var rest_rotation := float(card_rest_rotations.get(button.name, 0.0))
+	var tilt := _offer_pointer_tilt(button) if raised and button.is_hovered() else 0.0
 	var tween := button.create_tween()
 	card_motion_tweens[button.name] = tween
 	tween.set_parallel(true)
@@ -731,7 +780,7 @@ func _animate_card_hover(button: Button, raised: bool) -> void:
 	if raised:
 		button.z_index = 20
 		tween.tween_property(button, "position", rest_position + Vector2(0.0, -8.0), 0.16).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		tween.tween_property(button, "rotation", rest_rotation * 0.24, 0.16)
+		tween.tween_property(button, "rotation", rest_rotation + tilt, 0.16)
 		tween.tween_property(button, "scale", Vector2(1.018, 1.018), 0.16).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	else:
 		button.z_index = 2

@@ -1,5 +1,5 @@
 extends RefCounted
-## Physical Cards C2 — provisional material for every shared card face. No gameplay actions.
+## Physical Cards C — shared stock, tactile motion and live card states. No gameplay actions.
 const FRAME := preload("res://assets/pixel/ui/physical_cards_c2/tarot_face.webp")
 const MOTION := preload("res://scripts/ui/ui_motion.gd")
 const CARD_BACK := preload("res://assets/pixel/ui/cursed_deck_v2/card_back.webp")
@@ -16,6 +16,14 @@ const MUTED := Color("#c7b69b")
 const STONE := Color("#161211")
 const SPLIT := 0.45
 const MINI_SPLIT := 0.72
+const PHYSICAL_LIFT := 7.0
+const PHYSICAL_HOVER_SCALE := 1.018
+const PHYSICAL_PRESS_SCALE := 0.986
+const PHYSICAL_PRESS_SINK := 2.0
+const PHYSICAL_TILT_MAX := 0.014
+const PHYSICAL_HOVER_TIME := 0.16
+const PHYSICAL_PRESS_TIME := 0.08
+const PHYSICAL_Z_INDEX := 20
 
 static var _fonts: Dictionary = {}
 static var _buttons: Dictionary = {}
@@ -54,7 +62,7 @@ static func mount(host: Control, area: Rect2, split: float = SPLIT, node_name :=
 	stock.name = "PaperStock"
 	stock.show_behind_parent = true
 	frame.add_child(stock)
-	place(stock, Rect2(Vector2(1, 2), area.size - Vector2(2, 0)))
+	place(stock, Rect2(Vector2(2, 3), area.size - Vector2(3, 3)))
 	stock.add_theme_stylebox_override("panel", stock_style(false, area.size))
 	var highlight := Panel.new()
 	highlight.name = "PaperFocus"
@@ -155,11 +163,21 @@ static func stock_style(raised: bool, extent: Vector2) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("60452f")
 	style.set_corner_radius_all(clampi(roundi(extent.x * 0.042), 3, 11))
-	style.shadow_color = Color(0.02, 0.01, 0.0, 0.78 if raised else 0.66)
+	# The right and lower edge expose the paper stack without adding a second
+	# decorative frame around the printed face.
+	style.border_width_right = 1
+	style.border_width_bottom = 1
+	style.border_color = Color(0.61, 0.45, 0.29, 0.46 if raised else 0.26)
+	style.shadow_color = Color(0.02, 0.01, 0.0, 0.80 if raised else 0.66)
 	var depth := clampf(extent.x / 260.0, 0.30, 1.0)
-	style.shadow_size = maxi(1, roundi((10 if raised else 5) * depth))
-	style.shadow_offset = Vector2(2, 8 if raised else 4) * depth
+	style.shadow_size = maxi(1, roundi((12 if raised else 6) * depth))
+	style.shadow_offset = Vector2(2, 9 if raised else 5) * depth
 	return style
+
+static func set_card_shadow(frame: TextureRect, raised: bool) -> void:
+	var stock := frame.get_node_or_null("PaperStock") as Panel
+	if stock != null:
+		stock.add_theme_stylebox_override("panel", stock_style(raised, frame.size))
 
 static func shade_frame(frame: TextureRect, brightness: float, raised: bool = false) -> void:
 	var value := clampf(brightness, 0.87, 1.06)
@@ -167,9 +185,70 @@ static func shade_frame(frame: TextureRect, brightness: float, raised: bool = fa
 	var edge := frame.get_node_or_null("PaperFocus") as Panel
 	if edge != null:
 		edge.visible = brightness > 1.01
-	var stock := frame.get_node_or_null("PaperStock") as Panel
-	if stock != null:
-		stock.add_theme_stylebox_override("panel", stock_style(raised, frame.size))
+	set_card_shadow(frame, raised)
+
+static func prepare_physical_layers(button: Button, node_names: Array) -> Array:
+	var layers: Array = []
+	for node_name in node_names:
+		var layer := button.get_node_or_null(String(node_name)) as Control
+		if layer == null:
+			continue
+		layer.set_meta("physical_rest", layer.position)
+		layer.pivot_offset = button.size * 0.5 - layer.position
+		layers.append(layer)
+	button.set_meta("physical_layers", layers)
+	if not button.has_meta("physical_rest_z_index"):
+		button.set_meta("physical_rest_z_index", button.z_index)
+	return layers
+
+static func pointer_tilt(button: Button) -> float:
+	if button.size.x <= 0.0:
+		return 0.0
+	var ratio := clampf(button.get_local_mouse_position().x / button.size.x, 0.0, 1.0)
+	return (ratio - 0.5) * PHYSICAL_TILT_MAX * 2.0
+
+static func animate_physical_layers(button: Button, layers: Array, raised: bool, held: bool, tilt: float = 0.0) -> void:
+	var tween := MOTION.replace_tween(button, &"physical_card_feedback")
+	tween.set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	var enabled := not button.disabled
+	var scale_value := Vector2.ONE * (PHYSICAL_PRESS_SCALE if held and enabled else (PHYSICAL_HOVER_SCALE if raised and enabled else 1.0))
+	var lift := Vector2(0.0, PHYSICAL_PRESS_SINK if held and enabled else (-PHYSICAL_LIFT if raised and enabled else 0.0))
+	var rotation_value := clampf(tilt, -PHYSICAL_TILT_MAX, PHYSICAL_TILT_MAX) if raised and enabled and not held else 0.0
+	var duration := PHYSICAL_PRESS_TIME if held else PHYSICAL_HOVER_TIME
+	for value in layers:
+		var layer := value as Control
+		if layer == null or not is_instance_valid(layer):
+			continue
+		var rest: Vector2 = layer.get_meta("physical_rest", layer.position)
+		tween.tween_property(layer, "position", rest + lift, duration)
+		tween.tween_property(layer, "scale", scale_value, duration)
+		tween.tween_property(layer, "rotation", rotation_value, duration)
+	var rest_z := int(button.get_meta("physical_rest_z_index", button.z_index))
+	button.z_index = maxi(rest_z, PHYSICAL_Z_INDEX) if enabled and (raised or held) else rest_z
+	var frame := _physical_frame(button)
+	if frame != null:
+		set_card_shadow(frame, enabled and raised and not held)
+
+static func reset_physical_layers(button: Button, layers: Array) -> void:
+	MOTION.stop(button, &"physical_card_feedback")
+	for value in layers:
+		var layer := value as Control
+		if layer == null or not is_instance_valid(layer):
+			continue
+		var rest: Vector2 = layer.get_meta("physical_rest", layer.position)
+		layer.position = rest
+		layer.scale = Vector2.ONE
+		layer.rotation = 0.0
+	button.z_index = int(button.get_meta("physical_rest_z_index", button.z_index))
+	var frame := _physical_frame(button)
+	if frame != null:
+		set_card_shadow(frame, false)
+
+static func _physical_frame(button: Button) -> TextureRect:
+	for child in button.get_children():
+		if child is TextureRect and child.get_node_or_null("PaperStock") is Panel:
+			return child as TextureRect
+	return null
 
 static func refresh(button: Button, frame: TextureRect, plate: TextureRect, selected: bool = false) -> void:
 	var highlighted := button.has_focus() or button.is_hovered()
@@ -180,6 +259,9 @@ static func refresh(button: Button, frame: TextureRect, plate: TextureRect, sele
 		caption.add_theme_color_override("font_color", DISABLED if state == "disabled" else GOLD)
 	var brightness := 0.86 if button.disabled and not selected else (1.13 if highlighted or selected else 1.0)
 	shade_frame(frame, brightness, highlighted and not button.disabled and not selected)
+	if button.disabled and button.has_meta("physical_feedback_sync"):
+		var sync: Callable = button.get_meta("physical_feedback_sync")
+		sync.call()
 
 static func bind_action(button: Button, frame: TextureRect, plate: TextureRect) -> void:
 	var update := func() -> void: refresh(button, frame, plate)
@@ -188,32 +270,57 @@ static func bind_action(button: Button, frame: TextureRect, plate: TextureRect) 
 	button.set_meta("unified_refresh", update)
 	update.call()
 
-# Used by self-contained choice cards; table/reward already have authored deal/hover
-# choreography, and nested interactive controls (e.g. the training selector) stay put.
+# Shared cards animate their printed layers, not the Button hitbox. The Table
+# keeps its authored deal/hover choreography; nested selectors stay fixed.
 static func bind_physical_feedback(button: Button, excluded: Array[String] = []) -> void:
 	if button.has_meta("physical_feedback"):
 		return
 	button.set_meta("physical_feedback", true)
-	var layers: Array[Control] = []
+	var layers: Array = []
 	for child in button.get_children():
 		if child is Control and not child is BaseButton and child.mouse_filter == Control.MOUSE_FILTER_IGNORE and child.name != "OldPlateMask" and not excluded.has(String(child.name)):
 			layers.append(child)
 			child.set_meta("physical_rest", child.position)
 			child.pivot_offset = button.size * 0.5 - child.position
-	# Do not move the card's hitbox or a baked mask. Do not add a second
-	# button transform to the authored Table/Reward deal/selection sequence.
-	var pose := func(raised: bool, held: bool) -> void:
-		var tween := MOTION.replace_tween(button, &"physical_card_feedback")
-		tween.set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		var enabled := not button.disabled
-		var scale_value := Vector2.ONE * (0.985 if held and enabled else (1.016 if raised and enabled else 1.0))
-		var lift := Vector2(0, -5 if raised and enabled and not held else 0)
-		for layer in layers:
-			var rest: Vector2 = layer.get_meta("physical_rest")
-			tween.tween_property(layer, "position", rest + lift, 0.09 if held else 0.15)
-			tween.tween_property(layer, "scale", scale_value, 0.09 if held else 0.15)
-	button.mouse_entered.connect(func() -> void: pose.call(true, false))
-	button.mouse_exited.connect(func() -> void: pose.call(false, false))
-	button.button_down.connect(func() -> void: pose.call(false, true))
-	button.button_up.connect(func() -> void: pose.call(button.is_hovered(), false))
-	button.pressed.connect(func() -> void: pose.call(false, false))
+	button.set_meta("physical_layers", layers)
+	button.set_meta("physical_rest_z_index", button.z_index)
+	# Do not move the clickable Button or baked compatibility mask.
+	var pose := func(raised: bool, held: bool, tilt: float = 0.0) -> void:
+		animate_physical_layers(button, layers, raised, held, tilt)
+	var sync := func() -> void:
+		if button.disabled:
+			pose.call(false, false, 0.0)
+			return
+		var active := button.is_hovered() or button.has_focus()
+		var held := button.is_pressed()
+		pose.call(active, held, pointer_tilt(button) if button.is_hovered() and not held else 0.0)
+	button.set_meta("physical_feedback_sync", sync)
+	button.mouse_entered.connect(func() -> void:
+		if button.disabled:
+			pose.call(false, false, 0.0)
+		else:
+			pose.call(true, false, pointer_tilt(button)))
+	button.mouse_exited.connect(func() -> void:
+		pose.call(button.has_focus() and not button.disabled, false, 0.0))
+	button.focus_entered.connect(func() -> void:
+		pose.call(not button.disabled, false, 0.0))
+	button.focus_exited.connect(func() -> void:
+		pose.call(button.is_hovered() and not button.disabled, false,
+			pointer_tilt(button) if button.is_hovered() and not button.disabled else 0.0))
+	button.button_down.connect(func() -> void:
+		pose.call(false, not button.disabled, 0.0))
+	button.button_up.connect(func() -> void:
+		if button.disabled:
+			pose.call(false, false, 0.0)
+		else:
+			pose.call(button.is_hovered() or button.has_focus(), false,
+				pointer_tilt(button) if button.is_hovered() else 0.0))
+	button.pressed.connect(func() -> void:
+		if button.disabled:
+			pose.call(false, false, 0.0)
+		else:
+			pose.call(button.is_hovered() or button.has_focus(), false,
+				pointer_tilt(button) if button.is_hovered() else 0.0))
+	button.gui_input.connect(func(event: InputEvent) -> void:
+		if event is InputEventMouseMotion and button.is_hovered() and not button.disabled:
+			pose.call(true, false, pointer_tilt(button)))

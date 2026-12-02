@@ -172,17 +172,29 @@ func test_protagonist_cards_share_c2_stock_and_stable_click_area() -> void:
 	assert_eq(frame.texture, SKIN.FRAME)
 	assert_not_null(frame.get_node_or_null("PaperStock"))
 	var before := button.get_global_rect()
+	var rest_z := button.z_index
+	var expected_tilt := SKIN.pointer_tilt(button)
 	button.mouse_entered.emit()
 	await get_tree().create_timer(0.20).timeout
-	assert_eq(button.get_global_rect(), before)
-	assert_almost_eq(frame.position.y, -5.0, 0.1)
+	assert_eq(button.get_global_rect(), before, "The clickable hitbox stays fixed")
+	assert_almost_eq(frame.position.y, -SKIN.PHYSICAL_LIFT, 0.1)
+	assert_almost_eq(frame.scale.x, SKIN.PHYSICAL_HOVER_SCALE, 0.001)
+	assert_almost_eq(frame.rotation, expected_tilt, 0.001)
+	assert_eq(button.z_index, maxi(rest_z, SKIN.PHYSICAL_Z_INDEX))
+	var stock := frame.get_node("PaperStock") as Panel
+	var raised_stock := stock.get_theme_stylebox("panel") as StyleBoxFlat
+	assert_gt(raised_stock.shadow_size, 0)
 	button.button_down.emit()
 	await get_tree().create_timer(0.13).timeout
-	assert_almost_eq(frame.scale.x, 0.985, 0.001)
+	assert_almost_eq(frame.scale.x, SKIN.PHYSICAL_PRESS_SCALE, 0.001)
+	assert_almost_eq(frame.position.y, SKIN.PHYSICAL_PRESS_SINK, 0.1)
+	assert_almost_eq(frame.rotation, 0.0, 0.001)
 	button.mouse_exited.emit()
 	await get_tree().create_timer(0.20).timeout
 	assert_eq(frame.position, Vector2.ZERO)
 	assert_eq(frame.scale, Vector2.ONE)
+	assert_eq(frame.rotation, 0.0)
+	assert_eq(button.z_index, rest_z)
 	assert_false(RunState.has_chosen_protagonist())
 
 func test_ds3_table_faces_use_stock_without_replacing_live_art() -> void:

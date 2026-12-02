@@ -1,12 +1,11 @@
 extends RefCounted
-## Physical Cards 1.0 · C2 Tarot. Decoration and motion only, no gameplay input.
+## Physical Cards C · event-choice motion delegates to the shared card behavior.
+## Decoration and tactile response only; no gameplay input or state mutation.
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
-const MOTION := preload("res://scripts/ui/ui_motion.gd")
 const VISUALS := ["DecisionFrame", "ChoiceArt", "ActionType", "Copy"]
 const GOLD_INK := Color("e8cb95")
 const BLOOD_INK := UNIFIED.NEGATIVE
 const FREE_INK := UNIFIED.COPY
-const MOTION_KEY := &"tarot_visual_motion"
 
 static var _icons: Dictionary = {}
 
@@ -44,30 +43,12 @@ static func seal(parent: Control, area: Rect2, kind: String) -> void:
 	UNIFIED.place(icon, area)
 
 static func prepare_motion(button: Button) -> void:
-	# Transform the four decorative layers around the same centre, NOT the
-	# HBox-managed hit box. Hover cannot cause enter/exit oscillation or reflow.
-	for name in VISUALS:
-		var layer := button.get_node(name) as Control
-		layer.set_meta("tarot_rest", layer.position)
-		layer.pivot_offset = button.custom_minimum_size * 0.5 - layer.position
+	UNIFIED.prepare_physical_layers(button, VISUALS)
 
 static func animate(button: Button, raised: bool, held: bool, tilt: float = 0.0) -> void:
-	var tween := MOTION.replace_tween(button, MOTION_KEY)
-	tween.set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	var scale_value := Vector2.ONE * (0.985 if held else (1.016 if raised else 1.0))
-	var lift := Vector2(0, -5 if raised and not held else 0)
-	var duration := 0.09 if held else 0.15
-	for name in VISUALS:
-		var layer := button.get_node(name) as Control
-		var rest: Vector2 = layer.get_meta("tarot_rest", layer.position)
-		tween.tween_property(layer, "position", rest + lift, duration)
-		tween.tween_property(layer, "scale", scale_value, duration)
-		tween.tween_property(layer, "rotation", clampf(tilt, -0.009, 0.009) if raised and not held else 0.0, duration)
+	var layers: Array = button.get_meta("physical_layers", [])
+	UNIFIED.animate_physical_layers(button, layers, raised, held, tilt)
 
 static func reset_motion(button: Button) -> void:
-	MOTION.stop(button, MOTION_KEY)
-	for name in VISUALS:
-		var layer := button.get_node(name) as Control
-		layer.position = layer.get_meta("tarot_rest", layer.position)
-		layer.scale = Vector2.ONE
-		layer.rotation = 0.0
+	var layers: Array = button.get_meta("physical_layers", [])
+	UNIFIED.reset_physical_layers(button, layers)

@@ -1,5 +1,13 @@
 ## 2026-12-02 — Physical Cards 1.1 / provisional C2 rollout
 
+## 2026-12-02 — Physical Cards C 1.2 / tactile interaction
+
+- Continue the physical-card direction with a visible lower/right paper-stock edge, shared soft shadow, cursor-directed lean, lift and press compression.
+- Consolidate event-card motion into the shared helper; keep Table's authored deal choreography and two-offer layout while adding pointer lean and press feedback.
+- Keep decorative-layer motion separate from shared choice-card hitboxes; no card art, source text, economy, choice signals or hidden-card state changed.
+- C2 Tarot remains provisional pending native F5/F6 player review.
+
+
 - Use the existing C2 paper face, stock shadow and ink focus across shared live cards (both acts, inspection, known Fate, hero selection, development, reward, elite relic, Death Wager, camp and gallery). Preserve sealed/unknown backs, exact artwork, choice and confirmation semantics.
 - Event cards separate live price and consequences; typed Act II gold, heal and debt rows use meaningful colors. Dense text expands without moving the row or input. Standalone card lift/press moves decorative layers only; keep existing table/reward choreography and nested selector behavior.
 - User authorized temporary rollout despite dissatisfaction with pilot style. No new art or dependencies; merchant cabinet, Archive book/seals and non-card contract stay as authored. Headless GUT 33/33 (3126 assertions), II choices 1859/1859, D315/D316 PASS. Native appearance/audio and full main suite remain open.

@@ -252,11 +252,13 @@ func test_tarot_purse_real_card_copy_and_all_outcomes() -> void:
 			card.mouse_entered.emit()
 			await get_tree().create_timer(0.19).timeout
 			assert_eq(card.get_global_rect(), bounds, "Stable clickable rectangle")
-			assert_almost_eq(frame.position.y, -5.0, 0.1)
-			assert_almost_eq(frame.scale.x, 1.016, 0.001)
+			assert_almost_eq(frame.position.y, -SKIN.PHYSICAL_LIFT, 0.1)
+			assert_almost_eq(frame.scale.x, SKIN.PHYSICAL_HOVER_SCALE, 0.001)
+			assert_eq(card.z_index, SKIN.PHYSICAL_Z_INDEX)
 			card.button_down.emit()
 			await get_tree().create_timer(0.13).timeout
-			assert_almost_eq(frame.scale.x, 0.985, 0.001)
+			assert_almost_eq(frame.scale.x, SKIN.PHYSICAL_PRESS_SCALE, 0.001)
+			assert_almost_eq(frame.position.y, SKIN.PHYSICAL_PRESS_SINK, 0.1)
 			card.mouse_exited.emit()
 			await get_tree().create_timer(0.19).timeout
 			assert_eq(frame.scale, Vector2.ONE)

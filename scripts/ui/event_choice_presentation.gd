@@ -354,7 +354,7 @@ func _lift(button: Button, held: bool) -> void:
 
 
 func _tarot_tilt(button: Button) -> float:
-	return clampf((button.get_local_mouse_position().x / maxf(1.0, button.size.x) - 0.5) * 0.018, -0.009, 0.009)
+	return UNIFIED.pointer_tilt(button)
 
 
 func _tarot_pointer(event: InputEvent, button: Button) -> void:
