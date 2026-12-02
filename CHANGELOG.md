@@ -1,3 +1,9 @@
+## 2026-12-02 — Bone Warden Counterplay 1.0
+
+- Warden rage damage multiplier 1.45 → 1.25, faster cadence, HP, splash, threshold, summons and risk prices unchanged. Warden-only knight duo role-based stagger on existing floor; other layouts unchanged.
+- Existing Command Ribbon hint/tooltip explains phase II and editable staged orders; no automatic plans or visual redesign.
+- Added reckoning-complete checkpoint logging, Warden audit and optional dev-driver XIII plan. 64 valid isolated fights; actual Knight default and Mage staged first-attempt victories (default Mage still loses), both Ranger routes retain wins. Targeted GUT 34/34, 503 assertions; native acceptance pending. [Evidence](docs/qa/warden_balance_2026-12-02/README.md).
+
 ## 2026-12-02 — Act II Tactical Pressure 1.0
 
 - Local compositions: White Dust two crossbows behind shield, Sealed Granary shield/medic/crossbow, Guard Change shield/crossbow/banner with both formations. Two late garrison encounters retain authored shield/crossbow resource stats; lighter patrols, Gart, global scaling, recovery, rewards, save schema and arts unchanged.

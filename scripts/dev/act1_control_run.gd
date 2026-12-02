@@ -3,6 +3,8 @@ extends SceneTree
 var role := "knight"
 var run_seed := 29001
 var policy := "baseline"
+var boss_plan := "assault"
+var last_boss_plan_scene := -1
 const RECRUIT_CARDS := {"ash_rest": "ranger", "rattling_bridge": "ranger", "whispering_well": "mage", "black_altar": "mage", "chained_prisoner": "knight", "last_camp": "knight"}
 var state: Node
 var scene_key := -1
@@ -31,13 +33,14 @@ func _log(kind: String, fields: Dictionary = {}) -> void:
 func _snapshot() -> Dictionary:
 	# Read-only build evidence from the actual campaign, not a simulated reward.
 	var build: Dictionary = {}
-	for key in ["party_hp_bonus","party_damage_bonus","hero_upgrade_ids","artifact_ids","rescue_scar_roles","last_deal_hp_penalty","event_outcomes","wizard_debt_active","wizard_mark_danger_active","starting_style","oath_rank","hero_fates"]:
+	for key in ["party_hp_bonus","party_damage_bonus","hero_upgrade_ids","artifact_ids","rescue_scar_roles","last_deal_hp_penalty","event_outcomes","wizard_debt_active","wizard_mark_danger_active","starting_style","oath_rank","hero_fates","wizard_wagers_accepted","wizard_memory_counts"]:
 		var value: Variant = state.get(key)
 		build[key] = value.duplicate(true) if value is Array or value is Dictionary else value
 	var effective := {}
 	for hero in state.party_roles:
 		effective[hero] = state.get_effective_hero_stats(hero)
 	build["effective"] = effective
+	build["reckoning_profile"] = state.get_act1_reckoning_profile()
 	return {"slot":state.cards_resolved,"party":state.party_roles.duplicate(),"gold":state.gold,"hp":state.hero_current_hp.duplicate(),"card":state.active_card_id,"boss":state.boss_defeated,"failed":state.run_failed,"build":build}
 
 func _click(button: Variant, kind: String, data: Dictionary = {}) -> bool:
@@ -65,7 +68,8 @@ func _run() -> void:
 	if args.size()>=1: role=args[0]
 	if args.size()>=2: run_seed=int(args[1])
 	if args.size()>=3: policy=args[2]
-	if policy not in ["baseline", "recruit"]:
+	if args.size()>=4: boss_plan=args[3]
+	if policy not in ["baseline", "recruit"] or boss_plan not in ["assault", "staged"]:
 		push_error("Unknown driver policy: "+policy)
 		quit(2)
 		return
@@ -184,6 +188,11 @@ func _run() -> void:
 				elif s.wave_intermission or not s.combat_started:
 					var driver: Node = s.combat_plan_controller
 					if driver!=null:
+						if s.encounter.encounter_id == "bone_warden" and last_boss_plan_scene != id and driver.ui.start_button.is_visible_in_tree() and not driver.ui.start_button.disabled:
+							last_boss_plan_scene = id
+							if boss_plan == "staged":
+								load("res://scripts/battle/planning/battle_plan_presets.gd").apply(driver.plans, boss_plan)
+							_log("boss_plan", {"plan":boss_plan, "state":_snapshot()})
 						if _click(driver.ui.start_button,"battle_start",{"encounter":s.encounter.encounter_id,"wave":s.wave_intermission,"state":_snapshot()}):
 							if not s.wave_intermission and id!=last_battle_start: battles+=1;last_battle_start=id
 						elif driver.ui.field.visible:

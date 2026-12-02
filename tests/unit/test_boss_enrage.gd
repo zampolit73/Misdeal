@@ -1,6 +1,6 @@
 extends GutTest
 
-# Original Bone Warden Resource drives enrage thresholds and multipliers.
+# Authored Bone Warden Resource drives enrage thresholds and multipliers.
 const UNIT := preload("res://scenes/battle/unit.tscn")
 const WARDEN := preload("res://resources/units/bone_warden.tres")
 const GART := preload("res://resources/units/gart.tres")
@@ -32,7 +32,7 @@ func test_bone_warden_enrages_exactly_at_half_health() -> void:
 	var boss := _spawn_warden()
 	boss.take_damage(350.0)
 	assert_true(boss.enraged)
-	assert_almost_eq(boss.damage, 24.0 * 1.45, 0.001)
+	assert_almost_eq(boss.damage, 24.0 * 1.25, 0.001)
 	assert_almost_eq(boss.attack_interval, 1.0 * 0.68, 0.001)
 	assert_almost_eq(boss.move_speed, 60.0 * 1.3, 0.001)
 
@@ -114,3 +114,29 @@ func test_gart_axe_cleave_only_damages_heroes_near_primary_target() -> void:
 	assert_almost_eq(near.hp, near.max_hp - 22.0 * 0.45, 0.001)
 	assert_eq(far.hp, far.max_hp)
 	assert_eq(ally.hp, ally.max_hp)
+
+
+func test_warden_duo_places_knight_in_front_independent_of_party_order() -> void:
+	var battle = preload("res://scenes/battle/battle.tscn").instantiate()
+	battle.encounter = load("res://resources/encounters/bone_warden.tres")
+	var previous: Array[String] = RunState.party_roles.duplicate()
+	for roles in [["knight", "ranger"], ["ranger", "knight"], ["mage", "knight"], ["knight", "mage"]]:
+		RunState.party_roles.assign(roles)
+		var positions: Array[Vector2] = battle._get_party_spawn_positions()
+		var front: Vector2 = battle._project_spawn_on_floor(positions[roles.find("knight")])
+		var back: Vector2 = battle._project_spawn_on_floor(positions[1 - roles.find("knight")])
+		assert_gt(front.x, back.x)
+		assert_gt(front.distance_to(back), WARDEN.splash_radius)
+		assert_true(battle._get_placement_regions()[0].has_point(front))
+		assert_true(battle._get_placement_regions()[0].has_point(back))
+	RunState.party_roles.assign(["mage", "ranger"])
+	assert_eq(battle._get_party_spawn_positions(), [Vector2(205, 190), Vector2(445, 350)])
+	RunState.party_roles.assign(["knight"])
+	assert_eq(battle._get_party_spawn_positions(), [Vector2(300, 245)])
+	RunState.party_roles.assign(["knight", "ranger", "mage"])
+	assert_eq(battle._get_party_spawn_positions(), [Vector2(190, 175), Vector2(340, 265), Vector2(500, 350)])
+	RunState.party_roles.assign(["knight", "ranger"])
+	battle.encounter = load("res://resources/encounters/iron_wall.tres")
+	assert_eq(battle._get_party_spawn_positions(), [Vector2(200, 205), Vector2(435, 340)])
+	RunState.party_roles.assign(previous)
+	battle.free()

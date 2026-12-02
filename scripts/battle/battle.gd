@@ -555,6 +555,14 @@ func _get_party_spawn_positions() -> Array[Vector2]:
 				1:
 					return [Vector2(300, 245)]
 				2:
+					# A knight-led duo must not put the ranged hero ahead
+					# merely because the protagonist occupies party slot 0.
+					# Source depths project onto the existing floor.
+					if "knight" in RunState.party_roles:
+						var positions: Array[Vector2] = []
+						for role in RunState.party_roles:
+							positions.append(Vector2(520, 280) if role == "knight" else Vector2(375, 142))
+						return positions
 					return [Vector2(205, 190), Vector2(445, 350)]
 				_:
 					return [Vector2(190, 175), Vector2(340, 265), Vector2(500, 350)]
