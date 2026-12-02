@@ -4,6 +4,7 @@ const DATA := preload("res://scripts/battle/planning/hero_battle_plan.gd")
 const EXECUTOR := preload("res://scripts/battle/planning/battle_plan_executor.gd")
 const PRESETS := preload("res://scripts/battle/planning/battle_plan_presets.gd")
 const VIEW := preload("res://scripts/battle/planning/battle_plan_ui.gd")
+const DS3_BATTLE := preload("res://scripts/battle/battle_ds3_pass.gd")
 const SESSION := preload("res://scripts/dev/qa_hub_session.gd")
 const BATTLE := "res://scenes/battle/battle.tscn"
 const PARTIES := [["knight"],["ranger"],["mage"],["knight","ranger"],["knight","mage"],["ranger","mage"],["knight","ranger","mage"]]
@@ -188,7 +189,7 @@ func _hide_legacy_preparation() -> void:
 		var node := battle.get_node_or_null(name) as CanvasItem
 		if node!=null: node.visible=false
 	if battle.target_preview!=null: battle.target_preview.set_active(false)
-	battle.side_objective_panel.position = Vector2(44, 145)
+	DS3_BATTLE.position_plan_objective(battle)
 
 func qa_toolbar_visible() -> bool:
 	return not editable()

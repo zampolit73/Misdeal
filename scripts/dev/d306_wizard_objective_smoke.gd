@@ -4,7 +4,6 @@ extends SceneTree
 # user-approved D303 painted Battle panels, no mock screen or fake objective.
 const SCENE_PATH := "res://scenes/battle/battle.tscn"
 const ENCOUNTER_PATH := "res://resources/encounters/grave_bell.tres"
-const DS3_PASS := preload("res://scripts/battle/battle_ds3_pass.gd")
 
 
 func _initialize() -> void:
@@ -39,7 +38,7 @@ func _check() -> void:
 	if not panel.visible or not objective.text.contains("Звонарь должен пасть первым"):
 		_fail("authentic Wizard challenge is not present")
 		return
-	if panel.position != Vector2(22, 571) or panel.size != Vector2(216, 133):
+	if panel.position != Vector2(22, 571) or panel.size != Vector2(216, 108):
 		_fail("D312 preparation challenge displaced from left command margin")
 		return
 	var artwork := panel.get_node_or_null("D307WizardArt") as Control
@@ -48,14 +47,14 @@ func _check() -> void:
 		if source_texture == null or artwork.mouse_filter != Control.MOUSE_FILTER_IGNORE:
 			_fail("D311 painted Wizard canvas missing art or intercepts controls")
 			return
-		if artwork.size != Vector2(258, 138) or artwork.position != Vector2(-16, -14):
+		if artwork.size != Vector2(60, 60) or artwork.position != Vector2(3, 6):
 			_fail("D311 Wizard asset is no longer rendered in the fixed compact bounds")
 			return
 		if artwork.custom_minimum_size != Vector2.ZERO or not artwork.has_method("_draw"):
 			_fail("D311 compact art uses a texture-dependent minimum or has no explicit draw")
 			return
-		if not (panel.get_theme_stylebox("panel") is StyleBoxEmpty):
-			_fail("D311 old plaque still displays behind approved image")
+		if not (panel.get_theme_stylebox("panel") is StyleBoxTexture):
+			_fail("Objective B engraved plate missing")
 			return
 		var art_bounds := Rect2(panel.position + artwork.position, artwork.size)
 		if not source_texture.resource_path.contains("battle_ds3_d311/wizard_variant3_game.webp"):
@@ -69,24 +68,24 @@ func _check() -> void:
 		if heading.text != "УСЛОВИЕ ВОЛШЕБНИКА" or not body.text.contains("Звонарь должен пасть"):
 			_fail("D307 illustrated label wells do not reflect authentic live objective")
 			return
-		if heading.get_theme_font_size("font_size") < 11 or body.get_theme_font_size("font_size") < 11 or objective.visible:
+		if heading.get_theme_font_size("font_size") < 10 or body.get_theme_font_size("font_size") < 12 or objective.visible:
 			_fail("D307 original text overlaps painted module or derived copy is too small")
 			return
 		var reward := panel.get_node_or_null("D312WizardReward") as Label
 		if reward == null or not reward.visible or reward.text != "+15 золота":
 			_fail("D312 dynamic reward must be visible only in the lower inset")
 			return
-		if body.text.contains("+15 золота") or body.position != Vector2(56, 38) or reward.position != Vector2(65, 73):
+		if body.text.contains("+15 золота") or body.position != Vector2(64, 30) or reward.position != Vector2(64, 79):
 			_fail("D312 Wizard rule/reward overlap or insets were lost")
 			return
-		if heading.position != Vector2(63, 9) or heading.size != Vector2(172, 29):
+		if heading.position != Vector2(64, 5) or heading.size.x != panel.size.x - 75:
 			_fail("D312 heading no longer centered in approved art")
 			return
 		# D313: pixel-bound checks complement state logic. The reward must be
 		# INSIDE the black inset, not on the lower golden filigree.
 		var rule_rect := Rect2(body.position, body.size)
 		var reward_rect := Rect2(reward.position, reward.size)
-		if rule_rect.intersects(reward_rect) or reward_rect.end.y > 96.0:
+		if rule_rect.intersects(reward_rect) or reward_rect.end.y > panel.size.y - 4.0:
 			_fail("D313 bonus overlaps the rule or engraved lower border: rule=" + str(rule_rect) + " reward=" + str(reward_rect))
 			return
 		if body.size.y < 32.0 or reward.size.y < 15.0:
@@ -112,6 +111,9 @@ func _check() -> void:
 			return
 	var original_text := objective.text
 	var fight := scene.get_node("FightButton") as Button
+	if not (fight.get_theme_stylebox("normal") is StyleBoxTexture):
+		_fail("classic Fight action missing engraved lacquer")
+		return
 	if fight.pressed.get_connections().is_empty():
 		_fail("real Fight action lost its handler")
 		return
@@ -154,7 +156,7 @@ func _check() -> void:
 	if (scene.get_node("FightButton") as Button).visible:
 		_fail("Fight button remains visible after combat start")
 		return
-	print("D306_WIZARD_OBJECTIVE_NATIVE_PASS: D312 Wizard text hierarchy, dynamic reward, failure and Fight transition")
+	print("D306_WIZARD_OBJECTIVE_NATIVE_PASS: Objective B live text, dynamic reward, failure and Fight transition")
 	scene.queue_free()
 	await process_frame
 	quit(0)

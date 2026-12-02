@@ -237,3 +237,7 @@ Original Misdeal project / OpenAI ImageGen, 2026-12-01, exact approved #5 and #6
 
 ### Combat Planning Command Ribbon A (combat-planning-ribbon-a-reference)
 Original Misdeal project / OpenAI ImageGen concept, 2026-12-02, from the project native preparation screenshot and previously approved HUD B. Exact user-selected reference only, excluded from import; PROJECT-ORIGIN. [Provenance](assets/source_archive/combat_planning_ribbon_a/README.md); exact hashes in THIRD_PARTY_ASSETS.json. Commercial release audit outstanding.
+
+## Battle Objective & Action B (project-origin reference)
+
+Original Misdeal ImageGen concept from the player's Grave Bell screenshot and approved project references, selected 2026-12-02. [Provenance and QA](assets/source_archive/battle_objective_action_b/README.md). Source-only image excluded from engine import; runtime uses native geometry and existing Wizard crest. Exact file hashes recorded in the registry; no claim of completed commercial clearance.

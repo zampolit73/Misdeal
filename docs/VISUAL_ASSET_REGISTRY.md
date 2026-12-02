@@ -1,3 +1,7 @@
+## Battle · Objective & Action B
+
+[Exact selected B reference](../assets/source_archive/battle_objective_action_b/README.md), generated from original Misdeal inputs; source-only .gdignore. Runtime uses procedural native translucent plates, D311 crest region masked at runtime, existing sword glyph and live text; no new runtime artwork. No changes to arenas or characters. Native visual review pending.
+
 ## Combat Planning · Command Ribbon A
 
 [Exact user-selected concept A](../assets/source_archive/combat_planning_ribbon_a/README.md) is source-only, .gdignore, project-generated from Misdeal inputs. Native dock/slots/labels use code-created gradients and chamfered vector primitives, existing burgundy plate and class glyphs. No new external art or runtime screenshot. Native review pending.

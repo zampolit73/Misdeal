@@ -43,9 +43,7 @@ func _check() -> void:
 	for path in panels:
 		var plate := scene.get_node(path) as Panel
 		var full_paint: bool = approved_art and (path == "BottomHudPanel" or path == "FightHudPanel")
-		# D311 replaced the SideObjectivePanel's background with a real Wizard
-		# plaque. Its transparent panel is intentional: a D295 border would
-		# duplicate the approved painted frame. Verify the artwork nodes too.
+		# Objective B uses one engraved translucent plate and an independent crest.
 		var wizard_plaque := plate.get_node_or_null("D307WizardArt") as Control
 		var plate_style := plate.get_theme_stylebox("panel")
 		var header_panel: bool = path in ["TopHudPanel", "RunHudPanel", "WizardCommentaryPanel"]
@@ -54,8 +52,8 @@ func _check() -> void:
 				_fail("Approved cinematic B uses frame-free header containers")
 				return
 		elif wizard_plaque != null:
-			if not (plate_style is StyleBoxEmpty):
-				_fail("D311 Wizard plaque must not have a second panel border")
+			if not (plate_style is StyleBoxTexture):
+				_fail("Objective B translucent engraved plate missing")
 				return
 			if plate.get_node_or_null("D307WizardHeading") == null or plate.get_node_or_null("D307WizardBody") == null or plate.get_node_or_null("D312WizardReward") == null:
 				_fail("D311 Wizard plaque is missing live objective text nodes")
@@ -274,8 +272,8 @@ func _check() -> void:
 		_fail("D293 primary action lacquer holder missing")
 		return
 	var ruby := scene.get_node_or_null("FightButton/DS3FightRubySeal") as TextureRect
-	if ruby == null or ruby.texture == null or ruby.texture.get_size() != Vector2(103, 103):
-		_fail("D293 physical painted ruby crest missing from real Fight Button")
+	if ruby != null and ruby.visible:
+		_fail("Objective B must not overlay the legacy ruby crest on Fight")
 		return
 	var hunt := scene.get_node("HuntOrderButton") as Button
 	scene.call("_select_tactical_order", "hunt", false)

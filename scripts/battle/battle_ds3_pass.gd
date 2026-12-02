@@ -7,6 +7,7 @@ extends RefCounted
 # stay in the production Battle. The ornate fragments are already approved
 # D287 dossier art, never a baked picture of fake buttons or stats.
 const DS3 := preload("res://scripts/ui/misdeal_ds3.gd")
+const RIBBON_SKIN := preload("res://scripts/battle/planning/battle_plan_skin.gd")
 const HUD := preload("res://scripts/ui/hud_visual_v2.gd")
 const WEBP_TEXTURE := preload("res://scripts/ui/runtime_webp_texture.gd")
 const ENGRAVED_FRAME := preload("res://scripts/ui/battle_engraved_frame.gd")
@@ -74,7 +75,6 @@ static func apply(scene: Control) -> void:
 		style_tactic(tactic, tactic.button_pressed, _accent_for(name))
 	style_secondary(scene.get_node("TargetPreviewButton") as Button, MOONSTEEL)
 	style_secondary(scene.get_node("RestartButton") as Button, MOONSTEEL)
-	style_primary(scene.get_node("FightButton") as Button, CRIMSON)
 	(scene.get_node("FightButton") as Button).add_theme_font_size_override("font_size", 27)
 	style_primary(scene.get_node("ResultOverlay/ContinueButton") as Button, BRONZE)
 	# This seal belongs only to the existing real primary action, never to
@@ -86,6 +86,12 @@ static func apply(scene: Control) -> void:
 	# D304: replace the old paint-on-flat-rectangles when all five approved
 	# modules are installed. Fallback to D301 chrome on a code-only checkout.
 	D303_APPROVED.apply(scene)
+	# Objective & Action B supersedes the legacy lacquer crop in both battle modes.
+	var fight := scene.get_node("FightButton") as Button
+	style_primary(fight, CRIMSON)
+	var old_seal := fight.get_node_or_null("DS3FightRubySeal") as CanvasItem
+	if old_seal != null:
+		old_seal.hide()
 	# D307: optional painted two-well objective module; original challenge text is source truth.
 	_install_wizard_plaque(scene)
 	HUD.apply_battle(scene)
@@ -262,25 +268,18 @@ static func _style_side_objective(scene: Control) -> void:
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
-# D311: Approved third variant has restrained bronze framing and a Wizard
-# medallion at left; two live labels mirror the authentic gameplay wording
-# in independent header/body wells (no baked text).
-# On an art-less checkout retain the existing readable D306 Panel + Label.
+# Objective & Action B: a light engraved plate and standalone Wizard crest.
+# Canonical rule and payout remain on ObjectiveLabel, not part of art.
 static func _install_wizard_plaque(scene: Control) -> void:
-	if not ResourceLoader.exists(WIZARD_PLAQUE):
-		return
-	var texture := load(WIZARD_PLAQUE) as Texture2D
-	if texture == null:
-		push_warning("D307: approved Wizard plaque could not be imported")
-		return
+	var texture: Texture2D
+	if ResourceLoader.exists(WIZARD_PLAQUE):
+		texture = load(WIZARD_PLAQUE) as Texture2D
 	var panel := scene.get_node("SideObjectivePanel") as Panel
 	var source := scene.get_node("SideObjectivePanel/ObjectiveLabel") as Label
 	for child in panel.get_children():
 		if child.name.begins_with("DS3"):
 			(child as CanvasItem).hide()
-	panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-	# D311: Preserve D309 fixed-size drawing guard; a TextureRect previously
-	# expanded to imported image dimensions and obscured the entire arena.
+	panel.add_theme_stylebox_override("panel", RIBBON_SKIN.objective_plate())
 	var art := Control.new()
 	art.name = "D307WizardArt"
 	art.set_script(preload("res://scripts/ui/battle_wizard_plaque_canvas.gd"))
@@ -290,71 +289,60 @@ static func _install_wizard_plaque(scene: Control) -> void:
 	art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	panel.add_child(art)
 	art.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-	art.position = Vector2(-16, -14)
-	art.size = Vector2(258, 138)
-	art.queue_redraw()
-	var headline := Label.new()
-	headline.name = "D307WizardHeading"
-	# D312: center the live title within the narrow upper inset.
-	headline.position = Vector2(63, 9)
-	headline.size = Vector2(172, 29)
-	headline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	headline.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	headline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	headline.add_theme_font_size_override("font_size", 11)
-	headline.add_theme_color_override("font_color", PARCHMENT_BRIGHT)
-	headline.add_theme_color_override("font_shadow_color", Color.BLACK)
-	headline.add_theme_constant_override("shadow_offset_x", 1)
-	headline.add_theme_constant_override("shadow_offset_y", 1)
-	headline.z_index = 2
-	headline.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_child(headline)
-	var body := Label.new()
-	body.name = "D307WizardBody"
-	# D313: screenshots showed the separate reward was sitting on the carved
-	# bottom border. Reserve a compact two-line rule zone above its own slot.
-	body.position = Vector2(56, 38)
-	body.size = Vector2(173, 34)
-	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	body.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_theme_font_size_override("font_size", 11)
-	body.add_theme_color_override("font_color", PARCHMENT_BRIGHT)
-	body.add_theme_color_override("font_shadow_color", Color.BLACK)
-	body.add_theme_constant_override("shadow_offset_x", 1)
-	body.add_theme_constant_override("shadow_offset_y", 1)
-	body.z_index = 2
-	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_child(body)
-	# D312: subordinate reward line is a live Label derived from the same
-	# canonical objective, not baked art or a second gameplay payout.
-	var reward := Label.new()
-	reward.name = "D312WizardReward"
-	# Account for Godot Label minimum heights at 11px: the two-line rule
-	# occupies 35px and the reward occupies 23px at runtime, not the smaller
-	# requested sizes. Keep the real rects contiguous (y38..73, y73..96),
-	# above the lower engraved rim, without changing text or source art.
-	reward.position = Vector2(65, 73)
-	reward.size = Vector2(165, 16)
-	reward.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	reward.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	reward.autowrap_mode = TextServer.AUTOWRAP_OFF
-	reward.add_theme_font_size_override("font_size", 11)
-	reward.add_theme_color_override("font_color", Color(0.87, 0.72, 0.50, 1.0))
-	reward.add_theme_color_override("font_outline_color", Color(0.025, 0.015, 0.014, 0.92))
-	reward.add_theme_constant_override("outline_size", 1)
-	reward.z_index = 2
-	reward.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_child(reward)
-	# Keep existing text styles restrained; a one-pixel dark edge is
-	# preferable to bright outline neon or additional brass decorations.
-	for field in [headline, body]:
-		field.add_theme_color_override("font_outline_color", Color(0.020, 0.014, 0.015, 0.94))
-		field.add_theme_constant_override("outline_size", 1)
-	# Hidden visually, but still canonical for rewards, failures and tests.
+	art.position = Vector2(3, 6)
+	art.size = Vector2(60, 60)
+	art.z_index = 1
+	var divider := ColorRect.new()
+	divider.name = "CinematicObjectiveRule"
+	divider.color = Color(RIBBON_SKIN.GILT, 0.48)
+	divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.add_child(divider)
+	_wizard_text(panel, "D307WizardHeading", 13, PARCHMENT_BRIGHT, false)
+	_wizard_text(panel, "D307WizardBody", 14, RIBBON_SKIN.COPY, true)
+	_wizard_text(panel, "D312WizardReward", 14, Color("#d9a65e"), true)
 	source.visible = false
 	sync_side_objective(scene)
 
+static func _wizard_text(panel: Panel, node_name: String, font_size: int, tint: Color, italic: bool) -> Label:
+	var field := Label.new()
+	field.name = node_name
+	var font := RIBBON_SKIN.serif()
+	font.font_italic = italic
+	field.add_theme_font_override("font", font)
+	field.add_theme_font_size_override("font_size", font_size)
+	field.add_theme_color_override("font_color", tint)
+	field.add_theme_color_override("font_shadow_color", Color.BLACK)
+	field.add_theme_color_override("font_outline_color", Color(0.02, 0.014, 0.012, 0.90))
+	field.add_theme_constant_override("shadow_offset_x", 1)
+	field.add_theme_constant_override("shadow_offset_y", 1)
+	field.add_theme_constant_override("outline_size", 1)
+	field.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	field.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	field.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	field.clip_text = true
+	field.z_index = 2
+	panel.add_child(field)
+	return field
+
+static func _layout_wizard_copy(panel: Panel) -> void:
+	var heading := panel.get_node_or_null("D307WizardHeading") as Label
+	if heading == null:
+		return
+	var body := panel.get_node("D307WizardBody") as Label
+	var reward := panel.get_node("D312WizardReward") as Label
+	var divider := panel.get_node("CinematicObjectiveRule") as ColorRect
+	var text_width := panel.size.x - 75.0
+	var font := heading.get_theme_font("font")
+	var heading_size := 13
+	while heading_size > 10 and font.get_string_size(heading.text, HORIZONTAL_ALIGNMENT_LEFT, -1, heading_size).x > text_width:
+		heading_size -= 1
+	heading.add_theme_font_size_override("font_size", heading_size)
+	_place(heading, Vector2(64, 5), Vector2(text_width, 20))
+	_place(divider, Vector2(64, 27), Vector2(text_width, 1))
+	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.max_lines_visible = -1
+	_place(body, Vector2(64, 30), Vector2(text_width, 45 if reward.visible else 69))
+	_place(reward, Vector2(64, 79), Vector2(text_width, 23))
 
 static func sync_side_objective(scene: Control) -> void:
 	var panel := scene.get_node("SideObjectivePanel") as Panel
@@ -390,7 +378,8 @@ static func sync_side_objective(scene: Control) -> void:
 			reward.visible = false
 	var failed := whole.contains("ПРОВАЛЕНО")
 	headline.add_theme_color_override("font_color", Color(1.0, 0.57, 0.47) if failed else PARCHMENT_BRIGHT)
-	body.add_theme_color_override("font_color", Color(1.0, 0.64, 0.55) if failed else PARCHMENT_BRIGHT)
+	body.add_theme_color_override("font_color", Color(1.0, 0.64, 0.55) if failed else RIBBON_SKIN.COPY)
+	_layout_wizard_copy(panel)
 
 
 # Keep the challenge below the lower-left deployment margin during setup,
@@ -399,10 +388,16 @@ static func sync_side_objective(scene: Control) -> void:
 static func position_side_objective(scene: Control, combat_active: bool) -> void:
 	var panel := scene.get_node("SideObjectivePanel") as Panel
 	if combat_active:
-		_place(panel, Vector2(98, 165), Vector2(216, 133))
+		_place(panel, Vector2(98, 165), Vector2(242, 108))
 	else:
-		# D312: four pixels of breathing room above the viewport edge.
-		_place(panel, Vector2(22, 571), Vector2(216, 133))
+		_place(panel, Vector2(22, 571), Vector2(216, 108))
+	_layout_wizard_copy(panel)
+
+
+static func position_plan_objective(scene: Control) -> void:
+	var panel := scene.get_node("SideObjectivePanel") as Panel
+	_place(panel, Vector2(32, 145), Vector2(250, 108))
+	_layout_wizard_copy(panel)
 
 
 static func _material(material: String) -> StyleBoxFlat:
@@ -634,7 +629,7 @@ static func style_primary(button: Button, accent: Color) -> void:
 	button.add_theme_color_override("font_hover_color", Color(1, 0.95, 0.81))
 	button.add_theme_color_override("font_pressed_color", Color(1, 0.96, 0.86))
 	if button.name == "FightButton":
-		D303_APPROVED.style_fight(button)
+		RIBBON_SKIN.action(button, button.get_theme_font("font"), true)
 
 
 static func style_secondary(button: Button, accent: Color) -> void:

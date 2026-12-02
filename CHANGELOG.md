@@ -1,3 +1,9 @@
+## Battle · Objective & Action B
+
+- User-selected translucent engraving replaces the old Wizard plaque with a native beveled shade, isolated Wizard crest, live gold/ivory/amber copy and failure feedback. Slim burgundy strike plate with fine gold edge and end diamonds is shared by campaign/QA planning and classic Fight.
+- Preserved upper Cinematic B, lower Ribbon A layout, original rule, payout, handlers, stages, arenas and saves.
+- D291/D306/D308 and campaign planning smoke PASS on Godot 4.7.2 with current changed scripts over earlier fixture; native full-main I/II visual review pending. Archived the exact B reference outside runtime.
+
 ## Battle Planning · Command Ribbon A
 
 - Replaced the heavy V4 parchment and bronze board with the exact selected A direction: soft translucent dock, dark chamfered stages, gilded typography, fine separators, dashed add slot and retained burgundy start plate. Styled editor fields, target picker and compact field consistently.

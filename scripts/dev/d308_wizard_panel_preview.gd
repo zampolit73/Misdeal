@@ -74,8 +74,9 @@ func _refresh_preview() -> void:
 	var title := "Выполнено" if _outcome == 1 else ("Провалено" if _outcome == 2 else "Активно")
 	top_status.text = "Состояние: %s · %s" % [title, "в бою" if _combat_phase else "до боя"]
 	note_label.text = "Открой настоящий бой, чтобы проверить расположение с героями.\nСейчас показан изолированный превью-режим без изменения правил игры."
-	if objective_panel.get_node_or_null("D307WizardArt") == null:
-		note_label.text = "Внимание: D307 WebP не загрузился. Работает запасное оформление D306."
+	var crest := objective_panel.get_node_or_null("D307WizardArt")
+	if crest == null or crest.get("art_texture") == null:
+		note_label.text = "Внимание: исходный медальон не загрузился; используется векторный знак."
 
 
 func _open_real_battle() -> void:

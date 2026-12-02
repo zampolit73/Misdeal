@@ -218,6 +218,23 @@
   ],
   "new_resources": [
     {
+      "id": "battle-objective-action-b-reference",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Objective & Action B — translucent engraving, exact selected concept 2026-12-02 (WebP Q90)",
+      "obtained_on": "2026-12-02",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Reference-only original Misdeal ImageGen concept from the player's Grave Bell gameplay screenshot and earlier approved Misdeal references. No third-party imagery or player-runtime import. Commercial release audit remains outstanding.",
+      "evidence": "assets/source_archive/battle_objective_action_b/README.md",
+      "files": {
+        "assets/source_archive/battle_objective_action_b/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/battle_objective_action_b/approved_reference.webp": "a2246d9de6ab83086b1c4e2d1a0d82785d6ecb0860ce739bcf71ff8d15227a4f"
+      }
+    },
+    {
       "id": "combat-planning-ribbon-a-reference",
       "status": "verified",
       "origin": "generated",

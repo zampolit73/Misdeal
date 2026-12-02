@@ -5,18 +5,18 @@ const FRAGMENTS := preload("res://scripts/ui/battle_reference_fragments.gd")
 const DOSSIER := preload("res://assets/pixel/ui/squad_dossier_d413/panel.webp")
 const PARCHMENT_SOURCE := preload("res://assets/pixel/ui/card_ds3_locked/front_frame.webp")
 const METAL_SOURCE := preload("res://assets/pixel/ui/battle_ds3_d303/idle_game.webp")
-const BATTLE_RED := preload("res://assets/pixel/ui/battle_ds3_d303/fight_button_game.webp")
 const SEAL := preload("res://assets/pixel/ui/squad_dossier_d287/ruby_crest.webp")
 const INK := Color("#24160e")
 const COPY := Color("#ead4b0")
 const MUTED := Color("#c5ae90")
 static var _tile_styles: Dictionary = {}
 static var _dock_style: StyleBoxTexture
+static var _strike_texture: Texture2D
+static var _objective_style: StyleBoxTexture
 const PALE := Color("#f4d4a2")
 const GILT := Color("#bd8c56")
 const PAPER := Rect2(91, 354, 204, 29)
 const METAL := Rect2(110, 12, 398, 86)
-const RED_PLATE := Rect2(4, 17, 516, 136)
 
 static func serif(bold: bool = false) -> SystemFont:
 	var font := SystemFont.new()
@@ -106,12 +106,12 @@ static func action(button: Button, font: Font, primary: bool = false) -> void:
 		var down: bool = state == "pressed" or state == "hover_pressed"
 		var style: StyleBox
 		if primary:
-			var tone := Color("#cba393") if not active else Color("#f0cbb3")
+			var tone := Color("#dfc6ac") if not active else Color("#ffffff")
 			if down:
-				tone = Color("#a27d71")
+				tone = Color("#bb9684")
 			if state == "disabled":
 				tone = Color("#786c65")
-			style = textured(slice(BATTLE_RED, RED_PLATE), 10, tone)
+			style = _strike_style(tone)
 		else:
 			var fill := Color(0.06, 0.043, 0.03, 0.22)
 			if active:
@@ -121,10 +121,36 @@ static func action(button: Button, font: Font, primary: bool = false) -> void:
 			style = _light_plate(fill, Color(GILT, 0.82 if active else 0.43), true)
 		button.add_theme_stylebox_override(state, style)
 	button.add_theme_stylebox_override("focus", focus())
-	button.add_theme_font_override("font", font)
+	if button.get_theme_font("font") != font:
+		button.add_theme_font_override("font", font)
 	for name in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		button.add_theme_color_override(name, PALE)
 	button.add_theme_color_override("font_disabled_color", Color(MUTED, 0.65))
+
+# Objective & Action B: thin engraved bronze, translucent charcoal and lacquer.
+# Independent scalable plates, never a screenshot or duplicate control.
+static func _svg_texture(markup: String) -> ImageTexture:
+	var image := Image.new()
+	image.load_svg_from_string(markup)
+	return ImageTexture.create_from_image(image)
+
+static func _strike_style(tone: Color) -> StyleBoxTexture:
+	if _strike_texture == null:
+		_strike_texture = _svg_texture('<svg xmlns="http://www.w3.org/2000/svg" width="202" height="36" viewBox="0 0 202 36"><defs><linearGradient id="lacquer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#762a20" stop-opacity="0.94"/><stop offset="0.48" stop-color="#461611" stop-opacity="0.91"/><stop offset="1" stop-color="#210d0a" stop-opacity="0.96"/></linearGradient></defs><path d="M17 1 H185 L201 18 L185 35 H17 L1 18 Z" fill="url(#lacquer)" stroke="#d5ad72" stroke-width="1.2"/><path d="M19 4 H183 L197 18 L183 32 H19 L5 18 Z" fill="none" stroke="#a87543" stroke-opacity="0.6" stroke-width="0.8"/><path d="M2 18 L8 14 L14 18 L8 22 Z M188 18 L194 14 L200 18 L194 22 Z" fill="#30150f" stroke="#dfb87e" stroke-width="1"/></svg>')
+	# Corners and diamonds retain their proportions in the classic button.
+	var box := textured(_strike_texture, 0, tone)
+	for side in [SIDE_LEFT, SIDE_RIGHT]:
+		box.set_texture_margin(side, 20)
+		box.set_content_margin(side, 26 if side == SIDE_LEFT else 14)
+	for side in [SIDE_TOP, SIDE_BOTTOM]:
+		box.set_texture_margin(side, 8)
+	return box
+
+static func objective_plate() -> StyleBoxTexture:
+	if _objective_style == null:
+		var texture := _svg_texture('<svg xmlns="http://www.w3.org/2000/svg" width="250" height="108" viewBox="0 0 250 108"><defs><linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#191715" stop-opacity="0.82"/><stop offset="0.65" stop-color="#16120f" stop-opacity="0.74"/><stop offset="1" stop-color="#332319" stop-opacity="0.64"/></linearGradient></defs><path d="M10 1 H237 L249 13 V95 L237 107 H10 L1 97 V11 Z" fill="url(#shade)" stroke="#bd8c56" stroke-opacity="0.82" stroke-width="1"/><path d="M12 4 H235 L246 15 V93 L235 104 H12 L4 95 V13 Z" fill="none" stroke="#5e452d" stroke-opacity="0.30" stroke-width="0.8"/></svg>')
+		_objective_style = textured(texture, 13)
+	return _objective_style
 
 static func focus() -> StyleBoxFlat:
 	var box := DS3.make_plate(Color.TRANSPARENT, PALE, 1, 0)

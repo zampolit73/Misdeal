@@ -110,7 +110,7 @@ func _hide_classic() -> void:
 			node.visible = false
 	if battle.target_preview != null:
 		battle.target_preview.set_active(false)
-	battle.side_objective_panel.position = Vector2(44, 145)
+	DS3_BATTLE.position_plan_objective(battle)
 
 func _restore_classic() -> void:
 	battle.bottom_hud_panel.visible = true

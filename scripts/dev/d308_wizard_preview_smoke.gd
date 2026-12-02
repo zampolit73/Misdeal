@@ -22,7 +22,7 @@ func _verify() -> void:
 	if art == null or art.get("art_texture") == null:
 		_fail("approved D307 binary art did not load in the F6 scene")
 		return
-	if art.size != Vector2(258, 138) or art.position != Vector2(-16, -14):
+	if art.size != Vector2(60, 60) or art.position != Vector2(3, 6):
 		_fail("D311 F6 art failed to stay inside a compact fixed-size canvas")
 		return
 	var initial_bounds := Rect2(panel.position + art.position, art.size)
@@ -41,15 +41,15 @@ func _verify() -> void:
 	if reward == null or not reward.visible or reward.text != "+15 золота" or original.visible:
 		_fail("D312 live reward inset missing or old source Label visible")
 		return
-	if body.text.contains("+15 золота") or body.position != Vector2(56, 38) or reward.position != Vector2(65, 73):
+	if body.text.contains("+15 золота") or body.position != Vector2(64, 30) or reward.position != Vector2(64, 79):
 		_fail("D312 reward overlaps original rule body")
 		return
-	if header.position != Vector2(63, 9):
+	if header.position != Vector2(64, 5):
 		_fail("D312 title inset no longer aligned with approved medallion")
 		return
 	var rule_rect := Rect2(body.position, body.size)
 	var bonus_rect := Rect2(reward.position, reward.size)
-	if rule_rect.intersects(bonus_rect) or bonus_rect.end.y > 96.0:
+	if rule_rect.intersects(bonus_rect) or bonus_rect.end.y > panel.size.y - 4.0:
 		_fail("D313 bonus still crosses main rule or bottom ornament")
 		return
 	if reward.size.y < 15 or body.size.y < 32:
@@ -105,7 +105,7 @@ func _verify() -> void:
 	if (scene.get_node("PreviewTools/RealBattleButton") as Button).pressed.get_connections().is_empty():
 		_fail("real Battle launch has no connected button")
 		return
-	print("D308_WIZARD_PREVIEW_NATIVE_PASS: D312 typography and live reward, 3 rules, all phases and outcomes")
+	print("D308_WIZARD_PREVIEW_NATIVE_PASS: Objective B typography and live reward, 3 rules, all phases and outcomes")
 	scene.queue_free()
 	await process_frame
 	quit(0)

@@ -92,6 +92,16 @@ func _run() -> void:
 		if not verify(dock != null and dock.texture is GradientTexture2D, "ribbon dock fades into the arena"): return
 		var fade: Gradient = dock.texture.gradient
 		if not verify(fade.sample(0.0).a < fade.sample(1.0).a and fade.sample(1.0).a < 1.0, "dock is translucent at both ends"): return
+		var strike := view.start_button.get_theme_stylebox("normal") as StyleBoxTexture
+		var hover := view.start_button.get_theme_stylebox("hover") as StyleBoxTexture
+		var disabled := view.start_button.get_theme_stylebox("disabled") as StyleBoxTexture
+		if not verify(strike != null and strike.texture is ImageTexture and hover != null and disabled != null, "B engraved primary texture"): return
+		if not verify(strike.modulate_color != hover.modulate_color and strike.modulate_color != disabled.modulate_color, "B primary state feedback"): return
+		var objective: Panel = battle.side_objective_panel
+		if not verify(objective.visible and objective.position == Vector2(32, 145) and objective.size == Vector2(250, 108), "B compact live objective in planning"): return
+		var rule := objective.get_node("D307WizardBody") as Label
+		var reward := objective.get_node("D312WizardReward") as Label
+		if not verify(not Rect2(rule.position, rule.size).intersects(Rect2(reward.position, reward.size)), "B objective copy must not overlap reward"): return
 		var ribbon_role: String = roles[0]
 		driver.resize_plan(ribbon_role, 2)
 		view.refresh_board()
@@ -119,7 +129,7 @@ func _run() -> void:
 		driver.plans[roles[0]].resize_orders(2)
 		driver.plans[roles[0]].orders[0].condition = "time"
 		driver.plans[roles[0]].orders[0].limit = 2
-		driver.start_planned_battle()
+		view.start_button.pressed.emit()
 		await create_timer(1.4).timeout
 		if not verify(battle.combat_started and battle.combat_live, "normal battle failed to start"): return
 		for role in roles:
