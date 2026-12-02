@@ -1,3 +1,10 @@
+## 2026-12-02 — Recruitment Incentive 1.0
+
+- Rebalanced hero-side group compensation: duo +50% HP/+45% damage, trio +20% HP/damage; solo and enemy coefficients unchanged. Existing absolute HP and rescue costs preserved; no AI, layout, art or save schema changes.
+- Show live group bonuses and authored enemy pressure in party and battle copy.
+- Added actual checkpoint build logging and matched recruitment audit: 165 completed cases, selected A (ordinary wins 43→46/48, fallen 39→16, XIII wins 1→4/7); documented remaining wounded group boss losses and Act II ordinary pressure concern.
+- Targeted GUT 64/64, Act II 12/12 completed fights and real Ranger I→II 126/126; native acceptance pending, existing teardown warnings remain. [Evidence](docs/qa/recruitment_incentive_2026-12-02/README.md).
+
 ## 2026-12-02 — Combat Counterplay 1.1 (Last Bell)
 
 - Added encounter-local optional preparation advice to the existing Command Ribbon and tooltip; explained Hunt target commitment; preserved all approved visual geometry and combat rules.

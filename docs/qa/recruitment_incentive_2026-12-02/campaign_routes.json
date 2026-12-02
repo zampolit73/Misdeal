@@ -1,0 +1,1582 @@
+[
+  {
+    "role": "knight",
+    "policy": "baseline",
+    "seed": 29002,
+    "boss": false,
+    "failed": true,
+    "slot": 12,
+    "party": [
+      "knight",
+      "ranger"
+    ],
+    "battles": 5,
+    "wins": 3,
+    "last_deals": 1,
+    "selected": [
+      "lost_purse",
+      "bone_patrol",
+      "ash_rest",
+      "moon_seal",
+      "gravedigger_shop",
+      "bone_tax",
+      "court_of_the_mute",
+      "unsent_letters",
+      "crypt_guard",
+      "broken_crown",
+      "wizard_tithe",
+      "last_camp",
+      "bone_warden"
+    ],
+    "recruitments": [
+      {
+        "before": {
+          "slot": 2,
+          "party": [
+            "knight"
+          ],
+          "hp": {
+            "knight": 280.94
+          },
+          "gold": 60,
+          "build": {
+            "artifact_ids": [],
+            "effective": {
+              "knight": {
+                "attack_interval": 0.828,
+                "attack_range": 56.0,
+                "attack_rate": 1.20772946859903,
+                "base_attack_interval": 0.9,
+                "base_attack_range": 56.0,
+                "base_attack_rate": 1.11111111111111,
+                "base_damage": 18.0,
+                "base_dps": 20.0,
+                "base_hp": 150.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 84.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 34.2,
+                "dps": 41.304347826087,
+                "hp": 473.0,
+                "minimum_range": 0.0,
+                "move_speed": 92.4,
+                "role": "knight",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Рыцарь"
+              }
+            },
+            "event_outcomes": {
+              "lost_purse": "safe"
+            },
+            "hero_fates": {
+              "knight": "protagonist",
+              "mage": "unknown",
+              "ranger": "unknown"
+            },
+            "hero_upgrade_ids": [
+              "knight_iron_oath"
+            ],
+            "last_deal_hp_penalty": 0.0,
+            "oath_rank": 0,
+            "party_damage_bonus": 0.0,
+            "party_hp_bonus": 0.0,
+            "rescue_scar_roles": [],
+            "starting_style": "",
+            "wizard_debt_active": false,
+            "wizard_mark_danger_active": false
+          }
+        },
+        "after": {
+          "slot": 3,
+          "party": [
+            "knight",
+            "ranger"
+          ],
+          "hp": {
+            "knight": 250.0,
+            "ranger": 108.0
+          },
+          "gold": 60,
+          "build": {
+            "artifact_ids": [],
+            "effective": {
+              "knight": {
+                "attack_interval": 1.035,
+                "attack_range": 56.0,
+                "attack_rate": 0.966183574879227,
+                "base_attack_interval": 0.9,
+                "base_attack_range": 56.0,
+                "base_attack_rate": 1.11111111111111,
+                "base_damage": 18.0,
+                "base_dps": 20.0,
+                "base_hp": 150.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 84.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 20.7,
+                "dps": 20.0,
+                "hp": 250.0,
+                "minimum_range": 0.0,
+                "move_speed": 84.0,
+                "role": "knight",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Рыцарь"
+              },
+              "ranger": {
+                "attack_interval": 0.72,
+                "attack_range": 185.0,
+                "attack_rate": 1.38888888888889,
+                "base_attack_interval": 0.72,
+                "base_attack_range": 185.0,
+                "base_attack_rate": 1.38888888888889,
+                "base_damage": 14.0,
+                "base_dps": 19.4444444444444,
+                "base_hp": 90.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 72.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 16.1,
+                "dps": 22.3611111111111,
+                "hp": 108.0,
+                "minimum_range": 0.0,
+                "move_speed": 72.0,
+                "role": "ranger",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Следопыт"
+              }
+            },
+            "event_outcomes": {
+              "lost_purse": "safe"
+            },
+            "hero_fates": {
+              "knight": "protagonist",
+              "mage": "unknown",
+              "ranger": "joined"
+            },
+            "hero_upgrade_ids": [
+              "knight_iron_oath"
+            ],
+            "last_deal_hp_penalty": 0.0,
+            "oath_rank": 0,
+            "party_damage_bonus": 0.0,
+            "party_hp_bonus": 0.0,
+            "rescue_scar_roles": [
+              "ranger"
+            ],
+            "starting_style": "",
+            "wizard_debt_active": false,
+            "wizard_mark_danger_active": false
+          }
+        }
+      }
+    ],
+    "results": [
+      {
+        "encounter": "bone_patrol",
+        "won": true,
+        "seconds": 10.0000000000001,
+        "hp": {
+          "knight": 280.94
+        },
+        "party": [
+          "knight"
+        ]
+      },
+      {
+        "encounter": "court_of_the_mute",
+        "won": true,
+        "seconds": 12.4166666666669,
+        "hp": {
+          "knight": 250.0,
+          "ranger": 87.84
+        },
+        "party": [
+          "knight",
+          "ranger"
+        ]
+      },
+      {
+        "encounter": "crypt_guard",
+        "won": true,
+        "seconds": 11.6333333333335,
+        "hp": {
+          "knight": 214.0,
+          "ranger": 48.6
+        },
+        "party": [
+          "knight",
+          "ranger"
+        ]
+      },
+      {
+        "encounter": "bone_warden",
+        "won": false,
+        "seconds": 21.4166666666667,
+        "hp": {
+          "knight": 226.0,
+          "ranger": 54.0
+        },
+        "party": [
+          "knight",
+          "ranger"
+        ]
+      },
+      {
+        "encounter": "bone_warden",
+        "won": false,
+        "seconds": 22.7833333333333,
+        "hp": {
+          "knight": 226.0,
+          "ranger": 54.0
+        },
+        "party": [
+          "knight",
+          "ranger"
+        ]
+      }
+    ]
+  },
+  {
+    "role": "knight",
+    "policy": "recruit",
+    "seed": 29002,
+    "boss": false,
+    "failed": true,
+    "slot": 12,
+    "party": [
+      "knight",
+      "ranger"
+    ],
+    "battles": 5,
+    "wins": 3,
+    "last_deals": 1,
+    "selected": [
+      "lost_purse",
+      "bone_patrol",
+      "ash_rest",
+      "moon_seal",
+      "gravedigger_shop",
+      "bone_tax",
+      "court_of_the_mute",
+      "jack",
+      "crypt_guard",
+      "broken_crown",
+      "blood_ledger",
+      "wizard_tithe",
+      "bone_warden"
+    ],
+    "recruitments": [
+      {
+        "before": {
+          "slot": 2,
+          "party": [
+            "knight"
+          ],
+          "hp": {
+            "knight": 280.94
+          },
+          "gold": 60,
+          "build": {
+            "artifact_ids": [],
+            "effective": {
+              "knight": {
+                "attack_interval": 0.828,
+                "attack_range": 56.0,
+                "attack_rate": 1.20772946859903,
+                "base_attack_interval": 0.9,
+                "base_attack_range": 56.0,
+                "base_attack_rate": 1.11111111111111,
+                "base_damage": 18.0,
+                "base_dps": 20.0,
+                "base_hp": 150.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 84.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 34.2,
+                "dps": 41.304347826087,
+                "hp": 473.0,
+                "minimum_range": 0.0,
+                "move_speed": 92.4,
+                "role": "knight",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Рыцарь"
+              }
+            },
+            "event_outcomes": {
+              "lost_purse": "safe"
+            },
+            "hero_fates": {
+              "knight": "protagonist",
+              "mage": "unknown",
+              "ranger": "unknown"
+            },
+            "hero_upgrade_ids": [
+              "knight_iron_oath"
+            ],
+            "last_deal_hp_penalty": 0.0,
+            "oath_rank": 0,
+            "party_damage_bonus": 0.0,
+            "party_hp_bonus": 0.0,
+            "rescue_scar_roles": [],
+            "starting_style": "",
+            "wizard_debt_active": false,
+            "wizard_mark_danger_active": false
+          }
+        },
+        "after": {
+          "slot": 3,
+          "party": [
+            "knight",
+            "ranger"
+          ],
+          "hp": {
+            "knight": 250.0,
+            "ranger": 108.0
+          },
+          "gold": 60,
+          "build": {
+            "artifact_ids": [],
+            "effective": {
+              "knight": {
+                "attack_interval": 1.035,
+                "attack_range": 56.0,
+                "attack_rate": 0.966183574879227,
+                "base_attack_interval": 0.9,
+                "base_attack_range": 56.0,
+                "base_attack_rate": 1.11111111111111,
+                "base_damage": 18.0,
+                "base_dps": 20.0,
+                "base_hp": 150.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 84.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 20.7,
+                "dps": 20.0,
+                "hp": 250.0,
+                "minimum_range": 0.0,
+                "move_speed": 84.0,
+                "role": "knight",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Рыцарь"
+              },
+              "ranger": {
+                "attack_interval": 0.72,
+                "attack_range": 185.0,
+                "attack_rate": 1.38888888888889,
+                "base_attack_interval": 0.72,
+                "base_attack_range": 185.0,
+                "base_attack_rate": 1.38888888888889,
+                "base_damage": 14.0,
+                "base_dps": 19.4444444444444,
+                "base_hp": 90.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 72.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 16.1,
+                "dps": 22.3611111111111,
+                "hp": 108.0,
+                "minimum_range": 0.0,
+                "move_speed": 72.0,
+                "role": "ranger",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Следопыт"
+              }
+            },
+            "event_outcomes": {
+              "lost_purse": "safe"
+            },
+            "hero_fates": {
+              "knight": "protagonist",
+              "mage": "unknown",
+              "ranger": "joined"
+            },
+            "hero_upgrade_ids": [
+              "knight_iron_oath"
+            ],
+            "last_deal_hp_penalty": 0.0,
+            "oath_rank": 0,
+            "party_damage_bonus": 0.0,
+            "party_hp_bonus": 0.0,
+            "rescue_scar_roles": [
+              "ranger"
+            ],
+            "starting_style": "",
+            "wizard_debt_active": false,
+            "wizard_mark_danger_active": false
+          }
+        }
+      }
+    ],
+    "results": [
+      {
+        "encounter": "bone_patrol",
+        "won": true,
+        "seconds": 10.0000000000001,
+        "hp": {
+          "knight": 280.94
+        },
+        "party": [
+          "knight"
+        ]
+      },
+      {
+        "encounter": "court_of_the_mute",
+        "won": true,
+        "seconds": 12.4166666666669,
+        "hp": {
+          "knight": 250.0,
+          "ranger": 87.84
+        },
+        "party": [
+          "knight",
+          "ranger"
+        ]
+      },
+      {
+        "encounter": "crypt_guard",
+        "won": true,
+        "seconds": 12.5833333333335,
+        "hp": {
+          "knight": 155.0,
+          "ranger": 108.0
+        },
+        "party": [
+          "knight",
+          "ranger"
+        ]
+      },
+      {
+        "encounter": "bone_warden",
+        "won": false,
+        "seconds": 21.2666666666667,
+        "hp": {
+          "knight": 196.0,
+          "ranger": 42.0
+        },
+        "party": [
+          "knight",
+          "ranger"
+        ]
+      },
+      {
+        "encounter": "bone_warden",
+        "won": false,
+        "seconds": 16.966666666667,
+        "hp": {
+          "knight": 196.0,
+          "ranger": 42.0
+        },
+        "party": [
+          "knight",
+          "ranger"
+        ]
+      }
+    ]
+  },
+  {
+    "role": "mage",
+    "policy": "baseline",
+    "seed": 29002,
+    "boss": false,
+    "failed": true,
+    "slot": 12,
+    "party": [
+      "mage",
+      "ranger",
+      "knight"
+    ],
+    "battles": 5,
+    "wins": 3,
+    "last_deals": 1,
+    "selected": [
+      "lost_purse",
+      "bone_patrol",
+      "ash_rest",
+      "borrowed_boots",
+      "curse_forge",
+      "gravedigger_shop",
+      "iron_wall",
+      "jack",
+      "crypt_guard",
+      "broken_crown",
+      "last_camp",
+      "wizard_tithe",
+      "bone_warden"
+    ],
+    "recruitments": [
+      {
+        "before": {
+          "slot": 2,
+          "party": [
+            "mage"
+          ],
+          "hp": {
+            "mage": 99.0
+          },
+          "gold": 60,
+          "build": {
+            "artifact_ids": [],
+            "effective": {
+              "mage": {
+                "attack_interval": 1.0,
+                "attack_range": 155.0,
+                "attack_rate": 1.0,
+                "base_attack_interval": 1.25,
+                "base_attack_range": 155.0,
+                "base_attack_rate": 0.8,
+                "base_damage": 24.0,
+                "base_dps": 19.2,
+                "base_hp": 80.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 66.0,
+                "base_splash_damage": 0.5,
+                "base_splash_radius": 95.0,
+                "damage": 75.24,
+                "dps": 75.24,
+                "hp": 99.0,
+                "minimum_range": 0.0,
+                "move_speed": 72.6,
+                "role": "mage",
+                "splash_damage": 0.5,
+                "splash_radius": 95.0,
+                "unit_name": "Маг"
+              }
+            },
+            "event_outcomes": {
+              "lost_purse": "safe"
+            },
+            "hero_fates": {
+              "knight": "unknown",
+              "mage": "protagonist",
+              "ranger": "unknown"
+            },
+            "hero_upgrade_ids": [
+              "mage_glass_heart"
+            ],
+            "last_deal_hp_penalty": 0.0,
+            "oath_rank": 0,
+            "party_damage_bonus": 0.0,
+            "party_hp_bonus": 0.0,
+            "rescue_scar_roles": [],
+            "starting_style": "",
+            "wizard_debt_active": false,
+            "wizard_mark_danger_active": false
+          }
+        },
+        "after": {
+          "slot": 3,
+          "party": [
+            "mage",
+            "ranger"
+          ],
+          "hp": {
+            "mage": 46.0,
+            "ranger": 108.0
+          },
+          "gold": 60,
+          "build": {
+            "artifact_ids": [],
+            "effective": {
+              "mage": {
+                "attack_interval": 1.25,
+                "attack_range": 155.0,
+                "attack_rate": 0.8,
+                "base_attack_interval": 1.25,
+                "base_attack_range": 155.0,
+                "base_attack_rate": 0.8,
+                "base_damage": 24.0,
+                "base_dps": 19.2,
+                "base_hp": 80.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 66.0,
+                "base_splash_damage": 0.5,
+                "base_splash_radius": 95.0,
+                "damage": 45.54,
+                "dps": 36.432,
+                "hp": 46.0,
+                "minimum_range": 0.0,
+                "move_speed": 66.0,
+                "role": "mage",
+                "splash_damage": 0.5,
+                "splash_radius": 95.0,
+                "unit_name": "Маг"
+              },
+              "ranger": {
+                "attack_interval": 0.72,
+                "attack_range": 185.0,
+                "attack_rate": 1.38888888888889,
+                "base_attack_interval": 0.72,
+                "base_attack_range": 185.0,
+                "base_attack_rate": 1.38888888888889,
+                "base_damage": 14.0,
+                "base_dps": 19.4444444444444,
+                "base_hp": 90.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 72.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 16.1,
+                "dps": 22.3611111111111,
+                "hp": 108.0,
+                "minimum_range": 0.0,
+                "move_speed": 72.0,
+                "role": "ranger",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Следопыт"
+              }
+            },
+            "event_outcomes": {
+              "lost_purse": "safe"
+            },
+            "hero_fates": {
+              "knight": "unknown",
+              "mage": "protagonist",
+              "ranger": "joined"
+            },
+            "hero_upgrade_ids": [
+              "mage_glass_heart"
+            ],
+            "last_deal_hp_penalty": 0.0,
+            "oath_rank": 0,
+            "party_damage_bonus": 0.0,
+            "party_hp_bonus": 0.0,
+            "rescue_scar_roles": [
+              "ranger"
+            ],
+            "starting_style": "",
+            "wizard_debt_active": false,
+            "wizard_mark_danger_active": false
+          }
+        }
+      },
+      {
+        "before": {
+          "slot": 10,
+          "party": [
+            "mage",
+            "ranger"
+          ],
+          "hp": {
+            "mage": 34.0,
+            "ranger": 92.925
+          },
+          "gold": 17,
+          "build": {
+            "artifact_ids": [
+              "blind_quiver",
+              "cracked_focus",
+              "broken_crown"
+            ],
+            "effective": {
+              "mage": {
+                "attack_interval": 0.8125,
+                "attack_range": 155.0,
+                "attack_rate": 1.23076923076923,
+                "base_attack_interval": 1.25,
+                "base_attack_range": 155.0,
+                "base_attack_rate": 0.8,
+                "base_damage": 24.0,
+                "base_dps": 19.2,
+                "base_hp": 80.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 66.0,
+                "base_splash_damage": 0.5,
+                "base_splash_radius": 95.0,
+                "damage": 34.077545568,
+                "dps": 41.9415945452307,
+                "hp": 34.0,
+                "minimum_range": 0.0,
+                "move_speed": 60.588,
+                "role": "mage",
+                "splash_damage": 1.1,
+                "splash_radius": 225.0,
+                "unit_name": "Маг"
+              },
+              "ranger": {
+                "attack_interval": 0.348192,
+                "attack_range": 185.0,
+                "attack_rate": 2.87197867843029,
+                "base_attack_interval": 0.72,
+                "base_attack_range": 185.0,
+                "base_attack_rate": 1.38888888888889,
+                "base_damage": 14.0,
+                "base_dps": 19.4444444444444,
+                "base_hp": 90.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 72.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 15.32076,
+                "dps": 44.0008960573477,
+                "hp": 96.0,
+                "minimum_range": 55.0,
+                "move_speed": 77.76,
+                "role": "ranger",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Следопыт"
+              }
+            },
+            "event_outcomes": {
+              "borrowed_boots": "repair",
+              "broken_crown": "wear",
+              "gravedigger_shop": "bought",
+              "jack": "recruited",
+              "lost_purse": "safe"
+            },
+            "hero_fates": {
+              "knight": "unknown",
+              "mage": "protagonist",
+              "ranger": "joined"
+            },
+            "hero_upgrade_ids": [
+              "mage_glass_heart",
+              "ranger_arrowstorm",
+              "mage_overload",
+              "mage_wildfire"
+            ],
+            "last_deal_hp_penalty": 0.0,
+            "oath_rank": 0,
+            "party_damage_bonus": 0.0,
+            "party_hp_bonus": 0.0,
+            "rescue_scar_roles": [
+              "ranger"
+            ],
+            "starting_style": "",
+            "wizard_debt_active": false,
+            "wizard_mark_danger_active": false
+          }
+        },
+        "after": {
+          "slot": 11,
+          "party": [
+            "mage",
+            "ranger",
+            "knight"
+          ],
+          "hp": {
+            "knight": 140.0,
+            "mage": 20.0,
+            "ranger": 80.0
+          },
+          "gold": 17,
+          "build": {
+            "artifact_ids": [
+              "blind_quiver",
+              "cracked_focus",
+              "broken_crown"
+            ],
+            "effective": {
+              "knight": {
+                "attack_interval": 0.9,
+                "attack_range": 56.0,
+                "attack_rate": 1.11111111111111,
+                "base_attack_interval": 0.9,
+                "base_attack_range": 56.0,
+                "base_attack_rate": 1.11111111111111,
+                "base_damage": 18.0,
+                "base_dps": 20.0,
+                "base_hp": 150.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 84.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 21.96,
+                "dps": 24.4,
+                "hp": 140.0,
+                "minimum_range": 0.0,
+                "move_speed": 90.72,
+                "role": "knight",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Рыцарь"
+              },
+              "mage": {
+                "attack_interval": 0.8125,
+                "attack_range": 155.0,
+                "attack_rate": 1.23076923076923,
+                "base_attack_interval": 1.25,
+                "base_attack_range": 155.0,
+                "base_attack_rate": 0.8,
+                "base_damage": 24.0,
+                "base_dps": 19.2,
+                "base_hp": 80.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 66.0,
+                "base_splash_damage": 0.5,
+                "base_splash_radius": 95.0,
+                "damage": 29.63264832,
+                "dps": 36.4709517784615,
+                "hp": 20.0,
+                "minimum_range": 0.0,
+                "move_speed": 60.588,
+                "role": "mage",
+                "splash_damage": 1.1,
+                "splash_radius": 225.0,
+                "unit_name": "Маг"
+              },
+              "ranger": {
+                "attack_interval": 0.348192,
+                "attack_range": 185.0,
+                "attack_rate": 2.87197867843029,
+                "base_attack_interval": 0.72,
+                "base_attack_range": 185.0,
+                "base_attack_rate": 1.38888888888889,
+                "base_damage": 14.0,
+                "base_dps": 19.4444444444444,
+                "base_hp": 90.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 72.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 13.3224,
+                "dps": 38.2616487455197,
+                "hp": 80.0,
+                "minimum_range": 55.0,
+                "move_speed": 77.76,
+                "role": "ranger",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Следопыт"
+              }
+            },
+            "event_outcomes": {
+              "borrowed_boots": "repair",
+              "broken_crown": "wear",
+              "gravedigger_shop": "bought",
+              "jack": "recruited",
+              "lost_purse": "safe"
+            },
+            "hero_fates": {
+              "knight": "joined",
+              "mage": "protagonist",
+              "ranger": "joined"
+            },
+            "hero_upgrade_ids": [
+              "mage_glass_heart",
+              "ranger_arrowstorm",
+              "mage_overload",
+              "mage_wildfire"
+            ],
+            "last_deal_hp_penalty": 0.0,
+            "oath_rank": 0,
+            "party_damage_bonus": 0.0,
+            "party_hp_bonus": 0.0,
+            "rescue_scar_roles": [
+              "ranger",
+              "knight"
+            ],
+            "starting_style": "",
+            "wizard_debt_active": false,
+            "wizard_mark_danger_active": false
+          }
+        }
+      }
+    ],
+    "results": [
+      {
+        "encounter": "bone_patrol",
+        "won": true,
+        "seconds": 6.24999999999998,
+        "hp": {
+          "mage": 176.0
+        },
+        "party": [
+          "mage"
+        ]
+      },
+      {
+        "encounter": "iron_wall",
+        "won": true,
+        "seconds": 13.3000000000002,
+        "hp": {
+          "mage": 37.7,
+          "ranger": 54.0
+        },
+        "party": [
+          "mage",
+          "ranger"
+        ]
+      },
+      {
+        "encounter": "crypt_guard",
+        "won": true,
+        "seconds": 9.35000000000004,
+        "hp": {
+          "mage": 46.0,
+          "ranger": 92.925
+        },
+        "party": [
+          "mage",
+          "ranger"
+        ]
+      },
+      {
+        "encounter": "bone_warden",
+        "won": false,
+        "seconds": 19.2500000000002,
+        "hp": {
+          "knight": 120.0,
+          "mage": 20.0,
+          "ranger": 60.0
+        },
+        "party": [
+          "mage",
+          "ranger",
+          "knight"
+        ]
+      },
+      {
+        "encounter": "bone_warden",
+        "won": false,
+        "seconds": 21.2500000000001,
+        "hp": {
+          "knight": 120.0,
+          "mage": 20.0,
+          "ranger": 60.0
+        },
+        "party": [
+          "mage",
+          "ranger",
+          "knight"
+        ]
+      }
+    ]
+  },
+  {
+    "role": "mage",
+    "policy": "recruit",
+    "seed": 29002,
+    "boss": false,
+    "failed": true,
+    "slot": 12,
+    "party": [
+      "mage",
+      "ranger",
+      "knight"
+    ],
+    "battles": 5,
+    "wins": 3,
+    "last_deals": 1,
+    "selected": [
+      "lost_purse",
+      "bone_patrol",
+      "ash_rest",
+      "borrowed_boots",
+      "curse_forge",
+      "gravedigger_shop",
+      "iron_wall",
+      "jack",
+      "crypt_guard",
+      "broken_crown",
+      "last_camp",
+      "wizard_tithe",
+      "bone_warden"
+    ],
+    "recruitments": [
+      {
+        "before": {
+          "slot": 2,
+          "party": [
+            "mage"
+          ],
+          "hp": {
+            "mage": 99.0
+          },
+          "gold": 60,
+          "build": {
+            "artifact_ids": [],
+            "effective": {
+              "mage": {
+                "attack_interval": 1.0,
+                "attack_range": 155.0,
+                "attack_rate": 1.0,
+                "base_attack_interval": 1.25,
+                "base_attack_range": 155.0,
+                "base_attack_rate": 0.8,
+                "base_damage": 24.0,
+                "base_dps": 19.2,
+                "base_hp": 80.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 66.0,
+                "base_splash_damage": 0.5,
+                "base_splash_radius": 95.0,
+                "damage": 75.24,
+                "dps": 75.24,
+                "hp": 99.0,
+                "minimum_range": 0.0,
+                "move_speed": 72.6,
+                "role": "mage",
+                "splash_damage": 0.5,
+                "splash_radius": 95.0,
+                "unit_name": "Маг"
+              }
+            },
+            "event_outcomes": {
+              "lost_purse": "safe"
+            },
+            "hero_fates": {
+              "knight": "unknown",
+              "mage": "protagonist",
+              "ranger": "unknown"
+            },
+            "hero_upgrade_ids": [
+              "mage_glass_heart"
+            ],
+            "last_deal_hp_penalty": 0.0,
+            "oath_rank": 0,
+            "party_damage_bonus": 0.0,
+            "party_hp_bonus": 0.0,
+            "rescue_scar_roles": [],
+            "starting_style": "",
+            "wizard_debt_active": false,
+            "wizard_mark_danger_active": false
+          }
+        },
+        "after": {
+          "slot": 3,
+          "party": [
+            "mage",
+            "ranger"
+          ],
+          "hp": {
+            "mage": 46.0,
+            "ranger": 108.0
+          },
+          "gold": 60,
+          "build": {
+            "artifact_ids": [],
+            "effective": {
+              "mage": {
+                "attack_interval": 1.25,
+                "attack_range": 155.0,
+                "attack_rate": 0.8,
+                "base_attack_interval": 1.25,
+                "base_attack_range": 155.0,
+                "base_attack_rate": 0.8,
+                "base_damage": 24.0,
+                "base_dps": 19.2,
+                "base_hp": 80.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 66.0,
+                "base_splash_damage": 0.5,
+                "base_splash_radius": 95.0,
+                "damage": 45.54,
+                "dps": 36.432,
+                "hp": 46.0,
+                "minimum_range": 0.0,
+                "move_speed": 66.0,
+                "role": "mage",
+                "splash_damage": 0.5,
+                "splash_radius": 95.0,
+                "unit_name": "Маг"
+              },
+              "ranger": {
+                "attack_interval": 0.72,
+                "attack_range": 185.0,
+                "attack_rate": 1.38888888888889,
+                "base_attack_interval": 0.72,
+                "base_attack_range": 185.0,
+                "base_attack_rate": 1.38888888888889,
+                "base_damage": 14.0,
+                "base_dps": 19.4444444444444,
+                "base_hp": 90.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 72.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 16.1,
+                "dps": 22.3611111111111,
+                "hp": 108.0,
+                "minimum_range": 0.0,
+                "move_speed": 72.0,
+                "role": "ranger",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Следопыт"
+              }
+            },
+            "event_outcomes": {
+              "lost_purse": "safe"
+            },
+            "hero_fates": {
+              "knight": "unknown",
+              "mage": "protagonist",
+              "ranger": "joined"
+            },
+            "hero_upgrade_ids": [
+              "mage_glass_heart"
+            ],
+            "last_deal_hp_penalty": 0.0,
+            "oath_rank": 0,
+            "party_damage_bonus": 0.0,
+            "party_hp_bonus": 0.0,
+            "rescue_scar_roles": [
+              "ranger"
+            ],
+            "starting_style": "",
+            "wizard_debt_active": false,
+            "wizard_mark_danger_active": false
+          }
+        }
+      },
+      {
+        "before": {
+          "slot": 10,
+          "party": [
+            "mage",
+            "ranger"
+          ],
+          "hp": {
+            "mage": 34.0,
+            "ranger": 92.925
+          },
+          "gold": 17,
+          "build": {
+            "artifact_ids": [
+              "blind_quiver",
+              "cracked_focus",
+              "broken_crown"
+            ],
+            "effective": {
+              "mage": {
+                "attack_interval": 0.8125,
+                "attack_range": 155.0,
+                "attack_rate": 1.23076923076923,
+                "base_attack_interval": 1.25,
+                "base_attack_range": 155.0,
+                "base_attack_rate": 0.8,
+                "base_damage": 24.0,
+                "base_dps": 19.2,
+                "base_hp": 80.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 66.0,
+                "base_splash_damage": 0.5,
+                "base_splash_radius": 95.0,
+                "damage": 34.077545568,
+                "dps": 41.9415945452307,
+                "hp": 34.0,
+                "minimum_range": 0.0,
+                "move_speed": 60.588,
+                "role": "mage",
+                "splash_damage": 1.1,
+                "splash_radius": 225.0,
+                "unit_name": "Маг"
+              },
+              "ranger": {
+                "attack_interval": 0.348192,
+                "attack_range": 185.0,
+                "attack_rate": 2.87197867843029,
+                "base_attack_interval": 0.72,
+                "base_attack_range": 185.0,
+                "base_attack_rate": 1.38888888888889,
+                "base_damage": 14.0,
+                "base_dps": 19.4444444444444,
+                "base_hp": 90.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 72.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 15.32076,
+                "dps": 44.0008960573477,
+                "hp": 96.0,
+                "minimum_range": 55.0,
+                "move_speed": 77.76,
+                "role": "ranger",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Следопыт"
+              }
+            },
+            "event_outcomes": {
+              "borrowed_boots": "repair",
+              "broken_crown": "wear",
+              "gravedigger_shop": "bought",
+              "jack": "recruited",
+              "lost_purse": "safe"
+            },
+            "hero_fates": {
+              "knight": "unknown",
+              "mage": "protagonist",
+              "ranger": "joined"
+            },
+            "hero_upgrade_ids": [
+              "mage_glass_heart",
+              "ranger_arrowstorm",
+              "mage_overload",
+              "mage_wildfire"
+            ],
+            "last_deal_hp_penalty": 0.0,
+            "oath_rank": 0,
+            "party_damage_bonus": 0.0,
+            "party_hp_bonus": 0.0,
+            "rescue_scar_roles": [
+              "ranger"
+            ],
+            "starting_style": "",
+            "wizard_debt_active": false,
+            "wizard_mark_danger_active": false
+          }
+        },
+        "after": {
+          "slot": 11,
+          "party": [
+            "mage",
+            "ranger",
+            "knight"
+          ],
+          "hp": {
+            "knight": 140.0,
+            "mage": 20.0,
+            "ranger": 80.0
+          },
+          "gold": 17,
+          "build": {
+            "artifact_ids": [
+              "blind_quiver",
+              "cracked_focus",
+              "broken_crown"
+            ],
+            "effective": {
+              "knight": {
+                "attack_interval": 0.9,
+                "attack_range": 56.0,
+                "attack_rate": 1.11111111111111,
+                "base_attack_interval": 0.9,
+                "base_attack_range": 56.0,
+                "base_attack_rate": 1.11111111111111,
+                "base_damage": 18.0,
+                "base_dps": 20.0,
+                "base_hp": 150.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 84.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 21.96,
+                "dps": 24.4,
+                "hp": 140.0,
+                "minimum_range": 0.0,
+                "move_speed": 90.72,
+                "role": "knight",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Рыцарь"
+              },
+              "mage": {
+                "attack_interval": 0.8125,
+                "attack_range": 155.0,
+                "attack_rate": 1.23076923076923,
+                "base_attack_interval": 1.25,
+                "base_attack_range": 155.0,
+                "base_attack_rate": 0.8,
+                "base_damage": 24.0,
+                "base_dps": 19.2,
+                "base_hp": 80.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 66.0,
+                "base_splash_damage": 0.5,
+                "base_splash_radius": 95.0,
+                "damage": 29.63264832,
+                "dps": 36.4709517784615,
+                "hp": 20.0,
+                "minimum_range": 0.0,
+                "move_speed": 60.588,
+                "role": "mage",
+                "splash_damage": 1.1,
+                "splash_radius": 225.0,
+                "unit_name": "Маг"
+              },
+              "ranger": {
+                "attack_interval": 0.348192,
+                "attack_range": 185.0,
+                "attack_rate": 2.87197867843029,
+                "base_attack_interval": 0.72,
+                "base_attack_range": 185.0,
+                "base_attack_rate": 1.38888888888889,
+                "base_damage": 14.0,
+                "base_dps": 19.4444444444444,
+                "base_hp": 90.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 72.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 13.3224,
+                "dps": 38.2616487455197,
+                "hp": 80.0,
+                "minimum_range": 55.0,
+                "move_speed": 77.76,
+                "role": "ranger",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Следопыт"
+              }
+            },
+            "event_outcomes": {
+              "borrowed_boots": "repair",
+              "broken_crown": "wear",
+              "gravedigger_shop": "bought",
+              "jack": "recruited",
+              "lost_purse": "safe"
+            },
+            "hero_fates": {
+              "knight": "joined",
+              "mage": "protagonist",
+              "ranger": "joined"
+            },
+            "hero_upgrade_ids": [
+              "mage_glass_heart",
+              "ranger_arrowstorm",
+              "mage_overload",
+              "mage_wildfire"
+            ],
+            "last_deal_hp_penalty": 0.0,
+            "oath_rank": 0,
+            "party_damage_bonus": 0.0,
+            "party_hp_bonus": 0.0,
+            "rescue_scar_roles": [
+              "ranger",
+              "knight"
+            ],
+            "starting_style": "",
+            "wizard_debt_active": false,
+            "wizard_mark_danger_active": false
+          }
+        }
+      }
+    ],
+    "results": [
+      {
+        "encounter": "bone_patrol",
+        "won": true,
+        "seconds": 6.24999999999998,
+        "hp": {
+          "mage": 176.0
+        },
+        "party": [
+          "mage"
+        ]
+      },
+      {
+        "encounter": "iron_wall",
+        "won": true,
+        "seconds": 13.3000000000002,
+        "hp": {
+          "mage": 37.7,
+          "ranger": 54.0
+        },
+        "party": [
+          "mage",
+          "ranger"
+        ]
+      },
+      {
+        "encounter": "crypt_guard",
+        "won": true,
+        "seconds": 9.35000000000004,
+        "hp": {
+          "mage": 46.0,
+          "ranger": 92.925
+        },
+        "party": [
+          "mage",
+          "ranger"
+        ]
+      },
+      {
+        "encounter": "bone_warden",
+        "won": false,
+        "seconds": 19.2500000000002,
+        "hp": {
+          "knight": 120.0,
+          "mage": 20.0,
+          "ranger": 60.0
+        },
+        "party": [
+          "mage",
+          "ranger",
+          "knight"
+        ]
+      },
+      {
+        "encounter": "bone_warden",
+        "won": false,
+        "seconds": 21.2500000000001,
+        "hp": {
+          "knight": 120.0,
+          "mage": 20.0,
+          "ranger": 60.0
+        },
+        "party": [
+          "mage",
+          "ranger",
+          "knight"
+        ]
+      }
+    ]
+  },
+  {
+    "role": "ranger",
+    "policy": "baseline",
+    "seed": 29002,
+    "boss": true,
+    "failed": false,
+    "slot": 12,
+    "party": [
+      "ranger"
+    ],
+    "battles": 4,
+    "wins": 4,
+    "last_deals": 0,
+    "selected": [
+      "lost_purse",
+      "bone_patrol",
+      "ash_rest",
+      "moon_seal",
+      "gravedigger_shop",
+      "bone_tax",
+      "black_lantern_road",
+      "false_weights",
+      "crypt_guard",
+      "broken_crown",
+      "wizard_tithe",
+      "last_signal",
+      "bone_warden"
+    ],
+    "recruitments": [],
+    "results": [
+      {
+        "encounter": "bone_patrol",
+        "won": true,
+        "seconds": 9.8333333333334,
+        "hp": {
+          "ranger": 163.78
+        },
+        "party": [
+          "ranger"
+        ]
+      },
+      {
+        "encounter": "black_lantern_road",
+        "won": true,
+        "seconds": 7.03333333333331,
+        "hp": {
+          "ranger": 165.0
+        },
+        "party": [
+          "ranger"
+        ]
+      },
+      {
+        "encounter": "crypt_guard",
+        "won": true,
+        "seconds": 7.73333333333331,
+        "hp": {
+          "ranger": 200.2
+        },
+        "party": [
+          "ranger"
+        ]
+      },
+      {
+        "encounter": "bone_warden",
+        "won": true,
+        "seconds": 15.4000000000003,
+        "hp": {
+          "ranger": 131.11
+        },
+        "party": [
+          "ranger"
+        ]
+      }
+    ]
+  },
+  {
+    "role": "ranger",
+    "policy": "recruit",
+    "seed": 29002,
+    "boss": true,
+    "failed": false,
+    "slot": 12,
+    "party": [
+      "ranger"
+    ],
+    "battles": 4,
+    "wins": 4,
+    "last_deals": 0,
+    "selected": [
+      "lost_purse",
+      "bone_patrol",
+      "ash_rest",
+      "moon_seal",
+      "gravedigger_shop",
+      "bone_tax",
+      "black_lantern_road",
+      "false_weights",
+      "crypt_guard",
+      "broken_crown",
+      "wizard_tithe",
+      "last_signal",
+      "bone_warden"
+    ],
+    "recruitments": [],
+    "results": [
+      {
+        "encounter": "bone_patrol",
+        "won": true,
+        "seconds": 9.8333333333334,
+        "hp": {
+          "ranger": 163.78
+        },
+        "party": [
+          "ranger"
+        ]
+      },
+      {
+        "encounter": "black_lantern_road",
+        "won": true,
+        "seconds": 7.03333333333331,
+        "hp": {
+          "ranger": 165.0
+        },
+        "party": [
+          "ranger"
+        ]
+      },
+      {
+        "encounter": "crypt_guard",
+        "won": true,
+        "seconds": 7.73333333333331,
+        "hp": {
+          "ranger": 200.2
+        },
+        "party": [
+          "ranger"
+        ]
+      },
+      {
+        "encounter": "bone_warden",
+        "won": true,
+        "seconds": 15.4000000000003,
+        "hp": {
+          "ranger": 131.11
+        },
+        "party": [
+          "ranger"
+        ]
+      }
+    ]
+  }
+]

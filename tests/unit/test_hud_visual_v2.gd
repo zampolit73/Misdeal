@@ -168,7 +168,7 @@ func test_duo_and_trio_modifier_data_and_long_battle_status() -> void:
 	var battle := _battle("iron_wall")
 	var modifiers: Label = battle.run_condition_label
 	assert_eq(modifiers.get_node("ModifierName0").text, "ДУО")
-	assert_eq(modifiers.get_node("ModifierValue0").text, "HP +20% · УРОН +15%")
+	assert_eq(modifiers.get_node("ModifierValue0").text, "HP +50% · УРОН +45%")
 	assert_true(modifiers.get_node("MoreModifiers").visible)
 	assert_true(modifiers.tooltip_text.contains("ДОЛГ • ВРАГИ +25%"))
 	assert_true(modifiers.tooltip_text.contains("ПЕЧАТЬ • ВРАГИ +15%"))
@@ -185,8 +185,9 @@ func test_duo_and_trio_modifier_data_and_long_battle_status() -> void:
 	var full: String = battle._build_battle_condition_text()
 	HUD.present_modifiers(battle, full)
 	assert_eq(modifiers.get_node("ModifierName0").text, "ОТРЯД 3/3")
-	assert_eq(modifiers.get_node("ModifierValue0").text, "ПОЛНОЕ ДАВЛЕНИЕ")
-	assert_false(modifiers.get_node("ModifierName1").visible)
+	assert_eq(modifiers.get_node("ModifierValue0").text, "HP +20% · УРОН +20%")
+	assert_true(modifiers.get_node("ModifierName1").visible)
+	assert_eq(modifiers.get_node("ModifierValue1").text, "100% (БАЗОВОЕ)")
 	assert_eq(modifiers.tooltip_text, full)
 
 

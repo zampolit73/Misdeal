@@ -29,7 +29,16 @@ func _log(kind: String, fields: Dictionary = {}) -> void:
 	print("CONTROL "+JSON.stringify(data))
 
 func _snapshot() -> Dictionary:
-	return {"slot":state.cards_resolved,"party":state.party_roles.duplicate(),"gold":state.gold,"hp":state.hero_current_hp.duplicate(),"card":state.active_card_id,"boss":state.boss_defeated,"failed":state.run_failed}
+	# Read-only build evidence from the actual campaign, not a simulated reward.
+	var build: Dictionary = {}
+	for key in ["party_hp_bonus","party_damage_bonus","hero_upgrade_ids","artifact_ids","rescue_scar_roles","last_deal_hp_penalty","event_outcomes","wizard_debt_active","wizard_mark_danger_active","starting_style","oath_rank","hero_fates"]:
+		var value: Variant = state.get(key)
+		build[key] = value.duplicate(true) if value is Array or value is Dictionary else value
+	var effective := {}
+	for hero in state.party_roles:
+		effective[hero] = state.get_effective_hero_stats(hero)
+	build["effective"] = effective
+	return {"slot":state.cards_resolved,"party":state.party_roles.duplicate(),"gold":state.gold,"hp":state.hero_current_hp.duplicate(),"card":state.active_card_id,"boss":state.boss_defeated,"failed":state.run_failed,"build":build}
 
 func _click(button: Variant, kind: String, data: Dictionary = {}) -> bool:
 	if not is_instance_valid(button) or not button is Button or not button.is_visible_in_tree() or button.disabled: return false

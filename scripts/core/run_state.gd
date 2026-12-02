@@ -38,15 +38,17 @@ const CASTLE_COMBAT_FACTS := {
 	"gallows_volley": ["silenced_witness"]
 }
 
-# Party-size pressure compensation. Trio is the encounter-authoring baseline.
-# Solo/duo keep their hero-side bonuses, but enemy durability/damage also step
-# down so the same authored encounter remains viable without per-fight forks.
+# Party-size compensation. Enemy pressure remains authored for full parties.
+# Solo is unchanged; group-side bonuses preserve incentive to recruit even
+# when earlier upgrades are concentrated on the protagonist. No save fields.
 const SOLO_PARTY_HP_MULTIPLIER := 2.20
 const SOLO_PARTY_DAMAGE_MULTIPLIER := 1.90
 const SOLO_PARTY_ATTACK_INTERVAL_MULTIPLIER := 0.80
 const SOLO_PARTY_MOVE_SPEED_MULTIPLIER := 1.10
-const DUO_PARTY_HP_MULTIPLIER := 1.20
-const DUO_PARTY_DAMAGE_MULTIPLIER := 1.15
+const DUO_PARTY_HP_MULTIPLIER := 1.50
+const DUO_PARTY_DAMAGE_MULTIPLIER := 1.45
+const TRIO_PARTY_HP_MULTIPLIER := 1.20
+const TRIO_PARTY_DAMAGE_MULTIPLIER := 1.20
 const SOLO_ENEMY_HP_MULTIPLIER := 0.82
 const SOLO_ENEMY_DAMAGE_MULTIPLIER := 0.80
 const DUO_ENEMY_HP_MULTIPLIER := 0.92
@@ -678,6 +680,8 @@ func get_party_hp_multiplier() -> float:
 			return SOLO_PARTY_HP_MULTIPLIER
 		2:
 			return DUO_PARTY_HP_MULTIPLIER
+		3:
+			return TRIO_PARTY_HP_MULTIPLIER
 		_:
 			return 1.0
 
@@ -687,6 +691,8 @@ func get_party_damage_multiplier() -> float:
 			return SOLO_PARTY_DAMAGE_MULTIPLIER
 		2:
 			return DUO_PARTY_DAMAGE_MULTIPLIER
+		3:
+			return TRIO_PARTY_DAMAGE_MULTIPLIER
 		_:
 			return 1.0
 
@@ -719,12 +725,20 @@ func get_enemy_base_damage_multiplier() -> float:
 		_:
 			return 1.0
 
+func get_party_group_bonus_text() -> String:
+	return "HP +%d%% • УРОН +%d%%" % [
+		roundi((get_party_hp_multiplier() - 1.0) * 100.0),
+		roundi((get_party_damage_multiplier() - 1.0) * 100.0)
+	]
+
 func get_party_strength_text() -> String:
 	match get_party_size():
 		1:
 			return "ОДИНОЧКА: HP x2.2 • УРОН x1.9 • АТАКИ x1.25 • ВРАГИ: -18% HP / -20% УРОН"
 		2:
-			return "МАЛЫЙ ОТРЯД: +20% HP • +15% УРОН • ВРАГИ: -8% HP / -10% УРОН"
+			return "МАЛЫЙ ОТРЯД: %s • ВРАГИ: -8%% HP / -10%% УРОН" % get_party_group_bonus_text()
+		3:
+			return "ПОЛНЫЙ ОТРЯД: %s • ВРАГИ: 100%%" % get_party_group_bonus_text()
 		_:
 			return ""
 

@@ -31,7 +31,7 @@ The detailed spread may be inspected from the table, while the normal deal view 
 ## Prototype combat
 - Small battlefield.
 - Player party can be solo, duo or trio depending on the replayed life.
-- A solo hero currently receives HP ×2.2, damage ×1.9, attack cadence ×1.25 and movement ×1.10; a duo receives +20% HP and +15% damage. A full trio receives no hero-side compensation.
+- A solo hero currently receives HP ×2.2, damage ×1.9, attack cadence ×1.25 and movement ×1.10; a duo receives +50% HP and +45% damage; a trio receives +20% HP and +20% damage (Recruitment Incentive 1.0, provisional measured tuning).
 - Encounter composition stays authored and fixed, but enemy pressure scales transparently with party size: solo enemies use 82% HP / 80% damage, duo enemies use 92% HP / 90% damage, trio uses the authored 100% baseline. Wizard Debt and Wizard Mark remain relative danger multipliers on top of that baseline.
 - Units automatically acquire targets, move into range and attack.
 - Clear health bars and readable targeting.

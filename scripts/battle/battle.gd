@@ -1045,10 +1045,11 @@ func _build_battle_condition_text() -> String:
 			lines.append("СОЛО • HP ×2.2 • УРОН ×1.9 • АТАКИ ×1.25")
 			lines.append("ДАВЛЕНИЕ ВРАГОВ • HP -18% • УРОН -20%")
 		2:
-			lines.append("ДУО • HP +20% • УРОН +15%")
+			lines.append("ДУО • " + RunState.get_party_group_bonus_text())
 			lines.append("ДАВЛЕНИЕ ВРАГОВ • HP -8% • УРОН -10%")
 		_:
-			lines.append("ОТРЯД 3/3 • ПОЛНОЕ ДАВЛЕНИЕ")
+			lines.append("ОТРЯД 3/3 • " + RunState.get_party_group_bonus_text())
+			lines.append("ДАВЛЕНИЕ ВРАГОВ • 100% (БАЗОВОЕ)")
 
 	if RunState.wizard_debt_active:
 		lines.append("ДОЛГ • ВРАГИ +25%")
