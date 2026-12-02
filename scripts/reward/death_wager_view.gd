@@ -56,6 +56,7 @@ func _build_card(index: int, slot: Dictionary, offer: Dictionary, texture: Textu
 	UNIFIED.label(button, "Description", offer.description, Rect2(16, extent.y * 0.46 + 54, extent.x - 32, extent.y * 0.54 - 113), 17, UNIFIED.COPY)
 	var cta := UNIFIED.action(button, Rect2(25, extent.y - 54, extent.x - 50, 42), "ВЫБРАТЬ", 19)
 	UNIFIED.bind_action(button, frame, cta)
+	UNIFIED.bind_physical_feedback(button)
 	button.pressed.connect(func() -> void: chosen.emit(index))
 	button.gui_input.connect(func(event: InputEvent) -> void: inspect_input.emit(event, index))
 

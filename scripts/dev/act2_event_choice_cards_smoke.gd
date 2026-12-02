@@ -118,6 +118,9 @@ func _inspect(deck: Control, event: Dictionary, gold: int) -> void:
 	for option in options:
 		var label: String = "%s/%s at %d gold" % [event.id, option.id, gold]
 		var button := row.get_node(option.id) as Button
+		var frame := button.get_node("DecisionFrame") as TextureRect
+		_check(frame.texture.resource_path == "res://assets/pixel/ui/physical_cards_c2/tarot_face.webp" and frame.has_node("PaperStock"), "shared C2 face: " + label)
+		_check(button.has_node("Copy/CostHeader") and button.has_node("Copy/EffectHeader"), "explicit cost/effect: " + label)
 		var art := button.get_node("ChoiceArt") as TextureRect
 		_check(art.texture != null and art.texture.resource_path == option.choice_art, "mapped texture: " + label)
 		if gold == 100:
@@ -128,6 +131,10 @@ func _inspect(deck: Control, event: Dictionary, gold: int) -> void:
 		_check(button.get_node("Copy/Cost").text == ("%d золота" % -cost if cost < 0 else "Без платы"), "live cost: " + label)
 		_check(button.get_node("Copy/Action").text == option.label, "real action label: " + label)
 		_check(not button.get_node("Copy/Outcome").text.is_empty(), "outcome copy: " + label)
+		var typed_rows: Array = button.get_meta("event_effect_rows", [])
+		for index in typed_rows.size():
+			var effect := button.get_node("Copy/Effect%d" % index) as Label
+			_check(effect.text == typed_rows[index].text and effect.get_theme_color("font_color") == typed_rows[index].ink and effect.get_line_count() * (effect.get_line_height() + 1) <= effect.size.y, "typed effect row: " + label)
 		_check(button.get_global_rect().end.x <= 1184 and button.get_global_rect().end.y <= 641, "card within safe area: " + label)
 		for part in ["Action", "Cost", "Outcome", "Availability"]:
 			var copy := button.get_node("Copy/" + part) as Label

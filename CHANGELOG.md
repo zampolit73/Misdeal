@@ -1,3 +1,9 @@
+## 2026-12-02 — Physical Cards 1.1 / provisional C2 rollout
+
+- Use the existing C2 paper face, stock shadow and ink focus across shared live cards (both acts, inspection, known Fate, hero selection, development, reward, elite relic, Death Wager, camp and gallery). Preserve sealed/unknown backs, exact artwork, choice and confirmation semantics.
+- Event cards separate live price and consequences; typed Act II gold, heal and debt rows use meaningful colors. Dense text expands without moving the row or input. Standalone card lift/press moves decorative layers only; keep existing table/reward choreography and nested selector behavior.
+- User authorized temporary rollout despite dissatisfaction with pilot style. No new art or dependencies; merchant cabinet, Archive book/seals and non-card contract stay as authored. Headless GUT 33/33 (3126 assertions), II choices 1859/1859, D315/D316 PASS. Native appearance/audio and full main suite remain open.
+
 ## 2026-12-02 — Physical Cards 1.0 / C2 Tarot pilot
 
 - Implement selected C2 worn matte paper card face, printed corners, depth/shadow, hover lift/tilt and press compression in Lost Purse only. Visual layers move independently of the stable button hitbox; old exact art, rules and action signals remain.

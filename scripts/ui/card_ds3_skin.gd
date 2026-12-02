@@ -58,6 +58,9 @@ static func _new_face_stone(host: Control, node_name: String, dimensions: Vector
     var stone := ColorRect.new()
     stone.name = node_name
     stone.color = FACE_STONE
+    # The opaque square legacy mat would show through the new rounded edge.
+    # Keep the compatibility node, but the C2 card stock owns this surface.
+    stone.hide()
     stone.position = Vector2.ZERO
     stone.size = dimensions
     stone.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -105,7 +108,7 @@ static func apply_table(button: Button) -> bool:
         return true
     button.custom_minimum_size = TABLE_SIZE
     button.size = TABLE_SIZE
-    button.clip_contents = true
+    button.clip_contents = false
     _empty_button(button)
     var substrate := _new_face_stone(button, "DS3CardStone", TABLE_SIZE)
     button.move_child(substrate, 0)
@@ -173,7 +176,7 @@ static func apply_reward(button: Button, portrait: TextureRect,
     var extent := Vector2(292, 456)
     button.custom_minimum_size = extent
     button.focus_mode = Control.FOCUS_ALL
-    button.clip_contents = true
+    button.clip_contents = false
     var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, extent), 0.45, "DS3CardFrame")
     var bottom := _new_face_stone(button, "DS3CardStone", extent)
     button.move_child(bottom, 0)

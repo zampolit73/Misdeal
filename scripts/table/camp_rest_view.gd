@@ -56,6 +56,10 @@ func build(title: String, intro: String) -> void:
 		var button := enabled[index]
 		button.focus_neighbor_left = button.get_path_to(enabled[posmod(index - 1, enabled.size())])
 		button.focus_neighbor_right = button.get_path_to(enabled[(index + 1) % enabled.size()])
+	# Training has a native child selector; let that card keep a fixed pose.
+	for button in action_buttons:
+		if button != _training_description.get_parent():
+			UNIFIED.bind_physical_feedback(button)
 	rest_button.grab_focus()
 
 

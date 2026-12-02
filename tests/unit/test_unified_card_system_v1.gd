@@ -14,6 +14,7 @@ func _assert_face(button: Button) -> void:
 	var face := button.get_node("UnifiedCardFrame") as TextureRect
 	assert_eq(face.get_rect(), Rect2(Vector2.ZERO, button.size))
 	assert_eq(face.texture, SKIN.face())
+	assert_not_null(face.get_node_or_null("PaperStock"))
 	assert_eq(face.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 	var cta := button.get_node("UnifiedAction") as TextureRect
 	assert_true(face.get_rect().encloses(cta.get_rect()))
@@ -113,10 +114,10 @@ func test_future_and_empty_held_miniatures_do_not_reveal_art() -> void:
 	for slot in spread.slot_panels:
 		assert_false(slot.get_node("DS3ArtWell").visible)
 
-func test_v3_dark_face_assets_and_gold_action() -> void:
-	assert_eq(SKIN.FRAME.get_size(), Vector2(512, 768))
-	assert_eq(SKIN.CARD_BACK.get_size(), SKIN.FRAME.get_size())
-	assert_eq(SKIN.UNKNOWN.get_size(), SKIN.FRAME.get_size())
+func test_c2_face_assets_and_gold_action() -> void:
+	assert_eq(SKIN.FRAME.get_size(), Vector2(520, 908))
+	assert_eq(SKIN.CARD_BACK.get_size(), Vector2(512, 768))
+	assert_eq(SKIN.UNKNOWN.get_size(), Vector2(512, 768))
 	assert_ne(SKIN.FRAME, SKIN.UNKNOWN)
 	assert_ne(SKIN.CARD_BACK, SKIN.UNKNOWN)
 	var idle := SKIN.button_texture("idle").get_image()
@@ -141,11 +142,14 @@ func _contrast(foreground: Color, background: Color) -> float:
 	return (maxf(light, dark) + 0.05) / (minf(light, dark) + 0.05)
 
 
-func test_v3_copy_contrast_and_semantic_colors_on_actual_face() -> void:
+func test_c2_copy_contrast_and_semantic_colors_on_actual_face() -> void:
 	var image := SKIN.FRAME.get_image()
-	for point in [Vector2i(256, 48), Vector2i(256, 400), Vector2i(256, 540), Vector2i(256, 700)]:
-		var surface := image.get_pixelv(point)
-		assert_gt(surface.a, 0.99, "Copy backing must be opaque")
+	for point in [Vector2i(260, 70), Vector2i(260, 470), Vector2i(260, 635), Vector2i(260, 810)]:
+		var paper := image.get_pixelv(point)
+		assert_gt(paper.a, 0.97, "Copy area stays effectively opaque")
+		# The physical stock is rendered beneath the slightly translucent edge/ink.
+		var surface := SKIN.stock_style(false, Vector2(260, 454)).bg_color.blend(paper)
+		assert_eq(surface.a, 1.0)
 		for pigment in [SKIN.GOLD, SKIN.COPY, SKIN.MUTED, SKIN.POSITIVE, SKIN.NEGATIVE, SKIN.DISABLED]:
 			assert_gt(_contrast(pigment, surface), 4.5, "Readable face at %s: %s" % [point, pigment])
 	var spread := FATE.instantiate()
@@ -157,3 +161,46 @@ func test_v3_copy_contrast_and_semantic_colors_on_actual_face() -> void:
 	var title := spread.slot_panels[0].get_node("CardTitle") as Label
 	assert_eq(title.get_theme_color("font_color"), SKIN.GOLD)
 	assert_eq(spread.slot_panels[0].get_node("DS3CardFrame").texture, SKIN.FRAME)
+
+func test_protagonist_cards_share_c2_stock_and_stable_click_area() -> void:
+	RunState.reset_run()
+	var scene := load("res://scenes/class_select/class_select.tscn").instantiate() as Control
+	add_child_autofree(scene)
+	await get_tree().process_frame
+	var button := scene.get_node("Frame/Cards/Ranger") as Button
+	var frame := button.get_node("UnifiedCardFrame") as TextureRect
+	assert_eq(frame.texture, SKIN.FRAME)
+	assert_not_null(frame.get_node_or_null("PaperStock"))
+	var before := button.get_global_rect()
+	button.mouse_entered.emit()
+	await get_tree().create_timer(0.20).timeout
+	assert_eq(button.get_global_rect(), before)
+	assert_almost_eq(frame.position.y, -5.0, 0.1)
+	button.button_down.emit()
+	await get_tree().create_timer(0.13).timeout
+	assert_almost_eq(frame.scale.x, 0.985, 0.001)
+	button.mouse_exited.emit()
+	await get_tree().create_timer(0.20).timeout
+	assert_eq(frame.position, Vector2.ZERO)
+	assert_eq(frame.scale, Vector2.ONE)
+	assert_false(RunState.has_chosen_protagonist())
+
+func test_ds3_table_faces_use_stock_without_replacing_live_art() -> void:
+	var ds3 := preload("res://scripts/ui/card_ds3_skin.gd")
+	var button := Button.new()
+	add_child_autofree(button)
+	var art := TextureRect.new()
+	art.name = "Art"
+	art.texture = SKIN.CARD_BACK
+	button.add_child(art)
+	for key in ["Title", "Type", "Description", "Hint", "Mark"]:
+		var label := Label.new()
+		label.name = key
+		button.add_child(label)
+	assert_true(ds3.apply_table(button))
+	var frame := button.get_node("DS3CardFrame") as TextureRect
+	assert_eq(frame.texture, SKIN.FRAME)
+	assert_not_null(frame.get_node_or_null("PaperStock"))
+	assert_eq(art.texture, SKIN.CARD_BACK)
+	assert_eq(button.get_node("Art"), art)
+	assert_eq(frame.mouse_filter, Control.MOUSE_FILTER_IGNORE)

@@ -26,7 +26,7 @@ func _ready() -> void:
 
     var heading := Label.new()
     heading.name = "GalleryHeading"
-    heading.text = "MISDEAL — ПОЛНАЯ ГАЛЕРЕЯ КАРТ • DS3"
+    heading.text = "MISDEAL — ПОЛНАЯ ГАЛЕРЕЯ КАРТ • C2"
     heading.position = Vector2(30, 11)
     heading.size = Vector2(1150, 34)
     heading.add_theme_color_override("font_color", SKIN.GOLD)
@@ -75,6 +75,14 @@ func _populate() -> void:
         var type_name := String(resource.get("type_label"))
         var full_text := String(resource.get("card_text"))
         var tex := CATALOG.get_run_card_texture(card_id)
+        # Same approved Act II resource art as the live offer. The old
+        # gallery only queried the Act I legacy catalogue.
+        if tex == null:
+            var path := String(resource.get("art_path"))
+            if not path.is_empty():
+                tex = load(path) as Texture2D
+            elif card_id == "act2_bread_with_crown":
+                tex = load("res://assets/pixel/intro/act2_gateway/gart_mill.webp") as Texture2D
         if tex == null:
             missing_art.append(card_id)
         _card_widget(title, type_name, full_text, tex, card_id)

@@ -371,6 +371,7 @@ func _offer_card(data: Dictionary, position: Vector2, slot: int) -> Button:
 	button.z_index = 2
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.get_node("Mark").hide()
+	CARD_SKIN.UNIFIED.bind_physical_feedback(button)
 	button.pressed.connect(choose_card.bind(data.id))
 	button.gui_input.connect(_offer_input.bind(button, data, kind))
 	return button
@@ -596,17 +597,28 @@ func _show_illustrated_event(data: Dictionary, options: Array[Dictionary]) -> vo
 			kind = "ОТКАЗ"
 		card.set_meta("event_kind", kind)
 		var outcome := PackedStringArray([option.choice_preview])
+		var body := PackedStringArray([option.choice_preview])
+		var effects: Array[Dictionary] = []
 		if gold > 0:
-			outcome.append("+%d золота" % gold)
+			var value := "+%d золота" % gold
+			outcome.append(value)
+			effects.append({"text": value, "ink": CARD_SKIN.UNIFIED.GOLD})
 		if option.has("debt"):
-			outcome.append("Долг: %d золота" % int(option.debt))
+			var value := "Долг: %d золота" % int(option.debt)
+			outcome.append(value)
+			effects.append({"text": value, "ink": CARD_SKIN.UNIFIED.NEGATIVE})
 		if option.has("heal"):
-			outcome.append("До +%d HP каждому" % int(option.heal))
+			var value := "До +%d HP каждому" % int(option.heal)
+			outcome.append(value)
+			effects.append({"text": value, "ink": CARD_SKIN.UNIFIED.POSITIVE})
 		if option.has("relic"):
 			var relic := state.get_artifact(option.relic) as ArtifactData
 			if relic != null:
 				outcome.append(relic.description)
+				body.append(relic.description)
 		card.set_meta("event_outcome", "\n".join(outcome))
+		card.set_meta("event_body", "\n".join(body))
+		card.set_meta("event_effect_rows", effects)
 		if card.disabled:
 			card.set_meta("event_restriction", _choice_restriction(option, gold))
 		var art := TextureRect.new()

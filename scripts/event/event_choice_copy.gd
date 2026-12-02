@@ -1,7 +1,7 @@
 extends RefCounted
 ## Separates authored event copy from the button skin. The scene supplies live prices and gates.
 
-# Explicit reward metadata for the C2 pilot, never inferred from localized text.
+# Explicit reward metadata, never inferred from localized text.
 static func reward_gold(button: Button, amount: int) -> void:
 	var reward := "+%d золота" % amount
 	button.set_meta("event_reward", reward)
@@ -25,10 +25,14 @@ static func max_hp(button: Button, raw_delta: float, upgrade_id: String = "", be
 	var rows := PackedStringArray()
 	var common_delta := 0.0
 	var same := true
+	var any_loss := false
+	var any_gain := false
 	for role in changes:
 		var before: float = changes[role].before
 		var after: float = changes[role].after
 		var delta := after - before
+		any_loss = any_loss or delta < -0.001
+		any_gain = any_gain or delta > 0.001
 		if rows.is_empty():
 			common_delta = delta
 		elif not is_equal_approx(delta, common_delta):
@@ -36,6 +40,8 @@ static func max_hp(button: Button, raw_delta: float, upgrade_id: String = "", be
 		var role_name: String = {"knight": "Рыцарь", "ranger": "Следопыт", "mage": "Маг"}.get(role, role)
 		rows.append("%s: %s → %s" % [role_name, _hp_number(before), _hp_number(after)])
 	button.set_meta("event_hp_projection", "\n".join(rows))
+	button.set_meta("event_hp_loss", any_loss)
+	button.set_meta("event_hp_gain_only", any_gain and not any_loss and not keep_cost)
 	var price := "Макс. HP по героям"
 	if before_random_reward:
 		price = "Макс. HP до реликвии"

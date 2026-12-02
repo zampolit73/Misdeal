@@ -4,6 +4,7 @@ const BONE := Color("e3c6a8")
 const MUTED := Color("c4aa8f")
 const RIBBON := preload("res://assets/pixel/main/menu_v2/primary.webp")
 const CARD_SIZE := Vector2(282, 308)
+const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
 
 static var _heading: SystemFont
 
@@ -48,8 +49,10 @@ static func prepare(button: Button) -> void:
 		rim.set_expand_margin_all(-5)
 		button.add_theme_stylebox_override(state, rim)
 
+	UNIFIED.mount(button, Rect2(Vector2.ZERO, CARD_SIZE), 0.60, "UnifiedCardFrame", true)
+	UNIFIED.blank_button(button)
 	var portrait := button.get_node("Portrait") as TextureRect
-	_place(portrait, Rect2(8, 9, 266, 176))
+	_place(portrait, Rect2(17, 20, 248, 165))
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_label(button.get_node("ClassTitle"), Rect2(14, 190, 254, 32), 27, BONE)
 	_label(button.get_node("Role"), Rect2(16, 223, 250, 22), 17, BONE)
@@ -59,7 +62,7 @@ static func prepare(button: Button) -> void:
 	var rim := Panel.new()
 	rim.name = "SelectionRim"
 	rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	rim.add_theme_stylebox_override("panel", button.get_theme_stylebox("hover"))
+	rim.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	button.add_child(rim)
 	_place(rim, Rect2(Vector2.ZERO, CARD_SIZE))
 	rim.hide()
@@ -74,11 +77,13 @@ static func prepare(button: Button) -> void:
 	badge.texture = RIBBON
 	chosen.add_theme_stylebox_override("normal", badge)
 	chosen.hide()
+	UNIFIED.bind_physical_feedback(button)
 
 
 static func set_state(button: Button, selected: bool, hovered: bool) -> void:
 	button.get_node("ChosenSeal").visible = selected
 	button.get_node("SelectionRim").visible = selected or hovered
+	UNIFIED.shade_frame(button.get_node("UnifiedCardFrame"), 1.13 if selected or hovered else 1.0, hovered)
 
 
 static func prepare_confirm(button: Button) -> void:

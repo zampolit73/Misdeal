@@ -92,6 +92,7 @@ func _build_slot(slot: Dictionary, index: int, id: String, empty_cache_art: Text
 		status.get_node("Caption").text = "ВЫБРАНО" if _selected == index else "ВЫБРАТЬ"
 	for signal_value: Signal in [card.mouse_entered, card.mouse_exited, card.focus_entered, card.focus_exited, card.button_down, card.button_up]:
 		signal_value.connect(refresh)
+	UNIFIED.bind_physical_feedback(card)
 	card.set_meta("refresh_style", refresh)
 	refresh.call()
 	card.focus_entered.connect(_select.bind(index, false))

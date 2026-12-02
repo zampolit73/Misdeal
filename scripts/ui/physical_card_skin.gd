@@ -2,7 +2,6 @@ extends RefCounted
 ## Physical Cards 1.0 · C2 Tarot. Decoration and motion only, no gameplay input.
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
 const MOTION := preload("res://scripts/ui/ui_motion.gd")
-const FACE := preload("res://assets/pixel/ui/physical_cards_c2/tarot_face.webp")
 const VISUALS := ["DecisionFrame", "ChoiceArt", "ActionType", "Copy"]
 const GOLD_INK := Color("e8cb95")
 const BLOOD_INK := UNIFIED.NEGATIVE
@@ -11,38 +10,8 @@ const MOTION_KEY := &"tarot_visual_motion"
 
 static var _icons: Dictionary = {}
 
-static func mount(frame: TextureRect) -> void:
-	frame.texture = FACE
-	var stock := Panel.new()
-	stock.name = "PaperStock"
-	stock.show_behind_parent = true
-	frame.add_child(stock)
-	UNIFIED.place(stock, Rect2(Vector2(1, 2), frame.size - Vector2(2, 0)))
-	stock.add_theme_stylebox_override("panel", _stock(false))
-	# A focus ring is ink, not a second metal border.
-	var focus := frame.get_node("PaperFocus") as Panel
-	var edge := StyleBoxFlat.new()
-	edge.draw_center = false
-	edge.set_border_width_all(1)
-	edge.border_color = Color("f0d8b4b5")
-	edge.set_corner_radius_all(12)
-	focus.add_theme_stylebox_override("panel", edge)
-	UNIFIED.place(focus, Rect2(Vector2(2, 2), frame.size - Vector2(4, 4)))
-
-static func _stock(raised: bool) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("60452f")
-	style.set_corner_radius_all(11)
-	style.shadow_color = Color(0.02, 0.01, 0.0, 0.78 if raised else 0.66)
-	style.shadow_size = 10 if raised else 5
-	style.shadow_offset = Vector2(2, 8 if raised else 4)
-	return style
-
 static func shade(frame: TextureRect, brightness: float, raised: bool = false) -> void:
-	UNIFIED.shade_frame(frame, brightness)
-	var stock := frame.get_node_or_null("PaperStock") as Panel
-	if stock != null:
-		stock.add_theme_stylebox_override("panel", _stock(raised))
+	UNIFIED.shade_frame(frame, brightness, raised)
 
 static func rule(parent: Control, area: Rect2) -> void:
 	var line := ColorRect.new()

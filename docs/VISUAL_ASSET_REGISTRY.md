@@ -1,6 +1,6 @@
-## Physical Cards 1.0 · C2 Tarot pilot
+## Physical Cards 1.1 · C2 working rollout
 
-User-selected C2 material concept archived at `assets/source_archive/physical_cards_c2/approved_c2_reference.webp`. New isolated blank generated matte card face `assets/pixel/ui/physical_cards_c2/tarot_face.webp` (520×908 with alpha, SHA-256 `c429ad5fb758d2d5b50c3eb4b0dec8b972cfc734f4d162a380b21b45e238f4aa`), only lost_purse opt-in. All four prior card illustration texture identities untouched. Original reference/source and provenance [here](../assets/source_archive/physical_cards_c2/README.md), new resource record `physical-cards-c2-pilot`; native approval pending.
+Reuse the same registered C2 blank `assets/pixel/ui/physical_cards_c2/tarot_face.webp` (520×908 alpha, SHA-256 `c429ad5fb758d2d5b50c3eb4b0dec8b972cfc734f4d162a380b21b45e238f4aa`) through the shared skin for all visible playable card faces, including both acts, rewards, class choice and revealed Spread. **No new runtime/source assets**, no replacement of approved art or hidden backs. [Source/provenance](../assets/source_archive/physical_cards_c2/README.md), record `physical-cards-c2-pilot` unchanged. User permitted a provisional rollout, not final art approval; native review pending.
 
 ## Battle · Objective & Action B
 

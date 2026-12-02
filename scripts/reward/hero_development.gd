@@ -70,6 +70,7 @@ func _build_card(slot: Dictionary, offer: Dictionary, _colors: Dictionary) -> Bu
 	button.focus_exited.connect(refresh)
 	button.button_down.connect(refresh)
 	button.button_up.connect(refresh)
+	UNIFIED.bind_physical_feedback(button)
 	button.set_meta("refresh_style", refresh)
 	button.pressed.connect(func() -> void: chosen.emit(index))
 	button.gui_input.connect(func(event: InputEvent) -> void: inspect_input.emit(event, index))

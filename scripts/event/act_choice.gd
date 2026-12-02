@@ -124,12 +124,14 @@ func _build_choice_view() -> void:
 			if exit_detail != "Без изменений." and active_card.card_id != "lost_purse":
 				leave_button.set_meta("event_kind", "СУДЬБА")
 		leave_button.set_meta("event_outcome", exit_detail)
+		if active_card.card_id == "lost_purse":
+			leave_button.set_meta("event_no_reward", true)
 		cards.append(leave_button)
 	for button in cards:
 		if button.visible:
 			CHOICE_COPY.prepare(button)
 	choice_view.build(panel, row, title_label, wizard_line, description_label, result_label,
-		[gold_label, artifacts_label], cards, active_card.card_id == "lost_purse")
+		[gold_label, artifacts_label], cards)
 
 
 func _apply_approved_choice_art() -> void:

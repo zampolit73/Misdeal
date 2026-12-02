@@ -2,7 +2,6 @@ extends Node
 ## Presentation for the existing event buttons. Costs and restrictions come from their scene adapters.
 
 const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
-const MOTION := preload("res://scripts/ui/ui_motion.gd")
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
 const SKIN := preload("res://scripts/ui/event_choice_skin.gd")
 const PHYSICAL := preload("res://scripts/ui/physical_card_skin.gd")
@@ -24,7 +23,6 @@ var _reader_button: Button
 var _reader_text := ""
 var _finished := false
 var _hovered: Button
-var _tarot_pilot := false
 
 
 # Both acts share the same live event readout, not a second set of labels.
@@ -47,8 +45,7 @@ func track(buttons: Array[Button]) -> void:
 
 
 func build(surface: Control, row: HBoxContainer, title: Label, quote: Label, description: Label,
-		result: Label, stats: Array[Label], cards: Array[Button], tarot_pilot: bool = false) -> void:
-	_tarot_pilot = tarot_pilot
+		result: Label, stats: Array[Label], cards: Array[Button]) -> void:
 	_result = result
 	_plate(surface, "EventStats", Rect2(96, 17, 1088, 33), true)
 	_plate(surface, "EventHeader", Rect2(96, 46, 1088, 119))
@@ -85,9 +82,11 @@ func build(surface: Control, row: HBoxContainer, title: Label, quote: Label, des
 	for index in _cards.size():
 		if _build_card(_cards[index], index, width):
 			needs_extra_copy = true
-	if needs_extra_copy and not _tarot_pilot:
+	if needs_extra_copy:
 		for button in _cards:
 			_enlarge_copy(button, width)
+	for button in _cards:
+		PHYSICAL.prepare_motion(button)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 14)
 	row.z_index = 3
@@ -105,10 +104,7 @@ func show_result(continue_button: Button = null) -> void:
 	_finished = true
 	_hint.hide()
 	for button in _cards:
-		MOTION.stop(button, &"event_lift")
-		button.position.y = 0.0
-		if _tarot_pilot:
-			PHYSICAL.reset_motion(button)
+		PHYSICAL.reset_motion(button)
 		var restriction := button.get_node("Copy/Availability") as Label
 		restriction.text = "ВЫБРАНО" if button == _pending else ""
 		_place(restriction, Rect2(28, 370, button.size.x - 56, 30))
@@ -170,8 +166,6 @@ func _build_card(button: Button, index: int, width: int) -> bool:
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_place(art, UNIFIED.art_rect(button.custom_minimum_size, SKIN.SPLIT))
 	SKIN.mount(button, button.custom_minimum_size)
-	if _tarot_pilot:
-		PHYSICAL.mount(button.get_node("DecisionFrame"))
 	_shade_card(button, 0.95 if button.disabled else 1.0)
 	var category := _label(button, "ActionType", "%s  /  %s" % [ROMAN[index], kind],
 		Rect2(20, 8, width - 40, 34), 16, accent, false)
@@ -188,67 +182,98 @@ func _build_card(button: Button, index: int, width: int) -> bool:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_override("font", SKIN.serif(true))
 	_fit(title, 13)
-	if _tarot_pilot:
-		_build_tarot_copy(button, copy, width, cost, detail, restriction)
-		button.set_meta("event_action", action)
-		button.set_meta("event_restriction", restriction)
-		PHYSICAL.prepare_motion(button)
-		_bind(button)
-		return false
-	var text_width := width - 36
-	var cost_ink := UNIFIED.GOLD
-	var cost_label := _label(copy, "Cost", cost, Rect2(18, 228, text_width, 38), 15, cost_ink, true)
-	cost_label.add_theme_font_override("font", UNIFIED.serif())
-	cost_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	_fit(cost_label, 13)
-	var outcome_y := 228 + maxi(28, cost_label.get_line_count() * (cost_label.get_line_height() + 1) + 6)
-	var availability := _label(copy, "Availability", restriction, Rect2(18, 365, text_width, 36),
-		14, UNIFIED.NEGATIVE, true)
-	availability.add_theme_font_override("font", UNIFIED.serif())
-	availability.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	_fit(availability, 12)
-	var body_bottom := 402
-	if not restriction.is_empty():
-		body_bottom -= availability.get_line_count() * (availability.get_line_height() + 1) + 4
-	var body := _label(copy, "Outcome", detail, Rect2(18, outcome_y, text_width, body_bottom - outcome_y),
-		15 if width == 260 else 16, UNIFIED.COPY, true)
-	body.add_theme_font_override("font", UNIFIED.serif())
-	body.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	_fit(body, 13)
-	var plate := UNIFIED.action(copy, Rect2(22, 407, width - 44, 36), "НЕДОСТУПНО" if button.disabled else "ВЫБРАТЬ", 15)
-	plate.texture = UNIFIED.button_texture("disabled" if button.disabled else "idle")
-	if button.disabled:
-		plate.get_node("Caption").add_theme_color_override("font_color", UNIFIED.DISABLED)
+	var explicit_reward := String(button.get_meta("event_reward", ""))
+	# The Lost Purse has a fully authored reward/projection split. Do not
+	# invent a reward or "no reward" for other event branches.
+	if not explicit_reward.is_empty() or bool(button.get_meta("event_no_reward", false)):
+		_build_tarot_reward_copy(button, copy, width, cost, detail, restriction)
+	else:
+		_build_effect_copy(button, copy, width, cost, detail, restriction)
 	button.set_meta("event_action", action)
 	button.set_meta("event_restriction", restriction)
 	_bind(button)
-	return _text_height(body) > body.size.y
+	return _text_height(copy.get_node("Outcome")) > (copy.get_node("Outcome") as Label).size.y
 
 
+func _cost_ink(button: Button, cost: String) -> Color:
+	# A real payment, never an inferred penalty from a random outcome or prose.
+	if cost == "Без платы" or cost == "Макс. HP без изменений":
+		return UNIFIED.COPY
+	if bool(button.get_meta("event_hp_gain_only", false)) and not cost.begins_with("−"):
+		return UNIFIED.POSITIVE
+	if cost.begins_with("−") or cost.ends_with(" золота") or bool(button.get_meta("event_hp_loss", false)):
+		return UNIFIED.NEGATIVE
+	return UNIFIED.COPY
 
-# C2 pilot uses explicit reward and HP preview metadata from the event adapter.
-# The complete original copy remains available in the tooltip and result text.
-func _build_tarot_copy(button: Button, copy: Control, width: int, cost: String, detail: String, restriction: String) -> void:
+
+func _caption(copy: Control, node_name: String, value: String, bounds: Rect2, color: Color) -> Label:
+	var label := _label(copy, node_name, value, bounds, 13, color, false)
+	label.add_theme_font_override("font", SKIN.serif(true))
+	return label
+
+
+func _build_effect_copy(button: Button, copy: Control, width: int, cost: String, detail: String, restriction: String) -> void:
+	var text_width := width - 40
+	var color := _cost_ink(button, cost)
+	PHYSICAL.rule(copy, Rect2(21, 226, width - 42, 1))
+	_caption(copy, "CostHeader", "ЦЕНА" if color != UNIFIED.POSITIVE else "ИЗМЕНЕНИЕ HP", Rect2(20, 228, text_width, 17), MUTED if color == UNIFIED.COPY else color)
+	var cost_label := _label(copy, "Cost", cost, Rect2(20, 246, text_width, 38), 15, color, true)
+	cost_label.add_theme_font_override("font", UNIFIED.serif(true))
+	cost_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	_fit(cost_label, 13)
+	var cost_height := maxi(20, _text_height(cost_label))
+	cost_label.size.y = cost_height
+	var header_y := 246 + cost_height + 3
+	PHYSICAL.rule(copy, Rect2(21, header_y - 2, width - 42, 1))
+	var header_color := Color("efbc89") if String(button.get_meta("event_kind", "")) == "РИСК" else MUTED
+	_caption(copy, "EffectHeader", "ПОСЛЕДСТВИЯ", Rect2(20, header_y, text_width, 17), header_color)
+	var availability := _label(copy, "Availability", restriction, Rect2(20, 365, text_width, 36), 14, UNIFIED.NEGATIVE, true)
+	availability.add_theme_font_override("font", UNIFIED.serif())
+	availability.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	_fit(availability, 12)
+	var end_y := 402
+	if not restriction.is_empty():
+		var restriction_height := maxi(18, _text_height(availability))
+		availability.position.y = 402 - restriction_height
+		availability.size.y = restriction_height
+		end_y = int(availability.position.y) - 4
+	var outcome_y := header_y + 18
+	# Act II can supply typed numeric effects independently of narrative copy.
+	# Keep the complete original text in the tooltip, print only real live values.
+	var rows: Array = button.get_meta("event_effect_rows", [])
+	for index in rows.size():
+		var effect: Dictionary = rows[index]
+		var value: String = effect.text
+		var effect_label := _label(copy, "Effect%d" % index, value, Rect2(20, outcome_y, text_width, 22), 15, effect.ink, true)
+		effect_label.add_theme_font_override("font", SKIN.serif(true))
+		_fit(effect_label, 13)
+		outcome_y += maxi(20, _text_height(effect_label))
+	var body_detail := String(button.get_meta("event_body", detail))
+	var body := _label(copy, "Outcome", body_detail, Rect2(20, outcome_y, text_width, maxi(20, end_y - outcome_y)), 15 if width == 260 else 16, UNIFIED.COPY, true)
+	body.add_theme_font_override("font", UNIFIED.serif())
+	body.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	_fit(body, 13)
+	_action_plate(button, copy, width)
+
+
+# Typed reward and HP preview from the Lost Purse adapter. No duplicate gold
+# copy in the consequence section and no guessed rewards in other events.
+func _build_tarot_reward_copy(button: Button, copy: Control, width: int, cost: String, detail: String, restriction: String) -> void:
 	var reward := String(button.get_meta("event_reward", ""))
 	var has_reward := not reward.is_empty()
 	var projection := String(button.get_meta("event_hp_projection", ""))
-	var paid_in_hp := not projection.is_empty() and cost != "Макс. HP без изменений"
+	var paid_in_hp := bool(button.get_meta("event_hp_loss", false))
 	var text_x := 61 if has_reward else 20
-	var reward_header := _label(copy, "RewardHeader", "НАГРАДА" if has_reward else "ИСХОД",
-		Rect2(text_x, 229, width - text_x - 18, 18), 13, UNIFIED.GOLD if has_reward else MUTED, false)
-	reward_header.add_theme_font_override("font", SKIN.serif(true))
-	var reward_value := _label(copy, "Reward", reward if has_reward else "Нет награды",
-		Rect2(text_x, 247, width - text_x - 18, 23), 17, UNIFIED.GOLD if has_reward else UNIFIED.COPY, false)
+	_caption(copy, "RewardHeader", "НАГРАДА" if has_reward else "ИСХОД", Rect2(text_x, 229, width - text_x - 18, 18), UNIFIED.GOLD if has_reward else MUTED)
+	var reward_value := _label(copy, "Reward", reward if has_reward else "Нет награды", Rect2(text_x, 247, width - text_x - 18, 23), 17, UNIFIED.GOLD if has_reward else UNIFIED.COPY, false)
 	reward_value.add_theme_font_override("font", SKIN.serif(true))
 	if has_reward:
 		PHYSICAL.seal(copy, Rect2(23, 236, 31, 31), String(button.get_meta("event_reward_kind", "")))
 	PHYSICAL.rule(copy, Rect2(21, 226, width - 42, 1))
 	PHYSICAL.rule(copy, Rect2(21, 272, width - 42, 1))
 	var cost_x := 61 if paid_in_hp else 20
-	var cost_color := UNIFIED.NEGATIVE if paid_in_hp else UNIFIED.COPY
-	var cost_header := _label(copy, "CostHeader", "ЦЕНА",
-		Rect2(cost_x, 275, width - cost_x - 18, 17), 13, UNIFIED.NEGATIVE if paid_in_hp else MUTED, false)
-	cost_header.add_theme_font_override("font", SKIN.serif(true))
+	var cost_color := _cost_ink(button, cost)
+	_caption(copy, "CostHeader", "ЦЕНА", Rect2(cost_x, 275, width - cost_x - 18, 17), UNIFIED.NEGATIVE if paid_in_hp else MUTED)
 	var cost_label := _label(copy, "Cost", cost, Rect2(cost_x, 292, width - cost_x - 19, 37), 15, cost_color, true)
 	cost_label.add_theme_font_override("font", SKIN.serif())
 	cost_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
@@ -265,6 +290,10 @@ func _build_tarot_copy(button: Button, copy: Control, width: int, cost: String, 
 	var availability := _label(copy, "Availability", restriction, Rect2(20, 377, width - 40, 24), 13, UNIFIED.NEGATIVE, true)
 	availability.add_theme_font_override("font", SKIN.serif())
 	_fit(availability, 12)
+	_action_plate(button, copy, width)
+
+
+func _action_plate(button: Button, copy: Control, width: int) -> void:
 	var plate := UNIFIED.action(copy, Rect2(22, 407, width - 44, 36), "НЕДОСТУПНО" if button.disabled else "ВЫБРАТЬ", 16)
 	plate.texture = UNIFIED.button_texture("disabled" if button.disabled else "idle")
 	if button.disabled:
@@ -272,20 +301,19 @@ func _build_tarot_copy(button: Button, copy: Control, width: int, cost: String, 
 
 
 func _shade_card(button: Button, brightness: float, raised: bool = false) -> void:
-	if _tarot_pilot:
-		PHYSICAL.shade(button.get_node("DecisionFrame"), brightness, raised)
-	else:
-		SKIN.shade(button, brightness)
+	PHYSICAL.shade(button.get_node("DecisionFrame"), brightness, raised)
 
 
 func _enlarge_copy(button: Button, width: int) -> void:
-	SKIN.enlarge_copy(button)
 	var art := button.get_node("ChoiceArt") as TextureRect
 	art.size.y -= SKIN.COPY_EXPANSION
-	for field in ["Action", "Cost", "Outcome"]:
-		var label := button.get_node("Copy/" + field) as Label
-		label.position.y -= SKIN.COPY_EXPANSION
-	var body := button.get_node("Copy/Outcome") as Label
+	var copy := button.get_node("Copy") as Control
+	# Preserve spacing of every header, rule, seal and value; keep the
+	# restriction and printed action fixed along the lower edge.
+	for child in copy.get_children():
+		if child is Control and child.name not in ["Availability", "UnifiedAction"]:
+			child.position.y -= SKIN.COPY_EXPANSION
+	var body := copy.get_node("Outcome") as Label
 	body.size.y += SKIN.COPY_EXPANSION
 	body.add_theme_font_size_override("font_size", 15 if width == 260 else 16)
 	_fit(body, 12)
@@ -300,8 +328,7 @@ func _bind(button: Button) -> void:
 	if button in _cards:
 		button.button_down.connect(_lift.bind(button, true))
 		button.button_up.connect(_lift.bind(button, false))
-		if _tarot_pilot:
-			button.gui_input.connect(_tarot_pointer.bind(button))
+		button.gui_input.connect(_tarot_pointer.bind(button))
 
 
 func _enter(button: Button) -> void:
@@ -321,14 +348,9 @@ func _lift(button: Button, held: bool) -> void:
 	if _finished or button.disabled or button not in _cards:
 		return
 	_refresh_frame(button, held)
-	if _tarot_pilot:
-		button.set_meta("tarot_held", held)
-		var raised := _hovered == button and not held
-		PHYSICAL.animate(button, raised, held, _tarot_tilt(button) if raised else 0.0)
-		return
-	var height := -4.0 if _hovered == button and not held else 0.0
-	var tween := MOTION.replace_tween(button, &"event_lift")
-	tween.tween_property(button, "position:y", height, 0.12).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	button.set_meta("tarot_held", held)
+	var raised := _hovered == button and not held
+	PHYSICAL.animate(button, raised, held, _tarot_tilt(button) if raised else 0.0)
 
 
 func _tarot_tilt(button: Button) -> float:
