@@ -1,3 +1,8 @@
+## QA Hub 2.0 · campaign manual review
+
+- Rebuilt the F6 navigator around Act I / Act II / Shared filters, categorized search, exact Travel outcome selection, persistent selection, previous/next/replay and isolated profile.
+- Direct Act II offers, events, preparations, battle layouts, films, finales and campaign gateway/landing/Last Deal use existing game controllers and QA fixtures. All Act I entries retained; historical candidates remain separate. No F5 gameplay or save schema changes.
+
 ## Acts I–II · unified campaign interface
 
 - Reused the approved Act I table presentation, HUD, card geometry, navigation and Fate Spread in the Southern Road, with actual Act II route and history data.

@@ -4,6 +4,9 @@ const LIVING_ARENAS_GROUP := "ЖИВЫЕ АРЕНЫ"
 const LIVING_PROFILE := preload("res://scripts/battle/living_arena_profile.gd")
 const LIVING_PREVIEW := "res://scenes/dev/living_arena_preview.tscn"
 const GROUPS := ["ВСЁ","ИГРА","КАРТЫ","СОБЫТИЯ","TRAVEL","БОЙ",LIVING_ARENAS_GROUP,"АНИМАЦИИ","ИНТЕРФЕЙС","АРХИВ"]
+const ACTS := ["ВСЕ АКТЫ", "АКТ I", "АКТ II", "ОБЩЕЕ"]
+const ROAD := preload("res://scripts/core/act2_southern_road_run.gd")
+const ROAD_PREVIEW := "res://scenes/dev/qa_hub_act2_preview.tscn"
 const TRAVEL_DRIVERS := [
 	"res://scripts/dev/travel_pilot_batch01_playtest.gd",
 	"res://scripts/dev/travel_batch02_playtest.gd",
@@ -91,6 +94,13 @@ static func entries() -> Array[Dictionary]:
 			var resource: Resource=load(catalog.resource_for({"resolved_card_id":id}))
 			var path := "res://scenes/dev/qa_hub_travel_preview.tscn"
 			rows.append({"id":"travel:"+id,"group":"TRAVEL","title":str(resource.title)+" · "+str(count)+" исхода","scene":path,"desc":"Прямой просмотр этой локации. ←/→ — её исходы, 1/2/3 — состав, P — пауза, R — повтор.","prep":"","search":id,"batch":batch,"case_start":start,"case_count":count})
+			var row: Dictionary = rows.back()
+			var variants: Array[Dictionary] = []
+			for offset in range(count):
+				var v: Array = cases[start + offset]
+				variants.append({"label": str(v[1]), "value": offset})
+				row.search += " "+str(v[1])
+			row["variants"] = variants
 			used[path]=true
 			start+=count
 	var ids: Array=registry.keys()
@@ -100,6 +110,13 @@ static func entries() -> Array[Dictionary]:
 		if card==null: continue
 		var battle: bool=card.resolution_type=="combat"
 		rows.append({"id":"card:"+str(id),"group":"БОЙ" if battle else "СОБЫТИЯ","title":str(card.title),"scene":"res://scenes/battle/battle.tscn" if battle else str(card.target_path),"desc":str(card.card_text),"prep":"card","card_id":str(id),"search":str(id)+" "+str(card.type_label)})
+	# Assign the original curated routes before adding the second act.
+	for row in rows:
+		row["act"] = "I"
+		if row.scene in ["res://scenes/main/main.tscn", "res://scenes/class_select/class_select.tscn"] or row.scene.contains("d412_three_hero") or row.scene.contains("design_system_components") or row.scene.contains("d413_squad"):
+			row.act = "common"
+	_add_shared(rows, used)
+	_add_road(rows, used)
 	# All remaining authored F6 scenes remain reachable, clearly separated from
 	# the current tools so rejected historical art is not presented as live art.
 	var files:=DirAccess.get_files_at("res://scenes/dev")
@@ -107,5 +124,96 @@ static func entries() -> Array[Dictionary]:
 	for file in files:
 		var path: String="res://scenes/dev/"+file
 		if not file.ends_with(".tscn") or used.has(path) or file=="qa_hub.tscn": continue
-		rows.append({"id":"scene:"+path,"group":"АРХИВ","title":file.get_basename().replace("_"," "),"scene":path,"desc":"Исторический QA-пускатель или художественный кандидат. Его наличие не означает утверждение или использование в игре.","prep":""})
+		rows.append({"id":"scene:"+path,"group":"АРХИВ","title":file.get_basename().replace("_"," "),"scene":path,"desc":"Исторический QA-пускатель или кандидат. Автотесты в архиве могут завершить процесс; не являются текущим UI.","prep":"","act":"II" if file.begins_with("act2_") else "I","isolated":file.begins_with("act2_")})
 	return rows
+
+static func _add_shared(rows: Array[Dictionary], used: Dictionary) -> void:
+	var routes := [
+		["intro", "ИГРА", "Вступительный комикс", "scenes/intro/intro.tscn", "", "common", ""],
+		["table_pause", "ИНТЕРФЕЙС", "Пауза / сохранить / загрузить", "scenes/table/table.tscn", "party", "I", "pause"],
+		["table_inspect", "КАРТЫ", "Чтение карты со стола", "scenes/table/table.tscn", "party", "I", "inspect"],
+		["squad", "ИНТЕРФЕЙС", "Отряд · действующее досье", "scenes/table/squad_status.tscn", "party", "common", ""],
+		["archive_relics", "ИНТЕРФЕЙС", "Архив · реликвии", "scenes/archive/wizard_archive.tscn", "", "common", "archive_0"],
+		["archive_enemies", "ИНТЕРФЕЙС", "Архив · бестиарий", "scenes/archive/wizard_archive.tscn", "", "common", "archive_1"],
+		["archive_history", "ИНТЕРФЕЙС", "Архив · хроники", "scenes/archive/wizard_archive.tscn", "", "common", "archive_2"],
+		["archive_challenges", "ИНТЕРФЕЙС", "Архив · испытания", "scenes/archive/wizard_archive.tscn", "", "common", "archive_3"],
+		["archive_achievements", "ИНТЕРФЕЙС", "Архив · все достижения", "scenes/archive/wizard_archive.tscn", "", "common", "archive_4"],
+		["last_deal", "БОЙ", "Последняя сделка · поражение", "scenes/battle/battle.tscn", "graveyard", "I", "loss"],
+		["battle_win", "БОЙ", "Экран победы в бою", "scenes/battle/battle.tscn", "graveyard", "I", "win"],
+		["gateway", "ИГРА", "Переход I → II · кампания / Continue", "scenes/campaign/act2_campaign.tscn", "gateway", "II", ""],
+		["road_landing", "ИГРА", "Южная дорога · сохранение и Continue", "scenes/campaign/act2_campaign.tscn", "gateway", "II", "road_landing"],
+		["road_last_deal", "БОЙ", "II · Последняя сделка (кампания)", "scenes/campaign/act2_campaign.tscn", "gateway", "II", "road_last_deal"],
+	]
+	for spec in routes:
+		var path: String = "res://" + spec[3]
+		rows.append({"id":"screen:"+spec[0], "group":spec[1], "title":spec[2], "scene":path,
+			"prep":spec[4], "act":spec[5], "post":spec[6], "desc":"Действующий экран. Тестовые данные и отдельный QA-профиль."})
+		used[path] = true
+
+static func _add_road(rows: Array[Dictionary], used: Dictionary) -> void:
+	used[ROAD_PREVIEW] = true
+	# These older F6 entrypoints may read the real completed slot. The QA
+	# production gateway above instead creates its own completed checkpoint.
+	used["res://scenes/dev/act2_gateway_completed_run.tscn"] = true
+	used["res://scenes/dev/act2_campaign_handoff_preview.tscn"] = true
+	var setup_scene := "res://scenes/dev/act2_southern_road_deck.tscn"
+	used[setup_scene] = true
+	rows.append({"id":"road:setup", "group":"ИГРА", "title":"Южная дорога · запуск F6",
+		"desc":"Полный вход в самостоятельный пробный забег II с выбором состава.", "scene":setup_scene, "prep":"", "act":"II", "isolated":true})
+	for item in [
+		["table", "ИГРА", "Южная дорога · игровой стол"],
+		["fate4", "ИНТЕРФЕЙС", "Южная дорога · расклад 4/12"],
+		["fate12", "ИНТЕРФЕЙС", "Южная дорога · расклад 12/12 + XIII"],
+		["squad", "ИНТЕРФЕЙС", "Южная дорога · отряд"],
+		["memory", "ИНТЕРФЕЙС", "Южная дорога · витраж"],
+		["archive", "ИНТЕРФЕЙС", "Южная дорога · архив"],
+		["inspect", "КАРТЫ", "Южная дорога · чтение карты"],
+		["epilogue", "ИГРА", "Гарт побеждён · выбор судьбы зерна"],
+		["end_city", "ИНТЕРФЕЙС", "Итог II · Город"],
+		["end_villages", "ИНТЕРФЕЙС", "Итог II · Деревни"],
+		["end_divide", "ИНТЕРФЕЙС", "Итог II · Разделить зерно"],
+		["end_loss", "ИНТЕРФЕЙС", "Итог II · поражение"],
+		["battle_win", "БОЙ", "II · экран победы в бою"],
+		["battle_loss", "БОЙ", "II · экран поражения в бою"],
+	]:
+		rows.append({"id":"road:"+item[0], "group":item[1], "title":item[2], "desc":"Действующий контроллер Южной дороги с тестовыми данными; без записи игровой кампании.",
+			"scene":ROAD_PREVIEW, "prep":"road", "act":"II", "road_mode":item[0], "isolated":true})
+	var cards: Array = ROAD.CATALOG.data.duplicate()
+	cards.append(ROAD.BOSS)
+	for card: Dictionary in cards:
+		var id: String = card.id
+		var fight: bool = card.has("fight")
+		var prefix := "%02d · " % int(card.number)
+		var title: String = prefix + str(card.title) if id != ROAD.BOSS_ID else "XIII · "+str(card.title)
+		rows.append({"id":"road_card:"+id, "group":"БОЙ" if fight else "СОБЫТИЯ", "title":title,
+			"desc":str(card.description), "scene":ROAD_PREVIEW, "prep":"road", "act":"II", "road_mode":"card",
+			"road_id":id, "search":id, "isolated":true})
+		rows.append({"id":"road_offer:"+id, "group":"КАРТЫ", "title":title+" · карта на столе",
+			"desc":"Настоящая карточка предложения; правая кнопка мыши или I открывает её полный текст.", "scene":ROAD_PREVIEW, "prep":"road",
+			"act":"II", "road_mode":"offer_card", "road_id":id, "search":id, "isolated":true})
+		if fight:
+			rows.append({"id":"road_battle:"+id, "group":"БОЙ", "title":title+" · расстановка",
+				"desc":"Сразу на настоящую арену: планирование, размещение, бой и результат.", "scene":ROAD_PREVIEW, "prep":"road",
+				"act":"II", "road_mode":"battle", "road_id":id, "search":id, "isolated":true})
+		else:
+			var variants: Array[Dictionary] = []
+			var search := id
+			for option: Dictionary in card.options:
+				variants.append({"label":str(option.label), "value":str(option.id)})
+				search += " "+str(option.label)+" "+str(option.id)
+			rows.append({"id":"road_travel:"+id, "group":"TRAVEL", "title":title+" · %d исхода" % variants.size(),
+				"desc":"Выберите исход справа. Сразу воспроизводится игровой Travel II, без прохождения события.",
+				"scene":ROAD_PREVIEW, "prep":"road", "act":"II", "road_mode":"travel", "road_id":id,
+				"search":search, "variants":variants, "isolated":true})
+	# Current authored enemy/arena browsers remain accessible as such, not
+	# as a substitute for individual live encounters above.
+	for spec in [
+		["АНИМАЦИИ","Враги II · разнообразие составов","act2_enemy_diversity"],
+		["АНИМАЦИИ","Враги II · роли и анимации","act2_enemy_roles_pilot"],
+		["АНИМАЦИИ","Враги II · новые роли","act2_enemy_roles_batch2"],
+		["ИГРА","Комикс перехода · варианты кадров","act2_gateway_comic"],
+	]:
+		var path: String = "res://scenes/dev/"+spec[2]+".tscn"
+		used[path] = true
+		rows.append({"id":"scene:"+path, "group":spec[0], "title":spec[1], "scene":path, "desc":"Авторский браузер F6. Собственные настройки внутри сцены.",
+			"prep":"", "act":"II", "isolated":true})

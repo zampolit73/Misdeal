@@ -1,14 +1,14 @@
 extends SceneTree
 
 # OPT4 native self-test: scene launcher is still completely outside the game flow.
-const HUB := preload("res://scenes/dev/qa_hub.tscn")
+const HUB_PATH := "res://scenes/dev/qa_hub.tscn"
 const REQUIRED_GROUPS := ["ИГРА", "КАРТЫ", "СОБЫТИЯ", "TRAVEL", "БОЙ", "АНИМАЦИИ", "ИНТЕРФЕЙС", "АРХИВ"]
 
 func _initialize() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
-	var hub := HUB.instantiate() as Control
+	var hub := (load(HUB_PATH) as PackedScene).instantiate() as Control
 	if hub == null:
 		_fail("QA Hub scene is not a Control")
 		return

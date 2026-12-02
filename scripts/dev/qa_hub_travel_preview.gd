@@ -14,6 +14,7 @@ func _ready() -> void:
 	cases = HUB.travel_cases(driver, batch)
 	first_case=int(entry.get("case_start",0))
 	case_count=int(entry.get("case_count",1))
+	local_case=clampi(int(entry.get("variant",0)),0,case_count-1)
 	if session!=null: roles.assign(session.last_options.get("roles",["knight","ranger","mage"]))
 	super._ready()
 

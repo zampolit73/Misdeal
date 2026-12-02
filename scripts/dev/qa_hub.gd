@@ -8,6 +8,13 @@ const CATEGORIES := CATALOG.GROUPS
 const PARTIES := [["knight"],["ranger"],["mage"],["knight","ranger"],["knight","mage"],["ranger","mage"],["knight","ranger","mage"]]
 var _entries: Array[Dictionary] = []
 var _active_group := "ВСЁ"
+var _active_act := "ВСЕ АКТЫ"
+var _variant: OptionButton
+var _variant_label: Label
+var _facts: CheckBox
+var _seed: SpinBox
+var _category_buttons: Dictionary = {}
+var _act_buttons: Dictionary = {}
 var _selected := -1
 var _list: VBoxContainer
 var _detail_title: Label
@@ -35,6 +42,7 @@ func _initialize_hub() -> void:
 	_entries=CATALOG.entries()
 	_build()
 	_active_group=session.hub_group
+	_active_act=session.hub_act
 	_search.text=session.hub_query
 	if not session.last_options.is_empty():
 		var party_index: int=PARTIES.find(session.last_options.get("roles",[]))
@@ -42,6 +50,8 @@ func _initialize_hub() -> void:
 		_gold.value=session.last_options.get("gold",200)
 		_recruitment.button_pressed=session.last_options.get("recruitment",true)
 		_upgrades.button_pressed=session.last_options.get("upgrades",false)
+		_facts.button_pressed=session.last_options.get("facts",false)
+		_seed.value=session.last_options.get("seed",713)
 	_show_group(_active_group)
 	get_viewport().size_changed.connect(_fit)
 	_fit()
@@ -74,106 +84,163 @@ func _build() -> void:
 	background.size=Vector2(1280,720)
 	background.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	add_child(background)
-	_add_text("MISDEAL / QA HUB",Vector2(38,20),Vector2(1000,48),32,DS3.PARCHMENT)
-	_add_text("КАРТЫ · СОБЫТИЯ · БОИ · TRAVEL · ГЕРОИ · ИНТЕРФЕЙС",Vector2(40,73),Vector2(1180,26),15,DS3.MUTED)
-	var categories:=HBoxContainer.new()
-	categories.name="Categories"
-	categories.position=Vector2(36,112)
-	categories.add_theme_constant_override("separation",6)
-	add_child(categories)
-	var tab_width := floorf((1206.0 - 6.0 * (CATEGORIES.size() - 1)) / CATEGORIES.size())
-	for group in CATEGORIES:
-		var button:=Button.new()
-		button.text=group
-		if group == CATALOG.LIVING_ARENAS_GROUP:
-			button.name = "LivingArenas"
-		button.custom_minimum_size=Vector2(tab_width,36)
-		button.add_theme_font_size_override("font_size",13)
-		DS3.apply_action(button,false)
-		button.pressed.connect(_open_group.bind(group))
-		categories.add_child(button)
+	_add_text("MISDEAL / QA HUB",Vector2(28,14),Vector2(650,44),30,DS3.PARCHMENT)
+	_add_text("РУЧНАЯ ПРОВЕРКА  ·  КАМПАНИЯ I → II",Vector2(700,24),Vector2(550,28),15,DS3.MUTED)
+	var acts := HBoxContainer.new()
+	acts.name = "Acts"
+	acts.position = Vector2(28,67)
+	acts.add_theme_constant_override("separation",8)
+	add_child(acts)
+	for act in CATALOG.ACTS:
+		var button := _action(act,Vector2(156,38),false,14)
+		acts.add_child(button)
+		_act_buttons[act] = button
+		button.pressed.connect(_open_act.bind(act))
 	_search=LineEdit.new()
 	_search.name="Search"
-	_search.placeholder_text="Поиск: название, ID карты или путь сцены…"
-	_search.position=Vector2(36,158)
-	_search.size=Vector2(492,34)
-	_search.text_changed.connect(func(_text: String):_show_group(_active_group))
+	_search.placeholder_text="Поиск по названию, ID, сцене, исходу…   [Ctrl+F]"
+	_search.position=Vector2(700,69)
+	_search.size=Vector2(552,36)
+	_search.text_changed.connect(func(_value: String): _reset_scroll(); _show_group(_active_group))
+	_search.text_submitted.connect(func(_value: String): if not _launch.disabled: _launch_selected())
 	add_child(_search)
-	_count=_text_node("",Vector2(550,163),Vector2(690,26),14,DS3.MUTED)
+	_count=_text_node("",Vector2(236,119),Vector2(1010,28),14,DS3.MUTED)
 	add_child(_count)
+	# Three columns: category rail, scrollable search results, launch details.
+	var categories:=VBoxContainer.new()
+	categories.name="Categories"
+	categories.position=Vector2(28,156)
+	categories.add_theme_constant_override("separation",6)
+	add_child(categories)
+	for group in CATEGORIES:
+		var button:=_action(group,Vector2(192,43),false,14)
+		if group==CATALOG.LIVING_ARENAS_GROUP: button.name="LivingArenas"
+		button.alignment=HORIZONTAL_ALIGNMENT_LEFT
+		button.pressed.connect(_open_group.bind(group))
+		categories.add_child(button)
+		_category_buttons[group]=button
+
 	var left:=Panel.new()
 	left.name="ScenePanel"
-	left.position=Vector2(36,204)
-	left.size=Vector2(492,450)
+	left.position=Vector2(234,156)
+	left.size=Vector2(514,503)
 	DS3.apply_surface(left,"dossier")
 	add_child(left)
 	var scroll:=ScrollContainer.new()
 	scroll.name="SceneScroll"
-	scroll.position=Vector2(14,14)
-	scroll.size=Vector2(464,422)
+	scroll.position=Vector2(12,12)
+	scroll.size=Vector2(490,479)
 	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	left.add_child(scroll)
 	_list=VBoxContainer.new()
 	_list.name="SceneList"
 	_list.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	_list.add_theme_constant_override("separation",6)
+	_list.add_theme_constant_override("separation",5)
 	scroll.add_child(_list)
 	var right:=Panel.new()
 	right.name="DetailPanel"
-	right.position=Vector2(546,204)
-	right.size=Vector2(696,450)
+	right.position=Vector2(762,156)
+	right.size=Vector2(490,503)
 	DS3.apply_surface(right,"dossier")
 	add_child(right)
-	_detail_title=_text_node("Выберите сцену",Vector2(26,24),Vector2(644,62),24,DS3.PARCHMENT)
+	_detail_title=_text_node("Выберите сцену",Vector2(18,12),Vector2(454,62),21,DS3.PARCHMENT)
 	_detail_title.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	right.add_child(_detail_title)
-	_detail_description=_text_node("",Vector2(26,95),Vector2(642,82),16,DS3.TEXT)
+	_detail_description=_text_node("",Vector2(18,82),Vector2(454,88),15,DS3.TEXT)
 	_detail_description.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	_detail_description.max_lines_visible=5
 	right.add_child(_detail_description)
-	_detail_path=_text_node("",Vector2(26,181),Vector2(642,36),11,DS3.MUTED)
+	_detail_path=_text_node("",Vector2(18,172),Vector2(454,36),11,DS3.MUTED)
 	_detail_path.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	_detail_path.max_lines_visible=2
 	right.add_child(_detail_path)
+	_variant_label=_text_node("Исход Travel:",Vector2(18,211),Vector2(454,20),12,DS3.MUTED)
+	right.add_child(_variant_label)
+	_variant=OptionButton.new()
+	_variant.name="Variant"
+	_variant.position=Vector2(18,231)
+	_variant.size=Vector2(454,33)
+	_variant.fit_to_longest_item=false
+	_variant.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	_variant.item_selected.connect(func(_i:int):session.hub_variant=_variant.get_selected_metadata())
+	right.add_child(_variant)
 	_party=OptionButton.new()
 	_party.name="Party"
 	for label in ["Рыцарь — solo","Следопыт — solo","Маг — solo","Рыцарь + Следопыт","Рыцарь + Маг","Следопыт + Маг","Все герои — trio"]:_party.add_item(label)
 	_party.select(6)
-	_party.position=Vector2(26,228)
-	_party.size=Vector2(355,34)
+	_party.position=Vector2(18,278)
+	_party.size=Vector2(270,34)
 	right.add_child(_party)
 	_gold=SpinBox.new()
 	_gold.name="Gold"
 	_gold.prefix="Золото: "
 	_gold.max_value=999
 	_gold.value=200
-	_gold.position=Vector2(400,228)
-	_gold.size=Vector2(266,34)
+	_gold.position=Vector2(300,278)
+	_gold.size=Vector2(172,34)
 	right.add_child(_gold)
 	_recruitment=CheckBox.new()
-	_recruitment.text="Спутники доступны для найма"
+	_recruitment.text="Доступен найм"
 	_recruitment.button_pressed=true
-	_recruitment.position=Vector2(26,275)
+	_recruitment.position=Vector2(18,319)
 	_recruitment.add_theme_font_size_override("font_size",13)
 	right.add_child(_recruitment)
 	_upgrades=CheckBox.new()
-	_upgrades.text="Дать по 1 развитию"
-	_upgrades.position=Vector2(390,275)
+	_upgrades.text="По 1 развитию"
+	_upgrades.position=Vector2(235,319)
 	_upgrades.add_theme_font_size_override("font_size",13)
 	right.add_child(_upgrades)
-	right.add_child(_text_node("Параметры — для реальных карт; авторские превью имеют свои настройки.",Vector2(28,314),Vector2(640,23),11,DS3.MUTED))
-	_launch=Button.new()
+	_facts=CheckBox.new()
+	_facts.name="Facts"
+	_facts.text="Условия II выполнены"
+	_facts.tooltip_text="Только в прямой проверке II: тестовые сюжетные факты, не бесконечные ресурсы."
+	_facts.position=Vector2(18,351)
+	_facts.add_theme_font_size_override("font_size",13)
+	right.add_child(_facts)
+	_seed=SpinBox.new()
+	_seed.name="Seed"
+	_seed.prefix="Seed: "
+	_seed.min_value=0
+	_seed.max_value=2147483647
+	_seed.value=713
+	_seed.position=Vector2(300,350)
+	_seed.size=Vector2(172,30)
+	right.add_child(_seed)
+	right.add_child(_text_node("Авторские архивные превью могут иметь свои параметры.",Vector2(18,390),Vector2(454,20),11,DS3.MUTED))
+	_launch=_action("ЗАПУСТИТЬ ПРОВЕРКУ",Vector2(454,48),true,17)
 	_launch.name="LaunchButton"
-	_launch.text="ЗАПУСТИТЬ ПРОВЕРКУ"
-	_launch.position=Vector2(26,348)
-	_launch.size=Vector2(642,48)
-	DS3.apply_action(_launch,true)
+	_launch.position=Vector2(18,411)
+	_launch.size=Vector2(454,48)
 	_launch.pressed.connect(_launch_selected)
 	right.add_child(_launch)
-	_status=_text_node("",Vector2(28,405),Vector2(640,34),12,DS3.NEGATIVE)
+	_status=_text_node("",Vector2(18,467),Vector2(454,32),12,DS3.NEGATIVE)
 	_status.name="Status"
 	_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	right.add_child(_status)
-	_add_text("F10 — вернуться в хаб · F9 — повторить запуск · F11 — скрыть QA-панель",Vector2(38,667),Vector2(1200,24),14,DS3.PARCHMENT)
-	_add_text("Отдельные QA-сохранение и витраж. Обычный прогресс не перезаписывается.",Vector2(38,693),Vector2(1200,22),12,DS3.MUTED)
+	_add_text("F7 / F8 — предыдущая / следующая · F9 — повтор · F10 — хаб · F11 — скрыть QA-панель",Vector2(28,670),Vector2(1224,23),14,DS3.PARCHMENT)
+	_add_text("Изолированный QA-профиль: сохранение, Витраж и Архив волшебника. Обычная кампания не изменяется.",Vector2(28,695),Vector2(1224,21),12,DS3.MUTED)
+
+func _action(copy: String, extent: Vector2, primary: bool, font_size: int) -> Button:
+	var button := Button.new()
+	button.text=copy
+	button.custom_minimum_size=extent
+	button.add_theme_font_size_override("font_size",font_size)
+	DS3.apply_action(button,primary)
+	return button
+
+func _reset_scroll() -> void:
+	$ScenePanel/SceneScroll.scroll_vertical=0
+
+func _open_act(act: String) -> void:
+	_active_act=act
+	_reset_scroll()
+	_show_group(_active_group)
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.ctrl_pressed and event.keycode==KEY_F:
+		_search.grab_focus()
+		_search.select_all()
+		get_viewport().set_input_as_handled()
 
 func _open_group(group: String) -> void:
 	if group == CATALOG.LIVING_ARENAS_GROUP:
@@ -185,6 +252,7 @@ func _open_group(group: String) -> void:
 func _show_group(group: String) -> void:
 	_active_group=group
 	session.hub_group=group
+	session.hub_act=_active_act
 	session.hub_query=_search.text
 	for child in _list.get_children():
 		_list.remove_child(child)
@@ -193,6 +261,7 @@ func _show_group(group: String) -> void:
 	var query:=_search.text.strip_edges().to_lower()
 	for index in range(_entries.size()):
 		var entry: Dictionary=_entries[index]
+		if _active_act!="ВСЕ АКТЫ" and entry.act != {"АКТ I":"I","АКТ II":"II","ОБЩЕЕ":"common"}[_active_act]: continue
 		if group=="ВСЁ" and entry.group=="АРХИВ": continue
 		if group!="ВСЁ" and entry.group!=group: continue
 		var haystack: String=(str(entry.title)+" "+str(entry.group)+" "+str(entry.scene)+" "+str(entry.get("search",""))+" "+str(entry.desc)).to_lower()
@@ -200,17 +269,23 @@ func _show_group(group: String) -> void:
 		_visible_indices.append(index)
 		var button:=Button.new()
 		button.name="Scene"+str(index)
-		button.text=str(entry.title)
+		button.text=("[%s]  " % ("I" if entry.act=="I" else "II" if entry.act=="II" else "•"))+str(entry.title)
 		button.tooltip_text=str(entry.get("card_id",entry.scene))
 		button.alignment=HORIZONTAL_ALIGNMENT_LEFT
 		button.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
-		button.custom_minimum_size=Vector2(430,40)
+		button.custom_minimum_size=Vector2(444,38)
 		button.add_theme_font_size_override("font_size",15)
 		DS3.apply_action(button,false)
 		button.pressed.connect(_select.bind(index))
+		button.gui_input.connect(func(event: InputEvent):
+			if event is InputEventMouseButton and event.pressed and event.double_click and event.button_index==MOUSE_BUTTON_LEFT:
+				_select(index)
+				_launch_selected()
+		)
 		_list.add_child(button)
-	for button in $Categories.get_children():DS3.apply_action(button,button.text==group)
-	_count.text="Найдено: %d · Актуальные сцены и карты; старые кандидаты — в «Архиве»." % _visible_indices.size()
+	for key in _category_buttons: DS3.apply_action(_category_buttons[key],key==group)
+	for key in _act_buttons: DS3.apply_action(_act_buttons[key],key==_active_act)
+	_count.text="%s  /  %s   ·   %d проверок" % [_active_act,group,_visible_indices.size()]
 	var chosen: int=_visible_indices[0] if not _visible_indices.is_empty() else -1
 	for index in _visible_indices:
 		if _entries[index].id==session.hub_selected: chosen=index
@@ -222,22 +297,53 @@ func _select(index: int) -> void:
 		_detail_title.text="Ничего не найдено"
 		_detail_description.text="Измените запрос или раздел. Поиск работает также по ID карты и имени файла."
 		_detail_path.text=""
+		_variant.hide()
+		_variant_label.hide()
 		_status.text=""
 		_launch.disabled=true
 		return
 	var entry: Dictionary=_entries[index]
+	var old_variant: Variant=session.hub_variant if session.hub_selected==entry.id else null
 	session.hub_selected=entry.id
+	_variant.clear()
+	var variants: Array=entry.get("variants",[])
+	for variant in variants:
+		_variant.add_item(str(variant.label))
+		_variant.set_item_metadata(_variant.item_count-1,variant.value)
+	if not variants.is_empty():
+		_variant.select(0)
+		for i in range(variants.size()):
+			if variants[i].value==old_variant: _variant.select(i)
+		session.hub_variant=_variant.get_selected_metadata()
+	else: session.hub_variant=null
+	_variant.visible=not variants.is_empty()
+	_variant_label.visible=_variant.visible
+	_facts.disabled=entry.act!="II"
+	_seed.editable=entry.act=="II" and entry.get("prep")=="road"
 	_detail_title.text=entry.title
 	_detail_description.text=entry.desc
-	_detail_path.text=str(entry.get("card_id",""))+"  "+str(entry.scene)
+	_detail_path.text=str(entry.get("card_id",entry.get("road_id","")))+"  "+str(entry.scene)
 	_status.text=session.error_message
 	_launch.disabled=not ResourceLoader.exists(entry.scene,"PackedScene") or not session.available
-	for button in _list.get_children():DS3.apply_action(button,button.name=="Scene"+str(index))
+	for button in _list.get_children():
+		var selected: bool=button.name=="Scene"+str(index)
+		DS3.apply_action(button,selected)
+		if selected: _scroll_to_selected.call_deferred(index)
+
+func _scroll_to_selected(index: int) -> void:
+	if index != _selected or not is_instance_valid(_list): return
+	var button := _list.get_node_or_null("Scene"+str(index))
+	if is_instance_valid(button): $ScenePanel/SceneScroll.ensure_control_visible(button)
 
 func _launch_selected() -> void:
 	if _selected<0:return
-	var options: Dictionary={"roles":PARTIES[_party.selected].duplicate(),"gold":int(_gold.value),"recruitment":_recruitment.button_pressed,"upgrades":_upgrades.button_pressed}
-	if not session.launch_entry(_entries[_selected],options):
+	var options: Dictionary={"roles":PARTIES[_party.selected].duplicate(),"gold":int(_gold.value),"recruitment":_recruitment.button_pressed,"upgrades":_upgrades.button_pressed,"facts":_facts.button_pressed,"seed":int(_seed.value)}
+	var entry: Dictionary=_entries[_selected].duplicate(true)
+	if _variant.visible:
+		entry["variant"]=_variant.get_selected_metadata()
+		session.hub_variant=entry.variant
+	session.navigation_rows=get_visible_entries()
+	if not session.launch_entry(entry,options):
 		_status.text=session.error_message if not session.error_message.is_empty() else "Не удалось открыть сцену."
 
 func _add_text(value: String,pos: Vector2,dimensions: Vector2,font: int,color: Color) -> void:

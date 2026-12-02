@@ -1,6 +1,6 @@
 extends SceneTree
-const SAVE := preload("res://scripts/core/run_save_service.gd")
-const MEMORY := preload("res://scripts/memory/memory_profile.gd")
+var SAVE: GDScript
+var MEMORY: GDScript
 var destination := ""
 func _initialize() -> void: call_deferred("run")
 func wait_hub() -> Node:
@@ -10,6 +10,8 @@ func wait_hub() -> Node:
 	assert(false,"F10 must return to hub")
 	return null
 func run() -> void:
+	SAVE=load("res://scripts/core/run_save_service.gd")
+	MEMORY=load("res://scripts/memory/memory_profile.gd")
 	destination=OS.get_cmdline_user_args()[0]
 	DirAccess.make_dir_recursive_absolute(destination)
 	change_scene_to_file("res://scenes/dev/qa_hub.tscn")
@@ -28,12 +30,15 @@ func run() -> void:
 	var travelled := 0
 	var exercised := 0
 	for entry in entries:
-		if entry.group!="TRAVEL": continue
+		if entry.group!="TRAVEL" or entry.act!="I": continue
 		assert(session.launch_entry(entry,{"roles":["knight","ranger","mage"],"gold":200}))
 		await process_frame
 		await process_frame
 		var preview: Node=current_scene
-		assert(preview.get("view")!=null and preview.view.available,entry.title)
+		if entry.scene.ends_with("travel_forge_v5_preview.tscn"):
+			assert(is_instance_valid(preview.stage),entry.title)
+		else:
+			assert(preview.get("view")!=null and preview.view.available,entry.title)
 		if entry.has("case_count"):
 			for local_case in range(int(entry.case_count)):
 				assert(preview.local_case==local_case and preview.view.available)

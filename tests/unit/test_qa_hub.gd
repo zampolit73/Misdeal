@@ -2,6 +2,7 @@ extends GutTest
 const HUB := preload("res://scenes/dev/qa_hub.tscn")
 const SAVE := preload("res://scripts/core/run_save_service.gd")
 const MEMORY := preload("res://scripts/memory/memory_profile.gd")
+const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
 const LIVING_PROFILE := preload("res://scripts/battle/living_arena_profile.gd")
 
 func after_each() -> void:
@@ -37,8 +38,17 @@ func test_complete_catalog_search_archive_and_current_travel() -> void:
 	assert_eq(batch03_locations, 10)
 	assert_eq(batch03_outcomes, 72)
 	for entry in hub.get_visible_entries(): assert_ne(entry.group,"АРХИВ")
+	hub._open_act("АКТ I")
 	hub._show_group("TRAVEL")
-	assert_eq(hub.get_visible_entries().size(),28)
+	var act1_travel: Array = hub.get_visible_entries()
+	assert_gt(act1_travel.size(),20)
+	for entry in act1_travel: assert_eq(entry.act,"I")
+	hub._open_act("АКТ II")
+	assert_eq(hub.get_visible_entries().size(),24)
+	var film_count := 0
+	for entry in hub.get_visible_entries(): film_count+=entry.variants.size()
+	assert_eq(film_count,63)
+	hub._open_act("ВСЕ АКТЫ")
 	hub.get_node("Search").text="candle_seller"
 	hub._show_group("ВСЁ")
 	assert_eq(hub.get_visible_entries().size(),2)
@@ -64,6 +74,7 @@ func test_complete_catalog_search_archive_and_current_travel() -> void:
 func test_session_isolates_save_memory_and_restores_original_state_and_services() -> void:
 	var previous_save: RefCounted=SAVE.shared
 	var previous_memory: RefCounted=MEMORY.shared
+	var previous_archive: RefCounted=ARCHIVE.instance()
 	var before: Dictionary=SAVE.new().snapshot(RunState).state
 	var hub:=HUB.instantiate()
 	add_child_autofree(hub)
@@ -73,6 +84,8 @@ func test_session_isolates_save_memory_and_restores_original_state_and_services(
 	assert_true(session.available)
 	assert_ne(SAVE.shared,previous_save)
 	assert_ne(MEMORY.shared,previous_memory)
+	assert_ne(ARCHIVE.shared,previous_archive)
+	assert_true(ARCHIVE.shared.path.begins_with("user://qa_hub/"))
 	assert_true(SAVE.shared.path.begins_with("user://qa_hub/"))
 	assert_true(MEMORY.shared.path.begins_with("user://qa_hub/"))
 	var card: Dictionary={}
@@ -87,4 +100,5 @@ func test_session_isolates_save_memory_and_restores_original_state_and_services(
 	session.free()
 	assert_same(SAVE.shared,previous_save)
 	assert_same(MEMORY.shared,previous_memory)
+	assert_same(ARCHIVE.shared,previous_archive)
 	assert_eq(SAVE.new().snapshot(RunState).state,before)

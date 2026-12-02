@@ -1,0 +1,210 @@
+extends SceneTree
+## Headless runtime route coverage; no screenshots or visual approval claimed.
+const HUB := "res://scenes/dev/qa_hub.tscn"
+var SAVE: GDScript
+var MEMORY: GDScript
+var ARCHIVE: GDScript
+var checks := 0
+var failures := 0
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+func _check(ok: bool, message: String) -> void:
+	checks += 1
+	if not ok:
+		failures += 1
+		push_error("QA Hub: "+message)
+
+func _wait_hub() -> Node:
+	for i in range(120):
+		await process_frame
+		if is_instance_valid(current_scene) and current_scene.scene_file_path==HUB and is_instance_valid(current_scene.session):
+			return current_scene
+	return null
+
+func _open(session: Node, entry: Dictionary, options: Dictionary) -> Node:
+	if not _check_launch(session,entry,options): return null
+	for i in range(10):
+		await process_frame
+		if is_instance_valid(current_scene) and current_scene.scene_file_path==entry.scene:
+			await process_frame
+			await process_frame
+			return current_scene
+	_check(false,"scene did not mount: "+entry.id)
+	return null
+
+func _check_launch(session: Node, entry: Dictionary, options: Dictionary) -> bool:
+	var ok: bool = session.launch_entry(entry,options)
+	_check(ok, "launch "+entry.id+": "+session.error_message)
+	return ok
+
+func _back(session: Node) -> Node:
+	session.return_to_hub()
+	var hub := await _wait_hub()
+	_check(is_instance_valid(hub),"return from "+session.last_entry.id)
+	_check(not paused and SAVE.shared==session.qa_save and MEMORY.shared==session.qa_memory and ARCHIVE.shared==session.qa_archive,"isolated services restored")
+	return hub
+
+func _run() -> void:
+	ARCHIVE = load("res://scripts/core/wizard_archive.gd")
+	MEMORY = load("res://scripts/memory/memory_profile.gd")
+	SAVE = load("res://scripts/core/run_save_service.gd")
+	var save_before: RefCounted = SAVE.instance()
+	var memory_before: RefCounted = MEMORY.instance()
+	var archive_before: RefCounted = ARCHIVE.instance()
+	var state := root.get_node("RunState")
+	var snapshot: Dictionary=SAVE.new().snapshot(state).state
+	change_scene_to_file(HUB)
+	var hub := await _wait_hub()
+	if not is_instance_valid(hub):
+		_check(false,"hub startup")
+		quit(1)
+		return
+	var session: Node = hub.session
+	var entries: Array = hub.get_entries()
+	var options := {"roles":["ranger","knight"],"gold":200,"recruitment":true,"upgrades":false,"facts":true,"seed":713}
+	var offers := 0
+	var cards := 0
+	var battles := 0
+	var films := 0
+	var screens := 0
+	var lookup := {}
+	var navigation_only := "--navigation-only" in OS.get_cmdline_user_args()
+	var act1_only := "--act1-only" in OS.get_cmdline_user_args()
+	for entry: Dictionary in entries:
+		lookup[entry.id] = entry
+		if entry.get("prep")!="road" or navigation_only or act1_only: continue
+		var variants: Array = entry.get("variants",[])
+		if variants.is_empty(): variants=[{"value":null}]
+		for variant: Dictionary in variants:
+			var launch: Dictionary = entry.duplicate(true)
+			if variant.value!=null: launch.variant=variant.value
+			var deck := await _open(session,launch,options)
+			if deck==null: continue
+			_check(SAVE.shared.path.is_empty() and MEMORY.shared.path.is_empty() and ARCHIVE.shared.path.is_empty(),"road never writes profiles")
+			match entry.road_mode:
+				"offer_card":
+					_check(deck.phase=="offer" and deck.route.offered[0].id==entry.road_id and deck.screen.has_node("Offer_"+entry.road_id) and deck.route.offered.size()==(1 if entry.road_id=="act2_gart_xiii" else 2),"actual offer card "+entry.road_id)
+					offers+=1
+				"card":
+					_check(deck.phase=="card" and deck.route.active.id==entry.road_id,"live active card "+entry.road_id)
+					cards+=1
+				"battle":
+					_check(deck.phase=="battle" and is_instance_valid(deck.battle) and deck.route.active.id==entry.road_id,"live battle "+entry.road_id)
+					battles+=1
+				"travel":
+					_check(deck.phase=="travel","actual film "+entry.road_id+"/"+str(variant.value))
+					films+=1
+				"fate4", "fate12", "squad", "archive", "memory", "inspect":
+					_check(deck.phase=="offer" and deck.has_table_modal(),"direct modal "+entry.road_mode)
+					screens+=1
+				"battle_win", "battle_loss":
+					_check(deck.phase=="battle" and deck.battle.battle_finished,"forced battle result")
+					screens+=1
+				"table": _check(deck.phase=="offer","direct road table")
+				"epilogue": _check(deck.phase=="epilogue","direct epilogue")
+				_: _check(deck.phase=="done","direct ending "+entry.road_mode)
+			hub=await _back(session)
+			if not is_instance_valid(hub):
+				quit(1)
+				return
+	if not navigation_only and not act1_only:
+		_check(offers==46 and cards==46 and battles==22 and films==63, "all 46 II offers/cards, 22 battles, 63 films")
+	if not navigation_only:
+		var act1_cards := 0
+		var act1_travel := 0
+		var trio := {"roles":["knight","ranger","mage"],"gold":200,"upgrades":true}
+		for entry: Dictionary in entries:
+			if entry.act!="I" or (entry.prep!="card" and entry.group!="TRAVEL"): continue
+			var launch: Dictionary = entry.duplicate(true)
+			if launch.has("variants"): launch.variant=launch.variants.back().value
+			var scene := await _open(session,launch,trio)
+			if scene==null: continue
+			if entry.prep=="card":
+				_check(state.active_card_id==entry.card_id,"Act I active card "+entry.card_id)
+				act1_cards+=1
+			elif entry.has("variants"):
+				_check(scene.local_case==launch.variant and scene.view.available,"Act I exact last outcome "+entry.id)
+				act1_travel+=1
+			elif entry.scene.ends_with("travel_forge_v5_preview.tscn"):
+				_check(is_instance_valid(scene.stage),"Act I forge preview")
+				act1_travel+=1
+			else:
+				_check(is_instance_valid(scene.view) and scene.view.available,"Act I travel "+entry.id)
+				act1_travel+=1
+			hub=await _back(session)
+			if not is_instance_valid(hub):
+				quit(1)
+				return
+		_check(act1_cards==state.CARD_PATHS.size(),"all Act I cards")
+		print("QA_HUB_ACT1: %d live cards, %d Travel routes" % [act1_cards,act1_travel])
+	# Actual UI selection, variants and next/replay/return.
+	hub._open_act("АКТ II")
+	hub._open_group("TRAVEL")
+	_check(hub.get_visible_entries().size()==24,"act filter")
+	hub.get_node("Search").text="act2_southern_ruts"
+	hub._show_group("TRAVEL")
+	_check(hub.get_visible_entries().size()==1,"search by id")
+	var picker: OptionButton=hub.get_node("DetailPanel/Variant")
+	picker.select(1)
+	hub._launch_selected()
+	await process_frame
+	await process_frame
+	_check(current_scene.phase=="travel" and session.last_entry.variant=="wheel","selected variant launched")
+	session.replay()
+	for i in range(8): await process_frame
+	_check(current_scene.phase=="travel" and session.last_entry.variant=="wheel","F9 repeats exact variant")
+	hub=await _back(session)
+	_check(session.hub_variant=="wheel","variant restored")
+	hub.get_node("Search").text=""
+	hub._show_group("TRAVEL")
+	hub._launch_selected()
+	for i in range(8): await process_frame
+	var old: String=session.last_entry.id
+	var next := InputEventKey.new()
+	next.keycode=KEY_F8
+	next.pressed=true
+	root.push_input(next)
+	for i in range(12): await process_frame
+	_check(session.last_entry.id!=old and current_scene.phase=="travel","next route")
+	hub=await _back(session)
+	# Shared direct screens and actual production handoff from QA-only victory.
+	for id in ["screen:archive_achievements","screen:last_deal","screen:battle_win","screen:gateway","screen:road_landing","screen:road_last_deal","screen:table_inspect","screen:table_pause"]:
+		var screen := await _open(session,lookup[id],options)
+		if screen==null:continue
+		if id=="screen:gateway":
+			_check(is_instance_valid(screen.comic),"production gateway opens with QA snapshot")
+			_check(SAVE.shared.path.begins_with(session.sandbox),"gateway writes only QA save")
+		elif id=="screen:road_landing" or id=="screen:road_last_deal":
+			_check(is_instance_valid(screen.deck),"live campaign deck")
+			_check(SAVE.shared.read_slot(state).version==4,"valid QA campaign checkpoint")
+			if id=="screen:road_last_deal":
+				_check(screen.deck.phase=="battle" and screen.deck.campaign_battle_phase=="last_deal" and screen.deck.battle.last_deal_accept_button.visible,"real II Last Deal")
+			else:
+				_check(screen.deck.phase=="offer","direct campaign table")
+		elif id in ["screen:table_inspect","screen:table_pause"]:
+			for i in range(260):
+				await process_frame
+				if screen.has_table_modal() or paused: break
+			_check(screen.has_table_modal() if id=="screen:table_inspect" else paused, "direct table modal: "+id)
+		elif id=="screen:archive_achievements":
+			_check(screen._challenges.is_collection_open(),"direct achievement collection")
+		else: _check(screen.battle_finished,"direct result")
+		hub=await _back(session)
+	# A blocked adjacent fixture returns safely instead of corrupting the
+	# previous open route. Knight cannot open the Ranger-only Jack event.
+	var blocked: Dictionary = lookup["card:jack"]
+	var start: Dictionary = lookup["card:candle_seller"]
+	session.navigation_rows=[start,blocked]
+	var knight := {"roles":["knight"],"gold":200}
+	var current := await _open(session,start,knight)
+	if is_instance_valid(current):
+		session.step_route(1)
+		hub=await _wait_hub()
+		_check(is_instance_valid(hub) and not session.error_message.is_empty(),"blocked next returns to hub")
+	session.free()
+	_check(SAVE.shared==save_before and MEMORY.shared==memory_before and ARCHIVE.shared==archive_before,"original services restored")
+	_check(SAVE.new().snapshot(state).state==snapshot,"original RunState restored")
+	print("QA_HUB_ROUTES: %d/%d checks; %d offers, %d cards, %d battle layouts, %d film outcomes, %d direct screens" % [checks-failures,checks,offers,cards,battles,films,screens])
+	quit(1 if failures else 0)

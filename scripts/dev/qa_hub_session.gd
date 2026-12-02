@@ -3,19 +3,30 @@ extends CanvasLayer
 const HUB := "res://scenes/dev/qa_hub.tscn"
 const SAVE := preload("res://scripts/core/run_save_service.gd")
 const MEMORY := preload("res://scripts/memory/memory_profile.gd")
+const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
 const DS3 := preload("res://scripts/ui/misdeal_ds3.gd")
 var original_save: RefCounted
 var original_memory: RefCounted
+var original_archive: RefCounted
+var qa_save: RefCounted
+var qa_memory: RefCounted
+var qa_archive: RefCounted
 var original_state: Dictionary = {}
 var original_plan_drafts: Dictionary = {}
+var original_feedback: Variant = null
+var had_feedback := false
 var state: Node
 var sandbox := ""
 var last_entry: Dictionary = {}
 var last_options: Dictionary = {}
 var hub_group := "ВСЁ"
+var hub_act := "ВСЕ АКТЫ"
+var hub_variant: Variant = null
+var navigation_rows: Array = []
 var hub_query := ""
 var hub_selected := ""
 var navigating := false
+var launch_serial := 0
 var panel: HBoxContainer
 var hidden_panel := false
 var error_message := ""
@@ -41,16 +52,19 @@ func _ready() -> void:
 		var value: Variant=state.get(key)
 		original_state[key]=value.duplicate(true) if value is Array or value is Dictionary else value
 	original_plan_drafts = state.get_meta("battle_plan_drafts", {}).duplicate(true)
+	had_feedback=state.has_meta("build_feedback")
+	if had_feedback: original_feedback=state.get_meta("build_feedback")
 	original_save=SAVE.shared
 	original_memory=MEMORY.shared
+	original_archive=ARCHIVE.instance()
 	sandbox="user://qa_hub/session_%s_%s" % [OS.get_process_id(),Time.get_ticks_usec()]
 	if DirAccess.make_dir_recursive_absolute(sandbox)!=OK:
 		error_message="Не удалось создать отдельную папку QA-сохранений."
 		return
-	SAVE.shared=SAVE.new()
-	SAVE.shared.path=sandbox+"/current_run.json"
-	MEMORY.shared=MEMORY.new()
-	MEMORY.shared.path=sandbox+"/memory_glass.json"
+	qa_save=SAVE.new()
+	qa_memory=MEMORY.new()
+	qa_archive=ARCHIVE.new()
+	_use_profile(false)
 	available=true
 	var holder := Control.new()
 	holder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -58,15 +72,15 @@ func _ready() -> void:
 	add_child(holder)
 	panel=HBoxContainer.new()
 	panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	panel.position=Vector2(-310,-42)
-	panel.size=Vector2(298,32)
+	panel.position=Vector2(-530,-42)
+	panel.size=Vector2(518,32)
 	holder.add_child(panel)
-	for row in [["ПОВТОР · F9",replay],["В ХАБ · F10",return_to_hub]]:
+	for row in [["← F7",step_route.bind(-1)],["F8 →",step_route.bind(1)],["ПОВТОР · F9",replay],["В ХАБ · F10",return_to_hub]]:
 		var button := Button.new()
 		button.text=row[0]
-		button.custom_minimum_size=Vector2(145,30)
+		button.custom_minimum_size=Vector2(92 if row[0] in ["← F7","F8 →"] else 150,30)
 		button.add_theme_font_size_override("font_size",12)
-		button.tooltip_text="F11 — скрыть QA-панель; F9/F10 продолжают работать."
+		button.tooltip_text="F7/F8 — соседняя проверка; F9 — повтор; F10 — хаб; F11 — скрыть панель."
 		DS3.apply_action(button,false)
 		button.pressed.connect(row[1])
 		panel.add_child(button)
@@ -75,12 +89,25 @@ func _process(_delta: float) -> void:
 	if panel!=null:
 		var scene := get_tree().current_scene
 		panel.visible = not hidden_panel and scene != null and scene.scene_file_path != HUB
+		if panel.visible:
+			panel.get_child(0).disabled = not _can_step(-1)
+			panel.get_child(1).disabled = not _can_step(1)
 		if panel.visible and scene.has_method("qa_toolbar_visible"):
 			panel.visible = scene.qa_toolbar_visible()
+
+func _can_step(direction: int) -> bool:
+	for i in range(navigation_rows.size()):
+		if navigation_rows[i].id==last_entry.get("id",""):
+			return i+direction>=0 and i+direction<navigation_rows.size()
+	return false
 
 func _input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo: return
 	match event.keycode:
+		KEY_F7, KEY_F8:
+			if get_tree().current_scene != null and get_tree().current_scene.scene_file_path != HUB:
+				get_viewport().set_input_as_handled()
+				step_route(-1 if event.keycode==KEY_F7 else 1)
 		KEY_F10:
 			get_viewport().set_input_as_handled()
 			return_to_hub()
@@ -91,12 +118,40 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			hidden_panel=not hidden_panel
 
+func _use_profile(isolated: bool) -> void:
+	# F6 Act II tools historically require empty paths. Use dedicated QA
+	# objects in either mode, never the previously bound player services.
+	SAVE.shared = qa_save
+	MEMORY.shared = qa_memory
+	ARCHIVE.shared = qa_archive
+	qa_save.path = "" if isolated else sandbox+"/current_run.json"
+	qa_memory.path = "" if isolated else sandbox+"/memory_glass.json"
+	qa_archive.path = "" if isolated else sandbox+"/wizard_archive.json"
+	var notice := get_tree().root.get_node_or_null("AchievementNotice")
+	if notice != null:
+		notice.bind_archive(qa_archive)
+
 func prepare(entry: Dictionary, options: Dictionary) -> bool:
 	error_message=""
-	if not sandbox.is_empty() and SAVE.shared!=null: SAVE.shared.path=sandbox+"/current_run.json"
-	if not sandbox.is_empty() and MEMORY.shared!=null: MEMORY.shared.path=sandbox+"/memory_glass.json"
+	if not available: return false
+	_use_profile(bool(entry.get("isolated", false)))
+	qa_save.loading=false
+	qa_save.resume_phase=""
+	qa_save.last_written_campaign.clear()
+	# Isolated legacy launchers may maintain their own RunState fixture.
+	# Always clear stale active cards before entering a different check.
 	var prep: String=entry.get("prep","")
-	if prep.is_empty(): return true
+	if prep.is_empty():
+		if bool(entry.get("isolated",false)): state.reset_run()
+		return true
+	# Preparing a fresh fixture must not inherit a previous QA v4 slot.
+	# Preserve the slot only for unprepared routes (main menu / Continue).
+	if qa_save.path == sandbox+"/current_run.json":
+		for suffix in ["", ".bak", ".tmp"]:
+			var file: String = qa_save.path+suffix
+			if FileAccess.file_exists(file) and DirAccess.remove_absolute(file)!=OK:
+				error_message="Не удалось очистить контрольное QA-сохранение."
+				return false
 	var roles: Array=options.get("roles",["knight","ranger","mage"])
 	state.reset_run()
 	if roles.is_empty() or not state.choose_protagonist(roles[0]): return false
@@ -113,7 +168,11 @@ func prepare(entry: Dictionary, options: Dictionary) -> bool:
 	state.wizard_mark_slots.clear()
 	state.wizard_meddling_slots.clear()
 	state.fate_spread_last_milestone_shown=12
-	if prep=="graveyard": state.select_encounter("res://resources/encounters/graveyard_ambush.tres")
+	if prep=="graveyard":
+		state.select_encounter("res://resources/encounters/graveyard_ambush.tres")
+		state.active_card_id="graveyard_ambush"
+	if prep=="gateway":
+		return _prepare_gateway()
 	if prep.begins_with("reward_"):
 		state.active_card_id="bone_patrol"
 		state.last_battle_won=true
@@ -142,8 +201,105 @@ func launch_entry(entry: Dictionary, options: Dictionary) -> bool:
 	if not prepare(entry,options): return false
 	last_entry=entry.duplicate(true)
 	last_options=options.duplicate(true)
+	if entry.has("id"):
+		hub_selected=entry.id
+		hub_variant=entry.get("variant")
 	get_tree().paused=false
-	return get_tree().change_scene_to_file(entry.scene)==OK
+	launch_serial += 1
+	var result := get_tree().change_scene_to_file(entry.scene)
+	if result != OK:
+		error_message = "Не удалось открыть сцену."
+		return false
+	if not str(entry.get("post","")).is_empty():
+		_after_launch.call_deferred(str(entry.post),launch_serial)
+	return true
+
+func _prepare_gateway() -> bool:
+	# Explicit QA completion fixture, not a read of the user's completed slot.
+	if not state.party_roles.has("mage"):
+		state.lose_companion("mage", "QA Hub")
+		state.set_event_outcome("whispering_well", "leave_lost")
+	state.resolve_whispering_well()
+	for id in ["whispering_well","moon_seal","bone_patrol","graveyard_ambush","ash_rest","rattling_bridge","lost_purse","bone_crush","black_altar","chained_prisoner","iron_wall","last_bell","bone_warden"]:
+		state.active_card_id=id
+		state.last_battle_won=true
+		state.complete_active_card()
+		state.camp_stop.clear()
+	if not qa_save.write_slot(state):
+		error_message=qa_save.error_message
+		return false
+	return true
+
+func _after_launch(action: String, serial: int) -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var scene := get_tree().current_scene
+	if serial!=launch_serial or not is_instance_valid(scene) or scene.scene_file_path != last_entry.scene:
+		return
+	if action in ["road_landing","road_last_deal"]:
+		scene.route_seed=int(last_options.get("seed",713))
+		scene.comic.playing=false
+		scene.comic.set_frame(4)
+		if not scene.continue_to_road():
+			error_message="Не удалось открыть контрольную кампанию: "+qa_save.error_message
+			return
+		if action=="road_landing": return
+		var deck: Control=scene.deck
+		if not deck.choose_card(deck.route.offered[0].id): return
+		for option: Dictionary in deck.route.options(state):
+			if option.enabled:
+				if not deck.choose_event(option.id): return
+				break
+		if deck.phase=="travel": deck._show_offers()
+		if deck.phase!="offer" or not deck.choose_card(deck.route.offered[0].id): return
+		deck.start_battle()
+		if is_instance_valid(deck.battle): deck.battle._finish_battle(false)
+	elif action.begins_with("archive_"):
+		var tab := int(action.trim_prefix("archive_"))
+		scene._show_tab(mini(tab,3))
+		if tab==4: scene._challenges.open_collection()
+	elif action == "loss" or action == "win":
+		scene._finish_battle(action == "win")
+	elif action == "pause" or action == "inspect":
+		# Wait for the real table's deal animation before opening a modal.
+		for i in range(240):
+			if serial!=launch_serial or not is_instance_valid(scene) or scene != get_tree().current_scene or navigating: return
+			if scene.can_open_table_modal(): break
+			await get_tree().process_frame
+		if scene != get_tree().current_scene: return
+		if action == "pause":
+			var run_menu := get_tree().root.get_node_or_null("RunMenu")
+			if run_menu != null: run_menu.open_menu()
+		else:
+			for button in scene.offer_buttons:
+				if button is Button and button.visible:
+					scene._on_offer_inspect_requested(button)
+					if scene.has_table_modal(): break
+
+func step_route(direction: int) -> void:
+	if navigating or navigation_rows.is_empty() or last_entry.is_empty(): return
+	var index := -1
+	for i in range(navigation_rows.size()):
+		if navigation_rows[i].id == last_entry.id:
+			index=i
+			break
+	if index < 0: return
+	var target := index + direction
+	if target < 0 or target >= navigation_rows.size(): return
+	navigating=true
+	if not await _settle_transition():
+		navigating=false
+		return
+	var entry: Dictionary = navigation_rows[target].duplicate(true)
+	navigating=false
+	hub_selected=entry.id
+	hub_variant=entry.get("variant")
+	if not launch_entry(entry,last_options):
+		# A blocked scenario (e.g. Jack without Ranger) may have reset the
+		# test RunState. Never continue the previous scene with that fixture.
+		_use_profile(false)
+		launch_serial+=1
+		get_tree().change_scene_to_file(HUB)
 
 func _settle_transition() -> bool:
 	var run_menu := get_tree().root.get_node_or_null("RunMenu")
@@ -163,9 +319,12 @@ func _settle_transition() -> bool:
 	return false
 
 func return_to_hub() -> void:
-	if navigating: return
+	if navigating or (get_tree().current_scene != null and get_tree().current_scene.scene_file_path == HUB): return
 	navigating=true
-	if await _settle_transition(): get_tree().change_scene_to_file(HUB)
+	if await _settle_transition():
+		launch_serial+=1
+		_use_profile(false)
+		get_tree().change_scene_to_file(HUB)
 	navigating=false
 
 func replay() -> void:
@@ -179,11 +338,19 @@ func replay() -> void:
 	navigating=false
 	if has_scene_replay and is_instance_valid(scene) and scene == get_tree().current_scene and scene.replay_qa_battle():
 		return
-	launch_entry(last_entry,last_options)
+	if not launch_entry(last_entry,last_options):
+		_use_profile(false)
+		launch_serial+=1
+		get_tree().change_scene_to_file(HUB)
 
 func _exit_tree() -> void:
 	SAVE.shared=original_save
 	MEMORY.shared=original_memory
+	ARCHIVE.shared=original_archive
+	var notice := get_tree().root.get_node_or_null("AchievementNotice") if get_tree() != null else null
+	if is_instance_valid(notice) and original_archive != null: notice.bind_archive(original_archive)
 	if is_instance_valid(state):
 		for key in original_state: state.set(key,original_state[key])
 		state.set_meta("battle_plan_drafts", original_plan_drafts)
+		if had_feedback: state.set_meta("build_feedback",original_feedback)
+		elif state.has_meta("build_feedback"): state.remove_meta("build_feedback")
