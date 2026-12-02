@@ -1,4 +1,8 @@
 
+## Campaign I → II · natural continuity QA
+
+- Verified a complete production campaign from a real Act I victory through the City ending in Act II. Added a replayable headless runner using the original saved run and live battles. [Evidence and replay](docs/qa/act2_gateway_handoff/CAMPAIGN_SAVE_V4.md).
+
 ## Act II Event Choice Cards 1.0 · Human continuity fix
 
 - Визуальная правка: из 22 иллюстраций выбора в 14 событиях удалены полускелет из «Неверной гири» и его узнаваемые детали. [Реестр и проверки](docs/ACT2_EVENT_CHOICE_CARDS_PROGRESS.md).

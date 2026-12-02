@@ -30,6 +30,25 @@ Godot 4.7.2, QA-only temporary paths, never player's current_run.
 
 Run: `godot --headless --path . --script scripts/dev/act2_campaign_save_smoke.gd`.
 
-Production smoke uses controlled legitimate Act I checkpoint and controlled native battle results, not a claim of two consecutive natural wins. Headless rapid scene teardown reports 40 ObjectDB cleanup warnings/instances at exit (zero failed assertions and exit 0); an earlier run also retained a defeat SFX resource. Monitor native scene unload. Native F5 visual/audio acceptance and natural full run with inherited build remain open. Jack is in state, comic and battle, not yet present in current II Travel films; no visual replacements made.
+Production smoke uses controlled legitimate Act I checkpoint and controlled native battle results, not a claim of two consecutive natural wins. Headless rapid scene teardown reports 40 ObjectDB cleanup warnings/instances at exit (zero failed assertions and exit 0); an earlier run also retained a defeat SFX resource. Monitor native scene unload. Native F5 visual/audio acceptance remains open. The separate natural campaign run is recorded below. Jack is in state, comic and battle, not yet present in current II Travel films; no visual replacements made.
 
 Full GUT supplementary run: 413/418 passed (99,279/99,288 assertions). The same five failures reproduced against the unchanged pre-feature runtime at 0e79c1d: D413 squad dossier, D414 relic display, living-arenas coverage counts/encounter fixtures, QA Hub catalog count (29 vs 28), visual-polish old victory-button position. Targeted save suite is entirely green; no new failures were identified.
+
+## Natural campaign control run
+
+Baseline `f34c285a`, Godot 4.7.2 Linux headless at fixed 60 fps. The existing driver won Act I from Main New Game as solo Ranger with seed 29002. A fresh process used Main Continue on that exact v3 slot, played the gateway, then ran Southern Road seed 713 in production scenes. The run picked events when offered and preferred the largest available heal. The second Gart wave used the existing Formation counterplay and legal placement in the player zone. The game produced all eight victories. The runner skipped the remaining Act II films after checking the first real Travel handoff.
+
+| Checkpoint | Observed |
+| --- | --- |
+| Act I end / Act II landing | 12 cards; 4/4 fights including the Bone Warden; identical Ranger, 131.11 HP, 55 gold, relics and upgrades |
+| Act II reloads | Event saved before Travel; Main Continue after the first real battle restores the exact next offers and state |
+| Act II end | 12 cards; 4/4 fights including Gart; 28 gold, 134.2 saved HP; City ending and both wins under one archive UID |
+| Automation | 126/126 assertions and exit 0; native window, visuals and audio remain open |
+
+One successful solo route demonstrates campaign continuity for this build. Headless teardown still logged ObjectDB and resource cleanup warnings at exit.
+
+```bash
+profile_dir=$(mktemp -d /tmp/misdeal-control-campaign-XXXXXX)
+XDG_DATA_HOME="$profile_dir" godot --headless --fixed-fps 60 --path . --script scripts/dev/act1_control_run.gd -- ranger 29002
+XDG_DATA_HOME="$profile_dir" godot --headless --fixed-fps 60 --path . --script scripts/dev/act2_campaign_natural_smoke.gd
+```

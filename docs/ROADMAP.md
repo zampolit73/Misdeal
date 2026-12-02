@@ -41,7 +41,8 @@
 - [x] Изолированный F6 переход из реального победного checkpoint в II без записи настоящего сейва; 709/709, 7 составов, 193/193 gateway, 3157/3157 обычного маршрута. [Запуск и QA](qa/act2_gateway_handoff/CAMPAIGN_ENTRY.md).
 - [ ] Нативный F6 review перехода и контроль унаследованного маршрута; правила Last Deal/клятв на содержании II, когда включается production.
 - [x] Версионированный save/resume кампании, атомарная граница, legacy I reader и настоящий RunEnd/Continue → II; 351/351 + 12/12 GUT save. [QA](qa/act2_gateway_handoff/CAMPAIGN_SAVE_V4.md).
-- [ ] Нативный F5: реальная победа I, комикс, II event/battle, выход и Continue; естественный полный унаследованный маршрут, точечный Jack Travel/архивный UI polish по наблюдениям.
+- [x] Полный автоматизированный унаследованный маршрут I→II в production-сценах: сохранение реальной победы I, Continue, II и Гарт, 126/126. [QA](qa/act2_gateway_handoff/CAMPAIGN_SAVE_V4.md).
+- [ ] Нативный F5: визуал и звук перехода, одного события и боя II, выход и Continue; точечный Jack Travel/архивный UI polish по наблюдениям.
 
 ## Акт II · арены — визуальный пилот
 
