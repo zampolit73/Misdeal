@@ -196,9 +196,9 @@ func _run() -> void:
 					var grave_bell_expected := Image.new()
 					_check(grave_bell_expected.load_webp_from_buffer(FileAccess.get_file_as_bytes(scene.battle_backdrop.GRAVE_BELL_PLATE_PATH)) == OK and scene.battle_backdrop.texture.get_image().get_data() == grave_bell_expected.get_data(), "Ordinary Grave Bell uses exact selected B pixels")
 				if entry.card_id == "funeral_procession":
-					_check(scene.get_node_or_null("FuneralProcessionArenaArtPreview") == null and scene.battle_backdrop.living_profile_id == "graveyard", "Ordinary Funeral Procession stays on living A")
+					_check(scene.get_node_or_null("FuneralProcessionArenaArtPreview") == null and scene.battle_backdrop.living_profile_id.is_empty() and scene.battle_backdrop.material == null, "Ordinary Funeral Procession uses static B without the old mask")
 					var funeral_expected := Image.new()
-					_check(funeral_expected.load_webp_from_buffer(FileAccess.get_file_as_bytes(scene.battle_backdrop.ARENA_PATHS["graveyard"])) == OK and scene.battle_backdrop.texture.get_image().get_data() == funeral_expected.get_data(), "Ordinary Funeral Procession uses exact original A pixels")
+					_check(funeral_expected.load_webp_from_buffer(FileAccess.get_file_as_bytes(scene.battle_backdrop.FUNERAL_PROCESSION_PLATE_PATH)) == OK and scene.battle_backdrop.texture.get_image().get_data() == funeral_expected.get_data(), "Ordinary Funeral Procession uses exact selected B pixels")
 				if entry.card_id == "echo_crypt":
 					_check(launch.variant == "empty_kept" and state.get_event_outcome("moon_seal") == "kept" and state.get_available_artifact_ids().is_empty(), "Echo QA variant prepares actual isolated state")
 					var art := load("res://scripts/ui/approved_event_choice_art.gd") as Script

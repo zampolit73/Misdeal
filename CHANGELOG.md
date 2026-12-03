@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Art Correction 8.5 — user-selected B promotion · 2026-12-04
+
+- User chose B (cathedral mourning gates): use the exact unchanged 1280×720 WebP only for `funeral_procession`. Preserve `graveyard` arena classification, D151 card, Last Rite, actors, formations, bounds, rules, audio and save state. B static without the shared A mask; C QA-only. A retains original mask in comparison, Graveyard Ambush and Bone Shepherd. Grave Bell B and Last Bell unchanged.
+- F6 `art85` remains reversible, B starts by default. Post-promotion GUT 479/479 (103423 assertions), full QA routes 1475/1475, license inventory 758/758 (eight legacy warnings). Native visual review pending.
+
 ## Art Correction 8.5 · 2026-12-04
 
 - Prepare two original bell-free Funeral Procession story arena candidates: B cathedral mourning gates and C mausoleum arcade, 1280×720 WebP, from exact shared graveyard and approved D151 card. Originals and prompts retained. F6 `art85` A/B/C comparison in the actual Last Rite encounter; B/C static, A restores existing mask. No production or gameplay changes; user selection and native visual review pending.

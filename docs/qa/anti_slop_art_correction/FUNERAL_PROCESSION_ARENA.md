@@ -10,26 +10,26 @@ AS-ART-05 (P2): `funeral_procession` is a distinct D151 fight with one Funeral P
 
 | Variant | Story motif | Selection state |
 | --- | --- | --- |
-| A | Shared graveyard, chapel/tree, graves | Original production painting; restores existing living mask |
-| B | Open iron mourning gates, two chapels, oxblood drapes, cathedral beyond | QA-only; recommended for stronger continuity with D151 |
+| A | Shared graveyard, chapel/tree, graves | Original shared painting; restores existing living mask in QA |
+| B | Open iron mourning gates, two chapels, oxblood drapes, cathedral beyond | **User-selected B, 2026-12-04; exact export live only for Funeral Procession** |
 | C | Low ruined funerary arcade, vaulted mausoleum portal, small candle clusters | QA-only; distinct quieter horizontal silhouette |
 
 B and C deliberately do not paint a coffin or combatant (actual sprites carry the identity), do not borrow the Grave Bell bell/tower, and omit a new ground glyph. Both broadly preserve A's wet flagstone staging and shallow camera. Rear architecture and light placement change; actual contact, tactical readability and rear-depth fit at 1280×720/1× require native review. The side/rear props and brighter gate reflection are the main items to watch. No new floor mechanics are inferred from the art. Do not blanket-replace shared arenas.
 
-[Exact prompts, immutable source references and hashes](../../../assets/source_archive/art_correction_85/README.md). Original 1672×941 PNGs retained; 1280×720 RGB WebP Q91 exports. B/C static only (the original traced mask does not match), A uses its original living shader. No production selector changes; F6 comparison script mounts only for the exact D151 encounter.
+[Exact prompts, immutable source references and hashes](../../../assets/source_archive/art_correction_85/README.md). Original 1672×941 PNGs retained; 1280×720 RGB WebP Q91 exports. B/C static only (the original traced mask does not match), A uses its original living shader. On explicit user selection B was promoted by one encounter-local backdrop branch, with unchanged `graveyard` arena ID; the F6 comparison script mounts only for the exact D151 encounter and restores A without the encounter override.
 
 ## Manual review
 
-F6 → Act I → БОЙ → **ПОГРЕБАЛЬНАЯ ПРОЦЕССИЯ · A/B/C (QA)** (search `art85`). «Оформление арены (QA)» chooses initial B/C/A, G cycles A→B→C→A in the same battle, F9 repeats the selected starting variant, F10 returns. Compare solo and trio, both formations, and the original normal **ПОГРЕБАЛЬНАЯ ПРОЦЕССИЯ** route (A only). At 1× inspect Last Rite telegraph and actual resurrection, coffin/feet contact, text readability and silhouette. No promotion until user selects exact B/C; keep original A regardless.
+F6 → Act I → БОЙ → **ПОГРЕБАЛЬНАЯ ПРОЦЕССИЯ · A/B/C (QA)** (search `art85`). «Оформление арены (QA)» chooses initial B/C/A, G cycles A→B→C→A in the same battle, F9 repeats the selected starting variant, F10 returns. Compare solo and trio, both formations, and the normal **ПОГРЕБАЛЬНАЯ ПРОЦЕССИЯ** route (B only). At 1× inspect Last Rite telegraph and actual resurrection, coffin/feet contact, text readability and silhouette. User selected B on 2026-12-04; keep A for remaining shared encounters and comparison, C remains QA-only.
 
-## Verification
+## Pre-promotion verification (435ce866)
 
 - Godot 4.7.2 editor import exit 0, no script parse failures. Exact dimensions and source/export SHA-256 verified; no candidate source replaced.
 - Targeted GUT: **19/19**, 1771 assertions, including existing Last Rite lifecycle and QA isolation. New regression exercises both authored formations, B/C initial selection, exact decoded pixels, G-compatible reversible variants, restored living mask, pause/finish flags, unchanged bounds/positions/HP/RunState, and the same Last Rite controller with unchanged controlled telegraph state.
 - Full GUT: **479/479**, 103411 assertions across 90 scripts, exit 0, 20 existing framework warnings.
 - Real QA Hub routes: **393/393** Act I; **1475/1475** full (46 II offers and cards, 22 battle layouts, 63 film outcomes and eight direct screens). Uses actual G key route and verifies ordinary production A; Act I run has two existing ObjectDB teardown warnings. Catalog: **431** routes, controls/paths valid.
 - License inventory: **758/758**, 0 errors, 8 legacy-review warnings. Release rights gate remains open.
-- Native framebuffer/audio/motion: **NOT RUN** for these new candidates; no display server available in this workspace. Source contact sheet is not a native capture. B recommended, not approved. Full local regressions are headless, not human playtest.
+- Native framebuffer/audio/motion: **NOT RUN** for these new candidates; no display server available in this workspace. Source contact sheet is not a native capture. At that checkpoint B was recommended; later selected as above. Full local regressions are headless, not human playtest.
 
 ```sh
 godot --headless --editor --path . --import
@@ -38,3 +38,16 @@ godot --headless --path . --fixed-fps 120 --script res://scripts/dev/qa_hub_rout
 godot --headless --path . --fixed-fps 120 --script res://scripts/dev/qa_hub_routes_smoke.gd
 python scripts/dev/check_licenses.py --inventory
 ```
+
+
+## Promotion — 2026-12-04
+
+User replied **B**. No new generation or re-encoding: the runtime WebP is byte-identical to QA B (SHA-256 `693278c457cc9bbe389fa5a3346cfc1e962e7f3e0dff17d5402bf559d1a0707a`). Normal battle selects it only for `funeral_procession`; original `graveyard` remains the arena/FX classification and the old mask is omitted. The preview verifies exact production B pixels before switching, restores A through its shared arena ID and keeps C isolated. Real combat position, HP, controlled Last Rite telegraph and persistence invariants are retained. Graveyard Ambush, Bone Shepherd, Grave Bell B, Last Bell and Laboratory B remain unchanged.
+
+### Post-promotion verification
+
+- Godot 4.7.2 import exit 0; exact existing WebP SHA-256 verified.
+- Full GUT **479/479**, 103423 assertions across 90 scripts, exit 0; 20 existing framework warnings. Art Correction regression 11/11; the real battle equivalence test covers all authored encounters with FX on/off; Last Rite lifecycle 5/5.
+- Full QA Hub routes **1475/1475**, exit 0; verified ordinary exact B and live A/B/C G cycling. Two ObjectDB teardown warnings.
+- License inventory **758/758**, 0 errors, 8 legacy warnings.
+- Native framebuffer, animation and audio review **NOT RUN** in this workspace; user selected B from the candidate artwork. Inspect normal F6 and campaign F5 when available.

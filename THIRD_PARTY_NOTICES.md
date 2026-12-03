@@ -299,6 +299,6 @@ Twelve generated project-origin cutouts in approved C style, lossless WebP 384×
 
 ## Funeral Procession arena A/B/C — Art Correction 8.5
 
-`art-correction-85-funeral-procession-arena-candidates`: Misdeal project / ChatGPT image generation, 2026-12-04. Two QA-only bell-free original plates, from exact project-only graveyard and approved D151 card. Original PNGs, [prompts, source hashes and export receipt](assets/source_archive/art_correction_85/README.md). Selection pending; PROJECT-ORIGIN, not commercial clearance.
+`art-correction-85-funeral-procession-arena-candidates`: Misdeal project / ChatGPT image generation, 2026-12-04. Two bell-free original plates, from exact project-only graveyard and approved D151 card. Original PNGs, [prompts, source hashes and export receipt](assets/source_archive/art_correction_85/README.md). User selected B on 2026-12-04; exact prior export live only for Funeral Procession, C QA-only. PROJECT-ORIGIN, not commercial clearance.
 
 `art-correction-85-funeral-procession-comparison`: [A/B/C source comparison](docs/qa/anti_slop_art_correction/funeral_procession_abc.jpg), no native framebuffer.

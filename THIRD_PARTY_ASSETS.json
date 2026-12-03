@@ -2654,12 +2654,12 @@
       "status": "verified",
       "origin": "generated",
       "author": "Misdeal project / ChatGPT image generation and technical WebP export",
-      "revision": "2026-12-04 Art Correction 8.5; QA-only B/C, production A unchanged",
+      "revision": "2026-12-04 Art Correction 8.5; user-selected B promoted encounter-locally, C QA-only",
       "obtained_on": "2026-12-04",
       "licenses": [
         "PROJECT-ORIGIN"
       ],
-      "rights_review": "Both original PNGs and exact runtime WebP exports retained, project-only D151/graveyard reference hashes and full prompts retained. No external ingredients supplied; selection pending. PROJECT-ORIGIN documents provenance, not commercial rights clearance.",
+      "rights_review": "Both original PNGs and exact runtime WebP exports retained, project-only D151/graveyard reference hashes and full prompts retained. No external ingredients supplied; user selected exact B export on 2026-12-04 for Funeral Procession only; C remains QA-only. PROJECT-ORIGIN documents provenance, not commercial rights clearance.",
       "evidence": "assets/source_archive/art_correction_85/README.md",
       "files": {
         "assets/source_archive/art_correction_85/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

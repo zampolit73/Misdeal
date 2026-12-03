@@ -316,8 +316,8 @@ func test_grave_bell_selected_b_is_encounter_local_and_qa_variants_preserve_comb
 	assert_eq(battle.side_objective_id, objective)
 	assert_eq(save.snapshot(RunState).state, before)
 
-	# All other graveyard encounters still use shared A and its original mask.
-	for encounter_id in ["graveyard_ambush", "bone_shepherd", "funeral_procession"]:
+	# Remaining shared graveyard encounters still use A and its original mask.
+	for encounter_id in ["graveyard_ambush", "bone_shepherd"]:
 		shared.set_arena_id("graveyard", encounter_id)
 		assert_eq(shared.texture.get_image().get_data(), original_a.get_image().get_data())
 		assert_eq(shared.living_profile_id, "graveyard")
@@ -334,7 +334,7 @@ func test_grave_bell_selected_b_is_encounter_local_and_qa_variants_preserve_comb
 	assert_ne(preview.candidates.b.get_image().get_data(), preview.candidates.c.get_image().get_data())
 
 
-func test_funeral_procession_candidates_are_qa_only_and_preserve_last_rite() -> void:
+func test_funeral_procession_selected_b_is_encounter_local_and_preserves_last_rite() -> void:
 	var catalog := load("res://scripts/dev/qa_hub_catalog.gd") as Script
 	var rows: Array = catalog.entries()
 	var preview_rows := rows.filter(func(row): return row.id == "art85:funeral_procession_arena")
@@ -357,12 +357,15 @@ func test_funeral_procession_candidates_are_qa_only_and_preserve_last_rite() -> 
 		var battle := load("res://scenes/battle/battle.tscn").instantiate() as Control
 		add_child_autofree(battle)
 		var backdrop: TextureRect = battle.battle_backdrop
-		var original_a: Texture2D = backdrop.texture
-		var expected_a := Image.new()
-		assert_eq(expected_a.load_webp_from_buffer(FileAccess.get_file_as_bytes(backdrop.ARENA_PATHS["graveyard"])), OK)
-		assert_eq(original_a.get_image().get_data(), expected_a.get_data())
-		assert_eq(backdrop.living_profile_id, "graveyard")
-		assert_not_null(backdrop.material)
+		assert_eq(battle.encounter.arena_id, "graveyard")
+		var production_b: Texture2D = backdrop.texture
+		var expected_b := Image.new()
+		assert_eq(expected_b.load_webp_from_buffer(FileAccess.get_file_as_bytes(backdrop.FUNERAL_PROCESSION_PLATE_PATH)), OK)
+		assert_eq(production_b.get_image().get_data(), expected_b.get_data(), "Normal battle uses exact user-selected B")
+		assert_true(backdrop.living_profile_id.is_empty())
+		assert_null(backdrop.material)
+		var original_a: Texture2D = backdrop._get_runtime_texture("graveyard")
+		assert_ne(production_b.get_image().get_data(), original_a.get_image().get_data())
 		var rite: LastRiteController = battle.last_rite_controller
 		assert_not_null(rite)
 		assert_eq(rite.priest.visual_role, "funeral_priest")
@@ -380,11 +383,12 @@ func test_funeral_procession_candidates_are_qa_only_and_preserve_last_rite() -> 
 		var preview := load("res://scripts/dev/funeral_procession_arena_art_preview.gd").new() as Node
 		add_child_autofree(preview)
 		assert_false(preview.setup(battle, "invalid"))
-		assert_eq(backdrop.texture, original_a)
+		assert_eq(backdrop.texture, production_b)
 		backdrop.set_living_paused(true)
 		backdrop.living_finished = true
 		assert_true(preview.setup(battle, "b" if formation == 0 else "c"))
 		assert_eq(preview.current_variant, "b" if formation == 0 else "c")
+		assert_eq(preview.candidates.b, production_b)
 		for variant in ["a", "b", "c", "a"]:
 			assert_true(preview.set_variant(variant))
 			assert_eq(backdrop.texture.get_size(), Vector2(1280, 720))
@@ -410,3 +414,20 @@ func test_funeral_procession_candidates_are_qa_only_and_preserve_last_rite() -> 
 		assert_eq(save.snapshot(RunState).state, before)
 		rite.stop_rite()
 		battle.free()
+
+	var shared := load("res://scripts/battle/authored_backdrop.gd").new() as TextureRect
+	add_child_autofree(shared)
+	shared.set_arena_id("graveyard")
+	var shared_a: Texture2D = shared.texture
+	for encounter_id in ["graveyard_ambush", "bone_shepherd"]:
+		shared.set_arena_id("graveyard", encounter_id)
+		assert_eq(shared.texture, shared_a)
+		assert_eq(shared.living_profile_id, "graveyard")
+		assert_not_null(shared.material)
+	shared.set_arena_id("graveyard", "grave_bell")
+	var grave_bell_b: Texture2D = shared.texture
+	shared.set_arena_id("graveyard", "funeral_procession")
+	assert_ne(shared.texture.get_image().get_data(), grave_bell_b.get_image().get_data())
+	assert_true(shared.living_profile_id.is_empty())
+	shared.set_arena_id("last_bell", "last_bell")
+	assert_eq(shared.arena_id, "last_bell")

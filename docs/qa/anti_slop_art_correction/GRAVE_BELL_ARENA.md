@@ -16,6 +16,8 @@ Neither candidate borrows Last Bell's sunset valley. Both retain the rough rear 
 
 [Source receipt, full prompts and reference hashes](../../../assets/source_archive/art_correction_84/README.md). Two 1672×941 raw PNGs and two 1280×720 WebP Q91 exports; original source/approved art/normal arena selection untouched, indexed exact SHA-256. The promotion adds one encounter-local branch to the production backdrop selector; no encounter resource or combat rules change. Real battle keeps arena_id `graveyard`, base combat bounds (90,284,1080,158), actor positions, authored formations, HP, objective, timings and sound. The selected plate is static, with no mismatched original living mask. QA post-launch mounts one node only on the new route, checks exact encounter/arena and both source sizes before changing A, uses G cycle, restores A original mask, preserves pause/finished/enabled flags; visual clock restarts on switch. No new save fields or player-slot change. F9 starts the variant selected in the hub (not the last G switch).
 
+**Later 8.5:** user selected a distinct Funeral Procession B plate, now encounter-local; Grave Bell B and its own QA alternatives are unchanged. Shared graveyard A remains for Bone Shepherd and Graveyard Ambush. [Funeral Procession evidence](FUNERAL_PROCESSION_ARENA.md).
+
 ## Verification
 
 - Godot 4.7.2 editor import completed; candidate texture dimensions and source comparison inspected.

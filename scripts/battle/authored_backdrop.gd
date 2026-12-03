@@ -36,12 +36,14 @@ const ARENA_BLACK_LANTERN_ROAD := "black_lantern_road"
 const ARENA_GOLDEN_HARVEST := "act2_golden_harvest"
 const ARENA_COURT_OF_THE_MUTE := "court_of_the_mute"
 
-# Approved Art Correction 8.0/8.4 plates. Keep the original arena IDs for
+# Approved Art Correction 8.0/8.4/8.5 plates. Keep the original arena IDs for
 # mechanics, stage and audio; these are encounter-local static paintings.
 const LABORATORY_ENCOUNTER := "defiled_laboratory"
 const LABORATORY_PLATE_PATH := "res://assets/pixel/battle/arenas/qa_art_correction_8/defiled_laboratory.webp"
 const GRAVE_BELL_ENCOUNTER := "grave_bell"
 const GRAVE_BELL_PLATE_PATH := "res://assets/pixel/battle/arenas/qa_art_correction_84/grave_bell_b.webp"
+const FUNERAL_PROCESSION_ENCOUNTER := "funeral_procession"
+const FUNERAL_PROCESSION_PLATE_PATH := "res://assets/pixel/battle/arenas/qa_art_correction_85/funeral_procession_b.webp"
 const COURT_QA_LEGACY_PATH := "res://assets/pixel/battle/arenas/court_of_the_mute_d265_rich_qa.webp.b64"
 const BACKDROP_SIZE := Vector2i(1280, 720)
 const OSSUARY_PARAPET_ENCOUNTERS := ["ossuary_gate", "death_wager"]
@@ -106,6 +108,8 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 		encounter_plate_path = LABORATORY_PLATE_PATH
 	elif arena_id == ARENA_GRAVEYARD and encounter_id == GRAVE_BELL_ENCOUNTER:
 		encounter_plate_path = GRAVE_BELL_PLATE_PATH
+	elif arena_id == ARENA_GRAVEYARD and encounter_id == FUNERAL_PROCESSION_ENCOUNTER:
+		encounter_plate_path = FUNERAL_PROCESSION_PLATE_PATH
 	var has_encounter_plate := false
 	if not encounter_plate_path.is_empty():
 		texture = _get_runtime_texture(arena_id, encounter_plate_path)

@@ -1,5 +1,5 @@
 extends Node
-## F6-only comparison in the real D151 encounter. Production stays on A.
+## F6-only comparison in the real D151 encounter. B is the approved production plate.
 const ENCOUNTER := "funeral_procession"
 const ARENA := "graveyard"
 const VARIANTS := ["a", "b", "c"]
@@ -18,11 +18,12 @@ func setup(battle: Node, initial: String = "b") -> bool:
 	if battle.encounter == null or battle.encounter.encounter_id != ENCOUNTER or battle.encounter.arena_id != ARENA:
 		return false
 	backdrop = battle.battle_backdrop
-	if backdrop.texture == null or backdrop.living_profile_id != ARENA or initial not in VARIANTS:
+	var production_plate: Texture2D = backdrop.texture
+	if production_plate == null or not backdrop.living_profile_id.is_empty() or initial not in VARIANTS:
 		return false
-	# Confirm that production still uses the exact shared painting before switching.
+	# Restore shared A by its arena ID, without the encounter-local override.
 	original = backdrop._get_runtime_texture(ARENA)
-	if original == null or backdrop.texture != original:
+	if original == null:
 		return false
 	for variant: String in PLATES:
 		var image := Image.new()
@@ -30,7 +31,13 @@ func setup(battle: Node, initial: String = "b") -> bool:
 			candidates.clear()
 			return false
 		candidates[variant] = ImageTexture.create_from_image(image)
-	current_variant = "a"
+	var approved_b := candidates["b"] as Texture2D
+	if production_plate.get_image().get_data() != approved_b.get_image().get_data():
+		candidates.clear()
+		return false
+	# Reuse the exact already-mounted B texture; no state change for initial B.
+	candidates["b"] = production_plate
+	current_variant = "b"
 	return set_variant(initial)
 
 
@@ -43,7 +50,7 @@ func set_variant(variant: String) -> bool:
 	var was_paused: bool = backdrop.living_paused
 	var was_finished: bool = backdrop.living_finished
 	if variant == "a":
-		backdrop.set_arena_id(ARENA, ENCOUNTER)
+		backdrop.set_arena_id(ARENA)
 	else:
 		# Candidate paintings do not match the original tracing. No inherited motion.
 		backdrop.texture = candidates[variant]

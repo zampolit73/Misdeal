@@ -2,7 +2,7 @@
 
 2026-12-04 · Baseline `2467bcad77eb2b9d5cfa826de11ff98a776ff418` · ChatGPT built-in image generation.
 
-Two 1672×941 original standalone PNGs, copied without edits. Exact existing project-only reference images were decoded to RGB PNG for generation (no visual changes); no external ingredients were supplied. Runtime export: Pillow RGB center-fit 1280×720, Lanczos, WebP quality 91 method 6. No altered source card or current graveyard painting. B/C are static F6 comparison candidates only, not selected for production. Source/tool rights and commercial release gate remain separate.
+Two 1672×941 original standalone PNGs, copied without edits. Exact existing project-only reference images were decoded to RGB PNG for generation (no visual changes); no external ingredients were supplied. Runtime export: Pillow RGB center-fit 1280×720, Lanczos, WebP quality 91 method 6. No altered source card or current graveyard painting. B/C are static plates. User selected B on 2026-12-04 and its exact unchanged export is live only for `funeral_procession`; C remains QA-only and A remains reversible. Source/tool rights and commercial release gate remain separate.
 
 - Camera/floor: `assets/pixel/battle/arenas/arena_redraw_v2/graveyard.webp` SHA-256 `80ff09210e99fd50698394c8cba33c83ea814bc356008a5f66154ddf01ac9e39`
 - D151 encounter identity: `assets/pixel/card_unification_v1/run/funeral_procession.webp` SHA-256 `f42493e99f8b2a95462e7f70a2138b4ecba337ddc64a440693640ac96717097a`
