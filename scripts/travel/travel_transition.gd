@@ -483,7 +483,7 @@ func _update_exit_ui(time: float) -> void:
 	var text_alpha := smoothstep(0.52,0.92,time) * (1.0-smoothstep(duration()-0.65,duration()-0.18,time))
 	caption.modulate.a = text_alpha
 	wizard.modulate.a = text_alpha * 0.85
-	title.modulate.a = 1.0 - smoothstep(2.1,3.2,time) * 0.5
+	title.modulate.a = 1.0 - smoothstep(2.1,3.2,time) * 0.12
 
 func _stage_legacy_companion() -> void:
 	var i := role_ids.find("ranger")

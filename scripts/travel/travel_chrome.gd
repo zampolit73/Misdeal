@@ -1,5 +1,5 @@
 extends RefCounted
-## Shared, unchanged Act I cinematic captions and skip control.
+## Shared Act I cinematic captions and skip control.
 const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
 
 static func build(composition: Node, scene_title: String, narration: String, wizard_line: String, finish: Callable) -> Dictionary:
@@ -30,7 +30,9 @@ static func build(composition: Node, scene_title: String, narration: String, wiz
 	wizard.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	wizard.add_theme_color_override("font_color",UI.TEXT_SECONDARY)
 	var title := _text(composition, scene_title,Vector2(52,34),Vector2(920,28),UI.TYPE_BODY)
-	title.add_theme_color_override("font_color",UI.TEXT_SECONDARY)
+	title.add_theme_color_override("font_color",UI.TEXT)
+	title.add_theme_color_override("font_outline_color",Color(0.018,0.014,0.012,0.96))
+	title.add_theme_constant_override("outline_size",4)
 	var skip_button := Button.new()
 	skip_button.text = "ПРОПУСТИТЬ · ESC"
 	skip_button.position = Vector2(1072,30)
