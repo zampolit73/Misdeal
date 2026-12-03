@@ -8,6 +8,14 @@ const WAITING := 1
 const TELEGRAPH := 2
 const FURY := 3
 
+# Small encounter-local caption, using the existing unit font and reserved
+# readout lanes. The plate is not a new phase or a new effect asset.
+const WARNING_TEXT := "ПОСЛЕДНИЙ ОБРЯД"
+const WARNING_FONT_SIZE := 16
+const WARNING_HEIGHT := 30.0
+const WARNING_MARGIN := 6.0
+var _warning_rect := Rect2()
+
 var data: LastRiteData
 var priest: BattleUnit
 var bearers: Array[BattleUnit] = []
@@ -69,6 +77,7 @@ func advance_battle(delta: float) -> void:
 	match phase:
 		WAITING:
 			phase = TELEGRAPH
+			_warning_rect = warning_readout_request()
 			warning_count += 1
 			seconds_remaining = data.telegraph_seconds
 			queue_redraw()
@@ -128,6 +137,7 @@ func _restore_fury() -> void:
 
 
 func stop_rite() -> void:
+	_warning_rect = Rect2()
 	if phase == TELEGRAPH:
 		cancelled_count += 1
 	_restore_fury()
@@ -142,22 +152,47 @@ func _on_priest_died(dead: BattleUnit) -> void:
 		stop_rite()
 
 
+# The battle caption allocator runs after all HP/name positions are settled,
+# before transient damage/status labels. These methods expose only visual
+# geometry; no unit, phase duration, target or outcome is modified.
+func warning_readout_request() -> Rect2:
+	if phase != TELEGRAPH or not is_instance_valid(priest) or not priest.alive or not priest.health_bar.is_visible_in_tree():
+		return Rect2()
+	var font := priest.name_label.get_theme_font("font")
+	var width := ceilf(font.get_string_size(WARNING_TEXT, HORIZONTAL_ALIGNMENT_LEFT, -1, WARNING_FONT_SIZE).x) + 38.0
+	var bar := priest.health_bar.get_global_rect()
+	return Rect2(Vector2(bar.get_center().x - width * 0.5, bar.position.y - WARNING_HEIGHT - WARNING_MARGIN), Vector2(width, WARNING_HEIGHT))
+
+
+func place_warning_readout(rect: Rect2) -> void:
+	_warning_rect = rect
+	queue_redraw()
+
+
+func warning_readout_rect() -> Rect2:
+	return _warning_rect if phase == TELEGRAPH and is_instance_valid(priest) and priest.alive else Rect2()
+
+
 func _draw() -> void:
-	if phase != TELEGRAPH or not is_instance_valid(priest) or not priest.alive:
+	var rect := warning_readout_rect()
+	if not rect.has_area():
 		return
-	# A small red sigil and funerary flame, not the existing bell wave.
-	var center := to_local(priest.global_position) + Vector2(0.0, -68.0)
-	var ember := Color(0.90, 0.42, 0.24, 0.92)
-	var sigil := Color(0.60, 0.16, 0.19, 0.86)
-	draw_arc(center, 20.0, 0.0, TAU, 24, sigil, 2.2, false)
+	var plate := Rect2(to_local(rect.position), rect.size)
+	var font := priest.name_label.get_theme_font("font")
+	var border := Color("ab7053")
+	var ember := Color("efb68b")
+	# Preserve the pentagram ritual identity, with enough contrast against
+	# both the wet flagstones and the red cathedral drapes.
+	draw_rect(plate, Color(0.045, 0.026, 0.024, 0.94))
+	draw_rect(plate, border, false, 1.0)
+	var center := plate.position + Vector2(16.0, 14.5)
+	draw_arc(center, 9.0, 0.0, TAU, 24, border, 1.2, true)
 	for i in range(5):
-		var start := center + Vector2.from_angle(-PI * 0.5 + float(i) * TAU / 5.0) * 19.0
-		var end := center + Vector2.from_angle(-PI * 0.5 + float((i + 2) % 5) * TAU / 5.0) * 19.0
-		draw_line(start, end, Color(0.72, 0.24, 0.22, 0.80), 1.6, false)
-	draw_line(center + Vector2(0.0, -20.0), center + Vector2(-5.0, -34.0), ember, 2.0, false)
-	draw_line(center + Vector2(-5.0, -34.0), center + Vector2(0.0, -46.0), ember, 2.0, false)
-	for bearer in bearers:
-		if not is_instance_valid(bearer):
-			continue
-		var marker := to_local(bearer.global_position) + Vector2(0.0, -54.0)
-		draw_arc(marker, 8.0, PI * 0.2, PI * 0.8, 12, sigil, 2.0, false)
+		var start := center + Vector2.from_angle(-PI * 0.5 + float(i) * TAU / 5.0) * 8.0
+		var end := center + Vector2.from_angle(-PI * 0.5 + float((i + 2) % 5) * TAU / 5.0) * 8.0
+		draw_line(start, end, ember, 1.2, true)
+	var baseline := plate.position + Vector2(30.0, (WARNING_HEIGHT - font.get_height(WARNING_FONT_SIZE)) * 0.5 + font.get_ascent(WARNING_FONT_SIZE) - 1.0)
+	draw_string(font, baseline, WARNING_TEXT, HORIZONTAL_ALIGNMENT_LEFT, -1, WARNING_FONT_SIZE, ember)
+	# Drain with the existing telegraph clock; never time the ritual by the UI.
+	var fraction := clampf(seconds_remaining / maxf(0.01, data.telegraph_seconds), 0.0, 1.0)
+	draw_rect(Rect2(plate.position + Vector2(2.0, plate.size.y - 3.0), Vector2((plate.size.x - 4.0) * fraction, 2.0)), border)

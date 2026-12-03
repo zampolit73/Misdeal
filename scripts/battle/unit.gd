@@ -2054,6 +2054,9 @@ func revive_from_last_rite(hp_fraction: float) -> bool:
 	target_refresh_cooldown = 0.0
 	if sprite_frames != null and sprite_frames.get_frame_count("idle") > 0:
 		art_sprite.texture = sprite_frames.get_frame_texture("idle", 0)
+	# Only a successfully revived pallbearer emits the established transient
+	# status readout. Its lifetime is presentation-only, not a combat pause.
+	_show_float_readout("ВОСКРЕШЁН", Color("e3ad87"), 16, 24.0, 0.85)
 	queue_redraw()
 	return true
 

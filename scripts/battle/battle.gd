@@ -1469,6 +1469,14 @@ func _layout_unit_captions() -> void:
 		label.size = extent
 		label.global_position = chosen.position
 		occupied.append(chosen)
+	# Last Rite is an encounter-local persistent threat cue. Use the same
+	# collision lanes as existing HP/name captions, before transient numbers.
+	if is_instance_valid(last_rite_controller):
+		var request := last_rite_controller.warning_readout_request()
+		if request.has_area():
+			var warning := _readout_rect(request.position, request.size, occupied, true)
+			last_rite_controller.place_warning_readout(warning)
+			occupied.append(warning)
 	_layout_float_readouts(occupied)
 
 

@@ -94,6 +94,12 @@ jobs:
                       assert raw[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", raw[16:24]) == (1280,720)
                   rows = [json.loads(line) for line in (dest / "telemetry.jsonl").read_text().splitlines()]
                   assert rows[-1]["finished"] and any(r["combat_live"] for r in rows)
+                  assert sum(r["rite_phase"] == 2 for r in rows) == result["warning_samples"]
+                  assert sum(r["revival_readout_visible"] for r in rows) == result["revival_readout_samples"]
+                  if result["warnings"]:
+                      assert result["warning_samples"] > 0
+                  if result["revives"]:
+                      assert result["revival_readout_samples"] > 0
                   for count in ("warnings","revives","furies","cancelled"):
                       assert rows[-1][count] == result[count]
                   video = json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_streams","-of","json",str(dest / "motion.mp4")]))["streams"][0]

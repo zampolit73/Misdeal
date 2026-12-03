@@ -1,0 +1,273 @@
+{
+  "baseline_revision": "6538990f11f7aace69c43bc4fabbc3b77734c19c",
+  "actions_run": 47206630025,
+  "artifact_id": 15775906072,
+  "engine": "Godot 4.7.2, Xvfb/software GL; 1280x720 fixed 30fps capture; 15fps silent H.264",
+  "review": "32 original PNGs available; selected stills visually inspected, including native 1:1 warning and revival. No full-rate human motion or audio approval. Red pentagram and flame cross priest HP bar in multiple formations; revival only visible as actor returns. No scale defect established. Candidate is headless geometry+combat equivalence, not rendered visual approval.",
+  "cases": {
+    "solo-0": {
+      "native_baseline": {
+        "cancelled": 0,
+        "combat_frames": 356,
+        "formation": 0,
+        "frames": 208,
+        "furies": 0,
+        "keyframes": [
+          "00_preparation",
+          "01_plan",
+          "02_combat_start",
+          "combat_1000ms",
+          "combat_3000ms",
+          "warning_01",
+          "revive_01",
+          "99_result"
+        ],
+        "mode": "native",
+        "movement_px": 612.595642089844,
+        "result": "ПОБЕДА",
+        "revives": 1,
+        "roster": "solo",
+        "seed": 713,
+        "warnings": 1
+      },
+      "baseline_alive_pose_samples": 1125,
+      "baseline_max_sole_error_px": 0.377471923828125,
+      "baseline_warning_samples": 31,
+      "baseline_png_sha256": {
+        "00_preparation.png": "e2b52592a363776cb47cc4cb946e36a8d4ceeb93290fc0f5e4ad961cb994e4bd",
+        "01_plan.png": "e2b52592a363776cb47cc4cb946e36a8d4ceeb93290fc0f5e4ad961cb994e4bd",
+        "02_combat_start.png": "8da09f10fbd8700735094bfeed5ed0f4f3382b005c527268ddaffc0239495707",
+        "99_result.png": "e5ab8b6998b1f3ba4d63330f26c4ac2182c73bd22e4a01bf978bfc1e4ed04724",
+        "combat_1000ms.png": "90d07300d7055fefc0e8cae1e796222bb1d89e496be238cc6543a82025a0631c",
+        "combat_3000ms.png": "57018a7f76f57d41c374026273b27f2e9d0a474bb6d62c6eec630df4bd0b367d",
+        "revive_01.png": "076f60a81ccaec9eb6daa8c6b1fc41a0dd5e838ba486f728d8f118a2165ec042",
+        "warning_01.png": "fe7ae53f2e957a50179a84d3df1da2d9cd425b53d3d886eaad46e78f7dc51cec"
+      },
+      "baseline_motion_sha256": "7285eb537dce9d08b39054e95e0ffa5b081ae99bca40c361c61e6a8be1506a22",
+      "baseline_telemetry_sha256": "c430c093b8f6deea9dd3418b44a6a91f69227b0b04908540e14cc2177227ee69",
+      "candidate_logic_only": {
+        "cancelled": 0,
+        "combat_frames": 356,
+        "formation": 0,
+        "frames": 0,
+        "furies": 0,
+        "keyframes": [],
+        "mode": "logic-only",
+        "movement_px": 612.595642089844,
+        "result": "ПОБЕДА",
+        "revival_readout_samples": 22,
+        "revives": 1,
+        "roster": "solo",
+        "seed": 713,
+        "warning_samples": 31,
+        "warnings": 1
+      },
+      "candidate_telemetry_sha256": "bb24c131b959efb7abb2c189149a661cc3535af15cb0a046d5b4c83343700cdf",
+      "combat_comparison": {
+        "aligned_rows": 357,
+        "discrete_differences": 0,
+        "max_position_delta_px": 0,
+        "max_hp_delta": 0,
+        "max_sole_delta_px": 0
+      }
+    },
+    "solo-1": {
+      "native_baseline": {
+        "cancelled": 0,
+        "combat_frames": 356,
+        "formation": 1,
+        "frames": 208,
+        "furies": 0,
+        "keyframes": [
+          "00_preparation",
+          "01_plan",
+          "02_combat_start",
+          "combat_1000ms",
+          "combat_3000ms",
+          "warning_01",
+          "revive_01",
+          "99_result"
+        ],
+        "mode": "native",
+        "movement_px": 625.267150878906,
+        "result": "ПОБЕДА",
+        "revives": 1,
+        "roster": "solo",
+        "seed": 713,
+        "warnings": 1
+      },
+      "baseline_alive_pose_samples": 1136,
+      "baseline_max_sole_error_px": 0.377471923828125,
+      "baseline_warning_samples": 31,
+      "baseline_png_sha256": {
+        "00_preparation.png": "779ca496a7308fa028753e4c12f6e893b233120e7c086bcecf587d23487cf502",
+        "01_plan.png": "779ca496a7308fa028753e4c12f6e893b233120e7c086bcecf587d23487cf502",
+        "02_combat_start.png": "180b1dbe23d69fb6643a0888c3134427f389d7c09a3b1c6c6b26688356c3ae8c",
+        "99_result.png": "e6613ea77f7d334aeaea5769cc45bf9b9c880f32e08b5f8ed03858c3820cacf5",
+        "combat_1000ms.png": "6fe7e38dd869c72387b7e36f31731b6a71e18849daeeb2a557653681fea135ab",
+        "combat_3000ms.png": "803f7ae76f828d1f5f75173bd2c457b7f2bd9767969b8561dee5d523e259f58c",
+        "revive_01.png": "caf95324ed7057e2f821a2aa52bfa029f2195c42ce2980390637a8a0f5bdc337",
+        "warning_01.png": "b172695bd5cc8ab5dda74cc92ac729b2c834276f4a9ef72b42159e058c2f0b0c"
+      },
+      "baseline_motion_sha256": "17c83c86d821b481109b220f51e48b69d6c75ed1ee0cea5e436a9f75c7422de3",
+      "baseline_telemetry_sha256": "4019181405f62095da79840cc129fc58420576b3eac822d25a97dcc8302f3a55",
+      "candidate_logic_only": {
+        "cancelled": 0,
+        "combat_frames": 356,
+        "formation": 1,
+        "frames": 0,
+        "furies": 0,
+        "keyframes": [],
+        "mode": "logic-only",
+        "movement_px": 625.267150878906,
+        "result": "ПОБЕДА",
+        "revival_readout_samples": 22,
+        "revives": 1,
+        "roster": "solo",
+        "seed": 713,
+        "warning_samples": 31,
+        "warnings": 1
+      },
+      "candidate_telemetry_sha256": "d1ce872e8bdd04a0ba2c4ef652dacb7f0b29811719c56566e11d374b048f550a",
+      "combat_comparison": {
+        "aligned_rows": 357,
+        "discrete_differences": 0,
+        "max_position_delta_px": 0,
+        "max_hp_delta": 0,
+        "max_sole_delta_px": 0
+      }
+    },
+    "trio-0": {
+      "native_baseline": {
+        "cancelled": 0,
+        "combat_frames": 242,
+        "formation": 0,
+        "frames": 151,
+        "furies": 0,
+        "keyframes": [
+          "00_preparation",
+          "01_plan",
+          "02_combat_start",
+          "combat_1000ms",
+          "combat_3000ms",
+          "warning_01",
+          "revive_01",
+          "99_result"
+        ],
+        "mode": "native",
+        "movement_px": 516.610778808594,
+        "result": "ПОБЕДА",
+        "revives": 1,
+        "roster": "trio",
+        "seed": 713,
+        "warnings": 1
+      },
+      "baseline_alive_pose_samples": 1240,
+      "baseline_max_sole_error_px": 0.377471923828125,
+      "baseline_warning_samples": 31,
+      "baseline_png_sha256": {
+        "00_preparation.png": "8741490eeeb22d81366718b3664160fc312adb48a831578b4ce6af0da7d26d33",
+        "01_plan.png": "8741490eeeb22d81366718b3664160fc312adb48a831578b4ce6af0da7d26d33",
+        "02_combat_start.png": "42c62e9d997e420a9c1a3a232f9e34010bc048c490a48f70170478e1721cd4d5",
+        "99_result.png": "98087ea3949f35cb975e93a9cf16f39c8fb6f24b9e98b5d6f730ccc4389d8148",
+        "combat_1000ms.png": "886a5097ec1c957dcfa1dc41098e4b478d4ec88757497f57a0b31d7a83e60a2e",
+        "combat_3000ms.png": "42d78a135fec269403f2f262871e71128d288c186fd118c6db058c6379d232b1",
+        "revive_01.png": "018aca27b0433082344307660cb50a6ed2148f79788a6fee38c811c7d39207da",
+        "warning_01.png": "ae8596767cafd57882d6ba737df00cb152bcdcf460d3a9725384138622e59e6b"
+      },
+      "baseline_motion_sha256": "a2b2ea06b40e8e46c3b128271642f181ad273f9b2a45d916487eeac4f623052e",
+      "baseline_telemetry_sha256": "2c020e82617d9e66aa42497d2c54340d51074e90090a71f0110474261c5c43a6",
+      "candidate_logic_only": {
+        "cancelled": 0,
+        "combat_frames": 242,
+        "formation": 0,
+        "frames": 0,
+        "furies": 0,
+        "keyframes": [],
+        "mode": "logic-only",
+        "movement_px": 516.610778808594,
+        "result": "ПОБЕДА",
+        "revival_readout_samples": 22,
+        "revives": 1,
+        "roster": "trio",
+        "seed": 713,
+        "warning_samples": 31,
+        "warnings": 1
+      },
+      "candidate_telemetry_sha256": "b1574c2250bc4bbfc9e86e58bed8ded8ee1f770fbfc340a0180ffd5d0eabd819",
+      "combat_comparison": {
+        "aligned_rows": 243,
+        "discrete_differences": 0,
+        "max_position_delta_px": 0,
+        "max_hp_delta": 0,
+        "max_sole_delta_px": 0
+      }
+    },
+    "trio-1": {
+      "native_baseline": {
+        "cancelled": 0,
+        "combat_frames": 260,
+        "formation": 1,
+        "frames": 160,
+        "furies": 0,
+        "keyframes": [
+          "00_preparation",
+          "01_plan",
+          "02_combat_start",
+          "combat_1000ms",
+          "combat_3000ms",
+          "warning_01",
+          "revive_01",
+          "99_result"
+        ],
+        "mode": "native",
+        "movement_px": 527.267456054688,
+        "result": "ПОБЕДА",
+        "revives": 1,
+        "roster": "trio",
+        "seed": 713,
+        "warnings": 1
+      },
+      "baseline_alive_pose_samples": 1336,
+      "baseline_max_sole_error_px": 0.377471923828125,
+      "baseline_warning_samples": 31,
+      "baseline_png_sha256": {
+        "00_preparation.png": "093d112fcd6cb050effec5abeeed5fa931c73e0190f1a2f22a79196328966fd2",
+        "01_plan.png": "093d112fcd6cb050effec5abeeed5fa931c73e0190f1a2f22a79196328966fd2",
+        "02_combat_start.png": "ceda2745928c0135ba99109b3f7eeb4cbb7993d64a3cfb8e416c65affd35ac3d",
+        "99_result.png": "51a259684a20e8b62a540516343a0ea6f8dade998dabd6cecb95dde5d8fcddfc",
+        "combat_1000ms.png": "eaac0bf09e5abc960da077b0e189114d34d60ae9a449f55c704e63c6253d8fd7",
+        "combat_3000ms.png": "7509181cfd591607d606c2d5ebc9a8f4a2b6eb33e0d55551505f828873007f43",
+        "revive_01.png": "f252faf18e7cdf2fdc2391439a159a04808d9bd401accfbacd75d8b454d97eb4",
+        "warning_01.png": "5ea6b0bc1b268ac8793dd4fef799f42a38790e6cc19828307233c7623ec869c2"
+      },
+      "baseline_motion_sha256": "0b7097ebe142f44fef8daf66b47960cbe196ca5f7a8c7afa5c257c98a95a8826",
+      "baseline_telemetry_sha256": "8271f08d1ecd5224c60436ceca821238b1937e0deffe90639d14dd4f42ec5778",
+      "candidate_logic_only": {
+        "cancelled": 0,
+        "combat_frames": 260,
+        "formation": 1,
+        "frames": 0,
+        "furies": 0,
+        "keyframes": [],
+        "mode": "logic-only",
+        "movement_px": 527.267456054688,
+        "result": "ПОБЕДА",
+        "revival_readout_samples": 22,
+        "revives": 1,
+        "roster": "trio",
+        "seed": 713,
+        "warning_samples": 31,
+        "warnings": 1
+      },
+      "candidate_telemetry_sha256": "5ebf437177b02e121d5951c42d028377d9305b0eb7e16c30dcf719ca634b158a",
+      "combat_comparison": {
+        "aligned_rows": 261,
+        "discrete_differences": 0,
+        "max_position_delta_px": 0,
+        "max_hp_delta": 0,
+        "max_sole_delta_px": 0
+      }
+    }
+  }
+}

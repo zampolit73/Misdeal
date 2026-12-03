@@ -114,6 +114,8 @@ func _run() -> void:
 	var prior_revives := 0
 	var prior_furies := 0
 	var prior_cancelled := 0
+	var warning_samples := 0
+	var revival_readout_samples := 0
 	var first_live := -1
 	var first_positions: Dictionary = {}
 	var moved := 0.0
@@ -142,21 +144,65 @@ func _run() -> void:
 		prior_revives = rite.revive_count
 		prior_furies = rite.fury_count
 		prior_cancelled = rite.cancelled_count
+		var warning_rect := rite.warning_readout_rect()
+		if rite.phase == rite.TELEGRAPH:
+			if not warning_rect.has_area() or not Rect2(8.0, 145.0, 1264.0, 411.0).encloses(warning_rect):
+				_fail("Active Last Rite warning is missing or outside the caption area")
+				return
+			warning_samples += 1
+		elif warning_rect.has_area():
+			_fail("Last Rite warning survived its phase")
+			return
 		var actors: Array[Dictionary] = []
+		var active_captions: Array[Rect2] = []
 		for u: BattleUnit in b.units:
 			var p: Vector2 = u.global_position
 			moved = maxf(moved, u.position.distance_to(first_positions.get(u.get_instance_id(), u.position)))
 			var sole := u.art_sprite.to_global(Vector2(0, u.get_animation_sole_y() - 48.0))
 			var label := u.name_label.get_global_rect()
-			actors.append({"id": u.get_instance_id(), "role": u.visual_role, "team": u.team, "alive": u.alive, "hp": u.hp, "position": [p.x, p.y], "pose": u.frame_state, "sole_error": sole.y - p.y - u.FLOOR_CONTACT_Y, "name_rect": [label.position.x, label.position.y, label.size.x, label.size.y], "name_visible": u.name_label.is_visible_in_tree()})
+			var hp := u.health_bar.get_global_rect()
+			if u.alive and u.health_bar.is_visible_in_tree():
+				active_captions.append(Rect2(hp.position - Vector2(15.0, 5.0), hp.size + Vector2(15.0, 10.0)))
+			if u.alive and u.name_label.is_visible_in_tree():
+				active_captions.append(label)
+			if warning_rect.has_area() and u.alive:
+				if u.health_bar.is_visible_in_tree() and warning_rect.intersects(hp.grow(2.0)):
+					_fail("Last Rite warning intersects a living HP readout")
+					return
+				if u.name_label.is_visible_in_tree() and warning_rect.intersects(label.grow(2.0)):
+					_fail("Last Rite warning intersects a living name")
+					return
+			actors.append({"id": u.get_instance_id(), "role": u.visual_role, "team": u.team, "alive": u.alive, "hp": u.hp, "position": [p.x, p.y], "pose": u.frame_state, "sole_error": sole.y - p.y - u.FLOOR_CONTACT_Y, "name_rect": [label.position.x, label.position.y, label.size.x, label.size.y], "name_visible": u.name_label.is_visible_in_tree(), "hp_rect": [hp.position.x, hp.position.y, hp.size.x, hp.size.y], "hp_visible": u.health_bar.is_visible_in_tree()})
+		var revival_label_visible := false
+		var revival_rect := Rect2()
+		var transient_rects: Array[Rect2] = []
+		for node in get_nodes_in_group("combat_float_readouts"):
+			var floating := node as Label
+			if floating == null or floating.get_parent().get_parent() != b.units_layer or floating.get_parent().modulate.a <= 0.12:
+				continue
+			var float_rect := floating.get_global_rect()
+			if floating.text == "ВОСКРЕШЁН":
+				revival_label_visible = true
+				revival_rect = float_rect
+			else:
+				transient_rects.append(float_rect)
+			if warning_rect.has_area() and warning_rect.intersects(float_rect):
+				_fail("Last Rite warning intersects a transient combat readout")
+				return
+		if revival_label_visible:
+			for caption in active_captions + transient_rects:
+				if revival_rect.intersects(caption):
+					_fail("Revival readout intersects another combat readout")
+					return
+			revival_readout_samples += 1
 		if b.battle_finished:
 			keys.append("99_result")
-		_ledger.store_line(JSON.stringify({"frame": i, "combat_live": b.combat_live, "finished": b.battle_finished, "rite_phase": rite.phase, "warnings": rite.warning_count, "revives": rite.revive_count, "furies": rite.fury_count, "cancelled": rite.cancelled_count, "actors": actors, "keyframes": keys.duplicate()}))
+		_ledger.store_line(JSON.stringify({"frame": i, "combat_live": b.combat_live, "finished": b.battle_finished, "rite_phase": rite.phase, "warnings": rite.warning_count, "revives": rite.revive_count, "furies": rite.fury_count, "cancelled": rite.cancelled_count, "actors": actors, "keyframes": keys.duplicate(), "warning_rect": [warning_rect.position.x, warning_rect.position.y, warning_rect.size.x, warning_rect.size.y], "revival_readout_visible": revival_label_visible, "revival_rect": [revival_rect.position.x, revival_rect.position.y, revival_rect.size.x, revival_rect.size.y]}))
 		if not await _capture(keys, i % 2 == 0 or b.battle_finished):
 			return
 		if b.battle_finished:
-			if first_live < 0 or moved < 2.0:
-				_fail("No authentic combat motion")
+			if first_live < 0 or moved < 2.0 or (rite.warning_count > 0 and warning_samples == 0) or (rite.revive_count > 0 and revival_readout_samples == 0):
+				_fail("Missing authentic combat motion or expected ritual readout")
 				return
 			# Show the actual settled result for one second in the 15 fps recording.
 			if not _logic_only:
@@ -164,7 +210,7 @@ func _run() -> void:
 					await process_frame
 					if hold % 2 == 0 and not await _capture([], true):
 						return
-			var summary := {"mode": "logic-only" if _logic_only else "native", "roster": args[1], "formation": formation, "seed": 713, "frames": _frames, "keyframes": _keys, "combat_frames": i-first_live, "movement_px": moved, "result": b.result_label.text, "warnings": rite.warning_count, "revives": rite.revive_count, "furies": rite.fury_count, "cancelled": rite.cancelled_count}
+			var summary := {"mode": "logic-only" if _logic_only else "native", "roster": args[1], "formation": formation, "seed": 713, "frames": _frames, "keyframes": _keys, "combat_frames": i-first_live, "movement_px": moved, "result": b.result_label.text, "warnings": rite.warning_count, "revives": rite.revive_count, "furies": rite.fury_count, "cancelled": rite.cancelled_count, "warning_samples": warning_samples, "revival_readout_samples": revival_readout_samples}
 			_ledger.close()
 			var file := FileAccess.open(_out.path_join("summary.json"), FileAccess.WRITE)
 			if file == null:

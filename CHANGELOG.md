@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Last Rite readability · 2026-12-04
+
+- Actual approved-B native baseline: four real wins, 32 PNGs, 727 motion frames, four warnings/revivals. At 1× the old red rite glyph crossed priest HP; replace with compact readable warning using existing combat-caption lanes and authentic reminder clock. Only successful pallbearer revival emits a normal transient. Art B, mechanics, timing and audio unchanged.
+- Four final logic-only cases: 124 warning / 88 revival samples with no caption intersections; 1218 aligned combat rows identical to native baseline. Matrix 54/54 unchanged; targeted Last Rite 7/7, full GUT 481/481 (103440 assertions). Revised native graphics pending. Smart QA was red at unrelated legacy Travel Batch 03 role_ids assertion.
+
 ## Funeral Procession native QA capture · 2026-12-04
 
 - F5 CI on `fc2d88f` green: all three actual checkpoint paths (201/201 native, 66 1280×720 frames, 378/378 II), Knight 29011 after two retained real defeats. Court D262/D263/D265/D267 green.

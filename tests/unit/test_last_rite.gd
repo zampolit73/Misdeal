@@ -91,3 +91,42 @@ func test_priest_death_cancels_pending_last_rite() -> void:
 	controller.advance_battle(DATA.telegraph_seconds + 1.0)
 	assert_false(bearer1.alive)
 	assert_eq(controller.revive_count, 0)
+
+func test_warning_readout_follows_actual_health_bar_and_clears_on_cancel() -> void:
+	var priest := _spawn(PRIEST, 1, Vector2(510, 310))
+	var first := _spawn(BEARER, 1, Vector2(435, 300))
+	var second := _spawn(BEARER, 1, Vector2(455, 340))
+	var controller := _controller(priest, [first, second])
+	assert_false(controller.warning_readout_request().has_area())
+	controller.start_rite()
+	controller.advance_battle(DATA.initial_delay + 0.01)
+	var bar := priest.health_bar.get_global_rect()
+	var request := controller.warning_readout_request()
+	assert_true(request.has_area())
+	assert_almost_eq(request.get_center().x, bar.get_center().x, 0.01)
+	assert_true(request.end.y <= bar.position.y - 6.0)
+	var shifted := Rect2(request.position + Vector2(0, -50), request.size)
+	controller.place_warning_readout(shifted)
+	assert_eq(controller.warning_readout_rect(), shifted)
+	var phase_time := controller.seconds_remaining
+	# Presentation movement cannot advance, delay or resolve the ritual.
+	controller.place_warning_readout(request)
+	assert_eq(controller.seconds_remaining, phase_time)
+	assert_eq(controller.phase, controller.TELEGRAPH)
+	priest.take_attrition_damage(priest.max_hp + 1.0)
+	assert_false(controller.warning_readout_rect().has_area())
+	assert_false(controller.warning_readout_request().has_area())
+	assert_eq(controller.cancelled_count, 1)
+
+
+func test_revival_readout_occurs_only_after_authentic_revival() -> void:
+	var bearer := _spawn(BEARER, 1, Vector2(400, 320))
+	assert_false(bearer.revive_from_last_rite(0.4))
+	assert_eq(get_tree().get_nodes_in_group("combat_float_readouts").filter(func(node): return node.text == "ВОСКРЕШЁН").size(), 0)
+	bearer.take_attrition_damage(bearer.max_hp + 1.0)
+	assert_true(bearer.revive_from_last_rite(0.4))
+	var readouts := get_tree().get_nodes_in_group("combat_float_readouts").filter(func(node): return node.text == "ВОСКРЕШЁН")
+	assert_eq(readouts.size(), 1)
+	assert_eq(readouts[0].get_parent().get_parent(), arena)
+	assert_false(bearer.revive_from_last_rite(0.4))
+	assert_eq(get_tree().get_nodes_in_group("combat_float_readouts").filter(func(node): return node.text == "ВОСКРЕШЁН").size(), 1)

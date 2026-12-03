@@ -3,6 +3,12 @@
 [Workflow and script inventory](DEV_TOOL_INVENTORY.md) · [QA Hub](QA_HUB.md) · [GUT](GUT_TESTING.md) · [Licensing](LICENSE_POLICY.md)
 
 
+## Funeral Procession native and Smart QA status — 2026-12-04
+
+[Run 47206630025](https://github.com/zampolit73/Misdeal/actions/runs/47206630025) on `6538990` green, all four real B cases. 32 keyframe PNGs, 727 H.264 frames, four authentic warnings/revivals. Native 1× warning overlap identified; corrected encounter-local readout, exact battle trace preserved. [Evidence](qa/anti_slop_art_correction/FUNERAL_PROCESSION_ARENA.md#last-rite-readability-correction--2026-12-04). Revised native gate pending.
+
+[Smart QA 47206629920](https://github.com/zampolit73/Misdeal/actions/runs/47206629920) passed through step 21 and selected UI/native checks, failed step 33: repeated `SCRIPT ERROR: Assertion failed` at `travel_batch03_capture.gd:165` on `view.role_ids == context.party_roles`. Current `travel_transition.gd` first constructs production V5 then returns before legacy panorama `role_ids` creation. The legacy fixture must be distinguished from real V5 capture and still test both actual outcomes and geometry. No new player failure established here. Keep separate triage; do not skip existing Travel assertions.
+
 ## Native F5 and Court follow-up — 2026-12-04
 
 [Actual native run 47203111431](https://github.com/zampolit73/Misdeal/actions/runs/47203111431) on `7ae8007`: Ranger and Mage each passed 67/67 native actual-input checks, 22 original 1280×720 PNGs, and 126/126 natural Act II through City. Knight 29004 lost XIII twice; genuine finished defeat, not a renderer failure. The lane covers protagonist checkpoint reachability, not deterministic single-seed balance. Knight's predeclared ordered seed set is 29004 → 29009 → 29011 → 29010 (local sweep four victories/four defeats; all three alternatives cleared II too). Each attempt uses an independent new profile; only an exit-zero, unique, matching, completed defeat permits another attempt. Engine/script errors, timeout, malformed or mismatched result, exhaustion all fail. Winning profile alone is copied to both continuation profiles; native/II gates unchanged. Full per-attempt logs and parsed summaries, selected seed and same frame artifacts retained. Parser checked with all eight actual summaries and rejected missing/duplicate/malformed/wrong-seed summaries; YAML and Bash syntax checked. [Evidence ledger](qa/anti_slop_demo_readiness/native_ci_47203111431.json).
