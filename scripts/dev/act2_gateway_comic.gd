@@ -42,6 +42,7 @@ var rear_cels: Dictionary = {}
 var missing: Array[String] = []
 var jack_cel: Texture2D
 var completion_review: Dictionary = {}
+var player_presentation := false
 var frame_index := 0
 var fixture_index := 0
 var clock := 0.0
@@ -153,6 +154,11 @@ func _load_jack_cel() -> void:
 func configure_completion(presentation: Dictionary) -> void:
 	completion_review = presentation.duplicate(true)
 
+# Production uses the same validated context and timeline without QA copy.
+func enable_player_presentation() -> void:
+	player_presentation = true
+	_refresh()
+
 func _active_context() -> Dictionary:
 	return FIXTURES[fixture_index] if completion_review.is_empty() else completion_review
 
@@ -243,7 +249,7 @@ func _refresh() -> void:
 	title_label.text = "АКТ II   ·   %s   ·   %d/5" % [TITLES[frame_index].to_upper(), frame_index + 1]
 	caption_label.text = lines[frame_index]
 	var real := not completion_review.is_empty()
-	legend.text = "%s  |  %s←/→ кадр · P пауза · R заново · H скрыть" % [fixture.name, "" if real else "1–4 исход · "]
+	legend.text = "←/→ — кадры · P — пауза · Esc — пропустить" if player_presentation else "%s  |  %s←/→ кадр · P пауза · R заново · H скрыть" % [fixture.name, "" if real else "1–4 исход · "]
 	var landing := real and frame_index == 4
 	caption_panel.position.y = 560 if landing else 608
 	caption_panel.size.y = 144 if landing else 96
@@ -251,7 +257,9 @@ func _refresh() -> void:
 	caption_label.position.y = 597 if landing else 644
 	summary_label.visible = landing
 	if landing:
-		summary_label.text = "%s\n%s  ·  Снимок на выходе из I акта, новая колода ещё не запущена." % [fixture.summary, fixture.health]
+		summary_label.text = "%s\n%s" % [fixture.summary, fixture.health]
+		if not player_presentation:
+			summary_label.text += "  ·  Снимок на выходе из I акта, новая колода ещё не запущена."
 	table_background.visible = frame_index == 4
 	table_foreground.visible = frame_index == 4
 	wind.set_shader_parameter("elapsed", clock)
@@ -328,19 +336,27 @@ func _paint_recap() -> void:
 	_picture("castle", FULL, Color(0.36, 0.32, 0.32))
 	var left := 54.0
 	if confirmed_well():
-		var well_area := Rect2(50, 85, 440, 490)
+		var well_area := _recap_frame("well", 50.0, 440.0)
 		art.draw_rect(well_area, Color("130f11"))
-		_picture("well", well_area.grow(-8), Color.WHITE, true)
+		_picture("well", well_area.grow(-9), Color.WHITE, true)
 		art.draw_rect(well_area, EDGE, false, 2)
 		left = 506.0
 	var available := 1230.0 - left
-	var width := minf(350.0, available / roles.size())
+	var width := minf(440.0, available / roles.size())
 	var start := left + (available - width * roles.size()) / 2.0
 	for i in roles.size():
-		var area := Rect2(start + i * width + 8, 83, width - 16, 492)
+		var area := _recap_frame(roles[i], start + i * width + 8, width - 16)
 		art.draw_rect(area, Color("100e10"))
 		_picture(roles[i], area.grow(-9), Color.WHITE, true)
 		art.draw_rect(area, EDGE, false, 2.0)
+
+# Match the source artwork's aspect ratio instead of letterboxing a 4:3
+# portrait in a fixed tall rectangle. The original source stays uncropped.
+func _recap_frame(key: String, x: float, width: float) -> Rect2:
+	var tex: Texture2D = textures.get(key)
+	var ratio := float(tex.get_height()) / float(tex.get_width()) if tex != null else 0.75
+	var height := (width - 18.0) * ratio + 18.0
+	return Rect2(x, 329.0 - height * 0.5, width, height)
 
 func _paint_road() -> void:
 	var reveal := smoothstep(0.7, 1.7, clock)

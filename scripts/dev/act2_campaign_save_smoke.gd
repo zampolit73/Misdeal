@@ -52,7 +52,13 @@ func _start(index: int, route_through_menu: bool=false, no_relic: bool=false) ->
 	for suffix in ["",".bak",".tmp"]:
 		DirAccess.remove_absolute(path+suffix)
 	_finish(state,["ranger","knight"],index)
-	if no_relic: state.remove_artifact("harvest_ring")
+	if no_relic:
+		# The shared handoff fixture now grants several expansion relics.
+		# Remove ALL through the production API, preserving health clamping.
+		for artifact_id: String in state.artifact_ids.duplicate():
+			state.remove_artifact(artifact_id)
+		if not _check(state.artifact_ids.is_empty(), "no-relic source fixture is actually empty"):
+			return false
 	# Act I route completed by a controlled legitimate RunState fixture.
 	await _mount("res://scenes/run_end/run_end.tscn")
 	if not _check(view._new_run.text=="НА ЮЖНУЮ ДОРОГУ","normal victory action"): return false
@@ -255,6 +261,8 @@ func _run() -> void:
 						var terminal:=_read()
 						_check(terminal.finished and terminal.road.defeated and not terminal.state.last_deal_pending and not service.can_continue(state,terminal),"second defeat terminal")
 	if await _start(5,true,true) and await _event() and await _combat_card():
+		# The actual event and battle checkpoint must not have granted a relic.
+		_check(_read().state.artifact_ids.is_empty(), "no-relic battle checkpoint is actually empty")
 		host.battle._finish_battle(false)
 		var pending:=_read()
 		if _check(pending.phase=="last_deal" and pending.state.last_deal_offer_artifact_id.is_empty(),"no relic preserves HP price"):

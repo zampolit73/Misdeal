@@ -23,6 +23,8 @@ func _ready() -> void:
 		return
 	checkpoint_path=SAVE.instance().path
 	super._ready()
+	if is_instance_valid(comic):
+		comic.enable_player_presentation()
 
 func _entry_allowed() -> bool:
 	return not SAVE.instance().path.is_empty()

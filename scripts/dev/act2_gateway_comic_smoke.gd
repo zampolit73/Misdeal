@@ -97,6 +97,19 @@ func _verify() -> void:
 	check(is_equal_approx(page.clock, COMIC.DURATIONS[4]), "End clock clamps")
 	page.toggle_play()
 	check(page.playing and page.frame_index == 0, "Replay after end")
+	for key in ["knight", "ranger", "mage", "well"]:
+		var frame: Rect2 = page._recap_frame(key, 54.0, 424.0)
+		var art: Rect2 = frame.grow(-9)
+		var source: Vector2 = page.textures[key].get_size()
+		check(is_equal_approx(art.size.aspect(), source.aspect()), "Recap frame fits exact original aspect: " + key)
+		check(frame.position.y >= 83 and frame.end.y <= 575, "Recap frame stays clear of caption: " + key)
+	page.configure_completion({"name":"Реальная победа · только чтение","roles":["ranger"],"well":"","summary":"Следопыт · Золото: 55","health":"Следопыт 134.2 HP"})
+	page.playing = false
+	page.set_frame(4)
+	check(page.legend.text.contains("только чтение") and page.summary_label.text.contains("Снимок"), "F6 retains diagnostic copy")
+	page.enable_player_presentation()
+	check(not page.legend.text.contains("только чтение") and page.legend.text.contains("Esc"), "Player only sees controls")
+	check(page.summary_label.text == "Следопыт · Золото: 55\nСледопыт 134.2 HP", "Player sees carried build and HP without QA copy")
 	page.queue_free()
 	await process_frame
 	print("ACT2_GATEWAY_COMIC_SMOKE: %d/%d" % [checks - failures, checks])
