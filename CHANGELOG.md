@@ -1,3 +1,9 @@
+## 2026-12-03 — Relic Build Audit 1.1 · follow-up
+
+- Fix usurer key normal acquisition expiry at card VIII resolution, retaining explicit shop stock generation and legacy owned/locked relics.
+- Add boundary regression and reproducible isolated relic build audit: 45 completed actual battles, 18 merchant and six rest scenarios; [evidence](docs/qa/relic_build_audit_2026-12-03/README.md).
+- 450/450 full GUT (102283 assertions), 30/30 focused (1276); no numerical tuning, UI/art, price, save format or Act II rule changes. Human playtest/visual review remains open.
+
 ## 2026-12-03 — Relic Build Audit 1.0
 
 - Add reproducible matched real-checkpoint combat benchmark and 48 resolved fight records; 42 candidates, six baselines, 18 improved terminal HP, 22 faster fights, unchanged win/loss for every matched candidate.

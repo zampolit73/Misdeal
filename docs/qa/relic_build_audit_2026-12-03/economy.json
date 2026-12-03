@@ -1,0 +1,142 @@
+{
+  "RELIC_ECONOMY": [
+    {
+      "oath": 0,
+      "results": {
+        "buy_key": {
+          "ok": true,
+          "spent": 150
+        },
+        "found_key": {
+          "ok": true,
+          "spent": 100
+        },
+        "no_key": {
+          "ok": true,
+          "spent": 125
+        }
+      }
+    },
+    {
+      "oath": 1,
+      "results": {
+        "buy_key": {
+          "ok": true,
+          "spent": 190
+        },
+        "found_key": {
+          "ok": true,
+          "spent": 127
+        },
+        "no_key": {
+          "ok": true,
+          "spent": 157
+        }
+      }
+    },
+    {
+      "oath": 2,
+      "results": {
+        "buy_key": {
+          "ok": true,
+          "spent": 150
+        },
+        "found_key": {
+          "ok": true,
+          "spent": 100
+        },
+        "no_key": {
+          "ok": true,
+          "spent": 125
+        }
+      }
+    },
+    {
+      "oath": 3,
+      "results": {
+        "buy_key": {
+          "ok": true,
+          "spent": 150
+        },
+        "found_key": {
+          "ok": true,
+          "spent": 100
+        },
+        "no_key": {
+          "ok": true,
+          "spent": 125
+        }
+      }
+    },
+    {
+      "oath": 4,
+      "results": {
+        "buy_key": {
+          "ok": true,
+          "spent": 150
+        },
+        "found_key": {
+          "ok": true,
+          "spent": 100
+        },
+        "no_key": {
+          "ok": true,
+          "spent": 125
+        }
+      }
+    },
+    {
+      "oath": 5,
+      "results": {
+        "buy_key": {
+          "ok": true,
+          "spent": 190
+        },
+        "found_key": {
+          "ok": true,
+          "spent": 127
+        },
+        "no_key": {
+          "ok": true,
+          "spent": 157
+        }
+      }
+    }
+  ],
+  "RELIC_REST": [
+    {
+      "end_fraction": {
+        "base": 0.7,
+        "flask": 0.8
+      },
+      "oath": 0
+    },
+    {
+      "end_fraction": {
+        "base": 0.6,
+        "flask": 0.7
+      },
+      "oath": 2
+    },
+    {
+      "end_fraction": {
+        "base": 0.6,
+        "flask": 0.7
+      },
+      "oath": 5
+    }
+  ],
+  "RELIC_AUDIT_SUMMARY": [
+    {
+      "complete": 33,
+      "seed": 29100,
+      "total": 33
+    },
+    {
+      "complete": 12,
+      "economy_passed": true,
+      "seed": 29100,
+      "total": 12
+    }
+  ]
+}

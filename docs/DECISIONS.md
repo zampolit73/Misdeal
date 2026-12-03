@@ -1,3 +1,7 @@
+## Relic Build Audit 1.1 · 3 декабря 2026
+
+Relic acquisition context: normal pool cannot offer usurer_key once eight cards are resolved, including pre-completion reward on IX; explicit VIII merchant stock generation remains eligible. Existing saved stock and ownership are not invalidated. Economy test shows merchant purchase cannot break even in one visit even with premium stock; changing price or removing from stock needs separate design decision. No damage/HP/rarity/Act II drop tuning selected from the 45 single-policy fixture cases.
+
 ## Relic Reward UX · 3 декабря 2026
 
 По одобрению игрока отделить выбор реликвии от момента находки. Не создавать вторую транзакцию: сначала существующие grant/resolve/save, только после успеха grant показать общий receipt, затем по Продолжить обычная навигация. Предпросмотр обязан быть read-only и вычисляться той же формулой, что бой; условный эффект не изображать постоянным приростом, разнонаправленные изменения не красить в зелёное, связку показывать только с реально имеющимся и применимым партнёром; при конкуренции условий приоритет компромиссу. C арт, выдача/стоимость/эффекты, слот Table checkpoint и очередь Act II неизменны. Никакая редкость не присваивается. Ошибка записи обозначается честно, без ложного статуса сохранения.

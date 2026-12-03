@@ -805,7 +805,7 @@ func remove_artifact(artifact_id: String) -> bool:
 	clamp_party_health()
 	return true
 
-func get_available_artifact_ids() -> Array[String]:
+func get_available_artifact_ids(for_shop_stock: bool = false) -> Array[String]:
 	var available: Array[String] = []
 	for artifact_id in ARTIFACT_PATHS.keys():
 		var id := String(artifact_id)
@@ -821,7 +821,9 @@ func get_available_artifact_ids() -> Array[String]:
 			continue
 		if id == "oath_banner" and get_party_size() < 2:
 			continue
-		if id == "usurer_key" and cards_resolved > 8:
+		# Rewards for card IX are evaluated while cards_resolved == 8.
+		# Only the actual VIII merchant stock is allowed that boundary.
+		if id == "usurer_key" and cards_resolved >= CAMP_STOPS.SHOP_SLOT and not (for_shop_stock and cards_resolved == CAMP_STOPS.SHOP_SLOT):
 			continue
 		if id == "pilgrim_flask" and cards_resolved >= 12:
 			continue

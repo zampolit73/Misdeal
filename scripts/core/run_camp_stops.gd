@@ -16,7 +16,7 @@ const CHARTER := preload("res://scripts/core/run_charter.gd")
 static func open(state: Node, slot: int) -> Dictionary:
 	if slot not in REST_SLOTS and slot != SHOP_SLOT:
 		return {}
-	var relics: Array[String] = state.get_available_artifact_ids()
+	var relics: Array[String] = state.get_available_artifact_ids(slot == SHOP_SLOT)
 	relics.sort()
 	var premium := ""
 	if slot == SHOP_SLOT:

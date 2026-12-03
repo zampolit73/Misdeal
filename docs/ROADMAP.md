@@ -1,3 +1,9 @@
+## Relic Build Audit 1.1 · follow-up
+
+- [x] 45 actual Battle fixture cases, six Oath economy comparisons, three rest comparisons; identified distinct builds and merchant key break-even problem.
+- [x] Expire key for normal card IX acquisition; preserve VIII stock, saved/owned relics and existing price/effect contract; 450/450 full and 30/30 focused GUT.
+- [ ] Player review of completed reward UX and actual route build diversity; discuss key sale (found-only vs priced collectible) before changing merchant rules. No global buffs or rarity until evidence.
+
 ## Relic Reward UX
 
 - [x] Приняты арт C и расширение каталога 13→25; улучшение выдачи и предпросмотра без изменения баланса.

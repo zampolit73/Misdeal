@@ -146,6 +146,34 @@ func test_expansion_pool_context_roles_and_round_trip() -> void:
 	assert_eq(RunState.get_relic_effects("ranger").get("long_range_damage").artifact_id, "watchful_eye")
 
 
+func test_usurer_key_expiry_at_eighth_resolution_preserves_merchant_stock() -> void:
+	RunState.cards_resolved = 7
+	assert_has(RunState.get_available_artifact_ids(), "usurer_key")
+	RunState.cards_resolved = 8
+	# Completion builds VIII stock before assigning camp_stop; the normal
+	# reward/event pool must already exclude the key for card IX.
+	assert_has(RunState.get_available_artifact_ids(true), "usurer_key")
+	assert_does_not_have(RunState.get_available_artifact_ids(), "usurer_key")
+	var offered := false
+	for gold in range(RunState.ARTIFACT_PATHS.size()):
+		RunState.gold = gold
+		var stop := STOPS.open(RunState, STOPS.SHOP_SLOT)
+		if stop.stock.has("relic/usurer_key"):
+			offered = true
+			RunState.camp_stop = stop
+			break
+	assert_true(offered, "Key remains eligible in authored merchant stock")
+	RunState.gold = 200
+	assert_true(STOPS.apply(RunState, "relic/usurer_key"))
+	assert_eq(STOPS.price(RunState, "relic/iron_rosary"), 40)
+	assert_true(STOPS.apply(RunState, "leave"))
+	assert_true(RunState.has_artifact("usurer_key"), "Owned relic is never deleted")
+	RunState.remove_artifact("usurer_key")
+	assert_does_not_have(RunState.get_available_artifact_ids(), "usurer_key")
+	RunState.cards_resolved = 9
+	assert_does_not_have(RunState.get_available_artifact_ids(true), "usurer_key")
+
+
 func test_knight_spurs_and_execution_threshold() -> void:
 	var knight := _unit("knight", 0, Vector2(300, 325))
 	var guard := _unit("crypt_guard", 1, Vector2(330, 325))
