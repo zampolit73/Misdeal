@@ -1,3 +1,8 @@
+## 2026-12-03 — Blood Ledger Visual Pilot: clear tabletop
+
+- Remove the Table receipt and relic sprite. A real blood-branch relic temporarily tints only the existing Relics metric; an accepted next card clears it immediately.
+- Name the actual reward in the existing cinematic caption at the page-stain beat. Skip uses the original button and Esc. Other branches, card previews, reward values and saves are unchanged.
+
 ## 2026-12-03 — Blood Ledger Visual Pilot
 
 - Blood Ledger only: price-before-reward card hierarchy, readable per-hero max HP, quieter stage and chrome. Keep approved card art/material and lift.

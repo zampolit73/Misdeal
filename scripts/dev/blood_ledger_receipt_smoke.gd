@@ -4,7 +4,7 @@ extends SceneTree
 const SAVE_PATH := "res://scripts/core/run_save_service.gd"
 const TABLE := "res://scenes/table/table.tscn"
 const CATALOG := preload("res://scripts/travel/travel_catalog.gd")
-const RECEIPT := preload("res://scripts/table/blood_ledger_receipt.gd")
+const HUD_PATH := "res://scripts/ui/hud_visual_v2.gd"
 const MERCHANT := preload("res://scripts/travel/cinematic_v5/merchant_v5.gd")
 const BUILD := preload("res://scripts/ui/run_build_feedback.gd")
 const EVENT := "res://scenes/event/act_choice.tscn"
@@ -44,6 +44,7 @@ func _run() -> void:
 		push_error("Blood Ledger smoke timed out.")
 		quit(1)
 	)
+	var ledger_mark: StringName = load(HUD_PATH).LEDGER_RELIC_MARK
 	var save: RefCounted = load(SAVE_PATH).instance()
 	save.path = "user://qa_blood_ledger_%d.json" % OS.get_process_id()
 	var state := root.get_node("RunState")
@@ -69,7 +70,7 @@ func _run() -> void:
 		assert((blood.get_node("Copy/Outcome") as Label).text == "Случайная реликвия")
 		assert(cost.text.split("\n").size() == hp_before.size())
 		assert((blood.get_node("Copy/Outcome") as Label).position.y > cost.position.y + cost.size.y)
-		assert(not root.has_meta(RECEIPT.TRANSFER))
+		assert(not root.has_meta(ledger_mark))
 		if mode == "relic":
 			await _capture("01-choice.webp")
 		var choice := leave if mode == "leave" else blood
@@ -80,7 +81,7 @@ func _run() -> void:
 		var persisted: Dictionary = save.read_slot(state)
 		assert(not persisted.is_empty() and persisted.scene == TABLE and persisted.state == snapshot.state)
 		assert(state.cards_resolved == 1)
-		assert(not root.has_meta(RECEIPT.TRANSFER))
+		assert(not root.has_meta(ledger_mark))
 		var expected_gold := 100
 		assert(state.gold == expected_gold)
 		assert(state.artifact_ids.size() == (0 if mode == "leave" else 1))
@@ -105,38 +106,54 @@ func _run() -> void:
 				travel.update_frame()
 				assert(travel.merchant_v5.state_indices[0] == 2)
 				assert(travel.caption.text.contains("Книга приняла плату"))
+				var artifact := state.get_artifact(state.artifact_ids[0]) as ArtifactData
+				assert(travel.caption.text.contains(artifact.title))
 				assert(not travel.merchant_v5.glow.visible)
 				if mode == "relic":
 					await _capture("02-travel.webp")
-			travel.skip_button.pressed.emit()
-			travel.skip_button.pressed.emit()
+					travel.set_process(true)
+				else:
+					travel.elapsed = 0.75
+					travel.update_frame()
+					var escape := InputEventKey.new()
+					escape.keycode = KEY_ESCAPE
+					escape.pressed = true
+					travel._input(escape)
+					assert(travel.done)
+			else:
+				travel.skip_button.pressed.emit()
+				travel.skip_button.pressed.emit()
 		assert(await _wait_until(func() -> bool:
 			return current_scene != null and current_scene.scene_file_path == TABLE \
 				and not root.get_node("SceneTransition").get("_busy")
 		))
-		assert(not root.has_meta(RECEIPT.TRANSFER))
-		var note := current_scene.get_node_or_null("BloodLedgerReceipt") as Panel
-		assert((note == null) == (mode == "leave"))
-		if note != null:
-			var artifact := state.get_artifact(state.artifact_ids[0]) as ArtifactData
-			assert(note.mouse_filter == Control.MOUSE_FILTER_IGNORE)
-			assert(note.has_node("Relic"))
-			assert((note.get_node("Reward") as Label).text.contains(artifact.title))
-			var hp_after := BUILD.capture(state)
-			var hp_lines := (note.get_node("HP") as Label).text.split("\n")
-			assert(hp_lines.size() == hp_after.size())
-			for index in hp_lines.size():
-				var role: String = hp_after.keys()[index]
-				assert(hp_lines[index].ends_with(BUILD._value(hp_after[role].hp)))
-			if mode == "relic" and not evidence_dir.is_empty():
-				await create_timer(0.25).timeout
-				await _capture("03-table.webp")
+		assert(not root.has_meta(ledger_mark))
+		var table := current_scene
+		assert(not table.has_node("BloodLedgerReceipt"))
+		var number := table.get_node("HudPanel/MetricValue4") as Label
+		assert(number.text == str(state.artifact_ids.size()))
+		assert((number.self_modulate != Color.WHITE) == (mode != "leave"))
 		assert(state.cards_resolved == 1 and state.gold == expected_gold)
+		if mode == "relic":
+			await _capture("03-table.webp")
+			assert(await _wait_until(func() -> bool: return table.can_open_table_modal()))
+			var next := table.get_node("Cards/BonePatrolCard") as Button
+			assert(next.visible and not next.disabled)
+			var next_id := String(next.get_meta("card_id"))
+			next.pressed.emit()
+			assert(number.self_modulate == Color.WHITE)
+			assert(state.active_card_id == next_id)
+			assert(await _wait_until(func() -> bool:
+				return current_scene != null and current_scene.scene_file_path != TABLE and not root.get_node("SceneTransition").get("_busy")
+			))
+		elif mode == "no_travel":
+			assert(await _wait_until(func() -> bool: return number.self_modulate == Color.WHITE))
 		assert(save.apply_slot(state, persisted))
 		assert(change_scene_to_file(TABLE) == OK)
 		await process_frame
 		await process_frame
 		assert(current_scene.scene_file_path == TABLE and not current_scene.has_node("BloodLedgerReceipt"))
+		assert((current_scene.get_node("HudPanel/MetricValue4") as Label).self_modulate == Color.WHITE)
 		print("BLOOD_LEDGER_PILOT_PASS: " + mode)
 	CATALOG.enabled = true
 	DirAccess.remove_absolute(save.path)

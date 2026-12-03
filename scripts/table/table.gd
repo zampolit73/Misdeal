@@ -14,7 +14,6 @@ const CARD_DS3_SKIN := preload("res://scripts/ui/card_ds3_skin.gd")
 const CARD_LORE_INSPECT_SCENE := preload("res://scenes/table/card_lore_inspect.tscn")
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
 const CARD_LIFT := preload("res://scripts/table/table_card_lift.gd")
-const LEDGER_RECEIPT := preload("res://scripts/table/blood_ledger_receipt.gd")
 const NAVIGATION := preload("res://scripts/table/table_navigation_v5.gd")
 
 const LEFT_CARD_POSITION := TABLE_OFFER_SKIN.LEFT_CARD_POSITION
@@ -64,6 +63,8 @@ var wizard_reaction_tween: Tween
 var card_lore_inspect: Control
 var archive_button: Button
 var _table_modal: Control
+var _ledger_relic_pulse: Tween
+var _ledger_relic_labels: Array[Label] = []
 
 func _ready() -> void:
 	if RunState.is_run_complete():
@@ -115,7 +116,33 @@ func _ready() -> void:
 		stop.finished.connect(_resume_after_camp_stop)
 	else:
 		_refresh_table()
-	LEDGER_RECEIPT.consume(self)
+	_show_ledger_relic_mark()
+
+func _show_ledger_relic_mark() -> void:
+	var root := get_tree().root
+	if not root.has_meta(HUD.LEDGER_RELIC_MARK):
+		return
+	root.remove_meta(HUD.LEDGER_RELIC_MARK)
+	var panel := $HudPanel
+	for prefix in ["MetricName", "MetricValue"]:
+		var label := panel.get_node_or_null("%s%d" % [prefix, HUD.TABLE_RELIC_METRIC]) as Label
+		if label != null:
+			_ledger_relic_labels.append(label)
+	if _ledger_relic_labels.is_empty():
+		return
+	_ledger_relic_pulse = create_tween().set_parallel(true)
+	for label in _ledger_relic_labels:
+		label.self_modulate = Color(1.28, 1.15, 0.76)
+		_ledger_relic_pulse.tween_property(label, "self_modulate", Color.WHITE, 0.72).set_delay(1.35)
+	_ledger_relic_pulse.finished.connect(_clear_ledger_relic_mark)
+
+func _clear_ledger_relic_mark() -> void:
+	if _ledger_relic_pulse != null and _ledger_relic_pulse.is_running():
+		_ledger_relic_pulse.kill()
+	_ledger_relic_pulse = null
+	for label in _ledger_relic_labels:
+		label.self_modulate = Color.WHITE
+	_ledger_relic_labels.clear()
 
 func _resume_after_camp_stop(message: String) -> void:
 	cards_root.show()
@@ -553,6 +580,7 @@ func _on_offer_button_pressed(button: Button) -> void:
 	if RunState.is_card_held(card.card_id):
 		_set_wizard_line("«Нет-нет. Эту карту ты попросил придержать. Выбирай другую.»")
 		return
+	_clear_ledger_relic_mark()
 	_choose_card(card)
 
 func _on_offer_button_mouse_entered(button: Button) -> void:

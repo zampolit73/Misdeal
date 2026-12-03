@@ -25,6 +25,8 @@ const BATTLE_WIZARD := Rect2(350, 83, 580, 46)
 const BATTLE_WIZARD_COPY := Rect2(360, 100, 560, 29)
 const HEADER_SHADE := Rect2(0, 0, 1280, 236)
 const ENGRAVING := Color("cba471")
+const LEDGER_RELIC_MARK := &"blood_ledger_relic_mark"
+const TABLE_RELIC_METRIC := 4
 const METRIC_NAMES := ["КАРТА", "ЗОЛОТО", "ОТРЯД", "РАЗВИТИЕ", "РЕЛИКВИИ"]
 
 static var _bold: SystemFont

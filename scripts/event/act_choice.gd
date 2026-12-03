@@ -13,7 +13,7 @@ const ARTIFACT_ART_CATALOG := preload("res://scripts/ui/artifact_art_catalog.gd"
 const APPROVED_EVENT_CHOICE_ART := preload("res://scripts/ui/approved_event_choice_art.gd")
 const CHOICE_VIEW := preload("res://scripts/ui/event_choice_presentation.gd")
 const CHOICE_COPY := preload("res://scripts/event/event_choice_copy.gd")
-const LEDGER_RECEIPT := preload("res://scripts/table/blood_ledger_receipt.gd")
+const HUD := preload("res://scripts/ui/hud_visual_v2.gd")
 const LOST_PURSE_GOLD := {"safe": 15, "greedy": 35, "all_in": 55}
 const LOST_PURSE_HP_COST := {"greedy": -10.0, "all_in": -25.0}
 const EVENT_SCENE_ART_PATHS := {
@@ -67,7 +67,7 @@ var _entry_hp := 0.0
 var _entry_relics := 0
 var _entry_build: Dictionary
 var _ledger_reward := ""
-var _ledger_artifact := ""
+var _ledger_relic_found := false
 var choice_view: CHOICE_VIEW
 
 func _ready() -> void:
@@ -1286,7 +1286,7 @@ func _resolve_blood_ledger(choice: String) -> void:
 					_finish("Книга забирает кровь и переписывает героя. %s" % _ledger_reward)
 			else:
 				var artifact := RunState.get_artifact(artifact_id)
-				_ledger_artifact = artifact_id
+				_ledger_relic_found = true
 				_ledger_reward = "Реликвия: %s" % artifact.title
 				_finish("Книга забирает кровь и выдаёт реликвию: %s." % artifact.title)
 		"erase":
@@ -1615,6 +1615,8 @@ func _finish(message: String, batch_03_action: String = "") -> void:
 	travel_context = preload("res://scripts/travel/travel_catalog.gd").context_for(
 		active_card.card_id, RunState.get_event_outcome(active_card.card_id),
 		RunState.party_roles, active_card.wizard_line, false, presentation)
+	if not travel_context.is_empty() and not _ledger_reward.is_empty():
+		travel_context["blood_ledger_finding"] = _ledger_reward
 	resolved = true
 	_disable_choices()
 	_record_castle_memory_for_event()
@@ -1655,17 +1657,8 @@ func _return_to_table() -> void:
 		return
 	returning = true
 	continue_button.disabled = true
-	if not _ledger_reward.is_empty():
-		var before := _entry_build
-		var after := BUILD_FEEDBACK.capture(RunState)
-		var hp_rows := PackedStringArray()
-		for role in before:
-			if after.has(role):
-				hp_rows.append("%s: %s → %s" % [after[role].unit_name,
-					BUILD_FEEDBACK._value(before[role].hp), BUILD_FEEDBACK._value(after[role].hp)])
-		get_tree().root.set_meta(LEDGER_RECEIPT.TRANSFER, {
-			"reward": _ledger_reward, "artifact": _ledger_artifact, "hp": hp_rows,
-		})
+	if _ledger_relic_found:
+		get_tree().root.set_meta(HUD.LEDGER_RELIC_MARK, true)
 	SCENE_ROUTER.after_resolution(self, travel_context)
 
 func _configure_final_five() -> void:
