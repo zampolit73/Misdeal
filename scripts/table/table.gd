@@ -13,7 +13,7 @@ const TABLE_OFFER_SKIN := preload("res://scripts/table/table_offer_skin.gd")
 const CARD_DS3_SKIN := preload("res://scripts/ui/card_ds3_skin.gd")
 const CARD_LORE_INSPECT_SCENE := preload("res://scenes/table/card_lore_inspect.tscn")
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
-const CARD_MOTION := preload("res://scripts/ui/ui_motion.gd")
+const CARD_LIFT := preload("res://scripts/table/table_card_lift.gd")
 const NAVIGATION := preload("res://scripts/table/table_navigation_v5.gd")
 
 const LEFT_CARD_POSITION := TABLE_OFFER_SKIN.LEFT_CARD_POSITION
@@ -139,6 +139,11 @@ func _apply_ui_kit() -> void:
 
 	for button in offer_buttons:
 		TABLE_OFFER_SKIN.prepare(button)
+		var lift := CARD_LIFT.new()
+		lift.name = "TableCardLift"
+		button.add_child(lift)
+		lift.setup(button)
+		button.set_meta("table_card_lift", lift)
 
 	MISDEAL_UI_KIT.apply_panel(wager_panel, MISDEAL_UI_KIT.BRONZE, true)
 	MISDEAL_UI_KIT.apply_panel(wager_risk_panel, MISDEAL_UI_KIT.EMBER, false)
@@ -179,6 +184,8 @@ func can_open_table_modal() -> bool:
 
 func mount_table_modal(modal: Control, focus_return: Control) -> void:
 	# The overlay opts in to input while all underlying controls retain their state.
+	for button in offer_buttons:
+		_restore_card_pose_immediate(button)
 	_table_modal = modal
 	var previous_focus := get_viewport().gui_get_focus_owner()
 	if previous_focus == null:
@@ -331,6 +338,7 @@ func _refresh_table(show_memory: bool = true) -> void:
 			continue
 
 		button.visible = true
+		_card_lift(button).reset()
 		_setup_offer_button(button, offers[index])
 
 	_layout_offer_cards(offers.size())
@@ -726,92 +734,57 @@ func _finish_deal_animation(duration: float) -> void:
 
 func _on_offer_button_gui_input(event: InputEvent, button: Button) -> void:
 	if event is InputEventMouseMotion and button.is_hovered() and not button.is_pressed() and can_open_table_modal():
-		_animate_offer_lean(button, _offer_pointer_tilt(button))
+		if _card_lift(button).mode != 1:
+			_animate_card_hover(button, true)
+		else:
+			_animate_offer_lean(button, CARD_LIFT.pointer(button))
 
 
 func _on_offer_button_down(button: Button) -> void:
 	if button.disabled or not can_open_table_modal() or not card_rest_positions.has(button.name):
 		return
-	_kill_card_motion(button)
-	var rest_position: Vector2 = card_rest_positions[button.name]
-	var rest_rotation := float(card_rest_rotations.get(button.name, 0.0))
-	button.z_index = 20
-	_offer_shadow(button, false, true)
-	var tween := button.create_tween()
-	card_motion_tweens[button.name] = tween
-	tween.set_parallel(true)
-	tween.tween_property(button, "position", rest_position + Vector2(0.0, -6.0), 0.08).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tween.tween_property(button, "rotation", rest_rotation, 0.08)
-	tween.tween_property(button, "scale", Vector2(1.004, 1.004), 0.08).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_card_lift(button).pose(-1)
 
 
 func _on_offer_button_up(button: Button) -> void:
-	if not selection_locked and not deal_in_progress:
+	if can_open_table_modal():
 		_animate_card_hover(button, button.is_hovered() or button.has_focus())
 
 
 func _on_offer_button_focus_entered(button: Button) -> void:
-	if not selection_locked and not deal_in_progress:
+	if can_open_table_modal():
 		_animate_card_hover(button, true)
 
 
 func _on_offer_button_focus_exited(button: Button) -> void:
-	if not selection_locked and not deal_in_progress:
+	if can_open_table_modal():
 		_animate_card_hover(button, button.is_hovered())
 
 
-func _offer_pointer_tilt(button: Button) -> float:
-	var ratio := clampf(button.get_local_mouse_position().x / maxf(1.0, button.size.x), 0.0, 1.0)
-	return (ratio - 0.5) * UNIFIED.PHYSICAL_TILT_MAX * 2.0
+func _card_lift(button: Button) -> Node:
+	return button.get_node("TableCardLift")
 
 
-# Separate lean from the deal/height/scale tween so mouse movement never
-# resets the authored lift. Keep the Table's existing card transforms.
-func _animate_offer_lean(button: Button, tilt: float, force: bool = false) -> void:
-	if not card_rest_positions.has(button.name):
-		return
-	if not force and absf(tilt - float(button.get_meta("table_last_tilt", 99.0))) <= 0.0015:
-		return
-	button.set_meta("table_last_tilt", tilt)
-	var rest_rotation := float(card_rest_rotations.get(button.name, 0.0))
-	var tween := CARD_MOTION.replace_tween(button, &"table_offer_lean")
-	tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tween.tween_property(button, "rotation", rest_rotation + tilt, UNIFIED.PHYSICAL_TILT_TIME)
-
-
-func _offer_shadow(button: Button, raised: bool, held: bool = false, immediate: bool = false) -> void:
-	var frame := button.get_node_or_null("DS3CardFrame") as TextureRect
-	if frame != null:
-		UNIFIED.set_card_shadow(frame, raised, held, immediate)
+func _animate_offer_lean(button: Button, point: Vector2) -> void:
+	_card_lift(button).lean(point)
 
 
 func _animate_card_hover(button: Button, raised: bool) -> void:
-	if not card_rest_positions.has(button.name):
+	if not card_rest_positions.has(button.name) or not can_open_table_modal() or button.disabled:
 		return
 	if raised and button.is_pressed():
 		_on_offer_button_down(button)
 		return
-	_kill_card_motion(button)
-	var rest_position: Vector2 = card_rest_positions[button.name]
-	var tilt := _offer_pointer_tilt(button) if raised and button.is_hovered() else 0.0
-	_animate_offer_lean(button, tilt, true)
-	_offer_shadow(button, raised)
-	var tween := button.create_tween()
-	card_motion_tweens[button.name] = tween
-	tween.set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	if raised:
-		button.z_index = 20
-		tween.tween_property(button, "position", rest_position + Vector2(0.0, -10.0), 0.16)
-		tween.tween_property(button, "scale", Vector2.ONE * UNIFIED.PHYSICAL_HOVER_SCALE, 0.16)
-	else:
-		button.z_index = 2
-		tween.tween_property(button, "position", rest_position, 0.16)
-		tween.tween_property(button, "scale", Vector2.ONE, 0.16)
+	var point := CARD_LIFT.pointer(button) if raised and button.is_hovered() else Vector2.ZERO
+	var lift := _card_lift(button)
+	var target := 1 if raised else 0
+	if lift.mode != target:
+		_play_table_audio("lift" if raised else "lay")
+	lift.pose(target, point)
 
 
 func _restore_card_pose_immediate(button: Button) -> void:
 	_kill_card_motion(button)
-	_offer_shadow(button, false, false, true)
 	if card_rest_positions.has(button.name):
 		button.position = card_rest_positions[button.name]
 		button.rotation = float(card_rest_rotations.get(button.name, 0.0))
@@ -819,15 +792,16 @@ func _restore_card_pose_immediate(button: Button) -> void:
 	button.modulate = Color.WHITE
 	button.z_index = 2
 
+
 func _kill_card_motion(button: Button) -> void:
-	CARD_MOTION.stop(button, &"table_offer_lean")
-	button.remove_meta("table_last_tilt")
+	_card_lift(button).reset()
 	var tween_value = card_motion_tweens.get(button.name)
 	if tween_value is Tween:
 		var tween := tween_value as Tween
 		if tween.is_valid():
 			tween.kill()
 	card_motion_tweens.erase(button.name)
+
 
 func _pulse_wizard_reaction(kind: String = "attention") -> void:
 	if wizard_backdrop == null:
@@ -1184,6 +1158,7 @@ func _animate_card_choice(chosen_card_id: String) -> void:
 
 func _disable_offer_buttons() -> void:
 	for button in offer_buttons:
+		_card_lift(button).reset()
 		button.disabled = true
 		if button.has_meta("unified_refresh"):
 			button.get_meta("unified_refresh").call()

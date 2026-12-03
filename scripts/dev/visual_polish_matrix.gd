@@ -24,7 +24,11 @@ func _run() -> void:
 	root.size = viewport_size
 	state = root.get_node("RunState")
 	var planned := 0
-	for kind in ["main", "intro_open", "intro_end", "class_idle", "class_knight", "class_ranger", "class_mage", "table_two", "table_hover", "table_one", "table_held", "camp_rest_iv", "camp_rest_xii", "dossier_knight", "dossier_ranger", "dossier_mage", "dossier_lost", "fate_0", "fate_4", "fate_8", "fate_12", "fate_final", "reward_major_upgrade", "reward_bonus_upgrade", "reward_normal_loot", "reward_death_wager", "reward_elite_artifact", "reward_details", "upgrade_knight", "upgrade_ranger", "upgrade_mage", "event_moon_seal", "event_resolved", "event_blood_ledger", "event_chained_prisoner", "event_bone_tax", "event_unsent_letters", "event_last_signal", "event_banner_seamstress", "event_curse_forge", "shop_poor", "shop_rich", "shop_bought", "well_poor", "well_rich", "well_selected", "well_alternative", "end_victory", "end_defeat", "end_full", "battle_solo", "battle_duo", "battle_trio", "battle_orders4", "battle_orders5", "battle_wave"]:
+	var kinds := ["main", "intro_open", "intro_end", "class_idle", "class_knight", "class_ranger", "class_mage", "table_two", "table_hover", "table_one", "table_held", "camp_rest_iv", "camp_rest_xii", "dossier_knight", "dossier_ranger", "dossier_mage", "dossier_lost", "fate_0", "fate_4", "fate_8", "fate_12", "fate_final", "reward_major_upgrade", "reward_bonus_upgrade", "reward_normal_loot", "reward_death_wager", "reward_elite_artifact", "reward_details", "upgrade_knight", "upgrade_ranger", "upgrade_mage", "event_moon_seal", "event_resolved", "event_blood_ledger", "event_chained_prisoner", "event_bone_tax", "event_unsent_letters", "event_last_signal", "event_banner_seamstress", "event_curse_forge", "shop_poor", "shop_rich", "shop_bought", "well_poor", "well_rich", "well_selected", "well_alternative", "end_victory", "end_defeat", "end_full", "battle_solo", "battle_duo", "battle_trio", "battle_orders4", "battle_orders5", "battle_wave"]
+	# The two extra states are opt-in to keep the full matrix contract at 61.
+	if args.size() == 3:
+		kinds.append_array(["table_hover_tilt", "table_press"])
+	for kind in kinds:
 		if args.size() == 3 and kind not in args[2].split(","):
 			continue
 		planned += 1 + (4 if kind == "battle_trio" else (1 if kind == "end_full" else 0))
@@ -140,7 +144,13 @@ func _fixture(kind: String) -> void:
 		scene.call("_select_role", kind.trim_prefix("class_"))
 	elif kind.begins_with("dossier_"):
 		scene.call("_select_role", "mage" if kind == "dossier_lost" else kind.trim_prefix("dossier_"), false)
-	elif kind == "table_hover": scene.get_node("Cards/BonePatrolCard").mouse_entered.emit()
+	elif kind in ["table_hover", "table_hover_tilt", "table_press"]:
+		var card: Button = scene.get_node("Cards/GraveyardCard" if kind == "table_hover_tilt" else "Cards/BonePatrolCard")
+		card.mouse_entered.emit()
+		scene._animate_offer_lean(card, Vector2(0.85, 0.65) if kind == "table_hover_tilt" else Vector2(-0.45, -0.35))
+		if kind == "table_press":
+			await create_timer(0.24).timeout
+			card.button_down.emit()
 	elif kind == "table_held": scene.get_node("Cards/HoldAButton").pressed.emit()
 	elif kind == "event_resolved": scene.get_node("Panel/Choices/ChoiceA").pressed.emit()
 	elif kind == "reward_details":

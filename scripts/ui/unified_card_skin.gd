@@ -299,7 +299,7 @@ static func shade_frame(frame: TextureRect, brightness: float, raised: bool = fa
 		edge.visible = brightness > 1.01 and frame.texture == FRAME
 	# When the card has a physical pose controller, that alone drives its
 	# shadow. A focus/selection ink refresh must not cancel a held pose.
-	if not frame.get_parent().has_meta("physical_layers"):
+	if not frame.get_parent().has_meta("physical_layers") and not frame.get_parent().has_meta("table_card_lift"):
 		set_card_shadow(frame, raised)
 
 static func prepare_physical_layers(button: Button, node_names: Array) -> Array:

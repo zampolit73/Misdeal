@@ -1,3 +1,7 @@
+## Physical Cards C · Table lift pilot 1.6 (3 декабря 2026)
+
+Игрок принял material 1.5, но попросил ощущение подъёма. Согласован ограниченный пилот на основном Table, не замена материала или перенос на все карты. Live card face projective X/Y rotation through original runtime vertex shader, 24 px elevation, independent lean, shadow on stationary table plane, press contact; maintain native Button coordinates, direct child live copy/inspect/actions, restore original materials before authored deal/hold/choice and overlays. Table's existing UI audio bus carries original, quiet, rate-limited lift/lay. No 3D scene migration, copied artwork, external dependencies or new media. Native visual/player acceptance required before rollout.
+
 ## Physical Cards C · material depth 1.5 (3 декабря 2026)
 
 По запросу игрока углубляем физическое ощущение, не меняем одобренный bronze face, пропорции, illustration IDs, copy или игровые действия. В 2D выделять срез реального alpha-контура тремя тёплыми слоями, а не отдельной декоративной рамкой. Runtime маски общие и создаются из копии текстуры. Hover/press меняют видимую толщину согласованно с тенью; независимый lean, прежние скрытые лица, стабильные hitboxes shared choice cards и authored Table deal сохраняются. Native acceptance по фактическим кадрам остаётся обязательной; без перехода на 3D и новых ассетов в этом pass.

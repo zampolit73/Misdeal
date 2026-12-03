@@ -119,8 +119,8 @@ func _verify() -> void:
 		return
 
 	await create_timer(1.0).timeout
-	# Physical Cards C: Table cards rise, compress on press and return to their
-	# authored deal pose without changing the two-offer contract.
+	# Physical Cards C 1.6 uses a projective visual plane on the ORIGINAL
+	# live nodes; the authoritative button stays stationary.
 	var physical_card: Button = cards[0]
 	var home_position: Vector2 = physical_card.position
 	var home_rotation: float = physical_card.rotation
@@ -129,35 +129,69 @@ func _verify() -> void:
 	var rest_shadow := stock_style.shadow_size
 	var cut := physical_card.get_node("DS3CardFrame/PaperCut/EndGrain") as TextureRect
 	var rest_cut := cut.position
-	if not cut.is_visible_in_tree() or rest_cut.x <= 0.0 or rest_cut.y <= 0.0:
+	var lift = physical_card.get_node("TableCardLift")
+	var art := physical_card.get_node("Art") as TextureRect
+	var title := physical_card.get_node("Title") as Label
+	var initial_art_material := art.material
+	if not cut.is_visible_in_tree() or rest_cut.x <= 0.0 or rest_cut.y <= 0.0 or lift.cast_shadow.visible:
 		_fail("Physical Cards C stock cut missing at rest")
 		return
 	physical_card.mouse_entered.emit()
-	var lift_tween: Tween = table.card_motion_tweens[physical_card.name]
+	var lift_tween: Tween = lift._elevation_tween
+	var audio: Node = table.table_audio
+	var touch_time := int(audio._last_played_ms.get("card_touch", -1))
+	var lift_sound := audio._streams.get("lift") as AudioStreamWAV
+	var lay_sound := audio._streams.get("lay") as AudioStreamWAV
+	if touch_time < 0 or lift_sound == null or lay_sound == null or lift_sound.get_length() > 0.13 or lay_sound.get_length() > 0.13:
+		_fail("Pilot tactile cues missing or too long")
+		return
 	for i in 8:
-		table._animate_offer_lean(physical_card, lerpf(-0.026, 0.026, float(i) / 7.0))
-		if table.card_motion_tweens[physical_card.name] != lift_tween:
+		table._animate_offer_lean(physical_card, Vector2(lerpf(-1.0, 1.0, float(i) / 7.0), 0.6))
+		if lift._elevation_tween != lift_tween:
 			_fail("Pointer motion restarted Table elevation")
 			return
-		await create_timer(0.025).timeout
-	if physical_card.z_index != 20 or physical_card.position.y > home_position.y - 7.0 or physical_card.scale.x < 1.01 or stock_style.shadow_size <= rest_shadow or cut.position.y <= rest_cut.y:
-		_fail("Physical Cards C hover lift/scale/shadow did not engage")
+		await create_timer(0.04).timeout
+	await create_timer(0.14).timeout
+	if int(audio._last_played_ms.get("card_touch", -1)) != touch_time:
+		_fail("Pointer movement replayed tactile sound")
+		return
+	if physical_card.z_index != 20 or physical_card.position != home_position or physical_card.rotation != home_rotation or physical_card.scale != Vector2.ONE:
+		_fail("Pilot moved the real Button hitbox")
+		return
+	if not is_equal_approx(float(lift.projection.get_shader_parameter("height_px")), 24.0) or absf(lift.angles.x) < 0.05 or absf(lift.angles.y) < 0.10:
+		_fail("Pilot did not reach the independent X/Y perspective and lift")
+		return
+	if art.material != lift.projection or title.material != lift.projection or not lift.cast_shadow.visible or stock.visible or lift.cast_shadow.get_parent() != physical_card.get_parent():
+		_fail("Pilot must project live art and text together with separate table shadow")
+		return
+	if lift.cast_shadow.position.y <= home_position.y + 10.0 or lift.cast_style.shadow_size < 20 or cut.position.y <= rest_cut.y:
+		_fail("Pilot cast shadow must stay below the card with soft spread")
 		return
 	physical_card.button_down.emit()
-	await create_timer(0.12).timeout
-	if not is_equal_approx(physical_card.scale.x, 1.004) or not is_equal_approx(physical_card.position.y, home_position.y - 6.0) or stock_style.shadow_size >= rest_shadow or cut.position.y >= rest_cut.y or cut.position.y <= 0.0:
-		_fail("Physical Cards C press did not compress the card/shadow")
+	await create_timer(0.14).timeout
+	if not is_equal_approx(float(lift.projection.get_shader_parameter("height_px")), -2.0) or not lift.angles.is_zero_approx() or lift.cast_style.shadow_size > 4 or cut.position.y >= rest_cut.y or cut.position.y <= 0.0:
+		_fail("Pilot press did not return to contact")
 		return
 	physical_card.button_up.emit()
-	await create_timer(0.20).timeout
+	await create_timer(0.22).timeout
 	physical_card.mouse_exited.emit()
-	await create_timer(0.20).timeout
-	if physical_card.position != home_position or physical_card.rotation != home_rotation or physical_card.scale != Vector2.ONE or physical_card.z_index != 2 or stock_style.shadow_size != rest_shadow or cut.position != rest_cut:
-		_fail("Physical Cards C did not restore the original Table pose")
+	await create_timer(0.24).timeout
+	if physical_card.position != home_position or physical_card.rotation != home_rotation or physical_card.scale != Vector2.ONE or physical_card.z_index != 2 or stock_style.shadow_size != rest_shadow or cut.position != rest_cut or lift.cast_shadow.visible or not stock.visible or art.material != initial_art_material:
+		_fail("Pilot did not restore original Table pose and materials")
+		return
+	# A second offer can independently lift, and modal opening must reset it.
+	var other := cards[1] as Button
+	other.mouse_entered.emit()
+	await create_timer(0.22).timeout
+	if other.get_node("TableCardLift").elevation < 0.95:
+		_fail("Second offer lacks pilot")
 		return
 	var save = (load("res://scripts/core/run_save_service.gd") as Script).instance()
 	var before: Dictionary = save.snapshot(state).state
 	table.archive_button.pressed.emit()
+	if other.get_node("TableCardLift").cast_shadow.visible or other.get_node("Art").material != null:
+		_fail("Modal must reset lifted card and shadow")
+		return
 	if not table.has_table_modal() or not table._table_modal.opens_over_table:
 		_fail("Archive must open over the live table")
 		return

@@ -1,3 +1,9 @@
+## 2026-12-03 — Physical Cards C 1.6 / Table lift pilot
+
+- Preserve accepted 1.5 bronze-face material. Main Table offers use a shared projective X/Y pose of live printed nodes, 24 px lift, independent soft stationary cast shadow, matte edge light and contact press.
+- Preserve native input rectangles, dealing, Hold, inspect, selection/discard and modal return with original materials restored. Add quiet procedural lift/lay on existing UI bus with shared cooldown.
+- Godot 4.7.2: 47/47 GUT (3414), D274/D289/D315/D316 PASS, II 1859/1859. Native matrix opt-in captures both raised angles and pressed state (20 targeted frames); framebuffer/audio/player approval pending before shared rollout.
+
 ## 2026-12-03 — Physical Cards C 1.5 / material depth
 
 - Keep the exact player-supplied bronze face. Add a visible three-ply paper cut following its actual alpha silhouette, with upper/left focus light instead of a second frame.
