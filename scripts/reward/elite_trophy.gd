@@ -84,8 +84,8 @@ func _build_slot(slot: Dictionary, index: int, id: String, empty_cache_art: Text
 	card.name = "Option%d" % index
 	var preview := FEEDBACK.preview(RunState, id) if item != null else {}
 	_previews.append(preview)
-	card.tooltip_text = FEEDBACK.tooltip(preview) if not preview.is_empty() else title + "\n" + description
-	card.accessibility_description = card.tooltip_text
+	card.accessibility_description = FEEDBACK.tooltip(preview) if not preview.is_empty() else title + "\n" + description
+	card.tooltip_text = ""
 	_cards.append(card)
 	var extent := area.size
 	var frame := UNIFIED.mount(card, Rect2(Vector2.ZERO, extent), 0.45, "UnifiedCardFrame", true)

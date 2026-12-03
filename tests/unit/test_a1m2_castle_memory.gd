@@ -186,7 +186,7 @@ func test_bone_tax_gold_price_matches_physical_card_and_payment() -> void:
 	RunState.gold = 20
 	var event := _event("bone_tax")
 	var btn := event.get_node("Panel/Choices/ChoiceA") as Button
-	assert_true(btn.tooltip_text.contains("20 ЗОЛОТА"))
+	assert_true(btn.accessibility_description.contains("20 ЗОЛОТА"))
 	assert_false(btn.disabled)
 	event.call("_resolve_bone_tax", "gold")
 	assert_eq(RunState.gold, 0)
@@ -197,7 +197,7 @@ func test_bone_tax_without_evidence_stays_25_and_blood_is_unchanged() -> void:
 	RunState.gold = 24
 	var event := _event("bone_tax")
 	var btn := event.get_node("Panel/Choices/ChoiceA") as Button
-	assert_true(btn.tooltip_text.contains("25 ЗОЛОТА"))
+	assert_true(btn.accessibility_description.contains("25 ЗОЛОТА"))
 	assert_true(btn.disabled)
 	event.call("_resolve_bone_tax", "gold")
 	assert_eq(RunState.gold, 24)
@@ -214,7 +214,7 @@ func test_last_camp_discount_recruits_knight_without_new_scar() -> void:
 	RunState.gold = 30
 	var event := _event("last_camp")
 	var btn := event.get_node("Panel/Choices/ChoiceB") as Button
-	assert_true(btn.tooltip_text.contains("30"))
+	assert_true(btn.accessibility_description.contains("30"))
 	assert_false(btn.disabled)
 	event.call("_resolve_last_camp", "recruit_gold")
 	assert_eq(RunState.gold, 0)
@@ -228,7 +228,7 @@ func test_last_camp_without_route_preserves_healer_35_and_threshold() -> void:
 	RunState.gold = 34
 	var event := _event("last_camp")
 	var btn := event.get_node("Panel/Choices/ChoiceB") as Button
-	assert_true(btn.tooltip_text.contains("35"))
+	assert_true(btn.accessibility_description.contains("35"))
 	assert_true(btn.disabled)
 	event.call("_resolve_last_camp", "recruit_gold")
 	assert_eq(RunState.gold, 34)

@@ -169,7 +169,8 @@ func test_ledger_gold_path_applies_conditional_price_with_real_upgrade() -> void
 	RunState.gold = 35
 	var event := _event("blood_ledger")
 	var button := event.get_node("Panel/Choices/ChoiceA") as Button
-	assert_true(button.tooltip_text.contains("35"))
+	assert_true(button.accessibility_description.contains("35"))
+	assert_eq(button.tooltip_text, "")
 	assert_false(button.disabled)
 	event.call("_resolve_blood_ledger", "gold")
 	assert_eq(RunState.gold, 0)
@@ -181,7 +182,7 @@ func test_ledger_price_and_affordability_match_without_evidence() -> void:
 	RunState.gold = 39
 	var event := _event("blood_ledger")
 	var button := event.get_node("Panel/Choices/ChoiceA") as Button
-	assert_true(button.tooltip_text.contains("40"))
+	assert_true(button.accessibility_description.contains("40"))
 	assert_true(button.disabled)
 	event.call("_resolve_blood_ledger", "gold")
 	assert_eq(RunState.gold, 39)

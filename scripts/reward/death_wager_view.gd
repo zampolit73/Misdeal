@@ -47,10 +47,10 @@ func _build_card(index: int, slot: Dictionary, offer: Dictionary, texture: Textu
 	var area := UI.rect(slot.hit_area)
 	var button := UI.hotspot(self, area, offer.title)
 	button.name = "Option%d" % index
-	button.tooltip_text = "%s\n\n%s" % [offer.title, offer.description]
+	button.accessibility_description = "%s\n\n%s" % [offer.title, offer.description]
 	if not preview.is_empty():
-		button.tooltip_text = FEEDBACK.tooltip(preview)
-	button.accessibility_description = button.tooltip_text
+		button.accessibility_description = FEEDBACK.tooltip(preview)
+	button.tooltip_text = ""
 	UNIFIED.blank_button(button)
 	_buttons.append(button)
 	var extent := area.size

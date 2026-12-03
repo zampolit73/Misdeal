@@ -102,7 +102,7 @@ border_color = Color(0.64, 0.28, 0.20, 1)
 shadow_color = Color(0, 0, 0, 0.72)
 shadow_size = 12
 
-[node name="Battle" type="Control"]
+[node name="Battle" type="Control" groups=["achievement_notice_blocker"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

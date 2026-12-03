@@ -50,7 +50,8 @@ func _build_card(slot: Dictionary, offer: Dictionary, _colors: Dictionary) -> Bu
 	var index := int(offer.index)
 	var button := UI.hotspot(self, area, offer.title)
 	button.name = "Option%d" % index
-	button.tooltip_text = offer.tooltip
+	button.accessibility_description = offer.tooltip
+	button.tooltip_text = ""
 	_buttons.append(button)
 
 	var extent := area.size

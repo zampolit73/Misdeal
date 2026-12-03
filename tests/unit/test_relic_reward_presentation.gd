@@ -112,14 +112,15 @@ func test_elite_preview_selection_is_read_only_then_one_claim_writes_table_check
 	trophy._cards[index].pressed.emit()
 	assert_eq(_snapshot(), before)
 	assert_string_contains(trophy._quote.text, "макс. HP")
-	assert_string_contains(trophy._cards[index].tooltip_text, "СВЯЗКА")
+	assert_string_contains(trophy._cards[index].accessibility_description, "СВЯЗКА")
+	assert_eq(trophy._cards[index].tooltip_text, "")
 	assert_eq(trophy._cards[index].get_node("Kind").text, "РЕЛИКВИЯ · РЫЦАРЬ")
 	var detail := InputEventKey.new()
 	detail.keycode = KEY_F
 	detail.pressed = true
 	trophy._cards[index].gui_input.emit(detail)
 	assert_not_null(reward._details)
-	assert_eq(reward._details.lore_body.text, trophy._cards[index].tooltip_text)
+	assert_eq(reward._details.lore_body.text, trophy._cards[index].accessibility_description)
 	trophy._confirm.pressed.emit()
 	assert_eq(_snapshot(), before)
 	reward._details.close()

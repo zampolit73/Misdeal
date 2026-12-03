@@ -41,7 +41,7 @@ const ROLE_FALLBACK_ART := {
 }
 
 # D380: concise card-face copy only. The exact authored modifier from
-# _get_upgrade_quick_effect() remains unchanged in the tooltip and gameplay.
+# _get_upgrade_quick_effect() remains unchanged in the reader and gameplay.
 # A physical DS3 parchment strip is only tall enough for TWO compact lines.
 const UPGRADE_EFFECT_CARD_COPY := {
 	"knight_iron_oath": "+65 HP\n−15% СК. АТАКИ",
@@ -275,7 +275,7 @@ func _style_v2_reward_copy(index: int, effect_text: String = "", card_effect: St
 	var description := upgrade_description_labels[index]
 
 	role.add_theme_color_override("font_color", MISDEAL_UI_KIT.PARCHMENT_WARM)
-	# Keep the original mechanic text in the tooltip. Card-face shorthand
+	# Keep the original mechanic text in the reader. Card-face shorthand
 	# never creates three clipped lines across the pale painted strip.
 	effect.text = (card_effect if not card_effect.is_empty() else effect_text.replace("  •  ", " · ")) if not effect_text.is_empty() else "ОПИСАНИЕ"
 	effect.visible = true
@@ -289,7 +289,7 @@ func _style_v2_reward_copy(index: int, effect_text: String = "", card_effect: St
 	elif length > 85:
 		font_size = 11
 	description.add_theme_font_size_override("font_size", font_size)
-	reward_buttons[index].tooltip_text = "%s\n\n%s\n%s" % [
+	reward_buttons[index].accessibility_description = "%s\n\n%s\n%s" % [
 		heading.text, effect_text, description.text
 	]
 	CARD_DS3_SKIN.style_reward_copy(reward_buttons[index], role, heading, effect, description)
@@ -405,7 +405,7 @@ func _present_development() -> void:
 			"role": upgrade_role_labels[index].text,
 			"art": upgrade_portraits[index].texture,
 			"effect": _get_upgrade_quick_effect(id),
-			"tooltip": reward_buttons[index].tooltip_text,
+			"tooltip": reward_buttons[index].accessibility_description,
 		})
 	var stage := "ДОП.  " + RunState.get_extra_upgrade_progress_text()
 	if reward_mode == "major_upgrade":
@@ -598,7 +598,7 @@ func _present_death_wager(offers: Array[Dictionary]) -> void:
 		var offer := offers[index]
 		upgrade_title_labels[index].text = offer.title
 		upgrade_role_labels[index].text = offer.kicker
-		reward_buttons[index].tooltip_text = _death_wager._buttons[index].tooltip_text
+		reward_buttons[index].accessibility_description = _death_wager._buttons[index].accessibility_description
 		upgrade_portraits[index].texture = art[index]
 
 
@@ -664,7 +664,7 @@ func _present_elite_trophy(empty_cache_art: Texture2D = null) -> void:
 	_elite_trophy.inspect_input.connect(_on_reward_detail_input)
 	_elite_trophy.build(ids, title_label.text, summary_label.text, empty_cache_art)
 	for index in ids.size():
-		reward_buttons[index].tooltip_text = _elite_trophy._cards[index].tooltip_text
+		reward_buttons[index].accessibility_description = _elite_trophy._cards[index].accessibility_description
 
 func _on_reward_button_pressed(index: int) -> void:
 	if reward_input_locked or reward_completed: return
@@ -1006,6 +1006,7 @@ func _reset_buttons() -> void:
 		button.remove_theme_color_override("font_color")
 		button.remove_theme_color_override("font_hover_color")
 		button.tooltip_text = ""
+		button.accessibility_description = ""
 		MISDEAL_UI_KIT.apply_v2_reward_card(button, false)
 		_set_upgrade_nodes_visible(index, false)
 
@@ -1083,7 +1084,7 @@ func _on_reward_detail_input(event: InputEvent, index: int) -> void:
 	_details = DETAIL_SCENE.instantiate() as Control
 	_details.z_index = 300
 	add_child(_details)
-	_details.call("present", upgrade_title_labels[index].text, upgrade_role_labels[index].text, reward_buttons[index].tooltip_text, upgrade_portraits[index].texture)
+	_details.call("present", upgrade_title_labels[index].text, upgrade_role_labels[index].text, reward_buttons[index].accessibility_description, upgrade_portraits[index].texture)
 	_details.closed.connect(_on_reward_details_closed)
 
 func _on_reward_details_closed() -> void:

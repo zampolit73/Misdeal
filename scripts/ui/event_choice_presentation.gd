@@ -5,6 +5,7 @@ const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
 const SKIN := preload("res://scripts/ui/event_choice_skin.gd")
 const PHYSICAL := preload("res://scripts/ui/physical_card_skin.gd")
+const READER := preload("res://scenes/table/card_lore_inspect.tscn")
 const SELECTED_INK := Color("f0dfc1")
 const BONE := Color("e1d0b8")
 const INK := UNIFIED.GOLD
@@ -24,6 +25,7 @@ var _reader_button: Button
 var _reader_text := ""
 var _finished := false
 var _hovered: Button
+var _active_reader: Control
 
 
 # Both acts share the same live event readout, not a second set of labels.
@@ -149,11 +151,13 @@ func _build_card(button: Button, index: int, width: int) -> bool:
 	}.get(kind, UNIFIED.INK)
 	if button.disabled:
 		accent = accent.lerp(UNIFIED.MUTED, 0.65)
-	button.tooltip_text = "%s\n%s\n%s" % [action, cost, detail]
-	if not restriction.is_empty():
-		button.tooltip_text += "\n" + restriction
+	var reader_copy := "%s\n%s\n%s" % [action, cost, detail]
 	if ledger_pilot and button.has_meta("event_hp_projection"):
-		button.tooltip_text = "%s\n%s\n%s\n%s" % [action, cost, button.get_meta("event_hp_projection"), detail]
+		reader_copy = "%s\n%s\n%s\n%s" % [action, cost, button.get_meta("event_hp_projection"), detail]
+	if not restriction.is_empty():
+		reader_copy += "\n" + restriction
+	button.tooltip_text = ""
+	button.accessibility_description = reader_copy
 	button.text = ""
 	button.custom_minimum_size = Vector2(width, SKIN.HEIGHT)
 	button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -253,7 +257,7 @@ func _build_effect_copy(button: Button, copy: Control, width: int, cost: String,
 		end_y = int(availability.position.y) - 4
 	var outcome_y := header_y + 18
 	# Act II can supply typed numeric effects independently of narrative copy.
-	# Keep the complete original text in the tooltip, print only real live values.
+	# Keep the complete original text in the reader, print only real live values.
 	var rows: Array = button.get_meta("event_effect_rows", [])
 	for index in rows.size():
 		var effect: Dictionary = rows[index]
@@ -372,7 +376,14 @@ func _tarot_tilt(button: Button) -> Vector2:
 
 
 func _tarot_pointer(event: InputEvent, button: Button) -> void:
-	if _finished or button.disabled or _hovered != button or bool(button.get_meta("tarot_held", false)):
+	if _finished:
+		return
+	var inspect: bool = (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed) or (event is InputEventKey and event.keycode == KEY_F and event.pressed and not event.echo)
+	if inspect:
+		button.accept_event()
+		_open_choice_reader(button)
+		return
+	if button.disabled or _hovered != button or bool(button.get_meta("tarot_held", false)):
 		return
 	if event is InputEventMouseMotion:
 		PHYSICAL.animate(button, true, false, _tarot_tilt(button))
@@ -401,13 +412,13 @@ func _update_hint() -> void:
 	var focus := _hovered
 	if focus == null:
 		focus = viewport.gui_get_focus_owner() as Button
-	_hint.text = "← →  между решениями   •   Enter  выбрать"
+	_hint.text = "← →  между решениями   •   Enter  выбрать   •   ПКМ / F  подробности"
 	if focus not in _actions:
 		return
 	if focus.disabled:
 		_hint.text = String(focus.get_meta("event_restriction", ""))
 	else:
-		_hint.text = "%s  ·  Enter — выбрать" % focus.get_meta("event_action")
+		_hint.text = "%s  ·  Enter — выбрать  ·  ПКМ / F — подробности" % focus.get_meta("event_action")
 
 
 func _wire_focus() -> void:
@@ -433,6 +444,20 @@ func _wire_focus() -> void:
 func _focus_first(button: Button) -> void:
 	if not _finished and is_instance_valid(button) and button.is_visible_in_tree() and not button.disabled:
 		button.grab_focus()
+
+
+func _open_choice_reader(button: Button) -> void:
+	if is_instance_valid(_active_reader) or _finished:
+		return
+	var action := String(button.get_meta("event_action", ""))
+	if not button.disabled:
+		button.grab_focus()
+	PHYSICAL.reset_motion(button)
+	_active_reader = READER.instantiate() as Control
+	_footer.get_parent().add_child(_active_reader)
+	_active_reader.present(action, "РЕШЕНИЕ · " + String(button.get_meta("event_kind", "ВЫБОР")),
+		button.accessibility_description.trim_prefix(action + "\n"), (button.get_node("ChoiceArt") as TextureRect).texture)
+	_active_reader.closed.connect(func() -> void: _active_reader = null)
 
 
 func _open_reader(title: String) -> void:

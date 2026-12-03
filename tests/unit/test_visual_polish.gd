@@ -62,7 +62,8 @@ func test_reward_full_reader_preserves_state_owns_keyboard_focus_and_blocks_choi
 	button.gui_input.emit(input)
 	var reader := reward.get("_details") as Control
 	assert_not_null(reader)
-	assert_eq(reader.get_node("Frame/FullDescription").text,button.tooltip_text)
+	assert_eq(reader.get_node("Frame/FullDescription").text,button.accessibility_description)
+	assert_eq(button.tooltip_text, "")
 	assert_eq(get_viewport().gui_get_focus_owner(),reader.get_node("Frame/CloseButton"))
 	await get_tree().process_frame
 	var bottom := InputEventKey.new()

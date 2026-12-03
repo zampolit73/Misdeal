@@ -104,7 +104,7 @@ func test_reward_reader_uses_live_upgrade_and_never_claims() -> void:
 		return
 	assert_eq(reader.lore_title.text, reward.upgrade_title_labels[0].text)
 	assert_eq(reader.lore_kind.text, reward.upgrade_role_labels[0].text)
-	assert_eq(reader.lore_body.text, button.tooltip_text)
+	assert_eq(reader.lore_body.text, button.accessibility_description)
 	assert_eq(reader.lore_art.texture, reward.upgrade_portraits[0].texture)
 	assert_false(reader.annotation.visible)
 	reader.frame.get_node("CloseButton").pressed.emit()

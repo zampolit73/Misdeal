@@ -29,15 +29,47 @@ func _ready() -> void:
 	_timer.timeout.connect(_show_next)
 	bind_archive(ARCHIVE.instance())
 
+func _presentation_blocked() -> bool:
+	var transition := get_tree().root.get_node_or_null("SceneTransition")
+	if transition != null and bool(transition.get("_busy")):
+		return true
+	for blocker in get_tree().get_nodes_in_group("achievement_notice_blocker"):
+		if blocker is CanvasItem and blocker.is_visible_in_tree():
+			return true
+	var scene := get_tree().current_scene
+	if scene == null:
+		return false
+	var path := scene.scene_file_path
+	if path.begins_with("res://scenes/reward/") or path.begins_with("res://scenes/travel/") or path.begins_with("res://scenes/intro/") or path.begins_with("res://scenes/run_end/"):
+		return true
+	# The Act II controller embeds Travel, epilogue and battles in one scene.
+	if "comic" in scene and is_instance_valid(scene.comic):
+		return true
+	var deck: Node = scene
+	if "deck" in scene and is_instance_valid(scene.deck):
+		deck = scene.deck
+	return "phase" in deck and deck.phase in ["travel", "epilogue", "done"]
+
+
 func _process(_delta: float) -> void:
-	# A scene swap's veil sits above the toast. Its visible-time budget
-	# must not be consumed while the next scene is loading.
-	if _timer != null and not _timer.is_stopped():
-		var transition := get_tree().root.get_node_or_null("SceneTransition")
-		_timer.paused = transition != null and bool(transition.get("_busy"))
+	if _timer == null:
+		return
+	var blocked := _presentation_blocked()
+	_timer.paused = blocked
+	if blocked:
+		_panel.hide()
+	elif not _timer.is_stopped():
+		_panel.show()
+	elif not _queue.is_empty():
+		_show_next()
 
 
 func bind_archive(archive: RefCounted) -> void:
+	# Never carry test-profile toasts into the player profile (or vice versa).
+	if _archive != archive and _timer != null:
+		_queue.clear()
+		_timer.stop()
+		_panel.hide()
 	if _archive != null and _archive.achievements_unlocked.is_connected(enqueue):
 		_archive.achievements_unlocked.disconnect(enqueue)
 	_archive = archive
@@ -46,11 +78,14 @@ func bind_archive(archive: RefCounted) -> void:
 
 func enqueue(ids: Array[String]) -> void:
 	_queue.append_array(ids)
-	if _timer.is_stopped():
+	if _timer.is_stopped() and not _presentation_blocked():
 		_show_next()
 
 
 func _show_next() -> void:
+	if _presentation_blocked():
+		_panel.hide()
+		return
 	if _queue.is_empty():
 		_panel.hide()
 		return
