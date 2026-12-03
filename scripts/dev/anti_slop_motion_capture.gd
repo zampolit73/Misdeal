@@ -6,6 +6,7 @@ var out: String
 var route_ids: Array[String] = ["card:last_bell", "road_battle:act2_two_uniforms", "card:bone_warden", "road_battle:act2_gart_xiii"]
 var total_frames := 0
 var log_file: FileAccess
+var readout_log: FileAccess
 func _initialize() -> void:
 	call_deferred("_run")
 func _wait_hub() -> Node:
@@ -31,6 +32,7 @@ func _run() -> void:
 		route_ids.assign(OS.get_cmdline_user_args().slice(1))
 	DirAccess.make_dir_recursive_absolute(out)
 	log_file=FileAccess.open(out.path_join("telemetry.jsonl"),FileAccess.WRITE)
+	readout_log=FileAccess.open(out.path_join("readout_telemetry.jsonl"),FileAccess.WRITE)
 	root.size=Vector2i(1280,720)
 	change_scene_to_file("res://scenes/dev/qa_hub.tscn")
 	var hub: Node = await _wait_hub()
@@ -112,6 +114,31 @@ func _run() -> void:
 					phase_seen=true
 					phase_frame=i
 				log_file.store_line(JSON.stringify({"route":id,"frame":i,"role":u.visual_role,"team":u.team,"p":[u.position.x,u.position.y],"hp":u.hp,"anim":u.frame_state,"actual_walk":actual_walk,"flip":facing_left,"moving":u.visual_moving,"dx":d.x,"dy":d.y,"enraged":u.enraged}))
+			var reads: Array[Rect2] = []
+			var floats: Array[Rect2] = []
+			for a: BattleUnit in b.units:
+				if a.alive and a.health_bar.is_visible_in_tree():
+					reads.append(Rect2(a.health_bar.global_position - Vector2(14,2), a.health_bar.size + Vector2(14,4)))
+				if a.alive and a.name_label.is_visible_in_tree():
+					reads.append(a.name_label.get_global_rect())
+			for n in b.get_node("UnitsLayer").get_children():
+				var lab := n as Label
+				if n is Node2D and n.has_node("FloatLabel"):
+					lab = n.get_node("FloatLabel") as Label
+				if lab != null and lab.visible and lab.modulate.a > 0.20 and n.modulate.a > 0.20 and (lab.z_index in [2000,2100,2101]):
+					var f: Font = lab.get_theme_font("font")
+					var sz := lab.get_theme_font_size("font_size")
+					var ex := f.get_string_size(lab.text, HORIZONTAL_ALIGNMENT_LEFT, -1, sz)
+					var mid := lab.global_position + lab.size * 0.5
+					floats.append(Rect2(mid - ex * 0.5, ex))
+			var captions_hit := 0
+			var pairs_hit := 0
+			for j in range(floats.size()):
+				for r in reads:
+					if floats[j].intersects(r): captions_hit += 1
+				for k in range(j):
+					if floats[j].intersects(floats[k]): pairs_hit += 1
+			readout_log.store_line(JSON.stringify({"route":id,"frame":i,"floats":floats.size(),"caption_hits":captions_hit,"float_hits":pairs_hit}))
 			if i%2==0:
 				await RenderingServer.frame_post_draw
 				var image:=root.get_texture().get_image()
@@ -126,5 +153,6 @@ func _run() -> void:
 		hub=await _wait_hub()
 		if hub==null: quit(6); return
 	log_file.close()
+	readout_log.close()
 	print("MOTION_CAPTURE_DONE ",total_frames)
 	quit()

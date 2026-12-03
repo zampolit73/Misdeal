@@ -169,6 +169,26 @@ func test_battle_captions_preserve_positions_hp_and_separate_dense_labels() -> v
 				assert_false(rect.intersects(previous), "%s: %s vs %s" % [encounter, rect, previous])
 			rectangles.append(rect)
 		assert_eq(named.map(func(unit): return unit.hp), health)
+
+		# Three simultaneous feedback events at exactly the same world point.
+		# The persistent captions must win; every transient keeps a clear lane.
+		named[0]._show_damage_number(18.0, true)
+		named[0]._show_heal_number(12.0)
+		named[0]._show_status_text("ЛЕЧЕНИЕ", Color.WHITE)
+		battle._layout_unit_captions()
+		var float_count := 0
+		for node in get_tree().get_nodes_in_group("combat_float_readouts"):
+			var label := node as Label
+			if label.get_parent().get_parent() != battle.units_layer:
+				continue
+			float_count += 1
+			var rect := label.get_global_rect()
+			assert_true(Rect2(8,145,1264,411).encloses(rect))
+			for previous in rectangles:
+				assert_false(rect.intersects(previous), "%s: float %s vs %s" % [encounter, rect, previous])
+			rectangles.append(rect)
+		assert_gte(float_count, 3)
+		assert_eq(named.map(func(unit): return unit.hp), health)
 		battle.queue_free()
 		await get_tree().process_frame
 

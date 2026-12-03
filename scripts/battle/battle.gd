@@ -1469,10 +1469,41 @@ func _layout_unit_captions() -> void:
 		label.size = extent
 		label.global_position = chosen.position
 		occupied.append(chosen)
+	_layout_float_readouts(occupied)
+
+
+func _layout_float_readouts(occupied: Array[Rect2]) -> void:
+	# Persistent HP/name captions have priority. Each transient keeps its
+	# previous lane while it remains clear, rather than hopping each frame.
+	var area := Rect2(8.0, 145.0, 1264.0, 411.0)
+	for node in get_tree().get_nodes_in_group("combat_float_readouts"):
+		var label := node as Label
+		if label == null or label.get_parent().get_parent() != units_layer:
+			continue
+		var anchor := label.get_parent() as Node2D
+		if anchor.modulate.a <= 0.12:
+			continue
+		var ideal := anchor.global_position + Vector2(-label.size.x * 0.5, -label.size.y)
+		var chosen := Rect2(ideal + label.get_meta("lane_offset", Vector2.ZERO), label.size)
+		if not _float_lane_clear(chosen, area, occupied):
+			chosen = _readout_rect(ideal, label.size, occupied, true)
+		label.global_position = chosen.position
+		label.set_meta("lane_offset", chosen.position - ideal)
+		occupied.append(chosen)
+
+
+func _float_lane_clear(candidate: Rect2, area: Rect2, occupied: Array[Rect2]) -> bool:
+	if not area.encloses(candidate):
+		return false
+	for previous in occupied:
+		if candidate.grow(2.0).intersects(previous):
+			return false
+	return true
 
 
 func _process(delta: float) -> void:
-	_layout_unit_captions()
+	# Late layout includes damage events spawned by UnitsLayer this frame.
+	_layout_unit_captions.call_deferred()
 	if wave_intermission and not battle_finished:
 		wave_briefing_elapsed += delta
 		if wave_briefing_elapsed >= WAVE_BRIEFING_REFRESH_SECONDS:

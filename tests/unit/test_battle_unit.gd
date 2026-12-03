@@ -71,3 +71,31 @@ func test_start_combat_transitions_from_preparation() -> void:
 	unit.start_combat()
 	assert_true(unit.combat_started)
 	assert_false(unit.placement_enabled)
+
+func test_zero_loss_hit_does_not_create_damage_readout_or_recoil() -> void:
+	var unit := _knight()
+	var starting_children := unit.get_parent().get_child_count()
+	unit.damage_taken_multiplier = 0.0
+	unit.take_damage(40.0, "bone_thrall", Vector2(220,350))
+	assert_eq(unit.hp, unit.max_hp)
+	assert_eq(unit.get_parent().get_child_count(), starting_children,
+		"No false damage number or impact lines")
+	assert_eq(unit.hit_flash_time, 0.0)
+	assert_eq(unit.hit_kick_offset, Vector2.ZERO)
+
+
+func test_float_readouts_use_real_values_and_preserve_actor_transform() -> void:
+	var unit := _knight()
+	var origin := unit.global_position
+	unit.take_damage(0.25, "", Vector2.ZERO, null, true)
+	unit.heal(0.25)
+	var texts: Array[String] = []
+	for n in get_tree().get_nodes_in_group("combat_float_readouts"):
+		if n.get_parent().get_parent() == unit.get_parent():
+			texts.append(n.text)
+			assert_eq(n.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+			assert_false(n.z_as_relative)
+			assert_gt(n.size.x, 0.0)
+	assert_eq(texts, ["-<1", "+<1"])
+	assert_eq(unit.global_position, origin)
+	assert_eq(unit.hp, unit.max_hp)

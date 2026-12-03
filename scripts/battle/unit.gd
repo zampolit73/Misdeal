@@ -1003,25 +1003,9 @@ func heal(amount: float) -> void:
 	queue_redraw()
 
 func _show_heal_number(amount: float) -> void:
-	if get_parent() == null:
-		return
+	var message := "+<1" if amount < 0.5 else "+%d" % int(round(amount))
+	_show_float_readout(message, Color(0.52, 1.0, 0.68, 1.0), 14, 28.0, 0.42)
 
-	var heal_label := Label.new()
-	heal_label.text = "+%d" % int(round(amount))
-	heal_label.position = position + Vector2(-24.0, -60.0)
-	heal_label.size = Vector2(48.0, 22.0)
-	heal_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	heal_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	heal_label.z_index = 2000
-	heal_label.add_theme_font_size_override("font_size", 14)
-	heal_label.add_theme_color_override("font_color", Color(0.52, 1.0, 0.68, 1.0))
-	get_parent().add_child(heal_label)
-
-	var float_tween := heal_label.create_tween()
-	float_tween.set_parallel(true)
-	float_tween.tween_property(heal_label, "position", heal_label.position + Vector2(0.0, -28.0), 0.42)
-	float_tween.tween_property(heal_label, "modulate:a", 0.0, 0.42)
-	float_tween.chain().tween_callback(heal_label.queue_free)
 
 func _can_move_in_direction(direction: Vector2, delta: float) -> bool:
 	if combat_bounds.size == Vector2.ZERO:
@@ -1535,6 +1519,9 @@ func _attack_target() -> void:
 	if diagnostic_damage.has_connections():
 		diagnostic_damage.emit(self, primary_target, before_damage - primary_target.hp)
 	var primary_loss := before_damage - primary_target.hp
+	# Existing role accents describe confirmed contact, not a zero-loss hit.
+	if primary_loss > 0.0:
+		ATTACK_VISUALS.spawn(visual_role, get_parent(), primary_target.position)
 	if local_ranged:
 		_ranged_fx.ranged_contact(visual_role, global_position, _readability_release_origin(), impact_position, primary_loss > 0.0)
 	elif pilot:
@@ -1636,10 +1623,6 @@ func _play_attack_feedback(primary_target: BattleUnit) -> void:
 				art_sprite.rotation = direction.x * 0.08
 				art_sprite.scale = Vector2(base_sprite_scale.x * 1.06, base_sprite_scale.y * 0.96)
 
-	# Role-specific contact flashes for static Pack-2 undead. Called only
-	# when an attack actually happens; no change to instant damage timing.
-	ATTACK_VISUALS.spawn(visual_role, get_parent(), primary_target.position)
-
 	attack_tween = create_tween()
 	if gart_motion:
 		attack_tween.tween_interval(0.085)
@@ -1715,11 +1698,11 @@ func take_damage(amount: float, source_role: String = "", source_position: Vecto
 	if team == 0 and combat_started and visual_role != "jack" and applied_amount > 0.0:
 		applied_amount = _apply_relic_guard(applied_amount)
 	var strong_hit := applied_amount >= maxf(18.0, max_hp * 0.18)
-	_show_damage_number(applied_amount, strong_hit)
-	_play_hit_feedback(source_position, source_role, strong_hit)
-	if not local_ranged_feedback:
-		_spawn_impact_sparks(source_role, source_position, strong_hit)
 	if applied_amount > 0.0:
+		_show_damage_number(applied_amount, strong_hit)
+		_play_hit_feedback(source_position, source_role, strong_hit)
+		if not local_ranged_feedback:
+			_spawn_impact_sparks(source_role, source_position, strong_hit)
 		var armor := visual_role in ["knight", "bone_warden", "crypt_guard", "road_sentinel", "bone_bailiff", "royal_deserter_shield"]
 		var cue := "hit_armor" if armor else ("hit_cloth" if team == 0 or visual_role in CREATURE_AUDIO_ROLES or visual_role in HUMAN_ENEMY_ROLES else "enemy_hit")
 		if source_role in COMBAT_SOUND.RANGED_ROLES:
@@ -1855,28 +1838,44 @@ func _trigger_enrage() -> void:
 	queue_redraw()
 
 func _show_status_text(message: String, color: Color) -> void:
+	_show_float_readout(message, color, 18, 26.0, 0.55)
+
+
+# A detached motion anchor keeps the original event-local rise independent of
+# the caption layout. The controller may offset only the label, never the actor.
+# Preserve damage/healing/status colors and lifetimes; use measured text bounds.
+func _show_float_readout(message: String, color: Color, font_size: int, rise: float, duration: float) -> void:
 	if get_parent() == null:
 		return
-
+	var anchor := Node2D.new()
+	anchor.name = "CombatFloat"
 	var label := Label.new()
+	label.name = "FloatLabel"
 	label.text = message
-	label.position = position + Vector2(-54.0, -92.0)
-	label.size = Vector2(108.0, 28.0)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.z_index = 2100
-	label.add_theme_font_size_override("font_size", 18)
+	label.z_as_relative = false
+	label.z_index = 2101
+	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", color)
-	label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
-	label.add_theme_constant_override("shadow_offset_x", 1)
-	label.add_theme_constant_override("shadow_offset_y", 1)
-	get_parent().add_child(label)
+	label.add_theme_color_override("font_outline_color", Color(0.025, 0.018, 0.015, 0.95))
+	label.add_theme_constant_override("outline_size", 3)
+	anchor.add_child(label)
+	get_parent().add_child(anchor)
+	label.size = label.get_combined_minimum_size() + Vector2(8.0, 4.0)
+	label.position = Vector2(-label.size.x * 0.5, -label.size.y)
+	label.add_to_group("combat_float_readouts")
+	# Stay by the original subject, not a possibly displaced health bar
+	# belonging to a dense cluster. Start above the authored health anchor.
+	anchor.global_position = global_position + Vector2(0.0, health_bar_anchor.y - 5.0)
 
-	var tween := label.create_tween()
+	var tween := anchor.create_tween()
 	tween.set_parallel(true)
-	tween.tween_property(label, "position", label.position + Vector2(0.0, -26.0), 0.55)
-	tween.tween_property(label, "modulate:a", 0.0, 0.55)
-	tween.chain().tween_callback(label.queue_free)
+	tween.tween_property(anchor, "position", anchor.position + Vector2(0.0, -rise), duration)
+	tween.tween_property(anchor, "modulate:a", 0.0, duration)
+	tween.chain().tween_callback(anchor.queue_free)
+
 
 func _play_hit_feedback(
 	source_position: Vector2 = Vector2.ZERO,
@@ -1956,37 +1955,16 @@ func _spawn_impact_sparks(source_role: String, source_position: Vector2, strong_
 		tween.chain().tween_callback(spark.queue_free)
 
 func _show_damage_number(amount: float, strong_hit: bool = false) -> void:
-	if get_parent() == null:
-		return
-
-	var damage_label := Label.new()
-	damage_label.text = "-%d" % int(round(amount))
-	damage_label.position = position + Vector2(-24.0, -60.0)
-	damage_label.size = Vector2(58.0, 24.0) if strong_hit else Vector2(48.0, 22.0)
-	damage_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	damage_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	damage_label.z_index = 2000
-	damage_label.add_theme_font_size_override("font_size", 17 if strong_hit else 14)
-	# D363: visually distinguish damage TO heroes (red) from damage TO
-	# enemies (bronze); green stays reserved for genuine healing.
+	# D363: damage TO heroes is red, damage TO enemies bronze; green is
+	# reserved for genuine healing. A positive fractional hit is not "-0".
 	var number_color := (
 		Color(1.0, 0.36, 0.31, 1.0) if strong_hit else Color(1.0, 0.61, 0.50, 1.0)
 	) if team == 0 else (
 		Color(1.0, 0.67, 0.34, 1.0) if strong_hit else Color(0.98, 0.82, 0.60, 1.0)
 	)
-	damage_label.add_theme_color_override("font_color", number_color)
-	get_parent().add_child(damage_label)
-
-	var float_tween := damage_label.create_tween()
-	float_tween.set_parallel(true)
-	var rise := 36.0 if strong_hit else 30.0
-	var duration := 0.48 if strong_hit else 0.42
-	if strong_hit:
-		damage_label.scale = Vector2(1.10, 1.10)
-		float_tween.tween_property(damage_label, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	float_tween.tween_property(damage_label, "position", damage_label.position + Vector2(0.0, -rise), duration)
-	float_tween.tween_property(damage_label, "modulate:a", 0.0, duration)
-	float_tween.chain().tween_callback(damage_label.queue_free)
+	var message := "-<1" if amount < 0.5 else "-%d" % int(round(amount))
+	_show_float_readout(message, number_color, 17 if strong_hit else 14,
+		36.0 if strong_hit else 30.0, 0.48 if strong_hit else 0.42)
 
 # D151 revision: only a newly authored pallbearer can be raised by Last Rite.
 # The controller guarantees a single revival per encounter; this method only
