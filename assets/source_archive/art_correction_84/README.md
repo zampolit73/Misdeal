@@ -2,7 +2,7 @@
 
 2026-12-03 · Baseline `59dfb9f07a099279c8deb64c49d961e1391cff11` · ChatGPT built-in image generation.
 
-Two standalone generated PNGs, each 1672×941, produced with the immutable project references below. No external art supplied. Both source PNGs are retained here; technical export uses Pillow RGB center-fit to 1280×720 (Lanczos), WebP Q91 method 6, in `assets/pixel/battle/arenas/qa_art_correction_84/`. The exact files are indexed in THIRD_PARTY_ASSETS.json. Original A and D354 card remain untouched. Only F6 can display the candidates until specific player approval. Generated/project origin is not commercial rights clearance; existing source and tool rights remain subject to the release gate.
+Two standalone generated PNGs, each 1672×941, produced with the immutable project references below. No external art supplied. Both source PNGs are retained here; technical export uses Pillow RGB center-fit to 1280×720 (Lanczos), WebP Q91 method 6, in `assets/pixel/battle/arenas/qa_art_correction_84/`. The exact files are indexed in THIRD_PARTY_ASSETS.json. User selected B on 2026-12-03; its exact export is live only for `grave_bell`. C remains a QA alternative; original shared A and D354 card remain untouched. B/C are static and do not use the old graveyard motion mask. Generated/project origin is not commercial rights clearance; existing source and tool rights remain subject to the release gate.
 
 - Camera/geometry: `assets/pixel/battle/arenas/arena_redraw_v2/graveyard.webp` (SHA-256 `80ff09210e99fd50698394c8cba33c83ea814bc356008a5f66154ddf01ac9e39`)
 - Encounter identity reference: `assets/pixel/card_unification_v1/run/grave_bell_d354_approved_tower.webp` (SHA-256 `9eb40f8db8cb734a1283a90fc746d1b4d358f28ab27824394d803cb3a1c9cbef`)

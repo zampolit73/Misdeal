@@ -2618,12 +2618,12 @@
       "status": "verified",
       "origin": "generated",
       "author": "Misdeal project / ChatGPT image generation and technical WebP export",
-      "revision": "2026-12-03 Art Correction 8.4 QA candidates B and C",
+      "revision": "2026-12-03 Art Correction 8.4; user-selected B promoted encounter-locally, C retained as QA alternative",
       "obtained_on": "2026-12-03",
       "licenses": [
         "PROJECT-ORIGIN"
       ],
-      "rights_review": "Exact existing graveyard arena and D354 approved card as references at 59dfb9f0; raw generated PNGs, prompt and conversion retained. No external sources supplied. QA-only, no visual acceptance yet; legacy source and tool rights and release gate remain open.",
+      "rights_review": "User selected exact B export for the grave_bell encounter on 2026-12-03; C remains QA-only. Both originals, prompts, project-only D354/graveyard reference hashes and exact runtime export SHA-256 values are retained. No external sources supplied. PROJECT-ORIGIN records project provenance, not a legal license or commercial clearance; source/tool rights and release gate remain open.",
       "evidence": "assets/source_archive/art_correction_84/README.md",
       "files": {
         "assets/source_archive/art_correction_84/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

@@ -2,8 +2,9 @@
 
 ## Art Correction 8.4 · 2026-12-03
 
-- Create two original Grave Bell story arena candidates using the approved D354 card and shared graveyard reference. F6 `art84` in the real battle: A/B/C, G cycle, F9 repeats selected start; normal gameplay and all shared arena assignments unchanged. Candidates are static pending user selection.
-- Source receipt, exact hashes and A/B/C contact sheet. Targeted GUT 13/13, full GUT 478/478 (103283 assertions); full QA routes 1459/1459 (Act I 377/377); F6 catalog 430; license inventory 752/752 with eight legacy warnings. Native visual review open. [Evidence](docs/qa/anti_slop_art_correction/GRAVE_BELL_ARENA.md).
+- Create original Grave Bell B/C story arena candidates from the approved D354 card and shared graveyard reference. User selected B (cemetery belfry); its exact 1280×720 WebP is now live only for `grave_bell`. The original shared A remains for other graveyard encounters; Last Bell stays separate.
+- B is static and does not inherit the old graveyard living mask. F6 `art84` retains reversible A/B/C comparison; C remains QA-only. Arena ID, combat bounds, formations, units, HP, objective, timing, sound and player saves are unchanged.
+- Pre-promotion baseline: targeted GUT 13/13, full GUT 478/478 (103283 assertions), full QA routes 1459/1459 (Act I 377/377), F6 catalog 430, license inventory 752/752 with eight legacy warnings. Promotion-specific regression added; post-promotion CI and native scale/readability review pending. [Source receipt and evidence](docs/qa/anti_slop_art_correction/GRAVE_BELL_ARENA.md).
 
 ## Art Correction 8.3 · 2026-12-03
 
