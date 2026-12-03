@@ -3,7 +3,8 @@
 - [x] 1.5 material depth принят игроком; targeted native CI green.
 - [x] Пилот глубины на основном столе: проекция обеих осей, 24 px подъём, отдельная тень, контакт, тихие lift/lay, неизменный native Button и rest material.
 - [x] 47/47 GUT, D274/D289/D315/D316, II 1859/1859. Расширить native matrix на три состояния.
-- [ ] Native GL screenshots и ручная F5/F6 приёмка движения/аудио. Не переносить 1.6 на все карты до одобрения пилота.
+- [x] Native GL 4/4, устранить clip_text clipping при проекции и Hold overlap; [кадры](qa/physical_cards_c16/README.md).
+- [ ] Ручная F5/F6 приёмка движения/аудио. Не переносить 1.6 на все карты до одобрения пилота.
 
 ## Physical Cards C · material depth 1.5
 

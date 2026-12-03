@@ -50,6 +50,7 @@ var _elevation_tween: Tween
 var _lean_tween: Tween
 var _target_angles := Vector2.ZERO
 var _original_materials: Dictionary = {}
+var _label_clips: Dictionary = {}
 var _base_z := 2
 var _engaged := false
 
@@ -145,6 +146,12 @@ func _project_tree(node: Node) -> void:
 		var item := node as CanvasItem
 		_original_materials[item] = item.material
 		item.material = projection
+		# Godot's fixed screen-space Label clip rect does not follow a custom
+		# vertex shader. The fitted, line-limited live copy stays in its authored
+		# rect; disable only its render clip while projecting, then restore.
+		if item is Label:
+			_label_clips[item] = [item.clip_text, item.size]
+			item.clip_text = false
 	for child in node.get_children():
 		_project_tree(child)
 
@@ -199,6 +206,12 @@ func reset() -> void:
 		if is_instance_valid(item):
 			item.material = _original_materials[item]
 	_original_materials.clear()
+	for label in _label_clips:
+		if is_instance_valid(label):
+			var original: Array = _label_clips[label]
+			label.clip_text = original[0]
+			label.size = original[1]
+	_label_clips.clear()
 	stock.show()
 	rim.hide()
 	rim.self_modulate = Color("edc69aa8")

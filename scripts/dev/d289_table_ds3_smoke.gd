@@ -133,6 +133,8 @@ func _verify() -> void:
 	var art := physical_card.get_node("Art") as TextureRect
 	var title := physical_card.get_node("Title") as Label
 	var initial_art_material := art.material
+	var title_clip := title.clip_text
+	var title_size := title.size
 	if not cut.is_visible_in_tree() or rest_cut.x <= 0.0 or rest_cut.y <= 0.0 or lift.cast_shadow.visible:
 		_fail("Physical Cards C stock cut missing at rest")
 		return
@@ -161,7 +163,7 @@ func _verify() -> void:
 	if not is_equal_approx(float(lift.projection.get_shader_parameter("height_px")), 24.0) or absf(lift.angles.x) < 0.05 or absf(lift.angles.y) < 0.10:
 		_fail("Pilot did not reach the independent X/Y perspective and lift")
 		return
-	if art.material != lift.projection or title.material != lift.projection or not lift.cast_shadow.visible or stock.visible or lift.cast_shadow.get_parent() != physical_card.get_parent():
+	if art.material != lift.projection or title.material != lift.projection or title.clip_text or not lift.cast_shadow.visible or stock.visible or lift.cast_shadow.get_parent() != physical_card.get_parent():
 		_fail("Pilot must project live art and text together with separate table shadow")
 		return
 	if lift.cast_shadow.position.y <= home_position.y + 10.0 or lift.cast_style.shadow_size < 20 or cut.position.y <= rest_cut.y:
@@ -176,7 +178,7 @@ func _verify() -> void:
 	await create_timer(0.22).timeout
 	physical_card.mouse_exited.emit()
 	await create_timer(0.24).timeout
-	if physical_card.position != home_position or physical_card.rotation != home_rotation or physical_card.scale != Vector2.ONE or physical_card.z_index != 2 or stock_style.shadow_size != rest_shadow or cut.position != rest_cut or lift.cast_shadow.visible or not stock.visible or art.material != initial_art_material:
+	if physical_card.position != home_position or physical_card.rotation != home_rotation or physical_card.scale != Vector2.ONE or physical_card.z_index != 2 or stock_style.shadow_size != rest_shadow or cut.position != rest_cut or lift.cast_shadow.visible or not stock.visible or art.material != initial_art_material or title.clip_text != title_clip or title.size != title_size:
 		_fail("Pilot did not restore original Table pose and materials")
 		return
 	# A second offer can independently lift, and modal opening must reset it.

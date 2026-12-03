@@ -153,6 +153,10 @@ func _apply_ui_kit() -> void:
 	MISDEAL_DS2_ROLLOUT.table(self)
 	# D289: opt-in visual pass AFTER DS2; gameplay and 2-offer card layout untouched.
 	TABLE_DS3_PASS.apply(self)
+	# Keep Hold permanently clear of the 24px projected face. Place it on
+	# either side of the Fate Spread bar, never move it under the pointer.
+	hold_a_button.position = Vector2(388, 247)
+	hold_b_button.position = Vector2(776, 247)
 	CARD_DS3_SKIN.apply_table_backs(self)
 
 
