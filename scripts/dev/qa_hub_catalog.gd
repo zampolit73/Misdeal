@@ -111,7 +111,7 @@ static func entries() -> Array[Dictionary]:
 		var card: Resource=load(registry[id])
 		if card==null: continue
 		var battle: bool=card.resolution_type=="combat"
-		rows.append({"id":"card:"+str(id),"group":"БОЙ" if battle else "СОБЫТИЯ","title":str(card.title),"scene":"res://scenes/battle/battle.tscn" if battle else str(card.target_path),"desc":str(card.card_text),"prep":"card","card_id":str(id),"search":str(id)+" "+str(card.type_label)})
+		rows.append({"id":"card:"+str(id),"group":"БОЙ" if battle else "СОБЫТИЯ","title":str(card.title),"scene":"res://scenes/battle/battle.tscn" if battle else str(card.target_path),"desc":str(card.card_text)+(" · Читаемость боя: V включает/выключает пилот." if id == "last_bell" else ""), "prep":"card","card_id":str(id),"search":str(id)+" "+str(card.type_label), "combat_readability":id == "last_bell"})
 	# Assign the original curated routes before adding the second act.
 	for row in rows:
 		row["act"] = "I"
@@ -196,7 +196,7 @@ static func _add_road(rows: Array[Dictionary], used: Dictionary) -> void:
 			"act":"II", "road_mode":"offer_card", "road_id":id, "search":id, "isolated":true})
 		if fight:
 			rows.append({"id":"road_battle:"+id, "group":"БОЙ", "title":title+" · расстановка",
-				"desc":"Пилот анимации заднего плана. V — исходный фон / анимация. Бой и расстановка штатные." if id == "act2_closing_market" else "Сразу на настоящую арену: планирование, размещение, бой и результат.", "scene":ROAD_PREVIEW, "prep":"road",
+				"desc":"Пилот анимации заднего плана. V — исходный фон / анимация. Бой и расстановка штатные." if id == "act2_closing_market" else ("Читаемость боя: V включает/выключает пилот. Гарт появляется во второй волне." if id == ROAD.BOSS_ID else "Сразу на настоящую арену: планирование, размещение, бой и результат."), "scene":ROAD_PREVIEW, "prep":"road",
 				"act":"II", "road_mode":"battle", "road_id":id, "search":id, "isolated":true})
 		else:
 			var variants: Array[Dictionary] = []

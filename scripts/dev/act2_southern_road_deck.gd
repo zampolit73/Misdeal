@@ -715,6 +715,7 @@ func _open_battle() -> void:
 		battle.set("road_card", route.active)
 		battle.set("road_facts", route.facts)
 	battle.set("isolated_encounter_review", true)
+	battle.set("combat_readability_preview", not campaign_live and id == RUN.BOSS_ID)
 	battle.set("isolated_review_action_label", "ДАЛЬШЕ")
 	if campaign_live:
 		battle.set("campaign_result_callback",_campaign_battle_result)

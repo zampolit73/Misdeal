@@ -146,6 +146,9 @@ var campaign_result_callback: Callable
 var campaign_accept_callback: Callable
 var combat_plan_controller: Node
 var warden_intro: WARDEN_INTRO
+const READABILITY := preload("res://scripts/battle/combat_readability_preview.gd")
+var combat_readability_preview := false
+var _readability_fx: READABILITY
 
 func _ready() -> void:
 	if not RunState.has_chosen_protagonist():
@@ -188,6 +191,7 @@ func _ready() -> void:
 	continue_button.visible = false
 	continue_button.disabled = true
 	encounter = _load_selected_encounter()
+	_setup_readability_preview()
 	SoundDirector.set_location(SoundDirector.location_for_arena(encounter.arena_id))
 	enemy_formation_variant = RunState.get_combat_formation_variant(
 		encounter.encounter_id, encounter.get_formation_count()
@@ -1603,6 +1607,26 @@ func _separate_jack_from_heroes() -> void:
 	pet.queue_redraw()
 
 # D382: first wave does not issue a result, reward or another Last Deal.
+func _setup_readability_preview() -> void:
+	var session := get_node_or_null("/root/QAHubSession")
+	if session != null and encounter.encounter_id == "last_bell":
+		var entry: Dictionary = session.get("last_entry")
+		combat_readability_preview = entry.get("combat_readability", false)
+	if not combat_readability_preview:
+		return
+	_readability_fx = READABILITY.new()
+	_readability_fx.name = "CombatReadabilityPreview"
+	_readability_fx.z_index = 95
+	units_layer.add_child(_readability_fx)
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if is_instance_valid(_readability_fx) and not battle_finished and event is InputEventKey \
+			and event.pressed and not event.echo and event.keycode == KEY_V:
+		_readability_fx.set_preview(not _readability_fx.enabled)
+		get_viewport().set_input_as_handled()
+
+
 func _begin_wave_intermission() -> void:
 	if wave_intermission or battle_finished or not encounter.has_second_wave():
 		return
@@ -1610,6 +1634,8 @@ func _begin_wave_intermission() -> void:
 		return
 
 	wave_intermission = true
+	if is_instance_valid(_readability_fx):
+		_readability_fx.clear_all()
 	wave_briefing_elapsed = 0.0
 	wave_preview_hover_order = ""
 	combat_live = false
@@ -1778,6 +1804,8 @@ func _finish_battle(player_won: bool) -> void:
 		court_verdict_controller.stop_verdict()
 	battle_finished = true
 	battle_backdrop.call("finish_living_arena", player_won)
+	if is_instance_valid(_readability_fx):
+		_readability_fx.clear_all()
 	combat_live = false
 	if target_preview != null:
 		target_preview.set_active(false)

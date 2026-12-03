@@ -95,6 +95,7 @@ const V4_UNIT_ATLAS_PATH := "res://assets/pixel/units/combat_units_v4/atlas.webp
 const MALE_MAGE_TILE_PATH := "res://assets/pixel/units/combat_units_v4/mage_male.webp.b64"
 const ANIMATION_LIBRARY := preload("res://scripts/battle/unit_animation_library.gd")
 const ATTACK_VISUALS := preload("res://scripts/battle/unit_attack_visuals.gd")
+const READABILITY := preload("res://scripts/battle/combat_readability_preview.gd")
 
 # Kept for local fallback/rollback if the v4 atlas cannot be decoded.
 const UNIT_SHEET_PARTS: Array[String] = [
@@ -168,6 +169,7 @@ var target: BattleUnit
 # Null in every production battle; only the isolated planning fixture attaches it.
 var plan_executor: RefCounted
 var attack_cooldown := 0.0
+var _readability_fx: READABILITY
 var support_cooldown := 0.0
 var enraged := false
 var base_art_modulate := Color.WHITE
@@ -579,6 +581,8 @@ func disable_placement() -> void:
 	queue_redraw()
 
 func start_combat() -> void:
+	if get_parent() != null and READABILITY.supports(visual_role, team):
+		_readability_fx = get_parent().get_node_or_null("CombatReadabilityPreview") as READABILITY
 	disable_placement()
 	combat_started = true
 	_relic_guard_used = false
@@ -671,6 +675,8 @@ func _process(delta: float) -> void:
 		return
 
 	if not combat_started or not alive:
+		if is_instance_valid(_readability_fx):
+			_readability_fx.clear_windup(get_instance_id())
 		return
 	_relic_elapsed += delta
 
@@ -693,6 +699,7 @@ func _process(delta: float) -> void:
 
 	var movement_speed := _get_current_move_speed()
 	var velocity := _get_separation_velocity()
+	var pilot_candidate: BattleUnit
 
 	if target != null:
 		var distance := global_position.distance_to(target.global_position)
@@ -708,6 +715,8 @@ func _process(delta: float) -> void:
 				attack_cooldown -= delta
 				if attack_cooldown <= 0.0:
 					_attack_target()
+				else:
+					pilot_candidate = target
 		elif distance > desired_max_range:
 			var direction := global_position.direction_to(target.global_position)
 			velocity += direction * movement_speed
@@ -715,6 +724,8 @@ func _process(delta: float) -> void:
 			attack_cooldown -= delta
 			if attack_cooldown <= 0.0:
 				_attack_target()
+			else:
+				pilot_candidate = target
 
 	if plan_executor!=null:
 		# Defense also invalidates a target that has left its reachable hold area.
@@ -734,7 +745,35 @@ func _process(delta: float) -> void:
 			_bone_step_distance = fposmod(_bone_step_distance, BONE_STRIDE_DISTANCE)
 			_play_combat_audio("enemy_step")
 	z_index = int(position.y)
+	_readability_windup(pilot_candidate)
 	queue_redraw()
+
+
+func _readability_active() -> bool:
+	return is_instance_valid(_readability_fx) and _readability_fx.enabled
+
+
+func _readability_can_pose() -> bool:
+	return _readability_active() and sprite_frames != null and sprite_frames.has_animation("attack") \
+		and sprite_frames.get_frame_count("attack") == 6
+
+
+func _readability_windup(candidate: BattleUnit) -> void:
+	if not _readability_active():
+		return
+	var id := get_instance_id()
+	# Only show intent while the original logic is ticking this attack's
+	# cooldown. This is revocable if the AI changes target or loses range.
+	if not is_instance_valid(candidate) or candidate != target or not _is_valid_target(candidate) \
+			or attack_cooldown > READABILITY.WINDUP or attack_cooldown <= 0.0:
+		_readability_fx.clear_windup(id)
+		return
+	_readability_fx.show_windup(id, visual_role, global_position, candidate.global_position, attack_cooldown, splash_radius)
+	if _readability_can_pose() and not (frame_state == "hit" and frame_one_shot_time > 0.0):
+		var frame := 3 if attack_cooldown > 0.11 else 4
+		art_sprite.texture = sprite_frames.get_frame_texture("attack", frame)
+		_sync_rim_visual()
+
 
 func _process_support(delta: float) -> void:
 	if support_heal_interval <= 0.0 or support_heal_amount <= 0.0:
@@ -1142,7 +1181,10 @@ func _play_frame_one_shot(name: String) -> void:
 		return
 	frame_state = name
 	frame_time = 0.0
-	art_sprite.texture = sprite_frames.get_frame_texture(name, 0)
+	# For the isolated pilot the established impact frame is used at
+	# the actual strike, not after the victim has already lost HP.
+	var pose := 5 if name == "attack" and _readability_can_pose() else 0
+	art_sprite.texture = sprite_frames.get_frame_texture(name, pose)
 	if name == "death":
 		frame_one_shot_time = INF
 	else:
@@ -1204,6 +1246,11 @@ func _update_frame_animation(delta: float) -> void:
 	else:
 		index = mini(index, count - 1)
 	var frame_texture: Texture2D = sprite_frames.get_frame_texture(frame_state, index)
+	if frame_state == "attack" and _readability_can_pose():
+		# Visual sample only: leave frame state, timers, RNG calls and
+		# simulation unchanged. Never replay the wind-up after a hit.
+		frame_texture = sprite_frames.get_frame_texture("attack", 5) if frame_time <= READABILITY.CONTACT_POSE_TIME \
+			else sprite_frames.get_frame_texture("idle", 0)
 	if art_sprite.texture != frame_texture:
 		art_sprite.texture = frame_texture
 
@@ -1280,6 +1327,10 @@ func _attack_target() -> void:
 	if diagnostic_attack.has_connections():
 		diagnostic_attack.emit(self, primary_target)
 	var impact_position := primary_target.global_position
+	var pilot := _readability_active()
+	var gart_hits: Array[Vector2] = []
+	if pilot:
+		_readability_fx.clear_windup(get_instance_id())
 	_play_attack_feedback(primary_target)
 	var cue := "attack"
 	if is_boss:
@@ -1297,6 +1348,16 @@ func _attack_target() -> void:
 	primary_target.take_damage(strike_damage, visual_role, global_position, self)
 	if diagnostic_damage.has_connections():
 		diagnostic_damage.emit(self, primary_target, before_damage - primary_target.hp)
+	if pilot:
+		var primary_loss := before_damage - primary_target.hp
+		if visual_role == "gart":
+			if primary_loss > 0.0:
+				gart_hits.append(impact_position)
+		else:
+			var shield_roles := ["knight", "crypt_guard", "bone_bailiff", "royal_deserter_shield"]
+			var mitigated := primary_target.visual_role in shield_roles \
+				and primary_loss < minf(before_damage, strike_damage) - 0.001
+			_readability_fx.contact(visual_role, global_position, impact_position, mitigated)
 
 	if strike_radius <= 0.0 or splash_damage_multiplier <= 0.0:
 		return
@@ -1313,9 +1374,14 @@ func _attack_target() -> void:
 
 		if unit.global_position.distance_to(impact_position) <= strike_radius:
 			var before_splash: float = unit.hp
+			var splash_position := unit.global_position
 			unit.take_damage(splash_damage, visual_role, global_position, self)
 			if diagnostic_damage.has_connections():
 				diagnostic_damage.emit(self, unit, before_splash - unit.hp)
+			if pilot and visual_role == "gart" and before_splash > unit.hp:
+				gart_hits.append(splash_position)
+	if pilot and visual_role == "gart":
+		_readability_fx.gart_impact(impact_position, strike_radius, gart_hits)
 
 func _apply_combat_hit_stop() -> void:
 	var duration := 0.045
@@ -1335,7 +1401,8 @@ func _play_attack_feedback(primary_target: BattleUnit) -> void:
 	var direction := global_position.direction_to(primary_target.global_position)
 	var style := _get_attack_style()
 	var rest_position := _art_rest_position()
-	var authored_motion := uses_polished_enemy_art or ANIMATION_LIBRARY.is_live_c3_hero_frames(visual_role, sprite_frames)
+	var authored_motion := uses_polished_enemy_art or ANIMATION_LIBRARY.is_live_c3_hero_frames(visual_role, sprite_frames) \
+		or _readability_can_pose()
 
 	if authored_motion:
 		# D403: the C3 atlas already contains its own sword swing, bow draw

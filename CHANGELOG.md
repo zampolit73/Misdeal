@@ -1,3 +1,8 @@
+## 2026-12-03 — Combat readability QA pilot
+
+- Isolated F6 Last Bell and Gart XIII A/B: use existing anticipation/contact poses, add local sword/arrow marks and show Gart's actual circular splash plus confirmed victim feedback.
+- No delayed projectile, new timing, new atlas, or campaign rollout. V switches presentation without changing combat.
+
 ## 2026-12-03 — Arena scale pass
 
 - Refine formations near the painted stage/cover in Theatre, Firing Square and Court. Separate the shared Ossuary foreground only in Ossuary Gate and Death Wager.
