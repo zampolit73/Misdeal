@@ -1,0 +1,24 @@
+# Anti-Slop Technical Polish 1.0 — 2026-12-03
+
+Baseline: 9088e2b04219b513cc4fb997a41ecb7b538f3b65. Runtime after the pass: [8013fde](https://github.com/zampolit73/Misdeal/commit/8013fde94425614b6ab300f667b727620bedb4c6). Scope: technical remediation of audit findings without changing accepted art, mechanics, economy, balance or audio. This is not a new comprehensive quality score or commercial release approval.
+
+| Audit finding | Implementation / evidence | Status |
+| --- | --- | --- |
+| AS-QA-01 P1 | `scripts/dev/qa_hub_act2_preview.gd`, `qa_hub_routes_smoke.gd`: real choose_event result; checks actual committed outcome and film action/event ID. Conditional prerequisites and cost seeded only in isolated direct QA. Grain Check screenshot showed `grain_provenance_documented`. | Corrected; all 63 second-act outcomes verified, including zero-gold/facts-off fixture. |
+| AS-01 P1 | `scripts/ui/event_choice_presentation.gd`, `scripts/reward/{reward,hero_development,elite_trophy,death_wager_view}.gd`: cost effect and restriction text retained in accessible copy and explicit existing card reader; right-click/F inspection does not commit choice. Captures `event_hover.png`, `event_reader.png`, `elite_hover.png`, `elite_reader.png` show unblocked card surfaces and the reader. | Corrected for inspected decision/reward surfaces; human keyboard and small-window review pending. |
+| AS-02 P1 | `scripts/battle/{battle,unit}.gd`: elevated independent readout lane packing, reserved marker space and displacement leader lines. Tested dense readouts without changing actor position/HP. | Readout overlap mitigated; sprite overlap and precise action-target readability remain open. |
+| AS-03 P1 | Same files: allies diamond, enemies square alongside existing palette; visible in actual live battle captures. | Corrected team marker differentiation; normal-speed confirmation pending. |
+| AS-14 P2 | `scripts/ui/achievement_notice.gd`, `scenes/battle/battle.tscn`: block during battle/result, reward, Travel, intro, run-end and embedded campaign story phases; pause queued visible notice timer, clear on profile change. Test confirms blockers and resume. | Technical guard in place; live F5 campaign wrapper review pending. |
+| AS-15 P2 | `scripts/travel/travel_chrome.gd`, `travel_transition.gd`: strengthened title color, outline and opacity. Native V5 sampled title frames at 2.64 s and 4.61 s in Lost Purse (safe) and Ash Rest (leave). | Contrast improved, no change to motion or timing. |
+
+## Verification
+
+- Godot 4.7.2 stable, headless GUT: 452/452 tests from 89 scripts, 102,465 assertions, 19 warnings; pre-final wrapper-only notice guard. After that guard: targeted GUT 2/2, 18 assertions. Targeted regression test file: `tests/unit/test_anti_slop_technical.gd`. Existing dense combat regression: `tests/unit/test_final_visual_audit_p1.gd`. Existing approved asset hash assertions passed.
+- `scripts/dev/qa_hub_routes_smoke.gd`: 1434/1434 twice. 46 I live cards, 29 I Travel routes; 46 II offers, 46 II cards, 22 battle layouts, 63 film outcomes, 8 direct screens. Second run: travel fixtures start with zero gold and no story facts.
+- Native Godot renderer, 1280×720, Russian, Xorg dummy and llvmpipe, fixed 15 fps, dummy audio. Final capture set: 17 PNG frames (4 card hover/reader, 1 Grain Check, 12 combat frames) and 4 additional V5 title JPG samples. Combat captures are from Graveyard Ambush, Last Bell, Two Uniforms and Closing Market at approx. 3.2, 4.8 and 6.4 s. They establish rendered layout and contrast at sampled frames, not motion quality or physical contact at real speed. Capture filenames describe the local evidence set, not committed binary assets.
+- Reproduce via F6 QA Hub using the named encounters/choices, right-click/F reader, and the standard simulated combat or Travel actions. Record native resolution, seed and actual revision. Use F5 for campaign continuity and physical/temporal perception.
+- The license inventory ancestry check could not complete in the shallow work checkout. No new assets/dependencies; this is not a license clearance. The release rights gate still applies.
+
+## Remaining work and boundaries
+
+No redrawing, procedural asset replacements, new VFX, full-speed motion approval, score uplift, audio listening/mix judgment, full human F5 run, or commercial release approval in this pass. AS-04/boss staging and remaining art-quality findings (including AS-12 Lost Purse actor fidelity) need dedicated art/motion evidence and scoped decisions. Preserve existing style approvals. Native playtest should verify dense sprite/contact and cue-to-target readability, boss critical path, smaller-window UI, physical card feel, audio, trajectory/ground contact and campaign saves. Follow [Handoff](../../HANDOFF.md) and [Roadmap](../../ROADMAP.md).

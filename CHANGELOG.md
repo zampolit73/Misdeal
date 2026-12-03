@@ -1,5 +1,12 @@
 # Misdeal — changelog
 
+## Anti-Slop Technical Polish 1.0 · 2026-12-03
+
+- F6 Act II Travel runs the real chosen event outcome, including conditional outcomes; verified 63/63 and 1434/1434 route checks.
+- Replaced obstructive decision/reward card tooltips with explicit non-committing readers and accessible copy. Deferred achievement notices during combat, rewards and cinematics.
+- Separated crowded battle readouts, added diamond/square team markers, and improved Travel title contrast. No approved art, battle rules, stats or audio assets changed.
+- Added regression coverage and recorded native capture scope, remaining motion/audio/art reviews and technical limitations. [Evidence](docs/qa/anti_slop_technical/README.md).
+
 ## Developer Tools & CI Optimization 1.0 · 2026-12-03
 
 - Documented 33 workflows and 325 developer tools with their scene, script, docs and CI relationships.

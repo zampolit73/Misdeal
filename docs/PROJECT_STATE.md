@@ -1,6 +1,6 @@
 # Misdeal — project state
 
-Runtime baseline on 3 December 2026: [`c8f51160`](https://github.com/zampolit73/Misdeal/commit/c8f5116041317016c5ef0d6684fd56f617f07fa1). Playable Godot 4.7.x / GDScript prototype. Start [F5 or F6](../README.md#run-locally). [Handoff](HANDOFF.md) is the next-session entry point.
+Runtime baseline on 3 December 2026: [`8013fde9`](https://github.com/zampolit73/Misdeal/commit/8013fde94425614b6ab300f667b727620bedb4c6). Playable Godot 4.7.x / GDScript prototype. Start [F5 or F6](../README.md#run-locally). [Handoff](HANDOFF.md) is the next-session entry point.
 
 ## Campaign and persistence
 
@@ -17,7 +17,7 @@ Runtime baseline on 3 December 2026: [`c8f51160`](https://github.com/zampolit73/
 ## Presentation and readiness
 
 - Card material C 1.7, common UI in both acts and selected art direction are live. Approved ranged feedback is live in both acts. F6 retains A/B and melee readability variants. Closing Market background motion is a separate F6 pilot. [Design system](DESIGN_SYSTEM.md) · [Combat feedback](qa/combat_readability_pilot/README.md) · [Market](qa/closing_market_motion/README.md).
-- The [F6 QA Hub](QA_HUB.md) isolates checkpoints from the player slot. Full GUT recorded 450/450 on the Developer Tools baseline. The manual Visual run reproduced the legacy Travel Batch 03 capture failure. Human F5, native motion/audio and release rights remain open. See the [CI baseline](CI_AUTOMATION.md), [Roadmap](ROADMAP.md) and [archive](archive/README.md).
+- The [F6 QA Hub](QA_HUB.md) isolates checkpoints from the player slot. Anti-Slop Technical Polish 1.0 now resolves all 63 Act II Travel outcomes through the actual event choice, removes overlapping choice/reward hover tooltips in favor of explicit card readers, separates battle HP readouts and gives teams distinct marker forms, defers achievement notices in blocking scenes, and improves Travel title contrast. Full GUT recorded 452/452 (before the final wrapper-only notice guard); final targeted regression 2/2; F6 route smoke 1434/1434. [Technical polish evidence and limitations](qa/anti_slop_technical/README.md). The manual Visual run reproduced the legacy Travel Batch 03 capture failure. Human F5, native motion/audio and release rights remain open. See the [CI baseline](CI_AUTOMATION.md), [Roadmap](ROADMAP.md) and [archive](archive/README.md).
 
 ## Developer tools and CI
 

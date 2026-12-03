@@ -4,6 +4,10 @@
 
 CI Optimization 1.0 documented the developer inventory and consolidated Godot installation. Smart QA still runs the same GUT, smoke, capture and provenance checks for runtime changes. Travel Batch 03, Court and the reproduced Act II save-smoke assertion `no relic preserves HP price` are separate triage work. Check the recorded runs before diagnosing CI or proposing further consolidation. [CI baseline and verification](CI_AUTOMATION.md).
 
+## Anti-Slop Technical Polish 1.0 follow-up
+
+The technical pass is on main. In F6 and then F5, hover decision and reward cards (cost and adjacent cards must stay clear); right-click or press F on focused cards to inspect their complete details, then close and confirm no cost or action was committed. Test both mouse and keyboard. Review dense combat at actual speed: Last Bell, Graveyard Ambush, Two Uniforms, Closing Market, and XIII. Check HP/label separation, diamond allies, square enemies and displaced-bar leader lines; physical sprite overlaps and cue-to-target clarity remain a separate review. Verify achievement notices wait until safe scenes, including the I → II comic and embedded II Travel. Recheck Lost Purse and Ash Rest titles at native and small-window sizes. [Evidence, test limits and residual work](qa/anti_slop_technical/README.md).
+
 ## First route
 
 1. **F5:** play or resume a legitimate I run. Reach Bone Warden XIII, start «На Южную дорогу» from victory, and confirm landing after the comic. Check actual surviving party, HP, gold, build and one-use state at the first deal.
@@ -27,4 +31,4 @@ I → «Кровавая книга» → «Подписать кровью». C
 
 - The 2 December audit used P0 as a **gameplay investigation priority** for Hunt in Last Bell, recruitment incentive and ordinary Act II pressure. Scoped follow-ups landed. Human confirmation and broader balance remain open. Reproduce and prioritize current findings before changing rules. [Original triage](qa/combat_gameplay_audit_2026-12-02/README.md) · [Follow-up state](PROJECT_STATE.md#combat-and-builds).
 - Legacy Travel Batch 03 broad-smoke capture failure and headless teardown warnings are separate technical follow-ups. Commercial distribution still needs the rights gate. [Travel QA](TRAVEL_BATCH03_REVIEW.md) · [Licensing](LICENSE_POLICY.md).
-- Earlier handoffs are available in the [archive](archive/README.md). Continue from this file; retain the existing runtime baseline until a new change is requested.
+- Earlier handoffs are available in the [archive](archive/README.md). Continue from this file and verify the current main revision.
