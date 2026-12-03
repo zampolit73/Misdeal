@@ -141,10 +141,21 @@ func test_battle_captions_preserve_positions_hp_and_separate_dense_labels() -> v
 		var health: Array = named.map(func(unit): return unit.hp)
 		battle._layout_unit_captions()
 		var rectangles: Array[Rect2] = []
+		for unit in battle.units:
+			if not unit.alive or not unit.health_bar.is_visible_in_tree():
+				continue
+			var bar: ProgressBar = unit.health_bar
+			assert_false(bar.z_as_relative)
+			assert_gt(bar.z_index, unit.art_sprite.z_index + unit.z_index)
+			assert_not_null(bar.get_node_or_null("TeamBadge"))
+			var rect := Rect2(bar.global_position - Vector2(15, 5), bar.size + Vector2(15, 10))
+			for previous in rectangles:
+				assert_false(rect.intersects(previous), "HP readouts overlap")
+			rectangles.append(rect)
 		for unit in named:
 			assert_eq(unit.global_position, Vector2(600, 390))
 			var label := unit.name_label
-			assert_eq(label.z_index, 1800)
+			assert_eq(label.z_index, 2200)
 			assert_false(label.z_as_relative)
 			assert_eq(label.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 			var rect := label.get_global_rect()

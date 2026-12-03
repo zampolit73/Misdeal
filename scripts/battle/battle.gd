@@ -1415,12 +1415,44 @@ func _on_unit_health_critical(unit: BattleUnit) -> void:
 	_show_wizard_line("%s уже слышит, как стол считает последнюю карту." % unit.display_name, true)
 
 
-# Place visible captions before both preparation and live combat handling.
-# Unit positions, actor z sorting, health and target hit regions are untouched.
+# Layout the small readouts separately from y-sorted unit silhouettes.
+# Keep original positions whenever there is room, otherwise find the nearest
+# free lane and draw a short leader back to the unit's authored HP anchor.
+# No combat actor positions or targeting state are modified.
+func _readout_rect(anchor: Vector2, extent: Vector2, occupied: Array[Rect2], prefer_up: bool) -> Rect2:
+	var area := Rect2(8.0, 145.0, 1264.0, 411.0)
+	anchor.x = clampf(anchor.x, area.position.x, area.end.x - extent.x)
+	anchor.y = clampf(anchor.y, area.position.y, area.end.y - extent.y)
+	var original := Rect2(anchor, extent)
+	var best := original
+	var best_distance := INF
+	var lane_height := extent.y + 5.0
+	for lane in range(14):
+		for direction in [-1.0 if prefer_up else 1.0, 1.0 if prefer_up else -1.0]:
+			for dx in [0.0, -25.0, 25.0, -50.0, 50.0, -75.0, 75.0]:
+				var candidate := Rect2(anchor + Vector2(dx, direction * lane * lane_height), extent)
+				if not area.encloses(candidate):
+					continue
+				var distance := candidate.position.distance_squared_to(anchor)
+				if distance >= best_distance:
+					continue
+				var clear := true
+				for previous in occupied:
+					if candidate.grow(2.0).intersects(previous):
+						clear = false
+						break
+				if clear:
+					best = candidate
+					best_distance = distance
+		if best_distance == 0.0 or (lane + 1) * lane_height > sqrt(best_distance):
+			break
+	return best
+
+
 func _layout_unit_captions() -> void:
 	var visible_units: Array[BattleUnit] = []
 	for unit in units:
-		if is_instance_valid(unit) and unit.alive and unit.name_label.is_visible_in_tree():
+		if is_instance_valid(unit) and unit.alive:
 			visible_units.append(unit)
 	visible_units.sort_custom(func(a: BattleUnit, b: BattleUnit) -> bool:
 		if not is_equal_approx(a.global_position.y, b.global_position.y):
@@ -1430,29 +1462,24 @@ func _layout_unit_captions() -> void:
 		return a.get_instance_id() < b.get_instance_id())
 	var occupied: Array[Rect2] = []
 	for unit in visible_units:
+		if not unit.health_bar.is_visible_in_tree():
+			continue
+		# Include the team badge in collision detection, not just the bar.
+		var desired := unit.global_position + unit.health_bar_anchor - Vector2(15.0, 5.0)
+		var extent := unit.health_bar.size + Vector2(15.0, 10.0)
+		var chosen := _readout_rect(desired, extent, occupied, true)
+		unit.place_health_readout(chosen.position + Vector2(15.0, 5.0))
+		occupied.append(chosen)
+	for unit in visible_units:
 		var label := unit.name_label
+		if not label.is_visible_in_tree():
+			continue
 		var font: Font = label.get_theme_font("font")
 		var font_size: int = label.get_theme_font_size("font_size")
 		var extent := Vector2(ceilf(font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x) + 8.0,
 			maxf(22.0, ceilf(font.get_height(font_size)) + 4.0))
 		var anchor := unit.global_position + Vector2(-extent.x * 0.5, unit.name_label_anchor_y)
-		# Combat Planning takes over at y=560. Captions stay above that strip.
-		anchor.x = clampf(anchor.x, 8.0, 1272.0 - extent.x)
-		anchor.y = clampf(anchor.y, 145.0, 556.0 - extent.y)
-		var chosen := Rect2(anchor, extent)
-		for lane in range(12):
-			var y := anchor.y - float(lane) * (extent.y + 3.0)
-			if y < 145.0:
-				break
-			var candidate := Rect2(Vector2(anchor.x, y), extent)
-			var collision := false
-			for previous in occupied:
-				if candidate.grow(2.0).intersects(previous):
-					collision = true
-					break
-			if not collision:
-				chosen = candidate
-				break
+		var chosen := _readout_rect(anchor, extent, occupied, false)
 		label.size = extent
 		label.global_position = chosen.position
 		occupied.append(chosen)

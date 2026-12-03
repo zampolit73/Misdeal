@@ -223,6 +223,8 @@ var c3_walk_has_sample := false
 @onready var rim_sprite: Sprite2D = $RimSprite
 @onready var art_sprite: Sprite2D = $ArtSprite
 var name_label_anchor_y := 48.0
+var health_bar_anchor := Vector2.ZERO
+var _health_leader: Line2D
 @onready var name_label: Label = $NameLabel
 @onready var health_bar: ProgressBar = $HealthBar
 
@@ -347,6 +349,8 @@ func _ready() -> void:
 		var bar_bottom := minf(health_bar.offset_bottom, painted_top-6.0)
 		health_bar.offset_top += bar_bottom-health_bar.offset_bottom
 		health_bar.offset_bottom = bar_bottom
+	health_bar_anchor = health_bar.position
+	_mount_health_identity()
 	health_bar.max_value = max_hp
 	health_bar.value = hp
 	queue_redraw()
@@ -532,6 +536,47 @@ func _apply_health_bar_style() -> void:
 
 	health_bar.add_theme_stylebox_override("background", background)
 	health_bar.add_theme_stylebox_override("fill", fill)
+
+# Drawing-only identity: a diamond for our party, a square for opponents.
+# The original sprite/HP data/faction colour stay intact, including D412 Knight.
+func _mount_health_identity() -> void:
+	health_bar.z_as_relative = false
+	health_bar.z_index = 2201
+	name_label.z_index = 2200
+	var badge := Polygon2D.new()
+	badge.name = "TeamBadge"
+	badge.position = Vector2(-7.0, health_bar.size.y * 0.5)
+	badge.polygon = PackedVector2Array([Vector2(0,-6),Vector2(6,0),Vector2(0,6),Vector2(-6,0)]) if team == 0 else PackedVector2Array([Vector2(-5,-5),Vector2(5,-5),Vector2(5,5),Vector2(-5,5)])
+	badge.color = Color("91c7ed") if team == 0 else Color("db896e")
+	var border := Polygon2D.new()
+	border.polygon = badge.polygon
+	border.scale = Vector2.ONE * 1.27
+	border.color = Color("1a1615")
+	badge.add_child(border)
+	border.show_behind_parent = true
+	health_bar.add_child(badge)
+	_health_leader = Line2D.new()
+	_health_leader.name = "HealthLeader"
+	_health_leader.width = 1.5
+	_health_leader.default_color = Color("91c7edb0") if team == 0 else Color("db896eb0")
+	_health_leader.z_as_relative = false
+	_health_leader.z_index = 2199
+	_health_leader.hide()
+	add_child(_health_leader)
+
+
+func place_health_readout(at: Vector2) -> void:
+	# 'at' and the original authored anchor use the same canvas coordinate
+	# space. Neither changes the unit, collision, weapon or target.
+	health_bar.global_position = at
+	var delta := health_bar.position - health_bar_anchor
+	if not is_instance_valid(_health_leader):
+		return
+	_health_leader.visible = alive and health_bar.visible and delta.length_squared() > 16.0
+	if _health_leader.visible:
+		var center := Vector2(health_bar.size.x * 0.5, health_bar.size.y * 0.5)
+		_health_leader.points = PackedVector2Array([health_bar_anchor + center, health_bar.position + center])
+
 
 func set_combat_bounds(bounds: Rect2) -> void:
 	combat_bounds = bounds
@@ -1933,6 +1978,8 @@ func _die() -> void:
 	target = null
 	health_bar.value = 0.0
 	health_bar.visible = false
+	if is_instance_valid(_health_leader):
+		_health_leader.hide()
 	name_label.visible = false
 	var cue := "enemy_death" if team == 1 else ("death_armor" if visual_role == "knight" else "death_cloth")
 	if is_boss:
