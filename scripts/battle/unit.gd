@@ -118,6 +118,7 @@ signal died(unit: BattleUnit)
 signal health_critical(unit: BattleUnit)
 signal boss_enraged(unit: BattleUnit)
 signal placement_rejected(unit: BattleUnit)
+signal diagnostic_audio_requested(unit: BattleUnit, event_name: String)
 
 # Optional in production; benchmarks observe actual attacks/damage/heals.
 # The opt-in planning fixture also subscribes for personal event conditions.
@@ -818,18 +819,37 @@ func _process(delta: float) -> void:
 	# Face the displacement AFTER avoidance, plan constraints and arena
 	# clamping; a retreating archer must not reuse the forward walk backwards.
 	_face_walk_displacement(position - prior_position, delta)
-	if team == 1 and not is_boss and (visual_role.begins_with("bone_") or visual_role in SKELETAL_STEP_ROLES):
-		var ground_distance := position.distance_to(prior_position)
-		# Ignore tiny separation nudges. Measure travel independently of the walk animation.
-		if ground_distance >= delta * 18.0:
-			_bone_step_distance += ground_distance
-		if _bone_step_distance >= BONE_STRIDE_DISTANCE:
-			_bone_step_distance = fposmod(_bone_step_distance, BONE_STRIDE_DISTANCE)
-			_play_combat_audio("enemy_step")
 	z_index = int(position.y)
 	_readability_windup(pilot_candidate)
+	_update_skeletal_footfall(position.distance_to(prior_position), delta)
 	_sync_rim_visual()
 	queue_redraw()
+
+
+# Keep the already-approved four stone samples and distance cadence.
+# A separation push or an active strike is not a painted footfall.
+func _update_skeletal_footfall(distance: float, delta: float) -> void:
+	if team != 1 or is_boss or not (visual_role.begins_with("bone_") or visual_role in SKELETAL_STEP_ROLES):
+		return
+	var walking := not _facing_pose_locked() and visual_moving and distance >= delta * 18.0
+	if sprite_frames != null:
+		walking = walking and frame_state == "walk"
+		if walking:
+			# A revocable ranged preparation can replace a walk cel on
+			# this tick. Match the actually displayed texture, not just state.
+			var painted_walk := false
+			for i in range(sprite_frames.get_frame_count("walk")):
+				if art_sprite.texture == sprite_frames.get_frame_texture("walk", i):
+					painted_walk = true
+					break
+			walking = painted_walk
+	if not walking:
+		_bone_step_distance = 0.0
+		return
+	_bone_step_distance += distance
+	if _bone_step_distance >= BONE_STRIDE_DISTANCE:
+		_bone_step_distance = fposmod(_bone_step_distance, BONE_STRIDE_DISTANCE)
+		_play_combat_audio("enemy_step")
 
 
 func _set_gart_lean(angle: float) -> void:
@@ -1513,6 +1533,8 @@ func _attack_target() -> void:
 	var cue := "attack"
 	if is_boss:
 		cue = "boss_attack"
+	elif visual_role == "gart" and has_enrage_phase:
+		cue = "gart_attack"
 	elif visual_role in CREATURE_AUDIO_ROLES:
 		cue = "creature_attack"
 	elif team == 1 and visual_role not in HUMAN_ENEMY_ROLES and visual_role not in COMBAT_SOUND.RANGED_ROLES and visual_role not in COMBAT_SOUND.MAGIC_ROLES:
@@ -1846,7 +1868,7 @@ func _trigger_enrage() -> void:
 	# Standalone sprite reviews still receive their original local cue.
 	if not boss_enraged.has_connections():
 		_show_status_text("ЯРОСТЬ!", Color(1.0, 0.42, 0.20, 1.0))
-	_play_combat_audio("boss")
+	_play_combat_audio("gart_phase" if visual_role == "gart" and has_enrage_phase else "boss")
 	boss_enraged.emit(self)
 	queue_redraw()
 
@@ -2053,6 +2075,8 @@ func _die() -> void:
 	var cue := "enemy_death" if team == 1 else ("death_armor" if visual_role == "knight" else "death_cloth")
 	if is_boss:
 		cue = "boss_death"
+	elif visual_role == "gart" and has_enrage_phase:
+		cue = "gart_death"
 	elif visual_role in CREATURE_AUDIO_ROLES or visual_role in HUMAN_ENEMY_ROLES:
 		cue = "death_armor" if visual_role == "royal_deserter_shield" else "death_cloth"
 	_play_combat_audio(cue)
@@ -2128,6 +2152,8 @@ func _spawn_death_fragments() -> void:
 func _play_combat_audio(event_name: String) -> void:
 	if get_tree() == null:
 		return
+	if diagnostic_audio_requested.has_connections():
+		diagnostic_audio_requested.emit(self, event_name)
 	get_tree().call_group("combat_audio", "play_event", event_name, visual_role)
 
 func _draw() -> void:

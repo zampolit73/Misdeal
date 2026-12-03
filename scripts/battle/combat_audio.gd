@@ -1,5 +1,8 @@
 extends Node
 
+# Opt-in diagnostic observer; no output or allocation in ordinary play.
+signal diagnostic_cue(event_name: String, role: String, family: String, disposition: String, voice_index: int, displaced_priority: int)
+
 const VOICE_COUNT := 6
 const PALETTE := "res://assets/audio/combat/v2/"
 const HOTFIX_PALETTE := "res://assets/audio/combat/hotfix/"
@@ -41,6 +44,11 @@ const CUES := {
 	"boss_attack": ["warden-strike", 235, 4, -5.0],
 	"boss": ["warden-phase", 750, 6, -4.0],
 	"boss_death": ["warden-fall", 850, 6, -4.0],
+	# Gart is human, not a second skeletal Warden. Reuse known material
+	# cues from the existing palette; no new recording or ambient loop.
+	"gart_attack": ["blade", 235, 4, -6.0],
+	"gart_phase": ["engage", 750, 6, -6.0],
+	"gart_death": ["body-fall", 850, 6, -6.0],
 	"order": ["command", 105, 1, -12.0],
 	"start": ["engage", 850, 4, -9.0],
 	"victory": ["victory", 850, 5, -8.0],
@@ -84,20 +92,25 @@ func _ready() -> void:
 func play_event(event_name: String, role: String = "") -> void:
 	var family := _get_attack_stream_key(role) if event_name == "attack" else event_name
 	if not CUES.has(family):
+		_trace_cue(event_name, role, family, "unknown")
 		return
 	var settings: Array = CUES[family]
 	var now := Time.get_ticks_msec()
 	if now - int(_last_played_ms.get(family, -100000)) < int(settings[1]):
+		_trace_cue(event_name, role, family, "throttled")
 		return
 	var key := "bow_b" if family == "attack_ranged" and _ranged_accepted % 2 == 1 else family
 	var stream := _steps[_step_variant] if family == "enemy_step" else _streams.get(key) as AudioStream
 	if stream == null:
+		_trace_cue(event_name, role, family, "missing_stream")
 		return
 	var priority := int(settings[2])
 	var chosen := _choose_voice(priority)
 	if chosen < 0:
+		_trace_cue(event_name, role, family, "no_voice")
 		return
 	var voice := _voices[chosen]
+	var displaced_priority := _voice_priorities[chosen] if voice.playing else 0
 	voice.stop()
 	voice.stream = stream
 	voice.volume_db = output_volume_db + float(settings[3])
@@ -111,6 +124,12 @@ func play_event(event_name: String, role: String = "") -> void:
 		_ranged_accepted += 1
 	elif family == "enemy_step":
 		_step_variant = (_step_variant + 1) % _steps.size()
+	_trace_cue(event_name, role, family, "played", chosen, displaced_priority)
+
+
+func _trace_cue(event_name: String, role: String, family: String, disposition: String, chosen: int = -1, displaced_priority: int = 0) -> void:
+	if diagnostic_cue.has_connections():
+		diagnostic_cue.emit(event_name, role, family, disposition, chosen, displaced_priority)
 
 
 func _choose_voice(incoming_priority: int) -> int:
@@ -118,12 +137,18 @@ func _choose_voice(incoming_priority: int) -> int:
 		var index := (_voice_index + offset) % _voices.size()
 		if not _voices[index].playing:
 			return index
+	# When the six voices are full, always steal the LOWEST eligible
+	# priority first. Age is only a tie-breaker within that priority.
+	# An old boss/phase tail must not be stolen while a newer step plays.
 	var oldest := 9223372036854775807
+	var lowest_priority := incoming_priority + 1
 	var candidate := -1
 	for index in range(_voices.size()):
-		if _voice_priorities[index] > incoming_priority:
+		var playing_priority := _voice_priorities[index]
+		if playing_priority > incoming_priority:
 			continue
-		if _voice_started_ms[index] < oldest:
+		if playing_priority < lowest_priority or (playing_priority == lowest_priority and _voice_started_ms[index] < oldest):
+			lowest_priority = playing_priority
 			oldest = _voice_started_ms[index]
 			candidate = index
 	return candidate
@@ -142,11 +167,11 @@ func _get_attack_stream_key(role: String) -> String:
 func _get_pitch_scale(family: String, role: String) -> float:
 	if family == "enemy_step":
 		return 1.0
-	if family in ["heal", "last_rite", "whistle", "boss_entrance", "boss", "boss_death"]:
+	if family in ["heal", "last_rite", "whistle", "boss_entrance", "boss", "boss_death", "gart_phase", "gart_death"]:
 		return 1.0
 	var base := 1.0
 	if family == "death_cloth" and role == "mage":
 		base = 0.90
-	elif family == "creature_attack":
+	elif family in ["creature_attack", "gart_attack"]:
 		base = 0.86
 	return base * _pitch_rng.randf_range(0.96, 1.04)

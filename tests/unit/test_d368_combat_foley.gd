@@ -82,3 +82,80 @@ func test_d368_audition_is_a_real_f6_scene() -> void:
 		add_child_autofree(scene)
 		assert_true(scene.has_node("CombatAudio"))
 		assert_true(scene.has_node("Background"))
+
+
+func test_busy_pool_steals_lowest_priority_then_oldest() -> void:
+	var audio := _new_audio()
+	var priorities: Array = audio.get("_voice_priorities")
+	var started: Array = audio.get("_voice_started_ms")
+	# Older phase/attack, newer low-priority steps, then two equal low
+	# priority cues. With the old allocator, voice 0 was stolen.
+	var fixture := [6, 4, 3, 1, 1, 2]
+	for i in range(fixture.size()):
+		var voice := audio.get_child(i) as AudioStreamPlayer
+		voice.stream = load(COMBAT_SCRIPT.PALETTE + "warden-phase.wav")
+		voice.play()
+		priorities[i] = fixture[i]
+		started[i] = 100 + i
+	assert_eq(audio._choose_voice(6), 3, "Preserve older critical cues while a step is active")
+	started[4] = 90
+	assert_eq(audio._choose_voice(6), 4, "Age breaks ties within lowest priority")
+	for i in range(fixture.size()):
+		priorities[i] = 4
+	assert_eq(audio._choose_voice(3), -1, "A routine cue cannot interrupt a boss/phase voice")
+	assert_eq(audio._choose_voice(4), 4, "Equal eligible priority still uses oldest")
+
+
+func _new_actor(role: String, team: int, at: Vector2) -> BattleUnit:
+	var arena := Node2D.new()
+	add_child_autofree(arena)
+	var actor := load("res://scenes/battle/unit.tscn").instantiate() as BattleUnit
+	actor.configure(load("res://resources/units/" + role + ".tres"), team, at)
+	actor.use_polished_enemy_art = team == 1
+	arena.add_child(actor)
+	actor.set_process(false)
+	actor.set_process_input(false)
+	return actor
+
+
+func test_real_gart_actions_use_human_boss_cues_not_warden_bones() -> void:
+	var audio := _new_audio()
+	var gart := _new_actor("gart", 1, Vector2(420, 350))
+	var hero := _new_actor("knight", 0, Vector2(360, 350))
+	var heard: Array[String] = []
+	gart.diagnostic_audio_requested.connect(func(_u: BattleUnit, event: String): heard.append(event))
+	gart.target = hero
+	gart._attack_target()
+	assert_has(heard, "gart_attack")
+	assert_eq(audio._streams["gart_attack"].resource_path, COMBAT_SCRIPT.PALETTE + "blade.wav")
+	gart.take_damage(gart.max_hp * (1.01 - gart.enrage_threshold))
+	assert_true(gart.enraged)
+	assert_has(heard, "gart_phase")
+	assert_does_not_have(heard, "boss")
+	assert_eq(audio._streams["gart_phase"].resource_path, COMBAT_SCRIPT.PALETTE + "engage.wav")
+	gart.take_damage(100000.0)
+	assert_has(heard, "gart_death")
+	assert_eq(audio._streams["gart_death"].resource_path, COMBAT_SCRIPT.PALETTE + "body-fall.wav")
+	assert_false(gart.alive)
+
+
+func test_skeletal_steps_require_actual_walk_pose_and_distance() -> void:
+	var skeleton := _new_actor("skeleton", 1, Vector2(420, 350))
+	var cues: Array[String] = []
+	skeleton.diagnostic_audio_requested.connect(func(_u: BattleUnit, event: String): cues.append(event))
+	skeleton.visual_moving = true
+	skeleton.frame_state = "hit"
+	skeleton.art_sprite.texture = skeleton.sprite_frames.get_frame_texture("hit", 0)
+	skeleton._update_skeletal_footfall(40.0, 0.1)
+	assert_eq(cues.size(), 0, "A knockback or sliding strike is not a footfall")
+	skeleton.frame_state = "walk"
+	skeleton.art_sprite.texture = skeleton.sprite_frames.get_frame_texture("attack", 0)
+	skeleton._update_skeletal_footfall(40.0, 0.1)
+	assert_eq(cues.size(), 0, "State alone does not establish a painted walking pose")
+	skeleton.art_sprite.texture = skeleton.sprite_frames.get_frame_texture("walk", 0)
+	skeleton._update_skeletal_footfall(14.0, 0.1)
+	skeleton._update_skeletal_footfall(14.0, 0.1)
+	assert_eq(cues, ["enemy_step"])
+	skeleton.visual_moving = false
+	skeleton._update_skeletal_footfall(0.0, 0.1)
+	assert_eq(skeleton._bone_step_distance, 0.0, "No stale partial step when stopped")
