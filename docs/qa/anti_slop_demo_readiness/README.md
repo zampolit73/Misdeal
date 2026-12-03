@@ -66,3 +66,20 @@ For Knight replace I options with `knight 29004 recruit staged`; Mage `mage 2900
 - Act II save smoke 368/369 → 373/373. Campaign handoff smoke 715/715 across seven rosters. Gateway comic smoke 217/217. Full GUT: 461/461 (89 scripts, 102817 assertions, 20 warnings).
 - **Conditional GO for internal playable demo QA**, not commercial distribution. Human F5 from new game through both acts and alternate inputs/small-window checks remain open, specifically Knight XIII and Mage solo pressure, and visual inspection of all remaining content. Preserve approved art, original source art and F6-only pilot gates.
 - Still open: real painted weapon/feet contact, dense silhouette overlap, subjective audio acceptance and Jack II Travel, legacy Travel Batch 03/Court capture, exit ObjectDB warnings, full release licensing gate. A successful critical path does not stand for a full Anti-Slop category score. Next: review the catalog across both acts with native contact sheets and each distinct asset family, then address specific evidenced visual defects; test human F5 before release.
+
+
+## Current follow-up — Art 8.5 and native CI
+
+On current runtime `d595bf8d7293bc2b0519f531d7c97be6ce10fc45`, Godot 4.7.2 Linux, fixed 60 fps: all three previously qualifying seeds were rerun from New Game in independent fresh profiles using the existing scene-based control driver. Each source then finished II seed 713. No simulated battle victory or invented checkpoint. [Current results with battle trace, log hashes and exact terminal/landing values](control_runs_8_5.json).
+
+| Protagonist | Seed / roster | Act I real battles won | Act II checks / ending |
+|---|---|---:|---|
+| Knight | 29004 / Knight + Ranger | 4/4 | 126/126 / City |
+| Ranger | 29002 / Ranger | 4/4 | 126/126 / City |
+| Mage | 29003 / Mage + Ranger + Knight | 4/4 | 126/126 / City |
+
+All six exit 0, exact v3→v4 source, same run UID, terminal saved City and Continue unavailable assertions passed. ObjectDB teardown warnings: I 58/54/54 and II 42/41/42 in table order. Existing GUT 479/479 and QA Hub routes 1475/1475 from Art 8.5 promotion remain valid (production files unchanged). This confirms reachability, not solo Knight/Mage tuning, visual quality or human acceptance. These successful seeds did not encounter Funeral Procession; its distinct B plate is separately covered by the F6 regressions and still requires native review.
+
+Local graphical display **BLOCKED**: Xorg with installed dummy driver could not establish local display sockets. New [native workflow](../../../.github/workflows/f5-campaign-native.yml) is manual dispatch plus narrowly scoped push triggers. It uses the same established 67-check actual-input script, 1280×720, fixed 30fps, Xvfb/software renderer; each job copies the real v3 source before native launch, so the natural II profile remains independent. Snapshots and JSONL check ledger, import and both run logs are downloadable per hero (14 days). No movie/audio evidence in this lane; native screenshots/inputs are not human playtest. Actual graphical jobs **NOT RUN locally / CI pending**. User may use Actions → F5 campaign critical path (native) → Run workflow on main to refresh after later changes.
+
+Local workflow validation: YAML parse; all shell bodies `bash -n`; all three actual victory summary gates accepted, defeated variants rejected. A synthetic archived-check ledger/frame fixture passed the artifact validator; missing frame, wrong dimensions and failed check correctly rejected. These fixtures are solely validator tests, not rendered game evidence. Smart QA selector 21/21. Existing Smart QA and Court jobs remain separate; no changes to release status.

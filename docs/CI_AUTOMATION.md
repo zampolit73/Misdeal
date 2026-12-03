@@ -11,6 +11,10 @@
 
 - On the corrective main commit `2467bca`, [Actions run 47196234735](https://github.com/zampolit73/Misdeal/actions/runs/47196234735) confirmed the **native write/read/new-game step passed** (step 23); the remainder of the Release run was still in progress when checked during Art 8.5.
 
+## Native F5 campaign lane — 2026-12-04
+
+[Workflow](../.github/workflows/f5-campaign-native.yml) is a narrow additional lane (manual dispatch and main pushes affecting its own file or three existing drivers), not a change to Smart QA or its release gates. Three non-fail-fast matrix cases: Knight 29004 recruit/staged, Ranger 29002 baseline/assault, Mage 29003 recruit/staged. Require an actual XIII victory before copying its isolated profile, run the existing graphical actual-input checkpoint under Xvfb (67/67, 22 PNGs at 1280×720), then finish II seed 713 in the original isolated profile (126/126), even after a native failure when the I source succeeded. Upload each case's logs, frame ledger and stills, including on failures. No developer/user save or game logic changes. YAML, shell syntax, summary parsing and positive/negative frame-validator fixtures passed locally; actual graphical workflow pending on initial push. [Fresh headless evidence](qa/anti_slop_demo_readiness/control_runs_8_5.json). Prior 33-workflow inventory is a historical baseline; this adds one.
+
 ## CI layout by purpose
 
 | Lane | Current execution | Evidence and next boundary |

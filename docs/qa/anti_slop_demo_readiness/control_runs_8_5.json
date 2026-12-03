@@ -1,0 +1,607 @@
+{
+  "revision": "d595bf8d7293bc2b0519f531d7c97be6ce10fc45",
+  "date": "2026-12-04",
+  "engine": "Godot 4.7.2.stable.official.ed1daf0bf",
+  "mode": "headless fixed 60 fps, isolated profiles, real scene drivers; not native or human",
+  "act2_seed": 713,
+  "runs": [
+    {
+      "role": "knight",
+      "seed": 29004,
+      "policy": "recruit",
+      "plan": "staged",
+      "act1_exit": 0,
+      "act2_exit": 0,
+      "act1_selected": [
+        "rattling_bridge",
+        "bone_patrol",
+        "ash_rest",
+        "moon_seal",
+        "gravedigger_shop",
+        "unsent_letters",
+        "last_bell",
+        "bone_tax",
+        "crypt_guard",
+        "last_signal",
+        "wizard_tithe",
+        "last_camp",
+        "bone_warden"
+      ],
+      "act1_battles": [
+        {
+          "boss": false,
+          "card": "bone_patrol",
+          "encounter": "bone_patrol",
+          "failed": false,
+          "gold": 0,
+          "hp": {
+            "knight": 217.0,
+            "ranger": 63.45
+          },
+          "party": [
+            "knight",
+            "ranger"
+          ],
+          "seconds": 8.93333333333336,
+          "slot": 1,
+          "units": [
+            {
+              "alive": true,
+              "hp": 217.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 29.7,
+              "role": "ranger"
+            }
+          ],
+          "won": true
+        },
+        {
+          "boss": false,
+          "card": "last_bell",
+          "encounter": "last_bell",
+          "failed": false,
+          "gold": 0,
+          "hp": {
+            "knight": 239.375,
+            "ranger": 82.8
+          },
+          "party": [
+            "knight",
+            "ranger"
+          ],
+          "seconds": 11.3333333333335,
+          "slot": 6,
+          "units": [
+            {
+              "alive": true,
+              "hp": 172.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 49.05,
+              "role": "ranger"
+            }
+          ],
+          "won": true
+        },
+        {
+          "boss": false,
+          "card": "crypt_guard",
+          "encounter": "crypt_guard",
+          "failed": false,
+          "gold": 10,
+          "hp": {
+            "knight": 269.5,
+            "ranger": 72.315
+          },
+          "party": [
+            "knight",
+            "ranger"
+          ],
+          "seconds": 10.3000000000001,
+          "slot": 8,
+          "units": [
+            {
+              "alive": true,
+              "hp": 269.5,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 44.19,
+              "role": "ranger"
+            }
+          ],
+          "won": true
+        },
+        {
+          "boss": false,
+          "card": "bone_warden",
+          "encounter": "bone_warden",
+          "failed": false,
+          "gold": 2,
+          "hp": {
+            "knight": 98.675,
+            "ranger": 112.5
+          },
+          "party": [
+            "knight",
+            "ranger"
+          ],
+          "seconds": 21.8166666666667,
+          "slot": 12,
+          "units": [
+            {
+              "alive": true,
+              "hp": 16.3,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 112.5,
+              "role": "ranger"
+            }
+          ],
+          "won": true
+        }
+      ],
+      "landing": {
+        "party": [
+          "knight",
+          "ranger"
+        ],
+        "hp": {
+          "knight": 98.675,
+          "ranger": 112.5
+        },
+        "gold": 27,
+        "boss": true
+      },
+      "act2_checks": {
+        "passed": 126,
+        "total": 126
+      },
+      "ending": "city",
+      "same_run_uid": true,
+      "finished": true,
+      "final": {
+        "party_roles": [
+          "knight",
+          "ranger"
+        ],
+        "hero_current_hp": {
+          "knight": 286.775,
+          "ranger": 112.5
+        },
+        "gold": 0
+      },
+      "act1_log_sha256": "d461de6b8d1bd9327571920b9c84fc1dba516682a705e821ff0cb72e2a476af5",
+      "act2_log_sha256": "0e2e6f083e49d4944a0998a06e93d230d7af94a461f87bbd5f7c5e7ab7c301f1",
+      "act2_event_battle_trace": [
+        "EVENT 01 act2_horseshoe_on_door repair HP={ \"knight\": 114.675, \"ranger\": 112.5 } gold=20",
+        "BEFORE 02 act2_mill_channel HP={ \"knight\": 114.675, \"ranger\": 112.5 }",
+        "TERMINAL 02 act2_mill_channel HP={ \"knight\": 114.675, \"ranger\": 105.3 }",
+        "BATTLE 02 act2_mill_channel phase=offer HP={ \"knight\": 197.05, \"ranger\": 112.5 } gold=29",
+        "EVENT 03 act2_southern_ruts guide HP={ \"knight\": 197.05, \"ranger\": 112.5 } gold=24",
+        "EVENT 04 act2_seed_sack rations HP={ \"knight\": 206.05, \"ranger\": 112.5 } gold=24",
+        "EVENT 05 act2_grain_ledger check HP={ \"knight\": 206.05, \"ranger\": 112.5 } gold=10",
+        "BEFORE 06 act2_white_dust HP={ \"knight\": 206.05, \"ranger\": 112.5 }",
+        "TERMINAL 06 act2_white_dust HP={ \"knight\": 206.05, \"ranger\": 96.3 }",
+        "BATTLE 06 act2_white_dust phase=offer HP={ \"knight\": 288.425, \"ranger\": 112.5 } gold=19",
+        "EVENT 07 act2_salt_for_flour food HP={ \"knight\": 305.425, \"ranger\": 112.5 } gold=13",
+        "EVENT 08 act2_debt_board list HP={ \"knight\": 305.425, \"ranger\": 112.5 } gold=13",
+        "EVENT 09 act2_gart_last_offer evacuate HP={ \"knight\": 305.425, \"ranger\": 112.5 } gold=5",
+        "BEFORE 10 act2_signal_horn HP={ \"knight\": 305.425, \"ranger\": 112.5 }",
+        "TERMINAL 10 act2_signal_horn HP={ \"knight\": 296.425, \"ranger\": 105.3 }",
+        "BATTLE 10 act2_signal_horn phase=offer HP={ \"knight\": 329.5, \"ranger\": 112.5 } gold=20",
+        "EVENT 11 act2_carters_in_ditch hire HP={ \"knight\": 329.5, \"ranger\": 112.5 } gold=10",
+        "EVENT 12 act2_detainee_yard ransom HP={ \"knight\": 329.5, \"ranger\": 112.5 } gold=0",
+        "BEFORE 13 act2_gart_xiii HP={ \"knight\": 329.5, \"ranger\": 112.5 }",
+        "TERMINAL 13 act2_gart_xiii HP={ \"knight\": 204.4, \"ranger\": 103.5 }",
+        "BATTLE 13 act2_gart_xiii phase=epilogue HP={ \"knight\": 286.775, \"ranger\": 112.5 } gold=0"
+      ],
+      "teardown_warnings": [
+        "WARNING: 58 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+        "WARNING: 42 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ]
+    },
+    {
+      "role": "ranger",
+      "seed": 29002,
+      "policy": "baseline",
+      "plan": "assault",
+      "act1_exit": 0,
+      "act2_exit": 0,
+      "act1_selected": [
+        "lost_purse",
+        "bone_patrol",
+        "ash_rest",
+        "moon_seal",
+        "gravedigger_shop",
+        "bone_tax",
+        "black_lantern_road",
+        "false_weights",
+        "crypt_guard",
+        "broken_crown",
+        "wizard_tithe",
+        "last_signal",
+        "bone_warden"
+      ],
+      "act1_battles": [
+        {
+          "boss": false,
+          "card": "bone_patrol",
+          "encounter": "bone_patrol",
+          "failed": false,
+          "gold": 35,
+          "hp": {
+            "ranger": 163.78
+          },
+          "party": [
+            "ranger"
+          ],
+          "seconds": 9.8333333333334,
+          "slot": 1,
+          "units": [
+            {
+              "alive": true,
+              "hp": 114.28,
+              "role": "ranger"
+            }
+          ],
+          "won": true
+        },
+        {
+          "boss": false,
+          "card": "black_lantern_road",
+          "encounter": "black_lantern_road",
+          "failed": false,
+          "gold": 20,
+          "hp": {
+            "ranger": 165.0
+          },
+          "party": [
+            "ranger"
+          ],
+          "seconds": 7.03333333333331,
+          "slot": 6,
+          "units": [
+            {
+              "alive": true,
+              "hp": 165.0,
+              "role": "ranger"
+            }
+          ],
+          "won": true
+        },
+        {
+          "boss": false,
+          "card": "crypt_guard",
+          "encounter": "crypt_guard",
+          "failed": false,
+          "gold": 8,
+          "hp": {
+            "ranger": 200.2
+          },
+          "party": [
+            "ranger"
+          ],
+          "seconds": 7.73333333333331,
+          "slot": 8,
+          "units": [
+            {
+              "alive": true,
+              "hp": 200.2,
+              "role": "ranger"
+            }
+          ],
+          "won": true
+        },
+        {
+          "boss": false,
+          "card": "bone_warden",
+          "encounter": "bone_warden",
+          "failed": false,
+          "gold": 30,
+          "hp": {
+            "ranger": 134.2
+          },
+          "party": [
+            "ranger"
+          ],
+          "seconds": 15.4000000000003,
+          "slot": 12,
+          "units": [
+            {
+              "alive": true,
+              "hp": 101.4,
+              "role": "ranger"
+            }
+          ],
+          "won": true
+        }
+      ],
+      "landing": {
+        "party": [
+          "ranger"
+        ],
+        "hp": {
+          "ranger": 134.2
+        },
+        "gold": 55,
+        "boss": true
+      },
+      "act2_checks": {
+        "passed": 126,
+        "total": 126
+      },
+      "ending": "city",
+      "same_run_uid": true,
+      "finished": true,
+      "final": {
+        "party_roles": [
+          "ranger"
+        ],
+        "hero_current_hp": {
+          "ranger": 134.2
+        },
+        "gold": 28
+      },
+      "act1_log_sha256": "b0b1633f2b8328111db8801a2dc272e5b2e9aec93bd2fa098f1dd71cf4c85776",
+      "act2_log_sha256": "2d2237818697067ae982df8210b30e80fd7e2b7a31829d99fc5b03f9d518d715",
+      "act2_event_battle_trace": [
+        "EVENT 01 act2_horseshoe_on_door repair HP={ \"ranger\": 134.2 } gold=48",
+        "BEFORE 02 act2_mill_channel HP={ \"ranger\": 134.2 }",
+        "TERMINAL 02 act2_mill_channel HP={ \"ranger\": 127.8 }",
+        "BATTLE 02 act2_mill_channel phase=offer HP={ \"ranger\": 134.2 } gold=57",
+        "EVENT 03 act2_southern_ruts guide HP={ \"ranger\": 134.2 } gold=52",
+        "EVENT 04 act2_seed_sack rations HP={ \"ranger\": 134.2 } gold=52",
+        "EVENT 05 act2_grain_ledger check HP={ \"ranger\": 134.2 } gold=38",
+        "BEFORE 06 act2_white_dust HP={ \"ranger\": 134.2 }",
+        "TERMINAL 06 act2_white_dust HP={ \"ranger\": 119.8 }",
+        "BATTLE 06 act2_white_dust phase=offer HP={ \"ranger\": 134.2 } gold=47",
+        "EVENT 07 act2_salt_for_flour food HP={ \"ranger\": 134.2 } gold=41",
+        "EVENT 08 act2_debt_board list HP={ \"ranger\": 134.2 } gold=41",
+        "EVENT 09 act2_gart_last_offer evacuate HP={ \"ranger\": 134.2 } gold=33",
+        "BEFORE 10 act2_signal_horn HP={ \"ranger\": 134.2 }",
+        "TERMINAL 10 act2_signal_horn HP={ \"ranger\": 126.2 }",
+        "BATTLE 10 act2_signal_horn phase=offer HP={ \"ranger\": 134.2 } gold=48",
+        "EVENT 11 act2_carters_in_ditch hire HP={ \"ranger\": 134.2 } gold=38",
+        "EVENT 12 act2_detainee_yard ransom HP={ \"ranger\": 134.2 } gold=28",
+        "BEFORE 13 act2_gart_xiii HP={ \"ranger\": 134.2 }",
+        "TERMINAL 13 act2_gart_xiii HP={ \"ranger\": 119.0 }",
+        "BATTLE 13 act2_gart_xiii phase=epilogue HP={ \"ranger\": 134.2 } gold=28"
+      ],
+      "teardown_warnings": [
+        "WARNING: 54 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+        "WARNING: 41 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ]
+    },
+    {
+      "role": "mage",
+      "seed": 29003,
+      "policy": "recruit",
+      "plan": "staged",
+      "act1_exit": 0,
+      "act2_exit": 0,
+      "act1_selected": [
+        "whispering_well",
+        "ash_rest",
+        "grave_crossfire",
+        "moon_seal",
+        "gravedigger_shop",
+        "curse_forge",
+        "bone_crush",
+        "chained_prisoner",
+        "death_wager",
+        "wizard_tithe",
+        "broken_crown",
+        "last_camp",
+        "bone_warden"
+      ],
+      "act1_battles": [
+        {
+          "boss": false,
+          "card": "grave_crossfire",
+          "encounter": "grave_crossfire",
+          "failed": false,
+          "gold": 0,
+          "hp": {
+            "mage": 37.0,
+            "ranger": 39.825
+          },
+          "party": [
+            "mage",
+            "ranger"
+          ],
+          "seconds": 8.24999999999999,
+          "slot": 2,
+          "units": [
+            {
+              "alive": true,
+              "hp": 37.0,
+              "role": "mage"
+            },
+            {
+              "alive": true,
+              "hp": 11.7,
+              "role": "ranger"
+            }
+          ],
+          "won": true
+        },
+        {
+          "boss": false,
+          "card": "bone_crush",
+          "encounter": "bone_crush",
+          "failed": false,
+          "gold": 15,
+          "hp": {
+            "mage": 37.0,
+            "ranger": 112.5
+          },
+          "party": [
+            "mage",
+            "ranger"
+          ],
+          "seconds": 5.23333333333332,
+          "slot": 6,
+          "units": [
+            {
+              "alive": true,
+              "hp": 37.0,
+              "role": "mage"
+            },
+            {
+              "alive": true,
+              "hp": 84.825,
+              "role": "ranger"
+            }
+          ],
+          "won": true
+        },
+        {
+          "boss": false,
+          "card": "death_wager",
+          "encounter": "death_wager",
+          "failed": false,
+          "gold": 40,
+          "hp": {
+            "knight": 72.9,
+            "mage": 20.0,
+            "ranger": 90.0
+          },
+          "party": [
+            "mage",
+            "ranger",
+            "knight"
+          ],
+          "seconds": 9.70000000000006,
+          "slot": 8,
+          "units": [
+            {
+              "alive": true,
+              "hp": 20.0,
+              "role": "mage"
+            },
+            {
+              "alive": true,
+              "hp": 90.0,
+              "role": "ranger"
+            },
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            }
+          ],
+          "won": true
+        },
+        {
+          "boss": false,
+          "card": "bone_warden",
+          "encounter": "bone_warden",
+          "failed": false,
+          "gold": 70,
+          "hp": {
+            "knight": 67.5,
+            "mage": 20.0,
+            "ranger": 59.0
+          },
+          "party": [
+            "mage",
+            "ranger",
+            "knight"
+          ],
+          "seconds": 17.6500000000003,
+          "slot": 12,
+          "units": [
+            {
+              "alive": true,
+              "hp": 20.0,
+              "role": "mage"
+            },
+            {
+              "alive": true,
+              "hp": 44.0,
+              "role": "ranger"
+            },
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            }
+          ],
+          "won": true
+        }
+      ],
+      "landing": {
+        "party": [
+          "mage",
+          "ranger",
+          "knight"
+        ],
+        "hp": {
+          "knight": 67.5,
+          "mage": 20.0,
+          "ranger": 59.0
+        },
+        "gold": 95,
+        "boss": true
+      },
+      "act2_checks": {
+        "passed": 126,
+        "total": 126
+      },
+      "ending": "city",
+      "same_run_uid": true,
+      "finished": true,
+      "final": {
+        "party_roles": [
+          "mage",
+          "ranger",
+          "knight"
+        ],
+        "hero_current_hp": {
+          "knight": 67.5,
+          "mage": 9.0,
+          "ranger": 60.0
+        },
+        "gold": 68
+      },
+      "act1_log_sha256": "782b19d3d421249f23e5205772df5ede6748fd8226c83200ceca5c1b2d5db461",
+      "act2_log_sha256": "c81c8a532da2d3df768dc5b8c8bb0525cf1c043f20f7058a21dd88d3650abf70",
+      "act2_event_battle_trace": [
+        "EVENT 01 act2_horseshoe_on_door repair HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 83.5 } gold=88",
+        "BEFORE 02 act2_mill_channel HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 83.5 }",
+        "TERMINAL 02 act2_mill_channel HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 60.5 }",
+        "BATTLE 02 act2_mill_channel phase=offer HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 98.0 } gold=97",
+        "EVENT 03 act2_southern_ruts guide HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 98.0 } gold=92",
+        "EVENT 04 act2_seed_sack rations HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 107.0 } gold=92",
+        "EVENT 05 act2_grain_ledger check HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 107.0 } gold=78",
+        "BEFORE 06 act2_white_dust HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 107.0 }",
+        "TERMINAL 06 act2_white_dust HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 54.0 }",
+        "BATTLE 06 act2_white_dust phase=offer HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 91.5 } gold=87",
+        "EVENT 07 act2_salt_for_flour food HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 108.5 } gold=81",
+        "EVENT 08 act2_debt_board list HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 108.5 } gold=81",
+        "EVENT 09 act2_gart_last_offer evacuate HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 108.5 } gold=73",
+        "BEFORE 10 act2_signal_horn HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 108.5 }",
+        "TERMINAL 10 act2_signal_horn HP={ \"mage\": 0.0, \"ranger\": 60.0, \"knight\": 74.5 }",
+        "BATTLE 10 act2_signal_horn phase=offer HP={ \"mage\": 9.0, \"ranger\": 60.0, \"knight\": 112.0 } gold=88",
+        "EVENT 11 act2_carters_in_ditch hire HP={ \"mage\": 9.0, \"ranger\": 60.0, \"knight\": 112.0 } gold=78",
+        "EVENT 12 act2_detainee_yard ransom HP={ \"mage\": 9.0, \"ranger\": 60.0, \"knight\": 112.0 } gold=68",
+        "BEFORE 13 act2_gart_xiii HP={ \"mage\": 9.0, \"ranger\": 60.0, \"knight\": 112.0 }",
+        "TERMINAL 13 act2_gart_xiii HP={ \"mage\": 0.0, \"ranger\": 60.0, \"knight\": 0.0 }",
+        "BATTLE 13 act2_gart_xiii phase=epilogue HP={ \"mage\": 9.0, \"ranger\": 60.0, \"knight\": 67.5 } gold=68"
+      ],
+      "teardown_warnings": [
+        "WARNING: 54 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+        "WARNING: 42 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ]
+    }
+  ]
+}

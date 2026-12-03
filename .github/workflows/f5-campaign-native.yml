@@ -1,0 +1,128 @@
+name: F5 campaign critical path (native)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/f5-campaign-native.yml'
+      - 'scripts/dev/demo_readiness_native.gd'
+      - 'scripts/dev/act1_control_run.gd'
+      - 'scripts/dev/act2_campaign_natural_smoke.gd'
+
+permissions:
+  contents: read
+
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - role: knight
+            seed: 29004
+            policy: recruit
+            plan: staged
+          - role: ranger
+            seed: 29002
+            policy: baseline
+            plan: assault
+          - role: mage
+            seed: 29003
+            policy: recruit
+            plan: staged
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      ROLE: ${{ matrix.role }}
+      SEED: ${{ matrix.seed }}
+      POLICY: ${{ matrix.policy }}
+      PLAN: ${{ matrix.plan }}
+      ROAD_SEED: 713
+      OUT: ${{ runner.temp }}/f5-native-${{ matrix.role }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot 4.7.2
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Install graphical software renderer
+        run: |
+          if ! command -v xvfb-run >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri
+          fi
+      - name: Import project and allocate two isolated profiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$OUT"
+          CONTROL_PROFILE=$(mktemp -d /tmp/misdeal-control-f5-XXXXXX)
+          NATIVE_PROFILE=$(mktemp -d /tmp/misdeal-control-f5-native-XXXXXX)
+          printf 'CONTROL_PROFILE=%s\nNATIVE_PROFILE=%s\n' "$CONTROL_PROFILE" "$NATIVE_PROFILE" >> "$GITHUB_ENV"
+          git rev-parse HEAD > "$OUT/revision.txt"
+          XDG_DATA_HOME="$CONTROL_PROFILE" timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$OUT/import.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$OUT/import.log"
+      - name: Earn an authentic Act I victory
+        id: act1
+        shell: bash
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME="$CONTROL_PROFILE" timeout 240s "$GODOT" --headless --fixed-fps 60 --path . \
+            --script res://scripts/dev/act1_control_run.gd -- "$ROLE" "$SEED" "$POLICY" "$PLAN" 2>&1 | tee "$OUT/act1.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$OUT/act1.log"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          out = Path(os.environ["OUT"])
+          rows = [json.loads(line.removeprefix("CONTROL ")) for line in (out / "act1.log").read_text().splitlines() if line.startswith("CONTROL ")]
+          endings = [row for row in rows if row["kind"] == "summary"]
+          assert len(endings) == 1, "No unique completed control run"
+          result = endings[0]
+          assert result["status"] == "ended" and result["state"]["boss"] and not result["state"]["failed"], "Actual XIII victory required"
+          assert result["role"] == os.environ["ROLE"] and result["seed"] == int(os.environ["SEED"])
+          (out / "act1-summary.json").write_text(json.dumps(result, indent=2, ensure_ascii=False))
+          PY
+          cp -a "$CONTROL_PROFILE/." "$NATIVE_PROFILE/"
+      - name: Render actual campaign continuation, event, battle and Main Continue
+        shell: bash
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          mkdir -p "$OUT/frames"
+          XDG_DATA_HOME="$NATIVE_PROFILE" timeout 360s xvfb-run -a -s '-screen 0 1600x1000x24 +extension GLX +render -noreset' \
+            "$GODOT" --path . --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 \
+            --script res://scripts/dev/demo_readiness_native.gd -- "$OUT/frames" "$ROAD_SEED" 2>&1 | tee "$OUT/native.log"
+          grep -Fq 'DEMO_NATIVE_RESULT 67/67 complete=true' "$OUT/native.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$OUT/native.log"
+          python3 - <<'PY'
+          import json, os, struct
+          from pathlib import Path
+          frames = Path(os.environ["OUT"]) / "frames"
+          checks = [json.loads(line) for line in (frames / "checks.jsonl").read_text().splitlines()]
+          assert len(checks) == 67 and all(row["pass"] is True for row in checks)
+          assert [row["check"] for row in checks][-2:] == ["same exact persisted offers, history, RNG and state after Continue", "native frame: 18_restored_offers"]
+          expected = {row["check"].removeprefix("native frame: ") + ".png" for row in checks if row["check"].startswith("native frame: ")}
+          files = {p.name for p in frames.glob("*.png")}
+          assert len(expected) == 22 and files == expected, "Missing native framebuffer"
+          for name in files:
+              header = (frames / name).read_bytes()[:24]
+              assert header[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", header[16:24]) == (1280, 720), name
+          PY
+      - name: Finish the authentic campaign in the untouched control profile
+        if: steps.act1.outcome == 'success' && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME="$CONTROL_PROFILE" timeout 240s "$GODOT" --headless --fixed-fps 60 --path . \
+            --script res://scripts/dev/act2_campaign_natural_smoke.gd -- "$ROAD_SEED" 2>&1 | tee "$OUT/act2.log"
+          grep -Fq 'ACT II natural campaign: 126/126 checks; 0 failures' "$OUT/act2.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$OUT/act2.log"
+      - name: Keep evidence including failed attempts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f5-native-${{ matrix.role }}
+          path: ${{ env.OUT }}
+          if-no-files-found: error
+          retention-days: 14

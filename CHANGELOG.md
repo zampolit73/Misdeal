@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## F5 campaign native QA follow-up · 2026-12-04
+
+- Fresh current-runtime natural campaigns: Knight duo, Ranger solo, Mage trio all cleared both acts and City; Act II 378/378. Add a narrowly triggered native CI matrix using existing real Act I / graphical checkpoint / natural Act II runners. Per-case frames, check ledger and logs retained; no gameplay changes. Actual graphical check pending.
+
 ## Art Correction 8.5 — user-selected B promotion · 2026-12-04
 
 - User chose B (cathedral mourning gates): use the exact unchanged 1280×720 WebP only for `funeral_procession`. Preserve `graveyard` arena classification, D151 card, Last Rite, actors, formations, bounds, rules, audio and save state. B static without the shared A mask; C QA-only. A retains original mask in comparison, Graveyard Ambush and Bone Shepherd. Grave Bell B and Last Bell unchanged.
