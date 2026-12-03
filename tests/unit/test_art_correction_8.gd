@@ -139,3 +139,110 @@ func test_approved_lab_is_encounter_local_and_qa_rollback_keeps_real_battle_stat
 	assert_eq(battle.units.map(func(unit): return unit.global_position), positions)
 	assert_eq(battle.units.map(func(unit): return unit.hp), hp)
 	assert_eq(RunState.active_card_id, "defiled_laboratory")
+
+
+func _assert_export(view: Control, index: int, card: String, action: String) -> void:
+	var node := view.get_node("Panel/Choices/Choice" + ["A","B","C"][index] + "/ChoiceArt") as TextureRect
+	var path := ART.CONTEXT_EXPORT_ROOT.path_join(card).path_join(action + ".webp")
+	var expected := Image.new()
+	assert_eq(expected.load_webp_from_buffer(FileAccess.get_file_as_bytes(path)), OK, path)
+	assert_not_null(node.texture)
+	assert_true(node.visible)
+	assert_eq(node.texture.get_size(), Vector2(384,160), card + "/" + action)
+	assert_eq(node.texture.get_image().get_data(), expected.get_data(), "Exact contextual detail: " + card + "/" + action)
+
+
+func test_moon_and_debtor_contextual_details_preserve_risk_and_never_draw_rng() -> void:
+	var moon := _event("moon_seal", "knight")
+	for i in 3:
+		_assert_export(moon, i, "moon_seal", ["keep","sell","burn"][i])
+	assert_string_contains(moon.choice_a.get_node("Copy/Action").text.to_upper(), "СОХРАНИТЬ")
+	assert_string_contains(moon.choice_c.get_node("Copy/Action").text.to_upper(), "СЖЕЧЬ")
+	assert_eq(RunState.gold, 200)
+	moon.free()
+
+	var dice := _event("debtor_bones", "mage")
+	assert_eq(dice.choice_art_a.texture, ART.get_action_texture("dice"), "Keep neutral approved dice, not a success outcome")
+	_assert_export(dice, 1, "debtor_bones", "safe")
+	_assert_export(dice, 2, "debtor_bones", "break")
+	assert_string_contains(dice.choice_c.get_node("Copy/Action").text.to_upper(), "РАЗБИТЬ")
+	assert_eq(RunState.gold, 200)
+	var save := preload("res://scripts/core/run_save_service.gd").new()
+	var before: Dictionary = save.snapshot(RunState).state
+	seed(713)
+	var expected := randi()
+	seed(713)
+	dice._apply_approved_choice_art()
+	assert_eq(randi(), expected, "Preview must not resolve the 50/50 roll")
+	assert_eq(save.snapshot(RunState).state, before)
+
+
+func test_echo_crypt_shows_actual_memory_and_exhaustion_branches_without_grant() -> void:
+	var save := preload("res://scripts/core/run_save_service.gd").new()
+	for remembered in [false, true]:
+		for exhausted in [false, true]:
+			RunState.reset_run()
+			RunState.choose_protagonist("knight")
+			RunState.active_card_id = "echo_crypt"
+			RunState.gold = 200
+			if remembered:
+				RunState.set_event_outcome("moon_seal","kept")
+			if exhausted:
+				RunState.artifact_ids.assign(RunState.ARTIFACT_PATHS.keys())
+			assert_eq(RunState.get_available_artifact_ids().is_empty(), exhausted)
+			var before: Dictionary = save.snapshot(RunState).state
+			var view := ACT.instantiate() as Control
+			add_child_autofree(view)
+			var suffix := "_kept" if remembered else "_plain"
+			var opening := "empty" + suffix if exhausted else ("relic_kept" if remembered else "relic_forced")
+			_assert_export(view, 0, "echo_crypt", opening)
+			_assert_export(view, 1, "echo_crypt", "gold" + suffix)
+			_assert_export(view, 2, "echo_crypt", "listen" + suffix)
+			assert_eq(save.snapshot(RunState).state, before, "Opening preview never grants anything")
+			seed(723)
+			var expected := randi()
+			seed(723)
+			view._apply_approved_choice_art()
+			assert_eq(randi(), expected, "Unknown relic remains unknown")
+			view.free()
+
+
+func test_crown_break_uses_fragments_and_melt_respects_actual_skill_or_disabled_state() -> void:
+	var relics := preload("res://scripts/ui/artifact_art_catalog.gd")
+	for exhausted in [false,true]:
+		RunState.reset_run()
+		RunState.choose_protagonist("knight")
+		RunState.active_card_id = "broken_crown"
+		RunState.gold = 200
+		if exhausted:
+			for i in 3:
+				var gained := RunState.add_next_extra_hero_upgrade("knight")
+				assert_false(gained.is_empty())
+		var offers := RunState.hero_upgrade_ids.duplicate()
+		var view := ACT.instantiate() as Control
+		add_child_autofree(view)
+		assert_eq(view.choice_art_a.texture, relics.get_texture("broken_crown"))
+		_assert_export(view, 1, "broken_crown", "break")
+		assert_eq(view.choice_c.disabled, exhausted)
+		if exhausted:
+			_assert_export(view, 2, "broken_crown", "melt")
+		else:
+			var id := String(view.choice_c.get_meta("choice_upgrade_id"))
+			assert_false(id.is_empty())
+			assert_eq(view.choice_art_c.texture, CATALOG.get_upgrade_texture(id))
+		assert_eq(RunState.hero_upgrade_ids, offers)
+		assert_eq(RunState.gold, 200)
+		view.free()
+
+
+func test_missing_contextual_export_falls_back_to_same_event_and_recovers() -> void:
+	var event_id := "moon_seal"
+	var action := "burn"
+	var path := ART.CONTEXT_EXPORT_ROOT.path_join(event_id).path_join(action + ".webp")
+	var selected := ART.get_contextual_action_texture(event_id, action)
+	assert_not_null(selected)
+	ART._context_export_cache[path] = null
+	var fallback := ART.get_contextual_action_texture(event_id, action)
+	ART._context_export_cache[path] = selected
+	assert_eq(fallback, CATALOG.get_run_card_texture(event_id))
+	assert_eq(ART.get_contextual_action_texture(event_id, action), selected)

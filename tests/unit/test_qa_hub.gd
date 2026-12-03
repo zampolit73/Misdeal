@@ -124,3 +124,33 @@ func test_session_isolates_save_memory_and_restores_original_state_and_services(
 	assert_same(MEMORY.shared,previous_memory)
 	assert_same(ARCHIVE.shared,previous_archive)
 	assert_eq(SAVE.new().snapshot(RunState).state,before)
+
+
+func test_echo_crypt_variants_prepare_only_isolated_history_and_relic_availability() -> void:
+	var before: Dictionary = SAVE.new().snapshot(RunState).state
+	var hub := HUB.instantiate()
+	add_child_autofree(hub)
+	await hub.initialized
+	await get_tree().process_frame
+	var session: Node = hub.session
+	hub._open_act("АКТ I")
+	hub.get_node("Search").text = "art83"
+	hub._show_group("СОБЫТИЯ")
+	await get_tree().process_frame
+	assert_eq(hub.get_visible_entries().size(), 1)
+	var entry: Dictionary = hub.get_visible_entries()[0]
+	assert_eq(entry.id, "card:echo_crypt")
+	assert_eq(entry.variants.size(), 4)
+	assert_eq(hub._variant.item_count, 4)
+	assert_eq(hub._variant_label.text, "Состояние склепа (QA):")
+	for variant: Dictionary in entry.variants:
+		var launch := entry.duplicate(true)
+		launch.variant = variant.value
+		assert_true(session.prepare(launch, {"roles":["knight"],"gold":200,"upgrades":false}))
+		assert_eq(RunState.active_card_id, "echo_crypt")
+		assert_eq(RunState.get_event_outcome("moon_seal") == "kept", str(variant.value).ends_with("kept"))
+		assert_eq(RunState.get_available_artifact_ids().is_empty(), str(variant.value).begins_with("empty"))
+		assert_eq(RunState.get_event_outcome("echo_crypt"), "")
+		assert_eq(RunState.gold, 200)
+	session.free()
+	assert_eq(SAVE.new().snapshot(RunState).state, before)

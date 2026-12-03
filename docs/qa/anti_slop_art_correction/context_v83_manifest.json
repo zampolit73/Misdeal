@@ -1,0 +1,210 @@
+{
+  "moon_seal/keep": {
+    "output": "assets/pixel/ui/approved_event_choice_polish/context_v83/moon_seal/keep.webp",
+    "sha256": "147fe5d3a68e41b0059d873452323b53aaa7f02c29964baa83f404c895673c6e",
+    "crop": [
+      660,
+      286,
+      1044,
+      446
+    ],
+    "sources": {
+      "assets/pixel/travel/batch_03/scene_09_moon_seal/master/scene.webp": "1e185e1c280584f9de23e9e231b4777ae2c15f6ddb47c437ba591a5bc58e4097",
+      "assets/pixel/travel/batch_03/scene_09_moon_seal/layers/entry.png": "13db2254d050d9af11890b9dedf681cabb52d3e7152c96bff71cde292833cc89"
+    }
+  },
+  "moon_seal/sell": {
+    "output": "assets/pixel/ui/approved_event_choice_polish/context_v83/moon_seal/sell.webp",
+    "sha256": "45a413acbb6444ee27cb6842d77781c6639480049b743cba85c4b33b6afd9e3b",
+    "crop": [
+      880,
+      337,
+      1264,
+      497
+    ],
+    "sources": {
+      "assets/pixel/travel/batch_03/scene_09_moon_seal/master/scene.webp": "1e185e1c280584f9de23e9e231b4777ae2c15f6ddb47c437ba591a5bc58e4097",
+      "assets/pixel/travel/batch_03/scene_09_moon_seal/outcomes/sell.png": "978bfad5ef94e6b925b3655bfe8a36493e1eb11eeb2d80a4f27227e4234b87ed"
+    }
+  },
+  "moon_seal/burn": {
+    "output": "assets/pixel/ui/approved_event_choice_polish/context_v83/moon_seal/burn.webp",
+    "sha256": "ff502020f3bf7cf4b36b1b325b2e24d7c8c017abfdc840d985c25c1f99947a56",
+    "crop": [
+      896,
+      337,
+      1280,
+      497
+    ],
+    "sources": {
+      "assets/pixel/travel/batch_03/scene_09_moon_seal/master/scene.webp": "1e185e1c280584f9de23e9e231b4777ae2c15f6ddb47c437ba591a5bc58e4097",
+      "assets/pixel/travel/batch_03/scene_09_moon_seal/outcomes/burn.png": "fe82167a5e0bdc71100dd274c159e5abc10515fc4282a14afdf141dc6cc51163"
+    }
+  },
+  "debtor_bones/safe": {
+    "output": "assets/pixel/ui/approved_event_choice_polish/context_v83/debtor_bones/safe.webp",
+    "sha256": "02586f17960514cbb0dde146977fd5a40076531974ce4741e030139c5ccffe5c",
+    "crop": [
+      575,
+      353,
+      911,
+      493
+    ],
+    "sources": {
+      "assets/pixel/travel/batch_02/debtor_bones/outcomes/leave/final.png": "ab96a52555a77260a48b478f4786fb52e6e29258d6b492d161d2e125117d978a"
+    }
+  },
+  "debtor_bones/break": {
+    "output": "assets/pixel/ui/approved_event_choice_polish/context_v83/debtor_bones/break.webp",
+    "sha256": "6932d7237fc27755cd4f80c71531d1844dbb7cb9cf9ebc162087940fb95ad754",
+    "crop": [
+      687,
+      323,
+      1071,
+      483
+    ],
+    "sources": {
+      "assets/pixel/travel/batch_02/debtor_bones/outcomes/break/final.png": "c8c0932e65afc2b3a17268ab5b4b0a094f1971aed829d82331362f6948c6ab75"
+    }
+  },
+  "broken_crown/break": {
+    "output": "assets/pixel/ui/approved_event_choice_polish/context_v83/broken_crown/break.webp",
+    "sha256": "33b989a913ebc585ad16a611add1faba2ff6ec0bbc5ddf9f9e1e9c261904f3d3",
+    "crop": [
+      615,
+      303,
+      999,
+      463
+    ],
+    "sources": {
+      "assets/pixel/travel/batch_02/broken_crown/small_props/layers/base_1280.png": "e9cc1f36a41c004775edd44307773dc6d2d1b1d8f4a712eaa8bf8adb4d9eff3c",
+      "assets/pixel/travel/batch_02/broken_crown/small_props/layers/break_state.png": "e86008326dbce746f880cd110959ae660b7b320e103997986cf03d0cc353df8f"
+    }
+  },
+  "broken_crown/melt": {
+    "output": "assets/pixel/ui/approved_event_choice_polish/context_v83/broken_crown/melt.webp",
+    "sha256": "59beb05ba797701ef43e61423c10c78808b36cdf9eb7c2c4142d4654f8d7f6b6",
+    "crop": [
+      615,
+      303,
+      999,
+      463
+    ],
+    "sources": {
+      "assets/pixel/travel/batch_02/broken_crown/small_props/layers/base_1280.png": "e9cc1f36a41c004775edd44307773dc6d2d1b1d8f4a712eaa8bf8adb4d9eff3c",
+      "assets/pixel/travel/batch_02/broken_crown/small_props/layers/melt_state.png": "267f535cd8ec17dc74554a791b0ceab35b0483ebe37a35c841378b28eeca7f7c"
+    }
+  },
+  "echo_crypt/relic_forced": {
+    "output": "assets/pixel/ui/approved_event_choice_polish/context_v83/echo_crypt/relic_forced.webp",
+    "sha256": "1ab06506bb1e5a9a16226feeec0669842fee8e5046cf00406d09557559020271",
+    "crop": [
+      495,
+      270,
+      1263,
+      590
+    ],
+    "sources": {
+      "assets/pixel/travel/batch_03/scene_10_echo_crypt/master/scene.webp": "5fc95de8fc34532fb63e6af10c275feabb6c712544d857dc68b760d19e1ec6cf",
+      "assets/pixel/travel/batch_03/scene_10_echo_crypt/outcomes/relic_forced.png": "9e2fb7849e56d1e38f28f4347d6cd90e0e75c4ef13ba4858c87ab902ae87c1c9"
+    }
+  },
+  "echo_crypt/relic_kept": {
+    "output": "assets/pixel/ui/approved_event_choice_polish/context_v83/echo_crypt/relic_kept.webp",
+    "sha256": "844d2360164f7e148b6519fb4e1a2b9a97ed107fcd891653a4d37371869c84bf",
+    "crop": [
+      495,
+      270,
+      1263,
+      590
+    ],
+    "sources": {
+      "assets/pixel/travel/batch_03/scene_10_echo_crypt/master/scene.webp": "5fc95de8fc34532fb63e6af10c275feabb6c712544d857dc68b760d19e1ec6cf",
+      "assets/pixel/travel/batch_03/scene_10_echo_crypt/outcomes/relic_kept.png": "a333a0cc1c63a5f3b65631d6333127e2e0798d4951eb60b1e23413cda5cbd849"
+    }
+  },
+  "echo_crypt/empty_plain": {
+    "output": "assets/pixel/ui/approved_event_choice_polish/context_v83/echo_crypt/empty_plain.webp",
+    "sha256": "f4a6aec63345a6e40d379f1cd8f864469d575e39ed19eef14f4d32ea843bcad2",
+    "crop": [
+      243,
+      353,
+      627,
+      513
+    ],
+    "sources": {
+      "assets/pixel/travel/batch_03/scene_10_echo_crypt/master/scene.webp": "5fc95de8fc34532fb63e6af10c275feabb6c712544d857dc68b760d19e1ec6cf",
+      "assets/pixel/travel/batch_03/scene_10_echo_crypt/outcomes/empty_plain.png": "0493d9412f6f4083cb19fdc73b929e00e3c7efe292cbc16416755206664fa748"
+    }
+  },
+  "echo_crypt/empty_kept": {
+    "output": "assets/pixel/ui/approved_event_choice_polish/context_v83/echo_crypt/empty_kept.webp",
+    "sha256": "7eeab25db967d45a8c8bb0ada5804e21f461bae76eeae6d1aeff0d02bdc18d29",
+    "crop": [
+      243,
+      353,
+      627,
+      513
+    ],
+    "sources": {
+      "assets/pixel/travel/batch_03/scene_10_echo_crypt/master/scene.webp": "5fc95de8fc34532fb63e6af10c275feabb6c712544d857dc68b760d19e1ec6cf",
+      "assets/pixel/travel/batch_03/scene_10_echo_crypt/outcomes/empty_kept.png": "a05633391cb192c10291631568c875d7b8e800becb3e06b45069629d9980581a"
+    }
+  },
+  "echo_crypt/gold_plain": {
+    "output": "assets/pixel/ui/approved_event_choice_polish/context_v83/echo_crypt/gold_plain.webp",
+    "sha256": "7de795bb3ff43972ef2df046fd398ec3e199d5c8cb598b84c652ffa79be0bf2a",
+    "crop": [
+      216,
+      347,
+      600,
+      507
+    ],
+    "sources": {
+      "assets/pixel/travel/batch_03/scene_10_echo_crypt/master/scene.webp": "5fc95de8fc34532fb63e6af10c275feabb6c712544d857dc68b760d19e1ec6cf",
+      "assets/pixel/travel/batch_03/scene_10_echo_crypt/outcomes/gold_plain.png": "ce149cd4435071ec71c7ce315fbe20c370c42ac91f3ce008b38127949c0dd0c9"
+    }
+  },
+  "echo_crypt/gold_kept": {
+    "output": "assets/pixel/ui/approved_event_choice_polish/context_v83/echo_crypt/gold_kept.webp",
+    "sha256": "7df1a87399bf06da106cfc730da20d0fe9bf4f844cfe623a5727a54d7e26e338",
+    "crop": [
+      216,
+      347,
+      600,
+      507
+    ],
+    "sources": {
+      "assets/pixel/travel/batch_03/scene_10_echo_crypt/master/scene.webp": "5fc95de8fc34532fb63e6af10c275feabb6c712544d857dc68b760d19e1ec6cf",
+      "assets/pixel/travel/batch_03/scene_10_echo_crypt/outcomes/gold_kept.png": "79856160a96386771c368f9555e403f6be937671761795146c2ef95e857e8498"
+    }
+  },
+  "echo_crypt/listen_plain": {
+    "output": "assets/pixel/ui/approved_event_choice_polish/context_v83/echo_crypt/listen_plain.webp",
+    "sha256": "2a401674e8ec8361dc1d20b51d57a12fa78923168a12576f86e6b657bf721bc4",
+    "crop": [
+      259,
+      344,
+      643,
+      504
+    ],
+    "sources": {
+      "assets/pixel/travel/batch_03/scene_10_echo_crypt/master/scene.webp": "5fc95de8fc34532fb63e6af10c275feabb6c712544d857dc68b760d19e1ec6cf",
+      "assets/pixel/travel/batch_03/scene_10_echo_crypt/outcomes/listen_plain.png": "8987a293e051c3bfab4fce275026a2be811cf3b693cf27bc22ac333921964f36"
+    }
+  },
+  "echo_crypt/listen_kept": {
+    "output": "assets/pixel/ui/approved_event_choice_polish/context_v83/echo_crypt/listen_kept.webp",
+    "sha256": "f52bb1c7354696beb114964f9f717ecddff292ed107f361fa7dfc57b4253011a",
+    "crop": [
+      259,
+      344,
+      643,
+      504
+    ],
+    "sources": {
+      "assets/pixel/travel/batch_03/scene_10_echo_crypt/master/scene.webp": "5fc95de8fc34532fb63e6af10c275feabb6c712544d857dc68b760d19e1ec6cf",
+      "assets/pixel/travel/batch_03/scene_10_echo_crypt/outcomes/listen_kept.png": "669c5b24fc5e75da521257a66894a4a30ea951c32413f5836d9c94842e932d84"
+    }
+  }
+}

@@ -112,6 +112,17 @@ static func entries() -> Array[Dictionary]:
 		if card==null: continue
 		var battle: bool=card.resolution_type=="combat"
 		rows.append({"id":"card:"+str(id),"group":"БОЙ" if battle else "СОБЫТИЯ","title":str(card.title),"scene":"res://scenes/battle/battle.tscn" if battle else str(card.target_path),"desc":str(card.card_text)+(" · Читаемость боя: V включает/выключает пилот." if id == "last_bell" else ""), "prep":"card","card_id":str(id),"search":str(id)+" "+str(card.type_label), "combat_readability":id == "last_bell"})
+		if id == "echo_crypt":
+			var row: Dictionary = rows.back()
+			row["variant_label"] = "Состояние склепа (QA):"
+			row["variants"] = [
+				{"label":"Без печати · реликвии есть", "value":"relic_forced"},
+				{"label":"Печать сохранена · реликвии есть", "value":"relic_kept"},
+				{"label":"Без печати · реликвии исчерпаны", "value":"empty_plain"},
+				{"label":"Печать сохранена · реликвии исчерпаны", "value":"empty_kept"},
+			]
+			row.search += " art83 context seal"
+			row.desc += " · Выберите память о печати и доступность реликвий."
 	rows.append({"id":"art8:lab_arena","group":"БОЙ","title":"ОСКВЕРНЁННАЯ ЛАБОРАТОРИЯ · A/B (QA)","scene":"res://scenes/battle/battle.tscn","desc":"Утверждённая лаборатория B в настоящем бою. G — сравнить с исходной криптой A; F9 — повтор. Только QA.","prep":"card","card_id":"defiled_laboratory","search":"defiled_laboratory lab arena art correction","post":"lab_arena_art"})
 	# Assign the original curated routes before adding the second act.
 	for row in rows:

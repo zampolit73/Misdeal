@@ -17,6 +17,17 @@ const CONTEXT_REGIONS := {
 		"abandon": Rect2(0, 48, 384, 160), # the prisoner still behind bars
 	},
 }
+# Contextual detail exports derived from existing approved Travel masters and
+# their real outcome layers. No unrelated cost symbols or predicted rewards.
+const CONTEXT_EXPORT_ROOT := "res://assets/pixel/ui/approved_event_choice_polish/context_v83/"
+const CONTEXT_EXPORTS := {
+	"moon_seal": ["keep", "sell", "burn"],
+	"debtor_bones": ["safe", "break"],
+	"broken_crown": ["break", "melt"],
+	"echo_crypt": ["relic_forced", "relic_kept", "empty_plain", "empty_kept",
+		"gold_plain", "gold_kept", "listen_plain", "listen_kept"],
+}
+const CONTEXT_EXPORT_SIZE := Vector2i(384, 160)
 const TITHE_REFUSAL_PATH := "res://assets/pixel/travel/batch_02/wizard_tithe/outcomes/refuse/final.png"
 const TITHE_REFUSAL_REGION := Rect2(256, 200, 768, 320)
 
@@ -57,12 +68,25 @@ static var _legacy_sheet_texture: Texture2D
 static var _approved_sheet_texture: Texture2D
 static var _rattling_bridge_texture: Texture2D
 static var _tithe_refusal_texture: Texture2D
+static var _context_export_cache: Dictionary = {}
 
 
 static func get_contextual_action_texture(event_id: String, action: String) -> Texture2D:
 	# If a source is missing/changed, retain the event's own context rather
 	# than silently substituting an unrelated scene or a blank card.
 	var context := CARD_CATALOG.get_run_card_texture(event_id)
+	if action in CONTEXT_EXPORTS.get(event_id, []):
+		var path := CONTEXT_EXPORT_ROOT.path_join(event_id).path_join(action + ".webp")
+		if not _context_export_cache.has(path):
+			var image := Image.new()
+			var data := FileAccess.get_file_as_bytes(path)
+			if not data.is_empty() and image.load_webp_from_buffer(data) == OK and image.get_size() == CONTEXT_EXPORT_SIZE:
+				_context_export_cache[path] = ImageTexture.create_from_image(image)
+			else:
+				push_warning("Contextual choice art missing/invalid; using event context: " + path)
+				_context_export_cache[path] = null
+		var detail := _context_export_cache[path] as Texture2D
+		return detail if detail != null else context
 	if event_id == "wizard_tithe" and action == "refuse":
 		if _tithe_refusal_texture == null:
 			var image := Image.new()

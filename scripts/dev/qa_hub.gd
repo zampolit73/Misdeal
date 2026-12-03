@@ -317,6 +317,7 @@ func _select(index: int) -> void:
 		session.hub_variant=_variant.get_selected_metadata()
 	else: session.hub_variant=null
 	_variant.visible=not variants.is_empty()
+	_variant_label.text=str(entry.get("variant_label","Исход Travel:"))
 	_variant_label.visible=_variant.visible
 	_facts.disabled=entry.act!="II"
 	_seed.editable=entry.act=="II" and entry.get("prep")=="road"

@@ -162,22 +162,23 @@ func _apply_approved_choice_art() -> void:
 		_apply_choice_texture_set(
 			buttons, arts,
 			[
-				APPROVED_EVENT_CHOICE_ART.get_action_texture("occult_card"),
-				APPROVED_EVENT_CHOICE_ART.get_action_texture("coins"),
-				APPROVED_EVENT_CHOICE_ART.get_action_texture("blood"),
+				APPROVED_EVENT_CHOICE_ART.get_contextual_action_texture("moon_seal", "keep"),
+				APPROVED_EVENT_CHOICE_ART.get_contextual_action_texture("moon_seal", "sell"),
+				APPROVED_EVENT_CHOICE_ART.get_contextual_action_texture("moon_seal", "burn"),
 			]
 		)
 		return
 
 	if active_card.card_id == "echo_crypt":
-		_apply_choice_texture_set(
-			buttons, arts,
-			[
-				APPROVED_EVENT_CHOICE_ART.get_action_texture("cursed_relic"),
-				APPROVED_EVENT_CHOICE_ART.get_action_texture("coins"),
-				APPROVED_EVENT_CHOICE_ART.get_action_texture("occult_card"),
-			]
-		)
+		# Reflect the actual visible offer without peeking at a random relic.
+		var remembered := RunState.get_event_outcome("moon_seal") == "kept"
+		var suffix := "_kept" if remembered else "_plain"
+		var opening := "empty" + suffix if RunState.get_available_artifact_ids().is_empty() else ("relic_kept" if remembered else "relic_forced")
+		_apply_choice_texture_set(buttons, arts, [
+			APPROVED_EVENT_CHOICE_ART.get_contextual_action_texture("echo_crypt", opening),
+			APPROVED_EVENT_CHOICE_ART.get_contextual_action_texture("echo_crypt", "gold" + suffix),
+			APPROVED_EVENT_CHOICE_ART.get_contextual_action_texture("echo_crypt", "listen" + suffix),
+		])
 		return
 
 	if active_card.card_id == "curse_forge":
@@ -191,13 +192,13 @@ func _apply_approved_choice_art() -> void:
 	if active_card.card_id == "broken_crown":
 		var crown_upgrade_art := _get_upgrade_choice_art(choice_c)
 		if crown_upgrade_art == null:
-			crown_upgrade_art = APPROVED_EVENT_CHOICE_ART.get_action_texture("cursed_relic")
+			crown_upgrade_art = APPROVED_EVENT_CHOICE_ART.get_contextual_action_texture("broken_crown", "melt")
 		_apply_choice_texture_set(
 			buttons,
 			arts,
 			[
 				ARTIFACT_ART_CATALOG.get_texture("broken_crown"),
-				APPROVED_EVENT_CHOICE_ART.get_action_texture("coins"),
+				APPROVED_EVENT_CHOICE_ART.get_contextual_action_texture("broken_crown", "break"),
 				crown_upgrade_art,
 			]
 		)
@@ -281,8 +282,8 @@ func _apply_approved_choice_art() -> void:
 			arts,
 			[
 				APPROVED_EVENT_CHOICE_ART.get_action_texture("dice"),
-				APPROVED_EVENT_CHOICE_ART.get_action_texture("coins"),
-				APPROVED_EVENT_CHOICE_ART.get_action_texture("blood"),
+				APPROVED_EVENT_CHOICE_ART.get_contextual_action_texture("debtor_bones", "safe"),
+				APPROVED_EVENT_CHOICE_ART.get_contextual_action_texture("debtor_bones", "break"),
 			]
 		)
 		return

@@ -213,6 +213,13 @@ func prepare(entry: Dictionary, options: Dictionary) -> bool:
 		if not state.choose_card(id):
 			error_message="Карта недоступна при этом составе. Для Джека нужен Следопыт."
 			return false
+		if id == "echo_crypt":
+			# Pre-entry QA-only history; never resolve an action or pick a relic.
+			var variant := str(entry.get("variant", "relic_forced"))
+			if variant in ["relic_kept", "empty_kept"]:
+				state.set_event_outcome("moon_seal", "kept")
+			if variant in ["empty_plain", "empty_kept"]:
+				state.artifact_ids.assign(state.ARTIFACT_PATHS.keys())
 	return true
 
 func launch_entry(entry: Dictionary, options: Dictionary) -> bool:

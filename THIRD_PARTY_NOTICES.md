@@ -283,3 +283,9 @@ Twelve generated project-origin cutouts in approved C style, lossless WebP 384×
 `hero-development-identity-v3-options`: Misdeal project / ChatGPT image generation, 2026-12-03. [Original board, prompt and input hashes](assets/source_archive/hero_development_identity_v3/README.md). Project-only references; A/A/B selected by the user and exactly exported in 8.2. The comparison board remains source-only; three runtime WebPs are project-origin derivatives. Visual approval is not commercial clearance.
 
 `hero-development-identity-v3-comparison`: technical V2/V3 source contact sheet, derived exclusively from project assets. [Evidence](docs/qa/anti_slop_art_correction/KNIGHT_PROMOTION.md).
+
+## Contextual action art 8.3
+
+`art-correction-83-contextual-choice-exports`: 15 lossless 384×160 WebP derivatives of 18 exact project-only existing Travel master/outcome assets at parent ce6aa441. No new generation or external intake. [Source manifest, crop recipe and verification](docs/qa/anti_slop_art_correction/CONTEXTUAL_CHOICES.md).
+
+`art-correction-83-source-comparison`: technical comparison of existing generic and contextual project images, not native screen evidence. [Contact sheet](docs/qa/anti_slop_art_correction/context_v83_compare.jpg). Release clearance remains separate.

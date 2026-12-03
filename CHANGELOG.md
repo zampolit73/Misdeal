@@ -1,5 +1,11 @@
 # Misdeal — changelog
 
+## Art Correction 8.3 · 2026-12-03
+
+- Correct four Act I events using 15 exact approved Travel-source contextual detail crops, including Echo Crypt conditional art. No new generation, no changes to costs, effects, randomized outcomes, source illustrations or actual offered relic/skill art.
+- F6 `art83` exposes four isolated Echo Crypt states; normal event and player save behavior unchanged.
+- Export verification 15/15; targeted event GUT 20/20; full GUT 476/476 before final QA-only selector and final selector GUT 3/3; final QA Hub routes 1446/1446; license inventory 746/746, eight existing warnings. Native visual review still open. [Evidence](docs/qa/anti_slop_art_correction/CONTEXTUAL_CHOICES.md).
+
 ## Art Correction 8.2 · 2026-12-03
 
 - Apply user-approved A/A/B Knight development art: exact 608×388 lossless V3 exports from the existing board. Closed helmet, red cloak and canonical D412/D413 identity. Shared catalog selects V3 for three Knight skills, V2 fallback retained; six Ranger/Mage images and all upgrade mechanics unchanged.

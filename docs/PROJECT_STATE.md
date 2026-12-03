@@ -27,6 +27,8 @@ Earlier runtime baseline on 3 December 2026: [`09cf79f`](https://github.com/zamp
 
 - **Art Correction 8.2:** accepted A/A/B exact crops live for all three Knight development cards, aligned to D412/D413. Three 608×388 lossless V3 exports, shared catalog override and V2 fallback, unchanged remaining six cards, stats and rules. Targeted GUT 16/16, full GUT 472/472 (103045 assertions), QA Hub routes 1444/1444. Native visual capture not run. [Evidence](qa/anti_slop_art_correction/KNIGHT_PROMOTION.md).
 
+- **Art Correction 8.3:** 15 project-only Travel-source detail exports (384×160 lossless); AS-ART-09 sampled contextual misbindings in Moon Seal, Debtor Bones, Broken Crown and eight Echo Crypt conditional states. Preserve specific offered relic/skill art, honest random wager, all rules and original sources. F6 `art83` exposes all four memory/relic-availability fixtures. Full GUT 476/476 before final QA-only selector, final targeted selector GUT 3/3, final full QA routes 1446/1446; license inventory 746/746 with eight legacy warnings. Native visual review remains open. [Evidence and source hashes](qa/anti_slop_art_correction/CONTEXTUAL_CHOICES.md).
+
 ## Developer tools and CI
 
 The 33 workflows are mapped by purpose. Twenty-one share the checksum-verified Godot installer. Smart QA skips the false Release escalation caused by Travel or arena Markdown filenames, retains its runtime gates, and leaves F6 QA Hub and campaign code intact. See the [baseline, comparison and remaining candidates](CI_AUTOMATION.md).

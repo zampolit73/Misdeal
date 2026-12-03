@@ -2566,6 +2566,52 @@
       "files": {
         "docs/qa/anti_slop_art_correction/knight_v3_compare.jpg": "6ee39eb9ab46c415552bc7a35d73df89326ba8e4620c4cc8bd1df19020fa5661"
       }
+    },
+    {
+      "id": "art-correction-83-contextual-choice-exports",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / DARK FORGE technical export",
+      "revision": "2026-12-03 Art Correction 8.3 (project-only contextual choice derivatives)",
+      "obtained_on": "2026-12-03",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Exact project-origin existing approved Travel master/outcome-layer composites and crops, no new external intake or generation. Manifest records source and output SHA-256; release rights gate remains open.",
+      "evidence": "docs/qa/anti_slop_art_correction/CONTEXTUAL_CHOICES.md",
+      "files": {
+        "assets/pixel/ui/approved_event_choice_polish/context_v83/moon_seal/keep.webp": "147fe5d3a68e41b0059d873452323b53aaa7f02c29964baa83f404c895673c6e",
+        "assets/pixel/ui/approved_event_choice_polish/context_v83/moon_seal/sell.webp": "45a413acbb6444ee27cb6842d77781c6639480049b743cba85c4b33b6afd9e3b",
+        "assets/pixel/ui/approved_event_choice_polish/context_v83/moon_seal/burn.webp": "ff502020f3bf7cf4b36b1b325b2e24d7c8c017abfdc840d985c25c1f99947a56",
+        "assets/pixel/ui/approved_event_choice_polish/context_v83/debtor_bones/safe.webp": "02586f17960514cbb0dde146977fd5a40076531974ce4741e030139c5ccffe5c",
+        "assets/pixel/ui/approved_event_choice_polish/context_v83/debtor_bones/break.webp": "6932d7237fc27755cd4f80c71531d1844dbb7cb9cf9ebc162087940fb95ad754",
+        "assets/pixel/ui/approved_event_choice_polish/context_v83/broken_crown/break.webp": "33b989a913ebc585ad16a611add1faba2ff6ec0bbc5ddf9f9e1e9c261904f3d3",
+        "assets/pixel/ui/approved_event_choice_polish/context_v83/broken_crown/melt.webp": "59beb05ba797701ef43e61423c10c78808b36cdf9eb7c2c4142d4654f8d7f6b6",
+        "assets/pixel/ui/approved_event_choice_polish/context_v83/echo_crypt/relic_forced.webp": "1ab06506bb1e5a9a16226feeec0669842fee8e5046cf00406d09557559020271",
+        "assets/pixel/ui/approved_event_choice_polish/context_v83/echo_crypt/relic_kept.webp": "844d2360164f7e148b6519fb4e1a2b9a97ed107fcd891653a4d37371869c84bf",
+        "assets/pixel/ui/approved_event_choice_polish/context_v83/echo_crypt/empty_plain.webp": "f4a6aec63345a6e40d379f1cd8f864469d575e39ed19eef14f4d32ea843bcad2",
+        "assets/pixel/ui/approved_event_choice_polish/context_v83/echo_crypt/empty_kept.webp": "7eeab25db967d45a8c8bb0ada5804e21f461bae76eeae6d1aeff0d02bdc18d29",
+        "assets/pixel/ui/approved_event_choice_polish/context_v83/echo_crypt/gold_plain.webp": "7de795bb3ff43972ef2df046fd398ec3e199d5c8cb598b84c652ffa79be0bf2a",
+        "assets/pixel/ui/approved_event_choice_polish/context_v83/echo_crypt/gold_kept.webp": "7df1a87399bf06da106cfc730da20d0fe9bf4f844cfe623a5727a54d7e26e338",
+        "assets/pixel/ui/approved_event_choice_polish/context_v83/echo_crypt/listen_plain.webp": "2a401674e8ec8361dc1d20b51d57a12fa78923168a12576f86e6b657bf721bc4",
+        "assets/pixel/ui/approved_event_choice_polish/context_v83/echo_crypt/listen_kept.webp": "f52bb1c7354696beb114964f9f717ecddff292ed107f361fa7dfc57b4253011a"
+      }
+    },
+    {
+      "id": "art-correction-83-source-comparison",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / DARK FORGE visual review",
+      "revision": "2026-12-03 Art Correction 8.3 source comparison",
+      "obtained_on": "2026-12-03",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Technical before/after contact sheet, original project sources only, not engine framebuffer. No external source supplied.",
+      "evidence": "docs/qa/anti_slop_art_correction/CONTEXTUAL_CHOICES.md",
+      "files": {
+        "docs/qa/anti_slop_art_correction/context_v83_compare.jpg": "707aa2109b73b200faa8d6561017880bf41533effe873347919c24adaaa186ed"
+      }
     }
   ],
   "release": {
