@@ -174,8 +174,8 @@ func _run() -> void:
 					_check(expected.load_webp_from_buffer(FileAccess.get_file_as_bytes(scene.battle_backdrop.LABORATORY_PLATE_PATH)) == OK and scene.battle_backdrop.texture.get_image().get_data() == expected.get_data(), "Normal lab uses exact approved B pixels")
 				if entry.card_id == "grave_bell":
 					_check(scene.get_node_or_null("GraveBellArenaArtPreview") == null and scene.battle_backdrop.living_profile_id.is_empty(), "Ordinary Grave Bell uses static B without the shared graveyard mask")
-					var expected := Image.new()
-					_check(expected.load_webp_from_buffer(FileAccess.get_file_as_bytes(scene.battle_backdrop.GRAVE_BELL_PLATE_PATH)) == OK and scene.battle_backdrop.texture.get_image().get_data() == expected.get_data(), "Ordinary Grave Bell uses exact selected B pixels")
+					var grave_bell_expected := Image.new()
+					_check(grave_bell_expected.load_webp_from_buffer(FileAccess.get_file_as_bytes(scene.battle_backdrop.GRAVE_BELL_PLATE_PATH)) == OK and scene.battle_backdrop.texture.get_image().get_data() == grave_bell_expected.get_data(), "Ordinary Grave Bell uses exact selected B pixels")
 				if entry.card_id == "echo_crypt":
 					_check(launch.variant == "empty_kept" and state.get_event_outcome("moon_seal") == "kept" and state.get_available_artifact_ids().is_empty(), "Echo QA variant prepares actual isolated state")
 					var art := load("res://scripts/ui/approved_event_choice_art.gd") as Script
