@@ -113,7 +113,7 @@ func _run_contract() -> void:
 	if verdict.warnings != 2 or verdict.verdicts != 2 or verdict.bailiff_redirects < 4:
 		_fail("actual Court mechanics counters missing")
 		return
-	print("D262_COURT_VERDICT_PASS: QA-only card, all 3 novel original UnitData roles, 2 formations, warning then 2-bailiff focus, expiry clears, dead-scribe cancels")
+	print("D262_COURT_VERDICT_PASS: D273 live card, all 3 novel original UnitData roles, 2 formations, warning then 2-bailiff focus, expiry clears, dead-scribe cancels")
 	get_tree().quit(0)
 
 func _fail(message: String) -> void:

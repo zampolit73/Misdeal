@@ -13,12 +13,13 @@ var bounds_label: Label
 
 
 func _ready() -> void:
-	if RunState.ACT1_CARD_IDS.size() != 38 or RunState.ACT1_CARD_IDS.has(CARD_ID):
-		_fail("Court #39 must stay OUT of released 38-card pool")
+	# D273 released the encounter; this historical *plate* stays QA-only.
+	if not RunState.ACT1_CARD_IDS.has(CARD_ID):
+		_fail("D273 released Court must remain in the ordinary Act I pool")
 		return
 	var card := RunState.get_card(CARD_ID)
-	if card == null or not card.target_path.is_empty():
-		_fail("D263 Court card QA resource is missing or accidentally released")
+	if card == null or card.resolution_type != "combat" or card.tier != 1 or card.target_path != "res://resources/encounters/court_of_the_mute.tres":
+		_fail("D273 released Court no longer targets its authentic Tier 1 encounter")
 		return
 	if not FileAccess.file_exists(ARENA_FILE):
 		_fail("Original Court QA arena has not been authored yet: " + ARENA_FILE)
@@ -27,6 +28,11 @@ func _ready() -> void:
 	var plate := Image.new()
 	if raw.is_empty() or plate.load_webp_from_buffer(raw) != OK or plate.get_size() != Vector2i(1280, 720):
 		_fail("D263 Court arena must decode at true 1280×720")
+		return
+	# The old preview is never the live D271 painting.
+	var live_backdrop := load("res://scripts/battle/authored_backdrop.gd") as Script
+	if live_backdrop.ARENA_PATHS[CARD_ID] != "res://assets/pixel/battle/arenas/court_of_the_mute_d271_painted_qa.webp.b64" or live_backdrop.ARENA_PATHS[CARD_ID] == ARENA_FILE:
+		_fail("Archive verification must not replace the approved D271 production plate")
 		return
 	var background := TextureRect.new()
 	background.texture = ImageTexture.create_from_image(plate)
@@ -60,7 +66,7 @@ func _ready() -> void:
 	heading.add_theme_color_override("font_color", Color(0.94, 0.83, 0.70))
 	add_child(heading)
 	var warning := Label.new()
-	warning.text = "Только пустая арена. Три набора анимаций ещё проходят художественную проверку."
+	warning.text = "Архивный фон D263 без бойцов. В кампании используется утверждённый D271."
 	warning.position = Vector2(29, 55)
 	warning.size = Vector2(920, 49)
 	warning.add_theme_font_size_override("font_size", 14)
@@ -78,12 +84,12 @@ func _ready() -> void:
 	# Place instructions above the combat floor instead of across the units' feet.
 	bounds_label.position = Vector2(28, 105)
 	bounds_label.size = Vector2(1020, 28)
-	bounds_label.text = "G — нижний каменный пол: зона боя · 38/45 LIVE · #39 НЕ ВЫПУЩЕНА"
+	bounds_label.text = "G — нижний каменный пол: зона боя · Суд в основной колоде"
 	bounds_label.add_theme_font_size_override("font_size", 15)
 	bounds_label.add_theme_color_override("font_color", Color(0.78, 0.75, 0.69))
 	add_child(bounds_label)
 
-	print("D264_COURT_LOWER_FLOOR_PREVIEW_PASS: real lower stone floor matches Court combat geometry, 1280x720 Court QA art, 38 cards LIVE")
+	print("D264_COURT_LOWER_FLOOR_PREVIEW_PASS: real lower stone floor matches Court combat geometry, 1280x720 archival QA art, D273 live encounter intact")
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

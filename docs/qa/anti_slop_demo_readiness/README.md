@@ -80,6 +80,21 @@ On current runtime `d595bf8d7293bc2b0519f531d7c97be6ce10fc45`, Godot 4.7.2 Linux
 
 All six exit 0, exact v3→v4 source, same run UID, terminal saved City and Continue unavailable assertions passed. ObjectDB teardown warnings: I 58/54/54 and II 42/41/42 in table order. Existing GUT 479/479 and QA Hub routes 1475/1475 from Art 8.5 promotion remain valid (production files unchanged). This confirms reachability, not solo Knight/Mage tuning, visual quality or human acceptance. These successful seeds did not encounter Funeral Procession; its distinct B plate is separately covered by the F6 regressions and still requires native review.
 
-Local graphical display **BLOCKED**: Xorg with installed dummy driver could not establish local display sockets. New [native workflow](../../../.github/workflows/f5-campaign-native.yml) is manual dispatch plus narrowly scoped push triggers. It uses the same established 67-check actual-input script, 1280×720, fixed 30fps, Xvfb/software renderer; each job copies the real v3 source before native launch, so the natural II profile remains independent. Snapshots and JSONL check ledger, import and both run logs are downloadable per hero (14 days). No movie/audio evidence in this lane; native screenshots/inputs are not human playtest. Actual graphical jobs **NOT RUN locally / CI pending**. User may use Actions → F5 campaign critical path (native) → Run workflow on main to refresh after later changes.
+Local graphical display **BLOCKED**: Xorg with installed dummy driver could not establish local display sockets. New [native workflow](../../../.github/workflows/f5-campaign-native.yml) is manual dispatch plus narrowly scoped push triggers. It uses the same established 67-check actual-input script, 1280×720, fixed 30fps, Xvfb/software renderer; each job copies the real v3 source before native launch, so the natural II profile remains independent. Snapshots and JSONL check ledger, import and both run logs are downloadable per hero (14 days). No movie/audio evidence in this lane; native screenshots/inputs are not human playtest. Actual graphical jobs **NOT RUN locally**; subsequent CI results below. User may use Actions → F5 campaign critical path (native) → Run workflow on main to refresh after later changes.
 
 Local workflow validation: YAML parse; all shell bodies `bash -n`; all three actual victory summary gates accepted, defeated variants rejected. A synthetic archived-check ledger/frame fixture passed the artifact validator; missing frame, wrong dimensions and failed check correctly rejected. These fixtures are solely validator tests, not rendered game evidence. Smart QA selector 21/21. Existing Smart QA and Court jobs remain separate; no changes to release status.
+
+
+## Actual native CI — 2026-12-04
+
+[Actions 47203111431](https://github.com/zampolit73/Misdeal/actions/runs/47203111431), revision `7ae8007`; [retained ledger, exact original frame hashes, actual entry rosters and local Knight sweep](native_ci_47203111431.json).
+
+| Protagonist | Actual v3 source | Native checks | II natural |
+|---|---|---:|---|
+| Ranger | 29002 / Ranger | 67/67, 22 PNGs | 126/126, City |
+| Mage | 29003 / Mage + Ranger | 67/67, 22 PNGs | 126/126, City |
+| Knight | 29004 / Knight + Ranger, defeated XIII (retry lost) | Not reached | Not reached |
+
+Mage and Ranger renderer artifacts downloaded; checked their complete native ledgers and 44 PNG headers (1280×720) and inspected both contact sheets. Comic, event/choice/Travel, battle/preparation/reward and restored table are present and coherent at reviewed still checkpoints; no new isolated defect established from this sample. No additional native audio, actual motion quality, human play or ordinary Funeral Procession B verification.
+
+Knight's same seed won in a fresh local run but selected a different Act I path in CI. Cause not yet established. Eight fresh local attempts: 29004/29009/29010/29011 I victories, 29008/29012/29013/29014 defeats; 29009/29011/29010 saved victories each completed natural II seed 713 (378/378). New CI order 29004, 29009, 29011, 29010 is a bounded checkpoint reachability check; it retains every attempted loss and cannot advance after technical errors. Ranger/Mage still single seeds. Actual revised CI pending. Fixed-seed reproducibility and play balance require separate investigation, not selection-biased win-rate reporting.

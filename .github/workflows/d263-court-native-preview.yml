@@ -36,18 +36,19 @@ jobs:
           timeout 50s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --quit-after 25 --scene res://scenes/dev/court_of_the_mute_d263_empty_arena_preview.tscn 2>&1 | tee /tmp/d263-preview.log
           grep -q 'D264_COURT_LOWER_FLOOR_PREVIEW_PASS' /tmp/d263-preview.log
           if grep -E 'SCRIPT ERROR|Parse Error|Parser Error|D263_COURT_ARENA_PREVIEW_FAIL' /tmp/d263-preview.log; then exit 1; fi
-      - name: Recheck no Court card release in standard pool
+      - name: Recheck released Court and archived plate isolation
         shell: bash
         run: |
           python - <<'PY'
           from pathlib import Path
           s=Path('scripts/core/run_state.gd').read_text()
           segment=s.split('const ACT1_CARD_IDS',1)[1].split(']',1)[0]
-          assert '"court_of_the_mute"' not in segment
+          assert '"court_of_the_mute"' in segment
           assert '"black_lantern_road"' in segment
           t=Path('resources/cards/court_of_the_mute.tres').read_text()
-          assert 'target_path = ""' in t
-          print('D263_UNRELEASED_COURT_CARD_PASS: 38/45 live unchanged')
+          assert 'target_path = "res://resources/encounters/court_of_the_mute.tres"' in t
+          assert 'resolution_type = "combat"' in t
+          print('D263_RELEASED_COURT_CARD_PASS: D273 live route intact')
           PY
       - name: Store QA logs
         if: always()

@@ -75,8 +75,9 @@ func _run_boot() -> void:
 			if enemy_roles != expected or hero_count != party_size or court.bailiffs.size() != 2:
 				_abort("invalid roster size %d-%d, roles %s" % [party_size, formation, enemy_roles])
 				return
-			# D264 screenshot contract: same lower-floor bounds for all units,
-			# and every actor must be visible above the pre-Fight tactics panel.
+			# D264 floor remains locked. Current Combat Planning chooses a compact
+			# field mode for this low floor; measure its actual panel rather than the
+			# retired fixed y=574 controls. No unit/team position can change.
 			var expected_bounds: Rect2 = COURT_FLOOR.COMBAT_BOUNDS
 			var actual_screen_bounds := Rect2(
 				expected_bounds.position + COURT_FLOOR.UNITS_LAYER_OFFSET,
@@ -88,6 +89,16 @@ func _run_boot() -> void:
 			if actual_screen_bounds.position.y < COURT_FLOOR.FLOOR_TOP_SCREEN_Y or actual_screen_bounds.end.y > COURT_FLOOR.FLOOR_BOTTOM_SCREEN_Y:
 				_abort("Court combat rectangle overlaps decorative stairs")
 				return
+			var driver: Node = battle.combat_plan_controller
+			if not is_instance_valid(driver) or not is_instance_valid(driver.ui):
+				_abort("Court needs current Combat Planning")
+				return
+			var ui: CanvasLayer = driver.ui
+			if not ui.field.is_visible_in_tree() or ui.overview.is_visible_in_tree() or not ui.preparation.is_visible_in_tree():
+				_abort("Court must initially expose compact deployment field")
+				return
+			var frame_top: float = ui.preparation.get_global_rect().position.y - 5.0
+			var initial_positions: Array[Vector2] = []
 			for entry in all:
 				var actor := entry as BattleUnit
 				if actor == null or actor.combat_bounds != expected_bounds:
@@ -96,9 +107,14 @@ func _run_boot() -> void:
 				if not expected_bounds.has_point(actor.position):
 					_abort("Court unit spawned outside lower floor")
 					return
-				if actor.position.y + COURT_FLOOR.UNITS_LAYER_OFFSET.y >= 574.0:
-					_abort("Court unit starts under the pre-Fight tactics panel")
+				if not actor.global_position.is_equal_approx(actor.position + COURT_FLOOR.UNITS_LAYER_OFFSET):
+					_abort("Court local spawn and actual screen transform differ")
 					return
+				# Same ring/name safety envelope as the live planner, with the actual panel.
+				if actor.global_position.y + 56.0 > frame_top:
+					_abort("Court unit or marker starts under compact preparation panel: %s" % actor.visual_role)
+					return
+				initial_positions.append(actor.position)
 				if actor.team == 0:
 					if actor.placement_bounds != COURT_FLOOR.PLACEMENT_BOUNDS:
 						_abort("Court hero drag region does not match authored stone floor")
@@ -106,6 +122,23 @@ func _run_boot() -> void:
 					if not COURT_FLOOR.PLACEMENT_BOUNDS.has_point(actor.position):
 						_abort("Court hero spawned outside stone-floor drag lane")
 						return
+			if not ui.open_plan_button.is_visible_in_tree() or ui.open_plan_button.disabled:
+				_abort("Court field cannot open the plan")
+				return
+			ui.open_plan_button.pressed.emit()
+			if not ui.overview.is_visible_in_tree() or ui.field.is_visible_in_tree() or ui.tiles.size() != party_size or not ui.start_button.is_visible_in_tree() or ui.start_button.disabled or not ui.field_button.is_visible_in_tree():
+				_abort("Court current full plan or return field controls unavailable")
+				return
+			ui.field_button.pressed.emit()
+			if not ui.field.is_visible_in_tree() or ui.overview.is_visible_in_tree():
+				_abort("Court cannot clear the field again")
+				return
+			for index in all.size():
+				var actor := all[index] as BattleUnit
+				if actor.position != initial_positions[index] or actor.global_position.y + 56.0 > ui.preparation.get_global_rect().position.y - 5.0:
+					_abort("Planning toggle changes actor placement or covers field")
+					return
+			print("D262_COURT_DEPLOYMENT_CASE: party=%d formation=%d compact_top=%.1f positions=%s" % [party_size, formation, frame_top + 5.0, initial_positions])
 			if court.running or court.phase != "idle":
 				_abort("verdict started during placement, before Fight")
 				return
@@ -129,7 +162,7 @@ func _run_boot() -> void:
 			battle.queue_free()
 			await get_tree().process_frame
 			result_cases += 1
-	print("D262_COURT_REAL_BATTLE_PASS: 6 genuine Battle startup cases (solo/duo/trio x 2 formations); 4 actors, warned + focused verdict only in Court")
+	print("D262_COURT_REAL_BATTLE_PASS: 6 genuine Battle startup cases (solo/duo/trio x 2 formations); 4 actors, current compact/plan controls, warned + focused verdict only in Court")
 	get_tree().quit(0)
 
 func _abort(message: String) -> void:

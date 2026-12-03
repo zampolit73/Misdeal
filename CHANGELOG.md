@@ -1,8 +1,13 @@
 # Misdeal — changelog
 
+## Native campaign and Court QA follow-up · 2026-12-04
+
+- Actual native CI on `7ae8007`: Ranger solo and Mage duo passed 134/134 actual-input checks, 44 native frames, 252/252 full Act II checks. Knight 29004 genuinely lost XIII; all eight fresh local attempts recorded, three alternative I winners also passed II (378/378). Checkpoint lane now permits bounded clean-profile Knight alternatives only after actual terminal defeat; no balance or game-state injection.
+- Correct stale Court D263/D265 archive guards and D262/D268 preparation visibility checks for the already released D273 route and current compact/full Combat Planning. Local 6/6 startup, 54/54 Court combats, 54/54 Black Lantern combats and D273 real route passed; CI rerun pending. No production art, gameplay, saves or balance changes.
+
 ## F5 campaign native QA follow-up · 2026-12-04
 
-- Fresh current-runtime natural campaigns: Knight duo, Ranger solo, Mage trio all cleared both acts and City; Act II 378/378. Add a narrowly triggered native CI matrix using existing real Act I / graphical checkpoint / natural Act II runners. Per-case frames, check ledger and logs retained; no gameplay changes. Actual graphical check pending.
+- Fresh current-runtime natural campaigns: Knight duo, Ranger solo, Mage trio all cleared both acts and City; Act II 378/378. Add a narrowly triggered native CI matrix using existing real Act I / graphical checkpoint / natural Act II runners. Per-case frames, check ledger and logs retained; no gameplay changes. Actual graphical results recorded in follow-up above.
 
 ## Art Correction 8.5 — user-selected B promotion · 2026-12-04
 
