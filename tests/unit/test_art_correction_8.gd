@@ -332,3 +332,81 @@ func test_grave_bell_selected_b_is_encounter_local_and_qa_variants_preserve_comb
 	assert_ne(shared.texture.get_image().get_data(), approved_b.get_data())
 	# Candidate C remains a distinct reversible QA alternative.
 	assert_ne(preview.candidates.b.get_image().get_data(), preview.candidates.c.get_image().get_data())
+
+
+func test_funeral_procession_candidates_are_qa_only_and_preserve_last_rite() -> void:
+	var catalog := load("res://scripts/dev/qa_hub_catalog.gd") as Script
+	var rows: Array = catalog.entries()
+	var preview_rows := rows.filter(func(row): return row.id == "art85:funeral_procession_arena")
+	assert_eq(preview_rows.size(), 1)
+	assert_eq(preview_rows[0].post, "funeral_procession_arena_art")
+	assert_eq(preview_rows[0].variants.map(func(row): return row.value), ["b", "c", "a"])
+	var ordinary := rows.filter(func(row): return row.id == "card:funeral_procession")
+	assert_eq(ordinary.size(), 1)
+	assert_false(ordinary[0].has("post"))
+
+	# Compare both real authored formations, retaining the actual encounter-local rite.
+	for formation in [0, 1]:
+		RunState.reset_run()
+		RunState.choose_protagonist("knight")
+		RunState.recruit_companion("ranger", "QA")
+		RunState.recruit_companion("mage", "QA")
+		RunState.active_card_id = "funeral_procession"
+		RunState.select_encounter("res://resources/encounters/funeral_procession.tres")
+		RunState.combat_formation_by_card["funeral_procession"] = formation
+		var battle := load("res://scenes/battle/battle.tscn").instantiate() as Control
+		add_child_autofree(battle)
+		var backdrop: TextureRect = battle.battle_backdrop
+		var original_a: Texture2D = backdrop.texture
+		var expected_a := Image.new()
+		assert_eq(expected_a.load_webp_from_buffer(FileAccess.get_file_as_bytes(backdrop.ARENA_PATHS["graveyard"])), OK)
+		assert_eq(original_a.get_image().get_data(), expected_a.get_data())
+		assert_eq(backdrop.living_profile_id, "graveyard")
+		assert_not_null(backdrop.material)
+		var rite: LastRiteController = battle.last_rite_controller
+		assert_not_null(rite)
+		assert_eq(rite.priest.visual_role, "funeral_priest")
+		assert_eq(rite.bearers.size(), 2)
+		# Controlled telegraph (not a played victory) must survive art cycling.
+		rite.start_rite()
+		rite.advance_battle(rite.data.initial_delay)
+		assert_eq(rite.phase, rite.TELEGRAPH)
+		var rite_before := [rite.phase, rite.seconds_remaining, rite.warning_count, rite.revival_spent]
+		var save: RefCounted = load("res://scripts/core/run_save_service.gd").new()
+		var before: Dictionary = save.snapshot(RunState).state
+		var positions: Array = battle.units.map(func(unit): return unit.global_position)
+		var hp: Array = battle.units.map(func(unit): return unit.hp)
+		var bounds: Rect2 = battle._get_combat_bounds()
+		var preview := load("res://scripts/dev/funeral_procession_arena_art_preview.gd").new() as Node
+		add_child_autofree(preview)
+		assert_false(preview.setup(battle, "invalid"))
+		assert_eq(backdrop.texture, original_a)
+		backdrop.set_living_paused(true)
+		backdrop.living_finished = true
+		assert_true(preview.setup(battle, "b" if formation == 0 else "c"))
+		assert_eq(preview.current_variant, "b" if formation == 0 else "c")
+		for variant in ["a", "b", "c", "a"]:
+			assert_true(preview.set_variant(variant))
+			assert_eq(backdrop.texture.get_size(), Vector2(1280, 720))
+			assert_eq(backdrop.living_profile_id, "graveyard" if variant == "a" else "")
+			assert_eq(backdrop.material != null, variant == "a")
+			assert_true(backdrop.living_paused)
+			assert_true(backdrop.living_finished)
+			assert_false(backdrop.is_processing())
+			if variant == "a":
+				assert_eq(backdrop.texture, original_a)
+			else:
+				var expected := Image.new()
+				assert_eq(expected.load_webp_from_buffer(FileAccess.get_file_as_bytes(preview.PLATES[variant])), OK)
+				assert_eq(backdrop.texture.get_image().get_data(), expected.get_data())
+		assert_ne(preview.candidates.b.get_image().get_data(), preview.candidates.c.get_image().get_data())
+		assert_false(preview.set_variant("invalid"))
+		assert_eq(preview.current_variant, "a")
+		assert_eq(battle.last_rite_controller, rite)
+		assert_eq([rite.phase, rite.seconds_remaining, rite.warning_count, rite.revival_spent], rite_before)
+		assert_eq(battle.units.map(func(unit): return unit.global_position), positions)
+		assert_eq(battle.units.map(func(unit): return unit.hp), hp)
+		assert_eq(battle._get_combat_bounds(), bounds)
+		assert_eq(save.snapshot(RunState).state, before)
+		rite.stop_rite()
+		battle.free()

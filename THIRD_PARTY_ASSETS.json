@@ -2648,6 +2648,42 @@
       "files": {
         "docs/qa/anti_slop_art_correction/grave_bell_abc.jpg": "6b236a38ece42de7803caf9c436967072642d5695f9b89e91b758774db71f4b4"
       }
+    },
+    {
+      "id": "art-correction-85-funeral-procession-arena-candidates",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and technical WebP export",
+      "revision": "2026-12-04 Art Correction 8.5; QA-only B/C, production A unchanged",
+      "obtained_on": "2026-12-04",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Both original PNGs and exact runtime WebP exports retained, project-only D151/graveyard reference hashes and full prompts retained. No external ingredients supplied; selection pending. PROJECT-ORIGIN documents provenance, not commercial rights clearance.",
+      "evidence": "assets/source_archive/art_correction_85/README.md",
+      "files": {
+        "assets/source_archive/art_correction_85/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/art_correction_85/funeral_procession_b.png": "a3dc0afdfaad014d4cd69e01d941126e5c4c3e4a085d47d5bdfe332158e4447c",
+        "assets/pixel/battle/arenas/qa_art_correction_85/funeral_procession_b.webp": "693278c457cc9bbe389fa5a3346cfc1e962e7f3e0dff17d5402bf559d1a0707a",
+        "assets/source_archive/art_correction_85/funeral_procession_c.png": "271b218cfdd7e5e7d171eb0d9b9120b7595f33d071b939ee978c755ed3f40f9b",
+        "assets/pixel/battle/arenas/qa_art_correction_85/funeral_procession_c.webp": "015fc15b767506821bce6a4842c8b16d54d7c1e75c928c469af12c81d5f7028b"
+      }
+    },
+    {
+      "id": "art-correction-85-funeral-procession-comparison",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / DARK FORGE visual review",
+      "revision": "2026-12-04 Art Correction 8.5 source comparison",
+      "obtained_on": "2026-12-04",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Technical comparison derived only from existing A, exact new B/C, approved D151 card. Not actual framebuffer.",
+      "evidence": "docs/qa/anti_slop_art_correction/FUNERAL_PROCESSION_ARENA.md",
+      "files": {
+        "docs/qa/anti_slop_art_correction/funeral_procession_abc.jpg": "80093dcf7ca7cd61caca9dd6a085febe81f6c485e1e487b821dbc9642af133df"
+      }
     }
   ],
   "release": {

@@ -1090,3 +1090,8 @@ These 1055×1491 source composites contain the approved arena concept in the upp
 ## Art Correction 8.4 — Grave Bell arena B/C
 
 The exact B export at `assets/pixel/battle/arenas/qa_art_correction_84/grave_bell_b.webp` (1280×720 RGB WebP Q91) was selected by the user and is now the static encounter-local plate for `grave_bell`; its original arena ID remains `graveyard`. C remains a QA-only alternative. The original graveyard plate and its motion mask remain in use for every other shared graveyard encounter. Source PNGs, exact prompts and hashes remain in [source receipt](../assets/source_archive/art_correction_84/README.md); approved D354 card and original A untouched. F6 retains reversible A/B/C comparison. Project-origin is not commercial release clearance. [Promotion and QA](qa/anti_slop_art_correction/GRAVE_BELL_ARENA.md).
+
+
+## Art Correction 8.5 — Funeral Procession context candidates
+
+QA-only B/C 1280×720 RGB WebP Q91, original PNGs and prompts archived in [source receipt](../assets/source_archive/art_correction_85/README.md). Exact D151 approved bell-free card and real Last Rite sprites unchanged. A remains the production graveyard backdrop with original motion mask; B/C static, separate F6 real-battle comparison. No selection or new approval. [Review](qa/anti_slop_art_correction/FUNERAL_PROCESSION_ARENA.md).

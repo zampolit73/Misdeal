@@ -9,6 +9,8 @@
 - Local exact startup of the corrected script no longer reports any compile errors. A local-only copy replayed the same assertions in three independent headless processes: replace `snap`'s actual rendering/capture with `await process_frame` and drive the existing transition wait via `process_frame.connect(func(): RenderingServer.frame_post_draw.emit())` before deferred run. Modes `write`, `read`, `new-game` all exited 0 and emitted their expected pass markers, with existing ObjectDB/resource teardown warnings. This is not rendered evidence; the tracked native script is unchanged apart from service-loading setup.
 - Auto impact selection for `scripts/dev/run_save_capture.gd` is Release. Its next run must complete the original native save gate and remaining Release steps; no gate is skipped or relaxed.
 
+- On the corrective main commit `2467bca`, [Actions run 47196234735](https://github.com/zampolit73/Misdeal/actions/runs/47196234735) confirmed the **native write/read/new-game step passed** (step 23); the remainder of the Release run was still in progress when checked during Art 8.5.
+
 ## CI layout by purpose
 
 | Lane | Current execution | Evidence and next boundary |

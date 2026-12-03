@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Art Correction 8.5 · 2026-12-04
+
+- Prepare two original bell-free Funeral Procession story arena candidates: B cathedral mourning gates and C mausoleum arcade, 1280×720 WebP, from exact shared graveyard and approved D151 card. Originals and prompts retained. F6 `art85` A/B/C comparison in the actual Last Rite encounter; B/C static, A restores existing mask. No production or gameplay changes; user selection and native visual review pending.
+- Full GUT 479/479 (103411 assertions), targeted 19/19, QA Hub routes 1475/1475 (Act I 393/393), 431 catalog entries, license inventory 758/758 (eight existing warnings). [Source comparison and verification](docs/qa/anti_slop_art_correction/FUNERAL_PROCESSION_ARENA.md).
+
 ## Art Correction 8.4 — QA follow-up · 2026-12-04
 
 - Post-promotion [Actions run 47191638141](https://github.com/zampolit73/Misdeal/actions/runs/47191638141): full GUT 478/478 (103293 assertions); separate-process save capture failed compiling RunMenu before RunState registration. Load save/memory scripts in the deferred capture entry point, following QA Hub's established pattern. No production save, gameplay, art or gate changes.

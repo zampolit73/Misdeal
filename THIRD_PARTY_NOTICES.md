@@ -292,6 +292,13 @@ Twelve generated project-origin cutouts in approved C style, lossless WebP 384×
 
 ## Grave Bell arena A/B/C — Art Correction 8.4
 
-`art-correction-84-grave-bell-arena-candidates`: Misdeal project / ChatGPT image generation, 2026-12-03. Two QA-only original candidate paintings from project-only D354 card and current graveyard backdrop; [source, exact references, prompt and conversion](assets/source_archive/art_correction_84/README.md). No player approval yet. PROJECT-ORIGIN, not commercial clearance.
+`art-correction-84-grave-bell-arena-candidates`: Misdeal project / ChatGPT image generation, 2026-12-03. Two original candidate paintings from project-only D354 card and current graveyard backdrop; [source, exact references, prompt and conversion](assets/source_archive/art_correction_84/README.md). User selected B for the normal Grave Bell battle; C is QA-only. PROJECT-ORIGIN, not commercial clearance.
 
 `art-correction-84-grave-bell-comparison`: [source comparison](docs/qa/anti_slop_art_correction/grave_bell_abc.jpg) of A/B/C and D354 card; not a native framebuffer.
+
+
+## Funeral Procession arena A/B/C — Art Correction 8.5
+
+`art-correction-85-funeral-procession-arena-candidates`: Misdeal project / ChatGPT image generation, 2026-12-04. Two QA-only bell-free original plates, from exact project-only graveyard and approved D151 card. Original PNGs, [prompts, source hashes and export receipt](assets/source_archive/art_correction_85/README.md). Selection pending; PROJECT-ORIGIN, not commercial clearance.
+
+`art-correction-85-funeral-procession-comparison`: [A/B/C source comparison](docs/qa/anti_slop_art_correction/funeral_procession_abc.jpg), no native framebuffer.

@@ -273,6 +273,16 @@ func _after_launch(action: String, serial: int) -> void:
 			error_message = "Не удалось загрузить варианты оформления Могильного звона."
 			push_warning(error_message)
 		return
+	if action == "funeral_procession_arena_art":
+		var preview := load("res://scripts/dev/funeral_procession_arena_art_preview.gd").new() as Node
+		preview.name = "FuneralProcessionArenaArtPreview"
+		if preview.setup(scene, str(last_entry.get("variant", "b"))):
+			scene.add_child(preview)
+		else:
+			preview.free()
+			error_message = "Не удалось загрузить варианты оформления Погребальной процессии."
+			push_warning(error_message)
+		return
 	if action == "lab_arena_art":
 		var preview := load("res://scripts/dev/lab_arena_art_preview.gd").new() as Node
 		preview.name = "LabArenaArtPreview"
