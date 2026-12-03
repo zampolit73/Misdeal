@@ -129,6 +129,12 @@ func test_battle_captions_preserve_positions_hp_and_separate_dense_labels() -> v
 					boss.take_damage(boss.max_hp * 0.5)
 					break
 			assert_true(battle.boss_reinforcements_spawned)
+			assert_eq(battle.enemy_label.text, "БОСС • ФАЗА II")
+			assert_string_contains(battle.status_label.text, "ФАЗА II")
+			assert_eq(battle.enemy_label.modulate, Color(1.0, 0.60, 0.36, 1.0))
+			for child in battle.get_children():
+				if child is Label:
+					assert_ne(child.text, "ФАЗА II — ПРИЗЫВ", "No giant overlay on the arena")
 		var named: Array[BattleUnit] = []
 		for unit in battle.units:
 			unit.set_process(false)

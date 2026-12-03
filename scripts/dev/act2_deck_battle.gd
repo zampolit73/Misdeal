@@ -184,6 +184,7 @@ func _on_gart_enraged(_gart: BattleUnit) -> void:
 	# giant scale, or Act I verdict logic.
 	_set_enemy_label("ГАРТ · ЯРОСТЬ")
 	_set_status("Гарт в ярости — удары сильнее и чаще!")
+	_show_boss_phase_flash()
 
 func _ready() -> void:
 	super._ready()

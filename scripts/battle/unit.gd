@@ -26,6 +26,9 @@ const ANIM_SOLE_Y := 92.5
 # wall-clock time. ~84px/s still plays at the authored 7fps cadence.
 const C3_WALK_PIXELS_PER_FRAME := 12.0
 const C3_WALK_MAX_PIXELS_PER_SAMPLE := 18.0
+# Horizontal visual travel dead zone (pixels/sec), not a movement rule.
+const WALK_FACING_SPEED := 18.0
+const WALK_FACING_HORIZONTAL_RATIO := 0.55
 const FLOOR_CONTACT_Y := 36.0
 # Art-only, local pixel offsets: negative values raise boots above the ring.
 # These are visual corrections, not unit position or movement modifiers.
@@ -33,7 +36,7 @@ const FLOOR_CONTACT_Y := 36.0
 # The redesigned blue Knight uses actual leg-readable SpriteFrames.
 const STATIC_COMBAT_ART_ROLES: Array[String] = []
 # D151 and approved D230 Road Sentinel atlases face LEFT at source.
-# Remaining legacy and hero sprites face RIGHT; keep per-role target-based flipping.
+# Remaining legacy and hero sprites face RIGHT; keep per-role source orientation.
 const SOURCE_FACES_LEFT_ROLES: Array[String] = ["funeral_priest", "pallbearer", "road_sentinel"]
 const ROLE_FLOOR_OFFSETS := {
 	"knight": -8.0,
@@ -506,6 +509,15 @@ func _apply_arena_presentation() -> void:
 	_sync_rim_visual()
 
 func _apply_boss_layout() -> void:
+	if has_enrage_phase and not is_boss:
+		# Gart remains a human-sized opponent. Give his true boss readout
+		# the same material language as XIII, not giant-boss body scaling.
+		health_bar.offset_left = -44.0
+		health_bar.offset_right = 44.0
+		health_bar.offset_top = health_bar.offset_bottom - 9.0
+		name_label.add_theme_font_size_override("font_size", 16)
+		name_label.add_theme_color_override("font_color", Color(0.96, 0.72, 0.42, 1.0))
+		return
 	if not is_boss:
 		return
 
@@ -526,6 +538,8 @@ func _apply_health_bar_style() -> void:
 	background.bg_color = Color(0.055, 0.043, 0.052, 0.94)
 	background.set_border_width_all(1)
 	background.border_color = Color(0.48, 0.39, 0.31, 0.88) if team == 0 else Color(0.44, 0.31, 0.30, 0.88)
+	if is_boss or has_enrage_phase:
+		background.border_color = Color(0.73, 0.53, 0.31, 0.95)
 
 	var fill := StyleBoxFlat.new()
 	fill.bg_color = Color(0.33, 0.63, 0.48, 1.0) if team == 0 else Color(0.69, 0.29, 0.26, 1.0)
@@ -555,6 +569,16 @@ func _mount_health_identity() -> void:
 	badge.add_child(border)
 	border.show_behind_parent = true
 	health_bar.add_child(badge)
+	if (is_boss or has_enrage_phase) and enrage_threshold > 0.0 and enrage_threshold < 1.0:
+		# The small notch marks the actual data-driven threshold, not an
+		# independently guessed second phase. It follows the displaced bar.
+		var notch := Line2D.new()
+		notch.name = "PhaseThreshold"
+		notch.width = 2.0
+		notch.default_color = Color("d3aa70")
+		var x := lerpf(1.0, health_bar.size.x - 1.0, enrage_threshold)
+		notch.points = PackedVector2Array([Vector2(x, -1.0), Vector2(x, health_bar.size.y + 1.0)])
+		health_bar.add_child(notch)
 	_health_leader = Line2D.new()
 	_health_leader.name = "HealthLeader"
 	_health_leader.width = 1.5
@@ -748,10 +772,9 @@ func _process(delta: float) -> void:
 	if should_refresh_target:
 		target = plan_executor.choose_target(target) if plan_executor!=null else _find_preferred_enemy()
 		target_refresh_cooldown = 0.35
-		# Face the acquired enemy before this frame's movement/instant attack.
-		if ANIMATION_LIBRARY.is_approved_hero_frames(visual_role, sprite_frames):
-			_update_unit_facing()
-			_sync_rim_visual()
+		# Idle stance may face the new target. Actual movement and contact
+		# choose their own direction below, including non-hero atlases.
+		_update_unit_facing()
 
 	var movement_speed := _get_current_move_speed()
 	var velocity := _get_separation_velocity()
@@ -792,6 +815,9 @@ func _process(delta: float) -> void:
 	_clamp_to_combat_bounds()
 	# Do not play walking frames while pinned against the arena boundary.
 	visual_moving = position.distance_squared_to(prior_position) > 0.20
+	# Face the displacement AFTER avoidance, plan constraints and arena
+	# clamping; a retreating archer must not reuse the forward walk backwards.
+	_face_walk_displacement(position - prior_position, delta)
 	if team == 1 and not is_boss and (visual_role.begins_with("bone_") or visual_role in SKELETAL_STEP_ROLES):
 		var ground_distance := position.distance_to(prior_position)
 		# Ignore tiny separation nudges. Measure travel independently of the walk animation.
@@ -802,6 +828,7 @@ func _process(delta: float) -> void:
 			_play_combat_audio("enemy_step")
 	z_index = int(position.y)
 	_readability_windup(pilot_candidate)
+	_sync_rim_visual()
 	queue_redraw()
 
 
@@ -866,7 +893,10 @@ func _readability_windup(candidate: BattleUnit) -> void:
 		return
 	if qa_active:
 		_readability_fx.show_windup(id, visual_role, global_position, candidate.global_position, attack_cooldown, splash_radius)
-	if _readability_can_pose() and not (frame_state == "hit" and frame_one_shot_time > 0.0):
+	if _readability_can_pose() and not _facing_pose_locked():
+		# A genuine preparation pose aims at the committed candidate, not
+		# the previous travel direction. The strike also faces its own victim.
+		_face_contact_target(candidate)
 		var frame := 3 if attack_cooldown > 0.11 else 4
 		if visual_role == "gart":
 			if attack_animating:
@@ -1345,7 +1375,9 @@ func _update_frame_animation(delta: float) -> void:
 	if frame_state == "walk" and (uses_polished_enemy_art or ANIMATION_LIBRARY.is_live_c3_hero_frames(visual_role, sprite_frames)):
 		var sampled_pixels := minf(travel_pixels, C3_WALK_MAX_PIXELS_PER_SAMPLE)
 		frame_time += sampled_pixels / (C3_WALK_PIXELS_PER_FRAME * sprite_frames.get_animation_speed("walk"))
-	else:
+	elif frame_state != "walk" or visual_moving or travel_pixels > 0.20:
+		# Legacy and Jack loops keep their authored clock during real travel,
+		# but do not cycle walking feet while held against a boundary.
 		frame_time += delta
 	var count: int = sprite_frames.get_frame_count(frame_state)
 	var index: int = int(frame_time * sprite_frames.get_animation_speed(frame_state))
@@ -1410,14 +1442,36 @@ func _set_facing_left(face_left: bool) -> void:
 	# XOR keeps combat targeting unchanged while honoring original atlas orientation.
 	var source_left := not uses_polished_enemy_art and SOURCE_FACES_LEFT_ROLES.has(visual_role)
 	art_sprite.flip_h = face_left != source_left
+	if is_instance_valid(rim_sprite):
+		rim_sprite.flip_h = art_sprite.flip_h
 
+func _facing_pose_locked() -> bool:
+	# Never mirror a painted strike/recoil halfway through it merely because
+	# the live target moves or dies. The next actual attack explicitly aims.
+	return attack_animating or (frame_one_shot_time > 0.0 and frame_state in ["attack", "hit"])
+
+func _face_walk_displacement(displacement: Vector2, delta: float) -> void:
+	if not alive or not combat_started or _facing_pose_locked():
+		return
+	# Meaningful horizontal movement only: tiny separation nudges and
+	# almost-vertical travel keep the last side-on silhouette.
+	if absf(displacement.x) > WALK_FACING_SPEED * maxf(0.0, delta) and absf(displacement.x) > absf(displacement.y) * WALK_FACING_HORIZONTAL_RATIO:
+		_set_facing_left(displacement.x < 0.0)
+
+func _face_contact_target(victim: BattleUnit) -> void:
+	if not is_instance_valid(victim):
+		return
+	var dx := victim.global_position.x - global_position.x
+	# A near-vertical contact has no reliable side; keep the silhouette.
+	if absf(dx) > 0.5:
+		_set_facing_left(dx < 0.0)
 
 func _update_unit_facing() -> void:
-	# Keep the default side-on battle composition during deployment;
-	# during combat, turn toward the living current target.
-	if not alive:
+	# Deployment keeps its team-facing composition. Idle combat actors aim
+	# toward the target; moving actors keep their last actual travel facing.
+	if not alive or not combat_started or visual_moving or _facing_pose_locked():
 		return
-	if combat_started and target != null and is_instance_valid(target) and target.alive:
+	if is_instance_valid(target) and target.alive:
 		var delta_x := target.global_position.x - global_position.x
 		if absf(delta_x) > 12.0:
 			_set_facing_left(delta_x < 0.0)
@@ -1452,6 +1506,9 @@ func _attack_target() -> void:
 		strike_radius += chalice.effect_value
 		_relic_ash_ready = false
 	var strike_damage := _get_relic_strike_damage(primary_target, strike_radius)
+	# Lock the actual victim's side before any diagnostics, release anchor,
+	# contact image or synchronous damage. No effect on target selection.
+	_face_contact_target(primary_target)
 	if diagnostic_attack.has_connections():
 		diagnostic_attack.emit(self, primary_target)
 	var impact_position := primary_target.global_position
@@ -1782,10 +1839,17 @@ func _claim_relic_kill() -> void:
 
 func _trigger_enrage() -> void:
 	enraged = true
+	var phase_notch := health_bar.get_node_or_null("PhaseThreshold") as Line2D
+	if phase_notch != null:
+		phase_notch.hide()
 	damage *= enrage_damage_multiplier
 	attack_interval = maxf(0.2, attack_interval * enrage_attack_interval_multiplier)
 	move_speed *= enrage_move_speed_multiplier
-	_show_status_text("ЯРОСТЬ!", Color(1.0, 0.42, 0.20, 1.0))
+	# Both live boss controllers present the phase persistently in the HUD;
+	# avoid a duplicate floating label intersecting the HP bar.
+	# Standalone sprite reviews still receive their original local cue.
+	if not boss_enraged.has_connections():
+		_show_status_text("ЯРОСТЬ!", Color(1.0, 0.42, 0.20, 1.0))
 	_play_combat_audio("boss")
 	boss_enraged.emit(self)
 	queue_redraw()

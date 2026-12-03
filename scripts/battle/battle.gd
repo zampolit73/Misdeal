@@ -1141,7 +1141,7 @@ func _on_boss_enraged(_unit: BattleUnit) -> void:
 		return
 
 	boss_reinforcements_spawned = true
-	_set_enemy_label("БОСС • ЯРОСТЬ")
+	_set_enemy_label("БОСС • ФАЗА II")
 	var verdict := RunState.get_act1_reckoning_label()
 	_set_status("ФАЗА II — надзиратель зовёт подкрепление!")
 	if not verdict.is_empty():
@@ -1165,26 +1165,12 @@ func _on_boss_enraged(_unit: BattleUnit) -> void:
 		_spawn_unit(reinforcement_data, 1, reinforcement_position, reinforcement_name)
 
 func _show_boss_phase_flash() -> void:
-	var phase_label := Label.new()
-	phase_label.text = "ФАЗА II — ПРИЗЫВ"
-	phase_label.position = Vector2(390.0, 195.0)
-	phase_label.size = Vector2(500.0, 52.0)
-	phase_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	phase_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	phase_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	phase_label.z_index = 3000
-	phase_label.add_theme_font_size_override("font_size", 28)
-	phase_label.add_theme_color_override("font_color", Color(1.0, 0.56, 0.28, 1.0))
-	phase_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.95))
-	phase_label.add_theme_constant_override("shadow_offset_x", 2)
-	phase_label.add_theme_constant_override("shadow_offset_y", 2)
-	add_child(phase_label)
+	# A persistent phase readout belongs in the existing upper HUD. Do not
+	# float a second giant announcement over the actual boss and reinforcements.
+	enemy_label.modulate = Color(1.0, 0.60, 0.36, 1.0)
+	var tween := enemy_label.create_tween()
+	tween.tween_property(enemy_label, "modulate", Color.WHITE, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
-	var tween := phase_label.create_tween()
-	tween.set_parallel(true)
-	tween.tween_property(phase_label, "position", phase_label.position + Vector2(0.0, -18.0), 0.9)
-	tween.tween_property(phase_label, "modulate:a", 0.0, 0.9)
-	tween.chain().tween_callback(phase_label.queue_free)
 
 func _on_placement_rejected(unit: BattleUnit) -> void:
 	_set_status("%s нельзя поставить поверх другого героя." % unit.display_name)

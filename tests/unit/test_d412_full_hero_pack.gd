@@ -90,3 +90,75 @@ func test_polish_keeps_every_accepted_pose_alpha_pixel_and_source_layout() -> vo
 			alpha_after.append(after[i])
 		assert_eq(alpha_before, alpha_after, role + " approved poses and feet must not change")
 		assert_ne(hash(before), hash(after), "Polish must actually recover source colour detail")
+
+func test_real_retreat_faces_travel_then_contact_without_mirroring_the_strike() -> void:
+	# Both source directions, including the canonical left-facing D151 art.
+	for fixture in [["ranger", 0], ["road_deserter_crossbow", 1], ["funeral_priest", 1]]:
+		var arena := Node2D.new()
+		add_child(arena)
+		var actor := UNIT_SCENE.instantiate() as BattleUnit
+		var data := load("res://resources/units/%s.tres" % fixture[0]) as UnitData
+		var team: int = fixture[1]
+		actor.configure(data, team, Vector2(500, 300))
+		arena.add_child(actor)
+		var victim := UNIT_SCENE.instantiate() as BattleUnit
+		victim.configure(preload("res://resources/units/knight.tres"), 1 - team, Vector2(560, 300))
+		arena.add_child(victim)
+		actor.set_process(false)
+		victim.set_process(false)
+		actor.start_combat()
+		actor.minimum_range = 100.0
+		actor.target = victim
+		actor._set_facing_left(false)
+		var source_left: bool = not actor.uses_polished_enemy_art and actor.SOURCE_FACES_LEFT_ROLES.has(actor.visual_role)
+		var initial := actor.position
+		actor._process(1.0 / 30.0)
+		actor._process(1.0 / 30.0)
+		assert_lt(actor.position.x, initial.x, "Real retreat moves away from right-side opponent")
+		assert_eq(actor.art_sprite.flip_h, not source_left, "Walk follows actual leftward travel")
+		assert_eq(actor.rim_sprite.flip_h, actor.art_sprite.flip_h)
+		assert_eq(actor.target, victim)
+		assert_eq(actor.frame_state, "walk")
+		assert_almost_eq(victim.hp, victim.max_hp, 0.001)
+		actor._face_walk_displacement(Vector2(0.1, 4), 1.0 / 30.0)
+		assert_eq(actor.art_sprite.flip_h, not source_left, "Vertical drift does not flip")
+		# Force a legitimate in-range attack in this isolated unit fixture.
+		actor.minimum_range = 0.0
+		actor.attack_range = 200.0
+		actor.attack_cooldown = 0.0
+		var seen: Array[bool] = []
+		actor.diagnostic_attack.connect(func(u: BattleUnit, _v: BattleUnit) -> void: seen.append(u.art_sprite.flip_h))
+		actor._process(1.0 / 30.0)
+		assert_eq(seen, [source_left], "Instant contact faces the genuine victim even after retreat")
+		assert_lt(victim.hp, victim.max_hp)
+		assert_eq(actor.art_sprite.flip_h, source_left)
+		assert_eq(actor.rim_sprite.flip_h, actor.art_sprite.flip_h)
+		victim.position.x = actor.position.x - 60.0
+		actor.visual_moving = false
+		actor._update_unit_facing()
+		actor._face_walk_displacement(Vector2(-4, 0), 1.0 / 30.0)
+		assert_eq(actor.art_sprite.flip_h, source_left, "Committed strike does not mirror mid-pose")
+		# The next actual strike may aim left, even if the previous pose was locked.
+		actor._attack_target()
+		assert_eq(seen, [source_left, not source_left])
+		arena.free()
+
+func test_legacy_walk_loop_stops_advancing_during_stationary_hysteresis() -> void:
+	var actor := UNIT_SCENE.instantiate() as BattleUnit
+	actor.configure(preload("res://resources/units/funeral_priest.tres"), 1, Vector2(400, 300))
+	add_child_autofree(actor)
+	actor.set_process(false)
+	actor.combat_started = true
+	actor.frame_state = "walk"
+	actor.frame_time = 0.1
+	actor.walk_hold_timer = 0.18
+	actor.c3_walk_last_position = actor.position
+	actor.c3_walk_has_sample = true
+	actor.visual_moving = false
+	actor._update_frame_animation(0.05)
+	assert_eq(actor.frame_state, "walk")
+	assert_almost_eq(actor.frame_time, 0.1, 0.001)
+	actor.position.x += 3.0
+	actor.visual_moving = true
+	actor._update_frame_animation(0.05)
+	assert_gt(actor.frame_time, 0.1)
