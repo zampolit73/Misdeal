@@ -1,5 +1,7 @@
 # Act I → Act II · real completed checkpoint, isolated F6
 
+> This records the isolated preview milestone. The live transition and Continue are covered by [Campaign Save V4](CAMPAIGN_SAVE_V4.md).
+
 User approved one continuous run: preserve party, HP (no free heal), gold,
 artifacts, upgrades and choices; start a fresh I–XII + XIII Fate Spread.
 No changes to production RunEnd, schema 3, real slot or profile writes.
