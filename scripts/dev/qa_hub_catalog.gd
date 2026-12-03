@@ -124,8 +124,8 @@ static func entries() -> Array[Dictionary]:
 			row.search += " art83 context seal"
 			row.desc += " · Выберите память о печати и доступность реликвий."
 	rows.append({"id":"art8:lab_arena","group":"БОЙ","title":"ОСКВЕРНЁННАЯ ЛАБОРАТОРИЯ · A/B (QA)","scene":"res://scenes/battle/battle.tscn","desc":"Утверждённая лаборатория B в настоящем бою. G — сравнить с исходной криптой A; F9 — повтор. Только QA.","prep":"card","card_id":"defiled_laboratory","search":"defiled_laboratory lab arena art correction","post":"lab_arena_art"})
-	# Candidates remain opt-in: the regular Grave Bell row stays production A.
-	rows.append({"id":"art84:grave_bell_arena","group":"БОЙ","title":"МОГИЛЬНЫЙ ЗВОН · A/B/C (QA)","scene":"res://scenes/battle/battle.tscn","desc":"Настоящий бой. G — A/B/C в одной расстановке, F9 — повтор с выбранного варианта. Только QA; обычный бой не изменён.","prep":"card","card_id":"grave_bell","search":"art84 grave_bell arena art correction","post":"grave_bell_arena_art","variant_label":"Оформление арены (QA):","variants":[{"label":"B · Кладбищенская колокольня","value":"b"},{"label":"C · Разрушенное аббатство","value":"c"},{"label":"A · Исходное кладбище","value":"a"}]})
+	# B is the approved production plate; keep the original A and alternative C available for comparison.
+	rows.append({"id":"art84:grave_bell_arena","group":"БОЙ","title":"МОГИЛЬНЫЙ ЗВОН · A/B/C (QA)","scene":"res://scenes/battle/battle.tscn","desc":"Настоящий бой. B — production; G переключает A/B/C в одной расстановке, F9 повторяет выбранный вариант. A и C доступны только для QA-сравнения.","prep":"card","card_id":"grave_bell","search":"art84 grave_bell arena art correction","post":"grave_bell_arena_art","variant_label":"Оформление арены (QA):","variants":[{"label":"B · Утверждённая колокольня","value":"b"},{"label":"C · Разрушенное аббатство","value":"c"},{"label":"A · Исходное кладбище","value":"a"}]})
 	# Assign the original curated routes before adding the second act.
 	for row in rows:
 		row["act"] = "I"
