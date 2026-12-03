@@ -929,7 +929,7 @@ func get_hero_unit_data(role: String) -> UnitData:
 	push_warning("Could not load hero UnitData: %s" % path)
 	return null
 
-func get_effective_hero_stats(role: String, raw_hp_delta: float = 0.0) -> Dictionary:
+func get_effective_hero_stats(role: String, raw_hp_delta: float = 0.0, preview_artifact: ArtifactData = null) -> Dictionary:
 	if not is_role_in_party(role):
 		return {}
 
@@ -966,7 +966,11 @@ func get_effective_hero_stats(role: String, raw_hp_delta: float = 0.0) -> Dictio
 		splash_damage += upgrade.splash_damage_bonus
 		move_speed *= upgrade.move_speed_multiplier
 
-	for artifact in get_artifacts_for_role(role):
+	# The offer preview uses the same calculation, without adding to artifact_ids.
+	var artifacts := get_artifacts_for_role(role)
+	if preview_artifact != null and not has_artifact(preview_artifact.artifact_id) and preview_artifact.target_role in [role, "*"]:
+		artifacts.append(preview_artifact)
+	for artifact in artifacts:
 		hp += artifact.hp_bonus
 		damage *= artifact.damage_multiplier
 		attack_interval = maxf(0.2, attack_interval * artifact.attack_interval_multiplier)

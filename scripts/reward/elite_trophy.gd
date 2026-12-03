@@ -3,6 +3,7 @@ extends Control
 signal confirmed(index: int)
 signal inspect_input(event: InputEvent, index: int)
 
+const FEEDBACK := preload("res://scripts/reward/relic_reward_feedback.gd")
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
 const UI := preload("res://scripts/ui/wizard_reliquary.gd")
 const ART := "res://assets/pixel/ui/reward_elite_v1/"
@@ -15,6 +16,8 @@ var _cards: Array[Button] = []
 var _confirm: Button
 var _quote: Label
 var _selected := -1
+var _previews: Array[Dictionary] = []
+var _original_quote := ""
 
 
 func build(ids: Array[String], title: String, quote: String, empty_cache_art: Texture2D) -> void:
@@ -26,6 +29,7 @@ func build(ids: Array[String], title: String, quote: String, empty_cache_art: Te
 	UI.caption(self, UI.rect(design.title.rect), title, int(design.title.font_size), BONE)
 	_quote = UI.caption(self, UI.rect(design.wizard_line.rect), "", int(design.wizard_line.font_size), BONE)
 	_quote.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_original_quote = quote
 	show_message(quote)
 
 	var fallback := ids[0] == "elite_gold"
@@ -54,8 +58,10 @@ func build(ids: Array[String], title: String, quote: String, empty_cache_art: Te
 	UI.caption(_confirm, _local(action.text_rect, _confirm.position),
 		"ЗАБРАТЬ ЗОЛОТО" if fallback else "ВЗЯТЬ РЕЛИКВИЮ", int(action.font_size), BONE)
 	_confirm.pressed.connect(func() -> void: confirmed.emit(_selected))
-	UI.caption(self, UI.rect(design.hint.rect), "← →  выбрать  ·  Enter  подтвердить  ·  ПКМ / F  подробности",
-		int(design.hint.font_size), BONE)
+	var controls := "← →  выбрать  ·  Enter  подтвердить  ·  ПКМ / F  подробности"
+	if RunState.wizard_debt_active:
+		controls += "  ·  Долг остаётся"
+	UI.caption(self, Rect2(388, 687, 850, 20), controls, int(design.hint.font_size), BONE)
 
 	for index in _cards.size():
 		var card := _cards[index]
@@ -76,14 +82,17 @@ func _build_slot(slot: Dictionary, index: int, id: String, empty_cache_art: Text
 	var description := item.description if item != null else "+50 золота\nВсе известные артефакты уже у вас."
 	var card := UI.hotspot(self, area, title)
 	card.name = "Option%d" % index
-	card.tooltip_text = title + "\n" + description
+	var preview := FEEDBACK.preview(RunState, id) if item != null else {}
+	_previews.append(preview)
+	card.tooltip_text = FEEDBACK.tooltip(preview) if not preview.is_empty() else title + "\n" + description
+	card.accessibility_description = card.tooltip_text
 	_cards.append(card)
 	var extent := area.size
 	var frame := UNIFIED.mount(card, Rect2(Vector2.ZERO, extent), 0.45, "UnifiedCardFrame", true)
 	var window := UNIFIED.art_rect(extent)
 	var art := UI.picture(card, ArtifactArtCatalog.get_reliquary_texture(id) if item != null else empty_cache_art, window)
 	UNIFIED.fit_art(art, window, item == null)
-	UNIFIED.label(card, "Kind", "РЕЛИКВИЯ" if item != null else "НАГРАДА", Rect2(14, 8, extent.x - 28, 30), 15, UNIFIED.INK, true)
+	UNIFIED.label(card, "Kind", ("РЕЛИКВИЯ · " + preview.role) if item != null else "НАГРАДА", Rect2(14, 8, extent.x - 28, 30), 15, UNIFIED.INK, true)
 	UNIFIED.label(card, "Title", title, Rect2(14, extent.y * 0.46, extent.x - 28, 52), 20, UNIFIED.INK, true)
 	UNIFIED.label(card, "Description", description, Rect2(16, extent.y * 0.46 + 54, extent.x - 32, extent.y * 0.54 - 96), 16, UNIFIED.COPY)
 	var status := UNIFIED.action(card, Rect2(25, extent.y - 45, extent.x - 50, 33), "ВЫБРАТЬ", 15)
@@ -104,8 +113,10 @@ func show_message(message: String) -> void:
 	_quote.text = message
 	_quote.tooltip_text = message
 	var font_size := int(LAYOUT.data.wizard_line.font_size)
-	_quote.add_theme_font_size_override("font_size",
-		int(LAYOUT.data.wizard_line.min_font_size) if message.length() > 90 else font_size)
+	for point in range(font_size, int(LAYOUT.data.wizard_line.min_font_size) - 1, -1):
+		_quote.add_theme_font_size_override("font_size", point)
+		if _quote.get_line_count() * _quote.get_line_height() <= _quote.size.y:
+			break
 
 
 func set_locked(locked: bool) -> void:
@@ -121,6 +132,15 @@ func _select(index: int, focus_confirm: bool) -> void:
 	if _confirm.disabled:
 		return
 	_selected = index
+	var preview := _previews[index]
+	if preview.is_empty():
+		show_message(_original_quote)
+	else:
+		var copy: String = preview.short
+		if not preview.link.is_empty():
+			copy += "\n%s · %s" % [preview.link.label, preview.link.title]
+		show_message(copy)
+		_quote.tooltip_text = _original_quote + "\n\n" + FEEDBACK.tooltip(preview)
 	for card in _cards:
 		card.get_meta("refresh_style").call()
 	_confirm.focus_neighbor_top = _confirm.get_path_to(_cards[index])

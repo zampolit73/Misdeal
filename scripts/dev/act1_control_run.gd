@@ -200,7 +200,9 @@ func _run() -> void:
 					elif _click(s.fight_button,"classic_fight",_snapshot()):
 						if id!=last_battle_start: battles+=1;last_battle_start=id
 			"reward":
-				if not s.reward_input_locked and not s.reward_completed:
+				if is_instance_valid(s._relic_receipt):
+					_click(s._relic_receipt._continue,"reward_receipt",_snapshot())
+				elif not s.reward_input_locked and not s.reward_completed:
 					if is_instance_valid(s._elite_trophy):
 						_click(s._elite_trophy._confirm,"reward",{"mode":s.reward_mode,"id":s.option_ids[s._elite_trophy._selected],"state":_snapshot()})
 					else:

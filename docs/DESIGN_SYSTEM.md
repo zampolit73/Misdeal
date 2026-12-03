@@ -1,3 +1,7 @@
+## Relic Reward UX (3 December 2026)
+
+Keep the approved physical C cards and relic art. The offer header gives a compact read-only current-build preview; full detail always lives in the card tooltip/reader. Neutral mixed tradeoffs; green only when all changed stats are beneficial; warn about competing held effects before complementary ones. The common post-claim receipt uses the existing bronze 9-slice dialog over a dark scrim (840×564 at 1280×720), canonical 310px alpha item, restrained warm reflected light, single 0.43s rise/scale reveal, actual before/after or conditional text, one relevant held link, count and truthful save status. Explicit Continue is navigation only. No rarity color, confetti, baked glow, new media or change to input geometry of the underlying cards.
+
 ## Relic Art V2 · C (3 December 2026)
 
 Use isolated 384×384 alpha WebP, maximum visible dimension 344 px, recognizable physical silhouette, worn medieval materials, warm upper-left light; only localized cursed accents, never a baked background or generic neon aura. Render the same canonical icon in all presentation surfaces, retain layout/unknown mystery/real data. [Art QA](qa/relic_art_v2/README.md).

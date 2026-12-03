@@ -1,5 +1,7 @@
 extends Control
 
+const RELIC_FEEDBACK := preload("res://scripts/reward/relic_reward_feedback.gd")
+const RELIC_RECEIPT := preload("res://scripts/reward/relic_receipt.gd")
 const BUILD_FEEDBACK := preload("res://scripts/ui/run_build_feedback.gd")
 
 const BACKDROP_READOUTS := preload("res://scripts/ui/table_backdrop_readouts.gd")
@@ -27,6 +29,7 @@ const LOOT_BONE := Color("e5ccac")
 const ELITE_TROPHY := preload("res://scripts/reward/elite_trophy.gd")
 const DEATH_WAGER_VIEW := preload("res://scripts/reward/death_wager_view.gd")
 const HERO_DEVELOPMENT := preload("res://scripts/reward/hero_development.gd")
+var _relic_receipt: RELIC_RECEIPT
 var _elite_trophy: ELITE_TROPHY
 var _development: HERO_DEVELOPMENT
 var _death_wager: DEATH_WAGER_VIEW
@@ -595,7 +598,7 @@ func _present_death_wager(offers: Array[Dictionary]) -> void:
 		var offer := offers[index]
 		upgrade_title_labels[index].text = offer.title
 		upgrade_role_labels[index].text = offer.kicker
-		reward_buttons[index].tooltip_text = offer.description
+		reward_buttons[index].tooltip_text = _death_wager._buttons[index].tooltip_text
 		upgrade_portraits[index].texture = art[index]
 
 
@@ -660,6 +663,8 @@ func _present_elite_trophy(empty_cache_art: Texture2D = null) -> void:
 	_elite_trophy.confirmed.connect(_on_reward_button_pressed)
 	_elite_trophy.inspect_input.connect(_on_reward_detail_input)
 	_elite_trophy.build(ids, title_label.text, summary_label.text, empty_cache_art)
+	for index in ids.size():
+		reward_buttons[index].tooltip_text = _elite_trophy._cards[index].tooltip_text
 
 func _on_reward_button_pressed(index: int) -> void:
 	if reward_input_locked or reward_completed: return
@@ -710,8 +715,9 @@ func _on_reward_button_pressed(index: int) -> void:
 			await _finish_reward("Ставка изменила героя: %s." % upgrade.title)
 
 		"normal_loot":
+			var gold_before := RunState.gold
 			RunState.apply_reward("blood_coin")
-			await _finish_reward("Трофеи забраны. Остальное придётся выторговать у стола.")
+			await _finish_reward("Трофеи забраны · Золото %d → %d." % [gold_before, RunState.gold])
 
 		"death_wager":
 			await _resolve_death_wager_option(option_id)
@@ -740,13 +746,15 @@ func _resolve_death_wager_option(option_id: String) -> void:
 				return
 
 			var artifact_id := option_id.substr("artifact:".length())
+			var before := RELIC_FEEDBACK.capture(RunState)
 			if not RunState.add_artifact(artifact_id):
 				_enable_reward_buttons()
 				return
 
 			var artifact := RunState.get_artifact(artifact_id)
 			_reward_effect = artifact.title + " · " + artifact.description
-			await _finish_reward("Ставка оплачена реликвией: %s." % artifact.title, true)
+			await _finish_reward("Ставка оплачена реликвией: %s." % artifact.title, true,
+				RELIC_FEEDBACK.acquired(RunState, artifact_id, before))
 
 func _resolve_elite_option(option_id: String) -> void:
 	if option_id == "elite_gold":
@@ -754,13 +762,15 @@ func _resolve_elite_option(option_id: String) -> void:
 		await _finish_reward("Реликвий больше нет. Зато в тайнике нашлось 50 золота.")
 		return
 
+	var before := RELIC_FEEDBACK.capture(RunState)
 	if not RunState.add_artifact(option_id):
 		_enable_reward_buttons()
 		return
 
 	var artifact := RunState.get_artifact(option_id)
 	_reward_effect = artifact.title + " · " + artifact.description
-	await _finish_reward("Трофей ваш: %s." % artifact.title, true)
+	await _finish_reward("Трофей ваш: %s." % artifact.title, true,
+		RELIC_FEEDBACK.acquired(RunState, option_id, before))
 
 func _set_progress_marks(tier_number: int) -> void:
 	var marks: Array[String] = []
@@ -1016,7 +1026,7 @@ func _disable_reward_buttons() -> void:
 		CARD_DS3_SKIN.UNIFIED.reset_card_lift(button)
 		button.disabled = true
 
-func _finish_reward(message: String, relic: bool = false) -> void:
+func _finish_reward(message: String, relic: bool = false, receipt: Dictionary = {}) -> void:
 	if reward_completed: return
 	reward_completed = true
 	SoundDirector.play_feedback("metal" if relic else "coins", 1.18)
@@ -1025,9 +1035,12 @@ func _finish_reward(message: String, relic: bool = false) -> void:
 	var travel_context: Dictionary = preload("res://scripts/travel/travel_catalog.gd").context_for(resolved_id,"victory",RunState.party_roles,"",RunState.last_battle_won and resolved_card != null and resolved_card.resolution_type == "combat")
 	_refresh_run_stats()
 	RunState.complete_active_card()
-	preload("res://scripts/core/run_save_service.gd").instance().write_slot(RunState)
+	var saved: bool = preload("res://scripts/core/run_save_service.gd").instance().write_slot(RunState)
 	summary_label.text = message
-	if not _reward_effect.is_empty():
+	if relic and not receipt.is_empty():
+		RunState.set_meta("build_feedback", "%s · %s" % [receipt.title, receipt.short])
+		summary_label.tooltip_text = RELIC_FEEDBACK.tooltip(receipt)
+	elif not _reward_effect.is_empty():
 		var after := BUILD_FEEDBACK.capture(RunState)
 		var delta := BUILD_FEEDBACK.changes(_entry_build, after, 1)
 		var feedback := _reward_effect if delta.is_empty() else "%s · %s" % [_reward_effect.get_slice(" · ", 0), delta]
@@ -1043,7 +1056,13 @@ func _finish_reward(message: String, relic: bool = false) -> void:
 		_death_wager.show_message(message)
 	elif is_instance_valid(_development):
 		_development.update_text(message, run_stats_label.text)
-	await get_tree().create_timer(0.42 if reward_mode == "normal_loot" else 0.22).timeout
+	if relic and not receipt.is_empty():
+		_relic_receipt = RELIC_RECEIPT.new()
+		add_child(_relic_receipt)
+		_relic_receipt.build(receipt, RunState.artifact_ids.size(), saved)
+		await _relic_receipt.continued
+	else:
+		await get_tree().create_timer(0.42 if reward_mode == "normal_loot" else 0.22).timeout
 
 	if RunState.is_run_complete():
 		SCENE_ROUTER.change_to(self, "res://scenes/run_end/run_end.tscn")

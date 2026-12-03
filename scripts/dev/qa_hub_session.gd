@@ -181,7 +181,22 @@ func prepare(entry: Dictionary, options: Dictionary) -> bool:
 	if prep.begins_with("reward_"):
 		state.active_card_id="bone_patrol"
 		state.last_battle_won=true
-		if prep=="reward_loot": state.claimed_upgrade_tiers.assign([0,1,2])
+		if prep in ["reward_loot", "reward_elite", "reward_wager"]:
+			state.claimed_upgrade_tiers.assign([0,1,2])
+		if prep=="reward_elite":
+			state.active_card_id="crypt_guard"
+			if state.party_roles.has("knight") and state.get_party_size() > 1:
+				state.add_artifact("shieldbond")
+		if prep=="reward_wager":
+			state.active_card_id="death_wager"
+			if state.party_roles.has("mage"):
+				state.add_artifact("ash_grimoire")
+				state.pending_wager_artifact_id="ash_chalice"
+			elif state.party_roles.has("ranger"):
+				state.add_artifact("blind_quiver")
+				state.pending_wager_artifact_id="watchful_eye"
+			else:
+				state.pending_wager_artifact_id="vanguard_spurs"
 	if prep.begins_with("fate"):
 		state.cards_resolved=4 if prep=="fate4" else 12
 		state.resolved_card_ids.assign(state.ACT1_CARD_IDS.slice(0,state.cards_resolved))

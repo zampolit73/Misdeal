@@ -105,6 +105,20 @@ func test_session_isolates_save_memory_and_restores_original_state_and_services(
 	assert_true(session.prepare(relic_catalog, {}))
 	assert_eq(ARCHIVE.shared.relics.size(), 25)
 	assert_eq(previous_archive.relics, archive_before)
+	var fixtures := {}
+	for entry in hub.get_entries():
+		if entry.get("prep", "") in ["reward_elite", "reward_wager"]:
+			fixtures[entry.prep] = entry
+	assert_eq(fixtures.size(), 2)
+	assert_true(session.prepare(fixtures.reward_elite, {"roles":["knight","ranger","mage"]}))
+	assert_eq(RunState.active_card_id, "crypt_guard")
+	assert_true(RunState.last_battle_won)
+	assert_true(RunState.has_artifact("shieldbond"))
+	assert_true(session.prepare(fixtures.reward_wager, {"roles":["knight","mage"]}))
+	assert_eq(RunState.active_card_id, "death_wager")
+	assert_eq(RunState.pending_wager_artifact_id, "ash_chalice")
+	assert_true(RunState.has_artifact("ash_grimoire"))
+	assert_eq(previous_archive.relics, archive_before)
 	session.free()
 	assert_same(SAVE.shared,previous_save)
 	assert_same(MEMORY.shared,previous_memory)

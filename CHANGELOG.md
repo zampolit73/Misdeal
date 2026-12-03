@@ -1,3 +1,11 @@
+## 2026-12-03 — Relic Reward UX
+
+- Read-only actual-build preview, role/conditional effects and relevant held relic pair or tradeoff in elite trophy/death wager; original card shape, complete reader and relic illustration retained.
+- Shared post-claim bronze receipt: 310px original item, restrained 0.43s reveal, real stat changes, count, save status and explicit single-shot Continue. Existing grant/resolve/table checkpoint happens before receipt; routing happens after it. Normal gold feedback now shows actual before/after.
+- Add two isolated F6 fixtures and update automated control run. No new assets, effects, prices, drop probabilities, rarity, save fields or Act II rewards. Native visual review pending (display unavailable).
+
+Godot 4.7.2: 44/44 targeted GUT, 2878 assertions (25-item receipt layout, read-only stat projection, actual elite/wager acquisition and checkpoint, single-shot CTA, isolated F6).
+
 ## 2026-12-03 — Relic System 2.0 / 25 relics
 
 - Add 12 unique relic resources and approved C-style transparent illustrations: class-specific combat modifiers, solo/party builds, opening wave buffs, stacking-aware splash, merchant discount and rest bonus. Preserve original 13 and existing drop counts.

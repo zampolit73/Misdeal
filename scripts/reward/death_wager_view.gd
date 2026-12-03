@@ -3,6 +3,7 @@ extends Control
 signal chosen(index: int)
 signal inspect_input(event: InputEvent, index: int)
 
+const FEEDBACK := preload("res://scripts/reward/relic_reward_feedback.gd")
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
 const UI := preload("res://scripts/ui/wizard_reliquary.gd")
 const ASSETS := "res://assets/pixel/ui/reward_death_wager_v12/"
@@ -13,6 +14,7 @@ const INK := Color("332019")
 
 var _buttons: Array[Button] = []
 var _quote: Label
+var _original_quote := ""
 
 
 func build(ids: Array[String], offers: Array[Dictionary], title: String, quote: String, hint: String) -> Array[Texture2D]:
@@ -22,6 +24,7 @@ func build(ids: Array[String], offers: Array[Dictionary], title: String, quote: 
 	size = Vector2(design.resolution[0], design.resolution[1])
 	UI.picture(self, PLATE, Rect2(Vector2.ZERO, size))
 	UI.caption(self, UI.rect(design.title.rect), title, int(design.title.font_size), BONE)
+	_original_quote = quote
 	_quote = _caption(self, UI.rect(design.summary.rect), quote, int(design.summary.font_size), BONE)
 	_caption(self, UI.rect(design.hint.rect), hint, int(design.hint.font_size), BONE)
 	var textures: Array[Texture2D] = []
@@ -29,7 +32,7 @@ func build(ids: Array[String], offers: Array[Dictionary], title: String, quote: 
 		var slot: Dictionary = design.cards[index]
 		var texture := _offer_art(ids[index], slot, design.cards[0].gold_art)
 		textures.append(texture)
-		_build_card(index, slot, offers[index], texture, ids[index].begins_with("artifact:"))
+		_build_card(index, slot, offers[index], texture, ids[index])
 	for index in _buttons.size():
 		var button := _buttons[index]
 		button.focus_neighbor_left = button.get_path_to(_buttons[posmod(index - 1, _buttons.size())])
@@ -38,12 +41,16 @@ func build(ids: Array[String], offers: Array[Dictionary], title: String, quote: 
 	return textures
 
 
-func _build_card(index: int, slot: Dictionary, offer: Dictionary, texture: Texture2D, relic: bool) -> void:
+func _build_card(index: int, slot: Dictionary, offer: Dictionary, texture: Texture2D, id: String) -> void:
+	var relic := id.begins_with("artifact:")
+	var preview := FEEDBACK.preview(RunState, id.get_slice(":", 1)) if relic else {}
 	var area := UI.rect(slot.hit_area)
 	var button := UI.hotspot(self, area, offer.title)
 	button.name = "Option%d" % index
 	button.tooltip_text = "%s\n\n%s" % [offer.title, offer.description]
-	button.accessibility_description = offer.description
+	if not preview.is_empty():
+		button.tooltip_text = FEEDBACK.tooltip(preview)
+	button.accessibility_description = button.tooltip_text
 	UNIFIED.blank_button(button)
 	_buttons.append(button)
 	var extent := area.size
@@ -51,12 +58,26 @@ func _build_card(index: int, slot: Dictionary, offer: Dictionary, texture: Textu
 	var window := UNIFIED.art_rect(extent)
 	var art := UI.picture(button, texture, window)
 	UNIFIED.fit_art(art, window, not relic)
-	UNIFIED.label(button, "Kind", "РЕЛИКВИЯ" if relic else "НАГРАДА", Rect2(14, 8, extent.x - 28, 34), 15, UNIFIED.INK, true)
+	UNIFIED.label(button, "Kind", ("РЕЛИКВИЯ · " + preview.get("role", "ОТРЯД")) if relic else "НАГРАДА", Rect2(14, 8, extent.x - 28, 34), 15, UNIFIED.INK, true)
 	UNIFIED.label(button, "Title", String(offer.title).to_upper(), Rect2(14, extent.y * 0.46, extent.x - 28, 52), 22, UNIFIED.INK, true)
 	UNIFIED.label(button, "Description", offer.description, Rect2(16, extent.y * 0.46 + 54, extent.x - 32, extent.y * 0.54 - 113), 17, UNIFIED.COPY)
 	var cta := UNIFIED.action(button, Rect2(25, extent.y - 54, extent.x - 50, 42), "ВЫБРАТЬ", 19)
 	UNIFIED.bind_action(button, frame, cta)
 	UNIFIED.bind_physical_feedback(button)
+	var show_preview := func() -> void:
+		if not button.disabled:
+			var copy: String = _original_quote if preview.is_empty() else preview.short
+			if not preview.is_empty() and not preview.link.is_empty():
+				copy += "\n%s · %s" % [preview.link.label, preview.link.title]
+			show_message(copy)
+			_quote.tooltip_text = _original_quote if preview.is_empty() else _original_quote + "\n\n" + FEEDBACK.tooltip(preview)
+	button.set_meta("reward_preview", show_preview)
+	button.focus_entered.connect(show_preview)
+	button.mouse_entered.connect(show_preview)
+	button.mouse_exited.connect(func() -> void:
+		var focus := get_viewport().gui_get_focus_owner() as Button
+		if not button.disabled and focus in _buttons:
+			focus.get_meta("reward_preview").call())
 	button.pressed.connect(func() -> void: chosen.emit(index))
 	button.gui_input.connect(func(event: InputEvent) -> void: inspect_input.emit(event, index))
 
