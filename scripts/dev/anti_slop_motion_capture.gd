@@ -2,11 +2,13 @@ extends SceneTree
 # Native isolated QA only. Run at --fixed-fps 30 with an absolute output path;
 # captures every second rendered frame at 15 fps. A labelled forced threshold
 # is used only if a boss hasn't naturally reached phase two by the QA checkpoint.
+# Optional jack_case exercises a recruited pet and explicitly labelled QA hit/death.
 var out: String
 var route_ids: Array[String] = ["card:last_bell", "road_battle:act2_two_uniforms", "card:bone_warden", "road_battle:act2_gart_xiii"]
 var total_frames := 0
 var log_file: FileAccess
 var readout_log: FileAccess
+var physical_log: FileAccess
 func _initialize() -> void:
 	call_deferred("_run")
 func _wait_hub() -> Node:
@@ -33,6 +35,7 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(out)
 	log_file=FileAccess.open(out.path_join("telemetry.jsonl"),FileAccess.WRITE)
 	readout_log=FileAccess.open(out.path_join("readout_telemetry.jsonl"),FileAccess.WRITE)
+	physical_log=FileAccess.open(out.path_join("physicality.jsonl"),FileAccess.WRITE)
 	root.size=Vector2i(1280,720)
 	change_scene_to_file("res://scenes/dev/qa_hub.tscn")
 	var hub: Node = await _wait_hub()
@@ -42,7 +45,9 @@ func _run() -> void:
 		return
 	var session := root.get_node("QAHubSession")
 	session.hidden_panel=true
-	for id in route_ids:
+	for route in route_ids:
+		var jack_case := route == "jack_case"
+		var id := "card:last_bell" if jack_case else route
 		var entry: Dictionary = {}
 		for row in hub.get_entries():
 			if row.id==id:
@@ -53,7 +58,14 @@ func _run() -> void:
 			quit(2)
 			return
 		seed(713)
-		if not session.launch_entry(entry,{"roles":["knight","ranger","mage"],"gold":200,"seed":713,"upgrades":true}):
+		var options := {"roles":["knight","ranger","mage"],"gold":200,"seed":713,"upgrades":true}
+		if jack_case:
+			if not session.prepare(entry, options):
+				quit(3)
+				return
+			root.get_node("RunState").set_event_outcome("jack","recruited")
+			change_scene_to_file(entry.scene)
+		elif not session.launch_entry(entry, options):
 			push_error("launch error "+id)
 			quit(3)
 			return
@@ -68,7 +80,10 @@ func _run() -> void:
 		# QA comparative melee and Market pilots must not be used to approve the live renderer.
 		var fx: Node = b.get_node_or_null("UnitsLayer/CombatReadabilityPreview")
 		if fx!=null and fx.has_method("set_preview"): fx.set_preview(false)
-		var folder:=out.path_join(id.replace(":","_"))
+		var folder:=out.path_join(route.replace(":","_"))
+		var pet_hit := -1
+		var pet_killed := false
+		var hero_killed := false
 		DirAccess.make_dir_recursive_absolute(folder)
 		var previous: Dictionary={}
 		var walked:=0
@@ -87,6 +102,21 @@ func _run() -> void:
 				_start_real(b)
 			# Capture natural phase transitions when reached; otherwise a labelled
 			# direct QA threshold exercise through the authentic take_damage path.
+			if jack_case:
+				for u: BattleUnit in b.units:
+					if u.visual_role == "jack" and u.alive:
+						if pet_hit < 0 and u.frame_state == "attack":
+							u.take_damage(4.0, "knight", u.global_position + Vector2(30,60))
+							pet_hit = i
+							print("QA pet hit frame=",i)
+						elif pet_hit >= 0 and not pet_killed and i >= pet_hit+21:
+							u.take_damage(10000.0)
+							pet_killed = true
+							print("QA pet death frame=",i)
+					elif u.visual_role == "knight" and u.alive and i >= 170 and not hero_killed:
+						u.take_damage(10000.0)
+						hero_killed = true
+						print("QA hero death frame=",i)
 			if i>220 and not phase_seen:
 				for u: BattleUnit in b.units:
 					if u.alive and u.visual_role in ["bone_warden","gart"] and not u.enraged and u.hp>0.0:
@@ -113,7 +143,7 @@ func _run() -> void:
 				if u.enraged and u.visual_role in ["bone_warden","gart"] and not phase_seen:
 					phase_seen=true
 					phase_frame=i
-				log_file.store_line(JSON.stringify({"route":id,"frame":i,"role":u.visual_role,"team":u.team,"p":[u.position.x,u.position.y],"hp":u.hp,"anim":u.frame_state,"actual_walk":actual_walk,"flip":facing_left,"moving":u.visual_moving,"dx":d.x,"dy":d.y,"enraged":u.enraged}))
+				log_file.store_line(JSON.stringify({"route":route,"frame":i,"role":u.visual_role,"team":u.team,"p":[u.position.x,u.position.y],"hp":u.hp,"anim":u.frame_state,"actual_walk":actual_walk,"flip":facing_left,"moving":u.visual_moving,"dx":d.x,"dy":d.y,"enraged":u.enraged}))
 			var reads: Array[Rect2] = []
 			var floats: Array[Rect2] = []
 			for a: BattleUnit in b.units:
@@ -138,9 +168,19 @@ func _run() -> void:
 					if floats[j].intersects(r): captions_hit += 1
 				for k in range(j):
 					if floats[j].intersects(floats[k]): pairs_hit += 1
-			readout_log.store_line(JSON.stringify({"route":id,"frame":i,"floats":floats.size(),"caption_hits":captions_hit,"float_hits":pairs_hit}))
+			readout_log.store_line(JSON.stringify({"route":route,"frame":i,"floats":floats.size(),"caption_hits":captions_hit,"float_hits":pairs_hit}))
 			if i%2==0:
 				await RenderingServer.frame_post_draw
+				for u: BattleUnit in b.units:
+					if u.sprite_frames == null:
+						continue
+					var cel := -1
+					if u.sprite_frames.has_animation(u.frame_state):
+						for index in range(u.sprite_frames.get_frame_count(u.frame_state)):
+							if u.art_sprite.texture == u.sprite_frames.get_frame_texture(u.frame_state,index):
+								cel=index
+					var sole := u.art_sprite.to_global(Vector2(0,u.get_animation_sole_y()-48.0))
+					physical_log.store_line(JSON.stringify({"route":route,"frame":i,"role":u.visual_role,"team":u.team,"p":[u.position.x,u.position.y],"hp":u.hp,"anim":u.frame_state,"cel":cel,"alive":u.alive,"sole_error":sole.y-u.global_position.y-u.FLOOR_CONTACT_Y,"root_scale":u.scale.x,"sprite_ratio":[u.art_sprite.scale.x/u.base_sprite_scale.x,u.art_sprite.scale.y/u.base_sprite_scale.y],"alpha":u.modulate.a,"frame_time":u.frame_time,"enraged":u.enraged,"attacking":u.attack_animating}))
 				var image:=root.get_texture().get_image()
 				if image==null or image.get_size()!=Vector2i(1280,720):
 					push_error("No native image"); quit(5); return
@@ -148,11 +188,16 @@ func _run() -> void:
 				frame_i+=1
 				total_frames+=1
 			if phase_frame>=0 and i>phase_frame+90: break
-		print("MOTION ",id," captured=",frame_i," walk_samples=",walked," reversed=",reversed," phase=",phase_seen," injected=",phase_injected," phase_frame=",phase_frame)
+		if jack_case and (pet_hit < 0 or not pet_killed or not hero_killed):
+			push_error("Jack physicality fixture incomplete: attack/hit/death checkpoints missing")
+			quit(8)
+			return
+		print("MOTION ",route," captured=",frame_i," walk_samples=",walked," reversed=",reversed," phase=",phase_seen," injected=",phase_injected," phase_frame=",phase_frame)
 		session.return_to_hub()
 		hub=await _wait_hub()
 		if hub==null: quit(6); return
 	log_file.close()
 	readout_log.close()
+	physical_log.close()
 	print("MOTION_CAPTURE_DONE ",total_frames)
 	quit()

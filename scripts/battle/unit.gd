@@ -1299,6 +1299,14 @@ func _art_rest_position() -> Vector2:
 	return Vector2(ART_BASE_POSITION.x, roundf(baseline + correction))
 
 
+# These packs have complete painted attack/hit/death cels with a
+# canonical ground plane. Jack's aerial bite/paw poses themselves stay
+# untouched; do not add an extra rubber-body transform to those drawings.
+func _uses_grounded_authored_motion() -> bool:
+	return uses_polished_enemy_art or ANIMATION_LIBRARY.is_live_c3_hero_frames(visual_role, sprite_frames) \
+		or (visual_role == "jack" and sprite_frames != null)
+
+
 func _play_frame_one_shot(name: String) -> void:
 	if sprite_frames == null or not sprite_frames.has_animation(name):
 		return
@@ -1574,13 +1582,18 @@ func _play_attack_feedback(primary_target: BattleUnit) -> void:
 	if attack_tween != null and attack_tween.is_valid():
 		attack_tween.kill()
 
+	if _uses_grounded_authored_motion():
+		# A fresh actual strike owns the next visual pose; never allow a
+		# stale previous hit recoil to reappear after its attack tween.
+		if hit_pulse_tween != null and hit_pulse_tween.is_valid():
+			hit_pulse_tween.kill()
+		hit_kick_offset = Vector2.ZERO
 	attack_animating = true
 	_play_frame_one_shot("attack")
 	var direction := global_position.direction_to(primary_target.global_position)
 	var style := _get_attack_style()
 	var rest_position := _art_rest_position()
-	var authored_motion := uses_polished_enemy_art or ANIMATION_LIBRARY.is_live_c3_hero_frames(visual_role, sprite_frames) \
-		or _readability_can_pose()
+	var authored_motion := _uses_grounded_authored_motion() or _readability_can_pose()
 
 	var gart_motion := visual_role == "gart" and _readability_can_pose()
 	if gart_motion:
@@ -1902,13 +1915,27 @@ func _play_hit_feedback(
 
 	var punch_scale := 1.16 if strong_hit else 1.10
 	var kick_distance := 7.0 if strong_hit else 4.5
-	var authored_hit := uses_polished_enemy_art or ANIMATION_LIBRARY.is_live_c3_hero_frames(visual_role, sprite_frames)
+	var authored_hit := _uses_grounded_authored_motion()
+	if authored_hit:
+		# The HIT cel replaces the ATTACK cel immediately, so its root
+		# must replace the old attack displacement on this same tick.
+		# Only presentation tweens are interrupted, never combat timing.
+		if attack_tween != null and attack_tween.is_valid():
+			attack_tween.kill()
+		_finish_attack_feedback()
+		art_sprite.rotation = 0.0
 	# D408: the new C3 HIT rows already contain full-body authored recoil.
 	# Do not magnify the entire actor or recolour the approved clothes on
 	# top of those poses. Retain only the small preexisting impact response.
 	scale = Vector2.ONE if authored_hit else Vector2(punch_scale, punch_scale)
-	hit_kick_offset = kick_direction.normalized() * (kick_distance * (0.4 if authored_hit else 1.0)) + Vector2(0.0, -1.0)
+	# A screen-space diagonal is not a jump above the arena. Preserve
+	# lateral recoil; the authored HIT cels already describe the body pose.
+	hit_kick_offset = Vector2(kick_direction.normalized().x * kick_distance * 0.4, 0.0) if authored_hit \
+		else kick_direction.normalized() * kick_distance + Vector2(0.0, -1.0)
 	art_sprite.modulate = base_art_modulate if authored_hit else hit_tint
+	if authored_hit:
+		_update_idle_visual(0.0)
+		_sync_rim_visual()
 
 	hit_pulse_tween = create_tween()
 	hit_pulse_tween.set_parallel(true)
@@ -2043,7 +2070,7 @@ func _die() -> void:
 		# D408: a lethal hit kills the hit tween before its restoration.
 		# Reset the transient hit sprite coloration/size AND any interrupted
 		# attack offset so the first hand-painted DEATH pose never jumps.
-		if uses_polished_enemy_art or ANIMATION_LIBRARY.is_live_c3_hero_frames(visual_role, sprite_frames):
+		if _uses_grounded_authored_motion():
 			scale = Vector2.ONE
 			art_sprite.position = _art_rest_position()
 			art_sprite.rotation = 0.0
@@ -2052,7 +2079,9 @@ func _die() -> void:
 			hit_flash_time = 0.0
 		# Frame-authored collapse replaces the static v4 shrink/tilt.
 		death_tween = create_tween()
-		var death_hold := float(sprite_frames.get_frame_count("death"))/sprite_frames.get_animation_speed("death") if uses_polished_enemy_art else 0.30
+		# Finish all six painted death poses before reducing opacity.
+		# Legacy fallbacks retain their original hold.
+		var death_hold := float(sprite_frames.get_frame_count("death")) / sprite_frames.get_animation_speed("death") if _uses_grounded_authored_motion() else 0.30
 		death_tween.tween_interval(death_hold)
 		death_tween.tween_property(self, "modulate:a", 0.08 if team == 1 else 0.16, 0.30)
 		queue_redraw()
@@ -2122,17 +2151,20 @@ func _draw() -> void:
 	draw_circle(Vector2.ZERO, ring_radius + 10.0, Color(0.0, 0.0, 0.0, 0.21))
 	draw_circle(Vector2.ZERO, ring_radius + 4.0, Color(0.0, 0.0, 0.0, 0.40))
 	draw_circle(Vector2.ZERO, ring_radius * 0.66, Color(0.0, 0.0, 0.0, 0.24))
-	draw_arc(Vector2.ZERO, ring_radius, 0.0, TAU, 36, Color(team_color.r, team_color.g, team_color.b, 0.73), 2.0)
-	if is_boss or has_enrage_phase:
-		var pulse := 0.5 + 0.5 * sin(float(Time.get_ticks_msec()) / 120.0)
-		var boss_color := Color(1.0, 0.20 + pulse * 0.08, 0.10, 0.98) if enraged else Color(0.95, 0.58 + pulse * 0.08, 0.16, 0.92)
-		draw_circle(Vector2.ZERO, ring_radius + 11.0, Color(boss_color.r, boss_color.g, boss_color.b, 0.06 + pulse * 0.05))
-		draw_arc(Vector2.ZERO, ring_radius + 6.0, 0.0, TAU, 40, boss_color, 3.0)
-		draw_arc(Vector2.ZERO, ring_radius + 12.0, 0.0, TAU, 40, Color(boss_color.r, boss_color.g, boss_color.b, 0.34), 1.5)
-	elif is_support_role():
-		draw_arc(Vector2.ZERO, ring_radius + 5.0, 0.0, TAU, 36, Color(0.34, 0.90, 0.62, 0.82), 2.0)
-	elif visual_role == "crypt_guard":
-		draw_arc(Vector2.ZERO, ring_radius + 5.0, 0.0, TAU, 36, Color(0.92, 0.58, 0.20, 0.82), 2.0)
+	# A corpse keeps its contact shadow until its authored fade, not
+	# the live team/support/boss identity rings. Revival restores them.
+	if alive:
+		draw_arc(Vector2.ZERO, ring_radius, 0.0, TAU, 36, Color(team_color.r, team_color.g, team_color.b, 0.73), 2.0)
+		if is_boss or has_enrage_phase:
+			var pulse := 0.5 + 0.5 * sin(float(Time.get_ticks_msec()) / 120.0)
+			var boss_color := Color(1.0, 0.20 + pulse * 0.08, 0.10, 0.98) if enraged else Color(0.95, 0.58 + pulse * 0.08, 0.16, 0.92)
+			draw_circle(Vector2.ZERO, ring_radius + 11.0, Color(boss_color.r, boss_color.g, boss_color.b, 0.06 + pulse * 0.05))
+			draw_arc(Vector2.ZERO, ring_radius + 6.0, 0.0, TAU, 40, boss_color, 3.0)
+			draw_arc(Vector2.ZERO, ring_radius + 12.0, 0.0, TAU, 40, Color(boss_color.r, boss_color.g, boss_color.b, 0.34), 1.5)
+		elif is_support_role():
+			draw_arc(Vector2.ZERO, ring_radius + 5.0, 0.0, TAU, 36, Color(0.34, 0.90, 0.62, 0.82), 2.0)
+		elif visual_role == "crypt_guard":
+			draw_arc(Vector2.ZERO, ring_radius + 5.0, 0.0, TAU, 36, Color(0.92, 0.58, 0.20, 0.82), 2.0)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 	if placement_enabled and team == 0 and alive and dragging:

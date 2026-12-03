@@ -104,3 +104,45 @@ func test_d408_enemy_hit_feedback_remains_original() -> void:
 	enemy._play_hit_feedback(Vector2(-100.0, 0.0), "knight", true)
 	assert_gt(enemy.scale.x, 1.10, "Enemy retains previously authored hit response")
 	assert_eq(enemy.frame_state, "hit")
+
+
+func test_framed_hit_interrupts_visual_attack_without_lifting_the_ground_plane() -> void:
+	var enemy := _actor("skeleton", 1)
+	enemy.position = Vector2(460.0, 400.0)
+	for role in ["knight", "ranger", "mage", "jack"]:
+		var actor := _actor(role)
+		actor.position = Vector2(260.0, 350.0)
+		var rest := actor._art_rest_position()
+		actor._play_attack_feedback(enemy)
+		assert_eq(actor.art_sprite.scale, actor.base_sprite_scale, role + " painted attack must not warp")
+		assert_ne(actor.art_sprite.position.x, rest.x)
+		actor._play_hit_feedback(enemy.global_position, "skeleton", true)
+		assert_false(actor.attack_animating, role + ": interrupted attack tween must not own the new HIT pose")
+		assert_false(actor.attack_tween.is_valid(), role)
+		assert_eq(actor.frame_state, "hit")
+		assert_eq(actor.scale, Vector2.ONE)
+		assert_eq(actor.art_sprite.scale, actor.base_sprite_scale)
+		assert_almost_eq(actor.art_sprite.position.y, rest.y, 0.001)
+		assert_eq(actor.hit_kick_offset.y, 0.0, role + ": oblique damage must not raise/lower feet")
+		assert_ne(actor.hit_kick_offset.x, 0.0)
+		assert_eq(actor.rim_sprite.texture, actor.art_sprite.texture)
+		actor._play_attack_feedback(enemy)
+		assert_eq(actor.hit_kick_offset, Vector2.ZERO, role + ": new attack clears interrupted recoil")
+		assert_false(actor.hit_pulse_tween.is_valid())
+		assert_eq(actor.position, Vector2(260.0, 350.0))
+
+
+func test_complete_hero_and_jack_death_clips_hold_opacity_until_last_cel() -> void:
+	for role in ["knight", "ranger", "mage", "jack"]:
+		var actor := _actor(role)
+		actor._play_hit_feedback(Vector2(50.0, 80.0), "skeleton", true)
+		actor._die()
+		assert_eq(actor.scale, Vector2.ONE)
+		assert_eq(actor.art_sprite.scale, actor.base_sprite_scale)
+		assert_eq(actor.art_sprite.position, actor._art_rest_position())
+		actor._update_frame_animation(0.51)
+		assert_eq(actor.art_sprite.texture, actor.sprite_frames.get_frame_texture("death", 5))
+		actor.death_tween.custom_step(0.51)
+		assert_almost_eq(actor.modulate.a, 1.0, 0.001, role + ": final death cel must be fully visible")
+		actor.death_tween.custom_step(0.15)
+		assert_lt(actor.modulate.a, 1.0, role + ": fade only after the complete six-cel clip")
