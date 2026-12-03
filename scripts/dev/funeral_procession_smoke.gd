@@ -1,7 +1,8 @@
 extends Control
 
 # D151 isolated simulated combat matrix. Runs real BattleUnit AI and Last Rite,
-# not the main game UI, and does not alter the shipped 37-card deal pool.
+# not the main game UI, and does not alter the released Act I deal pool.
+const CLI_FLAG := "--ci-exit"
 const UNIT_SCENE := preload("res://scenes/battle/unit.tscn")
 const ENCOUNTER: EncounterData = preload("res://resources/encounters/funeral_procession.tres")
 const RITE_DATA: LastRiteData = preload("res://resources/encounters/last_rite.tres")
@@ -95,19 +96,22 @@ func _run_matrix() -> void:
 			+ "Реальный бой → награда → стол проверяется отдельно.") % [
 			completed, victories, defeats, total_warnings, total_revives, total_furies]
 		summary.add_theme_color_override("font_color", Color(0.56, 0.86, 0.68))
+		print("D151_FUNERAL_MATRIX_PASS: %d/54 battles, wins=%d losses=%d warnings=%d revives=%d furies=%d" % [completed, victories, defeats, total_warnings, total_revives, total_furies])
 	else:
 		headline.text = "DECK EXPANSION 03 / FUNERAL PROCESSION — FAIL"
 		summary.text = "\n".join(errors.slice(0, 8))
 		summary.add_theme_color_override("font_color", Color(0.96, 0.38, 0.36))
 		push_error(summary.text)
+	if CLI_FLAG in OS.get_cmdline_user_args():
+		get_tree().quit(0 if errors.is_empty() else 1)
 
 
 func _validate_assets() -> void:
 	var card := RunState.get_card("funeral_procession")
-	if card == null or card.resolution_type != "combat" or card.tier != 1:
+	if card == null or card.resolution_type != "combat" or card.tier != 1 or card.target_path != "res://resources/encounters/funeral_procession.tres":
 		errors.append("D151 card must be a Tier1 combat card in CARD_PATHS")
-	if RunState.ACT1_CARD_IDS.size() != 37 or not RunState.ACT1_CARD_IDS.has("funeral_procession") or not RunState.ACT1_CARD_IDS.has("defiled_laboratory") or not RunState.ACT1_CARD_IDS.has("threadbare_theatre"):
-		errors.append("D151, D152 and D153 must remain registered in the 37-card Act1 deal pool")
+	if not RunState.ACT1_CARD_IDS.has("funeral_procession") or not RunState.ACT1_CARD_IDS.has("defiled_laboratory") or not RunState.ACT1_CARD_IDS.has("threadbare_theatre"):
+		errors.append("D151, D152 and D153 must remain registered in the released Act I deal pool")
 	if ENCOUNTER.encounter_id != "funeral_procession" or ENCOUNTER.get_formation_count() != 2:
 		errors.append("Missing both authored original formations")
 	var expected := PackedStringArray([

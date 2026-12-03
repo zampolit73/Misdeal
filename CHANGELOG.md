@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Funeral Procession native QA capture · 2026-12-04
+
+- F5 CI on `fc2d88f` green: all three actual checkpoint paths (201/201 native, 66 1280×720 frames, 378/378 II), Knight 29011 after two retained real defeats. Court D262/D263/D265/D267 green.
+- Fix D151 legacy diagnostic membership/target assertion; opt-in CLI exit for the unchanged 54-case matrix. Local 54/54, warnings 55, revives 43, furies 8. Add targeted ordinary F6 B capture: solo/trio × both authored formations, genuine combat and Last Rite. Four local logic-only cases all won with one revival each; native PNG/motion/telemetry CI pending. No gameplay, art or balance changes.
+
 ## Native campaign and Court QA follow-up · 2026-12-04
 
 - Actual native CI on `7ae8007`: Ranger solo and Mage duo passed 134/134 actual-input checks, 44 native frames, 252/252 full Act II checks. Knight 29004 genuinely lost XIII; all eight fresh local attempts recorded, three alternative I winners also passed II (378/378). Checkpoint lane now permits bounded clean-profile Knight alternatives only after actual terminal defeat; no balance or game-state injection.

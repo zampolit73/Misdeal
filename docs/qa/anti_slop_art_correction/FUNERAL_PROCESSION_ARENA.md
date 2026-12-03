@@ -51,3 +51,20 @@ User replied **B**. No new generation or re-encoding: the runtime WebP is byte-i
 - Full QA Hub routes **1475/1475**, exit 0; verified ordinary exact B and live A/B/C G cycling. Two ObjectDB teardown warnings.
 - License inventory **758/758**, 0 errors, 8 legacy warnings.
 - Native framebuffer, animation and audio review **NOT RUN** in this workspace; user selected B from the candidate artwork. Inspect normal F6 and campaign F5 when available.
+
+
+## Native capture follow-up — 2026-12-04
+
+D151 legacy diagnostic reproduced a false failure on the fixed 37-card pool assertion (current live pool is 45). The contract now requires released membership of D151/D152/D153, exact D151 combat target and unchanged art/formation/roster/animation; opt-in `--ci-exit` emits a result and exits with a real status while interactive F6 stays open. Local fixed-120fps matrix: **54/54**, 54 wins, 55 warnings, 43 revives, 8 furies (diagnostics, not balance statistics).
+
+A [targeted native lane](../../../.github/workflows/funeral-procession-native.yml) opens the ordinary `card:funeral_procession` F6 entry (not the A/B/C preview). Isolated QA profile per case; set authored formation index before loading the normal Battle; no upgrades or changed gameplay, starts the real Combat Planning button. Verifies exact approved B pixels and absence of unrelated A mask, roster, Last Rite, authored formation and floor bounds. Real AI completes each battle; no forced damage, teleport, revive, outcome or warning. Capture exact 1280×720 PNGs for deployment, plan, start, motion checkpoints, observed ritual warnings/revives/fury/cancellation, result; 15fps H.264 silent recording from original framebuffer JPEG sequence; per-frame actor position, pose, sole error, name rect, phase and counters. Raw intermediates removed only after video/frame validation. This is automated native observation, not human input or audio.
+
+Local Godot 4.7.2, seed 713, fixed 30fps explicit `--logic-only` (zero framebuffer images): all four cases produced real victories with one warning and one revival each, solo 356/356 combat frames and trio 242/260 (formations 0/1). Local import and YAML/Bash parse passed; targeted GUT 16/16 (517 assertions). CI is required for real visuals; no renderer in local sandbox. Inspect native sequence and original keyframes at 1× before proposing changes; no blanket new art. Distinguish genuine missed ritual from a failed technical capture.
+
+Manual F6: search **ПОГРЕБАЛЬНАЯ ПРОЦЕССИЯ** (ordinary card, not suffix A/B/C). Full plan, start, watch the actual warning and Pallbearer revival. Other routes unchanged. For local graphical Linux reproduction:
+
+```sh
+P=$(mktemp -d /tmp/misdeal-control-d151-native-XXXXXX)
+XDG_DATA_HOME="$P" godot --path . --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 \
+  --script res://scripts/dev/funeral_procession_native_capture.gd -- "$P/capture" trio 1
+```

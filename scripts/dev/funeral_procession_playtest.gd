@@ -1,6 +1,6 @@
 extends Control
 
-# Isolated dev-only D151 battle entry; not included in Act1 deal pool.
+# Isolated dev-only D151 battle entry; uses the released Act I card.
 func _ready() -> void:
 	RunState.reset_run()
 	RunState.choose_protagonist("knight")

@@ -1,0 +1,112 @@
+name: Funeral Procession B native visual QA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/funeral-procession-native.yml'
+      - 'scripts/dev/funeral_procession_native_capture.gd'
+      - 'scripts/dev/funeral_procession_smoke.gd'
+      - 'resources/encounters/funeral_procession.tres'
+      - 'resources/encounters/last_rite.tres'
+      - 'scripts/battle/last_rite.gd'
+      - 'assets/pixel/battle/arenas/qa_art_correction_85/funeral_procession_b.webp'
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Allocate isolated QA evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/funeral-native"
+          mkdir -p "$OUT"
+          printf 'OUT=%s\n' "$OUT" >> "$GITHUB_ENV"
+          git rev-parse HEAD > "$OUT/revision.txt"
+      - name: Install verified Godot 4.7.2
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Prepare native capture environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg
+          fi
+          XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-d151-import-XXXXXX) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$OUT/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$OUT/import.log"; then exit 1; fi
+      - name: Check original D151 diagnostic combat matrix
+        shell: bash
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-d151-matrix-XXXXXX) timeout 180s "$GODOT" --headless --fixed-fps 120 --path . \
+            --scene res://scenes/dev/funeral_procession_smoke.tscn -- --ci-exit 2>&1 | tee "$OUT/matrix.log"
+          grep -Fq 'D151_FUNERAL_MATRIX_PASS: 54/54 battles' "$OUT/matrix.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$OUT/matrix.log"; then exit 1; fi
+      - name: Capture ordinary B solo and trio across both authored formations
+        shell: bash
+        run: |
+          set -euo pipefail
+          for roster in solo trio; do
+            for formation in 0 1; do
+              dest="$OUT/$roster-$formation"
+              mkdir -p "$dest"
+              XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-d151-native-XXXXXX) timeout 240s xvfb-run -a -s '-screen 0 1600x1000x24 +extension GLX +render -noreset' \
+                "$GODOT" --path . --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 \
+                --script res://scripts/dev/funeral_procession_native_capture.gd -- "$dest" "$roster" "$formation" 2>&1 | tee "$dest/native.log"
+              grep -Fq 'D151_CAPTURE_PASS ' "$dest/native.log"
+              if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|D151_CAPTURE_FAIL' "$dest/native.log"; then exit 1; fi
+              ffmpeg -nostdin -loglevel error -framerate 15 -i "$dest/frames/%05d.jpg" -c:v libx264 -threads 2 -preset fast -crf 18 -pix_fmt yuv420p -movflags +faststart -an "$dest/motion.mp4"
+            done
+          done
+      - name: Validate original frame evidence and encoded motion
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, struct, subprocess
+          from pathlib import Path
+          out = Path(os.environ["OUT"])
+          for roster in ("solo", "trio"):
+              for formation in (0, 1):
+                  dest = out / f"{roster}-{formation}"
+                  result = json.loads((dest / "summary.json").read_text())
+                  assert result["mode"] == "native" and result["roster"] == roster and result["formation"] == formation
+                  assert result["frames"] > 30 and result["movement_px"] >= 2 and result["result"] in ("ПОБЕДА", "ПОРАЖЕНИЕ"), result
+                  frames = sorted((dest / "frames").glob("*.jpg"))
+                  assert len(frames) == result["frames"] and all(p.name == f"{i:05d}.jpg" for i,p in enumerate(frames))
+                  keys = {p.stem for p in (dest / "keyframes").glob("*.png")}
+                  assert keys == set(result["keyframes"]) and {"00_preparation","01_plan","02_combat_start","99_result"} <= keys
+                  for moment, count in (("warning", "warnings"), ("revive", "revives"), ("fury", "furies"), ("cancelled", "cancelled")):
+                      assert sum(k.startswith(moment + "_") for k in keys) == result[count], (moment, result)
+                  for name in keys:
+                      raw = (dest / "keyframes" / (name + ".png")).read_bytes()
+                      assert raw[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", raw[16:24]) == (1280,720)
+                  rows = [json.loads(line) for line in (dest / "telemetry.jsonl").read_text().splitlines()]
+                  assert rows[-1]["finished"] and any(r["combat_live"] for r in rows)
+                  for count in ("warnings","revives","furies","cancelled"):
+                      assert rows[-1][count] == result[count]
+                  video = json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_streams","-of","json",str(dest / "motion.mp4")]))["streams"][0]
+                  assert (video["width"],video["height"],video["avg_frame_rate"],int(video["nb_frames"])) == (1280,720,"15/1",len(frames))
+                  print("D151_NATIVE_CASE", roster, formation, result)
+          PY
+          # Keep lossless keyframes, original telemetry and encoded sequence, not the large intermediate JPEGs.
+          for dest in "$OUT"/solo-* "$OUT"/trio-*; do rm -rf "$dest/frames"; done
+      - name: Retain evidence even if a case fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: funeral-procession-native
+          path: ${{ env.OUT }}
+          if-no-files-found: error
+          retention-days: 14

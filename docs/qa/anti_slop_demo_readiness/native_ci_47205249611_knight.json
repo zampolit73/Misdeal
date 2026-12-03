@@ -1,0 +1,555 @@
+{
+  "revision": "fc2d88f27d338f87904a0621c50a7ecbccb99fa6",
+  "actions_run": 47205249611,
+  "job": 144607490317,
+  "artifact": 15774276570,
+  "winning_seed": 29011,
+  "attempts": [
+    {
+      "seed": 29004,
+      "status": "ended",
+      "reason": "Вы проиграли бой «КОСТЯНОЙ НАДЗИРАТЕЛЬ».",
+      "party": [
+        "knight",
+        "ranger"
+      ],
+      "boss": false,
+      "failed": true,
+      "hp": {
+        "knight": 254.5,
+        "ranger": 108.75
+      },
+      "gold": 62,
+      "selected": [
+        "rattling_bridge",
+        "bone_patrol",
+        "ash_rest",
+        "moon_seal",
+        "gravedigger_shop",
+        "unsent_letters",
+        "last_bell",
+        "bone_tax",
+        "death_wager",
+        "broken_crown",
+        "wizard_tithe",
+        "last_signal",
+        "bone_warden"
+      ],
+      "battle_results": [
+        {
+          "card": "bone_patrol",
+          "won": true,
+          "boss": false,
+          "failed": false
+        },
+        {
+          "card": "last_bell",
+          "won": true,
+          "boss": false,
+          "failed": false
+        },
+        {
+          "card": "death_wager",
+          "won": true,
+          "boss": false,
+          "failed": false
+        },
+        {
+          "card": "bone_warden",
+          "won": false,
+          "boss": false,
+          "failed": false
+        },
+        {
+          "card": "bone_warden",
+          "won": false,
+          "boss": false,
+          "failed": true
+        }
+      ],
+      "log_sha256": "c941cf4a0e936262382906bfa229bdd96f7795d5601ec50d1dbebea627f68ab1"
+    },
+    {
+      "seed": 29009,
+      "status": "ended",
+      "reason": "Вы проиграли бой «ВРАТА ОССУАРИЯ».",
+      "party": [
+        "knight",
+        "ranger"
+      ],
+      "boss": false,
+      "failed": true,
+      "hp": {
+        "knight": 217.0,
+        "ranger": 82.5
+      },
+      "gold": 12,
+      "selected": [
+        "rattling_bridge",
+        "bone_swarm",
+        "candle_seller",
+        "borrowed_boots",
+        "grave_bell",
+        "bone_tax",
+        "chained_prisoner",
+        "curse_forge",
+        "wizard_tithe",
+        "faceless_card",
+        "ossuary_gate"
+      ],
+      "battle_results": [
+        {
+          "card": "bone_swarm",
+          "won": true,
+          "boss": false,
+          "failed": false
+        },
+        {
+          "card": "grave_bell",
+          "won": true,
+          "boss": false,
+          "failed": false
+        },
+        {
+          "card": "ossuary_gate",
+          "won": false,
+          "boss": false,
+          "failed": false
+        },
+        {
+          "card": "ossuary_gate",
+          "won": false,
+          "boss": false,
+          "failed": true
+        }
+      ],
+      "log_sha256": "595c526f07fdc4f6da547b06098a65a8717e4edae09e40c8351fb2ae373c897b"
+    },
+    {
+      "seed": 29011,
+      "status": "ended",
+      "reason": "",
+      "party": [
+        "knight",
+        "ranger"
+      ],
+      "boss": true,
+      "failed": false,
+      "hp": {
+        "knight": 146.25,
+        "ranger": 107.8875
+      },
+      "gold": 45,
+      "selected": [
+        "ash_rest",
+        "graveyard_ambush",
+        "banner_seamstress",
+        "candle_seller",
+        "curse_forge",
+        "chained_prisoner",
+        "black_lantern_road",
+        "gravedigger_shop",
+        "faceless_card",
+        "crypt_guard",
+        "wizard_tithe",
+        "last_camp",
+        "bone_warden"
+      ],
+      "battle_results": [
+        {
+          "card": "graveyard_ambush",
+          "won": true,
+          "boss": false,
+          "failed": false
+        },
+        {
+          "card": "black_lantern_road",
+          "won": true,
+          "boss": false,
+          "failed": false
+        },
+        {
+          "card": "crypt_guard",
+          "won": true,
+          "boss": false,
+          "failed": false
+        },
+        {
+          "card": "bone_warden",
+          "won": true,
+          "boss": false,
+          "failed": false
+        }
+      ],
+      "log_sha256": "be2c2e2a288fc8bb9d7e87a31dd3c3fad1faf33a53de2bd17910c2f47b93e063"
+    }
+  ],
+  "native_checks": [
+    {
+      "check": "authentic completed Act I v3 source",
+      "frame": 0,
+      "pass": true
+    },
+    {
+      "check": "normal Main loads",
+      "frame": 1,
+      "pass": true
+    },
+    {
+      "check": "native frame: 01_main_continue",
+      "frame": 46,
+      "pass": true
+    },
+    {
+      "check": "mouse Continue",
+      "frame": 55,
+      "pass": true
+    },
+    {
+      "check": "production I-II gateway",
+      "frame": 184,
+      "pass": true
+    },
+    {
+      "check": "production comic hides QA copy",
+      "frame": 184,
+      "pass": true
+    },
+    {
+      "check": "comic panel 1 plays",
+      "frame": 208,
+      "pass": true
+    },
+    {
+      "check": "native frame: 02_comic_1",
+      "frame": 208,
+      "pass": true
+    },
+    {
+      "check": "comic panel 2 plays",
+      "frame": 322,
+      "pass": true
+    },
+    {
+      "check": "native frame: 02_comic_2",
+      "frame": 322,
+      "pass": true
+    },
+    {
+      "check": "comic panel 3 plays",
+      "frame": 487,
+      "pass": true
+    },
+    {
+      "check": "native frame: 02_comic_3",
+      "frame": 487,
+      "pass": true
+    },
+    {
+      "check": "comic panel 4 plays",
+      "frame": 577,
+      "pass": true
+    },
+    {
+      "check": "native frame: 02_comic_4",
+      "frame": 577,
+      "pass": true
+    },
+    {
+      "check": "comic panel 5 plays",
+      "frame": 727,
+      "pass": true
+    },
+    {
+      "check": "native frame: 02_comic_5",
+      "frame": 727,
+      "pass": true
+    },
+    {
+      "check": "landing button appears after comic",
+      "frame": 839,
+      "pass": true
+    },
+    {
+      "check": "comic does not write or alter v3",
+      "frame": 839,
+      "pass": true
+    },
+    {
+      "check": "landing displays only player-facing carried state",
+      "frame": 839,
+      "pass": true
+    },
+    {
+      "check": "native frame: 03_landing",
+      "frame": 839,
+      "pass": true
+    },
+    {
+      "check": "mouse confirm landing",
+      "frame": 848,
+      "pass": true
+    },
+    {
+      "check": "live road table opens",
+      "frame": 849,
+      "pass": true
+    },
+    {
+      "check": "v4 keeps exact v3 source and UID",
+      "frame": 849,
+      "pass": true
+    },
+    {
+      "check": "inherited gold",
+      "frame": 849,
+      "pass": true
+    },
+    {
+      "check": "inherited hero_current_hp",
+      "frame": 849,
+      "pass": true
+    },
+    {
+      "check": "inherited party_roles",
+      "frame": 849,
+      "pass": true
+    },
+    {
+      "check": "inherited artifact_ids",
+      "frame": 849,
+      "pass": true
+    },
+    {
+      "check": "inherited hero_upgrade_ids",
+      "frame": 849,
+      "pass": true
+    },
+    {
+      "check": "native frame: 04_act2_first_offers",
+      "frame": 867,
+      "pass": true
+    },
+    {
+      "check": "first road deal contains event",
+      "frame": 867,
+      "pass": true
+    },
+    {
+      "check": "right-click opens read-only card inspection",
+      "frame": 876,
+      "pass": true
+    },
+    {
+      "check": "native frame: 05_offer_inspect",
+      "frame": 894,
+      "pass": true
+    },
+    {
+      "check": "Escape closes reader without committing",
+      "frame": 899,
+      "pass": true
+    },
+    {
+      "check": "mouse event selects exact offered card",
+      "frame": 908,
+      "pass": true
+    },
+    {
+      "check": "native frame: 06_event_choices",
+      "frame": 928,
+      "pass": true
+    },
+    {
+      "check": "enabled actual illustrated choice",
+      "frame": 928,
+      "pass": true
+    },
+    {
+      "check": "native frame: 07_choice_inspect",
+      "frame": 947,
+      "pass": true
+    },
+    {
+      "check": "choice inspection does not commit",
+      "frame": 966,
+      "pass": true
+    },
+    {
+      "check": "mouse commits actual choice",
+      "frame": 975,
+      "pass": true
+    },
+    {
+      "check": "event committed exactly once before Travel",
+      "frame": 975,
+      "pass": true
+    },
+    {
+      "check": "native frame: 08_travel_start",
+      "frame": 1020,
+      "pass": true
+    },
+    {
+      "check": "natural Travel finishes",
+      "frame": 1226,
+      "pass": true
+    },
+    {
+      "check": "Travel completion does not duplicate or reroll result",
+      "frame": 1246,
+      "pass": true
+    },
+    {
+      "check": "native frame: 09_after_event",
+      "frame": 1246,
+      "pass": true
+    },
+    {
+      "check": "second road deal contains fight",
+      "frame": 1246,
+      "pass": true
+    },
+    {
+      "check": "actual fight selected",
+      "frame": 1255,
+      "pass": true
+    },
+    {
+      "check": "native frame: 10_fight_card",
+      "frame": 1267,
+      "pass": true
+    },
+    {
+      "check": "mouse deploys party",
+      "frame": 1276,
+      "pass": true
+    },
+    {
+      "check": "live battle opens",
+      "frame": 1277,
+      "pass": true
+    },
+    {
+      "check": "native frame: 11_preparation",
+      "frame": 1289,
+      "pass": true
+    },
+    {
+      "check": "mouse starts normal battle",
+      "frame": 1298,
+      "pass": true
+    },
+    {
+      "check": "native frame: 12_live_combat",
+      "frame": 1373,
+      "pass": true
+    },
+    {
+      "check": "autonomous battle reaches a result",
+      "frame": 1427,
+      "pass": true
+    },
+    {
+      "check": "native frame: 13_battle_result",
+      "frame": 1467,
+      "pass": true
+    },
+    {
+      "check": "natural victory and one committed reward",
+      "frame": 1467,
+      "pass": true
+    },
+    {
+      "check": "mouse acknowledges result",
+      "frame": 1476,
+      "pass": true
+    },
+    {
+      "check": "return from battle",
+      "frame": 1477,
+      "pass": true
+    },
+    {
+      "check": "native frame: 14_post_battle_offers",
+      "frame": 1497,
+      "pass": true
+    },
+    {
+      "check": "Escape opens real pause",
+      "frame": 1501,
+      "pass": true
+    },
+    {
+      "check": "native frame: 15_pause",
+      "frame": 1516,
+      "pass": true
+    },
+    {
+      "check": "return confirmation",
+      "frame": 1525,
+      "pass": true
+    },
+    {
+      "check": "native frame: 16_return_confirmation",
+      "frame": 1525,
+      "pass": true
+    },
+    {
+      "check": "normal return to Main",
+      "frame": 1543,
+      "pass": true
+    },
+    {
+      "check": "native frame: 17_main_after_battle",
+      "frame": 1555,
+      "pass": true
+    },
+    {
+      "check": "Main Continue restores live Act II, no comic replay",
+      "frame": 1573,
+      "pass": true
+    },
+    {
+      "check": "same exact persisted offers, history, RNG and state after Continue",
+      "frame": 1573,
+      "pass": true
+    },
+    {
+      "check": "native frame: 18_restored_offers",
+      "frame": 1593,
+      "pass": true
+    }
+  ],
+  "frames_sha256": {
+    "01_main_continue.png": "a7b385c969a74f442186f691364d0a2d870a5db37268dff3beecd93ff2145eec",
+    "02_comic_1.png": "1a90fcb131f48ac4e91bb6834cdd7ae9a6f1c95cdb0c0abebd222c1260fe674e",
+    "02_comic_2.png": "68be56aaa0f0a0e1a6837c844ff98b014ac2fff15157bedaa667976ced505b5c",
+    "02_comic_3.png": "5a558549c41b024e34b4069a81680b13fe438177c1ed30cdce1701efd592fb92",
+    "02_comic_4.png": "b86a2d17017dd8b6d6521f9b20d407b514f92844f27ef958c060305b347fe812",
+    "02_comic_5.png": "1f2189b009ca2cb4333d6fbc804f53d47411c1f684c753b71dde2dc2ee494555",
+    "03_landing.png": "6f05f632d4fb438f4c73757e1f23bc7fba9478a82bcc81dcd538f7eb825adf3a",
+    "04_act2_first_offers.png": "427f914c707ced3126497d79317c76db83bcde70f5d624e147eeb81ddedd46b9",
+    "05_offer_inspect.png": "75e10d1594ebbc74da14ae57241007c2f68cf6f8a34f04217b2db16d8adbf0ec",
+    "06_event_choices.png": "e9c0fe8d3585912d7bd2129a16ce7953dd0accb9fd251cc82488a13e1d2990c0",
+    "07_choice_inspect.png": "c380d6dc06fe926f5f4ee6e94d9aafdeb80356daab97e2e234f693d3a8e0c67d",
+    "08_travel_start.png": "bd56e627a32a37d4776284b36f98669cdc2971eae310cf09692805e8714069ff",
+    "09_after_event.png": "27af614bbec38674136ec68bfc3f124352cf699515c13945375190eb50ae9510",
+    "10_fight_card.png": "f65b76cff3bf76a2f7c1d7d39ef697cfb7635fce4f75507682d36f7954403ef1",
+    "11_preparation.png": "c0609b48f09cbf48721b2ea7f39dbb5e1e33e6cc33af145cb73a53089a058e2b",
+    "12_live_combat.png": "174308ea640615de38899a9d576788ee31e09eb5a9dc31d4ee12c0c5457d5482",
+    "13_battle_result.png": "dde9a06595615ff36965e6b83179e038a2bf1b007bcb62defea28bf18be9314f",
+    "14_post_battle_offers.png": "5e927a81fc34bf0c0c7a294e869de97d60f39e65f7a110065318bcf6037aa5b5",
+    "15_pause.png": "3084f2f48e161d000cd32396a4e23a2949df4b4c4ef956f34d30d1ad46041f63",
+    "16_return_confirmation.png": "1b5a8c5f86f96fb7cbb7d21e8de4bebbe902bd1644c79c9771cdebec371eee5c",
+    "17_main_after_battle.png": "4620402ce8fe46d966c1151a060f8d534c34be73c20550cecb2d345695bdaa29",
+    "18_restored_offers.png": "9df7e4229c7c4629124fb8b65ed5a092943bfb9c4f16091912011c7796149849"
+  },
+  "act2_checks": {
+    "passed": 126,
+    "total": 126,
+    "ending": "City"
+  },
+  "act2_log_sha256": "7d03559661fd20950173f3d09dbfb14abeb88d154b373fa336ff1db06478ad14",
+  "review": "22 native frame contact sheet inspected; no new isolated defect established from stills. No audio or human acceptance."
+}
