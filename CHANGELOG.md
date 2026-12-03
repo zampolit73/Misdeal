@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Last Rite native verification · 2026-12-04
+
+- Verified actual corrected B render on `8aa5109`: 4/4 real native wins, 54/54 diagnostic matrix, 32 original keyframes, 727 silent motion frames, 124 warning and 88 revival samples clear of HP/name rectangles; 1,314 matching native state rows. Original art and gameplay unchanged. Separate Travel Batch 03 gate still fails; human full-rate motion/audio pending.
+
 ## Last Rite readability · 2026-12-04
 
 - Actual approved-B native baseline: four real wins, 32 PNGs, 727 motion frames, four warnings/revivals. At 1× the old red rite glyph crossed priest HP; replace with compact readable warning using existing combat-caption lanes and authentic reminder clock. Only successful pallbearer revival emits a normal transient. Art B, mechanics, timing and audio unchanged.
