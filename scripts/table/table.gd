@@ -14,6 +14,7 @@ const CARD_DS3_SKIN := preload("res://scripts/ui/card_ds3_skin.gd")
 const CARD_LORE_INSPECT_SCENE := preload("res://scenes/table/card_lore_inspect.tscn")
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
 const CARD_LIFT := preload("res://scripts/table/table_card_lift.gd")
+const LEDGER_RECEIPT := preload("res://scripts/table/blood_ledger_receipt.gd")
 const NAVIGATION := preload("res://scripts/table/table_navigation_v5.gd")
 
 const LEFT_CARD_POSITION := TABLE_OFFER_SKIN.LEFT_CARD_POSITION
@@ -114,6 +115,7 @@ func _ready() -> void:
 		stop.finished.connect(_resume_after_camp_stop)
 	else:
 		_refresh_table()
+	LEDGER_RECEIPT.consume(self)
 
 func _resume_after_camp_stop(message: String) -> void:
 	cards_root.show()

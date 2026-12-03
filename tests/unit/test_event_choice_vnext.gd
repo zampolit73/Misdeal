@@ -204,8 +204,8 @@ func test_random_relic_price_not_misrepresented_as_final_max_hp() -> void:
 	_reset("blood_ledger", 100, "mage")
 	var event := _open(ACT)
 	var blood := _card(event, "Panel/Choices/ChoiceB")
-	assert_eq(_text(blood, "Cost"), "Макс. HP до реликвии")
-	assert_string_contains(_text(blood, "Outcome"), "Маг: 176 → 121")
+	assert_eq(_text(blood, "CostHeader"), "МАКС. HP ДО НАГРАДЫ")
+	assert_eq(_text(blood, "Cost"), "Маг: 176 → 121")
 	assert_string_contains(_text(blood, "Outcome"), "Случайная реликвия")
 
 

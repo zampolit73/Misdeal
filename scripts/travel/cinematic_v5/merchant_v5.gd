@@ -191,6 +191,10 @@ func _camera(time: float) -> Transform2D:
 	var emphasis := smoothstep(1.1,2.7,time)*(1.0-smoothstep(4.0,6.2,time))
 	var zoom := 1.008+emphasis*0.028
 	var focus := lerpf(640.0,npc_foot.x,emphasis*0.24)
+	if scene_id == "blood_ledger" and action == "blood" and not prop_anchors.is_empty():
+		var signature := smoothstep(HANDOFF - 1.0, HANDOFF, time) * (1.0 - smoothstep(HANDOFF + 0.45, WALK_OUT, time))
+		zoom += signature * 0.036
+		focus = lerpf(focus, prop_anchors[0].x, signature * 0.18)
 	return Transform2D(0.0,Vector2.ONE*zoom,0.0,Vector2(clampf(640.0-focus*zoom,1280.0-1280.0*zoom,0.0),-(zoom-1.0)*340.0))
 
 func _stage_actor(role: String, index: int, time: float) -> void:
@@ -237,7 +241,9 @@ func seek(time: float) -> void:
 			pool.modulate.a=0.34+0.045*sin(elapsed*6.7+i*1.8)+0.025*sin(elapsed*15.1+i)
 	# A restrained warm pulse follows the transaction, not an unrelated
 	# spark shower. Leave never falsely indicates a purchase.
-	glow.visible=action!="leave" and absf(elapsed-HANDOFF)<0.42
+	# On the book's blood branch, the authored stain is the beat.
+	# Do not light it with the generic gold transaction flash.
+	glow.visible=action!="leave" and not (scene_id=="blood_ledger" and action=="blood") and absf(elapsed-HANDOFF)<0.42
 	glow.position=prop_anchors[maxi(0,selected)]-Vector2(0,20)
 	glow.scale=Vector2.ONE*(0.85+0.15*sin(elapsed*14.0))
 	glow.modulate.a=1.0-clampf(absf(elapsed-HANDOFF)/0.42,0.0,1.0)

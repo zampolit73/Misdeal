@@ -427,6 +427,8 @@ func update_frame() -> void:
 	var film := _active_cinematic()
 	if is_instance_valid(film):
 		film.seek(time)
+		if film == merchant_v5 and merchant_v5.scene_id == "blood_ledger" and merchant_v5.action == "blood":
+			caption.text = "Книга раскрыта. В строке ещё нет подписи." if time < MERCHANT_V5.HANDOFF else "Капля впиталась. Книга приняла плату."
 		_update_exit_ui(time)
 		return
 	panorama.update_time(time,duration())

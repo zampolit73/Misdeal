@@ -13,6 +13,7 @@ const ROMAN := ["I", "II", "III", "IV"]
 const BACKDROP_GRADE := Color(0.91, 0.86, 0.83)
 const ROW_BOUNDS := Rect2(96, 169, 1088, SKIN.HEIGHT)
 
+var ledger_pilot := false
 var _cards: Array[Button] = []
 var _actions: Array[Button] = []
 var _pending: Button
@@ -151,6 +152,8 @@ func _build_card(button: Button, index: int, width: int) -> bool:
 	button.tooltip_text = "%s\n%s\n%s" % [action, cost, detail]
 	if not restriction.is_empty():
 		button.tooltip_text += "\n" + restriction
+	if ledger_pilot and button.has_meta("event_hp_projection"):
+		button.tooltip_text = "%s\n%s\n%s\n%s" % [action, cost, button.get_meta("event_hp_projection"), detail]
 	button.text = ""
 	button.custom_minimum_size = Vector2(width, SKIN.HEIGHT)
 	button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -216,8 +219,18 @@ func _build_effect_copy(button: Button, copy: Control, width: int, cost: String,
 	var text_width := width - 40
 	var color := _cost_ink(button, cost)
 	PHYSICAL.rule(copy, Rect2(21, 226, width - 42, 1))
-	_caption(copy, "CostHeader", "ЦЕНА" if color != UNIFIED.POSITIVE else "ИЗМЕНЕНИЕ HP", Rect2(20, 228, text_width, 17), MUTED if color == UNIFIED.COPY else color)
-	var cost_label := _label(copy, "Cost", cost, Rect2(20, 246, text_width, 38), 15, color, true)
+	var cost_heading := "ЦЕНА" if color != UNIFIED.POSITIVE else "ИЗМЕНЕНИЕ HP"
+	var price := cost
+	var price_height := 38
+	if ledger_pilot:
+		cost_heading = "ОТДАЁШЬ"
+		var projection := String(button.get_meta("event_hp_projection", ""))
+		if not projection.is_empty():
+			cost_heading = "МАКС. HP ДО НАГРАДЫ"
+			price = projection
+			price_height = 66
+	_caption(copy, "CostHeader", cost_heading, Rect2(20, 228, text_width, 17), MUTED if color == UNIFIED.COPY else color)
+	var cost_label := _label(copy, "Cost", price, Rect2(20, 246, text_width, price_height), 15, color, true)
 	cost_label.add_theme_font_override("font", UNIFIED.serif(true))
 	cost_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	_fit(cost_label, 13)
@@ -226,7 +239,8 @@ func _build_effect_copy(button: Button, copy: Control, width: int, cost: String,
 	var header_y := 246 + cost_height + 3
 	PHYSICAL.rule(copy, Rect2(21, header_y - 2, width - 42, 1))
 	var header_color := Color("efbc89") if String(button.get_meta("event_kind", "")) == "РИСК" else MUTED
-	_caption(copy, "EffectHeader", "ПОСЛЕДСТВИЯ", Rect2(20, header_y, text_width, 17), header_color)
+	var effect_heading := ("ПОЛУЧАЕШЬ" if not button.disabled else "УСЛОВИЕ") if ledger_pilot else "ПОСЛЕДСТВИЯ"
+	_caption(copy, "EffectHeader", effect_heading, Rect2(20, header_y, text_width, 17), header_color)
 	var availability := _label(copy, "Availability", restriction, Rect2(20, 365, text_width, 36), 14, UNIFIED.NEGATIVE, true)
 	availability.add_theme_font_override("font", UNIFIED.serif())
 	availability.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
@@ -461,7 +475,14 @@ func _plate(parent: Control, node_name: String, bounds: Rect2, compact: bool = f
 	panel.name = node_name
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.z_index = 2
-	panel.add_theme_stylebox_override("panel", SKIN.plate_style(compact))
+	if ledger_pilot:
+		var plate := StyleBoxFlat.new()
+		plate.bg_color = Color("11100feb")
+		plate.border_color = Color("624937")
+		plate.set_border_width_all(1)
+		panel.add_theme_stylebox_override("panel", plate)
+	else:
+		panel.add_theme_stylebox_override("panel", SKIN.plate_style(compact))
 	parent.add_child(panel)
 	_place(panel, bounds)
 	return panel

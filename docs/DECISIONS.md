@@ -1,3 +1,7 @@
+## Blood Ledger Visual Pilot · 3 декабря 2026
+
+Проверить связку цены на карте, физического следа в Travel и фактического итога на столе на одном событии. Плотность второстепенного оформления снизить только в Кровавой книге. Сохранить утверждённые арты и физику C. Квитанция временная, не сериализуется и не повторяет выдачу. Это пилот, не утверждение общего шаблона.
+
 ## Relic Build Audit 1.1 · 3 декабря 2026
 
 Relic acquisition context: normal pool cannot offer usurer_key once eight cards are resolved, including pre-completion reward on IX; explicit VIII merchant stock generation remains eligible. Existing saved stock and ownership are not invalidated. Economy test shows merchant purchase cannot break even in one visit even with premium stock; changing price or removing from stock needs separate design decision. No damage/HP/rarity/Act II drop tuning selected from the 45 single-policy fixture cases.

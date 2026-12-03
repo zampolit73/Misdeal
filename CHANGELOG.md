@@ -1,3 +1,8 @@
+## 2026-12-03 — Blood Ledger Visual Pilot
+
+- Blood Ledger only: price-before-reward card hierarchy, readable per-hero max HP, quieter stage and chrome. Keep approved card art/material and lift.
+- Cinematic V5 gives the existing stained page a short camera beat and synchronized caption; no generic gold flash for the blood choice. Table shows a one-shot receipt with the actual relic and final max HP. No new art, gameplay or save fields.
+
 ## 2026-12-03 — Relic Build Audit 1.1 · follow-up
 
 - Fix usurer key normal acquisition expiry at card VIII resolution, retaining explicit shop stock generation and legacy owned/locked relics.

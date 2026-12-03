@@ -13,6 +13,7 @@ const ARTIFACT_ART_CATALOG := preload("res://scripts/ui/artifact_art_catalog.gd"
 const APPROVED_EVENT_CHOICE_ART := preload("res://scripts/ui/approved_event_choice_art.gd")
 const CHOICE_VIEW := preload("res://scripts/ui/event_choice_presentation.gd")
 const CHOICE_COPY := preload("res://scripts/event/event_choice_copy.gd")
+const LEDGER_RECEIPT := preload("res://scripts/table/blood_ledger_receipt.gd")
 const LOST_PURSE_GOLD := {"safe": 15, "greedy": 35, "all_in": 55}
 const LOST_PURSE_HP_COST := {"greedy": -10.0, "all_in": -25.0}
 const EVENT_SCENE_ART_PATHS := {
@@ -65,6 +66,8 @@ var _entry_gold := 0
 var _entry_hp := 0.0
 var _entry_relics := 0
 var _entry_build: Dictionary
+var _ledger_reward := ""
+var _ledger_artifact := ""
 var choice_view: CHOICE_VIEW
 
 func _ready() -> void:
@@ -127,6 +130,7 @@ func _build_choice_view() -> void:
 		if active_card.card_id == "lost_purse":
 			leave_button.set_meta("event_no_reward", true)
 		cards.append(leave_button)
+	choice_view.ledger_pilot = active_card.card_id == "blood_ledger"
 	for button in cards:
 		if button.visible:
 			CHOICE_COPY.prepare(button)
@@ -421,6 +425,9 @@ func _apply_event_backdrop() -> void:
 	feature_scene_art.modulate = CHOICE_VIEW.BACKDROP_GRADE
 	feature_scene_art.show()
 	screen_visual.modulate = Color(1, 1, 1, 0.27)
+	if card_id == "blood_ledger":
+		feature_scene_art.modulate = Color(0.73, 0.68, 0.65)
+		screen_visual.modulate.a = 0.16
 
 
 func _get_event_accent() -> Color:
@@ -801,10 +808,14 @@ func _configure_blood_ledger() -> void:
 	var blood_cost: int = 10 if RunState.has_rescue_scar("mage") else 25
 	if RunState.get_available_artifact_ids().is_empty():
 		_set_least_developed_upgrade_button(choice_b, "ПОДПИСАТЬ КРОВЬЮ", "Реликвий больше нет — книга предложит развитие.")
-		CHOICE_COPY.max_hp(choice_b, -float(blood_cost), String(choice_b.get_meta("choice_upgrade_id", "")))
+		CHOICE_COPY.max_hp(choice_b, -float(blood_cost), "", true)
 	else:
 		choice_b.text = "ПОДПИСАТЬ КРОВЬЮ\n\nСлучайная реликвия"
 		CHOICE_COPY.max_hp(choice_b, -float(blood_cost), "", true)
+	if choice_b.has_meta("event_hp_projection"):
+		var projection := String(choice_b.get_meta("event_hp_projection"))
+		var detail := String(choice_b.get_meta("event_outcome", ""))
+		choice_b.set_meta("event_outcome", detail.trim_prefix(projection).strip_edges())
 
 	if RunState.has_rescue_scar("mage"):
 		wizard_line.text = "— Книга уже слышит ШЁПОТ ПОД КОЖЕЙ. На этот раз крови ей нужно меньше."
@@ -1268,11 +1279,15 @@ func _resolve_blood_ledger(choice: String) -> void:
 				var upgrade_id := _grant_least_developed_upgrade()
 				if upgrade_id.is_empty():
 					RunState.gold += 40
+					_ledger_reward = "+40 золота"
 					_finish("Книга забирает кровь, но страниц больше нет. Получено 40 золота.")
 				else:
-					_finish("Книга забирает кровь и переписывает героя. %s" % _format_upgrade_gain(upgrade_id))
+					_ledger_reward = _format_upgrade_gain(upgrade_id)
+					_finish("Книга забирает кровь и переписывает героя. %s" % _ledger_reward)
 			else:
 				var artifact := RunState.get_artifact(artifact_id)
+				_ledger_artifact = artifact_id
+				_ledger_reward = "Реликвия: %s" % artifact.title
 				_finish("Книга забирает кровь и выдаёт реликвию: %s." % artifact.title)
 		"erase":
 			var removed_id := RunState.remove_last_hero_upgrade()
@@ -1640,6 +1655,17 @@ func _return_to_table() -> void:
 		return
 	returning = true
 	continue_button.disabled = true
+	if not _ledger_reward.is_empty():
+		var before := _entry_build
+		var after := BUILD_FEEDBACK.capture(RunState)
+		var hp_rows := PackedStringArray()
+		for role in before:
+			if after.has(role):
+				hp_rows.append("%s: %s → %s" % [after[role].unit_name,
+					BUILD_FEEDBACK._value(before[role].hp), BUILD_FEEDBACK._value(after[role].hp)])
+		get_tree().root.set_meta(LEDGER_RECEIPT.TRANSFER, {
+			"reward": _ledger_reward, "artifact": _ledger_artifact, "hp": hp_rows,
+		})
 	SCENE_ROUTER.after_resolution(self, travel_context)
 
 func _configure_final_five() -> void:

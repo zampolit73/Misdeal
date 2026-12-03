@@ -1,3 +1,7 @@
+## Blood Ledger Visual Pilot · 3 декабря 2026
+
+Только пилот «Кровавая книга → подписать кровью → Travel → стол». На картах цена отделена от награды; HP до награды берётся из штатного предпросмотра. Travel акцентирует утверждённый кадр страницы с пятном; на столе временная квитанция с фактической наградой и макс. HP по героям. Не менялись арт, цена, награда, структура сохранения и другие события. Godot 4.7.2: 11/11 Event Choice VNext, 4/4 route smoke с изолированным файлом сохранения. Нативные кадры и ручное сравнение открыты. [Воспроизведение](HANDOFF.md#blood-ledger-visual-pilot).
+
 ## Relic Build Audit 1.1 · follow-up · 3 декабря 2026
 
 45 matched, actual Battle fixtures (33 late/healthy + 12 early solo Mage), 18 purchase and six rest scenarios. Knight vanguard converted Ossuary loss to 1.6 HP win; Ranger hunter build sped Gart 12.02→9.50 s; Mage ashes sped Bone Swarm 4.43→3.28 s, while eclipse mitigated cracked focus tradeoff on solo Crypt Guard. No global balance change. Usurer's key was incorrectly eligible for normal card IX rewards while VIII merchant was already closed; fixed acquisition boundary, retaining explicit VIII stock generation and owned/saved items. Key purchase max net extra expense +25 gold (+33 under Oath I/V); recommend resolving sale design separately, not changing price/drop quantities now. Full GUT 450/450 (102283 assertions); focused 30/30 (1276). [Evidence & reproduction](qa/relic_build_audit_2026-12-03/README.md). Native/actual player review remains open.
