@@ -39,10 +39,19 @@ jobs:
       SEED: ${{ matrix.seed }}
       POLICY: ${{ matrix.policy }}
       PLAN: ${{ matrix.plan }}
-      ROAD_SEED: 713
-      OUT: ${{ runner.temp }}/f5-native-${{ matrix.role }}
+      ROAD_SEED: "713"
     steps:
       - uses: actions/checkout@v4
+      - name: Allocate artifacts and two isolated profiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/f5-native-$ROLE"
+          mkdir -p "$OUT"
+          CONTROL_PROFILE=$(mktemp -d /tmp/misdeal-control-f5-XXXXXX)
+          NATIVE_PROFILE=$(mktemp -d /tmp/misdeal-control-f5-native-XXXXXX)
+          printf 'OUT=%s\nCONTROL_PROFILE=%s\nNATIVE_PROFILE=%s\n' "$OUT" "$CONTROL_PROFILE" "$NATIVE_PROFILE" >> "$GITHUB_ENV"
+          git rev-parse HEAD > "$OUT/revision.txt"
       - name: Install checksum-verified Godot 4.7.2
         run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
       - name: Install graphical software renderer
@@ -51,17 +60,12 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y -qq xvfb libgl1-mesa-dri
           fi
-      - name: Import project and allocate two isolated profiles
+      - name: Import project
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$OUT"
-          CONTROL_PROFILE=$(mktemp -d /tmp/misdeal-control-f5-XXXXXX)
-          NATIVE_PROFILE=$(mktemp -d /tmp/misdeal-control-f5-native-XXXXXX)
-          printf 'CONTROL_PROFILE=%s\nNATIVE_PROFILE=%s\n' "$CONTROL_PROFILE" "$NATIVE_PROFILE" >> "$GITHUB_ENV"
-          git rev-parse HEAD > "$OUT/revision.txt"
           XDG_DATA_HOME="$CONTROL_PROFILE" timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$OUT/import.log"
-          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$OUT/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$OUT/import.log"; then exit 1; fi
       - name: Earn an authentic Act I victory
         id: act1
         shell: bash
@@ -69,7 +73,7 @@ jobs:
           set -euo pipefail
           XDG_DATA_HOME="$CONTROL_PROFILE" timeout 240s "$GODOT" --headless --fixed-fps 60 --path . \
             --script res://scripts/dev/act1_control_run.gd -- "$ROLE" "$SEED" "$POLICY" "$PLAN" 2>&1 | tee "$OUT/act1.log"
-          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$OUT/act1.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$OUT/act1.log"; then exit 1; fi
           python3 - <<'PY'
           import json, os
           from pathlib import Path
@@ -94,7 +98,7 @@ jobs:
             "$GODOT" --path . --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 \
             --script res://scripts/dev/demo_readiness_native.gd -- "$OUT/frames" "$ROAD_SEED" 2>&1 | tee "$OUT/native.log"
           grep -Fq 'DEMO_NATIVE_RESULT 67/67 complete=true' "$OUT/native.log"
-          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$OUT/native.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$OUT/native.log"; then exit 1; fi
           python3 - <<'PY'
           import json, os, struct
           from pathlib import Path
@@ -117,7 +121,7 @@ jobs:
           XDG_DATA_HOME="$CONTROL_PROFILE" timeout 240s "$GODOT" --headless --fixed-fps 60 --path . \
             --script res://scripts/dev/act2_campaign_natural_smoke.gd -- "$ROAD_SEED" 2>&1 | tee "$OUT/act2.log"
           grep -Fq 'ACT II natural campaign: 126/126 checks; 0 failures' "$OUT/act2.log"
-          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$OUT/act2.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$OUT/act2.log"; then exit 1; fi
       - name: Keep evidence including failed attempts
         if: always()
         uses: actions/upload-artifact@v4
