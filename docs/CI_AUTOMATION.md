@@ -1,3 +1,64 @@
+# Misdeal — developer tools and CI
+
+[Workflow and script inventory](DEV_TOOL_INVENTORY.md) · [QA Hub](QA_HUB.md) · [GUT](GUT_TESTING.md) · [Licensing](LICENSE_POLICY.md)
+
+## CI layout by purpose
+
+| Lane | Current execution | Evidence and next boundary |
+| --- | --- | --- |
+| Quick checks | [Smart QA](../.github/workflows/godot-pr-smoke.yml) on PR, main push and manual dispatch. The selector verifies its own rules. Non-doc scopes import and check scripts, then run the selected Godot smokes plus established common gates. | Keep this stable job name and check contract. Docs-only scope completes without Godot. Fast currently also runs full GUT and the Batch 03 gate. |
+| Full GUT | Same Smart QA job on every non-doc scope using the entire `tests/unit` directory, with test discovery, count, completion and parse-error checks. D315 also retains its focused suite. | Consider an independently reported GUT job only after matching discovery, thresholds, dependencies, branch checks and failure behavior. |
+| Automated playthroughs | Smart QA runs campaign combat planning, the selected Battle→Reward→Table route and always checks Batch 03 on non-doc changes. Release adds gameplay checkpoints, real XIII progression and separate-process Continue. [Act II natural and save runners](qa/act2_gateway_handoff/CAMPAIGN_SAVE_V4.md) remain usable on demand. | Give deterministic campaign runners a separate label when scheduling is agreed. Keep fixtures, full routes and QA Hub checks distinct. |
+| Visual regressions | Smart QA Visual/Release uses Xvfb and native captures. CI3, CI4 and CI5 remain manually dispatchable. Numbered gates such as D315 keep their specific artifacts and triggers. | Confirm frame lists, runner flags, outputs and artifact consumers before sharing capture jobs. Visual capture establishes technical evidence for its exact run. |
+| Balance research | [D260 diagnostics](../.github/workflows/d260-balance-diagnostics.yml) runs on relevant pushes or by dispatch. [Act I/II combat audit](qa/combat_gameplay_audit_2026-12-02/README.md) and [relic follow-up](qa/relic_build_audit_2026-12-03/README.md) document ad hoc experiments. | Keep seed, checkpoint, policy, mode and full results together. Share infrastructure only after comparing scenario matrices and their assertions. |
+| Licenses and assets | Numbered asset/source checks and the Travel provenance verifiers are in Actions. [License preflight](LICENSE_POLICY.md) is explicit local `--inventory` and `--release`. | Treat the project inventory and distribution rights gates as separate outcomes. Integrating a new license workflow requires checking base history and how to surface the existing release block. |
+
+The lanes describe ownership and execution intent. This pass keeps all 33 workflow files, their job identities, triggers, commands, timeouts, pass/fail expressions and evidence artifacts. No independent job split is required to use the lanes.
+
+## Baseline before changes
+
+Baseline on 3 December 2026 was [`09644e20`](https://github.com/zampolit73/Misdeal/commit/09644e2091bb70f39acb7d3b021a64991654d07a). The [push run](https://github.com/zampolit73/Misdeal/actions/runs/47094624252) passed selector checks in docs-only scope. The previous runtime at [`c8f51160`](https://github.com/zampolit73/Misdeal/commit/c8f5116041317016c5ef0d6684fd56f617f07fa1) is identical for game and test files.
+
+| Baseline Actions run | Observed status |
+| --- | --- |
+| [Smart QA at c8f51160](https://github.com/zampolit73/Misdeal/actions/runs/47088896872) | Import, GUT, selected smokes and visual steps passed. Cinematic Travel Batch 03 failed. |
+| [D291 at c8f51160](https://github.com/zampolit73/Misdeal/actions/runs/47088896948) | Success. |
+| [D262 at c8f51160](https://github.com/zampolit73/Misdeal/actions/runs/47088896938) | Marked-target contract passed. The real Court battle step covering six party/formation cases failed. |
+| [D263](https://github.com/zampolit73/Misdeal/actions/runs/47077822756) · [D265](https://github.com/zampolit73/Misdeal/actions/runs/47077822897) · [D268](https://github.com/zampolit73/Misdeal/actions/runs/47077822789) | Prior main push recorded D263/D265 preview-step failures and a D268 Court battle-contract failure. |
+| [Manual Visual on the baseline](https://github.com/zampolit73/Misdeal/actions/runs/47097669903) | GUT and visual steps before Batch 03 passed. Batch 03 ended with `_check_frame` assertions in `travel_batch03_capture.gd:165`. |
+
+## Old-to-new verification map
+
+| Before | After | Coverage check |
+| --- | --- | --- |
+| 21 equivalent inline installs, three destination directories | One [installer](../scripts/ci/install_godot_linux.sh), called with the previous directory | Same official Linux 4.7.2 archive, SHA-256, download retry options, unzip, chmod and binary name. The existing alias installs in D258/D259 remain separate. |
+| Versions and checks repeated in YAML | The 33 workflow job/trigger contracts remain. Download and extraction lines reduce by 82 net, including the shared helper | Exact workflow diff outside the 21 setup bodies. No change to report formats, gates or executable test invocations. |
+| Travel/arena names in Markdown could promote a docs-only or mixed diff to Release | Smart QA excludes `docs/**/*.md` from the auto release-name heuristic | Comparison over 26,448 single-path/mode combinations. All 45 changed decisions were standalone Markdown auto selections, from Release to docs. Explicit Release, matched runtime paths and non-Markdown fixtures retain their previous selection. Mixed-diff regression checks cover runtime scopes. |
+| Existing Smart QA GUT, native smokes, playthroughs, visual captures, provenance checks and numbered suites | Same suites and steps | Existing selector tests plus two regression cases. No GDScript, scenes, tests/unit, fixtures, QA Hub or assets changed. |
+
+## Verification
+
+- Windows/Godot 4.7.2 at the baseline passed import without parser errors and full GUT with **450/450 tests in 88 scripts** and **102,283 assertions**. Both CI revisions use those same test and runtime files. Selector tests went from 19/19 to 21/21, and Bash syntax passed.
+- The separate Act II save smoke on the unchanged Windows checkout returned **368/369** twice using distinct isolated profiles. The failure is `no relic preserves HP price` in [the Last Deal scenario](../scripts/dev/act2_campaign_save_smoke.gd#L260). This is an existing fixture failure. Its live campaign impact has yet to be checked.
+- Linux Actions verified the shared installer in all three previous destination directories. [D260 on the candidate](https://github.com/zampolit73/Misdeal/actions/runs/47098518949) passed the real combat diagnostics. [D262 on the candidate](https://github.com/zampolit73/Misdeal/actions/runs/47098524291) passed installation, import and the marked-target contract, then failed at the same pre-existing battle step as D262 at c8f51160.
+- The [candidate Visual run](https://github.com/zampolit73/Misdeal/actions/runs/47098512172) passed full GUT, native captures and QA Hub route/profile checks, then reached the same Batch 03 failure as the [baseline Visual run](https://github.com/zampolit73/Misdeal/actions/runs/47097669903). The Release-only steps were compared structurally in this pass. Keep the known failing steps visible.
+- All seven licensing fixture tests passed. The existing Windows checkout preflight reported 37 SHA-256 differences, all attributable to line endings. Every one of those baseline Git blobs matches its registered hash. Strict release also reports the outstanding legacy rights review and missing release evidence. Both preflight commands and their enforcement remain as before.
+
+## Candidates needing evidence or owner review
+
+| Candidate | Why it remains separate | Evidence needed before changing it |
+| --- | --- | --- |
+| D279, D285, D289, D291 and D315 overlapping with Smart QA | Shared smoke scripts, distinct path triggers, timeouts and artifacts. D315 adds 20 native frames and six focused test files. | Reconcile paths, flags, failure behavior, check names, frame lists and artifact consumers. |
+| Court D262/D268 and old Black Lantern jobs | Similar routes appear across pilot and release generations, with distinct formations, rosters, observer/route assertions and presentation fixtures. Several are currently red. | Establish deterministic per-case baseline and map the 6/54-case checks before extraction. Fix legacy failures in their own issue. |
+| CI3/CI4/CI5 and Smart QA captures | Shared renderer/scripts with different input sets, output shapes and publication. | Parameterize a capture runner only after artifact and per-scene parity. Keep the manual entry points until consumers are mapped. |
+| Thirteen unreferenced Travel V5 tools | No incoming static references were found. Most still open real scenes or verify live handoffs. | Inventory manual usage and run on isolated fixtures before regrouping or retirement. [Exact list](DEV_TOOL_INVENTORY.md#review-usage-13). |
+| Asset and licensing scheduling | The existing selector has broader docs/ and text heuristics outside this correction. Smart QA Release is a technical mode. | Inventory test fixtures and encoded text-backed assets, prove routing, then decide where inventory and strict release rights checks belong. Validate license hashes on a checkout preserving Git bytes. |
+
+The [inventory](DEV_TOOL_INVENTORY.md) contains 325 tools and 142 UID sidecars, including specialized and historical entries. Dynamic and off-repository use remains an audit gap. The earlier Windows hardware, teardown, human acceptance and distribution limitations still apply.
+
+<details>
+<summary>Earlier CI1–CI5 and OPT1/OPT4 milestones</summary>
+
 # Misdeal — Cloud Godot QA (CI1)
 
 ## Goal
@@ -84,3 +145,5 @@ Observed [CI5 native **PASS**](https://github.com/zampolit73/Misdeal/actions/run
 **Current PR entrypoint:** `.github/workflows/godot-pr-smoke.yml`, with `scripts/ci/smart_qa_select.py` + pure selector unit tests. It detects changed paths: strictly docs-only skips the Godot runtime; FAST runs imported project and relevant native smoke scripts; VISUAL also takes original renderer screenshot(s) for relevant real scenes; unknown code paths trigger fail-safe full smokes/visual. Manual **RELEASE** runs all eight native tests + five original screen captures + existing CI4/CI5 scripts for 3 actual battles and 75 authored animation poses. The combined RELEASE mode is configured but has not yet been manually exercised as one workflow run. Single PR gate preserves previous workflows CI3/4/5 as **manual dispatch** only, to prevent duplicated PR jobs.
 
 **Developer QA Hub:** open `scenes/dev/qa_hub.tscn` and run F6. Select Game/Cards/Battle/Animation/UI category, select a live scene and press Launch. Original F5 entrypoint unchanged. More instructions: [QA Hub](QA_HUB.md). [Verified native PR test and QA Hub screenshot](https://github.com/zampolit73/Misdeal/actions/runs/39944961444): 8/8 native PASS, 5/5 actual 1280×720 captured frames. No visual-art approval implied.
+
+</details>

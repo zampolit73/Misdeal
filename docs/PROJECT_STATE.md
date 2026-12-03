@@ -17,4 +17,8 @@ Runtime baseline on 3 December 2026: [`c8f51160`](https://github.com/zampolit73/
 ## Presentation and readiness
 
 - Card material C 1.7, common UI in both acts and selected art direction are live. Approved ranged feedback is live in both acts. F6 retains A/B and melee readability variants. Closing Market background motion is a separate F6 pilot. [Design system](DESIGN_SYSTEM.md) · [Combat feedback](qa/combat_readability_pilot/README.md) · [Market](qa/closing_market_motion/README.md).
-- The [F6 QA Hub](QA_HUB.md) isolates checkpoints from the player slot. The relic follow-up recorded 450/450 GUT on its revision. A prior broad smoke failed at the legacy Travel Batch 03 capture; the current runtime baseline has no confirmed rerun here. Human F5, native motion/audio and release rights remain open. See [Roadmap](ROADMAP.md) for current priorities and [archive](archive/README.md) for prior evidence.
+- The [F6 QA Hub](QA_HUB.md) isolates checkpoints from the player slot. Full GUT recorded 450/450 on the Developer Tools baseline. The manual Visual run reproduced the legacy Travel Batch 03 capture failure. Human F5, native motion/audio and release rights remain open. See the [CI baseline](CI_AUTOMATION.md), [Roadmap](ROADMAP.md) and [archive](archive/README.md).
+
+## Developer tools and CI
+
+The 33 workflows are mapped by purpose. Twenty-one share the checksum-verified Godot installer. Smart QA skips the false Release escalation caused by Travel or arena Markdown filenames, retains its runtime gates, and leaves F6 QA Hub and campaign code intact. See the [baseline, comparison and remaining candidates](CI_AUTOMATION.md).

@@ -1,6 +1,8 @@
 # Misdeal — next session
 
-**Next work: Demo Readiness / native critical-path playtest.** Update from `main`, use Godot 4.7.x and record the revision and seed. Start with [Project State](PROJECT_STATE.md) and [Roadmap](ROADMAP.md). The preceding session reorganized docs at runtime baseline `c8f51160`.
+**Next work: Demo Readiness / native critical-path playtest.** Update from `main`, use Godot 4.7.x and record the revision and seed. Start with [Project State](PROJECT_STATE.md) and [Roadmap](ROADMAP.md).
+
+CI Optimization 1.0 documented the developer inventory and consolidated Godot installation. Smart QA still runs the same GUT, smoke, capture and provenance checks for runtime changes. Travel Batch 03, Court and the reproduced Act II save-smoke assertion `no relic preserves HP price` are separate triage work. Check the recorded runs before diagnosing CI or proposing further consolidation. [CI baseline and verification](CI_AUTOMATION.md).
 
 ## First route
 

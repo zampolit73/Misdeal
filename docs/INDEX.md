@@ -24,7 +24,7 @@
 
 ## Verification and distribution
 
-[F6 QA Hub](QA_HUB.md) · [QA reports and capture evidence](qa/) · [GUT](GUT_TESTING.md) · [CI](CI_AUTOMATION.md) · [Windows Git hygiene](LOCAL_GIT_HYGIENE.md) · [licensing](LICENSE_POLICY.md) · [third-party registry](../THIRD_PARTY_ASSETS.json) · [notices](../THIRD_PARTY_NOTICES.md).
+[F6 QA Hub](QA_HUB.md) · [QA reports and capture evidence](qa/) · [GUT](GUT_TESTING.md) · [CI](CI_AUTOMATION.md) · [developer tool inventory](DEV_TOOL_INVENTORY.md) · [Windows Git hygiene](LOCAL_GIT_HYGIENE.md) · [licensing](LICENSE_POLICY.md) · [third-party registry](../THIRD_PARTY_ASSETS.json) · [notices](../THIRD_PARTY_NOTICES.md).
 
 ## History and stable IDs
 

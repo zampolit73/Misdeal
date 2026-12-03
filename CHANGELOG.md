@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Developer Tools & CI Optimization 1.0 · 2026-12-03
+
+- Documented 33 workflows and 325 developer tools with their scene, script, docs and CI relationships.
+- Shared the pinned Linux Godot installer across 21 workflows. Removed false Release selection for Travel and arena Markdown reports while retaining the runtime checks and workflow contracts. [CI comparison and open failures](docs/CI_AUTOMATION.md).
+
 ## Documentation Optimization 1.0 · 2026-12-03
 
 - Shortened onboarding, defined the owning document for each kind of information, and set the next session to native demo-readiness QA.
