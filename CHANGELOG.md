@@ -1,5 +1,11 @@
 # Misdeal — changelog
 
+## Combat Physicality 4.0 · 2026-12-03
+
+- Ground approved authored HIT transforms and interrupt stale ATTACK presentation tweens without changing actual strike resolution; fresh strikes discard stale recoil.
+- Keep Jack’s painted proportions and colors during bite, recoil and death. Show complete six-cel hero/pet death before fade; dead units no longer show active floor rings.
+- Five matched native fixtures, 804 frames per variant: 34/318 → 0/318 nominal ground departures, 74/77 → 0/77 Jack warped transforms, 5170 identical gameplay state records. Full GUT 458/458; no art, balance, layering or QA-only melee pilot changes. [Evidence](docs/qa/anti_slop_combat_physicality/README.md).
+
 ## Combat Animation & Impact 3.0 · 2026-12-03
 
 - Transient damage, heal and status labels use measured stable lanes after persistent captions; dark outline and unchanged semantic colors. Suppress zero-loss wound cues and show positive sub-rounding damage/healing without a false zero.

@@ -4,6 +4,10 @@
 
 CI Optimization 1.0 documented the developer inventory and consolidated Godot installation. Smart QA still runs the same GUT, smoke, capture and provenance checks for runtime changes. Travel Batch 03, Court and the reproduced Act II save-smoke assertion `no relic preserves HP price` are separate triage work. Check the recorded runs before diagnosing CI or proposing further consolidation. [CI baseline and verification](CI_AUTOMATION.md).
 
+## Combat Physicality 4.0 follow-up
+
+Native F6: Last Bell with/without Jack, Two Uniforms, Bone Warden and Gart at 1×. Authored HIT now owns its transform immediately, no vertical kick or stale previous tween; Jack retains painted bite/recoil/death and natural aerial poses. Hero and pet fall sequence plays all six cels before fade, dead identity rings disappear. Inspect the remaining dense silhouette overlap and genuine painted weapon contact; no gameplay or z-order changes, no automatic Knight/Gart melee pilot promotion. The optional native Jack case contains controlled hit/death and both bosses have controlled phase exercises. Next validate F6 actual contact + synced audio, then normal F5. [Evidence, limits and reproduction](qa/anti_slop_combat_physicality/README.md).
+
 ## Combat Animation & Impact 3.0 follow-up
 
 Native F6: inspect Last Bell, Two Uniforms, Bone Warden and Gart at 1×. Damage/healing/status numbers now prefer nearby free lanes, avoid persistent HP/name captions, remain stable in a clear lane and have a dark outline. One transient collision remains in the four-route sample; check target association during clusters on native/small windows. Confirm no false wound reaction at zero loss. Existing approved assets and QA-only melee variants unchanged. The next visual task is a separate contact/weapon/footfall review with real motion and audio (no automatic F6 promotion). [Native comparison](qa/anti_slop_combat_impact/README.md).
