@@ -8,23 +8,23 @@ Next: complete PR83 green CI, then broad native visual matrix/audit and conserva
 
 User requests smooth window entrances, slight card hover lift and pleasant button press feedback. Branch `codex/d417-ui-motion-polish` follows D416/PR85. Adds opt-in presentation helper, smooth/interruptible ClassSelect and Reward hover, gentler Table hover, fade/10px entrance for dossier/Fate/lore, and subtle press/release on primary Table actions and popup/confirm buttons. No gameplay, art, transition/deal/choice timing changes. Opening/closing races guarded.
 
-Local Godot4.7.2 **215/215 GUT**,49 scripts,47,138 assertions; new stress/disabled-button/modal-close checks. Native20fps frame sequence covers real Table hover, press, dossier/Fate/lore; offer IDs unchanged. [QA and native motion review](D417_UI_MOTION_QA.md). Next: CI, then F5 check hover/click/TAB/R/RMB and new-run choice; prior PR83/84/85 remain separately reviewable.
+Local Godot4.7.2 **215/215 GUT**,49 scripts,47,138 assertions; new stress/disabled-button/modal-close checks. Native20fps frame sequence covers real Table hover, press, dossier/Fate/lore; offer IDs unchanged. [QA and native motion review](../../D417_UI_MOTION_QA.md). Next: CI, then F5 check hover/click/TAB/R/RMB and new-run choice; prior PR83/84/85 remain separately reviewable.
 
 ## D416 — remove baked encounter cards from Table background (2026-11-09)
 
 User screenshot shows two obsolete cards visible underneath live offer selection. Root cause: they are painted into `approved_variant_c/table_exact.webp`, not extra gameplay offers. Production Table now loads `assets/pixel/table/d416_clean_center/table_clean.webp`; restores only central tabletop and erases baked cards/Hold/+ labels. Original source retained; all decoded pixels outside Rect(380,316,520,340) match exactly. No gameplay/card/timing changes.
 
-Branch `codex/d416-clean-table-backdrop` follows D415/PR84 to keep the current selection-screen work. Native capture checks exposed tabletop, two offers, hover, choice motion and actual event navigation. SHA256-region regression guards the live asset path and untouched surroundings. Full native Godot4.7.2 GUT212/212,48 scripts,47,116 assertions; D289 Table smoke PASS. [D416 QA and prompt](D416_CLEAN_TABLE_QA.md). Next: CI and player F5 offer selection; no obsolete painted cards should remain behind moving live offers. D415 PR84 and D414 PR83 remain separately reviewable.
+Branch `codex/d416-clean-table-backdrop` follows D415/PR84 to keep the current selection-screen work. Native capture checks exposed tabletop, two offers, hover, choice motion and actual event navigation. SHA256-region regression guards the live asset path and untouched surroundings. Full native Godot4.7.2 GUT212/212,48 scripts,47,116 assertions; D289 Table smoke PASS. [D416 QA and prompt](../../D416_CLEAN_TABLE_QA.md). Next: CI and player F5 offer selection; no obsolete painted cards should remain behind moving live offers. D415 PR84 and D414 PR83 remain separately reviewable.
 
 ## D415 — protagonist choice matches squad dossier (2026-11-09)
 
 User requested the same approved dossier portraits on the protagonist-choice screen and a cohesive UI refresh. Branch `codex/d415-class-select-dossier-art` starts from main after merged PR81/82 (`3c364bb4`). Reuses exact D413 portrait thumbnails and panel artwork: no new character art generated. Dark obsidian cards, bronze dossier border, serif hierarchy, larger portrait windows, persistent selected seal, modest dimming and keyboard hint. Selection/confirmation, source unit stats, solo party and routing remain unchanged.
 
-Local native Godot4.7.2: **211/211 GUT**,47 scripts,47,106 assertions; expanded D282 real choice smoke PASS (exact decoded portraits, hover, persistent selection, arrows, solo confirmation). Five native1280x720 frames include actual confirmed Mage→Table. [D415 QA](D415_CLASS_SELECT_DOSSIER_QA.md). Next: CI/visual review; F6 actual `scenes/class_select/class_select.tscn`, inspect hover and all three choices, use arrows and confirm, verify solo Table entry. D414 dossier refinements remain in independent open [PR83](https://github.com/zampolit73/Misdeal/pull/83), with green CI; D413 dossier and D412 animations are already merged and approved. Older pre-merge/pending notes below are historical.
+Local native Godot4.7.2: **211/211 GUT**,47 scripts,47,106 assertions; expanded D282 real choice smoke PASS (exact decoded portraits, hover, persistent selection, arrows, solo confirmation). Five native1280x720 frames include actual confirmed Mage→Table. [D415 QA](../../D415_CLASS_SELECT_DOSSIER_QA.md). Next: CI/visual review; F6 actual `scenes/class_select/class_select.tscn`, inspect hover and all three choices, use arrows and confirm, verify solo Table entry. D414 dossier refinements remain in independent open [PR83](https://github.com/zampolit73/Misdeal/pull/83), with green CI; D413 dossier and D412 animations are already merged and approved. Older pre-merge/pending notes below are historical.
 
 ## D413 — squad dossier visual upgrade (2026-11-09)
 
-Implemented on `fix/d413-squad-dossier`, stacked on D412 PR81; not merged to main. New portraits match approved D412 figurines, painted obsidian/bronze panel materials, serif type and aligned live stats; development/relic/party logic preserved. Local Godot4.7.2 GUT211/211; existing D285 native dossier smoke PASS. New state-invariance/filled-build/fate/close regressions and native1280x720 portraits captured. F6 `scenes/dev/d413_squad_dossier_preview.tscn`, normal F5 Table→TAB. [Full QA/art provenance](D413_SQUAD_DOSSIER_QA.md). New dossier aesthetic acceptance remains pending.
+Implemented on `fix/d413-squad-dossier`, stacked on D412 PR81; not merged to main. New portraits match approved D412 figurines, painted obsidian/bronze panel materials, serif type and aligned live stats; development/relic/party logic preserved. Local Godot4.7.2 GUT211/211; existing D285 native dossier smoke PASS. New state-invariance/filled-build/fate/close regressions and native1280x720 portraits captured. F6 `scenes/dev/d413_squad_dossier_preview.tscn`, normal F5 Table→TAB. [Full QA/art provenance](../../D413_SQUAD_DOSSIER_QA.md). New dossier aesthetic acceptance remains pending.
 
 ## Editor diagnostics follow-up (2026-11-09)
 
@@ -32,7 +32,7 @@ Implemented on `fix/d413-squad-dossier`, stacked on D412 PR81; not merged to mai
 
 ## D412 — approved full pack integrated in production Battle (2026-11-09)
 
-Player approved quality, scale and all three animations («отлично», then «продолжай»). Production now loads the exact `hero_c3_d412_polish` 75 poses, with a single rollback flag and validated archived C3 fallback. Old D407–D409 single-frame patches do not overwrite new artwork. D404 travelled-distance gait and D405 attack timing remain. Correct source sole Y90, exact accepted preview scaling (Ranger1.40, Knight/Mage1.47), immediate first-target facing. Local Godot4.7.2 **208/208 GUT**, 45 scripts, 47,059 assertions. Actual Court trio win→Reward→Table route PASS; native GPU real Battle captured. No human F5 navigation PASS claimed. See [D412 QA](D412_THREE_HERO_PACK_QA.md). PR81 pending CI/review; no merge to main.
+Player approved quality, scale and all three animations («отлично», then «продолжай»). Production now loads the exact `hero_c3_d412_polish` 75 poses, with a single rollback flag and validated archived C3 fallback. Old D407–D409 single-frame patches do not overwrite new artwork. D404 travelled-distance gait and D405 attack timing remain. Correct source sole Y90, exact accepted preview scaling (Ranger1.40, Knight/Mage1.47), immediate first-target facing. Local Godot4.7.2 **208/208 GUT**, 45 scripts, 47,059 assertions. Actual Court trio win→Reward→Table route PASS; native GPU real Battle captured. No human F5 navigation PASS claimed. See [D412 QA](../../D412_THREE_HERO_PACK_QA.md). PR81 pending CI/review; no merge to main.
 
 ## D412 follow-up — motion accepted, detail and size polish (2026-11-09)
 
@@ -50,7 +50,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [x] Use player Knight-only `1.25` visual factor and health bar y -112..-105; leave Ranger/Mage and mechanics/animated source assets untouched.
 - [x] Adjust live three-hero GUT to demand same painted height class as Mage, not dominant Knight height, while preserving floor sole and role comparisons.
 - [x] [PR #80 merged](https://github.com/zampolit73/Misdeal/pull/80) as `9be4dcb692` after [Godot 4.7.2 CI SUCCESS, 204/204 GUT](https://github.com/zampolit73/Misdeal/actions/runs/42518826899), import and scene smokes passed.
-- [ ] Player F5 review of Knight size and HP/head/feet relative to both other heroes. [QA](D411_KNIGHT_BALANCED_STATURE_QA.md).
+- [ ] Player F5 review of Knight size and HP/head/feet relative to both other heroes. [QA](../../D411_KNIGHT_BALANCED_STATURE_QA.md).
 
 ## D410 — Restore the Knight as the largest live battle hero (2026-11-08)
 
@@ -58,7 +58,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [x] Change only player Knight art multiplier to 1.38 and lift his HP bar; keep visual sole alignment via existing baseline, physics, source art, D404 walk and D405 attack unchanged.
 - [x] Add GUT validating actual C3 opaque idle image heights, all five states, hero art scales, fixed ground feet and no mechanics/UI changes to other roles.
 - [x] [PR #79 merged](https://github.com/zampolit73/Misdeal/pull/79) as `a0f6f865e2` after [Godot 4.7.2 CI SUCCESS, 204/204 GUT](https://github.com/zampolit73/Misdeal/actions/runs/42516842764), import and scene smokes green.
-- [ ] Obtain user native F5 «КОСТЯНОЙ ДОЗОР» acceptance (largest imposing Knight, HP bar clear, feet planted during movement and attack). [QA](D410_KNIGHT_COMBAT_STATURE_QA.md).
+- [ ] Obtain user native F5 «КОСТЯНОЙ ДОЗОР» acceptance (largest imposing Knight, HP bar clear, feet planted during movement and attack). [QA](../../D410_KNIGHT_COMBAT_STATURE_QA.md).
 
 ## D409 — fix Knight C3 forward-hunched WALK artwork (2026-11-08)
 
@@ -280,7 +280,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 
 - [x] Create three **direct pixel-authored** 96×96 C3 stills (Knight/Ranger/male Mage), **lossless** 288×96 alpha WebP; no reduced concept art or old 48px cutout reused.
 - [x] Standalone original-versus-D390 F6 scene on approved Firing Square with shared foot contact, **×1 native** default and optional ×1.3; production BattleUnit untouched.
-- [x] Source-size/alpha/edge/distinctness/Godot floor GUT tests staged, plus precise [D390 artist QA guide](D390_HERO_C3_NATIVE_PIXEL_QA.md).
+- [x] Source-size/alpha/edge/distinctness/Godot floor GUT tests staged, plus precise [D390 artist QA guide](../../D390_HERO_C3_NATIVE_PIXEL_QA.md).
 - [ ] Complete GitHub PR native Godot 4.7 CI, inspect/test actual D390 F6 at 1280×720 with player art verdict; no claim of production art acceptance.
 - [ ] Iterate native 96px artwork if needed for world-consistent materials, weapon legibility and non-cartoon dark fantasy; only after player approval create full 25 genuinely distinct frame atlas per hero.
 - [ ] Keep live sprites, wave combat, UI, XP, sound, XIII unchanged and retain easy art rollback.
@@ -342,12 +342,12 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [ ] F6 assess Knight legs/shield, Ranger bow/feet, Mage staff/grip; reject if dark details vanish.
 - [ ] Produce new independent authored 96×96 key poses and complete 75 unique frames (25 per hero), not cropped/duplicated storyboard cells.
 - [ ] Native CI/art screenshot review + human F6 approval before opt-in battle replacement with rollback.
-- [D387 test guide](D387_HERO_C3_KEYPOSE_QA.md).
+- [D387 test guide](../../D387_HERO_C3_KEYPOSE_QA.md).
 
 ## HERO-C3 — Approved direction / production pending (2026-11-04)
 
 - [x] User compared C1 and C3 combat concepts and chose **C3 — «Тёмный орден»** for all three player heroes.
-- [x] Update [Hero Miniatures Design System](HERO_MINIATURES_DESIGN_SYSTEM.md) and design decision, clearly distinguishing concept image from actual transparent 25-frame sprite atlas.
+- [x] Update [Hero Miniatures Design System](../../HERO_MINIATURES_DESIGN_SYSTEM.md) and design decision, clearly distinguishing concept image from actual transparent 25-frame sprite atlas.
 - [ ] Produce clean standalone transparent C3 key pose for Knight/Ranger/Mage with original body proportions, visible separate boots, correct prop grip, **no environmental backplate or display pedestal**.
 - [ ] Verify native 96px readability in actual Battle scene; original static Knight v4 and animated Ranger/Mage remain production baseline.
 - [ ] Produce full 25 genuinely distinct frames per hero (three 576×480 atlases) in one batch, validate alpha/pivots/leg consistency, preview all states in Godot F6, and only then consider opt-in runtime replacement.
@@ -373,7 +373,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [x] [PR #51](https://github.com/zampolit73/Misdeal/pull/51) merged `76fb0a73`: update the already-approved DS3 lower order description during **wave intermissions only** with nearest-first-target estimates using authentic future enemy floor spawns. Show **left/right** on Firing Square and **archer/infantry** on Iron Wall; re-evaluate during hero dragging, preserve order hover and real tactic selection. No new UI/FX, enemies, waves or combat buffs.
 - [x] Stop overlapping living hero miniatures after separate clamping into the narrow legal wave-intermission placement strip; keep healthy/dead state untouched and only move intersecting survivors.
 - [x] [Godot 4.7.2 CI PASS](https://github.com/zampolit73/Misdeal/actions/runs/41684975966): 144/144 GUT, 6732 asserts, native smokes and actual Firing Square screenshot captured after moving the three real heroes; image inspected for clean spacing and readable two-line label.
-- [ ] User F6 acceptance: `scenes/dev/d383_firing_square_crossfire_playtest.tscn` and D382 Iron Wall, move heroes left/right, verify the predicted first targets switch and order hover remains clear. Fine-tune label only if too small. [Exact checks](D384_WAVE_TACTICAL_BRIEFING_QA.md).
+- [ ] User F6 acceptance: `scenes/dev/d383_firing_square_crossfire_playtest.tscn` and D382 Iron Wall, move heroes left/right, verify the predicted first targets switch and order hover remains clear. Fine-tune label only if too small. [Exact checks](../../D384_WAVE_TACTICAL_BRIEFING_QA.md).
 - [ ] Keep all other fights single-wave and XIII unchanged. D383 native GUT is released but full human solo/duo/trio fairness matrix is still unmeasured.
 
 ## D383 — Shipped to main, awaiting F6 player feedback (2026-11-03)
@@ -386,7 +386,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 ## PROPOSED D383 — Firing Square two-wave crossfire design (2026-11-03)
 
 - [x] User requested designing a distinctive second selective wave arena after positively accepting D382 Iron Wall. Read live Firing Square EncounterData, existing 5 foes (1 Crypt Sentinel, 4 Bone Archers), actual walkable/deployment bounds and tactical orders.
-- [x] [D383 concept proposal](D383_FIRING_SQUARE_WAVE_DESIGN.md) documented: **3 foes** (Sentinel + 2 Archers) in first right-side firing line; one intermission with telegraphed danger; remaining **2 Archers** on **left and right opposite horizontal flanks**, a real reversal of the front rather than D382's upper/lower counterattack. Same 5 foes, same one reward and persistent HP, no new sprites or UI.
+- [x] [D383 concept proposal](../../D383_FIRING_SQUARE_WAVE_DESIGN.md) documented: **3 foes** (Sentinel + 2 Archers) in first right-side firing line; one intermission with telegraphed danger; remaining **2 Archers** on **left and right opposite horizontal flanks**, a real reversal of the front rather than D382's upper/lower counterattack. Same 5 foes, same one reward and persistent HP, no new sprites or UI.
 - [ ] **Design approval pending.** Before implementing, confirm rear-left Archer on real floor (x~115, source y~385) and readable two-direction telegraph are wanted. Do not claim D383 shipped or alter Iron Wall.
 - [ ] After approval implement data-driven per-encounter wave labels (D382 UI dialogue currently hardcodes Iron Wall), scoped F6 solo/duo/trio playtest, floor/facing/AI checks, native Godot GUT and PR CI, only then merge and request user F6 acceptance.
 
@@ -401,7 +401,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 
 - [x] User greenlit trying wave battles on selective arenas, with between-wave unit redeployment. Implement existing **Iron Wall** only as optional `EncounterData.second_wave_*` contract, no global change/no extra card.
 - [x] Split two Crypt Sentinels into Wave I; Wave II upper Bone Archer plus lower Skeleton. After Wave I, only living heroes can drag to legal placement region and change **basic** order. One-use orders are not reissued; existing HP/deaths persist. One true victory/reward/Last Deal after the whole fight.
-- [x] F6 actual production Battle picker: `scenes/dev/d382_iron_wall_wave_playtest.tscn` for solo/duo/trio, 2 authored enemy formations, battle→reward→table. Complete design and QA notes: [D382](D382_IRON_WALL_WAVES_PILOT.md).
+- [x] F6 actual production Battle picker: `scenes/dev/d382_iron_wall_wave_playtest.tscn` for solo/duo/trio, 2 authored enemy formations, battle→reward→table. Complete design and QA notes: [D382](../../D382_IRON_WALL_WAVES_PILOT.md).
 - [x] [PR #49](https://github.com/zampolit73/Misdeal/pull/49) merged `6cf25e09`; [Godot 4.7.2 CI SUCCESS](https://github.com/zampolit73/Misdeal/actions/runs/41602412061): **133/133 real GUT, 6584 assertions**, import/parse, smokes, existing UI captures. Gameplay regression tests cover no premature victory, HP, reordering, second-wave spawn, single reward transition.
 - [ ] **Required human F6**: 1, 2, 3 party members. Do waves make reposition valuable rather than obligatory busywork? Check time to finish, difficulty, HP carryover, one reward/Last Deal. **Do not roll waves out to other encounters yet.**
 - [ ] If F6 approved, consider a second strategically distinct arena later, preserving fast ordinary fights and act XII+XIII. If not, revert Iron Wall's second-wave data only, no global engine rewrite.
@@ -411,13 +411,13 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [x] Reproduce user's 4/12 F5 card-circle screenshot. Root causes: 96%-opaque header over baked sample counters; independently defined real card positions/masks/thread; original bitmap misprints VI as V; new mini titles wrap below parchment; Roman V crowds IV.
 - [x] Keep **approved** `fate_spread_exact.webp` unchanged; central I–XII geometry, correctly sized baked masking, corrected Roman V/VI, opaque compact header, single-line title fit on miniature DS3 cards while XIII keeps original multiline.
 - [x] Add **real Godot capture** of 4- and 8-card Fate Spread scenes to Smart QA + new GUT regressions. [PR #48](https://github.com/zampolit73/Misdeal/pull/48) squash-merged `08ccde4d` after [Godot CI SUCCESS](https://github.com/zampolit73/Misdeal/actions/runs/41593955768): **128/128 GUT, 6529 assertions**, import/smokes/two rendered Fate Spread screenshots PASS.
-- [ ] Player `git pull`, Godot F5 → press `R` at 4 and 8 resolved; confirm no baked ghost counters, V off IV title, VI printed once, card labels inside gold strip, hover/Close/Hold/XIII intact. [QA details](D381_FATE_SPREAD_QA.md).
+- [ ] Player `git pull`, Godot F5 → press `R` at 4 and 8 resolved; confirm no baked ghost counters, V off IV title, VI printed once, card labels inside gold strip, hover/Close/Hold/XIII intact. [QA details](../../D381_FATE_SPREAD_QA.md).
 - [ ] Keep A1M2 memory narrative visual acceptance open; after F5, resume game development with player feedback.
 
 ## RELEASED — Windows Git hygiene helper after A1M2 (2026-11-03)
 
 - [x] Confirm user's A1M2 fast-forward succeeded, but local tracked GUT import and project settings modifications + untracked Godot .import/.uid remain; avoid destructive cleanup.
-- [x] [PR #47](https://github.com/zampolit73/Misdeal/pull/47) merged `2844ec5309faf9207f00b312bfa707806eabe20b`: read-only audit and explicit backup-before-restore of tracked GUT .import only; Godot metadata tracking rules in AGENTS.md and [local guide](LOCAL_GIT_HYGIENE.md).
+- [x] [PR #47](https://github.com/zampolit73/Misdeal/pull/47) merged `2844ec5309faf9207f00b312bfa707806eabe20b`: read-only audit and explicit backup-before-restore of tracked GUT .import only; Godot metadata tracking rules in AGENTS.md and [local guide](../../LOCAL_GIT_HYGIENE.md).
 - [x] [Godot 4.7.2 native CI PASS](https://github.com/zampolit73/Misdeal/actions/runs/41523136441): 124/124 GUT (6475 assertions), import, smoke, screenshots; no gameplay changes.
 - [ ] User Windows PowerShell read-only audit / review exact project.godot and theme changes. Opt-in GUT import restore only after local inspection and backup; **do not ignore `*.uid` or blindly clean `*.import`**.
 - [ ] A1M1/A1M2 live F5 narrative/readability acceptance still pending before further story or XIII expansion.
@@ -427,7 +427,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [x] Player requested more linked Act I events. Implement three run-local first-source memories: hidden rations, southern army march, silenced witnesses, from independent successful decisions/battle wins; old A1M1 clues unchanged.
 - [x] Bone Tax gold costs 20 with ration proof (25 normal); Last Camp healer costs 30 with march route (35 normal); one getter for UI/affordability/payment, no other choices or enemy/battle changes.
 - [x] [PR #46](https://github.com/zampolit73/Misdeal/pull/46) merged `2c12e5cb`, [Godot 4.7.2 CI SUCCESS](https://github.com/zampolit73/Misdeal/actions/runs/41518216229): **124/124 GUT, 6475 assertions**, import, relevant scene smokes and screenshots.
-- [ ] User F5: compare both new price outcomes and contextual prose; assess that Wizard comments remain restrained. [Details](A1M2_CASTLE_MEMORY_EXPANSION.md).
+- [ ] User F5: compare both new price outcomes and contextual prose; assess that Wizard comments remain restrained. [Details](../../A1M2_CASTLE_MEMORY_EXPANSION.md).
 - [ ] Future deeper lore, XIII decisions and cross-run archive require separate design discussion.
 
 ## RELEASED A1M1 — Castle Memory story + mechanical pilot (2026-11-02)
@@ -437,7 +437,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [x] Conditional Blood Ledger Gold price 35 with evidence / 40 baseline using shared UI+transaction getter; Knight/Ranger/Mage text and low-priority Wizard replies.
 - [x] No new cards/encounters/art/sound, no changes to rewards other than 5-gold Ledger cost, hero-party rules, two offers or I–XIII.
 - [x] [PR #45](https://github.com/zampolit73/Misdeal/pull/45) squash-merged `503f21f6609fd57878f8a87d50feead1ea1e3ae2` after [Godot CI SUCCESS](https://github.com/zampolit73/Misdeal/actions/runs/41512223357), **103/103 GUT, 6314 assertions**, import/smokes/1280×720 screenshot capture.
-- [ ] Player F5 story/UX review: see [A1M1 exact scenario checklist](A1M1_CASTLE_MEMORY_IMPLEMENTATION_QA.md), especially role observations, found-order proof, 35/40 Ledger card and no text overflow.
+- [ ] Player F5 story/UX review: see [A1M1 exact scenario checklist](../../A1M1_CASTLE_MEMORY_IMPLEMENTATION_QA.md), especially role observations, found-order proof, 35/40 Ledger card and no text overflow.
 - [ ] If pilot is artistically successful, discuss additional cards or the XIII choice **separately**, without prematurely changing the canonical ending.
 
 ## D380 — polish Reward modifier fitting after mixed-party F5 review (2026-10-31)
@@ -464,7 +464,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [ ] Only after source identification, propose focused adjustment for user approval in F5. Do not resurrect repetitive Castle/Courtyard/Ossuary WAVs.
 - [ ] A1P3 real human full 12+XIII and separate RELEASE authored battle/animation matrix.
 
-[Next-chat context](D378_NEW_CHAT_HANDOFF.md).
+[Next-chat context](../../D378_NEW_CHAT_HANDOFF.md).
 
 ## ACTIVE AFTER D374 RELEASE — restore focus before redesign (2026-10-29)
 
@@ -473,7 +473,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [ ] Only after confirming the quiet baseline, sketch **a few brief event-bound audio accents** in isolation and let user choose without affecting the game by default; no new endless recordings, white noise or unapproved soundtrack.
 - [ ] A1P3 complete human 12+XIII Act I run and separate full authored RELEASE battle/animation matrix.
 
-[Current handoff](D376_NEW_CHAT_HANDOFF.md).
+[Current handoff](../../D376_NEW_CHAT_HANDOFF.md).
 
 ## ACTIVE 2026-10-29 — D374 remove rejected location ambience from gameplay
 
@@ -483,7 +483,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [ ] Redesign atmosphere **after confirming quiet baseline**, using 2–3 separately presented *short, contextual, meaningful* non-looping alternatives for explicit user selection; silence is acceptable. Do not ship ambient beds on speculation or add unrequested music.
 - [ ] A1P3 human 12+XIII run and independent full RELEASE battle/animation matrix after approved audio direction.
 
-[Sound-design correction](D374_SILENT_FIRST_AUDIO.md).
+[Sound-design correction](../../D374_SILENT_FIRST_AUDIO.md).
 
 ## ACTIVE AFTER D373 SHIPPED — human sound taste gate (2026-10-29)
 
@@ -492,7 +492,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [ ] If recorded door sounds too household-like or bone rattle too mechanical, source *different actual recorded material* rather than synthesizing noise; preserve CC attribution and Court.
 - [ ] Once approved, F5 real table / courtyard battle / ossuary/boss and B Oak/D368 mix validation; still separately complete human A1P3 12+XIII and independent RELEASE battle/animation matrix.
 
-[Latest handoff](D374_NEW_CHAT_HANDOFF.md).
+[Latest handoff](../../D374_NEW_CHAT_HANDOFF.md).
 
 ## ACTIVE — D373 Castle/Ossuary real recorded Foley pilot (2026-10-29)
 
@@ -500,7 +500,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [ ] Finish D373 F6 preview version, provenance GUT, Godot CI, merge only after technical pass. Subjective realism/timbre still open; user full 16s F6 Castle + Ossuary versus unmodified Courtyard.
 - [ ] Final ear approval, actual F5 mix, A1P3 human full Act I 12+XIII and independent RELEASE authored matrix.
 
-[Provenance](D373_RECORDED_FOLEY_CREDITS.md).
+[Provenance](../../D373_RECORDED_FOLEY_CREDITS.md).
 
 ## ACTIVE 2026-10-29 — D372 shipped; player acoustic review next
 
@@ -509,7 +509,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [ ] If still artificial, prioritize properly licensed/recorded acoustic Foley; do not endlessly amplify noise or add music without approval. F5 live table / Firing Square / ossuary relative mix after F6.
 - [ ] A1P3 actual 12+XIII full player run and separately dispatched full RELEASE authored battle/animation matrix.
 
-[Current continuation](D373_NEW_CHAT_HANDOFF.md).
+[Current continuation](../../D373_NEW_CHAT_HANDOFF.md).
 
 ## ACTIVE — D372 replace noise with sparse sound events (2026-10-29)
 
@@ -517,7 +517,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [ ] **Godot 4.7.2 native CI before merge;** then F6 human full 16s ×3, verify isolated events rather than hiss. Player may reasonably reject still-synthetic timbre.
 - [ ] After acoustic sign-off, F5 battle/table subjective check and A1P3 full human Act I 12+XIII and separate RELEASE matrix.
 
-[D372 design](D372_SPATIAL_AUDIO_SCENES.md).
+[D372 design](../../D372_SPATIAL_AUDIO_SCENES.md).
 
 ## ACTIVE AFTER D371 — verify local code and sound output (2026-10-29)
 
@@ -526,7 +526,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [ ] Real F5 sound/mix acceptance pending. Preserve B Oak and D368 combat and avoid starting soundtrack/visual redesign until the audibility issue is understood.
 - [ ] Independently full A1P3 12+XIII and RELEASE authored combat/animation matrix.
 
-[New-chat handoff](D372_NEW_CHAT_HANDOFF.md).
+[New-chat handoff](../../D372_NEW_CHAT_HANDOFF.md).
 
 ## ACTIVE AFTER D370 — verify sound on actual device (2026-10-28)
 
@@ -535,7 +535,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [ ] F5 normal table / outdoor fight / ossuary, compare to B Oak and D368 combat; confirm human listening, not only CI.
 - [ ] A1P3 full human 12 Fate resolutions + XIII and independent RELEASE combat/animation matrix.
 
-[Continuation](D371_NEW_CHAT_HANDOFF.md).
+[Continuation](../../D371_NEW_CHAT_HANDOFF.md).
 
 ## ACTIVE AFTER D369 RELEASE — sound listening and full Act I QA (2026-10-28)
 
@@ -545,7 +545,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [ ] Independently perform full A1P3 F5 12 resolutions + XIII and the authored RELEASE combat/animation matrix (CI PR smoke does not satisfy these).
 - [ ] No new soundtrack/music is approved or queued by default.
 
-[Current continuation](D370_NEW_CHAT_HANDOFF.md). Earlier candidate entries are historical.
+[Current continuation](../../D370_NEW_CHAT_HANDOFF.md). Earlier candidate entries are historical.
 
 ## ACTIVE 2026-10-28 — D369 atmospheric audio
 
@@ -554,7 +554,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [ ] Local `git pull`, F6 `scenes/dev/d369_ambience_audition.tscn`, F5 table / Firing Square / ossuary battle. Listen for loop seams, mix masking, ambient fatigue; keep table Oak B intact.
 - [ ] Finish player D368 combat/ Oak live-table sound QA, A1P3 full 12+XIII run and standalone RELEASE battle/animation matrix.
 
-[Full notes](D369_AMBIENCE_PILOT.md).
+[Full notes](../../D369_AMBIENCE_PILOT.md).
 
 ## ACTIVE 2026-10-28 — D368 merged, audio listening next
 
@@ -563,7 +563,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [ ] D369 understated castle/courtyard/ossuary ambience after ear check, no constant score.
 - [ ] Full human 12+XIII A1P3 and independently dispatched RELEASE combat/animation matrix.
 
-[Current handoff](D369_NEW_CHAT_HANDOFF.md). Older `candidate` headings below are historical.
+[Current handoff](../../D369_NEW_CHAT_HANDOFF.md). Older `candidate` headings below are historical.
 
 ## LATEST 2026-10-28 — D368 battle sound pilot
 
@@ -572,11 +572,11 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [ ] After real ear approval, D369 low castle/courtyard/ossuary ambience and optional crossfade; no mandatory score.
 - [ ] A1P3 human 12+XIII full playthrough and independent RELEASE animation/battle matrix remain open.
 
-[D368 package detail](D368_COMBAT_FOLEY.md). B — Oak already shipped, unchanged. D365 battle visual declutter remains locked.
+[D368 package detail](../../D368_COMBAT_FOLEY.md). B — Oak already shipped, unchanged. D365 battle visual declutter remains locked.
 
 ## LATEST 2026-10-28 — Definitive Audio 1 handoff
 
-[Current concise handoff](D368_NEW_CHAT_HANDOFF.md). **B — Oak already selected and live in main** via [PR #32](https://github.com/zampolit73/Misdeal/pull/32) `6d39c4e`, [CI success 60/60](https://github.com/zampolit73/Misdeal/actions/runs/40532236638). F5 live audio mix check pending. Next **D368** dry combat sound pilot then **D369** restrained ambient audio. Fate Spread untouched; D365 quiet-combat visual rule locked. Older notes below are historical.
+[Current concise handoff](../../D368_NEW_CHAT_HANDOFF.md). **B — Oak already selected and live in main** via [PR #32](https://github.com/zampolit73/Misdeal/pull/32) `6d39c4e`, [CI success 60/60](https://github.com/zampolit73/Misdeal/actions/runs/40532236638). F5 live audio mix check pending. Next **D368** dry combat sound pilot then **D369** restrained ambient audio. Fate Spread untouched; D365 quiet-combat visual rule locked. Older notes below are historical.
 
 ## ACTIVE NEXT — D367B released; F5 ear check then D368 (2026-10-27)
 
@@ -587,7 +587,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [ ] D369 restrained ambience; no constant score.
 - [ ] A1P3 human I–XII+XIII and independent RELEASE animation/battle matrix.
 
-[Implementation and check notes](D367B_OAK_TABLE_RELEASE.md). Earlier D367B pending-release entries are dated history.
+[Implementation and check notes](../../D367B_OAK_TABLE_RELEASE.md). Earlier D367B pending-release entries are dated history.
 
 ## ACTIVE — D367B approved Oak sound and live table pack (2026-10-27)
 
@@ -597,7 +597,7 @@ Player explicitly accepts all three animations. Preserve poses, order and timing
 - [ ] D368 sparse battle foley, then D369 subtle ambience (no always-on score).
 - [ ] Independent A1P3 human 12+XIII, authored RELEASE combat/animation matrix.
 
-Full current scope: [D367B_OAK_TABLE_RELEASE.md](D367B_OAK_TABLE_RELEASE.md). Earlier D367 A/B/C selection requests below are historical.
+Full current scope: [D367B_OAK_TABLE_RELEASE.md](../../D367B_OAK_TABLE_RELEASE.md). Earlier D367 A/B/C selection requests below are historical.
 
 ## ACTIVE NEXT STEP — D367 audio audition and sound-selection gate (2026-10-27)
 
@@ -606,7 +606,7 @@ Full current scope: [D367B_OAK_TABLE_RELEASE.md](D367B_OAK_TABLE_RELEASE.md). Ea
 - [ ] Only after approval, implement live D367 full table SFX, then D368 battle sounds and D369 gentle ambience, preserving D365 visual quietness.
 - [ ] Human F5 12+XIII and separate RELEASE battle/animation matrix remain unfinished.
 
-Current full handoff: [D367_NEW_CHAT_HANDOFF.md](D367_NEW_CHAT_HANDOFF.md). Dated roadmap entries below are historical.
+Current full handoff: [D367_NEW_CHAT_HANDOFF.md](../../D367_NEW_CHAT_HANDOFF.md). Dated roadmap entries below are historical.
 
 ## D366–D369 — Audio 1 status after PR #31 (2026-10-27)
 
@@ -671,7 +671,7 @@ Current full handoff: [D367_NEW_CHAT_HANDOFF.md](D367_NEW_CHAT_HANDOFF.md). Date
 - [ ] Final PR #28 post-documentation CI and merge to main.
 - [ ] Separate manual RELEASE workflow (battle/animation matrix): not yet observed.
 - [ ] Human F6 gallery visual review, then **F5 Knight** full I–XII + XIII through RunEnd, real combat and reward choices, report friction points.
-- [ ] If practical, separate real defeat / one Last Deal and organic duo/trio recruitment runs. See [D361_ACT1_FINAL_QA.md](D361_ACT1_FINAL_QA.md).
+- [ ] If practical, separate real defeat / one Last Deal and organic duo/trio recruitment runs. See [D361_ACT1_FINAL_QA.md](../../D361_ACT1_FINAL_QA.md).
 
 
 ## D360 — FINISHED approved card-art passes (2026-10-27)
@@ -905,7 +905,7 @@ Current full handoff: [D367_NEW_CHAT_HANDOFF.md](D367_NEW_CHAT_HANDOFF.md). Date
 - [x] Add **five real Godot GUT scene-handoff tests** (event resolution/next deal, selected-encounter battle victory and tier-major upgrade/loot, XII→XIII→RunEnd, defeat→Last Deal refusal→RunEnd, chained-prisoner recruitment/scar). Combat outcomes are injected at production Battle result handlers; this is NOT a win-rate/balance test.
 - [x] Use first failing native PR run to diagnose 11 existing opposing-anchor/size warnings from Battle DS3 relief decorations; remove redundant explicit size writes rather than hiding Godot warnings. Preserve approved painted assets and live controls.
 - [x] Verify [A1P3 PR #13](https://github.com/zampolit73/Misdeal/pull/13) on its final head: [48/48 native GUT PASS, 5,860 assertions and eight Godot smoke tests PASS](https://github.com/zampolit73/Misdeal/actions/runs/39964999071); merged to `main` as `f30e008`. (No new visual capture on this FAST CI run.)
-- [ ] **Real human F5 12+XIII playthrough** as Knight, plus defeat/Last Deal and optional companion duo/trio when organically available; [local playtest checklist](A1P3_LOCAL_PLAYTEST.md). Get specific evidence on reward clarity, event choice consequences, encounter rhythm, boss phase/ending. Do not mark this as completed by automated tests.
+- [ ] **Real human F5 12+XIII playthrough** as Knight, plus defeat/Last Deal and optional companion duo/trio when organically available; [local playtest checklist](../../A1P3_LOCAL_PLAYTEST.md). Get specific evidence on reward clarity, event choice consequences, encounter rhythm, boss phase/ending. Do not mark this as completed by automated tests.
 
 ## A1P2 — Act I 12+XIII progression audit and mandatory combat integrity (2026-10-23)
 
@@ -1457,7 +1457,7 @@ Current full handoff: [D367_NEW_CHAT_HANDOFF.md](D367_NEW_CHAT_HANDOFF.md). Date
 - [x] Extract four independent real pixel-art painted fragments (banner, medallion, candlesticks, red ribbon), with transparent masks and **no baked label, stats, fake Button or actor**.
 - [x] Save exact binary assets as a 10,084-byte text-backed WebP pack + GDScript decoder and cache in `main`; preserved D298 fallback SVGs.
 - [x] Replace overlapping D298 vector ornaments with only D299 source-paint children, keep four other D298 empty panel/final pieces, preserve all click and unit/arena geometry.
-- [x] Expand native Battle regression for source texture decode, no doubled heraldry, and mouse-ignoring overlays; record exact source metadata in [D299 doc](D299_REFERENCE_ART_IMPLEMENTATION.md).
+- [x] Expand native Battle regression for source texture decode, no doubled heraldry, and mouse-ignoring overlays; record exact source metadata in [D299 doc](../../D299_REFERENCE_ART_IMPLEMENTATION.md).
 - [ ] **Confirm native Godot 4.7.2 workflow PASS**; only structural/source integrity currently verified.
 - [ ] User `git pull`, open `Могильный перекрёсток`, visually assess source art overlap/legibility and click Hunt, Formation, Fight. D299 NOT yet artistically approved.
 
@@ -1505,7 +1505,7 @@ Current full handoff: [D367_NEW_CHAT_HANDOFF.md](D367_NEW_CHAT_HANDOFF.md). Date
 
 ## D294 — Handoff checkpoint for next chat (2026-10-20)
 
-- [x] Preserve the complete DS3/D293 session context in [D294_NEW_CHAT_HANDOFF.md](D294_NEW_CHAT_HANDOFF.md); primary full-project DS2 rollback branch untouched.
+- [x] Preserve the complete DS3/D293 session context in [D294_NEW_CHAT_HANDOFF.md](../../D294_NEW_CHAT_HANDOFF.md); primary full-project DS2 rollback branch untouched.
 - [x] D293 real Battle native Godot smoke PASS: [run 39399922113](https://github.com/zampolit73/Misdeal/actions/runs/39399922113).
 - [ ] **Next:** user runs `git pull`, supplies real D293 Battle preparation screenshot. D292 screenshot was rejected; new D293 visual is still unapproved.
 - [ ] Check legibility, inset-to-text stacking, ruby Fight and tactic states before further changes or reward/shop DS3 rollout.
@@ -1631,7 +1631,7 @@ User chose the understated three-card concept matching existing D278 tabletop co
 
 - [x] Approve hero sacrificed castle to save country but sent truthful no-relief order.
 - [x] Approve **Chancellor forged letter; Commandant later learned truth and continued lying; Commandant = Bone Warden XIII**.
-- [x] Author 20-day siege chronology, 12 draft letters, 39/39 current-card clue hooks and conditional XIII scene draft in [story bible](ACT1_PROMISED_DAWN_STORY_BIBLE.md).
+- [x] Author 20-day siege chronology, 12 draft letters, 39/39 current-card clue hooks and conditional XIII scene draft in [story bible](../../ACT1_PROMISED_DAWN_STORY_BIBLE.md).
 - [ ] Settle specifics left open: actual origin/price of undead oath, Wizard relationship to events, name/localization details and finale consequence balance.
 - [ ] Implement minimal tactile DS2 table slice: inspect two dispatches, compare two seals, log evidence and show one consequential Wizard response; test native Godot before broad rollout.
 - [ ] Extend short optional clues across multiple cards/tiers, preserving random 12+XIII and existing event decisions; add QA seeded runs with sufficient/insufficient clue cases.
@@ -1647,7 +1647,7 @@ User chose the understated three-card concept matching existing D278 tabletop co
 - [ ] Design first tactile tabletop investigation vertical slice (inspect letter, compare two seals, reveal consequential option) without bloating UI or requiring extra clicking on every deal.
 - [ ] Plan XIII Warden revelation and final castle-vs-country choice after user approves detailed narrative; only then modify actual story/card events and test normal Godot gameplay.
 
-Detailed non-code brief: [ACT1_SIEGE_MYSTERY_DIRECTION.md](ACT1_SIEGE_MYSTERY_DIRECTION.md). Act I currently 39/45; code and gameplay unchanged.
+Detailed non-code brief: [ACT1_SIEGE_MYSTERY_DIRECTION.md](../../ACT1_SIEGE_MYSTERY_DIRECTION.md). Act I currently 39/45; code and gameplay unchanged.
 
 ## D278 — Native screenshot review (2026-10-19)
 
@@ -1691,12 +1691,12 @@ User requested immediate implementation after visually verifying D276 two-card +
 - [x] **#39 released**: target_path connected; `RunState.ACT1_CARD_IDS` now **39/45**, no Fate Spread / party / balance rewrite.
 - [x] [Godot 4.7.2 actual ordinary dealt #39 → Court 4 originals + red verdict + D271 → Reward → Table PASS](https://github.com/zampolit73/Misdeal/actions/runs/39264156351); 6 real Party/Formation boot cases and 54/54 functional cases green. [Original SHA/native rich gallery CI PASS](https://github.com/zampolit73/Misdeal/actions/runs/39264427458).
 - [ ] Future QA if gameplay video demonstrates Bailiff death/grip or foot defects: one bundled targeted fix, preserve original D267 identity. Not a reason to call technical release unverified.
-- [ ] **D274:** plan next #40 based on original enemy identities/mechanic and D168 2–3 genuinely rendered *card illustration* choices before final artwork selection. No unapproved underlying redesign. [Current handoff](D273_NEW_CHAT_HANDOFF.md).
+- [ ] **D274:** plan next #40 based on original enemy identities/mechanic and D168 2–3 genuinely rendered *card illustration* choices before final artwork selection. No unapproved underlying redesign. [Current handoff](../../D273_NEW_CHAT_HANDOFF.md).
 
 
 ## D271 — ACTUAL PAINTED COURT IN MAIN; Godot native PASS, artistic user verdict next
 
-The previously rejected D270 SVG has been replaced in real **Court-only** QA Battle by the genuine full-resolution painted D271 WebP b64 (1280×720; SHA256 `1eb45164d9c7418fb9c459d18c0640935452266aeecbb04d1e9d7bd527af8784`). [Godot 4.7.2 full D271 CI PASS](https://github.com/zampolit73/Misdeal/actions/runs/39261648732): source bytes, 1280×720 texture, F6 **B** D265/D271 comparison, **L/G**, six real Battle setups, 54/54 Court BattleUnit simulations and QA-only Fight→Reward→Table. The old "not transferred" D271 notes below are HISTORICAL/SUPERSEDED. Need native visual acceptance from user, then rich D267 ×1 animation review/27 flags, then separate #39 ordinary-deal release. Card #39 still UNRELEASED, 38/45, D261/D264/#38/KARAMBA73 unchanged. [D271 verified report](D271_PAINTED_COURT_NATIVE_PASS.md).
+The previously rejected D270 SVG has been replaced in real **Court-only** QA Battle by the genuine full-resolution painted D271 WebP b64 (1280×720; SHA256 `1eb45164d9c7418fb9c459d18c0640935452266aeecbb04d1e9d7bd527af8784`). [Godot 4.7.2 full D271 CI PASS](https://github.com/zampolit73/Misdeal/actions/runs/39261648732): source bytes, 1280×720 texture, F6 **B** D265/D271 comparison, **L/G**, six real Battle setups, 54/54 Court BattleUnit simulations and QA-only Fight→Reward→Table. The old "not transferred" D271 notes below are HISTORICAL/SUPERSEDED. Need native visual acceptance from user, then rich D267 ×1 animation review/27 flags, then separate #39 ordinary-deal release. Card #39 still UNRELEASED, 38/45, D261/D264/#38/KARAMBA73 unchanged. [D271 verified report](../../D271_PAINTED_COURT_NATIVE_PASS.md).
 
 
 ## D271 — Court D270 SVG was rejected as placeholder; painterly arena restoration
@@ -1715,7 +1715,7 @@ The previously rejected D270 SVG has been replaced in real **Court-only** QA Bat
 - [x] [Godot 4.7.2 native D270 CI SUCCESS](https://github.com/zampolit73/Misdeal/actions/runs/39255650012): new art, six real boots, 54 Court `BattleUnit` cases and direct unreleased QA Fight→Reward→Table.
 - [ ] User-native **art quality** verdict at ×1 (B toggles D265 vs D270): SVG currently candidate, **not accepted painterly final**, preserve DS2 / D261 original style and D264 lower floor.
 - [ ] Full D267 original rich sprite motion ×1 review/27 source-edge flags, fix only real Bailiff death or grip issues as a batch.
-- [ ] Export final user-accepted arena safely and rerun native smoke, then separate #39 **ordinary dealt** release to 39/45. **Currently 38/45**. [D270 handoff](D270_NEW_CHAT_HANDOFF.md).
+- [ ] Export final user-accepted arena safely and rerun native smoke, then separate #39 **ordinary dealt** release to 39/45. **Currently 38/45**. [D270 handoff](../../D270_NEW_CHAT_HANDOFF.md).
 
 
 ## D269 — Court upper-scene local atmosphere verified; full illustrated arena next
@@ -1725,7 +1725,7 @@ The previously rejected D270 SVG has been replaced in real **Court-only** QA Bat
 - [x] [Official Godot 4.7.2 native CI PASS](https://github.com/zampolit73/Misdeal/actions/runs/39252464563) incl. new D269 L/G checks, six Court Battle startups, 54 functional balance fights and true *direct-QA* Reward→Table.
 - [ ] **Next art production:** actor-free **genuinely rich Court arena** (replace D265 temporary schematic) tied to D261 second selected card atmosphere; lower D264 floor unchanged, no painted characters/UI.
 - [ ] Native ×1 visual review D267 all 75 poses and 27 source-edge flags; grouped repairs only for visibly broken frames.
-- [ ] Final bitmap/native 1280×720 screenshot and route QA, then distinct gated #39 release and ordinary dealt-card test. **38/45 live now.** [Current handoff](D269_NEW_CHAT_HANDOFF.md).
+- [ ] Final bitmap/native 1280×720 screenshot and route QA, then distinct gated #39 release and ordinary dealt-card test. **38/45 live now.** [Current handoff](../../D269_NEW_CHAT_HANDOFF.md).
 
 
 ## D268 — Court functional QA verified; ONLY art and release gates left for #39
@@ -1733,10 +1733,10 @@ The previously rejected D270 SVG has been replaced in real **Court-only** QA Bat
 - [x] Character-free QA Court arena integrated into actual Battle, correct D264 lower combat floor, removed unrelated Crypt effects; final painted backdrop NOT finished.
 - [x] Real Court F6 1/2/3 hero × two-formation launcher, plus D267 rich animation F6 pause/frame-step/27-warning navigator.
 - [x] 54 original Court BattleUnit matrix, six real Court Battle startup checks, and direct unreleased Battle→Reward→Table test: [official Godot 4.7.2 CI SUCCESS](https://github.com/zampolit73/Misdeal/actions/runs/39249979969).
-- [x] Court-only measured balance pass: **54/54 wins, 0 timeouts**, mean remaining HP **83.84% / 75.54% / 80.16%** solo/duo/trio, 2 individual trio casualties. Marked hero held by Bailiffs for all 7,694 live active samples, 0 artificial redirect needed. [Full data](D268_NATIVE_COURT_BALANCE_AND_ROUTE_PASS.md).
+- [x] Court-only measured balance pass: **54/54 wins, 0 timeouts**, mean remaining HP **83.84% / 75.54% / 80.16%** solo/duo/trio, 2 individual trio casualties. Marked hero held by Bailiffs for all 7,694 live active samples, 0 artificial redirect needed. [Full data](../../D268_NATIVE_COURT_BALANCE_AND_ROUTE_PASS.md).
 - [ ] One genuine x1/x2 visual QA for all 75 original D267 sprite poses, inspect 27 source-edge warnings and repair actual defects, especially Bailiff death/halberd/shield.
 - [ ] Finished richly illustrated **actor-free** tribunal replacing still-schematic D265 QA background, preserve bottom floor screen x40–1268/y532–710.
-- [ ] Then final art-enabled native QA and separate intentional release card #39 to 39/45, including ordinary dealt-card smoke. **Currently 38/45 live, card #39 target_path empty**. [Current handoff](D268_NEW_CHAT_HANDOFF.md).
+- [ ] Then final art-enabled native QA and separate intentional release card #39 to 39/45, including ordinary dealt-card smoke. **Currently 38/45 live, card #39 target_path empty**. [Current handoff](../../D268_NEW_CHAT_HANDOFF.md).
 
 ## D267 — Approved PNG import and rich 75-frame recovery DONE; user F6/release gates open
 
@@ -1807,7 +1807,7 @@ The previously rejected D270 SVG has been replaced in real **Court-only** QA Bat
 ## D261 — HISTORICAL: 3-way concept and pre-art review stage
 
 - [x] Review latest `main`: Act1 **38/45** after released #38; DS2, Fate Spread, original new-enemy D143 and scene-first art D167/D168 rules remain.
-- [x] Draft **three distinct next-card directions** in [D261 options](D261_CARD39_CONCEPT_OPTIONS.md): A mute skeletal court with encounter-local marked target; B haunted memorial garden with finite defensive ward; C stranger's epitaph choice event.
+- [x] Draft **three distinct next-card directions** in [D261 options](../../D261_CARD39_CONCEPT_OPTIONS.md): A mute skeletal court with encounter-local marked target; B haunted memorial garden with finite defensive ward; C stranger's epitaph choice event.
 - [ ] **NEXT user selects A/B/C** (recommend A); no assumption that `«все ок»` picked a design.
 - [ ] Show 3 actually rendered, non-repetitive art options under D168 for selected direction; wait for explicit choice before committing selected source image.
 - [ ] Combat A/B requires 3 completely new original enemy roles, full 25-cel animation packets, novel localized mechanic and original arena, native solo/duo/trio balance and real Battle→Reward→Table; event C requires approved actual event choices and normal route validation.
@@ -2002,7 +2002,7 @@ Updated: 2026-10-19 (D260 #38 released 38/45, release route and balance CI PASS;
 ## D238 CURRENT — produce FULL 25-cel Sentinel animation before next user QA
 
 - [x] **Workflow approved by user**: no more piecemeal idle/walk/attack/death proposals and screenshots; one full game-ready 25-frame delivery per character, one F6 QA when complete. New rule permanently added to `AGENTS.md` / `docs/DECISIONS.md`.
-- [x] **New-chat handoff archived:** [`docs/D238_BATCH_ANIMATION_NEXT_CHAT.md`](D238_BATCH_ANIMATION_NEXT_CHAT.md) captures accepted D234/D235/D236R, exact QA asset paths, five-role #38 scope, production status, and immediate one-pack task.
+- [x] **New-chat handoff archived:** [`docs/D238_BATCH_ANIMATION_NEXT_CHAT.md`](../../D238_BATCH_ANIMATION_NEXT_CHAT.md) captures accepted D234/D235/D236R, exact QA asset paths, five-role #38 scope, production status, and immediate one-pack task.
 - [ ] **ONE complete rich Road Sentinel atlas:** idle4 + **approved D236R walk6** + original spear-thrust attack6 + hit3 + death6, with 5 unused alpha-clear slots, correct wrist-held D234 lantern, rich D235 outfit, full-scale x1 readability and grounded movement. Rework source frame-by-frame internally until look/motion passes; don't swap in procedural D229 art or fake cropped imagegen animation sheets.
 - [ ] **ONE integrated native F6 QA** displaying all five animation states and both directions at x1/x3 on D209; after that, directly fix reported issues and update production art. Do not demand five separate user checkpoints.
 - [ ] Repeat complete-25 approach for remaining Lantern Bearer, Oil Acolyte, Extinguished Guide and Lantern Archer; only after the cast, actual #38 combat/lighting/reward/matrix/release. Regular card pool 37/45.
