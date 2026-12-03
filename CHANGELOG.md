@@ -1,3 +1,8 @@
+## 2026-12-03 — Arena scale pass
+
+- Refine formations near the painted stage/cover in Theatre, Firing Square and Court. Separate the shared Ossuary foreground only in Ossuary Gate and Death Wager.
+- Redraw only the road surface at Convoy in the Ditch; original cart, skyline, combat bounds and unit scale remain. No changes to turn/timing rules, resources or saves.
+
 ## 2026-12-03 — Closing Market motion pilot (Act II QA)
 
 - Use the existing market painting for a one-shot staggered shutter close and two anchored cloth loops. Dampen wind during combat; keep the floor and the original wave screen static relative to their existing behavior.

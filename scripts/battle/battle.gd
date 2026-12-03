@@ -526,6 +526,15 @@ func _get_party_spawn_positions() -> Array[Vector2]:
 	# reprojected onto the walkable floor in _spawn_unit. Wider staggering
 	# prevents the enlarged pixel-art silhouettes from merging at 1280x720.
 	match encounter.encounter_id:
+		"threadbare_theatre":
+			# Keep the first actor in front of open stage, not on the painted ladder.
+			match RunState.get_party_size():
+				1:
+					return [Vector2(300, 245)]
+				2:
+					return [Vector2(255, 240), Vector2(435, 340)]
+				_:
+					return [Vector2(255, 240), Vector2(335, 280), Vector2(490, 370)]
 		"gallows_volley", "grave_crossfire", "firing_square":
 			match RunState.get_party_size():
 				1:
@@ -635,7 +644,7 @@ func _spawn_unit(
 ) -> void:
 	var unit := UNIT_SCENE.instantiate() as BattleUnit
 	unit.use_polished_enemy_art = use_polished_enemy_art
-	unit.configure(data, team, _project_spawn_on_floor(spawn_position), name_override)
+	unit.configure(data, team, _project_spawn_on_floor(spawn_position, team), name_override)
 	unit.set_arena_presentation(encounter.arena_id)
 
 	if team == 0 and unit.visual_role != "jack":
@@ -691,17 +700,15 @@ func _archive_enemy_roster() -> void:
 			ids.append(unit.unit_data.resource_path.get_file().get_basename())
 	ARCHIVE.instance().record_enemies(ids, preload("res://scripts/memory/memory_profile.gd").instance().run_uid)
 
-func _project_spawn_on_floor(source_position: Vector2) -> Vector2:
+func _project_spawn_on_floor(source_position: Vector2, team: int = -1) -> Vector2:
 	# Encounter Resources authored for the older high/back-wall planes keep
 	# their order and horizontal strategy. Only remap depth into walkable stone.
 	var bounds := _get_combat_bounds()
 	var depth := clampf((source_position.y - 130.0) / 275.0, 0.0, 1.0)
 	if encounter != null and encounter.encounter_id == "court_of_the_mute":
-		# Pre-fight tactics HUD occupies screen y=574..710. All Court actors
-		# therefore START in a shallow strip of the bottom stone terrace,
-		# above the HUD. Once Fight begins, the HUD hides and the unit AI can
-		# traverse the FULL red-rectangle floor (screen 532..710).
-		return Vector2(source_position.x, lerpf(bounds.position.y + 25.0, bounds.position.y + 35.0, depth))
+		# The center HUD constrains the player start. The four enemy slots
+		# are on the right, so they can occupy two depths on the same terrace.
+		return COURT_FLOOR.project_spawn(source_position, team)
 	return Vector2(
 		source_position.x,
 		lerpf(bounds.position.y + 32.0, bounds.end.y - 32.0, depth)
@@ -945,7 +952,7 @@ func _nearest_hero_to_second_wave_spawn(spawn_index: int) -> BattleUnit:
 		return null
 	if spawn_index < 0 or spawn_index >= encounter.second_wave_positions.size():
 		return null
-	var spawn_point := _project_spawn_on_floor(encounter.second_wave_positions[spawn_index])
+	var spawn_point := _project_spawn_on_floor(encounter.second_wave_positions[spawn_index], 1)
 	var nearest: BattleUnit = null
 	var nearest_distance := INF
 	for candidate in units:

@@ -38,6 +38,17 @@ const ARENA_COURT_OF_THE_MUTE := "court_of_the_mute"
 
 const COURT_QA_LEGACY_PATH := "res://assets/pixel/battle/arenas/court_of_the_mute_d265_rich_qa.webp.b64"
 const BACKDROP_SIZE := Vector2i(1280, 720)
+const OSSUARY_PARAPET_ENCOUNTERS := ["ossuary_gate", "death_wager"]
+# Exact pixel-space upper silhouette of the near parapet in the shared painting.
+const OSSUARY_PARAPET := [
+	Vector2(0, 462), Vector2(21, 455), Vector2(21, 444), Vector2(34, 430), Vector2(51, 446), Vector2(56, 466), Vector2(73, 477), Vector2(121, 487),
+	Vector2(126, 483), Vector2(151, 470), Vector2(177, 485), Vector2(186, 504), Vector2(225, 518), Vector2(249, 513), Vector2(279, 521), Vector2(310, 543), Vector2(354, 552), Vector2(406, 555),
+	Vector2(407, 530), Vector2(431, 505), Vector2(457, 527), Vector2(467, 548), Vector2(478, 570), Vector2(527, 577), Vector2(845, 578),
+	Vector2(850, 545), Vector2(873, 504), Vector2(884, 513), Vector2(909, 529), Vector2(916, 550), Vector2(928, 560), Vector2(1008, 553), Vector2(1089, 532),
+	Vector2(1105, 510), Vector2(1110, 493), Vector2(1126, 480), Vector2(1149, 491), Vector2(1159, 514), Vector2(1196, 514), Vector2(1234, 496), Vector2(1236, 449), Vector2(1259, 423), Vector2(1280, 439),
+	Vector2(1280, 620), Vector2(0, 620),
+]
+const OSSUARY_PARAPET_Z := 1100
 const WARDEN_THRONE_ORIGIN := Vector2i(487, 0)
 const WARDEN_EMPTY_THRONE_PATCH := preload("res://assets/pixel/battle/arenas/arena_redraw_v2/warden_empty_throne_patch.png")
 
@@ -67,11 +78,13 @@ const ARENA_PATHS := {
 
 var arena_id := ARENA_CRYPT
 var runtime_textures: Dictionary = {}
+var _ossuary_parapet: Polygon2D
 var court_qa_show_legacy := false
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	resized.connect(_sync_ossuary_parapet_size)
 	set_arena_id(arena_id)
 
 func set_arena_id(value: String, encounter_id: String = "") -> void:
@@ -85,6 +98,34 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 	texture = _get_runtime_texture(arena_id)
 	living_profile_id = LIVING_PROFILE.for_encounter(arena_id, encounter_id)
 	_configure_living_arena()
+	_configure_ossuary_parapet(encounter_id)
+
+
+func _configure_ossuary_parapet(encounter_id: String) -> void:
+	if arena_id != ARENA_OSSUARY or encounter_id not in OSSUARY_PARAPET_ENCOUNTERS or texture == null:
+		if is_instance_valid(_ossuary_parapet):
+			_ossuary_parapet.hide()
+		return
+	if not is_instance_valid(_ossuary_parapet):
+		_ossuary_parapet = Polygon2D.new()
+		_ossuary_parapet.name = "OssuaryForegroundParapet"
+		_ossuary_parapet.polygon = PackedVector2Array(OSSUARY_PARAPET)
+		_ossuary_parapet.uv = _ossuary_parapet.polygon
+		_ossuary_parapet.z_as_relative = false
+		_ossuary_parapet.z_index = OSSUARY_PARAPET_Z
+		_ossuary_parapet.use_parent_material = true
+		add_child(_ossuary_parapet)
+	# This is the same authored image and the same shader sampling, drawn
+	# above feet at the near edge; the UI and unit labels stay above it.
+	_ossuary_parapet.texture = texture
+	_sync_ossuary_parapet_size()
+	_ossuary_parapet.show()
+
+
+func _sync_ossuary_parapet_size() -> void:
+	if is_instance_valid(_ossuary_parapet):
+		_ossuary_parapet.scale = size / Vector2(BACKDROP_SIZE)
+
 
 func reveal_empty_warden_throne() -> void:
 	if arena_id != ARENA_WARDEN:

@@ -1,0 +1,129 @@
+extends SceneTree
+## Production Battle instances, not stand-ins. No player-slot writes.
+const PATCH := "res://assets/pixel/battle/arenas/act2_southern_road/convoy_in_ditch_road_v2.webp"
+const ORIGINAL := "res://assets/pixel/battle/arenas/act2_southern_road/convoy_in_ditch.webp"
+var checks := 0
+var failures: Array[String] = []
+var state: Node
+var scene: PackedScene
+
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _check(value: bool, label: String) -> void:
+	checks += 1
+	if not value:
+		failures.append(label)
+		push_error(label)
+
+
+func _party(encounter_path: String) -> void:
+	state.reset_run()
+	state.choose_protagonist("knight")
+	state.recruit_companion("ranger", "Arena scale QA")
+	state.recruit_companion("mage", "Arena scale QA")
+	state.select_encounter(encounter_path)
+
+
+func _battle(id: String, formation: int = 0) -> Control:
+	_party("res://resources/encounters/%s.tres" % id)
+	state.combat_formation_by_card[id] = formation
+	var result := scene.instantiate() as Control
+	result.set("isolated_encounter_review", true)
+	root.add_child(result)
+	return result
+
+
+func _release(battle: Control) -> void:
+	battle.queue_free()
+	await process_frame
+	await process_frame
+
+
+func _run() -> void:
+	state = root.get_node("RunState")
+	scene = load("res://scenes/battle/battle.tscn") as PackedScene
+	for id in ["threadbare_theatre", "firing_square", "court_of_the_mute"]:
+		for formation in [0, 1]:
+			var battle := _battle(id, formation)
+			await process_frame
+			var arena := battle._get_combat_bounds() as Rect2
+			var enemies: Array[Node2D] = []
+			for unit in battle.units:
+				_check(arena.has_point(unit.position), "%s feet inside original field" % id)
+				if unit.team == 1:
+					enemies.append(unit)
+			if id == "threadbare_theatre":
+				_check(battle.units.any(func(u: Node) -> bool: return u.visual_role == "knight" and u.position.x >= 250.0), "Knight away from painted ladder")
+				_check(enemies.all(func(u: Node2D) -> bool: return u.position.x <= 1055.0), "Theatre right units clear the machine")
+			elif id == "firing_square":
+				_check(enemies.all(func(u: Node2D) -> bool: return u.position.x <= 1060.0), "Square right edge clear")
+				_check(battle.encounter.second_wave_positions[1].x == 1040.0, "Square reserve uses safe right slot")
+			else:
+				var ys: Array[float] = []
+				for u in enemies:
+					ys.append(u.position.y)
+				_check(ys.size() == 4 and float(ys.max()) - float(ys.min()) >= 34.0, "Court enemy ranks no longer share one depth")
+			await _release(battle)
+
+	for id in ["ossuary_gate", "death_wager", "bone_patrol"]:
+		var battle := _battle(id)
+		await process_frame
+		var plate: TextureRect = battle.battle_backdrop
+		var parapet := plate.get_node_or_null("OssuaryForegroundParapet") as Polygon2D
+		if id == "bone_patrol":
+			_check(parapet == null, "unrelated arena has no foreground pass")
+		else:
+			_check(parapet != null and parapet.visible, "%s foreground present" % id)
+			if parapet != null:
+				_check(parapet.texture == plate.texture and parapet.uv == parapet.polygon, "foreground projects the exact source pixels")
+				_check(parapet.z_index == 1100 and parapet.use_parent_material, "foreground above units, lit consistently")
+				_check(not Geometry2D.triangulate_polygon(parapet.polygon).is_empty(), "foreground triangulates")
+				_check(Geometry2D.is_point_in_polygon(Vector2(1126, 501), parapet.polygon), "parapet peak occludes")
+				_check(not Geometry2D.is_point_in_polygon(Vector2(630, 525), parapet.polygon), "center of playable surface remains visible")
+		await _release(battle)
+
+	var warden := _battle("bone_warden")
+	await process_frame
+	var intro: CanvasLayer = warden.warden_intro
+	_check(intro != null, "Warden still enters through authored throne intro")
+	if intro != null:
+		intro.skip()
+		await process_frame
+		_check(not warden.combat_started and warden.battle_backdrop.texture != null, "Warden returns to empty-throne planning unchanged")
+	await _release(warden)
+
+	var run: Script = load("res://scripts/core/act2_southern_road_run.gd")
+	var road: Script = load("res://scripts/dev/act2_deck_battle.gd")
+	var card: Dictionary = {}
+	for row in run.CATALOG.data:
+		if row.id == "act2_convoy_in_ditch":
+			card = row
+	var updated := Image.new()
+	var old := Image.new()
+	_check(updated.load_webp_from_buffer(FileAccess.get_file_as_bytes(PATCH)) == OK, "new Convoy road decodes")
+	_check(old.load_webp_from_buffer(FileAccess.get_file_as_bytes(ORIGINAL)) == OK, "original Convoy road decodes")
+	_check(updated != null and old != null and updated.get_size() == Vector2i(1280, 720), "road revision on exact original canvas")
+	var top := Rect2i(0, 0, 1280, 324)
+	var lower := Rect2i(0, 674, 1280, 46)
+	var middle := Rect2i(0, 420, 1280, 150)
+	if updated != null and old != null:
+		updated.convert(Image.FORMAT_RGB8)
+		old.convert(Image.FORMAT_RGB8)
+		_check(updated.get_region(top).get_data() == old.get_region(top).get_data(), "Convoy landscape and cart bitwise unchanged")
+		_check(updated.get_region(lower).get_data() == old.get_region(lower).get_data(), "Convoy front frame bitwise unchanged")
+		_check(updated.get_region(middle).get_data() != old.get_region(middle).get_data(), "Convoy road actually revised")
+	_party("")
+	var convoy := scene.instantiate() as Control
+	convoy.set_script(road)
+	convoy.set("road_card", card)
+	convoy.set("road_facts", {})
+	root.add_child(convoy)
+	await process_frame
+	_check(convoy.battle_backdrop.texture.resource_path == PATCH, "real Convoy selects new road")
+	_check(convoy._get_combat_bounds() == Rect2(110, 310, 1060, 132), "Convoy gameplay geometry unchanged")
+	await _release(convoy)
+	print("ARENA_SCALE_PASS: ", checks - failures.size(), "/", checks)
+	quit(0 if failures.is_empty() else 1)

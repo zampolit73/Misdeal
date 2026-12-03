@@ -218,6 +218,22 @@
   ],
   "new_resources": [
     {
+      "id": "act2-convoy-road-scale-v2",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen localized road edit",
+      "revision": "2026-12-03 local scale revision on approved original Convoy arena 52510326",
+      "obtained_on": "2026-12-03",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Project-only source plate, localized generated dirt-road variant; no external images or runtime dependencies. Historic illustration review remains open.",
+      "evidence": "docs/qa/arena_scale_pass/README.md",
+      "files": {
+        "assets/pixel/battle/arenas/act2_southern_road/convoy_in_ditch_road_v2.webp": "78894a933569cd139810de44f9fdcd56cdb21d312fa27a38ceca9c4b68f570ee"
+      }
+    },
+    {
       "id": "closing-market-motion-pilot",
       "status": "verified",
       "origin": "original",

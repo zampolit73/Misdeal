@@ -72,15 +72,8 @@ func _check_contract() -> void:
 			failures.append("Court invalid formation: %d" % formation)
 			continue
 		for point in points:
-			if not COURT_FLOOR.COMBAT_BOUNDS.has_point(_project_floor(point)):
+			if not COURT_FLOOR.COMBAT_BOUNDS.has_point(COURT_FLOOR.project_spawn(point, 1)):
 				failures.append("Court enemy spawned off user-selected bottom floor")
-
-
-# Exact Court branch of real battle.gd::_project_spawn_on_floor().
-func _project_floor(source: Vector2) -> Vector2:
-	var bounds: Rect2 = COURT_FLOOR.COMBAT_BOUNDS
-	var depth: float = clampf((source.y - 130.0) / 275.0, 0.0, 1.0)
-	return Vector2(source.x, lerpf(bounds.position.y + 25.0, bounds.position.y + 35.0, depth))
 
 
 func _hero_positions(count: int) -> Array[Vector2]:
@@ -98,7 +91,7 @@ func _make_unit(arena: Node2D, data: UnitData, team: int, point: Vector2, order:
 	if unit == null or data == null:
 		failures.append("Court real BattleUnit or original UnitData missing")
 		return null
-	unit.configure(data, team, _project_floor(point))
+	unit.configure(data, team, COURT_FLOOR.project_spawn(point, team))
 	unit.set_arena_presentation(ENCOUNTER.arena_id)
 	if team == 0:
 		unit.max_hp *= RunState.get_party_hp_multiplier()

@@ -41,7 +41,7 @@ const APPROVED_ARENAS := {
 	"act2_pine_marks": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/pine_marks.webp", "floor": Rect2(110, 310, 1060, 132)},
 	"act2_white_dust": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/white_dust.webp", "floor": Rect2(110, 310, 1060, 132)},
 	"act2_three_stone_knocks": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/three_stone_knocks.webp", "floor": Rect2(110, 310, 1060, 132)},
-	"act2_convoy_in_ditch": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/convoy_in_ditch.webp", "floor": Rect2(110, 310, 1060, 132)},
+	"act2_convoy_in_ditch": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/convoy_in_ditch_road_v2.webp", "floor": Rect2(110, 310, 1060, 132)},
 	"act2_sealed_granary": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/sealed_granary.webp", "floor": Rect2(110, 310, 1060, 132)},
 	"act2_burning_hay": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/burning_hay.webp", "floor": Rect2(110, 310, 1060, 132)},
 	"act2_guard_change": {"plate": "res://assets/pixel/battle/arenas/act2_southern_road/guard_change.webp", "floor": Rect2(110, 310, 1060, 132)},
