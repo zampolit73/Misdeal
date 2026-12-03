@@ -2507,7 +2507,7 @@
       "licenses": [
         "PROJECT-ORIGIN"
       ],
-      "rights_review": "Project-origin generation from the exact existing crypt and D152 card at 9ecdc104; original generated source, prompt, inputs and technical export retained. No external source art supplied. QA only, not production-approved; legacy source and tool rights and release gate remain open.",
+      "rights_review": "Project-origin generation from the exact existing crypt and D152 card at 9ecdc104; original generated source, prompt, inputs and technical export retained. No external source art supplied. User accepted B on 2026-12-03; Art Correction 8.1 uses the exact runtime WebP for this encounter only; legacy source and tool rights and release gate remain open.",
       "evidence": "assets/source_archive/art_correction_8/README.md",
       "files": {
         "assets/source_archive/art_correction_8/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -2529,6 +2529,23 @@
       "evidence": "docs/qa/anti_slop_art_correction/README.md",
       "files": {
         "docs/qa/anti_slop_art_correction/choice_source_compare.jpg": "d3259633a763126b8f6236c86269f6705a18a9afd8a3dd00e5f67225ee1204eb"
+      }
+    },
+    {
+      "id": "hero-development-identity-v3-options",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation",
+      "revision": "2026-12-03 Art Correction 8.1 (Knight A/B source-only candidates)",
+      "obtained_on": "2026-12-03",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Project-only D412/D413 and selected V2 card references at 45644e82. D168 selection pending; source-only options, not approved or integrated. Legacy source and tool rights and commercial release gate remain open.",
+      "evidence": "assets/source_archive/hero_development_identity_v3/README.md",
+      "files": {
+        "assets/source_archive/hero_development_identity_v3/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/hero_development_identity_v3/knight_options_ab.png": "e456f82e62979307078e70ea8f5522ca247cfc37abe4d57f58f3d99d5589b124"
       }
     }
   ],

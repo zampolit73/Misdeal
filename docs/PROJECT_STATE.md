@@ -1,6 +1,6 @@
 # Misdeal — project state
 
-Runtime baseline on 3 December 2026: [`09cf79f`](https://github.com/zampolit73/Misdeal/commit/09cf79fa603c8fb93a12084f08a952a2039a6e09). Playable Godot 4.7.x / GDScript prototype. Start [F5 or F6](../README.md#run-locally). [Handoff](HANDOFF.md) is the next-session entry point.
+Earlier runtime baseline on 3 December 2026: [`09cf79f`](https://github.com/zampolit73/Misdeal/commit/09cf79fa603c8fb93a12084f08a952a2039a6e09). Playable Godot 4.7.x / GDScript prototype. Start [F5 or F6](../README.md#run-locally). [Handoff](HANDOFF.md) is the next-session entry point.
 
 ## Campaign and persistence
 
@@ -21,7 +21,9 @@ Runtime baseline on 3 December 2026: [`09cf79f`](https://github.com/zampolit73/M
 
 - **Art & Visual Consistency 7.0:** native catalog review of 92/92 run cards, 63/63 II decisions, 25/25 relics, 9/9 upgrades, 44/44 battle routes and 39 × 25 actor cels; Travel 20/24 I and 24/24 II stills. Fixed incorrect empty-cache and development fallback atlas extraction and empty-cache gold-only copy; extended notification deferral to event/road card and table modal. Final GUT 464/464. No new art or gameplay changes. P1 I choice-context mismatches and laboratory arena dressing remain open; scoped still-art assessment 56.25/75, not an overall commercial rating. [Coverage, queue and capture harnesses](qa/anti_slop_art_consistency/README.md).
 
-- **Art Correction 8.0:** six Act I choice-art misbindings now use existing event-context imagery; original bridge assets and action rules unchanged. Defiled Laboratory has an original generated candidate B in a dedicated F6 real-battle route (G A/B), preserving encounter/units/hazards and original production crypt A. Candidate is not production-approved. GUT 469/469; full QA Hub route smoke 1442/1442 (Act I-only 360/360). Native visual acceptance remains open. [Evidence, reproduction and remaining queue](qa/anti_slop_art_correction/README.md).
+- **Art Correction 8.0:** six Act I choice-art misbindings now use existing event-context imagery; original bridge assets and action rules unchanged. Defiled Laboratory has an original generated candidate B in a dedicated F6 real-battle route (G A/B), preserving encounter/units/hazards and original production crypt A. At the 8.0 checkpoint, B was QA-only; GUT 469/469 and full QA Hub route smoke 1442/1442 (Act I-only 360/360). Superseded by 8.1 below. [Evidence, reproduction and remaining queue](qa/anti_slop_art_correction/README.md).
+
+- **Art Correction 8.1:** user accepted lab B; the exact prior WebP now displays in the ordinary Defiled Laboratory battle only, retaining original crypt ID, hazards and gameplay. No mismatched living mask; F6 `art8` A/B remains reversible. Knight identity correction (AS-ART-06): [six source-only options](../assets/source_archive/hero_development_identity_v3/README.md), D412/D413 canonical Knight, A/A/B recommended. No Knight card art or upgrade data changed; D168 selection pending. GUT 469/469 (102988 assertions), full QA Hub routes 1444/1444 before final QA-only pause/end guard; final targeted 5/5 (152 assertions); no new native render captured. [Evidence and limits](qa/anti_slop_art_correction/LAB_PROMOTION.md).
 
 ## Developer tools and CI
 

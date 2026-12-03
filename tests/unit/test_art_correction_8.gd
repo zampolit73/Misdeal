@@ -75,7 +75,7 @@ func test_bridge_cells_remain_exclusive_to_the_bridge() -> void:
 			assert_eq(actual.atlas, expected.atlas)
 		view.free()
 
-func test_lab_candidate_is_qa_only_reversible_and_keeps_real_battle_state() -> void:
+func test_approved_lab_is_encounter_local_and_qa_rollback_keeps_real_battle_state() -> void:
 	var catalog := load("res://scripts/dev/qa_hub_catalog.gd") as Script
 	var routes: Array = catalog.entries()
 	var matches := routes.filter(func(row): return row.id == "art8:lab_arena")
@@ -83,7 +83,7 @@ func test_lab_candidate_is_qa_only_reversible_and_keeps_real_battle_state() -> v
 	assert_eq(matches[0].post, "lab_arena_art")
 	var live_routes := routes.filter(func(row): return row.id == "card:defiled_laboratory")
 	assert_eq(live_routes.size(), 1)
-	assert_false(live_routes[0].has("post"), "Normal route keeps A")
+	assert_false(live_routes[0].has("post"), "Normal route uses the approved plate without a QA node")
 	RunState.reset_run()
 	RunState.choose_protagonist("knight")
 	RunState.recruit_companion("ranger", "QA")
@@ -92,23 +92,49 @@ func test_lab_candidate_is_qa_only_reversible_and_keeps_real_battle_state() -> v
 	var battle := load("res://scenes/battle/battle.tscn").instantiate() as Control
 	add_child_autofree(battle)
 	var backdrop: TextureRect = battle.battle_backdrop
-	var original: Texture2D = backdrop.texture
+	var approved: Texture2D = backdrop.texture
 	assert_eq(battle.encounter.arena_id, "crypt")
-	assert_not_null(original)
+	assert_not_null(approved)
+	assert_eq(backdrop.living_profile_id, "")
+	assert_null(backdrop.material)
+	var expected_image := Image.new()
+	assert_eq(expected_image.load_webp_from_buffer(FileAccess.get_file_as_bytes(backdrop.LABORATORY_PLATE_PATH)), OK)
+	assert_eq(approved.get_image().get_data(), expected_image.get_data())
+	# Other encounters sharing the crypt must retain their original plate and mask.
+	var shared := load("res://scripts/battle/authored_backdrop.gd").new() as TextureRect
+	add_child_autofree(shared)
+	for encounter_id in ["bone_patrol", "crypt_guard"]:
+		shared.set_arena_id("crypt", encounter_id)
+		assert_eq(shared.living_profile_id, "crypt")
+		assert_ne(shared.texture.get_image().get_data(), approved.get_image().get_data())
 	var positions: Array = battle.units.map(func(unit): return unit.global_position)
 	var hp: Array = battle.units.map(func(unit): return unit.hp)
 	var enabled: bool = backdrop.living_enabled
+	backdrop.set_living_paused(true)
+	backdrop.living_finished = true
 	var preview := load("res://scripts/dev/lab_arena_art_preview.gd").new() as Node
 	add_child_autofree(preview)
 	assert_true(preview.setup(battle))
 	assert_true(preview.showing_candidate)
+	assert_true(backdrop.living_paused)
+	assert_true(backdrop.living_finished)
 	assert_eq(backdrop.texture.get_size(), Vector2(1280, 720))
-	assert_ne(backdrop.texture.get_image().get_data(), original.get_image().get_data())
-	assert_false(backdrop.living_enabled)
+	assert_eq(backdrop.texture, approved)
 	assert_null(backdrop.material)
 	preview.set_candidate(false)
-	assert_eq(backdrop.texture, original)
+	assert_eq(backdrop.texture, preview.original)
+	assert_eq(backdrop.texture.get_image().get_data(), shared.texture.get_image().get_data())
+	assert_eq(backdrop.living_profile_id, "crypt")
 	assert_eq(backdrop.living_enabled, enabled)
+	assert_true(backdrop.living_paused)
+	assert_true(backdrop.living_finished)
+	assert_false(backdrop.is_processing())
+	preview.set_candidate(true)
+	assert_eq(backdrop.texture, approved)
+	assert_true(backdrop.living_paused)
+	assert_true(backdrop.living_finished)
+	assert_eq(backdrop.living_profile_id, "")
+	assert_null(backdrop.material)
 	assert_eq(battle.encounter.arena_id, "crypt")
 	assert_eq(battle.units.map(func(unit): return unit.global_position), positions)
 	assert_eq(battle.units.map(func(unit): return unit.hp), hp)

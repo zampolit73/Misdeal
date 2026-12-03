@@ -5,7 +5,7 @@ Generated 2026-12-03 using ChatGPT built-in image generation, from the original 
 - `assets/pixel/battle/arenas/arena_redraw_v2/crypt.webp` (exact camera / geometry reference).
 - `assets/pixel/card_unification_v1/run/defiled_laboratory_scene_v2.webp.b64` (decoded approved D152 card, environment identity / visual palette only).
 
-No external visual ingredients or existing third-party game art were supplied. Raw output `laboratory_candidate.png` (1672×941) is preserved here; the runtime comparison uses a technical center-fit to 1280×720, RGB WebP quality 91. This is an original generated **QA candidate**, not player-approved art or commercial clearance. Existing source and tool rights are subject to the project's unresolved release review.
+No external visual ingredients or existing third-party game art were supplied. Raw output `laboratory_candidate.png` (1672×941) is preserved here; the runtime comparison uses a technical center-fit to 1280×720, RGB WebP quality 91. This was an original generated QA candidate at 8.0; user accepted B on 2026-12-03, and 8.1 promotes this exact WebP only for Defiled Laboratory. Visual approval is not commercial clearance. Existing source and tool rights are subject to the project's unresolved release review.
 
 ## Prompt
 

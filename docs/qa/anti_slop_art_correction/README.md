@@ -2,6 +2,8 @@
 
 2026-12-03 · baseline main `9ecdc104478560844029494a467e056142f325b2` · targeted regression of [Art 7.0](../anti_slop_art_consistency/README.md). Game Artist + Developer + QA + Anti-Slop Inspector; self-review, not independent/user acceptance.
 
+> Historical 8.0 checkpoint. B was subsequently accepted and promoted in [Art Correction 8.1](LAB_PROMOTION.md); the ordinary lab now uses B and F6 still compares A/B. The results below describe the original 8.0 QA-only revision.
+
 ## Remediation
 
 | Finding | Change | Status |

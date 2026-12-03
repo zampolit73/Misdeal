@@ -36,6 +36,10 @@ const ARENA_BLACK_LANTERN_ROAD := "black_lantern_road"
 const ARENA_GOLDEN_HARVEST := "act2_golden_harvest"
 const ARENA_COURT_OF_THE_MUTE := "court_of_the_mute"
 
+# Approved Art Correction 8.0 plate. Keep the crypt arena ID for mechanics,
+# stage and audio; this is an encounter-local painting override only.
+const LABORATORY_ENCOUNTER := "defiled_laboratory"
+const LABORATORY_PLATE_PATH := "res://assets/pixel/battle/arenas/qa_art_correction_8/defiled_laboratory.webp"
 const COURT_QA_LEGACY_PATH := "res://assets/pixel/battle/arenas/court_of_the_mute_d265_rich_qa.webp.b64"
 const BACKDROP_SIZE := Vector2i(1280, 720)
 const OSSUARY_PARAPET_ENCOUNTERS := ["ossuary_gate", "death_wager"]
@@ -95,8 +99,15 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 			arena_id = ARENA_CRYPT
 
 	material = null
-	texture = _get_runtime_texture(arena_id)
-	living_profile_id = LIVING_PROFILE.for_encounter(arena_id, encounter_id)
+	var lab_plate := arena_id == ARENA_CRYPT and encounter_id == LABORATORY_ENCOUNTER
+	if lab_plate:
+		texture = _get_runtime_texture(arena_id, LABORATORY_PLATE_PATH)
+		lab_plate = texture != null
+	if not lab_plate:
+		texture = _get_runtime_texture(arena_id)
+	# The approved plate B was reviewed static. The old crypt mask is tied
+	# to different geometry; keep it only on the original A / other crypts.
+	living_profile_id = "" if lab_plate else LIVING_PROFILE.for_encounter(arena_id, encounter_id)
 	_configure_living_arena()
 	_configure_ossuary_parapet(encounter_id)
 
@@ -253,8 +264,8 @@ func set_court_qa_legacy_art(enabled: bool) -> void:
 	set_living_enabled(living_enabled)
 
 
-func _get_runtime_texture(value: String) -> Texture2D:
-	var path := str(ARENA_PATHS.get(value, ARENA_PATHS[ARENA_CRYPT]))
+func _get_runtime_texture(value: String, path_override: String = "") -> Texture2D:
+	var path := path_override if not path_override.is_empty() else str(ARENA_PATHS.get(value, ARENA_PATHS[ARENA_CRYPT]))
 	if value == ARENA_COURT_OF_THE_MUTE and court_qa_show_legacy:
 		path = COURT_QA_LEGACY_PATH
 	if runtime_textures.has(path):

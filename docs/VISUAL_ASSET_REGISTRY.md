@@ -1079,4 +1079,8 @@ These 1055×1491 source composites contain the approved arena concept in the upp
 
 ## Art Correction 8.0 — Defiled Laboratory candidate B
 
-`assets/pixel/battle/arenas/qa_art_correction_8/defiled_laboratory.webp` (1280×720), existing crypt geometry / D152 card identity reference. Original candidate source and prompt in [source receipt](../assets/source_archive/art_correction_8/README.md); project-origin registry hashes. F6 real battle comparison only, G toggles B and original A. No change to live arena or existing art; user approval pending.
+`assets/pixel/battle/arenas/qa_art_correction_8/defiled_laboratory.webp` (1280×720), existing crypt geometry / D152 card identity reference. Original candidate source and prompt in [source receipt](../assets/source_archive/art_correction_8/README.md); project-origin registry hashes. B accepted 2026-12-03 and promoted encounter-locally in Art Correction 8.1 using the exact same WebP; F6 G still toggles B and original A. B has no mismatched crypt mask. [Promotion](qa/anti_slop_art_correction/LAB_PROMOTION.md).
+
+## Art Correction 8.1 — Knight identity candidates
+
+[Source-only board and receipt](../assets/source_archive/hero_development_identity_v3/README.md): six A/B options in one original 1254×1254 PNG under .gdignore, derived only from project D412/D413 and approved V2 references. Corrects blue cloak/open face drift in concept, not live cards. D168 selection pending; keep existing V2 assets.

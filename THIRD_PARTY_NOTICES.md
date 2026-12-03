@@ -276,4 +276,8 @@ Twelve generated project-origin cutouts in approved C style, lossless WebP 384×
 
 ## Project-origin Lab arena candidate
 
-`art-correction-8-lab-arena-candidate`: Misdeal project / ChatGPT image generation, 2026-12-03. Project-only crypt and D152 approved card references, no external visual ingredients supplied. [Source, prompt and conversion](assets/source_archive/art_correction_8/README.md). QA comparison only; not a commercial clearance or production art approval.
+`art-correction-8-lab-arena-candidate`: Misdeal project / ChatGPT image generation, 2026-12-03. Project-only crypt and D152 approved card references, no external visual ingredients supplied. [Source, prompt and conversion](assets/source_archive/art_correction_8/README.md). User accepted B in Art Correction 8.1; production laboratory uses the exact prior export. Not a commercial clearance.
+
+## Knight development identity A/B options
+
+`hero-development-identity-v3-options`: Misdeal project / ChatGPT image generation, 2026-12-03. [Original board, prompt and input hashes](assets/source_archive/hero_development_identity_v3/README.md). Project-only references; source-only, D168 selection pending. No player approval or commercial clearance.

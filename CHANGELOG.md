@@ -1,5 +1,11 @@
 # Misdeal — changelog
 
+## Art Correction 8.1 · 2026-12-03
+
+- Promote user-accepted exact laboratory B only in the ordinary Defiled Laboratory encounter. Arena ID, geometry, units, hazards, controls and other crypts unchanged. No legacy crypt living mask on B. Keep G A/B in actual F6 battle.
+- Prepare source-only A/B options for three Knight development illustrations, aligned with canonical D412/D413 identity; D168 selection pending, all existing V2 card mappings and mechanics unchanged.
+- GUT 469/469 (102988 assertions); full QA Hub routes 1444/1444 before final QA-only pause/end guard; final targeted 5/5 (152 assertions). [Evidence and limits](docs/qa/anti_slop_art_correction/LAB_PROMOTION.md).
+
 ## Art Correction 8.0 · 2026-12-03
 
 - Correct six Act I decision-art mappings that showed bridge imagery in unrelated scenes; reuse D342/D343/D345 and existing Wizard Tithe refusal outcome. Restrict bridge texture to bridge-specific use. Original cards, costs, mechanics and II untouched.

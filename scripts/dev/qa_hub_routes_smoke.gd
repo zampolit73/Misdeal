@@ -151,6 +151,10 @@ func _run() -> void:
 					_check(SAVE.new().snapshot(state).state == before, "Lab A/B does not mutate RunState")
 			elif entry.prep=="card":
 				_check(state.active_card_id==entry.card_id,"Act I active card "+entry.card_id)
+				if entry.card_id == "defiled_laboratory":
+					_check(scene.get_node_or_null("LabArenaArtPreview") == null and scene.battle_backdrop.living_profile_id.is_empty(), "Normal lab uses static B without QA preview")
+					var expected := Image.new()
+					_check(expected.load_webp_from_buffer(FileAccess.get_file_as_bytes(scene.battle_backdrop.LABORATORY_PLATE_PATH)) == OK and scene.battle_backdrop.texture.get_image().get_data() == expected.get_data(), "Normal lab uses exact approved B pixels")
 				act1_cards+=1
 			elif entry.has("variants"):
 				_check(scene.local_case==launch.variant and scene.view.available,"Act I exact last outcome "+entry.id)
