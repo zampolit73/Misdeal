@@ -171,6 +171,7 @@ func _build_v2_card_chrome(index: int) -> void:
 	var button := reward_buttons[index]
 	if CARD_DS3_SKIN.apply_reward(button, upgrade_portraits[index], upgrade_role_labels[index], upgrade_title_labels[index], upgrade_quick_labels[index], upgrade_description_labels[index]):
 		_style_reward_choose_bar(index)
+		CARD_DS3_SKIN.UNIFIED.bind_physical_feedback(button)
 		return
 	button.custom_minimum_size = Vector2(292.0, 456.0)
 	button.focus_mode = Control.FOCUS_ALL
@@ -938,6 +939,7 @@ func _animate_reward_commit(selected_index: int) -> void:
 		var button := reward_buttons[index]
 		if not button.visible:
 			continue
+		CARD_DS3_SKIN.UNIFIED.reset_card_lift(button)
 		button.pivot_offset = button.size * 0.5
 		UI_MOTION.stop(button, &"d417_reward_hover")
 		var tween := button.create_tween()
@@ -967,7 +969,7 @@ func _animate_reward_commit(selected_index: int) -> void:
 
 
 func _on_reward_hover(button: Button, hovered: bool) -> void:
-	if reward_mode == "normal_loot" or button.disabled or not button.visible:
+	if reward_mode == "normal_loot" or button.disabled or not button.visible or button.has_node("PhysicalCardLift"):
 		return
 
 	button.pivot_offset = button.size * 0.5
@@ -983,6 +985,7 @@ func _reset_buttons() -> void:
 	hover_summary_label.visible = false
 	for index in range(reward_buttons.size()):
 		var button := reward_buttons[index]
+		CARD_DS3_SKIN.UNIFIED.reset_card_lift(button)
 		UI_MOTION.stop(button, &"d417_reward_hover")
 		button.visible = true
 		button.disabled = false
@@ -1010,6 +1013,7 @@ func _enable_reward_buttons() -> void:
 
 func _disable_reward_buttons() -> void:
 	for button in reward_buttons:
+		CARD_DS3_SKIN.UNIFIED.reset_card_lift(button)
 		button.disabled = true
 
 func _finish_reward(message: String, relic: bool = false) -> void:
@@ -1055,6 +1059,8 @@ func _on_reward_detail_input(event: InputEvent, index: int) -> void:
 	accept_event()
 	if is_instance_valid(_details):
 		return
+	for button in reward_buttons:
+		CARD_DS3_SKIN.UNIFIED.reset_card_lift(button)
 	_details = DETAIL_SCENE.instantiate() as Control
 	_details.z_index = 300
 	add_child(_details)

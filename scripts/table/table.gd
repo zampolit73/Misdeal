@@ -142,7 +142,7 @@ func _apply_ui_kit() -> void:
 		var lift := CARD_LIFT.new()
 		lift.name = "TableCardLift"
 		button.add_child(lift)
-		lift.setup(button)
+		lift.setup(button, UNIFIED, button.get_node("DS3CardFrame"), [], "table", true)
 		button.set_meta("table_card_lift", lift)
 
 	MISDEAL_UI_KIT.apply_panel(wager_panel, MISDEAL_UI_KIT.BRONZE, true)

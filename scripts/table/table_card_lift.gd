@@ -1,8 +1,7 @@
 extends Node
-## Physical Cards C 1.6: table-only projective pose; never owns input or rules.
+## Physical Cards C 1.7: shared projective pose; never owns input or rules.
 ## The same vertex projection is applied to the ORIGINAL live printed layers,
 ## including every glyph, so the face is one plane rather than independent UI.
-const SKIN := preload("res://scripts/ui/unified_card_skin.gd")
 const MOTION := preload("res://scripts/ui/ui_motion.gd")
 const LIFT := 24.0
 const RAISED_SCALE := 1.05
@@ -36,7 +35,7 @@ void vertex() {
 """
 static var _shader: Shader
 
-var button: Button
+var button: Control
 var frame: TextureRect
 var stock: Panel
 var rim: TextureRect
@@ -53,56 +52,144 @@ var _original_materials: Dictionary = {}
 var _label_clips: Dictionary = {}
 var _base_z := 2
 var _engaged := false
+var _skin: Script
+var _layers: Array = []
+var _table := false
+var _rise := LIFT
+var _raised_scale := RAISED_SCALE
+var _pitch := PITCH
+var _pitch_range := PITCH_RANGE
+var _yaw_range := YAW_RANGE
+var _focal := FOCAL_LENGTH
+var _clearance := 1000.0
+var _shadow_factor := 1.0
+var _host_clip := false
+var _control_clips: Dictionary = {}
+var _hover_z := 20
+var _mute := false
 
-func setup(card: Button) -> void:
+
+func setup(card: Control, skin: Script, card_frame: TextureRect, layers: Array = [],
+		profile := "card", table_sibling := false) -> void:
 	button = card
-	frame = card.get_node("DS3CardFrame") as TextureRect
+	_skin = skin
+	frame = card_frame
+	_table = table_sibling
+	_layers = layers
 	stock = frame.get_node("PaperStock") as Panel
 	rim = frame.get_node("PaperFocus") as TextureRect
+	# Keep the accepted Table profile exactly; reserve less excursion where
+	# neighbouring copy or small physical Fate slots leave little clearance.
+	match profile:
+		"table":
+			pass
+		"event":
+			_rise = 14.0
+			_raised_scale = 1.023
+			_pitch = 7.0
+			_pitch_range = 3.0
+			_yaw_range = 6.0
+			_focal = 760.0
+			_clearance = 4.0
+		"compact":
+			_rise = 14.0
+			_raised_scale = 1.025
+			_pitch = 5.0
+			_pitch_range = 4.0
+			_yaw_range = 7.0
+			_focal = 760.0
+			_clearance = 12.0
+		"training":
+			_rise = 7.0
+			_raised_scale = 1.012
+			_pitch = 3.0
+			_pitch_range = 2.0
+			_yaw_range = 3.0
+			_focal = 900.0
+			_clearance = 9.0
+		"mini", "spread":
+			_rise = clampf(frame.size.x * 0.065, 4.0, 10.0)
+			_raised_scale = 1.035
+			_pitch = -6.0
+			_pitch_range = 4.0
+			_yaw_range = 8.0
+			_focal = maxf(220.0, frame.size.y * 1.55)
+			_clearance = 12.0
+			_hover_z = 30
+			# Fixed Roman numerals touch the upper edge of live Fate slots.
+			# Tilt away at the top and cap their upward excursion exactly to
+			# the printed card boundary, rather than cover the numeral.
+			if profile == "spread":
+				_pitch = 6.0
+				_pitch_range = 3.0
+				_clearance = 0.0
+		_:
+			_rise = 18.0
+			_raised_scale = 1.035
+			_pitch = -6.0
+			_pitch_range = 4.0
+			_yaw_range = 8.0
+			_focal = 760.0
+			_clearance = 20.0
+	_shadow_factor = clampf(frame.size.x / 272.0, 0.33, 1.0)
 	if _shader == null:
 		_shader = Shader.new()
 		_shader.code = PROJECTION_CODE
 	projection = ShaderMaterial.new()
 	projection.shader = _shader
-	projection.set_shader_parameter("focal_length", FOCAL_LENGTH)
+	projection.set_shader_parameter("focal_length", _focal)
 	cast_shadow = Panel.new()
-	cast_shadow.name = String(card.name) + "CastShadow"
+	cast_shadow.name = "CardCastShadow" if not _table else String(card.name) + "CastShadow"
 	cast_shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cast_shadow.z_index = 1
-	cast_shadow.pivot_offset = card.size * 0.5
-	cast_shadow.size = card.size
+	cast_shadow.pivot_offset = frame.size * 0.5
+	cast_shadow.size = frame.size
 	cast_style = StyleBoxFlat.new()
-	cast_style.set_corner_radius_all(11)
+	cast_style.set_corner_radius_all(maxi(3, roundi(11.0 * _shadow_factor)))
 	cast_style.bg_color = Color(0.025, 0.013, 0.008, 0.35)
 	cast_shadow.add_theme_stylebox_override("panel", cast_style)
-	card.get_parent().add_child(cast_shadow)
+	if _table:
+		cast_shadow.z_index = 1
+		card.get_parent().add_child(cast_shadow)
+	else:
+		# An unprojected child of the fixed host. Unlike a sibling Control in
+		# an HBoxContainer it cannot create an extra layout slot. Draw behind
+		# the actual face but after the old baked-plate mask if one exists.
+		card.add_child(cast_shadow)
+		card.move_child(cast_shadow, frame.get_index())
 	cast_shadow.hide()
 	button.visibility_changed.connect(_on_card_visibility)
+	set_process(false)
 
 func _on_card_visibility() -> void:
 	if not button.is_visible_in_tree():
 		reset()
 
 func _exit_tree() -> void:
-	if is_instance_valid(cast_shadow):
+	if _table and is_instance_valid(cast_shadow):
 		cast_shadow.queue_free()
 
 # Mouse coordinates are in the stationary, authored Button rect.
-static func pointer(card: Button) -> Vector2:
-	var pos := card.get_local_mouse_position() / card.size
+static func pointer(card: Control) -> Vector2:
+	var pos := card.get_local_mouse_position() / card.size.max(Vector2.ONE)
 	return (pos * 2.0 - Vector2.ONE).clamp(-Vector2.ONE, Vector2.ONE)
 
-static func target_angles(point: Vector2) -> Vector2:
-	return Vector2(deg_to_rad(PITCH + point.y * PITCH_RANGE), deg_to_rad(-point.x * YAW_RANGE))
+func target_angles(point: Vector2) -> Vector2:
+	return Vector2(deg_to_rad(_pitch + point.y * _pitch_range), deg_to_rad(-point.x * _yaw_range))
 
 func pose(target_mode: int, point: Vector2 = Vector2.ZERO) -> void:
-	if target_mode != 0 and (button.disabled or not button.is_visible_in_tree()):
+	if target_mode != 0 and ((button is BaseButton and button.disabled) or not button.is_visible_in_tree()
+			or not frame.is_visible_in_tree() or frame.texture != _skin.FRAME):
+		reset()
 		return
 	if mode == target_mode:
 		if mode == 1:
 			lean(point)
 		return
 	mode = target_mode
+	if not _table and not _mute and mode != -1 and button.is_inside_tree():
+		var sound := button.get_tree().root.get_node_or_null("SoundDirector")
+		if sound != null:
+			sound.play_card_touch(mode == 0)
 	_begin()
 	var pressed := mode == -1
 	var duration := 0.085 if pressed else (0.20 if mode == 1 else 0.18)
@@ -113,7 +200,7 @@ func pose(target_mode: int, point: Vector2 = Vector2.ZERO) -> void:
 	_animate_angles(target_angles(point) if mode == 1 else Vector2.ZERO, duration, true)
 	if mode == 0:
 		_elevation_tween.tween_callback(_finish_rest)
-	SKIN.set_card_shadow(frame, mode == 1, pressed)
+	_skin.set_card_shadow(frame, mode == 1, pressed)
 
 func lean(point: Vector2) -> void:
 	if mode == 1:
@@ -132,20 +219,30 @@ func _begin() -> void:
 		return
 	_engaged = true
 	_base_z = button.z_index
-	button.z_index = 20
+	button.z_index = maxi(_base_z, _hover_z)
+	set_process(true)
+	_host_clip = button.clip_contents
+	button.clip_contents = false
 	# All card surfaces remain in their original tree at original positions.
 	# Save original materials so deal, stamp, selection or exit can restore them.
-	for child in button.get_children():
-		_project_tree(child)
+	var roots: Array = button.get_children() if _table else _layers
+	for child in roots:
+		if is_instance_valid(child) and child != cast_shadow:
+			_project_tree(child)
 	stock.hide()
 	cast_shadow.show()
 	_paint()
 
 func _project_tree(node: Node) -> void:
-	if node is CanvasItem and node != stock:
+	if node == stock or node == cast_shadow or node is BaseButton:
+		return
+	if node is CanvasItem:
 		var item := node as CanvasItem
 		_original_materials[item] = item.material
 		item.material = projection
+		if item is Control and item.clip_contents:
+			_control_clips[item] = true
+			item.clip_contents = false
 		# Godot's fixed screen-space Label clip rect does not follow a custom
 		# vertex shader. The fitted, line-limited live copy stays in its authored
 		# rect; disable only its render clip while projecting, then restore.
@@ -163,30 +260,63 @@ func _set_angles(value: Vector2) -> void:
 	angles = value
 	_paint()
 
+# CPU mirror of the shader's corner projection: limit upward excursion to
+# the clearance of dense rows without changing card dimensions or input.
+func _limited_rise(tx: Transform2D, scale_value: float, request: float) -> float:
+	if _table or request <= 0.0:
+		return request
+	var center := tx * (frame.size * 0.5)
+	var rest_top := INF
+	var warped_top := INF
+	for x in [-0.5, 0.5]:
+		for y in [-0.5, 0.5]:
+			var p := Vector2(frame.size.x * x, frame.size.y * y)
+			rest_top = minf(rest_top, (center + tx.x * p.x + tx.y * p.y).y)
+			p *= scale_value
+			var r := Vector3(cos(angles.y) * p.x, p.y, -sin(angles.y) * p.x)
+			r = Vector3(r.x, cos(angles.x) * r.y - sin(angles.x) * r.z,
+				sin(angles.x) * r.y + cos(angles.x) * r.z)
+			var k := _focal / (_focal - r.z)
+			warped_top = minf(warped_top, (center + tx.x * r.x * k + tx.y * r.y * k).y)
+	return minf(request, warped_top - rest_top + _clearance)
+
+func _process(_delta: float) -> void:
+	# Entrance/parent transforms, HBox layout and viewport shifts can change
+	# while the cursor is stationary; the shader must track the live plane.
+	if _engaged:
+		if (button is BaseButton and button.disabled) or not frame.is_visible_in_tree() or frame.texture != _skin.FRAME:
+			reset()
+		else:
+			_paint()
+
 func _paint() -> void:
 	if not _engaged:
 		return
 	var height := maxf(elevation, 0.0)
 	var contact := maxf(-elevation, 0.0)
-	var tx := button.get_global_transform()
-	projection.set_shader_parameter("pivot", tx * (button.size * 0.5))
+	var tx := frame.get_global_transform()
+	projection.set_shader_parameter("pivot", tx * (frame.size * 0.5))
 	projection.set_shader_parameter("axis_x", tx.x)
 	projection.set_shader_parameter("axis_y", tx.y)
 	projection.set_shader_parameter("tilt", angles)
-	projection.set_shader_parameter("height_px", LIFT * height - 2.0 * contact)
-	projection.set_shader_parameter("face_scale", 1.0 + (RAISED_SCALE - 1.0) * height - 0.012 * contact)
-	# This is a sibling, not a projected child: the table-space shadow stays
-	# below the original card even while the complete printed plane rises.
-	cast_shadow.position = button.position + Vector2(3.0 + 8.0 * height, 5.0 + 11.0 * height - 3.0 * contact)
-	cast_shadow.rotation = button.rotation
+	var face_scale := 1.0 + (_raised_scale - 1.0) * height - 0.012 * contact
+	projection.set_shader_parameter("height_px", _limited_rise(tx, face_scale, _rise * height) - 2.0 * contact * _shadow_factor)
+	projection.set_shader_parameter("face_scale", face_scale)
+	# The shadow remains in the stationary host's plane, not in the shader.
+	var offset := Vector2(3.0 + 8.0 * height, 5.0 + 11.0 * height - 3.0 * contact) * _shadow_factor
+	cast_shadow.position = button.position + offset if _table else frame.position + offset
+	cast_shadow.rotation = button.rotation if _table else frame.rotation
 	cast_shadow.scale = Vector2.ONE * (1.0 + 0.025 * height)
-	cast_style.shadow_size = roundi(7.0 + 15.0 * height - 4.0 * contact)
+	cast_style.shadow_size = maxi(1, roundi((7.0 + 15.0 * height - 4.0 * contact) * _shadow_factor))
 	cast_style.shadow_offset = Vector2.ZERO
 	cast_style.bg_color.a = 0.36 - 0.18 * height + 0.10 * contact
 	cast_style.shadow_color = Color(0.012, 0.006, 0.002, 0.66 - 0.22 * height)
-	# Directional matte edge light, confined to the approved alpha edge.
 	rim.visible = height > 0.025
 	rim.self_modulate = Color(0.94, 0.80, 0.63, height * clampf(0.66 - angles.y * 1.0, 0.42, 0.88))
+
+func set_rest_z(value: int) -> void:
+	_base_z = value
+	button.z_index = maxi(value, _hover_z) if _engaged else value
 
 func _finish_rest() -> void:
 	if mode == 0:
@@ -202,10 +332,16 @@ func reset() -> void:
 	if not _engaged:
 		return
 	_engaged = false
+	set_process(false)
+	button.clip_contents = _host_clip
 	for item in _original_materials:
 		if is_instance_valid(item):
 			item.material = _original_materials[item]
 	_original_materials.clear()
+	for item in _control_clips:
+		if is_instance_valid(item):
+			item.clip_contents = true
+	_control_clips.clear()
 	for label in _label_clips:
 		if is_instance_valid(label):
 			var original: Array = _label_clips[label]
@@ -217,4 +353,4 @@ func reset() -> void:
 	rim.self_modulate = Color("edc69aa8")
 	cast_shadow.hide()
 	button.z_index = _base_z
-	SKIN.set_card_shadow(frame, false, false, true)
+	_skin.set_card_shadow(frame, false, false, true)

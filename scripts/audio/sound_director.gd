@@ -5,6 +5,7 @@ extends Node
 # The old D374 loops remain in the explicit audition. Battle owns its V2 bed.
 const DEBUG_AUDIO_PROBE := preload("res://scripts/dev/d377_live_audio_probe.gd")
 const BUS_UI := "UI"
+const CARD_TOUCH := preload("res://scripts/table/table_audio.gd")
 const BUS_COMBAT := "Combat"
 const BUS_AMBIENCE := "Ambience"
 const SILENCE_DB := -60.0
@@ -32,6 +33,9 @@ var _current_location := "silence"
 var _location_ambience_enabled := false
 var _act1_streams: Dictionary = {}
 var _feedback: AudioStreamPlayer
+var _card_touch: AudioStreamPlayer
+var _card_touch_streams: Array[AudioStreamWAV] = []
+var _last_card_touch_ms := -100000
 
 
 func _ready() -> void:
@@ -65,6 +69,23 @@ func play_feedback(cue: String, pitch: float = 1.0) -> void:
 	_feedback.volume_db = -19.0
 	_feedback.pitch_scale = pitch
 	_feedback.play()
+
+
+# One quiet shared tactile voice, separate from outcome feedback.
+func play_card_touch(landing: bool) -> void:
+	var now := Time.get_ticks_msec()
+	if now - _last_card_touch_ms < 150:
+		return
+	_last_card_touch_ms = now
+	if _card_touch == null:
+		_card_touch = AudioStreamPlayer.new()
+		_card_touch.bus = BUS_UI
+		_card_touch.volume_db = -22.0
+		add_child(_card_touch)
+		_card_touch_streams = [CARD_TOUCH.make_card_touch(false), CARD_TOUCH.make_card_touch(true)]
+	_card_touch.stop()
+	_card_touch.stream = _card_touch_streams[1 if landing else 0]
+	_card_touch.play()
 
 
 func play_event_result(previous_gold: int, previous_hp: float, previous_relics: int) -> void:

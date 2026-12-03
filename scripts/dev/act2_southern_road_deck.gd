@@ -371,7 +371,7 @@ func _offer_card(data: Dictionary, position: Vector2, slot: int) -> Button:
 	button.z_index = 2
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.get_node("Mark").hide()
-	CARD_SKIN.UNIFIED.bind_physical_feedback(button)
+	CARD_SKIN.UNIFIED.bind_physical_feedback(button, [], "table")
 	button.pressed.connect(choose_card.bind(data.id))
 	button.gui_input.connect(_offer_input.bind(button, data, kind))
 	return button
@@ -424,6 +424,9 @@ func close_table_modal() -> bool:
 	return true
 
 func _mount_modal(modal: Control, focus_return: Control) -> void:
+	for child in screen.get_children():
+		if child is Control:
+			CARD_SKIN.UNIFIED.reset_card_lift(child)
 	_table_modal = modal
 	_return_focus = focus_return
 	screen.focus_behavior_recursive = FOCUS_BEHAVIOR_DISABLED

@@ -172,6 +172,7 @@ func _card_widget(title: String, type_name: String, full_text: String,
     # D319: Godot native tooltip floated across other cards in the real F6 screenshot.
     # The in-card Hint and explicit click-to-read modal already explain the action.
     button.tooltip_text = ""
+    SKIN.UNIFIED.bind_physical_feedback(button, [], "compact")
     button.pressed.connect(_show_full_copy.bind(title, type_name, full_text, art))
 
 func _label(parent: Control, node_name: String, pos: Vector2, extent: Vector2,
@@ -266,6 +267,9 @@ func _make_detail_reader() -> void:
 
 func _show_full_copy(title: String, category: String, description: String,
         art: Texture2D) -> void:
+    for card in gallery_grid.get_children():
+        if card is Button:
+            SKIN.UNIFIED.reset_card_lift(card)
     detail_title.text = title
     detail_category.text = category
     detail_copy.text = description

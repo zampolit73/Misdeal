@@ -1,3 +1,9 @@
+## 2026-12-03 — Physical Cards C 1.7 / all-card lift rollout
+
+- Spread accepted 1.6 projective lift/contact, independent shadow and cursor lean to open cards in both acts, character selection, choices, rewards, camp, Fate, reader and gallery. Preserve all original artwork, copy, input rectangles and game rules; hidden/disabled remain at rest.
+- Add bounded motion profiles for dense layouts and keep the native training selector independent; reuse quiet original touch cues with shared throttling. No new runtime media.
+- Godot 4.7.2: 42/42 targeted GUT (3354), D274/D289/D315/D316 PASS, II 1859/1859 and Fate 57/57. First full GUT 429/430 only stale pre-1.6 audio assertion, which is corrected and retested. Native GL real frames documented; player motion/audio review pending.
+
 ## 2026-12-03 — Physical Cards C 1.6 / Table lift pilot
 
 - Preserve accepted 1.5 bronze-face material. Main Table offers use a shared projective X/Y pose of live printed nodes, 24 px lift, independent soft stationary cast shadow, matte edge light and contact press.

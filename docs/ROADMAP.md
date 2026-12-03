@@ -1,10 +1,17 @@
+## Physical Cards C · rollout 1.7
+
+- [x] Игрок принял 1.6 и разрешил общий rollout.
+- [x] Унифицировать projective lift, независимые тень/lean, контакт и reset для всех открытых карт I/II; отдельные компактные профили, безопасный selector и read-only Fate/reader.
+- [x] Целевые проверки 42/42, D274/D289/D315/D316, II choices 1859/1859, II Fate 57/57; native GL evidence.
+- [ ] Ручная F5/F6 оценка общего движения, звукового микса и клавиатуры; новый CI и точечные поправки только по конкретной обратной связи.
+
 ## Physical Cards C · Table lift pilot 1.6
 
 - [x] 1.5 material depth принят игроком; targeted native CI green.
 - [x] Пилот глубины на основном столе: проекция обеих осей, 24 px подъём, отдельная тень, контакт, тихие lift/lay, неизменный native Button и rest material.
 - [x] 47/47 GUT, D274/D289/D315/D316, II 1859/1859. Расширить native matrix на три состояния.
 - [x] Native GL 4/4, устранить clip_text clipping при проекции и Hold overlap; [кадры](qa/physical_cards_c16/README.md).
-- [ ] Ручная F5/F6 приёмка движения/аудио. Не переносить 1.6 на все карты до одобрения пилота.
+- [x] Игрок принял 1.6 и разрешил внедрение на все карты (см. 1.7).
 
 ## Physical Cards C · material depth 1.5
 

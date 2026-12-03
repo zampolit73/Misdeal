@@ -2,6 +2,7 @@ extends RefCounted
 ## Physical Cards C — shared stock, tactile motion and live card states. No gameplay actions.
 const FRAME := preload("res://assets/pixel/ui/physical_cards_c2/bronze_face.webp")
 const MOTION := preload("res://scripts/ui/ui_motion.gd")
+const LIFT := preload("res://scripts/table/table_card_lift.gd")
 const CARD_BACK := preload("res://assets/pixel/ui/cursed_deck_v2/card_back.webp")
 const UNKNOWN := preload("res://assets/pixel/ui/cursed_deck_v2/card_unknown.webp")
 const BUTTON_ROOT := "res://assets/pixel/ui/reward_development_v1/runtime/states/button_0_"
@@ -16,14 +17,8 @@ const MUTED := Color("#c7b69b")
 const STONE := Color("#161211")
 const SPLIT := 0.45
 const MINI_SPLIT := 0.72
-const PHYSICAL_LIFT := 9.0
-const PHYSICAL_HOVER_SCALE := 1.022
-const PHYSICAL_PRESS_SCALE := 0.986
-const PHYSICAL_PRESS_SINK := 2.0
-const PHYSICAL_TILT_MAX := 0.026
 const PHYSICAL_HOVER_TIME := 0.16
 const PHYSICAL_PRESS_TIME := 0.08
-const PHYSICAL_TILT_TIME := 0.10
 const PHYSICAL_Z_INDEX := 20
 
 static var _fonts: Dictionary = {}
@@ -162,6 +157,8 @@ static func _apply_cut_depth(frame: TextureRect, elevation: float) -> void:
 
 # Hidden and sealed cards retain their former surfaces and stock.
 static func set_face_texture(frame: TextureRect, texture: Texture2D) -> void:
+	if texture != FRAME:
+		reset_card_lift(frame.get_parent() as Control)
 	frame.texture = texture
 	var cut := frame.get_node_or_null("PaperCut") as Control
 	if cut != null:
@@ -302,84 +299,82 @@ static func shade_frame(frame: TextureRect, brightness: float, raised: bool = fa
 	if not frame.get_parent().has_meta("physical_layers") and not frame.get_parent().has_meta("table_card_lift"):
 		set_card_shadow(frame, raised)
 
-static func prepare_physical_layers(button: Button, node_names: Array) -> Array:
+# Attach one projective controller to the existing card host. Original
+# direct child references remain authoritative. No new clickable control.
+static func _attach_lift(host: Control, frame: TextureRect, layers: Array, profile: String) -> Node:
+	var existing := host.get_node_or_null("PhysicalCardLift")
+	if existing != null:
+		return existing
+	var lift := LIFT.new()
+	lift.name = "PhysicalCardLift"
+	host.add_child(lift)
+	lift.setup(host, load("res://scripts/ui/unified_card_skin.gd") as Script, frame, layers, profile)
+	host.set_meta("physical_layers", layers)
+	host.set_meta("physical_rest_z_index", host.z_index)
+	return lift
+
+static func prepare_physical_layers(button: Button, node_names: Array, profile := "card") -> Array:
 	var layers: Array = []
 	for node_name in node_names:
 		var layer := button.get_node_or_null(String(node_name)) as Control
-		if layer == null:
-			continue
-		layer.set_meta("physical_rest", layer.position)
-		layer.pivot_offset = button.size * 0.5 - layer.position
-		layers.append(layer)
-	button.set_meta("physical_layers", layers)
-	if not button.has_meta("physical_rest_z_index"):
-		button.set_meta("physical_rest_z_index", button.z_index)
-	return layers
-
-static func pointer_tilt(button: Button) -> float:
-	if button.size.x <= 0.0:
-		return 0.0
-	var ratio := clampf(button.get_local_mouse_position().x / button.size.x, 0.0, 1.0)
-	return (ratio - 0.5) * PHYSICAL_TILT_MAX * 2.0
-
-static func animate_physical_layers(button: Button, layers: Array, raised: bool, held: bool, tilt: float = 0.0) -> void:
-	var enabled := not button.disabled
-	var mode := -1 if held and enabled else (1 if raised and enabled else 0)
-	var previous_mode := int(button.get_meta("physical_pose", 0))
-	var duration := PHYSICAL_PRESS_TIME if mode == -1 else PHYSICAL_HOVER_TIME
-	# Horizontal pointer motion retargets only lean, not the lift, scale,
-	# shadow or z-order. The elevation reaches its target even during a sweep.
-	if previous_mode != mode:
-		button.set_meta("physical_pose", mode)
-		var tween := MOTION.replace_tween(button, &"physical_card_feedback")
-		tween.set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		var scale_value := Vector2.ONE * (PHYSICAL_PRESS_SCALE if mode == -1 else (PHYSICAL_HOVER_SCALE if mode == 1 else 1.0))
-		var lift := Vector2(0.0, PHYSICAL_PRESS_SINK if mode == -1 else (-PHYSICAL_LIFT if mode == 1 else 0.0))
-		for value in layers:
-			var layer := value as Control
-			if layer == null or not is_instance_valid(layer):
-				continue
-			var rest: Vector2 = layer.get_meta("physical_rest", layer.position)
-			tween.tween_property(layer, "position", rest + lift, duration)
-			tween.tween_property(layer, "scale", scale_value, duration)
-		button.set_meta("physical_raised", mode != 0)
-		set_rest_z_index(button, int(button.get_meta("physical_rest_z_index", button.z_index)))
-		var frame := _physical_frame(button)
-		if frame != null:
-			set_card_shadow(frame, mode == 1, mode == -1)
-	var rotation_value := clampf(tilt, -PHYSICAL_TILT_MAX, PHYSICAL_TILT_MAX) if mode == 1 else 0.0
-	if previous_mode != mode or absf(rotation_value - float(button.get_meta("physical_target_tilt", 0.0))) > 0.0015:
-		button.set_meta("physical_target_tilt", rotation_value)
-		var lean := MOTION.replace_tween(button, &"physical_card_lean")
-		lean.set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		for value in layers:
-			var layer := value as Control
-			if layer != null and is_instance_valid(layer):
-				lean.tween_property(layer, "rotation", rotation_value, PHYSICAL_TILT_TIME if mode == 1 else duration)
-
-# The screen owns the idle/selected order; tactile feedback owns temporary lift.
-static func set_rest_z_index(button: Button, rest_z: int) -> void:
-	button.set_meta("physical_rest_z_index", rest_z)
-	button.z_index = maxi(rest_z, PHYSICAL_Z_INDEX) if bool(button.get_meta("physical_raised", false)) else rest_z
-
-static func reset_physical_layers(button: Button, layers: Array) -> void:
-	MOTION.stop(button, &"physical_card_feedback")
-	MOTION.stop(button, &"physical_card_lean")
-	button.set_meta("physical_pose", 0)
-	button.set_meta("physical_target_tilt", 0.0)
-	for value in layers:
-		var layer := value as Control
-		if layer == null or not is_instance_valid(layer):
-			continue
-		var rest: Vector2 = layer.get_meta("physical_rest", layer.position)
-		layer.position = rest
-		layer.scale = Vector2.ONE
-		layer.rotation = 0.0
-	button.set_meta("physical_raised", false)
-	set_rest_z_index(button, int(button.get_meta("physical_rest_z_index", button.z_index)))
+		if layer != null:
+			layers.append(layer)
 	var frame := _physical_frame(button)
 	if frame != null:
-		set_card_shadow(frame, false, false, true)
+		_attach_lift(button, frame, layers, profile)
+	return layers
+
+static func pointer_tilt(button: Control) -> Vector2:
+	return LIFT.pointer(button)
+
+static func animate_physical_layers(button: Button, _layers: Array, raised: bool, held: bool, tilt: Vector2 = Vector2.ZERO) -> void:
+	var lift := button.get_node_or_null("PhysicalCardLift")
+	if lift == null:
+		return
+	if button.disabled or not button.is_visible_in_tree():
+		lift.reset()
+		return
+	lift.pose(-1 if held else (1 if raised else 0), tilt)
+
+# The screen owns the idle/selected order; the controller owns temporary lift.
+static func set_rest_z_index(button: Button, rest_z: int) -> void:
+	button.set_meta("physical_rest_z_index", rest_z)
+	var lift := button.get_node_or_null("PhysicalCardLift")
+	if lift != null:
+		lift.set_rest_z(rest_z)
+	else:
+		button.z_index = rest_z
+
+static func reset_card_lift(host: Control) -> void:
+	if host == null:
+		return
+	var lift := host.get_node_or_null("PhysicalCardLift")
+	if lift != null:
+		lift.reset()
+
+static func reset_physical_layers(button: Button, _layers: Array) -> void:
+	reset_card_lift(button)
+
+# Read-only face preview: only the printed region follows the pointer. No
+# clicks, no new gameplay actions, no keyboard focus or hidden information.
+static func bind_face_preview(host: Control, frame: TextureRect, layers: Array,
+		profile := "mini", use_host_hitbox := false) -> void:
+	var lift := _attach_lift(host, frame, layers, profile)
+	lift._mute = true
+	var area: Control = host
+	if not use_host_hitbox:
+		area = Control.new()
+		area.name = "CardHoverArea"
+		host.add_child(area)
+		place(area, Rect2(frame.position, frame.size))
+		area.mouse_filter = Control.MOUSE_FILTER_PASS
+		area.focus_mode = Control.FOCUS_NONE
+	area.mouse_entered.connect(func() -> void:
+		lift.pose(1, LIFT.pointer(area)))
+	area.mouse_exited.connect(func() -> void: lift.pose(0))
+	area.gui_input.connect(func(event: InputEvent) -> void:
+		if event is InputEventMouseMotion:
+			lift.pose(1, LIFT.pointer(area)))
 
 static func _physical_frame(button: Button) -> TextureRect:
 	for child in button.get_children():
@@ -409,7 +404,7 @@ static func bind_action(button: Button, frame: TextureRect, plate: TextureRect) 
 
 # Shared cards animate their printed layers, not the Button hitbox. The Table
 # keeps its authored deal/hover choreography; nested selectors stay fixed.
-static func bind_physical_feedback(button: Button, excluded: Array[String] = []) -> void:
+static func bind_physical_feedback(button: Button, excluded: Array[String] = [], profile := "card") -> void:
 	if button.has_meta("physical_feedback"):
 		return
 	button.set_meta("physical_feedback", true)
@@ -417,47 +412,52 @@ static func bind_physical_feedback(button: Button, excluded: Array[String] = [])
 	for child in button.get_children():
 		if child is Control and not child is BaseButton and child.mouse_filter == Control.MOUSE_FILTER_IGNORE and child.name != "OldPlateMask" and not excluded.has(String(child.name)):
 			layers.append(child)
-			child.set_meta("physical_rest", child.position)
-			child.pivot_offset = button.size * 0.5 - child.position
-	button.set_meta("physical_layers", layers)
-	button.set_meta("physical_rest_z_index", button.z_index)
+	var frame := _physical_frame(button)
+	if frame == null:
+		return
+	_attach_lift(button, frame, layers, profile)
 	# Do not move the clickable Button or baked compatibility mask.
-	var pose := func(raised: bool, held: bool, tilt: float = 0.0) -> void:
+	var pose := func(raised: bool, held: bool, tilt: Vector2 = Vector2.ZERO) -> void:
+		for fixed: BaseButton in button.get_meta("physical_fixed_controls", []):
+			if fixed.is_visible_in_tree() and (fixed.is_hovered() or fixed.has_focus() or
+					(fixed is OptionButton and fixed.get_popup().visible)):
+				reset_card_lift(button)
+				return
 		animate_physical_layers(button, layers, raised, held, tilt)
 	var sync := func() -> void:
 		if button.disabled:
-			pose.call(false, false, 0.0)
+			pose.call(false, false, Vector2.ZERO)
 			return
 		var active := button.is_hovered() or button.has_focus()
 		var held := button.is_pressed()
-		pose.call(active, held, pointer_tilt(button) if button.is_hovered() and not held else 0.0)
+		pose.call(active, held, pointer_tilt(button) if button.is_hovered() and not held else Vector2.ZERO)
 	button.set_meta("physical_feedback_sync", sync)
 	button.mouse_entered.connect(func() -> void:
 		if button.disabled:
-			pose.call(false, false, 0.0)
+			pose.call(false, false, Vector2.ZERO)
 		else:
 			pose.call(true, button.is_pressed(), pointer_tilt(button)))
 	button.mouse_exited.connect(func() -> void:
-		pose.call(button.has_focus() and not button.disabled, false, 0.0))
+		pose.call(button.has_focus() and not button.disabled, false, Vector2.ZERO))
 	button.focus_entered.connect(func() -> void:
-		pose.call(not button.disabled, button.is_pressed() and not button.disabled, 0.0))
+		pose.call(not button.disabled, button.is_pressed() and not button.disabled, Vector2.ZERO))
 	button.focus_exited.connect(func() -> void:
 		pose.call(button.is_hovered() and not button.disabled, button.is_hovered() and button.is_pressed() and not button.disabled,
-			pointer_tilt(button) if button.is_hovered() and not button.disabled else 0.0))
+			pointer_tilt(button) if button.is_hovered() and not button.disabled else Vector2.ZERO))
 	button.button_down.connect(func() -> void:
-		pose.call(false, not button.disabled, 0.0))
+		pose.call(false, not button.disabled, Vector2.ZERO))
 	button.button_up.connect(func() -> void:
 		if button.disabled:
-			pose.call(false, false, 0.0)
+			pose.call(false, false, Vector2.ZERO)
 		else:
 			pose.call(button.is_hovered() or button.has_focus(), false,
-				pointer_tilt(button) if button.is_hovered() else 0.0))
+				pointer_tilt(button) if button.is_hovered() else Vector2.ZERO))
 	button.pressed.connect(func() -> void:
 		if button.disabled:
-			pose.call(false, false, 0.0)
+			pose.call(false, false, Vector2.ZERO)
 		else:
 			pose.call(button.is_hovered() or button.has_focus(), false,
-				pointer_tilt(button) if button.is_hovered() else 0.0))
+				pointer_tilt(button) if button.is_hovered() else Vector2.ZERO))
 	button.gui_input.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseMotion and button.is_hovered() and not button.disabled and not button.is_pressed():
 			pose.call(true, false, pointer_tilt(button)))

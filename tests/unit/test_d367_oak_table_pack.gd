@@ -13,16 +13,18 @@ func _new_table_audio() -> Node:
 	return node
 
 
-func test_oak_deal_is_live_sample_and_all_five_cues_exist() -> void:
+func test_oak_deal_and_original_five_cues_plus_card_touch_exist() -> void:
 	var node := _new_table_audio()
 	var bank: Dictionary = node.get("_streams")
 	var approved := load(OAK_DEAL_PATH) as AudioStreamWAV
 	assert_not_null(approved)
-	assert_eq(bank.size(), 5)
+	assert_eq(bank.size(), 7)
 	assert_same(bank.get("deal"), approved)
 	for kind in CUES:
 		assert_not_null(bank.get(kind), "Missing live cue: " + kind)
-	assert_false(bank.has("hover"), "Hover should stay silent")
+	assert_false(bank.has("hover"), "Continuous pointer motion stays silent")
+	for kind in ["lift", "lay"]:
+		assert_not_null(bank.get(kind), "Missing phase cue: " + kind)
 
 
 func test_non_deal_oak_cues_are_distinct_short_pcm_streams() -> void:
@@ -66,3 +68,21 @@ func test_live_table_cues_play_on_ui_bus_and_repeat_cooldown_is_scoped() -> void
 	assert_eq(int(node.get("_voice_index")), before, "Repeated select should be throttled")
 	node.play_event("discard")
 	assert_eq(int(node.get("_voice_index")), (before + 1) % 4, "Different cue must still play")
+
+func test_card_touch_shared_cooldown_and_quiet_ui_bus() -> void:
+	var node := _new_table_audio()
+	node.play_event("lift")
+	var voice := node.get_child(0) as AudioStreamPlayer
+	assert_eq(voice.bus, "UI")
+	assert_almost_eq(voice.volume_db, node.output_volume_db - 10.0, 0.01)
+	var before: int = node._voice_index
+	node.play_event("lay")
+	assert_eq(node._voice_index, before, "Both touch cues share one cooldown")
+	SoundDirector._last_card_touch_ms = -100000
+	SoundDirector.play_card_touch(false)
+	var shared: AudioStreamPlayer = SoundDirector._card_touch
+	assert_eq(shared.bus, "UI")
+	assert_almost_eq(shared.volume_db, -22.0, 0.01)
+	var stream := shared.stream
+	SoundDirector.play_card_touch(true)
+	assert_same(shared.stream, stream, "Shared cue also throttles lift/lay")

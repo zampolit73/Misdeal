@@ -43,9 +43,9 @@ static func seal(parent: Control, area: Rect2, kind: String) -> void:
 	UNIFIED.place(icon, area)
 
 static func prepare_motion(button: Button) -> void:
-	UNIFIED.prepare_physical_layers(button, VISUALS)
+	UNIFIED.prepare_physical_layers(button, VISUALS, "event")
 
-static func animate(button: Button, raised: bool, held: bool, tilt: float = 0.0) -> void:
+static func animate(button: Button, raised: bool, held: bool, tilt: Vector2 = Vector2.ZERO) -> void:
 	var layers: Array = button.get_meta("physical_layers", [])
 	UNIFIED.animate_physical_layers(button, layers, raised, held, tilt)
 

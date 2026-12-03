@@ -86,6 +86,9 @@ func _ready() -> void:
 
 
 func refresh() -> void:
+	CARD_DS3_SKIN.UNIFIED.reset_card_lift(boss_panel)
+	CARD_DS3_SKIN.UNIFIED.reset_card_lift($Frame/HeldPanel)
+	CARD_DS3_SKIN.UNIFIED.reset_card_lift(discard_card_layer)
 	if not road_view.is_empty():
 		var remaining_road := maxi(0, 12 - _resolved_count())
 		subtitle.text = "ГАРТ ПОВЕРЖЕН" if road_view.boss_won else ("ГАРТ ЖДЁТ У ВОРОТ" if remaining_road == 0 else "ДО ГАРТА: %d %s" % [remaining_road, _card_word(remaining_road)])
@@ -283,26 +286,12 @@ func _on_slot_mouse_entered(index: int) -> void:
 	if index >= (_resolved_count() if not road_view.is_empty() else RunState.resolved_card_ids.size()):
 		return
 
-	var panel := slot_panels[index]
-	panel.z_index = 30
-	var tween := panel.create_tween()
-	tween.set_parallel(true)
-	tween.tween_property(panel, "scale", Vector2(1.10, 1.10), 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_property(panel, "modulate", Color(1.08, 1.02, 0.94, 1.0), 0.12)
-
 	_show_history_detail(index)
 
 
 func _on_slot_mouse_exited(index: int) -> void:
 	if index < 0 or index >= slot_panels.size():
 		return
-	var panel := slot_panels[index]
-	panel.z_index = 0
-	var tween := panel.create_tween()
-	tween.set_parallel(true)
-	tween.tween_property(panel, "scale", Vector2.ONE, 0.10)
-	tween.tween_property(panel, "modulate", Color.WHITE, 0.10)
-
 	detail_panel.visible = false
 
 
@@ -404,12 +393,14 @@ func play_milestone(milestone: int) -> void:
 
 func _reset_slot_z(panel: Panel) -> void:
 	if panel != null and is_instance_valid(panel):
+		CARD_DS3_SKIN.UNIFIED.reset_card_lift(panel)
 		panel.z_index = 0
 
 
 func _refresh_slots() -> void:
 	for index in range(slot_panels.size()):
 		var panel := slot_panels[index]
+		CARD_DS3_SKIN.UNIFIED.reset_card_lift(panel)
 		var art := panel.get_node("Art") as TextureRect
 		var symbol := panel.get_node("Symbol") as Label
 		var title_plate := panel.get_node("TitlePlate") as ColorRect

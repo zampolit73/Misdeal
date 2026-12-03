@@ -349,11 +349,11 @@ func _lift(button: Button, held: bool) -> void:
 		return
 	_refresh_frame(button, held)
 	button.set_meta("tarot_held", held)
-	var raised := _hovered == button and not held
-	PHYSICAL.animate(button, raised, held, _tarot_tilt(button) if raised else 0.0)
+	var raised := (_hovered == button or button.has_focus()) and not held
+	PHYSICAL.animate(button, raised, held, _tarot_tilt(button) if _hovered == button and raised else Vector2.ZERO)
 
 
-func _tarot_tilt(button: Button) -> float:
+func _tarot_tilt(button: Button) -> Vector2:
 	return UNIFIED.pointer_tilt(button)
 
 
@@ -366,7 +366,7 @@ func _tarot_pointer(event: InputEvent, button: Button) -> void:
 
 func _focus_changed(button: Button) -> void:
 	_update_hint()
-	_refresh_frame(button, bool(button.get_meta("tarot_held", false)))
+	_lift(button, bool(button.get_meta("tarot_held", false)))
 
 
 func _refresh_frame(button: Button, held: bool = false) -> void:

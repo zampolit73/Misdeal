@@ -56,10 +56,10 @@ func build(title: String, intro: String) -> void:
 		var button := enabled[index]
 		button.focus_neighbor_left = button.get_path_to(enabled[posmod(index - 1, enabled.size())])
 		button.focus_neighbor_right = button.get_path_to(enabled[(index + 1) % enabled.size()])
-	# Training has a native child selector; let that card keep a fixed pose.
+	# Training uses the same printed plane, but its native selector remains
+	# fixed and temporarily suppresses the lift while operating it.
 	for button in action_buttons:
-		if button != _training_description.get_parent():
-			UNIFIED.bind_physical_feedback(button)
+		UNIFIED.bind_physical_feedback(button, [], "training" if button == _training_description.get_parent() else "compact")
 	rest_button.grab_focus()
 
 
@@ -86,6 +86,10 @@ func _build_training(card: Dictionary) -> void:
 		if role == default_role:
 			_trainee.select(index)
 	UI.put(button, _trainee, Rect2(22, SELECTOR_Y, button.size.x - 44, 30))
+	button.set_meta("physical_fixed_controls", [_trainee])
+	_trainee.mouse_entered.connect(func() -> void: UNIFIED.reset_card_lift(button))
+	_trainee.focus_entered.connect(func() -> void: UNIFIED.reset_card_lift(button))
+	_trainee.get_popup().about_to_popup.connect(func() -> void: UNIFIED.reset_card_lift(button))
 	button.focus_neighbor_bottom = button.get_path_to(_trainee)
 	_trainee.focus_neighbor_top = _trainee.get_path_to(button)
 	_trainee.item_selected.connect(func(_index: int) -> void: _update_training(button))

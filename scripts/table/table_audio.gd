@@ -66,8 +66,8 @@ func _build_streams() -> void:
 		"milestone": _make_stream("milestone", 0.52),
 	}
 	_streams = _fallback_streams.duplicate()
-	_streams["lift"] = _make_card_touch(false)
-	_streams["lay"] = _make_card_touch(true)
+	_streams["lift"] = make_card_touch(false)
+	_streams["lay"] = make_card_touch(true)
 	var approved_deal := load(OAK_DEAL_PATH) as AudioStreamWAV
 	if approved_deal == null:
 		push_warning("TableAudio: D367B oak sample unavailable, using procedural deal")
@@ -81,7 +81,7 @@ func _build_streams() -> void:
 
 # Original short paper friction, no imported samples. Touch events are much
 # quieter than select/deal; the two cues share a cooldown and UI bus.
-func _make_card_touch(landing: bool) -> AudioStreamWAV:
+static func make_card_touch(landing: bool) -> AudioStreamWAV:
 	var count := roundi(float(OAK_RATE) * (0.105 if landing else 0.12))
 	var data := PackedByteArray()
 	data.resize(count * 2)

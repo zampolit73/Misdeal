@@ -219,6 +219,8 @@ static func apply_inspection(host: Control, illustration: TextureRect) -> bool:
     var title := UNIFIED.label(host, "DS3InspectCardTitle", "", Rect2(AT + Vector2(17, 221), Vector2(216, 62)), 20, UNIFIED.INK, true)
     title.max_lines_visible = 3
     UNIFIED.label(host, "DS3InspectCardHint", "ИЗ КНИГИ СУДЬБЫ", Rect2(AT + Vector2(14, 290), Vector2(222, 30)), 14, UNIFIED.MUTED)
+    UNIFIED.bind_face_preview(host, frame, [frame, well, illustration,
+        host.get_node("DS3InspectCardType"), title, host.get_node("DS3InspectCardHint")], "compact")
     return true
 
 static func apply_spread_slot(panel: Panel, art: TextureRect, title_plate: ColorRect,
@@ -252,6 +254,8 @@ static func _mini(host: Control, art: TextureRect, title_plate: ColorRect, title
         Vector2(dimensions.x * 0.88, dimensions.y * 0.23)), 11 if dimensions.x < 110 else 13, UNIFIED.GOLD, true, true)
     title.max_lines_visible = 2
     title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+    UNIFIED.bind_face_preview(host, frame, [frame, well, art, title], "spread" if prefix == "DS3Card" else "mini",
+        prefix == "DS3Card" and host.mouse_filter != Control.MOUSE_FILTER_IGNORE)
 
 static func set_mini_revealed(host: Control, revealed: bool, sidebar: bool = false) -> void:
     var frame := host.get_node_or_null("DS3SidebarFrame" if sidebar else "DS3CardFrame") as TextureRect
@@ -260,3 +264,6 @@ static func set_mini_revealed(host: Control, revealed: bool, sidebar: bool = fal
     var well := host.get_node_or_null("DS3SidebarArtWell" if sidebar else "DS3ArtWell") as Panel
     if well != null:
         well.visible = revealed
+    var hover_area := host.get_node_or_null("CardHoverArea") as Control
+    if hover_area != null:
+        hover_area.mouse_filter = Control.MOUSE_FILTER_PASS if revealed else Control.MOUSE_FILTER_IGNORE

@@ -249,18 +249,24 @@ func test_tarot_purse_real_card_copy_and_all_outcomes() -> void:
 				assert_eq(_text(card, "RewardHeader"), "ИСХОД")
 				assert_string_contains(_text(card, "Outcome"), "Кошелёк останется у мертвеца")
 			var bounds := card.get_global_rect()
+			var lift := card.get_node("PhysicalCardLift")
 			card.mouse_entered.emit()
-			await get_tree().create_timer(0.19).timeout
+			await get_tree().create_timer(0.25).timeout
 			assert_eq(card.get_global_rect(), bounds, "Stable clickable rectangle")
-			assert_almost_eq(frame.position.y, -SKIN.PHYSICAL_LIFT, 0.1)
-			assert_almost_eq(frame.scale.x, SKIN.PHYSICAL_HOVER_SCALE, 0.001)
+			assert_almost_eq(lift.elevation, 1.0, 0.01)
+			assert_gt(float(lift.projection.get_shader_parameter("face_scale")), 1.0)
+			assert_true(lift.cast_shadow.visible)
+			assert_eq(frame.material, lift.projection)
 			assert_eq(card.z_index, SKIN.PHYSICAL_Z_INDEX)
 			card.button_down.emit()
 			await get_tree().create_timer(0.13).timeout
-			assert_almost_eq(frame.scale.x, SKIN.PHYSICAL_PRESS_SCALE, 0.001)
-			assert_almost_eq(frame.position.y, SKIN.PHYSICAL_PRESS_SINK, 0.1)
+			assert_almost_eq(lift.elevation, -1.0, 0.01)
+			assert_lt(float(lift.projection.get_shader_parameter("height_px")), 0.0)
+			card.release_focus()
 			card.mouse_exited.emit()
-			await get_tree().create_timer(0.19).timeout
+			await get_tree().create_timer(0.25).timeout
+			assert_eq(lift.mode, 0)
+			assert_false(lift.cast_shadow.visible)
 			assert_eq(frame.scale, Vector2.ONE)
 			assert_eq(frame.position, Vector2.ZERO)
 			card.pressed.emit()

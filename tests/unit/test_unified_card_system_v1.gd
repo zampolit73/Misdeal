@@ -182,36 +182,45 @@ func test_protagonist_cards_share_c2_stock_and_stable_click_area() -> void:
 	assert_not_null(frame.get_node_or_null("PaperStock"))
 	var before := button.get_global_rect()
 	var rest_z := button.z_index
-	var expected_tilt := SKIN.pointer_tilt(button)
+	var lift := button.get_node("PhysicalCardLift")
+	var expected_tilt: Vector2 = lift.target_angles(SKIN.pointer_tilt(button))
+	var old_material := frame.material
 	button.mouse_entered.emit()
-	await get_tree().create_timer(0.20).timeout
+	await get_tree().create_timer(0.25).timeout
 	assert_eq(button.get_global_rect(), before, "The clickable hitbox stays fixed")
-	assert_almost_eq(frame.position.y, -SKIN.PHYSICAL_LIFT, 0.1)
-	assert_almost_eq(frame.scale.x, SKIN.PHYSICAL_HOVER_SCALE, 0.001)
-	assert_almost_eq(frame.rotation, expected_tilt, 0.001)
+	assert_almost_eq(lift.elevation, 1.0, 0.01)
+	assert_gt(float(lift.projection.get_shader_parameter("face_scale")), 1.0)
+	assert_lt(lift.angles.distance_to(expected_tilt), 0.005)
+	assert_eq(frame.material, lift.projection)
+	assert_true(lift.cast_shadow.visible)
+	assert_false(lift.stock.visible)
 	assert_eq(button.z_index, maxi(rest_z, SKIN.PHYSICAL_Z_INDEX))
 	var stock := frame.get_node("PaperStock") as Panel
 	var raised_stock := stock.get_theme_stylebox("panel") as StyleBoxFlat
 	assert_gt(raised_stock.shadow_size, 0)
 	button.button_down.emit()
 	await get_tree().create_timer(0.13).timeout
-	assert_almost_eq(frame.scale.x, SKIN.PHYSICAL_PRESS_SCALE, 0.001)
-	assert_almost_eq(frame.position.y, SKIN.PHYSICAL_PRESS_SINK, 0.1)
-	assert_almost_eq(frame.rotation, 0.0, 0.001)
+	assert_almost_eq(lift.elevation, -1.0, 0.01)
+	assert_lt(float(lift.projection.get_shader_parameter("face_scale")), 1.0)
+	assert_lt(float(lift.projection.get_shader_parameter("height_px")), 0.0)
+	assert_lt(lift.angles.length(), 0.005)
 	button.mouse_exited.emit()
-	await get_tree().create_timer(0.20).timeout
+	await get_tree().create_timer(0.25).timeout
 	assert_eq(frame.position, Vector2.ZERO)
 	assert_eq(frame.scale, Vector2.ONE)
 	assert_eq(frame.rotation, 0.0)
 	assert_eq(button.z_index, rest_z)
+	assert_eq(frame.material, old_material)
+	assert_false(lift.cast_shadow.visible)
+	assert_true(lift.stock.visible)
 	# The previously selected card remains raised above neutral cards when
 	# pointer feedback ends, without selecting a protagonist.
 	button.pressed.emit()
 	button.mouse_entered.emit()
-	await get_tree().create_timer(0.20).timeout
+	await get_tree().create_timer(0.25).timeout
 	assert_eq(button.z_index, SKIN.PHYSICAL_Z_INDEX)
 	button.mouse_exited.emit()
-	await get_tree().create_timer(0.20).timeout
+	await get_tree().create_timer(0.25).timeout
 	assert_eq(button.z_index, 15)
 	assert_false(RunState.has_chosen_protagonist())
 
@@ -248,28 +257,29 @@ func test_continuous_pointer_motion_only_retargets_lean_and_shadow_tracks_contac
 	var cut := frame.get_node("PaperCut/EndGrain") as TextureRect
 	var rest_cut := cut.position
 	var hitbox := button.get_global_rect()
-	SKIN.animate_physical_layers(button, layers, true, false, -SKIN.PHYSICAL_TILT_MAX)
-	var elevation_tween: Tween = button.get_meta("physical_card_feedback")
+	var lift := button.get_node("PhysicalCardLift")
+	SKIN.animate_physical_layers(button, layers, true, false, Vector2(-1, 0))
+	var elevation_tween: Tween = lift._elevation_tween
 	var shadow_tween: Tween = stock.get_meta("physical_shadow")
 	assert_eq(style.shadow_size, rest_shadow, "The shadow does not jump when lift begins")
 	# Simulated cursor sweep faster than the full hover duration.
 	for i in 8:
-		SKIN.animate_physical_layers(button, layers, true, false, lerpf(-SKIN.PHYSICAL_TILT_MAX, SKIN.PHYSICAL_TILT_MAX, float(i) / 7.0))
-		assert_eq(button.get_meta("physical_card_feedback"), elevation_tween)
+		SKIN.animate_physical_layers(button, layers, true, false, Vector2(lerpf(-1.0, 1.0, float(i) / 7.0), 0))
+		assert_eq(lift._elevation_tween, elevation_tween)
 		assert_eq(stock.get_meta("physical_shadow"), shadow_tween)
 		await get_tree().create_timer(0.025).timeout
-	assert_almost_eq(frame.position.y, -SKIN.PHYSICAL_LIFT, 0.1)
+	assert_almost_eq(lift.elevation, 1.0, 0.01)
 	assert_eq(style.shadow_size, 12)
 	assert_gt(cut.position.y, rest_cut.y, "Lift reveals more of the real cut")
 	assert_eq(stock.get_theme_stylebox("panel"), style, "Reuse one stock style")
 	await get_tree().create_timer(0.12).timeout
-	assert_almost_eq(frame.rotation, SKIN.PHYSICAL_TILT_MAX, 0.001)
+	assert_lt(lift.angles.distance_to(lift.target_angles(Vector2(1, 0))), 0.005)
 	SKIN.animate_physical_layers(button, layers, false, true)
 	await get_tree().create_timer(0.12).timeout
 	assert_eq(style.shadow_size, 3, "Pressed card makes a tight contact shadow")
 	assert_lt(cut.position.y, rest_cut.y)
 	assert_gt(cut.position.y, 0.0, "Stock remains solid when pressed")
-	assert_almost_eq(frame.position.y, SKIN.PHYSICAL_PRESS_SINK, 0.1)
+	assert_lt(float(lift.projection.get_shader_parameter("height_px")), 0.0)
 	assert_eq(button.get_global_rect(), hitbox)
 	SKIN.reset_physical_layers(button, layers)
 	assert_eq(style.shadow_size, rest_shadow)
@@ -314,3 +324,30 @@ func test_open_card_cut_uses_face_silhouette_not_a_second_rectangle() -> void:
 	SKIN.set_face_texture(frame, SKIN.FRAME)
 	assert_true(paper.visible)
 	assert_eq(button.get_global_rect(), hitbox)
+
+func test_read_only_miniature_lifts_only_revealed_face() -> void:
+	var row := HBoxContainer.new()
+	add_child_autofree(row)
+	var host := Panel.new()
+	host.custom_minimum_size = Vector2(100, 140)
+	row.add_child(host)
+	var frame := SKIN.mount(host, Rect2(Vector2.ZERO, Vector2(100, 140)))
+	var art := TextureRect.new()
+	host.add_child(art)
+	SKIN.place(art, Rect2(10, 10, 80, 80))
+	SKIN.bind_face_preview(host, frame, [frame, art], "mini", true)
+	await get_tree().process_frame
+	var lift := host.get_node("PhysicalCardLift")
+	var bounds := host.get_global_rect()
+	assert_eq(row.get_child_count(), 1, "Shadow never adds a layout slot")
+	host.mouse_entered.emit()
+	await get_tree().create_timer(0.25).timeout
+	assert_almost_eq(lift.elevation, 1.0, 0.01)
+	assert_eq(art.material, lift.projection)
+	assert_eq(host.get_global_rect(), bounds)
+	SKIN.set_face_texture(frame, SKIN.face(SKIN.MINI_SPLIT, true))
+	assert_eq(lift.mode, 0)
+	assert_null(art.material)
+	host.mouse_entered.emit()
+	assert_eq(lift.mode, 0, "Unknown face never projects")
+	assert_false(lift.cast_shadow.visible)

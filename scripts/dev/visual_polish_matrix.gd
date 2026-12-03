@@ -25,9 +25,11 @@ func _run() -> void:
 	state = root.get_node("RunState")
 	var planned := 0
 	var kinds := ["main", "intro_open", "intro_end", "class_idle", "class_knight", "class_ranger", "class_mage", "table_two", "table_hover", "table_one", "table_held", "camp_rest_iv", "camp_rest_xii", "dossier_knight", "dossier_ranger", "dossier_mage", "dossier_lost", "fate_0", "fate_4", "fate_8", "fate_12", "fate_final", "reward_major_upgrade", "reward_bonus_upgrade", "reward_normal_loot", "reward_death_wager", "reward_elite_artifact", "reward_details", "upgrade_knight", "upgrade_ranger", "upgrade_mage", "event_moon_seal", "event_resolved", "event_blood_ledger", "event_chained_prisoner", "event_bone_tax", "event_unsent_letters", "event_last_signal", "event_banner_seamstress", "event_curse_forge", "shop_poor", "shop_rich", "shop_bought", "well_poor", "well_rich", "well_selected", "well_alternative", "end_victory", "end_defeat", "end_full", "battle_solo", "battle_duo", "battle_trio", "battle_orders4", "battle_orders5", "battle_wave"]
-	# The two extra states are opt-in to keep the full matrix contract at 61.
+	# Extra physical states are opt-in to keep the full matrix contract at 61.
 	if args.size() == 3:
-		kinds.append_array(["table_hover_tilt", "table_press"])
+		kinds.append_array(["table_hover_tilt", "table_press", "class_knight_lift",
+			"event_blood_ledger_lift", "reward_major_upgrade_lift", "reward_elite_artifact_lift",
+			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_event_lift"])
 	for kind in kinds:
 		if args.size() == 3 and kind not in args[2].split(","):
 			continue
@@ -45,6 +47,10 @@ func _run() -> void:
 	quit()
 
 func _fixture(kind: String) -> void:
+	var capture_name := kind
+	var preview_lift := kind.ends_with("_lift")
+	if preview_lift:
+		kind = kind.trim_suffix("_lift").trim_suffix("_training").trim_suffix("_slot")
 	seed(418)
 	state.call("reset_run")
 	state.call("choose_protagonist", "knight")
@@ -54,7 +60,9 @@ func _fixture(kind: String) -> void:
 	if kind == "battle_duo":
 		state.call("recruit_companion", "ranger", "native visual QA")
 	var path := "table/table.tscn"
-	if kind == "main": path = "main/main.tscn"
+	if kind == "reader": path = "table/card_lore_inspect.tscn"
+	elif kind.begins_with("act2_"): path = "dev/act2_southern_road_deck.tscn"
+	elif kind == "main": path = "main/main.tscn"
 	elif kind.begins_with("intro_"): path = "intro/intro.tscn"
 	elif kind.begins_with("class_"): path = "class_select/class_select.tscn"
 	elif kind.begins_with("dossier_"):
@@ -138,7 +146,17 @@ func _fixture(kind: String) -> void:
 	root.add_child(scene)
 	current_scene = scene
 	await create_timer(0.8).timeout
-	if kind == "intro_end":
+	if kind == "reader":
+		scene.call("present", "МОГИЛЬНЫЙ ЗВОН", "БОЙ", "Звонарь исцеляет нежить. Проверка полного описания карты.",
+			preload("res://scripts/ui/card_art_catalog.gd").get_run_card_texture("grave_bell"))
+	elif kind.begins_with("act2_"):
+		scene.route.setup(4201)
+		if kind == "act2_event":
+			scene.route.active = scene.RUN.CATALOG.data[0]
+			scene._show_card()
+		else:
+			scene._show_offers()
+	elif kind == "intro_end":
 		scene.call("_show_frame", 5)
 	elif kind.begins_with("class_") and kind != "class_idle":
 		scene.call("_select_role", kind.trim_prefix("class_"))
@@ -181,7 +199,27 @@ func _fixture(kind: String) -> void:
 			if id.begins_with(role): ids.append(id)
 		scene.call("_setup_upgrade_buttons", ids)
 	await create_timer(0.35).timeout
-	await _save(kind, path)
+	if preview_lift:
+		var found: Array[Node] = []
+		_find_lifts(scene, found)
+		var candidates: Array[Node] = []
+		for lift in found:
+			lift.reset()
+			if lift.frame.is_visible_in_tree() and lift.frame.texture == lift._skin.FRAME and not (lift.button is BaseButton and lift.button.disabled):
+				candidates.append(lift)
+		if candidates.is_empty():
+			push_error("No open physical card in fixture " + capture_name)
+			scene.queue_free()
+			await process_frame
+			return
+		var chosen: Node = candidates[0]
+		if (kind == "class_knight" or capture_name == "camp_rest_iv_training_lift") and candidates.size() > 1:
+			chosen = candidates[1]
+		elif capture_name == "fate_4_slot_lift":
+			chosen = scene.slot_panels[0].get_node("PhysicalCardLift")
+		chosen.pose(1, Vector2(0.65, 0.35))
+		await create_timer(0.3).timeout
+	await _save(capture_name, path)
 	if kind == "end_full":
 		scene.get_node("SummaryScroll").scroll_vertical = 100000
 		await process_frame
@@ -207,6 +245,12 @@ func _fixture(kind: String) -> void:
 	scene.queue_free()
 	await process_frame
 	await process_frame
+
+func _find_lifts(node: Node, found: Array[Node]) -> void:
+	if node.name == "PhysicalCardLift":
+		found.append(node)
+	for child in node.get_children():
+		_find_lifts(child, found)
 
 func _key(action: StringName) -> void:
 	var input := InputEventAction.new()
