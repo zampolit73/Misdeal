@@ -69,7 +69,7 @@ func refresh() -> Array[Button]:
 		offer.plate.texture = UNIFIED.button_texture("disabled" if button.disabled else "idle", false)
 		offer.price.visible = not button.disabled
 		offer.status.visible = button.disabled
-		offer.status.text = "%d золота\n%s" % [price, reason]
+		offer.status.text = reason if item in RunState.camp_stop.sold else "%d золота\n%s" % [price, reason]
 		offer.status.tooltip_text = offer.status.text
 		if button.disabled:
 			for points in range(13, 9, -1):

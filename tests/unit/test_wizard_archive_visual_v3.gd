@@ -56,15 +56,16 @@ func test_partial_profile_real_artwork_and_four_native_pages() -> void:
 	await get_tree().process_frame
 	_assert_page(screen, 0)
 	var relic: Control = screen._reliquary
-	assert_eq(relic._buttons.size(), RunState.ARTIFACT_PATHS.size())
-	assert_eq(relic._count.text, "Найдено 2 / 13")
+	assert_eq(relic._buttons.size(), 13)
+	assert_eq(relic._page_count, 2)
+	assert_eq(relic._count.text, "Найдено 2 / 25")
 	var shield_index: int = relic._ids.find("dead_mans_shield")
 	relic._buttons[shield_index].pressed.emit()
 	assert_eq(relic._title.text, RunState.get_artifact("dead_mans_shield").title)
 	assert_eq(relic._description.text, RunState.get_artifact("dead_mans_shield").description)
 	assert_null(relic._portrait.material, "Do not regrade actual relic art")
 	assert_eq(relic._description.get_theme_color("default_color"), VISUAL.COPY)
-	var unknown: int = relic._ids.size() - 1
+	var unknown: int = relic._buttons.size() - 1
 	relic._buttons[unknown].pressed.emit()
 	assert_eq(relic._status.text, "НИША ЗАКРЫТА")
 	screen._tabs[1].pressed.emit()
@@ -102,7 +103,7 @@ func test_partial_profile_real_artwork_and_four_native_pages() -> void:
 
 func test_empty_profile_and_return_to_table() -> void:
 	var screen := _open()
-	assert_eq(screen._reliquary._count.text, "Найдено 0 / 13")
+	assert_eq(screen._reliquary._count.text, "Найдено 0 / 25")
 	screen._tabs[2].pressed.emit()
 	assert_true(screen._chronicle._empty.visible)
 	assert_false(screen._chronicle._details.visible)
@@ -116,7 +117,7 @@ func test_empty_profile_and_return_to_table() -> void:
 	assert_true(screen.is_queued_for_deletion())
 
 
-func test_all_thirteen_relics_share_unique_alpha_v2_art() -> void:
+func test_all_twenty_five_relics_share_unique_alpha_v2_art() -> void:
 	var art := preload("res://scripts/ui/artifact_art_catalog.gd")
 	var paths: Dictionary = {}
 	for id: String in RunState.ARTIFACT_PATHS:
@@ -137,7 +138,7 @@ func test_all_thirteen_relics_share_unique_alpha_v2_art() -> void:
 		var digest := FileAccess.get_sha256(expected_path)
 		assert_false(paths.has(digest), "Unique asset per ID")
 		paths[digest] = true
-	assert_eq(paths.size(), 13)
+	assert_eq(paths.size(), 25)
 	assert_null(art.get_reliquary_texture("invalid_relic"))
 	assert_null(art.get_texture("invalid_relic"))
 
@@ -147,10 +148,32 @@ func test_full_reliquary_displays_real_art_and_keeps_discovery_state() -> void:
 		profile.relics[id] = true
 	var screen := _open()
 	var relic: Control = screen._reliquary
-	assert_eq(relic._count.text, "Найдено 13 / 13")
-	for index in range(relic._ids.size()):
-		relic._buttons[index].pressed.emit()
-		assert_eq(relic._title.text, RunState.get_artifact(relic._ids[index]).title)
-		assert_not_null(relic._portrait.texture)
-		assert_eq(relic._status.text, "НАЙДЕНО")
-	assert_eq(profile.relics.size(), 13)
+	assert_eq(relic._count.text, "Найдено 25 / 25")
+	for page in range(relic._page_count):
+		relic._show_page(page)
+		for index in range(relic._page_size):
+			var global_index: int = page * relic._page_size + index
+			if global_index >= relic._ids.size():
+				assert_true(relic._buttons[index].disabled)
+				assert_false(relic._buttons[index].visible)
+				continue
+			relic._buttons[index].pressed.emit()
+			assert_eq(relic._title.text, RunState.get_artifact(relic._ids[global_index]).title)
+			assert_not_null(relic._portrait.texture)
+			assert_eq(relic._status.text, "НАЙДЕНО")
+	assert_eq(profile.relics.size(), 25)
+
+
+func test_second_page_keeps_unknown_names_hidden_and_navigation_works() -> void:
+	profile.relics["ash_chalice"] = true
+	var screen := _open()
+	var relic: Control = screen._reliquary
+	relic._next.pressed.emit()
+	assert_eq(relic._page, 1)
+	assert_eq(relic._page_label.text, "2 / 2")
+	assert_eq(relic._title.text, RunState.get_artifact("ash_chalice").title)
+	relic._buttons[0].pressed.emit()
+	assert_eq(relic._title.text, "Неизвестная реликвия")
+	assert_eq(relic._buttons[0].accessibility_name, "Скрытая реликвия")
+	relic._previous.pressed.emit()
+	assert_eq(relic._page, 0)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ArtifactData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/artifact_data.gd" id="1_artifact"]
+
+[resource]
+script = ExtResource("1_artifact")
+artifact_id = "vanguard_spurs"
+title = "ШПОРЫ АВАНГАРДА"
+description = "Рыцарь движется на 18% быстрее в приказе «Натиск»."
+target_role = "knight"
+effect = "assault_speed"
+effect_value = 1.18

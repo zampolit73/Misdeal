@@ -22,6 +22,13 @@ var _description: RichTextLabel
 var _count: Label
 var _notice: Label
 var _selected := -1
+var _page := 0
+var _page_size: int = LAYOUT.data.slots.size()
+var _page_count := 1
+var _discovered: Dictionary = {}
+var _previous: Button
+var _next: Button
+var _page_label: Label
 
 
 func _ready() -> void:
@@ -29,6 +36,10 @@ func _ready() -> void:
 	for path: String in LAYOUT.data.unknown_textures:
 		_unknown.append(asset(path))
 	_build_niches()
+	_page_count = ceili(float(_ids.size()) / _page_size)
+	_previous = _page_button(Rect2(455, 655, 50, 28), "‹", "Предыдущая страница", -1)
+	_page_label = caption(self, Rect2(510, 655, 96, 28), "", 18, GOLD)
+	_next = _page_button(Rect2(610, 655, 50, 28), "›", "Следующая страница", 1)
 
 	var details: Dictionary = LAYOUT.data.details
 	_status = caption(self, rect(details.status), "", 17, MUTED)
@@ -56,13 +67,32 @@ func first_niche() -> Button:
 
 
 func set_collection(relics: Dictionary, error_message: String) -> void:
+	_discovered = relics.duplicate()
 	var found := 0
+	for id in _ids:
+		if relics.has(id):
+			found += 1
+	_count.text = "Найдено %d / %d" % [found, _ids.size()]
+	_notice.text = error_message
+	_notice.visible = not error_message.is_empty()
+	_show_page(0)
+
+
+func _show_page(page: int) -> void:
+	_page = clampi(page, 0, _page_count - 1)
 	var first_found := -1
-	_artworks.resize(_ids.size())
-	for index in _ids.size():
-		var id := _ids[index]
-		var known := relics.has(id)
+	_artworks.resize(_page_size)
+	for index in _buttons.size():
+		var entry_index := _page * _page_size + index
 		var niche := _buttons[index]
+		niche.visible = entry_index < _ids.size()
+		niche.disabled = not niche.visible
+		_artworks[index] = null
+		if not niche.visible:
+			niche.set_pressed_no_signal(false)
+			continue
+		var id := _ids[entry_index]
+		var known := _discovered.has(id)
 		var artwork := niche.get_node("Artwork") as TextureRect
 		var art_area := rect(LAYOUT.data.slots[index].art_rect)
 		art_area.position -= niche.position
@@ -70,9 +100,9 @@ func set_collection(relics: Dictionary, error_message: String) -> void:
 		question.visible = not known
 		var texture := _item_art(id) if known else null
 		_artworks[index] = texture
-		artwork.texture = texture if known else _unknown[index % _unknown.size()]
+		artwork.texture = texture if texture != null else _unknown[index % _unknown.size()]
 		var fit := art_area.size
-		if not known:
+		if texture == null:
 			fit *= 0.73
 		var original := artwork.texture.get_size()
 		var ratio := minf(fit.x / original.x, fit.y / original.y)
@@ -81,14 +111,13 @@ func set_collection(relics: Dictionary, error_message: String) -> void:
 		question.position = artwork.position + Vector2(0, artwork.size.y * 0.46)
 		question.size = Vector2(artwork.size.x, 28)
 		niche.accessibility_name = RunState.get_artifact(id).title if known else "Скрытая реликвия"
-		if known:
-			if first_found == -1:
-				first_found = index
-			found += 1
-	_count.text = "Найдено %d / %d" % [found, _ids.size()]
-	_notice.text = error_message
-	_notice.visible = not error_message.is_empty()
-	_selected = -1
+		if known and first_found == -1:
+			first_found = index
+	_previous.disabled = _page == 0
+	_next.disabled = _page == _page_count - 1
+	_update_page_caption(_previous)
+	_update_page_caption(_next)
+	_page_label.text = "%d / %d" % [_page + 1, _page_count]
 	_select(maxi(0, first_found))
 
 
@@ -118,13 +147,15 @@ func _build_niches() -> void:
 
 
 func _select(index: int) -> void:
+	if index < 0 or index >= _buttons.size() or _buttons[index].disabled:
+		return
 	_selected = index
 	_buttons[index].set_pressed_no_signal(true)
 	for button in _buttons:
 		_update_highlight(button)
 	var texture := _artworks[index]
 	if texture != null:
-		var relic := RunState.get_artifact(_ids[index])
+		var relic := RunState.get_artifact(_ids[_page * _page_size + index])
 		_status.text = "НАЙДЕНО"
 		_portrait.texture = texture
 		_portrait.position = _portrait_area.position
@@ -151,7 +182,10 @@ func _update_highlight(niche: Button) -> void:
 
 func _item_art(id: String) -> Texture2D:
 	# Trim the atlas cell's transparent margin so the visible object rests on the cushion.
-	var image := ART.get_reliquary_texture(id).get_image()
+	var texture := ART.get_reliquary_texture(id)
+	if texture == null:
+		return null
+	var image := texture.get_image()
 	return ImageTexture.create_from_image(image.get_region(image.get_used_rect()))
 
 
@@ -199,3 +233,38 @@ static func hotspot(parent: Control, area: Rect2, accessible_title: String) -> B
 		button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
 	put(parent, button, area)
 	return button
+
+
+func _page_button(area: Rect2, glyph: String, title: String, direction: int) -> Button:
+	var button := hotspot(self, area, title)
+	VISUAL.style_button(button)
+	caption(button, Rect2(Vector2.ZERO, area.size), glyph, 30, GOLD).name = "Arrow"
+	button.pressed.connect(_step_page.bind(direction))
+	button.focus_entered.connect(_update_page_caption.bind(button))
+	button.focus_exited.connect(_update_page_caption.bind(button))
+	button.mouse_entered.connect(_update_page_caption.bind(button))
+	button.mouse_exited.connect(_update_page_caption.bind(button))
+	return button
+
+
+func _update_page_caption(button: Button) -> void:
+	var arrow := button.get_node("Arrow") as Label
+	if button.disabled:
+		arrow.modulate.a = 0.31
+	else:
+		arrow.modulate = Color.WHITE if button.has_focus() or button.is_hovered() else Color(0.85, 0.85, 0.85)
+
+
+func _step_page(direction: int) -> void:
+	var page := clampi(_page + direction, 0, _page_count - 1)
+	if page != _page:
+		_show_page(page)
+		_buttons[_selected].grab_focus()
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not is_visible_in_tree() or not event is InputEventKey or not event.pressed or event.echo:
+		return
+	if event.keycode == KEY_PAGEUP or event.keycode == KEY_PAGEDOWN:
+		get_viewport().set_input_as_handled()
+		_step_page(-1 if event.keycode == KEY_PAGEUP else 1)

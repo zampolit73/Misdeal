@@ -3,8 +3,9 @@
 - [x] C approved; redraw all 13 canonical relics at higher detail, shared art catalog and source provenance.
 - [x] Import, full GUT 434/434, targeted 33/33, alpha QA sheet.
 - [ ] Native visual/user acceptance in F6, CI (display unavailable locally).
-- [ ] Discuss 12 distinct relic effects (13→25, later 35–40 only if warranted); preserve current effects, avoid acquisition duplicates and excessive power stacking.
-- [ ] Extend reliquary beyond 13 authored niches, acquisition/merchant/reward/save regression, playtest. Rarity differentiation is proposed, not approved.
+- [x] Implement 12 distinct relics (13→25); preserve original effects/IDs and acquisition constraints. 6 class-specific + 6 universal, C art.
+- [x] Relic archive 13+12, stable save, merchant/rest, combat effects, Act II handoff, F6 full collection fixture.
+- [ ] Native visual acceptance and playtest of new values. No rarity system or dedicated new Act II relic drops until separately discussed.
 
 ## Hero Development Art V2 · A
 

@@ -47,6 +47,10 @@ func _finish(source: Node, roles: Array, index: int) -> void:
 	source.starting_style = STYLES[roles[0]]
 	source.oath_rank = 1 + (index % 5)
 	source.add_artifact("harvest_ring")
+	source.add_artifact("cursed_hourglass")
+	source.add_artifact("iron_rosary")
+	source.add_artifact({"knight": "executioner_blade", "ranger": "watchful_eye", "mage": "ash_chalice"}[roles[0]])
+	source.add_artifact("hermit_medallion" if roles.size() == 1 else "oath_banner")
 	source.add_hero_upgrade(UPGRADES[roles[0]])
 	source.party_hp_bonus = 5.0
 	source.party_damage_bonus = 2.0
@@ -106,6 +110,7 @@ func _fixture_battle(deck: Control, expected: Dictionary) -> void:
 			heroes.append(actor.visual_role)
 			_check(is_equal_approx(actor.hp,float(hp[actor.visual_role])),"inherited wounds in actual spawned unit")
 			_check(is_equal_approx(actor.max_hp,state.get_hero_max_hp(actor.visual_role)) and is_equal_approx(actor.damage,float(state.get_effective_hero_stats(actor.visual_role).damage)),"inherited equipment/build stats")
+			_check(actor.relic_effects.has("opening_damage") and actor.relic_effects.has("opening_guard"),"inherited expansion combat effects")
 	_check(heroes == state.party_roles and jack == state.has_jack_companion(),"actual carried heroes and Jack spawn")
 	_check(state.wizard_debt_active == expected.wizard_debt_active,"old wager retains danger before battle")
 	_check(battle.sacrifice_order_unlocked == expected.sacrifice_order_ready and battle.defiance_order_unlocked == expected.defiance_order_ready,"next battle orders retained")

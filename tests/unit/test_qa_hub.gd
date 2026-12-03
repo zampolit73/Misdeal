@@ -97,6 +97,14 @@ func test_session_isolates_save_memory_and_restores_original_state_and_services(
 	assert_eq(RunState.active_card_id,"candle_seller")
 	assert_eq(RunState.get_role_upgrade_count("mage"),1)
 	assert_false(RunState.can_recruit_companion("ranger"))
+	var archive_before: Dictionary = previous_archive.relics.duplicate(true)
+	var relic_catalog: Dictionary = {}
+	for entry in hub.get_entries():
+		if entry.id == "screen:archive_relics_full": relic_catalog = entry
+	assert_false(relic_catalog.is_empty())
+	assert_true(session.prepare(relic_catalog, {}))
+	assert_eq(ARCHIVE.shared.relics.size(), 25)
+	assert_eq(previous_archive.relics, archive_before)
 	session.free()
 	assert_same(SAVE.shared,previous_save)
 	assert_same(MEMORY.shared,previous_memory)

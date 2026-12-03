@@ -134,6 +134,7 @@ static func _add_shared(rows: Array[Dictionary], used: Dictionary) -> void:
 		["table_inspect", "КАРТЫ", "Чтение карты со стола", "scenes/table/table.tscn", "party", "I", "inspect"],
 		["squad", "ИНТЕРФЕЙС", "Отряд · действующее досье", "scenes/table/squad_status.tscn", "party", "common", ""],
 		["archive_relics", "ИНТЕРФЕЙС", "Архив · реликвии", "scenes/archive/wizard_archive.tscn", "", "common", "archive_0"],
+		["archive_relics_full", "ИНТЕРФЕЙС", "Архив · все 25 реликвий (QA)", "scenes/archive/wizard_archive.tscn", "relic_catalog", "common", "archive_5"],
 		["archive_enemies", "ИНТЕРФЕЙС", "Архив · бестиарий", "scenes/archive/wizard_archive.tscn", "", "common", "archive_1"],
 		["archive_history", "ИНТЕРФЕЙС", "Архив · хроники", "scenes/archive/wizard_archive.tscn", "", "common", "archive_2"],
 		["archive_challenges", "ИНТЕРФЕЙС", "Архив · испытания", "scenes/archive/wizard_archive.tscn", "", "common", "archive_3"],

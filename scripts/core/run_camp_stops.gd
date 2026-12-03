@@ -82,11 +82,17 @@ static func price(state: Node, item: String) -> int:
 			base_price = artifact.merchant_price if artifact != null and artifact.merchant_price > 0 else RELIC_PRICE
 		"upgrade": base_price = UPGRADE_PRICE
 		"heal": base_price = HEAL_PRICE
-	return state.get_merchant_price(base_price)
+	var amount: int = state.get_merchant_price(base_price)
+	var key: ArtifactData = state.get_relic_effects(state.protagonist_role).get("relic_discount")
+	if item.begins_with("relic/") and item != "relic/usurer_key" and key != null:
+		amount = ceili(float(amount) * key.effect_value)
+	return amount
 
 
 static func rest_fraction(state: Node) -> float:
-	return CHARTER.SCARS_REST if CHARTER.oath_applies(state.oath_rank, 2) else REST_HEAL
+	var base: float = CHARTER.SCARS_REST if CHARTER.oath_applies(state.oath_rank, 2) else REST_HEAL
+	var flask: ArtifactData = state.get_relic_effects(state.protagonist_role).get("rest_bonus")
+	return minf(1.0, base + flask.effect_value) if flask != null else base
 
 
 static func has_wounds(state: Node) -> bool:
@@ -129,6 +135,8 @@ static func apply(state: Node, action: String) -> bool:
 	if not restriction(state, action).is_empty():
 		return false
 	var is_shop: bool = state.camp_stop.slot == SHOP_SLOT
+	# Lock the authorized quote before the purchased relic changes its price.
+	var purchase_price := price(state, action) if is_shop and action != "leave" else 0
 	var id := action.get_slice("/", 1)
 	match action.get_slice("/", 0):
 		"rest", "heal":
@@ -144,7 +152,7 @@ static func apply(state: Node, action: String) -> bool:
 		"relic":
 			if not state.add_artifact(id): return false
 	if is_shop and action != "leave":
-		state.gold -= price(state, action)
+		state.gold -= purchase_price
 		state.camp_stop.sold.append(action)
 	else:
 		state.camp_stop.clear()

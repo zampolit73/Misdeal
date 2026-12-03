@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ArtifactData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/artifact_data.gd" id="1_artifact"]
+
+[resource]
+script = ExtResource("1_artifact")
+artifact_id = "watchful_eye"
+title = "ГЛАЗ ДОЗОРНОГО"
+description = "Следопыт наносит на 12% больше урона с дистанции от 160 ед."
+target_role = "ranger"
+effect = "long_range_damage"
+effect_value = 1.12
+effect_threshold = 160.0

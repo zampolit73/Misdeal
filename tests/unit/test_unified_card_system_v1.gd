@@ -375,3 +375,23 @@ func test_all_nine_development_cards_use_unique_v2_game_art() -> void:
 		assert_false(images.has(digest), "Unique picture for each skill")
 		images[digest] = true
 	assert_eq(images.size(), 9)
+
+
+func test_merchant_reprices_unsold_relics_after_key_purchase() -> void:
+	RunState.reset_run()
+	RunState.choose_protagonist("knight")
+	RunState.gold = 200
+	RunState.camp_stop = {"slot": 8, "stock": ["relic/usurer_key", "relic/iron_rosary", "heal"], "sold": []}
+	var stops := preload("res://scripts/core/run_camp_stops.gd")
+	var view := MERCHANT.new()
+	add_child_autofree(view)
+	view.build("ТОРГОВЕЦ", "")
+	await get_tree().process_frame
+	assert_eq(view._offers["relic/usurer_key"].price.text, "50 ЗОЛОТА")
+	assert_eq(view._offers["relic/iron_rosary"].price.text, "50 ЗОЛОТА")
+	assert_true(stops.apply(RunState, "relic/usurer_key"))
+	view.refresh()
+	assert_eq(view._offers["relic/usurer_key"].status.text, "Куплено")
+	assert_eq(view._offers["relic/iron_rosary"].price.text, "40 ЗОЛОТА")
+	assert_eq(view._offers["heal"].price.text, "25 ЗОЛОТА")
+	assert_not_null(view._offers["relic/iron_rosary"].art.texture)

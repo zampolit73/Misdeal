@@ -265,3 +265,7 @@ Original project image generation in approved C style from Misdeal's canonical r
 ## Relic V2 cutout QA — relic-art-v2-qa-sheet
 
 Technical contact sheet from the real project runtime textures; [review](docs/qa/relic_art_v2/README.md). PROJECT-ORIGIN, not an engine framebuffer.
+
+## Relic expansion V1 — relic-expansion-v1 / relic-expansion-v1-qa
+
+Twelve generated project-origin cutouts in approved C style, lossless WebP 384×384. Source and receipt hashes: [record](assets/source_archive/relic_expansion_v1/README.md); [technical catalog](docs/qa/relic_expansion_v1/README.md). No external intake; commercial release review remains open.

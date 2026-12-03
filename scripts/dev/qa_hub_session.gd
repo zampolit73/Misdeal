@@ -141,6 +141,11 @@ func prepare(entry: Dictionary, options: Dictionary) -> bool:
 	# Isolated legacy launchers may maintain their own RunState fixture.
 	# Always clear stale active cards before entering a different check.
 	var prep: String=entry.get("prep","")
+	if prep=="relic_catalog":
+		# Only the sandbox profile is populated; never open the player collection.
+		for id: String in state.ARTIFACT_PATHS:
+			qa_archive.relics[id]=true
+		return true
 	if prep.is_empty():
 		if bool(entry.get("isolated",false)): state.reset_run()
 		return true
@@ -256,8 +261,9 @@ func _after_launch(action: String, serial: int) -> void:
 		if is_instance_valid(deck.battle): deck.battle._finish_battle(false)
 	elif action.begins_with("archive_"):
 		var tab := int(action.trim_prefix("archive_"))
-		scene._show_tab(mini(tab,3))
+		scene._show_tab(0 if tab==5 else mini(tab,3))
 		if tab==4: scene._challenges.open_collection()
+		if tab==5: scene._reliquary._show_page(1)
 	elif action == "loss" or action == "win":
 		scene._finish_battle(action == "win")
 	elif action == "pause" or action == "inspect":

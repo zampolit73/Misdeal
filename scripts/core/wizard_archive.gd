@@ -187,10 +187,13 @@ func _evaluate_achievements(state: Dictionary, run_uid: String, earned_at: Strin
 	var relic_count := 0
 	for id in RunState.ARTIFACT_PATHS:
 		if relics.has(id): relic_count += 1
+	var legacy_relic_count := 0
+	for id in ACHIEVEMENTS.LEGACY_RELIC_IDS:
+		if relics.has(id): legacy_relic_count += 1
 	var enemy_count := 0
 	for id in ENEMY_IDS:
 		if enemies.has(id): enemy_count += 1
-	for id in ACHIEVEMENTS.eligible(state, relic_count, enemy_count, history):
+	for id in ACHIEVEMENTS.eligible(state, relic_count, enemy_count, history, legacy_relic_count):
 		if achievements.has(id): continue
 		achievements[id] = {"run_uid": run_uid, "earned_at": earned_at}
 		_dirty = true

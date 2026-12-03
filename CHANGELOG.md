@@ -1,3 +1,9 @@
+## 2026-12-03 — Relic System 2.0 / 25 relics
+
+- Add 12 unique relic resources and approved C-style transparent illustrations: class-specific combat modifiers, solo/party builds, opening wave buffs, stacking-aware splash, merchant discount and rest bonus. Preserve original 13 and existing drop counts.
+- Two-page reliquary 13+12, old milestone checks original IDs, native opt-in QA fixtures and F6 full catalog sandbox. Existing save format and Act II inheritance retained; merchant locks purchase price before applying relic and shows purchased status without historical repricing.
+- Godot 4.7.2 full GUT 443/443 before final UI/F6 follow-up, 62/62 final targeted (2999 assertions); Act II handoff 715/715. Native display unavailable, player visual/balance review pending.
+
 ## 2026-12-03 — Relic Art V2 / style C
 
 - Redraw all 13 existing relic icons as individual 384×384 lossless RGBA WebPs, based on the selected C direction. Use the same catalog across rewards, merchant, archive, dossier, events and run summary. Preserve old atlases as fallbacks and all gameplay/data IDs.

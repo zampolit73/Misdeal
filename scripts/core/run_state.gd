@@ -67,7 +67,19 @@ const ARTIFACT_PATHS := {
 	"hollow_fletching": "res://resources/artifacts/hollow_fletching.tres",
 	"watch_bell": "res://resources/artifacts/watch_bell.tres",
 	"marked_coin": "res://resources/artifacts/marked_coin.tres",
-	"scar_seal": "res://resources/artifacts/scar_seal.tres"
+	"scar_seal": "res://resources/artifacts/scar_seal.tres",
+	"vanguard_spurs": "res://resources/artifacts/vanguard_spurs.tres",
+	"executioner_blade": "res://resources/artifacts/executioner_blade.tres",
+	"watchful_eye": "res://resources/artifacts/watchful_eye.tres",
+	"hunter_charm": "res://resources/artifacts/hunter_charm.tres",
+	"eclipse_shard": "res://resources/artifacts/eclipse_shard.tres",
+	"ash_chalice": "res://resources/artifacts/ash_chalice.tres",
+	"hermit_medallion": "res://resources/artifacts/hermit_medallion.tres",
+	"usurer_key": "res://resources/artifacts/usurer_key.tres",
+	"cursed_hourglass": "res://resources/artifacts/cursed_hourglass.tres",
+	"iron_rosary": "res://resources/artifacts/iron_rosary.tres",
+	"pilgrim_flask": "res://resources/artifacts/pilgrim_flask.tres",
+	"oath_banner": "res://resources/artifacts/oath_banner.tres"
 }
 
 const HERO_ROLES: Array[String] = ["knight", "ranger", "mage"]
@@ -805,6 +817,14 @@ func get_available_artifact_ids() -> Array[String]:
 			continue
 		if artifact.target_role != "*" and not is_role_in_party(artifact.target_role):
 			continue
+		if id == "hermit_medallion" and get_party_size() != 1:
+			continue
+		if id == "oath_banner" and get_party_size() < 2:
+			continue
+		if id == "usurer_key" and cards_resolved > 8:
+			continue
+		if id == "pilgrim_flask" and cards_resolved >= 12:
+			continue
 		available.append(id)
 	return available
 
@@ -957,6 +977,8 @@ func get_effective_hero_stats(role: String, raw_hp_delta: float = 0.0) -> Dictio
 		move_speed *= artifact.move_speed_multiplier
 		if artifact.effect == "scar_strength" and role == protagonist_role:
 			damage *= 1.0 + artifact.effect_value * minf(rescue_scar_roles.size(), artifact.effect_threshold)
+		if artifact.effect == "solo_damage" and get_party_size() == 1:
+			damage *= artifact.effect_value
 
 	hp *= get_party_hp_multiplier()
 	damage *= get_party_damage_multiplier()

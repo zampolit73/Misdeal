@@ -16,7 +16,7 @@ const ENTRIES := [
 	["first_relic", "Осколок прошлого", "Найти первую реликвию в любом забеге."],
 	["three_relics", "Три сокровища", "Обладать тремя реликвиями одновременно."],
 	["six_relics", "Хранитель реликвий", "Открыть шесть разных реликвий в Реликварии."],
-	["all_relics", "Сокровищница теней", "Открыть все 13 реликвий первого акта."],
+	["all_relics", "Сокровищница теней", "Открыть все 13 реликвий первоначальной коллекции."],
 	["ten_enemies", "Знаток мёртвых", "Встретить десять разных противников."],
 	["all_enemies", "Летописец нежити", "Открыть все 26 противников в Бестиарии."],
 	["first_companion", "Не один", "Собрать отряд из двух героев."],
@@ -41,7 +41,10 @@ static func condition(id: String) -> String:
 	return ""
 
 
-static func eligible(state: Dictionary, relic_count: int, enemy_count: int, history: Dictionary) -> Array[String]:
+const LEGACY_RELIC_IDS := ["dead_mans_shield", "blind_quiver", "cracked_focus", "broken_crown", "sanguine_whetstone", "mourning_knot", "harvest_ring", "shieldbond", "ash_grimoire", "hollow_fletching", "watch_bell", "marked_coin", "scar_seal"]
+
+
+static func eligible(state: Dictionary, relic_count: int, enemy_count: int, history: Dictionary, legacy_relic_count: int) -> Array[String]:
 	var progress := int(state.get("cards_resolved", 0))
 	var party: int = state.get("party_roles", []).size()
 	var artifacts: int = state.get("artifact_ids", []).size()
@@ -70,7 +73,7 @@ static func eligible(state: Dictionary, relic_count: int, enemy_count: int, hist
 	var flags := [solo, trio, no_deal, oath_v,
 		progress >= 1, progress >= 4, progress >= 8, progress >= 12,
 		int(state.get("deals_survived", 0)) > 0 or won, lost, won,
-		relic_count >= 1, artifacts >= 3, relic_count >= 6, relic_count >= 13,
+		relic_count >= 1, artifacts >= 3, relic_count >= 6, legacy_relic_count >= LEGACY_RELIC_IDS.size(),
 		enemy_count >= 10, enemy_count >= 26, party >= 2, party >= 3,
 		int(state.get("gold", 0)) >= 100, not state.get("hero_upgrade_ids", []).is_empty(),
 		int(state.get("wizard_wagers_accepted", 0)) > 0, bool(state.get("fate_hold_used", false)), used_last_deal]

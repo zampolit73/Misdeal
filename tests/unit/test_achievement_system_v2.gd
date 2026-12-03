@@ -257,3 +257,14 @@ func test_failed_archive_write_never_announces_until_retry_succeeds() -> void:
 	assert_has(profile.achievements_for_run("retry"), "gold_100")
 	profile.observe_checkpoint(_snapshot(), "retry", DATE)
 	assert_eq(_batches.size(), 1)
+
+
+func test_legacy_relic_milestone_needs_the_original_thirteen_not_just_any_thirteen() -> void:
+	var state := _snapshot()
+	state.artifact_ids = RunState.ARTIFACT_PATHS.keys().slice(12, 25)
+	profile.observe_checkpoint(state, "new_relics", DATE)
+	assert_true(profile.has_achievement("six_relics"))
+	assert_false(profile.has_achievement("all_relics"))
+	state.artifact_ids = CATALOG.LEGACY_RELIC_IDS.duplicate()
+	profile.observe_checkpoint(state, "legacy_relics", DATE)
+	assert_true(profile.has_achievement("all_relics"))

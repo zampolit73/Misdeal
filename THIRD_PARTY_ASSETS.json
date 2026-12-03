@@ -2415,6 +2415,54 @@
       "files": {
         "docs/qa/relic_art_v2/cutout_catalog.webp": "0a7663d230e2897ef1c2e313e37e91576f82eb9b41bf44e373c6b142e69fab87"
       }
+    },
+    {
+      "id": "relic-expansion-v1",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and technical alpha export",
+      "revision": "2026-12-03 Relic expansion V1 (12 new items)",
+      "obtained_on": "2026-12-03",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original project C style; generated class and universal atlases use only canonical project V2 art reference. Source preview, exact source receipt hashes, technical crops and runtime hashes in manifest. Commercial rights gate remains open.",
+      "evidence": "assets/source_archive/relic_expansion_v1/README.md",
+      "files": {
+        "assets/pixel/ui/relic_art_v2/ash_chalice.webp": "d0104bae602aa8115c6bce82c666ef1b9a486f241a7d04f658cdc909285640a4",
+        "assets/pixel/ui/relic_art_v2/cursed_hourglass.webp": "0e243ddf250df1b632e412431109618ca4a0ef1925d41b4ea5f072008027bef6",
+        "assets/pixel/ui/relic_art_v2/eclipse_shard.webp": "e8bb0eb056f0403282923b75f8b11c46e02206bd503e4a604db277f2de2ac5ef",
+        "assets/pixel/ui/relic_art_v2/executioner_blade.webp": "dc69bc424ed207acaf320c27f0f5bf400d1b6f8857eeb579ecee6f1180b8d9b5",
+        "assets/pixel/ui/relic_art_v2/hermit_medallion.webp": "9b34e1d3c531ca7d1ed516137671ed06346370c02ea57f66b49a41c77fcbffb4",
+        "assets/pixel/ui/relic_art_v2/hunter_charm.webp": "91c917bb447ee8b40f59beec8d1eb284d1ac6b987d9eb4fc0a2b4d8e99eec8e7",
+        "assets/pixel/ui/relic_art_v2/iron_rosary.webp": "e63b78ec045be29db507896ebfa14b00cba21869f122154da14230e6231cafaf",
+        "assets/pixel/ui/relic_art_v2/oath_banner.webp": "2bbc0fab3ffd1dd0df1487dcd1f2ff606593bbfd14bdb06b765c150824e94aaa",
+        "assets/pixel/ui/relic_art_v2/pilgrim_flask.webp": "4829164c01a3b83c6ec19c8e37260df3526560deb8e7fa4c2951088b8fd199e6",
+        "assets/pixel/ui/relic_art_v2/usurer_key.webp": "6aec347562888814c4a83a80caa9054bc193143a89b8090fe1b21729d7d25ecd",
+        "assets/pixel/ui/relic_art_v2/vanguard_spurs.webp": "e2953ddf5cfbc6d655eceebaf2b675c99f1ab2e9a288d31d967a9c4b320e4e58",
+        "assets/pixel/ui/relic_art_v2/watchful_eye.webp": "99c2e76321582e892bc8ff7fb12ee25c718007320518fd31098a83769d7e1546",
+        "assets/source_archive/relic_expansion_v1/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/relic_expansion_v1/class_alpha.webp": "2178765b7565d340249251f30aa651348e0c0cf5c7f58583767bfea733ba8d4f",
+        "assets/source_archive/relic_expansion_v1/class_concepts.webp": "a05f3d3b10cfc508d2586eb192f033a1a6c279bbeee8fe14f490366163673de3",
+        "assets/source_archive/relic_expansion_v1/source_manifest.json": "b8acb9910f08fca60875088dab6de1032a69e30295848d64c8fcd5faf0258c8f",
+        "assets/source_archive/relic_expansion_v1/universal_alpha.webp": "eec825dabad073bd047ece2238351ac6ac38cd52779df68253aab7b959d9b8ed"
+      }
+    },
+    {
+      "id": "relic-expansion-v1-qa",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / ChatGPT image generation and technical alpha export",
+      "revision": "2026-12-03 Relic expansion V1 (12 new items)",
+      "obtained_on": "2026-12-03",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "QA-only catalog of the actual generated project runtime icons composited over a neutral swatch, not engine framebuffer.",
+      "evidence": "docs/qa/relic_expansion_v1/README.md",
+      "files": {
+        "docs/qa/relic_expansion_v1/cutout_catalog.webp": "bd188c0150051c09df6304e1b862538e89d533e92f961033adadf13d9937a399"
+      }
     }
   ],
   "release": {

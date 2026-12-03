@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ArtifactData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/artifact_data.gd" id="1_artifact"]
+
+[resource]
+script = ExtResource("1_artifact")
+artifact_id = "oath_banner"
+title = "ОБЛОМОК ЗНАМЕНИ"
+description = "Герой наносит на 8% больше урона, если рядом (до 140 ед.) живой союзный герой."
+target_role = "*"
+effect = "allied_strike"
+effect_value = 1.08
+effect_threshold = 140.0

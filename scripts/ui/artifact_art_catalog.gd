@@ -25,12 +25,13 @@ const ARTIFACT_INDEX := {
 # Both old entry points share this source. The original atlases stay as fallbacks.
 const RELIC_V2_ROOT := "res://assets/pixel/ui/relic_art_v2/"
 const RELIC_V2_SIZE := Vector2i(384, 384)
+const EXPANSION_IDS := ["vanguard_spurs", "executioner_blade", "watchful_eye", "hunter_charm", "eclipse_shard", "ash_chalice", "hermit_medallion", "usurer_key", "cursed_hourglass", "iron_rosary", "pilgrim_flask", "oath_banner"]
 static var _v2_textures: Dictionary = {}
 static var _sheet_texture: Texture2D
 
 
 static func _get_v2_texture(artifact_id: String) -> Texture2D:
-	if artifact_id not in RELIQUARY_IDS and not ARTIFACT_INDEX.has(artifact_id):
+	if artifact_id not in RELIQUARY_IDS and not ARTIFACT_INDEX.has(artifact_id) and artifact_id not in EXPANSION_IDS:
 		return null
 	if _v2_textures.has(artifact_id):
 		return _v2_textures[artifact_id] as Texture2D

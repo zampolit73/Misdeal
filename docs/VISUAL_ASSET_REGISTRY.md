@@ -1,3 +1,7 @@
+## Relic expansion V1 (3 December 2026)
+
+12 additional individual canonical 384×384 lossless RGBA WebPs in existing `relic_art_v2/` (25 total); source-only [atlas previews and hash manifest](../assets/source_archive/relic_expansion_v1/README.md). [Actual cutout QA sheet](qa/relic_expansion_v1/README.md). Registry: relic-expansion-v1 / relic-expansion-v1-qa; no external intake, native visual acceptance open.
+
 ## Relic Art V2 · C (3 December 2026)
 
 13 individual lossless RGBA WebPs (384×384) in `assets/pixel/ui/relic_art_v2/`, owner-selected C, internal original item atlas and selected C reference only. Both artifact catalog interfaces prefer V2, preserve previous atlas fallback. Source review previews and exact original receipt/hash/cell bounds in [manifest](../assets/source_archive/relic_art_v2/README.md); registry `relic-art-v2-c`, `relic-art-v2-qa-sheet`. Native review blocked; contact sheet is a technical composition not framebuffer. Commercial rights gate open.

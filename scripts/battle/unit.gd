@@ -161,6 +161,9 @@ var starting_style := ""
 var _relic_guard_used := false
 var _relic_spell_used := false
 var _relic_kill_used := false
+var _relic_ash_ready := false
+var _relic_open_guard_used := false
+var _relic_elapsed := 0.0
 var target: BattleUnit
 # Null in every production battle; only the isolated planning fixture attaches it.
 var plan_executor: RefCounted
@@ -581,6 +584,9 @@ func start_combat() -> void:
 	_relic_guard_used = false
 	_relic_spell_used = false
 	_relic_kill_used = false
+	_relic_ash_ready = false
+	_relic_open_guard_used = false
+	_relic_elapsed = 0.0
 	if team != 0 and not is_boss and not show_enemy_name:
 		name_label.visible = false
 	attack_cooldown = randf_range(0.0, 0.25)
@@ -666,6 +672,7 @@ func _process(delta: float) -> void:
 
 	if not combat_started or not alive:
 		return
+	_relic_elapsed += delta
 
 	_process_support(delta)
 
@@ -1098,6 +1105,9 @@ func _get_current_move_speed() -> float:
 		effective_speed *= shepherd_rush_speed_multiplier
 	if team == 0 and tactical_order == TACTICAL_ORDER_ASSAULT:
 		effective_speed *= ASSAULT_MOVE_MULTIPLIER
+		var spurs := relic_effects.get("assault_speed") as ArtifactData
+		if spurs != null:
+			effective_speed *= spurs.effect_value
 	return effective_speed * wave_move_speed_multiplier
 
 # SpriteFrames provide the five painted states without changing the
@@ -1257,12 +1267,16 @@ func _attack_target() -> void:
 
 	attack_cooldown = attack_interval
 	var primary_target := target
-	var strike_damage := _get_relic_strike_damage(primary_target)
 	var strike_radius := splash_radius
 	var grimoire := relic_effects.get("first_cast_radius") as ArtifactData
 	if grimoire != null and not _relic_spell_used:
 		strike_radius += grimoire.effect_value
 		_relic_spell_used = true
+	var chalice := relic_effects.get("kill_splash_radius") as ArtifactData
+	if chalice != null and _relic_ash_ready:
+		strike_radius += chalice.effect_value
+		_relic_ash_ready = false
+	var strike_damage := _get_relic_strike_damage(primary_target, strike_radius)
 	if diagnostic_attack.has_connections():
 		diagnostic_attack.emit(self, primary_target)
 	var impact_position := primary_target.global_position
@@ -1461,7 +1475,7 @@ func take_damage(amount: float, source_role: String = "", source_position: Vecto
 		_die()
 
 
-func _get_relic_strike_damage(victim: BattleUnit) -> float:
+func _get_relic_strike_damage(victim: BattleUnit, strike_radius: float = -1.0) -> float:
 	var result := damage
 	var whetstone := relic_effects.get("wounded_damage") as ArtifactData
 	if whetstone != null and hp <= max_hp * whetstone.effect_threshold:
@@ -1472,13 +1486,59 @@ func _get_relic_strike_damage(victim: BattleUnit) -> float:
 			result *= fletching.effect_value
 	if starting_style == "shadow_hunter" and tactical_order == TACTICAL_ORDER_HUNT and victim.hp <= victim.max_hp * 0.50:
 		result *= 1.12
+	var blade := relic_effects.get("execution_damage") as ArtifactData
+	if blade != null and victim.hp <= victim.max_hp * blade.effect_threshold:
+		result *= blade.effect_value
+	var eye := relic_effects.get("long_range_damage") as ArtifactData
+	if eye != null and global_position.distance_squared_to(victim.global_position) >= eye.effect_threshold * eye.effect_threshold:
+		result *= eye.effect_value
+	var charm := relic_effects.get("elite_damage") as ArtifactData
+	if charm != null and (victim.visual_role == "crypt_guard" or victim.is_boss or victim.has_enrage_phase):
+		result *= charm.effect_value
+	var eclipse := relic_effects.get("isolated_damage") as ArtifactData
+	var radius := splash_radius if strike_radius < 0.0 else strike_radius
+	if eclipse != null and not _has_secondary_relic_target(victim, radius):
+		result *= eclipse.effect_value
+	var hourglass := relic_effects.get("opening_damage") as ArtifactData
+	if hourglass != null and _relic_elapsed < hourglass.effect_threshold:
+		result *= hourglass.effect_value
+	var banner := relic_effects.get("allied_strike") as ArtifactData
+	if banner != null and _has_nearby_relic_ally(banner.effect_threshold):
+		result *= banner.effect_value
 	return result
+
+
+func _has_secondary_relic_target(victim: BattleUnit, radius: float) -> bool:
+	if not is_inside_tree() or radius <= 0.0 or splash_damage_multiplier <= 0.0:
+		return false
+	for node in get_tree().get_nodes_in_group("combat_units"):
+		var other := node as BattleUnit
+		if other != null and other != victim and other.alive and other.team != team:
+			if victim.global_position.distance_squared_to(other.global_position) <= radius * radius:
+				return true
+	return false
+
+
+func _has_nearby_relic_ally(radius: float) -> bool:
+	if not is_inside_tree():
+		return false
+	for node in get_tree().get_nodes_in_group("combat_units"):
+		var ally := node as BattleUnit
+		if ally != null and ally != self and ally.team == team and ally.alive and ally.combat_started and ally.visual_role in ["knight", "ranger", "mage"]:
+			if global_position.distance_squared_to(ally.global_position) <= radius * radius:
+				return true
+	return false
 
 
 func _apply_relic_guard(amount: float) -> float:
 	var result := amount
 	if starting_style == "blood_oath" and tactical_order == TACTICAL_ORDER_FORMATION and hp <= max_hp * 0.50:
 		result *= 0.88
+	var rosary := relic_effects.get("opening_guard") as ArtifactData
+	if rosary != null and not _relic_open_guard_used:
+		_relic_open_guard_used = true
+		if hp >= max_hp * rosary.effect_threshold:
+			result *= rosary.effect_value
 	var knot := relic_effects.get("wounded_guard") as ArtifactData
 	if knot != null and not _relic_guard_used and hp <= max_hp * knot.effect_threshold:
 		result *= knot.effect_value
@@ -1496,6 +1556,8 @@ func _apply_relic_guard(amount: float) -> float:
 
 
 func _claim_relic_kill() -> void:
+	if alive and combat_started and relic_effects.has("kill_splash_radius"):
+		_relic_ash_ready = true
 	var ring := relic_effects.get("first_kill_heal") as ArtifactData
 	if ring != null and not _relic_kill_used and alive and combat_started:
 		_relic_kill_used = true

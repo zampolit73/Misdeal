@@ -1,0 +1,241 @@
+{
+  "reference": "docs/qa/relic_art_v2/cutout_catalog.webp",
+  "sources": [
+    {
+      "generated_file": "exec-35721fd2-acc1-43c9-b234-661f6a7f75aa.png",
+      "sha256": "a4136af8d50c710e4bf046194707694cda53fdfcd0a2f717f8f46eeb0eda217d",
+      "preview": "assets/source_archive/relic_expansion_v1/class_concepts.webp",
+      "preview_sha256": "a05f3d3b10cfc508d2586eb192f033a1a6c279bbeee8fe14f490366163673de3"
+    },
+    {
+      "generated_file": "exec-45165903-09e5-4dcd-96bb-071573612633.png",
+      "sha256": "e0bca122e8ccffa7478462477d81a28224a0f8db7b02c42826ab014b49b5e6dd",
+      "preview": "assets/source_archive/relic_expansion_v1/class_alpha.webp",
+      "preview_sha256": "2178765b7565d340249251f30aa651348e0c0cf5c7f58583767bfea733ba8d4f"
+    },
+    {
+      "generated_file": "exec-bd09f4f5-178b-4438-8d98-919f348e0e5e.png",
+      "sha256": "bb2cdda92eb63ca114733594fa78b07fafccfd48af951e311643c4b6e45badc1",
+      "preview": "assets/source_archive/relic_expansion_v1/universal_alpha.webp",
+      "preview_sha256": "eec825dabad073bd047ece2238351ac6ac38cd52779df68253aab7b959d9b8ed"
+    }
+  ],
+  "items": [
+    {
+      "id": "vanguard_spurs",
+      "source": "exec-45165903-09e5-4dcd-96bb-071573612633.png",
+      "cell": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "crop": [
+        85,
+        52,
+        476,
+        456
+      ],
+      "runtime": "assets/pixel/ui/relic_art_v2/vanguard_spurs.webp",
+      "sha256": "e2953ddf5cfbc6d655eceebaf2b675c99f1ab2e9a288d31d967a9c4b320e4e58"
+    },
+    {
+      "id": "executioner_blade",
+      "source": "exec-45165903-09e5-4dcd-96bb-071573612633.png",
+      "cell": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "crop": [
+        55,
+        23,
+        456,
+        473
+      ],
+      "runtime": "assets/pixel/ui/relic_art_v2/executioner_blade.webp",
+      "sha256": "dc69bc424ed207acaf320c27f0f5bf400d1b6f8857eeb579ecee6f1180b8d9b5"
+    },
+    {
+      "id": "watchful_eye",
+      "source": "exec-45165903-09e5-4dcd-96bb-071573612633.png",
+      "cell": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "crop": [
+        20,
+        91,
+        460,
+        409
+      ],
+      "runtime": "assets/pixel/ui/relic_art_v2/watchful_eye.webp",
+      "sha256": "99c2e76321582e892bc8ff7fb12ee25c718007320518fd31098a83769d7e1546"
+    },
+    {
+      "id": "hunter_charm",
+      "source": "exec-45165903-09e5-4dcd-96bb-071573612633.png",
+      "cell": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "crop": [
+        68,
+        7,
+        456,
+        446
+      ],
+      "runtime": "assets/pixel/ui/relic_art_v2/hunter_charm.webp",
+      "sha256": "91c917bb447ee8b40f59beec8d1eb284d1ac6b987d9eb4fc0a2b4d8e99eec8e7"
+    },
+    {
+      "id": "eclipse_shard",
+      "source": "exec-45165903-09e5-4dcd-96bb-071573612633.png",
+      "cell": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "crop": [
+        81,
+        6,
+        405,
+        468
+      ],
+      "runtime": "assets/pixel/ui/relic_art_v2/eclipse_shard.webp",
+      "sha256": "e8bb0eb056f0403282923b75f8b11c46e02206bd503e4a604db277f2de2ac5ef"
+    },
+    {
+      "id": "ash_chalice",
+      "source": "exec-45165903-09e5-4dcd-96bb-071573612633.png",
+      "cell": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "crop": [
+        20,
+        46,
+        459,
+        443
+      ],
+      "runtime": "assets/pixel/ui/relic_art_v2/ash_chalice.webp",
+      "sha256": "d0104bae602aa8115c6bce82c666ef1b9a486f241a7d04f658cdc909285640a4"
+    },
+    {
+      "id": "hermit_medallion",
+      "source": "exec-bd09f4f5-178b-4438-8d98-919f348e0e5e.png",
+      "cell": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "crop": [
+        113,
+        27,
+        418,
+        490
+      ],
+      "runtime": "assets/pixel/ui/relic_art_v2/hermit_medallion.webp",
+      "sha256": "9b34e1d3c531ca7d1ed516137671ed06346370c02ea57f66b49a41c77fcbffb4"
+    },
+    {
+      "id": "usurer_key",
+      "source": "exec-bd09f4f5-178b-4438-8d98-919f348e0e5e.png",
+      "cell": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "crop": [
+        144,
+        23,
+        399,
+        487
+      ],
+      "runtime": "assets/pixel/ui/relic_art_v2/usurer_key.webp",
+      "sha256": "6aec347562888814c4a83a80caa9054bc193143a89b8090fe1b21729d7d25ecd"
+    },
+    {
+      "id": "cursed_hourglass",
+      "source": "exec-bd09f4f5-178b-4438-8d98-919f348e0e5e.png",
+      "cell": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "crop": [
+        110,
+        24,
+        366,
+        490
+      ],
+      "runtime": "assets/pixel/ui/relic_art_v2/cursed_hourglass.webp",
+      "sha256": "0e243ddf250df1b632e412431109618ca4a0ef1925d41b4ea5f072008027bef6"
+    },
+    {
+      "id": "iron_rosary",
+      "source": "exec-bd09f4f5-178b-4438-8d98-919f348e0e5e.png",
+      "cell": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "crop": [
+        77,
+        17,
+        446,
+        499
+      ],
+      "runtime": "assets/pixel/ui/relic_art_v2/iron_rosary.webp",
+      "sha256": "e63b78ec045be29db507896ebfa14b00cba21869f122154da14230e6231cafaf"
+    },
+    {
+      "id": "pilgrim_flask",
+      "source": "exec-bd09f4f5-178b-4438-8d98-919f348e0e5e.png",
+      "cell": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "crop": [
+        58,
+        16,
+        444,
+        493
+      ],
+      "runtime": "assets/pixel/ui/relic_art_v2/pilgrim_flask.webp",
+      "sha256": "4829164c01a3b83c6ec19c8e37260df3526560deb8e7fa4c2951088b8fd199e6"
+    },
+    {
+      "id": "oath_banner",
+      "source": "exec-bd09f4f5-178b-4438-8d98-919f348e0e5e.png",
+      "cell": [
+        1024,
+        512,
+        512,
+        512
+      ],
+      "crop": [
+        42,
+        29,
+        442,
+        487
+      ],
+      "runtime": "assets/pixel/ui/relic_art_v2/oath_banner.webp",
+      "sha256": "2bbc0fab3ffd1dd0df1487dcd1f2ff606593bbfd14bdb06b765c150824e94aaa"
+    }
+  ]
+}
