@@ -1,3 +1,8 @@
+## 2026-12-03 — Ranged feedback live in both acts
+
+- Activate the approved local ranged effects in ordinary battles. Bows leave a short physical arrow, crossbows a shorter bolt, and casters resolve into local contact cinders instead of connecting beams.
+- Keep authored fire pot, tether, support and other mechanic cues; F6 still compares the original. Knight/Gart melee variants remain QA-only. No damage, cooldown, hit-stop, save, or combat-rule changes.
+
 ## 2026-12-03 — Local ranged effects (combat readability QA pilot)
 
 - F6 Last Bell A/B gives Mage separate crystal and impact cinders, and Ranger a locally drawn wood-and-feather shaft synchronized with damage. No through-arena beam, delayed flight, new assets, or gameplay changes.

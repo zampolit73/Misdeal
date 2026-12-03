@@ -21,12 +21,12 @@ func _check(value: bool, message: String) -> void:
 		push_error(message)
 
 
-func _fixture(active: bool) -> void:
+func _fixture(active: bool, live := false) -> void:
 	stage = Node2D.new()
 	stage.position = Vector2(20.0, 96.0)
 	root.add_child(stage)
 	fx = fx_script.new()
-	fx.name = "CombatReadabilityPreview"
+	fx.name = "CombatRangedFeedback" if live else "CombatReadabilityPreview"
 	stage.add_child(fx)
 	fx.set_preview(active)
 
@@ -156,13 +156,60 @@ func _run() -> void:
 		battle.set("isolated_encounter_review", true)
 		root.add_child(battle)
 		await process_frame
-		_check(battle.has_node("UnitsLayer/CombatReadabilityPreview") == mode, "real Last Bell: only QA attaches a presentation node")
+		_check(battle.has_node("UnitsLayer/CombatReadabilityPreview") == mode, "real Last Bell: only QA attaches the comparison layer")
+		_check(battle.has_node("UnitsLayer/CombatRangedFeedback") != mode, "real Last Bell: ordinary setup attaches one ranged layer")
+		if not mode:
+			var live := battle.get_node("UnitsLayer/CombatRangedFeedback")
+			var key := InputEventKey.new()
+			key.keycode = KEY_V
+			key.pressed = true
+			root.push_input(key)
+			_check(live.enabled, "real Last Bell: V does not disable ordinary combat")
 		battle.queue_free()
 		await process_frame
 		await process_frame
+	await _campaign_ranged_roles()
 	await _qa_routes()
 	print("COMBAT_READABILITY: ", checks - failures.size(), "/", checks)
 	quit(0 if failures.is_empty() else 1)
+
+func _campaign_ranged_roles() -> void:
+	var subjects := {
+		"mage": "spell", "grave_bellkeeper": "spell", "funeral_priest": "spell",
+		"plague_alchemist": "spell", "ash_scrivener": "spell", "threadbare_puppeteer": "spell",
+		"mute_magistrate": "spell", "ranger": "arrow", "bone_archer": "arrow",
+		"lantern_archer": "arrow", "road_deserter_crossbow": "arrow", "road_scout": "arrow",
+		"road_firepot": "", "gart": "", "knight": "",
+	}
+	for role in subjects:
+		var observations: Array[Array] = []
+		for mode in [false, true]:
+			seed(20312026)
+			_fixture(mode, true)
+			var hero: bool = role in ["mage", "ranger", "knight"]
+			var actor := _unit(role, 0 if hero else 1, Vector2(220 if hero else 450, 320))
+			var target := _unit("skeleton" if hero else "knight", 1 if hero else 0, Vector2(450 if hero else 220, 320))
+			actor.target = target
+			actor._update_unit_facing()
+			var hp := target.hp
+			actor._attack_target()
+			observations.append([hp - target.hp, actor.attack_cooldown, actor.hit_stop_time, randi()])
+			_check(target.hp < hp, role + ": same-frame damage in campaign fixture")
+			_check(fx.windups.is_empty(), role + ": no QA-only focus marks in production")
+			_check(fx.marks.size() == (1 if mode and subjects[role] != "" else 0), role + ": correct live profile")
+			if mode and subjects[role] != "":
+				_check(fx.marks[0].family == subjects[role] and fx.marks[0].hit
+						and fx.marks[0].target == target.position, role + ": one local cue for the correct physical target")
+				for node in stage.get_children():
+					if node is Line2D and node.get_point_count() == 2:
+						_check(node.get_point_position(0).distance_to(node.get_point_position(1)) < 90.0, role + ": no connecting beam")
+				var decor := fx.get_node("LocalRangedInk") as Node2D
+				_check(not decor.z_as_relative and decor.z_index < 1100, role + ": live marks stay under foreground parapet")
+				fx._process(0.26)
+				_check(fx.marks.is_empty() and not fx.is_processing(), role + ": expired and idle")
+			await _close_fixture()
+		_check(observations[0] == observations[1], role + ": production/original damage, cooldown, hit-stop and RNG equal")
+
 
 func _qa_routes() -> void:
 	var hub_path := "res://scenes/dev/qa_hub.tscn"

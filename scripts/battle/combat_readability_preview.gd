@@ -1,7 +1,10 @@
 extends Node2D
-## A/B QA presentation only. Never call combat rules or generate random values.
+## Ranged feedback and isolated A/B melee previews. Never call combat rules or RNG.
 ## All positions arrive in the same 2D space used by authoritative attacks.
 
+const AUDIO_PROFILE := preload("res://scripts/battle/combat_audio.gd")
+const QA_NODE := "CombatReadabilityPreview"
+const LIVE_NODE := "CombatRangedFeedback"
 const FLOOR_Y := 36.0
 const CHEST_Y := -18.0
 const WINDUP := 0.22
@@ -18,6 +21,8 @@ const ARROW_HEAD := Color("c3bba5")
 const SPELL_ASH := Color("78558e")
 const SPELL_SHARD := Color("bc91d5")
 const SPELL_CORE := Color("e9c8f2")
+const UNDEAD_MAGIC := [Color("adcbb3"), Color("81a497"), Color("486c65")]
+const ALCHEMIST_MAGIC := [Color("e3d594"), Color("a5a361"), Color("6c6740")]
 const INK := Color("34201c")
 const BONE := Color("f4ddaa")
 
@@ -30,6 +35,15 @@ var _ranged_canvas: Node2D
 
 static func supports(role: String, team: int) -> bool:
 	return (team == 0 and role in ["knight", "ranger", "mage"]) or (team == 1 and role == "gart")
+
+
+static func ranged_family(role: String) -> String:
+	if role in AUDIO_PROFILE.RANGED_ROLES:
+		return "arrow"
+	if role in AUDIO_PROFILE.MAGIC_ROLES:
+		return "spell"
+	# Fire pots and authored encounter hazards keep their dedicated effects.
+	return ""
 
 
 static func windup_seconds(role: String) -> float:
@@ -75,11 +89,12 @@ func contact(role: String, source: Vector2, target: Vector2, mitigated: bool) ->
 
 
 func ranged_contact(role: String, source: Vector2, release: Vector2, target: Vector2, hit: bool, secondary := false) -> void:
-	if not enabled:
+	var family := ranged_family(role)
+	if not enabled or family.is_empty():
 		return
 	_add_mark({
-		"role": role, "source": to_local(source), "release": to_local(release), "target": to_local(target),
-		"hit": hit, "secondary": secondary, "age": 0.0, "lifetime": 0.24 if role == "mage" else 0.18,
+		"role": role, "family": family, "source": to_local(source), "release": to_local(release), "target": to_local(target),
+		"hit": hit, "secondary": secondary, "age": 0.0, "lifetime": 0.24 if family == "spell" else 0.18,
 	})
 
 
@@ -107,7 +122,8 @@ func _ready() -> void:
 	_ranged_canvas = Node2D.new()
 	_ranged_canvas.name = "LocalRangedInk"
 	_ranged_canvas.z_as_relative = false
-	_ranged_canvas.z_index = 1200
+	# Actor depth stays below this, scoped front parapets (1100) stay above.
+	_ranged_canvas.z_index = 1050
 	_ranged_canvas.draw.connect(_draw_ranged)
 	add_child(_ranged_canvas)
 	set_process(false)
@@ -149,11 +165,11 @@ func _draw() -> void:
 
 func _draw_ranged() -> void:
 	for mark in marks:
-		if mark.role not in ["ranger", "mage"]:
+		if not mark.has("family"):
 			continue
 		var progress := clampf(float(mark.age) / float(mark.lifetime), 0.0, 1.0)
 		var fade := 1.0 - smoothstep(0.16, 1.0, progress)
-		if mark.role == "ranger":
+		if mark.family == "arrow":
 			_wooden_arrow(mark, progress, fade)
 		else:
 			_arcane_cinders(mark, progress, fade)
@@ -195,7 +211,7 @@ func _wooden_arrow(mark: Dictionary, progress: float, fade: float) -> void:
 	if bearing.is_zero_approx():
 		bearing = Vector2.RIGHT
 	var normal := bearing.orthogonal()
-	if not mark.secondary and progress < 0.44:
+	if mark.role == "ranger" and not mark.secondary and progress < 0.44:
 		# Local bow release: two small flecks, no tracer leaving the bow.
 		_fleck(release + normal * 5.0 - bearing * (3.0 + 8.0 * progress), ARROW_FEATHER, fade, 2.0)
 		_fleck(release - normal * 5.0 - bearing * (6.0 + 8.0 * progress), ARROW_SHAFT, fade, 2.0)
@@ -209,7 +225,9 @@ func _wooden_arrow(mark: Dictionary, progress: float, fade: float) -> void:
 	# The short shaft is already at contact on the damage frame. It flexes
 	# there and fades; it never crosses space after the target has reacted.
 	var tip := contact_point
-	var tail := tip - bearing * 23.0 + normal * sin(progress * TAU * 2.0) * (1.0 - progress) * 2.0
+	# The Act II crossbow leaves one shorter bolt, not a full-length arrow.
+	var shaft_length := 17.0 if mark.role == "road_deserter_crossbow" else 23.0
+	var tail := tip - bearing * shaft_length + normal * sin(progress * TAU * 2.0) * (1.0 - progress) * 2.0
 	var joint := tail.lerp(tip, 0.28)
 	_ranged_canvas.draw_line(tail.round(), tip.round(), Color(INK, fade), 4.0)
 	_ranged_canvas.draw_line(tail.round(), (tip - bearing * 4.0).round(), Color(ARROW_SHAFT, fade), 2.0)
@@ -221,25 +239,30 @@ func _arcane_cinders(mark: Dictionary, progress: float, fade: float) -> void:
 	var release: Vector2 = mark.release
 	var target: Vector2 = mark.target
 	var source: Vector2 = mark.source
-	if not mark.secondary and progress < 0.65:
+	var palette: Array[Color] = [SPELL_CORE, SPELL_SHARD, SPELL_ASH]
+	if mark.role == "plague_alchemist":
+		palette.assign(ALCHEMIST_MAGIC)
+	elif mark.role != "mage":
+		palette.assign(UNDEAD_MAGIC)
+	if mark.role == "mage" and not mark.secondary and progress < 0.65:
 		# Cinders break off the actual crystal pose; never connect two points.
-		_cinder_cluster(release, progress * 1.36, fade * 0.78, 13.0, 4)
+		_cinder_cluster(release, progress * 1.36, fade * 0.78, 13.0, 4, palette)
 	if mark.hit:
 		var side := -1.0 if target.x < source.x else 1.0
 		var center := target + Vector2(-side * 13.0, CHEST_Y)
-		_cinder_cluster(center, progress, fade, 24.0 if not mark.secondary else 13.0, 7 if not mark.secondary else 4)
+		_cinder_cluster(center, progress, fade, 24.0 if not mark.secondary else 13.0, 7 if not mark.secondary else 4, palette)
 
 
-func _cinder_cluster(center: Vector2, progress: float, fade: float, reach: float, count: int) -> void:
+func _cinder_cluster(center: Vector2, progress: float, fade: float, reach: float, count: int, palette: Array[Color]) -> void:
 	var spread := 1.0 - pow(1.0 - progress, 2.0)
 	if progress < 0.25:
-		_fleck(center, SPELL_CORE, fade * 0.86, 6.0 * (1.0 - progress))
+		_fleck(center, palette[0], fade * 0.86, 6.0 * (1.0 - progress))
 	for i in range(count):
 		var angle := float(i) * TAU / float(count) + 0.25
 		var axis := Vector2(cos(angle), sin(angle))
 		var radius := (0.58 + 0.14 * float(i % 3)) * reach
 		var point := center + axis * (4.0 + radius * spread) - Vector2(0.0, progress * 6.0)
-		var tint := SPELL_SHARD if i % 3 != 1 else SPELL_ASH
+		var tint := palette[1] if i % 3 != 1 else palette[2]
 		_fleck(point, tint, fade, (5.0 if i % 2 == 0 else 3.0) * (1.0 - progress * 0.56))
 
 

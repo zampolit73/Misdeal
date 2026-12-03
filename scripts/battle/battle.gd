@@ -1612,16 +1612,16 @@ func _setup_readability_preview() -> void:
 	if session != null and encounter.encounter_id == "last_bell":
 		var entry: Dictionary = session.get("last_entry")
 		combat_readability_preview = entry.get("combat_readability", false)
-	if not combat_readability_preview:
-		return
+	# All real battles get the approved ranged feedback; the QA node name
+	# also enables the existing melee pilots and the V comparison.
 	_readability_fx = READABILITY.new()
-	_readability_fx.name = "CombatReadabilityPreview"
+	_readability_fx.name = READABILITY.QA_NODE if combat_readability_preview else READABILITY.LIVE_NODE
 	_readability_fx.z_index = 95
 	units_layer.add_child(_readability_fx)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if is_instance_valid(_readability_fx) and not battle_finished and event is InputEventKey \
+	if combat_readability_preview and is_instance_valid(_readability_fx) and not battle_finished and event is InputEventKey \
 			and event.pressed and not event.echo and event.keycode == KEY_V:
 		_readability_fx.set_preview(not _readability_fx.enabled)
 		get_viewport().set_input_as_handled()

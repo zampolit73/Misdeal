@@ -141,7 +141,10 @@ func _combat_card() -> bool:
 	if not await _reopen():return false
 	host.start_battle()
 	_check(root.get_node("RunMenu").safe_scene().is_empty(),"pause cannot save partial battle")
-	return _check(is_instance_valid(host.battle),"actual combat opens: "+service.error_message)
+	if not _check(is_instance_valid(host.battle),"actual combat opens: "+service.error_message):
+		return false
+	return _check(host.campaign_live and host.battle.has_node("UnitsLayer/CombatRangedFeedback")
+		and not host.battle.has_node("UnitsLayer/CombatReadabilityPreview"), "live Act II attaches the production ranged layer, without QA melee")
 
 func _win(failure: bool=false) -> bool:
 	if not await _combat_card():return false

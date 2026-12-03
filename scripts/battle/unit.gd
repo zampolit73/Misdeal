@@ -170,6 +170,7 @@ var target: BattleUnit
 var plan_executor: RefCounted
 var attack_cooldown := 0.0
 var _readability_fx: READABILITY
+var _ranged_fx: READABILITY
 var _gart_windup_presented := false
 var _gart_contact_presented := false
 var support_cooldown := 0.0
@@ -583,8 +584,13 @@ func disable_placement() -> void:
 	queue_redraw()
 
 func start_combat() -> void:
-	if get_parent() != null and READABILITY.supports(visual_role, team):
-		_readability_fx = get_parent().get_node_or_null("CombatReadabilityPreview") as READABILITY
+	var combat_parent := get_parent()
+	if combat_parent != null:
+		var qa_fx := combat_parent.get_node_or_null(READABILITY.QA_NODE) as READABILITY
+		if READABILITY.supports(visual_role, team):
+			_readability_fx = qa_fx
+		if not READABILITY.ranged_family(visual_role).is_empty():
+			_ranged_fx = qa_fx if qa_fx != null else combat_parent.get_node_or_null(READABILITY.LIVE_NODE) as READABILITY
 	disable_placement()
 	combat_started = true
 	_relic_guard_used = false
@@ -780,7 +786,7 @@ func _readability_active() -> bool:
 
 
 func _readability_ranged() -> bool:
-	return _readability_active() and visual_role in ["mage", "ranger"]
+	return is_instance_valid(_ranged_fx) and _ranged_fx.enabled
 
 
 func _readability_release_origin() -> Vector2:
@@ -794,22 +800,27 @@ func _readability_release_origin() -> Vector2:
 
 
 func _readability_can_pose() -> bool:
-	return _readability_active() and sprite_frames != null and sprite_frames.has_animation("attack") \
+	var approved_ranged_pose := _readability_ranged() and team == 0 and visual_role in ["mage", "ranger"] \
+		and ANIMATION_LIBRARY.is_live_c3_hero_frames(visual_role, sprite_frames)
+	return (_readability_active() or approved_ranged_pose) and sprite_frames != null and sprite_frames.has_animation("attack") \
 		and sprite_frames.get_frame_count("attack") == 6
 
 
 func _readability_windup(candidate: BattleUnit) -> void:
-	if not _readability_active():
+	var qa_active := _readability_active()
+	if not qa_active and not _readability_can_pose():
 		return
 	var id := get_instance_id()
 	# Only show intent while the original logic is ticking this attack's
 	# cooldown. This is revocable if the AI changes target or loses range.
 	if not is_instance_valid(candidate) or candidate != target or not _is_valid_target(candidate) \
 			or attack_cooldown > READABILITY.windup_seconds(visual_role) or attack_cooldown <= 0.0:
-		_readability_fx.clear_windup(id)
+		if qa_active:
+			_readability_fx.clear_windup(id)
 		_clear_gart_prep()
 		return
-	_readability_fx.show_windup(id, visual_role, global_position, candidate.global_position, attack_cooldown, splash_radius)
+	if qa_active:
+		_readability_fx.show_windup(id, visual_role, global_position, candidate.global_position, attack_cooldown, splash_radius)
 	if _readability_can_pose() and not (frame_state == "hit" and frame_one_shot_time > 0.0):
 		var frame := 3 if attack_cooldown > 0.11 else 4
 		if visual_role == "gart":
@@ -1234,8 +1245,8 @@ func _play_frame_one_shot(name: String) -> void:
 		return
 	frame_state = name
 	frame_time = 0.0
-	# For the isolated pilot the established impact frame is used at
-	# the actual strike, not after the victim has already lost HP.
+	# Show the authored impact frame at the real strike without retiming
+	# damage or holding the simulation for the remainder of the pose.
 	var pose := 0
 	if name == "attack" and _readability_can_pose():
 		match visual_role:
@@ -1421,13 +1432,13 @@ func _attack_target() -> void:
 	primary_target.take_damage(strike_damage, visual_role, global_position, self, local_ranged)
 	if diagnostic_damage.has_connections():
 		diagnostic_damage.emit(self, primary_target, before_damage - primary_target.hp)
-	if pilot:
-		var primary_loss := before_damage - primary_target.hp
+	var primary_loss := before_damage - primary_target.hp
+	if local_ranged:
+		_ranged_fx.ranged_contact(visual_role, global_position, _readability_release_origin(), impact_position, primary_loss > 0.0)
+	elif pilot:
 		if visual_role == "gart":
 			if primary_loss > 0.0:
 				gart_hits.append(impact_position)
-		elif local_ranged:
-			_readability_fx.ranged_contact(visual_role, global_position, _readability_release_origin(), impact_position, primary_loss > 0.0)
 		else:
 			var shield_roles := ["knight", "crypt_guard", "bone_bailiff", "royal_deserter_shield"]
 			var mitigated := primary_target.visual_role in shield_roles \
@@ -1457,7 +1468,7 @@ func _attack_target() -> void:
 				if pilot and visual_role == "gart":
 					gart_hits.append(splash_position)
 				elif local_ranged:
-					_readability_fx.ranged_contact(visual_role, global_position, Vector2.ZERO, splash_position, true, true)
+					_ranged_fx.ranged_contact(visual_role, global_position, Vector2.ZERO, splash_position, true, true)
 	if pilot and visual_role == "gart":
 		_readability_fx.gart_impact(impact_position, strike_radius, gart_hits)
 
@@ -1554,8 +1565,8 @@ func _get_attack_style() -> String:
 			return "melee"
 
 func _spawn_attack_trace(primary_target: BattleUnit, color: Color, width: float) -> void:
-	# Retained only for the existing magic attack. D365 disables long
-	# arrows from Rangers and Bone Archers at their original call site.
+	# Original magic visual for F6 A/B and standalone unit diagnostics;
+	# supported casters in real battles use local contact instead.
 	if get_parent() == null or not is_instance_valid(primary_target):
 		return
 
