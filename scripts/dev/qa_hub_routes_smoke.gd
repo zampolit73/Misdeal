@@ -80,7 +80,11 @@ func _run() -> void:
 		for variant: Dictionary in variants:
 			var launch: Dictionary = entry.duplicate(true)
 			if variant.value!=null: launch.variant=variant.value
-			var deck := await _open(session,launch,options)
+			var fixture_options := options.duplicate()
+			if entry.road_mode == "travel":
+				fixture_options.gold = 0
+				fixture_options.facts = false
+			var deck := await _open(session,launch,fixture_options)
 			if deck==null: continue
 			_check(SAVE.shared.path.is_empty() and MEMORY.shared.path.is_empty() and ARCHIVE.shared.path.is_empty(),"road never writes profiles")
 			match entry.road_mode:
@@ -95,6 +99,14 @@ func _run() -> void:
 					battles+=1
 				"travel":
 					_check(deck.phase=="travel","actual film "+entry.road_id+"/"+str(variant.value))
+					var outcome: String = deck.state.get_event_outcome(entry.road_id)
+					var expected: String = {"check":"grain_provenance_documented", "wagons":"wagons_hired", "fund":"infirmary_supplied"}.get(str(variant.value), str(variant.value)) if entry.road_id in ["act2_grain_ledger","act2_river_healer"] else str(variant.value)
+					_check(outcome == expected, "committed isolated outcome "+entry.road_id+"/"+str(variant.value))
+					var film_matches := false
+					for child in deck.screen.get_children():
+						if "stage" in child and is_instance_valid(child.stage):
+							film_matches = child.stage.action == outcome and child.stage.event_id == entry.road_id
+					_check(film_matches, "cinematic stage (not legacy fallback) "+entry.road_id+"/"+str(variant.value))
 					films+=1
 				"fate4", "fate12", "squad", "archive", "memory", "inspect":
 					_check(deck.phase=="offer" and deck.has_table_modal(),"direct modal "+entry.road_mode)

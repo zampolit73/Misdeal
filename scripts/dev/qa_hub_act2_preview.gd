@@ -61,13 +61,23 @@ func _ready() -> void:
 			return
 		if mode == "travel":
 			var choice: String = str(entry.get("variant", data.options[0].id))
+			# Film fixtures must exercise the SAME resolved action as the live
+			# road. Supply only missing prerequisites in this isolated profile;
+			# ordinary event previews still test the selected gold/facts as-is.
 			for option: Dictionary in data.options:
 				if option.id == choice:
-					# A direct film inspection is not a playthrough. The manual
-					# event entry separately tests genuine prices and rules.
-					route._complete(option.label)
-					_continue_after(data.id, option.label, choice)
+					for fact in option.get("requires", []):
+						route.facts[fact] = true
 					break
+			for option: Dictionary in route.options(state):
+				if option.id == choice:
+					state.gold = maxi(state.gold, -int(option.get("gold", 0)))
+					break
+			if not choose_event(choice):
+				var error := "QA: не удалось разрешить %s / %s" % [data.id, choice]
+				session.error_message = error
+				push_error(error)
+				_label(screen, error, Rect2(96, 641, 1088, 58), 16)
 		elif mode != "card":
 			start_battle()
 			if mode in ["battle_win", "battle_loss"] and is_instance_valid(battle):
