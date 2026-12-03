@@ -50,7 +50,7 @@ func _close_fixture() -> void:
 func _run() -> void:
 	fx_script = load("res://scripts/battle/combat_readability_preview.gd")
 	unit_scene = load("res://scenes/battle/unit.tscn")
-	for role in ["knight", "ranger"]:
+	for role in ["knight", "ranger", "mage"]:
 		var observations: Array[Array] = []
 		for mode in [false, true]:
 			seed(20261203)
@@ -62,7 +62,7 @@ func _run() -> void:
 			left._readability_windup(target)
 			_check(fx.windups.has(left.get_instance_id()) == mode, role + ": wind-up QA-only")
 			if mode:
-				_check(left.art_sprite.texture == left.sprite_frames.get_frame_texture("attack", 4), role + ": authored wind-up pose")
+				_check(left.art_sprite.texture == left.sprite_frames.get_frame_texture("attack", {"knight": 4, "ranger": 3, "mage": 1}[role]), role + ": authored wind-up pose")
 				_check(fx.windups[left.get_instance_id()].target == target.position, role + ": actual current target")
 				left.target = null
 				left._readability_windup(target)
@@ -70,14 +70,30 @@ func _run() -> void:
 				left.target = target
 				left._readability_windup(target)
 			var before := target.hp
+			var splash: BattleUnit = null
+			if role == "mage":
+				splash = _unit("royal_deserter_shield", 1, Vector2(520, 345))
+			var splash_before := splash.hp if splash != null else 0.0
 			left._attack_target()
-			observations.append([before - target.hp, left.attack_cooldown, left.hit_stop_time, randi()])
+			observations.append([before - target.hp, left.attack_cooldown, left.hit_stop_time, splash_before - splash.hp if splash != null else 0.0, randi()])
 			_check(target.hp < before, role + ": damage is synchronous")
 			_check(fx.windups.is_empty(), role + ": aim erased at contact")
-			_check(fx.marks.size() == (1 if mode else 0), role + ": exactly one local mark")
+			var long_trace_count := 0
+			for node in stage.get_children():
+				if node is Line2D and node.get_point_count() == 2 \
+						and node.get_point_position(0).distance_to(node.get_point_position(1)) > 90.0:
+					long_trace_count += 1
+			_check(long_trace_count == (1 if role == "mage" and not mode else 0), role + ": long trace only in original Mage A")
+			_check(fx.marks.size() == ((2 if splash != null else 1) if mode else 0), role + ": one cue per actual victim in B")
 			if mode:
 				_check(fx.marks[0].role == role and fx.marks[0].target == target.position, role + ": contact is attached to the actual hit")
-				_check(left.art_sprite.texture == left.sprite_frames.get_frame_texture("attack", 5), role + ": impact pose displayed on hit")
+				_check(left.art_sprite.texture == left.sprite_frames.get_frame_texture("attack", {"knight": 5, "ranger": 4, "mage": 2}[role]), role + ": impact pose displayed on hit")
+				if role in ["mage", "ranger"]:
+					_check(fx.marks[0].hit and not fx.marks[0].secondary, role + ": damage drives primary contact")
+					var offset: Vector2 = fx.marks[0].release - left.position
+					_check(offset.x > 10.0 and (offset.y < -25.0 if role == "mage" else absf(offset.y) < 28.0), role + ": release from painted prop, not unit center")
+				if splash != null:
+					_check(fx.marks[1].secondary and fx.marks[1].target == splash.position, "Mage: splash cinders are local and have no second release")
 				fx._process(0.35)
 				_check(fx.marks.is_empty(), role + ": feedback expires")
 			await _close_fixture()

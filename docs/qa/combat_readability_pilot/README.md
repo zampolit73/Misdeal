@@ -1,13 +1,14 @@
 # Combat Readability · QA pilot
 
-Open F6 QA Hub. Choose a trio or Knight + Ranger for the first case.
+Open F6 QA Hub. The first case compares the two ranged heroes.
 
-- **Act I → Battle → Last Bell («Последний звон»)**: existing Knight and
-  Ranger wind-up poses follow the legal cooldown window; the original
-  contact/release poses coincide with the actual damage. Knight shows one
-  short contact stroke, or a distinct spark when an armored target actually
-  mitigated damage. Ranger shows small floor brackets on the current target
-  during aim and only a short terminal arrow mark at impact.
+- **Act I → Battle → Last Bell («Последний звон»)**: choose a trio or
+  Mage + Ranger, or compare each solo. Mage raises the existing staff;
+  the violet beam is replaced by a crystal release and local cinders
+  at real impacts (including splash victims). Ranger holds existing
+  bow draw cels, then shows one short wood-and-feather shaft already
+  at the hit and small local release flecks. No delayed flight, aim
+  bracket or flash crossing the arena. Knight's feedback is unchanged.
 - **Act II → Battle → Gart XIII (placement)**: the boss appears in wave II.
   Look for Gart's existing axe poses with a planted body lean: weight
   back before the strike, then a sharp forward downstroke and recovery.
@@ -16,7 +17,7 @@ Open F6 QA Hub. Choose a trio or Knight + Ranger for the first case.
   charged attack need not have a cooldown-driven tell.
 - **V** toggles the pilot in the same battle, including while fighting.
   Replay via F9; use speed 1×. Ordinary campaign battles do not attach the
-  preview. Existing contact sparks, UI, audio and battle rules still work.
+  preview. Other roles’ contact sparks, UI, audio and battle rules still work.
 
 This is intentionally not a new projectile simulation. The authoritative
 attack applies damage immediately, so no arrow arrives after the victim
@@ -37,6 +38,8 @@ The focused smoke compares same-seed A/B damage, cooldown, hit-stop and RNG;
 checks real Gart splash at the inclusive range boundary, off-range and
 friendly exclusions, correct authored poses and immediate HP loss, expiry,
 both actual QA Hub routes and V in each. It also checks the fixed sole,
-left-facing anticipation and downstroke, target loss and V cleanup (63/63).
-The native comparison runs at 1280×720 through the actual F6 encounter
-and records wave II. Player acceptance remains open.
+left-facing anticipation and downstroke, target loss and V cleanup. Ranged
+checks include the actual release cels and anchors, no B beam, real-only
+splash marks, same-frame damage and expiry (89/89).
+Native A/B captures use actual F6 encounters at 1280×720: Last Bell
+with each ranged hero solo, and Gart wave II. Player acceptance remains open.

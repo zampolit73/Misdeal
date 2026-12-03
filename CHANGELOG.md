@@ -1,3 +1,7 @@
+## 2026-12-03 — Local ranged effects (combat readability QA pilot)
+
+- F6 Last Bell A/B gives Mage separate crystal and impact cinders, and Ranger a locally drawn wood-and-feather shaft synchronized with damage. No through-arena beam, delayed flight, new assets, or gameplay changes.
+
 ## 2026-12-03 — Gart heavy swing (combat readability QA pilot)
 
 - Replace Gart's floor rings with a planted anticipation, sharp downstroke and recovery using the existing hand-painted poses. Keep local markers on actual damage recipients.

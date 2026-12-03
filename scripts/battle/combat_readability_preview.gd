@@ -12,7 +12,12 @@ const GART_RECOVERY := 0.235
 const MAX_MARKS := 18
 const CLEANUP_AFTER := 0.11
 const STEEL := Color("efdbab")
-const ARROW := Color("dbc990")
+const ARROW_SHAFT := Color("a67b53")
+const ARROW_FEATHER := Color("ded0ab")
+const ARROW_HEAD := Color("c3bba5")
+const SPELL_ASH := Color("78558e")
+const SPELL_SHARD := Color("bc91d5")
+const SPELL_CORE := Color("e9c8f2")
 const INK := Color("34201c")
 const BONE := Color("f4ddaa")
 
@@ -20,10 +25,11 @@ var enabled := true
 var windups: Dictionary = {}
 var marks: Array[Dictionary] = []
 var clock := 0.0
+var _ranged_canvas: Node2D
 
 
 static func supports(role: String, team: int) -> bool:
-	return (team == 0 and role in ["knight", "ranger"]) or (team == 1 and role == "gart")
+	return (team == 0 and role in ["knight", "ranger", "mage"]) or (team == 1 and role == "gart")
 
 
 static func windup_seconds(role: String) -> float:
@@ -38,12 +44,12 @@ func clear_all() -> void:
 	windups.clear()
 	marks.clear()
 	set_process(false)
-	queue_redraw()
+	_redraw()
 
 
 func clear_windup(id: int) -> void:
 	if windups.erase(id):
-		queue_redraw()
+		_redraw()
 
 
 func show_windup(id: int, role: String, source: Vector2, target: Vector2, remaining: float, radius: float) -> void:
@@ -56,7 +62,7 @@ func show_windup(id: int, role: String, source: Vector2, target: Vector2, remain
 		"progress": clampf(1.0 - remaining / duration, 0.0, 1.0), "updated": clock,
 	}
 	set_process(true)
-	queue_redraw()
+	_redraw()
 
 
 func contact(role: String, source: Vector2, target: Vector2, mitigated: bool) -> void:
@@ -65,6 +71,15 @@ func contact(role: String, source: Vector2, target: Vector2, mitigated: bool) ->
 	_add_mark({
 		"role": role, "source": to_local(source), "target": to_local(target),
 		"mitigated": mitigated, "age": 0.0, "lifetime": 0.19 if role == "knight" else 0.15,
+	})
+
+
+func ranged_contact(role: String, source: Vector2, release: Vector2, target: Vector2, hit: bool, secondary := false) -> void:
+	if not enabled:
+		return
+	_add_mark({
+		"role": role, "source": to_local(source), "release": to_local(release), "target": to_local(target),
+		"hit": hit, "secondary": secondary, "age": 0.0, "lifetime": 0.24 if role == "mage" else 0.18,
 	})
 
 
@@ -83,11 +98,25 @@ func _add_mark(mark: Dictionary) -> void:
 		marks.pop_front()
 	marks.append(mark)
 	set_process(true)
-	queue_redraw()
+	_redraw()
 
 
 func _ready() -> void:
+	# Crystal sparks and the arrow sit on the painted actor, below the
+	# existing damage numbers. Floor marks keep their original layer.
+	_ranged_canvas = Node2D.new()
+	_ranged_canvas.name = "LocalRangedInk"
+	_ranged_canvas.z_as_relative = false
+	_ranged_canvas.z_index = 1200
+	_ranged_canvas.draw.connect(_draw_ranged)
+	add_child(_ranged_canvas)
 	set_process(false)
+
+
+func _redraw() -> void:
+	queue_redraw()
+	if is_instance_valid(_ranged_canvas):
+		_ranged_canvas.queue_redraw()
 
 
 func _process(delta: float) -> void:
@@ -99,32 +128,35 @@ func _process(delta: float) -> void:
 		marks[i].age += delta
 		if float(marks[i].age) >= float(marks[i].lifetime):
 			marks.remove_at(i)
-	queue_redraw()
+	_redraw()
 	if windups.is_empty() and marks.is_empty():
 		set_process(false)
 
 
 func _draw() -> void:
-	for entry: Dictionary in windups.values():
-		var fade := lerpf(0.35, 0.78, entry.progress)
-		var center: Vector2 = entry.target + Vector2(0.0, FLOOR_Y)
-		match entry.role:
-			"ranger":
-				# Aim marks stay on the ground; no across-screen target ray.
-				_aim(center, Color(ARROW, fade * 0.8))
 	for mark in marks:
 		var progress := clampf(float(mark.age) / float(mark.lifetime), 0.0, 1.0)
 		var fade := 1.0 - smoothstep(0.16, 1.0, progress)
 		match mark.role:
 			"knight":
 				_slash(mark.source, mark.target, fade, mark.mitigated)
-			"ranger":
-				_arrow_contact(mark.source, mark.target, fade)
 			"gart":
 				for point in mark.hits:
 					# These ticks are for actual recorded HP loss, never inferred
 					# by a second pass over the combat roster.
 					_aim(point + Vector2(0.0, FLOOR_Y), Color(BONE, fade))
+
+
+func _draw_ranged() -> void:
+	for mark in marks:
+		if mark.role not in ["ranger", "mage"]:
+			continue
+		var progress := clampf(float(mark.age) / float(mark.lifetime), 0.0, 1.0)
+		var fade := 1.0 - smoothstep(0.16, 1.0, progress)
+		if mark.role == "ranger":
+			_wooden_arrow(mark, progress, fade)
+		else:
+			_arcane_cinders(mark, progress, fade)
 
 
 func _aim(center: Vector2, tint: Color) -> void:
@@ -155,14 +187,68 @@ func _slash(source: Vector2, target: Vector2, fade: float, mitigated: bool) -> v
 	draw_polyline(points, Color(STEEL, fade * 0.92), 2.0, true)
 
 
-func _arrow_contact(source: Vector2, target: Vector2, fade: float) -> void:
-	var direction := source.direction_to(target)
-	if direction == Vector2.ZERO:
+func _wooden_arrow(mark: Dictionary, progress: float, fade: float) -> void:
+	var source: Vector2 = mark.source
+	var target: Vector2 = mark.target
+	var release: Vector2 = mark.release
+	var bearing := source.direction_to(target)
+	if bearing.is_zero_approx():
+		bearing = Vector2.RIGHT
+	var normal := bearing.orthogonal()
+	if not mark.secondary and progress < 0.44:
+		# Local bow release: two small flecks, no tracer leaving the bow.
+		_fleck(release + normal * 5.0 - bearing * (3.0 + 8.0 * progress), ARROW_FEATHER, fade, 2.0)
+		_fleck(release - normal * 5.0 - bearing * (6.0 + 8.0 * progress), ARROW_SHAFT, fade, 2.0)
+	if not mark.hit:
 		return
-	# The game resolves ranged damage instantly. Only the terminal shaft
-	# exists at the contact beat: never a false projectile arriving later.
-	var end := target - direction * 17.0 + Vector2(0.0, CHEST_Y)
-	var start := end - direction * minf(26.0, source.distance_to(target) * 0.48)
-	draw_line(start, end, Color(INK, fade), 4.0, true)
-	draw_line(start, end, Color(ARROW, fade * 0.96), 2.0, true)
-	draw_line(end, end - direction * 6.0 + direction.orthogonal() * 2.3, Color(BONE, fade), 1.6, true)
+	var contact_point := target + Vector2(0.0, CHEST_Y) - bearing * 15.0
+	if mark.secondary:
+		# A relic's splash is not a second arrow.
+		_fleck(contact_point + normal * 5.0 * progress, ARROW_SHAFT, fade, 3.0)
+		return
+	# The short shaft is already at contact on the damage frame. It flexes
+	# there and fades; it never crosses space after the target has reacted.
+	var tip := contact_point
+	var tail := tip - bearing * 23.0 + normal * sin(progress * TAU * 2.0) * (1.0 - progress) * 2.0
+	var joint := tail.lerp(tip, 0.28)
+	_ranged_canvas.draw_line(tail.round(), tip.round(), Color(INK, fade), 4.0)
+	_ranged_canvas.draw_line(tail.round(), (tip - bearing * 4.0).round(), Color(ARROW_SHAFT, fade), 2.0)
+	_triangle(tail + normal * 4.0, tail - normal * 3.0, joint, ARROW_FEATHER, fade)
+	_triangle(tip, tip - bearing * 7.0 + normal * 3.0, tip - bearing * 7.0 - normal * 3.0, ARROW_HEAD, fade)
+
+
+func _arcane_cinders(mark: Dictionary, progress: float, fade: float) -> void:
+	var release: Vector2 = mark.release
+	var target: Vector2 = mark.target
+	var source: Vector2 = mark.source
+	if not mark.secondary and progress < 0.65:
+		# Cinders break off the actual crystal pose; never connect two points.
+		_cinder_cluster(release, progress * 1.36, fade * 0.78, 13.0, 4)
+	if mark.hit:
+		var side := -1.0 if target.x < source.x else 1.0
+		var center := target + Vector2(-side * 13.0, CHEST_Y)
+		_cinder_cluster(center, progress, fade, 24.0 if not mark.secondary else 13.0, 7 if not mark.secondary else 4)
+
+
+func _cinder_cluster(center: Vector2, progress: float, fade: float, reach: float, count: int) -> void:
+	var spread := 1.0 - pow(1.0 - progress, 2.0)
+	if progress < 0.25:
+		_fleck(center, SPELL_CORE, fade * 0.86, 6.0 * (1.0 - progress))
+	for i in range(count):
+		var angle := float(i) * TAU / float(count) + 0.25
+		var axis := Vector2(cos(angle), sin(angle))
+		var radius := (0.58 + 0.14 * float(i % 3)) * reach
+		var point := center + axis * (4.0 + radius * spread) - Vector2(0.0, progress * 6.0)
+		var tint := SPELL_SHARD if i % 3 != 1 else SPELL_ASH
+		_fleck(point, tint, fade, (5.0 if i % 2 == 0 else 3.0) * (1.0 - progress * 0.56))
+
+
+func _fleck(center: Vector2, tint: Color, fade: float, size: float) -> void:
+	var half := maxf(1.0, roundf(size * 0.5))
+	var at := center.round()
+	_ranged_canvas.draw_colored_polygon(PackedVector2Array([at + Vector2(-half, 0), at + Vector2(0, -half),
+		at + Vector2(half, 0), at + Vector2(0, half)]), Color(tint, fade))
+
+
+func _triangle(a: Vector2, b: Vector2, c: Vector2, tint: Color, fade: float) -> void:
+	_ranged_canvas.draw_colored_polygon(PackedVector2Array([a.round(), b.round(), c.round()]), Color(tint, fade))

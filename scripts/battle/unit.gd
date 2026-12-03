@@ -779,6 +779,20 @@ func _readability_active() -> bool:
 	return is_instance_valid(_readability_fx) and _readability_fx.enabled
 
 
+func _readability_ranged() -> bool:
+	return _readability_active() and visual_role in ["mage", "ranger"]
+
+
+func _readability_release_origin() -> Vector2:
+	if ANIMATION_LIBRARY.is_live_c3_hero_frames(visual_role, sprite_frames):
+		# From the approved 96px release cels: crystal tip / bow grip.
+		var anchor := Vector2(24, -32) if visual_role == "mage" else Vector2(32, 0)
+		if art_sprite.flip_h:
+			anchor.x = -anchor.x
+		return art_sprite.to_global(anchor)
+	return global_position + Vector2(0, -38 if visual_role == "mage" else -18)
+
+
 func _readability_can_pose() -> bool:
 	return _readability_active() and sprite_frames != null and sprite_frames.has_animation("attack") \
 		and sprite_frames.get_frame_count("attack") == 6
@@ -806,6 +820,10 @@ func _readability_windup(candidate: BattleUnit) -> void:
 			var side := -1.0 if candidate.global_position.x < global_position.x else 1.0
 			_set_gart_lean(-side * deg_to_rad(17.0) * smoothstep(0.0, 0.57, progress))
 			_gart_windup_presented = true
+		elif visual_role == "mage":
+			frame = 0 if attack_cooldown > 0.11 else 1
+		elif visual_role == "ranger":
+			frame = 2 if attack_cooldown > 0.11 else 3
 		art_sprite.texture = sprite_frames.get_frame_texture("attack", frame)
 		_sync_rim_visual()
 
@@ -1220,7 +1238,11 @@ func _play_frame_one_shot(name: String) -> void:
 	# the actual strike, not after the victim has already lost HP.
 	var pose := 0
 	if name == "attack" and _readability_can_pose():
-		pose = 3 if visual_role == "gart" else 5
+		match visual_role:
+			"mage": pose = 2
+			"ranger": pose = 4
+			"gart": pose = 3
+			_: pose = 5
 	art_sprite.texture = sprite_frames.get_frame_texture(name, pose)
 	if name == "death":
 		frame_one_shot_time = INF
@@ -1294,6 +1316,10 @@ func _update_frame_animation(delta: float) -> void:
 				frame_texture = sprite_frames.get_frame_texture("attack", 5)
 			else:
 				frame_texture = sprite_frames.get_frame_texture("idle", 0)
+		elif visual_role in ["ranger", "mage"]:
+			var release_pose := 2 if visual_role == "mage" else 4
+			var recovery_pose := 5 if visual_role == "mage" else 0
+			frame_texture = sprite_frames.get_frame_texture("attack", release_pose if frame_time <= READABILITY.CONTACT_POSE_TIME else recovery_pose)
 		else:
 			frame_texture = sprite_frames.get_frame_texture("attack", 5) if frame_time <= READABILITY.CONTACT_POSE_TIME \
 				else sprite_frames.get_frame_texture("idle", 0)
@@ -1374,6 +1400,7 @@ func _attack_target() -> void:
 		diagnostic_attack.emit(self, primary_target)
 	var impact_position := primary_target.global_position
 	var pilot := _readability_active()
+	var local_ranged := _readability_ranged()
 	var gart_hits: Array[Vector2] = []
 	if pilot:
 		_readability_fx.clear_windup(get_instance_id())
@@ -1391,7 +1418,7 @@ func _attack_target() -> void:
 	_play_combat_audio(cue)
 	_apply_combat_hit_stop()
 	var before_damage: float = primary_target.hp
-	primary_target.take_damage(strike_damage, visual_role, global_position, self)
+	primary_target.take_damage(strike_damage, visual_role, global_position, self, local_ranged)
 	if diagnostic_damage.has_connections():
 		diagnostic_damage.emit(self, primary_target, before_damage - primary_target.hp)
 	if pilot:
@@ -1399,6 +1426,8 @@ func _attack_target() -> void:
 		if visual_role == "gart":
 			if primary_loss > 0.0:
 				gart_hits.append(impact_position)
+		elif local_ranged:
+			_readability_fx.ranged_contact(visual_role, global_position, _readability_release_origin(), impact_position, primary_loss > 0.0)
 		else:
 			var shield_roles := ["knight", "crypt_guard", "bone_bailiff", "royal_deserter_shield"]
 			var mitigated := primary_target.visual_role in shield_roles \
@@ -1421,11 +1450,14 @@ func _attack_target() -> void:
 		if unit.global_position.distance_to(impact_position) <= strike_radius:
 			var before_splash: float = unit.hp
 			var splash_position := unit.global_position
-			unit.take_damage(splash_damage, visual_role, global_position, self)
+			unit.take_damage(splash_damage, visual_role, global_position, self, local_ranged)
 			if diagnostic_damage.has_connections():
 				diagnostic_damage.emit(self, unit, before_splash - unit.hp)
-			if pilot and visual_role == "gart" and before_splash > unit.hp:
-				gart_hits.append(splash_position)
+			if before_splash > unit.hp:
+				if pilot and visual_role == "gart":
+					gart_hits.append(splash_position)
+				elif local_ranged:
+					_readability_fx.ranged_contact(visual_role, global_position, Vector2.ZERO, splash_position, true, true)
 	if pilot and visual_role == "gart":
 		_readability_fx.gart_impact(impact_position, strike_radius, gart_hits)
 
@@ -1466,9 +1498,8 @@ func _play_attack_feedback(primary_target: BattleUnit) -> void:
 		art_sprite.position = rest_position + Vector2(direction.x * recoil_x, 0.0)
 		art_sprite.rotation = 0.0
 		art_sprite.scale = base_sprite_scale
-		# Preserve the existing Mage hit trace without recolouring the
-		# illustration-derived violet robe every time an attack starts.
-		if style == "magic":
+		# Keep the old traced attack only for the unchanged A version.
+		if style == "magic" and not _readability_ranged():
 			var trace_color := Color(0.50, 1.0, 0.70, 0.92) if uses_polished_enemy_art else Color(0.72, 0.44, 1.0, 0.95)
 			_spawn_attack_trace(primary_target, trace_color, 3.4)
 	else:
@@ -1485,7 +1516,8 @@ func _play_attack_feedback(primary_target: BattleUnit) -> void:
 				art_sprite.scale = base_sprite_scale * 1.12
 				art_sprite.modulate = Color(0.90, 0.72, 1.0, 1.0) if visual_role == "mage" else Color(0.60, 1.0, 0.72, 1.0)
 				var trace_color := Color(0.72, 0.44, 1.0, 0.95) if visual_role == "mage" else Color(0.50, 1.0, 0.70, 0.92)
-				_spawn_attack_trace(primary_target, trace_color, 3.4)
+				if not _readability_ranged():
+					_spawn_attack_trace(primary_target, trace_color, 3.4)
 			_:
 				art_sprite.position = rest_position + direction * 9.0
 				art_sprite.rotation = direction.x * 0.08
@@ -1560,7 +1592,8 @@ func take_attrition_damage(amount: float) -> void:
 		_die()
 
 
-func take_damage(amount: float, source_role: String = "", source_position: Vector2 = Vector2.ZERO, attacker: BattleUnit = null) -> void:
+func take_damage(amount: float, source_role: String = "", source_position: Vector2 = Vector2.ZERO,
+		attacker: BattleUnit = null, local_ranged_feedback := false) -> void:
 	if not alive:
 		return
 
@@ -1571,7 +1604,8 @@ func take_damage(amount: float, source_role: String = "", source_position: Vecto
 	var strong_hit := applied_amount >= maxf(18.0, max_hp * 0.18)
 	_show_damage_number(applied_amount, strong_hit)
 	_play_hit_feedback(source_position, source_role, strong_hit)
-	_spawn_impact_sparks(source_role, source_position, strong_hit)
+	if not local_ranged_feedback:
+		_spawn_impact_sparks(source_role, source_position, strong_hit)
 	if applied_amount > 0.0:
 		var armor := visual_role in ["knight", "bone_warden", "crypt_guard", "road_sentinel", "bone_bailiff", "royal_deserter_shield"]
 		var cue := "hit_armor" if armor else ("hit_cloth" if team == 0 or visual_role in CREATURE_AUDIO_ROLES or visual_role in HUMAN_ENEMY_ROLES else "enemy_hit")
