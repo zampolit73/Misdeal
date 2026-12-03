@@ -4,9 +4,13 @@
 
 CI Optimization 1.0 documented the developer inventory and consolidated Godot installation. Smart QA still runs the same GUT, smoke, capture and provenance checks for runtime changes. Travel Batch 03, Court and the reproduced Act II save-smoke assertion `no relic preserves HP price` are separate triage work. Check the recorded runs before diagnosing CI or proposing further consolidation. [CI baseline and verification](CI_AUTOMATION.md).
 
+## Combat Audio & Immersion 5.0 follow-up
+
+Native F6: Last Bell, Two Uniforms, Bone Warden, Gart XIII at 1×. Check footfalls only with actual WALK, important cues remaining audible in dense combat, and human Gart phase/attack/death distinct from Warden. No new audio files, loops, soundtrack or change to approved bow release/impact. Four native stereo A/B recordings, 5 → 0 HIT-step requests, 7746 identical actor rows; targeted pool stress/role/footfall tests and 461/461 GUT. Controlled boss phase exercise, not natural XIII victory. Human sound/weapon contact review still required; no bow tension cue or QA-only melee pilot rollout. Next prioritize native F5 critical-path review, supported by targeted F6. [Capture and evidence](qa/anti_slop_combat_audio/README.md).
+
 ## Combat Physicality 4.0 follow-up
 
-Native F6: Last Bell with/without Jack, Two Uniforms, Bone Warden and Gart at 1×. Authored HIT now owns its transform immediately, no vertical kick or stale previous tween; Jack retains painted bite/recoil/death and natural aerial poses. Hero and pet fall sequence plays all six cels before fade, dead identity rings disappear. Inspect the remaining dense silhouette overlap and genuine painted weapon contact; no gameplay or z-order changes, no automatic Knight/Gart melee pilot promotion. The optional native Jack case contains controlled hit/death and both bosses have controlled phase exercises. Next validate F6 actual contact + synced audio, then normal F5. [Evidence, limits and reproduction](qa/anti_slop_combat_physicality/README.md).
+Native F6: Last Bell with/without Jack, Two Uniforms, Bone Warden and Gart at 1×. Authored HIT now owns its transform immediately, no vertical kick or stale previous tween; Jack retains painted bite/recoil/death and natural aerial poses. Hero and pet fall sequence plays all six cels before fade, dead identity rings disappear. Inspect the remaining dense silhouette overlap and genuine painted weapon contact; no gameplay or z-order changes, no automatic Knight/Gart melee pilot promotion. The optional native Jack case contains controlled hit/death and both bosses have controlled phase exercises. Use the Audio 5.0 stereo captures for follow-up, and validate actual painted contact on normal F5/F6. [Evidence, limits and reproduction](qa/anti_slop_combat_physicality/README.md).
 
 ## Combat Animation & Impact 3.0 follow-up
 

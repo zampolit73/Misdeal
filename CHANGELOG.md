@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Combat Audio & Immersion 5.0 · 2026-12-03
+
+- Protect high-priority audio with lowest-eligible-first voice replacement; only meaningful visible skeletal WALK accumulates step distance. Separate Gart's human attack, phase and death cues from the Warden palette with existing audio files.
+- Four matched native stereo captures, 43.5 seconds each: 5 → 0 HIT-step requests, all 7746 actor records identical. GUT 461/461, Combat Readability 233/233. No new samples, music, ambient loops, gameplay or pilot rollout. Human mix and remaining surfaces still need review. [Evidence](docs/qa/anti_slop_combat_audio/README.md).
+
 ## Combat Physicality 4.0 · 2026-12-03
 
 - Ground approved authored HIT transforms and interrupt stale ATTACK presentation tweens without changing actual strike resolution; fresh strikes discard stale recoil.
