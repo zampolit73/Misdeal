@@ -1,10 +1,15 @@
 extends SceneTree
-const SAVE:=preload("res://scripts/core/run_save_service.gd")
-const MEMORY:=preload("res://scripts/memory/memory_profile.gd")
+var SAVE: GDScript
+var MEMORY: GDScript
 var output: String
 func _initialize() -> void:
 	call_deferred("run")
 func run() -> void:
+	# Resolve services after autoload registration, as in qa_hub_capture.
+	# Preloading SAVE from a --script entry point can compile RunMenu
+	# before the RunState singleton is available.
+	SAVE=load("res://scripts/core/run_save_service.gd")
+	MEMORY=load("res://scripts/memory/memory_profile.gd")
 	var args:=OS.get_cmdline_user_args()
 	output=args[0]
 	DirAccess.make_dir_recursive_absolute(output)
@@ -29,7 +34,7 @@ func run() -> void:
 		await create_timer(0.8).timeout
 		assert(current_scene.scene_file_path=="res://scenes/intro/intro.tscn")
 		assert(MEMORY.shared.unlocked.is_empty())
-		var reread:=MEMORY.new()
+		var reread: RefCounted=MEMORY.new()
 		reread.open_profile(memory_path)
 		assert(reread.unlocked.is_empty())
 		current_scene.free()

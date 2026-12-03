@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Art Correction 8.4 — QA follow-up · 2026-12-04
+
+- Post-promotion [Actions run 47191638141](https://github.com/zampolit73/Misdeal/actions/runs/47191638141): full GUT 478/478 (103293 assertions); separate-process save capture failed compiling RunMenu before RunState registration. Load save/memory scripts in the deferred capture entry point, following QA Hub's established pattern. No production save, gameplay, art or gate changes.
+- Local Godot 4.7.2 reproduced the compile error; after the fix all three headless replay modes passed (write, separate-process read/Continue and New Game reset), with framebuffer capture substituted only in the local replay. Existing native capture workflow is unchanged and re-verification is pending.
+
 ## Art Correction 8.4 · 2026-12-03
 
 - Create original Grave Bell B/C story arena candidates from the approved D354 card and shared graveyard reference. User selected B (cemetery belfry); its exact 1280×720 WebP is now live only for `grave_bell`. The original shared A remains for other graveyard encounters; Last Bell stays separate.

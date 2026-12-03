@@ -2,6 +2,13 @@
 
 [Workflow and script inventory](DEV_TOOL_INVENTORY.md) · [QA Hub](QA_HUB.md) · [GUT](GUT_TESTING.md) · [Licensing](LICENSE_POLICY.md)
 
+## Separate-process save capture follow-up — 2026-12-04
+
+- [Actions run 47191638141](https://github.com/zampolit73/Misdeal/actions/runs/47191638141) on `6770f58a8c6cfc714bf6c5eb8593d48f266c8b1c`: import, GUT 478/478 (103293 assertions) and all steps through D418 Jack passed; step 23 failed with `Identifier not found: RunState` in `run_menu.gd:23`, followed by missing RunMenu and timeout 124. Later Release checks were skipped, not passed.
+- Reproduced on Godot 4.7.2 with `godot --headless --path . --quit-after 180 --script res://scripts/dev/run_save_capture.gd -- /tmp/misdeal-save-repro write`. The standalone capture script preloaded SAVE, whose dependencies resolve RunState before autoload registration. Defer load of SAVE/MEMORY into the existing deferred run (same pattern as `qa_hub_capture.gd`); explicit type on the dynamically created memory instance. No change to the production save service or workflow.
+- Local exact startup of the corrected script no longer reports any compile errors. A local-only copy replayed the same assertions in three independent headless processes: replace `snap`'s actual rendering/capture with `await process_frame` and drive the existing transition wait via `process_frame.connect(func(): RenderingServer.frame_post_draw.emit())` before deferred run. Modes `write`, `read`, `new-game` all exited 0 and emitted their expected pass markers, with existing ObjectDB/resource teardown warnings. This is not rendered evidence; the tracked native script is unchanged apart from service-loading setup.
+- Auto impact selection for `scripts/dev/run_save_capture.gd` is Release. Its next run must complete the original native save gate and remaining Release steps; no gate is skipped or relaxed.
+
 ## CI layout by purpose
 
 | Lane | Current execution | Evidence and next boundary |
