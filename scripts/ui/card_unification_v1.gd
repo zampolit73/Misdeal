@@ -99,6 +99,14 @@ const EVENTS := {
 	"last_camp": "event/last_camp.webp",
 }
 
+# Art Correction 8.2: exact D168 A/A/B selections for the D412/D413 Knight.
+# The neutral V2 series remains live for Ranger/Mage and as Knight rollback.
+const UPGRADES_V3 := {
+	"knight_iron_oath": "upgrade_v3/knight_iron_oath.webp",
+	"knight_executioner": "upgrade_v3/knight_executioner.webp",
+	"knight_cleaver": "upgrade_v3/knight_cleaver.webp",
+}
+
 # Hero Development Art V2: user-selected A, canonical heroes on neutral
 # backgrounds shared between Acts I/II. Keep the old three art overrides and
 # the legacy catalog atlas as a fallback for damaged/missing optional media.
@@ -328,7 +336,10 @@ static func _get_event_card_texture(card_id: String) -> Texture2D:
 	return texture
 
 static func get_upgrade_texture(upgrade_id: String) -> Texture2D:
-	var current := _get_texture(UPGRADES_V2, upgrade_id, Vector2i(608, 388))
+	var current := _get_texture(UPGRADES_V3, upgrade_id, Vector2i(608, 388))
+	if current != null:
+		return current
+	current = _get_texture(UPGRADES_V2, upgrade_id, Vector2i(608, 388))
 	if current != null:
 		return current
 	return _get_texture(UPGRADES, upgrade_id, Vector2i(608, 388))

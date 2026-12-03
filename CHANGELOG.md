@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Art Correction 8.2 · 2026-12-03
+
+- Apply user-approved A/A/B Knight development art: exact 608×388 lossless V3 exports from the existing board. Closed helmet, red cloak and canonical D412/D413 identity. Shared catalog selects V3 for three Knight skills, V2 fallback retained; six Ranger/Mage images and all upgrade mechanics unchanged.
+- Source contact sheet, crop coordinates, hashes and real reward/shop/Well regressions. Targeted 16/16, full GUT 472/472 (103045 assertions), full QA Hub routes 1444/1444, license inventory 730/730 with 8 legacy warnings. Native visual review remains open. [Evidence](docs/qa/anti_slop_art_correction/KNIGHT_PROMOTION.md).
+
 ## Art Correction 8.1 · 2026-12-03
 
 - Promote user-accepted exact laboratory B only in the ordinary Defiled Laboratory encounter. Arena ID, geometry, units, hazards, controls and other crypts unchanged. No legacy crypt living mask on B. Keep G A/B in actual F6 battle.

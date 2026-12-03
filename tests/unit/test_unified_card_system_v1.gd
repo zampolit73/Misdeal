@@ -353,14 +353,15 @@ func test_read_only_miniature_lifts_only_revealed_face() -> void:
 	assert_false(lift.cast_shadow.visible)
 
 
-func test_all_nine_development_cards_use_unique_v2_game_art() -> void:
+func test_all_nine_development_cards_use_unique_approved_game_art() -> void:
 	var catalog := preload("res://scripts/ui/card_art_catalog.gd")
 	var unification := preload("res://scripts/ui/card_unification_v1.gd")
 	assert_eq(unification.UPGRADES_V2.size(), catalog.UPGRADE_INDEX.size())
 	var images: Dictionary = {}
 	for id in catalog.UPGRADE_INDEX:
 		assert_true(unification.UPGRADES_V2.has(id), "Missing V2 override: " + id)
-		var path: String = unification.ROOT.path_join(unification.UPGRADES_V2[id])
+		var selected_path: String = unification.UPGRADES_V3.get(id, unification.UPGRADES_V2[id])
+		var path: String = unification.ROOT.path_join(selected_path)
 		assert_true(FileAccess.file_exists(path), path)
 		var texture: Texture2D = catalog.get_upgrade_texture(id)
 		assert_not_null(texture, id)
@@ -395,3 +396,93 @@ func test_merchant_reprices_unsold_relics_after_key_purchase() -> void:
 	assert_eq(view._offers["relic/iron_rosary"].price.text, "40 ЗОЛОТА")
 	assert_eq(view._offers["heal"].price.text, "25 ЗОЛОТА")
 	assert_not_null(view._offers["relic/iron_rosary"].art.texture)
+
+
+func test_selected_knight_v3_files_and_v2_fallback_are_exact() -> void:
+	var catalog := preload("res://scripts/ui/card_art_catalog.gd")
+	var unification := preload("res://scripts/ui/card_unification_v1.gd")
+	var approved := {
+		"knight_iron_oath": "1b5c9ed4da15271d59dee74363a327f39bf2f6c2dceec9016def9f66561c1880",
+		"knight_executioner": "65d9780810499006bdc16d3efa1b789bd9d8eca9b43febf16b6bd70088863eaa",
+		"knight_cleaver": "9f4df52c122a763c7cc084e90571e78bb368816dec0cbada63e72e2a68060c9d",
+	}
+	assert_eq(unification.UPGRADES_V3.size(), approved.size())
+	for id in approved:
+		var path: String = unification.ROOT.path_join(unification.UPGRADES_V3[id])
+		assert_eq(FileAccess.get_sha256(path), approved[id], "Exact selected panel: " + id)
+		var selected := catalog.get_upgrade_texture(id)
+		assert_not_null(selected, id)
+		# Simulate a missing/invalid V3 result without modifying the assets.
+		unification._texture_cache[path] = null
+		var fallback := catalog.get_upgrade_texture(id)
+		unification._texture_cache[path] = selected
+		var original := Image.new()
+		var old_path: String = unification.ROOT.path_join(unification.UPGRADES_V2[id])
+		assert_eq(original.load_webp_from_buffer(FileAccess.get_file_as_bytes(old_path)), OK)
+		assert_eq(fallback.get_image().get_data(), original.get_data(), "Original V2 retained: " + id)
+		assert_eq(catalog.get_upgrade_texture(id), selected)
+
+
+func test_all_three_selected_knight_cards_are_in_real_major_and_bonus_rewards() -> void:
+	var catalog := preload("res://scripts/ui/card_art_catalog.gd")
+	RunState.reset_run()
+	RunState.choose_protagonist("knight")
+	RunState.active_card_id = "bone_patrol"
+	seed(713)
+	var reward := load("res://scenes/reward/reward.tscn").instantiate() as Control
+	add_child_autofree(reward)
+	await get_tree().process_frame
+	assert_eq(reward.reward_mode, "major_upgrade")
+	var before := RunState.hero_upgrade_ids.duplicate()
+	for mode in ["major_upgrade", "bonus_upgrade"]:
+		if mode == "bonus_upgrade":
+			reward._setup_bonus_upgrade_reward()
+			await get_tree().process_frame
+		assert_eq(reward.reward_mode, mode)
+		var shown: Array[String] = []
+		for button: Button in reward._development._buttons:
+			var index := int(String(button.name).trim_prefix("Option"))
+			var id: String = reward.option_ids[index]
+			var expected := catalog.get_upgrade_texture(id)
+			assert_eq(reward.upgrade_portraits[index].texture, expected)
+			assert_true(button.get_children().any(func(node):
+				return node is TextureRect and node.texture == expected and node.visible
+			), mode + " displays the real selected art: " + id)
+			shown.append(id)
+		shown.sort()
+		assert_eq(shown, ["knight_cleaver", "knight_executioner", "knight_iron_oath"])
+	assert_eq(RunState.hero_upgrade_ids, before, "Presenting pictures grants nothing")
+
+
+func test_selected_knight_art_tracks_the_real_shop_and_well_offer() -> void:
+	var catalog := preload("res://scripts/ui/card_art_catalog.gd")
+	RunState.reset_run()
+	RunState.choose_protagonist("knight")
+	RunState.lose_companion("mage", "QA")
+	RunState.lose_companion("ranger", "QA")
+	RunState.gold = 200
+	var seen: Array[String] = []
+	for i in 3:
+		var expected_id := RunState.get_next_extra_hero_upgrade_id("knight")
+		assert_false(expected_id.is_empty())
+		var expected := catalog.get_upgrade_texture(expected_id)
+		RunState.active_card_id = "gravedigger_shop"
+		var shop := load("res://scenes/event/act_choice.tscn").instantiate() as Control
+		add_child_autofree(shop)
+		await get_tree().process_frame
+		var choice := shop.get_node("Panel/Choices/ChoiceA") as Button
+		assert_eq(choice.get_meta("choice_upgrade_id"), expected_id)
+		assert_eq(choice.get_node("ChoiceArt").texture, expected)
+		shop.queue_free()
+		await get_tree().process_frame
+		RunState.active_card_id = "whispering_well"
+		var well := load("res://scenes/event/whispering_well.tscn").instantiate() as Control
+		add_child_autofree(well)
+		await get_tree().process_frame
+		assert_eq(well.accept_art.texture, expected, "Actual fallback gift: " + expected_id)
+		well.queue_free()
+		await get_tree().process_frame
+		seen.append(expected_id)
+		assert_eq(RunState.add_next_extra_hero_upgrade("knight"), expected_id)
+	seen.sort()
+	assert_eq(seen, ["knight_cleaver", "knight_executioner", "knight_iron_oath"])

@@ -25,6 +25,8 @@ Earlier runtime baseline on 3 December 2026: [`09cf79f`](https://github.com/zamp
 
 - **Art Correction 8.1:** user accepted lab B; the exact prior WebP now displays in the ordinary Defiled Laboratory battle only, retaining original crypt ID, hazards and gameplay. No mismatched living mask; F6 `art8` A/B remains reversible. Knight identity correction (AS-ART-06): [six source-only options](../assets/source_archive/hero_development_identity_v3/README.md), D412/D413 canonical Knight, A/A/B recommended. No Knight card art or upgrade data changed; D168 selection pending. GUT 469/469 (102988 assertions), full QA Hub routes 1444/1444 before final QA-only pause/end guard; final targeted 5/5 (152 assertions); no new native render captured. [Evidence and limits](qa/anti_slop_art_correction/LAB_PROMOTION.md).
 
+- **Art Correction 8.2:** accepted A/A/B exact crops live for all three Knight development cards, aligned to D412/D413. Three 608×388 lossless V3 exports, shared catalog override and V2 fallback, unchanged remaining six cards, stats and rules. Targeted GUT 16/16, full GUT 472/472 (103045 assertions), QA Hub routes 1444/1444. Native visual capture not run. [Evidence](qa/anti_slop_art_correction/KNIGHT_PROMOTION.md).
+
 ## Developer tools and CI
 
 The 33 workflows are mapped by purpose. Twenty-one share the checksum-verified Godot installer. Smart QA skips the false Release escalation caused by Travel or arena Markdown filenames, retains its runtime gates, and leaves F6 QA Hub and campaign code intact. See the [baseline, comparison and remaining candidates](CI_AUTOMATION.md).

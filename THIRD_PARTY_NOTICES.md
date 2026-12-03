@@ -280,4 +280,6 @@ Twelve generated project-origin cutouts in approved C style, lossless WebP 384×
 
 ## Knight development identity A/B options
 
-`hero-development-identity-v3-options`: Misdeal project / ChatGPT image generation, 2026-12-03. [Original board, prompt and input hashes](assets/source_archive/hero_development_identity_v3/README.md). Project-only references; source-only, D168 selection pending. No player approval or commercial clearance.
+`hero-development-identity-v3-options`: Misdeal project / ChatGPT image generation, 2026-12-03. [Original board, prompt and input hashes](assets/source_archive/hero_development_identity_v3/README.md). Project-only references; A/A/B selected by the user and exactly exported in 8.2. The comparison board remains source-only; three runtime WebPs are project-origin derivatives. Visual approval is not commercial clearance.
+
+`hero-development-identity-v3-comparison`: technical V2/V3 source contact sheet, derived exclusively from project assets. [Evidence](docs/qa/anti_slop_art_correction/KNIGHT_PROMOTION.md).

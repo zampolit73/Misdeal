@@ -1,6 +1,6 @@
 # Knight development identity — A/B source receipt
 
-2026-12-03 · Art Correction 8.1 · source-only options, NOT active card art.
+2026-12-03 · Art Correction 8.1 source board; A/A/B explicitly accepted for Art Correction 8.2 ("давай"). Only the three selected panel exports are live; the original six-panel board remains source-only.
 
 AS-ART-06 from Art 7.0 identified the unhelmeted blue-cloaked Knight in the three selected V2 cards. The D412 live sprite and D413 dossier show the established red cape/scarf, closed visor, dark steel and gold-edged red kite shield. Preserve V2's neutral act-independent setting and the existing upgrade mechanics. D168 requires explicit selection before integrating replacement art.
 
@@ -14,7 +14,7 @@ Original generated image: [knight_options_ab.png](knight_options_ab.png), 1254×
 | `assets/pixel/card_unification_v1/upgrade_v2/knight_executioner.webp` | `038ab24b2d5d5ab141df3a6a0f7f85a655898fc06132cff4e357f209b2d9e90d` |
 | `assets/pixel/card_unification_v1/upgrade_v2/knight_cleaver.webp` | `3fbe074733fc0e9e6f0ee3e0fe83ca2726989ca95d61a22a1a51389f4f544fd8` |
 
-Inputs supplied as a size-limited dossier JPEG (600×900), decoded 576×480 RGBA sprite, and unmodified 608×1164 stacked old card samples (top to bottom iron_oath, executioner, cleaver). The original board remains intact; no runtime asset, card mapping or art export changed. Rights clearance remains separate from visual selection.
+Inputs supplied as a size-limited dossier JPEG (600×900), decoded 576×480 RGBA sprite, and unmodified 608×1164 stacked old card samples (top to bottom iron_oath, executioner, cleaver). The original board remains intact. At 8.1 no runtime asset changed; 8.2 integrates only the selected crops as documented below. Rights clearance remains separate from visual selection.
 
 ## Choice map
 
@@ -24,7 +24,19 @@ Inputs supplied as a size-limited dossier JPEG (600×900), decoded 576×480 RGBA
 | 2 / knight_executioner | Overhead committed strike | Diagonal one-handed strike |
 | 3 / knight_cleaver | Side view toward two skeletal foes | Broader follow-through, two foes, visible sweep |
 
-Source review: burgundy cape, helmet, shield and sword repeat across all six. A/A/B recommended for differentiated shield silhouette, high-to-low windup and broad horizontal follow-through; the alternatives have different framing/action, not random palette changes. B/row 2's bright arc may compete with the splash identity. Cropped weapons/partial foes are compositional; preserve primary figures and meaningful contact in final 608×388 fit. User has not yet selected any card art. Board boundaries: x=0,627,1254; y=0,418,836,1254. After selection, extract the chosen panels excluding one-pixel dividing lines, fit without warping to 608×388, compare final crop at game scale, use an explicit versioned override and retain old assets for rollback. Verify native development, training and reward surfaces and the codex; distinguish technical tests from native visual review.
+Source review: burgundy cape, helmet, shield and sword repeat across all six. A/A/B recommended for differentiated shield silhouette, high-to-low windup and broad horizontal follow-through; the alternatives have different framing/action, not random palette changes. B/row 2's bright arc may compete with the splash identity. Cropped weapons/partial foes are compositional; preserve primary figures and meaningful contact in final 608×388 fit. User accepted the recommended A/A/B on 2026-12-03 after seeing the board. Board boundaries: x=0,627,1254; y=0,418,836,1254.
+
+## Exact selected runtime exports (8.2)
+
+All three images are RGB lossless WebP, 608×388; no image generation, retouch, grade or gameplay change at promotion. Technical recipe: Pillow `ImageOps.fit(board.crop(rect), (608,388), Image.Resampling.LANCZOS, centering=center)`, lossless WebP (method=6, exact=True). Crop rectangles are half-open (left, top, right, bottom); exclude dividing lines. Top-align Executioner to preserve the overhead pommel.
+
+| Runtime name under `assets/pixel/card_unification_v1/upgrade_v3/` | Approved panel / crop / centering | SHA-256 |
+| --- | --- | --- |
+| knight_iron_oath.webp | A / (1,1,626,417) / (0.5,0.6) | `1b5c9ed4da15271d59dee74363a327f39bf2f6c2dceec9016def9f66561c1880` |
+| knight_executioner.webp | A / (1,419,626,835) / (0.5,0.0) | `65d9780810499006bdc16d3efa1b789bd9d8eca9b43febf16b6bd70088863eaa` |
+| knight_cleaver.webp | B / (628,837,1253,1253) / (0.5,0.5) | `9f4df52c122a763c7cc084e90571e78bb368816dec0cbada63e72e2a68060c9d` |
+
+V3 override takes priority only for the three Knight IDs; missing/undecodable V3 falls back to exact V2, then legacy. V2 remains unchanged for Ranger/Mage. [Before/after source comparison](../../../docs/qa/anti_slop_art_correction/knight_v3_compare.jpg); [integration evidence](../../../docs/qa/anti_slop_art_correction/KNIGHT_PROMOTION.md).
 
 ## Exact generation prompt
 
