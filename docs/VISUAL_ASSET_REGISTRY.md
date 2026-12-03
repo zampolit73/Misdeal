@@ -1085,3 +1085,8 @@ These 1055×1491 source composites contain the approved arena concept in the upp
 ## Art Correction 8.1 — Knight identity candidates
 
 [Source board and receipt](../assets/source_archive/hero_development_identity_v3/README.md): six A/B options in one original 1254×1254 PNG under .gdignore, derived only from project D412/D413 and approved V2 references. Art Correction 8.2 promotes exact user-selected A/A/B crops to `assets/pixel/card_unification_v1/upgrade_v3/knight_{iron_oath,executioner,cleaver}.webp` (608×388 lossless RGB). Shared override precedes V2; retain original V2 assets as fallback. Ranger/Mage unchanged. [Evidence](qa/anti_slop_art_correction/KNIGHT_PROMOTION.md).
+
+
+## Art Correction 8.4 — Grave Bell arena B/C candidates
+
+Two new project-origin images in `assets/pixel/battle/arenas/qa_art_correction_84/grave_bell_{b,c}.webp` (1280×720 RGB WebP Q91). Source PNGs and exact prompts retained in [source receipt](../assets/source_archive/art_correction_84/README.md); approved D354 card and A untouched. F6 only, A/B/C; no user selection or promotion yet, no mismatched original mask on B/C. [Comparison and QA](qa/anti_slop_art_correction/GRAVE_BELL_ARENA.md).

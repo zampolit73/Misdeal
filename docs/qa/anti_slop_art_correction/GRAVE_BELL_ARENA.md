@@ -1,0 +1,38 @@
+# Art Correction 8.4 — Grave Bell story arena
+
+2026-12-03 · parent `59dfb9f07a099279c8deb64c49d961e1391cff11` · DARK FORGE Art / Developer / Technical Artist / QA / Anti-Slop Inspector; self-review, not independent artistic acceptance.
+
+AS-ART-05 P2: `grave_bell`, `graveyard_ambush`, `bone_shepherd` and `funeral_procession` share the same graveyard plate. The approved D354 card shows a visibly cracked bronze bell and its ruined stone tower. The actual A arena depicts a chapel and tree with no bell, so it loses the encounter's distinctive identity. The separate Last Bell arena features an open terrace at sunset; do not substitute that asset.
+
+[Source comparison A/B/C and approved card](grave_bell_abc.jpg) (640×360 samples of exact runtime plates; card shown at 448×274). Two original candidates, not redraws of the approved card. Both preserve the broad stone floor, shallow frontal stage, moderate dark values, side/rear props and absence of painted actors. They differ in architecture, silhouette and ambient motif; no new active hazard or marker painted into the arena.
+
+| Choice | Visual review (source only) | Status |
+| --- | --- | --- |
+| A | Existing shared cemetery; moon, chapel and tree. No bell. | Immutable live original |
+| B | Cracked hanging bell on right, replaces large tree; retains moon, chapel, courtyard and red mark. Strong continuity but similar to ordinary graveyard. | QA only |
+| C | Cracked hanging bell on center-right within broken funeral abbey arcades; quieter floor without the central red mark, different site silhouette. Closest to D354 story identity. | QA only; recommended for human check |
+
+Neither candidate borrows Last Bell's sunset valley. Both retain the rough rear floor line, but the painted rear wall, paving and lighting differ and scale/feet on screen require native review. B's structural overlap with A is intentional; C's architecture is more individually recognizable. No new global visual quality score or motion claim. Static candidates have no traced mask, so no unrelated living shader is applied; if selected, a dedicated motion treatment can be proposed later.
+
+[Source receipt, full prompts and reference hashes](../../../assets/source_archive/art_correction_84/README.md). Two 1672×941 raw PNGs and two 1280×720 WebP Q91 exports; original source/approved art/normal arena selection untouched, indexed exact SHA-256. All changes to code are in F6 dev and tests; no production combat or rendering script changes. Real battle keeps arena_id `graveyard`, base combat bounds (90,284,1080,158), actor positions, authored formations, HP, objective, timings and sound. QA post-launch mounts one node only on the new route, checks exact encounter/arena and both source sizes before changing A, uses G cycle, restores A original mask, preserves pause/finished/enabled flags; visual clock restarts on switch. No new save fields or player-slot change. F9 starts the variant selected in the hub (not the last G switch).
+
+## Verification
+
+- Godot 4.7.2 editor import completed; candidate texture dimensions and source comparison inspected.
+- Final targeted regression: **13/13, 1620 assertions**, no errors/warnings; includes exact candidate pixels, A restore and original four shared graveyard cases, combat bounds/positions/HP/objective/state invariant, pause/finish flags, and isolated QA hub profile. Initial target attempt had a test-only type-inference parse error, corrected and rerun.
+- Act I actual route smoke: **377/377**, 46 ordinary live cards, 29 Travel routes; actual G inputs cycle A→B→C→A, original routine remains A. Two teardown warnings consistent with earlier route baseline.
+- Full final GUT: **478/478**, 103283 assertions across 90 scripts, 20 framework warnings, exit 0. Full QA Hub routes **1459/1459**, including 46 II offers, 46 II active cards, 22 II battle layouts, 63 II film outcomes and eight direct screens; 2 ObjectDB teardown warnings. Catalog smoke **430 routes**, all category/paths/controls valid.
+- License preflight **752/752** registered paths, zero errors, eight existing legacy-review warnings.
+- Native rendering NOT RUN (no usable display); source art and headless state verification are not framebuffer readability/scale or player acceptance.
+
+## Manual QA
+
+F6 → Акт I → БОЙ → **МОГИЛЬНЫЙ ЗВОН · A/B/C (QA)** (search `art84`). In «Оформление арены (QA)» choose B/C/A initial state; press G to cycle, F9 to replay with chosen initial state, F10 to return to hub. Inspect solo and trio, initial and alternate formation, positioning, name/HP readability, bell identity, actual gameplay at 1×. Compare ordinary **МОГИЛЬНЫЙ ЗВОН** (unchanged A) and **ПОСЛЕДНИЙ КОЛОКОЛ** (separate unchanged arena). Select B or C explicitly before promoting one exact export encounter-locally. No blanket replacement of shared graveyard. Commercial rights gate remains open.
+
+```sh
+godot --headless --editor --path . --import
+godot --headless --path . -s addons/gut/gut_cmdln.gd -gconfig= -gtest=res://tests/unit/test_art_correction_8.gd,res://tests/unit/test_qa_hub.gd -gexit
+godot --headless --path . --fixed-fps 120 --script res://scripts/dev/qa_hub_routes_smoke.gd -- --act1-only
+godot --headless --path . --fixed-fps 120 --script res://scripts/dev/qa_hub_routes_smoke.gd
+python scripts/dev/check_licenses.py --inventory
+```

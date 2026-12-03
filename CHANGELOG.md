@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Art Correction 8.4 · 2026-12-03
+
+- Create two original Grave Bell story arena candidates using the approved D354 card and shared graveyard reference. F6 `art84` in the real battle: A/B/C, G cycle, F9 repeats selected start; normal gameplay and all shared arena assignments unchanged. Candidates are static pending user selection.
+- Source receipt, exact hashes and A/B/C contact sheet. Targeted GUT 13/13, full GUT 478/478 (103283 assertions); full QA routes 1459/1459 (Act I 377/377); F6 catalog 430; license inventory 752/752 with eight legacy warnings. Native visual review open. [Evidence](docs/qa/anti_slop_art_correction/GRAVE_BELL_ARENA.md).
+
 ## Art Correction 8.3 · 2026-12-03
 
 - Correct four Act I events using 15 exact approved Travel-source contextual detail crops, including Echo Crypt conditional art. No new generation, no changes to costs, effects, randomized outcomes, source illustrations or actual offered relic/skill art.

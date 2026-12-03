@@ -2612,6 +2612,42 @@
       "files": {
         "docs/qa/anti_slop_art_correction/context_v83_compare.jpg": "707aa2109b73b200faa8d6561017880bf41533effe873347919c24adaaa186ed"
       }
+    },
+    {
+      "id": "art-correction-84-grave-bell-arena-candidates",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and technical WebP export",
+      "revision": "2026-12-03 Art Correction 8.4 QA candidates B and C",
+      "obtained_on": "2026-12-03",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Exact existing graveyard arena and D354 approved card as references at 59dfb9f0; raw generated PNGs, prompt and conversion retained. No external sources supplied. QA-only, no visual acceptance yet; legacy source and tool rights and release gate remain open.",
+      "evidence": "assets/source_archive/art_correction_84/README.md",
+      "files": {
+        "assets/source_archive/art_correction_84/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/art_correction_84/grave_bell_b.png": "424af53a6a148459df84cc60a22c8b086559a07db58e732df6565efd6692ca67",
+        "assets/source_archive/art_correction_84/grave_bell_c.png": "d452843eba747088cb4ac29242045dced48b46d85c5cc3d1050c8c3da0ae7bf0",
+        "assets/pixel/battle/arenas/qa_art_correction_84/grave_bell_b.webp": "d62dae9c8ad0d94d7db64c8b04d169795cd443d51be53f7b95e0e035423d9f71",
+        "assets/pixel/battle/arenas/qa_art_correction_84/grave_bell_c.webp": "828425b8e7168e1f72b7a1bdabbf27d08081dc1a7356d4730946f3e4a8fea12f"
+      }
+    },
+    {
+      "id": "art-correction-84-grave-bell-comparison",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / DARK FORGE visual review",
+      "revision": "2026-12-03 Art Correction 8.4 source comparison",
+      "obtained_on": "2026-12-03",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Technical contact sheet of current approved A, exact QA exports B and C and unchanged D354 card. No external input. Not a native screen capture.",
+      "evidence": "docs/qa/anti_slop_art_correction/GRAVE_BELL_ARENA.md",
+      "files": {
+        "docs/qa/anti_slop_art_correction/grave_bell_abc.jpg": "6b236a38ece42de7803caf9c436967072642d5695f9b89e91b758774db71f4b4"
+      }
     }
   ],
   "release": {

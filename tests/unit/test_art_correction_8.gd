@@ -246,3 +246,69 @@ func test_missing_contextual_export_falls_back_to_same_event_and_recovers() -> v
 	ART._context_export_cache[path] = selected
 	assert_eq(fallback, CATALOG.get_run_card_texture(event_id))
 	assert_eq(ART.get_contextual_action_texture(event_id, action), selected)
+
+
+func test_grave_bell_qa_variants_preserve_production_combat_and_original_mask() -> void:
+	var catalog := load("res://scripts/dev/qa_hub_catalog.gd") as Script
+	var rows: Array = catalog.entries()
+	var preview_rows := rows.filter(func(row): return row.id == "art84:grave_bell_arena")
+	assert_eq(preview_rows.size(), 1)
+	assert_eq(preview_rows[0].post, "grave_bell_arena_art")
+	assert_eq(preview_rows[0].variants.map(func(row): return row.value), ["b", "c", "a"])
+	var ordinary := rows.filter(func(row): return row.id == "card:grave_bell")
+	assert_eq(ordinary.size(), 1)
+	assert_false(ordinary[0].has("post"))
+	RunState.reset_run()
+	RunState.choose_protagonist("knight")
+	RunState.recruit_companion("ranger", "QA")
+	RunState.recruit_companion("mage", "QA")
+	RunState.active_card_id = "grave_bell"
+	RunState.select_encounter("res://resources/encounters/grave_bell.tres")
+	var battle := load("res://scenes/battle/battle.tscn").instantiate() as Control
+	add_child_autofree(battle)
+	var backdrop: TextureRect = battle.battle_backdrop
+	var original: Texture2D = backdrop.texture
+	assert_eq(battle.encounter.arena_id, "graveyard")
+	assert_eq(backdrop.living_profile_id, "graveyard")
+	assert_not_null(backdrop.material)
+	var save: RefCounted = load("res://scripts/core/run_save_service.gd").new()
+	var before: Dictionary = save.snapshot(RunState).state
+	var positions: Array = battle.units.map(func(unit): return unit.global_position)
+	var hp: Array = battle.units.map(func(unit): return unit.hp)
+	var bounds: Rect2 = battle._get_combat_bounds()
+	var objective: String = battle.side_objective_id
+	var preview := load("res://scripts/dev/grave_bell_arena_art_preview.gd").new() as Node
+	add_child_autofree(preview)
+	backdrop.set_living_paused(true)
+	backdrop.living_finished = true
+	assert_true(preview.setup(battle, "c"))
+	assert_eq(preview.current_variant, "c")
+	for variant in ["b", "c", "a", "b", "a"]:
+		assert_true(preview.set_variant(variant))
+		assert_eq(backdrop.texture.get_size(), Vector2(1280, 720))
+		assert_eq(backdrop.living_profile_id, "graveyard" if variant == "a" else "")
+		assert_eq(backdrop.material != null, variant == "a")
+		assert_true(backdrop.living_paused)
+		assert_true(backdrop.living_finished)
+		assert_false(backdrop.is_processing())
+		if variant == "a":
+			assert_eq(backdrop.texture, original)
+		else:
+			var expected := Image.new()
+			assert_eq(expected.load_webp_from_buffer(FileAccess.get_file_as_bytes(preview.PLATES[variant])), OK)
+			assert_eq(backdrop.texture.get_image().get_data(), expected.get_data())
+	assert_false(preview.set_variant("unrecognized"))
+	assert_eq(preview.current_variant, "a")
+	assert_eq(battle.units.map(func(unit): return unit.global_position), positions)
+	assert_eq(battle.units.map(func(unit): return unit.hp), hp)
+	assert_eq(battle._get_combat_bounds(), bounds)
+	assert_eq(battle.side_objective_id, objective)
+	assert_eq(save.snapshot(RunState).state, before)
+	var shared := load("res://scripts/battle/authored_backdrop.gd").new() as TextureRect
+	add_child_autofree(shared)
+	for encounter_id in ["graveyard_ambush", "bone_shepherd", "funeral_procession", "grave_bell"]:
+		shared.set_arena_id("graveyard", encounter_id)
+		assert_eq(shared.texture.get_image().get_data(), original.get_image().get_data())
+		assert_eq(shared.living_profile_id, "graveyard")
+	# Candidate textures must be different, not two references to the same plate.
+	assert_ne(preview.candidates.b.get_image().get_data(), preview.candidates.c.get_image().get_data())

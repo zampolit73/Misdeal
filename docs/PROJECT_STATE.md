@@ -29,6 +29,8 @@ Earlier runtime baseline on 3 December 2026: [`09cf79f`](https://github.com/zamp
 
 - **Art Correction 8.3:** 15 project-only Travel-source detail exports (384×160 lossless); AS-ART-09 sampled contextual misbindings in Moon Seal, Debtor Bones, Broken Crown and eight Echo Crypt conditional states. Preserve specific offered relic/skill art, honest random wager, all rules and original sources. F6 `art83` exposes all four memory/relic-availability fixtures. Full GUT 476/476 before final QA-only selector, final targeted selector GUT 3/3, final full QA routes 1446/1446; license inventory 746/746 with eight legacy warnings. Native visual review remains open. [Evidence and source hashes](qa/anti_slop_art_correction/CONTEXTUAL_CHOICES.md).
 
+- **Art Correction 8.4:** Grave Bell receives two new F6-only original story-specific arena candidates (B cemetery belfry, C ruined funeral abbey) using live graveyard A and approved D354 card references. New QA route with exact A/B/C background switching; normal fight and all other shared arenas remain A, Last Bell unchanged. Explicit visual selection required before live promotion. Final GUT 478/478, full QA routes 1459/1459 (Act I 377/377), catalog 430, license inventory 752/752 (eight legacy warnings). Native visual review open. [Source comparison and QA](qa/anti_slop_art_correction/GRAVE_BELL_ARENA.md).
+
 ## Developer tools and CI
 
 The 33 workflows are mapped by purpose. Twenty-one share the checksum-verified Godot installer. Smart QA skips the false Release escalation caused by Travel or arena Markdown filenames, retains its runtime gates, and leaves F6 QA Hub and campaign code intact. See the [baseline, comparison and remaining candidates](CI_AUTOMATION.md).

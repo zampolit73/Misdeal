@@ -289,3 +289,9 @@ Twelve generated project-origin cutouts in approved C style, lossless WebP 384×
 `art-correction-83-contextual-choice-exports`: 15 lossless 384×160 WebP derivatives of 18 exact project-only existing Travel master/outcome assets at parent ce6aa441. No new generation or external intake. [Source manifest, crop recipe and verification](docs/qa/anti_slop_art_correction/CONTEXTUAL_CHOICES.md).
 
 `art-correction-83-source-comparison`: technical comparison of existing generic and contextual project images, not native screen evidence. [Contact sheet](docs/qa/anti_slop_art_correction/context_v83_compare.jpg). Release clearance remains separate.
+
+## Grave Bell arena A/B/C — Art Correction 8.4
+
+`art-correction-84-grave-bell-arena-candidates`: Misdeal project / ChatGPT image generation, 2026-12-03. Two QA-only original candidate paintings from project-only D354 card and current graveyard backdrop; [source, exact references, prompt and conversion](assets/source_archive/art_correction_84/README.md). No player approval yet. PROJECT-ORIGIN, not commercial clearance.
+
+`art-correction-84-grave-bell-comparison`: [source comparison](docs/qa/anti_slop_art_correction/grave_bell_abc.jpg) of A/B/C and D354 card; not a native framebuffer.

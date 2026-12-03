@@ -263,6 +263,16 @@ func _after_launch(action: String, serial: int) -> void:
 	var scene := get_tree().current_scene
 	if serial!=launch_serial or not is_instance_valid(scene) or scene.scene_file_path != last_entry.scene:
 		return
+	if action == "grave_bell_arena_art":
+		var preview := load("res://scripts/dev/grave_bell_arena_art_preview.gd").new() as Node
+		preview.name = "GraveBellArenaArtPreview"
+		if preview.setup(scene, str(last_entry.get("variant", "b"))):
+			scene.add_child(preview)
+		else:
+			preview.free()
+			error_message = "Не удалось загрузить варианты оформления Могильного звона."
+			push_warning(error_message)
+		return
 	if action == "lab_arena_art":
 		var preview := load("res://scripts/dev/lab_arena_art_preview.gd").new() as Node
 		preview.name = "LabArenaArtPreview"

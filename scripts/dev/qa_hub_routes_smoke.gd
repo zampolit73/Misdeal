@@ -133,7 +133,24 @@ func _run() -> void:
 			if launch.has("variants"): launch.variant=launch.variants.back().value
 			var scene := await _open(session,launch,trio)
 			if scene==null: continue
-			if entry.id == "art8:lab_arena":
+			if entry.id == "art84:grave_bell_arena":
+				var preview := scene.get_node_or_null("GraveBellArenaArtPreview")
+				_check(state.active_card_id == "grave_bell" and is_instance_valid(preview), "Grave Bell candidates mount in actual encounter")
+				if is_instance_valid(preview):
+					_check(preview.current_variant == "a" and scene.battle_backdrop.texture == preview.original, "Selected A starts original")
+					var before: Dictionary = SAVE.new().snapshot(state).state
+					var positions: Array = scene.units.map(func(unit): return unit.global_position)
+					var key := InputEventKey.new()
+					key.keycode = KEY_G
+					key.pressed = true
+					for variant in ["b", "c", "a"]:
+						root.push_input(key)
+						await process_frame
+						var expected: Texture2D = preview.original if variant == "a" else preview.candidates[variant]
+						_check(preview.current_variant == variant and scene.battle_backdrop.texture == expected, "Grave Bell G selects " + variant)
+						_check((scene.battle_backdrop.material != null) == (variant == "a"), "Grave Bell correct mask " + variant)
+					_check(SAVE.new().snapshot(state).state == before and scene.units.map(func(unit): return unit.global_position) == positions, "Grave Bell A/B/C keeps state and positions")
+			elif entry.id == "art8:lab_arena":
 				var preview := scene.get_node_or_null("LabArenaArtPreview")
 				_check(state.active_card_id == "defiled_laboratory" and is_instance_valid(preview), "Lab candidate mounts in actual D152 battle")
 				if is_instance_valid(preview):
@@ -155,6 +172,8 @@ func _run() -> void:
 					_check(scene.get_node_or_null("LabArenaArtPreview") == null and scene.battle_backdrop.living_profile_id.is_empty(), "Normal lab uses static B without QA preview")
 					var expected := Image.new()
 					_check(expected.load_webp_from_buffer(FileAccess.get_file_as_bytes(scene.battle_backdrop.LABORATORY_PLATE_PATH)) == OK and scene.battle_backdrop.texture.get_image().get_data() == expected.get_data(), "Normal lab uses exact approved B pixels")
+				if entry.card_id == "grave_bell":
+					_check(scene.get_node_or_null("GraveBellArenaArtPreview") == null and scene.battle_backdrop.living_profile_id == "graveyard", "Ordinary Grave Bell stays A")
 				if entry.card_id == "echo_crypt":
 					_check(launch.variant == "empty_kept" and state.get_event_outcome("moon_seal") == "kept" and state.get_available_artifact_ids().is_empty(), "Echo QA variant prepares actual isolated state")
 					var art := load("res://scripts/ui/approved_event_choice_art.gd") as Script
