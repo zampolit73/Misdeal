@@ -1,3 +1,9 @@
+## 2026-12-03 — Hero Development Art V2 / action A
+
+- Replace all nine hero development card illustrations with canonical Misdeal heroes demonstrating unique real skills, in neutral dark backgrounds suitable for both acts. Exact selected A compositions for three; six new matching illustrations. Keep original artwork as fallback.
+- Shared catalog loader uses 608×388 lossless WebP, new unique-art test; unchanged artwork window, physical cards 1.7, gameplay values and UI.
+- 34/34 targeted GUT (3314), D315/D379/D380 PASS, provenance and license inventory; earlier C 1.6/1.7 QA-only captures registered. Native visual QA 4/4 passed; player review and CI pending.
+
 ## 2026-12-03 — Physical Cards C 1.7 / all-card lift rollout
 
 - Spread accepted 1.6 projective lift/contact, independent shadow and cursor lean to open cards in both acts, character selection, choices, rewards, camp, Fate, reader and gallery. Preserve all original artwork, copy, input rectangles and game rules; hidden/disabled remain at rest.

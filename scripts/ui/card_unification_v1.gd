@@ -99,6 +99,21 @@ const EVENTS := {
 	"last_camp": "event/last_camp.webp",
 }
 
+# Hero Development Art V2: user-selected A, canonical heroes on neutral
+# backgrounds shared between Acts I/II. Keep the old three art overrides and
+# the legacy catalog atlas as a fallback for damaged/missing optional media.
+const UPGRADES_V2 := {
+	"knight_iron_oath": "upgrade_v2/knight_iron_oath.webp",
+	"knight_executioner": "upgrade_v2/knight_executioner.webp",
+	"knight_cleaver": "upgrade_v2/knight_cleaver.webp",
+	"ranger_longshot": "upgrade_v2/ranger_longshot.webp",
+	"ranger_arrowstorm": "upgrade_v2/ranger_arrowstorm.webp",
+	"ranger_beast_trail": "upgrade_v2/ranger_beast_trail.webp",
+	"mage_glass_heart": "upgrade_v2/mage_glass_heart.webp",
+	"mage_overload": "upgrade_v2/mage_overload.webp",
+	"mage_wildfire": "upgrade_v2/mage_wildfire.webp",
+}
+
 const UPGRADES := {
 	"knight_iron_oath": "upgrade/knight_iron_oath.webp",
 	"ranger_arrowstorm": "upgrade/ranger_arrowstorm.webp",
@@ -313,6 +328,9 @@ static func _get_event_card_texture(card_id: String) -> Texture2D:
 	return texture
 
 static func get_upgrade_texture(upgrade_id: String) -> Texture2D:
+	var current := _get_texture(UPGRADES_V2, upgrade_id, Vector2i(608, 388))
+	if current != null:
+		return current
 	return _get_texture(UPGRADES, upgrade_id, Vector2i(608, 388))
 
 static func get_reward_texture(reward_key: String) -> Texture2D:

@@ -351,3 +351,27 @@ func test_read_only_miniature_lifts_only_revealed_face() -> void:
 	host.mouse_entered.emit()
 	assert_eq(lift.mode, 0, "Unknown face never projects")
 	assert_false(lift.cast_shadow.visible)
+
+
+func test_all_nine_development_cards_use_unique_v2_game_art() -> void:
+	var catalog := preload("res://scripts/ui/card_art_catalog.gd")
+	var unification := preload("res://scripts/ui/card_unification_v1.gd")
+	assert_eq(unification.UPGRADES_V2.size(), catalog.UPGRADE_INDEX.size())
+	var images: Dictionary = {}
+	for id in catalog.UPGRADE_INDEX:
+		assert_true(unification.UPGRADES_V2.has(id), "Missing V2 override: " + id)
+		var path: String = unification.ROOT.path_join(unification.UPGRADES_V2[id])
+		assert_true(FileAccess.file_exists(path), path)
+		var texture: Texture2D = catalog.get_upgrade_texture(id)
+		assert_not_null(texture, id)
+		if texture == null:
+			continue
+		assert_eq(texture.get_size(), Vector2(608, 388), "No legacy atlas fallback: " + id)
+		var image := texture.get_image()
+		var original := Image.new()
+		assert_eq(original.load_webp_from_buffer(FileAccess.get_file_as_bytes(path)), OK)
+		assert_eq(image.get_data(), original.get_data(), "Exact live art: " + id)
+		var digest := FileAccess.get_sha256(path)
+		assert_false(images.has(digest), "Unique picture for each skill")
+		images[digest] = true
+	assert_eq(images.size(), 9)

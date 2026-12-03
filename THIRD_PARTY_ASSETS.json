@@ -2278,6 +2278,93 @@
         "assets/source_archive/physical_cards_c14/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "assets/source_archive/physical_cards_c14/bronze_face_source.webp": "30ac44ebb0e8e698adb5ec38c57b4aec0efa7153c83ec56af0307b5a3c6be2e9"
       }
+    },
+    {
+      "id": "hero-development-art-v2-a",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation from original project references",
+      "revision": "2026-12-03 A / all nine neutral-background hero development cards",
+      "obtained_on": "2026-12-03",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Development-use provenance reviewed: only existing Misdeal class portraits and user-selected generated A concept supplied as image references. Original PNG generation receipt filenames and hashes logged, no externally sourced visual ingredients or runtime dependency. Project owner selected direction and requested rollout; commercial clearance and rights of earlier project inputs remain in separate release gate.",
+      "evidence": "assets/source_archive/hero_development_art_v2/README.md",
+      "files": {
+        "assets/pixel/card_unification_v1/upgrade_v2/knight_cleaver.webp": "3fbe074733fc0e9e6f0ee3e0fe83ca2726989ca95d61a22a1a51389f4f544fd8",
+        "assets/pixel/card_unification_v1/upgrade_v2/knight_executioner.webp": "038ab24b2d5d5ab141df3a6a0f7f85a655898fc06132cff4e357f209b2d9e90d",
+        "assets/pixel/card_unification_v1/upgrade_v2/knight_iron_oath.webp": "22091ca77b4bd0ff78606c2654c36e9024dd52e2a1c24d10b49ea54385400191",
+        "assets/pixel/card_unification_v1/upgrade_v2/mage_glass_heart.webp": "28cd75fb7b43ad7e804c809defda7ac1b72d38e1bde157d734321587cff09dc5",
+        "assets/pixel/card_unification_v1/upgrade_v2/mage_overload.webp": "ad0d822137f4dbb2346d8975d559db01535e66909c507559cb422abc672cf811",
+        "assets/pixel/card_unification_v1/upgrade_v2/mage_wildfire.webp": "bf8a6444abd25e9165df3e7f8aab607f2804fe95940a1459d6ea747e0ac6e1f9",
+        "assets/pixel/card_unification_v1/upgrade_v2/ranger_arrowstorm.webp": "72d288bab8a6528176bfc29465fba844d7ba51ebdbca3165336a85babde2588a",
+        "assets/pixel/card_unification_v1/upgrade_v2/ranger_beast_trail.webp": "dde81d58d173ba8057b7309485352b4c97965e58ec2399b40c25a67cb9c13a02",
+        "assets/pixel/card_unification_v1/upgrade_v2/ranger_longshot.webp": "6c690cb96a494c72db0692e3e86097f42e7e8c3c886cb203f913cae942c4406d",
+        "assets/source_archive/hero_development_art_v2/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/hero_development_art_v2/approved_ab_reference.webp": "45cdbdf26111ab2ebc61134a878a319f3d53fb4f2db811d57e2623e7f4c4a91e",
+        "assets/source_archive/hero_development_art_v2/knight_cleaver_source_preview.webp": "efb0b111d78ea72e87af47b2a6917a20f51970deb2a46d4f77048e55a038ebdf",
+        "assets/source_archive/hero_development_art_v2/knight_executioner_source_preview.webp": "5ccd593a975b095906a44e96560bbff462da01cf39d2b7fae21d8a78a872a7fc",
+        "assets/source_archive/hero_development_art_v2/mage_overload_source_preview.webp": "e8a2b9d665b10daa10c816e34c0ab7914a1042b689350210260710bb00fd2406",
+        "assets/source_archive/hero_development_art_v2/mage_wildfire_source_preview.webp": "5d74a573c6b1c0beca3560fc0aa040c204d8c8d98f87b74dd17ab1f4cd42e935",
+        "assets/source_archive/hero_development_art_v2/ranger_beast_trail_source_preview.webp": "9f3fb9444da83699ea65c726965e6c133ba18dfb823693b98ebafde289a6d157",
+        "assets/source_archive/hero_development_art_v2/ranger_longshot_source_preview.webp": "1e76613e952e2fd047aa549500c1670a56ad6b70f45dd74ecae088453b42a826",
+        "assets/source_archive/hero_development_art_v2/source_manifest.json": "f60a0c8e039e1190ea83b07ffa6d17949e96244d2ebe4b41aa070fbcd7cfb56d"
+      }
+    },
+    {
+      "id": "physical-cards-c16-native-qa",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / native Godot framebuffer QA",
+      "revision": "2026-12-03 Physical Cards c16 native renderer capture",
+      "obtained_on": "2026-12-03",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "QA-only screenshots captured directly from the existing Misdeal production scenes in local Godot 4.7.2; no external visual ingredients, no new runtime media. Record provenance to resolve previously omitted registry entry; underlying project assets and commercial clearance remain subject to existing release gate.",
+      "evidence": "docs/qa/physical_cards_c16/README.md",
+      "files": {
+        "docs/qa/physical_cards_c16/table_hover.webp": "bcb8ab6b52d313b399e1f5527a10c4716f46760047920eee89d5ba7a02b92510",
+        "docs/qa/physical_cards_c16/table_hover_tilt.webp": "00b4f3c24cb3b660deaab4797a8c0ecb975d1ca74bd897c7d9ad67db21244a52",
+        "docs/qa/physical_cards_c16/table_press.webp": "076446f6fdccadc36f6bc2a5bacb517ceecf9b2834556950ed280c737a1f1f4c",
+        "docs/qa/physical_cards_c16/table_two.webp": "4ab242c0303c54911af56991ec56faf87a40fe211fdb756b6a8a39b280e84252"
+      }
+    },
+    {
+      "id": "physical-cards-c17-native-qa",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / native Godot framebuffer QA",
+      "revision": "2026-12-03 Physical Cards c17 native renderer capture",
+      "obtained_on": "2026-12-03",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "QA-only screenshots captured directly from the existing Misdeal production scenes in local Godot 4.7.2; no external visual ingredients, no new runtime media. Record provenance to resolve previously omitted registry entry; underlying project assets and commercial clearance remain subject to existing release gate.",
+      "evidence": "docs/qa/physical_cards_c17/README.md",
+      "files": {
+        "docs/qa/physical_cards_c17/act2_offer_lift.webp": "2465e8d3fb70e5bb39085592f9c600a1205ee4926ef35d7ba53784fde57596db",
+        "docs/qa/physical_cards_c17/event_blood_ledger_lift.webp": "1284fa40619445ee2a9395015ce959903837d822e83fcf633faa412d28d30421",
+        "docs/qa/physical_cards_c17/native_matrix.webp": "6e186acd5db60e9f19754f91619bf569d2f25be7a1bdaf2858e01bbdba53af76"
+      }
+    },
+    {
+      "id": "hero-development-art-v2-native-qa",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / native Godot framebuffer QA",
+      "revision": "2026-12-03 Hero Development Art V2 native renderer captures",
+      "obtained_on": "2026-12-03",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "QA-only framebuffer captures from existing Misdeal production scenes with new project-origin development art. No external intake or runtime media; release review of underlying project assets remains open.",
+      "evidence": "docs/qa/hero_development_art_v2/README.md",
+      "files": {
+        "docs/qa/hero_development_art_v2/native_matrix.webp": "760f19352d660139cc54a5bc2df921efdd6825d16155bc46c8a2d68a991932fb",
+        "docs/qa/hero_development_art_v2/reward_major_upgrade.webp": "f469cb2ac717a399f8e1c4fc29ad8a81aa1c73bd46808875c28552ef507afadd"
+      }
     }
   ],
   "release": {

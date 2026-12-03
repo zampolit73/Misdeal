@@ -1,3 +1,7 @@
+## Hero Development Art V2 · A (3 December 2026)
+
+Nine original project-reference generated 608×388 lossless RGB WebPs under `assets/pixel/card_unification_v1/upgrade_v2/`; three selected neutral A crops and six additional skill illustrations. Authoring references are canonical `class_select/v7` only plus selected A tiles; no external intake. [Source manifest and prompts](../assets/source_archive/hero_development_art_v2/README.md), registry `hero-development-art-v2-a`. New shared override before original three and legacy atlas; no gameplay/geometry/other art changes. Review derivatives source-only .gdignore; original PNG receipt names/hashes recorded. Commercial release rights gate remains open.
+
 ## Physical Cards C · user bronze face 1.4
 
 User-supplied existing Misdeal blank 971×1619 RGBA, lossless source archive and 520×908 runtime derivative `assets/pixel/ui/physical_cards_c2/bronze_face.webp` (SHA-256 `26070e80575afb9b5c22eeb20590a33a7d59d0ee20f6f7fa00c20fde631d8b13`). User selected the exact material for **open** cards; shared runtime face only changed, earlier ornate C2 and existing back/unknown stay tracked. No external intake or new illustration. [Provenance](../assets/source_archive/physical_cards_c14/README.md), registry `physical-cards-c14-user-face`. Development-use review; original creator and commercial clearance remain open.

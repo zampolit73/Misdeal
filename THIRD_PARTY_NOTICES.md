@@ -245,3 +245,15 @@ Original Misdeal ImageGen concept from the player's Grave Bell screenshot and ap
 ## Physical Cards C 1.4 — physical-cards-c14-user-face
 
 User-provided existing Misdeal card surface, used by project-owner direction; exact RGBA source and technical derivative provenance in [source record](assets/source_archive/physical_cards_c14/README.md). Original creator/tool is not independently established; no external intake, no commercial clearance claimed.
+
+## Hero Development Art V2 — hero-development-art-v2-a
+
+Nine project-generated illustrations using the canonical Misdeal hero portraits as reference and the user-selected neutral A concept; no external intake. [Source provenance and hashes](assets/source_archive/hero_development_art_v2/README.md). Development-use project-origin review only; release gate remains separate.
+
+## Physical Cards C 1.6 / 1.7 native QA — physical-cards-c16-native-qa / physical-cards-c17-native-qa
+
+QA-only framebuffer exports from production Misdeal scenes (Godot 4.7.2). [C 1.6](docs/qa/physical_cards_c16/README.md), [C 1.7](docs/qa/physical_cards_c17/README.md). No external intake or runtime art; commercial release review of underlying assets remains open.
+
+## Hero Development Art V2 native QA — hero-development-art-v2-native-qa
+
+QA-only framebuffer exports from Godot 4.7.2, four production scene states. [Native captures and reproduction](docs/qa/hero_development_art_v2/README.md). Project-origin; no external intake.

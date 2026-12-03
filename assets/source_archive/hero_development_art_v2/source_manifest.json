@@ -1,0 +1,146 @@
+{
+  "knight_iron_oath": {
+    "source_png": "exec-5ac2175d-01f3-43cb-a6d7-1b466140c214.png",
+    "source_sha256": "57e5813d3e32bc93b730082be7c997a35750c0a5bd6459fe456e77eae66e9908",
+    "crop_box_ltrb": [
+      9,
+      53,
+      620,
+      429
+    ],
+    "source_preview": "approved_ab_reference.webp",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "runtime_sha256": "22091ca77b4bd0ff78606c2654c36e9024dd52e2a1c24d10b49ea54385400191",
+    "runtime_dimensions": [
+      608,
+      388
+    ]
+  },
+  "ranger_arrowstorm": {
+    "source_png": "exec-5ac2175d-01f3-43cb-a6d7-1b466140c214.png",
+    "source_sha256": "57e5813d3e32bc93b730082be7c997a35750c0a5bd6459fe456e77eae66e9908",
+    "crop_box_ltrb": [
+      9,
+      442,
+      620,
+      816
+    ],
+    "source_preview": "approved_ab_reference.webp",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "runtime_sha256": "72d288bab8a6528176bfc29465fba844d7ba51ebdbca3165336a85babde2588a",
+    "runtime_dimensions": [
+      608,
+      388
+    ]
+  },
+  "mage_glass_heart": {
+    "source_png": "exec-5ac2175d-01f3-43cb-a6d7-1b466140c214.png",
+    "source_sha256": "57e5813d3e32bc93b730082be7c997a35750c0a5bd6459fe456e77eae66e9908",
+    "crop_box_ltrb": [
+      9,
+      830,
+      620,
+      1241
+    ],
+    "source_preview": "approved_ab_reference.webp",
+    "native_dimensions": [
+      1254,
+      1254
+    ],
+    "runtime_sha256": "28cd75fb7b43ad7e804c809defda7ac1b72d38e1bde157d734321587cff09dc5",
+    "runtime_dimensions": [
+      608,
+      388
+    ]
+  },
+  "knight_executioner": {
+    "source_png": "exec-e60365c3-136b-4cbc-b976-68a80807c588.png",
+    "source_sha256": "f906acb2ec38083216d616fba26f8b0f4b4d2aa1abdc8b5f3f3f11a7a9a0c249",
+    "native_dimensions": [
+      1570,
+      1002
+    ],
+    "source_preview": "knight_executioner_source_preview.webp",
+    "runtime_sha256": "038ab24b2d5d5ab141df3a6a0f7f85a655898fc06132cff4e357f209b2d9e90d",
+    "runtime_dimensions": [
+      608,
+      388
+    ]
+  },
+  "mage_wildfire": {
+    "source_png": "exec-fe339398-0de6-4438-b2be-c0f9b2491651.png",
+    "source_sha256": "5c6f31b8de1ea406654dbf9d376a8460daeff869f373932a30f9e2c2be669084",
+    "native_dimensions": [
+      1570,
+      1002
+    ],
+    "source_preview": "mage_wildfire_source_preview.webp",
+    "runtime_sha256": "bf8a6444abd25e9165df3e7f8aab607f2804fe95940a1459d6ea747e0ac6e1f9",
+    "runtime_dimensions": [
+      608,
+      388
+    ]
+  },
+  "knight_cleaver": {
+    "source_png": "exec-96996b80-8250-4e1e-85a8-e9cdf6fc651c.png",
+    "source_sha256": "9f533daecd506cb57925d5f8763cdecf01647b7096cb1624b05304a114e0fc7f",
+    "native_dimensions": [
+      1570,
+      1002
+    ],
+    "source_preview": "knight_cleaver_source_preview.webp",
+    "runtime_sha256": "3fbe074733fc0e9e6f0ee3e0fe83ca2726989ca95d61a22a1a51389f4f544fd8",
+    "runtime_dimensions": [
+      608,
+      388
+    ]
+  },
+  "mage_overload": {
+    "source_png": "exec-e1fd7639-33d3-464c-89ee-2efe22e1b55e.png",
+    "source_sha256": "45cec718bc88ab1a25af75fb25294fe5263b240602729fcb285a94a238ede559",
+    "native_dimensions": [
+      1570,
+      1002
+    ],
+    "source_preview": "mage_overload_source_preview.webp",
+    "runtime_sha256": "ad0d822137f4dbb2346d8975d559db01535e66909c507559cb422abc672cf811",
+    "runtime_dimensions": [
+      608,
+      388
+    ]
+  },
+  "ranger_beast_trail": {
+    "source_png": "exec-ff8bd6e6-c341-4070-9c4e-a0760c03f957.png",
+    "source_sha256": "a62c5494e140f004f59506746876a8f1e386991410a26f3811b29ee99db96d89",
+    "native_dimensions": [
+      1569,
+      1002
+    ],
+    "source_preview": "ranger_beast_trail_source_preview.webp",
+    "runtime_sha256": "dde81d58d173ba8057b7309485352b4c97965e58ec2399b40c25a67cb9c13a02",
+    "runtime_dimensions": [
+      608,
+      388
+    ]
+  },
+  "ranger_longshot": {
+    "source_png": "exec-073b7510-97a8-4932-96c0-d8566f66bd95.png",
+    "source_sha256": "687f92c3648c9434a84f656e280a3ef87de968d53cb69ea8cf930995bb5e5155",
+    "native_dimensions": [
+      1571,
+      1001
+    ],
+    "source_preview": "ranger_longshot_source_preview.webp",
+    "runtime_sha256": "6c690cb96a494c72db0692e3e86097f42e7e8c3c886cb203f913cae942c4406d",
+    "runtime_dimensions": [
+      608,
+      388
+    ]
+  }
+}
