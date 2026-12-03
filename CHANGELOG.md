@@ -1,3 +1,8 @@
+## 2026-12-03 — Relic Build Audit 1.0
+
+- Add reproducible matched real-checkpoint combat benchmark and 48 resolved fight records; 42 candidates, six baselines, 18 improved terminal HP, 22 faster fights, unchanged win/loss for every matched candidate.
+- Preserve production gameplay, item art, effect values, acquisition and save contracts; balance and native/human review remain pending.
+
 ## 2026-12-03 — Relic Reward UX
 
 - Read-only actual-build preview, role/conditional effects and relevant held relic pair or tradeoff in elite trophy/death wager; original card shape, complete reader and relic illustration retained.
