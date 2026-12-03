@@ -36,10 +36,12 @@ const ARENA_BLACK_LANTERN_ROAD := "black_lantern_road"
 const ARENA_GOLDEN_HARVEST := "act2_golden_harvest"
 const ARENA_COURT_OF_THE_MUTE := "court_of_the_mute"
 
-# Approved Art Correction 8.0 plate. Keep the crypt arena ID for mechanics,
-# stage and audio; this is an encounter-local painting override only.
+# Approved Art Correction 8.0/8.4 plates. Keep the original arena IDs for
+# mechanics, stage and audio; these are encounter-local static paintings.
 const LABORATORY_ENCOUNTER := "defiled_laboratory"
 const LABORATORY_PLATE_PATH := "res://assets/pixel/battle/arenas/qa_art_correction_8/defiled_laboratory.webp"
+const GRAVE_BELL_ENCOUNTER := "grave_bell"
+const GRAVE_BELL_PLATE_PATH := "res://assets/pixel/battle/arenas/qa_art_correction_84/grave_bell_b.webp"
 const COURT_QA_LEGACY_PATH := "res://assets/pixel/battle/arenas/court_of_the_mute_d265_rich_qa.webp.b64"
 const BACKDROP_SIZE := Vector2i(1280, 720)
 const OSSUARY_PARAPET_ENCOUNTERS := ["ossuary_gate", "death_wager"]
@@ -99,15 +101,20 @@ func set_arena_id(value: String, encounter_id: String = "") -> void:
 			arena_id = ARENA_CRYPT
 
 	material = null
-	var lab_plate := arena_id == ARENA_CRYPT and encounter_id == LABORATORY_ENCOUNTER
-	if lab_plate:
-		texture = _get_runtime_texture(arena_id, LABORATORY_PLATE_PATH)
-		lab_plate = texture != null
-	if not lab_plate:
+	var encounter_plate_path := ""
+	if arena_id == ARENA_CRYPT and encounter_id == LABORATORY_ENCOUNTER:
+		encounter_plate_path = LABORATORY_PLATE_PATH
+	elif arena_id == ARENA_GRAVEYARD and encounter_id == GRAVE_BELL_ENCOUNTER:
+		encounter_plate_path = GRAVE_BELL_PLATE_PATH
+	var has_encounter_plate := false
+	if not encounter_plate_path.is_empty():
+		texture = _get_runtime_texture(arena_id, encounter_plate_path)
+		has_encounter_plate = texture != null
+	if not has_encounter_plate:
 		texture = _get_runtime_texture(arena_id)
-	# The approved plate B was reviewed static. The old crypt mask is tied
-	# to different geometry; keep it only on the original A / other crypts.
-	living_profile_id = "" if lab_plate else LIVING_PROFILE.for_encounter(arena_id, encounter_id)
+	# Selected encounter plates are static: the shared arena masks are traced
+	# for the original paintings and must not distort these compositions.
+	living_profile_id = "" if has_encounter_plate else LIVING_PROFILE.for_encounter(arena_id, encounter_id)
 	_configure_living_arena()
 	_configure_ossuary_parapet(encounter_id)
 

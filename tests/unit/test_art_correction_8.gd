@@ -248,7 +248,7 @@ func test_missing_contextual_export_falls_back_to_same_event_and_recovers() -> v
 	assert_eq(ART.get_contextual_action_texture(event_id, action), selected)
 
 
-func test_grave_bell_qa_variants_preserve_production_combat_and_original_mask() -> void:
+func test_grave_bell_selected_b_is_encounter_local_and_qa_variants_preserve_combat() -> void:
 	var catalog := load("res://scripts/dev/qa_hub_catalog.gd") as Script
 	var rows: Array = catalog.entries()
 	var preview_rows := rows.filter(func(row): return row.id == "art84:grave_bell_arena")
@@ -258,6 +258,7 @@ func test_grave_bell_qa_variants_preserve_production_combat_and_original_mask() 
 	var ordinary := rows.filter(func(row): return row.id == "card:grave_bell")
 	assert_eq(ordinary.size(), 1)
 	assert_false(ordinary[0].has("post"))
+
 	RunState.reset_run()
 	RunState.choose_protagonist("knight")
 	RunState.recruit_companion("ranger", "QA")
@@ -267,10 +268,20 @@ func test_grave_bell_qa_variants_preserve_production_combat_and_original_mask() 
 	var battle := load("res://scenes/battle/battle.tscn").instantiate() as Control
 	add_child_autofree(battle)
 	var backdrop: TextureRect = battle.battle_backdrop
-	var original: Texture2D = backdrop.texture
 	assert_eq(battle.encounter.arena_id, "graveyard")
-	assert_eq(backdrop.living_profile_id, "graveyard")
-	assert_not_null(backdrop.material)
+	var approved_b := Image.new()
+	assert_eq(approved_b.load_webp_from_buffer(FileAccess.get_file_as_bytes("res://assets/pixel/battle/arenas/qa_art_correction_84/grave_bell_b.webp")), OK)
+	assert_eq(backdrop.texture.get_image().get_data(), approved_b.get_data(), "Normal Grave Bell battle uses the exact selected B export")
+	assert_true(backdrop.living_profile_id.is_empty(), "B must not inherit the original graveyard mask")
+	assert_null(backdrop.material, "B is static until a matching motion treatment is authored")
+
+	var shared := load("res://scripts/battle/authored_backdrop.gd").new() as TextureRect
+	add_child_autofree(shared)
+	shared.set_arena_id("graveyard")
+	var original_a: Texture2D = shared.texture
+	assert_eq(shared.living_profile_id, "graveyard")
+	assert_not_null(shared.material)
+
 	var save: RefCounted = load("res://scripts/core/run_save_service.gd").new()
 	var before: Dictionary = save.snapshot(RunState).state
 	var positions: Array = battle.units.map(func(unit): return unit.global_position)
@@ -292,7 +303,7 @@ func test_grave_bell_qa_variants_preserve_production_combat_and_original_mask() 
 		assert_true(backdrop.living_finished)
 		assert_false(backdrop.is_processing())
 		if variant == "a":
-			assert_eq(backdrop.texture, original)
+			assert_eq(backdrop.texture.get_image().get_data(), original_a.get_image().get_data())
 		else:
 			var expected := Image.new()
 			assert_eq(expected.load_webp_from_buffer(FileAccess.get_file_as_bytes(preview.PLATES[variant])), OK)
@@ -304,11 +315,20 @@ func test_grave_bell_qa_variants_preserve_production_combat_and_original_mask() 
 	assert_eq(battle._get_combat_bounds(), bounds)
 	assert_eq(battle.side_objective_id, objective)
 	assert_eq(save.snapshot(RunState).state, before)
-	var shared := load("res://scripts/battle/authored_backdrop.gd").new() as TextureRect
-	add_child_autofree(shared)
-	for encounter_id in ["graveyard_ambush", "bone_shepherd", "funeral_procession", "grave_bell"]:
+
+	# All other graveyard encounters still use shared A and its original mask.
+	for encounter_id in ["graveyard_ambush", "bone_shepherd", "funeral_procession"]:
 		shared.set_arena_id("graveyard", encounter_id)
-		assert_eq(shared.texture.get_image().get_data(), original.get_image().get_data())
+		assert_eq(shared.texture.get_image().get_data(), original_a.get_image().get_data())
 		assert_eq(shared.living_profile_id, "graveyard")
-	# Candidate textures must be different, not two references to the same plate.
+		assert_not_null(shared.material)
+	# The Grave Bell exception is encounter-local; Last Bell remains its own arena.
+	shared.set_arena_id("graveyard", "grave_bell")
+	assert_eq(shared.texture.get_image().get_data(), approved_b.get_data())
+	assert_true(shared.living_profile_id.is_empty())
+	assert_null(shared.material)
+	shared.set_arena_id("last_bell")
+	assert_eq(shared.arena_id, "last_bell")
+	assert_ne(shared.texture.get_image().get_data(), approved_b.get_data())
+	# Candidate C remains a distinct reversible QA alternative.
 	assert_ne(preview.candidates.b.get_image().get_data(), preview.candidates.c.get_image().get_data())

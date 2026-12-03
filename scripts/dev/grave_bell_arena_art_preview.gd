@@ -1,6 +1,7 @@
 extends Node
 ## F6-only, reversible comparison in the actual Grave Bell encounter.
-## Never alters the encounter resource or normal arena selection.
+## A is the shared graveyard original; B is the user-approved production plate.
+## Never alters the encounter resource or player persistence.
 const ENCOUNTER := "grave_bell"
 const ARENA := "graveyard"
 const VARIANTS := ["a", "b", "c"]
@@ -18,15 +19,22 @@ func setup(battle: Node, initial: String = "b") -> bool:
 	if battle.encounter == null or battle.encounter.encounter_id != ENCOUNTER or battle.encounter.arena_id != ARENA:
 		return false
 	backdrop = battle.battle_backdrop
-	original = backdrop.texture
-	if original == null or backdrop.living_profile_id != ARENA or initial not in VARIANTS:
+	var production_plate: Texture2D = backdrop.texture
+	if production_plate == null or not backdrop.living_profile_id.is_empty() or initial not in VARIANTS:
 		return false
-	# Fail before altering A if either comparison plate is missing or malformed.
+	# Fail before changing production B if either candidate is missing or malformed.
 	for variant: String in PLATES:
 		var image := Image.new()
 		if image.load_webp_from_buffer(FileAccess.get_file_as_bytes(PLATES[variant])) != OK or image.get_size() != Vector2i(1280, 720):
 			return false
 		candidates[variant] = ImageTexture.create_from_image(image)
+	var approved_b := candidates["b"] as Texture2D
+	if production_plate.get_image().get_data() != approved_b.get_image().get_data():
+		return false
+	# Load shared A separately; set_arena_id(ARENA, ENCOUNTER) now resolves to B.
+	original = backdrop._get_runtime_texture(ARENA)
+	if original == null:
+		return false
 	return set_variant(initial)
 
 func set_variant(variant: String) -> bool:
@@ -38,10 +46,10 @@ func set_variant(variant: String) -> bool:
 	var was_paused: bool = backdrop.living_paused
 	var was_finished: bool = backdrop.living_finished
 	if variant == "a":
-		# Restore the original authored graveyard and its own motion mask.
-		backdrop.set_arena_id(ARENA, ENCOUNTER)
+		# Restore the shared original painting and its own living motion mask.
+		backdrop.set_arena_id(ARENA)
 	else:
-		# Static candidates: the existing graveyard mask is traced for A only.
+		# B/C are static candidates; the original graveyard mask is traced for A only.
 		backdrop.texture = candidates[variant]
 		backdrop.living_profile_id = ""
 		backdrop._configure_living_arena()
