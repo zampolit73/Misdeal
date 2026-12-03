@@ -26,6 +26,8 @@
 
 [F6 QA Hub](QA_HUB.md) · [QA reports and capture evidence](qa/) · [GUT](GUT_TESTING.md) · [CI](CI_AUTOMATION.md) · [developer tool inventory](DEV_TOOL_INVENTORY.md) · [Windows Git hygiene](LOCAL_GIT_HYGIENE.md) · [licensing](LICENSE_POLICY.md) · [third-party registry](../THIRD_PARTY_ASSETS.json) · [notices](../THIRD_PARTY_NOTICES.md).
 
+[Repository storage audit](REPOSITORY_STORAGE_AUDIT.md) covers clone size, large objects and storage options.
+
 ## History and stable IDs
 
 [Archive guide](archive/README.md) · [Decision IDs](archive/DECISION_INDEX.md) · [Changelog](../CHANGELOG.md). Dated tests and handoffs describe their recorded revision. Current status and approvals are indexed above.
