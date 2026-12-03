@@ -60,3 +60,42 @@ func test_achievement_toast_waits_for_modal_and_preserves_remaining_time() -> vo
 	notice._process(0.0)
 	assert_true(notice._panel.visible)
 	assert_false(notice._timer.paused)
+
+
+class RoadNoticeFixture extends Node:
+	var phase := "offer"
+	var modal := false
+	func has_table_modal() -> bool:
+		return modal
+
+
+func test_achievement_toast_defers_during_road_decision_and_reader() -> void:
+	var road := RoadNoticeFixture.new()
+	get_tree().root.add_child(road)
+	autofree(road)
+	var previous := get_tree().current_scene
+	get_tree().current_scene = road
+	var notice := preload("res://scripts/ui/achievement_notice.gd").new()
+	add_child_autofree(notice)
+	road.phase = "card"
+	notice.enqueue(["first_victory"])
+	assert_false(notice._panel.visible)
+	assert_eq(notice._queue.size(), 1)
+	road.phase = "offer"
+	road.modal = true
+	notice._process(0.0)
+	assert_false(notice._panel.visible)
+	assert_eq(notice._queue.size(), 1)
+	road.modal = false
+	notice._process(0.0)
+	assert_true(notice._panel.visible)
+	assert_eq(notice._queue.size(), 0)
+	road.phase = "card"
+	notice._process(0.0)
+	assert_false(notice._panel.visible)
+	assert_true(notice._timer.paused)
+	road.phase = "offer"
+	notice._process(0.0)
+	assert_true(notice._panel.visible)
+	assert_false(notice._timer.paused)
+	get_tree().current_scene = previous

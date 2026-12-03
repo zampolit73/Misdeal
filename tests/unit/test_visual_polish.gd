@@ -174,3 +174,35 @@ func test_victory_action_draws_in_front_of_its_result_scrim() -> void:
 	assert_true(result_panel.get_rect().encloses(button.get_rect()), "Victory V2 action lies inside its real result plate")
 	assert_eq(button.position, Vector2(650, 432))
 	assert_false(button.pressed.get_connections().is_empty())
+
+
+func test_legacy_reward_panels_use_the_actual_illustrations_not_adjacent_tiles() -> void:
+	var source := Image.new()
+	assert_eq(source.load_webp_from_buffer(FileAccess.get_file_as_bytes(ART.UI_ATLAS_PATH)), OK)
+	var expected := {
+		"bonus_upgrade": Rect2i(211, 392, 174, 188),
+		"empty_cache": Rect2i(405, 392, 201, 188),
+	}
+	for id: String in expected:
+		var texture := ART.get_reward_texture(id) as AtlasTexture
+		assert_not_null(texture, id)
+		if texture == null:
+			continue
+		assert_true(texture.filter_clip, id)
+		assert_eq(Rect2i(texture.region), expected[id], id)
+		assert_eq(texture.get_image().get_data(), source.get_region(expected[id]).get_data(), id)
+
+
+func test_exhausted_elite_reliquary_describes_gold_without_offering_a_relic() -> void:
+	_party()
+	RunState.active_card_id = "crypt_guard"
+	RunState.last_battle_won = true
+	RunState.claimed_upgrade_tiers.assign([0, 1, 2])
+	RunState.artifact_ids.assign(RunState.ARTIFACT_PATHS.keys())
+	var before := _snapshot()
+	var reward := _open("res://scenes/reward/reward.tscn")
+	await get_tree().process_frame
+	assert_eq(reward.option_ids[0], "elite_gold")
+	assert_true(reward.summary_label.text.contains("золото"))
+	assert_false(reward.summary_label.text.contains("одну реликвию"))
+	assert_eq(_snapshot(), before)

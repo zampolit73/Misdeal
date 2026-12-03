@@ -1,5 +1,11 @@
 # Misdeal — changelog
 
+## Art & Visual Consistency 7.0 · 2026-12-03
+
+- Review active native card/choice/relic/development catalogs and 44 battle routes, 39 ×25 pose cels and 44 Travel stills; document actual coverage and P1–P3 queue.
+- Correct legacy empty-cache/development atlas regions and gold-only cache copy; defer notices over event/embedded road card and table modal. Approved assets and gameplay untouched.
+- Final GUT 464/464; [scope, evidence references and capture scripts](docs/qa/anti_slop_art_consistency/README.md).
+
 ## Demo Readiness 6.0 · 2026-12-03
 
 - Verified three natural automated two-act victories for Knight/Ranger, solo Ranger and Mage/Ranger/Knight with 378/378 continuation checks; retain four defeated Act I attempts. Native actual input from real Ranger victory through comic, event, Travel, fight and Main/Continue: 67/67 and 22 native stills.

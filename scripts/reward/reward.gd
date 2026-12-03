@@ -625,6 +625,9 @@ func _setup_elite_reward() -> void:
 
 	var available := RunState.get_available_artifact_ids()
 	if available.is_empty():
+		summary_label.text = "Все известные реликвии уже у вас. Волшебник позволяет забрать золото."
+		if RunState.wizard_debt_active:
+			summary_label.text += " Долг остаётся до следующей обычной добычи."
 		option_ids[0] = "elite_gold"
 		_set_reward_card(0, "empty_cache", "ТРОФЕЙ СТРАЖА", "ОПУСТЕВШИЙ ТАЙНИК", "+50 золота\nВсе известные артефакты уже у вас.")
 		iron_ward_button.visible = false

@@ -40,7 +40,7 @@ func _presentation_blocked() -> bool:
 	if scene == null:
 		return false
 	var path := scene.scene_file_path
-	if path.begins_with("res://scenes/reward/") or path.begins_with("res://scenes/travel/") or path.begins_with("res://scenes/intro/") or path.begins_with("res://scenes/run_end/"):
+	if path.begins_with("res://scenes/event/") or path.begins_with("res://scenes/reward/") or path.begins_with("res://scenes/travel/") or path.begins_with("res://scenes/intro/") or path.begins_with("res://scenes/run_end/"):
 		return true
 	# The Act II controller embeds Travel, epilogue and battles in one scene.
 	if "comic" in scene and is_instance_valid(scene.comic):
@@ -48,7 +48,11 @@ func _presentation_blocked() -> bool:
 	var deck: Node = scene
 	if "deck" in scene and is_instance_valid(scene.deck):
 		deck = scene.deck
-	return "phase" in deck and deck.phase in ["travel", "epilogue", "done"]
+	# A queued batch occupies the upper-left card art at 1280×720. Keep it
+	# pending during decisions and the table's exclusive reading windows.
+	if deck.has_method("has_table_modal") and deck.has_table_modal():
+		return true
+	return "phase" in deck and deck.phase in ["card", "travel", "epilogue", "done"]
 
 
 func _process(_delta: float) -> void:

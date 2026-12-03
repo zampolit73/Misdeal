@@ -118,6 +118,15 @@ const REWARD_INDEX := {
 	"elite_relic": 14,
 }
 
+# The approved UI sheet's last row is not a uniform five-column grid.
+# Its illuminated upgrade card and empty chest occupy narrower authored panels.
+# Exclude the painted panel dividers; never show the neighboring treasure pile
+# for a depleted reliquary. Existing standalone V1/V2 overrides still win.
+const REWARD_LEGACY_REGIONS := {
+	"bonus_upgrade": Rect2(211, 392, 174, 188),
+	"empty_cache": Rect2(405, 392, 201, 188),
+}
+
 static var run_sheet_texture: Texture2D
 static var ui_sheet_texture: Texture2D
 static var redraw_v4_sheet_texture: Texture2D
@@ -198,6 +207,12 @@ static func get_reward_texture(reward_key: String) -> Texture2D:
 	var sheet := _get_ui_sheet()
 	if sheet == null:
 		return null
+	if REWARD_LEGACY_REGIONS.has(reward_key):
+		var panel := AtlasTexture.new()
+		panel.atlas = sheet
+		panel.region = REWARD_LEGACY_REGIONS[reward_key]
+		panel.filter_clip = true
+		return panel
 	return _get_cell(sheet, int(REWARD_INDEX[reward_key]), UI_CELL_SIZE, UI_COLUMNS)
 
 static func _get_combat_expansion_card_texture(card_id: String) -> Texture2D:
