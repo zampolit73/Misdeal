@@ -170,6 +170,8 @@ var target: BattleUnit
 var plan_executor: RefCounted
 var attack_cooldown := 0.0
 var _readability_fx: READABILITY
+var _gart_windup_presented := false
+var _gart_contact_presented := false
 var support_cooldown := 0.0
 var enraged := false
 var base_art_modulate := Color.WHITE
@@ -657,6 +659,9 @@ func _process(delta: float) -> void:
 	# target API or read its properties in this frame.
 	if not is_instance_valid(target):
 		target = null
+	_clear_gart_prep()
+	if _gart_contact_presented and not _readability_active():
+		_clear_gart_contact()
 	_update_unit_facing()
 	_update_frame_animation(delta)
 	_update_idle_visual(delta)
@@ -749,6 +754,27 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
+func _set_gart_lean(angle: float) -> void:
+	# Rotate the painted body around the sole, not the unit origin or HUD.
+	var sole := Vector2(0.0, (get_animation_sole_y() - ANIM_CELL_HEIGHT * 0.5) * base_sprite_scale.y)
+	art_sprite.rotation = angle
+	art_sprite.position = _art_rest_position() + sole - sole.rotated(angle)
+
+
+func _clear_gart_prep() -> void:
+	if _gart_windup_presented:
+		_gart_windup_presented = false
+		_set_gart_lean(0.0)
+
+
+func _clear_gart_contact() -> void:
+	if _gart_contact_presented:
+		if attack_tween != null and attack_tween.is_valid():
+			attack_tween.kill()
+		_finish_attack_feedback()
+		_set_gart_lean(0.0)
+
+
 func _readability_active() -> bool:
 	return is_instance_valid(_readability_fx) and _readability_fx.enabled
 
@@ -765,12 +791,21 @@ func _readability_windup(candidate: BattleUnit) -> void:
 	# Only show intent while the original logic is ticking this attack's
 	# cooldown. This is revocable if the AI changes target or loses range.
 	if not is_instance_valid(candidate) or candidate != target or not _is_valid_target(candidate) \
-			or attack_cooldown > READABILITY.WINDUP or attack_cooldown <= 0.0:
+			or attack_cooldown > READABILITY.windup_seconds(visual_role) or attack_cooldown <= 0.0:
 		_readability_fx.clear_windup(id)
+		_clear_gart_prep()
 		return
 	_readability_fx.show_windup(id, visual_role, global_position, candidate.global_position, attack_cooldown, splash_radius)
 	if _readability_can_pose() and not (frame_state == "hit" and frame_one_shot_time > 0.0):
 		var frame := 3 if attack_cooldown > 0.11 else 4
+		if visual_role == "gart":
+			if attack_animating:
+				return
+			var progress := 1.0 - attack_cooldown / READABILITY.GART_WINDUP
+			frame = 0 if progress < 0.15 else (1 if progress < 0.53 else 2)
+			var side := -1.0 if candidate.global_position.x < global_position.x else 1.0
+			_set_gart_lean(-side * deg_to_rad(17.0) * smoothstep(0.0, 0.57, progress))
+			_gart_windup_presented = true
 		art_sprite.texture = sprite_frames.get_frame_texture("attack", frame)
 		_sync_rim_visual()
 
@@ -1183,7 +1218,9 @@ func _play_frame_one_shot(name: String) -> void:
 	frame_time = 0.0
 	# For the isolated pilot the established impact frame is used at
 	# the actual strike, not after the victim has already lost HP.
-	var pose := 5 if name == "attack" and _readability_can_pose() else 0
+	var pose := 0
+	if name == "attack" and _readability_can_pose():
+		pose = 3 if visual_role == "gart" else 5
 	art_sprite.texture = sprite_frames.get_frame_texture(name, pose)
 	if name == "death":
 		frame_one_shot_time = INF
@@ -1249,8 +1286,17 @@ func _update_frame_animation(delta: float) -> void:
 	if frame_state == "attack" and _readability_can_pose():
 		# Visual sample only: leave frame state, timers, RNG calls and
 		# simulation unchanged. Never replay the wind-up after a hit.
-		frame_texture = sprite_frames.get_frame_texture("attack", 5) if frame_time <= READABILITY.CONTACT_POSE_TIME \
-			else sprite_frames.get_frame_texture("idle", 0)
+		if visual_role == "gart":
+			# The approved Gart atlas: 1–2 are axe-up, 3–4 the cut, 5 recovery.
+			if frame_time <= READABILITY.GART_CONTACT_HOLD:
+				frame_texture = sprite_frames.get_frame_texture("attack", 3 if frame_time < 0.045 else 4)
+			elif frame_time <= READABILITY.GART_RECOVERY:
+				frame_texture = sprite_frames.get_frame_texture("attack", 5)
+			else:
+				frame_texture = sprite_frames.get_frame_texture("idle", 0)
+		else:
+			frame_texture = sprite_frames.get_frame_texture("attack", 5) if frame_time <= READABILITY.CONTACT_POSE_TIME \
+				else sprite_frames.get_frame_texture("idle", 0)
 	if art_sprite.texture != frame_texture:
 		art_sprite.texture = frame_texture
 
@@ -1404,7 +1450,15 @@ func _play_attack_feedback(primary_target: BattleUnit) -> void:
 	var authored_motion := uses_polished_enemy_art or ANIMATION_LIBRARY.is_live_c3_hero_frames(visual_role, sprite_frames) \
 		or _readability_can_pose()
 
-	if authored_motion:
+	var gart_motion := visual_role == "gart" and _readability_can_pose()
+	if gart_motion:
+		_gart_windup_presented = false
+		_gart_contact_presented = true
+		art_sprite.scale = base_sprite_scale
+		var side := -1.0 if direction.x < 0.0 else 1.0
+		_set_gart_lean(side * deg_to_rad(22.0))
+		_sync_rim_visual()
+	elif authored_motion:
 		# D403: the C3 atlas already contains its own sword swing, bow draw
 		# and full-body spell poses. Keep the feet planted and the source
 		# costume intact instead of additionally rubber-scaling/rotating it.
@@ -1442,6 +1496,11 @@ func _play_attack_feedback(primary_target: BattleUnit) -> void:
 	ATTACK_VISUALS.spawn(visual_role, get_parent(), primary_target.position)
 
 	attack_tween = create_tween()
+	if gart_motion:
+		attack_tween.tween_interval(0.085)
+		attack_tween.tween_method(_set_gart_lean, art_sprite.rotation, 0.0, 0.15).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		attack_tween.tween_callback(_finish_attack_feedback)
+		return
 	attack_tween.set_parallel(true)
 	attack_tween.tween_property(art_sprite, "position", rest_position, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	attack_tween.tween_property(art_sprite, "rotation", 0.0, 0.14)
@@ -1450,6 +1509,7 @@ func _play_attack_feedback(primary_target: BattleUnit) -> void:
 	attack_tween.chain().tween_callback(_finish_attack_feedback)
 
 func _finish_attack_feedback() -> void:
+	_gart_contact_presented = false
 	attack_animating = false
 
 func _get_attack_style() -> String:
@@ -1669,6 +1729,8 @@ func _play_hit_feedback(
 	source_role: String = "",
 	strong_hit: bool = false
 ) -> void:
+	_clear_gart_prep()
+	_clear_gart_contact()
 	hit_flash_time = 0.15 if strong_hit else 0.12
 	_play_frame_one_shot("hit")
 
@@ -1816,6 +1878,8 @@ func revive_from_last_rite(hp_fraction: float) -> bool:
 
 
 func _die() -> void:
+	_clear_gart_prep()
+	_clear_gart_contact()
 	alive = false
 	_play_frame_one_shot("death")
 	combat_started = false

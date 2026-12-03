@@ -91,12 +91,23 @@ func _run() -> void:
 		var outside := _unit("mage", 0, Vector2(420, 413))
 		var friendly := _unit("royal_deserter_shield", 1, Vector2(423, 345))
 		gart.target = main
-		gart.attack_cooldown = 0.10
+		gart.attack_cooldown = 0.26
 		gart._readability_windup(main)
 		if mode:
-			_check(fx.windups.has(gart.get_instance_id()), "Gart: circle shown from legal wind-up")
+			_check(fx.windups.has(gart.get_instance_id()), "Gart: distinct early wind-up")
 			var tell: Dictionary = fx.windups[gart.get_instance_id()]
-			_check(tell.target == main.position and is_equal_approx(tell.radius, 72.0), "Gart: warning uses exact splash center and radius")
+			_check(tell.target == main.position and is_equal_approx(tell.radius, 72.0), "Gart: wind-up tracks the actual primary and radius")
+			_check(gart.art_sprite.rotation > 0.06, "Gart: leans away before a leftward strike")
+			_check(gart.art_sprite.texture == gart.sprite_frames.get_frame_texture("attack", 1), "Gart: actual axe-up pose, not low recovery")
+			var sole_y := (gart.get_animation_sole_y() - 48.0) * gart.base_sprite_scale.y
+			var boot := Vector2(0.0, sole_y)
+			_check((gart.art_sprite.position + boot.rotated(gart.art_sprite.rotation)).is_equal_approx(gart._art_rest_position() + boot), "Gart: lean stays planted")
+			gart.target = null
+			gart._readability_windup(main)
+			_check(is_zero_approx(gart.art_sprite.rotation) and fx.windups.is_empty(), "Gart: losing the target clears prep")
+			gart.target = main
+		else:
+			_check(is_zero_approx(gart.art_sprite.rotation), "Gart: stock version does not lean")
 		var primary_before := main.hp
 		var edge_before := edge.hp
 		var outside_before := outside.hp
@@ -108,10 +119,14 @@ func _run() -> void:
 		_check(fx.marks.size() == (1 if mode else 0), "Gart: one mark only when enabled")
 		if mode:
 			var mark: Dictionary = fx.marks[0]
-			_check(mark.target == main.position and is_equal_approx(mark.radius, 72.0), "Gart: circle follows resolved primary")
+			_check(mark.target == main.position and is_equal_approx(mark.radius, 72.0), "Gart: contact records the resolved primary")
 			_check(mark.hits == PackedVector2Array([main.position, edge.position]), "Gart: marks include only actual damage")
-			_check(gart.art_sprite.texture == gart.sprite_frames.get_frame_texture("attack", 5), "Gart: authored downstroke matches contact")
+			_check(gart.art_sprite.texture == gart.sprite_frames.get_frame_texture("attack", 3), "Gart: authored downstroke matches contact")
+			_check(gart.art_sprite.rotation < -0.36, "Gart: downstroke leans toward the same target")
 			fx.set_preview(false)
+			gart.hit_stop_time = 0.045
+			gart._process(0.0)
+			_check(is_zero_approx(gart.art_sprite.rotation) and not gart.attack_animating, "Gart: V resets the strike silhouette")
 			_check(fx.windups.is_empty() and fx.marks.is_empty(), "V cleanup has no residue")
 		await _close_fixture()
 

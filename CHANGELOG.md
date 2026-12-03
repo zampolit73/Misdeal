@@ -1,3 +1,8 @@
+## 2026-12-03 — Gart heavy swing (combat readability QA pilot)
+
+- Replace Gart's floor rings with a planted anticipation, sharp downstroke and recovery using the existing hand-painted poses. Keep local markers on actual damage recipients.
+- F6 and V only. Damage, targets, reach, hit-stop, campaign and other units are unchanged.
+
 ## 2026-12-03 — Combat readability QA pilot
 
 - Isolated F6 Last Bell and Gart XIII A/B: use existing anticipation/contact poses, add local sword/arrow marks and show Gart's actual circular splash plus confirmed victim feedback.

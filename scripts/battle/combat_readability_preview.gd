@@ -6,11 +6,13 @@ const FLOOR_Y := 36.0
 const CHEST_Y := -18.0
 const WINDUP := 0.22
 const CONTACT_POSE_TIME := 0.105
+const GART_WINDUP := 0.36
+const GART_CONTACT_HOLD := 0.155
+const GART_RECOVERY := 0.235
 const MAX_MARKS := 18
 const CLEANUP_AFTER := 0.11
 const STEEL := Color("efdbab")
 const ARROW := Color("dbc990")
-const AXE := Color("e4a279")
 const INK := Color("34201c")
 const BONE := Color("f4ddaa")
 
@@ -23,6 +25,9 @@ var clock := 0.0
 static func supports(role: String, team: int) -> bool:
 	return (team == 0 and role in ["knight", "ranger"]) or (team == 1 and role == "gart")
 
+
+static func windup_seconds(role: String) -> float:
+	return GART_WINDUP if role == "gart" else WINDUP
 
 func set_preview(value: bool) -> void:
 	enabled = value
@@ -42,12 +47,13 @@ func clear_windup(id: int) -> void:
 
 
 func show_windup(id: int, role: String, source: Vector2, target: Vector2, remaining: float, radius: float) -> void:
-	if not enabled or remaining <= 0.0 or remaining > WINDUP:
+	var duration := windup_seconds(role)
+	if not enabled or remaining <= 0.0 or remaining > duration:
 		clear_windup(id)
 		return
 	windups[id] = {
 		"role": role, "source": to_local(source), "target": to_local(target), "radius": radius,
-		"progress": clampf(1.0 - remaining / WINDUP, 0.0, 1.0), "updated": clock,
+		"progress": clampf(1.0 - remaining / duration, 0.0, 1.0), "updated": clock,
 	}
 	set_process(true)
 	queue_redraw()
@@ -103,9 +109,6 @@ func _draw() -> void:
 		var fade := lerpf(0.35, 0.78, entry.progress)
 		var center: Vector2 = entry.target + Vector2(0.0, FLOOR_Y)
 		match entry.role:
-			"gart":
-				# Dashes distinguish a conditional wind-up from a resolved hit.
-				_ring(center, entry.radius, Color(AXE, fade), true)
 			"ranger":
 				# Aim marks stay on the ground; no across-screen target ray.
 				_aim(center, Color(ARROW, fade * 0.8))
@@ -118,22 +121,10 @@ func _draw() -> void:
 			"ranger":
 				_arrow_contact(mark.source, mark.target, fade)
 			"gart":
-				var center: Vector2 = mark.target + Vector2(0.0, FLOOR_Y)
-				_ring(center, mark.radius, Color(AXE, fade * 0.86), false)
 				for point in mark.hits:
 					# These ticks are for actual recorded HP loss, never inferred
 					# by a second pass over the combat roster.
 					_aim(point + Vector2(0.0, FLOOR_Y), Color(BONE, fade))
-
-
-func _ring(center: Vector2, radius: float, tint: Color, dashed: bool) -> void:
-	if radius <= 0.0:
-		return
-	for i in 12:
-		var a := TAU * float(i) / 12.0
-		var b := a + TAU / (16.0 if dashed else 12.0)
-		draw_arc(center, radius, a, b, 6, Color(INK, tint.a * 0.76), 3.6, true)
-		draw_arc(center, radius, a, b, 6, tint, 1.8, true)
 
 
 func _aim(center: Vector2, tint: Color) -> void:

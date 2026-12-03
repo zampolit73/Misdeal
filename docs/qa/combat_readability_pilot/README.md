@@ -9,10 +9,11 @@ Open F6 QA Hub. Choose a trio or Knight + Ranger for the first case.
   mitigated damage. Ranger shows small floor brackets on the current target
   during aim and only a short terminal arrow mark at impact.
 - **Act II → Battle → Gart XIII (placement)**: the boss appears in wave II.
-  A dashed circle follows the current eligible target during the cooldown
-  window. The solid impact rim uses the true radius and the saved primary
-  location; small ticks mark only opponents that actually lost HP. To see
-  the rim, let the party close with Gart instead of fast-forwarding.
+  Look for Gart's existing axe poses with a planted body lean: weight
+  back before the strike, then a sharp forward downstroke and recovery.
+  There is no ground ring. Small marks under victims still indicate real
+  HP loss only. Compare at 1×, ideally on his second strike: the first
+  charged attack need not have a cooldown-driven tell.
 - **V** toggles the pilot in the same battle, including while fighting.
   Replay via F9; use speed 1×. Ordinary campaign battles do not attach the
   preview. Existing contact sparks, UI, audio and battle rules still work.
@@ -35,5 +36,7 @@ godot --headless --path . --script res://scripts/dev/act2_southern_road_deck_smo
 The focused smoke compares same-seed A/B damage, cooldown, hit-stop and RNG;
 checks real Gart splash at the inclusive range boundary, off-range and
 friendly exclusions, correct authored poses and immediate HP loss, expiry,
-both actual QA Hub routes and V in each. Godot 4.7.2: focused 56/56.
-Native framebuffer and human motion acceptance remain open.
+both actual QA Hub routes and V in each. It also checks the fixed sole,
+left-facing anticipation and downstroke, target loss and V cleanup (63/63).
+The native comparison runs at 1280×720 through the actual F6 encounter
+and records wave II. Player acceptance remains open.
