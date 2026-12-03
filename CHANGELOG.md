@@ -1,5 +1,11 @@
 # Misdeal — changelog
 
+## Combat & Boss Polish 2.0 · 2026-12-03
+
+- Walk sprites follow meaningful actual displacement, including archer retreat. Actual contact aims before feedback; preserve the side through the active strike/recoil. Legacy cadence remains when moving; stationary hysteresis stops cycling.
+- Boss phase II uses the persistent HUD; no redundant arena/rage text. Both boss HP bars indicate the authentic enrage threshold; Gart uses a wider bronze-edged bar and gold name without changing his human scale.
+- Reproducible native 15 fps capture from 30 fps simulation: four F6 routes, 100/2964 → 0/2964 reverse-walk samples and 6316 identical paired actor-state rows. No balance/art/audio asset change. [Evidence](docs/qa/anti_slop_combat_motion/README.md).
+
 ## Anti-Slop Technical Polish 1.0 · 2026-12-03
 
 - F6 Act II Travel runs the real chosen event outcome, including conditional outcomes; verified 63/63 and 1434/1434 route checks.

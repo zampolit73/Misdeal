@@ -4,6 +4,10 @@
 
 CI Optimization 1.0 documented the developer inventory and consolidated Godot installation. Smart QA still runs the same GUT, smoke, capture and provenance checks for runtime changes. Travel Batch 03, Court and the reproduced Act II save-smoke assertion `no relic preserves HP price` are separate triage work. Check the recorded runs before diagnosing CI or proposing further consolidation. [CI baseline and verification](CI_AUTOMATION.md).
 
+## Combat & Boss Polish 2.0 follow-up
+
+Native F6: Last Bell / Two Uniforms, especially the retreating crossbowman, face actual travel and turn for real attacks. Bone Warden and Gart: amber threshold notch marks the actual data-driven rage trigger, vanishes on enrage; the header reports the phase, and no duplicate large/floating rage label covers the arena or HP bar. Gart remains human-scale. The native comparisons include controlled direct QA threshold injections, not natural boss victories. Inspect 1× motion, silhouette collisions/occlusion, foot contact and cue-to-target linkage before proposing additional motion/art replacements. Approved melee A/B remains in F6; no automatic promotion. [Evidence and capture command](qa/anti_slop_combat_motion/README.md).
+
 ## Anti-Slop Technical Polish 1.0 follow-up
 
 The technical pass is on main. In F6 and then F5, hover decision and reward cards (cost and adjacent cards must stay clear); right-click or press F on focused cards to inspect their complete details, then close and confirm no cost or action was committed. Test both mouse and keyboard. Review dense combat at actual speed: Last Bell, Graveyard Ambush, Two Uniforms, Closing Market, and XIII. Check HP/label separation, diamond allies, square enemies and displaced-bar leader lines; physical sprite overlaps and cue-to-target clarity remain a separate review. Verify achievement notices wait until safe scenes, including the I → II comic and embedded II Travel. Recheck Lost Purse and Ash Rest titles at native and small-window sizes. [Evidence, test limits and residual work](qa/anti_slop_technical/README.md).
