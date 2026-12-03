@@ -22,6 +22,26 @@ class SelectorTests(unittest.TestCase):
         self.assertEqual(classify(["docs/HANDOFF.md", "CHANGELOG.md"])["mode"], "docs")
         self.assertEqual(classify(["docs/HANDOFF.md"])["tests"], [])
 
+    def test_qa_report_names_do_not_trigger_release(self):
+        reports = [
+            "docs/qa/travel_batch03_review/README.md",
+            "docs/qa/living_arenas_v5/README.md",
+            "docs/qa/posthouse/README.md",
+            "docs/qa/enemy_visual_review.md",
+        ]
+        self.assertEqual(classify(reports)["mode"], "docs")
+        table_change = ["scripts/table/table.gd"]
+        self.assertEqual(classify(reports + table_change), classify(table_change))
+        self.assertEqual(classify(reports, "release")["mode"], "release")
+
+    def test_travel_and_other_release_fixtures_still_trigger_release(self):
+        for path in (
+            "docs/qa/travel_batch03_review/source_hashes.json",
+            "assets/pixel/travel/batch_03/scene_01_black_altar/props/altar.webp",
+            "scripts/travel/travel_catalog.gd",
+        ):
+            self.assertEqual(classify(["docs/qa/travel_batch03_review/README.md", path])["mode"], "release")
+
     def test_card_art_requires_native_and_visual(self):
         plan = classify(["assets/pixel/card_unification_v1/run/a.webp"])
         self.assertEqual(plan["mode"], "visual")
