@@ -1,8 +1,12 @@
 # Misdeal — next session
 
-**Next work: Demo Readiness / native critical-path playtest.** Update from `main`, use Godot 4.7.x and record the revision and seed. Start with [Project State](PROJECT_STATE.md) and [Roadmap](ROADMAP.md).
+**Next work: Anti-Slop catalog coverage / targeted art and UI review, plus human F5.** Update from `main`, use Godot 4.7.x and record the revision and seed. Start with [Project State](PROJECT_STATE.md) and [Roadmap](ROADMAP.md).
 
-CI Optimization 1.0 documented the developer inventory and consolidated Godot installation. Smart QA still runs the same GUT, smoke, capture and provenance checks for runtime changes. Travel Batch 03, Court and the reproduced Act II save-smoke assertion `no relic preserves HP price` are separate triage work. Check the recorded runs before diagnosing CI or proposing further consolidation. [CI baseline and verification](CI_AUTOMATION.md).
+CI Optimization 1.0 documented the developer inventory and consolidated Godot installation. Smart QA still runs the same GUT, smoke, capture and provenance checks for runtime changes. Travel Batch 03 and Court are separate triage work. Demo Readiness 6.0 resolved the reproduced Act II save-smoke assertion `no relic preserves HP price` as a fixture bug; verify future CI on the actual revision. Check the recorded runs before diagnosing CI or proposing further consolidation. [CI baseline and verification](CI_AUTOMATION.md).
+
+## Demo Readiness 6.0 follow-up
+
+Seven Act I automated attempts: three actual victories (Knight/Ranger seed 29004 recruit staged, solo Ranger 29002 baseline, Mage/Ranger/Knight 29003 recruit staged); four defeats retained. Each winner naturally cleared II seed 713 and City, 378/378. Native actual mouse/keyboard critical path from the completed Ranger v3: all five comic panels, event read/choose/Travel, live Mill Channel battle, Pause → Main → Continue restores exact next cards/HP/gold/RNG. 67/67, 22 stills and 50.4s native stereo recording. F5 comic no longer shows diagnostic copy; original art fitted without empty portrait bars. Save smoke 373/373, handoff 715/715, comic 217/217, GUT 461/461. No gameplay or asset changes. Review human Knight XIII and solo Mage Crypt Guard before balance changes. Human full native run and full visual asset coverage remain open. [Evidence and reproduction](qa/anti_slop_demo_readiness/README.md).
 
 ## Combat Audio & Immersion 5.0 follow-up
 

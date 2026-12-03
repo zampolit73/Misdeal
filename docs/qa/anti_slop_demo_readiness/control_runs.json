@@ -1,0 +1,802 @@
+[
+  {
+    "role": "knight",
+    "seed": 29004,
+    "policy": "recruit",
+    "status": "ended",
+    "battles": 4,
+    "wins": 4,
+    "last_deals": 0,
+    "selected": [
+      "rattling_bridge",
+      "bone_patrol",
+      "ash_rest",
+      "moon_seal",
+      "gravedigger_shop",
+      "unsent_letters",
+      "last_bell",
+      "bone_tax",
+      "crypt_guard",
+      "last_signal",
+      "wizard_tithe",
+      "last_camp",
+      "bone_warden"
+    ],
+    "reason": "",
+    "boss_plan": "staged",
+    "state": {
+      "slot": 12,
+      "boss": true,
+      "party": [
+        "knight",
+        "ranger"
+      ],
+      "gold": 27,
+      "hp": {
+        "knight": 98.675,
+        "ranger": 112.5
+      }
+    },
+    "actual_battle_results": [
+      {
+        "encounter": "bone_patrol",
+        "won": true,
+        "seconds": 8.93333333333336,
+        "units": [
+          {
+            "alive": true,
+            "hp": 217.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 29.7,
+            "role": "ranger"
+          }
+        ]
+      },
+      {
+        "encounter": "last_bell",
+        "won": true,
+        "seconds": 11.3333333333335,
+        "units": [
+          {
+            "alive": true,
+            "hp": 172.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 49.05,
+            "role": "ranger"
+          }
+        ]
+      },
+      {
+        "encounter": "crypt_guard",
+        "won": true,
+        "seconds": 10.3000000000001,
+        "units": [
+          {
+            "alive": true,
+            "hp": 269.5,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 44.19,
+            "role": "ranger"
+          }
+        ]
+      },
+      {
+        "encounter": "bone_warden",
+        "won": true,
+        "seconds": 21.8166666666667,
+        "units": [
+          {
+            "alive": true,
+            "hp": 16.3,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 112.5,
+            "role": "ranger"
+          }
+        ]
+      }
+    ],
+    "act2_seed": 713,
+    "act2_evidence": [
+      "LANDING party=[\"knight\", \"ranger\"] HP={ \"knight\": 98.675, \"ranger\": 112.5 } gold=27",
+      "EVENT 01 act2_horseshoe_on_door repair HP={ \"knight\": 114.675, \"ranger\": 112.5 } gold=20",
+      "TERMINAL 02 act2_mill_channel HP={ \"knight\": 114.675, \"ranger\": 105.3 }",
+      "BATTLE 02 act2_mill_channel phase=offer HP={ \"knight\": 197.05, \"ranger\": 112.5 } gold=29",
+      "EVENT 03 act2_southern_ruts guide HP={ \"knight\": 197.05, \"ranger\": 112.5 } gold=24",
+      "EVENT 04 act2_seed_sack rations HP={ \"knight\": 206.05, \"ranger\": 112.5 } gold=24",
+      "EVENT 05 act2_grain_ledger check HP={ \"knight\": 206.05, \"ranger\": 112.5 } gold=10",
+      "TERMINAL 06 act2_white_dust HP={ \"knight\": 206.05, \"ranger\": 96.3 }",
+      "BATTLE 06 act2_white_dust phase=offer HP={ \"knight\": 288.425, \"ranger\": 112.5 } gold=19",
+      "EVENT 07 act2_salt_for_flour food HP={ \"knight\": 305.425, \"ranger\": 112.5 } gold=13",
+      "EVENT 08 act2_debt_board list HP={ \"knight\": 305.425, \"ranger\": 112.5 } gold=13",
+      "EVENT 09 act2_gart_last_offer evacuate HP={ \"knight\": 305.425, \"ranger\": 112.5 } gold=5",
+      "TERMINAL 10 act2_signal_horn HP={ \"knight\": 287.425, \"ranger\": 105.3 }",
+      "BATTLE 10 act2_signal_horn phase=offer HP={ \"knight\": 329.5, \"ranger\": 112.5 } gold=20",
+      "EVENT 11 act2_carters_in_ditch hire HP={ \"knight\": 329.5, \"ranger\": 112.5 } gold=10",
+      "EVENT 12 act2_detainee_yard ransom HP={ \"knight\": 329.5, \"ranger\": 112.5 } gold=0",
+      "TERMINAL 13 act2_gart_xiii HP={ \"knight\": 204.4, \"ranger\": 103.5 }",
+      "BATTLE 13 act2_gart_xiii phase=epilogue HP={ \"knight\": 286.775, \"ranger\": 112.5 } gold=0",
+      "ACT II natural campaign: 126/126 checks; 0 failures"
+    ]
+  },
+  {
+    "role": "knight",
+    "seed": 29007,
+    "policy": "recruit",
+    "status": "ended",
+    "battles": 5,
+    "wins": 3,
+    "last_deals": 1,
+    "selected": [
+      "borrowed_boots",
+      "bone_swarm",
+      "candle_seller",
+      "ash_rest",
+      "black_lantern_road",
+      "gravedigger_shop",
+      "bone_tax",
+      "jack",
+      "broken_crown",
+      "ossuary_gate",
+      "last_signal",
+      "wizard_tithe",
+      "bone_warden"
+    ],
+    "reason": "Вы проиграли бой «КОСТЯНОЙ НАДЗИРАТЕЛЬ».",
+    "boss_plan": "staged",
+    "state": {
+      "slot": 12,
+      "boss": false,
+      "party": [
+        "knight",
+        "ranger"
+      ],
+      "gold": 27,
+      "hp": {
+        "knight": 266.5,
+        "ranger": 112.2
+      }
+    },
+    "actual_battle_results": [
+      {
+        "encounter": "bone_swarm",
+        "won": true,
+        "seconds": 8.51666666666667,
+        "units": [
+          {
+            "alive": true,
+            "hp": 218.0,
+            "role": "knight"
+          }
+        ]
+      },
+      {
+        "encounter": "black_lantern_road",
+        "won": true,
+        "seconds": 9.85000000000007,
+        "units": [
+          {
+            "alive": true,
+            "hp": 184.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 117.3,
+            "role": "ranger"
+          }
+        ]
+      },
+      {
+        "encounter": "ossuary_gate",
+        "won": true,
+        "seconds": 17.066666666667,
+        "units": [
+          {
+            "alive": true,
+            "hp": 161.23,
+            "role": "knight"
+          },
+          {
+            "alive": false,
+            "hp": 0.0,
+            "role": "ranger"
+          },
+          {
+            "alive": false,
+            "hp": 0.0,
+            "role": "jack"
+          }
+        ]
+      },
+      {
+        "encounter": "bone_warden",
+        "won": false,
+        "seconds": 20.1666666666668,
+        "units": [
+          {
+            "alive": false,
+            "hp": 0.0,
+            "role": "knight"
+          },
+          {
+            "alive": false,
+            "hp": 0.0,
+            "role": "ranger"
+          },
+          {
+            "alive": false,
+            "hp": 0.0,
+            "role": "jack"
+          }
+        ]
+      },
+      {
+        "encounter": "bone_warden",
+        "won": false,
+        "seconds": 21.1333333333334,
+        "units": [
+          {
+            "alive": false,
+            "hp": 0.0,
+            "role": "knight"
+          },
+          {
+            "alive": false,
+            "hp": 0.0,
+            "role": "ranger"
+          },
+          {
+            "alive": false,
+            "hp": 0.0,
+            "role": "jack"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "role": "knight",
+    "seed": 29001,
+    "policy": "baseline",
+    "status": "ended",
+    "battles": 5,
+    "wins": 3,
+    "last_deals": 1,
+    "selected": [
+      "debtor_bones",
+      "bone_shepherd",
+      "candle_seller",
+      "moon_seal",
+      "bone_tax",
+      "false_weights",
+      "threadbare_theatre",
+      "curse_forge",
+      "last_camp",
+      "blood_ledger",
+      "ossuary_gate",
+      "broken_crown",
+      "bone_warden"
+    ],
+    "reason": "Вы проиграли бой «КОСТЯНОЙ НАДЗИРАТЕЛЬ».",
+    "boss_plan": "assault",
+    "state": {
+      "slot": 12,
+      "boss": false,
+      "party": [
+        "knight"
+      ],
+      "gold": 33,
+      "hp": {
+        "knight": 283.8
+      }
+    },
+    "actual_battle_results": [
+      {
+        "encounter": "bone_shepherd",
+        "won": true,
+        "seconds": 11.5333333333335,
+        "units": [
+          {
+            "alive": true,
+            "hp": 272.16,
+            "role": "knight"
+          }
+        ]
+      },
+      {
+        "encounter": "threadbare_theatre",
+        "won": true,
+        "seconds": 16.616666666667,
+        "units": [
+          {
+            "alive": true,
+            "hp": 372.8,
+            "role": "knight"
+          }
+        ]
+      },
+      {
+        "encounter": "ossuary_gate",
+        "won": true,
+        "seconds": 29.4166666666663,
+        "units": [
+          {
+            "alive": true,
+            "hp": 100.32,
+            "role": "knight"
+          }
+        ]
+      },
+      {
+        "encounter": "bone_warden",
+        "won": false,
+        "seconds": 19.6333333333335,
+        "units": [
+          {
+            "alive": false,
+            "hp": 0.0,
+            "role": "knight"
+          }
+        ]
+      },
+      {
+        "encounter": "bone_warden",
+        "won": false,
+        "seconds": 14.766666666667,
+        "units": [
+          {
+            "alive": false,
+            "hp": 0.0,
+            "role": "knight"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "role": "knight",
+    "seed": 29001,
+    "policy": "recruit",
+    "status": "ended",
+    "battles": 5,
+    "wins": 3,
+    "last_deals": 1,
+    "selected": [
+      "debtor_bones",
+      "bone_shepherd",
+      "candle_seller",
+      "moon_seal",
+      "bone_tax",
+      "false_weights",
+      "threadbare_theatre",
+      "curse_forge",
+      "last_camp",
+      "blood_ledger",
+      "ossuary_gate",
+      "broken_crown",
+      "bone_warden"
+    ],
+    "reason": "Вы проиграли бой «КОСТЯНОЙ НАДЗИРАТЕЛЬ».",
+    "boss_plan": "staged",
+    "state": {
+      "slot": 12,
+      "boss": false,
+      "party": [
+        "knight"
+      ],
+      "gold": 33,
+      "hp": {
+        "knight": 283.8
+      }
+    },
+    "actual_battle_results": [
+      {
+        "encounter": "bone_shepherd",
+        "won": true,
+        "seconds": 11.5333333333335,
+        "units": [
+          {
+            "alive": true,
+            "hp": 272.16,
+            "role": "knight"
+          }
+        ]
+      },
+      {
+        "encounter": "threadbare_theatre",
+        "won": true,
+        "seconds": 16.616666666667,
+        "units": [
+          {
+            "alive": true,
+            "hp": 372.8,
+            "role": "knight"
+          }
+        ]
+      },
+      {
+        "encounter": "ossuary_gate",
+        "won": true,
+        "seconds": 29.4166666666663,
+        "units": [
+          {
+            "alive": true,
+            "hp": 100.32,
+            "role": "knight"
+          }
+        ]
+      },
+      {
+        "encounter": "bone_warden",
+        "won": false,
+        "seconds": 38.3166666666658,
+        "units": [
+          {
+            "alive": false,
+            "hp": 0.0,
+            "role": "knight"
+          }
+        ]
+      },
+      {
+        "encounter": "bone_warden",
+        "won": false,
+        "seconds": 19.5500000000002,
+        "units": [
+          {
+            "alive": false,
+            "hp": 0.0,
+            "role": "knight"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "role": "mage",
+    "seed": 29003,
+    "policy": "baseline",
+    "status": "ended",
+    "battles": 4,
+    "wins": 2,
+    "last_deals": 1,
+    "selected": [
+      "whispering_well",
+      "candle_seller",
+      "grave_crossfire",
+      "borrowed_boots",
+      "gravedigger_shop",
+      "black_altar",
+      "last_bell",
+      "bone_tax",
+      "crypt_guard"
+    ],
+    "reason": "Вы проиграли бой «СТРАЖ СКЛЕПА».",
+    "boss_plan": "assault",
+    "state": {
+      "slot": 8,
+      "boss": false,
+      "party": [
+        "mage"
+      ],
+      "gold": 42,
+      "hp": {
+        "mage": 16.0
+      }
+    },
+    "actual_battle_results": [
+      {
+        "encounter": "grave_crossfire",
+        "won": true,
+        "seconds": 7.13333333333331,
+        "units": [
+          {
+            "alive": true,
+            "hp": 15.4,
+            "role": "mage"
+          }
+        ]
+      },
+      {
+        "encounter": "last_bell",
+        "won": true,
+        "seconds": 7.46666666666665,
+        "units": [
+          {
+            "alive": true,
+            "hp": 2.8,
+            "role": "mage"
+          }
+        ]
+      },
+      {
+        "encounter": "crypt_guard",
+        "won": false,
+        "seconds": 6.26666666666665,
+        "units": [
+          {
+            "alive": false,
+            "hp": 0.0,
+            "role": "mage"
+          }
+        ]
+      },
+      {
+        "encounter": "crypt_guard",
+        "won": false,
+        "seconds": 6.14999999999998,
+        "units": [
+          {
+            "alive": false,
+            "hp": 0.0,
+            "role": "mage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "role": "mage",
+    "seed": 29003,
+    "policy": "recruit",
+    "status": "ended",
+    "battles": 4,
+    "wins": 4,
+    "last_deals": 0,
+    "selected": [
+      "whispering_well",
+      "ash_rest",
+      "grave_crossfire",
+      "moon_seal",
+      "gravedigger_shop",
+      "curse_forge",
+      "bone_crush",
+      "chained_prisoner",
+      "death_wager",
+      "wizard_tithe",
+      "broken_crown",
+      "last_camp",
+      "bone_warden"
+    ],
+    "reason": "",
+    "boss_plan": "staged",
+    "state": {
+      "slot": 12,
+      "boss": true,
+      "party": [
+        "mage",
+        "ranger",
+        "knight"
+      ],
+      "gold": 95,
+      "hp": {
+        "knight": 67.5,
+        "mage": 20.0,
+        "ranger": 59.0
+      }
+    },
+    "actual_battle_results": [
+      {
+        "encounter": "grave_crossfire",
+        "won": true,
+        "seconds": 8.24999999999999,
+        "units": [
+          {
+            "alive": true,
+            "hp": 37.0,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 11.7,
+            "role": "ranger"
+          }
+        ]
+      },
+      {
+        "encounter": "bone_crush",
+        "won": true,
+        "seconds": 5.23333333333332,
+        "units": [
+          {
+            "alive": true,
+            "hp": 37.0,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 84.825,
+            "role": "ranger"
+          }
+        ]
+      },
+      {
+        "encounter": "death_wager",
+        "won": true,
+        "seconds": 9.70000000000006,
+        "units": [
+          {
+            "alive": true,
+            "hp": 20.0,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 90.0,
+            "role": "ranger"
+          },
+          {
+            "alive": false,
+            "hp": 0.0,
+            "role": "knight"
+          }
+        ]
+      },
+      {
+        "encounter": "bone_warden",
+        "won": true,
+        "seconds": 17.6500000000003,
+        "units": [
+          {
+            "alive": true,
+            "hp": 20.0,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 44.0,
+            "role": "ranger"
+          },
+          {
+            "alive": false,
+            "hp": 0.0,
+            "role": "knight"
+          }
+        ]
+      }
+    ],
+    "act2_seed": 713,
+    "act2_evidence": [
+      "LANDING party=[\"mage\", \"ranger\", \"knight\"] HP={ \"mage\": 20.0, \"ranger\": 59.0, \"knight\": 67.5 } gold=95",
+      "EVENT 01 act2_horseshoe_on_door repair HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 83.5 } gold=88",
+      "TERMINAL 02 act2_mill_channel HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 60.5 }",
+      "BATTLE 02 act2_mill_channel phase=offer HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 98.0 } gold=97",
+      "EVENT 03 act2_southern_ruts guide HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 98.0 } gold=92",
+      "EVENT 04 act2_seed_sack rations HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 107.0 } gold=92",
+      "EVENT 05 act2_grain_ledger check HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 107.0 } gold=78",
+      "TERMINAL 06 act2_white_dust HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 54.0 }",
+      "BATTLE 06 act2_white_dust phase=offer HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 91.5 } gold=87",
+      "EVENT 07 act2_salt_for_flour food HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 108.5 } gold=81",
+      "EVENT 08 act2_debt_board list HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 108.5 } gold=81",
+      "EVENT 09 act2_gart_last_offer evacuate HP={ \"mage\": 20.0, \"ranger\": 60.0, \"knight\": 108.5 } gold=73",
+      "TERMINAL 10 act2_signal_horn HP={ \"mage\": 10.0, \"ranger\": 60.0, \"knight\": 74.5 }",
+      "BATTLE 10 act2_signal_horn phase=offer HP={ \"mage\": 15.0, \"ranger\": 60.0, \"knight\": 112.0 } gold=88",
+      "EVENT 11 act2_carters_in_ditch hire HP={ \"mage\": 15.0, \"ranger\": 60.0, \"knight\": 112.0 } gold=78",
+      "EVENT 12 act2_detainee_yard ransom HP={ \"mage\": 15.0, \"ranger\": 60.0, \"knight\": 112.0 } gold=68",
+      "TERMINAL 13 act2_gart_xiii HP={ \"mage\": 5.0, \"ranger\": 60.0, \"knight\": 0.0 }",
+      "BATTLE 13 act2_gart_xiii phase=epilogue HP={ \"mage\": 10.0, \"ranger\": 60.0, \"knight\": 67.5 } gold=68",
+      "ACT II natural campaign: 126/126 checks; 0 failures"
+    ]
+  },
+  {
+    "role": "ranger",
+    "seed": 29002,
+    "policy": "baseline",
+    "status": "ended",
+    "battles": 4,
+    "wins": 4,
+    "last_deals": 0,
+    "selected": [
+      "lost_purse",
+      "bone_patrol",
+      "ash_rest",
+      "moon_seal",
+      "gravedigger_shop",
+      "bone_tax",
+      "black_lantern_road",
+      "false_weights",
+      "crypt_guard",
+      "broken_crown",
+      "wizard_tithe",
+      "last_signal",
+      "bone_warden"
+    ],
+    "reason": "",
+    "boss_plan": "assault",
+    "state": {
+      "slot": 12,
+      "boss": true,
+      "party": [
+        "ranger"
+      ],
+      "gold": 55,
+      "hp": {
+        "ranger": 134.2
+      }
+    },
+    "actual_battle_results": [
+      {
+        "encounter": "bone_patrol",
+        "won": true,
+        "seconds": 9.8333333333334,
+        "units": [
+          {
+            "alive": true,
+            "hp": 114.28,
+            "role": "ranger"
+          }
+        ]
+      },
+      {
+        "encounter": "black_lantern_road",
+        "won": true,
+        "seconds": 7.03333333333331,
+        "units": [
+          {
+            "alive": true,
+            "hp": 165.0,
+            "role": "ranger"
+          }
+        ]
+      },
+      {
+        "encounter": "crypt_guard",
+        "won": true,
+        "seconds": 7.73333333333331,
+        "units": [
+          {
+            "alive": true,
+            "hp": 200.2,
+            "role": "ranger"
+          }
+        ]
+      },
+      {
+        "encounter": "bone_warden",
+        "won": true,
+        "seconds": 15.4000000000003,
+        "units": [
+          {
+            "alive": true,
+            "hp": 101.4,
+            "role": "ranger"
+          }
+        ]
+      }
+    ],
+    "act2_seed": 713,
+    "act2_evidence": [
+      "LANDING party=[\"ranger\"] HP={ \"ranger\": 134.2 } gold=55",
+      "EVENT 01 act2_horseshoe_on_door repair HP={ \"ranger\": 134.2 } gold=48",
+      "TERMINAL 02 act2_mill_channel HP={ \"ranger\": 127.8 }",
+      "BATTLE 02 act2_mill_channel phase=offer HP={ \"ranger\": 134.2 } gold=57",
+      "EVENT 03 act2_southern_ruts guide HP={ \"ranger\": 134.2 } gold=52",
+      "EVENT 04 act2_seed_sack rations HP={ \"ranger\": 134.2 } gold=52",
+      "EVENT 05 act2_grain_ledger check HP={ \"ranger\": 134.2 } gold=38",
+      "TERMINAL 06 act2_white_dust HP={ \"ranger\": 119.8 }",
+      "BATTLE 06 act2_white_dust phase=offer HP={ \"ranger\": 134.2 } gold=47",
+      "EVENT 07 act2_salt_for_flour food HP={ \"ranger\": 134.2 } gold=41",
+      "EVENT 08 act2_debt_board list HP={ \"ranger\": 134.2 } gold=41",
+      "EVENT 09 act2_gart_last_offer evacuate HP={ \"ranger\": 134.2 } gold=33",
+      "TERMINAL 10 act2_signal_horn HP={ \"ranger\": 134.2 }",
+      "BATTLE 10 act2_signal_horn phase=offer HP={ \"ranger\": 134.2 } gold=48",
+      "EVENT 11 act2_carters_in_ditch hire HP={ \"ranger\": 134.2 } gold=38",
+      "EVENT 12 act2_detainee_yard ransom HP={ \"ranger\": 134.2 } gold=28",
+      "TERMINAL 13 act2_gart_xiii HP={ \"ranger\": 119.0 }",
+      "BATTLE 13 act2_gart_xiii phase=epilogue HP={ \"ranger\": 134.2 } gold=28",
+      "ACT II natural campaign: 126/126 checks; 0 failures"
+    ]
+  }
+]

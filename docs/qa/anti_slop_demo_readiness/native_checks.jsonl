@@ -1,0 +1,67 @@
+{"check":"authentic completed Act I v3 source","frame":0,"pass":true}
+{"check":"normal Main loads","frame":1,"pass":true}
+{"check":"native frame: 01_main_continue","frame":46,"pass":true}
+{"check":"mouse Continue","frame":55,"pass":true}
+{"check":"production I-II gateway","frame":108,"pass":true}
+{"check":"production comic hides QA copy","frame":108,"pass":true}
+{"check":"comic panel 1 plays","frame":132,"pass":true}
+{"check":"native frame: 02_comic_1","frame":132,"pass":true}
+{"check":"comic panel 2 plays","frame":246,"pass":true}
+{"check":"native frame: 02_comic_2","frame":246,"pass":true}
+{"check":"comic panel 3 plays","frame":411,"pass":true}
+{"check":"native frame: 02_comic_3","frame":411,"pass":true}
+{"check":"comic panel 4 plays","frame":501,"pass":true}
+{"check":"native frame: 02_comic_4","frame":501,"pass":true}
+{"check":"comic panel 5 plays","frame":651,"pass":true}
+{"check":"native frame: 02_comic_5","frame":651,"pass":true}
+{"check":"landing button appears after comic","frame":763,"pass":true}
+{"check":"comic does not write or alter v3","frame":763,"pass":true}
+{"check":"landing displays only player-facing carried state","frame":763,"pass":true}
+{"check":"native frame: 03_landing","frame":763,"pass":true}
+{"check":"mouse confirm landing","frame":772,"pass":true}
+{"check":"live road table opens","frame":773,"pass":true}
+{"check":"v4 keeps exact v3 source and UID","frame":773,"pass":true}
+{"check":"inherited gold","frame":773,"pass":true}
+{"check":"inherited hero_current_hp","frame":773,"pass":true}
+{"check":"inherited party_roles","frame":773,"pass":true}
+{"check":"inherited artifact_ids","frame":773,"pass":true}
+{"check":"inherited hero_upgrade_ids","frame":773,"pass":true}
+{"check":"native frame: 04_act2_first_offers","frame":791,"pass":true}
+{"check":"first road deal contains event","frame":791,"pass":true}
+{"check":"right-click opens read-only card inspection","frame":800,"pass":true}
+{"check":"native frame: 05_offer_inspect","frame":818,"pass":true}
+{"check":"Escape closes reader without committing","frame":823,"pass":true}
+{"check":"mouse event selects exact offered card","frame":832,"pass":true}
+{"check":"native frame: 06_event_choices","frame":852,"pass":true}
+{"check":"enabled actual illustrated choice","frame":852,"pass":true}
+{"check":"native frame: 07_choice_inspect","frame":871,"pass":true}
+{"check":"choice inspection does not commit","frame":890,"pass":true}
+{"check":"mouse commits actual choice","frame":899,"pass":true}
+{"check":"event committed exactly once before Travel","frame":899,"pass":true}
+{"check":"native frame: 08_travel_start","frame":944,"pass":true}
+{"check":"natural Travel finishes","frame":1150,"pass":true}
+{"check":"Travel completion does not duplicate or reroll result","frame":1170,"pass":true}
+{"check":"native frame: 09_after_event","frame":1170,"pass":true}
+{"check":"second road deal contains fight","frame":1170,"pass":true}
+{"check":"actual fight selected","frame":1179,"pass":true}
+{"check":"native frame: 10_fight_card","frame":1191,"pass":true}
+{"check":"mouse deploys party","frame":1200,"pass":true}
+{"check":"live battle opens","frame":1201,"pass":true}
+{"check":"native frame: 11_preparation","frame":1213,"pass":true}
+{"check":"mouse starts normal battle","frame":1222,"pass":true}
+{"check":"native frame: 12_live_combat","frame":1297,"pass":true}
+{"check":"autonomous battle reaches a result","frame":1344,"pass":true}
+{"check":"native frame: 13_battle_result","frame":1384,"pass":true}
+{"check":"natural victory and one committed reward","frame":1384,"pass":true}
+{"check":"mouse acknowledges result","frame":1393,"pass":true}
+{"check":"return from battle","frame":1394,"pass":true}
+{"check":"native frame: 14_post_battle_offers","frame":1414,"pass":true}
+{"check":"Escape opens real pause","frame":1418,"pass":true}
+{"check":"native frame: 15_pause","frame":1433,"pass":true}
+{"check":"return confirmation","frame":1442,"pass":true}
+{"check":"native frame: 16_return_confirmation","frame":1442,"pass":true}
+{"check":"normal return to Main","frame":1460,"pass":true}
+{"check":"native frame: 17_main_after_battle","frame":1472,"pass":true}
+{"check":"Main Continue restores live Act II, no comic replay","frame":1490,"pass":true}
+{"check":"same exact persisted offers, history, RNG and state after Continue","frame":1490,"pass":true}
+{"check":"native frame: 18_restored_offers","frame":1510,"pass":true}

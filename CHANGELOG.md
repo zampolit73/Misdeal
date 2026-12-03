@@ -1,5 +1,11 @@
 # Misdeal — changelog
 
+## Demo Readiness 6.0 · 2026-12-03
+
+- Verified three natural automated two-act victories for Knight/Ranger, solo Ranger and Mage/Ranger/Knight with 378/378 continuation checks; retain four defeated Act I attempts. Native actual input from real Ranger victory through comic, event, Travel, fight and Main/Continue: 67/67 and 22 native stills.
+- Player-facing comic no longer displays QA diagnostic copy; recap frames fit approved illustrations without letterboxing or stretch. Original timeline, game state and source art unchanged.
+- Corrected outdated no-relic Last Deal smoke fixture (368/369 → 373/373), campaign handoff 715/715, comic 217/217, full GUT 461/461. Added reproducible native path harness and evidence. [Report](docs/qa/anti_slop_demo_readiness/README.md).
+
 ## Combat Audio & Immersion 5.0 · 2026-12-03
 
 - Protect high-priority audio with lowest-eligible-first voice replacement; only meaningful visible skeletal WALK accumulates step distance. Separate Gart's human attack, phase and death cues from the Warden palette with existing audio files.
