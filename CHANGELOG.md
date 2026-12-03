@@ -1,3 +1,8 @@
+## 2026-12-03 — Closing Market motion pilot (Act II QA)
+
+- Use the existing market painting for a one-shot staggered shutter close and two anchored cloth loops. Dampen wind during combat; keep the floor and the original wave screen static relative to their existing behavior.
+- F6 → Act II → Battle → Closing Market placement. V toggles animation for A/B. The live campaign and gameplay are unchanged.
+
 ## 2026-12-03 — Blood Ledger Visual Pilot: clear tabletop
 
 - Remove the Table receipt and relic sprite. A real blood-branch relic temporarily tints only the existing Relics metric; an accepted next card clears it immediately.

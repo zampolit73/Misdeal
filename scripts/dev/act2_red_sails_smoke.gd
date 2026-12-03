@@ -110,6 +110,28 @@ func _run() -> void:
 		await _frames()
 		var battle: Control = route.battle
 		_check(battle.battle_backdrop.texture != null, "correct arena texture available")
+		var backdrop: TextureRect = battle.battle_backdrop
+		if id == rules.MARKET:
+			_check(battle.market_motion_preview and backdrop.material is ShaderMaterial, "market QA starts with animated backdrop")
+			var authored_plate := backdrop.texture
+			var bounds: Rect2 = battle._get_combat_bounds()
+			var screen: Sprite2D = battle.market_screen
+			var screen_pose := screen.transform
+			battle.set_market_motion(false)
+			_check(backdrop.material == null and backdrop.texture == authored_plate, "A/B shows unchanged source market plate")
+			battle.set_market_motion(true)
+			_check(backdrop.material is ShaderMaterial and backdrop.texture == authored_plate, "A/B restores only the market material")
+			_check(battle._get_combat_bounds() == bounds and screen.transform == screen_pose and not screen.use_parent_material, "market floor and wave screen untouched")
+			var time_before: float = battle.market_motion_elapsed
+			battle._advance_market_motion(0.3)
+			_check(battle.market_motion_elapsed > time_before, "market animation clock advances")
+			paused = true
+			time_before = battle.market_motion_elapsed
+			battle._advance_market_motion(0.3)
+			_check(battle.market_motion_elapsed == time_before, "market animation obeys pause")
+			paused = false
+		else:
+			_check(not battle.market_motion_preview, "crossing has no market pilot")
 		for actor in battle.units:
 			if actor.team == 1:
 				for anim in ["idle", "walk", "attack", "hit", "death"]:

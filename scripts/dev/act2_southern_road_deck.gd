@@ -709,6 +709,7 @@ func _open_battle() -> void:
 	state.combat_formation_by_card[id] = variant
 	if id in [RED_RULES.RECEIPT, RED_RULES.MARKET]:
 		battle.set_script(RED_BATTLE)
+		battle.set("market_motion_preview", not campaign_live and id == RED_RULES.MARKET)
 	else:
 		battle.set_script(DECK_BATTLE)
 		battle.set("road_card", route.active)

@@ -218,6 +218,23 @@
   ],
   "new_resources": [
     {
+      "id": "closing-market-motion-pilot",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / original Godot canvas shader",
+      "revision": "Closing Market isolated QA motion v1",
+      "obtained_on": "2026-12-03",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original shader using only the existing registered market painting, no imported code, source images or runtime dependency. Historical source review remains open.",
+      "evidence": "docs/qa/closing_market_motion/README.md",
+      "files": {
+        "shaders/closing_market_pilot.gdshader": "d630c8ba25fbba3152baff87b0d727d853753ae8651380bb35f895767e430c75",
+        "docs/qa/closing_market_motion/closing_market_ab.mp4": "5cfc7fa4cec7c93e7fd7798d026706af9b7d7ebf5e2a1953997178edb6438eba"
+      }
+    },
+    {
       "id": "battle-objective-action-b-reference",
       "status": "verified",
       "origin": "generated",

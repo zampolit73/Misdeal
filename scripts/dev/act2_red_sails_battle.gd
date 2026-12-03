@@ -3,11 +3,16 @@ extends "res://scripts/battle/battle.gd"
 
 const RULES := preload("res://scripts/event/act2_red_sails_rules.gd")
 const BOOK_LIMIT := 9.0
+const MARKET_SHADER := preload("res://shaders/closing_market_pilot.gdshader")
 
 var toll_leader: BattleUnit
 var book_recovered := false
 var objective_caption: Label
 var market_screen: Sprite2D
+var market_motion_preview := false
+var market_motion_elapsed := 0.0
+var _market_wind := 1.0
+var _market_motion_material: ShaderMaterial
 
 func _get_combat_bounds() -> Rect2:
 	# The planks start lower than the market stones in the source paintings.
@@ -28,6 +33,8 @@ func _ready() -> void:
 	_set_enemy_label("ЛЮДИ ПЕРЕПРАВЫ" if is_receipt else "ЛЮДИ РЫНКА")
 	if not is_receipt:
 		_add_market_screen()
+		if market_motion_preview:
+			set_market_motion(true)
 		return
 	for actor in units:
 		if actor.team == 1:
@@ -56,6 +63,46 @@ func _add_market_screen() -> void:
 	market_screen.modulate = Color(0.74, 0.75, 0.76)
 	battle_backdrop.add_child(market_screen)
 
+# QA comparison. The authored wave screen above remains independent because
+# use_parent_material is off; neither this action nor V changes battle rules.
+func set_market_motion(enabled: bool) -> void:
+	if not market_motion_preview or encounter.encounter_id != RULES.MARKET or battle_finished:
+		return
+	if enabled:
+		if _market_motion_material == null:
+			_market_motion_material = ShaderMaterial.new()
+			_market_motion_material.shader = MARKET_SHADER
+			_market_motion_material.set_shader_parameter("source_plate", battle_backdrop.texture)
+		market_motion_elapsed = 0.0
+		_market_wind = 0.38 if combat_live else 1.0
+		_market_motion_material.set_shader_parameter("elapsed", market_motion_elapsed)
+		_market_motion_material.set_shader_parameter("wind_strength", _market_wind)
+		if combat_started:
+			# A/B during an ongoing fight must not reopen the shutters.
+			market_motion_elapsed = 1.5
+			_market_motion_material.set_shader_parameter("elapsed", market_motion_elapsed)
+		battle_backdrop.material = _market_motion_material
+	else:
+		battle_backdrop.material = null
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if market_motion_preview and encounter.encounter_id == RULES.MARKET and not battle_finished \
+			and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
+		set_market_motion(battle_backdrop.material == null)
+		get_viewport().set_input_as_handled()
+
+
+func _advance_market_motion(delta: float) -> void:
+	if _market_motion_material == null or battle_backdrop.material != _market_motion_material or battle_finished or get_tree().paused:
+		return
+	market_motion_elapsed += delta
+	var intensity := 0.38 if combat_started and not wave_intermission else 1.0
+	_market_wind = move_toward(_market_wind, intensity, delta * 1.8)
+	_market_motion_material.set_shader_parameter("elapsed", market_motion_elapsed)
+	_market_motion_material.set_shader_parameter("wind_strength", _market_wind)
+
+
 func _begin_wave_intermission() -> void:
 	super._begin_wave_intermission()
 	if is_instance_valid(market_screen) and wave_intermission:
@@ -64,6 +111,7 @@ func _begin_wave_intermission() -> void:
 
 func _process(delta: float) -> void:
 	super._process(delta)
+	_advance_market_motion(delta)
 	if not is_instance_valid(objective_caption) or not combat_started or battle_finished:
 		return
 	if book_recovered:

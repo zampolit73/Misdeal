@@ -196,7 +196,7 @@ static func _add_road(rows: Array[Dictionary], used: Dictionary) -> void:
 			"act":"II", "road_mode":"offer_card", "road_id":id, "search":id, "isolated":true})
 		if fight:
 			rows.append({"id":"road_battle:"+id, "group":"БОЙ", "title":title+" · расстановка",
-				"desc":"Сразу на настоящую арену: планирование, размещение, бой и результат.", "scene":ROAD_PREVIEW, "prep":"road",
+				"desc":"Пилот анимации заднего плана. V — исходный фон / анимация. Бой и расстановка штатные." if id == "act2_closing_market" else "Сразу на настоящую арену: планирование, размещение, бой и результат.", "scene":ROAD_PREVIEW, "prep":"road",
 				"act":"II", "road_mode":"battle", "road_id":id, "search":id, "isolated":true})
 		else:
 			var variants: Array[Dictionary] = []

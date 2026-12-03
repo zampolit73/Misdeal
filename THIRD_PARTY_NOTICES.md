@@ -1,3 +1,5 @@
+<!-- closing-market-motion-pilot: original shader, no third-party additions; docs/qa/closing_market_motion/README.md -->
+
 # Misdeal — third-party notices (working inventory)
 
 This initial notice consolidates existing documented credits; it is **not**

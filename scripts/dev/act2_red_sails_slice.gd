@@ -153,6 +153,7 @@ func _start_battle() -> void:
 	stage = "red_battle"
 	battle = BATTLE.instantiate() as Control
 	battle.set_script(RED_BATTLE)
+	battle.set("market_motion_preview", card.card_id == RULES.MARKET)
 	battle.set("isolated_encounter_review", true)
 	battle.set("isolated_review_action_label", "ДАЛЬШЕ")
 	battle.connect("isolated_review_finished", _after_red_battle, CONNECT_DEFERRED)
