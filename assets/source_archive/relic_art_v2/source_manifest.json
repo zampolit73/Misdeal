@@ -1,0 +1,334 @@
+{
+  "approved_concept": {
+    "original_file": "exec-5e90896f-e847-4327-9b8d-cd3ae7019421.png",
+    "sha256": "dde2610dff1002f0182190389bf92f1a2351dad1276b077826541744948d7fa8",
+    "review_preview": "approved_c_reference.webp",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "source_sheets": {
+    "approved_c_cutouts": {
+      "original_file": "exec-732b7c84-d3f5-437f-be7c-a97c0293388a.png",
+      "sha256": "d2f6463a3ea102b4526f7a5df0a09e7459abebd5df51aacd292e135204d4d97d",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "preview": "approved_c_cutouts_preview.webp",
+      "ids": [
+        "dead_mans_shield",
+        "broken_crown",
+        "ash_grimoire"
+      ]
+    },
+    "atlas_1": {
+      "original_file": "exec-5c0ac86f-dd60-4ccb-8426-3280a077b8ab.png",
+      "sha256": "5b5cfae31d29426fc945a3cb72f359d41a4ede7d5befcd97d3d4e8e52ad04d07",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "preview": "atlas_1_preview.webp",
+      "ids": [
+        "blind_quiver",
+        "cracked_focus",
+        "sanguine_whetstone",
+        "mourning_knot",
+        "harvest_ring"
+      ]
+    },
+    "atlas_2": {
+      "original_file": "exec-d88edc65-c0ff-4ffa-a625-31d0a26e0c84.png",
+      "sha256": "d77ea7954de3d649ae663bbb49a1a2b2e5a38bf40ec4f33769e2d0da6ea986d5",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "preview": "atlas_2_preview.webp",
+      "ids": [
+        "shieldbond",
+        "hollow_fletching",
+        "watch_bell",
+        "marked_coin",
+        "scar_seal"
+      ]
+    }
+  },
+  "runtime": {
+    "dead_mans_shield": {
+      "sheet": "approved_c_cutouts",
+      "cell_xywh": [
+        0,
+        0,
+        512,
+        1024
+      ],
+      "alpha_trim_bbox": [
+        102,
+        253,
+        434,
+        741
+      ],
+      "runtime_path": "assets/pixel/ui/relic_art_v2/dead_mans_shield.webp",
+      "sha256": "3161c78e56c608bfbccadcb7276770692597f041ed3b0a0af5d60bbec4bf3450",
+      "size": [
+        384,
+        384
+      ]
+    },
+    "broken_crown": {
+      "sheet": "approved_c_cutouts",
+      "cell_xywh": [
+        512,
+        0,
+        512,
+        1024
+      ],
+      "alpha_trim_bbox": [
+        26,
+        358,
+        476,
+        617
+      ],
+      "runtime_path": "assets/pixel/ui/relic_art_v2/broken_crown.webp",
+      "sha256": "b6035286b07adf83287f05629966aaa80efdf0805e1eec22f981d60764b38a4d",
+      "size": [
+        384,
+        384
+      ]
+    },
+    "ash_grimoire": {
+      "sheet": "approved_c_cutouts",
+      "cell_xywh": [
+        1024,
+        0,
+        512,
+        1024
+      ],
+      "alpha_trim_bbox": [
+        49,
+        285,
+        432,
+        712
+      ],
+      "runtime_path": "assets/pixel/ui/relic_art_v2/ash_grimoire.webp",
+      "sha256": "364e4a321b5de12f834265e5d1153c23881774526bc790710fb28d8f30fd0e89",
+      "size": [
+        384,
+        384
+      ]
+    },
+    "blind_quiver": {
+      "sheet": "atlas_1",
+      "cell_xywh": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "alpha_trim_bbox": [
+        174,
+        10,
+        393,
+        498
+      ],
+      "runtime_path": "assets/pixel/ui/relic_art_v2/blind_quiver.webp",
+      "sha256": "4a9b55850d2205449f51dff54c6d144205b5db2dc7c210e330cc36dcb59c9442",
+      "size": [
+        384,
+        384
+      ]
+    },
+    "cracked_focus": {
+      "sheet": "atlas_1",
+      "cell_xywh": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "alpha_trim_bbox": [
+        60,
+        80,
+        450,
+        453
+      ],
+      "runtime_path": "assets/pixel/ui/relic_art_v2/cracked_focus.webp",
+      "sha256": "2e424177c5f3255c6f20adfc16debe3f98e36b63e2012b0e15eaddd2f5b76ff8",
+      "size": [
+        384,
+        384
+      ]
+    },
+    "sanguine_whetstone": {
+      "sheet": "atlas_1",
+      "cell_xywh": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "alpha_trim_bbox": [
+        72,
+        80,
+        460,
+        483
+      ],
+      "runtime_path": "assets/pixel/ui/relic_art_v2/sanguine_whetstone.webp",
+      "sha256": "490f98a3bd1baa0e26312e5e8dfe4123f46afa7a8edcd277c0a11aa15bc149db",
+      "size": [
+        384,
+        384
+      ]
+    },
+    "mourning_knot": {
+      "sheet": "atlas_1",
+      "cell_xywh": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "alpha_trim_bbox": [
+        95,
+        25,
+        463,
+        501
+      ],
+      "runtime_path": "assets/pixel/ui/relic_art_v2/mourning_knot.webp",
+      "sha256": "3f5f8be1cdbc0ba6d435aacb890b28e191ec2e8de5fe11d970df3b5c9c0e4eb5",
+      "size": [
+        384,
+        384
+      ]
+    },
+    "harvest_ring": {
+      "sheet": "atlas_1",
+      "cell_xywh": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "alpha_trim_bbox": [
+        50,
+        66,
+        460,
+        459
+      ],
+      "runtime_path": "assets/pixel/ui/relic_art_v2/harvest_ring.webp",
+      "sha256": "c9d30a3be2dd162548edbcaf5672ba730480c80c33034a4e8cea3dabc2d89de1",
+      "size": [
+        384,
+        384
+      ]
+    },
+    "shieldbond": {
+      "sheet": "atlas_2",
+      "cell_xywh": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "alpha_trim_bbox": [
+        65,
+        47,
+        470,
+        504
+      ],
+      "runtime_path": "assets/pixel/ui/relic_art_v2/shieldbond.webp",
+      "sha256": "11194013d2e1670bf32abe2226a799c4428506357a8fbe7329ac745fdc0b5826",
+      "size": [
+        384,
+        384
+      ]
+    },
+    "hollow_fletching": {
+      "sheet": "atlas_2",
+      "cell_xywh": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "alpha_trim_bbox": [
+        68,
+        24,
+        473,
+        500
+      ],
+      "runtime_path": "assets/pixel/ui/relic_art_v2/hollow_fletching.webp",
+      "sha256": "44bfd8130893d69b9dfea9297d8ec979dbd3e726be3b1c8d3846168aab93f314",
+      "size": [
+        384,
+        384
+      ]
+    },
+    "watch_bell": {
+      "sheet": "atlas_2",
+      "cell_xywh": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "alpha_trim_bbox": [
+        87,
+        20,
+        389,
+        495
+      ],
+      "runtime_path": "assets/pixel/ui/relic_art_v2/watch_bell.webp",
+      "sha256": "7ac0ba9ced7dc2dbb5b4e8216dd44e8d1fd7ef07f05173da6efa34ad24ddbb21",
+      "size": [
+        384,
+        384
+      ]
+    },
+    "marked_coin": {
+      "sheet": "atlas_2",
+      "cell_xywh": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "alpha_trim_bbox": [
+        74,
+        55,
+        470,
+        460
+      ],
+      "runtime_path": "assets/pixel/ui/relic_art_v2/marked_coin.webp",
+      "sha256": "61d1a5b5b95dab42e1607ca0501539780f8f0b5c5b41165d2217869e63ce79cf",
+      "size": [
+        384,
+        384
+      ]
+    },
+    "scar_seal": {
+      "sheet": "atlas_2",
+      "cell_xywh": [
+        512,
+        512,
+        512,
+        512
+      ],
+      "alpha_trim_bbox": [
+        44,
+        30,
+        484,
+        483
+      ],
+      "runtime_path": "assets/pixel/ui/relic_art_v2/scar_seal.webp",
+      "sha256": "3ffe462c202f6ab05fc272b19afe52cb26b12a410bb2f22f378b9c14d26b86d9",
+      "size": [
+        384,
+        384
+      ]
+    }
+  }
+}

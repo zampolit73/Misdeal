@@ -2365,6 +2365,56 @@
         "docs/qa/hero_development_art_v2/native_matrix.webp": "760f19352d660139cc54a5bc2df921efdd6825d16155bc46c8a2d68a991932fb",
         "docs/qa/hero_development_art_v2/reward_major_upgrade.webp": "f469cb2ac717a399f8e1c4fc29ad8a81aa1c73bd46808875c28552ef507afadd"
       }
+    },
+    {
+      "id": "relic-art-v2-c",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation from original project references",
+      "revision": "2026-12-03 selected C, all 13 artifacts",
+      "obtained_on": "2026-12-03",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Owner selected C direction. Existing Misdeal relic atlas and selected generated C board are sole image references; generated alpha sheets and lossless runtime cells documented with original receipt IDs and hashes. No external intake; commercial review of historical project inputs remains open.",
+      "evidence": "assets/source_archive/relic_art_v2/README.md",
+      "files": {
+        "assets/pixel/ui/relic_art_v2/ash_grimoire.webp": "364e4a321b5de12f834265e5d1153c23881774526bc790710fb28d8f30fd0e89",
+        "assets/pixel/ui/relic_art_v2/blind_quiver.webp": "4a9b55850d2205449f51dff54c6d144205b5db2dc7c210e330cc36dcb59c9442",
+        "assets/pixel/ui/relic_art_v2/broken_crown.webp": "b6035286b07adf83287f05629966aaa80efdf0805e1eec22f981d60764b38a4d",
+        "assets/pixel/ui/relic_art_v2/cracked_focus.webp": "2e424177c5f3255c6f20adfc16debe3f98e36b63e2012b0e15eaddd2f5b76ff8",
+        "assets/pixel/ui/relic_art_v2/dead_mans_shield.webp": "3161c78e56c608bfbccadcb7276770692597f041ed3b0a0af5d60bbec4bf3450",
+        "assets/pixel/ui/relic_art_v2/harvest_ring.webp": "c9d30a3be2dd162548edbcaf5672ba730480c80c33034a4e8cea3dabc2d89de1",
+        "assets/pixel/ui/relic_art_v2/hollow_fletching.webp": "44bfd8130893d69b9dfea9297d8ec979dbd3e726be3b1c8d3846168aab93f314",
+        "assets/pixel/ui/relic_art_v2/marked_coin.webp": "61d1a5b5b95dab42e1607ca0501539780f8f0b5c5b41165d2217869e63ce79cf",
+        "assets/pixel/ui/relic_art_v2/mourning_knot.webp": "3f5f8be1cdbc0ba6d435aacb890b28e191ec2e8de5fe11d970df3b5c9c0e4eb5",
+        "assets/pixel/ui/relic_art_v2/sanguine_whetstone.webp": "490f98a3bd1baa0e26312e5e8dfe4123f46afa7a8edcd277c0a11aa15bc149db",
+        "assets/pixel/ui/relic_art_v2/scar_seal.webp": "3ffe462c202f6ab05fc272b19afe52cb26b12a410bb2f22f378b9c14d26b86d9",
+        "assets/pixel/ui/relic_art_v2/shieldbond.webp": "11194013d2e1670bf32abe2226a799c4428506357a8fbe7329ac745fdc0b5826",
+        "assets/pixel/ui/relic_art_v2/watch_bell.webp": "7ac0ba9ced7dc2dbb5b4e8216dd44e8d1fd7ef07f05173da6efa34ad24ddbb21",
+        "assets/source_archive/relic_art_v2/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/relic_art_v2/approved_c_cutouts_preview.webp": "a9f81520e88cac3932d0b8e4d4c01303f4b2d938883687832d2f50608533deed",
+        "assets/source_archive/relic_art_v2/approved_c_reference.webp": "304c359a7608a814027f01a8e09f0ab63384d8f1ce6ac2351eb7f55bc314c968",
+        "assets/source_archive/relic_art_v2/atlas_1_preview.webp": "d3f4d89553b0dcfd1396307358d92aef1780b9a9b04624b3257087de52e0644d",
+        "assets/source_archive/relic_art_v2/atlas_2_preview.webp": "88c35849b22bc9e335868481c942fcd6b0e2f1d873dd314e1b6c137be8c0e3b7",
+        "assets/source_archive/relic_art_v2/source_manifest.json": "fcf6083cec0e13c4dc301f1b4c9768c3188298b99d6a9e722ed412e0621f4b5c"
+      }
+    },
+    {
+      "id": "relic-art-v2-qa-sheet",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / technical alpha composition QA",
+      "revision": "2026-12-03 actual runtime cutout catalog",
+      "obtained_on": "2026-12-03",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "QA-only contact sheet of the new registered project-origin runtime textures composited over neutral swatch; no external intake, not a native screenshot.",
+      "evidence": "docs/qa/relic_art_v2/README.md",
+      "files": {
+        "docs/qa/relic_art_v2/cutout_catalog.webp": "0a7663d230e2897ef1c2e313e37e91576f82eb9b41bf44e373c6b142e69fab87"
+      }
     }
   ],
   "release": {

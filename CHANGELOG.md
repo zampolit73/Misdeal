@@ -1,3 +1,8 @@
+## 2026-12-03 — Relic Art V2 / style C
+
+- Redraw all 13 existing relic icons as individual 384×384 lossless RGBA WebPs, based on the selected C direction. Use the same catalog across rewards, merchant, archive, dossier, events and run summary. Preserve old atlases as fallbacks and all gameplay/data IDs.
+- 434/434 full GUT (101017 assertions); 33/33 targeted (857). QA alpha contact sheet; native visual capture blocked by display initialization, player review and CI pending. New relic designs are the next gameplay task.
+
 ## 2026-12-03 — Hero Development Art V2 / action A
 
 - Replace all nine hero development card illustrations with canonical Misdeal heroes demonstrating unique real skills, in neutral dark backgrounds suitable for both acts. Exact selected A compositions for three; six new matching illustrations. Keep original artwork as fallback.

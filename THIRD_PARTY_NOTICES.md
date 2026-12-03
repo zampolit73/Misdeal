@@ -257,3 +257,11 @@ QA-only framebuffer exports from production Misdeal scenes (Godot 4.7.2). [C 1.6
 ## Hero Development Art V2 native QA — hero-development-art-v2-native-qa
 
 QA-only framebuffer exports from Godot 4.7.2, four production scene states. [Native captures and reproduction](docs/qa/hero_development_art_v2/README.md). Project-origin; no external intake.
+
+## Relic Art V2 — relic-art-v2-c
+
+Original project image generation in approved C style from Misdeal's canonical relic atlas only; 13 high-resolution transparent runtime relic icons, [source briefs and provenance](assets/source_archive/relic_art_v2/README.md). PROJECT-ORIGIN; development-use review, commercial release rights audit remains separate.
+
+## Relic V2 cutout QA — relic-art-v2-qa-sheet
+
+Technical contact sheet from the real project runtime textures; [review](docs/qa/relic_art_v2/README.md). PROJECT-ORIGIN, not an engine framebuffer.

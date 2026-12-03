@@ -1,3 +1,7 @@
+## Relic Art V2 · C (3 December 2026)
+
+13 individual lossless RGBA WebPs (384×384) in `assets/pixel/ui/relic_art_v2/`, owner-selected C, internal original item atlas and selected C reference only. Both artifact catalog interfaces prefer V2, preserve previous atlas fallback. Source review previews and exact original receipt/hash/cell bounds in [manifest](../assets/source_archive/relic_art_v2/README.md); registry `relic-art-v2-c`, `relic-art-v2-qa-sheet`. Native review blocked; contact sheet is a technical composition not framebuffer. Commercial rights gate open.
+
 ## Hero Development Art V2 · A (3 December 2026)
 
 Nine original project-reference generated 608×388 lossless RGB WebPs under `assets/pixel/card_unification_v1/upgrade_v2/`; three selected neutral A crops and six additional skill illustrations. Authoring references are canonical `class_select/v7` only plus selected A tiles; no external intake. [Source manifest and prompts](../assets/source_archive/hero_development_art_v2/README.md), registry `hero-development-art-v2-a`. New shared override before original three and legacy atlas; no gameplay/geometry/other art changes. Review derivatives source-only .gdignore; original PNG receipt names/hashes recorded. Commercial release rights gate remains open.

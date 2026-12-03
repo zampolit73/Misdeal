@@ -1,3 +1,7 @@
+## Relic Art V2 · C (3 December 2026)
+
+Use isolated 384×384 alpha WebP, maximum visible dimension 344 px, recognizable physical silhouette, worn medieval materials, warm upper-left light; only localized cursed accents, never a baked background or generic neon aura. Render the same canonical icon in all presentation surfaces, retain layout/unknown mystery/real data. [Art QA](qa/relic_art_v2/README.md).
+
 ## Hero Development Art V2 · A (3 December 2026)
 
 Use the canonical class portraits for recognizable hero identities: blue cloak/bronze-trimmed steel/cross shield for knight, olive hood/leather/longbow for ranger, purple/gold hood, gray beard and violet crystal staff for mage. One distinguishable physical action per real skill. Neutral diffuse charcoal / earthy smoke, restrained warm rim light, no identifiable castle, moon, chapter/faction scenery. Landscape 608×388 full bleed, only existing native art window and original live text; each upgrade has a unique texture. Preserve the C 1.7 physical behavior and all gameplay. [Series brief and provenance](../assets/source_archive/hero_development_art_v2/README.md).

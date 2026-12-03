@@ -29,7 +29,7 @@ func _run() -> void:
 	if args.size() == 3:
 		kinds.append_array(["table_hover_tilt", "table_press", "class_knight_lift",
 			"event_blood_ledger_lift", "reward_major_upgrade_lift", "reward_elite_artifact_lift",
-			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_event_lift"])
+			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_event_lift", "archive_reliquary_full", "camp_merchant_relics"])
 	for kind in kinds:
 		if args.size() == 3 and kind not in args[2].split(","):
 			continue
@@ -60,7 +60,22 @@ func _fixture(kind: String) -> void:
 	if kind == "battle_duo":
 		state.call("recruit_companion", "ranger", "native visual QA")
 	var path := "table/table.tscn"
-	if kind == "reader": path = "table/card_lore_inspect.tscn"
+	if kind == "archive_reliquary_full":
+		path = "archive/wizard_archive.tscn"
+		var archive = load("res://scripts/core/wizard_archive.gd")
+		var profile = archive.new()
+		for id: String in state.ARTIFACT_PATHS:
+			profile.relics[id] = true
+		archive.shared = profile
+	elif kind == "camp_merchant_relics":
+		state.call("recruit_companion", "ranger", "native visual QA")
+		state.call("recruit_companion", "mage", "native visual QA")
+		state.set("cards_resolved", 8)
+		state.set("resolved_card_ids", COMPLETED.slice(0, 8))
+		state.set("gold", 100)
+		var stops := preload("res://scripts/core/run_camp_stops.gd")
+		state.set("camp_stop", stops.open(state, 8))
+	elif kind == "reader": path = "table/card_lore_inspect.tscn"
 	elif kind.begins_with("act2_"): path = "dev/act2_southern_road_deck.tscn"
 	elif kind == "main": path = "main/main.tscn"
 	elif kind.begins_with("intro_"): path = "intro/intro.tscn"
@@ -146,7 +161,10 @@ func _fixture(kind: String) -> void:
 	root.add_child(scene)
 	current_scene = scene
 	await create_timer(0.8).timeout
-	if kind == "reader":
+	if kind == "archive_reliquary_full":
+		var reliquary: Control = scene._reliquary
+		reliquary._buttons[reliquary._ids.find("ash_grimoire")].pressed.emit()
+	elif kind == "reader":
 		scene.call("present", "МОГИЛЬНЫЙ ЗВОН", "БОЙ", "Звонарь исцеляет нежить. Проверка полного описания карты.",
 			preload("res://scripts/ui/card_art_catalog.gd").get_run_card_texture("grave_bell"))
 	elif kind.begins_with("act2_"):

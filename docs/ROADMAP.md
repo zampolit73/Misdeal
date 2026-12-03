@@ -1,3 +1,11 @@
+## Relic System 2.0
+
+- [x] C approved; redraw all 13 canonical relics at higher detail, shared art catalog and source provenance.
+- [x] Import, full GUT 434/434, targeted 33/33, alpha QA sheet.
+- [ ] Native visual/user acceptance in F6, CI (display unavailable locally).
+- [ ] Discuss 12 distinct relic effects (13→25, later 35–40 only if warranted); preserve current effects, avoid acquisition duplicates and excessive power stacking.
+- [ ] Extend reliquary beyond 13 authored niches, acquisition/merchant/reward/save regression, playtest. Rarity differentiation is proposed, not approved.
+
 ## Hero Development Art V2 · A
 
 - [x] Согласовать канонические герои, боевой приём и нейтральный фон I/II (A).

@@ -21,9 +21,32 @@ const ARTIFACT_INDEX := {
 	"broken_crown": 3,
 }
 
+# Relic Art V2: one canonical, high-resolution alpha icon for each known ID.
+# Both old entry points share this source. The original atlases stay as fallbacks.
+const RELIC_V2_ROOT := "res://assets/pixel/ui/relic_art_v2/"
+const RELIC_V2_SIZE := Vector2i(384, 384)
+static var _v2_textures: Dictionary = {}
 static var _sheet_texture: Texture2D
 
+
+static func _get_v2_texture(artifact_id: String) -> Texture2D:
+	if artifact_id not in RELIQUARY_IDS and not ARTIFACT_INDEX.has(artifact_id):
+		return null
+	if _v2_textures.has(artifact_id):
+		return _v2_textures[artifact_id] as Texture2D
+	var path := RELIC_V2_ROOT + artifact_id + ".webp"
+	if not ResourceLoader.exists(path, "Texture2D"):
+		return null
+	var texture := load(path) as Texture2D
+	if texture == null or texture.get_size() != Vector2(RELIC_V2_SIZE):
+		return null
+	_v2_textures[artifact_id] = texture
+	return texture
+
 static func get_reliquary_texture(artifact_id: String) -> Texture2D:
+	var current := _get_v2_texture(artifact_id)
+	if current != null:
+		return current
 	var index := RELIQUARY_IDS.find(artifact_id)
 	if index == -1:
 		var legacy_index := int(ARTIFACT_INDEX.get(artifact_id, -1))
@@ -40,8 +63,11 @@ static func _reliquary_cell(sheet: Texture2D, column: int, row: int) -> AtlasTex
 
 
 static func get_texture(artifact_id: String) -> Texture2D:
+	var current := _get_v2_texture(artifact_id)
+	if current != null:
+		return current
 	if not ARTIFACT_INDEX.has(artifact_id):
-		return null
+		return get_reliquary_texture(artifact_id)
 	var sheet := _get_sheet_texture()
 	if sheet == null:
 		return null

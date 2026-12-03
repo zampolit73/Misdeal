@@ -114,3 +114,43 @@ func test_empty_profile_and_return_to_table() -> void:
 	event.pressed = true
 	screen._unhandled_key_input(event)
 	assert_true(screen.is_queued_for_deletion())
+
+
+func test_all_thirteen_relics_share_unique_alpha_v2_art() -> void:
+	var art := preload("res://scripts/ui/artifact_art_catalog.gd")
+	var paths: Dictionary = {}
+	for id: String in RunState.ARTIFACT_PATHS:
+		var picture := art.get_reliquary_texture(id)
+		assert_not_null(picture, id)
+		if picture == null:
+			continue
+		assert_eq(picture.get_size(), Vector2(384, 384), "V2 silhouette: " + id)
+		assert_eq(picture, art.get_texture(id), "Every surface shares the canonical icon")
+		var image := picture.get_image()
+		assert_true(image.detect_alpha() != Image.ALPHA_NONE, "Alpha: " + id)
+		assert_eq(image.get_pixel(0, 0).a, 0.0, "Transparent corner: " + id)
+		assert_eq(image.get_pixel(383, 383).a, 0.0)
+		assert_true(image.get_used_rect().size.x > 90 and image.get_used_rect().size.y > 90)
+		assert_true(image.get_used_rect().size.x <= 344 and image.get_used_rect().size.y <= 344)
+		var expected_path := art.RELIC_V2_ROOT + id + ".webp"
+		assert_eq(picture.resource_path, expected_path)
+		var digest := FileAccess.get_sha256(expected_path)
+		assert_false(paths.has(digest), "Unique asset per ID")
+		paths[digest] = true
+	assert_eq(paths.size(), 13)
+	assert_null(art.get_reliquary_texture("invalid_relic"))
+	assert_null(art.get_texture("invalid_relic"))
+
+
+func test_full_reliquary_displays_real_art_and_keeps_discovery_state() -> void:
+	for id: String in RunState.ARTIFACT_PATHS:
+		profile.relics[id] = true
+	var screen := _open()
+	var relic: Control = screen._reliquary
+	assert_eq(relic._count.text, "Найдено 13 / 13")
+	for index in range(relic._ids.size()):
+		relic._buttons[index].pressed.emit()
+		assert_eq(relic._title.text, RunState.get_artifact(relic._ids[index]).title)
+		assert_not_null(relic._portrait.texture)
+		assert_eq(relic._status.text, "НАЙДЕНО")
+	assert_eq(profile.relics.size(), 13)
