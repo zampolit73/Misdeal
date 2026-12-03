@@ -2496,6 +2496,40 @@
       "files": {
         "docs/qa/relic_expansion_v1/cutout_catalog.webp": "bd188c0150051c09df6304e1b862538e89d533e92f961033adadf13d9937a399"
       }
+    },
+    {
+      "id": "art-correction-8-lab-arena-candidate",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and technical WebP export",
+      "revision": "2026-12-03 Art Correction 8.0 (QA candidate B)",
+      "obtained_on": "2026-12-03",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Project-origin generation from the exact existing crypt and D152 card at 9ecdc104; original generated source, prompt, inputs and technical export retained. No external source art supplied. QA only, not production-approved; legacy source and tool rights and release gate remain open.",
+      "evidence": "assets/source_archive/art_correction_8/README.md",
+      "files": {
+        "assets/source_archive/art_correction_8/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/art_correction_8/laboratory_candidate.png": "787faba99ad3329897447bd2c363ae76be9b735baf8e76e255e4902e38bb6e9d",
+        "assets/pixel/battle/arenas/qa_art_correction_8/defiled_laboratory.webp": "d8549098130388a1531b39257b509a9464c160f93d62abf5af5ddd6accb3b6f7"
+      }
+    },
+    {
+      "id": "art-correction-8-source-comparison-qa",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / DARK FORGE visual review",
+      "revision": "2026-12-03 Art Correction 8.0 source comparison",
+      "obtained_on": "2026-12-03",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "QA-only contact sheet of the exact repository baseline bridge atlas and approved event sources, no new visual ingredients. Lost Purse is the raw D343 source (runtime additionally retains established grade). Not a native screenshot. Source rights review remains open.",
+      "evidence": "docs/qa/anti_slop_art_correction/README.md",
+      "files": {
+        "docs/qa/anti_slop_art_correction/choice_source_compare.jpg": "d3259633a763126b8f6236c86269f6705a18a9afd8a3dd00e5f67225ee1204eb"
+      }
     }
   ],
   "release": {

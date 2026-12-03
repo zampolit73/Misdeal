@@ -1,12 +1,16 @@
 # Misdeal — next session
 
-**Next work: resolve Art 7.0 contextual action / arena gaps, plus human F5 and dynamic checks.** Update from `main`, use Godot 4.7.x and record the revision and seed. Start with [Project State](PROJECT_STATE.md) and [Roadmap](ROADMAP.md).
+**Next work: check Art Correction 8.0 in native F6, decide on laboratory candidate B, then continue P2 art/identity and human F5/dynamic checks.** Update from `main`, use Godot 4.7.x and record the revision and seed. Start with [Project State](PROJECT_STATE.md) and [Roadmap](ROADMAP.md).
 
 CI Optimization 1.0 documented the developer inventory and consolidated Godot installation. Smart QA still runs the same GUT, smoke, capture and provenance checks for runtime changes. Travel Batch 03 and Court are separate triage work. Demo Readiness 6.0 resolved the reproduced Act II save-smoke assertion `no relic preserves HP price` as a fixture bug; verify future CI on the actual revision. Check the recorded runs before diagnosing CI or proposing further consolidation. [CI baseline and verification](CI_AUTOMATION.md).
 
+## Art Correction 8.0 follow-up
+
+Six Act I decision texture mappings that incorrectly used Rattling Bridge now show existing event-specific details (Ash Rest recruitment, Lost Purse greedy, Chained Prisoner abandon, Wizard Tithe refusal). Bridge art remains exclusive to its own event. No new card images or gameplay changes. The new laboratory plate is **QA-only**, not applied to the live encounter; F6 QA Hub search `art8` / «ОСКВЕРНЁННАЯ ЛАБОРАТОРИЯ · ART 8.0 (QA)», G switches original crypt A and candidate B in the same battle, F9 repeats. Check cohort scale and acid telegraphs before visual approval or production promotion. The normal route still uses A; no crypt mask applied to B. Full GUT 469/469; full QA Hub route smoke 1442/1442 (Act I-only 360/360). Native visual verification is open. Next P2: Knight development identity, legacy small sources, high-value arena dressing; complete missing Travel and dynamic review separately. [Evidence and exact route](qa/anti_slop_art_correction/README.md).
+
 ## Art & Visual Consistency 7.0 follow-up
 
-Native catalog and checkpoint coverage: 92 run cards, 63 II choices, 172 I display samples across party variants, 25 relics, nine development cards, six reward images, 44 battle routes, 39 roles ×25 cels (36 spawned, three catalog only), 44/48 Travel stills. Fixed empty-cache/development fallback UV regions, gold-only reward copy, and achievement toast deferral over events and table modal. GUT 464/464. P1 remaining: Ash Rest recruitment and other bridge illustrations used out of context; Defiled Laboratory uses same crypt arena as Bone Patrol/Crypt Guard. Prefer approved assets, no blanket regeneration. See [report and capture tools](qa/anti_slop_art_consistency/README.md). Motion quality and entire game rating not established by this pass.
+Native catalog and checkpoint coverage: 92 run cards, 63 II choices, 172 I display samples across party variants, 25 relics, nine development cards, six reward images, 44 battle routes, 39 roles ×25 cels (36 spawned, three catalog only), 44/48 Travel stills. Fixed empty-cache/development fallback UV regions, gold-only reward copy, and achievement toast deferral over events and table modal. GUT 464/464. P1 from this pass: Ash Rest recruitment and other bridge illustrations used out of context (bindings corrected in 8.0); Defiled Laboratory uses same crypt arena as Bone Patrol/Crypt Guard (8.0 B remains QA only). Prefer approved assets, no blanket regeneration. See [report and capture tools](qa/anti_slop_art_consistency/README.md). Motion quality and entire game rating not established by this pass.
 
 ## Demo Readiness 6.0 follow-up
 

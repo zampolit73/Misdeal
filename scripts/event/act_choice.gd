@@ -244,9 +244,9 @@ func _apply_approved_choice_art() -> void:
 			buttons,
 			arts,
 			[
-				APPROVED_EVENT_CHOICE_ART.get_action_texture("rescue"),
-				APPROVED_EVENT_CHOICE_ART.get_action_texture("bag"),
-				APPROVED_EVENT_CHOICE_ART.get_action_texture("leave"),
+				APPROVED_EVENT_CHOICE_ART.get_contextual_action_texture("ash_rest", "recruit"),
+				APPROVED_EVENT_CHOICE_ART.get_contextual_action_texture("ash_rest", "loot"),
+				APPROVED_EVENT_CHOICE_ART.get_contextual_action_texture("ash_rest", "abandon"),
 			]
 		)
 		return
@@ -269,7 +269,7 @@ func _apply_approved_choice_art() -> void:
 			arts,
 			[
 				APPROVED_EVENT_CHOICE_ART.get_action_texture("coins"),
-				APPROVED_EVENT_CHOICE_ART.get_action_texture("bag"),
+				APPROVED_EVENT_CHOICE_ART.get_contextual_action_texture("lost_purse", "greedy"),
 				APPROVED_EVENT_CHOICE_ART.get_action_texture("loot_body"),
 			]
 		)
@@ -294,7 +294,7 @@ func _apply_approved_choice_art() -> void:
 			[
 				APPROVED_EVENT_CHOICE_ART.get_action_texture("coins"),
 				APPROVED_EVENT_CHOICE_ART.get_action_texture("blood"),
-				APPROVED_EVENT_CHOICE_ART.get_action_texture("leave"),
+				APPROVED_EVENT_CHOICE_ART.get_contextual_action_texture("wizard_tithe", "refuse"),
 			]
 		)
 		return

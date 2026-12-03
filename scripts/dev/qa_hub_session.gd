@@ -256,6 +256,16 @@ func _after_launch(action: String, serial: int) -> void:
 	var scene := get_tree().current_scene
 	if serial!=launch_serial or not is_instance_valid(scene) or scene.scene_file_path != last_entry.scene:
 		return
+	if action == "lab_arena_art":
+		var preview := load("res://scripts/dev/lab_arena_art_preview.gd").new() as Node
+		preview.name = "LabArenaArtPreview"
+		if preview.setup(scene):
+			scene.add_child(preview)
+		else:
+			preview.free()
+			error_message = "Не удалось загрузить кандидат оформления лаборатории."
+			push_warning(error_message)
+		return
 	if action in ["road_landing","road_last_deal"]:
 		scene.route_seed=int(last_options.get("seed",713))
 		scene.comic.playing=false

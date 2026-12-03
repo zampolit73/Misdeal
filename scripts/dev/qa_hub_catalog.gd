@@ -112,6 +112,7 @@ static func entries() -> Array[Dictionary]:
 		if card==null: continue
 		var battle: bool=card.resolution_type=="combat"
 		rows.append({"id":"card:"+str(id),"group":"БОЙ" if battle else "СОБЫТИЯ","title":str(card.title),"scene":"res://scenes/battle/battle.tscn" if battle else str(card.target_path),"desc":str(card.card_text)+(" · Читаемость боя: V включает/выключает пилот." if id == "last_bell" else ""), "prep":"card","card_id":str(id),"search":str(id)+" "+str(card.type_label), "combat_readability":id == "last_bell"})
+	rows.append({"id":"art8:lab_arena","group":"БОЙ","title":"ОСКВЕРНЁННАЯ ЛАБОРАТОРИЯ · ART 8.0 (QA)","scene":"res://scenes/battle/battle.tscn","desc":"Кандидат B в настоящем бою. G — сравнить с исходной криптой A; F9 — повтор. Только QA.","prep":"card","card_id":"defiled_laboratory","search":"defiled_laboratory lab arena art correction","post":"lab_arena_art"})
 	# Assign the original curated routes before adding the second act.
 	for row in rows:
 		row["act"] = "I"

@@ -1,5 +1,11 @@
 # Misdeal — changelog
 
+## Art Correction 8.0 · 2026-12-03
+
+- Correct six Act I decision-art mappings that showed bridge imagery in unrelated scenes; reuse D342/D343/D345 and existing Wizard Tithe refusal outcome. Restrict bridge texture to bridge-specific use. Original cards, costs, mechanics and II untouched.
+- Add original Defiled Laboratory backdrop candidate B to a dedicated F6 actual-battle route, G compares crypt A and B; disable mismatched crypt animated mask on B, restore on A. Candidate remains QA only.
+- Record source, prompt, registry hashes and source comparison; GUT 469/469, full QA Hub route smoke 1442/1442 (Act I-only 360/360). [Evidence and limits](docs/qa/anti_slop_art_correction/README.md).
+
 ## Art & Visual Consistency 7.0 · 2026-12-03
 
 - Review active native card/choice/relic/development catalogs and 44 battle routes, 39 ×25 pose cels and 44 Travel stills; document actual coverage and P1–P3 queue.

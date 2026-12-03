@@ -273,3 +273,7 @@ Technical contact sheet from the real project runtime textures; [review](docs/qa
 ## Relic expansion V1 — relic-expansion-v1 / relic-expansion-v1-qa
 
 Twelve generated project-origin cutouts in approved C style, lossless WebP 384×384. Source and receipt hashes: [record](assets/source_archive/relic_expansion_v1/README.md); [technical catalog](docs/qa/relic_expansion_v1/README.md). No external intake; commercial release review remains open.
+
+## Project-origin Lab arena candidate
+
+`art-correction-8-lab-arena-candidate`: Misdeal project / ChatGPT image generation, 2026-12-03. Project-only crypt and D152 approved card references, no external visual ingredients supplied. [Source, prompt and conversion](assets/source_archive/art_correction_8/README.md). QA comparison only; not a commercial clearance or production art approval.

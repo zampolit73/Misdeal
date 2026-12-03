@@ -1,0 +1,115 @@
+extends GutTest
+
+const ACT := preload("res://scenes/event/act_choice.tscn")
+const ART := preload("res://scripts/ui/approved_event_choice_art.gd")
+const CATALOG := preload("res://scripts/ui/card_art_catalog.gd")
+
+func after_each() -> void:
+	RunState.reset_run()
+
+func _event(card: String, protagonist: String) -> Control:
+	RunState.reset_run()
+	RunState.choose_protagonist(protagonist)
+	RunState.active_card_id = card
+	RunState.gold = 200
+	var view := ACT.instantiate() as Control
+	add_child_autofree(view)
+	return view
+
+func _assert_context(view: Control, button: String, action_copy: String, source: Texture2D, region: Rect2) -> void:
+	var target := view.get_node("Panel/Choices/" + button) as Button
+	var art := target.get_node("ChoiceArt") as TextureRect
+	assert_true(art.visible, button)
+	assert_string_contains(String(target.get_node("Copy/Action").text).to_upper(), action_copy)
+	assert_is(art.texture, AtlasTexture)
+	var detail := art.texture as AtlasTexture
+	if detail == null:
+		return
+	assert_eq(detail.region, region)
+	assert_true(detail.filter_clip)
+	assert_eq(detail.atlas.get_image().get_data(), source.get_image().get_data(), "Uses source from the same event")
+	for i in range(3):
+		assert_ne(detail.atlas, (ART.get_rattling_bridge_texture(i) as AtlasTexture).atlas)
+
+func test_ash_rest_recruitment_uses_camp_supplies_and_horizon() -> void:
+	for protagonist in ["knight", "mage"]:
+		var view := _event("ash_rest", protagonist)
+		var source := CATALOG.get_run_card_texture("ash_rest")
+		_assert_context(view, "ChoiceA", "ПОЗВАТЬ", source, Rect2(35, 74, 384, 160))
+		_assert_context(view, "ChoiceB", "ЗАБРАТЬ", source, Rect2(0, 126, 216, 90))
+		_assert_context(view, "ChoiceC", "УЙТИ", source, Rect2(160, 0, 288, 120))
+		assert_false(view.choice_a.disabled)
+		assert_false(view.choice_b.disabled)
+		assert_false(view.choice_c.disabled)
+		assert_eq(RunState.gold, 200)
+		assert_false(RunState.is_role_in_party("ranger"))
+		view.free()
+
+func test_prisoner_abandon_and_purse_greedy_use_own_approved_scene() -> void:
+	var prisoner := _event("chained_prisoner", "ranger")
+	_assert_context(prisoner, "ChoiceC", "ОСТАВИТЬ", CATALOG.get_run_card_texture("chained_prisoner"), Rect2(0, 48, 384, 160))
+	assert_false(RunState.is_role_in_party("knight"))
+	prisoner.free()
+	var purse := _event("lost_purse", "knight")
+	_assert_context(purse, "ChoiceB", "ГЛУБЖЕ", CATALOG.get_run_card_texture("lost_purse"), Rect2(0, 114, 384, 160))
+	assert_false(purse.choice_b.disabled)
+	assert_eq(RunState.gold, 200)
+	purse.free()
+
+func test_tithe_refusal_uses_the_actual_tipped_chalice() -> void:
+	var view := _event("wizard_tithe", "mage")
+	var image := Image.new()
+	assert_eq(image.load_png_from_buffer(FileAccess.get_file_as_bytes(ART.TITHE_REFUSAL_PATH)), OK)
+	_assert_context(view, "ChoiceC", "ОТКАЗАТЬ", ImageTexture.create_from_image(image), Rect2(256, 200, 768, 320))
+	assert_false(view.choice_c.disabled)
+	assert_eq(RunState.gold, 200)
+
+func test_bridge_cells_remain_exclusive_to_the_bridge() -> void:
+	for protagonist in ["knight", "ranger"]:
+		var view := _event("rattling_bridge", protagonist)
+		for i in range(3):
+			var actual := view.get_node("Panel/Choices/Choice" + ["A", "B", "C"][i] + "/ChoiceArt").texture as AtlasTexture
+			var expected := ART.get_rattling_bridge_texture(i) as AtlasTexture
+			assert_not_null(actual)
+			assert_eq(actual.region, expected.region)
+			assert_eq(actual.atlas, expected.atlas)
+		view.free()
+
+func test_lab_candidate_is_qa_only_reversible_and_keeps_real_battle_state() -> void:
+	var catalog := load("res://scripts/dev/qa_hub_catalog.gd") as Script
+	var routes: Array = catalog.entries()
+	var matches := routes.filter(func(row): return row.id == "art8:lab_arena")
+	assert_eq(matches.size(), 1)
+	assert_eq(matches[0].post, "lab_arena_art")
+	var live_routes := routes.filter(func(row): return row.id == "card:defiled_laboratory")
+	assert_eq(live_routes.size(), 1)
+	assert_false(live_routes[0].has("post"), "Normal route keeps A")
+	RunState.reset_run()
+	RunState.choose_protagonist("knight")
+	RunState.recruit_companion("ranger", "QA")
+	RunState.active_card_id = "defiled_laboratory"
+	RunState.select_encounter("res://resources/encounters/defiled_laboratory.tres")
+	var battle := load("res://scenes/battle/battle.tscn").instantiate() as Control
+	add_child_autofree(battle)
+	var backdrop: TextureRect = battle.battle_backdrop
+	var original: Texture2D = backdrop.texture
+	assert_eq(battle.encounter.arena_id, "crypt")
+	assert_not_null(original)
+	var positions: Array = battle.units.map(func(unit): return unit.global_position)
+	var hp: Array = battle.units.map(func(unit): return unit.hp)
+	var enabled: bool = backdrop.living_enabled
+	var preview := load("res://scripts/dev/lab_arena_art_preview.gd").new() as Node
+	add_child_autofree(preview)
+	assert_true(preview.setup(battle))
+	assert_true(preview.showing_candidate)
+	assert_eq(backdrop.texture.get_size(), Vector2(1280, 720))
+	assert_ne(backdrop.texture.get_image().get_data(), original.get_image().get_data())
+	assert_false(backdrop.living_enabled)
+	assert_null(backdrop.material)
+	preview.set_candidate(false)
+	assert_eq(backdrop.texture, original)
+	assert_eq(backdrop.living_enabled, enabled)
+	assert_eq(battle.encounter.arena_id, "crypt")
+	assert_eq(battle.units.map(func(unit): return unit.global_position), positions)
+	assert_eq(battle.units.map(func(unit): return unit.hp), hp)
+	assert_eq(RunState.active_card_id, "defiled_laboratory")

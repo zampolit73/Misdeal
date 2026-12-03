@@ -133,7 +133,23 @@ func _run() -> void:
 			if launch.has("variants"): launch.variant=launch.variants.back().value
 			var scene := await _open(session,launch,trio)
 			if scene==null: continue
-			if entry.prep=="card":
+			if entry.id == "art8:lab_arena":
+				var preview := scene.get_node_or_null("LabArenaArtPreview")
+				_check(state.active_card_id == "defiled_laboratory" and is_instance_valid(preview), "Lab candidate mounts in actual D152 battle")
+				if is_instance_valid(preview):
+					_check(preview.showing_candidate and scene.battle_backdrop.texture == preview.candidate, "Lab QA starts with B")
+					var before: Dictionary = SAVE.new().snapshot(state).state
+					var key := InputEventKey.new()
+					key.keycode = KEY_G
+					key.pressed = true
+					root.push_input(key)
+					await process_frame
+					_check(not preview.showing_candidate and scene.battle_backdrop.texture == preview.original, "G restores A")
+					root.push_input(key)
+					await process_frame
+					_check(preview.showing_candidate and scene.battle_backdrop.texture == preview.candidate, "G reopens B")
+					_check(SAVE.new().snapshot(state).state == before, "Lab A/B does not mutate RunState")
+			elif entry.prep=="card":
 				_check(state.active_card_id==entry.card_id,"Act I active card "+entry.card_id)
 				act1_cards+=1
 			elif entry.has("variants"):

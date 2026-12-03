@@ -1,6 +1,25 @@
 class_name ApprovedEventChoiceArt
 extends RefCounted
 
+const CARD_CATALOG := preload("res://scripts/ui/card_art_catalog.gd")
+# Deliberate detail windows in the 448×274 approved run paintings. These are
+# event-specific reuse, not new paintings or generic rescue/loot/leave motifs.
+const CONTEXT_REGIONS := {
+	"ash_rest": {
+		"recruit": Rect2(35, 74, 384, 160), # the invitation at the lit campfire
+		"loot": Rect2(0, 126, 216, 90), # the bedroll and equipment
+		"abandon": Rect2(160, 0, 288, 120), # the open road / distant horizon
+	},
+	"lost_purse": {
+		"greedy": Rect2(0, 114, 384, 160), # coins beneath the dead hand
+	},
+	"chained_prisoner": {
+		"abandon": Rect2(0, 48, 384, 160), # the prisoner still behind bars
+	},
+}
+const TITHE_REFUSAL_PATH := "res://assets/pixel/travel/batch_02/wizard_tithe/outcomes/refuse/final.png"
+const TITHE_REFUSAL_REGION := Rect2(256, 200, 768, 320)
+
 const LEGACY_ATLAS_PATH := "res://assets/pixel/ui/approved_event_choice_polish/event_choice_atlas.bin"
 const LEGACY_CELL_SIZE := Vector2i(384, 160)
 const LEGACY_SHEET_SIZE := Vector2i(1152, 320)
@@ -37,6 +56,35 @@ const ROW_BLACK_ALTAR_RECRUITMENT := 3
 static var _legacy_sheet_texture: Texture2D
 static var _approved_sheet_texture: Texture2D
 static var _rattling_bridge_texture: Texture2D
+static var _tithe_refusal_texture: Texture2D
+
+
+static func get_contextual_action_texture(event_id: String, action: String) -> Texture2D:
+	# If a source is missing/changed, retain the event's own context rather
+	# than silently substituting an unrelated scene or a blank card.
+	var context := CARD_CATALOG.get_run_card_texture(event_id)
+	if event_id == "wizard_tithe" and action == "refuse":
+		if _tithe_refusal_texture == null:
+			var image := Image.new()
+			if image.load_png_from_buffer(FileAccess.get_file_as_bytes(TITHE_REFUSAL_PATH)) == OK:
+				_tithe_refusal_texture = ImageTexture.create_from_image(image)
+		if _tithe_refusal_texture != null:
+			return _context_region(_tithe_refusal_texture, TITHE_REFUSAL_REGION)
+		return context
+	var entries: Dictionary = CONTEXT_REGIONS.get(event_id, {})
+	if context != null and context.get_size() == Vector2(448, 274) and entries.has(action):
+		return _context_region(context, entries[action])
+	return context
+
+
+static func _context_region(source: Texture2D, region: Rect2) -> Texture2D:
+	if not Rect2(Vector2.ZERO, source.get_size()).encloses(region):
+		return source
+	var atlas := AtlasTexture.new()
+	atlas.atlas = source
+	atlas.region = region
+	atlas.filter_clip = true
+	return atlas
 
 
 static func get_rattling_bridge_texture(index: int) -> Texture2D:
@@ -103,7 +151,7 @@ static func get_chained_prisoner_recruitment_texture(index: int) -> Texture2D:
 		1:
 			return _get_legacy_cell(5) # search / loot
 		2:
-			return get_rattling_bridge_texture(2) # walk away
+			return get_contextual_action_texture("chained_prisoner", "abandon")
 		_:
 			return null
 
@@ -128,12 +176,6 @@ static func get_action_texture(action: String) -> Texture2D:
 			return preload("res://assets/pixel/ui/approved_event_choice_polish/final_audit_v1/wounded_knight.webp")
 		"burning_card":
 			return preload("res://assets/pixel/ui/approved_event_choice_polish/final_audit_v1/burning_card.webp")
-		"rescue":
-			return get_rattling_bridge_texture(0)
-		"bag":
-			return get_rattling_bridge_texture(1)
-		"leave":
-			return get_rattling_bridge_texture(2)
 		"whisper":
 			return _get_legacy_cell(0)
 		"coins":
