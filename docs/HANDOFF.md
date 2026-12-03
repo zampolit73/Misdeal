@@ -4,6 +4,10 @@
 
 CI Optimization 1.0 documented the developer inventory and consolidated Godot installation. Smart QA still runs the same GUT, smoke, capture and provenance checks for runtime changes. Travel Batch 03, Court and the reproduced Act II save-smoke assertion `no relic preserves HP price` are separate triage work. Check the recorded runs before diagnosing CI or proposing further consolidation. [CI baseline and verification](CI_AUTOMATION.md).
 
+## Combat Animation & Impact 3.0 follow-up
+
+Native F6: inspect Last Bell, Two Uniforms, Bone Warden and Gart at 1×. Damage/healing/status numbers now prefer nearby free lanes, avoid persistent HP/name captions, remain stable in a clear lane and have a dark outline. One transient collision remains in the four-route sample; check target association during clusters on native/small windows. Confirm no false wound reaction at zero loss. Existing approved assets and QA-only melee variants unchanged. The next visual task is a separate contact/weapon/footfall review with real motion and audio (no automatic F6 promotion). [Native comparison](qa/anti_slop_combat_impact/README.md).
+
 ## Combat & Boss Polish 2.0 follow-up
 
 Native F6: Last Bell / Two Uniforms, especially the retreating crossbowman, face actual travel and turn for real attacks. Bone Warden and Gart: amber threshold notch marks the actual data-driven rage trigger, vanishes on enrage; the header reports the phase, and no duplicate large/floating rage label covers the arena or HP bar. Gart remains human-scale. The native comparisons include controlled direct QA threshold injections, not natural boss victories. Inspect 1× motion, silhouette collisions/occlusion, foot contact and cue-to-target linkage before proposing additional motion/art replacements. Approved melee A/B remains in F6; no automatic promotion. [Evidence and capture command](qa/anti_slop_combat_motion/README.md).

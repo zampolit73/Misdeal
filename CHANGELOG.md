@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Combat Animation & Impact 3.0 · 2026-12-03
+
+- Transient damage, heal and status labels use measured stable lanes after persistent captions; dark outline and unchanged semantic colors. Suppress zero-loss wound cues and show positive sub-rounding damage/healing without a false zero.
+- Four matched native battle routes, 643 frames per version: 244 → 1 readout intersections, 6316 identical paired HP/position/phase rows. No art, balance, authored animation mappings or QA-only melee rollout changed. [Evidence](docs/qa/anti_slop_combat_impact/README.md).
+
 ## Combat & Boss Polish 2.0 · 2026-12-03
 
 - Walk sprites follow meaningful actual displacement, including archer retreat. Actual contact aims before feedback; preserve the side through the active strike/recoil. Legacy cadence remains when moving; stationary hysteresis stops cycling.
