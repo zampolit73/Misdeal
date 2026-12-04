@@ -6,6 +6,11 @@ const ROUTES := {
 	"two_uniforms":"road_battle:act2_two_uniforms",
 	"bone_warden":"card:bone_warden",
 	"gart":"road_battle:act2_gart_xiii",
+	"crypt_guard":"card:crypt_guard",
+	"funeral_procession":"card:funeral_procession",
+	"sack_under_canvas":"road_battle:act2_sack_under_canvas",
+	"broken_signpost":"road_battle:act2_broken_signpost",
+	"sealed_granary":"road_battle:act2_sealed_granary",
 }
 const MAX_FRAMES := 3600
 const RESULT_TAIL := 120
@@ -54,6 +59,9 @@ func _damage(a: BattleUnit, v: BattleUnit, amount: float) -> void:
 	damage_count+=1
 	_log({"type":"damage","actor":_actor(a),"victim":_actor(v),"amount":amount})
 
+func _heal(a: BattleUnit, v: BattleUnit, amount: float) -> void:
+	_log({"type":"heal","actor":_actor(a),"victim":_actor(v),"amount":amount})
+
 func _received(v: BattleUnit, amount: float) -> void:
 	_log({"type":"received","victim":_actor(v),"amount":amount})
 
@@ -70,9 +78,13 @@ func _cue(event: String, role: String, family: String, disposition: String, voic
 func _connect_units(b: Control) -> void:
 	for u: BattleUnit in b.units:
 		if u.visual_role=="jack": jack_seen=true
+		if variant=="enemy96_candidate" and u.visual_role in u.QA_ENEMY96_ROLES:
+			u.set_meta("qa_enemy96_contact_sync",true)
 		if not u.diagnostic_attack.is_connected(_attack):
 			u.diagnostic_attack.connect(_attack)
 			u.diagnostic_damage.connect(_damage)
+			if variant.begins_with("enemy96_"):
+				u.diagnostic_heal.connect(_heal)
 			u.damage_received.connect(_received)
 			u.diagnostic_audio_requested.connect(_requested)
 			u.boss_enraged.connect(_phase)
@@ -94,6 +106,23 @@ func _sample(b: Control) -> void:
 		var facing_left: bool = u.art_sprite.flip_h!=source_left
 		var sole: Vector2 = u.art_sprite.to_global(Vector2(0,u.get_animation_sole_y()-48.0))
 		a.merge({"type":"pose","anim":u.frame_state,"cel":cel,"dx":d.x,"dy":d.y,"facing_left":facing_left,"combat_started":u.combat_started,"moving":u.visual_moving,"attacking":u.attack_animating,"enraged":u.enraged,"alpha":u.modulate.a,"visible":u.art_sprite.is_visible_in_tree(),"sole_error":sole.y-u.global_position.y-u.FLOOR_CONTACT_Y})
+		if variant.begins_with("enemy96_"):
+			# Keep actual displayed pose separate from the simulation state.
+			# Returning to an idle texture during attack recovery is legitimate.
+			var displayed_anim: String = u.frame_state if cel >= 0 else ""
+			var displayed_cel: int = cel
+			if cel < 0 and u.sprite_frames != null:
+				for anim: StringName in u.sprite_frames.get_animation_names():
+					for f in range(u.sprite_frames.get_frame_count(anim)):
+						if u.art_sprite.texture == u.sprite_frames.get_frame_texture(anim,f):
+							displayed_anim = String(anim)
+							displayed_cel = f
+							break
+					if displayed_cel >= 0:
+						break
+			a.merge({"displayed_anim":displayed_anim,"displayed_cel":displayed_cel,"polished":u.uses_polished_enemy_art,
+				"art_scale":[u.art_sprite.scale.x,u.art_sprite.scale.y],"root_scale":[u.scale.x,u.scale.y],
+				"art_rotation":u.art_sprite.rotation})
 		_log(a)
 
 func _start_real(b: Control) -> void:
@@ -114,7 +143,7 @@ func _run() -> void:
 	out=args[0]
 	route=args[1]
 	if args.size()==3: variant=args[2]
-	if variant not in ["live","knight_sync","pet_crossbow_sync","boss_sync","enemy_sync"]:
+	if variant not in ["live","knight_sync","pet_crossbow_sync","boss_sync","enemy_sync","enemy96_baseline","enemy96_candidate"]:
 		_fail("Unknown pose variant")
 		return
 	DirAccess.make_dir_recursive_absolute(out)

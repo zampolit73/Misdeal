@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Enemy animation heavy/support batch · 9.6 · QA only · 2026-12-05
+
+- Verify previous live ordinary enemy contact rollout; stage six source-specific attack mappings and paired native five-encounter comparison including genuine healing and lifecycle coverage. No changes to main, art, balance or actual support mechanics. Native comparison pending.
+
 ## Ordinary enemy contact timing · 9.5 · 2026-12-04
 
 - Promote native-compared authored contact and recovery timing for five ordinary enemy packs. Ten strikes and exact 19,388-row gameplay comparison passed; preserve balance, assets and audio. Ordinary renderer activation verification pending.

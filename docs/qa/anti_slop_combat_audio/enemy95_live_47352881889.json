@@ -1,0 +1,40 @@
+{
+  "revision": "8ed5387538f3da1adea3cb7dd5428a1bde06b490",
+  "run": 47352881889,
+  "verified_manifest_entries": 20,
+  "gameplay_rows_equal": 28532,
+  "pcm_equal": 4,
+  "frames": 4375,
+  "contacts": {
+    "ordinary": 10,
+    "previous": 48
+  },
+  "reverse_walk_samples": 0,
+  "artifacts": [
+    {
+      "id": 15852080291,
+      "sha256": "5a2da97c1b5869ce12f56b201b1149fa8881cacb20e8745765ab2bb9c5e6e470"
+    },
+    {
+      "id": 15851805529,
+      "sha256": "860fa9ddf37a9f10bdc8b947924f0bf631301e18ae4b9e07128d2ddcfbd0f9b2"
+    },
+    {
+      "id": 15850823091,
+      "sha256": "c749c6e3679546903a98538b6bb0f1ced6dd7dc482f296f221dccf7d3e738147"
+    },
+    {
+      "id": 15849889116,
+      "sha256": "63f3e741ac0a8219834b885fe91758eb8629a9c3683458f106cea66a22b78a62"
+    }
+  ],
+  "new_source_review": {
+    "crypt_guard": "1c0112fc8cb0dadec9220a6998908179942b34d8",
+    "pallbearer": "bafa5c2764761ce94528097334a7eee51153d23d",
+    "funeral_priest": "e840f998156da2edb48f099b914e870c18f7bb73",
+    "road_cleaver": "78dad970d1762751a5f82cf3ffc82d9857aa039b",
+    "road_spearman": "f4296d42a1a0b6a0cce4c7428681efd552e910b9",
+    "road_field_medic": "5a615499f4e6e7ebc9597565fab697bd8bce4e46"
+  },
+  "limits": "New six source mappings only staged for QA. No healing or gait change. Native paired results pending."
+}

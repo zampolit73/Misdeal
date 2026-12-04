@@ -77,6 +77,8 @@ Earlier runtime baseline on 3 December 2026: [`09cf79f`](https://github.com/zamp
 
 - **Enemy Animation 9.5:** five ordinary enemy roles, 10/10 contact poses and 19,388 identical gameplay rows verified; guarded live activation promoted. Four-route no-metadata and integrated checks pending. Broader role coverage next.
 
+- **Enemy Animation 9.6:** 9.5 main four-route activation passed (28,532 identical gameplay rows, four identical PCM). Six more source packs staged in isolated QA, paired natural comparison and lifecycle/heal coverage pending. No main gameplay change.
+
 ## Developer tools and CI
 
 The 33 workflows are mapped by purpose. Twenty-one share the checksum-verified Godot installer. Smart QA skips the false Release escalation caused by Travel or arena Markdown filenames, retains its runtime gates, and leaves F6 QA Hub and campaign code intact. See the [baseline, comparison and remaining candidates](CI_AUTOMATION.md).
