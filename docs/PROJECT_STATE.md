@@ -63,6 +63,8 @@ Earlier runtime baseline on 3 December 2026: [`09cf79f`](https://github.com/zamp
 
 - **Animation & Audio 9.2:** Knight production CI and four-route 18/18 contacts verified; 28,532 gameplay records and four PCM tracks equal. Jack/crossbow contact lag reproduced and QA-only candidate staged; [details](qa/anti_slop_combat_audio/README.md).
 
+- **Animation & Audio 9.2:** Jack and crossbow contact native QA passed 14/14 strikes, 19,861 identical gameplay records and three identical PCM WAVs. Ordinary exact-source activation promoted; four-route main CI pending. Boss contact lag confirmed; Jack crowd occlusion remains. [Evidence](qa/anti_slop_combat_audio/README.md).
+
 ## Developer tools and CI
 
 The 33 workflows are mapped by purpose. Twenty-one share the checksum-verified Godot installer. Smart QA skips the false Release escalation caused by Travel or arena Markdown filenames, retains its runtime gates, and leaves F6 QA Hub and campaign code intact. See the [baseline, comparison and remaining candidates](CI_AUTOMATION.md).

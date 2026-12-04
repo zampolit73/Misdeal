@@ -25,6 +25,8 @@ jobs:
             variant: pet_crossbow_sync
           - route: two_uniforms
             variant: pet_crossbow_sync
+          - route: bone_warden
+            variant: knight_sync
           - route: gart
             variant: pet_crossbow_sync
     steps:

@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Jack and crossbow contact timing · Animation & Audio 9.2 · 2026-12-04
+
+- Promote native-compared source-specific bite/release poses to ordinary battles; 14/14 target events, exact gameplay trace and PCM comparison. Preserve optional F6 and fallback. Restore four-route native main regression; no-metadata activation verification pending.
+
 ## Jack/crossbow contact timing · QA only · 2026-12-04
 
 - Verify Knight production activation on all four actual native battles. Stage separate Jack and crossbow contact/recovery timings in QA only; original gameplay, art and audio unchanged, native candidate review pending.

@@ -1,0 +1,30 @@
+{
+  "revision": "c2c2d10811d3cab9e8d0a0340ab3c6c822d73809",
+  "baseline": "817534dd3f1f56c1eb5636d6c19fe8956ee32ab0",
+  "run": 47341741560,
+  "verified_manifest_entries": 15,
+  "frames": 3096,
+  "gameplay_records_equal": 19861,
+  "pcm_equal": 3,
+  "target_contacts": {
+    "jack": 4,
+    "road_deserter_crossbow": 10
+  },
+  "target_cel_before": 0,
+  "target_cel_after": 3,
+  "artifacts": [
+    {
+      "id": 15846955828,
+      "sha256": "1834d8590747ce4f416d7bffc527470a8e8b7f20f6fcd1f7c9aa68a656b6e144"
+    },
+    {
+      "id": 15844602427,
+      "sha256": "76f624273375aa826b082996224c216c17176488ee6444531bc4e2e99746940b"
+    },
+    {
+      "id": 15846350952,
+      "sha256": "0928a02fdacd55af62ce98c58b14097a3947514d9463fc12c379a27360669dc9"
+    }
+  ],
+  "limits": "Native sampled timing review; Jack crowd occlusion remains; ordinary activation CI pending"
+}
