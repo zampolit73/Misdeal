@@ -69,6 +69,12 @@ func build(scene_id: String, resolved_action: String, data: Dictionary, _shadow:
 			for cel in [base,result]:
 				cel.position=Vector2(456,112)
 				cel.scale=Vector2(0.55,0.63)
+				var table_plate := _tex(POLISH+id+"/plate.webp")
+				if table_plate==null: return false
+				var material := ShaderMaterial.new()
+				material.shader=preload("res://shaders/travel_faceless_card_composite_qa.gdshader")
+				material.set_shader_parameter("table_plate",table_plate)
+				cel.material=material
 		_: return false
 	seek(0.0,Vector2.ZERO)
 	return true

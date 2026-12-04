@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Faceless Card seam · QA candidate · 2026-12-04
+
+- Integrated Batch 03 native focused gate passed, verified 360 original frames. Confirmed legacy cloth overlay seam in V5. Stage a reversible local composite in QA only; preserve card/reward sources and game state. Native comparison pending. [Evidence](docs/TRAVEL_BATCH03_REVIEW.md).
+
 ## Jack approach promotion and Travel CI isolation · 2026-12-04
 
 - Promote the exact native-verified Jack renderer and regression from `d3a6db92`/`cbb17e8` to main; no new renderer edits, approved art, game rules, camera, interaction, audio or save changes. [Native A/B 47312968592](https://github.com/zampolit73/Misdeal/actions/runs/47312968592) passed, original archive and 416 hashes verified; sampled native frames demonstrate the specific crossing correction. Full-rate playback/audio and human F5 remain open; integrated full and focused CI are pending.
