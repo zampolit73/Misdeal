@@ -2,7 +2,17 @@ extends SceneTree
 ## Uses the live events and the real SceneRouter. The output is review evidence.
 const BATCH := preload("res://scripts/travel/batch_03_catalog.gd")
 const QA := preload("res://scripts/dev/travel_batch03_playtest.gd")
-const SAVE := preload("res://scripts/core/run_save_service.gd")
+const VIS := preload("res://scripts/travel/travel_actor_visuals.gd")
+const V5 := preload("res://scripts/travel/cinematic_v5/forge_v5.gd")
+const TRAVEL := "res://scenes/travel/travel_transition.tscn"
+const V5_BY_CARD := {
+	"black_altar": "rescue_v5", "chained_prisoner": "rescue_v5", "jack": "rescue_v5",
+	"whispering_well": "road_v5", "last_camp": "camp_v5", "ash_rest": "camp_v5",
+	"bone_tax": "ritual_v5", "moon_seal": "ritual_v5", "echo_crypt": "ritual_v5",
+	"faceless_card": "final_v5",
+}
+const V5_CAPTURE_TIMES := [0.65, 1.15, 2.50, 3.55, 5.12]
+const V5_SAMPLE_TIMES := [0.65, 1.15, 2.50, 3.21, 3.22, 3.55, 5.12, 6.20]
 const HUB := preload("res://scripts/dev/qa_hub_catalog.gd")
 const EVENT := "res://scenes/event/act_choice.tscn"
 const WELL := "res://scenes/event/whispering_well.tscn"
@@ -109,7 +119,7 @@ func _economy() -> Array:
 		_state.wizard_debt_active, _state.cards_resolved, _state.whispering_well_resolved,
 		_state.rescue_scar_roles.duplicate()]
 
-func _check_effect(id: String, action: String, before: Array, after: Array) -> void:
+func _check_effect(id: String, action: String, before: Array, after: Array) -> bool:
 	var gold := {
 		"black_altar": {"rescue_gold": -35, "abandon_loot": 40},
 		"chained_prisoner": {"loot_recruitment": 25, "mentor": -25, "chains_empty": 35, "loot": 25},
@@ -143,8 +153,9 @@ func _check_effect(id: String, action: String, before: Array, after: Array) -> v
 	assert(bool(after[8]) == (id == "whispering_well"))
 	var scars := action == "rescue_blood" or (action == "recruit" and id in ["ash_rest", "chained_prisoner"])
 	assert(after[9].size() == before[9].size() + int(scars))
+	return true
 
-func _check_jack_plates() -> void:
+func _check_jack_plates() -> bool:
 	var scene := BATCH.scene_for("jack")
 	for path: String in [scene.phases.entry, scene.phases.treatment, scene.states.passed.overlay, scene.states.token.overlay]:
 		var image: Image = (load(BATCH.ROOT.path_join(scene.folder).path_join(path)) as Texture2D).get_image()
@@ -153,8 +164,9 @@ func _check_jack_plates() -> void:
 		var body := image.get_region(Rect2i(300, 420, 145, 124)).get_used_rect()
 		assert(body.size.y >= 46 and body.size.y <= 80, path + " incorrect visible dog height")
 		assert(absi(420 + body.end.y - 523) <= 9, path + " dog lost contact with the shelter floor")
+	return true
 
-func _check_frame(view: CanvasLayer, context: Dictionary, time: float) -> void:
+func _check_legacy_frame(view: CanvasLayer, context: Dictionary, time: float) -> bool:
 	view.elapsed = time
 	view.update_frame()
 	var state := BATCH.action_for(context.resolved_card_id, context.visual_action, context.party_roles)
@@ -185,13 +197,98 @@ func _check_frame(view: CanvasLayer, context: Dictionary, time: float) -> void:
 			assert(is_equal_approx(actor.position.y + (sole - 48.0) * actor.scale.y, view.contacts[i].y))
 			assert(actor.get_index() > view.ground_fx.get_index() and actor.get_index() < view.panorama.planes.Foreground.get_index())
 
+	return true
+
+func _check_legacy(context: Dictionary) -> bool:
+	# Direct F6-style view: keep the original four frame/scale/sole assertions
+	# without routing, resolving or saving the committed event a second time.
+	var legacy: CanvasLayer = (load(TRAVEL) as PackedScene).instantiate()
+	legacy.name = "Batch03LegacyProbe"
+	legacy.context = context.duplicate(true)
+	root.add_child(legacy)
+	legacy.set_process(false)
+	var passed: bool = legacy.available and not legacy.use_cinematic_v5 and legacy.panorama != null
+	if passed:
+		for time in [0.65, 1.15, 2.50, 3.55]:
+			if not _check_legacy_frame(legacy, context, time):
+				passed = false
+				break
+	legacy.free()
+	return passed
+
+func _check_v5_frame(view: CanvasLayer, film: Node2D, context: Dictionary, time: float, joining: String) -> bool:
+	view.elapsed = time
+	view.update_frame()
+	var id: String = context.resolved_card_id
+	var label := "%s:%s @ %.2f" % [id, context.visual_action, time]
+	var after := time >= V5.HANDOFF
+	var expected: Array = context.party_roles.duplicate()
+	if not after and joining in expected:
+		expected.erase(joining)
+	assert(film.roles == context.party_roles and film.actors.size() == context.party_roles.size(), label + " exact party")
+	assert(film.visible_roles.size() == expected.size(), label + " exact visible actor count")
+	assert(is_equal_approx(film.elapsed, time), label + " movie follows clock")
+	var camera: Transform2D = film.world.transform
+	assert(camera.origin.x <= 0.01 and camera.origin.y <= 0.01 and camera.origin.x + 1280 * camera.x.length() >= 1279.9 and camera.origin.y + 720 * camera.y.length() >= 719.9, label + " camera covers frame")
+	for role: String in context.party_roles:
+		var actor: Sprite2D = film.actors.get(role)
+		assert(is_instance_valid(actor) and actor.texture != null, label + " missing actor " + role)
+		assert(actor.visible == (role in expected) and actor.visible == (role in film.visible_roles), label + " exact visible identity")
+		var foot: Vector2 = film.party_feet[role]
+		var info: Dictionary = film.current_frame[role]
+		var height: float = info.height
+		var bounds := VIS.logical_image(actor.texture).get_used_rect()
+		assert(foot.is_finite() and actor.scale.is_finite() and actor.scale.y > 0.0 and is_equal_approx(actor.scale.x, actor.scale.y), label + " valid uniform projection")
+		assert(info.clip != "death" and bounds.has_area() and actor.centered, label + " living authored pose")
+		# V5 uses a metric ground plane, not the V4 pixel-height table.
+		# Elevated altar/well anchors retain their landing stature.
+		var support := foot.y
+		if id == "black_altar" and (role == joining or role == film.order[0]):
+			support = maxf(support, float(film.profile.elevated_support))
+		if id == "whispering_well" and role == joining:
+			support = maxf(support, float(film.profile.recruit_ground_y))
+		var pixels_per_meter := maxf(1.0, (support - float(film.profile.horizon)) * float(film.profile.ppm_per_y))
+		assert(is_equal_approx(height, float(V5.STATURE_M[role]) * pixels_per_meter), label + " adult ground scale")
+		assert(height > 0.0 and height * camera.x.length() <= 390.0, label + " adult not oversized in native frame")
+		if actor.visible and time in [2.50, 3.55]:
+			assert(height * camera.x.length() >= 76.0, label + " adult not undersized at interaction")
+		var body_reference := height / actor.scale.y
+		var other_reference: float = film.side_heights[role] if id == "whispering_well" else film.rear_heights[role]
+		assert(is_equal_approx(body_reference, float(film.walk_heights[role])) or is_equal_approx(body_reference, other_reference), label + " actual sprite uses authored body reference")
+		assert(absf(actor.position.y + (float(bounds.end.y) - 48.0) * actor.scale.y - foot.y) < 0.03, label + " actual frame sole")
+		assert(actor.z_index == 30 + int(foot.y) and actor.z_index > film.plate.z_index, label + " depth order")
+		if is_instance_valid(film.foreground):
+			assert(actor.z_index < film.foreground.z_index, label + " foreground occlusion")
+		if id == "whispering_well" and role == joining and after:
+			assert(height >= 145.0, label + " emerging Mage retains landing scale")
+	if not joining.is_empty() and joining != "jack":
+		assert(is_instance_valid(film.waiting_layer) and film.waiting_layer.visible == not after, label + " no duplicated waiting recruit")
+	var has_jack: bool = context.jack_companion
+	assert(is_instance_valid(film.jack) == has_jack, label + " exact committed companion")
+	if has_jack:
+		var dog: Sprite2D = film.jack
+		assert(dog.visible == ("ranger" in expected and (id != "jack" or after)), label + " Jack joins only at handoff")
+		var dog_foot: Vector2 = film.jack_shadow.position
+		var dog_bounds := VIS.logical_image(dog.texture).get_used_rect()
+		var dog_ppm := maxf(1.0, (dog_foot.y - float(film.profile.horizon)) * float(film.profile.ppm_per_y))
+		assert(is_equal_approx(film.jack_body_px, 56.0) and absf(dog.scale.y * 56.0 - dog_ppm * 0.95) < 0.02, label + " adult dog at same depth")
+		assert(absf(dog.position.y + (float(dog_bounds.end.y) - 48.0) * dog.scale.y - dog_foot.y) < 0.03, label + " Jack sole")
+		assert(dog.z_index == 30 + int(dog_foot.y), label + " Jack depth order")
+	return true
+
 func run() -> void:
 	_render = DisplayServer.get_name() != "headless"
+	if not _render:
+		# The real SceneTransition awaits a draw that the dummy renderer never emits.
+		# Only this logic-only harness supplies the signal; native still uses real draws.
+		process_frame.connect(func() -> void: RenderingServer.frame_post_draw.emit())
 	_dest = OS.get_cmdline_user_args()[0] if not OS.get_cmdline_user_args().is_empty() else "res://.tmp/batch03"
 	DirAccess.make_dir_recursive_absolute(_dest)
 	Engine.time_scale = 10.0
 	_state = root.get_node("RunState")
-	_check_jack_plates()
+	# Load only after autoload registration (RunSaveService depends on RunState).
+	var save_service := load("res://scripts/core/run_save_service.gd") as Script
+	assert(_check_jack_plates())
 	var cases := QA.cases()
 	var counted := 0
 	for entry in HUB.entries():
@@ -229,20 +326,31 @@ func run() -> void:
 		assert(view.context.party_roles == _state.party_roles)
 		assert(bool(view.context.jack_companion) == _state.has_jack_companion())
 		var after := _economy()
-		_check_effect(id, action, before, after)
-		for time in [0.65, 1.15, 2.50, 3.55]:
-			_check_frame(view, view.context, time)
-			if _render:
+		assert(_check_effect(id, action, before, after))
+		assert(_check_legacy(view.context), id + ":" + action + " legacy V4 geometry")
+		assert(_economy() == after)
+		var film: Node2D = view.get(V5_BY_CARD[id])
+		assert(view.use_cinematic_v5 and is_instance_valid(film) and film.available and view.panorama == null, id + ":" + action + " production V5, no fallback")
+		assert(film.scene_id == id and film.action == action and is_equal_approx(view.duration(), V5.DURATION))
+		var joining: String = str(state.party).substr(1) if str(state.party).begins_with("+") else ""
+		if joining == "jack animal":
+			joining = "jack"
+		assert(film.joining == ("" if joining == "jack" else joining))
+		for time in V5_SAMPLE_TIMES:
+			assert(_check_v5_frame(view, film, view.context, time, joining))
+			if _render and time in V5_CAPTURE_TIMES:
 				await RenderingServer.frame_post_draw
-				if time in [0.65, 1.15, 2.50]:
-					var file := _dest.path_join("%02d_%s_%s_%03d.jpg" % [index + 1, id, action, roundi(time * 100)])
-					assert(root.get_texture().get_image().save_jpg(file, 0.91) == OK)
+				var file := _dest.path_join("%02d_%s_%s_%03d.jpg" % [index + 1, id, action, roundi(time * 100)])
+				var image := root.get_texture().get_image()
+				assert(image.get_size() == Vector2i(1280, 720) and image.save_jpg(file, 0.91) == OK)
 			assert(_economy() == after)
 		paused = true
 		var clock: float = view.elapsed
 		view._process(0.9)
 		assert(view.elapsed == clock)
 		paused = false
+		var finishes := [0]
+		view.finished.connect(func(): finishes[0] += 1)
 		if index % 3 == 0:
 			var skip := InputEventKey.new()
 			skip.pressed = true
@@ -253,11 +361,11 @@ func run() -> void:
 			view.skip_button.pressed.emit()
 			view.skip_button.pressed.emit()
 		else:
-			view.elapsed = 3.97
+			view.elapsed = view.duration() - 0.03
 			view.set_process(true)
 		await _wait_for(TABLE, false)
-		assert(_economy() == after)
-		var save := SAVE.new()
+		assert(finishes[0] == 1 and _economy() == after)
+		var save: RefCounted = save_service.new()
 		var snapshot: Dictionary = save.snapshot(_state)
 		assert(save.validate(snapshot, _state))
 		assert(not snapshot.state.has("visual_action") and not snapshot.state.has("batch_03_action"))
@@ -267,5 +375,5 @@ func run() -> void:
 		await process_frame
 		assert(not root.has_node("TravelTransition") and _economy() == after)
 		print("BATCH03_ROUTE_PASS: " + id + ":" + action)
-	print("BATCH03_NATIVE_PASS: %d/%d live Event → Travel → Table routes" % [cases.size(), cases.size()])
+	print("BATCH03_%s_PASS: %d/%d live V5 Event → Travel → Table routes; %d legacy V4 samples; %d V5 samples; %d native frames" % ["NATIVE" if _render else "HEADLESS", cases.size(), cases.size(), cases.size() * 4, cases.size() * V5_SAMPLE_TIMES.size(), cases.size() * V5_CAPTURE_TIMES.size() if _render else 0])
 	quit(0)

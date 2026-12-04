@@ -8,7 +8,27 @@ Open `scenes/dev/qa_hub.tscn` with F6. Under Travel select **Batch 03 — 72 и�
 
 F5 on `main` uses the live Event → Travel → Table path for all ten cards. Verify one rescue (the waiting actor disappears as the active hero joins), Jack (one companion behind Ranger), the Well (coin, gift, or departure), and a Faceless Card outcome. Esc skips the scene.
 
-## Runtime and QA contract
+## Live V5 gate repair — 2026-12-04
+
+Baseline `4b7f840`, Godot 4.7.2. Original driver reproduced `_check_frame:165` because the live SceneRouter opts into V5 and never constructs V4 role_ids/panorama; local standalone startup also reproduced the premature SAVE preload error in RunMenu. No gameplay defect was established. Do not force production back to V4 or accept a fallback as a V5 pass.
+
+- Real event buttons still resolve all 72 outcomes across 10 cards, check original gold/HP/damage/relic/upgrade/scar and progression deltas, repeated choice/continue, pause, Escape/button/timeout, exact saved state, reload and one Table transition.
+- The separate direct legacy view receives the same committed context, does not re-resolve the event or navigate, and retains all original actor-count, 76–290px adult scale, Well landing, Jack ratio, sole and foreground-order assertions at 0.65/1.15/2.50/3.55s (288 samples).
+- Real V5 requires Rescue (Altar, Prisoner, Jack), Road (Well), Camp (Last Camp, Ash Rest), Ritual (Bone Tax, Moon Seal, Echo Crypt), and Final (Faceless Card) as explicitly mapped, never fallback. Eight samples per outcome at 0.65/1.15/2.50/3.21/3.22/3.55/5.12/6.20s verify committed action and exact visible identities, joining/present actor distinction, camera coverage, metric ground-plane projection, authored scale, soles and depth, including Jack's 0.95m stature and Well's elevated Mage anchor. Adult projected envelope <=390px, with >=76px at the two interaction samples for visible actors. V4 thresholds remain unchanged.
+- Preserve native stills at 0.65/1.15/2.50s and add 3.55/5.12s: 360 total actual 1280×720 JPGs. CI requires the full native pass marker, exact still count and no script/parse/assertion/shader compilation error. Headless never writes images or claims a native pass.
+
+Local reproducible logic-only command (fresh isolated profile):
+
+```sh
+XDG_DATA_HOME="$(mktemp -d)" godot --headless --path . \
+  --script res://scripts/dev/travel_batch03_capture.gd -- /tmp/misdeal-batch03
+python3 scripts/ci/verify_travel_batch03.py
+python3 -m unittest discover -s scripts/ci -p test_smart_qa_select.py
+```
+
+Two full logic-only passes; final process exit 0, 72/72 routes, 288 legacy samples, 576 live V5 samples, 0 native frames; no script/parse/assertion errors. Final shutdown reported 16 ObjectDB instances and 3 resources still in use (separate cleanup concern). Asset verifier: 98 files, 51 scale revisions over frozen source; selector 21/21; workflow YAML and Bash syntax pass. Headless supplies only draw-completion signaling (same established route-harness pattern). The environment lacks Xvfb, so actual graphical CI, still inspection, motion/audio and human F5 remain pending. No production code, art, gameplay, state schema or permissions changed.
+
+## Historical runtime and QA contract
 
 - Events hand the exact committed action to the existing Travel catalog. The normal resolvers remain the authority for prices, artifacts, upgrades, RNG and party recruitment. The Well retains its existing delay and uses the same SceneRouter as the other events.
 - Travel V2 owns the clock, caption, skip, pause and route back. Batch 03 adds manifest-driven scenes and uses existing hero walk frames and the Jack atlas. The handoff, copy of party roles, and Jack display are presentation-only.
@@ -16,7 +36,7 @@ F5 on `main` uses the live Event → Travel → Table path for all ten cards. Ve
 
 The release tree matches the tested review revision `3558db1`. [RELEASE CI](https://github.com/zampolit73/Misdeal/actions/runs/44551061968) passed the native route and integrity checks for all 72 outcomes and 98 assets. [216 frames on final artwork and route log](https://github.com/zampolit73/Misdeal/actions/runs/44551061968/artifacts/14544286966).
 
-## Scale review
+## Historical V4 scale review
 
 Adult Travel sprites use the scene-specific ground and architecture reference below. The listed height is the adult silhouette at the entry ground plane in a 1280×720 frame. The route's perspective reduces stature with depth.
 

@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Travel Batch 03 — V5 QA repair · 2026-12-04
+
+- Fix outdated V4 field assertions in the live V5 event-route driver; retain the original 288 V4 geometry samples separately, and check 576 actual V5 samples over the same 72 real decisions, unchanged economy, saves, repeated input and Table navigation. Defer save-service load until autoload registration. Final local Godot 4.7.2 72/72, exit 0; 98/98 provenance and 21/21 selector tests. Native CI now requires 360 exact-size stills (216 original times plus 144 after handoff); actual native result pending. No production or art changes. [Evidence](docs/TRAVEL_BATCH03_REVIEW.md).
+
 ## Last Rite native verification · 2026-12-04
 
 - Verified actual corrected B render on `8aa5109`: 4/4 real native wins, 54/54 diagnostic matrix, 32 original keyframes, 727 silent motion frames, 124 warning and 88 revival samples clear of HP/name rectangles; 1,314 matching native state rows. Original art and gameplay unchanged. Separate Travel Batch 03 gate still fails; human full-rate motion/audio pending.

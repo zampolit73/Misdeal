@@ -3,6 +3,10 @@
 [Workflow and script inventory](DEV_TOOL_INVENTORY.md) · [QA Hub](QA_HUB.md) · [GUT](GUT_TESTING.md) · [Licensing](LICENSE_POLICY.md)
 
 
+## Travel Batch 03 capture repair — 2026-12-04
+
+On `4b7f840` Godot 4.7.2 reproduced the stale V4 role_ids assertion and early save-service preload compile error. The QA-only driver continues to resolve every actual event through SceneRouter. Separately instantiate the original V4 view with the committed context (288 original scale/sole/ordering samples). Require the explicitly mapped production V5 film (no fallback), 576 samples including both sides of the 3.22s handoff, exact party/companion, metric projection from the authored ground plane, camera coverage, soles, depth order and single completion. Preserve all economy and save/reload assertions. In headless only, supply the existing synthetic draw-completion signal to let the actual SceneTransition finish; no native render is claimed. Two full headless 72/72 runs, final exit 0, no script/parse/assertion errors; shutdown notices remain. Provenance 98/98 incl. 51 scale revisions; selector tests 21/21; workflow YAML and step Bash syntax pass. Existing CI retains its real renderer and timeout and now requires 360 actual 1280×720 stills (original 216 plus 144 after handoff). Native CI and visual review pending. No production files changed. [Details](TRAVEL_BATCH03_REVIEW.md).
+
 ## Funeral Procession native and Smart QA status — 2026-12-04
 
 [Run 47206630025](https://github.com/zampolit73/Misdeal/actions/runs/47206630025) on `6538990` green, all four real B cases. 32 keyframe PNGs, 727 H.264 frames, four authentic warnings/revivals. Native 1× warning overlap identified; corrected encounter-local readout, exact battle trace preserved. [Evidence](qa/anti_slop_art_correction/FUNERAL_PROCESSION_ARENA.md#last-rite-readability-correction--2026-12-04). Revised native gate pending.
