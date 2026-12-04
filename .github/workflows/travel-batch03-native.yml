@@ -43,6 +43,15 @@ jobs:
           set -euo pipefail
           git rev-parse HEAD > "$RUNNER_TEMP/travel-batch03/revision.txt"
           bash scripts/ci/capture_travel_batch03_native.sh "$RUNNER_TEMP/travel-batch03"
+      - name: Retain exact source art for Faceless Card alpha inspection
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/travel-batch03/faceless_sources"
+          mkdir -p "$dest/outcomes"
+          cp assets/pixel/travel/cinematic_v5/final_polish/faceless_card/plate.webp "$dest/"
+          cp assets/pixel/travel/batch_03/scene_08_faceless_card/outcomes/*.png "$dest/outcomes/"
+          (cd "$dest" && find . -type f -print0 | sort -z | xargs -0 sha256sum > ../faceless_sources.sha256)
       - name: Upload isolated original frames and logs
         if: always()
         uses: actions/upload-artifact@v4

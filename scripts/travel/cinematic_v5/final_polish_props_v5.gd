@@ -74,6 +74,9 @@ func build(scene_id: String, resolved_action: String, data: Dictionary, _shadow:
 				var material := ShaderMaterial.new()
 				material.shader=preload("res://shaders/travel_faceless_card_composite_qa.gdshader")
 				material.set_shader_parameter("table_plate",table_plate)
+				material.set_shader_parameter("legacy_blank",base.texture)
+				material.set_shader_parameter("blank_card",cel==base or action=="leave")
+				material.set_shader_parameter("fragmented_card",cel==result and action in ["burn_debt","burn_gold","reveal_upgrade_empty"])
 				cel.material=material
 		_: return false
 	seek(0.0,Vector2.ZERO)

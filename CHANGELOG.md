@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Faceless Card A/B visual rejection · 2026-12-04
+
+- Main Smart QA green. Reject B despite technical success: dark card edge, rim sampling and bribe_scar clipping. Stage C with source-alpha-based detached reward mask, tight card core, interior-only cloth sampling; preserve art/geometry and outcomes. Original paired evidence retained. C native review pending; no main changes.
+
 ## Faceless Card seam · QA candidate · 2026-12-04
 
 - Integrated Batch 03 native focused gate passed, verified 360 original frames. Confirmed legacy cloth overlay seam in V5. Stage a reversible local composite in QA only; preserve card/reward sources and game state. Native comparison pending. [Evidence](docs/TRAVEL_BATCH03_REVIEW.md).
