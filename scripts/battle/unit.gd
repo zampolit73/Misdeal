@@ -911,7 +911,31 @@ func _live_knight_contact_sync() -> bool:
 	var live := parent.get_node_or_null(READABILITY.LIVE_NODE) as READABILITY
 	return is_instance_valid(live) and live.enabled
 
+# Temporary opt-in for the native contact comparison only; ordinary
+# gameplay and the already accepted Knight/ranged paths stay unchanged.
+func _qa_pet_crossbow_contact_sync() -> bool:
+	if not bool(get_meta("qa_pet_crossbow_contact_sync", false)):
+		return false
+	if sprite_frames == null or not sprite_frames.has_animation("attack") or sprite_frames.get_frame_count("attack") != 6:
+		return false
+	if visual_role == "jack":
+		return team == 0 and ANIMATION_LIBRARY.get_frames("jack") == sprite_frames
+	if visual_role == "road_deserter_crossbow":
+		return team == 1 and ANIMATION_LIBRARY.is_polished_enemy_frames(visual_role, sprite_frames)
+	return false
+
 func _readability_windup(candidate: BattleUnit) -> void:
+	# A real cooldown and valid stationary target can show anticipation.
+	# Do not borrow the dog's airborne frames before the actual hit.
+	if _qa_pet_crossbow_contact_sync() and not _facing_pose_locked() and not visual_moving \
+			and is_instance_valid(candidate) and candidate == target and _is_valid_target(candidate) \
+			and attack_cooldown > 0.0 and attack_cooldown <= READABILITY.WINDUP:
+		_face_contact_target(candidate)
+		var prep := 0 if attack_cooldown > 0.11 else 1
+		if visual_role == "road_deserter_crossbow":
+			prep = 1 if attack_cooldown > 0.11 else 2
+		art_sprite.texture = sprite_frames.get_frame_texture("attack", prep)
+		_sync_rim_visual()
 	# The actual cooldown/target still owns the strike. Pose-only, revocable
 	# anticipation, using D412 source cels 1/2 (zero-based), not 3/4.
 	if _live_knight_contact_sync() and not _facing_pose_locked() and not visual_moving \
@@ -1356,7 +1380,7 @@ func _play_frame_one_shot(name: String) -> void:
 	# Show the authored impact frame at the real strike without retiming
 	# damage or holding the simulation for the remainder of the pose.
 	var pose := 0
-	if name == "attack" and _live_knight_contact_sync():
+	if name == "attack" and (_live_knight_contact_sync() or _qa_pet_crossbow_contact_sync()):
 		pose = 3
 	elif name == "attack" and _readability_can_pose():
 		match visual_role:
@@ -1457,6 +1481,16 @@ func _update_frame_animation(delta: float) -> void:
 			frame_texture = sprite_frames.get_frame_texture("attack", 5)
 		else:
 			frame_texture = sprite_frames.get_frame_texture("idle", 0)
+	if frame_state == "attack" and _qa_pet_crossbow_contact_sync():
+		# Both inspected source atlases have a full extension at cel 3,
+		# but their recovery drawings and holds are distinct. Never play
+		# the anticipation cels after authoritative damage.
+		if visual_role == "jack":
+			var pose := 3 if frame_time < 0.067 else (4 if frame_time < 0.145 else 5)
+			frame_texture = sprite_frames.get_frame_texture("attack", pose) if frame_time < 0.23 else sprite_frames.get_frame_texture("idle", 0)
+		else:
+			var pose := 3 if frame_time < 0.09 else (4 if frame_time < 0.17 else 5)
+			frame_texture = sprite_frames.get_frame_texture("attack", pose) if frame_time < 0.26 else sprite_frames.get_frame_texture("idle", 0)
 	if art_sprite.texture != frame_texture:
 		art_sprite.texture = frame_texture
 

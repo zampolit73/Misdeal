@@ -70,6 +70,8 @@ func _cue(event: String, role: String, family: String, disposition: String, voic
 func _connect_units(b: Control) -> void:
 	for u: BattleUnit in b.units:
 		if u.visual_role=="jack": jack_seen=true
+		if variant=="pet_crossbow_sync" and u.visual_role in ["jack","road_deserter_crossbow"]:
+			u.set_meta("qa_pet_crossbow_contact_sync",true)
 		if not u.diagnostic_attack.is_connected(_attack):
 			u.diagnostic_attack.connect(_attack)
 			u.diagnostic_damage.connect(_damage)
@@ -114,7 +116,7 @@ func _run() -> void:
 	out=args[0]
 	route=args[1]
 	if args.size()==3: variant=args[2]
-	if variant not in ["live","knight_sync"]:
+	if variant not in ["live","knight_sync","pet_crossbow_sync"]:
 		_fail("Unknown pose variant")
 		return
 	DirAccess.make_dir_recursive_absolute(out)

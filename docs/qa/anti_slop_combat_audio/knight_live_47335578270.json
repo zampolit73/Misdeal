@@ -1,0 +1,31 @@
+{
+  "revision": "817534dd3f1f56c1eb5636d6c19fe8956ee32ab0",
+  "run": 47335578270,
+  "verified_manifest_entries": 20,
+  "frames": 4375,
+  "knight_contact_count": 18,
+  "gameplay_equal": 28532,
+  "pcm_equal": 4,
+  "other_contacts_cel_zero": {
+    "jack": 4,
+    "road_deserter_crossbow": 10
+  },
+  "artifacts": [
+    {
+      "id": 15840803453,
+      "sha256": "571a222c19deaaac99566a4e2e3e699dd815d9f5346dd74b1b81a79fb47912af"
+    },
+    {
+      "id": 15841273882,
+      "sha256": "28c85987254d7b4e4a2305ae91b096d2711ed420c05e58067cb714558a793226"
+    },
+    {
+      "id": 15842076286,
+      "sha256": "242c0b463769722e8f2d2669fd9aaefba98e8c2b7e5aad3e3bade5a3b13317da"
+    },
+    {
+      "id": 15839973633,
+      "sha256": "763d5ea2b012815196b1cadd60d3b9347753ff76d23861a82d7ec19dc871ac69"
+    }
+  ]
+}

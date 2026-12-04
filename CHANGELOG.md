@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Jack/crossbow contact timing · QA only · 2026-12-04
+
+- Verify Knight production activation on all four actual native battles. Stage separate Jack and crossbow contact/recovery timings in QA only; original gameplay, art and audio unchanged, native candidate review pending.
+
 ## Knight contact timing · Animation & Audio 9.1 · 2026-12-04
 
 - Promote native-compared D412 sword contact ordering in ordinary battles; no damage/cadence/position/audio changes in paired evidence. Preserve prior optional melee F6 and fallback art. Correct Gart capture mode; production activation verified by pending four-route native rerun.

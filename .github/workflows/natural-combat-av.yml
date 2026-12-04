@@ -3,7 +3,7 @@ name: Natural combat motion and stereo evidence
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'qa/motion-audio-native']
+    branches: [main, 'qa/motion-audio-native', 'qa/jack-crossbow-contact']
     paths:
       - '.github/workflows/natural-combat-av.yml'
       - 'scripts/dev/natural_combat_av_capture.gd'
@@ -22,13 +22,11 @@ jobs:
       matrix:
         include:
           - route: last_bell_jack
-            variant: knight_sync
+            variant: pet_crossbow_sync
           - route: two_uniforms
-            variant: knight_sync
-          - route: bone_warden
-            variant: knight_sync
+            variant: pet_crossbow_sync
           - route: gart
-            variant: knight_sync
+            variant: pet_crossbow_sync
     steps:
       - uses: actions/checkout@v4
       - name: Install checksum-verified Godot
