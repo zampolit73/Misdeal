@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Natural animation and audio evidence · QA branch · 2026-12-04
+
+- Add isolated full-rate 60fps native combat recording with actual stereo mixer and event/pose telemetry for four representative I/II fixtures. No forced damage or victory, no runtime changes. Native validation pending.
+
 ## Faceless Card D promotion · 2026-12-04
 
 - Promote exact native-reviewed local-cloth composition. All 15 outcomes × five sample times inspected, 285 unrelated frames byte-identical, 72/72 native routes. Original sources, rewards, mechanics and timings unchanged. Full-rate motion/audio and human F5 remain separate. [Native evidence](docs/TRAVEL_BATCH03_REVIEW.md).

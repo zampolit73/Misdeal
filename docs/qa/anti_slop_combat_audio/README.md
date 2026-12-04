@@ -52,3 +52,12 @@ Verification: targeted GUT 8/8 (117 assertions); full GUT 461/461 (89 scripts, 1
 - Natural campaign and all remaining battle/Travel/cutscene/UI audio; no complete soundtrack or ambiance audit. Check actual physical speaker playback rather than assuming Movie Maker equals normal device playback.
 - Remaining dense body/silhouette overlap and painted weapon/foot contact. Maintain original pose and F6-only pilot gates.
 - Full visual coverage and commercial-readiness score remain open. Next milestone: native F5 critical path (I through XIII → II landing, event, battle, Main/Continue) and targeted F6 review; report actual evidence and triage specific defects before further changes.
+
+
+## Animation & Audio Polish — natural full-rate evidence (2026-12-04)
+
+Baseline `586e232` (native-verified Faceless D); full and focused main CI still running at start. Existing Anti-Slop Combat 2.0–5.0 established facing, nominal grounding, Jack transform/death, cue priorities and Gart material cue corrections, but previous clips used forced phase/damage fixtures and/or sampled 15fps. Do not repeat that evidence as natural battle or human listening approval.
+
+Isolated QA branch `qa/motion-audio-native`: four seed-713 actual F6 battles (Last Bell with recruited Jack fixture, Two Uniforms, Bone Warden, Gart), real plan/start/wave controls, full authored battle with no injected damage or forced victory, 60 fixed simulation frames per second, 1280×720 native Movie Maker stereo. Existing diagnostics report actual attacker/victim, damage, phase, requested vs accepted mixer cues, actual displayed cel and post-draw actor transforms. Each process has a fresh profile, includes two seconds of natural result tail, rejects incomplete fights after 60 simulated seconds, and keeps failures; no optional melee pilot. Source AVI hash, H.264 video with actual mixer audio, unnormalized PCM WAV, JSONL and machine-readable coverage/peak/cue/facing report. Separate per-route jobs avoid the artifact size and full-Release timeout issues. Godot unavailable locally in this session; static code review only and native run pending. No production code, assets, rules, timing, save or balance changes.
+
+Next: verify actual movies, source/encoded frame counts and audio evidence; inspect natural attack/impact/pose sync, crowd occlusion and pet behavior at 1× and normal speed, identify concrete defects before edits. Engine process frame IDs do not establish PCM sample-perfect alignment. Both boss phase coverage and human playback/listening remain explicitly open.

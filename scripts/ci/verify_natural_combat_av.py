@@ -1,0 +1,72 @@
+"""Verify natural native motion/audio evidence; report findings, never score art."""
+import array
+import collections
+import hashlib
+import json
+import math
+import pathlib
+import subprocess
+import sys
+import wave
+
+out = pathlib.Path(sys.argv[1])
+rows = [json.loads(line) for line in (out / "events.jsonl").read_text().splitlines()]
+summary = [r for r in rows if r["type"] == "summary"]
+result = [r for r in rows if r["type"] == "natural_result"]
+assert len(summary) == len(result) == 1 and summary[0]["forced_damage"] is False
+assert not any(r["type"] == "failure" for r in rows)
+counts = collections.Counter(r["type"] for r in rows)
+assert counts["attack"] == summary[0]["attack_count"] > 0
+assert counts["damage"] == summary[0]["damage_count"] > 0
+assert counts["pose"] > 0 and counts["cue"] > 0
+assert any(r["type"] == "cue" and r["disposition"] == "played" for r in rows)
+if sys.argv[2] == "last_bell_jack":
+    assert summary[0]["jack_seen"] and any(r["type"] == "pose" and r["role"] == "jack" for r in rows)
+
+def probe(path):
+    data = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)]))
+    v = next(s for s in data["streams"] if s["codec_type"] == "video")
+    a = next(s for s in data["streams"] if s["codec_type"] == "audio")
+    assert (v["width"], v["height"]) == (1280, 720)
+    assert v["avg_frame_rate"] == "60/1", v["avg_frame_rate"]
+    assert int(a["channels"]) == 2
+    return {"fps":v["avg_frame_rate"],"frames":v.get("nb_frames"),"audio_rate":a["sample_rate"],"channels":a["channels"],"seconds":float(data["format"]["duration"])}
+
+native = probe(out / "native.avi")
+mp4 = probe(out / "motion.mp4")
+assert native["frames"] is not None and native["frames"] == mp4["frames"]
+assert abs(native["seconds"] - mp4["seconds"]) < 0.15
+peak = 0
+sum_sq = 0
+n = 0
+with wave.open(str(out / "mixer.wav"), "rb") as w:
+    assert w.getnchannels() == 2 and w.getsampwidth() == 2
+    while True:
+        data = w.readframes(32768)
+        if not data:
+            break
+        samples = array.array("h", data)
+        if sys.byteorder != "little":
+            samples.byteswap()
+        peak = max(peak, max(map(abs, samples)))
+        sum_sq += sum(x*x for x in samples)
+        n += len(samples)
+    assert n and peak > 0, "silent native mixer"
+    assert abs(w.getnframes()/w.getframerate() - native["seconds"]) < 0.15
+cues = collections.Counter((r["family"],r["disposition"]) for r in rows if r["type"] == "cue")
+walk = [r for r in rows if r["type"] == "pose" and r["alive"] and r["visible"] and r["combat_started"] and r["anim"] == "walk" and r["cel"] >= 0 and abs(r["dx"]) > 0.65 and abs(r["dx"]) > abs(r["dy"])*0.55]
+report = {
+    "route":sys.argv[2], "revision":(out/"revision.txt").read_text().strip(),
+    "result":result[0], "summary":summary[0], "records":dict(counts),
+    "native":native,"encoded":mp4,
+    "pcm_peak_dbfs":20*math.log10(peak/32768),
+    "pcm_rms_dbfs":10*math.log10(sum_sq/n/(32768**2)),
+    "pcm_peak_integer":peak,
+    "cue_counts":[{"family":f,"disposition":d,"count":c} for (f,d),c in sorted(cues.items())],
+    "walk_samples":len(walk),
+    "reverse_walk_samples":sum(r["facing_left"] != (r["dx"] < 0) for r in walk),
+    "unknown_or_missing_cues":[r for r in rows if r["type"] == "cue" and r["disposition"] in ("unknown","missing_stream")],
+    "limits":"Isolated seeded F6 fixture, no forced damage. Engine process frame is not a calibrated PCM sample clock. Native full-rate clip is not human listening or proof of weapon contact."
+}
+(out/"report.json").write_text(json.dumps(report,indent=2)+"\n")
+print(json.dumps(report,indent=2))
