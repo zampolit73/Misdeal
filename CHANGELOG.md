@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Special enemy contact timing · 9.7 · QA only · 2026-12-05
+
+- Verify eight live native routes after 9.6. Stage six authored creature/caster contact sequences and solo medic natural retry with actual special-controller trace equality. Preserve mechanics, art, gait, audio and eight-route main regression; candidate native review pending.
+
 ## Enemy animation 9.6 · five-role promotion · 2026-12-05
 
 - Promote five source-specific attack mappings after seven verified real attacks and unchanged gameplay/PCM in four paired routes. Keep field medic mapping out of live until natural weapon coverage. Expand native regression to eight routes; no changes to art, stats, support or audio.

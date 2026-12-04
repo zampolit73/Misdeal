@@ -126,7 +126,7 @@ if variant == "enemy96_live":
 # Existing four-route regression remains strict. Expanded scenarios may
 # naturally kill an actor before its first attack; retain that as a coverage
 # gap instead of forcing damage or pretending its animation was exercised.
-if not variant.startswith("enemy96_"):
+if not variant.startswith(("enemy96_", "enemy97_")):
     for role, cel in (("mage",2),("ranger",4)):
         relevant = [r for r in contacts if r["role"] == role]
         assert relevant and any(r["cel"] == cel and r["anim"] == "attack" for r in relevant), relevant
