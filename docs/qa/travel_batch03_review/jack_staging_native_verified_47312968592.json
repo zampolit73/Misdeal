@@ -1,0 +1,186 @@
+{
+  "native_run": 47312968592,
+  "artifact_id": 15829399897,
+  "archive_sha256": "caf004b4a8ab2585fe171045ae3af0a22b5652af2b3e090136af9115a69da1ad",
+  "archive_bytes": 131312884,
+  "baseline": "839142856efa470125bfbbf64ff3fbb21075c8e2",
+  "candidate": "d3a6db92d1bbc736b2995bc96a53db50e3bb9dbc",
+  "manifest_sha256": "98262d540f67784aad9e2085784e5a3370b7cb12ebd3a82e75840a022fb01b72",
+  "manifest_verified_entries": 416,
+  "variants": {
+    "baseline": {
+      "summary": {
+        "cards_resolved": 1,
+        "finishes": 1,
+        "gold": 175,
+        "jack": true,
+        "min_approach_gap": -180.0,
+        "mode": "native",
+        "native_frames": 199,
+        "party": [
+          "ranger",
+          "knight",
+          "mage"
+        ],
+        "samples": 199,
+        "variant": "baseline"
+      },
+      "renderer_sha256": "046c4ed0b765706eea387ad53c1011869dee4aee860a056978d65b2bed63abfe",
+      "telemetry_sha256": "aef62dd31689c98c76633dc788acecc6065f664097923b9f981d6d4115dcc2b2",
+      "motion_sha256": "6c7992af8895cd75fedf99403e8a0d3eea3839fa0ace0305367fe7fa2f1b0bbf",
+      "native_size": [
+        1280,
+        720
+      ],
+      "motion_fps": 30,
+      "motion_frames": 199,
+      "audio": false,
+      "lossless_keyframe_sha256": {
+        "00030.png": "c30f87c87e1be0e3eb34f4bce7de45f2f2c39d7af812ecbb7a26d80badeb7707",
+        "00034.png": "17437fdf9a240f772a73ec01677cd0eb709fff2113e3a80878b933237837577f",
+        "00035.png": "21c00a010be4732404615c8a71722143cfdfee8747591c4526aeead5255a602d",
+        "00036.png": "f638852fc9ada5befa7fe8edfdb20f1dadedb1e5c8299689443a5a9c3bb96b0a",
+        "00039.png": "2a0743e4191c2b8a336a282a9e7a9174bc22b87fae7f178d47968786f6b2076a",
+        "00075.png": "99735285432c41a1ec75622d882fa69702c77a1e7b863ff41c0dfe74cee2fba3",
+        "00145.png": "0c3d01683f75f68a7810956bdca8235e36ca8677f83a121f2ca34ccd98a6e46a"
+      },
+      "teardown_objectdb": 21,
+      "teardown_resources": 1
+    },
+    "candidate": {
+      "summary": {
+        "cards_resolved": 1,
+        "finishes": 1,
+        "gold": 175,
+        "jack": true,
+        "min_approach_gap": 180.0,
+        "mode": "native",
+        "native_frames": 199,
+        "party": [
+          "ranger",
+          "knight",
+          "mage"
+        ],
+        "samples": 199,
+        "variant": "candidate"
+      },
+      "renderer_sha256": "b01cb9a0c69f62ee305f6e004994fa1ac39782d1a84c5ee04be947dc31fa052a",
+      "telemetry_sha256": "f81c095f108e308cf93b724a4467513a462e166af267ddd11d043529eaae78f8",
+      "motion_sha256": "234d504a3ecf001549f722dcd96eeef8dbd0de40edcfe89ffd06e33e07f498ff",
+      "native_size": [
+        1280,
+        720
+      ],
+      "motion_fps": 30,
+      "motion_frames": 199,
+      "audio": false,
+      "lossless_keyframe_sha256": {
+        "00030.png": "4b462752107e9d97fff133ff5d3a317d8ecc0aa970766642d354832587044cf4",
+        "00034.png": "3a7ab1510c1aa0f95c5ff075c1adb6431c3254141f94bd14d8d7585e1cd0b8e1",
+        "00035.png": "85708a211cc7bb52419d1e32872d1490107c4bc66871e496cd31ca1b3f8f6d7b",
+        "00036.png": "50414aaf4a79d45055f5d0a3f198e08500e599f9c478340842543aaa2ee94204",
+        "00039.png": "6384c0f9ed05fa23a45b679a28de89277227be27e28fac863aa45c8e2dfd4393",
+        "00075.png": "99735285432c41a1ec75622d882fa69702c77a1e7b863ff41c0dfe74cee2fba3",
+        "00145.png": "813351809973801c632094d40a4a4dfa2e09422118fcbc2370e07083c793a615"
+      },
+      "teardown_objectdb": 21,
+      "teardown_resources": 1
+    }
+  },
+  "compare": {
+    "matching_camera_party_dog_visibility_samples": 199,
+    "matching_post_arrival_feet_samples": 125,
+    "byte_identical_post_arrival_jpgs": 54,
+    "byte_identical_lossless_keyframes_after_arrival": [
+      75
+    ],
+    "different_lossless_keyframes_after_arrival": [
+      145
+    ]
+  },
+  "review": {
+    "native_paired_frames": [
+      15,
+      21,
+      30,
+      34,
+      35,
+      36,
+      39,
+      45,
+      60,
+      75,
+      90,
+      115,
+      145,
+      155,
+      170,
+      195
+    ],
+    "candidate_approach_frames": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33,
+      36,
+      39,
+      42,
+      45,
+      48,
+      51,
+      54,
+      57,
+      60,
+      63,
+      66,
+      69,
+      72,
+      75
+    ],
+    "candidate_exit_frames": [
+      75,
+      81,
+      87,
+      93,
+      99,
+      105,
+      111,
+      117,
+      123,
+      129,
+      135,
+      141,
+      147,
+      153,
+      159,
+      165,
+      171,
+      177,
+      183,
+      189,
+      195
+    ],
+    "image": {
+      "path": "jack_staging_native_crop.jpg",
+      "sha256": "477db01afb97b99ebb0ec79978aa4e298642d7961514b611cc17d9aff48cb9ea",
+      "source_frame": 34,
+      "source_crop_xyxy": [
+        0,
+        325,
+        510,
+        645
+      ],
+      "display": "Unscaled native crops from the two original lossless keyframes; JPEG for compact review, not the originals."
+    },
+    "finding": "Baseline three silhouettes collapse into each other at 1.0–1.3s; candidate preserves separated entry order and the original staged interaction and exit. Position equality does not imply pixel equality. No new obvious approach overlap in inspected sequence.",
+    "limits": "Frame sequence review, not direct full-rate playback or audio; actual recruited trio only in native A/B. Candidate remains isolated pending baseline main Smart QA; not a human artistic signoff."
+  }
+}

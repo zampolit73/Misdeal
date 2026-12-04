@@ -2,7 +2,7 @@
 
 ## Jack group approach · QA candidate · 2026-12-04
 
-- Separate companion road lanes on approach to the shelter instead of overtaking through Ranger. Preserve all approved art, absolute stature, scene duration, interaction and outcome; exact post-arrival feet/camera verified in matched logic-only runs. Candidate is isolated on `qa/jack-entry-staging`; native capture and promotion pending, no claim of main release. [Evidence](docs/TRAVEL_BATCH03_REVIEW.md#jack-group-approach--qa-candidate).
+- Separate companion road lanes on approach to the shelter instead of overtaking through Ranger. Preserve all approved art, absolute stature, scene duration, interaction and outcome; exact post-arrival feet/camera verified in matched logic-only runs. Candidate remains isolated on `qa/jack-entry-staging`. Native A/B 47312968592 passed; 398 original stills, 14 lossless keyframes, two silent 30fps videos, 416 hashes verified. Sampled native frame review confirms separated entry silhouettes; original post-arrival positions and 175 gold match. Well/Altar offline pose review found no clear contact issue; preserve assets. Main promotion still pending baseline Smart QA; no main release or full-rate/audio/human acceptance claim. [Evidence](docs/TRAVEL_BATCH03_REVIEW.md#jack-group-approach--qa-candidate).
 
 ## Travel native gate checkpoint · 2026-12-04
 
