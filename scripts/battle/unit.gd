@@ -26,6 +26,12 @@ const ANIM_SOLE_Y := 92.5
 # wall-clock time. ~84px/s still plays at the authored 7fps cadence.
 const C3_WALK_PIXELS_PER_FRAME := 12.0
 const C3_WALK_MAX_PIXELS_PER_SAMPLE := 18.0
+# QA-only visual recovery. Keep the real HIT state, facing lock and
+# movement simulation intact. No new root offset or change in hit-stop.
+const QA_HIT_RECOVERY_ROLES := ["bone_thrall", "skeleton", "road_cleaver"]
+const QA_HIT_RECOVERY_START := 0.185
+var _qa_hit_recovery_started := false
+var _qa_hit_recovery_distance := 0.0
 # Horizontal visual travel dead zone (pixels/sec), not a movement rule.
 const WALK_FACING_SPEED := 18.0
 const WALK_FACING_HORIZONTAL_RATIO := 0.55
@@ -821,6 +827,7 @@ func _process(delta: float) -> void:
 	_face_walk_displacement(position - prior_position, delta)
 	z_index = int(position.y)
 	_readability_windup(pilot_candidate)
+	_qa_present_hit_recovery(position - prior_position, delta)
 	_update_skeletal_footfall(position.distance_to(prior_position), delta)
 	_sync_rim_visual()
 	queue_redraw()
@@ -1436,7 +1443,35 @@ func _uses_grounded_authored_motion() -> bool:
 		or (visual_role == "jack" and sprite_frames != null)
 
 
+# Evaluate after actual movement and facing resolution, not on AI intent.
+func _qa_present_hit_recovery(displacement: Vector2, delta: float) -> void:
+	if not bool(get_meta("qa_hit_recovery", false)) or team != 1 or visual_role not in QA_HIT_RECOVERY_ROLES:
+		return
+	if not alive or frame_state != "hit" or frame_one_shot_time <= 0.0 or attack_animating:
+		return
+	if not uses_polished_enemy_art or sprite_frames == null or not ANIMATION_LIBRARY.is_polished_enemy_frames(visual_role, sprite_frames):
+		return
+	if sprite_frames.get_frame_count("hit") != 3 or sprite_frames.get_frame_count("walk") != 6:
+		return
+	if frame_time < QA_HIT_RECOVERY_START:
+		return
+	# Do not display a forward footstep when retreating or barely moving.
+	# Preserve authored recoil cels 0/1/2 before the first recovery step.
+	var forward := visual_moving and absf(displacement.x) > maxf(0.65, WALK_FACING_SPEED * delta) \
+		and absf(displacement.x) > absf(displacement.y) * WALK_FACING_HORIZONTAL_RATIO \
+		and art_sprite.flip_h == (displacement.x < 0.0)
+	if forward:
+		_qa_hit_recovery_started = true
+		var pose := int(_qa_hit_recovery_distance / C3_WALK_PIXELS_PER_FRAME) % 6
+		art_sprite.texture = sprite_frames.get_frame_texture("walk", pose)
+		_qa_hit_recovery_distance += displacement.length()
+	elif _qa_hit_recovery_started:
+		# Once the visible recovery begins, never replay the previous recoil.
+		art_sprite.texture = sprite_frames.get_frame_texture("idle", 0)
+
 func _play_frame_one_shot(name: String) -> void:
+	_qa_hit_recovery_started = false
+	_qa_hit_recovery_distance = 0.0
 	if sprite_frames == null or not sprite_frames.has_animation(name):
 		return
 	frame_state = name

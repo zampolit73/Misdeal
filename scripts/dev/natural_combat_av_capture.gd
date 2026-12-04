@@ -78,6 +78,8 @@ func _cue(event: String, role: String, family: String, disposition: String, voic
 func _connect_units(b: Control) -> void:
 	for u: BattleUnit in b.units:
 		if u.visual_role=="jack": jack_seen=true
+		if variant=="enemy96_hit_candidate" and u.visual_role in u.QA_HIT_RECOVERY_ROLES:
+			u.set_meta("qa_hit_recovery",true)
 		if not u.diagnostic_attack.is_connected(_attack):
 			u.diagnostic_attack.connect(_attack)
 			u.diagnostic_damage.connect(_damage)
@@ -120,7 +122,7 @@ func _sample(b: Control) -> void:
 						break
 			a.merge({"displayed_anim":displayed_anim,"displayed_cel":displayed_cel,"polished":u.uses_polished_enemy_art,
 				"art_scale":[u.art_sprite.scale.x,u.art_sprite.scale.y],"root_scale":[u.scale.x,u.scale.y],
-				"art_rotation":u.art_sprite.rotation})
+				"art_rotation":u.art_sprite.rotation,"state_elapsed":u.frame_time})
 		_log(a)
 
 func _start_real(b: Control) -> void:
@@ -141,7 +143,7 @@ func _run() -> void:
 	out=args[0]
 	route=args[1]
 	if args.size()==3: variant=args[2]
-	if variant not in ["live","knight_sync","pet_crossbow_sync","boss_sync","enemy_sync","enemy96_live"]:
+	if variant not in ["live","knight_sync","pet_crossbow_sync","boss_sync","enemy_sync","enemy96_live","enemy96_hit_baseline","enemy96_hit_candidate"]:
 		_fail("Unknown pose variant")
 		return
 	DirAccess.make_dir_recursive_absolute(out)

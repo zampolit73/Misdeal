@@ -1,0 +1,32 @@
+{
+  "baseline": "118fcb16599af8ea34d424842be9ac0856ee9622",
+  "run": 47429737178,
+  "walk_actor_samples": 5049,
+  "stationary_walk_actor_samples": 342,
+  "stationary_threshold_px_per_frame": 0.03,
+  "longest_stationary_same_cel_frames": 11,
+  "moving_hit_examples": [
+    {
+      "role": "bone_thrall",
+      "route": "last_bell_jack",
+      "first": 189,
+      "last": 204,
+      "distance": 26
+    },
+    {
+      "role": "skeleton",
+      "route": "bone_warden",
+      "first": 312,
+      "last": 327,
+      "distance": 18.71
+    },
+    {
+      "role": "road_cleaver",
+      "route": "sack_under_canvas",
+      "first": 252,
+      "last": 267,
+      "distance": 17.03
+    }
+  ],
+  "limits": "Root displacement while HIT displayed; not exact foot segmentation. QA candidate, not production fix."
+}

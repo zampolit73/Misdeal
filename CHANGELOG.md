@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Enemy HIT recovery experiment · QA only
+
+- Stage a forward-motion-only late HIT display transition for three reviewed roles; keep original simulation, timers, source art and audio. Native comparison pending; main unchanged.
+
 ## Enemy animation 9.6 · five-role promotion · 2026-12-05
 
 - Promote five source-specific attack mappings after seven verified real attacks and unchanged gameplay/PCM in four paired routes. Keep field medic mapping out of live until natural weapon coverage. Expand native regression to eight routes; no changes to art, stats, support or audio.
