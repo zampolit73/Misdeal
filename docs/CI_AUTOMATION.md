@@ -3,6 +3,12 @@
 [Workflow and script inventory](DEV_TOOL_INVENTORY.md) · [QA Hub](QA_HUB.md) · [GUT](GUT_TESTING.md) · [Licensing](LICENSE_POLICY.md)
 
 
+## Current Travel timeout and focused native gate — 2026-12-04
+
+On baseline `8391428`, [Smart QA 47310996432](https://github.com/zampolit73/Misdeal/actions/runs/47310996432) completed steps 1–32 successfully, including GUT 481/481 and native Batch 02 31/31. Batch 03 printed its full 72/72, 288 V4, 576 V5, 360-frame pass marker at 10:25:21Z; the job was canceled immediately afterward at the 30-minute limit (runner start 09:55:10Z), before the independent file count/hash/upload step completed. Overall status canceled, not green; combined archive 1,063,727,413 bytes exceeds connector download limit. Batch 03 exit warnings: 305 ObjectDB instances and one resource still in use, separate cleanup follow-up. Extend main job budget to 45 minutes without relaxing individual timeouts or assertions; share the exact Batch 03 native gate with a path-scoped independent workflow so its evidence is available without waiting for the full release matrix.
+
+Both workflows call `scripts/ci/capture_travel_batch03_native.sh` from the repository root, retaining the exact route/provenance/frame count, strict error scan and manifest. The independent workflow triggers on its own files, the capture driver and Rescue V5, or manual dispatch. The full Release job retains every existing step; no gate is removed. Static workflow review only; the integrated run is pending.
+
 ## Travel native gate checkpoint — 2026-12-04
 
 On `4f31303`, [Smart QA 47305789229](https://github.com/zampolit73/Misdeal/actions/runs/47305789229) passed steps 1–31, all step 32 drivers through Pilot Batch 01 (11/11), and the independently executed Batch 03 step 33. Only step 32 Batch 02 failed: GDScript could not infer `waiting` from a dynamic Node2D property. Batch 03 passed 72/72 real V5 routes, 288 separate V4 and 576 V5 samples, 98/98 provenance and the exact 360 actual 1280×720 JPG frame gate. Overall CI remains red.

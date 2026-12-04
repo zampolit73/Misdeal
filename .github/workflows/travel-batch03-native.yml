@@ -1,0 +1,52 @@
+name: Travel Batch 03 native evidence
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/travel-batch03-native.yml'
+      - 'scripts/ci/capture_travel_batch03_native.sh'
+      - 'scripts/ci/verify_travel_batch03.py'
+      - 'scripts/dev/travel_batch03_capture.gd'
+      - 'scripts/travel/cinematic_v5/rescue_v5.gd'
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        shell: bash
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and prepare native renderer
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/travel-batch03"
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/travel-batch03/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/travel-batch03/import.log"; then exit 1; fi
+          if ! command -v xvfb-run >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri
+          fi
+      - name: Capture all 72 real routes with the full native gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > "$RUNNER_TEMP/travel-batch03/revision.txt"
+          bash scripts/ci/capture_travel_batch03_native.sh "$RUNNER_TEMP/travel-batch03"
+      - name: Upload isolated original frames and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: misdeal-travel-batch03-native
+          path: ${{ runner.temp }}/travel-batch03/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
