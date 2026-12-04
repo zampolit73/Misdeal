@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Jack measured visibility and technical audio triage · QA only
+
+- Fix analyzer projected bounds access; seven local self-tests and replay of captured actual masks passed. Preserve natural depth for sampled Jack fight. Record mixer request coverage and PCM levels; no production audio/rendering changes.
+
 ## Jack dense combat visibility diagnostic · QA only
 
 - Add source-alpha and post-draw transform measurement for actual Jack body coverage, separate caption-rectangle proxy. No production behavior change; native evidence pending.

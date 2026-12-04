@@ -1,0 +1,62 @@
+{
+  "revision": "38d058b7c6d74f224086e3d6ce5cf3065a4e0900",
+  "run": 47347084611,
+  "artifact": 15848707653,
+  "artifact_sha256": "ccded473ea2e592a20f457e1a2c52d178b62680f9bedc10a09520c03653daab2",
+  "workflow_status": "failed at analyzer; native capture passed",
+  "raw_events_sha256": "33c2f8c35ee15aadf75985bab6177d8c3ee23ff6caa4326ddd01f36013969a65",
+  "corrected_analyzer_self_tests": 7,
+  "samples": 529,
+  "unique_masks": 99,
+  "mean_fraction": 0.1730451031917916,
+  "half_hidden": 45,
+  "three_quarters_hidden": 0,
+  "worst": {
+    "frame": 273,
+    "fraction": 0.6787259142744789
+  },
+  "longest_half_hidden": {
+    "first": 244,
+    "last": 258,
+    "frames": 15
+  },
+  "bite_frames": [
+    {
+      "frame": 376,
+      "fraction": 0.2717035960770069
+    },
+    {
+      "frame": 450,
+      "fraction": 0.029250457038391225
+    },
+    {
+      "frame": 520,
+      "fraction": 0.005089058524173028
+    },
+    {
+      "frame": 604,
+      "fraction": 0.4289865601162368
+    }
+  ],
+  "normalized_records_equal": 6223,
+  "video_identical": true,
+  "pcm_identical": true,
+  "audio": {
+    "run": 47344675877,
+    "requests": 370,
+    "played": 334,
+    "throttled": 34,
+    "no_voice": 2,
+    "unknown_missing": 0,
+    "boss_attacks_played": 16,
+    "boss_phases_played": 2,
+    "peak_dbfs": [
+      -16.48736885673499,
+      -12.79041900073582,
+      -13.308333545398979,
+      -14.10838297107757
+    ],
+    "human_listening": "not performed"
+  },
+  "decision": "Retain natural depth for sampled fixture. Corrected CI rerun pending; no production changes."
+}

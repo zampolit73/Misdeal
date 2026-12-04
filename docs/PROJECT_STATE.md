@@ -73,6 +73,8 @@ Earlier runtime baseline on 3 December 2026: [`09cf79f`](https://github.com/zamp
 
 - **Animation & Audio 9.4:** QA-only exact-source projected Jack body occlusion probe staged in `qa/jack-occlusion`, native result pending. No production rendering or gameplay edit. [Handoff](HANDOFF.md).
 
+- **Animation & Audio 9.4:** original Jack capture successful, analyzer bug repaired and replayed locally: 529 samples, 45 >=50% covered, zero >=75%; 15-frame maximum half-hidden span. Preserve natural depth. Technical audio audit 370 requests, no missing streams/clipping, all boss attacks/phases/results played; human listening remains open. QA corrected rerun pending.
+
 ## Developer tools and CI
 
 The 33 workflows are mapped by purpose. Twenty-one share the checksum-verified Godot installer. Smart QA skips the false Release escalation caused by Travel or arena Markdown filenames, retains its runtime gates, and leaves F6 QA Hub and campaign code intact. See the [baseline, comparison and remaining candidates](CI_AUTOMATION.md).

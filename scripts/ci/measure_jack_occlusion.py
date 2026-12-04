@@ -12,6 +12,9 @@ import math
 import pathlib
 import sys
 
+Projected = collections.namedtuple("Projected", "w h alpha x y rw rh a b c d tx ty det bounds fh fv opacity")
+
+
 def projected(actor, masks):
     w, h, alpha = masks[actor["mask"]]
     x, y, rw, rh = actor["rect"]
@@ -23,7 +26,7 @@ def projected(actor, masks):
               max(0,math.floor(min(p[1] for p in corners))),
               min(1280,math.ceil(max(p[0] for p in corners))),
               min(720,math.ceil(max(p[1] for p in corners))))
-    return (w,h,alpha,x,y,rw,rh,a,b,c,d,tx,ty,det,bounds,actor["flip_h"],actor["flip_v"],actor["alpha"])
+    return Projected(w,h,alpha,x,y,rw,rh,a,b,c,d,tx,ty,det,bounds,actor["flip_h"],actor["flip_v"],actor["alpha"])
 
 def opaque(p, sx, sy):
     w,h,alpha,x,y,rw,rh,a,b,c,d,tx,ty,det,bounds,fh,fv,opacity=p
@@ -44,13 +47,13 @@ def measure(row, masks):
     dog=next(a for a in row["actors"] if a["id"] == row["jack_id"])
     depth=(dog["z"],dog["order"])
     p=projected(dog,masks)
-    x0,y0,x1,y1=p[13]
+    x0,y0,x1,y1=p.bounds
     fronts=[]
     for a in row["actors"]:
         if (a["z"],a["order"]) <= depth or a["id"]==dog["id"]:
             continue
         q=projected(a,masks)
-        l,t,r,b=q[13]
+        l,t,r,b=q.bounds
         if l < x1 and r > x0 and t < y1 and b > y0:
             fronts.append((a,q))
     fronts.sort(key=lambda x:(x[0]["z"],x[0]["order"]),reverse=True)
@@ -91,7 +94,14 @@ def self_test():
     assert measure(row,masks)["covered_fraction"]==1
     other["alpha"]=0.2
     assert measure(row,masks)["covered_fraction"]==0
-    print("OCCLUSION_SELF_TEST_PASS 5 cases")
+    # Rotation changes the determinant and bounding rectangle independently.
+    dog["flip_h"]=False
+    dog["matrix"]=[0,-2,2,0,20,10]
+    assert projected(dog,masks).bounds == (16,10,20,14)
+    assert measure(row,masks)["opaque_pixels"] == 8
+    row["caption_rects"]=[{"rect":[16,10,2,2]}]
+    assert measure(row,masks)["caption_rect_fraction_upper_bound"] == 0.5
+    print("OCCLUSION_SELF_TEST_PASS 7 cases")
 
 if sys.argv[1]=="--self-test":
     self_test()
