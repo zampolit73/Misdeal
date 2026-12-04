@@ -1,5 +1,13 @@
 # Misdeal — next session
 
+## Animation & Audio 9.3 — ordinary boss activation verified and promoted (2026-12-04)
+
+Main `b7269dd` Smart QA [47342858169](https://github.com/zampolit73/Misdeal/actions/runs/47342858169) completed success. All four no-metadata native jobs [47344675877](https://github.com/zampolit73/Misdeal/actions/runs/47344675877) succeeded at `d4b8eaa`. Downloaded all four archives; verified SHA-256, exact revision and 20 manifest entries. Compared against main `b7269dd` native 47342858191: all 28,532 normalized ordered gameplay records match (Last Bell 6,136, Two Uniforms 4,581, Warden 8,671, Gart 9,144). Original results, frame counts and natural phases retained. 4,375 frames, 18 Knight, 4 Jack, 10 crossbow and 16 boss attacks at contact cel 3; zero reverse-walk samples. All actor audio requests match. Three mixer WAVs byte-identical; Warden changes two wall-clock throttle decisions, with peak -13.31 dBFS, no sample clipping. Previously documented capture-clock limitation, no audio code changed. Promote exact tested renderer/recorder/verifier/workflow bytes to main with documentation-only checkpoint. Integrated main CI pending; old optional F6 melee pilot and fallback unchanged.
+
+Next: Jack dense combat occlusion. Native full-frame 604 from Last Bell shows the pet's name and HP remain visible but body is largely hidden by the Knight and Bellkeeper. Existing broad-phase proximity is not a pixel occlusion measurement. Measure actual sprite alpha/transform/depth before selecting a minimal presentation fix; avoid moving combat units, changing scale, forcing z-order or adding distracting permanent HUD. Human listening and normal-speed motion/F5 campaign remain open. Do not claim complete audio acceptance based on Movie Maker.
+
+Earlier checkpoints below are historical.
+
 ## Animation & Audio 9.3 — native boss candidate accepted, production guard staging (2026-12-04)
 
 Main `b7269dd` four-route [native run 47342858191](https://github.com/zampolit73/Misdeal/actions/runs/47342858191) all success without metadata. Downloaded four archives, verified archive SHA-256 and all 20 evidence hashes. Exactly 28,532 ordered normalized gameplay records match `817534d`; 4,375 frames, 18/18 Knight, 4/4 Jack, 10/10 crossbow contact poses, no reverse walk. Three of four PCM files identical; Warden differs in two throttle decisions (ranger release and arrow impact at process frame 1107), even though Warden was unaffected by the pet/crossbow change. Main Smart QA 47342858169 still in progress, do not cancel.

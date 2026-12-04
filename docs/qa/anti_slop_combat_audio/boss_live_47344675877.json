@@ -1,0 +1,39 @@
+{
+  "revision": "d4b8eaa6f61df796fb8e2f117eee7df28d0441e1",
+  "run": 47344675877,
+  "baseline": "b7269dd4dc3c60a1e82829ac1e9d10f1ff2f67",
+  "baseline_run": 47342858191,
+  "verified_manifest_entries": 20,
+  "frames": 4375,
+  "gameplay_records_equal": 28532,
+  "contact_counts": {
+    "knight": 18,
+    "jack": 4,
+    "road_deserter_crossbow": 10,
+    "bone_warden": 11,
+    "gart": 5
+  },
+  "natural_phases": 2,
+  "pcm_equal": 3,
+  "actor_audio_requests_equal": 4,
+  "reverse_walk_samples": 0,
+  "artifacts": [
+    {
+      "id": 15847895606,
+      "sha256": "88cd1b1306cd9c38f5499f428df6fffb8556cda447b835c17ff566e135e5f6fd"
+    },
+    {
+      "id": 15848000598,
+      "sha256": "37d7c41738c2bcfc2681fc56c94bfd86a8d4593a01bb498e86a5f3a3a4cc683b"
+    },
+    {
+      "id": 15845144027,
+      "sha256": "51c2ae3e6e3dc0332237839a3d6ed43157c107cec273ded672ad17b26ab7be7c"
+    },
+    {
+      "id": 15846828351,
+      "sha256": "af60279abd298d95adfeb19436db648c187c8f426e6c2dffc0a7c27ab8853861"
+    }
+  ],
+  "limits": "Native sampled contact timing; human motion/listening and dense overlap remain open."
+}

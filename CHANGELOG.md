@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Boss contact production activation · 2026-12-04
+
+- Promote exact no-metadata native-tested boss renderer after four successful routes and 28,532 identical gameplay rows. Preserve audio and balance, note Warden capture throttle variability. Integrated main CI pending.
+
 ## Boss contact native evidence · Animation & Audio 9.3 · QA only · 2026-12-04
 
 - Verify all 16 boss contact poses and both natural phases, exact gameplay trace equality. Stage ordinary renderer activation without metadata and restore full four-route regression. Document Warden wall-clock mixer variability and Jack crowd occlusion separately. Main unchanged; no-metadata native verification pending.
