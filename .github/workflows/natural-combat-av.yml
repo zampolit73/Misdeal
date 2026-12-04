@@ -3,12 +3,13 @@ name: Natural combat motion and stereo evidence
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'qa/motion-audio-native', 'qa/jack-crossbow-contact', 'qa/boss-contact']
+    branches: ['qa/jack-occlusion']
     paths:
       - '.github/workflows/natural-combat-av.yml'
       - 'scripts/dev/natural_combat_av_capture.gd'
       - 'scripts/ci/verify_natural_combat_av.py'
       - 'scripts/battle/unit.gd'
+      - 'scripts/ci/measure_jack_occlusion.py'
 
 permissions:
   contents: read
@@ -22,13 +23,7 @@ jobs:
       matrix:
         include:
           - route: last_bell_jack
-            variant: pet_crossbow_sync
-          - route: two_uniforms
-            variant: pet_crossbow_sync
-          - route: bone_warden
-            variant: boss_sync
-          - route: gart
-            variant: boss_sync
+            variant: jack_occlusion
     steps:
       - uses: actions/checkout@v4
       - name: Install checksum-verified Godot
@@ -62,13 +57,15 @@ jobs:
             --write-movie "$dest/native.avi" --fixed-fps 60 \
             --script res://scripts/dev/natural_combat_av_capture.gd -- "$dest" "$ROUTE" "$VARIANT" 2>&1 | tee "$dest/capture.log"
           grep -Fq "NATURAL_AV_PASS $ROUTE" "$dest/capture.log"
-          if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|Shader compilation failed|NATURAL_AV_FAIL' "$dest/capture.log"; then exit 1; fi
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|Shader compilation failed|NATURAL_AV_FAIL|OCCLUSION_MASK_FAIL' "$dest/capture.log"; then exit 1; fi
           ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:v:0 -map 0:a:0 \
             -c:v libx264 -threads 2 -preset fast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$dest/motion.mp4"
           ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:a:0 -c:a pcm_s16le "$dest/mixer.wav"
           python3 scripts/ci/verify_natural_combat_av.py "$dest" "$ROUTE" "$VARIANT"
+          python3 scripts/ci/measure_jack_occlusion.py --self-test
+          python3 scripts/ci/measure_jack_occlusion.py "$dest/events.jsonl" "$dest/occlusion_report.json"
           sha256sum "$dest/native.avi" > "$dest/native_source.sha256"
-          (cd "$dest" && sha256sum motion.mp4 mixer.wav events.jsonl report.json revision.txt > evidence.sha256)
+          (cd "$dest" && sha256sum motion.mp4 mixer.wav events.jsonl report.json revision.txt occlusion_report.json > evidence.sha256)
       - name: Upload per-route video, original PCM and telemetry
         if: always()
         uses: actions/upload-artifact@v4

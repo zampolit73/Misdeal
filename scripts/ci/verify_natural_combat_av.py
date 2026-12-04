@@ -68,9 +68,9 @@ for r in rows:
     p = poses.get((r["engine_frame"], actor["id"]))
     contacts.append({"role":actor["role"],"frame":r["engine_frame"],"anim":p["anim"] if p else None,"cel":p["cel"] if p else None})
 knight = [r for r in contacts if r["role"] == "knight"]
-if variant in ("knight_sync","pet_crossbow_sync","boss_sync"):
+if variant in ("knight_sync","pet_crossbow_sync","boss_sync","jack_occlusion"):
     assert knight and all(r["anim"] == "attack" and r["cel"] in (3,4) for r in knight), knight
-if variant == "pet_crossbow_sync":
+if variant in ("pet_crossbow_sync", "jack_occlusion"):
     role = "jack" if sys.argv[2] == "last_bell_jack" else "road_deserter_crossbow"
     selected = [r for r in contacts if r["role"] == role]
     assert selected and all(r["anim"] == "attack" and r["cel"] == 3 for r in selected), selected

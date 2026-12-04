@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Jack dense combat visibility diagnostic · QA only
+
+- Add source-alpha and post-draw transform measurement for actual Jack body coverage, separate caption-rectangle proxy. No production behavior change; native evidence pending.
+
 ## Boss contact production activation · 2026-12-04
 
 - Promote exact no-metadata native-tested boss renderer after four successful routes and 28,532 identical gameplay rows. Preserve audio and balance, note Warden capture throttle variability. Integrated main CI pending.

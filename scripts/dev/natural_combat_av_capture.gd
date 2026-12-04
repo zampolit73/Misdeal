@@ -19,6 +19,7 @@ var attack_count := 0
 var damage_count := 0
 var jack_seen := false
 var previous: Dictionary = {}
+var occlusion_masks: Dictionary = {}
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -77,6 +78,49 @@ func _connect_units(b: Control) -> void:
 			u.diagnostic_audio_requested.connect(_requested)
 			u.boss_enraged.connect(_phase)
 
+# QA-only post-draw geometry: export the exact displayed texture alpha once.
+# Do not alter sprites, their ordering, collisions or the battle tree.
+func _capture_occlusion_geometry(b: Control) -> void:
+	var jack: BattleUnit
+	for u: BattleUnit in b.units:
+		if u.visual_role == "jack" and u.alive and u.combat_started:
+			jack = u
+			break
+	if not is_instance_valid(jack):
+		return
+	var actors: Array[Dictionary] = []
+	var captions: Array[Dictionary] = []
+	for u: BattleUnit in b.units:
+		var sprite: Sprite2D = u.art_sprite
+		if is_instance_valid(sprite) and sprite.is_visible_in_tree() and sprite.texture != null:
+			var texture: Texture2D = sprite.texture
+			var key: int = texture.get_instance_id()
+			if not occlusion_masks.has(key):
+				var img: Image = texture.get_image()
+				if img == null or img.is_empty() or img.get_size() != Vector2i(texture.get_size()):
+					push_error("OCCLUSION_MASK_FAIL: texture region unavailable")
+					return
+				img.convert(Image.FORMAT_RGBA8)
+				var raw: PackedByteArray = img.get_data()
+				var alpha := PackedByteArray()
+				alpha.resize(img.get_width() * img.get_height())
+				for i in range(alpha.size()):
+					alpha[i] = raw[i * 4 + 3]
+				occlusion_masks[key] = true
+				_log({"type":"sprite_mask","key":key,"size":[img.get_width(),img.get_height()],"alpha":Marshalls.raw_to_base64(alpha)})
+			var xform: Transform2D = sprite.get_global_transform_with_canvas()
+			var rect: Rect2 = sprite.get_rect()
+			actors.append({"id":u.get_instance_id(),"role":u.visual_role,"alive":u.alive,"mask":key,
+				"matrix":[xform.x.x,xform.y.x,xform.x.y,xform.y.y,xform.origin.x,xform.origin.y],
+				"rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],
+				"flip_h":sprite.flip_h,"flip_v":sprite.flip_v,"z":u.z_index+sprite.z_index,
+				"order":u.get_index(),"alpha":u.modulate.a*sprite.modulate.a*sprite.self_modulate.a})
+		for label: Control in [u.health_bar,u.name_label]:
+			if is_instance_valid(label) and label.is_visible_in_tree():
+				var bounds: Rect2 = label.get_global_rect()
+				captions.append({"role":u.visual_role,"kind":String(label.name),"rect":[bounds.position.x,bounds.position.y,bounds.size.x,bounds.size.y]})
+	_log({"type":"occlusion_geometry","jack_id":jack.get_instance_id(),"actors":actors,"caption_rects":captions})
+
 func _sample(b: Control) -> void:
 	for u: BattleUnit in b.units:
 		if not is_instance_valid(u.art_sprite): continue
@@ -114,7 +158,7 @@ func _run() -> void:
 	out=args[0]
 	route=args[1]
 	if args.size()==3: variant=args[2]
-	if variant not in ["live","knight_sync","pet_crossbow_sync","boss_sync"]:
+	if variant not in ["live","knight_sync","pet_crossbow_sync","boss_sync","jack_occlusion"]:
 		_fail("Unknown pose variant")
 		return
 	DirAccess.make_dir_recursive_absolute(out)
@@ -202,6 +246,8 @@ func _run() -> void:
 			_fail("No battle after draw")
 			return
 		_sample(b)
+		if variant == "jack_occlusion":
+			_capture_occlusion_geometry(b)
 		if i==0:
 			var image := root.get_texture().get_image()
 			if image==null or image.get_size()!=Vector2i(1280,720):
