@@ -81,6 +81,10 @@ Earlier runtime baseline on 3 December 2026: [`09cf79f`](https://github.com/zamp
 
 - **Enemy Animation 9.6:** five additional role mappings native-compared, 7/7 attacks, 14,077 identical successful-pair records; promoted ordinary activation, four expanded + four previous native gates pending. Medic attack unverified (positive 18 HP heal observed); kept out of live table. No art/mechanics change.
 
+- **Enemy Animation 9.7:** all eight 9.6 ordinary native gates verified (42,980 exact gameplay rows, eight identical PCM). Six special creature/caster source mappings plus medic-only retry staged in isolated QA; actual controller counters included in paired trace. No main runtime changes, candidate results pending.
+
+- **Enemy Animation 9.7:** six additional contact mappings promoted, seven natural attacks and 18,184 matched gameplay rows, four identical PCM. Homunculus excluded; whistle/master-death coverage missing. 12-route live gate pending. Separate late-HIT motion experiment in QA.
+
 ## Developer tools and CI
 
 The 33 workflows are mapped by purpose. Twenty-one share the checksum-verified Godot installer. Smart QA skips the false Release escalation caused by Travel or arena Markdown filenames, retains its runtime gates, and leaves F6 QA Hub and campaign code intact. See the [baseline, comparison and remaining candidates](CI_AUTOMATION.md).

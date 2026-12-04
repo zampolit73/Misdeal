@@ -11,6 +11,10 @@ const ROUTES := {
 	"sack_under_canvas":"road_battle:act2_sack_under_canvas",
 	"broken_signpost":"road_battle:act2_broken_signpost",
 	"sealed_granary":"road_battle:act2_sealed_granary",
+	"bone_shepherd":"card:bone_shepherd",
+	"defiled_laboratory":"card:defiled_laboratory",
+	"threadbare_theatre":"card:threadbare_theatre",
+	"medic_solo":"road_battle:act2_sealed_granary",
 }
 const MAX_FRAMES := 3600
 const RESULT_TAIL := 120
@@ -81,7 +85,7 @@ func _connect_units(b: Control) -> void:
 		if not u.diagnostic_attack.is_connected(_attack):
 			u.diagnostic_attack.connect(_attack)
 			u.diagnostic_damage.connect(_damage)
-			if variant.begins_with("enemy96_"):
+			if (variant.begins_with("enemy96_") or variant.begins_with("enemy97_")):
 				u.diagnostic_heal.connect(_heal)
 			u.damage_received.connect(_received)
 			u.diagnostic_audio_requested.connect(_requested)
@@ -104,7 +108,7 @@ func _sample(b: Control) -> void:
 		var facing_left: bool = u.art_sprite.flip_h!=source_left
 		var sole: Vector2 = u.art_sprite.to_global(Vector2(0,u.get_animation_sole_y()-48.0))
 		a.merge({"type":"pose","anim":u.frame_state,"cel":cel,"dx":d.x,"dy":d.y,"facing_left":facing_left,"combat_started":u.combat_started,"moving":u.visual_moving,"attacking":u.attack_animating,"enraged":u.enraged,"alpha":u.modulate.a,"visible":u.art_sprite.is_visible_in_tree(),"sole_error":sole.y-u.global_position.y-u.FLOOR_CONTACT_Y})
-		if variant.begins_with("enemy96_"):
+		if (variant.begins_with("enemy96_") or variant.begins_with("enemy97_")):
 			# Keep actual displayed pose separate from the simulation state.
 			# Returning to an idle texture during attack recovery is legitimate.
 			var displayed_anim: String = u.frame_state if cel >= 0 else ""
@@ -122,6 +126,18 @@ func _sample(b: Control) -> void:
 				"art_scale":[u.art_sprite.scale.x,u.art_sprite.scale.y],"root_scale":[u.scale.x,u.scale.y],
 				"art_rotation":u.art_sprite.rotation})
 		_log(a)
+
+# Observe the actual special controllers, not synthetic ability calls.
+func _sample_specials(b: Control) -> void:
+	if is_instance_valid(b.shepherd_whistle_controller):
+		var c: BoneShepherdWhistleController = b.shepherd_whistle_controller
+		_log({"type":"special","kind":"whistle","phase":c.phase,"warnings":c.warning_count,"rushes":c.rush_count,"expiries":c.expiry_count})
+	if is_instance_valid(b.laboratory_hazards_controller):
+		var c: LaboratoryHazardController = b.laboratory_hazards_controller
+		_log({"type":"special","kind":"laboratory","phase":c.phase,"warnings":c.warnings,"pulses":c.pulses,"spills":c.spills,"zones":c.zones.size(),"running":c.running})
+	if is_instance_valid(b.thread_tether_controller):
+		var c: ThreadTetherController = b.thread_tether_controller
+		_log({"type":"special","kind":"threads","connected":c.connections_made,"broken":c.connections_broken,"master_death_breaks":c.master_death_breaks,"running":c.running})
 
 func _start_real(b: Control) -> void:
 	var plan: Node = b.combat_plan_controller
@@ -141,7 +157,7 @@ func _run() -> void:
 	out=args[0]
 	route=args[1]
 	if args.size()==3: variant=args[2]
-	if variant not in ["live","knight_sync","pet_crossbow_sync","boss_sync","enemy_sync","enemy96_live"]:
+	if variant not in ["live","knight_sync","pet_crossbow_sync","boss_sync","enemy_sync","enemy96_live","enemy97_live"]:
 		_fail("Unknown pose variant")
 		return
 	DirAccess.make_dir_recursive_absolute(out)
@@ -168,6 +184,8 @@ func _run() -> void:
 		return
 	seed(713)
 	var options := {"roles":["knight","ranger","mage"],"gold":200,"seed":713,"upgrades":true}
+	if route=="medic_solo":
+		options["roles"]=["knight"]
 	if route=="last_bell_jack":
 		if not session.prepare(entry,options):
 			_fail("Jack fixture preparation")
@@ -229,6 +247,8 @@ func _run() -> void:
 			_fail("No battle after draw")
 			return
 		_sample(b)
+		if variant.begins_with("enemy97_"):
+			_sample_specials(b)
 		if i==0:
 			var image := root.get_texture().get_image()
 			if image==null or image.get_size()!=Vector2i(1280,720):

@@ -1,0 +1,52 @@
+{
+  "revision": "118fcb16599af8ea34d424842be9ac0856ee9622",
+  "run": 47429737178,
+  "verified_manifest_entries": 40,
+  "frames": 6852,
+  "rows_equal": 42980,
+  "pcm_equal": 8,
+  "reverse_walk_samples": 0,
+  "artifacts": [
+    {
+      "id": 15893506744,
+      "sha256": "ca9a62a4840ef1fc0e4c56aab059ff5e7375d93208ae37d018480f69a4c1facc"
+    },
+    {
+      "id": 15893276893,
+      "sha256": "1facc3d8d841da55a8907a9834da865b805790b4b9a4c9c8e5fa3a641186e329"
+    },
+    {
+      "id": 15893202214,
+      "sha256": "4ce7416edb6e974f0fe18712f7be666d558ed8a5b7a9ea33b1a5ab82fdd5d0ab"
+    },
+    {
+      "id": 15892342578,
+      "sha256": "25f83c0996a5a7e5c5ada6f7f07a2d4d1fad065ea3846c5026334b83524d7a2e"
+    },
+    {
+      "id": 15892118391,
+      "sha256": "0cdf6fbce7bed884cd3a66840b0584c2d723b22d7704cd06a383c3337880b4a1"
+    },
+    {
+      "id": 15890933145,
+      "sha256": "72f5c11c5fdcab7f15062dd1fde82900ad629231da4f8d5ccc82a83e343669da"
+    },
+    {
+      "id": 15890878158,
+      "sha256": "b3c915ae8e89f0c32911bec0a1282b0c45aa75e4d000d52ed56e3a2a00010fda"
+    },
+    {
+      "id": 15890823241,
+      "sha256": "c6596444fd3ff339944f9398f9c3cce3ae15bb21cf85f3f4e2d838a1ab63ca9a"
+    }
+  ],
+  "source_review": {
+    "bone_shepherd": "11e81f1c0e5e5d1316bf321420b6f456e2d8df52",
+    "ossuary_lamb": "e823815d7e17a83995b116453d3a5359c08dbde5",
+    "plague_alchemist": "54d0e1ae1c562106f70bdbeb7731ff34a55bc2e4",
+    "unstable_homunculus": "723a9203fdee0acb9ec3328ecd0e62ca906602ff",
+    "threadbare_puppeteer": "70ccc451d56abcca3e4e95f79db1aab01b744465",
+    "bone_marionette": "1e029c12144491aae577e15fb17a2d36ffccd72a"
+  },
+  "limits": "9.7 source review and paired QA candidate only; special ability presentation, gait and human acceptance pending."
+}

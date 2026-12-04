@@ -37,6 +37,14 @@ jobs:
             variant: enemy96_live
           - route: broken_signpost
             variant: enemy96_live
+          - route: bone_shepherd
+            variant: enemy97_live
+          - route: defiled_laboratory
+            variant: enemy97_live
+          - route: threadbare_theatre
+            variant: enemy97_live
+          - route: medic_solo
+            variant: enemy97_live
     steps:
       - uses: actions/checkout@v4
       - name: Install checksum-verified Godot

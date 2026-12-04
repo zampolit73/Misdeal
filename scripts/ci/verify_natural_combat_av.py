@@ -98,7 +98,9 @@ if variant == "enemy_sync":
         assert all(r["anim"] == "attack" and r["cel"] == contact for r in selected), (role, selected)
     # Also verify every reviewed role actually observed in the other routes.
     reviewed = {"skeleton":3,"bone_thrall":4,"grave_bellkeeper":3,"bone_archer":4,"royal_deserter_shield":3,
-                "crypt_guard":3,"pallbearer":3,"funeral_priest":3,"road_cleaver":3,"road_spearman":3}
+                "crypt_guard":3,"pallbearer":3,"funeral_priest":3,"road_cleaver":3,"road_spearman":3,
+                "bone_shepherd":3,"ossuary_lamb":3,"plague_alchemist":4,
+                "threadbare_puppeteer":5,"bone_marionette":5,"road_field_medic":3}
     for r in contacts:
         if r["role"] in reviewed:
             assert r["anim"] == "attack" and r["cel"] == reviewed[r["role"]], r
@@ -123,10 +125,40 @@ if variant == "enemy96_live":
             assert r["anim"] == "attack" and r["cel"] in expected_hero, r
     assert not any(r["facing_left"] != (r["dx"] < 0) for r in walk)
     assert not any(r["type"] == "cue" and r["disposition"] in ("unknown","missing_stream") for r in rows)
+if variant == "enemy97_live":
+    expected = {
+        "bone_shepherd":{"bone_shepherd":(1,3),"ossuary_lamb":(1,3)},
+        "defiled_laboratory":{"plague_alchemist":(1,4)},
+        "threadbare_theatre":{"threadbare_puppeteer":(1,5),"bone_marionette":(2,5)},
+        "medic_solo":{"road_field_medic":(1,3)},
+    }[sys.argv[2]]
+    for role,(count,cel) in expected.items():
+        selected=[r for r in contacts if r["role"]==role]
+        assert len(selected)==count,(role,selected)
+        assert all(r["anim"]=="attack" and r["cel"]==cel for r in selected),selected
+        art=[r for r in rows if r["type"]=="pose" and r["role"]==role and r["visible"]]
+        assert art and all(r["polished"] for r in art),role
+        for anim,num in (("idle",4),("walk",6),("hit",3),("death",6)):
+            assert set(range(num)) <= {p["displayed_cel"] for p in art if p["displayed_anim"]==anim},(role,anim)
+    special_expected={
+        "bone_shepherd":("whistle",{"warnings":0,"rushes":0,"expiries":0}),
+        "defiled_laboratory":("laboratory",{"warnings":1,"pulses":10,"spills":2}),
+        "threadbare_theatre":("threads",{"connected":2,"broken":2,"master_death_breaks":0}),
+    }
+    if sys.argv[2] in special_expected:
+        kind,values=special_expected[sys.argv[2]]
+        special=[r for r in rows if r["type"]=="special" and r["kind"]==kind]
+        assert special,kind
+        assert {k:max(r[k] for r in special) for k in values}==values,(kind,values)
+    if sys.argv[2]=="medic_solo":
+        heals=[r for r in rows if r["type"]=="heal" and r["actor"]["role"]=="road_field_medic"]
+        assert len(heals)==1 and abs(heals[0]["amount"]-14.76)<0.01,heals
+    assert not any(r["facing_left"] != (r["dx"] < 0) for r in walk)
+    assert not any(r["type"] == "cue" and r["disposition"] in ("unknown","missing_stream") for r in rows)
 # Existing four-route regression remains strict. Expanded scenarios may
 # naturally kill an actor before its first attack; retain that as a coverage
 # gap instead of forcing damage or pretending its animation was exercised.
-if not variant.startswith("enemy96_"):
+if not variant.startswith(("enemy96_", "enemy97_")):
     for role, cel in (("mage",2),("ranger",4)):
         relevant = [r for r in contacts if r["role"] == role]
         assert relevant and any(r["cel"] == cel and r["anim"] == "attack" for r in relevant), relevant

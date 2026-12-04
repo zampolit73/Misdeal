@@ -945,7 +945,14 @@ func _live_boss_contact_sync() -> bool:
 # Source-reviewed enemy attack presentation. Each row identifies
 # preparation, authoritative contact and visual recovery.
 # Keep gameplay timers and every unreviewed atlas unchanged.
+# The special ability controllers retain their own authority.
 const ENEMY_CONTACT_POSES := {
+	"bone_shepherd": {"prep":[1,2],"contact":3,"recovery":[[0.10,3],[0.21,5]]},
+	"ossuary_lamb": {"prep":[0,1],"contact":3,"recovery":[[0.065,3],[0.145,4],[0.22,5]]},
+	"plague_alchemist": {"prep":[1,2],"contact":4,"recovery":[[0.095,4],[0.22,5]]},
+	"threadbare_puppeteer": {"prep":[2,3],"contact":5,"recovery":[[0.12,5],[0.22,4]]},
+	"bone_marionette": {"prep":[1,2],"contact":5,"recovery":[[0.10,5]]},
+	"road_field_medic": {"prep":[1,2],"contact":3,"recovery":[[0.08,3],[0.16,4],[0.23,5]]},
 	"crypt_guard": {"prep":[1,2],"contact":3,"recovery":[[0.11,3],[0.21,0]]},
 	"pallbearer": {"prep":[1,2],"contact":3,"recovery":[[0.10,3],[0.22,4]]},
 	"funeral_priest": {"prep":[1,2],"contact":3,"recovery":[[0.09,3],[0.18,4]]},

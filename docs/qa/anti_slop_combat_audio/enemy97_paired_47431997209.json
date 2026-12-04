@@ -1,0 +1,59 @@
+{
+  "revision": "6967395fb7fadc76d2b5ac45ba9cddadbf4a98ee",
+  "run": 47431997209,
+  "verified_manifest_entries": 40,
+  "frames": 3043,
+  "gameplay_rows_equal": 18184,
+  "pcm_equal": 4,
+  "contacts": {
+    "bone_shepherd": 1,
+    "ossuary_lamb": 1,
+    "plague_alchemist": 1,
+    "threadbare_puppeteer": 1,
+    "bone_marionette": 2,
+    "road_field_medic": 1
+  },
+  "excluded": {
+    "unstable_homunculus": "No natural attack; no live mapping"
+  },
+  "special_coverage": {
+    "whistle": {
+      "warnings": 0,
+      "rushes": 0,
+      "expiries": 0
+    },
+    "laboratory": {
+      "warnings": 1,
+      "pulses": 10,
+      "spills": 2
+    },
+    "threads": {
+      "connected": 2,
+      "broken": 2,
+      "master_death_breaks": 0
+    },
+    "medic": {
+      "frame": 428,
+      "amount": 14.76
+    }
+  },
+  "artifacts": [
+    {
+      "id": 15893800105,
+      "sha256": "ab9176ec373af1539ce8032533ab3ed8997d2218cd426dff6638082916d67ec4"
+    },
+    {
+      "id": 15892584741,
+      "sha256": "6556b6656f3ab8666c07c7885098809d87a9bde53fb1159c92a663a53e419b40"
+    },
+    {
+      "id": 15891489430,
+      "sha256": "bb46d68987c0642cdcc838842949868ecba9bbe66cd6fdd872ecd139a2fdf1da"
+    },
+    {
+      "id": 15891054906,
+      "sha256": "7a9812aefddef2adc2e6efdb0be2f38ba1397c3e208555945ba7663a6f55db3d"
+    }
+  ],
+  "limits": "One comparison failed due to missing Homunculus attack; zero whistle or master-death coverage; no human playback acceptance."
+}
