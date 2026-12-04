@@ -68,12 +68,23 @@ for r in rows:
     p = poses.get((r["engine_frame"], actor["id"]))
     contacts.append({"role":actor["role"],"frame":r["engine_frame"],"anim":p["anim"] if p else None,"cel":p["cel"] if p else None})
 knight = [r for r in contacts if r["role"] == "knight"]
-if variant in ("knight_sync","pet_crossbow_sync"):
+if variant in ("knight_sync","pet_crossbow_sync","boss_sync"):
     assert knight and all(r["anim"] == "attack" and r["cel"] in (3,4) for r in knight), knight
 if variant == "pet_crossbow_sync":
     role = "jack" if sys.argv[2] == "last_bell_jack" else "road_deserter_crossbow"
     selected = [r for r in contacts if r["role"] == role]
     assert selected and all(r["anim"] == "attack" and r["cel"] == 3 for r in selected), selected
+if variant == "boss_sync":
+    role = "bone_warden" if sys.argv[2] == "bone_warden" else "gart"
+    selected = [r for r in contacts if r["role"] == role]
+    phases = [r["engine_frame"] for r in rows if r["type"] == "phase" and r["actor"]["role"] == role]
+    assert len(phases) == 1 and summary[0]["phase_count"] == 1, phases
+    assert selected and all(r["anim"] == "attack" and r["cel"] == 3 for r in selected), selected
+    assert any(r["frame"] < phases[0] for r in selected)
+    assert any(r["frame"] > phases[0] for r in selected)
+    if role == "gart":
+        crossbow = [r for r in contacts if r["role"] == "road_deserter_crossbow"]
+        assert crossbow and all(r["anim"] == "attack" and r["cel"] == 3 for r in crossbow), crossbow
 for role, cel in (("mage",2),("ranger",4)):
     relevant = [r for r in contacts if r["role"] == role]
     assert relevant and any(r["cel"] == cel and r["anim"] == "attack" for r in relevant), relevant

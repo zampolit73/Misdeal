@@ -65,6 +65,8 @@ Earlier runtime baseline on 3 December 2026: [`09cf79f`](https://github.com/zamp
 
 - **Animation & Audio 9.2:** Jack and crossbow contact native QA passed 14/14 strikes, 19,861 identical gameplay records and three identical PCM WAVs. Ordinary exact-source activation promoted; four-route main CI pending. Boss contact lag confirmed; Jack crowd occlusion remains. [Evidence](qa/anti_slop_combat_audio/README.md).
 
+- **Animation & Audio 9.3:** Warden/Gart 16 original contact events at cel 0; source-specific boss candidate staged in `qa/boss-contact`, no main behavior changes. Natural pre/post-phase native comparison pending. [Evidence](qa/anti_slop_combat_audio/README.md).
+
 ## Developer tools and CI
 
 The 33 workflows are mapped by purpose. Twenty-one share the checksum-verified Godot installer. Smart QA skips the false Release escalation caused by Travel or arena Markdown filenames, retains its runtime gates, and leaves F6 QA Hub and campaign code intact. See the [baseline, comparison and remaining candidates](CI_AUTOMATION.md).

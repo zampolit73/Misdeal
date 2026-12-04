@@ -928,7 +928,28 @@ func _live_pet_crossbow_contact_sync() -> bool:
 		return team == 0 and ANIMATION_LIBRARY.get_frames("jack") == sprite_frames
 	return team == 1 and ANIMATION_LIBRARY.is_polished_enemy_frames(visual_role, sprite_frames)
 
+# Isolated source-pose comparison. Never enable the older optional
+# boss melee effects or change the authoritative strike window.
+func _qa_boss_contact_sync() -> bool:
+	if visual_role not in ["bone_warden", "gart"] or team != 1:
+		return false
+	if not bool(get_meta("qa_boss_contact_sync", false)):
+		return false
+	return sprite_frames != null and ANIMATION_LIBRARY.is_polished_enemy_frames(visual_role, sprite_frames) \
+		and sprite_frames.has_animation("attack") and sprite_frames.get_frame_count("attack") == 6
+
 func _readability_windup(candidate: BattleUnit) -> void:
+	# Warden cel 0 raises the staff without a painted strike arc.
+	# Gart cels 1/2 are the overhead axe anticipation.
+	if _qa_boss_contact_sync() and not _facing_pose_locked() and not visual_moving \
+			and is_instance_valid(candidate) and candidate == target and _is_valid_target(candidate) \
+			and attack_cooldown > 0.0 and attack_cooldown <= READABILITY.GART_WINDUP:
+		_face_contact_target(candidate)
+		var prep := 0
+		if visual_role == "gart":
+			prep = 1 if attack_cooldown > 0.16 else 2
+		art_sprite.texture = sprite_frames.get_frame_texture("attack", prep)
+		_sync_rim_visual()
 	# A real cooldown and valid stationary target can show anticipation.
 	# Do not borrow the dog's airborne frames before the actual hit.
 	if _live_pet_crossbow_contact_sync() and not _facing_pose_locked() and not visual_moving \
@@ -1384,7 +1405,7 @@ func _play_frame_one_shot(name: String) -> void:
 	# Show the authored impact frame at the real strike without retiming
 	# damage or holding the simulation for the remainder of the pose.
 	var pose := 0
-	if name == "attack" and (_live_knight_contact_sync() or _live_pet_crossbow_contact_sync()):
+	if name == "attack" and (_live_knight_contact_sync() or _live_pet_crossbow_contact_sync() or _qa_boss_contact_sync()):
 		pose = 3
 	elif name == "attack" and _readability_can_pose():
 		match visual_role:
@@ -1495,6 +1516,16 @@ func _update_frame_animation(delta: float) -> void:
 		else:
 			var pose := 3 if frame_time < 0.09 else (4 if frame_time < 0.17 else 5)
 			frame_texture = sprite_frames.get_frame_texture("attack", pose) if frame_time < 0.26 else sprite_frames.get_frame_texture("idle", 0)
+	if frame_state == "attack" and _qa_boss_contact_sync():
+		# Match the already-authored low staff sweep / axe downstroke to
+		# actual damage. Follow only through the remaining source cels;
+		# never replay the overhead preparation after the strike.
+		if visual_role == "bone_warden":
+			var boss_pose := 3 if frame_time < 0.067 else (4 if frame_time < 0.135 else 5)
+			frame_texture = sprite_frames.get_frame_texture("attack", boss_pose) if frame_time < 0.20 else sprite_frames.get_frame_texture("idle", 0)
+		else:
+			var boss_pose := 3 if frame_time < 0.075 else (4 if frame_time < 0.17 else 5)
+			frame_texture = sprite_frames.get_frame_texture("attack", boss_pose) if frame_time < 0.27 else sprite_frames.get_frame_texture("idle", 0)
 	if art_sprite.texture != frame_texture:
 		art_sprite.texture = frame_texture
 
