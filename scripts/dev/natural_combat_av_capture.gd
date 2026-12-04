@@ -70,8 +70,6 @@ func _cue(event: String, role: String, family: String, disposition: String, voic
 func _connect_units(b: Control) -> void:
 	for u: BattleUnit in b.units:
 		if u.visual_role=="jack": jack_seen=true
-		if variant=="enemy_sync" and u.visual_role in ["skeleton","bone_thrall","grave_bellkeeper","bone_archer","royal_deserter_shield"]:
-			u.set_meta("qa_enemy_contact_sync",true)
 		if not u.diagnostic_attack.is_connected(_attack):
 			u.diagnostic_attack.connect(_attack)
 			u.diagnostic_damage.connect(_damage)

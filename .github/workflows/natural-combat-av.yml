@@ -3,7 +3,7 @@ name: Natural combat motion and stereo evidence
 on:
   workflow_dispatch:
   push:
-    branches: ['qa/enemy-contact-95']
+    branches: [main, 'qa/enemy-contact-95']
     paths:
       - '.github/workflows/natural-combat-av.yml'
       - 'scripts/dev/natural_combat_av_capture.gd'
@@ -26,6 +26,8 @@ jobs:
           - route: two_uniforms
             variant: enemy_sync
           - route: bone_warden
+            variant: enemy_sync
+          - route: gart
             variant: enemy_sync
     steps:
       - uses: actions/checkout@v4

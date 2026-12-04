@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Ordinary enemy contact timing · 9.5 · 2026-12-04
+
+- Promote native-compared authored contact and recovery timing for five ordinary enemy packs. Ten strikes and exact 19,388-row gameplay comparison passed; preserve balance, assets and audio. Ordinary renderer activation verification pending.
+
 ## Ordinary enemy animation 9.5 · QA only · 2026-12-04
 
 - Confirm ten contact-pose lags in five ordinary enemy source packs; stage role-specific anticipation/contact/recovery candidate in QA. Preserve approved art, mechanics, timings and optional F6 renderer. Native review pending.

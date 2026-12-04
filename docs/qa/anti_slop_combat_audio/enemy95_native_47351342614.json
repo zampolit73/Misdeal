@@ -1,0 +1,33 @@
+{
+  "revision": "f826acbd14241ae891ab8c8dcddfd9bd0f7f359e",
+  "run": 47351342614,
+  "baseline": "d4b8eaa6f61df796fb8e2f117eee7df28d0441e1",
+  "verified_manifest_entries": 15,
+  "frames": 2954,
+  "gameplay_equal": 19388,
+  "walk_samples": 4851,
+  "reverse_walk_samples": 0,
+  "contacts": {
+    "grave_bellkeeper": 5,
+    "bone_thrall": 1,
+    "skeleton": 2,
+    "bone_archer": 1,
+    "royal_deserter_shield": 1
+  },
+  "pcm_identical": 2,
+  "artifacts": [
+    {
+      "id": 15849204214,
+      "sha256": "c861214a5aafca47c693e86d4253666171f8c68f7631799890b506061c07660d"
+    },
+    {
+      "id": 15849623838,
+      "sha256": "3da5e29c526b719ebc68b2bff10976faf8a0a3a6db078ae70863753000099a0a"
+    },
+    {
+      "id": 15850945589,
+      "sha256": "220affea1fb6def75ba2561d6bbc5bfe622af13b8c884defac88c9ae4bcbb131"
+    }
+  ],
+  "limits": "Sampled native visual review; no human listening. Ordinary activation pending."
+}

@@ -74,7 +74,7 @@ if variant == "pet_crossbow_sync" or (variant == "enemy_sync" and sys.argv[2] in
     role = "jack" if sys.argv[2] == "last_bell_jack" else "road_deserter_crossbow"
     selected = [r for r in contacts if r["role"] == role]
     assert selected and all(r["anim"] == "attack" and r["cel"] == 3 for r in selected), selected
-if variant == "boss_sync" or (variant == "enemy_sync" and sys.argv[2] == "bone_warden"):
+if variant == "boss_sync" or (variant == "enemy_sync" and sys.argv[2] in ("bone_warden","gart")):
     role = "bone_warden" if sys.argv[2] == "bone_warden" else "gart"
     selected = [r for r in contacts if r["role"] == role]
     phases = [r["engine_frame"] for r in rows if r["type"] == "phase" and r["actor"]["role"] == role]
@@ -90,11 +90,17 @@ if variant == "enemy_sync":
         "last_bell_jack": {"grave_bellkeeper":(5,3), "bone_thrall":(1,4)},
         "two_uniforms": {"royal_deserter_shield":(1,3)},
         "bone_warden": {"skeleton":(2,3), "bone_archer":(1,4)},
+        "gart": {},
     }[sys.argv[2]]
     for role, (count, contact) in expected.items():
         selected = [r for r in contacts if r["role"] == role]
         assert len(selected) == count, (role, selected)
         assert all(r["anim"] == "attack" and r["cel"] == contact for r in selected), (role, selected)
+    # Also verify every reviewed role actually observed in the other routes.
+    reviewed = {"skeleton":3,"bone_thrall":4,"grave_bellkeeper":3,"bone_archer":4,"royal_deserter_shield":3}
+    for r in contacts:
+        if r["role"] in reviewed:
+            assert r["anim"] == "attack" and r["cel"] == reviewed[r["role"]], r
 for role, cel in (("mage",2),("ranger",4)):
     relevant = [r for r in contacts if r["role"] == role]
     assert relevant and any(r["cel"] == cel and r["anim"] == "attack" for r in relevant), relevant
