@@ -1,0 +1,20 @@
+name: Arena visual audit export (isolated)
+on:
+  push:
+    branches: ['audit/arena-export-20261204']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install Pillow reportlab
+      - run: python tools/audit/export_arena_visual_kit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MISDEAL_Arena_Visual_Audit_1.0
+          path: arena-audit-kit/
+          if-no-files-found: error
+          retention-days: 14
