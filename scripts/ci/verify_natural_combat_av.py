@@ -55,7 +55,26 @@ with wave.open(str(out / "mixer.wav"), "rb") as w:
     assert abs(w.getnframes()/w.getframerate() - native["seconds"]) < 0.15
 cues = collections.Counter((r["family"],r["disposition"]) for r in rows if r["type"] == "cue")
 walk = [r for r in rows if r["type"] == "pose" and r["alive"] and r["visible"] and r["combat_started"] and r["anim"] == "walk" and r["cel"] >= 0 and abs(r["dx"]) > 0.65 and abs(r["dx"]) > abs(r["dy"])*0.55]
+variant = sys.argv[3]
+assert summary[0]["variant"] == variant
+start = next(r for r in rows if r["type"] == "route_start")
+assert start["ranged_live"] is True
+poses = {(r["engine_frame"], r["id"]): r for r in rows if r["type"] == "pose"}
+contacts = []
+for r in rows:
+    if r["type"] != "attack":
+        continue
+    actor = r["actor"]
+    p = poses.get((r["engine_frame"], actor["id"]))
+    contacts.append({"role":actor["role"],"frame":r["engine_frame"],"anim":p["anim"] if p else None,"cel":p["cel"] if p else None})
+knight = [r for r in contacts if r["role"] == "knight"]
+if variant == "knight_sync":
+    assert knight and all(r["anim"] == "attack" and r["cel"] in (3,4) for r in knight), knight
+for role, cel in (("mage",2),("ranger",4)):
+    relevant = [r for r in contacts if r["role"] == role]
+    assert relevant and any(r["cel"] == cel and r["anim"] == "attack" for r in relevant), relevant
 report = {
+    "variant":variant, "attack_contact_poses":contacts,
     "route":sys.argv[2], "revision":(out/"revision.txt").read_text().strip(),
     "result":result[0], "summary":summary[0], "records":dict(counts),
     "native":native,"encoded":mp4,

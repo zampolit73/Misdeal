@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Natural combat contact candidate · QA only · 2026-12-04
+
+- Four native baseline captures succeeded; confirmed Knight damage-before-sword contact and incorrect shared ranged disable in Gart QA. Stage approved D412 contact cels 3/4 and recovery in opt-in QA candidate, correct capture mode; live behavior unchanged. Native comparison pending.
+
 ## Natural animation and audio evidence · QA branch · 2026-12-04
 
 - Add isolated full-rate 60fps native combat recording with actual stereo mixer and event/pose telemetry for four representative I/II fixtures. No forced damage or victory, no runtime changes. Native validation pending.

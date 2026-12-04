@@ -1,0 +1,34 @@
+{
+  "run": 47331839437,
+  "revision": "3eafe2584765a0e4ecb38c9351e370a82ccd120f",
+  "verified_evidence_hashes": 20,
+  "frames": 4375,
+  "walk_samples": 7430,
+  "reverse_walk_samples": 0,
+  "attacks": 133,
+  "damage_rows": 144,
+  "knight_contact_cel_zero": 18,
+  "artifacts": [
+    {
+      "route": "last_bell_jack",
+      "id": 15839209595,
+      "sha256": "90bce8fd26459c89fb56882c4e7387a272638ac786456f328e125b917ae7aee5"
+    },
+    {
+      "route": "two_uniforms",
+      "id": 15838629196,
+      "sha256": "17f22f1d4c58766adf9454747dcfb4a7010418c7bd9ee22317e3ead95b200eb5"
+    },
+    {
+      "route": "bone_warden",
+      "id": 15838519513,
+      "sha256": "23dd5f0f6cae4259375e9f72f9408e983ec6582d1665eaca916fe07523827fa8"
+    },
+    {
+      "route": "gart",
+      "id": 15840220611,
+      "sha256": "8a0a59cca7f294d028eb48d6bc46735fc9b530d68adc14a20b8d70457bad8b56",
+      "limit": "QA renderer disabled approved ranged; recapture live mode"
+    }
+  ]
+}

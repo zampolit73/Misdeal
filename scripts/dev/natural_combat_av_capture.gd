@@ -10,6 +10,7 @@ const ROUTES := {
 const MAX_FRAMES := 3600
 const RESULT_TAIL := 120
 var route := ""
+var variant := "live"
 var out := ""
 var log_file: FileAccess
 var frame_i := -1
@@ -69,6 +70,8 @@ func _cue(event: String, role: String, family: String, disposition: String, voic
 func _connect_units(b: Control) -> void:
 	for u: BattleUnit in b.units:
 		if u.visual_role=="jack": jack_seen=true
+		if variant=="knight_sync" and u.visual_role=="knight":
+			u.set_meta("qa_knight_contact_sync",true)
 		if not u.diagnostic_attack.is_connected(_attack):
 			u.diagnostic_attack.connect(_attack)
 			u.diagnostic_damage.connect(_damage)
@@ -104,7 +107,7 @@ func _start_real(b: Control) -> void:
 
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.size()!=2 or not args[0].is_absolute_path() or not ROUTES.has(args[1]):
+	if args.size()<2 or args.size()>3 or not args[0].is_absolute_path() or not ROUTES.has(args[1]):
 		_fail("Use -- <absolute output directory> <route key>")
 		return
 	if DisplayServer.get_name()=="headless":
@@ -112,6 +115,10 @@ func _run() -> void:
 		return
 	out=args[0]
 	route=args[1]
+	if args.size()==3: variant=args[2]
+	if variant not in ["live","knight_sync"]:
+		_fail("Unknown pose variant")
+		return
 	DirAccess.make_dir_recursive_absolute(out)
 	log_file=FileAccess.open(out.path_join("events.jsonl"),FileAccess.WRITE)
 	if log_file==null:
@@ -154,11 +161,20 @@ func _run() -> void:
 	if not is_instance_valid(b):
 		_fail("No battle")
 		return
+	# Turn off only the experimental melee mode. start_combat resolves the
+	# node by name; disabling the QA node disables the approved ranged layer too.
 	var fx: Node = b.get_node_or_null("UnitsLayer/CombatReadabilityPreview")
-	if fx!=null and fx.has_method("set_preview"): fx.set_preview(false)
+	if fx!=null:
+		fx.name="CombatRangedFeedback"
+		b.combat_readability_preview=false
+		fx.set_preview(true)
+	fx=b.get_node_or_null("UnitsLayer/CombatRangedFeedback")
+	if fx==null or not fx.enabled:
+		_fail("Approved live ranged renderer missing")
+		return
 	b.combat_audio.diagnostic_cue.connect(_cue)
 	_connect_units(b)
-	_log({"type":"route_start","scene":b.scene_file_path,"fixture":options,"jack_fixture":route=="last_bell_jack","fixed_fps":60})
+	_log({"type":"route_start","scene":b.scene_file_path,"fixture":options,"jack_fixture":route=="last_bell_jack","fixed_fps":60,"variant":variant,"ranged_live":true})
 	var began := false
 	var last_wave_started := 0
 	var result_frame := -1
@@ -207,7 +223,7 @@ func _run() -> void:
 	if route=="last_bell_jack" and not jack_seen:
 		_fail("Jack was not present")
 		return
-	_log({"type":"summary","result_frame":result_frame,"attack_count":attack_count,"damage_count":damage_count,"phase_count":phase_count,"jack_seen":jack_seen,"last_sample":frame_i,"forced_damage":false})
+	_log({"type":"summary","result_frame":result_frame,"attack_count":attack_count,"damage_count":damage_count,"phase_count":phase_count,"jack_seen":jack_seen,"last_sample":frame_i,"forced_damage":false,"variant":variant})
 	log_file.close()
 	print("NATURAL_AV_PASS ",route," attacks=",attack_count," damage=",damage_count," phases=",phase_count)
 	quit()

@@ -898,7 +898,21 @@ func _readability_can_pose() -> bool:
 		and sprite_frames.get_frame_count("attack") == 6
 
 
+# QA-only presentation comparison. The marker is never assigned in live play.
+func _qa_knight_contact_sync() -> bool:
+	return has_meta("qa_knight_contact_sync") and bool(get_meta("qa_knight_contact_sync")) \
+		and visual_role == "knight" and ANIMATION_LIBRARY.is_approved_hero_frames(visual_role, sprite_frames) \
+		and sprite_frames.has_animation("attack") and sprite_frames.get_frame_count("attack") == 6
+
 func _readability_windup(candidate: BattleUnit) -> void:
+	# The actual cooldown/target still owns the strike. Pose-only, revocable
+	# anticipation, using D412 source cels 1/2 (zero-based), not 3/4.
+	if _qa_knight_contact_sync() and not _facing_pose_locked() and not visual_moving \
+			and is_instance_valid(candidate) and candidate == target and _is_valid_target(candidate) \
+			and attack_cooldown > 0.0 and attack_cooldown <= READABILITY.WINDUP:
+		_face_contact_target(candidate)
+		art_sprite.texture = sprite_frames.get_frame_texture("attack", 1 if attack_cooldown > 0.11 else 2)
+		_sync_rim_visual()
 	var qa_active := _readability_active()
 	if not qa_active and not _readability_can_pose():
 		return
@@ -1335,7 +1349,9 @@ func _play_frame_one_shot(name: String) -> void:
 	# Show the authored impact frame at the real strike without retiming
 	# damage or holding the simulation for the remainder of the pose.
 	var pose := 0
-	if name == "attack" and _readability_can_pose():
+	if name == "attack" and _qa_knight_contact_sync():
+		pose = 3
+	elif name == "attack" and _readability_can_pose():
 		match visual_role:
 			"mage": pose = 2
 			"ranger": pose = 4
@@ -1423,6 +1439,17 @@ func _update_frame_animation(delta: float) -> void:
 		else:
 			frame_texture = sprite_frames.get_frame_texture("attack", 5) if frame_time <= READABILITY.CONTACT_POSE_TIME \
 				else sprite_frames.get_frame_texture("idle", 0)
+	if frame_state == "attack" and _qa_knight_contact_sync():
+		# Source D412: 3/4 extend the sword; 5 is recovery, not contact.
+		# Keep the existing frame timer, cooldown, facing lock and damage tick.
+		if frame_time <= 0.045:
+			frame_texture = sprite_frames.get_frame_texture("attack", 3)
+		elif frame_time <= 0.125:
+			frame_texture = sprite_frames.get_frame_texture("attack", 4)
+		elif frame_time <= 0.235:
+			frame_texture = sprite_frames.get_frame_texture("attack", 5)
+		else:
+			frame_texture = sprite_frames.get_frame_texture("idle", 0)
 	if art_sprite.texture != frame_texture:
 		art_sprite.texture = frame_texture
 
