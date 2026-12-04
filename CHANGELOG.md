@@ -1,5 +1,13 @@
 # Misdeal — changelog
 
+## Enemy animation 9.6 · five-role promotion · 2026-12-05
+
+- Promote five source-specific attack mappings after seven verified real attacks and unchanged gameplay/PCM in four paired routes. Keep field medic mapping out of live until natural weapon coverage. Expand native regression to eight routes; no changes to art, stats, support or audio.
+
+## Enemy animation heavy/support batch · 9.6 · QA only · 2026-12-05
+
+- Verify previous live ordinary enemy contact rollout; stage six source-specific attack mappings and paired native five-encounter comparison including genuine healing and lifecycle coverage. No changes to main, art, balance or actual support mechanics. Native comparison pending.
+
 ## Ordinary enemy contact timing · 9.5 · 2026-12-04
 
 - Promote native-compared authored contact and recovery timing for five ordinary enemy packs. Ten strikes and exact 19,388-row gameplay comparison passed; preserve balance, assets and audio. Ordinary renderer activation verification pending.

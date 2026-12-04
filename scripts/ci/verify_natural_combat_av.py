@@ -97,13 +97,39 @@ if variant == "enemy_sync":
         assert len(selected) == count, (role, selected)
         assert all(r["anim"] == "attack" and r["cel"] == contact for r in selected), (role, selected)
     # Also verify every reviewed role actually observed in the other routes.
-    reviewed = {"skeleton":3,"bone_thrall":4,"grave_bellkeeper":3,"bone_archer":4,"royal_deserter_shield":3}
+    reviewed = {"skeleton":3,"bone_thrall":4,"grave_bellkeeper":3,"bone_archer":4,"royal_deserter_shield":3,
+                "crypt_guard":3,"pallbearer":3,"funeral_priest":3,"road_cleaver":3,"road_spearman":3}
     for r in contacts:
         if r["role"] in reviewed:
             assert r["anim"] == "attack" and r["cel"] == reviewed[r["role"]], r
-for role, cel in (("mage",2),("ranger",4)):
-    relevant = [r for r in contacts if r["role"] == role]
-    assert relevant and any(r["cel"] == cel and r["anim"] == "attack" for r in relevant), relevant
+if variant == "enemy96_live":
+    expected = {
+        "crypt_guard": {"crypt_guard":3},
+        "funeral_procession": {"funeral_priest":1,"pallbearer":1},
+        "sack_under_canvas": {"road_cleaver":1},
+        "broken_signpost": {"road_spearman":1},
+    }[sys.argv[2]]
+    for role, count in expected.items():
+        selected = [r for r in contacts if r["role"] == role]
+        assert len(selected) == count, (role, selected)
+        assert all(r["anim"] == "attack" and r["cel"] == 3 for r in selected), selected
+        art = [r for r in rows if r["type"] == "pose" and r["role"] == role and r["visible"]]
+        assert art and all(r["polished"] for r in art), role
+        for anim, num in (("idle",4),("walk",6),("hit",3),("death",6)):
+            assert set(range(num)) <= {p["displayed_cel"] for p in art if p["displayed_anim"] == anim}, (role,anim)
+    for r in contacts:
+        if r["role"] in ("knight","ranger","mage"):
+            expected_hero = {"knight":(3,4),"ranger":(4,),"mage":(2,)}[r["role"]]
+            assert r["anim"] == "attack" and r["cel"] in expected_hero, r
+    assert not any(r["facing_left"] != (r["dx"] < 0) for r in walk)
+    assert not any(r["type"] == "cue" and r["disposition"] in ("unknown","missing_stream") for r in rows)
+# Existing four-route regression remains strict. Expanded scenarios may
+# naturally kill an actor before its first attack; retain that as a coverage
+# gap instead of forcing damage or pretending its animation was exercised.
+if not variant.startswith("enemy96_"):
+    for role, cel in (("mage",2),("ranger",4)):
+        relevant = [r for r in contacts if r["role"] == role]
+        assert relevant and any(r["cel"] == cel and r["anim"] == "attack" for r in relevant), relevant
 report = {
     "variant":variant, "attack_contact_poses":contacts,
     "route":sys.argv[2], "revision":(out/"revision.txt").read_text().strip(),

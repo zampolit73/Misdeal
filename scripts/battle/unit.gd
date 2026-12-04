@@ -946,6 +946,11 @@ func _live_boss_contact_sync() -> bool:
 # preparation, authoritative contact and visual recovery.
 # Keep gameplay timers and every unreviewed atlas unchanged.
 const ENEMY_CONTACT_POSES := {
+	"crypt_guard": {"prep":[1,2],"contact":3,"recovery":[[0.11,3],[0.21,0]]},
+	"pallbearer": {"prep":[1,2],"contact":3,"recovery":[[0.10,3],[0.22,4]]},
+	"funeral_priest": {"prep":[1,2],"contact":3,"recovery":[[0.09,3],[0.18,4]]},
+	"road_cleaver": {"prep":[1,2],"contact":3,"recovery":[[0.09,3],[0.18,4],[0.27,5]]},
+	"road_spearman": {"prep":[1,2],"contact":3,"recovery":[[0.075,3],[0.15,4],[0.23,5]]},
 	"skeleton": {"prep":[0,1],"contact":3,"recovery":[[0.07,3],[0.15,4],[0.25,5]]},
 	"bone_thrall": {"prep":[1,2],"contact":4,"recovery":[[0.08,4],[0.18,5]]},
 	"grave_bellkeeper": {"prep":[1,2],"contact":3,"recovery":[[0.08,3],[0.16,4],[0.25,5]]},
@@ -1563,8 +1568,8 @@ func _update_frame_animation(delta: float) -> void:
 			var boss_pose := 3 if frame_time < 0.075 else (4 if frame_time < 0.17 else 5)
 			frame_texture = sprite_frames.get_frame_texture("attack", boss_pose) if frame_time < 0.27 else sprite_frames.get_frame_texture("idle", 0)
 	if frame_state == "attack" and _live_enemy_contact_sync():
-		# Shield attack cels 4/5 repeat the raised sword; intentionally do
-		# not replay them after contact. Use the guarded low pose then idle.
+		# Use source-specific follow-through. Shield/crypt guard must not
+		# replay their overhead sword after the real strike.
 		frame_texture = sprite_frames.get_frame_texture("idle", 0)
 		for hold: Array in ENEMY_CONTACT_POSES[visual_role]["recovery"]:
 			if frame_time < float(hold[0]):

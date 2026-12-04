@@ -1,0 +1,51 @@
+{
+  "revision": "765967824cd0eca44b4dc5b36f629069b7f55ab2",
+  "run": 47426965899,
+  "verified_movie_manifest_entries": 50,
+  "paired_rows_all": 19975,
+  "pcm_equal": 5,
+  "successful_rows": 14077,
+  "successful_frames": 2477,
+  "contacts": {
+    "crypt_guard": 3,
+    "funeral_priest": 1,
+    "pallbearer": 1,
+    "road_cleaver": 1,
+    "road_spearman": 1
+  },
+  "medic": {
+    "frames": 971,
+    "rows_equal": 5898,
+    "heals": [
+      {
+        "engine_frame": 233,
+        "amount": 18
+      }
+    ],
+    "attacks": 0,
+    "status": "unverified; not promoted"
+  },
+  "artifacts": [
+    {
+      "id": 15892665254,
+      "sha256": "aa2a46b594aa85eb992e4f142f0c01fb3b0504db38017271e13fe30fd53772e9"
+    },
+    {
+      "id": 15892036591,
+      "sha256": "a6bd7c9e753dcef36a1f6ef74041e7046e38c9c359873a22336fdbd494ac7cb1"
+    },
+    {
+      "id": 15891500926,
+      "sha256": "4f83184b8db6ea4838ee1ae79c4a2ab998a6e2b5b8d965558e554927a8ddc34b"
+    },
+    {
+      "id": 15890856318,
+      "sha256": "f634712347d32c67cc3225e2e608a0e0bae568507d56cf33344de2f69ae44d42"
+    },
+    {
+      "id": 15890753372,
+      "sha256": "4a73c17e5e4636ee553e7268bfd1dfd937130277b6544871e724a0cccccef7e8"
+    }
+  ],
+  "limits": "Sampled contact ordering, role-level original lifecycle cel coverage; human full-speed acceptance pending; new live guard gate pending."
+}

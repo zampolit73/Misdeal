@@ -29,6 +29,14 @@ jobs:
             variant: enemy_sync
           - route: gart
             variant: enemy_sync
+          - route: crypt_guard
+            variant: enemy96_live
+          - route: funeral_procession
+            variant: enemy96_live
+          - route: sack_under_canvas
+            variant: enemy96_live
+          - route: broken_signpost
+            variant: enemy96_live
     steps:
       - uses: actions/checkout@v4
       - name: Install checksum-verified Godot
