@@ -8,6 +8,26 @@ Open `scenes/dev/qa_hub.tscn` with F6. Under Travel select **Batch 03 — 72 и�
 
 F5 on `main` uses the live Event → Travel → Table path for all ten cards. Verify one rescue (the waiting actor disappears as the active hero joins), Jack (one companion behind Ranger), the Well (coin, gift, or departure), and a Faceless Card outcome. Esc skips the scene.
 
+## Jack group approach — QA candidate
+
+Baseline main `839142856efa470125bfbbf64ff3fbb21075c8e2`, Godot 4.7.2. Four priority scene families screened using real event buttons and production V5 at 30Hz plus 3.21/3.22s: 33 ordinary and 32 additional maximally populated legal rosters (witnessless stays solo), 13,065 time samples; 26,959 visible actor/companion samples. Max nominal sole error 0.000044px, max adult projected reference 370.35px. The Faceless Card shadow offset agrees with the authored light direction. Well and Altar recovery anchors change discretely with approved pose changes (up to 72px and 60px respectively), flagged for actual motion review rather than blindly interpolated.
+
+Jack trio approach crossed: in the actual Ranger/Knight/Mage recruited route, all heroes start behind Ranger but wait to his right. At 1.00–1.30s they converge as companions overtake. Offline compositions reconstructed from the actual visible Godot sprite layer textures, transforms, flip, grade and depth (no native shader, UI or audio) demonstrate the defect: alpha >=128 of on-screen pixels for Ranger covered by later-drawn heroes = 79.1% at 1.133s, Knight 76.3% at 1.00s. Adjacent bounding envelopes overlap up to 99.75% on the same time grid. These diagnostics are not a native visual pass.
+
+The candidate preserves original solo entry, final stop points, exit routes, companion handoff, camera, scale, all art/audio and state. For group arrivals companions start ahead in their final longitudinal order and travel ground lanes; Ranger approaches the shelter last. Signed minimum adjacent x gap -180 → +180px; on-screen adjacent bbox overlap max 99.75% → 6.08%. In nine sampled approach compositions at 0.70, 1.00, 1.133, 1.167, 1.20, 1.30, 1.50, 2.00 and 2.50s, actual projected alpha overlap by later heroes is 0% with candidate (other visual effects not included). At 4.833s Ranger/Jack layering unchanged. Do not use bbox intersection alone to judge occlusion. No need to regenerate any raster asset.
+
+- Red/green targeted GUT: baseline failed with 499/1435 assertions passing, candidate 1435/1435. 12 group contexts (both duo companions, two trio orders, all three committed outcomes), 75 time samples each, positive spacing and exact old stop/contact state; original Ranger solo checked.
+- Final targeted GUT file 7/7 (1601 assertions), Rescue V5 component 128 contexts / 21,490 checks, live router 86 contexts / 1,360 checks, 0 failures. Full local Batch 03 logic-only route gate 72/72, 288 V4 and 576 V5 samples; import exit 0, no script/parse/assertion errors. Existing teardown warnings (17 ObjectDB instances and 3 resources in the Batch 03 run) retained.
+- Matched actual recruited-trio Event → V5 → Table and save/reload capture driver ran both variants headless: 199 time samples each, same camera, party and dog visibility in all 199; exact hero and dog feet in all 125 samples after arrival; 175 gold, one resolution and one finish each. No native frames claimed. Existing teardown notices remain.
+- [Focused native A/B workflow](../.github/workflows/jack-staging-native.yml) captures both pinned renderer baseline and candidate with the same real event, fresh isolated profiles, 199 native 1280×720 frames and seven lossless key frames per variant, 30fps silent MP4 and SHA-256/telemetry. This branch-specific CI is independent of the currently running main Release. The workflow and native artistic review are pending. Keep candidate isolated until its evidence is reviewed and main CI is resolved.
+
+Reproduce the headless matched route with the chosen renderer revision and a separate output directory:
+
+```sh
+XDG_DATA_HOME="$(mktemp -d /tmp/misdeal-control-jack-XXXXXX)" godot --headless --path . \
+  --fixed-fps 30 --script res://scripts/dev/travel_jack_staging_capture.gd -- /tmp/jack-staging candidate
+```
+
 ## Native gate checkpoint — 2026-12-04
 
 On `4f31303`, [Smart QA 47305789229](https://github.com/zampolit73/Misdeal/actions/runs/47305789229) passed steps 1–31, all step 32 drivers through Pilot Batch 01 (11/11), and the independently executed Batch 03 step 33. Only step 32 Batch 02 failed: GDScript could not infer `waiting` from a dynamic Node2D property. Batch 03 passed 72/72 real V5 routes, 288 separate V4 and 576 V5 samples, 98/98 provenance and the exact 360 actual 1280×720 JPG frame gate. Overall CI remains red.

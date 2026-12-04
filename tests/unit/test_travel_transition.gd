@@ -125,3 +125,37 @@ func test_all_skip_keys_and_natural_completion_emit_once() -> void:
 		view.finish()
 		assert_eq(calls[0],1)
 		view.free()
+
+func test_jack_v5_group_entry_keeps_heroes_on_separate_road_positions() -> void:
+	var film := preload("res://scripts/travel/cinematic_v5/rescue_v5.gd").new()
+	add_child_autofree(film)
+	var rosters := [
+		["ranger", "knight"], ["ranger", "mage"],
+		["knight", "ranger", "mage"], ["mage", "ranger", "knight"],
+	]
+	for party in rosters:
+		for action in ["recruited", "passed", "token"]:
+			var label := "%s / %s" % [party, action]
+			assert_true(film.configure_scene("jack", party, action), label)
+			assert_eq(film.roles, party, label + " exact committed roster")
+			assert_eq(film.order[0], "ranger", label + " treatment remains Ranger's")
+			for i in range(75):
+				var time := minf(float(i)/30.0, film.ARRIVAL)
+				film.seek(time)
+				for rank in range(1, film.order.size()):
+					var lead: Vector2 = film.party_feet[film.order[rank]]
+					var trailing: Vector2 = film.party_feet[film.order[rank-1]]
+					assert_gte(lead.x-trailing.x, 150.0, "%s @ %.3fs: no crossing or bunching" % [label,time])
+			film.seek(film.ARRIVAL)
+			for rank in range(film.order.size()):
+				var wait: Array = film.profile.wait[rank]
+				assert_eq(film.party_feet[film.order[rank]], Vector2(wait[0],wait[1]), label + " approved stop unchanged")
+			film.seek(film.HANDOFF)
+			assert_eq(is_instance_valid(film.jack), action == "recruited", label + " companion outcome unchanged")
+			if action == "recruited":
+				assert_true(film.jack.visible, label + " dog handoff")
+	assert_true(film.configure_scene("jack", ["ranger"], "recruited"))
+	film.seek(0.0)
+	assert_eq(film.party_feet["ranger"], Vector2(-75,626), "approved solo entry unchanged")
+	film.seek(film.ARRIVAL)
+	assert_eq(film.party_feet["ranger"], Vector2(270,550), "approved solo stop unchanged")

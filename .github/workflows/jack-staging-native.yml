@@ -1,0 +1,114 @@
+name: Jack group approach native comparison
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/jack-entry-staging]
+    paths:
+      - '.github/workflows/jack-staging-native.yml'
+      - 'scripts/dev/travel_jack_staging_capture.gd'
+      - 'scripts/travel/cinematic_v5/rescue_v5.gd'
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      BASE: 839142856efa470125bfbbf64ff3fbb21075c8e2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Allocate isolated QA evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/jack-staging"
+          mkdir -p "$OUT"
+          printf 'OUT=%s\n' "$OUT" >> "$GITHUB_ENV"
+          git rev-parse HEAD > "$OUT/revision.txt"
+          printf '%s\n' "$BASE" > "$OUT/baseline.txt"
+      - name: Prepare native Godot and encoder
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg
+          fi
+          XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-jack-import-XXXXXX) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$OUT/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$OUT/import.log"; then exit 1; fi
+      - name: Real Jack event — baseline and candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          renderer=scripts/travel/cinematic_v5/rescue_v5.gd
+          cp "$renderer" "$RUNNER_TEMP/jack-candidate.gd"
+          trap 'cp "$RUNNER_TEMP/jack-candidate.gd" "$renderer"' EXIT
+          for variant in baseline candidate; do
+            dest="$OUT/$variant"
+            mkdir -p "$dest"
+            if [ "$variant" = baseline ]; then
+              git show "$BASE:$renderer" > "$renderer"
+            else
+              cp "$RUNNER_TEMP/jack-candidate.gd" "$renderer"
+            fi
+            sha256sum "$renderer" > "$dest/renderer.sha256"
+            XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-jack-native-XXXXXX) timeout 180s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
+              "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 30 \
+              --script res://scripts/dev/travel_jack_staging_capture.gd -- "$dest" "$variant" 2>&1 | tee "$dest/native.log"
+            grep -Fq 'JACK_STAGING_NATIVE_PASS:' "$dest/native.log"
+            if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|Failed to load script|Shader compilation failed' "$dest/native.log"; then exit 1; fi
+            ffmpeg -nostdin -loglevel error -framerate 30 -i "$dest/frames/%05d.jpg" -c:v libx264 -threads 2 -preset fast -crf 18 -pix_fmt yuv420p -movflags +faststart -an "$dest/motion.mp4"
+          done
+      - name: Verify matched state, route positions and native pixels
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, struct, subprocess
+          from pathlib import Path
+          out = Path(os.environ["OUT"])
+          results, traces = {}, {}
+          for variant in ("baseline", "candidate"):
+              dest = out / variant
+              result = json.loads((dest / "summary.json").read_text())
+              assert result["variant"] == variant and result["mode"] == "native" and result["samples"] == result["native_frames"] == 199
+              assert result["party"] == ["ranger", "knight", "mage"] and result["jack"] and result["cards_resolved"] == result["finishes"] == 1
+              frames = sorted((dest / "frames").glob("*.jpg"))
+              assert len(frames) == 199 and all(p.name == f"{i:05d}.jpg" for i,p in enumerate(frames))
+              keys = sorted((dest / "keyframes").glob("*.png"))
+              assert [p.stem for p in keys] == [f"{i:05d}" for i in (30,34,35,36,39,75,145)]
+              for p in keys:
+                  b = p.read_bytes()
+                  assert b[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", b[16:24]) == (1280,720)
+              stream = json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0","-show_streams","-of","json",str(dest/"motion.mp4")]))["streams"][0]
+              assert (stream["width"],stream["height"],stream["avg_frame_rate"],int(stream["nb_frames"])) == (1280,720,"30/1",199)
+              rows = [json.loads(l) for l in (dest / "telemetry.jsonl").read_text().splitlines()]
+              assert len(rows) == 199 and all(row["frame"] == i for i,row in enumerate(rows))
+              results[variant], traces[variant] = result, rows
+          base, new = results["baseline"], results["candidate"]
+          assert base["gold"] == new["gold"] == 175
+          assert base["min_approach_gap"] < 0 and new["min_approach_gap"] >= 150
+          for a,b in zip(traces["baseline"], traces["candidate"]):
+              assert a["camera"] == b["camera"] and a["party"] == b["party"] and a["dog_visible"] == b["dog_visible"]
+              if a["time"] >= 2.45:
+                  assert a["feet"] == b["feet"] and a["jack"] == b["jack"], (a,b)
+          print("JACK_STAGING_NATIVE_COMPARISON_PASS", results)
+          PY
+          (cd "$OUT" && find baseline candidate -type f \( -name '*.jpg' -o -name '*.png' -o -name '*.mp4' -o -name '*.jsonl' \) -print0 | sort -z | xargs -0 sha256sum > evidence.sha256)
+      - name: Keep original pixels and motion evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jack-staging-native
+          path: ${{ env.OUT }}
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

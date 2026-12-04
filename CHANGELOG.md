@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Jack group approach · QA candidate · 2026-12-04
+
+- Separate companion road lanes on approach to the shelter instead of overtaking through Ranger. Preserve all approved art, absolute stature, scene duration, interaction and outcome; exact post-arrival feet/camera verified in matched logic-only runs. Candidate is isolated on `qa/jack-entry-staging`; native capture and promotion pending, no claim of main release. [Evidence](docs/TRAVEL_BATCH03_REVIEW.md#jack-group-approach--qa-candidate).
+
 ## Travel native gate checkpoint · 2026-12-04
 
 - On `4f31303`, [Smart QA 47305789229](https://github.com/zampolit73/Misdeal/actions/runs/47305789229) passed steps 1–31, all step 32 drivers through Pilot Batch 01 (11/11), and the independently executed Batch 03 step 33. Only step 32 Batch 02 failed: GDScript could not infer `waiting` from a dynamic Node2D property. Batch 03 passed 72/72 real V5 routes, 288 separate V4 and 576 V5 samples, 98/98 provenance and the exact 360 actual 1280×720 JPG frame gate. Overall CI remains red. Explicitly type the Batch 02 bridge predicate as bool; provide the same strictly headless-only draw-completion signal as Batch 03, skipping only image I/O in headless, with distinct pass markers. Retain all 31 actual route, economy, repeated input, save/reload, pause/skip/natural finish and separate V4/live V5 bridge assertions. Native requires all 93 original 1280×720 PNGs plus its contact sheet. Godot 4.7.2 local import and 31/31 logic-only replay passed (exit 0, no script/parse/assertion failures; teardown 12 ObjectDB and one resource still in use); 279/279 Batch 02 asset hashes and 21/21 selector tests. Native Batch 02 rerun pending.

@@ -328,8 +328,21 @@ func _route(role: String) -> Dictionary:
 	var rank := order.find(role)
 	var wait := _p(profile.wait[rank])
 	var approach := _points(profile.entry)
+	# At Jack's shelter companions continue along the road while Ranger
+	# peels off toward the dog. Enter in their final longitudinal order;
+	# starting the faster companions behind him made them walk through him.
+	if scene_id == "jack" and order.size() > 1:
+		var entry: Vector2 = approach[0]
+		var trailing := order.size()-1-rank
+		entry.x -= 180.0*trailing
+		if rank == 0:
+			approach[0] = entry
+			approach.append_array(_points(profile.approach))
+		else:
+			entry.y = wait.y+12.0
+			approach.assign([entry,Vector2(100,wait.y+6.0),wait])
 	# Trailing heroes stay on the open lane instead of climbing into props.
-	if rank == 0:
+	elif rank == 0:
 		approach.append_array(_points(profile.approach))
 	else:
 		var offset := Vector2(180.0*rank, 14.0*rank)
