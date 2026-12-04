@@ -73,6 +73,8 @@ Earlier runtime baseline on 3 December 2026: [`09cf79f`](https://github.com/zamp
 
 - **Demo Readiness 10.0:** latest runtime CI and four native combat routes green; corrected Jack diagnostic passed 529 projected samples, no gameplay/renderer change. Three-protagonist F5 movie/stereo refresh and strict full-history rights preflight staged; native results pending. Internal conditional GO, public NO GO. [Player acceptance](qa/anti_slop_demo_readiness/PLAYER_ACCEPTANCE_10.md).
 
+- **Enemy Animation 9.5:** user prioritizes ordinary enemy animation. Ten unsynchronized attacks in five distinct source packs confirmed; source-specific candidate staged in `qa/enemy-contact-95`; native checks pending. No main runtime changes. [Evidence](qa/anti_slop_combat_audio/README.md).
+
 ## Developer tools and CI
 
 The 33 workflows are mapped by purpose. Twenty-one share the checksum-verified Godot installer. Smart QA skips the false Release escalation caused by Travel or arena Markdown filenames, retains its runtime gates, and leaves F6 QA Hub and campaign code intact. See the [baseline, comparison and remaining candidates](CI_AUTOMATION.md).

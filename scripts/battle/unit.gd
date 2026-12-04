@@ -942,7 +942,31 @@ func _live_boss_contact_sync() -> bool:
 	var live := parent.get_node_or_null(READABILITY.LIVE_NODE) as READABILITY
 	return is_instance_valid(live) and live.enabled
 
+# Source-reviewed enemy timing candidate; QA metadata only. Each row
+# identifies preparation, authoritative contact and visual recovery.
+# Keep gameplay timers and every unreviewed atlas unchanged.
+const QA_ENEMY_CONTACT_POSES := {
+	"skeleton": {"prep":[0,1],"contact":3,"recovery":[[0.07,3],[0.15,4],[0.25,5]]},
+	"bone_thrall": {"prep":[1,2],"contact":4,"recovery":[[0.08,4],[0.18,5]]},
+	"grave_bellkeeper": {"prep":[1,2],"contact":3,"recovery":[[0.08,3],[0.16,4],[0.25,5]]},
+	"bone_archer": {"prep":[1,2],"contact":4,"recovery":[[0.075,4],[0.18,5]]},
+	"royal_deserter_shield": {"prep":[1,2],"contact":3,"recovery":[[0.11,3],[0.19,0]]},
+}
+
+func _qa_enemy_contact_sync() -> bool:
+	if team != 1 or not QA_ENEMY_CONTACT_POSES.has(visual_role) or not bool(get_meta("qa_enemy_contact_sync", false)):
+		return false
+	return sprite_frames != null and ANIMATION_LIBRARY.is_polished_enemy_frames(visual_role, sprite_frames) \
+		and sprite_frames.has_animation("attack") and sprite_frames.get_frame_count("attack") == 6
+
 func _readability_windup(candidate: BattleUnit) -> void:
+	if _qa_enemy_contact_sync() and not _facing_pose_locked() and not visual_moving \
+			and is_instance_valid(candidate) and candidate == target and _is_valid_target(candidate) \
+			and attack_cooldown > 0.0 and attack_cooldown <= READABILITY.WINDUP:
+		_face_contact_target(candidate)
+		var prep: Array = QA_ENEMY_CONTACT_POSES[visual_role]["prep"]
+		art_sprite.texture = sprite_frames.get_frame_texture("attack", int(prep[0 if attack_cooldown > 0.11 else 1]))
+		_sync_rim_visual()
 	# Warden cel 0 raises the staff without a painted strike arc.
 	# Gart cels 1/2 are the overhead axe anticipation.
 	if _live_boss_contact_sync() and not _facing_pose_locked() and not visual_moving \
@@ -1409,7 +1433,9 @@ func _play_frame_one_shot(name: String) -> void:
 	# Show the authored impact frame at the real strike without retiming
 	# damage or holding the simulation for the remainder of the pose.
 	var pose := 0
-	if name == "attack" and (_live_knight_contact_sync() or _live_pet_crossbow_contact_sync() or _live_boss_contact_sync()):
+	if name == "attack" and _qa_enemy_contact_sync():
+		pose = int(QA_ENEMY_CONTACT_POSES[visual_role]["contact"])
+	elif name == "attack" and (_live_knight_contact_sync() or _live_pet_crossbow_contact_sync() or _live_boss_contact_sync()):
 		pose = 3
 	elif name == "attack" and _readability_can_pose():
 		match visual_role:
@@ -1530,6 +1556,14 @@ func _update_frame_animation(delta: float) -> void:
 		else:
 			var boss_pose := 3 if frame_time < 0.075 else (4 if frame_time < 0.17 else 5)
 			frame_texture = sprite_frames.get_frame_texture("attack", boss_pose) if frame_time < 0.27 else sprite_frames.get_frame_texture("idle", 0)
+	if frame_state == "attack" and _qa_enemy_contact_sync():
+		# Shield attack cels 4/5 repeat the raised sword; intentionally do
+		# not replay them after contact. Use the guarded low pose then idle.
+		frame_texture = sprite_frames.get_frame_texture("idle", 0)
+		for hold: Array in QA_ENEMY_CONTACT_POSES[visual_role]["recovery"]:
+			if frame_time < float(hold[0]):
+				frame_texture = sprite_frames.get_frame_texture("attack", int(hold[1]))
+				break
 	if art_sprite.texture != frame_texture:
 		art_sprite.texture = frame_texture
 

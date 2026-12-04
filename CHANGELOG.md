@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Ordinary enemy animation 9.5 · QA only · 2026-12-04
+
+- Confirm ten contact-pose lags in five ordinary enemy source packs; stage role-specific anticipation/contact/recovery candidate in QA. Preserve approved art, mechanics, timings and optional F6 renderer. Native review pending.
+
 ## Demo Readiness 10.0 · 2026-12-04
 
 - Extend existing three-roster campaign gate with native video and stereo PCM, retain previous actual route and save checks. Add independent full-history distribution rights preflight and human acceptance checklist. Corrected Jack diagnostic green; no runtime changes. New campaign and license CI pending; public release not cleared.

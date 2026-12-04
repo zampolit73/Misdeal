@@ -1,0 +1,34 @@
+{
+  "baseline": "d4b8eaa6f61df796fb8e2f117eee7df28d0441e1",
+  "run": 47344675877,
+  "source_frame_at_attack": 0,
+  "roles": {
+    "grave_bellkeeper": {
+      "count": 5,
+      "contact": 3,
+      "blob": "b364cb4cbc0acd28bdbec52962b7b40dede3c7ee"
+    },
+    "bone_thrall": {
+      "count": 1,
+      "contact": 4,
+      "blob": "9c59b5dd38ead8bd529537ecef9d4daba90ebcba"
+    },
+    "skeleton": {
+      "count": 2,
+      "contact": 3,
+      "blob": "7342087619488fadf4bde73663ab3cfd39e2f91d"
+    },
+    "bone_archer": {
+      "count": 1,
+      "contact": 4,
+      "blob": "58e82ce3f874645e449ff93183bdb75db8b68900"
+    },
+    "royal_deserter_shield": {
+      "count": 1,
+      "contact": 3,
+      "blob": "70ae7d9631c1dd6961f3ce66ab35a6fe8dbf36fb"
+    }
+  },
+  "native_crop_samples": 25,
+  "decision": "QA-only authored-pose candidate, native comparison pending"
+}

@@ -68,13 +68,13 @@ for r in rows:
     p = poses.get((r["engine_frame"], actor["id"]))
     contacts.append({"role":actor["role"],"frame":r["engine_frame"],"anim":p["anim"] if p else None,"cel":p["cel"] if p else None})
 knight = [r for r in contacts if r["role"] == "knight"]
-if variant in ("knight_sync","pet_crossbow_sync","boss_sync"):
+if variant in ("knight_sync","pet_crossbow_sync","boss_sync","enemy_sync"):
     assert knight and all(r["anim"] == "attack" and r["cel"] in (3,4) for r in knight), knight
-if variant == "pet_crossbow_sync":
+if variant == "pet_crossbow_sync" or (variant == "enemy_sync" and sys.argv[2] in ("last_bell_jack","two_uniforms")):
     role = "jack" if sys.argv[2] == "last_bell_jack" else "road_deserter_crossbow"
     selected = [r for r in contacts if r["role"] == role]
     assert selected and all(r["anim"] == "attack" and r["cel"] == 3 for r in selected), selected
-if variant == "boss_sync":
+if variant == "boss_sync" or (variant == "enemy_sync" and sys.argv[2] == "bone_warden"):
     role = "bone_warden" if sys.argv[2] == "bone_warden" else "gart"
     selected = [r for r in contacts if r["role"] == role]
     phases = [r["engine_frame"] for r in rows if r["type"] == "phase" and r["actor"]["role"] == role]
@@ -85,6 +85,16 @@ if variant == "boss_sync":
     if role == "gart":
         crossbow = [r for r in contacts if r["role"] == "road_deserter_crossbow"]
         assert crossbow and all(r["anim"] == "attack" and r["cel"] == 3 for r in crossbow), crossbow
+if variant == "enemy_sync":
+    expected = {
+        "last_bell_jack": {"grave_bellkeeper":(5,3), "bone_thrall":(1,4)},
+        "two_uniforms": {"royal_deserter_shield":(1,3)},
+        "bone_warden": {"skeleton":(2,3), "bone_archer":(1,4)},
+    }[sys.argv[2]]
+    for role, (count, contact) in expected.items():
+        selected = [r for r in contacts if r["role"] == role]
+        assert len(selected) == count, (role, selected)
+        assert all(r["anim"] == "attack" and r["cel"] == contact for r in selected), (role, selected)
 for role, cel in (("mage",2),("ranger",4)):
     relevant = [r for r in contacts if r["role"] == role]
     assert relevant and any(r["cel"] == cel and r["anim"] == "attack" for r in relevant), relevant
