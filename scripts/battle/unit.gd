@@ -898,16 +898,23 @@ func _readability_can_pose() -> bool:
 		and sprite_frames.get_frame_count("attack") == 6
 
 
-# QA-only presentation comparison. The marker is never assigned in live play.
-func _qa_knight_contact_sync() -> bool:
-	return has_meta("qa_knight_contact_sync") and bool(get_meta("qa_knight_contact_sync")) \
-		and visual_role == "knight" and ANIMATION_LIBRARY.is_approved_hero_frames(visual_role, sprite_frames) \
-		and sprite_frames.has_animation("attack") and sprite_frames.get_frame_count("attack") == 6
+# Ordinary battle contact correction for the exact approved D412 Knight.
+# Keep the existing optional F6 melee A/B renderer and legacy art unchanged.
+func _live_knight_contact_sync() -> bool:
+	if team != 0 or visual_role != "knight" or not ANIMATION_LIBRARY.is_approved_hero_frames(visual_role, sprite_frames):
+		return false
+	if sprite_frames == null or not sprite_frames.has_animation("attack") or sprite_frames.get_frame_count("attack") != 6:
+		return false
+	var parent := get_parent()
+	if parent == null:
+		return false
+	var live := parent.get_node_or_null(READABILITY.LIVE_NODE) as READABILITY
+	return is_instance_valid(live) and live.enabled
 
 func _readability_windup(candidate: BattleUnit) -> void:
 	# The actual cooldown/target still owns the strike. Pose-only, revocable
 	# anticipation, using D412 source cels 1/2 (zero-based), not 3/4.
-	if _qa_knight_contact_sync() and not _facing_pose_locked() and not visual_moving \
+	if _live_knight_contact_sync() and not _facing_pose_locked() and not visual_moving \
 			and is_instance_valid(candidate) and candidate == target and _is_valid_target(candidate) \
 			and attack_cooldown > 0.0 and attack_cooldown <= READABILITY.WINDUP:
 		_face_contact_target(candidate)
@@ -1349,7 +1356,7 @@ func _play_frame_one_shot(name: String) -> void:
 	# Show the authored impact frame at the real strike without retiming
 	# damage or holding the simulation for the remainder of the pose.
 	var pose := 0
-	if name == "attack" and _qa_knight_contact_sync():
+	if name == "attack" and _live_knight_contact_sync():
 		pose = 3
 	elif name == "attack" and _readability_can_pose():
 		match visual_role:
@@ -1439,7 +1446,7 @@ func _update_frame_animation(delta: float) -> void:
 		else:
 			frame_texture = sprite_frames.get_frame_texture("attack", 5) if frame_time <= READABILITY.CONTACT_POSE_TIME \
 				else sprite_frames.get_frame_texture("idle", 0)
-	if frame_state == "attack" and _qa_knight_contact_sync():
+	if frame_state == "attack" and _live_knight_contact_sync():
 		# Source D412: 3/4 extend the sword; 5 is recovery, not contact.
 		# Keep the existing frame timer, cooldown, facing lock and damage tick.
 		if frame_time <= 0.045:

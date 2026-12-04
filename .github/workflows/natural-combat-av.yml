@@ -3,11 +3,12 @@ name: Natural combat motion and stereo evidence
 on:
   workflow_dispatch:
   push:
-    branches: ['qa/motion-audio-native']
+    branches: [main, 'qa/motion-audio-native']
     paths:
       - '.github/workflows/natural-combat-av.yml'
       - 'scripts/dev/natural_combat_av_capture.gd'
       - 'scripts/ci/verify_natural_combat_av.py'
+      - 'scripts/battle/unit.gd'
 
 permissions:
   contents: read
@@ -24,8 +25,10 @@ jobs:
             variant: knight_sync
           - route: two_uniforms
             variant: knight_sync
+          - route: bone_warden
+            variant: knight_sync
           - route: gart
-            variant: live
+            variant: knight_sync
     steps:
       - uses: actions/checkout@v4
       - name: Install checksum-verified Godot

@@ -1,0 +1,57 @@
+{
+  "run": 47333166964,
+  "revision": "4d5714a7d2f6ed23489c8b2e7d4f6c4ba5ec8bb7",
+  "baseline": "3eafe2584765a0e4ecb38c9351e370a82ccd120f",
+  "verified_manifest_entries": 15,
+  "comparison": {
+    "last_bell_jack": {
+      "frames": 763,
+      "gameplay_records_equal": 6136,
+      "knight_contact_before": [
+        0,
+        0
+      ],
+      "after": [
+        3,
+        3
+      ],
+      "pcm_identical": true
+    },
+    "two_uniforms": {
+      "frames": 912,
+      "gameplay_records_equal": 4581,
+      "knight_contact_before": [
+        0,
+        0
+      ],
+      "after": [
+        3,
+        3
+      ],
+      "pcm_identical": true
+    },
+    "gart": {
+      "frames": 1421,
+      "gameplay_records_equal": 9144,
+      "ranger_contacts": 15,
+      "mage_contacts": 6,
+      "pcm_identical": true,
+      "correction": "capture mode only"
+    }
+  },
+  "artifacts": [
+    {
+      "id": 15839976540,
+      "sha256": "33c3b3637898047dbedeb142566b53d66401cc3f696f5baa7669420372cf054a"
+    },
+    {
+      "id": 15841096026,
+      "sha256": "d0b8592362dea86a0d4ca0ff061319a4e095506d6f27759b27cf95007b7d5e46"
+    },
+    {
+      "id": 15841171214,
+      "sha256": "38209130ac0873b439141f53cd2ca2dc09045ea0ab9f9e798707ab7bf7ca76de"
+    }
+  ],
+  "limits": "Sampled native contact review; no human playback or listening; production guard rerun pending"
+}

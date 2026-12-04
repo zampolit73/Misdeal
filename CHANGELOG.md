@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Knight contact timing · Animation & Audio 9.1 · 2026-12-04
+
+- Promote native-compared D412 sword contact ordering in ordinary battles; no damage/cadence/position/audio changes in paired evidence. Preserve prior optional melee F6 and fallback art. Correct Gart capture mode; production activation verified by pending four-route native rerun.
+
 ## Natural combat contact candidate · QA only · 2026-12-04
 
 - Four native baseline captures succeeded; confirmed Knight damage-before-sword contact and incorrect shared ranged disable in Gart QA. Stage approved D412 contact cels 3/4 and recovery in opt-in QA candidate, correct capture mode; live behavior unchanged. Native comparison pending.

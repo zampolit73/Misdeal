@@ -59,6 +59,8 @@ Earlier runtime baseline on 3 December 2026: [`09cf79f`](https://github.com/zamp
 
 - **Natural motion/audio 9.0 baseline:** four real native 60fps fights, 4,375 frames, 7,430 walk samples with zero reverse-facing observations. Confirmed Knight contact lag, staged QA-only authored contact candidate; Gart QA ranged mode repaired in capture harness. [Evidence](qa/anti_slop_combat_audio/README.md). No production change.
 
+- **Animation & Audio 9.1:** native Knight A/B passed all four contact strikes across I/II, 10,717 gameplay records and PCM matched exactly. Ordinary D412-only contact sync activated; old experimental F6 melee remains unchanged. Four-route no-metadata and integrated CI pending. [Evidence](qa/anti_slop_combat_audio/README.md).
+
 ## Developer tools and CI
 
 The 33 workflows are mapped by purpose. Twenty-one share the checksum-verified Godot installer. Smart QA skips the false Release escalation caused by Travel or arena Markdown filenames, retains its runtime gates, and leaves F6 QA Hub and campaign code intact. See the [baseline, comparison and remaining candidates](CI_AUTOMATION.md).
