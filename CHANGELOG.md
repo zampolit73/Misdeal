@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Faceless Card D promotion · 2026-12-04
+
+- Promote exact native-reviewed local-cloth composition. All 15 outcomes × five sample times inspected, 285 unrelated frames byte-identical, 72/72 native routes. Original sources, rewards, mechanics and timings unchanged. Full-rate motion/audio and human F5 remain separate. [Native evidence](docs/TRAVEL_BATCH03_REVIEW.md).
+
 ## Faceless Card local-cloth candidate D · 2026-12-04
 
 - C native gate passed; 285 other frames byte-identical, 16 exact source files verified. Reject remaining warm candle-side cloth patch. Stage D source-local fold reconstruction and tighter coverage; inspected all 15 offline composites, original prop masks and gameplay retained. Native D acceptance pending.

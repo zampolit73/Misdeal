@@ -1,0 +1,44 @@
+{
+  "baseline": {
+    "commit": "61a9bda5da4506808f8f8291d9c5203006bbb903",
+    "artifact": 15831289299,
+    "sha256": "f9d684a980d11996e7bbceb2ed27b6045d2fb21a524f261fd7f4363e7e1379dc"
+  },
+  "candidate_c": {
+    "commit": "b01368a9620ddd49853e80057c4deac835a0130a",
+    "artifact": 15834901343,
+    "sha256": "c4e6c9419615a00352576ad8cbaddecea30fec99d626c778169d2e8b5d015fae"
+  },
+  "candidate_d": {
+    "commit": "98eed9da36c80edce04b14557197f627ba4282d4",
+    "run": 47324704724,
+    "artifact": 15836684106,
+    "sha256": "9bc609e7b409c7aa4cbc10dce61c29280344c539b280e5df30acadbb1898032e",
+    "bytes": 78507202,
+    "renderer_blob": "803e52c8b63806cd7fd8010dedf0d9e8c51f9eea",
+    "shader_blob": "d80cd644fd54da6e4b2fc105ec05d4b613fc4b4b"
+  },
+  "verified_frame_hashes": 1080,
+  "verified_auxiliary_source_hashes": 32,
+  "dimensions": [
+    1280,
+    720
+  ],
+  "target_frames_reviewed": 75,
+  "other_frames_byte_identical": 285,
+  "actions": 15,
+  "times_seconds": [
+    0.65,
+    1.15,
+    2.5,
+    3.55,
+    5.12
+  ],
+  "comparison_at_3_55": [
+    "reveal_gold",
+    "bribe_scar",
+    "burn_debt",
+    "leave"
+  ],
+  "decision": "Promote exact D for observed cloth seam; still review only; no full-rate motion/audio or human acceptance."
+}
