@@ -14,7 +14,18 @@ jobs:
       - run: python tools/audit/export_arena_visual_kit.py
       - uses: actions/upload-artifact@v4
         with:
-          name: MISDEAL_Arena_Visual_Audit_1.0
-          path: arena-audit-kit/
-          if-no-files-found: error
-          retention-days: 14
+          name: MISDEAL_Act_I
+          path: arena-audit-kit/02_ACT_I/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MISDEAL_Act_II
+          path: arena-audit-kit/03_ACT_II/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MISDEAL_Catalog_and_Brandbook
+          path: |
+            arena-audit-kit/*.pdf
+            arena-audit-kit/*.md
+            arena-audit-kit/*.json
+            arena-audit-kit/*.csv
+            arena-audit-kit/05_GAMEPLAY_SCREENSHOTS/
