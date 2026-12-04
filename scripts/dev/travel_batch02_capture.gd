@@ -1,7 +1,7 @@
 extends SceneTree
 ## Actual production buttons -> completion/save -> V2 -> existing Table router.
 const QA := preload("res://scripts/dev/travel_batch02_playtest.gd")
-const SAVE := preload("res://scripts/core/run_save_service.gd")
+var SAVE: Script
 var dest := ""
 var records: Array[Dictionary] = []
 
@@ -36,6 +36,7 @@ func find_button(event: Node, card: String, action: String) -> Button:
 	return [event.choice_a,event.choice_b,event.choice_c][index] if index>=0 else null
 
 func run() -> void:
+	SAVE = load("res://scripts/core/run_save_service.gd") as Script
 	dest=OS.get_cmdline_user_args()[0] if not OS.get_cmdline_user_args().is_empty() else "res://.tmp/batch02/native"
 	DirAccess.make_dir_recursive_absolute(dest)
 	var state := root.get_node("RunState")
@@ -110,17 +111,39 @@ func run() -> void:
 		var view: CanvasLayer=root.get_node("TravelTransition")
 		assert(view.available,"Native panorama unavailable: "+card)
 		view.set_process(false)
+		var legacy: CanvasLayer
+		if card=="rattling_bridge":
+			legacy = load("res://scenes/travel/travel_transition.tscn").instantiate()
+			legacy.context = view.context.duplicate(true)
+			root.add_child(legacy)
+			legacy.set_process(false)
+			assert(legacy.available and not legacy.use_cinematic_v5 and legacy.panorama!=null)
+			assert(view.use_cinematic_v5 and is_instance_valid(view.road_v5) and view.road_v5.available)
+			assert(view.road_v5.scene_id==card and view.road_v5.action==action)
 		for moment in [0.45,0.65,0.85,1.15,1.50,2.50]:
 			view.elapsed=moment
 			view.update_frame()
+			if is_instance_valid(legacy):
+				legacy.elapsed=moment
+				legacy.update_frame()
+				legacy.hide()
 			await RenderingServer.frame_post_draw
 			assert(SAVE.new().snapshot(state).state==after)
 			if moment in [0.65,1.15,2.50]: assert(root.get_texture().get_image().save_png(dest.path_join("%02d_%s_%s_%03d.png" % [index+1,card,action,int(round(moment*100))]))==OK)
 			if card=="rattling_bridge":
 				var rangers := 0
-				for metric in view.panorama.actor_metrics:
+				for metric in legacy.panorama.actor_metrics:
 					if metric.role=="ranger": rangers+=1
-				assert(rangers+(1 if view.panorama.npc_visible else 0)<=1)
+				assert(rangers+(1 if legacy.panorama.npc_visible else 0)<=1)
+				var road: Node2D = view.road_v5
+				var waiting := is_instance_valid(road.waiting_layer) and road.waiting_layer.visible
+				assert(road.visible_roles.count("ranger")+int(waiting)<=1)
+		if is_instance_valid(legacy):
+			legacy.free()
+			if action=="recruit":
+				view.elapsed=3.22
+				view.update_frame()
+				assert(view.road_v5.visible_roles.count("ranger")==1 and not view.road_v5.waiting_layer.visible)
 		paused=true
 		var clock: float=view.elapsed
 		view._process(0.7)
@@ -141,7 +164,7 @@ func run() -> void:
 		# Restore the actual existing save snapshot: Table loads directly, without
 		# a travel checkpoint and without repeating event effects or awards.
 		assert(SAVE.new().apply_slot(state,saved))
-		change_scene_to_file(SAVE.TABLE)
+		change_scene_to_file("res://scenes/table/table.tscn")
 		await process_frame
 		await process_frame
 		assert(not root.has_node("TravelTransition") and state.gold==expected_gold and state.cards_resolved==1)

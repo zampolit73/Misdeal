@@ -62,7 +62,7 @@ func run() -> void:
 	assert(veil_at_dismiss.size()==2 and veil_at_dismiss[1]==1.0)
 	assert(state.cards_resolved==1 and state.gold==paid_gold)
 	# Saved Table loads directly through existing router, no presentation replay.
-	var service := preload("res://scripts/core/run_save_service.gd").new()
+	var service: RefCounted = load("res://scripts/core/run_save_service.gd").new()
 	var slot: Dictionary=service.snapshot(state)
 	state.reset_run()
 	assert(service.apply_slot(state,slot))

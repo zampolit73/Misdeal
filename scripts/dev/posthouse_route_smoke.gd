@@ -1,10 +1,11 @@
 extends SceneTree
 const CATALOG := preload("res://scripts/travel/travel_catalog.gd")
-const SAVE := preload("res://scripts/core/run_save_service.gd")
+var SAVE: Script
 var exits: Array = []
 var dest := ""
 func _initialize() -> void: call_deferred("run")
 func run() -> void:
+	SAVE = load("res://scripts/core/run_save_service.gd") as Script
 	dest=OS.get_cmdline_user_args()[0]
 	DirAccess.make_dir_recursive_absolute(dest)
 	var state := root.get_node("RunState")
@@ -29,6 +30,8 @@ func run() -> void:
 		await process_frame
 		var view:=root.get_node("TravelTransition")
 		assert(view.data_path==CATALOG.LOCATIONS.unsent_letters and view.available)
+		assert(view.use_cinematic_v5 and is_instance_valid(view.final_v5) and view.final_v5.available)
+		assert(view.final_v5.scene_id=="unsent_letters" and view.final_v5.action==outcome)
 		var ref: WeakRef=weakref(view)
 		view.tree_exiting.connect(on_exit.bind(ref))
 		await create_timer(0.23).timeout
@@ -72,7 +75,8 @@ func on_exit(reference: WeakRef) -> void:
 	var view: Node=reference.get_ref()
 	assert(is_instance_valid(view))
 	assert(root.get_node("SceneTransition").get("_veil").modulate.a==1.0)
-	exits.append([view.context.outcome_id,view.panorama.reactions.launch_count])
+	assert(is_instance_valid(view.final_v5) and is_instance_valid(view.final_v5.transactions.reaction))
+	exits.append([view.context.outcome_id,view.final_v5.transactions.reaction.launch_count])
 func open(path: String) -> void:
 	change_scene_to_file(path)
 	await process_frame

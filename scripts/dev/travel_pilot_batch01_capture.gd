@@ -1,6 +1,6 @@
 extends SceneTree
 const PILOT := preload("res://scripts/dev/travel_pilot_batch01_playtest.gd")
-const SAVE := preload("res://scripts/core/run_save_service.gd")
+var SAVE: Script
 var dest := ""
 func _initialize() -> void: call_deferred("run")
 func wait_for_table() -> void:
@@ -9,6 +9,7 @@ func wait_for_table() -> void:
 		assert(Time.get_ticks_msec()<deadline,"Travel must return once, under existing veil")
 		await process_frame
 func run() -> void:
+	SAVE = load("res://scripts/core/run_save_service.gd") as Script
 	dest=OS.get_cmdline_user_args()[0] if not OS.get_cmdline_user_args().is_empty() else "res://.tmp/batch01/native"
 	DirAccess.make_dir_recursive_absolute(dest)
 	var state := root.get_node("RunState")

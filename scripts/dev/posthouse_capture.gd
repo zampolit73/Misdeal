@@ -17,6 +17,7 @@ func run() -> void:
 			view.elapsed = time
 			view.update_frame()
 			await shot(outcome+"_%03d"%int(time*100))
+		assert(view.panorama.reactions.launch_count==(1 if outcome=="release" else 0))
 		if outcome=="release":
 			for pose in range(10):
 				view.elapsed=1.4+(pose+0.1)/24.0

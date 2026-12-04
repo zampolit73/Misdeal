@@ -1,12 +1,13 @@
 extends SceneTree
 ## Small native smoke: three actual F6 passes and one real event route.
 const CATALOG := preload("res://scripts/travel/travel_catalog.gd")
-const SAVE := preload("res://scripts/core/run_save_service.gd")
+var SAVE: Script
 var dest := ""
 
 func _initialize() -> void: call_deferred("run")
 
 func run() -> void:
+	SAVE = load("res://scripts/core/run_save_service.gd") as Script
 	dest = OS.get_cmdline_user_args()[0] if not OS.get_cmdline_user_args().is_empty() else "res://.tmp/scene03/final"
 	DirAccess.make_dir_recursive_absolute(dest)
 	change_scene_to_file("res://scenes/dev/dressing_station_playtest.tscn")

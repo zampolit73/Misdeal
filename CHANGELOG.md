@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Release Travel gate follow-up · 2026-12-04
+
+- On `6a0ae29`, [Smart QA 47268946578](https://github.com/zampolit73/Misdeal/actions/runs/47268946578) passed steps 1–31 (including import, full GUT, native saves and release visual/animation matrices). Step 32 failed on premature SAVE preload in travel_capture and posthouse_route_smoke, followed by a stale V4 panorama reaction assertion in live V5 Posthouse (timeout 124). Batch 03 was skipped; no new V5 Batch 03 stills exist. Follow-up: defer SAVE loading in the seven affected/similar drivers, inspect actual Final V5 Posthouse reaction and preserve legacy launch check in its direct capture; inspect the actual Road V5 Ranger handoff while retaining the old bridge geometry check in a separate direct view. Explicitly fail Travel steps on matching error logs (standalone `! grep` is exempt from Bash errexit). Run Batch 03 independently of a preceding failure after successful import; earlier failures still fail the job. Static source review only on this revision; Godot unavailable in this chat runtime. All existing scenarios/price, progression and save checks retained; no runtime game code/art changed. Native rerun and frame review pending.
+
 ## Travel Batch 03 — V5 QA repair · 2026-12-04
 
 - Fix outdated V4 field assertions in the live V5 event-route driver; retain the original 288 V4 geometry samples separately, and check 576 actual V5 samples over the same 72 real decisions, unchanged economy, saves, repeated input and Table navigation. Defer save-service load until autoload registration. Final local Godot 4.7.2 72/72, exit 0; 98/98 provenance and 21/21 selector tests. Native CI now requires 360 exact-size stills (216 original times plus 144 after handoff); actual native result pending. No production or art changes. [Evidence](docs/TRAVEL_BATCH03_REVIEW.md).
