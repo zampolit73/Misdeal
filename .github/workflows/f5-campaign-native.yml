@@ -9,6 +9,7 @@ on:
       - 'scripts/dev/demo_readiness_native.gd'
       - 'scripts/dev/act1_control_run.gd'
       - 'scripts/dev/act2_campaign_natural_smoke.gd'
+      - 'scripts/ci/verify_campaign_movie.py'
 
 permissions:
   contents: read
@@ -16,7 +17,7 @@ permissions:
 jobs:
   campaign:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -58,11 +59,11 @@ jobs:
           git rev-parse HEAD > "$OUT/revision.txt"
       - name: Install checksum-verified Godot 4.7.2
         run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
-      - name: Install graphical software renderer
+      - name: Install graphical software renderer and movie tools
         run: |
-          if ! command -v xvfb-run >/dev/null; then
+          if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
             sudo apt-get update -qq
-            sudo apt-get install -y -qq xvfb libgl1-mesa-dri
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg
           fi
       - name: Import project
         shell: bash
@@ -121,8 +122,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$OUT/frames"
-          XDG_DATA_HOME="$NATIVE_PROFILE" timeout 360s xvfb-run -a -s '-screen 0 1600x1000x24 +extension GLX +render -noreset' \
-            "$GODOT" --path . --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 \
+          XDG_DATA_HOME="$NATIVE_PROFILE" timeout 720s xvfb-run -a -s '-screen 0 1600x1000x24 +extension GLX +render -noreset' \
+            "$GODOT" --path . --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 --write-movie "$OUT/native.avi" \
             --script res://scripts/dev/demo_readiness_native.gd -- "$OUT/frames" "$ROAD_SEED" 2>&1 | tee "$OUT/native.log"
           grep -Fq 'DEMO_NATIVE_RESULT 67/67 complete=true' "$OUT/native.log"
           if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$OUT/native.log"; then exit 1; fi
@@ -140,6 +141,16 @@ jobs:
               header = (frames / name).read_bytes()[:24]
               assert header[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", header[16:24]) == (1280, 720), name
           PY
+      - name: Preserve actual campaign movie and unnormalized stereo
+        shell: bash
+        run: |
+          set -euo pipefail
+          ffmpeg -nostdin -loglevel error -i "$OUT/native.avi" -map 0:v:0 -map 0:a:0 \
+            -c:v libx264 -threads 2 -preset fast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$OUT/campaign.mp4"
+          ffmpeg -nostdin -loglevel error -i "$OUT/native.avi" -map 0:a:0 -c:a pcm_s16le "$OUT/mixer.wav"
+          python3 scripts/ci/verify_campaign_movie.py "$OUT"
+          sha256sum "$OUT/native.avi" > "$OUT/native_source.sha256"
+          (cd "$OUT" && sha256sum campaign.mp4 mixer.wav movie_report.json revision.txt frames/checks.jsonl frames/*.png > evidence.sha256)
       - name: Finish the authentic campaign in the untouched control profile
         if: steps.act1.outcome == 'success' && !cancelled()
         shell: bash
@@ -154,6 +165,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: f5-native-${{ matrix.role }}
-          path: ${{ env.OUT }}
+          path: |
+            ${{ env.OUT }}/
+            !${{ env.OUT }}/native.avi
           if-no-files-found: error
           retention-days: 14

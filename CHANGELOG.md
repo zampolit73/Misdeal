@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Demo Readiness 10.0 · 2026-12-04
+
+- Extend existing three-roster campaign gate with native video and stereo PCM, retain previous actual route and save checks. Add independent full-history distribution rights preflight and human acceptance checklist. Corrected Jack diagnostic green; no runtime changes. New campaign and license CI pending; public release not cleared.
+
 ## Boss contact production activation · 2026-12-04
 
 - Promote exact no-metadata native-tested boss renderer after four successful routes and 28,532 identical gameplay rows. Preserve audio and balance, note Warden capture throttle variability. Integrated main CI pending.

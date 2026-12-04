@@ -71,6 +71,8 @@ Earlier runtime baseline on 3 December 2026: [`09cf79f`](https://github.com/zamp
 
 - **Animation & Audio 9.3 complete contact activation:** all four native routes at `d4b8eaa` green, 48 target contacts and 28,532 identical gameplay rows. Exact tested boss renderer promoted. Warden wall-clock audio variability and Jack dense overlap remain separate; integrated CI pending.
 
+- **Demo Readiness 10.0:** latest runtime CI and four native combat routes green; corrected Jack diagnostic passed 529 projected samples, no gameplay/renderer change. Three-protagonist F5 movie/stereo refresh and strict full-history rights preflight staged; native results pending. Internal conditional GO, public NO GO. [Player acceptance](qa/anti_slop_demo_readiness/PLAYER_ACCEPTANCE_10.md).
+
 ## Developer tools and CI
 
 The 33 workflows are mapped by purpose. Twenty-one share the checksum-verified Godot installer. Smart QA skips the false Release escalation caused by Travel or arena Markdown filenames, retains its runtime gates, and leaves F6 QA Hub and campaign code intact. See the [baseline, comparison and remaining candidates](CI_AUTOMATION.md).

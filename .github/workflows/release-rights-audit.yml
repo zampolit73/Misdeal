@@ -1,0 +1,73 @@
+name: Distribution rights preflight
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-rights-audit.yml'
+      - 'scripts/dev/check_licenses.py'
+      - 'THIRD_PARTY_ASSETS.json'
+      - 'THIRD_PARTY_NOTICES.md'
+      - 'licenses/**'
+      - 'export_presets.cfg'
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check inventory and strict publication gate independently
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/release-rights"
+          mkdir -p "$OUT"
+          git rev-parse HEAD > "$OUT/revision.txt"
+          git status --porcelain > "$OUT/worktree.txt"
+          set +e
+          python3 scripts/dev/check_licenses.py --inventory > "$OUT/inventory.log" 2>&1
+          dev_rc=$?
+          python3 scripts/dev/check_licenses.py --release --inventory > "$OUT/release.log" 2>&1
+          release_rc=$?
+          set -e
+          printf '%s\n' "$dev_rc" > "$OUT/inventory.exit"
+          printf '%s\n' "$release_rc" > "$OUT/release.exit"
+          cat "$OUT/inventory.log"
+          cat "$OUT/release.log"
+          python3 - "$OUT" <<'PY'
+          import json, pathlib, sys
+          out = pathlib.Path(sys.argv[1])
+          registry = json.loads(pathlib.Path("THIRD_PARTY_ASSETS.json").read_text())
+          report = {
+              "revision": (out/"revision.txt").read_text().strip(),
+              "inventory_exit": int((out/"inventory.exit").read_text()),
+              "release_exit": int((out/"release.exit").read_text()),
+              "unresolved_legacy": [r["id"] for r in registry["legacy_items"] if r["status"] == "documented"],
+              "legacy_audit_completed": registry["legacy_audit"]["completed"],
+              "registered_batches": len(registry["new_resources"]),
+              "release_evidence": registry.get("release", {}),
+              "export_preset_present": pathlib.Path("export_presets.cfg").is_file(),
+              "publication": "not attempted; report is a preflight, not legal clearance"
+          }
+          (out/"report.json").write_text(json.dumps(report, indent=2)+"\n")
+          print(json.dumps(report, indent=2))
+          PY
+          if [[ "$dev_rc" != 0 || "$release_rc" != 0 ]]; then
+            echo "::error::Distribution rights gate is not satisfied; do not publish"
+            exit 1
+          fi
+      - name: Keep actual rights findings even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: distribution-rights-preflight
+          path: ${{ runner.temp }}/release-rights/
+          if-no-files-found: error
+          retention-days: 30
