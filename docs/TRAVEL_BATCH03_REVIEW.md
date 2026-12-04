@@ -8,6 +8,22 @@ Open `scenes/dev/qa_hub.tscn` with F6. Under Travel select **Batch 03 — 72 и�
 
 F5 on `main` uses the live Event → Travel → Table path for all ten cards. Verify one rescue (the waiting actor disappears as the active hero joins), Jack (one companion behind Ranger), the Well (coin, gift, or departure), and a Faceless Card outcome. Esc skips the scene.
 
+## Native gate checkpoint — 2026-12-04
+
+On `4f31303`, [Smart QA 47305789229](https://github.com/zampolit73/Misdeal/actions/runs/47305789229) passed steps 1–31, all step 32 drivers through Pilot Batch 01 (11/11), and the independently executed Batch 03 step 33. Only step 32 Batch 02 failed: GDScript could not infer `waiting` from a dynamic Node2D property. Batch 03 passed 72/72 real V5 routes, 288 separate V4 and 576 V5 samples, 98/98 provenance and the exact 360 actual 1280×720 JPG frame gate. Overall CI remains red.
+
+Explicitly type the Batch 02 bridge predicate as bool; provide the same strictly headless-only draw-completion signal as Batch 03, skipping only image I/O in headless, with distinct pass markers. Retain all 31 actual route, economy, repeated input, save/reload, pause/skip/natural finish and separate V4/live V5 bridge assertions. Native requires all 93 original 1280×720 PNGs plus its contact sheet. Godot 4.7.2 local import and 31/31 logic-only replay passed (exit 0, no script/parse/assertion failures; teardown 12 ObjectDB and one resource still in use); 279/279 Batch 02 asset hashes and 21/21 selector tests. Native Batch 02 rerun pending.
+
+The [combined native evidence](https://github.com/zampolit73/Misdeal/actions/runs/47305789229/artifacts/15827547709) ZIP is 925,085,916 bytes, above the connector’s 512 MiB download limit; the original pixels have not been reviewed in this session. Keep the combined artifact and additionally upload only the Batch 03 directory with the exact frame count, native log and SHA-256 manifest. This is evidence access, not a relaxed gate. Native still review (Well, Jack, Altar, Faceless Card first), full-rate motion/audio and human F5 remain separate. No production code, artwork or gameplay changes.
+
+Local Batch 02 logic-only reproduction (fresh isolated profile):
+
+```sh
+XDG_DATA_HOME="$(mktemp -d)" godot --headless --path . \
+  --script res://scripts/dev/travel_batch02_capture.gd -- /tmp/misdeal-batch02
+python3 scripts/ci/verify_travel_batch02.py
+```
+
 ## Live V5 gate repair — 2026-12-04
 
 Baseline `4b7f840`, Godot 4.7.2. Original driver reproduced `_check_frame:165` because the live SceneRouter opts into V5 and never constructs V4 role_ids/panorama; local standalone startup also reproduced the premature SAVE preload error in RunMenu. No gameplay defect was established. Do not force production back to V4 or accept a fallback as a V5 pass.

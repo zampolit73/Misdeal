@@ -3,6 +3,7 @@ extends SceneTree
 const QA := preload("res://scripts/dev/travel_batch02_playtest.gd")
 var SAVE: Script
 var dest := ""
+var rendering := false
 var records: Array[Dictionary] = []
 
 func _initialize() -> void: call_deferred("run")
@@ -36,6 +37,11 @@ func find_button(event: Node, card: String, action: String) -> Button:
 	return [event.choice_a,event.choice_b,event.choice_c][index] if index>=0 else null
 
 func run() -> void:
+	rendering = DisplayServer.get_name() != "headless"
+	if not rendering:
+		# Headless SceneTransition awaits a draw the dummy renderer never emits.
+		# Native captures continue to wait on the real draw and save real images.
+		process_frame.connect(func() -> void: RenderingServer.frame_post_draw.emit())
 	SAVE = load("res://scripts/core/run_save_service.gd") as Script
 	dest=OS.get_cmdline_user_args()[0] if not OS.get_cmdline_user_args().is_empty() else "res://.tmp/batch02/native"
 	DirAccess.make_dir_recursive_absolute(dest)
@@ -127,16 +133,20 @@ func run() -> void:
 				legacy.elapsed=moment
 				legacy.update_frame()
 				legacy.hide()
-			await RenderingServer.frame_post_draw
+			if rendering:
+				await RenderingServer.frame_post_draw
 			assert(SAVE.new().snapshot(state).state==after)
-			if moment in [0.65,1.15,2.50]: assert(root.get_texture().get_image().save_png(dest.path_join("%02d_%s_%s_%03d.png" % [index+1,card,action,int(round(moment*100))]))==OK)
+			if rendering and moment in [0.65,1.15,2.50]:
+				var image := root.get_texture().get_image()
+				assert(image.get_size()==Vector2i(1280,720))
+				assert(image.save_png(dest.path_join("%02d_%s_%s_%03d.png" % [index+1,card,action,int(round(moment*100))]))==OK)
 			if card=="rattling_bridge":
 				var rangers := 0
 				for metric in legacy.panorama.actor_metrics:
 					if metric.role=="ranger": rangers+=1
 				assert(rangers+(1 if legacy.panorama.npc_visible else 0)<=1)
 				var road: Node2D = view.road_v5
-				var waiting := is_instance_valid(road.waiting_layer) and road.waiting_layer.visible
+				var waiting: bool = is_instance_valid(road.waiting_layer) and road.waiting_layer.visible
 				assert(road.visible_roles.count("ranger")+int(waiting)<=1)
 		if is_instance_valid(legacy):
 			legacy.free()
@@ -171,13 +181,16 @@ func run() -> void:
 		records.append({"card":card,"action":action,"party":state.party_roles.duplicate(),"gold":state.gold,"hp_bonus":state.party_hp_bonus,"completed_once":true,"load_bypasses_travel":true,"control_times":[0.45,0.65,0.85,1.15,1.50,2.50]})
 		print("BATCH02_ROUTE_PASS: "+card+":"+action)
 	FileAccess.open(dest.path_join("results.json"),FileAccess.WRITE).store_string(JSON.stringify(records,"\t"))
-	var sheet := Image.create(1280,1440,false,Image.FORMAT_RGB8)
-	for index in range(31):
-		var spec: Array=QA.CASES[index]
-		var frame := Image.load_from_file(dest.path_join("%02d_%s_%s_250.png" % [index+1,spec[0],spec[1]]))
-		frame.convert(Image.FORMAT_RGB8)
-		frame.resize(320,180,Image.INTERPOLATE_LANCZOS)
-		sheet.blit_rect(frame,Rect2i(0,0,320,180),Vector2i(index%4*320,index/4*180))
-	sheet.save_png(dest.path_join("contact_sheet.png"))
-	print("BATCH02_NATIVE_PASS: 31/31 real event routes, actual outcomes, effects once, party subsets, pause, skip, natural finish and save/load")
+	if rendering:
+		var sheet := Image.create(1280,1440,false,Image.FORMAT_RGB8)
+		for index in range(31):
+			var spec: Array=QA.CASES[index]
+			var frame := Image.load_from_file(dest.path_join("%02d_%s_%s_250.png" % [index+1,spec[0],spec[1]]))
+			frame.convert(Image.FORMAT_RGB8)
+			frame.resize(320,180,Image.INTERPOLATE_LANCZOS)
+			sheet.blit_rect(frame,Rect2i(0,0,320,180),Vector2i(index%4*320,index/4*180))
+		assert(sheet.save_png(dest.path_join("contact_sheet.png"))==OK)
+		print("BATCH02_NATIVE_PASS: 31/31 real event routes, actual outcomes, effects once, party subsets, pause, skip, natural finish and save/load")
+	else:
+		print("BATCH02_HEADLESS_PASS: 31/31 real event routes; 0 native frames")
 	quit()

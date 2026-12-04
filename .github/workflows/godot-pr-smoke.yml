@@ -640,6 +640,8 @@ jobs:
               --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy \
               --script res://scripts/dev/travel_batch02_capture.gd -- "$batch02" 2>&1 | tee "$batch02/capture.log"
             grep -Fq 'BATCH02_NATIVE_PASS: 31/31' "$batch02/capture.log"
+            test "$(find "$batch02" -maxdepth 1 -name '[0-9][0-9]_*.png' -type f | wc -l)" -eq 93
+            test -f "$batch02/contact_sheet.png"
             if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|Shader compilation failed' "$batch02/capture.log"; then exit 1; fi
 
       - name: Cinematic Travel Batch 03 — art provenance and real event routes
@@ -657,6 +659,17 @@ jobs:
           grep -Fq 'BATCH03_NATIVE_PASS: 72/72 live V5 Event → Travel → Table routes; 288 legacy V4 samples; 576 V5 samples; 360 native frames' "$dest/capture.log"
           test "$(find "$dest" -maxdepth 1 -name '*.jpg' -type f | wc -l)" -eq 360
           if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|Shader compilation failed' "$dest/capture.log"; then exit 1; fi
+          (cd "$dest" && find . -maxdepth 1 -name '*.jpg' -type f -print0 | sort -z | xargs -0 sha256sum > frames.sha256)
+
+      - name: Upload focused Batch 03 native evidence
+        if: ${{ !cancelled() && steps.scope.outputs.mode != 'docs' && steps.project_import.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: misdeal-travel-batch03-native
+          path: ${{ runner.temp }}/misdeal-smart-qa/visual/travel_batch03/
+          if-no-files-found: ignore
+          retention-days: 14
+          compression-level: 0
 
       - name: Docs-only change (no Godot boot)
         if: steps.scope.outputs.mode == 'docs'
