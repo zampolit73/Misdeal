@@ -21,6 +21,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - route: last_bell_jack
+            variant: pet_crossbow_sync
+          - route: two_uniforms
+            variant: pet_crossbow_sync
           - route: bone_warden
             variant: boss_sync
           - route: gart

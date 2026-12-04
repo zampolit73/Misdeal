@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Boss contact native evidence · Animation & Audio 9.3 · QA only · 2026-12-04
+
+- Verify all 16 boss contact poses and both natural phases, exact gameplay trace equality. Stage ordinary renderer activation without metadata and restore full four-route regression. Document Warden wall-clock mixer variability and Jack crowd occlusion separately. Main unchanged; no-metadata native verification pending.
+
 ## Boss contact timing · Animation & Audio 9.3 · QA only · 2026-12-04
 
 - Stage exact-source Warden staff and Gart axe contact timing with natural pre/post-phase QA. Preserve live Knight/Jack/crossbow, optional melee F6, mechanics, assets and audio; native comparison pending.

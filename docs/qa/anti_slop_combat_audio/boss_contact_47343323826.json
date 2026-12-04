@@ -1,0 +1,81 @@
+{
+  "main": {
+    "revision": "b7269dd4dc3c60a1e1a82829ac1e9d10f1ff2f67",
+    "run": 47342858191,
+    "verified_manifest_entries": 20,
+    "frames": 4375,
+    "gameplay_records_equal": 28532,
+    "pcm_equal": 3,
+    "artifacts": [
+      {
+        "id": 15846288323,
+        "sha256": "d1c909b2df14e4dc28d12ac8c16f41f2bf6cc17c5bb3d4fde3657b79959e5e43"
+      },
+      {
+        "id": 15846553102,
+        "sha256": "a9a1ebc61e4fa972a15e6a73e4e9447da44514efad31b92885f9cfe28aeaf471"
+      },
+      {
+        "id": 15846533383,
+        "sha256": "cb74ab3a945062fd978b873364077383a83312ef347e70769cdfa5368791ee4a"
+      },
+      {
+        "id": 15844613274,
+        "sha256": "f86c303e39882faedd7b3b98e4828bc9a344b286623bab3469f608806aec4d00"
+      }
+    ]
+  },
+  "candidate": {
+    "revision": "b0029848e5b8f75bbb7cfc9c11b665013fca8de5",
+    "run": 47343323826,
+    "verified_manifest_entries": 10,
+    "frames": 2700,
+    "gameplay_records_equal": 17815,
+    "contacts": {
+      "bone_warden": 11,
+      "gart": 5
+    },
+    "natural_phases": 2,
+    "artifacts": [
+      {
+        "id": 15844578390,
+        "sha256": "1dedb394a08531a8469705fe59bdd1e513c7985619afb1a5dff0af0b91fde8bd"
+      },
+      {
+        "id": 15845292924,
+        "sha256": "727f2dea3a2c203cb97b06ae4b51fdabef3fa199022acf542cb66aa68c62f27b"
+      }
+    ]
+  },
+  "audio": {
+    "gart_pcm_identical": true,
+    "warden_pcm_identical": false,
+    "warden_cue_requests": 155,
+    "warden_changed_throttle_decisions": [
+      {
+        "frame": 1075,
+        "family": "enemy_step"
+      },
+      {
+        "frame": 1107,
+        "family": "attack_ranged"
+      },
+      {
+        "frame": 1107,
+        "family": "hit_arrow"
+      }
+    ],
+    "limitation": "wall-time and actual voice availability; not human listening evidence"
+  },
+  "jack_crowd": {
+    "samples": 529,
+    "proximity_samples": 228,
+    "dx_max": 55,
+    "dy_max": 65,
+    "longest_span": [
+      210,
+      298
+    ],
+    "limitation": "not measured silhouette pixel occlusion"
+  }
+}
