@@ -51,6 +51,8 @@ Earlier runtime baseline on 3 December 2026: [`09cf79f`](https://github.com/zamp
 
 - **Latest Faceless Card QA:** B technical pass but rejected after all 75 paired crops (remaining dark edge/rim patch, clipped bribe_scar coins); all other 285 frames byte-identical. Main Smart QA 47316245818 green. C staged in QA only, pending native evidence. [Details](TRAVEL_BATCH03_REVIEW.md).
 
+- **Faceless Card C/D checkpoint:** C passed focused native 72/72, 360 original JPGs; all 285 other frames byte-identical. C fixes reward clipping but warm cloth patch remains. D is QA-only with actual local donor and full baked-card coverage in 15 offline source composites; native validation pending. [Details](TRAVEL_BATCH03_REVIEW.md).
+
 ## Developer tools and CI
 
 The 33 workflows are mapped by purpose. Twenty-one share the checksum-verified Godot installer. Smart QA skips the false Release escalation caused by Travel or arena Markdown filenames, retains its runtime gates, and leaves F6 QA Hub and campaign code intact. See the [baseline, comparison and remaining candidates](CI_AUTOMATION.md).

@@ -1,7 +1,7 @@
 shader_type canvas_item;
 render_mode unshaded;
 
-// Candidate C: preserve the approved sprite transform and source colours.
+// Candidate D: preserve the approved sprite transform and source colours.
 // Use the actual blank-layer alpha to separate detached rewards from cloth.
 uniform sampler2D table_plate : filter_linear, repeat_disable;
 uniform sampler2D legacy_blank : filter_linear, repeat_disable;
@@ -45,11 +45,14 @@ void fragment() {
 	// The current master contains a larger baked white card. Hide its whole
 	// footprint with same-table cloth at BOTH times to preserve the original
 	// smaller overlay scale before/after impact. Do not sample the rim.
-	float baked = quad(q,vec2(881.0,320.0),vec2(963.0,320.0),vec2(923.0,363.0),vec2(826.0,361.0));
-	float cloth_a = smoothstep(-7.0,-1.0,baked);
-	vec2 left_uv = vec2(775.0+(q.x-826.0)*0.32,333.0+(q.y-320.0)*0.33)/vec2(1280.0,720.0);
-	vec2 right_uv = vec2(974.0+(q.x-826.0)*0.40,333.0+(q.y-320.0)*0.36)/vec2(1280.0,720.0);
-	vec3 cloth = mix(texture(table_plate,left_uv).rgb,texture(table_plate,right_uv).rgb,smoothstep(841.0,955.0,q.x));
+	// Exact current-plate silhouette with extra clearance on the sloping
+	// left edge. Fade above the table rim; no second card or rim sample.
+	float baked = quad(q,vec2(876.0,318.0),vec2(965.0,318.0),vec2(926.0,365.0),vec2(820.0,361.0));
+	float cloth_a = smoothstep(-7.0,-2.0,baked)*(1.0-smoothstep(365.0,369.0,q.y));
+	// Retain actual local cloth folds. Avoid the bright candle-side donor
+	// which made C look like a warm patch. Add only a restrained local grade.
+	vec2 donor_uv = vec2(785.0+(q.x-875.0)*0.62,320.0+(q.y-320.0)*0.84)/vec2(1280.0,720.0);
+	vec3 cloth = clamp(texture(table_plate,donor_uv).rgb+vec3(0.028,0.006,0.012)*smoothstep(845.0,970.0,q.x),vec3(0.0),vec3(1.0));
 	float a = prop_a + cloth_a * (1.0-prop_a);
 	vec3 rgb = (prop.rgb*prop_a + cloth*cloth_a*(1.0-prop_a))/max(a,0.00001);
 	COLOR = vec4(rgb,a);

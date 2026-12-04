@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Faceless Card local-cloth candidate D · 2026-12-04
+
+- C native gate passed; 285 other frames byte-identical, 16 exact source files verified. Reject remaining warm candle-side cloth patch. Stage D source-local fold reconstruction and tighter coverage; inspected all 15 offline composites, original prop masks and gameplay retained. Native D acceptance pending.
+
 ## Faceless Card A/B visual rejection · 2026-12-04
 
 - Main Smart QA green. Reject B despite technical success: dark card edge, rim sampling and bribe_scar clipping. Stage C with source-alpha-based detached reward mask, tight card core, interior-only cloth sampling; preserve art/geometry and outcomes. Original paired evidence retained. C native review pending; no main changes.
