@@ -1,0 +1,196 @@
+{
+  "schema": "misdeal-firepot-area125-paired-evidence-v1",
+  "revision": "ed01372e8294e78bed80ef2414426b8204c8ac05",
+  "qa_base": "8717b842de08c1146a2e31eac1ebf802170d544e",
+  "run_id": 47556281408,
+  "verified_zip_count": 3,
+  "verified_manifests": 48,
+  "verified_native_pairs": 3,
+  "frames_both_sides": 4336,
+  "original_rows_per_side": 19276,
+  "contacts": 4,
+  "boundary_frame_samples": 76,
+  "routes": {
+    "firepot_duo_front_pair": {
+      "artifact_id": 15948242014,
+      "zip_sha256": "ee878836edb4220ecfc21f967e3d31038ff8acbcfa1e057d8df468e6eeb9f84e",
+      "route": "firepot_duo_front_pair",
+      "gameplay_sha256": "dff2c12997e06a3ca43c1a553525f316aed418aadcfbb83d6784a9122e670eb2",
+      "full_trace_sha256": "53c40640f529ca2bbfd003f6cf3c9d56a58131521428c0fdbb8ae89cdc6d6af4",
+      "original_rows_per_side": 5413,
+      "baseline": [
+        {
+          "frame": 459,
+          "center": [
+            577.56201171875,
+            473.524444580078
+          ],
+          "victims": [
+            "mage",
+            "ranger"
+          ],
+          "boundary_frames": 0,
+          "final_frame": null
+        }
+      ],
+      "candidate": [
+        {
+          "frame": 459,
+          "center": [
+            577.56201171875,
+            473.524444580078
+          ],
+          "victims": [
+            "mage",
+            "ranger"
+          ],
+          "boundary_frames": 19,
+          "final_frame": 477
+        }
+      ],
+      "native": {
+        "fps": "60/1",
+        "frames": "670",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 11.166667
+      },
+      "pcm_sha256": "e364abb8a6974a04de63b10e16ecbc872232302f9ba0ca88591f5f1b8e71438c",
+      "pcm_matches_retained_123": true
+    },
+    "firepot_duo_stagger": {
+      "artifact_id": 15947734587,
+      "zip_sha256": "57c5d015d81b2338f3ec0dae610f32b7a29e98047ba7c397b465bb17239b1e6e",
+      "route": "firepot_duo_stagger",
+      "gameplay_sha256": "3a4dae8a029dd006f85ef554792cafee505777f98da726de835f69a2b48376e6",
+      "full_trace_sha256": "64a0e05a96f7a1c560b8bb24a25b21bfacec59df4d93f9bdbc213bafc01575a5",
+      "original_rows_per_side": 5753,
+      "baseline": [
+        {
+          "frame": 461,
+          "center": [
+            550.036987304688,
+            519.0895080566411
+          ],
+          "victims": [
+            "mage"
+          ],
+          "boundary_frames": 0,
+          "final_frame": null
+        }
+      ],
+      "candidate": [
+        {
+          "frame": 461,
+          "center": [
+            550.036987304688,
+            519.0895080566411
+          ],
+          "victims": [
+            "mage"
+          ],
+          "boundary_frames": 19,
+          "final_frame": 479
+        }
+      ],
+      "native": {
+        "fps": "60/1",
+        "frames": "708",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 11.8
+      },
+      "pcm_sha256": "26abc4ff13c3ca0053aa672ee78ea62f0ef40e5c7c15a7f580da4a96642e7ba9",
+      "pcm_matches_retained_123": true
+    },
+    "firepot_trio_front_knight": {
+      "artifact_id": 15947923055,
+      "zip_sha256": "c24bc51b734c57cde5ab89bf28a2e6e537fcd59490405a41874e69fcb5a57c36",
+      "route": "firepot_trio_front_knight",
+      "gameplay_sha256": "24d9618c25a91de57cf0c834f7185bae612a80d5f0b4fc11181eb32640881896",
+      "full_trace_sha256": "96c27ec82f2d9dbf4d4e39a25c8e240cd15e3fd2f19e2d5e353185ea87c4b022",
+      "original_rows_per_side": 8110,
+      "baseline": [
+        {
+          "frame": 467,
+          "center": [
+            529.7578125,
+            501.17431640625
+          ],
+          "victims": [
+            "knight",
+            "mage",
+            "ranger"
+          ],
+          "boundary_frames": 0,
+          "final_frame": null
+        },
+        {
+          "frame": 602,
+          "center": [
+            527.882385253906,
+            503.239654541016
+          ],
+          "victims": [
+            "knight",
+            "mage",
+            "ranger"
+          ],
+          "boundary_frames": 0,
+          "final_frame": null
+        }
+      ],
+      "candidate": [
+        {
+          "frame": 467,
+          "center": [
+            529.7578125,
+            501.17431640625
+          ],
+          "victims": [
+            "knight",
+            "mage",
+            "ranger"
+          ],
+          "boundary_frames": 19,
+          "final_frame": 485
+        },
+        {
+          "frame": 602,
+          "center": [
+            527.882385253906,
+            503.239654541016
+          ],
+          "victims": [
+            "knight",
+            "mage",
+            "ranger"
+          ],
+          "boundary_frames": 19,
+          "final_frame": 620
+        }
+      ],
+      "native": {
+        "fps": "60/1",
+        "frames": "790",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 13.166667
+      },
+      "pcm_sha256": "fcd2838cbdbd47222dfa140b384c0207736e10d57ce2a79e3064066b4da34e5a",
+      "pcm_matches_retained_123": true
+    }
+  },
+  "review": {
+    "image": "firepot_area125_review.jpg",
+    "method": "Native 1:1 crops from matched actual engine frames; baseline left, candidate right. No artwork edits.",
+    "observations": [
+      "f459/f467 duo: fixed rim is more legible on ground, under Mage/Ranger sprites; no expanding false outer boundary.",
+      "f464 staggered: ring shows Mage inside, Ranger feet outside. The original contact damage trace already confirms exclusion.",
+      "f470/f606 trio: fixed rim remains visible outside crowd and occludes naturally behind actors.",
+      "f621 postdraw: ring and pulse cleared. The frame at f621 is identical in both selected crops visually.",
+      "Rim is a contact accent, not a persistent hazard or advance warning; still frames alone do not establish real-time readability."
+    ]
+  },
+  "promotion": "QA only, distinct user approval not recorded"
+}

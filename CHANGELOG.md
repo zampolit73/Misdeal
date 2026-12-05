@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Firepot Area 12.5 verified / Court Verdict 12.6 · QA checkpoint · 2026-12-05
+
+- Verify all three native Firepot A/B pairs: 4,336 movie frames, 19,276 original normalized rows per side, exact retained 12.3 gameplay/pose trace and PCM; four real 72px boundaries with 19 frames each and clean expiry. Persist native crops and verification. Candidate stays QA-only.
+- Stage eight legal Court natural scenarios to target strict actual Bailiff redirect and death in active verdict. Add real affected IDs and lethal-hit/target-switch evidence gate; no runtime/gameplay/visual change. Native jobs in progress.
+
 ## Shepherd Rush 12.4 verified / Firepot Area 12.5 · QA checkpoint · 2026-12-05
 
 - Verify three native A/B pairs, 7,704 frames, 40,999 identical retained normalized original rows per side, exact PCM and 234 correct boost/depth samples. Persist 1:1 native crop comparisons: foreground actor occlusion corrected and expiry/death cleanup retained. Keep QA-only.
