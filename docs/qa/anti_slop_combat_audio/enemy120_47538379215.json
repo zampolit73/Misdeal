@@ -1,0 +1,352 @@
+{
+  "run": 47538379215,
+  "qa_revision": "6945362958e55675b6a2efe6a8a05d4d648affea",
+  "previous_main": "7d95abe5e1d875e00a5eb5c7e6b41d040c0beae5",
+  "prior_native_integration": 47537969428,
+  "prior_native_jobs": "23/23 success",
+  "prior_smart_runtime": "47537969426 cancelled; successor 47538496120 docs-only success",
+  "verified_archives": [
+    {
+      "id": 15941090157,
+      "name": "enemy120-firepot_trio",
+      "digest": "sha256:a2396484a11e558f62820fcaeb312a9a9d7bfa754985a67c114be785ee6c0bb9",
+      "size_in_bytes": 24936977
+    },
+    {
+      "id": 15940796326,
+      "name": "enemy120-gart",
+      "digest": "sha256:372dcc8ad9f3c395157322f26a972843fae9d7a32e7ba74ed02db50de3a420fe",
+      "size_in_bytes": 38801670
+    },
+    {
+      "id": 15940557229,
+      "name": "enemy120-two_uniforms",
+      "digest": "sha256:bfedab3af44916517dde169d6c054d7b21cae3fd73c837b11817690421b19da4",
+      "size_in_bytes": 21832585
+    },
+    {
+      "id": 15940452515,
+      "name": "enemy120-scout_solo",
+      "digest": "sha256:b25862a2ff86fcf5ad615675da21d87ab939167c9e52bbe90ca4f560b1f5d1a4",
+      "size_in_bytes": 16627225
+    },
+    {
+      "id": 15939879988,
+      "name": "enemy120-medic_solo",
+      "digest": "sha256:c4c8c5de99c9255174b2a9dac653fef63e65e8a1eba8ee2525464edaecf52eed",
+      "size_in_bytes": 23073626
+    }
+  ],
+  "manifest_entries_verified": 55,
+  "native_frames_per_side": 5231,
+  "normalized_gameplay_rows_per_side": 27111,
+  "pose_rows_per_side": 24849,
+  "settled_samples": 42,
+  "unchanged_pcm_pairs": 5,
+  "baseline_extended_samples": 52,
+  "per_route": {
+    "scout_solo": {
+      "route": "scout_solo",
+      "gameplay_sha256": "ec451f812c395f11ccf68c9669979cd14e5e3b6e4e37b450d0a9248a61ca7605",
+      "poses_per_side": 2565,
+      "settled_samples": {
+        "royal_deserter_shield": 9
+      },
+      "samples": [
+        {
+          "role": "royal_deserter_shield",
+          "frame": 642,
+          "old_cel": 4
+        },
+        {
+          "role": "royal_deserter_shield",
+          "frame": 643,
+          "old_cel": 4
+        },
+        {
+          "role": "royal_deserter_shield",
+          "frame": 644,
+          "old_cel": 4
+        },
+        {
+          "role": "royal_deserter_shield",
+          "frame": 645,
+          "old_cel": 4
+        },
+        {
+          "role": "royal_deserter_shield",
+          "frame": 646,
+          "old_cel": 4
+        },
+        {
+          "role": "royal_deserter_shield",
+          "frame": 647,
+          "old_cel": 4
+        },
+        {
+          "role": "royal_deserter_shield",
+          "frame": 648,
+          "old_cel": 4
+        },
+        {
+          "role": "royal_deserter_shield",
+          "frame": 649,
+          "old_cel": 4
+        },
+        {
+          "role": "royal_deserter_shield",
+          "frame": 650,
+          "old_cel": 4
+        }
+      ],
+      "native": {
+        "fps": "60/1",
+        "frames": "861",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 14.35
+      },
+      "pcm_sha256": "c9930dd36780255fd400e021c09f38ae8f84c1edd9d69b98eb40f5ec3303b3a3"
+    },
+    "firepot_trio": {
+      "route": "firepot_trio",
+      "gameplay_sha256": "e481c4824adc29dc1b91322cc33f2e9f8d3875c93d189690552a5fd07ba4a69b",
+      "poses_per_side": 4295,
+      "settled_samples": {
+        "road_firepot": 9
+      },
+      "samples": [
+        {
+          "role": "road_firepot",
+          "frame": 786,
+          "old_cel": 3
+        },
+        {
+          "role": "road_firepot",
+          "frame": 787,
+          "old_cel": 3
+        },
+        {
+          "role": "road_firepot",
+          "frame": 788,
+          "old_cel": 3
+        },
+        {
+          "role": "road_firepot",
+          "frame": 789,
+          "old_cel": 3
+        },
+        {
+          "role": "road_firepot",
+          "frame": 790,
+          "old_cel": 3
+        },
+        {
+          "role": "road_firepot",
+          "frame": 791,
+          "old_cel": 3
+        },
+        {
+          "role": "road_firepot",
+          "frame": 792,
+          "old_cel": 3
+        },
+        {
+          "role": "road_firepot",
+          "frame": 793,
+          "old_cel": 3
+        },
+        {
+          "role": "road_firepot",
+          "frame": 794,
+          "old_cel": 3
+        }
+      ],
+      "native": {
+        "fps": "60/1",
+        "frames": "922",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 15.366667
+      },
+      "pcm_sha256": "28288cff5d283ed78a35d39452d68dd1cfd187ad88d246452cc07b51f364ca3e"
+    },
+    "medic_solo": {
+      "route": "medic_solo",
+      "gameplay_sha256": "ba3e808676d9037364ce37c653939ae6ad0ec7b488cca91738920cff2dbf98c5",
+      "poses_per_side": 4436,
+      "settled_samples": {
+        "road_deserter_crossbow": 9
+      },
+      "samples": [
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 914,
+          "old_cel": 4
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 915,
+          "old_cel": 4
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 916,
+          "old_cel": 4
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 917,
+          "old_cel": 4
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 918,
+          "old_cel": 4
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 919,
+          "old_cel": 4
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 920,
+          "old_cel": 4
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 921,
+          "old_cel": 4
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 922,
+          "old_cel": 4
+        }
+      ],
+      "native": {
+        "fps": "60/1",
+        "frames": "1115",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 18.583333
+      },
+      "pcm_sha256": "b98ee31b91c6e4bab71ed175d154fca230d4154eb6e382b9e22886f42d6f7b57"
+    },
+    "gart": {
+      "route": "gart",
+      "gameplay_sha256": "3d5c2ba8e970f7af87070caed78c38c0d52f81fac309b69ad02cf73e1f9e95b1",
+      "poses_per_side": 9023,
+      "settled_samples": {
+        "road_deserter_crossbow": 6
+      },
+      "samples": [
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 1223,
+          "old_cel": 1
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 1224,
+          "old_cel": 1
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 1225,
+          "old_cel": 1
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 1226,
+          "old_cel": 1
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 1227,
+          "old_cel": 1
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 1228,
+          "old_cel": 1
+        }
+      ],
+      "native": {
+        "fps": "60/1",
+        "frames": "1421",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 23.683333
+      },
+      "pcm_sha256": "53a5c2c745729136e38b2320ade594771a56c33a50a429006333ef77eec932e9"
+    },
+    "two_uniforms": {
+      "route": "two_uniforms",
+      "gameplay_sha256": "0a61dcf55c634cc783cb69251dd068a3c6aeaf56f5327de8c15ca09aeb77b55d",
+      "poses_per_side": 4530,
+      "settled_samples": {
+        "road_deserter_crossbow": 9
+      },
+      "samples": [
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 762,
+          "old_cel": 4
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 763,
+          "old_cel": 4
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 764,
+          "old_cel": 4
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 765,
+          "old_cel": 4
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 766,
+          "old_cel": 4
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 767,
+          "old_cel": 4
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 768,
+          "old_cel": 4
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 769,
+          "old_cel": 4
+        },
+        {
+          "role": "road_deserter_crossbow",
+          "frame": 770,
+          "old_cel": 4
+        }
+      ],
+      "native": {
+        "fps": "60/1",
+        "frames": "912",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 15.2
+      },
+      "pcm_sha256": "4874856828dbd65610c84b6f3ef55a43c73e71d0e6b73223664d09caf8a96edf"
+    }
+  },
+  "visual_review": "25 before/after native-scale crop pairs (50 individual crops), approximate movie alignment; Gart living crossbow selected, not dead duplicate. Upright stops replace extended walking poses; some occlusion remains. No human full-speed acceptance.",
+  "gate_replay": "5/5 archived candidates accepted; 5/5 archived baselines and 5/5 premature-settle mutations rejected",
+  "limits": "Native QA candidate verified. Integrated production revision pending. No new art/assets, gameplay or audio changes; human playback, unresolved special triggers and rights separate."
+}

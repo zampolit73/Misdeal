@@ -11,6 +11,7 @@ on:
       - 'scripts/ci/verify_enemy101_live.py'
       - 'scripts/ci/verify_enemy103_live.py'
       - 'scripts/ci/verify_enemy113_live.py'
+      - 'scripts/ci/verify_enemy120_live.py'
       - 'docs/qa/anti_slop_combat_audio/enemy102_47502230658.json'
       - 'scripts/battle/unit.gd'
 

@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Enemy Motion 12.0 · live promotion · 2026-12-05
+
+- Three road roles settle extended stopped walk pose to original IDLE0 after .05s stationary: crossbow, shield and Firepot. Five native pairs verified, 42 corrected display samples, 27,111 identical gameplay rows, five identical PCM tracks. Preserve logical walk clock/hysteresis, RNG, actual prep/contact/recovery, audio and art. Add exact five-route stop regression within all 23 existing native routes. Integrated CI pending.
+
 ## Enemy Motion 12.0 · QA checkpoint · 2026-12-05
 
 - Inspect five native stop sequences and stage an opt-in three-role stance settle after .05s confirmed stationary movement. 52 existing frozen WALK samples, 42 expected corrections. Keep existing frame clock, logical hysteresis, RNG, combat and audio unchanged; five paired tests pending. No main runtime change.

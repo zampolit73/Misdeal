@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Enemy Motion 12.0 live:** three human roles visually settle after a genuine stop, 5/5 paired native tests verified. Confirm integrated 23-route and Smart QA on promotion, then pursue actual movement/readability or special-trigger gaps with evidence. No broad gait or balance change. [Handoff](HANDOFF.md).
+
 **Enemy Motion 12.0:** close grounded late-hit pass after 11.4 integration. Test a narrow post-movement idle stance correction for three human roles across five native pairs; preserve stride clock and gameplay. Promote only proven corrections, then reassess motion readability and special gaps. [Handoff](HANDOFF.md).
 
 **Enemy Animation 11.4:** 21 grounded recovery roles live; finish this targeted pass after integration. Move to visible gait and combat readability defects plus unresolved actual special triggers; human full-speed review separate. [Handoff](HANDOFF.md).

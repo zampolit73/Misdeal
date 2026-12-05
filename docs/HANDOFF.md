@@ -1,5 +1,15 @@
 # Misdeal — next session
 
+## Enemy Motion 12.0 — grounded stop live (2026-12-05)
+
+Prior production `e167e11`: [native 47537969428](https://github.com/zampolit73/Misdeal/actions/runs/47537969428) 23/23 SUCCESS. Smart QA 47537969426 cancelled; [47538496120](https://github.com/zampolit73/Misdeal/actions/runs/47538496120) on docs-only `7d95abe` success with Godot steps skipped; no claim of a fresh runtime Smart QA pass.
+
+[Native pair 47538379215](https://github.com/zampolit73/Misdeal/actions/runs/47538379215) at `6945362` 5/5 SUCCESS. Downloaded all five ZIPs, checked published SHA-256 and 55 manifest entries, replayed exact comparator from source. 5,231 native frames each side, 27,111 matching ordered normalized gameplay rows, all non-display pose fields and lifecycle sets unchanged, five byte-identical mixer pairs. 42 display-only WALK1/3/4→IDLE0 corrections: Medic solo crossbow 9, Two Uniforms crossbow 9, Gart crossbow 6, Scout solo shield 9, Firepot trio Firepot 9. Reviewed 25 before/after 1x crop pairs with approximate frame alignment; upright rest replaces frozen extension, some close combat occlusion remains. No human normal-speed review. [Evidence](qa/anti_slop_combat_audio/enemy120_47538379215.json).
+
+Promote only exact candidate visual settle for those three approved human renderer roles; remove QA metadata and keep original 0.18s logical hysteresis, distance clock, RNG, wind-up ownership, recoil, transforms, mechanics and audio. Add permanent five-route exact gameplay/frame/settled-window gate to existing 23-route verifier without weakening prior checks. Local Python compile and archived gate replay: 5 candidates accepted, 5 old baselines and 5 premature-settle mutations rejected. Candidate already imported/executed natively in CI; final integrated Godot check pending, no local full-project Godot boot. No assets changed. 21 grounded hit recovery roles and all 35 contact mappings preserved.
+
+Next: verify new integrated native and Smart QA. Then prioritize real motion/readability gaps outside this narrow stop fix, or natural Shepherd warning/rush/expiry, Firepot multi-victim splash and Court active warning interruption/redirect fixtures. Do not force triggers or broaden unproven policies. Human F6/F5 real-speed motion/listening and rights gate remain open.
+
 ## Enemy Motion 12.0 — grounded stop candidate (2026-12-05)
 
 11.4 runtime `e167e11`: [native integration 47537969428](https://github.com/zampolit73/Misdeal/actions/runs/47537969428) last checked 9 successful, 14 running; [Smart QA 47537969426](https://github.com/zampolit73/Misdeal/actions/runs/47537969426) running. No failure yet, not green. 21 grounded late-hit roles and all 35 contact mappings unchanged.

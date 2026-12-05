@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Enemy Motion 12.0 live:** five native pairs accepted: 42 extended WALK→IDLE0 display changes, 27,111 identical normalized gameplay records, five equal PCM tracks. Enable the existing guarded .05s stationary visual settle on Crossbow, Shield and Firepot only. Previous 11.4 integrated 23/23 native; Smart QA runtime cancelled, successor docs-only green. Permanent five-route stop gate added; integrated production checks pending. 21 recovery roles and 35 contact maps retained. [Evidence](qa/anti_slop_combat_audio/enemy120_47538379215.json).
+
 **Enemy Motion 12.0:** five retained native routes show 52 frozen extended walking samples on stationary crossbow, shield and firepot. Stage a three-role QA-only visual settle after .05s stationary, expected 42 samples corrected, existing logical gait/RNG/mechanics/audio unchanged. [Five paired tests](https://github.com/zampolit73/Misdeal/actions/runs/47538379215) queued; 11.4 integration still running. [Evidence](qa/anti_slop_combat_audio/enemy120_stop_baseline.json).
 
 **Enemy Animation 11.4:** 11.3 main 23/23 native and Smart QA passed. Medic retry passed strict paired PCM gate without audio changes; verified archive, 4,534 identical gameplay rows, five display-only changes, six crops. Medic promoted; 21 grounded recovery roles live and 35 contact maps retained. Extend permanent Medic gate; current integrated checks pending. [Evidence](qa/anti_slop_combat_audio/enemy114_47535138261_retry.json).

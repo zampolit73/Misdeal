@@ -296,7 +296,10 @@ if variant == "enemy97_enemy101_live":
 hit_recovery = verify_hit_recovery(rows, sys.argv[2]) if variant in ("enemy_sync","enemy96_live","enemy97_live","enemy97_homunculus_live") else {}
 from verify_enemy113_live import verify_enemy113_live
 enemy113 = verify_enemy113_live(rows, sys.argv[2], native)
+from verify_enemy120_live import verify_enemy120_live
+enemy120 = verify_enemy120_live(rows, sys.argv[2], native)
 report = {
+    "enemy120":enemy120,
     "enemy113":enemy113,
     "hit_recovery":hit_recovery,
     "exploratory_coverage102":coverage102,
