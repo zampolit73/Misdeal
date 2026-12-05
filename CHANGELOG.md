@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Enemy Animation 9.9 · QA checkpoint · 2026-12-05
+
+- Confirm integrated 9.8 B Smart QA and all twelve native jobs green. Stage a Homunculus-only source contact mapping in isolated paired solo Lab QA; require three natural strike contacts and exact state/PCM and laboratory counters before promotion. Main documentation only; no runtime or art changes.
+
 ## Enemy Animation 9.8 B · live promotion · 2026-12-05
 
 - Promote native-reviewed forward late-HIT recovery for Skeleton, Bone Thrall and Road Cleaver with exact source/ordinary renderer guard. Seven A recoil replays eliminated; 35 display samples improved, 17,705 ordered gameplay records and three PCM identical. Maintain all twelve native regressions and enforce continuity gate. No art, mechanics, sound or balance changes. Independent solo coverage confirms three Homunculus unsynchronized strikes; candidate next.

@@ -2,6 +2,8 @@
 
 Earlier runtime baseline on 3 December 2026: [`09cf79f`](https://github.com/zampolit73/Misdeal/commit/09cf79fa603c8fb93a12084f08a952a2039a6e09). Playable Godot 4.7.x / GDScript prototype. Start [F5 or F6](../README.md#run-locally). [Handoff](HANDOFF.md) is the next-session entry point.
 
+**Latest 9.9 checkpoint:** 9.8 B integrated Smart QA and all twelve native route jobs completed successfully on `3a24ab6`. Homunculus source contact candidate isolated in [QA branch](https://github.com/zampolit73/Misdeal/tree/qa/enemy-homunculus-99); paired native run pending, live remains 19/35 contact-corrected. No new runtime or art on main. See [Handoff](HANDOFF.md).
+
 ## Campaign and persistence
 
 - **Act I:** 45 ordinary registered cards plus Bone Warden XIII. The run resolves 12 cards before XIII. The ordinary pool has context gates, including Ranger for Jack. Cinematic Travel V5 covers 24 Act I event locations with approved sources and configured fallback.
