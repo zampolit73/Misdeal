@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Shepherd Rush 12.4 verified / Firepot Area 12.5 · QA checkpoint · 2026-12-05
+
+- Verify three native A/B pairs, 7,704 frames, 40,999 identical retained normalized original rows per side, exact PCM and 234 correct boost/depth samples. Persist 1:1 native crop comparisons: foreground actor occlusion corrected and expiry/death cleanup retained. Keep QA-only.
+- Stage Firepot existing-contact fixed-radius ground-layer contour in separate QA branch; isolated Godot geometry and cleanup smoke passes. Three real paired native runs in progress, with retained gameplay/pose/PCM and actual boundary timing gate. No production code, gameplay, asset or audio change.
+
 ## Enemy Special 12.3 verified / Shepherd Rush 12.4 · QA checkpoint · 2026-12-05
 
 - Six natural native tests verified; three genuine multi-victim Firepot contacts, one warning-phase Scribe interruption, zero actual Bailiff redirects/active-phase interruptions. Persist native crops and exact damage/phase evidence. Stage depth-sorted local floor notches instead of the prior QA overlay with same marker geometry and eligibility, strict paired trace/PCM and z-depth gate; native results pending. No production change.

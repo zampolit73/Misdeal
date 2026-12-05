@@ -1,0 +1,129 @@
+{
+  "schema": "misdeal-shepherd-rush124-paired-evidence-v1",
+  "revision": "a03a1e8bb53c893dcf712f9c6b9e74b2d12ac7ed",
+  "run_id": 47548670723,
+  "verified_manifests": 48,
+  "verified_zip_count": 3,
+  "verified_native_pairs": 3,
+  "frames_both_sides": 7704,
+  "original_rows_per_side": 40999,
+  "marked_frame_samples": 192,
+  "marked_lamb_samples": 234,
+  "depth_samples": 234,
+  "routes": {
+    "shepherd_duo_rear": {
+      "artifact_id": 15944254149,
+      "zip_sha256": "f0135fe70b0ca234e6b62e7e24a6bee597b3e5481b58d24844ab57ea3de7ce80",
+      "route": "shepherd_duo_rear",
+      "gameplay_sha256": "2e7ea49017028da87b7ba326d98e86609a4fbc998840a6a9fa632eca3631c05f",
+      "full_trace_sha256": "7b555cf68fae1f1ffffb6d8f3ad9e8fb359491753ad4a04faa9400c22f458711",
+      "original_rows_per_side": 14358,
+      "baseline": {
+        "eligible_frames": 42,
+        "eligible_lamb_samples": 42,
+        "first_boosted_frame": 482,
+        "last_boosted_frame": 523,
+        "marked_frames": 0,
+        "marked_lamb_samples": 0,
+        "depth_samples": 0
+      },
+      "candidate": {
+        "eligible_frames": 42,
+        "eligible_lamb_samples": 42,
+        "first_boosted_frame": 482,
+        "last_boosted_frame": 523,
+        "marked_frames": 42,
+        "marked_lamb_samples": 42,
+        "depth_samples": 42
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "1195",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 19.916667
+      },
+      "pcm_sha256": "54958d63b971c9a44874751271a337fb0272dce9bf99910f32fa8f31d0db4b81"
+    },
+    "shepherd_knight_rear_bottom": {
+      "artifact_id": 15945235534,
+      "zip_sha256": "7aaf3f90dafe5b01a00628954bb1f64b1ee0551e3d52ec615df0b01328381df6",
+      "route": "shepherd_knight_rear_bottom",
+      "gameplay_sha256": "44aa6db5da9de50e2d2007a6fc316570e78a96ff7e579af852024ef940694c0d",
+      "full_trace_sha256": "bb2a262441c6f8a089d645bc2f1e3e880e0dd70a9458ed471d8f838894ffd169",
+      "original_rows_per_side": 13215,
+      "baseline": {
+        "eligible_frames": 75,
+        "eligible_lamb_samples": 92,
+        "first_boosted_frame": 482,
+        "last_boosted_frame": 556,
+        "marked_frames": 0,
+        "marked_lamb_samples": 0,
+        "depth_samples": 0
+      },
+      "candidate": {
+        "eligible_frames": 75,
+        "eligible_lamb_samples": 92,
+        "first_boosted_frame": 482,
+        "last_boosted_frame": 556,
+        "marked_frames": 75,
+        "marked_lamb_samples": 92,
+        "depth_samples": 92
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "1318",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 21.966667
+      },
+      "pcm_sha256": "319ef633752eba3bdc4a1554425ce97fba2c76bf547b393716be9063d51bad85"
+    },
+    "shepherd_knight_rear_top": {
+      "artifact_id": 15945215281,
+      "zip_sha256": "0ec1438f62bfe1ff117163a85673c976370ae03a5dc869facd0468ba3d646caa",
+      "route": "shepherd_knight_rear_top",
+      "gameplay_sha256": "6a30999e0470d9b1541fa57d57f1a47a1b8bacde2d50ad885a49b8dfbae1f350",
+      "full_trace_sha256": "898090435f636bfd7bed62c3e959270b274e348c6c62fc5360a1bd9c0ffcd1c9",
+      "original_rows_per_side": 13426,
+      "baseline": {
+        "eligible_frames": 75,
+        "eligible_lamb_samples": 100,
+        "first_boosted_frame": 482,
+        "last_boosted_frame": 556,
+        "marked_frames": 0,
+        "marked_lamb_samples": 0,
+        "depth_samples": 0
+      },
+      "candidate": {
+        "eligible_frames": 75,
+        "eligible_lamb_samples": 100,
+        "first_boosted_frame": 482,
+        "last_boosted_frame": 556,
+        "marked_frames": 75,
+        "marked_lamb_samples": 100,
+        "depth_samples": 100
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "1339",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 22.316667
+      },
+      "pcm_sha256": "00fc047fb54da7a39f4d22409fbcabda392073b8f1d645d118bc782c4e52b9f7"
+    }
+  },
+  "review": {
+    "image": "shepherd_rush124_review.jpg",
+    "method": "Native 1:1 crops from same engine-frame coordinates; left 12.2 QA overlay, right 12.4 QA unit-floor depth. No artwork edits.",
+    "observations": [
+      "Bottom f486: rear amber notch no longer cuts across foreground lamb; f509: part of floor notch is naturally hidden by actors.",
+      "Bottom f557 and duo f524: no markers remain after expiry/death.",
+      "Duo f486: isolated boosted lamb retains clear amber notches.",
+      "Native stills support corrected depth; separate user approval and real-time perception remain required prior to live promotion."
+    ]
+  },
+  "promotion": "QA only; no user approval or main runtime change",
+  "production_runtime_revision": "681020f"
+}
