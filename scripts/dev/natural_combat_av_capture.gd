@@ -33,6 +33,7 @@ const MAX_FRAMES := 3600
 const RESULT_TAIL := 120
 var route := ""
 var variant := "live"
+var recording_audio_mode := "wall"
 var out := ""
 var log_file: FileAccess
 var frame_i := -1
@@ -197,17 +198,31 @@ func _start_real(b: Control) -> void:
 	else:
 		b.fight_button.pressed.emit()
 
+func _configure_recording_clock(b: Control) -> bool:
+	if recording_audio_mode == "wall":
+		return true
+	if not b.combat_audio.enable_qa_recording_clock(60):
+		return false
+	_log({"type":"audio_clock_config","mode":"fixed","fps":60})
+	return true
+
+
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.size()<2 or args.size()>3 or not args[0].is_absolute_path() or not ROUTES.has(args[1]):
-		_fail("Use -- <absolute output directory> <route key>")
+	if args.size()<2 or args.size()>4 or not args[0].is_absolute_path() or not ROUTES.has(args[1]):
+		_fail("Use -- <absolute output directory> <route key> [pose variant] [fixed]")
 		return
 	if DisplayServer.get_name()=="headless":
 		_fail("Native framebuffer and actual Movie Maker audio required")
 		return
 	out=args[0]
 	route=args[1]
-	if args.size()==3: variant=args[2]
+	if args.size()>=3: variant=args[2]
+	if args.size()==4:
+		if args[3] != "fixed":
+			_fail("Unknown audio clock option; use fixed or omit")
+			return
+		recording_audio_mode=args[3]
 	if variant not in ["live","knight_sync","pet_crossbow_sync","boss_sync","enemy_sync","enemy96_live","enemy97_live","enemy97_homunculus_live","enemy97_enemy101_live","enemy97_enemy103_live"]:
 		_fail("Unknown pose variant")
 		return
@@ -275,6 +290,9 @@ func _run() -> void:
 	if fx==null or not fx.enabled:
 		_fail("Approved live ranged renderer missing")
 		return
+	if not _configure_recording_clock(b):
+		_fail("QA recording clock rejected; requires a fresh 60Hz native Movie Maker battle")
+		return
 	b.combat_audio.diagnostic_cue.connect(_cue)
 	_connect_units(b)
 	_log({"type":"route_start","scene":b.scene_file_path,"fixture":options,"jack_fixture":route=="last_bell_jack","fixed_fps":60,"variant":variant,"ranged_live":true})
@@ -336,3 +354,4 @@ func _run() -> void:
 	log_file.close()
 	print("NATURAL_AV_PASS ",route," attacks=",attack_count," damage=",damage_count," phases=",phase_count)
 	quit()
+

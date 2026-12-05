@@ -2,6 +2,8 @@ extends Node
 
 # Opt-in diagnostic observer; no output or allocation in ordinary play.
 signal diagnostic_cue(event_name: String, role: String, family: String, disposition: String, voice_index: int, displaced_priority: int)
+# Opt-in recorder diagnostics; never allocated unless observed.
+signal diagnostic_recording_clock(event_name: String, role: String, family: String, sample: Dictionary)
 
 const VOICE_COUNT := 6
 const PALETTE := "res://assets/audio/combat/v2/"
@@ -67,6 +69,7 @@ var _step_variant := 0
 var _steps: Array[AudioStream] = []
 var _last_played_ms: Dictionary = {}
 var _pitch_rng := RandomNumberGenerator.new()
+var _qa_recording_clock_fps := 0
 
 
 func _ready() -> void:
@@ -89,14 +92,42 @@ func _ready() -> void:
 		_voice_started_ms.append(0)
 
 
+# Only an explicit 60 Hz native Movie Maker recorder may select frame time.
+# Refuse a late clock-domain switch or regular F5/headless invocation.
+func enable_qa_recording_clock(fps: int) -> bool:
+	if fps != 60 or _qa_recording_clock_fps != 0 or not _last_played_ms.is_empty():
+		return false
+	if Engine.get_write_movie_path().is_empty() or DisplayServer.get_name() == "headless":
+		return false
+	if not is_inside_tree() or not is_equal_approx(get_process_delta_time(), 1.0 / float(fps)):
+		return false
+	_qa_recording_clock_fps = fps
+	return true
+
+
+func get_qa_recording_clock_fps() -> int:
+	return _qa_recording_clock_fps
+
+
 func play_event(event_name: String, role: String = "") -> void:
 	var family := _get_attack_stream_key(role) if event_name == "attack" else event_name
 	if not CUES.has(family):
 		_trace_cue(event_name, role, family, "unknown")
 		return
 	var settings: Array = CUES[family]
-	var now := Time.get_ticks_msec()
-	if now - int(_last_played_ms.get(family, -100000)) < int(settings[1]):
+	var wall_ms := Time.get_ticks_msec()
+	var now := wall_ms
+	if _qa_recording_clock_fps > 0:
+		now = floori(float(Engine.get_process_frames()) * 1000.0 / float(_qa_recording_clock_fps))
+	var previous := int(_last_played_ms.get(family, -100000))
+	var minimum := int(settings[1])
+	var throttled := now - previous < minimum
+	if diagnostic_recording_clock.has_connections():
+		diagnostic_recording_clock.emit(event_name, role, family, {
+			"wall_ms":wall_ms,"clock_ms":now,"previous_ms":previous,
+			"minimum_ms":minimum,"elapsed_ms":now-previous,
+			"throttled":throttled,"fps":_qa_recording_clock_fps})
+	if throttled:
 		_trace_cue(event_name, role, family, "throttled")
 		return
 	var key := "bow_b" if family == "attack_ranged" and _ranged_accepted % 2 == 1 else family
@@ -175,3 +206,4 @@ func _get_pitch_scale(family: String, role: String) -> float:
 	elif family in ["creature_attack", "gart_attack"]:
 		base = 0.86
 	return base * _pitch_rng.randf_range(0.96, 1.04)
+

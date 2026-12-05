@@ -1,5 +1,12 @@
 # Misdeal — changelog
 
+## QA Recording Audio Clock 13.0 verified and integrated / Court redirect 13.1 · QA checkpoint · 2026-12-06
+
+- Verify both native clock jobs, six recordings (5,613 real frames), 42 manifest entries, exact independent comparator replay. Fixed A/A exact all cue rows and stereo WAV despite 220ms stalls, with matched gameplay and cue requests across wall/fixed modes. Court wall/fixed WAV difference retained; no general cross-clock equivalence.
+- Integrate guarded explicit recorder-only 60Hz API, optional `fixed` natural recorder argument, guard/stress harness and comparator from the exact verified revision. Main relevant-path clock CI enabled; ordinary live wall clock, palette, mechanics and approved VFX unchanged. Main native/Smart QA reruns pending.
+- Stage separate 32-case real legal Court redirect search (front defense/rear Knight assault or hunt) with strict live-to-live redirect criterion and full negative evidence. Headless search pending; no production combat or VFX change.
+
+
 ## Combat Audio Clock 12.9 verified / QA Recording Audio Clock 13.0 · QA checkpoint · 2026-12-06
 
 - Verify eight real native recordings, 8,316 frames, retained trace and identical cue requests. Real same-frame wall stress changes a throttle disposition per fixture and cascades into 162 cue row differences; fixed A/A exact cue rows and PCM under same delay. Persist actual results and artifact digests. No claim of a live F5 defect.

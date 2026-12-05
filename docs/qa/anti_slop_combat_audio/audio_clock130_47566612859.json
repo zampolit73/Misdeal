@@ -1,0 +1,296 @@
+{
+  "schema": "misdeal-qa-recording-clock130-verified-v1",
+  "date": "2026-12-06",
+  "source_branch": "qa/audio-recording-clock-130",
+  "source_revision": "6cd9ad1496f55095c6cee82a641dabd4c566c4d5",
+  "source_tree": "008311e9c32582635cd52a7601074d7f355b2033",
+  "run_id": 47566612859,
+  "result": "2/2 success",
+  "artifacts": {
+    "court_solo": {
+      "artifact_id": 15952816171,
+      "archive_sha256": "c2a0a3bd37b476735bb0ed41870b09a1513a2503a914e0397baed91531ad03bf",
+      "manifest_sha256": "e1cf531eee15f0c589c556ce31752935e16891e912a9fb91332b16d0cce3abca",
+      "manifest_entries_verified": 21,
+      "comparator_reproduced": true,
+      "comparison": {
+        "schema": "misdeal-audio-clock130-v1",
+        "route": "court_solo",
+        "default_wall_preserved": true,
+        "fixed_cues_equal": true,
+        "fixed_pcm_equal": true,
+        "gameplay_equal": true,
+        "cue_requests_equal": true,
+        "wall_pcm_equals_fixed": false,
+        "runs": {
+          "wall": {
+            "native": {
+              "fps": "60/1",
+              "frames": "949",
+              "audio_rate": "48000",
+              "channels": 2,
+              "seconds": 15.816667
+            },
+            "fingerprint": "22060fcbfc34e8d23f12f9859af54e23e12121483f1cf5df02a35c39a5dded99",
+            "full_trace_sha256": "d242a90c4307ea5e7b9491f1b50f58dcdce7e3fcb4c83f062361b29ecffaccb1",
+            "rows": 5779,
+            "thresholds": {
+              "start": 850,
+              "enemy_step": 135,
+              "enemy_attack": 155,
+              "hit_armor": 175,
+              "attack_melee": 105,
+              "enemy_death": 245,
+              "enemy_hit": 175,
+              "attack_magic": 145,
+              "hit_magic": 160,
+              "victory": 850
+            },
+            "pcm_sha256": "04cc887cc5ca9a8b86cf545c0ef2840add27229fa3a77b24c2e7a2374fe0f13f",
+            "fps": 0,
+            "stall": null,
+            "guards": {
+              "engine_frame": 112,
+              "fps": 0,
+              "late_rejected": true,
+              "route": "court_solo",
+              "sample": 107,
+              "type": "audio_clock130_guard"
+            },
+            "probe_count": 74
+          },
+          "fixed": {
+            "native": {
+              "fps": "60/1",
+              "frames": "949",
+              "audio_rate": "48000",
+              "channels": 2,
+              "seconds": 15.816667
+            },
+            "fingerprint": "22060fcbfc34e8d23f12f9859af54e23e12121483f1cf5df02a35c39a5dded99",
+            "full_trace_sha256": "d242a90c4307ea5e7b9491f1b50f58dcdce7e3fcb4c83f062361b29ecffaccb1",
+            "rows": 5779,
+            "thresholds": {
+              "start": 850,
+              "enemy_step": 135,
+              "enemy_attack": 155,
+              "hit_armor": 175,
+              "attack_melee": 105,
+              "enemy_death": 245,
+              "enemy_hit": 175,
+              "attack_magic": 145,
+              "hit_magic": 160,
+              "victory": 850
+            },
+            "pcm_sha256": "db0600c1f7e62b3bcb9b8187613aff28688cb09098d4ab018cfb85779588d63d",
+            "fps": 60,
+            "stall": null,
+            "guards": {
+              "engine_frame": 112,
+              "fps": 60,
+              "late_rejected": true,
+              "route": "court_solo",
+              "sample": 107,
+              "type": "audio_clock130_guard"
+            },
+            "probe_count": 74
+          },
+          "fixed_stress": {
+            "native": {
+              "fps": "60/1",
+              "frames": "949",
+              "audio_rate": "48000",
+              "channels": 2,
+              "seconds": 15.816667
+            },
+            "fingerprint": "22060fcbfc34e8d23f12f9859af54e23e12121483f1cf5df02a35c39a5dded99",
+            "full_trace_sha256": "d242a90c4307ea5e7b9491f1b50f58dcdce7e3fcb4c83f062361b29ecffaccb1",
+            "rows": 5779,
+            "thresholds": {
+              "start": 850,
+              "enemy_step": 135,
+              "enemy_attack": 155,
+              "hit_armor": 175,
+              "attack_melee": 105,
+              "enemy_death": 245,
+              "enemy_hit": 175,
+              "attack_magic": 145,
+              "hit_magic": 160,
+              "victory": 850
+            },
+            "pcm_sha256": "db0600c1f7e62b3bcb9b8187613aff28688cb09098d4ab018cfb85779588d63d",
+            "fps": 60,
+            "stall": {
+              "duration_wall_ms": 220,
+              "engine_frame": 137,
+              "event": "enemy_step",
+              "family": "enemy_step",
+              "frame_before": 137,
+              "route": "court_solo",
+              "sample": 132,
+              "type": "audio_clock130_stall"
+            },
+            "guards": {
+              "engine_frame": 112,
+              "fps": 60,
+              "late_rejected": true,
+              "route": "court_solo",
+              "sample": 107,
+              "type": "audio_clock130_guard"
+            },
+            "probe_count": 74
+          }
+        }
+      }
+    },
+    "firepot_trio": {
+      "artifact_id": 15952308048,
+      "archive_sha256": "54c7ef0c62d796322ec3a99aa2d6e1810faf68c4aaf7359f6da7dc94f380fd71",
+      "manifest_sha256": "27778d3d4de5f696b22e37335c7a218fe007335f83be22edc8c797df1a00b682",
+      "manifest_entries_verified": 21,
+      "comparator_reproduced": true,
+      "comparison": {
+        "schema": "misdeal-audio-clock130-v1",
+        "route": "firepot_trio",
+        "default_wall_preserved": true,
+        "fixed_cues_equal": true,
+        "fixed_pcm_equal": true,
+        "gameplay_equal": true,
+        "cue_requests_equal": true,
+        "wall_pcm_equals_fixed": true,
+        "runs": {
+          "wall": {
+            "native": {
+              "fps": "60/1",
+              "frames": "922",
+              "audio_rate": "48000",
+              "channels": 2,
+              "seconds": 15.366667
+            },
+            "fingerprint": "e481c4824adc29dc1b91322cc33f2e9f8d3875c93d189690552a5fd07ba4a69b",
+            "full_trace_sha256": "b0efc049e6ab0cb77ca658771ed83a7710ba26cb88900f63b4b035b1fb8e82d6",
+            "rows": 5258,
+            "thresholds": {
+              "start": 850,
+              "attack_magic": 145,
+              "hit_magic": 160,
+              "attack_ranged": 155,
+              "hit_arrow": 175,
+              "death_armor": 245,
+              "attack_firepot": 190,
+              "hit_armor": 175,
+              "attack_melee": 105,
+              "hit_cloth": 175,
+              "death_cloth": 245,
+              "victory": 850
+            },
+            "pcm_sha256": "28288cff5d283ed78a35d39452d68dd1cfd187ad88d246452cc07b51f364ca3e",
+            "fps": 0,
+            "stall": null,
+            "guards": {
+              "engine_frame": 112,
+              "fps": 0,
+              "late_rejected": true,
+              "route": "firepot_trio",
+              "sample": 107,
+              "type": "audio_clock130_guard"
+            },
+            "probe_count": 20
+          },
+          "fixed": {
+            "native": {
+              "fps": "60/1",
+              "frames": "922",
+              "audio_rate": "48000",
+              "channels": 2,
+              "seconds": 15.366667
+            },
+            "fingerprint": "e481c4824adc29dc1b91322cc33f2e9f8d3875c93d189690552a5fd07ba4a69b",
+            "full_trace_sha256": "b0efc049e6ab0cb77ca658771ed83a7710ba26cb88900f63b4b035b1fb8e82d6",
+            "rows": 5258,
+            "thresholds": {
+              "start": 850,
+              "attack_magic": 145,
+              "hit_magic": 160,
+              "attack_ranged": 155,
+              "hit_arrow": 175,
+              "death_armor": 245,
+              "attack_firepot": 190,
+              "hit_armor": 175,
+              "attack_melee": 105,
+              "hit_cloth": 175,
+              "death_cloth": 245,
+              "victory": 850
+            },
+            "pcm_sha256": "28288cff5d283ed78a35d39452d68dd1cfd187ad88d246452cc07b51f364ca3e",
+            "fps": 60,
+            "stall": null,
+            "guards": {
+              "engine_frame": 112,
+              "fps": 60,
+              "late_rejected": true,
+              "route": "firepot_trio",
+              "sample": 107,
+              "type": "audio_clock130_guard"
+            },
+            "probe_count": 20
+          },
+          "fixed_stress": {
+            "native": {
+              "fps": "60/1",
+              "frames": "922",
+              "audio_rate": "48000",
+              "channels": 2,
+              "seconds": 15.366667
+            },
+            "fingerprint": "e481c4824adc29dc1b91322cc33f2e9f8d3875c93d189690552a5fd07ba4a69b",
+            "full_trace_sha256": "b0efc049e6ab0cb77ca658771ed83a7710ba26cb88900f63b4b035b1fb8e82d6",
+            "rows": 5258,
+            "thresholds": {
+              "start": 850,
+              "attack_magic": 145,
+              "hit_magic": 160,
+              "attack_ranged": 155,
+              "hit_arrow": 175,
+              "death_armor": 245,
+              "attack_firepot": 190,
+              "hit_armor": 175,
+              "attack_melee": 105,
+              "hit_cloth": 175,
+              "death_cloth": 245,
+              "victory": 850
+            },
+            "pcm_sha256": "28288cff5d283ed78a35d39452d68dd1cfd187ad88d246452cc07b51f364ca3e",
+            "fps": 60,
+            "stall": {
+              "duration_wall_ms": 220,
+              "engine_frame": 207,
+              "event": "attack",
+              "family": "attack_magic",
+              "frame_before": 207,
+              "route": "firepot_trio",
+              "sample": 202,
+              "type": "audio_clock130_stall"
+            },
+            "guards": {
+              "engine_frame": 112,
+              "fps": 60,
+              "late_rejected": true,
+              "route": "firepot_trio",
+              "sample": 107,
+              "type": "audio_clock130_guard"
+            },
+            "probe_count": 20
+          }
+        }
+      }
+    }
+  },
+  "total_native_recordings": 6,
+  "total_native_frames": 5613,
+  "normalized_noncue_rows_per_mode": 11037,
+  "total_clock_probes": 282,
+  "verified_manifest_entries": 42,
+  "headless_negative_guard": "PASS both jobs; default wall, nonmovie refused",
+  "scope": "Explicit native recorder 60Hz clock only; live F5/F6 default remains wall; no new VFX, audio palette, gameplay, or assets. Wall and fixed PCM differ on Court, requiring matched clock policy for comparisons."
+}
