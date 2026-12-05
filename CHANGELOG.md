@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Enemy Review 12.8 verified / Combat Audio Clock 12.9 · QA checkpoint · 2026-12-06
+
+- Verify all five integrated jobs, 117 F6 checks, four paired native captures (8,374 frames; 54,762 original normalized rows per side), exact paired cue rows/PCM and all three VFX gates. Persist all ZIP/manifest digests and independently reproduced results. Two Court PCM tracks match 12.6 originals rather than 12.7; preserve known cross-run discrepancy, not a VFX regression.
+- Stage two native same-fixture four-mode clock experiments with real mixer gate diagnostics, one controlled same-frame 220ms stall, optional fixed 60Hz QA-only capture clock, exact retained gameplay/cues/PCM gates. Local isolated clock behavior verified; native CI pending. No production change.
+
 ## Court Seal 12.7 verified A/B / Enemy Review 12.8 · QA checkpoint · 2026-12-05
 
 - Verify four native pairs, 7,802 frames, 62,730 normalized original rows per side; eliminate 1,210 baseline seal-body overlap frames (zero candidate), preserve 1,220 seal draws and exact phase/owner/cleanup. Exact paired PCM and cue rows; cross-revision 12.6/12.7 PCM differs with five throttle disposition changes, retained audio expectation unmet. Persist evidence and native crops; keep QA-only.

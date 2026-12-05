@@ -1,0 +1,244 @@
+{
+  "schema": "misdeal-enemy-review128-integrated-evidence-v1",
+  "revision": "4f072d4030e43035658e82e431bdd0b5f53d5abc",
+  "run_id": 47561563154,
+  "verified_zip_count": 5,
+  "verified_native_manifest_entries": 64,
+  "verified_native_pairs": 4,
+  "headless_hub": {
+    "artifact_id": 15950116664,
+    "zip_sha256": "5e016fd89ff2060afb4b6ad3bf564baf98ad4592a90d2d783494528746dee976",
+    "checks": 117,
+    "failures": 0,
+    "scope": "actual F6 launch UI, fixed A/B, road wave II, F9, ordinary route isolation"
+  },
+  "frames_both_sides": 8374,
+  "original_rows_per_side": 54762,
+  "all_pairs_exact_pcm": true,
+  "all_pairs_exact_cues": true,
+  "routes": {
+    "shepherd_knight_rear_bottom": {
+      "route": "shepherd_knight_rear_bottom",
+      "gameplay_sha256": "44aa6db5da9de50e2d2007a6fc316570e78a96ff7e579af852024ef940694c0d",
+      "full_trace_sha256": "bb2a262441c6f8a089d645bc2f1e3e880e0dd70a9458ed471d8f838894ffd169",
+      "original_rows_per_side": 13215,
+      "baseline": {
+        "eligible_frames": 75,
+        "eligible_lamb_samples": 92,
+        "first_boosted_frame": 482,
+        "last_boosted_frame": 556,
+        "marked_frames": 0,
+        "marked_lamb_samples": 0,
+        "depth_samples": 0
+      },
+      "candidate": {
+        "eligible_frames": 75,
+        "eligible_lamb_samples": 92,
+        "first_boosted_frame": 482,
+        "last_boosted_frame": 556,
+        "marked_frames": 75,
+        "marked_lamb_samples": 92,
+        "depth_samples": 92
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "1318",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 21.966667
+      },
+      "pcm_sha256": "319ef633752eba3bdc4a1554425ce97fba2c76bf547b393716be9063d51bad85",
+      "paired_cue_rows_equal": true,
+      "cue_requests_per_side": 59,
+      "artifact_id": 15950147206,
+      "zip_sha256": "d7de5f089a9a51bf4e0deac14f3539926e53a92525671f21780e725d453b50f5",
+      "retained_candidate_pcm_sha256": "319ef633752eba3bdc4a1554425ce97fba2c76bf547b393716be9063d51bad85",
+      "retained_candidate_pcm_equal": true
+    },
+    "court_staggered_hunt": {
+      "route": "court_staggered_hunt",
+      "gameplay_sha256": "ef7ff6ef5745aa07b33f51877b3fae4f13c5244ed308720e0e6aec299d6b2508",
+      "full_trace_sha256": "3b99a18f6e0db82b4f593350bd2be2265bea47d5e580f222d3bd24a6091a589a",
+      "original_rows_per_side": 19227,
+      "baseline": {
+        "drawn_frames": 351,
+        "warning_frames": 168,
+        "active_frames": 183,
+        "overlap_frames": 351,
+        "overlap_rects": {
+          "hp": 459,
+          "name": 58,
+          "float": 4
+        },
+        "cleanup_frames": [
+          407,
+          740
+        ]
+      },
+      "candidate": {
+        "drawn_frames": 351,
+        "warning_frames": 168,
+        "active_frames": 183,
+        "overlap_frames": 0,
+        "overlap_rects": {
+          "hp": 0,
+          "name": 0,
+          "float": 0
+        },
+        "cleanup_frames": [
+          407,
+          740
+        ]
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "1195",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 19.916667
+      },
+      "pcm_sha256": "ab8f7c9fefb604e0f9fac7b19abeac908e29755d8c4cdf611ddd22b7476f352d",
+      "paired_cue_rows_equal": true,
+      "cue_requests_per_side": 103,
+      "artifact_id": 15949524621,
+      "zip_sha256": "4a40493ee5f14d05c4442a5dc322bd479bd134bf4fa87edd6533094bb6628300",
+      "retained_candidate_pcm_sha256": "d0aa5bda041b9d8a4b8bf1c05385af35a5c681e3044fbb8ad1c675512a1409d5",
+      "retained_candidate_pcm_equal": false,
+      "retained126_original_pcm_sha256": "ab8f7c9fefb604e0f9fac7b19abeac908e29755d8c4cdf611ddd22b7476f352d",
+      "retained126_original_pcm_equal": true
+    },
+    "firepot_trio_front_knight": {
+      "route": "firepot_trio_front_knight",
+      "gameplay_sha256": "24d9618c25a91de57cf0c834f7185bae612a80d5f0b4fc11181eb32640881896",
+      "full_trace_sha256": "96c27ec82f2d9dbf4d4e39a25c8e240cd15e3fd2f19e2d5e353185ea87c4b022",
+      "original_rows_per_side": 8110,
+      "baseline": [
+        {
+          "frame": 467,
+          "center": [
+            529.7578125,
+            501.17431640625
+          ],
+          "victims": [
+            "knight",
+            "mage",
+            "ranger"
+          ],
+          "boundary_frames": 0,
+          "final_frame": null
+        },
+        {
+          "frame": 602,
+          "center": [
+            527.882385253906,
+            503.239654541016
+          ],
+          "victims": [
+            "knight",
+            "mage",
+            "ranger"
+          ],
+          "boundary_frames": 0,
+          "final_frame": null
+        }
+      ],
+      "candidate": [
+        {
+          "frame": 467,
+          "center": [
+            529.7578125,
+            501.17431640625
+          ],
+          "victims": [
+            "knight",
+            "mage",
+            "ranger"
+          ],
+          "boundary_frames": 19,
+          "final_frame": 485
+        },
+        {
+          "frame": 602,
+          "center": [
+            527.882385253906,
+            503.239654541016
+          ],
+          "victims": [
+            "knight",
+            "mage",
+            "ranger"
+          ],
+          "boundary_frames": 19,
+          "final_frame": 620
+        }
+      ],
+      "native": {
+        "fps": "60/1",
+        "frames": "790",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 13.166667
+      },
+      "pcm_sha256": "fcd2838cbdbd47222dfa140b384c0207736e10d57ce2a79e3064066b4da34e5a",
+      "paired_cue_rows_equal": true,
+      "cue_requests_per_side": 28,
+      "artifact_id": 15950740340,
+      "zip_sha256": "b2c025fa7c2851d7a5cdadd6b44acb88204ae7d87096329f3778dc7eb225ef29",
+      "retained_candidate_pcm_sha256": "fcd2838cbdbd47222dfa140b384c0207736e10d57ce2a79e3064066b4da34e5a",
+      "retained_candidate_pcm_equal": true
+    },
+    "court_all_hunt_delay8": {
+      "route": "court_all_hunt_delay8",
+      "gameplay_sha256": "ac29448f0a0f67f3c76cc90187a913b2ac43e33db1846a46e4d644b8fd0aae9f",
+      "full_trace_sha256": "d9d399b12bba5d9e907bb95a55c9e5a31dfbfaefd1be5136e01b846a43239ed2",
+      "original_rows_per_side": 14210,
+      "baseline": {
+        "drawn_frames": 322,
+        "warning_frames": 168,
+        "active_frames": 154,
+        "overlap_frames": 312,
+        "overlap_rects": {
+          "hp": 249,
+          "name": 64,
+          "float": 5
+        },
+        "cleanup_frames": [
+          407,
+          711
+        ]
+      },
+      "candidate": {
+        "drawn_frames": 322,
+        "warning_frames": 168,
+        "active_frames": 154,
+        "overlap_frames": 0,
+        "overlap_rects": {
+          "hp": 0,
+          "name": 0,
+          "float": 0
+        },
+        "cleanup_frames": [
+          407,
+          711
+        ]
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "884",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 14.733333
+      },
+      "pcm_sha256": "d080f813f500f400bd039dbfe1eeb2816a30fea5ad429628503dbcc866ee1ae6",
+      "paired_cue_rows_equal": true,
+      "cue_requests_per_side": 88,
+      "artifact_id": 15950645600,
+      "zip_sha256": "c2ad16fc29bc070385bec30d8e5dc5bcb4acafcf568cd564e7dd2762d64a1ff7",
+      "retained_candidate_pcm_sha256": "9f4dca86ec87641ad602fcfdd3501ab1751becbde3ab9be5f8a67126d9d7e8f9",
+      "retained_candidate_pcm_equal": false,
+      "retained126_original_pcm_sha256": "d080f813f500f400bd039dbfe1eeb2816a30fea5ad429628503dbcc866ee1ae6",
+      "retained126_original_pcm_equal": true
+    }
+  },
+  "limitation": "Two Court recordings match retained 12.6 original PCM but not retained 12.7 PCM while each integrated A/B pair is exact. No main runtime change; manual native 1x review and explicit VFX approvals still required."
+}
