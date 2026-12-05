@@ -135,6 +135,8 @@ static func entries() -> Array[Dictionary]:
 			row.act = "common"
 	_add_shared(rows, used)
 	_add_road(rows, used)
+	var court_fixture: Script = load("res://scripts/dev/court_redirect133_fixture.gd")
+	court_fixture.append_entries(rows)
 	# All remaining authored F6 scenes remain reachable, clearly separated from
 	# the current tools so rejected historical art is not presented as live art.
 	var files:=DirAccess.get_files_at("res://scenes/dev")

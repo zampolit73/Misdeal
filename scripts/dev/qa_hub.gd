@@ -43,15 +43,10 @@ func _initialize_hub() -> void:
 	_build()
 	_active_group=session.hub_group
 	_active_act=session.hub_act
+	var options: Dictionary = session.hub_ordinary_options if not session.hub_ordinary_options.is_empty() else session.last_options
+	if not options.is_empty():
+		_apply_control_values(options)
 	_search.text=session.hub_query
-	if not session.last_options.is_empty():
-		var party_index: int=PARTIES.find(session.last_options.get("roles",[]))
-		if party_index>=0: _party.select(party_index)
-		_gold.value=session.last_options.get("gold",200)
-		_recruitment.button_pressed=session.last_options.get("recruitment",true)
-		_upgrades.button_pressed=session.last_options.get("upgrades",false)
-		_facts.button_pressed=session.last_options.get("facts",false)
-		_seed.value=session.last_options.get("seed",713)
 	_show_group(_active_group)
 	get_viewport().size_changed.connect(_fit)
 	_fit()
@@ -291,8 +286,38 @@ func _show_group(group: String) -> void:
 		if _entries[index].id==session.hub_selected: chosen=index
 	_select(chosen)
 
+func _control_options() -> Dictionary:
+	return {"roles":PARTIES[_party.selected].duplicate(),"gold":int(_gold.value),"recruitment":_recruitment.button_pressed,"upgrades":_upgrades.button_pressed,"facts":_facts.button_pressed,"seed":int(_seed.value)}
+
+func _apply_control_values(options: Dictionary) -> void:
+	var party_index: int=PARTIES.find(options.get("roles",[]))
+	if party_index>=0: _party.select(party_index)
+	_gold.value=options.get("gold",200)
+	_recruitment.button_pressed=options.get("recruitment",true)
+	_upgrades.button_pressed=options.get("upgrades",false)
+	_facts.button_pressed=options.get("facts",false)
+	_seed.value=options.get("seed",713)
+
+func _apply_fixed_controls(entry: Dictionary) -> void:
+	var fixed: bool=entry.has("court133")
+	if fixed:
+		if session.hub_ordinary_options.is_empty():
+			session.hub_ordinary_options=_control_options()
+		# UI pair list is order-insensitive; route description identifies Mage protagonist.
+		_apply_control_values({"roles":["knight","mage"],"gold":200,"seed":713,"upgrades":false,"facts":false,"recruitment":true})
+	elif not session.hub_ordinary_options.is_empty():
+		_apply_control_values(session.hub_ordinary_options)
+		session.hub_ordinary_options.clear()
+	_party.disabled=fixed
+	_gold.editable=not fixed
+	_recruitment.disabled=fixed
+	_upgrades.disabled=fixed
+	_facts.disabled=fixed or entry.get("act","")!="II"
+	_seed.editable=not fixed and entry.get("act","")=="II" and entry.get("prep")=="road"
+
 func _select(index: int) -> void:
 	_selected=index
+	_apply_fixed_controls(_entries[index] if index>=0 else {})
 	if index<0:
 		_detail_title.text="Ничего не найдено"
 		_detail_description.text="Измените запрос или раздел. Поиск работает также по ID карты и имени файла."
@@ -319,8 +344,6 @@ func _select(index: int) -> void:
 	_variant.visible=not variants.is_empty()
 	_variant_label.text=str(entry.get("variant_label","Исход Travel:"))
 	_variant_label.visible=_variant.visible
-	_facts.disabled=entry.act!="II"
-	_seed.editable=entry.act=="II" and entry.get("prep")=="road"
 	_detail_title.text=entry.title
 	_detail_description.text=entry.desc
 	_detail_path.text=str(entry.get("card_id",entry.get("road_id","")))+"  "+str(entry.scene)
@@ -338,7 +361,7 @@ func _scroll_to_selected(index: int) -> void:
 
 func _launch_selected() -> void:
 	if _selected<0:return
-	var options: Dictionary={"roles":PARTIES[_party.selected].duplicate(),"gold":int(_gold.value),"recruitment":_recruitment.button_pressed,"upgrades":_upgrades.button_pressed,"facts":_facts.button_pressed,"seed":int(_seed.value)}
+	var options: Dictionary=_control_options()
 	var entry: Dictionary=_entries[_selected].duplicate(true)
 	if _variant.visible:
 		entry["variant"]=_variant.get_selected_metadata()

@@ -19,6 +19,8 @@ var state: Node
 var sandbox := ""
 var last_entry: Dictionary = {}
 var last_options: Dictionary = {}
+# Remember the editable user settings across fixed Court entries and F9/F10.
+var hub_ordinary_options: Dictionary = {}
 var hub_group := "ВСЁ"
 var hub_act := "ВСЕ АКТЫ"
 var hub_variant: Variant = null
@@ -225,6 +227,14 @@ func prepare(entry: Dictionary, options: Dictionary) -> bool:
 func launch_entry(entry: Dictionary, options: Dictionary) -> bool:
 	if navigating or not available: return false
 	if not ResourceLoader.exists(str(entry.scene),"PackedScene"): return false
+	if entry.has("court133"):
+		var fixture: Script = load("res://scripts/dev/court_redirect133_fixture.gd")
+		if not fixture.get_script_constant_map().CASES.has(str(entry.court133)):
+			return false
+		if hub_ordinary_options.is_empty():
+			hub_ordinary_options=options.duplicate(true)
+		options=fixture.fixed_options(options)
+		seed(int(options.seed))
 	if not prepare(entry,options): return false
 	last_entry=entry.duplicate(true)
 	last_options=options.duplicate(true)
@@ -260,8 +270,21 @@ func _prepare_gateway() -> bool:
 func _after_launch(action: String, serial: int) -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
+	if action == "court_redirect133":
+		await get_tree().process_frame
 	var scene := get_tree().current_scene
 	if serial!=launch_serial or not is_instance_valid(scene) or scene.scene_file_path != last_entry.scene:
+		return
+	if action == "court_redirect133":
+		var fixture := load("res://scripts/dev/court_redirect133_fixture.gd").new() as Node
+		fixture.name="CourtRedirect133Fixture"
+		if fixture.setup(scene as Control, str(last_entry.court133)):
+			scene.add_child(fixture)
+		else:
+			fixture.free()
+			error_message="Не удалось подготовить контрольный бой Суда 13.3."
+			push_warning(error_message)
+			return_to_hub()
 		return
 	if action == "grave_bell_arena_art":
 		var preview := load("res://scripts/dev/grave_bell_arena_art_preview.gd").new() as Node
@@ -352,7 +375,11 @@ func step_route(direction: int) -> void:
 	navigating=false
 	hub_selected=entry.id
 	hub_variant=entry.get("variant")
-	if not launch_entry(entry,last_options):
+	var options: Dictionary=last_options
+	if last_entry.has("court133") and not entry.has("court133") and not hub_ordinary_options.is_empty():
+		options=hub_ordinary_options.duplicate(true)
+		hub_ordinary_options.clear()
+	if not launch_entry(entry,options):
 		# A blocked scenario (e.g. Jack without Ranger) may have reset the
 		# test RunState. Never continue the previous scene with that fixture.
 		_use_profile(false)
@@ -387,7 +414,7 @@ func return_to_hub() -> void:
 
 func replay() -> void:
 	var scene := get_tree().current_scene
-	var has_scene_replay := is_instance_valid(scene) and scene.has_method("replay_qa_battle")
+	var has_scene_replay := is_instance_valid(scene) and scene.has_method("replay_qa_battle") and not last_entry.has("court133")
 	if navigating or (last_entry.is_empty() and not has_scene_replay): return
 	navigating=true
 	if not await _settle_transition():

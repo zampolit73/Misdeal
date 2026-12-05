@@ -1,0 +1,37 @@
+name: Court fixed QA Hub 13.3
+on:
+  workflow_dispatch:
+  push:
+    branches: ['qa/court-redirect-133']
+permissions:
+  contents: read
+jobs:
+  hub:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Actual F6 controls, legal fights, F9/F10 and ordinary opt-out
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/court133"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          export XDG_DATA_HOME="$RUNNER_TEMP/court133-profile"
+          mkdir -p "$XDG_DATA_HOME"
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+          timeout 180s "$godot" --headless --path . --fixed-fps 60 --script res://scripts/dev/court_redirect133_smoke.gd 2>&1 | tee "$dest/smoke.log"
+          grep -Fq 'COURT133_PASS' "$dest/smoke.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|COURT133_FAIL' "$dest/smoke.log"; then exit 1; fi
+          (cd "$dest" && sha256sum smoke.log revision.txt > evidence.sha256)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: court-redirect133-hub
+          path: ${{ runner.temp }}/court133/
+          retention-days: 14
