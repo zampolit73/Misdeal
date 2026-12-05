@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Court Verdict 12.6 verified / Court Seal 12.7 · QA checkpoint · 2026-12-05
+
+- Verify eight native runs (7,326 frames, eight natural wins), two warning and two actual active interruptions; staggered Hunt f740 clears both living affected Bailiffs' targets as well as phase and mark. Zero strict redirects remains an explicit coverage gap. Persist full evidence and native crop review.
+- Stage compact 16px Court seal in reserved marked-HP readout lane, preserving warning/active state and warning tether, four paired native same-fixture checks for retained trace/PCM, actual draw and rect safety. Isolated smoke and synthetic diagnostic passed; native jobs pending. No live gameplay, visuals, assets or sound change.
+
 ## Firepot Area 12.5 verified / Court Verdict 12.6 · QA checkpoint · 2026-12-05
 
 - Verify all three native Firepot A/B pairs: 4,336 movie frames, 19,276 original normalized rows per side, exact retained 12.3 gameplay/pose trace and PCM; four real 72px boundaries with 19 frames each and clean expiry. Persist native crops and verification. Candidate stays QA-only.
