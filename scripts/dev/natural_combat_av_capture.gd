@@ -15,6 +15,11 @@ const ROUTES := {
 	"defiled_laboratory":"card:defiled_laboratory",
 	"threadbare_theatre":"card:threadbare_theatre",
 	"medic_solo":"road_battle:act2_sealed_granary",
+	"scout_solo":"road_battle:act2_signal_horn",
+	"trapper_solo":"road_battle:act2_snare_on_trail",
+	"firepot_duo":"road_battle:act2_burning_hay",
+	"banner_solo":"road_battle:act2_two_captains_yard",
+	"cutthroat_duo":"road_battle:act2_false_pass",
 }
 const MAX_FRAMES := 3600
 const RESULT_TAIL := 120
@@ -139,6 +144,15 @@ func _sample_specials(b: Control) -> void:
 		var c: ThreadTetherController = b.thread_tether_controller
 		_log({"type":"special","kind":"threads","connected":c.connections_made,"broken":c.connections_broken,"master_death_breaks":c.master_death_breaks,"running":c.running})
 
+# Observe the actual shared Act II battle controller, never trigger its rules.
+func _sample_road(b: Control) -> void:
+	var objective: BattleUnit = b.get("objective_actor")
+	var links: Dictionary = b.get("banner_links")
+	_log({"type":"road_special","wave":b.battle_wave_index,"objective_alive":is_instance_valid(objective) and objective.alive,
+		"objective_recovered":b.get("objective_recovered"),"trap_hits":b.get("trap_hits"),
+		"trap_armed":b.get("trap_armed"),"trap_consumed":b.get("trap_consumed"),
+		"banner_peak":b.get("banner_peak"),"banner_links":links.size()})
+
 func _start_real(b: Control) -> void:
 	var plan: Node = b.combat_plan_controller
 	if is_instance_valid(plan) and plan.editable():
@@ -157,7 +171,7 @@ func _run() -> void:
 	out=args[0]
 	route=args[1]
 	if args.size()==3: variant=args[2]
-	if variant not in ["live","knight_sync","pet_crossbow_sync","boss_sync","enemy_sync","enemy96_live","enemy97_live"]:
+	if variant not in ["live","knight_sync","pet_crossbow_sync","boss_sync","enemy_sync","enemy96_live","enemy97_live","enemy97_road_coverage"]:
 		_fail("Unknown pose variant")
 		return
 	DirAccess.make_dir_recursive_absolute(out)
@@ -184,8 +198,10 @@ func _run() -> void:
 		return
 	seed(713)
 	var options := {"roles":["knight","ranger","mage"],"gold":200,"seed":713,"upgrades":true}
-	if route=="medic_solo":
+	if route in ["medic_solo","scout_solo","trapper_solo","banner_solo"]:
 		options["roles"]=["knight"]
+	if route in ["firepot_duo","cutthroat_duo"]:
+		options["roles"]=["knight","ranger"]
 	if route=="last_bell_jack":
 		if not session.prepare(entry,options):
 			_fail("Jack fixture preparation")
@@ -249,6 +265,8 @@ func _run() -> void:
 		_sample(b)
 		if variant.begins_with("enemy97_"):
 			_sample_specials(b)
+		if variant=="enemy97_road_coverage":
+			_sample_road(b)
 		if i==0:
 			var image := root.get_texture().get_image()
 			if image==null or image.get_size()!=Vector2i(1280,720):

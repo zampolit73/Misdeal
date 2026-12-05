@@ -203,9 +203,35 @@ def verify_hit_recovery(rows, route):
             assert set(range(num)) <= {p["displayed_cel"] for p in art if p["displayed_anim"] == anim}, (role, anim)
     return {"moving_recovery_samples":dict(recovered), "recoil_replays":replays}
 
+road_coverage = {}
+if variant == "enemy97_road_coverage":
+    role = {"scout_solo":"road_scout","trapper_solo":"road_trapper","firepot_duo":"road_firepot",
+            "banner_solo":"road_banner","cutthroat_duo":"road_cutthroat"}[sys.argv[2]]
+    art = [p for p in rows if p["type"]=="pose" and p["role"]==role and p["team"]==1]
+    assert art and all(p["polished"] for p in art), role
+    selected = [p for p in contacts if p["role"]==role]
+    hits = collections.defaultdict(set)
+    for r in rows:
+        if r["type"]=="damage" and r["actor"]["role"]==role and r["amount"]>0:
+            hits[(r["actor"]["id"],r["engine_frame"])].add(r["victim"]["id"])
+    special = [r for r in rows if r["type"]=="road_special"]
+    assert special, "missing actual shared road controller"
+    road_coverage = {"role":role,"natural_attacks":len(selected),"contact_poses":selected,
+        "positive_damage_events":sum(len(v) for v in hits.values()),
+        "max_distinct_positive_victims_per_strike":max(map(len,hits.values()),default=0),
+        "source_cels":{state:sorted({p["displayed_cel"] for p in art if p["displayed_anim"]==state})
+                       for state in ("idle","walk","attack","hit","death")},
+        "controller":{"objective_recovered":any(r["objective_recovered"] for r in special),
+                      "trap_hits":max(r["trap_hits"] for r in special),
+                      "trap_armed":any(r["trap_armed"] for r in special),
+                      "trap_consumed":any(r["trap_consumed"] for r in special),
+                      "banner_peak":max(r["banner_peak"] for r in special),
+                      "max_wave":max(r["wave"] for r in special)}}
+    assert not any(r["facing_left"] != (r["dx"] < 0) for r in walk)
+    assert not any(r["type"] == "cue" and r["disposition"] in ("unknown","missing_stream") for r in rows)
 hit_recovery = verify_hit_recovery(rows, sys.argv[2]) if variant in ("enemy_sync","enemy96_live","enemy97_live") else {}
 report = {
-    "hit_recovery":hit_recovery,
+    "hit_recovery":hit_recovery, "road_coverage":road_coverage,
     "variant":variant, "attack_contact_poses":contacts,
     "route":sys.argv[2], "revision":(out/"revision.txt").read_text().strip(),
     "result":result[0], "summary":summary[0], "records":dict(counts),
