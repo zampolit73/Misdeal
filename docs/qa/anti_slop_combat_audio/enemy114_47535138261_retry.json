@@ -1,0 +1,36 @@
+{
+  "revision": "8c6d0f98f22feba4b5e470180aacbd85a6324166",
+  "run": 47535138261,
+  "attempt": 2,
+  "job": 145723062249,
+  "prior_main": {
+    "revision": "bab9423de310de7e38c6d5a37625552aa5fdb594",
+    "native_run": 47536071150,
+    "passed": 23,
+    "smart_qa_run": 47536071187,
+    "status": "success"
+  },
+  "route": "medic_solo",
+  "artifact": 15939297808,
+  "archive_sha256": "5edeb97fcf078b84521f6814c023acaa6d8250dfe83b919f5d41ac80282fe622",
+  "manifest_entries_verified": 11,
+  "frames_per_side": 1115,
+  "gameplay_rows_per_side": 4534,
+  "gameplay_sha256": "ba3e808676d9037364ce37c653939ae6ad0ec7b488cca91738920cff2dbf98c5",
+  "poses_per_side": 4436,
+  "forward_samples": 2,
+  "changed_display_samples": 5,
+  "pcm_equal": true,
+  "pcm_sha256": "b98ee31b91c6e4bab71ed175d154fca230d4154eb6e382b9e22886f42d6f7b57",
+  "crops_reviewed": 6,
+  "recoil_replays": 0,
+  "previous_failure": {
+    "artifact": 15939113198,
+    "archive_sha256": "8397f650ca5276cc8415bfe1d2deb1a3a1b4228061f68b007d1666916c6ff37d",
+    "reason": "PCM mismatch prior to first pose change; retry identical to original baseline PCM. No audio source changed. Wall-clock throttling suspected, not proven."
+  },
+  "limits": [
+    "Same gameplay trace as retained 11.1 source; all non-display pose fields and lifecycle sets equal. Six source-scale crops, approximate frame alignment, dense occlusion; no human normal-speed motion acceptance.",
+    "Promote only road_field_medic to existing recovery list and extend exact production gate. New main integration pending."
+  ]
+}

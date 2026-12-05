@@ -26,8 +26,8 @@ const ANIM_SOLE_Y := 92.5
 # wall-clock time. ~84px/s still plays at the authored 7fps cadence.
 const C3_WALK_PIXELS_PER_FRAME := 12.0
 const C3_WALK_MAX_PIXELS_PER_SAMPLE := 18.0
-# Live visual-only recovery for twenty individually native-reviewed roles.
-const HIT_RECOVERY_ROLES := ["bone_thrall","skeleton","road_cleaver","road_scout","road_firepot","road_cutthroat","royal_deserter_shield","road_deserter_crossbow","ash_scrivener","bone_marionette","bone_shepherd","bone_warden","crypt_guard","lantern_archer","oil_acolyte","ossuary_lamb","pallbearer","plague_alchemist","road_spearman","unstable_homunculus"]
+# Live visual-only recovery for twenty-one individually native-reviewed roles.
+const HIT_RECOVERY_ROLES := ["bone_thrall","skeleton","road_cleaver","road_scout","road_firepot","road_cutthroat","royal_deserter_shield","road_deserter_crossbow","ash_scrivener","bone_marionette","bone_shepherd","bone_warden","crypt_guard","lantern_archer","oil_acolyte","ossuary_lamb","pallbearer","plague_alchemist","road_spearman","unstable_homunculus","road_field_medic"]
 const HIT_RECOVERY_START := 0.185
 var _hit_recovery_started := false
 # Horizontal visual travel dead zone (pixels/sec), not a movement rule.

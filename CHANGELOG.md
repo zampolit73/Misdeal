@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Enemy Animation 11.4 · Medic live · 2026-12-05
+
+- Promote Medic after original strict paired retry succeeds, including equal PCM. Five display-only changes, 4,534 identical gameplay rows and six crop samples. Extend permanent native gate; 21 grounded recovery roles, 35 attack contact maps retained. No audio, art, gameplay or timing changes. Integration pending.
+
 ## Enemy Animation 11.3 · live partial promotion · 2026-12-05
 
 - Enable twelve evidence-backed late-hit transitions, including exact Warden live guard. Ten pairs accepted, 155 corrected states, 51,932 exact gameplay rows, ten equal PCM tracks. Add permanent ten-route gates; Medic withheld after audio mismatch and retry requested. Twenty roles live, main integration pending. No gameplay, assets, sound or timing changes.

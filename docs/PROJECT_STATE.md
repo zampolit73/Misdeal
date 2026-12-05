@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Enemy Animation 11.4:** 11.3 main 23/23 native and Smart QA passed. Medic retry passed strict paired PCM gate without audio changes; verified archive, 4,534 identical gameplay rows, five display-only changes, six crops. Medic promoted; 21 grounded recovery roles live and 35 contact maps retained. Extend permanent Medic gate; current integrated checks pending. [Evidence](qa/anti_slop_combat_audio/enemy114_47535138261_retry.json).
+
 **Enemy Animation 11.3 live:** 10/11 native pairs independently verified; 155 moving HIT2→WALK0 corrections, 51,932 matching gameplay rows and ten identical PCM tracks. Twelve roles promoted (20 grounded recoveries live total). Medic withheld after audio mismatch before first visual change; retry requested. Exact ten-route production gate added; main integration pending. [Evidence](qa/anti_slop_combat_audio/enemy113_47535138261.json).
 
 **Enemy Animation 11.3:** audit of 16 retained native routes (13,746 frames) found 157 late-HIT2 forward samples across 13 additional enemy roles. Candidate reuse of existing grounded recovery, Warden-specific approved guard, isolated [QA branch](https://github.com/zampolit73/Misdeal/tree/qa/enemy-recovery-113), [11 paired tests](https://github.com/zampolit73/Misdeal/actions/runs/47535138261) running. Eight recovery roles live; 35 attack contact mappings unchanged. [Baseline evidence](qa/anti_slop_combat_audio/enemy113_baseline_47532230334.json) · [Handoff](HANDOFF.md).

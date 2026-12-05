@@ -1,9 +1,14 @@
-"""Permanent evidence-scoped recovery gate for the ten accepted 11.3 routes."""
+"""Permanent evidence-scoped recovery gate for the eleven accepted 11.3/11.4 routes."""
 from collections import Counter
 from verify_enemy103_live import fingerprint
 
-ROLES = set(["ash_scrivener","bone_marionette","bone_shepherd","bone_warden","crypt_guard","lantern_archer","oil_acolyte","ossuary_lamb","pallbearer","plague_alchemist","road_spearman","unstable_homunculus"])
+ROLES = set(["ash_scrivener","bone_marionette","bone_shepherd","bone_warden","crypt_guard","lantern_archer","oil_acolyte","ossuary_lamb","pallbearer","plague_alchemist","road_spearman","unstable_homunculus","road_field_medic"])
 EXPECTED = {
+  "medic_solo": {
+    "frames": 1115,
+    "gameplay_sha256": "ba3e808676d9037364ce37c653939ae6ad0ec7b488cca91738920cff2dbf98c5",
+    "forward": {"road_field_medic": 2}
+  },
   "bone_shepherd": {
     "frames": 571,
     "gameplay_sha256": "fa6ced9d91099c92c967874456b5066a679f41cea29ca34ff5e77bdc09c50f10",
