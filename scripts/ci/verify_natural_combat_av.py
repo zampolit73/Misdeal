@@ -186,6 +186,57 @@ if variant == "enemy97_homunculus_live":
     assert lab and {k:max(r[k] for r in lab) for k in ("warnings","pulses","spills")} == {"warnings":2,"pulses":6,"spills":2}
     assert not any(r["facing_left"] != (r["dx"] < 0) for r in walk)
     assert not any(r["type"] == "cue" and r["disposition"] in ("unknown","missing_stream") for r in rows)
+# Exploratory Act II: never fabricate missing attacks, a second wave, a
+# successful intercept or a trap/aura event. Keep completed losses too.
+coverage102 = {}
+if variant == "enemy97_coverage102":
+    target = {
+        "scout_solo":"road_scout", "trapper_solo":"road_trapper",
+        "firepot_solo":"road_firepot", "firepot_trio":"road_firepot",
+        "banner_solo":"road_banner", "cutthroat_solo":"road_cutthroat",
+        "cutthroat_trio":"road_cutthroat",
+    }[sys.argv[2]]
+    art = [p for p in rows if p["type"]=="pose" and p["team"]==1 and p["role"]==target]
+    strikes = [r for r in rows if r["type"]=="attack" and r["actor"]["team"]==1 and r["actor"]["role"]==target]
+    hits = [r for r in rows if r["type"]=="damage" and r["actor"]["team"]==1 and r["actor"]["role"]==target and r["amount"]>0]
+    impact = []
+    for r in strikes:
+        a = r["actor"]
+        frame = r["engine_frame"]
+        p = poses.get((frame,a["id"]))
+        victims = [h["victim"]["role"] for h in hits if h["actor"]["id"]==a["id"] and h["engine_frame"]==frame]
+        impact.append({"frame":frame,"victim":r["victim"]["role"],"distance":r["distance"],
+                       "displayed_anim":p["displayed_anim"] if p else None,
+                       "displayed_cel":p["displayed_cel"] if p else None,
+                       "positive_damage_victims":victims})
+    special = [r for r in rows if r["type"]=="special" and r["kind"]=="road"]
+    assert special, "missing actual Act II controller state"
+    present = bool(art)
+    waves = sorted({r["wave"] for r in special})
+    coverage102 = {
+        "target_role":target, "actors":len({p["id"] for p in art}),
+        "polished":present and all(p["polished"] for p in art),
+        "natural_attacks":len(strikes),"contacts":impact,
+        "source_cels":{state:sorted({p["displayed_cel"] for p in art if p["visible"] and p["displayed_anim"]==state}) for state in ("idle","walk","attack","hit","death")},
+        "reverse_walk_samples":sum(r["role"]==target and r["facing_left"]!=(r["dx"]<0) for r in walk),
+        "coverage_gap": "actor absent" if not present else "no natural attack" if not strikes else "",
+        "special_controller":{
+            "waves":waves,
+            "objective_roles":sorted({r["objective_role"] for r in special if r["objective_role"]}),
+            "objective_recovered":any(r["objective_recovered"] for r in special),
+            "trap_present":any(r["trap_present"] for r in special),
+            "trap_armed":any(r["trap_armed"] for r in special),
+            "trap_hits":max(r["trap_hits"] for r in special),
+            "snared_roles":sorted({r["snared_role"] for r in special if r["snared_role"]}),
+            "banner_peak":max(r["banner_peak"] for r in special),
+            "banner_link_sets":sorted({tuple(r["banner_links"]) for r in special}),
+            "final_banner_links":special[-1]["banner_links"],
+            "final_snared_role":special[-1]["snared_role"],
+            "cutthroat_target_roles":sorted({r["target_role"] for r in rows if r["type"]=="target_observation" and r["target_role"]}),
+            "max_firepot_damage_victims":max((len(r["positive_damage_victims"]) for r in impact),default=0) if target=="road_firepot" else None,
+        },
+    }
+    assert not any(r["type"]=="cue" and r["disposition"] in ("unknown","missing_stream") for r in rows)
 # Existing four-route regression remains strict. Expanded scenarios may
 # naturally kill an actor before its first attack; retain that as a coverage
 # gap instead of forcing damage or pretending its animation was exercised.
@@ -237,6 +288,7 @@ def verify_hit_recovery(rows, route):
 hit_recovery = verify_hit_recovery(rows, sys.argv[2]) if variant in ("enemy_sync","enemy96_live","enemy97_live","enemy97_homunculus_live") else {}
 report = {
     "hit_recovery":hit_recovery,
+    "exploratory_coverage102":coverage102,
     "variant":variant, "attack_contact_poses":contacts,
     "route":sys.argv[2], "revision":(out/"revision.txt").read_text().strip(),
     "result":result[0], "summary":summary[0], "records":dict(counts),
