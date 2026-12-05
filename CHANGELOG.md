@@ -1,5 +1,11 @@
 # Misdeal — changelog
 
+## Court 13.2 native verified / F6 Court 13.3 · QA checkpoint · 2026-12-06
+
+- Verify both native 13.2 fights, 1,314 frames, 1,182 post-draw observations, two strict actual redirects at draw f255/process f256, negative control zero, all 28 manifest entries and 16 PNGs. Both natural victories; existing live seal still intersects HP bar. Persist evidence ledger; no new VFX.
+- Main 13.0 default native gate 23/23 and clock 2/2 green. Smart QA cancelled after successful core steps by newer docs-only main commit; retain incomplete status.
+- Stage two searchable fixed QA Hub Court fixtures with exact real legal plans and positions, visible fixed options and normal settings restoration, F9/F10 and actual start button. Headless actual hub test pending; no live mechanic, VFX or player-profile change.
+
 ## Court redirect 13.1 verified / 13.2 native replay · QA checkpoint · 2026-12-06
 
 - Independently verify all eight headless artifact digests, 80 manifest entries and reports: 32 natural wins, 19,794 sampled snapshots, 48 strict living-target redirects across 24 positive cases, eight negative controls. Both live Bailiffs switch from Mage/Ranger to marked Knight at warning→active f256 without forced gameplay. Persist full ledger; actual native visual confirmation still pending.

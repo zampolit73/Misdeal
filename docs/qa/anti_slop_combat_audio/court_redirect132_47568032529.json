@@ -1,0 +1,510 @@
+{
+  "schema": "misdeal-court-redirect132-verified-v1",
+  "date": "2026-12-06",
+  "source_branch": "qa/court-redirect-132",
+  "source_revision": "497e8bb0e2a410a1f1b80e209e361e4894782b25",
+  "source_tree": "43b6c55e11aa05c45c1f8839e382e8712dc4e7c2",
+  "run_id": 47568032529,
+  "result": "2/2 success",
+  "actual_native_frames": 1314,
+  "native_draw_samples": 1182,
+  "native_pngs": 16,
+  "actual_attacks": 27,
+  "actual_damage_events": 32,
+  "actual_cue_requests": 143,
+  "verified_manifest_entries": 28,
+  "strict_rendered_transitions": 2,
+  "strict_process_transitions": 2,
+  "scope": "Baseline live Court seal, actual native 60Hz fixed-clock Movie Maker. Both living guards changed Mage→Knight at native draw f255 / next process f256. Negative control zero. Visual inspection warning/active: existing live seal intersects health bar; not a new VFX approval.",
+  "artifacts": {
+    "court-redirect132-negative": {
+      "archive_sha256": "3219e4a4b9593423277e4cc4f342620b7745a7354c8c5eb579187be00f31583e",
+      "manifest_sha256": "f660097baaf61719fb7f11a765dc53eb777e6e007a35be791c05815d21dc69d4",
+      "manifest_entries_verified": 14,
+      "comparator_reproduced": true,
+      "report": {
+        "schema": "misdeal-court-redirect132-native-v1",
+        "mode": "negative",
+        "headless_case_replay": {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 1,
+            "front": "mage",
+            "front_y": 1,
+            "rear": "knight",
+            "roles": [
+              "mage",
+              "knight"
+            ],
+            "seed": 713,
+            "tactic": "hunt",
+            "type": "case"
+          },
+          "result": {
+            "elapsed_samples": 621,
+            "engine_frame": 685,
+            "type": "result",
+            "won": true
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 185757337761,
+              "p": [
+                513,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "mage",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187082737863,
+              "p": [
+                458.595001220703,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "plan": {
+            "engine_frame": 4,
+            "front": "mage",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "hunt",
+            "target_role": "ash_scrivener",
+            "type": "plan"
+          },
+          "samples": 622,
+          "max_redirects": 0,
+          "warning_marks": [
+            {
+              "frame": 172,
+              "mark_id": 185757337761,
+              "heroes": [
+                {
+                  "alive": true,
+                  "hp": 120,
+                  "id": 185757337761,
+                  "position": [
+                    536.008239746094,
+                    565.009094238281
+                  ],
+                  "role": "mage",
+                  "target_id": 0
+                },
+                {
+                  "alive": true,
+                  "hp": 225,
+                  "id": 187082737863,
+                  "position": [
+                    528.349182128906,
+                    620.850769042969
+                  ],
+                  "role": "knight",
+                  "target_id": 189750315289
+                }
+              ],
+              "guards": [
+                {
+                  "alive": true,
+                  "hp": 68.08,
+                  "id": 191092492605,
+                  "position": [
+                    852.044921875,
+                    554.369812011719
+                  ],
+                  "role": "bone_bailiff",
+                  "target_id": 185757337761
+                },
+                {
+                  "alive": true,
+                  "hp": 68.08,
+                  "id": 192317229417,
+                  "position": [
+                    907.093811035156,
+                    585.420288085938
+                  ],
+                  "role": "bone_bailiff",
+                  "target_id": 185757337761
+                }
+              ],
+              "scribe": {
+                "alive": true,
+                "hp": 53.36,
+                "id": 189750315289,
+                "position": [
+                  1099.03430175781,
+                  586.414794921875
+                ],
+                "role": "ash_scrivener",
+                "target_id": 185757337761
+              }
+            }
+          ],
+          "strict_redirects": []
+        },
+        "native_config": {
+          "engine_frame": 4,
+          "fps": 60,
+          "height": 720,
+          "movie": true,
+          "qa_melee_preview": false,
+          "renderer": "X11",
+          "type": "native_config",
+          "width": 1280
+        },
+        "native_summary": {
+          "attacks": 13,
+          "cues": 73,
+          "damage_events": 16,
+          "draw_samples": 621,
+          "engine_frame": 685,
+          "type": "native_summary"
+        },
+        "rendered_strict_transitions": [],
+        "photo_sha256": {
+          "00_preparation_f5.png": "26cb50182ce0e7f42c9763f0acad065cd1c1310ffa7a0b2d3c1ee9583dcec3c8",
+          "01_idle_f65.png": "ba522265be627ae0768758b4917b725d849c940cb5e0866348ee947f3b836221",
+          "02_rest_f111.png": "00fc0db65c681856327a3d2fd4d491664b393ad86f5fb585ba3eb42539570e77",
+          "03_warning_f171.png": "d946243b409f398ab3481c369970ad368cf41553797ada9d1579ea93ce6bfb03",
+          "04_active_f255.png": "48bb93bbc43557d339cfd8cfe0503b52eb96e937334adc59ccfad487e2e6d685",
+          "05_rest_f406.png": "6b9c25b78ca6c8dd3d60ae9b7e52b1bb802a57ff931667e74e2185c92b398670",
+          "06_idle_f548.png": "3dc0a9a2dc36548837efcaa342733989a6617c5e65f207fdeb3f5fb6820b59f7",
+          "07_result_f685.png": "3720bb6fa9ff4702ddd9681aaee881d3b733153d06ce39f68590535a9bf1a345"
+        },
+        "video_frames": 687,
+        "fps": "60/1",
+        "audio_rate": 48000,
+        "mixer_sha256": "5ae553c2f6d49accca70363b8fa3452a6c84fb73cfe68fe3e12e036c6812abae"
+      },
+      "artifact_id": 15952608374
+    },
+    "court-redirect132-positive": {
+      "archive_sha256": "6e7c33e28dc493cfb22bc250471b3b7604db5769db780f3bc52757b8ae08283e",
+      "manifest_sha256": "1d2f60eba5ffa3ff4e96f2b3b23063253eeacef03eb1158f05cc95b941039d89",
+      "manifest_entries_verified": 14,
+      "comparator_reproduced": true,
+      "report": {
+        "schema": "misdeal-court-redirect132-native-v1",
+        "mode": "positive",
+        "headless_case_replay": {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 1,
+            "front": "mage",
+            "front_y": 0,
+            "rear": "knight",
+            "roles": [
+              "mage",
+              "knight"
+            ],
+            "seed": 713,
+            "tactic": "assault",
+            "type": "case"
+          },
+          "result": {
+            "elapsed_samples": 561,
+            "engine_frame": 625,
+            "type": "result",
+            "won": true
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 185757337761,
+              "p": [
+                513,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "mage",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187082737863,
+              "p": [
+                458.595001220703,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "plan": {
+            "engine_frame": 4,
+            "front": "mage",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "assault",
+            "target_role": "",
+            "type": "plan"
+          },
+          "samples": 562,
+          "max_redirects": 2,
+          "warning_marks": [
+            {
+              "frame": 172,
+              "mark_id": 187082737863,
+              "heroes": [
+                {
+                  "alive": true,
+                  "hp": 120,
+                  "id": 185757337761,
+                  "position": [
+                    532.714782714844,
+                    555.803833007812
+                  ],
+                  "role": "mage",
+                  "target_id": 0
+                },
+                {
+                  "alive": true,
+                  "hp": 225,
+                  "id": 187082737863,
+                  "position": [
+                    544.888854980469,
+                    588.624267578125
+                  ],
+                  "role": "knight",
+                  "target_id": 191092492605
+                }
+              ],
+              "guards": [
+                {
+                  "alive": true,
+                  "hp": 68.08,
+                  "id": 191092492605,
+                  "position": [
+                    852.009216308594,
+                    552.990966796875
+                  ],
+                  "role": "bone_bailiff",
+                  "target_id": 185757337761
+                },
+                {
+                  "alive": true,
+                  "hp": 68.08,
+                  "id": 192317229417,
+                  "position": [
+                    907.168579101562,
+                    584.220581054688
+                  ],
+                  "role": "bone_bailiff",
+                  "target_id": 185757337761
+                }
+              ],
+              "scribe": {
+                "alive": true,
+                "hp": 53.36,
+                "id": 189750315289,
+                "position": [
+                  1099.0615234375,
+                  585.771728515625
+                ],
+                "role": "ash_scrivener",
+                "target_id": 185757337761
+              }
+            },
+            {
+              "frame": 624,
+              "mark_id": 187082737863,
+              "heroes": [
+                {
+                  "alive": true,
+                  "hp": 115.05,
+                  "id": 185757337761,
+                  "position": [
+                    612.4736328125,
+                    561.142211914062
+                  ],
+                  "role": "mage",
+                  "target_id": 189750315289
+                },
+                {
+                  "alive": true,
+                  "hp": 203.94,
+                  "id": 187082737863,
+                  "position": [
+                    728.916870117188,
+                    586.749145507812
+                  ],
+                  "role": "knight",
+                  "target_id": 189750315289
+                }
+              ],
+              "guards": [
+                {
+                  "alive": false,
+                  "hp": 0,
+                  "id": 191092492605,
+                  "position": [
+                    751.727722167969,
+                    550.560119628906
+                  ],
+                  "role": "bone_bailiff",
+                  "target_id": 0
+                },
+                {
+                  "alive": false,
+                  "hp": 0,
+                  "id": 192317229417,
+                  "position": [
+                    777.497131347656,
+                    593.382568359375
+                  ],
+                  "role": "bone_bailiff",
+                  "target_id": 0
+                }
+              ],
+              "scribe": {
+                "alive": true,
+                "hp": 27.26,
+                "id": 189750315289,
+                "position": [
+                  782.462219238281,
+                  568.913208007812
+                ],
+                "role": "ash_scrivener",
+                "target_id": 185757337761
+              }
+            }
+          ],
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191092492605,
+              "old_target_id": 185757337761,
+              "old_target_role": "mage",
+              "mark_id": 187082737863,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192317229417,
+              "old_target_id": 185757337761,
+              "old_target_role": "mage",
+              "mark_id": 187082737863,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        "native_config": {
+          "engine_frame": 4,
+          "fps": 60,
+          "height": 720,
+          "movie": true,
+          "qa_melee_preview": false,
+          "renderer": "X11",
+          "type": "native_config",
+          "width": 1280
+        },
+        "native_summary": {
+          "attacks": 14,
+          "cues": 70,
+          "damage_events": 16,
+          "draw_samples": 561,
+          "engine_frame": 625,
+          "type": "native_summary"
+        },
+        "rendered_strict_transitions": [
+          {
+            "frame": 255,
+            "guard_id": 191092492605,
+            "from": "mage",
+            "to": "knight",
+            "from_hp": 120,
+            "to_hp": 225
+          },
+          {
+            "frame": 255,
+            "guard_id": 192317229417,
+            "from": "mage",
+            "to": "knight",
+            "from_hp": 120,
+            "to_hp": 225
+          }
+        ],
+        "photo_sha256": {
+          "00_preparation_f5.png": "2dd424c73588d4411dc87d68fda82db971401fbc183c4d259b183c9ce0991599",
+          "01_idle_f65.png": "a3e654d54ac67921e74432a20358b1be4097fd449659553cc0385422f7599685",
+          "02_rest_f111.png": "622541072c006294f8f131a110f3f42747f13604f5431c1ff5f2b361b24e9108",
+          "03_warning_f171.png": "f485f993e43b5e417ab9a1ebf5b0ecd675b714cf6aabe8072bd20c6b3bb24705",
+          "04_active_f255.png": "6d904967cd672793c877a587a072c885e4efbeb4d87abec3b33bbdf565544298",
+          "05_rest_f406.png": "714037ad000e96a3f6857fcbab5020fa48b5a2b32b6af394e56d0e921a63ff96",
+          "06_warning_f623.png": "3ee0d29d0cf1e67302a889775d189e6798fbf34bd13fc6c19cecdcd3b95e9ab9",
+          "07_result_f625.png": "94a61602f9c816323fc26c221a78335b609315d1b36ac6ff094c995034ec0f56"
+        },
+        "video_frames": 627,
+        "fps": "60/1",
+        "audio_rate": 48000,
+        "mixer_sha256": "869620d5aeda0f0e355cf17cd81751f1b1ccf7facc6c8b728915b9dcac6e677d"
+      },
+      "artifact_id": 15952798437
+    }
+  },
+  "main_regression": {
+    "revision": "533734dfff8d0cd9e3d5afdb4ad4857272caaf22",
+    "clock": {
+      "run_id": 47567585929,
+      "success": 2,
+      "total": 2
+    },
+    "natural_av": {
+      "run_id": 47567585978,
+      "success": 23,
+      "total": 23
+    },
+    "smart_qa": {
+      "run_id": 47567585880,
+      "conclusion": "cancelled",
+      "passed_steps": "Import/parse, campaign planning, GUT, relevant native smoke, D413/D415/D416 passed; D417 cancelled by newer main docs commit (workflow cancel-in-progress). Latest docs-only run 47568126340 success, not full regression."
+    }
+  }
+}
