@@ -1,0 +1,927 @@
+{
+  "native_coverage_run": 47499864592,
+  "coverage_revision": "0d871b539a6fb1c2e3329594c08327c44c56d458",
+  "main_base": "61fff61af0d42699261893007ef06987ad362ba2",
+  "pair_branch": "qa/enemy-animation-101",
+  "pair_revision": "763d4a068b9e8fbbfdc347cb1169709fad8dbf07",
+  "pair_run": 47501742533,
+  "status": "candidate only; awaiting paired native evidence",
+  "live_corrected_roles": 20,
+  "enemy_roles": 35,
+  "routes": {
+    "court_solo": {
+      "artifact_id": 15924760311,
+      "archive_sha256": "c6e74e51b5fb6eb52a0dd66eb1aa8d68b0892ffebc7559a8eed5963321873f0e",
+      "manifest_sha256": {
+        "motion.mp4": "3c87c052882a11528214b0e86e7813384159ac683c96841c34e502b903613925",
+        "mixer.wav": "da0a50dab6a0baf7c93dd37649488aec4bf7c91891c391a8191fc6b52f6e0a89",
+        "events.jsonl": "5cffd174d36e3957a7ece10dce1d844cf31e2ac41d2d75a34cd07361a3cebd71",
+        "report.json": "d3a44e1d01f3348273a752dcf7ed77323b61233f4ae84254529bdbaebaa06f8c",
+        "revision.txt": "43489146fb67438ae0af6837738ee33237f1d9a0bcc25c8b20406ebb76c8fa50"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "949",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 15.816667
+      },
+      "won": true,
+      "records": {
+        "route_start": 1,
+        "pose": 4715,
+        "special": 943,
+        "start_input": 1,
+        "cue": 74,
+        "actor_cue": 72,
+        "attack": 13,
+        "received": 16,
+        "damage": 16,
+        "natural_result": 1,
+        "summary": 1
+      },
+      "reverse_walk_samples": 0,
+      "unknown_or_missing_cues": [],
+      "observations": {
+        "mute_magistrate": {
+          "actors": 1,
+          "polished": true,
+          "natural_attacks": 1,
+          "contact_poses": [
+            {
+              "role": "mute_magistrate",
+              "frame": 449,
+              "anim": "attack",
+              "cel": 0
+            }
+          ],
+          "source_cels": {
+            "idle": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "walk": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "attack": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "hit": [
+              0,
+              1,
+              2
+            ],
+            "death": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "reverse_walk_samples": 0
+        },
+        "ash_scrivener": {
+          "actors": 1,
+          "polished": true,
+          "natural_attacks": 2,
+          "contact_poses": [
+            {
+              "role": "ash_scrivener",
+              "frame": 471,
+              "anim": "attack",
+              "cel": 0
+            },
+            {
+              "role": "ash_scrivener",
+              "frame": 607,
+              "anim": "attack",
+              "cel": 0
+            }
+          ],
+          "source_cels": {
+            "idle": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "walk": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "attack": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "hit": [
+              0,
+              1,
+              2
+            ],
+            "death": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "reverse_walk_samples": 0
+        },
+        "bone_bailiff": {
+          "actors": 2,
+          "polished": true,
+          "natural_attacks": 3,
+          "contact_poses": [
+            {
+              "role": "bone_bailiff",
+              "frame": 291,
+              "anim": "attack",
+              "cel": 0
+            },
+            {
+              "role": "bone_bailiff",
+              "frame": 322,
+              "anim": "attack",
+              "cel": 0
+            },
+            {
+              "role": "bone_bailiff",
+              "frame": 436,
+              "anim": "attack",
+              "cel": 0
+            }
+          ],
+          "source_cels": {
+            "idle": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "walk": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "attack": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "hit": [
+              0,
+              1,
+              2
+            ],
+            "death": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "reverse_walk_samples": 0
+        },
+        "special_controller": {
+          "kind": "court",
+          "phases": [
+            "active",
+            "idle",
+            "rest",
+            "warning"
+          ],
+          "max_counters": {
+            "warnings": 2,
+            "verdicts": 2,
+            "interrupted": 0,
+            "bailiff_redirects": 0
+          }
+        }
+      }
+    },
+    "crossing_solo": {
+      "artifact_id": 15924432082,
+      "archive_sha256": "3fb957b74da71815624ccb0270f468214933a9c6e87edb08bf383c7c6707d3d2",
+      "manifest_sha256": {
+        "motion.mp4": "88020e07636dd745208fb9c70cc8be0c2bd4897ad9a6ef88e74b5085fc9d3e1c",
+        "mixer.wav": "c4f9841659396ab0e030f59669d11dd5d5691cb6c7509fe83d7fd697a08eaf05",
+        "events.jsonl": "8c2764b2c88b08be01d92bf1a73a73b9f542c0e8b59a41c7f7a32d09c3f686fb",
+        "report.json": "03bc07a7ba2a960bbd4d9ece10293a9eb40faeb3ff70d44f3df836d790afd410",
+        "revision.txt": "43489146fb67438ae0af6837738ee33237f1d9a0bcc25c8b20406ebb76c8fa50"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "803",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 13.383333
+      },
+      "won": true,
+      "records": {
+        "route_start": 1,
+        "pose": 3188,
+        "special": 797,
+        "start_input": 1,
+        "cue": 27,
+        "attack": 11,
+        "actor_cue": 25,
+        "received": 11,
+        "damage": 11,
+        "natural_result": 1,
+        "summary": 1
+      },
+      "reverse_walk_samples": 0,
+      "unknown_or_missing_cues": [],
+      "observations": {
+        "drowned_ferryman": {
+          "actors": 1,
+          "polished": true,
+          "natural_attacks": 2,
+          "contact_poses": [
+            {
+              "role": "drowned_ferryman",
+              "frame": 498,
+              "anim": "attack",
+              "cel": 0
+            },
+            {
+              "role": "drowned_ferryman",
+              "frame": 602,
+              "anim": "attack",
+              "cel": 0
+            }
+          ],
+          "source_cels": {
+            "idle": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "walk": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "attack": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "hit": [
+              0,
+              1,
+              2
+            ],
+            "death": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "reverse_walk_samples": 0
+        },
+        "drowned_hand": {
+          "actors": 2,
+          "polished": true,
+          "natural_attacks": 2,
+          "contact_poses": [
+            {
+              "role": "drowned_hand",
+              "frame": 300,
+              "anim": "attack",
+              "cel": 0
+            },
+            {
+              "role": "drowned_hand",
+              "frame": 390,
+              "anim": "attack",
+              "cel": 0
+            }
+          ],
+          "source_cels": {
+            "idle": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "walk": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "attack": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "hit": [
+              0,
+              1,
+              2
+            ],
+            "death": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "reverse_walk_samples": 0
+        },
+        "special_controller": {
+          "kind": "crossing",
+          "phases": [
+            0,
+            1,
+            2
+          ],
+          "max_counters": {
+            "warnings": 1,
+            "surges": 1,
+            "units_pushed": 0,
+            "slow_resets": 0
+          }
+        }
+      }
+    },
+    "lantern_solo": {
+      "artifact_id": 15924521637,
+      "archive_sha256": "8e5215cdacb88ce4a12423f48c66c4aceac3d2c74a49cb5b730009f957167833",
+      "manifest_sha256": {
+        "motion.mp4": "1f00cd07aad25f0e79a478b6cc13b40c4a911a2865868bb140fe23b393f62d95",
+        "mixer.wav": "00fde132a1cd6842800d0981b8c9c41ab995ee7150d390fb80e8850ad71b63ef",
+        "events.jsonl": "81494b12fc8c8c8d1b736a5bd2e345e1899f07c701d93a6a779b29f230d179ff",
+        "report.json": "f509a01cebf1c996ce880489606322aca9727c83513984262fadb9c4c9a553ae",
+        "revision.txt": "43489146fb67438ae0af6837738ee33237f1d9a0bcc25c8b20406ebb76c8fa50"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "1036",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 17.266667
+      },
+      "won": true,
+      "records": {
+        "route_start": 1,
+        "pose": 6180,
+        "special": 1030,
+        "start_input": 1,
+        "cue": 71,
+        "actor_cue": 69,
+        "attack": 15,
+        "received": 20,
+        "damage": 20,
+        "natural_result": 1,
+        "summary": 1
+      },
+      "reverse_walk_samples": 0,
+      "unknown_or_missing_cues": [],
+      "observations": {
+        "extinguished_guide": {
+          "actors": 1,
+          "polished": true,
+          "natural_attacks": 1,
+          "contact_poses": [
+            {
+              "role": "extinguished_guide",
+              "frame": 523,
+              "anim": "attack",
+              "cel": 0
+            }
+          ],
+          "source_cels": {
+            "idle": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "walk": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "attack": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "hit": [
+              0,
+              1,
+              2
+            ],
+            "death": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "reverse_walk_samples": 0
+        },
+        "lantern_bearer": {
+          "actors": 1,
+          "polished": true,
+          "natural_attacks": 1,
+          "contact_poses": [
+            {
+              "role": "lantern_bearer",
+              "frame": 321,
+              "anim": "attack",
+              "cel": 0
+            }
+          ],
+          "source_cels": {
+            "idle": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "walk": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "attack": [
+              0
+            ],
+            "hit": [
+              0,
+              1,
+              2
+            ],
+            "death": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "reverse_walk_samples": 0
+        },
+        "road_sentinel": {
+          "actors": 1,
+          "polished": true,
+          "natural_attacks": 2,
+          "contact_poses": [
+            {
+              "role": "road_sentinel",
+              "frame": 306,
+              "anim": "attack",
+              "cel": 0
+            },
+            {
+              "role": "road_sentinel",
+              "frame": 427,
+              "anim": "attack",
+              "cel": 0
+            }
+          ],
+          "source_cels": {
+            "idle": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "walk": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "attack": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "hit": [
+              0,
+              1,
+              2
+            ],
+            "death": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "reverse_walk_samples": 0
+        },
+        "oil_acolyte": {
+          "actors": 1,
+          "polished": true,
+          "natural_attacks": 1,
+          "contact_poses": [
+            {
+              "role": "oil_acolyte",
+              "frame": 368,
+              "anim": "attack",
+              "cel": 0
+            }
+          ],
+          "source_cels": {
+            "idle": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "walk": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "attack": [
+              0,
+              1,
+              2
+            ],
+            "hit": [
+              0,
+              1,
+              2
+            ],
+            "death": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "reverse_walk_samples": 0
+        },
+        "lantern_archer": {
+          "actors": 1,
+          "polished": true,
+          "natural_attacks": 2,
+          "contact_poses": [
+            {
+              "role": "lantern_archer",
+              "frame": 453,
+              "anim": "attack",
+              "cel": 0
+            },
+            {
+              "role": "lantern_archer",
+              "frame": 568,
+              "anim": "attack",
+              "cel": 0
+            }
+          ],
+          "source_cels": {
+            "idle": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "walk": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "attack": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "hit": [
+              0,
+              1,
+              2
+            ],
+            "death": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "reverse_walk_samples": 0
+        },
+        "special_controller": {
+          "kind": "lantern",
+          "phases": [
+            "active",
+            "idle",
+            "rest",
+            "warning"
+          ],
+          "max_counters": {
+            "buffed_enemy_count": 3
+          }
+        }
+      }
+    }
+  },
+  "mappings": {
+    "drowned_ferryman": {
+      "source_path": "assets/pixel/units/enemy_visual_polish/drowned_ferryman.webp.b64",
+      "source_git_blob": "a905b63f65f4a572cf50a6aa8493d53c680cadbe",
+      "prep": [
+        1,
+        2
+      ],
+      "contact": 3,
+      "recovery": [
+        [
+          0.085,
+          3
+        ],
+        [
+          0.17,
+          4
+        ],
+        [
+          0.25,
+          5
+        ]
+      ]
+    },
+    "drowned_hand": {
+      "source_path": "assets/pixel/units/enemy_visual_polish/drowned_hand.webp.b64",
+      "source_git_blob": "4f53f662fb509810bbf684a5fb1c91b4d054f2d3",
+      "prep": [
+        1,
+        2
+      ],
+      "contact": 3,
+      "recovery": [
+        [
+          0.07,
+          3
+        ],
+        [
+          0.15,
+          4
+        ],
+        [
+          0.23,
+          5
+        ]
+      ]
+    },
+    "extinguished_guide": {
+      "source_path": "assets/pixel/units/enemy_visual_polish/extinguished_guide.webp.b64",
+      "source_git_blob": "b4de4c060c65a3a2b1b9233198a39d408e5667e3",
+      "prep": [
+        0,
+        1
+      ],
+      "contact": 2,
+      "recovery": [
+        [
+          0.085,
+          2
+        ],
+        [
+          0.16,
+          3
+        ],
+        [
+          0.23,
+          4
+        ]
+      ]
+    },
+    "lantern_bearer": {
+      "source_path": "assets/pixel/units/enemy_visual_polish/lantern_bearer.webp.b64",
+      "source_git_blob": "ccaa60b26c0fb3bbe13eabf68c1bdc2d0497be90",
+      "prep": [
+        1,
+        2
+      ],
+      "contact": 3,
+      "recovery": [
+        [
+          0.085,
+          3
+        ],
+        [
+          0.17,
+          4
+        ],
+        [
+          0.24,
+          5
+        ]
+      ]
+    },
+    "road_sentinel": {
+      "source_path": "assets/pixel/units/enemy_visual_polish/road_sentinel.webp.b64",
+      "source_git_blob": "938f5c83b89ca8b2ede6eece6a3290b4f7ae05e3",
+      "prep": [
+        0,
+        1
+      ],
+      "contact": 3,
+      "recovery": [
+        [
+          0.075,
+          3
+        ],
+        [
+          0.15,
+          4
+        ],
+        [
+          0.23,
+          5
+        ]
+      ]
+    },
+    "oil_acolyte": {
+      "source_path": "assets/pixel/units/enemy_visual_polish/oil_acolyte.webp.b64",
+      "source_git_blob": "b4747a6cb332ff64e7fa4f7c9a60e3086cac575c",
+      "prep": [
+        0,
+        1
+      ],
+      "contact": 2,
+      "recovery": [
+        [
+          0.085,
+          2
+        ],
+        [
+          0.19,
+          5
+        ]
+      ]
+    },
+    "lantern_archer": {
+      "source_path": "assets/pixel/units/enemy_visual_polish/lantern_archer.webp.b64",
+      "source_git_blob": "34371db05fcaac4da9e95a6cfb775c9919533319",
+      "prep": [
+        1,
+        2
+      ],
+      "contact": 3,
+      "recovery": [
+        [
+          0.075,
+          3
+        ],
+        [
+          0.155,
+          4
+        ],
+        [
+          0.23,
+          5
+        ]
+      ]
+    },
+    "mute_magistrate": {
+      "source_path": "assets/pixel/units/enemy_visual_polish/mute_magistrate.webp.b64",
+      "source_git_blob": "2a461ba07ee1d35196491ab2b5f7a45a02da0dab",
+      "prep": [
+        1,
+        3
+      ],
+      "contact": 4,
+      "recovery": [
+        [
+          0.095,
+          4
+        ],
+        [
+          0.21,
+          5
+        ]
+      ]
+    },
+    "ash_scrivener": {
+      "source_path": "assets/pixel/units/enemy_visual_polish/ash_scrivener.webp.b64",
+      "source_git_blob": "3e77ea8ba7e364d671ec9c8b8cbda3f94bc46878",
+      "prep": [
+        1,
+        2
+      ],
+      "contact": 4,
+      "recovery": [
+        [
+          0.085,
+          4
+        ],
+        [
+          0.19,
+          5
+        ]
+      ]
+    },
+    "bone_bailiff": {
+      "source_path": "assets/pixel/units/enemy_visual_polish/bone_bailiff.webp.b64",
+      "source_git_blob": "271367a5c7d188618238730626c973510785551e",
+      "prep": [
+        1,
+        2
+      ],
+      "contact": 3,
+      "recovery": [
+        [
+          0.09,
+          3
+        ],
+        [
+          0.22,
+          5
+        ]
+      ]
+    }
+  },
+  "limits": [
+    "Candidate source choices reviewed on existing sheets, not native pair accepted.",
+    "No special ability timing changes. Missing crossing push/slow reset, Court interruption/redirect, Shepherd whistle/rush/expiry, master-death tether break are not coverage passes.",
+    "Role-level idle/walk/hit/death source coverage; individual attacks may be legitimately interrupted.",
+    "Original artists' assets and rules unchanged. Human playback/contact/quality acceptance remains open."
+  ]
+}

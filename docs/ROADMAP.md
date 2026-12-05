@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Enemy Animation 10.1 — current:** verified 17 unsynced ordinary strikes across ten remaining Act I roles in three natural routes. Paired source-specific candidate staged; review all three native pairs, require gameplay/PCM equality and actual source contact/recovery before promotion. 9.9 integrated main 13/13 remains green; 20/35 role-specific contact corrections live. Five Act II roles, unobserved special triggers and human real-speed motion stay open. [Handoff](HANDOFF.md).
+
 Demo Readiness 6.0 completed automated critical-path verification and Art & Visual Consistency 7.0 completed broad static catalog/native checkpoint review; the next milestone is **targeted art-context corrections and human/dynamic visual demo readiness** for the live two-act campaign. [Handoff](HANDOFF.md) gives the first native route. Finished milestones and prior backlogs are in the [archive](archive/README.md).
 
 **Latest Travel checkpoint:** main `61a9bda` Smart QA 47316245818 succeeded (482/482 GUT, Batch 02 31/31, Batch 03 72/72). Faceless Card local-cloth D native 47324704724 succeeded; 75 target crops reviewed, 285 other frames byte-identical. D promoted with original source art and game state retained; integrated CI pending. Next prioritize motion/contact and audio instead of further speculative card-still changes. [Evidence](TRAVEL_BATCH03_REVIEW.md).

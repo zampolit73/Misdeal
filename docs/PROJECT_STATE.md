@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Current Enemy Animation 10.1:** 10.0 baseline 3/3 native victories, 2,788 frames; all 17 ordinary attacks across ten Act I roles at cel 0. Existing atlas-specific correction staged only in [QA branch](https://github.com/zampolit73/Misdeal/tree/qa/enemy-animation-101), [paired native run](https://github.com/zampolit73/Misdeal/actions/runs/47501742533) pending. 9.9 integrated native 13/13 passed; docs-only Smart QA passed (prior runtime smoke cancelled). Main 20/35 role-specific fixes. No new runtime or art on main. [Evidence](qa/anti_slop_combat_audio/enemy100_47499864592.json) · [Next action](HANDOFF.md).
+
 Earlier runtime baseline on 3 December 2026: [`09cf79f`](https://github.com/zampolit73/Misdeal/commit/09cf79fa603c8fb93a12084f08a952a2039a6e09). Playable Godot 4.7.x / GDScript prototype. Start [F5 or F6](../README.md#run-locally). [Handoff](HANDOFF.md) is the next-session entry point.
 
 **Latest 9.9 checkpoint:** 9.8 B integrated Smart QA and all twelve native route jobs completed successfully on `3a24ab6`. Homunculus source contact candidate isolated in [QA branch](https://github.com/zampolit73/Misdeal/tree/qa/enemy-homunculus-99); paired native run pending, live remains 19/35 contact-corrected. No new runtime or art on main. See [Handoff](HANDOFF.md).

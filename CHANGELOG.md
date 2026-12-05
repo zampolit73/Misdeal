@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Enemy Animation 10.1 · QA checkpoint · 2026-12-05
+
+- Verify 9.9 integrated thirteen native jobs and three additional natural Act I baseline routes. Observe 17 unsynchronized contacts across ten roles. Stage individually selected existing-source mappings and exact gameplay/transform/controller/PCM comparison on isolated QA branch; no main runtime, art, rules or audio change.
+
 ## Enemy Animation 9.9 · live promotion · 2026-12-05
 
 - Promote native-reviewed Homunculus source attack contact (3/3 natural strikes), preserve 4,920 gameplay rows, original PCM and laboratory hazard counters. Add a thirteenth natural regression, including no post-contact preparation replay. No art, stats, rules or audio changed. Integrated native confirmation pending.
