@@ -1,0 +1,557 @@
+{
+  "schema": "misdeal-native-campaign-136-verification-v1",
+  "tested_revision": "82fdf851cbdd7186857193ea15c1db28c9359d2f",
+  "run_id": 47574561240,
+  "conclusion": "success",
+  "roles": {
+    "knight": {
+      "winning_seed": 29011,
+      "attempts": [
+        {
+          "seed": 29004,
+          "outcome": "defeat",
+          "state": {
+            "party": [
+              "knight",
+              "ranger"
+            ],
+            "slot": 12,
+            "gold": 62,
+            "hp": {
+              "knight": 254.5,
+              "ranger": 108.75
+            }
+          },
+          "battles": 5
+        },
+        {
+          "seed": 29009,
+          "outcome": "defeat",
+          "state": {
+            "party": [
+              "knight",
+              "ranger"
+            ],
+            "slot": 10,
+            "gold": 12,
+            "hp": {
+              "knight": 217,
+              "ranger": 82.5
+            }
+          },
+          "battles": 4
+        },
+        {
+          "seed": 29011,
+          "outcome": "victory",
+          "state": {
+            "party": [
+              "knight",
+              "ranger"
+            ],
+            "slot": 12,
+            "gold": 45,
+            "hp": {
+              "knight": 146.25,
+              "ranger": 107.8875
+            }
+          },
+          "battles": 4
+        }
+      ],
+      "replay": {
+        "schema": "misdeal-act1-control-replay-v1",
+        "inputs": {
+          "role": "knight",
+          "seed": 29004,
+          "policy": "recruit",
+          "boss_plan": "staged"
+        },
+        "outcomes": [
+          "defeat",
+          "defeat"
+        ],
+        "decision_trace_equal": true,
+        "observer_timing_equal": false,
+        "first_decision_trace_difference": null,
+        "first_observer_timing_difference": {
+          "row": 3,
+          "kind_a": "scene",
+          "kind_b": "scene",
+          "frame_a": 11027,
+          "frame_b": 12032,
+          "path": "$.frame",
+          "a": 11027,
+          "b": 12032
+        },
+        "raw_log_sha256": [
+          "c08454ae6ab9b90826de250b35141ac940ab658aa4df31a804fb02ef75791d8a",
+          "377d5e6d227cc0e0103433b742f24edb777a249994048ad58352b41c74c8728e"
+        ],
+        "semantic_sha256": [
+          "f04a6f384c028282b117712d92c3e850c888af3a6c3df7e8c1c6d5e71916d258",
+          "f04a6f384c028282b117712d92c3e850c888af3a6c3df7e8c1c6d5e71916d258"
+        ],
+        "semantic_rows": [
+          128,
+          128
+        ],
+        "periodic_debug_rows_excluded": [
+          0,
+          0
+        ],
+        "limits": "Actual fixed-step headless driver trajectories; excludes profile path, process frame counters, generated node-name serials, periodic table_debug and combat seconds from semantic comparison; preserves all original logs. Divergence is diagnostic, not proof of cause, balance or regression. Equality on a pair is not proof of deterministic RNG or human play."
+      },
+      "first_timing_scene": "res://scenes/intro/intro.tscn",
+      "movie": {
+        "revision": "82fdf851cbdd7186857193ea15c1db28c9359d2f",
+        "native": {
+          "frames": 1512,
+          "fps": 30,
+          "size": [
+            1280,
+            720
+          ],
+          "channels": 2,
+          "audio_rate": 48000,
+          "seconds": 50.4
+        },
+        "encoded": {
+          "frames": 1512,
+          "fps": 30,
+          "size": [
+            1280,
+            720
+          ],
+          "channels": 2,
+          "audio_rate": 48000,
+          "seconds": 50.4
+        },
+        "pcm_seconds": 50.4,
+        "pcm_peak_dbfs": -14.198981536026356,
+        "pcm_rms_dbfs": -44.08950228051705,
+        "pcm_full_scale_samples": 0,
+        "limitations": "Actual fixed-rate engine movie, not measured realtime FPS, independent listening, or full native playthrough. PCM peak/RMS are not LUFS or true peak."
+      },
+      "native_checks": 67,
+      "native_frames": 22,
+      "act2_checks": 126,
+      "manifest_entries": 27,
+      "manifest_sha256": "6e52e378e0c68d15fcd2547afa6d3c56bb413751803537212b8c16957a8e9bac",
+      "pcm_rms_per_second_dbfs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        -34.9,
+        -64,
+        -46.3,
+        -61,
+        -52.3,
+        -50.5,
+        -49.2,
+        -52.2,
+        -47,
+        -52.2,
+        -49.2,
+        -50.5,
+        -49.2,
+        -34.9,
+        -46.4,
+        null,
+        -43.5,
+        -43.5,
+        -38.7,
+        -35.6,
+        -43.9,
+        -34.9,
+        null,
+        -61,
+        -34.9,
+        -97.3
+      ],
+      "artifact_id": 15956191279,
+      "artifact_zip_sha256": "0dced6015e62d4a4ea47bc7dd25c4f5fd54602ba359eb3d6afea5f39557fb537",
+      "artifact_zip_digest_independently_verified": true,
+      "all_manifest_entries_independently_verified": true,
+      "job_id": 145844804501,
+      "comparator_recomputed_exact": true,
+      "observer_timing_differing_rows": 125,
+      "battle_seconds_equal_in_repeat": true,
+      "first_nonzero_pcm_seconds": 25.4734375
+    },
+    "ranger": {
+      "winning_seed": 29002,
+      "attempts": [
+        {
+          "seed": 29002,
+          "outcome": "victory",
+          "state": {
+            "party": [
+              "ranger"
+            ],
+            "slot": 12,
+            "gold": 40,
+            "hp": {
+              "ranger": 77.2
+            }
+          },
+          "battles": 4
+        }
+      ],
+      "replay": {
+        "schema": "misdeal-act1-control-replay-v1",
+        "inputs": {
+          "role": "ranger",
+          "seed": 29002,
+          "policy": "baseline",
+          "boss_plan": "assault"
+        },
+        "outcomes": [
+          "victory",
+          "victory"
+        ],
+        "decision_trace_equal": true,
+        "observer_timing_equal": false,
+        "first_decision_trace_difference": null,
+        "first_observer_timing_difference": {
+          "row": 3,
+          "kind_a": "scene",
+          "kind_b": "scene",
+          "frame_a": 9347,
+          "frame_b": 9267,
+          "path": "$.frame",
+          "a": 9347,
+          "b": 9267
+        },
+        "raw_log_sha256": [
+          "59b0820dde175122f36a9aafe78f3998f6a0309b22dda74222088bd90f77b20c",
+          "048e56c332cafa01dc2cdbc17eccbed8bcd126f8d5082fc162d259dfe81eeced"
+        ],
+        "semantic_sha256": [
+          "b21f663d6bfe53d833a3a555b75599ece0fd57f4e091c83012a1fc647c9b3715",
+          "b21f663d6bfe53d833a3a555b75599ece0fd57f4e091c83012a1fc647c9b3715"
+        ],
+        "semantic_rows": [
+          123,
+          123
+        ],
+        "periodic_debug_rows_excluded": [
+          0,
+          0
+        ],
+        "limits": "Actual fixed-step headless driver trajectories; excludes profile path, process frame counters, generated node-name serials, periodic table_debug and combat seconds from semantic comparison; preserves all original logs. Divergence is diagnostic, not proof of cause, balance or regression. Equality on a pair is not proof of deterministic RNG or human play."
+      },
+      "first_timing_scene": "res://scenes/intro/intro.tscn",
+      "movie": {
+        "revision": "82fdf851cbdd7186857193ea15c1db28c9359d2f",
+        "native": {
+          "frames": 1506,
+          "fps": 30,
+          "size": [
+            1280,
+            720
+          ],
+          "channels": 2,
+          "audio_rate": 48000,
+          "seconds": 50.2
+        },
+        "encoded": {
+          "frames": 1506,
+          "fps": 30,
+          "size": [
+            1280,
+            720
+          ],
+          "channels": 2,
+          "audio_rate": 48000,
+          "seconds": 50.2
+        },
+        "pcm_seconds": 50.2,
+        "pcm_peak_dbfs": -14.198981536026356,
+        "pcm_rms_dbfs": -44.138960118536126,
+        "pcm_full_scale_samples": 0,
+        "limitations": "Actual fixed-rate engine movie, not measured realtime FPS, independent listening, or full native playthrough. PCM peak/RMS are not LUFS or true peak."
+      },
+      "native_checks": 67,
+      "native_frames": 22,
+      "act2_checks": 126,
+      "manifest_entries": 27,
+      "manifest_sha256": "b04d072bf0d4826a8cfef33f8529f5f49d65019ed9e5369507858193818c3f11",
+      "pcm_rms_per_second_dbfs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        -34.9,
+        -64,
+        -46.3,
+        -61,
+        -52.3,
+        -50.5,
+        -49.2,
+        -52.2,
+        -47,
+        -52.2,
+        -49.2,
+        -50.5,
+        -49.2,
+        -34.9,
+        -46.4,
+        null,
+        -43.5,
+        -48.7,
+        -38.9,
+        -35.1,
+        -51.8,
+        -34.9,
+        null,
+        -61,
+        -34.9,
+        null
+      ],
+      "artifact_id": 15955722784,
+      "artifact_zip_sha256": "194c4c49bf8367b118ab72685da17c50760bd3de4bea4c0156973c614ac30a1a",
+      "artifact_zip_digest_independently_verified": true,
+      "all_manifest_entries_independently_verified": true,
+      "job_id": 145844804281,
+      "comparator_recomputed_exact": true,
+      "observer_timing_differing_rows": 120,
+      "battle_seconds_equal_in_repeat": true,
+      "first_nonzero_pcm_seconds": 25.4734375
+    },
+    "mage": {
+      "winning_seed": 29003,
+      "attempts": [
+        {
+          "seed": 29003,
+          "outcome": "victory",
+          "state": {
+            "party": [
+              "mage",
+              "ranger"
+            ],
+            "slot": 12,
+            "gold": 145,
+            "hp": {
+              "mage": 9.9,
+              "ranger": 60.675
+            }
+          },
+          "battles": 4
+        }
+      ],
+      "replay": {
+        "schema": "misdeal-act1-control-replay-v1",
+        "inputs": {
+          "role": "mage",
+          "seed": 29003,
+          "policy": "recruit",
+          "boss_plan": "staged"
+        },
+        "outcomes": [
+          "victory",
+          "victory"
+        ],
+        "decision_trace_equal": true,
+        "observer_timing_equal": false,
+        "first_decision_trace_difference": null,
+        "first_observer_timing_difference": {
+          "row": 3,
+          "kind_a": "scene",
+          "kind_b": "scene",
+          "frame_a": 10227,
+          "frame_b": 10424,
+          "path": "$.frame",
+          "a": 10227,
+          "b": 10424
+        },
+        "raw_log_sha256": [
+          "1eb2dd1df4b891573231e9232b95cabd3bc23a6ebee43b4f18e237687d350426",
+          "aedf317951d293d68d369646de53baf4e87bf0d1024fc0e7b7c512cbcc739327"
+        ],
+        "semantic_sha256": [
+          "82cb10197694a89dd73539854451105520f254e896289d8a6dfb4900ad65c975",
+          "82cb10197694a89dd73539854451105520f254e896289d8a6dfb4900ad65c975"
+        ],
+        "semantic_rows": [
+          123,
+          123
+        ],
+        "periodic_debug_rows_excluded": [
+          0,
+          0
+        ],
+        "limits": "Actual fixed-step headless driver trajectories; excludes profile path, process frame counters, generated node-name serials, periodic table_debug and combat seconds from semantic comparison; preserves all original logs. Divergence is diagnostic, not proof of cause, balance or regression. Equality on a pair is not proof of deterministic RNG or human play."
+      },
+      "first_timing_scene": "res://scenes/intro/intro.tscn",
+      "movie": {
+        "revision": "82fdf851cbdd7186857193ea15c1db28c9359d2f",
+        "native": {
+          "frames": 1521,
+          "fps": 30,
+          "size": [
+            1280,
+            720
+          ],
+          "channels": 2,
+          "audio_rate": 48000,
+          "seconds": 50.7
+        },
+        "encoded": {
+          "frames": 1521,
+          "fps": 30,
+          "size": [
+            1280,
+            720
+          ],
+          "channels": 2,
+          "audio_rate": 48000,
+          "seconds": 50.7
+        },
+        "pcm_seconds": 50.7,
+        "pcm_peak_dbfs": -14.198981536026356,
+        "pcm_rms_dbfs": -44.19673853231791,
+        "pcm_full_scale_samples": 0,
+        "limitations": "Actual fixed-rate engine movie, not measured realtime FPS, independent listening, or full native playthrough. PCM peak/RMS are not LUFS or true peak."
+      },
+      "native_checks": 67,
+      "native_frames": 22,
+      "act2_checks": 126,
+      "manifest_entries": 27,
+      "manifest_sha256": "f583114bc31514356b4cf4dd213e34c622b6d01ea07e4a0facae7b56048e96b9",
+      "pcm_rms_per_second_dbfs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        -34.9,
+        -57.8,
+        -46.3,
+        -64,
+        -54.7,
+        -49.3,
+        -50.5,
+        -50.5,
+        -47,
+        -52.3,
+        -50.5,
+        -49.2,
+        -50.5,
+        -34.9,
+        -46.4,
+        null,
+        -43.5,
+        -45.1,
+        -39,
+        -46.4,
+        -35.6,
+        -35,
+        -51.9,
+        -61,
+        -35.2,
+        -45.9
+      ],
+      "artifact_id": 15956415100,
+      "artifact_zip_sha256": "6882470728b1ff9bd89eefddabc5dfdccd99c4c50c2f1265b92ffa60c13398b2",
+      "artifact_zip_digest_independently_verified": true,
+      "all_manifest_entries_independently_verified": true,
+      "job_id": 145844804509,
+      "comparator_recomputed_exact": true,
+      "observer_timing_differing_rows": 120,
+      "battle_seconds_equal_in_repeat": true,
+      "first_nonzero_pcm_seconds": 25.6441041667
+    }
+  },
+  "totals": {
+    "native_checks": 201,
+    "natural_act2_checks": 378,
+    "decoded_native_stills": 66,
+    "actual_movie_frames": 4539,
+    "verified_manifest_entries": 81,
+    "semantic_rows_per_side": 374,
+    "full_scale_pcm_samples": 0
+  },
+  "visual_review": "Sampled all 66 actual native stills via contact sheets; no concrete new defect identified in sampled cases. Not human full-speed play or full native campaign.",
+  "sound_review": "Initial silence intentionally follows D374 silent-first, no soundtrack or background bed; actual mixer produces cues, no full-scale samples. Human independent listening remains open.",
+  "smart_qa": {
+    "run_id": 47574561243,
+    "job_id": 145844804502,
+    "conclusion": "success",
+    "mode": "visual",
+    "gut_pass": 482,
+    "qa_hub_pass": 1534,
+    "catalog_entries": 433,
+    "canonical_act1_cards": 46,
+    "travel": 29,
+    "fixed_court_replays": 2,
+    "campaign_encounters": 22,
+    "batch03_checks": 72,
+    "batch03_frames": 360,
+    "limits": "Verified actual job logs. Unrelated core/release/save steps skipped."
+  },
+  "limits": "Fixed-step driver same-input pairs only; not universal determinism, balance, measured real-time FPS or user approval of visual effects. The first observed difference is the process frame number at intro scene, actual semantic rows and combat seconds match for all three pairs."
+}

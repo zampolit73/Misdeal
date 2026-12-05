@@ -2684,6 +2684,46 @@
       "files": {
         "docs/qa/anti_slop_art_correction/funeral_procession_abc.jpg": "80093dcf7ca7cd61caca9dd6a085febe81f6c485e1e487b821dbc9642af133df"
       }
+    },
+    {
+      "id": "demo-readiness-137-retained-native-qa-crops",
+      "status": "verified",
+      "origin": "original",
+      "obtained_on": "2026-12-06",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/anti_slop_demo_readiness/PROJECT_ORIGIN_INVENTORY_13_7.md",
+      "author": "Misdeal project / DARK FORGE native QA, original labeled crops",
+      "revision": "Retrospective inventory of nine retained native QA images at 82fdf85; individual source revisions in evidence",
+      "rights_review": "Verified development provenance: project-native output and labeled crops; no newly imported external assets. Underlying legacy artwork/font/audio rights remain unresolved; not distribution clearance.",
+      "files": {
+        "docs/qa/anti_slop_art_correction/funeral_rite_baseline.jpg": "2f64a1ad00f067826216c917c538d57085ac4ad0e7bcb28293d0a3f6ebd9e6a7",
+        "docs/qa/anti_slop_combat_audio/court_seal127_review.jpg": "781dd7dbbd320b99507c0aa45d5a6560978aaf0f39cf92f104a7537dc3a3ac03",
+        "docs/qa/anti_slop_combat_audio/court_seal134_positive_review.png": "0d04ef0b28f9816511562a43c071eb4d55222e537ec47944c6df39a242b86792",
+        "docs/qa/anti_slop_combat_audio/court_special126_review.jpg": "629de80de37a525abc70accb48369e43d121631b674307d5a2f8331ce6a5d458",
+        "docs/qa/anti_slop_combat_audio/firepot_area125_review.jpg": "1e2b968e902505f41537bb45b7b732e6387b9fd0fc933d1e11aa64b9557f26f5",
+        "docs/qa/anti_slop_combat_audio/shepherd_rush122_review.jpg": "849be7350becf0faed5e7ef49be925c8f3c036876d2b3c6b79d6de39542b4e24",
+        "docs/qa/anti_slop_combat_audio/shepherd_rush124_review.jpg": "4ba07a563171d4df2f0f496c6c305cf79f7bb26e0f9aa9ce1ca6c72ed987ff49",
+        "docs/qa/anti_slop_combat_audio/special123_review.jpg": "0c225b9ac10b72eb6c5e9099cf8958a4790d7c844449c44429627573a7a4524a",
+        "docs/qa/travel_batch03_review/jack_staging_native_crop.jpg": "477db01afb97b99ebb0ec79978aa4e298642d7961514b611cc17d9aff48cb9ea"
+      }
+    },
+    {
+      "id": "demo-readiness-137-travel-faceless-qa-shader",
+      "status": "verified",
+      "origin": "original",
+      "obtained_on": "2026-12-06",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/anti_slop_demo_readiness/PROJECT_ORIGIN_INVENTORY_13_7.md",
+      "author": "Misdeal project / authored Godot canvas shader",
+      "revision": "Original candidate D 98eed9da, same Git blob at 82fdf85",
+      "rights_review": "Verified project-authored procedural composition source, no external code/import or new texture identified in documented candidate. Existing underlying legacy resources remain subject to rights audit; not distribution clearance.",
+      "files": {
+        "shaders/travel_faceless_card_composite_qa.gdshader": "a83af5ef4c250b10ff66824e9f0fe8e6bd5d2599244a3f7ad77ff1049943c2e9"
+      }
     }
   ],
   "release": {

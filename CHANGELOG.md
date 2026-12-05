@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Campaign 13.6 verified / development inventory 13.7 · 2026-12-06
+
+- Verify actual native campaign three jobs, 201/201 + 378/378, all ZIP and 81 manifest entries, actual 66 stills and 4,539 movie frames; same-input 374 decision/state rows/side and battle seconds exact. Retain all genuine defeats; separate observer timing. Smart QA selected visual: GUT 482/482, hub 1534/1534.
+- Register exact original bytes and documented project-source evidence of nine retained native QA crops and one Faceless Card QA shader: 768/768 current relevant paths, 116 batches. Full-history development/strict rights gate pending; all unresolved legacy rights remain open. No runtime, asset, balance or VFX changes.
+
 ## QA catalog 13.5 verified / campaign replay diagnostic 13.6 · 2026-12-06
 
 - Verify selected Smart QA on `2d3f38b`: 482/482 GUT, 1534/1534 QA Hub, 46 canonical cards, 29 Travel, 2 fixed Court replays. Focused 58/58, both archive digests and relevant original logs independently checked. No skipped release/campaign claim.
