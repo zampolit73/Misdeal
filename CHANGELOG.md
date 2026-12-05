@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Enemy Animation 11.0 · QA checkpoint · 2026-12-05
+
+- Verify integrated 10.3 native 23/23 and Smart QA success. Stage nine isolated ordinary F6 special-trigger coverage cases using existing defense/assault and hunt/assigned-target plans, with native AV and controller/actor telemetry. No main gameplay, art, sound or balance edits. Native results pending.
+
 ## Enemy Animation 10.3 · live promotion · 2026-12-05
 
 - Promote five individually native-reviewed Act II source contact mappings, 11/11 attacks, 27,169 matching gameplay rows and seven identical PCM pairs. Extend permanent native regression to 23 routes; no art, balance, mechanics or audio changes. Integration and special-ability coverage pending.

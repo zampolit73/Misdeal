@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Enemy Animation 11.0:** 10.3 integrated 23/23 native and Smart QA SUCCESS on `94f3546`, all 35 ordinary contact mappings live. Nine natural special-ability coverage fixtures staged in [isolated QA branch](https://github.com/zampolit73/Misdeal/tree/qa/enemy-special-110), [native run](https://github.com/zampolit73/Misdeal/actions/runs/47529896110) pending. No main runtime changes. [Handoff](HANDOFF.md).
+
 **Enemy Animation 10.3 live:** 35/35 role-specific attack contact mappings promoted. Seven native pairs green, 11 contacts, 27,169 identical gameplay rows and seven equal PCM. 23 permanent native routes, integrated CI pending. Special triggers and human motion acceptance remain open. [Evidence](qa/anti_slop_combat_audio/enemy103_47509270997.json) · [Handoff](HANDOFF.md).
 
 **Current Enemy Animation 10.3:** 10.1 integrated main 16/16 native and Smart QA PASS. Seven additional Act II natural baseline jobs passed: 5,682 frames, 11 unsynchronized contacts across the last five roles. Exact source-specific candidates staged in [QA branch](https://github.com/zampolit73/Misdeal/tree/qa/enemy-animation-103), [paired native comparison](https://github.com/zampolit73/Misdeal/actions/runs/47509270997) pending. Main remains 30/35 ordinary enemy contact fixes; lifecycle and special-trigger gaps tracked separately. [Evidence](qa/anti_slop_combat_audio/enemy102_47502230658.json) · [Handoff](HANDOFF.md).
