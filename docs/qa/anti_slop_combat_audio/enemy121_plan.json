@@ -1,0 +1,190 @@
+{
+  "base_runtime": "681020f930914862424eb7b438185471368fd739",
+  "qa_revision": "0a24ea6f3dc152e705c2bbd73f0ab1d5d3d1464a",
+  "run": 47544414833,
+  "prior_12_0_integration": {
+    "native": 47543232909,
+    "native_success": "23/23",
+    "smart": 47543232897,
+    "smart_status": "success; actual Godot import, GUT, planning, selected native smoke and Travel Batch 03"
+  },
+  "prior_archive_observations": {
+    "shepherd_duo_hold": {
+      "artifact": 15937235334,
+      "sha256": "7094ecfadff4a029dad2a06ea6602596c07fc45ccb3854d64c72b2a1f6232125",
+      "last_lamb_death_after_start_input": 5.1166666667,
+      "whistle_wait_started_after_start_input": 0.7833333333,
+      "warnings": 0
+    },
+    "shepherd_mage_hold": {
+      "artifact": 15936314101,
+      "sha256": "1d8543a253dcc0fd7c1c016f2354d5d1e5ba806e65968e9a7273514f4ce2e829",
+      "last_lamb_death_after_start_input": 5.7,
+      "whistle_wait_started_after_start_input": 0.7833333333,
+      "warnings": 0
+    },
+    "firepot_trio_hold": {
+      "artifact": 15936972645,
+      "sha256": "9bf4f6eee66706f57e4eda535ab1e2ca6820b3e654ed0aa1791a2fd03e4e3720",
+      "radius": 72,
+      "post_draw_nearest_other_hero_distance": [
+        132,
+        179
+      ],
+      "positive_victims_per_contact": [
+        1,
+        1
+      ]
+    },
+    "court_hunt": {
+      "artifact": 15936828358,
+      "sha256": "cf3589afee5d567b347f9b884f81c2d0412fc3c45c2e9819f2c11281b22ab646",
+      "interruption_after_start_input": 7.9166666667,
+      "prior_phase": "rest",
+      "redirects": 0
+    }
+  },
+  "cases": {
+    "shepherd_knight_rear_top": {
+      "scene": "card:bone_shepherd",
+      "roles": [
+        "knight"
+      ],
+      "kind": "whistle",
+      "seed": 713,
+      "layout": {
+        "knight": [
+          0,
+          0
+        ]
+      },
+      "hold": 12
+    },
+    "shepherd_knight_rear_bottom": {
+      "scene": "card:bone_shepherd",
+      "roles": [
+        "knight"
+      ],
+      "kind": "whistle",
+      "seed": 714,
+      "layout": {
+        "knight": [
+          0,
+          1
+        ]
+      },
+      "hold": 12
+    },
+    "shepherd_duo_rear": {
+      "scene": "card:bone_shepherd",
+      "roles": [
+        "knight",
+        "ranger"
+      ],
+      "kind": "whistle",
+      "seed": 715,
+      "layout": {
+        "knight": [
+          0,
+          0
+        ],
+        "ranger": [
+          0,
+          1
+        ]
+      },
+      "hold": 12
+    },
+    "firepot_ranged_duo_close": {
+      "scene": "road_battle:act2_burning_hay",
+      "roles": [
+        "ranger",
+        "mage"
+      ],
+      "kind": "road",
+      "seed": 713,
+      "wave2_layout": {
+        "ranger": [
+          0.85,
+          0.1
+        ],
+        "mage": [
+          0.85,
+          0.9
+        ]
+      },
+      "wave2_hold": 12
+    },
+    "firepot_trio_close": {
+      "scene": "road_battle:act2_burning_hay",
+      "roles": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "kind": "road",
+      "seed": 714,
+      "wave2_layout": {
+        "knight": [
+          0.65,
+          0.5
+        ],
+        "ranger": [
+          0.85,
+          0.1
+        ],
+        "mage": [
+          0.85,
+          0.9
+        ]
+      },
+      "wave2_hold": 12
+    },
+    "court_split_hunt": {
+      "scene": "card:court_of_the_mute",
+      "roles": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "kind": "court",
+      "seed": 713,
+      "layout": {
+        "knight": [
+          1,
+          0.5
+        ],
+        "ranger": [
+          0.8,
+          0.5
+        ],
+        "mage": [
+          0.55,
+          0.5
+        ]
+      },
+      "hunt": {
+        "ranger": 0,
+        "mage": 2
+      },
+      "hold": 12
+    },
+    "court_delayed_hunt": {
+      "scene": "card:court_of_the_mute",
+      "roles": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "kind": "court",
+      "seed": 714,
+      "hunt": {
+        "knight": 2,
+        "ranger": 2,
+        "mage": 2
+      }
+    }
+  },
+  "static_checks": "Python compilation, YAML matrix 7, authored region math and pair distances, four retained negative coverage cases plus three synthetic unit-level positive tests passed. No local full project import or runtime.",
+  "scope": "Only QA recorder/report/workflow on isolated branch. Prep positions are normalized within the real placement regions, validated against existing clamp and friendly overlap, before combat only; wave II uses real intermission. Plans configured through existing resources, not UI drag/target input test. No direct ability invocations, damage, health/rule/timer/asset changes. Pending native captures. Genuine losses or zero triggers remain gaps."
+}

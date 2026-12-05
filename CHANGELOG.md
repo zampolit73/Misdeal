@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Enemy Special 12.1 · isolated QA checkpoint · 2026-12-05
+
+- 12.0 integrated 23/23 native and Smart QA green. Stage seven targeted natural special tests on isolated QA branch; legal pre-fight/wave-II positions and real plans, precise target/phase/damage identity telemetry. No main runtime or asset changes; results pending.
+
 ## Enemy Motion 12.0 · live promotion · 2026-12-05
 
 - Three road roles settle extended stopped walk pose to original IDLE0 after .05s stationary: crossbow, shield and Firepot. Five native pairs verified, 42 corrected display samples, 27,111 identical gameplay rows, five identical PCM tracks. Preserve logical walk clock/hysteresis, RNG, actual prep/contact/recovery, audio and art. Add exact five-route stop regression within all 23 existing native routes. Integrated CI pending.

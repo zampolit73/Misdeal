@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Enemy Special 12.1:** verify seven narrow natural fights with revised legal deployment and tactics for Shepherd warning/rush/expiry, Firepot multi-victim splash and Court active/warning interruption and redirection. 12.0 integrated green. Review actual trigger identities and footage before any visual correction. [Handoff](HANDOFF.md).
+
 **Enemy Motion 12.0 live:** three human roles visually settle after a genuine stop, 5/5 paired native tests verified. Confirm integrated 23-route and Smart QA on promotion, then pursue actual movement/readability or special-trigger gaps with evidence. No broad gait or balance change. [Handoff](HANDOFF.md).
 
 **Enemy Motion 12.0:** close grounded late-hit pass after 11.4 integration. Test a narrow post-movement idle stance correction for three human roles across five native pairs; preserve stride clock and gameplay. Promote only proven corrections, then reassess motion readability and special gaps. [Handoff](HANDOFF.md).
