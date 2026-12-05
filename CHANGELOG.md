@@ -2,7 +2,7 @@
 
 ## Enemy Animation 9.8 · QA checkpoint · 2026-12-05
 
-- Verify 9.7 main 12/12 native and Smart QA; reject late-HIT A after seven expiry-tick recoil replays. Stage B on current main with an explicit no-replay gate and stable visual recovery; paired native pending. Documentation only on main, no runtime or art changes.
+- Verify 9.7 main 12/12 native and Smart QA; reject late-HIT A after seven expiry-tick recoil replays. Stage B on current main with an explicit no-replay gate and stable visual recovery; paired native pending. Stage three independent natural solo captures for missing special-controller coverage. Documentation only on main, no runtime or art changes.
 
 ## Special enemy contact timing · 9.7 · live promotion · 2026-12-05
 

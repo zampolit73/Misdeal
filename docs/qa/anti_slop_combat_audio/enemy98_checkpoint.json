@@ -276,5 +276,15 @@
     "status": "PENDING_NATIVE",
     "self_tests": 8
   },
-  "limits": "Post-draw source poses and technical paired evidence, not human playback or measured foot contact."
+  "limits": "Post-draw source poses and technical paired evidence, not human playback or measured foot contact.",
+  "special_coverage": {
+    "revision": "037af0d2daa94b2f17710154fc47165a833325cb",
+    "run": 47488263601,
+    "status": "PENDING_NATIVE",
+    "routes": [
+      "lab_solo",
+      "shepherd_solo",
+      "theatre_solo"
+    ]
+  }
 }
