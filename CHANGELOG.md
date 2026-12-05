@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Shepherd Rush 12.2 verified / Enemy Special 12.3 · QA checkpoint · 2026-12-05
+
+- Verify all three native paired archives: 40,999 identical normalized original rows per side, 7,704 movie frames, exact PCM, 234 true mark samples. Native stills confirm onset and cleanup; identify overlap with foreground lamb in close formation. Keep visual candidate isolated awaiting refinement/approval. Stage six new lawful natural Firepot/Court trigger-coverage routes; new native jobs in progress. No production gameplay, visuals, audio or asset changes.
+
 ## Enemy Special 12.1 complete / Shepherd Rush 12.2 · isolated QA · 2026-12-05
 
 - Seven native routes green, archive/manifest hashes verified, 7,309 frames. Shepherd actual warning/rush (3/3) and living expiry (2/3) established; Court and Firepot missing trigger coverage recorded explicitly. Stage opt-in active lamb marker with retained-trace, real marker eligibility, native duration and PCM A/B gate on separate QA branch. Correct frame-count gate type; successor native pairs in progress. No main gameplay, VFX or asset change.

@@ -1,0 +1,161 @@
+{
+  "revision": "8717b842de08c1146a2e31eac1ebf802170d544e",
+  "run_id": 47547602856,
+  "branch": "qa/enemy-special-123",
+  "scope": "Isolated legal natural combat; no gameplay change.",
+  "source_run": 47544414833,
+  "cases": {
+    "firepot_duo_front_pair": {
+      "scene": "road_battle:act2_burning_hay",
+      "roles": [
+        "ranger",
+        "mage"
+      ],
+      "kind": "road",
+      "seed": 713,
+      "wave2_layout": {
+        "ranger": [
+          0.98,
+          0.11
+        ],
+        "mage": [
+          0.98,
+          0.89
+        ]
+      },
+      "wave2_hold": 12
+    },
+    "firepot_duo_stagger": {
+      "scene": "road_battle:act2_burning_hay",
+      "roles": [
+        "ranger",
+        "mage"
+      ],
+      "kind": "road",
+      "seed": 714,
+      "wave2_layout": {
+        "ranger": [
+          0.83,
+          0.22
+        ],
+        "mage": [
+          0.98,
+          0.78
+        ]
+      },
+      "wave2_hold": 12
+    },
+    "firepot_trio_front_knight": {
+      "scene": "road_battle:act2_burning_hay",
+      "roles": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "kind": "road",
+      "seed": 715,
+      "wave2_layout": {
+        "knight": [
+          0.99,
+          0.5
+        ],
+        "ranger": [
+          0.82,
+          0.11
+        ],
+        "mage": [
+          0.82,
+          0.89
+        ]
+      },
+      "wave2_hold": 12
+    },
+    "court_front_all_hunt": {
+      "scene": "card:court_of_the_mute",
+      "roles": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "kind": "court",
+      "seed": 713,
+      "layout": {
+        "mage": [
+          1,
+          0.5
+        ],
+        "ranger": [
+          0.84,
+          0.5
+        ],
+        "knight": [
+          0.68,
+          0.5
+        ]
+      },
+      "hunt": {
+        "knight": 0,
+        "ranger": 0,
+        "mage": 0
+      }
+    },
+    "court_overtake_hunt": {
+      "scene": "card:court_of_the_mute",
+      "roles": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "kind": "court",
+      "seed": 714,
+      "layout": {
+        "ranger": [
+          1,
+          0.5
+        ],
+        "knight": [
+          0.84,
+          0.5
+        ],
+        "mage": [
+          0.65,
+          0.5
+        ]
+      },
+      "hunt": {
+        "knight": 0
+      },
+      "hold": 12
+    },
+    "court_second_verdict_hunt": {
+      "scene": "card:court_of_the_mute",
+      "roles": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "kind": "court",
+      "seed": 715,
+      "layout": {
+        "mage": [
+          1,
+          0.5
+        ],
+        "ranger": [
+          0.84,
+          0.5
+        ],
+        "knight": [
+          0.68,
+          0.5
+        ]
+      },
+      "hunt": {
+        "knight": 5,
+        "ranger": 5,
+        "mage": 5
+      }
+    }
+  },
+  "limitations": "Coverage gaps explicit, real native results pending; direct authored legal prep and plans, not UI drag test."
+}

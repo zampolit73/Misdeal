@@ -1,0 +1,188 @@
+{
+  "version": "12.2",
+  "revision": "cbf586b93a69d524aab40eeceb20acecd499ea16",
+  "run": 47545481038,
+  "jobs_passed": 3,
+  "native_pairs": {
+    "shepherd_knight_rear_top": {
+      "route": "shepherd_knight_rear_top",
+      "gameplay_sha256": "6a30999e0470d9b1541fa57d57f1a47a1b8bacde2d50ad885a49b8dfbae1f350",
+      "full_trace_sha256": "898090435f636bfd7bed62c3e959270b274e348c6c62fc5360a1bd9c0ffcd1c9",
+      "original_rows_per_side": 13426,
+      "baseline": {
+        "eligible_frames": 75,
+        "eligible_lamb_samples": 100,
+        "first_boosted_frame": 482,
+        "last_boosted_frame": 556,
+        "marked_frames": 0,
+        "marked_lamb_samples": 0
+      },
+      "candidate": {
+        "eligible_frames": 75,
+        "eligible_lamb_samples": 100,
+        "first_boosted_frame": 482,
+        "last_boosted_frame": 556,
+        "marked_frames": 75,
+        "marked_lamb_samples": 100
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "1339",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 22.316667
+      },
+      "pcm_sha256": "00fc047fb54da7a39f4d22409fbcabda392073b8f1d645d118bc782c4e52b9f7",
+      "artifact_id": 15943740857,
+      "archive_sha256": "991226b87bb5de7bd672418bf50bf87903ee6ac708faa57be62de8a5c8190ba5",
+      "paired_manifest": {
+        "baseline/evidence.sha256": "151d946ef39b0c1220b29d524985c55670e0b4333cd83b07774a1e41513f3900",
+        "candidate/evidence.sha256": "c3e15ee1c014afa89f0d83adebdfdc7c0c91e3710520957794f72d27ebd4719e",
+        "comparison.json": "de23d64f221e5cd4537ed51687fe11e9ac3e7ad6c951cfc081e908296914cc22",
+        "revision.txt": "ce4930d2472881155d0f9b96905d53938067ad96a5306b9882f1adcf0c3c25c9"
+      },
+      "baseline_manifest": {
+        "motion.mp4": "728ed669e389331db194c345e0fee3445aa8e66076d58ff3324d4ce2c0db4425",
+        "mixer.wav": "00fc047fb54da7a39f4d22409fbcabda392073b8f1d645d118bc782c4e52b9f7",
+        "events.jsonl": "5c955874901da4f686d0abc7406b50fe30ff310086752b95c2317e1394fbff38",
+        "report.json": "bba3f23aab52da6c6f21ec786ed4bac3685c2517201a5e66c312e8a8631e928f",
+        "special121.json": "68bceadea904ff2224280acefc6eb0a3dafdb3a4b8ff85c5140ffe1f33b5d214",
+        "revision.txt": "ce4930d2472881155d0f9b96905d53938067ad96a5306b9882f1adcf0c3c25c9"
+      },
+      "candidate_manifest": {
+        "motion.mp4": "e8b561d15ecf02d678f73d4f8210fc3d61bfc81c0c7625907cf1ff392327fdf6",
+        "mixer.wav": "00fc047fb54da7a39f4d22409fbcabda392073b8f1d645d118bc782c4e52b9f7",
+        "events.jsonl": "556c10a0632a82e8b8a6e006932c12a198ca7e66673d8bfb5f996d538773aa96",
+        "report.json": "bba3f23aab52da6c6f21ec786ed4bac3685c2517201a5e66c312e8a8631e928f",
+        "special121.json": "68bceadea904ff2224280acefc6eb0a3dafdb3a4b8ff85c5140ffe1f33b5d214",
+        "revision.txt": "ce4930d2472881155d0f9b96905d53938067ad96a5306b9882f1adcf0c3c25c9"
+      },
+      "direct_original_trace_equal": true
+    },
+    "shepherd_duo_rear": {
+      "route": "shepherd_duo_rear",
+      "gameplay_sha256": "2e7ea49017028da87b7ba326d98e86609a4fbc998840a6a9fa632eca3631c05f",
+      "full_trace_sha256": "7b555cf68fae1f1ffffb6d8f3ad9e8fb359491753ad4a04faa9400c22f458711",
+      "original_rows_per_side": 14358,
+      "baseline": {
+        "eligible_frames": 42,
+        "eligible_lamb_samples": 42,
+        "first_boosted_frame": 482,
+        "last_boosted_frame": 523,
+        "marked_frames": 0,
+        "marked_lamb_samples": 0
+      },
+      "candidate": {
+        "eligible_frames": 42,
+        "eligible_lamb_samples": 42,
+        "first_boosted_frame": 482,
+        "last_boosted_frame": 523,
+        "marked_frames": 42,
+        "marked_lamb_samples": 42
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "1195",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 19.916667
+      },
+      "pcm_sha256": "54958d63b971c9a44874751271a337fb0272dce9bf99910f32fa8f31d0db4b81",
+      "artifact_id": 15943138680,
+      "archive_sha256": "e2fbbba87bcd0de220a40784d03abcd3fdc697df84ca69fb51eb05ff1b02337f",
+      "paired_manifest": {
+        "baseline/evidence.sha256": "f4dfd55331f2849271cf03212fec665e10eb1c4d23cfa7f6f8644d3bfb469425",
+        "candidate/evidence.sha256": "b3f0855737e8ef9b7b1518d30f503b55c2b2d78e24475cfaeb12a1c9b016086a",
+        "comparison.json": "e34c1c95bd9454ff24aa3ebbfc3c16d14241e2919832637bf48ccdbdb83dbbbc",
+        "revision.txt": "ce4930d2472881155d0f9b96905d53938067ad96a5306b9882f1adcf0c3c25c9"
+      },
+      "baseline_manifest": {
+        "motion.mp4": "d39ed5b8496403ced4d63b20081636c2827dd344b44aa547342b11ef1f8216c5",
+        "mixer.wav": "54958d63b971c9a44874751271a337fb0272dce9bf99910f32fa8f31d0db4b81",
+        "events.jsonl": "c43bb31c6b7b7c209fa7c2f9e44d40b6bb1332678ae634d11c0adcbd0b907854",
+        "report.json": "326d720c020f3aaf12f7d2f494deb157949445293d44414e05832a97166b3082",
+        "special121.json": "6600f7e642eb570c7522b4521ae7fb4703b194acfffed4486db55e3e9b8cac50",
+        "revision.txt": "ce4930d2472881155d0f9b96905d53938067ad96a5306b9882f1adcf0c3c25c9"
+      },
+      "candidate_manifest": {
+        "motion.mp4": "2bbaa6bf02446aff4175e9e9a9f31ea190be04a77d3f28d5bab9ad7e03d34f37",
+        "mixer.wav": "54958d63b971c9a44874751271a337fb0272dce9bf99910f32fa8f31d0db4b81",
+        "events.jsonl": "d195899d6f0498b9c06902d0b70f3bf17e003c417fbd42c9c0c07f935a78291d",
+        "report.json": "326d720c020f3aaf12f7d2f494deb157949445293d44414e05832a97166b3082",
+        "special121.json": "6600f7e642eb570c7522b4521ae7fb4703b194acfffed4486db55e3e9b8cac50",
+        "revision.txt": "ce4930d2472881155d0f9b96905d53938067ad96a5306b9882f1adcf0c3c25c9"
+      },
+      "direct_original_trace_equal": true
+    },
+    "shepherd_knight_rear_bottom": {
+      "route": "shepherd_knight_rear_bottom",
+      "gameplay_sha256": "44aa6db5da9de50e2d2007a6fc316570e78a96ff7e579af852024ef940694c0d",
+      "full_trace_sha256": "bb2a262441c6f8a089d645bc2f1e3e880e0dd70a9458ed471d8f838894ffd169",
+      "original_rows_per_side": 13215,
+      "baseline": {
+        "eligible_frames": 75,
+        "eligible_lamb_samples": 92,
+        "first_boosted_frame": 482,
+        "last_boosted_frame": 556,
+        "marked_frames": 0,
+        "marked_lamb_samples": 0
+      },
+      "candidate": {
+        "eligible_frames": 75,
+        "eligible_lamb_samples": 92,
+        "first_boosted_frame": 482,
+        "last_boosted_frame": 556,
+        "marked_frames": 75,
+        "marked_lamb_samples": 92
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "1318",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 21.966667
+      },
+      "pcm_sha256": "319ef633752eba3bdc4a1554425ce97fba2c76bf547b393716be9063d51bad85",
+      "artifact_id": 15942774469,
+      "archive_sha256": "fd217ca7f8395de421c660e432d2f76058cc3f9ffaac4a4089c2f92d397e4b63",
+      "paired_manifest": {
+        "baseline/evidence.sha256": "ff2798225fccc4391148a69f2cb0ce05e4816a806a0197df91da8e894636070d",
+        "candidate/evidence.sha256": "431728bedb6b8ff654f490edcf9f940df50c3362c26d4c311175b357099239c9",
+        "comparison.json": "6a6b5b99e836832cf5675c7e4cbe3f6aaa95181a26a6fdec652b7ed6697e6317",
+        "revision.txt": "ce4930d2472881155d0f9b96905d53938067ad96a5306b9882f1adcf0c3c25c9"
+      },
+      "baseline_manifest": {
+        "motion.mp4": "0fd0ec99ae8ed41cf8847814f9657977166202e0a6f7a7f4c9d804736a9181c0",
+        "mixer.wav": "319ef633752eba3bdc4a1554425ce97fba2c76bf547b393716be9063d51bad85",
+        "events.jsonl": "e17afe4548ae66927cae6d8f66ab093086c71100bc08e005a37241bd84fa5aaf",
+        "report.json": "f3d16d6d4ace067dd2eac72dc0a1b29dd21fe4703448eb7da80d75646a95003e",
+        "special121.json": "290cd38f69b49dbe2697db188ead03fe2a78964594ea1c114acef7f7f146b00e",
+        "revision.txt": "ce4930d2472881155d0f9b96905d53938067ad96a5306b9882f1adcf0c3c25c9"
+      },
+      "candidate_manifest": {
+        "motion.mp4": "aee749369c372c2e9e8b52d9a2b63630700f60e5204672d9742e1be0a574397b",
+        "mixer.wav": "319ef633752eba3bdc4a1554425ce97fba2c76bf547b393716be9063d51bad85",
+        "events.jsonl": "0850a3505dcdf9165a000a9f0c71d00fd6d73f880b2d47637b8dd716f9227533",
+        "report.json": "f3d16d6d4ace067dd2eac72dc0a1b29dd21fe4703448eb7da80d75646a95003e",
+        "special121.json": "290cd38f69b49dbe2697db188ead03fe2a78964594ea1c114acef7f7f146b00e",
+        "revision.txt": "ce4930d2472881155d0f9b96905d53938067ad96a5306b9882f1adcf0c3c25c9"
+      },
+      "direct_original_trace_equal": true
+    }
+  },
+  "visual_review": {
+    "method": "Native 1280x720 60fps recorded MP4, 1:1 crops at pre-warning 438, warning 455, onset 482, 486, mid-rush 509, last boosted 556 or 523, expiry 557 or death 524. Movie frame index = engine frame; verified visible transitions. Not raw pixel equality due to independent H264 encoding.",
+    "observed": "Three routes: red warning preserved; amber notches readable near active red floor rings, absent at expiry/death. No health-bar cover. At crowded bottom f486 a rear lamb floor notch overlaps the foreground lamb silhouette; near hero label in duo f509. Keep QA-only and address crowding before live promotion; human 1x listening/playback and separate VFX approval still pending.",
+    "review_image": "shepherd_rush122_review.jpg",
+    "review_image_sha256": "849be7350becf0faed5e7ef49be925c8f3c036876d2b3c6b79d6de39542b4e24"
+  },
+  "next": "12.3 six independent legal natural matches on QA-only branch; no live change",
+  "totals": {
+    "native_frames_both_sides": 7704,
+    "normalized_original_rows_per_side": 40999,
+    "eligible_frames": 192,
+    "marked_lamb_frames": 234,
+    "equal_PCM_pairs": 3,
+    "manifest_entries_verified": 48
+  }
+}
