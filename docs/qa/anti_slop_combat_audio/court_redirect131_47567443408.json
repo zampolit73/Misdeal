@@ -1,0 +1,3028 @@
+{
+  "schema": "misdeal-court-redirect131-verified-v1",
+  "date": "2026-12-06",
+  "run_id": 47567443408,
+  "source_branch": "qa/court-redirect-131",
+  "source_revision": "c96d4076518b542460cf8dd796460e547732d6f9",
+  "source_tree": "b5eee0a3fa182b0c2035b0dd85787a125c7b4494",
+  "jobs": "8/8 success",
+  "completed_cases": 32,
+  "natural_wins": 32,
+  "headless_sample_rows": 19794,
+  "verified_manifest_entries": 80,
+  "strict_events": 48,
+  "positive_fights": 24,
+  "negative_fights": 8,
+  "strict_engine_frame": 256,
+  "scope": "Actual headless F6 legal encounters; not native render or player-review evidence. No forced damage or targets, all 48 strict events are Mage/Ranger to Knight on warning→active, guards and both heroes alive.",
+  "artifacts": {
+    "court-redirect131-713-mage": {
+      "manifest_sha256": "85731559c36670f6cc859768cf8b0f3d61537ee00de54bf99b5cf7e2b54d871e",
+      "archive_sha256": "2a02db3e18beab24a9e2eb944e82b0b672a092386044cbc9ec432cdf52705c7f",
+      "manifest_entries_verified": 10,
+      "comparator_reproduced": true,
+      "cases": [
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 1,
+            "front": "mage",
+            "front_y": 0,
+            "rear": "knight",
+            "roles": [
+              "mage",
+              "knight"
+            ],
+            "seed": 713,
+            "tactic": "assault",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "mage",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "assault",
+            "target_role": "",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "mage",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 562,
+            "engine_frame": 626,
+            "type": "result",
+            "won": true
+          },
+          "samples": 563,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 1,
+            "front": "mage",
+            "front_y": 1,
+            "rear": "knight",
+            "roles": [
+              "mage",
+              "knight"
+            ],
+            "seed": 713,
+            "tactic": "assault",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "mage",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "assault",
+            "target_role": "",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "mage",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 564,
+            "engine_frame": 628,
+            "type": "result",
+            "won": true
+          },
+          "samples": 565,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 1,
+            "front": "mage",
+            "front_y": 0,
+            "rear": "knight",
+            "roles": [
+              "mage",
+              "knight"
+            ],
+            "seed": 713,
+            "tactic": "hunt",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "mage",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "hunt",
+            "target_role": "ash_scrivener",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "mage",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 547,
+            "engine_frame": 611,
+            "type": "result",
+            "won": true
+          },
+          "samples": 548,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 1,
+            "front": "mage",
+            "front_y": 1,
+            "rear": "knight",
+            "roles": [
+              "mage",
+              "knight"
+            ],
+            "seed": 713,
+            "tactic": "hunt",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "mage",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "hunt",
+            "target_role": "ash_scrivener",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "mage",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 622,
+            "engine_frame": 686,
+            "type": "result",
+            "won": true
+          },
+          "samples": 623,
+          "max_redirects": 0,
+          "strict_redirects": []
+        }
+      ],
+      "artifact_id": 15953370114
+    },
+    "court-redirect131-713-ranger": {
+      "manifest_sha256": "0dd057848dbef86402bcefb5f28961028f8619efed64efa21899bd5ebb72e085",
+      "archive_sha256": "9a02966b4d40cc31b6bdb31a0661641775c4f758bcb146f29c409fc41434d13a",
+      "manifest_entries_verified": 10,
+      "comparator_reproduced": true,
+      "cases": [
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 1,
+            "front": "ranger",
+            "front_y": 0,
+            "rear": "knight",
+            "roles": [
+              "ranger",
+              "knight"
+            ],
+            "seed": 713,
+            "tactic": "assault",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "ranger",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "assault",
+            "target_role": "",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "ranger",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 608,
+            "engine_frame": 672,
+            "type": "result",
+            "won": true
+          },
+          "samples": 609,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 1,
+            "front": "ranger",
+            "front_y": 1,
+            "rear": "knight",
+            "roles": [
+              "ranger",
+              "knight"
+            ],
+            "seed": 713,
+            "tactic": "assault",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "ranger",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "assault",
+            "target_role": "",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "ranger",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 610,
+            "engine_frame": 674,
+            "type": "result",
+            "won": true
+          },
+          "samples": 611,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 1,
+            "front": "ranger",
+            "front_y": 0,
+            "rear": "knight",
+            "roles": [
+              "ranger",
+              "knight"
+            ],
+            "seed": 713,
+            "tactic": "hunt",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "ranger",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "hunt",
+            "target_role": "ash_scrivener",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "ranger",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 698,
+            "engine_frame": 762,
+            "type": "result",
+            "won": true
+          },
+          "samples": 699,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 1,
+            "front": "ranger",
+            "front_y": 1,
+            "rear": "knight",
+            "roles": [
+              "ranger",
+              "knight"
+            ],
+            "seed": 713,
+            "tactic": "hunt",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "ranger",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "hunt",
+            "target_role": "ash_scrivener",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "ranger",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 698,
+            "engine_frame": 762,
+            "type": "result",
+            "won": true
+          },
+          "samples": 699,
+          "max_redirects": 0,
+          "strict_redirects": []
+        }
+      ],
+      "artifact_id": 15952577069
+    },
+    "court-redirect131-714-mage": {
+      "manifest_sha256": "92d82d5223d59cb83085d5d611c7cb6203bf9ed43b1c5e87077a189b8772cd20",
+      "archive_sha256": "05fe7c1e30de64a96ec6f72e542183ea944ee22570289a697c1d6ca0f7a1fb3f",
+      "manifest_entries_verified": 10,
+      "comparator_reproduced": true,
+      "cases": [
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 0,
+            "front": "mage",
+            "front_y": 0,
+            "rear": "knight",
+            "roles": [
+              "mage",
+              "knight"
+            ],
+            "seed": 714,
+            "tactic": "assault",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "mage",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "assault",
+            "target_role": "",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "mage",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 558,
+            "engine_frame": 622,
+            "type": "result",
+            "won": true
+          },
+          "samples": 559,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 0,
+            "front": "mage",
+            "front_y": 1,
+            "rear": "knight",
+            "roles": [
+              "mage",
+              "knight"
+            ],
+            "seed": 714,
+            "tactic": "assault",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "mage",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "assault",
+            "target_role": "",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "mage",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 564,
+            "engine_frame": 628,
+            "type": "result",
+            "won": true
+          },
+          "samples": 565,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 0,
+            "front": "mage",
+            "front_y": 0,
+            "rear": "knight",
+            "roles": [
+              "mage",
+              "knight"
+            ],
+            "seed": 714,
+            "tactic": "hunt",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "mage",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "hunt",
+            "target_role": "ash_scrivener",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "mage",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 572,
+            "engine_frame": 636,
+            "type": "result",
+            "won": true
+          },
+          "samples": 573,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 0,
+            "front": "mage",
+            "front_y": 1,
+            "rear": "knight",
+            "roles": [
+              "mage",
+              "knight"
+            ],
+            "seed": 714,
+            "tactic": "hunt",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "mage",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "hunt",
+            "target_role": "ash_scrivener",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "mage",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 623,
+            "engine_frame": 687,
+            "type": "result",
+            "won": true
+          },
+          "samples": 624,
+          "max_redirects": 0,
+          "strict_redirects": []
+        }
+      ],
+      "artifact_id": 15952692087
+    },
+    "court-redirect131-714-ranger": {
+      "manifest_sha256": "5c40098e01a915a51c0f1ba22ed379f42009ec6939c7e9ff3831fdbb7dfaf137",
+      "archive_sha256": "6235ddf0633b505d35d05534e1bbd9e3588f68baf0990bf80152eaea8891e568",
+      "manifest_entries_verified": 10,
+      "comparator_reproduced": true,
+      "cases": [
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 0,
+            "front": "ranger",
+            "front_y": 0,
+            "rear": "knight",
+            "roles": [
+              "ranger",
+              "knight"
+            ],
+            "seed": 714,
+            "tactic": "assault",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "ranger",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "assault",
+            "target_role": "",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "ranger",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 608,
+            "engine_frame": 672,
+            "type": "result",
+            "won": true
+          },
+          "samples": 609,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 0,
+            "front": "ranger",
+            "front_y": 1,
+            "rear": "knight",
+            "roles": [
+              "ranger",
+              "knight"
+            ],
+            "seed": 714,
+            "tactic": "assault",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "ranger",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "assault",
+            "target_role": "",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "ranger",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 613,
+            "engine_frame": 677,
+            "type": "result",
+            "won": true
+          },
+          "samples": 614,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 0,
+            "front": "ranger",
+            "front_y": 0,
+            "rear": "knight",
+            "roles": [
+              "ranger",
+              "knight"
+            ],
+            "seed": 714,
+            "tactic": "hunt",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "ranger",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "hunt",
+            "target_role": "ash_scrivener",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "ranger",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 726,
+            "engine_frame": 790,
+            "type": "result",
+            "won": true
+          },
+          "samples": 727,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 0,
+            "front": "ranger",
+            "front_y": 1,
+            "rear": "knight",
+            "roles": [
+              "ranger",
+              "knight"
+            ],
+            "seed": 714,
+            "tactic": "hunt",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "ranger",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "hunt",
+            "target_role": "ash_scrivener",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "ranger",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 711,
+            "engine_frame": 775,
+            "type": "result",
+            "won": true
+          },
+          "samples": 712,
+          "max_redirects": 0,
+          "strict_redirects": []
+        }
+      ],
+      "artifact_id": 15953440140
+    },
+    "court-redirect131-715-mage": {
+      "manifest_sha256": "d37d0928f9c456e7edec1deb67429a9042b9c4a96065b1e1bb690d1dfb8f5149",
+      "archive_sha256": "05cc4f7caa3a4545d192460004fba0212855f4356e05ca99a14b67d3e6ff15b7",
+      "manifest_entries_verified": 10,
+      "comparator_reproduced": true,
+      "cases": [
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 1,
+            "front": "mage",
+            "front_y": 0,
+            "rear": "knight",
+            "roles": [
+              "mage",
+              "knight"
+            ],
+            "seed": 715,
+            "tactic": "assault",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "mage",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "assault",
+            "target_role": "",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "mage",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 577,
+            "engine_frame": 641,
+            "type": "result",
+            "won": true
+          },
+          "samples": 578,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 1,
+            "front": "mage",
+            "front_y": 1,
+            "rear": "knight",
+            "roles": [
+              "mage",
+              "knight"
+            ],
+            "seed": 715,
+            "tactic": "assault",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "mage",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "assault",
+            "target_role": "",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "mage",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 583,
+            "engine_frame": 647,
+            "type": "result",
+            "won": true
+          },
+          "samples": 584,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 1,
+            "front": "mage",
+            "front_y": 0,
+            "rear": "knight",
+            "roles": [
+              "mage",
+              "knight"
+            ],
+            "seed": 715,
+            "tactic": "hunt",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "mage",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "hunt",
+            "target_role": "ash_scrivener",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "mage",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 534,
+            "engine_frame": 598,
+            "type": "result",
+            "won": true
+          },
+          "samples": 535,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 1,
+            "front": "mage",
+            "front_y": 1,
+            "rear": "knight",
+            "roles": [
+              "mage",
+              "knight"
+            ],
+            "seed": 715,
+            "tactic": "hunt",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "mage",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "hunt",
+            "target_role": "ash_scrivener",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "mage",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 615,
+            "engine_frame": 679,
+            "type": "result",
+            "won": true
+          },
+          "samples": 616,
+          "max_redirects": 0,
+          "strict_redirects": []
+        }
+      ],
+      "artifact_id": 15952317787
+    },
+    "court-redirect131-715-ranger": {
+      "manifest_sha256": "988f15a5fa491eddebcb72e69a6e10d465434a1f879b0da1aafb3e38c7c8db09",
+      "archive_sha256": "5647362de0746e1d7ce39f8f68106154237e4f1e4337154198e881ade85c5892",
+      "manifest_entries_verified": 10,
+      "comparator_reproduced": true,
+      "cases": [
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 1,
+            "front": "ranger",
+            "front_y": 0,
+            "rear": "knight",
+            "roles": [
+              "ranger",
+              "knight"
+            ],
+            "seed": 715,
+            "tactic": "assault",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "ranger",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "assault",
+            "target_role": "",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "ranger",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 596,
+            "engine_frame": 660,
+            "type": "result",
+            "won": true
+          },
+          "samples": 597,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 1,
+            "front": "ranger",
+            "front_y": 1,
+            "rear": "knight",
+            "roles": [
+              "ranger",
+              "knight"
+            ],
+            "seed": 715,
+            "tactic": "assault",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "ranger",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "assault",
+            "target_role": "",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "ranger",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 597,
+            "engine_frame": 661,
+            "type": "result",
+            "won": true
+          },
+          "samples": 598,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 1,
+            "front": "ranger",
+            "front_y": 0,
+            "rear": "knight",
+            "roles": [
+              "ranger",
+              "knight"
+            ],
+            "seed": 715,
+            "tactic": "hunt",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "ranger",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "hunt",
+            "target_role": "ash_scrivener",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "ranger",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 685,
+            "engine_frame": 749,
+            "type": "result",
+            "won": true
+          },
+          "samples": 686,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 1,
+            "front": "ranger",
+            "front_y": 1,
+            "rear": "knight",
+            "roles": [
+              "ranger",
+              "knight"
+            ],
+            "seed": 715,
+            "tactic": "hunt",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "ranger",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "hunt",
+            "target_role": "ash_scrivener",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "ranger",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 716,
+            "engine_frame": 780,
+            "type": "result",
+            "won": true
+          },
+          "samples": 717,
+          "max_redirects": 0,
+          "strict_redirects": []
+        }
+      ],
+      "artifact_id": 15953021526
+    },
+    "court-redirect131-716-mage": {
+      "manifest_sha256": "b33a1a3c3f96495b81ee5de8f55ae05cb61b3bfd7f680a4eb36c48bc14dbf1cd",
+      "archive_sha256": "1843bd5fe32a4e1ea95bb959a6989bf4b791782852288eda54dc58dd3557c593",
+      "manifest_entries_verified": 10,
+      "comparator_reproduced": true,
+      "cases": [
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 0,
+            "front": "mage",
+            "front_y": 0,
+            "rear": "knight",
+            "roles": [
+              "mage",
+              "knight"
+            ],
+            "seed": 716,
+            "tactic": "assault",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "mage",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "assault",
+            "target_role": "",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "mage",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 562,
+            "engine_frame": 626,
+            "type": "result",
+            "won": true
+          },
+          "samples": 563,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 0,
+            "front": "mage",
+            "front_y": 1,
+            "rear": "knight",
+            "roles": [
+              "mage",
+              "knight"
+            ],
+            "seed": 716,
+            "tactic": "assault",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "mage",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "assault",
+            "target_role": "",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "mage",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 574,
+            "engine_frame": 638,
+            "type": "result",
+            "won": true
+          },
+          "samples": 575,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 0,
+            "front": "mage",
+            "front_y": 0,
+            "rear": "knight",
+            "roles": [
+              "mage",
+              "knight"
+            ],
+            "seed": 716,
+            "tactic": "hunt",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "mage",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "hunt",
+            "target_role": "ash_scrivener",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "mage",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 572,
+            "engine_frame": 636,
+            "type": "result",
+            "won": true
+          },
+          "samples": 573,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "mage",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 0,
+            "front": "mage",
+            "front_y": 1,
+            "rear": "knight",
+            "roles": [
+              "mage",
+              "knight"
+            ],
+            "seed": 716,
+            "tactic": "hunt",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "mage",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "hunt",
+            "target_role": "ash_scrivener",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "mage",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 623,
+            "engine_frame": 687,
+            "type": "result",
+            "won": true
+          },
+          "samples": 624,
+          "max_redirects": 0,
+          "strict_redirects": []
+        }
+      ],
+      "artifact_id": 15952114934
+    },
+    "court-redirect131-716-ranger": {
+      "manifest_sha256": "7c2f7715262d69aa62b7641eafd7979f627dd2e5a870c2d9e6d8e47f0d51451e",
+      "archive_sha256": "d4767dd056859cf2abc3cf6ff8fed923f09ec6f1c2ba6e8278bfe184073f8a7a",
+      "manifest_entries_verified": 10,
+      "comparator_reproduced": true,
+      "cases": [
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 0,
+            "front": "ranger",
+            "front_y": 0,
+            "rear": "knight",
+            "roles": [
+              "ranger",
+              "knight"
+            ],
+            "seed": 716,
+            "tactic": "assault",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "ranger",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "assault",
+            "target_role": "",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "ranger",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 604,
+            "engine_frame": 668,
+            "type": "result",
+            "won": true
+          },
+          "samples": 605,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 0,
+            "front": "ranger",
+            "front_y": 1,
+            "rear": "knight",
+            "roles": [
+              "ranger",
+              "knight"
+            ],
+            "seed": 716,
+            "tactic": "assault",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "ranger",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "assault",
+            "target_role": "",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "ranger",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 608,
+            "engine_frame": 672,
+            "type": "result",
+            "won": true
+          },
+          "samples": 609,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 0,
+            "front": "ranger",
+            "front_y": 0,
+            "rear": "knight",
+            "roles": [
+              "ranger",
+              "knight"
+            ],
+            "seed": 716,
+            "tactic": "hunt",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "ranger",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "hunt",
+            "target_role": "ash_scrivener",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "ranger",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 726,
+            "engine_frame": 790,
+            "type": "result",
+            "won": true
+          },
+          "samples": 727,
+          "max_redirects": 2,
+          "strict_redirects": [
+            {
+              "frame": 256,
+              "guard_id": 191495145839,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            },
+            {
+              "frame": 256,
+              "guard_id": 192736659866,
+              "old_target_id": 186092882121,
+              "old_target_role": "ranger",
+              "mark_id": 187435059438,
+              "mark_role": "knight",
+              "counter_delta": 2,
+              "prior_phase": "warning"
+            }
+          ]
+        },
+        {
+          "case": {
+            "engine_frame": 4,
+            "fixed_fps": 60,
+            "forced_damage": false,
+            "formation": 0,
+            "front": "ranger",
+            "front_y": 1,
+            "rear": "knight",
+            "roles": [
+              "ranger",
+              "knight"
+            ],
+            "seed": 716,
+            "tactic": "hunt",
+            "type": "case"
+          },
+          "plan": {
+            "engine_frame": 4,
+            "front": "ranger",
+            "front_limit": 12,
+            "front_tactic": "defense",
+            "rear": "knight",
+            "rear_limit": 4,
+            "rear_tactic": "hunt",
+            "target_role": "ash_scrivener",
+            "type": "plan"
+          },
+          "placement": [
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 186092882121,
+              "p": [
+                513,
+                471
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "ranger",
+              "type": "placement"
+            },
+            {
+              "body_radius": 22,
+              "enabled": true,
+              "engine_frame": 4,
+              "id": 187435059438,
+              "p": [
+                458.595001220703,
+                464
+              ],
+              "region": [
+                140,
+                442,
+                395,
+                51
+              ],
+              "role": "knight",
+              "type": "placement"
+            }
+          ],
+          "result": {
+            "elapsed_samples": 706,
+            "engine_frame": 770,
+            "type": "result",
+            "won": true
+          },
+          "samples": 707,
+          "max_redirects": 0,
+          "strict_redirects": []
+        }
+      ],
+      "artifact_id": 15952826695
+    }
+  }
+}

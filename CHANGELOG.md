@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Court redirect 13.1 verified / 13.2 native replay · QA checkpoint · 2026-12-06
+
+- Independently verify all eight headless artifact digests, 80 manifest entries and reports: 32 natural wins, 19,794 sampled snapshots, 48 strict living-target redirects across 24 positive cases, eight negative controls. Both live Bailiffs switch from Mage/Ranger to marked Knight at warning→active f256 without forced gameplay. Persist full ledger; actual native visual confirmation still pending.
+- Stage real native seed-713 positive and negative fixture replays, explicit 60Hz fixed recording clock, original legal preparation, actual draw telemetry, decoded screenshots and stereo mixer. No main mechanic or VFX modification.
+
 ## QA Recording Audio Clock 13.0 verified and integrated / Court redirect 13.1 · QA checkpoint · 2026-12-06
 
 - Verify both native clock jobs, six recordings (5,613 real frames), 42 manifest entries, exact independent comparator replay. Fixed A/A exact all cue rows and stereo WAV despite 220ms stalls, with matched gameplay and cue requests across wall/fixed modes. Court wall/fixed WAV difference retained; no general cross-clock equivalence.
