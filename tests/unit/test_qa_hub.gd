@@ -17,6 +17,7 @@ func test_complete_catalog_search_archive_and_current_travel() -> void:
 	await get_tree().process_frame
 	var entries: Array=hub.get_entries()
 	var live_cards := {}
+	var fixed_court := {}
 	var ids := {}
 	var batch02 := false
 	var batch03 := false
@@ -26,13 +27,25 @@ func test_complete_catalog_search_archive_and_current_travel() -> void:
 		assert_false(ids.has(entry.id),entry.id)
 		ids[entry.id]=true
 		assert_true(ResourceLoader.exists(entry.scene,"PackedScene"),entry.scene)
-		if entry.has("card_id"): live_cards[entry.card_id]=true
+		if entry.has("card_id") and entry.id=="card:"+str(entry.card_id):
+			live_cards[entry.card_id]=true
+		if entry.has("court133"):
+			fixed_court[entry.id]=true
+			assert_eq(entry.card_id,"court_of_the_mute")
+			assert_eq(entry.prep,"card")
 		if entry.scene.ends_with("travel_batch02_playtest.tscn"): batch02=true
 		if entry.scene.ends_with("travel_batch03_playtest.tscn"): batch03=true
 		if entry.get("batch") == 3:
 			batch03_locations += 1
 			batch03_outcomes += int(entry.case_count)
-	assert_eq(live_cards.size(),RunState.CARD_PATHS.size())
+	var actual_ids: Array=live_cards.keys()
+	var expected_ids: Array=RunState.CARD_PATHS.keys()
+	actual_ids.sort()
+	expected_ids.sort()
+	assert_eq(actual_ids,expected_ids,"Canonical Act I cards exactly match the registry")
+	var fixed_ids: Array=fixed_court.keys()
+	fixed_ids.sort()
+	assert_eq(fixed_ids,["court133:negative","court133:positive"],"Fixed Court routes are distinct from canonical authored cards")
 	assert_true(batch02)
 	assert_true(batch03)
 	assert_eq(batch03_locations, 10)

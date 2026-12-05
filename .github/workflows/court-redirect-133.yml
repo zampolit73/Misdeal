@@ -10,6 +10,8 @@ on:
       - 'scripts/dev/qa_hub_session.gd'
       - 'scripts/dev/court_redirect133_fixture.gd'
       - 'scripts/dev/court_redirect133_smoke.gd'
+      - 'scripts/dev/qa_hub_routes_smoke.gd'
+      - 'tests/unit/test_qa_hub.gd'
       - 'scripts/battle/court_verdict.gd'
       - 'scripts/battle/battle.gd'
       - 'scripts/battle/unit.gd'

@@ -124,7 +124,9 @@ func _run() -> void:
 	if not navigation_only and not act1_only:
 		_check(offers==46 and cards==46 and battles==22 and films==63, "all 46 II offers/cards, 22 battles, 63 films")
 	if not navigation_only:
-		var act1_cards := 0
+		# Count canonical authored cards by stable ID, not the number of QA routes that reuse a card.
+		var act1_cards := {}
+		var court_replays := {}
 		var act1_travel := 0
 		var trio := {"roles":["knight","ranger","mage"],"gold":200,"upgrades":true}
 		for entry: Dictionary in entries:
@@ -185,6 +187,15 @@ func _run() -> void:
 					await process_frame
 					_check(preview.showing_candidate and scene.battle_backdrop.texture == preview.candidate, "G reopens B")
 					_check(SAVE.new().snapshot(state).state == before, "Lab A/B does not mutate RunState")
+			elif entry.has("court133"):
+				# These two real routes deliberately re-use the ordinary Court card.
+				await process_frame
+				var fixture := scene.get_node_or_null("CourtRedirect133Fixture")
+				_check(state.active_card_id=="court_of_the_mute" and is_instance_valid(fixture),"Court fixed replay mounted "+entry.id)
+				if is_instance_valid(fixture):
+					_check(fixture.case_id==entry.court133 and scene.combat_plan_controller.editable() and not scene.combat_started,"Court real fixed pre-fight "+entry.id)
+				_check(not court_replays.has(entry.id),"unique fixed replay "+entry.id)
+				court_replays[entry.id]=true
 			elif entry.prep=="card":
 				_check(state.active_card_id==entry.card_id,"Act I active card "+entry.card_id)
 				if entry.card_id == "defiled_laboratory":
@@ -203,7 +214,9 @@ func _run() -> void:
 					_check(launch.variant == "empty_kept" and state.get_event_outcome("moon_seal") == "kept" and state.get_available_artifact_ids().is_empty(), "Echo QA variant prepares actual isolated state")
 					var art := load("res://scripts/ui/approved_event_choice_art.gd") as Script
 					_check(scene.choice_art_a.texture == art.get_contextual_action_texture("echo_crypt", "empty_kept"), "Echo QA uses actual empty-kept contextual art")
-				act1_cards+=1
+				if entry.id=="card:"+str(entry.card_id):
+					_check(not act1_cards.has(entry.card_id),"unique canonical Act I card "+entry.card_id)
+					act1_cards[entry.card_id]=true
 			elif entry.has("variants"):
 				_check(scene.local_case==launch.variant and scene.view.available,"Act I exact last outcome "+entry.id)
 				act1_travel+=1
@@ -217,8 +230,15 @@ func _run() -> void:
 			if not is_instance_valid(hub):
 				quit(1)
 				return
-		_check(act1_cards==state.CARD_PATHS.size(),"all Act I cards")
-		print("QA_HUB_ACT1: %d live cards, %d Travel routes" % [act1_cards,act1_travel])
+		var actual_ids: Array=act1_cards.keys()
+		var expected_ids: Array=state.CARD_PATHS.keys()
+		actual_ids.sort()
+		expected_ids.sort()
+		_check(actual_ids==expected_ids,"all canonical Act I cards, exact registry IDs")
+		var replay_ids: Array=court_replays.keys()
+		replay_ids.sort()
+		_check(replay_ids==["court133:negative","court133:positive"],"both distinct Court replay routes")
+		print("QA_HUB_ACT1: %d live cards, %d Travel routes, %d fixed Court replays" % [act1_cards.size(),act1_travel,court_replays.size()])
 	# Actual UI selection, variants and next/replay/return.
 	hub._open_act("АКТ II")
 	hub._open_group("TRAVEL")

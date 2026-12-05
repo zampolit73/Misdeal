@@ -1,0 +1,181 @@
+{
+  "schema": "misdeal-court-seal134-verified-v1",
+  "date": "2026-12-06",
+  "source_branch": "qa/court-seal-134",
+  "source_revision": "e95cd0912524898df158aab10e6392e2243bcfa9",
+  "source_tree": "04f99f2e23e001258a6bb4e37fe636b3db7815d1",
+  "ci_run": 47570090214,
+  "conclusion": "3/3 success",
+  "verified_archives": 3,
+  "manifest_entries_verified": 66,
+  "native_recordings": 4,
+  "native_frames": 2628,
+  "original_rows_per_side": 9692,
+  "pose_rows_per_side": 7092,
+  "cue_rows_per_side": 143,
+  "retained_132_rows_per_side": 2600,
+  "retained_132_pcm_equal": true,
+  "seal_frames_per_side": 472,
+  "baseline_overlap_frames": 472,
+  "candidate_overlap_frames": 0,
+  "hub_checks": 27,
+  "hub_failures": 0,
+  "scope": "Exact 12.7 compact slot isolated in QA; all native logical/draw strict redirects, negative control, matched animation/cues/PCM; warning tether excluded from body overlap gate. Manual 1x approval required. No main effect promotion.",
+  "review": {
+    "path": "docs/qa/anti_slop_combat_audio/court_seal134_positive_review.png",
+    "sha256": "0d04ef0b28f9816511562a43c071eb4d55222e537ec47944c6df39a242b86792",
+    "git_blob": "0af6beb28f728ffc1daf07060db32df8b4be6c3d",
+    "crop": [
+      442,
+      415,
+      937,
+      665
+    ],
+    "source": "Positive f171 warning/f255 active, original and compact native unscaled PNG crops; labels only outside cropped source pixels."
+  },
+  "artifacts": {
+    "court-seal134-hub": {
+      "archive_sha256": "a3af8c6316a03781b57fe291954a22251c60010d5c27e0b5939700dad2e5fa85",
+      "manifest_sha256": "7d8b2bcfafb3a2b4c8c12047217b2df8da59c449599a98a1c5b69aeabaf6b796",
+      "manifest_entries_verified": 2,
+      "checks": 27,
+      "failures": 0,
+      "artifact_id": 15953816280
+    },
+    "court-seal134-negative": {
+      "archive_sha256": "53dd43785a65ddcb1667c973c96f1d4d773f47b86cbca8209c8ffeadd8b555d4",
+      "manifest_sha256": "97808a66d0a6e770d678402c6224307e2a60d7b8d7a06001a82d6f9c49cd24bd",
+      "manifest_entries_verified": 32,
+      "comparator_reproduced": true,
+      "retained_132_rows": 1361,
+      "retained_132_hash": "737cb0694a07d2bed7bc532c94bd996826e33d891f658da662245be2a1dd4e56",
+      "retained_132_pcm_equal": true,
+      "comparison": {
+        "schema": "misdeal-court-seal134-native-v1",
+        "case": "negative",
+        "native_frames_per_side": 687,
+        "original_rows_per_side": 5087,
+        "pose_rows_per_side": 3726,
+        "cue_rows_per_side": 73,
+        "strict_rendered_transitions": 0,
+        "normalized_nonvfx_sha256": "26436d9bf253f385c58cc0769695c26dc991c823833935a43cd6806fccf76b5e",
+        "pcm_sha256": "5ae553c2f6d49accca70363b8fa3452a6c84fb73cfe68fe3e12e036c6812abae",
+        "baseline": {
+          "draw_frames": 235,
+          "phases": {
+            "warning": 84,
+            "active": 151
+          },
+          "overlap_frames": 235,
+          "overlap_rects": {
+            "hp": 235,
+            "name": 0,
+            "float": 0
+          },
+          "cleanup_frames": [
+            406
+          ]
+        },
+        "candidate": {
+          "draw_frames": 235,
+          "phases": {
+            "warning": 84,
+            "active": 151
+          },
+          "overlap_frames": 0,
+          "overlap_rects": {
+            "hp": 0,
+            "name": 0,
+            "float": 0
+          },
+          "cleanup_frames": [
+            406
+          ]
+        }
+      },
+      "mode_manifests": {
+        "baseline": "8a1f8ac4b4efdbd1be67e88764668561cf20dfa81f4c27549058b4c7b7e76b60",
+        "candidate": "272f0d2df59a390eef0412119b31ef2d6ed1fa72ff5ea6ed2e064374b470fc8a"
+      },
+      "artifact_id": 15954341064
+    },
+    "court-seal134-positive": {
+      "archive_sha256": "31614f47486578f7f4764988de1694075828da2662ade5d5ccb9f613ed1bae67",
+      "manifest_sha256": "44934a72cc12e5031f0ed350d9eaebf793dacd5dc0b5bca8e486fcf70cb68c86",
+      "manifest_entries_verified": 32,
+      "comparator_reproduced": true,
+      "retained_132_rows": 1239,
+      "retained_132_hash": "39c8b92828a2bf442f236fffc201644b1b90fb3ace8291f8d44601fd7ff22760",
+      "retained_132_pcm_equal": true,
+      "comparison": {
+        "schema": "misdeal-court-seal134-native-v1",
+        "case": "positive",
+        "native_frames_per_side": 627,
+        "original_rows_per_side": 4605,
+        "pose_rows_per_side": 3366,
+        "cue_rows_per_side": 70,
+        "strict_rendered_transitions": 2,
+        "normalized_nonvfx_sha256": "31114933fe02b2eddffa2d79992f21f8d524e068baf7e6519fca333b415818bf",
+        "pcm_sha256": "869620d5aeda0f0e355cf17cd81751f1b1ccf7facc6c8b728915b9dcac6e677d",
+        "baseline": {
+          "draw_frames": 237,
+          "phases": {
+            "warning": 86,
+            "active": 151
+          },
+          "overlap_frames": 237,
+          "overlap_rects": {
+            "hp": 260,
+            "name": 0,
+            "float": 0
+          },
+          "cleanup_frames": [
+            406,
+            625
+          ]
+        },
+        "candidate": {
+          "draw_frames": 237,
+          "phases": {
+            "warning": 86,
+            "active": 151
+          },
+          "overlap_frames": 0,
+          "overlap_rects": {
+            "hp": 0,
+            "name": 0,
+            "float": 0
+          },
+          "cleanup_frames": [
+            406,
+            625
+          ]
+        }
+      },
+      "mode_manifests": {
+        "baseline": "efbbf46ae6da8f6b3c474d4041a82370de158461beca60b9e0a2b262c5903d40",
+        "candidate": "cfd54ec9584c632698500a62c25abd8a0d56f6d9f714ba05d1326b86c6311f68"
+      },
+      "artifact_id": 15953498888
+    }
+  },
+  "main_133_regression": {
+    "revision": "c278000b207b02df0acdab8272a8e737fc3c3410",
+    "focused": {
+      "run_id": 47569779911,
+      "artifact_id": 15954130474,
+      "archive_sha256": "42ad23e54e2ae38160fcdb2cfd8e5824cb2d1793b0e0e81f1a6a36e3f898e9be",
+      "manifest_sha256": "8dc9ff5e5d92fcc74a561ec004c3696e09410ba6520373451dc853e4357baa49",
+      "checks": 58,
+      "failures": 0
+    },
+    "smart": {
+      "run_id": 47569779881,
+      "job_id": 145829696698,
+      "conclusion": "failure",
+      "log": "QA_HUB_DIRECT_START_PASS: session ready; launch enabled; 433 routes / QA_HUB_ACT1: 48 live cards, 29 Travel routes / QA_HUB_ROUTES: 1482/1483 checks",
+      "failed_assertion": "all Act I cards",
+      "root_cause": "Canonical count included two fixed Court replays that reuse the same card_id; 46 -> 48. Fix canonical exact registry IDs and dedicated actual replay assertions, do not remove fixtures or relax required coverage."
+    }
+  }
+}

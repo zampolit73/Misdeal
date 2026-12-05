@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Court seal 13.4 verified / QA catalog counting fix 13.5 · 2026-12-06
+
+- Verify isolated two native A/B pairs (2,628 frames, 9,692 normalized rows/side, 7,092 poses, exact cue/PCM), 472 original overlaps vs zero compact, both strict cases unchanged, 27 actual F6 A/B checks. Exact retained 13.2 trace and PCM match. Save digest ledger and unscaled real frame crop comparison; no live VFX change or approval.
+- Main 13.3 focused replay 58/58 verified. Broad QA failed 1482/1483 because two fixed Court replays were counted as authored cards (48 vs 46). Correct route and GUT checks to require exact canonical registry keys and independently require both fixed real routes/preparation; expand focused trigger for tests. Main QA rerun pending. No runtime change.
+
 ## Court fixed F6 replay 13.3 · QA-only integration · 2026-12-06
 
 - Verify original 58-check actual F6 smoke, positive two strict live-to-live redirects and negative zero, both wins, exact placement/plans, F9/F10 and ordinary options restored. Archive evidence digest. Integrate five identical tested QA scripts, mark focused CI on relevant main paths, and document `court133` search. No production gameplay or VFX changes; main QA rerun pending.
