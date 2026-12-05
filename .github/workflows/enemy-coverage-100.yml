@@ -1,0 +1,80 @@
+name: Enemy 10.0 natural encounter coverage
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['qa/enemy-coverage-100']
+    paths:
+      - '.github/workflows/enemy-coverage-100.yml'
+      - 'scripts/dev/natural_combat_av_capture.gd'
+      - 'scripts/ci/verify_natural_combat_av.py'
+      - 'scripts/battle/unit.gd'
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - route: crossing_solo
+            variant: enemy97_coverage100
+          - route: lantern_solo
+            variant: enemy97_coverage100
+          - route: court_solo
+            variant: enemy97_coverage100
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and prepare native video tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/natural-av"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg
+          fi
+          timeout 300s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Record natural fight with actual framebuffer and mixer
+        shell: bash
+        env:
+          ROUTE: ${{ matrix.route }}
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/natural-av"
+          export XDG_DATA_HOME="$RUNNER_TEMP/isolated-av-profile"
+          mkdir -p "$XDG_DATA_HOME"
+          timeout 720s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
+            env LIBGL_ALWAYS_SOFTWARE=1 /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
+            --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy \
+            --write-movie "$dest/native.avi" --fixed-fps 60 \
+            --script res://scripts/dev/natural_combat_av_capture.gd -- "$dest" "$ROUTE" "$VARIANT" 2>&1 | tee "$dest/capture.log"
+          grep -Fq "NATURAL_AV_PASS $ROUTE" "$dest/capture.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|Shader compilation failed|NATURAL_AV_FAIL' "$dest/capture.log"; then exit 1; fi
+          ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:v:0 -map 0:a:0 \
+            -c:v libx264 -threads 2 -preset fast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$dest/motion.mp4"
+          ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:a:0 -c:a pcm_s16le "$dest/mixer.wav"
+          python3 scripts/ci/verify_natural_combat_av.py "$dest" "$ROUTE" "$VARIANT"
+          sha256sum "$dest/native.avi" > "$dest/native_source.sha256"
+          (cd "$dest" && sha256sum motion.mp4 mixer.wav events.jsonl report.json revision.txt > evidence.sha256)
+      - name: Upload per-route video, original PCM and telemetry
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: natural-combat-av-${{ matrix.route }}-${{ matrix.variant }}
+          path: |
+            ${{ runner.temp }}/natural-av/
+            !${{ runner.temp }}/natural-av/native.avi
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

@@ -186,6 +186,39 @@ if variant == "enemy97_homunculus_live":
     assert lab and {k:max(r[k] for r in lab) for k in ("warnings","pulses","spills")} == {"warnings":2,"pulses":6,"spills":2}
     assert not any(r["facing_left"] != (r["dx"] < 0) for r in walk)
     assert not any(r["type"] == "cue" and r["disposition"] in ("unknown","missing_stream") for r in rows)
+# Exploratory coverage does not assert a strike or ability that was never observed.
+coverage100 = {}
+if variant == "enemy97_coverage100":
+    route = sys.argv[2]
+    targets = {
+        "crossing_solo":("drowned_ferryman","drowned_hand"),
+        "lantern_solo":("extinguished_guide","lantern_bearer","road_sentinel","oil_acolyte","lantern_archer"),
+        "court_solo":("mute_magistrate","ash_scrivener","bone_bailiff"),
+    }[route]
+    for role in targets:
+        art = [p for p in rows if p["type"] == "pose" and p["team"] == 1 and p["role"] == role]
+        assert art, ("expected encounter actor absent",role)
+        strikes = [r for r in contacts if r["role"] == role]
+        coverage100[role] = {
+            "actors":len({p["id"] for p in art}),
+            "polished":all(p["polished"] for p in art),
+            "natural_attacks":len(strikes),"contact_poses":strikes,
+            "source_cels":{state:sorted({p["displayed_cel"] for p in art if p["displayed_anim"]==state and p["visible"]})
+                           for state in ("idle","walk","attack","hit","death")},
+            "reverse_walk_samples":sum(p["role"]==role and p["facing_left"] != (p["dx"] < 0) for p in walk),
+        }
+    kind, fields = {
+        "crossing_solo":("crossing",("warnings","surges","units_pushed","slow_resets")),
+        "lantern_solo":("lantern",("buffed_enemy_count",)),
+        "court_solo":("court",("warnings","verdicts","interrupted","bailiff_redirects")),
+    }[route]
+    observations = [r for r in rows if r["type"]=="special" and r["kind"]==kind]
+    assert observations and any(r["running"] for r in observations), ("controller did not run",kind)
+    coverage100["special_controller"] = {"kind":kind,"phases":sorted({r["phase"] for r in observations}),
+        "max_counters":{k:max(r[k] for r in observations) for k in fields}}
+    # Real surge pushes and overlap must be reviewed in the movie; neither
+    # missing natural attacks nor reverse samples are silently called fixed.
+    assert not any(r["type"]=="cue" and r["disposition"] in ("unknown","missing_stream") for r in rows)
 # Existing four-route regression remains strict. Expanded scenarios may
 # naturally kill an actor before its first attack; retain that as a coverage
 # gap instead of forcing damage or pretending its animation was exercised.
@@ -237,6 +270,7 @@ def verify_hit_recovery(rows, route):
 hit_recovery = verify_hit_recovery(rows, sys.argv[2]) if variant in ("enemy_sync","enemy96_live","enemy97_live","enemy97_homunculus_live") else {}
 report = {
     "hit_recovery":hit_recovery,
+    "exploratory_coverage100":coverage100,
     "variant":variant, "attack_contact_poses":contacts,
     "route":sys.argv[2], "revision":(out/"revision.txt").read_text().strip(),
     "result":result[0], "summary":summary[0], "records":dict(counts),
