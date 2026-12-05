@@ -11,21 +11,21 @@ EXPECTED = {
     "shepherd_duo_rear": {
         "gameplay_sha256": "2e7ea49017028da87b7ba326d98e86609a4fbc998840a6a9fa632eca3631c05f",
         "full_trace_sha256": "7b555cf68fae1f1ffffb6d8f3ad9e8fb359491753ad4a04faa9400c22f458711",
-        "frames": "1195",
+        "frames": 1195,
         "eligible_frames": 42,
         "eligible_lamb_samples": 42
     },
     "shepherd_knight_rear_bottom": {
         "gameplay_sha256": "44aa6db5da9de50e2d2007a6fc316570e78a96ff7e579af852024ef940694c0d",
         "full_trace_sha256": "bb2a262441c6f8a089d645bc2f1e3e880e0dd70a9458ed471d8f838894ffd169",
-        "frames": "1318",
+        "frames": 1318,
         "eligible_frames": 75,
         "eligible_lamb_samples": 92
     },
     "shepherd_knight_rear_top": {
         "gameplay_sha256": "6a30999e0470d9b1541fa57d57f1a47a1b8bacde2d50ad885a49b8dfbae1f350",
         "full_trace_sha256": "898090435f636bfd7bed62c3e959270b274e348c6c62fc5360a1bd9c0ffcd1c9",
-        "frames": "1339",
+        "frames": 1339,
         "eligible_frames": 75,
         "eligible_lamb_samples": 100
     }
