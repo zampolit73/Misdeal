@@ -3,6 +3,9 @@ extends Node
 # Opt-in diagnostic observer; no output or allocation in ordinary play.
 signal diagnostic_cue(event_name: String, role: String, family: String, disposition: String, voice_index: int, displaced_priority: int)
 
+# 12.9 instrumentation is branch-only; normal scenes do not set the clock metadata.
+signal diagnostic_clock129(event_name: String, role: String, family: String, sample: Dictionary)
+
 const VOICE_COUNT := 6
 const PALETTE := "res://assets/audio/combat/v2/"
 const HOTFIX_PALETTE := "res://assets/audio/combat/hotfix/"
@@ -95,8 +98,21 @@ func play_event(event_name: String, role: String = "") -> void:
 		_trace_cue(event_name, role, family, "unknown")
 		return
 	var settings: Array = CUES[family]
-	var now := Time.get_ticks_msec()
-	if now - int(_last_played_ms.get(family, -100000)) < int(settings[1]):
+	var wall_ms := Time.get_ticks_msec()
+	var now := wall_ms
+	# Movie Maker only: the recorder opts in at its known 60 Hz, never F5.
+	var fps := int(get_meta("qa_audio_clock129_fps", 0))
+	if fps > 0:
+		now = floori(float(Engine.get_process_frames()) * 1000.0 / float(fps))
+	var previous := int(_last_played_ms.get(family, -100000))
+	var minimum := int(settings[1])
+	var throttled := now - previous < minimum
+	if diagnostic_clock129.has_connections():
+		diagnostic_clock129.emit(event_name, role, family, {
+			"wall_ms":wall_ms,"clock_ms":now,"previous_ms":previous,
+			"minimum_ms":minimum,"elapsed_ms":now-previous,
+			"throttled":throttled,"fps":fps})
+	if throttled:
 		_trace_cue(event_name, role, family, "throttled")
 		return
 	var key := "bow_b" if family == "attack_ranged" and _ranged_accepted % 2 == 1 else family
@@ -175,3 +191,4 @@ func _get_pitch_scale(family: String, role: String) -> float:
 	elif family in ["creature_attack", "gart_attack"]:
 		base = 0.86
 	return base * _pitch_rng.randf_range(0.96, 1.04)
+
