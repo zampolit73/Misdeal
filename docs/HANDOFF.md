@@ -1,5 +1,13 @@
 # Misdeal — next session
 
+## Enemy Animation 9.9 — Homunculus native-reviewed contact promoted (2026-12-05)
+
+[Pair 47497591954](https://github.com/zampolit73/Misdeal/actions/runs/47497591954) at `f317cbd` PASS. Downloaded archive 15923700339, verified published SHA-256 and all 11 manifest entries; reran comparator on actual native traces. 974 frames per side (60fps), 4,920 exact ordered gameplay rows, byte-identical raw PCM, 104 changed display samples exclusively Homunculus. Both natural victories with 12 attacks and 13 damage events, all 3 Homunculus strikes at engine frames 300/384/430 move from cel 0 to 3; eight Knight strikes and one Alchemist strike unchanged. All original idle/walk/hit/death cels observed, no reverse walk or missing sound stream. Lab actual controller unchanged 2 warnings/6 pulses/2 spills. Reviewed 42 native fixed-scale crops around those three contacts: green arc formerly ~12 frames late, now appears at contact, then low extension/return, no post-contact prep replay; one death interruption and partial overlap with lab effects remain authentic. Movie offset approximate, exact state established by post-draw telemetry. No claim of literal claw overlap or human normal-speed play/listening. [Ledger](qa/anti_slop_combat_audio/enemy99_47497591954.json).
+
+Promote exact Homunculus table row only, ordinary polished source guard retained, no QA metadata. Add 13th native route `lab_solo` with exact 3 strikes, complete existing lifecycle and all eight Knight + one Alchemist contact checks, special counters and no post-contact windup replay. New live gate replay accepted archived candidate, rejected archived baseline; Python compilation and diff check PASS. Retain prior twelve unchanged routes; integrated main native and Smart QA now pending. 20/35 individual enemy contact mappings promoted (not overall motion quality). Next inspect remaining role attacks in natural fixtures and actual whistle/rush/expiry, puppet master-death break coverage, without forcing gameplay events. Human F5/F6 normal-speed and distribution rights remain open.
+
+Prior checkpoints below are historical.
+
 ## Enemy Animation 9.9 — Homunculus candidate staged (2026-12-05)
 
 Main `3a24ab6` [Smart QA 47488972789](https://github.com/zampolit73/Misdeal/actions/runs/47488972789) and [12 native routes 47488972784](https://github.com/zampolit73/Misdeal/actions/runs/47488972784) completed success, including live B late-HIT continuity gate. This is the Actions status, not a fresh download/review of all 12 artifacts.

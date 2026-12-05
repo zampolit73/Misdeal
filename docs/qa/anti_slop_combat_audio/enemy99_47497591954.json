@@ -1,0 +1,232 @@
+{
+  "run_id": 47497591954,
+  "artifact_id": 15923700339,
+  "revision": "f317cbd12c19d1edb31014866e76efc585bc0301",
+  "archive_sha256": "8841ca098f1dd173b29512edb9df5b9c72388264f5c149eb428283616da71d98",
+  "manifest_entries_verified": 11,
+  "recomputed_comparison": {
+    "changed_display_samples": {
+      "unstable_homunculus": 104
+    },
+    "route": "lab_solo",
+    "revision": "f317cbd12c19d1edb31014866e76efc585bc0301",
+    "gameplay_equal": true,
+    "gameplay_rows": [
+      4920,
+      4920
+    ],
+    "pcm_equal": true,
+    "roles": {
+      "unstable_homunculus": {
+        "baseline": {
+          "actors": 2,
+          "polished": true,
+          "attack_samples": [
+            {
+              "frame": 300,
+              "id": 189632874741,
+              "displayed_anim": "attack",
+              "displayed_cel": 0,
+              "state": "attack"
+            },
+            {
+              "frame": 384,
+              "id": 189632874741,
+              "displayed_anim": "attack",
+              "displayed_cel": 0,
+              "state": "attack"
+            },
+            {
+              "frame": 430,
+              "id": 190857611547,
+              "displayed_anim": "attack",
+              "displayed_cel": 0,
+              "state": "attack"
+            }
+          ],
+          "heal_events": [],
+          "states": {
+            "idle": {
+              "samples": 300,
+              "source_cels": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "walk": {
+              "samples": 479,
+              "source_cels": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "attack": {
+              "samples": 62,
+              "source_cels": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "hit": {
+              "samples": 60,
+              "source_cels": [
+                0,
+                1,
+                2
+              ]
+            },
+            "death": {
+              "samples": 1035,
+              "source_cels": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "meaningful_walk_samples": 445,
+          "reverse_walk_samples": 0
+        },
+        "candidate": {
+          "actors": 2,
+          "polished": true,
+          "attack_samples": [
+            {
+              "frame": 300,
+              "id": 189632874741,
+              "displayed_anim": "attack",
+              "displayed_cel": 3,
+              "state": "attack"
+            },
+            {
+              "frame": 384,
+              "id": 189632874741,
+              "displayed_anim": "attack",
+              "displayed_cel": 3,
+              "state": "attack"
+            },
+            {
+              "frame": 430,
+              "id": 190857611547,
+              "displayed_anim": "attack",
+              "displayed_cel": 3,
+              "state": "attack"
+            }
+          ],
+          "heal_events": [],
+          "states": {
+            "idle": {
+              "samples": 291,
+              "source_cels": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "walk": {
+              "samples": 464,
+              "source_cels": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "attack": {
+              "samples": 86,
+              "source_cels": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "hit": {
+              "samples": 60,
+              "source_cels": [
+                0,
+                1,
+                2
+              ]
+            },
+            "death": {
+              "samples": 1035,
+              "source_cels": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "meaningful_walk_samples": 445,
+          "reverse_walk_samples": 0
+        }
+      }
+    },
+    "special_coverage": {
+      "enemy97_homunculus_baseline": {
+        "warnings": 2,
+        "pulses": 6,
+        "spills": 2
+      },
+      "enemy97_homunculus_candidate": {
+        "warnings": 2,
+        "pulses": 6,
+        "spills": 2
+      }
+    },
+    "issues": [],
+    "limits": "Native paired source-pose coverage, not literal painted foot/weapon contact, complete lifecycle, or human acceptance. Heal rows observe actual positive healing only. PCM wall-time limiter may vary."
+  },
+  "source_blob_sha": "723a9203fdee0acb9ec3328ecd0e62ca906602ff",
+  "native_frames_per_side": 974,
+  "pcm_sha256": "73360319dd08d60518733f7cd092a07643500cec247c4ec4cd770444c2948cab",
+  "visual_review": {
+    "engine_frame_neighborhoods": [
+      300,
+      384,
+      430
+    ],
+    "offsets": [
+      -6,
+      -2,
+      0,
+      4,
+      8,
+      12,
+      16
+    ],
+    "crop": [
+      570,
+      365,
+      190,
+      145
+    ],
+    "finding": "Green claw sweep moves from approximately contact+12 to contact; follow-through then low stance, death interruption preserved; third attack partly overlaps lab warning/death effects. Frame-to-engine alignment approximate, post-draw telemetry authoritative."
+  },
+  "live_gate_replay": {
+    "candidate": "PASS",
+    "baseline": "REJECTED"
+  },
+  "human_normal_speed_acceptance": "NOT RUN"
+}

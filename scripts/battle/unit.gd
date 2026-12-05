@@ -952,6 +952,7 @@ func _live_boss_contact_sync() -> bool:
 # Keep gameplay timers and every unreviewed atlas unchanged.
 # The special ability controllers retain their own authority.
 const ENEMY_CONTACT_POSES := {
+	"unstable_homunculus": {"prep":[1,2],"contact":3,"recovery":[[0.06,3],[0.145,4],[0.24,5]]},
 	"bone_shepherd": {"prep":[1,2],"contact":3,"recovery":[[0.10,3],[0.21,5]]},
 	"ossuary_lamb": {"prep":[0,1],"contact":3,"recovery":[[0.065,3],[0.145,4],[0.22,5]]},
 	"plague_alchemist": {"prep":[1,2],"contact":4,"recovery":[[0.095,4],[0.22,5]]},

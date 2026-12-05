@@ -100,7 +100,7 @@ if variant == "enemy_sync":
     reviewed = {"skeleton":3,"bone_thrall":4,"grave_bellkeeper":3,"bone_archer":4,"royal_deserter_shield":3,
                 "crypt_guard":3,"pallbearer":3,"funeral_priest":3,"road_cleaver":3,"road_spearman":3,
                 "bone_shepherd":3,"ossuary_lamb":3,"plague_alchemist":4,
-                "threadbare_puppeteer":5,"bone_marionette":5,"road_field_medic":3}
+                "threadbare_puppeteer":5,"bone_marionette":5,"road_field_medic":3,"unstable_homunculus":3}
     for r in contacts:
         if r["role"] in reviewed:
             assert r["anim"] == "attack" and r["cel"] == reviewed[r["role"]], r
@@ -155,6 +155,37 @@ if variant == "enemy97_live":
         assert len(heals)==1 and abs(heals[0]["amount"]-14.76)<0.01,heals
     assert not any(r["facing_left"] != (r["dx"] < 0) for r in walk)
     assert not any(r["type"] == "cue" and r["disposition"] in ("unknown","missing_stream") for r in rows)
+if variant == "enemy97_homunculus_live":
+    assert sys.argv[2] == "lab_solo"
+    assert result[0]["won"] and int(native["frames"]) == 974, (result, native)
+    target = "unstable_homunculus"
+    expected_contact = 3
+    selected = [r for r in contacts if r["role"] == target]
+    assert [r["frame"] for r in selected] == [300,384,430] and all(r["anim"] == "attack" and r["cel"] == expected_contact for r in selected), selected
+    assert len(knight) == 8 and all(r["anim"] == "attack" and r["cel"] == 3 for r in knight), knight
+    assert summary[0]["attack_count"] == 12 and summary[0]["damage_count"] == 13, summary
+    alchemist = [r for r in contacts if r["role"] == "plague_alchemist"]
+    assert len(alchemist) == 1 and alchemist[0]["anim"] == "attack" and alchemist[0]["cel"] == 4, alchemist
+    art = [r for r in rows if r["type"] == "pose" and r["role"] == target and r["team"] == 1 and r["visible"]]
+    assert art and all(r["polished"] for r in art), target
+    for anim, num in (("idle",4),("walk",6),("hit",3),("death",6)):
+        assert set(range(num)) <= {p["displayed_cel"] for p in art if p["displayed_anim"] == anim}, (target,anim)
+    assert {p["displayed_cel"] for p in art if p["displayed_anim"] == "attack"} == {1,2,3,4,5}
+    # The display state may briefly be idle during recovery. No preparation
+    # drawing may reappear while the actual attack one-shot is still active.
+    for strike in [r for r in rows if r["type"] == "attack" and r["actor"]["role"] == target]:
+        uid, frame = strike["actor"]["id"], strike["engine_frame"]
+        recovery = []
+        for p in (p for p in art if p["id"] == uid and p["engine_frame"] >= frame):
+            if p["anim"] != "attack":
+                break
+            recovery.append((p["displayed_anim"],p["displayed_cel"]))
+        assert recovery and recovery[0] == ("attack",3), recovery
+        assert all(p in (("attack",3),("attack",4),("attack",5),("idle",0)) for p in recovery), recovery
+    lab = [r for r in rows if r["type"] == "special" and r["kind"] == "laboratory"]
+    assert lab and {k:max(r[k] for r in lab) for k in ("warnings","pulses","spills")} == {"warnings":2,"pulses":6,"spills":2}
+    assert not any(r["facing_left"] != (r["dx"] < 0) for r in walk)
+    assert not any(r["type"] == "cue" and r["disposition"] in ("unknown","missing_stream") for r in rows)
 # Existing four-route regression remains strict. Expanded scenarios may
 # naturally kill an actor before its first attack; retain that as a coverage
 # gap instead of forcing damage or pretending its animation was exercised.
@@ -203,7 +234,7 @@ def verify_hit_recovery(rows, route):
             assert set(range(num)) <= {p["displayed_cel"] for p in art if p["displayed_anim"] == anim}, (role, anim)
     return {"moving_recovery_samples":dict(recovered), "recoil_replays":replays}
 
-hit_recovery = verify_hit_recovery(rows, sys.argv[2]) if variant in ("enemy_sync","enemy96_live","enemy97_live") else {}
+hit_recovery = verify_hit_recovery(rows, sys.argv[2]) if variant in ("enemy_sync","enemy96_live","enemy97_live","enemy97_homunculus_live") else {}
 report = {
     "hit_recovery":hit_recovery,
     "variant":variant, "attack_contact_poses":contacts,

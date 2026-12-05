@@ -45,6 +45,8 @@ jobs:
             variant: enemy97_live
           - route: medic_solo
             variant: enemy97_live
+          - route: lab_solo
+            variant: enemy97_homunculus_live
     steps:
       - uses: actions/checkout@v4
       - name: Install checksum-verified Godot

@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Enemy Animation 9.9 · live promotion · 2026-12-05
+
+- Promote native-reviewed Homunculus source attack contact (3/3 natural strikes), preserve 4,920 gameplay rows, original PCM and laboratory hazard counters. Add a thirteenth natural regression, including no post-contact preparation replay. No art, stats, rules or audio changed. Integrated native confirmation pending.
+
 ## Enemy Animation 9.9 · QA checkpoint · 2026-12-05
 
 - Confirm integrated 9.8 B Smart QA and all twelve native jobs green. Stage a Homunculus-only source contact mapping in isolated paired solo Lab QA; require three natural strike contacts and exact state/PCM and laboratory counters before promotion. Main documentation only; no runtime or art changes.

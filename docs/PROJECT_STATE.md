@@ -4,6 +4,8 @@ Earlier runtime baseline on 3 December 2026: [`09cf79f`](https://github.com/zamp
 
 **Latest 9.9 checkpoint:** 9.8 B integrated Smart QA and all twelve native route jobs completed successfully on `3a24ab6`. Homunculus source contact candidate isolated in [QA branch](https://github.com/zampolit73/Misdeal/tree/qa/enemy-homunculus-99); paired native run pending, live remains 19/35 contact-corrected. No new runtime or art on main. See [Handoff](HANDOFF.md).
 
+**9.9 live promotion:** 3/3 native Homunculus contact corrections, 4,920 identical ordered gameplay rows, 104 target-only display changes, identical PCM and unchanged lab counters. Exact source mapping promoted; main 13-route regression pending. 20/35 enemy roles individually contact-corrected. [Evidence](qa/anti_slop_combat_audio/enemy99_47497591954.json).
+
 ## Campaign and persistence
 
 - **Act I:** 45 ordinary registered cards plus Bone Warden XIII. The run resolves 12 cards before XIII. The ordinary pool has context gates, including Ranger for Jack. Cinematic Travel V5 covers 24 Act I event locations with approved sources and configured fallback.
