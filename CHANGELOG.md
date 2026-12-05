@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Enemy Animation 11.1 · partial live promotion · 2026-12-05
+
+- Enable existing late-hit recovery for four native-reviewed Act II roles; 32 forward transitions and three latched samples, 15,248 identical gameplay rows and four equal PCM tracks. Add exact counts and no replay checks to existing Act II gates. Crossbow kept isolated after guard mismatch; Banner import crashed. No gameplay/art/audio changes. Integration pending.
+
 ## Enemy Animation 11.1 · QA checkpoint · 2026-12-05
 
 - Verify nine natural special coverage captures and archive hashes; record actual Scout intercept, Crossing push/reset, master-death unlink and Court rest-phase stop. Stage five individually evidenced late-hit recovery roles on an isolated branch; 42 forward samples retained HIT2. Six native pairs pending; no runtime edits on main.

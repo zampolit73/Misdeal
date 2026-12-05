@@ -72,4 +72,43 @@ def verify_enemy103_live(rows, route, native, result, coverage):
         old = previous.get(p["id"])
         assert order >= 0 and not (old and p["state_elapsed"] >= old[0] and order < old[1]), (role,p)
         previous[p["id"]] = (p["state_elapsed"],order)
-    return {"role":role,"contacts":len(coverage["contacts"]),"contact_cel":contact,"gameplay_sha256":actual_hash}
+    late_hit = verify_late_hit_recovery(rows, route)
+    return {"role":role,"contacts":len(coverage["contacts"]),"contact_cel":contact,"gameplay_sha256":actual_hash,"late_hit_recovery":late_hit}
+
+
+LATE_HIT_ROLES = {"road_scout", "road_firepot", "road_cutthroat", "royal_deserter_shield"}
+LATE_HIT_EXPECTED = {
+    "scout_solo": {"road_scout": 2},
+    "firepot_solo": {"road_firepot": 5},
+    "firepot_trio": {"road_firepot": 10, "royal_deserter_shield": 10},
+    "cutthroat_trio": {"road_cutthroat": 5},
+    "banner_solo": {}, "cutthroat_solo": {}, "trapper_solo": {},
+}
+
+
+def verify_late_hit_recovery(rows, route):
+    """The observed late hit transition cannot slide or replay recoil."""
+    recovered, latch = {}, {}
+    for p in rows:
+        if p["type"] != "pose" or p["team"] != 1 or p["role"] not in LATE_HIT_ROLES:
+            continue
+        uid = p["id"]
+        if not p["alive"] or p["anim"] != "hit":
+            latch.pop(uid, None)
+            continue
+        elapsed = p["state_elapsed"]
+        if uid in latch and elapsed < latch[uid]:
+            latch.pop(uid)
+        forward = (p["visible"] and p["combat_started"] and p["moving"] and not p["attacking"]
+                   and elapsed >= 0.1849 and abs(p["dx"]) > 0.65
+                   and abs(p["dx"]) > abs(p["dy"]) * 0.55
+                   and p["facing_left"] == (p["dx"] < 0))
+        if forward:
+            assert p["polished"] and (p["displayed_anim"], p["displayed_cel"]) == ("walk", 0), p
+            recovered[p["role"]] = recovered.get(p["role"], 0) + 1
+            latch[uid] = elapsed
+        if uid in latch:
+            assert (p["displayed_anim"], p["displayed_cel"]) in (("walk", 0), ("idle", 0)), p
+            latch[uid] = elapsed
+    assert recovered == LATE_HIT_EXPECTED[route], (route, recovered)
+    return recovered

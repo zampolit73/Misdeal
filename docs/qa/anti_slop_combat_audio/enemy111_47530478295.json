@@ -1,0 +1,70 @@
+{
+  "revision": "143a5e3f6e9379b651bb469ad268c2ecb66356c1",
+  "run": 47530478295,
+  "promotion_scope": [
+    "road_scout",
+    "road_firepot",
+    "road_cutthroat",
+    "royal_deserter_shield"
+  ],
+  "verified_archive_digests": 6,
+  "verified_manifest_entries": 54,
+  "accepted_pairs": 4,
+  "native_frames_per_side": 3170,
+  "gameplay_rows_per_side": 15248,
+  "forward_recovery_samples": 32,
+  "total_changed_display_samples": 35,
+  "native_crops_reviewed": 20,
+  "routes": {
+    "scout_solo": {
+      "artifact": 15936764393,
+      "sha256": "1b4129e32ea3c3c2e96d6190368966402568009cb7573c0c3073a75e07e816c2",
+      "frames": 861,
+      "gameplay_rows": 3469,
+      "forward": 2,
+      "changed": 5,
+      "pcm_equal": true
+    },
+    "firepot_solo": {
+      "artifact": 15937341370,
+      "sha256": "63acdb07ed58b102a65246583b99d72d42e122cfa22b96a2287bec84e66b2446",
+      "frames": 900,
+      "gameplay_rows": 3235,
+      "forward": 5,
+      "changed": 5,
+      "pcm_equal": true
+    },
+    "firepot_trio": {
+      "artifact": 15936404609,
+      "sha256": "5971dde44bf992157bd5d0cf3587ca4e70abf7668b37346a4642eb646c3a5573",
+      "frames": 922,
+      "gameplay_rows": 5256,
+      "forward": 20,
+      "changed": 20,
+      "pcm_equal": true
+    },
+    "cutthroat_trio": {
+      "artifact": 15937525364,
+      "sha256": "1d26a8094936b457769724fe087b193007cca1e3f94967321c773f34eb98c9ca",
+      "frames": 487,
+      "gameplay_rows": 3288,
+      "forward": 5,
+      "changed": 5,
+      "pcm_equal": true
+    },
+    "cutthroat_solo": {
+      "artifact": 15936334789,
+      "sha256": "6a3b77c86e33bdc58a6416f2362920e6807af3a8ea6ae443dd1672bc770914ac",
+      "status": "failed: crossbow excluded by ordinary enemy renderer guard, no changes, exact gameplay and PCM retained"
+    },
+    "banner_solo": {
+      "artifact": 15937410398,
+      "sha256": "1f3f2f64fe0f49c171cd121322a6d9f103accc059514029c4c7e21676db7c865",
+      "status": "failed: Godot import exit 134 double free or corruption, no battle evidence"
+    }
+  },
+  "limits": [
+    "Scout holds walk0 on three stationary late-hit samples after two moving samples; no recoil replay. Frame offset approximate; native still comparison only.",
+    "Crossbow is not promoted; QA-only separate exact approved renderer guard candidate 22dcaf8. Main runtime changes four roles only; integrated regression pending."
+  ]
+}

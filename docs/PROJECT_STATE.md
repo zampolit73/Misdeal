@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Enemy Animation 11.1 live:** four Act II late-hit recovery roles promoted (Scout, Firepot, Cutthroat, Shield), seven such roles live total. Four native pairs accepted, 32 forward transitions + three stationary latched samples, 15,248 unchanged gameplay rows and four identical PCM tracks. Crossbow remains isolated in 11.2 due to separate exact renderer guard; Banner import crashed. Integrated main 23-route CI pending. [Evidence](qa/anti_slop_combat_audio/enemy111_47530478295.json).
+
 **Enemy Animation 11.1:** 11.0 native 9/9, 8,011 frames; confirmed Scout intercept, Crossing push/reset, actual living two-marionette master-death protection removal and Court stop during rest. Other special gaps remain. Retained 10.3 traces reveal 42 late-HIT moving samples across five roles; narrow existing recovery latch candidate isolated in [QA branch](https://github.com/zampolit73/Misdeal/tree/qa/enemy-recovery-111), [six pair tests](https://github.com/zampolit73/Misdeal/actions/runs/47530478295) pending. No main runtime changes. [Evidence](qa/anti_slop_combat_audio/enemy110_47529896110.json).
 
 **Enemy Animation 11.0:** 10.3 integrated 23/23 native and Smart QA SUCCESS on `94f3546`, all 35 ordinary contact mappings live. Nine natural special-ability coverage fixtures staged in [isolated QA branch](https://github.com/zampolit73/Misdeal/tree/qa/enemy-special-110), [native run](https://github.com/zampolit73/Misdeal/actions/runs/47529896110) pending. No main runtime changes. [Handoff](HANDOFF.md).
