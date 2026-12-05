@@ -16,7 +16,11 @@ const ROUTES := {
 	"threadbare_theatre":"card:threadbare_theatre",
 	"medic_solo":"road_battle:act2_sealed_granary",
 	"lab_solo":"card:defiled_laboratory",
+	"crossing_solo":"card:black_crossing",
+	"lantern_solo":"card:black_lantern_road",
+	"court_solo":"card:court_of_the_mute",
 }
+const COVERAGE_VARIANTS := ["enemy97_coverage100", "enemy97_enemy101_baseline", "enemy97_enemy101_candidate"]
 const MAX_FRAMES := 3600
 const RESULT_TAIL := 120
 var route := ""
@@ -83,6 +87,8 @@ func _cue(event: String, role: String, family: String, disposition: String, voic
 func _connect_units(b: Control) -> void:
 	for u: BattleUnit in b.units:
 		if u.visual_role=="jack": jack_seen=true
+		if variant == "enemy97_enemy101_candidate" and u.team == 1 and u.visual_role in u.QA_ENEMY101_ROLES:
+			u.set_meta("qa_enemy101_contact_sync", true)
 		if not u.diagnostic_attack.is_connected(_attack):
 			u.diagnostic_attack.connect(_attack)
 			u.diagnostic_damage.connect(_damage)
@@ -140,6 +146,18 @@ func _sample_specials(b: Control) -> void:
 		var c: ThreadTetherController = b.thread_tether_controller
 		_log({"type":"special","kind":"threads","connected":c.connections_made,"broken":c.connections_broken,"master_death_breaks":c.master_death_breaks,"running":c.running})
 
+# Additional encounter-specific controller observations; never advance or modify them.
+func _sample_coverage100(b: Control) -> void:
+	if is_instance_valid(b.black_crossing_surge_controller):
+		var c: BlackCrossingSurgeController = b.black_crossing_surge_controller
+		_log({"type":"special","kind":"crossing","phase":c.phase,"warnings":c.warnings,"surges":c.surges,"units_pushed":c.units_pushed,"slow_resets":c.slow_resets,"running":c.running})
+	if is_instance_valid(b.black_lantern_light_controller):
+		var c: BlackLanternLightController = b.black_lantern_light_controller
+		_log({"type":"special","kind":"lantern","phase":c.get_phase(),"buffed_enemy_count":c.buffed_enemy_count,"running":c.running})
+	if is_instance_valid(b.court_verdict_controller):
+		var c: CourtVerdictController = b.court_verdict_controller
+		_log({"type":"special","kind":"court","phase":c.phase,"warnings":c.warnings,"verdicts":c.verdicts,"interrupted":c.interrupted,"bailiff_redirects":c.bailiff_redirects,"running":c.running})
+
 func _start_real(b: Control) -> void:
 	var plan: Node = b.combat_plan_controller
 	if is_instance_valid(plan) and plan.editable():
@@ -158,11 +176,14 @@ func _run() -> void:
 	out=args[0]
 	route=args[1]
 	if args.size()==3: variant=args[2]
-	if variant not in ["live","knight_sync","pet_crossbow_sync","boss_sync","enemy_sync","enemy96_live","enemy97_live","enemy97_homunculus_live"]:
+	if variant not in ["live","knight_sync","pet_crossbow_sync","boss_sync","enemy_sync","enemy96_live","enemy97_live","enemy97_homunculus_live","enemy97_coverage100","enemy97_enemy101_baseline","enemy97_enemy101_candidate"]:
 		_fail("Unknown pose variant")
 		return
 	if (variant == "enemy97_homunculus_live") != (route == "lab_solo"):
 		_fail("Use lab_solo with enemy97_homunculus_live")
+		return
+	if (variant in COVERAGE_VARIANTS) != (route in ["crossing_solo","lantern_solo","court_solo"]):
+		_fail("Use a dedicated crossing/lantern/court route with a coverage variant")
 		return
 	DirAccess.make_dir_recursive_absolute(out)
 	log_file=FileAccess.open(out.path_join("events.jsonl"),FileAccess.WRITE)
@@ -188,7 +209,7 @@ func _run() -> void:
 		return
 	seed(713)
 	var options := {"roles":["knight","ranger","mage"],"gold":200,"seed":713,"upgrades":true}
-	if route in ["medic_solo","lab_solo"]:
+	if route in ["medic_solo","lab_solo","crossing_solo","lantern_solo","court_solo"]:
 		options["roles"]=["knight"]
 	if route=="last_bell_jack":
 		if not session.prepare(entry,options):
@@ -253,6 +274,8 @@ func _run() -> void:
 		_sample(b)
 		if variant.begins_with("enemy97_"):
 			_sample_specials(b)
+		if variant in COVERAGE_VARIANTS:
+			_sample_coverage100(b)
 		if i==0:
 			var image := root.get_texture().get_image()
 			if image==null or image.get_size()!=Vector2i(1280,720):
