@@ -1,0 +1,150 @@
+{
+  "revision": "032ecd0efe2bffc111f0f183d93575a2015d96c1",
+  "run": 47529896110,
+  "archive_digests_verified": 9,
+  "manifest_entries_verified": 54,
+  "total_native_frames": 8011,
+  "natural_wins": 9,
+  "native_fps": 60,
+  "routes": {
+    "court_duo_hold": {
+      "artifact": 15937335006,
+      "sha256": "dfcc092f765a14049fafb5faa6a133e2eb62b26868cab3e2d7ab1184f4c79ae9",
+      "frames": 956,
+      "warning": 2,
+      "verdict": 2,
+      "interruption": 0,
+      "redirect": 0
+    },
+    "court_hunt": {
+      "artifact": 15936828358,
+      "sha256": "cf3589afee5d567b347f9b884f81c2d0412fc3c45c2e9819f2c11281b22ab646",
+      "frames": 1103,
+      "warning": 1,
+      "verdict": 1,
+      "interruption": 1,
+      "redirect": 0,
+      "interruption_frame": 540,
+      "phase_before": "rest"
+    },
+    "crossing_hold": {
+      "artifact": 15936499301,
+      "sha256": "c1f2deae625a93f389401e1ece3e7ff7cb10bf90da2bf0960bf7a5134eb64e3c",
+      "frames": 917,
+      "warnings": 2,
+      "surges": 1,
+      "push": 1,
+      "reset": 1,
+      "affected_role": "knight",
+      "push_frame": 389,
+      "reset_frame": 486,
+      "slow_multiplier": 0.7
+    },
+    "firepot_duo_hold": {
+      "artifact": 15936534111,
+      "sha256": "faae1b02d2aab68f2de1fae42183de40b7cd1a74482a7f1ca805626000d8e107",
+      "frames": 890,
+      "contacts": [
+        {
+          "frame": 642,
+          "victims": 1
+        }
+      ],
+      "waves": 2
+    },
+    "firepot_trio_hold": {
+      "artifact": 15936972645,
+      "sha256": "9bf4f6eee66706f57e4eda535ab1e2ca6820b3e654ed0aa1791a2fd03e4e3720",
+      "frames": 827,
+      "contacts": [
+        {
+          "frame": 565,
+          "victims": 1
+        },
+        {
+          "frame": 697,
+          "victims": 1
+        }
+      ],
+      "waves": 2
+    },
+    "scout_hunt": {
+      "artifact": 15936553673,
+      "sha256": "2a8c45d9c820879d05efcd5385997f116c97b0f0978b3b9e7cbcedb9f702977e",
+      "frames": 604,
+      "objective_recovered": true,
+      "frame": 307,
+      "visible_text": "ПЕРЕХВАТ УДАЛСЯ"
+    },
+    "shepherd_duo_hold": {
+      "artifact": 15937235334,
+      "sha256": "7094ecfadff4a029dad2a06ea6602596c07fc45ccb3854d64c72b2a1f6232125",
+      "frames": 834,
+      "warnings": 0,
+      "rushes": 0,
+      "expiries": 0
+    },
+    "shepherd_mage_hold": {
+      "artifact": 15936314101,
+      "sha256": "1d8543a253dcc0fd7c1c016f2354d5d1e5ba806e65968e9a7273514f4ce2e829",
+      "frames": 913,
+      "warnings": 0,
+      "rushes": 0,
+      "expiries": 0
+    },
+    "theatre_hunt": {
+      "artifact": 15936514523,
+      "sha256": "3cbe14781404203069260b093694b0bf8f3c6b3b4f264714aa043936503c1395",
+      "frames": 967,
+      "connected": 2,
+      "master_death_breaks": 1,
+      "frame": 634,
+      "living_marionettes_before_after": 2,
+      "multiplier_before": 0.68,
+      "multiplier_after": 1,
+      "live_links_before": 2,
+      "live_links_after": 0
+    }
+  },
+  "limits": [
+    "9/9 completed genuine victories, not 9 special trigger passes. Court interruption occurred during rest, not an active verdict or warning; redirects unobserved.",
+    "16 full-scene stills sampled around four event timelines, downscaled for contact sheets. Visible threads disappear, Scout result text observed. Frame indexing approximate, no human playback/listening acceptance.",
+    "Shepherd warning/rush/expiry and multi-victim Firepot still not exercised. No new special VFX or mechanics changes."
+  ],
+  "recovery111": {
+    "baseline": "10.3 candidate archives, same live mappings now on main",
+    "run": 47530478295,
+    "revision": "143a5e3f6e9379b651bb469ad268c2ecb66356c1",
+    "moving_recoil_samples": 42,
+    "role_counts": {
+      "road_deserter_crossbow": 10,
+      "road_firepot": 15,
+      "road_scout": 2,
+      "road_cutthroat": 5,
+      "royal_deserter_shield": 10
+    },
+    "routes": {
+      "banner_solo": {
+        "road_deserter_crossbow": 5
+      },
+      "cutthroat_solo": {
+        "road_deserter_crossbow": 5
+      },
+      "firepot_solo": {
+        "road_firepot": 5
+      },
+      "scout_solo": {
+        "road_scout": 2
+      },
+      "cutthroat_trio": {
+        "road_cutthroat": 5
+      },
+      "firepot_trio": {
+        "royal_deserter_shield": 10,
+        "road_firepot": 10
+      }
+    },
+    "sampled_crops": 25,
+    "candidate": "Existing 9.8 hit recovery latch, opt-in for five roles; do not promote until six native pairs pass and inspected."
+  }
+}

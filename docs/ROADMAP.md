@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Enemy Animation 11.1:** special coverage 11.0 completed; remaining unobserved triggers separate. Five Act II late HIT recovery roles staged for six paired native tests; promote only after genuine native evidence. [Handoff](HANDOFF.md).
+
 **Enemy Animation 11.0 — current:** 35/35 ordinary contacts integrated, 23/23 native and Smart QA green. Nine isolated natural special-ability fixtures with existing combat plans staged. Inspect actual triggers and visual readability before any correction; preserve all existing main gates. [Handoff](HANDOFF.md).
 
 **Enemy Animation 10.3 live:** 35/35 ordinary attack contact mappings; seven native pairs verified, 23 permanent routes, integrated verification pending. Next special-trigger coverage and human motion/audio rather than blanket art changes. [Handoff](HANDOFF.md).

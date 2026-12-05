@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Enemy Animation 11.1 · QA checkpoint · 2026-12-05
+
+- Verify nine natural special coverage captures and archive hashes; record actual Scout intercept, Crossing push/reset, master-death unlink and Court rest-phase stop. Stage five individually evidenced late-hit recovery roles on an isolated branch; 42 forward samples retained HIT2. Six native pairs pending; no runtime edits on main.
+
 ## Enemy Animation 11.0 · QA checkpoint · 2026-12-05
 
 - Verify integrated 10.3 native 23/23 and Smart QA success. Stage nine isolated ordinary F6 special-trigger coverage cases using existing defense/assault and hunt/assigned-target plans, with native AV and controller/actor telemetry. No main gameplay, art, sound or balance edits. Native results pending.
