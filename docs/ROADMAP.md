@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Enemy Animation 10.3 live:** 35/35 ordinary attack contact mappings; seven native pairs verified, 23 permanent routes, integrated verification pending. Next special-trigger coverage and human motion/audio rather than blanket art changes. [Handoff](HANDOFF.md).
+
 **Enemy Animation 10.3 — current:** 10.1 integrated 16/16 native and Smart QA pass. Verified seven Act II baseline fights and staged individual source candidates for final five roles (11 observed strikes); await exact matched native evidence before promotion. Keep special trigger gaps and human animation/audio checks independent. [Handoff](HANDOFF.md).
 
 **Enemy Animation 10.1 live / 10.2 next:** promote ten native-reviewed Act I contacts, 30/35 contact mappings, 16 permanent native routes. Five Act II roles next: solo Knight plus two trio native coverage fixtures staged; inspect actual strikes and source poses, then pair before promotion. Preserve mechanics and approved art; actual unobserved ability triggers and human normal-speed review remain open. [Handoff](HANDOFF.md).

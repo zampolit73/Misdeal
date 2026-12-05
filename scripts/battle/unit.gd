@@ -952,6 +952,11 @@ func _live_boss_contact_sync() -> bool:
 # Keep gameplay timers and every unreviewed atlas unchanged.
 # The special ability controllers retain their own authority.
 const ENEMY_CONTACT_POSES := {
+	"road_scout": {"prep":[1,2],"contact":3,"recovery":[[0.075,3],[0.16,4],[0.23,5]]},
+	"road_trapper": {"prep":[1,2],"contact":3,"recovery":[[0.08,3],[0.17,4],[0.24,5]]},
+	"road_firepot": {"prep":[1,2],"contact":3,"recovery":[[0.085,3],[0.17,4],[0.25,5]]},
+	"road_banner": {"prep":[1,2],"contact":3,"recovery":[[0.09,3],[0.18,4],[0.25,5]]},
+	"road_cutthroat": {"prep":[1,2],"contact":4,"recovery":[[0.085,4],[0.19,5]]},
 	"drowned_ferryman": {"prep":[1,2],"contact":3,"recovery":[[0.085,3],[0.17,4],[0.25,5]]},
 	"drowned_hand": {"prep":[1,2],"contact":3,"recovery":[[0.07,3],[0.15,4],[0.23,5]]},
 	"extinguished_guide": {"prep":[0,1],"contact":2,"recovery":[[0.085,2],[0.16,3],[0.23,4]]},

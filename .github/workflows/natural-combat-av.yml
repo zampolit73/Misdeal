@@ -9,6 +9,8 @@ on:
       - 'scripts/dev/natural_combat_av_capture.gd'
       - 'scripts/ci/verify_natural_combat_av.py'
       - 'scripts/ci/verify_enemy101_live.py'
+      - 'scripts/ci/verify_enemy103_live.py'
+      - 'docs/qa/anti_slop_combat_audio/enemy102_47502230658.json'
       - 'scripts/battle/unit.gd'
 
 permissions:
@@ -54,6 +56,20 @@ jobs:
             variant: enemy97_enemy101_live
           - route: court_solo
             variant: enemy97_enemy101_live
+          - route: scout_solo
+            variant: enemy97_enemy103_live
+          - route: trapper_solo
+            variant: enemy97_enemy103_live
+          - route: firepot_solo
+            variant: enemy97_enemy103_live
+          - route: banner_solo
+            variant: enemy97_enemy103_live
+          - route: cutthroat_solo
+            variant: enemy97_enemy103_live
+          - route: firepot_trio
+            variant: enemy97_enemy103_live
+          - route: cutthroat_trio
+            variant: enemy97_enemy103_live
     steps:
       - uses: actions/checkout@v4
       - name: Install checksum-verified Godot

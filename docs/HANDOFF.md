@@ -1,5 +1,11 @@
 # Misdeal — next session
 
+## Enemy Animation 10.3 — final five live promotion (2026-12-05)
+
+Native 10.3 [paired run 47509270997](https://github.com/zampolit73/Misdeal/actions/runs/47509270997) PASS 7/7 at `2c8f37c`; verified seven archive digests and 77 manifests, independently recalculated both gameplay fingerprints and compared PCM bytes. 5,682 frames per side, 11/11 target strikes cel 0 -> source-specific 3 (Scout, Trapper, Firepot, Banner) or 4 (Cutthroat), 27,169 matching ordered gameplay rows, 367 target-only display differences, seven identical mixer pairs. Reviewed 132 1x native crop samples; no replay of preparation after damage. Retain exact five mapping rows, ordinary polished-source guard, no QA metadata; no art, rules, stats, timings or audio edits. Main now 35/35 role-specific attack contact mappings (not complete motion quality). Seven permanent native routes added, 23 total, exact prior observed lifecycle, contact, gameplay and special-controller gate; local gate replay accepts 7/7 archived candidates and rejects 7/7 archived baselines (reconstructed baseline ledger from verified paired reports; actual repo ledger previously retained). New integrated Godot/CI pending; no local Godot. [Verified ledger](qa/anti_slop_combat_audio/enemy103_47509270997.json).
+
+Next: verify 23 integrated native routes and Smart QA. Then use isolated natural special-ability coverage (Scout intercept, multi-victim Firepot splash, Shepherd whistle/rush/expiry, actual master-death tether break, crossing push/slow reset, Court interrupt/redirect); preserve actual trap, banner and target selection. Firepot idle cel 3 and Trapper hit cels 1/2 unobserved. Distinguish gameplay trigger coverage from source animation. Human normal-speed F6/F5 motion/audio and dense occlusion remain open. No public distribution acceptance.
+
 ## Enemy Animation 10.3 — final five Act II candidates staged (2026-12-05)
 
 10.1 integrated on `b48b261`: [main native 47502639034](https://github.com/zampolit73/Misdeal/actions/runs/47502639034) passed 16/16 and [Smart QA 47502639001](https://github.com/zampolit73/Misdeal/actions/runs/47502639001) success, including Godot import, GUT, selected actual native smoke/captures, and Travel Batch 03; CI status, not a fresh download/review of all sixteen. 30/35 individually corrected role contacts live.

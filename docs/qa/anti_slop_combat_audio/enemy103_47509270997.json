@@ -1,0 +1,86 @@
+{
+  "run": 47509270997,
+  "revision": "2c8f37cc32b1693c3731bddc8196b99d91b9e47c",
+  "status": "7/7 native pair jobs passed; all archive and manifest SHA256 verified; independently recalculated gameplay fingerprints and byte-compared PCM",
+  "frames_per_side": 5682,
+  "gameplay_rows_per_side": 27169,
+  "changed_target_display_samples": 367,
+  "contacts": 11,
+  "verified_manifest_entries": 77,
+  "native_crops_reviewed": 132,
+  "main_roles_after_promotion": 35,
+  "routes": {
+    "banner_solo": {
+      "artifact": 15927963647,
+      "sha256": "8a026bc595c17f79816071c6b5780b1b74820fbc28217ecde34a1a54238c25f5",
+      "rows": 5645,
+      "changed": 43,
+      "contacts": [
+        500
+      ]
+    },
+    "trapper_solo": {
+      "artifact": 15928390837,
+      "sha256": "2c61258a7df1717234fbc0e8248b26676d3f96e1d69d280e8cbd555bc5d853db",
+      "rows": 2483,
+      "changed": 29,
+      "contacts": [
+        280
+      ]
+    },
+    "cutthroat_trio": {
+      "artifact": 15927968576,
+      "sha256": "36da36a7814dd11ea12d4980b18a3fd453657823c8052b00a88800fc2b069d74",
+      "rows": 3288,
+      "changed": 27,
+      "contacts": [
+        307
+      ]
+    },
+    "firepot_solo": {
+      "artifact": 15927914009,
+      "sha256": "d89251d026fbd10cf83381216859f60c1265874958297b47ce2bbd57f5c7f811",
+      "rows": 3235,
+      "changed": 37,
+      "contacts": [
+        497
+      ]
+    },
+    "cutthroat_solo": {
+      "artifact": 15927854442,
+      "sha256": "c1a33b33413510b5496fdd72afb242003f788502718b95c902826e4bd866bd61",
+      "rows": 3793,
+      "changed": 131,
+      "contacts": [
+        308,
+        383,
+        538,
+        616
+      ]
+    },
+    "firepot_trio": {
+      "artifact": 15928700128,
+      "sha256": "c9b6ebf90787532ab3657df37272429847cc6047b4a0295e6deb2fec25742e0b",
+      "rows": 5256,
+      "changed": 37,
+      "contacts": [
+        418
+      ]
+    },
+    "scout_solo": {
+      "artifact": 15927864290,
+      "sha256": "831edfc3223e3f7c62dccf3a65ae4ca7301e5cd7175a608c6633bec484ec9f8d",
+      "rows": 3469,
+      "changed": 63,
+      "contacts": [
+        217,
+        603
+      ]
+    }
+  },
+  "limits": [
+    "Post-draw telemetry establishes source contact timing; movie index alignment approximate. Human normal-speed motion/listening and literal weapon overlap not accepted.",
+    "Firepot multi-victim splash and Scout intercept not exercised; Trapper hit cels 1/2 and Firepot idle cel 3 not seen.",
+    "Special ability coverage remains separate. No balance/art/audio changes. Integrated no-metadata CI pending."
+  ]
+}
