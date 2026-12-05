@@ -1,0 +1,1385 @@
+{
+  "version": "12.3",
+  "revision": "8717b842de08c1146a2e31eac1ebf802170d544e",
+  "run_id": 47547602856,
+  "jobs_success": 6,
+  "routes": {
+    "court_second_verdict_hunt": {
+      "artifact_id": 15944242402,
+      "archive_sha256": "307f4bab705980d1d7aa6d1148adfcd10807752bd7e3c9439ee90deaa82adf3c",
+      "manifest": {
+        "motion.mp4": "c91d42391358726d0b1e2e123a998f89f78e5cbbd3b00b62070427bfb4667fd5",
+        "mixer.wav": "4f0d7291541c3b0506f457ab889820824733d0f883a9f9a9d6e43a8846d70350",
+        "events.jsonl": "84f07232a5bffb837d19ddf5e90afea9c15f98ffe1d19132799a7ff33f8a3929",
+        "report.json": "1531544806f5ea002263280cb86abeb06f3b567bf93d391cc236876be4229505",
+        "special123.json": "6ac19d3061b8c20a5d7d8c321ebdd41001fcee08fefb1e64ddd3cb4f79d96a9f",
+        "revision.txt": "268b53e1b946d4891061c546f3a292bb0d0428293bac347f227ffc989bdabfac"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "980",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 16.333333
+      },
+      "route": "court_second_verdict_hunt",
+      "kind": "court",
+      "fixture": {
+        "gold": 200,
+        "roles": [
+          "knight",
+          "ranger",
+          "mage"
+        ],
+        "seed": 715,
+        "upgrades": false
+      },
+      "natural_won": true,
+      "plans": [
+        {
+          "delay": 5,
+          "engine_frame": 4,
+          "hero": "knight",
+          "mode": "hunt",
+          "route": "court_second_verdict_hunt",
+          "sample": -1,
+          "target_role": "ash_scrivener",
+          "type": "fixture_plan",
+          "wave": 1
+        },
+        {
+          "delay": 5,
+          "engine_frame": 4,
+          "hero": "ranger",
+          "mode": "hunt",
+          "route": "court_second_verdict_hunt",
+          "sample": -1,
+          "target_role": "ash_scrivener",
+          "type": "fixture_plan",
+          "wave": 1
+        },
+        {
+          "delay": 5,
+          "engine_frame": 4,
+          "hero": "mage",
+          "mode": "hunt",
+          "route": "court_second_verdict_hunt",
+          "sample": -1,
+          "target_role": "ash_scrivener",
+          "type": "fixture_plan",
+          "wave": 1
+        }
+      ],
+      "placements": [
+        {
+          "body_radius": 22.0,
+          "engine_frame": 4,
+          "global_position": [
+            420.679992675781,
+            563.5
+          ],
+          "hero": "knight",
+          "id": 186159990951,
+          "legal_region": [
+            140.0,
+            442.0,
+            395.0,
+            51.0
+          ],
+          "placement_enabled": true,
+          "position": [
+            400.679992675781,
+            467.5
+          ],
+          "route": "court_second_verdict_hunt",
+          "sample": -1,
+          "type": "fixture_placement",
+          "wave": 1
+        },
+        {
+          "body_radius": 22.0,
+          "engine_frame": 4,
+          "global_position": [
+            476.839996337891,
+            563.5
+          ],
+          "hero": "ranger",
+          "id": 187485391053,
+          "legal_region": [
+            140.0,
+            442.0,
+            395.0,
+            51.0
+          ],
+          "placement_enabled": true,
+          "position": [
+            456.839996337891,
+            467.5
+          ],
+          "route": "court_second_verdict_hunt",
+          "sample": -1,
+          "type": "fixture_placement",
+          "wave": 1
+        },
+        {
+          "body_radius": 22.0,
+          "engine_frame": 4,
+          "global_position": [
+            533.0,
+            563.5
+          ],
+          "hero": "mage",
+          "id": 188810791161,
+          "legal_region": [
+            140.0,
+            442.0,
+            395.0,
+            51.0
+          ],
+          "placement_enabled": true,
+          "position": [
+            513.0,
+            467.5
+          ],
+          "route": "court_second_verdict_hunt",
+          "sample": -1,
+          "type": "fixture_placement",
+          "wave": 1
+        }
+      ],
+      "transitions": [
+        {
+          "engine_frame": 5,
+          "warnings": 0,
+          "verdicts": 0,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "idle"
+        },
+        {
+          "engine_frame": 112,
+          "warnings": 0,
+          "verdicts": 0,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "rest"
+        },
+        {
+          "engine_frame": 172,
+          "warnings": 1,
+          "verdicts": 0,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "warning"
+        },
+        {
+          "engine_frame": 256,
+          "warnings": 1,
+          "verdicts": 1,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "active"
+        },
+        {
+          "engine_frame": 407,
+          "warnings": 1,
+          "verdicts": 1,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "rest"
+        },
+        {
+          "engine_frame": 624,
+          "warnings": 2,
+          "verdicts": 1,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "warning"
+        },
+        {
+          "engine_frame": 640,
+          "warnings": 2,
+          "verdicts": 1,
+          "interrupted": 1,
+          "bailiff_redirects": 0,
+          "phase": "idle"
+        }
+      ],
+      "maxima": {
+        "warnings": 2,
+        "verdicts": 1,
+        "interrupted": 1,
+        "bailiff_redirects": 0
+      },
+      "active_or_warning_interruptions": [
+        {
+          "frame": 640,
+          "prior_phase": "warning",
+          "prior_marked_id": 188810791161,
+          "prior_affected": 0
+        }
+      ],
+      "observed_redirects": [],
+      "verdict_openings": [
+        {
+          "frame": 256,
+          "marked_id": 188810791161,
+          "marked_role": "mage",
+          "bailiff_targets": [
+            {
+              "id": 192820545903,
+              "before": 188810791161,
+              "after": 188810791161
+            },
+            {
+              "id": 194045282715,
+              "before": 188810791161,
+              "after": 188810791161
+            }
+          ]
+        }
+      ],
+      "coverage": {
+        "active_or_warning_interruption": true,
+        "actual_bailiff_redirect": false
+      },
+      "not_observed": [
+        "actual_bailiff_redirect"
+      ],
+      "limits": "Natural F6 combat. Direct legal prep configuration and plan resources, not drag/target UI coverage. Zero triggers are gaps; no human motion acceptance."
+    },
+    "court_front_all_hunt": {
+      "artifact_id": 15944232753,
+      "archive_sha256": "3d230c7f1ee1bfd75b9a22c819b07292a275d8d137f65293602cb0847b39ed82",
+      "manifest": {
+        "motion.mp4": "e9c7f619e8421d3da8716eeadd893d4bc11e0af7f2df4f1adf30636891a249fe",
+        "mixer.wav": "9c3da3bae7c15e4430c3733eca1ba1279b9e0603e69b36bc23b8b4422a9a1bda",
+        "events.jsonl": "d1e4ca933c974d693b6d5e47f93687dce776015ef48215fd14816e811826ba92",
+        "report.json": "d0a143efd786aeee534da1600bbefd0a012f4b1ecfa0e92e1e4c9edd33b4da2a",
+        "special123.json": "0e8e581cbbd2bfd0d3cf61bfc2a5642c97fb626050b6a4e77ec0b9753e00327b",
+        "revision.txt": "268b53e1b946d4891061c546f3a292bb0d0428293bac347f227ffc989bdabfac"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "916",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 15.266667
+      },
+      "route": "court_front_all_hunt",
+      "kind": "court",
+      "fixture": {
+        "gold": 200,
+        "roles": [
+          "knight",
+          "ranger",
+          "mage"
+        ],
+        "seed": 713,
+        "upgrades": false
+      },
+      "natural_won": true,
+      "plans": [
+        {
+          "delay": 0,
+          "engine_frame": 4,
+          "hero": "knight",
+          "mode": "hunt",
+          "route": "court_front_all_hunt",
+          "sample": -1,
+          "target_role": "ash_scrivener",
+          "type": "fixture_plan",
+          "wave": 1
+        },
+        {
+          "delay": 0,
+          "engine_frame": 4,
+          "hero": "ranger",
+          "mode": "hunt",
+          "route": "court_front_all_hunt",
+          "sample": -1,
+          "target_role": "ash_scrivener",
+          "type": "fixture_plan",
+          "wave": 1
+        },
+        {
+          "delay": 0,
+          "engine_frame": 4,
+          "hero": "mage",
+          "mode": "hunt",
+          "route": "court_front_all_hunt",
+          "sample": -1,
+          "target_role": "ash_scrivener",
+          "type": "fixture_plan",
+          "wave": 1
+        }
+      ],
+      "placements": [
+        {
+          "body_radius": 22.0,
+          "engine_frame": 4,
+          "global_position": [
+            420.679992675781,
+            563.5
+          ],
+          "hero": "knight",
+          "id": 186159990951,
+          "legal_region": [
+            140.0,
+            442.0,
+            395.0,
+            51.0
+          ],
+          "placement_enabled": true,
+          "position": [
+            400.679992675781,
+            467.5
+          ],
+          "route": "court_front_all_hunt",
+          "sample": -1,
+          "type": "fixture_placement",
+          "wave": 1
+        },
+        {
+          "body_radius": 22.0,
+          "engine_frame": 4,
+          "global_position": [
+            476.839996337891,
+            563.5
+          ],
+          "hero": "ranger",
+          "id": 187485391053,
+          "legal_region": [
+            140.0,
+            442.0,
+            395.0,
+            51.0
+          ],
+          "placement_enabled": true,
+          "position": [
+            456.839996337891,
+            467.5
+          ],
+          "route": "court_front_all_hunt",
+          "sample": -1,
+          "type": "fixture_placement",
+          "wave": 1
+        },
+        {
+          "body_radius": 22.0,
+          "engine_frame": 4,
+          "global_position": [
+            533.0,
+            563.5
+          ],
+          "hero": "mage",
+          "id": 188810791161,
+          "legal_region": [
+            140.0,
+            442.0,
+            395.0,
+            51.0
+          ],
+          "placement_enabled": true,
+          "position": [
+            513.0,
+            467.5
+          ],
+          "route": "court_front_all_hunt",
+          "sample": -1,
+          "type": "fixture_placement",
+          "wave": 1
+        }
+      ],
+      "transitions": [
+        {
+          "engine_frame": 5,
+          "warnings": 0,
+          "verdicts": 0,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "idle"
+        },
+        {
+          "engine_frame": 112,
+          "warnings": 0,
+          "verdicts": 0,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "rest"
+        },
+        {
+          "engine_frame": 172,
+          "warnings": 1,
+          "verdicts": 0,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "warning"
+        },
+        {
+          "engine_frame": 256,
+          "warnings": 1,
+          "verdicts": 1,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "active"
+        },
+        {
+          "engine_frame": 407,
+          "warnings": 1,
+          "verdicts": 1,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "rest"
+        },
+        {
+          "engine_frame": 461,
+          "warnings": 1,
+          "verdicts": 1,
+          "interrupted": 1,
+          "bailiff_redirects": 0,
+          "phase": "idle"
+        }
+      ],
+      "maxima": {
+        "warnings": 1,
+        "verdicts": 1,
+        "interrupted": 1,
+        "bailiff_redirects": 0
+      },
+      "active_or_warning_interruptions": [],
+      "observed_redirects": [],
+      "verdict_openings": [
+        {
+          "frame": 256,
+          "marked_id": 188810791161,
+          "marked_role": "mage",
+          "bailiff_targets": [
+            {
+              "id": 192820545903,
+              "before": 188810791161,
+              "after": 188810791161
+            },
+            {
+              "id": 194045282715,
+              "before": 188810791161,
+              "after": 188810791161
+            }
+          ]
+        }
+      ],
+      "coverage": {
+        "active_or_warning_interruption": false,
+        "actual_bailiff_redirect": false
+      },
+      "not_observed": [
+        "active_or_warning_interruption",
+        "actual_bailiff_redirect"
+      ],
+      "limits": "Natural F6 combat. Direct legal prep configuration and plan resources, not drag/target UI coverage. Zero triggers are gaps; no human motion acceptance."
+    },
+    "firepot_trio_front_knight": {
+      "artifact_id": 15944167449,
+      "archive_sha256": "72c6c8ce0034a2337e9aa74b876f7dfdbe3b5703fa915d8be5d09b5e720d5952",
+      "manifest": {
+        "motion.mp4": "d2e2638cced6744f3e659b557ddd8d4692c91faee3f4f02f72b7141452a18224",
+        "mixer.wav": "fcd2838cbdbd47222dfa140b384c0207736e10d57ce2a79e3064066b4da34e5a",
+        "events.jsonl": "4412ace5df40e77a6db3958ce8d0ed08c55ad2c37f7db9a42cc6861cce071905",
+        "report.json": "254642973a89206b845ba0ddda30f33307e28b982c12e99b92f47c0586b3691a",
+        "special123.json": "0bdb4dd6465c9a6b5262f7e9c38fb0cf5c20c0f2f82d67ef15872e8c078af72a",
+        "revision.txt": "268b53e1b946d4891061c546f3a292bb0d0428293bac347f227ffc989bdabfac"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "790",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 13.166667
+      },
+      "route": "firepot_trio_front_knight",
+      "kind": "road",
+      "fixture": {
+        "gold": 200,
+        "roles": [
+          "knight",
+          "ranger",
+          "mage"
+        ],
+        "seed": 715,
+        "upgrades": false
+      },
+      "natural_won": true,
+      "plans": [
+        {
+          "delay": 0,
+          "engine_frame": 4,
+          "hero": "knight",
+          "mode": "assault",
+          "route": "firepot_trio_front_knight",
+          "sample": -1,
+          "target_role": "",
+          "type": "fixture_plan",
+          "wave": 1
+        },
+        {
+          "delay": 0,
+          "engine_frame": 4,
+          "hero": "ranger",
+          "mode": "assault",
+          "route": "firepot_trio_front_knight",
+          "sample": -1,
+          "target_role": "",
+          "type": "fixture_plan",
+          "wave": 1
+        },
+        {
+          "delay": 0,
+          "engine_frame": 4,
+          "hero": "mage",
+          "mode": "assault",
+          "route": "firepot_trio_front_knight",
+          "sample": -1,
+          "target_role": "",
+          "type": "fixture_plan",
+          "wave": 1
+        },
+        {
+          "delay": 12,
+          "engine_frame": 301,
+          "hero": "knight",
+          "mode": "hold",
+          "route": "firepot_trio_front_knight",
+          "sample": 296,
+          "target_role": "",
+          "type": "fixture_plan",
+          "wave": 2
+        },
+        {
+          "delay": 12,
+          "engine_frame": 301,
+          "hero": "ranger",
+          "mode": "hold",
+          "route": "firepot_trio_front_knight",
+          "sample": 296,
+          "target_role": "",
+          "type": "fixture_plan",
+          "wave": 2
+        },
+        {
+          "delay": 12,
+          "engine_frame": 301,
+          "hero": "mage",
+          "mode": "hold",
+          "route": "firepot_trio_front_knight",
+          "sample": 296,
+          "target_role": "",
+          "type": "fixture_plan",
+          "wave": 2
+        }
+      ],
+      "placements": [
+        {
+          "body_radius": 22.0,
+          "engine_frame": 301,
+          "global_position": [
+            529.489990234375,
+            465.0
+          ],
+          "hero": "knight",
+          "id": 266002762658,
+          "legal_region": [
+            140.0,
+            310.0,
+            395.0,
+            118.0
+          ],
+          "placement_enabled": true,
+          "position": [
+            509.489990234375,
+            369.0
+          ],
+          "route": "firepot_trio_front_knight",
+          "sample": 296,
+          "type": "fixture_placement",
+          "wave": 2
+        },
+        {
+          "body_radius": 22.0,
+          "engine_frame": 301,
+          "global_position": [
+            469.820007324219,
+            436.140014648438
+          ],
+          "hero": "ranger",
+          "id": 267428826056,
+          "legal_region": [
+            140.0,
+            310.0,
+            395.0,
+            118.0
+          ],
+          "placement_enabled": true,
+          "position": [
+            449.820007324219,
+            340.140014648438
+          ],
+          "route": "firepot_trio_front_knight",
+          "sample": 296,
+          "type": "fixture_placement",
+          "wave": 2
+        },
+        {
+          "body_radius": 22.0,
+          "engine_frame": 301,
+          "global_position": [
+            469.820007324219,
+            493.859985351562
+          ],
+          "hero": "mage",
+          "id": 268854889460,
+          "legal_region": [
+            140.0,
+            310.0,
+            395.0,
+            118.0
+          ],
+          "placement_enabled": true,
+          "position": [
+            449.820007324219,
+            397.859985351562
+          ],
+          "route": "firepot_trio_front_knight",
+          "sample": 296,
+          "type": "fixture_placement",
+          "wave": 2
+        }
+      ],
+      "transitions": [
+        {
+          "engine_frame": 5,
+          "wave": 1
+        },
+        {
+          "engine_frame": 301,
+          "wave": 2
+        }
+      ],
+      "maxima": {
+        "wave": 2
+      },
+      "firepot_contacts": [
+        {
+          "frame": 467,
+          "actor_id": 327608700458,
+          "primary_id": 266002762658,
+          "primary_role": "knight",
+          "positive_damage_victims": [
+            {
+              "role": "knight",
+              "damage": 12.0,
+              "id": 266002762658,
+              "team": 0,
+              "position": [
+                529.7578125,
+                465.17431640625
+              ]
+            },
+            {
+              "role": "ranger",
+              "damage": 6.59999999999999,
+              "id": 267428826056,
+              "team": 0,
+              "position": [
+                488.729583740234,
+                437.08984375
+              ]
+            },
+            {
+              "role": "mage",
+              "damage": 6.59999999999999,
+              "id": 268854889460,
+              "team": 0,
+              "position": [
+                469.820007324219,
+                493.859985351562
+              ]
+            }
+          ],
+          "postdraw_other_living_heroes": [
+            {
+              "id": 267428826056,
+              "role": "ranger",
+              "distance": 49.719746173359994
+            },
+            {
+              "id": 268854889460,
+              "role": "mage",
+              "distance": 66.44853717073025
+            }
+          ]
+        },
+        {
+          "frame": 602,
+          "actor_id": 327608700458,
+          "primary_id": 266002762658,
+          "primary_role": "knight",
+          "positive_damage_victims": [
+            {
+              "role": "knight",
+              "damage": 12.0,
+              "id": 266002762658,
+              "team": 0,
+              "position": [
+                527.882385253906,
+                467.239654541016
+              ]
+            },
+            {
+              "role": "ranger",
+              "damage": 6.59999999999999,
+              "id": 267428826056,
+              "team": 0,
+              "position": [
+                558.489807128906,
+                428.0
+              ]
+            },
+            {
+              "role": "mage",
+              "damage": 6.59999999999999,
+              "id": 268854889460,
+              "team": 0,
+              "position": [
+                469.820007324219,
+                493.859985351562
+              ]
+            }
+          ],
+          "postdraw_other_living_heroes": [
+            {
+              "id": 267428826056,
+              "role": "ranger",
+              "distance": 49.7650958236042
+            },
+            {
+              "id": 268854889460,
+              "role": "mage",
+              "distance": 63.873951993850454
+            }
+          ]
+        }
+      ],
+      "coverage": {
+        "multi_victim_firepot": true
+      },
+      "not_observed": [],
+      "limits": "Natural F6 combat. Direct legal prep configuration and plan resources, not drag/target UI coverage. Zero triggers are gaps; no human motion acceptance."
+    },
+    "court_overtake_hunt": {
+      "artifact_id": 15943984015,
+      "archive_sha256": "df70f48f8684d272ef24cf2c2a36961391aeecae7fe6e1102810098eb9add104",
+      "manifest": {
+        "motion.mp4": "408fc7971ae44e27f9de8ba6d5b4a2e7ad383aeaf0decd82221aa4f9b8b59e3e",
+        "mixer.wav": "bcdbe3dbf0d4d8f8a495451de4677efe2dc129fb99a9b81f7655bbe59d966de6",
+        "events.jsonl": "0c407416dae4b1003f02fddd77ede65230ef10939507881109d29940e9779cc2",
+        "report.json": "037ce38984704d8dbc83de05ef6a32cd1bec4232614feaf6df22b7e1641d0ac6",
+        "special123.json": "6225bbbf4fee610d3942d974a75354d5259ad50c02d4c046040404fcfbb27213",
+        "revision.txt": "268b53e1b946d4891061c546f3a292bb0d0428293bac347f227ffc989bdabfac"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "859",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 14.316667
+      },
+      "route": "court_overtake_hunt",
+      "kind": "court",
+      "fixture": {
+        "gold": 200,
+        "roles": [
+          "knight",
+          "ranger",
+          "mage"
+        ],
+        "seed": 714,
+        "upgrades": false
+      },
+      "natural_won": true,
+      "plans": [
+        {
+          "delay": 0,
+          "engine_frame": 4,
+          "hero": "knight",
+          "mode": "hunt",
+          "route": "court_overtake_hunt",
+          "sample": -1,
+          "target_role": "ash_scrivener",
+          "type": "fixture_plan",
+          "wave": 1
+        },
+        {
+          "delay": 12,
+          "engine_frame": 4,
+          "hero": "ranger",
+          "mode": "hold",
+          "route": "court_overtake_hunt",
+          "sample": -1,
+          "target_role": "",
+          "type": "fixture_plan",
+          "wave": 1
+        },
+        {
+          "delay": 12,
+          "engine_frame": 4,
+          "hero": "mage",
+          "mode": "hold",
+          "route": "court_overtake_hunt",
+          "sample": -1,
+          "target_role": "",
+          "type": "fixture_plan",
+          "wave": 1
+        }
+      ],
+      "placements": [
+        {
+          "body_radius": 22.0,
+          "engine_frame": 4,
+          "global_position": [
+            476.839996337891,
+            563.5
+          ],
+          "hero": "knight",
+          "id": 186159990951,
+          "legal_region": [
+            140.0,
+            442.0,
+            395.0,
+            51.0
+          ],
+          "placement_enabled": true,
+          "position": [
+            456.839996337891,
+            467.5
+          ],
+          "route": "court_overtake_hunt",
+          "sample": -1,
+          "type": "fixture_placement",
+          "wave": 1
+        },
+        {
+          "body_radius": 22.0,
+          "engine_frame": 4,
+          "global_position": [
+            533.0,
+            563.5
+          ],
+          "hero": "ranger",
+          "id": 187485391053,
+          "legal_region": [
+            140.0,
+            442.0,
+            395.0,
+            51.0
+          ],
+          "placement_enabled": true,
+          "position": [
+            513.0,
+            467.5
+          ],
+          "route": "court_overtake_hunt",
+          "sample": -1,
+          "type": "fixture_placement",
+          "wave": 1
+        },
+        {
+          "body_radius": 22.0,
+          "engine_frame": 4,
+          "global_position": [
+            410.149993896484,
+            563.5
+          ],
+          "hero": "mage",
+          "id": 188810791161,
+          "legal_region": [
+            140.0,
+            442.0,
+            395.0,
+            51.0
+          ],
+          "placement_enabled": true,
+          "position": [
+            390.149993896484,
+            467.5
+          ],
+          "route": "court_overtake_hunt",
+          "sample": -1,
+          "type": "fixture_placement",
+          "wave": 1
+        }
+      ],
+      "transitions": [
+        {
+          "engine_frame": 5,
+          "warnings": 0,
+          "verdicts": 0,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "idle"
+        },
+        {
+          "engine_frame": 112,
+          "warnings": 0,
+          "verdicts": 0,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "rest"
+        },
+        {
+          "engine_frame": 172,
+          "warnings": 1,
+          "verdicts": 0,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "warning"
+        },
+        {
+          "engine_frame": 256,
+          "warnings": 1,
+          "verdicts": 1,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "active"
+        },
+        {
+          "engine_frame": 407,
+          "warnings": 1,
+          "verdicts": 1,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "rest"
+        },
+        {
+          "engine_frame": 564,
+          "warnings": 1,
+          "verdicts": 1,
+          "interrupted": 1,
+          "bailiff_redirects": 0,
+          "phase": "idle"
+        }
+      ],
+      "maxima": {
+        "warnings": 1,
+        "verdicts": 1,
+        "interrupted": 1,
+        "bailiff_redirects": 0
+      },
+      "active_or_warning_interruptions": [],
+      "observed_redirects": [],
+      "verdict_openings": [
+        {
+          "frame": 256,
+          "marked_id": 187485391053,
+          "marked_role": "ranger",
+          "bailiff_targets": [
+            {
+              "id": 192820545903,
+              "before": 187485391053,
+              "after": 187485391053
+            },
+            {
+              "id": 194045282715,
+              "before": 187485391053,
+              "after": 187485391053
+            }
+          ]
+        }
+      ],
+      "coverage": {
+        "active_or_warning_interruption": false,
+        "actual_bailiff_redirect": false
+      },
+      "not_observed": [
+        "active_or_warning_interruption",
+        "actual_bailiff_redirect"
+      ],
+      "limits": "Natural F6 combat. Direct legal prep configuration and plan resources, not drag/target UI coverage. Zero triggers are gaps; no human motion acceptance."
+    },
+    "firepot_duo_front_pair": {
+      "artifact_id": 15943947216,
+      "archive_sha256": "7d0f6bbf83583e58765651bd00c571eb2d48743b5bf03203fa51561483f88f6b",
+      "manifest": {
+        "motion.mp4": "cb7d0a7c83dd1ba79026fa7c762e285382a26c3f2beacc6a21e0f1699737499b",
+        "mixer.wav": "e364abb8a6974a04de63b10e16ecbc872232302f9ba0ca88591f5f1b8e71438c",
+        "events.jsonl": "ac0d6b8f61f6135ec4fbc80d363a8ee2f4fbf34cfefa0ffa66da1e22b0a6181e",
+        "report.json": "26a57a693ceedec73229e1677a86dca29455f81963bd4892eac9c17219ce6327",
+        "special123.json": "7ee6b4138caad87d0d4fd71b0dfc137f3880724e42ae70d462582382b21bb08a",
+        "revision.txt": "268b53e1b946d4891061c546f3a292bb0d0428293bac347f227ffc989bdabfac"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "670",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 11.166667
+      },
+      "route": "firepot_duo_front_pair",
+      "kind": "road",
+      "fixture": {
+        "gold": 200,
+        "roles": [
+          "ranger",
+          "mage"
+        ],
+        "seed": 713,
+        "upgrades": false
+      },
+      "natural_won": true,
+      "plans": [
+        {
+          "delay": 0,
+          "engine_frame": 4,
+          "hero": "ranger",
+          "mode": "assault",
+          "route": "firepot_duo_front_pair",
+          "sample": -1,
+          "target_role": "",
+          "type": "fixture_plan",
+          "wave": 1
+        },
+        {
+          "delay": 0,
+          "engine_frame": 4,
+          "hero": "mage",
+          "mode": "assault",
+          "route": "firepot_duo_front_pair",
+          "sample": -1,
+          "target_role": "",
+          "type": "fixture_plan",
+          "wave": 1
+        },
+        {
+          "delay": 12,
+          "engine_frame": 312,
+          "hero": "ranger",
+          "mode": "hold",
+          "route": "firepot_duo_front_pair",
+          "sample": 307,
+          "target_role": "",
+          "type": "fixture_plan",
+          "wave": 2
+        },
+        {
+          "delay": 12,
+          "engine_frame": 312,
+          "hero": "mage",
+          "mode": "hold",
+          "route": "firepot_duo_front_pair",
+          "sample": 307,
+          "target_role": "",
+          "type": "fixture_plan",
+          "wave": 2
+        }
+      ],
+      "placements": [
+        {
+          "body_radius": 22.0,
+          "engine_frame": 312,
+          "global_position": [
+            525.97998046875,
+            436.140014648438
+          ],
+          "hero": "ranger",
+          "id": 265331674018,
+          "legal_region": [
+            140.0,
+            310.0,
+            395.0,
+            118.0
+          ],
+          "placement_enabled": true,
+          "position": [
+            505.980010986328,
+            340.140014648438
+          ],
+          "route": "firepot_duo_front_pair",
+          "sample": 307,
+          "type": "fixture_placement",
+          "wave": 2
+        },
+        {
+          "body_radius": 22.0,
+          "engine_frame": 312,
+          "global_position": [
+            525.97998046875,
+            493.859985351562
+          ],
+          "hero": "mage",
+          "id": 266757737416,
+          "legal_region": [
+            140.0,
+            310.0,
+            395.0,
+            118.0
+          ],
+          "placement_enabled": true,
+          "position": [
+            505.980010986328,
+            397.859985351562
+          ],
+          "route": "firepot_duo_front_pair",
+          "sample": 307,
+          "type": "fixture_placement",
+          "wave": 2
+        }
+      ],
+      "transitions": [
+        {
+          "engine_frame": 5,
+          "wave": 1
+        },
+        {
+          "engine_frame": 312,
+          "wave": 2
+        }
+      ],
+      "maxima": {
+        "wave": 2
+      },
+      "firepot_contacts": [
+        {
+          "frame": 459,
+          "actor_id": 324035153351,
+          "primary_id": 265331674018,
+          "primary_role": "ranger",
+          "positive_damage_victims": [
+            {
+              "role": "ranger",
+              "damage": 10.8,
+              "id": 265331674018,
+              "team": 0,
+              "position": [
+                577.56201171875,
+                437.524444580078
+              ]
+            },
+            {
+              "role": "mage",
+              "damage": 5.94,
+              "id": 266757737416,
+              "team": 0,
+              "position": [
+                542.176452636719,
+                490.708068847656
+              ]
+            }
+          ],
+          "postdraw_other_living_heroes": [
+            {
+              "id": 266757737416,
+              "role": "mage",
+              "distance": 63.879853489052564
+            }
+          ]
+        }
+      ],
+      "coverage": {
+        "multi_victim_firepot": true
+      },
+      "not_observed": [],
+      "limits": "Natural F6 combat. Direct legal prep configuration and plan resources, not drag/target UI coverage. Zero triggers are gaps; no human motion acceptance."
+    },
+    "firepot_duo_stagger": {
+      "artifact_id": 15943758137,
+      "archive_sha256": "bff8154a7eefc54a2c013f9b411040a728706988b4103c6c6ba1b46c6342e6bc",
+      "manifest": {
+        "motion.mp4": "127562718b29bb2d58bc85c72517053d07d3dfa91c1addd719c46c05e174a14b",
+        "mixer.wav": "26abc4ff13c3ca0053aa672ee78ea62f0ef40e5c7c15a7f580da4a96642e7ba9",
+        "events.jsonl": "c48e8f9cf5cb6ac6eac8b57683b4ef2dfe7c5bcec85cb2f4ed49ec1866e22ef1",
+        "report.json": "975afe05de1e078c781698336d3e2d29d167df0e296857f394c431c84be4cd19",
+        "special123.json": "36d62edbf6a47949c21128e23f1bfb2e367d74165c48b384bfb7886d79642cbc",
+        "revision.txt": "268b53e1b946d4891061c546f3a292bb0d0428293bac347f227ffc989bdabfac"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "708",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 11.8
+      },
+      "route": "firepot_duo_stagger",
+      "kind": "road",
+      "fixture": {
+        "gold": 200,
+        "roles": [
+          "ranger",
+          "mage"
+        ],
+        "seed": 714,
+        "upgrades": false
+      },
+      "natural_won": true,
+      "plans": [
+        {
+          "delay": 0,
+          "engine_frame": 4,
+          "hero": "ranger",
+          "mode": "assault",
+          "route": "firepot_duo_stagger",
+          "sample": -1,
+          "target_role": "",
+          "type": "fixture_plan",
+          "wave": 1
+        },
+        {
+          "delay": 0,
+          "engine_frame": 4,
+          "hero": "mage",
+          "mode": "assault",
+          "route": "firepot_duo_stagger",
+          "sample": -1,
+          "target_role": "",
+          "type": "fixture_plan",
+          "wave": 1
+        },
+        {
+          "delay": 12,
+          "engine_frame": 309,
+          "hero": "ranger",
+          "mode": "hold",
+          "route": "firepot_duo_stagger",
+          "sample": 304,
+          "target_role": "",
+          "type": "fixture_plan",
+          "wave": 2
+        },
+        {
+          "delay": 12,
+          "engine_frame": 309,
+          "hero": "mage",
+          "mode": "hold",
+          "route": "firepot_duo_stagger",
+          "sample": 304,
+          "target_role": "",
+          "type": "fixture_plan",
+          "wave": 2
+        }
+      ],
+      "placements": [
+        {
+          "body_radius": 22.0,
+          "engine_frame": 309,
+          "global_position": [
+            473.329986572266,
+            444.279998779297
+          ],
+          "hero": "ranger",
+          "id": 265331674018,
+          "legal_region": [
+            140.0,
+            310.0,
+            395.0,
+            118.0
+          ],
+          "placement_enabled": true,
+          "position": [
+            453.329986572266,
+            348.279998779297
+          ],
+          "route": "firepot_duo_stagger",
+          "sample": 304,
+          "type": "fixture_placement",
+          "wave": 2
+        },
+        {
+          "body_radius": 22.0,
+          "engine_frame": 309,
+          "global_position": [
+            525.97998046875,
+            485.720001220703
+          ],
+          "hero": "mage",
+          "id": 266757737416,
+          "legal_region": [
+            140.0,
+            310.0,
+            395.0,
+            118.0
+          ],
+          "placement_enabled": true,
+          "position": [
+            505.980010986328,
+            389.720001220703
+          ],
+          "route": "firepot_duo_stagger",
+          "sample": 304,
+          "type": "fixture_placement",
+          "wave": 2
+        }
+      ],
+      "transitions": [
+        {
+          "engine_frame": 5,
+          "wave": 1
+        },
+        {
+          "engine_frame": 309,
+          "wave": 2
+        }
+      ],
+      "maxima": {
+        "wave": 2
+      },
+      "firepot_contacts": [
+        {
+          "frame": 461,
+          "actor_id": 323733163463,
+          "primary_id": 266757737416,
+          "primary_role": "mage",
+          "positive_damage_victims": [
+            {
+              "role": "mage",
+              "damage": 10.8,
+              "id": 266757737416,
+              "team": 0,
+              "position": [
+                550.036987304688,
+                483.089508056641
+              ]
+            }
+          ],
+          "postdraw_other_living_heroes": [
+            {
+              "id": 265331674018,
+              "role": "ranger",
+              "distance": 85.96593494932765
+            }
+          ]
+        }
+      ],
+      "coverage": {
+        "multi_victim_firepot": false
+      },
+      "not_observed": [
+        "multi_victim_firepot"
+      ],
+      "limits": "Natural F6 combat. Direct legal prep configuration and plan resources, not drag/target UI coverage. Zero triggers are gaps; no human motion acceptance."
+    }
+  },
+  "visual_review": {
+    "frames_reviewed": "5 Firepot duo, 8 Firepot trio, 7 Court second verdict; real 1280x720 60fps source, native-scale crops.",
+    "firepot": "Both duo and trio display actual contact accents on each positive-damage victim; thin orange circle low contrast on hay and overlaps silhouettes/names in places, pulse not exact area boundary. No gameplay issue established; possible separate readability pass.",
+    "court": "New second warning visible f624\u2013639 and seal/tether removed on f640 death; crowded labels close to fixed-offset seal. No actual guard redirect or active-phase interruption observed.",
+    "review_image": "special123_review.jpg",
+    "review_image_sha256": "0c225b9ac10b72eb6c5e9099cf8958a4790d7c844449c44429627573a7a4524a"
+  },
+  "limits": "No human full-speed motion/listening acceptance. Capture and report success is not complete trigger coverage.",
+  "totals": {
+    "native_frames": 4923,
+    "verified_manifest_files": 36,
+    "natural_wins": 6,
+    "actual_multi_victim_contacts": 3,
+    "actual_warning_interruptions": 1,
+    "actual_guard_redirects": 0
+  }
+}

@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Enemy Special 12.3 verified / Shepherd Rush 12.4 · QA checkpoint · 2026-12-05
+
+- Six natural native tests verified; three genuine multi-victim Firepot contacts, one warning-phase Scribe interruption, zero actual Bailiff redirects/active-phase interruptions. Persist native crops and exact damage/phase evidence. Stage depth-sorted local floor notches instead of the prior QA overlay with same marker geometry and eligibility, strict paired trace/PCM and z-depth gate; native results pending. No production change.
+
 ## Shepherd Rush 12.2 verified / Enemy Special 12.3 · QA checkpoint · 2026-12-05
 
 - Verify all three native paired archives: 40,999 identical normalized original rows per side, 7,704 movie frames, exact PCM, 234 true mark samples. Native stills confirm onset and cleanup; identify overlap with foreground lamb in close formation. Keep visual candidate isolated awaiting refinement/approval. Stage six new lawful natural Firepot/Court trigger-coverage routes; new native jobs in progress. No production gameplay, visuals, audio or asset changes.
