@@ -952,6 +952,16 @@ func _live_boss_contact_sync() -> bool:
 # Keep gameplay timers and every unreviewed atlas unchanged.
 # The special ability controllers retain their own authority.
 const ENEMY_CONTACT_POSES := {
+	"drowned_ferryman": {"prep":[1,2],"contact":3,"recovery":[[0.085,3],[0.17,4],[0.25,5]]},
+	"drowned_hand": {"prep":[1,2],"contact":3,"recovery":[[0.07,3],[0.15,4],[0.23,5]]},
+	"extinguished_guide": {"prep":[0,1],"contact":2,"recovery":[[0.085,2],[0.16,3],[0.23,4]]},
+	"lantern_bearer": {"prep":[1,2],"contact":3,"recovery":[[0.085,3],[0.17,4],[0.24,5]]},
+	"road_sentinel": {"prep":[0,1],"contact":3,"recovery":[[0.075,3],[0.15,4],[0.23,5]]},
+	"oil_acolyte": {"prep":[0,1],"contact":2,"recovery":[[0.085,2],[0.19,5]]},
+	"lantern_archer": {"prep":[1,2],"contact":3,"recovery":[[0.075,3],[0.155,4],[0.23,5]]},
+	"mute_magistrate": {"prep":[1,3],"contact":4,"recovery":[[0.095,4],[0.21,5]]},
+	"ash_scrivener": {"prep":[1,2],"contact":4,"recovery":[[0.085,4],[0.19,5]]},
+	"bone_bailiff": {"prep":[1,2],"contact":3,"recovery":[[0.09,3],[0.22,5]]},
 	"unstable_homunculus": {"prep":[1,2],"contact":3,"recovery":[[0.06,3],[0.145,4],[0.24,5]]},
 	"bone_shepherd": {"prep":[1,2],"contact":3,"recovery":[[0.10,3],[0.21,5]]},
 	"ossuary_lamb": {"prep":[0,1],"contact":3,"recovery":[[0.065,3],[0.145,4],[0.22,5]]},

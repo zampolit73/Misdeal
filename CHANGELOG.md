@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Enemy Animation 10.1 · live promotion and 10.2 QA · 2026-12-05
+
+- Promote ten individually native-reviewed ordinary Act I enemy contact/recovery mappings. 17/17 strikes, 17,158 exact gameplay rows, 496 target-only presentation changes, three identical mixer PCM pairs. Retain all previous routes and add three permanent native regressions (16 total). No mechanics, art or audio changes.
+- Stage seven genuine Act II F6 coverage routes for the final five uncorrected contact roles, including scout objective, trap, banner, firepot wave/splash and cutthroat targeting; all seven headless route probes passed, native evidence pending.
+
 ## Enemy Animation 10.1 · QA checkpoint · 2026-12-05
 
 - Verify 9.9 integrated thirteen native jobs and three additional natural Act I baseline routes. Observe 17 unsynchronized contacts across ten roles. Stage individually selected existing-source mappings and exact gameplay/transform/controller/PCM comparison on isolated QA branch; no main runtime, art, rules or audio change.

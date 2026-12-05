@@ -1,0 +1,1623 @@
+{
+  "native_pair_run": 47501742533,
+  "pair_revision": "763d4a068b9e8fbbfdc347cb1169709fad8dbf07",
+  "baseline_coverage_run": 47499864592,
+  "review": "all three pairs accepted for production contact timing; exact current source assets retained",
+  "roles_promoted": 10,
+  "live_role_count_after_promotion": 30,
+  "total_roles": 35,
+  "routes": {
+    "court_solo": {
+      "artifact_id": 15924928659,
+      "archive_sha256": "a619056f52145f6e040a3bb4074bea9d9735e7ab9c9349b4d35effc60bea28bd",
+      "comparison": {
+        "changed_display_samples": {
+          "bone_bailiff": 72,
+          "mute_magistrate": 31,
+          "ash_scrivener": 75
+        },
+        "route": "court_solo",
+        "revision": "763d4a068b9e8fbbfdc347cb1169709fad8dbf07",
+        "gameplay_equal": true,
+        "gameplay_rows": [
+          5777,
+          5777
+        ],
+        "pcm_equal": true,
+        "roles": {
+          "mute_magistrate": {
+            "baseline": {
+              "actors": 1,
+              "polished": true,
+              "attack_samples": [
+                {
+                  "frame": 449,
+                  "id": 188575910098,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 0,
+                  "state": "attack"
+                }
+              ],
+              "heal_events": [],
+              "states": {
+                "idle": {
+                  "samples": 169,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "walk": {
+                  "samples": 333,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "attack": {
+                  "samples": 24,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "hit": {
+                  "samples": 25,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "death": {
+                  "samples": 392,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              "meaningful_walk_samples": 277,
+              "reverse_walk_samples": 0
+            },
+            "candidate": {
+              "actors": 1,
+              "polished": true,
+              "attack_samples": [
+                {
+                  "frame": 449,
+                  "id": 188575910098,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 4,
+                  "state": "attack"
+                }
+              ],
+              "heal_events": [],
+              "states": {
+                "idle": {
+                  "samples": 180,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "walk": {
+                  "samples": 326,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "attack": {
+                  "samples": 20,
+                  "source_cels": [
+                    1,
+                    4,
+                    5
+                  ]
+                },
+                "hit": {
+                  "samples": 25,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "death": {
+                  "samples": 392,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              "meaningful_walk_samples": 277,
+              "reverse_walk_samples": 0
+            }
+          },
+          "ash_scrivener": {
+            "baseline": {
+              "actors": 1,
+              "polished": true,
+              "attack_samples": [
+                {
+                  "frame": 471,
+                  "id": 189918087417,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 0,
+                  "state": "attack"
+                },
+                {
+                  "frame": 607,
+                  "id": 189918087417,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 0,
+                  "state": "attack"
+                }
+              ],
+              "heal_events": [],
+              "states": {
+                "idle": {
+                  "samples": 223,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "walk": {
+                  "samples": 535,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "attack": {
+                  "samples": 48,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "hit": {
+                  "samples": 16,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "death": {
+                  "samples": 121,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              "meaningful_walk_samples": 503,
+              "reverse_walk_samples": 0
+            },
+            "candidate": {
+              "actors": 1,
+              "polished": true,
+              "attack_samples": [
+                {
+                  "frame": 471,
+                  "id": 189918087417,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 4,
+                  "state": "attack"
+                },
+                {
+                  "frame": 607,
+                  "id": 189918087417,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 4,
+                  "state": "attack"
+                }
+              ],
+              "heal_events": [],
+              "states": {
+                "idle": {
+                  "samples": 231,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "walk": {
+                  "samples": 524,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "attack": {
+                  "samples": 51,
+                  "source_cels": [
+                    1,
+                    2,
+                    4,
+                    5
+                  ]
+                },
+                "hit": {
+                  "samples": 16,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "death": {
+                  "samples": 121,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              "meaningful_walk_samples": 503,
+              "reverse_walk_samples": 0
+            }
+          },
+          "bone_bailiff": {
+            "baseline": {
+              "actors": 2,
+              "polished": true,
+              "attack_samples": [
+                {
+                  "frame": 291,
+                  "id": 191260264735,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 0,
+                  "state": "attack"
+                },
+                {
+                  "frame": 322,
+                  "id": 192485001539,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 0,
+                  "state": "attack"
+                },
+                {
+                  "frame": 436,
+                  "id": 192485001539,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 0,
+                  "state": "attack"
+                }
+              ],
+              "heal_events": [],
+              "states": {
+                "idle": {
+                  "samples": 304,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "walk": {
+                  "samples": 404,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "attack": {
+                  "samples": 51,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "hit": {
+                  "samples": 40,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "death": {
+                  "samples": 1087,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              "meaningful_walk_samples": 368,
+              "reverse_walk_samples": 0
+            },
+            "candidate": {
+              "actors": 2,
+              "polished": true,
+              "attack_samples": [
+                {
+                  "frame": 291,
+                  "id": 191260264735,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 3,
+                  "state": "attack"
+                },
+                {
+                  "frame": 322,
+                  "id": 192485001539,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 3,
+                  "state": "attack"
+                },
+                {
+                  "frame": 436,
+                  "id": 192485001539,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 3,
+                  "state": "attack"
+                }
+              ],
+              "heal_events": [],
+              "states": {
+                "idle": {
+                  "samples": 309,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "walk": {
+                  "samples": 397,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "attack": {
+                  "samples": 53,
+                  "source_cels": [
+                    1,
+                    2,
+                    3,
+                    5
+                  ]
+                },
+                "hit": {
+                  "samples": 40,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "death": {
+                  "samples": 1087,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              "meaningful_walk_samples": 368,
+              "reverse_walk_samples": 0
+            }
+          }
+        },
+        "special_coverage": {
+          "enemy97_enemy101_baseline": {
+            "warnings": 2,
+            "verdicts": 2,
+            "interrupted": 0,
+            "bailiff_redirects": 0
+          },
+          "enemy97_enemy101_candidate": {
+            "warnings": 2,
+            "verdicts": 2,
+            "interrupted": 0,
+            "bailiff_redirects": 0
+          }
+        },
+        "issues": [],
+        "limits": "Native paired source-pose coverage, not literal painted foot/weapon contact, complete lifecycle, or human acceptance. Heal rows observe actual positive healing only. PCM wall-time limiter may vary."
+      },
+      "manifest_entries": {
+        "enemy97_enemy101_baseline": {
+          "motion.mp4": "3ea0a1cfd148f52f53164a8a98080932e638fdf9b88684dfdd46a4097619fbb4",
+          "mixer.wav": "04cc887cc5ca9a8b86cf545c0ef2840add27229fa3a77b24c2e7a2374fe0f13f",
+          "events.jsonl": "71b6dfe5083aa017441e81c4c6a71a17827dfe24ef783e02223a48b02c372561",
+          "report.json": "e4374a888f95f66405605c29a8e09ab92657ec1a090fd2f5c7e7f08e64319071",
+          "revision.txt": "0b29f982db6df21c77959b144a25590b54adfbd5d637eb1dc7960ad2a4ecac38"
+        },
+        "enemy97_enemy101_candidate": {
+          "motion.mp4": "a8a750fd1ab6b9e84971d5536113d86c92aec5fd3926b45daa62d7e298811ae1",
+          "mixer.wav": "04cc887cc5ca9a8b86cf545c0ef2840add27229fa3a77b24c2e7a2374fe0f13f",
+          "events.jsonl": "0085169d0d77ae65dc64d11f01557fdfb8bd4155ba98fe2e8d62ccf3fbc570cd",
+          "report.json": "f179d0396337d2198b0716ab9310d423fb6591d31290e3fa9052f307b44ee601",
+          "revision.txt": "0b29f982db6df21c77959b144a25590b54adfbd5d637eb1dc7960ad2a4ecac38"
+        }
+      },
+      "comparison_sha256": "5b2aa7bcbea12fda69e464c2d97cae69829f36040bf4e15f6de7b67d7afbcefc"
+    },
+    "crossing_solo": {
+      "artifact_id": 15924764194,
+      "archive_sha256": "9f1c06d7362ce1905091cdda0f26d92df6d01a984d6848528f1b6e411b320dd6",
+      "comparison": {
+        "changed_display_samples": {
+          "drowned_hand": 78,
+          "drowned_ferryman": 71
+        },
+        "route": "crossing_solo",
+        "revision": "763d4a068b9e8fbbfdc347cb1169709fad8dbf07",
+        "gameplay_equal": true,
+        "gameplay_rows": [
+          4045,
+          4045
+        ],
+        "pcm_equal": true,
+        "roles": {
+          "drowned_ferryman": {
+            "baseline": {
+              "actors": 1,
+              "polished": true,
+              "attack_samples": [
+                {
+                  "frame": 498,
+                  "id": 188575910098,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 0,
+                  "state": "attack"
+                },
+                {
+                  "frame": 602,
+                  "id": 188575910098,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 0,
+                  "state": "attack"
+                }
+              ],
+              "heal_events": [],
+              "states": {
+                "idle": {
+                  "samples": 212,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "walk": {
+                  "samples": 384,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "attack": {
+                  "samples": 48,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "hit": {
+                  "samples": 32,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "death": {
+                  "samples": 121,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              "meaningful_walk_samples": 356,
+              "reverse_walk_samples": 0
+            },
+            "candidate": {
+              "actors": 1,
+              "polished": true,
+              "attack_samples": [
+                {
+                  "frame": 498,
+                  "id": 188575910098,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 3,
+                  "state": "attack"
+                },
+                {
+                  "frame": 602,
+                  "id": 188575910098,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 3,
+                  "state": "attack"
+                }
+              ],
+              "heal_events": [],
+              "states": {
+                "idle": {
+                  "samples": 216,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "walk": {
+                  "samples": 374,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "attack": {
+                  "samples": 55,
+                  "source_cels": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "hit": {
+                  "samples": 31,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "death": {
+                  "samples": 121,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              "meaningful_walk_samples": 356,
+              "reverse_walk_samples": 0
+            }
+          },
+          "drowned_hand": {
+            "baseline": {
+              "actors": 2,
+              "polished": true,
+              "attack_samples": [
+                {
+                  "frame": 300,
+                  "id": 189918087417,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 0,
+                  "state": "attack"
+                },
+                {
+                  "frame": 390,
+                  "id": 191142824223,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 0,
+                  "state": "attack"
+                }
+              ],
+              "heal_events": [],
+              "states": {
+                "idle": {
+                  "samples": 281,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "walk": {
+                  "samples": 455,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "attack": {
+                  "samples": 48,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "hit": {
+                  "samples": 26,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "death": {
+                  "samples": 784,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              "meaningful_walk_samples": 424,
+              "reverse_walk_samples": 0
+            },
+            "candidate": {
+              "actors": 2,
+              "polished": true,
+              "attack_samples": [
+                {
+                  "frame": 300,
+                  "id": 189918087417,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 3,
+                  "state": "attack"
+                },
+                {
+                  "frame": 390,
+                  "id": 191142824223,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 3,
+                  "state": "attack"
+                }
+              ],
+              "heal_events": [],
+              "states": {
+                "idle": {
+                  "samples": 288,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "walk": {
+                  "samples": 438,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "attack": {
+                  "samples": 58,
+                  "source_cels": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "hit": {
+                  "samples": 26,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "death": {
+                  "samples": 784,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              "meaningful_walk_samples": 424,
+              "reverse_walk_samples": 0
+            }
+          }
+        },
+        "special_coverage": {
+          "enemy97_enemy101_baseline": {
+            "warnings": 1,
+            "surges": 1,
+            "units_pushed": 0,
+            "slow_resets": 0
+          },
+          "enemy97_enemy101_candidate": {
+            "warnings": 1,
+            "surges": 1,
+            "units_pushed": 0,
+            "slow_resets": 0
+          }
+        },
+        "issues": [],
+        "limits": "Native paired source-pose coverage, not literal painted foot/weapon contact, complete lifecycle, or human acceptance. Heal rows observe actual positive healing only. PCM wall-time limiter may vary."
+      },
+      "manifest_entries": {
+        "enemy97_enemy101_baseline": {
+          "motion.mp4": "88020e07636dd745208fb9c70cc8be0c2bd4897ad9a6ef88e74b5085fc9d3e1c",
+          "mixer.wav": "c4f9841659396ab0e030f59669d11dd5d5691cb6c7509fe83d7fd697a08eaf05",
+          "events.jsonl": "f827964c3346f9a3d2fce20d1f2fb34d3dc44801a2e87af0c5fea987c458dc79",
+          "report.json": "30ccaab37d771e41b170c0224b7375afcaaeab865b6ca85e00c58ea4b6059ddb",
+          "revision.txt": "0b29f982db6df21c77959b144a25590b54adfbd5d637eb1dc7960ad2a4ecac38"
+        },
+        "enemy97_enemy101_candidate": {
+          "motion.mp4": "b8fb64dc8ac33a59c58dc409c757af2ef86f44b8e020b588393ca59d4e5b4312",
+          "mixer.wav": "c4f9841659396ab0e030f59669d11dd5d5691cb6c7509fe83d7fd697a08eaf05",
+          "events.jsonl": "6f5aba8f52333b715bcfb950f3ef551a4a1793f7d132fa5d5fe252d6c71605bb",
+          "report.json": "9c03b5aeb0e20cc503517b0569a5e46ac32f01ffc057edf638ed58043368a6be",
+          "revision.txt": "0b29f982db6df21c77959b144a25590b54adfbd5d637eb1dc7960ad2a4ecac38"
+        }
+      },
+      "comparison_sha256": "25eafa9cb6a8e6867767ef17b9c76ccc05a05fa73adcfb85c1493a23b94d06b3"
+    },
+    "lantern_solo": {
+      "artifact_id": 15924654861,
+      "archive_sha256": "e3433cec7398612bda9a6138a22e49ee06c5e3e4c1b098f84797386bcb2048a4",
+      "comparison": {
+        "changed_display_samples": {
+          "road_sentinel": 44,
+          "lantern_bearer": 11,
+          "oil_acolyte": 12,
+          "lantern_archer": 77,
+          "extinguished_guide": 25
+        },
+        "route": "lantern_solo",
+        "revision": "763d4a068b9e8fbbfdc347cb1169709fad8dbf07",
+        "gameplay_equal": true,
+        "gameplay_rows": [
+          7336,
+          7336
+        ],
+        "pcm_equal": true,
+        "roles": {
+          "extinguished_guide": {
+            "baseline": {
+              "actors": 1,
+              "polished": true,
+              "attack_samples": [
+                {
+                  "frame": 523,
+                  "id": 188575910098,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 0,
+                  "state": "attack"
+                }
+              ],
+              "heal_events": [],
+              "states": {
+                "idle": {
+                  "samples": 175,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "walk": {
+                  "samples": 402,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "attack": {
+                  "samples": 24,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "hit": {
+                  "samples": 32,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "death": {
+                  "samples": 397,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              "meaningful_walk_samples": 369,
+              "reverse_walk_samples": 0
+            },
+            "candidate": {
+              "actors": 1,
+              "polished": true,
+              "attack_samples": [
+                {
+                  "frame": 523,
+                  "id": 188575910098,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 2,
+                  "state": "attack"
+                }
+              ],
+              "heal_events": [],
+              "states": {
+                "idle": {
+                  "samples": 185,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "walk": {
+                  "samples": 402,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "attack": {
+                  "samples": 15,
+                  "source_cels": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "hit": {
+                  "samples": 31,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "death": {
+                  "samples": 397,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              "meaningful_walk_samples": 369,
+              "reverse_walk_samples": 0
+            }
+          },
+          "lantern_bearer": {
+            "baseline": {
+              "actors": 1,
+              "polished": true,
+              "attack_samples": [
+                {
+                  "frame": 321,
+                  "id": 189918087417,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 0,
+                  "state": "attack"
+                }
+              ],
+              "heal_events": [],
+              "states": {
+                "idle": {
+                  "samples": 109,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "walk": {
+                  "samples": 246,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "attack": {
+                  "samples": 4,
+                  "source_cels": [
+                    0
+                  ]
+                },
+                "hit": {
+                  "samples": 16,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "death": {
+                  "samples": 655,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              "meaningful_walk_samples": 197,
+              "reverse_walk_samples": 0
+            },
+            "candidate": {
+              "actors": 1,
+              "polished": true,
+              "attack_samples": [
+                {
+                  "frame": 321,
+                  "id": 189918087417,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 3,
+                  "state": "attack"
+                }
+              ],
+              "heal_events": [],
+              "states": {
+                "idle": {
+                  "samples": 109,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "walk": {
+                  "samples": 239,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "attack": {
+                  "samples": 11,
+                  "source_cels": [
+                    2,
+                    3
+                  ]
+                },
+                "hit": {
+                  "samples": 16,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "death": {
+                  "samples": 655,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              "meaningful_walk_samples": 197,
+              "reverse_walk_samples": 0
+            }
+          },
+          "road_sentinel": {
+            "baseline": {
+              "actors": 1,
+              "polished": true,
+              "attack_samples": [
+                {
+                  "frame": 306,
+                  "id": 191260264735,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 0,
+                  "state": "attack"
+                },
+                {
+                  "frame": 427,
+                  "id": 191260264735,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 0,
+                  "state": "attack"
+                }
+              ],
+              "heal_events": [],
+              "states": {
+                "idle": {
+                  "samples": 244,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "walk": {
+                  "samples": 199,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "attack": {
+                  "samples": 27,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "hit": {
+                  "samples": 32,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "death": {
+                  "samples": 528,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              "meaningful_walk_samples": 189,
+              "reverse_walk_samples": 0
+            },
+            "candidate": {
+              "actors": 1,
+              "polished": true,
+              "attack_samples": [
+                {
+                  "frame": 306,
+                  "id": 191260264735,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 3,
+                  "state": "attack"
+                },
+                {
+                  "frame": 427,
+                  "id": 191260264735,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 3,
+                  "state": "attack"
+                }
+              ],
+              "heal_events": [],
+              "states": {
+                "idle": {
+                  "samples": 235,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "walk": {
+                  "samples": 196,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "attack": {
+                  "samples": 39,
+                  "source_cels": [
+                    0,
+                    1,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "hit": {
+                  "samples": 32,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "death": {
+                  "samples": 528,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              "meaningful_walk_samples": 189,
+              "reverse_walk_samples": 0
+            }
+          },
+          "oil_acolyte": {
+            "baseline": {
+              "actors": 1,
+              "polished": true,
+              "attack_samples": [
+                {
+                  "frame": 368,
+                  "id": 192602442051,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 0,
+                  "state": "attack"
+                }
+              ],
+              "heal_events": [],
+              "states": {
+                "idle": {
+                  "samples": 138,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "walk": {
+                  "samples": 248,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "attack": {
+                  "samples": 12,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "hit": {
+                  "samples": 32,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "death": {
+                  "samples": 600,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              "meaningful_walk_samples": 231,
+              "reverse_walk_samples": 0
+            },
+            "candidate": {
+              "actors": 1,
+              "polished": true,
+              "attack_samples": [
+                {
+                  "frame": 368,
+                  "id": 192602442051,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 2,
+                  "state": "attack"
+                }
+              ],
+              "heal_events": [],
+              "states": {
+                "idle": {
+                  "samples": 138,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "walk": {
+                  "samples": 248,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "attack": {
+                  "samples": 12,
+                  "source_cels": [
+                    2,
+                    5
+                  ]
+                },
+                "hit": {
+                  "samples": 32,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "death": {
+                  "samples": 600,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              "meaningful_walk_samples": 231,
+              "reverse_walk_samples": 0
+            }
+          },
+          "lantern_archer": {
+            "baseline": {
+              "actors": 1,
+              "polished": true,
+              "attack_samples": [
+                {
+                  "frame": 453,
+                  "id": 193944619375,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 0,
+                  "state": "attack"
+                },
+                {
+                  "frame": 568,
+                  "id": 193944619375,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 0,
+                  "state": "attack"
+                }
+              ],
+              "heal_events": [],
+              "states": {
+                "idle": {
+                  "samples": 283,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "walk": {
+                  "samples": 562,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "attack": {
+                  "samples": 48,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "hit": {
+                  "samples": 16,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "death": {
+                  "samples": 121,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              "meaningful_walk_samples": 531,
+              "reverse_walk_samples": 0
+            },
+            "candidate": {
+              "actors": 1,
+              "polished": true,
+              "attack_samples": [
+                {
+                  "frame": 453,
+                  "id": 193944619375,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 3,
+                  "state": "attack"
+                },
+                {
+                  "frame": 568,
+                  "id": 193944619375,
+                  "displayed_anim": "attack",
+                  "displayed_cel": 3,
+                  "state": "attack"
+                }
+              ],
+              "heal_events": [],
+              "states": {
+                "idle": {
+                  "samples": 283,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "walk": {
+                  "samples": 553,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "attack": {
+                  "samples": 57,
+                  "source_cels": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                },
+                "hit": {
+                  "samples": 16,
+                  "source_cels": [
+                    0,
+                    1,
+                    2
+                  ]
+                },
+                "death": {
+                  "samples": 121,
+                  "source_cels": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                }
+              },
+              "meaningful_walk_samples": 531,
+              "reverse_walk_samples": 0
+            }
+          }
+        },
+        "special_coverage": {
+          "enemy97_enemy101_baseline": {
+            "buffed_enemy_count": 3
+          },
+          "enemy97_enemy101_candidate": {
+            "buffed_enemy_count": 3
+          }
+        },
+        "issues": [],
+        "limits": "Native paired source-pose coverage, not literal painted foot/weapon contact, complete lifecycle, or human acceptance. Heal rows observe actual positive healing only. PCM wall-time limiter may vary."
+      },
+      "manifest_entries": {
+        "enemy97_enemy101_baseline": {
+          "motion.mp4": "1f00cd07aad25f0e79a478b6cc13b40c4a911a2865868bb140fe23b393f62d95",
+          "mixer.wav": "00fde132a1cd6842800d0981b8c9c41ab995ee7150d390fb80e8850ad71b63ef",
+          "events.jsonl": "cf693a9692818b359d07a45985442d61dff97badf00872d35a83c4ab9b5ee01d",
+          "report.json": "3515037ff444e08b1e054bf44cf6f4c4fc6ca57ff9da3aaef241d63e3404de3a",
+          "revision.txt": "0b29f982db6df21c77959b144a25590b54adfbd5d637eb1dc7960ad2a4ecac38"
+        },
+        "enemy97_enemy101_candidate": {
+          "motion.mp4": "af133a8bf0450bc85435c0e804ed27d150edb8f04b0a4c00331e470d96ef3138",
+          "mixer.wav": "00fde132a1cd6842800d0981b8c9c41ab995ee7150d390fb80e8850ad71b63ef",
+          "events.jsonl": "c8da677f2b10684c391620a8ddac6ff679238a3aca788b3e6cb08b5386ff7fe4",
+          "report.json": "c75ae4bc91dc62ed33193d46740d739bf0549bcf9bdd75d8b78447b685b4768d",
+          "revision.txt": "0b29f982db6df21c77959b144a25590b54adfbd5d637eb1dc7960ad2a4ecac38"
+        }
+      },
+      "comparison_sha256": "f403f9a4f835ca9f6465077c7d1098953e382bcb6b2e6084390ee59686ed9022"
+    }
+  },
+  "limits": [
+    "204 fixed-scale native crops inspected; approximate movie frame offsets, exact post-draw telemetry contact.",
+    "Dense silhouette overlap and brief interruption remain authentic; no claim of literal weapon overlap or human normal-speed acceptance.",
+    "No special ability timing changes; crossing push/slow reset, Court interruption/redirect, Shepherd whistle/rush/expiry and master-death tether break remain missing evidence."
+  ],
+  "total_ordered_gameplay_rows": 17158,
+  "total_changed_display_samples": 496
+}

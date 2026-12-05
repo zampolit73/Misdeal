@@ -8,6 +8,7 @@ on:
       - '.github/workflows/natural-combat-av.yml'
       - 'scripts/dev/natural_combat_av_capture.gd'
       - 'scripts/ci/verify_natural_combat_av.py'
+      - 'scripts/ci/verify_enemy101_live.py'
       - 'scripts/battle/unit.gd'
 
 permissions:
@@ -47,6 +48,12 @@ jobs:
             variant: enemy97_live
           - route: lab_solo
             variant: enemy97_homunculus_live
+          - route: crossing_solo
+            variant: enemy97_enemy101_live
+          - route: lantern_solo
+            variant: enemy97_enemy101_live
+          - route: court_solo
+            variant: enemy97_enemy101_live
     steps:
       - uses: actions/checkout@v4
       - name: Install checksum-verified Godot

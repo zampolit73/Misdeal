@@ -1,0 +1,140 @@
+{
+  "status": "headless smoke only, no native framebuffer or mixer; telemetry samples not post-draw",
+  "base": "9c645cecd35291a6f3f6f720f4615e35b38bf03e",
+  "qa_branch": "qa/enemy-coverage-102",
+  "qa_revision": "b43d7f37dbc9a43f8fca0be68743dc532c3353de",
+  "native_run": 47502230658,
+  "routes": {
+    "scout_solo": {
+      "won": true,
+      "target": "road_scout",
+      "target_attacks": 2,
+      "attack_victim_roles": [
+        "knight",
+        "knight"
+      ],
+      "waves": [
+        1
+      ],
+      "trap_hits": 0,
+      "banner_peak": 0,
+      "objective_recovered": false,
+      "snared_roles": [],
+      "cutthroat_target_roles": [],
+      "max_positive_damage_victims_per_strike": 1
+    },
+    "trapper_solo": {
+      "won": true,
+      "target": "road_trapper",
+      "target_attacks": 1,
+      "attack_victim_roles": [
+        "knight"
+      ],
+      "waves": [
+        1
+      ],
+      "trap_hits": 1,
+      "banner_peak": 0,
+      "objective_recovered": false,
+      "snared_roles": [
+        "knight"
+      ],
+      "cutthroat_target_roles": [],
+      "max_positive_damage_victims_per_strike": 1
+    },
+    "firepot_solo": {
+      "won": true,
+      "target": "road_firepot",
+      "target_attacks": 1,
+      "attack_victim_roles": [
+        "knight"
+      ],
+      "waves": [
+        1,
+        2
+      ],
+      "trap_hits": 0,
+      "banner_peak": 0,
+      "objective_recovered": false,
+      "snared_roles": [],
+      "cutthroat_target_roles": [],
+      "max_positive_damage_victims_per_strike": 1
+    },
+    "banner_solo": {
+      "won": true,
+      "target": "road_banner",
+      "target_attacks": 1,
+      "attack_victim_roles": [
+        "knight"
+      ],
+      "waves": [
+        1
+      ],
+      "trap_hits": 0,
+      "banner_peak": 2,
+      "objective_recovered": false,
+      "snared_roles": [],
+      "cutthroat_target_roles": [],
+      "max_positive_damage_victims_per_strike": 1
+    },
+    "cutthroat_solo": {
+      "won": true,
+      "target": "road_cutthroat",
+      "target_attacks": 4,
+      "attack_victim_roles": [
+        "knight",
+        "knight",
+        "knight",
+        "knight"
+      ],
+      "waves": [
+        1
+      ],
+      "trap_hits": 0,
+      "banner_peak": 0,
+      "objective_recovered": false,
+      "snared_roles": [],
+      "cutthroat_target_roles": [
+        "knight"
+      ],
+      "max_positive_damage_victims_per_strike": 1
+    },
+    "firepot_trio": {
+      "won": true,
+      "target": "road_firepot",
+      "target_attacks": 1,
+      "attack_victim_roles": [
+        "knight"
+      ],
+      "waves": [
+        1,
+        2
+      ],
+      "trap_hits": 0,
+      "banner_peak": 0,
+      "objective_recovered": false,
+      "snared_roles": [],
+      "cutthroat_target_roles": [],
+      "max_positive_damage_victims_per_strike": 1
+    },
+    "cutthroat_trio": {
+      "won": true,
+      "target": "road_cutthroat",
+      "target_attacks": 1,
+      "attack_victim_roles": [
+        "mage"
+      ],
+      "waves": [
+        1
+      ],
+      "trap_hits": 0,
+      "banner_peak": 0,
+      "objective_recovered": false,
+      "snared_roles": [],
+      "cutthroat_target_roles": [
+        "mage"
+      ],
+      "max_positive_damage_victims_per_strike": 1
+    }
+  }
+}

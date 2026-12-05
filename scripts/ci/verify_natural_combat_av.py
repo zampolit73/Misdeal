@@ -234,9 +234,14 @@ def verify_hit_recovery(rows, route):
             assert set(range(num)) <= {p["displayed_cel"] for p in art if p["displayed_anim"] == anim}, (role, anim)
     return {"moving_recovery_samples":dict(recovered), "recoil_replays":replays}
 
+enemy101 = {}
+if variant == "enemy97_enemy101_live":
+    from verify_enemy101_live import verify_enemy101_live
+    enemy101 = verify_enemy101_live(rows, sys.argv[2], native, result[0])
 hit_recovery = verify_hit_recovery(rows, sys.argv[2]) if variant in ("enemy_sync","enemy96_live","enemy97_live","enemy97_homunculus_live") else {}
 report = {
     "hit_recovery":hit_recovery,
+    "enemy101":enemy101,
     "variant":variant, "attack_contact_poses":contacts,
     "route":sys.argv[2], "revision":(out/"revision.txt").read_text().strip(),
     "result":result[0], "summary":summary[0], "records":dict(counts),
