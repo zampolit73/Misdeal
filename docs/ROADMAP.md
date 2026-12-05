@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Enemy Motion 12.0:** close grounded late-hit pass after 11.4 integration. Test a narrow post-movement idle stance correction for three human roles across five native pairs; preserve stride clock and gameplay. Promote only proven corrections, then reassess motion readability and special gaps. [Handoff](HANDOFF.md).
+
 **Enemy Animation 11.4:** 21 grounded recovery roles live; finish this targeted pass after integration. Move to visible gait and combat readability defects plus unresolved actual special triggers; human full-speed review separate. [Handoff](HANDOFF.md).
 
 **Enemy Animation 11.3:** 12 native-verified roles promoted; 20 total grounded recoveries, all 35 contact mappings preserved. Keep Medic isolated until PCM gate passes; verify integrated 23 routes. Then investigate remaining movement/readability and real special trigger gaps, human motion/audio. [Handoff](HANDOFF.md).

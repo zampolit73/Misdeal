@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Enemy Motion 12.0 · QA checkpoint · 2026-12-05
+
+- Inspect five native stop sequences and stage an opt-in three-role stance settle after .05s confirmed stationary movement. 52 existing frozen WALK samples, 42 expected corrections. Keep existing frame clock, logical hysteresis, RNG, combat and audio unchanged; five paired tests pending. No main runtime change.
+
 ## Enemy Animation 11.4 · Medic live · 2026-12-05
 
 - Promote Medic after original strict paired retry succeeds, including equal PCM. Five display-only changes, 4,534 identical gameplay rows and six crop samples. Extend permanent native gate; 21 grounded recovery roles, 35 attack contact maps retained. No audio, art, gameplay or timing changes. Integration pending.

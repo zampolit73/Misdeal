@@ -1,0 +1,83 @@
+{
+  "candidate_revision": "6945362958e55675b6a2efe6a8a05d4d648affea",
+  "candidate_run": 47538379215,
+  "base_revision": "e167e1197366d629a8704e4145b37d13dec8ca5b",
+  "scope": [
+    "road_deserter_crossbow",
+    "royal_deserter_shield",
+    "road_firepot"
+  ],
+  "source_archives_verified": 5,
+  "source_manifest_entries_verified": 25,
+  "source_native_frames": 5231,
+  "observed_extended_stop_samples": 52,
+  "predicted_corrected_samples": 42,
+  "stationary_threshold_px": 0.2,
+  "settle_seconds": 0.05,
+  "source_crops_reviewed": 25,
+  "source_routes": {
+    "medic_solo": {
+      "artifact": 15939297808,
+      "archive_sha256": "5edeb97fcf078b84521f6814c023acaa6d8250dfe83b919f5d41ac80282fe622",
+      "variant": "candidate",
+      "frames": 1115,
+      "role": "road_deserter_crossbow",
+      "first_stationary": 912,
+      "last_stationary": 922,
+      "old_cel": 4,
+      "expected_first_settled": 914,
+      "expected_count": 9
+    },
+    "two_uniforms": {
+      "artifact": 15937418560,
+      "archive_sha256": "7df9a5fcee7571510ebee7bc18c249def12dd53f55dd5b3b434bc7aaa8685f79",
+      "frames": 912,
+      "role": "road_deserter_crossbow",
+      "first_stationary": 760,
+      "last_stationary": 770,
+      "old_cel": 4,
+      "expected_first_settled": 762,
+      "expected_count": 9
+    },
+    "gart": {
+      "artifact": 15938226261,
+      "archive_sha256": "d585225c2f18a9282588b12ea5060de7953f286c761d5e8584d4ab3989c1c478",
+      "frames": 1421,
+      "role": "road_deserter_crossbow",
+      "first_stationary": 1221,
+      "last_stationary": 1228,
+      "old_cel": 1,
+      "expected_first_settled": 1223,
+      "expected_count": 6
+    },
+    "scout_solo": {
+      "artifact": 15927864290,
+      "archive_sha256": "831edfc3223e3f7c62dccf3a65ae4ca7301e5cd7175a608c6633bec484ec9f8d",
+      "variant": "enemy97_enemy103_candidate",
+      "frames": 861,
+      "role": "royal_deserter_shield",
+      "first_stationary": 640,
+      "last_stationary": 650,
+      "old_cel": 4,
+      "expected_first_settled": 642,
+      "expected_count": 9
+    },
+    "firepot_trio": {
+      "artifact": 15928700128,
+      "archive_sha256": "c9b6ebf90787532ab3657df37272429847cc6047b4a0295e6deb2fec25742e0b",
+      "variant": "enemy97_enemy103_candidate",
+      "frames": 922,
+      "role": "road_firepot",
+      "first_stationary": 784,
+      "last_stationary": 794,
+      "old_cel": 3,
+      "expected_first_settled": 786,
+      "expected_count": 9
+    }
+  },
+  "limits": [
+    "Three-role human-only QA opt-in; do not generalize to skeletal footfall owners, special fixtures or all movement. Other observed stationary WALK0 poses not targeted. Candidate has not yet passed parser, runtime or paired CI; local Godot unavailable.",
+    "Prediction from retained telemetry at 60fps, actual native sample counts must pass strict comparator. Source crops at approximate engine/movie alignment, no full-motion acceptance.",
+    "Preserve exact frame state/elapsed, distance clock, hysteresis, RNG, combat and audio. Only actual WALK1–5 texture after 0.05s stationary, never replace windup or hit/attack; reset on movement or new one-shot. No asset changes."
+  ]
+}
