@@ -25,6 +25,11 @@ var verdicts := 0
 var interrupted := 0
 var bailiff_redirects := 0
 
+# QA-only: actual post-layout location and rendered mark proof.
+var qa127_slot_center := Vector2.ZERO
+var qa127_slot_owner := 0
+var qa127_drawn: Dictionary = {}
+
 
 func _ready() -> void:
 	z_index = 1550
@@ -164,7 +169,33 @@ func _on_scrivener_died(_dead: BattleUnit) -> void:
 	stop_verdict()
 
 
+# Reserve a compact slot attached to the marked unit's existing HP lane.
+func qa127_uses_slot(unit: BattleUnit) -> bool:
+	return get_meta("qa_court_seal127_mode", "") == "candidate" and running \
+		and phase in ["warning", "active"] and is_instance_valid(marked_hero) \
+		and marked_hero == unit and unit.alive
+
+
+func qa127_place_slot(unit: BattleUnit) -> void:
+	if not qa127_uses_slot(unit):
+		return
+	qa127_slot_owner = unit.get_instance_id()
+	var bar := unit.health_bar
+	qa127_slot_center = bar.global_position + Vector2(bar.size.x + 11.0, bar.size.y * 0.5)
+	queue_redraw()
+
+
+func _qa127_record(center: Vector2, radius: float, style: String) -> void:
+	if not has_meta("qa_court_seal127_mode"):
+		return
+	var world := to_global(center)
+	qa127_drawn = {"center":[world.x,world.y], "radius":radius,
+		"id":marked_hero.get_instance_id(), "phase":phase, "style":style}
+
+
 func _draw() -> void:
+	if has_meta("qa_court_seal127_mode"):
+		qa127_drawn.clear()
 	if not running or phase == "rest" or not is_instance_valid(marked_hero):
 		return
 	if not marked_hero.alive:
@@ -173,6 +204,21 @@ func _draw() -> void:
 	var pulse := 0.5 + 0.5 * sin(elapsed_in_phase * 8.0)
 	var is_active := phase == "active"
 	var border := Color(0.98, 0.22, 0.17, 0.91) if is_active else Color(0.95, 0.56, 0.38, 0.63 + pulse * 0.30)
+	if get_meta("qa_court_seal127_mode", "") == "candidate":
+		if qa127_slot_owner != marked_hero.get_instance_id():
+			return
+		center = to_local(qa127_slot_center)
+		if phase == "warning" and is_instance_valid(scrivener):
+			var quill := to_local(scrivener.global_position + SCRIBE_QUILL_HEIGHT)
+			draw_line(quill, center, Color(0.86, 0.21, 0.17, 0.25 + 0.22 * pulse), 1.5, true)
+		draw_circle(center, 8.0, Color(0.10, 0.055, 0.045, 0.96))
+		draw_arc(center, 6.5, 0.0, TAU, 24, border, 1.5, true)
+		draw_line(center + Vector2(-4, -4), center + Vector2(4, 4), border, 1.5, true)
+		draw_line(center + Vector2(-4, 4), center + Vector2(4, -4), border, 1.5, true)
+		draw_circle(center, 1.2, border)
+		_qa127_record(center, 8.0, "slot")
+		return
+	_qa127_record(center, 20.2, "original")
 	draw_arc(center, 19.0, 0.0, TAU, 36, border, 2.3, true)
 	draw_line(center + Vector2(-12, -12), center + Vector2(12, 12), border, 2.0, true)
 	draw_line(center + Vector2(-12, 12), center + Vector2(12, -12), border, 2.0, true)

@@ -279,6 +279,9 @@ func _after_launch(action: String, serial: int) -> void:
 		var fixture := load("res://scripts/dev/court_redirect133_fixture.gd").new() as Node
 		fixture.name="CourtRedirect133Fixture"
 		if fixture.setup(scene as Control, str(last_entry.court133)):
+			# Isolated 13.4 candidate; ordinary F5/F6 and option A never opt in.
+			if last_entry.get("variant","baseline")=="candidate":
+				scene.court_verdict_controller.set_meta("qa_court_seal127_mode","candidate")
 			scene.add_child(fixture)
 		else:
 			fixture.free()

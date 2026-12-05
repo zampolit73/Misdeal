@@ -26,6 +26,8 @@ static func append_entries(rows: Array[Dictionary]) -> void:
 		entry.search = "court133 court redirect verdict "+key
 		entry.post = "court_redirect133"
 		entry.court133 = key
+		entry.variant_label = "Печать (только QA):"
+		entry.variants = [{"label":"A · Исходная печать","value":"baseline"},{"label":"B · Компактная печать","value":"candidate"}]
 		rows.append(entry)
 
 static func fixed_options(options: Dictionary) -> Dictionary:
