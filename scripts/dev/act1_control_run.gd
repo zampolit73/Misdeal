@@ -26,7 +26,7 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 func _log(kind: String, fields: Dictionary = {}) -> void:
-	var data := {"kind":kind,"role":role,"seed":run_seed,"policy":policy,"frame":total_frames}
+	var data := {"kind":kind,"role":role,"seed":run_seed,"policy":policy,"boss_plan":boss_plan,"frame":total_frames}
 	data.merge(fields,true)
 	print("CONTROL "+JSON.stringify(data))
 

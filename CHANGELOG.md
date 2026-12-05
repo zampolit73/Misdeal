@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## QA catalog 13.5 verified / campaign replay diagnostic 13.6 · 2026-12-06
+
+- Verify selected Smart QA on `2d3f38b`: 482/482 GUT, 1534/1534 QA Hub, 46 canonical cards, 29 Travel, 2 fixed Court replays. Focused 58/58, both archive digests and relevant original logs independently checked. No skipped release/campaign claim.
+- Refresh the existing real three-roster F5 campaign workflow; record each first configured Act I seed twice in distinct clean profiles, compare actual decision/state and observer timing, retain valid defeats and never substitute a repeated outcome as winning source. Add 7 comparator tests and explicit boss-plan log metadata. Native refresh pending; no player runtime changes.
+
 ## Court seal 13.4 verified / QA catalog counting fix 13.5 · 2026-12-06
 
 - Verify isolated two native A/B pairs (2,628 frames, 9,692 normalized rows/side, 7,092 poses, exact cue/PCM), 472 original overlaps vs zero compact, both strict cases unchanged, 27 actual F6 A/B checks. Exact retained 13.2 trace and PCM match. Save digest ledger and unscaled real frame crop comparison; no live VFX change or approval.

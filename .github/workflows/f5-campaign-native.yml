@@ -10,6 +10,8 @@ on:
       - 'scripts/dev/act1_control_run.gd'
       - 'scripts/dev/act2_campaign_natural_smoke.gd'
       - 'scripts/ci/verify_campaign_movie.py'
+      - 'scripts/ci/compare_act1_control_replay.py'
+      - 'scripts/ci/test_compare_act1_control_replay.py'
 
 permissions:
   contents: read
@@ -160,6 +162,21 @@ jobs:
             --script res://scripts/dev/act2_campaign_natural_smoke.gd -- "$ROAD_SEED" 2>&1 | tee "$OUT/act2.log"
           grep -Fq 'ACT II natural campaign: 126/126 checks; 0 failures' "$OUT/act2.log"
           if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$OUT/act2.log"; then exit 1; fi
+      - name: Repeat first declared Act I seed and compare actual trajectories
+        if: "!cancelled() && (steps.act1.outcome == 'success' || steps.act1.outcome == 'failure')"
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s scripts/ci -p test_compare_act1_control_replay.py
+          test -s "$OUT/attempts/$SEED.log"
+          REPEAT_PROFILE=$(mktemp -d /tmp/misdeal-control-f5-repeat-XXXXXX)
+          XDG_DATA_HOME="$REPEAT_PROFILE" timeout 240s "$GODOT" --headless --fixed-fps 60 --path . \
+            --script res://scripts/dev/act1_control_run.gd -- "$ROLE" "$SEED" "$POLICY" "$PLAN" 2>&1 | tee "$OUT/repeat-first-seed.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$OUT/repeat-first-seed.log"; then exit 1; fi
+          python3 scripts/ci/compare_act1_control_replay.py \
+            "$OUT/attempts/$SEED.log" "$OUT/repeat-first-seed.log" "$OUT/replay-first-seed.json"
+          # Do not choose this repetition as the winning source. A real divergent
+          # trajectory is evidence, not a gate failure or balance conclusion.
       - name: Keep evidence including failed attempts
         if: always()
         uses: actions/upload-artifact@v4

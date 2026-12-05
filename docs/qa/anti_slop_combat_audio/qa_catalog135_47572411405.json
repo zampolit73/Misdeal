@@ -1,0 +1,67 @@
+{
+  "schema": "misdeal-qa-catalog135-verified-evidence-v1",
+  "revision": "2d3f38b8e7504984655afbde663de806c4d7459a",
+  "tree": "fbc54c8feffb07838389fcffb408508fb0fbb45d",
+  "engine": "Godot 4.7.2",
+  "smart_qa": {
+    "run_id": 47572411405,
+    "job_id": 145838019239,
+    "conclusion": "success",
+    "selected_mode": "visual",
+    "artifact_id": 15955147606,
+    "zip_sha256": "3ac80564390d0fc7dfe5ede42f20f403cc86c443c42e55e6131b19408e9a4531",
+    "zip_digest_verified": true,
+    "verified_log_sha256": {
+      "gut-unit.log": "0a03afda7bec0cbd280c15df3166043d6f6ccf2e5135d0ea4e72bad0023ccd4d",
+      "visual/qa_hub/direct-start.log": "24a623d16b63891fe6b83f920f13bd2f348509266ff29fb96b2d2dab6380352c",
+      "visual/qa_hub/routes.log": "82bc41f186fb3a610651cd88ab406b0fa5f97180856a02d6fd4db2f4bdcd02fa"
+    },
+    "gut": {
+      "passed": 482,
+      "total": 482
+    },
+    "qa_hub": {
+      "passed": 1534,
+      "total": 1534,
+      "catalog_routes": 433,
+      "canonical_act1_cards": 46,
+      "travel_act1": 29,
+      "fixed_court_replays": 2,
+      "offers": 46,
+      "battle_layouts": 22,
+      "film_outcomes": 63,
+      "direct_screens": 8
+    },
+    "combat_planning": {
+      "encounters": 22,
+      "grave_bell_battles": 15
+    },
+    "travel_batch03": {
+      "passed": 72,
+      "total": 72,
+      "legacy_v4_samples": 288,
+      "v5_samples": 576,
+      "native_frames": 360
+    },
+    "limits": "Selected Smart QA visual mode; campaign core/save/release and other unrelated steps skipped by selector. Graphical CI audio/VSync fallback and teardown warnings were present; no claim of player hardware performance or audio acceptance."
+  },
+  "court": {
+    "run_id": 47572411418,
+    "job_id": 145838019173,
+    "conclusion": "success",
+    "artifact_id": 15954925781,
+    "zip_sha256": "558674970a527635b1b0d99f73db28b8468289c26f2a4a75bd4a6dc96760bc88",
+    "zip_digest_verified": true,
+    "manifest_sha256": "c9f5381bed272d1fef323918a66309aed5eedb583975f3674d281797ddde93f0",
+    "manifest_entries_verified": 2,
+    "checks": 58,
+    "failures": 0,
+    "positive_strict_redirects": 2,
+    "negative_strict_redirects": 0
+  },
+  "review_pack": {
+    "revision": "ad23efe1ee62c506007a61b9982b84ada9f02313",
+    "path": "docs/qa/anti_slop_combat_audio/enemy_effects135_review.md",
+    "production_promotion": false
+  }
+}
