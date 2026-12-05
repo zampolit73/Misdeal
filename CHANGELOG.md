@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Demo readiness 13.8 — actual export footprint · 2026-12-06
+
+- Independently verify full-history DEV 768/768, zero errors; strict release still fails all ten unresolved items. Retain original archive hashes and findings.
+- Actual Godot 4.7.2 two data ZIPs: 1.220 GB / 6,451 members → 0.667 GB / 4,953, minus 45.3%; exclude four source/dev groups, restore 380/380 exact raw text files. Mounted original/candidate probes confirm three raw source-image gaps remain; small isolated engine add_file experiment proves possible byte-preserving solution. Add reproducible diagnostic-only workflow and six analyzer tests; CI pending, no executable, no runtime/asset/approval or rights-status change.
+
 ## Campaign 13.6 verified / development inventory 13.7 · 2026-12-06
 
 - Verify actual native campaign three jobs, 201/201 + 378/378, all ZIP and 81 manifest entries, actual 66 stills and 4,539 movie frames; same-input 374 decision/state rows/side and battle seconds exact. Retain all genuine defeats; separate observer timing. Smart QA selected visual: GUT 482/482, hub 1534/1534.

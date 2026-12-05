@@ -1,0 +1,472 @@
+{
+  "schema": "misdeal-internal-export-footprint-v1",
+  "source_revision": "f1021af6119de9a2e07d8e52ca4f2b168e0ce314",
+  "baseline": {
+    "archive_sha256": "a0fcedd12efde6a86c9bd6f44038efd2aa59edbd5f73c3c1e5c4e7cb092fc798",
+    "archive_bytes": 1220014335,
+    "zip_members": 6451,
+    "zip_crc_verified": true,
+    "uncompressed_bytes": 1223298357,
+    "groups": {
+      "addons/gut": {
+        "members": 275,
+        "uncompressed_bytes": 1421627
+      },
+      "other": {
+        "members": 3689,
+        "uncompressed_bytes": 625737174
+      },
+      "ambience": {
+        "members": 6,
+        "uncompressed_bytes": 312478
+      },
+      "assets/source_archive": {
+        "members": 97,
+        "uncompressed_bytes": 76054666
+      },
+      "docs": {
+        "members": 1200,
+        "uncompressed_bytes": 517017078
+      },
+      "developer_routes": {
+        "members": 1002,
+        "uncompressed_bytes": 2087383
+      },
+      "tests": {
+        "members": 180,
+        "uncompressed_bytes": 467903
+      },
+      "unmapped_engine_internal": {
+        "members": 2,
+        "uncompressed_bytes": 200048
+      }
+    },
+    "unmapped_internal": [
+      ".godot/global_script_class_cache.cfg",
+      ".godot/uid_cache.bin"
+    ],
+    "remap_targets_not_in_pack": [],
+    "members_count": 6451,
+    "members_canonical_json_sha256": "75b92215b07f254db47c60f60f1d8d4cc41a30a8f512720f00771da05a402fe4",
+    "sources_count": 4097,
+    "sources_canonical_json_sha256": "733133ae1a712e76d7a1ac0ab3c95c5c031ee1250370c06bc626b1f8b5608449"
+  },
+  "candidate": {
+    "archive_sha256": "257e4f173167ce1f5719fcb56d8965057a831ee6ecf990ffa4a89c0769802e67",
+    "archive_bytes": 667185980,
+    "zip_members": 4953,
+    "zip_crc_verified": true,
+    "uncompressed_bytes": 680554778,
+    "groups": {
+      "other": {
+        "members": 3943,
+        "uncompressed_bytes": 678009070
+      },
+      "developer_routes": {
+        "members": 1002,
+        "uncompressed_bytes": 2087383
+      },
+      "ambience": {
+        "members": 6,
+        "uncompressed_bytes": 312478
+      },
+      "unmapped_engine_internal": {
+        "members": 2,
+        "uncompressed_bytes": 145847
+      }
+    },
+    "unmapped_internal": [
+      ".godot/global_script_class_cache.cfg",
+      ".godot/uid_cache.bin"
+    ],
+    "remap_targets_not_in_pack": [],
+    "members_count": 4953,
+    "members_canonical_json_sha256": "8b47837ac5ad9607917cf285c169f436eb7ace1cd092eecf1e13660007484453",
+    "sources_count": 3208,
+    "sources_canonical_json_sha256": "13a7dd18f1c0430d3c78895f25045132a36b19f94e8212d9255399d82a6bff9f"
+  },
+  "excluded_source_paths_remaining": [],
+  "excluded_group_members": {},
+  "raw_text_candidate_paths": 380,
+  "raw_text_direct_in_baseline": 126,
+  "raw_text_direct_in_candidate": 380,
+  "raw_text_candidate_paths_not_direct": [],
+  "raw_text_candidate_sha256_mismatches": [],
+  "raw_text_candidate_exact_count": 380,
+  "probes": {
+    "baseline": {
+      "assets/pixel/battle/arenas/threadbare_theatre_approved_v1.webp.b64": {
+        "source_sha256": "3749251d9e4be05bbeca69f00d710c7b32627ade494093feb31d753deb20f73f",
+        "raw_member": false,
+        "raw_sha256_match": null,
+        "import_or_remap_member": false
+      },
+      "assets/pixel/units/hero_c3_d406/knight.webp.b64": {
+        "source_sha256": "c6957964cece449cf144c3ffbd4af6116a5f0d5af989a68a13cd384bab20308b",
+        "raw_member": false,
+        "raw_sha256_match": null,
+        "import_or_remap_member": false
+      },
+      "assets/pixel/units/combat_units_v3/part_00.txt": {
+        "source_sha256": "7348c386b0b5786918fd05416a3033de9351fc1daabc1454931623c536affde4",
+        "raw_member": false,
+        "raw_sha256_match": null,
+        "import_or_remap_member": false
+      },
+      "assets/pixel/units/jack/atlas.webp.b64": {
+        "source_sha256": "3ef914312a48e70ecfb0fa8bb44904c5186aa158c6a80c05cee95d15efd6e9ce",
+        "raw_member": false,
+        "raw_sha256_match": null,
+        "import_or_remap_member": false
+      },
+      "assets/pixel/table/offer_frame_d278_1.webp.b64": {
+        "source_sha256": "3d35a9617c7a521b63fc44628e14ec780818f12fb5ba9a743e64ed1ca1eacb32",
+        "raw_member": false,
+        "raw_sha256_match": null,
+        "import_or_remap_member": false
+      },
+      "resources/memory/fragments.json": {
+        "source_sha256": "53794a5fe2c9265851b79b8e82beef0d2a0aeedefc83350a32a442c80ffd3f58",
+        "raw_member": true,
+        "raw_sha256_match": true,
+        "import_or_remap_member": false
+      },
+      "assets/pixel/travel/batch_02/blood_ledger/layers/base_1280.png": {
+        "source_sha256": "717a252f57108f93a4e5e831309df8484242a6149b2b9276df637162ef951cd9",
+        "raw_member": false,
+        "raw_sha256_match": null,
+        "import_or_remap_member": true
+      },
+      "assets/pixel/travel/last_dawn_posthouse/bone_pigeon.png": {
+        "source_sha256": "8ed191cdccdbffeae50fee1652776f91024765c192717f96ac60393b6be89eed",
+        "raw_member": false,
+        "raw_sha256_match": null,
+        "import_or_remap_member": true
+      },
+      "assets/pixel/travel/act2_batch2/mill/plate.webp": {
+        "source_sha256": "abe1c1c284ece10d2c6d62b831ea62f461dce3531058e1f6e6c9c6ef48cf6648",
+        "raw_member": false,
+        "raw_sha256_match": null,
+        "import_or_remap_member": false
+      }
+    },
+    "candidate": {
+      "assets/pixel/battle/arenas/threadbare_theatre_approved_v1.webp.b64": {
+        "source_sha256": "3749251d9e4be05bbeca69f00d710c7b32627ade494093feb31d753deb20f73f",
+        "raw_member": true,
+        "raw_sha256_match": true,
+        "import_or_remap_member": false
+      },
+      "assets/pixel/units/hero_c3_d406/knight.webp.b64": {
+        "source_sha256": "c6957964cece449cf144c3ffbd4af6116a5f0d5af989a68a13cd384bab20308b",
+        "raw_member": true,
+        "raw_sha256_match": true,
+        "import_or_remap_member": false
+      },
+      "assets/pixel/units/combat_units_v3/part_00.txt": {
+        "source_sha256": "7348c386b0b5786918fd05416a3033de9351fc1daabc1454931623c536affde4",
+        "raw_member": true,
+        "raw_sha256_match": true,
+        "import_or_remap_member": false
+      },
+      "assets/pixel/units/jack/atlas.webp.b64": {
+        "source_sha256": "3ef914312a48e70ecfb0fa8bb44904c5186aa158c6a80c05cee95d15efd6e9ce",
+        "raw_member": true,
+        "raw_sha256_match": true,
+        "import_or_remap_member": false
+      },
+      "assets/pixel/table/offer_frame_d278_1.webp.b64": {
+        "source_sha256": "3d35a9617c7a521b63fc44628e14ec780818f12fb5ba9a743e64ed1ca1eacb32",
+        "raw_member": true,
+        "raw_sha256_match": true,
+        "import_or_remap_member": false
+      },
+      "resources/memory/fragments.json": {
+        "source_sha256": "53794a5fe2c9265851b79b8e82beef0d2a0aeedefc83350a32a442c80ffd3f58",
+        "raw_member": true,
+        "raw_sha256_match": true,
+        "import_or_remap_member": false
+      },
+      "assets/pixel/travel/batch_02/blood_ledger/layers/base_1280.png": {
+        "source_sha256": "717a252f57108f93a4e5e831309df8484242a6149b2b9276df637162ef951cd9",
+        "raw_member": false,
+        "raw_sha256_match": null,
+        "import_or_remap_member": true
+      },
+      "assets/pixel/travel/last_dawn_posthouse/bone_pigeon.png": {
+        "source_sha256": "8ed191cdccdbffeae50fee1652776f91024765c192717f96ac60393b6be89eed",
+        "raw_member": false,
+        "raw_sha256_match": null,
+        "import_or_remap_member": true
+      },
+      "assets/pixel/travel/act2_batch2/mill/plate.webp": {
+        "source_sha256": "abe1c1c284ece10d2c6d62b831ea62f461dce3531058e1f6e6c9c6ef48cf6648",
+        "raw_member": false,
+        "raw_sha256_match": null,
+        "import_or_remap_member": false
+      }
+    }
+  },
+  "scope": "Windows Desktop data ZIP comparison; candidate excludes four developer/source groups and includes selected text filters. Not an executable, legal clearance, complete runtime dependency proof, or exclusion approval. Developer scenes/scripts are intentionally retained because actual production code references them. Raw image and .gdignore losses may remain. No pack uploaded.",
+  "runtime_probes": {
+    "baseline": [
+      {
+        "path": "res://assets/pixel/battle/arenas/threadbare_theatre_approved_v1.webp.b64",
+        "raw": false,
+        "resource": false
+      },
+      {
+        "path": "res://assets/pixel/units/hero_c3_d406/knight.webp.b64",
+        "raw": false,
+        "resource": false
+      },
+      {
+        "path": "res://assets/pixel/units/combat_units_v3/part_00.txt",
+        "raw": false,
+        "resource": false
+      },
+      {
+        "path": "res://assets/pixel/units/jack/atlas.webp.b64",
+        "raw": false,
+        "resource": false
+      },
+      {
+        "path": "res://assets/pixel/table/offer_frame_d278_1.webp.b64",
+        "raw": false,
+        "resource": false
+      },
+      {
+        "path": "res://resources/memory/fragments.json",
+        "raw": true,
+        "raw_sha256": "53794a5fe2c9265851b79b8e82beef0d2a0aeedefc83350a32a442c80ffd3f58",
+        "raw_size": 15445,
+        "resource": true
+      },
+      {
+        "path": "res://assets/pixel/travel/batch_02/blood_ledger/layers/base_1280.png",
+        "raw": false,
+        "resource": true,
+        "texture_size": [
+          1280,
+          720
+        ]
+      },
+      {
+        "path": "res://assets/pixel/travel/last_dawn_posthouse/bone_pigeon.png",
+        "raw": false,
+        "resource": true,
+        "texture_size": [
+          960,
+          768
+        ]
+      },
+      {
+        "path": "res://assets/pixel/travel/act2_batch2/mill/plate.webp",
+        "raw": false,
+        "resource": false
+      }
+    ],
+    "candidate": [
+      {
+        "path": "res://assets/pixel/battle/arenas/threadbare_theatre_approved_v1.webp.b64",
+        "raw": true,
+        "raw_sha256": "3749251d9e4be05bbeca69f00d710c7b32627ade494093feb31d753deb20f73f",
+        "raw_size": 125456,
+        "resource": false
+      },
+      {
+        "path": "res://assets/pixel/units/hero_c3_d406/knight.webp.b64",
+        "raw": true,
+        "raw_sha256": "c6957964cece449cf144c3ffbd4af6116a5f0d5af989a68a13cd384bab20308b",
+        "raw_size": 244472,
+        "resource": false
+      },
+      {
+        "path": "res://assets/pixel/units/combat_units_v3/part_00.txt",
+        "raw": true,
+        "raw_sha256": "7348c386b0b5786918fd05416a3033de9351fc1daabc1454931623c536affde4",
+        "raw_size": 13000,
+        "resource": false
+      },
+      {
+        "path": "res://assets/pixel/units/jack/atlas.webp.b64",
+        "raw": true,
+        "raw_sha256": "3ef914312a48e70ecfb0fa8bb44904c5186aa158c6a80c05cee95d15efd6e9ce",
+        "raw_size": 187020,
+        "resource": false
+      },
+      {
+        "path": "res://assets/pixel/table/offer_frame_d278_1.webp.b64",
+        "raw": true,
+        "raw_sha256": "3d35a9617c7a521b63fc44628e14ec780818f12fb5ba9a743e64ed1ca1eacb32",
+        "raw_size": 1696,
+        "resource": false
+      },
+      {
+        "path": "res://resources/memory/fragments.json",
+        "raw": true,
+        "raw_sha256": "53794a5fe2c9265851b79b8e82beef0d2a0aeedefc83350a32a442c80ffd3f58",
+        "raw_size": 15445,
+        "resource": true
+      },
+      {
+        "path": "res://assets/pixel/travel/batch_02/blood_ledger/layers/base_1280.png",
+        "raw": false,
+        "resource": true,
+        "texture_size": [
+          1280,
+          720
+        ]
+      },
+      {
+        "path": "res://assets/pixel/travel/last_dawn_posthouse/bone_pigeon.png",
+        "raw": false,
+        "resource": true,
+        "texture_size": [
+          960,
+          768
+        ]
+      },
+      {
+        "path": "res://assets/pixel/travel/act2_batch2/mill/plate.webp",
+        "raw": false,
+        "resource": false
+      }
+    ]
+  },
+  "footprint_checks_pass": true,
+  "source_paths_added_count": 254,
+  "source_paths_added_canonical_json_sha256": "d43e24b3f63a20db5700728b5f6461f94be95a78c5f202986add0430b60916cb",
+  "source_paths_removed_count": 1143,
+  "source_paths_removed_canonical_json_sha256": "d10bf946b287212a981fa1d2b07d794aba4eeb6bc03b6c206d1d95a5a7ab979a",
+  "local_engine_logs": {
+    "import": {
+      "sha256": "5325d0f6930563a6b685fb98b53594352c6a3bfd1823a012bba4f76416dcb0e4",
+      "errors": [
+        "ERROR: [GUT] Could not get version info, response code:  0",
+        "ERROR: Failed decoding WebP image.",
+        "ERROR: Error loading image: 'res://docs/qa/living_arenas_v5/threadbare_theatre_motion_compare.webp'.",
+        "ERROR: Error importing 'res://docs/qa/living_arenas_v5/threadbare_theatre_motion_compare.webp'.",
+        "ERROR: Failed decoding WebP image.",
+        "ERROR: Error loading image: 'res://docs/qa/living_arenas_v5/firing_square_motion_compare.webp'.",
+        "ERROR: Error importing 'res://docs/qa/living_arenas_v5/firing_square_motion_compare.webp'.",
+        "ERROR: Failed decoding WebP image.",
+        "ERROR: Error loading image: 'res://docs/qa/living_arenas_v5/black_crossing_motion_compare.webp'.",
+        "ERROR: Error importing 'res://docs/qa/living_arenas_v5/black_crossing_motion_compare.webp'.",
+        "ERROR: Error loading image: 'res://assets/concepts/approved_battle_direction.jpg'.",
+        "ERROR: Error importing 'res://assets/concepts/approved_battle_direction.jpg'."
+      ]
+    },
+    "Baseline": {
+      "sha256": "cef1594d0a26f494fb9243d799f83d3b9e7499010f8d5ce6d108533ebcd6d134",
+      "errors": [
+        "ERROR: Cannot set object script. Parameter should be null or a reference to a valid script."
+      ]
+    },
+    "Candidate": {
+      "sha256": "5d27fbcb5f65155600bbdb1ebc80658185493d8c46e313ff52ce9f9c68d2faea",
+      "errors": []
+    },
+    "probe-a": {
+      "sha256": "a37ad0933cc1bf7814b016101eafb6114c404c945dc48fcbd800e5c64a98af29",
+      "errors": []
+    },
+    "probe-b": {
+      "sha256": "8b5513836d9f938bf28ba3d10fcdfb7386198d3e23414232b0bd01f4d1e62c06",
+      "errors": []
+    }
+  },
+  "full_local_manifest_sha256": "c9dca7eab75b698eb410eea9f89e665ca8965408fb083bd2285a5ee81a4d61e1",
+  "distribution_rights_preflight": {
+    "run_id": 47576193015,
+    "artifact_id": 15955838303,
+    "job_id": 145849944456,
+    "zip_sha256": "9cbabe2b45353f679c81c8483444a450398dedc5c17873c93f35e0fe954cdcbb",
+    "verified_published_zip_digest": true,
+    "files": {
+      "inventory.log": "05dd94d08289c6b1f9b485fa44602027035b0a170d1a1d5d17ee6305c27c4051",
+      "release.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "inventory.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "release.log": "c085946df125c1d7071cfef97378231bd8abb987bd7fca0a8c05a7710dd55e49",
+      "report.json": "8390a50117a1718e1c32c0048d9119e972f5dc6c9fa15a04af525a60f306cbc1",
+      "revision.txt": "741d5c67c1d8fa45c46f8daef009fa6a82e8a26a3a8d78052a192d0f47061509",
+      "worktree.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "report": {
+      "revision": "f1021af6119de9a2e07d8e52ca4f2b168e0ce314",
+      "inventory_exit": 0,
+      "release_exit": 1,
+      "unresolved_legacy": [
+        "legacy-act1-audio",
+        "legacy-combat-audio-v2",
+        "legacy-combat-hotfix",
+        "legacy-d373-ambience",
+        "legacy-gut",
+        "legacy-gut-fonts",
+        "legacy-godot"
+      ],
+      "legacy_audit_completed": false,
+      "registered_batches": 116,
+      "release_evidence": {
+        "godot_license_bundle": null,
+        "package_review_report": null
+      },
+      "export_preset_present": false,
+      "publication": "not attempted; report is a preflight, not legal clearance"
+    },
+    "inventory_log": [
+      "WARN: legacy-act1-audio: legacy documentation only; release review pending",
+      "WARN: legacy-combat-audio-v2: legacy documentation only; release review pending",
+      "WARN: legacy-combat-hotfix: legacy documentation only; release review pending",
+      "WARN: legacy-d373-ambience: legacy documentation only; release review pending",
+      "WARN: legacy-gut: legacy documentation only; release review pending",
+      "WARN: legacy-gut-fonts: legacy documentation only; release review pending",
+      "WARN: legacy-godot: legacy documentation only; release review pending",
+      "WARN: Pre-baseline asset and dependency inventory has not been fully reviewed",
+      "License preflight: DEV; 768 changed resource(s), 768 registered path(s), 8 warning(s), 0 error(s)"
+    ],
+    "release_log": [
+      "FAIL: legacy-act1-audio: documented, not verified or excluded",
+      "FAIL: legacy-combat-audio-v2: documented, not verified or excluded",
+      "FAIL: legacy-combat-hotfix: documented, not verified or excluded",
+      "FAIL: legacy-d373-ambience: documented, not verified or excluded",
+      "FAIL: legacy-gut: documented, not verified or excluded",
+      "FAIL: legacy-gut-fonts: documented, not verified or excluded",
+      "FAIL: legacy-godot: documented, not verified or excluded",
+      "FAIL: Pre-baseline asset and dependency inventory has not been fully reviewed",
+      "FAIL: Release evidence missing: godot_license_bundle",
+      "FAIL: Release evidence missing: package_review_report",
+      "License preflight: RELEASE; 768 changed resource(s), 768 registered path(s), 0 warning(s), 10 error(s)"
+    ]
+  },
+  "local_engine": {
+    "version": {
+      "build": "official",
+      "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+      "hex": 263938,
+      "major": 4,
+      "minor": 7,
+      "patch": 2,
+      "status": "stable",
+      "string": "4.7.2-stable (official)",
+      "timestamp": 0
+    },
+    "editor_binary_sha256": "8d106cbe6144c2dc7e881d61d2429c1a8a76e6b22ef48bd5e48dcf934953f71e",
+    "license_api_probe_sha256": "ad0a472d9466cc86f1c5a21a0b0303b3493b7939925edf4e77839262802a2dd5",
+    "license_text_count": 19,
+    "copyright_components": 102,
+    "limits": "Linux editor API only, not Windows export template or final notices. No release field updated."
+  },
+  "small_raw_copy_proof": {
+    "plugin_archive_sha256": "9d1f737c838759a0a962e1ccc59dd18927b0765512928d80d6d1e0859876ac67",
+    "source_sha256": {
+      "assets/sub/visible.png": "3a9b812a1a4588744e3a3bd33334153c6cc41fbcc026dc7d2410020997731ce1",
+      "assets/ignored/hidden.png": "3a9b812a1a4588744e3a3bd33334153c6cc41fbcc026dc7d2410020997731ce1"
+    },
+    "raw_and_remapped_visible_png": true,
+    "raw_gdignore_png": true,
+    "technique": "EditorExportPlugin._export_begin add_file(original_path, bytes, false), tested in tiny local fixture only. Actual pack probe confirmed both missing raw paths present and prior imported ResourceLoader remains available. Not integrated in Misdeal."
+  },
+  "presets_sha256": "467ce9f995c87f90e0fcb8045f545205db6d6fa7ebcd46b87a76260e5a79e47f",
+  "publication": "NO GO. No actual executable, no package published, no legacy status or release evidence changed. 3/9 direct-read sample gaps remain in candidate; no full packed campaign or Windows engine template tested. Existing background/ambience approval not changed."
+}

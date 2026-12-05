@@ -1,0 +1,29 @@
+extends SceneTree
+
+const PATHS := [
+	"res://assets/pixel/battle/arenas/threadbare_theatre_approved_v1.webp.b64",
+	"res://assets/pixel/units/hero_c3_d406/knight.webp.b64",
+	"res://assets/pixel/units/combat_units_v3/part_00.txt",
+	"res://assets/pixel/units/jack/atlas.webp.b64",
+	"res://assets/pixel/table/offer_frame_d278_1.webp.b64",
+	"res://resources/memory/fragments.json",
+	"res://assets/pixel/travel/batch_02/blood_ledger/layers/base_1280.png",
+	"res://assets/pixel/travel/last_dawn_posthouse/bone_pigeon.png",
+	"res://assets/pixel/travel/act2_batch2/mill/plate.webp",
+]
+func _initialize() -> void:
+	call_deferred("_probe")
+func _probe() -> void:
+	for path in PATHS:
+		var raw := FileAccess.file_exists(path)
+		var resource := ResourceLoader.exists(path)
+		var row := {"path": path, "raw": raw, "resource": resource}
+		if raw:
+			row["raw_sha256"] = FileAccess.get_sha256(path)
+			row["raw_size"] = FileAccess.get_file_as_bytes(path).size()
+		if resource and path.ends_with(".png"):
+			var texture := ResourceLoader.load(path) as Texture2D
+			row["texture_size"] = [texture.get_width(), texture.get_height()] if texture else []
+		print("PACK_PROBE ", JSON.stringify(row))
+	print("PACK_PROBE_RESULT ", PATHS.size())
+	quit()

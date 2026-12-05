@@ -1,0 +1,43 @@
+name: Internal demo resource footprint
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/demo-export-footprint.yml'
+      - 'scripts/ci/demo_export_presets.cfg'
+      - 'scripts/ci/demo_export_pack_probe.gd.txt'
+      - 'scripts/ci/audit_export_footprint.py'
+      - 'scripts/ci/test_audit_export_footprint.py'
+      - 'scripts/ci/run_demo_export_footprint.sh'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify audit helper
+        run: python3 -m unittest discover -s scripts/ci -p 'test_audit_export_footprint.py' -v
+      - name: Install checksum-verified Godot 4.7.2
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Compare two actual data exports (not a release)
+        run: bash scripts/ci/run_demo_export_footprint.sh "$RUNNER_TEMP/demo-export-footprint"
+      - name: Upload evidence only, never packs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: internal-demo-export-footprint
+          path: |
+            ${{ runner.temp }}/demo-export-footprint/*.txt
+            ${{ runner.temp }}/demo-export-footprint/*.log
+            ${{ runner.temp }}/demo-export-footprint/*.json
+          if-no-files-found: error
+          retention-days: 30
