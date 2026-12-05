@@ -1,0 +1,678 @@
+{
+  "version": "12.1",
+  "revision": "0a24ea6f3dc152e705c2bbd73f0ab1d5d3d1464a",
+  "run_id": 47544414833,
+  "native_jobs_success": 7,
+  "archive_verification": "Downloaded seven original artifacts; each archive SHA-256 matched GitHub digest; all six evidence manifest entries per route matched; report recomputed from events.jsonl.",
+  "routes": {
+    "court_split_hunt": {
+      "artifact_id": 15943182001,
+      "archive_sha256": "2e0378794bd06c3b1492c7ab7b0044f1d0bf5185a737487246c13d49d64d43c9",
+      "manifest": {
+        "motion.mp4": "51e039243d0b8b28e2c9d564126759e9e6e3aa661b56fce35704ab537342b839",
+        "mixer.wav": "9ae2d0fbe78fe492cbfb1fe6f49bc23c95abc1c3f309d8c0e84b8979d64851fa",
+        "events.jsonl": "71dc63be859bb6af2e4d3df8c7cd7112af085daab1fa651f0cddd5c93ec3f342",
+        "report.json": "ef444d5a0a5276924f464ad35071bc6ec37cf1ea85eaab85db32bad41bc4fe5a",
+        "special121.json": "0bd9f65799b070849d7c21fba2a6bf849cef9e64b4987116d6c6772b78d4856d",
+        "revision.txt": "93e61f54615dab141d907fdab020f143a75b57ec993de00749bc63cd2b764895"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "829",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 13.816667
+      },
+      "natural_won": true,
+      "result_engine_frame": 707,
+      "kind": "court",
+      "fixture": {
+        "gold": 200,
+        "roles": [
+          "knight",
+          "ranger",
+          "mage"
+        ],
+        "seed": 713,
+        "upgrades": false
+      },
+      "transitions": [
+        {
+          "engine_frame": 5,
+          "warnings": 0,
+          "verdicts": 0,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "idle"
+        },
+        {
+          "engine_frame": 112,
+          "warnings": 0,
+          "verdicts": 0,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "rest"
+        },
+        {
+          "engine_frame": 172,
+          "warnings": 1,
+          "verdicts": 0,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "warning"
+        },
+        {
+          "engine_frame": 256,
+          "warnings": 1,
+          "verdicts": 1,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "active"
+        },
+        {
+          "engine_frame": 407,
+          "warnings": 1,
+          "verdicts": 1,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "rest"
+        },
+        {
+          "engine_frame": 530,
+          "warnings": 1,
+          "verdicts": 1,
+          "interrupted": 1,
+          "bailiff_redirects": 0,
+          "phase": "idle"
+        }
+      ],
+      "maxima": {
+        "warnings": 1,
+        "verdicts": 1,
+        "interrupted": 1,
+        "bailiff_redirects": 0
+      },
+      "active_or_warning_interruptions": [],
+      "observed_redirects": [],
+      "coverage": {
+        "active_or_warning_interruption": false,
+        "actual_bailiff_redirect": false
+      },
+      "not_observed": [
+        "active_or_warning_interruption",
+        "actual_bailiff_redirect"
+      ]
+    },
+    "shepherd_duo_rear": {
+      "artifact_id": 15943082069,
+      "archive_sha256": "d11e914a2007f3be18499ef9ebb47f8cecb6b0dd6abed690dc1586e68066755e",
+      "manifest": {
+        "motion.mp4": "d39ed5b8496403ced4d63b20081636c2827dd344b44aa547342b11ef1f8216c5",
+        "mixer.wav": "54958d63b971c9a44874751271a337fb0272dce9bf99910f32fa8f31d0db4b81",
+        "events.jsonl": "64149a26fb853a3547276dc369d9a7c9fe45d4728579355bd2c4b4dcfae6156d",
+        "report.json": "bfe4cd61ce85f15f68d374ce3bf638cca3735937e8fb948ef7f083248df507e9",
+        "special121.json": "99bef82dc40f8b780f28d05dc265da199a3598cb8480872d2b38c4837b0ede72",
+        "revision.txt": "93e61f54615dab141d907fdab020f143a75b57ec993de00749bc63cd2b764895"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "1195",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 19.916667
+      },
+      "natural_won": true,
+      "result_engine_frame": 1073,
+      "kind": "whistle",
+      "fixture": {
+        "gold": 200,
+        "roles": [
+          "knight",
+          "ranger"
+        ],
+        "seed": 715,
+        "upgrades": false
+      },
+      "transitions": [
+        {
+          "engine_frame": 5,
+          "warnings": 0,
+          "rushes": 0,
+          "expiries": 0,
+          "phase": 3
+        },
+        {
+          "engine_frame": 112,
+          "warnings": 0,
+          "rushes": 0,
+          "expiries": 0,
+          "phase": 0
+        },
+        {
+          "engine_frame": 443,
+          "warnings": 1,
+          "rushes": 0,
+          "expiries": 0,
+          "phase": 1
+        },
+        {
+          "engine_frame": 482,
+          "warnings": 1,
+          "rushes": 1,
+          "expiries": 0,
+          "phase": 2
+        },
+        {
+          "engine_frame": 524,
+          "warnings": 1,
+          "rushes": 1,
+          "expiries": 0,
+          "phase": 3
+        }
+      ],
+      "maxima": {
+        "warnings": 1,
+        "rushes": 1,
+        "expiries": 0
+      },
+      "living_lamb_expiries": [],
+      "warning_frames_count": 39,
+      "rush_samples_count": 42,
+      "coverage": {
+        "whistle_warning": true,
+        "actual_lamb_rush": true,
+        "living_lamb_rush_expiry": false
+      },
+      "not_observed": [
+        "living_lamb_rush_expiry"
+      ]
+    },
+    "firepot_ranged_duo_close": {
+      "artifact_id": 15942952144,
+      "archive_sha256": "eb32da407160b9f27d30ddb70ce7a1496689e41c7d4ef592a95a891e449ab95f",
+      "manifest": {
+        "motion.mp4": "581c6766a9b0626fa00446bac9e00baaa6004c696749618ea378e69601bcf59d",
+        "mixer.wav": "7b08327b5b5e7122d4e61a92d5b6a5d4ba75c562391a88225e42058795866d42",
+        "events.jsonl": "bef6b813abe8981f9f0a2cc775978252e37d3df3db7977d3237166901d87647d",
+        "report.json": "cfc4ad1693cf8a51931e93902d7a6faae9527c235f249214af522089da1d2f3b",
+        "special121.json": "e369324c1770437275e4b7f5a5b029cc450a51f6903286610d8fcfec3ff9a3a3",
+        "revision.txt": "93e61f54615dab141d907fdab020f143a75b57ec993de00749bc63cd2b764895"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "722",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 12.033333
+      },
+      "natural_won": true,
+      "result_engine_frame": 600,
+      "kind": "road",
+      "fixture": {
+        "gold": 200,
+        "roles": [
+          "ranger",
+          "mage"
+        ],
+        "seed": 713,
+        "upgrades": false
+      },
+      "transitions": [
+        {
+          "engine_frame": 5,
+          "wave": 1
+        },
+        {
+          "engine_frame": 312,
+          "wave": 2
+        }
+      ],
+      "maxima": {
+        "wave": 2
+      },
+      "firepot_contacts": [
+        {
+          "frame": 496,
+          "actor_id": 324035153351,
+          "primary_id": 265331674018,
+          "primary_role": "ranger",
+          "positive_damage_victims": [
+            {
+              "role": "ranger",
+              "damage": 10.8,
+              "id": 265331674018,
+              "team": 0,
+              "position": [
+                531.933471679688,
+                436.724060058594
+              ]
+            }
+          ]
+        }
+      ],
+      "coverage": {
+        "multi_victim_firepot": false
+      },
+      "not_observed": [
+        "multi_victim_firepot"
+      ]
+    },
+    "shepherd_knight_rear_top": {
+      "artifact_id": 15942797650,
+      "archive_sha256": "04043d9d09964051a8ae487158483a2851529c81780f9ddd17860ae1f8c33081",
+      "manifest": {
+        "motion.mp4": "9de1b066df154be628c7aa9db2603ee15aa3310aadf3b0ff16dce141d49cd456",
+        "mixer.wav": "00fc047fb54da7a39f4d22409fbcabda392073b8f1d645d118bc782c4e52b9f7",
+        "events.jsonl": "c6c25dd5afb57802fe8ab8e01b305a110676b6bd174d563aaea6e7c97613f5f5",
+        "report.json": "7184039df0ce52b9c41e15326147adcad6f3bd0d1b3269c98aaf1a67f6af2d75",
+        "special121.json": "4df0ca7adabf1d8a58e5e1b8a1f696153472061fbaa3d54fa534d60d396055c4",
+        "revision.txt": "93e61f54615dab141d907fdab020f143a75b57ec993de00749bc63cd2b764895"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "1339",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 22.316667
+      },
+      "natural_won": true,
+      "result_engine_frame": 1217,
+      "kind": "whistle",
+      "fixture": {
+        "gold": 200,
+        "roles": [
+          "knight"
+        ],
+        "seed": 713,
+        "upgrades": false
+      },
+      "transitions": [
+        {
+          "engine_frame": 5,
+          "warnings": 0,
+          "rushes": 0,
+          "expiries": 0,
+          "phase": 3
+        },
+        {
+          "engine_frame": 112,
+          "warnings": 0,
+          "rushes": 0,
+          "expiries": 0,
+          "phase": 0
+        },
+        {
+          "engine_frame": 443,
+          "warnings": 1,
+          "rushes": 0,
+          "expiries": 0,
+          "phase": 1
+        },
+        {
+          "engine_frame": 482,
+          "warnings": 1,
+          "rushes": 1,
+          "expiries": 0,
+          "phase": 2
+        },
+        {
+          "engine_frame": 557,
+          "warnings": 1,
+          "rushes": 1,
+          "expiries": 1,
+          "phase": 0
+        },
+        {
+          "engine_frame": 607,
+          "warnings": 1,
+          "rushes": 1,
+          "expiries": 1,
+          "phase": 3
+        }
+      ],
+      "maxima": {
+        "warnings": 1,
+        "rushes": 1,
+        "expiries": 1
+      },
+      "living_lamb_expiries": [
+        {
+          "frame": 557,
+          "restored_lamb_ids": [
+            189364439326
+          ]
+        }
+      ],
+      "warning_frames_count": 39,
+      "rush_samples_count": 75,
+      "coverage": {
+        "whistle_warning": true,
+        "actual_lamb_rush": true,
+        "living_lamb_rush_expiry": true
+      },
+      "not_observed": []
+    },
+    "court_delayed_hunt": {
+      "artifact_id": 15942673366,
+      "archive_sha256": "857f7b5d19b243c289d8cd716ceffcf63cf4e031daffd46aa7e4550a89077f3f",
+      "manifest": {
+        "motion.mp4": "5e1472f989bf4bba1a609affafd291dc4c04b9351c74200cc7527bdc1d3651ab",
+        "mixer.wav": "6a77a0280e169e687e7bb8e856883f5cfa85cde28b533264fda03c46b1dc2dce",
+        "events.jsonl": "b0500cd9c83627f714fe45aaa69e62bfbf4ac85b088866263fa0fa26156043e0",
+        "report.json": "770af9b55138900a6adff540afc7498013ea405a91082dfcc02d75201005ad0e",
+        "special121.json": "533df08e8ff5d2ddcf9228352902ba0718b4dcb11e612405c75db462ed2f1492",
+        "revision.txt": "93e61f54615dab141d907fdab020f143a75b57ec993de00749bc63cd2b764895"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "1143",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 19.05
+      },
+      "natural_won": true,
+      "result_engine_frame": 1021,
+      "kind": "court",
+      "fixture": {
+        "gold": 200,
+        "roles": [
+          "knight",
+          "ranger",
+          "mage"
+        ],
+        "seed": 714,
+        "upgrades": false
+      },
+      "transitions": [
+        {
+          "engine_frame": 5,
+          "warnings": 0,
+          "verdicts": 0,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "idle"
+        },
+        {
+          "engine_frame": 112,
+          "warnings": 0,
+          "verdicts": 0,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "rest"
+        },
+        {
+          "engine_frame": 172,
+          "warnings": 1,
+          "verdicts": 0,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "warning"
+        },
+        {
+          "engine_frame": 256,
+          "warnings": 1,
+          "verdicts": 1,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "active"
+        },
+        {
+          "engine_frame": 407,
+          "warnings": 1,
+          "verdicts": 1,
+          "interrupted": 0,
+          "bailiff_redirects": 0,
+          "phase": "rest"
+        },
+        {
+          "engine_frame": 586,
+          "warnings": 1,
+          "verdicts": 1,
+          "interrupted": 1,
+          "bailiff_redirects": 0,
+          "phase": "idle"
+        }
+      ],
+      "maxima": {
+        "warnings": 1,
+        "verdicts": 1,
+        "interrupted": 1,
+        "bailiff_redirects": 0
+      },
+      "active_or_warning_interruptions": [],
+      "observed_redirects": [],
+      "coverage": {
+        "active_or_warning_interruption": false,
+        "actual_bailiff_redirect": false
+      },
+      "not_observed": [
+        "active_or_warning_interruption",
+        "actual_bailiff_redirect"
+      ]
+    },
+    "shepherd_knight_rear_bottom": {
+      "artifact_id": 15942648550,
+      "archive_sha256": "1a4d5bde83e97653e245b546b9c8d2f8421a9ee19a1b3b6c490a5f86af5ec77b",
+      "manifest": {
+        "motion.mp4": "5e1392d2c642643ebd679a553907e73c2125aa883ec57664b06f42718ca1a4c0",
+        "mixer.wav": "319ef633752eba3bdc4a1554425ce97fba2c76bf547b393716be9063d51bad85",
+        "events.jsonl": "e9a0db69acc5622f9ba5aafcf2c177cffa1b73ad9d20076aa661b393f9334787",
+        "report.json": "b3a5f060e1fe081bde66c4c5db9c5fed65a939ab50f6844cbf0c44b24371906a",
+        "special121.json": "c14b8a62e1b1b5ee09330ef5e9c175d840ea0855e5a75dd3613f43f9435a423d",
+        "revision.txt": "93e61f54615dab141d907fdab020f143a75b57ec993de00749bc63cd2b764895"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "1318",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 21.966667
+      },
+      "natural_won": true,
+      "result_engine_frame": 1196,
+      "kind": "whistle",
+      "fixture": {
+        "gold": 200,
+        "roles": [
+          "knight"
+        ],
+        "seed": 714,
+        "upgrades": false
+      },
+      "transitions": [
+        {
+          "engine_frame": 5,
+          "warnings": 0,
+          "rushes": 0,
+          "expiries": 0,
+          "phase": 3
+        },
+        {
+          "engine_frame": 112,
+          "warnings": 0,
+          "rushes": 0,
+          "expiries": 0,
+          "phase": 0
+        },
+        {
+          "engine_frame": 443,
+          "warnings": 1,
+          "rushes": 0,
+          "expiries": 0,
+          "phase": 1
+        },
+        {
+          "engine_frame": 482,
+          "warnings": 1,
+          "rushes": 1,
+          "expiries": 0,
+          "phase": 2
+        },
+        {
+          "engine_frame": 557,
+          "warnings": 1,
+          "rushes": 1,
+          "expiries": 1,
+          "phase": 0
+        },
+        {
+          "engine_frame": 596,
+          "warnings": 1,
+          "rushes": 1,
+          "expiries": 1,
+          "phase": 3
+        }
+      ],
+      "maxima": {
+        "warnings": 1,
+        "rushes": 1,
+        "expiries": 1
+      },
+      "living_lamb_expiries": [
+        {
+          "frame": 557,
+          "restored_lamb_ids": [
+            189364439326
+          ]
+        }
+      ],
+      "warning_frames_count": 39,
+      "rush_samples_count": 75,
+      "coverage": {
+        "whistle_warning": true,
+        "actual_lamb_rush": true,
+        "living_lamb_rush_expiry": true
+      },
+      "not_observed": []
+    },
+    "firepot_trio_close": {
+      "artifact_id": 15942603068,
+      "archive_sha256": "69d0311866790c97c679e58995d415ff9aad0dc517521c90ca0ff0d7f6a361e0",
+      "manifest": {
+        "motion.mp4": "df8099d9fd6ae0b8979323fb161ad43f6d76f9efa6ac87474764a07ee28c73e7",
+        "mixer.wav": "ca511dd518493ffb2908772a39508c4de93e7941a7ec192472cdde94f64efa3d",
+        "events.jsonl": "c5dd1823b5a9194ce1aaea333571bfa476adca4f58a8c75464a56447ab4591fe",
+        "report.json": "f4d63ff7ed343d982c95a8caefc6432fe3c73c5af612903b58f94db28654dcb5",
+        "special121.json": "ddc07c5dfb507fa1ff003388df4ae9bfc3b012bfa744980ed7f61ac23ae156fc",
+        "revision.txt": "93e61f54615dab141d907fdab020f143a75b57ec993de00749bc63cd2b764895"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "763",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 12.716667
+      },
+      "natural_won": true,
+      "result_engine_frame": 641,
+      "kind": "road",
+      "fixture": {
+        "gold": 200,
+        "roles": [
+          "knight",
+          "ranger",
+          "mage"
+        ],
+        "seed": 714,
+        "upgrades": false
+      },
+      "transitions": [
+        {
+          "engine_frame": 5,
+          "wave": 1
+        },
+        {
+          "engine_frame": 301,
+          "wave": 2
+        }
+      ],
+      "maxima": {
+        "wave": 2
+      },
+      "firepot_contacts": [
+        {
+          "frame": 479,
+          "actor_id": 327608700458,
+          "primary_id": 267428826056,
+          "primary_role": "ranger",
+          "positive_damage_victims": [
+            {
+              "role": "ranger",
+              "damage": 12.0,
+              "id": 267428826056,
+              "team": 0,
+              "position": [
+                524.735778808594,
+                436.539306640625
+              ]
+            }
+          ]
+        },
+        {
+          "frame": 614,
+          "actor_id": 327608700458,
+          "primary_id": 267428826056,
+          "primary_role": "ranger",
+          "positive_damage_victims": [
+            {
+              "role": "ranger",
+              "damage": 12.0,
+              "id": 267428826056,
+              "team": 0,
+              "position": [
+                536.731811523438,
+                436.847229003906
+              ]
+            }
+          ]
+        }
+      ],
+      "coverage": {
+        "multi_victim_firepot": false
+      },
+      "not_observed": [
+        "multi_victim_firepot"
+      ]
+    }
+  },
+  "observations": {
+    "shepherd": "Real warning at engine frame 443, rush at 482 in all three. Both solo routes restore a living lamb at 557 (speed 1.35 -> 1, target cleared); duo last lamb dies at 524, no expiry. Native top-route crops confirm warning chevrons vanish in the real rush; controller draw is TELEGRAPH-only.",
+    "firepot": "All 3 recorded attack contacts damage Ranger alone. Nearest nonvictim in ranged duo post-draw at attack frame 496: Mage 77.527px from victim, authored radius 72px. Multi-victim contact remains unobserved.",
+    "court": "Both warning and active verdict observed (172/256, rest 407); interruption counter increments only on Scribe death in REST (530/586), not warning/active. Zero actual Bailiff redirects.",
+    "limits": "Native movie and PCM are actual; only targeted stills reviewed by agent. No human 1x motion/listening or rights approval. No claimed coverage of missing triggers."
+  },
+  "next_candidate": {
+    "revision": "cbf586b93a69d524aab40eeceb20acecd499ea16",
+    "branch": "qa/shepherd-rush-122",
+    "run_id": 47545481038,
+    "superseded_run": 47545438194,
+    "superseded_reason": "First staged comparator compared string frame count to int; corrected in successor commit, prior run not authoritative.",
+    "status_at_checkpoint": "in_progress",
+    "scope": "Opt-in F6 QA only, two localized amber notches outside team ring at y+36 on living truly boosted lambs. Existing telegraph, draw layer, gameplay, timing, RNG, art and audio unchanged.",
+    "expected": {
+      "shepherd_duo_rear": {
+        "gameplay_sha256": "2e7ea49017028da87b7ba326d98e86609a4fbc998840a6a9fa632eca3631c05f",
+        "full_trace_sha256": "7b555cf68fae1f1ffffb6d8f3ad9e8fb359491753ad4a04faa9400c22f458711",
+        "frames": 1195,
+        "eligible_frames": 42,
+        "eligible_lamb_samples": 42
+      },
+      "shepherd_knight_rear_bottom": {
+        "gameplay_sha256": "44aa6db5da9de50e2d2007a6fc316570e78a96ff7e579af852024ef940694c0d",
+        "full_trace_sha256": "bb2a262441c6f8a089d645bc2f1e3e880e0dd70a9458ed471d8f838894ffd169",
+        "frames": 1318,
+        "eligible_frames": 75,
+        "eligible_lamb_samples": 92
+      },
+      "shepherd_knight_rear_top": {
+        "gameplay_sha256": "6a30999e0470d9b1541fa57d57f1a47a1b8bacde2d50ad885a49b8dfbae1f350",
+        "full_trace_sha256": "898090435f636bfd7bed62c3e959270b274e348c6c62fc5360a1bd9c0ffcd1c9",
+        "frames": 1339,
+        "eligible_frames": 75,
+        "eligible_lamb_samples": 100
+      }
+    },
+    "test_limits": "Python comparator positive/negative and full CLI replay validated using synthetic marker rows attached to real retained traces; actual candidate native rendering and playback pending. No promotion authorized."
+  },
+  "total_native_frames": 7309
+}

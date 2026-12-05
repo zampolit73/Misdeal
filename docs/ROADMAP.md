@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Shepherd Rush 12.2:** 12.1 seven native routes complete; preserve their precise negative evidence. Review three new same-seed baseline/candidate native pairs, requiring exact retained gameplay/pose/target traces, unchanged PCM and frame count; verify localized marks only on genuinely boosted living lambs, including death/expiry. Candidate remains isolated pending visual review and separate approval. Then revisit legal Firepot multi-target and Court active interruption/redirect fixtures; do not force triggers. [Handoff](HANDOFF.md).
+
 **Enemy Special 12.1:** verify seven narrow natural fights with revised legal deployment and tactics for Shepherd warning/rush/expiry, Firepot multi-victim splash and Court active/warning interruption and redirection. 12.0 integrated green. Review actual trigger identities and footage before any visual correction. [Handoff](HANDOFF.md).
 
 **Enemy Motion 12.0 live:** three human roles visually settle after a genuine stop, 5/5 paired native tests verified. Confirm integrated 23-route and Smart QA on promotion, then pursue actual movement/readability or special-trigger gaps with evidence. No broad gait or balance change. [Handoff](HANDOFF.md).

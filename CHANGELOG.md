@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Enemy Special 12.1 complete / Shepherd Rush 12.2 · isolated QA · 2026-12-05
+
+- Seven native routes green, archive/manifest hashes verified, 7,309 frames. Shepherd actual warning/rush (3/3) and living expiry (2/3) established; Court and Firepot missing trigger coverage recorded explicitly. Stage opt-in active lamb marker with retained-trace, real marker eligibility, native duration and PCM A/B gate on separate QA branch. Correct frame-count gate type; successor native pairs in progress. No main gameplay, VFX or asset change.
+
 ## Enemy Special 12.1 · isolated QA checkpoint · 2026-12-05
 
 - 12.0 integrated 23/23 native and Smart QA green. Stage seven targeted natural special tests on isolated QA branch; legal pre-fight/wave-II positions and real plans, precise target/phase/damage identity telemetry. No main runtime or asset changes; results pending.
