@@ -155,6 +155,35 @@ if variant == "enemy97_live":
         assert len(heals)==1 and abs(heals[0]["amount"]-14.76)<0.01,heals
     assert not any(r["facing_left"] != (r["dx"] < 0) for r in walk)
     assert not any(r["type"] == "cue" and r["disposition"] in ("unknown","missing_stream") for r in rows)
+# An exploratory natural fixture records zero observed attacks / abilities
+# as an explicit coverage gap, rather than injecting an attack to pass a gate.
+coverage = {}
+if variant == "enemy97_coverage":
+    route = sys.argv[2]
+    targets = {
+        "lab_solo": ("plague_alchemist","unstable_homunculus"),
+        "shepherd_solo": ("bone_shepherd","ossuary_lamb"),
+        "theatre_solo": ("threadbare_puppeteer","bone_marionette"),
+    }[route]
+    for role in targets:
+        art = [r for r in rows if r["type"]=="pose" and r["role"]==role and r["team"]==1]
+        assert art and all(r["polished"] for r in art), role
+        selected = [r for r in contacts if r["role"]==role]
+        coverage[role] = {
+            "natural_attacks":len(selected), "contact_poses":selected,
+            "source_cels":{state:sorted({p["displayed_cel"] for p in art if p["displayed_anim"]==state})
+                           for state in ("idle","walk","attack","hit","death")},
+        }
+    kind,keys = {
+        "lab_solo":("laboratory",("warnings","pulses","spills")),
+        "shepherd_solo":("whistle",("warnings","rushes","expiries")),
+        "theatre_solo":("threads",("connected","broken","master_death_breaks")),
+    }[route]
+    observed = [r for r in rows if r["type"]=="special" and r["kind"]==kind]
+    assert observed, kind
+    coverage["special_controller"] = {"kind":kind, **{k:max(r[k] for r in observed) for k in keys}}
+    assert not any(r["facing_left"] != (r["dx"] < 0) for r in walk)
+    assert not any(r["type"] == "cue" and r["disposition"] in ("unknown","missing_stream") for r in rows)
 # Existing four-route regression remains strict. Expanded scenarios may
 # naturally kill an actor before its first attack; retain that as a coverage
 # gap instead of forcing damage or pretending its animation was exercised.
@@ -163,7 +192,7 @@ if not variant.startswith(("enemy96_", "enemy97_")):
         relevant = [r for r in contacts if r["role"] == role]
         assert relevant and any(r["cel"] == cel and r["anim"] == "attack" for r in relevant), relevant
 report = {
-    "variant":variant, "attack_contact_poses":contacts,
+    "variant":variant, "attack_contact_poses":contacts, "exploratory_coverage":coverage,
     "route":sys.argv[2], "revision":(out/"revision.txt").read_text().strip(),
     "result":result[0], "summary":summary[0], "records":dict(counts),
     "native":native,"encoded":mp4,

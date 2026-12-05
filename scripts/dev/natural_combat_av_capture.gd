@@ -15,6 +15,9 @@ const ROUTES := {
 	"defiled_laboratory":"card:defiled_laboratory",
 	"threadbare_theatre":"card:threadbare_theatre",
 	"medic_solo":"road_battle:act2_sealed_granary",
+	"lab_solo":"card:defiled_laboratory",
+	"shepherd_solo":"card:bone_shepherd",
+	"theatre_solo":"card:threadbare_theatre",
 }
 const MAX_FRAMES := 3600
 const RESULT_TAIL := 120
@@ -157,7 +160,7 @@ func _run() -> void:
 	out=args[0]
 	route=args[1]
 	if args.size()==3: variant=args[2]
-	if variant not in ["live","knight_sync","pet_crossbow_sync","boss_sync","enemy_sync","enemy96_live","enemy97_live"]:
+	if variant not in ["live","knight_sync","pet_crossbow_sync","boss_sync","enemy_sync","enemy96_live","enemy97_live","enemy97_coverage"]:
 		_fail("Unknown pose variant")
 		return
 	DirAccess.make_dir_recursive_absolute(out)
@@ -184,7 +187,7 @@ func _run() -> void:
 		return
 	seed(713)
 	var options := {"roles":["knight","ranger","mage"],"gold":200,"seed":713,"upgrades":true}
-	if route=="medic_solo":
+	if route in ["medic_solo","lab_solo","shepherd_solo","theatre_solo"]:
 		options["roles"]=["knight"]
 	if route=="last_bell_jack":
 		if not session.prepare(entry,options):
