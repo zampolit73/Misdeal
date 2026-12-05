@@ -1795,7 +1795,11 @@ func _attack_target() -> void:
 	var primary_loss := before_damage - primary_target.hp
 	# Existing role accents describe confirmed contact, not a zero-loss hit.
 	if primary_loss > 0.0:
-		ATTACK_VISUALS.spawn(visual_role, get_parent(), primary_target.position)
+		var impact_canvas := get_parent() as Node2D
+		if visual_role == "road_firepot" and impact_canvas != null and bool(impact_canvas.get_meta("qa_firepot_ground125", false)):
+			ATTACK_VISUALS.spawn(visual_role, impact_canvas, impact_canvas.to_local(impact_position), strike_radius)
+		else:
+			ATTACK_VISUALS.spawn(visual_role, get_parent(), primary_target.position)
 	if local_ranged:
 		_ranged_fx.ranged_contact(visual_role, global_position, _readability_release_origin(), impact_position, primary_loss > 0.0)
 	elif pilot:
