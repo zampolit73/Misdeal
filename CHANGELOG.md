@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Combat Audio Clock 12.9 verified / QA Recording Audio Clock 13.0 · QA checkpoint · 2026-12-06
+
+- Verify eight real native recordings, 8,316 frames, retained trace and identical cue requests. Real same-frame wall stress changes a throttle disposition per fixture and cascades into 162 cue row differences; fixed A/A exact cue rows and PCM under same delay. Persist actual results and artifact digests. No claim of a live F5 defect.
+- Stage guarded optional 60Hz native recorder clock on main-based separate QA branch, explicit `fixed` argument, legacy default and rejected late/incorrect/non-recording config. Native standard Court/Firepot A/A + legacy controls pending; no main runtime or asset change.
+
 ## Enemy Review 12.8 verified / Combat Audio Clock 12.9 · QA checkpoint · 2026-12-06
 
 - Verify all five integrated jobs, 117 F6 checks, four paired native captures (8,374 frames; 54,762 original normalized rows per side), exact paired cue rows/PCM and all three VFX gates. Persist all ZIP/manifest digests and independently reproduced results. Two Court PCM tracks match 12.6 originals rather than 12.7; preserve known cross-run discrepancy, not a VFX regression.

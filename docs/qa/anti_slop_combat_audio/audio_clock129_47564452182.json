@@ -1,0 +1,688 @@
+{
+  "schema": "misdeal-combat-audio-clock129-evidence-v1",
+  "revision": "f8542833c1e92518a5ee2f75fe0b2e137ff30df0",
+  "run_id": 47564452182,
+  "verified_zip_count": 2,
+  "verified_manifest_entries": 52,
+  "verified_native_recordings": 8,
+  "frames_all_modes": 8316,
+  "original_rows_per_mode": 33437,
+  "cue_requests_per_mode": 191,
+  "clock_gate_observations_all_modes": 764,
+  "wall_full_cue_row_diffs": 162,
+  "wall_disposition_diffs": 2,
+  "fixed_pair_pcm_equal": true,
+  "fixed_pair_cue_rows_equal": true,
+  "gameplay_equal": true,
+  "routes": {
+    "court_staggered_hunt": {
+      "schema": "misdeal-audio-clock129-v1",
+      "route": "court_staggered_hunt",
+      "target_frame": 137,
+      "cue_requests_equal": true,
+      "wall_cue_diffs": 88,
+      "wall_pcm_equal": false,
+      "fixed_cues_equal": true,
+      "fixed_pcm_equal": true,
+      "gameplay_sha256": "ef7ff6ef5745aa07b33f51877b3fae4f13c5244ed308720e0e6aec299d6b2508",
+      "full_trace_sha256": "3b99a18f6e0db82b4f593350bd2be2265bea47d5e580f222d3bd24a6091a589a",
+      "runs": {
+        "wall": {
+          "mode": "wall",
+          "native": {
+            "fps": "60/1",
+            "frames": "1195",
+            "audio_rate": "48000",
+            "channels": 2,
+            "seconds": 19.916667
+          },
+          "probe_count": 103,
+          "original_rows": 19227,
+          "pcm_sha256": "d0aa5bda041b9d8a4b8bf1c05385af35a5c681e3044fbb8ad1c675512a1409d5",
+          "stall": null,
+          "targeted": [
+            {
+              "cue": {
+                "displaced_priority": 0,
+                "disposition": "played",
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "role": "bone_bailiff",
+                "route": "court_staggered_hunt",
+                "sample": 132,
+                "type": "cue",
+                "voice": 1
+              },
+              "probe": {
+                "clock_ms": 11899,
+                "elapsed_ms": 111899,
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "fps": 0,
+                "minimum_ms": 135,
+                "previous_ms": -100000,
+                "role": "bone_bailiff",
+                "route": "court_staggered_hunt",
+                "sample": 132,
+                "throttled": false,
+                "type": "audio_clock129",
+                "wall_ms": 11899
+              }
+            },
+            {
+              "cue": {
+                "displaced_priority": 0,
+                "disposition": "throttled",
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "role": "bone_bailiff",
+                "route": "court_staggered_hunt",
+                "sample": 132,
+                "type": "cue",
+                "voice": -1
+              },
+              "probe": {
+                "clock_ms": 11900,
+                "elapsed_ms": 1,
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "fps": 0,
+                "minimum_ms": 135,
+                "previous_ms": 11899,
+                "role": "bone_bailiff",
+                "route": "court_staggered_hunt",
+                "sample": 132,
+                "throttled": true,
+                "type": "audio_clock129",
+                "wall_ms": 11900
+              }
+            }
+          ]
+        },
+        "wall_stress": {
+          "mode": "wall_stress",
+          "native": {
+            "fps": "60/1",
+            "frames": "1195",
+            "audio_rate": "48000",
+            "channels": 2,
+            "seconds": 19.916667
+          },
+          "probe_count": 103,
+          "original_rows": 19227,
+          "pcm_sha256": "0c93f445b76cb4beeff809b73b570dde33581046b9c8cd0a2834801e03b2f0e8",
+          "stall": {
+            "duration_wall_ms": 220,
+            "engine_frame": 137,
+            "route": "court_staggered_hunt",
+            "sample": 132,
+            "type": "audio_clock129_stall"
+          },
+          "targeted": [
+            {
+              "cue": {
+                "displaced_priority": 0,
+                "disposition": "played",
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "role": "bone_bailiff",
+                "route": "court_staggered_hunt",
+                "sample": 132,
+                "type": "cue",
+                "voice": 1
+              },
+              "probe": {
+                "clock_ms": 8780,
+                "elapsed_ms": 108780,
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "fps": 0,
+                "minimum_ms": 135,
+                "previous_ms": -100000,
+                "role": "bone_bailiff",
+                "route": "court_staggered_hunt",
+                "sample": 132,
+                "throttled": false,
+                "type": "audio_clock129",
+                "wall_ms": 8780
+              }
+            },
+            {
+              "cue": {
+                "displaced_priority": 0,
+                "disposition": "played",
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "role": "bone_bailiff",
+                "route": "court_staggered_hunt",
+                "sample": 132,
+                "type": "cue",
+                "voice": 2
+              },
+              "probe": {
+                "clock_ms": 9000,
+                "elapsed_ms": 220,
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "fps": 0,
+                "minimum_ms": 135,
+                "previous_ms": 8780,
+                "role": "bone_bailiff",
+                "route": "court_staggered_hunt",
+                "sample": 132,
+                "throttled": false,
+                "type": "audio_clock129",
+                "wall_ms": 9000
+              }
+            }
+          ]
+        },
+        "fixed": {
+          "mode": "fixed",
+          "native": {
+            "fps": "60/1",
+            "frames": "1195",
+            "audio_rate": "48000",
+            "channels": 2,
+            "seconds": 19.916667
+          },
+          "probe_count": 103,
+          "original_rows": 19227,
+          "pcm_sha256": "60ee7c658c9763d9409872a802de3f2ac2bb4cea897f8c8445888b6f9342c6a8",
+          "stall": null,
+          "targeted": [
+            {
+              "cue": {
+                "displaced_priority": 0,
+                "disposition": "played",
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "role": "bone_bailiff",
+                "route": "court_staggered_hunt",
+                "sample": 132,
+                "type": "cue",
+                "voice": 1
+              },
+              "probe": {
+                "clock_ms": 2283,
+                "elapsed_ms": 102283,
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "fps": 60,
+                "minimum_ms": 135,
+                "previous_ms": -100000,
+                "role": "bone_bailiff",
+                "route": "court_staggered_hunt",
+                "sample": 132,
+                "throttled": false,
+                "type": "audio_clock129",
+                "wall_ms": 8658
+              }
+            },
+            {
+              "cue": {
+                "displaced_priority": 0,
+                "disposition": "throttled",
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "role": "bone_bailiff",
+                "route": "court_staggered_hunt",
+                "sample": 132,
+                "type": "cue",
+                "voice": -1
+              },
+              "probe": {
+                "clock_ms": 2283,
+                "elapsed_ms": 0,
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "fps": 60,
+                "minimum_ms": 135,
+                "previous_ms": 2283,
+                "role": "bone_bailiff",
+                "route": "court_staggered_hunt",
+                "sample": 132,
+                "throttled": true,
+                "type": "audio_clock129",
+                "wall_ms": 8658
+              }
+            }
+          ]
+        },
+        "fixed_stress": {
+          "mode": "fixed_stress",
+          "native": {
+            "fps": "60/1",
+            "frames": "1195",
+            "audio_rate": "48000",
+            "channels": 2,
+            "seconds": 19.916667
+          },
+          "probe_count": 103,
+          "original_rows": 19227,
+          "pcm_sha256": "60ee7c658c9763d9409872a802de3f2ac2bb4cea897f8c8445888b6f9342c6a8",
+          "stall": {
+            "duration_wall_ms": 220,
+            "engine_frame": 137,
+            "route": "court_staggered_hunt",
+            "sample": 132,
+            "type": "audio_clock129_stall"
+          },
+          "targeted": [
+            {
+              "cue": {
+                "displaced_priority": 0,
+                "disposition": "played",
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "role": "bone_bailiff",
+                "route": "court_staggered_hunt",
+                "sample": 132,
+                "type": "cue",
+                "voice": 1
+              },
+              "probe": {
+                "clock_ms": 2283,
+                "elapsed_ms": 102283,
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "fps": 60,
+                "minimum_ms": 135,
+                "previous_ms": -100000,
+                "role": "bone_bailiff",
+                "route": "court_staggered_hunt",
+                "sample": 132,
+                "throttled": false,
+                "type": "audio_clock129",
+                "wall_ms": 8523
+              }
+            },
+            {
+              "cue": {
+                "displaced_priority": 0,
+                "disposition": "throttled",
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "role": "bone_bailiff",
+                "route": "court_staggered_hunt",
+                "sample": 132,
+                "type": "cue",
+                "voice": -1
+              },
+              "probe": {
+                "clock_ms": 2283,
+                "elapsed_ms": 0,
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "fps": 60,
+                "minimum_ms": 135,
+                "previous_ms": 2283,
+                "role": "bone_bailiff",
+                "route": "court_staggered_hunt",
+                "sample": 132,
+                "throttled": true,
+                "type": "audio_clock129",
+                "wall_ms": 8744
+              }
+            }
+          ]
+        }
+      },
+      "wall_disposition_diffs": 1,
+      "wall_voice_diffs": 88,
+      "artifact_id": 15951951154,
+      "zip_sha256": "94e170527c61b6a116c28a691b4bdd7fcc4ac7ba634640322ba44e5242d04d36"
+    },
+    "court_all_hunt_delay8": {
+      "schema": "misdeal-audio-clock129-v1",
+      "route": "court_all_hunt_delay8",
+      "target_frame": 137,
+      "cue_requests_equal": true,
+      "wall_cue_diffs": 74,
+      "wall_pcm_equal": false,
+      "fixed_cues_equal": true,
+      "fixed_pcm_equal": true,
+      "gameplay_sha256": "ac29448f0a0f67f3c76cc90187a913b2ac43e33db1846a46e4d644b8fd0aae9f",
+      "full_trace_sha256": "d9d399b12bba5d9e907bb95a55c9e5a31dfbfaefd1be5136e01b846a43239ed2",
+      "runs": {
+        "wall": {
+          "mode": "wall",
+          "native": {
+            "fps": "60/1",
+            "frames": "884",
+            "audio_rate": "48000",
+            "channels": 2,
+            "seconds": 14.733333
+          },
+          "probe_count": 88,
+          "original_rows": 14210,
+          "pcm_sha256": "d080f813f500f400bd039dbfe1eeb2816a30fea5ad429628503dbcc866ee1ae6",
+          "stall": null,
+          "targeted": [
+            {
+              "cue": {
+                "displaced_priority": 0,
+                "disposition": "played",
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "role": "bone_bailiff",
+                "route": "court_all_hunt_delay8",
+                "sample": 132,
+                "type": "cue",
+                "voice": 1
+              },
+              "probe": {
+                "clock_ms": 11555,
+                "elapsed_ms": 111555,
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "fps": 0,
+                "minimum_ms": 135,
+                "previous_ms": -100000,
+                "role": "bone_bailiff",
+                "route": "court_all_hunt_delay8",
+                "sample": 132,
+                "throttled": false,
+                "type": "audio_clock129",
+                "wall_ms": 11555
+              }
+            },
+            {
+              "cue": {
+                "displaced_priority": 0,
+                "disposition": "throttled",
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "role": "bone_bailiff",
+                "route": "court_all_hunt_delay8",
+                "sample": 132,
+                "type": "cue",
+                "voice": -1
+              },
+              "probe": {
+                "clock_ms": 11555,
+                "elapsed_ms": 0,
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "fps": 0,
+                "minimum_ms": 135,
+                "previous_ms": 11555,
+                "role": "bone_bailiff",
+                "route": "court_all_hunt_delay8",
+                "sample": 132,
+                "throttled": true,
+                "type": "audio_clock129",
+                "wall_ms": 11555
+              }
+            }
+          ]
+        },
+        "wall_stress": {
+          "mode": "wall_stress",
+          "native": {
+            "fps": "60/1",
+            "frames": "884",
+            "audio_rate": "48000",
+            "channels": 2,
+            "seconds": 14.733333
+          },
+          "probe_count": 88,
+          "original_rows": 14210,
+          "pcm_sha256": "18c922c8a5d620f1621f30c6a01752bfd0bf3589039879980d6c07db681d9cf5",
+          "stall": {
+            "duration_wall_ms": 220,
+            "engine_frame": 137,
+            "route": "court_all_hunt_delay8",
+            "sample": 132,
+            "type": "audio_clock129_stall"
+          },
+          "targeted": [
+            {
+              "cue": {
+                "displaced_priority": 0,
+                "disposition": "played",
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "role": "bone_bailiff",
+                "route": "court_all_hunt_delay8",
+                "sample": 132,
+                "type": "cue",
+                "voice": 1
+              },
+              "probe": {
+                "clock_ms": 6842,
+                "elapsed_ms": 106842,
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "fps": 0,
+                "minimum_ms": 135,
+                "previous_ms": -100000,
+                "role": "bone_bailiff",
+                "route": "court_all_hunt_delay8",
+                "sample": 132,
+                "throttled": false,
+                "type": "audio_clock129",
+                "wall_ms": 6842
+              }
+            },
+            {
+              "cue": {
+                "displaced_priority": 0,
+                "disposition": "played",
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "role": "bone_bailiff",
+                "route": "court_all_hunt_delay8",
+                "sample": 132,
+                "type": "cue",
+                "voice": 2
+              },
+              "probe": {
+                "clock_ms": 7063,
+                "elapsed_ms": 221,
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "fps": 0,
+                "minimum_ms": 135,
+                "previous_ms": 6842,
+                "role": "bone_bailiff",
+                "route": "court_all_hunt_delay8",
+                "sample": 132,
+                "throttled": false,
+                "type": "audio_clock129",
+                "wall_ms": 7063
+              }
+            }
+          ]
+        },
+        "fixed": {
+          "mode": "fixed",
+          "native": {
+            "fps": "60/1",
+            "frames": "884",
+            "audio_rate": "48000",
+            "channels": 2,
+            "seconds": 14.733333
+          },
+          "probe_count": 88,
+          "original_rows": 14210,
+          "pcm_sha256": "6c7d019a29caf0261bf5a169e9fbd9c0780d4212782f21c5467c8b862c8c4db4",
+          "stall": null,
+          "targeted": [
+            {
+              "cue": {
+                "displaced_priority": 0,
+                "disposition": "played",
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "role": "bone_bailiff",
+                "route": "court_all_hunt_delay8",
+                "sample": 132,
+                "type": "cue",
+                "voice": 1
+              },
+              "probe": {
+                "clock_ms": 2283,
+                "elapsed_ms": 102283,
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "fps": 60,
+                "minimum_ms": 135,
+                "previous_ms": -100000,
+                "role": "bone_bailiff",
+                "route": "court_all_hunt_delay8",
+                "sample": 132,
+                "throttled": false,
+                "type": "audio_clock129",
+                "wall_ms": 6872
+              }
+            },
+            {
+              "cue": {
+                "displaced_priority": 0,
+                "disposition": "throttled",
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "role": "bone_bailiff",
+                "route": "court_all_hunt_delay8",
+                "sample": 132,
+                "type": "cue",
+                "voice": -1
+              },
+              "probe": {
+                "clock_ms": 2283,
+                "elapsed_ms": 0,
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "fps": 60,
+                "minimum_ms": 135,
+                "previous_ms": 2283,
+                "role": "bone_bailiff",
+                "route": "court_all_hunt_delay8",
+                "sample": 132,
+                "throttled": true,
+                "type": "audio_clock129",
+                "wall_ms": 6872
+              }
+            }
+          ]
+        },
+        "fixed_stress": {
+          "mode": "fixed_stress",
+          "native": {
+            "fps": "60/1",
+            "frames": "884",
+            "audio_rate": "48000",
+            "channels": 2,
+            "seconds": 14.733333
+          },
+          "probe_count": 88,
+          "original_rows": 14210,
+          "pcm_sha256": "6c7d019a29caf0261bf5a169e9fbd9c0780d4212782f21c5467c8b862c8c4db4",
+          "stall": {
+            "duration_wall_ms": 220,
+            "engine_frame": 137,
+            "route": "court_all_hunt_delay8",
+            "sample": 132,
+            "type": "audio_clock129_stall"
+          },
+          "targeted": [
+            {
+              "cue": {
+                "displaced_priority": 0,
+                "disposition": "played",
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "role": "bone_bailiff",
+                "route": "court_all_hunt_delay8",
+                "sample": 132,
+                "type": "cue",
+                "voice": 1
+              },
+              "probe": {
+                "clock_ms": 2283,
+                "elapsed_ms": 102283,
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "fps": 60,
+                "minimum_ms": 135,
+                "previous_ms": -100000,
+                "role": "bone_bailiff",
+                "route": "court_all_hunt_delay8",
+                "sample": 132,
+                "throttled": false,
+                "type": "audio_clock129",
+                "wall_ms": 6735
+              }
+            },
+            {
+              "cue": {
+                "displaced_priority": 0,
+                "disposition": "throttled",
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "role": "bone_bailiff",
+                "route": "court_all_hunt_delay8",
+                "sample": 132,
+                "type": "cue",
+                "voice": -1
+              },
+              "probe": {
+                "clock_ms": 2283,
+                "elapsed_ms": 0,
+                "engine_frame": 137,
+                "event": "enemy_step",
+                "family": "enemy_step",
+                "fps": 60,
+                "minimum_ms": 135,
+                "previous_ms": 2283,
+                "role": "bone_bailiff",
+                "route": "court_all_hunt_delay8",
+                "sample": 132,
+                "throttled": true,
+                "type": "audio_clock129",
+                "wall_ms": 6956
+              }
+            }
+          ]
+        }
+      },
+      "wall_disposition_diffs": 1,
+      "wall_voice_diffs": 74,
+      "artifact_id": 15951556541,
+      "zip_sha256": "54a54b5eb91ea074575246377bd07fdb138d121c165d22d5f93dad0e97547461"
+    }
+  },
+  "scope": "Controlled same-revision actual f137 wall-clock stall after first of two genuine same-frame steps. Wall clock changes second decision from throttled to played; fixed clock holds elapsed zero despite 221ms wall passage. Fixed A/A WAV bytes exact. Experimental recording only; no change to ordinary mixer policy."
+}
