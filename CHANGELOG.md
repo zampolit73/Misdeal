@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Enemy Animation 11.3 · live partial promotion · 2026-12-05
+
+- Enable twelve evidence-backed late-hit transitions, including exact Warden live guard. Ten pairs accepted, 155 corrected states, 51,932 exact gameplay rows, ten equal PCM tracks. Add permanent ten-route gates; Medic withheld after audio mismatch and retry requested. Twenty roles live, main integration pending. No gameplay, assets, sound or timing changes.
+
 ## Enemy Animation 11.3 · QA checkpoint · 2026-12-05
 
 - Audit 16 previously integrated native route archives, verify hashes and inspect 39 native-scale crops. Stage late-hit recovery for 13 evidenced roles, including exact Warden renderer guard; 157 moving HIT2 samples. Eleven native paired tests pending, no main runtime changes.

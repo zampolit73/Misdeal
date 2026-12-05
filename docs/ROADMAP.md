@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Enemy Animation 11.3:** 12 native-verified roles promoted; 20 total grounded recoveries, all 35 contact mappings preserved. Keep Medic isolated until PCM gate passes; verify integrated 23 routes. Then investigate remaining movement/readability and real special trigger gaps, human motion/audio. [Handoff](HANDOFF.md).
+
 **Enemy Animation 11.3:** broader evidence-based late-hit recovery candidates for 13 roles in eleven ordinary paired captures. Audit 16 prior native recordings, 157 moving HIT2 samples. Promote only after paired evidence; no balance or asset edits. Continue special trigger and human playback gaps separately. [Handoff](HANDOFF.md).
 
 **Enemy Animation 11.2:** eight grounded late-hit recovery roles live, crossbow paired evidence green. Preserve 35 contact mappings and 23 native routes. Next audit further actual motion gaps and unobserved special mechanics, then human review. [Handoff](HANDOFF.md).

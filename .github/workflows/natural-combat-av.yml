@@ -10,6 +10,7 @@ on:
       - 'scripts/ci/verify_natural_combat_av.py'
       - 'scripts/ci/verify_enemy101_live.py'
       - 'scripts/ci/verify_enemy103_live.py'
+      - 'scripts/ci/verify_enemy113_live.py'
       - 'docs/qa/anti_slop_combat_audio/enemy102_47502230658.json'
       - 'scripts/battle/unit.gd'
 

@@ -1,0 +1,202 @@
+{
+  "revision": "8c6d0f98f22feba4b5e470180aacbd85a6324166",
+  "run": 47535138261,
+  "prior_main": {
+    "native_run": 47534340832,
+    "passed": 23,
+    "smart_qa_47534340478": "cancelled",
+    "docs_only_smoke_run": 47535286579,
+    "docs_only_smoke": "success"
+  },
+  "accepted_pairs": 10,
+  "all_original_archive_digests_verified": 11,
+  "manifest_entries_verified": 120,
+  "frames_per_side": 8115,
+  "gameplay_rows_per_side": 51932,
+  "forward_samples": 155,
+  "changed_display_samples": 155,
+  "crop_samples": 52,
+  "promoted_roles": [
+    "ash_scrivener",
+    "bone_marionette",
+    "bone_shepherd",
+    "bone_warden",
+    "crypt_guard",
+    "lantern_archer",
+    "oil_acolyte",
+    "ossuary_lamb",
+    "pallbearer",
+    "plague_alchemist",
+    "road_spearman",
+    "unstable_homunculus"
+  ],
+  "routes": {
+    "bone_shepherd": {
+      "artifact": 15938764164,
+      "sha256": "0eee8a1e5ff5e1e3d1ff932d73a065edcf7b93df519c114d4fdeac0b4c0281cc",
+      "frames": 571,
+      "gameplay_rows": 4016,
+      "gameplay_sha256": "fa6ced9d91099c92c967874456b5066a679f41cea29ca34ff5e77bdc09c50f10",
+      "forward": {
+        "ossuary_lamb": 10,
+        "bone_shepherd": 5
+      },
+      "changed": {
+        "ossuary_lamb": 10,
+        "bone_shepherd": 5
+      },
+      "pcm_equal": true
+    },
+    "bone_warden": {
+      "artifact": 15939391437,
+      "sha256": "3262232945c209bb485d17180420313ec1a270321dd9f1a959666575855d907a",
+      "frames": 1279,
+      "gameplay_rows": 8826,
+      "gameplay_sha256": "7f2c128723a33819ca5c4019f11d37bd2a5b8ee819bc9f1a4cf1eb61cbc4e4d0",
+      "forward": {
+        "bone_warden": 27
+      },
+      "changed": {
+        "bone_warden": 27
+      },
+      "pcm_equal": true
+    },
+    "broken_signpost": {
+      "artifact": 15938978523,
+      "sha256": "944f971b80a646d59cce16fc3a5667c1d48385ec07d489f65913292e4feb1526",
+      "frames": 472,
+      "gameplay_rows": 2362,
+      "gameplay_sha256": "fbd3ff4abdaae9ed67ea0d277f8a1297e8722bd9f0361d877ac13e222fa0abd7",
+      "forward": {
+        "road_spearman": 5
+      },
+      "changed": {
+        "road_spearman": 5
+      },
+      "pcm_equal": true
+    },
+    "court_solo": {
+      "artifact": 15939162831,
+      "sha256": "27281c8f8a30f8aff1c6b926caf4ff9c34112b9b11ca94f1aa62d2dd74be77ec",
+      "frames": 949,
+      "gameplay_rows": 5777,
+      "gameplay_sha256": "22060fcbfc34e8d23f12f9859af54e23e12121483f1cf5df02a35c39a5dded99",
+      "forward": {
+        "ash_scrivener": 5
+      },
+      "changed": {
+        "ash_scrivener": 5
+      },
+      "pcm_equal": true
+    },
+    "crypt_guard": {
+      "artifact": 15939287511,
+      "sha256": "cdc108e9c37f7da03306a5dfc8b6bf3008afa4c170c653e86b03b0671a557f83",
+      "frames": 784,
+      "gameplay_rows": 4828,
+      "gameplay_sha256": "a584fd2d044102a8ab5cc702421e214fff3a5c1ec615bf44872adc7c68794ff8",
+      "forward": {
+        "crypt_guard": 15
+      },
+      "changed": {
+        "crypt_guard": 15
+      },
+      "pcm_equal": true
+    },
+    "defiled_laboratory": {
+      "artifact": 15938379399,
+      "sha256": "7a6c6b498586d273e0f291c7ed71ca88aa79482437eeb05e2015cbab75c3b3fd",
+      "frames": 644,
+      "gameplay_rows": 4556,
+      "gameplay_sha256": "85c21aebcba0d603f9e487207a3ccacf0460438c3cc7e87e0d8a5f9e63ca71bd",
+      "forward": {
+        "unstable_homunculus": 20
+      },
+      "changed": {
+        "unstable_homunculus": 20
+      },
+      "pcm_equal": true
+    },
+    "funeral_procession": {
+      "artifact": 15939053143,
+      "sha256": "1660c94ba5107a33dca20aa4ae4c202bc778fcb86daacae9e59fedafb2effd01",
+      "frames": 693,
+      "gameplay_rows": 4233,
+      "gameplay_sha256": "78db7c57513f0578c72e985e00f5467024108af9e55a6a8484116deb05ba6958",
+      "forward": {
+        "pallbearer": 20
+      },
+      "changed": {
+        "pallbearer": 20
+      },
+      "pcm_equal": true
+    },
+    "lab_solo": {
+      "artifact": 15938764212,
+      "sha256": "1d0ae7e80a32bdc6a0fef3e8b9fef78ab49aade249b337dc496fb3a3ddc7be28",
+      "frames": 974,
+      "gameplay_rows": 4920,
+      "gameplay_sha256": "7d9a469bfac70bb07aabe798d986e5d4b22931c13cd4322b5a66f474147f999e",
+      "forward": {
+        "unstable_homunculus": 5,
+        "plague_alchemist": 10
+      },
+      "changed": {
+        "unstable_homunculus": 5,
+        "plague_alchemist": 10
+      },
+      "pcm_equal": true
+    },
+    "lantern_solo": {
+      "artifact": 15938698068,
+      "sha256": "eafc5406ddad6b76c4c9e17bdbac97350e39639a7b86dce4cdc0f06bd696345a",
+      "frames": 1036,
+      "gameplay_rows": 7336,
+      "gameplay_sha256": "e47ab89673a854da2a8b5b0c6113628ceaca340cfbde7cf2300cdafcab20d758",
+      "forward": {
+        "oil_acolyte": 5,
+        "lantern_archer": 5
+      },
+      "changed": {
+        "oil_acolyte": 5,
+        "lantern_archer": 5
+      },
+      "pcm_equal": true
+    },
+    "threadbare_theatre": {
+      "artifact": 15938369209,
+      "sha256": "e5aa5879c1e1904b8760de0722a2c1e682f0fd268417d55e0318d064ab93814e",
+      "frames": 713,
+      "gameplay_rows": 5078,
+      "gameplay_sha256": "87437ea9af51e7659dd69cdb14c2d7fc9b84e18f1af8011579005badc5d2077c",
+      "forward": {
+        "bone_marionette": 23
+      },
+      "changed": {
+        "bone_marionette": 23
+      },
+      "pcm_equal": true
+    }
+  },
+  "excluded": {
+    "medic_solo": {
+      "artifact": 15939113198,
+      "sha256": "8397f650ca5276cc8415bfe1d2deb1a3a1b4228061f68b007d1666916c6ff37d",
+      "frames": 1115,
+      "gameplay_rows": 4534,
+      "gameplay_sha256": "ba3e808676d9037364ce37c653939ae6ad0ec7b488cca91738920cff2dbf98c5",
+      "forward": 2,
+      "changed": 5,
+      "pcm_equal": false,
+      "first_audio_difference_sample": 353347,
+      "first_cue_difference_engine_frame": 441,
+      "first_visual_change_engine_frame": 506,
+      "actual": "shield hit_armor played in baseline, throttled in candidate; wall-clock gate Time.get_ticks_msec() is plausible source, not yet independently confirmed by retry",
+      "retry_job_id": 145720761520
+    }
+  },
+  "limits": [
+    "Ten accepted pairs matched original retained gameplay rows, all non-display pose fields, role lifecycle sets and exact PCM. Independent crop review sampled at engine frame and next index, approximate alignment and some occlusion. No full-speed human motion acceptance.",
+    "Medic withheld; original strict paired PCM gate unchanged. No change to audio, assets, gameplay rules or timings. Main integration pending."
+  ]
+}
