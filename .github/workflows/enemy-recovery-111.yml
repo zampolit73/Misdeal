@@ -1,4 +1,4 @@
-name: Enemy recovery 11.1 paired native comparison
+name: Enemy recovery 11.2 crossbow paired native comparison
 
 on:
   workflow_dispatch:
@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        route: [scout_solo, firepot_solo, banner_solo, cutthroat_solo, firepot_trio, cutthroat_trio]
+        route: [banner_solo, cutthroat_solo]
     steps:
       - uses: actions/checkout@v4
       - name: Install checksum-verified Godot

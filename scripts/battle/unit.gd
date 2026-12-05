@@ -1476,7 +1476,8 @@ func _present_hit_recovery(displacement: Vector2, delta: float) -> void:
 	# Do not reintroduce the last recoil cel on that boundary.
 	if not alive or frame_state != "hit" or attack_animating:
 		return
-	if not uses_polished_enemy_art or not _live_enemy_contact_sync():
+	var crossbow_recovery := qa_recovery and visual_role == "road_deserter_crossbow" and _live_pet_crossbow_contact_sync()
+	if not uses_polished_enemy_art or not (_live_enemy_contact_sync() or crossbow_recovery):
 		return
 	if sprite_frames.get_frame_count("hit") != 3 or sprite_frames.get_frame_count("walk") != 6:
 		return
