@@ -162,7 +162,50 @@ if not variant.startswith(("enemy96_", "enemy97_")):
     for role, cel in (("mage",2),("ranger",4)):
         relevant = [r for r in contacts if r["role"] == role]
         assert relevant and any(r["cel"] == cel and r["anim"] == "attack" for r in relevant), relevant
+def verify_hit_recovery(rows, route):
+    """Production gate: a visual recovery cannot replay the old recoil."""
+    targets = ("bone_thrall", "skeleton", "road_cleaver")
+    expected = {
+        "last_bell_jack": ("bone_thrall", 10),
+        "bone_warden": ("skeleton", 15),
+        "sack_under_canvas": ("road_cleaver", 10),
+    }
+    last = {}
+    recovered = collections.Counter()
+    replays = []
+    for p in rows:
+        if p["type"] != "pose" or p["team"] != 1 or p["role"] not in targets:
+            continue
+        uid = p["id"]
+        if not p["alive"] or p["anim"] != "hit":
+            last.pop(uid, None)
+            continue
+        elapsed = p["state_elapsed"]
+        prior, started = last.get(uid, (None, False))
+        if prior is None or elapsed < prior or elapsed == 0:
+            started = False
+        if p["displayed_anim"] in ("walk", "idle"):
+            assert elapsed >= 0.1849 and p["polished"], p
+            started = True
+            if p["displayed_anim"] == "walk" and math.hypot(p["dx"], p["dy"]) > 0.65:
+                assert abs(p["dx"]) > 0.65 and abs(p["dx"]) > abs(p["dy"]) * 0.55, p
+                assert p["facing_left"] == (p["dx"] < 0) and p["displayed_cel"] == 0, p
+                recovered[p["role"]] += 1
+        elif started and p["displayed_anim"] == "hit":
+            replays.append({"role":p["role"],"frame":p["engine_frame"]})
+        last[uid] = (elapsed, started)
+    assert not replays, replays
+    if route in expected:
+        role, count = expected[route]
+        assert recovered[role] == count, (role, recovered, count)
+        art = [p for p in rows if p["type"] == "pose" and p["team"] == 1 and p["role"] == role and p["visible"]]
+        for anim, num in (("hit",3),("death",6)):
+            assert set(range(num)) <= {p["displayed_cel"] for p in art if p["displayed_anim"] == anim}, (role, anim)
+    return {"moving_recovery_samples":dict(recovered), "recoil_replays":replays}
+
+hit_recovery = verify_hit_recovery(rows, sys.argv[2]) if variant in ("enemy_sync","enemy96_live","enemy97_live") else {}
 report = {
+    "hit_recovery":hit_recovery,
     "variant":variant, "attack_contact_poses":contacts,
     "route":sys.argv[2], "revision":(out/"revision.txt").read_text().strip(),
     "result":result[0], "summary":summary[0], "records":dict(counts),

@@ -26,6 +26,10 @@ const ANIM_SOLE_Y := 92.5
 # wall-clock time. ~84px/s still plays at the authored 7fps cadence.
 const C3_WALK_PIXELS_PER_FRAME := 12.0
 const C3_WALK_MAX_PIXELS_PER_SAMPLE := 18.0
+# Live visual-only recovery for three individually native-reviewed roles.
+const HIT_RECOVERY_ROLES := ["bone_thrall", "skeleton", "road_cleaver"]
+const HIT_RECOVERY_START := 0.185
+var _hit_recovery_started := false
 # Horizontal visual travel dead zone (pixels/sec), not a movement rule.
 const WALK_FACING_SPEED := 18.0
 const WALK_FACING_HORIZONTAL_RATIO := 0.55
@@ -821,6 +825,7 @@ func _process(delta: float) -> void:
 	_face_walk_displacement(position - prior_position, delta)
 	z_index = int(position.y)
 	_readability_windup(pilot_candidate)
+	_present_hit_recovery(position - prior_position, delta)
 	_update_skeletal_footfall(position.distance_to(prior_position), delta)
 	_sync_rim_visual()
 	queue_redraw()
@@ -1443,7 +1448,34 @@ func _uses_grounded_authored_motion() -> bool:
 		or (visual_role == "jack" and sprite_frames != null)
 
 
+# Called after actual post-clamp movement. Once the visual recoil has ended,
+# use the first authored WALK pose as a short grounded transition; normal
+# gait takes over at its original clock and distance. No new root offset.
+func _present_hit_recovery(displacement: Vector2, delta: float) -> void:
+	if team != 1 or visual_role not in HIT_RECOVERY_ROLES:
+		return
+	# HIT may still be the state for one tick after its timer reaches zero.
+	# Do not reintroduce the last recoil cel on that boundary.
+	if not alive or frame_state != "hit" or attack_animating:
+		return
+	if not uses_polished_enemy_art or not _live_enemy_contact_sync():
+		return
+	if sprite_frames.get_frame_count("hit") != 3 or sprite_frames.get_frame_count("walk") != 6:
+		return
+	if frame_time < HIT_RECOVERY_START:
+		return
+	var forward := visual_moving and absf(displacement.x) > maxf(0.65, WALK_FACING_SPEED * delta) \
+		and absf(displacement.x) > absf(displacement.y) * WALK_FACING_HORIZONTAL_RATIO \
+		and art_sprite.flip_h == (displacement.x < 0.0)
+	if forward:
+		_hit_recovery_started = true
+		art_sprite.texture = sprite_frames.get_frame_texture("walk", 0)
+	elif _hit_recovery_started:
+		art_sprite.texture = sprite_frames.get_frame_texture("idle", 0)
+
+
 func _play_frame_one_shot(name: String) -> void:
+	_hit_recovery_started = false
 	if sprite_frames == null or not sprite_frames.has_animation(name):
 		return
 	frame_state = name
@@ -1582,6 +1614,11 @@ func _update_frame_animation(delta: float) -> void:
 			if frame_time < float(hold[0]):
 				frame_texture = sprite_frames.get_frame_texture("attack", int(hold[1]))
 				break
+	# A post-movement recovery has already replaced recoil. Keep its
+	# displayed texture until the next movement sample, including early
+	# return during hit-stop. A new one-shot clears this visual latch.
+	if frame_state == "hit" and _hit_recovery_started:
+		frame_texture = art_sprite.texture
 	if art_sprite.texture != frame_texture:
 		art_sprite.texture = frame_texture
 

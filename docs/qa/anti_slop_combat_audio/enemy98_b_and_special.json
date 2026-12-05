@@ -1,0 +1,559 @@
+{
+  "recovery_b": [
+    {
+      "route": "bone_warden",
+      "role": "skeleton",
+      "revision": "8e8e16296b20657237698040b60cca02fd861035",
+      "gameplay_equal": true,
+      "gameplay_rows": [
+        8826,
+        8826
+      ],
+      "pcm_equal": true,
+      "baseline": {
+        "moving_hit_samples": 54,
+        "moving_hit_distance": 70.35425997259753,
+        "displayed_hit_samples": 54,
+        "displayed_walk_samples": 0,
+        "hit_cels": [
+          0,
+          1,
+          2
+        ],
+        "death_cels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "candidate": {
+        "moving_hit_samples": 54,
+        "moving_hit_distance": 70.35425997259753,
+        "displayed_hit_samples": 39,
+        "displayed_walk_samples": 15,
+        "hit_cels": [
+          0,
+          1,
+          2
+        ],
+        "death_cels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "recoil_replays": [],
+      "issues": [],
+      "frames": 1279,
+      "changed_samples": 15
+    },
+    {
+      "route": "last_bell_jack",
+      "role": "bone_thrall",
+      "revision": "8e8e16296b20657237698040b60cca02fd861035",
+      "gameplay_equal": true,
+      "gameplay_rows": [
+        6225,
+        6225
+      ],
+      "pcm_equal": true,
+      "baseline": {
+        "moving_hit_samples": 33,
+        "moving_hit_distance": 65.99958568545104,
+        "displayed_hit_samples": 33,
+        "displayed_walk_samples": 0,
+        "hit_cels": [
+          0,
+          1,
+          2
+        ],
+        "death_cels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "candidate": {
+        "moving_hit_samples": 33,
+        "moving_hit_distance": 65.99958568545104,
+        "displayed_hit_samples": 23,
+        "displayed_walk_samples": 10,
+        "hit_cels": [
+          0,
+          1,
+          2
+        ],
+        "death_cels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "recoil_replays": [],
+      "issues": [],
+      "frames": 763,
+      "changed_samples": 10
+    },
+    {
+      "route": "sack_under_canvas",
+      "role": "road_cleaver",
+      "revision": "8e8e16296b20657237698040b60cca02fd861035",
+      "gameplay_equal": true,
+      "gameplay_rows": [
+        2654,
+        2654
+      ],
+      "pcm_equal": true,
+      "baseline": {
+        "moving_hit_samples": 27,
+        "moving_hit_distance": 32.8507680429048,
+        "displayed_hit_samples": 27,
+        "displayed_walk_samples": 0,
+        "hit_cels": [
+          0,
+          1,
+          2
+        ],
+        "death_cels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "candidate": {
+        "moving_hit_samples": 27,
+        "moving_hit_distance": 32.8507680429048,
+        "displayed_hit_samples": 17,
+        "displayed_walk_samples": 10,
+        "hit_cels": [
+          0,
+          1,
+          2
+        ],
+        "death_cels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "recoil_replays": [],
+      "issues": [],
+      "frames": 528,
+      "changed_samples": 10
+    }
+  ],
+  "special": [
+    {
+      "route": "lab_solo",
+      "revision": "037af0d2daa94b2f17710154fc47165a833325cb",
+      "frames": 974,
+      "won": true,
+      "coverage": {
+        "plague_alchemist": {
+          "natural_attacks": 1,
+          "contact_poses": [
+            {
+              "role": "plague_alchemist",
+              "frame": 529,
+              "anim": "attack",
+              "cel": 4
+            }
+          ],
+          "source_cels": {
+            "idle": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "walk": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "attack": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "hit": [
+              0,
+              1,
+              2
+            ],
+            "death": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "unstable_homunculus": {
+          "natural_attacks": 3,
+          "contact_poses": [
+            {
+              "role": "unstable_homunculus",
+              "frame": 300,
+              "anim": "attack",
+              "cel": 0
+            },
+            {
+              "role": "unstable_homunculus",
+              "frame": 384,
+              "anim": "attack",
+              "cel": 0
+            },
+            {
+              "role": "unstable_homunculus",
+              "frame": 430,
+              "anim": "attack",
+              "cel": 0
+            }
+          ],
+          "source_cels": {
+            "idle": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "walk": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "attack": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "hit": [
+              0,
+              1,
+              2
+            ],
+            "death": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "special_controller": {
+          "kind": "laboratory",
+          "warnings": 2,
+          "pulses": 6,
+          "spills": 2
+        }
+      },
+      "reverse_walk_samples": 0,
+      "unknown_or_missing_cues": []
+    },
+    {
+      "route": "shepherd_solo",
+      "revision": "037af0d2daa94b2f17710154fc47165a833325cb",
+      "frames": 929,
+      "won": true,
+      "coverage": {
+        "bone_shepherd": {
+          "natural_attacks": 1,
+          "contact_poses": [
+            {
+              "role": "bone_shepherd",
+              "frame": 445,
+              "anim": "attack",
+              "cel": 3
+            }
+          ],
+          "source_cels": {
+            "idle": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "walk": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "attack": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "hit": [
+              0,
+              1,
+              2
+            ],
+            "death": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "ossuary_lamb": {
+          "natural_attacks": 2,
+          "contact_poses": [
+            {
+              "role": "ossuary_lamb",
+              "frame": 269,
+              "anim": "attack",
+              "cel": 3
+            },
+            {
+              "role": "ossuary_lamb",
+              "frame": 329,
+              "anim": "attack",
+              "cel": 3
+            }
+          ],
+          "source_cels": {
+            "idle": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "walk": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "attack": [
+              0,
+              1,
+              3,
+              4,
+              5
+            ],
+            "hit": [
+              0,
+              1,
+              2
+            ],
+            "death": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "special_controller": {
+          "kind": "whistle",
+          "warnings": 0,
+          "rushes": 0,
+          "expiries": 0
+        }
+      },
+      "reverse_walk_samples": 0,
+      "unknown_or_missing_cues": []
+    },
+    {
+      "route": "theatre_solo",
+      "revision": "037af0d2daa94b2f17710154fc47165a833325cb",
+      "frames": 1146,
+      "won": true,
+      "coverage": {
+        "threadbare_puppeteer": {
+          "natural_attacks": 1,
+          "contact_poses": [
+            {
+              "role": "threadbare_puppeteer",
+              "frame": 495,
+              "anim": "attack",
+              "cel": 5
+            }
+          ],
+          "source_cels": {
+            "idle": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "walk": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "attack": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "hit": [
+              0,
+              1,
+              2
+            ],
+            "death": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "bone_marionette": {
+          "natural_attacks": 4,
+          "contact_poses": [
+            {
+              "role": "bone_marionette",
+              "frame": 292,
+              "anim": "attack",
+              "cel": 5
+            },
+            {
+              "role": "bone_marionette",
+              "frame": 372,
+              "anim": "attack",
+              "cel": 5
+            },
+            {
+              "role": "bone_marionette",
+              "frame": 433,
+              "anim": "attack",
+              "cel": 5
+            },
+            {
+              "role": "bone_marionette",
+              "frame": 520,
+              "anim": "attack",
+              "cel": 5
+            }
+          ],
+          "source_cels": {
+            "idle": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "walk": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "attack": [
+              1,
+              2,
+              5
+            ],
+            "hit": [
+              0,
+              1,
+              2
+            ],
+            "death": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        "special_controller": {
+          "kind": "threads",
+          "connected": 2,
+          "broken": 2,
+          "master_death_breaks": 0
+        }
+      },
+      "reverse_walk_samples": 0,
+      "unknown_or_missing_cues": []
+    }
+  ],
+  "recovery_b_run": 47488016805,
+  "recovery_b_artifacts": [
+    {
+      "id": 15919656127,
+      "sha256": "a7533fec6e8a50f5b556c60a80e59080461935b417e4450515032b1844083ed4"
+    },
+    {
+      "id": 15919491390,
+      "sha256": "2176772a90b4b1184b81ce539191a4cd7f20293014139c880eb4c45d99610bae"
+    },
+    {
+      "id": 15919136900,
+      "sha256": "f4bd3c1a90af62bc4c0d39caf3a0238b0ec36d2a972e0f6d69168b8c165d2121"
+    }
+  ],
+  "special_run": 47488263601,
+  "special_artifacts": [
+    {
+      "id": 15920020589,
+      "sha256": "a7b3ccc0e82b497f4f57af288d2566131f6155b30a1b29cc0ef2fd32ec35d456"
+    },
+    {
+      "id": 15920020543,
+      "sha256": "637de704fd19e519e6ac85aaf31104be17a9ef10fe6269235aea5f4b96be57c5"
+    },
+    {
+      "id": 15919278387,
+      "sha256": "1c442c69c27eca8ccb4cdd7bbc0bdec637ae80b8325a59eae077e2f3d3c27379"
+    }
+  ],
+  "manifest_entries": 48,
+  "limits": "Native exact source pose comparison and natural action coverage; not literal painted foot contact, subjective human playback or full special ability acceptance."
+}

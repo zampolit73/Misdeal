@@ -108,7 +108,7 @@ func _sample(b: Control) -> void:
 		var facing_left: bool = u.art_sprite.flip_h!=source_left
 		var sole: Vector2 = u.art_sprite.to_global(Vector2(0,u.get_animation_sole_y()-48.0))
 		a.merge({"type":"pose","anim":u.frame_state,"cel":cel,"dx":d.x,"dy":d.y,"facing_left":facing_left,"combat_started":u.combat_started,"moving":u.visual_moving,"attacking":u.attack_animating,"enraged":u.enraged,"alpha":u.modulate.a,"visible":u.art_sprite.is_visible_in_tree(),"sole_error":sole.y-u.global_position.y-u.FLOOR_CONTACT_Y})
-		if (variant.begins_with("enemy96_") or variant.begins_with("enemy97_")):
+		if variant == "enemy_sync" or variant.begins_with("enemy96_") or variant.begins_with("enemy97_"):
 			# Keep actual displayed pose separate from the simulation state.
 			# Returning to an idle texture during attack recovery is legitimate.
 			var displayed_anim: String = u.frame_state if cel >= 0 else ""
@@ -124,7 +124,7 @@ func _sample(b: Control) -> void:
 						break
 			a.merge({"displayed_anim":displayed_anim,"displayed_cel":displayed_cel,"polished":u.uses_polished_enemy_art,
 				"art_scale":[u.art_sprite.scale.x,u.art_sprite.scale.y],"root_scale":[u.scale.x,u.scale.y],
-				"art_rotation":u.art_sprite.rotation})
+				"art_rotation":u.art_sprite.rotation,"state_elapsed":u.frame_time})
 		_log(a)
 
 # Observe the actual special controllers, not synthetic ability calls.
