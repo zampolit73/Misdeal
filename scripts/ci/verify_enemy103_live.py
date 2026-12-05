@@ -76,13 +76,14 @@ def verify_enemy103_live(rows, route, native, result, coverage):
     return {"role":role,"contacts":len(coverage["contacts"]),"contact_cel":contact,"gameplay_sha256":actual_hash,"late_hit_recovery":late_hit}
 
 
-LATE_HIT_ROLES = {"road_scout", "road_firepot", "road_cutthroat", "royal_deserter_shield"}
+LATE_HIT_ROLES = {"road_scout", "road_firepot", "road_cutthroat", "royal_deserter_shield", "road_deserter_crossbow"}
 LATE_HIT_EXPECTED = {
     "scout_solo": {"road_scout": 2},
     "firepot_solo": {"road_firepot": 5},
     "firepot_trio": {"road_firepot": 10, "royal_deserter_shield": 10},
     "cutthroat_trio": {"road_cutthroat": 5},
-    "banner_solo": {}, "cutthroat_solo": {}, "trapper_solo": {},
+    "banner_solo": {"road_deserter_crossbow": 5},
+    "cutthroat_solo": {"road_deserter_crossbow": 5}, "trapper_solo": {},
 }
 
 

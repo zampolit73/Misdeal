@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Enemy Animation 11.2 · live promotion · 2026-12-05
+
+- Promote crossbow grounded hit recovery using its exact approved renderer guard; two native pairs, ten corrected forward samples, 9,438 identical gameplay rows and two identical PCM tracks. Extend existing permanent gates. Eight recovery roles live; integration pending. No mechanics, art, sound or timing changes.
+
 ## Enemy Animation 11.1 · partial live promotion · 2026-12-05
 
 - Enable existing late-hit recovery for four native-reviewed Act II roles; 32 forward transitions and three latched samples, 15,248 identical gameplay rows and four equal PCM tracks. Add exact counts and no replay checks to existing Act II gates. Crossbow kept isolated after guard mismatch; Banner import crashed. No gameplay/art/audio changes. Integration pending.

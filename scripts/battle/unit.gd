@@ -26,8 +26,8 @@ const ANIM_SOLE_Y := 92.5
 # wall-clock time. ~84px/s still plays at the authored 7fps cadence.
 const C3_WALK_PIXELS_PER_FRAME := 12.0
 const C3_WALK_MAX_PIXELS_PER_SAMPLE := 18.0
-# Live visual-only recovery for seven individually native-reviewed roles.
-const HIT_RECOVERY_ROLES := ["bone_thrall", "skeleton", "road_cleaver", "road_scout", "road_firepot", "road_cutthroat", "royal_deserter_shield"]
+# Live visual-only recovery for eight individually native-reviewed roles.
+const HIT_RECOVERY_ROLES := ["bone_thrall", "skeleton", "road_cleaver", "road_scout", "road_firepot", "road_cutthroat", "royal_deserter_shield", "road_deserter_crossbow"]
 const HIT_RECOVERY_START := 0.185
 var _hit_recovery_started := false
 # Horizontal visual travel dead zone (pixels/sec), not a movement rule.
@@ -1474,7 +1474,8 @@ func _present_hit_recovery(displacement: Vector2, delta: float) -> void:
 	# Do not reintroduce the last recoil cel on that boundary.
 	if not alive or frame_state != "hit" or attack_animating:
 		return
-	if not uses_polished_enemy_art or not _live_enemy_contact_sync():
+	var crossbow_recovery := visual_role == "road_deserter_crossbow" and _live_pet_crossbow_contact_sync()
+	if not uses_polished_enemy_art or not (_live_enemy_contact_sync() or crossbow_recovery):
 		return
 	if sprite_frames.get_frame_count("hit") != 3 or sprite_frames.get_frame_count("walk") != 6:
 		return

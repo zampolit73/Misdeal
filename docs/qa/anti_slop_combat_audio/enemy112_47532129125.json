@@ -1,0 +1,54 @@
+{
+  "revision": "22dcaf8271f0c2e04701e9ef1c8c66b084eb4dae",
+  "run": 47532129125,
+  "prior_main_integrated": {
+    "revision": "c2c9bfa96575163d7243113ec7ee941e3c768a7b",
+    "native_run": 47532230334,
+    "passed": 23,
+    "smart_qa_run": 47532230416,
+    "status": "success"
+  },
+  "verified_archives": 2,
+  "verified_manifest_entries": 22,
+  "frames_per_side": 1895,
+  "gameplay_rows_per_side": 9438,
+  "changed_display_samples": 10,
+  "forward_recovery_samples": 10,
+  "crops_reviewed": 12,
+  "routes": {
+    "banner_solo": {
+      "artifact": 15937049279,
+      "sha256": "ec047d66d64a55272094a034623ead8db9b41ea496047dc7a8ecd874844aca56",
+      "frames": 1116,
+      "gameplay_rows": 5645,
+      "forward_frames": [
+        849,
+        850,
+        851,
+        852,
+        853
+      ],
+      "gameplay_sha256": "f18ed0dc7b6c7bdeeafcb8b073cb67882ff683bd3edd77c7a94660cfb0b43f8d",
+      "pcm_equal": true
+    },
+    "cutthroat_solo": {
+      "artifact": 15937952832,
+      "sha256": "8c07de43ac8c3c645f7b84a50f63624d01c7e1a8036053e2b5320abfa67b592c",
+      "frames": 779,
+      "gameplay_rows": 3793,
+      "forward_frames": [
+        419,
+        420,
+        421,
+        422,
+        423
+      ],
+      "gameplay_sha256": "ca2496bb63092fe7ff6ff75c46d9befc3c29b079151e48d08948df6fb1c84aeb",
+      "pcm_equal": true
+    }
+  },
+  "limits": [
+    "Paired captures prove same gameplay rows and all non-display pose fields, exact PCM bytes and ten HIT2 to WALK0 transitions, not full motion acceptance.",
+    "Only exact approved crossbow live guard is added. No art, mechanics, audio or timing changes. New main CI pending; local Godot unavailable."
+  ]
+}
