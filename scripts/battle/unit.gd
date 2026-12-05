@@ -951,7 +951,13 @@ func _live_boss_contact_sync() -> bool:
 # preparation, authoritative contact and visual recovery.
 # Keep gameplay timers and every unreviewed atlas unchanged.
 # The special ability controllers retain their own authority.
+const QA_ENEMY103_ROLES := ["road_scout", "road_trapper", "road_firepot", "road_banner", "road_cutthroat"]
 const ENEMY_CONTACT_POSES := {
+	"road_scout": {"prep":[1,2],"contact":3,"recovery":[[0.075,3],[0.16,4],[0.23,5]]},
+	"road_trapper": {"prep":[1,2],"contact":3,"recovery":[[0.08,3],[0.17,4],[0.24,5]]},
+	"road_firepot": {"prep":[1,2],"contact":3,"recovery":[[0.085,3],[0.17,4],[0.25,5]]},
+	"road_banner": {"prep":[1,2],"contact":3,"recovery":[[0.09,3],[0.18,4],[0.25,5]]},
+	"road_cutthroat": {"prep":[1,2],"contact":4,"recovery":[[0.085,4],[0.19,5]]},
 	"drowned_ferryman": {"prep":[1,2],"contact":3,"recovery":[[0.085,3],[0.17,4],[0.25,5]]},
 	"drowned_hand": {"prep":[1,2],"contact":3,"recovery":[[0.07,3],[0.15,4],[0.23,5]]},
 	"extinguished_guide": {"prep":[0,1],"contact":2,"recovery":[[0.085,2],[0.16,3],[0.23,4]]},
@@ -983,6 +989,8 @@ const ENEMY_CONTACT_POSES := {
 
 func _live_enemy_contact_sync() -> bool:
 	if team != 1 or not ENEMY_CONTACT_POSES.has(visual_role):
+		return false
+	if visual_role in QA_ENEMY103_ROLES and not bool(get_meta("qa_enemy103_contact_sync", false)):
 		return false
 	if sprite_frames == null or not ANIMATION_LIBRARY.is_polished_enemy_frames(visual_role, sprite_frames) \
 			or not sprite_frames.has_animation("attack") or sprite_frames.get_frame_count("attack") != 6:

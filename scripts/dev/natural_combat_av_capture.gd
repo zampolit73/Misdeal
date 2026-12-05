@@ -16,11 +16,20 @@ const ROUTES := {
 	"threadbare_theatre":"card:threadbare_theatre",
 	"medic_solo":"road_battle:act2_sealed_granary",
 	"lab_solo":"card:defiled_laboratory",
+	"scout_solo":"road_battle:act2_watchtower_whistle",
+	"trapper_solo":"road_battle:act2_snare_on_trail",
+	"firepot_solo":"road_battle:act2_burning_hay",
+	"banner_solo":"road_battle:act2_guard_change",
+	"cutthroat_solo":"road_battle:act2_false_pass",
+	"firepot_trio":"road_battle:act2_burning_hay",
+	"cutthroat_trio":"road_battle:act2_false_pass",
 	"crossing_solo":"card:black_crossing",
 	"lantern_solo":"card:black_lantern_road",
 	"court_solo":"card:court_of_the_mute",
 }
 const ENEMY101_ROUTES := ["crossing_solo", "lantern_solo", "court_solo"]
+const ROAD102_ROUTES := ["scout_solo", "trapper_solo", "firepot_solo", "banner_solo", "cutthroat_solo", "firepot_trio", "cutthroat_trio"]
+const ROAD103_VARIANTS := ["enemy97_enemy103_baseline", "enemy97_enemy103_candidate"]
 const MAX_FRAMES := 3600
 const RESULT_TAIL := 120
 var route := ""
@@ -87,6 +96,8 @@ func _cue(event: String, role: String, family: String, disposition: String, voic
 func _connect_units(b: Control) -> void:
 	for u: BattleUnit in b.units:
 		if u.visual_role=="jack": jack_seen=true
+		if variant == "enemy97_enemy103_candidate" and u.team == 1 and u.visual_role in u.QA_ENEMY103_ROLES:
+			u.set_meta("qa_enemy103_contact_sync", true)
 		if not u.diagnostic_attack.is_connected(_attack):
 			u.diagnostic_attack.connect(_attack)
 			u.diagnostic_damage.connect(_damage)
@@ -156,6 +167,32 @@ func _sample_enemy101(b: Control) -> void:
 		var c: CourtVerdictController = b.court_verdict_controller
 		_log({"type":"special","kind":"court","phase":c.phase,"warnings":c.warnings,"verdicts":c.verdicts,"interrupted":c.interrupted,"bailiff_redirects":c.bailiff_redirects,"running":c.running})
 
+# Read real Act II state after rendering; do not activate any role ability.
+func _sample_road102(b: Control) -> void:
+	var objective: BattleUnit = b.objective_actor
+	var trapped: BattleUnit = b.snared
+	var banner: BattleUnit = b.banner_actor
+	var links: Array[String] = []
+	for actor: BattleUnit in b.banner_intervals:
+		if is_instance_valid(actor):
+			links.append("%s:%s" % [actor.visual_role, actor.attack_interval])
+	links.sort()
+	_log({"type":"special","kind":"road","wave":b.battle_wave_index,
+		"objective_role":objective.visual_role if is_instance_valid(objective) else "",
+		"objective_recovered":b.objective_recovered,
+		"trap_present":is_instance_valid(b.trap_marker),"trap_armed":b.trap_armed,
+		"trap_hits":b.trap_hits,"trap_consumed":b.trap_consumed,
+		"snared_role":trapped.visual_role if is_instance_valid(trapped) else "",
+		"snare_left":b.snare_left,
+		"banner_alive":is_instance_valid(banner) and banner.alive,
+		"banner_peak":b.banner_peak,"banner_links":links})
+	for actor: BattleUnit in b.units:
+		if actor.team != 1 or actor.visual_role != "road_cutthroat" or not actor.alive:
+			continue
+		var victim: BattleUnit = actor.target
+		_log({"type":"target_observation","role":actor.visual_role,
+			"target_role":victim.visual_role if is_instance_valid(victim) and victim.alive else ""})
+
 func _start_real(b: Control) -> void:
 	var plan: Node = b.combat_plan_controller
 	if is_instance_valid(plan) and plan.editable():
@@ -174,7 +211,7 @@ func _run() -> void:
 	out=args[0]
 	route=args[1]
 	if args.size()==3: variant=args[2]
-	if variant not in ["live","knight_sync","pet_crossbow_sync","boss_sync","enemy_sync","enemy96_live","enemy97_live","enemy97_homunculus_live","enemy97_enemy101_live"]:
+	if variant not in ["live","knight_sync","pet_crossbow_sync","boss_sync","enemy_sync","enemy96_live","enemy97_live","enemy97_homunculus_live","enemy97_enemy101_live","enemy97_enemy103_baseline","enemy97_enemy103_candidate"]:
 		_fail("Unknown pose variant")
 		return
 	if (variant == "enemy97_homunculus_live") != (route == "lab_solo"):
@@ -182,6 +219,9 @@ func _run() -> void:
 		return
 	if (variant == "enemy97_enemy101_live") != (route in ENEMY101_ROUTES):
 		_fail("Use a dedicated crossing/lantern/court route with enemy97_enemy101_live")
+		return
+	if (variant in ROAD103_VARIANTS) != (route in ROAD102_ROUTES):
+		_fail("Use a dedicated Act II route with an enemy103 paired variant")
 		return
 	DirAccess.make_dir_recursive_absolute(out)
 	log_file=FileAccess.open(out.path_join("events.jsonl"),FileAccess.WRITE)
@@ -207,7 +247,7 @@ func _run() -> void:
 		return
 	seed(713)
 	var options := {"roles":["knight","ranger","mage"],"gold":200,"seed":713,"upgrades":true}
-	if route in ["medic_solo","lab_solo","crossing_solo","lantern_solo","court_solo"]:
+	if route in ["medic_solo","lab_solo","crossing_solo","lantern_solo","court_solo"] or (route in ROAD102_ROUTES and route.ends_with("_solo")):
 		options["roles"]=["knight"]
 	if route=="last_bell_jack":
 		if not session.prepare(entry,options):
@@ -274,6 +314,8 @@ func _run() -> void:
 			_sample_specials(b)
 		if variant == "enemy97_enemy101_live":
 			_sample_enemy101(b)
+		if variant in ROAD103_VARIANTS:
+			_sample_road102(b)
 		if i==0:
 			var image := root.get_texture().get_image()
 			if image==null or image.get_size()!=Vector2i(1280,720):
