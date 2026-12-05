@@ -157,7 +157,29 @@ func _choose_target() -> BattleUnit:
 			nearest = unit
 	return nearest
 
+# QA 12.2 only: opt-in marker follows real, living boosted lambs.
+# No new gameplay state, timers, random numbers, or changes to the warning.
+func _qa_rush_marked_lambs() -> Array[BattleUnit]:
+	var marked: Array[BattleUnit] = []
+	if phase != RUSH or not bool(get_meta("qa_lamb_rush122", false)):
+		return marked
+	for lamb in _living_lambs():
+		if lamb.shepherd_rush_speed_multiplier > 1.0 and is_instance_valid(lamb.shepherd_rush_target) and lamb.shepherd_rush_target.alive:
+			marked.append(lamb)
+	return marked
+
 func _draw() -> void:
+	if phase == RUSH:
+		# Two short warm-metal notches, outside the existing red team ring.
+		# In world space at the authored sole, not on sprites or health bars.
+		for lamb in _qa_rush_marked_lambs():
+			var foot_anchor := to_local(lamb.global_position) + Vector2(0.0, BattleUnit.FLOOR_CONTACT_Y)
+			for side in [-1.0, 1.0]:
+				var direction: float = side
+				var notch := PackedVector2Array([foot_anchor + Vector2(direction * 31.0, -5.0), foot_anchor + Vector2(direction * 25.0, 0.0), foot_anchor + Vector2(direction * 31.0, 5.0)])
+				draw_polyline(notch, Color(0.14, 0.065, 0.04, 0.95), 4.0, false)
+				draw_polyline(notch, Color(0.94, 0.62, 0.30, 0.94), 2.0, false)
+		return
 	if phase != TELEGRAPH or not is_instance_valid(shepherd) or not shepherd.alive:
 		return
 	# Small localized red horn-shaped mark, not an arena-wide debuff.
