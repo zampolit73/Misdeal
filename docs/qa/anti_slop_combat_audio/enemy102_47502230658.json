@@ -1,0 +1,971 @@
+{
+  "coverage_run": 47502230658,
+  "coverage_revision": "b43d7f37dbc9a43f8fca0be68743dc532c3353de",
+  "main_base": "b48b261cb921db39f602bc4e062f3dfb3599c82c",
+  "pair_branch": "qa/enemy-animation-103",
+  "pair_revision": "2c8f37cc32b1693c3731bddc8196b99d91b9e47c",
+  "pair_run": 47509270997,
+  "status": "candidate only; pending paired native comparison",
+  "routes": {
+    "banner_solo": {
+      "artifact_id": 15925795637,
+      "archive_sha256": "c8a88272c5774a3329a57e5cf9750fb8bc95af80653beb49ecb65827a8155249",
+      "manifest_sha256": {
+        "motion.mp4": "69841edcdc5c67eb98545e4d1a4745370899e98568f1dfe2b80ac25221c9bd13",
+        "mixer.wav": "02b0adf326721a3c8e8b51e99cc1f5105c857797a7c0e0198f7dcae503e08345",
+        "events.jsonl": "bb3a665395efa71c25e20830d7ba15f3725d06d6638d5ac47fd818f26b156848",
+        "report.json": "526b7b32ff2d9d8727981ae0257db03d8ab1c2edf58b998f4e01122f674a4f63",
+        "revision.txt": "ddca5e851d860038ee613ece8559e260527f9aa646e35325a088270aa4170b2c"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "1116",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 18.6
+      },
+      "won": true,
+      "records": {
+        "route_start": 1,
+        "pose": 4440,
+        "special": 1110,
+        "start_input": 1,
+        "cue": 41,
+        "attack": 18,
+        "actor_cue": 39,
+        "received": 18,
+        "damage": 18,
+        "natural_result": 1,
+        "summary": 1
+      },
+      "observations": {
+        "target_role": "road_banner",
+        "actors": 1,
+        "polished": true,
+        "natural_attacks": 1,
+        "contacts": [
+          {
+            "frame": 500,
+            "victim": "knight",
+            "distance": 71.3327102661133,
+            "displayed_anim": "attack",
+            "displayed_cel": 0,
+            "positive_damage_victims": [
+              "knight"
+            ]
+          }
+        ],
+        "source_cels": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "attack": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "hit": [
+            0,
+            1,
+            2
+          ],
+          "death": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "reverse_walk_samples": 0,
+        "coverage_gap": "",
+        "special_controller": {
+          "waves": [
+            1
+          ],
+          "objective_roles": [],
+          "objective_recovered": false,
+          "trap_present": false,
+          "trap_armed": false,
+          "trap_hits": 0,
+          "snared_roles": [],
+          "banner_peak": 2,
+          "banner_link_sets": [
+            [],
+            [
+              "road_deserter_crossbow:1.28"
+            ],
+            [
+              "road_deserter_crossbow:1.28",
+              "royal_deserter_shield:0.92"
+            ]
+          ],
+          "final_banner_links": [],
+          "final_snared_role": "",
+          "cutthroat_target_roles": [],
+          "max_firepot_damage_victims": null
+        }
+      },
+      "expected_retained_gameplay_sha256": "f18ed0dc7b6c7bdeeafcb8b073cb67882ff683bd3edd77c7a94660cfb0b43f8d",
+      "reverse_walk_samples": 0,
+      "unknown_or_missing_cues": []
+    },
+    "cutthroat_trio": {
+      "artifact_id": 15925236664,
+      "archive_sha256": "24dae8b026fb4a4b5a5f67e5893fba473124eec038158211eed3ce102c239f1c",
+      "manifest_sha256": {
+        "motion.mp4": "916fa6baa21fd9ec29bd392a92d2a8dbe21a7fac4a03cb346e7343ed43fb0d9c",
+        "mixer.wav": "8ff2d9878e2ef86bac5a5e67e90ba9ad74a7e3f8849aea9757c191bc1dc21a3d",
+        "events.jsonl": "f1f84166fcb319fc183a8b4fa540b98463e692bb548beabcb708e7b6cd7132c9",
+        "report.json": "5593792485155367d39cd3f3f931e387c7da8db9acbcf442bb7cf7e7bf7c3085",
+        "revision.txt": "ddca5e851d860038ee613ece8559e260527f9aa646e35325a088270aa4170b2c"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "487",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 8.116667
+      },
+      "won": true,
+      "records": {
+        "route_start": 1,
+        "pose": 2405,
+        "special": 481,
+        "target_observation": 360,
+        "start_input": 1,
+        "cue": 19,
+        "attack": 7,
+        "actor_cue": 17,
+        "received": 8,
+        "damage": 8,
+        "natural_result": 1,
+        "summary": 1
+      },
+      "observations": {
+        "target_role": "road_cutthroat",
+        "actors": 1,
+        "polished": true,
+        "natural_attacks": 1,
+        "contacts": [
+          {
+            "frame": 307,
+            "victim": "mage",
+            "distance": 65.0485610961914,
+            "displayed_anim": "attack",
+            "displayed_cel": 0,
+            "positive_damage_victims": [
+              "mage"
+            ]
+          }
+        ],
+        "source_cels": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "attack": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "hit": [
+            0,
+            1,
+            2
+          ],
+          "death": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "reverse_walk_samples": 0,
+        "coverage_gap": "",
+        "special_controller": {
+          "waves": [
+            1
+          ],
+          "objective_roles": [],
+          "objective_recovered": false,
+          "trap_present": false,
+          "trap_armed": false,
+          "trap_hits": 0,
+          "snared_roles": [],
+          "banner_peak": 0,
+          "banner_link_sets": [
+            []
+          ],
+          "final_banner_links": [],
+          "final_snared_role": "",
+          "cutthroat_target_roles": [
+            "mage"
+          ],
+          "max_firepot_damage_victims": null
+        }
+      },
+      "expected_retained_gameplay_sha256": "60cec5bf0cd4f2c7f617ea95fbd721a72c9ddbb7905d206cf3b38302f7361eef",
+      "reverse_walk_samples": 0,
+      "unknown_or_missing_cues": []
+    },
+    "firepot_solo": {
+      "artifact_id": 15925023212,
+      "archive_sha256": "65ca7e935a090e497c832fdcd60dec55423b6da582f2f27a0e29e6b7ff572744",
+      "manifest_sha256": {
+        "motion.mp4": "43a5e4ee790f3af260658fb7485ce5e1d356594b7aafb6431623a7f891f1a7da",
+        "mixer.wav": "80849c4a385d9bc965f16f1a7e4c0e94f196e0f154f59cef05b5b564d8cd1cfd",
+        "events.jsonl": "38770fa245f69a5a2a7a07a8040b8e0f2926cba1e56adcaf9bcfcad15cbcf17d",
+        "report.json": "71360963d889673ee1201232b8fb4ff97f74e8b84bd448db4ae4bb87da3519d3",
+        "revision.txt": "ddca5e851d860038ee613ece8559e260527f9aa646e35325a088270aa4170b2c"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "900",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 15.0
+      },
+      "won": true,
+      "records": {
+        "route_start": 1,
+        "pose": 2296,
+        "special": 894,
+        "start_input": 2,
+        "cue": 20,
+        "attack": 8,
+        "actor_cue": 18,
+        "received": 8,
+        "damage": 8,
+        "natural_result": 1,
+        "summary": 1
+      },
+      "observations": {
+        "target_role": "road_firepot",
+        "actors": 1,
+        "polished": true,
+        "natural_attacks": 1,
+        "contacts": [
+          {
+            "frame": 497,
+            "victim": "knight",
+            "distance": 200.538070678711,
+            "displayed_anim": "attack",
+            "displayed_cel": 0,
+            "positive_damage_victims": [
+              "knight"
+            ]
+          }
+        ],
+        "source_cels": {
+          "idle": [
+            0,
+            1,
+            2
+          ],
+          "walk": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "attack": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "hit": [
+            0,
+            1,
+            2
+          ],
+          "death": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "reverse_walk_samples": 0,
+        "coverage_gap": "",
+        "special_controller": {
+          "waves": [
+            1,
+            2
+          ],
+          "objective_roles": [],
+          "objective_recovered": false,
+          "trap_present": false,
+          "trap_armed": false,
+          "trap_hits": 0,
+          "snared_roles": [],
+          "banner_peak": 0,
+          "banner_link_sets": [
+            []
+          ],
+          "final_banner_links": [],
+          "final_snared_role": "",
+          "cutthroat_target_roles": [],
+          "max_firepot_damage_victims": 1
+        }
+      },
+      "expected_retained_gameplay_sha256": "7058af7deb5c645fdb0a59a05f2953e7cd98a047a7269150fd34d1d1af50bfde",
+      "reverse_walk_samples": 0,
+      "unknown_or_missing_cues": []
+    },
+    "trapper_solo": {
+      "artifact_id": 15925013381,
+      "archive_sha256": "365a366a5b868a6bdea31eb59316d2eae895c188ae6f8baa00db225a67e9da89",
+      "manifest_sha256": {
+        "motion.mp4": "579692d6e3f4e07171bf1b104b138d6c4c48aebb1074efd39afee9b4783f213d",
+        "mixer.wav": "3ef194b13117e6125ebe4aceee41caf049531c198f81c424038249307cb42682",
+        "events.jsonl": "4c91b8fee4b70d9f06d10d73468475c3b41d7a4624f6387c9b6daf9d446a7cc9",
+        "report.json": "c012c8f5a1c0760927b05d0b3d7dbf243e20bc0f3fed06cd03e614b347783228",
+        "revision.txt": "ddca5e851d860038ee613ece8559e260527f9aa646e35325a088270aa4170b2c"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "617",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 10.283333
+      },
+      "won": true,
+      "records": {
+        "route_start": 1,
+        "pose": 1833,
+        "special": 611,
+        "start_input": 1,
+        "cue": 18,
+        "attack": 7,
+        "actor_cue": 16,
+        "received": 7,
+        "damage": 7,
+        "natural_result": 1,
+        "summary": 1
+      },
+      "observations": {
+        "target_role": "road_trapper",
+        "actors": 1,
+        "polished": true,
+        "natural_attacks": 1,
+        "contacts": [
+          {
+            "frame": 280,
+            "victim": "knight",
+            "distance": 69.7296829223633,
+            "displayed_anim": "attack",
+            "displayed_cel": 0,
+            "positive_damage_victims": [
+              "knight"
+            ]
+          }
+        ],
+        "source_cels": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "attack": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "hit": [
+            0
+          ],
+          "death": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "reverse_walk_samples": 0,
+        "coverage_gap": "",
+        "special_controller": {
+          "waves": [
+            1
+          ],
+          "objective_roles": [],
+          "objective_recovered": false,
+          "trap_present": true,
+          "trap_armed": true,
+          "trap_hits": 1,
+          "snared_roles": [
+            "knight"
+          ],
+          "banner_peak": 0,
+          "banner_link_sets": [
+            []
+          ],
+          "final_banner_links": [],
+          "final_snared_role": "",
+          "cutthroat_target_roles": [],
+          "max_firepot_damage_victims": null
+        }
+      },
+      "expected_retained_gameplay_sha256": "5d33faa5e9aabebbf0b3f37d700278897939260baa28f6266700d79a74f1caa1",
+      "reverse_walk_samples": 0,
+      "unknown_or_missing_cues": []
+    },
+    "cutthroat_solo": {
+      "artifact_id": 15924804521,
+      "archive_sha256": "e32289bdeb701c673a626a05d471bc1fd9488bbffd2ae365aee5134d2f3ae03f",
+      "manifest_sha256": {
+        "motion.mp4": "f21a0a725927754860bf5cdce3d99fa7873e17ab9c713a83c9f51e6c740f7073",
+        "mixer.wav": "3f3a96bfb87879c5c96d6b26b605bb9731408b5145f6734d632a1adf7d154d48",
+        "events.jsonl": "34b67aed58d7cde5b8d2e5fe850a736d95c7514c47ca2ef4d61aef925c5db4a5",
+        "report.json": "95b7b34f9035d4576ef3a12ed2a7f2133a5e0ff5439e8e5938a06f696f69fd9f",
+        "revision.txt": "ddca5e851d860038ee613ece8559e260527f9aa646e35325a088270aa4170b2c"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "779",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 12.983333
+      },
+      "won": true,
+      "records": {
+        "route_start": 1,
+        "pose": 2319,
+        "special": 773,
+        "target_observation": 652,
+        "start_input": 1,
+        "cue": 22,
+        "attack": 9,
+        "actor_cue": 20,
+        "received": 9,
+        "damage": 9,
+        "natural_result": 1,
+        "summary": 1
+      },
+      "observations": {
+        "target_role": "road_cutthroat",
+        "actors": 1,
+        "polished": true,
+        "natural_attacks": 4,
+        "contacts": [
+          {
+            "frame": 308,
+            "victim": "knight",
+            "distance": 53.039192199707,
+            "displayed_anim": "attack",
+            "displayed_cel": 0,
+            "positive_damage_victims": [
+              "knight"
+            ]
+          },
+          {
+            "frame": 383,
+            "victim": "knight",
+            "distance": 65.177619934082,
+            "displayed_anim": "attack",
+            "displayed_cel": 0,
+            "positive_damage_victims": [
+              "knight"
+            ]
+          },
+          {
+            "frame": 538,
+            "victim": "knight",
+            "distance": 66.2248764038086,
+            "displayed_anim": "attack",
+            "displayed_cel": 0,
+            "positive_damage_victims": [
+              "knight"
+            ]
+          },
+          {
+            "frame": 616,
+            "victim": "knight",
+            "distance": 65.6382751464844,
+            "displayed_anim": "attack",
+            "displayed_cel": 0,
+            "positive_damage_victims": [
+              "knight"
+            ]
+          }
+        ],
+        "source_cels": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "attack": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "hit": [
+            0,
+            1,
+            2
+          ],
+          "death": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "reverse_walk_samples": 0,
+        "coverage_gap": "",
+        "special_controller": {
+          "waves": [
+            1
+          ],
+          "objective_roles": [],
+          "objective_recovered": false,
+          "trap_present": false,
+          "trap_armed": false,
+          "trap_hits": 0,
+          "snared_roles": [],
+          "banner_peak": 0,
+          "banner_link_sets": [
+            []
+          ],
+          "final_banner_links": [],
+          "final_snared_role": "",
+          "cutthroat_target_roles": [
+            "knight"
+          ],
+          "max_firepot_damage_victims": null
+        }
+      },
+      "expected_retained_gameplay_sha256": "ca2496bb63092fe7ff6ff75c46d9befc3c29b079151e48d08948df6fb1c84aeb",
+      "reverse_walk_samples": 0,
+      "unknown_or_missing_cues": []
+    },
+    "firepot_trio": {
+      "artifact_id": 15924734980,
+      "archive_sha256": "1b4fbdb0fdbe0be959c9f44420afb689b473f024f79374c303f12d48fa516ff8",
+      "manifest_sha256": {
+        "motion.mp4": "30d58418370e7a110aac0fb3d6a3340227e11eec9adb2b4b4da030b30d99eeb8",
+        "mixer.wav": "28288cff5d283ed78a35d39452d68dd1cfd187ad88d246452cc07b51f364ca3e",
+        "events.jsonl": "99ec35675fa867d47c8919f58681558a6a21ff9ba7cd104c606371feef00e722",
+        "report.json": "ea908b0935ccedd6f85bf996528e99030582ad9d7fb626dbccb817b6e0bf0c38",
+        "revision.txt": "ddca5e851d860038ee613ece8559e260527f9aa646e35325a088270aa4170b2c"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "922",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 15.366667
+      },
+      "won": true,
+      "records": {
+        "route_start": 1,
+        "pose": 4295,
+        "special": 916,
+        "start_input": 2,
+        "cue": 20,
+        "attack": 8,
+        "actor_cue": 18,
+        "received": 8,
+        "damage": 8,
+        "natural_result": 1,
+        "summary": 1
+      },
+      "observations": {
+        "target_role": "road_firepot",
+        "actors": 1,
+        "polished": true,
+        "natural_attacks": 1,
+        "contacts": [
+          {
+            "frame": 418,
+            "victim": "knight",
+            "distance": 202.190643310547,
+            "displayed_anim": "attack",
+            "displayed_cel": 0,
+            "positive_damage_victims": [
+              "knight"
+            ]
+          }
+        ],
+        "source_cels": {
+          "idle": [
+            0,
+            1,
+            2
+          ],
+          "walk": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "attack": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "hit": [
+            0,
+            1,
+            2
+          ],
+          "death": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "reverse_walk_samples": 0,
+        "coverage_gap": "",
+        "special_controller": {
+          "waves": [
+            1,
+            2
+          ],
+          "objective_roles": [],
+          "objective_recovered": false,
+          "trap_present": false,
+          "trap_armed": false,
+          "trap_hits": 0,
+          "snared_roles": [],
+          "banner_peak": 0,
+          "banner_link_sets": [
+            []
+          ],
+          "final_banner_links": [],
+          "final_snared_role": "",
+          "cutthroat_target_roles": [],
+          "max_firepot_damage_victims": 1
+        }
+      },
+      "expected_retained_gameplay_sha256": "e481c4824adc29dc1b91322cc33f2e9f8d3875c93d189690552a5fd07ba4a69b",
+      "reverse_walk_samples": 0,
+      "unknown_or_missing_cues": []
+    },
+    "scout_solo": {
+      "artifact_id": 15924374801,
+      "archive_sha256": "fd0c1a0be968080107c988dccf6ff1a1c417ea99d5536bb97893a42013986670",
+      "manifest_sha256": {
+        "motion.mp4": "28b93f4d5706082f0b0b4180db17e0d654bb2675d7f46be3932c09bbb9aa64cb",
+        "mixer.wav": "c9930dd36780255fd400e021c09f38ae8f84c1edd9d69b98eb40f5ec3303b3a3",
+        "events.jsonl": "302ae544def6e8d17fc8acdd077f2aa1d7d4e6e22dfcf4c8ebcf55cddf91859c",
+        "report.json": "1c2803c9ee776f0f5740a5229bcbd0924cf7d5feb81a031b9130ea1423af46ff",
+        "revision.txt": "ddca5e851d860038ee613ece8559e260527f9aa646e35325a088270aa4170b2c"
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "861",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 14.35
+      },
+      "won": true,
+      "records": {
+        "route_start": 1,
+        "pose": 2565,
+        "special": 855,
+        "start_input": 1,
+        "cue": 22,
+        "attack": 9,
+        "actor_cue": 20,
+        "received": 9,
+        "damage": 9,
+        "natural_result": 1,
+        "summary": 1
+      },
+      "observations": {
+        "target_role": "road_scout",
+        "actors": 1,
+        "polished": true,
+        "natural_attacks": 2,
+        "contacts": [
+          {
+            "frame": 217,
+            "victim": "knight",
+            "distance": 221.071075439453,
+            "displayed_anim": "attack",
+            "displayed_cel": 0,
+            "positive_damage_victims": [
+              "knight"
+            ]
+          },
+          {
+            "frame": 603,
+            "victim": "knight",
+            "distance": 75.4518127441406,
+            "displayed_anim": "attack",
+            "displayed_cel": 0,
+            "positive_damage_victims": [
+              "knight"
+            ]
+          }
+        ],
+        "source_cels": {
+          "idle": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "walk": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "attack": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "hit": [
+            0,
+            1,
+            2
+          ],
+          "death": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "reverse_walk_samples": 0,
+        "coverage_gap": "",
+        "special_controller": {
+          "waves": [
+            1
+          ],
+          "objective_roles": [
+            "road_scout"
+          ],
+          "objective_recovered": false,
+          "trap_present": false,
+          "trap_armed": false,
+          "trap_hits": 0,
+          "snared_roles": [],
+          "banner_peak": 0,
+          "banner_link_sets": [
+            []
+          ],
+          "final_banner_links": [],
+          "final_snared_role": "",
+          "cutthroat_target_roles": [],
+          "max_firepot_damage_victims": null
+        }
+      },
+      "expected_retained_gameplay_sha256": "ec451f812c395f11ccf68c9669979cd14e5e3b6e4e37b450d0a9248a61ca7605",
+      "reverse_walk_samples": 0,
+      "unknown_or_missing_cues": []
+    }
+  },
+  "mappings": {
+    "road_scout": {
+      "source_path": "assets/pixel/units/act2_golden_harvest/road_scout.webp.b64",
+      "source_git_blob": "e2906e8e0bae11789c2738314bc121028e3108ff",
+      "prep": [
+        1,
+        2
+      ],
+      "contact": 3,
+      "recovery": [
+        [
+          0.075,
+          3
+        ],
+        [
+          0.16,
+          4
+        ],
+        [
+          0.23,
+          5
+        ]
+      ]
+    },
+    "road_trapper": {
+      "source_path": "assets/pixel/units/act2_golden_harvest/road_trapper.webp.b64",
+      "source_git_blob": "b7e7022e19e1afd401b74b9b52b536c2d7bec543",
+      "prep": [
+        1,
+        2
+      ],
+      "contact": 3,
+      "recovery": [
+        [
+          0.08,
+          3
+        ],
+        [
+          0.17,
+          4
+        ],
+        [
+          0.24,
+          5
+        ]
+      ]
+    },
+    "road_firepot": {
+      "source_path": "assets/pixel/units/act2_golden_harvest/road_firepot.webp.b64",
+      "source_git_blob": "1f6fe575b10e27cb85f230f0af86a95b4a24b438",
+      "prep": [
+        1,
+        2
+      ],
+      "contact": 3,
+      "recovery": [
+        [
+          0.085,
+          3
+        ],
+        [
+          0.17,
+          4
+        ],
+        [
+          0.25,
+          5
+        ]
+      ]
+    },
+    "road_banner": {
+      "source_path": "assets/pixel/units/act2_golden_harvest/road_banner.webp.b64",
+      "source_git_blob": "4ea3a93ab1b30ffd09637512d0d7a62fcc9b8d73",
+      "prep": [
+        1,
+        2
+      ],
+      "contact": 3,
+      "recovery": [
+        [
+          0.09,
+          3
+        ],
+        [
+          0.18,
+          4
+        ],
+        [
+          0.25,
+          5
+        ]
+      ]
+    },
+    "road_cutthroat": {
+      "source_path": "assets/pixel/units/act2_golden_harvest/road_cutthroat.webp.b64",
+      "source_git_blob": "33f09447e7b44b987b1f695fb1de51d07ad9122c",
+      "prep": [
+        1,
+        2
+      ],
+      "contact": 4,
+      "recovery": [
+        [
+          0.085,
+          4
+        ],
+        [
+          0.19,
+          5
+        ]
+      ]
+    }
+  },
+  "live_corrected_roles": 30,
+  "total_roles": 35,
+  "integrated101": {
+    "native_run": 47502639034,
+    "native_jobs_passed": 16,
+    "smart_qa_run": 47502639001,
+    "smart_qa_status": "success (Godot import, GUT and selected actual native checks ran)"
+  },
+  "limits": [
+    "Candidate source selection only; no paired visual approval.",
+    "Native fixture lifecycle partial: both Firepot idle cel 3 and Trapper hit cels 1/2 unobserved. Preserve observed sample sets, do not invent coverage.",
+    "Scout intercept unsuccessful. Firepot reached both actual second waves but each strike damaged only one victim; multiple-target splash not covered.",
+    "66 native contact-window crops inspected; exact post-draw contact cel established by telemetry; offsets in movies approximate.",
+    "No gameplay, source asset, or audio change."
+  ]
+}

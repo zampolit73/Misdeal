@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Enemy Animation 10.3 · QA checkpoint · 2026-12-05
+
+- Confirm integrated 10.1 main 16/16 native and Smart QA. Verify seven native Act II baseline archives and 11 ordinary unsynchronized strikes across the final five roles. Stage five individually source-reviewed contact/recovery rows and seven strict paired comparisons including actual road mechanics and target selection. Main documentation only; no runtime, balance, art or sound changes.
+
 ## Enemy Animation 10.1 · live promotion and 10.2 QA · 2026-12-05
 
 - Promote ten individually native-reviewed ordinary Act I enemy contact/recovery mappings. 17/17 strikes, 17,158 exact gameplay rows, 496 target-only presentation changes, three identical mixer PCM pairs. Retain all previous routes and add three permanent native regressions (16 total). No mechanics, art or audio changes.
