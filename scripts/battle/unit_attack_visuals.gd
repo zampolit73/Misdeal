@@ -10,7 +10,7 @@ const CHEST_Y := -17.0
 const ARC_SEGMENTS := 28
 
 
-static func spawn(role: String, canvas: Node, target_position: Vector2) -> void:
+static func spawn(role: String, canvas: Node, target_position: Vector2, qa_strike_radius: float = -1.0) -> void:
 	if canvas == null:
 		return
 
@@ -18,8 +18,12 @@ static func spawn(role: String, canvas: Node, target_position: Vector2) -> void:
 		"road_firepot":
 			# Use the authentic impact event, not a delayed second damage source.
 			var floor_position := target_position + Vector2(0.0, FLOOR_Y)
-			_ring(canvas, floor_position, Color(0.91, 0.43, 0.17, 0.68), 72.0, 0.32, 1.0)
-			_ring(canvas, floor_position, Color(0.98, 0.72, 0.37, 0.74), 22.0, 0.20, 0.42)
+			if qa_strike_radius > 0.0 and bool(canvas.get_meta("qa_firepot_ground125", false)):
+				_qa_ground_boundary125(canvas, floor_position, qa_strike_radius)
+				_ring(canvas, floor_position, Color(0.98, 0.72, 0.37, 0.74), 22.0, 0.20, 0.42, 0)
+			else:
+				_ring(canvas, floor_position, Color(0.91, 0.43, 0.17, 0.68), 72.0, 0.32, 1.0)
+				_ring(canvas, floor_position, Color(0.98, 0.72, 0.37, 0.74), 22.0, 0.20, 0.42)
 		"grave_bellkeeper":
 			# Bell's metallic resonance blooms across the ground.
 			var floor_position := target_position + Vector2(0.0, FLOOR_Y)
@@ -46,11 +50,39 @@ static func spawn(role: String, canvas: Node, target_position: Vector2) -> void:
 			pass
 
 
-static func _ring(parent: Node, origin: Vector2, color: Color, radius: float, lifetime: float, flatten: float) -> void:
+# Isolated 12.5 experiment: a contact footprint, not a new warning/hazard.
+# Its centre is the already captured gameplay impact; the floor offset is
+# visual only. The radius does not expand and the node sits below actors.
+static func _qa_ground_boundary125(parent: Node, origin: Vector2, radius: float) -> void:
+	var rim := Line2D.new()
+	rim.width = 3.6
+	rim.default_color = Color(0.13, 0.07, 0.04, 0.90)
+	rim.z_index = 0
+	rim.position = origin
+	var path := PackedVector2Array()
+	for index in range(48):
+		var theta := TAU * float(index) / 48.0
+		path.append(Vector2(cos(theta), sin(theta)) * radius)
+	rim.points = path
+	rim.closed = true
+	var ember := Line2D.new()
+	ember.points = path
+	ember.closed = true
+	ember.width = 1.8
+	ember.default_color = Color(0.96, 0.56, 0.25, 0.88)
+	rim.add_child(ember)
+	rim.set_meta("qa_firepot_boundary125", true)
+	parent.add_child(rim)
+	var tween := rim.create_tween()
+	tween.tween_property(rim, "modulate:a", 0.0, 0.32)
+	tween.tween_callback(rim.queue_free)
+
+
+static func _ring(parent: Node, origin: Vector2, color: Color, radius: float, lifetime: float, flatten: float, depth: int = 1900) -> void:
 	var ring := Line2D.new()
 	ring.width = 1.8
 	ring.default_color = color
-	ring.z_index = 1900
+	ring.z_index = depth
 	ring.position = origin
 	ring.scale = Vector2(0.70, 0.70)
 	var points := PackedVector2Array()

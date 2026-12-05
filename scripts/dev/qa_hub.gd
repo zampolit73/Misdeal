@@ -319,8 +319,23 @@ func _select(index: int) -> void:
 	_variant.visible=not variants.is_empty()
 	_variant_label.text=str(entry.get("variant_label","Исход Travel:"))
 	_variant_label.visible=_variant.visible
-	_facts.disabled=entry.act!="II"
-	_seed.editable=entry.act=="II" and entry.get("prep")=="road"
+	var fixed: bool = entry.has("review128")
+	_party.disabled = fixed
+	_gold.editable = not fixed
+	_recruitment.disabled = fixed
+	_upgrades.disabled = fixed
+	_facts.disabled=entry.act!="II" or fixed
+	_seed.editable=entry.act=="II" and entry.get("prep")=="road" and not fixed
+	if fixed:
+		for i in range(PARTIES.size()):
+			if PARTIES[i] == entry.fixed_roles:
+				_party.select(i)
+				break
+		_gold.value = 200
+		_recruitment.button_pressed = true
+		_upgrades.button_pressed = false
+		_facts.button_pressed = false
+		_seed.value = int(entry.fixed_seed)
 	_detail_title.text=entry.title
 	_detail_description.text=entry.desc
 	_detail_path.text=str(entry.get("card_id",entry.get("road_id","")))+"  "+str(entry.scene)

@@ -1453,8 +1453,13 @@ func _layout_unit_captions() -> void:
 		# Include the team badge in collision detection, not just the bar.
 		var desired := unit.global_position + unit.health_bar_anchor - Vector2(15.0, 5.0)
 		var extent := unit.health_bar.size + Vector2(15.0, 10.0)
+		var qa_court_slot := is_instance_valid(court_verdict_controller) and court_verdict_controller.qa127_uses_slot(unit)
+		if qa_court_slot:
+			extent.x += 21.0
 		var chosen := _readout_rect(desired, extent, occupied, true)
 		unit.place_health_readout(chosen.position + Vector2(15.0, 5.0))
+		if qa_court_slot:
+			court_verdict_controller.qa127_place_slot(unit)
 		occupied.append(chosen)
 	for unit in visible_units:
 		var label := unit.name_label

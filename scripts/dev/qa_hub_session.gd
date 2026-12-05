@@ -225,6 +225,10 @@ func prepare(entry: Dictionary, options: Dictionary) -> bool:
 func launch_entry(entry: Dictionary, options: Dictionary) -> bool:
 	if navigating or not available: return false
 	if not ResourceLoader.exists(str(entry.scene),"PackedScene"): return false
+	if entry.has("review128"):
+		var review: Script = load("res://scripts/dev/enemy_special_review128.gd")
+		options = review.fixed_options(entry, options)
+		seed(int(options.seed))
 	if not prepare(entry,options): return false
 	last_entry=entry.duplicate(true)
 	last_options=options.duplicate(true)
@@ -260,8 +264,21 @@ func _prepare_gateway() -> bool:
 func _after_launch(action: String, serial: int) -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
+	if action == "enemy_special_review128":
+		await get_tree().process_frame
 	var scene := get_tree().current_scene
 	if serial!=launch_serial or not is_instance_valid(scene) or scene.scene_file_path != last_entry.scene:
+		return
+	if action == "enemy_special_review128":
+		var review := load("res://scripts/dev/enemy_special_review128.gd").new() as Node
+		review.name = "EnemySpecialReview128"
+		var b: Control = (scene.get("battle") as Control) if last_entry.get("road_mode","") == "battle" else scene as Control
+		if review.setup(b, str(last_entry.review128), str(last_entry.get("variant","baseline"))):
+			b.add_child(review)
+		else:
+			review.free()
+			error_message = "Не удалось подготовить контрольный бой 12.8."
+			push_error(error_message)
 		return
 	if action == "grave_bell_arena_art":
 		var preview := load("res://scripts/dev/grave_bell_arena_art_preview.gd").new() as Node
@@ -387,7 +404,7 @@ func return_to_hub() -> void:
 
 func replay() -> void:
 	var scene := get_tree().current_scene
-	var has_scene_replay := is_instance_valid(scene) and scene.has_method("replay_qa_battle")
+	var has_scene_replay := is_instance_valid(scene) and scene.has_method("replay_qa_battle") and not last_entry.has("review128")
 	if navigating or (last_entry.is_empty() and not has_scene_replay): return
 	navigating=true
 	if not await _settle_transition():

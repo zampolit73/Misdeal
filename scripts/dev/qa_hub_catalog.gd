@@ -135,6 +135,8 @@ static func entries() -> Array[Dictionary]:
 			row.act = "common"
 	_add_shared(rows, used)
 	_add_road(rows, used)
+	var review: Script = load("res://scripts/dev/enemy_special_review128.gd")
+	review.append_entries(rows)
 	# All remaining authored F6 scenes remain reachable, clearly separated from
 	# the current tools so rejected historical art is not presented as live art.
 	var files:=DirAccess.get_files_at("res://scenes/dev")
