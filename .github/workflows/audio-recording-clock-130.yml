@@ -1,0 +1,86 @@
+name: QA Recording Audio Clock 13.0
+on:
+  workflow_dispatch:
+  push:
+    branches: ['qa/audio-recording-clock-130']
+permissions:
+  contents: read
+jobs:
+  native-clock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - route: court_solo
+            variant: enemy97_enemy101_live
+          - route: firepot_trio
+            variant: enemy97_enemy103_live
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and verify non-recording guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/audio-clock130"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg
+          fi
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+          timeout 60s "$godot" --headless --path . --script res://scripts/dev/audio_clock130_guard_smoke.gd 2>&1 | tee "$dest/guard.log"
+          grep -Fq AUDIO_CLOCK130_GUARD_PASS "$dest/guard.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed' "$dest/guard.log"; then exit 1; fi
+      - name: Validate legacy default and fixed clock against actual mixer output
+        shell: bash
+        env:
+          ROUTE: ${{ matrix.route }}
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/audio-clock130"
+          for mode in wall fixed fixed_stress; do
+            dest="$root/$mode"
+            mkdir -p "$dest"
+            cp "$root/revision.txt" "$dest/revision.txt"
+            export XDG_DATA_HOME="$RUNNER_TEMP/audio-clock130-$mode"
+            export MISDEAL_QA_CLOCK130_STRESS=0
+            clock_args=()
+            if [[ "$mode" != wall ]]; then clock_args=(fixed); fi
+            if [[ "$mode" == fixed_stress ]]; then export MISDEAL_QA_CLOCK130_STRESS=1; fi
+            mkdir -p "$XDG_DATA_HOME"
+            timeout 720s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
+              env LIBGL_ALWAYS_SOFTWARE=1 /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
+              --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy \
+              --write-movie "$dest/native.avi" --fixed-fps 60 \
+              --script res://scripts/dev/audio_clock130_capture.gd -- "$dest" "$ROUTE" "$VARIANT" "${clock_args[@]}" 2>&1 | tee "$dest/capture.log"
+            grep -Fq "NATURAL_AV_PASS $ROUTE" "$dest/capture.log"
+            if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|Shader compilation failed|NATURAL_AV_FAIL' "$dest/capture.log"; then exit 1; fi
+            ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:v:0 -map 0:a:0 \
+              -c:v libx264 -threads 2 -preset fast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$dest/motion.mp4"
+            ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:a:0 -c:a pcm_s16le "$dest/mixer.wav"
+            python3 scripts/ci/verify_natural_combat_av.py "$dest" "$ROUTE" "$VARIANT"
+            sha256sum "$dest/native.avi" > "$dest/native_source.sha256"
+            rm "$dest/native.avi"
+            (cd "$dest" && sha256sum motion.mp4 mixer.wav events.jsonl report.json revision.txt > evidence.sha256)
+          done
+          python3 scripts/ci/compare_audio_clock130.py "$root" "$ROUTE"
+          (cd "$root" && sha256sum wall/evidence.sha256 fixed/evidence.sha256 fixed_stress/evidence.sha256 clock_comparison.json revision.txt guard.log > clock_evidence.sha256)
+      - name: Upload native audio clock evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-clock130-${{ matrix.route }}
+          path: |
+            ${{ runner.temp }}/audio-clock130/
+            !${{ runner.temp }}/audio-clock130/*/native.avi
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
