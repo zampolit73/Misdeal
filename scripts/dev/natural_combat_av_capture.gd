@@ -94,6 +94,8 @@ func _cue(event: String, role: String, family: String, disposition: String, voic
 
 func _connect_units(b: Control) -> void:
 	for u: BattleUnit in b.units:
+		if OS.get_environment("MISDEAL_QA_RECOVERY111") == "candidate" and u.team == 1 and u.visual_role in u.QA_HIT_RECOVERY111_ROLES:
+			u.set_meta("qa_hit_recovery111", true)
 		if u.visual_role=="jack": jack_seen=true
 		if not u.diagnostic_attack.is_connected(_attack):
 			u.diagnostic_attack.connect(_attack)

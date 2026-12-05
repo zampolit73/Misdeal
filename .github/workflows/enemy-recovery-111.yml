@@ -1,0 +1,91 @@
+name: Enemy recovery 11.1 paired native comparison
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['qa/enemy-recovery-111']
+    paths:
+      - '.github/workflows/enemy-recovery-111.yml'
+      - 'scripts/battle/unit.gd'
+      - 'scripts/dev/natural_combat_av_capture.gd'
+      - 'scripts/ci/verify_natural_combat_av.py'
+      - 'scripts/ci/compare_enemy_recovery111.py'
+
+permissions:
+  contents: read
+
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        route: [scout_solo, firepot_solo, banner_solo, cutthroat_solo, firepot_trio, cutthroat_trio]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and prepare native capture
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/enemy111"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg
+          fi
+          timeout 300s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Record matched ordinary and opt-in candidate battles
+        shell: bash
+        env:
+          ROUTE: ${{ matrix.route }}
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/enemy111"
+          for variant in baseline candidate; do
+            export MISDEAL_QA_RECOVERY111="$variant"
+            dest="$root/$variant"
+            mkdir -p "$dest"
+            cp "$root/revision.txt" "$dest/revision.txt"
+            export XDG_DATA_HOME="$RUNNER_TEMP/isolated-$variant"
+            mkdir -p "$XDG_DATA_HOME"
+            timeout 720s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
+              env LIBGL_ALWAYS_SOFTWARE=1 /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
+              --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy \
+              --write-movie "$dest/native.avi" --fixed-fps 60 \
+              --script res://scripts/dev/natural_combat_av_capture.gd -- "$dest" "$ROUTE" "enemy97_enemy103_live" 2>&1 | tee "$dest/capture.log"
+            grep -Fq "NATURAL_AV_PASS $ROUTE" "$dest/capture.log"
+            if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|Shader compilation failed|NATURAL_AV_FAIL' "$dest/capture.log"; then exit 1; fi
+            ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:v:0 -map 0:a:0 \
+              -c:v libx264 -threads 2 -preset fast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$dest/motion.mp4"
+            ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:a:0 -c:a pcm_s16le "$dest/mixer.wav"
+            python3 scripts/ci/verify_natural_combat_av.py "$dest" "$ROUTE" "enemy97_enemy103_live"
+            sha256sum "$dest/native.avi" > "$dest/native_source.sha256"
+            (cd "$dest" && sha256sum motion.mp4 mixer.wav events.jsonl report.json revision.txt > evidence.sha256)
+            rm "$dest/native.avi"
+          done
+      - name: Compare exact gameplay and report actual lifecycle coverage
+        shell: bash
+        env:
+          ROUTE: ${{ matrix.route }}
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/enemy111"
+          python3 scripts/ci/compare_enemy_recovery111.py "$dest" "$ROUTE"
+          (cd "$dest" && sha256sum comparison.json > comparison.sha256)
+      - name: Retain both movies, mixer WAVs and exact evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: enemy111-${{ matrix.route }}
+          path: |
+            ${{ runner.temp }}/enemy111/
+            !${{ runner.temp }}/enemy111/**/native.avi
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+

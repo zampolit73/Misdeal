@@ -28,6 +28,7 @@ const C3_WALK_PIXELS_PER_FRAME := 12.0
 const C3_WALK_MAX_PIXELS_PER_SAMPLE := 18.0
 # Live visual-only recovery for three individually native-reviewed roles.
 const HIT_RECOVERY_ROLES := ["bone_thrall", "skeleton", "road_cleaver"]
+const QA_HIT_RECOVERY111_ROLES := ["road_deserter_crossbow","road_firepot","road_scout","road_cutthroat","royal_deserter_shield"]
 const HIT_RECOVERY_START := 0.185
 var _hit_recovery_started := false
 # Horizontal visual travel dead zone (pixels/sec), not a movement rule.
@@ -1468,7 +1469,8 @@ func _uses_grounded_authored_motion() -> bool:
 # use the first authored WALK pose as a short grounded transition; normal
 # gait takes over at its original clock and distance. No new root offset.
 func _present_hit_recovery(displacement: Vector2, delta: float) -> void:
-	if team != 1 or visual_role not in HIT_RECOVERY_ROLES:
+	var qa_recovery := visual_role in QA_HIT_RECOVERY111_ROLES and bool(get_meta("qa_hit_recovery111", false))
+	if team != 1 or (visual_role not in HIT_RECOVERY_ROLES and not qa_recovery):
 		return
 	# HIT may still be the state for one tick after its timer reaches zero.
 	# Do not reintroduce the last recoil cel on that boundary.
