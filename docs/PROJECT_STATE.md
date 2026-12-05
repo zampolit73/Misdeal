@@ -91,6 +91,8 @@ Earlier runtime baseline on 3 December 2026: [`09cf79f`](https://github.com/zamp
 
 - **Enemy Animation 9.8 B live:** three matched native fights, 35 authored forward recovery display samples, seven A expiry recoil replays now zero, 17,705 exact gameplay rows and three identical PCM. Three-role guarded production promotion and 12-route native regression pending. Independent solo Lab/Shepherd/Theatre 3/3 victory; Homunculus three unsynchronized contacts confirmed, whistle and master-death still absent. [Evidence](qa/anti_slop_combat_audio/README.md).
 
+- **Enemy 9.8 no-metadata:** 12/12 main native PASS; three target routes exact 17,705 gameplay and 17,166 posed rows, 35 recovery samples and zero old recoil. Two PCM exact; Warden one existing throttle variation. 9.9 Homunculus paired and five Act II baseline routes staged in isolated QA, native pending. Smart QA still running when checked.
+
 ## Developer tools and CI
 
 The 33 workflows are mapped by purpose. Twenty-one share the checksum-verified Godot installer. Smart QA skips the false Release escalation caused by Travel or arena Markdown filenames, retains its runtime gates, and leaves F6 QA Hub and campaign code intact. See the [baseline, comparison and remaining candidates](CI_AUTOMATION.md).

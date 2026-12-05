@@ -1,0 +1,132 @@
+{
+  "live98_revision": "3a24ab60021522c20cf00b3746d6799423c496f6",
+  "live98_run": 47488972784,
+  "smart_qa": 47488972789,
+  "verified_manifest_entries": 15,
+  "live98": [
+    {
+      "route": "bone_warden",
+      "gameplay_rows": 8826,
+      "pose_rows": 8500,
+      "pcm_equal": false,
+      "cue_diff": [
+        "--- \n",
+        "+++ \n",
+        "@@ -141,7 +141,7 @@\n",
+        " (1091, 'enemy_step', 'bone_thrall', 'played', 'enemy_step')",
+        " (1103, 'attack', 'bone_archer', 'played', 'attack_ranged')",
+        " (1103, 'hit_arrow', 'ranger', 'played', 'hit_arrow')",
+        "-(1107, 'attack', 'ranger', 'throttled', 'attack_ranged')",
+        "+(1107, 'attack', 'ranger', 'played', 'attack_ranged')",
+        " (1107, 'hit_arrow', 'bone_warden', 'throttled', 'hit_arrow')",
+        " (1111, 'boss_attack', 'bone_warden', 'played', 'boss_attack')",
+        " (1111, 'hit_cloth', 'ranger', 'played', 'hit_cloth')"
+      ],
+      "hit_recovery": {
+        "moving_recovery_samples": {
+          "skeleton": 15
+        },
+        "recoil_replays": []
+      },
+      "archive_sha256": "8bb32d9f0552b8b73e0a8f8eb7be4402988baa27f2a1de2e73226658d2d37e9a",
+      "revision": "3a24ab60021522c20cf00b3746d6799423c496f6"
+    },
+    {
+      "route": "last_bell_jack",
+      "gameplay_rows": 6225,
+      "pose_rows": 6056,
+      "pcm_equal": true,
+      "cue_diff": [],
+      "hit_recovery": {
+        "moving_recovery_samples": {
+          "bone_thrall": 10
+        },
+        "recoil_replays": []
+      },
+      "archive_sha256": "faf188ed8810271b7359576051aeefe8857421ba806764d0fcc7b42fe6ee7d01",
+      "revision": "3a24ab60021522c20cf00b3746d6799423c496f6"
+    },
+    {
+      "route": "sack_under_canvas",
+      "gameplay_rows": 2654,
+      "pose_rows": 2610,
+      "pcm_equal": true,
+      "cue_diff": [],
+      "hit_recovery": {
+        "moving_recovery_samples": {
+          "road_cleaver": 10
+        },
+        "recoil_replays": []
+      },
+      "archive_sha256": "420cdc70cdd6c47c07d875932a36e203460d1f3527e373de1b0dfd110d6ce662",
+      "revision": "3a24ab60021522c20cf00b3746d6799423c496f6"
+    }
+  ],
+  "homunculus": {
+    "revision": "061b79ee9896541b0ca1807801313d7dc64d9612",
+    "run": 47489124796,
+    "source_blob": "723a9203fdee0acb9ec3328ecd0e62ca906602ff",
+    "actual_baseline_contact_frames": [
+      300,
+      384,
+      430
+    ],
+    "status": "PENDING_NATIVE",
+    "candidate_contact": 3
+  },
+  "road_coverage": {
+    "revision": "f46c962dc504355a5afffb960fa5bb9452807f2c",
+    "run": 47489292142,
+    "status": "PENDING_NATIVE",
+    "source_review": [
+      {
+        "role": "road_scout",
+        "sha": "e2906e8e0bae11789c2738314bc121028e3108ff",
+        "length": 190641,
+        "contact_candidate": 3,
+        "source_note": "actual bow release after draw cels 1/2; no horn action implied"
+      },
+      {
+        "role": "road_trapper",
+        "sha": "b7e7022e19e1afd401b74b9b52b536c2d7bec543",
+        "length": 195613,
+        "contact_candidate": 3,
+        "source_note": "forward extended hook, not trap action"
+      },
+      {
+        "role": "road_firepot",
+        "sha": "1f6fe575b10e27cb85f230f0af86a95b4a24b438",
+        "length": 184065,
+        "contact_candidate": 3,
+        "source_note": "empty-hand throw release after raised pot 2; separate positive splash victims"
+      },
+      {
+        "role": "road_banner",
+        "sha": "4ea3a93ab1b30ffd09637512d0d7a62fcc9b8d73",
+        "length": 191641,
+        "contact_candidate": 3,
+        "source_note": "forward sword thrust, not banner aura"
+      },
+      {
+        "role": "road_cutthroat",
+        "sha": "33f09447e7b44b987b1f695fb1de51d07ad9122c",
+        "length": 175065,
+        "contact_candidate": 3,
+        "source_note": "low forward dagger strike 3/4, not hunting special"
+      }
+    ]
+  },
+  "missing_specials": {
+    "shepherd_start": 65,
+    "lamb_death_frames": [
+      316,
+      371
+    ],
+    "initial_delay_sec": 5.5,
+    "theatre_marionette_death_frames": [
+      446,
+      556
+    ],
+    "puppeteer_death_frame": 1024
+  }
+}
