@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Court Seal 12.7 verified A/B / Enemy Review 12.8 · QA checkpoint · 2026-12-05
+
+- Verify four native pairs, 7,802 frames, 62,730 normalized original rows per side; eliminate 1,210 baseline seal-body overlap frames (zero candidate), preserve 1,220 seal draws and exact phase/owner/cleanup. Exact paired PCM and cue rows; cross-revision 12.6/12.7 PCM differs with five throttle disposition changes, retained audio expectation unmet. Persist evidence and native crops; keep QA-only.
+- Stage combined isolated F6 A/B branch with four fixed real fixtures, legal plans, real wave-II prep, F9 replay and F10 return, ordinary routes opt-out. Four native pair regressions and headless real hub smoke pending. No main runtime/asset change.
+
 ## Court Verdict 12.6 verified / Court Seal 12.7 · QA checkpoint · 2026-12-05
 
 - Verify eight native runs (7,326 frames, eight natural wins), two warning and two actual active interruptions; staggered Hunt f740 clears both living affected Bailiffs' targets as well as phase and mark. Zero strict redirects remains an explicit coverage gap. Persist full evidence and native crop review.

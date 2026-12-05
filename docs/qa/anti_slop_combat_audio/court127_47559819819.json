@@ -1,0 +1,271 @@
+{
+  "schema": "misdeal-court-seal127-paired-evidence-v1",
+  "revision": "e1de290973a511cef5c7b6453007f424fe70853d",
+  "qa_base": "5e024c0de97f3e110ecf4f2cb4fbbb3c5aa8ac7b",
+  "run_id": 47559819819,
+  "verified_zip_count": 4,
+  "verified_manifests": 64,
+  "verified_native_pairs": 4,
+  "frames_both_sides": 7802,
+  "original_rows_per_side": 62730,
+  "seal_frames_per_side": 1220,
+  "baseline_intersection_frames": 1210,
+  "candidate_intersection_frames": 0,
+  "pair_pcm_equal": true,
+  "pair_cues_equal": true,
+  "retained_pcm_equal": false,
+  "retained_cue_requests_equal": true,
+  "retained_disposition_diffs": 5,
+  "retained_audio_note": "12.6 and 12.7 same cue request identities and frames, but mixer disposition changes (played/throttled) and voice IDs differ. Exact PCM only within the 12.7 pairs. Earlier cross-revision PCM expectation not met; cause not yet proven. Do not promote.",
+  "routes": {
+    "court_all_hunt_delay8": {
+      "route": "court_all_hunt_delay8",
+      "gameplay_sha256": "ac29448f0a0f67f3c76cc90187a913b2ac43e33db1846a46e4d644b8fd0aae9f",
+      "full_trace_sha256": "d9d399b12bba5d9e907bb95a55c9e5a31dfbfaefd1be5136e01b846a43239ed2",
+      "original_rows_per_side": 14210,
+      "baseline": {
+        "drawn_frames": 322,
+        "warning_frames": 168,
+        "active_frames": 154,
+        "overlap_frames": 312,
+        "overlap_rects": {
+          "hp": 249,
+          "name": 64,
+          "float": 5
+        },
+        "cleanup_frames": [
+          407,
+          711
+        ]
+      },
+      "candidate": {
+        "drawn_frames": 322,
+        "warning_frames": 168,
+        "active_frames": 154,
+        "overlap_frames": 0,
+        "overlap_rects": {
+          "hp": 0,
+          "name": 0,
+          "float": 0
+        },
+        "cleanup_frames": [
+          407,
+          711
+        ]
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "884",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 14.733333
+      },
+      "pcm_sha256": "9f4dca86ec87641ad602fcfdd3501ab1751becbde3ab9be5f8a67126d9d7e8f9",
+      "zip_sha256": "a21228b54987e87edc13f9b9bbdf7d86d1cb6f10b4015581ab3eaa9aef574a87",
+      "retained_pcm_sha256": "d080f813f500f400bd039dbfe1eeb2816a30fea5ad429628503dbcc866ee1ae6",
+      "retained_pcm_equal": false,
+      "pair_cues_equal": true,
+      "retained_cue_requests_equal": true,
+      "retained_cue_count": 88,
+      "retained_disposition_diffs": [
+        {
+          "frame": 489,
+          "event": "enemy_step",
+          "role": "mute_magistrate",
+          "retained": "throttled",
+          "baseline": "played"
+        }
+      ],
+      "retained_voice_id_diff_count": 29,
+      "artifact_id": 15949153844
+    },
+    "court_mage_overtake_ranger": {
+      "route": "court_mage_overtake_ranger",
+      "gameplay_sha256": "0486304a00c3d1b8ed1bef21a045d5dac69dbfbafab493a13245802d7093511d",
+      "full_trace_sha256": "765c7c999a9a370b3ddf93e4fcdd34de7f0ca327af7c5b8e9322d0fa0b5ca495",
+      "original_rows_per_side": 15281,
+      "baseline": {
+        "drawn_frames": 235,
+        "warning_frames": 84,
+        "active_frames": 151,
+        "overlap_frames": 235,
+        "overlap_rects": {
+          "hp": 235,
+          "name": 0,
+          "float": 0
+        },
+        "cleanup_frames": [
+          407
+        ]
+      },
+      "candidate": {
+        "drawn_frames": 235,
+        "warning_frames": 84,
+        "active_frames": 151,
+        "overlap_frames": 0,
+        "overlap_rects": {
+          "hp": 0,
+          "name": 0,
+          "float": 0
+        },
+        "cleanup_frames": [
+          407
+        ]
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "950",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 15.833333
+      },
+      "pcm_sha256": "0d56e23aafd34d59da6f2c706eccaf1eac473e7bbce8aa6d557f9f3b036d7604",
+      "zip_sha256": "d8f45414ebe1993e98c62e1638f725f0430c34ebf5318cb7c70289a17f819fd8",
+      "retained_pcm_sha256": "1a7b7f615f92a570006a4a11a3d7ab9ad93730cc2625a52499e79ee4dd5e0a8c",
+      "retained_pcm_equal": false,
+      "pair_cues_equal": true,
+      "retained_cue_requests_equal": true,
+      "retained_cue_count": 95,
+      "retained_disposition_diffs": [
+        {
+          "frame": 579,
+          "event": "hit_magic",
+          "role": "ranger",
+          "retained": "throttled",
+          "baseline": "played"
+        }
+      ],
+      "retained_voice_id_diff_count": 24,
+      "artifact_id": 15949247908
+    },
+    "court_staggered_hunt": {
+      "route": "court_staggered_hunt",
+      "gameplay_sha256": "ef7ff6ef5745aa07b33f51877b3fae4f13c5244ed308720e0e6aec299d6b2508",
+      "full_trace_sha256": "3b99a18f6e0db82b4f593350bd2be2265bea47d5e580f222d3bd24a6091a589a",
+      "original_rows_per_side": 19227,
+      "baseline": {
+        "drawn_frames": 351,
+        "warning_frames": 168,
+        "active_frames": 183,
+        "overlap_frames": 351,
+        "overlap_rects": {
+          "hp": 459,
+          "name": 58,
+          "float": 4
+        },
+        "cleanup_frames": [
+          407,
+          740
+        ]
+      },
+      "candidate": {
+        "drawn_frames": 351,
+        "warning_frames": 168,
+        "active_frames": 183,
+        "overlap_frames": 0,
+        "overlap_rects": {
+          "hp": 0,
+          "name": 0,
+          "float": 0
+        },
+        "cleanup_frames": [
+          407,
+          740
+        ]
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "1195",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 19.916667
+      },
+      "pcm_sha256": "d0aa5bda041b9d8a4b8bf1c05385af35a5c681e3044fbb8ad1c675512a1409d5",
+      "zip_sha256": "13cb22da8a4e4417b300da41e32362ba3ed033febecf2bc4fb4d0fb9895689b1",
+      "retained_pcm_sha256": "ab8f7c9fefb604e0f9fac7b19abeac908e29755d8c4cdf611ddd22b7476f352d",
+      "retained_pcm_equal": false,
+      "pair_cues_equal": true,
+      "retained_cue_requests_equal": true,
+      "retained_cue_count": 103,
+      "retained_disposition_diffs": [
+        {
+          "frame": 686,
+          "event": "enemy_step",
+          "role": "bone_bailiff",
+          "retained": "throttled",
+          "baseline": "played"
+        }
+      ],
+      "retained_voice_id_diff_count": 43,
+      "artifact_id": 15949842510
+    },
+    "court_all_hunt_delay7": {
+      "route": "court_all_hunt_delay7",
+      "gameplay_sha256": "561bb46cacf7826da37f52bc4e986c8ce3fc5698b349b77eabaf3c94264e8c5e",
+      "full_trace_sha256": "4754ba55b79a9f5d5dc2f52c0e25ca3b711387c250002598d64921a4e4224260",
+      "original_rows_per_side": 14012,
+      "baseline": {
+        "drawn_frames": 312,
+        "warning_frames": 161,
+        "active_frames": 151,
+        "overlap_frames": 312,
+        "overlap_rects": {
+          "hp": 411,
+          "name": 0,
+          "float": 0
+        },
+        "cleanup_frames": [
+          407,
+          701
+        ]
+      },
+      "candidate": {
+        "drawn_frames": 312,
+        "warning_frames": 161,
+        "active_frames": 151,
+        "overlap_frames": 0,
+        "overlap_rects": {
+          "hp": 0,
+          "name": 0,
+          "float": 0
+        },
+        "cleanup_frames": [
+          407,
+          701
+        ]
+      },
+      "native": {
+        "fps": "60/1",
+        "frames": "872",
+        "audio_rate": "48000",
+        "channels": 2,
+        "seconds": 14.533333
+      },
+      "pcm_sha256": "517c513ab20e1ec70ff49cb321d2f6f3bf1ebe9ba502406ff817c3332182d3ed",
+      "zip_sha256": "3b5d3cedef5b4f8e8306c57476e9a2235ee9b015cf8aea897b78531d42b71a29",
+      "retained_pcm_sha256": "35961e4669980f7770a7f2dc31f3b479e6818968d606ee951c8511995ac3e337",
+      "retained_pcm_equal": false,
+      "pair_cues_equal": true,
+      "retained_cue_requests_equal": true,
+      "retained_cue_count": 85,
+      "retained_disposition_diffs": [
+        {
+          "frame": 343,
+          "event": "enemy_step",
+          "role": "ash_scrivener",
+          "retained": "played",
+          "baseline": "throttled"
+        },
+        {
+          "frame": 489,
+          "event": "enemy_step",
+          "role": "mute_magistrate",
+          "retained": "played",
+          "baseline": "throttled"
+        }
+      ],
+      "retained_voice_id_diff_count": 46,
+      "artifact_id": 15949531928
+    }
+  }
+}
