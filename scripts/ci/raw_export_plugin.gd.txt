@@ -1,0 +1,42 @@
+@tool
+extends EditorPlugin
+
+class RawCopy extends EditorExportPlugin:
+	func _get_name() -> String:
+		return "MisdealInternalRawCopy"
+
+	func _export_begin(_features: PackedStringArray, _is_debug: bool, _path: String, _flags: int) -> void:
+		var manifest_path := OS.get_environment("MISDEAL_RAW_EXPORT_MANIFEST")
+		if manifest_path.is_empty() or not FileAccess.file_exists(manifest_path):
+			push_error("RAW_EXPORT: missing external manifest")
+			return
+		var manifest: Variant = JSON.parse_string(FileAccess.get_file_as_string(manifest_path))
+		if not manifest is Dictionary or manifest.get("schema") != "misdeal-internal-raw-art-manifest-v1":
+			push_error("RAW_EXPORT: invalid manifest")
+			return
+		var seen := {}
+		var copied := 0
+		var total := 0
+		for record: Dictionary in manifest["files"]:
+			var relative := str(record["path"])
+			var allowed := relative.begins_with("assets/pixel/") or (relative.begins_with("assets/audio/act1/") and relative.ends_with(".ogg"))
+			if not allowed or relative.contains("..") or relative.contains("\\") or seen.has(relative):
+				push_error("RAW_EXPORT: invalid or repeated source " + relative)
+				return
+			seen[relative] = true
+			var path := "res://" + relative
+			var bytes := FileAccess.get_file_as_bytes(path)
+			if bytes.is_empty() or bytes.size() != int(record["bytes"]) or FileAccess.get_sha256(path) != str(record["sha256"]):
+				push_error("RAW_EXPORT: source changed or missing " + relative)
+				return
+			add_file(path, bytes, false)
+			copied += 1
+			total += bytes.size()
+		print("RAW_EXPORT_COMPLETE ", copied, " ", total)
+
+var copier: RawCopy
+func _enter_tree() -> void:
+	copier = RawCopy.new()
+	add_export_plugin(copier)
+func _exit_tree() -> void:
+	remove_export_plugin(copier)

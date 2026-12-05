@@ -1,0 +1,40 @@
+name: Internal demo raw asset export
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/demo-raw-export.yml'
+      - 'scripts/ci/raw_export_*'
+      - 'scripts/ci/raw_pack_probe.gd.txt'
+      - 'scripts/ci/audit_raw_export.py'
+      - 'scripts/ci/test_raw_export.py'
+      - 'scripts/ci/run_demo_raw_export.sh'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify manifest and audit helpers
+        run: python3 -m unittest discover -s scripts/ci -p 'test_raw_export.py' -v
+      - name: Install checksum-verified Godot 4.7.2
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Verify actual raw-byte data ZIP and campaign
+        run: bash scripts/ci/run_demo_raw_export.sh "$RUNNER_TEMP/demo-raw-export"
+      - name: Upload text evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: internal-demo-raw-export
+          path: |
+            ${{ runner.temp }}/demo-raw-export/*.txt
+            ${{ runner.temp }}/demo-raw-export/*.log
+            ${{ runner.temp }}/demo-raw-export/*.json
+          if-no-files-found: error
+          retention-days: 30

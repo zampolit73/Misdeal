@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Demo readiness 13.9 — packed raw-media recovery · 2026-12-06
+
+- Verify actual prior CI artifact and Smart QA. Retain exact tracked media through a temporary manifest-driven export plugin: 1007 original binary files, 380 text files; CRC and isolated FileAccess SHA pass. Restore 15 original OGG after the image-only campaign exposed four missing raw audio paths. Candidate C 1.106 GB / 5,960 entries, 9.3% smaller than A, not minimal.
+- Actual isolated packed Travel II 7588/7588, 63 cases; real Ranger I victory 4/4, same saved II campaign 126/126 to City, no final raw-media errors; retain engine teardown warnings. Add internal reproducible text-evidence-only CI; no active player preset, distribution, runtime/asset change or rights clearance.
+
 ## Demo readiness 13.8 — actual export footprint · 2026-12-06
 
 - Independently verify full-history DEV 768/768, zero errors; strict release still fails all ten unresolved items. Retain original archive hashes and findings.

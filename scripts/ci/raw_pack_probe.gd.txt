@@ -1,0 +1,53 @@
+extends SceneTree
+
+const ORIGINALS := [
+	"res://assets/pixel/travel/batch_02/blood_ledger/layers/base_1280.png",
+	"res://assets/pixel/travel/last_dawn_posthouse/bone_pigeon.png",
+	"res://assets/pixel/travel/act2_batch2/mill/plate.webp",
+]
+
+func _initialize() -> void:
+	call_deferred("_probe")
+
+func _probe() -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.size() != 1:
+		quit(2)
+		return
+	var manifest: Variant = JSON.parse_string(FileAccess.get_file_as_string(args[0]))
+	if not manifest is Dictionary or manifest.get("schema") != "misdeal-internal-raw-art-manifest-v1":
+		quit(2)
+		return
+	var verified := 0
+	var failures := 0
+	for row: Dictionary in manifest["files"]:
+		var path := "res://" + str(row["path"])
+		var hash_value := FileAccess.get_sha256(path) if FileAccess.file_exists(path) else ""
+		var ok := hash_value == str(row["sha256"])
+		print("RAW_FILE ", JSON.stringify({"path": row["path"], "sha256": hash_value, "ok": ok}))
+		if path.ends_with(".ogg"):
+			var raw_stream := AudioStreamOggVorbis.load_from_file(path)
+			var imported := ResourceLoader.load(path) as AudioStreamOggVorbis if ResourceLoader.exists(path) else null
+			var audio_ok: bool = raw_stream != null and raw_stream.get_length() > 0 and imported != null and imported.get_length() > 0
+			print("RAW_AUDIO ", JSON.stringify({"path": row["path"], "decoded": audio_ok, "seconds": raw_stream.get_length() if raw_stream else 0.0, "imported": imported != null}))
+			if not audio_ok:
+				failures += 1
+		if ok:
+			verified += 1
+		else:
+			failures += 1
+	for path in ORIGINALS:
+		var img := Image.new()
+		var bytes := FileAccess.get_file_as_bytes(path)
+		var result := img.load_png_from_buffer(bytes) if path.ends_with(".png") else img.load_webp_from_buffer(bytes)
+		var resource_ok := ResourceLoader.exists(path)
+		var texture_ok := false
+		if resource_ok:
+			var texture := ResourceLoader.load(path) as Texture2D
+			texture_ok = texture != null and texture.get_width() > 0
+		var ok: bool = result == OK and img.get_width() > 0 and (not path.ends_with(".png") or texture_ok)
+		print("RAW_IMAGE ", JSON.stringify({"path": path, "decoded": result == OK, "width": img.get_width(), "height": img.get_height(), "resource": resource_ok, "texture": texture_ok, "ok": ok}))
+		if not ok:
+			failures += 1
+	print("RAW_RUNTIME_RESULT ", manifest["files"].size(), " ", verified, " ", failures)
+	quit(0 if failures == 0 else 1)

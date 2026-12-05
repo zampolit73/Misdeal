@@ -1,0 +1,377 @@
+{
+  "schema": "misdeal-internal-raw-export-audit-v1",
+  "source_revision": "6767269709db7270d09c82ea138fefbf342ddcdc",
+  "manifest_sha256": "2f5628978a54b2458b3d4bac4854299c9740f8c59d1cd574df3631bd35f1904a",
+  "archive": {
+    "archive_sha256": "633f2e7201b137837a35b0ae87c67ca7814f0bfc9d9055bed4eede1204139087",
+    "archive_bytes": 1106120533,
+    "zip_members": 5960,
+    "zip_crc_verified": true,
+    "uncompressed_bytes": 1124862080,
+    "groups": {
+      "other": {
+        "members": 4950,
+        "uncompressed_bytes": 1122316372
+      },
+      "developer_routes": {
+        "members": 1002,
+        "uncompressed_bytes": 2087383
+      },
+      "ambience": {
+        "members": 6,
+        "uncompressed_bytes": 312478
+      },
+      "unmapped_engine_internal": {
+        "members": 2,
+        "uncompressed_bytes": 145847
+      }
+    }
+  },
+  "exact_raw_files": 1007,
+  "exact_raw_bytes": 444307246,
+  "exact_text_files": 380,
+  "runtime_exact_raw_files": 1007,
+  "runtime_images": [
+    {
+      "decoded": true,
+      "height": 720,
+      "ok": true,
+      "path": "res://assets/pixel/travel/batch_02/blood_ledger/layers/base_1280.png",
+      "resource": true,
+      "texture": true,
+      "width": 1280
+    },
+    {
+      "decoded": true,
+      "height": 768,
+      "ok": true,
+      "path": "res://assets/pixel/travel/last_dawn_posthouse/bone_pigeon.png",
+      "resource": true,
+      "texture": true,
+      "width": 960
+    },
+    {
+      "decoded": true,
+      "height": 720,
+      "ok": true,
+      "path": "res://assets/pixel/travel/act2_batch2/mill/plate.webp",
+      "resource": false,
+      "texture": false,
+      "width": 1280
+    }
+  ],
+  "runtime_audio": [
+    {
+      "decoded": true,
+      "imported": true,
+      "path": "assets/audio/act1/armor-fall.ogg",
+      "seconds": 0.494195014238358
+    },
+    {
+      "decoded": true,
+      "imported": true,
+      "path": "assets/audio/act1/arrow-hit.ogg",
+      "seconds": 0.265600919723511
+    },
+    {
+      "decoded": true,
+      "imported": true,
+      "path": "assets/audio/act1/bones.ogg",
+      "seconds": 1.1319727897644
+    },
+    {
+      "decoded": true,
+      "imported": true,
+      "path": "assets/audio/act1/cloth-hit.ogg",
+      "seconds": 0.135192736983299
+    },
+    {
+      "decoded": true,
+      "imported": true,
+      "path": "assets/audio/act1/coins.ogg",
+      "seconds": 0.133786842226982
+    },
+    {
+      "decoded": true,
+      "imported": true,
+      "path": "assets/audio/act1/creak.ogg",
+      "seconds": 6.58126974105835
+    },
+    {
+      "decoded": true,
+      "imported": true,
+      "path": "assets/audio/act1/dice.ogg",
+      "seconds": 0.402471661567688
+    },
+    {
+      "decoded": true,
+      "imported": true,
+      "path": "assets/audio/act1/dungeon.ogg",
+      "seconds": 94.3097534179688
+    },
+    {
+      "decoded": true,
+      "imported": true,
+      "path": "assets/audio/act1/metal.ogg",
+      "seconds": 0.143446713685989
+    },
+    {
+      "decoded": true,
+      "imported": true,
+      "path": "assets/audio/act1/paper.ogg",
+      "seconds": 0.584081649780273
+    },
+    {
+      "decoded": true,
+      "imported": true,
+      "path": "assets/audio/act1/stone-door.ogg",
+      "seconds": 1.62517011165619
+    },
+    {
+      "decoded": true,
+      "imported": true,
+      "path": "assets/audio/act1/stone-step.ogg",
+      "seconds": 0.112789116799831
+    },
+    {
+      "decoded": true,
+      "imported": true,
+      "path": "assets/audio/act1/warden-bell.ogg",
+      "seconds": 1.74086165428162
+    },
+    {
+      "decoded": true,
+      "imported": true,
+      "path": "assets/audio/act1/wind.ogg",
+      "seconds": 5.95929145812988
+    },
+    {
+      "decoded": true,
+      "imported": true,
+      "path": "assets/audio/act1/wood-step.ogg",
+      "seconds": 0.251564621925354
+    }
+  ],
+  "exclusion_leaks": 0,
+  "unresolved_literal_paths": {},
+  "scope": "Conservative internal data ZIP diagnostic; not a complete dependency closure, executable, rights clearance, or release authorization.",
+  "pass": true,
+  "tested_engine": "4.7.2.stable.official.ed1daf0bf",
+  "prior_ci": {
+    "baseline": {
+      "archive_bytes": 1220019232,
+      "archive_sha256": "b4c25514a5eb7ca05bc8f9ef1be055046c33da2679b024a02ec77504f4c681ac",
+      "zip_members": 6452,
+      "zip_crc_verified": true
+    },
+    "candidate": {
+      "archive_bytes": 667185862,
+      "archive_sha256": "f6ec94b656cd91fb2f38b1b8dd20cfa38c36b593e6228bf8ee148849a21dead3",
+      "zip_members": 4953,
+      "zip_crc_verified": true
+    },
+    "artifact": {
+      "run_id": 47578416949,
+      "artifact_id": 15956643840,
+      "sha256": "0ff82bc69905f54599ce34ad70f6568cd9ea69faf49cd32c0c81e2cdf4879567",
+      "crc_ok": true,
+      "members": {
+        "Baseline-runtime.log": "a37ad0933cc1bf7814b016101eafb6114c404c945dc48fcbd800e5c64a98af29",
+        "Baseline.log": "37e8eda48c037688c4fb55d0e97f7463b09558182aa7b3a59c58f9ae1d386e69",
+        "Candidate-runtime.log": "8b5513836d9f938bf28ba3d10fcdfb7386198d3e23414232b0bd01f4d1e62c06",
+        "Candidate.log": "35a79d17c41b4a4af3ef612fe7e887142b58df2e96945b261ce65a169acd7a16",
+        "footprint.json": "63bb69310ba20bc543fa8456457390ae0260433c132bea22a76fce8546f67ce8",
+        "godot-version.txt": "edff16c1721dd4ae989cadf29a01f574ae8d51b118221f664725bd6980bbba5d",
+        "import.log": "1a05bfadbeb5ae452d43ccff043e9d17650e1474edfad3637e8ba4dcaa355fdb",
+        "presets.txt": "467ce9f995c87f90e0fcb8045f545205db6d6fa7ebcd46b87a76260e5a79e47f",
+        "revision.txt": "fdc58b6737c31e59f3b0753781c816fb1eb0b428927ff1f64ab58c81caa1ffc0",
+        "summary.log": "fe951617c6615d6bfbc6fe6bdfac31495f223a6f1de63a52597fb9c1b7cfe075"
+      },
+      "smart_qa_run": 47578416877,
+      "smart_qa_conclusion": "success"
+    },
+    "raw_text_exact": 380,
+    "exclusion_leaks": 0
+  },
+  "image_only_iteration": {
+    "archive": {
+      "archive_sha256": "a705ce14aeb46068472724174092dcb3a2ac93264df71ce7e633ab7b146d9fb2",
+      "archive_bytes": 1104094629,
+      "zip_members": 5945,
+      "zip_crc_verified": true,
+      "uncompressed_bytes": 1122797225,
+      "groups": {
+        "other": {
+          "members": 4935,
+          "uncompressed_bytes": 1120251517
+        },
+        "developer_routes": {
+          "members": 1002,
+          "uncompressed_bytes": 2087383
+        },
+        "ambience": {
+          "members": 6,
+          "uncompressed_bytes": 312478
+        },
+        "unmapped_engine_internal": {
+          "members": 2,
+          "uncompressed_bytes": 145847
+        }
+      }
+    },
+    "exact_raw_files": 992,
+    "exact_text_files": 380,
+    "act2_checks": "126/126",
+    "retained_audio_errors": {
+      "ERROR: Can't open file from path 'res://assets/audio/act1/stone-step.ogg'.": 3,
+      "ERROR: Cannot open file 'res://assets/audio/act1/stone-step.ogg'.": 3,
+      "ERROR: Can't open file from path 'res://assets/audio/act1/metal.ogg'.": 1,
+      "ERROR: Cannot open file 'res://assets/audio/act1/metal.ogg'.": 1,
+      "ERROR: Can't open file from path 'res://assets/audio/act1/coins.ogg'.": 1,
+      "ERROR: Cannot open file 'res://assets/audio/act1/coins.ogg'.": 1,
+      "ERROR: Can't open file from path 'res://assets/audio/act1/cloth-hit.ogg'.": 1,
+      "ERROR: Cannot open file 'res://assets/audio/act1/cloth-hit.ogg'.": 1,
+      "ERROR: 4 resources still in use at exit (run with --verbose for details).": 1
+    },
+    "finding": "Four distinct OGG raw paths absent; actual production player uses AudioStreamOggVorbis.load_from_file; expanded reviewed act1 OGG family, re-exported and reran both acts."
+  },
+  "suffix_counts": {
+    "ogg": 15,
+    "webp": 471,
+    "png": 504,
+    "svg": 10,
+    "bin": 7
+  },
+  "manifest_members_direct_in_prior_b": 0,
+  "packed_campaign": {
+    "mode": "Isolated Linux headless Godot --main-pack Windows Desktop data ZIP; existing control and natural campaign QA drivers; fresh profile, same save used for I and II; fixed-fps 60. No native visual/audio playback claim.",
+    "act1": {
+      "status": "ended",
+      "role": "ranger",
+      "seed": 29002,
+      "policy": "baseline",
+      "boss_plan": "assault",
+      "wins": 4,
+      "battles": 4,
+      "travel": 12,
+      "frame": 15331,
+      "state": {
+        "boss": true,
+        "build": {
+          "artifact_ids": [
+            "blind_quiver",
+            "broken_crown"
+          ],
+          "effective": {
+            "ranger": {
+              "attack_interval": 0.2958239232,
+              "attack_range": 265.0,
+              "attack_rate": 3.38038921660816,
+              "base_attack_interval": 0.72,
+              "base_attack_range": 185.0,
+              "base_attack_rate": 1.38888888888889,
+              "base_damage": 14.0,
+              "base_dps": 19.4444444444444,
+              "base_hp": 90.0,
+              "base_minimum_range": 0.0,
+              "base_move_speed": 72.0,
+              "base_splash_damage": 0.0,
+              "base_splash_radius": 0.0,
+              "damage": 32.906328,
+              "dps": 111.236196329371,
+              "hp": 134.2,
+              "minimum_range": 150.0,
+              "move_speed": 106.92,
+              "role": "ranger",
+              "splash_damage": 0.0,
+              "splash_radius": 0.0,
+              "unit_name": "Следопыт"
+            }
+          },
+          "event_outcomes": {
+            "broken_crown": "wear",
+            "false_weights": "fair",
+            "gravedigger_shop": "bought",
+            "last_signal": "salvage",
+            "lost_purse": "safe",
+            "moon_seal": "kept",
+            "wizard_tithe": "blood"
+          },
+          "hero_fates": {
+            "knight": "unknown",
+            "mage": "unknown",
+            "ranger": "protagonist"
+          },
+          "hero_upgrade_ids": [
+            "ranger_arrowstorm",
+            "ranger_beast_trail",
+            "ranger_longshot"
+          ],
+          "last_deal_hp_penalty": 0.0,
+          "oath_rank": 0,
+          "party_damage_bonus": 0.0,
+          "party_hp_bonus": -4.0,
+          "reckoning_profile": "",
+          "rescue_scar_roles": [],
+          "starting_style": "",
+          "wizard_debt_active": false,
+          "wizard_mark_danger_active": false,
+          "wizard_memory_counts": {
+            "defiance_ready": 1,
+            "solo_endurance": 1,
+            "wager_decline": 2,
+            "wizard_mark_accept": 1,
+            "wizard_mark_decline": 1
+          },
+          "wizard_wagers_accepted": 0
+        },
+        "card": "",
+        "failed": false,
+        "gold": 55,
+        "hp": {
+          "ranger": 134.2
+        },
+        "party": [
+          "ranger"
+        ],
+        "slot": 12
+      }
+    },
+    "act2_seed": 713,
+    "act2_checks": 126,
+    "act2_failures": 0,
+    "validated_ending": "city",
+    "travel_checks": 7588,
+    "travel_cases": 63,
+    "travel_failures": 0,
+    "exit_codes": {
+      "raw_probe": 0,
+      "archive_audit": 0,
+      "act1": 0,
+      "act2": 0,
+      "travel": 0
+    },
+    "raw_media_errors": 0,
+    "shutdown_warnings": {
+      "act1": "55 ObjectDB instances leaked at exit",
+      "act2": "42 ObjectDB instances leaked at exit"
+    }
+  },
+  "evidence_file_sha256": {
+    "raw-manifest.json": "2f5628978a54b2458b3d4bac4854299c9740f8c59d1cd574df3631bd35f1904a",
+    "RawCandidateAV.log": "97d8b901e885a18bd7d3f60148122b06529c86da0ea360e3c2d79df37135f02b",
+    "raw-runtime-av.log": "4a474d3bed737a7a7f43569d0c78e1b2e3947a51e93b988ea29f850054255c71",
+    "act1-packed-av.log": "af9692a3ea1eac4055ccd0f7872eebf16c3bef41e1b6f6034fda620f57b0cd67",
+    "act2-packed-av.log": "084317212374c8879400a2816bb6bf78de8d3eb60dd54d8d606118f552817e94",
+    "travel-packed-av.log": "b56efacd050c436d910c06272fe0a4560519369e3d513caaf011cc8522e0ef84",
+    "image-only-act2.log": "48b781ac6e9714d097edd6c6db0df2ba248f9dbe2830154e47ee9125d222b37f"
+  },
+  "new_ci": "pending",
+  "release": {
+    "strict_rights_errors": 10,
+    "authorized": false,
+    "windows_executable_tested": false,
+    "human_f5_review": false,
+    "note": "No player pack or executable committed or uploaded; temporary export plugin and preset not active in main; no art, audio bytes, gameplay, approval, or rights metadata change."
+  }
+}
