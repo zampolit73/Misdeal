@@ -749,6 +749,10 @@ func _process(delta: float) -> void:
 	_update_frame_animation(delta)
 	_update_idle_visual(delta)
 	_sync_rim_visual()
+	# QA 12.4: redraw even on hit-stop so the real boost is never stale.
+	# All non-lamb and opt-out units retain the existing path.
+	if visual_role == "ossuary_lamb" and bool(get_meta("qa_lamb_floor_rush124", false)):
+		queue_redraw()
 
 	if hit_flash_time > 0.0:
 		hit_flash_time = maxf(0.0, hit_flash_time - delta)
@@ -2403,6 +2407,13 @@ func _play_combat_audio(event_name: String) -> void:
 		diagnostic_audio_requested.emit(self, event_name)
 	get_tree().call_group("combat_audio", "play_event", event_name, visual_role)
 
+# QA 12.4: this exact eligibility is shared by the renderer and recorder.
+func _qa_rush_floor_marker_visible() -> bool:
+	return team == 1 and visual_role == "ossuary_lamb" and alive \
+		and bool(get_meta("qa_lamb_floor_rush124", false)) \
+		and shepherd_rush_speed_multiplier > 1.0 \
+		and is_instance_valid(shepherd_rush_target) and shepherd_rush_target.alive
+
 func _draw() -> void:
 	# A very soft localized value separation prevents detailed stonework from
 	# swallowing the silhouette. No solid glow or UI-looking halo.
@@ -2439,6 +2450,16 @@ func _draw() -> void:
 		elif visual_role == "crypt_guard":
 			draw_arc(Vector2.ZERO, ring_radius + 5.0, 0.0, TAU, 36, Color(0.92, 0.58, 0.20, 0.82), 2.0)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+	# Same 12.2 notches, now on this unit's existing depth-sorted floor.
+	# They are behind the unit's ArtSprite and any foreground unit/labels.
+	if _qa_rush_floor_marker_visible():
+		var foot_anchor := Vector2(0.0, FLOOR_CONTACT_Y)
+		for side in [-1.0, 1.0]:
+			var direction: float = side
+			var notch := PackedVector2Array([foot_anchor + Vector2(direction * 31.0, -5.0), foot_anchor + Vector2(direction * 25.0, 0.0), foot_anchor + Vector2(direction * 31.0, 5.0)])
+			draw_polyline(notch, Color(0.14, 0.065, 0.04, 0.95), 4.0, false)
+			draw_polyline(notch, Color(0.94, 0.62, 0.30, 0.94), 2.0, false)
 
 	if placement_enabled and team == 0 and alive and dragging:
 		# The placement marker follows the actively moved hero only.
