@@ -1,0 +1,24 @@
+{
+  "schema": "misdeal-court-redirect133-hub-verified-v1",
+  "date": "2026-12-06",
+  "source_branch": "qa/court-redirect-133",
+  "source_revision": "1f7e10ee6dbfdbcbff15773f55dd373cb2745a15",
+  "source_tree": "481d4fd70667da29fe0c91cc7b2e61b0ee2e2f44",
+  "run_id": 47568991587,
+  "artifact_id": 15952544721,
+  "archive_sha256": "849f102758bcbb16b92f6b0d669ca1aff9d63d2ecdda8a13cca72b1ab9e6037f",
+  "manifest_sha256": "0a17ffee603a0f60f19f11a79ceacfd7d856ebccdd6662b8b88c564e03f0bce9",
+  "manifest_entries_verified": 2,
+  "checks": 58,
+  "failures": 0,
+  "positive": {
+    "strict": 2,
+    "counter": 2
+  },
+  "negative": {
+    "strict": 0,
+    "counter": 0
+  },
+  "result": "success",
+  "scope": "Actual headless F6 controls/search, legal real preparation and start control, natural wins, F9/F10, ordinary restored options/no helper/no new VFX; 13.2 separately verifies native baseline. Not player review."
+}

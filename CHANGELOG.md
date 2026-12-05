@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Court fixed F6 replay 13.3 · QA-only integration · 2026-12-06
+
+- Verify original 58-check actual F6 smoke, positive two strict live-to-live redirects and negative zero, both wins, exact placement/plans, F9/F10 and ordinary options restored. Archive evidence digest. Integrate five identical tested QA scripts, mark focused CI on relevant main paths, and document `court133` search. No production gameplay or VFX changes; main QA rerun pending.
+
 ## Court 13.2 native verified / F6 Court 13.3 · QA checkpoint · 2026-12-06
 
 - Verify both native 13.2 fights, 1,314 frames, 1,182 post-draw observations, two strict actual redirects at draw f255/process f256, negative control zero, all 28 manifest entries and 16 PNGs. Both natural victories; existing live seal still intersects HP bar. Persist evidence ledger; no new VFX.
