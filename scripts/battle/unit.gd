@@ -30,6 +30,9 @@ const C3_WALK_MAX_PIXELS_PER_SAMPLE := 18.0
 const HIT_RECOVERY_ROLES := ["bone_thrall","skeleton","road_cleaver","road_scout","road_firepot","road_cutthroat","royal_deserter_shield","road_deserter_crossbow","ash_scrivener","bone_marionette","bone_shepherd","bone_warden","crypt_guard","lantern_archer","oil_acolyte","ossuary_lamb","pallbearer","plague_alchemist","road_spearman","unstable_homunculus","road_field_medic"]
 const HIT_RECOVERY_START := 0.185
 var _hit_recovery_started := false
+# QA-only: settle a stopped human enemy out of an extended walking pose.
+const QA_WALK_SETTLE120_ROLES := ["road_deserter_crossbow","royal_deserter_shield","road_firepot"]
+var _qa_walk_settle_elapsed := 0.0
 # Horizontal visual travel dead zone (pixels/sec), not a movement rule.
 const WALK_FACING_SPEED := 18.0
 const WALK_FACING_HORIZONTAL_RATIO := 0.55
@@ -826,6 +829,7 @@ func _process(delta: float) -> void:
 	z_index = int(position.y)
 	_readability_windup(pilot_candidate)
 	_present_hit_recovery(position - prior_position, delta)
+	_present_qa_walk_settle(position - prior_position, delta)
 	_update_skeletal_footfall(position.distance_to(prior_position), delta)
 	_sync_rim_visual()
 	queue_redraw()
@@ -1492,8 +1496,34 @@ func _present_hit_recovery(displacement: Vector2, delta: float) -> void:
 		art_sprite.texture = sprite_frames.get_frame_texture("idle", 0)
 
 
+# Visual presentation only. The original distance-driven walk clock,
+# hysteresis and idle RNG stay intact. Never replace wind-up or recoil.
+func _present_qa_walk_settle(displacement: Vector2, delta: float) -> void:
+	if team != 1 or visual_role not in QA_WALK_SETTLE120_ROLES or not bool(get_meta("qa_walk_settle120", false)):
+		return
+	if not alive or not combat_started or frame_state != "walk" or attack_animating or visual_moving or displacement.length() >= 0.20:
+		_qa_walk_settle_elapsed = 0.0
+		return
+	if not uses_polished_enemy_art or not (_live_enemy_contact_sync() or (visual_role == "road_deserter_crossbow" and _live_pet_crossbow_contact_sync())):
+		_qa_walk_settle_elapsed = 0.0
+		return
+	if sprite_frames.get_frame_count("walk") != 6 or sprite_frames.get_frame_count("idle") < 1:
+		_qa_walk_settle_elapsed = 0.0
+		return
+	_qa_walk_settle_elapsed += delta
+	if _qa_walk_settle_elapsed < 0.0499:
+		return
+	# Only an actual extended WALK drawing is eligible. A preparation
+	# texture selected by the live windup renderer must retain ownership.
+	for index in range(1, 6):
+		if art_sprite.texture == sprite_frames.get_frame_texture("walk", index):
+			art_sprite.texture = sprite_frames.get_frame_texture("idle", 0)
+			break
+
+
 func _play_frame_one_shot(name: String) -> void:
 	_hit_recovery_started = false
+	_qa_walk_settle_elapsed = 0.0
 	if sprite_frames == null or not sprite_frames.has_animation(name):
 		return
 	frame_state = name
