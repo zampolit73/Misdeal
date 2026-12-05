@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Enemy Animation 11.3:** broader evidence-based late-hit recovery candidates for 13 roles in eleven ordinary paired captures. Audit 16 prior native recordings, 157 moving HIT2 samples. Promote only after paired evidence; no balance or asset edits. Continue special trigger and human playback gaps separately. [Handoff](HANDOFF.md).
+
 **Enemy Animation 11.2:** eight grounded late-hit recovery roles live, crossbow paired evidence green. Preserve 35 contact mappings and 23 native routes. Next audit further actual motion gaps and unobserved special mechanics, then human review. [Handoff](HANDOFF.md).
 
 **Enemy Animation 11.1/11.2:** promote four evidence-backed grounded hit recoveries, retain seven late-hit roles total. Crossbow needs two matched native pairs with exact separate renderer guard. Preserve all 23 existing routes; special-trigger and human motion gaps stay open. [Handoff](HANDOFF.md).

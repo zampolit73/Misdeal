@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Enemy Animation 11.3 · QA checkpoint · 2026-12-05
+
+- Audit 16 previously integrated native route archives, verify hashes and inspect 39 native-scale crops. Stage late-hit recovery for 13 evidenced roles, including exact Warden renderer guard; 157 moving HIT2 samples. Eleven native paired tests pending, no main runtime changes.
+
 ## Enemy Animation 11.2 · live promotion · 2026-12-05
 
 - Promote crossbow grounded hit recovery using its exact approved renderer guard; two native pairs, ten corrected forward samples, 9,438 identical gameplay rows and two identical PCM tracks. Extend existing permanent gates. Eight recovery roles live; integration pending. No mechanics, art, sound or timing changes.

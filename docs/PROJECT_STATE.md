@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Enemy Animation 11.3:** audit of 16 retained native routes (13,746 frames) found 157 late-HIT2 forward samples across 13 additional enemy roles. Candidate reuse of existing grounded recovery, Warden-specific approved guard, isolated [QA branch](https://github.com/zampolit73/Misdeal/tree/qa/enemy-recovery-113), [11 paired tests](https://github.com/zampolit73/Misdeal/actions/runs/47535138261) running. Eight recovery roles live; 35 attack contact mappings unchanged. [Baseline evidence](qa/anti_slop_combat_audio/enemy113_baseline_47532230334.json) · [Handoff](HANDOFF.md).
+
 **Enemy Animation 11.2 live:** 11.1 integrated 23/23 native and Smart QA pass. Crossbow two matched native pairs passed; 10 corrected forward recovery samples, 9,438 identical gameplay rows, identical PCM. Eight late-hit recovery roles now live. Exact approved crossbow renderer guard and two strict route counts added. Integrated CI pending. [Evidence](qa/anti_slop_combat_audio/enemy112_47532129125.json).
 
 **Enemy Animation 11.1 live:** four Act II late-hit recovery roles promoted (Scout, Firepot, Cutthroat, Shield), seven such roles live total. Four native pairs accepted, 32 forward transitions + three stationary latched samples, 15,248 unchanged gameplay rows and four identical PCM tracks. Crossbow remains isolated in 11.2 due to separate exact renderer guard; Banner import crashed. Integrated main 23-route CI pending. [Evidence](qa/anti_slop_combat_audio/enemy111_47530478295.json).

@@ -1,0 +1,179 @@
+{
+  "source_revision": "c2c9bfa96575163d7243113ec7ee941e3c768a7b",
+  "source_run": 47532230334,
+  "archive_digests_verified": 16,
+  "manifest_entries_verified": 80,
+  "audited_native_frames": 13746,
+  "observed_roles": 30,
+  "new_role_counts": {
+    "bone_warden": 27,
+    "unstable_homunculus": 25,
+    "bone_marionette": 23,
+    "pallbearer": 20,
+    "crypt_guard": 15,
+    "plague_alchemist": 10,
+    "ossuary_lamb": 10,
+    "ash_scrivener": 5,
+    "road_spearman": 5,
+    "bone_shepherd": 5,
+    "oil_acolyte": 5,
+    "lantern_archer": 5,
+    "road_field_medic": 2
+  },
+  "forward_samples": 157,
+  "hit_elapsed_seconds": [
+    0.2,
+    0.266666666666667
+  ],
+  "native_still_crops": 39,
+  "selected_frames_per_side": 9230,
+  "selected_gameplay_rows_per_side": 56466,
+  "routes": {
+    "court_solo": {
+      "artifact": 15937818638,
+      "archive_sha256": "acbb61f14d3fadd40f780ae36280cc47375cfbe93454935234eab5f4ec161bc9",
+      "frames": 949,
+      "moving_hit2": {
+        "ash_scrivener": 5
+      },
+      "gameplay_sha256": "22060fcbfc34e8d23f12f9859af54e23e12121483f1cf5df02a35c39a5dded99",
+      "gameplay_rows": 5777
+    },
+    "medic_solo": {
+      "artifact": 15937512777,
+      "archive_sha256": "3d74247992d1fc604c2790ffad83a022a84e25d4c86e54a1ed79e23a8ddb6d6f",
+      "frames": 1115,
+      "moving_hit2": {
+        "road_field_medic": 2
+      },
+      "gameplay_sha256": "ba3e808676d9037364ce37c653939ae6ad0ec7b488cca91738920cff2dbf98c5",
+      "gameplay_rows": 4534
+    },
+    "bone_warden": {
+      "artifact": 15937549074,
+      "archive_sha256": "247be1e24c9e1502ca672ab334df64571a9d847d76f32dd58c2e9a2d7ef76935",
+      "frames": 1279,
+      "moving_hit2": {
+        "bone_warden": 27
+      },
+      "gameplay_sha256": "7f2c128723a33819ca5c4019f11d37bd2a5b8ee819bc9f1a4cf1eb61cbc4e4d0",
+      "gameplay_rows": 8826
+    },
+    "funeral_procession": {
+      "artifact": 15938286706,
+      "archive_sha256": "0fe200ff9198cfef17060d65fb8944345ee376a953dfc0f13dfa0ab59308b616",
+      "frames": 693,
+      "moving_hit2": {
+        "pallbearer": 20
+      },
+      "gameplay_sha256": "78db7c57513f0578c72e985e00f5467024108af9e55a6a8484116deb05ba6958",
+      "gameplay_rows": 4233
+    },
+    "crossing_solo": {
+      "artifact": 15937338444,
+      "archive_sha256": "aa306c0a83e9b1d7c937c43e998f7305e332f196f6f46416e0fdb95c0fb53d2a",
+      "frames": 803,
+      "moving_hit2": {}
+    },
+    "two_uniforms": {
+      "artifact": 15937418560,
+      "archive_sha256": "7df9a5fcee7571510ebee7bc18c249def12dd53f55dd5b3b434bc7aaa8685f79",
+      "frames": 912,
+      "moving_hit2": {}
+    },
+    "threadbare_theatre": {
+      "artifact": 15937963122,
+      "archive_sha256": "ea583c6f22e0a3e0c3d961a390b8988f920c8f779cb28342bab8ce9b6e1e27c3",
+      "frames": 713,
+      "moving_hit2": {
+        "bone_marionette": 23
+      },
+      "gameplay_sha256": "87437ea9af51e7659dd69cdb14c2d7fc9b84e18f1af8011579005badc5d2077c",
+      "gameplay_rows": 5078
+    },
+    "gart": {
+      "artifact": 15938226261,
+      "archive_sha256": "d585225c2f18a9282588b12ea5060de7953f286c761d5e8584d4ab3989c1c478",
+      "frames": 1421,
+      "moving_hit2": {}
+    },
+    "crypt_guard": {
+      "artifact": 15938102886,
+      "archive_sha256": "e66af54409942ae3157e37c155b99263f593cf4b027a76761b6baf6f3a1717cb",
+      "frames": 784,
+      "moving_hit2": {
+        "crypt_guard": 15
+      },
+      "gameplay_sha256": "a584fd2d044102a8ab5cc702421e214fff3a5c1ec615bf44872adc7c68794ff8",
+      "gameplay_rows": 4828
+    },
+    "lab_solo": {
+      "artifact": 15937718640,
+      "archive_sha256": "2c4274ae1595f74123e4f7d377a5802fc0ec8a3af48a514f54115b2d6ca57d15",
+      "frames": 974,
+      "moving_hit2": {
+        "unstable_homunculus": 5,
+        "plague_alchemist": 10
+      },
+      "gameplay_sha256": "7d9a469bfac70bb07aabe798d986e5d4b22931c13cd4322b5a66f474147f999e",
+      "gameplay_rows": 4920
+    },
+    "last_bell_jack": {
+      "artifact": 15937248867,
+      "archive_sha256": "b0f101b9aa2a55cb1790d6059bbcef568af9c7fca2f37f547227017453e9f616",
+      "frames": 763,
+      "moving_hit2": {}
+    },
+    "broken_signpost": {
+      "artifact": 15937457950,
+      "archive_sha256": "0603648f48ad96afc1367d581c152573beecc75b58449d9408768e76227fa44b",
+      "frames": 472,
+      "moving_hit2": {
+        "road_spearman": 5
+      },
+      "gameplay_sha256": "fbd3ff4abdaae9ed67ea0d277f8a1297e8722bd9f0361d877ac13e222fa0abd7",
+      "gameplay_rows": 2362
+    },
+    "bone_shepherd": {
+      "artifact": 15937383612,
+      "archive_sha256": "551b7f190f53cd21783f2540a6cf34612eaa86a030b8f95ae31de164d2e6ee5b",
+      "frames": 571,
+      "moving_hit2": {
+        "ossuary_lamb": 10,
+        "bone_shepherd": 5
+      },
+      "gameplay_sha256": "fa6ced9d91099c92c967874456b5066a679f41cea29ca34ff5e77bdc09c50f10",
+      "gameplay_rows": 4016
+    },
+    "trapper_solo": {
+      "artifact": 15937199746,
+      "archive_sha256": "074354e471e1c8272828fef80562acc102fda5d048c232d7f950517e180a4bf6",
+      "frames": 617,
+      "moving_hit2": {}
+    },
+    "defiled_laboratory": {
+      "artifact": 15938073334,
+      "archive_sha256": "612e7ef161d53c88b54018f9c7b367e935929e95af2a8fe6e3b570465e8f4ed9",
+      "frames": 644,
+      "moving_hit2": {
+        "unstable_homunculus": 20
+      },
+      "gameplay_sha256": "85c21aebcba0d603f9e487207a3ccacf0460438c3cc7e87e0d8a5f9e63ca71bd",
+      "gameplay_rows": 4556
+    },
+    "lantern_solo": {
+      "artifact": 15938107751,
+      "archive_sha256": "a73cdc4fea00407d7eef723cb03d5584372edaee9a7a63ef400f11d0d5fee9f6",
+      "frames": 1036,
+      "moving_hit2": {
+        "oil_acolyte": 5,
+        "lantern_archer": 5
+      },
+      "gameplay_sha256": "e47ab89673a854da2a8b5b0c6113628ceaca340cfbde7cf2300cdafcab20d758",
+      "gameplay_rows": 7336
+    }
+  },
+  "candidate_revision": "8c6d0f98f22feba4b5e470180aacbd85a6324166",
+  "candidate_run": 47535138261,
+  "scope": "13 QA-only roles, 11 native pairs. Keep existing eight live; zero samples do not imply defect-free. No approval until real paired evidence and human review scope separated."
+}
