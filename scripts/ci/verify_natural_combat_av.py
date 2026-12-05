@@ -155,6 +155,23 @@ if variant == "enemy97_live":
         assert len(heals)==1 and abs(heals[0]["amount"]-14.76)<0.01,heals
     assert not any(r["facing_left"] != (r["dx"] < 0) for r in walk)
     assert not any(r["type"] == "cue" and r["disposition"] in ("unknown","missing_stream") for r in rows)
+if variant in ("enemy97_homunculus_baseline","enemy97_homunculus_candidate"):
+    assert sys.argv[2] == "lab_solo"
+    assert result[0]["won"] and int(native["frames"]) == 974, (result, native)
+    target = "unstable_homunculus"
+    expected_contact = 3 if variant.endswith("candidate") else 0
+    selected = [r for r in contacts if r["role"] == target]
+    assert len(selected) == 3 and all(r["anim"] == "attack" and r["cel"] == expected_contact for r in selected), selected
+    alchemist = [r for r in contacts if r["role"] == "plague_alchemist"]
+    assert len(alchemist) == 1 and alchemist[0]["anim"] == "attack" and alchemist[0]["cel"] == 4, alchemist
+    art = [r for r in rows if r["type"] == "pose" and r["role"] == target and r["team"] == 1 and r["visible"]]
+    assert art and all(r["polished"] for r in art), target
+    for anim, num in (("idle",4),("walk",6),("hit",3),("death",6)):
+        assert set(range(num)) <= {p["displayed_cel"] for p in art if p["displayed_anim"] == anim}, (target,anim)
+    lab = [r for r in rows if r["type"] == "special" and r["kind"] == "laboratory"]
+    assert lab and {k:max(r[k] for r in lab) for k in ("warnings","pulses","spills")} == {"warnings":2,"pulses":6,"spills":2}
+    assert not any(r["facing_left"] != (r["dx"] < 0) for r in walk)
+    assert not any(r["type"] == "cue" and r["disposition"] in ("unknown","missing_stream") for r in rows)
 # Existing four-route regression remains strict. Expanded scenarios may
 # naturally kill an actor before its first attack; retain that as a coverage
 # gap instead of forcing damage or pretending its animation was exercised.

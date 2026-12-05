@@ -15,6 +15,7 @@ const ROUTES := {
 	"defiled_laboratory":"card:defiled_laboratory",
 	"threadbare_theatre":"card:threadbare_theatre",
 	"medic_solo":"road_battle:act2_sealed_granary",
+	"lab_solo":"card:defiled_laboratory",
 }
 const MAX_FRAMES := 3600
 const RESULT_TAIL := 120
@@ -82,6 +83,8 @@ func _cue(event: String, role: String, family: String, disposition: String, voic
 func _connect_units(b: Control) -> void:
 	for u: BattleUnit in b.units:
 		if u.visual_role=="jack": jack_seen=true
+		if variant == "enemy97_homunculus_candidate" and u.team == 1 and u.visual_role == "unstable_homunculus":
+			u.set_meta("qa_enemy99_contact_sync", true)
 		if not u.diagnostic_attack.is_connected(_attack):
 			u.diagnostic_attack.connect(_attack)
 			u.diagnostic_damage.connect(_damage)
@@ -157,8 +160,11 @@ func _run() -> void:
 	out=args[0]
 	route=args[1]
 	if args.size()==3: variant=args[2]
-	if variant not in ["live","knight_sync","pet_crossbow_sync","boss_sync","enemy_sync","enemy96_live","enemy97_live"]:
+	if variant not in ["live","knight_sync","pet_crossbow_sync","boss_sync","enemy_sync","enemy96_live","enemy97_live","enemy97_homunculus_baseline","enemy97_homunculus_candidate"]:
 		_fail("Unknown pose variant")
+		return
+	if variant.begins_with("enemy97_homunculus_") and route != "lab_solo":
+		_fail("Homunculus comparison requires the solo laboratory fixture")
 		return
 	DirAccess.make_dir_recursive_absolute(out)
 	log_file=FileAccess.open(out.path_join("events.jsonl"),FileAccess.WRITE)
@@ -184,7 +190,7 @@ func _run() -> void:
 		return
 	seed(713)
 	var options := {"roles":["knight","ranger","mage"],"gold":200,"seed":713,"upgrades":true}
-	if route=="medic_solo":
+	if route in ["medic_solo","lab_solo"]:
 		options["roles"]=["knight"]
 	if route=="last_bell_jack":
 		if not session.prepare(entry,options):

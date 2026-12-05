@@ -952,6 +952,7 @@ func _live_boss_contact_sync() -> bool:
 # Keep gameplay timers and every unreviewed atlas unchanged.
 # The special ability controllers retain their own authority.
 const ENEMY_CONTACT_POSES := {
+	"unstable_homunculus": {"prep":[1,2],"contact":3,"recovery":[[0.06,3],[0.145,4],[0.24,5]]},
 	"bone_shepherd": {"prep":[1,2],"contact":3,"recovery":[[0.10,3],[0.21,5]]},
 	"ossuary_lamb": {"prep":[0,1],"contact":3,"recovery":[[0.065,3],[0.145,4],[0.22,5]]},
 	"plague_alchemist": {"prep":[1,2],"contact":4,"recovery":[[0.095,4],[0.22,5]]},
@@ -972,6 +973,9 @@ const ENEMY_CONTACT_POSES := {
 
 func _live_enemy_contact_sync() -> bool:
 	if team != 1 or not ENEMY_CONTACT_POSES.has(visual_role):
+		return false
+	# The Homunculus candidate must not affect ordinary F5/F6 before paired review.
+	if visual_role == "unstable_homunculus" and not bool(get_meta("qa_enemy99_contact_sync", false)):
 		return false
 	if sprite_frames == null or not ANIMATION_LIBRARY.is_polished_enemy_frames(visual_role, sprite_frames) \
 			or not sprite_frames.has_animation("attack") or sprite_frames.get_frame_count("attack") != 6:
