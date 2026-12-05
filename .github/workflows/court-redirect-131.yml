@@ -1,0 +1,53 @@
+name: Court legal redirect search 13.1 QA
+on:
+  workflow_dispatch:
+  push:
+    branches: ['qa/court-redirect-131']
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [713, 714, 715, 716]
+        front: [mage, ranger]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Search real legal Court encounters
+        shell: bash
+        env:
+          SEED: ${{ matrix.seed }}
+          FRONT: ${{ matrix.front }}
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/court131"
+          mkdir -p "$root"
+          git rev-parse HEAD > "$root/revision.txt"
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee "$root/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$root/import.log"; then exit 1; fi
+          for tactic in hunt assault; do
+            for y in 0 1; do
+              dest="$root/${SEED}-${FRONT}-${tactic}-${y}"
+              mkdir -p "$dest"
+              export XDG_DATA_HOME="$RUNNER_TEMP/court131-profile-${tactic}-${y}"
+              mkdir -p "$XDG_DATA_HOME"
+              timeout 120s "$godot" --headless --path . --fixed-fps 60 --script res://scripts/dev/court_redirect131_search.gd -- "$dest" "$SEED" "$FRONT" "$tactic" "$y" 2>&1 | tee "$dest/capture.log"
+              grep -Fq COURT131_PASS "$dest/capture.log"
+              if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|COURT131_FAIL' "$dest/capture.log"; then exit 1; fi
+            done
+          done
+          python3 scripts/ci/report_court_redirect131.py "$root"
+          (cd "$root" && sha256sum */events.jsonl */report.json search.json revision.txt > evidence.sha256)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: court-redirect131-${{ matrix.seed }}-${{ matrix.front }}
+          path: ${{ runner.temp }}/court131/
+          retention-days: 14
+          if-no-files-found: error
