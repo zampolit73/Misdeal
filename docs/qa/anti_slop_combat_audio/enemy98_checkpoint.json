@@ -1,0 +1,280 @@
+{
+  "main_run": 47433357583,
+  "smart_qa_run": 47433357514,
+  "live97": [
+    {
+      "route": "bone_shepherd",
+      "frames": 571,
+      "gameplay_rows": 4016,
+      "same_pcm": true,
+      "pose_rows_equal": 3390,
+      "unpromoted_homunculus_baseline_pose_rows": 0,
+      "contacts": {
+        "bone_shepherd": 1,
+        "ossuary_lamb": 1
+      },
+      "revision": "196df3ee7bd66d96afa803bd58e16546356525b6",
+      "sha256": "f095f6ef0471a1dac865f0886f9c5a18df3a948fcbe49386cd2ed92f813aba5f"
+    },
+    {
+      "route": "defiled_laboratory",
+      "frames": 644,
+      "gameplay_rows": 4556,
+      "same_pcm": false,
+      "pose_rows_equal": 3828,
+      "unpromoted_homunculus_baseline_pose_rows": 0,
+      "contacts": {
+        "plague_alchemist": 1,
+        "unstable_homunculus": 0
+      },
+      "revision": "196df3ee7bd66d96afa803bd58e16546356525b6",
+      "sha256": "94f7d86cd3cd3a7027e92220ae25702c9de5c7ee27a8c0b9b51c46f6f32bce99"
+    },
+    {
+      "route": "medic_solo",
+      "frames": 1115,
+      "gameplay_rows": 4534,
+      "same_pcm": true,
+      "pose_rows_equal": 4436,
+      "unpromoted_homunculus_baseline_pose_rows": 0,
+      "contacts": {
+        "road_field_medic": 1
+      },
+      "revision": "196df3ee7bd66d96afa803bd58e16546356525b6",
+      "sha256": "92615ce66534ce08dc43c2fb17cd6ca2961a977e960d0bb0be64cfce1eb3a54a"
+    },
+    {
+      "route": "threadbare_theatre",
+      "frames": 713,
+      "gameplay_rows": 5078,
+      "same_pcm": true,
+      "pose_rows_equal": 4242,
+      "unpromoted_homunculus_baseline_pose_rows": 0,
+      "contacts": {
+        "threadbare_puppeteer": 1,
+        "bone_marionette": 2
+      },
+      "revision": "196df3ee7bd66d96afa803bd58e16546356525b6",
+      "sha256": "ddc60d561d91036b3f17cd371bb54cad0807f3db4c8bafcc59605da6236251f2"
+    }
+  ],
+  "live97_manifest_entries": 20,
+  "prior97_manifest_entries": 40,
+  "live97_lab_cue_difference": {
+    "frame": 502,
+    "role": "knight",
+    "event": "hit_magic",
+    "candidate": "throttled",
+    "live": "played"
+  },
+  "recovery_a_run": 47432973037,
+  "recovery_a": [
+    {
+      "route": "bone_warden",
+      "role": "skeleton",
+      "revision": "d3992498111093fac8373970a27f7283442e3b98",
+      "gameplay_rows": [
+        8826,
+        8826
+      ],
+      "pcm_equal": true,
+      "baseline": {
+        "moving_hit_samples": 54,
+        "moving_hit_distance": 70.35425997259753,
+        "displayed_hit_samples": 54,
+        "displayed_walk_samples": 0,
+        "hit_cels": [
+          0,
+          1,
+          2
+        ],
+        "death_cels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "candidate": {
+        "moving_hit_samples": 54,
+        "moving_hit_distance": 70.35425997259753,
+        "displayed_hit_samples": 42,
+        "displayed_walk_samples": 12,
+        "hit_cels": [
+          0,
+          1,
+          2
+        ],
+        "death_cels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "recoil_replays": [
+        {
+          "role": "skeleton",
+          "frame": 269,
+          "elapsed": 0.266666666666667
+        },
+        {
+          "role": "skeleton",
+          "frame": 269,
+          "elapsed": 0.266666666666667
+        },
+        {
+          "role": "skeleton",
+          "frame": 327,
+          "elapsed": 0.266666666666667
+        }
+      ]
+    },
+    {
+      "route": "last_bell_jack",
+      "role": "bone_thrall",
+      "revision": "d3992498111093fac8373970a27f7283442e3b98",
+      "gameplay_rows": [
+        6225,
+        6225
+      ],
+      "pcm_equal": true,
+      "baseline": {
+        "moving_hit_samples": 33,
+        "moving_hit_distance": 65.99958568545104,
+        "displayed_hit_samples": 33,
+        "displayed_walk_samples": 0,
+        "hit_cels": [
+          0,
+          1,
+          2
+        ],
+        "death_cels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "candidate": {
+        "moving_hit_samples": 33,
+        "moving_hit_distance": 65.99958568545104,
+        "displayed_hit_samples": 25,
+        "displayed_walk_samples": 8,
+        "hit_cels": [
+          0,
+          1,
+          2
+        ],
+        "death_cels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "recoil_replays": [
+        {
+          "role": "bone_thrall",
+          "frame": 204,
+          "elapsed": 0.266666666666667
+        },
+        {
+          "role": "bone_thrall",
+          "frame": 204,
+          "elapsed": 0.266666666666667
+        }
+      ]
+    },
+    {
+      "route": "sack_under_canvas",
+      "role": "road_cleaver",
+      "revision": "d3992498111093fac8373970a27f7283442e3b98",
+      "gameplay_rows": [
+        2654,
+        2654
+      ],
+      "pcm_equal": true,
+      "baseline": {
+        "moving_hit_samples": 27,
+        "moving_hit_distance": 32.8507680429048,
+        "displayed_hit_samples": 27,
+        "displayed_walk_samples": 0,
+        "hit_cels": [
+          0,
+          1,
+          2
+        ],
+        "death_cels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "candidate": {
+        "moving_hit_samples": 27,
+        "moving_hit_distance": 32.8507680429048,
+        "displayed_hit_samples": 19,
+        "displayed_walk_samples": 8,
+        "hit_cels": [
+          0,
+          1,
+          2
+        ],
+        "death_cels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "recoil_replays": [
+        {
+          "role": "road_cleaver",
+          "frame": 215,
+          "elapsed": 0.266666666666667
+        },
+        {
+          "role": "road_cleaver",
+          "frame": 267,
+          "elapsed": 0.266666666666667
+        }
+      ]
+    }
+  ],
+  "recovery_a_artifacts": [
+    {
+      "id": 15895511224,
+      "sha256": "5ee34e735ef565ce0ba3c6abd21e0926da510273288cb4522e492679fea9d9d6"
+    },
+    {
+      "id": 15894795600,
+      "sha256": "0ba11cdf3fba2d4b33c5ac677c0bd6a2d589ff8d8a8ef42d2244dec5e0a444e8"
+    },
+    {
+      "id": 15891554998,
+      "sha256": "342fd6c1f036bbb6e7a4d93062c1139344aa2d01fd9069967e908a15a5f428d8"
+    }
+  ],
+  "recovery_a_status": "REJECT — seven expiry recoil replays",
+  "recovery_b": {
+    "revision": "8e8e16296b20657237698040b60cca02fd861035",
+    "run": 47488016805,
+    "status": "PENDING_NATIVE",
+    "self_tests": 8
+  },
+  "limits": "Post-draw source poses and technical paired evidence, not human playback or measured foot contact."
+}

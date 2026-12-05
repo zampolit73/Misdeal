@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Enemy Animation 9.8 · QA checkpoint · 2026-12-05
+
+- Verify 9.7 main 12/12 native and Smart QA; reject late-HIT A after seven expiry-tick recoil replays. Stage B on current main with an explicit no-replay gate and stable visual recovery; paired native pending. Documentation only on main, no runtime or art changes.
+
 ## Special enemy contact timing · 9.7 · live promotion · 2026-12-05
 
 - Promote six native-reviewed ordinary strike mappings including solo-tested Medic; retain missing Homunculus attack as unresolved. Seven contacts and 18,184 exact paired rows; special controller counters and PCM unchanged. Expand main native regression to twelve routes; separate late-HIT movement QA experiment remains isolated.

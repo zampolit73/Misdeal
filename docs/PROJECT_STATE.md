@@ -85,6 +85,8 @@ Earlier runtime baseline on 3 December 2026: [`09cf79f`](https://github.com/zamp
 
 - **Enemy Animation 9.7:** six additional contact mappings promoted, seven natural attacks and 18,184 matched gameplay rows, four identical PCM. Homunculus excluded; whistle/master-death coverage missing. 12-route live gate pending. Separate late-HIT motion experiment in QA.
 
+- **Enemy Animation 9.8:** 9.7 main Smart QA and all 12 native routes PASS, four new live captures match 18,184 gameplay and 15,896 display rows; three PCM exact, Lab throttle variation documented. Late-HIT A rejected after seven expiry-tick recoil replays despite green original comparison. Corrected B isolated in `qa/enemy-hit-recovery-b` (8e8e162), stronger comparator catches A, new native run pending. No runtime change to main. [Evidence](qa/anti_slop_combat_audio/README.md).
+
 ## Developer tools and CI
 
 The 33 workflows are mapped by purpose. Twenty-one share the checksum-verified Godot installer. Smart QA skips the false Release escalation caused by Travel or arena Markdown filenames, retains its runtime gates, and leaves F6 QA Hub and campaign code intact. See the [baseline, comparison and remaining candidates](CI_AUTOMATION.md).
