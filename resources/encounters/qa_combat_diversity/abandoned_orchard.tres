@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EncounterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/encounter_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+encounter_id = "qa_diversity_abandoned_orchard"
+title = "ЗАБРОШЕННЫЙ ЯБЛОНЕВЫЙ САД"
+card_text = "Пращник подаёт знак из-за яблонь. Засадный боец заходит сбоку."
+wizard_line = "Не всякая тропа пригодна для одинокого путника."
+arena_id = "act2_golden_harvest"
+enemy_unit_paths = PackedStringArray("res://resources/units/road_scout.tres", "res://resources/units/road_cutthroat.tres", "res://resources/units/road_spearman.tres")
+enemy_names = PackedStringArray("Пращник (макет)", "Засадный боец (макет)", "Копейщик")
+enemy_positions = PackedVector2Array(685, 145, 140, 395, 805, 265)
+alternate_enemy_positions = PackedVector2Array(140, 145, 685, 395, 805, 265)
+formation_hint = "Пращник справа, засадный боец слева; копейщик прикрывает правую сторону."
+alternate_formation_hint = "Пращник слева, засадный боец справа; копейщик прикрывает правую сторону."
+planning_hint = "ПРИКРОЙТЕ ОТОРВАВШЕГОСЯ ГЕРОЯ."
+planning_hint_detail = "Пращник и засадный боец предупреждают о совместной атаке на следопыта или мага, удалённого от других героев более чем на 135 ед. Сближение с другим героем или гибель одного нападающего снимает метку. Удары обычные, только в досягаемости; одинокий герой не получает особой метки."

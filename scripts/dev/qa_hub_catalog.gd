@@ -178,6 +178,16 @@ static func entries() -> Array[Dictionary]:
 			"variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1}],
 			"desc":("Выбранное оформление B. " if spec[0] == "b" else "Альтернативное оформление для сравнения. ")+"Настоящий бой с баллистой, статический фон, только QA. F9 — повтор, F10 — хаб."})
 		used[path] = true
+	# Orchard A/B: genuine ordinary attack targeting, identical roster.
+	for spec in [["a","A · обычные цели"],["b","B · совместная засада"]]:
+		var path := "res://scenes/dev/combat_diversity_orchard_" + str(spec[0]) + ".tscn"
+		rows.append({"id":"diversity14:orchard_"+str(spec[0]),"act":"II","group":"БОЙ",
+			"title":"ЗАБРОШЕННЫЙ ЯБЛОНЕВЫЙ САД · "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
+			"search":"diversity14 combat diversity abandoned_orchard",
+			"variant_label":"Расстановка врага (QA):",
+			"variants":[{"label":"Пращник справа","value":0},{"label":"Пращник слева","value":1}],
+			"desc":"Одинаковые живые противники: сравните обычные цели и сигнал на оторвавшегося героя. Без дополнительного урона. Фон и роли временные; F9 — повтор, F10 — хаб."})
+		used[path] = true
 	# All remaining authored F6 scenes remain reachable, clearly separated from
 	# the current tools so rejected historical art is not presented as live art.
 	var files:=DirAccess.get_files_at("res://scenes/dev")

@@ -1,0 +1,7374 @@
+{
+  "base_commit": "f3ebc848295e2cc5ca0895db930ab8842dba0479",
+  "godot": "4.7.2",
+  "scope": "local relevant-source snapshot; actual F6 launch and planner at fixed fps 60, seed 713; no inherited campaign builds; controlled boundary hits excluded from natural rows",
+  "result": {
+    "cases": 64,
+    "checks": 939,
+    "failures": 0,
+    "pairs": 32
+  },
+  "summary": {
+    "cases": 64,
+    "wins": 64,
+    "warnings": 10,
+    "focuses": 9,
+    "redirects": 6,
+    "paired_focuses": 0,
+    "focus_hits": {
+      "road_scout": 3,
+      "road_cutthroat": 1
+    },
+    "focus_damage": {
+      "road_scout": 21.6,
+      "road_cutthroat": 9.0
+    },
+    "redirected_focus_hits": {},
+    "hero_hp_loss": {
+      "a": 845.3,
+      "b": 803.1
+    }
+  },
+  "policies": {
+    "packed": {
+      "cases": 32,
+      "wins": 32,
+      "warnings": 2,
+      "focuses": 1,
+      "redirects": 1,
+      "paired_focuses": 0,
+      "focus_hits": {},
+      "focus_damage": {},
+      "redirected_focus_hits": {},
+      "hero_hp_loss": {
+        "a": 433.7,
+        "b": 433.7
+      }
+    },
+    "spread": {
+      "cases": 32,
+      "wins": 32,
+      "warnings": 8,
+      "focuses": 8,
+      "redirects": 5,
+      "paired_focuses": 0,
+      "focus_hits": {
+        "road_scout": 3,
+        "road_cutthroat": 1
+      },
+      "focus_damage": {
+        "road_scout": 21.6,
+        "road_cutthroat": 9.0
+      },
+      "redirected_focus_hits": {},
+      "hero_hp_loss": {
+        "a": 411.6,
+        "b": 369.4
+      }
+    }
+  },
+  "rejected_trials": [
+    {
+      "name": "same_side_initial_most_isolated_any_hero",
+      "parameters": {
+        "focus_seconds": 3.4,
+        "slinger_x": 735,
+        "ambusher_x": 625,
+        "mark": "most isolated eligible human"
+      },
+      "result": {
+        "cases": 48,
+        "checks": 651,
+        "failures": 2,
+        "pairs": 24
+      },
+      "summary": {
+        "cases": 48,
+        "wins": 48,
+        "warnings": 6,
+        "focuses": 6,
+        "redirects": 0,
+        "paired_focuses": 1,
+        "focus_hits": {
+          "road_scout": 3,
+          "road_cutthroat": 1
+        },
+        "focus_damage": {
+          "road_scout": 24.0,
+          "road_cutthroat": 9.0
+        },
+        "redirected_focus_hits": {},
+        "hero_hp_loss": {
+          "a": 966.7,
+          "b": 966.7
+        }
+      },
+      "reason": "Two controlled assertions failed because test Knight was outside actual 100 px interception radius; natural rows completed, no actual redirects; not accepted."
+    },
+    {
+      "name": "same_side_ranged_only",
+      "parameters": {
+        "focus_seconds": 4.2,
+        "slinger_x": 685,
+        "ambusher_x": 625,
+        "mark": "nearest isolated ranged hero"
+      },
+      "result": {
+        "cases": 64,
+        "checks": 855,
+        "failures": 0,
+        "pairs": 32
+      },
+      "summary": {
+        "cases": 64,
+        "wins": 64,
+        "warnings": 8,
+        "focuses": 6,
+        "redirects": 4,
+        "paired_focuses": 1,
+        "focus_hits": {
+          "road_cutthroat": 1,
+          "road_scout": 2
+        },
+        "focus_damage": {
+          "road_cutthroat": 9.0,
+          "road_scout": 16.0
+        },
+        "redirected_focus_hits": {},
+        "hero_hp_loss": {
+          "a": 1007.7,
+          "b": 984.5
+        }
+      },
+      "reason": "One natural paired focus but no observable redirect during that pair; still all enemies on one side. Replaced geometry and opening policy; do not attribute differences solely to one factor."
+    }
+  ],
+  "final_rows": [
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "knight": 51.1999999999999
+      },
+      "hp_loss": 51.1999999999999,
+      "ordinary_damage": {
+        "road_cutthroat": 28.8,
+        "road_scout": 6.39999999999998
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 4,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 12.3500000000002,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 34.2,
+          "hp": 330.0,
+          "interval": 0.72,
+          "max_hp": 330.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 92.4,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "knight": 51.1999999999999
+      },
+      "hp_loss": 51.1999999999999,
+      "ordinary_damage": {
+        "road_cutthroat": 28.8,
+        "road_scout": 6.39999999999998
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 4,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 12.3500000000002,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 34.2,
+          "hp": 330.0,
+          "interval": 0.72,
+          "max_hp": 330.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 92.4,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "knight": 51.1999999999999
+      },
+      "hp_loss": 51.1999999999999,
+      "ordinary_damage": {
+        "road_cutthroat": 28.8,
+        "road_scout": 6.39999999999998
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 4,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 12.3500000000002,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 34.2,
+          "hp": 330.0,
+          "interval": 0.72,
+          "max_hp": 330.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 92.4,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "knight": 51.1999999999999
+      },
+      "hp_loss": 51.1999999999999,
+      "ordinary_damage": {
+        "road_cutthroat": 28.8,
+        "road_scout": 6.39999999999998
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 4,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 12.3500000000002,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 34.2,
+          "hp": 330.0,
+          "interval": 0.72,
+          "max_hp": 330.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 92.4,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "knight": 27.9999999999999
+      },
+      "hp_loss": 27.9999999999999,
+      "ordinary_damage": {
+        "road_cutthroat": 7.19999999999999,
+        "road_scout": 12.8
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 13.4166666666669,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 34.2,
+          "hp": 330.0,
+          "interval": 0.72,
+          "max_hp": 330.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 92.4,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "knight": 27.9999999999999
+      },
+      "hp_loss": 27.9999999999999,
+      "ordinary_damage": {
+        "road_cutthroat": 7.19999999999999,
+        "road_scout": 12.8
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 13.4166666666669,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 34.2,
+          "hp": 330.0,
+          "interval": 0.72,
+          "max_hp": 330.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 92.4,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "knight": 27.9999999999999
+      },
+      "hp_loss": 27.9999999999999,
+      "ordinary_damage": {
+        "road_cutthroat": 7.19999999999999,
+        "road_scout": 12.8
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 13.4166666666669,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 34.2,
+          "hp": 330.0,
+          "interval": 0.72,
+          "max_hp": 330.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 92.4,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "knight": 27.9999999999999
+      },
+      "hp_loss": 27.9999999999999,
+      "ordinary_damage": {
+        "road_cutthroat": 7.19999999999999,
+        "road_scout": 12.8
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 13.4166666666669,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 34.2,
+          "hp": 330.0,
+          "interval": 0.72,
+          "max_hp": 330.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 92.4,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "ranger": 13.6
+      },
+      "hp_loss": 13.6,
+      "ordinary_damage": {
+        "road_cutthroat": 7.19999999999999,
+        "road_scout": 6.40000000000001
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 3.64999999999999,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.6,
+          "hp": 198.0,
+          "interval": 0.576,
+          "max_hp": 198.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 79.2,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "ranger": 13.6
+      },
+      "hp_loss": 13.6,
+      "ordinary_damage": {
+        "road_cutthroat": 7.19999999999999,
+        "road_scout": 6.40000000000001
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 3.64999999999999,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.6,
+          "hp": 198.0,
+          "interval": 0.576,
+          "max_hp": 198.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 79.2,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "ranger": 13.6
+      },
+      "hp_loss": 13.6,
+      "ordinary_damage": {
+        "road_cutthroat": 7.19999999999999,
+        "road_scout": 6.40000000000001
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 3.64999999999999,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.6,
+          "hp": 198.0,
+          "interval": 0.576,
+          "max_hp": 198.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 79.2,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "ranger": 13.6
+      },
+      "hp_loss": 13.6,
+      "ordinary_damage": {
+        "road_cutthroat": 7.19999999999999,
+        "road_scout": 6.40000000000001
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 3.64999999999999,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.6,
+          "hp": 198.0,
+          "interval": 0.576,
+          "max_hp": 198.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 79.2,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "ranger": 12.8
+      },
+      "hp_loss": 12.8,
+      "ordinary_damage": {
+        "road_scout": 12.8
+      },
+      "ordinary_hits": {
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 3.93333333333332,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.6,
+          "hp": 198.0,
+          "interval": 0.576,
+          "max_hp": 198.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 79.2,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "ranger": 12.8
+      },
+      "hp_loss": 12.8,
+      "ordinary_damage": {
+        "road_scout": 12.8
+      },
+      "ordinary_hits": {
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 3.93333333333332,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.6,
+          "hp": 198.0,
+          "interval": 0.576,
+          "max_hp": 198.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 79.2,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "ranger": 12.8
+      },
+      "hp_loss": 12.8,
+      "ordinary_damage": {
+        "road_scout": 12.8
+      },
+      "ordinary_hits": {
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 3.93333333333332,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.6,
+          "hp": 198.0,
+          "interval": 0.576,
+          "max_hp": 198.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 79.2,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "ranger": 12.8
+      },
+      "hp_loss": 12.8,
+      "ordinary_damage": {
+        "road_scout": 12.8
+      },
+      "ordinary_hits": {
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 3.93333333333332,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.6,
+          "hp": 198.0,
+          "interval": 0.576,
+          "max_hp": 198.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 79.2,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "mage": 21.6
+      },
+      "hp_loss": 21.6,
+      "ordinary_damage": {
+        "road_cutthroat": 7.19999999999999,
+        "road_scout": 6.40000000000001
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 4.23333333333332,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 45.6,
+          "hp": 176.0,
+          "interval": 1.0,
+          "max_hp": 176.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 72.6,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "mage": 21.6
+      },
+      "hp_loss": 21.6,
+      "ordinary_damage": {
+        "road_cutthroat": 7.19999999999999,
+        "road_scout": 6.40000000000001
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 4.23333333333332,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 45.6,
+          "hp": 176.0,
+          "interval": 1.0,
+          "max_hp": 176.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 72.6,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "mage": 21.6
+      },
+      "hp_loss": 21.6,
+      "ordinary_damage": {
+        "road_cutthroat": 7.19999999999999,
+        "road_scout": 6.40000000000001
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "mage"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 4.23333333333332,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 45.6,
+          "hp": 176.0,
+          "interval": 1.0,
+          "max_hp": 176.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 72.6,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "mage": 21.6
+      },
+      "hp_loss": 21.6,
+      "ordinary_damage": {
+        "road_cutthroat": 7.19999999999999,
+        "road_scout": 6.40000000000001
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "mage"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 4.23333333333332,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 45.6,
+          "hp": 176.0,
+          "interval": 1.0,
+          "max_hp": 176.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 72.6,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "mage": 20.8
+      },
+      "hp_loss": 20.8,
+      "ordinary_damage": {
+        "road_scout": 12.8
+      },
+      "ordinary_hits": {
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 4.89999999999999,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 45.6,
+          "hp": 176.0,
+          "interval": 1.0,
+          "max_hp": 176.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 72.6,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "mage": 20.8
+      },
+      "hp_loss": 20.8,
+      "ordinary_damage": {
+        "road_scout": 12.8
+      },
+      "ordinary_hits": {
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 4.89999999999999,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 45.6,
+          "hp": 176.0,
+          "interval": 1.0,
+          "max_hp": 176.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 72.6,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "mage": 20.8
+      },
+      "hp_loss": 20.8,
+      "ordinary_damage": {
+        "road_scout": 12.8
+      },
+      "ordinary_hits": {
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "mage"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 4.89999999999999,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 45.6,
+          "hp": 176.0,
+          "interval": 1.0,
+          "max_hp": 176.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 72.6,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "mage": 20.8
+      },
+      "hp_loss": 20.8,
+      "ordinary_damage": {
+        "road_scout": 12.8
+      },
+      "ordinary_hits": {
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "mage"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 4.89999999999999,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 45.6,
+          "hp": 176.0,
+          "interval": 1.0,
+          "max_hp": 176.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 72.6,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "knight": 32.4,
+        "mage": 16.2
+      },
+      "hp_loss": 48.6,
+      "ordinary_damage": {
+        "road_cutthroat": 16.2,
+        "road_scout": 14.4
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 2,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 9.58333333333339,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.1,
+          "hp": 225.0,
+          "interval": 0.9,
+          "max_hp": 225.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 34.8,
+          "hp": 120.0,
+          "interval": 1.25,
+          "max_hp": 120.0,
+          "min_range": 0.0,
+          "position": [
+            465.0,
+            400.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 7.2,
+          "hp": 48.76,
+          "interval": 1.25,
+          "max_hp": 48.76,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 8.1,
+          "hp": 44.16,
+          "interval": 1.05,
+          "max_hp": 44.16,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 55.2,
+          "interval": 1.38,
+          "max_hp": 55.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 1,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {
+        "1": "mage"
+      },
+      "focuses": 1,
+      "formation": 0,
+      "hero_loss": {
+        "knight": 32.4,
+        "mage": 16.2
+      },
+      "hp_loss": 48.6,
+      "ordinary_damage": {
+        "road_cutthroat": 16.2,
+        "road_scout": 14.4
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 2,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "protected_cancels": 2,
+      "redirected_focus_hits": {},
+      "redirects": 1,
+      "releases": 1,
+      "seconds": 9.60000000000006,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.1,
+          "hp": 225.0,
+          "interval": 0.9,
+          "max_hp": 225.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 34.8,
+          "hp": 120.0,
+          "interval": 1.25,
+          "max_hp": 120.0,
+          "min_range": 0.0,
+          "position": [
+            465.0,
+            400.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 7.2,
+          "hp": 48.76,
+          "interval": 1.25,
+          "max_hp": 48.76,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 8.1,
+          "hp": 44.16,
+          "interval": 1.05,
+          "max_hp": 44.16,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 55.2,
+          "interval": 1.38,
+          "max_hp": 55.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "knight": 32.4,
+        "mage": 8.09999999999999
+      },
+      "hp_loss": 40.5,
+      "ordinary_damage": {
+        "road_cutthroat": 8.09999999999999,
+        "road_scout": 14.4
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 10.3333333333334,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.1,
+          "hp": 225.0,
+          "interval": 0.9,
+          "max_hp": 225.0,
+          "min_range": 0.0,
+          "position": [
+            505.0,
+            345.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 34.8,
+          "hp": 120.0,
+          "interval": 1.25,
+          "max_hp": 120.0,
+          "min_range": 0.0,
+          "position": [
+            265.0,
+            398.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 7.2,
+          "hp": 48.76,
+          "interval": 1.25,
+          "max_hp": 48.76,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 8.1,
+          "hp": 44.16,
+          "interval": 1.05,
+          "max_hp": 44.16,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 55.2,
+          "interval": 1.38,
+          "max_hp": 55.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {
+        "1": "mage"
+      },
+      "focuses": 1,
+      "formation": 0,
+      "hero_loss": {
+        "knight": 16.2,
+        "mage": 8.09999999999999
+      },
+      "hp_loss": 24.3,
+      "ordinary_damage": {
+        "road_cutthroat": 8.09999999999999,
+        "road_scout": 7.19999999999999
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 1,
+      "releases": 1,
+      "seconds": 10.1833333333334,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.1,
+          "hp": 225.0,
+          "interval": 0.9,
+          "max_hp": 225.0,
+          "min_range": 0.0,
+          "position": [
+            505.0,
+            345.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 34.8,
+          "hp": 120.0,
+          "interval": 1.25,
+          "max_hp": 120.0,
+          "min_range": 0.0,
+          "position": [
+            265.0,
+            398.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 7.2,
+          "hp": 48.76,
+          "interval": 1.25,
+          "max_hp": 48.76,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 8.1,
+          "hp": 44.16,
+          "interval": 1.05,
+          "max_hp": 44.16,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 55.2,
+          "interval": 1.38,
+          "max_hp": 55.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "knight": 9.0,
+        "mage": 28.8
+      },
+      "hp_loss": 37.8,
+      "ordinary_damage": {
+        "road_scout": 28.8
+      },
+      "ordinary_hits": {
+        "road_scout": 4
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 10.6166666666668,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.1,
+          "hp": 225.0,
+          "interval": 0.9,
+          "max_hp": 225.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 34.8,
+          "hp": 120.0,
+          "interval": 1.25,
+          "max_hp": 120.0,
+          "min_range": 0.0,
+          "position": [
+            465.0,
+            400.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 7.2,
+          "hp": 48.76,
+          "interval": 1.25,
+          "max_hp": 48.76,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 8.1,
+          "hp": 44.16,
+          "interval": 1.05,
+          "max_hp": 44.16,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 55.2,
+          "interval": 1.38,
+          "max_hp": 55.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "knight": 9.0,
+        "mage": 28.8
+      },
+      "hp_loss": 37.8,
+      "ordinary_damage": {
+        "road_scout": 28.8
+      },
+      "ordinary_hits": {
+        "road_scout": 4
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 10.6166666666668,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.1,
+          "hp": 225.0,
+          "interval": 0.9,
+          "max_hp": 225.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 34.8,
+          "hp": 120.0,
+          "interval": 1.25,
+          "max_hp": 120.0,
+          "min_range": 0.0,
+          "position": [
+            465.0,
+            400.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 7.2,
+          "hp": 48.76,
+          "interval": 1.25,
+          "max_hp": 48.76,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 8.1,
+          "hp": 44.16,
+          "interval": 1.05,
+          "max_hp": 44.16,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 55.2,
+          "interval": 1.38,
+          "max_hp": 55.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "knight": 17.1,
+        "mage": 14.4
+      },
+      "hp_loss": 31.5,
+      "ordinary_damage": {
+        "road_cutthroat": 8.09999999999999,
+        "road_scout": 14.4
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 10.1333333333334,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.1,
+          "hp": 225.0,
+          "interval": 0.9,
+          "max_hp": 225.0,
+          "min_range": 0.0,
+          "position": [
+            505.0,
+            345.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 34.8,
+          "hp": 120.0,
+          "interval": 1.25,
+          "max_hp": 120.0,
+          "min_range": 0.0,
+          "position": [
+            265.0,
+            398.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 7.2,
+          "hp": 48.76,
+          "interval": 1.25,
+          "max_hp": 48.76,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 8.1,
+          "hp": 44.16,
+          "interval": 1.05,
+          "max_hp": 44.16,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 55.2,
+          "interval": 1.38,
+          "max_hp": 55.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {
+        "road_scout": 7.2
+      },
+      "focus_hits": {
+        "road_scout": 1
+      },
+      "focus_targets": {
+        "1": "mage"
+      },
+      "focuses": 1,
+      "formation": 1,
+      "hero_loss": {
+        "knight": 17.1,
+        "mage": 14.4
+      },
+      "hp_loss": 31.5,
+      "ordinary_damage": {
+        "road_cutthroat": 8.09999999999999,
+        "road_scout": 14.4
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 1,
+      "seconds": 10.1333333333334,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.1,
+          "hp": 225.0,
+          "interval": 0.9,
+          "max_hp": 225.0,
+          "min_range": 0.0,
+          "position": [
+            505.0,
+            345.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 34.8,
+          "hp": 120.0,
+          "interval": 1.25,
+          "max_hp": 120.0,
+          "min_range": 0.0,
+          "position": [
+            265.0,
+            398.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 7.2,
+          "hp": 48.76,
+          "interval": 1.25,
+          "max_hp": 48.76,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 8.1,
+          "hp": 44.16,
+          "interval": 1.05,
+          "max_hp": 44.16,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 55.2,
+          "interval": 1.38,
+          "max_hp": 55.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "mage": 0.0,
+        "ranger": 15.3
+      },
+      "hp_loss": 15.3,
+      "ordinary_damage": {
+        "road_cutthroat": 8.09999999999999,
+        "road_scout": 7.2
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 3.61666666666666,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 20.3,
+          "hp": 135.0,
+          "interval": 0.72,
+          "max_hp": 135.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 34.8,
+          "hp": 120.0,
+          "interval": 1.25,
+          "max_hp": 120.0,
+          "min_range": 0.0,
+          "position": [
+            465.0,
+            400.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 7.2,
+          "hp": 48.76,
+          "interval": 1.25,
+          "max_hp": 48.76,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 8.1,
+          "hp": 44.16,
+          "interval": 1.05,
+          "max_hp": 44.16,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 55.2,
+          "interval": 1.38,
+          "max_hp": 55.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "mage": 0.0,
+        "ranger": 15.3
+      },
+      "hp_loss": 15.3,
+      "ordinary_damage": {
+        "road_cutthroat": 8.09999999999999,
+        "road_scout": 7.2
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 3.61666666666666,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 20.3,
+          "hp": 135.0,
+          "interval": 0.72,
+          "max_hp": 135.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 34.8,
+          "hp": 120.0,
+          "interval": 1.25,
+          "max_hp": 120.0,
+          "min_range": 0.0,
+          "position": [
+            465.0,
+            400.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 7.2,
+          "hp": 48.76,
+          "interval": 1.25,
+          "max_hp": 48.76,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 8.1,
+          "hp": 44.16,
+          "interval": 1.05,
+          "max_hp": 44.16,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 55.2,
+          "interval": 1.38,
+          "max_hp": 55.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "mage": 8.09999999999999,
+        "ranger": 23.4
+      },
+      "hp_loss": 31.5,
+      "ordinary_damage": {
+        "road_cutthroat": 8.09999999999999,
+        "road_scout": 14.4
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "mage"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 4.24999999999999,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 20.3,
+          "hp": 135.0,
+          "interval": 0.72,
+          "max_hp": 135.0,
+          "min_range": 0.0,
+          "position": [
+            505.0,
+            345.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 34.8,
+          "hp": 120.0,
+          "interval": 1.25,
+          "max_hp": 120.0,
+          "min_range": 0.0,
+          "position": [
+            265.0,
+            398.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 7.2,
+          "hp": 48.76,
+          "interval": 1.25,
+          "max_hp": 48.76,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 8.1,
+          "hp": 44.16,
+          "interval": 1.05,
+          "max_hp": 44.16,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 55.2,
+          "interval": 1.38,
+          "max_hp": 55.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {
+        "road_scout": 7.2
+      },
+      "focus_hits": {
+        "road_scout": 1
+      },
+      "focus_targets": {
+        "1": "ranger"
+      },
+      "focuses": 1,
+      "formation": 0,
+      "hero_loss": {
+        "mage": 8.09999999999999,
+        "ranger": 23.4
+      },
+      "hp_loss": 31.5,
+      "ordinary_damage": {
+        "road_cutthroat": 8.09999999999999,
+        "road_scout": 14.4
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "mage"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 1,
+      "releases": 1,
+      "seconds": 4.24999999999999,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 20.3,
+          "hp": 135.0,
+          "interval": 0.72,
+          "max_hp": 135.0,
+          "min_range": 0.0,
+          "position": [
+            505.0,
+            345.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 34.8,
+          "hp": 120.0,
+          "interval": 1.25,
+          "max_hp": 120.0,
+          "min_range": 0.0,
+          "position": [
+            265.0,
+            398.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 7.2,
+          "hp": 48.76,
+          "interval": 1.25,
+          "max_hp": 48.76,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 8.1,
+          "hp": 44.16,
+          "interval": 1.05,
+          "max_hp": 44.16,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 55.2,
+          "interval": 1.38,
+          "max_hp": 55.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "mage": 14.4,
+        "ranger": 9.0
+      },
+      "hp_loss": 23.4,
+      "ordinary_damage": {
+        "road_scout": 14.4
+      },
+      "ordinary_hits": {
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 4.88333333333332,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 20.3,
+          "hp": 135.0,
+          "interval": 0.72,
+          "max_hp": 135.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 34.8,
+          "hp": 120.0,
+          "interval": 1.25,
+          "max_hp": 120.0,
+          "min_range": 0.0,
+          "position": [
+            465.0,
+            400.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 7.2,
+          "hp": 48.76,
+          "interval": 1.25,
+          "max_hp": 48.76,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 8.1,
+          "hp": 44.16,
+          "interval": 1.05,
+          "max_hp": 44.16,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 55.2,
+          "interval": 1.38,
+          "max_hp": 55.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "mage": 14.4,
+        "ranger": 9.0
+      },
+      "hp_loss": 23.4,
+      "ordinary_damage": {
+        "road_scout": 14.4
+      },
+      "ordinary_hits": {
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 4.88333333333332,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 20.3,
+          "hp": 135.0,
+          "interval": 0.72,
+          "max_hp": 135.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 34.8,
+          "hp": 120.0,
+          "interval": 1.25,
+          "max_hp": 120.0,
+          "min_range": 0.0,
+          "position": [
+            465.0,
+            400.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 7.2,
+          "hp": 48.76,
+          "interval": 1.25,
+          "max_hp": 48.76,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 8.1,
+          "hp": 44.16,
+          "interval": 1.05,
+          "max_hp": 44.16,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 55.2,
+          "interval": 1.38,
+          "max_hp": 55.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "mage": 14.4,
+        "ranger": 17.1
+      },
+      "hp_loss": 31.5,
+      "ordinary_damage": {
+        "road_cutthroat": 8.09999999999999,
+        "road_scout": 14.4
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "mage"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 4.23333333333332,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 20.3,
+          "hp": 135.0,
+          "interval": 0.72,
+          "max_hp": 135.0,
+          "min_range": 0.0,
+          "position": [
+            505.0,
+            345.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 34.8,
+          "hp": 120.0,
+          "interval": 1.25,
+          "max_hp": 120.0,
+          "min_range": 0.0,
+          "position": [
+            265.0,
+            398.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 7.2,
+          "hp": 48.76,
+          "interval": 1.25,
+          "max_hp": 48.76,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 8.1,
+          "hp": 44.16,
+          "interval": 1.05,
+          "max_hp": 44.16,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 55.2,
+          "interval": 1.38,
+          "max_hp": 55.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {
+        "road_scout": 7.2
+      },
+      "focus_hits": {
+        "road_scout": 1
+      },
+      "focus_targets": {
+        "1": "mage"
+      },
+      "focuses": 1,
+      "formation": 1,
+      "hero_loss": {
+        "mage": 14.4,
+        "ranger": 17.1
+      },
+      "hp_loss": 31.5,
+      "ordinary_damage": {
+        "road_cutthroat": 8.09999999999999,
+        "road_scout": 14.4
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "mage"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 1,
+      "releases": 1,
+      "seconds": 4.23333333333332,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 20.3,
+          "hp": 135.0,
+          "interval": 0.72,
+          "max_hp": 135.0,
+          "min_range": 0.0,
+          "position": [
+            505.0,
+            345.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 34.8,
+          "hp": 120.0,
+          "interval": 1.25,
+          "max_hp": 120.0,
+          "min_range": 0.0,
+          "position": [
+            265.0,
+            398.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 7.2,
+          "hp": 48.76,
+          "interval": 1.25,
+          "max_hp": 48.76,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 8.1,
+          "hp": 44.16,
+          "interval": 1.05,
+          "max_hp": 44.16,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 55.2,
+          "interval": 1.38,
+          "max_hp": 55.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "jack": 0.0,
+        "ranger": 13.6
+      },
+      "hp_loss": 13.6,
+      "ordinary_damage": {
+        "road_cutthroat": 7.19999999999999,
+        "road_scout": 6.40000000000001
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "jack"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 3.76666666666666,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.6,
+          "hp": 198.0,
+          "interval": 0.576,
+          "max_hp": 198.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 79.2,
+          "team": 0
+        },
+        {
+          "damage": 6.0,
+          "hp": 45.0,
+          "interval": 1.0,
+          "max_hp": 45.0,
+          "min_range": 0.0,
+          "position": [
+            400.0,
+            406.0
+          ],
+          "range": 38.0,
+          "role": "jack",
+          "speed": 105.0,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "jack": 0.0,
+        "ranger": 13.6
+      },
+      "hp_loss": 13.6,
+      "ordinary_damage": {
+        "road_cutthroat": 7.19999999999999,
+        "road_scout": 6.40000000000001
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "jack"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 3.76666666666666,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.6,
+          "hp": 198.0,
+          "interval": 0.576,
+          "max_hp": 198.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 79.2,
+          "team": 0
+        },
+        {
+          "damage": 6.0,
+          "hp": 45.0,
+          "interval": 1.0,
+          "max_hp": 45.0,
+          "min_range": 0.0,
+          "position": [
+            400.0,
+            406.0
+          ],
+          "range": 38.0,
+          "role": "jack",
+          "speed": 105.0,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "jack": 0.0,
+        "ranger": 13.6
+      },
+      "hp_loss": 13.6,
+      "ordinary_damage": {
+        "road_cutthroat": 7.19999999999999,
+        "road_scout": 6.40000000000001
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "jack"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 3.76666666666666,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.6,
+          "hp": 198.0,
+          "interval": 0.576,
+          "max_hp": 198.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 79.2,
+          "team": 0
+        },
+        {
+          "damage": 6.0,
+          "hp": 45.0,
+          "interval": 1.0,
+          "max_hp": 45.0,
+          "min_range": 0.0,
+          "position": [
+            400.0,
+            406.0
+          ],
+          "range": 38.0,
+          "role": "jack",
+          "speed": 105.0,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "jack": 0.0,
+        "ranger": 13.6
+      },
+      "hp_loss": 13.6,
+      "ordinary_damage": {
+        "road_cutthroat": 7.19999999999999,
+        "road_scout": 6.40000000000001
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "jack"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 3.76666666666666,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.6,
+          "hp": 198.0,
+          "interval": 0.576,
+          "max_hp": 198.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 79.2,
+          "team": 0
+        },
+        {
+          "damage": 6.0,
+          "hp": 45.0,
+          "interval": 1.0,
+          "max_hp": 45.0,
+          "min_range": 0.0,
+          "position": [
+            400.0,
+            406.0
+          ],
+          "range": 38.0,
+          "role": "jack",
+          "speed": 105.0,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "jack": 25.6,
+        "ranger": 0.0
+      },
+      "hp_loss": 0.0,
+      "ordinary_damage": {
+        "road_scout": 25.6
+      },
+      "ordinary_hits": {
+        "road_scout": 4
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "jack"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 5.41666666666665,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.6,
+          "hp": 198.0,
+          "interval": 0.576,
+          "max_hp": 198.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 79.2,
+          "team": 0
+        },
+        {
+          "damage": 6.0,
+          "hp": 45.0,
+          "interval": 1.0,
+          "max_hp": 45.0,
+          "min_range": 0.0,
+          "position": [
+            400.0,
+            406.0
+          ],
+          "range": 38.0,
+          "role": "jack",
+          "speed": 105.0,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "jack": 25.6,
+        "ranger": 0.0
+      },
+      "hp_loss": 0.0,
+      "ordinary_damage": {
+        "road_scout": 25.6
+      },
+      "ordinary_hits": {
+        "road_scout": 4
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "jack"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 5.41666666666665,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.6,
+          "hp": 198.0,
+          "interval": 0.576,
+          "max_hp": 198.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 79.2,
+          "team": 0
+        },
+        {
+          "damage": 6.0,
+          "hp": 45.0,
+          "interval": 1.0,
+          "max_hp": 45.0,
+          "min_range": 0.0,
+          "position": [
+            400.0,
+            406.0
+          ],
+          "range": 38.0,
+          "role": "jack",
+          "speed": 105.0,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "jack": 25.6,
+        "ranger": 0.0
+      },
+      "hp_loss": 0.0,
+      "ordinary_damage": {
+        "road_scout": 25.6
+      },
+      "ordinary_hits": {
+        "road_scout": 4
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "jack"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 5.41666666666665,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.6,
+          "hp": 198.0,
+          "interval": 0.576,
+          "max_hp": 198.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 79.2,
+          "team": 0
+        },
+        {
+          "damage": 6.0,
+          "hp": 45.0,
+          "interval": 1.0,
+          "max_hp": 45.0,
+          "min_range": 0.0,
+          "position": [
+            400.0,
+            406.0
+          ],
+          "range": 38.0,
+          "role": "jack",
+          "speed": 105.0,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "jack": 25.6,
+        "ranger": 0.0
+      },
+      "hp_loss": 0.0,
+      "ordinary_damage": {
+        "road_scout": 25.6
+      },
+      "ordinary_hits": {
+        "road_scout": 4
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "jack"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 5.41666666666665,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 26.6,
+          "hp": 198.0,
+          "interval": 0.576,
+          "max_hp": 198.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 79.2,
+          "team": 0
+        },
+        {
+          "damage": 6.0,
+          "hp": 45.0,
+          "interval": 1.0,
+          "max_hp": 45.0,
+          "min_range": 0.0,
+          "position": [
+            400.0,
+            406.0
+          ],
+          "range": 38.0,
+          "role": "jack",
+          "speed": 105.0,
+          "team": 0
+        },
+        {
+          "damage": 6.4,
+          "hp": 43.46,
+          "interval": 1.25,
+          "max_hp": 43.46,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 7.2,
+          "hp": 39.36,
+          "interval": 1.05,
+          "max_hp": 39.36,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 8.0,
+          "hp": 49.2,
+          "interval": 1.38,
+          "max_hp": 49.2,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "knight": 36.0,
+        "mage": 0.0,
+        "ranger": 27.0
+      },
+      "hp_loss": 63.0,
+      "ordinary_damage": {
+        "road_cutthroat": 27.0,
+        "road_scout": 16.0
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 3,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 9.85000000000007,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 21.6,
+          "hp": 180.0,
+          "interval": 0.9,
+          "max_hp": 180.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 16.8,
+          "hp": 108.0,
+          "interval": 0.72,
+          "max_hp": 108.0,
+          "min_range": 0.0,
+          "position": [
+            465.0,
+            400.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 28.8,
+          "hp": 96.0,
+          "interval": 1.25,
+          "max_hp": 96.0,
+          "min_range": 0.0,
+          "position": [
+            430.0,
+            365.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 8.0,
+          "hp": 53.0,
+          "interval": 1.25,
+          "max_hp": 53.0,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 48.0,
+          "interval": 1.05,
+          "max_hp": 48.0,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 10.0,
+          "hp": 60.0,
+          "interval": 1.38,
+          "max_hp": 60.0,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "knight": 36.0,
+        "mage": 0.0,
+        "ranger": 27.0
+      },
+      "hp_loss": 63.0,
+      "ordinary_damage": {
+        "road_cutthroat": 27.0,
+        "road_scout": 16.0
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 3,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 9.85000000000007,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 21.6,
+          "hp": 180.0,
+          "interval": 0.9,
+          "max_hp": 180.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 16.8,
+          "hp": 108.0,
+          "interval": 0.72,
+          "max_hp": 108.0,
+          "min_range": 0.0,
+          "position": [
+            465.0,
+            400.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 28.8,
+          "hp": 96.0,
+          "interval": 1.25,
+          "max_hp": 96.0,
+          "min_range": 0.0,
+          "position": [
+            430.0,
+            365.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 8.0,
+          "hp": 53.0,
+          "interval": 1.25,
+          "max_hp": 53.0,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 48.0,
+          "interval": 1.05,
+          "max_hp": 48.0,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 10.0,
+          "hp": 60.0,
+          "interval": 1.38,
+          "max_hp": 60.0,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "knight": 36.0,
+        "mage": 9.0,
+        "ranger": 0.0
+      },
+      "hp_loss": 45.0,
+      "ordinary_damage": {
+        "road_cutthroat": 9.0,
+        "road_scout": 16.0
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 9.71666666666673,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 21.6,
+          "hp": 180.0,
+          "interval": 0.9,
+          "max_hp": 180.0,
+          "min_range": 0.0,
+          "position": [
+            505.0,
+            345.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 16.8,
+          "hp": 108.0,
+          "interval": 0.72,
+          "max_hp": 108.0,
+          "min_range": 0.0,
+          "position": [
+            460.0,
+            390.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 28.8,
+          "hp": 96.0,
+          "interval": 1.25,
+          "max_hp": 96.0,
+          "min_range": 0.0,
+          "position": [
+            265.0,
+            398.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 8.0,
+          "hp": 53.0,
+          "interval": 1.25,
+          "max_hp": 53.0,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 48.0,
+          "interval": 1.05,
+          "max_hp": 48.0,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 10.0,
+          "hp": 60.0,
+          "interval": 1.38,
+          "max_hp": 60.0,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {
+        "1": "mage"
+      },
+      "focuses": 1,
+      "formation": 0,
+      "hero_loss": {
+        "knight": 18.0,
+        "mage": 9.0,
+        "ranger": 0.0
+      },
+      "hp_loss": 27.0,
+      "ordinary_damage": {
+        "road_cutthroat": 9.0,
+        "road_scout": 8.0
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 1,
+      "releases": 1,
+      "seconds": 7.29999999999998,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 21.6,
+          "hp": 180.0,
+          "interval": 0.9,
+          "max_hp": 180.0,
+          "min_range": 0.0,
+          "position": [
+            505.0,
+            345.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 16.8,
+          "hp": 108.0,
+          "interval": 0.72,
+          "max_hp": 108.0,
+          "min_range": 0.0,
+          "position": [
+            460.0,
+            390.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 28.8,
+          "hp": 96.0,
+          "interval": 1.25,
+          "max_hp": 96.0,
+          "min_range": 0.0,
+          "position": [
+            265.0,
+            398.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 8.0,
+          "hp": 53.0,
+          "interval": 1.25,
+          "max_hp": 53.0,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 48.0,
+          "interval": 1.05,
+          "max_hp": 48.0,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 10.0,
+          "hp": 60.0,
+          "interval": 1.38,
+          "max_hp": 60.0,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "knight": 19.0,
+        "mage": 16.0,
+        "ranger": 0.0
+      },
+      "hp_loss": 35.0,
+      "ordinary_damage": {
+        "road_cutthroat": 9.0,
+        "road_scout": 16.0
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 9.41666666666671,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 21.6,
+          "hp": 180.0,
+          "interval": 0.9,
+          "max_hp": 180.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 16.8,
+          "hp": 108.0,
+          "interval": 0.72,
+          "max_hp": 108.0,
+          "min_range": 0.0,
+          "position": [
+            465.0,
+            400.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 28.8,
+          "hp": 96.0,
+          "interval": 1.25,
+          "max_hp": 96.0,
+          "min_range": 0.0,
+          "position": [
+            430.0,
+            365.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 8.0,
+          "hp": 53.0,
+          "interval": 1.25,
+          "max_hp": 53.0,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 48.0,
+          "interval": 1.05,
+          "max_hp": 48.0,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 10.0,
+          "hp": 60.0,
+          "interval": 1.38,
+          "max_hp": 60.0,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "knight": 19.0,
+        "mage": 16.0,
+        "ranger": 0.0
+      },
+      "hp_loss": 35.0,
+      "ordinary_damage": {
+        "road_cutthroat": 9.0,
+        "road_scout": 16.0
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 9.41666666666671,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 21.6,
+          "hp": 180.0,
+          "interval": 0.9,
+          "max_hp": 180.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 16.8,
+          "hp": 108.0,
+          "interval": 0.72,
+          "max_hp": 108.0,
+          "min_range": 0.0,
+          "position": [
+            465.0,
+            400.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 28.8,
+          "hp": 96.0,
+          "interval": 1.25,
+          "max_hp": 96.0,
+          "min_range": 0.0,
+          "position": [
+            430.0,
+            365.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 8.0,
+          "hp": 53.0,
+          "interval": 1.25,
+          "max_hp": 53.0,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 48.0,
+          "interval": 1.05,
+          "max_hp": 48.0,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 10.0,
+          "hp": 60.0,
+          "interval": 1.38,
+          "max_hp": 60.0,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "knight": 19.0,
+        "mage": 8.0,
+        "ranger": 0.0
+      },
+      "hp_loss": 27.0,
+      "ordinary_damage": {
+        "road_cutthroat": 9.0,
+        "road_scout": 8.0
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 6.76666666666665,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 21.6,
+          "hp": 180.0,
+          "interval": 0.9,
+          "max_hp": 180.0,
+          "min_range": 0.0,
+          "position": [
+            505.0,
+            345.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 16.8,
+          "hp": 108.0,
+          "interval": 0.72,
+          "max_hp": 108.0,
+          "min_range": 0.0,
+          "position": [
+            460.0,
+            390.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 28.8,
+          "hp": 96.0,
+          "interval": 1.25,
+          "max_hp": 96.0,
+          "min_range": 0.0,
+          "position": [
+            265.0,
+            398.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 8.0,
+          "hp": 53.0,
+          "interval": 1.25,
+          "max_hp": 53.0,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 48.0,
+          "interval": 1.05,
+          "max_hp": 48.0,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 10.0,
+          "hp": 60.0,
+          "interval": 1.38,
+          "max_hp": 60.0,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {
+        "1": "mage"
+      },
+      "focuses": 1,
+      "formation": 1,
+      "hero_loss": {
+        "knight": 19.0,
+        "mage": 8.0,
+        "ranger": 0.0
+      },
+      "hp_loss": 27.0,
+      "ordinary_damage": {
+        "road_cutthroat": 9.0,
+        "road_scout": 8.0
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 1,
+      "seconds": 6.76666666666665,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 21.6,
+          "hp": 180.0,
+          "interval": 0.9,
+          "max_hp": 180.0,
+          "min_range": 0.0,
+          "position": [
+            505.0,
+            345.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 16.8,
+          "hp": 108.0,
+          "interval": 0.72,
+          "max_hp": 108.0,
+          "min_range": 0.0,
+          "position": [
+            460.0,
+            390.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 28.8,
+          "hp": 96.0,
+          "interval": 1.25,
+          "max_hp": 96.0,
+          "min_range": 0.0,
+          "position": [
+            265.0,
+            398.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 8.0,
+          "hp": 53.0,
+          "interval": 1.25,
+          "max_hp": 53.0,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 48.0,
+          "interval": 1.05,
+          "max_hp": 48.0,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 10.0,
+          "hp": 60.0,
+          "interval": 1.38,
+          "max_hp": 60.0,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "jack": 0.0,
+        "knight": 0.0,
+        "mage": 9.0,
+        "ranger": 16.0
+      },
+      "hp_loss": 25.0,
+      "ordinary_damage": {
+        "road_cutthroat": 9.0,
+        "road_scout": 16.0
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 3.41666666666666,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 16.8,
+          "hp": 108.0,
+          "interval": 0.72,
+          "max_hp": 108.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 21.6,
+          "hp": 180.0,
+          "interval": 0.9,
+          "max_hp": 180.0,
+          "min_range": 0.0,
+          "position": [
+            465.0,
+            400.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 28.8,
+          "hp": 96.0,
+          "interval": 1.25,
+          "max_hp": 96.0,
+          "min_range": 0.0,
+          "position": [
+            430.0,
+            365.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 6.0,
+          "hp": 45.0,
+          "interval": 1.0,
+          "max_hp": 45.0,
+          "min_range": 0.0,
+          "position": [
+            432.0,
+            334.0
+          ],
+          "range": 38.0,
+          "role": "jack",
+          "speed": 105.0,
+          "team": 0
+        },
+        {
+          "damage": 8.0,
+          "hp": 53.0,
+          "interval": 1.25,
+          "max_hp": 53.0,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 48.0,
+          "interval": 1.05,
+          "max_hp": 48.0,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 10.0,
+          "hp": 60.0,
+          "interval": 1.38,
+          "max_hp": 60.0,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "jack": 0.0,
+        "knight": 0.0,
+        "mage": 9.0,
+        "ranger": 16.0
+      },
+      "hp_loss": 25.0,
+      "ordinary_damage": {
+        "road_cutthroat": 9.0,
+        "road_scout": 16.0
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 3.41666666666666,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 16.8,
+          "hp": 108.0,
+          "interval": 0.72,
+          "max_hp": 108.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 21.6,
+          "hp": 180.0,
+          "interval": 0.9,
+          "max_hp": 180.0,
+          "min_range": 0.0,
+          "position": [
+            465.0,
+            400.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 28.8,
+          "hp": 96.0,
+          "interval": 1.25,
+          "max_hp": 96.0,
+          "min_range": 0.0,
+          "position": [
+            430.0,
+            365.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 6.0,
+          "hp": 45.0,
+          "interval": 1.0,
+          "max_hp": 45.0,
+          "min_range": 0.0,
+          "position": [
+            432.0,
+            334.0
+          ],
+          "range": 38.0,
+          "role": "jack",
+          "speed": 105.0,
+          "team": 0
+        },
+        {
+          "damage": 8.0,
+          "hp": 53.0,
+          "interval": 1.25,
+          "max_hp": 53.0,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 48.0,
+          "interval": 1.05,
+          "max_hp": 48.0,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 10.0,
+          "hp": 60.0,
+          "interval": 1.38,
+          "max_hp": 60.0,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 0,
+      "hero_loss": {
+        "jack": 0.0,
+        "knight": 0.0,
+        "mage": 9.0,
+        "ranger": 26.0
+      },
+      "hp_loss": 35.0,
+      "ordinary_damage": {
+        "road_cutthroat": 9.0,
+        "road_scout": 16.0
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 2
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 3.19999999999999,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 16.8,
+          "hp": 108.0,
+          "interval": 0.72,
+          "max_hp": 108.0,
+          "min_range": 0.0,
+          "position": [
+            505.0,
+            345.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 21.6,
+          "hp": 180.0,
+          "interval": 0.9,
+          "max_hp": 180.0,
+          "min_range": 0.0,
+          "position": [
+            460.0,
+            390.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 28.8,
+          "hp": 96.0,
+          "interval": 1.25,
+          "max_hp": 96.0,
+          "min_range": 0.0,
+          "position": [
+            265.0,
+            398.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 6.0,
+          "hp": 45.0,
+          "interval": 1.0,
+          "max_hp": 45.0,
+          "min_range": 0.0,
+          "position": [
+            432.0,
+            334.0
+          ],
+          "range": 38.0,
+          "role": "jack",
+          "speed": 105.0,
+          "team": 0
+        },
+        {
+          "damage": 8.0,
+          "hp": 53.0,
+          "interval": 1.25,
+          "max_hp": 53.0,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 48.0,
+          "interval": 1.05,
+          "max_hp": 48.0,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 10.0,
+          "hp": 60.0,
+          "interval": 1.38,
+          "max_hp": 60.0,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {
+        "road_cutthroat": 9.0
+      },
+      "focus_hits": {
+        "road_cutthroat": 1
+      },
+      "focus_targets": {
+        "1": "mage"
+      },
+      "focuses": 1,
+      "formation": 0,
+      "hero_loss": {
+        "jack": 0.0,
+        "knight": 0.0,
+        "mage": 9.0,
+        "ranger": 18.0
+      },
+      "hp_loss": 27.0,
+      "ordinary_damage": {
+        "road_cutthroat": 9.0,
+        "road_scout": 8.0
+      },
+      "ordinary_hits": {
+        "road_cutthroat": 1,
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 1,
+      "releases": 1,
+      "seconds": 3.13333333333333,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 16.8,
+          "hp": 108.0,
+          "interval": 0.72,
+          "max_hp": 108.0,
+          "min_range": 0.0,
+          "position": [
+            505.0,
+            345.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 21.6,
+          "hp": 180.0,
+          "interval": 0.9,
+          "max_hp": 180.0,
+          "min_range": 0.0,
+          "position": [
+            460.0,
+            390.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 28.8,
+          "hp": 96.0,
+          "interval": 1.25,
+          "max_hp": 96.0,
+          "min_range": 0.0,
+          "position": [
+            265.0,
+            398.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 6.0,
+          "hp": 45.0,
+          "interval": 1.0,
+          "max_hp": 45.0,
+          "min_range": 0.0,
+          "position": [
+            432.0,
+            334.0
+          ],
+          "range": 38.0,
+          "role": "jack",
+          "speed": 105.0,
+          "team": 0
+        },
+        {
+          "damage": 8.0,
+          "hp": 53.0,
+          "interval": 1.25,
+          "max_hp": 53.0,
+          "min_range": 75.0,
+          "position": [
+            685.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 48.0,
+          "interval": 1.05,
+          "max_hp": 48.0,
+          "min_range": 0.0,
+          "position": [
+            140.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 10.0,
+          "hp": 60.0,
+          "interval": 1.38,
+          "max_hp": 60.0,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "jack": 0.0,
+        "knight": 0.0,
+        "mage": 24.0,
+        "ranger": 0.0
+      },
+      "hp_loss": 24.0,
+      "ordinary_damage": {
+        "road_scout": 24.0
+      },
+      "ordinary_hits": {
+        "road_scout": 3
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 4.36666666666666,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 16.8,
+          "hp": 108.0,
+          "interval": 0.72,
+          "max_hp": 108.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 21.6,
+          "hp": 180.0,
+          "interval": 0.9,
+          "max_hp": 180.0,
+          "min_range": 0.0,
+          "position": [
+            465.0,
+            400.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 28.8,
+          "hp": 96.0,
+          "interval": 1.25,
+          "max_hp": 96.0,
+          "min_range": 0.0,
+          "position": [
+            430.0,
+            365.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 6.0,
+          "hp": 45.0,
+          "interval": 1.0,
+          "max_hp": 45.0,
+          "min_range": 0.0,
+          "position": [
+            432.0,
+            334.0
+          ],
+          "range": 38.0,
+          "role": "jack",
+          "speed": 105.0,
+          "team": 0
+        },
+        {
+          "damage": 8.0,
+          "hp": 53.0,
+          "interval": 1.25,
+          "max_hp": 53.0,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 48.0,
+          "interval": 1.05,
+          "max_hp": 48.0,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 10.0,
+          "hp": 60.0,
+          "interval": 1.38,
+          "max_hp": 60.0,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "jack": 0.0,
+        "knight": 0.0,
+        "mage": 24.0,
+        "ranger": 0.0
+      },
+      "hp_loss": 24.0,
+      "ordinary_damage": {
+        "road_scout": 24.0
+      },
+      "ordinary_hits": {
+        "road_scout": 3
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "packed",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 4.36666666666666,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 16.8,
+          "hp": 108.0,
+          "interval": 0.72,
+          "max_hp": 108.0,
+          "min_range": 0.0,
+          "position": [
+            500.0,
+            365.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 21.6,
+          "hp": 180.0,
+          "interval": 0.9,
+          "max_hp": 180.0,
+          "min_range": 0.0,
+          "position": [
+            465.0,
+            400.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 28.8,
+          "hp": 96.0,
+          "interval": 1.25,
+          "max_hp": 96.0,
+          "min_range": 0.0,
+          "position": [
+            430.0,
+            365.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 6.0,
+          "hp": 45.0,
+          "interval": 1.0,
+          "max_hp": 45.0,
+          "min_range": 0.0,
+          "position": [
+            432.0,
+            334.0
+          ],
+          "range": 38.0,
+          "role": "jack",
+          "speed": 105.0,
+          "team": 0
+        },
+        {
+          "damage": 8.0,
+          "hp": 53.0,
+          "interval": 1.25,
+          "max_hp": 53.0,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 48.0,
+          "interval": 1.05,
+          "max_hp": 48.0,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 10.0,
+          "hp": 60.0,
+          "interval": 1.38,
+          "max_hp": 60.0,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "a",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {},
+      "focuses": 0,
+      "formation": 1,
+      "hero_loss": {
+        "jack": 0.0,
+        "knight": 0.0,
+        "mage": 8.0,
+        "ranger": 0.0
+      },
+      "hp_loss": 8.0,
+      "ordinary_damage": {
+        "road_scout": 8.0
+      },
+      "ordinary_hits": {
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 0,
+      "seconds": 2.91666666666666,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 16.8,
+          "hp": 108.0,
+          "interval": 0.72,
+          "max_hp": 108.0,
+          "min_range": 0.0,
+          "position": [
+            505.0,
+            345.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 21.6,
+          "hp": 180.0,
+          "interval": 0.9,
+          "max_hp": 180.0,
+          "min_range": 0.0,
+          "position": [
+            460.0,
+            390.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 28.8,
+          "hp": 96.0,
+          "interval": 1.25,
+          "max_hp": 96.0,
+          "min_range": 0.0,
+          "position": [
+            265.0,
+            398.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 6.0,
+          "hp": 45.0,
+          "interval": 1.0,
+          "max_hp": 45.0,
+          "min_range": 0.0,
+          "position": [
+            432.0,
+            334.0
+          ],
+          "range": 38.0,
+          "role": "jack",
+          "speed": 105.0,
+          "team": 0
+        },
+        {
+          "damage": 8.0,
+          "hp": 53.0,
+          "interval": 1.25,
+          "max_hp": 53.0,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 48.0,
+          "interval": 1.05,
+          "max_hp": 48.0,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 10.0,
+          "hp": 60.0,
+          "interval": 1.38,
+          "max_hp": 60.0,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "cancellations": 0,
+      "candidate": "b",
+      "focus_damage": {},
+      "focus_hits": {},
+      "focus_targets": {
+        "1": "mage"
+      },
+      "focuses": 1,
+      "formation": 1,
+      "hero_loss": {
+        "jack": 0.0,
+        "knight": 0.0,
+        "mage": 8.0,
+        "ranger": 0.0
+      },
+      "hp_loss": 8.0,
+      "ordinary_damage": {
+        "road_scout": 8.0
+      },
+      "ordinary_hits": {
+        "road_scout": 1
+      },
+      "paired_focuses": 0,
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "spread",
+      "protected_cancels": 0,
+      "redirected_focus_hits": {},
+      "redirects": 0,
+      "releases": 1,
+      "seconds": 2.91666666666666,
+      "seed": 713,
+      "start": [
+        {
+          "damage": 16.8,
+          "hp": 108.0,
+          "interval": 0.72,
+          "max_hp": 108.0,
+          "min_range": 0.0,
+          "position": [
+            505.0,
+            345.0
+          ],
+          "range": 185.0,
+          "role": "ranger",
+          "speed": 72.0,
+          "team": 0
+        },
+        {
+          "damage": 21.6,
+          "hp": 180.0,
+          "interval": 0.9,
+          "max_hp": 180.0,
+          "min_range": 0.0,
+          "position": [
+            460.0,
+            390.0
+          ],
+          "range": 56.0,
+          "role": "knight",
+          "speed": 84.0,
+          "team": 0
+        },
+        {
+          "damage": 28.8,
+          "hp": 96.0,
+          "interval": 1.25,
+          "max_hp": 96.0,
+          "min_range": 0.0,
+          "position": [
+            265.0,
+            398.0
+          ],
+          "range": 155.0,
+          "role": "mage",
+          "speed": 66.0,
+          "team": 0
+        },
+        {
+          "damage": 6.0,
+          "hp": 45.0,
+          "interval": 1.0,
+          "max_hp": 45.0,
+          "min_range": 0.0,
+          "position": [
+            432.0,
+            334.0
+          ],
+          "range": 38.0,
+          "role": "jack",
+          "speed": 105.0,
+          "team": 0
+        },
+        {
+          "damage": 8.0,
+          "hp": 53.0,
+          "interval": 1.25,
+          "max_hp": 53.0,
+          "min_range": 75.0,
+          "position": [
+            140.0,
+            345.709075927734
+          ],
+          "range": 210.0,
+          "role": "road_scout",
+          "speed": 90.0,
+          "team": 1
+        },
+        {
+          "damage": 9.0,
+          "hp": 48.0,
+          "interval": 1.05,
+          "max_hp": 48.0,
+          "min_range": 0.0,
+          "position": [
+            685.0,
+            407.527282714844
+          ],
+          "range": 45.0,
+          "role": "road_cutthroat",
+          "speed": 112.0,
+          "team": 1
+        },
+        {
+          "damage": 10.0,
+          "hp": 60.0,
+          "interval": 1.38,
+          "max_hp": 60.0,
+          "min_range": 55.0,
+          "position": [
+            805.0,
+            375.381805419922
+          ],
+          "range": 96.0,
+          "role": "road_spearman",
+          "speed": 62.0,
+          "team": 1
+        }
+      ],
+      "warnings": 1,
+      "win": true
+    }
+  ]
+}

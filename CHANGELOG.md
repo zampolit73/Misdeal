@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Combat Diversity 1.4 — Abandoned Apple Orchard · 2026-12-06
+
+- Add isolated Act II F6 A/B encounter with three same-act live stand-ins, opposing visible flanks, two mirrored formations, real central deployment markers/drag bounds. B warns and coordinates normal targets on isolated ranged companions, rejoin/source death/interception release; no bonus attack or stats, no solo/solo+Jack penalty.
+- 939/939 local, 64 natural fights across 32 matched pairs, 16 solo/solo+Jack exact matches, six actual redirects and four ordinary marked hits but no natural redirected or paired hit. All wins, balance/pressure open; two rejected earlier configurations documented. Prior 148/148, F6 443; extend dedicated CI. No production, approved art or save changes.
+
 ## Combat Diversity 1.3 · B selection — 2026-12-06
 
 - Owner selected B Artillery Gallery; mark exact selected QA scene and result, preserve A/C, original temporary baseline and all lossless assets. No combat or campaign changes.
