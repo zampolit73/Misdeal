@@ -1,4 +1,9 @@
 # Misdeal — changelog
+## Combat Diversity 2.2 — Last Battery mechanics · 2026-12-07
+
+- Add ordinary A, exact original artillery B and crew-owned C on the exact selected B gallery under F6 `diversity23`. C holds crew during locked warning and impact, resumes native cooldown; no duplicate arrows, no new stats. Preserve old QA routes, campaign and approved art.
+- 2784/2784, 168 natural fights/56 matched triples including actual late Act I builds; 10/10 first-bolt group spread improvements. C reduces total HP loss vs B but worsens Ranger solo Hunt, diagnostic only. 84 historical rows exact, 462 F6 routes, dedicated CI; difficulty/native/production gates open.
+
 ## Combat Diversity 2.1 — Weaver cooperative staging · 2026-12-07
 
 - Add isolated C with reachable locked warning, native-speed physical cleaver staging, partner ownership/cleanup and actual post-catch native linked strike (max one). Original net slow, existing stats and A/B remain; no bonus hits or campaign/save/reward/media change.

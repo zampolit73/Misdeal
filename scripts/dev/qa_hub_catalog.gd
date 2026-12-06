@@ -186,6 +186,16 @@ static func entries() -> Array[Dictionary]:
 			"variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1}],
 			"desc":("Выбранное оформление B. " if spec[0] == "b" else "Альтернативное оформление для сравнения. ")+"Настоящий бой с баллистой, статический фон, только QA. F9 — повтор, F10 — хаб."})
 		used[path] = true
+	# Mechanical comparison, separate from the owner-selected art B.
+	for spec in [["a","A · обычные атаки"],["b","B · исходная баллиста"],["c","C · залп вместо атаки"]]:
+		var path := "res://scenes/dev/combat_diversity_battery_mechanic_" + str(spec[0]) + ".tscn"
+		rows.append({"id":"diversity23:battery_"+str(spec[0]),"act":"I","group":"БОЙ",
+			"title":"ПОСЛЕДНЯЯ БАТАРЕЯ · "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
+			"search":"diversity23 combat diversity last_battery",
+			"variant_label":"Расстановка врага (QA):",
+			"variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1}],
+			"desc":"Механическое сравнение на выбранной артиллерийской галерее B; одинаковые противники и характеристики. Только QA."})
+		used[path] = true
 	# Orchard A/B: genuine ordinary attack targeting, identical roster.
 	for spec in [["a","A · обычные цели"],["b","B · совместная засада"]]:
 		var path := "res://scenes/dev/combat_diversity_orchard_" + str(spec[0]) + ".tscn"

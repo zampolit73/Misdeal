@@ -29,9 +29,12 @@ func _ready() -> void:
 	super._ready()
 	deal_label.text = "АКТ I · QA-МАКЕТ" if pilot_id == "last_battery" else "АКТ II · QA-МАКЕТ"
 	HUD.fit_battle_progress(deal_label)
-	diversity_hazard = STAGED.new() if staged_net else HAZARD.new()
+	diversity_hazard = _create_diversity_hazard()
 	units_layer.add_child(diversity_hazard)
 	diversity_hazard.configure(pilot_id, _get_combat_bounds(), units, linked_net)
+
+func _create_diversity_hazard() -> Node2D:
+	return STAGED.new() if staged_net else HAZARD.new()
 
 func _load_selected_encounter() -> EncounterData:
 	var data := load(PROTOTYPES[pilot_id]) as EncounterData

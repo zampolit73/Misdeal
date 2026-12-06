@@ -100,6 +100,7 @@ func advance(delta: float) -> void:
 				phase = WARN
 				remaining += WARNING_SECONDS
 				warnings += 1
+				_warning_started()
 			WARN:
 				phase = RECOVER
 				remaining += NET_SECONDS if kind == NET else IMPACT_SECONDS
@@ -109,7 +110,18 @@ func advance(delta: float) -> void:
 				_restore_speed()
 				phase = WAIT
 				remaining += REST_SECONDS
+				_recovery_finished()
 	queue_redraw()
+
+# Extension points are no-ops in the legacy pilots.
+func _warning_started() -> void:
+	pass
+
+func _recovery_finished() -> void:
+	pass
+
+func _battery_hit(actor: BattleUnit) -> void:
+	actor.take_damage(source.damage * 1.7, source.visual_role, source.position, source)
 
 func _nearest_hero() -> BattleUnit:
 	var target: BattleUnit
@@ -143,7 +155,7 @@ func _resolve() -> void:
 		hits += 1
 		last_hits += 1
 		if kind == BATTERY:
-			actor.take_damage(source.damage * 1.7, source.visual_role, source.position, source)
+			_battery_hit(actor)
 		else:
 			slowed[actor] = actor.wave_move_speed_multiplier
 			actor.wave_move_speed_multiplier *= NET_FACTOR
