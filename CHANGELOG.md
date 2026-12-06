@@ -1,5 +1,11 @@
 # Misdeal — changelog
 
+## Demo readiness 14.1 — measured Travel authoring trim · 2026-12-06
+
+- Verify prior 14.0 paired export and Smart QA CI, original 31-member artifact digest/CRC and runtime gates.
+- Add E profile D→E: 926.6 → 877.5 MB, −49.1 MB, 5802 retained members exact SHA, 1875 UID bindings and 27 class records unchanged. Only reviewed eight Batch 02 offline source namespaces omitted; live Pilot 01/Batch 03 masters and all source files in Git retained.
+- D/E actual F6 3292/3292 (217 contexts), E original assets 956/956, text 377/377, OGG 15/15, Final Five 59/59, Travel II 7588/7588, natural I 4/4 and II 126/126. Supplemental V5 merchant seven/forge one identical assertion failures; road/relic/ritual functional pass. Record shutdown diagnostics OPEN; eleven tests pass; new CI pending. No runtime/media/rights change or release.
+
 ## Demo readiness 14.0 — measured offline-source trim · 2026-12-06
 
 - Verify failed 13.9 CI artifact and successful Smart QA; exact post-terminal resource warning format misclassified. Add strict terminal log parser preserving OPEN teardown findings, with genuine unexpected errors fatal.

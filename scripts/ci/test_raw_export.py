@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from zipfile import ZipFile
 from audit_raw_export import IMAGES, verify_archive, verify_runtime
-from raw_export_manifest import AUTHORING_PREFIX, TRIMMED, eligible, generate
+from raw_export_manifest import AUTHORING_PREFIX, TRIMMED, TRAVEL_TRIMMED, TRAVEL_PREFIXES, profile_exclusions, eligible, generate
 from check_packed_runtime_log import inspect
 from audit_raw_duplication import analyze
 from compare_trimmed_export import compare
@@ -109,6 +109,69 @@ class RawExportTest(unittest.TestCase):
         save()
         with self.assertRaisesRegex(ValueError, "runtime authoring-source reference"):
             generate(self.root, TRIMMED)
+
+    def test_travel_trim_scope_and_fail_closed_on_new_source(self):
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        src = TRAVEL_PREFIXES[0] + "original_master.png"
+        live = "assets/pixel/travel/batch_02/blood_ledger/layers/base_1280.png"
+        pilot = "assets/pixel/travel/pilot_01/lost_purse/source/original_master.png"
+        batch3 = "assets/pixel/travel/batch_03/stage/master/scene.webp"
+        for path in (src,live,pilot,batch3):
+            self.put(path,b"fixture")
+        def save():
+            subprocess.run(["git","-C",str(self.root),"add","."],check=True)
+            subprocess.run(["git","-C",str(self.root),"-c","user.name=test","-c","user.email=test@example.invalid","commit","-qm","fixture"],check=True)
+        save()
+        original = generate(self.root,TRIMMED)
+        candidate = generate(self.root,TRAVEL_TRIMMED)
+        self.assertEqual(candidate["excluded_authoring_prefixes"],list(profile_exclusions(TRAVEL_TRIMMED)))
+        self.assertEqual({r["path"] for r in original["files"]},{src,live,pilot,batch3})
+        self.assertEqual({r["path"] for r in candidate["files"]},{live,pilot,batch3})
+        self.put("scripts/travel/new.gd",b'const ROOT = "res://assets/pixel/travel/batch_02/"\nvar path = ROOT + "blood_ledger/source/" + "original_master.png"')
+        save()
+        with self.assertRaisesRegex(ValueError,"Travel authoring-source reference"):
+            generate(self.root,TRAVEL_TRIMMED)
+        (self.root/"scripts/travel/new.gd").unlink()
+        self.put(TRAVEL_PREFIXES[0]+"unreviewed.png",b"new")
+        save()
+        with self.assertRaisesRegex(ValueError,"Unreviewed Travel source files"):
+            generate(self.root,TRAVEL_TRIMMED)
+
+    def test_travel_paired_package_rejects_removal_outside_delta(self):
+        src = TRAVEL_PREFIXES[0] + "original_master.png"
+        final_source = AUTHORING_PREFIX + "a.png"
+        live = "assets/pixel/travel/pilot_01/lost_purse/source/original_master.png"
+        def row(path,data):
+            return {"path":path,"reasons":[],**self.record(data)}
+        source = {"source_revision":"fixture","profile":TRIMMED,
+                  "excluded_authoring_prefixes":[AUTHORING_PREFIX],
+                  "files":[row(src,b"source"),row(live,b"live")]}
+        dest = {"source_revision":"fixture","profile":TRAVEL_TRIMMED,
+                "excluded_authoring_prefixes":list(profile_exclusions(TRAVEL_TRIMMED)),
+                "files":[source["files"][1]]}
+        a,b = self.root/"d.zip",self.root/"e.zip"
+        def make(zip_path,keep_source,keep_live=True):
+            with ZipFile(zip_path,"w") as z:
+                z.writestr(".godot/uid_cache.bin",struct.pack("<I",0))
+                z.writestr(".godot/global_script_class_cache.cfg",'list=[{"a": 1}]')
+                if keep_live:
+                    z.writestr(live,b"live")
+                if keep_source:
+                    z.writestr(src,b"source")
+        make(a,True);make(b,False)
+        self.assertEqual(compare(a,b,source,dest)["removed_raw_originals"],1)
+        make(b,False,False)
+        with self.assertRaisesRegex(ValueError,"Unexpected pack delta"):
+            compare(a,b,source,dest)
+        with self.assertRaisesRegex(ValueError,"Bad paired manifest scope"):
+            compare(a,b,source,{**dest,"excluded_authoring_prefixes":[final_source]})
+
+    def test_travel_batch02_gate_requires_all_contexts(self):
+        terminal = "TRAVEL_BATCH02_PACK_RESULT 3292 3292 0 cases=217"
+        self.assertEqual(inspect(terminal,"travel_batch02")["functional_gate"],"PASS")
+        for invalid in (terminal.replace("217","216"),terminal.replace("3292 3292","3292 3291"),terminal+"\nERROR: missing texture",terminal+"\n"+terminal):
+            with self.assertRaises(ValueError):
+                inspect(invalid,"travel_batch02")
 
     def test_exact_terminal_diagnostics_not_runtime_error_allowlist(self):
         terminal = "ACT II natural campaign: 126/126 checks; 0 failures"

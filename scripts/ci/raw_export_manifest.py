@@ -9,6 +9,22 @@ import subprocess
 
 CONSERVATIVE = "conservative"
 TRIMMED = "trimmed-final-five"
+TRAVEL_TRIMMED = "trimmed-travel-02"
+PROFILES = (CONSERVATIVE, TRIMMED, TRAVEL_TRIMMED)
+BATCH02_ROOT = "assets/pixel/travel/batch_02/"
+BATCH02_IDS = ("blood_ledger", "broken_crown", "candle_seller", "curse_forge",
+               "debtor_bones", "rattling_bridge", "wizard_tithe")
+TRAVEL_PREFIXES = tuple(BATCH02_ROOT + event + "/source/" for event in BATCH02_IDS) + (
+    BATCH02_ROOT + "broken_crown/small_props/source/",)
+TRAVEL_REFERENCERS = {
+    "scripts/dev/pack_crown_small_props.gd",
+    BATCH02_ROOT + "provenance.json",
+    BATCH02_ROOT + "broken_crown/small_props/provenance.json",
+}
+TRAVEL_SOURCE_PNGS = tuple(prefix + "original_master.png" for prefix in TRAVEL_PREFIXES[:-1]) + tuple(
+    TRAVEL_PREFIXES[-1] + name + ".png" for name in ("approved_master", "break_edit", "melt_edit", "wear_edit"))
+TRAVEL_SOURCE_FILES = set(TRAVEL_SOURCE_PNGS) | {p + ".import" for p in TRAVEL_SOURCE_PNGS} | {
+    TRAVEL_PREFIXES[-1] + "prompts.json"}
 AUTHORING_PREFIX = "assets/pixel/events/final_five/sources/"
 AUTHORING_REFERENCERS = {
     "scripts/dev/pack_final_five_assets.gd",
@@ -103,23 +119,41 @@ def select(root, tree):
                 add(p, "literal in Travel motion manifest " + path)
     return reasons, missing_literals
 
-def authoring_exclusion(root, tree, profile):
+def profile_exclusions(profile):
     if profile == CONSERVATIVE:
         return ()
-    if profile != TRIMMED:
-        raise ValueError(f"Unknown internal export profile {profile}")
+    if profile == TRIMMED:
+        return (AUTHORING_PREFIX,)
+    if profile == TRAVEL_TRIMMED:
+        return (AUTHORING_PREFIX,) + TRAVEL_PREFIXES
+    raise ValueError(f"Unknown internal export profile {profile}")
+
+def authoring_exclusion(root, tree, profile):
+    exclusions = profile_exclusions(profile)
+    if not exclusions:
+        return ()
+    if profile == TRAVEL_TRIMMED:
+        unexpected = {p for p in tree if p.startswith(TRAVEL_PREFIXES)} - TRAVEL_SOURCE_FILES
+        if unexpected:
+            raise ValueError(f"Unreviewed Travel source files: {sorted(unexpected)}")
     # Fail on new positive references, including obvious composed family paths.
     # This is a deliberately narrow reviewed namespace, not a general proof of
     # reachability. Packed event fixtures still exercise actual loaders.
     for p in tree:
-        if (p in AUTHORING_REFERENCERS or p.startswith(("scripts/ci/", AUTHORING_PREFIX,
+        if (p.startswith(("scripts/ci/", *exclusions,
               "assets/source_archive/")) or not p.startswith(("scripts/", "scenes/", "resources/", "assets/", "addons/"))
               or PurePosixPath(p).suffix.lower() not in (".gd", ".tscn", ".tres", ".json", ".ps1")):
             continue
         code = (root / p).read_text(encoding="utf-8").replace("\\", "/").lower()
-        if "final_five/sources/" in code or ("final_five" in code and re.search(r"(?<![a-z0-9_])sources/", code)):
+        if p not in AUTHORING_REFERENCERS and ("final_five/sources/" in code or ("final_five" in code and re.search(r"(?<![a-z0-9_])sources/", code))):
             raise ValueError(f"New possible runtime authoring-source reference: {p}")
-    return (AUTHORING_PREFIX,)
+        if profile == TRAVEL_TRIMMED and p not in TRAVEL_REFERENCERS:
+            batch_context = (any(token in code for token in ("batch_02", "batch02", "small_props"))
+                             or p.startswith((BATCH02_ROOT, "resources/travel/batch_02/")))
+            if (any(prefix in code for prefix in TRAVEL_PREFIXES) or
+                    (batch_context and re.search(r"(?<![a-z0-9_])source/|original_master\.png|approved_master\.png|provenance\.json", code))):
+                raise ValueError(f"New possible runtime Travel authoring-source reference: {p}")
+    return exclusions
 
 def generate(root, profile=CONSERVATIVE):
     tree = get_tree(root)
@@ -142,13 +176,15 @@ def generate(root, profile=CONSERVATIVE):
         result["excluded_authoring_prefixes"] = list(exclusions)
         result["excluded_tracked_paths"] = sorted(p for p in tree if p.startswith(exclusions))
         result["scope"] += " Reviewed Final Five offline PNG masters/prompts omitted only in this diagnostic; runtime WebP assets retained."
+        if profile == TRAVEL_TRIMMED:
+            result["scope"] += " Reviewed Travel Batch 02 offline masters/edits/prompts omitted; retained stage layers, Pilot 01 and Batch 03 masters."
     return result
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
-    p.add_argument("--profile",choices=(CONSERVATIVE, TRIMMED),default=CONSERVATIVE)
+    p.add_argument("--profile",choices=PROFILES,default=CONSERVATIVE)
     args=p.parse_args()
     data=generate(args.root.resolve(),args.profile)
     args.output.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")

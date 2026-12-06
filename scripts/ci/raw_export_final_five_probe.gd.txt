@@ -27,10 +27,10 @@ func _run() -> void:
 	var state: Node = root.get_node("RunState")
 	# Source masters are authoring-only; never mounted in the trimmed pack.
 	var profile := OS.get_cmdline_user_args()
-	if profile.size() != 1 or profile[0] not in ["conservative", "trimmed-final-five"]:
+	if profile.size() != 1 or profile[0] not in ["conservative", "trimmed-final-five", "trimmed-travel-02"]:
 		quit(2)
 		return
-	if profile[0] == "trimmed-final-five":
+	if profile[0] != "conservative":
 		# Check every omitted source via the packed tree's actual source path rules.
 		var args := [
 			"sources/banner_seamstress/option_1.png",

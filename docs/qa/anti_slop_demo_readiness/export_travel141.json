@@ -1,0 +1,1554 @@
+{
+  "schema": "misdeal-demo-export-travel-14.1-v1",
+  "date": "2026-12-06",
+  "source_revision": "56c2f531b40decbe8faf0ed3e8fba945a2b30e03",
+  "engine": "Godot 4.7.2.stable.official.ed1daf0bf",
+  "prior_ci": {
+    "raw_export_run_id": 47634043374,
+    "smart_qa_run_id": 47634043325,
+    "conclusions": [
+      "success",
+      "success"
+    ],
+    "artifact_id": 15981037355,
+    "artifact_sha256": "8cd9d286165199908554aaafa04919ab21fee47f7311123b270d40b7d152c47d",
+    "published_sha256_matches": true,
+    "archive_crc_pass": true,
+    "member_sha256": {
+      "act1-gate.json": "5216d0b6190edd04b22037251d092c0b8dc59db1aacc8974431eb78bd5af0b45",
+      "act2-gate.json": "30f270640f97fa226af71e732fea981a5215091732fcec002e427fab8e7b5c44",
+      "act1-packed.log": "ec94776a44f2a2833fbc30d9b63092ceb57a00f680d9ebb722a9c0091a31089d",
+      "act2-packed.log": "396805f053803903c8494c2a8cc9c69bb5267b1d050897081a47cb52abb57aa1",
+      "conservative-duplication-summary.log": "2b85a113ab05a7176d9973b3716780fab732d290c3a10dcf88a86f140c9449f1",
+      "conservative-duplication.json": "c71d8ab8341f7872eaa49c43894cb960c384fb80c154de6172703e6654f12f6c",
+      "conservative-export.log": "b5afeac8084f56f287a09736f5c20537b90f8b83bfa2cecd94f2990b55e4557e",
+      "conservative-manifest.json": "220096e9d9adbb1d5af2f0c35733e1c273e46c1dba65d81c26af0899315cdf40",
+      "conservative-presets.txt": "fc6f445f0b7f94c4209557bff0ad047303c0a42e95815c19cfe1c7918b12ff96",
+      "conservative-raw-audit.json": "52a2501d2fe2fc3ad99875cac47375c681e68e61d94a088b4b1491aef2fa7416",
+      "conservative-raw-gate.json": "d316b0ae5f61bff36b28c20249283522ad92655a4b0c8e2d0ded6419c492699c",
+      "conservative-raw-runtime.log": "4a474d3bed737a7a7f43569d0c78e1b2e3947a51e93b988ea29f850054255c71",
+      "conservative-summary.log": "7f2027133d799069cf94e9ccba1a989d203d0e9e2b1843548f71e907d2d9154d",
+      "duplication-summary.log": "99432a6e5f8796a72ba12cd989f47bf1e10cb79d734878e5b0f54833e02288d0",
+      "duplication.json": "613a8a4d3241f45610b3da866286c26b5626182734849ecc7313607c0faef603",
+      "export.log": "08715017466d4c5e8181312ae4e1b5f78650c8ac4809aeb549915ee08bde70e4",
+      "final-five-gate.json": "7bc1c3fd53b6c0a30b3e20ad8664090cc5a219024b05e420ece4dc787b7bc57b",
+      "final-five-packed.log": "01651380f5579b2c6e510a7ef15940db9022c453fc4603a517fa17fa4b8c989c",
+      "presets.txt": "f3a21dba598735589893cf4c3520461934196fe8f01a1170cf3225e0151e9a91",
+      "import.log": "51e362428890e6c3a3555286e56e8e65c38f7490b90475510e90b14acb98257c",
+      "godot-version.txt": "edff16c1721dd4ae989cadf29a01f574ae8d51b118221f664725bd6980bbba5d",
+      "raw-audit.json": "fb21fa9ba13fe1b474d70d808f4c05f6116d4df76a9df6fdaedc7d1df227dff2",
+      "raw-manifest.json": "fa35bc9cf10f4b78f894de817d1a90532e8ac5ea2d2b92ebcb39170549ba0b57",
+      "raw-gate.json": "cc455f7b7f2cf3d7733ae28352fc6fdff87a7424acc644da63a39f4915434d54",
+      "raw-runtime.log": "067860532e5f12091811b81f7cc80978f745aaad6230b1bde80812cb93d0d36a",
+      "revision.txt": "b5b37c087adefa3ef178863520b1de86911819717046a9bc9eaa56fae38ef9e4",
+      "summary.log": "af4ab51a369a6e6533816f5adf5e34ae13e04d7183c059e2f7b06819fd3aa1bd",
+      "travel-gate.json": "d946b4b61b78a8d868e22a3e45da65953f1b3a302c74861b6da1cf4fe57ebebe",
+      "travel-packed.log": "b56efacd050c436d910c06272fe0a4560519369e3d513caaf011cc8522e0ef84",
+      "trimmed-comparison.json": "f93aa5028609d69185b8c39f6c167fdf0a45eb656e7e1c0ae2c6c253f9e92bc9",
+      "trimmed-comparison.log": "c6c3e8f71635a24c0f47ac17410b8e131d6799e2ded69ba8946783a681adeefd"
+    },
+    "comparison": {
+      "schema": "misdeal-internal-trimmed-export-comparison-v1",
+      "source_revision": "56c2f531b40decbe8faf0ed3e8fba945a2b30e03",
+      "baseline": {
+        "archive_sha256": "5b6a626a36b5ca17ded57697f33af46b2459c2f941fb6158099b55708726f482",
+        "bytes": 1106120443,
+        "members": 5960
+      },
+      "candidate": {
+        "archive_sha256": "bba2d8695bcb4f8d63e37206f9f8d4dd321c3eeeedd4d5496b9d67482fe3ece9",
+        "bytes": 926622733,
+        "members": 5838
+      },
+      "bytes_saved": 179497710,
+      "removed_members": [
+        ".godot/imported/approved_source.png-0c9fad295d042ab9bebf31d55bcd1902.ctex",
+        ".godot/imported/approved_source.png-1f8a85f29633b3ad8eb735261818ad8f.ctex",
+        ".godot/imported/approved_source.png-2b24d6cfc2f1e00dda7cb44c28f9b9ee.ctex",
+        ".godot/imported/approved_source.png-f09aac5e2d130faf77820cbbb1bcfd91.ctex",
+        ".godot/imported/approved_source.png-f748077e9cb58f2a08dca67c0261dfda.ctex",
+        ".godot/imported/bandages.png-f945bd1e328c8ba884a7f0b4a08f59cd.ctex",
+        ".godot/imported/fair.png-728216876a2c9206e252cb0e31b7068d.ctex",
+        ".godot/imported/hobnails.png-7029f2399bd74ca7197069f56038bed6.ctex",
+        ".godot/imported/option_1.png-151bb63a84024bcf1dd67fb45c59aa35.ctex",
+        ".godot/imported/option_1.png-382292d51f6232859207741bca7ab465.ctex",
+        ".godot/imported/option_1.png-56fb73382b43803d98af8fee8ac18fac.ctex",
+        ".godot/imported/option_1.png-a45c3621cef734f297c95d3d0bd73211.ctex",
+        ".godot/imported/option_1.png-d92480d1e69dd7eb53fcfce8b059d175.ctex",
+        ".godot/imported/option_2.png-2984ccfc6411fa2607d70d40d29df7e0.ctex",
+        ".godot/imported/option_2.png-bb0291dfbcb68eb09e99ecfbe598aa33.ctex",
+        ".godot/imported/option_2.png-d87c7deb3ca2d57db818b9589c1573c6.ctex",
+        ".godot/imported/option_2.png-e1e8649a181c410e540467f8e34eb91f.ctex",
+        ".godot/imported/option_2.png-f60cb70744b01b713427214f9601bb65.ctex",
+        ".godot/imported/option_3.png-6f0971e3256f2ee5f1f210cedd052a2a.ctex",
+        ".godot/imported/option_3.png-876b11480056186d62d06ea3f6e7d6d6.ctex",
+        ".godot/imported/option_3.png-8914823a8e00a86a68bfc390e2f53655.ctex",
+        ".godot/imported/option_3.png-8e22db713343b4f263ca6150828a2ddc.ctex",
+        ".godot/imported/option_3.png-99c53d12acb1c2306680f84781175c9f.ctex",
+        ".godot/imported/passed.png-4ba013db624e1f5ff00949717bee3e06.ctex",
+        ".godot/imported/passed.png-57927ce368141d686ca3a988426b7072.ctex",
+        ".godot/imported/passed.png-ac658aa045ffe1e42e6471bec1eab05d.ctex",
+        ".godot/imported/passed.png-e885da3a31e7cb838c74a60fea3cfd58.ctex",
+        ".godot/imported/passed.png-ec9310232f0b75ad6ea072fcb88cd33c.ctex",
+        ".godot/imported/read.png-6afd920bcddd9add3ec97fb7e324088e.ctex",
+        ".godot/imported/release.png-8a00e771163ac9448cd80787fd0e6e58.ctex",
+        ".godot/imported/repair.png-0a47af9b40b7f4ff17bb096f9e63c2d0.ctex",
+        ".godot/imported/salvage.png-a5a3ce0e7406162944657bbe2ae01ca4.ctex",
+        ".godot/imported/silence.png-b668c157824a85758e55439cfc7fd002.ctex",
+        ".godot/imported/source.png-0e30afc4e4a4855997b81c792de9deb6.ctex",
+        ".godot/imported/source.png-bd79e6da6c2c2c83ebf1731230a84900.ctex",
+        ".godot/imported/source.png-d114b88cb9dfe1d28c04aae11488e40f.ctex",
+        ".godot/imported/source.png-dfbc8fa05b54e86eca87075723a37458.ctex",
+        ".godot/imported/source.png-eb9079afd5f7a56afe99297a6a0ab85a.ctex",
+        ".godot/imported/standard.png-b5ae05bba3bc92de8087635d01042650.ctex",
+        ".godot/imported/truth.png-c874c1f9f94bec792dc1d2aa20484408.ctex",
+        "assets/pixel/events/final_five/sources/banner_seamstress/option_1.png",
+        "assets/pixel/events/final_five/sources/banner_seamstress/option_1.png.import",
+        "assets/pixel/events/final_five/sources/banner_seamstress/option_2.png",
+        "assets/pixel/events/final_five/sources/banner_seamstress/option_2.png.import",
+        "assets/pixel/events/final_five/sources/banner_seamstress/option_3.png",
+        "assets/pixel/events/final_five/sources/banner_seamstress/option_3.png.import",
+        "assets/pixel/events/final_five/sources/borrowed_boots/option_1.png",
+        "assets/pixel/events/final_five/sources/borrowed_boots/option_1.png.import",
+        "assets/pixel/events/final_five/sources/borrowed_boots/option_2.png",
+        "assets/pixel/events/final_five/sources/borrowed_boots/option_2.png.import",
+        "assets/pixel/events/final_five/sources/borrowed_boots/option_3.png",
+        "assets/pixel/events/final_five/sources/borrowed_boots/option_3.png.import",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/banner_seamstress/bandages.png",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/banner_seamstress/bandages.png.import",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/banner_seamstress/passed.png",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/banner_seamstress/passed.png.import",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/banner_seamstress/standard.png",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/banner_seamstress/standard.png.import",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/borrowed_boots/hobnails.png",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/borrowed_boots/hobnails.png.import",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/borrowed_boots/passed.png",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/borrowed_boots/passed.png.import",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/borrowed_boots/repair.png",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/borrowed_boots/repair.png.import",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/false_weights/fair.png",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/false_weights/fair.png.import",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/false_weights/passed.png",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/false_weights/passed.png.import",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/false_weights/silence.png",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/false_weights/silence.png.import",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/last_signal/passed.png",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/last_signal/passed.png.import",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/last_signal/salvage.png",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/last_signal/salvage.png.import",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/last_signal/truth.png",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/last_signal/truth.png.import",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/prompts.json",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/unsent_letters/passed.png",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/unsent_letters/passed.png.import",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/unsent_letters/read.png",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/unsent_letters/read.png.import",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/unsent_letters/release.png",
+        "assets/pixel/events/final_five/sources/choice_actions_v1/unsent_letters/release.png.import",
+        "assets/pixel/events/final_five/sources/echo_siege_approved/banner_seamstress/approved_source.png",
+        "assets/pixel/events/final_five/sources/echo_siege_approved/banner_seamstress/approved_source.png.import",
+        "assets/pixel/events/final_five/sources/echo_siege_approved/borrowed_boots/approved_source.png",
+        "assets/pixel/events/final_five/sources/echo_siege_approved/borrowed_boots/approved_source.png.import",
+        "assets/pixel/events/final_five/sources/echo_siege_approved/false_weights/approved_source.png",
+        "assets/pixel/events/final_five/sources/echo_siege_approved/false_weights/approved_source.png.import",
+        "assets/pixel/events/final_five/sources/echo_siege_approved/last_signal/approved_source.png",
+        "assets/pixel/events/final_five/sources/echo_siege_approved/last_signal/approved_source.png.import",
+        "assets/pixel/events/final_five/sources/echo_siege_approved/unsent_letters/approved_source.png",
+        "assets/pixel/events/final_five/sources/echo_siege_approved/unsent_letters/approved_source.png.import",
+        "assets/pixel/events/final_five/sources/event_choice_v1/banner_seamstress/source.png",
+        "assets/pixel/events/final_five/sources/event_choice_v1/banner_seamstress/source.png.import",
+        "assets/pixel/events/final_five/sources/event_choice_v1/borrowed_boots/source.png",
+        "assets/pixel/events/final_five/sources/event_choice_v1/borrowed_boots/source.png.import",
+        "assets/pixel/events/final_five/sources/event_choice_v1/false_weights/source.png",
+        "assets/pixel/events/final_five/sources/event_choice_v1/false_weights/source.png.import",
+        "assets/pixel/events/final_five/sources/event_choice_v1/last_signal/source.png",
+        "assets/pixel/events/final_five/sources/event_choice_v1/last_signal/source.png.import",
+        "assets/pixel/events/final_five/sources/event_choice_v1/prompts.json",
+        "assets/pixel/events/final_five/sources/event_choice_v1/unsent_letters/source.png",
+        "assets/pixel/events/final_five/sources/event_choice_v1/unsent_letters/source.png.import",
+        "assets/pixel/events/final_five/sources/false_weights/option_1.png",
+        "assets/pixel/events/final_five/sources/false_weights/option_1.png.import",
+        "assets/pixel/events/final_five/sources/false_weights/option_2.png",
+        "assets/pixel/events/final_five/sources/false_weights/option_2.png.import",
+        "assets/pixel/events/final_five/sources/false_weights/option_3.png",
+        "assets/pixel/events/final_five/sources/false_weights/option_3.png.import",
+        "assets/pixel/events/final_five/sources/last_signal/option_1.png",
+        "assets/pixel/events/final_five/sources/last_signal/option_1.png.import",
+        "assets/pixel/events/final_five/sources/last_signal/option_2.png",
+        "assets/pixel/events/final_five/sources/last_signal/option_2.png.import",
+        "assets/pixel/events/final_five/sources/last_signal/option_3.png",
+        "assets/pixel/events/final_five/sources/last_signal/option_3.png.import",
+        "assets/pixel/events/final_five/sources/unsent_letters/option_1.png",
+        "assets/pixel/events/final_five/sources/unsent_letters/option_1.png.import",
+        "assets/pixel/events/final_five/sources/unsent_letters/option_2.png",
+        "assets/pixel/events/final_five/sources/unsent_letters/option_2.png.import",
+        "assets/pixel/events/final_five/sources/unsent_letters/option_3.png",
+        "assets/pixel/events/final_five/sources/unsent_letters/option_3.png.import"
+      ],
+      "removed_raw_originals": 40,
+      "removed_import_targets": 40,
+      "added_members": 0,
+      "common_members_exact_sha256": 5836,
+      "changed_engine_metadata": {
+        ".godot/global_script_class_cache.cfg": [
+          "5799504de9d3d215ca188aafd34a4324716e52cef60473c7dea37faae0c5e60b",
+          "7dd505a2b693cf59310de0d23e31ea17e7e0190e10c046c6e52e22fc6967ad17"
+        ],
+        ".godot/uid_cache.bin": [
+          "b0b8da18c57a689764ae64fae3b490af74b126cf4e8b9690ad758431781c4c5c",
+          "b3e99709642703344736390989760d4b10ea8ae370752890affc7f05ed9f8074"
+        ]
+      },
+      "uid_bindings_removed": 40,
+      "retained_uid_bindings_exact": 1886,
+      "global_class_records_identical": 27,
+      "scope": "Internal data ZIP only; removed an explicitly reviewed authoring-source namespace, not live media. Both CRCs pass and all retained payloads match SHA except two semantically checked Godot caches. Not a release/license/complete dependency proof.",
+      "pass": true
+    },
+    "raw_audit": {
+      "schema": "misdeal-internal-raw-export-audit-v1",
+      "source_revision": "56c2f531b40decbe8faf0ed3e8fba945a2b30e03",
+      "manifest_sha256": "fa35bc9cf10f4b78f894de817d1a90532e8ac5ea2d2b92ebcb39170549ba0b57",
+      "archive": {
+        "archive_sha256": "bba2d8695bcb4f8d63e37206f9f8d4dd321c3eeeedd4d5496b9d67482fe3ece9",
+        "archive_bytes": 926622733,
+        "zip_members": 5838,
+        "zip_crc_verified": true,
+        "uncompressed_bytes": 943479898,
+        "groups": {
+          "other": {
+            "members": 4828,
+            "uncompressed_bytes": 940937991
+          },
+          "ambience": {
+            "members": 6,
+            "uncompressed_bytes": 312478
+          },
+          "developer_routes": {
+            "members": 1002,
+            "uncompressed_bytes": 2087383
+          },
+          "unmapped_engine_internal": {
+            "members": 2,
+            "uncompressed_bytes": 142046
+          }
+        }
+      },
+      "exact_raw_files": 967,
+      "exact_raw_bytes": 337516272,
+      "exact_text_files": 378,
+      "runtime_exact_raw_files": 967,
+      "runtime_images": [
+        {
+          "decoded": true,
+          "height": 720,
+          "ok": true,
+          "path": "res://assets/pixel/travel/batch_02/blood_ledger/layers/base_1280.png",
+          "resource": true,
+          "texture": true,
+          "width": 1280
+        },
+        {
+          "decoded": true,
+          "height": 768,
+          "ok": true,
+          "path": "res://assets/pixel/travel/last_dawn_posthouse/bone_pigeon.png",
+          "resource": true,
+          "texture": true,
+          "width": 960
+        },
+        {
+          "decoded": true,
+          "height": 720,
+          "ok": true,
+          "path": "res://assets/pixel/travel/act2_batch2/mill/plate.webp",
+          "resource": false,
+          "texture": false,
+          "width": 1280
+        }
+      ],
+      "runtime_audio": [
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/armor-fall.ogg",
+          "seconds": 0.494195014238358
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/arrow-hit.ogg",
+          "seconds": 0.265600919723511
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/bones.ogg",
+          "seconds": 1.1319727897644
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/cloth-hit.ogg",
+          "seconds": 0.135192736983299
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/coins.ogg",
+          "seconds": 0.133786842226982
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/creak.ogg",
+          "seconds": 6.58126974105835
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/dice.ogg",
+          "seconds": 0.402471661567688
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/dungeon.ogg",
+          "seconds": 94.3097534179688
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/metal.ogg",
+          "seconds": 0.143446713685989
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/paper.ogg",
+          "seconds": 0.584081649780273
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/stone-door.ogg",
+          "seconds": 1.62517011165619
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/stone-step.ogg",
+          "seconds": 0.112789116799831
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/warden-bell.ogg",
+          "seconds": 1.74086165428162
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/wind.ogg",
+          "seconds": 5.95929145812988
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/wood-step.ogg",
+          "seconds": 0.251564621925354
+        }
+      ],
+      "exclusion_leaks": 0,
+      "unresolved_literal_paths": {},
+      "scope": "Conservative internal data ZIP diagnostic; not a complete dependency closure, executable, rights clearance, or release authorization.",
+      "profile": "trimmed-final-five",
+      "excluded_authoring_prefixes": [
+        "assets/pixel/events/final_five/sources/"
+      ],
+      "pass": true
+    },
+    "gates": {
+      "act1-gate": {
+        "stage": "act1",
+        "functional_gate": "PASS",
+        "completion_line": 125,
+        "shutdown_status": "OPEN",
+        "shutdown_diagnostics": [
+          {
+            "kind": "objectdb",
+            "count": 138,
+            "line": 126,
+            "message": "WARNING: 138 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          }
+        ]
+      },
+      "act2-gate": {
+        "stage": "act2",
+        "functional_gate": "PASS",
+        "completion_line": 25,
+        "shutdown_status": "OPEN",
+        "shutdown_diagnostics": [
+          {
+            "kind": "objectdb",
+            "count": 42,
+            "line": 26,
+            "message": "WARNING: 42 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          }
+        ]
+      },
+      "conservative-raw-gate": {
+        "stage": "raw",
+        "functional_gate": "PASS",
+        "completion_line": 1028,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "final-five-gate": {
+        "stage": "final_five",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "OPEN",
+        "shutdown_diagnostics": [
+          {
+            "kind": "objectdb",
+            "count": 2,
+            "line": 4,
+            "message": "WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          }
+        ]
+      },
+      "raw-gate": {
+        "stage": "raw",
+        "functional_gate": "PASS",
+        "completion_line": 988,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "travel-gate": {
+        "stage": "travel",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      }
+    }
+  },
+  "local_pair_comparison": {
+    "schema": "misdeal-internal-trimmed-export-comparison-v1",
+    "source_revision": "56c2f531b40decbe8faf0ed3e8fba945a2b30e03",
+    "baseline_profile": "trimmed-final-five",
+    "candidate_profile": "trimmed-travel-02",
+    "delta_prefixes": [
+      "assets/pixel/travel/batch_02/blood_ledger/source/",
+      "assets/pixel/travel/batch_02/broken_crown/source/",
+      "assets/pixel/travel/batch_02/candle_seller/source/",
+      "assets/pixel/travel/batch_02/curse_forge/source/",
+      "assets/pixel/travel/batch_02/debtor_bones/source/",
+      "assets/pixel/travel/batch_02/rattling_bridge/source/",
+      "assets/pixel/travel/batch_02/wizard_tithe/source/",
+      "assets/pixel/travel/batch_02/broken_crown/small_props/source/"
+    ],
+    "baseline": {
+      "archive_sha256": "c3a7ff8d6aa3030c9e1025090d1182068f2be4d56b75fbee823b17822369ae73",
+      "bytes": 926622887,
+      "members": 5838
+    },
+    "candidate": {
+      "archive_sha256": "c850fefa7eb32fcac408333749f53f8e86b40ed1f344f89e543e80c44b3610a2",
+      "bytes": 877523685,
+      "members": 5804
+    },
+    "bytes_saved": 49099202,
+    "removed_members": [
+      ".godot/imported/approved_master.png-090809e26ed175452cf29d51ff307010.ctex",
+      ".godot/imported/break_edit.png-0442fb5f7f5e4ae12fd17a411ecd7b1b.ctex",
+      ".godot/imported/melt_edit.png-d1167f2ef694a48ce406ffe13c490f6a.ctex",
+      ".godot/imported/original_master.png-003e3bc697493e59274f816cc16bb2e2.ctex",
+      ".godot/imported/original_master.png-1bfe18297bce7155d7aa650adfaa40e9.ctex",
+      ".godot/imported/original_master.png-2c2d46c2b53e16a3c9216fd251858f51.ctex",
+      ".godot/imported/original_master.png-33205c14b3f45c7773d8c987ec12ce08.ctex",
+      ".godot/imported/original_master.png-3b37b024a59ebbf66a66086e9b512d27.ctex",
+      ".godot/imported/original_master.png-544286f61936824235a62e58b303858b.ctex",
+      ".godot/imported/original_master.png-9bac5a2b7b98b889e07448b9f53dccc0.ctex",
+      ".godot/imported/wear_edit.png-3868aadc444868c6e5b9ce795a341416.ctex",
+      "assets/pixel/travel/batch_02/blood_ledger/source/original_master.png",
+      "assets/pixel/travel/batch_02/blood_ledger/source/original_master.png.import",
+      "assets/pixel/travel/batch_02/broken_crown/small_props/source/approved_master.png",
+      "assets/pixel/travel/batch_02/broken_crown/small_props/source/approved_master.png.import",
+      "assets/pixel/travel/batch_02/broken_crown/small_props/source/break_edit.png",
+      "assets/pixel/travel/batch_02/broken_crown/small_props/source/break_edit.png.import",
+      "assets/pixel/travel/batch_02/broken_crown/small_props/source/melt_edit.png",
+      "assets/pixel/travel/batch_02/broken_crown/small_props/source/melt_edit.png.import",
+      "assets/pixel/travel/batch_02/broken_crown/small_props/source/prompts.json",
+      "assets/pixel/travel/batch_02/broken_crown/small_props/source/wear_edit.png",
+      "assets/pixel/travel/batch_02/broken_crown/small_props/source/wear_edit.png.import",
+      "assets/pixel/travel/batch_02/broken_crown/source/original_master.png",
+      "assets/pixel/travel/batch_02/broken_crown/source/original_master.png.import",
+      "assets/pixel/travel/batch_02/candle_seller/source/original_master.png",
+      "assets/pixel/travel/batch_02/candle_seller/source/original_master.png.import",
+      "assets/pixel/travel/batch_02/curse_forge/source/original_master.png",
+      "assets/pixel/travel/batch_02/curse_forge/source/original_master.png.import",
+      "assets/pixel/travel/batch_02/debtor_bones/source/original_master.png",
+      "assets/pixel/travel/batch_02/debtor_bones/source/original_master.png.import",
+      "assets/pixel/travel/batch_02/rattling_bridge/source/original_master.png",
+      "assets/pixel/travel/batch_02/rattling_bridge/source/original_master.png.import",
+      "assets/pixel/travel/batch_02/wizard_tithe/source/original_master.png",
+      "assets/pixel/travel/batch_02/wizard_tithe/source/original_master.png.import"
+    ],
+    "removed_raw_originals": 11,
+    "removed_import_targets": 11,
+    "added_members": 0,
+    "common_members_exact_sha256": 5802,
+    "changed_engine_metadata": {
+      ".godot/global_script_class_cache.cfg": [
+        "ce00cc04860e1b9e1c2d727a6514e2b0798d9736d2803673728f1903e4180133",
+        "cc750cce5dba637439ccae81d544933d1f416fd6e5181212efc25ea15d4fa196"
+      ],
+      ".godot/uid_cache.bin": [
+        "d51f596fbdeff705fe7ce4017b04a21cce37832f14f4b5c66ad63f7763601832",
+        "4d79a1c55380fc224ebd44c0ada77e6caefc309a8bbf3647bb1dba6d67385997"
+      ]
+    },
+    "uid_bindings_removed": 11,
+    "retained_uid_bindings_exact": 1875,
+    "global_class_records_identical": 27,
+    "scope": "Internal data ZIP only; removed an explicitly reviewed authoring-source namespace, not live media. Both CRCs pass and all retained payloads match SHA except two semantically checked Godot caches. Not a release/license/complete dependency proof.",
+    "pass": true
+  },
+  "local_profiles": {
+    "D": {
+      "raw_audit": {
+        "schema": "misdeal-internal-raw-export-audit-v1",
+        "source_revision": "56c2f531b40decbe8faf0ed3e8fba945a2b30e03",
+        "manifest_sha256": "fa35bc9cf10f4b78f894de817d1a90532e8ac5ea2d2b92ebcb39170549ba0b57",
+        "archive": {
+          "archive_sha256": "c3a7ff8d6aa3030c9e1025090d1182068f2be4d56b75fbee823b17822369ae73",
+          "archive_bytes": 926622887,
+          "zip_members": 5838,
+          "zip_crc_verified": true,
+          "uncompressed_bytes": 943479898,
+          "groups": {
+            "other": {
+              "members": 4828,
+              "uncompressed_bytes": 940937991
+            },
+            "developer_routes": {
+              "members": 1002,
+              "uncompressed_bytes": 2087383
+            },
+            "ambience": {
+              "members": 6,
+              "uncompressed_bytes": 312478
+            },
+            "unmapped_engine_internal": {
+              "members": 2,
+              "uncompressed_bytes": 142046
+            }
+          }
+        },
+        "exact_raw_files": 967,
+        "exact_raw_bytes": 337516272,
+        "exact_text_files": 378,
+        "runtime_exact_raw_files": 967,
+        "runtime_images": [
+          {
+            "decoded": true,
+            "height": 720,
+            "ok": true,
+            "path": "res://assets/pixel/travel/batch_02/blood_ledger/layers/base_1280.png",
+            "resource": true,
+            "texture": true,
+            "width": 1280
+          },
+          {
+            "decoded": true,
+            "height": 768,
+            "ok": true,
+            "path": "res://assets/pixel/travel/last_dawn_posthouse/bone_pigeon.png",
+            "resource": true,
+            "texture": true,
+            "width": 960
+          },
+          {
+            "decoded": true,
+            "height": 720,
+            "ok": true,
+            "path": "res://assets/pixel/travel/act2_batch2/mill/plate.webp",
+            "resource": false,
+            "texture": false,
+            "width": 1280
+          }
+        ],
+        "runtime_audio": [
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/armor-fall.ogg",
+            "seconds": 0.494195014238358
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/arrow-hit.ogg",
+            "seconds": 0.265600919723511
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/bones.ogg",
+            "seconds": 1.1319727897644
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/cloth-hit.ogg",
+            "seconds": 0.135192736983299
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/coins.ogg",
+            "seconds": 0.133786842226982
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/creak.ogg",
+            "seconds": 6.58126974105835
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/dice.ogg",
+            "seconds": 0.402471661567688
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/dungeon.ogg",
+            "seconds": 94.3097534179688
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/metal.ogg",
+            "seconds": 0.143446713685989
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/paper.ogg",
+            "seconds": 0.584081649780273
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/stone-door.ogg",
+            "seconds": 1.62517011165619
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/stone-step.ogg",
+            "seconds": 0.112789116799831
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/warden-bell.ogg",
+            "seconds": 1.74086165428162
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/wind.ogg",
+            "seconds": 5.95929145812988
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/wood-step.ogg",
+            "seconds": 0.251564621925354
+          }
+        ],
+        "exclusion_leaks": 0,
+        "unresolved_literal_paths": {},
+        "scope": "Conservative internal data ZIP diagnostic; not a complete dependency closure, executable, rights clearance, or release authorization.",
+        "profile": "trimmed-final-five",
+        "excluded_authoring_prefixes": [
+          "assets/pixel/events/final_five/sources/"
+        ],
+        "pass": true
+      },
+      "raw_manifest_sha256": "fa35bc9cf10f4b78f894de817d1a90532e8ac5ea2d2b92ebcb39170549ba0b57",
+      "gates": {
+        "batch02": {
+          "stage": "travel_batch02",
+          "functional_gate": "PASS",
+          "completion_line": 3,
+          "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+          "shutdown_diagnostics": []
+        },
+        "raw": {
+          "stage": "raw",
+          "functional_gate": "PASS",
+          "completion_line": 988,
+          "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+          "shutdown_diagnostics": []
+        }
+      },
+      "batch02_terminal": "TRAVEL_BATCH02_PACK_RESULT 3292 3292 0 cases=217",
+      "v5_supplemental": {
+        "merchant": {
+          "contexts": 69,
+          "checks": 1596,
+          "failures": 7,
+          "terminal_marker": "TRAVEL_MERCHANT_V5_LIVE_SMOKE: 69 V5 contexts · 1596 checks · 7 failures (fallback-only=false)",
+          "diagnostics": [
+            "ERROR: normal narration retained",
+            "ERROR: normal narration retained",
+            "ERROR: normal narration retained",
+            "ERROR: normal narration retained",
+            "ERROR: normal narration retained",
+            "ERROR: normal narration retained",
+            "ERROR: normal narration retained"
+          ],
+          "log_sha256": "67e80d12cdda41460c750b384d8d57313d0d3795deeb1906eba76802b2c13c02"
+        },
+        "forge": {
+          "contexts": 19,
+          "checks": 229,
+          "failures": 1,
+          "terminal_marker": "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 229 checks · 1 failures (fallback-only=false)",
+          "diagnostics": [
+            "ERROR: other event remains V4"
+          ],
+          "log_sha256": "3e60e090c28830fac5fe765aaf938e0ac2592459d0a95a8372cf6072ab3ac8df"
+        },
+        "road": {
+          "contexts": 112,
+          "checks": 2207,
+          "failures": 0,
+          "terminal_marker": "TRAVEL_ROAD_V5_LIVE_SMOKE: 112 contexts · 2207 checks · 0 failures (fallback-only=false)",
+          "diagnostics": [],
+          "log_sha256": "d54e9204241a87a36c95356a30e58f5fca932ecb0038ee23f87644e5ca7a4a53"
+        },
+        "relic": {
+          "contexts": 39,
+          "checks": 1017,
+          "failures": 0,
+          "terminal_marker": "TRAVEL_RELIC_V5_LIVE_SMOKE: 39 contexts · 1017 checks · 0 failures",
+          "diagnostics": [
+            "WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+            "ERROR: 4 resources still in use at exit (run with --verbose for details)."
+          ],
+          "log_sha256": "7848e262d9d38b40dbc4ec4c187f3e07aeebbec756d832989f8f56c9af6b4989"
+        },
+        "ritual": {
+          "contexts": 54,
+          "checks": 1407,
+          "failures": 0,
+          "terminal_marker": "TRAVEL_RITUAL_V5_LIVE_SMOKE: 54 contexts · 1407 checks · 0 failures",
+          "diagnostics": [],
+          "log_sha256": "de63a64b5365e109651ee6110a1c6924cf3f31ca2ee84228166421882cdc8814"
+        }
+      },
+      "log_sha256": {
+        "batch02-packed.log": "a2063e42961cca31baf13eb8c281e764774ee5582c1f9bd064eff3173ba0b447",
+        "export.log": "65ec3c842c132a8607fdbb9c0144f0e34a9228e5a460d5152390003f607d8c7f",
+        "forge-packed.log": "3e60e090c28830fac5fe765aaf938e0ac2592459d0a95a8372cf6072ab3ac8df",
+        "merchant-packed.log": "67e80d12cdda41460c750b384d8d57313d0d3795deeb1906eba76802b2c13c02",
+        "raw-runtime.log": "067860532e5f12091811b81f7cc80978f745aaad6230b1bde80812cb93d0d36a",
+        "relic-packed.log": "7848e262d9d38b40dbc4ec4c187f3e07aeebbec756d832989f8f56c9af6b4989",
+        "ritual-packed.log": "de63a64b5365e109651ee6110a1c6924cf3f31ca2ee84228166421882cdc8814",
+        "road-packed.log": "d54e9204241a87a36c95356a30e58f5fca932ecb0038ee23f87644e5ca7a4a53"
+      }
+    },
+    "E": {
+      "raw_audit": {
+        "schema": "misdeal-internal-raw-export-audit-v1",
+        "source_revision": "56c2f531b40decbe8faf0ed3e8fba945a2b30e03",
+        "manifest_sha256": "55d42ee46ea48bdeb15c6108aae8e77794d19090541df670dd4fa808bf879e7b",
+        "archive": {
+          "archive_sha256": "c850fefa7eb32fcac408333749f53f8e86b40ed1f344f89e543e80c44b3610a2",
+          "archive_bytes": 877523685,
+          "zip_members": 5804,
+          "zip_crc_verified": true,
+          "uncompressed_bytes": 893761347,
+          "groups": {
+            "other": {
+              "members": 4794,
+              "uncompressed_bytes": 891220420
+            },
+            "developer_routes": {
+              "members": 1002,
+              "uncompressed_bytes": 2087383
+            },
+            "ambience": {
+              "members": 6,
+              "uncompressed_bytes": 312478
+            },
+            "unmapped_engine_internal": {
+              "members": 2,
+              "uncompressed_bytes": 141066
+            }
+          }
+        },
+        "exact_raw_files": 956,
+        "exact_raw_bytes": 308306033,
+        "exact_text_files": 377,
+        "runtime_exact_raw_files": 956,
+        "runtime_images": [
+          {
+            "decoded": true,
+            "height": 720,
+            "ok": true,
+            "path": "res://assets/pixel/travel/batch_02/blood_ledger/layers/base_1280.png",
+            "resource": true,
+            "texture": true,
+            "width": 1280
+          },
+          {
+            "decoded": true,
+            "height": 768,
+            "ok": true,
+            "path": "res://assets/pixel/travel/last_dawn_posthouse/bone_pigeon.png",
+            "resource": true,
+            "texture": true,
+            "width": 960
+          },
+          {
+            "decoded": true,
+            "height": 720,
+            "ok": true,
+            "path": "res://assets/pixel/travel/act2_batch2/mill/plate.webp",
+            "resource": false,
+            "texture": false,
+            "width": 1280
+          }
+        ],
+        "runtime_audio": [
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/armor-fall.ogg",
+            "seconds": 0.494195014238358
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/arrow-hit.ogg",
+            "seconds": 0.265600919723511
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/bones.ogg",
+            "seconds": 1.1319727897644
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/cloth-hit.ogg",
+            "seconds": 0.135192736983299
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/coins.ogg",
+            "seconds": 0.133786842226982
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/creak.ogg",
+            "seconds": 6.58126974105835
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/dice.ogg",
+            "seconds": 0.402471661567688
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/dungeon.ogg",
+            "seconds": 94.3097534179688
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/metal.ogg",
+            "seconds": 0.143446713685989
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/paper.ogg",
+            "seconds": 0.584081649780273
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/stone-door.ogg",
+            "seconds": 1.62517011165619
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/stone-step.ogg",
+            "seconds": 0.112789116799831
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/warden-bell.ogg",
+            "seconds": 1.74086165428162
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/wind.ogg",
+            "seconds": 5.95929145812988
+          },
+          {
+            "decoded": true,
+            "imported": true,
+            "path": "assets/audio/act1/wood-step.ogg",
+            "seconds": 0.251564621925354
+          }
+        ],
+        "exclusion_leaks": 0,
+        "unresolved_literal_paths": {},
+        "scope": "Conservative internal data ZIP diagnostic; not a complete dependency closure, executable, rights clearance, or release authorization.",
+        "profile": "trimmed-travel-02",
+        "excluded_authoring_prefixes": [
+          "assets/pixel/events/final_five/sources/",
+          "assets/pixel/travel/batch_02/blood_ledger/source/",
+          "assets/pixel/travel/batch_02/broken_crown/source/",
+          "assets/pixel/travel/batch_02/candle_seller/source/",
+          "assets/pixel/travel/batch_02/curse_forge/source/",
+          "assets/pixel/travel/batch_02/debtor_bones/source/",
+          "assets/pixel/travel/batch_02/rattling_bridge/source/",
+          "assets/pixel/travel/batch_02/wizard_tithe/source/",
+          "assets/pixel/travel/batch_02/broken_crown/small_props/source/"
+        ],
+        "pass": true
+      },
+      "raw_manifest_sha256": "55d42ee46ea48bdeb15c6108aae8e77794d19090541df670dd4fa808bf879e7b",
+      "gates": {
+        "act1": {
+          "stage": "act1",
+          "functional_gate": "PASS",
+          "completion_line": 126,
+          "shutdown_status": "OPEN",
+          "shutdown_diagnostics": [
+            {
+              "kind": "objectdb",
+              "count": 64,
+              "line": 127,
+              "message": "WARNING: 64 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+            }
+          ]
+        },
+        "act2": {
+          "stage": "act2",
+          "functional_gate": "PASS",
+          "completion_line": 25,
+          "shutdown_status": "OPEN",
+          "shutdown_diagnostics": [
+            {
+              "kind": "objectdb",
+              "count": 42,
+              "line": 26,
+              "message": "WARNING: 42 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+            }
+          ]
+        },
+        "batch02": {
+          "stage": "travel_batch02",
+          "functional_gate": "PASS",
+          "completion_line": 3,
+          "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+          "shutdown_diagnostics": []
+        },
+        "final-five": {
+          "stage": "final_five",
+          "functional_gate": "PASS",
+          "completion_line": 3,
+          "shutdown_status": "OPEN",
+          "shutdown_diagnostics": [
+            {
+              "kind": "objectdb",
+              "count": 2,
+              "line": 4,
+              "message": "WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+            }
+          ]
+        },
+        "raw": {
+          "stage": "raw",
+          "functional_gate": "PASS",
+          "completion_line": 977,
+          "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+          "shutdown_diagnostics": []
+        },
+        "travel": {
+          "stage": "travel",
+          "functional_gate": "PASS",
+          "completion_line": 3,
+          "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+          "shutdown_diagnostics": []
+        }
+      },
+      "batch02_terminal": "TRAVEL_BATCH02_PACK_RESULT 3292 3292 0 cases=217",
+      "v5_supplemental": {
+        "merchant": {
+          "contexts": 69,
+          "checks": 1596,
+          "failures": 7,
+          "terminal_marker": "TRAVEL_MERCHANT_V5_LIVE_SMOKE: 69 V5 contexts · 1596 checks · 7 failures (fallback-only=false)",
+          "diagnostics": [
+            "ERROR: normal narration retained",
+            "ERROR: normal narration retained",
+            "ERROR: normal narration retained",
+            "ERROR: normal narration retained",
+            "ERROR: normal narration retained",
+            "ERROR: normal narration retained",
+            "ERROR: normal narration retained"
+          ],
+          "log_sha256": "67e80d12cdda41460c750b384d8d57313d0d3795deeb1906eba76802b2c13c02"
+        },
+        "forge": {
+          "contexts": 19,
+          "checks": 229,
+          "failures": 1,
+          "terminal_marker": "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 229 checks · 1 failures (fallback-only=false)",
+          "diagnostics": [
+            "ERROR: other event remains V4",
+            "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+            "ERROR: 2 resources still in use at exit (run with --verbose for details)."
+          ],
+          "log_sha256": "0e37b7a37efbc4836ffd453cb420e9f65aaf38ed02edb37e22b7e06896712a26"
+        },
+        "road": {
+          "contexts": 112,
+          "checks": 2207,
+          "failures": 0,
+          "terminal_marker": "TRAVEL_ROAD_V5_LIVE_SMOKE: 112 contexts · 2207 checks · 0 failures (fallback-only=false)",
+          "diagnostics": [],
+          "log_sha256": "d54e9204241a87a36c95356a30e58f5fca932ecb0038ee23f87644e5ca7a4a53"
+        },
+        "relic": {
+          "contexts": 39,
+          "checks": 1017,
+          "failures": 0,
+          "terminal_marker": "TRAVEL_RELIC_V5_LIVE_SMOKE: 39 contexts · 1017 checks · 0 failures",
+          "diagnostics": [],
+          "log_sha256": "e8daee11c241fa3a00f9c4b6dae0431bbcc9db4a712754b90fd7cebe15e27ad3"
+        },
+        "ritual": {
+          "contexts": 54,
+          "checks": 1407,
+          "failures": 0,
+          "terminal_marker": "TRAVEL_RITUAL_V5_LIVE_SMOKE: 54 contexts · 1407 checks · 0 failures",
+          "diagnostics": [],
+          "log_sha256": "de63a64b5365e109651ee6110a1c6924cf3f31ca2ee84228166421882cdc8814"
+        }
+      },
+      "log_sha256": {
+        "act1-packed.log": "a35464da8e018e9a519ca9564ca9229c79389f52921e3f1b9edfd161aec64512",
+        "act2-packed.log": "084317212374c8879400a2816bb6bf78de8d3eb60dd54d8d606118f552817e94",
+        "batch02-packed.log": "a2063e42961cca31baf13eb8c281e764774ee5582c1f9bd064eff3173ba0b447",
+        "export.log": "a306337b5a5489662b51c43b9b5e4c645fea636868a055ff2736ddd5a5e9218f",
+        "final-five-packed.log": "01651380f5579b2c6e510a7ef15940db9022c453fc4603a517fa17fa4b8c989c",
+        "forge-packed.log": "0e37b7a37efbc4836ffd453cb420e9f65aaf38ed02edb37e22b7e06896712a26",
+        "merchant-packed.log": "67e80d12cdda41460c750b384d8d57313d0d3795deeb1906eba76802b2c13c02",
+        "raw-runtime.log": "2f5f177c2914176156c7b8fec2bb4b0ab350d2bc68c5fee42b86d891e75b8096",
+        "relic-packed.log": "e8daee11c241fa3a00f9c4b6dae0431bbcc9db4a712754b90fd7cebe15e27ad3",
+        "ritual-packed.log": "de63a64b5365e109651ee6110a1c6924cf3f31ca2ee84228166421882cdc8814",
+        "road-packed.log": "d54e9204241a87a36c95356a30e58f5fca932ecb0038ee23f87644e5ca7a4a53",
+        "travel-packed.log": "b56efacd050c436d910c06272fe0a4560519369e3d513caaf011cc8522e0ef84"
+      }
+    }
+  },
+  "act1_summary": {
+    "battle_results": [
+      {
+        "boss": false,
+        "build": {
+          "artifact_ids": [],
+          "effective": {
+            "ranger": {
+              "attack_interval": 0.576,
+              "attack_range": 185.0,
+              "attack_rate": 1.73611111111111,
+              "base_attack_interval": 0.72,
+              "base_attack_range": 185.0,
+              "base_attack_rate": 1.38888888888889,
+              "base_damage": 14.0,
+              "base_dps": 19.4444444444444,
+              "base_hp": 90.0,
+              "base_minimum_range": 0.0,
+              "base_move_speed": 72.0,
+              "base_splash_damage": 0.0,
+              "base_splash_radius": 0.0,
+              "damage": 26.6,
+              "dps": 46.1805555555556,
+              "hp": 198.0,
+              "minimum_range": 0.0,
+              "move_speed": 79.2,
+              "role": "ranger",
+              "splash_damage": 0.0,
+              "splash_radius": 0.0,
+              "unit_name": "Следопыт"
+            }
+          },
+          "event_outcomes": {
+            "lost_purse": "safe"
+          },
+          "hero_fates": {
+            "knight": "unknown",
+            "mage": "unknown",
+            "ranger": "protagonist"
+          },
+          "hero_upgrade_ids": [],
+          "last_deal_hp_penalty": 0.0,
+          "oath_rank": 0,
+          "party_damage_bonus": 0.0,
+          "party_hp_bonus": 0.0,
+          "reckoning_profile": "",
+          "rescue_scar_roles": [],
+          "starting_style": "",
+          "wizard_debt_active": false,
+          "wizard_mark_danger_active": true,
+          "wizard_memory_counts": {
+            "wizard_mark_accept": 1
+          },
+          "wizard_wagers_accepted": 0
+        },
+        "card": "bone_patrol",
+        "encounter": "bone_patrol",
+        "failed": false,
+        "gold": 35,
+        "hp": {
+          "ranger": 163.78
+        },
+        "party": [
+          "ranger"
+        ],
+        "seconds": 9.8333333333334,
+        "slot": 1,
+        "units": [
+          {
+            "alive": true,
+            "hp": 114.28,
+            "role": "ranger"
+          }
+        ],
+        "won": true
+      },
+      {
+        "boss": false,
+        "build": {
+          "artifact_ids": [],
+          "effective": {
+            "ranger": {
+              "attack_interval": 0.37926144,
+              "attack_range": 265.0,
+              "attack_rate": 2.63670358895436,
+              "base_attack_interval": 0.72,
+              "base_attack_range": 185.0,
+              "base_attack_rate": 1.38888888888889,
+              "base_damage": 14.0,
+              "base_dps": 19.4444444444444,
+              "base_hp": 90.0,
+              "base_minimum_range": 0.0,
+              "base_move_speed": 72.0,
+              "base_splash_damage": 0.0,
+              "base_splash_radius": 0.0,
+              "damage": 26.9724,
+              "dps": 71.1182238827127,
+              "hp": 165.0,
+              "minimum_range": 95.0,
+              "move_speed": 106.92,
+              "role": "ranger",
+              "splash_damage": 0.0,
+              "splash_radius": 0.0,
+              "unit_name": "Следопыт"
+            }
+          },
+          "event_outcomes": {
+            "gravedigger_shop": "bought",
+            "lost_purse": "safe",
+            "moon_seal": "kept"
+          },
+          "hero_fates": {
+            "knight": "unknown",
+            "mage": "unknown",
+            "ranger": "protagonist"
+          },
+          "hero_upgrade_ids": [
+            "ranger_arrowstorm",
+            "ranger_beast_trail",
+            "ranger_longshot"
+          ],
+          "last_deal_hp_penalty": 0.0,
+          "oath_rank": 0,
+          "party_damage_bonus": 0.0,
+          "party_hp_bonus": 0.0,
+          "reckoning_profile": "",
+          "rescue_scar_roles": [],
+          "starting_style": "",
+          "wizard_debt_active": false,
+          "wizard_mark_danger_active": false,
+          "wizard_memory_counts": {
+            "solo_endurance": 1,
+            "wager_decline": 1,
+            "wizard_mark_accept": 1
+          },
+          "wizard_wagers_accepted": 0
+        },
+        "card": "black_lantern_road",
+        "encounter": "black_lantern_road",
+        "failed": false,
+        "gold": 20,
+        "hp": {
+          "ranger": 165.0
+        },
+        "party": [
+          "ranger"
+        ],
+        "seconds": 7.03333333333331,
+        "slot": 6,
+        "units": [
+          {
+            "alive": true,
+            "hp": 165.0,
+            "role": "ranger"
+          }
+        ],
+        "won": true
+      },
+      {
+        "boss": false,
+        "build": {
+          "artifact_ids": [],
+          "effective": {
+            "ranger": {
+              "attack_interval": 0.37926144,
+              "attack_range": 265.0,
+              "attack_rate": 2.63670358895436,
+              "base_attack_interval": 0.72,
+              "base_attack_range": 185.0,
+              "base_attack_rate": 1.38888888888889,
+              "base_damage": 14.0,
+              "base_dps": 19.4444444444444,
+              "base_hp": 90.0,
+              "base_minimum_range": 0.0,
+              "base_move_speed": 72.0,
+              "base_splash_damage": 0.0,
+              "base_splash_radius": 0.0,
+              "damage": 26.9724,
+              "dps": 71.1182238827127,
+              "hp": 200.2,
+              "minimum_range": 95.0,
+              "move_speed": 106.92,
+              "role": "ranger",
+              "splash_damage": 0.0,
+              "splash_radius": 0.0,
+              "unit_name": "Следопыт"
+            }
+          },
+          "event_outcomes": {
+            "false_weights": "fair",
+            "gravedigger_shop": "bought",
+            "lost_purse": "safe",
+            "moon_seal": "kept"
+          },
+          "hero_fates": {
+            "knight": "unknown",
+            "mage": "unknown",
+            "ranger": "protagonist"
+          },
+          "hero_upgrade_ids": [
+            "ranger_arrowstorm",
+            "ranger_beast_trail",
+            "ranger_longshot"
+          ],
+          "last_deal_hp_penalty": 0.0,
+          "oath_rank": 0,
+          "party_damage_bonus": 0.0,
+          "party_hp_bonus": 16.0,
+          "reckoning_profile": "",
+          "rescue_scar_roles": [],
+          "starting_style": "",
+          "wizard_debt_active": false,
+          "wizard_mark_danger_active": false,
+          "wizard_memory_counts": {
+            "defiance_ready": 1,
+            "solo_endurance": 1,
+            "wager_decline": 2,
+            "wizard_mark_accept": 1,
+            "wizard_mark_decline": 1
+          },
+          "wizard_wagers_accepted": 0
+        },
+        "card": "crypt_guard",
+        "encounter": "crypt_guard",
+        "failed": false,
+        "gold": 8,
+        "hp": {
+          "ranger": 200.2
+        },
+        "party": [
+          "ranger"
+        ],
+        "seconds": 7.73333333333331,
+        "slot": 8,
+        "units": [
+          {
+            "alive": true,
+            "hp": 200.2,
+            "role": "ranger"
+          }
+        ],
+        "won": true
+      },
+      {
+        "boss": false,
+        "build": {
+          "artifact_ids": [
+            "blind_quiver",
+            "broken_crown"
+          ],
+          "effective": {
+            "ranger": {
+              "attack_interval": 0.2958239232,
+              "attack_range": 265.0,
+              "attack_rate": 3.38038921660816,
+              "base_attack_interval": 0.72,
+              "base_attack_range": 185.0,
+              "base_attack_rate": 1.38888888888889,
+              "base_damage": 14.0,
+              "base_dps": 19.4444444444444,
+              "base_hp": 90.0,
+              "base_minimum_range": 0.0,
+              "base_move_speed": 72.0,
+              "base_splash_damage": 0.0,
+              "base_splash_radius": 0.0,
+              "damage": 32.906328,
+              "dps": 111.236196329371,
+              "hp": 134.2,
+              "minimum_range": 150.0,
+              "move_speed": 106.92,
+              "role": "ranger",
+              "splash_damage": 0.0,
+              "splash_radius": 0.0,
+              "unit_name": "Следопыт"
+            }
+          },
+          "event_outcomes": {
+            "broken_crown": "wear",
+            "false_weights": "fair",
+            "gravedigger_shop": "bought",
+            "last_signal": "salvage",
+            "lost_purse": "safe",
+            "moon_seal": "kept",
+            "wizard_tithe": "blood"
+          },
+          "hero_fates": {
+            "knight": "unknown",
+            "mage": "unknown",
+            "ranger": "protagonist"
+          },
+          "hero_upgrade_ids": [
+            "ranger_arrowstorm",
+            "ranger_beast_trail",
+            "ranger_longshot"
+          ],
+          "last_deal_hp_penalty": 0.0,
+          "oath_rank": 0,
+          "party_damage_bonus": 0.0,
+          "party_hp_bonus": -4.0,
+          "reckoning_profile": "",
+          "rescue_scar_roles": [],
+          "starting_style": "",
+          "wizard_debt_active": false,
+          "wizard_mark_danger_active": false,
+          "wizard_memory_counts": {
+            "defiance_ready": 1,
+            "solo_endurance": 1,
+            "wager_decline": 2,
+            "wizard_mark_accept": 1,
+            "wizard_mark_decline": 1
+          },
+          "wizard_wagers_accepted": 0
+        },
+        "card": "bone_warden",
+        "encounter": "bone_warden",
+        "failed": false,
+        "gold": 30,
+        "hp": {
+          "ranger": 134.2
+        },
+        "party": [
+          "ranger"
+        ],
+        "seconds": 15.4000000000003,
+        "slot": 12,
+        "units": [
+          {
+            "alive": true,
+            "hp": 101.4,
+            "role": "ranger"
+          }
+        ],
+        "won": true
+      }
+    ],
+    "battles": 4,
+    "boss_plan": "assault",
+    "frame": 14869,
+    "kind": "summary",
+    "last_deals": 0,
+    "policy": "baseline",
+    "reason": "",
+    "role": "ranger",
+    "seed": 29002,
+    "selected": [
+      "lost_purse",
+      "bone_patrol",
+      "ash_rest",
+      "moon_seal",
+      "gravedigger_shop",
+      "bone_tax",
+      "black_lantern_road",
+      "false_weights",
+      "crypt_guard",
+      "broken_crown",
+      "wizard_tithe",
+      "last_signal",
+      "bone_warden"
+    ],
+    "state": {
+      "boss": true,
+      "build": {
+        "artifact_ids": [
+          "blind_quiver",
+          "broken_crown"
+        ],
+        "effective": {
+          "ranger": {
+            "attack_interval": 0.2958239232,
+            "attack_range": 265.0,
+            "attack_rate": 3.38038921660816,
+            "base_attack_interval": 0.72,
+            "base_attack_range": 185.0,
+            "base_attack_rate": 1.38888888888889,
+            "base_damage": 14.0,
+            "base_dps": 19.4444444444444,
+            "base_hp": 90.0,
+            "base_minimum_range": 0.0,
+            "base_move_speed": 72.0,
+            "base_splash_damage": 0.0,
+            "base_splash_radius": 0.0,
+            "damage": 32.906328,
+            "dps": 111.236196329371,
+            "hp": 134.2,
+            "minimum_range": 150.0,
+            "move_speed": 106.92,
+            "role": "ranger",
+            "splash_damage": 0.0,
+            "splash_radius": 0.0,
+            "unit_name": "Следопыт"
+          }
+        },
+        "event_outcomes": {
+          "broken_crown": "wear",
+          "false_weights": "fair",
+          "gravedigger_shop": "bought",
+          "last_signal": "salvage",
+          "lost_purse": "safe",
+          "moon_seal": "kept",
+          "wizard_tithe": "blood"
+        },
+        "hero_fates": {
+          "knight": "unknown",
+          "mage": "unknown",
+          "ranger": "protagonist"
+        },
+        "hero_upgrade_ids": [
+          "ranger_arrowstorm",
+          "ranger_beast_trail",
+          "ranger_longshot"
+        ],
+        "last_deal_hp_penalty": 0.0,
+        "oath_rank": 0,
+        "party_damage_bonus": 0.0,
+        "party_hp_bonus": -4.0,
+        "reckoning_profile": "",
+        "rescue_scar_roles": [],
+        "starting_style": "",
+        "wizard_debt_active": false,
+        "wizard_mark_danger_active": false,
+        "wizard_memory_counts": {
+          "defiance_ready": 1,
+          "solo_endurance": 1,
+          "wager_decline": 2,
+          "wizard_mark_accept": 1,
+          "wizard_mark_decline": 1
+        },
+        "wizard_wagers_accepted": 0
+      },
+      "card": "",
+      "failed": false,
+      "gold": 55,
+      "hp": {
+        "ranger": 134.2
+      },
+      "party": [
+        "ranger"
+      ],
+      "slot": 12
+    },
+    "status": "ended",
+    "travel": 12,
+    "wins": 4
+  },
+  "act2_terminal": "ACT II natural campaign: 126/126 checks; 0 failures",
+  "actual_act2_travel_terminal": "TRAVEL II motion: 7588/7588 checks; 0 failures; 63 cases",
+  "actual_final_five_terminal": "FINAL_FIVE_PACK_RESULT 59 59 0",
+  "preserved_direct_master_paths": [
+    "assets/pixel/travel/batch_03/scene_01_black_altar/master/scene.webp",
+    "assets/pixel/travel/batch_03/scene_02_chained_prisoner/master/scene.webp",
+    "assets/pixel/travel/batch_03/scene_03_jack/master/scene.webp",
+    "assets/pixel/travel/batch_03/scene_04_whispering_well/master/scene.webp",
+    "assets/pixel/travel/batch_03/scene_05_last_camp/master/scene.webp",
+    "assets/pixel/travel/batch_03/scene_06_ash_rest/master/scene.webp",
+    "assets/pixel/travel/batch_03/scene_07_bone_tax/master/scene.webp",
+    "assets/pixel/travel/batch_03/scene_08_faceless_card/master/scene.webp",
+    "assets/pixel/travel/batch_03/scene_09_moon_seal/master/scene.webp",
+    "assets/pixel/travel/batch_03/scene_10_echo_crypt/master/scene.webp",
+    "assets/pixel/travel/pilot_01/gravedigger_shop/source/original_master.png",
+    "assets/pixel/travel/pilot_01/last_signal/source/original_master.png",
+    "assets/pixel/travel/pilot_01/lost_purse/source/original_master.png"
+  ],
+  "reference_evidence": {
+    "retained_live_legacy": "scripts/travel/batch_02_panorama.gd; resources/travel/batch_02/*.tres; broken_crown/small_props/layers/",
+    "only_positive_source_referencers": [
+      "scripts/dev/pack_crown_small_props.gd",
+      "assets/pixel/travel/batch_02/provenance.json",
+      "assets/pixel/travel/batch_02/broken_crown/small_props/provenance.json"
+    ],
+    "other_master_live_resources": "resources/travel/pilot_01/*.tres and resources/travel/batch_03/*.tres",
+    "source_media_unchanged": true
+  },
+  "unit_tests": {
+    "passed": 11,
+    "total": 11
+  },
+  "scope": "Headless mounted data ZIP; no native Windows, human or release approval. Same revision, not deterministic campaign replay. Prior CI complete; new paired CI pending. Supplemental V5 merchant and forge fixtures red identically in D and E, do not mark globally green; likely outdated expectations need separate verification. Exact source tree inputs remain in Git."
+}

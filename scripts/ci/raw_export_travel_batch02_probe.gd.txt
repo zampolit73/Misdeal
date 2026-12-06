@@ -1,0 +1,79 @@
+extends SceneTree
+## Mounted ZIP, actual legacy F6 routes, not a replacement for native visual review.
+const BASE := "res://assets/pixel/travel/batch_02/"
+const IDS := ["blood_ledger","broken_crown","candle_seller","curse_forge","debtor_bones","rattling_bridge","wizard_tithe"]
+var checks := 0
+var failures := 0
+var cases := 0
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _check(ok: bool, label: String) -> void:
+	checks += 1
+	if not ok:
+		failures += 1
+		push_error("TRAVEL_BATCH02_PACK: " + label)
+
+func _source(path: String, present: bool) -> void:
+	_check(FileAccess.file_exists(path) == present and ResourceLoader.exists(path) == present, path)
+
+func _run() -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.size() != 1 or args[0] not in ["conservative","trimmed-final-five","trimmed-travel-02"]:
+		quit(2)
+		return
+	var present := args[0] != "trimmed-travel-02"
+	for id: String in IDS:
+		_source(BASE + id + "/source/original_master.png", present)
+	for name: String in ["approved_master","break_edit","melt_edit","wear_edit"]:
+		_source(BASE + "broken_crown/small_props/source/" + name + ".png", present)
+	_check(FileAccess.file_exists(BASE + "broken_crown/small_props/source/prompts.json") == present, "offline prompts")
+	var qa := load("res://scripts/dev/travel_batch02_playtest.gd") as Script
+	var scene := load("res://scenes/travel/travel_transition.tscn") as PackedScene
+	var state := root.get_node("RunState")
+	var save: RefCounted = (load("res://scripts/core/run_save_service.gd") as Script).new()
+	state.reset_run()
+	state.choose_protagonist("knight")
+	var before: Dictionary = save.snapshot(state).state
+	var groups := [["knight"],["ranger"],["mage"],["knight","ranger"],["knight","mage"],["ranger","mage"],["knight","ranger","mage"]]
+	_check(qa.CASES.size() == 31, "F6 cases")
+	for index in range(qa.CASES.size()):
+		for group in groups:
+			cases += 1
+			var view: CanvasLayer = scene.instantiate()
+			view.context = qa.context_for_case(index, group)
+			root.add_child(view)
+			view.set_process(false)
+			var label := str(qa.CASES[index]) + " " + str(group)
+			_check(view.available and is_instance_valid(view.panorama), label)
+			_check(view.role_ids == view.context.party_roles, "roles " + label)
+			if view.available and is_instance_valid(view.panorama):
+				for time: float in [0.65,1.15,2.50]:
+					view.elapsed = time
+					view.update_frame()
+					for i in range(view.actors.size()):
+						var actor: AnimatedSprite2D = view.actors[i]
+						var sole: float = view.panorama.soles[view.role_ids[i]][actor.frame]
+						_check(absf(actor.position.y + (sole - 48) * actor.scale.y - view.contacts[i].y) <= 0.001, "contact " + label)
+					var visible_roles: Array = []
+					for metric in view.panorama.actor_metrics:
+						visible_roles.append(metric.role)
+					_check(visible_roles.count("ranger") + (1 if view.panorama.npc_visible else 0) == (1 if view.role_ids.has("ranger") or view.panorama.npc_visible else 0), "ranger " + label)
+					_check(save.snapshot(state).state == before, "state " + label)
+			paused = true
+			var clock: float = view.elapsed
+			view._process(1.0)
+			_check(view.elapsed == clock, "pause " + label)
+			paused = false
+			var finished := [0]
+			view.finished.connect(func(): finished[0] += 1)
+			view.finish()
+			view.finish()
+			_check(finished[0] == 1, "finish " + label)
+			view.free()
+	_check(cases == 217, "all F6 contexts")
+	_check(save.snapshot(state).state == before, "final state")
+	state.reset_run()
+	print("TRAVEL_BATCH02_PACK_RESULT %d %d %d cases=%d" % [checks, checks-failures, failures, cases])
+	quit(0 if failures == 0 else 1)

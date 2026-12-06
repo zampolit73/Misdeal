@@ -5,10 +5,11 @@ root=$(git rev-parse --show-toplevel)
 cd "$root"
 godot=$(realpath "${GODOT:?set GODOT to the tested Godot editor binary}")
 out=${1:?provide an output directory outside the checkout}
-profile=${2:-trimmed-final-five}
+profile=${2:-trimmed-travel-02}
 case "$profile" in
   conservative) preset=scripts/ci/raw_export_presets.cfg ;;
-  trimmed-final-five) preset=scripts/ci/raw_export_presets_trimmed.cfg ;;
+  trimmed-final-five) preset=scripts/ci/raw_export_presets_trimmed.cfg; baseline_profile=conservative; baseline_preset=scripts/ci/raw_export_presets.cfg ;;
+  trimmed-travel-02) preset=scripts/ci/raw_export_presets_travel02.cfg; baseline_profile=trimmed-final-five; baseline_preset=scripts/ci/raw_export_presets_trimmed.cfg ;;
   *) echo "Unknown internal profile: $profile" >&2; exit 2 ;;
 esac
 mkdir -p "$out"
@@ -55,6 +56,7 @@ p.write_text(s.replace(old, new))
 PY
 cp scripts/ci/raw_pack_probe.gd.txt "$tmp/raw_pack_probe.gd"
 cp scripts/ci/raw_export_final_five_probe.gd.txt "$tmp/five_probe.gd"
+cp scripts/ci/raw_export_travel_batch02_probe.gd.txt "$tmp/batch02_probe.gd"
 # The parser accepts only documented exact terminal diagnostics, records them
 # as OPEN, and fails actual runtime errors. Never strip them from the evidence.
 check_parse() {
@@ -77,22 +79,25 @@ run_raw_audit() {
   python3 scripts/ci/audit_raw_duplication.py --root . --pack "$pack" --manifest "$manifest" \
     --audit "$out/${prefix}raw-audit.json" --output "$out/${prefix}duplication.json" | tee "$out/${prefix}duplication-summary.log"
 }
-if [[ "$profile" == trimmed-final-five ]]; then
-  python3 scripts/ci/raw_export_manifest.py --root . --profile conservative --output "$out/conservative-manifest.json"
-  cp scripts/ci/raw_export_presets.cfg export_presets.cfg
-  cp export_presets.cfg "$out/conservative-presets.txt"
-  MISDEAL_RAW_EXPORT_MANIFEST="$out/conservative-manifest.json" XDG_DATA_HOME="$tmp/profile" timeout 300s "$godot" --headless --path . --export-pack RawCandidate "$tmp/Conservative.zip" > "$out/conservative-export.log" 2>&1
-  check_parse "$out/conservative-export.log"
-  run_raw_audit "$tmp/Conservative.zip" "$out/conservative-manifest.json" "$out/conservative-export.log" "conservative-"
+if [[ "$profile" != conservative ]]; then
+  python3 scripts/ci/raw_export_manifest.py --root . --profile "$baseline_profile" --output "$out/baseline-manifest.json"
+  cp "$baseline_preset" export_presets.cfg
+  cp export_presets.cfg "$out/baseline-presets.txt"
+  MISDEAL_RAW_EXPORT_MANIFEST="$out/baseline-manifest.json" XDG_DATA_HOME="$tmp/profile" timeout 300s "$godot" --headless --path . --export-pack RawCandidate "$tmp/Baseline.zip" > "$out/baseline-export.log" 2>&1
+  check_parse "$out/baseline-export.log"
+  run_raw_audit "$tmp/Baseline.zip" "$out/baseline-manifest.json" "$out/baseline-export.log" "baseline-"
+  (cd "$tmp/empty"; XDG_DATA_HOME="$tmp/baseline-batch02-profile" timeout 240s "$godot" --headless --main-pack "$tmp/Baseline.zip" \
+    --script "$tmp/batch02_probe.gd" -- "$baseline_profile") > "$out/baseline-batch02-packed.log" 2>&1
+  check_runtime travel_batch02 "$out/baseline-batch02-packed.log" "$out/baseline-batch02-gate.json"
   cp "$preset" export_presets.cfg
 fi
 XDG_DATA_HOME="$tmp/profile" timeout 300s "$godot" --headless --path . --export-pack RawCandidate "$tmp/RawCandidate.zip" > "$out/export.log" 2>&1
 check_parse "$out/export.log"
 test -s "$tmp/RawCandidate.zip"
 run_raw_audit "$tmp/RawCandidate.zip" "$MISDEAL_RAW_EXPORT_MANIFEST" "$out/export.log" ""
-if [[ "$profile" == trimmed-final-five ]]; then
-  python3 scripts/ci/compare_trimmed_export.py --baseline "$tmp/Conservative.zip" --candidate "$tmp/RawCandidate.zip" \
-    --baseline-manifest "$out/conservative-manifest.json" --candidate-manifest "$MISDEAL_RAW_EXPORT_MANIFEST" \
+if [[ "$profile" != conservative ]]; then
+  python3 scripts/ci/compare_trimmed_export.py --baseline "$tmp/Baseline.zip" --candidate "$tmp/RawCandidate.zip" \
+    --baseline-manifest "$out/baseline-manifest.json" --candidate-manifest "$MISDEAL_RAW_EXPORT_MANIFEST" \
     --output "$out/trimmed-comparison.json" | tee "$out/trimmed-comparison.log"
 fi
 (cd "$tmp/empty"; XDG_DATA_HOME="$tmp/five-profile" timeout 120s "$godot" --headless --main-pack "$tmp/RawCandidate.zip" \
@@ -102,6 +107,10 @@ check_runtime final_five "$out/final-five-packed.log" "$out/final-five-gate.json
   --script res://scripts/dev/act2_travel_batch2_motion_smoke.gd) > "$out/travel-packed.log" 2>&1
 check_runtime travel "$out/travel-packed.log" "$out/travel-gate.json"
 grep -E '^TRAVEL II motion: ([1-9][0-9]*)/\1 checks; 0 failures; [1-9][0-9]* cases$' "$out/travel-packed.log"
+# Exercise the retained legacy F6 route from the actual mounted ZIP.
+(cd "$tmp/empty"; XDG_DATA_HOME="$tmp/batch02-profile" timeout 240s "$godot" --headless --main-pack "$tmp/RawCandidate.zip" \
+  --script "$tmp/batch02_probe.gd" -- "$profile") > "$out/batch02-packed.log" 2>&1
+check_runtime travel_batch02 "$out/batch02-packed.log" "$out/batch02-gate.json"
 # Real Act I victory, then resume that precise persisted campaign in Act II.
 (cd "$tmp/empty"; XDG_DATA_HOME="$tmp/campaign-profile" timeout 240s "$godot" --headless --fixed-fps 60 --main-pack "$tmp/RawCandidate.zip" \
   --script res://scripts/dev/act1_control_run.gd -- ranger 29002 baseline assault) > "$out/act1-packed.log" 2>&1

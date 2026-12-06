@@ -7,7 +7,7 @@ from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 
 from audit_export_footprint import EXCLUDE, RAW_SUFFIX, archive_inventory, sha256
-from raw_export_manifest import CONSERVATIVE, TRIMMED, eligible, generate, get_tree, original_bytes
+from raw_export_manifest import CONSERVATIVE, PROFILES, eligible, generate, get_tree, original_bytes
 
 EXCLUDED = EXCLUDE + ("addons/misdeal_raw_export_probe/",)
 IMAGES = {
@@ -64,7 +64,7 @@ def verify_archive(pack, expected, raw_text, extra_excluded=()):
 def audit(root, pack, manifest, runtime_log, export_log):
     data = json.loads(manifest.read_text(encoding="utf-8"))
     profile = data.get("profile", CONSERVATIVE)
-    if profile not in (CONSERVATIVE, TRIMMED) or data != generate(root, profile):
+    if profile not in PROFILES or data != generate(root, profile):
         raise ValueError("Manifest differs from fresh tracked source inventory")
     expected = {r["path"]: r for r in data["files"]}
     if len(expected) != len(data["files"]) or not expected or any(not eligible(p) for p in expected):

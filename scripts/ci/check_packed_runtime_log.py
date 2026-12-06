@@ -35,6 +35,8 @@ def completion_index(lines, stage):
             hits.append(i)
         elif stage == "final_five" and re.fullmatch(r"FINAL_FIVE_PACK_RESULT ([1-9][0-9]*) \1 0", line):
             hits.append(i)
+        elif stage == "travel_batch02" and re.fullmatch(r"TRAVEL_BATCH02_PACK_RESULT ([1-9][0-9]*) \1 0 cases=217", line):
+            hits.append(i)
         elif stage == "raw" and re.fullmatch(r"RAW_RUNTIME_RESULT ([1-9][0-9]*) \1 0", line):
             hits.append(i)
     if len(hits) != 1:
@@ -77,7 +79,7 @@ def inspect(log, stage):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", choices=("raw", "travel", "act1", "act2", "final_five"), required=True)
+    parser.add_argument("--stage", choices=("raw", "travel", "act1", "act2", "final_five", "travel_batch02"), required=True)
     parser.add_argument("--log", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()

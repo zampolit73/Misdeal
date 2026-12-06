@@ -9,7 +9,7 @@ from zipfile import ZipFile
 
 from audit_export_footprint import REMAP, sha256
 from audit_raw_duplication import zip_sha
-from raw_export_manifest import AUTHORING_PREFIX, TRIMMED
+from raw_export_manifest import CONSERVATIVE, TRIMMED, TRAVEL_TRIMMED, profile_exclusions
 
 UID = ".godot/uid_cache.bin"
 CLASSES = ".godot/global_script_class_cache.cfg"
@@ -46,12 +46,16 @@ def class_rows(data):
 def compare(baseline, candidate, source_manifest, trimmed_manifest):
     src = {r["path"]: r for r in source_manifest["files"]}
     dst = {r["path"]: r for r in trimmed_manifest["files"]}
-    if (trimmed_manifest.get("profile") != TRIMMED
-            or trimmed_manifest.get("excluded_authoring_prefixes") != [AUTHORING_PREFIX]
+    src_profile = source_manifest.get("profile", CONSERVATIVE)
+    dst_profile = trimmed_manifest.get("profile")
+    if ((src_profile, dst_profile) not in ((CONSERVATIVE, TRIMMED), (TRIMMED, TRAVEL_TRIMMED))
+            or source_manifest.get("excluded_authoring_prefixes", []) != list(profile_exclusions(src_profile))
+            or trimmed_manifest.get("excluded_authoring_prefixes") != list(profile_exclusions(dst_profile))
             or source_manifest["source_revision"] != trimmed_manifest["source_revision"]
             or len(src) != len(source_manifest["files"]) or len(dst) != len(trimmed_manifest["files"])):
         raise ValueError("Bad paired manifest scope")
-    wanted = {p for p in src if p.startswith(AUTHORING_PREFIX)}
+    delta = tuple(p for p in profile_exclusions(dst_profile) if p not in profile_exclusions(src_profile))
+    wanted = {p for p in src if p.startswith(delta)}
     if not wanted or dst != {p:r for p,r in src.items() if p not in wanted}:
         raise ValueError("Candidate altered a retained manifest row")
     with ZipFile(baseline) as a, ZipFile(candidate) as b:
@@ -67,11 +71,11 @@ def compare(baseline, candidate, source_manifest, trimmed_manifest):
             for t in REMAP.findall(a.read(p).decode("utf-8")):
                 if t in A:
                     aliases.setdefault(t, set()).add(p.rsplit(".",1)[0])
-        targets = {t for t, paths in aliases.items() if any(p.startswith(AUTHORING_PREFIX) for p in paths)}
-        if any(any(not p.startswith(AUTHORING_PREFIX) for p in aliases[t]) for t in targets):
+        targets = {t for t, paths in aliases.items() if any(p.startswith(delta) for p in paths)}
+        if any(any(not p.startswith(delta) for p in aliases[t]) for t in targets):
             raise ValueError("An authoring import target also serves a retained resource")
         removed = set(A)-set(B)
-        expected_remove = {p for p in A if p.startswith(AUTHORING_PREFIX)} | targets
+        expected_remove = {p for p in A if p.startswith(delta)} | targets
         if set(B)-set(A) or removed != expected_remove:
             raise ValueError(f"Unexpected pack delta: removed mismatch {sorted(removed^expected_remove)[:10]}, added {sorted(set(B)-set(A))[:10]}")
         if bad := a.testzip():
@@ -93,7 +97,7 @@ def compare(baseline, candidate, source_manifest, trimmed_manifest):
                 raise ValueError(f"Retained member changed: {p}")
         old_uid, new_uid = uid_rows(a.read(UID)), uid_rows(b.read(UID))
         omitted_uid = {uid:path for uid,path in old_uid.items() if uid not in new_uid}
-        if (any(not p.startswith("res://"+AUTHORING_PREFIX) for p in omitted_uid.values())
+        if (any(not p.startswith(tuple("res://"+prefix for prefix in delta)) for p in omitted_uid.values())
                 or new_uid != {uid:path for uid,path in old_uid.items() if uid not in omitted_uid}):
             raise ValueError("UID cache changed a retained binding")
         if class_rows(a.read(CLASSES)) != class_rows(b.read(CLASSES)):
@@ -101,6 +105,7 @@ def compare(baseline, candidate, source_manifest, trimmed_manifest):
         return {
             "schema":"misdeal-internal-trimmed-export-comparison-v1",
             "source_revision":source_manifest["source_revision"],
+            "baseline_profile":src_profile,"candidate_profile":dst_profile,"delta_prefixes":list(delta),
             "baseline":{"archive_sha256":sha256(baseline),"bytes":baseline.stat().st_size,"members":len(A)},
             "candidate":{"archive_sha256":sha256(candidate),"bytes":candidate.stat().st_size,"members":len(B)},
             "bytes_saved":baseline.stat().st_size-candidate.stat().st_size,
