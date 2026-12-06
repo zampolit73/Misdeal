@@ -42,6 +42,13 @@ jobs:
           grep -F 'DIVERSITY11_RESULT {"cases":64,"checks":963,"failures":0,"pairs":32}' "$RUNNER_TEMP/diversity-linked.log"
           test "$(grep -c '^DIVERSITY11_CASE ' "$RUNNER_TEMP/diversity-linked.log")" = 64
           if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/diversity-linked.log"; then exit 1; fi
+      - name: Matched Cursed Armory A/B audit
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) timeout 600s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/combat_diversity_armory_audit.gd 2>&1 | tee "$RUNNER_TEMP/diversity-armory.log"
+          grep -F 'DIVERSITY12_RESULT {"cases":48,"checks":639,"failures":0,"pairs":24}' "$RUNNER_TEMP/diversity-armory.log"
+          test "$(grep -c '^DIVERSITY12_CASE ' "$RUNNER_TEMP/diversity-armory.log")" = 48
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/diversity-armory.log"; then exit 1; fi
       - name: QA hub catalog
         run: |
           set -euo pipefail

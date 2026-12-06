@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Combat Diversity 1.2 scoped candidate (2026-12-06):** [Cursed Armory](COMBAT_DIVERSITY_1_2.md). Armor special replaces, not supplements, ordinary melee; locked actual floor polygon governs hits, warning/recovery anchor source, previous vulnerability multiplier restored, actual pet is a valid occupant. No campaign promotion or art approval from functional test; 4 observed natural multi-occupant hits, all wins and composite opener balance unresolved. Keep same-act stand-ins QA-only.
+
 **Combat Diversity 1.1 scoped gate (2026-12-06):** [paired audit](COMBAT_DIVERSITY_1_1.md). New encounter variations must earn a distinct decision through observed natural battle behaviour, not merely a controlled forced hit, high test count, art reskin or blanket stat inflation. F6 net–cleaver candidate remains diagnostic (32 matched A/B pairs, zero linked natural strikes); no production promotion. Same-act enemies, approved art and D168 remain binding.
 
 The table gives cross-cutting rules and points to the complete domain records. Scoped approvals continue to apply to their content. Check later entries and explicit supersessions before reusing an older instruction. [Decision IDs and full records](archive/DECISION_INDEX.md).

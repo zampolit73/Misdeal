@@ -158,6 +158,16 @@ static func entries() -> Array[Dictionary]:
 		"variant_label":"Расстановка врага (QA):","variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1},{"label":"III · копейщик прикрывает","value":2},{"label":"IV · прикрытие снизу","value":3}],
 		"desc":"Кандидат B: рубака преследует пойманного героя, без дополнительного урона или здоровья. Сравните с механикой QA; временные арты."})
 	used[linked_path] = true
+	# A/B armory: same isolated roster, ordinary attacks versus locked sector.
+	for spec in [["a","A · обычные атаки"],["b","B · замах и уязвимость"]]:
+		var path := "res://scenes/dev/combat_diversity_armory_" + str(spec[0]) + ".tscn"
+		rows.append({"id":"diversity12:armory_"+str(spec[0]),"act":"I","group":"БОЙ",
+			"title":"ПРОКЛЯТАЯ ОРУЖЕЙНАЯ · "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
+			"search":"diversity12 combat diversity cursed_armory",
+			"variant_label":"Расстановка врага (QA):",
+			"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
+			"desc":"Одинаковые противники и характеристики; сравните обычный удар и секторный замах. Арт временный, бой не входит в кампанию."})
+		used[path] = true
 	# All remaining authored F6 scenes remain reachable, clearly separated from
 	# the current tools so rejected historical art is not presented as live art.
 	var files:=DirAccess.get_files_at("res://scenes/dev")

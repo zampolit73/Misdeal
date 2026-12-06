@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EncounterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/encounter_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+encounter_id = "qa_diversity_cursed_armory"
+title = "ПРОКЛЯТАЯ ОРУЖЕЙНАЯ"
+card_text = "В пустых доспехах шевелится чужая воля. Два мёртвых караульных не дают обойти их."
+wizard_line = "В этих латах давно никого нет. Но попробуй заставить их разжать пальцы."
+arena_id = "iron_wall"
+enemy_unit_paths = PackedStringArray("res://resources/encounters/qa_combat_diversity/armory_plate.tres", "res://resources/units/bone_bailiff.tres", "res://resources/units/bone_thrall.tres")
+enemy_names = PackedStringArray("Пустые доспехи (макет)", "Оружейник (макет)", "Караульный")
+enemy_positions = PackedVector2Array(855, 245, 980, 160, 925, 360)
+alternate_enemy_positions = PackedVector2Array(865, 350, 950, 175, 1020, 345)
+formation_hint = "Доспехи впереди в центре; караульные по сторонам."
+alternate_formation_hint = "Доспехи на нижней линии, оружейник выше."
+planning_hint = "НЕ ПОДСТАВЛЯЙТЕ ВЕСЬ ОТРЯД ПОД ОДИН ЗАМАХ."
+planning_hint_detail = "Доспехи фиксируют сектор перед собой, стоят на месте и бьют по находящимся в нём героям. После удара их можно атаковать в период восстановления."

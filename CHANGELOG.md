@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Combat Diversity 1.2 — Cursed Armory · 2026-12-06
+
+- Add F6-only A/B encounter with same roster, two formations and real tactical planner. B replaces armor's ordinary strike with locked 110° clipped floor sector, true occupant damage, 1.1 s warning and 1.6 s recovery vulnerability; previous state restored on cancel/death/finish/exit. Geometric QA cues and existing Act I placeholder art only.
+- Run 24 matched pairs including three solos, duo, trio and real Jack state; 639/639 local checks, 36 resolved sweeps, 40 actual occupants, four multi-target strikes, actual recovery damage, zero regular B hits. All wins; tactical opener/balance and native art review remain open. Old 148/148, F6 438, dedicated CI extended. No production changes.
+
 ## Combat Diversity 1.1 — matched net–cleaver experiment · 2026-12-06
 
 - Add isolated F6 A/B comparison for Weaver’s Yard; actual caught-unit pursuit using ordinary movement, attack range/cooldown/damage; temporary speed restoration and actual link/hit telemetry. Two additional screened deployments per variant; no production stat changes.

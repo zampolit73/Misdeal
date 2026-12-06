@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Combat Diversity 1.2:** [Cursed Armory A/B](COMBAT_DIVERSITY_1_2.md) implemented F6-only; 639/639 and 24 matched pairs, actual multi-occupant strikes with Jack and recovery damage, no ordinary attack duplication. All wins, hold opener worse than packed; not a balance or art acceptance. Three of eight planned fights have playable QA mechanics (Battery, Weaver, Armory). Next original Battery visual options (D168) and Abandoned Orchard slinger/ambusher; native 1× and gameplay review, role animation and slot/save regression before promotion. Preserve 12+XIII/F5 and 14.4.
+
 **Combat Diversity 1.1:** [paired audit](COMBAT_DIVERSITY_1_1.md) complete technically (963/963, 32 A/B pairs, F6 436), but all win and zero natural net→cleaver strikes. Keep candidate as diagnostic, no campaign promotion. Next prioritize one distinct additional mechanics pilot (Armory sweep or Orchard slinger/ambusher) and D168 original Battery arena/card art options; only promote after mechanics, native distinct role art and animation, player review, slot odds and save/resume. Preserve the original 4+4 backlog, 12+XIII and separate 14.4 gates.
 
 **Combat Diversity 1.0 — additional user priority:** [eight proposed battles](COMBAT_DIVERSITY_1_0.md); two QA-only initial mechanics pilots entered, local 148/148 and 435 F6 routes. Keep existing F5 I–XII/XIII and rights/lifetime gates. Next evaluate matched plans/weak net pressure and present original art choices, then six additional scoped pilots; only approved, balanced encounters enter production.
