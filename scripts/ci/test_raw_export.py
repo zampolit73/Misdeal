@@ -173,6 +173,31 @@ class RawExportTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 inspect(invalid,"travel_batch02")
 
+    def test_v5_gate_requires_full_normal_run_and_rejects_preterminal_errors(self):
+        marker = "TRAVEL_MERCHANT_V5_LIVE_SMOKE: 69 V5 contexts · 1879 checks · 0 failures (fallback-only=false)"
+        self.assertEqual(inspect(marker, "v5_merchant")["functional_gate"], "PASS")
+        for bad in (marker.replace("69 V5","68 V5"),marker.replace("1879","1878"),
+                    marker.replace("0 failures","1 failures"),marker.replace("false","true"),
+                    marker+"\n"+marker, marker+"\n"+marker.replace("0 failures","7 failures"),
+                    "ERROR: missing texture\n"+marker):
+            with self.assertRaises(ValueError):
+                inspect(bad,"v5_merchant")
+        relic = "TRAVEL_RELIC_V5_LIVE_SMOKE: 39 contexts · 1017 checks · 0 failures"
+        teardown = "ERROR: 1 resources still in use at exit (run with --verbose for details).\n   at: clear (core/io/resource.cpp:822)"
+        self.assertEqual(inspect(relic+"\n"+teardown,"v5_relic")["shutdown_status"],"OPEN")
+        for bad in (teardown+"\n"+relic,relic+"\n"+teardown+"\nERROR: playback failed",relic+"\n"+teardown.replace("at: clear","at: something_else")):
+            with self.assertRaises(ValueError):
+                inspect(bad,"v5_relic")
+
+    def test_blood_ledger_requires_all_actual_routes_once_and_in_order(self):
+        rows=["BLOOD_LEDGER_PILOT_PASS: "+mode for mode in ["relic","scar","leave","no_travel","4/4 actual routes"]]
+        log="\n".join(rows)
+        self.assertEqual(inspect(log,"blood_ledger")["functional_gate"],"PASS")
+        for bad in ("\n".join(rows[1:]), "\n".join([rows[1],rows[0],*rows[2:]]),
+                    log+"\n"+rows[0],log+"\nERROR: unexpected",rows[-1]):
+            with self.assertRaises(ValueError):
+                inspect(bad,"blood_ledger")
+
     def test_exact_terminal_diagnostics_not_runtime_error_allowlist(self):
         terminal = "ACT II natural campaign: 126/126 checks; 0 failures"
         error = "ERROR: 1 resources still in use at exit (run with --verbose for details)."

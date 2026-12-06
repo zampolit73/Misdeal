@@ -14,8 +14,42 @@ RESOURCE_ERROR = re.compile(
 OBJECT_LOCATION = re.compile(r"\s+at: cleanup \(core/object/object\.cpp:[0-9]+\)")
 RESOURCE_LOCATION = re.compile(r"\s+at: clear \(core/io/resource\.cpp:[0-9]+\)")
 
+# Explicit full-route counts for the five Batch 02 live renderer fixtures.
+# A partial/negative/fallback-only result cannot pass the normal route gate.
+V5_STAGES = {
+    "v5_merchant": (69, 1879, True, True),
+    "v5_forge": (19, 236, True, True),
+    "v5_road": (112, 2207, False, True),
+    "v5_relic": (39, 1017, False, False),
+    "v5_ritual": (54, 1407, False, False),
+}
+RECEIPT_STAGE = "blood_ledger"
+RECEIPT_PREFIX = "BLOOD_LEDGER_PILOT_PASS: "
+RECEIPT_ROWS = ("relic", "scar", "leave", "no_travel", "4/4 actual routes")
+STAGES = ("raw", "travel", "act1", "act2", "final_five", "travel_batch02", *V5_STAGES, RECEIPT_STAGE)
+# These real scene drivers have shown exact terminal Godot teardown diagnostics.
+# They remain open issues, never accepted before an authentic complete result.
+TEARDOWN_STAGES = {"act1", "act2", "final_five", *V5_STAGES, RECEIPT_STAGE}
+RESOURCE_TEARDOWN_STAGES = TEARDOWN_STAGES - {"final_five"}
+
 def completion_index(lines, stage):
     """Require exactly one authentic terminal marker before classifying any teardown."""
+    if stage in V5_STAGES:
+        contexts, checks, v5_word, fallback = V5_STAGES[stage]
+        prefix = "TRAVEL_" + stage.removeprefix("v5_").upper() + "_V5_LIVE_SMOKE:"
+        expected = f"{prefix} {contexts}{' V5' if v5_word else ''} contexts · {checks} checks · 0 failures"
+        if fallback:
+            expected += " (fallback-only=false)"
+        rows = [(i, line) for i, line in enumerate(lines) if line.startswith(prefix)]
+        if len(rows) != 1 or rows[0][1] != expected:
+            raise ValueError(f"{stage}: missing, incomplete, failed or duplicate normal result")
+        return rows[0][0]
+    if stage == RECEIPT_STAGE:
+        rows = [(i, line.removeprefix(RECEIPT_PREFIX)) for i, line in enumerate(lines)
+                if line.startswith(RECEIPT_PREFIX)]
+        if tuple(r for _, r in rows) != RECEIPT_ROWS:
+            raise ValueError("blood_ledger: expected four ordered actual routes and one terminal marker")
+        return rows[-1][0]
     hits = []
     for i, line in enumerate(lines):
         if stage in {"act1", "act2"}:
@@ -49,10 +83,10 @@ def inspect(log, stage):
         raise ValueError("Engine parse/script error")
     done = completion_index(lines, stage)
     diagnostics = []
-    # Only campaign drivers have documented teardown diagnostics. From their
+    # Only scoped real-scene drivers have documented teardown diagnostics. From their
     # terminal marker onward accept just blank lines and exact message/location
     # pairs. An unrelated runtime error or misplaced shutdown message still fails.
-    if stage in {"act1", "act2", "final_five"}:
+    if stage in TEARDOWN_STAGES:
         tail = [(i, l) for i, l in enumerate(lines[done + 1:], done + 1) if l.strip()]
         j = 0
         while j < len(tail):
@@ -62,7 +96,7 @@ def inspect(log, stage):
             location = OBJECT_LOCATION
             if not m:
                 kind = "resource_in_use"
-                m = RESOURCE_ERROR.fullmatch(line) if stage in {"act1", "act2"} else None
+                m = RESOURCE_ERROR.fullmatch(line) if stage in RESOURCE_TEARDOWN_STAGES else None
                 location = RESOURCE_LOCATION
             if not m or j + 1 >= len(tail) or not location.fullmatch(tail[j + 1][1]):
                 raise ValueError(f"Unexpected post-completion output on line {i+1}: {line}")
@@ -79,7 +113,7 @@ def inspect(log, stage):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", choices=("raw", "travel", "act1", "act2", "final_five", "travel_batch02"), required=True)
+    parser.add_argument("--stage", choices=STAGES, required=True)
     parser.add_argument("--log", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()

@@ -1,5 +1,11 @@
 # Misdeal — changelog
 
+## Demo readiness 14.2 — live Travel V5 regression gate · 2026-12-06
+
+- Reproduce eight stale assertions against actual approved runtime; update Merchant timed reveal and Forge/Relic renderer isolation plus explicit legacy V4 checks, no game or art change.
+- Actual source and mounted E checks: Merchant 1879/1879, Forge 236/236; all five live families 6746/6746 over 293 contexts, real Blood Ledger 4/4 at natural clock. Preserve observed terminal leaks as OPEN, record invalid accelerated driver attempt.
+- Add complete normal V5 and actual receipt gates to internal export CI, strict exact markers and post-terminal diagnostics; 13 helper tests pass. 14.1 raw CI success, 35-member artifact digest/CRC/runtime verified; prior Smart QA and new CI pending, release blocked.
+
 ## Demo readiness 14.1 — measured Travel authoring trim · 2026-12-06
 
 - Verify prior 14.0 paired export and Smart QA CI, original 31-member artifact digest/CRC and runtime gates.

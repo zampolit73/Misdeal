@@ -1,0 +1,1316 @@
+{
+  "schema": "misdeal-travel-v5-gate-14.2-v1",
+  "date": "2026-12-06",
+  "source_revision": "112e90d1f3d2b35efa55fec50a1c7e5781764b56",
+  "engine": "Godot 4.7.2.stable.official.ed1daf0bf",
+  "previous_ci": {
+    "raw_export_run_id": 47640926438,
+    "raw_export_status": "success",
+    "smart_qa_run_id": 47640926424,
+    "smart_qa_status_at_last_observation": "in_progress",
+    "artifact_id": 15984670147,
+    "artifact_sha256": "f2dde3c5f4c45cf85fe2756573a3ba8b3da5521200f0afb3708945d2d71afd63",
+    "published_sha256_matches": true,
+    "crc_pass": true,
+    "member_sha256": {
+      "act1-packed.log": "bea236866848219c83902191d5d3ac4784eccf0b69f5bfc562d7f5daafdf4607",
+      "act1-gate.json": "5216d0b6190edd04b22037251d092c0b8dc59db1aacc8974431eb78bd5af0b45",
+      "act2-gate.json": "30f270640f97fa226af71e732fea981a5215091732fcec002e427fab8e7b5c44",
+      "act2-packed.log": "50688b12a66d659804eeb9b572e18f2f05b5c42c6968ae9e0ca12434214437b5",
+      "baseline-batch02-gate.json": "4583f93de76f3c6be08b85101612fc054ee1a736a1453428cda538a0616ca2c2",
+      "baseline-batch02-packed.log": "a2063e42961cca31baf13eb8c281e764774ee5582c1f9bd064eff3173ba0b447",
+      "baseline-duplication-summary.log": "99432a6e5f8796a72ba12cd989f47bf1e10cb79d734878e5b0f54833e02288d0",
+      "baseline-duplication.json": "3b0c2b7c1d8286f31827b6766de81290b60ffc14de7e980123e55285b6ea2739",
+      "baseline-export.log": "9b27d8347a724d8f7f19febb52acb6c385ff71b1b0c288ab08dc8eb52afbdf07",
+      "baseline-manifest.json": "0e01d10398e4e54d1ee68973d780d8039b68280bf3ca5854af3efb604b1f999a",
+      "baseline-presets.txt": "f3a21dba598735589893cf4c3520461934196fe8f01a1170cf3225e0151e9a91",
+      "baseline-raw-audit.json": "191c5b8f2f1418c9f8d48fdf97d65592a968f47522de6f17762611427d7cbe0d",
+      "baseline-raw-gate.json": "cc455f7b7f2cf3d7733ae28352fc6fdff87a7424acc644da63a39f4915434d54",
+      "baseline-raw-runtime.log": "067860532e5f12091811b81f7cc80978f745aaad6230b1bde80812cb93d0d36a",
+      "baseline-summary.log": "433832744cd4cee65beac9f15306e45c12d5c843cf0eb8aebc876b7f5bbd2a45",
+      "batch02-gate.json": "4583f93de76f3c6be08b85101612fc054ee1a736a1453428cda538a0616ca2c2",
+      "batch02-packed.log": "a2063e42961cca31baf13eb8c281e764774ee5582c1f9bd064eff3173ba0b447",
+      "duplication-summary.log": "246d6c1961b2812cc8084ee84a8da657ec4aaf6b46b7a75f286ff8434b745761",
+      "duplication.json": "4a14440a3fec5c43a6d9cb716de8abe85395ac36f02c0a6f7184560d10c9f975",
+      "export.log": "1a7194b5dfeaedefd4cdb0a7139a42f38cc828d89966708a2d54ffd01da46012",
+      "final-five-gate.json": "7bc1c3fd53b6c0a30b3e20ad8664090cc5a219024b05e420ece4dc787b7bc57b",
+      "godot-version.txt": "edff16c1721dd4ae989cadf29a01f574ae8d51b118221f664725bd6980bbba5d",
+      "final-five-packed.log": "01651380f5579b2c6e510a7ef15940db9022c453fc4603a517fa17fa4b8c989c",
+      "import.log": "51e362428890e6c3a3555286e56e8e65c38f7490b90475510e90b14acb98257c",
+      "presets.txt": "e3bc60bc3eec53179d782ab8e45691ac1222ad60876f5d882afdcf46748ca81d",
+      "raw-audit.json": "f082f0a919437112d6be8b43c70480c2388cc55a061849b719818ea868ab3735",
+      "raw-gate.json": "1d592cbbfc0a3ad8aba7d1c5953216a2fd5a3691c60f36dce25bef45b3c485d1",
+      "raw-manifest.json": "0b8e4eed0cb8a5bb18763f82d24cf27c67605b06ec0e8b0e58df5570f834ea4f",
+      "raw-runtime.log": "2f5f177c2914176156c7b8fec2bb4b0ab350d2bc68c5fee42b86d891e75b8096",
+      "revision.txt": "cd2ba57c3544cc94dd7867675859a4457da92852ff5e6e2231bfb96866758f9b",
+      "summary.log": "7259dd5a7e369a216691abc3884c93e2bbb5e9ba174392892dd1ddfd82240382",
+      "travel-gate.json": "d946b4b61b78a8d868e22a3e45da65953f1b3a302c74861b6da1cf4fe57ebebe",
+      "travel-packed.log": "b56efacd050c436d910c06272fe0a4560519369e3d513caaf011cc8522e0ef84",
+      "trimmed-comparison.json": "b0fcc3b6a239c110d51c273df9c1cf9b1201769dc73711709bf771519a797254",
+      "trimmed-comparison.log": "20e2ecda4cd13a19c7e375bb413cf995ab99af903d079fd52b80d90b7c6d49a5"
+    },
+    "comparison": {
+      "schema": "misdeal-internal-trimmed-export-comparison-v1",
+      "source_revision": "112e90d1f3d2b35efa55fec50a1c7e5781764b56",
+      "baseline_profile": "trimmed-final-five",
+      "candidate_profile": "trimmed-travel-02",
+      "delta_prefixes": [
+        "assets/pixel/travel/batch_02/blood_ledger/source/",
+        "assets/pixel/travel/batch_02/broken_crown/source/",
+        "assets/pixel/travel/batch_02/candle_seller/source/",
+        "assets/pixel/travel/batch_02/curse_forge/source/",
+        "assets/pixel/travel/batch_02/debtor_bones/source/",
+        "assets/pixel/travel/batch_02/rattling_bridge/source/",
+        "assets/pixel/travel/batch_02/wizard_tithe/source/",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/"
+      ],
+      "baseline": {
+        "archive_sha256": "236027f1ec5c4741e15ea4e81f37ce03dfdfdcc28c340faa4210cf53f2679b3a",
+        "bytes": 926622753,
+        "members": 5838
+      },
+      "candidate": {
+        "archive_sha256": "c2c918d2ab444d67856b94dfb66c80ae3464192366fd105af3b5d81ed2e52a80",
+        "bytes": 877523562,
+        "members": 5804
+      },
+      "bytes_saved": 49099191,
+      "removed_members": [
+        ".godot/imported/approved_master.png-090809e26ed175452cf29d51ff307010.ctex",
+        ".godot/imported/break_edit.png-0442fb5f7f5e4ae12fd17a411ecd7b1b.ctex",
+        ".godot/imported/melt_edit.png-d1167f2ef694a48ce406ffe13c490f6a.ctex",
+        ".godot/imported/original_master.png-003e3bc697493e59274f816cc16bb2e2.ctex",
+        ".godot/imported/original_master.png-1bfe18297bce7155d7aa650adfaa40e9.ctex",
+        ".godot/imported/original_master.png-2c2d46c2b53e16a3c9216fd251858f51.ctex",
+        ".godot/imported/original_master.png-33205c14b3f45c7773d8c987ec12ce08.ctex",
+        ".godot/imported/original_master.png-3b37b024a59ebbf66a66086e9b512d27.ctex",
+        ".godot/imported/original_master.png-544286f61936824235a62e58b303858b.ctex",
+        ".godot/imported/original_master.png-9bac5a2b7b98b889e07448b9f53dccc0.ctex",
+        ".godot/imported/wear_edit.png-3868aadc444868c6e5b9ce795a341416.ctex",
+        "assets/pixel/travel/batch_02/blood_ledger/source/original_master.png",
+        "assets/pixel/travel/batch_02/blood_ledger/source/original_master.png.import",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/approved_master.png",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/approved_master.png.import",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/break_edit.png",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/break_edit.png.import",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/melt_edit.png",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/melt_edit.png.import",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/prompts.json",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/wear_edit.png",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/wear_edit.png.import",
+        "assets/pixel/travel/batch_02/broken_crown/source/original_master.png",
+        "assets/pixel/travel/batch_02/broken_crown/source/original_master.png.import",
+        "assets/pixel/travel/batch_02/candle_seller/source/original_master.png",
+        "assets/pixel/travel/batch_02/candle_seller/source/original_master.png.import",
+        "assets/pixel/travel/batch_02/curse_forge/source/original_master.png",
+        "assets/pixel/travel/batch_02/curse_forge/source/original_master.png.import",
+        "assets/pixel/travel/batch_02/debtor_bones/source/original_master.png",
+        "assets/pixel/travel/batch_02/debtor_bones/source/original_master.png.import",
+        "assets/pixel/travel/batch_02/rattling_bridge/source/original_master.png",
+        "assets/pixel/travel/batch_02/rattling_bridge/source/original_master.png.import",
+        "assets/pixel/travel/batch_02/wizard_tithe/source/original_master.png",
+        "assets/pixel/travel/batch_02/wizard_tithe/source/original_master.png.import"
+      ],
+      "removed_raw_originals": 11,
+      "removed_import_targets": 11,
+      "added_members": 0,
+      "common_members_exact_sha256": 5802,
+      "changed_engine_metadata": {
+        ".godot/global_script_class_cache.cfg": [
+          "7dd505a2b693cf59310de0d23e31ea17e7e0190e10c046c6e52e22fc6967ad17",
+          "b0b12ac2dce4b553945c087f45ab484106317178224cf7e29296897af6f8fe71"
+        ],
+        ".godot/uid_cache.bin": [
+          "b3e99709642703344736390989760d4b10ea8ae370752890affc7f05ed9f8074",
+          "859dc68cdaa2f4bfa808ffc056850fa456f9d5fb4a81bdc2bc4e7f7a83f8b4d1"
+        ]
+      },
+      "uid_bindings_removed": 11,
+      "retained_uid_bindings_exact": 1875,
+      "global_class_records_identical": 27,
+      "scope": "Internal data ZIP only; removed an explicitly reviewed authoring-source namespace, not live media. Both CRCs pass and all retained payloads match SHA except two semantically checked Godot caches. Not a release/license/complete dependency proof.",
+      "pass": true
+    },
+    "raw_audit": {
+      "schema": "misdeal-internal-raw-export-audit-v1",
+      "source_revision": "112e90d1f3d2b35efa55fec50a1c7e5781764b56",
+      "manifest_sha256": "0b8e4eed0cb8a5bb18763f82d24cf27c67605b06ec0e8b0e58df5570f834ea4f",
+      "archive": {
+        "archive_sha256": "c2c918d2ab444d67856b94dfb66c80ae3464192366fd105af3b5d81ed2e52a80",
+        "archive_bytes": 877523562,
+        "zip_members": 5804,
+        "zip_crc_verified": true,
+        "uncompressed_bytes": 893761347,
+        "groups": {
+          "other": {
+            "members": 4794,
+            "uncompressed_bytes": 891220420
+          },
+          "ambience": {
+            "members": 6,
+            "uncompressed_bytes": 312478
+          },
+          "developer_routes": {
+            "members": 1002,
+            "uncompressed_bytes": 2087383
+          },
+          "unmapped_engine_internal": {
+            "members": 2,
+            "uncompressed_bytes": 141066
+          }
+        }
+      },
+      "exact_raw_files": 956,
+      "exact_raw_bytes": 308306033,
+      "exact_text_files": 377,
+      "runtime_exact_raw_files": 956,
+      "runtime_images": [
+        {
+          "decoded": true,
+          "height": 720,
+          "ok": true,
+          "path": "res://assets/pixel/travel/batch_02/blood_ledger/layers/base_1280.png",
+          "resource": true,
+          "texture": true,
+          "width": 1280
+        },
+        {
+          "decoded": true,
+          "height": 768,
+          "ok": true,
+          "path": "res://assets/pixel/travel/last_dawn_posthouse/bone_pigeon.png",
+          "resource": true,
+          "texture": true,
+          "width": 960
+        },
+        {
+          "decoded": true,
+          "height": 720,
+          "ok": true,
+          "path": "res://assets/pixel/travel/act2_batch2/mill/plate.webp",
+          "resource": false,
+          "texture": false,
+          "width": 1280
+        }
+      ],
+      "runtime_audio": [
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/armor-fall.ogg",
+          "seconds": 0.494195014238358
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/arrow-hit.ogg",
+          "seconds": 0.265600919723511
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/bones.ogg",
+          "seconds": 1.1319727897644
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/cloth-hit.ogg",
+          "seconds": 0.135192736983299
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/coins.ogg",
+          "seconds": 0.133786842226982
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/creak.ogg",
+          "seconds": 6.58126974105835
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/dice.ogg",
+          "seconds": 0.402471661567688
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/dungeon.ogg",
+          "seconds": 94.3097534179688
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/metal.ogg",
+          "seconds": 0.143446713685989
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/paper.ogg",
+          "seconds": 0.584081649780273
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/stone-door.ogg",
+          "seconds": 1.62517011165619
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/stone-step.ogg",
+          "seconds": 0.112789116799831
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/warden-bell.ogg",
+          "seconds": 1.74086165428162
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/wind.ogg",
+          "seconds": 5.95929145812988
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/wood-step.ogg",
+          "seconds": 0.251564621925354
+        }
+      ],
+      "exclusion_leaks": 0,
+      "unresolved_literal_paths": {},
+      "scope": "Conservative internal data ZIP diagnostic; not a complete dependency closure, executable, rights clearance, or release authorization.",
+      "profile": "trimmed-travel-02",
+      "excluded_authoring_prefixes": [
+        "assets/pixel/events/final_five/sources/",
+        "assets/pixel/travel/batch_02/blood_ledger/source/",
+        "assets/pixel/travel/batch_02/broken_crown/source/",
+        "assets/pixel/travel/batch_02/candle_seller/source/",
+        "assets/pixel/travel/batch_02/curse_forge/source/",
+        "assets/pixel/travel/batch_02/debtor_bones/source/",
+        "assets/pixel/travel/batch_02/rattling_bridge/source/",
+        "assets/pixel/travel/batch_02/wizard_tithe/source/",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/"
+      ],
+      "pass": true
+    },
+    "baseline_raw_audit": {
+      "schema": "misdeal-internal-raw-export-audit-v1",
+      "source_revision": "112e90d1f3d2b35efa55fec50a1c7e5781764b56",
+      "manifest_sha256": "0e01d10398e4e54d1ee68973d780d8039b68280bf3ca5854af3efb604b1f999a",
+      "archive": {
+        "archive_sha256": "236027f1ec5c4741e15ea4e81f37ce03dfdfdcc28c340faa4210cf53f2679b3a",
+        "archive_bytes": 926622753,
+        "zip_members": 5838,
+        "zip_crc_verified": true,
+        "uncompressed_bytes": 943479898,
+        "groups": {
+          "other": {
+            "members": 4828,
+            "uncompressed_bytes": 940937991
+          },
+          "ambience": {
+            "members": 6,
+            "uncompressed_bytes": 312478
+          },
+          "developer_routes": {
+            "members": 1002,
+            "uncompressed_bytes": 2087383
+          },
+          "unmapped_engine_internal": {
+            "members": 2,
+            "uncompressed_bytes": 142046
+          }
+        }
+      },
+      "exact_raw_files": 967,
+      "exact_raw_bytes": 337516272,
+      "exact_text_files": 378,
+      "runtime_exact_raw_files": 967,
+      "runtime_images": [
+        {
+          "decoded": true,
+          "height": 720,
+          "ok": true,
+          "path": "res://assets/pixel/travel/batch_02/blood_ledger/layers/base_1280.png",
+          "resource": true,
+          "texture": true,
+          "width": 1280
+        },
+        {
+          "decoded": true,
+          "height": 768,
+          "ok": true,
+          "path": "res://assets/pixel/travel/last_dawn_posthouse/bone_pigeon.png",
+          "resource": true,
+          "texture": true,
+          "width": 960
+        },
+        {
+          "decoded": true,
+          "height": 720,
+          "ok": true,
+          "path": "res://assets/pixel/travel/act2_batch2/mill/plate.webp",
+          "resource": false,
+          "texture": false,
+          "width": 1280
+        }
+      ],
+      "runtime_audio": [
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/armor-fall.ogg",
+          "seconds": 0.494195014238358
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/arrow-hit.ogg",
+          "seconds": 0.265600919723511
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/bones.ogg",
+          "seconds": 1.1319727897644
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/cloth-hit.ogg",
+          "seconds": 0.135192736983299
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/coins.ogg",
+          "seconds": 0.133786842226982
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/creak.ogg",
+          "seconds": 6.58126974105835
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/dice.ogg",
+          "seconds": 0.402471661567688
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/dungeon.ogg",
+          "seconds": 94.3097534179688
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/metal.ogg",
+          "seconds": 0.143446713685989
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/paper.ogg",
+          "seconds": 0.584081649780273
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/stone-door.ogg",
+          "seconds": 1.62517011165619
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/stone-step.ogg",
+          "seconds": 0.112789116799831
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/warden-bell.ogg",
+          "seconds": 1.74086165428162
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/wind.ogg",
+          "seconds": 5.95929145812988
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/wood-step.ogg",
+          "seconds": 0.251564621925354
+        }
+      ],
+      "exclusion_leaks": 0,
+      "unresolved_literal_paths": {},
+      "scope": "Conservative internal data ZIP diagnostic; not a complete dependency closure, executable, rights clearance, or release authorization.",
+      "profile": "trimmed-final-five",
+      "excluded_authoring_prefixes": [
+        "assets/pixel/events/final_five/sources/"
+      ],
+      "pass": true
+    },
+    "independent_runtime_gate_replay": {
+      "baseline-raw-runtime": {
+        "stage": "raw",
+        "functional_gate": "PASS",
+        "completion_line": 988,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "raw-runtime": {
+        "stage": "raw",
+        "functional_gate": "PASS",
+        "completion_line": 977,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "baseline-batch02-packed": {
+        "stage": "travel_batch02",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "batch02-packed": {
+        "stage": "travel_batch02",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "final-five-packed": {
+        "stage": "final_five",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "OPEN",
+        "shutdown_diagnostics": [
+          {
+            "kind": "objectdb",
+            "count": 2,
+            "line": 4,
+            "message": "WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          }
+        ]
+      },
+      "travel-packed": {
+        "stage": "travel",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "act1-packed": {
+        "stage": "act1",
+        "functional_gate": "PASS",
+        "completion_line": 125,
+        "shutdown_status": "OPEN",
+        "shutdown_diagnostics": [
+          {
+            "kind": "objectdb",
+            "count": 138,
+            "line": 126,
+            "message": "WARNING: 138 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          }
+        ]
+      },
+      "act2-packed": {
+        "stage": "act2",
+        "functional_gate": "PASS",
+        "completion_line": 25,
+        "shutdown_status": "OPEN",
+        "shutdown_diagnostics": [
+          {
+            "kind": "objectdb",
+            "count": 42,
+            "line": 26,
+            "message": "WARNING: 42 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          }
+        ]
+      }
+    },
+    "act1_summary": {
+      "battle_results": [
+        {
+          "boss": false,
+          "build": {
+            "artifact_ids": [],
+            "effective": {
+              "ranger": {
+                "attack_interval": 0.576,
+                "attack_range": 185.0,
+                "attack_rate": 1.73611111111111,
+                "base_attack_interval": 0.72,
+                "base_attack_range": 185.0,
+                "base_attack_rate": 1.38888888888889,
+                "base_damage": 14.0,
+                "base_dps": 19.4444444444444,
+                "base_hp": 90.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 72.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 26.6,
+                "dps": 46.1805555555556,
+                "hp": 198.0,
+                "minimum_range": 0.0,
+                "move_speed": 79.2,
+                "role": "ranger",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Следопыт"
+              }
+            },
+            "event_outcomes": {
+              "lost_purse": "safe"
+            },
+            "hero_fates": {
+              "knight": "unknown",
+              "mage": "unknown",
+              "ranger": "protagonist"
+            },
+            "hero_upgrade_ids": [],
+            "last_deal_hp_penalty": 0.0,
+            "oath_rank": 0,
+            "party_damage_bonus": 0.0,
+            "party_hp_bonus": 0.0,
+            "reckoning_profile": "",
+            "rescue_scar_roles": [],
+            "starting_style": "",
+            "wizard_debt_active": false,
+            "wizard_mark_danger_active": true,
+            "wizard_memory_counts": {
+              "wizard_mark_accept": 1
+            },
+            "wizard_wagers_accepted": 0
+          },
+          "card": "bone_patrol",
+          "encounter": "bone_patrol",
+          "failed": false,
+          "gold": 35,
+          "hp": {
+            "ranger": 163.78
+          },
+          "party": [
+            "ranger"
+          ],
+          "seconds": 9.8333333333334,
+          "slot": 1,
+          "units": [
+            {
+              "alive": true,
+              "hp": 114.28,
+              "role": "ranger"
+            }
+          ],
+          "won": true
+        },
+        {
+          "boss": false,
+          "build": {
+            "artifact_ids": [],
+            "effective": {
+              "ranger": {
+                "attack_interval": 0.37926144,
+                "attack_range": 265.0,
+                "attack_rate": 2.63670358895436,
+                "base_attack_interval": 0.72,
+                "base_attack_range": 185.0,
+                "base_attack_rate": 1.38888888888889,
+                "base_damage": 14.0,
+                "base_dps": 19.4444444444444,
+                "base_hp": 90.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 72.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 26.9724,
+                "dps": 71.1182238827127,
+                "hp": 165.0,
+                "minimum_range": 95.0,
+                "move_speed": 106.92,
+                "role": "ranger",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Следопыт"
+              }
+            },
+            "event_outcomes": {
+              "gravedigger_shop": "bought",
+              "lost_purse": "safe",
+              "moon_seal": "kept"
+            },
+            "hero_fates": {
+              "knight": "unknown",
+              "mage": "unknown",
+              "ranger": "protagonist"
+            },
+            "hero_upgrade_ids": [
+              "ranger_arrowstorm",
+              "ranger_beast_trail",
+              "ranger_longshot"
+            ],
+            "last_deal_hp_penalty": 0.0,
+            "oath_rank": 0,
+            "party_damage_bonus": 0.0,
+            "party_hp_bonus": 0.0,
+            "reckoning_profile": "",
+            "rescue_scar_roles": [],
+            "starting_style": "",
+            "wizard_debt_active": false,
+            "wizard_mark_danger_active": false,
+            "wizard_memory_counts": {
+              "solo_endurance": 1,
+              "wager_decline": 1,
+              "wizard_mark_accept": 1
+            },
+            "wizard_wagers_accepted": 0
+          },
+          "card": "black_lantern_road",
+          "encounter": "black_lantern_road",
+          "failed": false,
+          "gold": 20,
+          "hp": {
+            "ranger": 165.0
+          },
+          "party": [
+            "ranger"
+          ],
+          "seconds": 7.03333333333331,
+          "slot": 6,
+          "units": [
+            {
+              "alive": true,
+              "hp": 165.0,
+              "role": "ranger"
+            }
+          ],
+          "won": true
+        },
+        {
+          "boss": false,
+          "build": {
+            "artifact_ids": [
+              "pilgrim_flask"
+            ],
+            "effective": {
+              "ranger": {
+                "attack_interval": 0.37926144,
+                "attack_range": 265.0,
+                "attack_rate": 2.63670358895436,
+                "base_attack_interval": 0.72,
+                "base_attack_range": 185.0,
+                "base_attack_rate": 1.38888888888889,
+                "base_damage": 14.0,
+                "base_dps": 19.4444444444444,
+                "base_hp": 90.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 72.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 26.9724,
+                "dps": 71.1182238827127,
+                "hp": 165.0,
+                "minimum_range": 95.0,
+                "move_speed": 106.92,
+                "role": "ranger",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Следопыт"
+              }
+            },
+            "event_outcomes": {
+              "echo_crypt": "opened",
+              "gravedigger_shop": "bought",
+              "lost_purse": "safe",
+              "moon_seal": "kept"
+            },
+            "hero_fates": {
+              "knight": "unknown",
+              "mage": "unknown",
+              "ranger": "protagonist"
+            },
+            "hero_upgrade_ids": [
+              "ranger_arrowstorm",
+              "ranger_beast_trail",
+              "ranger_longshot"
+            ],
+            "last_deal_hp_penalty": 0.0,
+            "oath_rank": 0,
+            "party_damage_bonus": 0.0,
+            "party_hp_bonus": 0.0,
+            "reckoning_profile": "",
+            "rescue_scar_roles": [],
+            "starting_style": "",
+            "wizard_debt_active": false,
+            "wizard_mark_danger_active": false,
+            "wizard_memory_counts": {
+              "defiance_ready": 1,
+              "solo_endurance": 1,
+              "wager_decline": 2,
+              "wizard_mark_accept": 1,
+              "wizard_mark_decline": 1
+            },
+            "wizard_wagers_accepted": 0
+          },
+          "card": "crypt_guard",
+          "encounter": "crypt_guard",
+          "failed": false,
+          "gold": 45,
+          "hp": {
+            "ranger": 165.0
+          },
+          "party": [
+            "ranger"
+          ],
+          "seconds": 7.79999999999998,
+          "slot": 8,
+          "units": [
+            {
+              "alive": true,
+              "hp": 165.0,
+              "role": "ranger"
+            }
+          ],
+          "won": true
+        },
+        {
+          "boss": false,
+          "build": {
+            "artifact_ids": [
+              "pilgrim_flask",
+              "blind_quiver",
+              "broken_crown",
+              "watch_bell"
+            ],
+            "effective": {
+              "ranger": {
+                "attack_interval": 0.2958239232,
+                "attack_range": 265.0,
+                "attack_rate": 3.38038921660816,
+                "base_attack_interval": 0.72,
+                "base_attack_range": 185.0,
+                "base_attack_rate": 1.38888888888889,
+                "base_damage": 14.0,
+                "base_dps": 19.4444444444444,
+                "base_hp": 90.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 72.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 32.906328,
+                "dps": 111.236196329371,
+                "hp": 88.0,
+                "minimum_range": 150.0,
+                "move_speed": 106.92,
+                "role": "ranger",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Следопыт"
+              }
+            },
+            "event_outcomes": {
+              "blood_ledger": "blood",
+              "broken_crown": "wear",
+              "echo_crypt": "opened",
+              "gravedigger_shop": "bought",
+              "lost_purse": "safe",
+              "moon_seal": "kept",
+              "wizard_tithe": "gold"
+            },
+            "hero_fates": {
+              "knight": "unknown",
+              "mage": "unknown",
+              "ranger": "protagonist"
+            },
+            "hero_upgrade_ids": [
+              "ranger_arrowstorm",
+              "ranger_beast_trail",
+              "ranger_longshot"
+            ],
+            "last_deal_hp_penalty": 0.0,
+            "oath_rank": 0,
+            "party_damage_bonus": 0.0,
+            "party_hp_bonus": -25.0,
+            "reckoning_profile": "",
+            "rescue_scar_roles": [],
+            "starting_style": "",
+            "wizard_debt_active": false,
+            "wizard_mark_danger_active": false,
+            "wizard_memory_counts": {
+              "defiance_ready": 1,
+              "solo_endurance": 1,
+              "wager_decline": 2,
+              "wizard_mark_accept": 1,
+              "wizard_mark_decline": 1
+            },
+            "wizard_wagers_accepted": 0
+          },
+          "card": "bone_warden",
+          "encounter": "bone_warden",
+          "failed": false,
+          "gold": 15,
+          "hp": {
+            "ranger": 77.2
+          },
+          "party": [
+            "ranger"
+          ],
+          "seconds": 15.1000000000003,
+          "slot": 12,
+          "units": [
+            {
+              "alive": true,
+              "hp": 55.2,
+              "role": "ranger"
+            }
+          ],
+          "won": true
+        }
+      ],
+      "battles": 4,
+      "boss_plan": "assault",
+      "frame": 125238,
+      "kind": "summary",
+      "last_deals": 0,
+      "policy": "baseline",
+      "reason": "",
+      "role": "ranger",
+      "seed": 29002,
+      "selected": [
+        "lost_purse",
+        "bone_patrol",
+        "ash_rest",
+        "moon_seal",
+        "gravedigger_shop",
+        "bone_tax",
+        "black_lantern_road",
+        "echo_crypt",
+        "crypt_guard",
+        "broken_crown",
+        "blood_ledger",
+        "wizard_tithe",
+        "bone_warden"
+      ],
+      "state": {
+        "boss": true,
+        "build": {
+          "artifact_ids": [
+            "pilgrim_flask",
+            "blind_quiver",
+            "broken_crown",
+            "watch_bell"
+          ],
+          "effective": {
+            "ranger": {
+              "attack_interval": 0.2958239232,
+              "attack_range": 265.0,
+              "attack_rate": 3.38038921660816,
+              "base_attack_interval": 0.72,
+              "base_attack_range": 185.0,
+              "base_attack_rate": 1.38888888888889,
+              "base_damage": 14.0,
+              "base_dps": 19.4444444444444,
+              "base_hp": 90.0,
+              "base_minimum_range": 0.0,
+              "base_move_speed": 72.0,
+              "base_splash_damage": 0.0,
+              "base_splash_radius": 0.0,
+              "damage": 32.906328,
+              "dps": 111.236196329371,
+              "hp": 88.0,
+              "minimum_range": 150.0,
+              "move_speed": 106.92,
+              "role": "ranger",
+              "splash_damage": 0.0,
+              "splash_radius": 0.0,
+              "unit_name": "Следопыт"
+            }
+          },
+          "event_outcomes": {
+            "blood_ledger": "blood",
+            "broken_crown": "wear",
+            "echo_crypt": "opened",
+            "gravedigger_shop": "bought",
+            "lost_purse": "safe",
+            "moon_seal": "kept",
+            "wizard_tithe": "gold"
+          },
+          "hero_fates": {
+            "knight": "unknown",
+            "mage": "unknown",
+            "ranger": "protagonist"
+          },
+          "hero_upgrade_ids": [
+            "ranger_arrowstorm",
+            "ranger_beast_trail",
+            "ranger_longshot"
+          ],
+          "last_deal_hp_penalty": 0.0,
+          "oath_rank": 0,
+          "party_damage_bonus": 0.0,
+          "party_hp_bonus": -25.0,
+          "reckoning_profile": "",
+          "rescue_scar_roles": [],
+          "starting_style": "",
+          "wizard_debt_active": false,
+          "wizard_mark_danger_active": false,
+          "wizard_memory_counts": {
+            "defiance_ready": 1,
+            "solo_endurance": 1,
+            "wager_decline": 2,
+            "wizard_mark_accept": 1,
+            "wizard_mark_decline": 1
+          },
+          "wizard_wagers_accepted": 0
+        },
+        "card": "",
+        "failed": false,
+        "gold": 40,
+        "hp": {
+          "ranger": 77.2
+        },
+        "party": [
+          "ranger"
+        ],
+        "slot": 12
+      },
+      "status": "ended",
+      "travel": 12,
+      "wins": 4
+    }
+  },
+  "packed_validation": {
+    "pack_source_revision": "56c2f531b40decbe8faf0ed3e8fba945a2b30e03",
+    "pack_sha256": "c850fefa7eb32fcac408333749f53f8e86b40ed1f344f89e543e80c44b3610a2",
+    "pack_bytes": 877523685,
+    "scope": "Actual mounted E ZIP (unchanged runtime source relative to current main). Candidate Merchant/Forge QA scripts loaded from external scratch paths; other three V5 fixtures and actual receipt driver executed from the pack. New embedded test code/export awaits CI.",
+    "candidate_test_sha256": {
+      "forge_candidate.gd": "85e9f602b54d92f15b3e892163f99741c0ddcc6190e846838ef3594b0125eb59",
+      "merchant_candidate.gd": "51c7d76cd06a12b58894847c0f0471400358b48b5a84236542d33686066007b6"
+    }
+  },
+  "baseline_source": {
+    "forge": {
+      "exit_code": 1,
+      "sha256": "3e60e090c28830fac5fe765aaf938e0ac2592459d0a95a8372cf6072ab3ac8df",
+      "log": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "",
+        "ERROR: other event remains V4",
+        "   at: push_error (core/variant/variant_utility.cpp:1023)",
+        "   GDScript backtrace (most recent call first):",
+        "       [0] _check (res://scripts/dev/travel_forge_v5_live_smoke.gd:22)",
+        "       [1] _run (res://scripts/dev/travel_forge_v5_live_smoke.gd:87)",
+        "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 229 checks · 1 failures (fallback-only=false)"
+      ]
+    },
+    "merchant": {
+      "exit_code": 1,
+      "sha256": "67e80d12cdda41460c750b384d8d57313d0d3795deeb1906eba76802b2c13c02",
+      "log": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "",
+        "ERROR: normal narration retained",
+        "   at: push_error (core/variant/variant_utility.cpp:1023)",
+        "   GDScript backtrace (most recent call first):",
+        "       [0] _check (res://scripts/dev/travel_merchant_v5_live_smoke.gd:23)",
+        "       [1] _check_route (res://scripts/dev/travel_merchant_v5_live_smoke.gd:82)",
+        "       [2] _run (res://scripts/dev/travel_merchant_v5_live_smoke.gd:148)",
+        "       [3] _check_route (res://scripts/dev/travel_merchant_v5_live_smoke.gd:113)",
+        "ERROR: normal narration retained",
+        "   at: push_error (core/variant/variant_utility.cpp:1023)",
+        "   GDScript backtrace (most recent call first):",
+        "       [0] _check (res://scripts/dev/travel_merchant_v5_live_smoke.gd:23)",
+        "       [1] _check_route (res://scripts/dev/travel_merchant_v5_live_smoke.gd:82)",
+        "       [2] _run (res://scripts/dev/travel_merchant_v5_live_smoke.gd:148)",
+        "       [3] _check_route (res://scripts/dev/travel_merchant_v5_live_smoke.gd:113)",
+        "ERROR: normal narration retained",
+        "   at: push_error (core/variant/variant_utility.cpp:1023)",
+        "   GDScript backtrace (most recent call first):",
+        "       [0] _check (res://scripts/dev/travel_merchant_v5_live_smoke.gd:23)",
+        "       [1] _check_route (res://scripts/dev/travel_merchant_v5_live_smoke.gd:82)",
+        "       [2] _run (res://scripts/dev/travel_merchant_v5_live_smoke.gd:148)",
+        "       [3] _check_route (res://scripts/dev/travel_merchant_v5_live_smoke.gd:113)",
+        "ERROR: normal narration retained",
+        "   at: push_error (core/variant/variant_utility.cpp:1023)",
+        "   GDScript backtrace (most recent call first):",
+        "       [0] _check (res://scripts/dev/travel_merchant_v5_live_smoke.gd:23)",
+        "       [1] _check_route (res://scripts/dev/travel_merchant_v5_live_smoke.gd:82)",
+        "       [2] _run (res://scripts/dev/travel_merchant_v5_live_smoke.gd:148)",
+        "       [3] _check_route (res://scripts/dev/travel_merchant_v5_live_smoke.gd:113)",
+        "ERROR: normal narration retained",
+        "   at: push_error (core/variant/variant_utility.cpp:1023)",
+        "   GDScript backtrace (most recent call first):",
+        "       [0] _check (res://scripts/dev/travel_merchant_v5_live_smoke.gd:23)",
+        "       [1] _check_route (res://scripts/dev/travel_merchant_v5_live_smoke.gd:82)",
+        "       [2] _run (res://scripts/dev/travel_merchant_v5_live_smoke.gd:148)",
+        "       [3] _check_route (res://scripts/dev/travel_merchant_v5_live_smoke.gd:113)",
+        "ERROR: normal narration retained",
+        "   at: push_error (core/variant/variant_utility.cpp:1023)",
+        "   GDScript backtrace (most recent call first):",
+        "       [0] _check (res://scripts/dev/travel_merchant_v5_live_smoke.gd:23)",
+        "       [1] _check_route (res://scripts/dev/travel_merchant_v5_live_smoke.gd:82)",
+        "       [2] _run (res://scripts/dev/travel_merchant_v5_live_smoke.gd:148)",
+        "       [3] _check_route (res://scripts/dev/travel_merchant_v5_live_smoke.gd:113)",
+        "ERROR: normal narration retained",
+        "   at: push_error (core/variant/variant_utility.cpp:1023)",
+        "   GDScript backtrace (most recent call first):",
+        "       [0] _check (res://scripts/dev/travel_merchant_v5_live_smoke.gd:23)",
+        "       [1] _check_route (res://scripts/dev/travel_merchant_v5_live_smoke.gd:82)",
+        "       [2] _run (res://scripts/dev/travel_merchant_v5_live_smoke.gd:148)",
+        "       [3] _check_route (res://scripts/dev/travel_merchant_v5_live_smoke.gd:113)",
+        "TRAVEL_MERCHANT_V5_LIVE_SMOKE: 69 V5 contexts · 1596 checks · 7 failures (fallback-only=false)"
+      ]
+    },
+    "receipt-retry": {
+      "exit_code": 0,
+      "sha256": "f738ce5684a11ad2bd2f5cec1039e44d92eeda110d8e5c8bfc23dd0d437442a7",
+      "log": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "",
+        "BLOOD_LEDGER_PILOT_PASS: relic",
+        "BLOOD_LEDGER_PILOT_PASS: scar",
+        "BLOOD_LEDGER_PILOT_PASS: leave",
+        "BLOOD_LEDGER_PILOT_PASS: no_travel",
+        "BLOOD_LEDGER_PILOT_PASS: 4/4 actual routes",
+        "WARNING: 24 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+        "   at: cleanup (core/object/object.cpp:2536)",
+        "ERROR: 1 resources still in use at exit (run with --verbose for details).",
+        "   at: clear (core/io/resource.cpp:822)"
+      ]
+    },
+    "receipt": {
+      "exit_code": 134,
+      "sha256": "4b16bcfe049afc2ab87569593d1a1410801144dfcfe2aabb628612080e6b443e",
+      "log": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "",
+        "ERROR: Blood Ledger smoke timed out.",
+        "   at: push_error (core/variant/variant_utility.cpp:1023)",
+        "   GDScript backtrace (most recent call first):",
+        "       [0] <anonymous lambda> (res://scripts/dev/blood_ledger_receipt_smoke.gd:44)",
+        "ERROR: Parse Error: Failed. [Resource file res://scenes/battle/battle.tscn:112]",
+        "   at: _parse_node_tag (scene/resources/resource_format_text.cpp:293)",
+        "ERROR: Failed loading resource: res://scenes/battle/battle.tscn.",
+        "   at: _load (core/io/resource_loader.cpp:317)"
+      ]
+    }
+  },
+  "candidate_source": {
+    "forge": {
+      "exit_code": 0,
+      "sha256": "ca94794bbf35a0e0736802bbafd7f95dc10ba990367a82c88f57ab172c3c49fe",
+      "log": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "",
+        "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)",
+        "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+        "   at: cleanup (core/object/object.cpp:2536)",
+        "ERROR: 3 resources still in use at exit (run with --verbose for details).",
+        "   at: clear (core/io/resource.cpp:822)"
+      ]
+    },
+    "merchant": {
+      "exit_code": 0,
+      "sha256": "cf0f94900f0fc3b3adc90454720d25ff58fb1a5f101183d8bcc81fed8b2bd5b1",
+      "log": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "",
+        "TRAVEL_MERCHANT_V5_LIVE_SMOKE: 69 V5 contexts · 1879 checks · 0 failures (fallback-only=false)"
+      ]
+    }
+  },
+  "candidate_packed": {
+    "forge": {
+      "exit_code": 0,
+      "sha256": "ca94794bbf35a0e0736802bbafd7f95dc10ba990367a82c88f57ab172c3c49fe",
+      "log": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "",
+        "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)",
+        "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+        "   at: cleanup (core/object/object.cpp:2536)",
+        "ERROR: 3 resources still in use at exit (run with --verbose for details).",
+        "   at: clear (core/io/resource.cpp:822)"
+      ],
+      "gate": {
+        "stage": "v5_forge",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "OPEN",
+        "shutdown_diagnostics": [
+          {
+            "kind": "objectdb",
+            "count": 4,
+            "line": 4,
+            "message": "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          },
+          {
+            "kind": "resource_in_use",
+            "count": 3,
+            "line": 6,
+            "message": "ERROR: 3 resources still in use at exit (run with --verbose for details)."
+          }
+        ]
+      }
+    },
+    "merchant": {
+      "exit_code": 0,
+      "sha256": "cf0f94900f0fc3b3adc90454720d25ff58fb1a5f101183d8bcc81fed8b2bd5b1",
+      "log": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "",
+        "TRAVEL_MERCHANT_V5_LIVE_SMOKE: 69 V5 contexts · 1879 checks · 0 failures (fallback-only=false)"
+      ],
+      "gate": {
+        "stage": "v5_merchant",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      }
+    },
+    "receipt": {
+      "exit_code": 0,
+      "sha256": "c9ed5eea47258d5c541fc48a309990b24d4476f8dcbf09d926d75db620ccd2d6",
+      "log": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "",
+        "BLOOD_LEDGER_PILOT_PASS: relic",
+        "BLOOD_LEDGER_PILOT_PASS: scar",
+        "BLOOD_LEDGER_PILOT_PASS: leave",
+        "BLOOD_LEDGER_PILOT_PASS: no_travel",
+        "BLOOD_LEDGER_PILOT_PASS: 4/4 actual routes",
+        "WARNING: 23 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+        "   at: cleanup (core/object/object.cpp:2536)",
+        "ERROR: 1 resources still in use at exit (run with --verbose for details).",
+        "   at: clear (core/io/resource.cpp:822)"
+      ],
+      "gate": {
+        "stage": "blood_ledger",
+        "functional_gate": "PASS",
+        "completion_line": 7,
+        "shutdown_status": "OPEN",
+        "shutdown_diagnostics": [
+          {
+            "kind": "objectdb",
+            "count": 23,
+            "line": 8,
+            "message": "WARNING: 23 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          },
+          {
+            "kind": "resource_in_use",
+            "count": 1,
+            "line": 10,
+            "message": "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+          }
+        ]
+      }
+    },
+    "relic": {
+      "exit_code": 0,
+      "sha256": "e8daee11c241fa3a00f9c4b6dae0431bbcc9db4a712754b90fd7cebe15e27ad3",
+      "log": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "",
+        "TRAVEL_RELIC_V5_LIVE_SMOKE: 39 contexts · 1017 checks · 0 failures"
+      ],
+      "gate": {
+        "stage": "v5_relic",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      }
+    },
+    "ritual": {
+      "exit_code": 0,
+      "sha256": "ca15fea4d6b6e5c4dd3f4ff9cd055d13fda790ad0967de4f43073207c1f5a733",
+      "log": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "",
+        "TRAVEL_RITUAL_V5_LIVE_SMOKE: 54 contexts · 1407 checks · 0 failures",
+        "WARNING: 16 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+        "   at: cleanup (core/object/object.cpp:2536)",
+        "ERROR: 6 resources still in use at exit (run with --verbose for details).",
+        "   at: clear (core/io/resource.cpp:822)"
+      ],
+      "gate": {
+        "stage": "v5_ritual",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "OPEN",
+        "shutdown_diagnostics": [
+          {
+            "kind": "objectdb",
+            "count": 16,
+            "line": 4,
+            "message": "WARNING: 16 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          },
+          {
+            "kind": "resource_in_use",
+            "count": 6,
+            "line": 6,
+            "message": "ERROR: 6 resources still in use at exit (run with --verbose for details)."
+          }
+        ]
+      }
+    },
+    "road": {
+      "exit_code": 0,
+      "sha256": "d54e9204241a87a36c95356a30e58f5fca932ecb0038ee23f87644e5ca7a4a53",
+      "log": [
+        "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+        "",
+        "TRAVEL_ROAD_V5_LIVE_SMOKE: 112 contexts · 2207 checks · 0 failures (fallback-only=false)"
+      ],
+      "gate": {
+        "stage": "v5_road",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      }
+    }
+  },
+  "functional_summary": {
+    "v5_families": 5,
+    "v5_contexts": 293,
+    "v5_assertions": 6746,
+    "v5_assertions_failed": 0,
+    "receipt_actual_routes": 4,
+    "python_helper_tests_passed": 13,
+    "unchanged_production_gameplay_art_audio": true,
+    "legacy_qa_routes_preserved": true
+  },
+  "triage": {
+    "merchant": {
+      "prior_failures": 7,
+      "classification": "outdated static-narration assertion; approved committed reveal on handoff",
+      "source": "scripts/travel/travel_transition.gd: update_frame; scripts/event/act_choice.gd: _finish; historical 2026-12-03 Blood Ledger decision"
+    },
+    "forge": {
+      "prior_failures": 1,
+      "classification": "outdated Debtor Bones V4 production assumption after explicitly approved Relic V5 rollout",
+      "source": "scripts/travel/travel_transition.gd: LIVE_RELIC_IDS; scene_router.gd; archive decision Cinematic Travel V5 approved relic/altar/crypt opt-in"
+    },
+    "receipt_first_attempt": "Accelerated fixed-fps driver timed out (exit 134); unmodified actual driver passed natural real-time runs (source and mounted) without fixed fps; wall-time fixture watchdog must not use simulated accelerated clock."
+  },
+  "open": "Post-terminal ObjectDB/resources still in use in forge, ritual and receipt (actual log counts vary); shutdown not clean. No native human or Windows test; rights unresolved. New CI pending."
+}

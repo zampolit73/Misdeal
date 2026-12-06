@@ -13,6 +13,8 @@ on:
       - 'scripts/ci/check_packed_runtime_log.py'
       - 'scripts/ci/test_raw_export.py'
       - 'scripts/ci/run_demo_raw_export.sh'
+      - 'scripts/dev/travel_*_v5_live_smoke.gd'
+      - 'scripts/dev/blood_ledger_receipt_smoke.gd'
 permissions:
   contents: read
 jobs:
@@ -28,7 +30,7 @@ jobs:
         run: python3 -m unittest discover -s scripts/ci -p 'test_raw_export.py' -v
       - name: Install checksum-verified Godot 4.7.2
         run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
-      - name: Compare actual internal ZIPs and verify packed campaign
+      - name: Compare internal ZIPs and verify live Travel and packed campaign
         run: bash scripts/ci/run_demo_raw_export.sh "$RUNNER_TEMP/demo-raw-export"
       - name: Upload text evidence only
         if: always()

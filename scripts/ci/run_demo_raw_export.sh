@@ -111,6 +111,18 @@ grep -E '^TRAVEL II motion: ([1-9][0-9]*)/\1 checks; 0 failures; [1-9][0-9]* cas
 (cd "$tmp/empty"; XDG_DATA_HOME="$tmp/batch02-profile" timeout 240s "$godot" --headless --main-pack "$tmp/RawCandidate.zip" \
   --script "$tmp/batch02_probe.gd" -- "$profile") > "$out/batch02-packed.log" 2>&1
 check_runtime travel_batch02 "$out/batch02-packed.log" "$out/batch02-gate.json"
+# Normal production V5 routing, exact transaction timing, renderer isolation,
+# and one finish/navigation for the five Batch 02 live renderer families.
+for family in merchant forge road relic ritual; do
+  (cd "$tmp/empty"; XDG_DATA_HOME="$tmp/v5-${family}-profile" timeout 180s "$godot" --headless --fixed-fps 60 --main-pack "$tmp/RawCandidate.zip" \
+    --script "res://scripts/dev/travel_${family}_v5_live_smoke.gd") > "$out/v5-${family}-packed.log" 2>&1
+  check_runtime "v5_$family" "$out/v5-${family}-packed.log" "$out/v5-${family}-gate.json"
+done
+# Real event buttons -> committed grant + save -> cinematic -> Table. The
+# receipt driver has a wall-time watchdog; do not accelerate its frame clock.
+(cd "$tmp/empty"; XDG_DATA_HOME="$tmp/blood-ledger-profile" timeout 180s "$godot" --headless --main-pack "$tmp/RawCandidate.zip" \
+  --script res://scripts/dev/blood_ledger_receipt_smoke.gd) > "$out/blood-ledger-packed.log" 2>&1
+check_runtime blood_ledger "$out/blood-ledger-packed.log" "$out/blood-ledger-gate.json"
 # Real Act I victory, then resume that precise persisted campaign in Act II.
 (cd "$tmp/empty"; XDG_DATA_HOME="$tmp/campaign-profile" timeout 240s "$godot" --headless --fixed-fps 60 --main-pack "$tmp/RawCandidate.zip" \
   --script res://scripts/dev/act1_control_run.gd -- ranger 29002 baseline assault) > "$out/act1-packed.log" 2>&1

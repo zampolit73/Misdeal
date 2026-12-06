@@ -3,6 +3,7 @@ extends SceneTree
 ## scene swap waits in headless. Uses the real Catalog, Router and Transition.
 const CATALOG := preload("res://scripts/travel/travel_catalog.gd")
 const FORGE := preload("res://scripts/travel/cinematic_v5/forge_v5.gd")
+const RELIC := preload("res://scripts/travel/cinematic_v5/relic_v5.gd")
 const PARTIES := [["knight"],["ranger"],["mage"],["knight","ranger"],["knight","mage"],["ranger","mage"],["knight","ranger","mage"]]
 class NavigationProbe extends Node:
 	var _busy := false
@@ -79,15 +80,36 @@ func _run() -> void:
 				_check(probe.paths.back()=="res://scenes/table/table.tscn","returns to table")
 				await process_frame
 				owner.free()
-		# Other event still opts into the exact legacy 4-second presentation.
+		# Debtor Bones was subsequently approved for production Relic V5.
+		# Guard renderer isolation AND the explicit direct legacy QA path.
 		var owner := Node.new()
 		root.add_child(owner)
-		router.after_resolution(owner,CATALOG.context_for("debtor_bones","safe",["knight"],"",false,{"visual_action":"safe"}))
-		var old := root.get_node_or_null("TravelTransition")
-		_check(old != null and old.available and not is_instance_valid(old.forge_v5) and not is_instance_valid(old.merchant_v5) and is_equal_approx(old.duration(),4.0),"other event remains V4")
-		if old != null: old.finish()
+		var debtor := CATALOG.context_for("debtor_bones","safe",["knight"],"",false,{"visual_action":"safe"})
+		var before := probe.paths.size()
+		router.after_resolution(owner,debtor)
+		router.after_resolution(owner,debtor)
+		var other := root.get_node_or_null("TravelTransition")
+		_check(other != null and other.available and is_instance_valid(other.relic_v5),"approved Debtor Bones selects Relic V5")
+		if other != null:
+			_check(not is_instance_valid(other.forge_v5) and not is_instance_valid(other.merchant_v5),"forge/merchant not selected for relic event")
+			_check(is_equal_approx(other.duration(),RELIC.DURATION) and other.context == debtor,"approved relic clock and committed context")
+			if is_instance_valid(other.relic_v5):
+				_check(other.relic_v5.scene_id == "debtor_bones" and other.relic_v5.action == "safe" and other.relic_v5.roles == ["knight"],"actual safe relic presentation")
+			var calls := [0]
+			other.finished.connect(func(): calls[0]+=1)
+			other.finish()
+			other.finish()
+			_check(calls[0]==1 and probe.paths.size()==before+1 and probe.paths.back()=="res://scenes/table/table.tscn","relic route finishes and returns once")
 		await process_frame
+		_check(root.get_node_or_null("TravelTransition")==null,"relic overlay cleaned")
 		owner.free()
+		var scene := load("res://scenes/travel/travel_transition.tscn") as PackedScene
+		for legacy_context in [_context(["knight"],"dead_mans_shield"),debtor]:
+			var legacy := scene.instantiate()
+			legacy.context = legacy_context
+			root.add_child(legacy)
+			_check(legacy.available and is_instance_valid(legacy.panorama) and not is_instance_valid(legacy.forge_v5) and not is_instance_valid(legacy.relic_v5) and is_equal_approx(legacy.duration(),4.0),"direct QA stays on four-second V4: " + legacy_context.resolved_card_id)
+			legacy.free()
 	else:
 		# Run with the HD atlas temporarily absent ONLY in a disposable fixture.
 		var owner := Node.new()

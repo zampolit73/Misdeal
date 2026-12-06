@@ -3,6 +3,10 @@ extends SceneTree
 ## the navigation probe replaces the renderer-dependent Table scene swap.
 const CATALOG := preload("res://scripts/travel/travel_catalog.gd")
 const MERCHANT := preload("res://scripts/travel/cinematic_v5/merchant_v5.gd")
+# The approved Blood Ledger presentation reveals its actual outcome only at
+# the handoff, not during the approach. The wizard line never changes.
+const LEDGER_BEFORE := "Книга раскрыта. В строке ещё нет подписи."
+const LEDGER_AFTER := "Книга приняла плату."
 const PARTIES := [["knight"],["ranger"],["mage"],["knight","ranger"],["knight","mage"],["ranger","mage"],["knight","ranger","mage"]]
 class NavigationProbe extends Node:
 	var _busy := false
@@ -34,7 +38,16 @@ func _context(id: String, party: Array, action: String, jack: bool) -> Dictionar
 		"gravedigger_shop":
 			outcome = "" if action=="leave" else "bought"
 			presentation.choice_role = action
-	return CATALOG.context_for(id,outcome,party,"wizard test",false,presentation)
+	var ctx := CATALOG.context_for(id,outcome,party,"wizard test",false,presentation)
+	# Presentation-only fixtures: absent finding, exact gold fallback, and an
+	# actual catalog title. The real grant/save flow is tested separately.
+	if id == "blood_ledger" and action == "blood":
+		if party == ["ranger"]:
+			ctx["blood_ledger_finding"] = "+40 золота"
+		elif party != ["knight"]:
+			var artifact: Resource = root.get_node("RunState").get_artifact("broken_crown")
+			ctx["blood_ledger_finding"] = "Реликвия: " + artifact.title
+	return ctx
 
 func _cue_count(view: Node, cue: String) -> int:
 	var sample: AudioStream = root.get_node("SoundDirector").act1_sample(cue)
@@ -55,6 +68,16 @@ func _check_state(film: Node2D, id: String, action: String, after: bool) -> void
 		_check(film.state_indices[i]==expected,"only committed prop state changes")
 		if id=="candle_seller":
 			_check(film.candle_pools[i].visible==(expected==0),"only consumed candle loses light")
+
+func _check_caption(view: Node, ctx: Dictionary, after: bool, phase: String) -> void:
+	var expected: String = ctx.narration_text
+	if ctx.resolved_card_id == "blood_ledger" and ctx.visual_action == "blood":
+		expected = LEDGER_AFTER if after else LEDGER_BEFORE
+		if after and not String(ctx.get("blood_ledger_finding", "")).is_empty():
+			expected += "\n" + String(ctx.blood_ledger_finding)
+	_check(view.caption.text == expected and view.wizard.text == ctx.wizard_line,
+		"caption %s %s/%s %s: expected %s; actual %s" % [phase, ctx.resolved_card_id,
+			ctx.visual_action, str(ctx.party_roles), expected, view.caption.text])
 
 func _check_route(router: Script, probe: Node, id: String, party: Array, action: String, jack: bool) -> void:
 	var ctx := _context(id,party,action,jack)
@@ -79,22 +102,28 @@ func _check_route(router: Script, probe: Node, id: String, party: Array, action:
 	_check(is_instance_valid(film.jack)==(jack and "ranger" in party),"actual companion only")
 	_check(is_equal_approx(view.duration(),MERCHANT.DURATION),"approved movie clock")
 	_check(view.composition.get_node_or_null("MerchantV5Picture")!=null and view.skip_button.get_parent()==view.composition,"movie below normal travel UI")
-	_check(view.caption.text==ctx.narration_text and view.wizard.text==ctx.wizard_line,"normal narration retained")
+	_check_caption(view,ctx,false,"initial")
 	view._process(3.21)
 	_check_state(film,id,action,false)
+	_check_caption(view,ctx,false,"pre-handoff")
 	var paper := _cue_count(view,"paper")
 	var coins := _cue_count(view,"coins")
 	paused = true
 	view._process(0.5)
 	_check(is_equal_approx(view.elapsed,3.21),"pause holds movie clock")
 	_check_state(film,id,action,false)
+	_check_caption(view,ctx,false,"paused")
 	paused = false
 	view._process(0.02)
 	_check_state(film,id,action,true)
+	_check_caption(view,ctx,true,"handoff")
+	if id == "blood_ledger" and action == "blood":
+		_check(not film.glow.visible,"approved clean ledger: no obsolete reward glow")
 	var expect_paper := id=="blood_ledger" and action!="gold"
 	var expect_coins := not expect_paper and action!="leave"
 	_check(_cue_count(view,"paper")==paper+int(expect_paper) and _cue_count(view,"coins")==coins+int(expect_coins),"only correct transaction cue on handoff")
 	view._process(0.02)
+	_check_caption(view,ctx,true,"after handoff")
 	_check(_cue_count(view,"paper")==paper+int(expect_paper) and _cue_count(view,"coins")==coins+int(expect_coins),"handoff cue not repeated")
 	var calls := [0]
 	view.finished.connect(func(): calls[0]+=1)
