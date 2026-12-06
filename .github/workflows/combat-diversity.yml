@@ -1,0 +1,48 @@
+name: Combat Diversity 1.0 (QA mechanics)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'qa/combat-diversity-10']
+    paths:
+      - '.github/workflows/combat-diversity.yml'
+      - 'scripts/dev/combat_diversity*'
+      - 'scenes/dev/combat_diversity*'
+      - 'resources/encounters/qa_combat_diversity/**'
+      - 'scripts/dev/qa_hub_catalog.gd'
+      - 'scripts/dev/qa_hub_session.gd'
+      - 'scripts/battle/**'
+permissions:
+  contents: read
+jobs:
+  headless:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import actual project
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/diversity-import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/diversity-import.log"; then exit 1; fi
+      - name: Natural battles and controller boundaries
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/combat_diversity_smoke.gd 2>&1 | tee "$RUNNER_TEMP/diversity-cases.log"
+          grep -F 'DIVERSITY10_RESULT {"cases":12,"checks":148,"failures":0}' "$RUNNER_TEMP/diversity-cases.log"
+          test "$(grep -c '^DIVERSITY10_CASE ' "$RUNNER_TEMP/diversity-cases.log")" = 12
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/diversity-cases.log"; then exit 1; fi
+      - name: QA hub catalog
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) timeout 180s "$GODOT" --headless --path . --script res://scripts/dev/qa_hub_smoke.gd 2>&1 | tee "$RUNNER_TEMP/diversity-hub.log"
+          grep -F 'OPT4_QA_HUB_PASS:' "$RUNNER_TEMP/diversity-hub.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/diversity-hub.log"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combat-diversity-10-logs
+          path: ${{ runner.temp }}/diversity-*.log

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EncounterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/encounter_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+encounter_id = "qa_diversity_last_battery"
+title = "ПОСЛЕДНЯЯ БАТАРЕЯ"
+card_text = "Старый расчёт осадной машины прикрывают бойцы гарнизона."
+wizard_line = "Они всё ещё держат стену. Не стойте на одной линии."
+arena_id = "firing_square"
+enemy_unit_paths = PackedStringArray("res://resources/units/bone_archer.tres", "res://resources/units/skeleton.tres", "res://resources/units/skeleton.tres")
+enemy_names = PackedStringArray("Расчёт баллисты (макет)", "Часовой", "Часовой")
+enemy_positions = PackedVector2Array(1080, 242, 855, 165, 865, 375)
+alternate_enemy_positions = PackedVector2Array(1080, 352, 875, 245, 900, 160)
+formation_hint = "Расчёт в тылу; часовые разведены."
+alternate_formation_hint = "Расчёт у нижней линии; часовые смещены вверх."
+planning_hint = "РАЗДЕЛИТЕ ЛИНИИ ИЛИ УСТРАНИТЕ РАСЧЁТ."
+planning_hint_detail = "Расчёт предупреждает о выстреле по горизонтальной полосе. Поражаются только герои в ней в момент выстрела; смерть расчёта отменяет подготовленный залп."

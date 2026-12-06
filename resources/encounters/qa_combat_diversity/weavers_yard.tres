@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EncounterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/encounter_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+encounter_id = "qa_diversity_weavers_yard"
+title = "ТКАЦКИЙ ДВОР"
+card_text = "Ловец с сетью и два налётчика перекрыли двор."
+wizard_line = "Первым делом у тебя отнимут свободу шага."
+arena_id = "act2_golden_harvest"
+enemy_unit_paths = PackedStringArray("res://resources/units/road_trapper.tres", "res://resources/units/road_cleaver.tres", "res://resources/units/road_spearman.tres")
+enemy_names = PackedStringArray("Ловец с сетью (макет)", "Рубака", "Копейщик")
+enemy_positions = PackedVector2Array(1000, 242, 815, 158, 857, 362)
+alternate_enemy_positions = PackedVector2Array(950, 160, 820, 355, 1050, 315)
+formation_hint = "Ловец прикрыт двумя разведёнными налётчиками."
+alternate_formation_hint = "Ловец ближе к верхней линии; рубака на нижней."
+planning_hint = "НЕ СОБИРАЙТЕСЬ В ОДНОЙ ТОЧКЕ."
+planning_hint_detail = "Ловец целится в позицию ближайшего героя. Через предупреждение сеть замедляет живых героев в отмеченном круге. Уйдите из зоны или устраните ловца."

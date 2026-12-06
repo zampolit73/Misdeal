@@ -135,6 +135,19 @@ static func entries() -> Array[Dictionary]:
 			row.act = "common"
 	_add_shared(rows, used)
 	_add_road(rows, used)
+	# Combat Diversity pilots are isolated battle mechanics, not canonical cards.
+	for spec in [
+		["last_battery", "I", "ПОСЛЕДНЯЯ БАТАРЕЯ"],
+		["weavers_yard", "II", "ТКАЦКИЙ ДВОР"],
+	]:
+		var path := "res://scenes/dev/combat_diversity_" + str(spec[0]) + ".tscn"
+		rows.append({"id":"diversity10:"+str(spec[0]),"act":spec[1],"group":"БОЙ",
+			"title":str(spec[2])+" · механика QA","scene":path,"prep":"party","isolated":true,
+			"search":"diversity10 combat diversity "+str(spec[0]),
+			"variant_label":"Расстановка врага (QA):",
+			"variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1}],
+			"desc":"Пробный бой на временном фоне и спрайтах. Расстановка и план — настоящие; F9 — повтор, F10 — хаб. Не входит в кампанию."})
+		used[path] = true
 	var court_fixture: Script = load("res://scripts/dev/court_redirect133_fixture.gd")
 	court_fixture.append_entries(rows)
 	# All remaining authored F6 scenes remain reachable, clearly separated from

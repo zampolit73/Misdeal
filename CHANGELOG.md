@@ -1,5 +1,11 @@
 # Misdeal — changelog
 
+## Combat Diversity 1.0 — isolated encounter pilots · 2026-12-06
+
+- Design eight potential encounters, four per act, preserving 12+XIII and current bosses.
+- Two QA-only real planner battles with two formations, warning→lock→resolve/cancel line and temporary net movement penalty, exact speed restoration and honest hit/miss HUD. Existing same-act art temporarily reused; no new final sprites or arena art.
+- Local 148/148, twelve natural battles; 435 F6 entries. Net pressure not yet established. Dedicated CI pending. Production registry, save schema, F5 and approved assets unchanged.
+
 ## Demo readiness 14.4 — actual F5 quit and minimal loader diagnostic · 2026-12-06
 
 - Verify 14.3 raw CI, independently replay all 14 packed gates from 47-member original artifact, strict Forge/Relic/Ritual clean; retain four outstanding shutdown groups.
