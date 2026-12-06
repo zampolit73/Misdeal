@@ -1,4 +1,9 @@
 # Misdeal — changelog
+## Combat Diversity 2.1 — Weaver cooperative staging · 2026-12-07
+
+- Add isolated C with reachable locked warning, native-speed physical cleaver staging, partner ownership/cleanup and actual post-catch native linked strike (max one). Original net slow, existing stats and A/B remain; no bonus hits or campaign/save/reward/media change.
+- 132 natural fights/44 matched triples, 2216/2216 and original 64 rows exact; six real linked strikes vs zero B, all wins/lower C pressure; native/art/pressure and spread evidence open. F6 459, dedicated CI.
+
 ## Combat Diversity 2.0 — evidence triage and Caravan cadence · 2026-12-07
 
 - Review all eight mechanics from 502 archived real rows; preserve separate art approval and production gates. Add reversible isolated C variant with 5s native-combat rest after original charge recovery, same stats and first path; A/B unchanged.

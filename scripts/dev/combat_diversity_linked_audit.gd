@@ -18,6 +18,7 @@ var save: GDScript
 var presets: GDScript
 var entries := {}
 var recorded: Dictionary
+var audit_prefix := "DIVERSITY11"
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -31,7 +32,7 @@ func _check(ok: bool, message: String) -> void:
 	checks += 1
 	if not ok:
 		failures += 1
-		push_error("DIVERSITY11: " + message)
+		push_error(audit_prefix+": " + message)
 
 func _wait_scene(path: String) -> Node:
 	for frame in range(180):
@@ -83,7 +84,7 @@ func _open(candidate: String, formation: int, profile: String) -> Control:
 		return null
 	_check(b.enemy_formation_variant == formation % 2 and b.protected_deployment == (formation >= 2)
 		and b.units.size() == roles.size()+3+(1 if state.has_jack_companion() else 0), "formation / roster including inherited Jack")
-	_check(b.linked_net == (candidate == "B"), "variant isolation")
+	_check(b.linked_net == (candidate != "A") and b.staged_net == (candidate == "C"), "variant isolation")
 	_check(b.isolated_encounter_review and not state.has_active_card() and save.shared.path.is_empty(), "QA profile only")
 	for actor: BattleUnit in b.units:
 		if actor.team == 0 and actor.visual_role != "jack":
@@ -173,9 +174,10 @@ func _natural(candidate: String, formation: int, profile: String, plan: String) 
 		return {}
 	var h: Node2D = b.diversity_hazard
 	var controller: Node = b.combat_plan_controller
+	presets.apply(controller.plans, "assault")
+	_extra_plan(b,plan)
 	var initial := _heroes(b)
 	var enemy_initial := _enemies(b)
-	presets.apply(controller.plans, "assault")
 	if plan == "focus_net":
 		var source: BattleUnit = h.source
 		var slot: int = controller.first_wave_enemies.find(source)
@@ -189,6 +191,7 @@ func _natural(candidate: String, formation: int, profile: String, plan: String) 
 	var caught_seconds := 0.0
 	var linked_seconds := 0.0
 	var final_hp := {}
+	_begin_observation(b)
 	controller.start_planned_battle()
 	for frame in range(60 * 90):
 		await _frame()
@@ -198,6 +201,7 @@ func _natural(candidate: String, formation: int, profile: String, plan: String) 
 			caught_seconds += float(h.slowed.size())/60.0
 		if h.followup_active:
 			linked_seconds += 1.0/60.0
+		_observe_frame(b)
 	_check(b.battle_finished, "natural battle completed")
 	_check(not h.running and not h.followup_active and h.slowed.is_empty() and h.followup_starts == h.followup_releases, "terminal cleanup")
 	_check(is_equal_approx(h.cleaver.wave_move_speed_multiplier,initial_cleaver_speed), "cleaver speed restored")
@@ -216,10 +220,24 @@ func _natural(candidate: String, formation: int, profile: String, plan: String) 
 		"starts":h.followup_starts,"redirects":h.followup_redirects,"releases":h.followup_releases,
 		"caught_cleaver_hits":h.caught_cleaver_hits,"caught_cleaver_damage":h.caught_cleaver_damage,
 		"linked_cleaver_hits":h.linked_cleaver_hits,"linked_cleaver_damage":h.linked_cleaver_damage}
+	row.merge(_extra_row(b,candidate))
 	cases.append(row)
-	print("DIVERSITY11_CASE " + JSON.stringify(row))
+	print(audit_prefix+"_CASE " + JSON.stringify(row))
 	await _back()
 	return row
+
+# Additional C observation hooks; default 1.1 matrix remains unchanged.
+func _extra_plan(_battle: Control,_plan: String) -> void:
+	pass
+
+func _begin_observation(_battle: Control) -> void:
+	pass
+
+func _observe_frame(_battle: Control) -> void:
+	pass
+
+func _extra_row(_battle: Control,_candidate: String) -> Dictionary:
+	return {}
 
 func _run() -> void:
 	state = root.get_node("RunState")

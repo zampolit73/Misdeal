@@ -1,5 +1,6 @@
 extends "res://scripts/battle/battle.gd"
 ## Both inherited scenes are reachable only from an isolated F6 session.
+const STAGED := preload("res://scripts/dev/combat_diversity_weaver_tactics.gd")
 const HAZARD := preload("res://scripts/dev/combat_diversity_hazard.gd")
 const PROTOTYPES := {
 	"last_battery": "res://resources/encounters/qa_combat_diversity/last_battery.tres",
@@ -7,6 +8,7 @@ const PROTOTYPES := {
 }
 @export var pilot_id := "last_battery"
 @export var linked_net := false
+@export var staged_net := false
 var diversity_hazard: Node2D
 var protected_deployment := false
 var _pilot_started := false
@@ -27,7 +29,7 @@ func _ready() -> void:
 	super._ready()
 	deal_label.text = "АКТ I · QA-МАКЕТ" if pilot_id == "last_battery" else "АКТ II · QA-МАКЕТ"
 	HUD.fit_battle_progress(deal_label)
-	diversity_hazard = HAZARD.new()
+	diversity_hazard = STAGED.new() if staged_net else HAZARD.new()
 	units_layer.add_child(diversity_hazard)
 	diversity_hazard.configure(pilot_id, _get_combat_bounds(), units, linked_net)
 
@@ -46,6 +48,10 @@ func _load_selected_encounter() -> EncounterData:
 		data.title = "ТКАЦКИЙ ДВОР · СВЯЗКА"
 		data.planning_hint = "СЕТЬ И РУБАКА · РАЗДЕЛИТЕ ОТРЯД."
 		data.planning_hint_detail = "Рубака бросается к ближайшему пойманному герою. Он атакует только в обычной досягаемости. Устраните ловца или рубаку, разделите линии."
+	if staged_net and pilot_id == "weavers_yard":
+		data.title = "ТКАЦКИЙ ДВОР · C"
+		data.planning_hint = "РАЗДЕЛИТЕ ОТРЯД · ОБОЙДИТЕ ЗОНУ СЕТИ."
+		data.planning_hint_detail = "Ловец отмечает круг, рубака заранее подходит к нему. После попадания рубака атакует пойманного героя только обычным ударом. Устраните одного из противников или выйдите из круга."
 	return data
 
 func _get_combat_bounds() -> Rect2:

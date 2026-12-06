@@ -143,7 +143,7 @@ static func entries() -> Array[Dictionary]:
 		var path := "res://scenes/dev/combat_diversity_" + str(spec[0]) + ".tscn"
 		rows.append({"id":"diversity10:"+str(spec[0]),"act":spec[1],"group":"БОЙ",
 			"title":str(spec[2])+(" · A · механика QA" if spec[0] == "weavers_yard" else " · механика QA"),"scene":path,"prep":"party","isolated":true,
-			"search":"diversity10 combat diversity "+str(spec[0])+(" diversity11" if spec[0] == "weavers_yard" else " diversity13"),
+			"search":"diversity10 combat diversity "+str(spec[0])+(" diversity11 diversity22" if spec[0] == "weavers_yard" else " diversity13"),
 			"variant_label":"Расстановка врага (QA):",
 			"variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1}] + ([{"label":"III · копейщик прикрывает","value":2},{"label":"IV · прикрытие снизу","value":3}] if spec[0] == "weavers_yard" else []),
 			"desc":"Пробный бой на временном фоне и спрайтах. Расстановка и план — настоящие; F9 — повтор, F10 — хаб. Не входит в кампанию."})
@@ -154,10 +154,18 @@ static func entries() -> Array[Dictionary]:
 	var linked_path := "res://scenes/dev/combat_diversity_weavers_linked.tscn"
 	rows.append({"id":"diversity11:weavers_linked","act":"II","group":"БОЙ",
 		"title":"ТКАЦКИЙ ДВОР · B · СЕТЬ И РУБАКА","scene":linked_path,"prep":"party","isolated":true,
-		"search":"diversity11 diversity10 combat diversity weavers_yard",
+		"search":"diversity11 diversity22 diversity10 combat diversity weavers_yard",
 		"variant_label":"Расстановка врага (QA):","variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1},{"label":"III · копейщик прикрывает","value":2},{"label":"IV · прикрытие снизу","value":3}],
 		"desc":"Кандидат B: рубака преследует пойманного героя, без дополнительного урона или здоровья. Сравните с механикой QA; временные арты."})
 	used[linked_path] = true
+	# C: staged cooperative net attack, with the original two routes preserved.
+	var staged_path := "res://scenes/dev/combat_diversity_weavers_staged.tscn"
+	rows.append({"id":"diversity22:weavers_staged","act":"II","group":"БОЙ",
+		"title":"ТКАЦКИЙ ДВОР · C · ПОДГОТОВКА СВЯЗКИ","scene":staged_path,"prep":"party","isolated":true,
+		"search":"diversity22 diversity11 combat diversity weavers_yard",
+		"variant_label":"Расстановка врага (QA):","variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1},{"label":"III · копейщик прикрывает","value":2},{"label":"IV · прикрытие снизу","value":3}],
+		"desc":"C: рубака готовит подход во время предупреждения сети, затем атакует пойманного только обычным ударом. Арт временный; только QA."})
+	used[staged_path] = true
 	# A/B armory: same isolated roster, ordinary attacks versus locked sector.
 	for spec in [["a","A · обычные атаки"],["b","B · замах и уязвимость"]]:
 		var path := "res://scenes/dev/combat_diversity_armory_" + str(spec[0]) + ".tscn"

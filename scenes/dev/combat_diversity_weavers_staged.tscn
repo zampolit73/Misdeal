@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/battle/battle.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/dev/combat_diversity_pilot_battle.gd" id="2"]
+
+[node name="CombatDiversityWeaversStaged" instance=ExtResource("1")]
+script = ExtResource("2")
+pilot_id = "weavers_yard"
+linked_net = true
+staged_net = true

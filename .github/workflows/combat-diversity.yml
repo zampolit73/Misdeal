@@ -115,6 +115,13 @@ jobs:
           grep -F 'DIVERSITY21_RESULT {"cases":174,"checks":3198,"failures":0,"triples":58}' "$RUNNER_TEMP/diversity-cadence.log"
           test "$(grep -c '^DIVERSITY21_CASE ' "$RUNNER_TEMP/diversity-cadence.log")" = 174
           if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/diversity-cadence.log"; then exit 1; fi
+      - name: Weaver A/B/C staged combination matrix
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) timeout 600s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/combat_diversity_weaver_audit.gd 2>&1 | tee "$RUNNER_TEMP/diversity-weaver-staged.log"
+          grep -F 'DIVERSITY22_RESULT {"cases":132,"checks":2216,"failures":0,"triples":44}' "$RUNNER_TEMP/diversity-weaver-staged.log"
+          test "$(grep -c '^DIVERSITY22_CASE ' "$RUNNER_TEMP/diversity-weaver-staged.log")" = 132
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/diversity-weaver-staged.log"; then exit 1; fi
       - name: QA hub catalog
         run: |
           set -euo pipefail
