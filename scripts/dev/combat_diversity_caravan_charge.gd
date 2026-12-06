@@ -1,5 +1,5 @@
 extends Node2D
-## QA-only mounted charge contract. A and B have identical human stand-ins.
+## QA-only mounted charge contract. A/B/C have identical human stand-ins.
 ## Unlike Kennels, rider traverses the entire committed lane, contacting each
 ## living opposing body at most once per pass. No knockback or teleport.
 const WAIT := 0
@@ -10,6 +10,7 @@ const WARNING_SECONDS := 1.2
 const CHARGE_SPEED := 480.0
 const RECOVERY_SECONDS := 1.35
 const REST_SECONDS := 0.55
+const CADENCE_REST_SECONDS := 5.0
 const CONTACT_PADDING := 3.0
 
 var participants: Array[BattleUnit] = []
@@ -22,6 +23,7 @@ var held := false
 var prior_combat_started := false
 var phase := WAIT
 var remaining := 0.0
+var rest_seconds := REST_SECONDS
 var elapsed := 0.0
 var origin := Vector2.ZERO
 var endpoint := Vector2.ZERO
@@ -39,10 +41,11 @@ var already_hit: Dictionary = {}
 var paths: Array[Dictionary] = []
 var active_path: Dictionary = {}
 
-func configure(arena: Rect2, actors: Array[BattleUnit], special_enabled: bool) -> void:
+func configure(arena: Rect2, actors: Array[BattleUnit], special_enabled: bool, longer_rest: bool = false) -> void:
 	bounds = arena
 	participants.assign(actors)
 	enabled = special_enabled
+	rest_seconds = CADENCE_REST_SECONDS if longer_rest else REST_SECONDS
 	for actor in participants:
 		if actor.team == 1:
 			rider = actor
@@ -88,6 +91,8 @@ func _try_warning() -> void:
 	active_path = {"origin":[origin.x,origin.y],"endpoint":[endpoint.x,endpoint.y],
 		"warning_time":elapsed,"launch_time":-1.0,"finish_time":-1.0,
 		"status":"warning","reason":"","contacts":[],"travelled":0.0,"final":[origin.x,origin.y]}
+	if rest_seconds != REST_SECONDS:
+		active_path.release_time = -1.0
 	paths.append(active_path)
 
 func _on_rider_died(_actor: BattleUnit) -> void:
@@ -239,10 +244,12 @@ func advance(delta: float) -> void:
 			remaining -= dt
 			if remaining <= 0.0:
 				_release()
+				if rest_seconds != REST_SECONDS:
+					active_path.release_time = elapsed
 				active_path = {}
 				already_hit.clear()
 				phase = WAIT
-				remaining = REST_SECONDS
+				remaining = rest_seconds
 	queue_redraw()
 
 func _draw_lane(a: Vector2,b: Vector2,ink: Color,fill_alpha: float) -> void:

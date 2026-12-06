@@ -3,6 +3,7 @@ extends "res://scripts/battle/battle.gd"
 const TACTICS := preload("res://scripts/dev/combat_diversity_caravan_charge.gd")
 const DEFINITION := preload("res://resources/encounters/qa_combat_diversity/caravan_camp.tres")
 @export var charging := true
+@export var longer_rest := false
 var caravan_charge: Node2D
 var _pilot_started := false
 var _last_phase := -2
@@ -22,7 +23,7 @@ func _ready() -> void:
 	HUD.fit_battle_progress(deal_label)
 	caravan_charge = TACTICS.new()
 	units_layer.add_child(caravan_charge)
-	caravan_charge.configure(_get_combat_bounds(),units,charging)
+	caravan_charge.configure(_get_combat_bounds(),units,charging,longer_rest)
 	for actor: BattleUnit in units:
 		if actor.team == 1:
 			actor.show_enemy_name = true
@@ -36,6 +37,9 @@ func _load_selected_encounter() -> EncounterData:
 		data.planning_hint_detail = "Те же противники, позиции и характеристики; без конного прохода."
 		data.formation_hint = "Налётчик наверху, копейщик внизу."
 		data.alternate_formation_hint = "Налётчик внизу, копейщик наверху."
+	elif longer_rest:
+		data.title += " · C"
+		data.planning_hint_detail += " После передышки — не менее 5 с обычного боя до следующего налёта."
 	return data
 
 func _get_combat_bounds() -> Rect2:
@@ -63,7 +67,7 @@ func _process(delta: float) -> void:
 				TACTICS.WARN: _set_enemy_label("ВСАДНИК · КОРИДОР НАЛЁТА")
 				TACTICS.CHARGE: _set_enemy_label("ВСАДНИК · ПРОХОД")
 				TACTICS.RECOVER: _set_enemy_label("ВСАДНИК · ПЕРЕДЫШКА")
-				_: _set_enemy_label("НАЛЁТЧИКИ")
+				_: _set_enemy_label("ВСАДНИК · ОБЫЧНЫЙ БОЙ" if longer_rest and caravan_charge.running else "НАЛЁТЧИКИ")
 
 func _finish_battle(player_won: bool) -> void:
 	if is_instance_valid(caravan_charge):

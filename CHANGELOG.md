@@ -1,4 +1,9 @@
 # Misdeal — changelog
+## Combat Diversity 2.0 — evidence triage and Caravan cadence · 2026-12-07
+
+- Review all eight mechanics from 502 archived real rows; preserve separate art approval and production gates. Add reversible isolated C variant with 5s native-combat rest after original charge recovery, same stats and first path; A/B unchanged.
+- 174 natural fights / 58 matched A/B/C triples including 18 authentic inherited profiles, 3198/3198; legacy 80 exact rows and 1464/1464 unchanged. All C wins, four bare Hunt defects resolved, wounded/inherited pressure still open. F6 458, dedicated CI; no campaign/save/reward/media change.
+
 ## Combat Diversity 1.10 — Chain Ferry · 2026-12-07
 
 - Add isolated Act II F6 A/B with fixed catch corridor, 1.05s warning, one living opponent incl Jack, short continuous pull to marked radius-clamped landing, occupied-path cancellation and native ownership cleanup. Zero direct damage; no storm surge, campaign/save/reward changes; existing Water Gate and human stand-ins only.

@@ -12,6 +12,7 @@ var entries := {}
 var checks := 0
 var failures := 0
 var rows: Array[Dictionary] = []
+var audit_prefix := "DIVERSITY19"
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -25,7 +26,7 @@ func _check(ok: bool, description: String) -> void:
 	checks += 1
 	if not ok:
 		failures += 1
-		push_error("DIVERSITY19: "+description)
+		push_error(audit_prefix+": "+description)
 
 func _wait_scene(path: String) -> Node:
 	for frame in range(180):
@@ -46,17 +47,29 @@ func _open(candidate: String, formation: int, party: Array) -> Control:
 		return null
 	if "jack" in party:
 		state.set_event_outcome("jack","recruited")
+	_prepare_extra_profile()
 	var b := await _wait_scene(entry.scene) as Control
 	_check(is_instance_valid(b) and is_instance_valid(b.caravan_charge),"actual Battle and tactics mounted")
 	if not is_instance_valid(b):
 		return null
 	_check(b.enemy_formation_variant == formation and b.units.size() == party.size()+3 and state.has_jack_companion() == ("jack" in party),"party and formation")
 	var h: Node2D = b.caravan_charge
-	_check(is_instance_valid(h.rider) and h.rider.visual_role == "royal_deserter_shield" and h.enabled == (candidate == "b"),"exact source stand-in and mode")
+	_check(is_instance_valid(h.rider) and h.rider.visual_role == "royal_deserter_shield" and h.enabled == (candidate != "a") and h.rest_seconds == (h.CADENCE_REST_SECONDS if candidate == "c" else h.REST_SECONDS),"exact source stand-in and mode")
 	_check(is_equal_approx(h.rider.position.y,342.0 if formation == 0 else 410.0) and b.last_rite_controller == null,"actual source lane; no Last Rite")
 	_check(h.rider.show_enemy_name and h.rider.name_label.visible,"explicit visible QA role")
 	_check(b.isolated_encounter_review and b.combat_plan_controller.editable() and not state.has_active_card() and save.shared.path.is_empty(),"isolated editable planner")
+	_verify_extra_profile(b)
 	return b
+
+# Hooks for a separate cadence matrix, no change to legacy 1.9 fixture.
+func _prepare_extra_profile() -> void:
+	pass
+
+func _verify_extra_profile(_battle: Control) -> void:
+	pass
+
+func _extra_meta() -> Dictionary:
+	return {}
 
 func _back() -> void:
 	session.return_to_hub()
@@ -213,6 +226,7 @@ func _natural(candidate: String, formation: int, party: Array, policy: String) -
 	_opening(b,formation,policy)
 	var h: Node2D = b.caravan_charge
 	var start := _snapshot(b)
+	var meta := _extra_meta()
 	b.combat_plan_controller.start_planned_battle()
 	var held_ok := true
 	var motion_ok := true
@@ -256,6 +270,12 @@ func _natural(candidate: String, formation: int, party: Array, policy: String) -
 			if path.status == "completed":
 				sequence_ok = sequence_ok and end.distance_to(to) < 0.05 and path.finish_time-path.launch_time >= path.travelled/h.CHARGE_SPEED-0.001
 				count_misses += int(path.contacts.is_empty())
+		if candidate == "c":
+			if path.release_time >= 0.0:
+				sequence_ok = sequence_ok and path.status == "completed" and path.release_time-path.finish_time >= h.RECOVERY_SECONDS-0.001
+			if i > 0:
+				var previous: Dictionary = h.paths[i-1]
+				sequence_ok = sequence_ok and previous.release_time >= 0.0 and path.warning_time-previous.release_time >= h.rest_seconds-0.001
 		var roles: Array = []
 		var travelled := 0.0
 		for hit: Dictionary in path.contacts:
@@ -285,8 +305,9 @@ func _natural(candidate: String, formation: int, party: Array, policy: String) -
 		"warnings":h.warnings,"launches":h.launches,"completed":h.completed,"cancellations":h.cancellations,"interruptions":h.interruptions,
 		"contacts":h.contacts,"misses":h.misses,"charge_damage":h.charge_damage,"first_charge_damage":first_damage,
 		"ordinary_hits":h.ordinary_hits,"ordinary_damage":h.ordinary_damage,"paths":h.paths.duplicate(true)}
+	row.merge(meta)
 	rows.append(row)
-	print("DIVERSITY19_CASE "+JSON.stringify(row))
+	print(audit_prefix+"_CASE "+JSON.stringify(row))
 	await _back()
 	return row
 

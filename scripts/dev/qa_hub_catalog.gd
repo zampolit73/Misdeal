@@ -233,11 +233,20 @@ static func entries() -> Array[Dictionary]:
 		var path := "res://scenes/dev/combat_diversity_caravan_" + str(spec[0]) + ".tscn"
 		rows.append({"id":"diversity19:caravan_"+str(spec[0]),"act":"II","group":"БОЙ",
 			"title":"КАРАВАННАЯ СТОЯНКА · "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
-			"search":"diversity19 combat diversity caravan_camp",
+			"search":"diversity19 diversity21 combat diversity caravan_camp",
 			"variant_label":"Расстановка (QA):",
 			"variants":[{"label":"Всадник сверху","value":0},{"label":"Всадник снизу","value":1}],
 			"desc":"B: проход по отмеченной линии до края, каждое живое тело поражается не более раза. Одна временная пешая роль вместо всадника; настоящий бой, только QA."})
 		used[path] = true
+	# 2.0 cadence candidate preserves old Caravan A/B routes.
+	var caravan_c := "res://scenes/dev/combat_diversity_caravan_c.tscn"
+	rows.append({"id":"diversity21:caravan_c","act":"II","group":"БОЙ",
+		"title":"КАРАВАННАЯ СТОЯНКА · C · редкие налёты","scene":caravan_c,"prep":"party","isolated":true,
+		"search":"diversity21 diversity19 combat diversity caravan_camp",
+		"variant_label":"Расстановка (QA):",
+		"variants":[{"label":"Всадник сверху","value":0},{"label":"Всадник снизу","value":1}],
+		"desc":"C: те же налёты, но после передышки не менее 5 с обычного боя. Аналогичные состав и позиции; временные арты; только QA."})
+	used[caravan_c] = true
 	# Ferry: short pull to a reserved landing; same live Act II stand-ins.
 	for spec in [["a","A · обычные атаки"],["b","B · крюк и притягивание"]]:
 		var path := "res://scenes/dev/combat_diversity_ferry_" + str(spec[0]) + ".tscn"
