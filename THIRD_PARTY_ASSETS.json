@@ -2746,6 +2746,28 @@
         "assets/pixel/battle/arenas/qa_combat_diversity_battery/c.webp": "6f80e9906c401c816693f27de12efe25d5a1f3a447e5bdb9a650f78aa82c5650",
         "assets/source_archive/combat_diversity_battery_art/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
+    },
+    {
+      "id": "combat-diversity-15-orchard-art",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and technical crop export",
+      "revision": "2026-12-06 Combat Diversity 1.5 A/B/C original unselected arena candidates",
+      "obtained_on": "2026-12-06",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/combat_diversity_orchard_art/README.md",
+      "rights_review": "Development-use provenance: two exact existing approved Misdeal plates supplied as style references, original independent compositions and lossless source/crop receipts, no external intake. Owner selection and native review open. Commercial release and upstream project/tool rights remain open.",
+      "files": {
+        "assets/source_archive/combat_diversity_orchard_art/a_master.webp": "46dfea43efefc1ddc7207d30e08ab0f3a8984baee7578691744bbef37686f18d",
+        "assets/pixel/battle/arenas/qa_combat_diversity_orchard/a.webp": "91e572e4a43cada006e4ec0c42c13bc310b86ad149bde73c1a0b0a707bc0caf3",
+        "assets/source_archive/combat_diversity_orchard_art/b_master.webp": "0cebad2b1bb85e9ed328e8c2f0d4690d7e5ca3cedbc6ad574e554ba5a3c30084",
+        "assets/pixel/battle/arenas/qa_combat_diversity_orchard/b.webp": "caeec04e0820022a80e881339ffc3fabf5a6a43dad3ea934bc488f2fc51914d9",
+        "assets/source_archive/combat_diversity_orchard_art/c_master.webp": "98add24e4bbc3d915688cf15b0dc6f532ea250021be32e267c52c7f56d0ffd77",
+        "assets/pixel/battle/arenas/qa_combat_diversity_orchard/c.webp": "fad8d9d28a33104f28b79ad0f73a7090ea3681466aed12bf8c17ed4e92891f9e",
+        "assets/source_archive/combat_diversity_orchard_art/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
     }
   ],
   "release": {

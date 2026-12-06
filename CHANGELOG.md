@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Combat Diversity 1.5 — Abandoned Apple Orchard art · 2026-12-06
+
+- Three original unselected arena candidates (A old orchard, B cider press yard, C breached wall), lossless source/runtime receipts and registered hashes. F6 `diversity15` matched against original temporary B control; no inherited living masks.
+- Eight actual battles, 110/110, six exact mechanical matches, F6 446 routes; dedicated CI audit. Prior 1.4 Combat Diversity, Godot smoke and Court F6 CI green. Native, choice, balance, role/card art and distribution remain open; no campaign/F5 or gameplay change.
+
 ## Combat Diversity 1.4 — Abandoned Apple Orchard · 2026-12-06
 
 - Add isolated Act II F6 A/B encounter with three same-act live stand-ins, opposing visible flanks, two mirrored formations, real central deployment markers/drag bounds. B warns and coordinates normal targets on isolated ranged companions, rejoin/source death/interception release; no bonus attack or stats, no solo/solo+Jack penalty.

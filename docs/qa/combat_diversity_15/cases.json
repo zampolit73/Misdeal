@@ -1,0 +1,1765 @@
+{
+  "godot": "4.7.2",
+  "fixed_fps": 60,
+  "seed": 713,
+  "result": {
+    "cases": 8,
+    "checks": 110,
+    "failures": 0,
+    "matched": 6
+  },
+  "cases": [
+    {
+      "formation": 0,
+      "mechanical": {
+        "bounds": [
+          110,
+          310,
+          1060,
+          132
+        ],
+        "cancellations": 0,
+        "deployment": [
+          240,
+          310,
+          295,
+          118
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 162,
+            "interval": 0.9,
+            "max_hp": 180,
+            "min_range": 0,
+            "position": [
+              954.911682128906,
+              398.442016601562
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "min_range": 0,
+            "position": [
+              826.015380859375,
+              390.338714599609
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 87,
+            "interval": 1.25,
+            "max_hp": 96,
+            "min_range": 0,
+            "position": [
+              579.892517089844,
+              395.741821289062
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 8,
+            "hp": 0,
+            "interval": 1.25,
+            "max_hp": 53,
+            "min_range": 75,
+            "position": [
+              638.991882324219,
+              351.469482421875
+            ],
+            "range": 210,
+            "role": "road_scout",
+            "speed": 90,
+            "team": 1
+          },
+          {
+            "damage": 9,
+            "hp": 0,
+            "interval": 1.05,
+            "max_hp": 48,
+            "min_range": 0,
+            "position": [
+              199.560546875,
+              402.987609863281
+            ],
+            "range": 45,
+            "role": "road_cutthroat",
+            "speed": 112,
+            "team": 1
+          },
+          {
+            "damage": 10,
+            "hp": 0,
+            "interval": 1.38,
+            "max_hp": 60,
+            "min_range": 55,
+            "position": [
+              1030.83544921875,
+              409.446472167969
+            ],
+            "range": 96,
+            "role": "road_spearman",
+            "speed": 62,
+            "team": 1
+          }
+        ],
+        "focus_damage": {},
+        "focus_hits": {},
+        "focuses": 1,
+        "ordinary_damage": {
+          "road_cutthroat": 9,
+          "road_scout": 8
+        },
+        "ordinary_hits": {
+          "road_cutthroat": 1,
+          "road_scout": 1
+        },
+        "redirects": 1,
+        "releases": 1,
+        "seconds": 7.29999999999998,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180,
+            "interval": 0.9,
+            "max_hp": 180,
+            "min_range": 0,
+            "position": [
+              505,
+              345
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "min_range": 0,
+            "position": [
+              460,
+              390
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96,
+            "interval": 1.25,
+            "max_hp": 96,
+            "min_range": 0,
+            "position": [
+              265,
+              398
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 8,
+            "hp": 53,
+            "interval": 1.25,
+            "max_hp": 53,
+            "min_range": 75,
+            "position": [
+              685,
+              345.709075927734
+            ],
+            "range": 210,
+            "role": "road_scout",
+            "speed": 90,
+            "team": 1
+          },
+          {
+            "damage": 9,
+            "hp": 48,
+            "interval": 1.05,
+            "max_hp": 48,
+            "min_range": 0,
+            "position": [
+              140,
+              407.527282714844
+            ],
+            "range": 45,
+            "role": "road_cutthroat",
+            "speed": 112,
+            "team": 1
+          },
+          {
+            "damage": 10,
+            "hp": 60,
+            "interval": 1.38,
+            "max_hp": 60,
+            "min_range": 55,
+            "position": [
+              805,
+              375.381805419922
+            ],
+            "range": 96,
+            "role": "road_spearman",
+            "speed": 62,
+            "team": 1
+          }
+        ],
+        "warnings": 1,
+        "win": true
+      },
+      "variant": "base"
+    },
+    {
+      "formation": 0,
+      "mechanical": {
+        "bounds": [
+          110,
+          310,
+          1060,
+          132
+        ],
+        "cancellations": 0,
+        "deployment": [
+          240,
+          310,
+          295,
+          118
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 162,
+            "interval": 0.9,
+            "max_hp": 180,
+            "min_range": 0,
+            "position": [
+              954.911682128906,
+              398.442016601562
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "min_range": 0,
+            "position": [
+              826.015380859375,
+              390.338714599609
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 87,
+            "interval": 1.25,
+            "max_hp": 96,
+            "min_range": 0,
+            "position": [
+              579.892517089844,
+              395.741821289062
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 8,
+            "hp": 0,
+            "interval": 1.25,
+            "max_hp": 53,
+            "min_range": 75,
+            "position": [
+              638.991882324219,
+              351.469482421875
+            ],
+            "range": 210,
+            "role": "road_scout",
+            "speed": 90,
+            "team": 1
+          },
+          {
+            "damage": 9,
+            "hp": 0,
+            "interval": 1.05,
+            "max_hp": 48,
+            "min_range": 0,
+            "position": [
+              199.560546875,
+              402.987609863281
+            ],
+            "range": 45,
+            "role": "road_cutthroat",
+            "speed": 112,
+            "team": 1
+          },
+          {
+            "damage": 10,
+            "hp": 0,
+            "interval": 1.38,
+            "max_hp": 60,
+            "min_range": 55,
+            "position": [
+              1030.83544921875,
+              409.446472167969
+            ],
+            "range": 96,
+            "role": "road_spearman",
+            "speed": 62,
+            "team": 1
+          }
+        ],
+        "focus_damage": {},
+        "focus_hits": {},
+        "focuses": 1,
+        "ordinary_damage": {
+          "road_cutthroat": 9,
+          "road_scout": 8
+        },
+        "ordinary_hits": {
+          "road_cutthroat": 1,
+          "road_scout": 1
+        },
+        "redirects": 1,
+        "releases": 1,
+        "seconds": 7.29999999999998,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180,
+            "interval": 0.9,
+            "max_hp": 180,
+            "min_range": 0,
+            "position": [
+              505,
+              345
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "min_range": 0,
+            "position": [
+              460,
+              390
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96,
+            "interval": 1.25,
+            "max_hp": 96,
+            "min_range": 0,
+            "position": [
+              265,
+              398
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 8,
+            "hp": 53,
+            "interval": 1.25,
+            "max_hp": 53,
+            "min_range": 75,
+            "position": [
+              685,
+              345.709075927734
+            ],
+            "range": 210,
+            "role": "road_scout",
+            "speed": 90,
+            "team": 1
+          },
+          {
+            "damage": 9,
+            "hp": 48,
+            "interval": 1.05,
+            "max_hp": 48,
+            "min_range": 0,
+            "position": [
+              140,
+              407.527282714844
+            ],
+            "range": 45,
+            "role": "road_cutthroat",
+            "speed": 112,
+            "team": 1
+          },
+          {
+            "damage": 10,
+            "hp": 60,
+            "interval": 1.38,
+            "max_hp": 60,
+            "min_range": 55,
+            "position": [
+              805,
+              375.381805419922
+            ],
+            "range": 96,
+            "role": "road_spearman",
+            "speed": 62,
+            "team": 1
+          }
+        ],
+        "warnings": 1,
+        "win": true
+      },
+      "variant": "a"
+    },
+    {
+      "formation": 0,
+      "mechanical": {
+        "bounds": [
+          110,
+          310,
+          1060,
+          132
+        ],
+        "cancellations": 0,
+        "deployment": [
+          240,
+          310,
+          295,
+          118
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 162,
+            "interval": 0.9,
+            "max_hp": 180,
+            "min_range": 0,
+            "position": [
+              954.911682128906,
+              398.442016601562
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "min_range": 0,
+            "position": [
+              826.015380859375,
+              390.338714599609
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 87,
+            "interval": 1.25,
+            "max_hp": 96,
+            "min_range": 0,
+            "position": [
+              579.892517089844,
+              395.741821289062
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 8,
+            "hp": 0,
+            "interval": 1.25,
+            "max_hp": 53,
+            "min_range": 75,
+            "position": [
+              638.991882324219,
+              351.469482421875
+            ],
+            "range": 210,
+            "role": "road_scout",
+            "speed": 90,
+            "team": 1
+          },
+          {
+            "damage": 9,
+            "hp": 0,
+            "interval": 1.05,
+            "max_hp": 48,
+            "min_range": 0,
+            "position": [
+              199.560546875,
+              402.987609863281
+            ],
+            "range": 45,
+            "role": "road_cutthroat",
+            "speed": 112,
+            "team": 1
+          },
+          {
+            "damage": 10,
+            "hp": 0,
+            "interval": 1.38,
+            "max_hp": 60,
+            "min_range": 55,
+            "position": [
+              1030.83544921875,
+              409.446472167969
+            ],
+            "range": 96,
+            "role": "road_spearman",
+            "speed": 62,
+            "team": 1
+          }
+        ],
+        "focus_damage": {},
+        "focus_hits": {},
+        "focuses": 1,
+        "ordinary_damage": {
+          "road_cutthroat": 9,
+          "road_scout": 8
+        },
+        "ordinary_hits": {
+          "road_cutthroat": 1,
+          "road_scout": 1
+        },
+        "redirects": 1,
+        "releases": 1,
+        "seconds": 7.29999999999998,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180,
+            "interval": 0.9,
+            "max_hp": 180,
+            "min_range": 0,
+            "position": [
+              505,
+              345
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "min_range": 0,
+            "position": [
+              460,
+              390
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96,
+            "interval": 1.25,
+            "max_hp": 96,
+            "min_range": 0,
+            "position": [
+              265,
+              398
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 8,
+            "hp": 53,
+            "interval": 1.25,
+            "max_hp": 53,
+            "min_range": 75,
+            "position": [
+              685,
+              345.709075927734
+            ],
+            "range": 210,
+            "role": "road_scout",
+            "speed": 90,
+            "team": 1
+          },
+          {
+            "damage": 9,
+            "hp": 48,
+            "interval": 1.05,
+            "max_hp": 48,
+            "min_range": 0,
+            "position": [
+              140,
+              407.527282714844
+            ],
+            "range": 45,
+            "role": "road_cutthroat",
+            "speed": 112,
+            "team": 1
+          },
+          {
+            "damage": 10,
+            "hp": 60,
+            "interval": 1.38,
+            "max_hp": 60,
+            "min_range": 55,
+            "position": [
+              805,
+              375.381805419922
+            ],
+            "range": 96,
+            "role": "road_spearman",
+            "speed": 62,
+            "team": 1
+          }
+        ],
+        "warnings": 1,
+        "win": true
+      },
+      "variant": "b"
+    },
+    {
+      "formation": 0,
+      "mechanical": {
+        "bounds": [
+          110,
+          310,
+          1060,
+          132
+        ],
+        "cancellations": 0,
+        "deployment": [
+          240,
+          310,
+          295,
+          118
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 162,
+            "interval": 0.9,
+            "max_hp": 180,
+            "min_range": 0,
+            "position": [
+              954.911682128906,
+              398.442016601562
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "min_range": 0,
+            "position": [
+              826.015380859375,
+              390.338714599609
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 87,
+            "interval": 1.25,
+            "max_hp": 96,
+            "min_range": 0,
+            "position": [
+              579.892517089844,
+              395.741821289062
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 8,
+            "hp": 0,
+            "interval": 1.25,
+            "max_hp": 53,
+            "min_range": 75,
+            "position": [
+              638.991882324219,
+              351.469482421875
+            ],
+            "range": 210,
+            "role": "road_scout",
+            "speed": 90,
+            "team": 1
+          },
+          {
+            "damage": 9,
+            "hp": 0,
+            "interval": 1.05,
+            "max_hp": 48,
+            "min_range": 0,
+            "position": [
+              199.560546875,
+              402.987609863281
+            ],
+            "range": 45,
+            "role": "road_cutthroat",
+            "speed": 112,
+            "team": 1
+          },
+          {
+            "damage": 10,
+            "hp": 0,
+            "interval": 1.38,
+            "max_hp": 60,
+            "min_range": 55,
+            "position": [
+              1030.83544921875,
+              409.446472167969
+            ],
+            "range": 96,
+            "role": "road_spearman",
+            "speed": 62,
+            "team": 1
+          }
+        ],
+        "focus_damage": {},
+        "focus_hits": {},
+        "focuses": 1,
+        "ordinary_damage": {
+          "road_cutthroat": 9,
+          "road_scout": 8
+        },
+        "ordinary_hits": {
+          "road_cutthroat": 1,
+          "road_scout": 1
+        },
+        "redirects": 1,
+        "releases": 1,
+        "seconds": 7.29999999999998,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180,
+            "interval": 0.9,
+            "max_hp": 180,
+            "min_range": 0,
+            "position": [
+              505,
+              345
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "min_range": 0,
+            "position": [
+              460,
+              390
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96,
+            "interval": 1.25,
+            "max_hp": 96,
+            "min_range": 0,
+            "position": [
+              265,
+              398
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 8,
+            "hp": 53,
+            "interval": 1.25,
+            "max_hp": 53,
+            "min_range": 75,
+            "position": [
+              685,
+              345.709075927734
+            ],
+            "range": 210,
+            "role": "road_scout",
+            "speed": 90,
+            "team": 1
+          },
+          {
+            "damage": 9,
+            "hp": 48,
+            "interval": 1.05,
+            "max_hp": 48,
+            "min_range": 0,
+            "position": [
+              140,
+              407.527282714844
+            ],
+            "range": 45,
+            "role": "road_cutthroat",
+            "speed": 112,
+            "team": 1
+          },
+          {
+            "damage": 10,
+            "hp": 60,
+            "interval": 1.38,
+            "max_hp": 60,
+            "min_range": 55,
+            "position": [
+              805,
+              375.381805419922
+            ],
+            "range": 96,
+            "role": "road_spearman",
+            "speed": 62,
+            "team": 1
+          }
+        ],
+        "warnings": 1,
+        "win": true
+      },
+      "variant": "c"
+    },
+    {
+      "formation": 1,
+      "mechanical": {
+        "bounds": [
+          110,
+          310,
+          1060,
+          132
+        ],
+        "cancellations": 0,
+        "deployment": [
+          240,
+          310,
+          295,
+          118
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 161,
+            "interval": 0.9,
+            "max_hp": 180,
+            "min_range": 0,
+            "position": [
+              911.068542480469,
+              377.345642089844
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "min_range": 0,
+            "position": [
+              781.195434570312,
+              379.404602050781
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 88,
+            "interval": 1.25,
+            "max_hp": 96,
+            "min_range": 0,
+            "position": [
+              540.59619140625,
+              388.532562255859
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 8,
+            "hp": 0,
+            "interval": 1.25,
+            "max_hp": 53,
+            "min_range": 75,
+            "position": [
+              140,
+              345.709075927734
+            ],
+            "range": 210,
+            "role": "road_scout",
+            "speed": 90,
+            "team": 1
+          },
+          {
+            "damage": 9,
+            "hp": 0,
+            "interval": 1.05,
+            "max_hp": 48,
+            "min_range": 0,
+            "position": [
+              604.976013183594,
+              401.293609619141
+            ],
+            "range": 45,
+            "role": "road_cutthroat",
+            "speed": 112,
+            "team": 1
+          },
+          {
+            "damage": 10,
+            "hp": 0,
+            "interval": 1.38,
+            "max_hp": 60,
+            "min_range": 55,
+            "position": [
+              987.890686035156,
+              379.769195556641
+            ],
+            "range": 96,
+            "role": "road_spearman",
+            "speed": 62,
+            "team": 1
+          }
+        ],
+        "focus_damage": {},
+        "focus_hits": {},
+        "focuses": 1,
+        "ordinary_damage": {
+          "road_cutthroat": 9,
+          "road_scout": 8
+        },
+        "ordinary_hits": {
+          "road_cutthroat": 1,
+          "road_scout": 1
+        },
+        "redirects": 0,
+        "releases": 1,
+        "seconds": 6.76666666666665,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180,
+            "interval": 0.9,
+            "max_hp": 180,
+            "min_range": 0,
+            "position": [
+              505,
+              345
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "min_range": 0,
+            "position": [
+              460,
+              390
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96,
+            "interval": 1.25,
+            "max_hp": 96,
+            "min_range": 0,
+            "position": [
+              265,
+              398
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 8,
+            "hp": 53,
+            "interval": 1.25,
+            "max_hp": 53,
+            "min_range": 75,
+            "position": [
+              140,
+              345.709075927734
+            ],
+            "range": 210,
+            "role": "road_scout",
+            "speed": 90,
+            "team": 1
+          },
+          {
+            "damage": 9,
+            "hp": 48,
+            "interval": 1.05,
+            "max_hp": 48,
+            "min_range": 0,
+            "position": [
+              685,
+              407.527282714844
+            ],
+            "range": 45,
+            "role": "road_cutthroat",
+            "speed": 112,
+            "team": 1
+          },
+          {
+            "damage": 10,
+            "hp": 60,
+            "interval": 1.38,
+            "max_hp": 60,
+            "min_range": 55,
+            "position": [
+              805,
+              375.381805419922
+            ],
+            "range": 96,
+            "role": "road_spearman",
+            "speed": 62,
+            "team": 1
+          }
+        ],
+        "warnings": 1,
+        "win": true
+      },
+      "variant": "base"
+    },
+    {
+      "formation": 1,
+      "mechanical": {
+        "bounds": [
+          110,
+          310,
+          1060,
+          132
+        ],
+        "cancellations": 0,
+        "deployment": [
+          240,
+          310,
+          295,
+          118
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 161,
+            "interval": 0.9,
+            "max_hp": 180,
+            "min_range": 0,
+            "position": [
+              911.068542480469,
+              377.345642089844
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "min_range": 0,
+            "position": [
+              781.195434570312,
+              379.404602050781
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 88,
+            "interval": 1.25,
+            "max_hp": 96,
+            "min_range": 0,
+            "position": [
+              540.59619140625,
+              388.532562255859
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 8,
+            "hp": 0,
+            "interval": 1.25,
+            "max_hp": 53,
+            "min_range": 75,
+            "position": [
+              140,
+              345.709075927734
+            ],
+            "range": 210,
+            "role": "road_scout",
+            "speed": 90,
+            "team": 1
+          },
+          {
+            "damage": 9,
+            "hp": 0,
+            "interval": 1.05,
+            "max_hp": 48,
+            "min_range": 0,
+            "position": [
+              604.976013183594,
+              401.293609619141
+            ],
+            "range": 45,
+            "role": "road_cutthroat",
+            "speed": 112,
+            "team": 1
+          },
+          {
+            "damage": 10,
+            "hp": 0,
+            "interval": 1.38,
+            "max_hp": 60,
+            "min_range": 55,
+            "position": [
+              987.890686035156,
+              379.769195556641
+            ],
+            "range": 96,
+            "role": "road_spearman",
+            "speed": 62,
+            "team": 1
+          }
+        ],
+        "focus_damage": {},
+        "focus_hits": {},
+        "focuses": 1,
+        "ordinary_damage": {
+          "road_cutthroat": 9,
+          "road_scout": 8
+        },
+        "ordinary_hits": {
+          "road_cutthroat": 1,
+          "road_scout": 1
+        },
+        "redirects": 0,
+        "releases": 1,
+        "seconds": 6.76666666666665,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180,
+            "interval": 0.9,
+            "max_hp": 180,
+            "min_range": 0,
+            "position": [
+              505,
+              345
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "min_range": 0,
+            "position": [
+              460,
+              390
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96,
+            "interval": 1.25,
+            "max_hp": 96,
+            "min_range": 0,
+            "position": [
+              265,
+              398
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 8,
+            "hp": 53,
+            "interval": 1.25,
+            "max_hp": 53,
+            "min_range": 75,
+            "position": [
+              140,
+              345.709075927734
+            ],
+            "range": 210,
+            "role": "road_scout",
+            "speed": 90,
+            "team": 1
+          },
+          {
+            "damage": 9,
+            "hp": 48,
+            "interval": 1.05,
+            "max_hp": 48,
+            "min_range": 0,
+            "position": [
+              685,
+              407.527282714844
+            ],
+            "range": 45,
+            "role": "road_cutthroat",
+            "speed": 112,
+            "team": 1
+          },
+          {
+            "damage": 10,
+            "hp": 60,
+            "interval": 1.38,
+            "max_hp": 60,
+            "min_range": 55,
+            "position": [
+              805,
+              375.381805419922
+            ],
+            "range": 96,
+            "role": "road_spearman",
+            "speed": 62,
+            "team": 1
+          }
+        ],
+        "warnings": 1,
+        "win": true
+      },
+      "variant": "a"
+    },
+    {
+      "formation": 1,
+      "mechanical": {
+        "bounds": [
+          110,
+          310,
+          1060,
+          132
+        ],
+        "cancellations": 0,
+        "deployment": [
+          240,
+          310,
+          295,
+          118
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 161,
+            "interval": 0.9,
+            "max_hp": 180,
+            "min_range": 0,
+            "position": [
+              911.068542480469,
+              377.345642089844
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "min_range": 0,
+            "position": [
+              781.195434570312,
+              379.404602050781
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 88,
+            "interval": 1.25,
+            "max_hp": 96,
+            "min_range": 0,
+            "position": [
+              540.59619140625,
+              388.532562255859
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 8,
+            "hp": 0,
+            "interval": 1.25,
+            "max_hp": 53,
+            "min_range": 75,
+            "position": [
+              140,
+              345.709075927734
+            ],
+            "range": 210,
+            "role": "road_scout",
+            "speed": 90,
+            "team": 1
+          },
+          {
+            "damage": 9,
+            "hp": 0,
+            "interval": 1.05,
+            "max_hp": 48,
+            "min_range": 0,
+            "position": [
+              604.976013183594,
+              401.293609619141
+            ],
+            "range": 45,
+            "role": "road_cutthroat",
+            "speed": 112,
+            "team": 1
+          },
+          {
+            "damage": 10,
+            "hp": 0,
+            "interval": 1.38,
+            "max_hp": 60,
+            "min_range": 55,
+            "position": [
+              987.890686035156,
+              379.769195556641
+            ],
+            "range": 96,
+            "role": "road_spearman",
+            "speed": 62,
+            "team": 1
+          }
+        ],
+        "focus_damage": {},
+        "focus_hits": {},
+        "focuses": 1,
+        "ordinary_damage": {
+          "road_cutthroat": 9,
+          "road_scout": 8
+        },
+        "ordinary_hits": {
+          "road_cutthroat": 1,
+          "road_scout": 1
+        },
+        "redirects": 0,
+        "releases": 1,
+        "seconds": 6.76666666666665,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180,
+            "interval": 0.9,
+            "max_hp": 180,
+            "min_range": 0,
+            "position": [
+              505,
+              345
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "min_range": 0,
+            "position": [
+              460,
+              390
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96,
+            "interval": 1.25,
+            "max_hp": 96,
+            "min_range": 0,
+            "position": [
+              265,
+              398
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 8,
+            "hp": 53,
+            "interval": 1.25,
+            "max_hp": 53,
+            "min_range": 75,
+            "position": [
+              140,
+              345.709075927734
+            ],
+            "range": 210,
+            "role": "road_scout",
+            "speed": 90,
+            "team": 1
+          },
+          {
+            "damage": 9,
+            "hp": 48,
+            "interval": 1.05,
+            "max_hp": 48,
+            "min_range": 0,
+            "position": [
+              685,
+              407.527282714844
+            ],
+            "range": 45,
+            "role": "road_cutthroat",
+            "speed": 112,
+            "team": 1
+          },
+          {
+            "damage": 10,
+            "hp": 60,
+            "interval": 1.38,
+            "max_hp": 60,
+            "min_range": 55,
+            "position": [
+              805,
+              375.381805419922
+            ],
+            "range": 96,
+            "role": "road_spearman",
+            "speed": 62,
+            "team": 1
+          }
+        ],
+        "warnings": 1,
+        "win": true
+      },
+      "variant": "b"
+    },
+    {
+      "formation": 1,
+      "mechanical": {
+        "bounds": [
+          110,
+          310,
+          1060,
+          132
+        ],
+        "cancellations": 0,
+        "deployment": [
+          240,
+          310,
+          295,
+          118
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 161,
+            "interval": 0.9,
+            "max_hp": 180,
+            "min_range": 0,
+            "position": [
+              911.068542480469,
+              377.345642089844
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "min_range": 0,
+            "position": [
+              781.195434570312,
+              379.404602050781
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 88,
+            "interval": 1.25,
+            "max_hp": 96,
+            "min_range": 0,
+            "position": [
+              540.59619140625,
+              388.532562255859
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 8,
+            "hp": 0,
+            "interval": 1.25,
+            "max_hp": 53,
+            "min_range": 75,
+            "position": [
+              140,
+              345.709075927734
+            ],
+            "range": 210,
+            "role": "road_scout",
+            "speed": 90,
+            "team": 1
+          },
+          {
+            "damage": 9,
+            "hp": 0,
+            "interval": 1.05,
+            "max_hp": 48,
+            "min_range": 0,
+            "position": [
+              604.976013183594,
+              401.293609619141
+            ],
+            "range": 45,
+            "role": "road_cutthroat",
+            "speed": 112,
+            "team": 1
+          },
+          {
+            "damage": 10,
+            "hp": 0,
+            "interval": 1.38,
+            "max_hp": 60,
+            "min_range": 55,
+            "position": [
+              987.890686035156,
+              379.769195556641
+            ],
+            "range": 96,
+            "role": "road_spearman",
+            "speed": 62,
+            "team": 1
+          }
+        ],
+        "focus_damage": {},
+        "focus_hits": {},
+        "focuses": 1,
+        "ordinary_damage": {
+          "road_cutthroat": 9,
+          "road_scout": 8
+        },
+        "ordinary_hits": {
+          "road_cutthroat": 1,
+          "road_scout": 1
+        },
+        "redirects": 0,
+        "releases": 1,
+        "seconds": 6.76666666666665,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180,
+            "interval": 0.9,
+            "max_hp": 180,
+            "min_range": 0,
+            "position": [
+              505,
+              345
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "min_range": 0,
+            "position": [
+              460,
+              390
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96,
+            "interval": 1.25,
+            "max_hp": 96,
+            "min_range": 0,
+            "position": [
+              265,
+              398
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 8,
+            "hp": 53,
+            "interval": 1.25,
+            "max_hp": 53,
+            "min_range": 75,
+            "position": [
+              140,
+              345.709075927734
+            ],
+            "range": 210,
+            "role": "road_scout",
+            "speed": 90,
+            "team": 1
+          },
+          {
+            "damage": 9,
+            "hp": 48,
+            "interval": 1.05,
+            "max_hp": 48,
+            "min_range": 0,
+            "position": [
+              685,
+              407.527282714844
+            ],
+            "range": 45,
+            "role": "road_cutthroat",
+            "speed": 112,
+            "team": 1
+          },
+          {
+            "damage": 10,
+            "hp": 60,
+            "interval": 1.38,
+            "max_hp": 60,
+            "min_range": 55,
+            "position": [
+              805,
+              375.381805419922
+            ],
+            "range": 96,
+            "role": "road_spearman",
+            "speed": 62,
+            "team": 1
+          }
+        ],
+        "warnings": 1,
+        "win": true
+      },
+      "variant": "c"
+    }
+  ]
+}
