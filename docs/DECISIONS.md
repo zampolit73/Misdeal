@@ -1,4 +1,6 @@
 # Misdeal — active decision register
+**Combat Diversity 1.8 scoped candidate (2026-12-07):** [Shattered Chapel](COMBAT_DIVERSITY_1_8.md). Deterministic alternating upper/lower actual floor bands, visible preparation/1.05s warning, three separate native damage pipeline pulses at least 0.55s apart, held source instead of bonus ordinary attack, no tracking/force move/Last Rite. Living current occupants including Jack; cancel on source death or result, no same-pulse late victim. Natural shade improves first cycle 16/16, all wins and B greater aggregate loss; no final balance/art or production approval.
+
 **Combat Diversity 1.7 scoped visual gate (2026-12-07):** [Guard Kennels alternatives](COMBAT_DIVERSITY_1_7.md). All three original candidate plates mount unchanged 1.6 B mechanic and both actual formations, original crypt B retained. A vaulted cells / B guard courtyard / C ruined breach; B is a recommendation, **no owner selection**. Exact master/crop hashes, restored source receipt with incomplete exact prompt disclosed; no inherited crypt mask, no global art, campaign or mechanical change. Static compositions and matched combat do not establish native readability, role animation or balance.
 
 

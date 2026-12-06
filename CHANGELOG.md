@@ -1,4 +1,9 @@
 # Misdeal — changelog
+## Combat Diversity 1.8 — Shattered Chapel · 2026-12-07
+
+- Add actual isolated A/B F6 with alternating visible floor bands, 1.05s warning and three current-occupant strikes at 0.55s spacing. Recovery, held native source, death/result cancellation; no Last Rite, forced move, bonus ordinary hit or campaign/stat/media change.
+- 80 natural fights / 40 matched pairs, 1464/1464, 274 pulses and 275 contacts (115 empty, 82 multi); first-cycle shadow opening lower damage in all 16 paired B cases. All wins and B greater human damage; balance, native and original role/arena/card art remain open. 453 F6 routes; dedicated CI.
+
 ## Combat Diversity 1.7 — Guard Kennels arena alternatives · 2026-12-07
 
 - Add three exact recovered original static fortress kennel backgrounds and lossless source masters, isolated F6 `diversity17` with same real 1.6 B mechanics and original crypt baseline retained. No inherited living mask. B courtyard recommended, no owner approval; enemy sprites still placeholders.

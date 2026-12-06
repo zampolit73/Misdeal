@@ -1,4 +1,6 @@
 # Misdeal — active roadmap
+**Combat Diversity 1.8:** [Shattered Chapel A/B](COMBAT_DIVERSITY_1_8.md) sixth isolated playable pilot, 1464/1464, 80 natural fights/40 pairs, 453 F6 routes. 275 actual contacts/115 empty pulses, first-cycle shade improves all 16 paired openings; greater B HP loss/all wins, not final balance. Native art/motion, card and production distribution/save gates OPEN. Remaining Caravan Camp and Chain Ferry; retain exact Battery B, Orchard B and unresolved Kennels A/B/C, 12+XIII/F5 and 14.4.
+
 **Combat Diversity 1.7:** [Kennels A/B/C](COMBAT_DIVERSITY_1_7.md), F6 only, 235/235, 16 actual fights, 12 exactly matched visual comparisons, 451 F6 routes; prior 1.6 CI green. B guard courtyard recommended, no owner choice yet. Original hound/handler motion/card art, native contrast and natural pressure gates OPEN. Other three pilots Chapel, Caravan, Chain Ferry remain separate; preserve Battery B, Orchard B and 12+XIII/F5/14.4.
 
 

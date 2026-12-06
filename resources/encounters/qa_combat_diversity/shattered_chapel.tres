@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EncounterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/encounter_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+encounter_id = "qa_diversity_shattered_chapel"
+title = "ЧАСОВНЯ РАЗБИТОГО ВИТРАЖА"
+card_text = "Ослепший служитель заставляет осколки витража вновь разгораться над каменным полом."
+wizard_line = "Он не видит вас. Зато свет прекрасно знает, где вы стоите."
+arena_id = "crypt"
+enemy_unit_paths = PackedStringArray("res://resources/units/funeral_priest.tres", "res://resources/units/bone_bailiff.tres", "res://resources/units/bone_bailiff.tres")
+enemy_names = PackedStringArray("Слепой служитель (макет)", "Караульный I", "Караульный II")
+enemy_positions = PackedVector2Array(965, 245, 730, 145, 770, 400)
+alternate_enemy_positions = PackedVector2Array(965, 245, 770, 400, 730, 145)
+formation_hint = "Сначала вспыхнет верхняя полоса; караульные прикрывают служителя."
+alternate_formation_hint = "Сначала вспыхнет нижняя полоса; затем верхняя."
+planning_hint = "ВЫБЕРИТЕ ТЕНЬ ИЛИ УСТРАНИТЕ СЛУЖИТЕЛЯ."
+planning_hint_detail = "Заранее подсвеченная полоса становится опасной после предупреждения. В ней три импульса: урон только тем, кто стоит внутри в момент каждого импульса. Затем опасной становится противоположная полоса. Смерть служителя немедленно гасит свет. Позиции и время приказов имеют значение."

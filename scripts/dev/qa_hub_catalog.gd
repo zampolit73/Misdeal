@@ -218,6 +218,16 @@ static func entries() -> Array[Dictionary]:
 			"variants":[{"label":"Первый пёс сверху","value":0},{"label":"Первый пёс снизу","value":1}],
 			"desc":"Один и тот же бой с поочерёдными бросками, три варианта фона. Псы и псарь пока временные. F9 — повтор, F10 — хаб."})
 		used[path] = true
+	# Chapel: same role stand-ins, deterministic alternating floor bands.
+	for spec in [["a","A · обычные атаки"],["b","B · чередующийся свет"]]:
+		var path := "res://scenes/dev/combat_diversity_chapel_" + str(spec[0]) + ".tscn"
+		rows.append({"id":"diversity18:chapel_"+str(spec[0]),"act":"I","group":"БОЙ",
+			"title":"ЧАСОВНЯ РАЗБИТОГО ВИТРАЖА · "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
+			"search":"diversity18 combat diversity shattered_chapel",
+			"variant_label":"Первый свет (QA):" if spec[0] == "b" else "Расстановка (QA):",
+			"variants":[{"label":"Верхняя полоса" if spec[0] == "b" else "Первая","value":0},{"label":"Нижняя полоса" if spec[0] == "b" else "Вторая","value":1}],
+			"desc":"Два одинаковых состава. B — три импульса в предупреждённой полосе, затем другая полоса. Смерть служителя гасит свет. Временные арты; только QA."})
+		used[path] = true
 	# All remaining authored F6 scenes remain reachable, clearly separated from
 	# the current tools so rejected historical art is not presented as live art.
 	var files:=DirAccess.get_files_at("res://scenes/dev")
