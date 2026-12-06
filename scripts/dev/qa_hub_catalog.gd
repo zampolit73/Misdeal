@@ -198,6 +198,16 @@ static func entries() -> Array[Dictionary]:
 			"variants":[{"label":"Пращник справа","value":0},{"label":"Пращник слева","value":1}],
 			"desc":("Выбранное оформление B. " if spec[0] == "b" else "Альтернативное оформление для сравнения. ")+"Одинаковый бой с совместной засадой и двумя открытыми флангами. Статический фон; только QA. F9 — повтор, F10 — хаб."})
 		used[path] = true
+	# Kennels: exact same roster, sequential fixed-path contact pilot.
+	for spec in [["a","A · обычные атаки"],["b","B · поочерёдные броски"]]:
+		var path := "res://scenes/dev/combat_diversity_kennels_" + str(spec[0]) + ".tscn"
+		rows.append({"id":"diversity16:kennels_"+str(spec[0]),"act":"I","group":"БОЙ",
+			"title":"КАРАУЛЬНАЯ ПСАРНЯ · "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
+			"search":"diversity16 combat diversity cursed_kennels",
+			"variant_label":"Расстановка врага (QA):",
+			"variants":[{"label":"Первый пёс сверху","value":0},{"label":"Первый пёс снизу","value":1}],
+			"desc":"Сравните обычные атаки и бросок по фиксированной линии с перехватом. Псы и псарь — временные бойцы первого акта; фон временный. F9 — повтор, F10 — хаб."})
+		used[path] = true
 	# All remaining authored F6 scenes remain reachable, clearly separated from
 	# the current tools so rejected historical art is not presented as live art.
 	var files:=DirAccess.get_files_at("res://scenes/dev")

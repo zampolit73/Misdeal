@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EncounterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/encounter_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+encounter_id = "qa_diversity_cursed_kennels"
+title = "КАРАУЛЬНАЯ ПСАРНЯ"
+card_text = "Два костяных пса поочерёдно бросаются по выданным псарем следам."
+wizard_line = "Следи за тропой к своим ногам. Псы не спрашивают разрешения."
+arena_id = "crypt"
+enemy_unit_paths = PackedStringArray("res://resources/units/bone_raider.tres", "res://resources/units/bone_raider.tres", "res://resources/units/bone_bailiff.tres")
+enemy_names = PackedStringArray("Пёс I (макет)", "Пёс II (макет)", "Псарь (макет)")
+enemy_positions = PackedVector2Array(650, 145, 705, 400, 970, 255)
+alternate_enemy_positions = PackedVector2Array(705, 400, 650, 145, 970, 255)
+formation_hint = "Первый пёс сверху; второй ниже; псарь позади."
+alternate_formation_hint = "Первый пёс снизу; второй выше; псарь позади."
+planning_hint = "СМОТРИТЕ НА ЛИНИЮ РЫВКА: ПЕРЕХВАТИТЕ ИЛИ ОСВОБОДИТЕ ЕЁ."
+planning_hint_detail = "Псы предупреждают о броске по фиксированной линии, затем поочерёдно бегут к отмеченной точке. Первый живой герой или Джек на пути принимает один обычный удар. Уход с линии даёт промах; гибель псаря отменяет особые рывки. Не преследуют движущуюся метку. Спрайты временные."

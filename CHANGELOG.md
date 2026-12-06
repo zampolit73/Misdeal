@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Combat Diversity 1.6 — Guard Kennels · 2026-12-06
+
+- Add isolated Act I F6 A/B with identical two bone-raider stand-ins and bailiff handler, two formations and actual plans. B sequential fixed warning/360-unit/s swept lunge; first actual live opposing body takes one ordinary attack including Jack; misses, recovery, source/handler/marked-death cancellation. No Shepherd rush or global AI/HP/damage modifications.
+- 80 real battles (40 matched pairs), 1461/1461, 34 special native strikes, 9 real intercepts and one natural miss, 448 F6 routes. All win, lower B human HP loss; pressure, native, new hound/handler and arena/card art remain open. Earlier tuning superseded, no campaign/F5/save/reward change; dedicated CI.
+
 ## Combat Diversity 1.5 · B selection — 2026-12-06
 
 - Owner selected exact B cider press yard. Mark selected F6 scene and battle/result labels, preserve A/C, original temporary control and all exact assets. No combat, campaign or save changes. Selection-only local rerun: 110/110, 8 fights, 6 exact matches and 446 F6 routes. Original 1.5 main c18dc9b5 development rights inventory 782/782, 0 errors (run 47693074821); release blocked by the same 10 findings. Gaming CI in progress at selection. Native review and balance remain open.

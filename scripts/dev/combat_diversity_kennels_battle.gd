@@ -1,0 +1,71 @@
+extends "res://scripts/battle/battle.gd"
+## Isolated Kennels A/B; same roster, floor, plans and stats.
+const TACTICS := preload("res://scripts/dev/combat_diversity_kennels_tactics.gd")
+const DEFINITION := preload("res://resources/encounters/qa_combat_diversity/cursed_kennels.tres")
+@export var lunging := true
+var kennels_tactics: Node2D
+var _pilot_started := false
+var _last_phase := -2
+
+func _ready() -> void:
+	var session := get_tree().root.get_node_or_null("QAHubSession")
+	if not is_instance_valid(session) or not session.available or not RunState.has_chosen_protagonist():
+		set_process(false)
+		get_tree().change_scene_to_file.call_deferred("res://scenes/dev/qa_hub.tscn")
+		return
+	isolated_encounter_review = true
+	isolated_review_action_label = "В QA HUB"
+	isolated_review_finished.connect(session.return_to_hub)
+	RunState.combat_formation_by_card["qa_diversity_cursed_kennels"] = clampi(int(session.last_entry.get("variant", 0)), 0, 1)
+	super._ready()
+	deal_label.text = "АКТ I · QA-МАКЕТ"
+	HUD.fit_battle_progress(deal_label)
+	kennels_tactics = TACTICS.new()
+	units_layer.add_child(kennels_tactics)
+	kennels_tactics.configure(units,lunging)
+	for actor: BattleUnit in units:
+		if actor.team == 1:
+			actor.show_enemy_name = true
+			actor.name_label.visible = true
+
+func _load_selected_encounter() -> EncounterData:
+	var data := DEFINITION.duplicate() as EncounterData
+	if not lunging:
+		data.title += " · A"
+		data.planning_hint = "ОБЫЧНЫЕ АТАКИ · КОНТРОЛЬНАЯ ГРУППА."
+		data.planning_hint_detail = "Те же противники, позиции и характеристики; без особых рывков."
+	return data
+
+func _get_placement_regions() -> Array[Rect2]:
+	return [PLAYER_PLACEMENT_BOUNDS.intersection(_get_combat_bounds())]
+
+func _get_combat_start_wizard_line() -> String:
+	return encounter.wizard_line
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	if not is_instance_valid(kennels_tactics):
+		return
+	if combat_live and not battle_finished:
+		if not _pilot_started:
+			_pilot_started = true
+			kennels_tactics.start()
+		kennels_tactics.advance(delta)
+		var phase: int = kennels_tactics.phase if kennels_tactics.running else -1
+		if phase != _last_phase:
+			_last_phase = phase
+			match phase:
+				TACTICS.WARN: _set_enemy_label("ПСАРНЯ · ЛИНИЯ БРОСКА")
+				TACTICS.LUNGE: _set_enemy_label("ПСАРНЯ · РЫВОК")
+				TACTICS.RECOVER: _set_enemy_label("ПСАРНЯ · ПЕРЕДЫШКА")
+				_: _set_enemy_label("ПСАРНЯ")
+
+func _finish_battle(player_won: bool) -> void:
+	if is_instance_valid(kennels_tactics):
+		kennels_tactics.stop()
+	super._finish_battle(player_won)
+	result_subtitle.text = "QA-макет псарни: механика отдельно, фон и спрайты временные."
+
+func _exit_tree() -> void:
+	if is_instance_valid(kennels_tactics):
+		kennels_tactics.stop()

@@ -72,6 +72,13 @@ jobs:
           grep -F 'DIVERSITY15_RESULT {"cases":8,"checks":110,"failures":0,"matched":6}' "$RUNNER_TEMP/diversity-orchard-art.log"
           test "$(grep -c '^DIVERSITY15_CASE ' "$RUNNER_TEMP/diversity-orchard-art.log")" = 8
           if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/diversity-orchard-art.log"; then exit 1; fi
+      - name: Matched Guard Kennels A/B audit
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) timeout 600s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/combat_diversity_kennels_audit.gd 2>&1 | tee "$RUNNER_TEMP/diversity-kennels.log"
+          grep -F 'DIVERSITY16_RESULT {"cases":80,"checks":1461,"failures":0,"pairs":40}' "$RUNNER_TEMP/diversity-kennels.log"
+          test "$(grep -c '^DIVERSITY16_CASE ' "$RUNNER_TEMP/diversity-kennels.log")" = 80
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/diversity-kennels.log"; then exit 1; fi
       - name: QA hub catalog
         run: |
           set -euo pipefail

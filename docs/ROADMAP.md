@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Combat Diversity 1.6:** [Guard Kennels A/B](COMBAT_DIVERSITY_1_6.md) fifth playable pilot, Act I F6-only. 1461/1461, 40 pairs, 34 genuine fixed-path native hits, 9 real interceptions (including Jack), 1 natural miss; 448 F6 routes. All win, B lower HP loss; pressure/native/role-card-arena art/slot-save gates open. Next original bone hound/handler and D168 arena/card options; other three mechanics pilots Chapel, Caravan, Chain Ferry. Preserve exact Battery B/Orchard B and 12+XIII/F5/14.4.
+
 **Combat Diversity 1.5:** [Orchard original A/B/C](COMBAT_DIVERSITY_1_5.md) F6-only, exact B cider press yard selected by owner (2026-12-06); A/C retained. Real identical 1.4 B combat with two layouts; 110/110, 6 exact matches, 446 F6 routes, prior 1.4 CI green. Owner visual choice closed; native review/role-card art/pressure and slot-save gates open. Next Kennels pilot; retain Battery B, 12+XIII/F5 and 14.4.
 
 **Combat Diversity 1.4:** [Abandoned Apple Orchard A/B](COMBAT_DIVERSITY_1_4.md) implemented F6-only. Four of eight proposed encounters have playable pilots. Two mirrored opposing flanks and safe central deployment; B real normal targeting changes, 939/939 local, 32 pairs, 443 routes. All wins; no hits from actually redirected attacker, no natural paired focus; pressure/native/art/slot/save gates remain open. Keep flank layout, avoid stat inflation. Next Orchard original visual choices and distinct roles / another scoped prototype (Kennels, Chapel, Caravan, Chain Ferry); preserve exact selected Battery B, 12+XIII/F5 and 14.4.
