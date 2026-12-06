@@ -1,12 +1,12 @@
 # Combat Diversity 1.5 — Abandoned Apple Orchard arena art (Act II)
 
-2026-12-06 · isolated visual review for [1.4](COMBAT_DIVERSITY_1_4.md). **Three original, unselected visual candidates. No campaign promotion.**
+2026-12-06 · isolated visual review for [1.4](COMBAT_DIVERSITY_1_4.md). **Owner selected exact B (cider press yard) on 2026-12-06. A/C retained. No campaign promotion.**
 
 ## Playable review
 
 F6 → II / БОЙ → search `diversity15`. The existing 1.4 B temporary plate is also discoverable as a control. New routes:
 - A — old open apple orchard, sparse irregular trees and distant farm.
-- B — abandoned cider press yard, weathered shelter as a distinct upper-background landmark. Recommended for owner review, not selected.
+- B — abandoned cider press yard, weathered shelter as a distinct upper-background landmark. Owner-selected working QA plate; first in the candidate group.
 - C — orchard beyond a broken low stone boundary, distant farm and breached wall.
 
 Letters here identify visual plates, not the 1.4 mechanical A/B experiment. Each new scene always uses the unchanged 1.4 coordinated B mechanic and both original mirrored formations. The baseline `diversity14:orchard_b` retains its own plate and behavior. Candidates substitute only the actual arena texture, suppress incompatible inherited living-arena profile/mask and change scene/result labels. No change to the roster, timing, stats, deploy bounds, targeting, rewards, cards or saves; no global battle/F5/campaign edits.
@@ -25,6 +25,6 @@ Godot 4.7.2 local clean import, headless fixed 60 FPS, seeded real F6 launch and
 
 ## Gates and handoff
 
-No visual choice recorded yet (D168); ask owner to inspect all three actual F6 scenes with both layouts, choose exact A/B/C, do not reinterpret the style. B is only a recommendation. Distinct role/card art, native HUD/motion contrast, natural pressure/counterplay and slot/save distribution gates remain open. The 1.4 all-win evidence did not establish natural redirected or paired strikes; 1.5 is not a balance fix. Next selection and scoped Kennels pilot, or role art review; keep selected Battery B and separate 14.4 lifetime/rights lane. Four of eight mechanic pilots; 1.5 adds no mechanic pilot or production encounter.
+Owner selected exact B under D168 on 2026-12-06. The existing B texture and scene remain unchanged; only F6 and battle/result labels record the decision. Retain A/C and original temporary control. Native F6 review with both layouts remains open. Distinct role/card art, native HUD/motion contrast, natural pressure/counterplay and slot/save distribution gates remain open. The 1.4 all-win evidence did not establish natural redirected or paired strikes; 1.5 is not a balance fix. Next scoped Kennels pilot, or role art review; keep selected Battery B and separate 14.4 lifetime/rights lane. Four of eight mechanic pilots; 1.5 adds no mechanic pilot or production encounter.
 
-Development-use asset provenance registered with exact seven file hashes (six WebPs plus .gdignore), local hashes checked; full history inventory not available locally. No external intake; upstream and release/distribution rights gate remains open (ten previously documented findings).
+Development-use asset provenance registered with exact seven file hashes (six WebPs plus .gdignore), local hashes checked; original 1.5 main c18dc9b5 GitHub development inventory passed 782/782, 0 errors (47693074821). The selection-only local rerun again passed 110/110 and all 446 F6 routes; no gameplay or asset changes. No external intake; upstream and release/distribution rights gate remains open (ten previously documented findings).

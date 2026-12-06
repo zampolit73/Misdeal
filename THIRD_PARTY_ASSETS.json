@@ -2752,13 +2752,13 @@
       "status": "verified",
       "origin": "generated",
       "author": "Misdeal project / ChatGPT image generation and technical crop export",
-      "revision": "2026-12-06 Combat Diversity 1.5 A/B/C original unselected arena candidates",
+      "revision": "2026-12-06 Combat Diversity 1.5 A/B/C original arena candidates; owner selected B",
       "obtained_on": "2026-12-06",
       "licenses": [
         "PROJECT-ORIGIN"
       ],
       "evidence": "assets/source_archive/combat_diversity_orchard_art/README.md",
-      "rights_review": "Development-use provenance: two exact existing approved Misdeal plates supplied as style references, original independent compositions and lossless source/crop receipts, no external intake. Owner selection and native review open. Commercial release and upstream project/tool rights remain open.",
+      "rights_review": "Development-use provenance: two exact existing approved Misdeal plates supplied as style references, original independent compositions and lossless source/crop receipts, no external intake. B selected by the owner for isolated QA on 2026-12-06; native review pending. Commercial release and upstream project/tool rights remain open.",
       "files": {
         "assets/source_archive/combat_diversity_orchard_art/a_master.webp": "46dfea43efefc1ddc7207d30e08ab0f3a8984baee7578691744bbef37686f18d",
         "assets/pixel/battle/arenas/qa_combat_diversity_orchard/a.webp": "91e572e4a43cada006e4ec0c42c13bc310b86ad149bde73c1a0b0a707bc0caf3",

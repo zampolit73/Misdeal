@@ -1,12 +1,12 @@
 # Abandoned Apple Orchard original candidate source receipt
 
-2026-12-06 · Combat Diversity 1.5 · A/B/C **unselected**, isolated F6 art review only.
+2026-12-06 · Combat Diversity 1.5 · A/B/C original candidates; **owner-selected B on 2026-12-06**, isolated F6 art review only.
 
 Only two existing approved project style references were supplied to image generation:
 - `assets/pixel/battle/arenas/act2_golden_harvest/two_uniforms.webp`, exact Git blob `3e7b595cb94ff91990770e1e899cc6d7da78ce4d`.
 - `assets/pixel/battle/arenas/act2_southern_road/snare_on_trail.webp`, exact Git blob `2f8e42e58dffb9cb239c842c9e73d59644ef637f`.
 
-Original independent compositions produced with ChatGPT image generation, no outside art intake. Full generation output decoded RGB pixels preserved in lossless master WebP; no hand edits, only center crop and LANCZOS resize to 1280×720, lossless RGB runtime WebP. The source archive is excluded from Godot import via .gdignore. No ownership selection, native review or commercial clearance implied.
+Original independent compositions produced with ChatGPT image generation, no outside art intake. Full generation output decoded RGB pixels preserved in lossless master WebP; no hand edits, only center crop and LANCZOS resize to 1280×720, lossless RGB runtime WebP. The source archive is excluded from Godot import via .gdignore. B is the exact selected QA plate; no native review or commercial clearance implied.
 
 ## Exact prompts
 

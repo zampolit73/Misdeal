@@ -188,15 +188,15 @@ static func entries() -> Array[Dictionary]:
 			"variants":[{"label":"Пращник справа","value":0},{"label":"Пращник слева","value":1}],
 			"desc":"Одинаковые живые противники: сравните обычные цели и сигнал на оторвавшегося героя. Без дополнительного урона. Фон и роли временные; F9 — повтор, F10 — хаб."})
 		used[path] = true
-	# Orchard visual review uses coordinated B in all three plates, not new mechanics.
-	for spec in [["a","A · Старый яблоневый сад"],["b","B · Двор сидродельни"],["c","C · Сад у разрушенной ограды"]]:
+	# Owner-selected Orchard B first; identical coordinated mechanics, reversible alternatives.
+	for spec in [["b","B · Двор сидродельни · ВЫБРАНО"],["a","A · Старый яблоневый сад"],["c","C · Сад у разрушенной ограды"]]:
 		var path := "res://scenes/dev/combat_diversity_orchard_art_" + str(spec[0]) + ".tscn"
 		rows.append({"id":"diversity15:orchard_"+str(spec[0]),"act":"II","group":"БОЙ",
 			"title":"ЯБЛОНЕВЫЙ САД · ФОН "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
 			"search":"diversity15 combat diversity abandoned_orchard",
 			"variant_label":"Расстановка врага (QA):",
 			"variants":[{"label":"Пращник справа","value":0},{"label":"Пращник слева","value":1}],
-			"desc":"Оригинальный кандидат фона. Одинаковый бой с совместной засадой и двумя открытыми флангами. Статический фон; не утверждён. F9 — повтор, F10 — хаб."})
+			"desc":("Выбранное оформление B. " if spec[0] == "b" else "Альтернативное оформление для сравнения. ")+"Одинаковый бой с совместной засадой и двумя открытыми флангами. Статический фон; только QA. F9 — повтор, F10 — хаб."})
 		used[path] = true
 	# All remaining authored F6 scenes remain reachable, clearly separated from
 	# the current tools so rejected historical art is not presented as live art.

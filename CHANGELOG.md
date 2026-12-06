@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## Combat Diversity 1.5 · B selection — 2026-12-06
+
+- Owner selected exact B cider press yard. Mark selected F6 scene and battle/result labels, preserve A/C, original temporary control and all exact assets. No combat, campaign or save changes. Selection-only local rerun: 110/110, 8 fights, 6 exact matches and 446 F6 routes. Original 1.5 main c18dc9b5 development rights inventory 782/782, 0 errors (run 47693074821); release blocked by the same 10 findings. Gaming CI in progress at selection. Native review and balance remain open.
+
 ## Combat Diversity 1.5 — Abandoned Apple Orchard art · 2026-12-06
 
 - Three original unselected arena candidates (A old orchard, B cider press yard, C breached wall), lossless source/runtime receipts and registered hashes. F6 `diversity15` matched against original temporary B control; no inherited living masks.
