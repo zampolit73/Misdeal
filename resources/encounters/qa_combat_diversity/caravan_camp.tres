@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EncounterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/encounter_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+encounter_id = "qa_diversity_caravan_camp"
+title = "КАРАВАННАЯ СТОЯНКА"
+card_text = "Из-за брошенных повозок выезжает разбойник. Пешие сообщники не дают уйти всей группе."
+wizard_line = "Он собрался проехать через вас. Не помогайте ему в этом."
+arena_id = "act2_golden_harvest"
+enemy_unit_paths = PackedStringArray("res://resources/units/royal_deserter_shield.tres", "res://resources/units/road_spearman.tres", "res://resources/units/road_scout.tres")
+enemy_names = PackedStringArray("Конный налётчик (макет)", "Копейщик", "Дозорный")
+enemy_positions = PackedVector2Array(1020, 130, 760, 400, 890, 270)
+alternate_enemy_positions = PackedVector2Array(1020, 405, 760, 130, 890, 270)
+formation_hint = "Всадник наверху; первый коридор налёта виден до начала боя."
+alternate_formation_hint = "Всадник внизу; первый коридор налёта виден до начала боя."
+planning_hint = "ВЫЙДИТЕ ИЗ КОРИДОРА ИЛИ АТАКУЙТЕ ВО ВРЕМЯ ПЕРЕДЫШКИ."
+planning_hint_detail = "Всадник предупреждает о прямом проходе до противоположного края. Может задеть нескольких героев, но только по одному разу каждого. Не меняет направление и не отбрасывает. После прохода останавливается; гибель сразу прекращает налёт. Спрайт всадника временный."

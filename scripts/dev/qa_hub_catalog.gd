@@ -228,6 +228,16 @@ static func entries() -> Array[Dictionary]:
 			"variants":[{"label":"Верхняя полоса" if spec[0] == "b" else "Первая","value":0},{"label":"Нижняя полоса" if spec[0] == "b" else "Вторая","value":1}],
 			"desc":"Два одинаковых состава. B — три импульса в предупреждённой полосе, затем другая полоса. Смерть служителя гасит свет. Временные арты; только QA."})
 		used[path] = true
+	# Caravan: same Act II human stand-ins; entire committed charge lane.
+	for spec in [["a","A · обычные атаки"],["b","B · сквозной конный налёт"]]:
+		var path := "res://scenes/dev/combat_diversity_caravan_" + str(spec[0]) + ".tscn"
+		rows.append({"id":"diversity19:caravan_"+str(spec[0]),"act":"II","group":"БОЙ",
+			"title":"КАРАВАННАЯ СТОЯНКА · "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
+			"search":"diversity19 combat diversity caravan_camp",
+			"variant_label":"Расстановка (QA):",
+			"variants":[{"label":"Всадник сверху","value":0},{"label":"Всадник снизу","value":1}],
+			"desc":"B: проход по отмеченной линии до края, каждое живое тело поражается не более раза. Одна временная пешая роль вместо всадника; настоящий бой, только QA."})
+		used[path] = true
 	# All remaining authored F6 scenes remain reachable, clearly separated from
 	# the current tools so rejected historical art is not presented as live art.
 	var files:=DirAccess.get_files_at("res://scenes/dev")

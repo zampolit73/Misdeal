@@ -1,4 +1,9 @@
 # Misdeal — changelog
+## Combat Diversity 1.9 — Caravan Camp · 2026-12-07
+
+- Add isolated F6 Act II A/B: real committed whole-floor sweep, 1.2s warning, 480/s actual movement, one existing-damage contact per opposing body including Jack, recovery and synchronous death/result cleanup. Existing living human stand-ins and temporary floor only; no final horse art, forced move, dismount or campaign/stat/save/reward change.
+- 80 real fights / 40 matched pairs, 1464/1464; 260 contacts, 65 multi-body passes and 13 natural complete misses. Opposite initial side improves 15/16, one tie; B four solo Hunt defeats and higher HP loss, balance/cadence/native/art remain open. 455 F6 routes; dedicated CI.
+
 ## Combat Diversity 1.8 — Shattered Chapel · 2026-12-07
 
 - Add actual isolated A/B F6 with alternating visible floor bands, 1.05s warning and three current-occupant strikes at 0.55s spacing. Recovery, held native source, death/result cancellation; no Last Rite, forced move, bonus ordinary hit or campaign/stat/media change.
