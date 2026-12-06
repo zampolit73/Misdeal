@@ -101,6 +101,13 @@ jobs:
           grep -F 'DIVERSITY19_RESULT {"cases":80,"checks":1464,"failures":0,"pairs":40}' "$RUNNER_TEMP/diversity-caravan.log"
           test "$(grep -c '^DIVERSITY19_CASE ' "$RUNNER_TEMP/diversity-caravan.log")" = 80
           if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/diversity-caravan.log"; then exit 1; fi
+      - name: Matched Chain Ferry A/B audit
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) timeout 600s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/combat_diversity_ferry_audit.gd 2>&1 | tee "$RUNNER_TEMP/diversity-ferry.log"
+          grep -F 'DIVERSITY20_RESULT {"cases":80,"checks":1465,"failures":0,"pairs":40}' "$RUNNER_TEMP/diversity-ferry.log"
+          test "$(grep -c '^DIVERSITY20_CASE ' "$RUNNER_TEMP/diversity-ferry.log")" = 80
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/diversity-ferry.log"; then exit 1; fi
       - name: QA hub catalog
         run: |
           set -euo pipefail

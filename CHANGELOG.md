@@ -1,4 +1,9 @@
 # Misdeal — changelog
+## Combat Diversity 1.10 — Chain Ferry · 2026-12-07
+
+- Add isolated Act II F6 A/B with fixed catch corridor, 1.05s warning, one living opponent incl Jack, short continuous pull to marked radius-clamped landing, occupied-path cancellation and native ownership cleanup. Zero direct damage; no storm surge, campaign/save/reward changes; existing Water Gate and human stand-ins only.
+- 80 actual fights / 40 A/B pairs, 1465/1465, 10 completed pulls, 23 misses and 6 interceptions. All wins, B lower HP loss, zero native guard hits on caught victim during pull or post-landing recovery; actual follow-up pressure and native/art gates open. F6 457, eighth mechanic QA pilot; dedicated CI.
+
 ## Combat Diversity 1.9 — Caravan Camp · 2026-12-07
 
 - Add isolated F6 Act II A/B: real committed whole-floor sweep, 1.2s warning, 480/s actual movement, one existing-damage contact per opposing body including Jack, recovery and synchronous death/result cleanup. Existing living human stand-ins and temporary floor only; no final horse art, forced move, dismount or campaign/stat/save/reward change.

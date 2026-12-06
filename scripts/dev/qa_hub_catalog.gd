@@ -238,6 +238,16 @@ static func entries() -> Array[Dictionary]:
 			"variants":[{"label":"Всадник сверху","value":0},{"label":"Всадник снизу","value":1}],
 			"desc":"B: проход по отмеченной линии до края, каждое живое тело поражается не более раза. Одна временная пешая роль вместо всадника; настоящий бой, только QA."})
 		used[path] = true
+	# Ferry: short pull to a reserved landing; same live Act II stand-ins.
+	for spec in [["a","A · обычные атаки"],["b","B · крюк и притягивание"]]:
+		var path := "res://scenes/dev/combat_diversity_ferry_" + str(spec[0]) + ".tscn"
+		rows.append({"id":"diversity20:ferry_"+str(spec[0]),"act":"II","group":"БОЙ",
+			"title":"ЦЕПНАЯ ПЕРЕПРАВА · "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
+			"search":"diversity20 combat diversity chain_ferry",
+			"variant_label":"Расстановка (QA):",
+			"variants":[{"label":"Крючник сверху","value":0},{"label":"Крючник снизу","value":1}],
+			"desc":"B: предупредит, поймает одного бойца на линии и подтянет к отметке, если путь свободен. Временные актёры и фон; только QA."})
+		used[path] = true
 	# All remaining authored F6 scenes remain reachable, clearly separated from
 	# the current tools so rejected historical art is not presented as live art.
 	var files:=DirAccess.get_files_at("res://scenes/dev")

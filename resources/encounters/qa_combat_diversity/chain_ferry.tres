@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EncounterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/encounter_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+encounter_id = "qa_diversity_chain_ferry"
+title = "ЦЕПНАЯ ПЕРЕПРАВА"
+card_text = "У причала разбойники цепляют путников крюком и тащат к своим сообщникам."
+wizard_line = "На этом берегу достаточно одного неудачного шага."
+arena_id = "act2_golden_harvest"
+enemy_unit_paths = PackedStringArray("res://resources/units/road_trapper.tres", "res://resources/units/road_spearman.tres", "res://resources/units/road_cleaver.tres")
+enemy_names = PackedStringArray("Крючник (макет)", "Копейщик", "Рубака")
+enemy_positions = PackedVector2Array(735, 130, 800, 405, 890, 270)
+alternate_enemy_positions = PackedVector2Array(735, 405, 800, 130, 890, 270)
+formation_hint = "Крючник наверху. Первый бросок виден до начала боя."
+alternate_formation_hint = "Крючник внизу. Первый бросок виден до начала боя."
+planning_hint = "ОБХОДИТЕ ЛИНИЮ КРЮКА ИЛИ ПЕРЕХВАТИТЕ БРОСОК."
+planning_hint_detail = "Крючник отмечает линию захвата и точку приземления. Один ближайший боец в коридоре притягивается к точке, если путь свободен. Крюк не наносит прямого урона, не тащит за край настила и обрывается при гибели крючника. Временные спрайты."
