@@ -1,0 +1,62 @@
+extends SceneTree
+## Standalone diagnostic: same real scene resource, no instantiation/navigation,
+## no audio or save changes. Use a fresh process for each mode.
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _sample(index: int, mode: String) -> void:
+	print("TRAVEL_LOAD_SAMPLE ", JSON.stringify({
+		"mode": mode, "iteration": index,
+		"objects": int(Performance.get_monitor(Performance.OBJECT_COUNT)),
+		"resources": int(Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT)),
+		"nodes": int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),
+		"orphan_nodes": int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)),
+	}))
+
+func _run() -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.size() != 3 or args[0] not in ["direct", "threaded", "subthreads"] or not args[1].is_valid_int():
+		push_error("Usage: -- direct|threaded|subthreads count res://scene.tscn")
+		quit(2)
+		return
+	var mode := args[0]
+	var count := int(args[1])
+	var path := args[2]
+	if count < 1 or count > 100 or not path.begins_with("res://") or not path.ends_with(".tscn"):
+		push_error("Invalid diagnostic input")
+		quit(2)
+		return
+	await process_frame
+	_sample(0, mode)
+	for i in count:
+		var scene: PackedScene
+		if mode == "direct":
+			scene = ResourceLoader.load(path, "PackedScene") as PackedScene
+		else:
+			var err := ResourceLoader.load_threaded_request(path, "PackedScene", mode == "subthreads")
+			if err != OK:
+				push_error("Unexpected sequential request result: " + error_string(err))
+				quit(1)
+				return
+			var deadline := Time.get_ticks_msec() + 15000
+			while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+				if Time.get_ticks_msec() >= deadline:
+					push_error("Timed out waiting for threaded scene resource")
+					quit(1)
+					return
+				await process_frame
+			if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_LOADED:
+				push_error("Threaded scene resource failed")
+				quit(1)
+				return
+			scene = ResourceLoader.load_threaded_get(path) as PackedScene
+		if scene == null:
+			push_error("Scene resource missing")
+			quit(1)
+			return
+		scene = null
+		await process_frame
+		_sample(i + 1, mode)
+	print("TRAVEL_LOAD_LIFETIME_RESULT ", mode, " ", count, " ", count, " 0")
+	quit(0)

@@ -65,7 +65,9 @@ check_parse() {
   fi
 }
 check_runtime() {
-  python3 scripts/ci/check_packed_runtime_log.py --stage "$1" --log "$2" --output "$3"
+  local stage=$1 log=$2 report=$3
+  shift 3
+  python3 scripts/ci/check_packed_runtime_log.py --stage "$stage" --log "$log" --output "$report" "$@"
 }
 XDG_DATA_HOME="$tmp/profile" timeout 300s "$godot" --headless --path . --editor --import --quit > "$out/import.log" 2>&1
 check_parse "$out/import.log"
@@ -116,7 +118,11 @@ check_runtime travel_batch02 "$out/batch02-packed.log" "$out/batch02-gate.json"
 for family in merchant forge road relic ritual; do
   (cd "$tmp/empty"; XDG_DATA_HOME="$tmp/v5-${family}-profile" timeout 180s "$godot" --headless --fixed-fps 60 --main-pack "$tmp/RawCandidate.zip" \
     --script "res://scripts/dev/travel_${family}_v5_live_smoke.gd") > "$out/v5-${family}-packed.log" 2>&1
-  check_runtime "v5_$family" "$out/v5-${family}-packed.log" "$out/v5-${family}-gate.json"
+  # 14.3: these three have repeated clean source/mounted shutdown evidence.
+  # Keep their diagnostic artifacts, but fail the gate on a recurrence.
+  clean=()
+  case "$family" in forge|relic|ritual) clean=(--require-clean);; esac
+  check_runtime "v5_$family" "$out/v5-${family}-packed.log" "$out/v5-${family}-gate.json" "${clean[@]}"
 done
 # Real event buttons -> committed grant + save -> cinematic -> Table. The
 # receipt driver has a wall-time watchdog; do not accelerate its frame clock.

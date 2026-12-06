@@ -1,0 +1,3481 @@
+{
+  "schema": "misdeal-shutdown-triage-14.3-v1",
+  "date": "2026-12-06",
+  "source_revision": "07e7b382d9e36e69c37f9b404cb7137432ce4459",
+  "engine": "Godot 4.7.2.stable.official.ed1daf0bf",
+  "previous_ci": {
+    "raw_export_run": 47641654924,
+    "status": "success",
+    "artifact_id": 15983793817,
+    "published_digest_matches": true,
+    "artifact_sha256": "5415a9a6f4408e3824e292323bb568d605335f58ee1845a1676987c21ca71f29",
+    "archive_crc_pass": true,
+    "member_sha256": {
+      "act1-gate.json": "5216d0b6190edd04b22037251d092c0b8dc59db1aacc8974431eb78bd5af0b45",
+      "act1-packed.log": "44b4a2527543b700b1558fe3eca86d7fbf8078f2022533865a6213cd2255a533",
+      "act2-gate.json": "c81498f3f1981b124f916d0ff8f73baa491e675a46c35611b4b81b2198b72d37",
+      "act2-packed.log": "7af58af1ddeaab9f03bb56bccaf2f1958898f0103d4d7707fa56b097a970b27a",
+      "baseline-batch02-gate.json": "4583f93de76f3c6be08b85101612fc054ee1a736a1453428cda538a0616ca2c2",
+      "baseline-batch02-packed.log": "a2063e42961cca31baf13eb8c281e764774ee5582c1f9bd064eff3173ba0b447",
+      "baseline-duplication-summary.log": "99432a6e5f8796a72ba12cd989f47bf1e10cb79d734878e5b0f54833e02288d0",
+      "baseline-duplication.json": "325995a826f45c0e7b35a9060783e7cd11111d7f731d73417760a867e6b573b4",
+      "baseline-export.log": "94dda9da5d24a5a631dadbcd82f71c73e87fc4beb4675768afc6fd96b0e2cf06",
+      "baseline-manifest.json": "11d2df1126e567d76f7f23c70bd9160451a7acc27f907a6672a5e359c7ffa95b",
+      "baseline-presets.txt": "f3a21dba598735589893cf4c3520461934196fe8f01a1170cf3225e0151e9a91",
+      "baseline-raw-audit.json": "530fda6ef079b9955ae75cb2725ef46437d280be6f864633e9b93a6e816b1f95",
+      "baseline-raw-gate.json": "cc455f7b7f2cf3d7733ae28352fc6fdff87a7424acc644da63a39f4915434d54",
+      "baseline-raw-runtime.log": "067860532e5f12091811b81f7cc80978f745aaad6230b1bde80812cb93d0d36a",
+      "baseline-summary.log": "ef601a3c6c63305c2300956725b8d1c838ec8fd98da5d8e69599bb174ecc5aa5",
+      "batch02-gate.json": "4583f93de76f3c6be08b85101612fc054ee1a736a1453428cda538a0616ca2c2",
+      "batch02-packed.log": "a2063e42961cca31baf13eb8c281e764774ee5582c1f9bd064eff3173ba0b447",
+      "blood-ledger-gate.json": "2102b54023568d6732e7fa0e7e19ded54669a6fad33395d6b31cf8bd501bcd7e",
+      "blood-ledger-packed.log": "f570aa222ff38c74755d8ff4fd37d4da1d805b180873c1d5578ef9291cf8d039",
+      "duplication-summary.log": "246d6c1961b2812cc8084ee84a8da657ec4aaf6b46b7a75f286ff8434b745761",
+      "duplication.json": "ba54fcd5575332c08f7c9d03d6560cf814bda3aedc004364526723652eaa9225",
+      "export.log": "23d6ebf3711efdcfd671e0178fa68671cfb82d03a2b90307775d80820231fe73",
+      "final-five-gate.json": "7bc1c3fd53b6c0a30b3e20ad8664090cc5a219024b05e420ece4dc787b7bc57b",
+      "final-five-packed.log": "01651380f5579b2c6e510a7ef15940db9022c453fc4603a517fa17fa4b8c989c",
+      "godot-version.txt": "edff16c1721dd4ae989cadf29a01f574ae8d51b118221f664725bd6980bbba5d",
+      "import.log": "51e362428890e6c3a3555286e56e8e65c38f7490b90475510e90b14acb98257c",
+      "presets.txt": "e3bc60bc3eec53179d782ab8e45691ac1222ad60876f5d882afdcf46748ca81d",
+      "raw-audit.json": "63f370be1f02e5e080d6fa1c8cbd5f9812f22b799d5fc8acf1eb1f260b869fde",
+      "raw-gate.json": "1d592cbbfc0a3ad8aba7d1c5953216a2fd5a3691c60f36dce25bef45b3c485d1",
+      "raw-manifest.json": "8bd6ee8f7273218c92a4acdb0222c475456972fccf06f891acda01842978420d",
+      "raw-runtime.log": "2f5f177c2914176156c7b8fec2bb4b0ab350d2bc68c5fee42b86d891e75b8096",
+      "revision.txt": "980a101e55321b5205034c8a4dff7952be4cb044b01bf606985f79d375a41806",
+      "summary.log": "043510ba8422eb230b3a0cb842245573d8fa5779a574ff051ac403ee67562b3d",
+      "travel-gate.json": "d946b4b61b78a8d868e22a3e45da65953f1b3a302c74861b6da1cf4fe57ebebe",
+      "travel-packed.log": "b56efacd050c436d910c06272fe0a4560519369e3d513caaf011cc8522e0ef84",
+      "trimmed-comparison.json": "e5ebc693a1982a2f73b05e3e0891a512fe08127a89fef801437b0fc6b75cbbda",
+      "trimmed-comparison.log": "20e2ecda4cd13a19c7e375bb413cf995ab99af903d079fd52b80d90b7c6d49a5",
+      "v5-forge-gate.json": "167df65e40c6b257929e5b1d6ad17697b6179b324bfb2d564100b3dfb8351868",
+      "v5-forge-packed.log": "ca94794bbf35a0e0736802bbafd7f95dc10ba990367a82c88f57ab172c3c49fe",
+      "v5-merchant-gate.json": "61a540d50026702b04d388566c6a06bf02076a785aa37fe0810c92224824a1f2",
+      "v5-merchant-packed.log": "cf0f94900f0fc3b3adc90454720d25ff58fb1a5f101183d8bcc81fed8b2bd5b1",
+      "v5-relic-packed.log": "e8daee11c241fa3a00f9c4b6dae0431bbcc9db4a712754b90fd7cebe15e27ad3",
+      "v5-relic-gate.json": "2803fc52a40f356e230af35fe9634305cdf785b7b056a06b91e5148eeec1d8dc",
+      "v5-ritual-gate.json": "4ba33ab90d94e8ab6ae3099b011ac54a8c02d2e8bd29dca0548178050801f6e8",
+      "v5-ritual-packed.log": "636cdb9f85619f416a027404f877ed583e165d9fdf61567a88526c89064a3087",
+      "v5-road-gate.json": "d15252fd7a8723cf9918541a1e34d29629de0d3e366af131956cc48afe12227e",
+      "v5-road-packed.log": "d54e9204241a87a36c95356a30e58f5fca932ecb0038ee23f87644e5ca7a4a53"
+    },
+    "comparison": {
+      "schema": "misdeal-internal-trimmed-export-comparison-v1",
+      "source_revision": "07e7b382d9e36e69c37f9b404cb7137432ce4459",
+      "baseline_profile": "trimmed-final-five",
+      "candidate_profile": "trimmed-travel-02",
+      "delta_prefixes": [
+        "assets/pixel/travel/batch_02/blood_ledger/source/",
+        "assets/pixel/travel/batch_02/broken_crown/source/",
+        "assets/pixel/travel/batch_02/candle_seller/source/",
+        "assets/pixel/travel/batch_02/curse_forge/source/",
+        "assets/pixel/travel/batch_02/debtor_bones/source/",
+        "assets/pixel/travel/batch_02/rattling_bridge/source/",
+        "assets/pixel/travel/batch_02/wizard_tithe/source/",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/"
+      ],
+      "baseline": {
+        "archive_sha256": "42b4a5b8746d4f67ccf06fc91e8069f88fee2b8750b519763f8826cf0ceb9707",
+        "bytes": 926624968,
+        "members": 5838
+      },
+      "candidate": {
+        "archive_sha256": "2cdecbc6bbfa7d87c3ebe2e93584799b49b98ab47b2f42b307e9b024524fd39d",
+        "bytes": 877525777,
+        "members": 5804
+      },
+      "bytes_saved": 49099191,
+      "removed_members": [
+        ".godot/imported/approved_master.png-090809e26ed175452cf29d51ff307010.ctex",
+        ".godot/imported/break_edit.png-0442fb5f7f5e4ae12fd17a411ecd7b1b.ctex",
+        ".godot/imported/melt_edit.png-d1167f2ef694a48ce406ffe13c490f6a.ctex",
+        ".godot/imported/original_master.png-003e3bc697493e59274f816cc16bb2e2.ctex",
+        ".godot/imported/original_master.png-1bfe18297bce7155d7aa650adfaa40e9.ctex",
+        ".godot/imported/original_master.png-2c2d46c2b53e16a3c9216fd251858f51.ctex",
+        ".godot/imported/original_master.png-33205c14b3f45c7773d8c987ec12ce08.ctex",
+        ".godot/imported/original_master.png-3b37b024a59ebbf66a66086e9b512d27.ctex",
+        ".godot/imported/original_master.png-544286f61936824235a62e58b303858b.ctex",
+        ".godot/imported/original_master.png-9bac5a2b7b98b889e07448b9f53dccc0.ctex",
+        ".godot/imported/wear_edit.png-3868aadc444868c6e5b9ce795a341416.ctex",
+        "assets/pixel/travel/batch_02/blood_ledger/source/original_master.png",
+        "assets/pixel/travel/batch_02/blood_ledger/source/original_master.png.import",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/approved_master.png",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/approved_master.png.import",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/break_edit.png",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/break_edit.png.import",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/melt_edit.png",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/melt_edit.png.import",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/prompts.json",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/wear_edit.png",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/wear_edit.png.import",
+        "assets/pixel/travel/batch_02/broken_crown/source/original_master.png",
+        "assets/pixel/travel/batch_02/broken_crown/source/original_master.png.import",
+        "assets/pixel/travel/batch_02/candle_seller/source/original_master.png",
+        "assets/pixel/travel/batch_02/candle_seller/source/original_master.png.import",
+        "assets/pixel/travel/batch_02/curse_forge/source/original_master.png",
+        "assets/pixel/travel/batch_02/curse_forge/source/original_master.png.import",
+        "assets/pixel/travel/batch_02/debtor_bones/source/original_master.png",
+        "assets/pixel/travel/batch_02/debtor_bones/source/original_master.png.import",
+        "assets/pixel/travel/batch_02/rattling_bridge/source/original_master.png",
+        "assets/pixel/travel/batch_02/rattling_bridge/source/original_master.png.import",
+        "assets/pixel/travel/batch_02/wizard_tithe/source/original_master.png",
+        "assets/pixel/travel/batch_02/wizard_tithe/source/original_master.png.import"
+      ],
+      "removed_raw_originals": 11,
+      "removed_import_targets": 11,
+      "added_members": 0,
+      "common_members_exact_sha256": 5802,
+      "changed_engine_metadata": {
+        ".godot/global_script_class_cache.cfg": [
+          "7dd505a2b693cf59310de0d23e31ea17e7e0190e10c046c6e52e22fc6967ad17",
+          "b0b12ac2dce4b553945c087f45ab484106317178224cf7e29296897af6f8fe71"
+        ],
+        ".godot/uid_cache.bin": [
+          "b3e99709642703344736390989760d4b10ea8ae370752890affc7f05ed9f8074",
+          "859dc68cdaa2f4bfa808ffc056850fa456f9d5fb4a81bdc2bc4e7f7a83f8b4d1"
+        ]
+      },
+      "uid_bindings_removed": 11,
+      "retained_uid_bindings_exact": 1875,
+      "global_class_records_identical": 27,
+      "scope": "Internal data ZIP only; removed an explicitly reviewed authoring-source namespace, not live media. Both CRCs pass and all retained payloads match SHA except two semantically checked Godot caches. Not a release/license/complete dependency proof.",
+      "pass": true
+    },
+    "gates": {
+      "baseline-raw-runtime": {
+        "stage": "raw",
+        "functional_gate": "PASS",
+        "completion_line": 988,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "raw-runtime": {
+        "stage": "raw",
+        "functional_gate": "PASS",
+        "completion_line": 977,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "baseline-batch02-packed": {
+        "stage": "travel_batch02",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "batch02-packed": {
+        "stage": "travel_batch02",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "final-five-packed": {
+        "stage": "final_five",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "OPEN",
+        "shutdown_diagnostics": [
+          {
+            "kind": "objectdb",
+            "count": 2,
+            "line": 4,
+            "message": "WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          }
+        ]
+      },
+      "travel-packed": {
+        "stage": "travel",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "act1-packed": {
+        "stage": "act1",
+        "functional_gate": "PASS",
+        "completion_line": 125,
+        "shutdown_status": "OPEN",
+        "shutdown_diagnostics": [
+          {
+            "kind": "objectdb",
+            "count": 138,
+            "line": 126,
+            "message": "WARNING: 138 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          }
+        ]
+      },
+      "act2-packed": {
+        "stage": "act2",
+        "functional_gate": "PASS",
+        "completion_line": 25,
+        "shutdown_status": "OPEN",
+        "shutdown_diagnostics": [
+          {
+            "kind": "objectdb",
+            "count": 44,
+            "line": 26,
+            "message": "WARNING: 44 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          },
+          {
+            "kind": "resource_in_use",
+            "count": 1,
+            "line": 28,
+            "message": "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+          }
+        ]
+      },
+      "blood-ledger-packed": {
+        "stage": "blood_ledger",
+        "functional_gate": "PASS",
+        "completion_line": 7,
+        "shutdown_status": "OPEN",
+        "shutdown_diagnostics": [
+          {
+            "kind": "objectdb",
+            "count": 34,
+            "line": 8,
+            "message": "WARNING: 34 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          },
+          {
+            "kind": "resource_in_use",
+            "count": 1,
+            "line": 10,
+            "message": "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+          }
+        ]
+      },
+      "v5-merchant-packed": {
+        "stage": "v5_merchant",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "v5-forge-packed": {
+        "stage": "v5_forge",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "OPEN",
+        "shutdown_diagnostics": [
+          {
+            "kind": "objectdb",
+            "count": 4,
+            "line": 4,
+            "message": "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          },
+          {
+            "kind": "resource_in_use",
+            "count": 3,
+            "line": 6,
+            "message": "ERROR: 3 resources still in use at exit (run with --verbose for details)."
+          }
+        ]
+      },
+      "v5-road-packed": {
+        "stage": "v5_road",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "v5-relic-packed": {
+        "stage": "v5_relic",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "v5-ritual-packed": {
+        "stage": "v5_ritual",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "OPEN",
+        "shutdown_diagnostics": [
+          {
+            "kind": "objectdb",
+            "count": 8,
+            "line": 4,
+            "message": "WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          },
+          {
+            "kind": "resource_in_use",
+            "count": 4,
+            "line": 6,
+            "message": "ERROR: 4 resources still in use at exit (run with --verbose for details)."
+          }
+        ]
+      }
+    },
+    "smart_qa_14_1": {
+      "run": 47640926424,
+      "status": "cancelled"
+    },
+    "smart_qa_14_2": {
+      "run": 47641655039,
+      "status_at_observation": "in_progress"
+    }
+  },
+  "experiments": {
+    "baseline": {
+      "forge.log": {
+        "sha256": "bf9f9b2767c7197f8769a452e6631faa51f046cee6b79bc17ab70787f2f8d42e",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)"
+        ],
+        "diagnostics": [
+          "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 3 resources still in use at exit.",
+          "Leaked instance: GDScriptNativeClass:9223372052709245846 - Reference count: 3",
+          "Leaked instance: GDScript:9223372063228560831 - Reference count: 1",
+          "Leaked instance: GDScript:9223372064268748231 - Reference count: 2",
+          "Leaked instance: GDScript:9223372064553960905 - Reference count: 3",
+          "Resource still in use: res://scripts/travel/batch_02_catalog.gd (GDScript)",
+          "Resource still in use: res://scripts/travel/batch_03_catalog.gd (GDScript)",
+          "Resource still in use: res://scripts/travel/travel_catalog.gd (GDScript)"
+        ]
+      },
+      "receipt.log": {
+        "sha256": "e3ae5b254ea5ceb9a1dc4ffe10847aee931ac3f89f9c00a8e8f9fdf4c825d469",
+        "exit_code": 0,
+        "markers": [
+          "BLOOD_LEDGER_PILOT_PASS: relic",
+          "BLOOD_LEDGER_PILOT_PASS: scar",
+          "BLOOD_LEDGER_PILOT_PASS: leave",
+          "BLOOD_LEDGER_PILOT_PASS: no_travel",
+          "BLOOD_LEDGER_PILOT_PASS: 4/4 actual routes"
+        ],
+        "diagnostics": [
+          "WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 1 resources still in use at exit.",
+          "Leaked instance: RefCounted:9223372171441604600 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372181558266056 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372195600795932 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372196624206109 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372194980038943 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372196926196001 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372199895763248 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372200130644274 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372202831776055 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372203066657080 - Reference count: 0",
+          "Leaked instance: AudioStreamWAV:9223372509284403987 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackWAV:9223372531111562008 - Reference count: 1",
+          "Resource still in use: res://assets/audio/pilot/d367_deal_b_oak.wav (AudioStreamWAV)"
+        ]
+      },
+      "relic.log": {
+        "sha256": "903193d3a6ef3839f198c9e6d3902814ade3e3eebbf9f4367e810a36e41e2948",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RELIC_V5_LIVE_SMOKE: 39 contexts · 1017 checks · 0 failures"
+        ],
+        "diagnostics": []
+      },
+      "ritual.log": {
+        "sha256": "204c59d1f57efb95de2f750806a2f911d066dcbf960ccbb6c80f213467dff0a0",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RITUAL_V5_LIVE_SMOKE: 54 contexts · 1407 checks · 0 failures"
+        ],
+        "diagnostics": [
+          "WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 4 resources still in use at exit.",
+          "Leaked instance: AudioStreamOggVorbis:9223372191456823105 - Reference count: 1",
+          "Leaked instance: OggPacketSequence:9223372191440045896 - Reference count: 3",
+          "Leaked instance: OggPacketSequence:9223372111060404075 - Reference count: 3",
+          "Leaked instance: AudioStreamOggVorbis:9223372111077181292 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372267390503009 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372267407280229 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372266685859951 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372266669082740 - Reference count: 1",
+          "Resource still in use: res://assets/audio/act1/stone-door.ogg::OggPacketSequence_2vaci (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/stone-door.ogg (AudioStreamOggVorbis)",
+          "Resource still in use: res://assets/audio/act1/dungeon.ogg::OggPacketSequence_f8c8u (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/dungeon.ogg (AudioStreamOggVorbis)"
+        ]
+      }
+    },
+    "deferred": {
+      "forge.log": {
+        "sha256": "342a4655b8787beae332cda96efab75d28880fa3722681aa32567c2945dbc255",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)"
+        ],
+        "diagnostics": [
+          "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 3 resources still in use at exit.",
+          "Leaked instance: GDScriptNativeClass:9223372052742800278 - Reference count: 3",
+          "Leaked instance: GDScript:9223372063262115263 - Reference count: 1",
+          "Leaked instance: GDScript:9223372064302302663 - Reference count: 2",
+          "Leaked instance: GDScript:9223372064587515337 - Reference count: 3",
+          "Resource still in use: res://scripts/travel/batch_02_catalog.gd (GDScript)",
+          "Resource still in use: res://scripts/travel/batch_03_catalog.gd (GDScript)",
+          "Resource still in use: res://scripts/travel/travel_catalog.gd (GDScript)"
+        ]
+      },
+      "receipt.log": {
+        "sha256": "5d4031f3509635afd7f01272a25c9ca36bca9d1e4e559991ee141b931fdba84c",
+        "exit_code": 0,
+        "markers": [
+          "BLOOD_LEDGER_PILOT_PASS: relic",
+          "BLOOD_LEDGER_PILOT_PASS: scar",
+          "BLOOD_LEDGER_PILOT_PASS: leave",
+          "BLOOD_LEDGER_PILOT_PASS: no_travel",
+          "BLOOD_LEDGER_PILOT_PASS: 4/4 actual routes"
+        ],
+        "diagnostics": [
+          "WARNING: 21 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "Leaked instance: RefCounted:9223372266383869580 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372266585196177 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372261417813656 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372265729558176 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372251368261319 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372255461902030 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372261770135269 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372262088902377 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372247610165332 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372245143914586 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372250579732667 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372181407271143 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372171391273192 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372196322216213 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372196624206107 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372195315583261 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372194678049056 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372199593773355 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372202479454511 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372199828654386 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372202714335544 - Reference count: 0"
+        ]
+      },
+      "relic.log": {
+        "sha256": "1b8b48dc7aad65fdc7a04fa4eafd01432f45d47a501367c8fd4bc074920f5065",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RELIC_V5_LIVE_SMOKE: 39 contexts · 1017 checks · 0 failures"
+        ],
+        "diagnostics": [
+          "WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 4 resources still in use at exit.",
+          "Leaked instance: OggPacketSequencePlayback:9223372222142351193 - Reference count: 1",
+          "Leaked instance: OggPacketSequence:9223372110657750894 - Reference count: 3",
+          "Leaked instance: AudioStreamOggVorbis:9223372110674528111 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372222125574221 - Reference count: 1",
+          "Leaked instance: OggPacketSequence:9223372165032708244 - Reference count: 3",
+          "Leaked instance: AudioStreamOggVorbis:9223372165049485461 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372222779885765 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372222796662982 - Reference count: 1",
+          "Resource still in use: res://assets/audio/act1/metal.ogg::OggPacketSequence_1mij4 (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/metal.ogg (AudioStreamOggVorbis)",
+          "Resource still in use: res://assets/audio/act1/wind.ogg::OggPacketSequence_hcq64 (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/wind.ogg (AudioStreamOggVorbis)"
+        ]
+      },
+      "ritual.log": {
+        "sha256": "de35325f7faa2fdfefad6d4416d5c15af9d1c2de6f44151269214e00fb90c454",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RITUAL_V5_LIVE_SMOKE: 54 contexts · 1407 checks · 0 failures"
+        ],
+        "diagnostics": [
+          "WARNING: 16 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 6 resources still in use at exit.",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372264991360824 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372265008138058 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372264135722842 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372265159133027 - Reference count: 1",
+          "Leaked instance: OggPacketSequence:9223372111093958507 - Reference count: 3",
+          "Leaked instance: AudioStreamOggVorbis:9223372111110735724 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372265175910257 - Reference count: 1",
+          "Leaked instance: OggPacketSequence:9223372160989398900 - Reference count: 5",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372266702636936 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372267440834468 - Reference count: 1",
+          "Leaked instance: AudioStreamOggVorbis:9223372161006176296 - Reference count: 2",
+          "Leaked instance: AudioStreamOggVorbis:9223372191490377776 - Reference count: 2",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372267424057393 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372264152500288 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372266719414345 - Reference count: 1",
+          "Leaked instance: OggPacketSequence:9223372191473600599 - Reference count: 5",
+          "Resource still in use: res://assets/audio/act1/stone-door.ogg::OggPacketSequence_2vaci (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/stone-door.ogg (AudioStreamOggVorbis)",
+          "Resource still in use: res://assets/audio/act1/stone-step.ogg::OggPacketSequence_nr010 (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/stone-step.ogg (AudioStreamOggVorbis)",
+          "Resource still in use: res://assets/audio/act1/dungeon.ogg::OggPacketSequence_f8c8u (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/dungeon.ogg (AudioStreamOggVorbis)"
+        ]
+      }
+    },
+    "drain": {
+      "forge.log": {
+        "sha256": "e0d1c451fec1ddc8076a90755f66ad32c65ec20f9b73510c01f9841cc3b103e6",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)"
+        ],
+        "diagnostics": [
+          "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 3 resources still in use at exit.",
+          "Leaked instance: GDScriptNativeClass:9223372052742800278 - Reference count: 3",
+          "Leaked instance: GDScript:9223372063262115263 - Reference count: 1",
+          "Leaked instance: GDScript:9223372064302302663 - Reference count: 2",
+          "Leaked instance: GDScript:9223372064587515337 - Reference count: 3",
+          "Resource still in use: res://scripts/travel/batch_02_catalog.gd (GDScript)",
+          "Resource still in use: res://scripts/travel/batch_03_catalog.gd (GDScript)",
+          "Resource still in use: res://scripts/travel/travel_catalog.gd (GDScript)"
+        ]
+      },
+      "receipt.log": {
+        "sha256": "1ab50f89811e8d35e7302ca641ae3ff0b69feb60c253c66a4ed88ed22350a154",
+        "exit_code": 0,
+        "markers": [
+          "BLOOD_LEDGER_PILOT_PASS: relic",
+          "BLOOD_LEDGER_PILOT_PASS: scar",
+          "BLOOD_LEDGER_PILOT_PASS: leave",
+          "BLOOD_LEDGER_PILOT_PASS: no_travel",
+          "BLOOD_LEDGER_PILOT_PASS: 4/4 actual routes"
+        ],
+        "diagnostics": [
+          "WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 1 resources still in use at exit.",
+          "Leaked instance: RefCounted:9223372181424048359 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372171408050408 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372195332360477 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372194644494624 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372196691314978 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372196389325095 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372199660882219 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372199895763250 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372202596895028 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372202831776057 - Reference count: 0",
+          "Leaked instance: AudioStreamPlaybackWAV:9223372534919990044 - Reference count: 1",
+          "Leaked instance: AudioStreamWAV:9223372513092832315 - Reference count: 1",
+          "Resource still in use: res://assets/audio/pilot/d367_deal_b_oak.wav (AudioStreamWAV)"
+        ]
+      },
+      "relic.log": {
+        "sha256": "31ad969084109f458110494ae32e9cfb94f884da91f39fc2a45f46d5402e9d69",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RELIC_V5_LIVE_SMOKE: 39 contexts · 1017 checks · 0 failures"
+        ],
+        "diagnostics": []
+      },
+      "ritual.log": {
+        "sha256": "87a83daa0d21e5590a6000c8295149bc878096481a9dd62d387beab9bb7f716c",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RITUAL_V5_LIVE_SMOKE: 54 contexts · 1407 checks · 0 failures"
+        ],
+        "diagnostics": []
+      }
+    },
+    "isolation": {
+      "catalog_only.log": {
+        "sha256": "f4163462def04fdeb803616491aa360f1f459a21efea8d00bd366ef8a415ee4a",
+        "exit_code": 0,
+        "markers": [
+          "CATALOG_ONLY_PASS"
+        ],
+        "diagnostics": []
+      },
+      "direct-load.log": {
+        "sha256": "1a82077046aa5f1a7648d1b393d5670bc0c9da86a234a7543a0498681e939014",
+        "exit_code": 0,
+        "markers": [
+          "LOAD_LOOP_PASS false"
+        ],
+        "diagnostics": []
+      },
+      "direct_only.log": {
+        "sha256": "d5601559f6f5f2e882c5f756598ad9187842b112451ee91f7a2b3626be5cf99b",
+        "exit_code": 0,
+        "markers": [
+          "DIRECT_ONLY_PASS"
+        ],
+        "diagnostics": []
+      },
+      "forge_no_const.log": {
+        "sha256": "8a25b0d64c0845933af6fd6e25c22f46021562dec00d912748c79430bfeed7e5",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)"
+        ],
+        "diagnostics": []
+      },
+      "forge_no_direct.log": {
+        "sha256": "9c8f266f08d8d8fc6b688f707b23b5c5ec2d29d8d73e3c3962e939bbeb51f29f",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 234 checks · 0 failures (fallback-only=false)"
+        ],
+        "diagnostics": [
+          "WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 5 resources still in use at exit.",
+          "Leaked instance: GDScriptNativeClass:9223372052709245846 - Reference count: 3",
+          "Leaked instance: GDScript:9223372063228560831 - Reference count: 1",
+          "Leaked instance: GDScript:9223372064268748231 - Reference count: 2",
+          "Leaked instance: GDScript:9223372064553960905 - Reference count: 3",
+          "Leaked instance: OggPacketSequence:9223372162197358612 - Reference count: 3",
+          "Leaked instance: AudioStreamOggVorbis:9223372162214135829 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372162314799126 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372162331576343 - Reference count: 1",
+          "Resource still in use: res://scripts/travel/batch_02_catalog.gd (GDScript)",
+          "Resource still in use: res://scripts/travel/batch_03_catalog.gd (GDScript)",
+          "Resource still in use: res://scripts/travel/travel_catalog.gd (GDScript)",
+          "Resource still in use: res://assets/audio/act1/dungeon.ogg::OggPacketSequence_f8c8u (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/dungeon.ogg (AudioStreamOggVorbis)"
+        ]
+      },
+      "forge_queue.log": {
+        "sha256": "6d3e8d49568e10d63c814be8da4eff353d5055ed41af12adf716adb96f3437dd",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)"
+        ],
+        "diagnostics": [
+          "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 3 resources still in use at exit.",
+          "Leaked instance: GDScriptNativeClass:9223372052709245846 - Reference count: 3",
+          "Leaked instance: GDScript:9223372063228560831 - Reference count: 1",
+          "Leaked instance: GDScript:9223372064268748231 - Reference count: 2",
+          "Leaked instance: GDScript:9223372064553960905 - Reference count: 3",
+          "Resource still in use: res://scripts/travel/batch_02_catalog.gd (GDScript)",
+          "Resource still in use: res://scripts/travel/batch_03_catalog.gd (GDScript)",
+          "Resource still in use: res://scripts/travel/travel_catalog.gd (GDScript)"
+        ]
+      },
+      "threaded-load.log": {
+        "sha256": "959872b535bde95eda357f2d685f015dc2f87624051f11fb1557b5567dbc8fcf",
+        "exit_code": 0,
+        "markers": [
+          "LOAD_LOOP_PASS true"
+        ],
+        "diagnostics": [
+          "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "Leaked instance: RefCounted:9223372091632387681 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372097621853801 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372097789625962 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372097940620909 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372098376828527 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372098695595632 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372099047917170 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372107738515072 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372107889510017 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372108325717635 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372111261730443 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372112100591252 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372113073669782 - Reference count: 0"
+        ]
+      }
+    },
+    "minimal": {
+      "direct-1.log": {
+        "sha256": "d64cd6f8d51d712d4ea50d72e8ba36a1dec0d563341de0aa6c39f36791cdea58",
+        "exit_code": 0,
+        "markers": [
+          "MINIMAL_THREAD_LOAD direct 1"
+        ],
+        "diagnostics": []
+      },
+      "direct-12.log": {
+        "sha256": "6ccada834667682b700298e3044d1ec896a98724a5b6dd913524c69644224d87",
+        "exit_code": 0,
+        "markers": [
+          "MINIMAL_THREAD_LOAD direct 12"
+        ],
+        "diagnostics": []
+      },
+      "direct-24.log": {
+        "sha256": "64be3fd8a7d99b3c76ced8a2e63dc77ab2b3d1217e87c0af7a473b7dc4b2fb30",
+        "exit_code": 0,
+        "markers": [
+          "MINIMAL_THREAD_LOAD direct 24"
+        ],
+        "diagnostics": []
+      },
+      "subthreads-1.log": {
+        "sha256": "411075f91bb849a9ca6bedf5916ae02d466e2c26bfa7fd71803f28922ad822fe",
+        "exit_code": 0,
+        "markers": [
+          "MINIMAL_THREAD_LOAD subthreads 1"
+        ],
+        "diagnostics": []
+      },
+      "subthreads-12.log": {
+        "sha256": "3a653ef355fdc9e6575ee71e55a4579a04ecc4a78220a629d5899012bb58ffcc",
+        "exit_code": 0,
+        "markers": [
+          "MINIMAL_THREAD_LOAD subthreads 12"
+        ],
+        "diagnostics": []
+      },
+      "subthreads-24.log": {
+        "sha256": "ea33905ad9a2d32dfc7e1881e74544652a27be5e7147b1ec00f76673e72806cf",
+        "exit_code": 0,
+        "markers": [
+          "MINIMAL_THREAD_LOAD subthreads 24"
+        ],
+        "diagnostics": []
+      },
+      "threaded-1.log": {
+        "sha256": "56a493a375e8a81175532d516ec48e84355d9a3d019535844d895ef685777873",
+        "exit_code": 0,
+        "markers": [
+          "MINIMAL_THREAD_LOAD threaded 1"
+        ],
+        "diagnostics": []
+      },
+      "threaded-12.log": {
+        "sha256": "b2ca41f6a1885578ba7eb6f64be31870f6e62cde66e910900eefbfe6d8a13bfe",
+        "exit_code": 0,
+        "markers": [
+          "MINIMAL_THREAD_LOAD threaded 12"
+        ],
+        "diagnostics": []
+      },
+      "threaded-24.log": {
+        "sha256": "3e795e42138b20d98eb923b0db648d5e65edd78022f897ea998a51a7a610511b",
+        "exit_code": 0,
+        "markers": [
+          "MINIMAL_THREAD_LOAD threaded 24"
+        ],
+        "diagnostics": []
+      }
+    },
+    "repeat": {
+      "forge-baseline-1.log": {
+        "sha256": "fb9da01222afcecaf2f4673ed21dcfe1533261629ed79bb7f327fdb1e8235705",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)"
+        ],
+        "diagnostics": [
+          "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 3 resources still in use at exit.",
+          "Leaked instance: GDScriptNativeClass:9223372052709245846 - Reference count: 3",
+          "Leaked instance: GDScript:9223372063262115263 - Reference count: 1",
+          "Leaked instance: GDScript:9223372064302302663 - Reference count: 2",
+          "Leaked instance: GDScript:9223372064587515337 - Reference count: 3",
+          "Resource still in use: res://scripts/travel/batch_02_catalog.gd (GDScript)",
+          "Resource still in use: res://scripts/travel/batch_03_catalog.gd (GDScript)",
+          "Resource still in use: res://scripts/travel/travel_catalog.gd (GDScript)"
+        ]
+      },
+      "forge-baseline-2.log": {
+        "sha256": "fb9da01222afcecaf2f4673ed21dcfe1533261629ed79bb7f327fdb1e8235705",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)"
+        ],
+        "diagnostics": [
+          "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 3 resources still in use at exit.",
+          "Leaked instance: GDScriptNativeClass:9223372052709245846 - Reference count: 3",
+          "Leaked instance: GDScript:9223372063262115263 - Reference count: 1",
+          "Leaked instance: GDScript:9223372064302302663 - Reference count: 2",
+          "Leaked instance: GDScript:9223372064587515337 - Reference count: 3",
+          "Resource still in use: res://scripts/travel/batch_02_catalog.gd (GDScript)",
+          "Resource still in use: res://scripts/travel/batch_03_catalog.gd (GDScript)",
+          "Resource still in use: res://scripts/travel/travel_catalog.gd (GDScript)"
+        ]
+      },
+      "forge-baseline-3.log": {
+        "sha256": "fb9da01222afcecaf2f4673ed21dcfe1533261629ed79bb7f327fdb1e8235705",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)"
+        ],
+        "diagnostics": [
+          "WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 3 resources still in use at exit.",
+          "Leaked instance: GDScriptNativeClass:9223372052709245846 - Reference count: 3",
+          "Leaked instance: GDScript:9223372063262115263 - Reference count: 1",
+          "Leaked instance: GDScript:9223372064302302663 - Reference count: 2",
+          "Leaked instance: GDScript:9223372064587515337 - Reference count: 3",
+          "Resource still in use: res://scripts/travel/batch_02_catalog.gd (GDScript)",
+          "Resource still in use: res://scripts/travel/batch_03_catalog.gd (GDScript)",
+          "Resource still in use: res://scripts/travel/travel_catalog.gd (GDScript)"
+        ]
+      },
+      "forge-candidate-1.log": {
+        "sha256": "8a25b0d64c0845933af6fd6e25c22f46021562dec00d912748c79430bfeed7e5",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)"
+        ],
+        "diagnostics": []
+      },
+      "forge-candidate-2.log": {
+        "sha256": "8a25b0d64c0845933af6fd6e25c22f46021562dec00d912748c79430bfeed7e5",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)"
+        ],
+        "diagnostics": []
+      },
+      "forge-candidate-3.log": {
+        "sha256": "8a25b0d64c0845933af6fd6e25c22f46021562dec00d912748c79430bfeed7e5",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)"
+        ],
+        "diagnostics": []
+      },
+      "load-direct-1.log": {
+        "sha256": "a3620bcd9b75f503b9a0219f3e4bbd3c607f251bb6261574847100ef5c690295",
+        "exit_code": 0,
+        "markers": [
+          "LOAD_LOOP_PASS direct"
+        ],
+        "diagnostics": []
+      },
+      "load-direct-2.log": {
+        "sha256": "a3620bcd9b75f503b9a0219f3e4bbd3c607f251bb6261574847100ef5c690295",
+        "exit_code": 0,
+        "markers": [
+          "LOAD_LOOP_PASS direct"
+        ],
+        "diagnostics": []
+      },
+      "load-direct-3.log": {
+        "sha256": "a3620bcd9b75f503b9a0219f3e4bbd3c607f251bb6261574847100ef5c690295",
+        "exit_code": 0,
+        "markers": [
+          "LOAD_LOOP_PASS direct"
+        ],
+        "diagnostics": []
+      },
+      "load-subthreads-1.log": {
+        "sha256": "998aaf59e1711e1edf64c8adcfa56413e7f8703e249f8e3208d9a2eead84f19c",
+        "exit_code": 0,
+        "markers": [
+          "LOAD_LOOP_PASS subthreads"
+        ],
+        "diagnostics": [
+          "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "Leaked instance: RefCounted:9223372090994853475 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372096061572714 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372096212567659 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372096363562605 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372096933987951 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372097235977841 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372097437304435 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372110171211388 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372110003439231 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372111278507651 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372116865320588 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372117905507986 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372119516120726 - Reference count: 0"
+        ]
+      },
+      "load-subthreads-2.log": {
+        "sha256": "e8fee72aacc44c6eb2a4e8e4378c4093bd2a7756c69bebba6a7d52cb072d7ad8",
+        "exit_code": 0,
+        "markers": [
+          "LOAD_LOOP_PASS subthreads"
+        ],
+        "diagnostics": [
+          "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "Leaked instance: RefCounted:9223372097303086691 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372107772069477 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372107604297322 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372107923064429 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372108761925231 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372109282018929 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372109617563251 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372124079523456 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372125102933633 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372124247295618 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372128491931276 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372129347569299 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372130387756695 - Reference count: 0"
+        ]
+      },
+      "load-subthreads-3.log": {
+        "sha256": "d1f1594cfff7e6622c2c6003a37605dbbc6ce2c43e193db829660d24ad5dfdc3",
+        "exit_code": 0,
+        "markers": [
+          "LOAD_LOOP_PASS subthreads"
+        ],
+        "diagnostics": [
+          "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "Leaked instance: RefCounted:9223372091280066147 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372095910577768 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372096061572715 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372096212567661 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372096850101871 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372097152091761 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372097353418355 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372105725249148 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372106631218813 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372105876244097 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372110825522824 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372112838788753 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372111748269715 - Reference count: 0"
+        ]
+      },
+      "load-threaded-1.log": {
+        "sha256": "689df37abdd630811978cbf17cc2210aee0c38d627256c3640adab74458ba909",
+        "exit_code": 0,
+        "markers": [
+          "LOAD_LOOP_PASS threaded"
+        ],
+        "diagnostics": [
+          "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "Leaked instance: RefCounted:9223372091699496544 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372098192279143 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372098360051304 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372098041284201 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372098947253867 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372099266020973 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372099651896943 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372111379170940 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372112218031741 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372111530165887 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372117033092737 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372117922285202 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372119079913108 - Reference count: 0"
+        ]
+      },
+      "load-threaded-2.log": {
+        "sha256": "c806cb3de36fca3ded4d07b582eae63293eea512604309dc7aa36e3ac591fc49",
+        "exit_code": 0,
+        "markers": [
+          "LOAD_LOOP_PASS threaded"
+        ],
+        "diagnostics": [
+          "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "Leaked instance: RefCounted:9223372091129071199 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372097269532262 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372097101760103 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372097873512040 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372097420527211 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372098192279149 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372098611709551 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372105289041530 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372105440036479 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372105742026369 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372108308940419 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372109164578449 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372109936330387 - Reference count: 0"
+        ]
+      },
+      "load-threaded-3.log": {
+        "sha256": "23fe42f9e58d030827b4e222fc01be34efd3c51fa1bdc4cb15379943a33cb1a9",
+        "exit_code": 0,
+        "markers": [
+          "LOAD_LOOP_PASS threaded"
+        ],
+        "diagnostics": [
+          "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "Leaked instance: RefCounted:9223372094232856160 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372103896532577 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372102487246439 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372102655018601 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372102806013547 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372103560988270 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372104584398447 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372121260951162 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372121579718271 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372122066257536 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372127132976779 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372127988614800 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372129062356628 - Reference count: 0"
+        ]
+      },
+      "receipt-settle.log": {
+        "sha256": "6bef09ea7275c7466dbad402ca219ea592ea9d0faf96c915621db7258db4cead",
+        "exit_code": 0,
+        "markers": [
+          "BLOOD_LEDGER_PILOT_PASS: relic",
+          "BLOOD_LEDGER_PILOT_PASS: scar",
+          "BLOOD_LEDGER_PILOT_PASS: leave",
+          "BLOOD_LEDGER_PILOT_PASS: no_travel",
+          "BLOOD_LEDGER_PILOT_PASS: 4/4 actual routes"
+        ],
+        "diagnostics": [
+          "WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "Leaked instance: RefCounted:9223372181306607602 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372171391272957 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372170636298452 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372199442778389 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372196171221274 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372195164588316 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372194527054112 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372196473211170 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372199677659432 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372202563340596 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372202328459574 - Reference count: 0"
+        ]
+      },
+      "relic-baseline-1.log": {
+        "sha256": "175606f0f26b7f87dbb9af9314a9feb3df968bb174b56c8a88437bbe683e17b8",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RELIC_V5_LIVE_SMOKE: 39 contexts · 1017 checks · 0 failures"
+        ],
+        "diagnostics": [
+          "WARNING: 18 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 6 resources still in use at exit.",
+          "Leaked instance: OggPacketSequence:9223372120388536147 - Reference count: 7",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372219843872597 - Reference count: 1",
+          "Leaked instance: OggPacketSequence:9223372110657750894 - Reference count: 3",
+          "Leaked instance: AudioStreamOggVorbis:9223372110674528111 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372220716287882 - Reference count: 1",
+          "Leaked instance: AudioStreamOggVorbis:9223372120405313430 - Reference count: 3",
+          "Leaked instance: OggPacketSequencePlayback:9223372220615624690 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372222779885616 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372219860650060 - Reference count: 1",
+          "Leaked instance: OggPacketSequence:9223372165032708218 - Reference count: 5",
+          "Leaked instance: AudioStreamOggVorbis:9223372165049485435 - Reference count: 2",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372220833728641 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372220733065359 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372220598847640 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372222796662944 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372220850505894 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372222125574317 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372222142351548 - Reference count: 1",
+          "Resource still in use: res://assets/audio/act1/metal.ogg::OggPacketSequence_1mij4 (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/metal.ogg (AudioStreamOggVorbis)",
+          "Resource still in use: res://assets/audio/act1/stone-step.ogg::OggPacketSequence_nr010 (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/stone-step.ogg (AudioStreamOggVorbis)",
+          "Resource still in use: res://assets/audio/act1/wind.ogg::OggPacketSequence_hcq64 (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/wind.ogg (AudioStreamOggVorbis)"
+        ]
+      },
+      "relic-baseline-2.log": {
+        "sha256": "903193d3a6ef3839f198c9e6d3902814ade3e3eebbf9f4367e810a36e41e2948",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RELIC_V5_LIVE_SMOKE: 39 contexts · 1017 checks · 0 failures"
+        ],
+        "diagnostics": []
+      },
+      "relic-baseline-3.log": {
+        "sha256": "bbe042eb3a202ab47a8bc66ca8408d838c041f249f80ef5c3fd905b4bdc902fe",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RELIC_V5_LIVE_SMOKE: 39 contexts · 1017 checks · 0 failures"
+        ],
+        "diagnostics": [
+          "WARNING: 18 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 6 resources still in use at exit.",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372219843872579 - Reference count: 1",
+          "Leaked instance: OggPacketSequence:9223372120388536147 - Reference count: 7",
+          "Leaked instance: OggPacketSequence:9223372110657750894 - Reference count: 3",
+          "Leaked instance: AudioStreamOggVorbis:9223372110674528111 - Reference count: 1",
+          "Leaked instance: AudioStreamOggVorbis:9223372120405313430 - Reference count: 3",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372222125574039 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372222142351256 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372222796662683 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372220598847599 - Reference count: 1",
+          "Leaked instance: OggPacketSequence:9223372165032708228 - Reference count: 5",
+          "Leaked instance: AudioStreamOggVorbis:9223372165049485445 - Reference count: 2",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372222779885753 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372219860650173 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372220615624900 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372220716288199 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372220733065416 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372220833728715 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372220850505932 - Reference count: 1",
+          "Resource still in use: res://assets/audio/act1/metal.ogg::OggPacketSequence_1mij4 (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/metal.ogg (AudioStreamOggVorbis)",
+          "Resource still in use: res://assets/audio/act1/stone-step.ogg::OggPacketSequence_nr010 (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/stone-step.ogg (AudioStreamOggVorbis)",
+          "Resource still in use: res://assets/audio/act1/wind.ogg::OggPacketSequence_hcq64 (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/wind.ogg (AudioStreamOggVorbis)"
+        ]
+      },
+      "relic-drain-1.log": {
+        "sha256": "31ad969084109f458110494ae32e9cfb94f884da91f39fc2a45f46d5402e9d69",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RELIC_V5_LIVE_SMOKE: 39 contexts · 1017 checks · 0 failures"
+        ],
+        "diagnostics": []
+      },
+      "relic-drain-2.log": {
+        "sha256": "31ad969084109f458110494ae32e9cfb94f884da91f39fc2a45f46d5402e9d69",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RELIC_V5_LIVE_SMOKE: 39 contexts · 1017 checks · 0 failures"
+        ],
+        "diagnostics": []
+      },
+      "relic-drain-3.log": {
+        "sha256": "31ad969084109f458110494ae32e9cfb94f884da91f39fc2a45f46d5402e9d69",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RELIC_V5_LIVE_SMOKE: 39 contexts · 1017 checks · 0 failures"
+        ],
+        "diagnostics": []
+      },
+      "ritual-baseline-1.log": {
+        "sha256": "a0282fcbc1a5ad527312c6a4256f41663b0bd38c2f5044862e35c9647d5cce92",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RITUAL_V5_LIVE_SMOKE: 54 contexts · 1407 checks · 0 failures"
+        ],
+        "diagnostics": [
+          "WARNING: 22 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 8 resources still in use at exit.",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372264991360676 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372267424057155 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372264152500045 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372265008138082 - Reference count: 1",
+          "Leaked instance: OggPacketSequence:9223372111093958507 - Reference count: 3",
+          "Leaked instance: AudioStreamOggVorbis:9223372111110735724 - Reference count: 1",
+          "Leaked instance: OggPacketSequence:9223372111295285101 - Reference count: 3",
+          "Leaked instance: AudioStreamOggVorbis:9223372111312062318 - Reference count: 1",
+          "Leaked instance: AudioStreamOggVorbis:9223372161006176135 - Reference count: 2",
+          "Leaked instance: OggPacketSequencePlayback:9223372265175910280 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372261971462054 - Reference count: 1",
+          "Leaked instance: AudioStreamOggVorbis:9223372191490377639 - Reference count: 3",
+          "Leaked instance: OggPacketSequencePlayback:9223372261988239403 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372266719414325 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372267440834620 - Reference count: 1",
+          "Leaked instance: OggPacketSequence:9223372160989399109 - Reference count: 5",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372260847388743 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372264135723090 - Reference count: 1",
+          "Leaked instance: OggPacketSequence:9223372191473600596 - Reference count: 7",
+          "Leaked instance: OggPacketSequencePlayback:9223372260864165975 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372266702637147 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372265159133297 - Reference count: 1",
+          "Resource still in use: res://assets/audio/act1/stone-door.ogg::OggPacketSequence_2vaci (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/stone-door.ogg (AudioStreamOggVorbis)",
+          "Resource still in use: res://assets/audio/act1/paper.ogg::OggPacketSequence_nj6pn (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/paper.ogg (AudioStreamOggVorbis)",
+          "Resource still in use: res://assets/audio/act1/stone-step.ogg::OggPacketSequence_nr010 (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/stone-step.ogg (AudioStreamOggVorbis)",
+          "Resource still in use: res://assets/audio/act1/dungeon.ogg::OggPacketSequence_f8c8u (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/dungeon.ogg (AudioStreamOggVorbis)"
+        ]
+      },
+      "ritual-baseline-2.log": {
+        "sha256": "51780bb7f8d687e4a74b6c7a83be4712dfba361a5780f12b84d83822a04ead1f",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RITUAL_V5_LIVE_SMOKE: 54 contexts · 1407 checks · 0 failures"
+        ],
+        "diagnostics": []
+      },
+      "ritual-baseline-3.log": {
+        "sha256": "8274cbd34937e3189b642408cbe0bcf4a605bf65240e9d842b30c136808c9002",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RITUAL_V5_LIVE_SMOKE: 54 contexts · 1407 checks · 0 failures"
+        ],
+        "diagnostics": [
+          "WARNING: 16 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "ERROR: 6 resources still in use at exit.",
+          "Leaked instance: OggPacketSequencePlayback:9223372264152499795 - Reference count: 1",
+          "Leaked instance: AudioStreamOggVorbis:9223372191490377328 - Reference count: 2",
+          "Leaked instance: OggPacketSequencePlayback:9223372265175910059 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372264135722841 - Reference count: 1",
+          "Leaked instance: OggPacketSequence:9223372111093958507 - Reference count: 3",
+          "Leaked instance: AudioStreamOggVorbis:9223372111110735724 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372264991360894 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372266702636967 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372267424057334 - Reference count: 1",
+          "Leaked instance: OggPacketSequence:9223372160989399085 - Reference count: 5",
+          "Leaked instance: AudioStreamOggVorbis:9223372161006176304 - Reference count: 2",
+          "Leaked instance: OggPacketSequencePlayback:9223372265008138302 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackOggVorbis:9223372265159133252 - Reference count: 1",
+          "Leaked instance: OggPacketSequencePlayback:9223372267440834641 - Reference count: 1",
+          "Leaked instance: OggPacketSequence:9223372191473600597 - Reference count: 5",
+          "Leaked instance: OggPacketSequencePlayback:9223372266719414368 - Reference count: 1",
+          "Resource still in use: res://assets/audio/act1/stone-door.ogg::OggPacketSequence_2vaci (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/stone-door.ogg (AudioStreamOggVorbis)",
+          "Resource still in use: res://assets/audio/act1/stone-step.ogg::OggPacketSequence_nr010 (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/stone-step.ogg (AudioStreamOggVorbis)",
+          "Resource still in use: res://assets/audio/act1/dungeon.ogg::OggPacketSequence_f8c8u (OggPacketSequence)",
+          "Resource still in use: res://assets/audio/act1/dungeon.ogg (AudioStreamOggVorbis)"
+        ]
+      },
+      "ritual-drain-1.log": {
+        "sha256": "87a83daa0d21e5590a6000c8295149bc878096481a9dd62d387beab9bb7f716c",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RITUAL_V5_LIVE_SMOKE: 54 contexts · 1407 checks · 0 failures"
+        ],
+        "diagnostics": []
+      },
+      "ritual-drain-2.log": {
+        "sha256": "87a83daa0d21e5590a6000c8295149bc878096481a9dd62d387beab9bb7f716c",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RITUAL_V5_LIVE_SMOKE: 54 contexts · 1407 checks · 0 failures"
+        ],
+        "diagnostics": []
+      },
+      "ritual-drain-3.log": {
+        "sha256": "87a83daa0d21e5590a6000c8295149bc878096481a9dd62d387beab9bb7f716c",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RITUAL_V5_LIVE_SMOKE: 54 contexts · 1407 checks · 0 failures"
+        ],
+        "diagnostics": []
+      }
+    },
+    "probe": {
+      "direct-12.log": {
+        "sha256": "219e670425a8e679cc6ea47a93f93e01cad7577b492779615b325cf88b3de88e",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_LOAD_LIFETIME_RESULT direct 12 12 0"
+        ],
+        "diagnostics": [],
+        "object_samples": [
+          {
+            "iteration": 0,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1600,
+            "orphan_nodes": 0,
+            "resources": 46
+          },
+          {
+            "iteration": 1,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 2,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 3,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 4,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 5,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 6,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 7,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 8,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 9,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 10,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 11,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 12,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          }
+        ]
+      },
+      "direct-24.log": {
+        "sha256": "44b02ccea91688fb0e87b03b8667bf728c54491eb9e87e0fb803a0f49a85b967",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_LOAD_LIFETIME_RESULT direct 24 24 0"
+        ],
+        "diagnostics": [],
+        "object_samples": [
+          {
+            "iteration": 0,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1600,
+            "orphan_nodes": 0,
+            "resources": 46
+          },
+          {
+            "iteration": 1,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 2,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 3,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 4,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 5,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 6,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 7,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 8,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 9,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 10,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 11,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 12,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 13,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 14,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 15,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 16,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 17,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 18,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 19,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 20,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 21,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 22,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 23,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 24,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          }
+        ]
+      },
+      "subthreads-12.log": {
+        "sha256": "1625e65ff67a35fadf7d6bf2b3197d7a863e60747984891e7a8a70e04dbb3b39",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_LOAD_LIFETIME_RESULT subthreads 12 12 0"
+        ],
+        "diagnostics": [
+          "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "Leaked instance: RefCounted:9223372094400628322 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372101480613478 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372102554355304 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372101329618538 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372101631608429 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372102034261615 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372102336251505 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372112150922876 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372112301917825 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372112704571011 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372115003049613 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372115724469907 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372116462667414 - Reference count: 0"
+        ],
+        "object_samples": [
+          {
+            "iteration": 0,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1600,
+            "orphan_nodes": 0,
+            "resources": 46
+          },
+          {
+            "iteration": 1,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 2,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 3,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 4,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 5,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 6,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 7,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 8,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 9,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 10,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 11,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 12,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          }
+        ]
+      },
+      "subthreads-24.log": {
+        "sha256": "acea5394a64e3645bf98d42100441b0e62a6d6fcbf98a0458d5a2ee97a078586",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_LOAD_LIFETIME_RESULT subthreads 24 24 0"
+        ],
+        "diagnostics": [
+          "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "Leaked instance: RefCounted:9223372091867268705 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372097756071527 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372098762704488 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372097923843690 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372098074838637 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372099081471599 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372099349907059 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372109466568318 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372109617563265 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372110053770883 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372113174333070 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372114013193875 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372115808355989 - Reference count: 0"
+        ],
+        "object_samples": [
+          {
+            "iteration": 0,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1600,
+            "orphan_nodes": 0,
+            "resources": 46
+          },
+          {
+            "iteration": 1,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 2,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 3,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 4,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 5,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 6,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 7,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 8,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 9,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 10,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 11,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 12,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 13,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 14,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 15,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 16,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 17,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 18,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 19,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 20,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 21,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 22,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 23,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 24,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          }
+        ]
+      },
+      "threaded-12.log": {
+        "sha256": "d2d343a68fbfca1cb733a3fd75b22ee1641a98c74e326897d8ac0185001bd842",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_LOAD_LIFETIME_RESULT threaded 12 12 0"
+        ],
+        "diagnostics": [
+          "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "Leaked instance: RefCounted:9223372089233245793 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372094182524517 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372093477881448 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372093628876393 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372093779871339 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372094769727086 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372094484514415 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372102671795836 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372102101370493 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372102252365439 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372106127902347 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372106983540365 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372108074059411 - Reference count: 0"
+        ],
+        "object_samples": [
+          {
+            "iteration": 0,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1600,
+            "orphan_nodes": 0,
+            "resources": 46
+          },
+          {
+            "iteration": 1,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 2,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 3,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 4,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 5,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 6,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 7,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 8,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 9,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 10,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 11,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 12,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          }
+        ]
+      },
+      "threaded-24.log": {
+        "sha256": "d06582684d10f094b072a12c6118b2d28f960f7f8026334faa369df4a370ed67",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_LOAD_LIFETIME_RESULT threaded 24 24 0"
+        ],
+        "diagnostics": [
+          "WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "Leaked instance: RefCounted:9223372093024896609 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372098007729765 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372097839957607 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372098947253865 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372098158724715 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372098628486765 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372099232466543 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372106211788410 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372106044016251 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372106564109951 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372109617563273 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372111395948179 - Reference count: 0"
+        ],
+        "object_samples": [
+          {
+            "iteration": 0,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1600,
+            "orphan_nodes": 0,
+            "resources": 46
+          },
+          {
+            "iteration": 1,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 2,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 3,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 4,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 5,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 6,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 7,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 8,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 9,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 10,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 11,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 12,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 13,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 14,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 15,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 16,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 17,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 18,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 19,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 20,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 21,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 22,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 23,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 24,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1654,
+            "orphan_nodes": 0,
+            "resources": 88
+          }
+        ]
+      }
+    },
+    "packed": {
+      "forge-1.log": {
+        "sha256": "f7d1b2c21f4f8ac13e046821b28c0f6532e06186fb43a1582560a93c218ee904",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)"
+        ],
+        "diagnostics": []
+      },
+      "forge-2.log": {
+        "sha256": "f7d1b2c21f4f8ac13e046821b28c0f6532e06186fb43a1582560a93c218ee904",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)"
+        ],
+        "diagnostics": []
+      },
+      "forge-3.log": {
+        "sha256": "f7d1b2c21f4f8ac13e046821b28c0f6532e06186fb43a1582560a93c218ee904",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)"
+        ],
+        "diagnostics": []
+      },
+      "load-direct.log": {
+        "sha256": "99ebe594af6b7d5ba673d38942aff76e625c1ec10622e243020780b58028b02b",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_LOAD_LIFETIME_RESULT direct 12 12 0"
+        ],
+        "diagnostics": [],
+        "object_samples": [
+          {
+            "iteration": 0,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1600,
+            "orphan_nodes": 0,
+            "resources": 46
+          },
+          {
+            "iteration": 1,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 2,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 3,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 4,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 5,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 6,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 7,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 8,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 9,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 10,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 11,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 12,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          }
+        ]
+      },
+      "load-subthreads.log": {
+        "sha256": "7b2a752c89d5cf5db62c93925b053e589798eede69c6914b89b6188fdd1e2a5f",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_LOAD_LIFETIME_RESULT subthreads 12 12 0"
+        ],
+        "diagnostics": [
+          "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "Leaked instance: RefCounted:9223372092219590245 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372096279676523 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372096397117037 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372096514557550 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372097370195569 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372096816547442 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372097101760116 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372102957008512 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372102822790786 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372103242221189 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372105842689674 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372106731882132 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372107537188503 - Reference count: 0"
+        ],
+        "object_samples": [
+          {
+            "iteration": 0,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1600,
+            "orphan_nodes": 0,
+            "resources": 46
+          },
+          {
+            "iteration": 1,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 2,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 3,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 4,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 5,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 6,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 7,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 8,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 9,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 10,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 11,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 12,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          }
+        ]
+      },
+      "load-threaded.log": {
+        "sha256": "f0d6091ec39cac0c8dce1536e154f280c23223b80cab07dff9eef61817864d43",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_LOAD_LIFETIME_RESULT threaded 12 12 0"
+        ],
+        "diagnostics": [
+          "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "Leaked instance: RefCounted:9223372096464225891 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372104383071845 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372104248854120 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372104114636394 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372105272264302 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372105523922544 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372106547332722 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372116043236989 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372116177454718 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372116915652226 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372123626538636 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372122284361358 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372125438477974 - Reference count: 0"
+        ],
+        "object_samples": [
+          {
+            "iteration": 0,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1600,
+            "orphan_nodes": 0,
+            "resources": 46
+          },
+          {
+            "iteration": 1,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 2,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 3,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 4,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 5,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 6,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 7,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 8,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 9,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 10,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 11,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 12,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          }
+        ]
+      }
+    },
+    "campaign": {
+      "act1.log": {
+        "sha256": "9d76acc1f474232e9687c23fd24e7a4586693eacecae55637304729a0859c5c3",
+        "exit_code": 0,
+        "markers": [],
+        "diagnostics": [
+          "WARNING: 57 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "Leaked instance: RefCounted:9223372254639818305 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372418704213573 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372275963659861 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372277070956118 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372276534085228 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372089250023044 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372089552012938 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372088109172365 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372093276554897 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372096564889235 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372099719005849 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372102470469276 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372104433403551 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372133290215093 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372109584008893 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372418033125086 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372419190752991 - Reference count: 0",
+          "Leaked instance: RefCounted:9223373883908818795 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372173991741399 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372152735008729 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372162449016803 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372533376485355 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372187983939586 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372189862987779 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372191658149895 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372192060803083 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372193839187984 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372199761545239 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372200029980698 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372205667125283 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372205432244260 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372380955478076 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372430733477979 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372396491180234 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372520525138127 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372397481036003 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372405802535169 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372529702275414 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372536044063076 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372529400285727 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372518931302959 - Reference count: 0",
+          "Leaked instance: RefCounted:9223373883405503041 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372391105694292 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372431790443095 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372432058878564 - Reference count: 0",
+          "Leaked instance: RefCounted:9223373876895943546 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372520927792045 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372518495095731 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372533108050876 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372516112731069 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372518025333701 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372515844295623 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372536346053582 - Reference count: 0",
+          "Leaked instance: RefCounted:9223373877231487958 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372521296890849 - Reference count: 0",
+          "Leaked instance: RefCounted:9223373364771425457 - Reference count: 0",
+          "Leaked instance: RefCounted:9223373880050060990 - Reference count: 0"
+        ],
+        "act1_summary": {
+          "battle_results": [
+            {
+              "boss": false,
+              "build": {
+                "artifact_ids": [],
+                "effective": {
+                  "ranger": {
+                    "attack_interval": 0.576,
+                    "attack_range": 185.0,
+                    "attack_rate": 1.73611111111111,
+                    "base_attack_interval": 0.72,
+                    "base_attack_range": 185.0,
+                    "base_attack_rate": 1.38888888888889,
+                    "base_damage": 14.0,
+                    "base_dps": 19.4444444444444,
+                    "base_hp": 90.0,
+                    "base_minimum_range": 0.0,
+                    "base_move_speed": 72.0,
+                    "base_splash_damage": 0.0,
+                    "base_splash_radius": 0.0,
+                    "damage": 26.6,
+                    "dps": 46.1805555555556,
+                    "hp": 198.0,
+                    "minimum_range": 0.0,
+                    "move_speed": 79.2,
+                    "role": "ranger",
+                    "splash_damage": 0.0,
+                    "splash_radius": 0.0,
+                    "unit_name": "Следопыт"
+                  }
+                },
+                "event_outcomes": {
+                  "lost_purse": "safe"
+                },
+                "hero_fates": {
+                  "knight": "unknown",
+                  "mage": "unknown",
+                  "ranger": "protagonist"
+                },
+                "hero_upgrade_ids": [],
+                "last_deal_hp_penalty": 0.0,
+                "oath_rank": 0,
+                "party_damage_bonus": 0.0,
+                "party_hp_bonus": 0.0,
+                "reckoning_profile": "",
+                "rescue_scar_roles": [],
+                "starting_style": "",
+                "wizard_debt_active": false,
+                "wizard_mark_danger_active": true,
+                "wizard_memory_counts": {
+                  "wizard_mark_accept": 1
+                },
+                "wizard_wagers_accepted": 0
+              },
+              "card": "bone_patrol",
+              "encounter": "bone_patrol",
+              "failed": false,
+              "gold": 35,
+              "hp": {
+                "ranger": 163.78
+              },
+              "party": [
+                "ranger"
+              ],
+              "seconds": 9.8333333333334,
+              "slot": 1,
+              "units": [
+                {
+                  "alive": true,
+                  "hp": 114.28,
+                  "role": "ranger"
+                }
+              ],
+              "won": true
+            },
+            {
+              "boss": false,
+              "build": {
+                "artifact_ids": [],
+                "effective": {
+                  "ranger": {
+                    "attack_interval": 0.37926144,
+                    "attack_range": 265.0,
+                    "attack_rate": 2.63670358895436,
+                    "base_attack_interval": 0.72,
+                    "base_attack_range": 185.0,
+                    "base_attack_rate": 1.38888888888889,
+                    "base_damage": 14.0,
+                    "base_dps": 19.4444444444444,
+                    "base_hp": 90.0,
+                    "base_minimum_range": 0.0,
+                    "base_move_speed": 72.0,
+                    "base_splash_damage": 0.0,
+                    "base_splash_radius": 0.0,
+                    "damage": 26.9724,
+                    "dps": 71.1182238827127,
+                    "hp": 165.0,
+                    "minimum_range": 95.0,
+                    "move_speed": 106.92,
+                    "role": "ranger",
+                    "splash_damage": 0.0,
+                    "splash_radius": 0.0,
+                    "unit_name": "Следопыт"
+                  }
+                },
+                "event_outcomes": {
+                  "gravedigger_shop": "bought",
+                  "lost_purse": "safe",
+                  "moon_seal": "kept"
+                },
+                "hero_fates": {
+                  "knight": "unknown",
+                  "mage": "unknown",
+                  "ranger": "protagonist"
+                },
+                "hero_upgrade_ids": [
+                  "ranger_arrowstorm",
+                  "ranger_beast_trail",
+                  "ranger_longshot"
+                ],
+                "last_deal_hp_penalty": 0.0,
+                "oath_rank": 0,
+                "party_damage_bonus": 0.0,
+                "party_hp_bonus": 0.0,
+                "reckoning_profile": "",
+                "rescue_scar_roles": [],
+                "starting_style": "",
+                "wizard_debt_active": false,
+                "wizard_mark_danger_active": false,
+                "wizard_memory_counts": {
+                  "solo_endurance": 1,
+                  "wager_decline": 1,
+                  "wizard_mark_accept": 1
+                },
+                "wizard_wagers_accepted": 0
+              },
+              "card": "black_lantern_road",
+              "encounter": "black_lantern_road",
+              "failed": false,
+              "gold": 20,
+              "hp": {
+                "ranger": 165.0
+              },
+              "party": [
+                "ranger"
+              ],
+              "seconds": 7.03333333333331,
+              "slot": 6,
+              "units": [
+                {
+                  "alive": true,
+                  "hp": 165.0,
+                  "role": "ranger"
+                }
+              ],
+              "won": true
+            },
+            {
+              "boss": false,
+              "build": {
+                "artifact_ids": [],
+                "effective": {
+                  "ranger": {
+                    "attack_interval": 0.37926144,
+                    "attack_range": 265.0,
+                    "attack_rate": 2.63670358895436,
+                    "base_attack_interval": 0.72,
+                    "base_attack_range": 185.0,
+                    "base_attack_rate": 1.38888888888889,
+                    "base_damage": 14.0,
+                    "base_dps": 19.4444444444444,
+                    "base_hp": 90.0,
+                    "base_minimum_range": 0.0,
+                    "base_move_speed": 72.0,
+                    "base_splash_damage": 0.0,
+                    "base_splash_radius": 0.0,
+                    "damage": 26.9724,
+                    "dps": 71.1182238827127,
+                    "hp": 200.2,
+                    "minimum_range": 95.0,
+                    "move_speed": 106.92,
+                    "role": "ranger",
+                    "splash_damage": 0.0,
+                    "splash_radius": 0.0,
+                    "unit_name": "Следопыт"
+                  }
+                },
+                "event_outcomes": {
+                  "false_weights": "fair",
+                  "gravedigger_shop": "bought",
+                  "lost_purse": "safe",
+                  "moon_seal": "kept"
+                },
+                "hero_fates": {
+                  "knight": "unknown",
+                  "mage": "unknown",
+                  "ranger": "protagonist"
+                },
+                "hero_upgrade_ids": [
+                  "ranger_arrowstorm",
+                  "ranger_beast_trail",
+                  "ranger_longshot"
+                ],
+                "last_deal_hp_penalty": 0.0,
+                "oath_rank": 0,
+                "party_damage_bonus": 0.0,
+                "party_hp_bonus": 16.0,
+                "reckoning_profile": "",
+                "rescue_scar_roles": [],
+                "starting_style": "",
+                "wizard_debt_active": false,
+                "wizard_mark_danger_active": false,
+                "wizard_memory_counts": {
+                  "defiance_ready": 1,
+                  "solo_endurance": 1,
+                  "wager_decline": 2,
+                  "wizard_mark_accept": 1,
+                  "wizard_mark_decline": 1
+                },
+                "wizard_wagers_accepted": 0
+              },
+              "card": "crypt_guard",
+              "encounter": "crypt_guard",
+              "failed": false,
+              "gold": 8,
+              "hp": {
+                "ranger": 200.2
+              },
+              "party": [
+                "ranger"
+              ],
+              "seconds": 7.73333333333331,
+              "slot": 8,
+              "units": [
+                {
+                  "alive": true,
+                  "hp": 200.2,
+                  "role": "ranger"
+                }
+              ],
+              "won": true
+            },
+            {
+              "boss": false,
+              "build": {
+                "artifact_ids": [
+                  "blind_quiver",
+                  "broken_crown"
+                ],
+                "effective": {
+                  "ranger": {
+                    "attack_interval": 0.2958239232,
+                    "attack_range": 265.0,
+                    "attack_rate": 3.38038921660816,
+                    "base_attack_interval": 0.72,
+                    "base_attack_range": 185.0,
+                    "base_attack_rate": 1.38888888888889,
+                    "base_damage": 14.0,
+                    "base_dps": 19.4444444444444,
+                    "base_hp": 90.0,
+                    "base_minimum_range": 0.0,
+                    "base_move_speed": 72.0,
+                    "base_splash_damage": 0.0,
+                    "base_splash_radius": 0.0,
+                    "damage": 32.906328,
+                    "dps": 111.236196329371,
+                    "hp": 134.2,
+                    "minimum_range": 150.0,
+                    "move_speed": 106.92,
+                    "role": "ranger",
+                    "splash_damage": 0.0,
+                    "splash_radius": 0.0,
+                    "unit_name": "Следопыт"
+                  }
+                },
+                "event_outcomes": {
+                  "broken_crown": "wear",
+                  "false_weights": "fair",
+                  "gravedigger_shop": "bought",
+                  "last_signal": "salvage",
+                  "lost_purse": "safe",
+                  "moon_seal": "kept",
+                  "wizard_tithe": "blood"
+                },
+                "hero_fates": {
+                  "knight": "unknown",
+                  "mage": "unknown",
+                  "ranger": "protagonist"
+                },
+                "hero_upgrade_ids": [
+                  "ranger_arrowstorm",
+                  "ranger_beast_trail",
+                  "ranger_longshot"
+                ],
+                "last_deal_hp_penalty": 0.0,
+                "oath_rank": 0,
+                "party_damage_bonus": 0.0,
+                "party_hp_bonus": -4.0,
+                "reckoning_profile": "",
+                "rescue_scar_roles": [],
+                "starting_style": "",
+                "wizard_debt_active": false,
+                "wizard_mark_danger_active": false,
+                "wizard_memory_counts": {
+                  "defiance_ready": 1,
+                  "solo_endurance": 1,
+                  "wager_decline": 2,
+                  "wizard_mark_accept": 1,
+                  "wizard_mark_decline": 1
+                },
+                "wizard_wagers_accepted": 0
+              },
+              "card": "bone_warden",
+              "encounter": "bone_warden",
+              "failed": false,
+              "gold": 30,
+              "hp": {
+                "ranger": 134.2
+              },
+              "party": [
+                "ranger"
+              ],
+              "seconds": 15.4000000000003,
+              "slot": 12,
+              "units": [
+                {
+                  "alive": true,
+                  "hp": 101.4,
+                  "role": "ranger"
+                }
+              ],
+              "won": true
+            }
+          ],
+          "battles": 4,
+          "boss_plan": "assault",
+          "frame": 14715,
+          "kind": "summary",
+          "last_deals": 0,
+          "policy": "baseline",
+          "reason": "",
+          "role": "ranger",
+          "seed": 29002,
+          "selected": [
+            "lost_purse",
+            "bone_patrol",
+            "ash_rest",
+            "moon_seal",
+            "gravedigger_shop",
+            "bone_tax",
+            "black_lantern_road",
+            "false_weights",
+            "crypt_guard",
+            "broken_crown",
+            "wizard_tithe",
+            "last_signal",
+            "bone_warden"
+          ],
+          "state": {
+            "boss": true,
+            "build": {
+              "artifact_ids": [
+                "blind_quiver",
+                "broken_crown"
+              ],
+              "effective": {
+                "ranger": {
+                  "attack_interval": 0.2958239232,
+                  "attack_range": 265.0,
+                  "attack_rate": 3.38038921660816,
+                  "base_attack_interval": 0.72,
+                  "base_attack_range": 185.0,
+                  "base_attack_rate": 1.38888888888889,
+                  "base_damage": 14.0,
+                  "base_dps": 19.4444444444444,
+                  "base_hp": 90.0,
+                  "base_minimum_range": 0.0,
+                  "base_move_speed": 72.0,
+                  "base_splash_damage": 0.0,
+                  "base_splash_radius": 0.0,
+                  "damage": 32.906328,
+                  "dps": 111.236196329371,
+                  "hp": 134.2,
+                  "minimum_range": 150.0,
+                  "move_speed": 106.92,
+                  "role": "ranger",
+                  "splash_damage": 0.0,
+                  "splash_radius": 0.0,
+                  "unit_name": "Следопыт"
+                }
+              },
+              "event_outcomes": {
+                "broken_crown": "wear",
+                "false_weights": "fair",
+                "gravedigger_shop": "bought",
+                "last_signal": "salvage",
+                "lost_purse": "safe",
+                "moon_seal": "kept",
+                "wizard_tithe": "blood"
+              },
+              "hero_fates": {
+                "knight": "unknown",
+                "mage": "unknown",
+                "ranger": "protagonist"
+              },
+              "hero_upgrade_ids": [
+                "ranger_arrowstorm",
+                "ranger_beast_trail",
+                "ranger_longshot"
+              ],
+              "last_deal_hp_penalty": 0.0,
+              "oath_rank": 0,
+              "party_damage_bonus": 0.0,
+              "party_hp_bonus": -4.0,
+              "reckoning_profile": "",
+              "rescue_scar_roles": [],
+              "starting_style": "",
+              "wizard_debt_active": false,
+              "wizard_mark_danger_active": false,
+              "wizard_memory_counts": {
+                "defiance_ready": 1,
+                "solo_endurance": 1,
+                "wager_decline": 2,
+                "wizard_mark_accept": 1,
+                "wizard_mark_decline": 1
+              },
+              "wizard_wagers_accepted": 0
+            },
+            "card": "",
+            "failed": false,
+            "gold": 55,
+            "hp": {
+              "ranger": 134.2
+            },
+            "party": [
+              "ranger"
+            ],
+            "slot": 12
+          },
+          "status": "ended",
+          "travel": 12,
+          "wins": 4
+        }
+      },
+      "act2.log": {
+        "sha256": "308779b1c429071b7bd4f40fc23108b3b217593e3b551619fe9be72f62bd23f5",
+        "exit_code": 0,
+        "markers": [
+          "ACT II natural campaign: 126/126 checks; 0 failures"
+        ],
+        "diagnostics": [
+          "WARNING: 41 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+          "Leaked instance: RefCounted:9223372115019826838 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372115791578775 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372112721348250 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372108946474660 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372110691305129 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372115607029427 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372118559819448 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372121227396797 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372122703791806 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372126327670472 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372126713546445 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372132954670819 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372133978081002 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372142635124479 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372204392056591 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372173907855124 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372155536803609 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372156778317597 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372157415851807 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372157919168290 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372172246910756 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372173605865254 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372206438876980 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372230430295861 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372208234039098 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372213367867206 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372267759601549 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372270175520662 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372270796277655 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372279906305945 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372278127921053 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372277909817247 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372280795498401 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372283345635234 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372281382700963 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372282456442790 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372281835685799 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372293260969896 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372284603926445 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372293042866097 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372290945714100 - Reference count: 0"
+        ]
+      }
+    },
+    "final-source": {
+      "forge-1.log": {
+        "sha256": "616710a4bdb8c70d31aeaa29059c3f4f47f7151ca382e0a392065d1da86df632",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)"
+        ],
+        "diagnostics": [],
+        "gate": {
+          "stage": "v5_forge",
+          "functional_gate": "PASS",
+          "completion_line": 3,
+          "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+          "shutdown_diagnostics": [],
+          "shutdown_gate": "PASS"
+        }
+      },
+      "forge-2.log": {
+        "sha256": "616710a4bdb8c70d31aeaa29059c3f4f47f7151ca382e0a392065d1da86df632",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)"
+        ],
+        "diagnostics": [],
+        "gate": {
+          "stage": "v5_forge",
+          "functional_gate": "PASS",
+          "completion_line": 3,
+          "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+          "shutdown_diagnostics": [],
+          "shutdown_gate": "PASS"
+        }
+      },
+      "receipt.log": {
+        "sha256": "9a0c04120d5b5b6bf577048599d32ffb266495ca349f0852a67cc0025a1261dd",
+        "exit_code": 0,
+        "markers": [
+          "BLOOD_LEDGER_PILOT_PASS: relic",
+          "BLOOD_LEDGER_PILOT_PASS: scar",
+          "BLOOD_LEDGER_PILOT_PASS: leave",
+          "BLOOD_LEDGER_PILOT_PASS: no_travel",
+          "BLOOD_LEDGER_PILOT_PASS: 4/4 actual routes"
+        ],
+        "diagnostics": [
+          "WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        ],
+        "gate": {
+          "stage": "blood_ledger",
+          "functional_gate": "PASS",
+          "completion_line": 7,
+          "shutdown_status": "OPEN",
+          "shutdown_diagnostics": [
+            {
+              "kind": "objectdb",
+              "count": 10,
+              "line": 8,
+              "message": "WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+            }
+          ]
+        }
+      },
+      "relic-1.log": {
+        "sha256": "e8daee11c241fa3a00f9c4b6dae0431bbcc9db4a712754b90fd7cebe15e27ad3",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RELIC_V5_LIVE_SMOKE: 39 contexts · 1017 checks · 0 failures"
+        ],
+        "diagnostics": [],
+        "gate": {
+          "stage": "v5_relic",
+          "functional_gate": "PASS",
+          "completion_line": 3,
+          "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+          "shutdown_diagnostics": [],
+          "shutdown_gate": "PASS"
+        }
+      },
+      "relic-2.log": {
+        "sha256": "e8daee11c241fa3a00f9c4b6dae0431bbcc9db4a712754b90fd7cebe15e27ad3",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RELIC_V5_LIVE_SMOKE: 39 contexts · 1017 checks · 0 failures"
+        ],
+        "diagnostics": [],
+        "gate": {
+          "stage": "v5_relic",
+          "functional_gate": "PASS",
+          "completion_line": 3,
+          "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+          "shutdown_diagnostics": [],
+          "shutdown_gate": "PASS"
+        }
+      },
+      "ritual-1.log": {
+        "sha256": "de63a64b5365e109651ee6110a1c6924cf3f31ca2ee84228166421882cdc8814",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RITUAL_V5_LIVE_SMOKE: 54 contexts · 1407 checks · 0 failures"
+        ],
+        "diagnostics": [],
+        "gate": {
+          "stage": "v5_ritual",
+          "functional_gate": "PASS",
+          "completion_line": 3,
+          "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+          "shutdown_diagnostics": [],
+          "shutdown_gate": "PASS"
+        }
+      },
+      "ritual-2.log": {
+        "sha256": "de63a64b5365e109651ee6110a1c6924cf3f31ca2ee84228166421882cdc8814",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RITUAL_V5_LIVE_SMOKE: 54 contexts · 1407 checks · 0 failures"
+        ],
+        "diagnostics": [],
+        "gate": {
+          "stage": "v5_ritual",
+          "functional_gate": "PASS",
+          "completion_line": 3,
+          "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+          "shutdown_diagnostics": [],
+          "shutdown_gate": "PASS"
+        }
+      }
+    },
+    "final-packed": {
+      "forge-1.log": {
+        "sha256": "616710a4bdb8c70d31aeaa29059c3f4f47f7151ca382e0a392065d1da86df632",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)"
+        ],
+        "diagnostics": [],
+        "gate": {
+          "stage": "v5_forge",
+          "functional_gate": "PASS",
+          "completion_line": 3,
+          "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+          "shutdown_diagnostics": [],
+          "shutdown_gate": "PASS"
+        }
+      },
+      "forge-2.log": {
+        "sha256": "616710a4bdb8c70d31aeaa29059c3f4f47f7151ca382e0a392065d1da86df632",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)"
+        ],
+        "diagnostics": [],
+        "gate": {
+          "stage": "v5_forge",
+          "functional_gate": "PASS",
+          "completion_line": 3,
+          "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+          "shutdown_diagnostics": [],
+          "shutdown_gate": "PASS"
+        }
+      },
+      "receipt.log": {
+        "sha256": "dc3228d9856d4a371b2b2fae9fbefeaa93299afdd62beeccac78992c772f66c5",
+        "exit_code": 0,
+        "markers": [
+          "BLOOD_LEDGER_PILOT_PASS: relic",
+          "BLOOD_LEDGER_PILOT_PASS: scar",
+          "BLOOD_LEDGER_PILOT_PASS: leave",
+          "BLOOD_LEDGER_PILOT_PASS: no_travel",
+          "BLOOD_LEDGER_PILOT_PASS: 4/4 actual routes"
+        ],
+        "diagnostics": [
+          "WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        ],
+        "gate": {
+          "stage": "blood_ledger",
+          "functional_gate": "PASS",
+          "completion_line": 7,
+          "shutdown_status": "OPEN",
+          "shutdown_diagnostics": [
+            {
+              "kind": "objectdb",
+              "count": 11,
+              "line": 8,
+              "message": "WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+            }
+          ]
+        }
+      },
+      "relic-1.log": {
+        "sha256": "e8daee11c241fa3a00f9c4b6dae0431bbcc9db4a712754b90fd7cebe15e27ad3",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RELIC_V5_LIVE_SMOKE: 39 contexts · 1017 checks · 0 failures"
+        ],
+        "diagnostics": [],
+        "gate": {
+          "stage": "v5_relic",
+          "functional_gate": "PASS",
+          "completion_line": 3,
+          "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+          "shutdown_diagnostics": [],
+          "shutdown_gate": "PASS"
+        }
+      },
+      "relic-2.log": {
+        "sha256": "e8daee11c241fa3a00f9c4b6dae0431bbcc9db4a712754b90fd7cebe15e27ad3",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RELIC_V5_LIVE_SMOKE: 39 contexts · 1017 checks · 0 failures"
+        ],
+        "diagnostics": [],
+        "gate": {
+          "stage": "v5_relic",
+          "functional_gate": "PASS",
+          "completion_line": 3,
+          "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+          "shutdown_diagnostics": [],
+          "shutdown_gate": "PASS"
+        }
+      },
+      "ritual-1.log": {
+        "sha256": "de63a64b5365e109651ee6110a1c6924cf3f31ca2ee84228166421882cdc8814",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RITUAL_V5_LIVE_SMOKE: 54 contexts · 1407 checks · 0 failures"
+        ],
+        "diagnostics": [],
+        "gate": {
+          "stage": "v5_ritual",
+          "functional_gate": "PASS",
+          "completion_line": 3,
+          "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+          "shutdown_diagnostics": [],
+          "shutdown_gate": "PASS"
+        }
+      },
+      "ritual-2.log": {
+        "sha256": "de63a64b5365e109651ee6110a1c6924cf3f31ca2ee84228166421882cdc8814",
+        "exit_code": 0,
+        "markers": [
+          "TRAVEL_RITUAL_V5_LIVE_SMOKE: 54 contexts · 1407 checks · 0 failures"
+        ],
+        "diagnostics": [],
+        "gate": {
+          "stage": "v5_ritual",
+          "functional_gate": "PASS",
+          "completion_line": 3,
+          "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+          "shutdown_diagnostics": [],
+          "shutdown_gate": "PASS"
+        }
+      }
+    }
+  },
+  "mounted_input": {
+    "source_revision": "56c2f531b40decbe8faf0ed3e8fba945a2b30e03",
+    "archive_sha256": "c850fefa7eb32fcac408333749f53f8e86b40ed1f344f89e543e80c44b3610a2",
+    "archive_bytes": 877523685,
+    "scope": "Same unchanged production runtime; revised QA scripts external, fresh profiles and empty cwd; full integrated latest candidate export pending CI."
+  },
+  "conclusions": {
+    "forge": "Local dynamic catalog load removes reproducible 4 ObjectDB/3 GDScript resource warnings. All 236 checks retained; full actual source/packed repeated.",
+    "audio": "Deferred return alone did not eliminate transient audio teardown. Bounded real-wall-time 250 ms drain after last fixture cleanup: 6/6 repeat ritual/relic clean; final three fixtures 12/12 clean. Receipt settles final Table; source and mounted actual 4/4 without observed audio resource warnings, 10/11 residual objects OPEN.",
+    "load": "Actual scene only, no instantiation: native Godot headless loader direct clean; background threaded and subthreads modes 12/24 repeat terminal 12–13 RefCounted objects rc0. Object count stable after first sample; resources same as direct and zero orphan nodes. Empty Node scene minimal project direct/threaded all clean. Does not establish all campaign leaks belong to loader, nor native player leak or unbounded growth.",
+    "campaign": "Actual source campaigns pass; verbose residual RefCounted rc0 class on both; retain OPEN. Do not change asynchronous production SceneTransition or audio content to silence diagnostic.",
+    "strict": "Required clean shutdown now enforced for forge/relic/ritual via optional checker flag with JSON retained on failure. 14 helper tests, no production change."
+  }
+}

@@ -1,5 +1,11 @@
 # Misdeal — changelog
 
+## Demo readiness 14.3 — shutdown triage and strict gates · 2026-12-06
+
+- Verify 14.2 raw CI and actual 47-member evidence, including all five live V5 families and real receipt.
+- Isolate Forge QA catalog reference retention and variable OGG teardown; local catalog lookup and bounded real wall drain. All three exact revised fixtures clean in 12/12 source/mounted runs; retain functional counts. Strict clean gate fails while preserving diagnostics; 14 helper tests pass.
+- Settle the actual last Blood Ledger Table deal; source/mounted 4/4, no observed audio resource errors, 10/11 objects still OPEN. Real I/II and standalone threaded scene resource load show RefCounted rc0 warnings with stable counts after first load, zero orphan nodes; direct clean. Preserve production asynchronous transitions; no native/release claim.
+
 ## Demo readiness 14.2 — live Travel V5 regression gate · 2026-12-06
 
 - Reproduce eight stale assertions against actual approved runtime; update Merchant timed reveal and Forge/Relic renderer isolation plus explicit legacy V4 checks, no game or art change.

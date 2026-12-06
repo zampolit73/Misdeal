@@ -1,7 +1,8 @@
 extends SceneTree
 ## Production routing contract; the navigation probe avoids renderer-only
 ## scene swap waits in headless. Uses the real Catalog, Router and Transition.
-const CATALOG := preload("res://scripts/travel/travel_catalog.gd")
+# Load the catalog locally: a persistent QA script preload retained all
+# three catalog scripts at exit in the full Forge fixture (14.3 A/B).
 const FORGE := preload("res://scripts/travel/cinematic_v5/forge_v5.gd")
 const RELIC := preload("res://scripts/travel/cinematic_v5/relic_v5.gd")
 const PARTIES := [["knight"],["ranger"],["mage"],["knight","ranger"],["knight","mage"],["ranger","mage"],["knight","ranger","mage"]]
@@ -23,7 +24,7 @@ func _check(ok: bool, message: String) -> void:
 		push_error(message)
 
 func _context(party: Array, action: String, jack := false) -> Dictionary:
-	return CATALOG.context_for("curse_forge","",party,"test",false,{"visual_action":action,"jack_companion":jack})
+	return load("res://scripts/travel/travel_catalog.gd").context_for("curse_forge","",party,"test",false,{"visual_action":action,"jack_companion":jack})
 
 func _run() -> void:
 	var router := load("res://scripts/core/scene_router.gd") as Script
@@ -84,7 +85,7 @@ func _run() -> void:
 		# Guard renderer isolation AND the explicit direct legacy QA path.
 		var owner := Node.new()
 		root.add_child(owner)
-		var debtor := CATALOG.context_for("debtor_bones","safe",["knight"],"",false,{"visual_action":"safe"})
+		var debtor: Dictionary = load("res://scripts/travel/travel_catalog.gd").context_for("debtor_bones","safe",["knight"],"",false,{"visual_action":"safe"})
 		var before := probe.paths.size()
 		router.after_resolution(owner,debtor)
 		router.after_resolution(owner,debtor)
@@ -123,5 +124,16 @@ func _run() -> void:
 		owner.free()
 	probe.free()
 	if original != null: original.name = "SceneTransition"
+	_finish_after_audio.call_deferred(cases, fallback_only)
+
+
+func _finish_after_audio(cases: int, fallback_only: bool) -> void:
+	# QA-only: the last overlay and its voices are already disposed.
+	# Let pending audio-server cleanup run on real wall time, even under
+	# --fixed-fps. Print the terminal result only after the bounded drain.
+	var started := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - started < 250:
+		await process_frame
+		OS.delay_msec(1)
 	print("TRAVEL_FORGE_V5_LIVE_SMOKE: %d V5 contexts · %d checks · %d failures (fallback-only=%s)" % [cases,checks,failures,fallback_only])
 	quit(0 if failures == 0 else 1)

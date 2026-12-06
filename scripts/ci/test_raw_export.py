@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 import struct
+import sys
 import tempfile
 import unittest
 from zipfile import ZipFile
@@ -197,6 +198,22 @@ class RawExportTest(unittest.TestCase):
                     log+"\n"+rows[0],log+"\nERROR: unexpected",rows[-1]):
             with self.assertRaises(ValueError):
                 inspect(bad,"blood_ledger")
+
+    def test_clean_shutdown_gate_retains_evidence_and_fails_open_diagnostics(self):
+        marker = "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)"
+        leak = "WARNING: 4 ObjectDB instances were leaked at exit (run with --verbose for details).\n   at: cleanup (core/object/object.cpp:2536)"
+        log, out = self.root / "runtime.log", self.root / "gate.json"
+        cmd = [sys.executable, str(Path(__file__).with_name("check_packed_runtime_log.py")),
+               "--stage","v5_forge","--log",str(log),"--output",str(out),"--require-clean"]
+        log.write_text(marker+"\n"+leak+"\n",encoding="utf-8")
+        self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,1)
+        evidence = json.loads(out.read_text())
+        self.assertEqual(evidence["functional_gate"],"PASS")
+        self.assertEqual(evidence["shutdown_gate"],"FAIL")
+        self.assertEqual(evidence["shutdown_diagnostics"][0]["count"],4)
+        log.write_text(marker+"\n",encoding="utf-8")
+        self.assertEqual(subprocess.run(cmd,capture_output=True).returncode,0)
+        self.assertEqual(json.loads(out.read_text())["shutdown_gate"],"PASS")
 
     def test_exact_terminal_diagnostics_not_runtime_error_allowlist(self):
         terminal = "ACT II natural campaign: 126/126 checks; 0 failures"

@@ -157,5 +157,13 @@ func _run() -> void:
 		print("BLOOD_LEDGER_PILOT_PASS: " + mode)
 	CATALOG.enabled = true
 	DirAccess.remove_absolute(save.path)
+	# Finish the actual last Table deal before ending the QA process.
+	assert(await _wait_until(func() -> bool:
+		return current_scene != null and current_scene.scene_file_path == TABLE and current_scene.can_open_table_modal()
+	))
+	var started := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - started < 250:
+		await process_frame
+		OS.delay_msec(1)
 	print("BLOOD_LEDGER_PILOT_PASS: 4/4 actual routes")
 	quit(0)

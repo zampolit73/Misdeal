@@ -135,5 +135,16 @@ func _run() -> void:
 			legacy.free()
 	probe.free()
 	if original!=null: original.name="SceneTransition"
+	_finish_after_audio.call_deferred()
+
+
+func _finish_after_audio() -> void:
+	# QA-only: the last overlay and its voices are already disposed.
+	# Let pending audio-server cleanup run on real wall time, even under
+	# --fixed-fps. Print the terminal result only after the bounded drain.
+	var started := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - started < 250:
+		await process_frame
+		OS.delay_msec(1)
 	print("TRAVEL_RITUAL_V5_LIVE_SMOKE: %d contexts · %d checks · %d failures"%[cases,checks,failures])
 	quit(0 if failures==0 else 1)

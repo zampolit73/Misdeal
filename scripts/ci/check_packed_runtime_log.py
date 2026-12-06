@@ -116,15 +116,21 @@ def main():
     parser.add_argument("--stage", choices=STAGES, required=True)
     parser.add_argument("--log", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--require-clean", action="store_true",
+                        help="Fail a completed functional gate if any known terminal diagnostic remains")
     args = parser.parse_args()
     try:
         result = inspect(args.log.read_text(encoding="utf-8"), args.stage)
     except (ValueError, OSError) as exc:
         parser.exit(1, f"{args.stage}: {exc}\n")
+    if args.require_clean:
+        result["shutdown_gate"] = "FAIL" if result["shutdown_diagnostics"] else "PASS"
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     for item in result["shutdown_diagnostics"]:
         print(f"{args.stage}: OPEN teardown issue: {item['message']}")
     print(f"{args.stage}: functional gate PASS; shutdown_status={result['shutdown_status']}")
+    if args.require_clean and result["shutdown_gate"] != "PASS":
+        parser.exit(1, f"{args.stage}: required clean shutdown failed (evidence retained)\n")
 
 if __name__ == "__main__":
     main()
