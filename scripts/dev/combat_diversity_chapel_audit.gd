@@ -9,6 +9,7 @@ var state: Node
 var session: Node
 var save: GDScript
 var entries := {}
+var audit_prefix := "DIVERSITY18"
 var checks := 0
 var failures := 0
 var rows: Array[Dictionary] = []
@@ -25,7 +26,7 @@ func _check(ok: bool, description: String) -> void:
 	checks += 1
 	if not ok:
 		failures += 1
-		push_error("DIVERSITY18: "+description)
+		push_error(audit_prefix+": "+description)
 
 func _wait_scene(path: String) -> Node:
 	for frame in range(180):
@@ -46,17 +47,29 @@ func _open(candidate: String, formation: int, party: Array) -> Control:
 		return null
 	if "jack" in party:
 		state.set_event_outcome("jack","recruited")
+	_prepare_extra_profile()
 	var b := await _wait_scene(entry.scene) as Control
 	_check(is_instance_valid(b) and is_instance_valid(b.chapel_light),"actual Battle and tactics mounted")
 	if not is_instance_valid(b):
 		return null
 	_check(b.enemy_formation_variant == formation and b.units.size() == party.size()+3 and state.has_jack_companion() == ("jack" in party),"party and formation")
 	var h: Node2D = b.chapel_light
-	_check(is_instance_valid(h.source) and h.source.visual_role == "funeral_priest" and h.enabled == (candidate == "b"),"exact source stand-in and mode")
+	_check(is_instance_valid(h.source) and h.source.visual_role == "funeral_priest" and h.enabled == (candidate != "a"),"exact source stand-in and mode")
 	_check(h.next_lane == formation and b.last_rite_controller == null,"first band matches formation; no Last Rite")
 	_check(h.source.show_enemy_name and h.source.name_label.visible,"explicit visible QA role")
 	_check(b.isolated_encounter_review and b.combat_plan_controller.editable() and not state.has_active_card() and save.shared.path.is_empty(),"isolated editable planner")
+	_verify_extra_profile(b)
 	return b
+
+# Only the new matrix supplies recorded builds and cadence metadata.
+func _prepare_extra_profile() -> void:
+	pass
+
+func _verify_extra_profile(_battle: Control) -> void:
+	pass
+
+func _extra_row(_battle: Control, _candidate: String) -> Dictionary:
+	return {}
 
 func _back() -> void:
 	session.return_to_hub()
@@ -284,8 +297,9 @@ func _natural(candidate: String, formation: int, party: Array, policy: String) -
 		"warnings":h.warnings,"completed":h.completed,"cancellations":h.cancellations,"interruptions":h.interruptions,
 		"pulses":h.pulses,"hits":h.hits,"empty_pulses":h.empty_pulses,"light_damage":h.damage_dealt,"first_cycle_damage":first_damage,
 		"ordinary_hits":h.ordinary_hits,"ordinary_damage":h.ordinary_damage,"cycles":h.cycles.duplicate(true)}
+	row.merge(_extra_row(b,candidate))
 	rows.append(row)
-	print("DIVERSITY18_CASE "+JSON.stringify(row))
+	print(audit_prefix+"_CASE "+JSON.stringify(row))
 	await _back()
 	return row
 

@@ -3,6 +3,7 @@ extends "res://scripts/battle/battle.gd"
 const TACTICS := preload("res://scripts/dev/combat_diversity_chapel_light.gd")
 const DEFINITION := preload("res://resources/encounters/qa_combat_diversity/shattered_chapel.tres")
 @export var light_enabled := true
+@export_range(0.0,10.0,0.05) var native_rest_seconds := TACTICS.REST_SECONDS
 var chapel_light: Node2D
 var _pilot_started := false
 var _last_phase := -2
@@ -22,6 +23,7 @@ func _ready() -> void:
 	HUD.fit_battle_progress(deal_label)
 	chapel_light = TACTICS.new()
 	units_layer.add_child(chapel_light)
+	chapel_light.rest_seconds = native_rest_seconds
 	chapel_light.configure(_get_combat_bounds(),units,light_enabled,enemy_formation_variant)
 	for actor: BattleUnit in units:
 		if actor.team == 1:
@@ -36,6 +38,9 @@ func _load_selected_encounter() -> EncounterData:
 		data.planning_hint_detail = "Те же противники, позиции и характеристики; без опасных полос света."
 		data.formation_hint = "Служитель в тылу; караульные прикрывают."
 		data.alternate_formation_hint = "Караульные поменялись местами."
+	elif native_rest_seconds > TACTICS.REST_SECONDS:
+		data.title += " · C"
+		data.planning_hint_detail += " После серии служитель возвращается к обычным атакам не менее чем на %.1f сек." % native_rest_seconds
 	return data
 
 func _get_placement_regions() -> Array[Rect2]:

@@ -241,11 +241,20 @@ static func entries() -> Array[Dictionary]:
 		var path := "res://scenes/dev/combat_diversity_chapel_" + str(spec[0]) + ".tscn"
 		rows.append({"id":"diversity18:chapel_"+str(spec[0]),"act":"I","group":"БОЙ",
 			"title":"ЧАСОВНЯ РАЗБИТОГО ВИТРАЖА · "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
-			"search":"diversity18 combat diversity shattered_chapel",
+			"search":"diversity18 diversity24 combat diversity shattered_chapel",
 			"variant_label":"Первый свет (QA):" if spec[0] == "b" else "Расстановка (QA):",
 			"variants":[{"label":"Верхняя полоса" if spec[0] == "b" else "Первая","value":0},{"label":"Нижняя полоса" if spec[0] == "b" else "Вторая","value":1}],
 			"desc":"Два одинаковых состава. B — три импульса в предупреждённой полосе, затем другая полоса. Смерть служителя гасит свет. Временные арты; только QA."})
 		used[path] = true
+	# C: longer native rest; old routes remain exact comparison controls.
+	var chapel_c_path := "res://scenes/dev/combat_diversity_chapel_c.tscn"
+	rows.append({"id":"diversity24:chapel_c","act":"I","group":"БОЙ",
+		"title":"ЧАСОВНЯ РАЗБИТОГО ВИТРАЖА · C · ПЕРЕДЫШКА","scene":chapel_c_path,"prep":"party","isolated":true,
+		"search":"diversity24 diversity18 combat diversity shattered_chapel",
+		"variant_label":"Первый свет (QA):",
+		"variants":[{"label":"Верхняя полоса","value":0},{"label":"Нижняя полоса","value":1}],
+		"desc":"Те же три импульса и чередование полос; после восстановления 3 сек. обычного боя. Тот же состав, временные арты. Только QA."})
+	used[chapel_c_path] = true
 	# Caravan: same Act II human stand-ins; entire committed charge lane.
 	for spec in [["a","A · обычные атаки"],["b","B · сквозной конный налёт"]]:
 		var path := "res://scenes/dev/combat_diversity_caravan_" + str(spec[0]) + ".tscn"

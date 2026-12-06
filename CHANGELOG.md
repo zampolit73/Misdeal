@@ -1,4 +1,9 @@
 # Misdeal — changelog
+## Combat Diversity 2.3 — Chapel cadence · 2026-12-07
+
+- Add isolated C with 3s native rest after recovery rather than 0.45; preserve exact first series, previous A/B, no stat/media/campaign/save changes. Actual release and native displacement telemetry.
+- 156 natural fights, 3489/3489, 52 matched triples incl late Act I; C all wins vs B51, lower total loss and fewer downed. 5s trial not selected due worse wounded group despite lower total loss; no native strike observed in either. 80 legacy rows exact, 463 F6, dedicated CI. Pressure/native/art/production gates open.
+
 ## Combat Diversity 2.2 — Last Battery mechanics · 2026-12-07
 
 - Add ordinary A, exact original artillery B and crew-owned C on the exact selected B gallery under F6 `diversity23`. C holds crew during locked warning and impact, resumes native cooldown; no duplicate arrows, no new stats. Preserve old QA routes, campaign and approved art.

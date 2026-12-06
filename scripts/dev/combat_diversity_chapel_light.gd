@@ -17,6 +17,11 @@ var bounds: Rect2
 var participants: Array[BattleUnit] = []
 var source: BattleUnit
 var enabled := false
+var rest_seconds := REST_SECONDS
+# Observation only: real normal release timestamps, not planned times.
+var native_release_times: Array[float] = []
+var native_release_points: Array[Vector2] = []
+var warning_points: Array[Vector2] = []
 var running := false
 var started := false
 var phase := WAIT
@@ -119,7 +124,9 @@ func advance(delta: float) -> void:
 			_pulse()
 		RECOVER:
 			phase = WAIT
-			remaining = REST_SECONDS
+			remaining = rest_seconds
+			native_release_times.append(elapsed)
+			native_release_points.append(source.position)
 			active_lane = -1
 			flash = 0.0
 			_release()
@@ -138,6 +145,7 @@ func _try_warning() -> void:
 	remaining = WARNING_SECONDS
 	cycle_pulses = 0
 	warnings += 1
+	warning_points.append(source.position)
 	active_cycle = {"lane":active_lane,"warning_time":elapsed,"status":"warning","reason":"","pulses":[]}
 	cycles.append(active_cycle)
 
