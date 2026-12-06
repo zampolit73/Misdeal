@@ -6,7 +6,9 @@ const PROTOTYPES := {
 	"weavers_yard": "res://resources/encounters/qa_combat_diversity/weavers_yard.tres",
 }
 @export var pilot_id := "last_battery"
+@export var linked_net := false
 var diversity_hazard: Node2D
+var protected_deployment := false
 var _pilot_started := false
 var _last_phase := -1
 
@@ -19,16 +21,32 @@ func _ready() -> void:
 	isolated_encounter_review = true
 	isolated_review_action_label = "В QA HUB"
 	isolated_review_finished.connect(session.return_to_hub)
-	RunState.combat_formation_by_card["qa_diversity_" + pilot_id] = clampi(int(session.last_entry.get("variant", 0)), 0, 1)
+	var selection := clampi(int(session.last_entry.get("variant", 0)), 0, 3 if pilot_id == "weavers_yard" else 1)
+	protected_deployment = selection >= 2
+	RunState.combat_formation_by_card["qa_diversity_" + pilot_id] = selection % 2
 	super._ready()
 	deal_label.text = "АКТ I · QA-МАКЕТ" if pilot_id == "last_battery" else "АКТ II · QA-МАКЕТ"
 	HUD.fit_battle_progress(deal_label)
 	diversity_hazard = HAZARD.new()
 	units_layer.add_child(diversity_hazard)
-	diversity_hazard.configure(pilot_id, _get_combat_bounds(), units)
+	diversity_hazard.configure(pilot_id, _get_combat_bounds(), units, linked_net)
 
 func _load_selected_encounter() -> EncounterData:
-	return load(PROTOTYPES[pilot_id]) as EncounterData
+	var data := load(PROTOTYPES[pilot_id]) as EncounterData
+	if pilot_id == "weavers_yard" and (linked_net or protected_deployment):
+		data = data.duplicate() as EncounterData
+	if protected_deployment:
+		# Same three live humans and exact UnitData. Spearman screens the
+		# trapper and cleaver, who now have space/time to execute the combo.
+		data.enemy_positions = PackedVector2Array([Vector2(955,242),Vector2(1070,350),Vector2(785,220)])
+		data.alternate_enemy_positions = PackedVector2Array([Vector2(950,350),Vector2(1070,180),Vector2(795,320)])
+		data.formation_hint = "Копейщик впереди, ловец и рубака разнесены в тылу."
+		data.alternate_formation_hint = "Копейщик прикрывает нижнюю линию, рубака выходит сверху."
+	if linked_net and pilot_id == "weavers_yard":
+		data.title = "ТКАЦКИЙ ДВОР · СВЯЗКА"
+		data.planning_hint = "СЕТЬ И РУБАКА · РАЗДЕЛИТЕ ОТРЯД."
+		data.planning_hint_detail = "Рубака бросается к ближайшему пойманному герою. Он атакует только в обычной досягаемости. Устраните ловца или рубаку, разделите линии."
+	return data
 
 func _get_combat_bounds() -> Rect2:
 	return GALLOWS_VOLLEY_COMBAT_BOUNDS if pilot_id == "last_battery" else Rect2(110, 310, 1060, 132)

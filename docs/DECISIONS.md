@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Combat Diversity 1.1 scoped gate (2026-12-06):** [paired audit](COMBAT_DIVERSITY_1_1.md). New encounter variations must earn a distinct decision through observed natural battle behaviour, not merely a controlled forced hit, high test count, art reskin or blanket stat inflation. F6 net–cleaver candidate remains diagnostic (32 matched A/B pairs, zero linked natural strikes); no production promotion. Same-act enemies, approved art and D168 remain binding.
+
 The table gives cross-cutting rules and points to the complete domain records. Scoped approvals continue to apply to their content. Check later entries and explicit supersessions before reusing an older instruction. [Decision IDs and full records](archive/DECISION_INDEX.md).
 
 | Scope | Binding decision | Source |

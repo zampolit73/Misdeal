@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Combat Diversity 1.1 — matched net–cleaver experiment · 2026-12-06
+
+- Add isolated F6 A/B comparison for Weaver’s Yard; actual caught-unit pursuit using ordinary movement, attack range/cooldown/damage; temporary speed restoration and actual link/hit telemetry. Two additional screened deployments per variant; no production stat changes.
+- Add 32 matched pairs spanning recorded inherited HP/builds (including Jack), two actual plans and four enemy formations. Controlled boundary and natural battle evidence separated; 963/963 local, prior pilots 148/148, 436 F6 routes. All wins and no natural linked strike; pressure gate remains open. Reject/revert earlier/longer net timing; persist results and dedicated CI gate. No final art or campaign promotion.
+
 ## Combat Diversity 1.0 — isolated encounter pilots · 2026-12-06
 
 - Design eight potential encounters, four per act, preserving 12+XIII and current bosses.

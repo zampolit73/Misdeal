@@ -14,6 +14,7 @@ const NET_SECONDS := 1.6
 const NET_FACTOR := 0.55
 const NET_RADIUS := 48.0
 const HALF_LANE := 23.0
+const FOLLOWUP_MOVE_FACTOR := 1.35
 
 var kind: String
 var bounds: Rect2
@@ -31,14 +32,37 @@ var last_hits := 0
 var cancellations := 0
 var restores := 0
 
-func configure(mode: String, arena: Rect2, actors: Array[BattleUnit]) -> void:
+# Isolated 1.1 candidate. No changes to enemy AI or damage formulas outside it.
+var linked_net := false
+var cleaver: BattleUnit
+var followup_target: BattleUnit
+var followup_active := false
+var previous_cleaver_speed := 1.0
+var followup_starts := 0
+var followup_redirects := 0
+var followup_releases := 0
+var caught_cleaver_hits := 0
+var caught_cleaver_damage := 0.0
+var linked_cleaver_hits := 0
+var linked_cleaver_damage := 0.0
+var _pending_victim_id := 0
+var _pending_caught := false
+var _pending_linked := false
+
+func configure(mode: String, arena: Rect2, actors: Array[BattleUnit], enable_link := false) -> void:
 	kind = mode
 	bounds = arena
 	participants.assign(actors)
+	linked_net = mode == NET and enable_link
 	for actor in participants:
-		if actor.team == 1:
+		if actor.team == 1 and not is_instance_valid(source):
 			source = actor
-			break
+		if mode == NET and actor.team == 1 and actor.visual_role == "road_cleaver":
+			cleaver = actor
+	if is_instance_valid(cleaver):
+		# Observe actual authored attack + resulting HP loss in A and B.
+		cleaver.diagnostic_attack.connect(_observe_cleaver_attack)
+		cleaver.diagnostic_damage.connect(_observe_cleaver_damage)
 	z_index = 20
 
 func start() -> void:
@@ -60,6 +84,9 @@ func advance(delta: float) -> void:
 	if not is_instance_valid(source) or not source.alive:
 		stop()
 		return
+	if followup_active and (not is_instance_valid(followup_target) or not followup_target.alive
+			or not is_instance_valid(cleaver) or not cleaver.alive):
+		_release_followup()
 	remaining -= maxf(0.0, delta)
 	# Carry overshoot instead of changing the timing with frame rate.
 	while running and remaining <= 0.0:
@@ -120,8 +147,67 @@ func _resolve() -> void:
 		else:
 			slowed[actor] = actor.wave_move_speed_multiplier
 			actor.wave_move_speed_multiplier *= NET_FACTOR
+	if linked_net and running:
+		_begin_followup()
+
+func _begin_followup() -> void:
+	if not is_instance_valid(cleaver) or not cleaver.alive or not cleaver.combat_started:
+		return
+	var nearest: BattleUnit
+	var distance := INF
+	for actor: BattleUnit in participants:
+		if not slowed.has(actor) or not is_instance_valid(actor) or not actor.alive or actor.visual_role == "jack":
+			continue
+		var d := cleaver.position.distance_squared_to(actor.position)
+		if d < distance:
+			nearest = actor
+			distance = d
+	if not is_instance_valid(nearest):
+		return
+	followup_target = nearest
+	followup_active = true
+	followup_starts += 1
+	if cleaver.target != nearest:
+		followup_redirects += 1
+	previous_cleaver_speed = cleaver.wave_move_speed_multiplier
+	cleaver.wave_move_speed_multiplier *= FOLLOWUP_MOVE_FACTOR
+	cleaver.target = nearest
+	# Ordinary movement / range / cooldown / damage continue to be authoritative.
+
+func _release_followup() -> void:
+	if not followup_active:
+		return
+	if is_instance_valid(cleaver):
+		cleaver.wave_move_speed_multiplier = previous_cleaver_speed
+		if cleaver.target == followup_target:
+			cleaver.target = null
+			cleaver.target_refresh_cooldown = 0.0
+	followup_active = false
+	followup_target = null
+	followup_releases += 1
+
+func _observe_cleaver_attack(_attacker: BattleUnit, victim: BattleUnit) -> void:
+	# Capture pre-impact ownership. A lethal strike may end battle and clear
+	# the net synchronously before diagnostic_damage is emitted.
+	_pending_victim_id = victim.get_instance_id()
+	_pending_caught = slowed.has(victim)
+	_pending_linked = followup_active and followup_target == victim and _pending_caught
+
+func _observe_cleaver_damage(_attacker: BattleUnit, victim: BattleUnit, loss: float) -> void:
+	if victim.get_instance_id() != _pending_victim_id:
+		return
+	if _pending_caught and loss > 0.0:
+		caught_cleaver_hits += 1
+		caught_cleaver_damage += loss
+	if _pending_linked and loss > 0.0:
+		linked_cleaver_hits += 1
+		linked_cleaver_damage += loss
+	_pending_victim_id = 0
+	_pending_caught = false
+	_pending_linked = false
 
 func _restore_speed() -> void:
+	_release_followup()
 	for actor in slowed:
 		if is_instance_valid(actor):
 			actor.wave_move_speed_multiplier = slowed[actor]
@@ -140,3 +226,7 @@ func _draw() -> void:
 	else:
 		draw_circle(locked_point, NET_RADIUS, fill)
 		draw_arc(locked_point, NET_RADIUS, 0.0, TAU, 48, line, 2.0, true)
+		if followup_active and is_instance_valid(cleaver) and is_instance_valid(followup_target):
+			# QA evidence of the ACTUAL target, not a painted attack.
+			draw_line(cleaver.position, followup_target.position, line, 2.0, true)
+			draw_arc(followup_target.position, followup_target.body_radius+8.0, 0, TAU, 32, line, 2.0, true)

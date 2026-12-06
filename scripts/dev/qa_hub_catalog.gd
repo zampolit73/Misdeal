@@ -142,14 +142,22 @@ static func entries() -> Array[Dictionary]:
 	]:
 		var path := "res://scenes/dev/combat_diversity_" + str(spec[0]) + ".tscn"
 		rows.append({"id":"diversity10:"+str(spec[0]),"act":spec[1],"group":"БОЙ",
-			"title":str(spec[2])+" · механика QA","scene":path,"prep":"party","isolated":true,
-			"search":"diversity10 combat diversity "+str(spec[0]),
+			"title":str(spec[2])+(" · A · механика QA" if spec[0] == "weavers_yard" else " · механика QA"),"scene":path,"prep":"party","isolated":true,
+			"search":"diversity10 combat diversity "+str(spec[0])+(" diversity11" if spec[0] == "weavers_yard" else ""),
 			"variant_label":"Расстановка врага (QA):",
-			"variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1}],
+			"variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1}] + ([{"label":"III · копейщик прикрывает","value":2},{"label":"IV · прикрытие снизу","value":3}] if spec[0] == "weavers_yard" else []),
 			"desc":"Пробный бой на временном фоне и спрайтах. Расстановка и план — настоящие; F9 — повтор, F10 — хаб. Не входит в кампанию."})
 		used[path] = true
 	var court_fixture: Script = load("res://scripts/dev/court_redirect133_fixture.gd")
 	court_fixture.append_entries(rows)
+	# Preserve both 1.0 baselines. This candidate is easy to compare in F6.
+	var linked_path := "res://scenes/dev/combat_diversity_weavers_linked.tscn"
+	rows.append({"id":"diversity11:weavers_linked","act":"II","group":"БОЙ",
+		"title":"ТКАЦКИЙ ДВОР · B · СЕТЬ И РУБАКА","scene":linked_path,"prep":"party","isolated":true,
+		"search":"diversity11 diversity10 combat diversity weavers_yard",
+		"variant_label":"Расстановка врага (QA):","variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1},{"label":"III · копейщик прикрывает","value":2},{"label":"IV · прикрытие снизу","value":3}],
+		"desc":"Кандидат B: рубака преследует пойманного героя, без дополнительного урона или здоровья. Сравните с механикой QA; временные арты."})
+	used[linked_path] = true
 	# All remaining authored F6 scenes remain reachable, clearly separated from
 	# the current tools so rejected historical art is not presented as live art.
 	var files:=DirAccess.get_files_at("res://scenes/dev")

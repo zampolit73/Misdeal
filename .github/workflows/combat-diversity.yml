@@ -1,4 +1,4 @@
-name: Combat Diversity 1.0 (QA mechanics)
+name: Combat Diversity (QA mechanics)
 on:
   workflow_dispatch:
   push:
@@ -35,6 +35,13 @@ jobs:
           grep -F 'DIVERSITY10_RESULT {"cases":12,"checks":148,"failures":0}' "$RUNNER_TEMP/diversity-cases.log"
           test "$(grep -c '^DIVERSITY10_CASE ' "$RUNNER_TEMP/diversity-cases.log")" = 12
           if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/diversity-cases.log"; then exit 1; fi
+      - name: Matched Weaver's Yard A/B audit
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) timeout 600s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/combat_diversity_linked_audit.gd 2>&1 | tee "$RUNNER_TEMP/diversity-linked.log"
+          grep -F 'DIVERSITY11_RESULT {"cases":64,"checks":963,"failures":0,"pairs":32}' "$RUNNER_TEMP/diversity-linked.log"
+          test "$(grep -c '^DIVERSITY11_CASE ' "$RUNNER_TEMP/diversity-linked.log")" = 64
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/diversity-linked.log"; then exit 1; fi
       - name: QA hub catalog
         run: |
           set -euo pipefail
@@ -44,5 +51,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: combat-diversity-10-logs
+          name: combat-diversity-logs
           path: ${{ runner.temp }}/diversity-*.log
