@@ -8,6 +8,9 @@ on:
       - 'scripts/ci/raw_export_*'
       - 'scripts/ci/raw_pack_probe.gd.txt'
       - 'scripts/ci/audit_raw_export.py'
+      - 'scripts/ci/audit_raw_duplication.py'
+      - 'scripts/ci/compare_trimmed_export.py'
+      - 'scripts/ci/check_packed_runtime_log.py'
       - 'scripts/ci/test_raw_export.py'
       - 'scripts/ci/run_demo_raw_export.sh'
 permissions:
@@ -25,7 +28,7 @@ jobs:
         run: python3 -m unittest discover -s scripts/ci -p 'test_raw_export.py' -v
       - name: Install checksum-verified Godot 4.7.2
         run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
-      - name: Verify actual raw-byte data ZIP and campaign
+      - name: Compare actual internal ZIPs and verify packed campaign
         run: bash scripts/ci/run_demo_raw_export.sh "$RUNNER_TEMP/demo-raw-export"
       - name: Upload text evidence only
         if: always()

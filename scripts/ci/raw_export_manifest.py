@@ -7,6 +7,13 @@ from pathlib import Path, PurePosixPath
 import re
 import subprocess
 
+CONSERVATIVE = "conservative"
+TRIMMED = "trimmed-final-five"
+AUTHORING_PREFIX = "assets/pixel/events/final_five/sources/"
+AUTHORING_REFERENCERS = {
+    "scripts/dev/pack_final_five_assets.gd",
+    "scripts/dev/install_echo_siege_art.ps1",
+}
 SUFFIXES = {".png", ".webp", ".jpg", ".jpeg", ".svg", ".bin"}
 # These families are read through composed filenames, branch manifests, or
 # texture widgets; source trees outside the reviewed families (especially archive and
@@ -96,26 +103,54 @@ def select(root, tree):
                 add(p, "literal in Travel motion manifest " + path)
     return reasons, missing_literals
 
-def generate(root):
+def authoring_exclusion(root, tree, profile):
+    if profile == CONSERVATIVE:
+        return ()
+    if profile != TRIMMED:
+        raise ValueError(f"Unknown internal export profile {profile}")
+    # Fail on new positive references, including obvious composed family paths.
+    # This is a deliberately narrow reviewed namespace, not a general proof of
+    # reachability. Packed event fixtures still exercise actual loaders.
+    for p in tree:
+        if (p in AUTHORING_REFERENCERS or p.startswith(("scripts/ci/", AUTHORING_PREFIX,
+              "assets/source_archive/")) or not p.startswith(("scripts/", "scenes/", "resources/", "assets/", "addons/"))
+              or PurePosixPath(p).suffix.lower() not in (".gd", ".tscn", ".tres", ".json", ".ps1")):
+            continue
+        code = (root / p).read_text(encoding="utf-8").replace("\\", "/").lower()
+        if "final_five/sources/" in code or ("final_five" in code and re.search(r"(?<![a-z0-9_])sources/", code)):
+            raise ValueError(f"New possible runtime authoring-source reference: {p}")
+    return (AUTHORING_PREFIX,)
+
+def generate(root, profile=CONSERVATIVE):
     tree = get_tree(root)
     reasons, unresolved = select(root, tree)
+    exclusions = authoring_exclusion(root, tree, profile)
     records = []
     for path, why in sorted(reasons.items()):
+        if path.startswith(exclusions):
+            continue
         data = original_bytes(root, tree, path)
         records.append({"path": path, "sha256": hashlib.sha256(data).hexdigest(),
                         "bytes": len(data), "git_blob": tree[path][1], "reasons": sorted(why)})
-    return {"schema": "misdeal-internal-raw-art-manifest-v1",
+    result = {"schema": "misdeal-internal-raw-art-manifest-v1",
             "source_revision": subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip(),
             "scope": "Explicit tracked files from reviewed dynamic families and raw-loader literal paths, including retained F6 reference compatibility; conservative diagnostic, not proven minimal or complete live dependency closure. Includes original OGG from the composed Travel audio family. No source_archive/docs entries. Untracked/optional literal references reported separately, never copied.",
             "files": records, "total_bytes": sum(r["bytes"] for r in records),
             "unresolved_literal_paths": {p: sorted(v) for p,v in sorted(unresolved.items())}}
+    if exclusions:
+        result["profile"] = profile
+        result["excluded_authoring_prefixes"] = list(exclusions)
+        result["excluded_tracked_paths"] = sorted(p for p in tree if p.startswith(exclusions))
+        result["scope"] += " Reviewed Final Five offline PNG masters/prompts omitted only in this diagnostic; runtime WebP assets retained."
+    return result
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--profile",choices=(CONSERVATIVE, TRIMMED),default=CONSERVATIVE)
     args=p.parse_args()
-    data=generate(args.root.resolve())
+    data=generate(args.root.resolve(),args.profile)
     args.output.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"Manifest: {len(data['files'])} tracked raw files, {data['total_bytes']} bytes, {len(data['unresolved_literal_paths'])} unresolved literal paths")
 

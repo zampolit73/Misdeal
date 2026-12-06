@@ -5,6 +5,12 @@ root=$(git rev-parse --show-toplevel)
 cd "$root"
 godot=$(realpath "${GODOT:?set GODOT to the tested Godot editor binary}")
 out=${1:?provide an output directory outside the checkout}
+profile=${2:-trimmed-final-five}
+case "$profile" in
+  conservative) preset=scripts/ci/raw_export_presets.cfg ;;
+  trimmed-final-five) preset=scripts/ci/raw_export_presets_trimmed.cfg ;;
+  *) echo "Unknown internal profile: $profile" >&2; exit 2 ;;
+esac
 mkdir -p "$out"
 out=$(realpath "$out")
 case "$out/" in "$root/"*) echo "Output must be outside the project." >&2; exit 2;; esac
@@ -25,8 +31,8 @@ export PYTHONDONTWRITEBYTECODE=1
 export MISDEAL_RAW_EXPORT_MANIFEST="$out/raw-manifest.json"
 git rev-parse HEAD > "$out/revision.txt"
 "$godot" --version > "$out/godot-version.txt"
-python3 scripts/ci/raw_export_manifest.py --root . --output "$MISDEAL_RAW_EXPORT_MANIFEST"
-cp scripts/ci/raw_export_presets.cfg export_presets.cfg
+python3 scripts/ci/raw_export_manifest.py --root . --profile "$profile" --output "$MISDEAL_RAW_EXPORT_MANIFEST"
+cp "$preset" export_presets.cfg
 cp export_presets.cfg "$out/presets.txt"
 cp scripts/ci/raw_export_plugin.gd.txt "$addon/plugin.gd"
 cat > "$addon/plugin.cfg" <<'CFG'
@@ -48,37 +54,58 @@ if s.count(old) != 1:
 p.write_text(s.replace(old, new))
 PY
 cp scripts/ci/raw_pack_probe.gd.txt "$tmp/raw_pack_probe.gd"
-# The only accepted engine errors in campaign logs are the recorded teardown
-# resource-in-use diagnostics; retain them in evidence, never suppress output.
+cp scripts/ci/raw_export_final_five_probe.gd.txt "$tmp/five_probe.gd"
+# The parser accepts only documented exact terminal diagnostics, records them
+# as OPEN, and fails actual runtime errors. Never strip them from the evidence.
 check_parse() {
   if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$1"; then
     echo "Engine parse/script error in $1" >&2; exit 1
   fi
 }
 check_runtime() {
-  check_parse "$1"
-  if grep '^ERROR:' "$1" | grep -Ev '^ERROR: [0-9]+ resources still in use at exit \(run with `--verbose` for details\)\.$'; then
-    echo "Unexpected runtime error in $1" >&2; exit 1
-  fi
+  python3 scripts/ci/check_packed_runtime_log.py --stage "$1" --log "$2" --output "$3"
 }
 XDG_DATA_HOME="$tmp/profile" timeout 300s "$godot" --headless --path . --editor --import --quit > "$out/import.log" 2>&1
 check_parse "$out/import.log"
+run_raw_audit() {
+  local pack=$1 manifest=$2 export_log=$3 prefix=$4
+  (cd "$tmp/empty"; XDG_DATA_HOME="$tmp/${prefix}raw-profile" timeout 120s "$godot" --headless --main-pack "$pack" \
+    --script "$tmp/raw_pack_probe.gd" -- "$manifest") > "$out/${prefix}raw-runtime.log" 2>&1
+  check_runtime raw "$out/${prefix}raw-runtime.log" "$out/${prefix}raw-gate.json"
+  python3 scripts/ci/audit_raw_export.py --root . --pack "$pack" --manifest "$manifest" \
+    --runtime-log "$out/${prefix}raw-runtime.log" --export-log "$export_log" --output "$out/${prefix}raw-audit.json" | tee "$out/${prefix}summary.log"
+  python3 scripts/ci/audit_raw_duplication.py --root . --pack "$pack" --manifest "$manifest" \
+    --audit "$out/${prefix}raw-audit.json" --output "$out/${prefix}duplication.json" | tee "$out/${prefix}duplication-summary.log"
+}
+if [[ "$profile" == trimmed-final-five ]]; then
+  python3 scripts/ci/raw_export_manifest.py --root . --profile conservative --output "$out/conservative-manifest.json"
+  cp scripts/ci/raw_export_presets.cfg export_presets.cfg
+  cp export_presets.cfg "$out/conservative-presets.txt"
+  MISDEAL_RAW_EXPORT_MANIFEST="$out/conservative-manifest.json" XDG_DATA_HOME="$tmp/profile" timeout 300s "$godot" --headless --path . --export-pack RawCandidate "$tmp/Conservative.zip" > "$out/conservative-export.log" 2>&1
+  check_parse "$out/conservative-export.log"
+  run_raw_audit "$tmp/Conservative.zip" "$out/conservative-manifest.json" "$out/conservative-export.log" "conservative-"
+  cp "$preset" export_presets.cfg
+fi
 XDG_DATA_HOME="$tmp/profile" timeout 300s "$godot" --headless --path . --export-pack RawCandidate "$tmp/RawCandidate.zip" > "$out/export.log" 2>&1
 check_parse "$out/export.log"
 test -s "$tmp/RawCandidate.zip"
-(cd "$tmp/empty"; XDG_DATA_HOME="$tmp/raw-profile" timeout 120s "$godot" --headless --main-pack "$tmp/RawCandidate.zip" \
-  --script "$tmp/raw_pack_probe.gd" -- "$MISDEAL_RAW_EXPORT_MANIFEST") > "$out/raw-runtime.log" 2>&1
-check_runtime "$out/raw-runtime.log"
-python3 scripts/ci/audit_raw_export.py --root . --pack "$tmp/RawCandidate.zip" --manifest "$MISDEAL_RAW_EXPORT_MANIFEST" \
-  --runtime-log "$out/raw-runtime.log" --export-log "$out/export.log" --output "$out/raw-audit.json" | tee "$out/summary.log"
+run_raw_audit "$tmp/RawCandidate.zip" "$MISDEAL_RAW_EXPORT_MANIFEST" "$out/export.log" ""
+if [[ "$profile" == trimmed-final-five ]]; then
+  python3 scripts/ci/compare_trimmed_export.py --baseline "$tmp/Conservative.zip" --candidate "$tmp/RawCandidate.zip" \
+    --baseline-manifest "$out/conservative-manifest.json" --candidate-manifest "$MISDEAL_RAW_EXPORT_MANIFEST" \
+    --output "$out/trimmed-comparison.json" | tee "$out/trimmed-comparison.log"
+fi
+(cd "$tmp/empty"; XDG_DATA_HOME="$tmp/five-profile" timeout 120s "$godot" --headless --main-pack "$tmp/RawCandidate.zip" \
+  --script "$tmp/five_probe.gd" -- "$profile") > "$out/final-five-packed.log" 2>&1
+check_runtime final_five "$out/final-five-packed.log" "$out/final-five-gate.json"
 (cd "$tmp/empty"; XDG_DATA_HOME="$tmp/travel-profile" timeout 180s "$godot" --headless --fixed-fps 60 --main-pack "$tmp/RawCandidate.zip" \
   --script res://scripts/dev/act2_travel_batch2_motion_smoke.gd) > "$out/travel-packed.log" 2>&1
-check_runtime "$out/travel-packed.log"
+check_runtime travel "$out/travel-packed.log" "$out/travel-gate.json"
 grep -E '^TRAVEL II motion: ([1-9][0-9]*)/\1 checks; 0 failures; [1-9][0-9]* cases$' "$out/travel-packed.log"
 # Real Act I victory, then resume that precise persisted campaign in Act II.
 (cd "$tmp/empty"; XDG_DATA_HOME="$tmp/campaign-profile" timeout 240s "$godot" --headless --fixed-fps 60 --main-pack "$tmp/RawCandidate.zip" \
   --script res://scripts/dev/act1_control_run.gd -- ranger 29002 baseline assault) > "$out/act1-packed.log" 2>&1
-check_runtime "$out/act1-packed.log"
+check_runtime act1 "$out/act1-packed.log" "$out/act1-gate.json"
 python3 - "$out/act1-packed.log" <<'PY'
 import json, sys
 from pathlib import Path
@@ -90,6 +117,6 @@ print("Packed Act I: actual terminal victory", summary["battles"], summary["wins
 PY
 (cd "$tmp/empty"; XDG_DATA_HOME="$tmp/campaign-profile" timeout 240s "$godot" --headless --fixed-fps 60 --main-pack "$tmp/RawCandidate.zip" \
   --script res://scripts/dev/act2_campaign_natural_smoke.gd -- 713) > "$out/act2-packed.log" 2>&1
-check_runtime "$out/act2-packed.log"
+check_runtime act2 "$out/act2-packed.log" "$out/act2-gate.json"
 grep -E '^ACT II natural campaign: ([1-9][0-9]*)/\1 checks; 0 failures$' "$out/act2-packed.log"
 # No packs leave tmp. Only text evidence is uploaded.

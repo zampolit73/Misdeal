@@ -1,0 +1,67 @@
+extends SceneTree
+## Isolated mounted-pack fixture: actual catalog and actual Act I choice scenes.
+const EVENTS := preload("res://scripts/event/final_five_events.gd")
+const CATALOG := preload("res://scripts/ui/card_art_catalog.gd")
+const BASE := "res://assets/pixel/events/final_five/"
+var checks := 0
+var failures := 0
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _check(ok: bool, label: String) -> void:
+	checks += 1
+	if not ok:
+		failures += 1
+		push_error("FINAL_FIVE_PACK: " + label)
+
+func _dimensions(texture: Texture2D, expected: Vector2i) -> bool:
+	return texture != null and Vector2i(texture.get_width(), texture.get_height()) == expected
+
+func _raw(path: String, expected: Vector2i) -> void:
+	var image := Image.new()
+	var status := image.load_webp_from_buffer(FileAccess.get_file_as_bytes(path))
+	_check(status == OK and image.get_size() == expected, path)
+
+func _run() -> void:
+	var state: Node = root.get_node("RunState")
+	# Source masters are authoring-only; never mounted in the trimmed pack.
+	var profile := OS.get_cmdline_user_args()
+	if profile.size() != 1 or profile[0] not in ["conservative", "trimmed-final-five"]:
+		quit(2)
+		return
+	if profile[0] == "trimmed-final-five":
+		# Check every omitted source via the packed tree's actual source path rules.
+		var args := [
+			"sources/banner_seamstress/option_1.png",
+			"sources/echo_siege_approved/banner_seamstress/approved_source.png",
+			"sources/event_choice_v1/banner_seamstress/source.png",
+			"sources/choice_actions_v1/banner_seamstress/bandages.png",
+		]
+		for path: String in args:
+			_check(not FileAccess.file_exists(BASE + path) and not ResourceLoader.exists(BASE + path), "authoring file absent: " + path)
+	for id: String in EVENTS.IDS:
+		var prefix := BASE + id + "/"
+		_raw(prefix + "card.webp", Vector2i(448, 274))
+		_raw(prefix + "event.webp", Vector2i(448, 274))
+		_raw(prefix + "backdrop.webp", Vector2i(1280, 720))
+		for entry: Array in EVENTS.CHOICES[id]:
+			_raw(prefix + "choices/" + str(entry[0]) + ".webp", Vector2i(448, 274))
+		_check(_dimensions(CATALOG.get_run_card_texture(id), Vector2i(448, 274)), id + " real card catalog")
+		state.reset_run()
+		state.choose_protagonist("knight")
+		state.gold = 50
+		state.active_card_id = id
+		state.cards_resolved = state.get_card(id).tier * 4
+		var pack := load("res://scenes/event/act_choice.tscn") as PackedScene
+		var scene := pack.instantiate()
+		root.add_child(scene)
+		await process_frame
+		_check(_dimensions(scene.get_node("FeatureSceneArt").texture, Vector2i(1280, 720)), id + " actual backdrop")
+		for name: String in ["A", "B", "C"]:
+			var texture: Texture2D = scene.get_node("Panel/Choices/Choice" + name + "/ChoiceArt").texture
+			_check(_dimensions(texture, Vector2i(448, 274)), id + " actual choice " + name)
+		scene.queue_free()
+		await process_frame
+	print("FINAL_FIVE_PACK_RESULT ", checks, " ", checks - failures, " ", failures)
+	quit(0 if failures == 0 else 1)

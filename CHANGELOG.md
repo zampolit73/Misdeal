@@ -1,5 +1,11 @@
 # Misdeal — changelog
 
+## Demo readiness 14.0 — measured offline-source trim · 2026-12-06
+
+- Verify failed 13.9 CI artifact and successful Smart QA; exact post-terminal resource warning format misclassified. Add strict terminal log parser preserving OPEN teardown findings, with genuine unexpected errors fatal.
+- Measure actual original/import pairing and SHA-identical ZIP members; prove narrow Final Five authoring namespace omission, C→D saves 179.5 MB (16.23%), retains 5836 common SHA-exact members plus semantically validated UID/class caches. Retain all original inputs in Git.
+- Mounted D 967/967 raw, 378/378 text, 15/15 OGG, actual Final Five 59/59, Travel II 7588/7588, Ranger I four natural victories and saved II 126/126 to City. Add paired internal CI and eight unit tests. No source media/gameplay/approval/license change, no release package.
+
 ## Demo readiness 13.9 — packed raw-media recovery · 2026-12-06
 
 - Verify actual prior CI artifact and Smart QA. Retain exact tracked media through a temporary manifest-driven export plugin: 1007 original binary files, 380 text files; CRC and isolated FileAccess SHA pass. Restore 15 original OGG after the image-only campaign exposed four missing raw audio paths. Candidate C 1.106 GB / 5,960 entries, 9.3% smaller than A, not minimal.

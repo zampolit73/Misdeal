@@ -7,7 +7,7 @@ from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 
 from audit_export_footprint import EXCLUDE, RAW_SUFFIX, archive_inventory, sha256
-from raw_export_manifest import eligible, generate, get_tree, original_bytes
+from raw_export_manifest import CONSERVATIVE, TRIMMED, eligible, generate, get_tree, original_bytes
 
 EXCLUDED = EXCLUDE + ("addons/misdeal_raw_export_probe/",)
 IMAGES = {
@@ -45,11 +45,12 @@ def verify_runtime(log, expected):
         raise ValueError("Raw or imported OGG stream failed")
     return images, audio
 
-def verify_archive(pack, expected, raw_text):
+def verify_archive(pack, expected, raw_text, extra_excluded=()):
     inventory = archive_inventory(pack)
     names = set(inventory["members"])
-    leaks = sorted(p for p in set(inventory["sources"]) | names if p.startswith(EXCLUDED))
-    if leaks or any(inventory["groups"].get(x.rstrip("/"), {}).get("members") for x in EXCLUDED):
+    excluded = EXCLUDED + tuple(extra_excluded)
+    leaks = sorted(p for p in set(inventory["sources"]) | names if p.startswith(excluded))
+    if leaks or any(inventory["groups"].get(x.rstrip("/"), {}).get("members") for x in excluded):
         raise ValueError(f"Excluded content leaked: {leaks[:10]}")
     with ZipFile(pack) as z:
         for p, row in {**expected, **raw_text}.items():
@@ -62,7 +63,8 @@ def verify_archive(pack, expected, raw_text):
 
 def audit(root, pack, manifest, runtime_log, export_log):
     data = json.loads(manifest.read_text(encoding="utf-8"))
-    if data != generate(root):
+    profile = data.get("profile", CONSERVATIVE)
+    if profile not in (CONSERVATIVE, TRIMMED) or data != generate(root, profile):
         raise ValueError("Manifest differs from fresh tracked source inventory")
     expected = {r["path"]: r for r in data["files"]}
     if len(expected) != len(data["files"]) or not expected or any(not eligible(p) for p in expected):
@@ -74,13 +76,14 @@ def audit(root, pack, manifest, runtime_log, export_log):
     if [l for l in log.splitlines() if l.startswith("RAW_EXPORT_COMPLETE ")] != [marker] or "RAW_EXPORT:" in log:
         raise ValueError("Exporter did not complete exact raw copy")
     tree = get_tree(root)
+    extra_excluded = tuple(data.get("excluded_authoring_prefixes", []))
     raw_text = {}
     for p in sorted(tree):
-        if (p.startswith(("assets/", "resources/")) and not p.startswith(EXCLUDE)
+        if (p.startswith(("assets/", "resources/")) and not p.startswith(EXCLUDE + extra_excluded)
                 and PurePosixPath(p).suffix in RAW_SUFFIX):
             content = original_bytes(root, tree, p)
             raw_text[p] = {"bytes": len(content), "sha256": hashlib.sha256(content).hexdigest()}
-    result = verify_archive(pack, expected, raw_text)
+    result = verify_archive(pack, expected, raw_text, extra_excluded)
     images, audio = verify_runtime(runtime_log.read_text(encoding="utf-8"), expected)
     return {
         "schema": "misdeal-internal-raw-export-audit-v1", "source_revision": data["source_revision"],
@@ -90,6 +93,7 @@ def audit(root, pack, manifest, runtime_log, export_log):
         "runtime_images": images, "runtime_audio": audio, "exclusion_leaks": 0,
         "unresolved_literal_paths": data["unresolved_literal_paths"],
         "scope": "Conservative internal data ZIP diagnostic; not a complete dependency closure, executable, rights clearance, or release authorization.",
+        "profile": profile, "excluded_authoring_prefixes": list(extra_excluded),
         "pass": True,
     }
 
