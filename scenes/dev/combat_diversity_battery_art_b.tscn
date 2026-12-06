@@ -9,3 +9,4 @@ script = ExtResource("2")
 pilot_id = "last_battery"
 preview_texture = ExtResource("3")
 preview_label = "B"
+preview_selected = true

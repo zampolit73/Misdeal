@@ -168,15 +168,15 @@ static func entries() -> Array[Dictionary]:
 			"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
 			"desc":"Одинаковые противники и характеристики; сравните обычный удар и секторный замах. Арт временный, бой не входит в кампанию."})
 		used[path] = true
-	# Original, unselected Battery art alternatives. Same real F6 mechanics.
-	for spec in [["a","A · Открытый бастион"],["b","B · Артиллерийская галерея"],["c","C · Батарея у пролома"]]:
+	# Owner-selected B first; retain A/C and temporary baseline for reversible F6 comparison.
+	for spec in [["b","B · Артиллерийская галерея · ВЫБРАНО"],["a","A · Открытый бастион"],["c","C · Батарея у пролома"]]:
 		var path := "res://scenes/dev/combat_diversity_battery_art_" + str(spec[0]) + ".tscn"
 		rows.append({"id":"diversity13:battery_"+str(spec[0]),"act":"I","group":"БОЙ",
 			"title":"ПОСЛЕДНЯЯ БАТАРЕЯ · "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
 			"search":"diversity13 combat diversity last_battery",
 			"variant_label":"Расстановка врага (QA):",
 			"variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1}],
-			"desc":"Оригинальный кандидат арены: настоящий бой с баллистой, без изменения механики. Статический фон; выбор не утверждён. F9 — повтор, F10 — хаб."})
+			"desc":("Выбранное оформление B. " if spec[0] == "b" else "Альтернативное оформление для сравнения. ")+"Настоящий бой с баллистой, статический фон, только QA. F9 — повтор, F10 — хаб."})
 		used[path] = true
 	# All remaining authored F6 scenes remain reachable, clearly separated from
 	# the current tools so rejected historical art is not presented as live art.

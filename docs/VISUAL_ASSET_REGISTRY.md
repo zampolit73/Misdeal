@@ -1,6 +1,6 @@
 ## Last Battery arena A/B/C · Combat Diversity 1.3 (6 December 2026)
 
-Three original unselected project-reference generated 1280×720 lossless WebP candidate plates in `assets/pixel/battle/arenas/qa_combat_diversity_battery/` plus pixel-identical lossless 1672×941 masters outside Godot import. [Source receipts, exact prompts, crop and hashes](../assets/source_archive/combat_diversity_battery_art/README.md), registry `combat-diversity-13-battery-art`. Isolated F6-only; no production art replacement, native review or owner approval. No external source intake; release rights gate open.
+Three original project-reference generated 1280×720 lossless WebP candidate plates in `assets/pixel/battle/arenas/qa_combat_diversity_battery/` plus pixel-identical lossless 1672×941 masters outside Godot import. [Source receipts, exact prompts, crop and hashes](../assets/source_archive/combat_diversity_battery_art/README.md), registry `combat-diversity-13-battery-art`. Owner selected B (Artillery Gallery) on 2026-12-06; A/C remain QA alternatives. Exact selected plate preserved, F6-only; no production art replacement or native review. No external source intake; release rights gate open.
 
 ## Relic expansion V1 (3 December 2026)
 

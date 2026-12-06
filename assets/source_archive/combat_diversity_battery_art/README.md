@@ -1,12 +1,12 @@
 # Last Battery — original arena alternatives (Combat Diversity 1.3)
 
-2026-12-06. QA only. **No selected plate, no production use.** Three separately generated original compositions, using only established Misdeal art references:
+2026-12-06. QA only. **Owner selected B (Artillery Gallery) on 2026-12-06; no production use.** Three separately generated original compositions, using only established Misdeal art references:
 - `assets/pixel/battle/arenas/approved_d283/firing_square.webp` (Git blob `a6b279e57d784033f015a5a729806bb3c045d306`)
 - `assets/pixel/battle/arenas/arena_redraw_v2/grave_crossfire.webp` (Git blob `1ba31e44e5f218d43336a8cd69d66f5392c7f08f`)
 
-A: exposed bastion and cold mountain valley. B: roofed stone artillery gallery with open arches; recommendation for contrasting silhouette. C: damaged parapet, siege debris and a breach. Distinct compositions, same floor and established muted painterly palette; no new active weapon or actor baked into the fight. The crew and sentries use the existing temporary sprites. No card art created or accepted.
+A: exposed bastion and cold mountain valley. B: roofed stone artillery gallery with open arches; owner-selected exact plate for contrasting silhouette. C: damaged parapet, siege debris and a breach. Distinct compositions, same floor and established muted painterly palette; no new active weapon or actor baked into the fight. The crew and sentries use the existing temporary sprites. No card art created or accepted.
 
-Each 1672×941 original generated PNG was preserved pixel-identically as a lossless RGB WebP master. The original PNG file and decoded RGB pixel hashes are in the receipt below. Each runtime review WebP is a technical crop (84,95,1588,941), 1504×846 → 1280×720 with Lanczos resampling, lossless export. No painted/AI inpainting changes after generation. Masters stored outside Godot import via .gdignore. The actual runtime references are in the three isolated F6 launch scenes. Development provenance only; release clearance, tool/legacy source rights and human selection remain open.
+Each 1672×941 original generated PNG was preserved pixel-identically as a lossless RGB WebP master. The original PNG file and decoded RGB pixel hashes are in the receipt below. Each runtime review WebP is a technical crop (84,95,1588,941), 1504×846 → 1280×720 with Lanczos resampling, lossless export. No painted/AI inpainting changes after generation. Masters stored outside Godot import via .gdignore. The actual runtime references are in the three isolated F6 launch scenes. Development provenance only; release clearance and tool/legacy source rights remain open. Owner B selection is recorded; native review is still pending.
 
 ## Generation prompts
 

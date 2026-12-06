@@ -1,6 +1,6 @@
 # Misdeal — active decision register
 
-**Combat Diversity 1.3 scoped visual gate (2026-12-06):** [Battery arena A/B/C](COMBAT_DIVERSITY_1_3.md). Original art candidates reuse identical real combat and are static QA-only plates without inherited living-arena masks. Exact mechanical equivalence does not establish native readability, balance or owner selection. Preserve temporary baseline and lossless source receipts; D168 owner choice precedes any production replacement.
+**Combat Diversity 1.3 scoped visual gate (2026-12-06):** [Battery arena A/B/C](COMBAT_DIVERSITY_1_3.md). Original art candidates reuse identical real combat and are static QA-only plates without inherited living-arena masks. Owner selected exact B Artillery Gallery (2026-12-06). B is the working QA plate; A/C and the temporary mechanics baseline remain reversible. Exact mechanical equivalence and art choice do not establish native readability or balance. Preserve lossless source receipts; no campaign replacement until remaining gates pass.
 
 **Combat Diversity 1.2 scoped candidate (2026-12-06):** [Cursed Armory](COMBAT_DIVERSITY_1_2.md). Armor special replaces, not supplements, ordinary melee; locked actual floor polygon governs hits, warning/recovery anchor source, previous vulnerability multiplier restored, actual pet is a valid occupant. No campaign promotion or art approval from functional test; 4 observed natural multi-occupant hits, all wins and composite opener balance unresolved. Keep same-act stand-ins QA-only.
 

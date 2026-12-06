@@ -2,6 +2,7 @@ extends "res://scripts/dev/combat_diversity_pilot_battle.gd"
 ## Review-only artwork. Keep the same encounter, planner and ballista controller.
 @export var preview_texture: Texture2D
 @export var preview_label := ""
+@export var preview_selected := false
 
 func _ready() -> void:
 	super._ready()
@@ -17,4 +18,4 @@ func _ready() -> void:
 
 func _finish_battle(player_won: bool) -> void:
 	super._finish_battle(player_won)
-	result_subtitle.text = "QA: арена " + preview_label + " · выбор оформления открыт."
+	result_subtitle.text = "QA: арена " + preview_label + (" · оформление выбрано." if preview_selected else " · вариант для сравнения.")

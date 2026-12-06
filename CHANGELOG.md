@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Combat Diversity 1.3 · B selection — 2026-12-06
+
+- Owner selected B Artillery Gallery; mark exact selected QA scene and result, preserve A/C, original temporary baseline and all lossless assets. No combat or campaign changes.
+- Confirm original 1.3 main Combat Diversity, Godot smoke and Court/F6 CI successes. Development license inventory 775/775, zero errors; strict distribution remains blocked by ten previously documented findings. Native and balance review still open.
+
 ## Combat Diversity 1.3 — Last Battery arena art · 2026-12-06
 
 - Three original unselected QA plates, normalized lossless runtime exports plus preserved source masters and exact prompts/hash registry. F6 `diversity13` contains A/B/C and unchanged temporary baseline; same two formations, actual ballista planner and hazard, remove inherited masks in candidates.
