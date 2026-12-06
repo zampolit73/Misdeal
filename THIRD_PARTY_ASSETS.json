@@ -2724,6 +2724,28 @@
       "files": {
         "shaders/travel_faceless_card_composite_qa.gdshader": "a83af5ef4c250b10ff66824e9f0fe8e6bd5d2599244a3f7ad77ff1049943c2e9"
       }
+    },
+    {
+      "id": "combat-diversity-13-battery-art",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and technical crop export",
+      "revision": "2026-12-06 Combat Diversity 1.3 A/B/C unselected original arena candidates",
+      "obtained_on": "2026-12-06",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/combat_diversity_battery_art/README.md",
+      "rights_review": "Development-use provenance: only the two exact existing Misdeal plates supplied as project style references, original generated independent compositions and lossless source/crop receipts. No external asset intake, native or owner selection. Commercial release and upstream project/tool rights remain open.",
+      "files": {
+        "assets/source_archive/combat_diversity_battery_art/a_master.webp": "b551ff499e4f16e1d895285cba0a23ac50da6bb783fd1d2c4b7193a1ea60c583",
+        "assets/pixel/battle/arenas/qa_combat_diversity_battery/a.webp": "cdcd4b6f5563761e824be2ebc1e893571992c0e43904ed9a591e8a6c8749b0fc",
+        "assets/source_archive/combat_diversity_battery_art/b_master.webp": "19cfd7c81dce2674328ba410f85a430a78ef327a35b28fefa6ffae7a022099d5",
+        "assets/pixel/battle/arenas/qa_combat_diversity_battery/b.webp": "94830051b3da8879ad19a86c5045d92d749127c0ae99d784cb1c8c57a85f1381",
+        "assets/source_archive/combat_diversity_battery_art/c_master.webp": "a4422336fb38f0caaf7f5cb2dbb522b6e3ba9b92654cb47980da8687fa9601de",
+        "assets/pixel/battle/arenas/qa_combat_diversity_battery/c.webp": "6f80e9906c401c816693f27de12efe25d5a1f3a447e5bdb9a650f78aa82c5650",
+        "assets/source_archive/combat_diversity_battery_art/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
     }
   ],
   "release": {

@@ -143,7 +143,7 @@ static func entries() -> Array[Dictionary]:
 		var path := "res://scenes/dev/combat_diversity_" + str(spec[0]) + ".tscn"
 		rows.append({"id":"diversity10:"+str(spec[0]),"act":spec[1],"group":"БОЙ",
 			"title":str(spec[2])+(" · A · механика QA" if spec[0] == "weavers_yard" else " · механика QA"),"scene":path,"prep":"party","isolated":true,
-			"search":"diversity10 combat diversity "+str(spec[0])+(" diversity11" if spec[0] == "weavers_yard" else ""),
+			"search":"diversity10 combat diversity "+str(spec[0])+(" diversity11" if spec[0] == "weavers_yard" else " diversity13"),
 			"variant_label":"Расстановка врага (QA):",
 			"variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1}] + ([{"label":"III · копейщик прикрывает","value":2},{"label":"IV · прикрытие снизу","value":3}] if spec[0] == "weavers_yard" else []),
 			"desc":"Пробный бой на временном фоне и спрайтах. Расстановка и план — настоящие; F9 — повтор, F10 — хаб. Не входит в кампанию."})
@@ -167,6 +167,16 @@ static func entries() -> Array[Dictionary]:
 			"variant_label":"Расстановка врага (QA):",
 			"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
 			"desc":"Одинаковые противники и характеристики; сравните обычный удар и секторный замах. Арт временный, бой не входит в кампанию."})
+		used[path] = true
+	# Original, unselected Battery art alternatives. Same real F6 mechanics.
+	for spec in [["a","A · Открытый бастион"],["b","B · Артиллерийская галерея"],["c","C · Батарея у пролома"]]:
+		var path := "res://scenes/dev/combat_diversity_battery_art_" + str(spec[0]) + ".tscn"
+		rows.append({"id":"diversity13:battery_"+str(spec[0]),"act":"I","group":"БОЙ",
+			"title":"ПОСЛЕДНЯЯ БАТАРЕЯ · "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
+			"search":"diversity13 combat diversity last_battery",
+			"variant_label":"Расстановка врага (QA):",
+			"variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1}],
+			"desc":"Оригинальный кандидат арены: настоящий бой с баллистой, без изменения механики. Статический фон; выбор не утверждён. F9 — повтор, F10 — хаб."})
 		used[path] = true
 	# All remaining authored F6 scenes remain reachable, clearly separated from
 	# the current tools so rejected historical art is not presented as live art.

@@ -1,0 +1,1533 @@
+{
+  "base_commit": "f508425bfc468be4a4d59ea1f4ca4b75ebfacb36",
+  "godot": "4.7.2",
+  "scope": "local relevant-source snapshot, not fresh full checkout; fixed fps 60, seed 713; actual isolated QA session",
+  "result": {
+    "cases": 8,
+    "checks": 84,
+    "failures": 0,
+    "matched": 6
+  },
+  "rows": [
+    {
+      "formation": 0,
+      "mechanical": {
+        "bounds": [
+          90,
+          279,
+          1080,
+          163
+        ],
+        "cancellations": 0,
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 109.6,
+            "interval": 0.9,
+            "max_hp": 180,
+            "position": [
+              1070.4267578125,
+              377.471466064453
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 51.9,
+            "interval": 0.72,
+            "max_hp": 108,
+            "position": [
+              942.441467285156,
+              376.00341796875
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 0,
+            "interval": 1.25,
+            "max_hp": 96,
+            "position": [
+              591.822448730469,
+              398.600006103516
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 11,
+            "hp": 0,
+            "interval": 1.1,
+            "max_hp": 75,
+            "position": [
+              1148,
+              381.545562744141
+            ],
+            "range": 230,
+            "role": "bone_archer",
+            "speed": 82,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 0,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              653.350830078125,
+              346.632934570312
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 0,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              655.738342285156,
+              398.547973632812
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          }
+        ],
+        "hits": 6,
+        "resolves": 3,
+        "seconds": 12.6666666666669,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180,
+            "interval": 0.9,
+            "max_hp": 180,
+            "position": [
+              185,
+              334.399993896484
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "position": [
+              335,
+              365
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96,
+            "interval": 1.25,
+            "max_hp": 96,
+            "position": [
+              490,
+              397.399993896484
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 11,
+            "hp": 75,
+            "interval": 1.1,
+            "max_hp": 75,
+            "position": [
+              1080,
+              351.320007324219
+            ],
+            "range": 230,
+            "role": "bone_archer",
+            "speed": 82,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 105,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              855,
+              323.600006103516
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 105,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              865,
+              399.200012207031
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          }
+        ],
+        "warnings": 3,
+        "win": true
+      },
+      "variant": "base"
+    },
+    {
+      "formation": 0,
+      "mechanical": {
+        "bounds": [
+          90,
+          279,
+          1080,
+          163
+        ],
+        "cancellations": 0,
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 109.6,
+            "interval": 0.9,
+            "max_hp": 180,
+            "position": [
+              1070.4267578125,
+              377.471466064453
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 51.9,
+            "interval": 0.72,
+            "max_hp": 108,
+            "position": [
+              942.441467285156,
+              376.00341796875
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 0,
+            "interval": 1.25,
+            "max_hp": 96,
+            "position": [
+              591.822448730469,
+              398.600006103516
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 11,
+            "hp": 0,
+            "interval": 1.1,
+            "max_hp": 75,
+            "position": [
+              1148,
+              381.545562744141
+            ],
+            "range": 230,
+            "role": "bone_archer",
+            "speed": 82,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 0,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              653.350830078125,
+              346.632934570312
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 0,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              655.738342285156,
+              398.547973632812
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          }
+        ],
+        "hits": 6,
+        "resolves": 3,
+        "seconds": 12.6666666666669,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180,
+            "interval": 0.9,
+            "max_hp": 180,
+            "position": [
+              185,
+              334.399993896484
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "position": [
+              335,
+              365
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96,
+            "interval": 1.25,
+            "max_hp": 96,
+            "position": [
+              490,
+              397.399993896484
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 11,
+            "hp": 75,
+            "interval": 1.1,
+            "max_hp": 75,
+            "position": [
+              1080,
+              351.320007324219
+            ],
+            "range": 230,
+            "role": "bone_archer",
+            "speed": 82,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 105,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              855,
+              323.600006103516
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 105,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              865,
+              399.200012207031
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          }
+        ],
+        "warnings": 3,
+        "win": true
+      },
+      "variant": "a"
+    },
+    {
+      "formation": 0,
+      "mechanical": {
+        "bounds": [
+          90,
+          279,
+          1080,
+          163
+        ],
+        "cancellations": 0,
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 109.6,
+            "interval": 0.9,
+            "max_hp": 180,
+            "position": [
+              1070.4267578125,
+              377.471466064453
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 51.9,
+            "interval": 0.72,
+            "max_hp": 108,
+            "position": [
+              942.441467285156,
+              376.00341796875
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 0,
+            "interval": 1.25,
+            "max_hp": 96,
+            "position": [
+              591.822448730469,
+              398.600006103516
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 11,
+            "hp": 0,
+            "interval": 1.1,
+            "max_hp": 75,
+            "position": [
+              1148,
+              381.545562744141
+            ],
+            "range": 230,
+            "role": "bone_archer",
+            "speed": 82,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 0,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              653.350830078125,
+              346.632934570312
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 0,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              655.738342285156,
+              398.547973632812
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          }
+        ],
+        "hits": 6,
+        "resolves": 3,
+        "seconds": 12.6666666666669,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180,
+            "interval": 0.9,
+            "max_hp": 180,
+            "position": [
+              185,
+              334.399993896484
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "position": [
+              335,
+              365
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96,
+            "interval": 1.25,
+            "max_hp": 96,
+            "position": [
+              490,
+              397.399993896484
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 11,
+            "hp": 75,
+            "interval": 1.1,
+            "max_hp": 75,
+            "position": [
+              1080,
+              351.320007324219
+            ],
+            "range": 230,
+            "role": "bone_archer",
+            "speed": 82,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 105,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              855,
+              323.600006103516
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 105,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              865,
+              399.200012207031
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          }
+        ],
+        "warnings": 3,
+        "win": true
+      },
+      "variant": "b"
+    },
+    {
+      "formation": 0,
+      "mechanical": {
+        "bounds": [
+          90,
+          279,
+          1080,
+          163
+        ],
+        "cancellations": 0,
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 109.6,
+            "interval": 0.9,
+            "max_hp": 180,
+            "position": [
+              1070.4267578125,
+              377.471466064453
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 51.9,
+            "interval": 0.72,
+            "max_hp": 108,
+            "position": [
+              942.441467285156,
+              376.00341796875
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 0,
+            "interval": 1.25,
+            "max_hp": 96,
+            "position": [
+              591.822448730469,
+              398.600006103516
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 11,
+            "hp": 0,
+            "interval": 1.1,
+            "max_hp": 75,
+            "position": [
+              1148,
+              381.545562744141
+            ],
+            "range": 230,
+            "role": "bone_archer",
+            "speed": 82,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 0,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              653.350830078125,
+              346.632934570312
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 0,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              655.738342285156,
+              398.547973632812
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          }
+        ],
+        "hits": 6,
+        "resolves": 3,
+        "seconds": 12.6666666666669,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180,
+            "interval": 0.9,
+            "max_hp": 180,
+            "position": [
+              185,
+              334.399993896484
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "position": [
+              335,
+              365
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96,
+            "interval": 1.25,
+            "max_hp": 96,
+            "position": [
+              490,
+              397.399993896484
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 11,
+            "hp": 75,
+            "interval": 1.1,
+            "max_hp": 75,
+            "position": [
+              1080,
+              351.320007324219
+            ],
+            "range": 230,
+            "role": "bone_archer",
+            "speed": 82,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 105,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              855,
+              323.600006103516
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 105,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              865,
+              399.200012207031
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          }
+        ],
+        "warnings": 3,
+        "win": true
+      },
+      "variant": "c"
+    },
+    {
+      "formation": 1,
+      "mechanical": {
+        "bounds": [
+          90,
+          279,
+          1080,
+          163
+        ],
+        "cancellations": 0,
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 120.6,
+            "interval": 0.9,
+            "max_hp": 180,
+            "position": [
+              1071.06188964844,
+              416.481781005859
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 70.6,
+            "interval": 0.72,
+            "max_hp": 108,
+            "position": [
+              941.142395019531,
+              410.403076171875
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 0,
+            "interval": 1.25,
+            "max_hp": 96,
+            "position": [
+              600.000915527344,
+              395.571960449219
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 11,
+            "hp": 0,
+            "interval": 1.1,
+            "max_hp": 75,
+            "position": [
+              1147.5263671875,
+              420
+            ],
+            "range": 230,
+            "role": "bone_archer",
+            "speed": 82,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 0,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              646.276000976562,
+              403.477355957031
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 0,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              658.445373535156,
+              357.679595947266
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          }
+        ],
+        "hits": 5,
+        "resolves": 3,
+        "seconds": 12.6000000000002,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180,
+            "interval": 0.9,
+            "max_hp": 180,
+            "position": [
+              185,
+              334.399993896484
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "position": [
+              335,
+              365
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96,
+            "interval": 1.25,
+            "max_hp": 96,
+            "position": [
+              490,
+              397.399993896484
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 11,
+            "hp": 75,
+            "interval": 1.1,
+            "max_hp": 75,
+            "position": [
+              1080,
+              390.920013427734
+            ],
+            "range": 230,
+            "role": "bone_archer",
+            "speed": 82,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 105,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              875,
+              352.399993896484
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 105,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              900,
+              321.799987792969
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          }
+        ],
+        "warnings": 3,
+        "win": true
+      },
+      "variant": "base"
+    },
+    {
+      "formation": 1,
+      "mechanical": {
+        "bounds": [
+          90,
+          279,
+          1080,
+          163
+        ],
+        "cancellations": 0,
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 120.6,
+            "interval": 0.9,
+            "max_hp": 180,
+            "position": [
+              1071.06188964844,
+              416.481781005859
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 70.6,
+            "interval": 0.72,
+            "max_hp": 108,
+            "position": [
+              941.142395019531,
+              410.403076171875
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 0,
+            "interval": 1.25,
+            "max_hp": 96,
+            "position": [
+              600.000915527344,
+              395.571960449219
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 11,
+            "hp": 0,
+            "interval": 1.1,
+            "max_hp": 75,
+            "position": [
+              1147.5263671875,
+              420
+            ],
+            "range": 230,
+            "role": "bone_archer",
+            "speed": 82,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 0,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              646.276000976562,
+              403.477355957031
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 0,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              658.445373535156,
+              357.679595947266
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          }
+        ],
+        "hits": 5,
+        "resolves": 3,
+        "seconds": 12.6000000000002,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180,
+            "interval": 0.9,
+            "max_hp": 180,
+            "position": [
+              185,
+              334.399993896484
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "position": [
+              335,
+              365
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96,
+            "interval": 1.25,
+            "max_hp": 96,
+            "position": [
+              490,
+              397.399993896484
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 11,
+            "hp": 75,
+            "interval": 1.1,
+            "max_hp": 75,
+            "position": [
+              1080,
+              390.920013427734
+            ],
+            "range": 230,
+            "role": "bone_archer",
+            "speed": 82,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 105,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              875,
+              352.399993896484
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 105,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              900,
+              321.799987792969
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          }
+        ],
+        "warnings": 3,
+        "win": true
+      },
+      "variant": "a"
+    },
+    {
+      "formation": 1,
+      "mechanical": {
+        "bounds": [
+          90,
+          279,
+          1080,
+          163
+        ],
+        "cancellations": 0,
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 120.6,
+            "interval": 0.9,
+            "max_hp": 180,
+            "position": [
+              1071.06188964844,
+              416.481781005859
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 70.6,
+            "interval": 0.72,
+            "max_hp": 108,
+            "position": [
+              941.142395019531,
+              410.403076171875
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 0,
+            "interval": 1.25,
+            "max_hp": 96,
+            "position": [
+              600.000915527344,
+              395.571960449219
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 11,
+            "hp": 0,
+            "interval": 1.1,
+            "max_hp": 75,
+            "position": [
+              1147.5263671875,
+              420
+            ],
+            "range": 230,
+            "role": "bone_archer",
+            "speed": 82,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 0,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              646.276000976562,
+              403.477355957031
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 0,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              658.445373535156,
+              357.679595947266
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          }
+        ],
+        "hits": 5,
+        "resolves": 3,
+        "seconds": 12.6000000000002,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180,
+            "interval": 0.9,
+            "max_hp": 180,
+            "position": [
+              185,
+              334.399993896484
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "position": [
+              335,
+              365
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96,
+            "interval": 1.25,
+            "max_hp": 96,
+            "position": [
+              490,
+              397.399993896484
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 11,
+            "hp": 75,
+            "interval": 1.1,
+            "max_hp": 75,
+            "position": [
+              1080,
+              390.920013427734
+            ],
+            "range": 230,
+            "role": "bone_archer",
+            "speed": 82,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 105,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              875,
+              352.399993896484
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 105,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              900,
+              321.799987792969
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          }
+        ],
+        "warnings": 3,
+        "win": true
+      },
+      "variant": "b"
+    },
+    {
+      "formation": 1,
+      "mechanical": {
+        "bounds": [
+          90,
+          279,
+          1080,
+          163
+        ],
+        "cancellations": 0,
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 120.6,
+            "interval": 0.9,
+            "max_hp": 180,
+            "position": [
+              1071.06188964844,
+              416.481781005859
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 70.6,
+            "interval": 0.72,
+            "max_hp": 108,
+            "position": [
+              941.142395019531,
+              410.403076171875
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 0,
+            "interval": 1.25,
+            "max_hp": 96,
+            "position": [
+              600.000915527344,
+              395.571960449219
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 11,
+            "hp": 0,
+            "interval": 1.1,
+            "max_hp": 75,
+            "position": [
+              1147.5263671875,
+              420
+            ],
+            "range": 230,
+            "role": "bone_archer",
+            "speed": 82,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 0,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              646.276000976562,
+              403.477355957031
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 0,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              658.445373535156,
+              357.679595947266
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          }
+        ],
+        "hits": 5,
+        "resolves": 3,
+        "seconds": 12.6000000000002,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180,
+            "interval": 0.9,
+            "max_hp": 180,
+            "position": [
+              185,
+              334.399993896484
+            ],
+            "range": 56,
+            "role": "knight",
+            "speed": 84,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108,
+            "interval": 0.72,
+            "max_hp": 108,
+            "position": [
+              335,
+              365
+            ],
+            "range": 185,
+            "role": "ranger",
+            "speed": 72,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96,
+            "interval": 1.25,
+            "max_hp": 96,
+            "position": [
+              490,
+              397.399993896484
+            ],
+            "range": 155,
+            "role": "mage",
+            "speed": 66,
+            "team": 0
+          },
+          {
+            "damage": 11,
+            "hp": 75,
+            "interval": 1.1,
+            "max_hp": 75,
+            "position": [
+              1080,
+              390.920013427734
+            ],
+            "range": 230,
+            "role": "bone_archer",
+            "speed": 82,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 105,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              875,
+              352.399993896484
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          },
+          {
+            "damage": 13,
+            "hp": 105,
+            "interval": 0.95,
+            "max_hp": 105,
+            "position": [
+              900,
+              321.799987792969
+            ],
+            "range": 54,
+            "role": "skeleton",
+            "speed": 78,
+            "team": 1
+          }
+        ],
+        "warnings": 3,
+        "win": true
+      },
+      "variant": "c"
+    }
+  ]
+}

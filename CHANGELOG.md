@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## Combat Diversity 1.3 — Last Battery arena art · 2026-12-06
+
+- Three original unselected QA plates, normalized lossless runtime exports plus preserved source masters and exact prompts/hash registry. F6 `diversity13` contains A/B/C and unchanged temporary baseline; same two formations, actual ballista planner and hazard, remove inherited masks in candidates.
+- Eight real fights, 84/84, six exact mechanical matches, prior 148/148, F6 441; dedicated CI audit. No final art selection, new card/role art, native/human or balance acceptance; no campaign/F5/approved asset changes.
+
 ## Combat Diversity 1.2 — Cursed Armory · 2026-12-06
 
 - Add F6-only A/B encounter with same roster, two formations and real tactical planner. B replaces armor's ordinary strike with locked 110° clipped floor sector, true occupant damage, 1.1 s warning and 1.6 s recovery vulnerability; previous state restored on cancel/death/finish/exit. Geometric QA cues and existing Act I placeholder art only.
