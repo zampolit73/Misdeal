@@ -1,4 +1,6 @@
 # Misdeal — active decision register
+**Combat Diversity 1.7 scoped visual gate (2026-12-07):** [Guard Kennels alternatives](COMBAT_DIVERSITY_1_7.md). All three original candidate plates mount unchanged 1.6 B mechanic and both actual formations, original crypt B retained. A vaulted cells / B guard courtyard / C ruined breach; B is a recommendation, **no owner selection**. Exact master/crop hashes, restored source receipt with incomplete exact prompt disclosed; no inherited crypt mask, no global art, campaign or mechanical change. Static compositions and matched combat do not establish native readability, role animation or balance.
+
 
 **Combat Diversity 1.6 scoped candidate (2026-12-06):** [Guard Kennels](COMBAT_DIVERSITY_1_6.md). Fixed-path lunge with one actual ordinary strike on first living opposing body; no homing, teleport, shared rush, bonus attack or inflated stats. Jack intercepts but is not a marked target. Handler death interrupts path, source death leaves partner eligible, marked death before launch cancels. Isolated same-act stand-ins only; 34 natural hits, 9 interceptions and 1 miss, all wins and weaker aggregate pressure; no production or visual acceptance. Distinct new unit art and native review required.
 

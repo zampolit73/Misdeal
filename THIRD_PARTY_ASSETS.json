@@ -2768,6 +2768,29 @@
         "assets/pixel/battle/arenas/qa_combat_diversity_orchard/c.webp": "fad8d9d28a33104f28b79ad0f73a7090ea3681466aed12bf8c17ed4e92891f9e",
         "assets/source_archive/combat_diversity_orchard_art/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
+    },
+    {
+      "id": "combat-diversity-17-kennels-art",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and technical crop export",
+      "revision": "2026-12-06/07 Combat Diversity 1.7 original A/B/C arena candidates, recovered pre-commit outputs",
+      "obtained_on": "2026-12-07",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/combat_diversity_kennels_art/README.md",
+      "rights_review": "Development-use exact source, crop and hash receipts, project reference thumbnails recovered; exact generation prompt/input manifest unavailable and reconstructed brief explicitly distinguished. No external source found. Commercial release/tool rights and native review remain open. No owner selection. QA comparison sheet is a technical composition of the recorded actual actor source frames/transforms and these project plates; not native framebuffer.",
+      "files": {
+        "assets/source_archive/combat_diversity_kennels_art/a_master.webp": "8a73253ca0d2e6040e342b219f1a2d8639fe374e566be04435a76e16c255dd0e",
+        "assets/pixel/battle/arenas/qa_combat_diversity_kennels/a.webp": "7e402ae70524f1200820079288866eecd5c4f608bba727a684060f33e5541929",
+        "assets/source_archive/combat_diversity_kennels_art/b_master.webp": "43157187b95ed23c1b7d4ebc291d883a4cabb3b4a4ee6f05c698bdc24c0345a8",
+        "assets/pixel/battle/arenas/qa_combat_diversity_kennels/b.webp": "1577a566b93a46172f80be1579149f91dc4eb7bb82a5a0caf9208f2c6b279533",
+        "assets/source_archive/combat_diversity_kennels_art/c_master.webp": "00a54f71273edadf96278b96a2f993d07383fd9e05d27c0785956a515ce8eb66",
+        "assets/pixel/battle/arenas/qa_combat_diversity_kennels/c.webp": "3337bad574bf66bb8f56fd59b4a9970620fbf8c3c78f2aac68e08f00eca67188",
+        "assets/source_archive/combat_diversity_kennels_art/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "docs/qa/combat_diversity_17/comparison.jpg": "974c01a2dea9d0da66063c8356fa3903fb673ff181997e1e2fd5d9bb3d12c167"
+      }
     }
   ],
   "release": {

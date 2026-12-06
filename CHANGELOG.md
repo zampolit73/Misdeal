@@ -1,4 +1,9 @@
 # Misdeal — changelog
+## Combat Diversity 1.7 — Guard Kennels arena alternatives · 2026-12-07
+
+- Add three exact recovered original static fortress kennel backgrounds and lossless source masters, isolated F6 `diversity17` with same real 1.6 B mechanics and original crypt baseline retained. No inherited living mask. B courtyard recommended, no owner approval; enemy sprites still placeholders.
+- Actual headless Godot 4.7.2 235/235, 16 natural fights on both layouts and two real plans, 12 exact mechanical matches with miss/interception; 451 QA routes. Native art/role/card/balance review remains open; no campaign/save/reward or production change. Dedicated CI gate.
+
 
 ## Combat Diversity 1.6 — Guard Kennels · 2026-12-06
 

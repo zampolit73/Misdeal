@@ -1,0 +1,4065 @@
+{
+  "base_commit": "b5a04e76023fb11ff4f4a92b98459c49665fdaac",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "test": "real F6 battles, fixed 60 FPS, seed 713, trio, identical plan/positions",
+  "result": {
+    "cases": 16,
+    "checks": 235,
+    "failures": 0,
+    "matched": 12
+  },
+  "rows": [
+    {
+      "formation": 0,
+      "mechanical": {
+        "bounds": [
+          90.0,
+          284.0,
+          1080.0,
+          158.0
+        ],
+        "cancellations": 0,
+        "contacts": 1,
+        "deployment": [
+          140.0,
+          304.0,
+          395.0,
+          124.0
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 142.2,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              651.508605957031,
+              338.917419433594
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              525.551635742188,
+              379.073974609375
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              475.933746337891,
+              374.374816894531
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              620.461669921875,
+              325.990417480469
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              624.378479003906,
+              375.534118652344
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 0.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              724.540832519531,
+              343.626281738281
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "intercepts": 0,
+        "interrupted": 1,
+        "launches": 2,
+        "lunge_damage": 10.0,
+        "lunge_hits": 1,
+        "misses": 0,
+        "ordinary_damage": 20.0,
+        "ordinary_hits": 2,
+        "paths": [
+          {
+            "contact": [
+              620.461669921875,
+              325.990417480469
+            ],
+            "distance": 42.9999847412109,
+            "endpoint": [
+              505.0,
+              345.0
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              650.0,
+              321.127258300781
+            ],
+            "reach": 72.0,
+            "status": "contact",
+            "victim": "knight"
+          },
+          {
+            "endpoint": [
+              460.0,
+              390.0
+            ],
+            "hound": 1,
+            "marked": "ranger",
+            "origin": [
+              630.355407714844,
+              375.008117675781
+            ],
+            "reason": "source_died",
+            "status": "interrupted"
+          }
+        ],
+        "seconds": 6.06666666666665,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180.0,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              505.0,
+              345.0
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              460.0,
+              390.0
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              265.0,
+              398.0
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              650.0,
+              321.127258300781
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              705.0,
+              408.290924072266
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 74.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              970.0,
+              358.727264404297
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "warnings": 2,
+        "win": true
+      },
+      "policy": "spread",
+      "variant": "base"
+    },
+    {
+      "formation": 0,
+      "mechanical": {
+        "bounds": [
+          90.0,
+          284.0,
+          1080.0,
+          158.0
+        ],
+        "cancellations": 0,
+        "contacts": 1,
+        "deployment": [
+          140.0,
+          304.0,
+          395.0,
+          124.0
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 142.2,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              651.508605957031,
+              338.917419433594
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              525.551635742188,
+              379.073974609375
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              475.933746337891,
+              374.374816894531
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              620.461669921875,
+              325.990417480469
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              624.378479003906,
+              375.534118652344
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 0.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              724.540832519531,
+              343.626281738281
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "intercepts": 0,
+        "interrupted": 1,
+        "launches": 2,
+        "lunge_damage": 10.0,
+        "lunge_hits": 1,
+        "misses": 0,
+        "ordinary_damage": 20.0,
+        "ordinary_hits": 2,
+        "paths": [
+          {
+            "contact": [
+              620.461669921875,
+              325.990417480469
+            ],
+            "distance": 42.9999847412109,
+            "endpoint": [
+              505.0,
+              345.0
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              650.0,
+              321.127258300781
+            ],
+            "reach": 72.0,
+            "status": "contact",
+            "victim": "knight"
+          },
+          {
+            "endpoint": [
+              460.0,
+              390.0
+            ],
+            "hound": 1,
+            "marked": "ranger",
+            "origin": [
+              630.355407714844,
+              375.008117675781
+            ],
+            "reason": "source_died",
+            "status": "interrupted"
+          }
+        ],
+        "seconds": 6.06666666666665,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180.0,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              505.0,
+              345.0
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              460.0,
+              390.0
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              265.0,
+              398.0
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              650.0,
+              321.127258300781
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              705.0,
+              408.290924072266
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 74.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              970.0,
+              358.727264404297
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "warnings": 2,
+        "win": true
+      },
+      "policy": "spread",
+      "variant": "a"
+    },
+    {
+      "formation": 0,
+      "mechanical": {
+        "bounds": [
+          90.0,
+          284.0,
+          1080.0,
+          158.0
+        ],
+        "cancellations": 0,
+        "contacts": 1,
+        "deployment": [
+          140.0,
+          304.0,
+          395.0,
+          124.0
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 142.2,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              651.508605957031,
+              338.917419433594
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              525.551635742188,
+              379.073974609375
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              475.933746337891,
+              374.374816894531
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              620.461669921875,
+              325.990417480469
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              624.378479003906,
+              375.534118652344
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 0.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              724.540832519531,
+              343.626281738281
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "intercepts": 0,
+        "interrupted": 1,
+        "launches": 2,
+        "lunge_damage": 10.0,
+        "lunge_hits": 1,
+        "misses": 0,
+        "ordinary_damage": 20.0,
+        "ordinary_hits": 2,
+        "paths": [
+          {
+            "contact": [
+              620.461669921875,
+              325.990417480469
+            ],
+            "distance": 42.9999847412109,
+            "endpoint": [
+              505.0,
+              345.0
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              650.0,
+              321.127258300781
+            ],
+            "reach": 72.0,
+            "status": "contact",
+            "victim": "knight"
+          },
+          {
+            "endpoint": [
+              460.0,
+              390.0
+            ],
+            "hound": 1,
+            "marked": "ranger",
+            "origin": [
+              630.355407714844,
+              375.008117675781
+            ],
+            "reason": "source_died",
+            "status": "interrupted"
+          }
+        ],
+        "seconds": 6.06666666666665,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180.0,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              505.0,
+              345.0
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              460.0,
+              390.0
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              265.0,
+              398.0
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              650.0,
+              321.127258300781
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              705.0,
+              408.290924072266
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 74.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              970.0,
+              358.727264404297
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "warnings": 2,
+        "win": true
+      },
+      "policy": "spread",
+      "variant": "b"
+    },
+    {
+      "formation": 0,
+      "mechanical": {
+        "bounds": [
+          90.0,
+          284.0,
+          1080.0,
+          158.0
+        ],
+        "cancellations": 0,
+        "contacts": 1,
+        "deployment": [
+          140.0,
+          304.0,
+          395.0,
+          124.0
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 142.2,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              651.508605957031,
+              338.917419433594
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              525.551635742188,
+              379.073974609375
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              475.933746337891,
+              374.374816894531
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              620.461669921875,
+              325.990417480469
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              624.378479003906,
+              375.534118652344
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 0.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              724.540832519531,
+              343.626281738281
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "intercepts": 0,
+        "interrupted": 1,
+        "launches": 2,
+        "lunge_damage": 10.0,
+        "lunge_hits": 1,
+        "misses": 0,
+        "ordinary_damage": 20.0,
+        "ordinary_hits": 2,
+        "paths": [
+          {
+            "contact": [
+              620.461669921875,
+              325.990417480469
+            ],
+            "distance": 42.9999847412109,
+            "endpoint": [
+              505.0,
+              345.0
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              650.0,
+              321.127258300781
+            ],
+            "reach": 72.0,
+            "status": "contact",
+            "victim": "knight"
+          },
+          {
+            "endpoint": [
+              460.0,
+              390.0
+            ],
+            "hound": 1,
+            "marked": "ranger",
+            "origin": [
+              630.355407714844,
+              375.008117675781
+            ],
+            "reason": "source_died",
+            "status": "interrupted"
+          }
+        ],
+        "seconds": 6.06666666666665,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180.0,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              505.0,
+              345.0
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              460.0,
+              390.0
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              265.0,
+              398.0
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              650.0,
+              321.127258300781
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              705.0,
+              408.290924072266
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 74.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              970.0,
+              358.727264404297
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "warnings": 2,
+        "win": true
+      },
+      "policy": "spread",
+      "variant": "c"
+    },
+    {
+      "formation": 0,
+      "mechanical": {
+        "bounds": [
+          90.0,
+          284.0,
+          1080.0,
+          158.0
+        ],
+        "cancellations": 0,
+        "contacts": 1,
+        "deployment": [
+          140.0,
+          304.0,
+          395.0,
+          124.0
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 134.4,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              724.239562988281,
+              391.449035644531
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              614.171569824219,
+              322.654571533203
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              560.276977539062,
+              325.248107910156
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              674.786010742188,
+              398.569305419922
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              627.002563476562,
+              407.572265625
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 0.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              790.179321289062,
+              381.947784423828
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "intercepts": 0,
+        "interrupted": 0,
+        "launches": 2,
+        "lunge_damage": 10.0,
+        "lunge_hits": 1,
+        "misses": 1,
+        "ordinary_damage": 20.0,
+        "ordinary_hits": 2,
+        "paths": [
+          {
+            "contact": [
+              572.302124023438,
+              365.090026855469
+            ],
+            "distance": 43.0000152587891,
+            "endpoint": [
+              500.0,
+              406.0
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              650.0,
+              321.127258300781
+            ],
+            "reach": 72.0,
+            "status": "contact",
+            "victim": "knight"
+          },
+          {
+            "endpoint": [
+              674.786010742188,
+              398.569305419922
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              582.37548828125,
+              374.722106933594
+            ],
+            "status": "miss"
+          }
+        ],
+        "seconds": 6.54999999999998,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180.0,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              500.0,
+              406.0
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              458.0,
+              383.0
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              416.0,
+              360.0
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              650.0,
+              321.127258300781
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              705.0,
+              408.290924072266
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 74.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              970.0,
+              358.727264404297
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "warnings": 2,
+        "win": true
+      },
+      "policy": "flank",
+      "variant": "base"
+    },
+    {
+      "formation": 0,
+      "mechanical": {
+        "bounds": [
+          90.0,
+          284.0,
+          1080.0,
+          158.0
+        ],
+        "cancellations": 0,
+        "contacts": 1,
+        "deployment": [
+          140.0,
+          304.0,
+          395.0,
+          124.0
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 134.4,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              724.239562988281,
+              391.449035644531
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              614.171569824219,
+              322.654571533203
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              560.276977539062,
+              325.248107910156
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              674.786010742188,
+              398.569305419922
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              627.002563476562,
+              407.572265625
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 0.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              790.179321289062,
+              381.947784423828
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "intercepts": 0,
+        "interrupted": 0,
+        "launches": 2,
+        "lunge_damage": 10.0,
+        "lunge_hits": 1,
+        "misses": 1,
+        "ordinary_damage": 20.0,
+        "ordinary_hits": 2,
+        "paths": [
+          {
+            "contact": [
+              572.302124023438,
+              365.090026855469
+            ],
+            "distance": 43.0000152587891,
+            "endpoint": [
+              500.0,
+              406.0
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              650.0,
+              321.127258300781
+            ],
+            "reach": 72.0,
+            "status": "contact",
+            "victim": "knight"
+          },
+          {
+            "endpoint": [
+              674.786010742188,
+              398.569305419922
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              582.37548828125,
+              374.722106933594
+            ],
+            "status": "miss"
+          }
+        ],
+        "seconds": 6.54999999999998,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180.0,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              500.0,
+              406.0
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              458.0,
+              383.0
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              416.0,
+              360.0
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              650.0,
+              321.127258300781
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              705.0,
+              408.290924072266
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 74.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              970.0,
+              358.727264404297
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "warnings": 2,
+        "win": true
+      },
+      "policy": "flank",
+      "variant": "a"
+    },
+    {
+      "formation": 0,
+      "mechanical": {
+        "bounds": [
+          90.0,
+          284.0,
+          1080.0,
+          158.0
+        ],
+        "cancellations": 0,
+        "contacts": 1,
+        "deployment": [
+          140.0,
+          304.0,
+          395.0,
+          124.0
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 134.4,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              724.239562988281,
+              391.449035644531
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              614.171569824219,
+              322.654571533203
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              560.276977539062,
+              325.248107910156
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              674.786010742188,
+              398.569305419922
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              627.002563476562,
+              407.572265625
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 0.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              790.179321289062,
+              381.947784423828
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "intercepts": 0,
+        "interrupted": 0,
+        "launches": 2,
+        "lunge_damage": 10.0,
+        "lunge_hits": 1,
+        "misses": 1,
+        "ordinary_damage": 20.0,
+        "ordinary_hits": 2,
+        "paths": [
+          {
+            "contact": [
+              572.302124023438,
+              365.090026855469
+            ],
+            "distance": 43.0000152587891,
+            "endpoint": [
+              500.0,
+              406.0
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              650.0,
+              321.127258300781
+            ],
+            "reach": 72.0,
+            "status": "contact",
+            "victim": "knight"
+          },
+          {
+            "endpoint": [
+              674.786010742188,
+              398.569305419922
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              582.37548828125,
+              374.722106933594
+            ],
+            "status": "miss"
+          }
+        ],
+        "seconds": 6.54999999999998,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180.0,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              500.0,
+              406.0
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              458.0,
+              383.0
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              416.0,
+              360.0
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              650.0,
+              321.127258300781
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              705.0,
+              408.290924072266
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 74.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              970.0,
+              358.727264404297
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "warnings": 2,
+        "win": true
+      },
+      "policy": "flank",
+      "variant": "b"
+    },
+    {
+      "formation": 0,
+      "mechanical": {
+        "bounds": [
+          90.0,
+          284.0,
+          1080.0,
+          158.0
+        ],
+        "cancellations": 0,
+        "contacts": 1,
+        "deployment": [
+          140.0,
+          304.0,
+          395.0,
+          124.0
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 134.4,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              724.239562988281,
+              391.449035644531
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              614.171569824219,
+              322.654571533203
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              560.276977539062,
+              325.248107910156
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              674.786010742188,
+              398.569305419922
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              627.002563476562,
+              407.572265625
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 0.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              790.179321289062,
+              381.947784423828
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "intercepts": 0,
+        "interrupted": 0,
+        "launches": 2,
+        "lunge_damage": 10.0,
+        "lunge_hits": 1,
+        "misses": 1,
+        "ordinary_damage": 20.0,
+        "ordinary_hits": 2,
+        "paths": [
+          {
+            "contact": [
+              572.302124023438,
+              365.090026855469
+            ],
+            "distance": 43.0000152587891,
+            "endpoint": [
+              500.0,
+              406.0
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              650.0,
+              321.127258300781
+            ],
+            "reach": 72.0,
+            "status": "contact",
+            "victim": "knight"
+          },
+          {
+            "endpoint": [
+              674.786010742188,
+              398.569305419922
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              582.37548828125,
+              374.722106933594
+            ],
+            "status": "miss"
+          }
+        ],
+        "seconds": 6.54999999999998,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180.0,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              500.0,
+              406.0
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              458.0,
+              383.0
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              416.0,
+              360.0
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              650.0,
+              321.127258300781
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              705.0,
+              408.290924072266
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 74.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              970.0,
+              358.727264404297
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "warnings": 2,
+        "win": true
+      },
+      "policy": "flank",
+      "variant": "c"
+    },
+    {
+      "formation": 1,
+      "mechanical": {
+        "bounds": [
+          90.0,
+          284.0,
+          1080.0,
+          158.0
+        ],
+        "cancellations": 1,
+        "contacts": 1,
+        "deployment": [
+          140.0,
+          304.0,
+          395.0,
+          124.0
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 142.2,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              634.03466796875,
+              340.942962646484
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              514.969421386719,
+              381.448120117188
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              465.786834716797,
+              374.767944335938
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              571.826477050781,
+              366.147644042969
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              606.580017089844,
+              328.24951171875
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 0.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              707.421630859375,
+              345.202178955078
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "intercepts": 0,
+        "interrupted": 0,
+        "launches": 1,
+        "lunge_damage": 10.0,
+        "lunge_hits": 1,
+        "misses": 0,
+        "ordinary_damage": 20.0,
+        "ordinary_hits": 2,
+        "paths": [
+          {
+            "contact": [
+              571.826477050781,
+              366.147644042969
+            ],
+            "distance": 43.0000114440918,
+            "endpoint": [
+              505.0,
+              345.0
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              705.0,
+              408.290924072266
+            ],
+            "reach": 72.0,
+            "status": "contact",
+            "victim": "knight"
+          },
+          {
+            "endpoint": [
+              265.0,
+              398.0
+            ],
+            "hound": 0,
+            "marked": "mage",
+            "origin": [
+              571.826477050781,
+              366.147644042969
+            ],
+            "reason": "source_died",
+            "status": "cancelled"
+          }
+        ],
+        "seconds": 5.89999999999998,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180.0,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              505.0,
+              345.0
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              460.0,
+              390.0
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              265.0,
+              398.0
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              705.0,
+              408.290924072266
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              650.0,
+              321.127258300781
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 74.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              970.0,
+              358.727264404297
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "warnings": 2,
+        "win": true
+      },
+      "policy": "spread",
+      "variant": "base"
+    },
+    {
+      "formation": 1,
+      "mechanical": {
+        "bounds": [
+          90.0,
+          284.0,
+          1080.0,
+          158.0
+        ],
+        "cancellations": 1,
+        "contacts": 1,
+        "deployment": [
+          140.0,
+          304.0,
+          395.0,
+          124.0
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 142.2,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              634.03466796875,
+              340.942962646484
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              514.969421386719,
+              381.448120117188
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              465.786834716797,
+              374.767944335938
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              571.826477050781,
+              366.147644042969
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              606.580017089844,
+              328.24951171875
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 0.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              707.421630859375,
+              345.202178955078
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "intercepts": 0,
+        "interrupted": 0,
+        "launches": 1,
+        "lunge_damage": 10.0,
+        "lunge_hits": 1,
+        "misses": 0,
+        "ordinary_damage": 20.0,
+        "ordinary_hits": 2,
+        "paths": [
+          {
+            "contact": [
+              571.826477050781,
+              366.147644042969
+            ],
+            "distance": 43.0000114440918,
+            "endpoint": [
+              505.0,
+              345.0
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              705.0,
+              408.290924072266
+            ],
+            "reach": 72.0,
+            "status": "contact",
+            "victim": "knight"
+          },
+          {
+            "endpoint": [
+              265.0,
+              398.0
+            ],
+            "hound": 0,
+            "marked": "mage",
+            "origin": [
+              571.826477050781,
+              366.147644042969
+            ],
+            "reason": "source_died",
+            "status": "cancelled"
+          }
+        ],
+        "seconds": 5.89999999999998,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180.0,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              505.0,
+              345.0
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              460.0,
+              390.0
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              265.0,
+              398.0
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              705.0,
+              408.290924072266
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              650.0,
+              321.127258300781
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 74.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              970.0,
+              358.727264404297
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "warnings": 2,
+        "win": true
+      },
+      "policy": "spread",
+      "variant": "a"
+    },
+    {
+      "formation": 1,
+      "mechanical": {
+        "bounds": [
+          90.0,
+          284.0,
+          1080.0,
+          158.0
+        ],
+        "cancellations": 1,
+        "contacts": 1,
+        "deployment": [
+          140.0,
+          304.0,
+          395.0,
+          124.0
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 142.2,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              634.03466796875,
+              340.942962646484
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              514.969421386719,
+              381.448120117188
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              465.786834716797,
+              374.767944335938
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              571.826477050781,
+              366.147644042969
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              606.580017089844,
+              328.24951171875
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 0.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              707.421630859375,
+              345.202178955078
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "intercepts": 0,
+        "interrupted": 0,
+        "launches": 1,
+        "lunge_damage": 10.0,
+        "lunge_hits": 1,
+        "misses": 0,
+        "ordinary_damage": 20.0,
+        "ordinary_hits": 2,
+        "paths": [
+          {
+            "contact": [
+              571.826477050781,
+              366.147644042969
+            ],
+            "distance": 43.0000114440918,
+            "endpoint": [
+              505.0,
+              345.0
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              705.0,
+              408.290924072266
+            ],
+            "reach": 72.0,
+            "status": "contact",
+            "victim": "knight"
+          },
+          {
+            "endpoint": [
+              265.0,
+              398.0
+            ],
+            "hound": 0,
+            "marked": "mage",
+            "origin": [
+              571.826477050781,
+              366.147644042969
+            ],
+            "reason": "source_died",
+            "status": "cancelled"
+          }
+        ],
+        "seconds": 5.89999999999998,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180.0,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              505.0,
+              345.0
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              460.0,
+              390.0
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              265.0,
+              398.0
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              705.0,
+              408.290924072266
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              650.0,
+              321.127258300781
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 74.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              970.0,
+              358.727264404297
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "warnings": 2,
+        "win": true
+      },
+      "policy": "spread",
+      "variant": "b"
+    },
+    {
+      "formation": 1,
+      "mechanical": {
+        "bounds": [
+          90.0,
+          284.0,
+          1080.0,
+          158.0
+        ],
+        "cancellations": 1,
+        "contacts": 1,
+        "deployment": [
+          140.0,
+          304.0,
+          395.0,
+          124.0
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 142.2,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              634.03466796875,
+              340.942962646484
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              514.969421386719,
+              381.448120117188
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              465.786834716797,
+              374.767944335938
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              571.826477050781,
+              366.147644042969
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              606.580017089844,
+              328.24951171875
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 0.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              707.421630859375,
+              345.202178955078
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "intercepts": 0,
+        "interrupted": 0,
+        "launches": 1,
+        "lunge_damage": 10.0,
+        "lunge_hits": 1,
+        "misses": 0,
+        "ordinary_damage": 20.0,
+        "ordinary_hits": 2,
+        "paths": [
+          {
+            "contact": [
+              571.826477050781,
+              366.147644042969
+            ],
+            "distance": 43.0000114440918,
+            "endpoint": [
+              505.0,
+              345.0
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              705.0,
+              408.290924072266
+            ],
+            "reach": 72.0,
+            "status": "contact",
+            "victim": "knight"
+          },
+          {
+            "endpoint": [
+              265.0,
+              398.0
+            ],
+            "hound": 0,
+            "marked": "mage",
+            "origin": [
+              571.826477050781,
+              366.147644042969
+            ],
+            "reason": "source_died",
+            "status": "cancelled"
+          }
+        ],
+        "seconds": 5.89999999999998,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180.0,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              505.0,
+              345.0
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              460.0,
+              390.0
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              265.0,
+              398.0
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              705.0,
+              408.290924072266
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              650.0,
+              321.127258300781
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 74.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              970.0,
+              358.727264404297
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "warnings": 2,
+        "win": true
+      },
+      "policy": "spread",
+      "variant": "c"
+    },
+    {
+      "formation": 1,
+      "mechanical": {
+        "bounds": [
+          90.0,
+          284.0,
+          1080.0,
+          158.0
+        ],
+        "cancellations": 0,
+        "contacts": 2,
+        "deployment": [
+          140.0,
+          304.0,
+          395.0,
+          124.0
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 144.4,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              684.464050292969,
+              332.522918701172
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 98.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              622.475036621094,
+              420.0
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 66.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              577.893249511719,
+              389.646636962891
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              615.601501464844,
+              356.759735107422
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              604.021301269531,
+              322.535400390625
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 0.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              796.292114257812,
+              342.125946044922
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "intercepts": 1,
+        "interrupted": 0,
+        "launches": 2,
+        "lunge_damage": 20.0,
+        "lunge_hits": 2,
+        "misses": 0,
+        "ordinary_damage": 40.0,
+        "ordinary_hits": 4,
+        "paths": [
+          {
+            "contact": [
+              602.5869140625,
+              367.180328369141
+            ],
+            "distance": 43.0000038146973,
+            "endpoint": [
+              500.0,
+              326.0
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              705.0,
+              408.290924072266
+            ],
+            "reach": 72.0,
+            "status": "contact",
+            "victim": "knight"
+          },
+          {
+            "contact": [
+              615.36962890625,
+              356.980102539062
+            ],
+            "distance": 42.5766487121582,
+            "endpoint": [
+              713.6279296875,
+              332.242340087891
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              615.36962890625,
+              356.980102539062
+            ],
+            "reach": 72.0,
+            "status": "contact",
+            "victim": "mage"
+          }
+        ],
+        "seconds": 6.89999999999998,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180.0,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              500.0,
+              326.0
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              458.0,
+              349.0
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              416.0,
+              372.0
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              705.0,
+              408.290924072266
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              650.0,
+              321.127258300781
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 74.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              970.0,
+              358.727264404297
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "warnings": 2,
+        "win": true
+      },
+      "policy": "flank",
+      "variant": "base"
+    },
+    {
+      "formation": 1,
+      "mechanical": {
+        "bounds": [
+          90.0,
+          284.0,
+          1080.0,
+          158.0
+        ],
+        "cancellations": 0,
+        "contacts": 2,
+        "deployment": [
+          140.0,
+          304.0,
+          395.0,
+          124.0
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 144.4,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              684.464050292969,
+              332.522918701172
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 98.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              622.475036621094,
+              420.0
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 66.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              577.893249511719,
+              389.646636962891
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              615.601501464844,
+              356.759735107422
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              604.021301269531,
+              322.535400390625
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 0.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              796.292114257812,
+              342.125946044922
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "intercepts": 1,
+        "interrupted": 0,
+        "launches": 2,
+        "lunge_damage": 20.0,
+        "lunge_hits": 2,
+        "misses": 0,
+        "ordinary_damage": 40.0,
+        "ordinary_hits": 4,
+        "paths": [
+          {
+            "contact": [
+              602.5869140625,
+              367.180328369141
+            ],
+            "distance": 43.0000038146973,
+            "endpoint": [
+              500.0,
+              326.0
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              705.0,
+              408.290924072266
+            ],
+            "reach": 72.0,
+            "status": "contact",
+            "victim": "knight"
+          },
+          {
+            "contact": [
+              615.36962890625,
+              356.980102539062
+            ],
+            "distance": 42.5766487121582,
+            "endpoint": [
+              713.6279296875,
+              332.242340087891
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              615.36962890625,
+              356.980102539062
+            ],
+            "reach": 72.0,
+            "status": "contact",
+            "victim": "mage"
+          }
+        ],
+        "seconds": 6.89999999999998,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180.0,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              500.0,
+              326.0
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              458.0,
+              349.0
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              416.0,
+              372.0
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              705.0,
+              408.290924072266
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              650.0,
+              321.127258300781
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 74.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              970.0,
+              358.727264404297
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "warnings": 2,
+        "win": true
+      },
+      "policy": "flank",
+      "variant": "a"
+    },
+    {
+      "formation": 1,
+      "mechanical": {
+        "bounds": [
+          90.0,
+          284.0,
+          1080.0,
+          158.0
+        ],
+        "cancellations": 0,
+        "contacts": 2,
+        "deployment": [
+          140.0,
+          304.0,
+          395.0,
+          124.0
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 144.4,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              684.464050292969,
+              332.522918701172
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 98.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              622.475036621094,
+              420.0
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 66.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              577.893249511719,
+              389.646636962891
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              615.601501464844,
+              356.759735107422
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              604.021301269531,
+              322.535400390625
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 0.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              796.292114257812,
+              342.125946044922
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "intercepts": 1,
+        "interrupted": 0,
+        "launches": 2,
+        "lunge_damage": 20.0,
+        "lunge_hits": 2,
+        "misses": 0,
+        "ordinary_damage": 40.0,
+        "ordinary_hits": 4,
+        "paths": [
+          {
+            "contact": [
+              602.5869140625,
+              367.180328369141
+            ],
+            "distance": 43.0000038146973,
+            "endpoint": [
+              500.0,
+              326.0
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              705.0,
+              408.290924072266
+            ],
+            "reach": 72.0,
+            "status": "contact",
+            "victim": "knight"
+          },
+          {
+            "contact": [
+              615.36962890625,
+              356.980102539062
+            ],
+            "distance": 42.5766487121582,
+            "endpoint": [
+              713.6279296875,
+              332.242340087891
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              615.36962890625,
+              356.980102539062
+            ],
+            "reach": 72.0,
+            "status": "contact",
+            "victim": "mage"
+          }
+        ],
+        "seconds": 6.89999999999998,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180.0,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              500.0,
+              326.0
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              458.0,
+              349.0
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              416.0,
+              372.0
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              705.0,
+              408.290924072266
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              650.0,
+              321.127258300781
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 74.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              970.0,
+              358.727264404297
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "warnings": 2,
+        "win": true
+      },
+      "policy": "flank",
+      "variant": "b"
+    },
+    {
+      "formation": 1,
+      "mechanical": {
+        "bounds": [
+          90.0,
+          284.0,
+          1080.0,
+          158.0
+        ],
+        "cancellations": 0,
+        "contacts": 2,
+        "deployment": [
+          140.0,
+          304.0,
+          395.0,
+          124.0
+        ],
+        "end": [
+          {
+            "damage": 21.6,
+            "hp": 144.4,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              684.464050292969,
+              332.522918701172
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 98.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              622.475036621094,
+              420.0
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 66.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              577.893249511719,
+              389.646636962891
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              615.601501464844,
+              356.759735107422
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 0.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              604.021301269531,
+              322.535400390625
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 0.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              796.292114257812,
+              342.125946044922
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "intercepts": 1,
+        "interrupted": 0,
+        "launches": 2,
+        "lunge_damage": 20.0,
+        "lunge_hits": 2,
+        "misses": 0,
+        "ordinary_damage": 40.0,
+        "ordinary_hits": 4,
+        "paths": [
+          {
+            "contact": [
+              602.5869140625,
+              367.180328369141
+            ],
+            "distance": 43.0000038146973,
+            "endpoint": [
+              500.0,
+              326.0
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              705.0,
+              408.290924072266
+            ],
+            "reach": 72.0,
+            "status": "contact",
+            "victim": "knight"
+          },
+          {
+            "contact": [
+              615.36962890625,
+              356.980102539062
+            ],
+            "distance": 42.5766487121582,
+            "endpoint": [
+              713.6279296875,
+              332.242340087891
+            ],
+            "hound": 0,
+            "marked": "knight",
+            "origin": [
+              615.36962890625,
+              356.980102539062
+            ],
+            "reach": 72.0,
+            "status": "contact",
+            "victim": "mage"
+          }
+        ],
+        "seconds": 6.89999999999998,
+        "start": [
+          {
+            "damage": 21.6,
+            "hp": 180.0,
+            "interval": 0.9,
+            "max_hp": 180.0,
+            "min_range": 0.0,
+            "position": [
+              500.0,
+              326.0
+            ],
+            "range": 56.0,
+            "role": "knight",
+            "speed": 84.0,
+            "team": 0
+          },
+          {
+            "damage": 16.8,
+            "hp": 108.0,
+            "interval": 0.72,
+            "max_hp": 108.0,
+            "min_range": 0.0,
+            "position": [
+              458.0,
+              349.0
+            ],
+            "range": 185.0,
+            "role": "ranger",
+            "speed": 72.0,
+            "team": 0
+          },
+          {
+            "damage": 28.8,
+            "hp": 96.0,
+            "interval": 1.25,
+            "max_hp": 96.0,
+            "min_range": 0.0,
+            "position": [
+              416.0,
+              372.0
+            ],
+            "range": 155.0,
+            "role": "mage",
+            "speed": 66.0,
+            "team": 0
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              705.0,
+              408.290924072266
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 10.0,
+            "hp": 62.0,
+            "interval": 0.72,
+            "max_hp": 62.0,
+            "min_range": 0.0,
+            "position": [
+              650.0,
+              321.127258300781
+            ],
+            "range": 50.0,
+            "role": "bone_thrall",
+            "speed": 120.0,
+            "team": 1
+          },
+          {
+            "damage": 7.8,
+            "hp": 74.0,
+            "interval": 1.7,
+            "max_hp": 74.0,
+            "min_range": 0.0,
+            "position": [
+              970.0,
+              358.727264404297
+            ],
+            "range": 81.0,
+            "role": "bone_bailiff",
+            "speed": 68.0,
+            "team": 1
+          }
+        ],
+        "warnings": 2,
+        "win": true
+      },
+      "policy": "flank",
+      "variant": "c"
+    }
+  ]
+}

@@ -1,4 +1,6 @@
 # Misdeal — active roadmap
+**Combat Diversity 1.7:** [Kennels A/B/C](COMBAT_DIVERSITY_1_7.md), F6 only, 235/235, 16 actual fights, 12 exactly matched visual comparisons, 451 F6 routes; prior 1.6 CI green. B guard courtyard recommended, no owner choice yet. Original hound/handler motion/card art, native contrast and natural pressure gates OPEN. Other three pilots Chapel, Caravan, Chain Ferry remain separate; preserve Battery B, Orchard B and 12+XIII/F5/14.4.
+
 
 **Combat Diversity 1.6:** [Guard Kennels A/B](COMBAT_DIVERSITY_1_6.md) fifth playable pilot, Act I F6-only. 1461/1461, 40 pairs, 34 genuine fixed-path native hits, 9 real interceptions (including Jack), 1 natural miss; 448 F6 routes. All win, B lower HP loss; pressure/native/role-card-arena art/slot-save gates open. Next original bone hound/handler and D168 arena/card options; other three mechanics pilots Chapel, Caravan, Chain Ferry. Preserve exact Battery B/Orchard B and 12+XIII/F5/14.4.
 

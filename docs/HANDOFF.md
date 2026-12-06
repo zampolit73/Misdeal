@@ -1,4 +1,8 @@
 # Misdeal — next session
+## Combat Diversity 1.7 — Guard Kennels arena review (2026-12-07)
+
+[Details and evidence](COMBAT_DIVERSITY_1_7.md) · [16 actual rows](qa/combat_diversity_17/cases.json) · [static visual comparison](qa/combat_diversity_17/comparison.jpg). F6 I/БОЙ search `diversity17` (original 1.6 B control + A stone kennels/B guard courtyard/C breach, exact same B fixed-path mechanic, both actual layouts). Three recovered original static plates and full pixel-identical masters; no inherited crypt mask. Exact 1.6 main b5a04e7 CI Combat Diversity/Court/Smoke 47694451041/47694451026/47694451009 succeeded. Local full checkout Godot 4.7.2 235/235, 16 actual battles, 12 exact comparisons across spread/hold and opposite-edge Hunt incl true miss/interception. F6 451 routes; 1.7 CI pending. B recommended only, NOT owner-selected; native graphical 1× and actual new hound/handler art/motion/card art and natural pressure still OPEN. No production/campaign/F5/approved art/slot/reward/save change. Next owner exact A/B/C choice (don't infer from continue), or next Chapel scoped pilot; retain Battery B, Orchard B and 14.4 lifetime/rights lane. Source receipt exact prompt could not be recovered (reconstructed brief documented). Development inventory 790/790, 0 errors; strict release gate blocked by the same 10 findings.
+
 
 ## Combat Diversity 1.6 — Guard Kennels (2026-12-06)
 

@@ -203,10 +203,20 @@ static func entries() -> Array[Dictionary]:
 		var path := "res://scenes/dev/combat_diversity_kennels_" + str(spec[0]) + ".tscn"
 		rows.append({"id":"diversity16:kennels_"+str(spec[0]),"act":"I","group":"БОЙ",
 			"title":"КАРАУЛЬНАЯ ПСАРНЯ · "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
-			"search":"diversity16 combat diversity cursed_kennels",
+			"search":"diversity16 combat diversity cursed_kennels"+(" diversity17" if spec[0] == "b" else ""),
 			"variant_label":"Расстановка врага (QA):",
 			"variants":[{"label":"Первый пёс сверху","value":0},{"label":"Первый пёс снизу","value":1}],
 			"desc":"Сравните обычные атаки и бросок по фиксированной линии с перехватом. Псы и псарь — временные бойцы первого акта; фон временный. F9 — повтор, F10 — хаб."})
+		used[path] = true
+	# Kennels visual candidates: exact 1.6 B combat, not another mechanic A/B.
+	for spec in [["a","A · Каменные стойла"],["b","B · Караульный двор"],["c","C · Псарня у пролома"]]:
+		var path := "res://scenes/dev/combat_diversity_kennels_art_" + str(spec[0]) + ".tscn"
+		rows.append({"id":"diversity17:kennels_"+str(spec[0]),"act":"I","group":"БОЙ",
+			"title":"КАРАУЛЬНАЯ ПСАРНЯ · ФОН "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
+			"search":"diversity17 combat diversity cursed_kennels",
+			"variant_label":"Расстановка врага (QA):",
+			"variants":[{"label":"Первый пёс сверху","value":0},{"label":"Первый пёс снизу","value":1}],
+			"desc":"Один и тот же бой с поочерёдными бросками, три варианта фона. Псы и псарь пока временные. F9 — повтор, F10 — хаб."})
 		used[path] = true
 	# All remaining authored F6 scenes remain reachable, clearly separated from
 	# the current tools so rejected historical art is not presented as live art.

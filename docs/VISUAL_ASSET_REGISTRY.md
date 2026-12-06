@@ -1,3 +1,7 @@
+## Guard Kennels arena A/B/C · Combat Diversity 1.7 (7 December 2026)
+
+Three original recovered project-generated 1280×720 lossless WebP static candidate plates in `assets/pixel/battle/arenas/qa_combat_diversity_kennels/` plus full pixel-identical 1672×941 masters outside Godot import. [Source receipts and recovered brief](../assets/source_archive/combat_diversity_kennels_art/README.md), registry `combat-diversity-17-kennels-art`, static actor comparison. A vaulted stone cells / B guard courtyard / C breached kennels; B recommended, no owner choice. Exact 1.6 B mechanics in F6 only; preserve original reference/QA baseline. Exact prompt not recovered, no external intake identified, native and rights gate open.
+
 ## Abandoned Apple Orchard arena A/B/C · Combat Diversity 1.5 (6 December 2026)
 
 Three original project-reference generated 1280×720 lossless WebP candidate plates in `assets/pixel/battle/arenas/qa_combat_diversity_orchard/` plus pixel-identical lossless source masters 1672×941 outside Godot import. [Exact references, prompts, crop and hashes](../assets/source_archive/combat_diversity_orchard_art/README.md), registry `combat-diversity-15-orchard-art`. A old orchard, B abandoned cider press yard, C breached wall; owner selected exact B on 2026-12-06; A/C retained for QA comparison. F6 visual review only, unchanged actual 1.4 B combat. No external intake, approved art replacement, native or rights clearance.
