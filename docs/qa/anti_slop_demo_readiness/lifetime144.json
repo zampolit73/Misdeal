@@ -1,0 +1,4693 @@
+{
+  "schema": "misdeal-f5-lifetime-144-v1",
+  "source_revision": "727590358932fcb0a4f6d126760613950f7a5500",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "headless actual live source and independent minimal project; native pending. No release or production changes.",
+  "ci143": {
+    "run_id": 47643296093,
+    "artifact_id": 15985321554,
+    "zip_sha256": "68b0b2e5a8b319e85de5bed6a3e72187c900e81bdde72be559f394d0767fd931",
+    "published_sha256": "68b0b2e5a8b319e85de5bed6a3e72187c900e81bdde72be559f394d0767fd931",
+    "zip_crc_verified": true,
+    "member_sha256": {
+      "act1-gate.json": "5216d0b6190edd04b22037251d092c0b8dc59db1aacc8974431eb78bd5af0b45",
+      "act1-packed.log": "39d1bcec87a58a2d24e3a991f0939ae1f1e86339207bab62729b8d2fb0d2167a",
+      "act2-gate.json": "c81498f3f1981b124f916d0ff8f73baa491e675a46c35611b4b81b2198b72d37",
+      "act2-packed.log": "7af58af1ddeaab9f03bb56bccaf2f1958898f0103d4d7707fa56b097a970b27a",
+      "baseline-batch02-gate.json": "4583f93de76f3c6be08b85101612fc054ee1a736a1453428cda538a0616ca2c2",
+      "baseline-batch02-packed.log": "a2063e42961cca31baf13eb8c281e764774ee5582c1f9bd064eff3173ba0b447",
+      "baseline-duplication-summary.log": "99432a6e5f8796a72ba12cd989f47bf1e10cb79d734878e5b0f54833e02288d0",
+      "baseline-duplication.json": "336db58d064e55c88ae1d7d19f19d751adcc2d3a4bacde7e60cdac5c42413ab8",
+      "baseline-export.log": "233a4776cb24bb7c8860479193198860205c420cbd419642c4f6c1dca0530f7e",
+      "baseline-manifest.json": "ce07b230a1600f126cf40fc6edff7549eee7502bfe05ddc1fb818e522d7b5604",
+      "baseline-presets.txt": "f3a21dba598735589893cf4c3520461934196fe8f01a1170cf3225e0151e9a91",
+      "baseline-raw-audit.json": "f7fd576ba31270123d795ae3df9c22b13676bd86a24b7d4c9e8d97ce9436ba14",
+      "baseline-raw-gate.json": "cc455f7b7f2cf3d7733ae28352fc6fdff87a7424acc644da63a39f4915434d54",
+      "baseline-raw-runtime.log": "067860532e5f12091811b81f7cc80978f745aaad6230b1bde80812cb93d0d36a",
+      "baseline-summary.log": "a599a7f8c2afe3836ca3d9249cde415bb3eed90138f27cd31ead43b07087aee2",
+      "batch02-gate.json": "4583f93de76f3c6be08b85101612fc054ee1a736a1453428cda538a0616ca2c2",
+      "batch02-packed.log": "a2063e42961cca31baf13eb8c281e764774ee5582c1f9bd064eff3173ba0b447",
+      "blood-ledger-gate.json": "2c6c2cc74c204724214900c2063ebda7cbc45d3b5fae832f849c40d055e38a5e",
+      "blood-ledger-packed.log": "5da61145306ca0b38242069c95c477106dfcfb58659f274e898ab9e064c80acb",
+      "duplication-summary.log": "246d6c1961b2812cc8084ee84a8da657ec4aaf6b46b7a75f286ff8434b745761",
+      "duplication.json": "7a1d05dbf4a8a7dcb42b6da6d20b65732040537565cac5eed38845a48d814363",
+      "export.log": "93aa6bea518dc5f6616cf9e194ba986ab016ca5bc85173aec561e711ed59f6ca",
+      "final-five-gate.json": "7bc1c3fd53b6c0a30b3e20ad8664090cc5a219024b05e420ece4dc787b7bc57b",
+      "final-five-packed.log": "01651380f5579b2c6e510a7ef15940db9022c453fc4603a517fa17fa4b8c989c",
+      "godot-version.txt": "edff16c1721dd4ae989cadf29a01f574ae8d51b118221f664725bd6980bbba5d",
+      "import.log": "51e362428890e6c3a3555286e56e8e65c38f7490b90475510e90b14acb98257c",
+      "presets.txt": "e3bc60bc3eec53179d782ab8e45691ac1222ad60876f5d882afdcf46748ca81d",
+      "raw-audit.json": "bb262ec5998940fff217e5fbb3f4b5c7bded07309022d5234540bedc2908204b",
+      "raw-gate.json": "1d592cbbfc0a3ad8aba7d1c5953216a2fd5a3691c60f36dce25bef45b3c485d1",
+      "raw-manifest.json": "38f9eef7003e41cb36d5a704b40bd04d75a3c8323e257f62c185a076751b743d",
+      "raw-runtime.log": "2f5f177c2914176156c7b8fec2bb4b0ab350d2bc68c5fee42b86d891e75b8096",
+      "revision.txt": "82a75ecd5755ede6b60005b1d3b87a35e5f1efc1d67796c81a141fad65348a9c",
+      "summary.log": "bd63ebbd025db8222cbb8814855ca15c4b55f26b777ea6bb2c9b4fb60aba4eed",
+      "travel-gate.json": "d946b4b61b78a8d868e22a3e45da65953f1b3a302c74861b6da1cf4fe57ebebe",
+      "travel-packed.log": "b56efacd050c436d910c06272fe0a4560519369e3d513caaf011cc8522e0ef84",
+      "trimmed-comparison.json": "15bcf2807ca6f275aba3e7efaa2a0f3c1f381fe9b524942eabd3d42abca975b5",
+      "trimmed-comparison.log": "a3fc71835dce0aca9b1128d04c3a35f06084d83ff77ac3b47485d4ee02dc435f",
+      "v5-forge-gate.json": "3bc7dd0b13ea65f9c8d5c376839a8e38e967c388d4ab3a10e30d2c567b015500",
+      "v5-forge-packed.log": "616710a4bdb8c70d31aeaa29059c3f4f47f7151ca382e0a392065d1da86df632",
+      "v5-merchant-gate.json": "61a540d50026702b04d388566c6a06bf02076a785aa37fe0810c92224824a1f2",
+      "v5-merchant-packed.log": "cf0f94900f0fc3b3adc90454720d25ff58fb1a5f101183d8bcc81fed8b2bd5b1",
+      "v5-relic-gate.json": "b5b256ce9250d2b9423002537d269adc15601354ab430a100cd3b547ad1dc7cf",
+      "v5-relic-packed.log": "e8daee11c241fa3a00f9c4b6dae0431bbcc9db4a712754b90fd7cebe15e27ad3",
+      "v5-ritual-gate.json": "13aa3825c9e0cf2ceb12075a730637e2a3a3ab4f7616c04d0137c92e23f8c013",
+      "v5-ritual-packed.log": "de63a64b5365e109651ee6110a1c6924cf3f31ca2ee84228166421882cdc8814",
+      "v5-road-gate.json": "d15252fd7a8723cf9918541a1e34d29629de0d3e366af131956cc48afe12227e",
+      "v5-road-packed.log": "d54e9204241a87a36c95356a30e58f5fca932ecb0038ee23f87644e5ca7a4a53"
+    },
+    "gates_recomputed": 14,
+    "gates": {
+      "act1-gate.json": {
+        "stage": "act1",
+        "functional_gate": "PASS",
+        "completion_line": 125,
+        "shutdown_status": "OPEN",
+        "shutdown_diagnostics": [
+          {
+            "kind": "objectdb",
+            "count": 138,
+            "line": 126,
+            "message": "WARNING: 138 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          }
+        ]
+      },
+      "act2-gate.json": {
+        "stage": "act2",
+        "functional_gate": "PASS",
+        "completion_line": 25,
+        "shutdown_status": "OPEN",
+        "shutdown_diagnostics": [
+          {
+            "kind": "objectdb",
+            "count": 44,
+            "line": 26,
+            "message": "WARNING: 44 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          },
+          {
+            "kind": "resource_in_use",
+            "count": 1,
+            "line": 28,
+            "message": "ERROR: 1 resources still in use at exit (run with --verbose for details)."
+          }
+        ]
+      },
+      "baseline-batch02-gate.json": {
+        "stage": "travel_batch02",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "baseline-raw-gate.json": {
+        "stage": "raw",
+        "functional_gate": "PASS",
+        "completion_line": 988,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "batch02-gate.json": {
+        "stage": "travel_batch02",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "blood-ledger-gate.json": {
+        "stage": "blood_ledger",
+        "functional_gate": "PASS",
+        "completion_line": 7,
+        "shutdown_status": "OPEN",
+        "shutdown_diagnostics": [
+          {
+            "kind": "objectdb",
+            "count": 32,
+            "line": 8,
+            "message": "WARNING: 32 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          }
+        ]
+      },
+      "final-five-gate.json": {
+        "stage": "final_five",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "OPEN",
+        "shutdown_diagnostics": [
+          {
+            "kind": "objectdb",
+            "count": 2,
+            "line": 4,
+            "message": "WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          }
+        ]
+      },
+      "raw-gate.json": {
+        "stage": "raw",
+        "functional_gate": "PASS",
+        "completion_line": 977,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "travel-gate.json": {
+        "stage": "travel",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "v5-forge-gate.json": {
+        "stage": "v5_forge",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": [],
+        "shutdown_gate": "PASS"
+      },
+      "v5-merchant-gate.json": {
+        "stage": "v5_merchant",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      },
+      "v5-relic-gate.json": {
+        "stage": "v5_relic",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": [],
+        "shutdown_gate": "PASS"
+      },
+      "v5-ritual-gate.json": {
+        "stage": "v5_ritual",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": [],
+        "shutdown_gate": "PASS"
+      },
+      "v5-road-gate.json": {
+        "stage": "v5_road",
+        "functional_gate": "PASS",
+        "completion_line": 3,
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "shutdown_diagnostics": []
+      }
+    },
+    "trimmed_comparison": {
+      "schema": "misdeal-internal-trimmed-export-comparison-v1",
+      "source_revision": "727590358932fcb0a4f6d126760613950f7a5500",
+      "baseline_profile": "trimmed-final-five",
+      "candidate_profile": "trimmed-travel-02",
+      "delta_prefixes": [
+        "assets/pixel/travel/batch_02/blood_ledger/source/",
+        "assets/pixel/travel/batch_02/broken_crown/source/",
+        "assets/pixel/travel/batch_02/candle_seller/source/",
+        "assets/pixel/travel/batch_02/curse_forge/source/",
+        "assets/pixel/travel/batch_02/debtor_bones/source/",
+        "assets/pixel/travel/batch_02/rattling_bridge/source/",
+        "assets/pixel/travel/batch_02/wizard_tithe/source/",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/"
+      ],
+      "baseline": {
+        "archive_sha256": "4b62e2eaa6df786aecb524bd8f3ab0fece3099797351fb659cf83df09072ef65",
+        "bytes": 926625977,
+        "members": 5838
+      },
+      "candidate": {
+        "archive_sha256": "063c21b6f4bab3341e7c8559af54888cda95ee59334d5bb225ffafc3497b9d4a",
+        "bytes": 877526767,
+        "members": 5804
+      },
+      "bytes_saved": 49099210,
+      "removed_members": [
+        ".godot/imported/approved_master.png-090809e26ed175452cf29d51ff307010.ctex",
+        ".godot/imported/break_edit.png-0442fb5f7f5e4ae12fd17a411ecd7b1b.ctex",
+        ".godot/imported/melt_edit.png-d1167f2ef694a48ce406ffe13c490f6a.ctex",
+        ".godot/imported/original_master.png-003e3bc697493e59274f816cc16bb2e2.ctex",
+        ".godot/imported/original_master.png-1bfe18297bce7155d7aa650adfaa40e9.ctex",
+        ".godot/imported/original_master.png-2c2d46c2b53e16a3c9216fd251858f51.ctex",
+        ".godot/imported/original_master.png-33205c14b3f45c7773d8c987ec12ce08.ctex",
+        ".godot/imported/original_master.png-3b37b024a59ebbf66a66086e9b512d27.ctex",
+        ".godot/imported/original_master.png-544286f61936824235a62e58b303858b.ctex",
+        ".godot/imported/original_master.png-9bac5a2b7b98b889e07448b9f53dccc0.ctex",
+        ".godot/imported/wear_edit.png-3868aadc444868c6e5b9ce795a341416.ctex",
+        "assets/pixel/travel/batch_02/blood_ledger/source/original_master.png",
+        "assets/pixel/travel/batch_02/blood_ledger/source/original_master.png.import",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/approved_master.png",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/approved_master.png.import",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/break_edit.png",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/break_edit.png.import",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/melt_edit.png",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/melt_edit.png.import",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/prompts.json",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/wear_edit.png",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/wear_edit.png.import",
+        "assets/pixel/travel/batch_02/broken_crown/source/original_master.png",
+        "assets/pixel/travel/batch_02/broken_crown/source/original_master.png.import",
+        "assets/pixel/travel/batch_02/candle_seller/source/original_master.png",
+        "assets/pixel/travel/batch_02/candle_seller/source/original_master.png.import",
+        "assets/pixel/travel/batch_02/curse_forge/source/original_master.png",
+        "assets/pixel/travel/batch_02/curse_forge/source/original_master.png.import",
+        "assets/pixel/travel/batch_02/debtor_bones/source/original_master.png",
+        "assets/pixel/travel/batch_02/debtor_bones/source/original_master.png.import",
+        "assets/pixel/travel/batch_02/rattling_bridge/source/original_master.png",
+        "assets/pixel/travel/batch_02/rattling_bridge/source/original_master.png.import",
+        "assets/pixel/travel/batch_02/wizard_tithe/source/original_master.png",
+        "assets/pixel/travel/batch_02/wizard_tithe/source/original_master.png.import"
+      ],
+      "removed_raw_originals": 11,
+      "removed_import_targets": 11,
+      "added_members": 0,
+      "common_members_exact_sha256": 5803,
+      "changed_engine_metadata": {
+        ".godot/uid_cache.bin": [
+          "6d88eb49c05d1ca97140381d078fd7be439cc598d41e1bb908fe247df3b11324",
+          "88706866415ee0185c5af43afbac8ea1cf9f41719c419a7b863616e8ee6659b6"
+        ]
+      },
+      "uid_bindings_removed": 11,
+      "retained_uid_bindings_exact": 1875,
+      "global_class_records_identical": 27,
+      "scope": "Internal data ZIP only; removed an explicitly reviewed authoring-source namespace, not live media. Both CRCs pass and all retained payloads match SHA except two semantically checked Godot caches. Not a release/license/complete dependency proof.",
+      "pass": true
+    }
+  },
+  "headless_harness": {
+    "revision": "727590358932fcb0a4f6d126760613950f7a5500",
+    "godot": "4.7.2.stable.official.ed1daf0bf",
+    "display": "headless",
+    "cases": [
+      {
+        "name": "f5-main",
+        "mode": "main",
+        "count": 0,
+        "family": "f5",
+        "exit": 0,
+        "sha256": "e1fd4d7156d9056dbd5a7377cf25a23f3d2e0190ee15e4380007a172190f142b",
+        "functional_gate": "PASS",
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "diagnostics": [],
+        "samples": [
+          {
+            "label": "main_0",
+            "nodes": 38,
+            "objects": 1667,
+            "orphan_nodes": 0,
+            "resources": 52
+          }
+        ],
+        "leaked_instances": [],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "f5-fresh",
+        "mode": "fresh",
+        "count": 3,
+        "family": "f5",
+        "exit": 0,
+        "sha256": "891adbfbbb9d9d6f617ba309fb7693777bfe15aabe28eda7b237fd82e43a8cab",
+        "functional_gate": "PASS",
+        "shutdown_status": "OPEN",
+        "diagnostics": [
+          {
+            "kind": "ObjectDB",
+            "count": 22,
+            "line": 676,
+            "message": "WARNING: 22 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          },
+          {
+            "kind": "resource",
+            "count": 1,
+            "line": 678,
+            "message": "ERROR: 1 resources still in use at exit."
+          }
+        ],
+        "samples": [
+          {
+            "label": "main_0",
+            "nodes": 38,
+            "objects": 1667,
+            "orphan_nodes": 0,
+            "resources": 52
+          },
+          {
+            "label": "table_0",
+            "nodes": 239,
+            "objects": 2414,
+            "orphan_nodes": 0,
+            "resources": 135
+          },
+          {
+            "label": "main_1",
+            "nodes": 39,
+            "objects": 1958,
+            "orphan_nodes": 0,
+            "resources": 122
+          },
+          {
+            "label": "table_1",
+            "nodes": 239,
+            "objects": 2432,
+            "orphan_nodes": 0,
+            "resources": 135
+          },
+          {
+            "label": "main_2",
+            "nodes": 39,
+            "objects": 1958,
+            "orphan_nodes": 0,
+            "resources": 122
+          },
+          {
+            "label": "table_2",
+            "nodes": 239,
+            "objects": 2432,
+            "orphan_nodes": 0,
+            "resources": 135
+          },
+          {
+            "label": "main_3",
+            "nodes": 39,
+            "objects": 1958,
+            "orphan_nodes": 0,
+            "resources": 122
+          },
+          {
+            "label": "table_3",
+            "nodes": 239,
+            "objects": 2432,
+            "orphan_nodes": 0,
+            "resources": 135
+          },
+          {
+            "label": "save_exit",
+            "nodes": 252,
+            "objects": 2496,
+            "orphan_nodes": 0,
+            "resources": 136
+          }
+        ],
+        "leaked_instances": [
+          "Leaked instance: RefCounted:9223372105255487108 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372095726028434 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372096028018323 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372100624975511 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372102621464216 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372110791968410 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372108241831584 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372163774416576 - Reference count: 0",
+          "Leaked instance: AudioStreamPlaybackWAV:9223372431119353579 - Reference count: 1",
+          "Leaked instance: RefCounted:9223372144128296908 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372173320652781 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372184695605233 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372199996426244 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372198050269190 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372202160687117 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372201724479502 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372204006180891 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372209962092577 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372210230528036 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372216572315690 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372216840751150 - Reference count: 0",
+          "Leaked instance: AudioStreamWAV:9223372421053024485 - Reference count: 1"
+        ],
+        "resources_in_use": [
+          "Resource still in use: res://assets/audio/pilot/d367_deal_b_oak.wav (AudioStreamWAV)"
+        ],
+        "other_warnings": []
+      },
+      {
+        "name": "f5-resume",
+        "mode": "resume",
+        "count": 0,
+        "family": "f5",
+        "exit": 0,
+        "sha256": "e9bff063f1f634b8b5326e7638bda4f2aa064ebe74163216941eefedf678a04f",
+        "functional_gate": "PASS",
+        "shutdown_status": "OPEN",
+        "diagnostics": [
+          {
+            "kind": "ObjectDB",
+            "count": 15,
+            "line": 227,
+            "message": "WARNING: 15 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          },
+          {
+            "kind": "resource",
+            "count": 1,
+            "line": 229,
+            "message": "ERROR: 1 resources still in use at exit."
+          }
+        ],
+        "samples": [
+          {
+            "label": "main_0",
+            "nodes": 38,
+            "objects": 1670,
+            "orphan_nodes": 0,
+            "resources": 52
+          },
+          {
+            "label": "table_0",
+            "nodes": 238,
+            "objects": 2353,
+            "orphan_nodes": 0,
+            "resources": 126
+          },
+          {
+            "label": "save_exit",
+            "nodes": 251,
+            "objects": 2431,
+            "orphan_nodes": 0,
+            "resources": 127
+          }
+        ],
+        "leaked_instances": [
+          "Leaked instance: RefCounted:9223372098024507022 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372118157166252 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372127367857849 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372138172384982 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372153305433835 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372155050264301 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372151225059060 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372155452917496 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372157180970749 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372163002664709 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372169378006791 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372163271100168 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372169109571338 - Reference count: 0",
+          "Leaked instance: AudioStreamWAV:9223372189628106672 - Reference count: 1",
+          "Leaked instance: AudioStreamPlaybackWAV:9223372201959360898 - Reference count: 1"
+        ],
+        "resources_in_use": [
+          "Resource still in use: res://assets/audio/pilot/d367_deal_b_oak.wav (AudioStreamWAV)"
+        ],
+        "other_warnings": []
+      },
+      {
+        "name": "travel-direct",
+        "mode": "direct",
+        "count": 24,
+        "family": "load",
+        "exit": 0,
+        "sha256": "747e66978e6476cbcac5ee6cce24f747ba79a45a6041ff011f26bcab550c77ca",
+        "functional_gate": "PASS",
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "diagnostics": [],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1600,
+            "orphan_nodes": 0,
+            "resources": 46
+          },
+          {
+            "iteration": 1,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 2,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 3,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 4,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 5,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 6,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 7,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 8,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 9,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 10,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 11,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 12,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 13,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 14,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 15,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 16,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 17,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 18,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 19,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 20,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 21,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 22,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 23,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 24,
+            "mode": "direct",
+            "nodes": 29,
+            "objects": 1642,
+            "orphan_nodes": 0,
+            "resources": 88
+          }
+        ],
+        "leaked_instances": [],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "travel-threaded",
+        "mode": "threaded",
+        "count": 24,
+        "family": "load",
+        "exit": 0,
+        "sha256": "a210ae730bf91bc7be1b008d5db137b19ef40b2c4fe6c1c5e41846e045caf565",
+        "functional_gate": "PASS",
+        "shutdown_status": "OPEN",
+        "diagnostics": [
+          {
+            "kind": "ObjectDB",
+            "count": 13,
+            "line": 153,
+            "message": "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          }
+        ],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1600,
+            "orphan_nodes": 0,
+            "resources": 46
+          },
+          {
+            "iteration": 1,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 2,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 3,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 4,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 5,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 6,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 7,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 8,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 9,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 10,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 11,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 12,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 13,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 14,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 15,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 16,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 17,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 18,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 19,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 20,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 21,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 22,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 23,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 24,
+            "mode": "threaded",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          }
+        ],
+        "leaked_instances": [
+          "Leaked instance: RefCounted:9223372087589078625 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372090659309155 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372089736562280 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372089887557225 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372090038552171 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372090340542061 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372090860635761 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372094618732156 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372094283187837 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372094434182783 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372096531334795 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372097252755089 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372097873512084 - Reference count: 0"
+        ],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "travel-subthreads",
+        "mode": "subthreads",
+        "count": 24,
+        "family": "load",
+        "exit": 0,
+        "sha256": "4f5b1cf971829961fb722eb8053f198aa894745ec82eedbad78c4df108ad76fa",
+        "functional_gate": "PASS",
+        "shutdown_status": "OPEN",
+        "diagnostics": [
+          {
+            "kind": "ObjectDB",
+            "count": 13,
+            "line": 155,
+            "message": "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          }
+        ],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1600,
+            "orphan_nodes": 0,
+            "resources": 46
+          },
+          {
+            "iteration": 1,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 2,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 3,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 4,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 5,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 6,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 7,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 8,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 9,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 10,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 11,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 12,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 13,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 14,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 15,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 16,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 17,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 18,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 19,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 20,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 21,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 22,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 23,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          },
+          {
+            "iteration": 24,
+            "mode": "subthreads",
+            "nodes": 29,
+            "objects": 1655,
+            "orphan_nodes": 0,
+            "resources": 88
+          }
+        ],
+        "leaked_instances": [
+          "Leaked instance: RefCounted:9223372087622633059 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372090323764837 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372089770116714 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372089921111659 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372090072106605 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372090625754737 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372090827081331 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372094132192895 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372094283187841 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372094450960003 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372097605076617 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372096296453773 - Reference count: 0",
+          "Leaked instance: RefCounted:9223372097017874067 - Reference count: 0"
+        ],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "empty-tscn-direct",
+        "mode": "direct",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "2aff3e4d5e52f1fd6c37f0cb8ef1fc8f403e2110d5b05ad2bf241feb985849ec",
+        "functional_gate": "PASS",
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "diagnostics": [],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "direct",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "direct",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          }
+        ],
+        "leaked_instances": [],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "empty-tscn-threaded",
+        "mode": "threaded",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "40f7a1fba417321ee8b8f6510bd5e41a91551f2e87f38ae0978306107a55b73d",
+        "functional_gate": "PASS",
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "diagnostics": [],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "threaded",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "threaded",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          }
+        ],
+        "leaked_instances": [],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "empty-tscn-subthreads",
+        "mode": "subthreads",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "c0c747b842b8e1a06434f85b49ca26fa81dc45868f77e50c075576fbfe5f75ca",
+        "functional_gate": "PASS",
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "diagnostics": [],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "subthreads",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "subthreads",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          }
+        ],
+        "leaked_instances": [],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "simple-gd-direct",
+        "mode": "direct",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "7a7a13a4bba8765bcd3cc4c17dd50fc88c26090aff2ff16fc181d092dbbc9080",
+        "functional_gate": "PASS",
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "diagnostics": [],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "direct",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "direct",
+            "nodes": 1,
+            "objects": 1484,
+            "orphan_nodes": 0,
+            "resources": 2
+          }
+        ],
+        "leaked_instances": [],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "simple-gd-threaded",
+        "mode": "threaded",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "91064933fe0420edcac63af0b146030d3dc27f47766b9a76bc109be49e8e9f39",
+        "functional_gate": "PASS",
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "diagnostics": [],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "threaded",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "threaded",
+            "nodes": 1,
+            "objects": 1484,
+            "orphan_nodes": 0,
+            "resources": 2
+          }
+        ],
+        "leaked_instances": [],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "simple-gd-subthreads",
+        "mode": "subthreads",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "334217b26877349efa97d01a3ec3aebdda83209064fa5b5ca88c898cb7fcc7be",
+        "functional_gate": "PASS",
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "diagnostics": [],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "subthreads",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "subthreads",
+            "nodes": 1,
+            "objects": 1484,
+            "orphan_nodes": 0,
+            "resources": 2
+          }
+        ],
+        "leaked_instances": [],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "shader_constant-gd-direct",
+        "mode": "direct",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "d979b2536a94dfb31c020f192e99354160fec09bc69db994ea20ec9273dbcdae",
+        "functional_gate": "PASS",
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "diagnostics": [],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "direct",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "direct",
+            "nodes": 1,
+            "objects": 1485,
+            "orphan_nodes": 0,
+            "resources": 3
+          }
+        ],
+        "leaked_instances": [],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "shader_constant-gd-threaded",
+        "mode": "threaded",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "472379064d6c387a4caf86dc2b30052a15049accf9f9118301dd6cc0668c1583",
+        "functional_gate": "PASS",
+        "shutdown_status": "OPEN",
+        "diagnostics": [
+          {
+            "kind": "ObjectDB",
+            "count": 1,
+            "line": 22,
+            "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+          }
+        ],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "threaded",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "threaded",
+            "nodes": 1,
+            "objects": 1486,
+            "orphan_nodes": 0,
+            "resources": 3
+          }
+        ],
+        "leaked_instances": [
+          "Leaked instance: RefCounted:9223372063631214028 - Reference count: 0"
+        ],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "shader_constant-gd-subthreads",
+        "mode": "subthreads",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "31981c1100cfc766c37947b74d53a7500e28a3e7859ac0cc3e77f8e134002282",
+        "functional_gate": "PASS",
+        "shutdown_status": "OPEN",
+        "diagnostics": [
+          {
+            "kind": "ObjectDB",
+            "count": 1,
+            "line": 22,
+            "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+          }
+        ],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "subthreads",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "subthreads",
+            "nodes": 1,
+            "objects": 1486,
+            "orphan_nodes": 0,
+            "resources": 3
+          }
+        ],
+        "leaked_instances": [
+          "Leaked instance: RefCounted:9223372063631214029 - Reference count: 0"
+        ],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "shader_local-gd-direct",
+        "mode": "direct",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "7da7c48f00153d8e903f6056260157edbc08c82b30af524995827b157d147d64",
+        "functional_gate": "PASS",
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "diagnostics": [],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "direct",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "direct",
+            "nodes": 1,
+            "objects": 1485,
+            "orphan_nodes": 0,
+            "resources": 3
+          }
+        ],
+        "leaked_instances": [],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "shader_local-gd-threaded",
+        "mode": "threaded",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "4ab3e9759d36e04cb29dcaac9e15f32bc20b99245c77e8d17a35c0624fb20c19",
+        "functional_gate": "PASS",
+        "shutdown_status": "OPEN",
+        "diagnostics": [
+          {
+            "kind": "ObjectDB",
+            "count": 1,
+            "line": 22,
+            "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+          }
+        ],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "threaded",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "threaded",
+            "nodes": 1,
+            "objects": 1486,
+            "orphan_nodes": 0,
+            "resources": 3
+          }
+        ],
+        "leaked_instances": [
+          "Leaked instance: RefCounted:9223372063631214029 - Reference count: 0"
+        ],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "shader_local-gd-subthreads",
+        "mode": "subthreads",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "23d3a5f869a846b53f7895b27431a28c95496ef9caca3ab02fcf6d8882fee1d0",
+        "functional_gate": "PASS",
+        "shutdown_status": "OPEN",
+        "diagnostics": [
+          {
+            "kind": "ObjectDB",
+            "count": 1,
+            "line": 22,
+            "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+          }
+        ],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "subthreads",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "subthreads",
+            "nodes": 1,
+            "objects": 1486,
+            "orphan_nodes": 0,
+            "resources": 3
+          }
+        ],
+        "leaked_instances": [
+          "Leaked instance: RefCounted:9223372063631214030 - Reference count: 0"
+        ],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "shader_dynamic-gd-direct",
+        "mode": "direct",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "4506d57d572f3675cc2df1b133318229fb8883e7e6799f85eae3fac3f612ac3a",
+        "functional_gate": "PASS",
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "diagnostics": [],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "direct",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "direct",
+            "nodes": 1,
+            "objects": 1484,
+            "orphan_nodes": 0,
+            "resources": 2
+          }
+        ],
+        "leaked_instances": [],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "shader_dynamic-gd-threaded",
+        "mode": "threaded",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "24dd560cdbb5f885ee7408c0138df869559ed7e15728c4765c92b28a823ab894",
+        "functional_gate": "PASS",
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "diagnostics": [],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "threaded",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "threaded",
+            "nodes": 1,
+            "objects": 1484,
+            "orphan_nodes": 0,
+            "resources": 2
+          }
+        ],
+        "leaked_instances": [],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "shader_dynamic-gd-subthreads",
+        "mode": "subthreads",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "36ae40437320ed801a8bf051d12c04ce2653cda2bb2922f18ae974f8a80024d8",
+        "functional_gate": "PASS",
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "diagnostics": [],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "subthreads",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "subthreads",
+            "nodes": 1,
+            "objects": 1484,
+            "orphan_nodes": 0,
+            "resources": 2
+          }
+        ],
+        "leaked_instances": [],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "script_constant-gd-direct",
+        "mode": "direct",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "1676b764b1a41522c4b8b597fa21095bb291655848d6811c29bc276431ec7bdf",
+        "functional_gate": "PASS",
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "diagnostics": [],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "direct",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "direct",
+            "nodes": 1,
+            "objects": 1485,
+            "orphan_nodes": 0,
+            "resources": 3
+          }
+        ],
+        "leaked_instances": [],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "script_constant-gd-threaded",
+        "mode": "threaded",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "4e82f51a4a8c0e684d08335f7ecbf28d0da112a0ab68b1d50829d8dc829dcd5c",
+        "functional_gate": "PASS",
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "diagnostics": [],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "threaded",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "threaded",
+            "nodes": 1,
+            "objects": 1485,
+            "orphan_nodes": 0,
+            "resources": 3
+          }
+        ],
+        "leaked_instances": [],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "script_constant-gd-subthreads",
+        "mode": "subthreads",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "e693d0686ef74731d86cc20db59c3d62af94bc31fe873d61ba276b6c9a3ff5eb",
+        "functional_gate": "PASS",
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "diagnostics": [],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "subthreads",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "subthreads",
+            "nodes": 1,
+            "objects": 1485,
+            "orphan_nodes": 0,
+            "resources": 3
+          }
+        ],
+        "leaked_instances": [],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "resource_constant-gd-direct",
+        "mode": "direct",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "181547008f9d64a518e2b11ebcca008a231099f76a3e9c8de622d5794279defe",
+        "functional_gate": "PASS",
+        "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+        "diagnostics": [],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "direct",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "direct",
+            "nodes": 1,
+            "objects": 1485,
+            "orphan_nodes": 0,
+            "resources": 3
+          }
+        ],
+        "leaked_instances": [],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "resource_constant-gd-threaded",
+        "mode": "threaded",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "d0d1f38c8982a53a2195368423cb80ee6d9c84d901f5f6735d0781b572726e8e",
+        "functional_gate": "PASS",
+        "shutdown_status": "OPEN",
+        "diagnostics": [
+          {
+            "kind": "ObjectDB",
+            "count": 1,
+            "line": 22,
+            "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+          }
+        ],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "threaded",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "threaded",
+            "nodes": 1,
+            "objects": 1486,
+            "orphan_nodes": 0,
+            "resources": 3
+          }
+        ],
+        "leaked_instances": [
+          "Leaked instance: RefCounted:9223372063664768461 - Reference count: 0"
+        ],
+        "resources_in_use": [],
+        "other_warnings": []
+      },
+      {
+        "name": "resource_constant-gd-subthreads",
+        "mode": "subthreads",
+        "count": 1,
+        "family": "load",
+        "exit": 0,
+        "sha256": "ad9f65394ba5d619a948d6c44fc9eeba4ae3fd19cd92b76afdcfb75543897488",
+        "functional_gate": "PASS",
+        "shutdown_status": "OPEN",
+        "diagnostics": [
+          {
+            "kind": "ObjectDB",
+            "count": 1,
+            "line": 22,
+            "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+          }
+        ],
+        "samples": [
+          {
+            "iteration": 0,
+            "mode": "subthreads",
+            "nodes": 1,
+            "objects": 1483,
+            "orphan_nodes": 0,
+            "resources": 1
+          },
+          {
+            "iteration": 1,
+            "mode": "subthreads",
+            "nodes": 1,
+            "objects": 1486,
+            "orphan_nodes": 0,
+            "resources": 3
+          }
+        ],
+        "leaked_instances": [
+          "Leaked instance: RefCounted:9223372063664768461 - Reference count: 0"
+        ],
+        "resources_in_use": [],
+        "other_warnings": []
+      }
+    ],
+    "functional_pass": 27,
+    "total": 27,
+    "open_shutdown": 10
+  },
+  "first_f5_attempt": [
+    {
+      "file": "main.log",
+      "sha256": "6432f655d45e248b22f6c0ae261106cce1dd4ec66dba3a101be9412fc67ac15e",
+      "bytes": 8237,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "label": "main_0",
+          "nodes": 38,
+          "objects": 1667,
+          "orphan_nodes": 0,
+          "resources": 52
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "fresh.log",
+      "sha256": "024299f1ab960c965272e7a2e43094e507416c646b987eb6ec0d0f7805f9c82e",
+      "bytes": 90723,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 24,
+          "line": 676,
+          "message": "WARNING: 24 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        },
+        {
+          "kind": "resource",
+          "count": 1,
+          "line": 678,
+          "message": "ERROR: 1 resources still in use at exit."
+        }
+      ],
+      "samples": [
+        {
+          "label": "main_0",
+          "nodes": 38,
+          "objects": 1667,
+          "orphan_nodes": 0,
+          "resources": 52
+        },
+        {
+          "label": "table_0",
+          "nodes": 239,
+          "objects": 2418,
+          "orphan_nodes": 0,
+          "resources": 136
+        },
+        {
+          "label": "main_1",
+          "nodes": 39,
+          "objects": 1962,
+          "orphan_nodes": 0,
+          "resources": 123
+        },
+        {
+          "label": "table_1",
+          "nodes": 239,
+          "objects": 2436,
+          "orphan_nodes": 0,
+          "resources": 136
+        },
+        {
+          "label": "main_2",
+          "nodes": 39,
+          "objects": 1962,
+          "orphan_nodes": 0,
+          "resources": 123
+        },
+        {
+          "label": "table_2",
+          "nodes": 239,
+          "objects": 2436,
+          "orphan_nodes": 0,
+          "resources": 136
+        },
+        {
+          "label": "main_3",
+          "nodes": 39,
+          "objects": 1962,
+          "orphan_nodes": 0,
+          "resources": 123
+        },
+        {
+          "label": "table_3",
+          "nodes": 239,
+          "objects": 2436,
+          "orphan_nodes": 0,
+          "resources": 136
+        },
+        {
+          "label": "save_exit",
+          "nodes": 252,
+          "objects": 2500,
+          "orphan_nodes": 0,
+          "resources": 137
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372095893800527 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372094232856200 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372095575033487 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372099517679254 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372102336251544 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372105289041563 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372108896143006 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372111177844385 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372117200864930 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372141578160077 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372165049485262 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372175199700974 - Reference count: 0",
+        "Leaked instance: AudioStreamPlaybackWAV:9223372440044832757 - Reference count: 1",
+        "Leaked instance: RefCounted:9223372187514177532 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372204324947974 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372207042856967 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372208921905165 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372209341335571 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372211388155931 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372218417809447 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372218786908200 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372227477506093 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372227779495982 - Reference count: 0",
+        "Leaked instance: AudioStreamWAV:9223372429978503397 - Reference count: 1"
+      ],
+      "resources_in_use": [
+        "Resource still in use: res://assets/audio/pilot/d367_deal_b_oak.wav (AudioStreamWAV)"
+      ],
+      "other_warnings": []
+    },
+    {
+      "file": "resume.log",
+      "sha256": "d81214a761925a04e230d677aff96d92546f7daf0555022d2dc6f615c9526b60",
+      "bytes": 30842,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 13,
+          "line": 227,
+          "message": "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "label": "main_0",
+          "nodes": 38,
+          "objects": 1670,
+          "orphan_nodes": 0,
+          "resources": 52
+        },
+        {
+          "label": "table_0",
+          "nodes": 238,
+          "objects": 2353,
+          "orphan_nodes": 0,
+          "resources": 126
+        },
+        {
+          "label": "save_exit",
+          "nodes": 251,
+          "objects": 2431,
+          "orphan_nodes": 0,
+          "resources": 127
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372098024507022 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372119298016940 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372139950769843 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372129079133906 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372156140783339 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372154446284525 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372155838793455 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372152768562931 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372157348742906 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372171592599298 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372171827480325 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372165821236998 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372166056118023 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    }
+  ],
+  "dependency_probes": [
+    {
+      "file": "camp_v5-direct.log",
+      "sha256": "614884b3a0664cb175729e17214a92f2fb6eaea8172f2f73dab23df38709ae83",
+      "bytes": 7004,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1612,
+          "orphan_nodes": 0,
+          "resources": 58
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "camp_v5-subthreads.log",
+      "sha256": "84084599fbff41cc2f46810bb9a2992c0c354d00e24486d20846bd7b2048998d",
+      "bytes": 7438,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 2,
+          "line": 60,
+          "message": "WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1614,
+          "orphan_nodes": 0,
+          "resources": 58
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372084082640456 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372087001876053 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "final_v5-direct.log",
+      "sha256": "5952af81019759c903201a32a55bd27ef2f0c8893f41f2be1ce9f968f480d00d",
+      "bytes": 8572,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1624,
+          "orphan_nodes": 0,
+          "resources": 70
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "final_v5-subthreads.log",
+      "sha256": "b18c10b40a9c5d333407f400a8bef5c0897a16f3a2e7fbd115b5d6a425619533",
+      "bytes": 9414,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 8,
+          "line": 72,
+          "message": "WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1632,
+          "orphan_nodes": 0,
+          "resources": 70
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372085424817733 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372084166526537 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372085575812693 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372087874291290 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372088226612832 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372089115805282 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372089837225580 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372090474759791 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "forge_v5-direct.log",
+      "sha256": "660b567a36cbd6e76a18eb6263ecf37b7bcb5485ff528f852c046a1cbd086513",
+      "bytes": 6754,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1606,
+          "orphan_nodes": 0,
+          "resources": 52
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "forge_v5-subthreads.log",
+      "sha256": "3dc43dcd03e71ffde89a79c8fd004e61dedb6b3e7477d3d8bafb1a67049e460c",
+      "bytes": 7118,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 58,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1607,
+          "orphan_nodes": 0,
+          "resources": 52
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372083914868291 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "merchant_v5-direct.log",
+      "sha256": "2683aeca92fcc18a4115ff6e480b3dbc6cee818de5a584c5f6998fe5ee92d63f",
+      "bytes": 6766,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1607,
+          "orphan_nodes": 0,
+          "resources": 53
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "merchant_v5-subthreads.log",
+      "sha256": "bdeed6c90c2b74e2d91bff159070a2c6e7231e89feadbd95e890b1dd659f2316",
+      "bytes": 7130,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 58,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1608,
+          "orphan_nodes": 0,
+          "resources": 53
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372083998754375 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "misdeal_ui_kit-direct.log",
+      "sha256": "c1bdcf56e8b9f385600d1f7bcedd2a669b9f24147368197bcd20dd80f2734f3e",
+      "bytes": 6452,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1601,
+          "orphan_nodes": 0,
+          "resources": 47
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "misdeal_ui_kit-subthreads.log",
+      "sha256": "54d94d37fa476fbf11cf78465103435a990114370120eeacfd0af2d9effe3ed2",
+      "bytes": 6463,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1601,
+          "orphan_nodes": 0,
+          "resources": 47
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "relic_v5-direct.log",
+      "sha256": "2ba96df961cd9e1104a0f9259623ffebe25cf9b355bf3ff1c38567284b364273",
+      "bytes": 7762,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1614,
+          "orphan_nodes": 0,
+          "resources": 60
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "relic_v5-subthreads.log",
+      "sha256": "e13a5162081191c5b55689e8e129d471351572e5b1b776fa8d1303d208415e41",
+      "bytes": 8400,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 5,
+          "line": 66,
+          "message": "WARNING: 5 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1619,
+          "orphan_nodes": 0,
+          "resources": 60
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372084082640456 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372085340931666 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372085491926612 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372087119316568 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372087471638107 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "rescue_v5-direct.log",
+      "sha256": "27d7ccb10c2da090633bb97825740ab4b25d083b6244a82a00a60557154c6098",
+      "bytes": 7012,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1609,
+          "orphan_nodes": 0,
+          "resources": 55
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "rescue_v5-subthreads.log",
+      "sha256": "8cfe4d073daf5db2584c3f2497c115acb014099b97173b88ca1301544caf7944",
+      "bytes": 7446,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 2,
+          "line": 60,
+          "message": "WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1611,
+          "orphan_nodes": 0,
+          "resources": 55
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372083998754375 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372086028797521 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "ritual_v5-direct.log",
+      "sha256": "5e19aac0855652c3386c7651e627b5340f59accd65f263ef02642c01158b3e12",
+      "bytes": 7766,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1616,
+          "orphan_nodes": 0,
+          "resources": 62
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "ritual_v5-subthreads.log",
+      "sha256": "60ccfa5ada7e3d717b064bdbaab9c55a9cebf8a2cba0e27b88bf4ee341046cb9",
+      "bytes": 8404,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 5,
+          "line": 66,
+          "message": "WARNING: 5 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1621,
+          "orphan_nodes": 0,
+          "resources": 62
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372084166526537 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372085424817747 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372085575812693 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372087773627993 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372088109172316 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "road_v5-direct.log",
+      "sha256": "72a1474a8f106b3061b7b0f9d16b1918919fac72ad5d0143b0f7be9bd122fcb8",
+      "bytes": 7004,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1609,
+          "orphan_nodes": 0,
+          "resources": 55
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "road_v5-subthreads.log",
+      "sha256": "2c3220b3b5f5503ec1c3311d059db7987b02770c9afa981eed7ce72b8dad3089",
+      "bytes": 7438,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 2,
+          "line": 60,
+          "message": "WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1611,
+          "orphan_nodes": 0,
+          "resources": 55
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372083998754375 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372086045574734 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "travel_actor_visuals-direct.log",
+      "sha256": "10175629f76f1935a9961510d0477913192a8dcf07e4cead5218eb85151b16b7",
+      "bytes": 6492,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1602,
+          "orphan_nodes": 0,
+          "resources": 48
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "travel_actor_visuals-subthreads.log",
+      "sha256": "f02e4a519f7e5fef46743848200b98867890cc697628e1f0a39c0a02eec906d3",
+      "bytes": 6503,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1602,
+          "orphan_nodes": 0,
+          "resources": 48
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "travel_ground_fx-direct.log",
+      "sha256": "7d458bc5e4677c41f59933b79641adfeb2f98891bccbb322c76d96fe71277c64",
+      "bytes": 6476,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1601,
+          "orphan_nodes": 0,
+          "resources": 47
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "travel_ground_fx-subthreads.log",
+      "sha256": "f222de5c3c7723213de4983a907a4adab2aca820a44f48c41624b540917a697a",
+      "bytes": 6487,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1601,
+          "orphan_nodes": 0,
+          "resources": 47
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "travel_panorama-direct.log",
+      "sha256": "135797c77da69cd105b7dda863d404a92acb76fce73b6bfad415d043b97a8895",
+      "bytes": 7126,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1604,
+          "orphan_nodes": 0,
+          "resources": 50
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "travel_panorama-subthreads.log",
+      "sha256": "348e6ea66095f99936c4131e12c365de66f77b0c9493a54ca0b200cd7cd34fe9",
+      "bytes": 7628,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 3,
+          "line": 62,
+          "message": "WARNING: 3 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1607,
+          "orphan_nodes": 0,
+          "resources": 50
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372083327665730 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372083478660676 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372083629655622 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "travel_staging_v4-direct.log",
+      "sha256": "334acccad42ac681786ee5f7effea212653da4d2880f2c9949d36a9100c0c586",
+      "bytes": 7222,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1607,
+          "orphan_nodes": 0,
+          "resources": 53
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "travel_staging_v4-subthreads.log",
+      "sha256": "89f67fea65d88428a01ce16853578fc8b03f366d72c2245de9d82642d2381b93",
+      "bytes": 7724,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 3,
+          "line": 62,
+          "message": "WARNING: 3 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1610,
+          "orphan_nodes": 0,
+          "resources": 53
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372083377997378 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372084132972104 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372084753729098 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "travel_transition-direct.log",
+      "sha256": "f8d609ca82f93345cc8f9388c3849fe4cb4bd6f5b76a300f14145e969af2f5a0",
+      "bytes": 9650,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1642,
+          "orphan_nodes": 0,
+          "resources": 88
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "travel_transition-subthreads.log",
+      "sha256": "83c4181cb1462ded13881798faf354edeaf3f26f7d493a62bae7cbe6b75982e3",
+      "bytes": 10833,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 13,
+          "line": 82,
+          "message": "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1655,
+          "orphan_nodes": 0,
+          "resources": 88
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372090256655961 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372087505192543 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372089635898982 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372089786893927 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372089937888873 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372090558645869 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372090759972463 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372094518068858 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372094182524539 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372094333519485 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372097789625989 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372096447448713 - Reference count: 0",
+        "Leaked instance: RefCounted:9223372097168869007 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "travel_v3_motion-direct.log",
+      "sha256": "468692856c3affc432678c8bd63e4a6525538de5ec17d017d574ffacdcaf0dcf",
+      "bytes": 6734,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 29,
+          "objects": 1604,
+          "orphan_nodes": 0,
+          "resources": 50
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "travel_v3_motion-subthreads.log",
+      "sha256": "b5d2dd500721add7871046800d59ca02fb819378c9ac9a1c25a911ba1d1bcce4",
+      "bytes": 7098,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 58,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1600,
+          "orphan_nodes": 0,
+          "resources": 46
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 29,
+          "objects": 1605,
+          "orphan_nodes": 0,
+          "resources": 50
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372083612878401 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    }
+  ],
+  "minimal_initial": [
+    {
+      "file": "resource_constant-direct.log",
+      "sha256": "924fea2a050d04cc4f6dc07cc25a41788946767e2c7086bc91dc0fd936065047",
+      "bytes": 1434,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 1,
+          "objects": 1485,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "resource_constant-subthreads.log",
+      "sha256": "f4100aa3cb61af03576c33561f0f69f3e8985e7c24d26081ebb14abbddf6d4a8",
+      "bytes": 1444,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1485,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "script_constant-direct.log",
+      "sha256": "cb47d43eb61e2a6ee5db3bfb4623d6a75689db1d57bc3225de2902b4cb024be1",
+      "bytes": 1272,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 1,
+          "objects": 1485,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "script_constant-subthreads.log",
+      "sha256": "7a1867127641348e29839d2c93a504df69dcca0a62025d97bce16b0684d4eb44",
+      "bytes": 1283,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1485,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "shader_constant-direct.log",
+      "sha256": "22b8b141b72aaa758a0b64686c98e373394a3d07bb60e35e6af6e3f27807ee8f",
+      "bytes": 1458,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 1,
+          "objects": 1485,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "shader_constant-subthreads.log",
+      "sha256": "9265474086273ee60173e299cf95fab840778e54952960ee696e7f13b3b00591",
+      "bytes": 1822,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 22,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1486,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372063647991245 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "shader_dynamic-direct.log",
+      "sha256": "cb1c515a91fd0599c59fd5872a5cc4b328250697ca9424ab850fc78a4abc0dd9",
+      "bytes": 1268,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 1,
+          "objects": 1484,
+          "orphan_nodes": 0,
+          "resources": 2
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "shader_dynamic-subthreads.log",
+      "sha256": "7dbad4c9397556ad062682714e5bac708046d50c98e49ecad710c7cc028ada45",
+      "bytes": 1279,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1484,
+          "orphan_nodes": 0,
+          "resources": 2
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "shader_local-direct.log",
+      "sha256": "8ca6bb3cbaff104c1fbd9ba3211d32040dab07cf7ee68eb0669aa6b6a019cdc1",
+      "bytes": 1446,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 1,
+          "objects": 1485,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "shader_local-subthreads.log",
+      "sha256": "ee246ac245378507c51a3041d773e595f33682da3dd31e7933342a20b45b04fc",
+      "bytes": 1810,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 22,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1486,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372063631214029 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "simple-direct.log",
+      "sha256": "eda50e456eed0f8e8a3776e76c9f9a392d8f43178bea629b6ec89bb55ed3fcb1",
+      "bytes": 1236,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "direct",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "direct",
+          "nodes": 1,
+          "objects": 1484,
+          "orphan_nodes": 0,
+          "resources": 2
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "simple-subthreads.log",
+      "sha256": "90d169fa84a8b36c20187d7f22987e7e3e558391d22cdbf17b827cd28bc84bac",
+      "bytes": 1247,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1484,
+          "orphan_nodes": 0,
+          "resources": 2
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    }
+  ],
+  "minimal_repeat": [
+    {
+      "file": "repeat-1-resource_constant-subthreads.log",
+      "sha256": "96985005105e5e42b450bc2be6a0425f9da9d2627a76a082f531fb584cefd83a",
+      "bytes": 1798,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 22,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1486,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372063647991244 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-1-resource_constant-threaded.log",
+      "sha256": "2710365ce21649a2889b55fe126195864d609107e981115702ecc66d680aacc7",
+      "bytes": 1792,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 22,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1486,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372063647991245 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-1-script_constant-subthreads.log",
+      "sha256": "7a1867127641348e29839d2c93a504df69dcca0a62025d97bce16b0684d4eb44",
+      "bytes": 1283,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1485,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-1-script_constant-threaded.log",
+      "sha256": "4af5e2ba30a068dfc15d504ba62e8d870487dfcb316bea10f2c68cd190da7c9b",
+      "bytes": 1277,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1485,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-1-shader_constant-subthreads.log",
+      "sha256": "20744fd45ab8a4a912b17ff69b2ce656334713ccfce356c75d115ee02cea3be4",
+      "bytes": 1822,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 22,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1486,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372063631214029 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-1-shader_constant-threaded.log",
+      "sha256": "89654fb29054fa298b5e15ded098332def34671bb507dee802289b0ce6815d49",
+      "bytes": 1816,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 22,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1486,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372063631214028 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-1-shader_dynamic-subthreads.log",
+      "sha256": "7dbad4c9397556ad062682714e5bac708046d50c98e49ecad710c7cc028ada45",
+      "bytes": 1279,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1484,
+          "orphan_nodes": 0,
+          "resources": 2
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-1-shader_dynamic-threaded.log",
+      "sha256": "b6ae64558f66c3401d930d98fec7d4445c85412506ab782de74b386047ee91fa",
+      "bytes": 1273,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1484,
+          "orphan_nodes": 0,
+          "resources": 2
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-1-shader_local-subthreads.log",
+      "sha256": "ee246ac245378507c51a3041d773e595f33682da3dd31e7933342a20b45b04fc",
+      "bytes": 1810,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 22,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1486,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372063631214029 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-1-shader_local-threaded.log",
+      "sha256": "3b2f4d7d257bd7b01c9885d3a3fa4113e70411eae6bf157529cd07e90d657e4e",
+      "bytes": 1804,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 22,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1486,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372063631214029 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-1-simple-subthreads.log",
+      "sha256": "90d169fa84a8b36c20187d7f22987e7e3e558391d22cdbf17b827cd28bc84bac",
+      "bytes": 1247,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1484,
+          "orphan_nodes": 0,
+          "resources": 2
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-1-simple-threaded.log",
+      "sha256": "facd36e26f377a08844d574a6b07dbf4ec9a113a5c3ff69d4c93bb5fd98cda06",
+      "bytes": 1241,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1484,
+          "orphan_nodes": 0,
+          "resources": 2
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-2-resource_constant-subthreads.log",
+      "sha256": "3234b42219b50d2c86de6b4289a352b8e7a978fca22719660da8e9a452d72820",
+      "bytes": 1798,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 22,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1486,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372063647991245 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-2-resource_constant-threaded.log",
+      "sha256": "b64e34473e23c7dc756ca277ef5b1b6b21f4630c08ae9b3c9868fd196f95800c",
+      "bytes": 1792,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 22,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1486,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372063647991244 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-2-script_constant-subthreads.log",
+      "sha256": "7a1867127641348e29839d2c93a504df69dcca0a62025d97bce16b0684d4eb44",
+      "bytes": 1283,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1485,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-2-script_constant-threaded.log",
+      "sha256": "4af5e2ba30a068dfc15d504ba62e8d870487dfcb316bea10f2c68cd190da7c9b",
+      "bytes": 1277,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1485,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-2-shader_constant-subthreads.log",
+      "sha256": "20744fd45ab8a4a912b17ff69b2ce656334713ccfce356c75d115ee02cea3be4",
+      "bytes": 1822,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 22,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1486,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372063631214029 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-2-shader_constant-threaded.log",
+      "sha256": "89654fb29054fa298b5e15ded098332def34671bb507dee802289b0ce6815d49",
+      "bytes": 1816,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 22,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1486,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372063631214028 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-2-shader_dynamic-subthreads.log",
+      "sha256": "7dbad4c9397556ad062682714e5bac708046d50c98e49ecad710c7cc028ada45",
+      "bytes": 1279,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1484,
+          "orphan_nodes": 0,
+          "resources": 2
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-2-shader_dynamic-threaded.log",
+      "sha256": "b6ae64558f66c3401d930d98fec7d4445c85412506ab782de74b386047ee91fa",
+      "bytes": 1273,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1484,
+          "orphan_nodes": 0,
+          "resources": 2
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-2-shader_local-subthreads.log",
+      "sha256": "b9307cb92a0916c6094c1c8a9a0532f6186359a2ac0c3784d6c6aa456f0d219b",
+      "bytes": 1810,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 22,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1486,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372063631214028 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-2-shader_local-threaded.log",
+      "sha256": "5dbf27141dbb111a4c245f2b0681a0d8f857bdc439a4c9784efae8ad098f5532",
+      "bytes": 1804,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 22,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1486,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372063631214030 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-2-simple-subthreads.log",
+      "sha256": "90d169fa84a8b36c20187d7f22987e7e3e558391d22cdbf17b827cd28bc84bac",
+      "bytes": 1247,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1484,
+          "orphan_nodes": 0,
+          "resources": 2
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-2-simple-threaded.log",
+      "sha256": "facd36e26f377a08844d574a6b07dbf4ec9a113a5c3ff69d4c93bb5fd98cda06",
+      "bytes": 1241,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1484,
+          "orphan_nodes": 0,
+          "resources": 2
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-3-resource_constant-subthreads.log",
+      "sha256": "3234b42219b50d2c86de6b4289a352b8e7a978fca22719660da8e9a452d72820",
+      "bytes": 1798,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 22,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1486,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372063647991245 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-3-resource_constant-threaded.log",
+      "sha256": "93519d8a1038e5d769cc7446a14750cadc4e73efef3d031292fc26867ba1da4d",
+      "bytes": 1438,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1485,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-3-script_constant-subthreads.log",
+      "sha256": "7a1867127641348e29839d2c93a504df69dcca0a62025d97bce16b0684d4eb44",
+      "bytes": 1283,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1485,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-3-script_constant-threaded.log",
+      "sha256": "4af5e2ba30a068dfc15d504ba62e8d870487dfcb316bea10f2c68cd190da7c9b",
+      "bytes": 1277,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1485,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-3-shader_constant-subthreads.log",
+      "sha256": "20744fd45ab8a4a912b17ff69b2ce656334713ccfce356c75d115ee02cea3be4",
+      "bytes": 1822,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 22,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1486,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372063631214029 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-3-shader_constant-threaded.log",
+      "sha256": "9137e8ec4abefcfcc855a204237fbd41dd0f832f81c7aebd9a22c0c56c4a1377",
+      "bytes": 1816,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 22,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1486,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372063647991245 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-3-shader_dynamic-subthreads.log",
+      "sha256": "7dbad4c9397556ad062682714e5bac708046d50c98e49ecad710c7cc028ada45",
+      "bytes": 1279,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1484,
+          "orphan_nodes": 0,
+          "resources": 2
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-3-shader_dynamic-threaded.log",
+      "sha256": "b6ae64558f66c3401d930d98fec7d4445c85412506ab782de74b386047ee91fa",
+      "bytes": 1273,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1484,
+          "orphan_nodes": 0,
+          "resources": 2
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-3-shader_local-subthreads.log",
+      "sha256": "b9307cb92a0916c6094c1c8a9a0532f6186359a2ac0c3784d6c6aa456f0d219b",
+      "bytes": 1810,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 22,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1486,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372063631214028 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-3-shader_local-threaded.log",
+      "sha256": "2434cf5c63c2ee33850da28f3d068c0b898ec487083de31c978aede0fa348e92",
+      "bytes": 1804,
+      "functional_gate": "PASS",
+      "shutdown_status": "OPEN",
+      "diagnostics": [
+        {
+          "kind": "ObjectDB",
+          "count": 1,
+          "line": 22,
+          "message": "WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details)."
+        }
+      ],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1486,
+          "orphan_nodes": 0,
+          "resources": 3
+        }
+      ],
+      "leaked_instances": [
+        "Leaked instance: RefCounted:9223372063647991245 - Reference count: 0"
+      ],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-3-simple-subthreads.log",
+      "sha256": "90d169fa84a8b36c20187d7f22987e7e3e558391d22cdbf17b827cd28bc84bac",
+      "bytes": 1247,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "subthreads",
+          "nodes": 1,
+          "objects": 1484,
+          "orphan_nodes": 0,
+          "resources": 2
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    },
+    {
+      "file": "repeat-3-simple-threaded.log",
+      "sha256": "facd36e26f377a08844d574a6b07dbf4ec9a113a5c3ff69d4c93bb5fd98cda06",
+      "bytes": 1241,
+      "functional_gate": "PASS",
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "diagnostics": [],
+      "samples": [
+        {
+          "iteration": 0,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1483,
+          "orphan_nodes": 0,
+          "resources": 1
+        },
+        {
+          "iteration": 1,
+          "mode": "threaded",
+          "nodes": 1,
+          "objects": 1484,
+          "orphan_nodes": 0,
+          "resources": 2
+        }
+      ],
+      "leaked_instances": [],
+      "resources_in_use": [],
+      "other_warnings": []
+    }
+  ],
+  "qa_file_sha256": {
+    "scripts/ci/f5_quit_lifetime_probe.gd.txt": "e3869dc7cdd58ff7ecbfd77732bf19769db03f75ba0dd08ebc8fc94f1ea5e01f",
+    "scripts/ci/travel_load_lifetime_probe.gd.txt": "85216a76f2d87402f6c3970e746ccf90a8d5145182284e071ec66fc01ee54b00",
+    "scripts/ci/run_f5_lifetime.py": "49bad7b52e1543ad0f69f0dd751bc0e50c674da05badc5124852592c8979646e",
+    "scripts/ci/test_f5_lifetime.py": "e909dde493b7c4db293fe83ecad65a313062ad1224a3ba38dd1605c323d3c0f4",
+    ".github/workflows/f5-quit-lifetime.yml": "90c105e2808f414d2bf89c0c043eee401ff3831137f4d78bdcb86ef19a24bd7a"
+  }
+}

@@ -1,5 +1,5 @@
 extends SceneTree
-## Standalone diagnostic: same real scene resource, no instantiation/navigation,
+## Standalone diagnostic: same real scene/script resource, no instantiation/navigation,
 ## no audio or save changes. Use a fresh process for each mode.
 
 func _initialize() -> void:
@@ -17,24 +17,25 @@ func _sample(index: int, mode: String) -> void:
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size() != 3 or args[0] not in ["direct", "threaded", "subthreads"] or not args[1].is_valid_int():
-		push_error("Usage: -- direct|threaded|subthreads count res://scene.tscn")
+		push_error("Usage: -- direct|threaded|subthreads count res://scene.tscn|res://dependency.gd")
 		quit(2)
 		return
 	var mode := args[0]
 	var count := int(args[1])
 	var path := args[2]
-	if count < 1 or count > 100 or not path.begins_with("res://") or not path.ends_with(".tscn"):
+	if count < 1 or count > 100 or not path.begins_with("res://") or not (path.ends_with(".tscn") or path.ends_with(".gd")):
 		push_error("Invalid diagnostic input")
 		quit(2)
 		return
+	var type_hint := "PackedScene" if path.ends_with(".tscn") else "Script"
 	await process_frame
 	_sample(0, mode)
 	for i in count:
-		var scene: PackedScene
+		var scene: Resource
 		if mode == "direct":
-			scene = ResourceLoader.load(path, "PackedScene") as PackedScene
+			scene = ResourceLoader.load(path, type_hint)
 		else:
-			var err := ResourceLoader.load_threaded_request(path, "PackedScene", mode == "subthreads")
+			var err := ResourceLoader.load_threaded_request(path, type_hint, mode == "subthreads")
 			if err != OK:
 				push_error("Unexpected sequential request result: " + error_string(err))
 				quit(1)
@@ -50,9 +51,9 @@ func _run() -> void:
 				push_error("Threaded scene resource failed")
 				quit(1)
 				return
-			scene = ResourceLoader.load_threaded_get(path) as PackedScene
+			scene = ResourceLoader.load_threaded_get(path)
 		if scene == null:
-			push_error("Scene resource missing")
+			push_error("Requested resource missing")
 			quit(1)
 			return
 		scene = null

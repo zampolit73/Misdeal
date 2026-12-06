@@ -1,5 +1,12 @@
 # Misdeal — changelog
 
+## Demo readiness 14.4 — actual F5 quit and minimal loader diagnostic · 2026-12-06
+
+- Verify 14.3 raw CI, independently replay all 14 packed gates from 47-member original artifact, strict Forge/Relic/Ritual clean; retain four outstanding shutdown groups.
+- Actual menu/pause Save Exit and relaunch in separate processes, two independent headless 37/37 checks; three Main/Continue cycles release old scenes and plateau; WAV shutdown finding remains open.
+- Reproduce resource-loader teardown outside Misdeal with tiny script preloads, direct/background controls and repeated cases; actual Travel dependency probes and 24-load counters preserved. No synchronous production bypass or audio/media changes.
+- Add matched headless/native graphical diagnostic workflow, 27/27 local harness cases functional (10 OPEN), six parser and 14 raw export tests pass; native evidence pending, no release clearance.
+
 ## Demo readiness 14.3 — shutdown triage and strict gates · 2026-12-06
 
 - Verify 14.2 raw CI and actual 47-member evidence, including all five live V5 families and real receipt.

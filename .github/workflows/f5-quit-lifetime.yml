@@ -1,0 +1,55 @@
+name: F5 quit and threaded lifetime (diagnostic)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/f5-quit-lifetime.yml'
+      - 'scripts/ci/f5_quit_lifetime_probe.gd.txt'
+      - 'scripts/ci/travel_load_lifetime_probe.gd.txt'
+      - 'scripts/ci/run_f5_lifetime.py'
+      - 'scripts/ci/test_f5_lifetime.py'
+permissions:
+  contents: read
+jobs:
+  lifetime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        display: [headless, native]
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test diagnostic parser and install verified Godot
+        run: |
+          python3 -m unittest discover -s scripts/ci -p test_f5_lifetime.py -v
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Install native graphical software renderer
+        if: matrix.display == 'native'
+        run: |
+          if ! command -v xvfb-run >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri
+          fi
+      - name: Import actual project
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-import-XXXXXX) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/lifetime-import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/lifetime-import.log"; then exit 1; fi
+      - name: Actual quit buttons, save relaunch and loader controls
+        run: |
+          python3 scripts/ci/run_f5_lifetime.py --godot "$GODOT" --display "${{ matrix.display }}" --output "$RUNNER_TEMP/lifetime"
+      - name: Preserve all diagnostics, including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f5-quit-lifetime-${{ matrix.display }}
+          path: |
+            ${{ runner.temp }}/lifetime/
+            ${{ runner.temp }}/lifetime-import.log
+          if-no-files-found: error
+          retention-days: 30

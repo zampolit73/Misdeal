@@ -1,0 +1,175 @@
+extends SceneTree
+## Observes actual Main/New Game/Intro/Ranger/Table/Pause/Main/Continue/Save Exit.
+## External QA script; normal game buttons and router, no manufactured slot/state.
+const MAIN := "res://scenes/main/main.tscn"
+const INTRO := "res://scenes/intro/intro.tscn"
+const SELECT := "res://scenes/class_select/class_select.tscn"
+const TABLE := "res://scenes/table/table.tscn"
+var state: Node
+var service: RefCounted
+var checks := 0
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _check(ok: bool, label: String) -> bool:
+	checks += 1
+	print("F5_QUIT_CHECK ", JSON.stringify({"pass":ok,"check":label}))
+	if not ok:
+		push_error(label)
+		quit(1)
+	return ok
+
+func _frames(count: int) -> void:
+	for i in count:
+		await process_frame
+
+func _wait(predicate: Callable) -> bool:
+	var deadline := Time.get_ticks_msec() + 45000
+	while Time.get_ticks_msec() < deadline:
+		await process_frame
+		if predicate.call():
+			return true
+	return false
+
+func _scene(path: String) -> bool:
+	return is_instance_valid(current_scene) and current_scene.scene_file_path == path and not root.get_node("SceneTransition")._busy
+
+func _table() -> bool:
+	return _scene(TABLE) and current_scene.can_open_table_modal()
+
+func _click(button: Button) -> bool:
+	if not is_instance_valid(button) or not button.is_visible_in_tree() or button.disabled:
+		return false
+	var point := button.get_global_transform_with_canvas() * (button.size * 0.5)
+	var move := InputEventMouseMotion.new()
+	move.position = point
+	move.global_position = point
+	root.push_input(move, true)
+	await _frames(5)
+	for down in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.position = point
+		event.global_position = point
+		event.pressed = down
+		event.button_mask = MOUSE_BUTTON_MASK_LEFT if down else 0
+		root.push_input(event, true)
+		await _frames(2)
+	return true
+
+func _escape() -> void:
+	for down in [true, false]:
+		var event := InputEventKey.new()
+		event.keycode = KEY_ESCAPE
+		event.physical_keycode = KEY_ESCAPE
+		event.pressed = down
+		root.push_input(event)
+		await _frames(2)
+
+func _settle() -> void:
+	# Actual elapsed time, not an artificial production cleanup or audio stop.
+	var deadline := Time.get_ticks_msec() + 500
+	while Time.get_ticks_msec() < deadline:
+		await process_frame
+		OS.delay_msec(1)
+
+func _sample(label: String) -> void:
+	print("F5_QUIT_SAMPLE ", JSON.stringify({
+		"label":label, "objects":int(Performance.get_monitor(Performance.OBJECT_COUNT)),
+		"resources":int(Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT)),
+		"nodes":int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),
+		"orphan_nodes":int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)),
+	}))
+
+func _slot() -> Dictionary:
+	var data: Dictionary = service.read_slot(state)
+	data.erase("saved_at")
+	return data
+
+func _quit_via(button: Button, mode: String) -> void:
+	if not _check(is_instance_valid(button) and button.is_visible_in_tree() and not button.disabled, "enabled production quit button"):
+		return
+	# This observer receives the real button's pressed signal AFTER its
+	# production handlers. No quit() success fallback in this driver.
+	button.pressed.connect(func() -> void:
+		print("F5_QUIT_RESULT ", mode, " ", checks, " ", checks, " 0")
+	, CONNECT_ONE_SHOT)
+	await _click(button)
+	push_error("Production quit did not terminate SceneTree")
+	quit(1)
+
+func _run() -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.size() != 2 or args[0] not in ["main","fresh","resume"] or not args[1].is_valid_int() or int(args[1]) < 0 or int(args[1]) > 8 or not OS.get_user_data_dir().begins_with("/tmp/misdeal-control-"):
+		push_error("Requires isolated /tmp/misdeal-control-* profile: -- main|fresh|resume cycles")
+		quit(2)
+		return
+	var mode := args[0]
+	var cycles := int(args[1])
+	var headless := DisplayServer.get_name() == "headless"
+	print("F5_QUIT_ENV ", JSON.stringify({"display":DisplayServer.get_name(),"mode":mode,"cycles":cycles,"headless":headless}))
+	if headless:
+		process_frame.connect(func(): RenderingServer.frame_post_draw.emit())
+	state = root.get_node("RunState")
+	service = load("res://scripts/core/run_save_service.gd").instance()
+	service.path = "user://current_run.json"
+	load("res://scripts/memory/memory_profile.gd").instance().open_profile("user://memory_glass.json")
+	load("res://scripts/core/wizard_archive.gd").instance().open_profile("user://wizard_archive.json")
+	seed(29002)
+	var initial := _slot()
+	if not _check(initial.is_empty() == (mode != "resume"), "correct fresh or persisted profile"):
+		return
+	change_scene_to_file(MAIN)
+	if not _check(await _wait(func(): return _scene(MAIN)), "actual Main"):
+		return
+	await _settle()
+	_sample("main_0")
+	if mode == "main":
+		await _quit_via(current_scene.get_node("ExitButton"), mode)
+		return
+	if mode == "fresh":
+		if not _check(await _click(current_scene.get_node("StartButton")) and await _wait(func(): return _scene(INTRO)), "New Game -> Intro"):
+			return
+		if not _check(await _click(current_scene.get_node("SkipButton")) and await _wait(func(): return _scene(SELECT)), "Skip -> class selection"):
+			return
+		if not _check(await _click(current_scene.get_node("Frame/Cards/Ranger")) and current_scene.selected_role == "ranger", "select Ranger"):
+			return
+		if not _check(await _click(current_scene.get_node("Frame/ConfirmButton")) and await _wait(_table), "confirm -> first settled Table"):
+			return
+	else:
+		if not _check(await _click(current_scene.get_node("ContinueButton")) and await _wait(_table), "relaunch Continue -> settled Table"):
+			return
+	var pause := root.get_node("RunMenu")
+	if not _check(await _wait(func(): return not _slot().is_empty()) and state.protagonist_role == "ranger", "valid actual checkpoint"):
+		return
+	await _settle()
+	var expected := _slot()
+	if mode == "resume" and not _check(initial == expected, "exact persisted checkpoint after relaunch (excluding saved_at)"):
+		return
+	_sample("table_0")
+	for i in cycles:
+		var old: WeakRef = weakref(current_scene)
+		await _escape()
+		if not _check(paused and is_instance_valid(pause.menu), "Escape -> pause %d" % i):
+			return
+		if not _check(await _click(pause.menu.get_node("PausePanel/MainMenuButton")) and is_instance_valid(pause.menu.get_node_or_null("SystemDialog")), "return confirmation %d" % i):
+			return
+		if not _check(await _click(pause.menu.get_node("SystemDialog/Panel/ReturnButton")) and await _wait(func(): return _scene(MAIN)), "return Main %d" % i):
+			return
+		await _settle()
+		if not _check(old.get_ref() == null and not paused and not is_instance_valid(pause.menu), "old Table and pause freed %d" % i):
+			return
+		_sample("main_%d" % (i+1))
+		old = weakref(current_scene)
+		if not _check(await _click(current_scene.get_node("ContinueButton")) and await _wait(_table), "Continue -> Table %d" % i):
+			return
+		await _settle()
+		if not _check(old.get_ref() == null and _slot() == expected, "old Main freed and exact checkpoint %d" % i):
+			return
+		_sample("table_%d" % (i+1))
+	await _escape()
+	if not _check(paused and is_instance_valid(pause.menu) and pause.safe_scene() == TABLE, "safe final pause"):
+		return
+	_sample("save_exit")
+	await _quit_via(pause.menu.get_node("PausePanel/SaveExitButton"), mode)
