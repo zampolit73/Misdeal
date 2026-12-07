@@ -1,5 +1,8 @@
 # Misdeal — active decision register
 
+**Combat Diversity 2.6 experimental candidate (2026-12-07):** [Kennels](COMBAT_DIVERSITY_2_6.md). C limits repeated special commands via 3s per-hound active native rest after actual release; other hound remains eligible, global rest unchanged. Native hit stop does not consume this time. Same fixed-path contact, no extra attack or stats. No art/owner/production approval; runtime pending.
+
+
 **Verified Orchard 2.4 CI (2026-12-07):** [96 actual rows](qa/combat_diversity_25/cases.json), exact main 76a3023 [Combat Diversity 47763301527](https://github.com/zampolit73/Misdeal/actions/runs/47763301527), Court 47763301516 and broad smoke 47763301720 all green. 1385/1385, 32 triples, 466 F6. Wins A/B/C 32/32 each, human HP loss 845.3/803.1/788.7; redirects 0/6/6, paired focuses and genuinely redirected hits all zero. C fails natural follow-up pressure hypothesis; diagnostic only. Inherited Act II pressure still untested.
 
 

@@ -231,11 +231,20 @@ static func entries() -> Array[Dictionary]:
 		var path := "res://scenes/dev/combat_diversity_kennels_" + str(spec[0]) + ".tscn"
 		rows.append({"id":"diversity16:kennels_"+str(spec[0]),"act":"I","group":"БОЙ",
 			"title":"КАРАУЛЬНАЯ ПСАРНЯ · "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
-			"search":"diversity16 combat diversity cursed_kennels"+(" diversity17" if spec[0] == "b" else ""),
+			"search":"diversity16 diversity27 combat diversity cursed_kennels"+(" diversity17" if spec[0] == "b" else ""),
 			"variant_label":"Расстановка врага (QA):",
 			"variants":[{"label":"Первый пёс сверху","value":0},{"label":"Первый пёс снизу","value":1}],
 			"desc":"Сравните обычные атаки и бросок по фиксированной линии с перехватом. Псы и псарь — временные бойцы первого акта; фон временный. F9 — повтор, F10 — хаб."})
 		used[path] = true
+	# Mechanical C uses the same temporary crypt, not a selected new plate.
+	var kennels_c := "res://scenes/dev/combat_diversity_kennels_c.tscn"
+	rows.append({"id":"diversity27:kennels_c","act":"I","group":"БОЙ",
+		"title":"КАРАУЛЬНАЯ ПСАРНЯ · C · РАЗДЕЛЬНАЯ ПЕРЕДЫШКА","scene":kennels_c,"prep":"party","isolated":true,
+		"search":"diversity27 diversity16 combat diversity cursed_kennels",
+		"variant_label":"Расстановка врага (QA):",
+		"variants":[{"label":"Первый пёс сверху","value":0},{"label":"Первый пёс снизу","value":1}],
+		"desc":"Каждый пёс после восстановления получает 3 секунды обычного боя; второй может бросаться по прежней схеме. Временный фон и роли; только QA."})
+	used[kennels_c] = true
 	# Kennels visual candidates: exact 1.6 B combat, not another mechanic A/B.
 	for spec in [["a","A · Каменные стойла"],["b","B · Караульный двор"],["c","C · Псарня у пролома"]]:
 		var path := "res://scenes/dev/combat_diversity_kennels_art_" + str(spec[0]) + ".tscn"

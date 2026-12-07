@@ -3,6 +3,7 @@ extends "res://scripts/battle/battle.gd"
 const TACTICS := preload("res://scripts/dev/combat_diversity_kennels_tactics.gd")
 const DEFINITION := preload("res://resources/encounters/qa_combat_diversity/cursed_kennels.tres")
 @export var lunging := true
+@export var individual_rest := false
 var kennels_tactics: Node2D
 var _pilot_started := false
 var _last_phase := -2
@@ -23,6 +24,7 @@ func _ready() -> void:
 	kennels_tactics = TACTICS.new()
 	units_layer.add_child(kennels_tactics)
 	kennels_tactics.configure(units,lunging)
+	kennels_tactics.individual_rest = individual_rest
 	for actor: BattleUnit in units:
 		if actor.team == 1:
 			actor.show_enemy_name = true
@@ -34,6 +36,9 @@ func _load_selected_encounter() -> EncounterData:
 		data.title += " · A"
 		data.planning_hint = "ОБЫЧНЫЕ АТАКИ · КОНТРОЛЬНАЯ ГРУППА."
 		data.planning_hint_detail = "Те же противники, позиции и характеристики; без особых рывков."
+	elif individual_rest:
+		data.title += " · C"
+		data.planning_hint_detail += " После броска каждый пёс не менее 3 секунд действует в обычном бою перед новой командой псаря."
 	return data
 
 func _get_placement_regions() -> Array[Rect2]:

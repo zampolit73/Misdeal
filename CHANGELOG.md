@@ -1,5 +1,11 @@
 # Misdeal — changelog
 
+## Combat Diversity 2.6 — Kennels individual native-rest QA (2026-12-07)
+
+- Add isolated C: each released hound gets at least 3s active native time before another special; partner remains eligible, existing geometry and damage retained.
+- Add 120-case matched matrix and controlled rest test. Runtime/balance pending, no campaign or art changes.
+
+
 **Verified Orchard 2.4 CI (2026-12-07):** [96 actual rows](qa/combat_diversity_25/cases.json), exact main 76a3023 [Combat Diversity 47763301527](https://github.com/zampolit73/Misdeal/actions/runs/47763301527), Court 47763301516 and broad smoke 47763301720 all green. 1385/1385, 32 triples, 466 F6. Wins A/B/C 32/32 each, human HP loss 845.3/803.1/788.7; redirects 0/6/6, paired focuses and genuinely redirected hits all zero. C fails natural follow-up pressure hypothesis; diagnostic only. Inherited Act II pressure still untested.
 
 

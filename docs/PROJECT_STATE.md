@@ -1,5 +1,8 @@
 # Misdeal — project state
 
+**Combat Diversity 2.6 — Kennels individual native-rest candidate (2026-12-07):** [candidate and plan](COMBAT_DIVERSITY_2_6.md). F6 I/БОЙ `diversity27` C preserves fixed paths, first-body strike, handler death/alternation, adds 3s per-hound active native time after release; partner may lunge independently. Same temporary crypt and roster as A/B; no Kennels art selection. 120-case/40-triple CI planned, no runtime result yet. Ferry 2.5 import passed, matrix pending; Orchard verified diagnostic only. Next verify exact CI, then Armory; no production change.
+
+
 **Verified Orchard 2.4 CI (2026-12-07):** [96 actual rows](qa/combat_diversity_25/cases.json), exact main 76a3023 [Combat Diversity 47763301527](https://github.com/zampolit73/Misdeal/actions/runs/47763301527), Court 47763301516 and broad smoke 47763301720 all green. 1385/1385, 32 triples, 466 F6. Wins A/B/C 32/32 each, human HP loss 845.3/803.1/788.7; redirects 0/6/6, paired focuses and genuinely redirected hits all zero. C fails natural follow-up pressure hypothesis; diagnostic only. Inherited Act II pressure still untested.
 
 

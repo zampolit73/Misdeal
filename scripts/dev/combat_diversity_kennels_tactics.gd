@@ -20,6 +20,11 @@ var handler: BattleUnit
 var source: BattleUnit
 var marked: BattleUnit
 var enabled := false
+var individual_rest := false
+const HOUND_NATIVE_REST := 3.0
+var native_rest: Dictionary = {}
+var rest_violations := 0
+var rest_skips := 0
 var running := false
 var phase := WAIT
 var remaining := 0.0
@@ -101,6 +106,9 @@ func _try_warning() -> void:
 		var hound := hounds[index]
 		if not _alive(hound) or not hound.combat_started or hound.attack_animating or hound.hit_stop_time > 0.0:
 			continue
+		if individual_rest and float(native_rest.get(index,0.0)) > 0.0:
+			rest_skips += 1
+			continue
 		var target := _choose_target(hound)
 		if target == null:
 			continue
@@ -120,6 +128,10 @@ func _try_warning() -> void:
 		held = true
 		warnings += 1
 		active_path = {"hound":index,"marked":marked.visual_role,"origin":[origin.x,origin.y],"endpoint":[endpoint.x,endpoint.y],"status":"warning"}
+		if individual_rest:
+			active_path["native_rest_at_warning"] = float(native_rest.get(index,0.0))
+			if active_path.native_rest_at_warning > 0.0:
+				rest_violations += 1
 		paths.append(active_path)
 		phase = WARN
 		remaining = WARNING_SECONDS
@@ -131,6 +143,10 @@ func _release() -> void:
 		source.target = null
 		source.target_refresh_cooldown = 0.0
 		source.visual_moving = false
+		if individual_rest:
+			var index := hounds.find(source)
+			if index >= 0:
+				native_rest[index] = HOUND_NATIVE_REST
 		# The lunge replaces an attack; no immediately duplicated normal hit.
 		source.attack_cooldown = maxf(source.attack_cooldown,source.attack_interval)
 	held = false
@@ -158,6 +174,7 @@ func stop(reason: String = "terminal_or_exit") -> void:
 	if phase != WAIT:
 		_cancel_current(reason)
 	running = false
+	native_rest.clear()
 	queue_redraw()
 
 func _on_actor_died(actor: BattleUnit) -> void:
@@ -245,6 +262,11 @@ func advance(delta: float) -> void:
 		_cancel_current("source_invalid")
 		return
 	var time := maxf(delta,0.0)
+	if individual_rest:
+		for index in native_rest.keys():
+			var hound: BattleUnit = hounds[index]
+			if _alive(hound) and hound.combat_started and hound.hit_stop_time <= 0.0:
+				native_rest[index] = maxf(0.0,float(native_rest[index])-time)
 	match phase:
 		WAIT:
 			remaining -= time
