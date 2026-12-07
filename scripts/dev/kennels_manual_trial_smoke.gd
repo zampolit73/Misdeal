@@ -197,7 +197,7 @@ func _run() -> void:
 	if mode=="resume_retry":
 		if not _check(state.last_deal_used and not state.last_deal_pending and state.last_deal_hp_penalty==15.0 and not b.battle_finished,"paid retry survived process restart"): return
 	var hint: Label = b.combat_plan_controller.ui.board_hint
-	if not _check(hint.text == b.encounter.planning_hint and hint.text.contains("ЛИНИЮ РЫВКА") and hint.tooltip_text.contains("Первый живой герой") and hint.tooltip_text.contains("гибель псаря"),"actual planning hint explains line interception and handler"): return
+	if not _check(hint.text == b.encounter.planning_hint and hint.text.contains("ЛИНИЯ РЫВКА") and hint.tooltip_text.contains("Первый живой герой") and hint.tooltip_text.contains("гибель псаря"),"actual planning hint explains line interception and handler"): return
 	var font := hint.get_theme_font("font")
 	if not _check(font.get_string_size(hint.text,HORIZONTAL_ALIGNMENT_LEFT,-1,hint.get_theme_font_size("font_size")).x <= hint.size.x,"hint fits narrow planning header"): return
 	await _capture("battle_prep")

@@ -297,4 +297,6 @@ func _return_to_table(action: String) -> void:
 	var travel := TRAVEL_CATALOG.context_for("whispering_well", "", RunState.party_roles,
 		wizard_line.text, false, {"batch_03_action": action, "jack_companion": RunState.has_jack_companion()})
 	RunState.complete_active_card()
+	# Like ordinary events, persist the resolved card before the travel scene.
+	preload("res://scripts/core/run_save_service.gd").instance().write_slot(RunState)
 	SCENE_ROUTER.after_resolution(self, travel)

@@ -12,6 +12,7 @@ on:
       - 'scripts/core/**'
       - 'scripts/battle/**'
       - 'scripts/table/**'
+      - 'scripts/event/**'
       - 'scripts/reward/**'
       - 'scripts/main.gd'
       - 'scripts/run_end/**'

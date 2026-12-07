@@ -1,0 +1,71 @@
+name: Guard Kennels pre-III tactical counterplay
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kennels-tactical-audit.yml'
+      - 'scripts/dev/kennels_early_prefix_run.gd'
+      - 'scripts/dev/kennels_tactical_audit.gd'
+      - 'scripts/dev/kennels_slot_pressure_audit.gd'
+      - 'scripts/dev/act1_control_run.gd'
+      - 'scripts/dev/armory*audit.gd'
+      - 'scripts/dev/combat_diversity_kennels*.gd'
+      - 'scripts/ci/verify_kennels_tactical_audit.py'
+      - 'scripts/core/**'
+      - 'scripts/battle/**'
+      - 'scripts/event/**'
+      - 'scripts/table/**'
+      - 'scripts/reward/**'
+      - 'resources/encounters/**'
+      - 'resources/units/**'
+      - 'resources/artifacts/**'
+      - 'resources/upgrades/**'
+      - 'docs/qa/combat_diversity_57/**'
+permissions:
+  contents: read
+jobs:
+  tactics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/kennels-tactics"
+          mkdir -p "$dest/prefix"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Replay the eighteen actual pre-III checkpoints, including Well regression
+        run: |
+          set -euo pipefail
+          export DEST="$RUNNER_TEMP/kennels-tactics/prefix"
+          xargs -P2 -n4 bash -c 'set -euo pipefail
+            home=$(mktemp -d /tmp/misdeal-control-XXXXXX)
+            trap "rm -rf \"$home\"" EXIT
+            log="$DEST/$1-$2-$3.log"
+            XDG_DATA_HOME="$home" timeout 180s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/kennels_early_prefix_run.gd -- "$@" > "$log" 2>&1
+            grep -q "^KENNELS_PREFIX " "$log"
+            if grep -Eq "SCRIPT ERROR|Parse Error|KENNELS_PREFIX_FAIL|Assertion failed" "$log"; then exit 1; fi' _ < docs/qa/combat_diversity_57/prefix_cases.txt
+      - name: Exercise all actual planner fights and independently verify the evidence
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/kennels-tactics"
+          home=$(mktemp -d /tmp/misdeal-kennels57-XXXXXX)
+          trap 'rm -rf "$home"' EXIT
+          XDG_DATA_HOME="$home" timeout 1200s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/kennels_tactical_audit.gd -- "$dest/raw.json" 2>&1 | tee "$dest/cases.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|KENNELS_SLOT_FAIL|KENNELS_PAIR_ART_FAIL|KENNELS_LIVING_FAIL' "$dest/cases.log"; then exit 1; fi
+          python3 scripts/ci/verify_kennels_tactical_audit.py "$dest/results.json" "$dest/raw.json" --prefix-logs "$dest/prefix"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kennels-tactical-audit
+          path: ${{ runner.temp }}/kennels-tactics/
+          if-no-files-found: error
+          retention-days: 14
