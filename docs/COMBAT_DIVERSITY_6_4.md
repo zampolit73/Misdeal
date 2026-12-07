@@ -45,3 +45,7 @@ python3 scripts/ci/verify_battery_slot_pressure.py /tmp/battery64-cases.json /tm
 ```
 
 [Exact-revision CI workflow](../.github/workflows/battery-slot-pressure.yml) uploads raw ledger, revision and complete log. Local import and runner passed; new remote execution pending. The 6.3 native verdict is independent and already verified.
+
+## 6.5 follow-up — physical deployment qualification
+
+Exact-revision [CI 47881426008](https://github.com/zampolit73/Misdeal/actions/runs/47881426008) succeeded, reproducing 3,729 checks / 148 fights. 6.5 added the actual drag-release friendly-overlap assertion which 6.4 did not perform: one historical spread deployment among the 11 selected profiles (late Mage/Ranger/Jack, formation 0) overlaps Mage and Jack. Therefore “legal” in 6.4 means clamped and editable, not a fully proved drag-release-legal cohort. Historical records are intentionally frozen; the [6.5 counterplay audit](COMBAT_DIVERSITY_6_5.md) repositions the affected hero only, reruns all four paired plans, and preserves unaffected baselines. Do not generalize full UI legality to 6.4.
