@@ -2995,6 +2995,32 @@
       "files": {
         "shaders/armory_forge_living.gdshader": "2c85bedc382d50c104aa4d29b828da7d0287b056967a6e124ad978c1e378c4bf"
       }
+    },
+    {
+      "id": "combat-diversity-411-armory-card-art-candidates",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and technical packing",
+      "revision": "2026-12-07 Combat Diversity 4.11 three independent original card illustrations",
+      "obtained_on": "2026-12-07",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/combat_diversity_armory_card/README.md",
+      "rights_review": "Exact project-owned references, original prompts, decoded lossless masters/runtime exports. DEV provenance only; no release clearance or owner acceptance.",
+      "files": {
+        "assets/source_archive/combat_diversity_armory_card/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/combat_diversity_armory_card/export.json": "f128e2d550e73002a05c45733a39c98d363de6cc7763324b885023ae07a3f8b8",
+        "assets/source_archive/combat_diversity_armory_card/a_master.webp": "2f674df98a185ab3db23d719e6db06b6b315c8a396ac9bd8b5d56ca11a87ba5a",
+        "assets/source_archive/combat_diversity_armory_card/a_prompt.txt": "064886ecef63fc4d6fe1a634b028e525939b4e8eed27b23411f4008059e0004f",
+        "assets/source_archive/combat_diversity_armory_card/b_master.webp": "8e1aa5f4f291c1235c23f6b91bd3736ec7023903eea575b63ae2d2c943297f13",
+        "assets/source_archive/combat_diversity_armory_card/b_prompt.txt": "c280ec047fe75557704b6bcf2c08f84bdbe622469dc2ba79400dc5de877dc3da",
+        "assets/source_archive/combat_diversity_armory_card/c_master.webp": "63c7fc281bdc8e56d880049d49ec27991aa347e793a444b650610128c580b2c0",
+        "assets/source_archive/combat_diversity_armory_card/c_prompt.txt": "3699e27d1ab088c965a750b47ee2ee8526ce78fbe25c409368ab8bb34efb30a6",
+        "assets/pixel/card_unification_v1/qa_armory/a.webp": "29ac9299d926e9d755166a16b4177c81bbf7596adf11eba401a89ac45d28a3b6",
+        "assets/pixel/card_unification_v1/qa_armory/b.webp": "b8a248e40238a94627cf6753121b22b4410a0f175588ff96a2301c4e002462f0",
+        "assets/pixel/card_unification_v1/qa_armory/c.webp": "5ba5ef7e4f296e4586ed09ba0ac63fd72a6c1286e6d5036f55409a3e0c38aebc"
+      }
     }
   ],
   "release": {

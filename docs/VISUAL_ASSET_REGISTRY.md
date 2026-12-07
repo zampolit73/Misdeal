@@ -1,3 +1,7 @@
+## Cursed Armory card art A/B/C · Combat Diversity 4.11 (7 December 2026)
+
+Three independent original illustrations, pixel-identical decoded RGB masters, 448×274 lossless runtime crops, exact reference/prompt/export provenance. [Archive](../assets/source_archive/combat_diversity_armory_card/README.md); registry `combat-diversity-411-armory-card-art-candidates`. Actual DS3 F6 gallery only, owner selection and native approval pending; A recommended, B grip review. Existing QA card resource and F5 unchanged.
+
 ## Cursed Armory three original roles · Combat Diversity 4.2 (7 December 2026)
 
 Owner-selected B atlas family now in three isolated real F6 A/B/C mechanics scenes (two layouts), using existing registered assets without source or export changes. Exact matched per-instance mechanical evidence, new native actual combat review pending. [Implementation/evidence](COMBAT_DIVERSITY_4_2.md). Temporary Iron Wall only; no production/arena/animation acceptance.

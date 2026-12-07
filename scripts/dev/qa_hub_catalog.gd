@@ -234,6 +234,11 @@ static func entries() -> Array[Dictionary]:
 			"scene":"res://scenes/main/main.tscn","prep":"","armory_campaign_slot":slot,"armory_campaign_resume":true,
 			"search":"diversity49 armory campaign trial",
 			"desc":"Открывает главное меню с сохранением этой QA-позиции, в том числе после перезапуска Godot. Нажмите «Продолжить». Личная партия не затронута."})
+	var armory_card_gallery := "res://scenes/dev/armory_card_gallery.tscn"
+	rows.append({"id":"diversity411:armory_card_art","act":"I","group":"КАРТЫ","title":"ПРОКЛЯТАЯ ОРУЖЕЙНАЯ · A/B/C · ИЛЛЮСТРАЦИИ",
+		"scene":armory_card_gallery,"prep":"","isolated":true,"search":"diversity411 armory card art",
+		"desc":"Три оригинальные иллюстрации в общей рамке DS3 и временный фон для сравнения. Клик открывает крупную карту. Без изменения колоды, сохранений или выбранной арены."})
+	used[armory_card_gallery] = true
 	# Owner-selected B first; retain A/C and temporary baseline for reversible F6 comparison.
 	for spec in [["b","B · Артиллерийская галерея · ВЫБРАНО"],["a","A · Открытый бастион"],["c","C · Батарея у пролома"]]:
 		var path := "res://scenes/dev/combat_diversity_battery_art_" + str(spec[0]) + ".tscn"

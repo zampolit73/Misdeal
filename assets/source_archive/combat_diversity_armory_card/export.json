@@ -1,0 +1,99 @@
+{
+  "source_commit": "92d0fd0c7eca060f7b0b72c9d3f62034390b90cc",
+  "generator": "built-in ChatGPT image generation; three independent requests",
+  "references": [
+    {
+      "path": "assets/source_archive/combat_diversity_armory_roles/abc_concepts.webp",
+      "sha256": "632edad08ea342c15b5b37afd06957abfdd00a36e52533651a2acf98d4fde1bb"
+    },
+    {
+      "path": "assets/pixel/card_unification_v1/run/iron_wall_d358_approved_option3.webp",
+      "sha256": "2d5ece6be4f3c4e4e695ea91899ce92aa6fd83f9d5b5ecd2a749ead91f2e3d99"
+    },
+    {
+      "path": "assets/pixel/battle/arenas/qa_combat_diversity_armory/b.webp",
+      "sha256": "c4b5a0efdb8ffb0f43483297e44c73acd6f68548a33339787d7f2f11888ca3e4"
+    },
+    {
+      "path": "assets/pixel/card_unification_v1/run/curse_forge_d348_approved_half_skeletal_smith.webp",
+      "sha256": "e49331f0cd7ce658a4390c2f9c1c95e04717c0435b70d9160cb1662812b90b24"
+    }
+  ],
+  "variants": {
+    "a": {
+      "source_png_name": "exec-e558b088-6580-45e5-b09b-044e5e86288b.png",
+      "source_png_sha256": "53210a93890dcec4823933efe5b97c75326bdbca53d89ea8705dfb0b91d56320",
+      "source_png_size": 2277091,
+      "source_size": [
+        1604,
+        981
+      ],
+      "decoded_rgb_sha256": "5da7e403124916b73272e6d36be43de23622a60bf3ea0ba109da51385b633fab",
+      "master": "assets/source_archive/combat_diversity_armory_card/a_master.webp",
+      "master_sha256": "2f674df98a185ab3db23d719e6db06b6b315c8a396ac9bd8b5d56ca11a87ba5a",
+      "crop_box": [
+        0,
+        0,
+        1604,
+        981
+      ],
+      "runtime": "assets/pixel/card_unification_v1/qa_armory/a.webp",
+      "runtime_sha256": "29ac9299d926e9d755166a16b4177c81bbf7596adf11eba401a89ac45d28a3b6",
+      "runtime_size": [
+        448,
+        274
+      ],
+      "decoded_runtime_sha256": "2b9d6873c9dd123f4588eab40e92e9a77270284a4e94161ca4e013223ef8d21a"
+    },
+    "b": {
+      "source_png_name": "exec-b9580860-f5e5-4e42-a2f6-f3c061ca26e0.png",
+      "source_png_sha256": "847a7fde2833af36ac92c4bb7082b91ca0dafc7ce4a178710d6470c782296e6e",
+      "source_png_size": 2468252,
+      "source_size": [
+        1605,
+        980
+      ],
+      "decoded_rgb_sha256": "6400b454c235758cdd510e657fe54659b94c0bebe14f879f339658df6ec0d376",
+      "master": "assets/source_archive/combat_diversity_armory_card/b_master.webp",
+      "master_sha256": "8e1aa5f4f291c1235c23f6b91bd3736ec7023903eea575b63ae2d2c943297f13",
+      "crop_box": [
+        1,
+        0,
+        1603,
+        980
+      ],
+      "runtime": "assets/pixel/card_unification_v1/qa_armory/b.webp",
+      "runtime_sha256": "b8a248e40238a94627cf6753121b22b4410a0f175588ff96a2301c4e002462f0",
+      "runtime_size": [
+        448,
+        274
+      ],
+      "decoded_runtime_sha256": "5bf9139236d8147fefeed5cff0712a50a0dbfd5f6de2687aaaf920cee25b1cf6"
+    },
+    "c": {
+      "source_png_name": "exec-835a7f5f-260b-45e5-b3f1-b496b2d5f597.png",
+      "source_png_sha256": "62aaaa4b48ebcf02ed9f173a145faabd04d857d8f7bf00db220ff03bf1bdb384",
+      "source_png_size": 2279477,
+      "source_size": [
+        1604,
+        981
+      ],
+      "decoded_rgb_sha256": "d4884a652fe45824280a00c63644e43d70b9abf59dc06f52618ed20d07dae7c4",
+      "master": "assets/source_archive/combat_diversity_armory_card/c_master.webp",
+      "master_sha256": "63c7fc281bdc8e56d880049d49ec27991aa347e793a444b650610128c580b2c0",
+      "crop_box": [
+        0,
+        0,
+        1604,
+        981
+      ],
+      "runtime": "assets/pixel/card_unification_v1/qa_armory/c.webp",
+      "runtime_sha256": "5ba5ef7e4f296e4586ed09ba0ac63fd72a6c1286e6d5036f55409a3e0c38aebc",
+      "runtime_size": [
+        448,
+        274
+      ],
+      "decoded_runtime_sha256": "5010ef5a53a58d8b0604c29129730cd8701757ad65042623c1b67caf1ebd31fb"
+    }
+  }
+}

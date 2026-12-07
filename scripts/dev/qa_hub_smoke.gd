@@ -108,6 +108,13 @@ func _run() -> void:
 		if i%2==0 and row.variants.size()!=4:
 			_fail("Manual Armory start must offer both layouts and pressure fixtures")
 			return
+	hub.get_node("Search").text = "diversity411"
+	hub.call("_show_group", "КАРТЫ")
+	await process_frame
+	var card_art: Array = hub.get_visible_entries()
+	if card_art.size()!=1 or card_art[0].id!="diversity411:armory_card_art" or not card_art[0].isolated:
+		_fail("Armory card candidates must have their own isolated gallery")
+		return
 	print("OPT4_QA_HUB_PASS: ", entries.size(), " live F6 routes; all categories, paths and controls valid")
 	hub.queue_free()
 	await process_frame
