@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/dev/combat_diversity_kennels_original_arena_b.tscn" id="1"]
+
+[node name="KennelsCourtyardLiving" instance=ExtResource("1")]
+living_courtyard = true

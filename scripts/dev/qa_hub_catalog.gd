@@ -349,6 +349,14 @@ static func entries() -> Array[Dictionary]:
 			"variants":[{"label":"Первый пёс сверху","value":0},{"label":"Первый пёс снизу","value":1}],
 			"desc":"Две оригинальные гончие и псарь. Тот же бросок B, те же позиции и статы на трёх фонах. Фон B утверждён; A/C сохранены для сравнения. F9 — повтор, F10 — хаб."})
 		used[path] = true
+	# Selected B: localized living profile, separate from the exact static review.
+	var kennels_living := "res://scenes/dev/combat_diversity_kennels_courtyard_living.tscn"
+	rows.append({"id":"diversity52:kennels_courtyard_living","act":"I","group":"БОЙ",
+		"title":"ПСАРНЯ · B · ЖИВОЙ КАРАУЛЬНЫЙ ДВОР","scene":kennels_living,"prep":"party","isolated":true,
+		"search":"diversity52 guard kennels courtyard living",
+		"variant_label":"Расстановка врага (QA):","variants":[{"label":"Первый пёс сверху","value":0},{"label":"Первый пёс снизу","value":1}],
+		"desc":"Утверждённый фон B, лёгкое движение ткани и мерцание фонаря. Пол, враги, рывки и все боевые правила неизменны. Статический B — diversity50. F9 — повтор, F10 — хаб."})
+	used[kennels_living] = true
 	# Kennels: exact same roster, sequential fixed-path contact pilot.
 	for spec in [["a","A · обычные атаки"],["b","B · поочерёдные броски"]]:
 		var path := "res://scenes/dev/combat_diversity_kennels_" + str(spec[0]) + ".tscn"

@@ -1,0 +1,85 @@
+name: Kennels selected courtyard living preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kennels-courtyard-living.yml'
+      - 'scripts/battle/unit.gd'
+      - 'scripts/battle/authored_backdrop.gd'
+      - 'shaders/kennels_courtyard_living.gdshader'
+      - 'scripts/dev/qa_hub_smoke.gd'
+      - 'scripts/dev/combat_diversity_kennels*.gd'
+      - 'scripts/dev/kennels_hound_animation_preview.gd'
+      - 'scripts/dev/qa_hub_catalog.gd'
+      - 'scenes/dev/combat_diversity_kennels*.tscn'
+      - 'assets/pixel/units/qa_combat_diversity_kennels/**'
+      - 'assets/pixel/battle/arenas/qa_combat_diversity_kennels/**'
+permissions:
+  contents: read
+jobs:
+  paired-battle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import project
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/kennels-courtyard-living-import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/kennels-courtyard-living-import.log"; then exit 1; fi
+      - name: Matched natural headless battles
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/combat_diversity_kennels_courtyard_living_audit.gd 2>&1 | tee "$RUNNER_TEMP/kennels-courtyard-living-headless.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Assertion failed|KENNELS_PAIR_ART_FAIL|KENNELS_LIVING_FAIL|Shader compilation failed|Shader Error|ERROR: DIVERSITY52' "$RUNNER_TEMP/kennels-courtyard-living-headless.log"; then exit 1; fi
+          python - "$RUNNER_TEMP/kennels-courtyard-living-headless.log" <<'PY'
+          import json, pathlib, sys
+          line = next(l for l in pathlib.Path(sys.argv[1]).read_text().splitlines() if l.startswith("DIVERSITY52_RESULT "))
+          r = json.loads(line.split(" ",1)[1])
+          assert r["failures"] == 0 and r["cases"] == 16 and r["exact_pairs"] == r["pairs"] == 8 and not r["probes"], r
+          assert r["caption_body_intersections"] == r["caption_owner_errors"] == 0 and r["contact_hits"] == r["correct_contact"] > 0, r
+          PY
+      - name: Real native battle frames
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/kennels-courtyard-living-native"
+          mkdir -p "$dest"
+          XDG_DATA_HOME=$(mktemp -d) timeout 360s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/combat_diversity_kennels_courtyard_living_audit.gd -- "$dest" 2>&1 | tee "$dest/native.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Assertion failed|KENNELS_PAIR_ART_FAIL|KENNELS_LIVING_FAIL|Shader compilation failed|Shader Error|ERROR: DIVERSITY52' "$dest/native.log"; then exit 1; fi
+          grep -F 'DIVERSITY52_RESULT' "$dest/native.log"
+          python - "$dest" <<'PY'
+          import json, pathlib, struct, sys
+          root = pathlib.Path(sys.argv[1])
+          manifest = json.loads((root / "manifest.json").read_text())
+          result = manifest["result"]
+          assert result["failures"] == 0 and result["exact_pairs"] == result["pairs"] == 4 and result["cases"] == 8, result
+          probe, = result["probes"]
+          assert probe["regions"] == 2 and probe["frames"] == 5 and probe["floor_exact"] and probe["loop_max_channel_delta_8bit"] <= 2.001, probe
+          files = root.glob("*.png")
+          plates = {"plate_static.png", *[f"plate_{t}.png" for t in ("0.25","0.8","1.65","2.45","12.25")]}
+          assert {p.name for p in files} == {f["file"] for f in manifest["frames"]} | plates
+          for file in root.glob("*.png"):
+              data = file.read_bytes()
+              assert data[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", data[16:24]) == (1280,720), file
+          for candidate in ("static","living"):
+              for party in ("knight", "knight_ranger_mage"):
+                  for layout in (0, 1):
+                      for phase in ("prep", "result"):
+                          assert f"pair_{candidate}_b_{party}_{layout}_{phase}.png" in {f["file"] for f in manifest["frames"]}
+          for label in ("hound_walk", "hound_death", "hound_lunge_contact", "handler_contact"):
+              assert any(f["file"].startswith("pair_") and f["file"].endswith(label+".png") for f in manifest["frames"]), label
+          PY
+          (cd "$dest" && sha256sum *.png > frames.sha256)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kennels-courtyard-living
+          path: |
+            ${{ runner.temp }}/kennels-courtyard-living-import.log
+            ${{ runner.temp }}/kennels-courtyard-living-headless.log
+            ${{ runner.temp }}/kennels-courtyard-living-native/

@@ -3021,6 +3021,22 @@
         "assets/pixel/card_unification_v1/qa_armory/b.webp": "b8a248e40238a94627cf6753121b22b4410a0f175588ff96a2301c4e002462f0",
         "assets/pixel/card_unification_v1/qa_armory/c.webp": "5ba5ef7e4f296e4586ed09ba0ac63fd72a6c1286e6d5036f55409a3e0c38aebc"
       }
+    },
+    {
+      "id": "combat-diversity-52-kennels-courtyard-living",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / original local Godot canvas shader",
+      "revision": "Combat Diversity 5.2 on c4b0a61987b57d525288398ef4cd41e03d32911d; owner-selected B source",
+      "obtained_on": "2026-12-07",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original project-authored shader; no third-party code, no new artwork. Reuses registered exact B plate. DEV provenance only; not distribution clearance.",
+      "evidence": "docs/COMBAT_DIVERSITY_5_2.md",
+      "files": {
+        "shaders/kennels_courtyard_living.gdshader": "4a1e9a683b8818d51f5e198d3c549fa13750d666e8141b53289b9fb224549493"
+      }
     }
   ],
   "release": {

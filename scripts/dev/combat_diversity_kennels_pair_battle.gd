@@ -4,6 +4,10 @@ extends "res://scripts/dev/combat_diversity_kennels_art_battle.gd"
 const CANDIDATE := preload("res://scripts/dev/kennels_hound_animation_preview.gd")
 const CONTACT := {"prep":[1,2],"contact":3,"recovery":[[0.085,3],[0.16,4],[0.23,5]]}
 @export var arena_review := false
+# Only the dedicated 5.2 route opts in; every old plate remains static.
+@export var living_courtyard := false
+const COURTYARD_PLATE := "res://assets/pixel/battle/arenas/qa_combat_diversity_kennels/b.webp"
+const COURTYARD_SHADER := preload("res://shaders/kennels_courtyard_living.gdshader")
 var pair_art_ready := false
 var _caption_material_cache: Dictionary = {}
 var _caption_idle_envelopes: Dictionary = {}
@@ -40,6 +44,17 @@ func _ready() -> void:
 	deal_label.text = "АКТ I · QA · ПСАРНЯ " + ("C" if individual_rest else "B") + " · НОВЫЕ РОЛИ"
 	if arena_review:
 		deal_label.text = "АКТ I · QA · ПСАРНЯ · ФОН " + preview_label
+	if living_courtyard:
+		if not arena_review or preview_label != "B" or preview_texture == null or preview_texture.resource_path != COURTYARD_PLATE or preview_texture.get_size() != Vector2(1280,720):
+			push_error("KENNELS_LIVING_FAIL: exact selected B required")
+			return
+		# Base art scene already clears the crypt mask. Preserve the established
+		# authored backdrop time, enable/pause/result lifecycle.
+		var courtyard_material := ShaderMaterial.new()
+		courtyard_material.shader = COURTYARD_SHADER
+		battle_backdrop.living_material = courtyard_material
+		battle_backdrop.set_living_enabled(true)
+		deal_label.text += " · ЖИВОЙ"
 	HUD.fit_battle_progress(deal_label)
 
 static func _idle_top(frames: SpriteFrames) -> float:
@@ -114,4 +129,4 @@ func _process(delta: float) -> void:
 
 func _finish_battle(player_won: bool) -> void:
 	super._finish_battle(player_won)
-	result_subtitle.text = "QA: новые гончие и псарь · фон " + preview_label + " · без изменения механики."
+	result_subtitle.text = "QA: новые гончие и псарь · фон " + preview_label + (" · живой двор" if living_courtyard else "") + " · без изменения механики."

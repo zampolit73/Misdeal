@@ -1,3 +1,6 @@
+## Kennels selected living courtyard B · Combat Diversity 5.2 (7 December 2026)
+Original local shader `shaders/kennels_courtyard_living.gdshader`, no new art bytes. Exact approved B source and two traced regions, F6 static/live controls. Registry `combat-diversity-52-kennels-courtyard-living`. [Evidence and acceptance gate](COMBAT_DIVERSITY_5_2.md).
+
 ## Kennels original actors on all exact 1.7 arena plates · Combat Diversity 5.0 (7 December 2026)
 
 **5.1 owner decision:** exact existing B courtyard selected, A/C retained. No new media, crop, import or rights status. [Decision](COMBAT_DIVERSITY_5_0.md#51--owner-selected-b).

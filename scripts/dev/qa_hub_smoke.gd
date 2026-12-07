@@ -134,6 +134,13 @@ func _run() -> void:
 		if row.id!="diversity50:kennels_arena_"+["b","a","c"][i] or not row.isolated or row.variants.size()!=2 or (("ВЫБРАНО" in row.title)!=(i==0)):
 			_fail("Kennels arena review must lead with the owner-selected B and retain A/C and both layouts")
 			return
+	hub.get_node("Search").text = "diversity52"
+	hub.call("_show_group", "БОЙ")
+	await process_frame
+	var kennels_living: Array = hub.get_visible_entries()
+	if kennels_living.size()!=1 or kennels_living[0].id!="diversity52:kennels_courtyard_living" or not kennels_living[0].isolated or kennels_living[0].variants.size()!=2:
+		_fail("Selected living Kennels route must be separate and retain both layouts")
+		return
 	print("OPT4_QA_HUB_PASS: ", entries.size(), " live F6 routes; all categories, paths and controls valid")
 	hub.queue_free()
 	await process_frame
