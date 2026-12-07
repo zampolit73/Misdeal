@@ -1,0 +1,134 @@
+{
+  "head_revision": "3d9921ebd5c1418b12abcbef0e01a1d374d645f4",
+  "artifact_id": 16048288955,
+  "artifact_sha256": "2d5a7f037c937371cc368568dd54a315ce218ce485bfdf184ec821e013188e14",
+  "source": "Actual 4.2 native post-draw capture, six original cases from 12 matched fights. Compare native against native; local/CI headless digests match exactly, native per-tick hashes differ from headless.",
+  "cases": [
+    {
+      "candidate": "original_a",
+      "event_count": 27,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "7d6e36b39211e839bfb68966b76cd8a7652459c7e0026faa675f56fbd042f652",
+      "motion_sha256": "8f72883cb200a7d10733dc2b2923a1f82cf890b97384e0fe1ea1ebc9f9b0b3a6",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 6.61666666666665,
+      "sweep_damage": 0.0,
+      "ticks": 445,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 24,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "88c6954068b07285284717eae801c6798b693729f2d95b1a26eada54cb4dc99e",
+      "motion_sha256": "0cedb11e07a48b3d40ac73ffa85bd42ff7ed725e44303434564baff4c5b9386d",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 105.0,
+      "resolves": 1,
+      "seconds": 6.56666666666665,
+      "sweep_damage": 37.8,
+      "ticks": 442,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 24,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "88c6954068b07285284717eae801c6798b693729f2d95b1a26eada54cb4dc99e",
+      "motion_sha256": "ba18cc200bde81baf867970b00670c94e55462d1d11c5da63aa56a8ba05eb95f",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 105.0,
+      "resolves": 1,
+      "seconds": 6.56666666666665,
+      "sweep_damage": 37.8,
+      "ticks": 442,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 25,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "a1f489ce030d8576600477b8e9251f3a6871a87b13141c9240261240ae7288db",
+      "motion_sha256": "04f90789dd021e44b3ab00b71c954c97c43bf4e1019eb03473b6576d196fb97a",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 6.64999999999998,
+      "sweep_damage": 0.0,
+      "ticks": 447,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 24,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "13adebbffacf5973ae7956209bdc545d40b208135c193f32a50137837d89bb01",
+      "motion_sha256": "6277f0e21ba231718269650b225968aa1bd2ed497709f6cd15df03ddabdb0dcd",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 105.0,
+      "resolves": 1,
+      "seconds": 5.98333333333332,
+      "sweep_damage": 37.8,
+      "ticks": 407,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 24,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "13adebbffacf5973ae7956209bdc545d40b208135c193f32a50137837d89bb01",
+      "motion_sha256": "02242db2be7212bea199f088746e8d91960a90e52570f330ab9aabd0ca37eb92",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 105.0,
+      "resolves": 1,
+      "seconds": 5.98333333333332,
+      "sweep_damage": 37.8,
+      "ticks": 407,
+      "warnings": 2,
+      "win": true
+    }
+  ]
+}

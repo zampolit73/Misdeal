@@ -36,7 +36,7 @@ func _ready() -> void:
 		var top := float(CANDIDATE.CELL.y)
 		for cel in range(packs[i].get_frame_count("idle")):
 			top = minf(top, float(packs[i].get_frame_texture("idle",cel).get_image().get_used_rect().position.y))
-		if not actor.install_qa_enemy_frames(packs[i],CONTACT,ROLE_NAMES[i],top,float(CANDIDATE.CELL.y),CANDIDATE.SOLE_Y+0.5):
+		if not actor.install_qa_enemy_frames(packs[i],CONTACT,ROLE_NAMES[i],top,float(CANDIDATE.CELL.y),CANDIDATE.SOLE_Y+0.5,true):
 			_fail_art("candidate install rejected")
 			return
 		actor.name_label.visible = true

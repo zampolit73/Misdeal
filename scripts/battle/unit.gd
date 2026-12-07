@@ -227,6 +227,7 @@ var qa_contact_frames: SpriteFrames
 var qa_contact_pose: Dictionary = {}
 var qa_cell_height := ANIM_CELL_HEIGHT
 var qa_sole_y := ANIM_SOLE_Y
+var qa_walk_settle := false
 # Encounter-owned visual override only; native animation timer/RNG keeps running.
 var qa_held_attack_cel := -1
 var qa_command_texture: Texture2D
@@ -770,6 +771,12 @@ func _process(delta: float) -> void:
 
 	if hit_stop_time > 0.0:
 		hit_stop_time = maxf(0.0, hit_stop_time - delta)
+		# A QA original already stationary when hit-stop begins should not
+		# hold an extended walk cel for the rest of the stop. This can only
+		# replace a WALK image, not actual attack/hit/held poses or clocks.
+		if qa_walk_settle:
+			_present_walk_settle(Vector2.ZERO,delta)
+			_sync_rim_visual()
 		return
 
 	if not combat_started or not alive:
@@ -1009,7 +1016,7 @@ const ENEMY_CONTACT_POSES := {
 
 # Called only by an isolated F6 battle before combat starts. Frame pack
 # identity is checked every time; old roles retain their original mapping.
-func install_qa_enemy_frames(frames: SpriteFrames, contact: Dictionary, label_text: String, painted_idle_top: float, cell_height: float = ANIM_CELL_HEIGHT, sole_y: float = ANIM_SOLE_Y) -> bool:
+func install_qa_enemy_frames(frames: SpriteFrames, contact: Dictionary, label_text: String, painted_idle_top: float, cell_height: float = ANIM_CELL_HEIGHT, sole_y: float = ANIM_SOLE_Y, settle_walk: bool = false) -> bool:
 	if team != 1 or combat_started or not uses_polished_enemy_art or frames == null or not ENEMY_CONTACT_POSES.has(visual_role):
 		return false
 	if cell_height <= 0.0 or sole_y < 0.0 or sole_y >= cell_height or frames.get_frame_count("idle") == 0 or frames.get_frame_texture("idle",0).get_size().y != cell_height:
@@ -1018,6 +1025,7 @@ func install_qa_enemy_frames(frames: SpriteFrames, contact: Dictionary, label_te
 	qa_contact_pose = contact.duplicate(true)
 	qa_cell_height = cell_height
 	qa_sole_y = sole_y
+	qa_walk_settle = settle_walk
 	sprite_frames = frames
 	art_sprite.texture = frames.get_frame_texture("idle", 0)
 	art_sprite.position = _art_rest_position()
@@ -1565,7 +1573,7 @@ func _present_hit_recovery(displacement: Vector2, delta: float) -> void:
 # Visual presentation only. The original distance-driven walk clock,
 # hysteresis and idle RNG stay intact. Never replace wind-up or recoil.
 func _present_walk_settle(displacement: Vector2, delta: float) -> void:
-	if team != 1 or visual_role not in WALK_SETTLE_ROLES:
+	if team != 1 or (visual_role not in WALK_SETTLE_ROLES and not (qa_walk_settle and qa_contact_frames != null and sprite_frames == qa_contact_frames)):
 		return
 	if not alive or not combat_started or frame_state != "walk" or attack_animating or visual_moving or displacement.length() >= 0.20:
 		_walk_settle_elapsed = 0.0

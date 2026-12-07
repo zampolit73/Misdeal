@@ -1,0 +1,39 @@
+# Combat Diversity 4.3 — Armory natural motion and physical contact
+
+2026-12-07 · exact base `3d9921ebd5c1418b12abcbef0e01a1d374d645f4`. Owner selected mechanical B (110°), with all three original art-B roles; A ordinary and C 70° remain QA comparisons.
+
+## Native 4.2 evidence, independently checked
+
+[Selected-base run 47796226281](https://github.com/zampolit73/Misdeal/actions/runs/47796226281) SUCCESS. Artifact 16048288955, 141,191,896 bytes, service and independently calculated ZIP SHA-256 `2d5a7f037c937371cc368568dd54a315ce218ce485bfdf184ec821e013188e14`. All 94 file hashes and 1280×720 PNG decodes verified. Native 12055/12055, six exact pairs/12 fights, 31 ordinary hits, 4 sweep resolves/4 positive victim losses; 18/18 captured contact frames actually displayed attack 3. Native records [retained separately](qa/combat_diversity_43/native_baseline.json): native per-tick hashes differ from headless due to draw/sampling timing; native matches native, headless matches headless. Exact same-run headless 284508/284508 and all 216 compact rows identical to the earlier local 4.2 baseline. Prior integration-commit native pointer 47795180940, galleries 47795180953, Kennels pair 47795180966, natural combat motion/stereo 47795181111 and Court 47795180971 succeeded. Selection-base Court 47796225961/galleries 47796225874 green. Selection-base Kennels run 47796226142 did **not** reach the battle tests: Godot import aborted at cases.csv with allocator `double free or corruption (!prev)`, exit 134; not evidence of combat failure. Previous exact Kennels runtime green, current local retest below. Broad/mechanics jobs not all completed at check.
+
+Inspected actual original B prep, both sector warnings/contacts and the sampled follow-through window/result, as well as ordinary weapon contacts, at 1280×720. Original roles fit the temporary floor scale; held sector is readable, damage frame switches to vulnerability, and labels remain associated by leaders. Tight cluster still has natural silhouette occlusion. The hammer can remain above the knight silhouette when attacker is further back in the scene. Static frame review is not normal-speed approval.
+
+## Runtime presentation correction
+
+Before changing code, measured 40 actual F6 battles: all 36 selected B combinations (six profiles including Jack, both formations, packed/screened/spread-assault) plus A/C trio packed in both layouts. Every fight was natural, seeded 713, no forced strike. 24,932 rendered-texture/state samples (headless: texture identity, **not** GPU frames). Armorer held an extended walk drawing despite no displacement and `visual_moving=false` for as many as 11 samples; 284 excess frames at/after sample 3. Watchman: one excess frame; plate: zero. This made stopped feet look stuck in a stride.
+
+Enable the existing distance-based stop-pose presentation only for original Armory instance packs, via explicit opt-in to `install_qa_enemy_frames`. After three stationary 60Hz samples replace only an actual extended walk texture with authored idle 0. The early hit-stop path must also process settlement during a real stationary pause, otherwise the third sample could still freeze. Never replace attack windup, hit or held sweep, never change movement, frame clock, timers, RNG or mechanics; legacy and Kennels defaults untouched. No new artwork or global role registration.
+
+[Per-case evidence](qa/combat_diversity_43/cases.json): **108960/108960**, 40/40 compact mechanical rows and exact ordered damage / per-tick digests match 4.2. Independent before/after comparison: all 40 complete compact rows and all weapon/sweep contact records identical. Initial pre-fix diagnostic had a strict raw float vs JSON precision assertion failure, corrected by comparing exact hash strings/counts and approximate serialized aggregate floats; no underlying simulation difference. After fix: 285 → 0 extended stationary frames, maximum extended pose hold reduced to 2 samples; 22,691 horizontal WALK samples, zero facing errors. All 120 observed enemy death clips display all six authored cels, 154,726 readout rectangles/zero painted-body intersections or joined-owner errors. 223 ordinary positive damage contacts, 56 actual sector resolutions, 62 positive sweep victim losses, all actual cel 3 and correct direction/membership. All 40 win; this is diagnostic, not balance approval.
+
+## Physical contact diagnostic
+
+Manually identified opaque weapon head/blade pixel regions of the actual packed attack cel 3 (plate crescent x135–151/y37–63, armorer hammer x117–126/y43–58, watchman blade x108–134/y39–48). At each genuine ordinary positive loss event, transform these source pixels using actual sprite rect, flip and global transform; measure nearest distance to victim's post-damage painted sprite alpha sampled on a 2px grid, alpha ≥0.6. This is a **screen-space visual gap** measured at the callback, not a physical depth model, a second damage test, or a claim that a near pixel necessarily hits flesh (shield, weapons and cloth can count). No radius, trigger, sector, facing, damage or actual sprite placement changed. For sweeps the authoritative ground footprint and current live feet membership, not poleaxe tip alone, determine hits.
+
+| Role | Ordinary contacts | Median gap px | Max gap px | ≤3 px | >20 px |
+|---|---:|---:|---:|---:|---:|
+| Hollow plate (A control) | 6 | 0.285 | 7.96 | 5 | 0 |
+| Armorer | 84 | 15.01 | 24.82 | 20 | 15 |
+| Watchman | 133 | 0.19 | 15.02 | 126 | 0 |
+
+The armorer is the priority visual issue: the 1× native contact samples corroborate a gap in the hammer swing, especially when the target is further down-screen. Worst recorded case `original_b_1_ranger_knight_mage_jack_packed`, 24.82px to the knight's post-damage painted silhouette. Keep the accepted B mechanic and art identity; do not artificially slide the entire actor, elongate the weapon with scaling, reduce mechanical reach, or hide the gap with oversized VFX. Next targeted authored armorer contact correction with anchored feet, real grip, direction-specific down-screen reach, paired original control, native timing and measured before/after coverage. The selected 110° attack is unchanged.
+
+## Regression and continuous motion gate
+
+- Local Godot 4.7.2 full matched Armory audit: 284508/284508, 216 fights/108 exact pairs, all 216 compact 4.2 historical case rows exactly identical; 426462 caption rectangles/0 painted-body intersections. Legacy Kennels 1495/1495, 24 exact pairs, 68 correct contacts; actual pointer dispatch 821/821, including original Armory and Kennels field/plan/start/target/replay/return.
+- New CI `Cursed Armory natural motion and physical contact` records six uncut actual engine videos (B both layouts first, then A/C both) at 1280×720/60fps using Movie Maker + Xvfb, encodes MP4, decodes/counts frames with ffprobe, stores per-rendered-frame ledger and all real weapon/sweep events, provenance and SHA checks. One native case per job; separate 40-case headless matrix. Every native case compares exact matched mechanical digest against the corresponding real 4.2 native baseline, not headless. No synthetic videos or forced poses. Native continuous footage for this change remains pending CI; no local graphic display available, no human normal-speed approval claimed.
+- No campaign, F5/12+XIII, cards, rewards, saves, arena art, combat stats or role resources changed. Owner-selected Battery/Orchard B and all Kennels alternatives retained. No new asset intake; strict release remains separately blocked by the 10 legacy rights findings (14.4).
+
+## Next
+
+Review exact new native movie evidence, fix the specific armorer contact display with authored material if supported by the real footage, then present original arena A/B/C candidates for the Cursed Armory under D168, retaining the accepted mechanical B and both layouts. Native motion/arena, balance/inherited pressure and slot/campaign integration remain distinct gates.
