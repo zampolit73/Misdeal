@@ -21,6 +21,7 @@ var travel_count := 0
 var selected := []
 var battle_results := []
 var last_deals := 0
+var _historical_pool_prepared := false
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -65,6 +66,10 @@ func _finish(status: String) -> void:
 
 func _choose_control_offer(_options: Array, default_pick: Array) -> Array:
 	return default_pick
+
+# Historical pre-5.11 diagnostics replay the 46-card pool. Ordinary F5 runs never opt in.
+func _use_pre_kennels_pool() -> bool:
+	return false
 
 # Optional QA-only observer; ordinary control runs never intercept actions.
 func _control_scene_action(_scene: Node, _path: String) -> bool:
@@ -113,6 +118,14 @@ func _run() -> void:
 			continue
 		if scene_frames<25 or root.get_node("SceneTransition")._busy: continue
 		var path := s.scene_file_path.get_file().get_basename()
+		if path == "class_select" and _use_pre_kennels_pool() and not _historical_pool_prepared:
+			if not state.current_offer_ids.is_empty() or state.cards_resolved != 0 or state.has_chosen_protagonist() or state.remaining_card_ids.count("cursed_kennels") != 1:
+				push_error("CONTROL: cannot replay historical pool before the first deal")
+				quit(1)
+				return
+			state.remaining_card_ids.erase("cursed_kennels")
+			_historical_pool_prepared = true
+			_log("historical_pool", {"ids":state.remaining_card_ids.duplicate(),"count":state.remaining_card_ids.size()})
 		if _control_scene_action(s, path): continue
 		match path:
 			"main": _click(s.start_button,"new_game")

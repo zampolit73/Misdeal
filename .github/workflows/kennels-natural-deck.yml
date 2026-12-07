@@ -1,0 +1,97 @@
+name: Guard Kennels live deck policy and genuine F5 routes
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, qa/kennels-live-deck]
+    paths:
+      - '.github/workflows/kennels-natural-deck.yml'
+      - 'scripts/dev/kennels_natural_deck_smoke.gd'
+      - 'scripts/dev/kennels_live_campaign_run.gd'
+      - 'scripts/dev/act1_control_run.gd'
+      - 'scripts/dev/combat_diversity_kennels*.gd'
+      - 'scripts/core/**'
+      - 'scripts/table/**'
+      - 'scripts/battle/**'
+      - 'scripts/reward/**'
+      - 'scripts/ui/**'
+      - 'scripts/ci/verify_kennels_live_campaign.py'
+      - 'docs/qa/combat_diversity_511/cases.txt'
+      - 'resources/cards/**'
+      - 'resources/encounters/**'
+      - 'resources/units/**'
+      - 'scenes/battle/cursed_kennels/**'
+permissions:
+  contents: read
+jobs:
+  campaign:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [headless, native]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      MODE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Install virtual display
+        if: matrix.mode == 'native'
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/kennels-live-deck"
+          mkdir -p "$dest/logs"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Sample actual RunState deal policy (model-only resolutions)
+        if: matrix.mode == 'headless'
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/kennels-live-deck"
+          home=$(mktemp -d /tmp/misdeal-kennels-deck-XXXXXX)
+          trap 'rm -rf "$home"' EXIT
+          XDG_DATA_HOME="$home" timeout 300s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/kennels_natural_deck_smoke.gd 2>&1 | tee "$dest/cohort.log"
+          grep -q '^KENNELS_DECK_PASS ' "$dest/cohort.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|KENNELS_DECK_FAIL' "$dest/cohort.log"; then exit 1; fi
+      - name: Play genuine F5 cases from Main to restored post-Kennels Table
+        run: |
+          set -euo pipefail
+          export dest="$RUNNER_TEMP/kennels-live-deck"
+          run_case() {
+            set -euo pipefail
+            local role=$1 seed=$2 policy=$3 plan=$4 expect=$5 home log
+            home=$(mktemp -d /tmp/misdeal-control-XXXXXX)
+            log="$dest/logs/$role-$seed-$policy.log"
+            if [[ "$MODE" == headless ]]; then
+              XDG_DATA_HOME="$home" timeout 300s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/kennels_live_campaign_run.gd -- "$role" "$seed" "$policy" "$plan" >"$log" 2>&1 || { tail -60 "$log"; return 1; }
+            else
+              local captures="$dest/screenshots/$role-$seed-$policy"
+              mkdir -p "$captures"
+              XDG_DATA_HOME="$home" timeout 300s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/kennels_live_campaign_run.gd -- "$role" "$seed" "$policy" "$plan" "$captures" >"$log" 2>&1 || { tail -60 "$log"; return 1; }
+              for frame in 01_table 02_battle 03_result 04_reward 05_table_after; do test -s "$captures/$frame.png"; done
+            fi
+            rm -rf "$home"
+            if [[ "$expect" == pass ]]; then grep '^KENNELS_LIVE_PASS ' "$log"; else grep '^KENNELS_LIVE_NO_OFFER ' "$log"; fi
+          }
+          export -f run_case
+          if [[ "$MODE" == headless ]]; then
+            xargs -P2 -n5 bash -c 'run_case "$@"' _ < docs/qa/combat_diversity_511/cases.txt
+            python3 scripts/ci/verify_kennels_live_campaign.py "$dest/logs" "$dest/results.json"
+          else
+            while read -r role seed policy plan expect; do
+              if [[ "$expect" == pass ]]; then run_case "$role" "$seed" "$policy" "$plan" "$expect"; fi
+            done < docs/qa/combat_diversity_511/cases.txt
+            python3 scripts/ci/verify_kennels_live_campaign.py "$dest/logs" "$dest/results.json" --native
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kennels-live-deck-${{ matrix.mode }}
+          path: ${{ runner.temp }}/kennels-live-deck/
+          if-no-files-found: error
+          retention-days: 14

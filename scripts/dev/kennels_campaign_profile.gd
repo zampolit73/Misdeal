@@ -87,6 +87,9 @@ func prepare(state: Node, entry: Dictionary, options: Dictionary) -> bool:
 		return false
 	seed(int(options.get("seed",713)))
 	state.reset_run()
+	# Keep legacy alias fixtures on their historical pool; registered uses the live ID.
+	if not registered:
+		state.remaining_card_ids.erase("cursed_kennels")
 	if not state.choose_protagonist(roles[0]):
 		return false
 	for role in roles.slice(1):

@@ -8,6 +8,9 @@ var resume_requested := false
 var resume_clicked := false
 var resume_verified := false
 
+func _use_pre_kennels_pool() -> bool:
+	return true
+
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size() != 6 or int(args[4]) not in [3,4] or args[5] not in ["control","forge"]:

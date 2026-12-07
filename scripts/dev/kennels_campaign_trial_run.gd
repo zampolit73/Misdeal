@@ -8,6 +8,9 @@ var resume_requested := false
 var resume_clicked := false
 var resume_verified := false
 
+func _use_pre_kennels_pool() -> bool:
+	return true
+
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size() != 6 or int(args[4]) not in [3,4] or args[5] not in ["control","kennels","kennels50"]:
@@ -29,7 +32,7 @@ func _run() -> void:
 	await super._run()
 
 func _eligible(card: Resource) -> bool:
-	return card != null and card.tier == 0 and card.resolution_type == "combat" and card.type_label == "БОЙ" and card.card_id != "cursed_armory"
+	return card != null and card.tier == 0 and card.resolution_type == "combat" and card.type_label == "БОЙ" and card.card_id not in ["cursed_armory", "cursed_kennels"]
 
 func _choose_control_offer(options: Array, default_pick: Array) -> Array:
 	if state.cards_resolved+1 != target_slot:

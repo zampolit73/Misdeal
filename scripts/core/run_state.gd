@@ -174,7 +174,7 @@ const CARD_PATHS := {
 	"bone_swarm": "res://resources/cards/bone_swarm.tres",
 	# 4.12a: independent registered card; deck activation waits for route CI.
 	"cursed_armory": "res://resources/cards/cursed_armory.tres",
-	# 5.10: addressable for registered QA, not included in the live draw pool.
+	# 5.11: independent Kennels; live tier-0 draw from III.
 	"cursed_kennels": "res://resources/cards/cursed_kennels.tres",
 	"grave_crossfire": "res://resources/cards/grave_crossfire.tres",
 	"iron_wall": "res://resources/cards/iron_wall.tres",
@@ -231,7 +231,8 @@ const ACT1_CARD_IDS := [
 	"bone_ritual",
 	"black_lantern_road", # D260: released card #38, approved original five-role battle
 	"court_of_the_mute", # D273: released card #39, painted D271 arena, D267 original undead trio + Verdict
-	"cursed_armory" # 4.13: independent Armory; eligible from III
+	"cursed_armory", # 4.13: independent Armory; eligible from III
+	"cursed_kennels" # 5.11: independent Kennels; eligible from III
 ]
 
 var pending_wager_artifact_id := ""

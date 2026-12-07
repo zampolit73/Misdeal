@@ -1,5 +1,8 @@
 extends "res://scripts/dev/act1_control_run.gd"
 ## Stop at the real, saved third deal; never edit the campaign or its HP.
+func _use_pre_kennels_pool() -> bool:
+	return true
+
 func _control_scene_action(scene: Node, path: String) -> bool:
 	if path != "table" or state.cards_resolved != 2 or scene.get_node_or_null("CampStop") != null or scene.has_table_modal() or scene.wager_root.visible or not scene.can_open_table_modal():
 		return false

@@ -1,0 +1,15 @@
+knight 1 baseline assault none
+knight 2 recruit assault pass
+knight 3 baseline assault none
+knight 4 recruit assault pass
+knight 5 baseline assault none
+ranger 1 baseline assault none
+ranger 2 recruit assault pass
+ranger 3 baseline assault none
+ranger 4 recruit assault pass
+ranger 5 baseline assault none
+mage 1 baseline assault none
+mage 2 recruit assault none
+mage 3 baseline assault none
+mage 4 recruit assault pass
+mage 5 baseline assault pass

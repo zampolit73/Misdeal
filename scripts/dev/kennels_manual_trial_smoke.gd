@@ -97,7 +97,7 @@ func _run() -> void:
 	if not _check_player(): return
 	state=root.get_node("RunState")
 	var catalog: Script=load("res://scripts/ui/card_art_catalog.gd")
-	if not _check(state.get_card("bone_swarm").title=="КОСТЯНОЙ РОЙ" and not state.CARD_PATHS.has("qa_diversity_cursed_kennels") and state.ACT1_CARD_IDS.count("bone_swarm")==1 and state.ACT1_CARD_IDS.size()==46 and not state.ACT1_CARD_IDS.has("cursed_kennels"),"ordinary card and unchanged registration before QA"):
+	if not _check(state.get_card("bone_swarm").title=="КОСТЯНОЙ РОЙ" and not state.CARD_PATHS.has("qa_diversity_cursed_kennels") and state.ACT1_CARD_IDS.count("bone_swarm")==1 and state.ACT1_CARD_IDS.size()==47 and state.ACT1_CARD_IDS.count("cursed_kennels")==1,"ordinary card and unique registered live IDs before QA"):
 		return
 	if registered:
 		if not _check(state.cards_resolved==0 and not state.is_card_eligible(card_id),"not eligible at I"): return

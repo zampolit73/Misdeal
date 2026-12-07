@@ -230,8 +230,9 @@ func test_identical_real_battle_results_with_fx_on_and_off() -> void:
 			tested_encounters[encounter.encounter_id] = encounter.arena_id
 			tested_arenas[encounter.arena_id] = true
 	assert_eq(tested_arenas.size(), 16)
-	assert_eq(tested_encounters.size(), 23, "Includes the independent Cursed Armory resource")
+	assert_eq(tested_encounters.size(), 24, "Includes independent Armory and Kennels resources")
 	assert_eq(tested_encounters.get("cursed_armory", ""), "iron_wall", "Canonical base arena route; dedicated forge is covered by Armory integration")
+	assert_eq(tested_encounters.get("cursed_kennels", ""), "crypt", "Canonical base arena; dedicated courtyard tested in Kennels integration")
 	act2_unprofiled.sort()
 	assert_eq(act2_unprofiled, ["act2_closing_market", "act2_false_receipt", "act2_two_uniforms"])
 

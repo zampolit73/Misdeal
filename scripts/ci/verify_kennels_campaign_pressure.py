@@ -33,7 +33,7 @@ def verify_case(directory, case):
                  ("role", "seed", "policy", "boss_plan", "slot", "target", "details", "save")),
              f"{name}: pre-selection drift")
     target = base["target"]
-    need(target and target != "cursed_armory" and target in base["details"]["offered"] and
+    need(target and target not in ("cursed_armory", "cursed_kennels") and target in base["details"]["offered"] and
          base["details"]["chosen"] == target and card_type(target) == "tier_0_combat",
          f"{name}: target is not natural ordinary III")
     starts = {mode: rows(log[1], "battle_start") for mode, log in logs.items()}
