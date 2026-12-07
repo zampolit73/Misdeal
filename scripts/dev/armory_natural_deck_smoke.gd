@@ -148,15 +148,24 @@ func _cohort() -> void:
 	quit(0)
 
 func _natural_offer_seed() -> int:
+	var armory_offers := 0
 	for run_seed in range(1,401):
 		if not _new_run("knight",run_seed): return -1
 		for pos in range(2):
 			_settle_offer()
 			if state.current_offer_ids.is_empty() or not _simulate_resolution(state.current_offer_ids[0]): return -1
 		state.get_offer_cards()
-		# Select a naturally generated quiet III offer, not a hand-authored deal.
-		if state.current_offer_ids.has(CARD) and state.current_offer_ids.size()==2 and not state.has_pending_wizard_meddling() and not state.has_pending_wizard_wager() and state.wizard_mark_card_id.is_empty() and state.wizard_memory_pending_event.is_empty():
+		if not state.current_offer_ids.has(CARD):
+			continue
+		armory_offers+=1
+		# The mark is ALWAYS scheduled at II or III; resolving a marked offer
+		# at II leaves a legitimate pending memory line at III. The real Table
+		# consumes it. Excluding both mark and memory made the old filter
+		# impossible for quiet III offers. Keep the original memory intact.
+		if state.current_offer_ids.size()==2 and not state.has_pending_wizard_meddling() and not state.has_pending_wizard_wager() and state.wizard_mark_card_id.is_empty() and not state.wizard_mark_danger_active:
+			print("ARMORY_DECK_SEED ",JSON.stringify({"seed":run_seed,"offer":state.current_offer_ids,"memory_line":state.wizard_memory_pending_event}))
 			return run_seed
+	print("ARMORY_DECK_SEED_NOT_FOUND ",JSON.stringify({"searched":400,"armory_offers":armory_offers}))
 	return -1
 
 func _frame() -> void:
@@ -181,7 +190,8 @@ func _capture(name: String) -> void:
 
 func _normal() -> void:
 	var run_seed := _natural_offer_seed()
-	if not _ok(run_seed>0 and not root.has_node("QAHubSession"),"found actual III offer outside QA; two prefix resolutions model-only"): return
+	if not _ok(run_seed>0,"found actual III offer; two prefix resolutions model-only"): return
+	if not _ok(not root.has_node("QAHubSession"),"normal route has no QA Hub session"): return
 	# Script runners normally disable writes. Open ordinary profile filenames
 	# ONLY after the hard temporary-user-data-directory guard in _run.
 	save.path="user://current_run.json"

@@ -17,3 +17,11 @@ New workflow `armory-natural-deck.yml`:
 3. Re-run registered/historical trial and broader project smoke on this commit. Exact result remains pending until CI completes. Known strict release blockers predate this stage; publication not authorized.
 
 Player check: pull main, F5 new run (Armory may be dealt from III, not guaranteed); F6 search `diversity412` for deterministic full encounter review. Existing save continues with its previous deck.
+
+## 4.13b — verified policy and repair of the normal-route fixture
+
+[4.13 Actions run 47833340525](https://github.com/zampolit73/Misdeal/actions/runs/47833340525), revision `e2f7bf6` headless log: **ARMORY_DECK_PASS**, 12,398 checks, 288 runs (96 seeds for each hero), 171 runs with first offer (59.375%). Slot III 99 / IV 72; knight 57, ranger 57, mage 57. 117 chosen, 54 rejected, 60 held and 60 returned (3 due at meddling slot). No I/II offer, duplicates, older deck injection or XIII regression in this model cohort.
+
+Both separate normal-profile jobs failed during **seed selection**, before opening Table: the fixture forbade both a mark at III and a pending memory line from a mark at II. The Wizard always schedules the mark at II or III, so that filter was internally contradictory. The updated test admits a legitimate memory line, which the real Table consumes using its existing behavior; it still excludes pending modal interventions and an active mark damage modifier. This is a test-fixture correction, not a gameplay, deck, art or balance change. Separate diagnostics print selected seed/offer/memory (and search count if not found). Retry pending; do not claim real normal route green yet.
+
+Independent import failures on 4.12a legacy Armory headless job 146670870725 and 4.13 D260 job 146677679301 both contained native Godot `double free or corruption (!prev)`, process exit 134, during editor reimport, not parser/test assertion errors. A retry of D260 was requested; no engine fix inferred. Registered route 4.13 headless passed at this check; native and full project CI pending.
