@@ -269,6 +269,13 @@ static func entries() -> Array[Dictionary]:
 			"variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1}],
 			"desc":"Механическое сравнение на выбранной артиллерийской галерее B; одинаковые противники и характеристики. Только QA."})
 		used[path] = true
+	var battery_original := "res://scenes/dev/combat_diversity_battery_original_b.tscn"
+	rows.append({"id":"diversity63:battery_original_b","act":"I","group":"БОЙ",
+		"title":"ПОСЛЕДНЯЯ БАТАРЕЯ · НОВЫЕ РОЛИ A · МЕХАНИКА B","scene":battery_original,"prep":"party","isolated":true,
+		"search":"diversity63 combat diversity last battery original operator sentry",
+		"variant_label":"Расстановка врага (QA):","variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1}],
+		"desc":"Настоящий бой на выбранной арене B: расчётчик и два часовых A, исходная механика B. Сравнение — diversity23:battery_b. F9 — повтор, F10 — хаб."})
+	used[battery_original] = true
 	# Orchard A/B: genuine ordinary attack targeting, identical roster.
 	for spec in [["a","A · обычные цели"],["b","B · совместная засада"]]:
 		var path := "res://scenes/dev/combat_diversity_orchard_" + str(spec[0]) + ".tscn"

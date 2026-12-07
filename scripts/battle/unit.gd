@@ -229,6 +229,8 @@ var qa_cell_height := ANIM_CELL_HEIGHT
 var qa_sole_y := ANIM_SOLE_Y
 var qa_walk_settle := false
 var qa_attack_variant := "attack"
+# Optional instance-local socket for the authored release cel.
+var qa_ranged_release_anchor := Vector2.INF
 # Encounter-owned visual override only; native animation timer/RNG keeps running.
 var qa_held_attack_cel := -1
 var qa_command_texture: Texture2D
@@ -916,6 +918,11 @@ func _readability_ranged() -> bool:
 
 
 func _readability_release_origin() -> Vector2:
+	if qa_contact_frames != null and sprite_frames == qa_contact_frames and qa_ranged_release_anchor.is_finite():
+		var anchor := qa_ranged_release_anchor
+		if art_sprite.flip_h:
+			anchor.x = -anchor.x
+		return art_sprite.to_global(anchor)
 	if ANIMATION_LIBRARY.is_live_c3_hero_frames(visual_role, sprite_frames):
 		# From the approved 96px release cels: crystal tip / bow grip.
 		var anchor := Vector2(24, -32) if visual_role == "mage" else Vector2(32, 0)
@@ -1885,7 +1892,7 @@ func _attack_target() -> void:
 	if primary_loss > 0.0:
 		ATTACK_VISUALS.spawn(visual_role, get_parent(), primary_target.position)
 	if local_ranged:
-		_ranged_fx.ranged_contact(visual_role, global_position, _readability_release_origin(), impact_position, primary_loss > 0.0)
+		_ranged_fx.ranged_contact(visual_role, global_position, _readability_release_origin(), impact_position, primary_loss > 0.0, false, qa_contact_frames != null and sprite_frames == qa_contact_frames and qa_ranged_release_anchor.is_finite())
 	elif pilot:
 		if visual_role == "gart":
 			if primary_loss > 0.0:

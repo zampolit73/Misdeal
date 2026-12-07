@@ -88,13 +88,13 @@ func contact(role: String, source: Vector2, target: Vector2, mitigated: bool) ->
 	})
 
 
-func ranged_contact(role: String, source: Vector2, release: Vector2, target: Vector2, hit: bool, secondary := false) -> void:
+func ranged_contact(role: String, source: Vector2, release: Vector2, target: Vector2, hit: bool, secondary := false, qa_crossbow := false) -> void:
 	var family := ranged_family(role)
 	if not enabled or family.is_empty():
 		return
 	_add_mark({
 		"role": role, "family": family, "source": to_local(source), "release": to_local(release), "target": to_local(target),
-		"hit": hit, "secondary": secondary, "age": 0.0, "lifetime": 0.24 if family == "spell" else 0.18,
+		"hit": hit, "secondary": secondary, "qa_crossbow": qa_crossbow, "age": 0.0, "lifetime": 0.24 if family == "spell" else 0.18,
 	})
 
 
@@ -211,7 +211,7 @@ func _wooden_arrow(mark: Dictionary, progress: float, fade: float) -> void:
 	if bearing.is_zero_approx():
 		bearing = Vector2.RIGHT
 	var normal := bearing.orthogonal()
-	if mark.role == "ranger" and not mark.secondary and progress < 0.44:
+	if (mark.role == "ranger" or mark.get("qa_crossbow",false)) and not mark.secondary and progress < 0.44:
 		# Local bow release: two small flecks, no tracer leaving the bow.
 		_fleck(release + normal * 5.0 - bearing * (3.0 + 8.0 * progress), ARROW_FEATHER, fade, 2.0)
 		_fleck(release - normal * 5.0 - bearing * (6.0 + 8.0 * progress), ARROW_SHAFT, fade, 2.0)
@@ -226,7 +226,7 @@ func _wooden_arrow(mark: Dictionary, progress: float, fade: float) -> void:
 	# there and fades; it never crosses space after the target has reacted.
 	var tip := contact_point
 	# The Act II crossbow leaves one shorter bolt, not a full-length arrow.
-	var shaft_length := 17.0 if mark.role == "road_deserter_crossbow" else 23.0
+	var shaft_length := 17.0 if mark.role == "road_deserter_crossbow" or mark.get("qa_crossbow",false) else 23.0
 	var tail := tip - bearing * shaft_length + normal * sin(progress * TAU * 2.0) * (1.0 - progress) * 2.0
 	var joint := tail.lerp(tip, 0.28)
 	_ranged_canvas.draw_line(tail.round(), tip.round(), Color(INK, fade), 4.0)

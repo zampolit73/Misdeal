@@ -1,0 +1,82 @@
+name: Last Battery selected roles paired battle
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, art/battery-role-concepts]
+    paths:
+      - '.github/workflows/battery-original-battle.yml'
+      - 'scripts/battle/unit.gd'
+      - 'scripts/battle/combat_readability_preview.gd'
+      - 'scripts/dev/combat_diversity_battery*.gd'
+      - 'scripts/dev/battery_*animation*.gd'
+      - 'scripts/dev/armory_plate_animation_preview.gd'
+      - 'scripts/dev/qa_hub_catalog.gd'
+      - 'scenes/dev/combat_diversity_battery*.tscn'
+      - 'assets/pixel/units/qa_combat_diversity_battery/**'
+      - 'assets/pixel/battle/arenas/qa_combat_diversity_battery/**'
+permissions:
+  contents: read
+jobs:
+  paired-battle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import project
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery-original"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Matched natural headless battles and controlled cancellation
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery-original"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/combat_diversity_battery_original_audit.gd 2>&1 | tee "$dest/headless.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Assertion failed|BATTERY_ORIGINAL_ART_FAIL|ERROR: DIVERSITY63' "$dest/headless.log"; then exit 1; fi
+          grep -F 'DIVERSITY63_RESULT' "$dest/headless.log"
+      - name: Install virtual native display
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - name: Actual native matched battles and framebuffer evidence
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery-original"
+          XDG_DATA_HOME=$(mktemp -d) timeout 420s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/combat_diversity_battery_original_audit.gd -- "$dest" 2>&1 | tee "$dest/native.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Assertion failed|BATTERY_ORIGINAL_ART_FAIL|ERROR: DIVERSITY63' "$dest/native.log"; then exit 1; fi
+          grep -F 'DIVERSITY63_RESULT' "$dest/native.log"
+          python - "$dest" <<'PY'
+          import json, pathlib, struct, sys
+          root = pathlib.Path(sys.argv[1])
+          manifest = json.loads((root / "manifest.json").read_text())
+          result = manifest["result"]
+          assert result["failures"] == 0 and result["exact_pairs"] == result["pairs"] == 4 and result["cases"] == 8, result
+          frames = manifest["frames"]
+          files = {f["file"] for f in frames}
+          assert len(files) == len(frames) == result["native_frames"]
+          assert {p.name for p in root.glob("*.png")} == files
+          for f in frames:
+              data = (root / f["file"]).read_bytes()
+              assert data[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", data[16:24]) == (1280,720), f
+          for role in ("b", "original"):
+              for party in ("knight", "ranger_knight_mage_jack"):
+                  for layout in (0, 1):
+                      for phase in ("prep", "result", "warning", "discharge"):
+                          assert f"{role}_{party}_{layout}_packed_{phase}.png" in files
+          for role in ("bone_archer", "skeleton"):
+              contacts = [f for f in frames if f["file"].startswith("original_") and f["file"].endswith(role+"_contact.png")]
+              assert contacts and all(any(a["role"]==role and a["pose"]=="attack:3" for a in f["actors"]) for f in contacts)
+              assert any(f["file"].startswith("original_") and f["file"].endswith(role+"_walk.png") for f in frames)
+          PY
+          (cd "$dest" && sha256sum *.png > frames.sha256)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery-original-paired-native
+          path: ${{ runner.temp }}/battery-original/
+          if-no-files-found: error
