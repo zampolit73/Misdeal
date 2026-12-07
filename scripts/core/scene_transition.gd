@@ -25,16 +25,31 @@ func set_qa_armory_trial_resolver(resolver: Callable) -> bool:
 	_qa_armory_trial_resolver = resolver
 	return true
 
-# Natural Battery experiment is process-local, only in a disposable headless profile.
+# Natural Battery experiment remains process-local and disposable.
+# Native X11 is explicitly limited to the actual CI driver; an ordinary game
+# launch, unrelated script, production profile or release cannot opt in.
+static func _qa_battery_environment_allowed(debug: bool, data_dir: String, display: String, args: PackedStringArray, native_opt_in: String) -> bool:
+	if not debug or not data_dir.begins_with("/tmp/misdeal-control-"):
+		return false
+	if display == "headless":
+		return true
+	if display != "X11" or native_opt_in != "1" or not data_dir.simplify_path().begins_with("/tmp/misdeal-control-"):
+		return false
+	var script_index := args.find("--script")
+	return script_index>=0 and script_index==args.rfind("--script") and not args.has("-s") and script_index+1<args.size() and args[script_index+1]=="res://scripts/dev/battery_campaign_guarded_native_run.gd"
+
+func _qa_battery_environment() -> bool:
+	return _qa_battery_environment_allowed(OS.is_debug_build(),OS.get_user_data_dir(),DisplayServer.get_name(),OS.get_cmdline_args(),OS.get_environment("MISDEAL_BATTERY_NATIVE_QA"))
+
 func set_qa_battery_trial_resolver(resolver: Callable, factor: int) -> bool:
-	if factor not in [135,170] or not OS.is_debug_build() or DisplayServer.get_name() != "headless" or not OS.get_user_data_dir().begins_with("/tmp/misdeal-control-"):
+	if factor not in [135,170] or not _qa_battery_environment():
 		return false
 	_qa_battery_trial_resolver = resolver
 	_qa_battery_trial_factor = factor if resolver.is_valid() else 0
 	return true
 
 func qa_battery_trial_factor() -> int:
-	if not OS.is_debug_build() or DisplayServer.get_name() != "headless" or not OS.get_user_data_dir().begins_with("/tmp/misdeal-control-"):
+	if not _qa_battery_environment():
 		return 0
 	if _qa_battery_trial_resolver.is_valid() and bool(_qa_battery_trial_resolver.call()):
 		return _qa_battery_trial_factor

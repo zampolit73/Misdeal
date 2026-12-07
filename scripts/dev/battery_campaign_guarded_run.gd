@@ -11,6 +11,9 @@ func _preparation_modes() -> Array[String]:
 func _guarded_mode() -> String:
 	return "guarded"
 
+func _front_hold_seconds() -> int:
+	return FRONT_HOLD
+
 func _rear_hold_seconds() -> int:
 	return REAR_HOLD
 
@@ -77,7 +80,7 @@ func _prepare(b: Node) -> bool:
 				fixed.append({"point":chosen,"radius":actor.body_radius})
 			for actor in humans:
 				actor.position=points[actor.visual_role]
-				c.plans[actor.visual_role].orders.assign([PRESETS.step("defense","nearest","time",FRONT_HOLD if actor==knight else _rear_hold_seconds()),PRESETS.step("assault")])
+				c.plans[actor.visual_role].orders.assign([PRESETS.step("defense","nearest","time",_front_hold_seconds() if actor==knight else _rear_hold_seconds()),PRESETS.step("assault")])
 		else:
 			branch="spacing"
 			# Exactly the audited 6.8 spread, never promote a fragile actor

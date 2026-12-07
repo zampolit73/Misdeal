@@ -49,7 +49,7 @@ def held_cases(directory):
     return selected,evidence
 
 
-def guarded_receipt(path,tr,risk,target,mode="guarded",rear_hold=4):
+def guarded_receipt(path,tr,risk,target,mode="guarded",rear_hold=4,front_hold=2):
     p=replay.markers(path,"BATTERY_PREP")
     journals=replay.markers(path,"BATTERY_PREP_JOURNAL")
     starts=[r for r in rows(tr,"battle_start") if not r["details"]["wave"]]
@@ -85,7 +85,7 @@ def guarded_receipt(path,tr,risk,target,mode="guarded",rear_hold=4):
                     check(math.dist(f["point"],g["source"])<math.dist(x["point"],g["source"]),"rear closer to source than guard")
         check(set(r["plans"])==set(j["history"])=={x["role"] for x in humans},"plan/journal roles")
         for x in humans:
-            role=x["role"];hold=(2 if role=="knight" else rear_hold) if branch=="healthy_guard" else 4
+            role=x["role"];hold=(front_hold if role=="knight" else rear_hold) if branch=="healthy_guard" else 4
             expected=[assault] if branch=="solo" else [dict(assault,tactic="defense",limit=hold),assault]
             check(r["plans"][role]==expected,"wrong guard order")
             h=j["history"][role]

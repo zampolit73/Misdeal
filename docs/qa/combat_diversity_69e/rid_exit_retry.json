@@ -1,0 +1,15 @@
+{
+  "case": "ranger-29215-recruit-7",
+  "original_sha256": "7710bc5e08b6b7ed2e813bf6067284eeefe9bd8e8d7d6803810b9bc64af2b275",
+  "retry_sha256": "322850780d217822d8e5b701e960872808eaf7ad64350b329c5d16b18f9147a3",
+  "archive_sha256": "946f00f7f012793858c97e525f081f737073514a9b351b1b02c83011dc3d2016",
+  "markers_exact": {
+    "BATTERY_PROBE": true,
+    "BATTERY_RNG_RECEIPT": true,
+    "BATTERY_REPLAY_PRE": true,
+    "BATTERY_TRIAL": true
+  },
+  "error": "1 RID allocations of type DummyTexture were leaked at exit",
+  "retry_status": "eligible",
+  "cause": "unproven; error not reproduced in retry"
+}
