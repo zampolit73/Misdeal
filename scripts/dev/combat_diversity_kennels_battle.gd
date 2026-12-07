@@ -11,16 +11,17 @@ var _last_phase := -2
 
 func _ready() -> void:
 	var session := get_tree().root.get_node_or_null("QAHubSession")
-	if not is_instance_valid(session) or not session.available or not RunState.has_chosen_protagonist():
-		set_process(false)
-		get_tree().change_scene_to_file.call_deferred("res://scenes/dev/qa_hub.tscn")
-		return
 	if campaign_trial:
-		if not session.kennels_trial_matches() or not lunging or individual_rest:
+		if not SceneTransition.qa_kennels_trial_active() or not RunState.has_chosen_protagonist() or not lunging or individual_rest:
+			push_error("KENNELS_CAMPAIGN_TRIAL_FAIL: unauthorized route")
 			set_process(false)
-			session.return_to_hub.call_deferred()
+			get_tree().change_scene_to_file.call_deferred("res://scenes/dev/qa_hub.tscn")
 			return
 	else:
+		if not is_instance_valid(session) or not session.available or not RunState.has_chosen_protagonist():
+			set_process(false)
+			get_tree().change_scene_to_file.call_deferred("res://scenes/dev/qa_hub.tscn")
+			return
 		isolated_encounter_review = true
 		isolated_review_action_label = "В QA HUB"
 		isolated_review_finished.connect(session.return_to_hub)
@@ -55,6 +56,12 @@ func _load_selected_encounter() -> EncounterData:
 		data.title += " · C"
 		data.planning_hint_detail += " После броска каждый пёс не менее 3 секунд действует в обычном бою перед новой командой псаря."
 	if campaign_trial:
+		# Natural A/B routes keep the control's number of RNG formation draws.
+		# The manual F6 profile retains both Kennels layouts.
+		if SceneTransition.qa_kennels_natural_trial_active():
+			var control := load(RunState.selected_encounter_path) as EncounterData
+			if control != null and control.get_formation_count() == 1:
+				data.alternate_enemy_positions = PackedVector2Array()
 		data.enemy_names = PackedStringArray(["Гончая 1", "Гончая 2", "Псарь"])
 		data.planning_hint_detail = data.planning_hint_detail.trim_suffix(" Спрайты временные.")
 	return data

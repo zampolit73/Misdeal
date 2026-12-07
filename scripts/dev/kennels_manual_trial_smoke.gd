@@ -219,7 +219,15 @@ func _run() -> void:
 		if not state.last_battle_won:
 			if not _check(state.run_failed,"second loss ends run"): return
 			b.last_deal_refuse_button.pressed.emit()
-			if await _wait_scene(END)==null: return
+			var end := await _wait_scene(END)
+			if end==null: return
+			for i in range(120):
+				await _frame()
+				if not end._new_run.disabled: break
+			if not _check(end._new_run.text=="В QA HUB" and not end._new_run.disabled,"terminal action returns to QA rather than starting Act II or a new run"): return
+			end._new_run.pressed.emit()
+			if await _wait_scene(HUB)==null: return
+			if not _check(not session.kennels_campaign_active(),"terminal return released dedicated profile"): return
 			_finish()
 			return
 	if not _check(state.last_battle_won and b.continue_button.visible,"actual victory"): return
