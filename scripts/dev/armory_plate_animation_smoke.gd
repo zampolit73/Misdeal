@@ -2,6 +2,7 @@ extends SceneTree
 ## Real isolated preview: actual Godot atlas/controls and optional native screenshots.
 const PREVIEW := "res://scenes/dev/armory_plate_animation_preview.tscn"
 const ARMORER_PREVIEW := "res://scenes/dev/armory_armorer_animation_preview.tscn"
+const WATCHMAN_PREVIEW := "res://scenes/dev/armory_watchman_animation_preview.tscn"
 const CATALOG := preload("res://scripts/dev/qa_hub_catalog.gd")
 const LIBRARY := preload("res://scripts/battle/unit_animation_library.gd")
 var checks := 0
@@ -20,12 +21,13 @@ func _require(ok: bool, reason: String) -> bool:
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var armorer := "armorer" in args
-	prefix = "ARMORY_ARMORER" if armorer else "ARMORY_PLATE"
-	var path := ARMORER_PREVIEW if armorer else PREVIEW
-	var route_id := "diversity40:armory_armorer_b" if armorer else "diversity39:armory_plate_b"
+	var watchman := "watchman" in args
+	prefix = "ARMORY_WATCHMAN" if watchman else ("ARMORY_ARMORER" if armorer else "ARMORY_PLATE")
+	var path := WATCHMAN_PREVIEW if watchman else (ARMORER_PREVIEW if armorer else PREVIEW)
+	var route_id := "diversity41:armory_watchman_b" if watchman else ("diversity40:armory_armorer_b" if armorer else "diversity39:armory_plate_b")
 	var destination := ""
 	for arg in args:
-		if arg != "armorer":
+		if arg not in ["armorer", "watchman"]:
 			destination = arg
 	if not destination.is_empty():
 		if not _require(DisplayServer.get_name() != "headless" and DirAccess.make_dir_recursive_absolute(destination) == OK, "real native output directory"):
@@ -41,6 +43,11 @@ func _run() -> void:
 	await process_frame
 	if not _require(preview.frames != null and preview.sprites.size() == 4, "strict atlas and four actual sprites"):
 		return
+	var expected_scale: float = preview.WATCHMAN_SCALE if watchman else (preview.ARMORER_SCALE if armorer else preview.PLATE_SCALE)
+	for i in range(4):
+		var sprite: AnimatedSprite2D = preview.sprites[i]
+		if not _require(sprite.scale.is_equal_approx(Vector2.ONE * expected_scale * (3.0 if i % 2 == 0 else 1.0)), "exact stand-in display scale"):
+			return
 	for row in range(5):
 		var state: String = preview.STATES[row]
 		var count: int = preview.COUNTS[row]

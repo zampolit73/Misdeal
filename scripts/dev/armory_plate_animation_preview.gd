@@ -8,7 +8,11 @@ const ARMORER_ROLE := "qa_armory_armorer_b"
 const ARMORER_SCALE := 1.25 * 1.259
 const ARMORER_GROUND := 460.0
 const ARMORER_NATIVE_GROUNDS := [315.0, 535.0]
+const WATCHMAN_ATLAS := "res://assets/pixel/units/qa_combat_diversity_armory/watchman_b.webp.b64"
+const WATCHMAN_ROLE := "qa_armory_watchman_b"
+const WATCHMAN_SCALE := 1.25 * 0.78 * 1.049
 @export var armorer_variant := false
+@export var watchman_variant := false
 const PLATE_BACKDROP := preload("res://assets/pixel/battle/arenas/arena_redraw_v2/iron_wall.webp")
 const CELL := Vector2i(160, 104)
 const SOLE_Y := 100
@@ -22,6 +26,9 @@ static func load_plate_candidate() -> SpriteFrames:
 
 static func load_armorer_candidate() -> SpriteFrames:
 	return _load_strict_candidate(ARMORER_ATLAS)
+
+static func load_watchman_candidate() -> SpriteFrames:
+	return _load_strict_candidate(WATCHMAN_ATLAS)
 
 static func _load_strict_candidate(path: String) -> SpriteFrames:
 	if not FileAccess.file_exists(path):
@@ -65,10 +72,10 @@ static func _load_strict_candidate(path: String) -> SpriteFrames:
 	return result if fingerprints.size() == 25 else null
 
 func _ready() -> void:
-	frames = load_armorer_candidate() if armorer_variant else load_plate_candidate()
+	frames = load_watchman_candidate() if watchman_variant else (load_armorer_candidate() if armorer_variant else load_plate_candidate())
 	if frames == null:
-		_label("QA FAIL · Атлас оружейника недоступен" if armorer_variant else "QA FAIL · Атлас доспехов недоступен", Vector2(40,40), Vector2(1200,60), 24)
-		push_error("ARMORY_ARMORER_ATLAS_FAIL" if armorer_variant else "ARMORY_PLATE_ATLAS_FAIL")
+		_label("QA FAIL · Атлас караульного недоступен" if watchman_variant else ("QA FAIL · Атлас оружейника недоступен" if armorer_variant else "QA FAIL · Атлас доспехов недоступен"), Vector2(40,40), Vector2(1200,60), 24)
+		push_error(_atlas_prefix() + "_ATLAS_FAIL")
 		return
 	var background := TextureRect.new()
 	background.texture = PLATE_BACKDROP
@@ -83,7 +90,7 @@ func _ready() -> void:
 	veil.size = Vector2(1208, 680)
 	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(veil)
-	_label("ОРУЖЕЙНИК · B · 25 КАДРОВ" if armorer_variant else "ПУСТЫЕ ДОСПЕХИ · B · 25 КАДРОВ", Vector2(45,20), Vector2(1190,36), 28)
+	_label("КАРАУЛЬНЫЙ · B · 25 КАДРОВ" if watchman_variant else ("ОРУЖЕЙНИК · B · 25 КАДРОВ" if armorer_variant else "ПУСТЫЕ ДОСПЕХИ · B · 25 КАДРОВ"), Vector2(45,20), Vector2(1190,36), 28)
 	_label("Вариант B выбран · новая анимация QA · временный фон Оружейной", Vector2(45,56), Vector2(1190,20), 16)
 	# Ground lines are fixed at both scales. The enlarged pair is separated
 	# horizontally; use the outer-facing layout to keep long poleaxes apart.
@@ -91,7 +98,7 @@ func _ready() -> void:
 		var flipped := side == 0
 		var x := 345.0 if flipped else 935.0
 		var native_x := 550.0 if flipped else 730.0
-		var native_scale := PLATE_SCALE
+		var native_scale := WATCHMAN_SCALE if watchman_variant else PLATE_SCALE
 		var large_ground := LARGE_GROUND
 		var small_ground := SMALL_GROUND
 		if armorer_variant:
@@ -112,7 +119,7 @@ func _ready() -> void:
 	_button("Пауза / play", Vector2(278,665), Vector2(210,34)).pressed.connect(toggle_pause)
 	_button("Кадр ▶", Vector2(502,665), Vector2(210,34)).pressed.connect(step_frame.bind(1))
 	play_state(1)
-	print(("ARMORY_ARMORER" if armorer_variant else "ARMORY_PLATE") + "_ATLAS_READY: 25 authored cells / 5 clear / both facings / native and 3x")
+	print(_atlas_prefix() + "_ATLAS_READY: 25 authored cells / 5 clear / both facings / native and 3x")
 
 func _add_actor(ground: Vector2, magnification: float, flipped: bool) -> void:
 	var actor := AnimatedSprite2D.new()
@@ -130,9 +137,12 @@ func gallery_ground(index: int) -> float:
 	return LARGE_GROUND if index % 2 == 0 else SMALL_GROUND
 
 func candidate_role() -> String:
-	return ARMORER_ROLE if armorer_variant else PLATE_ROLE
+	return WATCHMAN_ROLE if watchman_variant else (ARMORER_ROLE if armorer_variant else PLATE_ROLE)
+
+func _atlas_prefix() -> String:
+	return "ARMORY_WATCHMAN" if watchman_variant else ("ARMORY_ARMORER" if armorer_variant else "ARMORY_PLATE")
 
 func _state_label(index: int) -> String:
 	if index == 2:
-		return "Удар молотом" if armorer_variant else "Замах секирой"
+		return "Удар мечом" if watchman_variant else ("Удар молотом" if armorer_variant else "Замах секирой")
 	return LABELS[index]

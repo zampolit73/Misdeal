@@ -116,5 +116,5 @@ def pack(role):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("role", choices=["armorer"])
+    parser.add_argument("role", choices=["armorer", "watchman"])
     pack(parser.parse_args().role)

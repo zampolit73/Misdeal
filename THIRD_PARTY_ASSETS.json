@@ -2910,6 +2910,27 @@
         "assets/source_archive/combat_diversity_armory_armorer/export.json": "6d9eb21f93f4689dba03f2c73ac0635dff70d14e15ce9f2f3ca4248e6a403f77",
         "assets/pixel/units/qa_combat_diversity_armory/armorer_b.webp.b64": "18b0592868ff0b5d90b1e732f3b2cf05de96fd84df8f96821a317c23d9e20175"
       }
+    },
+    {
+      "id": "combat-diversity-41-armory-watchman-b-candidate",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and technical packing",
+      "revision": "2026-12-07 Combat Diversity 4.1 owner-selected B original watchman, isolated gallery",
+      "obtained_on": "2026-12-07",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/combat_diversity_armory_watchman/README.md",
+      "rights_review": "Original generated transparent source, exact internal selected concept, prompt, crop manifest and lossless export verified. Development provenance only; no external intake, owner animation acceptance or commercial release clearance.",
+      "files": {
+        "assets/source_archive/combat_diversity_armory_watchman/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/combat_diversity_armory_watchman/watchman_b_master.webp": "161f10eb4a6519b04c1f75d8cfcfb84b2fd7cc06f8d8df4a5074443d11c7b091",
+        "assets/source_archive/combat_diversity_armory_watchman/prompt.txt": "5462fa874ef3d91167249a963b9abdae4eff2fdc0b21808476eeef797c17c8bf",
+        "assets/source_archive/combat_diversity_armory_watchman/layout.json": "a37d9f413b603501bdd6a7ed7a5b1cba0875e18c482bd97c0f5364ca438126dc",
+        "assets/source_archive/combat_diversity_armory_watchman/export.json": "cedce325f48f06bb4ad03521e44895765d0ec679cb70b84738e890e52891c138",
+        "assets/pixel/units/qa_combat_diversity_armory/watchman_b.webp.b64": "6488c1d7f26728f729c666910d3903186e3acd68eeb539d37d34307741d786dc"
+      }
     }
   ],
   "release": {

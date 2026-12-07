@@ -10,6 +10,7 @@ on:
       - 'scripts/dev/qa_hub_catalog.gd'
       - 'scenes/dev/armory_plate_animation_preview.tscn'
       - 'scenes/dev/armory_armorer_animation_preview.tscn'
+      - 'scenes/dev/armory_watchman_animation_preview.tscn'
       - 'assets/pixel/units/qa_combat_diversity_armory/**'
 permissions:
   contents: read
@@ -48,6 +49,16 @@ jobs:
           grep -F 'ARMORY_ARMORER_NATIVE_GALLERY_PASS:' "$dest/gallery.log"
           test "$(find "$dest" -maxdepth 1 -name '*.png' | wc -l)" -eq 25
           (cd "$dest" && sha256sum *.png > frames.sha256)
+      - name: Native watchman gallery, actual playback and 25 exact poses
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/armory-watchman"
+          mkdir -p "$dest"
+          XDG_DATA_HOME=$(mktemp -d) timeout 180s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/armory_plate_animation_smoke.gd -- "$dest" watchman 2>&1 | tee "$dest/gallery.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Assertion failed|ARMORY_WATCHMAN_SMOKE_FAIL|ARMORY_WATCHMAN_ATLAS_FAIL' "$dest/gallery.log"; then exit 1; fi
+          grep -F 'ARMORY_WATCHMAN_NATIVE_GALLERY_PASS:' "$dest/gallery.log"
+          test "$(find "$dest" -maxdepth 1 -name '*.png' | wc -l)" -eq 25
+          (cd "$dest" && sha256sum *.png > frames.sha256)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -60,3 +71,8 @@ jobs:
         with:
           name: armory-armorer-native-gallery
           path: ${{ runner.temp }}/armory-armorer/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: armory-watchman-native-gallery
+          path: ${{ runner.temp }}/armory-watchman/
