@@ -2979,6 +2979,22 @@
         "assets/pixel/battle/arenas/qa_combat_diversity_armory/c.webp": "5a8ab2421da5f87917b478adba788f266ddebfe44df6f5c866c92d5674052050",
         "docs/qa/combat_diversity_45/comparison.jpg": "ca81b57bd972ccfeda2f37e6fc3c763e61483758a0f18706beadcf60c54292c1"
       }
+    },
+    {
+      "id": "combat-diversity-472-forge-living",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / original local Godot canvas shader",
+      "revision": "Combat Diversity 4.7.2 on 90924895daea000958293400ab48215b847f0b2a; owner-selected B source",
+      "obtained_on": "2026-12-07",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "New project-authored procedural canvas shader, no external code or new artwork. Reuses registered original B runtime raster; QA only, not distribution clearance.",
+      "evidence": "docs/COMBAT_DIVERSITY_4_7_2.md",
+      "files": {
+        "shaders/armory_forge_living.gdshader": "2c85bedc382d50c104aa4d29b828da7d0287b056967a6e124ad978c1e378c4bf"
+      }
     }
   ],
   "release": {

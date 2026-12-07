@@ -213,6 +213,14 @@ static func entries() -> Array[Dictionary]:
 			"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
 			"desc":("Выбранный фон B. " if spec[0] == "b" else "Альтернативный фон для сравнения. ") + "Во всех трёх вариантах один и тот же замах 110°, три оригинальные роли и новый удар молотом. Только QA."})
 		used[path] = true
+	# Selected forge living candidate; static B remains the exact comparison.
+	var forge_living := "res://scenes/dev/combat_diversity_armory_forge_living.tscn"
+	rows.append({"id":"diversity472:armory_forge_living","act":"I","group":"БОЙ",
+		"title":"ПРОКЛЯТАЯ ОРУЖЕЙНАЯ · B · ЖИВАЯ КУЗНИЦА","scene":forge_living,"prep":"party","isolated":true,
+		"search":"diversity472 combat diversity cursed armory forge living",
+		"variant_label":"Расстановка врага (QA):","variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
+		"desc":"Утверждённый фон B: огонь в горне, отражённый свет и редкие искры. Замах 110° и боевые правила неизменны. Статический фон сохранён отдельно. Только QA."})
+	used[forge_living] = true
 	# Owner-selected B first; retain A/C and temporary baseline for reversible F6 comparison.
 	for spec in [["b","B · Артиллерийская галерея · ВЫБРАНО"],["a","A · Открытый бастион"],["c","C · Батарея у пролома"]]:
 		var path := "res://scenes/dev/combat_diversity_battery_art_" + str(spec[0]) + ".tscn"

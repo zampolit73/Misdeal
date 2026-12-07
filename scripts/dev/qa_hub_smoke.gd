@@ -86,6 +86,13 @@ func _run() -> void:
 		if arenas[i].id != "diversity45:armory_arena_"+["b","a","c"][i] or arenas[i].variants.size() != 2 or ("ВЫБРАНО" in arenas[i].title) != (i == 0):
 			_fail("Armory arena choice must lead with selected forge B, retaining A/C and both formations")
 			return
+	hub.get_node("Search").text = "diversity472"
+	hub.call("_show_group", "БОЙ")
+	await process_frame
+	var forge: Array = hub.get_visible_entries()
+	if forge.size() != 1 or forge[0].id != "diversity472:armory_forge_living" or forge[0].variants.size() != 2 or not forge[0].isolated:
+		_fail("Living forge must have a separate isolated route and both formations")
+		return
 	print("OPT4_QA_HUB_PASS: ", entries.size(), " live F6 routes; all categories, paths and controls valid")
 	hub.queue_free()
 	await process_frame

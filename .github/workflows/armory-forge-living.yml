@@ -1,0 +1,62 @@
+name: Cursed Armory selected forge living preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/armory-forge-living.yml'
+      - 'shaders/armory_forge_living.gdshader'
+      - 'scripts/dev/armory_forge_living_audit.gd'
+      - 'scripts/dev/armorer_contact*.gd'
+      - 'scripts/dev/armory_motion_capture.gd'
+      - 'scripts/dev/combat_diversity_armory*.gd'
+      - 'scripts/dev/qa_hub*.gd'
+      - 'scripts/battle/authored_backdrop.gd'
+      - 'scripts/ci/verify_armory_forge_living.py'
+      - 'scenes/dev/combat_diversity_armory*.tscn'
+      - 'assets/pixel/battle/arenas/qa_combat_diversity_armory/b.webp'
+      - 'docs/qa/combat_diversity_44/**'
+permissions:
+  contents: read
+jobs:
+  forge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [headless, '0', '1']
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      FORMATION: ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/forge-living"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Real battles, pause and exact mechanics; native locality and loop
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/forge-living"
+          if [[ "$FORMATION" == headless ]]; then
+            XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/armory_forge_living_audit.gd -- "$dest" 2>&1 | tee "$dest/audit.log"
+          else
+            XDG_DATA_HOME=$(mktemp -d) timeout 420s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/armory_forge_living_audit.gd -- "$dest" "$FORMATION" 2>&1 | tee "$dest/audit.log"
+          fi
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|ARMORY_MOTION_FAIL|ARMORY_ORIGINAL_ART_FAIL|Shader compilation failed|Shader Error' "$dest/audit.log"; then exit 1; fi
+          python3 scripts/ci/verify_armory_forge_living.py "$dest" "$FORMATION"
+          if [[ "$FORMATION" != headless ]]; then (cd "$dest" && sha256sum *.png forge.json *.jsonl > evidence.sha256); fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: armory-forge-living-${{ matrix.id }}
+          path: ${{ runner.temp }}/forge-living/
+          if-no-files-found: error
+          retention-days: 14

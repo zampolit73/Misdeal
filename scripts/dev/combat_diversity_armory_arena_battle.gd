@@ -2,6 +2,10 @@ extends "res://scripts/dev/combat_diversity_armory_contact_battle.gd"
 ## Only the exact scene-local background changes; both formations retain B.
 @export var preview_texture: Texture2D
 @export var preview_label := ""
+# Explicit opt-in: only the separate selected B living QA route uses this.
+@export var living_forge := false
+const FORGE_PLATE := "res://assets/pixel/battle/arenas/qa_combat_diversity_armory/b.webp"
+const FORGE_SHADER := preload("res://shaders/armory_forge_living.gdshader")
 
 func _ready() -> void:
 	super._ready()
@@ -15,9 +19,19 @@ func _ready() -> void:
 	battle_backdrop.living_profile_id = ""
 	battle_backdrop._configure_living_arena()
 	battle_backdrop.set_living_enabled(false)
-	deal_label.text = "АКТ I · QA · ОРУЖЕЙНАЯ · ФОН " + preview_label
+	if living_forge:
+		if preview_texture.resource_path != FORGE_PLATE or preview_label != "B":
+			_fail_art("living forge requires the exact owner-selected B plate")
+			return
+		# Reuse the backdrop's local clock, pause, static toggle and result freeze.
+		# No production profile, shared shader, global RNG or gameplay change.
+		var forge_material := ShaderMaterial.new()
+		forge_material.shader = FORGE_SHADER
+		battle_backdrop.living_material = forge_material
+		battle_backdrop.set_living_enabled(true)
+	deal_label.text = "АКТ I · QA · ОРУЖЕЙНАЯ · ФОН " + preview_label + (" · ЖИВАЯ" if living_forge else "")
 	HUD.fit_battle_progress(deal_label)
 
 func _finish_battle(player_won: bool) -> void:
 	super._finish_battle(player_won)
-	result_subtitle.text = "QA: фон " + preview_label + " · замах 110° · три оригинальные роли."
+	result_subtitle.text = "QA: фон " + preview_label + (" · живая кузница" if living_forge else "") + " · замах 110° · три оригинальные роли."
