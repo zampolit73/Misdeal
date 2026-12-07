@@ -41,9 +41,10 @@ func _ready() -> void:
 	pair_art_ready = ok
 	if not ok:
 		push_error("KENNELS_PAIR_ART_FAIL: candidate install rejected")
-	deal_label.text = "АКТ I · QA · ПСАРНЯ " + ("C" if individual_rest else "B") + " · НОВЫЕ РОЛИ"
-	if arena_review:
-		deal_label.text = "АКТ I · QA · ПСАРНЯ · ФОН " + preview_label
+	if not campaign_trial:
+		deal_label.text = "АКТ I · QA · ПСАРНЯ " + ("C" if individual_rest else "B") + " · НОВЫЕ РОЛИ"
+		if arena_review:
+			deal_label.text = "АКТ I · QA · ПСАРНЯ · ФОН " + preview_label
 	if living_courtyard:
 		if not arena_review or preview_label != "B" or preview_texture == null or preview_texture.resource_path != COURTYARD_PLATE or preview_texture.get_size() != Vector2(1280,720):
 			push_error("KENNELS_LIVING_FAIL: exact selected B required")
@@ -54,7 +55,10 @@ func _ready() -> void:
 		courtyard_material.shader = COURTYARD_SHADER
 		battle_backdrop.living_material = courtyard_material
 		battle_backdrop.set_living_enabled(true)
-		deal_label.text += " · ЖИВОЙ"
+		if not campaign_trial:
+			deal_label.text += " · ЖИВОЙ"
+	if campaign_trial and battle_finished:
+		battle_backdrop.finish_living_arena(RunState.last_battle_won)
 	HUD.fit_battle_progress(deal_label)
 
 static func _idle_top(frames: SpriteFrames) -> float:
@@ -129,4 +133,5 @@ func _process(delta: float) -> void:
 
 func _finish_battle(player_won: bool) -> void:
 	super._finish_battle(player_won)
-	result_subtitle.text = "QA: новые гончие и псарь · фон " + preview_label + (" · живой двор" if living_courtyard else "") + " · без изменения механики."
+	if not campaign_trial:
+		result_subtitle.text = "QA: новые гончие и псарь · фон " + preview_label + (" · живой двор" if living_courtyard else "") + " · без изменения механики."

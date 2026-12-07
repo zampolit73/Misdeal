@@ -1,0 +1,152 @@
+{
+  "engine": "Godot 4.7.2.stable.official.ed1daf0bf",
+  "base_commit": "638ebe869601a572476d26058a88f24857378826",
+  "mode": "headless; ten independent processes; synthetic prefix; actual combat and UI transitions",
+  "checks": 226,
+  "failures": 0,
+  "qa_hub_routes": 501,
+  "gallery_checks": 19,
+  "armory_offer_control_checks": 22,
+  "cases": [
+    {
+      "checks": 22,
+      "failures": 0,
+      "hp": {
+        "knight": 330.0
+      },
+      "last_deal_used": false,
+      "mode": "offer",
+      "resolved": 2,
+      "slot": 3,
+      "variant": 0,
+      "shutdown_objectdb_warning": true,
+      "shutdown_resource_warning": true
+    },
+    {
+      "checks": 23,
+      "failures": 0,
+      "hp": {
+        "knight": 330.0
+      },
+      "last_deal_used": false,
+      "mode": "resume_offer",
+      "resolved": 2,
+      "slot": 3,
+      "variant": 0,
+      "shutdown_objectdb_warning": true,
+      "shutdown_resource_warning": false
+    },
+    {
+      "checks": 29,
+      "failures": 0,
+      "hp": {
+        "knight": 330.0
+      },
+      "last_deal_used": false,
+      "mode": "win_reward",
+      "resolved": 2,
+      "slot": 3,
+      "variant": 0,
+      "shutdown_objectdb_warning": true,
+      "shutdown_resource_warning": true
+    },
+    {
+      "checks": 30,
+      "failures": 0,
+      "hp": {
+        "knight": 264.0
+      },
+      "last_deal_used": false,
+      "mode": "win",
+      "resolved": 4,
+      "slot": 4,
+      "variant": 1,
+      "shutdown_objectdb_warning": true,
+      "shutdown_resource_warning": false
+    },
+    {
+      "checks": 17,
+      "failures": 0,
+      "hp": {
+        "knight": 330.0
+      },
+      "last_deal_used": false,
+      "mode": "resume_reward",
+      "resolved": 3,
+      "slot": 3,
+      "variant": 0,
+      "shutdown_objectdb_warning": true,
+      "shutdown_resource_warning": true
+    },
+    {
+      "checks": 17,
+      "failures": 0,
+      "hp": {
+        "knight": 264.0
+      },
+      "last_deal_used": false,
+      "mode": "resume_table",
+      "resolved": 4,
+      "slot": 4,
+      "variant": 1,
+      "shutdown_objectdb_warning": true,
+      "shutdown_resource_warning": false
+    },
+    {
+      "checks": 17,
+      "failures": 0,
+      "hp": {
+        "knight": 330.0
+      },
+      "last_deal_used": false,
+      "mode": "resume_table",
+      "resolved": 3,
+      "slot": 3,
+      "variant": 0,
+      "shutdown_objectdb_warning": true,
+      "shutdown_resource_warning": false
+    },
+    {
+      "checks": 28,
+      "failures": 0,
+      "hp": {
+        "knight": 1.0
+      },
+      "last_deal_used": false,
+      "mode": "loss",
+      "resolved": 3,
+      "slot": 4,
+      "variant": 3,
+      "shutdown_objectdb_warning": true,
+      "shutdown_resource_warning": true
+    },
+    {
+      "checks": 19,
+      "failures": 0,
+      "hp": {
+        "knight": 1.0
+      },
+      "last_deal_used": true,
+      "mode": "resume_loss",
+      "resolved": 3,
+      "slot": 4,
+      "variant": 3,
+      "shutdown_objectdb_warning": true,
+      "shutdown_resource_warning": false
+    },
+    {
+      "checks": 24,
+      "failures": 0,
+      "hp": {
+        "knight": 1.0
+      },
+      "last_deal_used": true,
+      "mode": "resume_retry",
+      "resolved": 3,
+      "slot": 4,
+      "variant": 3,
+      "shutdown_objectdb_warning": true,
+      "shutdown_resource_warning": false
+    }
+  ]
+}

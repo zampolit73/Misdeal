@@ -139,6 +139,10 @@ static func get_run_card_texture(card_id: String) -> Texture2D:
 		var tree := Engine.get_main_loop() as SceneTree
 		if tree != null:
 			var session := tree.root.get_node_or_null("QAHubSession")
+			if is_instance_valid(session) and session.has_method("kennels_trial_art"):
+				var candidate: Texture2D = session.kennels_trial_art(card_id)
+				if candidate != null:
+					return candidate
 			if is_instance_valid(session) and session.has_method("armory_trial_art"):
 				var candidate: Texture2D = session.armory_trial_art(card_id)
 				if candidate != null:

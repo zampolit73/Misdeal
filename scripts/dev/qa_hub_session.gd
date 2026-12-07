@@ -34,6 +34,22 @@ var hidden_panel := false
 var error_message := ""
 var available := false
 var armory_profile: RefCounted
+var kennels_profile: RefCounted
+
+func kennels_campaign_active() -> bool:
+	return kennels_profile != null and kennels_profile.owns_profile()
+
+func persistent_campaign_active() -> bool:
+	return armory_campaign_active() or kennels_campaign_active()
+
+func kennels_trial_matches() -> bool:
+	return kennels_campaign_active() and kennels_profile.matches_battle(state)
+
+func kennels_trial_card(card_id: String) -> RunCardData:
+	return kennels_profile.card if kennels_campaign_active() and card_id == kennels_profile.CARD_ID else null
+
+func kennels_trial_art(card_id: String) -> Texture2D:
+	return kennels_profile.art if kennels_campaign_active() and card_id == kennels_profile.CARD_ID else null
 
 func armory_campaign_active() -> bool:
 	return armory_profile != null and armory_profile.owns_profile()
@@ -142,6 +158,7 @@ func _input(event: InputEvent) -> void:
 
 func _use_profile(isolated: bool) -> void:
 	armory_profile = null
+	kennels_profile = null
 	# F6 Act II tools historically require empty paths. Use dedicated QA
 	# objects in either mode, never the previously bound player services.
 	SAVE.shared = qa_save
@@ -158,6 +175,16 @@ func prepare(entry: Dictionary, options: Dictionary) -> bool:
 	error_message=""
 	if not available: return false
 	_use_profile(bool(entry.get("isolated", false)))
+	if entry.has("kennels_campaign_slot"):
+		kennels_profile = load("res://scripts/dev/kennels_campaign_profile.gd").new()
+		if not kennels_profile.prepare(state,entry,options):
+			error_message = kennels_profile.error
+			_use_profile(false)
+			return false
+		var notice := get_tree().root.get_node_or_null("AchievementNotice")
+		if notice != null:
+			notice.bind_archive(kennels_profile.archive)
+		return true
 	if entry.has("armory_campaign_slot"):
 		armory_profile = load("res://scripts/dev/armory_campaign_profile.gd").new()
 		if not armory_profile.prepare(state,entry,options):

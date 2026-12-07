@@ -355,7 +355,7 @@ static func entries() -> Array[Dictionary]:
 		"title":"ПСАРНЯ · B · ЖИВОЙ КАРАУЛЬНЫЙ ДВОР","scene":kennels_living,"prep":"party","isolated":true,
 		"search":"diversity52 guard kennels courtyard living",
 		"variant_label":"Расстановка врага (QA):","variants":[{"label":"Первый пёс сверху","value":0},{"label":"Первый пёс снизу","value":1}],
-		"desc":"Утверждённый фон B, лёгкое движение ткани и мерцание фонаря. Пол, враги, рывки и все боевые правила неизменны. Статический B — diversity50. F9 — повтор, F10 — хаб."})
+		"desc":"Утверждённый фон B, лёгкое движение ткани и мерцание фонаря. Пол, враги, рывки и все боевые правила неизменны. Статический B — отдельный маршрут просмотра фона. F9 — повтор, F10 — хаб."})
 	used[kennels_living] = true
 	var kennels_card_gallery := "res://scenes/dev/kennels_card_gallery.tscn"
 	rows.append({"id":"diversity54:kennels_card_art","act":"I","group":"КАРТЫ",
@@ -363,6 +363,20 @@ static func entries() -> Array[Dictionary]:
 		"scene":kennels_card_gallery,"prep":"","isolated":true,"search":"diversity54 kennels card art",
 		"desc":"Утверждённая B в реальной рамке DS3, ЛКМ/ПКМ открывает полный текст. Без изменения колоды, боя или сохранений."})
 	used[kennels_card_gallery] = true
+	for slot in [3,4]:
+		var roman := "III" if slot == 3 else "IV"
+		var trial_id := "diversity55:kennels_campaign_"+str(slot)
+		rows.append({"id":trial_id,"act":"I","group":"БОЙ","title":"ПСАРНЯ · "+roman+" · НОВЫЙ QA-ЗАБЕГ",
+			"scene":"res://scenes/table/table.tscn","prep":"","kennels_campaign_slot":slot,
+			"search":"diversity55 kennels campaign trial",
+			"variant_label":"Расстановка / давление:",
+			"variants":[{"label":"Первый пёс сверху · полное здоровье","value":0},{"label":"Первый пёс снизу · полное здоровье","value":1},{"label":"Первый пёс сверху · 1 HP (стресс-тест)","value":2},{"label":"Первый пёс снизу · 1 HP (стресс-тест)","value":3}],
+			"desc":"Настоящий стол с картой B, живой караульный двор, рывки, награда и продолжение Акта I. Старт перезапишет только отдельный QA-забег позиции. F9 — новый тест, F10 — хаб."})
+		rows.append({"id":trial_id+"_resume","act":"I","group":"БОЙ","title":"ПСАРНЯ · "+roman+" · ПРОДОЛЖИТЬ QA",
+			"scene":"res://scenes/main/main.tscn","prep":"","kennels_campaign_slot":slot,"kennels_campaign_resume":true,
+			"search":"diversity55 kennels campaign trial",
+			"desc":"Открывает отдельное сохранение позиции через главное меню. Нажмите «Продолжить». Личная партия не затронута."})
+	used["res://scenes/dev/kennels_campaign_trial/battle.tscn"] = true
 	# Kennels: exact same roster, sequential fixed-path contact pilot.
 	for spec in [["a","A · обычные атаки"],["b","B · поочерёдные броски"]]:
 		var path := "res://scenes/dev/combat_diversity_kennels_" + str(spec[0]) + ".tscn"

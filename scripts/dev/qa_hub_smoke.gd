@@ -141,6 +141,18 @@ func _run() -> void:
 	if kennels_living.size()!=1 or kennels_living[0].id!="diversity52:kennels_courtyard_living" or not kennels_living[0].isolated or kennels_living[0].variants.size()!=2:
 		_fail("Selected living Kennels route must be separate and retain both layouts")
 		return
+	hub.get_node("Search").text = "diversity55"
+	hub.call("_show_group", "БОЙ")
+	await process_frame
+	var kennels_manual: Array = hub.get_visible_entries()
+	if kennels_manual.size()!=4:
+		_fail("Kennels trial requires two starts and two resume entries")
+		return
+	for i in range(4):
+		var row: Dictionary=kennels_manual[i]
+		if row.kennels_campaign_slot!=(3 if i<2 else 4) or bool(row.get("kennels_campaign_resume",false))!=(i%2==1) or bool(row.get("isolated",false)) or (i%2==0 and row.variants.size()!=4):
+			_fail("Kennels campaign profile, slot/resume or pressure options invalid")
+			return
 	print("OPT4_QA_HUB_PASS: ", entries.size(), " live F6 routes; all categories, paths and controls valid")
 	hub.queue_free()
 	await process_frame

@@ -4,6 +4,7 @@ const TACTICS := preload("res://scripts/dev/combat_diversity_kennels_tactics.gd"
 const DEFINITION := preload("res://resources/encounters/qa_combat_diversity/cursed_kennels.tres")
 @export var lunging := true
 @export var individual_rest := false
+@export var campaign_trial := false
 var kennels_tactics: Node2D
 var _pilot_started := false
 var _last_phase := -2
@@ -14,21 +15,35 @@ func _ready() -> void:
 		set_process(false)
 		get_tree().change_scene_to_file.call_deferred("res://scenes/dev/qa_hub.tscn")
 		return
-	isolated_encounter_review = true
-	isolated_review_action_label = "В QA HUB"
-	isolated_review_finished.connect(session.return_to_hub)
-	RunState.combat_formation_by_card["qa_diversity_cursed_kennels"] = clampi(int(session.last_entry.get("variant", 0)), 0, 1)
+	if campaign_trial:
+		if not session.kennels_trial_matches() or not lunging or individual_rest:
+			set_process(false)
+			session.return_to_hub.call_deferred()
+			return
+	else:
+		isolated_encounter_review = true
+		isolated_review_action_label = "В QA HUB"
+		isolated_review_finished.connect(session.return_to_hub)
+		RunState.combat_formation_by_card["qa_diversity_cursed_kennels"] = clampi(int(session.last_entry.get("variant", 0)), 0, 1)
 	super._ready()
-	deal_label.text = "АКТ I · QA-МАКЕТ"
+	if campaign_trial:
+		deal_label.text = RunState.get_progress_text() + " · QA"
+	else:
+		deal_label.text = "АКТ I · QA-МАКЕТ"
 	HUD.fit_battle_progress(deal_label)
 	kennels_tactics = TACTICS.new()
 	units_layer.add_child(kennels_tactics)
 	kennels_tactics.configure(units,lunging)
 	kennels_tactics.individual_rest = individual_rest
+	if battle_finished:
+		kennels_tactics.stop()
 	for actor: BattleUnit in units:
 		if actor.team == 1:
 			actor.show_enemy_name = true
 			actor.name_label.visible = true
+
+func _registered_encounter_id() -> String:
+	return RunState.active_card_id if campaign_trial else super._registered_encounter_id()
 
 func _load_selected_encounter() -> EncounterData:
 	var data := DEFINITION.duplicate() as EncounterData
@@ -39,6 +54,9 @@ func _load_selected_encounter() -> EncounterData:
 	elif individual_rest:
 		data.title += " · C"
 		data.planning_hint_detail += " После броска каждый пёс не менее 3 секунд действует в обычном бою перед новой командой псаря."
+	if campaign_trial:
+		data.enemy_names = PackedStringArray(["Гончая 1", "Гончая 2", "Псарь"])
+		data.planning_hint_detail = data.planning_hint_detail.trim_suffix(" Спрайты временные.")
 	return data
 
 func _get_placement_regions() -> Array[Rect2]:
@@ -69,7 +87,8 @@ func _finish_battle(player_won: bool) -> void:
 	if is_instance_valid(kennels_tactics):
 		kennels_tactics.stop()
 	super._finish_battle(player_won)
-	result_subtitle.text = "QA-макет псарни: механика отдельно, фон и спрайты временные."
+	if not campaign_trial:
+		result_subtitle.text = "QA-макет псарни: механика отдельно, фон и спрайты временные."
 
 func _exit_tree() -> void:
 	if is_instance_valid(kennels_tactics):

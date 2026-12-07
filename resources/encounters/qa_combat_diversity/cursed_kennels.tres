@@ -6,7 +6,7 @@
 script = ExtResource("1")
 encounter_id = "qa_diversity_cursed_kennels"
 title = "КАРАУЛЬНАЯ ПСАРНЯ"
-card_text = "Два костяных пса поочерёдно бросаются по выданным псарем следам."
+card_text = "Псарь поочерёдно направляет рывки гончих."
 wizard_line = "Следи за тропой к своим ногам. Псы не спрашивают разрешения."
 arena_id = "crypt"
 enemy_unit_paths = PackedStringArray("res://resources/units/bone_raider.tres", "res://resources/units/bone_raider.tres", "res://resources/units/bone_bailiff.tres")

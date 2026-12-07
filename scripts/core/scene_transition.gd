@@ -26,6 +26,12 @@ func cursed_armory_active() -> bool:
 	var state := get_tree().root.get_node_or_null("RunState")
 	return state != null and state.active_card_id == "cursed_armory" and state.selected_encounter_path == "res://resources/encounters/cursed_armory.tres" and state.has_chosen_protagonist()
 
+func qa_kennels_trial_active() -> bool:
+	if not OS.is_debug_build():
+		return false
+	var session := get_tree().root.get_node_or_null("QAHubSession")
+	return is_instance_valid(session) and session.has_method("kennels_trial_matches") and session.kennels_trial_matches()
+
 func qa_armory_trial_active() -> bool:
 	if _qa_armory_trial_resolver.is_valid() and bool(_qa_armory_trial_resolver.call()):
 		return true
@@ -86,6 +92,8 @@ func change_to(scene_path: String) -> void:
 	if scene_path == "res://scenes/battle/battle.tscn":
 		if cursed_armory_active():
 			load_path = "res://scenes/battle/cursed_armory/battle.tscn"
+		elif qa_kennels_trial_active():
+			load_path = "res://scenes/dev/kennels_campaign_trial/battle.tscn"
 		elif qa_armory_trial_active():
 			load_path = "res://scenes/dev/armory_campaign_trial/battle.tscn"
 	var packed_scene: PackedScene = await _load_scene(load_path)

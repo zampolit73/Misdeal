@@ -12,9 +12,11 @@ func _ready() -> void:
 	battle_backdrop.living_profile_id = ""
 	battle_backdrop._configure_living_arena()
 	battle_backdrop.set_living_enabled(false)
-	deal_label.text = "АКТ I · QA · ФОН " + preview_label
+	if not campaign_trial:
+		deal_label.text = "АКТ I · QA · ФОН " + preview_label
 	HUD.fit_battle_progress(deal_label)
 
 func _finish_battle(player_won: bool) -> void:
 	super._finish_battle(player_won)
-	result_subtitle.text = "QA: фон " + preview_label + " · псы и псарь пока временные."
+	if not campaign_trial:
+		result_subtitle.text = "QA: фон " + preview_label + " · псы и псарь пока временные."

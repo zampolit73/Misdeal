@@ -1294,6 +1294,10 @@ func get_card(card_id: String) -> RunCardData:
 	# The F6 Armory candidate borrows a registered ID only in its own profile.
 	if OS.is_debug_build() and is_inside_tree():
 		var session := get_tree().root.get_node_or_null("QAHubSession")
+		if is_instance_valid(session) and session.has_method("kennels_trial_card"):
+			var candidate: RunCardData = session.kennels_trial_card(card_id)
+			if candidate != null:
+				return candidate
 		if is_instance_valid(session) and session.has_method("armory_trial_card"):
 			var candidate: RunCardData = session.armory_trial_card(card_id)
 			if candidate != null:

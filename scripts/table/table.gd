@@ -874,6 +874,10 @@ func _play_table_audio(event_name: String) -> void:
 		table_audio.call("play_event", event_name)
 
 func _get_card_type_line(card: RunCardData) -> String:
+	if OS.is_debug_build():
+		var session := get_tree().root.get_node_or_null("QAHubSession")
+		if is_instance_valid(session) and session.kennels_trial_card(card.card_id) == card:
+			return "БОЙ • РЫВОК"
 	if card.card_id == "cursed_armory" or card.resource_path == "res://resources/cards/qa_combat_diversity/armory_trial.tres":
 		return "БОЙ • ЗАМАХ 110°"
 	match card.card_id:

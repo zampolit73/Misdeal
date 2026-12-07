@@ -22,7 +22,7 @@ func _ready() -> void:
 	start_button.pressed.connect(_on_start_button_pressed)
 	var qa := get_tree().root.get_node_or_null("QAHubSession")
 	var resume := get_node_or_null("ContinueButton") as Button
-	if is_instance_valid(qa) and qa.armory_campaign_active() and resume != null and not resume.disabled:
+	if is_instance_valid(qa) and qa.persistent_campaign_active() and resume != null and not resume.disabled:
 		resume.grab_focus()
 	else:
 		start_button.grab_focus()
@@ -42,7 +42,7 @@ func _animate_main_in() -> void:
 
 func _on_start_button_pressed() -> void:
 	var session := get_tree().root.get_node_or_null("QAHubSession")
-	if is_instance_valid(session) and session.armory_campaign_active():
+	if is_instance_valid(session) and session.persistent_campaign_active():
 		session.return_to_hub()
 		return
 	var service := preload("res://scripts/core/run_save_service.gd").instance()
@@ -66,8 +66,8 @@ func _begin_new_run(reset_memory: bool = true) -> void:
 
 func _setup_save_menu() -> void:
 	var session := get_tree().root.get_node_or_null("QAHubSession")
-	var armory_trial: bool = is_instance_valid(session) and session.armory_campaign_active()
-	start_button.text="В QA HUB" if armory_trial else "НОВАЯ ИГРА"
+	var qa_trial: bool = is_instance_valid(session) and session.persistent_campaign_active()
+	start_button.text="В QA HUB" if qa_trial else "НОВАЯ ИГРА"
 	_style_menu_button(start_button, 280, PRIMARY)
 	var archive := Button.new()
 	archive.name = "WizardArchiveButton"
@@ -85,7 +85,7 @@ func _setup_save_menu() -> void:
 	var resume:=Button.new()
 	resume.name="ContinueButton"
 	resume.text="ПРОДОЛЖИТЬ"
-	resume.disabled=not service.can_continue(RunState,data) or (armory_trial and bool(data.get("finished",false)))
+	resume.disabled=not service.can_continue(RunState,data) or (qa_trial and bool(data.get("finished",false)))
 	add_child(resume)
 	_style_menu_button(resume, 363, SECONDARY)
 	move_child(resume, archive.get_index())
@@ -118,8 +118,10 @@ func _setup_save_menu() -> void:
 	status_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	status_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	status_label.text=service.error_message
-	if armory_trial:
-		status_label.text="QA · Оружейная · позиция %s\nОтдельное сохранение" % ("III" if session.armory_profile.slot == 3 else "IV")
+	if qa_trial:
+		var kennels: bool = session.kennels_campaign_active()
+		var slot: int = session.kennels_profile.slot if kennels else session.armory_profile.slot
+		status_label.text="QA · %s · позиция %s\nОтдельное сохранение" % ["Псарня" if kennels else "Оружейная", "III" if slot == 3 else "IV"]
 		return
 	if not data.is_empty() and not data.finished:
 		var road: bool=data.version==service.CAMPAIGN_SCHEMA
