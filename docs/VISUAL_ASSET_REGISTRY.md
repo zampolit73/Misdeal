@@ -1,5 +1,7 @@
 ## Kennels original actors on all exact 1.7 arena plates · Combat Diversity 5.0 (7 December 2026)
 
+**5.1 owner decision:** exact existing B courtyard selected, A/C retained. No new media, crop, import or rights status. [Decision](COMBAT_DIVERSITY_5_0.md#51--owner-selected-b).
+
 F6 `diversity50`, A/B/C, exact existing background textures and 3.2/3.3 original actor packs. No new source, import or art bytes. No owner selection inferred. [5.0](COMBAT_DIVERSITY_5_0.md).
 
 ## Cursed Armory live deck · Combat Diversity 4.13 (7 December 2026)

@@ -15,3 +15,9 @@ All three inherit the same `combat_diversity_kennels_pair_b.tscn` original pair 
 
 ## Gate
 Owner selects exact A/B/C after reviewing original actors, readability and scale. Then restrained local living profile if approved, actual pressure/slot comparison, independent card illustration/identity and isolated save/retry route before promotion. No F5, existing role resources, approved assets, campaign persistence, enemy stats or mechanics change in this stage. Armory 4.13b real normal-route retry proceeds independently; its 288-run model policy is already green. Strict commercial gate remains separate.
+
+## 5.1 — owner-selected B
+
+On 2026-12-07 the owner explicitly selected variant B from this original-role arena review (“вариант b оставляем”). D168 approval applies to the exact existing `assets/pixel/battle/arenas/qa_combat_diversity_kennels/b.webp` (Караульный двор), not its regenerated interpretation, the actor candidate art, a living effect or promotion to F5. No asset changes. The two other plates and earlier mechanical controls are retained unchanged. F6 `diversity50` now lists B first and marks it ВЫБРАНО; A/C remain comparison routes with both layouts. The hub smoke checks exactly this owner-approved state.
+
+At decision time, [5.0 paired run 47835204974](https://github.com/zampolit73/Misdeal/actions/runs/47835204974) on `d7dc14f` failed in the editor import with Godot `double free or corruption (!prev)`, before the natural/native battles. Retry requested on the same revision; no gameplay assertion failure or pass inferred. 5.1 has no combat/runtime asset change. The next task is a restrained plate-local living profile on B only, retaining the exact static comparison, both layouts, accessibility toggle, pause/result freeze, actor/contact mechanics and global RNG. Inspect native moving evidence before claiming animation acceptance. Then actual slot pressure, original card art and isolated save/retry gates. No F5 insertion at this step.

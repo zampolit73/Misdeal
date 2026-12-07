@@ -29,3 +29,5 @@ Development inventory: 790/790 registered changed resources, 0 errors, 8 legacy 
 ## Next
 
 Owner chooses exact A/B/C under D168 if proceeding with Kennels arena; retain alternatives and base. Then original bone hound/handler role design and 25-pose animation pack; dedicated card art alternatives; native motion/readability and pressure gate. Three remaining distinct mechanics pilots (Chapel, Caravan, Chain Ferry) still conceptual and may proceed separately. Preserve Battery B, Orchard B and 12+XIII, no campaign promotion until native/role/card/balance/slot/save gates. Retain separate 14.4 lifetime/rights lane. No public distribution.
+
+**Owner update 5.1:** the exact B guard courtyard was selected after the [5.0 original-role comparison](COMBAT_DIVERSITY_5_0.md#51--owner-selected-b). A/C and older controls remain available; the card, living profile and campaign integration gates are separate.

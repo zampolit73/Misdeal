@@ -340,14 +340,14 @@ static func entries() -> Array[Dictionary]:
 			"desc":"Две оригинальные гончие и псарь на дворе B (кандидат). Та же механика B или C, без правок характеристик. F9 — повтор, F10 — хаб."})
 		used[path] = true
 	# Same original actors and fixed B lunge on all three exact 1.7 plates.
-	for spec in [["a","A · Каменные стойла"],["b","B · Караульный двор"],["c","C · Псарня у пролома"]]:
+	for spec in [["b","B · Караульный двор · ВЫБРАНО"],["a","A · Каменные стойла"],["c","C · Псарня у пролома"]]:
 		var path := "res://scenes/dev/combat_diversity_kennels_original_arena_" + str(spec[0]) + ".tscn"
 		rows.append({"id":"diversity50:kennels_arena_"+str(spec[0]),"act":"I","group":"БОЙ",
 			"title":"ПСАРНЯ · НОВЫЕ РОЛИ · ФОН "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
 			"search":"diversity50 guard kennels original arena",
 			"variant_label":"Расстановка врага (QA):",
 			"variants":[{"label":"Первый пёс сверху","value":0},{"label":"Первый пёс снизу","value":1}],
-			"desc":"Две оригинальные гончие и псарь. Тот же бросок B, те же позиции и статы на трёх фонах. Фоны не утверждены. F9 — повтор, F10 — хаб."})
+			"desc":"Две оригинальные гончие и псарь. Тот же бросок B, те же позиции и статы на трёх фонах. Фон B утверждён; A/C сохранены для сравнения. F9 — повтор, F10 — хаб."})
 		used[path] = true
 	# Kennels: exact same roster, sequential fixed-path contact pilot.
 	for spec in [["a","A · обычные атаки"],["b","B · поочерёдные броски"]]:

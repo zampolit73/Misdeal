@@ -131,8 +131,8 @@ func _run() -> void:
 		return
 	for i in range(3):
 		var row: Dictionary = kennels_arenas[i]
-		if row.id!="diversity50:kennels_arena_"+["a","b","c"][i] or not row.isolated or row.variants.size()!=2 or "ВЫБРАНО" in row.title:
-			_fail("Kennels arena review must retain two layouts and no inferred approval")
+		if row.id!="diversity50:kennels_arena_"+["b","a","c"][i] or not row.isolated or row.variants.size()!=2 or (("ВЫБРАНО" in row.title)!=(i==0)):
+			_fail("Kennels arena review must lead with the owner-selected B and retain A/C and both layouts")
 			return
 	print("OPT4_QA_HUB_PASS: ", entries.size(), " live F6 routes; all categories, paths and controls valid")
 	hub.queue_free()
