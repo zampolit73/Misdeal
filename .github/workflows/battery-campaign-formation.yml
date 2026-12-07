@@ -1,0 +1,82 @@
+name: Last Battery 6.9c formation and real native input
+"on":
+  workflow_dispatch:
+  push:
+    branches: [art/battery-role-concepts]
+    paths:
+      - '.github/workflows/battery-campaign-formation.yml'
+      - 'scripts/dev/battery_campaign_*run.gd'
+      - 'scripts/ci/*battery_campaign*.py'
+      - 'scripts/ci/run_battery_campaign_formation.sh'
+      - 'scripts/ci/run_battery_campaign_native.sh'
+      - 'docs/qa/combat_diversity_69c/*_inputs.txt'
+      - 'scripts/core/**'
+      - 'scripts/battle/**'
+      - 'scripts/run_end/**'
+      - 'scripts/ui/artifact_art_catalog.gd'
+      - 'tests/unit/test_relic_alpha_crop.gd'
+      - 'resources/cards/**'
+      - 'resources/encounters/**'
+      - 'resources/units/**'
+permissions:
+  contents: read
+env:
+  GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+jobs:
+  formation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery69c"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Relic crop and affected screen regression
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) timeout 240s "$GODOT" --headless --path . -s res://addons/gut/gut_cmdln.gd -gconfig= -gtest=res://tests/unit/test_relic_alpha_crop.gd,res://tests/unit/test_wizard_archive_visual_v3.gd,res://tests/unit/test_final_visual_audit_p1.gd,res://tests/unit/test_act1_player_handoffs.gd,res://tests/unit/test_achievement_system_v2.gd -gexit 2>&1 | tee "$RUNNER_TEMP/battery69c/gut.log"
+      - name: Fixed natural cohorts and exact four-way gate
+        run: bash scripts/ci/run_battery_campaign_formation.sh "$RUNNER_TEMP/battery69c"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery69c-formation
+          path: ${{ runner.temp }}/battery69c
+          if-no-files-found: error
+          retention-days: 14
+  native:
+    needs: formation
+    if: always() && needs.formation.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - uses: actions/download-artifact@v4
+        with:
+          name: battery69c-formation
+          path: ${{ runner.temp }}/battery69c-headless
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery69c-native"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Actual native preparation, warning, discharge, result and Continue
+        run: bash scripts/ci/run_battery_campaign_native.sh "$RUNNER_TEMP/battery69c-headless/results.json" "$RUNNER_TEMP/battery69c-native"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery69c-native
+          path: ${{ runner.temp }}/battery69c-native
+          if-no-files-found: error
+          retention-days: 14

@@ -143,11 +143,9 @@ func _build_relics(parent: Control, slots: Array) -> void:
 	for i in mini(slots.size(), RunState.artifact_ids.size()):
 		var id: String = RunState.artifact_ids[i]
 		var artifact := RunState.get_artifact(id)
-		var texture := ArtifactArtCatalog.get_reliquary_texture(id)
-		if artifact == null or texture == null:
+		var icon := ArtifactArtCatalog.get_trimmed_reliquary_texture(id)
+		if artifact == null or icon == null:
 			continue
-		var pixels := texture.get_image()
-		var icon := ImageTexture.create_from_image(pixels.get_region(pixels.get_used_rect()))
 		var area := UI.rect(slots[i].rect).grow(-4)
 		var picture := UI.picture(parent, icon, area)
 		picture.name = "Relic_" + id

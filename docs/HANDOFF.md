@@ -1,5 +1,13 @@
 # Misdeal — next session
 
+## Resume checkpoint — 6.9d (2026-12-08)
+
+- Remote `art/battery-role-concepts`, draft #163; read [6.9c](COMBAT_DIVERSITY_6_9C.md) first. Strict 6.9c local exit 1 for missing healthy Knight+Mage layout 1 despite 13 exact groups and zero new downs. Do not claim complete coverage. 6.9b remote had real run-end texture error, corrected crop using approved alpha bounds; fresh CI required, copied archive + complete retried triplet passed.
+- Recheck exact new Actions and native PNG artifacts, not doc-only head. Local window unavailable; headless input proof is not native. Freeze further natural Mage layout1 cohort and investigate late extra cycles / nonfatal loss tradeoffs without tuning to and reusing reviewed profiles as independent. Preserve both controls and strict gates, no forcing offers/HP or formations.
+- No art, 1.35, B lane, A roles, production combat or deck/RNG changes; only presentation texture repair. Keep #162 separate held, main 46. F5/old-save RNG migration, independent registration/live draw and owner review later.
+
+**Combat Diversity 6.9c — alternate formation, native input gate and relic crop repair (2026-12-08, PR #163):** [evidence and next gate](COMBAT_DIVERSITY_6_9C.md). 60 new natural probes, 13 distinct selected profiles, 52 terminal routes, 13 exact Table Continue / 661 gameplay RNG receipts, 5,877 checks. Default/spread/guarded mean loss 43.736/45.475/45.582%, downs 9/2/0; layout 1 healthy guard (3 Ranger profiles, incl wounded rear) 40.638/38.962/35.926%, downs 2/0/0. No new downs or pairing rejects, strict gate BLOCKED by missing layout 1 Mage; eight nonfatal loss regressions recorded. Four headless UI input passes 120 checks/29 button presses, all exact campaign RNG/ledger, four headless-as-native submissions rejected. Real native CI pending, no rendered evidence claimed. 6.9b remote red 4990 checks/one run-end dummy texture creation error; exact downloaded archive stack located; atlas-region crop of approved 25+13 images fixes same pattern in Run End/Reliquary/Chronicle, GUT 24/24 1612 assertions, whole rejected triplet rerun matches all remote gameplay markers, copied archive reverified 5197/5197 (not fresh remote green). New full CI required. Main unchanged 46, both drafts held. Next 6.9d independent natural layout1 Mage and nonfatal/late-cycle counterplay, actual native review; separate live RNG/save/registration/F5 gates.
+
 ## Resume checkpoint — 6.9c (2026-12-08)
 
 - Start from remote `art/battery-role-concepts`, draft [#163](https://github.com/zampolit73/Misdeal/pull/163), read [6.9b](COMBAT_DIVERSITY_6_9B.md) and [6.9](COMBAT_DIVERSITY_6_9.md). Recheck exact 6.9 and new 6.9b Actions.
