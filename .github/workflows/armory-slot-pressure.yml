@@ -1,0 +1,56 @@
+name: Cursed Armory actual Act I slot pressure
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/armory-slot-pressure.yml'
+      - 'scripts/dev/armory_slot*.gd'
+      - 'scripts/dev/armory_inherited_pressure_audit.gd'
+      - 'scripts/dev/combat_diversity_armory*.gd'
+      - 'scripts/dev/qa_hub*.gd'
+      - 'scripts/ci/*armory_slot*.py'
+      - 'scripts/core/run_state.gd'
+      - 'scripts/battle/**'
+      - 'resources/encounters/**'
+      - 'resources/units/**'
+      - 'resources/artifacts/**'
+      - 'resources/upgrades/**'
+      - 'scenes/battle/battle.tscn'
+      - 'scenes/dev/combat_diversity_armory*.tscn'
+      - 'docs/qa/combat_diversity_47/**'
+permissions:
+  contents: read
+jobs:
+  pressure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/armory-slot"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Replay 90 actual pre-slot A-B pairs and 16 native controls
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/armory-slot"
+          XDG_DATA_HOME=$(mktemp -d) timeout 900s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/armory_slot_pressure_audit.gd -- "$dest/cases.json" 2>&1 | tee "$dest/cases.log"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/armory_slot_reference_audit.gd -- "$dest/reference.json" 2>&1 | tee "$dest/reference.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|ARMORY_SLOT_FAIL' "$dest/"{cases,reference}.log; then exit 1; fi
+          python3 scripts/ci/verify_armory_slot_pressure.py "$dest/cases.json" "$dest/reference.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: armory-slot-pressure
+          path: ${{ runner.temp }}/armory-slot/
+          if-no-files-found: error
+          retention-days: 14
