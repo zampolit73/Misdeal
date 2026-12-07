@@ -49,7 +49,7 @@ def held_cases(directory):
     return selected,evidence
 
 
-def guarded_receipt(path,tr,risk,target):
+def guarded_receipt(path,tr,risk,target,mode="guarded",rear_hold=4):
     p=replay.markers(path,"BATTERY_PREP")
     journals=replay.markers(path,"BATTERY_PREP_JOURNAL")
     starts=[r for r in rows(tr,"battle_start") if not r["details"]["wave"]]
@@ -60,7 +60,7 @@ def guarded_receipt(path,tr,risk,target):
     assault={"tactic":"assault","priority":"nearest","condition":"time","limit":4,"target":None}
     for i,(r,j,s) in enumerate(zip(p,journals,starts,strict=True),1):
         a=s["actual"];g=r["guarded"]
-        check(r["mode"]==j["mode"]=="guarded" and r["risk"]==risk and r["attempt"]==j["attempt"]==i,"guarded identity")
+        check(r["mode"]==j["mode"]==mode and r["risk"]==risk and r["attempt"]==j["attempt"]==i,"guarded identity")
         check(r["state"]==s["details"]["state"] and r["plans"]==a["plans"] and r["formation"]==a["formation"],"actual mounted guarded state/plan")
         check([{"role":x["role"],"position":x["point"]} for x in r["final"]]==a["positions"],"guarded coordinates not mounted")
         fields=("role","hp","max_hp","radius")
@@ -85,7 +85,7 @@ def guarded_receipt(path,tr,risk,target):
                     check(math.dist(f["point"],g["source"])<math.dist(x["point"],g["source"]),"rear closer to source than guard")
         check(set(r["plans"])==set(j["history"])=={x["role"] for x in humans},"plan/journal roles")
         for x in humans:
-            role=x["role"];hold=2 if branch=="healthy_guard" and role=="knight" else 4
+            role=x["role"];hold=(2 if role=="knight" else rear_hold) if branch=="healthy_guard" else 4
             expected=[assault] if branch=="solo" else [dict(assault,tactic="defense",limit=hold),assault]
             check(r["plans"][role]==expected,"wrong guard order")
             h=j["history"][role]

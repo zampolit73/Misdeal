@@ -6,7 +6,11 @@ results=${1:?full headless results.json required}
 dest=${2:?output directory required}
 mkdir -p "$dest"
 export DEST=$(cd "$dest" && pwd)
-python3 scripts/ci/verify_battery_campaign_formation.py --native-cases "$results" "$DEST/native_cases.txt"
+if [[ "${3:-}" == "--late-cycle" ]]; then
+  python3 scripts/ci/verify_battery_campaign_late_cycle.py --native-cases "$results" "$DEST/native_cases.txt"
+else
+  python3 scripts/ci/verify_battery_campaign_formation.py --native-cases "$results" "$DEST/native_cases.txt"
+fi
 native69c() {
   set -euo pipefail
   local role=$1 seed=$2 policy=$3 boss=$4 slot=$5 stratum=$6

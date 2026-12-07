@@ -1,0 +1,76 @@
+name: Last Battery 6.9d late cycle and independent Mage formation
+"on":
+  workflow_dispatch:
+  push:
+    branches: [art/battery-role-concepts]
+    paths:
+      - '.github/workflows/battery-campaign-late-cycle.yml'
+      - 'scripts/dev/battery_campaign_*run.gd'
+      - 'scripts/ci/*battery_campaign*.py'
+      - 'scripts/ci/run_battery_campaign_late_cycle.sh'
+      - 'docs/qa/combat_diversity_69d/*_inputs.txt'
+      - 'docs/qa/combat_diversity_69d/inputs.txt'
+      - 'scripts/core/**'
+      - 'scripts/battle/**'
+      - 'resources/cards/**'
+      - 'resources/encounters/**'
+      - 'resources/units/**'
+permissions:
+  contents: read
+env:
+  GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+jobs:
+  late-cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery69d"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Natural probe selection and six exact routes
+        run: bash scripts/ci/run_battery_campaign_late_cycle.sh "$RUNNER_TEMP/battery69d"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery69d-late-cycle
+          path: ${{ runner.temp }}/battery69d
+          if-no-files-found: error
+          retention-days: 14
+  native-original-guard:
+    needs: late-cycle
+    if: always() && needs.late-cycle.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - uses: actions/download-artifact@v4
+        with:
+          name: battery69d-late-cycle
+          path: ${{ runner.temp }}/battery69d-headless
+      - name: Import and freeze native profiles before reading outcomes
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery69d-native"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+          python3 scripts/ci/verify_battery_campaign_late_cycle.py --native-input "$RUNNER_TEMP/battery69d-headless/results.json" "$dest/native_input.json"
+      - name: Actual native original-guard input, capture and exact RNG replay
+        run: bash scripts/ci/run_battery_campaign_native.sh "$RUNNER_TEMP/battery69d-native/native_input.json" "$RUNNER_TEMP/battery69d-native" --late-cycle
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery69d-native-original-guard
+          path: ${{ runner.temp }}/battery69d-native
+          if-no-files-found: error
+          retention-days: 14

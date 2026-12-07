@@ -8,8 +8,14 @@ const REAR_HOLD := 4
 func _preparation_modes() -> Array[String]:
 	return ["default","spread","quick","screen","guarded","probe"]
 
+func _guarded_mode() -> String:
+	return "guarded"
+
+func _rear_hold_seconds() -> int:
+	return REAR_HOLD
+
 func _prepare(b: Node) -> bool:
-	if preparation!="guarded":
+	if preparation!=_guarded_mode():
 		return super._prepare(b)
 	print("BATTERY_REPLAY_PRE "+JSON.stringify({"attempt":prepared_attempts+1,"receipt":_checkpoint_receipt()}))
 	var c: Node=b.combat_plan_controller
@@ -71,7 +77,7 @@ func _prepare(b: Node) -> bool:
 				fixed.append({"point":chosen,"radius":actor.body_radius})
 			for actor in humans:
 				actor.position=points[actor.visual_role]
-				c.plans[actor.visual_role].orders.assign([PRESETS.step("defense","nearest","time",FRONT_HOLD if actor==knight else REAR_HOLD),PRESETS.step("assault")])
+				c.plans[actor.visual_role].orders.assign([PRESETS.step("defense","nearest","time",FRONT_HOLD if actor==knight else _rear_hold_seconds()),PRESETS.step("assault")])
 		else:
 			branch="spacing"
 			# Exactly the audited 6.8 spread, never promote a fragile actor

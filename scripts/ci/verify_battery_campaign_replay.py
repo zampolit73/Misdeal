@@ -115,7 +115,7 @@ def compare(root, category, c, modes=MODES, extra_receipt=None):
         d=rows(tr,"deal")
         check(len(d)<=1 and (d[0]["target"] if d else "")==target, "actual target differs from natural probe")
         arm=route(ctrl,tr,digest,"battery135",target,slot,lane_bounds=(90,279,1080,163))
-        ps=extra_receipt(path,tr,risk,target) if m in ("guarded","guarded-resumed") and extra_receipt else (screen_receipt(path,tr,risk,target) if m=="screen" else prep.preparation_receipt(path,tr,m,risk,target))
+        ps=extra_receipt(path,tr,risk,target) if m in ("guarded","guarded-resumed","guarded3","guarded3-resumed") and extra_receipt else (screen_receipt(path,tr,risk,target) if m=="screen" else prep.preparation_receipt(path,tr,m,risk,target))
         rs=markers(path,"BATTERY_REPLAY_PRE")
         check(len(rs)==len(ps), "full checkpoint count")
         if target:

@@ -1,0 +1,13 @@
+knight 29201 recruit assault 6 review
+knight 29203 recruit assault 7 review
+knight 29204 baseline assault 7 review
+knight 29205 recruit assault 6 review
+knight 29206 baseline assault 6 review
+knight 29207 recruit assault 7 review
+knight 29208 baseline assault 7 review
+knight 29210 baseline assault 6 review
+knight 29211 recruit assault 7 review
+knight 29212 baseline assault 7 review
+mage 29228 baseline assault 7 review
+mage 29236 baseline assault 7 review
+knight 29308 recruit assault 7 review-counterpart
