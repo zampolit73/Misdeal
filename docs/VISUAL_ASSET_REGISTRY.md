@@ -1,3 +1,7 @@
+## Cursed Armory hollow plate B · Combat Diversity 3.9 (7 December 2026)
+
+Owner chose exact B concept family; 25 original full-body poses, pixel-exact 1536×1024 RGBA master, 960×520 atlas with 160×104 padded cells, complete poleaxe. [Source, prompt and packing](../assets/source_archive/combat_diversity_armory_plate/README.md); registry `combat-diversity-39-armory-plate-b-candidate`. Isolated F6 gallery only, production/animation/native combat acceptance open.
+
 ## Cursed Armory role concepts A/B/C · Combat Diversity 3.8 (7 December 2026)
 
 Nine original project-generated role concepts in a 1254×1254 RGB comparison, lossless pixel-identical master and exact prompt; no Godot import. [Source receipt](../assets/source_archive/combat_diversity_armory_roles/README.md), registry `combat-diversity-38-armory-role-concepts`. Hollow armor, armorer, watchman; B recommended, no owner selection, atlas, runtime binding or rights clearance. [Review and next gate](COMBAT_DIVERSITY_3_8.md).

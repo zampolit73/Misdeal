@@ -2,6 +2,8 @@
 
 2026-12-07 · exact base `f89a77495d8c2030f8915bf92b1bd5cacba74019` · status **original concepts only / D168 selection open**.
 
+**Later owner selection (3.9, 2026-12-07):** exact visual family B selected for all three roles; A/C retained. This historical concept review predates that choice. [3.9 candidate and animation gate](COMBAT_DIVERSITY_3_9.md).
+
 ## Current problem and untouched baseline
 
 Cursed Armory has three mechanically existing roles using old visual-role stand-ins: hollow plate (`crypt_guard`), armorer (`bone_bailiff`), watchman (`bone_thrall`). F6 routes `diversity12` A/B and `diversity28` C remain unchanged. The Armory 2.7 matched audit (CI 47765947320, 1,395/1,395, 108 natural fights/36 triples) established the sector variant, not meaningful natural counterplay: all 36 cases per variant won. B's fixed 110-degree sector and C's 70-degree sector, 110 trigger / 138 radius, 1.1 s warning, 2.1x damage, 1.6 s recovery and 1.25x vulnerability remain exactly as authored. No stat, floor, animation, role cache, roster or combat change in this revision.

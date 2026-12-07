@@ -2867,6 +2867,26 @@
         "assets/source_archive/combat_diversity_armory_roles/abc_concepts.webp": "632edad08ea342c15b5b37afd06957abfdd00a36e52533651a2acf98d4fde1bb",
         "assets/source_archive/combat_diversity_armory_roles/prompt.txt": "c13c5710e76ac5754e38d9201d7e5c9e588d2a91ccf4f240aed563505dd51b68"
       }
+    },
+    {
+      "id": "combat-diversity-39-armory-plate-b-candidate",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and technical packing",
+      "revision": "2026-12-07 Combat Diversity 3.9, owner-selected B concept / original hollow armor animation candidate",
+      "obtained_on": "2026-12-07",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/combat_diversity_armory_plate/README.md",
+      "rights_review": "Exact original generated source and selected internal reference, prompt, crop manifest and lossless export registered; development provenance only. No external intake, animation acceptance, production or commercial release approval.",
+      "files": {
+        "assets/source_archive/combat_diversity_armory_plate/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/combat_diversity_armory_plate/plate_b_master.webp": "7c7e0faaa04903796f8755e4d8aec9aa6fed033ffdab38a4e6a06280c1203c9f",
+        "assets/source_archive/combat_diversity_armory_plate/prompt.txt": "cf153e3f44b2254eb6f6ff2fcf4dcafda0a039769580960f0d3d3b8488e1b4e2",
+        "assets/source_archive/combat_diversity_armory_plate/export.json": "0268ef7f9d371234df83912aed040fb13cb0db990c47239a1263af7f3ad4249a",
+        "assets/pixel/units/qa_combat_diversity_armory/plate_b.webp.b64": "64eccc93ee1fe9e974d1ef25cd15784bd038e059dc6a2b12f268969543e45baa"
+      }
     }
   ],
   "release": {
