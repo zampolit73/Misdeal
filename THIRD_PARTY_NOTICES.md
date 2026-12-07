@@ -306,3 +306,7 @@ Twelve generated project-origin cutouts in approved C style, lossless WebP 384×
 ## Guard Kennels original hound · Combat Diversity 3.2
 
 `combat-diversity-32-kennels-hound-candidate`: [exact source and export provenance](assets/source_archive/combat_diversity_kennels_hound/README.md). Project-only references, generated B candidate, no commercial rights clearance.
+
+## Guard Kennels original handler · Combat Diversity 3.3
+
+`combat-diversity-33-kennels-handler-candidate`: [exact source and export provenance](assets/source_archive/combat_diversity_kennels_handler/README.md). Project-only references, generated B candidate, no commercial rights clearance.

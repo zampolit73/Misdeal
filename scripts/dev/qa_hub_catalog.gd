@@ -241,6 +241,12 @@ static func entries() -> Array[Dictionary]:
 		"search":"diversity32 combat diversity kennels hound",
 		"desc":"Отдельная проверка полного оригинального атласа: обе стороны, ×1/×3, пять состояний, покадрово. Не заменяет противников в бою; фон B пока кандидат."})
 	used[hound_preview] = true
+	var handler_preview := "res://scenes/dev/kennels_handler_animation_preview.tscn"
+	rows.append({"id":"diversity33:kennels_handler_b","act":"I","group":"АНИМАЦИИ",
+		"title":"КОСТЯНОЙ ПСАРЬ · B · 25 КАДРОВ (QA)","scene":handler_preview,"prep":"","isolated":true,
+		"search":"diversity33 combat diversity kennels handler",
+		"desc":"Полный оригинальный атлас псаря: обе стороны, ×1/×3, пять состояний, покадрово. Отдельная проверка, без замены противника в бою."})
+	used[handler_preview] = true
 	# Kennels: exact same roster, sequential fixed-path contact pilot.
 	for spec in [["a","A · обычные атаки"],["b","B · поочерёдные броски"]]:
 		var path := "res://scenes/dev/combat_diversity_kennels_" + str(spec[0]) + ".tscn"

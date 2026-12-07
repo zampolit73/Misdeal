@@ -2829,6 +2829,26 @@
         "assets/source_archive/combat_diversity_kennels_hound/export.json": "fa24fd8a2a2d278f61cd752fde8bbf9aa77412428e3b24f8e246d2eb8245e824",
         "assets/pixel/units/qa_combat_diversity_kennels/hound_b.webp.b64": "022bcf97628db7b06b4bbcdbbc9607a73e9d774bf48128142f5fee516bd52a5b"
       }
+    },
+    {
+      "id": "combat-diversity-33-kennels-handler-candidate",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and technical packing",
+      "revision": "2026-12-07 Combat Diversity 3.3 original B skeletal handler, isolated gallery only",
+      "obtained_on": "2026-12-07",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/combat_diversity_kennels_handler/README.md",
+      "rights_review": "Original generated full-pose source, exact internal reference identities and exact prompt, source crop, export hash and independent atlas cells recorded. Development provenance only; no external intake or release approval.",
+      "files": {
+        "assets/source_archive/combat_diversity_kennels_handler/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/combat_diversity_kennels_handler/handler_b_master.png": "8b2fd26d6ce5dfb7ddfb4cceadb67053c6ce6fce789b26662d7716d45a948afd",
+        "assets/source_archive/combat_diversity_kennels_handler/prompt.txt": "2cfd2d9eba24e7023fa13b69620f57fa085760b1ed0484cfd9ae6ad8188e15f0",
+        "assets/source_archive/combat_diversity_kennels_handler/export.json": "986b40cd978778730bd31dc58a695f06412eda19f48bb3355e65d17f7158bbd7",
+        "assets/pixel/units/qa_combat_diversity_kennels/handler_b.webp.b64": "e2cd1010f0110d7886c0e18a1a90b75b5f01f60f30c447a4b512967b15375949"
+      }
     }
   ],
   "release": {

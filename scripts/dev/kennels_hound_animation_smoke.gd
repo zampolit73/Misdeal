@@ -1,6 +1,7 @@
 extends SceneTree
 ## Actual Godot atlas, QA catalog and animated preview; no framebuffer claim.
 const PREVIEW := "res://scenes/dev/kennels_hound_animation_preview.tscn"
+const HANDLER_PREVIEW := "res://scenes/dev/kennels_handler_animation_preview.tscn"
 const CATALOG := preload("res://scripts/dev/qa_hub_catalog.gd")
 
 func _initialize() -> void:
@@ -14,18 +15,24 @@ func _require(ok: bool, reason: String) -> bool:
 
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
+	var handler := "handler" in args
+	var path := HANDLER_PREVIEW if handler else PREVIEW
+	var route_id := "diversity33:kennels_handler_b" if handler else "diversity32:kennels_hound_b"
+	var role := "qa_kennels_handler_b" if handler else "qa_kennels_hound_b"
 	var destination := ""
-	if args.size() == 1:
-		destination = args[0]
+	for arg in args:
+		if arg != "handler":
+			destination = arg
+	if not destination.is_empty():
 		if not _require(DisplayServer.get_name() != "headless" and DirAccess.make_dir_recursive_absolute(destination) == OK, "real native output directory"):
 			return
 	var route_found := false
 	for entry: Dictionary in CATALOG.entries():
-		if entry.id == "diversity32:kennels_hound_b":
-			route_found = entry.scene == PREVIEW and entry.isolated and entry.group == "АНИМАЦИИ"
+		if entry.id == route_id:
+			route_found = entry.scene == path and entry.isolated and entry.group == "АНИМАЦИИ"
 	if not _require(route_found, "isolated F6 route"):
 		return
-	var preview := (load(PREVIEW) as PackedScene).instantiate()
+	var preview := (load(path) as PackedScene).instantiate()
 	root.add_child(preview)
 	await process_frame
 	if not _require(preview.frames != null and preview.sprites.size() == 4, "strict atlas and four sprites"):
@@ -56,11 +63,11 @@ func _run() -> void:
 			return
 	# The candidate must never register in the shared runtime library.
 	var lib := preload("res://scripts/battle/unit_animation_library.gd")
-	if not _require(lib.get_frames("qa_kennels_hound_b") == null, "no live role registration"):
+	if not _require(lib.get_frames(role) == null, "no live role registration"):
 		return
 	if not destination.is_empty():
-		print("KENNELS_HOUND_NATIVE_GALLERY_PASS: 25 native 1280x720 gallery frames, not combat or motion acceptance")
-	print("KENNELS_HOUND_SMOKE_PASS: 5 states / 25 distinct strict cels / 4 actual sprites / step, pause, resume / isolated F6 route")
+		print("KENNELS_HANDLER_NATIVE_GALLERY_PASS: 25 native 1280x720 gallery frames, not combat or motion acceptance" if handler else "KENNELS_HOUND_NATIVE_GALLERY_PASS: 25 native 1280x720 gallery frames, not combat or motion acceptance")
+	print(("KENNELS_HANDLER_SMOKE_PASS" if handler else "KENNELS_HOUND_SMOKE_PASS") + ": 5 states / 25 distinct strict cels / 4 actual sprites / step, pause, resume / isolated F6 route")
 	preview.queue_free()
 	await process_frame
 	quit(0)

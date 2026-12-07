@@ -1,0 +1,20 @@
+# Combat Diversity 3.3 — Guard Kennels original handler candidate
+
+2026-12-07, base `0fe977a`. Continue reversible B direction, no owner art or arena selection inferred.
+
+## Delivered
+
+- [Original source/prompt/crop and export evidence](../assets/source_archive/combat_diversity_kennels_handler/README.md). An upright armoured skeletal kennel keeper, weathered rust mantle, independent short cudgel and free chain loop. 25 separately authored poses, full 4/6/6/3/6, no detached leash. Last idle cel has a distinct raised-chain command reference; real ordinary strike has extended cudgel (attack cel 3 zero-based). Source contact cel crossed nominal cell right edge; technical export uses verified alpha-empty gap x934–962, split x948, retains full weapon without including adjacent cel. Source not repainted.
+- Common 82/229 scale, 96×96 cells, last material pixel y=92, 576×480 lossless export, 25 unique material fingerprints and 5 transparent slots. Fixed stand-in scale 1.25×1.259. From idle cel 0, painted body bounds × actual combat art scale: hound 81.5×58.4 px, handler 67.7×118.0 px. Not a proof of physical collision or perspective acceptance.
+- F6 I → АНИМАЦИИ → search `diversity33` → **КОСТЯНОЙ ПСАРЬ · B · 25 КАДРОВ (QA)**. Shared exact strict atlas loader and gallery controls, both facing directions at ×1 and ×3 (handler uses separate landscape layout to fit tall sprites). `diversity32` unchanged as a hound route.
+- Headless Godot 4.7.2: `KENNELS_HANDLER_SMOKE_PASS`, `KENNELS_HOUND_SMOKE_PASS`, `OPT4_QA_HUB_PASS` 471 routes. No new global registered role, existing actors unchanged. Native CI expanded to two independent 25-frame galleries; results pending on 3.3. Explicit source inspection: coherent chain and cudgel across states; walk poses 2–5 have similar bent support silhouettes, needs real 1× motion review; actual physical contact/reach not established.
+
+## Verified 3.2 exact CI (0fe977a)
+
+[Native gallery 47771710824](https://github.com/zampolit73/Misdeal/actions/runs/47771710824) SUCCESS; 25 1280×720 framebuffer captures and SHA-256 list, artifact [16038895961](https://github.com/zampolit73/Misdeal/actions/runs/47771710824/artifacts/16038895961), 26,659,828 bytes, ZIP SHA-256 e12c8fa038792b73a348944ccfa555beefe7374d3cb37defe480ab31cbfcd6bf per CI artifact metadata. Archive not independently re-downloaded or human visual reviewed in this turn. [Court CI](https://github.com/zampolit73/Misdeal/actions/runs/47771710838) SUCCESS. [Distribution rights 47771710729](https://github.com/zampolit73/Misdeal/actions/runs/47771710729) verified actual log: development inventory exit 0, 798/798 registered, eight legacy warnings and zero errors; strict release exit 1, same ten legacy/commercial evidence findings. Not a new rights regression, do not distribute. Other broad checks in progress at last check.
+
+## Next: pair on the real arena
+
+Two full visual candidates exist; no campaign roles, timing, F5/save/reward or actual battle change yet. Create isolated pair-art battle variants matched against exact existing B fixed-path and C rest, retain all A/B/C arenas and controls. Preserve mechanical source role/identity, body radius, target and strike data; never reuse a humanoid weapon contact index blindly. Hound attack cel 3 and handler attack cel 3 are candidate source contact frames; use actual native damage callback ownership, not forced hit. Handler command cel 3 in idle is a source pose, not a real command: show only during actual warning when not interrupting own attack/movement, do not replay in ordinary battle idle loop. Verify grounded feet, 1× body overlap, HP/name placement, correct facing and natural 1× native motion/strike contact, plus matched headless combat rows and no state/reward/save mutation. No owner approval inferred; preserve exact selected Battery and Orchard B, F5/12+XIII and 14.4 rights lane.
+
+Local rights diagnostic: immutable baseline not available in shallow clone (exit 2), separate HEAD-delta diagnostic 5 changed resources / 803 registered paths / 8 legacy warnings / 0 errors. Full-history CI pending.
