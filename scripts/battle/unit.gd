@@ -222,6 +222,11 @@ var arena_tint := Color.WHITE
 
 # All supported roles use frame textures when available; v4 is the safe fallback.
 var sprite_frames: SpriteFrames
+# Per-instance QA opt-in only; no replacement in the production role cache.
+var qa_contact_frames: SpriteFrames
+var qa_contact_pose: Dictionary = {}
+var qa_command_texture: Texture2D
+var qa_command_active := false
 var frame_state := "idle"
 var frame_time := 0.0
 var frame_one_shot_time := 0.0
@@ -831,6 +836,13 @@ func _process(delta: float) -> void:
 	_present_hit_recovery(position - prior_position, delta)
 	_present_walk_settle(position - prior_position, delta)
 	_update_skeletal_footfall(position.distance_to(prior_position), delta)
+	# Only an actual idle drawing may be replaced by the kennel command.
+	# Windup, hit, travel and real attack keep ownership of the image.
+	if qa_command_active and qa_command_texture != null and frame_state == "idle" and not visual_moving and not _facing_pose_locked():
+		for index in range(sprite_frames.get_frame_count("idle")):
+			if art_sprite.texture == sprite_frames.get_frame_texture("idle", index):
+				art_sprite.texture = qa_command_texture
+				break
 	_sync_rim_visual()
 	queue_redraw()
 
@@ -990,10 +1002,33 @@ const ENEMY_CONTACT_POSES := {
 	"royal_deserter_shield": {"prep":[1,2],"contact":3,"recovery":[[0.11,3],[0.19,0]]},
 }
 
+# Called only by an isolated F6 battle before combat starts. Frame pack
+# identity is checked every time; old roles retain their original mapping.
+func install_qa_enemy_frames(frames: SpriteFrames, contact: Dictionary, label_text: String, painted_idle_top: float) -> bool:
+	if team != 1 or combat_started or not uses_polished_enemy_art or frames == null or not ENEMY_CONTACT_POSES.has(visual_role):
+		return false
+	qa_contact_frames = frames
+	qa_contact_pose = contact.duplicate(true)
+	sprite_frames = frames
+	art_sprite.texture = frames.get_frame_texture("idle", 0)
+	art_sprite.position = _art_rest_position()
+	_set_facing_left(true)
+	var painted_top := art_sprite.position.y + (painted_idle_top - ANIM_CELL_HEIGHT*0.5)*base_sprite_scale.y
+	var bar_height := health_bar.size.y
+	health_bar.offset_bottom = painted_top - 6.0
+	health_bar.offset_top = health_bar.offset_bottom - bar_height
+	health_bar_anchor = health_bar.position
+	name_label.text = label_text
+	_sync_rim_visual()
+	return true
+
+func _enemy_contact_pose() -> Dictionary:
+	return qa_contact_pose if qa_contact_frames != null and sprite_frames == qa_contact_frames else ENEMY_CONTACT_POSES[visual_role]
+
 func _live_enemy_contact_sync() -> bool:
 	if team != 1 or not ENEMY_CONTACT_POSES.has(visual_role):
 		return false
-	if sprite_frames == null or not ANIMATION_LIBRARY.is_polished_enemy_frames(visual_role, sprite_frames) \
+	if sprite_frames == null or not (ANIMATION_LIBRARY.is_polished_enemy_frames(visual_role, sprite_frames) or (qa_contact_frames != null and sprite_frames == qa_contact_frames and not qa_contact_pose.is_empty())) \
 			or not sprite_frames.has_animation("attack") or sprite_frames.get_frame_count("attack") != 6:
 		return false
 	var parent := get_parent()
@@ -1007,7 +1042,7 @@ func _readability_windup(candidate: BattleUnit) -> void:
 			and is_instance_valid(candidate) and candidate == target and _is_valid_target(candidate) \
 			and attack_cooldown > 0.0 and attack_cooldown <= READABILITY.WINDUP:
 		_face_contact_target(candidate)
-		var prep: Array = ENEMY_CONTACT_POSES[visual_role]["prep"]
+		var prep: Array = _enemy_contact_pose()["prep"]
 		art_sprite.texture = sprite_frames.get_frame_texture("attack", int(prep[0 if attack_cooldown > 0.11 else 1]))
 		_sync_rim_visual()
 	# Warden cel 0 raises the staff without a painted strike arc.
@@ -1532,7 +1567,7 @@ func _play_frame_one_shot(name: String) -> void:
 	# damage or holding the simulation for the remainder of the pose.
 	var pose := 0
 	if name == "attack" and _live_enemy_contact_sync():
-		pose = int(ENEMY_CONTACT_POSES[visual_role]["contact"])
+		pose = int(_enemy_contact_pose()["contact"])
 	elif name == "attack" and (_live_knight_contact_sync() or _live_pet_crossbow_contact_sync() or _live_boss_contact_sync()):
 		pose = 3
 	elif name == "attack" and _readability_can_pose():
@@ -1658,7 +1693,7 @@ func _update_frame_animation(delta: float) -> void:
 		# Use source-specific follow-through. Shield/crypt guard must not
 		# replay their overhead sword after the real strike.
 		frame_texture = sprite_frames.get_frame_texture("idle", 0)
-		for hold: Array in ENEMY_CONTACT_POSES[visual_role]["recovery"]:
+		for hold: Array in _enemy_contact_pose()["recovery"]:
 			if frame_time < float(hold[0]):
 				frame_texture = sprite_frames.get_frame_texture("attack", int(hold[1]))
 				break

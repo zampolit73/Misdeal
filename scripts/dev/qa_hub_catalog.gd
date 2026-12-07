@@ -247,6 +247,16 @@ static func entries() -> Array[Dictionary]:
 		"search":"diversity33 combat diversity kennels handler",
 		"desc":"Полный оригинальный атлас псаря: обе стороны, ×1/×3, пять состояний, покадрово. Отдельная проверка, без замены противника в бою."})
 	used[handler_preview] = true
+	# Original role atlases, isolated B/C mechanical controls.
+	for spec in [["b","B · БРОСКИ"],["c","C · РАЗДЕЛЬНАЯ ПЕРЕДЫШКА"]]:
+		var path := "res://scenes/dev/combat_diversity_kennels_pair_" + str(spec[0]) + ".tscn"
+		rows.append({"id":"diversity34:kennels_pair_"+str(spec[0]),"act":"I","group":"БОЙ",
+			"title":"КАРАУЛЬНАЯ ПСАРНЯ · НОВЫЕ РОЛИ · "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
+			"search":"diversity34 combat diversity kennels original hound handler",
+			"variant_label":"Расстановка врага (QA):",
+			"variants":[{"label":"Первый пёс сверху","value":0},{"label":"Первый пёс снизу","value":1}],
+			"desc":"Две оригинальные гончие и псарь на дворе B (кандидат). Та же механика B или C, без правок характеристик. F9 — повтор, F10 — хаб."})
+		used[path] = true
 	# Kennels: exact same roster, sequential fixed-path contact pilot.
 	for spec in [["a","A · обычные атаки"],["b","B · поочерёдные броски"]]:
 		var path := "res://scenes/dev/combat_diversity_kennels_" + str(spec[0]) + ".tscn"

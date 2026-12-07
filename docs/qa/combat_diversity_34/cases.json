@@ -1,0 +1,822 @@
+{
+  "base": "310c96f6cf61e030c6df1cf3df84de55e9fbb617",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "fixed_fps": 60,
+  "result": {
+    "checks": 1493,
+    "command_frames": 0,
+    "command_violations": 0,
+    "contact_hits": 68,
+    "correct_contact": 68,
+    "exact_pairs": 24,
+    "failures": 0,
+    "fixture_command_frames": 40,
+    "handler_hits": 28,
+    "hound_hits": 40,
+    "lunge_hits": 14,
+    "native_frames": 0,
+    "pairs": 24
+  },
+  "cases": [
+    {
+      "candidate": "b",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 11,
+      "formation": 0,
+      "lunge_hits": 1,
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "seconds": 5.79999999999998,
+      "walk_seen": false,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "pair_b",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 11,
+      "formation": 0,
+      "lunge_hits": 1,
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "seconds": 5.79999999999998,
+      "walk_seen": true,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 11,
+      "formation": 0,
+      "lunge_hits": 1,
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "seconds": 5.79999999999998,
+      "walk_seen": false,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "pair_c",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 11,
+      "formation": 0,
+      "lunge_hits": 1,
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "seconds": 5.79999999999998,
+      "walk_seen": true,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 9,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "seconds": 5.69999999999999,
+      "walk_seen": false,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "pair_b",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 9,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "seconds": 5.69999999999999,
+      "walk_seen": true,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 9,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "seconds": 5.69999999999999,
+      "walk_seen": false,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "pair_c",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 9,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "seconds": 5.69999999999999,
+      "walk_seen": true,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 9,
+      "formation": 0,
+      "lunge_hits": 0,
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "seconds": 4.79999999999999,
+      "walk_seen": false,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "pair_b",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 9,
+      "formation": 0,
+      "lunge_hits": 0,
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "seconds": 4.79999999999999,
+      "walk_seen": true,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 9,
+      "formation": 0,
+      "lunge_hits": 0,
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "seconds": 4.79999999999999,
+      "walk_seen": false,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "pair_c",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 9,
+      "formation": 0,
+      "lunge_hits": 0,
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "seconds": 4.79999999999999,
+      "walk_seen": true,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 9,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "seconds": 4.83333333333332,
+      "walk_seen": false,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "pair_b",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 9,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "seconds": 4.83333333333332,
+      "walk_seen": true,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 9,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "seconds": 4.83333333333332,
+      "walk_seen": false,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "pair_c",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 9,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "seconds": 4.83333333333332,
+      "walk_seen": true,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 8,
+      "formation": 0,
+      "lunge_hits": 0,
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 5.43333333333332,
+      "walk_seen": false,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "pair_b",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 8,
+      "formation": 0,
+      "lunge_hits": 0,
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 5.43333333333332,
+      "walk_seen": true,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 8,
+      "formation": 0,
+      "lunge_hits": 0,
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 5.43333333333332,
+      "walk_seen": false,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "pair_c",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 8,
+      "formation": 0,
+      "lunge_hits": 0,
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 5.43333333333332,
+      "walk_seen": true,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 10,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 6.16666666666665,
+      "walk_seen": false,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "pair_b",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 10,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 6.16666666666665,
+      "walk_seen": true,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 10,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 6.16666666666665,
+      "walk_seen": false,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "pair_c",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 10,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 6.16666666666665,
+      "walk_seen": true,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 11,
+      "formation": 0,
+      "lunge_hits": 0,
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 5.39999999999999,
+      "walk_seen": false,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "pair_b",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 11,
+      "formation": 0,
+      "lunge_hits": 0,
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 5.39999999999999,
+      "walk_seen": true,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 11,
+      "formation": 0,
+      "lunge_hits": 0,
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 5.39999999999999,
+      "walk_seen": false,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "pair_c",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 11,
+      "formation": 0,
+      "lunge_hits": 0,
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 5.39999999999999,
+      "walk_seen": true,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 11,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 5.43333333333332,
+      "walk_seen": false,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "pair_b",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 11,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 5.43333333333332,
+      "walk_seen": true,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 11,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 5.43333333333332,
+      "walk_seen": false,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "pair_c",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 11,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 5.43333333333332,
+      "walk_seen": true,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 10,
+      "formation": 0,
+      "lunge_hits": 0,
+      "party": [
+        "ranger",
+        "jack"
+      ],
+      "policy": "packed",
+      "seconds": 4.84999999999999,
+      "walk_seen": false,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "pair_b",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 10,
+      "formation": 0,
+      "lunge_hits": 0,
+      "party": [
+        "ranger",
+        "jack"
+      ],
+      "policy": "packed",
+      "seconds": 4.84999999999999,
+      "walk_seen": true,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 10,
+      "formation": 0,
+      "lunge_hits": 0,
+      "party": [
+        "ranger",
+        "jack"
+      ],
+      "policy": "packed",
+      "seconds": 4.84999999999999,
+      "walk_seen": false,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "pair_c",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 10,
+      "formation": 0,
+      "lunge_hits": 0,
+      "party": [
+        "ranger",
+        "jack"
+      ],
+      "policy": "packed",
+      "seconds": 4.84999999999999,
+      "walk_seen": true,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 11,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "ranger",
+        "jack"
+      ],
+      "policy": "packed",
+      "seconds": 4.89999999999999,
+      "walk_seen": false,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "pair_b",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 11,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "ranger",
+        "jack"
+      ],
+      "policy": "packed",
+      "seconds": 4.89999999999999,
+      "walk_seen": true,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 11,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "ranger",
+        "jack"
+      ],
+      "policy": "packed",
+      "seconds": 4.89999999999999,
+      "walk_seen": false,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "pair_c",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 11,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "ranger",
+        "jack"
+      ],
+      "policy": "packed",
+      "seconds": 4.89999999999999,
+      "walk_seen": true,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 13,
+      "formation": 0,
+      "lunge_hits": 0,
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 4.89999999999999,
+      "walk_seen": false,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "pair_b",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 13,
+      "formation": 0,
+      "lunge_hits": 0,
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 4.89999999999999,
+      "walk_seen": true,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 13,
+      "formation": 0,
+      "lunge_hits": 0,
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 4.89999999999999,
+      "walk_seen": false,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "pair_c",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 13,
+      "formation": 0,
+      "lunge_hits": 0,
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 4.89999999999999,
+      "walk_seen": true,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 15,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 5.43333333333332,
+      "walk_seen": false,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "pair_b",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 15,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 5.43333333333332,
+      "walk_seen": true,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "command_frames": 0,
+      "death_seen": false,
+      "events": 15,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 5.43333333333332,
+      "walk_seen": false,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "pair_c",
+      "command_frames": 0,
+      "death_seen": true,
+      "events": 15,
+      "formation": 1,
+      "lunge_hits": 1,
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "seconds": 5.43333333333332,
+      "walk_seen": true,
+      "warnings": 1,
+      "win": true
+    }
+  ]
+}
