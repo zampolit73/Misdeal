@@ -17,15 +17,7 @@ func _ready() -> void:
 
 func _spawn_unit(data: UnitData, team: int, spawn_position: Vector2, name_override: String = "") -> void:
 	super._spawn_unit(data,team,spawn_position,name_override)
-	if team == 1 and data.resource_path == "res://resources/units/bone_raider.tres":
-		# The tactics controller identifies hounds by their original resource
-		# path. Keep the shared data and identity intact. Set only the spawned
-		# instance's HP and visible bar before _ready finishes or combat starts.
-		var hound: BattleUnit = units.back()
-		hound.max_hp *= 1.0 + float(hound_hp_percent)/100.0
-		hound.hp = hound.max_hp
-		hound.health_bar.max_value = hound.max_hp
-		hound.health_bar.value = hound.hp
+	_apply_qa_hound_hp(units.back(), hound_hp_percent)
 
 func _finish_battle(player_won: bool) -> void:
 	super._finish_battle(player_won)

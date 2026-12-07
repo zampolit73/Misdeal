@@ -14,6 +14,7 @@ var _busy := false
 var _presentation_to_dismiss: WeakRef
 var _qa_armory_trial_resolver: Callable
 var _qa_kennels_natural_trial_resolver: Callable
+var _qa_kennels_natural_trial_hound_hp_percent := 0
 
 # Explicit, process-local headless test seam. Never available to normal F5 or release.
 func set_qa_armory_trial_resolver(resolver: Callable) -> bool:
@@ -28,14 +29,18 @@ func cursed_armory_active() -> bool:
 	return state != null and state.active_card_id == "cursed_armory" and state.selected_encounter_path == "res://resources/encounters/cursed_armory.tres" and state.has_chosen_protagonist()
 
 # Separate headless-only seam: never install a resolver in a player profile.
-func set_qa_kennels_natural_trial_resolver(resolver: Callable) -> bool:
-	if not OS.is_debug_build() or DisplayServer.get_name() != "headless" or not OS.get_user_data_dir().begins_with("/tmp/misdeal-control-"):
+func set_qa_kennels_natural_trial_resolver(resolver: Callable, hound_hp_percent: int = 0) -> bool:
+	if hound_hp_percent not in [0, 50] or not OS.is_debug_build() or DisplayServer.get_name() != "headless" or not OS.get_user_data_dir().begins_with("/tmp/misdeal-control-"):
 		return false
 	_qa_kennels_natural_trial_resolver = resolver
+	_qa_kennels_natural_trial_hound_hp_percent = hound_hp_percent if resolver.is_valid() else 0
 	return true
 
 func qa_kennels_natural_trial_active() -> bool:
 	return OS.is_debug_build() and DisplayServer.get_name() == "headless" and OS.get_user_data_dir().begins_with("/tmp/misdeal-control-") and _qa_kennels_natural_trial_resolver.is_valid() and bool(_qa_kennels_natural_trial_resolver.call())
+
+func qa_kennels_natural_trial_hound_hp_percent() -> int:
+	return _qa_kennels_natural_trial_hound_hp_percent if qa_kennels_natural_trial_active() else 0
 
 func qa_kennels_trial_active() -> bool:
 	if qa_kennels_natural_trial_active():

@@ -43,6 +43,25 @@ func _ready() -> void:
 			actor.show_enemy_name = true
 			actor.name_label.visible = true
 
+# Only the two QA pressure routes may call this instance-only adjustment.
+# Keep UnitData identity; the lunge controller recognizes the original path.
+func _apply_qa_hound_hp(unit: BattleUnit, percent: int) -> void:
+	if percent not in [25, 50] or unit.team != 1 or unit.unit_data.resource_path != "res://resources/units/bone_raider.tres":
+		return
+	unit.max_hp *= 1.0 + float(percent) / 100.0
+	unit.hp = unit.max_hp
+	unit.health_bar.max_value = unit.max_hp
+	unit.health_bar.value = unit.hp
+
+func _spawn_unit(data: UnitData, team: int, spawn_position: Vector2, name_override: String = "") -> void:
+	super._spawn_unit(data, team, spawn_position, name_override)
+	if campaign_trial:
+		# Returns zero outside the authorized headless, isolated natural route.
+		# The persistent manual F6 campaign and original B stay untouched.
+		var percent := SceneTransition.qa_kennels_natural_trial_hound_hp_percent()
+		if percent == 50:
+			_apply_qa_hound_hp(units.back(), percent)
+
 func _registered_encounter_id() -> String:
 	return RunState.active_card_id if campaign_trial else super._registered_encounter_id()
 

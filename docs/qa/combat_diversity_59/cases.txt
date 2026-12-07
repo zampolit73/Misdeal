@@ -1,0 +1,9 @@
+knight 29003 baseline assault 3
+mage 29003 baseline assault 3
+ranger 29003 recruit staged 3
+mage 29008 recruit staged 3
+knight 29010 baseline assault 3
+ranger 29012 recruit staged 3
+knight 29013 recruit staged 3
+mage 29014 baseline assault 3
+ranger 29015 recruit staged 3

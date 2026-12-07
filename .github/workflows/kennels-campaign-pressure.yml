@@ -1,0 +1,68 @@
+name: Guard Kennels natural III campaign HP pressure
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, qa/kennels-59]
+    paths:
+      - '.github/workflows/kennels-campaign-pressure.yml'
+      - 'scripts/dev/kennels_campaign_trial_run.gd'
+      - 'scripts/dev/combat_diversity_kennels*.gd'
+      - 'scripts/dev/act1_control_run.gd'
+      - 'scripts/ci/verify_kennels_campaign*.py'
+      - 'scripts/core/**'
+      - 'scripts/battle/**'
+      - 'resources/encounters/**'
+      - 'resources/units/**'
+      - 'resources/cards/**'
+      - 'resources/artifacts/**'
+      - 'resources/upgrades/**'
+      - 'docs/qa/combat_diversity_56/cases.txt'
+      - 'docs/qa/combat_diversity_59/cases.txt'
+permissions:
+  contents: read
+jobs:
+  natural_pressure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/kennels59"
+          mkdir -p "$dest/logs"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Run 27 isolated natural campaign routes
+        run: |
+          set -euo pipefail
+          export dest="$RUNNER_TEMP/kennels59"
+          awk '{print $0,"control"; print $0,"kennels"; print $0,"kennels50"}' docs/qa/combat_diversity_59/cases.txt |
+            xargs -P2 -n6 bash -c '
+              set -euo pipefail
+              home=$(mktemp -d /tmp/misdeal-control-XXXXXX)
+              trap '\''rm -rf "$home"'\'' EXIT
+              log="$dest/logs/$1-$2-$3-$5-$6.log"
+              XDG_DATA_HOME="$home" timeout 300s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/kennels_campaign_trial_run.gd -- "$@" >"$log" 2>&1 || { tail -80 "$log"; exit 1; }
+              echo "TERMINAL $1 $2 $3 $5 $6"
+            ' _
+      - name: Verify exact triples and summarize
+        run: python3 scripts/ci/verify_kennels_campaign_pressure.py "$RUNNER_TEMP/kennels59/logs" "$RUNNER_TEMP/kennels59/results.json"
+      - name: Verify existing live F6 HP routes and replay
+        run: |
+          set -euo pipefail
+          home=$(mktemp -d /tmp/misdeal-kennels58-XXXXXX)
+          trap 'rm -rf "$home"' EXIT
+          XDG_DATA_HOME="$home" timeout 180s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/kennels_pressure_route_smoke.gd 2>&1 | tee "$RUNNER_TEMP/kennels59/f6-smoke.log"
+          grep -q 'KENNELS_PRESSURE_ROUTE_RESULT' "$RUNNER_TEMP/kennels59/f6-smoke.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|KENNELS_PRESSURE.*FAIL' "$RUNNER_TEMP/kennels59/f6-smoke.log"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kennels-natural-III-pressure
+          path: ${{ runner.temp }}/kennels59

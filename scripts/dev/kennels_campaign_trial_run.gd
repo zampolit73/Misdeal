@@ -10,14 +10,19 @@ var resume_verified := false
 
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.size() != 6 or int(args[4]) not in [3,4] or args[5] not in ["control","kennels"]:
+	if args.size() != 6 or int(args[4]) not in [3,4] or args[5] not in ["control","kennels","kennels50"]:
 		push_error("KENNELS_CAMPAIGN_TRIAL_FAIL: role seed policy boss_plan slot mode required")
 		quit(2)
 		return
 	save = load("res://scripts/core/run_save_service.gd").instance()
 	target_slot = int(args[4])
 	trial_mode = args[5]
-	if trial_mode == "kennels" and not root.get_node("SceneTransition").set_qa_kennels_natural_trial_resolver(_should_replace):
+	if trial_mode == "kennels50" and target_slot != 3:
+		push_error("KENNELS_CAMPAIGN_TRIAL_FAIL: pressure trial is restricted to III")
+		quit(2)
+		return
+	var percent := 50 if trial_mode == "kennels50" else 0
+	if trial_mode != "control" and not root.get_node("SceneTransition").set_qa_kennels_natural_trial_resolver(_should_replace, percent):
 		push_error("KENNELS_CAMPAIGN_TRIAL_FAIL: unsafe environment")
 		quit(2)
 		return
@@ -77,10 +82,14 @@ func _log(kind: String, fields: Dictionary = {}) -> void:
 		data["actual"] = {"path":b.scene_file_path,"encounter":b.encounter.encounter_id,"formation":b.enemy_formation_variant,"isolated":b.isolated_encounter_review,"enemies":b.encounter.enemy_unit_paths}
 		if kind == "battle_start":
 			data.actual["humans_and_pet"] = []
+			data.actual["enemy_units"] = []
 			for actor in b.units:
 				if actor.team == 0:
 					data.actual.humans_and_pet.append({"role":actor.visual_role,"hp":actor.hp,"max_hp":actor.max_hp,"damage":actor.damage,"interval":actor.attack_interval,"attack_range":actor.attack_range,"speed":actor.move_speed})
-		if trial_mode == "kennels" and b.get("campaign_trial") == true:
+				elif actor.team == 1:
+					data.actual.enemy_units.append({"resource":actor.unit_data.resource_path,"role":actor.visual_role,"hp":actor.hp,"max_hp":actor.max_hp,"damage":actor.damage,"interval":actor.attack_interval,"attack_range":actor.attack_range,"speed":actor.move_speed,"position":[actor.position.x,actor.position.y],"bar_max":actor.health_bar.max_value,"bar_hp":actor.health_bar.value})
+		if trial_mode != "control" and b.get("campaign_trial") == true:
+			data.actual["hound_hp_percent"] = root.get_node("SceneTransition").qa_kennels_natural_trial_hound_hp_percent()
 			data.actual["living"] = b.living_courtyard and b.battle_backdrop.living_enabled
 			data.actual["art"] = b.pair_art_ready
 			data.actual["warnings"] = b.kennels_tactics.warnings
