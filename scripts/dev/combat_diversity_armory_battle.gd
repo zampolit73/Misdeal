@@ -4,20 +4,27 @@ const SWEEP := preload("res://scripts/dev/combat_diversity_armory_hazard.gd")
 const DEFINITION := preload("res://resources/encounters/qa_combat_diversity/cursed_armory.tres")
 @export var sweeping := true
 @export var narrow_sweep := false
+@export var campaign_trial := false
 var armory_hazard: Node2D
 var _pilot_started := false
 var _last_phase := -2
 
 func _ready() -> void:
-	var session := get_tree().root.get_node_or_null("QAHubSession")
-	if not is_instance_valid(session) or not session.available or not RunState.has_chosen_protagonist():
-		set_process(false)
-		get_tree().change_scene_to_file.call_deferred("res://scenes/dev/qa_hub.tscn")
-		return
-	isolated_encounter_review = true
-	isolated_review_action_label = "В QA HUB"
-	isolated_review_finished.connect(session.return_to_hub)
-	RunState.combat_formation_by_card["qa_diversity_cursed_armory"] = clampi(int(session.last_entry.get("variant", 0)), 0, 1)
+	if campaign_trial:
+		if not SceneTransition.qa_armory_trial_active() or not RunState.has_chosen_protagonist():
+			push_error("ARMORY_CAMPAIGN_TRIAL_FAIL: unauthorized route")
+			get_tree().quit(1)
+			return
+	else:
+		var session := get_tree().root.get_node_or_null("QAHubSession")
+		if not is_instance_valid(session) or not session.available or not RunState.has_chosen_protagonist():
+			set_process(false)
+			get_tree().change_scene_to_file.call_deferred("res://scenes/dev/qa_hub.tscn")
+			return
+		isolated_encounter_review = true
+		isolated_review_action_label = "В QA HUB"
+		isolated_review_finished.connect(session.return_to_hub)
+		RunState.combat_formation_by_card["qa_diversity_cursed_armory"] = clampi(int(session.last_entry.get("variant", 0)), 0, 1)
 	super._ready()
 	deal_label.text = "АКТ I · QA-МАКЕТ"
 	HUD.fit_battle_progress(deal_label)
@@ -25,9 +32,20 @@ func _ready() -> void:
 	units_layer.add_child(armory_hazard)
 	armory_hazard.configure(_get_combat_bounds(), units, sweeping)
 	armory_hazard.narrow_sweep = narrow_sweep
+	if battle_finished:
+		armory_hazard.stop()
+
+func _registered_encounter_id() -> String:
+	return RunState.active_card_id if campaign_trial else super._registered_encounter_id()
 
 func _load_selected_encounter() -> EncounterData:
 	var data := DEFINITION.duplicate() as EncounterData
+	# Match the control card's number of formation choices and persist only its
+	# registered identity, never the experimental encounter id.
+	if campaign_trial:
+		var original := load(RunState.selected_encounter_path) as EncounterData
+		if original.get_formation_count() == 1:
+			data.alternate_enemy_positions = PackedVector2Array()
 	if not sweeping:
 		data.title = "ПРОКЛЯТАЯ ОРУЖЕЙНАЯ · A"
 		data.planning_hint = "ОБЫЧНЫЕ АТАКИ · КОНТРОЛЬНАЯ ГРУППА."
@@ -64,7 +82,8 @@ func _finish_battle(player_won: bool) -> void:
 	if is_instance_valid(armory_hazard):
 		armory_hazard.stop()
 	super._finish_battle(player_won)
-	result_subtitle.text = "QA-макет: механика проверяется отдельно, арт временный."
+	if not campaign_trial:
+		result_subtitle.text = "QA-макет: механика проверяется отдельно, арт временный."
 
 func _exit_tree() -> void:
 	if is_instance_valid(armory_hazard):

@@ -30,8 +30,13 @@ func _ready() -> void:
 		battle_backdrop.living_material = forge_material
 		battle_backdrop.set_living_enabled(true)
 	deal_label.text = "АКТ I · QA · ОРУЖЕЙНАЯ · ФОН " + preview_label + (" · ЖИВАЯ" if living_forge else "")
+	if campaign_trial:
+		deal_label.text = RunState.get_progress_text() + " · QA"
+		if battle_finished:
+			battle_backdrop.finish_living_arena(RunState.last_battle_won)
 	HUD.fit_battle_progress(deal_label)
 
 func _finish_battle(player_won: bool) -> void:
 	super._finish_battle(player_won)
-	result_subtitle.text = "QA: фон " + preview_label + (" · живая кузница" if living_forge else "") + " · замах 110° · три оригинальные роли."
+	if not campaign_trial:
+		result_subtitle.text = "QA: фон " + preview_label + (" · живая кузница" if living_forge else "") + " · замах 110° · три оригинальные роли."

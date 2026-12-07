@@ -63,6 +63,13 @@ func _finish(status: String) -> void:
 	_log("summary",{"status":status,"state":_snapshot(),"battles":battles,"wins":wins,"last_deals":last_deals,"travel":travel_count,"selected":selected,"battle_results":battle_results,"reason":state.run_end_reason})
 	quit(0 if status=="ended" else 1)
 
+func _choose_control_offer(_options: Array, default_pick: Array) -> Array:
+	return default_pick
+
+# Optional QA-only observer; ordinary control runs never intercept actions.
+func _control_scene_action(_scene: Node, _path: String) -> bool:
+	return false
+
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size()>=1: role=args[0]
@@ -106,6 +113,7 @@ func _run() -> void:
 			continue
 		if scene_frames<25 or root.get_node("SceneTransition")._busy: continue
 		var path := s.scene_file_path.get_file().get_basename()
+		if _control_scene_action(s, path): continue
 		match path:
 			"main": _click(s.start_button,"new_game")
 			"intro":
@@ -145,6 +153,7 @@ func _run() -> void:
 								if not candidate.is_empty() and state.can_recruit_companion(candidate):
 									pick=option
 									break
+						pick = _choose_control_offer(options, pick)
 						var offers := []
 						for option in options: offers.append(option[1].card_id)
 						if _click(pick[0],"deal",{"slot":state.cards_resolved+1,"offered":offers,"chosen":pick[1].card_id,"state":_snapshot()}):

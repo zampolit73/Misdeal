@@ -1,0 +1,61 @@
+name: Cursed Armory actual campaign progression trial
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/armory-campaign-trial.yml'
+      - 'scripts/ci/verify_armory_campaign_trial.py'
+      - 'scripts/dev/armory_campaign_trial_run.gd'
+      - 'scripts/dev/act1_control_run.gd'
+      - 'scripts/dev/combat_diversity_armory*.gd'
+      - 'scripts/core/**'
+      - 'scripts/battle/**'
+      - 'scripts/table/**'
+      - 'scripts/reward/**'
+      - 'scripts/main.gd'
+      - 'scenes/dev/armory_campaign_trial/**'
+      - 'scenes/dev/combat_diversity_armory_forge_living.tscn'
+      - 'resources/cards/**'
+      - 'resources/encounters/**'
+      - 'resources/units/**'
+      - 'docs/qa/combat_diversity_48/cases.txt'
+permissions:
+  contents: read
+jobs:
+  paired-routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/armory-campaign"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Run all 30 full routes with real Continue and rewards
+        run: |
+          set -euo pipefail
+          export DEST="$RUNNER_TEMP/armory-campaign"
+          awk '{print $0,"control"; print $0,"forge"}' docs/qa/combat_diversity_48/cases.txt |
+            xargs -P 2 -n 6 bash -c 'set -euo pipefail
+              log="$DEST/$1-$2-$3-$5-$6.log"
+              home=$(mktemp -d /tmp/misdeal-control-XXXXXX)
+              trap "rm -rf \"$home\"" EXIT
+              XDG_DATA_HOME="$home" timeout 240s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/armory_campaign_trial_run.gd -- "$@" > "$log" 2>&1
+              echo "Reached terminal: $log"' _
+          python3 scripts/ci/verify_armory_campaign_trial.py "$DEST" "$DEST/results.json" --min-pairs 15
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: armory-campaign-trial
+          path: ${{ runner.temp }}/armory-campaign/
+          if-no-files-found: error
+          retention-days: 14

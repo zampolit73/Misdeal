@@ -12,6 +12,18 @@ const FADE_IN_TIME := 0.16
 var _veil: ColorRect
 var _busy := false
 var _presentation_to_dismiss: WeakRef
+var _qa_armory_trial_resolver: Callable
+
+# Explicit, process-local test seam. Never available to F5/F6 or release.
+func set_qa_armory_trial_resolver(resolver: Callable) -> bool:
+	if not OS.is_debug_build() or DisplayServer.get_name() != "headless" or not OS.get_user_data_dir().begins_with("/tmp/misdeal-control-"):
+		return false
+	_qa_armory_trial_resolver = resolver
+	return true
+
+func qa_armory_trial_active() -> bool:
+	return _qa_armory_trial_resolver.is_valid() and bool(_qa_armory_trial_resolver.call())
+
 
 
 func present_overlay(presentation: CanvasLayer) -> void:
@@ -59,7 +71,10 @@ func change_to(scene_path: String) -> void:
 	_veil.mouse_filter = Control.MOUSE_FILTER_STOP
 	_sync_veil_rect()
 
-	var packed_scene: PackedScene = await _load_scene(scene_path)
+	var load_path := scene_path
+	if scene_path == "res://scenes/battle/battle.tscn" and qa_armory_trial_active():
+		load_path = "res://scenes/dev/armory_campaign_trial/battle.tscn"
+	var packed_scene: PackedScene = await _load_scene(load_path)
 	if packed_scene == null:
 		_reset_veil()
 		return

@@ -49,6 +49,9 @@ func _ready() -> void:
 
 func _fail_art(reason: String) -> void:
 	push_error("ARMORY_ORIGINAL_ART_FAIL: "+reason)
+	if campaign_trial:
+		get_tree().quit(1)
+		return
 	var qa_session := get_tree().root.get_node_or_null("QAHubSession")
 	if is_instance_valid(qa_session):
 		qa_session.return_to_hub.call_deferred()
@@ -78,7 +81,8 @@ func _finish_battle(player_won: bool) -> void:
 	super._finish_battle(player_won)
 	if original_art_ready:
 		armory_hazard.source.present_qa_held_attack(-1,false)
-		result_subtitle.text = "QA: три новые роли Оружейной · механика без изменений."
+		if not campaign_trial:
+			result_subtitle.text = "QA: три новые роли Оружейной · механика без изменений."
 
 # Cache per-texture painted alpha, then reserve the union of all idle
 # cels in preparation. A breathing frame must never move a clickable

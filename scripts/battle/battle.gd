@@ -198,7 +198,7 @@ func _ready() -> void:
 	_setup_readability_preview()
 	SoundDirector.set_location(SoundDirector.location_for_arena(encounter.arena_id))
 	enemy_formation_variant = RunState.get_combat_formation_variant(
-		encounter.encounter_id, encounter.get_formation_count()
+		_registered_encounter_id(), encounter.get_formation_count()
 	)
 	if battle_backdrop.has_method("set_arena_id"):
 		battle_backdrop.call("set_arena_id", encounter.arena_id, encounter.encounter_id)
@@ -324,6 +324,10 @@ func _is_elite_encounter() -> bool:
 
 func _is_death_wager_encounter() -> bool:
 	return encounter != null and encounter.encounter_id == "death_wager"
+
+# QA slot replacement keeps the original campaign identity for persistence.
+func _registered_encounter_id() -> String:
+	return encounter.encounter_id
 
 func _load_selected_encounter() -> EncounterData:
 	if not RunState.selected_encounter_path.is_empty():
@@ -1986,7 +1990,7 @@ func _finish_battle(player_won: bool) -> void:
 		continue_button.disabled = false
 	else:
 		if not RunState.last_deal_pending:
-			RunState.record_wizard_memory("battle_defeat", encounter.encounter_id)
+			RunState.record_wizard_memory("battle_defeat", _registered_encounter_id())
 			_play_battle_audio("defeat")
 			if RunState.begin_last_deal() and RunState.has_active_card():
 				RUN_SAVE.instance().write_slot(RunState, RUN_SAVE.BATTLE)
