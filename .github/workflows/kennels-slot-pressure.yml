@@ -1,0 +1,58 @@
+name: Kennels actual Act I pre-slot pressure
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kennels-slot-pressure.yml'
+      - 'scripts/dev/kennels_slot_pressure_audit.gd'
+      - 'scripts/dev/armory_slot*.gd'
+      - 'scripts/dev/armory_inherited_pressure_audit.gd'
+      - 'scripts/dev/combat_diversity_armory*.gd'
+      - 'scripts/dev/combat_diversity_kennels*.gd'
+      - 'scripts/dev/qa_hub*.gd'
+      - 'scripts/ci/verify_kennels_slot_pressure.py'
+      - 'scripts/core/run_state.gd'
+      - 'scripts/battle/**'
+      - 'resources/encounters/**'
+      - 'resources/units/**'
+      - 'resources/artifacts/**'
+      - 'resources/upgrades/**'
+      - 'scenes/battle/battle.tscn'
+      - 'scenes/dev/combat_diversity_kennels*.tscn'
+      - 'shaders/kennels_courtyard_living.gdshader'
+      - 'docs/qa/combat_diversity_47/**'
+permissions:
+  contents: read
+jobs:
+  pressure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/kennels-slot"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Replay 60 actual Kennels cases and 28 native contexts
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/kennels-slot"
+          XDG_DATA_HOME=$(mktemp -d) timeout 900s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/kennels_slot_pressure_audit.gd -- "$dest/cases.json" 2>&1 | tee "$dest/cases.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|KENNELS_SLOT_FAIL|KENNELS_PAIR_ART_FAIL|KENNELS_LIVING_FAIL' "$dest/cases.log"; then exit 1; fi
+          python3 scripts/ci/verify_kennels_slot_pressure.py "$dest/cases.json" "$dest/summary.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kennels-slot-pressure
+          path: ${{ runner.temp }}/kennels-slot/
+          if-no-files-found: error
+          retention-days: 14

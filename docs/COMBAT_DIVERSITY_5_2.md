@@ -19,3 +19,7 @@ F6 → I / БОЙ → `diversity52` — ПСАРНЯ · B · ЖИВОЙ КАРА
 ## Next
 
 Check the new exact CI (including the focused headless/native route and broader F6 smoke) and view static/live B at 1×. If native probe fails, correct only the visual profile. Then evaluate real pre-slot pressure of the selected candidate, decide its possible campaign position and prepare independent card art A/B/C. Keep the existing F5 live Armory, 12+XIII, Battery/Orchard B and separate strict release lane unchanged.
+
+## Observed CI result
+
+[Run 47838348922](https://github.com/zampolit73/Misdeal/actions/runs/47838348922) on `31c694a` succeeded: 692/692 headless checks (16 fights, 8 exact pairs), 574/574 native (8 fights, 4 exact pairs), 76/76 contacts total, zero caption collisions/owner errors. Native 74 battle frames, five separate installed-material frames plus static: both traced regions visibly change, the protected floor and outside pixels match exactly, 12-second loop channel delta 0.0. Native still/probe evidence is not independent human normal-speed inspection. Continue with [5.3 pressure](COMBAT_DIVERSITY_5_3.md); retain the accepted exact B plate/living candidate.
