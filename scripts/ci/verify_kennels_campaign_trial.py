@@ -28,7 +28,9 @@ def read(path):
     raw = path.read_bytes()
     log = raw.decode("utf-8")
     need(not any(error in log for error in BAD), f"{path}: runtime error")
-    need(not any(line.startswith("ERROR:") and "resources still in use at exit" not in line for line in log.splitlines()), f"{path}: unexpected engine error")
+    engine_errors = [line for line in log.splitlines()
+                     if line.startswith("ERROR:") and "resources still in use at exit" not in line]
+    need(not engine_errors, f"{path}: unexpected engine error: {' | '.join(engine_errors[:5])}")
     control = [json.loads(line[8:]) for line in log.splitlines() if line.startswith("CONTROL ")]
     trial = [json.loads(line[14:]) for line in log.splitlines() if line.startswith("KENNELS_TRIAL ")]
     need(control and trial and control[-1]["kind"] == "summary", f"{path}: incomplete")

@@ -44,6 +44,11 @@ def verify_case(directory, case):
         a, b = first["actual"], start[0]["actual"]
         need(a["humans_and_pet"] == b["humans_and_pet"] and a["formation"] == b["formation"],
              f"{name}/{mode}: mounted actor or formation drift")
+    carried = first["details"]["state"]
+    mounted = {a["role"]: a for a in first["actual"]["humans_and_pet"]}
+    need(set(carried["party"]).issubset(mounted) and
+         all(math.isclose(mounted[r]["hp"], carried["hp"][r], abs_tol=1e-6)
+             for r in carried["party"]), f"{name}: actual carried HP did not mount")
     frozen = starts["kennels"][0]["actual"]["enemy_units"]
     boosted = starts["kennels50"][0]["actual"]["enemy_units"]
     need(len(frozen) == len(boosted) == 3 and sum(r["resource"] == HOUND for r in frozen) == 2,
