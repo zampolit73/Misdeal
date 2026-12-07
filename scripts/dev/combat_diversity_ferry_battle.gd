@@ -1,8 +1,10 @@
 extends "res://scripts/battle/battle.gd"
 ## Isolated Chain Ferry A/B; same human stand-ins, plans and stats.
 const TACTICS := preload("res://scripts/dev/combat_diversity_ferry_hook.gd")
+const FOLLOWUP := preload("res://scripts/dev/combat_diversity_ferry_followup.gd")
 const DEFINITION := preload("res://resources/encounters/qa_combat_diversity/chain_ferry.tres")
 @export var hooking := true
+@export var coordinated_followup := false
 var ferry_hook: Node2D
 var _pilot_started := false
 var _last_phase := -2
@@ -24,7 +26,7 @@ func _ready() -> void:
 	battle_backdrop.set_living_enabled(false)
 	deal_label.text = "АКТ II · QA-МАКЕТ"
 	HUD.fit_battle_progress(deal_label)
-	ferry_hook = TACTICS.new()
+	ferry_hook = FOLLOWUP.new() if coordinated_followup else TACTICS.new()
 	units_layer.add_child(ferry_hook)
 	ferry_hook.configure(_get_combat_bounds(),units,hooking)
 	for actor: BattleUnit in units:
@@ -40,6 +42,9 @@ func _load_selected_encounter() -> EncounterData:
 		data.planning_hint_detail = "Те же противники, позиции и характеристики; без броска крюка."
 		data.formation_hint = "Крючник наверху, копейщик внизу."
 		data.alternate_formation_hint = "Крючник внизу, копейщик наверху."
+	elif coordinated_followup:
+		data.title += " · C"
+		data.planning_hint_detail += " После приземления ближайший доступный сообщник попробует нанести один обычный удар."
 	return data
 
 func _get_combat_bounds() -> Rect2:

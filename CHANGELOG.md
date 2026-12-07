@@ -1,5 +1,11 @@
 # Misdeal — changelog
 
+## Combat Diversity 2.5 — Ferry native guard follow-up QA (2026-12-07)
+
+- Add isolated C with one ordinary guard attack attempt after successful landing, max 2.5s; preserve hook safety, native stats and previous A/B.
+- Add 120-case matched comparison and controlled strike test; CI/runtime and balance pending.
+
+
 ## Combat Diversity 2.4 — Orchard reach-aware QA (2026-12-07)
 
 - Add isolated mechanical A/B/C scenes on the exact selected Orchard art B. C estimates both attackers' native arrival/cooldown and allows up to six seconds of focus; preserve normal damage, rejoin and Knight protection.

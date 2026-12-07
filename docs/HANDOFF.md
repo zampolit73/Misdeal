@@ -1,5 +1,10 @@
 # Misdeal — next session
 
+## Combat Diversity 2.5 — Chain Ferry native follow-up candidate (2026-12-07)
+
+[Candidate and test plan](COMBAT_DIVERSITY_2_5.md). F6 II/БОЙ `diversity26`: A/B preserved, C same actual hook and temporary Water Gate backdrop; choose one active guard only at completed landing using estimate of time to native strike; target focus up to 2.5s or one attack attempt, clear on death/result, no extra damage, no next hook warning while active. New CI `Ferry A/B/C native guard follow-up matrix` plans 120 actual fights (40 triples), controlled strike fixture separate, outputs `DIVERSITY26_SUMMARY/RESULT`, raw rows. No local Godot, no new measured runtime result. Orchard 2.4 exact main 76a3023 CI 47763301527 import/legacy passed, Orchard step in progress; Court 47763301516 green, broad 47763301720 in progress last observed. First inspect both exact runs, fix errors, assess natural redirected hits and inherited pressure (not yet tested); then Kennels/Armory. Preserve approved Battery/Orchard B, undecided Kennels, 12+XIII/F5/save/rewards and 14.4. No production or media changes.
+
+
 ## Combat Diversity 2.4 — Orchard reach-aware candidate (2026-12-07)
 
 [Design and test plan](COMBAT_DIVERSITY_2_4.md). F6 II/БОЙ `diversity25`: A/B/C exact selected cider-yard art B; C chooses isolated Ranger/Mage by slower estimated native strike time and extends maximum focus to 6s. A/B default code paths and previous routes retained. New CI `Orchard A/B/C reach-aware ambush matrix` runs 96 natural fights, controlled B/C fixtures, outputs `DIVERSITY25_SUMMARY` and `DIVERSITY25_RESULT`. No local Godot available, exact new CI not yet verified. First inspect CI, fix any failures, compare 32 matched triples and actual redirected/paired hits; add recorded inherited Act II pressure tests before recommending C. Then Ferry follow-up, Kennels/Armory and native/art/slot gates. Previous 2.3 CI all green (47706106585/47706106590/47706106584). Preserve approved art B, undecided Kennels, F5/12+XIII/save/rewards/14.4.

@@ -1,5 +1,8 @@
 # Misdeal — active decision register
 
+**Combat Diversity 2.5 experimental candidate (2026-12-07):** [Ferry](COMBAT_DIVERSITY_2_5.md). C starts an eligible guard's native target focus only on completed pull, selects estimated soonest strike, max 2.5s, at most one attack attempt; normal range, cooldown, damage and movement; next hook warning waits for release, carrier normal recovery unchanged. Explicit post-landing record with true live-to-live redirect; no forced damage or stat inflation. A/B unchanged, no art/owner/production approval. Runtime pending.
+
+
 **Combat Diversity 2.4 experimental candidate (2026-12-07):** [Orchard](COMBAT_DIVERSITY_2_4.md). Keep A/B, C estimates time to native strike for both attackers and chooses eligible isolated Ranger/Mage minimizing slower arrival; 6s max focus instead of 4.2s. Same 0.85s warning, 135-unit ally protection, Knight interception, normal damage and death cleanup. Estimate is not a reach guarantee. Same owner-selected art B. No balance or owner acceptance, CI pending; no campaign change.
 
 **Combat Diversity 2.3 scoped candidate (2026-12-07):** [Chapel](COMBAT_DIVERSITY_2_3.md). Preserve A/B, C extends only actual post-recovery native rest 0.45→3s, same warning/3 pulses/alternating half-lanes. First series exact B all 52; 20/20 shade opening benefit. 5s reduced aggregate loss but worse recorded late-Act-I wounded trio (two down vs one C), so not retained as route. Both C trials have zero natural native hits, actual native movement verified; separate failed balance hypothesis from technical pass. No owner/production approval; no stat inflation or global change.

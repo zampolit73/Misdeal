@@ -289,11 +289,20 @@ static func entries() -> Array[Dictionary]:
 		var path := "res://scenes/dev/combat_diversity_ferry_" + str(spec[0]) + ".tscn"
 		rows.append({"id":"diversity20:ferry_"+str(spec[0]),"act":"II","group":"БОЙ",
 			"title":"ЦЕПНАЯ ПЕРЕПРАВА · "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
-			"search":"diversity20 combat diversity chain_ferry",
+			"search":"diversity20 diversity26 combat diversity chain_ferry",
 			"variant_label":"Расстановка (QA):",
 			"variants":[{"label":"Крючник сверху","value":0},{"label":"Крючник снизу","value":1}],
 			"desc":"B: предупредит, поймает одного бойца на линии и подтянет к отметке, если путь свободен. Временные актёры и фон; только QA."})
 		used[path] = true
+	# C: one ordinary guard follow-up after an actual completed pull.
+	var ferry_c := "res://scenes/dev/combat_diversity_ferry_c.tscn"
+	rows.append({"id":"diversity26:ferry_c","act":"II","group":"БОЙ",
+		"title":"ЦЕПНАЯ ПЕРЕПРАВА · C · АТАКА СООБЩНИКА","scene":ferry_c,"prep":"party","isolated":true,
+		"search":"diversity26 diversity20 combat diversity chain_ferry",
+		"variant_label":"Расстановка (QA):",
+		"variants":[{"label":"Крючник сверху","value":0},{"label":"Крючник снизу","value":1}],
+		"desc":"После успешного притягивания один доступный сообщник пытается нанести обычный удар. Без бонусного урона. Только QA."})
+	used[ferry_c] = true
 	# All remaining authored F6 scenes remain reachable, clearly separated from
 	# the current tools so rejected historical art is not presented as live art.
 	var files:=DirAccess.get_files_at("res://scenes/dev")
