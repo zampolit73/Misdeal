@@ -1,0 +1,9 @@
+knight 29001 recruit staged 7
+ranger 29005 recruit staged 6
+mage 29002 baseline assault 7
+mage 29004 baseline assault 7
+ranger 29004 recruit staged 7
+knight 29003 baseline assault 6
+knight 29003 baseline assault 7
+ranger 29001 baseline assault 6
+ranger 29001 baseline assault 7

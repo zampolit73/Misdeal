@@ -1,0 +1,55 @@
+name: Last Battery natural campaign preparation and wounded counterplay
+"on":
+  workflow_dispatch:
+  push:
+    branches: [main, art/battery-role-concepts]
+    paths:
+      - '.github/workflows/battery-campaign-preparation.yml'
+      - 'scripts/ci/run_battery_campaign_preparation.sh'
+      - 'scripts/ci/verify_battery_campaign*.py'
+      - 'scripts/ci/verify_kennels_campaign_trial.py'
+      - 'scripts/dev/battery_campaign*.gd'
+      - 'scripts/dev/combat_diversity_battery*.gd'
+      - 'scripts/dev/combat_diversity_pilot_battle.gd'
+      - 'scripts/dev/combat_diversity_hazard.gd'
+      - 'scripts/dev/act1_control_run.gd'
+      - 'scripts/core/**'
+      - 'scripts/battle/**'
+      - 'resources/encounters/**'
+      - 'resources/cards/**'
+      - 'resources/units/**'
+      - 'resources/artifacts/**'
+      - 'resources/upgrades/**'
+      - 'scenes/dev/battery_campaign_trial/**'
+      - 'docs/qa/combat_diversity_67/**'
+      - 'docs/qa/combat_diversity_68/cases.txt'
+      - 'docs/qa/combat_diversity_68/wounded_probe_inputs.txt'
+permissions:
+  contents: read
+jobs:
+  preparation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery68"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Actual campaign preparations and natural wounded probes
+        run: bash scripts/ci/run_battery_campaign_preparation.sh "$RUNNER_TEMP/battery68"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery-campaign-preparation
+          path: ${{ runner.temp }}/battery68
+          if-no-files-found: error
+          retention-days: 14

@@ -36,3 +36,5 @@ Ordinary Iron Wall has a real second-wave start; verifier counts it separately, 
 ## Decision / next action
 
 Continue with 1.35 as **isolated candidate**, not production promotion. VII better represented; do not lock in VI or mandatory slot. 6.8 should verify real campaign preparation counterplay (default vs legal spread/quick from 6.5, same current natural prefix, explicitly wounded cohort without HP injection), ensure worst carried loss and casualty protection improve without removing the encounter's distinct pressure, then native/owner review and independent registration. No main merge or deck expansion without those gates; no unnecessary damage reduction on the strength of seven routes alone.
+
+**6.8 follow-up:** [actual preparation and wounded results](COMBAT_DIVERSITY_6_8.md). Exact 6.7 CI 47900637450 startup_failure (zero jobs, retry HTTP 403), cause unproven; fresh CI triggered by 6.8. The 6.8 wounded exact-prefix gate remains blocked, no production approval.

@@ -1,5 +1,5 @@
 name: Last Battery natural VI-VII campaign pressure
-on:
+"on":
   workflow_dispatch:
   push:
     branches: [main, art/battery-role-concepts]
