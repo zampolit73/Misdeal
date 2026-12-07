@@ -1,0 +1,293 @@
+{
+  "base_revision": "3ba427a19d3876a83ebb9c281032c6f01db521ba",
+  "rejected_historical_case": {
+    "input": "knight 29001 recruit staged 7",
+    "old_expected_card": "threadbare_theatre",
+    "actual_offered": [
+      "grave_bell",
+      "last_bell"
+    ],
+    "actual_chosen": "grave_bell",
+    "log_sha256": "979b461473fba5d74f21f7a213f86f88e377783e4c5574b801b147d03665801b"
+  },
+  "no_offer_divergence": {
+    "control": {
+      "log_sha256": "abf0448f7aa2bc1b66960241db12ac91ef920c2b67e13537e9fe0db1fa1bbe84",
+      "selected": [
+        "whispering_well",
+        "candle_seller",
+        "bone_patrol",
+        "rattling_bridge",
+        "curse_forge",
+        "gravedigger_shop",
+        "gallows_volley",
+        "false_weights",
+        "death_wager",
+        "last_camp",
+        "wizard_tithe",
+        "broken_crown",
+        "bone_warden"
+      ],
+      "deals": [
+        {
+          "slot": 6,
+          "offered": [
+            "gravedigger_shop",
+            "unsent_letters"
+          ],
+          "chosen": "gravedigger_shop"
+        },
+        {
+          "slot": 7,
+          "offered": [
+            "gallows_volley",
+            "grave_bell"
+          ],
+          "chosen": "gallows_volley"
+        },
+        {
+          "slot": 8,
+          "offered": [
+            "false_weights",
+            "black_lantern_road"
+          ],
+          "chosen": "false_weights"
+        },
+        {
+          "slot": 9,
+          "offered": [
+            "death_wager",
+            "crypt_guard"
+          ],
+          "chosen": "death_wager"
+        },
+        {
+          "slot": 10,
+          "offered": [
+            "last_camp",
+            "bone_ritual"
+          ],
+          "chosen": "last_camp"
+        },
+        {
+          "slot": 11,
+          "offered": [
+            "firing_square",
+            "wizard_tithe"
+          ],
+          "chosen": "wizard_tithe"
+        },
+        {
+          "slot": 12,
+          "offered": [
+            "ossuary_gate",
+            "broken_crown"
+          ],
+          "chosen": "broken_crown"
+        },
+        {
+          "slot": 13,
+          "offered": [
+            "bone_warden"
+          ],
+          "chosen": "bone_warden"
+        }
+      ],
+      "terminal_hp": {
+        "knight": 313.65
+      },
+      "replacement_count": 0
+    },
+    "battery170": {
+      "log_sha256": "3ee6e40e3aaacdeb45a743ecde0b6314c30573bf2b1e7c0c2d22bb6ac1bd66e0",
+      "selected": [
+        "whispering_well",
+        "candle_seller",
+        "bone_patrol",
+        "rattling_bridge",
+        "curse_forge",
+        "gravedigger_shop",
+        "gallows_volley",
+        "black_altar",
+        "crypt_guard",
+        "wizard_tithe",
+        "blood_ledger",
+        "broken_crown",
+        "bone_warden"
+      ],
+      "deals": [
+        {
+          "slot": 6,
+          "offered": [
+            "gravedigger_shop",
+            "unsent_letters"
+          ],
+          "chosen": "gravedigger_shop"
+        },
+        {
+          "slot": 7,
+          "offered": [
+            "gallows_volley",
+            "grave_bell"
+          ],
+          "chosen": "gallows_volley"
+        },
+        {
+          "slot": 8,
+          "offered": [
+            "black_altar",
+            "bone_crush"
+          ],
+          "chosen": "black_altar"
+        },
+        {
+          "slot": 9,
+          "offered": [
+            "crypt_guard",
+            "death_wager"
+          ],
+          "chosen": "crypt_guard"
+        },
+        {
+          "slot": 10,
+          "offered": [
+            "wizard_tithe",
+            "firing_square"
+          ],
+          "chosen": "wizard_tithe"
+        },
+        {
+          "slot": 11,
+          "offered": [
+            "bone_ritual",
+            "blood_ledger"
+          ],
+          "chosen": "blood_ledger"
+        },
+        {
+          "slot": 12,
+          "offered": [
+            "ossuary_gate",
+            "broken_crown"
+          ],
+          "chosen": "broken_crown"
+        },
+        {
+          "slot": 13,
+          "offered": [
+            "bone_warden"
+          ],
+          "chosen": "bone_warden"
+        }
+      ],
+      "terminal_hp": {
+        "knight": 281.7
+      },
+      "replacement_count": 0
+    },
+    "battery135": {
+      "log_sha256": "8ae8bd06ab9a50d471bd1565aa3df33e7a8b4f5e1c889afa83cfed6ac3ef979d",
+      "selected": [
+        "whispering_well",
+        "candle_seller",
+        "bone_patrol",
+        "rattling_bridge",
+        "curse_forge",
+        "gravedigger_shop",
+        "gallows_volley",
+        "false_weights",
+        "death_wager",
+        "broken_crown",
+        "wizard_tithe",
+        "faceless_card",
+        "bone_warden"
+      ],
+      "deals": [
+        {
+          "slot": 6,
+          "offered": [
+            "gravedigger_shop",
+            "unsent_letters"
+          ],
+          "chosen": "gravedigger_shop"
+        },
+        {
+          "slot": 7,
+          "offered": [
+            "gallows_volley",
+            "grave_bell"
+          ],
+          "chosen": "gallows_volley"
+        },
+        {
+          "slot": 8,
+          "offered": [
+            "false_weights",
+            "black_lantern_road"
+          ],
+          "chosen": "false_weights"
+        },
+        {
+          "slot": 9,
+          "offered": [
+            "death_wager",
+            "crypt_guard"
+          ],
+          "chosen": "death_wager"
+        },
+        {
+          "slot": 10,
+          "offered": [
+            "broken_crown",
+            "bone_ritual"
+          ],
+          "chosen": "broken_crown"
+        },
+        {
+          "slot": 11,
+          "offered": [
+            "firing_square",
+            "wizard_tithe"
+          ],
+          "chosen": "wizard_tithe"
+        },
+        {
+          "slot": 12,
+          "offered": [
+            "ossuary_gate",
+            "faceless_card"
+          ],
+          "chosen": "faceless_card"
+        },
+        {
+          "slot": 13,
+          "offered": [
+            "bone_warden"
+          ],
+          "chosen": "bone_warden"
+        }
+      ],
+      "terminal_hp": {
+        "knight": 332.85
+      },
+      "replacement_count": 0
+    }
+  },
+  "verification": {
+    "negative_changed_multiplier_rejected": true,
+    "guard_checks": 28,
+    "guard_failures": 0,
+    "F6_route_checks": 91,
+    "F6_route_failures": 0,
+    "runner_sha256": "c44c9080538c1a784cfcb6713cb001f0ca1a6a72b638c5e1ae888edc5c568292",
+    "verifier_sha256": "7cac29682a0134e3fd2adb5d87f8e222641f799459cd47237b25344921cbf483",
+    "fixture_sha256": "b65841d2744f8b720d3fe57b764c23a7219242daa074192a4a0fde8fbc453551",
+    "regression66": {
+      "cases": 132,
+      "checks": 5808,
+      "failures": 0,
+      "all_raw_cases_exact": true,
+      "raw_sha256": "d600885e3ee16fccadbc3066c033627beaf06ac197212ec081d6d4ca20ab34ba"
+    }
+  }
+}

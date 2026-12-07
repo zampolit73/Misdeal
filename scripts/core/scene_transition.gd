@@ -13,6 +13,8 @@ var _veil: ColorRect
 var _busy := false
 var _presentation_to_dismiss: WeakRef
 var _qa_armory_trial_resolver: Callable
+var _qa_battery_trial_resolver: Callable
+var _qa_battery_trial_factor := 0
 var _qa_kennels_natural_trial_resolver: Callable
 var _qa_kennels_natural_trial_hound_hp_percent := 0
 
@@ -22,6 +24,21 @@ func set_qa_armory_trial_resolver(resolver: Callable) -> bool:
 		return false
 	_qa_armory_trial_resolver = resolver
 	return true
+
+# Natural Battery experiment is process-local, only in a disposable headless profile.
+func set_qa_battery_trial_resolver(resolver: Callable, factor: int) -> bool:
+	if factor not in [135,170] or not OS.is_debug_build() or DisplayServer.get_name() != "headless" or not OS.get_user_data_dir().begins_with("/tmp/misdeal-control-"):
+		return false
+	_qa_battery_trial_resolver = resolver
+	_qa_battery_trial_factor = factor if resolver.is_valid() else 0
+	return true
+
+func qa_battery_trial_factor() -> int:
+	if not OS.is_debug_build() or DisplayServer.get_name() != "headless" or not OS.get_user_data_dir().begins_with("/tmp/misdeal-control-"):
+		return 0
+	if _qa_battery_trial_resolver.is_valid() and bool(_qa_battery_trial_resolver.call()):
+		return _qa_battery_trial_factor
+	return 0
 
 # Shared by table selection and ordinary save/retry reconstruction. No QA alias.
 func cursed_kennels_active() -> bool:
@@ -116,6 +133,8 @@ func change_to(scene_path: String) -> void:
 			load_path = "res://scenes/battle/cursed_armory/battle.tscn"
 		elif cursed_kennels_active():
 			load_path = "res://scenes/battle/cursed_kennels/battle.tscn"
+		elif qa_battery_trial_factor() != 0:
+			load_path = "res://scenes/dev/battery_campaign_trial/battle.tscn"
 		elif qa_kennels_trial_active():
 			load_path = "res://scenes/dev/kennels_campaign_trial/battle.tscn"
 		elif qa_armory_trial_active():

@@ -4,7 +4,7 @@
 
 ## Implementation and isolated comparison
 
-Retain the selected A operator/sentries, B arena/card direction and the original B fixed-lane additional bolt. The original QA hazard now exposes a virtual damage multiplier defaulting to 1.70. Two inherited QA scenes override only that value (1.35 or 1.15); no shared stat or timing changes. Each candidate records source damage, multiplier, victim's ordinary mitigation and HP before/after the original hit routine. The original scene is the actual 1.70 control, not a reconstructed approximation. Warning 1.8s, lock-to-resolve 1.3s, visual discharge 0.2s, cycle 3s, lane half-width 46px unchanged. Later contacts and casualty sequences can diverge naturally after the first damage.
+Retain the selected A operator/sentries, B arena/card direction and the original B fixed-lane additional bolt. The original QA hazard now exposes a virtual damage multiplier defaulting to 1.70. Two inherited QA scenes override only that value (1.35 or 1.15); no shared stat or timing changes. Each candidate records source damage, multiplier, victim's ordinary mitigation and HP before/after the original hit routine. The original scene is the actual 1.70 control, not a reconstructed approximation. Warning 1.8s, lock-to-resolve 1.3s, visual discharge 0.2s, cycle 3s, lane width 46px (half-width 23px) unchanged. Later contacts and casualty sequences can diverge naturally after the first damage.
 
 F6 → Act I / БОЙ:
 - `diversity63:battery_original_b` — original 1.70.
@@ -39,4 +39,4 @@ python3 scripts/ci/verify_battery_damage_pressure.py /tmp/battery66-cases.json /
 XDG_DATA_HOME=$(mktemp -d) godot --headless --path . --fixed-fps 60 --script res://scripts/dev/battery_damage_route_smoke.gd
 ```
 
-[Compact per-case evidence](qa/combat_diversity_66/cases.json), [summary](qa/combat_diversity_66/summary.json), [exact-revision CI](../.github/workflows/battery-damage-pressure.yml) with full raw logs/ledgers. Exact new CI pending at commit; no native comparison in 6.6. Next 6.7: actual natural isolated VI/VII campaign continuation with ordinary/original B/1.35 paired starts, real rewards/Continue and later XIII terminal outcomes, with divergent routes explicitly distinguished. Never add mandatory slot or mutate live deck/save before independent campaign and owner/native gates.
+[Compact per-case evidence](qa/combat_diversity_66/cases.json), [summary](qa/combat_diversity_66/summary.json), [exact-revision CI](../.github/workflows/battery-damage-pressure.yml) with full raw logs/ledgers. Exact CI 47897999058 subsequently passed; no native comparison in 6.6. Next 6.7: actual natural isolated VI/VII campaign continuation with ordinary/original B/1.35 paired starts, real rewards/Continue and later XIII terminal outcomes, with divergent routes explicitly distinguished. Never add mandatory slot or mutate live deck/save before independent campaign and owner/native gates.
