@@ -220,12 +220,18 @@ func _advance_lunge(delta: float) -> void:
 	source.z_index = int(source.position.y)
 	if absf(direction.x) > 0.01:
 		source._set_facing_left(direction.x < 0.0)
-	# Actual placeholder walk frames for travel; hold native AI throughout.
+	# Distance-driven walk frames for travel; hold native AI throughout.
 	source.visual_moving = step > 0.05
 	if source.visual_moving and source.sprite_frames != null and source.sprite_frames.has_animation("walk"):
 		if source.frame_state != "walk":
 			source.frame_state = "walk"
 			source.frame_time = 0.0
+			# A real hit may interrupt the painted stride for one frame. The
+			# original role candidate resumes at distance already travelled
+			# along this fixed path rather than jumping back to walk cel 0.
+			# Legacy A/B/C controls and all authoritative timings stay intact.
+			if source.qa_contact_frames != null and source.sprite_frames == source.qa_contact_frames:
+				source.frame_time = origin.distance_to(start_position) / (BattleUnit.C3_WALK_PIXELS_PER_FRAME * source.sprite_frames.get_animation_speed("walk"))
 		source.frame_one_shot_time = maxf(source.frame_one_shot_time,delta+0.01)
 	if is_instance_valid(victim):
 		contacts += 1

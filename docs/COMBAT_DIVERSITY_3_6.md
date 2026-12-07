@@ -1,0 +1,21 @@
+# Combat Diversity 3.6 — natural Kennels stride continuity
+
+## Verified 3.5 input fix
+
+Exact revision `4590300`: [native QA pointer CI 47778202820](https://github.com/zampolit73/Misdeal/actions/runs/47778202820) SUCCESS. Independently downloaded [artifact 16040802982](https://github.com/zampolit73/Misdeal/actions/runs/47778202820/artifacts/16040802982), 15,829,362 bytes, SHA-256 `1b91bf2e5bd76d3f8c609aaed1457dede23bc1019c897e59467192242a636b6d`, ZIP CRC + 11/11 PNG hashes and 1280×720 decodes verified; native actual pointer 118/118. Native field/overview/combat captures confirm the QA toolbar no longer obscures **Open battle plan / Start battle**. F7–F11 keys remain. DS3 native UI, D262 Court and fixed QA Hub also green; broad smoke still running at check. Visual review: painted body overlap is no longer present in these sampled prep frames, but displaced hound name captions can be ambiguous; check caption ownership at actual 1× before selection. Windows user confirmation remains outstanding.
+
+## Natural motion, not a forced animation gallery
+
+`scripts/dev/kennels_motion_capture.gd` launches actual isolated F6 `diversity34` routes, applies the same legal packed opening, uses the real planner start, samples 60 preparation frames, normal intro/live combat, terminal and 60 result frames. Captures actual displayed texture/cel independent of frame_state, positions, displacement, HP, facing, phase, moving/native-AI flags and actual damage events. Nothing injects damage or sets tactical phases. Headless samples the previous completed process frame; native uses post-draw. Headless is not a framebuffer review.
+
+Baseline in 24 natural fights exposed four real mid-lunge Ranger hits (B/C, formation 1, Ranger solo or Ranger+Jack). The hound correctly shows HIT cel 0 on the damage frame, but the next travel frame reset from WALK cel 2 back to WALK cel 0. Preserve real damage reaction; only original per-instance contact art resumes the stride clock from already travelled fixed-path distance when returning to WALK. Now WALK 2 → HIT 0 → WALK 3. No new art, frame-state duration, movement speed, contact geometry, target, RNG call, damage or cooldown changes. Legacy A/B/C art remains unchanged.
+
+[Godot 4.7.2 fixed-60 headless evidence](qa/combat_diversity_36/results.json): 1,345/1,345 checks, 24/24 exact before/after mechanical outcomes (ordered damage, final positions/HP, elapsed time, launches/contacts), 11,670 recorded samples, 72 enemy instances. 6,302 meaningful horizontal WALK frames, 0 wrong facing; 256 ongoing lunge travel samples = 252 correct walk + 4 actual HP-damage hit samples, 0 distance-phase errors; 0 extended stationary walk streaks beyond two samples, 826 displayed walk-pose transitions, all six death cels observed naturally for all 72 enemies. 68/68 positive enemy contact cels, 14 real lunge hits. No natural command texture (controlled warning remains distinct). Matched pair audit 1494/1494, 24/24 full pairs/48 exact prior compact rows, 8814 caption samples/48608 readouts/0 measured body intersections. No campaign/save/reward change.
+
+## Native video gate
+
+[Workflow](../.github/workflows/kennels-motion.yml): six uninterrupted real Movie Maker fights at fixed 60 Hz/1280×720, B/C, both formations, solo/trio and the two mid-lunge hit cases. Native AVI is encoded to silent H.264 MP4 for motion review, not audio certification. Each artifact includes exact revision, actual per-frame ledger, report, ffprobe verification (dimensions, cadence, complete decoded-frame count, duration and consecutive engine sample indices), hashes of source AVI and deliverables. Startup is included; exact correspondence of AVI frame index to ledger is not claimed. Headless motion + matched natural battles are separate CI job. Native capture/normal-speed visual evaluation pending; verify and inspect actual video, not just PASS or still frames.
+
+## Next
+
+Check exact 3.6 native videos, including hit interruption, feet/grounding/reach and shifted name-label association. If visual issue remains, make narrowly scoped QA correction; then D168 original Kennels role/courtyard review and next Armory original concepts (existing mechanics comparison remains available). Preserve both Kennels B/C alternatives, all old A/B/C controls, F5/12+XIII, Battery/Orchard B and 14.4 release rights. No owner selection inferred.

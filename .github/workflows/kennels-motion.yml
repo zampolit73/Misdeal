@@ -1,0 +1,110 @@
+name: Kennels natural motion and stride regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kennels-motion.yml'
+      - 'scripts/dev/kennels_motion_capture.gd'
+      - 'scripts/dev/combat_diversity_kennels*.gd'
+      - 'scripts/battle/unit.gd'
+      - 'scripts/ci/verify_kennels_motion.py'
+      - 'assets/pixel/units/qa_combat_diversity_kennels/**'
+permissions:
+  contents: read
+jobs:
+  motion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - id: headless
+            mode: headless
+          - id: b0-solo
+            mode: native
+            route: pair_b
+            formation: '0'
+            party: solo
+          - id: b1-trio
+            mode: native
+            route: pair_b
+            formation: '1'
+            party: trio
+          - id: c0-trio
+            mode: native
+            route: pair_c
+            formation: '0'
+            party: trio
+          - id: c1-solo
+            mode: native
+            route: pair_c
+            formation: '1'
+            party: solo
+          - id: b1-ranger
+            mode: native
+            route: pair_b
+            formation: '1'
+            party: ranger
+          - id: c1-ranger-jack
+            mode: native
+            route: pair_c
+            formation: '1'
+            party: ranger_jack
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/kennels-motion"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Natural headless motion matrix
+        if: matrix.mode == 'headless'
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/kennels-motion"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/kennels_motion_capture.gd -- "$dest" 2>&1 | tee "$dest/capture.log"
+          grep -F 'KENNELS_MOTION_RESULT' "$dest/capture.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|KENNELS_MOTION_FAIL|DIVERSITY34' "$dest/capture.log"; then exit 1; fi
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/combat_diversity_kennels_pair_audit.gd 2>&1 | tee "$dest/matched.log"
+          grep -F 'DIVERSITY34_RESULT' "$dest/matched.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|ERROR: DIVERSITY34' "$dest/matched.log"; then exit 1; fi
+      - name: Record real 60 Hz native fight
+        if: matrix.mode == 'native'
+        env:
+          ROUTE: ${{ matrix.route }}
+          FORMATION: ${{ matrix.formation }}
+          PARTY: ${{ matrix.party }}
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/kennels-motion"
+          if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg
+          fi
+          XDG_DATA_HOME=$(mktemp -d) timeout 720s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
+            env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy \
+            --write-movie "$dest/native.avi" --fixed-fps 60 --script res://scripts/dev/kennels_motion_capture.gd -- "$dest" "$ROUTE" "$FORMATION" "$PARTY" 2>&1 | tee "$dest/capture.log"
+          grep -F 'KENNELS_MOTION_RESULT' "$dest/capture.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|Shader compilation failed|KENNELS_MOTION_FAIL' "$dest/capture.log"; then exit 1; fi
+          ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:v:0 -an -c:v libx264 -threads 2 -preset fast -crf 18 -pix_fmt yuv420p -movflags +faststart "$dest/motion.mp4"
+          python3 scripts/ci/verify_kennels_motion.py "$dest"
+          (cd "$dest" && sha256sum native.avi > native_source.sha256 && sha256sum motion.mp4 motion.json *.jsonl video_probe.json revision.txt > evidence.sha256)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kennels-motion-${{ matrix.id }}
+          path: |
+            ${{ runner.temp }}/kennels-motion/
+            !${{ runner.temp }}/kennels-motion/native.avi
+          if-no-files-found: error
+          retention-days: 14
