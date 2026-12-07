@@ -11,6 +11,11 @@ on:
       - 'scripts/dev/armory_plate_animation_preview.gd'
       - 'scripts/dev/armorer_contact*.gd'
       - 'scripts/dev/armory_motion_capture.gd'
+      - 'scripts/dev/armory_inherited_pressure_audit.gd'
+      - 'scripts/dev/qa_hub_session.gd'
+      - 'scripts/core/run_state.gd'
+      - 'docs/qa/act2_pressure_2026-12-02/inherited_profiles.json'
+      - 'docs/qa/combat_diversity_46/cases.json'
       - 'scripts/ci/verify_armorer_contact.py'
       - 'docs/qa/combat_diversity_43/cases.json'
       - 'scripts/dev/qa_hub_catalog.gd'
@@ -50,6 +55,31 @@ jobs:
           XDG_DATA_HOME=$(mktemp -d) timeout 600s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/armorer_contact_audit.gd -- "$dest" 2>&1 | tee "$dest/capture.log"
           if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|ARMORY_MOTION_FAIL' "$dest/capture.log"; then exit 1; fi
           python3 scripts/ci/verify_armorer_contact.py "$dest/motion.json"
+      - name: Recorded Act I build / carried-health pressure matrix
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/armory-pressure"
+          mkdir -p "$dest"
+          XDG_DATA_HOME=$(mktemp -d) timeout 600s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/armory_inherited_pressure_audit.gd -- "$dest/cases.json" 2>&1 | tee "$dest/capture.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Assertion failed|ARMORY_PRESSURE_FAIL|ARMORY_ORIGINAL_ART_FAIL' "$dest/capture.log"; then exit 1; fi
+          test "$(grep -c '^ARMORY_PRESSURE_CASE ' "$dest/capture.log")" = 72
+          python3 - "$dest/cases.json" <<'PYCODE'
+          import json, sys
+          from pathlib import Path
+          actual = json.loads(Path(sys.argv[1]).read_text())
+          baseline = json.loads(Path("docs/qa/combat_diversity_46/cases.json").read_text())
+          assert actual["summary"]["failures"] == 0
+          assert actual["summary"]["cases"] == len(actual["cases"]) == 72
+          assert actual["summary"]["triples"] == 24
+          def key(row):
+              return tuple(row[k] for k in ("profile","health","formation","policy","candidate"))
+          expected = {key(r): r for r in baseline["cases"]}
+          observed = {key(r): r for r in actual["cases"]}
+          assert len(expected) == len(observed) == 72 and expected.keys() == observed.keys()
+          for k, row in observed.items():
+              assert row == expected[k], (k, [f for f in row if row[f] != expected[k].get(f)])
+          print("Recorded pressure matrix: 72/72 exact historical per-case rows")
+          PYCODE
       - name: Actual native combat frames, before/contact/after
         run: |
           set -euo pipefail
@@ -89,3 +119,4 @@ jobs:
             ${{ runner.temp }}/armory-original-headless.log
             ${{ runner.temp }}/armory-original-native/
             ${{ runner.temp }}/armorer-contact-headless/
+            ${{ runner.temp }}/armory-pressure/
