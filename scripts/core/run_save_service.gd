@@ -29,9 +29,12 @@ func snapshot(state: Node, scene: String = TABLE, phase: String = "") -> Diction
 	var values := {}
 	for key in FIELDS:
 		values[key] = state.get(key)
-	return {"version":SCHEMA,"state":values.duplicate(true),"scene":scene,"phase":phase,
+	var data := {"version":SCHEMA,"state":values.duplicate(true),"scene":scene,"phase":phase,
 		"finished":state.is_run_complete(),"saved_at":Time.get_datetime_string_from_system(),
 		"memory_run":MEMORY.instance().run_uid}
+	if state.act1_random.enabled():
+		data["qa_act1_rng"] = state.act1_random.receipt()
+	return data
 
 func _migrate(data: Variant) -> Variant:
 	if data is Dictionary and data.get("version") in [1, 2] and data.get("state") is Dictionary:
@@ -56,6 +59,13 @@ func validate(data: Variant, state: Node) -> bool:
 	if not data is Dictionary or data.get("version") != SCHEMA or data.get("scene") not in [TABLE,REWARD,BATTLE] or not data.get("state") is Dictionary:
 		return false
 	if not data.get("finished") is bool or not data.get("saved_at") is String or not data.get("memory_run") is String or data.get("phase") not in ["","major_upgrade","bonus_upgrade","normal_loot","death_wager","elite_artifact"]:
+		return false
+	# An opted-in checkpoint cannot silently lose its RNG state or be loaded
+	# by a live run. Existing schema-3 saves remain byte-shape compatible.
+	if state.act1_random.enabled():
+		if not state.act1_random.valid(data.get("qa_act1_rng")):
+			return false
+	elif data.has("qa_act1_rng"):
 		return false
 	var values: Dictionary = data.state
 	if values.size() != FIELDS.size():
@@ -211,6 +221,8 @@ func apply_slot(state: Node, data: Dictionary) -> bool:
 	var current: Variant = _migrate(data)
 	if not current is Dictionary or current.get("version") != SCHEMA or not validate(current,state) or current.finished: return false
 	restore_values(state, current.state)
+	if state.act1_random.enabled():
+		state.act1_random.restore(current.qa_act1_rng)
 	state.clamp_party_health()
 	# Encounter-local tactic drafts must never leak from a previously open run.
 	# This metadata is intentionally excluded from the existing save schema.

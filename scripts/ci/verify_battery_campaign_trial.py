@@ -43,7 +43,7 @@ def read(path):
     return control, trial, hashlib.sha256(raw).hexdigest()
 
 
-def bolt_evidence(a, mode):
+def bolt_evidence(a, mode, lane_bounds=None):
     factor = int(mode.removeprefix("battery"))
     check(a["factor"] == factor and a["actual_multiplier"] == factor/100 and a["art"] and a["enemies"] == ROSTER, "wrong selected A roles, B roster or factor")
     cycles = a["cycles"]
@@ -52,11 +52,22 @@ def bolt_evidence(a, mode):
     hits = [(i,h) for i,c in enumerate(cycles) for h in c["contacts"]]
     check(len(hits)==a["contacts"] and math.isclose(sum(h["loss"] for _,h in hits),a["bolt_damage"],abs_tol=1e-6),"contact loss ledger")
     for c in cycles:
-        check(c["status"] in ("resolved","cancelled") and math.isclose(c["lane"][3],46), "invalid lane/cycle")
+        check(c["status"] in ("resolved","cancelled"), "invalid cycle")
+        if lane_bounds is None:
+            check(math.isclose(c["lane"][3],46), "invalid lane/cycle")
+        else:
+            # For the new independent cohort verify the exact authoritative
+            # intersection, including the one-pixel clip at arena boundaries.
+            x,y,w,h=lane_bounds
+            lo=max(y,c["lock"][1]-23)
+            hi=min(y+h,c["lock"][1]+23)
+            check(hi>lo and all(math.isclose(v,e,abs_tol=1e-6) for v,e in zip(c["lane"],[x,lo,w,hi-lo],strict=True)),"invalid clipped lane geometry")
+            for safe in c["safe"]:
+                check(not (x<=safe["point"][0]<x+w and lo<=safe["point"][1]<hi),"safe actor within locked lane")
         if c["status"]=="resolved":
             check(abs(c["resolve_time"]-c["warning_time"]-1.3)<0.018, "lock timing changed")
             for h in c["contacts"]:
-                check(c["lane"][1]-0.001<=h["point"][1]<=c["lane"][1]+46.001, "strike outside locked lane")
+                check(c["lane"][1]-0.001<=h["point"][1]<=c["lane"][1]+c["lane"][3]+0.001, "strike outside locked lane")
     proofs = a["pressure_contacts"]
     if factor==135:
         check(len(proofs)==len(hits), "missing native HP proof")
@@ -68,7 +79,7 @@ def bolt_evidence(a, mode):
     return {k:a[k] for k in ("factor","warnings","resolves","cancellations","contacts","bolt_damage","cycles","pressure_contacts")}
 
 
-def route(control, trial, digest, mode, target, slot):
+def route(control, trial, digest, mode, target, slot, lane_bounds=None):
     terminal=one(control,"summary")
     end=compact_end(terminal)
     check(end["boss_won"]!=end["failed"],"invalid terminal state")
@@ -125,7 +136,7 @@ def route(control, trial, digest, mode, target, slot):
         attempts.append({"won":d["won"],"seconds":d["seconds"],"actors":d["units"],
                          "start_hp":hp,"carried_hp":d["hp"],"loss_pct":100*loss/sum(hp.values()),
                          "human_downs":sum(end_hp[r]<=0 for r in hp),
-                         "bolt":bolt_evidence(result["actual"],mode) if mode!="control" else {}})
+                         "bolt":bolt_evidence(result["actual"],mode,lane_bounds) if mode!="control" else {}})
     return {"log_sha256":digest,"target":target,"formation":first["actual"]["formation"],
             "pre":first["details"]["state"],"actors":first["actual"]["humans_and_pet"],
             "positions":first["actual"]["positions"],"plans":first["actual"]["plans"],

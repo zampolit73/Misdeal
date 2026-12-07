@@ -7,10 +7,13 @@ var risk_prefix := false
 var prepared_instance := -1
 var prepared_attempts := 0
 
+func _preparation_modes() -> Array[String]:
+	return ["default","spread","quick","probe"]
+
 func _run() -> void:
 	preparation = OS.get_environment("MISDEAL_BATTERY_PREP")
 	risk_prefix = OS.get_environment("MISDEAL_BATTERY_RISK") == "1"
-	if preparation not in ["default","spread","quick","probe"] or OS.get_cmdline_user_args().size()!=6 or OS.get_cmdline_user_args()[5]!="battery135":
+	if preparation not in _preparation_modes() or OS.get_cmdline_user_args().size()!=6 or OS.get_cmdline_user_args()[5]!="battery135":
 		_fail("invalid preparation trial")
 		return
 	await super._run()

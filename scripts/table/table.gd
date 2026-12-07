@@ -115,7 +115,13 @@ func _ready() -> void:
 		add_child(stop)
 		stop.finished.connect(_resume_after_camp_stop)
 	else:
-		_refresh_table()
+		var save := preload("res://scripts/core/run_save_service.gd").instance()
+		# A cached, already presented QA offer must not consume the next
+		# pending narration on reconstruction. Fresh deals still show it.
+		var cached_resume: bool = RunState.act1_random.enabled() and save.loading and not RunState.current_offer_ids.is_empty()
+		if RunState.act1_random.enabled():
+			save.loading = false
+		_refresh_table(not cached_resume)
 	_show_ledger_relic_mark()
 
 func _show_ledger_relic_mark() -> void:

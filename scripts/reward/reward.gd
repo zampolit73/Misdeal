@@ -552,7 +552,7 @@ func _setup_death_wager_reward() -> void:
 
 	var artifacts := RunState.get_available_artifact_ids()
 	if RunState.pending_wager_artifact_id.is_empty():
-		artifacts.shuffle()
+		RunState.act1_random.permute("reward","death_wager_artifacts",artifacts)
 		if not artifacts.is_empty(): RunState.pending_wager_artifact_id = artifacts[0]
 	elif artifacts.has(RunState.pending_wager_artifact_id):
 		artifacts.erase(RunState.pending_wager_artifact_id)

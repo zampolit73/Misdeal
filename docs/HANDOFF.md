@@ -1,5 +1,13 @@
 # Misdeal — next session
 
+## Resume checkpoint — 6.9b (2026-12-07)
+
+- Continue on remote `art/battery-role-concepts`, draft PR #163; read this entry and [6.9 evidence](COMBAT_DIVERSITY_6_9.md) before changing code. 6.9 exact replay gate locally passed, tactical screen rejected. Main remains 46; #162 independently held.
+- Next: test healthy Knight guard-only vs spacing/short hold without a healthy guard; use all frozen 6.9 cases and independent predeclared natural holdout selected by mounted roles/HP before outcomes. No forcing offers/HP, no new downs, no weakening exact replay, preserve selected A roles and B lane/art and isolated factor 1.35.
+- Recheck new exact CI and preserve all prior receipts. Production RNG migration, native/player review and separate registration/live-deck release gates are still distinct; do not merge.
+
+**Combat Diversity 6.9 — exact RNG checkpoint and role-aware Battery screening (2026-12-07, PR #163):** [implementation and evidence](COMBAT_DIVERSITY_6_9.md). Legacy extra Knight idle draw proved first divergence at 77/57; isolated QA PCG campaign/reward/combat/cosmetic streams, exact int64 atomic save and cached-table Continue fix. 29010/29016 full mounted resumed/uninterrupted receipt exact, 38/40 draws; 22/22 RNG guards, F6 91/91, GUT 44/44 (23,514 assertions). 52 terminal + 33 natural probes + 4 resume probes, 3,407 checks, all 13 exact four-way groups (11 eligible, 2 no-offer), 44/44 first wins/reward/Continue. Primary loss default/spread/quick/screen 31.766/28.167/30.275/35.374%; wounded 61.557/22.578/22.578/43.306%, downs 1/0/0/1. Three new individual casualties with screen; gate FAIL, retained rejected engine runs and negative mutations. 6.8/6.7 exact CI green, #162 PR smoke red; new CI pending. No live RNG or campaign promotion, keep both drafts, main 46. Next 6.9b healthy guard-only/spacing policy and independent natural holdout, then distinct live migration/native/registration gates.
+
 ## Resume checkpoint — 6.9 (2026-12-07)
 
 - **Start from the remote** `art/battery-role-concepts` branch, draft PR [#163](https://github.com/zampolit73/Misdeal/pull/163), tested implementation commit `e24b1f1c2acb3b8aa19671e5035c48c37224e30e`. Read `AGENTS.md`, `docs/CONCEPT.md`, `docs/PROJECT_STATE.md`, `docs/ROADMAP.md`, `docs/DECISIONS.md`, and [6.8 evidence](COMBAT_DIVERSITY_6_8.md). Do not restart from the older main implementation.

@@ -75,6 +75,9 @@ func _use_pre_kennels_pool() -> bool:
 func _control_scene_action(_scene: Node, _path: String) -> bool:
 	return false
 
+func _configure_random() -> bool:
+	return true
+
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size()>=1: role=args[0]
@@ -94,6 +97,9 @@ func _run() -> void:
 	load("res://scripts/memory/memory_profile.gd").instance().open_profile("user://memory_glass.json")
 	load("res://scripts/core/wizard_archive.gd").instance().open_profile("user://wizard_archive.json")
 	seed(run_seed)
+	if not _configure_random():
+		quit(2)
+		return
 	_log("begin",{"user_data":OS.get_user_data_dir(),"rules":"Recruit policy prioritizes naturally offered eligible companion encounters, gold rescue if possible; otherwise existing baseline choices. Both use default plans, decline wager, accept Last Deal if offered."})
 	change_scene_to_file("res://scenes/main/main.tscn")
 	while total_frames<500000:

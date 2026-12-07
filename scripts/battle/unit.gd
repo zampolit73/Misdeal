@@ -324,7 +324,7 @@ func _ready() -> void:
 	uses_polished_enemy_art = team == 1 and ANIMATION_LIBRARY.is_polished_enemy_frames(visual_role, sprite_frames)
 	if sprite_frames != null:
 		# Give each miniature its own quiet idle phase: no synchronized snap.
-		frame_time = randf_range(0.0, 0.70)
+		frame_time = get_node("/root/RunState").act1_random.interval("cosmetic","initial_idle:"+visual_role,0.0,0.70)
 		var idle_index: int = int(frame_time * sprite_frames.get_animation_speed("idle")) % sprite_frames.get_frame_count("idle")
 		art_sprite.texture = sprite_frames.get_frame_texture("idle", idle_index)
 	else:
@@ -691,7 +691,7 @@ func start_combat() -> void:
 	_relic_elapsed = 0.0
 	if team != 0 and not is_boss and not show_enemy_name:
 		name_label.visible = false
-	attack_cooldown = randf_range(0.0, 0.25)
+	attack_cooldown = get_node("/root/RunState").act1_random.interval("combat","opening_cooldown:"+visual_role,0.0,0.25)
 	target_refresh_cooldown = 0.0
 	if support_heal_interval > 0.0:
 		support_cooldown = support_heal_interval * 0.65
@@ -1671,7 +1671,7 @@ func _update_frame_animation(delta: float) -> void:
 		if frame_state != desired:
 			frame_state = desired
 			# Stagger new idle loops, not the first few frames of each attack.
-			frame_time = randf_range(0.0, 0.30) if desired == "idle" else 0.0
+			frame_time = get_node("/root/RunState").act1_random.interval("cosmetic","idle_loop:"+visual_role,0.0,0.30) if desired == "idle" else 0.0
 
 	if sprite_frames.get_frame_count(frame_state) == 0:
 		return

@@ -1,0 +1,62 @@
+name: Last Battery 6.9 exact RNG checkpoint and role-aware campaign
+"on":
+  workflow_dispatch:
+  push:
+    branches: [art/battery-role-concepts]
+    paths:
+      - '.github/workflows/battery-campaign-replay.yml'
+      - 'scripts/core/**'
+      - 'scripts/battle/**'
+      - 'scripts/table/**'
+      - 'scripts/reward/**'
+      - 'scripts/event/**'
+      - 'scripts/dev/act1_random_streams_smoke.gd'
+      - 'scripts/dev/act1_control_run.gd'
+      - 'scripts/dev/battery_campaign*.gd'
+      - 'scripts/ci/run_battery_campaign_replay.sh'
+      - 'scripts/ci/verify_battery_campaign*.py'
+      - 'resources/cards/**'
+      - 'resources/encounters/**'
+      - 'resources/units/**'
+      - 'resources/upgrades/**'
+      - 'resources/artifacts/**'
+      - 'docs/qa/combat_diversity_68/cases.txt'
+      - 'docs/qa/combat_diversity_68/wounded_probe_inputs.txt'
+permissions:
+  contents: read
+jobs:
+  checkpoint_and_campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery69"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Exact RNG checkpoint and ordinary isolation
+        run: |
+          set -euo pipefail
+          for prefix in misdeal-control- misdeal-ordinary-; do
+            home=$(mktemp -d "/tmp/${prefix}XXXXXX")
+            XDG_DATA_HOME="$home" timeout 90s "$GODOT" --headless --path . --script res://scripts/dev/act1_random_streams_smoke.gd 2>&1 | tee "$RUNNER_TEMP/battery69/rng-${prefix}.log"
+            rm -rf "$home"
+            grep -q 'ACT1_REPLAY_SMOKE_PASS' "$RUNNER_TEMP/battery69/rng-${prefix}.log"
+            if grep -Eq 'SCRIPT ERROR|Parse Error|^ERROR:' "$RUNNER_TEMP/battery69/rng-${prefix}.log"; then exit 1; fi
+          done
+      - name: Fixed 6.8 inputs and strict 6.9 gate
+        run: bash scripts/ci/run_battery_campaign_replay.sh "$RUNNER_TEMP/battery69"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery-campaign-replay-69
+          path: ${{ runner.temp }}/battery69
+          if-no-files-found: error
+          retention-days: 14
