@@ -75,6 +75,17 @@ func _run() -> void:
 	if directional.size() != 1 or directional[0].id != "diversity44:armory_contact_b" or directional[0].variants.size() != 2:
 		_fail("Directional candidate must have its own route and two formations")
 		return
+	hub.get_node("Search").text = "diversity45"
+	hub.call("_show_group", "БОЙ")
+	await process_frame
+	var arenas: Array = hub.get_visible_entries()
+	if arenas.size() != 3:
+		_fail("Armory arena comparison must retain A/B/C")
+		return
+	for i in range(3):
+		if arenas[i].id != "diversity45:armory_arena_"+["a","b","c"][i] or arenas[i].variants.size() != 2:
+			_fail("Armory arena candidates must have both formations and distinct QA routes")
+			return
 	print("OPT4_QA_HUB_PASS: ", entries.size(), " live F6 routes; all categories, paths and controls valid")
 	hub.queue_free()
 	await process_frame

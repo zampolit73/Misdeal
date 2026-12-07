@@ -1,0 +1,28 @@
+# Combat Diversity 4.5 — Cursed Armory arena A/B/C
+
+2026-12-07 · exact base `20a58be26edf6b19ca5a07d5dd80bcb42e412b3a`. D168 original arena visual review; no selected backdrop or production promotion.
+
+## Playable visual alternatives
+
+F6 → I / БОЙ → search `diversity45`. All three scenes retain the actual selected mechanical B (110°), both layouts, original three B role atlases and 4.4 far/close directional hammer clips. Letters designate only the new visual plates.
+
+- **A — Хранилище лат.** Vaulted armory treasury, timber shield/weapon racks and closed door, amber sconces. Strong dungeon continuity; upright inert armor suits may visually compete with live armored enemies.
+- **B — Проклятая кузница.** Hearth, anvil, rear tool bench, window and armor shelves. **Recommended for review, not selected:** workshop-specific functional objects and asymmetry, visually quieter battle strip and a single warm focal point. Fits the armorer's hammer and the hollow plate identity.
+- **C — Мастерская доспехов.** Repair/fitting hall with high mullioned windows, tool rack, partial armor on stands and locked cabinet. Cool/amber contrast differentiates the hall; repeat window openings slightly busier behind upper HUD.
+
+[Technical comparison](qa/combat_diversity_45/comparison.jpg) uses the actual prepared actors' texture pixels, transforms and facing, no fabricated UI, shaders, shadows or native screenshot claims. Two original layouts per plate. All three have continuous matte stone floor with wall-side landmarks outside the walkable strip. From manual visual review, the deepest scenery ends around y≈335 (A), 310 (B), 345 (C) in a 720px composition, above the minimum combat foot band y380. Human props roughly match the existing sprite scale; no dimensions are inferred from lore. Native readout/sector/occlusion review remains pending.
+
+Original full masters, exact prompts and reference identities/exports: [source receipt](../assets/source_archive/combat_diversity_armory_arena/README.md). Independent 1672×941 generations archived losslessly, 1280×720 lossless RGB runtime plates (full source-to-output crop and hashes recorded). Each scene swaps only the backdrop texture, removes the unrelated Iron Wall living mask/material, and sets local QA labels. No change to `iron_wall` mechanical/audio ID, bounds, actor size, actual stats, damage, warning, animation, formation, enemy roster, rewards, save or campaign. The actual 4.4 temporary Iron Wall scene and 4.2 A/B/C mechanics are retained separately. All candidates are static until visual selection and approved matching living profile.
+
+## Exact natural-battle evidence
+
+Godot 4.7.2 local editor import, headless fixed 60 Hz. [16 real F6 records](qa/combat_diversity_45/cases.json) (temporary control and all three new backgrounds, two layouts, trio packed and trio + Jack spread-assault). **39507/39507**, 16/16 exact mechanical/ordered damage digests and entire 4.4 per-case records; 12 candidate fights match both actual 4.4 historical and same-run base cases. All eight packed prep samples extracted actual actor cells/foot positions/transforms and independently matched texture SHA-256 and transforms across all four plates per layout. Actual prep feet y422.25–501.00, no props/steps below scenery. 79812 caption rectangles/zero body intersections or owner errors; 36 armorer and 56 watchman ordinary contacts and 32 positive sweep losses in the sample. No claim of new gameplay or balance. QA Hub smoke 483 routes; actual headless pointer dispatch (target/name/bar/plan/start/replay/return) 1457/1457. Historical 4.4 controls unchanged.
+
+- New [native comparison workflow](../.github/workflows/armory-arena.yml) runs all 16 headless cases and six native real 1280×720 cases across both layouts. Prep/combat/warning/recovery/result PNGs with SHA manifest, actual logs, 4.2 native mechanical digest and sector verification. CI pending; no local graphical display.
+- Previous 4.3 continuous native six-case workflow [47799513321](https://github.com/zampolit73/Misdeal/actions/runs/47799513321) SUCCESS; prior Court, pointer, matched Armory, Kennels, Kennels motion, natural stereo and mechanics all green; broad smoke superseded/cancelled. Attempt to independently download B videos returned HTTP 503; no normal-speed visual acceptance claimed. 4.4 exact native pointer [47801658238](https://github.com/zampolit73/Misdeal/actions/runs/47801658238), Kennels pair [47801658134](https://github.com/zampolit73/Misdeal/actions/runs/47801658134), Court [47801658361](https://github.com/zampolit73/Misdeal/actions/runs/47801658361), role gallery [47801658221](https://github.com/zampolit73/Misdeal/actions/runs/47801658221) SUCCESS. Directional movie workflow [47801658187](https://github.com/zampolit73/Misdeal/actions/runs/47801658187) still queued at this check.
+- 4.4 full-history rights CI [47801658013](https://github.com/zampolit73/Misdeal/actions/runs/47801658013) DEV 831/831 registered, zero errors; workflow fails only strict release 10 continuing legacy findings. New exact-HEAD DEV delta 12 new relevant paths, 843 registered paths, zero errors, 8 pre-existing warnings; full historical validator unavailable in shallow local checkout. Publication remains blocked/never attempted.
+- Retain accepted Battery/Orchard B, Kennels alternatives, F5/12+XIII, and separate 14.4 lane.
+
+## Next
+
+Owner selects exact visual A/B/C after real F6 comparison. Keep mechanical 110° B regardless of background. Native 4.4 directional motion and 4.5 arena evidence review, then add tightly authored living profile only to selected exact plate if justified, and rerun inherited pressure/balance, slot and save/route gates before campaign integration. No automatic selection or promotion.

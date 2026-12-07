@@ -148,7 +148,7 @@ func _case(route: String, roles: Array, classic: bool, formation: int) -> void:
 			return
 	_check(ui.overview.visible,"actual overview visible")
 	_capture(stem+"_overview")
-	if route.begins_with("diversity34:") or route.begins_with("diversity42:") or route.begins_with("diversity44:"):
+	if route.begins_with("diversity34:") or route.begins_with("diversity42:") or route.begins_with("diversity44:") or route.begins_with("diversity45:"):
 		await _stable_idle_readouts(battle,route)
 		for actor: BattleUnit in battle.units:
 			if actor.team == 1:
@@ -253,6 +253,12 @@ func _run() -> void:
 		["diversity42:armory_original_c",["knight"],false,1],
 		["diversity44:armory_contact_b",["knight","ranger","mage"],false,0],
 		["diversity44:armory_contact_b",["knight"],true,1],
+		["diversity45:armory_arena_a",["knight","ranger","mage"],false,0],
+		["diversity45:armory_arena_a",["knight"],true,1],
+		["diversity45:armory_arena_b",["knight","ranger","mage"],false,0],
+		["diversity45:armory_arena_b",["knight"],true,1],
+		["diversity45:armory_arena_c",["knight","ranger","mage"],false,0],
+		["diversity45:armory_arena_c",["knight"],true,1],
 		["card:graveyard_ambush",["knight"],true,0],
 		["road_battle:act2_closing_market",["knight","ranger","mage"],false,0],
 	]:

@@ -2952,6 +2952,33 @@
         "assets/source_archive/combat_diversity_armory_armorer_contact/export.json": "c2c8f946d8e40060af63b29edf4490438563946726231948b818f72638e99a39",
         "assets/pixel/units/qa_combat_diversity_armory/armorer_b_down.webp.b64": "443e6e89241837f087313646cad4e91a9831ef57dabc3e0ca1b419ac62f6e8db"
       }
+    },
+    {
+      "id": "combat-diversity-45-armory-original-arena-candidates",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and technical packing",
+      "revision": "2026-12-07 Combat Diversity 4.5 three independent original Armory arena backgrounds and technical comparison",
+      "obtained_on": "2026-12-07",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/combat_diversity_armory_arena/README.md",
+      "rights_review": "Original generated plates, exact own project references and prompts, full pixel-identical decoded RGB master files and exact runtime crops registered. Technical comparison from existing original runtime actor textures. DEV provenance only; no external intake, no owner selection or distribution clearance.",
+      "files": {
+        "assets/source_archive/combat_diversity_armory_arena/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/combat_diversity_armory_arena/export.json": "089a7b461a2c7e8482675b914ebd1bde9a3d75c5f0c43dba5c5104e8d68f025f",
+        "assets/source_archive/combat_diversity_armory_arena/a_master.webp": "ae866db94b964629914ab70a0a5643ea6fb5dfb5013b773b28c34618a328026e",
+        "assets/source_archive/combat_diversity_armory_arena/a_prompt.txt": "68384a56d9d46f95aba4cf50fd255770adf56f52227fca812cab5e0a12bf36ef",
+        "assets/pixel/battle/arenas/qa_combat_diversity_armory/a.webp": "53358fa83c5631fd76b5d4257443bb00e36985f53f614b7823e47a2200d2e194",
+        "assets/source_archive/combat_diversity_armory_arena/b_master.webp": "9dab903921867b6dd8fefd33c7beea759e721016a870bb0f6c1ed087cd834748",
+        "assets/source_archive/combat_diversity_armory_arena/b_prompt.txt": "970473af492ddb167917b301b771c6c56593e371754c468bbb7f58e046b93596",
+        "assets/pixel/battle/arenas/qa_combat_diversity_armory/b.webp": "c4b5a0efdb8ffb0f43483297e44c73acd6f68548a33339787d7f2f11888ca3e4",
+        "assets/source_archive/combat_diversity_armory_arena/c_master.webp": "5434592b3a480194387c73c5d7170b5d3cbdca5c5130517b41b4ce694c4c74e8",
+        "assets/source_archive/combat_diversity_armory_arena/c_prompt.txt": "0a7f3d7caa5bd33ffff5edbe2ff71ccea81a2d129a65f23cd68d4d15926f4640",
+        "assets/pixel/battle/arenas/qa_combat_diversity_armory/c.webp": "5a8ab2421da5f87917b478adba788f266ddebfe44df6f5c866c92d5674052050",
+        "docs/qa/combat_diversity_45/comparison.jpg": "ca81b57bd972ccfeda2f37e6fc3c763e61483758a0f18706beadcf60c54292c1"
+      }
     }
   ],
   "release": {

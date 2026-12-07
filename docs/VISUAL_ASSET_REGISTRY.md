@@ -1144,3 +1144,8 @@ User selected B on 2026-12-04: exact `assets/pixel/battle/arenas/qa_art_correcti
 ## Combat Diversity 4.4 — directional Armorer B contact candidate
 
 Four original authored impact/follow-through cels, 640×104 lossless packed WebP base64, separate from canonical armorer B; QA instance-only, selected by screen-space strike direction. [Source receipt](../assets/source_archive/combat_diversity_armory_armorer_contact/README.md), [paired QA](COMBAT_DIVERSITY_4_4.md). Project-origin DEV provenance; no owner animation/arena or release approval.
+
+
+## Combat Diversity 4.5 — Cursed Armory original arena A/B/C
+
+Three independent 1280×720 lossless RGB WebP scene-local alternatives (A vault, B forge, C repair hall) in `assets/pixel/battle/arenas/qa_combat_diversity_armory/`. [Full exact source archive](../assets/source_archive/combat_diversity_armory_arena/README.md), [matched battle evidence](COMBAT_DIVERSITY_4_5.md). F6 art comparison only, no selection or production clearance; original Iron Wall plate preserved.

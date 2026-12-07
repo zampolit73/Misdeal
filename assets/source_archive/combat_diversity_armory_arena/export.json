@@ -1,0 +1,68 @@
+{
+  "a": {
+    "source_png_sha256": "5e478da1e1f9675d148e4d4af5e7454de10d370a05470b8b413636f109ebf6cc",
+    "source_png_bytes": 2045221,
+    "source_size": [
+      1672,
+      941
+    ],
+    "master_rgb_sha256": "164ec42e22b059897d7373f7748f9ad3336d0cca4bb8dc7d406560bc10a7f784",
+    "master_sha256": "ae866db94b964629914ab70a0a5643ea6fb5dfb5013b773b28c34618a328026e",
+    "crop": [
+      4,
+      2,
+      1668,
+      938
+    ],
+    "output_size": [
+      1280,
+      720
+    ],
+    "output_sha256": "53358fa83c5631fd76b5d4257443bb00e36985f53f614b7823e47a2200d2e194",
+    "output_rgb_sha256": "7051538fe7289f04d9b4915b125485bb01eb7129ddead8bce13556556dd7f1dc"
+  },
+  "b": {
+    "source_png_sha256": "968ad50bba122c23e0467b88c917573537808b4797ff4ac904cc1346ba7277f5",
+    "source_png_bytes": 2112190,
+    "source_size": [
+      1672,
+      941
+    ],
+    "master_rgb_sha256": "a53c00f73390c104dc97d636676e6127e2e3c5832de2afbd33a7a5558cea0168",
+    "master_sha256": "9dab903921867b6dd8fefd33c7beea759e721016a870bb0f6c1ed087cd834748",
+    "crop": [
+      4,
+      2,
+      1668,
+      938
+    ],
+    "output_size": [
+      1280,
+      720
+    ],
+    "output_sha256": "c4b5a0efdb8ffb0f43483297e44c73acd6f68548a33339787d7f2f11888ca3e4",
+    "output_rgb_sha256": "c189cd7945bb4df794be2599f3b40e4649937ba186959aa114f762a8e33ef822"
+  },
+  "c": {
+    "source_png_sha256": "f43239fd44f7763d715b38f26a8153c6e6508d62a59995edd657442c8b0062e7",
+    "source_png_bytes": 2112929,
+    "source_size": [
+      1672,
+      941
+    ],
+    "master_rgb_sha256": "030ebd9c1e7045cccb588cc1af5589ab5d05fea80248d93771f8e8e8a3b3df4e",
+    "master_sha256": "5434592b3a480194387c73c5d7170b5d3cbdca5c5130517b41b4ce694c4c74e8",
+    "crop": [
+      4,
+      2,
+      1668,
+      938
+    ],
+    "output_size": [
+      1280,
+      720
+    ],
+    "output_sha256": "5a8ab2421da5f87917b478adba788f266ddebfe44df6f5c866c92d5674052050",
+    "output_rgb_sha256": "d7b39e155f0bd1a535aab8d5e2e8c77d59d8fe9c5f5c999bdfc754052d1b0f33"
+  }
+}
