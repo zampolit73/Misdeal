@@ -1,0 +1,7 @@
+# Combat Diversity 5.4 — Kennels selected card B
+
+Owner approved B: skeletal keeper lifting a chain, two armored bone hounds in the selected courtyard. Recovered the native generated PNG from the prior project session. The exact source SHA, owner-supplied WebP identity and per-channel differences against all three recovered generation candidates identify the original; the selected attachment is a compressed preview, not the master.
+
+Prior project discussion confirms A/B/C were original generated illustrations based on the approved Misdeal role sprites and courtyard B. The exact unretained tool prompt and its full attachment list are **not recovered**; no fabricated prompt or external source is asserted. The project reference family is pinned by verified registry hashes in export.json. Recovered brief: two skeletal hounds and keeper with chain in a dark castle kennel courtyard; no card frame or text. The selected master remains byte-identical to its native source, excluded from Godot import. Only full-image, lossless 448×274 technical export is used in the DS3 slot.
+
+Development provenance and owner visual selection, not an exclusive-copyright or commercial release clearance; the prior strict release gate remains open and the invocation/terms review must be completed before distribution. No F5 changes. The other two generation candidates were matched against the selected image and not imported.

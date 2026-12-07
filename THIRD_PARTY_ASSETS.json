@@ -3037,6 +3037,25 @@
       "files": {
         "shaders/kennels_courtyard_living.gdshader": "4a1e9a683b8818d51f5e198d3c549fa13750d666e8141b53289b9fb224549493"
       }
+    },
+    {
+      "id": "combat-diversity-54-kennels-card-b",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and technical packing",
+      "revision": "2026-12-07 recovered owner-selected original card B native PNG; QA-only DS3 review",
+      "obtained_on": "2026-12-07",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/combat_diversity_kennels_card/README.md",
+      "rights_review": "Exact original project-generated PNG recovered, matched to owner-approved WebP, registered internal reference family and lossless whole-frame export. Prior project discussion confirms own references; verbatim tool prompt/attachment list not recoverable, must be reviewed for commercial clearance. DEV provenance only; no external intake identified or distribution clearance.",
+      "files": {
+        "assets/source_archive/combat_diversity_kennels_card/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/combat_diversity_kennels_card/b_master.png": "e341f2918defc302ff37a3ad508bd5ef48a0d237866f581e839603e485fb7c49",
+        "assets/source_archive/combat_diversity_kennels_card/export.json": "46fabf5de0139a4d66b1b927382b471cc5ac4d4d571c504c48c98ea9997996bb",
+        "assets/pixel/card_unification_v1/qa_kennels/b.webp": "cc9f9bfa552d409580fff0d8e53403f04b201687e0c46b6f421c43c5bfeff0bf"
+      }
     }
   ],
   "release": {

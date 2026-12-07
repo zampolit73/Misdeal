@@ -1,3 +1,7 @@
+## Kennels selected independent card B · Combat Diversity 5.4 (7 December 2026)
+
+Exact original generated PNG recovered and archived; whole-frame lossless 448×274 WebP for the QA-only card. F6 `diversity54` real DS3 card and full reader, no F5 promotion. Registry `combat-diversity-54-kennels-card-b`; exact prompt unavailable, source/provenance family verified for DEV, commercial review open. [Source and evidence](COMBAT_DIVERSITY_5_4.md).
+
 ## Kennels selected living courtyard B · Combat Diversity 5.2 (7 December 2026)
 Original local shader `shaders/kennels_courtyard_living.gdshader`, no new art bytes. Exact approved B source and two traced regions, F6 static/live controls. Registry `combat-diversity-52-kennels-courtyard-living`. [Evidence and acceptance gate](COMBAT_DIVERSITY_5_2.md).
 

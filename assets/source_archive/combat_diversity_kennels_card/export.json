@@ -1,0 +1,83 @@
+{
+  "source_commit": "1b77fd45e3b776a40c3e9d95876259094050d407",
+  "generator": "ChatGPT project image generation, recovered native generated_images PNG from preceding 2026-12-07 project session",
+  "source_png_name": "exec-76d9ae89-fa28-45f3-85df-5fbd13a1fa4f.png",
+  "source_png_sha256": "e341f2918defc302ff37a3ad508bd5ef48a0d237866f581e839603e485fb7c49",
+  "source_size": [
+    1604,
+    981
+  ],
+  "decoded_rgb_sha256": "7b83019b53ce423fe29202850992d17358988f1457af0f2d4c6cbb5dd1c4c75b",
+  "owner_attachment_name": "image(20261207-144145).webp",
+  "owner_attachment_sha256": "0ee918ed843730e8e67f21af32996bc7014307b679e71e40a6c9d22568c65194",
+  "attachment_mean_absolute_rgb_difference": [
+    2.52989785983563,
+    1.6212965293189046,
+    2.7036619714729486
+  ],
+  "reference_family_evidence": "Prior project chat reports candidates A/B/C created directly from approved role sprites and B courtyard. Exact tool prompt/attachment list not recovered; these registered project reference family hashes are context, not a purported exact generation call.",
+  "project_reference_family": [
+    {
+      "path": "assets/source_archive/combat_diversity_kennels_roles/abc_concepts.webp",
+      "sha256": "651b66a2708822f40fc01dd28e37d5e97bdf216222c41c44eb27275385acd24b"
+    },
+    {
+      "path": "assets/pixel/battle/arenas/qa_combat_diversity_kennels/b.webp",
+      "sha256": "1577a566b93a46172f80be1579149f91dc4eb7bb82a5a0caf9208f2c6b279533"
+    },
+    {
+      "path": "assets/pixel/units/qa_combat_diversity_kennels/hound_b.webp.b64",
+      "sha256": "022bcf97628db7b06b4bbcdbbc9607a73e9d774bf48128142f5fee516bd52a5b"
+    },
+    {
+      "path": "assets/pixel/units/qa_combat_diversity_kennels/handler_b.webp.b64",
+      "sha256": "e2cd1010f0110d7886c0e18a1a90b75b5f01f60f30c447a4b512967b15375949"
+    }
+  ],
+  "owner_selected": "B, 2026-12-07",
+  "master": "assets/source_archive/combat_diversity_kennels_card/b_master.png",
+  "master_sha256": "e341f2918defc302ff37a3ad508bd5ef48a0d237866f581e839603e485fb7c49",
+  "crop_box": [
+    0,
+    0,
+    1604,
+    981
+  ],
+  "runtime": "assets/pixel/card_unification_v1/qa_kennels/b.webp",
+  "runtime_sha256": "cc9f9bfa552d409580fff0d8e53403f04b201687e0c46b6f421c43c5bfeff0bf",
+  "runtime_size": [
+    448,
+    274
+  ],
+  "decoded_runtime_sha256": "4cc4ca2412dd7c51f89813050113cf309eb1c77257c6dde8e9da24134a4ecd43",
+  "technical_export": "Whole source, no redraw or crop; Lanczos 448x274, lossless RGB WebP.",
+  "candidate_match_evidence": [
+    {
+      "generated_png": "exec-76d9ae89-fa28-45f3-85df-5fbd13a1fa4f.png",
+      "sha256": "e341f2918defc302ff37a3ad508bd5ef48a0d237866f581e839603e485fb7c49",
+      "mean_abs_rgb_difference_vs_owner_preview": [
+        2.52989785983563,
+        1.6212965293189046,
+        2.7036619714729486
+      ]
+    },
+    {
+      "generated_png": "exec-c2044eb9-1809-447d-9b2e-cc3496bdf533.png",
+      "sha256": "8afe511706cdf3b1262bba671f85d605bc9ce0045bf8e8b0c17f4d4336569bc5",
+      "mean_abs_rgb_difference_vs_owner_preview": [
+        25.78648562081036,
+        17.51078089689131,
+        14.181035052531769
+      ]
+    },
+    {
+      "generated_png": "exec-e5137271-fb04-4ca8-9ed5-973f725c50ad.png",
+      "sha256": "19fbd6793daaaccd0dddffb6ee40269a7c0f63310d3b96433e0aed039c861b77",
+      "mean_abs_rgb_difference_vs_owner_preview": [
+        26.776047267153217,
+        18.16569750445497,
+        15.06135400540443
+      ]
+    }
+  ]
+}

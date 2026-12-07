@@ -357,6 +357,12 @@ static func entries() -> Array[Dictionary]:
 		"variant_label":"Расстановка врага (QA):","variants":[{"label":"Первый пёс сверху","value":0},{"label":"Первый пёс снизу","value":1}],
 		"desc":"Утверждённый фон B, лёгкое движение ткани и мерцание фонаря. Пол, враги, рывки и все боевые правила неизменны. Статический B — diversity50. F9 — повтор, F10 — хаб."})
 	used[kennels_living] = true
+	var kennels_card_gallery := "res://scenes/dev/kennels_card_gallery.tscn"
+	rows.append({"id":"diversity54:kennels_card_art","act":"I","group":"КАРТЫ",
+		"title":"КАРАУЛЬНАЯ ПСАРНЯ · B УТВЕРЖДЕНО · ИЛЛЮСТРАЦИЯ",
+		"scene":kennels_card_gallery,"prep":"","isolated":true,"search":"diversity54 kennels card art",
+		"desc":"Утверждённая B в реальной рамке DS3, ЛКМ/ПКМ открывает полный текст. Без изменения колоды, боя или сохранений."})
+	used[kennels_card_gallery] = true
 	# Kennels: exact same roster, sequential fixed-path contact pilot.
 	for spec in [["a","A · обычные атаки"],["b","B · поочерёдные броски"]]:
 		var path := "res://scenes/dev/combat_diversity_kennels_" + str(spec[0]) + ".tscn"
