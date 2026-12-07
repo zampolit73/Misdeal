@@ -1,3 +1,7 @@
+## Cursed Armory three original roles · Combat Diversity 4.2 (7 December 2026)
+
+Owner-selected B atlas family now in three isolated real F6 A/B/C mechanics scenes (two layouts), using existing registered assets without source or export changes. Exact matched per-instance mechanical evidence, new native actual combat review pending. [Implementation/evidence](COMBAT_DIVERSITY_4_2.md). Temporary Iron Wall only; no production/arena/animation acceptance.
+
 ## Cursed Armory watchman B · Combat Diversity 4.1 (7 December 2026)
 
 Original skeletal watchman, owner-selected family B, 25 independent poses, pixel-exact RGBA master and 960×520 padded 160×104 atlas; near-hand curved sword and bronze wide-brim helmet. [Source/prompt/packing](../assets/source_archive/combat_diversity_armory_watchman/README.md); registry `combat-diversity-41-armory-watchman-b-candidate`. F6 gallery only. Three B roles now total 75 poses; actual combat, native motion and owner animation approval open.

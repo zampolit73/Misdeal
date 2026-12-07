@@ -1,6 +1,8 @@
 extends Node2D
 ## Isolated F6 experiment: a replacement attack (not a bonus AoE). A and B
 ## have identical UnitData and only differ by the following behaviour.
+signal sweep_resolving
+signal sweep_damage(victim: BattleUnit, amount: float)
 const WAIT := 0
 const WARN := 1
 const RECOVER := 2
@@ -102,6 +104,7 @@ func advance(delta: float) -> void:
 			impact_remaining = maxf(0.0, IMPACT_SECONDS - overshoot)
 			source.damage_taken_multiplier = prior_damage_taken * RECOVERY_VULNERABILITY
 			resolves += 1
+			sweep_resolving.emit()
 			_resolve()
 			if running and remaining <= 0.0:
 				_end_recovery()
@@ -174,6 +177,7 @@ func _resolve() -> void:
 		damage_dealt += loss
 		sweep_hits_by_role[actor.visual_role] = int(sweep_hits_by_role.get(actor.visual_role,0)) + 1
 		sweep_damage_by_role[actor.visual_role] = float(sweep_damage_by_role.get(actor.visual_role,0.0)) + loss
+		sweep_damage.emit(actor, loss)
 
 func _end_recovery() -> void:
 	_release()

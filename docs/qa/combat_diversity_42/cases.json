@@ -1,0 +1,4348 @@
+{
+  "base_revision": "0ce9899bf6a08fc5e1a3a8808eaa34e6a0d260b0",
+  "source": "Actual local Godot 4.7.2 fixed 60 Hz DIVERSITY42_CASE records with exact per-tick motion and ordered damage digests. The result refers to the original battle integration and audit delivered in this change, not the base revision alone.",
+  "seed": 713,
+  "result": {
+    "caption_body_intersections": 0,
+    "caption_owner_errors": 0,
+    "caption_rects": 426462,
+    "caption_samples": 63417,
+    "cases": 216,
+    "checks": 284508,
+    "exact_pairs": 108,
+    "failures": 0,
+    "motion_samples": 126618,
+    "native_frames": 0,
+    "ordinary_contacts": {
+      "bone_bailiff": 250,
+      "bone_thrall": 377,
+      "crypt_guard": 125
+    },
+    "pairs": 108,
+    "sweep_contacts": 108,
+    "sweep_damage_contacts": 118,
+    "warning_samples": 8126
+  },
+  "cases": [
+    {
+      "candidate": "a",
+      "event_count": 22,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "83bb772c4d63f5df1d569a8586da80e4fd72f182a8ee5944350807b0f1b242bb",
+      "motion_sha256": "4e5584322f11a8ad5f69ca5a9cb5a4523ecf6f42649cf82a96c8ef81a7d9f77e",
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.58333333333339,
+      "sweep_damage": 0.0,
+      "ticks": 623,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 22,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "83bb772c4d63f5df1d569a8586da80e4fd72f182a8ee5944350807b0f1b242bb",
+      "motion_sha256": "4e5584322f11a8ad5f69ca5a9cb5a4523ecf6f42649cf82a96c8ef81a7d9f77e",
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.58333333333339,
+      "sweep_damage": 0.0,
+      "ticks": 623,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 17,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "ec5dfec248ec7b6ca085edada17108a955799557bb9efbb7f996e64913cd38e1",
+      "motion_sha256": "f6306105311d195b4d135141808f082330d1725924a77abb01d04ed80c80979c",
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.63333333333334,
+      "sweep_damage": 30.24,
+      "ticks": 566,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 17,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "ec5dfec248ec7b6ca085edada17108a955799557bb9efbb7f996e64913cd38e1",
+      "motion_sha256": "f6306105311d195b4d135141808f082330d1725924a77abb01d04ed80c80979c",
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.63333333333334,
+      "sweep_damage": 30.24,
+      "ticks": 566,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 17,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "ec5dfec248ec7b6ca085edada17108a955799557bb9efbb7f996e64913cd38e1",
+      "motion_sha256": "f714f586b1d5ef7f18194fd0de559a95acc3201dc2f5021703fafa1a19163678",
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.63333333333334,
+      "sweep_damage": 30.24,
+      "ticks": 566,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 17,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "ec5dfec248ec7b6ca085edada17108a955799557bb9efbb7f996e64913cd38e1",
+      "motion_sha256": "f714f586b1d5ef7f18194fd0de559a95acc3201dc2f5021703fafa1a19163678",
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.63333333333334,
+      "sweep_damage": 30.24,
+      "ticks": 566,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 22,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "83bb772c4d63f5df1d569a8586da80e4fd72f182a8ee5944350807b0f1b242bb",
+      "motion_sha256": "4e5584322f11a8ad5f69ca5a9cb5a4523ecf6f42649cf82a96c8ef81a7d9f77e",
+      "party": [
+        "knight"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.58333333333339,
+      "sweep_damage": 0.0,
+      "ticks": 623,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 22,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "83bb772c4d63f5df1d569a8586da80e4fd72f182a8ee5944350807b0f1b242bb",
+      "motion_sha256": "4e5584322f11a8ad5f69ca5a9cb5a4523ecf6f42649cf82a96c8ef81a7d9f77e",
+      "party": [
+        "knight"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.58333333333339,
+      "sweep_damage": 0.0,
+      "ticks": 623,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 17,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "ec5dfec248ec7b6ca085edada17108a955799557bb9efbb7f996e64913cd38e1",
+      "motion_sha256": "f6306105311d195b4d135141808f082330d1725924a77abb01d04ed80c80979c",
+      "party": [
+        "knight"
+      ],
+      "policy": "screened",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.63333333333334,
+      "sweep_damage": 30.24,
+      "ticks": 566,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 17,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "ec5dfec248ec7b6ca085edada17108a955799557bb9efbb7f996e64913cd38e1",
+      "motion_sha256": "f6306105311d195b4d135141808f082330d1725924a77abb01d04ed80c80979c",
+      "party": [
+        "knight"
+      ],
+      "policy": "screened",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.63333333333334,
+      "sweep_damage": 30.24,
+      "ticks": 566,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 17,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "ec5dfec248ec7b6ca085edada17108a955799557bb9efbb7f996e64913cd38e1",
+      "motion_sha256": "f714f586b1d5ef7f18194fd0de559a95acc3201dc2f5021703fafa1a19163678",
+      "party": [
+        "knight"
+      ],
+      "policy": "screened",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.63333333333334,
+      "sweep_damage": 30.24,
+      "ticks": 566,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 17,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "ec5dfec248ec7b6ca085edada17108a955799557bb9efbb7f996e64913cd38e1",
+      "motion_sha256": "f714f586b1d5ef7f18194fd0de559a95acc3201dc2f5021703fafa1a19163678",
+      "party": [
+        "knight"
+      ],
+      "policy": "screened",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.63333333333334,
+      "sweep_damage": 30.24,
+      "ticks": 566,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 22,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "83bb772c4d63f5df1d569a8586da80e4fd72f182a8ee5944350807b0f1b242bb",
+      "motion_sha256": "4e5584322f11a8ad5f69ca5a9cb5a4523ecf6f42649cf82a96c8ef81a7d9f77e",
+      "party": [
+        "knight"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.58333333333339,
+      "sweep_damage": 0.0,
+      "ticks": 623,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 22,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "83bb772c4d63f5df1d569a8586da80e4fd72f182a8ee5944350807b0f1b242bb",
+      "motion_sha256": "4e5584322f11a8ad5f69ca5a9cb5a4523ecf6f42649cf82a96c8ef81a7d9f77e",
+      "party": [
+        "knight"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.58333333333339,
+      "sweep_damage": 0.0,
+      "ticks": 623,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 17,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "ec5dfec248ec7b6ca085edada17108a955799557bb9efbb7f996e64913cd38e1",
+      "motion_sha256": "f6306105311d195b4d135141808f082330d1725924a77abb01d04ed80c80979c",
+      "party": [
+        "knight"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.63333333333334,
+      "sweep_damage": 30.24,
+      "ticks": 566,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 17,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "ec5dfec248ec7b6ca085edada17108a955799557bb9efbb7f996e64913cd38e1",
+      "motion_sha256": "f6306105311d195b4d135141808f082330d1725924a77abb01d04ed80c80979c",
+      "party": [
+        "knight"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.63333333333334,
+      "sweep_damage": 30.24,
+      "ticks": 566,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 17,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "ec5dfec248ec7b6ca085edada17108a955799557bb9efbb7f996e64913cd38e1",
+      "motion_sha256": "f714f586b1d5ef7f18194fd0de559a95acc3201dc2f5021703fafa1a19163678",
+      "party": [
+        "knight"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.63333333333334,
+      "sweep_damage": 30.24,
+      "ticks": 566,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 17,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "ec5dfec248ec7b6ca085edada17108a955799557bb9efbb7f996e64913cd38e1",
+      "motion_sha256": "f714f586b1d5ef7f18194fd0de559a95acc3201dc2f5021703fafa1a19163678",
+      "party": [
+        "knight"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.63333333333334,
+      "sweep_damage": 30.24,
+      "ticks": 566,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 22,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "11f5f71ae0eb4c9a37f40cabce98c5282c37bc879683d44ce2aa270a632fc8ab",
+      "motion_sha256": "cbed6b5420dd592914e4674ca04119731a627fbc8bc10959cd3e73b32f6c6cd7",
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.70000000000006,
+      "sweep_damage": 0.0,
+      "ticks": 630,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 22,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "11f5f71ae0eb4c9a37f40cabce98c5282c37bc879683d44ce2aa270a632fc8ab",
+      "motion_sha256": "cbed6b5420dd592914e4674ca04119731a627fbc8bc10959cd3e73b32f6c6cd7",
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.70000000000006,
+      "sweep_damage": 0.0,
+      "ticks": 630,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 17,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "04c037b4da285a43d6efe4776d1fa076006b25fe9ab11126491d2866ad648c6d",
+      "motion_sha256": "06417fbba4369d5984f165f79908dc1a294be89332d619ba31611d0c9bbd4f31",
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.73333333333335,
+      "sweep_damage": 30.24,
+      "ticks": 572,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 17,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "04c037b4da285a43d6efe4776d1fa076006b25fe9ab11126491d2866ad648c6d",
+      "motion_sha256": "06417fbba4369d5984f165f79908dc1a294be89332d619ba31611d0c9bbd4f31",
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.73333333333335,
+      "sweep_damage": 30.24,
+      "ticks": 572,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 17,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "04c037b4da285a43d6efe4776d1fa076006b25fe9ab11126491d2866ad648c6d",
+      "motion_sha256": "df00b834155cc0600c8a22341d9426be04508f7555d866c3b592a4889ceaa1a4",
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.73333333333335,
+      "sweep_damage": 30.24,
+      "ticks": 572,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 17,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "04c037b4da285a43d6efe4776d1fa076006b25fe9ab11126491d2866ad648c6d",
+      "motion_sha256": "df00b834155cc0600c8a22341d9426be04508f7555d866c3b592a4889ceaa1a4",
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.73333333333335,
+      "sweep_damage": 30.24,
+      "ticks": 572,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 22,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "11f5f71ae0eb4c9a37f40cabce98c5282c37bc879683d44ce2aa270a632fc8ab",
+      "motion_sha256": "cbed6b5420dd592914e4674ca04119731a627fbc8bc10959cd3e73b32f6c6cd7",
+      "party": [
+        "knight"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.70000000000006,
+      "sweep_damage": 0.0,
+      "ticks": 630,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 22,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "11f5f71ae0eb4c9a37f40cabce98c5282c37bc879683d44ce2aa270a632fc8ab",
+      "motion_sha256": "cbed6b5420dd592914e4674ca04119731a627fbc8bc10959cd3e73b32f6c6cd7",
+      "party": [
+        "knight"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.70000000000006,
+      "sweep_damage": 0.0,
+      "ticks": 630,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 17,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "04c037b4da285a43d6efe4776d1fa076006b25fe9ab11126491d2866ad648c6d",
+      "motion_sha256": "06417fbba4369d5984f165f79908dc1a294be89332d619ba31611d0c9bbd4f31",
+      "party": [
+        "knight"
+      ],
+      "policy": "screened",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.73333333333335,
+      "sweep_damage": 30.24,
+      "ticks": 572,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 17,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "04c037b4da285a43d6efe4776d1fa076006b25fe9ab11126491d2866ad648c6d",
+      "motion_sha256": "06417fbba4369d5984f165f79908dc1a294be89332d619ba31611d0c9bbd4f31",
+      "party": [
+        "knight"
+      ],
+      "policy": "screened",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.73333333333335,
+      "sweep_damage": 30.24,
+      "ticks": 572,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 17,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "04c037b4da285a43d6efe4776d1fa076006b25fe9ab11126491d2866ad648c6d",
+      "motion_sha256": "df00b834155cc0600c8a22341d9426be04508f7555d866c3b592a4889ceaa1a4",
+      "party": [
+        "knight"
+      ],
+      "policy": "screened",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.73333333333335,
+      "sweep_damage": 30.24,
+      "ticks": 572,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 17,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "04c037b4da285a43d6efe4776d1fa076006b25fe9ab11126491d2866ad648c6d",
+      "motion_sha256": "df00b834155cc0600c8a22341d9426be04508f7555d866c3b592a4889ceaa1a4",
+      "party": [
+        "knight"
+      ],
+      "policy": "screened",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.73333333333335,
+      "sweep_damage": 30.24,
+      "ticks": 572,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 22,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "11f5f71ae0eb4c9a37f40cabce98c5282c37bc879683d44ce2aa270a632fc8ab",
+      "motion_sha256": "cbed6b5420dd592914e4674ca04119731a627fbc8bc10959cd3e73b32f6c6cd7",
+      "party": [
+        "knight"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.70000000000006,
+      "sweep_damage": 0.0,
+      "ticks": 630,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 22,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "11f5f71ae0eb4c9a37f40cabce98c5282c37bc879683d44ce2aa270a632fc8ab",
+      "motion_sha256": "cbed6b5420dd592914e4674ca04119731a627fbc8bc10959cd3e73b32f6c6cd7",
+      "party": [
+        "knight"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.70000000000006,
+      "sweep_damage": 0.0,
+      "ticks": 630,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 17,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "04c037b4da285a43d6efe4776d1fa076006b25fe9ab11126491d2866ad648c6d",
+      "motion_sha256": "06417fbba4369d5984f165f79908dc1a294be89332d619ba31611d0c9bbd4f31",
+      "party": [
+        "knight"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.73333333333335,
+      "sweep_damage": 30.24,
+      "ticks": 572,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 17,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "04c037b4da285a43d6efe4776d1fa076006b25fe9ab11126491d2866ad648c6d",
+      "motion_sha256": "06417fbba4369d5984f165f79908dc1a294be89332d619ba31611d0c9bbd4f31",
+      "party": [
+        "knight"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.73333333333335,
+      "sweep_damage": 30.24,
+      "ticks": 572,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 17,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "04c037b4da285a43d6efe4776d1fa076006b25fe9ab11126491d2866ad648c6d",
+      "motion_sha256": "df00b834155cc0600c8a22341d9426be04508f7555d866c3b592a4889ceaa1a4",
+      "party": [
+        "knight"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.73333333333335,
+      "sweep_damage": 30.24,
+      "ticks": 572,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 17,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "04c037b4da285a43d6efe4776d1fa076006b25fe9ab11126491d2866ad648c6d",
+      "motion_sha256": "df00b834155cc0600c8a22341d9426be04508f7555d866c3b592a4889ceaa1a4",
+      "party": [
+        "knight"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 85.5,
+      "resolves": 1,
+      "seconds": 8.73333333333335,
+      "sweep_damage": 30.24,
+      "ticks": 572,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 19,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "21169e43b00be19a8c1d24fa957428f241f6202c56fa3448562ef6e154528c15",
+      "motion_sha256": "aaec04875202ddc518665100edcf4dd847c8bf03bbbd4281224deb8b262054f8",
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 8.45,
+      "sweep_damage": 0.0,
+      "ticks": 555,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 19,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "21169e43b00be19a8c1d24fa957428f241f6202c56fa3448562ef6e154528c15",
+      "motion_sha256": "aaec04875202ddc518665100edcf4dd847c8bf03bbbd4281224deb8b262054f8",
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 8.45,
+      "sweep_damage": 0.0,
+      "ticks": 555,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 18,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "6453b27c1a0cd749f36948a955a0c5d84aec86127ab9fa269e2af117f81a00a2",
+      "motion_sha256": "bc2def663e7325840e657994601789ba462aedd19826a7d24770ef6ce8f1c70d",
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "recovery_damage": 69.9,
+      "resolves": 1,
+      "seconds": 8.34999999999999,
+      "sweep_damage": 30.24,
+      "ticks": 549,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 18,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "6453b27c1a0cd749f36948a955a0c5d84aec86127ab9fa269e2af117f81a00a2",
+      "motion_sha256": "bc2def663e7325840e657994601789ba462aedd19826a7d24770ef6ce8f1c70d",
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "recovery_damage": 69.9,
+      "resolves": 1,
+      "seconds": 8.34999999999999,
+      "sweep_damage": 30.24,
+      "ticks": 549,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 18,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "6453b27c1a0cd749f36948a955a0c5d84aec86127ab9fa269e2af117f81a00a2",
+      "motion_sha256": "f36d56c5afb82bc8af79192561d3260beb493ebbd90454af90d179a5cbd7afb7",
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "recovery_damage": 69.9,
+      "resolves": 1,
+      "seconds": 8.34999999999999,
+      "sweep_damage": 30.24,
+      "ticks": 549,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 18,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "6453b27c1a0cd749f36948a955a0c5d84aec86127ab9fa269e2af117f81a00a2",
+      "motion_sha256": "f36d56c5afb82bc8af79192561d3260beb493ebbd90454af90d179a5cbd7afb7",
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "recovery_damage": 69.9,
+      "resolves": 1,
+      "seconds": 8.34999999999999,
+      "sweep_damage": 30.24,
+      "ticks": 549,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 16,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "60cf683bc997974a64c9c8662dcc133a4bb4071b580d880be8a2cef63fee76fb",
+      "motion_sha256": "4f4eb0e560375496602968a8fb22fbe004e9a644bf80f76dd4312e66e2c9d11e",
+      "party": [
+        "ranger"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 11.7166666666668,
+      "sweep_damage": 0.0,
+      "ticks": 751,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 16,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "60cf683bc997974a64c9c8662dcc133a4bb4071b580d880be8a2cef63fee76fb",
+      "motion_sha256": "4f4eb0e560375496602968a8fb22fbe004e9a644bf80f76dd4312e66e2c9d11e",
+      "party": [
+        "ranger"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 11.7166666666668,
+      "sweep_damage": 0.0,
+      "ticks": 751,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 14,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "ccfb40ff1eaf23392a18943255f3c69593c50f9fe2b955a0b051bc27acb76380",
+      "motion_sha256": "a9bee337c9b41fcd419a76a76d594f81efd28a30fc78b265902dc84c3fbf1a82",
+      "party": [
+        "ranger"
+      ],
+      "policy": "screened",
+      "recovery_damage": 69.9,
+      "resolves": 1,
+      "seconds": 11.5666666666668,
+      "sweep_damage": 30.24,
+      "ticks": 742,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 14,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "ccfb40ff1eaf23392a18943255f3c69593c50f9fe2b955a0b051bc27acb76380",
+      "motion_sha256": "a9bee337c9b41fcd419a76a76d594f81efd28a30fc78b265902dc84c3fbf1a82",
+      "party": [
+        "ranger"
+      ],
+      "policy": "screened",
+      "recovery_damage": 69.9,
+      "resolves": 1,
+      "seconds": 11.5666666666668,
+      "sweep_damage": 30.24,
+      "ticks": 742,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 14,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "ccfb40ff1eaf23392a18943255f3c69593c50f9fe2b955a0b051bc27acb76380",
+      "motion_sha256": "03cd015d789e6044c8ec15328293721f2a7c3b1faec6e8cf4fcd5b172f734672",
+      "party": [
+        "ranger"
+      ],
+      "policy": "screened",
+      "recovery_damage": 69.9,
+      "resolves": 1,
+      "seconds": 11.5666666666668,
+      "sweep_damage": 30.24,
+      "ticks": 742,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 14,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "ccfb40ff1eaf23392a18943255f3c69593c50f9fe2b955a0b051bc27acb76380",
+      "motion_sha256": "03cd015d789e6044c8ec15328293721f2a7c3b1faec6e8cf4fcd5b172f734672",
+      "party": [
+        "ranger"
+      ],
+      "policy": "screened",
+      "recovery_damage": 69.9,
+      "resolves": 1,
+      "seconds": 11.5666666666668,
+      "sweep_damage": 30.24,
+      "ticks": 742,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 19,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "6bf64b2e377cb972a9389552f7f5512cd145742ad9fb9cb3d535d86fde7964e5",
+      "motion_sha256": "1157060c1874725dc70f6ee9a7bcef4d35f4ee84c28bb509d4701ee5377071db",
+      "party": [
+        "ranger"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.7333333333334,
+      "sweep_damage": 0.0,
+      "ticks": 632,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 19,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "6bf64b2e377cb972a9389552f7f5512cd145742ad9fb9cb3d535d86fde7964e5",
+      "motion_sha256": "1157060c1874725dc70f6ee9a7bcef4d35f4ee84c28bb509d4701ee5377071db",
+      "party": [
+        "ranger"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.7333333333334,
+      "sweep_damage": 0.0,
+      "ticks": 632,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 19,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "a60fbedd680595bf497561ebf491e9573b40d019a24055f948022e50359034b6",
+      "motion_sha256": "84da8da1dd9cb58981587c9369f811b5394df944ac408e3be91ff31a645d735e",
+      "party": [
+        "ranger"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 43.3,
+      "resolves": 1,
+      "seconds": 9.68333333333339,
+      "sweep_damage": 30.24,
+      "ticks": 629,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 19,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "a60fbedd680595bf497561ebf491e9573b40d019a24055f948022e50359034b6",
+      "motion_sha256": "84da8da1dd9cb58981587c9369f811b5394df944ac408e3be91ff31a645d735e",
+      "party": [
+        "ranger"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 43.3,
+      "resolves": 1,
+      "seconds": 9.68333333333339,
+      "sweep_damage": 30.24,
+      "ticks": 629,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 19,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "a60fbedd680595bf497561ebf491e9573b40d019a24055f948022e50359034b6",
+      "motion_sha256": "d2fd09ca208576f652ccc5957d0dd38803ac0851420622d7ade14de1057e32bc",
+      "party": [
+        "ranger"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 43.3,
+      "resolves": 1,
+      "seconds": 9.68333333333339,
+      "sweep_damage": 30.24,
+      "ticks": 629,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 19,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "a60fbedd680595bf497561ebf491e9573b40d019a24055f948022e50359034b6",
+      "motion_sha256": "d2fd09ca208576f652ccc5957d0dd38803ac0851420622d7ade14de1057e32bc",
+      "party": [
+        "ranger"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 43.3,
+      "resolves": 1,
+      "seconds": 9.68333333333339,
+      "sweep_damage": 30.24,
+      "ticks": 629,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 18,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "de0cd12f38135746dfd5d877783ec3687165abc1a70648ba66013aa7b57de459",
+      "motion_sha256": "78c892ca7e1e68516be5e51b10c0416cf94c9800b2571aa54f14b4dd4ce11c18",
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 8.51666666666667,
+      "sweep_damage": 0.0,
+      "ticks": 559,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 18,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "de0cd12f38135746dfd5d877783ec3687165abc1a70648ba66013aa7b57de459",
+      "motion_sha256": "78c892ca7e1e68516be5e51b10c0416cf94c9800b2571aa54f14b4dd4ce11c18",
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 8.51666666666667,
+      "sweep_damage": 0.0,
+      "ticks": 559,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 17,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "e79445650921f1bc13c7315da51d6a8ebf5f9a52fba410a76ddcfc8c5aa4a904",
+      "motion_sha256": "a68d4de6ef43ad8106180a46279c38c2bba01cf0528eb8daad74373d8a6141ae",
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "recovery_damage": 43.3,
+      "resolves": 1,
+      "seconds": 8.41666666666666,
+      "sweep_damage": 30.24,
+      "ticks": 553,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 17,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "e79445650921f1bc13c7315da51d6a8ebf5f9a52fba410a76ddcfc8c5aa4a904",
+      "motion_sha256": "a68d4de6ef43ad8106180a46279c38c2bba01cf0528eb8daad74373d8a6141ae",
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "recovery_damage": 43.3,
+      "resolves": 1,
+      "seconds": 8.41666666666666,
+      "sweep_damage": 30.24,
+      "ticks": 553,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 17,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "e79445650921f1bc13c7315da51d6a8ebf5f9a52fba410a76ddcfc8c5aa4a904",
+      "motion_sha256": "cd8364b797e023790b0a7cdec56c5ff8d32b3f1adfbf8d5f9e39b7a4454432cb",
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "recovery_damage": 43.3,
+      "resolves": 1,
+      "seconds": 8.41666666666666,
+      "sweep_damage": 30.24,
+      "ticks": 553,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 17,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "e79445650921f1bc13c7315da51d6a8ebf5f9a52fba410a76ddcfc8c5aa4a904",
+      "motion_sha256": "cd8364b797e023790b0a7cdec56c5ff8d32b3f1adfbf8d5f9e39b7a4454432cb",
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "recovery_damage": 43.3,
+      "resolves": 1,
+      "seconds": 8.41666666666666,
+      "sweep_damage": 30.24,
+      "ticks": 553,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 19,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "9059af02dd6e6d19e8f524a40e79d55d08292be00d6726b2294167b6c9458df1",
+      "motion_sha256": "83691e748e52c0e33e2737ff8ec967fef506822fa09bd191c453888934163fb9",
+      "party": [
+        "ranger"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 12.1166666666668,
+      "sweep_damage": 0.0,
+      "ticks": 775,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 19,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "9059af02dd6e6d19e8f524a40e79d55d08292be00d6726b2294167b6c9458df1",
+      "motion_sha256": "83691e748e52c0e33e2737ff8ec967fef506822fa09bd191c453888934163fb9",
+      "party": [
+        "ranger"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 12.1166666666668,
+      "sweep_damage": 0.0,
+      "ticks": 775,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 18,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "a3a5a2fe8d13468b60c2323b50f2fddffa16aafced24677aadca328bbd402a2f",
+      "motion_sha256": "8c758ed76f994ca4eebd2e7629177c8c4d6cb9229253fafc17372a954fdc7d3e",
+      "party": [
+        "ranger"
+      ],
+      "policy": "screened",
+      "recovery_damage": 69.9,
+      "resolves": 1,
+      "seconds": 12.0166666666668,
+      "sweep_damage": 30.24,
+      "ticks": 769,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 18,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "a3a5a2fe8d13468b60c2323b50f2fddffa16aafced24677aadca328bbd402a2f",
+      "motion_sha256": "8c758ed76f994ca4eebd2e7629177c8c4d6cb9229253fafc17372a954fdc7d3e",
+      "party": [
+        "ranger"
+      ],
+      "policy": "screened",
+      "recovery_damage": 69.9,
+      "resolves": 1,
+      "seconds": 12.0166666666668,
+      "sweep_damage": 30.24,
+      "ticks": 769,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 18,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "a3a5a2fe8d13468b60c2323b50f2fddffa16aafced24677aadca328bbd402a2f",
+      "motion_sha256": "0603f474c230a0a5251a07df0264f0dfbfc19944c2c0bbc9f1c91e7f0a7545cb",
+      "party": [
+        "ranger"
+      ],
+      "policy": "screened",
+      "recovery_damage": 69.9,
+      "resolves": 1,
+      "seconds": 12.0166666666668,
+      "sweep_damage": 30.24,
+      "ticks": 769,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 18,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "a3a5a2fe8d13468b60c2323b50f2fddffa16aafced24677aadca328bbd402a2f",
+      "motion_sha256": "0603f474c230a0a5251a07df0264f0dfbfc19944c2c0bbc9f1c91e7f0a7545cb",
+      "party": [
+        "ranger"
+      ],
+      "policy": "screened",
+      "recovery_damage": 69.9,
+      "resolves": 1,
+      "seconds": 12.0166666666668,
+      "sweep_damage": 30.24,
+      "ticks": 769,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 19,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "a8f1f503080ecc208a5a15ee159e6e26248c17a918e9d674252b52ccaf32d833",
+      "motion_sha256": "63276ccca02ee47c18472bbd68cbc8bafc6240b7700ade6b2d514efc3e3eee30",
+      "party": [
+        "ranger"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.93333333333341,
+      "sweep_damage": 0.0,
+      "ticks": 644,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 19,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "a8f1f503080ecc208a5a15ee159e6e26248c17a918e9d674252b52ccaf32d833",
+      "motion_sha256": "63276ccca02ee47c18472bbd68cbc8bafc6240b7700ade6b2d514efc3e3eee30",
+      "party": [
+        "ranger"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.93333333333341,
+      "sweep_damage": 0.0,
+      "ticks": 644,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 18,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "a06c6f0304643d55d02200e8d991132aa4ba8b62180694e7ea0856ce455e196b",
+      "motion_sha256": "086f2f75d6edf8f094b9d26622651657de2cc846705ed474b5a5f5342420f6b7",
+      "party": [
+        "ranger"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 43.3,
+      "resolves": 1,
+      "seconds": 9.8333333333334,
+      "sweep_damage": 30.24,
+      "ticks": 638,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 18,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "a06c6f0304643d55d02200e8d991132aa4ba8b62180694e7ea0856ce455e196b",
+      "motion_sha256": "086f2f75d6edf8f094b9d26622651657de2cc846705ed474b5a5f5342420f6b7",
+      "party": [
+        "ranger"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 43.3,
+      "resolves": 1,
+      "seconds": 9.8333333333334,
+      "sweep_damage": 30.24,
+      "ticks": 638,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 18,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "a06c6f0304643d55d02200e8d991132aa4ba8b62180694e7ea0856ce455e196b",
+      "motion_sha256": "cdc377d7a02812becdaab9ab25946d448d50ff2b61062a20355071508d44ffa0",
+      "party": [
+        "ranger"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 43.3,
+      "resolves": 1,
+      "seconds": 9.8333333333334,
+      "sweep_damage": 30.24,
+      "ticks": 638,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 18,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "a06c6f0304643d55d02200e8d991132aa4ba8b62180694e7ea0856ce455e196b",
+      "motion_sha256": "cdc377d7a02812becdaab9ab25946d448d50ff2b61062a20355071508d44ffa0",
+      "party": [
+        "ranger"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 43.3,
+      "resolves": 1,
+      "seconds": 9.8333333333334,
+      "sweep_damage": 30.24,
+      "ticks": 638,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 12,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "072b32b6ba8cc6aadaf9a9fa0fc474fd1e6abc19bcf219c594e868f2341e0628",
+      "motion_sha256": "9345945d7674875c610ddd54adeaf754a997695af9b8b2e80cc6eef14f20a372",
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 5.93333333333332,
+      "sweep_damage": 0.0,
+      "ticks": 404,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 12,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "072b32b6ba8cc6aadaf9a9fa0fc474fd1e6abc19bcf219c594e868f2341e0628",
+      "motion_sha256": "9345945d7674875c610ddd54adeaf754a997695af9b8b2e80cc6eef14f20a372",
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 5.93333333333332,
+      "sweep_damage": 0.0,
+      "ticks": 404,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 11,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "3c40b552ed7ea975d31ec4beec2bc11f69443949091667e7ec8dfb0a2682f76e",
+      "motion_sha256": "24613eb520a806ab4c73b72cf2d8773cf95547e0a98b118781878ea4f04eaa53",
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 85.1,
+      "resolves": 1,
+      "seconds": 5.83333333333332,
+      "sweep_damage": 30.24,
+      "ticks": 398,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 11,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "3c40b552ed7ea975d31ec4beec2bc11f69443949091667e7ec8dfb0a2682f76e",
+      "motion_sha256": "24613eb520a806ab4c73b72cf2d8773cf95547e0a98b118781878ea4f04eaa53",
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 85.1,
+      "resolves": 1,
+      "seconds": 5.83333333333332,
+      "sweep_damage": 30.24,
+      "ticks": 398,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 11,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "3c40b552ed7ea975d31ec4beec2bc11f69443949091667e7ec8dfb0a2682f76e",
+      "motion_sha256": "7f5f3ba13cd6fe0599369f787b9c59130e8a131bd2ce501df6c975e3feca7ef2",
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 85.1,
+      "resolves": 1,
+      "seconds": 5.83333333333332,
+      "sweep_damage": 30.24,
+      "ticks": 398,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 11,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "3c40b552ed7ea975d31ec4beec2bc11f69443949091667e7ec8dfb0a2682f76e",
+      "motion_sha256": "7f5f3ba13cd6fe0599369f787b9c59130e8a131bd2ce501df6c975e3feca7ef2",
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 85.1,
+      "resolves": 1,
+      "seconds": 5.83333333333332,
+      "sweep_damage": 30.24,
+      "ticks": 398,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 11,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "2d147ec4ef938824d83c6f625925d42f6133bed40c46ab0394ca90e234681ce4",
+      "motion_sha256": "237f4a58aa1e260899e26717df5e3076fe4ab41b13c9654fde57d8eb9e180c28",
+      "party": [
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 10.0166666666667,
+      "sweep_damage": 0.0,
+      "ticks": 649,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 11,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "2d147ec4ef938824d83c6f625925d42f6133bed40c46ab0394ca90e234681ce4",
+      "motion_sha256": "237f4a58aa1e260899e26717df5e3076fe4ab41b13c9654fde57d8eb9e180c28",
+      "party": [
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 10.0166666666667,
+      "sweep_damage": 0.0,
+      "ticks": 649,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 10,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "c56e7c8491d54f56a03ccc0d95dfd20fbe8dd1b40e09a2277ad67d8e2d2ef8ad",
+      "motion_sha256": "73803a1e1cf6826822617d25ce77d04ff5c410b82f7b4ec37dc0a3b5dcc10781",
+      "party": [
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 57.0,
+      "resolves": 1,
+      "seconds": 9.91666666666674,
+      "sweep_damage": 30.24,
+      "ticks": 643,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 10,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "c56e7c8491d54f56a03ccc0d95dfd20fbe8dd1b40e09a2277ad67d8e2d2ef8ad",
+      "motion_sha256": "73803a1e1cf6826822617d25ce77d04ff5c410b82f7b4ec37dc0a3b5dcc10781",
+      "party": [
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 57.0,
+      "resolves": 1,
+      "seconds": 9.91666666666674,
+      "sweep_damage": 30.24,
+      "ticks": 643,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 10,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "c56e7c8491d54f56a03ccc0d95dfd20fbe8dd1b40e09a2277ad67d8e2d2ef8ad",
+      "motion_sha256": "af8d8eb5e001e156ae348c8fd5ce40c80ce2755f1dbdadd2b5ac20e7f2335425",
+      "party": [
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 57.0,
+      "resolves": 1,
+      "seconds": 9.91666666666674,
+      "sweep_damage": 30.24,
+      "ticks": 643,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 10,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "c56e7c8491d54f56a03ccc0d95dfd20fbe8dd1b40e09a2277ad67d8e2d2ef8ad",
+      "motion_sha256": "af8d8eb5e001e156ae348c8fd5ce40c80ce2755f1dbdadd2b5ac20e7f2335425",
+      "party": [
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 57.0,
+      "resolves": 1,
+      "seconds": 9.91666666666674,
+      "sweep_damage": 30.24,
+      "ticks": 643,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 12,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "6da266558fcedfc3f7ffb13a034b36e5bdb7699125416eb96806f602b235d998",
+      "motion_sha256": "d475dc6b580d00166d0c11ab303531d56a5672e9cb1a453cab8b73e6662ba748",
+      "party": [
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 7.79999999999998,
+      "sweep_damage": 0.0,
+      "ticks": 516,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 12,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "6da266558fcedfc3f7ffb13a034b36e5bdb7699125416eb96806f602b235d998",
+      "motion_sha256": "d475dc6b580d00166d0c11ab303531d56a5672e9cb1a453cab8b73e6662ba748",
+      "party": [
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 7.79999999999998,
+      "sweep_damage": 0.0,
+      "ticks": 516,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 11,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "70027c441d36a86ce21b1a42f6e893356071aea9dea4f8c811f286baedef6bc6",
+      "motion_sha256": "1b84f161b1603697640ed8042d072b0f2b78fe96730a56df8fc577e81cf03046",
+      "party": [
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 39.5,
+      "resolves": 1,
+      "seconds": 7.69999999999998,
+      "sweep_damage": 30.24,
+      "ticks": 510,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 11,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "70027c441d36a86ce21b1a42f6e893356071aea9dea4f8c811f286baedef6bc6",
+      "motion_sha256": "1b84f161b1603697640ed8042d072b0f2b78fe96730a56df8fc577e81cf03046",
+      "party": [
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 39.5,
+      "resolves": 1,
+      "seconds": 7.69999999999998,
+      "sweep_damage": 30.24,
+      "ticks": 510,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 11,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "70027c441d36a86ce21b1a42f6e893356071aea9dea4f8c811f286baedef6bc6",
+      "motion_sha256": "713f19603e467c94195133a9e71cf2b6bed09d5d99113e49968b18a3f7aad4bd",
+      "party": [
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 39.5,
+      "resolves": 1,
+      "seconds": 7.69999999999998,
+      "sweep_damage": 30.24,
+      "ticks": 510,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 11,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "70027c441d36a86ce21b1a42f6e893356071aea9dea4f8c811f286baedef6bc6",
+      "motion_sha256": "713f19603e467c94195133a9e71cf2b6bed09d5d99113e49968b18a3f7aad4bd",
+      "party": [
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 39.5,
+      "resolves": 1,
+      "seconds": 7.69999999999998,
+      "sweep_damage": 30.24,
+      "ticks": 510,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 11,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "39aa84ba719feaee0e93e171e910f5f9f10a7829d3c6d9091f89574cc4577df0",
+      "motion_sha256": "a84245174df07900357271372ca806c8ee52e4b442315456b56b501f23bb74f9",
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 4.93333333333332,
+      "sweep_damage": 0.0,
+      "ticks": 344,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 11,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "39aa84ba719feaee0e93e171e910f5f9f10a7829d3c6d9091f89574cc4577df0",
+      "motion_sha256": "a84245174df07900357271372ca806c8ee52e4b442315456b56b501f23bb74f9",
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 4.93333333333332,
+      "sweep_damage": 0.0,
+      "ticks": 344,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 10,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "907d2629f3db7c89387c6928d615495003925745f7e5d5ca191928252ce1de88",
+      "motion_sha256": "072e43e94888b4080e183d8d2afc41acac80e5f887765e99fd0ee2523cb6d064",
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 39.5,
+      "resolves": 1,
+      "seconds": 4.83333333333332,
+      "sweep_damage": 30.24,
+      "ticks": 338,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 10,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "907d2629f3db7c89387c6928d615495003925745f7e5d5ca191928252ce1de88",
+      "motion_sha256": "072e43e94888b4080e183d8d2afc41acac80e5f887765e99fd0ee2523cb6d064",
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 39.5,
+      "resolves": 1,
+      "seconds": 4.83333333333332,
+      "sweep_damage": 30.24,
+      "ticks": 338,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 10,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "907d2629f3db7c89387c6928d615495003925745f7e5d5ca191928252ce1de88",
+      "motion_sha256": "332bd14886e0e82c24f2277ea867469c3c611962ee5ca42df470cbce081693f8",
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 39.5,
+      "resolves": 1,
+      "seconds": 4.83333333333332,
+      "sweep_damage": 30.24,
+      "ticks": 338,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 10,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "907d2629f3db7c89387c6928d615495003925745f7e5d5ca191928252ce1de88",
+      "motion_sha256": "332bd14886e0e82c24f2277ea867469c3c611962ee5ca42df470cbce081693f8",
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 39.5,
+      "resolves": 1,
+      "seconds": 4.83333333333332,
+      "sweep_damage": 30.24,
+      "ticks": 338,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 12,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "7867489b24dc034383a5eef1ac12f6e5408486aa975fb74601f0d510321f9952",
+      "motion_sha256": "4efcbfdc82c202aa9a7de0af836f04d7ce4f17e3bdafc12aaf36f9c571f8d001",
+      "party": [
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.91666666666674,
+      "sweep_damage": 0.0,
+      "ticks": 643,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 12,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "7867489b24dc034383a5eef1ac12f6e5408486aa975fb74601f0d510321f9952",
+      "motion_sha256": "4efcbfdc82c202aa9a7de0af836f04d7ce4f17e3bdafc12aaf36f9c571f8d001",
+      "party": [
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.91666666666674,
+      "sweep_damage": 0.0,
+      "ticks": 643,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 11,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "8682f11030b85a0b6df925846d006bc050a2435a88ce3df3a14212bc9b15649b",
+      "motion_sha256": "c7c5219e02e617b8aed6ea3e00a7998f9bfe2eb5d69dc72423b13ad72cde47aa",
+      "party": [
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 85.1,
+      "resolves": 1,
+      "seconds": 9.81666666666673,
+      "sweep_damage": 30.24,
+      "ticks": 637,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 11,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "8682f11030b85a0b6df925846d006bc050a2435a88ce3df3a14212bc9b15649b",
+      "motion_sha256": "c7c5219e02e617b8aed6ea3e00a7998f9bfe2eb5d69dc72423b13ad72cde47aa",
+      "party": [
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 85.1,
+      "resolves": 1,
+      "seconds": 9.81666666666673,
+      "sweep_damage": 30.24,
+      "ticks": 637,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 11,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "8682f11030b85a0b6df925846d006bc050a2435a88ce3df3a14212bc9b15649b",
+      "motion_sha256": "4046682da1009e3ad9894e4a152160ab0be966aa9d053ed9934e18583e008e9f",
+      "party": [
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 85.1,
+      "resolves": 1,
+      "seconds": 9.81666666666673,
+      "sweep_damage": 30.24,
+      "ticks": 637,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 11,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "8682f11030b85a0b6df925846d006bc050a2435a88ce3df3a14212bc9b15649b",
+      "motion_sha256": "4046682da1009e3ad9894e4a152160ab0be966aa9d053ed9934e18583e008e9f",
+      "party": [
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 85.1,
+      "resolves": 1,
+      "seconds": 9.81666666666673,
+      "sweep_damage": 30.24,
+      "ticks": 637,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 11,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "57b828eba59766a5532c6d4367554c9914ea13277f915029d59664ee9e879625",
+      "motion_sha256": "8628bbfa328885d6ca2fb7f472acf9f5452d4d3259490678d4a9d65a082b79cf",
+      "party": [
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 6.81666666666665,
+      "sweep_damage": 0.0,
+      "ticks": 457,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 11,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "57b828eba59766a5532c6d4367554c9914ea13277f915029d59664ee9e879625",
+      "motion_sha256": "8628bbfa328885d6ca2fb7f472acf9f5452d4d3259490678d4a9d65a082b79cf",
+      "party": [
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 6.81666666666665,
+      "sweep_damage": 0.0,
+      "ticks": 457,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 10,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "7be429d71643d8c28a74543db1ac9b807c3d240333e12f430b2c3deec4c86429",
+      "motion_sha256": "8bcba60eba4526ed30ddd0c74a988be954f6456e095959ca9525ce99d24c5719",
+      "party": [
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 85.1,
+      "resolves": 1,
+      "seconds": 6.71666666666665,
+      "sweep_damage": 30.24,
+      "ticks": 451,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 10,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "7be429d71643d8c28a74543db1ac9b807c3d240333e12f430b2c3deec4c86429",
+      "motion_sha256": "8bcba60eba4526ed30ddd0c74a988be954f6456e095959ca9525ce99d24c5719",
+      "party": [
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 85.1,
+      "resolves": 1,
+      "seconds": 6.71666666666665,
+      "sweep_damage": 30.24,
+      "ticks": 451,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 10,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "7be429d71643d8c28a74543db1ac9b807c3d240333e12f430b2c3deec4c86429",
+      "motion_sha256": "63bd241eb9e0b963777300b75062b7dca03bce643de9021e761f9d06498ded00",
+      "party": [
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 85.1,
+      "resolves": 1,
+      "seconds": 6.71666666666665,
+      "sweep_damage": 30.24,
+      "ticks": 451,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 10,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "7be429d71643d8c28a74543db1ac9b807c3d240333e12f430b2c3deec4c86429",
+      "motion_sha256": "63bd241eb9e0b963777300b75062b7dca03bce643de9021e761f9d06498ded00",
+      "party": [
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 85.1,
+      "resolves": 1,
+      "seconds": 6.71666666666665,
+      "sweep_damage": 30.24,
+      "ticks": 451,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 22,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "357ec1097504a43805965e18824a91af42fbc3c6641c127aef43d67de20c86f5",
+      "motion_sha256": "40de9be259bd479cb40c4b3e54c7394e506c3cabc4e60be0501d632f90508d2c",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 6.66666666666665,
+      "sweep_damage": 0.0,
+      "ticks": 448,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 22,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "357ec1097504a43805965e18824a91af42fbc3c6641c127aef43d67de20c86f5",
+      "motion_sha256": "40de9be259bd479cb40c4b3e54c7394e506c3cabc4e60be0501d632f90508d2c",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 6.66666666666665,
+      "sweep_damage": 0.0,
+      "ticks": 448,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 18,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "b27f6465eea7a11909a01c731281db1ccd196898c55d8f9516c8b79f20fe9b15",
+      "motion_sha256": "0dd36bf2fb1974b7a722767a30330073ec560ae7c43c558ce474d356c4f95374",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 108.75,
+      "resolves": 1,
+      "seconds": 6.33333333333332,
+      "sweep_damage": 34.02,
+      "ticks": 428,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 18,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "b27f6465eea7a11909a01c731281db1ccd196898c55d8f9516c8b79f20fe9b15",
+      "motion_sha256": "0dd36bf2fb1974b7a722767a30330073ec560ae7c43c558ce474d356c4f95374",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 108.75,
+      "resolves": 1,
+      "seconds": 6.33333333333332,
+      "sweep_damage": 34.02,
+      "ticks": 428,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 18,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "b27f6465eea7a11909a01c731281db1ccd196898c55d8f9516c8b79f20fe9b15",
+      "motion_sha256": "59cb811f45146435e92a86eacdd3612f681070358a54d91c8c4fc26084632585",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 108.75,
+      "resolves": 1,
+      "seconds": 6.33333333333332,
+      "sweep_damage": 34.02,
+      "ticks": 428,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 18,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "b27f6465eea7a11909a01c731281db1ccd196898c55d8f9516c8b79f20fe9b15",
+      "motion_sha256": "59cb811f45146435e92a86eacdd3612f681070358a54d91c8c4fc26084632585",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 108.75,
+      "resolves": 1,
+      "seconds": 6.33333333333332,
+      "sweep_damage": 34.02,
+      "ticks": 428,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 32,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "7b4bb633aa4012a84f3d204b7de10b160b37cdfe166778b3ad14e0693fa0cbd0",
+      "motion_sha256": "683a51194da89ba1ba34d4f1e4c46b72b314220959d150bd1881a18acfeb04bf",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 12.1000000000002,
+      "sweep_damage": 0.0,
+      "ticks": 774,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 32,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "7b4bb633aa4012a84f3d204b7de10b160b37cdfe166778b3ad14e0693fa0cbd0",
+      "motion_sha256": "683a51194da89ba1ba34d4f1e4c46b72b314220959d150bd1881a18acfeb04bf",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 12.1000000000002,
+      "sweep_damage": 0.0,
+      "ticks": 774,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 27,
+      "formation": 0,
+      "hits": 3,
+      "ledger_sha256": "358d6ac46ae1fa9b5c67e6b40b6ad8dddb29dac9398370165a91958fbb0ff558",
+      "motion_sha256": "6f8448bf1ab4c490098d403f6f9075912bb6953f6c94e1656dd4e0cbe88332ad",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 119.5,
+      "resolves": 3,
+      "seconds": 12.0666666666668,
+      "sweep_damage": 102.06,
+      "ticks": 772,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 27,
+      "formation": 0,
+      "hits": 3,
+      "ledger_sha256": "358d6ac46ae1fa9b5c67e6b40b6ad8dddb29dac9398370165a91958fbb0ff558",
+      "motion_sha256": "6f8448bf1ab4c490098d403f6f9075912bb6953f6c94e1656dd4e0cbe88332ad",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 119.5,
+      "resolves": 3,
+      "seconds": 12.0666666666668,
+      "sweep_damage": 102.06,
+      "ticks": 772,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 27,
+      "formation": 0,
+      "hits": 3,
+      "ledger_sha256": "358d6ac46ae1fa9b5c67e6b40b6ad8dddb29dac9398370165a91958fbb0ff558",
+      "motion_sha256": "983ae9a69bb1598222abc25f4023ac14592ac6ca7509386b81731455bf1f5f34",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 119.5,
+      "resolves": 3,
+      "seconds": 12.0666666666668,
+      "sweep_damage": 102.06,
+      "ticks": 772,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 27,
+      "formation": 0,
+      "hits": 3,
+      "ledger_sha256": "358d6ac46ae1fa9b5c67e6b40b6ad8dddb29dac9398370165a91958fbb0ff558",
+      "motion_sha256": "983ae9a69bb1598222abc25f4023ac14592ac6ca7509386b81731455bf1f5f34",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 119.5,
+      "resolves": 3,
+      "seconds": 12.0666666666668,
+      "sweep_damage": 102.06,
+      "ticks": 772,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 27,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "0a58ca62d61375671ecd3a205e964b7c5fce0e77aeffc04271b1f16812a1d617",
+      "motion_sha256": "5029e947bc56dde03f7f1580b319cd692122d05aab98835b557c6e974ee9be23",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.35000000000004,
+      "sweep_damage": 0.0,
+      "ticks": 609,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 27,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "0a58ca62d61375671ecd3a205e964b7c5fce0e77aeffc04271b1f16812a1d617",
+      "motion_sha256": "5029e947bc56dde03f7f1580b319cd692122d05aab98835b557c6e974ee9be23",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.35000000000004,
+      "sweep_damage": 0.0,
+      "ticks": 609,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 23,
+      "formation": 0,
+      "hits": 2,
+      "ledger_sha256": "0acc590935c42a5b577aa4741271fba7adbc444458b3a8a7db1c9606fa8139e1",
+      "motion_sha256": "5d27350a8982ef3b332b88a5fab8e8ad351cf898d81d57b02f405614518cb6b5",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 141.375,
+      "resolves": 2,
+      "seconds": 9.20000000000004,
+      "sweep_damage": 68.04,
+      "ticks": 600,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 23,
+      "formation": 0,
+      "hits": 2,
+      "ledger_sha256": "0acc590935c42a5b577aa4741271fba7adbc444458b3a8a7db1c9606fa8139e1",
+      "motion_sha256": "5d27350a8982ef3b332b88a5fab8e8ad351cf898d81d57b02f405614518cb6b5",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 141.375,
+      "resolves": 2,
+      "seconds": 9.20000000000004,
+      "sweep_damage": 68.04,
+      "ticks": 600,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 23,
+      "formation": 0,
+      "hits": 2,
+      "ledger_sha256": "0acc590935c42a5b577aa4741271fba7adbc444458b3a8a7db1c9606fa8139e1",
+      "motion_sha256": "68cc2dcb0d03d9f605e7165a6a47f4458369e81ca1b6dd2ba0a7e195c19a4430",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 141.375,
+      "resolves": 2,
+      "seconds": 9.20000000000004,
+      "sweep_damage": 68.04,
+      "ticks": 600,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 23,
+      "formation": 0,
+      "hits": 2,
+      "ledger_sha256": "0acc590935c42a5b577aa4741271fba7adbc444458b3a8a7db1c9606fa8139e1",
+      "motion_sha256": "68cc2dcb0d03d9f605e7165a6a47f4458369e81ca1b6dd2ba0a7e195c19a4430",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 141.375,
+      "resolves": 2,
+      "seconds": 9.20000000000004,
+      "sweep_damage": 68.04,
+      "ticks": 600,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 21,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "bb11e00498f3161248d94a9b979055897305c4c1ce92ca93984ec57361dc48f7",
+      "motion_sha256": "c43e46ef651540c790e2473578eb6ed13116575b4abf2739eb11973b6230659c",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 6.69999999999998,
+      "sweep_damage": 0.0,
+      "ticks": 450,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 21,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "bb11e00498f3161248d94a9b979055897305c4c1ce92ca93984ec57361dc48f7",
+      "motion_sha256": "c43e46ef651540c790e2473578eb6ed13116575b4abf2739eb11973b6230659c",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 6.69999999999998,
+      "sweep_damage": 0.0,
+      "ticks": 450,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 18,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "07885cdd7c31590982bee55817045cdb584b2963a0448145e3ffb91f22dd21b2",
+      "motion_sha256": "975decf0b57dd146bf335fbc7baf8fdbeb88fcead1b247f6cbd6966b968e826d",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 108.75,
+      "resolves": 1,
+      "seconds": 5.49999999999999,
+      "sweep_damage": 34.02,
+      "ticks": 378,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 18,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "07885cdd7c31590982bee55817045cdb584b2963a0448145e3ffb91f22dd21b2",
+      "motion_sha256": "975decf0b57dd146bf335fbc7baf8fdbeb88fcead1b247f6cbd6966b968e826d",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 108.75,
+      "resolves": 1,
+      "seconds": 5.49999999999999,
+      "sweep_damage": 34.02,
+      "ticks": 378,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 18,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "07885cdd7c31590982bee55817045cdb584b2963a0448145e3ffb91f22dd21b2",
+      "motion_sha256": "c65c059e90e6bcc114274da742999f357562a07f90af85cdaf203f10c70242f2",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 108.75,
+      "resolves": 1,
+      "seconds": 5.49999999999999,
+      "sweep_damage": 34.02,
+      "ticks": 378,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 18,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "07885cdd7c31590982bee55817045cdb584b2963a0448145e3ffb91f22dd21b2",
+      "motion_sha256": "c65c059e90e6bcc114274da742999f357562a07f90af85cdaf203f10c70242f2",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 108.75,
+      "resolves": 1,
+      "seconds": 5.49999999999999,
+      "sweep_damage": 34.02,
+      "ticks": 378,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 31,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "b4c2458cb55f2f2768cb48558a63e40adc7ef48aac61c6e2ac855cd69fa8f327",
+      "motion_sha256": "82a92577260e5644a4e76a65213917eef944186fb452f3bcc86cfff5fdf2271b",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 12.2166666666669,
+      "sweep_damage": 0.0,
+      "ticks": 781,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 31,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "b4c2458cb55f2f2768cb48558a63e40adc7ef48aac61c6e2ac855cd69fa8f327",
+      "motion_sha256": "82a92577260e5644a4e76a65213917eef944186fb452f3bcc86cfff5fdf2271b",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 12.2166666666669,
+      "sweep_damage": 0.0,
+      "ticks": 781,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 26,
+      "formation": 1,
+      "hits": 3,
+      "ledger_sha256": "019e6fe4c4d859c813e4a6ba6c83b56233a185614cfba71a42c2aacb39ea4f3e",
+      "motion_sha256": "2e2fea5ed283d66db4c712e5ddc4ffef5162bce706c8c0fbf4accbf1b11b93c1",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 119.5,
+      "resolves": 3,
+      "seconds": 11.4500000000001,
+      "sweep_damage": 102.06,
+      "ticks": 735,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 26,
+      "formation": 1,
+      "hits": 3,
+      "ledger_sha256": "019e6fe4c4d859c813e4a6ba6c83b56233a185614cfba71a42c2aacb39ea4f3e",
+      "motion_sha256": "2e2fea5ed283d66db4c712e5ddc4ffef5162bce706c8c0fbf4accbf1b11b93c1",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 119.5,
+      "resolves": 3,
+      "seconds": 11.4500000000001,
+      "sweep_damage": 102.06,
+      "ticks": 735,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 26,
+      "formation": 1,
+      "hits": 3,
+      "ledger_sha256": "019e6fe4c4d859c813e4a6ba6c83b56233a185614cfba71a42c2aacb39ea4f3e",
+      "motion_sha256": "b12e3ccaa80c37bdabae9d406309bc03ad1cab3127a515bd4b50f87e3caad426",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 119.5,
+      "resolves": 3,
+      "seconds": 11.4500000000001,
+      "sweep_damage": 102.06,
+      "ticks": 735,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 26,
+      "formation": 1,
+      "hits": 3,
+      "ledger_sha256": "019e6fe4c4d859c813e4a6ba6c83b56233a185614cfba71a42c2aacb39ea4f3e",
+      "motion_sha256": "b12e3ccaa80c37bdabae9d406309bc03ad1cab3127a515bd4b50f87e3caad426",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 119.5,
+      "resolves": 3,
+      "seconds": 11.4500000000001,
+      "sweep_damage": 102.06,
+      "ticks": 735,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 25,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "763b9b2acea1e8dd621c789aa3312697e6483a17d17522b60e9a49b9521648be",
+      "motion_sha256": "d8e3902fb3c85af5fbac1c1a791b8b8f2c352552a0d97dee31dcbb8e45cdebf0",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.60000000000006,
+      "sweep_damage": 0.0,
+      "ticks": 624,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 25,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "763b9b2acea1e8dd621c789aa3312697e6483a17d17522b60e9a49b9521648be",
+      "motion_sha256": "d8e3902fb3c85af5fbac1c1a791b8b8f2c352552a0d97dee31dcbb8e45cdebf0",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.60000000000006,
+      "sweep_damage": 0.0,
+      "ticks": 624,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 22,
+      "formation": 1,
+      "hits": 2,
+      "ledger_sha256": "03ac6cfb5faa64017a13e959852af16ec8b00ea78e0d2de433b7915373693093",
+      "motion_sha256": "5586d2b3cd4cf31f499785ed484cefb2aeac88f54761b49cf0d1c7751fdab510",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 141.375,
+      "resolves": 2,
+      "seconds": 9.23333333333337,
+      "sweep_damage": 68.04,
+      "ticks": 602,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 22,
+      "formation": 1,
+      "hits": 2,
+      "ledger_sha256": "03ac6cfb5faa64017a13e959852af16ec8b00ea78e0d2de433b7915373693093",
+      "motion_sha256": "5586d2b3cd4cf31f499785ed484cefb2aeac88f54761b49cf0d1c7751fdab510",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 141.375,
+      "resolves": 2,
+      "seconds": 9.23333333333337,
+      "sweep_damage": 68.04,
+      "ticks": 602,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 22,
+      "formation": 1,
+      "hits": 2,
+      "ledger_sha256": "03ac6cfb5faa64017a13e959852af16ec8b00ea78e0d2de433b7915373693093",
+      "motion_sha256": "0d43fe7e0413dd11534e09bc3bc069d0687621342bf6c63fd8ca28a397d2ffee",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 141.375,
+      "resolves": 2,
+      "seconds": 9.23333333333337,
+      "sweep_damage": 68.04,
+      "ticks": 602,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 22,
+      "formation": 1,
+      "hits": 2,
+      "ledger_sha256": "03ac6cfb5faa64017a13e959852af16ec8b00ea78e0d2de433b7915373693093",
+      "motion_sha256": "0d43fe7e0413dd11534e09bc3bc069d0687621342bf6c63fd8ca28a397d2ffee",
+      "party": [
+        "knight",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 141.375,
+      "resolves": 2,
+      "seconds": 9.23333333333337,
+      "sweep_damage": 68.04,
+      "ticks": 602,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 27,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "7d6e36b39211e839bfb68966b76cd8a7652459c7e0026faa675f56fbd042f652",
+      "motion_sha256": "7e08135db1f5ce8210806e27171858401c919cc24d56ad7e86998d63adec29be",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 6.61666666666665,
+      "sweep_damage": 0.0,
+      "ticks": 445,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 27,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "7d6e36b39211e839bfb68966b76cd8a7652459c7e0026faa675f56fbd042f652",
+      "motion_sha256": "7e08135db1f5ce8210806e27171858401c919cc24d56ad7e86998d63adec29be",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 6.61666666666665,
+      "sweep_damage": 0.0,
+      "ticks": 445,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 24,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "88c6954068b07285284717eae801c6798b693729f2d95b1a26eada54cb4dc99e",
+      "motion_sha256": "e4e8d7dc20a79322a5b75f6ff8b36a403af325ea753b804de5265a7231e80d43",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 105.0,
+      "resolves": 1,
+      "seconds": 6.56666666666665,
+      "sweep_damage": 37.8,
+      "ticks": 442,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 24,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "88c6954068b07285284717eae801c6798b693729f2d95b1a26eada54cb4dc99e",
+      "motion_sha256": "e4e8d7dc20a79322a5b75f6ff8b36a403af325ea753b804de5265a7231e80d43",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 105.0,
+      "resolves": 1,
+      "seconds": 6.56666666666665,
+      "sweep_damage": 37.8,
+      "ticks": 442,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 24,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "88c6954068b07285284717eae801c6798b693729f2d95b1a26eada54cb4dc99e",
+      "motion_sha256": "124bd87409563015a6312e027441a21fbe167b6dbdc0b1a319d36fd73d9982a4",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 105.0,
+      "resolves": 1,
+      "seconds": 6.56666666666665,
+      "sweep_damage": 37.8,
+      "ticks": 442,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 24,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "88c6954068b07285284717eae801c6798b693729f2d95b1a26eada54cb4dc99e",
+      "motion_sha256": "124bd87409563015a6312e027441a21fbe167b6dbdc0b1a319d36fd73d9982a4",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 105.0,
+      "resolves": 1,
+      "seconds": 6.56666666666665,
+      "sweep_damage": 37.8,
+      "ticks": 442,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 35,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "cada63ed017dd92cbb01b7eccdb224fa558890c9cd7b94e77731874ca546ac6d",
+      "motion_sha256": "8e3fc0262e863444e780d50e6a7061cbb508ac94028c8444cdf0b6bfd0a85041",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 12.1333333333335,
+      "sweep_damage": 0.0,
+      "ticks": 776,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 35,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "cada63ed017dd92cbb01b7eccdb224fa558890c9cd7b94e77731874ca546ac6d",
+      "motion_sha256": "8e3fc0262e863444e780d50e6a7061cbb508ac94028c8444cdf0b6bfd0a85041",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 12.1333333333335,
+      "sweep_damage": 0.0,
+      "ticks": 776,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 30,
+      "formation": 0,
+      "hits": 3,
+      "ledger_sha256": "a11acb8464fe365b9f12fb73782eee18e9385d71ca8c8eac26d9d7e79439d5af",
+      "motion_sha256": "dbbc2b5df0abe8f048bf8197a050ceb7d7233c35876c8161f9d1a426e0ac0dc1",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 126.0,
+      "resolves": 3,
+      "seconds": 11.4833333333335,
+      "sweep_damage": 113.4,
+      "ticks": 737,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 30,
+      "formation": 0,
+      "hits": 3,
+      "ledger_sha256": "a11acb8464fe365b9f12fb73782eee18e9385d71ca8c8eac26d9d7e79439d5af",
+      "motion_sha256": "dbbc2b5df0abe8f048bf8197a050ceb7d7233c35876c8161f9d1a426e0ac0dc1",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 126.0,
+      "resolves": 3,
+      "seconds": 11.4833333333335,
+      "sweep_damage": 113.4,
+      "ticks": 737,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 30,
+      "formation": 0,
+      "hits": 3,
+      "ledger_sha256": "a11acb8464fe365b9f12fb73782eee18e9385d71ca8c8eac26d9d7e79439d5af",
+      "motion_sha256": "cc6cf4920415c82a1f36203df0309f465582c0dd3d9e981b85720d552057989c",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 126.0,
+      "resolves": 3,
+      "seconds": 11.4833333333335,
+      "sweep_damage": 113.4,
+      "ticks": 737,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 30,
+      "formation": 0,
+      "hits": 3,
+      "ledger_sha256": "a11acb8464fe365b9f12fb73782eee18e9385d71ca8c8eac26d9d7e79439d5af",
+      "motion_sha256": "cc6cf4920415c82a1f36203df0309f465582c0dd3d9e981b85720d552057989c",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 126.0,
+      "resolves": 3,
+      "seconds": 11.4833333333335,
+      "sweep_damage": 113.4,
+      "ticks": 737,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 32,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "9413e48dd1679cd0c97273783d2789e1689895808c34a6de8fbbc1d41df1eeb0",
+      "motion_sha256": "6e41cd32655d6d0f8fac151a6b65b6be79374148d9143d0cb227d5544ef7a922",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.35000000000004,
+      "sweep_damage": 0.0,
+      "ticks": 609,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 32,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "9413e48dd1679cd0c97273783d2789e1689895808c34a6de8fbbc1d41df1eeb0",
+      "motion_sha256": "6e41cd32655d6d0f8fac151a6b65b6be79374148d9143d0cb227d5544ef7a922",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.35000000000004,
+      "sweep_damage": 0.0,
+      "ticks": 609,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 28,
+      "formation": 0,
+      "hits": 2,
+      "ledger_sha256": "4826d440967f18740f7e46071701db31da3ca4cbf24f527c53c959b37803a6de",
+      "motion_sha256": "605471255d84bcc41b48ff4451ad68a64154460b7b5e80ca40289a298a7023d9",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 155.0,
+      "resolves": 2,
+      "seconds": 9.25000000000004,
+      "sweep_damage": 75.6,
+      "ticks": 603,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 28,
+      "formation": 0,
+      "hits": 2,
+      "ledger_sha256": "4826d440967f18740f7e46071701db31da3ca4cbf24f527c53c959b37803a6de",
+      "motion_sha256": "605471255d84bcc41b48ff4451ad68a64154460b7b5e80ca40289a298a7023d9",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 155.0,
+      "resolves": 2,
+      "seconds": 9.25000000000004,
+      "sweep_damage": 75.6,
+      "ticks": 603,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 28,
+      "formation": 0,
+      "hits": 2,
+      "ledger_sha256": "4826d440967f18740f7e46071701db31da3ca4cbf24f527c53c959b37803a6de",
+      "motion_sha256": "d1be1f87824403ccb94c461b7a68a968c614727de34b2d7e66161573229427d4",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 155.0,
+      "resolves": 2,
+      "seconds": 9.25000000000004,
+      "sweep_damage": 75.6,
+      "ticks": 603,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 28,
+      "formation": 0,
+      "hits": 2,
+      "ledger_sha256": "4826d440967f18740f7e46071701db31da3ca4cbf24f527c53c959b37803a6de",
+      "motion_sha256": "d1be1f87824403ccb94c461b7a68a968c614727de34b2d7e66161573229427d4",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 155.0,
+      "resolves": 2,
+      "seconds": 9.25000000000004,
+      "sweep_damage": 75.6,
+      "ticks": 603,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 25,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "a1f489ce030d8576600477b8e9251f3a6871a87b13141c9240261240ae7288db",
+      "motion_sha256": "1c7eefcc53968efb4cde7d20726f3a43cb32e1e69b22c52570ca226375a5875a",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 6.64999999999998,
+      "sweep_damage": 0.0,
+      "ticks": 447,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 25,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "a1f489ce030d8576600477b8e9251f3a6871a87b13141c9240261240ae7288db",
+      "motion_sha256": "1c7eefcc53968efb4cde7d20726f3a43cb32e1e69b22c52570ca226375a5875a",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 6.64999999999998,
+      "sweep_damage": 0.0,
+      "ticks": 447,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 24,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "13adebbffacf5973ae7956209bdc545d40b208135c193f32a50137837d89bb01",
+      "motion_sha256": "abc2c96492293fa43d89db3806f39fe919c3f54c7df58ced48644ad232cbad30",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 105.0,
+      "resolves": 1,
+      "seconds": 5.98333333333332,
+      "sweep_damage": 37.8,
+      "ticks": 407,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 24,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "13adebbffacf5973ae7956209bdc545d40b208135c193f32a50137837d89bb01",
+      "motion_sha256": "abc2c96492293fa43d89db3806f39fe919c3f54c7df58ced48644ad232cbad30",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 105.0,
+      "resolves": 1,
+      "seconds": 5.98333333333332,
+      "sweep_damage": 37.8,
+      "ticks": 407,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 24,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "13adebbffacf5973ae7956209bdc545d40b208135c193f32a50137837d89bb01",
+      "motion_sha256": "5b55ccbd29b7b95cc5518ac7ff71c628a4f2a0b671d62b8d07f4762be52c371c",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 105.0,
+      "resolves": 1,
+      "seconds": 5.98333333333332,
+      "sweep_damage": 37.8,
+      "ticks": 407,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 24,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "13adebbffacf5973ae7956209bdc545d40b208135c193f32a50137837d89bb01",
+      "motion_sha256": "5b55ccbd29b7b95cc5518ac7ff71c628a4f2a0b671d62b8d07f4762be52c371c",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "packed",
+      "recovery_damage": 105.0,
+      "resolves": 1,
+      "seconds": 5.98333333333332,
+      "sweep_damage": 37.8,
+      "ticks": 407,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 34,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "711c485c89788b86d8a7de6b8aba030354a792b42c83ec8e64a8fbb99fee0245",
+      "motion_sha256": "0cf111c7fb5cf9cadc07b94929a9cc023f31adee7b6fe2a77d8bf2c3941d62c9",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 12.3333333333335,
+      "sweep_damage": 0.0,
+      "ticks": 788,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 34,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "711c485c89788b86d8a7de6b8aba030354a792b42c83ec8e64a8fbb99fee0245",
+      "motion_sha256": "0cf111c7fb5cf9cadc07b94929a9cc023f31adee7b6fe2a77d8bf2c3941d62c9",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 12.3333333333335,
+      "sweep_damage": 0.0,
+      "ticks": 788,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 29,
+      "formation": 1,
+      "hits": 3,
+      "ledger_sha256": "0fa0c77876f72ead878157ddb4b0eb6196f0e853bfb4bce124d05e7ece915adb",
+      "motion_sha256": "09954b7766e1adf4268f71e880b3724c811f02ee907bbc8a38d65b0b72b875d4",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 126.0,
+      "resolves": 3,
+      "seconds": 11.4333333333335,
+      "sweep_damage": 113.4,
+      "ticks": 734,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 29,
+      "formation": 1,
+      "hits": 3,
+      "ledger_sha256": "0fa0c77876f72ead878157ddb4b0eb6196f0e853bfb4bce124d05e7ece915adb",
+      "motion_sha256": "09954b7766e1adf4268f71e880b3724c811f02ee907bbc8a38d65b0b72b875d4",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 126.0,
+      "resolves": 3,
+      "seconds": 11.4333333333335,
+      "sweep_damage": 113.4,
+      "ticks": 734,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 29,
+      "formation": 1,
+      "hits": 3,
+      "ledger_sha256": "0fa0c77876f72ead878157ddb4b0eb6196f0e853bfb4bce124d05e7ece915adb",
+      "motion_sha256": "ddd3ddf573fc871e0d517f37ae5fb907edbcf204350e0ac396ad7ce988b30361",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 126.0,
+      "resolves": 3,
+      "seconds": 11.4333333333335,
+      "sweep_damage": 113.4,
+      "ticks": 734,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 29,
+      "formation": 1,
+      "hits": 3,
+      "ledger_sha256": "0fa0c77876f72ead878157ddb4b0eb6196f0e853bfb4bce124d05e7ece915adb",
+      "motion_sha256": "ddd3ddf573fc871e0d517f37ae5fb907edbcf204350e0ac396ad7ce988b30361",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "screened",
+      "recovery_damage": 126.0,
+      "resolves": 3,
+      "seconds": 11.4333333333335,
+      "sweep_damage": 113.4,
+      "ticks": 734,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 31,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "f52dd0a6c81299cd18e781de4184c09397e347af8d68d67a09f4da9de7d1349b",
+      "motion_sha256": "cb5e31996bccd19490a88e7c9b3206c39a6397b6f8ed3cfdaaa8def80986acea",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.71666666666673,
+      "sweep_damage": 0.0,
+      "ticks": 631,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 31,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "f52dd0a6c81299cd18e781de4184c09397e347af8d68d67a09f4da9de7d1349b",
+      "motion_sha256": "cb5e31996bccd19490a88e7c9b3206c39a6397b6f8ed3cfdaaa8def80986acea",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.71666666666673,
+      "sweep_damage": 0.0,
+      "ticks": 631,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 27,
+      "formation": 1,
+      "hits": 2,
+      "ledger_sha256": "f586b72eaeebfcacbaad4b2b4cf84a1849cf395b800af6c78ff3678452ff4903",
+      "motion_sha256": "8e8263bad787ff7231be5540a5c5e9ee1384a4e91749b741319a1f6f375dd52b",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 155.0,
+      "resolves": 2,
+      "seconds": 8.76666666666668,
+      "sweep_damage": 75.6,
+      "ticks": 574,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 27,
+      "formation": 1,
+      "hits": 2,
+      "ledger_sha256": "f586b72eaeebfcacbaad4b2b4cf84a1849cf395b800af6c78ff3678452ff4903",
+      "motion_sha256": "8e8263bad787ff7231be5540a5c5e9ee1384a4e91749b741319a1f6f375dd52b",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 155.0,
+      "resolves": 2,
+      "seconds": 8.76666666666668,
+      "sweep_damage": 75.6,
+      "ticks": 574,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 27,
+      "formation": 1,
+      "hits": 2,
+      "ledger_sha256": "f586b72eaeebfcacbaad4b2b4cf84a1849cf395b800af6c78ff3678452ff4903",
+      "motion_sha256": "23e414b228edf045ae1cf42190998db07ceda8d825e556b9a62941a0020c56a5",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 155.0,
+      "resolves": 2,
+      "seconds": 8.76666666666668,
+      "sweep_damage": 75.6,
+      "ticks": 574,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 27,
+      "formation": 1,
+      "hits": 2,
+      "ledger_sha256": "f586b72eaeebfcacbaad4b2b4cf84a1849cf395b800af6c78ff3678452ff4903",
+      "motion_sha256": "23e414b228edf045ae1cf42190998db07ceda8d825e556b9a62941a0020c56a5",
+      "party": [
+        "knight",
+        "ranger",
+        "mage"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 155.0,
+      "resolves": 2,
+      "seconds": 8.76666666666668,
+      "sweep_damage": 75.6,
+      "ticks": 574,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 29,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "eb892d842fbff2f3a1335a2fde3d0fb885acd3dc907be425caae0652f82a402a",
+      "motion_sha256": "b2a2c27a8f8becc2f883b16edc52f76eaff009bfbad7e3f4840c289b3cf09bad",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 6.68333333333331,
+      "sweep_damage": 0.0,
+      "ticks": 449,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 29,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "eb892d842fbff2f3a1335a2fde3d0fb885acd3dc907be425caae0652f82a402a",
+      "motion_sha256": "b2a2c27a8f8becc2f883b16edc52f76eaff009bfbad7e3f4840c289b3cf09bad",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 6.68333333333331,
+      "sweep_damage": 0.0,
+      "ticks": 449,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 23,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "6df51eb6bea12b26b38dced449d6bfc1c83778f6439740ddbf99d2faad394e83",
+      "motion_sha256": "d45d49cf86e647f0387122b18c472ad0639365a368e217ed7eb312139bb2e59a",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "packed",
+      "recovery_damage": 131.0,
+      "resolves": 1,
+      "seconds": 6.14999999999998,
+      "sweep_damage": 37.8,
+      "ticks": 417,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 23,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "6df51eb6bea12b26b38dced449d6bfc1c83778f6439740ddbf99d2faad394e83",
+      "motion_sha256": "d45d49cf86e647f0387122b18c472ad0639365a368e217ed7eb312139bb2e59a",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "packed",
+      "recovery_damage": 131.0,
+      "resolves": 1,
+      "seconds": 6.14999999999998,
+      "sweep_damage": 37.8,
+      "ticks": 417,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 23,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "6df51eb6bea12b26b38dced449d6bfc1c83778f6439740ddbf99d2faad394e83",
+      "motion_sha256": "b86774dd016fcee97b1dfd12e7862edbe17b98354e18cc554add7365fd307808",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "packed",
+      "recovery_damage": 131.0,
+      "resolves": 1,
+      "seconds": 6.14999999999998,
+      "sweep_damage": 37.8,
+      "ticks": 417,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 23,
+      "formation": 0,
+      "hits": 1,
+      "ledger_sha256": "6df51eb6bea12b26b38dced449d6bfc1c83778f6439740ddbf99d2faad394e83",
+      "motion_sha256": "b86774dd016fcee97b1dfd12e7862edbe17b98354e18cc554add7365fd307808",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "packed",
+      "recovery_damage": 131.0,
+      "resolves": 1,
+      "seconds": 6.14999999999998,
+      "sweep_damage": 37.8,
+      "ticks": 417,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 44,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "69ee8826a4e22c14ff491e86f41af6759eb7346fce31f7b28320fdb2025986d4",
+      "motion_sha256": "9d6533944d8e3a2af24d77e58cf4308e08772c312685ad722d895adc774b8a1e",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 13.1833333333336,
+      "sweep_damage": 0.0,
+      "ticks": 839,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 44,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "69ee8826a4e22c14ff491e86f41af6759eb7346fce31f7b28320fdb2025986d4",
+      "motion_sha256": "9d6533944d8e3a2af24d77e58cf4308e08772c312685ad722d895adc774b8a1e",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 13.1833333333336,
+      "sweep_damage": 0.0,
+      "ticks": 839,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 33,
+      "formation": 0,
+      "hits": 5,
+      "ledger_sha256": "00e2ca4329c841e809e57ec8ec2101f9ed0ee0fb025b92aa7710503e6054c436",
+      "motion_sha256": "66803b05874afe7ae8db7b36ee974230d591e7738d418a3e49cf28f2d9216742",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "screened",
+      "recovery_damage": 115.5,
+      "resolves": 3,
+      "seconds": 12.6166666666669,
+      "sweep_damage": 158.4,
+      "ticks": 805,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 33,
+      "formation": 0,
+      "hits": 5,
+      "ledger_sha256": "00e2ca4329c841e809e57ec8ec2101f9ed0ee0fb025b92aa7710503e6054c436",
+      "motion_sha256": "66803b05874afe7ae8db7b36ee974230d591e7738d418a3e49cf28f2d9216742",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "screened",
+      "recovery_damage": 115.5,
+      "resolves": 3,
+      "seconds": 12.6166666666669,
+      "sweep_damage": 158.4,
+      "ticks": 805,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 33,
+      "formation": 0,
+      "hits": 4,
+      "ledger_sha256": "9ca403926179cc9b08b9543c918be6184f69b2f57a3b19b72267cee1481ead13",
+      "motion_sha256": "e2fd25df0d7d65f9b53056735f0d04144e67282ad6cc7c59b47675819053489d",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "screened",
+      "recovery_damage": 138.2,
+      "resolves": 3,
+      "seconds": 11.8000000000002,
+      "sweep_damage": 151.2,
+      "ticks": 756,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 33,
+      "formation": 0,
+      "hits": 4,
+      "ledger_sha256": "9ca403926179cc9b08b9543c918be6184f69b2f57a3b19b72267cee1481ead13",
+      "motion_sha256": "e2fd25df0d7d65f9b53056735f0d04144e67282ad6cc7c59b47675819053489d",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "screened",
+      "recovery_damage": 138.2,
+      "resolves": 3,
+      "seconds": 11.8000000000002,
+      "sweep_damage": 151.2,
+      "ticks": 756,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 34,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "0cfeccb9d6aa89816f5bc96d78bfb504e02f0e23896652aa61f545477a14fdef",
+      "motion_sha256": "87f18e27b86e83271507a4ee6c2b5ec66c4040ed0b2147ef8923c3381a60e40b",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.15000000000003,
+      "sweep_damage": 0.0,
+      "ticks": 597,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 34,
+      "formation": 0,
+      "hits": 0,
+      "ledger_sha256": "0cfeccb9d6aa89816f5bc96d78bfb504e02f0e23896652aa61f545477a14fdef",
+      "motion_sha256": "87f18e27b86e83271507a4ee6c2b5ec66c4040ed0b2147ef8923c3381a60e40b",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.15000000000003,
+      "sweep_damage": 0.0,
+      "ticks": 597,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 30,
+      "formation": 0,
+      "hits": 3,
+      "ledger_sha256": "53731c5e7227ed66c024aecdc6697919d88b8f4c8a61057d6db77dadc7426ca0",
+      "motion_sha256": "b24de324f5e1538bf4ee0cf0cd7f548380fab3c3f12e1b06b01ecd637b846520",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 149.0,
+      "resolves": 2,
+      "seconds": 8.63333333333334,
+      "sweep_damage": 113.4,
+      "ticks": 566,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 30,
+      "formation": 0,
+      "hits": 3,
+      "ledger_sha256": "53731c5e7227ed66c024aecdc6697919d88b8f4c8a61057d6db77dadc7426ca0",
+      "motion_sha256": "b24de324f5e1538bf4ee0cf0cd7f548380fab3c3f12e1b06b01ecd637b846520",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 149.0,
+      "resolves": 2,
+      "seconds": 8.63333333333334,
+      "sweep_damage": 113.4,
+      "ticks": 566,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 30,
+      "formation": 0,
+      "hits": 3,
+      "ledger_sha256": "53731c5e7227ed66c024aecdc6697919d88b8f4c8a61057d6db77dadc7426ca0",
+      "motion_sha256": "f77529b8c3e5c01fc61713ac33aa2ea5ed33be4dd2a0d198aa0f59e7d706bbde",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 149.0,
+      "resolves": 2,
+      "seconds": 8.63333333333334,
+      "sweep_damage": 113.4,
+      "ticks": 566,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 30,
+      "formation": 0,
+      "hits": 3,
+      "ledger_sha256": "53731c5e7227ed66c024aecdc6697919d88b8f4c8a61057d6db77dadc7426ca0",
+      "motion_sha256": "f77529b8c3e5c01fc61713ac33aa2ea5ed33be4dd2a0d198aa0f59e7d706bbde",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 149.0,
+      "resolves": 2,
+      "seconds": 8.63333333333334,
+      "sweep_damage": 113.4,
+      "ticks": 566,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 28,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "e8e37fc2cf548ead087c2593550ee35e4ff8f285506230012c7a27e7201bda49",
+      "motion_sha256": "c9a38f3e9ae46c764857d0eb4e3f663a79a3af67580722245e5c1432dd98740c",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 6.78333333333331,
+      "sweep_damage": 0.0,
+      "ticks": 455,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 28,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "e8e37fc2cf548ead087c2593550ee35e4ff8f285506230012c7a27e7201bda49",
+      "motion_sha256": "c9a38f3e9ae46c764857d0eb4e3f663a79a3af67580722245e5c1432dd98740c",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "packed",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 6.78333333333331,
+      "sweep_damage": 0.0,
+      "ticks": 455,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 22,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "4a625bfa9b4957a29afe0068f2088a02cc6d9c0a9ff4fe60e309a67b91be7a79",
+      "motion_sha256": "6ca1e7815741604558aef2b38021f28ea583dac5279d4bec06babe70aab52a7e",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "packed",
+      "recovery_damage": 131.0,
+      "resolves": 1,
+      "seconds": 5.51666666666665,
+      "sweep_damage": 37.8,
+      "ticks": 379,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 22,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "4a625bfa9b4957a29afe0068f2088a02cc6d9c0a9ff4fe60e309a67b91be7a79",
+      "motion_sha256": "6ca1e7815741604558aef2b38021f28ea583dac5279d4bec06babe70aab52a7e",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "packed",
+      "recovery_damage": 131.0,
+      "resolves": 1,
+      "seconds": 5.51666666666665,
+      "sweep_damage": 37.8,
+      "ticks": 379,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 22,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "4a625bfa9b4957a29afe0068f2088a02cc6d9c0a9ff4fe60e309a67b91be7a79",
+      "motion_sha256": "0b06234e9bd5e43d585ddbd773f5be85e25e8fc7031ab466c9dcf16a8c144706",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "packed",
+      "recovery_damage": 131.0,
+      "resolves": 1,
+      "seconds": 5.51666666666665,
+      "sweep_damage": 37.8,
+      "ticks": 379,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 22,
+      "formation": 1,
+      "hits": 1,
+      "ledger_sha256": "4a625bfa9b4957a29afe0068f2088a02cc6d9c0a9ff4fe60e309a67b91be7a79",
+      "motion_sha256": "0b06234e9bd5e43d585ddbd773f5be85e25e8fc7031ab466c9dcf16a8c144706",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "packed",
+      "recovery_damage": 131.0,
+      "resolves": 1,
+      "seconds": 5.51666666666665,
+      "sweep_damage": 37.8,
+      "ticks": 379,
+      "warnings": 1,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 43,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "524547dbd6944364c39f47c94eb6112cf86be42b613ca2704b5f3702f0e5117f",
+      "motion_sha256": "d4384f556ec0fe3124f783da6c67eaa671a95fed0c1a59e687356b7acac0f961",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 13.0166666666669,
+      "sweep_damage": 0.0,
+      "ticks": 829,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 43,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "524547dbd6944364c39f47c94eb6112cf86be42b613ca2704b5f3702f0e5117f",
+      "motion_sha256": "d4384f556ec0fe3124f783da6c67eaa671a95fed0c1a59e687356b7acac0f961",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "screened",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 13.0166666666669,
+      "sweep_damage": 0.0,
+      "ticks": 829,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 33,
+      "formation": 1,
+      "hits": 5,
+      "ledger_sha256": "a19747cc8b5cf40f56c186a6bf039454fc6b386a1d0c89206e9d870d158b00f7",
+      "motion_sha256": "0849a969bfbbe0109e3e4661a1eeb39eafec8a888da7f63761f87b3c9d10045f",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "screened",
+      "recovery_damage": 138.2,
+      "resolves": 3,
+      "seconds": 11.3666666666668,
+      "sweep_damage": 158.4,
+      "ticks": 730,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 33,
+      "formation": 1,
+      "hits": 5,
+      "ledger_sha256": "a19747cc8b5cf40f56c186a6bf039454fc6b386a1d0c89206e9d870d158b00f7",
+      "motion_sha256": "0849a969bfbbe0109e3e4661a1eeb39eafec8a888da7f63761f87b3c9d10045f",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "screened",
+      "recovery_damage": 138.2,
+      "resolves": 3,
+      "seconds": 11.3666666666668,
+      "sweep_damage": 158.4,
+      "ticks": 730,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 36,
+      "formation": 1,
+      "hits": 4,
+      "ledger_sha256": "83ad3e69dc8e789d0e78a87f156f6588bb0d40b663cf7ba2721f69343f5859ed",
+      "motion_sha256": "7b2856537aa2e36e99ed82298bd881e32be9a41715377693ef2cd8279f16b3f5",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "screened",
+      "recovery_damage": 138.2,
+      "resolves": 3,
+      "seconds": 11.6833333333335,
+      "sweep_damage": 120.6,
+      "ticks": 749,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 36,
+      "formation": 1,
+      "hits": 4,
+      "ledger_sha256": "83ad3e69dc8e789d0e78a87f156f6588bb0d40b663cf7ba2721f69343f5859ed",
+      "motion_sha256": "7b2856537aa2e36e99ed82298bd881e32be9a41715377693ef2cd8279f16b3f5",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "screened",
+      "recovery_damage": 138.2,
+      "resolves": 3,
+      "seconds": 11.6833333333335,
+      "sweep_damage": 120.6,
+      "ticks": 749,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "candidate": "a",
+      "event_count": 32,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "a433de5b287843608bc3cded40c8dd6c19746cc9b4a0d48bb2c60470933b086e",
+      "motion_sha256": "e5760cec76389730ccbbca26b632c18f4399a176e686b5020cb543a0d0b8a6d5",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.1666666666667,
+      "sweep_damage": 0.0,
+      "ticks": 598,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "original_a",
+      "event_count": 32,
+      "formation": 1,
+      "hits": 0,
+      "ledger_sha256": "a433de5b287843608bc3cded40c8dd6c19746cc9b4a0d48bb2c60470933b086e",
+      "motion_sha256": "e5760cec76389730ccbbca26b632c18f4399a176e686b5020cb543a0d0b8a6d5",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 0.0,
+      "resolves": 0,
+      "seconds": 9.1666666666667,
+      "sweep_damage": 0.0,
+      "ticks": 598,
+      "warnings": 0,
+      "win": true
+    },
+    {
+      "candidate": "b",
+      "event_count": 30,
+      "formation": 1,
+      "hits": 3,
+      "ledger_sha256": "4bbb16a3653fa0f6ded344ee03da88d2d4ec1f7cab0fdcff3ce510c6732f7baf",
+      "motion_sha256": "51f95906739fa19aafc47bee42ba75729c6e76e244ff545007717528644c7e9a",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 149.0,
+      "resolves": 2,
+      "seconds": 8.71666666666668,
+      "sweep_damage": 113.4,
+      "ticks": 571,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_b",
+      "event_count": 30,
+      "formation": 1,
+      "hits": 3,
+      "ledger_sha256": "4bbb16a3653fa0f6ded344ee03da88d2d4ec1f7cab0fdcff3ce510c6732f7baf",
+      "motion_sha256": "51f95906739fa19aafc47bee42ba75729c6e76e244ff545007717528644c7e9a",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 149.0,
+      "resolves": 2,
+      "seconds": 8.71666666666668,
+      "sweep_damage": 113.4,
+      "ticks": 571,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "c",
+      "event_count": 30,
+      "formation": 1,
+      "hits": 3,
+      "ledger_sha256": "4bbb16a3653fa0f6ded344ee03da88d2d4ec1f7cab0fdcff3ce510c6732f7baf",
+      "motion_sha256": "6875eb03f0d9faa1d5424965c63aa7e793e3dbe8a4e83ce09773dd0731cf5487",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 149.0,
+      "resolves": 2,
+      "seconds": 8.71666666666668,
+      "sweep_damage": 113.4,
+      "ticks": 571,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "candidate": "original_c",
+      "event_count": 30,
+      "formation": 1,
+      "hits": 3,
+      "ledger_sha256": "4bbb16a3653fa0f6ded344ee03da88d2d4ec1f7cab0fdcff3ce510c6732f7baf",
+      "motion_sha256": "6875eb03f0d9faa1d5424965c63aa7e793e3dbe8a4e83ce09773dd0731cf5487",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "spread_assault",
+      "recovery_damage": 149.0,
+      "resolves": 2,
+      "seconds": 8.71666666666668,
+      "sweep_damage": 113.4,
+      "ticks": 571,
+      "warnings": 2,
+      "win": true
+    }
+  ]
+}

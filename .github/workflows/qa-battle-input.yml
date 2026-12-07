@@ -10,6 +10,7 @@ on:
       - 'scripts/battle/battle.gd'
       - 'scripts/battle/planning/**'
       - 'scripts/dev/combat_diversity_kennels_pair_battle.gd'
+      - 'scripts/dev/combat_diversity_armory_original_battle.gd'
 permissions:
   contents: read
 jobs:
@@ -44,6 +45,12 @@ jobs:
           for route in b c; do
             for formation in 0 1; do
               test -f "$dest/diversity34_kennels_pair_${route}_${formation}_picker.png"
+            done
+          done
+          for route in a b c; do
+            for formation in 0 1; do
+              test -f "$dest/diversity42_armory_original_${route}_${formation}_picker.png"
+              test -f "$dest/diversity42_armory_original_${route}_${formation}_combat.png"
             done
           done
           (cd "$dest" && sha256sum *.png > frames.sha256)

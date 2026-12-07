@@ -148,7 +148,7 @@ func _case(route: String, roles: Array, classic: bool, formation: int) -> void:
 			return
 	_check(ui.overview.visible,"actual overview visible")
 	_capture(stem+"_overview")
-	if route.begins_with("diversity34:"):
+	if route.begins_with("diversity34:") or route.begins_with("diversity42:"):
 		await _stable_idle_readouts(battle,route)
 		for actor: BattleUnit in battle.units:
 			if actor.team == 1:
@@ -162,7 +162,7 @@ func _case(route: String, roles: Array, classic: bool, formation: int) -> void:
 		if not await _click(ui.cancel_button,route+" target cancel"):
 			return
 		_check(ui.detail.visible,"cancel resumes editor")
-		# Each actual hound/handler name and HP bar is an unambiguous
+		# Each original enemy name and HP bar is an unambiguous
 		# alternate click surface. Numbered body markers still work.
 		for enemy: BattleUnit in battle.units:
 			if enemy.team != 1:
@@ -180,7 +180,8 @@ func _case(route: String, roles: Array, classic: bool, formation: int) -> void:
 					return
 		if not await _click(ui.target_button,route+" marker picker"):
 			return
-		var enemy: BattleUnit = battle.kennels_tactics.hounds[1]
+		var enemies: Array = battle.units.filter(func(actor: BattleUnit) -> bool: return actor.team == 1)
+		var enemy: BattleUnit = enemies[1]
 		var marker: Panel = ui.pick_markers[enemy]
 		_capture(stem+"_picker")
 		if not await _pick_at(marker.get_global_rect().get_center(),enemy,battle,roles[0],route+" numbered marker"):
@@ -244,6 +245,12 @@ func _run() -> void:
 		["diversity34:kennels_pair_c",["knight","ranger","mage"],false,1],
 		["diversity34:kennels_pair_b",["ranger"],false,1],
 		["diversity34:kennels_pair_c",["knight"],false,0],
+		["diversity42:armory_original_a",["knight","ranger","mage"],false,0],
+		["diversity42:armory_original_a",["knight"],false,1],
+		["diversity42:armory_original_b",["knight","ranger","mage"],false,0],
+		["diversity42:armory_original_b",["knight"],true,1],
+		["diversity42:armory_original_c",["knight","ranger","mage"],false,0],
+		["diversity42:armory_original_c",["knight"],false,1],
 		["card:graveyard_ambush",["knight"],true,0],
 		["road_battle:act2_closing_market",["knight","ranger","mage"],false,0],
 	]:

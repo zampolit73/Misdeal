@@ -185,6 +185,15 @@ static func entries() -> Array[Dictionary]:
 		"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
 		"desc":"Сектор 70° вместо 110°, тот же урон, предупреждение и уязвимость. Временный арт; только QA."})
 	used[armory_c] = true
+	# Same A/B/C rules and temporary arena, three selected B original role atlases.
+	for spec in [["a","A · обычные удары"],["b","B · замах 110°"],["c","C · замах 70°"]]:
+		var path := "res://scenes/dev/combat_diversity_armory_original_" + str(spec[0]) + ".tscn"
+		rows.append({"id":"diversity42:armory_original_"+str(spec[0]),"act":"I","group":"БОЙ",
+			"title":"ПРОКЛЯТАЯ ОРУЖЕЙНАЯ · НОВЫЕ РОЛИ · "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
+			"search":"diversity42 combat diversity cursed armory original plate armorer watchman",
+			"variant_label":"Расстановка врага (QA):","variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
+			"desc":"Доспехи, оружейник и караульный в оригинальном арте B. Та же механика A/B/C, временная арена. F9 — повтор, F10 — хаб."})
+		used[path] = true
 	# Owner-selected B first; retain A/C and temporary baseline for reversible F6 comparison.
 	for spec in [["b","B · Артиллерийская галерея · ВЫБРАНО"],["a","A · Открытый бастион"],["c","C · Батарея у пролома"]]:
 		var path := "res://scenes/dev/combat_diversity_battery_art_" + str(spec[0]) + ".tscn"

@@ -1,0 +1,78 @@
+name: Cursed Armory original roles matched battle
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/armory-original-battle.yml'
+      - 'scripts/battle/unit.gd'
+      - 'scripts/battle/battle.gd'
+      - 'scripts/dev/combat_diversity_armory*.gd'
+      - 'scripts/dev/armory_plate_animation_preview.gd'
+      - 'scripts/dev/qa_hub_catalog.gd'
+      - 'scenes/dev/combat_diversity_armory*.tscn'
+      - 'assets/pixel/units/qa_combat_diversity_armory/**'
+      - 'resources/encounters/qa_combat_diversity/armory_plate.tres'
+      - 'resources/encounters/qa_combat_diversity/cursed_armory.tres'
+permissions:
+  contents: read
+jobs:
+  matched-battle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import project
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/armory-original-import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/armory-original-import.log"; then exit 1; fi
+      - name: Exact matched A/B/C natural fights
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) timeout 900s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/combat_diversity_armory_original_audit.gd 2>&1 | tee "$RUNNER_TEMP/armory-original-headless.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Assertion failed|ARMORY_ORIGINAL_ART_FAIL|ERROR: DIVERSITY42' "$RUNNER_TEMP/armory-original-headless.log"; then exit 1; fi
+          test "$(grep -c '^DIVERSITY42_CASE ' "$RUNNER_TEMP/armory-original-headless.log")" = 216
+          grep -F 'DIVERSITY42_RESULT ' "$RUNNER_TEMP/armory-original-headless.log"
+      - name: Actual native combat frames, before/contact/after
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/armory-original-native"
+          mkdir -p "$dest"
+          XDG_DATA_HOME=$(mktemp -d) timeout 480s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/combat_diversity_armory_original_audit.gd -- "$dest" 2>&1 | tee "$dest/native.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Assertion failed|ARMORY_ORIGINAL_ART_FAIL|ERROR: DIVERSITY42' "$dest/native.log"; then exit 1; fi
+          python - "$dest" <<'PY'
+          import json, pathlib, struct, sys
+          root = pathlib.Path(sys.argv[1])
+          manifest = json.loads((root / "manifest.json").read_text())
+          result = manifest["result"]
+          assert result["failures"] == 0 and result["exact_pairs"] == result["pairs"] == 6, result
+          assert {p.name for p in root.glob("*.png")} == {f["file"] for f in manifest["frames"]}
+          for f in manifest["frames"]:
+              data = (root / f["file"]).read_bytes()
+              assert data[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", data[16:24]) == (1280,720), f
+          for mechanic in "abc":
+              for layout in (0,1):
+                  prefix = f"original_{mechanic}_knight_ranger_mage_{layout}_packed_"
+                  for suffix in ("prep","result") if mechanic == "a" else ("prep","warning","plate_sweep_before","plate_sweep_contact","recovery","result"):
+                      assert (root/(prefix+suffix+".png")).is_file(), (prefix, suffix)
+          for label in ("crypt_guard_ordinary","bone_bailiff_ordinary","bone_thrall_ordinary","plate_sweep"):
+              for phase in ("before","contact","after"):
+                  assert any(f["file"].startswith("original_") and f["file"].endswith(label+"_"+phase+".png") for f in manifest["frames"]), (label,phase)
+              # A screenshot can truthfully show an interrupted contact; at
+              # least one actual drawn contact per role must be observable.
+              assert any(f["file"].endswith(label+"_contact.png") and f.get("contact_rendered") for f in manifest["frames"]), label
+          PY
+          (cd "$dest" && sha256sum *.png > frames.sha256)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: armory-original-role-battle
+          path: |
+            ${{ runner.temp }}/armory-original-import.log
+            ${{ runner.temp }}/armory-original-headless.log
+            ${{ runner.temp }}/armory-original-native/

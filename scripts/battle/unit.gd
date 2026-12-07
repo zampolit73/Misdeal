@@ -225,6 +225,10 @@ var sprite_frames: SpriteFrames
 # Per-instance QA opt-in only; no replacement in the production role cache.
 var qa_contact_frames: SpriteFrames
 var qa_contact_pose: Dictionary = {}
+var qa_cell_height := ANIM_CELL_HEIGHT
+var qa_sole_y := ANIM_SOLE_Y
+# Encounter-owned visual override only; native animation timer/RNG keeps running.
+var qa_held_attack_cel := -1
 var qa_command_texture: Texture2D
 var qa_command_active := false
 var frame_state := "idle"
@@ -753,6 +757,7 @@ func _process(delta: float) -> void:
 	_update_unit_facing()
 	_update_frame_animation(delta)
 	_update_idle_visual(delta)
+	_apply_qa_held_attack()
 	_sync_rim_visual()
 
 	if hit_flash_time > 0.0:
@@ -1004,16 +1009,20 @@ const ENEMY_CONTACT_POSES := {
 
 # Called only by an isolated F6 battle before combat starts. Frame pack
 # identity is checked every time; old roles retain their original mapping.
-func install_qa_enemy_frames(frames: SpriteFrames, contact: Dictionary, label_text: String, painted_idle_top: float) -> bool:
+func install_qa_enemy_frames(frames: SpriteFrames, contact: Dictionary, label_text: String, painted_idle_top: float, cell_height: float = ANIM_CELL_HEIGHT, sole_y: float = ANIM_SOLE_Y) -> bool:
 	if team != 1 or combat_started or not uses_polished_enemy_art or frames == null or not ENEMY_CONTACT_POSES.has(visual_role):
+		return false
+	if cell_height <= 0.0 or sole_y < 0.0 or sole_y >= cell_height or frames.get_frame_count("idle") == 0 or frames.get_frame_texture("idle",0).get_size().y != cell_height:
 		return false
 	qa_contact_frames = frames
 	qa_contact_pose = contact.duplicate(true)
+	qa_cell_height = cell_height
+	qa_sole_y = sole_y
 	sprite_frames = frames
 	art_sprite.texture = frames.get_frame_texture("idle", 0)
 	art_sprite.position = _art_rest_position()
 	_set_facing_left(true)
-	var painted_top := art_sprite.position.y + (painted_idle_top - ANIM_CELL_HEIGHT*0.5)*base_sprite_scale.y
+	var painted_top := art_sprite.position.y + (painted_idle_top - get_animation_cell_height()*0.5)*base_sprite_scale.y
 	var bar_height := health_bar.size.y
 	health_bar.offset_bottom = painted_top - 6.0
 	health_bar.offset_top = health_bar.offset_bottom - bar_height
@@ -1021,6 +1030,23 @@ func install_qa_enemy_frames(frames: SpriteFrames, contact: Dictionary, label_te
 	name_label.text = label_text
 	_sync_rim_visual()
 	return true
+
+# Called synchronously by a held encounter action, before authoritative
+# damage. It chooses only a picture; the controller owns all phase timing.
+func present_qa_held_attack(cel: int, face_left: bool) -> void:
+	if qa_contact_frames == null or sprite_frames != qa_contact_frames:
+		return
+	qa_held_attack_cel = cel
+	if cel >= 0 and alive and not combat_started:
+		_set_facing_left(face_left)
+		_apply_qa_held_attack()
+		_sync_rim_visual()
+
+func _apply_qa_held_attack() -> void:
+	if qa_held_attack_cel < 0 or not alive or combat_started or qa_contact_frames == null or sprite_frames != qa_contact_frames:
+		return
+	if qa_held_attack_cel < sprite_frames.get_frame_count("attack"):
+		art_sprite.texture = sprite_frames.get_frame_texture("attack", qa_held_attack_cel)
 
 func _enemy_contact_pose() -> Dictionary:
 	return qa_contact_pose if qa_contact_frames != null and sprite_frames == qa_contact_frames else ENEMY_CONTACT_POSES[visual_role]
@@ -1481,7 +1507,12 @@ func _get_role_floor_offset() -> float:
 	return float(ROLE_FLOOR_OFFSETS.get(visual_role, 0.0))
 
 
+func get_animation_cell_height() -> float:
+	return qa_cell_height if qa_contact_frames != null and sprite_frames == qa_contact_frames else ANIM_CELL_HEIGHT
+
 func get_animation_sole_y() -> float:
+	if qa_contact_frames != null and sprite_frames == qa_contact_frames:
+		return qa_sole_y
 	return 90.0 if visual_role == "jack" or ANIMATION_LIBRARY.is_approved_hero_frames(visual_role, sprite_frames) else ANIM_SOLE_Y
 
 func _art_rest_position() -> Vector2:
@@ -1491,7 +1522,7 @@ func _art_rest_position() -> Vector2:
 		# visual correction; no scene coordinates or battle logic change.
 		return ART_BASE_POSITION + Vector2(0.0, correction)
 	var sole_y := get_animation_sole_y()
-	var baseline: float = FLOOR_CONTACT_Y - (sole_y - ANIM_CELL_HEIGHT * 0.5) * base_sprite_scale.y
+	var baseline: float = FLOOR_CONTACT_Y - (sole_y - get_animation_cell_height() * 0.5) * base_sprite_scale.y
 	return Vector2(ART_BASE_POSITION.x, roundf(baseline + correction))
 
 
