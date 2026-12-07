@@ -52,6 +52,22 @@ func _run() -> void:
 	if hub.get_visible_entries().size()!=1:
 		_fail("QA Hub search must find the complete Batch02 preview")
 		return
+	hub.get_node("Search").text = "diversity42"
+	hub.call("_show_group", "БОЙ")
+	await process_frame
+	var armory: Array = hub.get_visible_entries()
+	if armory.size() != 3:
+		_fail("Armory choice must preserve three QA comparisons")
+		return
+	var expected := ["diversity42:armory_original_b", "diversity42:armory_original_a", "diversity42:armory_original_c"]
+	for i in range(expected.size()):
+		var row: Dictionary = armory[i]
+		if row["id"] != expected[i] or row["variants"].size() != 2 or ("ВЫБРАНО" in row["title"]) != (i == 0):
+			_fail("Armory choice must lead with selected B, retaining A/C and both layouts")
+			return
+	if not "110°" in armory[0]["title"]:
+		_fail("Armory owner-selected mechanic must be 110 degrees")
+		return
 	print("OPT4_QA_HUB_PASS: ", entries.size(), " live F6 routes; all categories, paths and controls valid")
 	hub.queue_free()
 	await process_frame
