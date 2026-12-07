@@ -1,5 +1,7 @@
 # Combat Diversity 4.5 — original Cursed Armory background candidates
 
+**Owner selection, 2026-12-07:** B forge confirmed from the user-supplied matching image; retain this exact archived master/runtime export, not the compressed attachment. A/C remain comparison controls. D168 background selection only; no release or campaign acceptance. Original generation receipt below is historical.
+
 2026-12-07. Three independently generated project-original landscape backgrounds, no external intake. User approval is pending and this is a development-only provenance receipt. A/B/C correspond to backdrops, never mechanics.
 
 ## References and source preservation

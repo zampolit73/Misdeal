@@ -83,8 +83,8 @@ func _run() -> void:
 		_fail("Armory arena comparison must retain A/B/C")
 		return
 	for i in range(3):
-		if arenas[i].id != "diversity45:armory_arena_"+["a","b","c"][i] or arenas[i].variants.size() != 2:
-			_fail("Armory arena candidates must have both formations and distinct QA routes")
+		if arenas[i].id != "diversity45:armory_arena_"+["b","a","c"][i] or arenas[i].variants.size() != 2 or ("ВЫБРАНО" in arenas[i].title) != (i == 0):
+			_fail("Armory arena choice must lead with selected forge B, retaining A/C and both formations")
 			return
 	print("OPT4_QA_HUB_PASS: ", entries.size(), " live F6 routes; all categories, paths and controls valid")
 	hub.queue_free()

@@ -1148,4 +1148,4 @@ Four original authored impact/follow-through cels, 640×104 lossless packed WebP
 
 ## Combat Diversity 4.5 — Cursed Armory original arena A/B/C
 
-Three independent 1280×720 lossless RGB WebP scene-local alternatives (A vault, B forge, C repair hall) in `assets/pixel/battle/arenas/qa_combat_diversity_armory/`. [Full exact source archive](../assets/source_archive/combat_diversity_armory_arena/README.md), [matched battle evidence](COMBAT_DIVERSITY_4_5.md). F6 art comparison only, no selection or production clearance; original Iron Wall plate preserved.
+Three independent 1280×720 lossless RGB WebP scene-local alternatives (A vault, B forge, C repair hall) in `assets/pixel/battle/arenas/qa_combat_diversity_armory/`. [Full exact source archive](../assets/source_archive/combat_diversity_armory_arena/README.md), [matched battle evidence](COMBAT_DIVERSITY_4_5.md). Owner selected B forge on 2026-12-07 (4.7.1); F6 `diversity45` marks B selected. A/C and temporary Iron Wall remain comparisons. QA-only, no production or distribution clearance.

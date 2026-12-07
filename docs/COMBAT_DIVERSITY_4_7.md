@@ -1,5 +1,7 @@
 # Combat Diversity 4.7 — actual Act I pre-slot pressure
 
+**4.7.1 update (2026-12-07):** the owner selected the exact original forge B background from 4.5 after this audit. This resolves the art selection only; prior pressure data and provisional slot recommendation remain unchanged. Use B for the forthcoming isolated trial, with native readability and a restrained plate-specific living profile as the next visual gate. No production promotion.
+
 2026-12-07 · Godot 4.7.2 · baseline `48ac1d92fa23785e849409a221aa610b995119ad`.
 
 ## Question and scope

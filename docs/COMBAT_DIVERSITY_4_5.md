@@ -1,5 +1,7 @@
 # Combat Diversity 4.5 — Cursed Armory arena A/B/C
 
+**Owner selection (2026-12-07, 4.7.1): B — Проклятая кузница.** Owner supplied the matching art image. Visual choice confirmed; the uploaded image is a compressed copy, not a new source. Use the existing archived master and exact 1280×720 runtime plate (SHA-256 `c4b5a0efdb8ffb0f43483297e44c73acd6f68548a33339787d7f2f11888ca3e4`). F6 `diversity45` lists B first and marks it selected, retaining A/C and both formations. No pixel, mechanic or campaign change. Local Godot 4.7.2 F6 smoke passed 483 routes and the existing arena audit reproduced 16/16 exact fights, 39507/39507 checks. Next: a restrained, plate-specific living forge profile on B, native 1× readability check, and isolated real campaign slot III–IV pressure before any production insertion. Historical notes below describe the original comparison before selection.
+
 2026-12-07 · exact base `20a58be26edf6b19ca5a07d5dd80bcb42e412b3a`. D168 original arena visual review; no selected backdrop or production promotion.
 
 ## Playable visual alternatives

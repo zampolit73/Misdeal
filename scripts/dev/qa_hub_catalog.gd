@@ -203,15 +203,15 @@ static func entries() -> Array[Dictionary]:
 		"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
 		"desc":"Замах 110° без изменений. Оружейник выбирает нижний удар по положению цели. Сравнить с исходным B. Только QA."})
 	used[armory_contact] = true
-	# D168 arena-only candidates. Every plate uses exactly the same mechanical B.
-	for spec in [["a","A · Хранилище лат"],["b","B · Проклятая кузница"],["c","C · Мастерская доспехов"]]:
+	# D168 owner-selected forge B first; A/C stay as reversible controls.
+	for spec in [["b","B · Проклятая кузница · ВЫБРАНО"],["a","A · Хранилище лат"],["c","C · Мастерская доспехов"]]:
 		var path := "res://scenes/dev/combat_diversity_armory_arena_" + str(spec[0]) + ".tscn"
 		rows.append({"id":"diversity45:armory_arena_"+str(spec[0]),"act":"I","group":"БОЙ",
 			"title":"ПРОКЛЯТАЯ ОРУЖЕЙНАЯ · "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
 			"search":"diversity45 combat diversity cursed armory arena art",
 			"variant_label":"Расстановка врага (QA):",
 			"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
-			"desc":"Сравнение ФОНА. Во всех трёх вариантах один и тот же замах 110°, три оригинальные роли и новый удар молотом. Только QA."})
+			"desc":("Выбранный фон B. " if spec[0] == "b" else "Альтернативный фон для сравнения. ") + "Во всех трёх вариантах один и тот же замах 110°, три оригинальные роли и новый удар молотом. Только QA."})
 		used[path] = true
 	# Owner-selected B first; retain A/C and temporary baseline for reversible F6 comparison.
 	for spec in [["b","B · Артиллерийская галерея · ВЫБРАНО"],["a","A · Открытый бастион"],["c","C · Батарея у пролома"]]:
