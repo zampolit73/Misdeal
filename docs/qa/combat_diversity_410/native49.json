@@ -1,0 +1,227 @@
+{
+  "commit": "00d68930914fac0b01c02f7c67862c948a0d303a",
+  "run_id": 47819694532,
+  "artifact_id": 16059967018,
+  "archive_sha256": "8aa4e089a590e44ab1033cb62013cc02a304150fb6a87d4fb6e6ce94de23c7cf",
+  "phases": [
+    {
+      "checks": 24,
+      "failures": 0,
+      "hp": {
+        "knight": 330.0
+      },
+      "last_deal_used": false,
+      "mode": "win_reward",
+      "resolved": 2,
+      "slot": 3,
+      "variant": 0
+    },
+    {
+      "checks": 26,
+      "failures": 0,
+      "hp": {
+        "knight": 330.0
+      },
+      "last_deal_used": false,
+      "mode": "win",
+      "resolved": 4,
+      "slot": 4,
+      "variant": 1
+    },
+    {
+      "checks": 17,
+      "failures": 0,
+      "hp": {
+        "knight": 330.0
+      },
+      "last_deal_used": false,
+      "mode": "resume_table",
+      "resolved": 3,
+      "slot": 3,
+      "variant": 0
+    },
+    {
+      "checks": 17,
+      "failures": 0,
+      "hp": {
+        "knight": 330.0
+      },
+      "last_deal_used": false,
+      "mode": "resume_table",
+      "resolved": 4,
+      "slot": 4,
+      "variant": 1
+    },
+    {
+      "checks": 17,
+      "failures": 0,
+      "hp": {
+        "knight": 330.0
+      },
+      "last_deal_used": false,
+      "mode": "resume_reward",
+      "resolved": 3,
+      "slot": 3,
+      "variant": 0
+    },
+    {
+      "checks": 20,
+      "failures": 0,
+      "hp": {
+        "knight": 1.0
+      },
+      "last_deal_used": true,
+      "mode": "resume_retry",
+      "resolved": 3,
+      "slot": 4,
+      "variant": 3
+    },
+    {
+      "checks": 23,
+      "failures": 0,
+      "hp": {
+        "knight": 1.0
+      },
+      "last_deal_used": false,
+      "mode": "loss",
+      "resolved": 3,
+      "slot": 4,
+      "variant": 3
+    },
+    {
+      "checks": 18,
+      "failures": 0,
+      "hp": {
+        "knight": 1.0
+      },
+      "last_deal_used": true,
+      "mode": "resume_loss",
+      "resolved": 3,
+      "slot": 4,
+      "variant": 3
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "screenshots/3/resume_reward_table_after.png",
+      "sha256": "ab6a468f82f483f51da22febbb866918eefd9e9f85f0fe448bcf337ba7e4cf8e",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "screenshots/3/resume_table_continued_table.png",
+      "sha256": "00d9678af544da59ba3219ca66e6989b3dcd1cfef30c5d445a1f99ca7d8b6f59",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "screenshots/3/win_reward_battle_prep.png",
+      "sha256": "fb7cc543b02d0edb3e39e288bc4698a759a595e1806a93948a9939672bac245e",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "screenshots/3/win_reward_reward.png",
+      "sha256": "9df24d2ab49088aebf599dd6fdd3f07b6c6776b339664ce9c36c349a1701bb87",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "screenshots/3/win_reward_table.png",
+      "sha256": "f4834c05eec743765567a03bc450516307afb8b0ad58967540ce989d983538af",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "screenshots/4/loss_battle_prep.png",
+      "sha256": "fdde375bb52da3e66b859d2c3f652c635f49f65c3acdf4069923608daf9f841f",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "screenshots/4/loss_loss.png",
+      "sha256": "1bf8a9d06318e986e98eaba0783ec3402914921cd3968147c82e54d3d511758b",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "screenshots/4/loss_table.png",
+      "sha256": "8203079a9015f9189500a742b27c12de773b80658bf5f430814c2bcd62dd86f3",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "screenshots/4/resume_loss_last_deal.png",
+      "sha256": "d269ee947419a40d863e6b4e965149ae4ee9a6219c71b48799a5475e4e9cddda",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "screenshots/4/resume_retry_battle_prep.png",
+      "sha256": "0771ead5312a9c859eab2dbaa102dab05285073c9d0da21c45d9dbf706b2a8df",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "screenshots/4/resume_table_continued_table.png",
+      "sha256": "f4f2eed762ba877f52743ef3598e1ab934107b87b0a1111be520230eedfe7d45",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "screenshots/4/win_battle_prep.png",
+      "sha256": "0d70dc27285af48c001c4298e22b8737bc385a4009ed9f2fad4d8100ce582e41",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "screenshots/4/win_reward.png",
+      "sha256": "49bd598d35ccf55ff8e82a0f57b485b041ce3dcc51c2873368bc8452919b27a2",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "screenshots/4/win_table.png",
+      "sha256": "8203079a9015f9189500a742b27c12de773b80658bf5f430814c2bcd62dd86f3",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "screenshots/4/win_table_after.png",
+      "sha256": "aa0acd5ff4aa6b8b49e15232c93ed6888d9435c573722c18ce08ad998ea871fb",
+      "dimensions": [
+        1280,
+        720
+      ]
+    }
+  ],
+  "notes": "Exact prior 4.9 revision; fully decoded stills. Headless job failed on first async scene wait. No claim of owner motion review."
+}

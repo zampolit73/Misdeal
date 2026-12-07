@@ -18,6 +18,7 @@ on:
       - 'scripts/main.gd'
       - 'scenes/dev/armory_campaign_trial/**'
       - 'resources/cards/qa_combat_diversity/**'
+      - 'resources/encounters/qa_combat_diversity/**'
 permissions:
   contents: read
 jobs:

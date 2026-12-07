@@ -1,0 +1,119 @@
+{
+  "engine": "Godot 4.7.2",
+  "execution": "local headless restricted CPUs 0-1, actual separated processes",
+  "checks": 158,
+  "phases": [
+    {
+      "checks": 23,
+      "failures": 0,
+      "hp": {
+        "knight": 1.0
+      },
+      "last_deal_used": false,
+      "mode": "loss",
+      "resolved": 3,
+      "slot": 4,
+      "variant": 3,
+      "sha256": "f1b70d0d4eca329f7a3f4a5ae1743c49529c91d63ca9cbce814c3d10de9494dc",
+      "shutdown_warning": true
+    },
+    {
+      "checks": 17,
+      "failures": 0,
+      "hp": {
+        "knight": 1.0
+      },
+      "last_deal_used": true,
+      "mode": "resume_loss",
+      "resolved": 3,
+      "slot": 4,
+      "variant": 3,
+      "sha256": "dd75d3e224eb685715e3bde99059ae9864bf531f7d80b9277d6ce822922b260a",
+      "shutdown_warning": true
+    },
+    {
+      "checks": 21,
+      "failures": 0,
+      "hp": {
+        "knight": 1.0
+      },
+      "last_deal_used": true,
+      "mode": "resume_retry",
+      "resolved": 3,
+      "slot": 4,
+      "variant": 3,
+      "sha256": "8ca3ba46421820eaf1373737d7c90d49a3fb003fbaec6e1e4b0ad7e59f3b1324",
+      "shutdown_warning": true
+    },
+    {
+      "checks": 16,
+      "failures": 0,
+      "hp": {
+        "knight": 330.0
+      },
+      "last_deal_used": false,
+      "mode": "resume_reward",
+      "resolved": 3,
+      "slot": 3,
+      "variant": 0,
+      "sha256": "0365b999559adee1066e95afc8ceef687131079d9cf029523a05d96bff13e079",
+      "shutdown_warning": true
+    },
+    {
+      "checks": 16,
+      "failures": 0,
+      "hp": {
+        "knight": 330.0
+      },
+      "last_deal_used": false,
+      "mode": "resume_table",
+      "resolved": 3,
+      "slot": 3,
+      "variant": 0,
+      "sha256": "16ccef9228351eb16870c45bdad4d3f93a838e8e88cfadc07d894b45a9f661c4",
+      "shutdown_warning": true
+    },
+    {
+      "checks": 16,
+      "failures": 0,
+      "hp": {
+        "knight": 330.0
+      },
+      "last_deal_used": false,
+      "mode": "resume_table",
+      "resolved": 4,
+      "slot": 4,
+      "variant": 1,
+      "sha256": "ac6c007c29e1628e0864c462564bd78935e68b251b4ecb4f21bf31881eab9f2c",
+      "shutdown_warning": true
+    },
+    {
+      "checks": 25,
+      "failures": 0,
+      "hp": {
+        "knight": 330.0
+      },
+      "last_deal_used": false,
+      "mode": "win",
+      "resolved": 4,
+      "slot": 4,
+      "variant": 1,
+      "sha256": "8ae160c5d520ebdb39570e1c681a387108eda9310f6854409a867883c5689b7b",
+      "shutdown_warning": true
+    },
+    {
+      "checks": 24,
+      "failures": 0,
+      "hp": {
+        "knight": 330.0
+      },
+      "last_deal_used": false,
+      "mode": "win_reward",
+      "resolved": 2,
+      "slot": 3,
+      "variant": 0,
+      "sha256": "73c6f9787841818307397693583e4e471018adfeeea7d204a8c1d77f74dd7e27",
+      "shutdown_warning": true
+    }
+  ]
+}

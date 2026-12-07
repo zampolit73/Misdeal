@@ -36,14 +36,20 @@ func _frame() -> void:
 	await process_frame
 	if DisplayServer.get_name() == "headless":
 		RenderingServer.frame_post_draw.emit()
+		# Fixed-fps headless can run tens of thousands of frames before the
+		# background ResourceLoader gets CPU. Give it wall time, not game time.
+		if root.get_node("SceneTransition")._busy:
+			OS.delay_msec(1)
 
 func _wait_scene(path: String, different: int = -1) -> Node:
-	for i in range(20000):
+	var deadline := Time.get_ticks_msec() + 30000
+	while Time.get_ticks_msec() < deadline:
 		await _frame()
 		var scene := current_scene
 		if is_instance_valid(scene) and scene.scene_file_path == path and scene.get_instance_id()!=different and not root.get_node("SceneTransition")._busy:
 			return scene
-	_check(false,"scene timeout "+path)
+	var actual := current_scene.scene_file_path if is_instance_valid(current_scene) else "<none>"
+	_check(false,"scene timeout "+path+"; actual "+actual+"; transition busy "+str(root.get_node("SceneTransition")._busy))
 	return null
 
 func _capture(name: String) -> void:
@@ -150,6 +156,10 @@ func _run() -> void:
 			if is_instance_valid(card_button): break
 		if not _check(is_instance_valid(card_button),"real selectable card button"): return
 		if not _check(card_button.get_node("Title").text=="ПРОКЛЯТАЯ ОРУЖЕЙНАЯ" and card_button.get_node("Art").texture==session.armory_profile.art,"actual table title and candidate illustration"): return
+		var description: Label = card_button.get_node("Description")
+		var copy_font := description.get_theme_font("font")
+		var copy_size := description.get_theme_font_size("font_size")
+		if not _check(description.text == state.get_card(CARD).card_text and copy_font.get_multiline_string_size(description.text,HORIZONTAL_ALIGNMENT_CENTER,description.size.x,copy_size).y <= description.size.y,"whole compact card description fits"): return
 		if not _check(state.cards_resolved==slot-1 and state.combat_formation_by_card[CARD]==variant%2 and state.get_hero_current_hp("knight")==(1.0 if variant>=2 else state.get_hero_max_hp("knight")),"initial fixture and formation"): return
 		await _capture("table")
 		card_button.pressed.emit()
@@ -170,6 +180,10 @@ func _run() -> void:
 		return
 	if mode=="resume_retry":
 		if not _check(state.last_deal_used and not state.last_deal_pending and state.last_deal_hp_penalty==15.0 and not b.battle_finished,"paid retry survived process restart"): return
+	var hint: Label = b.combat_plan_controller.ui.board_hint
+	if not _check(hint.text == b.encounter.planning_hint and hint.text.contains("110°") and hint.tooltip_text.contains("1,1 с") and hint.tooltip_text.contains("1,6 с") and hint.tooltip_text.contains("25%"),"actual planning hint explains warning and vulnerability"): return
+	var font := hint.get_theme_font("font")
+	if not _check(font.get_string_size(hint.text,HORIZONTAL_ALIGNMENT_LEFT,-1,hint.get_theme_font_size("font_size")).x <= 401.0,"hint fits narrow planning header"): return
 	await _capture("battle_prep")
 	var begin: Button=b.combat_plan_controller.ui.start_button
 	if not _check(begin.is_visible_in_tree() and not begin.disabled,"real combat start enabled"): return

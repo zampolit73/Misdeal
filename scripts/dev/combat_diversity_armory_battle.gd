@@ -52,7 +52,7 @@ func _load_selected_encounter() -> EncounterData:
 		data.planning_hint_detail = "Те же противники и характеристики, но доспехи атакуют одного героя без специального замаха или уязвимости."
 	elif narrow_sweep:
 		data.title += " · C"
-		data.planning_hint_detail += " Узкий сектор замаха 70°: попробуйте развести героев по сторонам."
+		data.planning_hint = "ЗАМАХ 70° · ПОСЛЕ УДАРА ЛАТЫ УЯЗВИМЫ."
 	return data
 
 func _get_placement_regions() -> Array[Rect2]:
