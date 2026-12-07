@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import struct
 from pathlib import Path
 
 CARD = "cursed_kennels"
@@ -22,8 +23,9 @@ def main():
     args = parser.parse_args()
     cases = [line.split() for line in Path("docs/qa/combat_diversity_511/cases.txt").read_text().splitlines()]
     need(len(cases) == 15 and sum(r[4] == "pass" for r in cases) == 6, "wrong frozen cases")
-    if args.native:
-        cases = [r for r in cases if r[4] == "pass"]
+    # Freeze all fifteen inputs in both modes. Headless also freezes their
+    # outcomes. Native has an independent genuine outcome/coverage contract:
+    # rendering/frame scheduling can change prior choices and actual offers.
     rows = []
     expected_paths = {f"{r}-{s}-{p}.log" for r,s,p,_,_ in cases}
     need({p.name for p in args.logs.glob("*.log")} == expected_paths, "missing or extra F5 case")
@@ -33,10 +35,14 @@ def main():
         lines = raw.decode("utf-8").splitlines()
         errors = [l for l in lines if any(e in l for e in ("SCRIPT ERROR", "Parse Error", "Assertion failed", "KENNELS_LIVE_FAIL", "KENNELS_PAIR_ART_FAIL", "KENNELS_LIVING_FAIL", "Shader compilation failed")) or (l.startswith("ERROR:") and "resources still in use at exit" not in l)]
         need(not errors, f"{path}: unexpected error {errors[:3]}")
-        marker = "KENNELS_LIVE_PASS " if outcome == "pass" else "KENNELS_LIVE_NO_OFFER "
-        matches = [json.loads(l[len(marker):]) for l in lines if l.startswith(marker)]
-        need(len(matches) == 1, f"{path}: expected exactly one {outcome} outcome")
-        row = matches[0]
+        possible = {"KENNELS_LIVE_PASS ": "pass", "KENNELS_LIVE_NO_OFFER ": "none"}
+        terminal = [(possible[m], json.loads(l[len(m):])) for l in lines for m in possible if l.startswith(m)]
+        need(len(terminal) == 1 and not any(l.startswith("KENNELS_LIVE_EARLY_END ") for l in lines), f"{path}: expected exactly one genuine terminal outcome")
+        observed, row = terminal[0]
+        if args.native:
+            outcome = observed
+        else:
+            need(observed == outcome, f"{path}: frozen headless outcome {outcome}, observed {observed}")
         need((row["role"], row["seed"], row["policy"]) == (role, int(seed), policy), "case identity")
         control = [json.loads(l[8:]) for l in lines if l.startswith("CONTROL ")]
         need(control and all((r["role"], r["seed"], r["policy"], r["boss_plan"]) == (role, int(seed), policy, plan) for r in control), "control identity")
@@ -53,12 +59,25 @@ def main():
             need(attempts and attempts[-1]["won"] and all(0 <= r["lunge_hits"] <= r["contacts"] <= r["launches"] <= r["warnings"] for r in attempts), "actual sequential lunge result")
         else:
             need(len(deals) == 4 and all(CARD not in r["offered"] for r in deals), "no-offer run must actually resolve first four slots")
+        if args.native:
+            captures = args.logs.parent / "screenshots" / path.stem
+            actual = sorted(captures.glob("*.png"))
+            expected = ["01_table.png", "02_battle.png", "03_result.png", "04_reward.png", "05_table_after.png"] if outcome == "pass" else []
+            need([p.name for p in actual] == expected, f"{path}: missing or unexpected actual native captures")
+            hashes = {}
+            for png in actual:
+                data = png.read_bytes()
+                need(len(data) > 24 and data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR" and struct.unpack(">II", data[16:24]) == (1280,720), f"{png}: incorrect native PNG dimensions")
+                hashes[png.name] = hashlib.sha256(data).hexdigest()
+            need(len(set(hashes.values())) == len(hashes), f"{path}: duplicate native frames")
+            row["native_capture_sha256"] = hashes
         row["outcome"] = outcome
         row["log_sha256"] = hashlib.sha256(raw).hexdigest()
         row["teardown_objectdb_warning"] = any("ObjectDB instances were leaked" in l for l in lines)
         row["teardown_resource_warning"] = any("resources still in use" in l for l in lines)
         rows.append(row)
     passed = [r for r in rows if r["outcome"] == "pass"]
+    need(len(passed) >= 6, "minimum six genuine target victories")
     need({r["role"] for r in passed} == {"knight","ranger","mage"} and {r["formation"] for r in passed} == {0,1} and {r["slot"] for r in passed} == {3,4}, "both slots/layouts and all protagonists required")
     result = {"mode":"native" if args.native else "headless", "actual_routes":len(rows),"target_wins":len(passed),"not_offered":len(rows)-len(passed),"checks":sum(r["checks"] for r in rows),"rows":rows}
     args.out.parent.mkdir(parents=True, exist_ok=True)
