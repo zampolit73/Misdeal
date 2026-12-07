@@ -329,6 +329,12 @@ static func entries() -> Array[Dictionary]:
 		"search":"diversity41 combat diversity cursed armory watchman",
 		"desc":"Оригинальный караульный B: короткий меч, пять состояний, обе стороны, ×1/×3, покадровая проверка. Не меняет боевые роли."})
 	used[watchman_preview] = true
+	var battery_operator_preview := "res://scenes/dev/battery_operator_animation_preview.tscn"
+	rows.append({"id":"diversity61:battery_operator_a","act":"I","group":"АНИМАЦИИ",
+		"title":"РАСЧЁТЧИК · A · 25 КАДРОВ (QA)","scene":battery_operator_preview,"prep":"","isolated":true,
+		"search":"diversity61 combat diversity last battery operator artillery crossbow",
+		"desc":"Выбранный расчётчик A: пять состояний, обе стороны, ×1/×3, покадровая проверка на выбранной арене B. Не меняет обычный бой."})
+	used[battery_operator_preview] = true
 	# Original role atlases, isolated B/C mechanical controls.
 	for spec in [["b","B · БРОСКИ"],["c","C · РАЗДЕЛЬНАЯ ПЕРЕДЫШКА"]]:
 		var path := "res://scenes/dev/combat_diversity_kennels_pair_" + str(spec[0]) + ".tscn"

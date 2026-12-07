@@ -2,7 +2,7 @@
 
 2026-12-07 · Godot 4.7.2 · base `1bf5a9648b742cc62a8950a2d0e96b1b26628599`. **Candidate on `qa/kennels-live-deck`, not yet merged into main.**
 
-5.10 registered route [47866187960](https://github.com/zampolit73/Misdeal/actions/runs/47866187960) native job 146793025195 completed successfully: 12 actual restart/choice/fight phases, 375 checks; headless job 146793025733 still running at observation. Older 5.5 full headless/native 47866187616 now green after the evidence-only CSV folder import isolation. Prior 5.9 broad PR smoke 47863076899 green. Do not equate native automation with human visual/balance acceptance.
+5.10 registered route [47866187960](https://github.com/zampolit73/Misdeal/actions/runs/47866187960) native job 146793025195 completed successfully: 12 actual restart/choice/fight phases, 375 checks; headless job 146793025733 later passed all 12 phases/353 checks. Older 5.5 full headless/native 47866187616 now green after the evidence-only CSV folder import isolation. Prior 5.9 broad PR smoke 47863076899 green. Do not equate native automation with human visual/balance acceptance.
 
 ## Candidate policy
 
@@ -29,6 +29,15 @@
 
 **Regressions:** 5.9 historical 27/27 terminal routes, 9 exact triples, all 27 pre-battle and attempt ledgers identical to checked-in 5.9 results (28.459/13.680/19.797% means). 18/18 exact pre-III actual 5.7 prefixes. Registered F6 12 phases/353 checks, legacy F6 10 phases/228 checks, Hub 508/508. Targeted GUT 22/22 (23,838 assertions, existing transparent idle-frame repair warning). Local renderer is headless; still known ObjectDB/resource teardown warnings. No art/provenance or licensing changes and no release clearance. Native 5.11 CI required; branch remains gated regardless of local pass.
 
+
+## 5.11a — independent native cohort gate
+
+Exact candidate `8ea2d7a3237970ce828f2afd40fe7136abf5eb81`, [workflow 47868931502](https://github.com/zampolit73/Misdeal/actions/runs/47868931502): **headless SUCCESS**, model gate 12,594 checks/288 runs and actual 15/15 with 6 genuine wins, 9 no-offer and 133 checks. **Native FAILURE** at the first preselected headless-pass case, before a Kennels offer. Independent download of native artifact 16080594238 verified ZIP SHA-256 `87be83352c09097e77bcdcbb6301d4973c64dc6e7818602f44d8057c1a34ee06` and actual log/revision. Knight 2 recruit chooses the same first two cards as headless. Slot III differs: headless offers ash_rest/bone_swarm, native candle_seller/cursed_armory. Slot IV headless offers cursed_kennels/whispering_well, native grave_crossfire/ash_rest. Native terminal marker is genuine NO_OFFER after four resolutions; shell expected five PNGs and exited 1. No target battle occurred; no native success, no demonstrated runtime battle failure. Cause of different offers not established; existing global RNG and timing/renderer differences remain a separate reproducibility question.
+
+Repair QA only: same predeclared 15 input seeds in both modes; headless outcomes stay frozen. Native now runs all 15 rather than selecting six based on headless; classify each actual strict terminal marker, no forced offer, no retry/selection after results. Require all 15 logs, **at least six actual Kennels wins**, all three protagonists, both III/IV and both formations; five unique actual 1280×720 PNGs for each target pass, none for no-offer; exact offer/Fate/Continue/actual scene and lunge checks retained. No-offer cannot satisfy a win, early end/engine error/missing capture still fails. Allow a longer job deadline (90 min) for all 15 real graphical cases; unchanged per-process timeout. No gameplay or production RNG change.
+
+Local verifier recheck of independently downloaded headless ZIP (artifact 16081764544, SHA-256 `82a386734c1e786ef64234a0de7b8ba82a678191358b14b65c93cc47253e2470`): same 15/6/9/133. Negative test replacing Knight 2 headless log with actual native no-offer fails frozen headless; native accepts its no-offer classification but rejects the next actual headless victory lacking native captures. No fabricated native PNG or claim of native completion. Revised CI remains required. Source-only Battery role proposals are separate review PR #163, not part of this QA repair.
+
 ## Next
 
-Inspect latest 5.10 headless result and new 5.11 headless/native CI and screenshots; repair any genuine failure. After green and owner review, merge candidate into main, rerun main broad tests and record observed CI. Until then main remains the 46-card 5.10 registered build. For player review on main use F6 `diversity510`. Do not claim 47-card ordinary F5 available on main until merged. Continue via this branch rather than recreate 5.11.
+Inspect revised 5.11a headless/native CI and actual screenshots; preserve genuine outcomes and repair any failure. After green and owner review, merge candidate into main, rerun main broad tests and record observed CI. Until then main remains the 46-card 5.10 registered build. For player review on main use F6 `diversity510`. Do not claim 47-card ordinary F5 available on main until merged. Continue via this branch rather than recreate 5.11.

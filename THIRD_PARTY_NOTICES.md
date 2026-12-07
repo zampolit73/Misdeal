@@ -1,3 +1,5 @@
+<!-- combat-diversity-61-battery-operator-a: original generated candidate with selected concept reference, exact prompt, lossless master and deterministic atlas; assets/source_archive/combat_diversity_battery_operator/README.md -->
+
 <!-- combat-diversity-60-battery-role-concepts: original text-only generated concept master and exact prompt; assets/source_archive/combat_diversity_battery_roles/README.md -->
 
 <!-- act2-convoy-road-scale-v2: original Misdeal plate with localized generated road edit; docs/qa/arena_scale_pass/README.md -->

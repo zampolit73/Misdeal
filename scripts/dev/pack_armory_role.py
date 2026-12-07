@@ -29,8 +29,14 @@ def materialize(data, size, threshold):
 
 
 def pack(role):
-    source_dir = ROOT / f"assets/source_archive/combat_diversity_armory_{role}"
-    output = ROOT / f"assets/pixel/units/qa_combat_diversity_armory/{role}_b.webp.b64"
+    # Keep the existing Armory outputs byte-identical; reuse the exact same
+    # authored-cel packing contract for the independent Battery candidate.
+    if role == "battery_operator":
+        source_dir = ROOT / "assets/source_archive/combat_diversity_battery_operator"
+        output = ROOT / "assets/pixel/units/qa_combat_diversity_battery/operator_a.webp.b64"
+    else:
+        source_dir = ROOT / f"assets/source_archive/combat_diversity_armory_{role}"
+        output = ROOT / f"assets/pixel/units/qa_combat_diversity_armory/{role}_b.webp.b64"
     layout_bytes = (source_dir / "layout.json").read_bytes()
     layout = json.loads(layout_bytes)
     width, height = layout["cell_size"]
@@ -116,5 +122,5 @@ def pack(role):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("role", choices=["armorer", "watchman"])
+    parser.add_argument("role", choices=["armorer", "watchman", "battery_operator"])
     pack(parser.parse_args().role)

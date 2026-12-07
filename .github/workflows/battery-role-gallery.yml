@@ -1,0 +1,50 @@
+name: Last Battery selected role native gallery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, art/battery-role-concepts]
+    paths:
+      - '.github/workflows/battery-role-gallery.yml'
+      - 'scripts/dev/battery_*animation*.gd'
+      - 'scripts/dev/armory_plate_animation*.gd'
+      - 'scripts/dev/kennels_hound_animation_preview.gd'
+      - 'scripts/dev/qa_hub_catalog.gd'
+      - 'scenes/dev/battery_*animation*.tscn'
+      - 'assets/pixel/units/qa_combat_diversity_battery/**'
+permissions:
+  contents: read
+jobs:
+  gallery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Install native display and software GL
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - name: Import and check GDScript
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery-operator"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Native operator gallery and actual playback
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery-operator"
+          XDG_DATA_HOME=$(mktemp -d) timeout 180s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/armory_plate_animation_smoke.gd -- "$dest" battery_operator 2>&1 | tee "$dest/gallery.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Assertion failed|BATTERY_OPERATOR_SMOKE_FAIL|BATTERY_OPERATOR_ATLAS_FAIL' "$dest/gallery.log"; then exit 1; fi
+          grep -F 'BATTERY_OPERATOR_NATIVE_GALLERY_PASS:' "$dest/gallery.log"
+          test "$(find "$dest" -maxdepth 1 -name '*.png' | wc -l)" -eq 25
+          (cd "$dest" && sha256sum *.png > frames.sha256)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery-operator-native-gallery
+          path: ${{ runner.temp }}/battery-operator/
+          if-no-files-found: error

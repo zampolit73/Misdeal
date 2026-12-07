@@ -3074,6 +3074,27 @@
         "assets/source_archive/combat_diversity_battery_roles/abc_concepts.webp": "82b917a3b7e0fb3b8a8e8ea8249a17b3886c2218859952e82f331469d06059c0",
         "assets/source_archive/combat_diversity_battery_roles/prompt.txt": "2edc12825eeb0aecf81c1aa7ba99f7b94ac53ec5fc67bf1d297a1f70ed785664"
       }
+    },
+    {
+      "id": "combat-diversity-61-battery-operator-a",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and technical packing",
+      "revision": "2026-12-07 Combat Diversity 6.1 selected A Battery operator original 25 authored poses",
+      "obtained_on": "2026-12-07",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/combat_diversity_battery_operator/README.md",
+      "rights_review": "Exact owner-selected project reference, generation prompt, RGBA pixel-exact lossless master and deterministic atlas manifest recorded. DEV provenance only; no external intake, native/player or commercial release clearance.",
+      "files": {
+        "assets/source_archive/combat_diversity_battery_operator/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/combat_diversity_battery_operator/operator_a_master.webp": "0a2901e68e408fd2f17493169a4e41f1e033f101450a9c76931dfd2ce27f635b",
+        "assets/source_archive/combat_diversity_battery_operator/prompt.txt": "6bdef5fa2413c27723c49a423850ce5beb7344ef53386abd24a05d1af8839e52",
+        "assets/source_archive/combat_diversity_battery_operator/layout.json": "2096e45651ea8811a3cbbc5799994ac40df769754e9e1bdf59eb29f64a449d67",
+        "assets/source_archive/combat_diversity_battery_operator/export.json": "323e0f5f4dd15d61e33dec14fcc1597f78fce2d90ce0efbaab30c6c88157a574",
+        "assets/pixel/units/qa_combat_diversity_battery/operator_a.webp.b64": "98613b555e4b42422b35fb58447a6292cadd0c42ec6bd032de83570f3723a707"
+      }
     }
   ],
   "release": {

@@ -2,6 +2,8 @@
 
 2026-12-07 · stacked review branch based on 5.11 candidate `8ea2d7a3237970ce828f2afd40fe7136abf5eb81`. **Concept only, owner selection open.** No changes to runtime code or assets, deck, save, reward, stats, timing or the selected B Artillery Gallery. Keep Kennels live-deck PR #162 unchanged; its exact headless/native 5.11 runs are still in progress at the time of this review.
 
+**Owner selection (2026-12-07): A for both original roles (quartermaster in beret / sword sentry).** B was the artist recommendation only; retain all three concept families. See [6.1 first role candidate](COMBAT_DIVERSITY_6_1.md). This selection is visual only, does not alter B mechanical reference or arena B.
+
 ## Existing battle contract
 
 F6 Act I / БОЙ `diversity23:battery_b` is the established mechanical reference, not a live campaign approval. Two existing formations. Actual [2.2 comparison](COMBAT_DIVERSITY_2_2.md): 56 matched A/B/C triples, 2784/2784 checks; original B 51/56 wins; first bolt loss packed→spread 508.64→310.42 in ten paired openings. B locks the horizontal strip to the nearest living hero at warning, 1.8 s initial delay, 1.3 s warning, 23-unit half-width, 1.7× hit to current opposing occupants including Jack, 0.2 s impact, 3 s rest. Source death cancels; B ordinary attacks continue. C remains diagnostic (solo Ranger Hunt regressions). The plate is the exact owner-selected [Artillery Gallery B](COMBAT_DIVERSITY_1_3.md).
