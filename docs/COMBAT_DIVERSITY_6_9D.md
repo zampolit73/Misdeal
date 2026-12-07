@@ -145,3 +145,5 @@ requires a new revision-specific workflow.
   [Per-arm archive and rerun hashes, marker ledger](qa/combat_diversity_69d/svg_repair.json).
   Replacing the whole group in a *copy* of archive restores 13/13/5877,
   with original coverage still red (not a fresh green remote).
+
+Repair revision [3661b3e](https://github.com/zampolit73/Misdeal/commit/3661b3e36918072de85f8fc882928641ba8de59b) published. Exact-revision CI started: [6.9d 47918089311](https://github.com/zampolit73/Misdeal/actions/runs/47918089311), [6.9c 47918089225](https://github.com/zampolit73/Misdeal/actions/runs/47918089225), [6.9b 47918089185](https://github.com/zampolit73/Misdeal/actions/runs/47918089185). All in progress at observation; no merge or visual approval.
