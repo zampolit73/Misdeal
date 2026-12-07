@@ -1,3 +1,4 @@
+<!-- combat-diversity-62-battery-sentry-a: original generated candidate with selected concept reference, exact prompt, lossless master and deterministic atlas; assets/source_archive/combat_diversity_battery_sentry/README.md -->
 <!-- combat-diversity-61-battery-operator-a: original generated candidate with selected concept reference, exact prompt, lossless master and deterministic atlas; assets/source_archive/combat_diversity_battery_operator/README.md -->
 
 <!-- combat-diversity-60-battery-role-concepts: original text-only generated concept master and exact prompt; assets/source_archive/combat_diversity_battery_roles/README.md -->

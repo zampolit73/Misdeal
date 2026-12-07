@@ -1,0 +1,21 @@
+# Combat Diversity 6.2 — selected A Battery sword sentry animation
+
+2026-12-07 · stacked review PR #163, exact 6.1 base `fee107c83761f877931f6e9d627a03df7fd580f0`. Owner selected A for both original role designs; previously selected arena B and actual 2.2 horizontal artillery B remain unchanged. Both original role atlases are now available independently in F6.
+
+## Delivered
+
+- Original A sentry: round worn iron helmet, bone face, faded scarlet scarf, riveted armor, curved short sword, free offhand. [Exact source, provenance and packing receipt](../assets/source_archive/combat_diversity_battery_sentry/README.md). 25 authored poses: 4 idle, 6 walk, 6 ordinary sword attack, 3 hit, 6 death; 5 clear cells; 160×104 padded cells at sole y100, 960×520 lossless atlas. Common scale 74/227: maximum 74px idle before exact existing skeleton stand-in multiplier 1.25×1.081 (100px displayed); no collision radius/range change. The fourth attack cel illustrates forward contact; actual damage timing not bound. All 347,507 source pixels above established alpha threshold accounted for, piecewise boundary preserves both overlapping x-projections without severing the sword or adjacent pose.
+- F6 → I / АНИМАЦИИ → `diversity62:battery_sentry_a`: **ЧАСОВОЙ · A · 25 КАДРОВ (QA)** at 1× and 3×, both facings, five selectable states, pause/step, selected B plate. Exact existing operator route `diversity61:battery_operator_a` remains. Shared QA preview, strict loader, atlas packing and smoke; no live role registration.
+- Static self-review at exact reduced scale: clear helmet/scarf/sword silhouette, readable raised blade and extended lunge, six progressive collapse poses. Walking poses have similar profile, and the 1× art remains small; actual motion, sword contact, hit feedback, and tactical readability in combat need native/player review. No new gameplay or campaign approval inferred.
+
+## Evidence
+
+Local Godot 4.7.2 editor import passed with no script parser errors; actual fixed 60Hz isolated sentry gallery **1635/1635** checks (all 25 cels × four actors, exact anchor/bounds, no clipping/overlap, natural frame advancement, idle/walk only loop, one-shots stop, unchanged live role cache); operator and three Armory galleries also 1635/1635 each. F6 hub **510** routes. Repack reproduced both new export and atlas byte-for-byte, and existing operator + armorer/watchman outputs unchanged.
+
+Previous exact 6.1 native [run 47874231348](https://github.com/zampolit73/Misdeal/actions/runs/47874231348) job 146821521667 completed successfully with actual log markers `BATTERY_OPERATOR_NATIVE_GALLERY_PASS: 25 actual 1280x720 frames`, `BATTERY_OPERATOR_SMOKE_PASS: 1686 checks`. Artifact 16085055837 recorded 30,018,943 bytes with SHA-256 25dd1594099e9c9ce5559ba9d6420d81e18678c1eaf40cfe582e4f4da05507c5, exact 6.1 revision. Local ZIP download returned HTTP 503 on repeated attempts; no independent PNG inspection claimed. Expanded native workflow executes both galleries, stores separate 25 actual window PNGs, revision and hashes. New CI pending; no local native Xvfb or player approval.
+
+Local full-history license audit cannot resolve the immutable historical baseline in the shallow checkout; separate unchanged validator using current HEAD delta (6 new resources, 875 registered paths, 8 legacy warnings, zero errors). Original project provenance only, strict commercial 14.4 gate remains open. PR #162 revised headless remains green; native job 146810772952 still running at observation. Main remains 46 cards; no new live card, stats, art replacement or campaign feature.
+
+## Next
+
+6.3: isolated actual Battery fight comparison, selected A operator + two A sentries vs original stand-ins on unchanged arena/mechanics B in both formations. Map existing ordinary attack/contact to authored cels without modifying actual attack timing/damage/AI; present non-targetable right-boundary launcher for locked horizontal bolt (rather than a false diagonal shot from moving operator). Verify cancellation, real collision, unchanged damage/HP/timing/ownership, native 1× motion, then real pressure and independent card/slot/reward/save/Last Deal gates. Keep F5/12+XIII, historical controls and rights gate unchanged.

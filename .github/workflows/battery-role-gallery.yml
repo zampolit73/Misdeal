@@ -16,7 +16,7 @@ permissions:
 jobs:
   gallery:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
     steps:
@@ -47,4 +47,22 @@ jobs:
         with:
           name: battery-operator-native-gallery
           path: ${{ runner.temp }}/battery-operator/
+          if-no-files-found: error
+
+      - name: Native sentry gallery and actual playback
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery-sentry"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 180s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/armory_plate_animation_smoke.gd -- "$dest" battery_sentry 2>&1 | tee "$dest/gallery.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Assertion failed|BATTERY_SENTRY_SMOKE_FAIL|BATTERY_SENTRY_ATLAS_FAIL' "$dest/gallery.log"; then exit 1; fi
+          grep -F 'BATTERY_SENTRY_NATIVE_GALLERY_PASS:' "$dest/gallery.log"
+          test "$(find "$dest" -maxdepth 1 -name '*.png' | wc -l)" -eq 25
+          (cd "$dest" && sha256sum *.png > frames.sha256)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery-sentry-native-gallery
+          path: ${{ runner.temp }}/battery-sentry/
           if-no-files-found: error

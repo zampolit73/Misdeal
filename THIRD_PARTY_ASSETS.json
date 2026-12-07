@@ -3095,6 +3095,27 @@
         "assets/source_archive/combat_diversity_battery_operator/export.json": "323e0f5f4dd15d61e33dec14fcc1597f78fce2d90ce0efbaab30c6c88157a574",
         "assets/pixel/units/qa_combat_diversity_battery/operator_a.webp.b64": "98613b555e4b42422b35fb58447a6292cadd0c42ec6bd032de83570f3723a707"
       }
+    },
+    {
+      "id": "combat-diversity-62-battery-sentry-a",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and technical packing",
+      "revision": "2026-12-07 Combat Diversity 6.2 selected A Battery sword sentry original 25 authored poses",
+      "obtained_on": "2026-12-07",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/combat_diversity_battery_sentry/README.md",
+      "rights_review": "Exact owner-selected project reference, generation prompt, RGBA pixel-exact lossless master and deterministic atlas manifest recorded. DEV provenance only; no external intake, native/player or commercial release clearance.",
+      "files": {
+        "assets/source_archive/combat_diversity_battery_sentry/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/combat_diversity_battery_sentry/sentry_a_master.webp": "aa8b72ac4b508bde8cd5d316aad5123ff4a7533b039118423cce04b55b86dd56",
+        "assets/source_archive/combat_diversity_battery_sentry/prompt.txt": "f355d547a409a5cae553fda95304626988292d2035ae3974e7334238ba0a6d17",
+        "assets/source_archive/combat_diversity_battery_sentry/layout.json": "ad195c1a3e6e6ae15bd500f5b9d2518e6413355d4a695c4845bce08f97c8a2f0",
+        "assets/source_archive/combat_diversity_battery_sentry/export.json": "0e9a6868387da82a8bed27394257d9b781a904b18cb01ea9c70563bf7fed7013",
+        "assets/pixel/units/qa_combat_diversity_battery/sentry_a.webp.b64": "54d14445584aa326bd656272d41f686cd1d93819d7b793affe4899e2994a0286"
+      }
     }
   ],
   "release": {
