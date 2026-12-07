@@ -1,5 +1,8 @@
 # Misdeal — changelog
 
+**Verified Orchard 2.4 CI (2026-12-07):** [96 actual rows](qa/combat_diversity_25/cases.json), exact main 76a3023 [Combat Diversity 47763301527](https://github.com/zampolit73/Misdeal/actions/runs/47763301527), Court 47763301516 and broad smoke 47763301720 all green. 1385/1385, 32 triples, 466 F6. Wins A/B/C 32/32 each, human HP loss 845.3/803.1/788.7; redirects 0/6/6, paired focuses and genuinely redirected hits all zero. C fails natural follow-up pressure hypothesis; diagnostic only. Inherited Act II pressure still untested.
+
+
 ## Combat Diversity 2.5 — Ferry native guard follow-up QA (2026-12-07)
 
 - Add isolated C with one ordinary guard attack attempt after successful landing, max 2.5s; preserve hook safety, native stats and previous A/B.

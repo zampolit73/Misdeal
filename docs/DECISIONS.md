@@ -1,5 +1,8 @@
 # Misdeal — active decision register
 
+**Verified Orchard 2.4 CI (2026-12-07):** [96 actual rows](qa/combat_diversity_25/cases.json), exact main 76a3023 [Combat Diversity 47763301527](https://github.com/zampolit73/Misdeal/actions/runs/47763301527), Court 47763301516 and broad smoke 47763301720 all green. 1385/1385, 32 triples, 466 F6. Wins A/B/C 32/32 each, human HP loss 845.3/803.1/788.7; redirects 0/6/6, paired focuses and genuinely redirected hits all zero. C fails natural follow-up pressure hypothesis; diagnostic only. Inherited Act II pressure still untested.
+
+
 **Combat Diversity 2.5 experimental candidate (2026-12-07):** [Ferry](COMBAT_DIVERSITY_2_5.md). C starts an eligible guard's native target focus only on completed pull, selects estimated soonest strike, max 2.5s, at most one attack attempt; normal range, cooldown, damage and movement; next hook warning waits for release, carrier normal recovery unchanged. Explicit post-landing record with true live-to-live redirect; no forced damage or stat inflation. A/B unchanged, no art/owner/production approval. Runtime pending.
 
 

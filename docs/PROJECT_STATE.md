@@ -1,5 +1,8 @@
 # Misdeal — project state
 
+**Verified Orchard 2.4 CI (2026-12-07):** [96 actual rows](qa/combat_diversity_25/cases.json), exact main 76a3023 [Combat Diversity 47763301527](https://github.com/zampolit73/Misdeal/actions/runs/47763301527), Court 47763301516 and broad smoke 47763301720 all green. 1385/1385, 32 triples, 466 F6. Wins A/B/C 32/32 each, human HP loss 845.3/803.1/788.7; redirects 0/6/6, paired focuses and genuinely redirected hits all zero. C fails natural follow-up pressure hypothesis; diagnostic only. Inherited Act II pressure still untested.
+
+
 **Combat Diversity 2.5 — Ferry guard follow-up (2026-12-07):** [candidate and test plan](COMBAT_DIVERSITY_2_5.md). F6 II/БОЙ `diversity26`: A/B unchanged; C after actual completed pull selects one reachable active guard by estimated native arrival, at most one ordinary attack attempt within 2.5s; release on miss/expiry/death/result, no direct hook damage, no overlapping next warning during attempt. Separate 120-fight/40-triple CI matrix plus controlled native strike. Runtime pending; no local Godot in this session. Orchard 2.4 import/legacy audits and Court CI green; new matrix last observed running. Next inspect both exact CI results, record real pressure and inherited cohorts, then Kennels/Armory; no campaign/art changes.
 
 
