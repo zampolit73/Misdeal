@@ -1,5 +1,8 @@
 # Misdeal — active decision register
 
+**Combat Diversity 2.7 experimental candidate (2026-12-07):** [Armory](COMBAT_DIVERSITY_2_7.md). C only changes sweep sector angle 110→70°, same fixed clipped polygon for draw/contact, original 138 radius, 1.1s warning, 2.1× strike, 1.6s recovery and 1.25× vulnerability. Preserve A/B; add same separated deployment with Assault instead of 4s hold to distinguish opener effects. No stats/art/production approval. Runtime pending.
+
+
 **Combat Diversity 2.6 experimental candidate (2026-12-07):** [Kennels](COMBAT_DIVERSITY_2_6.md). C limits repeated special commands via 3s per-hound active native rest after actual release; other hound remains eligible, global rest unchanged. Native hit stop does not consume this time. Same fixed-path contact, no extra attack or stats. No art/owner/production approval; runtime pending.
 
 

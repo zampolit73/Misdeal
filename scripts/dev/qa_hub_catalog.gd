@@ -171,11 +171,20 @@ static func entries() -> Array[Dictionary]:
 		var path := "res://scenes/dev/combat_diversity_armory_" + str(spec[0]) + ".tscn"
 		rows.append({"id":"diversity12:armory_"+str(spec[0]),"act":"I","group":"БОЙ",
 			"title":"ПРОКЛЯТАЯ ОРУЖЕЙНАЯ · "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
-			"search":"diversity12 combat diversity cursed_armory",
+			"search":"diversity12 diversity28 combat diversity cursed_armory",
 			"variant_label":"Расстановка врага (QA):",
 			"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
 			"desc":"Одинаковые противники и характеристики; сравните обычный удар и секторный замах. Арт временный, бой не входит в кампанию."})
 		used[path] = true
+	# Mechanical C: narrower sector, same damage and existing temporary plate.
+	var armory_c := "res://scenes/dev/combat_diversity_armory_c.tscn"
+	rows.append({"id":"diversity28:armory_c","act":"I","group":"БОЙ",
+		"title":"ПРОКЛЯТАЯ ОРУЖЕЙНАЯ · C · УЗКИЙ ЗАМАХ","scene":armory_c,"prep":"party","isolated":true,
+		"search":"diversity28 diversity12 combat diversity cursed_armory",
+		"variant_label":"Расстановка врага (QA):",
+		"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
+		"desc":"Сектор 70° вместо 110°, тот же урон, предупреждение и уязвимость. Временный арт; только QA."})
+	used[armory_c] = true
 	# Owner-selected B first; retain A/C and temporary baseline for reversible F6 comparison.
 	for spec in [["b","B · Артиллерийская галерея · ВЫБРАНО"],["a","A · Открытый бастион"],["c","C · Батарея у пролома"]]:
 		var path := "res://scenes/dev/combat_diversity_battery_art_" + str(spec[0]) + ".tscn"

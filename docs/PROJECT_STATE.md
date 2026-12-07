@@ -1,5 +1,8 @@
 # Misdeal — project state
 
+**Combat Diversity 2.7 — Armory sector candidate (2026-12-07):** [candidate and matrix](COMBAT_DIVERSITY_2_7.md). F6 I/БОЙ `diversity28`: C narrows fixed rendered/tested sector 110→70°, all other geometry, timing, damage and recovery unchanged. A/B preserved; 108 planned natural fights/36 triples including old packed/screened and new spread-assault opening separating placement from hold. CI pending; no local runtime. All eight 2.x candidate implementations present, not eight accepted fights. Next resolve pending Ferry/Kennels/Armory CI and evidence, then native/inherited/role/art/slot gates. No campaign changes.
+
+
 **Combat Diversity 2.6 — Kennels individual native-rest candidate (2026-12-07):** [candidate and plan](COMBAT_DIVERSITY_2_6.md). F6 I/БОЙ `diversity27` C preserves fixed paths, first-body strike, handler death/alternation, adds 3s per-hound active native time after release; partner may lunge independently. Same temporary crypt and roster as A/B; no Kennels art selection. 120-case/40-triple CI planned, no runtime result yet. Ferry 2.5 import passed, matrix pending; Orchard verified diagnostic only. Next verify exact CI, then Armory; no production change.
 
 

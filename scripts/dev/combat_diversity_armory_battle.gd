@@ -3,6 +3,7 @@ extends "res://scripts/battle/battle.gd"
 const SWEEP := preload("res://scripts/dev/combat_diversity_armory_hazard.gd")
 const DEFINITION := preload("res://resources/encounters/qa_combat_diversity/cursed_armory.tres")
 @export var sweeping := true
+@export var narrow_sweep := false
 var armory_hazard: Node2D
 var _pilot_started := false
 var _last_phase := -2
@@ -23,6 +24,7 @@ func _ready() -> void:
 	armory_hazard = SWEEP.new()
 	units_layer.add_child(armory_hazard)
 	armory_hazard.configure(_get_combat_bounds(), units, sweeping)
+	armory_hazard.narrow_sweep = narrow_sweep
 
 func _load_selected_encounter() -> EncounterData:
 	var data := DEFINITION.duplicate() as EncounterData
@@ -30,6 +32,9 @@ func _load_selected_encounter() -> EncounterData:
 		data.title = "ПРОКЛЯТАЯ ОРУЖЕЙНАЯ · A"
 		data.planning_hint = "ОБЫЧНЫЕ АТАКИ · КОНТРОЛЬНАЯ ГРУППА."
 		data.planning_hint_detail = "Те же противники и характеристики, но доспехи атакуют одного героя без специального замаха или уязвимости."
+	elif narrow_sweep:
+		data.title += " · C"
+		data.planning_hint_detail += " Узкий сектор замаха 70°: попробуйте развести героев по сторонам."
 	return data
 
 func _get_placement_regions() -> Array[Rect2]:

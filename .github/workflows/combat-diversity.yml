@@ -160,6 +160,14 @@ jobs:
           grep -F 'DIVERSITY27_SUMMARY ' "$RUNNER_TEMP/diversity-kennels-rest.log"
           grep -F 'DIVERSITY27_RESULT ' "$RUNNER_TEMP/diversity-kennels-rest.log"
           if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/diversity-kennels-rest.log"; then exit 1; fi
+      - name: Armory A/B/C sector and opening matrix
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) timeout 600s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/combat_diversity_armory_sector_audit.gd 2>&1 | tee "$RUNNER_TEMP/diversity-armory-sector.log"
+          test "$(grep -c '^DIVERSITY28_CASE ' "$RUNNER_TEMP/diversity-armory-sector.log")" = 108
+          grep -F 'DIVERSITY28_SUMMARY ' "$RUNNER_TEMP/diversity-armory-sector.log"
+          grep -F 'DIVERSITY28_RESULT ' "$RUNNER_TEMP/diversity-armory-sector.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/diversity-armory-sector.log"; then exit 1; fi
       - name: QA hub catalog
         run: |
           set -euo pipefail

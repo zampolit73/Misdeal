@@ -7,6 +7,8 @@ const RECOVER := 2
 const TRIGGER_RANGE := 110.0
 const SWEEP_RADIUS := 138.0
 const HALF_ANGLE := PI * 55.0 / 180.0
+const NARROW_HALF_ANGLE := PI * 35.0 / 180.0
+var narrow_sweep := false
 const WARNING_SECONDS := 1.1
 const RECOVERY_SECONDS := 1.6
 const IMPACT_SECONDS := 0.18
@@ -130,8 +132,9 @@ func _try_warning() -> void:
 	# Fixed polygon clipped to the walkable floor. The same polygon is
 	# rendered and tested at impact (feet positions, not sprite bounds).
 	var wedge := PackedVector2Array([locked_origin])
+	var half_angle := NARROW_HALF_ANGLE if narrow_sweep else HALF_ANGLE
 	for i in range(33):
-		var angle := lerpf(-HALF_ANGLE, HALF_ANGLE, float(i) / 32.0)
+		var angle := lerpf(-half_angle, half_angle, float(i) / 32.0)
 		wedge.append(locked_origin + locked_direction.rotated(angle) * SWEEP_RADIUS)
 	var floor := PackedVector2Array([bounds.position, Vector2(bounds.end.x, bounds.position.y), bounds.end, Vector2(bounds.position.x, bounds.end.y)])
 	footprint = Geometry2D.intersect_polygons(wedge, floor)

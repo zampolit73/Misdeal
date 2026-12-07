@@ -1,5 +1,10 @@
 # Misdeal — next session
 
+## Combat Diversity 2.7 — Cursed Armory sector candidate (2026-12-07)
+
+[Candidate and test plan](COMBAT_DIVERSITY_2_7.md). F6 I/БОЙ `diversity28` A/B retained, C fixed 70° instead of 110° sector, same 138 radius, 1.1s warning, 2.1× damage, 1.6s recovery and 1.25× vulnerability. Same temporary art. CI 108 planned natural cases/36 triples, six party profiles, two layouts, packed/screened/added spread-assault (same separated positions as screened, no 4s hold); controlled B/C angle and native damage fixture separate, `DIVERSITY28_SUMMARY/RESULT`. No local runtime or measured new results. All eight 2.x candidate implementations present, **not accepted**. At last check Ferry 3a7cfcb CI 47764879737 running legacy audits, Court green; Kennels 4f80a69 CI 47765470080 importing. First inspect exact runs for Ferry/Kennels/Armory, fix failures, archive actual rows including negative evidence. Then prioritize unresolved pressure (Orchard, Ferry, Weaver, Battery solo, etc.), authentic inherited cohorts, native motion/readability and distinct role/art/card/slot gates. Preserve approved Battery/Orchard B, undecided Kennels art, 12+XIII/F5/save/rewards and separate 14.4 rights lane. No campaign changes.
+
+
 ## Combat Diversity 2.6 — Kennels individual native-rest candidate (2026-12-07)
 
 [Candidate and test plan](COMBAT_DIVERSITY_2_6.md). F6 I/БОЙ `diversity27` A/B original plus C 3s per-hound active native rest after release, partner independently eligible, same exact temporary crypt and actors. Separate 120 planned natural cases, 40 triples, controlled rest/death fixture, `DIVERSITY27_SUMMARY/RESULT`. No local Godot or measured result yet. Ferry 2.5 exact 3a7cfcb CI 47764879737 import passed, new matrix pending; original broad smoke cancelled after docs-only commit bb3f17f, inspect actual current run rather than claiming failure. Orchard verified 96/1385, no redirected/paired hits. First inspect both exact CI runs and fix any failures, assess inherited pressure, then Armory. Preserve selected Battery/Orchard B, undecided Kennels A/B/C visuals, F5/12+XIII/save/rewards/14.4. No campaign changes.

@@ -1,5 +1,11 @@
 # Misdeal — changelog
 
+## Combat Diversity 2.7 — Armory sector QA (2026-12-07)
+
+- Add isolated C with narrower 70° fixed sector, unchanged damage, warning and recovery; retain A/B.
+- Add 108-case matched matrix with a spread-assault control and direct angle/HP boundary fixture. Runtime and balance pending; no campaign or art changes.
+
+
 ## Combat Diversity 2.6 — Kennels individual native-rest QA (2026-12-07)
 
 - Add isolated C: each released hound gets at least 3s active native time before another special; partner remains eligible, existing geometry and damage retained.

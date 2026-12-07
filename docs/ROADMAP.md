@@ -1,5 +1,8 @@
 # Misdeal — active roadmap
 
+**Combat Diversity 2.7:** [Armory C](COMBAT_DIVERSITY_2_7.md), isolated narrower sweep 70°, 108 planned natural fights/36 triples, new spread-assault control. Eight of eight 2.x candidates implemented, acceptance OPEN. Verify Ferry/Kennels/Armory CI and actual evidence before next balance iteration; review inherited cohorts and native readability, then role/card/arena approval and slot plan. No F5 promotion.
+
+
 **Combat Diversity 2.6:** [Kennels C](COMBAT_DIVERSITY_2_6.md), isolated 3s individual native rest after recovery, preserves A/B and art alternatives. 120 planned real fights, CI pending. Evaluate ordinary hits, special counterplay and inherited profiles; check Ferry CI before continuing, then Armory and visual/slot gates.
 
 
