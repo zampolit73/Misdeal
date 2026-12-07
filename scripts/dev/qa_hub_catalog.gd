@@ -194,6 +194,15 @@ static func entries() -> Array[Dictionary]:
 			"variant_label":"Расстановка врага (QA):","variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
 			"desc":("Выбранный замах 110°. " if spec[0] == "b" else "Контроль для сравнения с выбранным замахом 110°. ") + "Три оригинальные роли B, временная арена. Только QA. F9 — повтор, F10 — хаб."})
 		used[path] = true
+	# Directional armorer candidate; original selected B remains comparison.
+	var armory_contact := "res://scenes/dev/combat_diversity_armory_contact_b.tscn"
+	rows.append({"id":"diversity44:armory_contact_b","act":"I","group":"БОЙ",
+		"title":"ПРОКЛЯТАЯ ОРУЖЕЙНАЯ · B · УДАР МОЛОТОМ","scene":armory_contact,"prep":"party","isolated":true,
+		"search":"diversity44 combat diversity cursed armory directional contact",
+		"variant_label":"Расстановка врага (QA):",
+		"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
+		"desc":"Замах 110° без изменений. Оружейник выбирает нижний удар по положению цели. Сравнить с исходным B. Только QA."})
+	used[armory_contact] = true
 	# Owner-selected B first; retain A/C and temporary baseline for reversible F6 comparison.
 	for spec in [["b","B · Артиллерийская галерея · ВЫБРАНО"],["a","A · Открытый бастион"],["c","C · Батарея у пролома"]]:
 		var path := "res://scenes/dev/combat_diversity_battery_art_" + str(spec[0]) + ".tscn"

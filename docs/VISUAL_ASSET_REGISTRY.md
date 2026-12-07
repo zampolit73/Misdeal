@@ -1139,3 +1139,8 @@ The exact B export at `assets/pixel/battle/arenas/qa_art_correction_84/grave_bel
 ## Art Correction 8.5 — Funeral Procession context candidates
 
 User selected B on 2026-12-04: exact `assets/pixel/battle/arenas/qa_art_correction_85/funeral_procession_b.webp` (1280×720 RGB WebP Q91) is the static production plate only for `funeral_procession`. C remains QA-only. Original PNGs, prompts and hashes archived in [source receipt](../assets/source_archive/art_correction_85/README.md). Exact D151 approved bell-free card and real Last Rite sprites unchanged. Original A and its living mask remain for Graveyard Ambush/Bone Shepherd, and F6 restores A. No new generated asset or export at promotion. [Review](qa/anti_slop_art_correction/FUNERAL_PROCESSION_ARENA.md).
+
+
+## Combat Diversity 4.4 — directional Armorer B contact candidate
+
+Four original authored impact/follow-through cels, 640×104 lossless packed WebP base64, separate from canonical armorer B; QA instance-only, selected by screen-space strike direction. [Source receipt](../assets/source_archive/combat_diversity_armory_armorer_contact/README.md), [paired QA](COMBAT_DIVERSITY_4_4.md). Project-origin DEV provenance; no owner animation/arena or release approval.

@@ -68,6 +68,13 @@ func _run() -> void:
 	if not "110°" in armory[0]["title"]:
 		_fail("Armory owner-selected mechanic must be 110 degrees")
 		return
+	hub.get_node("Search").text = "diversity44"
+	hub.call("_show_group", "БОЙ")
+	await process_frame
+	var directional: Array = hub.get_visible_entries()
+	if directional.size() != 1 or directional[0].id != "diversity44:armory_contact_b" or directional[0].variants.size() != 2:
+		_fail("Directional candidate must have its own route and two formations")
+		return
 	print("OPT4_QA_HUB_PASS: ", entries.size(), " live F6 routes; all categories, paths and controls valid")
 	hub.queue_free()
 	await process_frame

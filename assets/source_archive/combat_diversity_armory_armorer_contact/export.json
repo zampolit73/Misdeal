@@ -1,0 +1,128 @@
+{
+  "source_sha256": "35b066c60012b482e2854dd09d0ff1b840f59601066470aede883dc4aa6b269a",
+  "layout_sha256": "126cd86166529128056db829b1c33e7cc9c66f6ab572556246a3ce914dada333",
+  "output_sha256": "443e6e89241837f087313646cad4e91a9831ef57dabc3e0ca1b419ac62f6e8db",
+  "size": [
+    640,
+    104
+  ],
+  "accounted_material_pixels": 465933,
+  "cells": [
+    {
+      "clip": "qa_attack_down_far",
+      "cel": 3,
+      "crop": [
+        0,
+        0,
+        670,
+        618
+      ],
+      "anchor_x": 257,
+      "material_pixels": 116450,
+      "source_bbox": [
+        62,
+        132,
+        652,
+        544
+      ],
+      "packed_bbox": [
+        52,
+        41,
+        138,
+        101
+      ],
+      "paste_xy": [
+        52,
+        41
+      ],
+      "rgba_sha256": "7565cb8e0414703d659eff033ea39ce3d60a803a718b9736ea9ad696954704e2"
+    },
+    {
+      "clip": "qa_attack_down_far",
+      "cel": 4,
+      "crop": [
+        670,
+        0,
+        1272,
+        618
+      ],
+      "anchor_x": 891,
+      "material_pixels": 112018,
+      "source_bbox": [
+        24,
+        93,
+        531,
+        544
+      ],
+      "packed_bbox": [
+        51,
+        36,
+        125,
+        101
+      ],
+      "paste_xy": [
+        51,
+        36
+      ],
+      "rgba_sha256": "b34ebec95e31281e6ed367835dd8c02d8aca9e53e56250988bcc1756136f61f9"
+    },
+    {
+      "clip": "qa_attack_down_close",
+      "cel": 3,
+      "crop": [
+        0,
+        618,
+        670,
+        1237
+      ],
+      "anchor_x": 293,
+      "material_pixels": 118702,
+      "source_bbox": [
+        80,
+        28,
+        525,
+        544
+      ],
+      "packed_bbox": [
+        49,
+        26,
+        114,
+        101
+      ],
+      "paste_xy": [
+        49,
+        26
+      ],
+      "rgba_sha256": "2e964f51407e10e1d717155d0e699d1dd3cd8ccb811d330de9813c16ccae9f76"
+    },
+    {
+      "clip": "qa_attack_down_close",
+      "cel": 4,
+      "crop": [
+        670,
+        618,
+        1272,
+        1237
+      ],
+      "anchor_x": 911,
+      "material_pixels": 118763,
+      "source_bbox": [
+        22,
+        26,
+        476,
+        544
+      ],
+      "packed_bbox": [
+        48,
+        26,
+        114,
+        101
+      ],
+      "paste_xy": [
+        48,
+        26
+      ],
+      "rgba_sha256": "4ec8eb60bc520e5618e46616817ec1fb892c5b06e12c7c3488faec219de11dcf"
+    }
+  ]
+}

@@ -2931,6 +2931,27 @@
         "assets/source_archive/combat_diversity_armory_watchman/export.json": "cedce325f48f06bb4ad03521e44895765d0ec679cb70b84738e890e52891c138",
         "assets/pixel/units/qa_combat_diversity_armory/watchman_b.webp.b64": "6488c1d7f26728f729c666910d3903186e3acd68eeb539d37d34307741d786dc"
       }
+    },
+    {
+      "id": "combat-diversity-44-armory-armorer-directional-candidate",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and technical packing",
+      "revision": "2026-12-07 Combat Diversity 4.4 isolated directional armorer B contact correction",
+      "obtained_on": "2026-12-07",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/combat_diversity_armory_armorer_contact/README.md",
+      "rights_review": "Original generated transparent source; exact internal reference crops, original prompt, lossless master, layout and export registered. Development provenance only; no external intake, owner motion acceptance or commercial release clearance.",
+      "files": {
+        "assets/source_archive/combat_diversity_armory_armorer_contact/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/combat_diversity_armory_armorer_contact/downward_contact_master.webp": "35b066c60012b482e2854dd09d0ff1b840f59601066470aede883dc4aa6b269a",
+        "assets/source_archive/combat_diversity_armory_armorer_contact/prompt.txt": "6adf12844f2614423f016f56a371e1a5d9ac5e9233d2c8bb4b212cef7a2efefb",
+        "assets/source_archive/combat_diversity_armory_armorer_contact/layout.json": "126cd86166529128056db829b1c33e7cc9c66f6ab572556246a3ce914dada333",
+        "assets/source_archive/combat_diversity_armory_armorer_contact/export.json": "c2c8f946d8e40060af63b29edf4490438563946726231948b818f72638e99a39",
+        "assets/pixel/units/qa_combat_diversity_armory/armorer_b_down.webp.b64": "443e6e89241837f087313646cad4e91a9831ef57dabc3e0ca1b419ac62f6e8db"
+      }
     }
   ],
   "release": {

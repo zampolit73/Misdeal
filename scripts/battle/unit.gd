@@ -228,6 +228,7 @@ var qa_contact_pose: Dictionary = {}
 var qa_cell_height := ANIM_CELL_HEIGHT
 var qa_sole_y := ANIM_SOLE_Y
 var qa_walk_settle := false
+var qa_attack_variant := "attack"
 # Encounter-owned visual override only; native animation timer/RNG keeps running.
 var qa_held_attack_cel := -1
 var qa_command_texture: Texture2D
@@ -1059,6 +1060,19 @@ func _apply_qa_held_attack() -> void:
 func _enemy_contact_pose() -> Dictionary:
 	return qa_contact_pose if qa_contact_frames != null and sprite_frames == qa_contact_frames else ENEMY_CONTACT_POSES[visual_role]
 
+# QA art-only direction selected before the real strike by its isolated
+# scene. A new strike always chooses again; clocks/targets stay native.
+func select_qa_attack_variant(clip: String) -> void:
+	if qa_contact_frames != null and sprite_frames == qa_contact_frames and sprite_frames.has_animation(clip) and sprite_frames.get_frame_count(clip) == 6:
+		qa_attack_variant = clip
+	else:
+		qa_attack_variant = "attack"
+
+func _enemy_attack_texture(cel: int) -> Texture2D:
+	if qa_contact_frames != null and sprite_frames == qa_contact_frames and sprite_frames.has_animation(qa_attack_variant):
+		return sprite_frames.get_frame_texture(qa_attack_variant,cel)
+	return sprite_frames.get_frame_texture("attack",cel)
+
 func _live_enemy_contact_sync() -> bool:
 	if team != 1 or not ENEMY_CONTACT_POSES.has(visual_role):
 		return false
@@ -1615,7 +1629,7 @@ func _play_frame_one_shot(name: String) -> void:
 			"ranger": pose = 4
 			"gart": pose = 3
 			_: pose = 5
-	art_sprite.texture = sprite_frames.get_frame_texture(name, pose)
+	art_sprite.texture = _enemy_attack_texture(pose) if name == "attack" and qa_attack_variant != "attack" else sprite_frames.get_frame_texture(name, pose)
 	if name == "death":
 		frame_one_shot_time = INF
 	else:
@@ -1734,7 +1748,7 @@ func _update_frame_animation(delta: float) -> void:
 		frame_texture = sprite_frames.get_frame_texture("idle", 0)
 		for hold: Array in _enemy_contact_pose()["recovery"]:
 			if frame_time < float(hold[0]):
-				frame_texture = sprite_frames.get_frame_texture("attack", int(hold[1]))
+				frame_texture = _enemy_attack_texture(int(hold[1]))
 				break
 	# A post-movement recovery has already replaced recoil. Keep its
 	# displayed texture until the next movement sample, including early

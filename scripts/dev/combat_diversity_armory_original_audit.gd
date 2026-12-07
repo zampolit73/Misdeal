@@ -79,7 +79,7 @@ func _record_damage(attacker: BattleUnit, victim: BattleUnit, amount: float, b: 
 		"source":[attacker.position.x,attacker.position.y],"target":[victim.position.x,victim.position.y]})
 	if not original or attacker.team != 1 or amount <= 0.0:
 		return
-	var good := attacker.art_sprite.texture == attacker.sprite_frames.get_frame_texture("attack",3)
+	var good := attacker.art_sprite.texture == attacker._enemy_attack_texture(3)
 	if kind == "sweep":
 		good = good and attacker.art_sprite.flip_h == (b.armory_hazard.locked_direction.x < 0.0)
 		sweep_damage_contacts += int(good)
@@ -131,6 +131,10 @@ func _cel(actor: BattleUnit) -> String:
 		for i in range(actor.sprite_frames.get_frame_count(name)):
 			if actor.art_sprite.texture == actor.sprite_frames.get_frame_texture(name,i):
 				return name+":"+str(i)
+	if actor.qa_attack_variant != "attack" and actor.sprite_frames.has_animation(actor.qa_attack_variant):
+		for i in range(actor.sprite_frames.get_frame_count(actor.qa_attack_variant)):
+			if actor.art_sprite.texture == actor.sprite_frames.get_frame_texture(actor.qa_attack_variant,i):
+				return "attack:"+str(i)
 	return ""
 
 func _visual_snapshot(b: Control) -> Dictionary:

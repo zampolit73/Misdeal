@@ -1,0 +1,8 @@
+# Armorer B directional impact candidate — 4.4
+
+Original project image generation, 2026-12-07, for isolated development QA. No external imagery, new role design, owner acceptance or commercial release clearance.
+
+- Original returned PNG 1272×1237 RGBA, 1,360,092 bytes, SHA-256 `c044c090eedf511f84052039a9b5bddd394832fc93b6ab6aaba0aebe5a5d8f0e`. Lossless WebP master preserves the exact decoded RGBA SHA-256 `14b4a8848be921d98c66ae75baa069d34c52e968ef2e58ffbcfa6321eca79671`. Prompt reproduced in prompt.txt.
+- Both model references were direct PNG crops of the existing original grip master `../combat_diversity_armory_armorer/armorer_b_grip_master.webp` (SHA-256 `4627a1df5795db75ffcffabb5ed0f1ff9ae497620b523e600aaffc5cdcf41997`): contact crop (1086,0,1448,352) SHA-256 `fea0761d0a86b2b595a3dfe5db3010343187adf9353d82e8fa5c816a9a6a2cbd`; follow-through (1448,0,1810,352) SHA-256 `2a31790ae73ff6069ac349ec849a1518022846cd1324712c117291dc58171d23`.
+- Four separately drawn poses: top left far/down contact, top right far/down follow-through, bottom left near/down contact, bottom right near/down follow-through.
+- Layout partitions every source pixel (x=670, y=618). Shared 0.145 scale, source foot anchor, binary alpha threshold 128, nearest pixel resampling and transparent padding; four 160×104 cells at sole row 100, 465933 thresholded source pixels accounted. No redrawing, weapon stretching or runtime sprite translation. See layout.json, export.json and scripts/dev/pack_armorer_contact.py. Packed output is 640×104 RGBA lossless WebP base64. Original 4.0 atlas remains intact; both alternate clips keep canonical cels 0,1,2,5 and replace only 3,4.

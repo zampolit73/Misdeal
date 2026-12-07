@@ -11,6 +11,8 @@ on:
       - 'scripts/battle/planning/**'
       - 'scripts/dev/combat_diversity_kennels_pair_battle.gd'
       - 'scripts/dev/combat_diversity_armory_original_battle.gd'
+      - 'scripts/dev/combat_diversity_armory_contact_battle.gd'
+      - 'scripts/dev/armorer_contact_candidate.gd'
 permissions:
   contents: read
 jobs:
@@ -52,6 +54,10 @@ jobs:
               test -f "$dest/diversity42_armory_original_${route}_${formation}_picker.png"
               test -f "$dest/diversity42_armory_original_${route}_${formation}_combat.png"
             done
+          done
+          for formation in 0 1; do
+            test -f "$dest/diversity44_armory_contact_b_${formation}_picker.png"
+            test -f "$dest/diversity44_armory_contact_b_${formation}_combat.png"
           done
           (cd "$dest" && sha256sum *.png > frames.sha256)
       - uses: actions/upload-artifact@v4

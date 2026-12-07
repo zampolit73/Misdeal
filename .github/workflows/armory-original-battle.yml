@@ -9,6 +9,10 @@ on:
       - 'scripts/battle/battle.gd'
       - 'scripts/dev/combat_diversity_armory*.gd'
       - 'scripts/dev/armory_plate_animation_preview.gd'
+      - 'scripts/dev/armorer_contact*.gd'
+      - 'scripts/dev/armory_motion_capture.gd'
+      - 'scripts/ci/verify_armorer_contact.py'
+      - 'docs/qa/combat_diversity_43/cases.json'
       - 'scripts/dev/qa_hub_catalog.gd'
       - 'scenes/dev/combat_diversity_armory*.tscn'
       - 'assets/pixel/units/qa_combat_diversity_armory/**'
@@ -38,6 +42,14 @@ jobs:
           if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Assertion failed|ARMORY_ORIGINAL_ART_FAIL|ERROR: DIVERSITY42' "$RUNNER_TEMP/armory-original-headless.log"; then exit 1; fi
           test "$(grep -c '^DIVERSITY42_CASE ' "$RUNNER_TEMP/armory-original-headless.log")" = 216
           grep -F 'DIVERSITY42_RESULT ' "$RUNNER_TEMP/armory-original-headless.log"
+      - name: Exact paired directional contact matrix
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/armorer-contact-headless"
+          mkdir -p "$dest"
+          XDG_DATA_HOME=$(mktemp -d) timeout 600s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/armorer_contact_audit.gd -- "$dest" 2>&1 | tee "$dest/capture.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|ARMORY_MOTION_FAIL' "$dest/capture.log"; then exit 1; fi
+          python3 scripts/ci/verify_armorer_contact.py "$dest/motion.json"
       - name: Actual native combat frames, before/contact/after
         run: |
           set -euo pipefail
@@ -76,3 +88,4 @@ jobs:
             ${{ runner.temp }}/armory-original-import.log
             ${{ runner.temp }}/armory-original-headless.log
             ${{ runner.temp }}/armory-original-native/
+            ${{ runner.temp }}/armorer-contact-headless/

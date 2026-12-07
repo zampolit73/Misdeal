@@ -65,12 +65,15 @@ func _painted_points(texture: Texture2D, region: Rect2i, step: int, cache: Dicti
 	cache[id] = points
 	return points
 
+func _weapon_region(attacker: BattleUnit) -> Rect2i:
+	return WEAPON_REGIONS[attacker.visual_role]
+
 func _weapon_gap(attacker: BattleUnit, victim: BattleUnit) -> Dictionary:
 	# Actual displayed cel and post-damage victim sprite; sample opaque
 	# weapon pixels, not the padded cell or the victim's collision circle.
 	var a := attacker.art_sprite
 	var v := victim.art_sprite
-	var blade := _painted_points(a.texture,WEAPON_REGIONS[attacker.visual_role],1,weapon_points)
+	var blade := _painted_points(a.texture,_weapon_region(attacker),1,weapon_points)
 	var body := _painted_points(v.texture,Rect2i(Vector2i.ZERO,Vector2i(v.texture.get_size())),2,alpha_points)
 	_check(not blade.is_empty() and not body.is_empty(),"weapon/victim painted pixels exist")
 	if blade.is_empty() or body.is_empty():
@@ -99,7 +102,7 @@ func _ordinary_motion(attacker: BattleUnit,victim: BattleUnit,amount: float,b: C
 		return
 	var row := {"type":"contact","kind":"ordinary","role":attacker.visual_role,"victim":victim.visual_role,
 		"actor_index":b.units.find(attacker),"victim_index":b.units.find(victim),"amount":amount,
-		"seconds":b.combat_elapsed,"pose":_cel(attacker),"left":attacker.art_sprite.flip_h}
+		"seconds":b.combat_elapsed,"pose":_cel(attacker),"left":attacker.art_sprite.flip_h,"attack_variant":attacker.qa_attack_variant}
 	row.merge(_weapon_gap(attacker,victim))
 	evidence.append(row)
 	_log(row.duplicate(true))
