@@ -12,6 +12,7 @@
 
 ## Art, UI and animation
 
+- [Combat Diversity 3.1 — original Kennels role concepts and native evidence](COMBAT_DIVERSITY_3_1.md).
 - [Art direction](ART_DIRECTION.md) · [design system and surface overrides](DESIGN_SYSTEM.md) · [asset registry](VISUAL_ASSET_REGISTRY.md) · [art provenance](../assets/source_archive/).
 - [DS2 checkpoint](DS2_CHECKPOINT.md) · [DS3 foundation](DS3_FOUNDATION.md) · [shared card contracts](UNIFIED_CARD_SYSTEM_V1.md).
 - [Unit Pack 1](UNIT_ANIMATION_PACK1.md) · [Pack 2](UNIT_ANIMATION_PACK2.md) · [D153 atlases](D153_ANIMATION_ATLASES.md) · [D412 heroes](D412_THREE_HERO_PACK_QA.md) · [D420 enemies](ENEMY_VISUAL_POLISH_V2_REVIEW.md).

@@ -1,3 +1,7 @@
+## Guard Kennels role concepts A/B/C · Combat Diversity 3.1 (7 December 2026)
+
+One original project-generated 2172×724 RGB comparison, pixel-identical lossless WebP master and exact prompt in `assets/source_archive/combat_diversity_kennels_roles/`, excluded from Godot import. [Source receipts](../assets/source_archive/combat_diversity_kennels_roles/README.md); registry `combat-diversity-31-kennels-role-concepts`. Three distinct hound/handler pairs; B recommended, muzzle must permit bite. No owner selection, no atlas or runtime asset. [Native base and review](COMBAT_DIVERSITY_3_1.md).
+
 ## Guard Kennels arena A/B/C · Combat Diversity 1.7 (7 December 2026)
 
 Three original recovered project-generated 1280×720 lossless WebP static candidate plates in `assets/pixel/battle/arenas/qa_combat_diversity_kennels/` plus full pixel-identical 1672×941 masters outside Godot import. [Source receipts and recovered brief](../assets/source_archive/combat_diversity_kennels_art/README.md), registry `combat-diversity-17-kennels-art`, static actor comparison. A vaulted stone cells / B guard courtyard / C breached kennels; B recommended, no owner choice. Exact 1.6 B mechanics in F6 only; preserve original reference/QA baseline. Exact prompt not recovered, no external intake identified, native and rights gate open.

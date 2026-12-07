@@ -2791,6 +2791,24 @@
         "assets/source_archive/combat_diversity_kennels_art/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "docs/qa/combat_diversity_17/comparison.jpg": "974c01a2dea9d0da66063c8356fa3903fb673ff181997e1e2fd5d9bb3d12c167"
       }
+    },
+    {
+      "id": "combat-diversity-31-kennels-role-concepts",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation",
+      "revision": "2026-12-07 Combat Diversity 3.1 original A/B/C hound and handler concept comparison",
+      "obtained_on": "2026-12-07",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/combat_diversity_kennels_roles/README.md",
+      "rights_review": "Original generated concept, exact prompt and internal reference identities and hashes recorded; pixel-identical lossless master verified. No third-party asset intake, no runtime integration or owner selection. Development provenance only; independent commercial rights review and strict release gate remain open.",
+      "files": {
+        "assets/source_archive/combat_diversity_kennels_roles/abc_concepts.webp": "651b66a2708822f40fc01dd28e37d5e97bdf216222c41c44eb27275385acd24b",
+        "assets/source_archive/combat_diversity_kennels_roles/prompt.txt": "3b07b00e82631e7995da5d43d4cd03351904c87ba9fa3cd7e708e51102bfbb97",
+        "assets/source_archive/combat_diversity_kennels_roles/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
     }
   ],
   "release": {
