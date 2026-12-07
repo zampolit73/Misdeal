@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/dev/combat_diversity_kennels_pair_b.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://assets/pixel/battle/arenas/qa_combat_diversity_kennels/c.webp" id="2"]
+
+[node name="KennelsOriginalArenaC" instance=ExtResource("1")]
+arena_review = true
+preview_texture = ExtResource("2")
+preview_label = "C"

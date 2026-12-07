@@ -122,6 +122,18 @@ func _run() -> void:
 	if registered_routes.size()!=2 or registered_routes[0].id!="diversity412:armory_registered_3" or registered_routes[1].id!="diversity412:armory_registered_3_resume" or not registered_routes[0].armory_registered or not registered_routes[1].armory_registered:
 		_fail("Independent registered Armory start and resume routes missing")
 		return
+	hub.get_node("Search").text = "diversity50"
+	hub.call("_show_group", "БОЙ")
+	await process_frame
+	var kennels_arenas: Array = hub.get_visible_entries()
+	if kennels_arenas.size()!=3:
+		_fail("Kennels original role arena review needs all three exact backgrounds")
+		return
+	for i in range(3):
+		var row: Dictionary = kennels_arenas[i]
+		if row.id!="diversity50:kennels_arena_"+["a","b","c"][i] or not row.isolated or row.variants.size()!=2 or "ВЫБРАНО" in row.title:
+			_fail("Kennels arena review must retain two layouts and no inferred approval")
+			return
 	print("OPT4_QA_HUB_PASS: ", entries.size(), " live F6 routes; all categories, paths and controls valid")
 	hub.queue_free()
 	await process_frame

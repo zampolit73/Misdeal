@@ -1,0 +1,73 @@
+name: Kennels original roles arena A-B-C native review
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kennels-original-arenas.yml'
+      - 'scripts/battle/unit.gd'
+      - 'scripts/dev/combat_diversity_kennels*.gd'
+      - 'scripts/dev/kennels_hound_animation_preview.gd'
+      - 'scripts/dev/qa_hub_catalog.gd'
+      - 'scenes/dev/combat_diversity_kennels*.tscn'
+      - 'assets/pixel/units/qa_combat_diversity_kennels/**'
+      - 'assets/pixel/battle/arenas/qa_combat_diversity_kennels/**'
+permissions:
+  contents: read
+jobs:
+  paired-battle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import project
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/kennels-original-arena-import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/kennels-original-arena-import.log"; then exit 1; fi
+      - name: Matched natural headless battles
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/combat_diversity_kennels_original_arena_audit.gd 2>&1 | tee "$RUNNER_TEMP/kennels-original-arena-headless.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Assertion failed|KENNELS_PAIR_ART_FAIL|ERROR: DIVERSITY50' "$RUNNER_TEMP/kennels-original-arena-headless.log"; then exit 1; fi
+          grep -F 'DIVERSITY50_RESULT' "$RUNNER_TEMP/kennels-original-arena-headless.log"
+      - name: Real native battle frames
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/kennels-original-arena-native"
+          mkdir -p "$dest"
+          XDG_DATA_HOME=$(mktemp -d) timeout 360s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/combat_diversity_kennels_original_arena_audit.gd -- "$dest" 2>&1 | tee "$dest/native.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Assertion failed|KENNELS_PAIR_ART_FAIL|ERROR: DIVERSITY50' "$dest/native.log"; then exit 1; fi
+          grep -F 'DIVERSITY50_RESULT' "$dest/native.log"
+          python - "$dest" <<'PY'
+          import json, pathlib, struct, sys
+          root = pathlib.Path(sys.argv[1])
+          manifest = json.loads((root / "manifest.json").read_text())
+          result = manifest["result"]
+          assert result["failures"] == 0 and result["exact_pairs"] == result["pairs"] == 8 and result["cases"] == 12, result
+          files = root.glob("*.png")
+          assert {p.name for p in files} == {f["file"] for f in manifest["frames"]}
+          for f in manifest["frames"]:
+              data = (root / f["file"]).read_bytes()
+              assert data[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", data[16:24]) == (1280,720), f
+          for arena in ("a", "b", "c"):
+              for party in ("knight", "knight_ranger_mage"):
+                  for layout in (0, 1):
+                      for phase in ("prep", "result"):
+                          assert f"pair_arena_{arena}_b_{party}_{layout}_{phase}.png" in {f["file"] for f in manifest["frames"]}
+          for label in ("hound_walk", "hound_death", "hound_lunge_contact", "handler_contact"):
+              assert any(f["file"].startswith("pair_") and f["file"].endswith(label+".png") for f in manifest["frames"]), label
+          PY
+          (cd "$dest" && sha256sum *.png > frames.sha256)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kennels-original-arenas
+          path: |
+            ${{ runner.temp }}/kennels-original-arena-import.log
+            ${{ runner.temp }}/kennels-original-arena-headless.log
+            ${{ runner.temp }}/kennels-original-arena-native/

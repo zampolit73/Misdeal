@@ -3,6 +3,7 @@ extends "res://scripts/dev/combat_diversity_kennels_art_battle.gd"
 ## gameplay identity, body size, resource, global animation cache or RNG change.
 const CANDIDATE := preload("res://scripts/dev/kennels_hound_animation_preview.gd")
 const CONTACT := {"prep":[1,2],"contact":3,"recovery":[[0.085,3],[0.16,4],[0.23,5]]}
+@export var arena_review := false
 var pair_art_ready := false
 var _caption_material_cache: Dictionary = {}
 var _caption_idle_envelopes: Dictionary = {}
@@ -37,6 +38,8 @@ func _ready() -> void:
 	if not ok:
 		push_error("KENNELS_PAIR_ART_FAIL: candidate install rejected")
 	deal_label.text = "АКТ I · QA · ПСАРНЯ " + ("C" if individual_rest else "B") + " · НОВЫЕ РОЛИ"
+	if arena_review:
+		deal_label.text = "АКТ I · QA · ПСАРНЯ · ФОН " + preview_label
 	HUD.fit_battle_progress(deal_label)
 
 static func _idle_top(frames: SpriteFrames) -> float:
@@ -111,4 +114,4 @@ func _process(delta: float) -> void:
 
 func _finish_battle(player_won: bool) -> void:
 	super._finish_battle(player_won)
-	result_subtitle.text = "QA: новые гончие и псарь · фон B · без изменения механики."
+	result_subtitle.text = "QA: новые гончие и псарь · фон " + preview_label + " · без изменения механики."

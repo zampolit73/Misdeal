@@ -1,3 +1,7 @@
+## Kennels original actors on all exact 1.7 arena plates · Combat Diversity 5.0 (7 December 2026)
+
+F6 `diversity50`, A/B/C, exact existing background textures and 3.2/3.3 original actor packs. No new source, import or art bytes. No owner selection inferred. [5.0](COMBAT_DIVERSITY_5_0.md).
+
 ## Cursed Armory live deck · Combat Diversity 4.13 (7 December 2026)
 
 Approved A card, living forge B, three Armory atlas packs and archive portraits unchanged from 4.12a; now eligible in new ordinary Act I runs from III. No generated/imported asset bytes changed. [4.13](COMBAT_DIVERSITY_4_13.md).
