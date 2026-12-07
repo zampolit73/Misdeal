@@ -1,0 +1,122 @@
+{
+  "base_commit": "2be88c36804881ff9509768abcbf6938a42a9438",
+  "engine": "Godot 4.7.2",
+  "execution": "local headless, eight separate engine processes, two independent XDG homes",
+  "checks": 147,
+  "phases": [
+    {
+      "checks": 21,
+      "failures": 0,
+      "hp": {
+        "knight": 330.0
+      },
+      "last_deal_used": false,
+      "mode": "win_reward",
+      "resolved": 2,
+      "slot": 3,
+      "variant": 0,
+      "log_sha256": "d3af7aebb527c22d6c8a1c40a5052cc6f58da73aeb76a55a0dcad86be920304b",
+      "shutdown_warning": true
+    },
+    {
+      "checks": 22,
+      "failures": 0,
+      "hp": {
+        "knight": 330.0
+      },
+      "last_deal_used": false,
+      "mode": "win",
+      "resolved": 4,
+      "slot": 4,
+      "variant": 1,
+      "log_sha256": "b45bdbecf0e980143e9bd0ec6f0e90b5b5bf9c31469ee3e4e0a870543ee27046",
+      "shutdown_warning": false
+    },
+    {
+      "checks": 16,
+      "failures": 0,
+      "hp": {
+        "knight": 264.0
+      },
+      "last_deal_used": false,
+      "mode": "resume_reward",
+      "resolved": 3,
+      "slot": 3,
+      "variant": 0,
+      "log_sha256": "5b66300541d62b616876b4209b5f2ca977c6dc5d94b494405a2d3d11e55150a1",
+      "shutdown_warning": true
+    },
+    {
+      "checks": 16,
+      "failures": 0,
+      "hp": {
+        "knight": 330.0
+      },
+      "last_deal_used": false,
+      "mode": "resume_table",
+      "resolved": 4,
+      "slot": 4,
+      "variant": 1,
+      "log_sha256": "ac6c007c29e1628e0864c462564bd78935e68b251b4ecb4f21bf31881eab9f2c",
+      "shutdown_warning": false
+    },
+    {
+      "checks": 16,
+      "failures": 0,
+      "hp": {
+        "knight": 264.0
+      },
+      "last_deal_used": false,
+      "mode": "resume_table",
+      "resolved": 3,
+      "slot": 3,
+      "variant": 0,
+      "log_sha256": "164283a041a4697010cd8da154abc8be119a7339f58a93393dadc35947d4e5b4",
+      "shutdown_warning": false
+    },
+    {
+      "checks": 20,
+      "failures": 0,
+      "hp": {
+        "knight": 1.0
+      },
+      "last_deal_used": false,
+      "mode": "loss",
+      "resolved": 3,
+      "slot": 4,
+      "variant": 3,
+      "log_sha256": "92c6901d7767764d237a337100a12194cd668ec1698ac648a81cc2bbecd5d481",
+      "shutdown_warning": true
+    },
+    {
+      "checks": 17,
+      "failures": 0,
+      "hp": {
+        "knight": 1.0
+      },
+      "last_deal_used": true,
+      "mode": "resume_loss",
+      "resolved": 3,
+      "slot": 4,
+      "variant": 3,
+      "log_sha256": "881b23e71a48a1964efa0c6f562d42b965d0dbe778a1adb267b1287eef34a428",
+      "shutdown_warning": false
+    },
+    {
+      "checks": 19,
+      "failures": 0,
+      "hp": {
+        "knight": 1.0
+      },
+      "last_deal_used": true,
+      "mode": "resume_retry",
+      "resolved": 3,
+      "slot": 4,
+      "variant": 3,
+      "log_sha256": "b2f757a14f274a433b229db9be3070a2fada965e3eac1e7f57cdc389b1b7d57d",
+      "shutdown_warning": true
+    }
+  ],
+  "native": "pending CI / owner review",
+  "note": "Explicit synthetic pre-target history and 1 HP stress fixture; actual combat and reward outcomes. SHA256 identifies local logs, not included here."
+}

@@ -159,7 +159,8 @@ func _build_relics(parent: Control, slots: Array) -> void:
 func _build_action(bounds: Array) -> void:
 	_new_run = UI.hotspot(self, UI.rect(bounds), "Новый забег")
 	_new_run.name = "NewRunButton"
-	_new_run.text = "НА ЮЖНУЮ ДОРОГУ" if _can_continue_campaign else "НОВЫЙ ЗАБЕГ"
+	var session := get_tree().root.get_node_or_null("QAHubSession")
+	_new_run.text = "В QA HUB" if is_instance_valid(session) and session.armory_campaign_active() else ("НА ЮЖНУЮ ДОРОГУ" if _can_continue_campaign else "НОВЫЙ ЗАБЕГ")
 	_new_run.add_theme_font_override("font", UI.CARD_SKIN.heading_font())
 	_new_run.add_theme_font_size_override("font_size", 27)
 	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color"]:
@@ -220,6 +221,10 @@ func _enable_new_run() -> void:
 
 
 func _on_new_run_pressed() -> void:
+	var session := get_tree().root.get_node_or_null("QAHubSession")
+	if is_instance_valid(session) and session.armory_campaign_active():
+		session.return_to_hub()
+		return
 	_new_run.disabled = true
 	if _can_continue_campaign:
 		if not SAVE.instance().write_slot(RunState) or not SAVE.instance().can_continue(RunState,SAVE.instance().read_slot(RunState)):

@@ -14,7 +14,7 @@ var _busy := false
 var _presentation_to_dismiss: WeakRef
 var _qa_armory_trial_resolver: Callable
 
-# Explicit, process-local test seam. Never available to F5/F6 or release.
+# Explicit, process-local headless test seam. Never available to normal F5 or release.
 func set_qa_armory_trial_resolver(resolver: Callable) -> bool:
 	if not OS.is_debug_build() or DisplayServer.get_name() != "headless" or not OS.get_user_data_dir().begins_with("/tmp/misdeal-control-"):
 		return false
@@ -22,7 +22,13 @@ func set_qa_armory_trial_resolver(resolver: Callable) -> bool:
 	return true
 
 func qa_armory_trial_active() -> bool:
-	return _qa_armory_trial_resolver.is_valid() and bool(_qa_armory_trial_resolver.call())
+	if _qa_armory_trial_resolver.is_valid() and bool(_qa_armory_trial_resolver.call()):
+		return true
+	# Manual F6 entry is guarded by the dedicated, active QA profile.
+	if not OS.is_debug_build():
+		return false
+	var session := get_tree().root.get_node_or_null("QAHubSession")
+	return is_instance_valid(session) and session.has_method("armory_trial_matches") and session.armory_trial_matches()
 
 
 

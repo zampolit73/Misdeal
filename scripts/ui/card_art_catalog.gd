@@ -135,6 +135,14 @@ static var bone_warden_card_texture: Texture2D
 static var combat_expansion_card_textures: Dictionary = {}
 
 static func get_run_card_texture(card_id: String) -> Texture2D:
+	if OS.is_debug_build():
+		var tree := Engine.get_main_loop() as SceneTree
+		if tree != null:
+			var session := tree.root.get_node_or_null("QAHubSession")
+			if is_instance_valid(session) and session.has_method("armory_trial_art"):
+				var candidate: Texture2D = session.armory_trial_art(card_id)
+				if candidate != null:
+					return candidate
 	if preload("res://scripts/event/final_five_events.gd").IDS.has(card_id):
 		var image := Image.new()
 		var bytes := FileAccess.get_file_as_bytes("res://assets/pixel/events/final_five/"+card_id+"/card.webp")

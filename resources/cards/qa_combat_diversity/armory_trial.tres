@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RunCardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/run_card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_id = "bone_swarm"
+title = "ПРОКЛЯТАЯ ОРУЖЕЙНАЯ"
+card_text = "Пустые латы сторожат горн. Разведите героев, переждите замах и ударьте в раскрытый доспех."
+wizard_line = "В этих латах давно никого нет. Но попробуй заставить их разжать пальцы."
+type_label = "БОЙ"
+tier = 0
+resolution_type = "combat"
+target_path = "res://resources/encounters/bone_swarm.tres"
+art_path = "res://resources/cards/qa_combat_diversity/armory_trial_art.tres"

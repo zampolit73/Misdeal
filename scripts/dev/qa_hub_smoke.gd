@@ -93,6 +93,21 @@ func _run() -> void:
 	if forge.size() != 1 or forge[0].id != "diversity472:armory_forge_living" or forge[0].variants.size() != 2 or not forge[0].isolated:
 		_fail("Living forge must have a separate isolated route and both formations")
 		return
+	hub.get_node("Search").text = "diversity49"
+	hub.call("_show_group", "БОЙ")
+	await process_frame
+	var manual: Array = hub.get_visible_entries()
+	if manual.size()!=4:
+		_fail("Manual Armory campaign must have two starts and two independent resume entries")
+		return
+	for i in range(4):
+		var row: Dictionary=manual[i]
+		if row.armory_campaign_slot!=(3 if i<2 else 4) or bool(row.get("armory_campaign_resume",false)) != (i%2==1) or bool(row.get("isolated",false)):
+			_fail("Manual campaign slot/resume/profile mode mismatch")
+			return
+		if i%2==0 and row.variants.size()!=4:
+			_fail("Manual Armory start must offer both layouts and pressure fixtures")
+			return
 	print("OPT4_QA_HUB_PASS: ", entries.size(), " live F6 routes; all categories, paths and controls valid")
 	hub.queue_free()
 	await process_frame

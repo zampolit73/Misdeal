@@ -33,6 +33,19 @@ var panel: HBoxContainer
 var hidden_panel := false
 var error_message := ""
 var available := false
+var armory_profile: RefCounted
+
+func armory_campaign_active() -> bool:
+	return armory_profile != null and armory_profile.owns_profile()
+
+func armory_trial_matches() -> bool:
+	return armory_campaign_active() and armory_profile.matches_battle(state)
+
+func armory_trial_card(card_id: String) -> RunCardData:
+	return armory_profile.card if armory_campaign_active() and card_id == armory_profile.CARD_ID else null
+
+func armory_trial_art(card_id: String) -> Texture2D:
+	return armory_profile.art if armory_campaign_active() and card_id == armory_profile.CARD_ID else null
 
 static func ensure(owner: Node) -> Node:
 	var existing := owner.get_tree().root.get_node_or_null("QAHubSession")
@@ -128,6 +141,7 @@ func _input(event: InputEvent) -> void:
 			hidden_panel=not hidden_panel
 
 func _use_profile(isolated: bool) -> void:
+	armory_profile = null
 	# F6 Act II tools historically require empty paths. Use dedicated QA
 	# objects in either mode, never the previously bound player services.
 	SAVE.shared = qa_save
@@ -144,6 +158,16 @@ func prepare(entry: Dictionary, options: Dictionary) -> bool:
 	error_message=""
 	if not available: return false
 	_use_profile(bool(entry.get("isolated", false)))
+	if entry.has("armory_campaign_slot"):
+		armory_profile = load("res://scripts/dev/armory_campaign_profile.gd").new()
+		if not armory_profile.prepare(state,entry,options):
+			error_message = armory_profile.error
+			_use_profile(false)
+			return false
+		var notice := get_tree().root.get_node_or_null("AchievementNotice")
+		if notice != null:
+			notice.bind_archive(armory_profile.archive)
+		return true
 	qa_save.loading=false
 	qa_save.resume_phase=""
 	qa_save.last_written_campaign.clear()

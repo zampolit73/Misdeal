@@ -221,6 +221,19 @@ static func entries() -> Array[Dictionary]:
 		"variant_label":"Расстановка врага (QA):","variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
 		"desc":"Утверждённый фон B: огонь в горне, отражённый свет и редкие искры. Замах 110° и боевые правила неизменны. Статический фон сохранён отдельно. Только QA."})
 	used[forge_living] = true
+	for slot in [3,4]:
+		var roman := "III" if slot == 3 else "IV"
+		var trial_id := "diversity49:armory_campaign_"+str(slot)
+		rows.append({"id":trial_id,"act":"I","group":"БОЙ","title":"ОРУЖЕЙНАЯ · "+roman+" · НОВЫЙ QA-ЗАБЕГ",
+			"scene":"res://scenes/table/table.tscn","prep":"","armory_campaign_slot":slot,
+			"search":"diversity49 armory campaign trial",
+			"variant_label":"Расстановка / давление:",
+			"variants":[{"label":"Центр · полное здоровье","value":0},{"label":"Нижняя линия · полное здоровье","value":1},{"label":"Центр · 1 HP (стресс-тест)","value":2},{"label":"Нижняя линия · 1 HP (стресс-тест)","value":3}],
+			"desc":"Настоящий стол с QA-картой Оружейной, бой B 110°, награда и продолжение Акта I. Старт перезапишет только отдельный QA-забег этой позиции. F9 — новый тест, F10 — хаб."})
+		rows.append({"id":trial_id+"_resume","act":"I","group":"БОЙ","title":"ОРУЖЕЙНАЯ · "+roman+" · ПРОДОЛЖИТЬ QA",
+			"scene":"res://scenes/main/main.tscn","prep":"","armory_campaign_slot":slot,"armory_campaign_resume":true,
+			"search":"diversity49 armory campaign trial",
+			"desc":"Открывает главное меню с сохранением этой QA-позиции, в том числе после перезапуска Godot. Нажмите «Продолжить». Личная партия не затронута."})
 	# Owner-selected B first; retain A/C and temporary baseline for reversible F6 comparison.
 	for spec in [["b","B · Артиллерийская галерея · ВЫБРАНО"],["a","A · Открытый бастион"],["c","C · Батарея у пролома"]]:
 		var path := "res://scenes/dev/combat_diversity_battery_art_" + str(spec[0]) + ".tscn"

@@ -20,7 +20,12 @@ func _ready() -> void:
 	$Tagline.add_theme_font_size_override("font_size", 19)
 	$Tagline.add_theme_color_override("font_color", BONE)
 	start_button.pressed.connect(_on_start_button_pressed)
-	start_button.grab_focus()
+	var qa := get_tree().root.get_node_or_null("QAHubSession")
+	var resume := get_node_or_null("ContinueButton") as Button
+	if is_instance_valid(qa) and qa.armory_campaign_active() and resume != null and not resume.disabled:
+		resume.grab_focus()
+	else:
+		start_button.grab_focus()
 	call_deferred("_animate_main_in")
 
 
@@ -36,6 +41,10 @@ func _animate_main_in() -> void:
 
 
 func _on_start_button_pressed() -> void:
+	var session := get_tree().root.get_node_or_null("QAHubSession")
+	if is_instance_valid(session) and session.armory_campaign_active():
+		session.return_to_hub()
+		return
 	var service := preload("res://scripts/core/run_save_service.gd").instance()
 	if (not service.path.is_empty() and FileAccess.file_exists(service.path)) or not preload("res://scripts/memory/memory_profile.gd").instance().unlocked.is_empty():
 		if get_node_or_null("SystemDialog") != null:
@@ -56,7 +65,9 @@ func _begin_new_run(reset_memory: bool = true) -> void:
 	SCENE_ROUTER.change_to(self,"res://scenes/intro/intro.tscn")
 
 func _setup_save_menu() -> void:
-	start_button.text="НОВАЯ ИГРА"
+	var session := get_tree().root.get_node_or_null("QAHubSession")
+	var armory_trial: bool = is_instance_valid(session) and session.armory_campaign_active()
+	start_button.text="В QA HUB" if armory_trial else "НОВАЯ ИГРА"
 	_style_menu_button(start_button, 280, PRIMARY)
 	var archive := Button.new()
 	archive.name = "WizardArchiveButton"
@@ -74,7 +85,7 @@ func _setup_save_menu() -> void:
 	var resume:=Button.new()
 	resume.name="ContinueButton"
 	resume.text="ПРОДОЛЖИТЬ"
-	resume.disabled=not service.can_continue(RunState,data)
+	resume.disabled=not service.can_continue(RunState,data) or (armory_trial and bool(data.get("finished",false)))
 	add_child(resume)
 	_style_menu_button(resume, 363, SECONDARY)
 	move_child(resume, archive.get_index())
@@ -107,6 +118,9 @@ func _setup_save_menu() -> void:
 	status_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	status_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	status_label.text=service.error_message
+	if armory_trial:
+		status_label.text="QA · Оружейная · позиция %s\nОтдельное сохранение" % ("III" if session.armory_profile.slot == 3 else "IV")
+		return
 	if not data.is_empty() and not data.finished:
 		var road: bool=data.version==service.CAMPAIGN_SCHEMA
 		var count: int=data.road.history.size() if road else data.state.cards_resolved
