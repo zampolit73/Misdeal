@@ -42,10 +42,10 @@ func armory_trial_matches() -> bool:
 	return armory_campaign_active() and armory_profile.matches_battle(state)
 
 func armory_trial_card(card_id: String) -> RunCardData:
-	return armory_profile.card if armory_campaign_active() and card_id == armory_profile.CARD_ID else null
+	return armory_profile.card if armory_campaign_active() and not armory_profile.registered and card_id == armory_profile.CARD_ID else null
 
 func armory_trial_art(card_id: String) -> Texture2D:
-	return armory_profile.art if armory_campaign_active() and card_id == armory_profile.CARD_ID else null
+	return armory_profile.art if armory_campaign_active() and not armory_profile.registered and card_id == armory_profile.CARD_ID else null
 
 static func ensure(owner: Node) -> Node:
 	var existing := owner.get_tree().root.get_node_or_null("QAHubSession")
@@ -241,7 +241,7 @@ func prepare(entry: Dictionary, options: Dictionary) -> bool:
 	if prep=="card":
 		var id: String=entry.card_id
 		var card: Resource=state.get_card(id)
-		state.cards_resolved=12 if id=="bone_warden" else int(card.tier)*4
+		state.cards_resolved=12 if id=="bone_warden" else (2 if id=="cursed_armory" else int(card.tier)*4)
 		state.current_offer_ids.assign([id,"whispering_well" if id=="bone_patrol" else "bone_patrol"])
 		if not state.choose_card(id):
 			error_message="Карта недоступна при этом составе. Для Джека нужен Следопыт."

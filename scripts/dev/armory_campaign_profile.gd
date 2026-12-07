@@ -10,6 +10,7 @@ const ENCOUNTER_PATH := "res://resources/encounters/bone_swarm.tres"
 const HISTORY := ["lost_purse", "bone_patrol", "candle_seller"]
 const DIRECTORY := "user://qa_hub/armory_campaign_v1/slot_"
 var slot := 0
+var registered := false
 var save: RefCounted
 var memory: RefCounted
 var archive: RefCounted
@@ -18,22 +19,23 @@ var art: Texture2D
 var error := ""
 
 func folder() -> String:
-	return DIRECTORY + str(slot)
+	return ("user://qa_hub/armory_registered_v1/slot_" if registered else DIRECTORY) + str(slot)
 
 func owns_profile() -> bool:
 	return OS.is_debug_build() and slot in [3,4] and save != null and memory != null and archive != null and SAVE.shared == save and MEMORY.shared == memory and ARCHIVE.shared == archive and save.path == folder()+"/current_run.json" and memory.path == folder()+"/memory_glass.json" and archive.path == folder()+"/wizard_archive.json"
 
 func matches_battle(state: Node) -> bool:
-	return owns_profile() and state.cards_resolved + 1 == slot and state.active_card_id == CARD_ID and state.selected_encounter_path == ENCOUNTER_PATH
+	return not registered and owns_profile() and state.cards_resolved + 1 == slot and state.active_card_id == CARD_ID and state.selected_encounter_path == ENCOUNTER_PATH
 
 func prepare(state: Node, entry: Dictionary, options: Dictionary) -> bool:
 	slot = int(entry.get("armory_campaign_slot",0))
-	if not OS.is_debug_build() or slot not in [3,4]:
+	registered = bool(entry.get("armory_registered",false))
+	if not OS.is_debug_build() or slot not in [3,4] or (registered and slot != 3):
 		error = "Этот маршрут доступен только в отладочном QA Hub."
 		return false
-	card = load(CARD_PATH) as RunCardData
+	card = load("res://resources/cards/cursed_armory.tres" if registered else CARD_PATH) as RunCardData
 	art = load(card.art_path) as Texture2D if card != null else null
-	if card == null or card.card_id != CARD_ID or card.target_path != ENCOUNTER_PATH or art == null:
+	if card == null or card.card_id != ("cursed_armory" if registered else CARD_ID) or card.target_path != ("res://resources/encounters/cursed_armory.tres" if registered else ENCOUNTER_PATH) or art == null:
 		error = "Не удалось открыть контрольную карту Оружейной."
 		return false
 	if DirAccess.make_dir_recursive_absolute(folder()) != OK:
@@ -97,8 +99,18 @@ func prepare(state: Node, entry: Dictionary, options: Dictionary) -> bool:
 	# Keep normal future wizard interventions and Fate milestones. The one-card
 	# target offer itself cannot trigger two-card wizard interventions.
 	# One real selectable QA candidate; no holding/drawing it in another slot.
-	state.current_offer_ids.assign([CARD_ID])
-	state.combat_formation_by_card[CARD_ID] = variant % 2
+	var id: String = card.card_id
+	if registered:
+		# Stage the new real card against an ordinary alternative; suppress only
+		# this fixture's intervention slot, never other campaign interventions.
+		state.remaining_card_ids.append(id)
+		state.current_offer_ids.assign([id,"bone_shepherd"])
+		state.wizard_meddling_slots.erase(slot-1)
+		state.wizard_mark_slots.erase(slot-1)
+		state.wizard_wager_slots.erase(slot-1)
+	else:
+		state.current_offer_ids.assign([id])
+	state.combat_formation_by_card[id] = variant % 2
 	state.clamp_party_health()
 	if variant >= 2:
 		# Stress fixture only: 1 HP at entry, real attacks and Last Deal.

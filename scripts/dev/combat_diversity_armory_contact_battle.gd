@@ -13,8 +13,9 @@ func _ready() -> void:
 				return
 			actor.diagnostic_attack.connect(_select_armorer_pose)
 			directional_ready = true
-			deal_label.text = "АКТ I · QA · ОРУЖЕЙНАЯ B · УДАР МОЛОТОМ"
-			HUD.fit_battle_progress(deal_label)
+			if not campaign_armory:
+				deal_label.text = "АКТ I · QA · ОРУЖЕЙНАЯ B · УДАР МОЛОТОМ"
+				HUD.fit_battle_progress(deal_label)
 			return
 	_fail_art("directional armorer not mounted")
 

@@ -874,7 +874,7 @@ func _play_table_audio(event_name: String) -> void:
 		table_audio.call("play_event", event_name)
 
 func _get_card_type_line(card: RunCardData) -> String:
-	if card.resource_path == "res://resources/cards/qa_combat_diversity/armory_trial.tres":
+	if card.card_id == "cursed_armory" or card.resource_path == "res://resources/cards/qa_combat_diversity/armory_trial.tres":
 		return "БОЙ • ЗАМАХ 110°"
 	match card.card_id:
 		"bone_patrol":

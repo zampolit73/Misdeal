@@ -21,6 +21,11 @@ func set_qa_armory_trial_resolver(resolver: Callable) -> bool:
 	_qa_armory_trial_resolver = resolver
 	return true
 
+# Shared by table selection and ordinary save/retry reconstruction. No QA alias.
+func cursed_armory_active() -> bool:
+	var state := get_tree().root.get_node_or_null("RunState")
+	return state != null and state.active_card_id == "cursed_armory" and state.selected_encounter_path == "res://resources/encounters/cursed_armory.tres" and state.has_chosen_protagonist()
+
 func qa_armory_trial_active() -> bool:
 	if _qa_armory_trial_resolver.is_valid() and bool(_qa_armory_trial_resolver.call()):
 		return true
@@ -78,8 +83,11 @@ func change_to(scene_path: String) -> void:
 	_sync_veil_rect()
 
 	var load_path := scene_path
-	if scene_path == "res://scenes/battle/battle.tscn" and qa_armory_trial_active():
-		load_path = "res://scenes/dev/armory_campaign_trial/battle.tscn"
+	if scene_path == "res://scenes/battle/battle.tscn":
+		if cursed_armory_active():
+			load_path = "res://scenes/battle/cursed_armory/battle.tscn"
+		elif qa_armory_trial_active():
+			load_path = "res://scenes/dev/armory_campaign_trial/battle.tscn"
 	var packed_scene: PackedScene = await _load_scene(load_path)
 	if packed_scene == null:
 		_reset_veil()

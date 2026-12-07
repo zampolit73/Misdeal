@@ -115,6 +115,13 @@ func _run() -> void:
 	if card_art.size()!=1 or card_art[0].id!="diversity411:armory_card_art" or not card_art[0].isolated:
 		_fail("Armory card candidates must have their own isolated gallery")
 		return
+	hub.get_node("Search").text = "diversity412"
+	hub.call("_show_group", "БОЙ")
+	await process_frame
+	var registered_routes: Array = hub.get_visible_entries()
+	if registered_routes.size()!=2 or registered_routes[0].id!="diversity412:armory_registered_3" or registered_routes[1].id!="diversity412:armory_registered_3_resume" or not registered_routes[0].armory_registered or not registered_routes[1].armory_registered:
+		_fail("Independent registered Armory start and resume routes missing")
+		return
 	print("OPT4_QA_HUB_PASS: ", entries.size(), " live F6 routes; all categories, paths and controls valid")
 	hub.queue_free()
 	await process_frame

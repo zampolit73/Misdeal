@@ -111,7 +111,7 @@ static func entries() -> Array[Dictionary]:
 		var card: Resource=load(registry[id])
 		if card==null: continue
 		var battle: bool=card.resolution_type=="combat"
-		rows.append({"id":"card:"+str(id),"group":"БОЙ" if battle else "СОБЫТИЯ","title":str(card.title),"scene":"res://scenes/battle/battle.tscn" if battle else str(card.target_path),"desc":str(card.card_text)+(" · Читаемость боя: V включает/выключает пилот." if id == "last_bell" else ""), "prep":"card","card_id":str(id),"search":str(id)+" "+str(card.type_label), "combat_readability":id == "last_bell"})
+		rows.append({"id":"card:"+str(id),"group":"БОЙ" if battle else "СОБЫТИЯ","title":str(card.title),"scene":("res://scenes/battle/cursed_armory/battle.tscn" if id=="cursed_armory" else "res://scenes/battle/battle.tscn") if battle else str(card.target_path),"desc":str(card.card_text)+(" · Читаемость боя: V включает/выключает пилот." if id == "last_bell" else ""), "prep":"card","card_id":str(id),"search":str(id)+" "+str(card.type_label), "combat_readability":id == "last_bell"})
 		if id == "echo_crypt":
 			var row: Dictionary = rows.back()
 			row["variant_label"] = "Состояние склепа (QA):"
@@ -234,6 +234,16 @@ static func entries() -> Array[Dictionary]:
 			"scene":"res://scenes/main/main.tscn","prep":"","armory_campaign_slot":slot,"armory_campaign_resume":true,
 			"search":"diversity49 armory campaign trial",
 			"desc":"Открывает главное меню с сохранением этой QA-позиции, в том числе после перезапуска Godot. Нажмите «Продолжить». Личная партия не затронута."})
+	rows.append({"id":"diversity412:armory_registered_3","act":"I","group":"БОЙ","title":"ОРУЖЕЙНАЯ · III · НОВАЯ КАРТА",
+		"scene":"res://scenes/table/table.tscn","prep":"","armory_campaign_slot":3,"armory_registered":true,
+		"search":"diversity412 armory registered campaign",
+		"variant_label":"Расстановка / давление:",
+		"variants":[{"label":"Центр · полное здоровье","value":0},{"label":"Нижняя линия · полное здоровье","value":1},{"label":"Центр · 1 HP (стресс-тест)","value":2},{"label":"Нижняя линия · 1 HP (стресс-тест)","value":3}],
+		"desc":"Две настоящие карты на III: независимая Проклятая Оружейная и Костяной пастырь. Новый изолированный профиль. F9 — новый тест, F10 — хаб."})
+	rows.append({"id":"diversity412:armory_registered_3_resume","act":"I","group":"БОЙ","title":"ОРУЖЕЙНАЯ · III · ПРОДОЛЖИТЬ НОВУЮ КАРТУ",
+		"scene":"res://scenes/main/main.tscn","prep":"","armory_campaign_slot":3,"armory_registered":true,"armory_campaign_resume":true,
+		"search":"diversity412 armory registered campaign",
+		"desc":"Настоящее Продолжить с отдельного сохранения новой карты."})
 	var armory_card_gallery := "res://scenes/dev/armory_card_gallery.tscn"
 	rows.append({"id":"diversity411:armory_card_art","act":"I","group":"КАРТЫ","title":"ПРОКЛЯТАЯ ОРУЖЕЙНАЯ · A ВЫБРАНО · ИЛЛЮСТРАЦИИ",
 		"scene":armory_card_gallery,"prep":"","isolated":true,"search":"diversity411 armory card art",

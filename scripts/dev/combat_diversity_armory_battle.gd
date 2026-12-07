@@ -1,16 +1,26 @@
 extends "res://scripts/battle/battle.gd"
-## A/B only through F6; no campaign encounter registration.
+## Shared exact Armory implementation. Historical QA A/B/C and registered encounter routes.
 const SWEEP := preload("res://scripts/dev/combat_diversity_armory_hazard.gd")
 const DEFINITION := preload("res://resources/encounters/qa_combat_diversity/cursed_armory.tres")
 @export var sweeping := true
 @export var narrow_sweep := false
 @export var campaign_trial := false
+@export var campaign_armory := false
 var armory_hazard: Node2D
 var _pilot_started := false
 var _last_phase := -2
 
+func _campaign_context() -> bool:
+	return campaign_trial or campaign_armory
+
 func _ready() -> void:
-	if campaign_trial:
+	if campaign_armory:
+		if campaign_trial or not sweeping or narrow_sweep or not SceneTransition.cursed_armory_active():
+			push_error("ARMORY_REGISTERED_FAIL: invalid registered route")
+			set_process(false)
+			get_tree().change_scene_to_file.call_deferred("res://scenes/main/main.tscn")
+			return
+	elif campaign_trial:
 		if not SceneTransition.qa_armory_trial_active() or not RunState.has_chosen_protagonist():
 			push_error("ARMORY_CAMPAIGN_TRIAL_FAIL: unauthorized route")
 			get_tree().quit(1)
@@ -26,8 +36,9 @@ func _ready() -> void:
 		isolated_review_finished.connect(session.return_to_hub)
 		RunState.combat_formation_by_card["qa_diversity_cursed_armory"] = clampi(int(session.last_entry.get("variant", 0)), 0, 1)
 	super._ready()
-	deal_label.text = "АКТ I · QA-МАКЕТ"
-	HUD.fit_battle_progress(deal_label)
+	if not campaign_armory:
+		deal_label.text = "АКТ I · QA-МАКЕТ"
+		HUD.fit_battle_progress(deal_label)
 	armory_hazard = SWEEP.new()
 	units_layer.add_child(armory_hazard)
 	armory_hazard.configure(_get_combat_bounds(), units, sweeping)
@@ -39,6 +50,8 @@ func _registered_encounter_id() -> String:
 	return RunState.active_card_id if campaign_trial else super._registered_encounter_id()
 
 func _load_selected_encounter() -> EncounterData:
+	if campaign_armory:
+		return super._load_selected_encounter().duplicate() as EncounterData
 	var data := DEFINITION.duplicate() as EncounterData
 	# Match the control card's number of formation choices and persist only its
 	# registered identity, never the experimental encounter id.
@@ -82,7 +95,7 @@ func _finish_battle(player_won: bool) -> void:
 	if is_instance_valid(armory_hazard):
 		armory_hazard.stop()
 	super._finish_battle(player_won)
-	if not campaign_trial:
+	if not _campaign_context():
 		result_subtitle.text = "QA-макет: механика проверяется отдельно, арт временный."
 
 func _exit_tree() -> void:

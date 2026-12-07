@@ -1,6 +1,5 @@
 extends "res://scripts/dev/combat_diversity_armory_battle.gd"
-## Three selected B designs, exact existing A/B/C mechanical routes. No
-## campaign resources, role identity, simulation clocks or registry mutations.
+## Three selected B designs, shared instance-local art. No global role or simulation-clock mutations.
 const CANDIDATE := preload("res://scripts/dev/armory_plate_animation_preview.gd")
 const CONTACT := {"prep":[1,2],"contact":3,"recovery":[[0.085,3],[0.16,4],[0.23,5]]}
 const ROLE_NAMES := ["Пустые доспехи","Оружейник","Караульный"]
@@ -44,11 +43,21 @@ func _ready() -> void:
 		actor.name_label_anchor_y = BattleUnit.FLOOR_CONTACT_Y + 3.0
 	original_art_ready = true
 	armory_hazard.sweep_resolving.connect(_sweep_contact)
-	deal_label.text = "АКТ I · QA · ОРУЖЕЙНАЯ " + ("C" if narrow_sweep else ("B" if sweeping else "A")) + " · НОВЫЕ РОЛИ"
-	HUD.fit_battle_progress(deal_label)
+	if not campaign_armory:
+		deal_label.text = "АКТ I · QA · ОРУЖЕЙНАЯ " + ("C" if narrow_sweep else ("B" if sweeping else "A")) + " · НОВЫЕ РОЛИ"
+		HUD.fit_battle_progress(deal_label)
 
 func _fail_art(reason: String) -> void:
 	push_error("ARMORY_ORIGINAL_ART_FAIL: "+reason)
+	if campaign_armory:
+		# A broken art pack must not allow the wrong encounter to run or quit
+		# a player's app. Return via the existing pause/Main checkpoint flow.
+		_set_status("Оружейная недоступна: ошибка ресурсов. Откройте главное меню.")
+		fight_button.disabled = true
+		if is_instance_valid(combat_plan_controller):
+			combat_plan_controller.ui.start_button.disabled = true
+		set_process(false)
+		return
 	if campaign_trial:
 		get_tree().quit(1)
 		return
@@ -81,7 +90,7 @@ func _finish_battle(player_won: bool) -> void:
 	super._finish_battle(player_won)
 	if original_art_ready:
 		armory_hazard.source.present_qa_held_attack(-1,false)
-		if not campaign_trial:
+		if not _campaign_context():
 			result_subtitle.text = "QA: три новые роли Оружейной · механика без изменений."
 
 # Cache per-texture painted alpha, then reserve the union of all idle

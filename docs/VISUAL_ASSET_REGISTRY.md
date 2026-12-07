@@ -1,3 +1,7 @@
+## Cursed Armory registration · Combat Diversity 4.12a (7 December 2026)
+
+Exact approved 448×274 A card art bound to the independent `cursed_armory` card (no new crop or bytes); exact B living forge and selected three actor atlas packs reused in the dedicated encounter, archive portraits from the same packs. Registered route is staged in F6; ordinary F5 deck gate not opened. [4.12a](COMBAT_DIVERSITY_4_12.md).
+
 ## Cursed Armory selected card A · Combat Diversity 4.11.1 (7 December 2026)
 
 Owner selected the exact A master/export. The existing registered runtime is bound directly to the isolated III/IV QA card, not to production. B/C and old temporary crop retained in F6 as historical comparisons. No new file provenance or art change. [4.11.1](COMBAT_DIVERSITY_4_11.md#4111--owner-approved-a).

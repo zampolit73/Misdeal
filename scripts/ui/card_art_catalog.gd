@@ -143,6 +143,8 @@ static func get_run_card_texture(card_id: String) -> Texture2D:
 				var candidate: Texture2D = session.armory_trial_art(card_id)
 				if candidate != null:
 					return candidate
+	if card_id == "cursed_armory":
+		return load("res://assets/pixel/card_unification_v1/qa_armory/a.webp") as Texture2D
 	if preload("res://scripts/event/final_five_events.gd").IDS.has(card_id):
 		var image := Image.new()
 		var bytes := FileAccess.get_file_as_bytes("res://assets/pixel/events/final_five/"+card_id+"/card.webp")

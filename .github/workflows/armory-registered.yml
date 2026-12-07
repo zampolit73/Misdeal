@@ -1,0 +1,85 @@
+name: Cursed Armory registered campaign integration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/armory-registered.yml'
+      - 'scripts/dev/armory_campaign_profile.gd'
+      - 'scripts/dev/armory_manual_trial_smoke.gd'
+      - 'scripts/dev/qa_hub*.gd'
+      - 'scripts/dev/combat_diversity_armory*.gd'
+      - 'scripts/core/**'
+      - 'scripts/table/**'
+      - 'scripts/battle/**'
+      - 'scripts/reward/**'
+      - 'scripts/run_end/**'
+      - 'scripts/ui/**'
+      - 'scripts/main.gd'
+      - 'scenes/battle/cursed_armory/**'
+      - 'resources/cards/cursed_armory.tres'
+      - 'resources/encounters/cursed_armory.tres'
+      - 'resources/units/armory_*.tres'
+permissions:
+  contents: read
+jobs:
+  trial:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [headless, native]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      MODE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Install virtual display
+        if: matrix.mode == 'native'
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/armory-registered"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Exercise registered battle via real F6 and restart checkpoints
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/armory-registered"
+          home=$(mktemp -d /tmp/misdeal-armory49-XXXXXX)
+          run_phase() {
+            local phase=$1 slot=$2 variant=$3
+            local log="$dest/$phase-$slot.log"
+            if [[ "$MODE" == headless ]]; then
+              XDG_DATA_HOME="$home" timeout 180s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/armory_manual_trial_smoke.gd -- "$phase" "$slot" "$variant" 2>&1 | tee "$log"
+            else
+              mkdir -p "$dest/screenshots/$slot"
+              XDG_DATA_HOME="$home" timeout 300s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/armory_manual_trial_smoke.gd -- "$phase" "$slot" "$variant" "$dest/screenshots/$slot" 2>&1 | tee "$log"
+            fi
+            grep -q 'ARMORY_MANUAL_PASS' "$log"
+            if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|ARMORY_MANUAL_FAIL|ARMORY_ORIGINAL_ART_FAIL|ARMORY_REGISTERED_FAIL|Shader compilation failed' "$log"; then exit 1; fi
+          }
+          run_phase registered_offer 3 0
+          run_phase registered_resume_offer 3 0
+          run_phase registered_win_reward 3 0
+          run_phase registered_resume_reward 3 0
+          run_phase registered_resume_table 3 0
+          home=$(mktemp -d /tmp/misdeal-armory49-XXXXXX)
+          run_phase registered_win 3 1
+          home=$(mktemp -d /tmp/misdeal-armory49-XXXXXX)
+          run_phase registered_loss 3 3
+          run_phase registered_resume_loss 3 3
+          run_phase registered_resume_retry 3 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: armory-registered-${{ matrix.mode }}
+          path: ${{ runner.temp }}/armory-registered/
+          if-no-files-found: error
+          retention-days: 14

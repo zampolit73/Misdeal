@@ -15,7 +15,8 @@ var _encountered: Dictionary
 var _unknown: Texture2D
 var _page := 0
 var _page_size: int = int(LAYOUT.data.page_size)
-var _page_count: int = ceili(float(ARCHIVE.ENEMY_IDS.size()) / _page_size)
+var _enemy_ids: Array = ARCHIVE.ENEMY_IDS.duplicate()
+var _page_count: int = ceili(float(_enemy_ids.size()) / _page_size)
 var _selected := 0
 var _previous: Button
 var _next: Button
@@ -84,11 +85,17 @@ func _ready() -> void:
 
 func set_collection(enemies: Dictionary, error_message: String) -> void:
 	_encountered = enemies
+	_enemy_ids = ARCHIVE.ENEMY_IDS.duplicate()
+	for id in ARCHIVE.ARMORY_ENEMY_IDS:
+		if enemies.has(id):
+			_enemy_ids.append_array(ARCHIVE.ARMORY_ENEMY_IDS)
+			break
+	_page_count = ceili(float(_enemy_ids.size()) / _page_size)
 	var found := 0
-	for id in ARCHIVE.ENEMY_IDS:
+	for id in _enemy_ids:
 		if enemies.has(id):
 			found += 1
-	_count.text = "Встречено %d / %d" % [found, ARCHIVE.ENEMY_IDS.size()]
+	_count.text = "Встречено %d / %d" % [found, _enemy_ids.size()]
 	if not error_message.is_empty():
 		UI.caption(self, Rect2(350, 685, 580, 28), error_message, 16, UI.GOLD)
 	_show_page(0)
@@ -104,13 +111,13 @@ func _show_page(page: int) -> void:
 	for index in _slots.size():
 		var button := _slots[index]
 		var entry_index := _page * _page_size + index
-		var has_entry := entry_index < ARCHIVE.ENEMY_IDS.size()
+		var has_entry := entry_index < _enemy_ids.size()
 		button.visible = has_entry
 		button.disabled = not has_entry
 		_entries[index] = null
 		if not has_entry:
 			continue
-		var id: String = ARCHIVE.ENEMY_IDS[entry_index]
+		var id: String = _enemy_ids[entry_index]
 		var seen := _encountered.has(id)
 		var artwork := button.get_node("Portrait") as TextureRect
 		var unknown_mark := button.get_node("UnknownMark") as Label
@@ -118,7 +125,7 @@ func _show_page(page: int) -> void:
 		if seen:
 			var data := load("res://resources/units/%s.tres" % id) as UnitData
 			_entries[index] = data
-			artwork.texture = _idle_portrait(data.visual_role)
+			artwork.texture = _idle_portrait(data)
 			button.accessibility_name = data.unit_name
 			if first_seen == -1:
 				first_seen = index
@@ -147,7 +154,7 @@ func _select(index: int) -> void:
 		_description.text = "Встретьте противника в бою, чтобы открыть запись."
 	else:
 		_status.text = "ВСТРЕЧЕН"
-		_portrait.texture = _idle_portrait(data.visual_role)
+		_portrait.texture = _idle_portrait(data)
 		_title.text = data.unit_name
 		_description.text = _combat_features(data)
 		if _portrait.texture == null:
@@ -155,21 +162,33 @@ func _select(index: int) -> void:
 	_description.scroll_to_line(0)
 
 
-func _idle_portrait(role: String) -> Texture2D:
-	if _portraits.has(role):
-		return _portraits[role] as Texture2D
-	var frames := ART.get_frames(role, true, true)
+func _idle_portrait(data: UnitData) -> Texture2D:
+	var role: String = data.visual_role
+	var id: String = data.resource_path.get_file().get_basename()
+	var armory: bool = id in ARCHIVE.ARMORY_ENEMY_IDS
+	var key: String = id if armory else role
+	if _portraits.has(key):
+		return _portraits[key] as Texture2D
+	var frames: SpriteFrames
+	if armory:
+		var loader: Script = load("res://scripts/dev/armory_plate_animation_preview.gd")
+		match id:
+			"armory_plate": frames = loader.load_plate_candidate()
+			"armory_armorer": frames = loader.load_armorer_candidate()
+			"armory_watchman": frames = loader.load_watchman_candidate()
+	else:
+		frames = ART.get_frames(role, true, true)
 	var still: Texture2D
 	if frames != null and frames.get_frame_count("idle") > 0:
 		still = frames.get_frame_texture("idle", 0)
-	else:
+	elif not armory:
 		still = ART.get_static_texture(role)
 	var portrait: ImageTexture
 	if still != null:
 		var image := still.get_image()
 		if image != null and image.get_used_rect().has_area():
 			portrait = ImageTexture.create_from_image(image.get_region(image.get_used_rect()))
-	_portraits[role] = portrait
+	_portraits[key] = portrait
 	return portrait
 
 
@@ -177,6 +196,8 @@ func _combat_features(data: UnitData) -> String:
 	if data.is_boss:
 		return "Противник XIII. Тяжёлые удары поражают область вокруг цели."
 	var features := PackedStringArray()
+	if data.resource_path.get_file().get_basename() == "armory_plate":
+		features.append("Замах 110°: предупреждение 1,1 с. После удара получает на 25% больше урона в течение 1,6 с.")
 	features.append("Атакует с расстояния." if data.attack_range >= 120.0 else "Вступает в ближний бой.")
 	if data.support_heal_amount > 0.0:
 		features.append("Лечит раненых союзников.")

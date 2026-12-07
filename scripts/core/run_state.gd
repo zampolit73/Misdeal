@@ -172,6 +172,8 @@ const CARD_PATHS := {
 	"last_camp": "res://resources/cards/last_camp.tres",
 	"death_wager": "res://resources/cards/death_wager.tres",
 	"bone_swarm": "res://resources/cards/bone_swarm.tres",
+	# 4.12a: independent registered card; deck activation waits for route CI.
+	"cursed_armory": "res://resources/cards/cursed_armory.tres",
 	"grave_crossfire": "res://resources/cards/grave_crossfire.tres",
 	"iron_wall": "res://resources/cards/iron_wall.tres",
 	"last_bell": "res://resources/cards/last_bell.tres",
@@ -462,6 +464,9 @@ func get_jack_damage_multiplier(role: String) -> float:
 	return JACK_TOKEN_DAMAGE_MULTIPLIER if role == "ranger" and get_event_outcome("jack") == "token" else 1.0
 
 func is_card_eligible(card_id: String) -> bool:
+	# Earliest natural deal III; a Fate-held card remains eligible on return.
+	if card_id == "cursed_armory":
+		return cards_resolved >= 2
 	if preload("res://scripts/event/final_five_events.gd").IDS.has(card_id):
 		return not has_event_outcome(card_id)
 	return card_id != "jack" or (is_role_in_party("ranger") and not has_event_outcome("jack"))

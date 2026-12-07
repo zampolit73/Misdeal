@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EncounterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/encounter_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+encounter_id = "cursed_armory"
+title = "ПРОКЛЯТАЯ ОРУЖЕЙНАЯ"
+card_text = "В пустых доспехах шевелится чужая воля. Два мёртвых караульных не дают обойти их."
+wizard_line = "В этих латах давно никого нет. Но попробуй заставить их разжать пальцы."
+arena_id = "iron_wall"
+enemy_unit_paths = PackedStringArray("res://resources/units/armory_plate.tres", "res://resources/units/armory_armorer.tres", "res://resources/units/armory_watchman.tres")
+enemy_names = PackedStringArray("Пустые доспехи", "Оружейник", "Караульный")
+enemy_positions = PackedVector2Array(855, 245, 980, 160, 925, 360)
+alternate_enemy_positions = PackedVector2Array(865, 350, 950, 175, 1020, 345)
+formation_hint = "Доспехи впереди в центре; караульные по сторонам."
+alternate_formation_hint = "Доспехи на нижней линии, оружейник выше."
+planning_hint = "ЗАМАХ 110° · ПОСЛЕ УДАРА ЛАТЫ УЯЗВИМЫ."
+planning_hint_detail = "Доспехи фиксируют сектор на 1,1 с. Удар попадает по героям внутри сектора. Расставьте героев на разных линиях, чтобы не подставлять всех под один удар. В следующие 1,6 с доспехи получают на 25% больше урона."
