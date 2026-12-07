@@ -1445,6 +1445,37 @@ func _caption_obstacles() -> Array[Rect2]:
 	return []
 
 
+# Isolated presentation candidates may keep an enemy name and its HP
+# identity as one collision-resolved readout. Production keeps its lanes.
+func _join_enemy_caption(_unit: BattleUnit) -> bool:
+	return false
+
+
+func _name_readout_extent(label: Label) -> Vector2:
+	var font: Font = label.get_theme_font("font")
+	var font_size: int = label.get_theme_font_size("font_size")
+	return Vector2(ceilf(font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x) + 8.0,
+		maxf(22.0, ceilf(font.get_height(font_size)) + 4.0))
+
+
+func _joined_enemy_readout(unit: BattleUnit, occupied: Array[Rect2]) -> Rect2:
+	# Both child rectangles use one offset, so a moved name cannot appear
+	# to identify the next enemy. Preserve the existing badge and HP leader.
+	var bar_size := unit.health_bar.size
+	var label := unit.name_label
+	var name_size := _name_readout_extent(label)
+	var bar_local := Rect2(Vector2(-bar_size.x * 0.5 - 15.0, -5.0), bar_size + Vector2(15.0, 10.0))
+	var name_local := Rect2(Vector2(-name_size.x * 0.5, -name_size.y - 2.0), name_size)
+	var block := bar_local.merge(name_local)
+	var origin := unit.global_position + unit.health_bar_anchor + Vector2(bar_size.x * 0.5, 0.0)
+	var chosen := _readout_rect(origin + block.position, block.size, occupied, true)
+	var adjusted_origin := chosen.position - block.position
+	unit.place_health_readout(adjusted_origin - Vector2(bar_size.x * 0.5, 0.0))
+	label.size = name_size
+	label.global_position = adjusted_origin + name_local.position
+	return chosen
+
+
 func _layout_unit_captions() -> void:
 	var visible_units: Array[BattleUnit] = []
 	for unit in units:
@@ -1460,6 +1491,9 @@ func _layout_unit_captions() -> void:
 	for unit in visible_units:
 		if not unit.health_bar.is_visible_in_tree():
 			continue
+		if _join_enemy_caption(unit) and unit.name_label.is_visible_in_tree():
+			occupied.append(_joined_enemy_readout(unit, occupied))
+			continue
 		# Include the team badge in collision detection, not just the bar.
 		var desired := unit.global_position + unit.health_bar_anchor - Vector2(15.0, 5.0)
 		var extent := unit.health_bar.size + Vector2(15.0, 10.0)
@@ -1470,10 +1504,9 @@ func _layout_unit_captions() -> void:
 		var label := unit.name_label
 		if not label.is_visible_in_tree():
 			continue
-		var font: Font = label.get_theme_font("font")
-		var font_size: int = label.get_theme_font_size("font_size")
-		var extent := Vector2(ceilf(font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x) + 8.0,
-			maxf(22.0, ceilf(font.get_height(font_size)) + 4.0))
+		if _join_enemy_caption(unit) and unit.health_bar.is_visible_in_tree():
+			continue
+		var extent := _name_readout_extent(label)
 		var anchor := unit.global_position + Vector2(-extent.x * 0.5, unit.name_label_anchor_y)
 		var chosen := _readout_rect(anchor, extent, occupied, false)
 		label.size = extent

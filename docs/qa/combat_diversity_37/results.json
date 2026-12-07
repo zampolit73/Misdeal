@@ -1,0 +1,67 @@
+{
+  "actual_name_or_bar_assignments": 24,
+  "actual_numbered_marker_assignments": 4,
+  "caption_active_enemy_names": 0,
+  "caption_body_intersections": 0,
+  "caption_joined_names": 3456,
+  "caption_owner_errors": 0,
+  "caption_rects": 48608,
+  "caption_samples": 8814,
+  "checks": 1495,
+  "command_frames": 0,
+  "command_violations": 0,
+  "contact_hits": 68,
+  "correct_contact": 68,
+  "exact_pairs": 24,
+  "exact_prior_compact_cases": 48,
+  "failures": 0,
+  "fixture_command_frames": 40,
+  "handler_hits": 28,
+  "hound_hits": 40,
+  "idle_stationary_frames_each": 60,
+  "lunge_hits": 14,
+  "native_frames": 0,
+  "pairs": 24,
+  "picker_owner_cases": 4,
+  "pointer_checks": 350,
+  "pointer_environments": "headless, native pending",
+  "pointer_failures": 0,
+  "prior_native_artifacts": [
+    {
+      "archive_sha256": "1bd066ca38fe0fdde9524e7ea71b40ef33778b097173defbbd61571c652634e0",
+      "fps": 60,
+      "id": 16041892643,
+      "name": "b0-solo",
+      "resolution": [
+        1280,
+        720
+      ],
+      "sampled_frames": 516,
+      "verified_frames": 522
+    },
+    {
+      "archive_sha256": "2c24ec60a9054c6ec5de3eb221efdb796536f4c0cc447eff5719c7ff4f97f199",
+      "fps": 60,
+      "id": 16040734542,
+      "name": "b1-trio",
+      "resolution": [
+        1280,
+        720
+      ],
+      "sampled_frames": 494,
+      "verified_frames": 500
+    },
+    {
+      "archive_sha256": "e01a4d140da8b4f1737f25e11e2e72706133bdde022fb533af4c64eaf0971865",
+      "fps": 60,
+      "id": 16042705807,
+      "name": "c1-solo",
+      "resolution": [
+        1280,
+        720
+      ],
+      "sampled_frames": 510,
+      "verified_frames": 516
+    }
+  ]
+}

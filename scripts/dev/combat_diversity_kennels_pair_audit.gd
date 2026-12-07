@@ -17,6 +17,8 @@ var caption_samples := 0
 var caption_rects := 0
 var caption_body_intersections := 0
 var caption_active_enemy_names := 0
+var caption_joined_names := 0
+var caption_owner_errors := 0
 
 func _check(ok: bool, description: String) -> void:
 	checks += 1
@@ -121,6 +123,8 @@ func _capture(stem: String, b: Control) -> void:
 					break
 		actors[i]["cel"] = cel
 		actors[i]["health_rect"] = [actor.health_bar.global_position.x,actor.health_bar.global_position.y,actor.health_bar.size.x,actor.health_bar.size.y]
+		actors[i]["name_visible"] = actor.name_label.is_visible_in_tree()
+		actors[i]["name_rect"] = [actor.name_label.global_position.x,actor.name_label.global_position.y,actor.name_label.size.x,actor.name_label.size.y]
 	native_frames.append({"file":file,"seconds":b.combat_elapsed,"phase":h.phase,"actors":actors})
 
 # Sample the displayed readouts against the exact painted-AABB reservation,
@@ -128,6 +132,8 @@ func _capture(stem: String, b: Control) -> void:
 func _sample_captions(b: Control) -> void:
 	var bodies: Array[Rect2] = b._caption_obstacles()
 	caption_samples += 1
+	var occupied_readouts: Array[Rect2] = []
+	var joined_blocks: Array[Rect2] = []
 	for actor: BattleUnit in b.units:
 		if not actor.alive:
 			continue
@@ -137,14 +143,30 @@ func _sample_captions(b: Control) -> void:
 			rects.append(Rect2(hp.position-Vector2(15.0,0.0),hp.size+Vector2(15.0,0.0)))
 		if actor.name_label.is_visible_in_tree():
 			rects.append(actor.name_label.get_global_rect())
+			if b._join_enemy_caption(actor) and actor.health_bar.is_visible_in_tree():
+				caption_joined_names += 1
+				var label := actor.name_label.get_global_rect()
+				var hp := actor.health_bar.get_global_rect()
+				if absf(label.get_center().x-hp.get_center().x) > 0.1 or absf(hp.position.y-label.end.y-2.0) > 0.1:
+					caption_owner_errors += 1
+				joined_blocks.append(rects[0].merge(label))
 			if b.combat_live and not b.battle_finished and actor.team == 1:
 				caption_active_enemy_names += 1
 		for rect: Rect2 in rects:
+			occupied_readouts.append(rect)
 			caption_rects += 1
 			for body: Rect2 in bodies:
 				if rect.intersects(body):
 					caption_body_intersections += 1
 					break
+	# Exactly the owned name and badge/bar may be inside a joined block.
+	# Another actor's caption must not intrude even into the small gap.
+	for block in joined_blocks:
+		var intersections := 0
+		for rect in occupied_readouts:
+			intersections += int(block.intersects(rect))
+		if intersections != 2:
+			caption_owner_errors += 1
 
 func _natural(candidate: String, formation: int, party: Array, policy: String) -> Dictionary:
 	var b := await _open(candidate,formation,party)
@@ -300,7 +322,8 @@ func _run() -> void:
 		await _command_boundary()
 	_check(contact_hits > 0 and contact_good == contact_hits and lunge_hits > 0 and handler_hits > 0 and hound_hits > 0,"actual positive contact for both roles and actual lunge")
 	_check(caption_samples > 0 and caption_rects > 0 and caption_body_intersections == 0 and caption_active_enemy_names == 0,"candidate captions avoid painted bodies and enemy names disappear during combat")
-	var result := {"caption_samples":caption_samples,"caption_rects":caption_rects,"caption_body_intersections":caption_body_intersections,"caption_active_enemy_names":caption_active_enemy_names,"checks":checks,"failures":failures,"pairs":pairs,"exact_pairs":matched,"contact_hits":contact_hits,"correct_contact":contact_good,
+	_check(caption_joined_names > 0 and caption_owner_errors == 0,"compound name/HP identity stays attached and excludes other captions")
+	var result := {"caption_joined_names":caption_joined_names,"caption_owner_errors":caption_owner_errors,"caption_samples":caption_samples,"caption_rects":caption_rects,"caption_body_intersections":caption_body_intersections,"caption_active_enemy_names":caption_active_enemy_names,"checks":checks,"failures":failures,"pairs":pairs,"exact_pairs":matched,"contact_hits":contact_hits,"correct_contact":contact_good,
 		"hound_hits":hound_hits,"handler_hits":handler_hits,"lunge_hits":lunge_hits,"command_frames":command_frames,"command_violations":command_violations,"fixture_command_frames":fixture_command_frames,"native_frames":native_frames.size()}
 	if not native_dir.is_empty():
 		var manifest := FileAccess.open(native_dir.path_join("manifest.json"),FileAccess.WRITE)

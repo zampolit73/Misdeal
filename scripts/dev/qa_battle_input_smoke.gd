@@ -65,6 +65,51 @@ func _click(button: Button, context: String) -> bool:
 	await _frame()
 	return true
 
+func _stable_idle_readouts(battle: Control, context: String) -> void:
+	var names := {}
+	var bars := {}
+	var textures := {}
+	for actor: BattleUnit in battle.units:
+		if actor.team == 1:
+			names[actor] = actor.name_label.get_global_rect()
+			bars[actor] = actor.health_bar.get_global_rect()
+			textures[actor] = {actor.art_sprite.texture: true}
+	var stable := true
+	for frame in range(60):
+		await _frame()
+		for actor: BattleUnit in names:
+			stable = stable and actor.name_label.get_global_rect().is_equal_approx(names[actor])
+			stable = stable and actor.health_bar.get_global_rect().is_equal_approx(bars[actor])
+			textures[actor][actor.art_sprite.texture] = true
+	_check(stable,context+" readouts stable during 60 unforced idle frames")
+	for actor: BattleUnit in textures:
+		_check(textures[actor].size() > 1,context+" actual idle cel changes "+actor.name_label.text)
+
+
+func _pick_at(point: Vector2, expected: BattleUnit, battle: Control, role: String, context: String) -> bool:
+	var pilot: Node = battle.combat_plan_controller
+	var ui: CanvasLayer = pilot.ui
+	var motion := InputEventMouseMotion.new()
+	motion.position = point
+	root.push_input(motion,true)
+	await _frame()
+	if not _check(ui.hover_text.text == "Выбрать цель · "+pilot.enemy_label(expected),context+" hover exact owner at "+str(point)+" actual "+ui.hover_text.text+" rect "+str(expected.name_label.get_global_rect())+" / "+str(expected.health_bar.get_global_rect())):
+		return false
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.position = point
+	press.pressed = true
+	root.push_input(press,true)
+	await _frame()
+	var release := press.duplicate() as InputEventMouseButton
+	release.pressed = false
+	root.push_input(release,true)
+	await _frame()
+	var order: Dictionary = pilot.plans[role].orders[0]
+	return _check(ui.detail.visible and order.target != null and order.target.get_ref() == expected
+		and order.spawn_slot == pilot.first_wave_enemies.find(expected) and ui.target_button.text == pilot.enemy_label(expected),context+" actual clicked owner assigned")
+
+
 func _key(code: Key) -> void:
 	var event := InputEventKey.new()
 	event.keycode = code
@@ -104,6 +149,7 @@ func _case(route: String, roles: Array, classic: bool, formation: int) -> void:
 	_check(ui.overview.visible,"actual overview visible")
 	_capture(stem+"_overview")
 	if route.begins_with("diversity34:"):
+		await _stable_idle_readouts(battle,route)
 		for actor: BattleUnit in battle.units:
 			if actor.team == 1:
 				_check(battle.combat_plan_controller.enemy_label(actor) == actor.name_label.text,"authored target name "+route)
@@ -116,6 +162,31 @@ func _case(route: String, roles: Array, classic: bool, formation: int) -> void:
 		if not await _click(ui.cancel_button,route+" target cancel"):
 			return
 		_check(ui.detail.visible,"cancel resumes editor")
+		# Each actual hound/handler name and HP bar is an unambiguous
+		# alternate click surface. Numbered body markers still work.
+		for enemy: BattleUnit in battle.units:
+			if enemy.team != 1:
+				continue
+			var name_rect := enemy.name_label.get_global_rect()
+			var hp := enemy.health_bar.get_global_rect()
+			_check(absf(name_rect.get_center().x-hp.get_center().x) < 0.1 and absf(hp.position.y-name_rect.end.y-2.0) < 0.1,"joined displayed name and bar "+enemy.name_label.text)
+			var transform := battle.get_viewport().get_canvas_transform()
+			for point in [transform * name_rect.get_center(), transform * hp.get_center()]:
+				if not await _click(ui.target_button,route+" reopen picker"):
+					return
+				if not await _pick_at(point,enemy,battle,roles[0],route+" "+enemy.name_label.text):
+					return
+				if not await _click(ui.clear_button,route+" clear assigned target"):
+					return
+		if not await _click(ui.target_button,route+" marker picker"):
+			return
+		var enemy: BattleUnit = battle.kennels_tactics.hounds[1]
+		var marker: Panel = ui.pick_markers[enemy]
+		_capture(stem+"_picker")
+		if not await _pick_at(marker.get_global_rect().get_center(),enemy,battle,roles[0],route+" numbered marker"):
+			return
+		if not await _click(ui.clear_button,route+" clear marker target"):
+			return
 		if not await _click(ui.back_button,route+" back to plan"):
 			return
 		_check(ui.overview.visible,"back to overview")
@@ -171,6 +242,8 @@ func _run() -> void:
 	for spec in [
 		["diversity34:kennels_pair_b",["knight","ranger","mage"],false,0],
 		["diversity34:kennels_pair_c",["knight","ranger","mage"],false,1],
+		["diversity34:kennels_pair_b",["ranger"],false,1],
+		["diversity34:kennels_pair_c",["knight"],false,0],
 		["card:graveyard_ambush",["knight"],true,0],
 		["road_battle:act2_closing_market",["knight","ranger","mage"],false,0],
 	]:

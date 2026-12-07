@@ -5,6 +5,7 @@ const CANDIDATE := preload("res://scripts/dev/kennels_hound_animation_preview.gd
 const CONTACT := {"prep":[1,2],"contact":3,"recovery":[[0.085,3],[0.16,4],[0.23,5]]}
 var pair_art_ready := false
 var _caption_material_cache: Dictionary = {}
+var _caption_idle_envelopes: Dictionary = {}
 
 func _ready() -> void:
 	super._ready()
@@ -45,8 +46,32 @@ static func _idle_top(frames: SpriteFrames) -> float:
 		top = minf(top, float(image.get_used_rect().position.y))
 	return top
 
+# Cache per-texture painted alpha, then reserve the union of all idle
+# cels in preparation. A breathing frame must never move a clickable
+# name by a whole lane while the player is reaching for it.
+func _painted_rect(tex: Texture2D) -> Rect2:
+	var id := tex.get_instance_id()
+	if not _caption_material_cache.has(id):
+		var image := tex.get_image()
+		_caption_material_cache[id] = Rect2(image.get_used_rect()) if image != null else Rect2(Vector2.ZERO,tex.get_size())
+	return _caption_material_cache[id]
+
+func _idle_envelope(actor: BattleUnit) -> Rect2:
+	var frames := actor.sprite_frames
+	if frames == null or not frames.has_animation("idle") or frames.get_frame_count("idle") == 0:
+		return _painted_rect(actor.art_sprite.texture)
+	var id := frames.get_instance_id()
+	if not _caption_idle_envelopes.has(id):
+		var envelope := Rect2()
+		for cel in range(frames.get_frame_count("idle")):
+			var painted := _painted_rect(frames.get_frame_texture("idle",cel))
+			if painted.has_area():
+				envelope = envelope.merge(painted) if envelope.has_area() else painted
+		_caption_idle_envelopes[id] = envelope
+	return _caption_idle_envelopes[id]
+
 # Reserve actual painted bounds, not mechanical hit circles or the entire
-# 96x96 cell. Cache per-frame alpha bounds; account for facing and world scale.
+# 96x96 cell. In combat keep the previous per-displayed-cel reservation.
 func _caption_obstacles() -> Array[Rect2]:
 	var result: Array[Rect2] = []
 	if not pair_art_ready:
@@ -58,11 +83,7 @@ func _caption_obstacles() -> Array[Rect2]:
 		if not sprite.is_visible_in_tree() or sprite.texture == null:
 			continue
 		var tex := sprite.texture
-		var id := tex.get_instance_id()
-		if not _caption_material_cache.has(id):
-			var im := tex.get_image()
-			_caption_material_cache[id] = Rect2(im.get_used_rect()) if im != null else Rect2(Vector2.ZERO,tex.get_size())
-		var painted: Rect2 = _caption_material_cache[id]
+		var painted := _painted_rect(tex) if combat_live else _idle_envelope(actor)
 		if not painted.has_area():
 			continue
 		if sprite.flip_h:
@@ -72,6 +93,10 @@ func _caption_obstacles() -> Array[Rect2]:
 		painted.position += sprite.get_rect().position
 		result.append(sprite.global_transform * painted)
 	return result
+
+func _join_enemy_caption(unit: BattleUnit) -> bool:
+	return pair_art_ready and unit.team == 1 and unit.qa_contact_frames != null and not combat_live and not battle_finished
+
 
 func _process(delta: float) -> void:
 	super._process(delta)

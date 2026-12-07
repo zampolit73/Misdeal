@@ -15,7 +15,7 @@ permissions:
 jobs:
   qa-battle-pointer:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
     steps:
@@ -37,10 +37,15 @@ jobs:
           set -euo pipefail
           dest="$RUNNER_TEMP/qa-input-native"
           mkdir -p "$dest"
-          XDG_DATA_HOME=$(mktemp -d) timeout 180s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/qa_battle_input_smoke.gd -- "$dest" 2>&1 | tee "$dest/native.log"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/qa_battle_input_smoke.gd -- "$dest" 2>&1 | tee "$dest/native.log"
           grep -E 'QA_BATTLE_INPUT_RESULT checks=[0-9]+ failures=0 native=true' "$dest/native.log"
           test -f "$dest/diversity34_kennels_pair_b_0_field.png"
           test -f "$dest/diversity34_kennels_pair_c_1_field.png"
+          for route in b c; do
+            for formation in 0 1; do
+              test -f "$dest/diversity34_kennels_pair_${route}_${formation}_picker.png"
+            done
+          done
           (cd "$dest" && sha256sum *.png > frames.sha256)
       - uses: actions/upload-artifact@v4
         if: always()

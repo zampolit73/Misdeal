@@ -219,6 +219,17 @@ func _pick_enemy(point: Vector2) -> BattleUnit:
 		if is_instance_valid(enemy) and enemy.alive and ui.pick_markers[enemy].get_global_rect().has_point(point):
 			return enemy
 	var local := battle.get_viewport().get_canvas_transform().affine_inverse() * point
+	# QA joined labels are the same identity as the unit marker, not
+	# another target. Hit their actual displaced rectangles before the
+	# legacy near-body fallback; the production picking contract is intact.
+	for enemy in battle.units:
+		if enemy.team != 1 or not enemy.alive or not battle._join_enemy_caption(enemy):
+			continue
+		if enemy.name_label.is_visible_in_tree() and enemy.health_bar.is_visible_in_tree():
+			var bar: Rect2 = enemy.health_bar.get_global_rect()
+			var hp_identity := Rect2(bar.position - Vector2(15.0, 0.0), bar.size + Vector2(15.0, 0.0))
+			if enemy.name_label.get_global_rect().has_point(local) or hp_identity.has_point(local):
+				return enemy
 	var nearest: BattleUnit
 	var distance := 60.0
 	for enemy in battle.units:
