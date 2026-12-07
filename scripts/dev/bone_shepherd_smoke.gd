@@ -117,8 +117,16 @@ func _validate_resources() -> void:
 		errors.append("Original 1+2 roster is not preserved")
 	if encounter.get_formation_count() != 2 or encounter.alternate_enemy_positions.size() != 3:
 		errors.append("Expected two authored formations with the same roster")
-	if RunState.ACT1_CARD_IDS.size() != 45 or not RunState.ACT1_CARD_IDS.has("bone_shepherd") or not RunState.ACT1_CARD_IDS.has("funeral_procession") or not RunState.ACT1_CARD_IDS.has("defiled_laboratory") or not RunState.ACT1_CARD_IDS.has("threadbare_theatre"):
-		errors.append("Act 1 must include 40 unique cards, preserving Bone Shepherd and D151–D153")
+	var deck_ids := {}
+	for card_id in RunState.ACT1_CARD_IDS:
+		if deck_ids.has(card_id):
+			errors.append("Duplicate Act I card ID: " + String(card_id))
+		deck_ids[card_id] = true
+	if deck_ids.size() != 46:
+		errors.append("Act I must include 46 unique ordinary cards after Armory promotion")
+	for required_id in ["bone_shepherd", "funeral_procession", "defiled_laboratory", "threadbare_theatre", "cursed_armory"]:
+		if not deck_ids.has(required_id):
+			errors.append("Missing approved Act I card: " + required_id)
 	var art := ART_CATALOG.get_run_card_texture("bone_shepherd")
 	if art == null or art.get_size() != Vector2(448, 274):
 		errors.append("Original card illustration is missing/incorrect")

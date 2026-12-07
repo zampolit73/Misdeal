@@ -199,7 +199,7 @@ func test_reopen_switch_and_visual_randomness_are_isolated() -> void:
 func test_identical_real_battle_results_with_fx_on_and_off() -> void:
 	var encounters := DirAccess.get_files_at("res://resources/encounters")
 	var tested_arenas := {}
-	var tested_encounters := 0
+	var tested_encounters := {}
 	var act2_unprofiled: Array[String] = []
 	for file: String in encounters:
 		if not file.ends_with(".tres"): continue
@@ -226,10 +226,12 @@ func test_identical_real_battle_results_with_fx_on_and_off() -> void:
 		var original_art: Array = await _battle_result(encounter, profile_id, true, false)
 		assert_eq(animated,original_art,encounter.encounter_id+" same combat and damage ticks with original/D420 art")
 		if encounter.arena_id != BACKDROP.ARENA_GOLDEN_HARVEST:
-			tested_encounters += 1
+			assert_false(tested_encounters.has(encounter.encounter_id), "Unique Act I encounter: "+encounter.encounter_id)
+			tested_encounters[encounter.encounter_id] = encounter.arena_id
 			tested_arenas[encounter.arena_id] = true
 	assert_eq(tested_arenas.size(), 16)
-	assert_eq(tested_encounters, 22)
+	assert_eq(tested_encounters.size(), 23, "Includes the independent Cursed Armory resource")
+	assert_eq(tested_encounters.get("cursed_armory", ""), "iron_wall", "Canonical base arena route; dedicated forge is covered by Armory integration")
 	act2_unprofiled.sort()
 	assert_eq(act2_unprofiled, ["act2_closing_market", "act2_false_receipt", "act2_two_uniforms"])
 
