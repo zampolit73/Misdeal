@@ -64,6 +64,10 @@ func role_name(role: String) -> String:
 func enemy_label(enemy: BattleUnit) -> String:
 	if not is_instance_valid(enemy):
 		return "—"
+	# QA role skins keep their gameplay identity but expose their authored
+	# names in target selection, rather than the old humanoid stand-in.
+	if enemy.qa_contact_frames != null:
+		return enemy.name_label.text
 	var index := first_wave_enemies.find(enemy)
 	return "%s · %d" % [enemy.display_name, index + 1] if index >= 0 else enemy.display_name
 

@@ -96,6 +96,13 @@ func _process(_delta: float) -> void:
 			panel.get_child(1).disabled = not _can_step(1)
 		if panel.visible and scene.has_method("qa_toolbar_visible"):
 			panel.visible = scene.qa_toolbar_visible()
+		# Battle surfaces own their full viewport, including preparation,
+		# classic controls, order editor and result. F7–F11 still work.
+		if panel.visible:
+			for node in get_tree().get_nodes_in_group("qa_toolbar_blocker"):
+				if node is Control and node.is_visible_in_tree() and (node == scene or scene.is_ancestor_of(node)):
+					panel.hide()
+					break
 
 func _can_step(direction: int) -> bool:
 	for i in range(navigation_rows.size()):

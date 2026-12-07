@@ -1,0 +1,53 @@
+{
+  "base": "ea0426b4efec40e526d13ac9b2b0750d0c90ef86",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "fixed_fps": 60,
+  "headless": {
+    "caption_active_enemy_names": 0,
+    "caption_body_intersections": 0,
+    "caption_rects": 48608,
+    "caption_samples": 8814,
+    "checks": 1494,
+    "command_frames": 0,
+    "command_violations": 0,
+    "contact_hits": 68,
+    "correct_contact": 68,
+    "exact_pairs": 24,
+    "failures": 0,
+    "fixture_command_frames": 40,
+    "handler_hits": 28,
+    "hound_hits": 40,
+    "lunge_hits": 14,
+    "native_frames": 0,
+    "pairs": 24
+  },
+  "exact_previous_case_summaries": 48,
+  "qa_battle_input": {
+    "checks": 96,
+    "failures": 0,
+    "native": false
+  },
+  "native_3_4": {
+    "run": 47774294958,
+    "artifact": 16039887711,
+    "bytes": 185897809,
+    "sha256": "2b293379fc143e9491b6388821305ba45f7548ec75ae88ca553ff4716a9900b7",
+    "zip_crc_ok": true,
+    "all_png_sha256_and_size_ok": true,
+    "result": {
+      "checks": 758,
+      "command_frames": 0,
+      "command_violations": 0,
+      "contact_hits": 28,
+      "correct_contact": 28,
+      "exact_pairs": 8,
+      "failures": 0,
+      "fixture_command_frames": 0,
+      "handler_hits": 10,
+      "hound_hits": 18,
+      "lunge_hits": 6,
+      "native_frames": 132,
+      "pairs": 8
+    }
+  }
+}

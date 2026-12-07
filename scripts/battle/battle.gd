@@ -155,6 +155,10 @@ func _ready() -> void:
 		SCENE_ROUTER.change_to(self, "res://scenes/class_select/class_select.tscn")
 		return
 
+	# The dev-only navigation layer must never intercept battle controls.
+	# Mark actual battles even when nested in the Act II road or another QA scene.
+	if get_tree().root.get_node_or_null("QAHubSession") != null:
+		add_to_group("qa_toolbar_blocker")
 	_apply_ui_kit()
 	fight_button.pressed.connect(_on_fight_pressed)
 	restart_button.pressed.connect(_on_restart_pressed)
@@ -1435,6 +1439,12 @@ func _readout_rect(anchor: Vector2, extent: Vector2, occupied: Array[Rect2], pre
 	return best
 
 
+# Optional QA-only silhouette reservation; production keeps its original
+# caption-only lanes. Coordinates are presentation data, never body physics.
+func _caption_obstacles() -> Array[Rect2]:
+	return []
+
+
 func _layout_unit_captions() -> void:
 	var visible_units: Array[BattleUnit] = []
 	for unit in units:
@@ -1446,7 +1456,7 @@ func _layout_unit_captions() -> void:
 		if not is_equal_approx(a.global_position.x, b.global_position.x):
 			return a.global_position.x < b.global_position.x
 		return a.get_instance_id() < b.get_instance_id())
-	var occupied: Array[Rect2] = []
+	var occupied: Array[Rect2] = _caption_obstacles()
 	for unit in visible_units:
 		if not unit.health_bar.is_visible_in_tree():
 			continue

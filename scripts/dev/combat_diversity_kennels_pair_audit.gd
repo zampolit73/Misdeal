@@ -13,6 +13,10 @@ var hound_hits := 0
 var command_frames := 0
 var command_violations := 0
 var fixture_command_frames := 0
+var caption_samples := 0
+var caption_rects := 0
+var caption_body_intersections := 0
+var caption_active_enemy_names := 0
 
 func _check(ok: bool, description: String) -> void:
 	checks += 1
@@ -119,12 +123,37 @@ func _capture(stem: String, b: Control) -> void:
 		actors[i]["health_rect"] = [actor.health_bar.global_position.x,actor.health_bar.global_position.y,actor.health_bar.size.x,actor.health_bar.size.y]
 	native_frames.append({"file":file,"seconds":b.combat_elapsed,"phase":h.phase,"actors":actors})
 
+# Sample the displayed readouts against the exact painted-AABB reservation,
+# not combat collision circles. AABB is deliberately conservative.
+func _sample_captions(b: Control) -> void:
+	var bodies: Array[Rect2] = b._caption_obstacles()
+	caption_samples += 1
+	for actor: BattleUnit in b.units:
+		if not actor.alive:
+			continue
+		var rects: Array[Rect2] = []
+		if actor.health_bar.is_visible_in_tree():
+			var hp := actor.health_bar.get_global_rect()
+			rects.append(Rect2(hp.position-Vector2(15.0,0.0),hp.size+Vector2(15.0,0.0)))
+		if actor.name_label.is_visible_in_tree():
+			rects.append(actor.name_label.get_global_rect())
+			if b.combat_live and not b.battle_finished and actor.team == 1:
+				caption_active_enemy_names += 1
+		for rect: Rect2 in rects:
+			caption_rects += 1
+			for body: Rect2 in bodies:
+				if rect.intersects(body):
+					caption_body_intersections += 1
+					break
+
 func _natural(candidate: String, formation: int, party: Array, policy: String) -> Dictionary:
 	var b := await _open(candidate,formation,party)
 	if b == null:
 		return {}
-	_opening(b,policy)
 	var pair := candidate.begins_with("pair_")
+	if pair:
+		_sample_captions(b)
+	_opening(b,policy)
 	var h: Node2D = b.kennels_tactics
 	var start := _mechanical_snapshot(b)
 	active_hits = []
@@ -146,6 +175,7 @@ func _natural(candidate: String, formation: int, party: Array, policy: String) -
 		if not native_dir.is_empty():
 			await RenderingServer.frame_post_draw
 		if pair:
+			_sample_captions(b)
 			var keeper: BattleUnit = h.handler
 			if keeper.art_sprite.texture == keeper.qa_command_texture:
 				commands += 1
@@ -269,7 +299,8 @@ func _run() -> void:
 	if native_dir.is_empty():
 		await _command_boundary()
 	_check(contact_hits > 0 and contact_good == contact_hits and lunge_hits > 0 and handler_hits > 0 and hound_hits > 0,"actual positive contact for both roles and actual lunge")
-	var result := {"checks":checks,"failures":failures,"pairs":pairs,"exact_pairs":matched,"contact_hits":contact_hits,"correct_contact":contact_good,
+	_check(caption_samples > 0 and caption_rects > 0 and caption_body_intersections == 0 and caption_active_enemy_names == 0,"candidate captions avoid painted bodies and enemy names disappear during combat")
+	var result := {"caption_samples":caption_samples,"caption_rects":caption_rects,"caption_body_intersections":caption_body_intersections,"caption_active_enemy_names":caption_active_enemy_names,"checks":checks,"failures":failures,"pairs":pairs,"exact_pairs":matched,"contact_hits":contact_hits,"correct_contact":contact_good,
 		"hound_hits":hound_hits,"handler_hits":handler_hits,"lunge_hits":lunge_hits,"command_frames":command_frames,"command_violations":command_violations,"fixture_command_frames":fixture_command_frames,"native_frames":native_frames.size()}
 	if not native_dir.is_empty():
 		var manifest := FileAccess.open(native_dir.path_join("manifest.json"),FileAccess.WRITE)

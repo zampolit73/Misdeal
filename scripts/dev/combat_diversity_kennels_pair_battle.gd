@@ -4,6 +4,7 @@ extends "res://scripts/dev/combat_diversity_kennels_art_battle.gd"
 const CANDIDATE := preload("res://scripts/dev/kennels_hound_animation_preview.gd")
 const CONTACT := {"prep":[1,2],"contact":3,"recovery":[[0.085,3],[0.16,4],[0.23,5]]}
 var pair_art_ready := false
+var _caption_material_cache: Dictionary = {}
 
 func _ready() -> void:
 	super._ready()
@@ -22,9 +23,15 @@ func _ready() -> void:
 	handler_frames.remove_frame("idle", 3)
 	var ok := handler.install_qa_enemy_frames(handler_frames, CONTACT, "Псарь", handler_top)
 	handler.qa_command_texture = command
+	# Keep named preparation targets but follow ordinary enemy presentation
+	# during combat: HP badges identify the actors without stacking names.
+	handler.show_enemy_name = false
+	handler.name_label_anchor_y = BattleUnit.FLOOR_CONTACT_Y + 3.0
 	for i in range(kennels_tactics.hounds.size()):
 		var hound: BattleUnit = kennels_tactics.hounds[i]
 		ok = hound.install_qa_enemy_frames(hound_frames, CONTACT, "Гончая %d" % (i+1), hound_top) and ok
+		hound.show_enemy_name = false
+		hound.name_label_anchor_y = BattleUnit.FLOOR_CONTACT_Y + 3.0
 	pair_art_ready = ok
 	if not ok:
 		push_error("KENNELS_PAIR_ART_FAIL: candidate install rejected")
@@ -37,6 +44,34 @@ static func _idle_top(frames: SpriteFrames) -> float:
 		var image := frames.get_frame_texture("idle", index).get_image()
 		top = minf(top, float(image.get_used_rect().position.y))
 	return top
+
+# Reserve actual painted bounds, not mechanical hit circles or the entire
+# 96x96 cell. Cache per-frame alpha bounds; account for facing and world scale.
+func _caption_obstacles() -> Array[Rect2]:
+	var result: Array[Rect2] = []
+	if not pair_art_ready:
+		return result
+	for actor: BattleUnit in units:
+		if not is_instance_valid(actor) or not actor.alive:
+			continue
+		var sprite := actor.art_sprite
+		if not sprite.is_visible_in_tree() or sprite.texture == null:
+			continue
+		var tex := sprite.texture
+		var id := tex.get_instance_id()
+		if not _caption_material_cache.has(id):
+			var im := tex.get_image()
+			_caption_material_cache[id] = Rect2(im.get_used_rect()) if im != null else Rect2(Vector2.ZERO,tex.get_size())
+		var painted: Rect2 = _caption_material_cache[id]
+		if not painted.has_area():
+			continue
+		if sprite.flip_h:
+			painted.position.x = tex.get_size().x - painted.end.x
+		if sprite.flip_v:
+			painted.position.y = tex.get_size().y - painted.end.y
+		painted.position += sprite.get_rect().position
+		result.append(sprite.global_transform * painted)
+	return result
 
 func _process(delta: float) -> void:
 	super._process(delta)
