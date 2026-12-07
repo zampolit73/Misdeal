@@ -1,0 +1,18 @@
+# Cursed Armory — armorer B · Combat Diversity 4.0
+
+2026-12-07. Exact base `a91e968e64205874815a5e2d442fd9a209323fba`. Owner selected B concept family in 3.9 and continued. Original authored 25-cel animation candidate, isolated QA only, no combat promotion. [Full master prompt](prompt.txt) · [targeted grip correction prompt](grip_correction_prompt.txt) · [source layout](layout.json) · [exact export](export.json) · [packer](../../../scripts/dev/pack_armory_role.py).
+
+Generation reference 1: exact [3.8 B armorer concept](../combat_diversity_armory_roles/abc_concepts.webp) source SHA-256 `632edad08ea342c15b5b37afd06957abfdd00a36e52533651a2acf98d4fde1bb`, middle-column middle-row crop (420,456,836,838) from decoded RGB master, PNG SHA-256 `ce63cdea1d86f9d77d3318a631eba5bd0754c5730233eb1dbbe364fa29aec4fb`. Reference 2: exact original initial idle cel crop (0,0,256,205) from generated master, PNG SHA-256 `236bc6fdb646d742d5f651f423941a82d1565bc3dc36a376ab9831d7901201bd`; used to correct hammer hand identity, no external intake.
+
+## Immutable generated source receipts
+
+| Master | Original PNG / SHA-256 | Decoded RGBA SHA-256 | Exact lossless WebP / SHA-256 |
+|---|---|---|---|
+| [armorer_b_grip_master.webp](armorer_b_grip_master.webp) (2172×724) | 1,279,486 bytes / `0d41e184fd897c11900e95e34d37c7b5950edae40578cbb8180eecad2f698f7b` | `07f6a12b3ec8ac7a27879247acff95fe9692696578f05439523f8c0d2f07c292` | 874,658 bytes / `4627a1df5795db75ffcffabb5ed0f1ff9ae497620b523e600aaffc5cdcf41997` |
+| [armorer_b_master.webp](armorer_b_master.webp) (1536×1024) | 2,340,863 bytes / `5d5d85e397418ca5ae022e8abe17382b862f9d01cd84335e39c0efd2db06f4d1` | `21db8c4ac2199b1e94b7efed577c3b126f5d0112b344de436e467c29dfb8a360` | 1,576,812 bytes / `d1c5d1f8977da8a015c2a8cf9af8cc28b0d334f9605d47a971ea4b71668b2b05` |
+
+Both lossless WebPs independently decoded pixel-identical to original RGBA including clear RGB; source-only directory excluded from Godot import. Initial master authored all 25 poses. Visual check found possible hammer hand swap in attack/hit; generated nine replacement poses using exact original idle cell, kept the near-side hand empty and far-side hand holding hammer continuously. Use only original idle (4), walk (6), death (6), corrected attack (6), hit (3). Preserve rejected initial attack/hit source, do not relabel it as final. Correction preview red fringe pixels were exclusively below alpha threshold 128 (saturated red diagnostic zero at or above 128); binary-alpha export contains no such correction fringe.
+
+One common nearest scale per source (0.39 original, 0.237 correction) ties source standing size to original stand-in 75px. Fixed column anchor, exact sole y100; death source column boundaries x746 and x1269 preserve complete bodies/hammer, no clipping. 604,572 selected threshold material pixels accounted for in all chosen rows; 25 distinct material cels and five empty. Runtime atlas 960×520, 160×104 cells, exact packed RGBA verified after WebP decode. Output `assets/pixel/units/qa_combat_diversity_armory/armorer_b.webp.b64` SHA-256 `18b0592868ff0b5d90b1e732f3b2cf05de96fd84df8f96821a317c23d9e20175`. Idle cel 0 57×75; attack contact candidate cel 3 81×75. Display scale 1.25×1.259 = 1.57375 (old bone_bailiff visual only), actual idle height 118.03px. The head/torso style and far-hand hammer read at 1x static scale; corrected windup poses 1/2 similar and natural in-battle motion/contact remains open. No gameplay timing or reach edited.
+
+Development provenance only, no independent commercial rights clearance; existing 14.4 strict publication gate remains unresolved. [4.0 technical report](../../../docs/COMBAT_DIVERSITY_4_0.md).

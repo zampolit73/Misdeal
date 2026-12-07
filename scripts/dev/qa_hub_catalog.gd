@@ -253,6 +253,12 @@ static func entries() -> Array[Dictionary]:
 		"search":"diversity39 combat diversity cursed armory plate",
 		"desc":"Оригинальный выбранный дизайн B: пять состояний, обе стороны, ×1/×3, полный замах секирой без обрезки. Только проверка анимации, без замены в бою."})
 	used[plate_preview] = true
+	var armorer_preview := "res://scenes/dev/armory_armorer_animation_preview.tscn"
+	rows.append({"id":"diversity40:armory_armorer_b","act":"I","group":"АНИМАЦИИ",
+		"title":"ОРУЖЕЙНИК · B · 25 КАДРОВ (QA)","scene":armorer_preview,"prep":"","isolated":true,
+		"search":"diversity40 combat diversity cursed armory armorer",
+		"desc":"Оригинальный оружейник B: полный молот, пять состояний, обе стороны, ×1/×3, покадровая проверка. Не меняет боевые роли."})
+	used[armorer_preview] = true
 	# Original role atlases, isolated B/C mechanical controls.
 	for spec in [["b","B · БРОСКИ"],["c","C · РАЗДЕЛЬНАЯ ПЕРЕДЫШКА"]]:
 		var path := "res://scenes/dev/combat_diversity_kennels_pair_" + str(spec[0]) + ".tscn"

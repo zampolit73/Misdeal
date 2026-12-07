@@ -1,3 +1,7 @@
+## Cursed Armory armorer B · Combat Diversity 4.0 (7 December 2026)
+
+Original skeletal armorer, selected family B, 25 final authored poses (16 master + 9 targeted grip correction), both pixel-exact RGBA masters retained outside import. 960×520 padded 160×104 atlas. [Source, prompts and packing](../assets/source_archive/combat_diversity_armory_armorer/README.md); registry `combat-diversity-40-armory-armorer-b-candidate`. Isolated F6 only; actual combat/owner animation/native review open.
+
 ## Cursed Armory hollow plate B · Combat Diversity 3.9 (7 December 2026)
 
 Owner chose exact B concept family; 25 original full-body poses, pixel-exact 1536×1024 RGBA master, 960×520 atlas with 160×104 padded cells, complete poleaxe. [Source, prompt and packing](../assets/source_archive/combat_diversity_armory_plate/README.md); registry `combat-diversity-39-armory-plate-b-candidate`. Isolated F6 gallery only, production/animation/native combat acceptance open.

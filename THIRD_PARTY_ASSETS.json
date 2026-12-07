@@ -2887,6 +2887,29 @@
         "assets/source_archive/combat_diversity_armory_plate/export.json": "0268ef7f9d371234df83912aed040fb13cb0db990c47239a1263af7f3ad4249a",
         "assets/pixel/units/qa_combat_diversity_armory/plate_b.webp.b64": "64eccc93ee1fe9e974d1ef25cd15784bd038e059dc6a2b12f268969543e45baa"
       }
+    },
+    {
+      "id": "combat-diversity-40-armory-armorer-b-candidate",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and technical packing",
+      "revision": "2026-12-07 Combat Diversity 4.0 owner-selected B original armorer, nine grip correction poses, isolated gallery",
+      "obtained_on": "2026-12-07",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/combat_diversity_armory_armorer/README.md",
+      "rights_review": "Exact original generated sources and project-reference/crop identities, prompts, layout, source selection and exact lossless export registered; development provenance only. No external intake, no owner animation or production/release approval.",
+      "files": {
+        "assets/source_archive/combat_diversity_armory_armorer/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/combat_diversity_armory_armorer/armorer_b_master.webp": "d1c5d1f8977da8a015c2a8cf9af8cc28b0d334f9605d47a971ea4b71668b2b05",
+        "assets/source_archive/combat_diversity_armory_armorer/armorer_b_grip_master.webp": "4627a1df5795db75ffcffabb5ed0f1ff9ae497620b523e600aaffc5cdcf41997",
+        "assets/source_archive/combat_diversity_armory_armorer/prompt.txt": "6ad4a407bc6d4795f9d12796541b9ec1f5e020d982c506725bc0d48099001e31",
+        "assets/source_archive/combat_diversity_armory_armorer/grip_correction_prompt.txt": "be32214b5731220e3b09e46f509eb6b3391755c12478adc242c65798389e416b",
+        "assets/source_archive/combat_diversity_armory_armorer/layout.json": "e33631159f3e0580e77073e8dfcedeb0b67c490b2bd9838c3e8247c5bcc85c24",
+        "assets/source_archive/combat_diversity_armory_armorer/export.json": "6d9eb21f93f4689dba03f2c73ac0635dff70d14e15ce9f2f3ca4248e6a403f77",
+        "assets/pixel/units/qa_combat_diversity_armory/armorer_b.webp.b64": "18b0592868ff0b5d90b1e732f3b2cf05de96fd84df8f96821a317c23d9e20175"
+      }
     }
   ],
   "release": {

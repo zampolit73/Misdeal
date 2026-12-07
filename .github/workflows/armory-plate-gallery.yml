@@ -1,4 +1,4 @@
-name: Cursed Armory plate native gallery
+name: Cursed Armory role native galleries
 on:
   workflow_dispatch:
   push:
@@ -9,7 +9,8 @@ on:
       - 'scripts/dev/kennels_hound_animation_preview.gd'
       - 'scripts/dev/qa_hub_catalog.gd'
       - 'scenes/dev/armory_plate_animation_preview.tscn'
-      - 'assets/pixel/units/qa_combat_diversity_armory/plate_b.webp.b64'
+      - 'scenes/dev/armory_armorer_animation_preview.tscn'
+      - 'assets/pixel/units/qa_combat_diversity_armory/**'
 permissions:
   contents: read
 jobs:
@@ -37,6 +38,16 @@ jobs:
           grep -F 'ARMORY_PLATE_NATIVE_GALLERY_PASS:' "$dest/gallery.log"
           test "$(find "$dest" -maxdepth 1 -name '*.png' | wc -l)" -eq 25
           (cd "$dest" && sha256sum *.png > frames.sha256)
+      - name: Native armorer gallery, actual playback and 25 exact poses
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/armory-armorer"
+          mkdir -p "$dest"
+          XDG_DATA_HOME=$(mktemp -d) timeout 180s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/armory_plate_animation_smoke.gd -- "$dest" armorer 2>&1 | tee "$dest/gallery.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Assertion failed|ARMORY_ARMORER_SMOKE_FAIL|ARMORY_ARMORER_ATLAS_FAIL' "$dest/gallery.log"; then exit 1; fi
+          grep -F 'ARMORY_ARMORER_NATIVE_GALLERY_PASS:' "$dest/gallery.log"
+          test "$(find "$dest" -maxdepth 1 -name '*.png' | wc -l)" -eq 25
+          (cd "$dest" && sha256sum *.png > frames.sha256)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -44,3 +55,8 @@ jobs:
           path: |
             ${{ runner.temp }}/armory-plate/
             ${{ runner.temp }}/armory-import.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: armory-armorer-native-gallery
+          path: ${{ runner.temp }}/armory-armorer/

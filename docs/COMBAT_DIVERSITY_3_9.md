@@ -16,6 +16,8 @@ Godot 4.7.2 local headless import (no parse error), `armory_plate_animation_smok
 
 Verified preceding exact 3.8 CI [broad smoke 47782696044](https://github.com/zampolit73/Misdeal/actions/runs/47782696044) SUCCESS. [Rights 47782696027](https://github.com/zampolit73/Misdeal/actions/runs/47782696027) development inventory 806/806, eight legacy warnings, zero errors; release still fails same ten legacy/commercial evidence items. All 3.7 specific Court/DS3/hub/pointer/mechanics/pair/motion workflows succeeded, broad cancelled before 3.8 broad success. Native Kennels independent remaining video reviews and D168 gate still open; not owner selected.
 
+**Later evidence (4.0):** exact 3.9 native gallery succeeded; independent ZIP/25 native PNGs and hashes verified, 1682/1682. [Full 4.0 record](COMBAT_DIVERSITY_4_0.md).
+
 ## Next
 
 Native gallery review; continue selected B armorer (25 authored poses), then watchman (25), then isolated actual Armory A/B/C matched art/sector comparisons. Verify facing, grounding, attack reach/contact, warning/recovery state ownership, HP/name anchors and normal-speed movement against untouched mechanics. Preserve exact sector parameters, roster/stats/radius, old A/B/C controls, F5/12+XIII, saves/rewards, approved Battery/Orchard B, Kennels alternatives and strict 14.4 rights lane.
