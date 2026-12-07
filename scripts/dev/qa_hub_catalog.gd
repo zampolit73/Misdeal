@@ -276,6 +276,16 @@ static func entries() -> Array[Dictionary]:
 		"variant_label":"Расстановка врага (QA):","variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1}],
 		"desc":"Настоящий бой на выбранной арене B: расчётчик и два часовых A, исходная механика B. Сравнение — diversity23:battery_b. F9 — повтор, F10 — хаб."})
 	used[battery_original] = true
+	# 6.6 one-axis damage candidates: original route remains the 1.70 control.
+	for pressure in [[135,"1,35"],[115,"1,15"]]:
+		var path := "res://scenes/dev/combat_diversity_battery_pressure_"+str(pressure[0])+".tscn"
+		rows.append({"id":"diversity66:battery_damage_"+str(pressure[0]),"act":"I","group":"БОЙ",
+			"title":"ПОСЛЕДНЯЯ БАТАРЕЯ · УРОН ЗАЛПА ×"+str(pressure[1]),"scene":path,"prep":"party","isolated":true,
+			"search":"diversity66 combat diversity last battery pressure damage",
+			"variant_label":"Расстановка врага (QA):",
+			"variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1}],
+			"desc":"Только множитель урона залпа. Исходный контроль ×1,70 — diversity63:battery_original_b. Роли, арена, обычные атаки, темп не меняются. F9 — повтор, F10 — хаб."})
+		used[path] = true
 	# Orchard A/B: genuine ordinary attack targeting, identical roster.
 	for spec in [["a","A · обычные цели"],["b","B · совместная засада"]]:
 		var path := "res://scenes/dev/combat_diversity_orchard_" + str(spec[0]) + ".tscn"

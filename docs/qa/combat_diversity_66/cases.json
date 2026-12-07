@@ -1,0 +1,7747 @@
+{
+  "engine": "Godot 4.7.2 headless, fixed 60Hz",
+  "base_revision": "56ef9efbd70f9e3126ee101774c19dee61ac9d73",
+  "raw_sha256": "d600885e3ee16fccadbc3066c033627beaf06ac197212ec081d6d4ca20ab34ba",
+  "fixture_sha256": "b65841d2744f8b720d3fe57b764c23a7219242daa074192a4a0fde8fbc453551",
+  "runner_sha256": "d4281095ec7083020db5946f7540da79fdacda863104a07ee344cb6540ef07a7",
+  "prior_compact_sha256": "78bb08911b38a411ecf6f7bc52955eaf56f68b3dfb23d4785c644857c76d4eb1",
+  "summary": {
+    "caption_body_intersections": 0,
+    "caption_owner_errors": 0,
+    "caption_rects": 421739,
+    "cases": 132,
+    "checks": 5808,
+    "contact_hits": 847,
+    "failures": 0,
+    "profiles": 11,
+    "proof_contacts": 186,
+    "triplets": 44
+  },
+  "cases": [
+    {
+      "profile": "early_knight_solo",
+      "next_slot": 3.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 330.0
+      },
+      "end_hp": {
+        "knight": 144.068
+      },
+      "hp_loss": 185.932,
+      "downed": [],
+      "win": true,
+      "seconds": 13.6666666666669,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 51.612,
+      "ordinary_hits": 5,
+      "ordinary_damage": 50.6,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.6666666666669,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "early_knight_solo",
+      "next_slot": 3.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 330.0
+      },
+      "end_hp": {
+        "knight": 154.694
+      },
+      "hp_loss": 175.306,
+      "downed": [],
+      "win": true,
+      "seconds": 13.6666666666669,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 40.986,
+      "ordinary_hits": 5,
+      "ordinary_damage": 50.6,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.6666666666669,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "early_knight_solo",
+      "next_slot": 3.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 330.0
+      },
+      "end_hp": {
+        "knight": 160.766
+      },
+      "hp_loss": 169.234,
+      "downed": [],
+      "win": true,
+      "seconds": 13.6666666666669,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 34.914,
+      "ordinary_hits": 5,
+      "ordinary_damage": 50.6,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.6666666666669,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "early_knight_solo",
+      "next_slot": 3.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 330.0
+      },
+      "end_hp": {
+        "knight": 156.028
+      },
+      "hp_loss": 173.972,
+      "downed": [],
+      "win": true,
+      "seconds": 13.3166666666669,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 51.612,
+      "ordinary_hits": 5,
+      "ordinary_damage": 50.6,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.3166666666669,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "early_knight_solo",
+      "next_slot": 3.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 330.0
+      },
+      "end_hp": {
+        "knight": 166.654
+      },
+      "hp_loss": 163.346,
+      "downed": [],
+      "win": true,
+      "seconds": 13.3166666666669,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 40.986,
+      "ordinary_hits": 5,
+      "ordinary_damage": 50.6,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.3166666666669,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "early_knight_solo",
+      "next_slot": 3.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 330.0
+      },
+      "end_hp": {
+        "knight": 172.726
+      },
+      "hp_loss": 157.274,
+      "downed": [],
+      "win": true,
+      "seconds": 13.3166666666669,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 34.914,
+      "ordinary_hits": 5,
+      "ordinary_damage": 50.6,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.3166666666669,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "early_knight_solo",
+      "next_slot": 3.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 330.0
+      },
+      "end_hp": {
+        "knight": 167.988
+      },
+      "hp_loss": 162.012,
+      "downed": [],
+      "win": true,
+      "seconds": 13.7500000000003,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 51.612,
+      "ordinary_hits": 5,
+      "ordinary_damage": 50.6,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.7500000000003,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "early_knight_solo",
+      "next_slot": 3.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 330.0
+      },
+      "end_hp": {
+        "knight": 178.614
+      },
+      "hp_loss": 151.386,
+      "downed": [],
+      "win": true,
+      "seconds": 13.7500000000003,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 40.986,
+      "ordinary_hits": 5,
+      "ordinary_damage": 50.6,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.7500000000003,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "early_knight_solo",
+      "next_slot": 3.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 330.0
+      },
+      "end_hp": {
+        "knight": 184.686
+      },
+      "hp_loss": 145.314,
+      "downed": [],
+      "win": true,
+      "seconds": 13.7500000000003,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 34.914,
+      "ordinary_hits": 5,
+      "ordinary_damage": 50.6,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.7500000000003,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "early_knight_solo",
+      "next_slot": 3.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 330.0
+      },
+      "end_hp": {
+        "knight": 157.868
+      },
+      "hp_loss": 172.132,
+      "downed": [],
+      "win": true,
+      "seconds": 13.3000000000002,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 51.612,
+      "ordinary_hits": 6,
+      "ordinary_damage": 60.72,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.3000000000002,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "early_knight_solo",
+      "next_slot": 3.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 330.0
+      },
+      "end_hp": {
+        "knight": 168.494
+      },
+      "hp_loss": 161.506,
+      "downed": [],
+      "win": true,
+      "seconds": 13.3000000000002,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 40.986,
+      "ordinary_hits": 6,
+      "ordinary_damage": 60.72,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.3000000000002,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "early_knight_solo",
+      "next_slot": 3.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 330.0
+      },
+      "end_hp": {
+        "knight": 174.566
+      },
+      "hp_loss": 155.434,
+      "downed": [],
+      "win": true,
+      "seconds": 13.3000000000002,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 34.914,
+      "ordinary_hits": 6,
+      "ordinary_damage": 60.72,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.3000000000002,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "early_ranger_solo",
+      "next_slot": 2.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 54.232
+      },
+      "hp_loss": 110.768,
+      "downed": [],
+      "win": true,
+      "seconds": 8.23333333333332,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 2,
+      "bolt_damage": 34.408,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 8.23333333333332,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "early_ranger_solo",
+      "next_slot": 2.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 61.316
+      },
+      "hp_loss": 103.684,
+      "downed": [],
+      "win": true,
+      "seconds": 8.23333333333332,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 2,
+      "bolt_damage": 27.324,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 8.23333333333332,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 2
+    },
+    {
+      "profile": "early_ranger_solo",
+      "next_slot": 2.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 65.364
+      },
+      "hp_loss": 99.636,
+      "downed": [],
+      "win": true,
+      "seconds": 8.23333333333332,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 2,
+      "bolt_damage": 23.276,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 8.23333333333332,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 2
+    },
+    {
+      "profile": "early_ranger_solo",
+      "next_slot": 2.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 54.232
+      },
+      "hp_loss": 110.768,
+      "downed": [],
+      "win": true,
+      "seconds": 8.23333333333332,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 2,
+      "bolt_damage": 34.408,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 8.23333333333332,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "early_ranger_solo",
+      "next_slot": 2.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 61.316
+      },
+      "hp_loss": 103.684,
+      "downed": [],
+      "win": true,
+      "seconds": 8.23333333333332,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 2,
+      "bolt_damage": 27.324,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 8.23333333333332,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 2
+    },
+    {
+      "profile": "early_ranger_solo",
+      "next_slot": 2.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 65.364
+      },
+      "hp_loss": 99.636,
+      "downed": [],
+      "win": true,
+      "seconds": 8.23333333333332,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 2,
+      "bolt_damage": 23.276,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 8.23333333333332,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 2
+    },
+    {
+      "profile": "early_ranger_solo",
+      "next_slot": 2.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 66.192
+      },
+      "hp_loss": 98.808,
+      "downed": [],
+      "win": true,
+      "seconds": 8.38333333333333,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 2,
+      "bolt_damage": 34.408,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 8.38333333333333,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "early_ranger_solo",
+      "next_slot": 2.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 73.276
+      },
+      "hp_loss": 91.724,
+      "downed": [],
+      "win": true,
+      "seconds": 8.38333333333333,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 2,
+      "bolt_damage": 27.324,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 8.38333333333333,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 2
+    },
+    {
+      "profile": "early_ranger_solo",
+      "next_slot": 2.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 77.324
+      },
+      "hp_loss": 87.676,
+      "downed": [],
+      "win": true,
+      "seconds": 8.38333333333333,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 2,
+      "bolt_damage": 23.276,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 8.38333333333333,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 2
+    },
+    {
+      "profile": "early_ranger_solo",
+      "next_slot": 2.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 66.192
+      },
+      "hp_loss": 98.808,
+      "downed": [],
+      "win": true,
+      "seconds": 8.38333333333333,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 2,
+      "bolt_damage": 34.408,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 8.38333333333333,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "early_ranger_solo",
+      "next_slot": 2.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 73.276
+      },
+      "hp_loss": 91.724,
+      "downed": [],
+      "win": true,
+      "seconds": 8.38333333333333,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 2,
+      "bolt_damage": 27.324,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 8.38333333333333,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 2
+    },
+    {
+      "profile": "early_ranger_solo",
+      "next_slot": 2.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 77.324
+      },
+      "hp_loss": 87.676,
+      "downed": [],
+      "win": true,
+      "seconds": 8.38333333333333,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 2,
+      "bolt_damage": 23.276,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 8.38333333333333,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 2
+    },
+    {
+      "profile": "early_mage_solo",
+      "next_slot": 2.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 176.0
+      },
+      "end_hp": {
+        "mage": 116.476
+      },
+      "hp_loss": 59.524,
+      "downed": [],
+      "win": true,
+      "seconds": 6.99999999999998,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 17.204,
+      "ordinary_hits": 3,
+      "ordinary_damage": 30.36,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 6.99999999999998,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "early_mage_solo",
+      "next_slot": 2.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 176.0
+      },
+      "end_hp": {
+        "mage": 120.018
+      },
+      "hp_loss": 55.982,
+      "downed": [],
+      "win": true,
+      "seconds": 6.99999999999998,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 13.662,
+      "ordinary_hits": 3,
+      "ordinary_damage": 30.36,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 6.99999999999998,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "early_mage_solo",
+      "next_slot": 2.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 176.0
+      },
+      "end_hp": {
+        "mage": 122.042
+      },
+      "hp_loss": 53.958,
+      "downed": [],
+      "win": true,
+      "seconds": 6.99999999999998,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 11.638,
+      "ordinary_hits": 3,
+      "ordinary_damage": 30.36,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 6.99999999999998,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "early_mage_solo",
+      "next_slot": 2.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 176.0
+      },
+      "end_hp": {
+        "mage": 116.476
+      },
+      "hp_loss": 59.524,
+      "downed": [],
+      "win": true,
+      "seconds": 6.93333333333331,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 17.204,
+      "ordinary_hits": 3,
+      "ordinary_damage": 30.36,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 6.93333333333331,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "early_mage_solo",
+      "next_slot": 2.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 176.0
+      },
+      "end_hp": {
+        "mage": 120.018
+      },
+      "hp_loss": 55.982,
+      "downed": [],
+      "win": true,
+      "seconds": 6.93333333333331,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 13.662,
+      "ordinary_hits": 3,
+      "ordinary_damage": 30.36,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 6.93333333333331,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "early_mage_solo",
+      "next_slot": 2.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 176.0
+      },
+      "end_hp": {
+        "mage": 122.042
+      },
+      "hp_loss": 53.958,
+      "downed": [],
+      "win": true,
+      "seconds": 6.93333333333331,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 11.638,
+      "ordinary_hits": 3,
+      "ordinary_damage": 30.36,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 6.93333333333331,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "early_mage_solo",
+      "next_slot": 2.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 176.0
+      },
+      "end_hp": {
+        "mage": 106.356
+      },
+      "hp_loss": 69.644,
+      "downed": [],
+      "win": true,
+      "seconds": 7.16666666666665,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 17.204,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 7.16666666666665,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "early_mage_solo",
+      "next_slot": 2.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 176.0
+      },
+      "end_hp": {
+        "mage": 109.898
+      },
+      "hp_loss": 66.102,
+      "downed": [],
+      "win": true,
+      "seconds": 7.16666666666665,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 13.662,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 7.16666666666665,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "early_mage_solo",
+      "next_slot": 2.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 176.0
+      },
+      "end_hp": {
+        "mage": 111.922
+      },
+      "hp_loss": 64.078,
+      "downed": [],
+      "win": true,
+      "seconds": 7.16666666666665,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 11.638,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 7.16666666666665,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "early_mage_solo",
+      "next_slot": 2.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 176.0
+      },
+      "end_hp": {
+        "mage": 106.356
+      },
+      "hp_loss": 69.644,
+      "downed": [],
+      "win": true,
+      "seconds": 7.16666666666665,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 17.204,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 7.16666666666665,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "early_mage_solo",
+      "next_slot": 2.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 176.0
+      },
+      "end_hp": {
+        "mage": 109.898
+      },
+      "hp_loss": 66.102,
+      "downed": [],
+      "win": true,
+      "seconds": 7.16666666666665,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 13.662,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 7.16666666666665,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "early_mage_solo",
+      "next_slot": 2.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 176.0
+      },
+      "end_hp": {
+        "mage": 111.922
+      },
+      "hp_loss": 64.078,
+      "downed": [],
+      "win": true,
+      "seconds": 7.16666666666665,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 11.638,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 7.16666666666665,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_knight_solo",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 426.8
+      },
+      "end_hp": {
+        "knight": 275.52
+      },
+      "hp_loss": 151.28,
+      "downed": [],
+      "win": true,
+      "seconds": 13.0500000000002,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 44.8799999999999,
+      "ordinary_hits": 5,
+      "ordinary_damage": 44.0000000000001,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.0500000000002,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "mid_knight_solo",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 426.8
+      },
+      "end_hp": {
+        "knight": 284.76
+      },
+      "hp_loss": 142.04,
+      "downed": [],
+      "win": true,
+      "seconds": 13.0500000000002,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 35.64,
+      "ordinary_hits": 5,
+      "ordinary_damage": 44.0000000000001,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.0500000000002,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "mid_knight_solo",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 426.8
+      },
+      "end_hp": {
+        "knight": 290.04
+      },
+      "hp_loss": 136.76,
+      "downed": [],
+      "win": true,
+      "seconds": 13.0500000000002,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 30.36,
+      "ordinary_hits": 5,
+      "ordinary_damage": 44.0000000000001,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.0500000000002,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "mid_knight_solo",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 426.8
+      },
+      "end_hp": {
+        "knight": 266.72
+      },
+      "hp_loss": 160.08,
+      "downed": [],
+      "win": true,
+      "seconds": 13.7666666666669,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 44.8799999999999,
+      "ordinary_hits": 6,
+      "ordinary_damage": 52.8000000000001,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.7666666666669,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "mid_knight_solo",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 426.8
+      },
+      "end_hp": {
+        "knight": 275.96
+      },
+      "hp_loss": 150.84,
+      "downed": [],
+      "win": true,
+      "seconds": 13.7666666666669,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 35.64,
+      "ordinary_hits": 6,
+      "ordinary_damage": 52.8000000000001,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.7666666666669,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "mid_knight_solo",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 426.8
+      },
+      "end_hp": {
+        "knight": 281.24
+      },
+      "hp_loss": 145.56,
+      "downed": [],
+      "win": true,
+      "seconds": 13.7666666666669,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 30.36,
+      "ordinary_hits": 6,
+      "ordinary_damage": 52.8000000000001,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.7666666666669,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "mid_knight_solo",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 426.8
+      },
+      "end_hp": {
+        "knight": 277.12
+      },
+      "hp_loss": 149.68,
+      "downed": [],
+      "win": true,
+      "seconds": 14.2000000000003,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 44.8799999999999,
+      "ordinary_hits": 6,
+      "ordinary_damage": 52.8000000000001,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 14.2000000000003,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "mid_knight_solo",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 426.8
+      },
+      "end_hp": {
+        "knight": 286.36
+      },
+      "hp_loss": 140.44,
+      "downed": [],
+      "win": true,
+      "seconds": 14.2000000000003,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 35.64,
+      "ordinary_hits": 6,
+      "ordinary_damage": 52.8000000000001,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 14.2000000000003,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "mid_knight_solo",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 426.8
+      },
+      "end_hp": {
+        "knight": 291.64
+      },
+      "hp_loss": 135.16,
+      "downed": [],
+      "win": true,
+      "seconds": 14.2000000000003,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 30.36,
+      "ordinary_hits": 6,
+      "ordinary_damage": 52.8000000000001,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 14.2000000000003,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "mid_knight_solo",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 426.8
+      },
+      "end_hp": {
+        "knight": 277.12
+      },
+      "hp_loss": 149.68,
+      "downed": [],
+      "win": true,
+      "seconds": 13.7166666666669,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 44.8799999999999,
+      "ordinary_hits": 6,
+      "ordinary_damage": 52.8000000000001,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.7166666666669,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "mid_knight_solo",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 426.8
+      },
+      "end_hp": {
+        "knight": 286.36
+      },
+      "hp_loss": 140.44,
+      "downed": [],
+      "win": true,
+      "seconds": 13.7166666666669,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 35.64,
+      "ordinary_hits": 6,
+      "ordinary_damage": 52.8000000000001,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.7166666666669,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "mid_knight_solo",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 426.8
+      },
+      "end_hp": {
+        "knight": 291.64
+      },
+      "hp_loss": 135.16,
+      "downed": [],
+      "win": true,
+      "seconds": 13.7166666666669,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 30.36,
+      "ordinary_hits": 6,
+      "ordinary_damage": 52.8000000000001,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 13.7166666666669,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "mid_ranger_solo",
+      "next_slot": 6.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 115.596
+      },
+      "hp_loss": 49.404,
+      "downed": [],
+      "win": true,
+      "seconds": 6.01666666666665,
+      "warnings": 1,
+      "resolves": 1,
+      "cancellations": 0,
+      "contacts": 1,
+      "bolt_damage": 17.204,
+      "ordinary_hits": 2,
+      "ordinary_damage": 20.24,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 6.01666666666665,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "mid_ranger_solo",
+      "next_slot": 6.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 119.138
+      },
+      "hp_loss": 45.862,
+      "downed": [],
+      "win": true,
+      "seconds": 6.01666666666665,
+      "warnings": 1,
+      "resolves": 1,
+      "cancellations": 0,
+      "contacts": 1,
+      "bolt_damage": 13.662,
+      "ordinary_hits": 2,
+      "ordinary_damage": 20.24,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 6.01666666666665,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_ranger_solo",
+      "next_slot": 6.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 121.162
+      },
+      "hp_loss": 43.838,
+      "downed": [],
+      "win": true,
+      "seconds": 6.01666666666665,
+      "warnings": 1,
+      "resolves": 1,
+      "cancellations": 0,
+      "contacts": 1,
+      "bolt_damage": 11.638,
+      "ordinary_hits": 2,
+      "ordinary_damage": 20.24,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 6.01666666666665,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_ranger_solo",
+      "next_slot": 6.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 115.596
+      },
+      "hp_loss": 49.404,
+      "downed": [],
+      "win": true,
+      "seconds": 6.01666666666665,
+      "warnings": 1,
+      "resolves": 1,
+      "cancellations": 0,
+      "contacts": 1,
+      "bolt_damage": 17.204,
+      "ordinary_hits": 2,
+      "ordinary_damage": 20.24,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 6.01666666666665,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "mid_ranger_solo",
+      "next_slot": 6.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 119.138
+      },
+      "hp_loss": 45.862,
+      "downed": [],
+      "win": true,
+      "seconds": 6.01666666666665,
+      "warnings": 1,
+      "resolves": 1,
+      "cancellations": 0,
+      "contacts": 1,
+      "bolt_damage": 13.662,
+      "ordinary_hits": 2,
+      "ordinary_damage": 20.24,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 6.01666666666665,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_ranger_solo",
+      "next_slot": 6.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 121.162
+      },
+      "hp_loss": 43.838,
+      "downed": [],
+      "win": true,
+      "seconds": 6.01666666666665,
+      "warnings": 1,
+      "resolves": 1,
+      "cancellations": 0,
+      "contacts": 1,
+      "bolt_damage": 11.638,
+      "ordinary_hits": 2,
+      "ordinary_damage": 20.24,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 6.01666666666665,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_ranger_solo",
+      "next_slot": 6.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 105.476
+      },
+      "hp_loss": 59.524,
+      "downed": [],
+      "win": true,
+      "seconds": 6.26666666666665,
+      "warnings": 1,
+      "resolves": 1,
+      "cancellations": 0,
+      "contacts": 1,
+      "bolt_damage": 17.204,
+      "ordinary_hits": 3,
+      "ordinary_damage": 30.36,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 6.26666666666665,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "mid_ranger_solo",
+      "next_slot": 6.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 109.018
+      },
+      "hp_loss": 55.982,
+      "downed": [],
+      "win": true,
+      "seconds": 6.26666666666665,
+      "warnings": 1,
+      "resolves": 1,
+      "cancellations": 0,
+      "contacts": 1,
+      "bolt_damage": 13.662,
+      "ordinary_hits": 3,
+      "ordinary_damage": 30.36,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 6.26666666666665,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_ranger_solo",
+      "next_slot": 6.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 111.042
+      },
+      "hp_loss": 53.958,
+      "downed": [],
+      "win": true,
+      "seconds": 6.26666666666665,
+      "warnings": 1,
+      "resolves": 1,
+      "cancellations": 0,
+      "contacts": 1,
+      "bolt_damage": 11.638,
+      "ordinary_hits": 3,
+      "ordinary_damage": 30.36,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 6.26666666666665,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_ranger_solo",
+      "next_slot": 6.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 105.476
+      },
+      "hp_loss": 59.524,
+      "downed": [],
+      "win": true,
+      "seconds": 6.26666666666665,
+      "warnings": 1,
+      "resolves": 1,
+      "cancellations": 0,
+      "contacts": 1,
+      "bolt_damage": 17.204,
+      "ordinary_hits": 3,
+      "ordinary_damage": 30.36,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 6.26666666666665,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "mid_ranger_solo",
+      "next_slot": 6.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 109.018
+      },
+      "hp_loss": 55.982,
+      "downed": [],
+      "win": true,
+      "seconds": 6.26666666666665,
+      "warnings": 1,
+      "resolves": 1,
+      "cancellations": 0,
+      "contacts": 1,
+      "bolt_damage": 13.662,
+      "ordinary_hits": 3,
+      "ordinary_damage": 30.36,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 6.26666666666665,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_ranger_solo",
+      "next_slot": 6.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "ranger": 165.0
+      },
+      "end_hp": {
+        "ranger": 111.042
+      },
+      "hp_loss": 53.958,
+      "downed": [],
+      "win": true,
+      "seconds": 6.26666666666665,
+      "warnings": 1,
+      "resolves": 1,
+      "cancellations": 0,
+      "contacts": 1,
+      "bolt_damage": 11.638,
+      "ordinary_hits": 3,
+      "ordinary_damage": 30.36,
+      "orders": {
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 6.26666666666665,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_mage_ranger",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "mage": 0.0,
+        "ranger": 125.1
+      },
+      "hp_loss": 69.4,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 7.41666666666665,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 16.83,
+      "ordinary_hits": 3,
+      "ordinary_damage": 29.17,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 7.41666666666665,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "mid_mage_ranger",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "mage": 2.93499999999999,
+        "ranger": 135.0
+      },
+      "hp_loss": 56.565,
+      "downed": [],
+      "win": true,
+      "seconds": 5.91666666666665,
+      "warnings": 1,
+      "resolves": 1,
+      "cancellations": 0,
+      "contacts": 1,
+      "bolt_damage": 13.365,
+      "ordinary_hits": 2,
+      "ordinary_damage": 19.8,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 5.91666666666665,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_mage_ranger",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "mage": 4.915,
+        "ranger": 135.0
+      },
+      "hp_loss": 54.585,
+      "downed": [],
+      "win": true,
+      "seconds": 5.91666666666665,
+      "warnings": 1,
+      "resolves": 1,
+      "cancellations": 0,
+      "contacts": 1,
+      "bolt_damage": 11.385,
+      "ordinary_hits": 2,
+      "ordinary_damage": 19.8,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 5.91666666666665,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_mage_ranger",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "mage": 0.0,
+        "ranger": 125.1
+      },
+      "hp_loss": 69.4,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 7.39999999999998,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 16.83,
+      "ordinary_hits": 3,
+      "ordinary_damage": 29.17,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 7.39999999999998,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "mid_mage_ranger",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "mage": 2.93499999999999,
+        "ranger": 135.0
+      },
+      "hp_loss": 56.565,
+      "downed": [],
+      "win": true,
+      "seconds": 5.88333333333332,
+      "warnings": 1,
+      "resolves": 1,
+      "cancellations": 0,
+      "contacts": 1,
+      "bolt_damage": 13.365,
+      "ordinary_hits": 2,
+      "ordinary_damage": 19.8,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 5.88333333333332,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_mage_ranger",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "mage": 4.915,
+        "ranger": 135.0
+      },
+      "hp_loss": 54.585,
+      "downed": [],
+      "win": true,
+      "seconds": 5.88333333333332,
+      "warnings": 1,
+      "resolves": 1,
+      "cancellations": 0,
+      "contacts": 1,
+      "bolt_damage": 11.385,
+      "ordinary_hits": 2,
+      "ordinary_damage": 19.8,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 5.88333333333332,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_mage_ranger",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "mage": 0.0,
+        "ranger": 115.2
+      },
+      "hp_loss": 79.3,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 7.53333333333331,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 16.83,
+      "ordinary_hits": 4,
+      "ordinary_damage": 39.07,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 7.53333333333331,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "mid_mage_ranger",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "mage": 2.935,
+        "ranger": 135.0
+      },
+      "hp_loss": 56.565,
+      "downed": [],
+      "win": true,
+      "seconds": 5.99999999999998,
+      "warnings": 1,
+      "resolves": 1,
+      "cancellations": 0,
+      "contacts": 1,
+      "bolt_damage": 13.365,
+      "ordinary_hits": 2,
+      "ordinary_damage": 19.8,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 5.99999999999998,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_mage_ranger",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "mage": 4.915,
+        "ranger": 135.0
+      },
+      "hp_loss": 54.585,
+      "downed": [],
+      "win": true,
+      "seconds": 5.99999999999998,
+      "warnings": 1,
+      "resolves": 1,
+      "cancellations": 0,
+      "contacts": 1,
+      "bolt_damage": 11.385,
+      "ordinary_hits": 2,
+      "ordinary_damage": 19.8,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 5.99999999999998,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_mage_ranger",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "mage": 0.0,
+        "ranger": 115.2
+      },
+      "hp_loss": 79.3,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 7.49999999999998,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 16.83,
+      "ordinary_hits": 4,
+      "ordinary_damage": 39.07,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 7.49999999999998,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "mid_mage_ranger",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "mage": 2.935,
+        "ranger": 135.0
+      },
+      "hp_loss": 56.565,
+      "downed": [],
+      "win": true,
+      "seconds": 5.96666666666665,
+      "warnings": 1,
+      "resolves": 1,
+      "cancellations": 0,
+      "contacts": 1,
+      "bolt_damage": 13.365,
+      "ordinary_hits": 2,
+      "ordinary_damage": 19.8,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 5.96666666666665,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_mage_ranger",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "mage": 4.915,
+        "ranger": 135.0
+      },
+      "hp_loss": 54.585,
+      "downed": [],
+      "win": true,
+      "seconds": 5.96666666666665,
+      "warnings": 1,
+      "resolves": 1,
+      "cancellations": 0,
+      "contacts": 1,
+      "bolt_damage": 11.385,
+      "ordinary_hits": 2,
+      "ordinary_damage": 19.8,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 5.96666666666665,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_mage_trio",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 180.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 142.6,
+        "mage": 0.0,
+        "ranger": 75.0
+      },
+      "hp_loss": 106.4,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 8.26666666666666,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 56.1,
+      "ordinary_hits": 3,
+      "ordinary_damage": 33.0,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 8.26666666666666,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "mid_mage_trio",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 180.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 150.3,
+        "mage": 0.0,
+        "ranger": 75.0
+      },
+      "hp_loss": 98.7,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 8.26666666666666,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 44.55,
+      "ordinary_hits": 3,
+      "ordinary_damage": 33.0,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 8.26666666666666,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "mid_mage_trio",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 180.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 154.7,
+        "mage": 0.0,
+        "ranger": 75.0
+      },
+      "hp_loss": 94.3,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 8.26666666666666,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 37.95,
+      "ordinary_hits": 3,
+      "ordinary_damage": 33.0,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 8.26666666666666,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "mid_mage_trio",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 180.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 109.6,
+        "mage": 0.0,
+        "ranger": 89.3
+      },
+      "hp_loss": 125.1,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 11.6500000000002,
+      "warnings": 3,
+      "resolves": 2,
+      "cancellations": 1,
+      "contacts": 4,
+      "bolt_damage": 74.8,
+      "ordinary_hits": 3,
+      "ordinary_damage": 33.0,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 11.6500000000002,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "mid_mage_trio",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 180.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 117.3,
+        "mage": 0.0,
+        "ranger": 93.15
+      },
+      "hp_loss": 113.55,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 11.6500000000002,
+      "warnings": 3,
+      "resolves": 2,
+      "cancellations": 1,
+      "contacts": 4,
+      "bolt_damage": 59.4,
+      "ordinary_hits": 3,
+      "ordinary_damage": 33.0,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 11.6500000000002,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 4
+    },
+    {
+      "profile": "mid_mage_trio",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 180.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 121.7,
+        "mage": 0.0,
+        "ranger": 95.35
+      },
+      "hp_loss": 106.95,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 11.6500000000002,
+      "warnings": 3,
+      "resolves": 2,
+      "cancellations": 1,
+      "contacts": 4,
+      "bolt_damage": 50.6,
+      "ordinary_hits": 3,
+      "ordinary_damage": 33.0,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 11.6500000000002,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 4
+    },
+    {
+      "profile": "mid_mage_trio",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 180.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 142.6,
+        "mage": 0.0,
+        "ranger": 73.0
+      },
+      "hp_loss": 108.4,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 8.28333333333332,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 56.1,
+      "ordinary_hits": 3,
+      "ordinary_damage": 26.3,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 8.28333333333332,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "mid_mage_trio",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 180.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 150.3,
+        "mage": 0.0,
+        "ranger": 73.0
+      },
+      "hp_loss": 100.7,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 8.28333333333332,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 44.55,
+      "ordinary_hits": 3,
+      "ordinary_damage": 30.15,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 8.28333333333332,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "mid_mage_trio",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 180.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 154.7,
+        "mage": 0.0,
+        "ranger": 73.0
+      },
+      "hp_loss": 96.3,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 8.28333333333332,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 37.95,
+      "ordinary_hits": 3,
+      "ordinary_damage": 32.35,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 8.28333333333332,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "mid_mage_trio",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 180.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 107.6,
+        "mage": 0.0,
+        "ranger": 89.3
+      },
+      "hp_loss": 127.1,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 11.7500000000002,
+      "warnings": 3,
+      "resolves": 2,
+      "cancellations": 1,
+      "contacts": 4,
+      "bolt_damage": 74.8,
+      "ordinary_hits": 3,
+      "ordinary_damage": 26.3,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 11.7500000000002,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "mid_mage_trio",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 180.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 115.3,
+        "mage": 0.0,
+        "ranger": 93.15
+      },
+      "hp_loss": 115.55,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 11.7500000000002,
+      "warnings": 3,
+      "resolves": 2,
+      "cancellations": 1,
+      "contacts": 4,
+      "bolt_damage": 59.4,
+      "ordinary_hits": 3,
+      "ordinary_damage": 30.15,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 11.7500000000002,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 4
+    },
+    {
+      "profile": "mid_mage_trio",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 180.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 119.7,
+        "mage": 0.0,
+        "ranger": 95.35
+      },
+      "hp_loss": 108.95,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 11.7500000000002,
+      "warnings": 3,
+      "resolves": 2,
+      "cancellations": 1,
+      "contacts": 4,
+      "bolt_damage": 50.6,
+      "ordinary_hits": 3,
+      "ordinary_damage": 32.35,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 11.7500000000002,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 4
+    },
+    {
+      "profile": "mid_ranger_mage",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 138.0,
+        "ranger": 118.5
+      },
+      "end_hp": {
+        "mage": 138.0,
+        "ranger": 48.57
+      },
+      "hp_loss": 69.93,
+      "downed": [],
+      "win": true,
+      "seconds": 7.36666666666665,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 16.83,
+      "ordinary_hits": 3,
+      "ordinary_damage": 29.7,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 7.36666666666665,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "mid_ranger_mage",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 138.0,
+        "ranger": 118.5
+      },
+      "end_hp": {
+        "mage": 138.0,
+        "ranger": 52.035
+      },
+      "hp_loss": 66.465,
+      "downed": [],
+      "win": true,
+      "seconds": 7.36666666666665,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 13.365,
+      "ordinary_hits": 3,
+      "ordinary_damage": 29.7,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 7.36666666666665,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_ranger_mage",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 138.0,
+        "ranger": 118.5
+      },
+      "end_hp": {
+        "mage": 138.0,
+        "ranger": 54.015
+      },
+      "hp_loss": 64.485,
+      "downed": [],
+      "win": true,
+      "seconds": 7.36666666666665,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 11.385,
+      "ordinary_hits": 3,
+      "ordinary_damage": 29.7,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 7.36666666666665,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_ranger_mage",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 138.0,
+        "ranger": 118.5
+      },
+      "end_hp": {
+        "mage": 138.0,
+        "ranger": 48.57
+      },
+      "hp_loss": 69.93,
+      "downed": [],
+      "win": true,
+      "seconds": 7.36666666666665,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 16.83,
+      "ordinary_hits": 3,
+      "ordinary_damage": 29.7,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 7.36666666666665,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "mid_ranger_mage",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 138.0,
+        "ranger": 118.5
+      },
+      "end_hp": {
+        "mage": 138.0,
+        "ranger": 52.035
+      },
+      "hp_loss": 66.465,
+      "downed": [],
+      "win": true,
+      "seconds": 7.36666666666665,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 13.365,
+      "ordinary_hits": 3,
+      "ordinary_damage": 29.7,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 7.36666666666665,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_ranger_mage",
+      "next_slot": 7.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 138.0,
+        "ranger": 118.5
+      },
+      "end_hp": {
+        "mage": 138.0,
+        "ranger": 54.015
+      },
+      "hp_loss": 64.485,
+      "downed": [],
+      "win": true,
+      "seconds": 7.36666666666665,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 11.385,
+      "ordinary_hits": 3,
+      "ordinary_damage": 29.7,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 7.36666666666665,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "mid_ranger_mage",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 138.0,
+        "ranger": 118.5
+      },
+      "end_hp": {
+        "mage": 138.0,
+        "ranger": 21.84
+      },
+      "hp_loss": 96.66,
+      "downed": [],
+      "win": true,
+      "seconds": 7.61666666666664,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 2,
+      "bolt_damage": 33.66,
+      "ordinary_hits": 4,
+      "ordinary_damage": 39.6,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 7.61666666666664,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "mid_ranger_mage",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 138.0,
+        "ranger": 118.5
+      },
+      "end_hp": {
+        "mage": 138.0,
+        "ranger": 28.77
+      },
+      "hp_loss": 89.73,
+      "downed": [],
+      "win": true,
+      "seconds": 7.61666666666664,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 2,
+      "bolt_damage": 26.73,
+      "ordinary_hits": 4,
+      "ordinary_damage": 39.6,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 7.61666666666664,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 2
+    },
+    {
+      "profile": "mid_ranger_mage",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 138.0,
+        "ranger": 118.5
+      },
+      "end_hp": {
+        "mage": 138.0,
+        "ranger": 32.73
+      },
+      "hp_loss": 85.77,
+      "downed": [],
+      "win": true,
+      "seconds": 7.61666666666664,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 2,
+      "bolt_damage": 22.77,
+      "ordinary_hits": 4,
+      "ordinary_damage": 39.6,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 7.61666666666664,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 2
+    },
+    {
+      "profile": "mid_ranger_mage",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 138.0,
+        "ranger": 118.5
+      },
+      "end_hp": {
+        "mage": 138.0,
+        "ranger": 21.84
+      },
+      "hp_loss": 96.66,
+      "downed": [],
+      "win": true,
+      "seconds": 7.61666666666664,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 2,
+      "bolt_damage": 33.66,
+      "ordinary_hits": 4,
+      "ordinary_damage": 39.6,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 7.61666666666664,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "mid_ranger_mage",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 138.0,
+        "ranger": 118.5
+      },
+      "end_hp": {
+        "mage": 138.0,
+        "ranger": 28.77
+      },
+      "hp_loss": 89.73,
+      "downed": [],
+      "win": true,
+      "seconds": 7.61666666666664,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 2,
+      "bolt_damage": 26.73,
+      "ordinary_hits": 4,
+      "ordinary_damage": 39.6,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 7.61666666666664,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 2
+    },
+    {
+      "profile": "mid_ranger_mage",
+      "next_slot": 7.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 138.0,
+        "ranger": 118.5
+      },
+      "end_hp": {
+        "mage": 138.0,
+        "ranger": 32.73
+      },
+      "hp_loss": 85.77,
+      "downed": [],
+      "win": true,
+      "seconds": 7.61666666666664,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 2,
+      "bolt_damage": 22.77,
+      "ordinary_hits": 4,
+      "ordinary_damage": 39.6,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#4]",
+      "operator_death_second": 7.61666666666664,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 2
+    },
+    {
+      "profile": "late_knight_solo",
+      "next_slot": 9.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 297.0
+      },
+      "end_hp": {
+        "knight": 186.232
+      },
+      "hp_loss": 110.768,
+      "downed": [],
+      "win": true,
+      "seconds": 11.8833333333335,
+      "warnings": 3,
+      "resolves": 2,
+      "cancellations": 1,
+      "contacts": 2,
+      "bolt_damage": 34.408,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 11.8833333333335,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "late_knight_solo",
+      "next_slot": 9.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 297.0
+      },
+      "end_hp": {
+        "knight": 193.316
+      },
+      "hp_loss": 103.684,
+      "downed": [],
+      "win": true,
+      "seconds": 11.8833333333335,
+      "warnings": 3,
+      "resolves": 2,
+      "cancellations": 1,
+      "contacts": 2,
+      "bolt_damage": 27.324,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 11.8833333333335,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 2
+    },
+    {
+      "profile": "late_knight_solo",
+      "next_slot": 9.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 297.0
+      },
+      "end_hp": {
+        "knight": 197.364
+      },
+      "hp_loss": 99.636,
+      "downed": [],
+      "win": true,
+      "seconds": 11.8833333333335,
+      "warnings": 3,
+      "resolves": 2,
+      "cancellations": 1,
+      "contacts": 2,
+      "bolt_damage": 23.276,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 11.8833333333335,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 2
+    },
+    {
+      "profile": "late_knight_solo",
+      "next_slot": 9.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 297.0
+      },
+      "end_hp": {
+        "knight": 186.232
+      },
+      "hp_loss": 110.768,
+      "downed": [],
+      "win": true,
+      "seconds": 11.5833333333335,
+      "warnings": 3,
+      "resolves": 2,
+      "cancellations": 1,
+      "contacts": 2,
+      "bolt_damage": 34.408,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 11.5833333333335,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "late_knight_solo",
+      "next_slot": 9.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 297.0
+      },
+      "end_hp": {
+        "knight": 193.316
+      },
+      "hp_loss": 103.684,
+      "downed": [],
+      "win": true,
+      "seconds": 11.5833333333335,
+      "warnings": 3,
+      "resolves": 2,
+      "cancellations": 1,
+      "contacts": 2,
+      "bolt_damage": 27.324,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 11.5833333333335,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 2
+    },
+    {
+      "profile": "late_knight_solo",
+      "next_slot": 9.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 297.0
+      },
+      "end_hp": {
+        "knight": 197.364
+      },
+      "hp_loss": 99.636,
+      "downed": [],
+      "win": true,
+      "seconds": 11.5833333333335,
+      "warnings": 3,
+      "resolves": 2,
+      "cancellations": 1,
+      "contacts": 2,
+      "bolt_damage": 23.276,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 11.5833333333335,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 2
+    },
+    {
+      "profile": "late_knight_solo",
+      "next_slot": 9.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 297.0
+      },
+      "end_hp": {
+        "knight": 198.192
+      },
+      "hp_loss": 98.808,
+      "downed": [],
+      "win": true,
+      "seconds": 12.0166666666668,
+      "warnings": 3,
+      "resolves": 2,
+      "cancellations": 1,
+      "contacts": 2,
+      "bolt_damage": 34.408,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 12.0166666666668,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "late_knight_solo",
+      "next_slot": 9.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 297.0
+      },
+      "end_hp": {
+        "knight": 205.276
+      },
+      "hp_loss": 91.724,
+      "downed": [],
+      "win": true,
+      "seconds": 12.0166666666668,
+      "warnings": 3,
+      "resolves": 2,
+      "cancellations": 1,
+      "contacts": 2,
+      "bolt_damage": 27.324,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 12.0166666666668,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 2
+    },
+    {
+      "profile": "late_knight_solo",
+      "next_slot": 9.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 297.0
+      },
+      "end_hp": {
+        "knight": 209.324
+      },
+      "hp_loss": 87.676,
+      "downed": [],
+      "win": true,
+      "seconds": 12.0166666666668,
+      "warnings": 3,
+      "resolves": 2,
+      "cancellations": 1,
+      "contacts": 2,
+      "bolt_damage": 23.276,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 12.0166666666668,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 2
+    },
+    {
+      "profile": "late_knight_solo",
+      "next_slot": 9.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 297.0
+      },
+      "end_hp": {
+        "knight": 198.192
+      },
+      "hp_loss": 98.808,
+      "downed": [],
+      "win": true,
+      "seconds": 11.5333333333335,
+      "warnings": 3,
+      "resolves": 2,
+      "cancellations": 1,
+      "contacts": 2,
+      "bolt_damage": 34.408,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 11.5333333333335,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "late_knight_solo",
+      "next_slot": 9.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 297.0
+      },
+      "end_hp": {
+        "knight": 205.276
+      },
+      "hp_loss": 91.724,
+      "downed": [],
+      "win": true,
+      "seconds": 11.5333333333335,
+      "warnings": 3,
+      "resolves": 2,
+      "cancellations": 1,
+      "contacts": 2,
+      "bolt_damage": 27.324,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 11.5333333333335,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 2
+    },
+    {
+      "profile": "late_knight_solo",
+      "next_slot": 9.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 297.0
+      },
+      "end_hp": {
+        "knight": 209.324
+      },
+      "hp_loss": 87.676,
+      "downed": [],
+      "win": true,
+      "seconds": 11.5333333333335,
+      "warnings": 3,
+      "resolves": 2,
+      "cancellations": 1,
+      "contacts": 2,
+      "bolt_damage": 23.276,
+      "ordinary_hits": 4,
+      "ordinary_damage": 40.48,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#3]",
+      "operator_death_second": 11.5333333333335,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 2
+    },
+    {
+      "profile": "late_mage_ranger_jack",
+      "next_slot": 9.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "jack": 0.0,
+        "mage": 17.3755,
+        "ranger": 135.0
+      },
+      "hp_loss": 42.1245,
+      "downed": [],
+      "win": true,
+      "seconds": 7.51666666666665,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 19.3545,
+      "ordinary_hits": 3,
+      "ordinary_damage": 34.155,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 7.51666666666665,
+      "adjustments": [
+        {
+          "from": [
+            512.0,
+            327.0
+          ],
+          "role": "mage",
+          "to": [
+            464.0,
+            327.0
+          ]
+        }
+      ],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "late_mage_ranger_jack",
+      "next_slot": 9.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "jack": 0.0,
+        "mage": 21.36025,
+        "ranger": 135.0
+      },
+      "hp_loss": 38.13975,
+      "downed": [],
+      "win": true,
+      "seconds": 7.51666666666665,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 15.36975,
+      "ordinary_hits": 3,
+      "ordinary_damage": 34.155,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 7.51666666666665,
+      "adjustments": [
+        {
+          "from": [
+            512.0,
+            327.0
+          ],
+          "role": "mage",
+          "to": [
+            464.0,
+            327.0
+          ]
+        }
+      ],
+      "damage_percent": 135,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "late_mage_ranger_jack",
+      "next_slot": 9.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "jack": 0.0,
+        "mage": 23.63725,
+        "ranger": 135.0
+      },
+      "hp_loss": 35.86275,
+      "downed": [],
+      "win": true,
+      "seconds": 7.51666666666665,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 13.09275,
+      "ordinary_hits": 3,
+      "ordinary_damage": 34.155,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 7.51666666666665,
+      "adjustments": [
+        {
+          "from": [
+            512.0,
+            327.0
+          ],
+          "role": "mage",
+          "to": [
+            464.0,
+            327.0
+          ]
+        }
+      ],
+      "damage_percent": 115,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "late_mage_ranger_jack",
+      "next_slot": 9.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "jack": 0.0,
+        "mage": 17.3755,
+        "ranger": 135.0
+      },
+      "hp_loss": 42.1245,
+      "downed": [],
+      "win": true,
+      "seconds": 7.06666666666665,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 19.3545,
+      "ordinary_hits": 3,
+      "ordinary_damage": 34.155,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 7.06666666666665,
+      "adjustments": [
+        {
+          "from": [
+            512.0,
+            327.0
+          ],
+          "role": "mage",
+          "to": [
+            464.0,
+            327.0
+          ]
+        }
+      ],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "late_mage_ranger_jack",
+      "next_slot": 9.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "jack": 0.0,
+        "mage": 21.36025,
+        "ranger": 135.0
+      },
+      "hp_loss": 38.13975,
+      "downed": [],
+      "win": true,
+      "seconds": 7.06666666666665,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 15.36975,
+      "ordinary_hits": 3,
+      "ordinary_damage": 34.155,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 7.06666666666665,
+      "adjustments": [
+        {
+          "from": [
+            512.0,
+            327.0
+          ],
+          "role": "mage",
+          "to": [
+            464.0,
+            327.0
+          ]
+        }
+      ],
+      "damage_percent": 135,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "late_mage_ranger_jack",
+      "next_slot": 9.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "jack": 0.0,
+        "mage": 23.63725,
+        "ranger": 135.0
+      },
+      "hp_loss": 35.86275,
+      "downed": [],
+      "win": true,
+      "seconds": 7.06666666666665,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 13.09275,
+      "ordinary_hits": 3,
+      "ordinary_damage": 34.155,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 7.06666666666665,
+      "adjustments": [
+        {
+          "from": [
+            512.0,
+            327.0
+          ],
+          "role": "mage",
+          "to": [
+            464.0,
+            327.0
+          ]
+        }
+      ],
+      "damage_percent": 115,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "late_mage_ranger_jack",
+      "next_slot": 9.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "jack": 0.0,
+        "mage": 17.3755,
+        "ranger": 135.0
+      },
+      "hp_loss": 42.1245,
+      "downed": [],
+      "win": true,
+      "seconds": 6.68333333333331,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 19.3545,
+      "ordinary_hits": 3,
+      "ordinary_damage": 34.155,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 6.68333333333331,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "late_mage_ranger_jack",
+      "next_slot": 9.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "jack": 0.0,
+        "mage": 21.36025,
+        "ranger": 135.0
+      },
+      "hp_loss": 38.13975,
+      "downed": [],
+      "win": true,
+      "seconds": 6.68333333333331,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 15.36975,
+      "ordinary_hits": 3,
+      "ordinary_damage": 34.155,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 6.68333333333331,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "late_mage_ranger_jack",
+      "next_slot": 9.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "jack": 0.0,
+        "mage": 23.63725,
+        "ranger": 135.0
+      },
+      "hp_loss": 35.86275,
+      "downed": [],
+      "win": true,
+      "seconds": 6.68333333333331,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 13.09275,
+      "ordinary_hits": 3,
+      "ordinary_damage": 34.155,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 6.68333333333331,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "late_mage_ranger_jack",
+      "next_slot": 9.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "jack": 0.0,
+        "mage": 17.3755,
+        "ranger": 135.0
+      },
+      "hp_loss": 42.1245,
+      "downed": [],
+      "win": true,
+      "seconds": 6.39999999999998,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 19.3545,
+      "ordinary_hits": 3,
+      "ordinary_damage": 34.155,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 6.39999999999998,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "late_mage_ranger_jack",
+      "next_slot": 9.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "jack": 0.0,
+        "mage": 21.36025,
+        "ranger": 135.0
+      },
+      "hp_loss": 38.13975,
+      "downed": [],
+      "win": true,
+      "seconds": 6.39999999999998,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 15.36975,
+      "ordinary_hits": 3,
+      "ordinary_damage": 34.155,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 6.39999999999998,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "late_mage_ranger_jack",
+      "next_slot": 9.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "mage": 59.5,
+        "ranger": 135.0
+      },
+      "end_hp": {
+        "jack": 0.0,
+        "mage": 23.63725,
+        "ranger": 135.0
+      },
+      "hp_loss": 35.86275,
+      "downed": [],
+      "win": true,
+      "seconds": 6.39999999999998,
+      "warnings": 2,
+      "resolves": 1,
+      "cancellations": 1,
+      "contacts": 1,
+      "bolt_damage": 13.09275,
+      "ordinary_hits": 3,
+      "ordinary_damage": 34.155,
+      "orders": {
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 6.39999999999998,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 1
+    },
+    {
+      "profile": "late_mage_trio",
+      "next_slot": 9.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 117.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 39.835,
+        "mage": 0.0,
+        "ranger": 0.0
+      },
+      "hp_loss": 221.165,
+      "downed": [
+        "mage",
+        "ranger"
+      ],
+      "win": true,
+      "seconds": 16.0000000000004,
+      "warnings": 4,
+      "resolves": 3,
+      "cancellations": 1,
+      "contacts": 4,
+      "bolt_damage": 85.565,
+      "ordinary_hits": 6,
+      "ordinary_damage": 75.8,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 16.0000000000004,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "late_mage_trio",
+      "next_slot": 9.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 117.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 82.845,
+        "mage": 0.0,
+        "ranger": 70.05
+      },
+      "hp_loss": 108.105,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 8.08333333333331,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 51.2325,
+      "ordinary_hits": 3,
+      "ordinary_damage": 37.95,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 8.08333333333331,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "late_mage_trio",
+      "next_slot": 9.0,
+      "formation": 0,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 117.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 87.905,
+        "mage": 0.0,
+        "ranger": 70.05
+      },
+      "hp_loss": 103.045,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 8.08333333333331,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 43.6425,
+      "ordinary_hits": 3,
+      "ordinary_damage": 37.95,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 8.08333333333331,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "late_mage_trio",
+      "next_slot": 9.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 117.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 73.99,
+        "mage": 0.0,
+        "ranger": 27.5
+      },
+      "hp_loss": 159.51,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 9.01666666666669,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 64.06,
+      "ordinary_hits": 4,
+      "ordinary_damage": 50.6,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 9.01666666666669,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "late_mage_trio",
+      "next_slot": 9.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 117.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 15.1675,
+        "mage": 0.0,
+        "ranger": 90.9225
+      },
+      "hp_loss": 154.91,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 12.6000000000002,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 5,
+      "bolt_damage": 85.3875,
+      "ordinary_hits": 4,
+      "ordinary_damage": 50.6,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 12.6000000000002,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 5
+    },
+    {
+      "profile": "late_mage_trio",
+      "next_slot": 9.0,
+      "formation": 0,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 117.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 22.7575,
+        "mage": 0.0,
+        "ranger": 93.4525
+      },
+      "hp_loss": 144.79,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 12.6000000000002,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 5,
+      "bolt_damage": 72.7375,
+      "ordinary_hits": 4,
+      "ordinary_damage": 50.6,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 12.6000000000002,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 5
+    },
+    {
+      "profile": "late_mage_trio",
+      "next_slot": 9.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 117.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 73.99,
+        "mage": 0.0,
+        "ranger": 14.85
+      },
+      "hp_loss": 172.16,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 9.98333333333341,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 64.515,
+      "ordinary_hits": 5,
+      "ordinary_damage": 63.25,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 9.98333333333341,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "late_mage_trio",
+      "next_slot": 9.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 117.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 82.845,
+        "mage": 0.0,
+        "ranger": 67.75
+      },
+      "hp_loss": 110.405,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 8.16666666666665,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 51.2325,
+      "ordinary_hits": 3,
+      "ordinary_damage": 29.2725,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 8.16666666666665,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "late_mage_trio",
+      "next_slot": 9.0,
+      "formation": 1,
+      "policy": "spread",
+      "start_hp": {
+        "knight": 117.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 87.905,
+        "mage": 0.0,
+        "ranger": 67.75
+      },
+      "hp_loss": 105.345,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 8.16666666666665,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 43.6425,
+      "ordinary_hits": 3,
+      "ordinary_damage": 31.8025,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 8.16666666666665,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 3
+    },
+    {
+      "profile": "late_mage_trio",
+      "next_slot": 9.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 117.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 73.99,
+        "mage": 0.0,
+        "ranger": 27.5
+      },
+      "hp_loss": 159.51,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 9.0666666666667,
+      "warnings": 2,
+      "resolves": 2,
+      "cancellations": 0,
+      "contacts": 3,
+      "bolt_damage": 64.515,
+      "ordinary_hits": 4,
+      "ordinary_damage": 50.6,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 9.0666666666667,
+      "adjustments": [],
+      "damage_percent": 170,
+      "pressure_contact_count": 0
+    },
+    {
+      "profile": "late_mage_trio",
+      "next_slot": 9.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 117.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 12.8675,
+        "mage": 0.0,
+        "ranger": 73.845
+      },
+      "hp_loss": 174.2875,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 12.7000000000002,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 6,
+      "bolt_damage": 102.465,
+      "ordinary_hits": 4,
+      "ordinary_damage": 41.9225,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 12.7000000000002,
+      "adjustments": [],
+      "damage_percent": 135,
+      "pressure_contact_count": 6
+    },
+    {
+      "profile": "late_mage_trio",
+      "next_slot": 9.0,
+      "formation": 1,
+      "policy": "quick",
+      "start_hp": {
+        "knight": 117.0,
+        "mage": 36.0,
+        "ranger": 108.0
+      },
+      "end_hp": {
+        "knight": 20.4575,
+        "mage": 0.0,
+        "ranger": 78.905
+      },
+      "hp_loss": 161.6375,
+      "downed": [
+        "mage"
+      ],
+      "win": true,
+      "seconds": 12.7000000000002,
+      "warnings": 3,
+      "resolves": 3,
+      "cancellations": 0,
+      "contacts": 6,
+      "bolt_damage": 87.285,
+      "ordinary_hits": 4,
+      "ordinary_damage": 44.4525,
+      "orders": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "operator": "Расчётчик [#5]",
+      "operator_death_second": 12.7000000000002,
+      "adjustments": [],
+      "damage_percent": 115,
+      "pressure_contact_count": 6
+    }
+  ]
+}

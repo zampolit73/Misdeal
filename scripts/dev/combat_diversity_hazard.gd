@@ -120,8 +120,12 @@ func _warning_started() -> void:
 func _recovery_finished() -> void:
 	pass
 
+func _battery_damage_multiplier() -> float:
+	# Frozen original Battery and all other existing QA pilots.
+	return 1.7
+
 func _battery_hit(actor: BattleUnit) -> void:
-	actor.take_damage(source.damage * 1.7, source.visual_role, source.position, source)
+	actor.take_damage(source.damage * _battery_damage_multiplier(), source.visual_role, source.position, source)
 
 func _nearest_hero() -> BattleUnit:
 	var target: BattleUnit
