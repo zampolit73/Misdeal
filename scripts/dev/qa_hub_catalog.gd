@@ -216,6 +216,16 @@ static func entries() -> Array[Dictionary]:
 			"variants":[{"label":"Пращник справа","value":0},{"label":"Пращник слева","value":1}],
 			"desc":("Выбранное оформление B. " if spec[0] == "b" else "Альтернативное оформление для сравнения. ")+"Одинаковый бой с совместной засадой и двумя открытыми флангами. Статический фон; только QA. F9 — повтор, F10 — хаб."})
 		used[path] = true
+	# Same owner-selected background for all mechanical variants.
+	for spec in [["a","A · обычные цели"],["b","B · исходная засада"],["c","C · совместное сближение"]]:
+		var path := "res://scenes/dev/combat_diversity_orchard_mechanic_" + str(spec[0]) + ".tscn"
+		rows.append({"id":"diversity25:orchard_"+str(spec[0]),"act":"II","group":"БОЙ",
+			"title":"ЯБЛОНЕВЫЙ САД · "+str(spec[1]),"scene":path,"prep":"party","isolated":true,
+			"search":"diversity25 combat diversity abandoned_orchard",
+			"variant_label":"Расстановка врага (QA):",
+			"variants":[{"label":"Пращник справа","value":0},{"label":"Пращник слева","value":1}],
+			"desc":"Один выбранный фон B. A — обычные цели, B — исходная засада, C — оценка сближения и метка до 6 секунд. Без бонусного урона. Только QA; F9 — повтор, F10 — хаб."})
+		used[path] = true
 	# Kennels: exact same roster, sequential fixed-path contact pilot.
 	for spec in [["a","A · обычные атаки"],["b","B · поочерёдные броски"]]:
 		var path := "res://scenes/dev/combat_diversity_kennels_" + str(spec[0]) + ".tscn"

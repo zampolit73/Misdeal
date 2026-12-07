@@ -3,6 +3,7 @@ extends "res://scripts/battle/battle.gd"
 const TACTICS := preload("res://scripts/dev/combat_diversity_orchard_tactics.gd")
 const DEFINITION := preload("res://resources/encounters/qa_combat_diversity/abandoned_orchard.tres")
 @export var coordinated := true
+@export var reachable_focus := false
 var orchard_tactics: Node2D
 var _pilot_started := false
 var _last_phase := -2
@@ -23,6 +24,7 @@ func _ready() -> void:
 	orchard_tactics = TACTICS.new()
 	units_layer.add_child(orchard_tactics)
 	orchard_tactics.configure(units, coordinated)
+	orchard_tactics.reachable_focus = reachable_focus
 
 func _load_selected_encounter() -> EncounterData:
 	var data := DEFINITION.duplicate() as EncounterData
@@ -30,6 +32,9 @@ func _load_selected_encounter() -> EncounterData:
 		data.title += " · A"
 		data.planning_hint = "ОБЫЧНЫЕ АТАКИ · КОНТРОЛЬНАЯ ГРУППА."
 		data.planning_hint_detail = "Те же противники, позиции и характеристики. Пращник и засадный боец выбирают цели как обычно, без совместной метки."
+	elif reachable_focus:
+		data.title += " · C"
+		data.planning_hint_detail += " Приоритет — цель, до которой оба нападающих могут добраться; метка действует до 6 сек."
 	return data
 
 func _get_combat_bounds() -> Rect2:

@@ -11,6 +11,8 @@ const RETRY_SECONDS := 0.6
 const REST_SECONDS := 1.2
 
 var enabled := false
+var reachable_focus := false
+const REACHABLE_FOCUS_SECONDS := 6.0
 var running := false
 var phase := WAIT
 var remaining := 0.0
@@ -75,6 +77,8 @@ func separation(u: BattleUnit) -> float:
 	return -1.0 if is_inf(nearest) else nearest
 
 func _pick_exposed() -> BattleUnit:
+	if reachable_focus:
+		return _pick_reachable_exposed()
 	var best: BattleUnit
 	var closest := INF
 	for u in participants:
@@ -85,6 +89,29 @@ func _pick_exposed() -> BattleUnit:
 			continue
 		best = u
 		closest = distance
+	return best
+
+# Estimate only: actual movement, cooldown and hits remain native.
+func _time_to_strike(attacker: BattleUnit, victim: BattleUnit) -> float:
+	var distance := attacker.global_position.distance_to(victim.global_position)
+	var outer := attacker.attack_range + victim.body_radius
+	var inner := attacker.minimum_range + victim.body_radius if attacker.minimum_range > 0.0 else 0.0
+	var travel := maxf(maxf(distance - outer, inner - distance), 0.0)
+	return travel / maxf(attacker._get_current_move_speed(), 1.0) + maxf(attacker.attack_cooldown, 0.0) + maxf(attacker.hit_stop_time, 0.0)
+
+func _pick_reachable_exposed() -> BattleUnit:
+	var best: BattleUnit
+	var best_time := INF
+	for u in participants:
+		if u.visual_role not in ["ranger", "mage"] or separation(u) <= GUARD_RADIUS:
+			continue
+		if slinger.global_position.distance_to(u.global_position) > SIGHT_RADIUS:
+			continue
+		var time := maxf(_time_to_strike(slinger, u), _time_to_strike(ambusher, u))
+		if time > REACHABLE_FOCUS_SECONDS or time >= best_time:
+			continue
+		best = u
+		best_time = time
 	return best
 
 func _guard_intercept() -> bool:
@@ -178,7 +205,7 @@ func advance(delta: float) -> void:
 				focuses += 1
 				focus_targets[focuses] = marked.visual_role
 				phase = FOCUS
-				remaining += FOCUS_SECONDS
+				remaining += REACHABLE_FOCUS_SECONDS if reachable_focus else FOCUS_SECONDS
 			FOCUS:
 				var overshoot := remaining
 				_clear_focus()

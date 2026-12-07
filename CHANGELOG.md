@@ -1,4 +1,10 @@
 # Misdeal — changelog
+
+## Combat Diversity 2.4 — Orchard reach-aware QA (2026-12-07)
+
+- Add isolated mechanical A/B/C scenes on the exact selected Orchard art B. C estimates both attackers' native arrival/cooldown and allows up to six seconds of focus; preserve normal damage, rejoin and Knight protection.
+- Add 96-case headless comparison and CI telemetry. Runtime verification and balance pending; no campaign or art changes.
+
 ## Combat Diversity 2.3 — Chapel cadence · 2026-12-07
 
 - Add isolated C with 3s native rest after recovery rather than 0.45; preserve exact first series, previous A/B, no stat/media/campaign/save changes. Actual release and native displacement telemetry.

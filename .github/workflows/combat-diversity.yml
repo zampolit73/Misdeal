@@ -136,6 +136,14 @@ jobs:
           grep -F 'DIVERSITY24_RESULT {"cases":156,"checks":3489,"failures":0,"triples":52}' "$RUNNER_TEMP/diversity-chapel-cadence.log"
           test "$(grep -c '^DIVERSITY24_CASE ' "$RUNNER_TEMP/diversity-chapel-cadence.log")" = 156
           if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/diversity-chapel-cadence.log"; then exit 1; fi
+      - name: Orchard A/B/C reach-aware ambush matrix
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) timeout 600s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/combat_diversity_orchard_mechanics_audit.gd 2>&1 | tee "$RUNNER_TEMP/diversity-orchard-mechanics.log"
+          test "$(grep -c '^DIVERSITY25_CASE ' "$RUNNER_TEMP/diversity-orchard-mechanics.log")" = 96
+          grep -F 'DIVERSITY25_SUMMARY ' "$RUNNER_TEMP/diversity-orchard-mechanics.log"
+          grep -F 'DIVERSITY25_RESULT ' "$RUNNER_TEMP/diversity-orchard-mechanics.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/diversity-orchard-mechanics.log"; then exit 1; fi
       - name: QA hub catalog
         run: |
           set -euo pipefail

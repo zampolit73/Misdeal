@@ -1,4 +1,7 @@
 # Misdeal — active roadmap
+
+**Combat Diversity 2.4:** [Orchard reach-aware C](COMBAT_DIVERSITY_2_4.md) implemented as QA-only candidate, A/B/C same chosen art B. Runtime/CI and natural pressure unverified; 96-case matrix added, inherited Act II cohort still needed. Next verify exact CI, assess redirected and paired strikes, then Ferry, Kennels/Armory and native/role/card/slot gates. No production change.
+
 **Combat Diversity 2.3:** [Chapel cadence A/B/C](COMBAT_DIVERSITY_2_3.md), 3489/3489, 156 fights/52 triples incl late Act I, 463 F6. C rest 3s (not 5s; 5s additional wounded Mage down), preserves all first series, wins C52 vs B51, lower pressure but still above A and one down; shade improves 20/20. Native movement observed, no native strikes. QA candidate only. Next Orchard real redirect pressure, Ferry guard follow-up and Kennels/Armory; native/role-card/slot and production gates OPEN. Keep selected Battery/Orchard B, unresolved Kennels, 12+XIII/F5/14.4.
 
 **Combat Diversity 2.2:** [Last Battery mechanics A/B/C](COMBAT_DIVERSITY_2_2.md), 2784/2784, 168 real fights/56 matched triples incl late Act I, 462 F6. B/C genuine spread counterplay first bolt 508.64→310.42, 10/10 multi-human pairs; C avoids overlapping arrows, lowers HP loss but worsens solo Ranger Hunt (wins A53/B51/C49). B reference, C diagnostic, difficulty/native/role-card/slot gates OPEN. Next Chapel cadence incl recorded late Act I, Orchard/Ferry and remaining pressure; retain exact selected Battery/Orchard B, unresolved Kennels, 12+XIII/F5/14.4.
