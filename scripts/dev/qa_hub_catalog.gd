@@ -357,6 +357,16 @@ static func entries() -> Array[Dictionary]:
 		"variant_label":"Расстановка врага (QA):","variants":[{"label":"Первый пёс сверху","value":0},{"label":"Первый пёс снизу","value":1}],
 		"desc":"Утверждённый фон B, лёгкое движение ткани и мерцание фонаря. Пол, враги, рывки и все боевые правила неизменны. Статический B — отдельный маршрут просмотра фона. F9 — повтор, F10 — хаб."})
 	used[kennels_living] = true
+	# Pressure candidates inherit the exact living B scene. Only hound HP differs.
+	for percent in [25,50]:
+		var path := "res://scenes/dev/combat_diversity_kennels_pressure_"+str(percent)+".tscn"
+		rows.append({"id":"diversity58:kennels_hp_"+str(percent),"act":"I","group":"БОЙ",
+			"title":"ПСАРНЯ · ГОНЧИЕ +%d%% HP · QA"%percent,"scene":path,"prep":"party","isolated":true,
+			"search":"diversity58 guard kennels pressure hp",
+			"variant_label":"Расстановка врага (QA):",
+			"variants":[{"label":"Первый пёс сверху","value":0},{"label":"Первый пёс снизу","value":1}],
+			"desc":"Тот же утверждённый живой двор B. Только запас здоровья обеих гончих +%d%%. Псарь, урон и рывок неизменны. Исходный живой B доступен отдельно. F9 — повтор, F10 — хаб."%percent})
+		used[path] = true
 	var kennels_card_gallery := "res://scenes/dev/kennels_card_gallery.tscn"
 	rows.append({"id":"diversity54:kennels_card_art","act":"I","group":"КАРТЫ",
 		"title":"КАРАУЛЬНАЯ ПСАРНЯ · B УТВЕРЖДЕНО · ИЛЛЮСТРАЦИЯ",

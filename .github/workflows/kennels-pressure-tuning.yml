@@ -1,0 +1,73 @@
+name: Guard Kennels isolated HP pressure comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kennels-pressure-tuning.yml'
+      - 'scripts/dev/kennels_pressure*.gd'
+      - 'scripts/dev/kennels_tactical_audit.gd'
+      - 'scripts/dev/kennels_slot_pressure_audit.gd'
+      - 'scripts/dev/armory*audit.gd'
+      - 'scripts/dev/qa_hub*.gd'
+      - 'scripts/dev/combat_diversity_kennels*.gd'
+      - 'scripts/ci/verify_kennels_pressure_tuning.py'
+      - 'scripts/ci/verify_kennels_tactical_audit.py'
+      - 'scripts/core/**'
+      - 'scripts/battle/**'
+      - 'resources/encounters/**'
+      - 'resources/units/**'
+      - 'resources/artifacts/**'
+      - 'resources/upgrades/**'
+      - 'scenes/dev/combat_diversity_kennels*.tscn'
+      - 'docs/qa/combat_diversity_57/**'
+      - 'docs/qa/combat_diversity_58/**'
+permissions:
+  contents: read
+jobs:
+  pressure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/kennels-pressure"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Verify actual F6 routes, HP bars, replay and cross-route isolation
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/kennels-pressure"
+          home=$(mktemp -d /tmp/misdeal-kennels58-XXXXXX)
+          trap 'rm -rf "$home"' EXIT
+          XDG_DATA_HOME="$home" timeout 180s "$GODOT" --headless --path . --script res://scripts/dev/qa_hub_smoke.gd 2>&1 | tee "$dest/hub.log"
+          grep -q 'OPT4_QA_HUB_PASS' "$dest/hub.log"
+          XDG_DATA_HOME="$home" timeout 180s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/kennels_pressure_route_smoke.gd 2>&1 | tee "$dest/routes.log"
+          grep -q 'KENNELS_PRESSURE_ROUTE_RESULT' "$dest/routes.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|KENNELS_PRESSURE.*FAIL|Assertion failed' "$dest/routes.log" "$dest/hub.log"; then exit 1; fi
+      - name: Replay all 324 actual fights and verify one-axis change
+        run: |
+          set -euo pipefail
+          export DEST="$RUNNER_TEMP/kennels-pressure"
+          printf '0\n25\n50\n' | xargs -P2 -n1 bash -c 'set -euo pipefail
+            home=$(mktemp -d /tmp/misdeal-kennels58-XXXXXX)
+            trap "rm -rf \"$home\"" EXIT
+            log="$DEST/run-$1.log"
+            XDG_DATA_HOME="$home" timeout 900s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/kennels_pressure_tuning_audit.gd -- "$DEST/raw-$1.json" "$1" 2>&1 | tee "$log"
+            if grep -Eq "SCRIPT ERROR|Parse Error|Assertion failed|KENNELS_.*FAIL" "$log"; then exit 1; fi' _
+          python3 scripts/ci/verify_kennels_pressure_tuning.py "$DEST/results.json" "$DEST/raw-0.json" "$DEST/raw-25.json" "$DEST/raw-50.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kennels-pressure-tuning
+          path: ${{ runner.temp }}/kennels-pressure/
+          if-no-files-found: error
+          retention-days: 14

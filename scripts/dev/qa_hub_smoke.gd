@@ -153,6 +153,19 @@ func _run() -> void:
 		if row.kennels_campaign_slot!=(3 if i<2 else 4) or bool(row.get("kennels_campaign_resume",false))!=(i%2==1) or bool(row.get("isolated",false)) or (i%2==0 and row.variants.size()!=4):
 			_fail("Kennels campaign profile, slot/resume or pressure options invalid")
 			return
+	hub.get_node("Search").text = "diversity58"
+	hub.call("_show_group","БОЙ")
+	await process_frame
+	var kennels_pressure: Array = hub.get_visible_entries()
+	if kennels_pressure.size() != 2:
+		_fail("Kennels tuning requires two separate pressure routes")
+		return
+	for i in range(2):
+		var percent := 25 if i == 0 else 50
+		var row: Dictionary = kennels_pressure[i]
+		if row.id != "diversity58:kennels_hp_"+str(percent) or not row.isolated or row.variants.size()!=2:
+			_fail("Kennels pressure route missing or not isolated")
+			return
 	print("OPT4_QA_HUB_PASS: ", entries.size(), " live F6 routes; all categories, paths and controls valid")
 	hub.queue_free()
 	await process_frame
