@@ -3056,6 +3056,24 @@
         "assets/source_archive/combat_diversity_kennels_card/export.json": "46fabf5de0139a4d66b1b927382b471cc5ac4d4d571c504c48c98ea9997996bb",
         "assets/pixel/card_unification_v1/qa_kennels/b.webp": "cc9f9bfa552d409580fff0d8e53403f04b201687e0c46b6f421c43c5bfeff0bf"
       }
+    },
+    {
+      "id": "combat-diversity-60-battery-role-concepts",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation",
+      "revision": "2026-12-07 Combat Diversity 6.0 original A/B/C artillery operator and sentry concept comparison",
+      "obtained_on": "2026-12-07",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/combat_diversity_battery_roles/README.md",
+      "rights_review": "Original text-only generation with exact prompt and decoded lossless master. No external intake; DEV provenance only, no runtime integration, owner selection or independent commercial release clearance.",
+      "files": {
+        "assets/source_archive/combat_diversity_battery_roles/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/combat_diversity_battery_roles/abc_concepts.webp": "82b917a3b7e0fb3b8a8e8ea8249a17b3886c2218859952e82f331469d06059c0",
+        "assets/source_archive/combat_diversity_battery_roles/prompt.txt": "2edc12825eeb0aecf81c1aa7ba99f7b94ac53ec5fc67bf1d297a1f70ed785664"
+      }
     }
   ],
   "release": {

@@ -1,3 +1,5 @@
+<!-- combat-diversity-60-battery-role-concepts: original text-only generated concept master and exact prompt; assets/source_archive/combat_diversity_battery_roles/README.md -->
+
 <!-- act2-convoy-road-scale-v2: original Misdeal plate with localized generated road edit; docs/qa/arena_scale_pass/README.md -->
 
 <!-- closing-market-motion-pilot: original shader, no third-party additions; docs/qa/closing_market_motion/README.md -->
