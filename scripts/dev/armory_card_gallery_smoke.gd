@@ -74,11 +74,12 @@ func _run() -> void:
 	if not _check(gallery.card_count==4 and gallery.missing_art.is_empty() and gallery.gallery_grid.get_child_count()==4,"four native cards, no art gaps"): return
 	if not _check(not session.armory_campaign_active() and state.get_card("bone_swarm").title=="КОСТЯНОЙ РОЙ" and catalog.get_run_card_texture("bone_swarm")==original_art and state.ACT1_CARD_IDS==original_pool,"no campaign alias or pool changes"): return
 	await _capture("comparison")
+	if not _check(CARD.art_path==gallery.ART_DIR+"a.webp" and gallery.gallery_grid.get_node("Card_a/Hint").text=="A · УТВЕРЖДЕНО","owner-selected A marked and bound in trial resource"):return
 	var textures: Array[Texture2D]=[]
 	for key in ["a","b","c","control"]:
 		var card := gallery.gallery_grid.get_node("Card_"+key) as Button
 		var art := card.get_node("Art") as TextureRect
-		var expected := load(CARD.art_path if key=="control" else gallery.ART_DIR+key+".webp") as Texture2D
+		var expected := load(gallery.CONTROL_ART if key=="control" else gallery.ART_DIR+key+".webp") as Texture2D
 		if not _check(card.has_node("DS3CardFrame") and art.texture==expected and not textures.has(art.texture),"real DS3 skin and distinct art "+key): return
 		textures.append(art.texture)
 		if not _check(card.get_node("Title").text==CARD.title and card.get_node("CardTextClip/Description").text==CARD.card_text,"unmodified title and actual compact copy "+key):return

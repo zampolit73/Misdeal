@@ -9,6 +9,7 @@ const BATTLE := "res://scenes/battle/battle.tscn"
 const REWARD := "res://scenes/reward/reward.tscn"
 const END := "res://scenes/run_end/run_end.tscn"
 const CARD := "bone_swarm"
+const APPROVED_ART_PATH := "res://assets/pixel/card_unification_v1/qa_armory/a.webp"
 const SENTINELS := ["current_run.json","memory_glass.json","wizard_archive.json"]
 var state: Node
 var session: Node
@@ -116,9 +117,12 @@ func _run() -> void:
 		return
 	save=session.armory_profile.save
 	candidate_art=session.armory_profile.art
+	var approved_art := load(APPROVED_ART_PATH) as Texture2D
+	if not _check(approved_art!=null and approved_art.get_size()==Vector2(448,274) and state.get_card(CARD).art_path==APPROVED_ART_PATH and candidate_art==approved_art,"exact approved A card resource and texture"):return
 	if not _check(state.get_card(CARD).title=="ПРОКЛЯТАЯ ОРУЖЕЙНАЯ" and catalog.get_run_card_texture(CARD)==session.armory_profile.art,"candidate resource and texture only inside QA"):
 		return
 	var b: Node
+	var offer_table: Node
 	if resume:
 		var menu := await _wait_scene(MAIN)
 		if menu==null: return
@@ -141,9 +145,14 @@ func _run() -> void:
 			if not _check(state.has_active_card() and state.active_card_id==CARD and state.last_battle_won and state.cards_resolved==slot-1,"victory reward checkpoint survived process restart"): return
 			await _claim_reward(resumed_reward)
 			return
-		b=await _wait_scene(FORGE)
+		if mode=="resume_offer":
+			offer_table=await _wait_scene(TABLE)
+		else:
+			b=await _wait_scene(FORGE)
 	else:
-		var table := await _wait_scene(TABLE)
+		offer_table=await _wait_scene(TABLE)
+	if not resume or mode=="resume_offer":
+		var table := offer_table
 		if table==null: return
 		var card_button: Button
 		for i in range(3000):
@@ -162,6 +171,12 @@ func _run() -> void:
 		if not _check(description.text == state.get_card(CARD).card_text and copy_font.get_multiline_string_size(description.text,HORIZONTAL_ALIGNMENT_CENTER,description.size.x,copy_size).y <= description.size.y,"whole compact card description fits"): return
 		if not _check(state.cards_resolved==slot-1 and state.combat_formation_by_card[CARD]==variant%2 and state.get_hero_current_hp("knight")==(1.0 if variant>=2 else state.get_hero_max_hp("knight")),"initial fixture and formation"): return
 		await _capture("table")
+		if not await _inspect_offer(table,card_button):return
+		if mode in ["offer","resume_offer"]:
+			var checkpoint: Dictionary=save.read_slot(state)
+			if not _check(not checkpoint.is_empty() and checkpoint.scene==TABLE and checkpoint.state.current_offer_ids==[CARD] and checkpoint.state.cards_resolved==slot-1 and not state.has_active_card(),"unselected offer checkpoint intact"):return
+			_finish()
+			return
 		card_button.pressed.emit()
 		b=await _wait_scene(FORGE)
 	if b==null: return
@@ -214,6 +229,22 @@ func _run() -> void:
 		_finish()
 		return
 	await _claim_reward(reward)
+
+func _inspect_offer(table: Node, card_button: Button) -> bool:
+	# Exercise the real RMB handler and reader, not a duplicated mock card.
+	var before: Array=state.current_offer_ids.duplicate()
+	var click := InputEventMouseButton.new()
+	click.button_index=MOUSE_BUTTON_RIGHT
+	click.pressed=true
+	card_button.call("_gui_input",click)
+	for i in range(35): await _frame()
+	var reader: Control=table.card_lore_inspect
+	if not _check(is_instance_valid(reader) and table.has_table_modal(),"RMB opens actual table reader"):return false
+	if not _check(reader.lore_art.texture==candidate_art and reader.lore_title.text==state.get_card(CARD).title and reader.lore_body.text==state.get_card(CARD).card_text and reader.lore_kind.text=="БОЙ • ЗАМАХ 110°","reader uses exact approved A and card copy"):return false
+	await _capture("reader")
+	reader.frame.get_node("CloseButton").pressed.emit()
+	for i in range(10): await _frame()
+	return _check(not table.has_table_modal() and not is_instance_valid(table.card_lore_inspect) and table.can_open_table_modal() and state.current_offer_ids==before and not state.has_active_card() and not card_button.disabled,"close reader restores offer without resolving")
 
 func _claim_reward(reward: Node) -> void:
 	for i in range(20000):

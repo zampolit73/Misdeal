@@ -1,3 +1,7 @@
+## Cursed Armory selected card A · Combat Diversity 4.11.1 (7 December 2026)
+
+Owner selected the exact A master/export. The existing registered runtime is bound directly to the isolated III/IV QA card, not to production. B/C and old temporary crop retained in F6 as historical comparisons. No new file provenance or art change. [4.11.1](COMBAT_DIVERSITY_4_11.md#4111--owner-approved-a).
+
 ## Cursed Armory card art A/B/C · Combat Diversity 4.11 (7 December 2026)
 
 Three independent original illustrations, pixel-identical decoded RGB masters, 448×274 lossless runtime crops, exact reference/prompt/export provenance. [Archive](../assets/source_archive/combat_diversity_armory_card/README.md); registry `combat-diversity-411-armory-card-art-candidates`. Actual DS3 F6 gallery only, owner selection and native approval pending; A recommended, B grip review. Existing QA card resource and F5 unchanged.

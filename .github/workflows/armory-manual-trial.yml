@@ -64,6 +64,8 @@ jobs:
             grep -q 'ARMORY_MANUAL_PASS' "$log"
             if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|ARMORY_MANUAL_FAIL|ARMORY_ORIGINAL_ART_FAIL|Shader compilation failed' "$log"; then exit 1; fi
           }
+          run_phase offer 3 0
+          run_phase resume_offer 3 0
           run_phase win_reward 3 0
           run_phase win 4 1
           run_phase resume_reward 3 0

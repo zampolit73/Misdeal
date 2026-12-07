@@ -22,3 +22,11 @@ No candidate is owner-selected. This is separate from the already owner-selected
 ## Next
 
 Owner chooses A/B/C; resolve art defects if needed. 4.11.1 bind only chosen art to actual isolated QA card resource and verify real table + RMB reader, resume and native captures. Then separate 4.12 decision on permanent card/encounter identity and controlled provisional III integration; IV remains a comparison. Preserve 12+XIII and existing approved art/roles/forge mechanics until explicit promotion.
+
+## 4.11.1 — owner-approved A
+
+2026-12-07: owner explicitly chose A. The exact existing `assets/pixel/card_unification_v1/qa_armory/a.webp` (448×274, SHA-256 `29ac9299d926e9d755166a16b4177c81bbf7596adf11eba401a89ac45d28a3b6`) is bound directly by `resources/cards/qa_combat_diversity/armory_trial.tres`. No new raster, crop or resource ID. Gallery A marked approved; B/C and the old independent AtlasTexture crop archived. Actual III and IV QA campaigns now use this illustration, including previously saved slots. F5 is unchanged.
+
+Exact previous d6a07bb CI: [gallery 47824191526](https://github.com/zampolit73/Misdeal/actions/runs/47824191526) both jobs green; [manual 47824191260](https://github.com/zampolit73/Misdeal/actions/runs/47824191260) green; DEV [rights 47824191190](https://github.com/zampolit73/Misdeal/actions/runs/47824191190) 855/855 registered, 0 errors, strict RELEASE still fails on 10 legacy/evidence findings. New test checks explicit approved texture, actual table RMB handler/reader text+art, close without resolving, pre-choice save/restart and previous victory/reward/defeat/retry and isolation checks. Native captures added on actual reader; CI pending on new revision. No local full checkout in this session; no claimed local Godot run.
+
+Next: 4.12 permanent identity and controlled provisional III slot integration, IV comparison. Until separate promotion, F5 12+XIII remains unmodified. Forge B, 110° and selected roles preserved.

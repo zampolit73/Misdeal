@@ -6,4 +6,4 @@
 - B: three encounter defenders; stronger narrative but more visual complexity. The armorer hammer grip is potentially ambiguous; review/correct if selected.
 - C: hollow plate before a swing; strong close silhouette, less of the encounter ensemble.
 
-Only isolated F6 candidate review, no owner approval or card pool integration. The art author recommends A. Exact sources retained for owner choice and possible correction. DEV provenance record, not release distribution clearance.
+Owner selected exact A on 2026-12-07. A is now bound to the isolated real QA campaign card (4.11.1); B/C and the old forge crop remain historical comparisons. No new pixels, crop, source, prompt or registered file hash. No F5 card pool integration. DEV provenance record, not release distribution clearance.
