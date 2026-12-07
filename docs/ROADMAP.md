@@ -1,5 +1,10 @@
 # Misdeal — active roadmap
 
+**Combat Diversity 3.0 — native visual baseline:** [review plan](COMBAT_DIVERSITY_3_0.md). New independent native-only CI captures actual F6 preparation, observed phases, time samples, result for 16 mechanical fights (8 routes × 2 layouts) and 3 unselected Kennels art comparisons, exact 1280×720 PNGs with actor/source/position/phase manifest and hashes. No simulated pose/phase, no new artwork or approval. Native capture CI pending, local Godot unavailable. First review native evidence, then original bone hound/handler concepts and D238 authored animations; preserve Battery/Orchard B and all Kennels alternatives. Verify pending 2.6/2.7 CI before promotion.
+
+**Verified Ferry 2.5:** exact main 3a7cfcb [CI 47764879737](https://github.com/zampolit73/Misdeal/actions/runs/47764879737), 2227/2227, 120 natural fights/40 triples, 467 live F6 routes. A/B/C 40 wins each; human loss 1005.4/899.4/879.4; B/C 10 completed pulls each. C 10 attempts, 4 ordinary hits/34 HP, zero hits after confirmed live-to-live redirect. Partial behavior, pressure hypothesis not established; diagnostic only. [Actual cases](qa/combat_diversity_26/cases.json). Court green; broad smoke cancelled by later revision.
+
+
 **Combat Diversity 2.7:** [Armory C](COMBAT_DIVERSITY_2_7.md), isolated narrower sweep 70°, 108 planned natural fights/36 triples, new spread-assault control. Eight of eight 2.x candidates implemented, acceptance OPEN. Verify Ferry/Kennels/Armory CI and actual evidence before next balance iteration; review inherited cohorts and native readability, then role/card/arena approval and slot plan. No F5 promotion.
 
 

@@ -1,5 +1,8 @@
 # QA Hub 2.0 — ручная проверка Misdeal
 
+**Combat Diversity 3.0 native baseline:** [review plan](COMBAT_DIVERSITY_3_0.md). Dedicated workflow `Combat Diversity native visual baseline` saves actual 1280×720 frames and manifest for 19 QA fights. Local native command uses `--script res://scripts/dev/diversity_native_capture.gd -- <absolute-output-directory>` with a real window, `--resolution 1280x720 --fixed-fps 60`. This is visual evidence tooling, not human acceptance.
+
+
 Открой `scenes/dev/qa_hub.tscn` и нажми **F6**. F5 запускает обычную игру. QA Hub не входит в игровое меню.
 
 ## Навигация
