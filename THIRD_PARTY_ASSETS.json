@@ -2809,6 +2809,26 @@
         "assets/source_archive/combat_diversity_kennels_roles/prompt.txt": "3b07b00e82631e7995da5d43d4cd03351904c87ba9fa3cd7e708e51102bfbb97",
         "assets/source_archive/combat_diversity_kennels_roles/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
+    },
+    {
+      "id": "combat-diversity-32-kennels-hound-candidate",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and technical packing",
+      "revision": "2026-12-07 Combat Diversity 3.2 original B hound, isolated gallery only",
+      "obtained_on": "2026-12-07",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/combat_diversity_kennels_hound/README.md",
+      "rights_review": "Original generated source and exact internal references, prompt and pixel-exact export recorded. No external source; development provenance only, no owner visual approval or commercial release clearance.",
+      "files": {
+        "assets/source_archive/combat_diversity_kennels_hound/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/combat_diversity_kennels_hound/hound_b_master.png": "55a8f1b32c2124698bed8975147ef32eacc8a3b05bdc2914b875ce76d0ca094a",
+        "assets/source_archive/combat_diversity_kennels_hound/prompt.txt": "40e6f7ac96e9bef4e26288534e60850ad31447c00ab0e4f91a30743a10a783a4",
+        "assets/source_archive/combat_diversity_kennels_hound/export.json": "fa24fd8a2a2d278f61cd752fde8bbf9aa77412428e3b24f8e246d2eb8245e824",
+        "assets/pixel/units/qa_combat_diversity_kennels/hound_b.webp.b64": "022bcf97628db7b06b4bbcdbbc9607a73e9d774bf48128142f5fee516bd52a5b"
+      }
     }
   ],
   "release": {

@@ -1,3 +1,7 @@
+## Guard Kennels hound B · Combat Diversity 3.2 (7 December 2026)
+
+25 original generated full-body poses, exact 1374×1145 transparent master and 576×480 lossless export. [Source/prompt and packing evidence](../assets/source_archive/combat_diversity_kennels_hound/README.md); registry `combat-diversity-32-kennels-hound-candidate`. F6-only gallery, no live role or battle binding; owner and native review open.
+
 ## Guard Kennels role concepts A/B/C · Combat Diversity 3.1 (7 December 2026)
 
 One original project-generated 2172×724 RGB comparison, pixel-identical lossless WebP master and exact prompt in `assets/source_archive/combat_diversity_kennels_roles/`, excluded from Godot import. [Source receipts](../assets/source_archive/combat_diversity_kennels_roles/README.md); registry `combat-diversity-31-kennels-role-concepts`. Three distinct hound/handler pairs; B recommended, muzzle must permit bite. No owner selection, no atlas or runtime asset. [Native base and review](COMBAT_DIVERSITY_3_1.md).

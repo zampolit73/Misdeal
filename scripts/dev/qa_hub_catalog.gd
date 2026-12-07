@@ -235,6 +235,12 @@ static func entries() -> Array[Dictionary]:
 			"variants":[{"label":"Пращник справа","value":0},{"label":"Пращник слева","value":1}],
 			"desc":"Один выбранный фон B. A — обычные цели, B — исходная засада, C — оценка сближения и метка до 6 секунд. Без бонусного урона. Только QA; F9 — повтор, F10 — хаб."})
 		used[path] = true
+	var hound_preview := "res://scenes/dev/kennels_hound_animation_preview.tscn"
+	rows.append({"id":"diversity32:kennels_hound_b","act":"I","group":"АНИМАЦИИ",
+		"title":"КОСТЯНАЯ ГОНЧАЯ · B · 25 КАДРОВ (QA)","scene":hound_preview,"prep":"","isolated":true,
+		"search":"diversity32 combat diversity kennels hound",
+		"desc":"Отдельная проверка полного оригинального атласа: обе стороны, ×1/×3, пять состояний, покадрово. Не заменяет противников в бою; фон B пока кандидат."})
+	used[hound_preview] = true
 	# Kennels: exact same roster, sequential fixed-path contact pilot.
 	for spec in [["a","A · обычные атаки"],["b","B · поочерёдные броски"]]:
 		var path := "res://scenes/dev/combat_diversity_kennels_" + str(spec[0]) + ".tscn"
