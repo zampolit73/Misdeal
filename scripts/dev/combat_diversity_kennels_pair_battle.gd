@@ -19,7 +19,7 @@ func _ready() -> void:
 	var hound_frames := CANDIDATE.load_candidate()
 	var handler_frames := CANDIDATE.load_candidate(true)
 	if hound_frames == null or handler_frames == null or kennels_tactics.hounds.size() != 2 or not is_instance_valid(kennels_tactics.handler):
-		push_error("KENNELS_PAIR_ART_FAIL: missing strict atlas or roster")
+		_fail_pair_art("missing strict atlas or roster")
 		return
 	var handler: BattleUnit = kennels_tactics.handler
 	var command := handler_frames.get_frame_texture("idle", 3)
@@ -40,14 +40,20 @@ func _ready() -> void:
 		hound.name_label_anchor_y = BattleUnit.FLOOR_CONTACT_Y + 3.0
 	pair_art_ready = ok
 	if not ok:
-		push_error("KENNELS_PAIR_ART_FAIL: candidate install rejected")
-	if not campaign_trial:
+		_fail_pair_art("candidate install rejected")
+		return
+	if not _campaign_context():
 		deal_label.text = "АКТ I · QA · ПСАРНЯ " + ("C" if individual_rest else "B") + " · НОВЫЕ РОЛИ"
 		if arena_review:
 			deal_label.text = "АКТ I · QA · ПСАРНЯ · ФОН " + preview_label
+	if campaign_kennels and not living_courtyard:
+		_fail_pair_art("registered living courtyard required")
+		return
 	if living_courtyard:
 		if not arena_review or preview_label != "B" or preview_texture == null or preview_texture.resource_path != COURTYARD_PLATE or preview_texture.get_size() != Vector2(1280,720):
 			push_error("KENNELS_LIVING_FAIL: exact selected B required")
+			if campaign_kennels:
+				_fail_pair_art("exact selected B required")
 			return
 		# Base art scene already clears the crypt mask. Preserve the established
 		# authored backdrop time, enable/pause/result lifecycle.
@@ -55,11 +61,20 @@ func _ready() -> void:
 		courtyard_material.shader = COURTYARD_SHADER
 		battle_backdrop.living_material = courtyard_material
 		battle_backdrop.set_living_enabled(true)
-		if not campaign_trial:
+		if not _campaign_context():
 			deal_label.text += " · ЖИВОЙ"
-	if campaign_trial and battle_finished:
+	if _campaign_context() and battle_finished:
 		battle_backdrop.finish_living_arena(RunState.last_battle_won)
 	HUD.fit_battle_progress(deal_label)
+
+func _fail_pair_art(reason: String) -> void:
+	push_error("KENNELS_PAIR_ART_FAIL: " + reason)
+	if campaign_kennels:
+		_set_status("Псарня недоступна: ошибка ресурсов. Откройте главное меню.")
+		fight_button.disabled = true
+		if is_instance_valid(combat_plan_controller):
+			combat_plan_controller.ui.start_button.disabled = true
+		set_process(false)
 
 static func _idle_top(frames: SpriteFrames) -> float:
 	var top := 96.0
@@ -133,5 +148,5 @@ func _process(delta: float) -> void:
 
 func _finish_battle(player_won: bool) -> void:
 	super._finish_battle(player_won)
-	if not campaign_trial:
+	if not _campaign_context():
 		result_subtitle.text = "QA: новые гончие и псарь · фон " + preview_label + (" · живой двор" if living_courtyard else "") + " · без изменения механики."

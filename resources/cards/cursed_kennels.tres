@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RunCardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/run_card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_id = "cursed_kennels"
+title = "КАРАУЛЬНАЯ ПСАРНЯ"
+card_text = "Псарь поочерёдно направляет рывки гончих."
+wizard_line = "Следи за тропой к своим ногам. Псы не спрашивают разрешения."
+type_label = "БОЙ"
+tier = 0
+resolution_type = "combat"
+target_path = "res://resources/encounters/cursed_kennels.tres"
+art_path = "res://assets/pixel/card_unification_v1/qa_kennels/b.webp"

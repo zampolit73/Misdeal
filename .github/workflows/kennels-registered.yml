@@ -1,0 +1,89 @@
+name: Guard Kennels independent registered campaign route
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kennels-registered.yml'
+      - 'scripts/dev/kennels_campaign_profile.gd'
+      - 'scripts/dev/kennels_manual_trial_smoke.gd'
+      - 'scripts/dev/qa_hub*.gd'
+      - 'scripts/dev/combat_diversity_kennels*.gd'
+      - 'scripts/core/**'
+      - 'scripts/table/**'
+      - 'scripts/battle/**'
+      - 'scripts/reward/**'
+      - 'scripts/run_end/**'
+      - 'scripts/ui/**'
+      - 'scripts/main.gd'
+      - 'scenes/battle/cursed_kennels/**'
+      - 'resources/units/kennels_*.tres'
+      - 'resources/cards/cursed_kennels.tres'
+      - 'resources/encounters/cursed_kennels.tres'
+      - 'resources/cards/qa_combat_diversity/**'
+      - 'resources/encounters/qa_combat_diversity/**'
+permissions:
+  contents: read
+jobs:
+  trial:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [headless, native]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      MODE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Install virtual display
+        if: matrix.mode == 'native'
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/kennels-registered"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Exercise real F6 trial and restart checkpoints
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/kennels-registered"
+          home=$(mktemp -d /tmp/misdeal-kennels510-XXXXXX)
+          run_phase() {
+            local phase=$1 slot=$2 variant=$3
+            local log="$dest/$phase-$slot.log"
+            if [[ "$MODE" == headless ]]; then
+              XDG_DATA_HOME="$home" timeout 180s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/kennels_manual_trial_smoke.gd -- "registered_$phase" "$slot" "$variant" 2>&1 | tee "$log"
+            else
+              mkdir -p "$dest/screenshots/$slot"
+              XDG_DATA_HOME="$home" timeout 300s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/kennels_manual_trial_smoke.gd -- "registered_$phase" "$slot" "$variant" "$dest/screenshots/$slot" 2>&1 | tee "$log"
+            fi
+            grep -q 'KENNELS_MANUAL_PASS' "$log"
+            if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|KENNELS_MANUAL_FAIL|KENNELS_PAIR_ART_FAIL|KENNELS_LIVING_FAIL|Shader compilation failed' "$log"; then exit 1; fi
+          }
+          run_phase direct 3 0
+          run_phase reject 3 0
+          run_phase offer 3 0
+          run_phase resume_offer 3 0
+          run_phase win_reward 3 0
+          run_phase win 4 1
+          run_phase resume_reward 3 0
+          run_phase resume_table 4 1
+          run_phase resume_table 3 0
+          home=$(mktemp -d /tmp/misdeal-kennels510-XXXXXX)
+          run_phase loss 4 3
+          run_phase resume_loss 4 3
+          run_phase resume_retry 4 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kennels-registered-${{ matrix.mode }}
+          path: ${{ runner.temp }}/kennels-registered/
+          if-no-files-found: error
+          retention-days: 14

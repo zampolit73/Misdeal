@@ -5,13 +5,23 @@ const DEFINITION := preload("res://resources/encounters/qa_combat_diversity/curs
 @export var lunging := true
 @export var individual_rest := false
 @export var campaign_trial := false
+@export var campaign_kennels := false
 var kennels_tactics: Node2D
 var _pilot_started := false
 var _last_phase := -2
 
+func _campaign_context() -> bool:
+	return campaign_trial or campaign_kennels
+
 func _ready() -> void:
 	var session := get_tree().root.get_node_or_null("QAHubSession")
-	if campaign_trial:
+	if campaign_kennels:
+		if campaign_trial or not lunging or individual_rest or not SceneTransition.cursed_kennels_active():
+			push_error("KENNELS_REGISTERED_FAIL: invalid registered route")
+			set_process(false)
+			get_tree().change_scene_to_file.call_deferred("res://scenes/main/main.tscn")
+			return
+	elif campaign_trial:
 		if not SceneTransition.qa_kennels_trial_active() or not RunState.has_chosen_protagonist() or not lunging or individual_rest:
 			push_error("KENNELS_CAMPAIGN_TRIAL_FAIL: unauthorized route")
 			set_process(false)
@@ -29,12 +39,12 @@ func _ready() -> void:
 	super._ready()
 	if campaign_trial:
 		deal_label.text = RunState.get_progress_text() + " · QA"
-	else:
+	elif not campaign_kennels:
 		deal_label.text = "АКТ I · QA-МАКЕТ"
 	HUD.fit_battle_progress(deal_label)
 	kennels_tactics = TACTICS.new()
 	units_layer.add_child(kennels_tactics)
-	kennels_tactics.configure(units,lunging)
+	kennels_tactics.configure(units,lunging,campaign_kennels)
 	kennels_tactics.individual_rest = individual_rest
 	if battle_finished:
 		kennels_tactics.stop()
@@ -66,6 +76,8 @@ func _registered_encounter_id() -> String:
 	return RunState.active_card_id if campaign_trial else super._registered_encounter_id()
 
 func _load_selected_encounter() -> EncounterData:
+	if campaign_kennels:
+		return super._load_selected_encounter().duplicate() as EncounterData
 	var data := DEFINITION.duplicate() as EncounterData
 	if not lunging:
 		data.title += " · A"
@@ -113,7 +125,7 @@ func _finish_battle(player_won: bool) -> void:
 	if is_instance_valid(kennels_tactics):
 		kennels_tactics.stop()
 	super._finish_battle(player_won)
-	if not campaign_trial:
+	if not _campaign_context():
 		result_subtitle.text = "QA-макет псарни: механика отдельно, фон и спрайты временные."
 
 func _exit_tree() -> void:

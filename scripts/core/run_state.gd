@@ -174,6 +174,8 @@ const CARD_PATHS := {
 	"bone_swarm": "res://resources/cards/bone_swarm.tres",
 	# 4.12a: independent registered card; deck activation waits for route CI.
 	"cursed_armory": "res://resources/cards/cursed_armory.tres",
+	# 5.10: addressable for registered QA, not included in the live draw pool.
+	"cursed_kennels": "res://resources/cards/cursed_kennels.tres",
 	"grave_crossfire": "res://resources/cards/grave_crossfire.tres",
 	"iron_wall": "res://resources/cards/iron_wall.tres",
 	"last_bell": "res://resources/cards/last_bell.tres",
@@ -466,7 +468,7 @@ func get_jack_damage_multiplier(role: String) -> float:
 
 func is_card_eligible(card_id: String) -> bool:
 	# Earliest natural deal III; a Fate-held card remains eligible on return.
-	if card_id == "cursed_armory":
+	if card_id in ["cursed_armory", "cursed_kennels"]:
 		return cards_resolved >= 2
 	if preload("res://scripts/event/final_five_events.gd").IDS.has(card_id):
 		return not has_event_outcome(card_id)

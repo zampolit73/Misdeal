@@ -1,0 +1,570 @@
+{
+  "base": "7af6bc2f7e9cd0d5836a9458c724e366c2c136d5",
+  "godot": "4.7.2",
+  "headless": {
+    "registered": {
+      "phases": 12,
+      "checks": 353,
+      "objectdb_warning_logs": 10,
+      "resource_warning_logs": 2,
+      "rows": [
+        {
+          "checks": 15,
+          "failures": 0,
+          "fight": {},
+          "hp": {
+            "knight": 330.0
+          },
+          "last_deal_used": false,
+          "mode": "direct",
+          "registered": true,
+          "resolved": 2,
+          "slot": 3,
+          "variant": 0,
+          "log": "registered-direct-3.log",
+          "sha256": "8889eebced0797106ca5b58531ea3e968781ca301448bcd6e69a9fbdece2f321"
+        },
+        {
+          "checks": 42,
+          "failures": 0,
+          "fight": {
+            "contacts": 1,
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 1.0,
+            "lunge_hits": 1,
+            "seconds": 1.65,
+            "warnings": 1,
+            "won": false
+          },
+          "hp": {
+            "knight": 1.0
+          },
+          "last_deal_used": false,
+          "mode": "loss",
+          "registered": true,
+          "resolved": 3,
+          "slot": 4,
+          "variant": 3,
+          "log": "registered-loss-4.log",
+          "sha256": "3a32968bd4ad8cc37ae844a7e0a552a2dfa0a2f896197582a00d903f63b481dd"
+        },
+        {
+          "checks": 27,
+          "failures": 0,
+          "fight": {},
+          "hp": {
+            "knight": 330.0
+          },
+          "last_deal_used": false,
+          "mode": "offer",
+          "registered": true,
+          "resolved": 2,
+          "slot": 3,
+          "variant": 0,
+          "log": "registered-offer-3.log",
+          "sha256": "e84f0b7884bb3cb47b7625de6fb1c02039e8c57e6c8080e2d0f66cea6699b888"
+        },
+        {
+          "checks": 21,
+          "failures": 0,
+          "fight": {},
+          "hp": {
+            "knight": 330.0
+          },
+          "last_deal_used": false,
+          "mode": "reject",
+          "registered": true,
+          "resolved": 2,
+          "slot": 3,
+          "variant": 0,
+          "log": "registered-reject-3.log",
+          "sha256": "09eaca223f7bd9897fcce9bc723a88f1f5c9f54301b33cb6181ce71364b85a09"
+        },
+        {
+          "checks": 29,
+          "failures": 0,
+          "fight": {},
+          "hp": {
+            "knight": 1.0
+          },
+          "last_deal_used": true,
+          "mode": "resume_loss",
+          "registered": true,
+          "resolved": 3,
+          "slot": 4,
+          "variant": 3,
+          "log": "registered-resume_loss-4.log",
+          "sha256": "12b4fc5f034a07abe0718580fe338ba7708b322ea0d020f8e4a89c11682cd0b1"
+        },
+        {
+          "checks": 28,
+          "failures": 0,
+          "fight": {},
+          "hp": {
+            "knight": 330.0
+          },
+          "last_deal_used": false,
+          "mode": "resume_offer",
+          "registered": true,
+          "resolved": 2,
+          "slot": 3,
+          "variant": 0,
+          "log": "registered-resume_offer-3.log",
+          "sha256": "2374fbc5f3bd4f36fa049474fbac03611557a49e2a5292498712a655e5bfb2c5"
+        },
+        {
+          "checks": 39,
+          "failures": 0,
+          "fight": {
+            "contacts": 1,
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 1.0,
+            "lunge_hits": 1,
+            "seconds": 1.65,
+            "warnings": 1,
+            "won": false
+          },
+          "hp": {
+            "knight": 1.0
+          },
+          "last_deal_used": true,
+          "mode": "resume_retry",
+          "registered": true,
+          "resolved": 3,
+          "slot": 4,
+          "variant": 3,
+          "log": "registered-resume_retry-4.log",
+          "sha256": "8dc1c740c0ada63cb3ca2adc730c22a62cbf67590688f2dfa7a4f20f0af1c317"
+        },
+        {
+          "checks": 22,
+          "failures": 0,
+          "fight": {},
+          "hp": {
+            "knight": 330.0
+          },
+          "last_deal_used": false,
+          "mode": "resume_reward",
+          "registered": true,
+          "resolved": 3,
+          "slot": 3,
+          "variant": 0,
+          "log": "registered-resume_reward-3.log",
+          "sha256": "698fa50433e8c4d500dd14743f3697d73ef81c561b6827f534fdac190230bd01"
+        },
+        {
+          "checks": 21,
+          "failures": 0,
+          "fight": {},
+          "hp": {
+            "knight": 330.0
+          },
+          "last_deal_used": false,
+          "mode": "resume_table",
+          "registered": true,
+          "resolved": 3,
+          "slot": 3,
+          "variant": 0,
+          "log": "registered-resume_table-3.log",
+          "sha256": "2c5433a6a9eda7f3faeba32cf4f1217775300f8d773e9792f901fcc665f48258"
+        },
+        {
+          "checks": 21,
+          "failures": 0,
+          "fight": {},
+          "hp": {
+            "knight": 330.0
+          },
+          "last_deal_used": false,
+          "mode": "resume_table",
+          "registered": true,
+          "resolved": 4,
+          "slot": 4,
+          "variant": 1,
+          "log": "registered-resume_table-4.log",
+          "sha256": "bb10d4e7b355f1dcc762affff86c3207360d449182cf4238c6845d32bafd9dfd"
+        },
+        {
+          "checks": 45,
+          "failures": 0,
+          "fight": {
+            "contacts": 1,
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 8.0,
+            "lunge_hits": 1,
+            "seconds": 8.09999999999998,
+            "warnings": 1,
+            "won": true
+          },
+          "hp": {
+            "knight": 330.0
+          },
+          "last_deal_used": false,
+          "mode": "win",
+          "registered": true,
+          "resolved": 4,
+          "slot": 4,
+          "variant": 1,
+          "log": "registered-win-4.log",
+          "sha256": "00e62b23d06fead84e7069dfac215d62f450033ef60e79b604fc854ef71ad5a7"
+        },
+        {
+          "checks": 43,
+          "failures": 0,
+          "fight": {
+            "contacts": 1,
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 8.0,
+            "lunge_hits": 1,
+            "seconds": 8.09999999999998,
+            "warnings": 1,
+            "won": true
+          },
+          "hp": {
+            "knight": 330.0
+          },
+          "last_deal_used": false,
+          "mode": "win_reward",
+          "registered": true,
+          "resolved": 2,
+          "slot": 3,
+          "variant": 0,
+          "log": "registered-win_reward-3.log",
+          "sha256": "8c342c9c04d667759cbb5f9a7578375bdffb60776d5cef6460f1521436f02669"
+        }
+      ]
+    },
+    "legacy": {
+      "phases": 10,
+      "checks": 228,
+      "objectdb_warning_logs": 10,
+      "resource_warning_logs": 3,
+      "rows": [
+        {
+          "checks": 28,
+          "failures": 0,
+          "fight": {},
+          "hp": {
+            "knight": 1.0
+          },
+          "last_deal_used": false,
+          "mode": "loss",
+          "registered": false,
+          "resolved": 3,
+          "slot": 4,
+          "variant": 3,
+          "log": "legacy-loss-4.log",
+          "sha256": "000b60f2d03cb328e9d982dd145d7177daf1f3ed77bc6b372cb49647f2f7fdb9"
+        },
+        {
+          "checks": 22,
+          "failures": 0,
+          "fight": {},
+          "hp": {
+            "knight": 330.0
+          },
+          "last_deal_used": false,
+          "mode": "offer",
+          "registered": false,
+          "resolved": 2,
+          "slot": 3,
+          "variant": 0,
+          "log": "legacy-offer-3.log",
+          "sha256": "5faa239c8f1139b3c44916ff7a47596767f4bd1bb54b892a9545ff9e2c68d61d"
+        },
+        {
+          "checks": 19,
+          "failures": 0,
+          "fight": {},
+          "hp": {
+            "knight": 1.0
+          },
+          "last_deal_used": true,
+          "mode": "resume_loss",
+          "registered": false,
+          "resolved": 3,
+          "slot": 4,
+          "variant": 3,
+          "log": "legacy-resume_loss-4.log",
+          "sha256": "e4b9cfd8f9b04452c198a59b9d213e44de54ef3c97f82c337006fe5ffbe4c82f"
+        },
+        {
+          "checks": 23,
+          "failures": 0,
+          "fight": {},
+          "hp": {
+            "knight": 330.0
+          },
+          "last_deal_used": false,
+          "mode": "resume_offer",
+          "registered": false,
+          "resolved": 2,
+          "slot": 3,
+          "variant": 0,
+          "log": "legacy-resume_offer-3.log",
+          "sha256": "68c95934f4f353cdee7044a1f38e9bf367632e85c5162f228a02dbe38eb54c68"
+        },
+        {
+          "checks": 26,
+          "failures": 0,
+          "fight": {},
+          "hp": {
+            "knight": 1.0
+          },
+          "last_deal_used": true,
+          "mode": "resume_retry",
+          "registered": false,
+          "resolved": 3,
+          "slot": 4,
+          "variant": 3,
+          "log": "legacy-resume_retry-4.log",
+          "sha256": "3ba2675116809be5017b627c794b3d70beff0abc74851ee5c4ecc83d3b45a4dc"
+        },
+        {
+          "checks": 17,
+          "failures": 0,
+          "fight": {},
+          "hp": {
+            "knight": 264.0
+          },
+          "last_deal_used": false,
+          "mode": "resume_reward",
+          "registered": false,
+          "resolved": 3,
+          "slot": 3,
+          "variant": 0,
+          "log": "legacy-resume_reward-3.log",
+          "sha256": "7526512e4665a0622b3982d119aed27a08b5063ede9b6aeeec58bf598c438cd4"
+        },
+        {
+          "checks": 17,
+          "failures": 0,
+          "fight": {},
+          "hp": {
+            "knight": 264.0
+          },
+          "last_deal_used": false,
+          "mode": "resume_table",
+          "registered": false,
+          "resolved": 3,
+          "slot": 3,
+          "variant": 0,
+          "log": "legacy-resume_table-3.log",
+          "sha256": "c4911032999444ed845317f00523fe2b73ef9f4f832d7c69a767dd75fe3a2fab"
+        },
+        {
+          "checks": 17,
+          "failures": 0,
+          "fight": {},
+          "hp": {
+            "knight": 264.0
+          },
+          "last_deal_used": false,
+          "mode": "resume_table",
+          "registered": false,
+          "resolved": 4,
+          "slot": 4,
+          "variant": 1,
+          "log": "legacy-resume_table-4.log",
+          "sha256": "016f7c3a3042d10ccdf7bb6341f422800e879ea4b8e8ba9d07777ffd78ef0f4c"
+        },
+        {
+          "checks": 30,
+          "failures": 0,
+          "fight": {},
+          "hp": {
+            "knight": 264.0
+          },
+          "last_deal_used": false,
+          "mode": "win",
+          "registered": false,
+          "resolved": 4,
+          "slot": 4,
+          "variant": 1,
+          "log": "legacy-win-4.log",
+          "sha256": "ed5d84dce85fd074e706ba67e0f96e892078a041504777aec8a44e1b70acef1b"
+        },
+        {
+          "checks": 29,
+          "failures": 0,
+          "fight": {},
+          "hp": {
+            "knight": 330.0
+          },
+          "last_deal_used": false,
+          "mode": "win_reward",
+          "registered": false,
+          "resolved": 2,
+          "slot": 3,
+          "variant": 0,
+          "log": "legacy-win_reward-3.log",
+          "sha256": "6c1a3c2dfa9fec55b1ceb92fb7784ba54b9b4dbf792fd4c702517ed763fc3b8d"
+        }
+      ]
+    }
+  },
+  "qa_hub_live_routes": 508,
+  "pressure_route_checks": 54,
+  "natural_regression": {
+    "terminal_routes": 27,
+    "exact_triples": 9,
+    "summary": {
+      "control": {
+        "pairs": 9,
+        "first_wins": 9,
+        "target_wins": 9,
+        "mean_initial_hp_loss_pct": 28.459,
+        "initial_loss_range": [
+          3.822,
+          41.903
+        ],
+        "mean_carry_hp_loss_pct": 16.352,
+        "carry_samples": 9,
+        "human_downs": 0,
+        "mean_seconds": 7.181,
+        "xiii_wins": 4,
+        "xiii_reached": 8,
+        "last_deals": 6,
+        "formation_counts": {
+          "0": 8,
+          "1": 1
+        },
+        "party_size_counts": {
+          "1": 5,
+          "2": 4
+        },
+        "downstream_tiers": {
+          "tier_0_event": 9,
+          "tier_1_combat": 9,
+          "tier_1_event": 27,
+          "tier_2_combat": 9,
+          "tier_2_event": 25
+        },
+        "warnings_in_fights": 0,
+        "contacts_in_fights": 0,
+        "natural_wounded": 1,
+        "lunges": {
+          "warnings": 0,
+          "launches": 0,
+          "contacts": 0,
+          "intercepts": 0,
+          "lunge_hits": 0,
+          "lunge_damage": 0
+        }
+      },
+      "kennels": {
+        "pairs": 9,
+        "first_wins": 9,
+        "target_wins": 9,
+        "mean_initial_hp_loss_pct": 13.68,
+        "initial_loss_range": [
+          8.174,
+          17.182
+        ],
+        "mean_carry_hp_loss_pct": 8.107,
+        "carry_samples": 9,
+        "human_downs": 0,
+        "mean_seconds": 6.157,
+        "xiii_wins": 2,
+        "xiii_reached": 7,
+        "last_deals": 7,
+        "formation_counts": {
+          "0": 8,
+          "1": 1
+        },
+        "party_size_counts": {
+          "1": 5,
+          "2": 4
+        },
+        "downstream_tiers": {
+          "tier_0_event": 9,
+          "tier_1_combat": 9,
+          "tier_1_event": 27,
+          "tier_2_combat": 9,
+          "tier_2_event": 24
+        },
+        "warnings_in_fights": 9,
+        "contacts_in_fights": 8,
+        "natural_wounded": 1,
+        "lunges": {
+          "warnings": 13,
+          "launches": 9,
+          "contacts": 8,
+          "intercepts": 0,
+          "lunge_hits": 8,
+          "lunge_damage": 73.25
+        }
+      },
+      "kennels50": {
+        "pairs": 9,
+        "first_wins": 9,
+        "target_wins": 9,
+        "mean_initial_hp_loss_pct": 19.797,
+        "initial_loss_range": [
+          11.649,
+          41.818
+        ],
+        "mean_carry_hp_loss_pct": 8.376,
+        "carry_samples": 9,
+        "human_downs": 0,
+        "mean_seconds": 6.713,
+        "xiii_wins": 2,
+        "xiii_reached": 8,
+        "last_deals": 7,
+        "formation_counts": {
+          "0": 8,
+          "1": 1
+        },
+        "party_size_counts": {
+          "1": 5,
+          "2": 4
+        },
+        "downstream_tiers": {
+          "tier_0_event": 9,
+          "tier_1_combat": 9,
+          "tier_1_event": 27,
+          "tier_2_combat": 9,
+          "tier_2_event": 26
+        },
+        "warnings_in_fights": 9,
+        "contacts_in_fights": 9,
+        "natural_wounded": 1,
+        "lunges": {
+          "warnings": 13,
+          "launches": 11,
+          "contacts": 10,
+          "intercepts": 1,
+          "lunge_hits": 10,
+          "lunge_damage": 92.8
+        }
+      },
+      "matched_pressure": {
+        "higher_loss": 5,
+        "equal_loss": 4,
+        "lower_loss": 0,
+        "same_downstream_choices": {
+          "control": 0,
+          "kennels50": 2
+        }
+      }
+    },
+    "shutdown": {
+      "objectdb_warning_logs": 27,
+      "resource_warning_logs": 6
+    },
+    "ledger_sha256": "2a532f5fdc1e882c04db83307f1b29cf2abf2642538f376cb3ded39464059626"
+  },
+  "previous_ci": {
+    "strict_pressure_run": 47863077115,
+    "strict_pressure_conclusion": "success",
+    "manual_native_job": 146782067967,
+    "manual_native_conclusion": "success",
+    "manual_headless_job": 146782068479,
+    "manual_headless_conclusion": "failure: editor CSV import aborted exit 134 before route phases"
+  },
+  "new_native_gate": "pending"
+}

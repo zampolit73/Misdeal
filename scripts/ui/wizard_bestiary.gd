@@ -90,6 +90,10 @@ func set_collection(enemies: Dictionary, error_message: String) -> void:
 		if enemies.has(id):
 			_enemy_ids.append_array(ARCHIVE.ARMORY_ENEMY_IDS)
 			break
+	for id in ARCHIVE.KENNELS_ENEMY_IDS:
+		if enemies.has(id):
+			_enemy_ids.append_array(ARCHIVE.KENNELS_ENEMY_IDS)
+			break
 	_page_count = ceili(float(_enemy_ids.size()) / _page_size)
 	var found := 0
 	for id in _enemy_ids:
@@ -166,7 +170,8 @@ func _idle_portrait(data: UnitData) -> Texture2D:
 	var role: String = data.visual_role
 	var id: String = data.resource_path.get_file().get_basename()
 	var armory: bool = id in ARCHIVE.ARMORY_ENEMY_IDS
-	var key: String = id if armory else role
+	var kennels: bool = id in ARCHIVE.KENNELS_ENEMY_IDS
+	var key: String = id if armory or kennels else role
 	if _portraits.has(key):
 		return _portraits[key] as Texture2D
 	var frames: SpriteFrames
@@ -176,12 +181,15 @@ func _idle_portrait(data: UnitData) -> Texture2D:
 			"armory_plate": frames = loader.load_plate_candidate()
 			"armory_armorer": frames = loader.load_armorer_candidate()
 			"armory_watchman": frames = loader.load_watchman_candidate()
+	elif kennels:
+		var loader: Script = load("res://scripts/dev/kennels_hound_animation_preview.gd")
+		frames = loader.load_candidate(id == "kennels_handler")
 	else:
 		frames = ART.get_frames(role, true, true)
 	var still: Texture2D
 	if frames != null and frames.get_frame_count("idle") > 0:
 		still = frames.get_frame_texture("idle", 0)
-	elif not armory:
+	elif not armory and not kennels:
 		still = ART.get_static_texture(role)
 	var portrait: ImageTexture
 	if still != null:
@@ -198,6 +206,11 @@ func _combat_features(data: UnitData) -> String:
 	var features := PackedStringArray()
 	if data.resource_path.get_file().get_basename() == "armory_plate":
 		features.append("Замах 110°: предупреждение 1,1 с. После удара получает на 25% больше урона в течение 1,6 с.")
+	var id := data.resource_path.get_file().get_basename()
+	if id == "kennels_hound":
+		features.append("По команде псаря бросается по заранее отмеченной линии. Первый живой герой или Джек на пути принимает удар.")
+	elif id == "kennels_handler":
+		features.append("Направляет поочерёдные рывки гончих. Его гибель отменяет особые рывки.")
 	features.append("Атакует с расстояния." if data.attack_range >= 120.0 else "Вступает в ближний бой.")
 	if data.support_heal_amount > 0.0:
 		features.append("Лечит раненых союзников.")

@@ -4,7 +4,7 @@ extends "res://scripts/dev/combat_diversity_kennels_pair_battle.gd"
 
 func _ready() -> void:
 	var session := get_tree().root.get_node_or_null("QAHubSession")
-	if campaign_trial or not is_instance_valid(session) or not session.available or hound_hp_percent not in [25,50] or session.last_entry.get("id","") != "diversity58:kennels_hp_"+str(hound_hp_percent) or not session.last_entry.get("isolated",false):
+	if _campaign_context() or not is_instance_valid(session) or not session.available or hound_hp_percent not in [25,50] or session.last_entry.get("id","") != "diversity58:kennels_hp_"+str(hound_hp_percent) or not session.last_entry.get("isolated",false):
 		push_error("KENNELS_PRESSURE_FAIL: unauthorized pressure route")
 		set_process(false)
 		get_tree().change_scene_to_file.call_deferred("res://scenes/dev/qa_hub.tscn")

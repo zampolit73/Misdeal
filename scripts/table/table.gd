@@ -874,6 +874,8 @@ func _play_table_audio(event_name: String) -> void:
 		table_audio.call("play_event", event_name)
 
 func _get_card_type_line(card: RunCardData) -> String:
+	if card.card_id == "cursed_kennels":
+		return "БОЙ • РЫВОК"
 	if OS.is_debug_build():
 		var session := get_tree().root.get_node_or_null("QAHubSession")
 		if is_instance_valid(session) and session.kennels_trial_card(card.card_id) == card:

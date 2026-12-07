@@ -48,17 +48,18 @@ var lunge_hits := 0
 var paths: Array[Dictionary] = []
 var active_path: Dictionary = {}
 
-func configure(actors: Array[BattleUnit], special_enabled: bool) -> void:
+func configure(actors: Array[BattleUnit], special_enabled: bool, registered: bool = false) -> void:
 	participants.assign(actors)
 	enabled = special_enabled
 	for actor in participants:
 		actor.died.connect(_on_actor_died)
 		if actor.team != 1:
 			continue
-		if actor.unit_data.resource_path.ends_with("/bone_raider.tres"):
+		var hound_path := "res://resources/units/kennels_hound.tres" if registered else "res://resources/units/bone_raider.tres"
+		if actor.unit_data.resource_path == hound_path:
 			hounds.append(actor)
 			actor.diagnostic_damage.connect(_observe_damage)
-		elif actor.visual_role == "bone_bailiff":
+		elif (registered and actor.unit_data.resource_path == "res://resources/units/kennels_handler.tres") or (not registered and actor.visual_role == "bone_bailiff"):
 			handler = actor
 	z_index = 20
 

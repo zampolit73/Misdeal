@@ -1,6 +1,6 @@
 extends RefCounted
-## Explicit F6-only persistent test profile. The registered control ID is used
-## by the unchanged save schema; its candidate card/arena exist only here.
+## Explicit F6-only persistent test profiles. Legacy 5.5 aliases a control ID;
+## 5.10 uses the registered candidate ID and its own save directory.
 const SAVE := preload("res://scripts/core/run_save_service.gd")
 const MEMORY := preload("res://scripts/memory/memory_profile.gd")
 const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
@@ -10,6 +10,7 @@ const ENCOUNTER_PATH := "res://resources/encounters/bone_swarm.tres"
 const HISTORY := ["lost_purse", "bone_patrol", "candle_seller"]
 const DIRECTORY := "user://qa_hub/kennels_campaign_v1/slot_"
 var slot := 0
+var registered := false
 var save: RefCounted
 var memory: RefCounted
 var archive: RefCounted
@@ -18,27 +19,29 @@ var art: Texture2D
 var error := ""
 
 func folder() -> String:
-	return DIRECTORY + str(slot)
+	return ("user://qa_hub/kennels_registered_v1/slot_" if registered else DIRECTORY) + str(slot)
 
 func owns_profile() -> bool:
 	return OS.is_debug_build() and slot in [3,4] and save != null and memory != null and archive != null and SAVE.shared == save and MEMORY.shared == memory and ARCHIVE.shared == archive and save.path == folder()+"/current_run.json" and memory.path == folder()+"/memory_glass.json" and archive.path == folder()+"/wizard_archive.json"
 
 func matches_battle(state: Node) -> bool:
-	return owns_profile() and state.cards_resolved + 1 == slot and state.active_card_id == CARD_ID and state.selected_encounter_path == ENCOUNTER_PATH
+	return not registered and owns_profile() and state.cards_resolved + 1 == slot and state.active_card_id == CARD_ID and state.selected_encounter_path == ENCOUNTER_PATH
 
 func prepare(state: Node, entry: Dictionary, options: Dictionary) -> bool:
 	slot = int(entry.get("kennels_campaign_slot",0))
+	registered = bool(entry.get("kennels_registered",false))
 	if not OS.is_debug_build() or slot not in [3,4]:
 		error = "Этот маршрут доступен только в отладочном QA Hub."
 		return false
-	var source := load(CARD_PATH) as RunCardData
-	if source == null or source.card_id != "qa_diversity_cursed_kennels" or source.target_path != "res://resources/encounters/qa_combat_diversity/cursed_kennels.tres":
+	var source := load("res://resources/cards/cursed_kennels.tres" if registered else CARD_PATH) as RunCardData
+	if source == null or source.card_id != ("cursed_kennels" if registered else "qa_diversity_cursed_kennels") or source.target_path != ("res://resources/encounters/cursed_kennels.tres" if registered else "res://resources/encounters/qa_combat_diversity/cursed_kennels.tres"):
 		error = "Не удалось открыть QA-карту Псарни."
 		return false
-	# Alias only in this owned profile, never mutate the shared QA resource.
-	card = source.duplicate() as RunCardData
-	card.card_id = CARD_ID
-	card.target_path = ENCOUNTER_PATH
+	# Legacy alias only in this owned profile; registered uses the real card.
+	card = source if registered else source.duplicate() as RunCardData
+	if not registered:
+		card.card_id = CARD_ID
+		card.target_path = ENCOUNTER_PATH
 	art = load(card.art_path) as Texture2D
 	if art == null:
 		error = "Не удалось открыть иллюстрацию Псарни."
@@ -73,7 +76,7 @@ func prepare(state: Node, entry: Dictionary, options: Dictionary) -> bool:
 			error = "Нет незавершённого сохранения Псарни для этой позиции. Запустите новый QA-забег."
 			return false
 		var values: Dictionary = data.state
-		if (values.cards_resolved == slot-1 and values.active_card_id != CARD_ID and not values.current_offer_ids.has(CARD_ID)) or (values.cards_resolved >= slot and values.resolved_card_ids[slot-1] != CARD_ID) or not values.combat_formation_by_card.has(CARD_ID):
+		if not values.combat_formation_by_card.has(card.card_id) or (not registered and ((values.cards_resolved == slot-1 and values.active_card_id != CARD_ID and not values.current_offer_ids.has(CARD_ID)) or (values.cards_resolved >= slot and values.resolved_card_ids[slot-1] != CARD_ID))):
 			error = "Сохранение не содержит контрольную карту Псарни на выбранной позиции."
 			return false
 		return true # Main -> Continue reads and applies the actual checkpoint.
@@ -105,11 +108,18 @@ func prepare(state: Node, entry: Dictionary, options: Dictionary) -> bool:
 		state.fate_choice_history.append({"chosen":id,"rejected":""})
 	state.cards_resolved = slot - 1
 	state.deals_survived = 1
-	# Keep normal future wizard interventions and Fate milestones. The one-card
-	# target offer itself cannot trigger two-card wizard interventions.
-	# One real selectable QA candidate; no holding/drawing it in another slot.
+	# Keep normal future wizard interventions and Fate milestones. Only this
+	# registered fixture stages a two-card offer; do not alter the live pool.
 	var id: String = card.card_id
-	state.current_offer_ids.assign([id])
+	if registered:
+		if not state.remaining_card_ids.has(id):
+			state.remaining_card_ids.append(id)
+		state.current_offer_ids.assign([id,"bone_shepherd"])
+		state.wizard_meddling_slots.erase(slot-1)
+		state.wizard_mark_slots.erase(slot-1)
+		state.wizard_wager_slots.erase(slot-1)
+	else:
+		state.current_offer_ids.assign([id])
 	state.combat_formation_by_card[id] = variant % 2
 	state.clamp_party_health()
 	if variant >= 2:

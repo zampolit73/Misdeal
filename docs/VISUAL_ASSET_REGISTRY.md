@@ -1,3 +1,7 @@
+## Guard Kennels independent registered candidate · Combat Diversity 5.10 (7 December 2026)
+
+Exact selected 5.4 card B, 5.2 living courtyard B and 5.0 strict hound/handler actor atlases and portraits bound to distinct card/encounter/UnitData identities. No new or edited source/runtime/imported art bytes; original provenance and unresolved commercial review unchanged. Review in F6 `diversity510`, not ordinary deck draw. [5.10](COMBAT_DIVERSITY_5_10.md).
+
 ## Kennels selected independent card B · Combat Diversity 5.4 (7 December 2026)
 
 Exact original generated PNG recovered and archived; whole-frame lossless 448×274 WebP for the QA-only card. F6 `diversity54` real DS3 card and full reader, no F5 promotion. Registry `combat-diversity-54-kennels-card-b`; exact prompt unavailable, source/provenance family verified for DEV, commercial review open. [Source and evidence](COMBAT_DIVERSITY_5_4.md).

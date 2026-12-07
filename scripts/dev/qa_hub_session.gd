@@ -46,10 +46,10 @@ func kennels_trial_matches() -> bool:
 	return kennels_campaign_active() and kennels_profile.matches_battle(state)
 
 func kennels_trial_card(card_id: String) -> RunCardData:
-	return kennels_profile.card if kennels_campaign_active() and card_id == kennels_profile.CARD_ID else null
+	return kennels_profile.card if kennels_campaign_active() and not kennels_profile.registered and card_id == kennels_profile.CARD_ID else null
 
 func kennels_trial_art(card_id: String) -> Texture2D:
-	return kennels_profile.art if kennels_campaign_active() and card_id == kennels_profile.CARD_ID else null
+	return kennels_profile.art if kennels_campaign_active() and not kennels_profile.registered and card_id == kennels_profile.CARD_ID else null
 
 func armory_campaign_active() -> bool:
 	return armory_profile != null and armory_profile.owns_profile()
@@ -268,7 +268,7 @@ func prepare(entry: Dictionary, options: Dictionary) -> bool:
 	if prep=="card":
 		var id: String=entry.card_id
 		var card: Resource=state.get_card(id)
-		state.cards_resolved=12 if id=="bone_warden" else (2 if id=="cursed_armory" else int(card.tier)*4)
+		state.cards_resolved=12 if id=="bone_warden" else (2 if id in ["cursed_armory","cursed_kennels"] else int(card.tier)*4)
 		state.current_offer_ids.assign([id,"whispering_well" if id=="bone_patrol" else "bone_patrol"])
 		if not state.choose_card(id):
 			error_message="Карта недоступна при этом составе. Для Джека нужен Следопыт."

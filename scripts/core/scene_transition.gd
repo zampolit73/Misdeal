@@ -24,6 +24,10 @@ func set_qa_armory_trial_resolver(resolver: Callable) -> bool:
 	return true
 
 # Shared by table selection and ordinary save/retry reconstruction. No QA alias.
+func cursed_kennels_active() -> bool:
+	var state := get_tree().root.get_node_or_null("RunState")
+	return state != null and state.active_card_id == "cursed_kennels" and state.selected_encounter_path == "res://resources/encounters/cursed_kennels.tres" and state.has_chosen_protagonist()
+
 func cursed_armory_active() -> bool:
 	var state := get_tree().root.get_node_or_null("RunState")
 	return state != null and state.active_card_id == "cursed_armory" and state.selected_encounter_path == "res://resources/encounters/cursed_armory.tres" and state.has_chosen_protagonist()
@@ -110,6 +114,8 @@ func change_to(scene_path: String) -> void:
 	if scene_path == "res://scenes/battle/battle.tscn":
 		if cursed_armory_active():
 			load_path = "res://scenes/battle/cursed_armory/battle.tscn"
+		elif cursed_kennels_active():
+			load_path = "res://scenes/battle/cursed_kennels/battle.tscn"
 		elif qa_kennels_trial_active():
 			load_path = "res://scenes/dev/kennels_campaign_trial/battle.tscn"
 		elif qa_armory_trial_active():

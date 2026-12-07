@@ -111,7 +111,7 @@ static func entries() -> Array[Dictionary]:
 		var card: Resource=load(registry[id])
 		if card==null: continue
 		var battle: bool=card.resolution_type=="combat"
-		rows.append({"id":"card:"+str(id),"group":"БОЙ" if battle else "СОБЫТИЯ","title":str(card.title),"scene":("res://scenes/battle/cursed_armory/battle.tscn" if id=="cursed_armory" else "res://scenes/battle/battle.tscn") if battle else str(card.target_path),"desc":str(card.card_text)+(" · Читаемость боя: V включает/выключает пилот." if id == "last_bell" else ""), "prep":"card","card_id":str(id),"search":str(id)+" "+str(card.type_label), "combat_readability":id == "last_bell"})
+		rows.append({"id":"card:"+str(id),"group":"БОЙ" if battle else "СОБЫТИЯ","title":str(card.title),"scene":("res://scenes/battle/"+str(id)+"/battle.tscn" if id in ["cursed_armory","cursed_kennels"] else "res://scenes/battle/battle.tscn") if battle else str(card.target_path),"desc":str(card.card_text)+(" · Читаемость боя: V включает/выключает пилот." if id == "last_bell" else ""), "prep":"card","card_id":str(id),"search":str(id)+" "+str(card.type_label), "combat_readability":id == "last_bell"})
 		if id == "echo_crypt":
 			var row: Dictionary = rows.back()
 			row["variant_label"] = "Состояние склепа (QA):"
@@ -386,6 +386,20 @@ static func entries() -> Array[Dictionary]:
 			"scene":"res://scenes/main/main.tscn","prep":"","kennels_campaign_slot":slot,"kennels_campaign_resume":true,
 			"search":"diversity55 kennels campaign trial",
 			"desc":"Открывает отдельное сохранение позиции через главное меню. Нажмите «Продолжить». Личная партия не затронута."})
+	for slot in [3,4]:
+		var roman := "III" if slot == 3 else "IV"
+		var registered_id := "diversity510:kennels_registered_"+str(slot)
+		rows.append({"id":registered_id,"act":"I","group":"БОЙ","title":"ПСАРНЯ · "+roman+" · НОВАЯ КАРТА",
+			"scene":"res://scenes/table/table.tscn","prep":"","kennels_campaign_slot":slot,"kennels_registered":true,
+			"search":"diversity510 kennels registered campaign",
+			"variant_label":"Расстановка / давление:",
+			"variants":[{"label":"Первый пёс сверху · полное здоровье","value":0},{"label":"Первый пёс снизу · полное здоровье","value":1},{"label":"Первый пёс сверху · 1 HP (стресс-тест)","value":2},{"label":"Первый пёс снизу · 1 HP (стресс-тест)","value":3}],
+			"desc":"Две самостоятельные карты: Караульная Псарня (+50% HP гончих) и Костяной пастырь. Отдельный QA-профиль; пока не в обычной колоде. F9 — новый тест, F10 — хаб."})
+		rows.append({"id":registered_id+"_resume","act":"I","group":"БОЙ","title":"ПСАРНЯ · "+roman+" · ПРОДОЛЖИТЬ НОВУЮ КАРТУ",
+			"scene":"res://scenes/main/main.tscn","prep":"","kennels_campaign_slot":slot,"kennels_registered":true,"kennels_campaign_resume":true,
+			"search":"diversity510 kennels registered campaign",
+			"desc":"Открывает сохранение новой карты через настоящее главное меню; личная партия не затронута."})
+	used["res://scenes/battle/cursed_kennels/battle.tscn"] = true
 	used["res://scenes/dev/kennels_campaign_trial/battle.tscn"] = true
 	# Kennels: exact same roster, sequential fixed-path contact pilot.
 	for spec in [["a","A · обычные атаки"],["b","B · поочерёдные броски"]]:

@@ -153,6 +153,19 @@ func _run() -> void:
 		if row.kennels_campaign_slot!=(3 if i<2 else 4) or bool(row.get("kennels_campaign_resume",false))!=(i%2==1) or bool(row.get("isolated",false)) or (i%2==0 and row.variants.size()!=4):
 			_fail("Kennels campaign profile, slot/resume or pressure options invalid")
 			return
+	hub.get_node("Search").text = "diversity510"
+	hub.call("_show_group", "БОЙ")
+	await process_frame
+	var kennels_registered: Array = hub.get_visible_entries()
+	if kennels_registered.size()!=4:
+		_fail("Registered Kennels needs two start and two resume entries")
+		return
+	for i in range(4):
+		var row: Dictionary = kennels_registered[i]
+		var expected_registered := "diversity510:kennels_registered_"+str(3 if i<2 else 4)+("_resume" if i%2==1 else "")
+		if row.id!=expected_registered or not row.kennels_registered or bool(row.get("kennels_campaign_resume",false))!=(i%2==1):
+			_fail("Registered Kennels route mismatch")
+			return
 	hub.get_node("Search").text = "diversity58"
 	hub.call("_show_group","БОЙ")
 	await process_frame
