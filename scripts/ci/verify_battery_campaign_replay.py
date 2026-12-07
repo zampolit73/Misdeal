@@ -95,16 +95,17 @@ def screen_receipt(p, tr, risk, target):
     return prepared
 
 
-def compare(root, category, c):
+def compare(root, category, c, modes=MODES, extra_receipt=None):
     slot=int(c[-1])
-    risk=category!="primary"
-    pp=root/"probes"/("wounded" if risk else "primary")/(prep.name(c)+".log")
+    risk=category not in ("primary","holdout")
+    probe_category="holdout" if category=="holdout" else ("wounded" if risk else "primary")
+    pp=root/"probes"/probe_category/(prep.name(c)+".log")
     p, pc=probe(pp)
     check(p["risk"]==risk and p["slot"]==slot and p["seed"]==int(c[1]) and p["role"]==c[0] and p["policy"]==c[2] and p["boss_plan"]==c[3], "probe identity")
     result={}
     target=p["details"].get("target","")
     first_receipts=[]
-    for m in MODES:
+    for m in modes:
         path=root/"routes"/category/(prep.name(c)+"-"+m+".log")
         ctrl,tr,digest=read(path)
         check(all((r["role"],r["seed"],r["policy"],r["boss_plan"])==(c[0],int(c[1]),c[2],c[3]) for r in ctrl), "route identity")
@@ -114,7 +115,7 @@ def compare(root, category, c):
         d=rows(tr,"deal")
         check(len(d)<=1 and (d[0]["target"] if d else "")==target, "actual target differs from natural probe")
         arm=route(ctrl,tr,digest,"battery135",target,slot,lane_bounds=(90,279,1080,163))
-        ps=screen_receipt(path,tr,risk,target) if m=="screen" else prep.preparation_receipt(path,tr,m,risk,target)
+        ps=extra_receipt(path,tr,risk,target) if m in ("guarded","guarded-resumed") and extra_receipt else (screen_receipt(path,tr,risk,target) if m=="screen" else prep.preparation_receipt(path,tr,m,risk,target))
         rs=markers(path,"BATTERY_REPLAY_PRE")
         check(len(rs)==len(ps), "full checkpoint count")
         if target:

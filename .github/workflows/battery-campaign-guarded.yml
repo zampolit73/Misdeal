@@ -1,0 +1,48 @@
+name: Last Battery 6.9b healthy Knight and independent holdout
+"on":
+  workflow_dispatch:
+  push:
+    branches: [art/battery-role-concepts]
+    paths:
+      - '.github/workflows/battery-campaign-guarded.yml'
+      - 'scripts/dev/battery_campaign_guarded_run.gd'
+      - 'scripts/dev/battery_campaign_replay_run.gd'
+      - 'scripts/ci/run_battery_campaign_guarded.sh'
+      - 'scripts/ci/verify_battery_campaign_guarded.py'
+      - 'scripts/ci/verify_battery_campaign_replay.py'
+      - 'scripts/core/**'
+      - 'scripts/battle/**'
+      - 'resources/cards/**'
+      - 'resources/encounters/**'
+      - 'resources/units/**'
+      - 'resources/upgrades/**'
+      - 'resources/artifacts/**'
+      - 'docs/qa/combat_diversity_69b/holdout_inputs.txt'
+permissions:
+  contents: read
+jobs:
+  guarded_campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import project
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery69b"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Fixed and independent campaigns, strict gate
+        run: bash scripts/ci/run_battery_campaign_guarded.sh "$RUNNER_TEMP/battery69b"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery-campaign-guarded-69b
+          path: ${{ runner.temp }}/battery69b
+          if-no-files-found: error
+          retention-days: 14

@@ -1,5 +1,13 @@
 # Misdeal — next session
 
+## Resume checkpoint — 6.9c (2026-12-08)
+
+- Start from remote `art/battery-role-concepts`, draft [#163](https://github.com/zampolit73/Misdeal/pull/163), read [6.9b](COMBAT_DIVERSITY_6_9B.md) and [6.9](COMBAT_DIVERSITY_6_9.md). Recheck exact 6.9 and new 6.9b Actions.
+- Next: frozen new natural cohort with healthy Knight on layout 1, both ranged roles and wounded rear; include all qualifying profiles, no forced HP/offers, preserve strict exact RNG and no-new-down gates vs both controls. Investigate nonfatal wounded spacing loss regressions. Native real input / preview / reward / Continue and owner review separate. Do not claim universal protection or register Battery.
+- Preserve selected A art, B lane, isolated coefficient 1.35. No production RNG migration without independent F5/old-save/ordinary isolation, registration and live-deck gates. #162 separate native 5<6 and GUT red; main 46, both drafts held.
+
+**Combat Diversity 6.9b — healthy Knight only and independent natural holdout (2026-12-08, PR #163):** [implementation and evidence](COMBAT_DIVERSITY_6_9B.md). Local 19 exact groups (17 eligible, 2 no-offer), 57 terminal arms + six exact Table Continue runs; 5,197 checks, 51/51 target wins/rewards, 293 identical resumed RNG receipts. Default/spread/guarded mean carried loss 38.312/34.052/32.952%, downs 6/0/0; wounded 48.481/38.116/36.389%, downs 5/0/0; independent 6 profiles (4 distinct seeds), 39.612/42.993/40.455%, downs 4/0/0. Healthy guard 4 (all layout 0) 41.153/44.865/40.025%, downs 3/0/0. No new down vs either control, zero rejected groups, strict local gate passes; 6.9 screen still rejected, four falsified receipts rejected. Solo exact default, no healthy Knight exact spread, healthy >=75% guard 2s/other heroes 4s. Nonfatal regressions remain, layout 1 healthy guard unsampled; next 6.9c frozen additional cohort (both layouts, ranged roles), native/readability/player review, separate live RNG/save/registration/F5 gates. CI full rerun pending. No live or art changes, main 46; both drafts held.
+
 ## Resume checkpoint — 6.9b (2026-12-07)
 
 - Continue on remote `art/battery-role-concepts`, draft PR #163; read this entry and [6.9 evidence](COMBAT_DIVERSITY_6_9.md) before changing code. 6.9 exact replay gate locally passed, tactical screen rejected. Main remains 46; #162 independently held.
