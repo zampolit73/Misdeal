@@ -1,3 +1,7 @@
+## Cursed Armory live deck · Combat Diversity 4.13 (7 December 2026)
+
+Approved A card, living forge B, three Armory atlas packs and archive portraits unchanged from 4.12a; now eligible in new ordinary Act I runs from III. No generated/imported asset bytes changed. [4.13](COMBAT_DIVERSITY_4_13.md).
+
 ## Cursed Armory registration · Combat Diversity 4.12a (7 December 2026)
 
 Exact approved 448×274 A card art bound to the independent `cursed_armory` card (no new crop or bytes); exact B living forge and selected three actor atlas packs reused in the dedicated encounter, archive portraits from the same packs. Registered route is staged in F6; ordinary F5 deck gate not opened. [4.12a](COMBAT_DIVERSITY_4_12.md).

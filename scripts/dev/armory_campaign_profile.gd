@@ -103,7 +103,8 @@ func prepare(state: Node, entry: Dictionary, options: Dictionary) -> bool:
 	if registered:
 		# Stage the new real card against an ordinary alternative; suppress only
 		# this fixture's intervention slot, never other campaign interventions.
-		state.remaining_card_ids.append(id)
+		if not state.remaining_card_ids.has(id):
+			state.remaining_card_ids.append(id)
 		state.current_offer_ids.assign([id,"bone_shepherd"])
 		state.wizard_meddling_slots.erase(slot-1)
 		state.wizard_mark_slots.erase(slot-1)

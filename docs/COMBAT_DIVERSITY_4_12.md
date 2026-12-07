@@ -13,3 +13,7 @@ Dedicated GitHub Actions `armory-registered.yml` uses real F6 card selection and
 
 ## Release gate
 Once both jobs are green and owner can check III, add the new ID to normal Act I deck, evaluate natural deal cohorts and existing save compatibility, then verify F5 no early deals, held-card behavior, rejection history, reward and subsequent table. Do not claim release or strict QA green yet. Prior known strict blockers remain separate.
+
+## 4.12b — observed CI results
+
+Revision `ddb56e29d2759d898dae2de1bca5999e2606bd49`: [registered campaign integration](https://github.com/zampolit73/Misdeal/actions/runs/47831379511) headless and native both passed, including real F6 III offer, reward, restart and Last Deal. Unified Card System native, D260 released route, actual Act I slot pressure and actual campaign progression also passed. Legacy player-reviewable campaign trial native job passed; its headless job failed during **Import** (not the exercise step), and exact log diagnosis unavailable. Do not claim global CI green; rerun on 4.13.

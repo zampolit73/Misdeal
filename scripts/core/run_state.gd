@@ -228,7 +228,8 @@ const ACT1_CARD_IDS := [
 	"firing_square",
 	"bone_ritual",
 	"black_lantern_road", # D260: released card #38, approved original five-role battle
-	"court_of_the_mute" # D273: released card #39, painted D271 arena, D267 original undead trio + Verdict
+	"court_of_the_mute", # D273: released card #39, painted D271 arena, D267 original undead trio + Verdict
+	"cursed_armory" # 4.13: independent Armory; eligible from III
 ]
 
 var pending_wager_artifact_id := ""
@@ -1505,7 +1506,7 @@ func _ensure_current_offers() -> void:
 			current_offer_ids.append(picked)
 			candidates.erase(picked)
 
-	_prepare_wizard_meddling_if_due()
+	_prepare_wizard_meddling_if_due(returning_held_id)
 	_prepare_wizard_wager_if_due()
 	_prepare_wizard_mark_if_due()
 
@@ -1591,7 +1592,7 @@ func _consume_pending_wizard_wager() -> void:
 		wizard_wager_consumed_slots.append(cards_resolved)
 	wizard_wager_pending = false
 
-func _prepare_wizard_meddling_if_due() -> void:
+func _prepare_wizard_meddling_if_due(protected_return_id: String = "") -> void:
 	if wizard_meddling_pending:
 		return
 	if not active_card_id.is_empty() or is_boss_due():
@@ -1608,6 +1609,9 @@ func _prepare_wizard_meddling_if_due() -> void:
 
 	for offer_index in offer_indices:
 		var original_id := current_offer_ids[offer_index]
+		# The promised Fate Hold return cannot disappear into a Wizard replacement.
+		if original_id == protected_return_id:
+			continue
 		var original_card := get_card(original_id)
 		if original_card == null:
 			continue

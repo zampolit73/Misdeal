@@ -122,7 +122,7 @@ func _run() -> void:
 	if not _check(session.armory_campaign_active() and session.armory_profile.save.path.begins_with("user://qa_hub/armory_registered_v1/slot_" if registered else "user://qa_hub/armory_campaign_v1/slot_"),"dedicated QA services"):
 		return
 	if registered:
-		if not _check(session.armory_trial_card("bone_swarm")==null and session.armory_trial_art("bone_swarm")==null and not state.ACT1_CARD_IDS.has(card_id) and state.get_card("bone_swarm").title=="КОСТЯНОЙ РОЙ","independent identity; normal deck still gated"):return
+		if not _check(session.armory_trial_card("bone_swarm")==null and session.armory_trial_art("bone_swarm")==null and state.ACT1_CARD_IDS.count(card_id)==1 and state.get_card("bone_swarm").title=="КОСТЯНОЙ РОЙ","independent identity; one normal deck entry"):return
 	save=session.armory_profile.save
 	candidate_art=session.armory_profile.art
 	var approved_art := load(APPROVED_ART_PATH) as Texture2D
