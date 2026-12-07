@@ -15,6 +15,7 @@ name: Last Battery 6.9c formation and real native input
       - 'scripts/run_end/**'
       - 'scripts/ui/artifact_art_catalog.gd'
       - 'tests/unit/test_relic_alpha_crop.gd'
+      - 'tests/unit/test_battle_svg_lifetime.gd'
       - 'resources/cards/**'
       - 'resources/encounters/**'
       - 'resources/units/**'
@@ -37,10 +38,10 @@ jobs:
           git rev-parse HEAD > "$dest/revision.txt"
           XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
           if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
-      - name: Relic crop and affected screen regression
+      - name: Relic crop, native decor lifetime and affected screen regression
         run: |
           set -euo pipefail
-          XDG_DATA_HOME=$(mktemp -d) timeout 240s "$GODOT" --headless --path . -s res://addons/gut/gut_cmdln.gd -gconfig= -gtest=res://tests/unit/test_relic_alpha_crop.gd,res://tests/unit/test_wizard_archive_visual_v3.gd,res://tests/unit/test_final_visual_audit_p1.gd,res://tests/unit/test_act1_player_handoffs.gd,res://tests/unit/test_achievement_system_v2.gd -gexit 2>&1 | tee "$RUNNER_TEMP/battery69c/gut.log"
+          XDG_DATA_HOME=$(mktemp -d) timeout 240s "$GODOT" --headless --path . -s res://addons/gut/gut_cmdln.gd -gconfig= -gtest=res://tests/unit/test_battle_svg_lifetime.gd,res://tests/unit/test_battle_result_visual_v2.gd,res://tests/unit/test_relic_alpha_crop.gd,res://tests/unit/test_wizard_archive_visual_v3.gd,res://tests/unit/test_final_visual_audit_p1.gd,res://tests/unit/test_act1_player_handoffs.gd,res://tests/unit/test_achievement_system_v2.gd -gexit 2>&1 | tee "$RUNNER_TEMP/battery69c/gut.log"
       - name: Fixed natural cohorts and exact four-way gate
         run: bash scripts/ci/run_battery_campaign_formation.sh "$RUNNER_TEMP/battery69c"
       - uses: actions/upload-artifact@v4

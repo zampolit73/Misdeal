@@ -12,6 +12,7 @@ name: Last Battery 6.9d late cycle and independent Mage formation
       - 'docs/qa/combat_diversity_69d/inputs.txt'
       - 'scripts/core/**'
       - 'scripts/battle/**'
+      - 'tests/unit/test_battle_svg_lifetime.gd'
       - 'resources/cards/**'
       - 'resources/encounters/**'
       - 'resources/units/**'
@@ -34,6 +35,10 @@ jobs:
           git rev-parse HEAD > "$dest/revision.txt"
           XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
           if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Pinned SVG decor and affected screens
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) timeout 240s "$GODOT" --headless --path . -s res://addons/gut/gut_cmdln.gd -gconfig= -gtest=res://tests/unit/test_battle_svg_lifetime.gd,res://tests/unit/test_battle_result_visual_v2.gd,res://tests/unit/test_relic_alpha_crop.gd -gexit 2>&1 | tee "$RUNNER_TEMP/battery69d/gut.log"
       - name: Natural probe selection and six exact routes
         run: bash scripts/ci/run_battery_campaign_late_cycle.sh "$RUNNER_TEMP/battery69d"
       - uses: actions/upload-artifact@v4

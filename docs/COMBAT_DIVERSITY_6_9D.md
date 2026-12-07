@@ -107,3 +107,41 @@ no aggregate loophole, no altered bolt/melee factors, no weaker coverage.
 Actual native frames/owner review, separate live RNG/save migration, F5 and
 registration gates unchanged. No production mechanics, art, stat, deck,
 save or live registration changes in 6.9d.
+
+## Follow-up: exact remote 6.9b green; 6.9c renderer lifetime repair
+
+Implementation/evidence revision [2b3f6b8](https://github.com/zampolit73/Misdeal/commit/2b3f6b8acfe63493edb127fc4ed291f8de99cf49).
+[6.9d workflow 47917219065](https://github.com/zampolit73/Misdeal/actions/runs/47917219065)
+started on that revision (headless and native pending); subsequent repair
+requires a new revision-specific workflow.
+
+- [6.9b exact rerun 47914360326](https://github.com/zampolit73/Misdeal/actions/runs/47914360326)
+  **GREEN**, 19 matched /0 rejected /5197 checks in remote job log.
+- [6.9c exact rerun 47914360439](https://github.com/zampolit73/Misdeal/actions/runs/47914360439)
+  GUT green; formation red (12 matched /1 rejected /5630 checks).
+  Missing layout 1 Mage remains its original independent coverage gate.
+  The 29203 VII guarded route also reported uninitialized RID / null texture.
+  Native job started, not yet confirmed.
+- Downloaded actual [formation artifact 16104205996](https://github.com/zampolit73/Misdeal/actions/runs/47914360439/artifacts/16104205996),
+  ZIP SHA256 e720fe17c3acf9ae7400033fced1373c819098ba4fd4aa86fad9fb5ffa38b30d.
+  Stack pinpoints battle_ds3_pass.gd:541 `_svg_decor`, dynamic load of imported
+  Gothic plate during a rapid battle scene mount. Pin the exact three existing
+  imported textures at script lifetime; same approved resource paths,
+  tint/position/size/filter/control layering; no new image files.
+- New GUT contract mounts/frees 30 panels, verifies the three textures keep
+  identical instance IDs, original paths, dimensions, UI geometry/tint,
+  mouse-ignoring and idempotence; 8/8 tests, 994 assertions including affected
+  battle-result and relic tests. Initial test used invalid dotted node names;
+  corrected fixture to proper node names, no assertion removed.
+- Rerun whole 29203 four-arm group, no runtime texture errors. All pre-target,
+  preparation, journal, RNG and Table Continue markers exact against remote.
+  Three arms have exact BATTERY_TRIAL markers; resumed arm has one known
+  `resume_leave.save.phase` difference (normal_loot vs empty), corresponding
+  to periodic RunMenu autosave timing before actual Reward Continue. The
+  following gameplay/build/saved state, rewards, RNG, terminal and later
+  deals remain exact under existing verifier. Do **not** call the raw markers
+  bit-identical or silently erase this discrepancy. Review phase checkpoint
+  stability in the separate save migration gate; no criteria relaxed here.
+  [Per-arm archive and rerun hashes, marker ledger](qa/combat_diversity_69d/svg_repair.json).
+  Replacing the whole group in a *copy* of archive restores 13/13/5877,
+  with original coverage still red (not a fresh green remote).

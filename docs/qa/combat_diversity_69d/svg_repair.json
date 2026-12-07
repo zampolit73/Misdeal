@@ -1,0 +1,137 @@
+[
+  {
+    "case": "knight-29203-recruit-7-default.log",
+    "markers": {
+      "BATTERY_TRIAL": {
+        "count": 9,
+        "exact": true
+      },
+      "BATTERY_PREP": {
+        "count": 1,
+        "exact": true
+      },
+      "BATTERY_PREP_JOURNAL": {
+        "count": 1,
+        "exact": true
+      },
+      "BATTERY_REPLAY_PRE": {
+        "count": 1,
+        "exact": true
+      },
+      "BATTERY_RNG_RECEIPT": {
+        "count": 39,
+        "exact": true
+      },
+      "BATTERY_TABLE_RESUME": {
+        "count": 0,
+        "exact": true
+      }
+    },
+    "differences": [],
+    "archived_sha256": "0fabdfbf525ef01d307ccf02f4b54e25e8c33b2b273addf91fe8c5b794aa55da",
+    "rerun_sha256": "d16c8773cc4910f2d23dc1000d0d530da7c3c007ba2d149873e89e06a930c531"
+  },
+  {
+    "case": "knight-29203-recruit-7-guarded-resumed.log",
+    "markers": {
+      "BATTERY_TRIAL": {
+        "count": 9,
+        "exact": false
+      },
+      "BATTERY_PREP": {
+        "count": 1,
+        "exact": true
+      },
+      "BATTERY_PREP_JOURNAL": {
+        "count": 1,
+        "exact": true
+      },
+      "BATTERY_REPLAY_PRE": {
+        "count": 1,
+        "exact": true
+      },
+      "BATTERY_RNG_RECEIPT": {
+        "count": 39,
+        "exact": true
+      },
+      "BATTERY_TABLE_RESUME": {
+        "count": 2,
+        "exact": true
+      }
+    },
+    "differences": [
+      {
+        "kind": "resume_leave",
+        "field": "save.phase",
+        "archived": "normal_loot",
+        "rerun": ""
+      }
+    ],
+    "archived_sha256": "1d2ca505ea00dc96a240f6d02e8b679b38c406b5648c40b62ba90998dfe4acca",
+    "rerun_sha256": "b54ae268e3b0f084d7ec67a252e60e2e4d8c501d1b513363c68c450259260970"
+  },
+  {
+    "case": "knight-29203-recruit-7-guarded.log",
+    "markers": {
+      "BATTERY_TRIAL": {
+        "count": 9,
+        "exact": true
+      },
+      "BATTERY_PREP": {
+        "count": 1,
+        "exact": true
+      },
+      "BATTERY_PREP_JOURNAL": {
+        "count": 1,
+        "exact": true
+      },
+      "BATTERY_REPLAY_PRE": {
+        "count": 1,
+        "exact": true
+      },
+      "BATTERY_RNG_RECEIPT": {
+        "count": 39,
+        "exact": true
+      },
+      "BATTERY_TABLE_RESUME": {
+        "count": 0,
+        "exact": true
+      }
+    },
+    "differences": [],
+    "archived_sha256": "38e5a5306f506a51e8746ac626dae46107b53b6d6adc464277e4b2c328a6a26f",
+    "rerun_sha256": "6cd3027c0f3d9c58c7ec4721ac63c68b422e5b6f52a5faf0bdf65e5ca7cad3b5"
+  },
+  {
+    "case": "knight-29203-recruit-7-spread.log",
+    "markers": {
+      "BATTERY_TRIAL": {
+        "count": 9,
+        "exact": true
+      },
+      "BATTERY_PREP": {
+        "count": 1,
+        "exact": true
+      },
+      "BATTERY_PREP_JOURNAL": {
+        "count": 1,
+        "exact": true
+      },
+      "BATTERY_REPLAY_PRE": {
+        "count": 1,
+        "exact": true
+      },
+      "BATTERY_RNG_RECEIPT": {
+        "count": 39,
+        "exact": true
+      },
+      "BATTERY_TABLE_RESUME": {
+        "count": 0,
+        "exact": true
+      }
+    },
+    "differences": [],
+    "archived_sha256": "10eaea7987274d08a063ee3a3c51857bc4ac7dd22aa5d575cb4c36d0e85e57aa",
+    "rerun_sha256": "8c3749f7bf15488f1bdfc0e3f4a8ab79089b0f30c5969bb8b13e125e77da0b4c"
+  }
+]
