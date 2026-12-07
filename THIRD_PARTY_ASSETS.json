@@ -2849,6 +2849,24 @@
         "assets/source_archive/combat_diversity_kennels_handler/export.json": "986b40cd978778730bd31dc58a695f06412eda19f48bb3355e65d17f7158bbd7",
         "assets/pixel/units/qa_combat_diversity_kennels/handler_b.webp.b64": "e2cd1010f0110d7886c0e18a1a90b75b5f01f60f30c447a4b512967b15375949"
       }
+    },
+    {
+      "id": "combat-diversity-38-armory-role-concepts",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation",
+      "revision": "2026-12-07 Combat Diversity 3.8 original A/B/C hollow armor, armorer and watchman concept comparison",
+      "obtained_on": "2026-12-07",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/combat_diversity_armory_roles/README.md",
+      "rights_review": "Original generated concept source, exact internal reference identities, prompt and pixel-exact master recorded. No external intake; development provenance only, no runtime integration, owner selection or independent commercial release clearance.",
+      "files": {
+        "assets/source_archive/combat_diversity_armory_roles/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/combat_diversity_armory_roles/abc_concepts.webp": "632edad08ea342c15b5b37afd06957abfdd00a36e52533651a2acf98d4fde1bb",
+        "assets/source_archive/combat_diversity_armory_roles/prompt.txt": "c13c5710e76ac5754e38d9201d7e5c9e588d2a91ccf4f240aed563505dd51b68"
+      }
     }
   ],
   "release": {

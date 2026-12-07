@@ -1,3 +1,7 @@
+## Cursed Armory role concepts A/B/C · Combat Diversity 3.8 (7 December 2026)
+
+Nine original project-generated role concepts in a 1254×1254 RGB comparison, lossless pixel-identical master and exact prompt; no Godot import. [Source receipt](../assets/source_archive/combat_diversity_armory_roles/README.md), registry `combat-diversity-38-armory-role-concepts`. Hollow armor, armorer, watchman; B recommended, no owner selection, atlas, runtime binding or rights clearance. [Review and next gate](COMBAT_DIVERSITY_3_8.md).
+
 ## Guard Kennels handler B · Combat Diversity 3.3 (7 December 2026)
 
 25 original full-body poses and source-only 1374×1145 master; exact alpha-aware whole-weapon crop and 576×480 lossless atlas. [Source/packing receipt](../assets/source_archive/combat_diversity_kennels_handler/README.md); registry `combat-diversity-33-kennels-handler-candidate`. F6 isolated gallery, no live role or battle binding, owner and native review open.
