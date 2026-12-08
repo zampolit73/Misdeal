@@ -1,0 +1,142 @@
+[
+  {
+    "case": "29011-7",
+    "source": "16128167464/probes/wounded/knight-29011-baseline-7.log",
+    "source_sha256": "ad35a10053b1c5c3e140dd01992bbaf0557f4e7b23c965ae6954f5119666683c",
+    "retry_sha256": "80e44473ea43ebe6d718c4825badaf10eab227e1469e9c1bd9478673c5e6db63",
+    "marker_equality": {
+      "BATTERY_PROBE": {
+        "source_count": 1,
+        "retry_count": 1,
+        "equal": true
+      },
+      "BATTERY_TRIAL": {
+        "source_count": 1,
+        "retry_count": 1,
+        "equal": true
+      },
+      "BATTERY_RNG_RECEIPT": {
+        "source_count": 25,
+        "retry_count": 25,
+        "equal": true
+      },
+      "BATTERY_REPLAY_PRE": {
+        "source_count": 1,
+        "retry_count": 1,
+        "equal": true
+      },
+      "BATTERY_COUNTERPART": {
+        "source_count": 0,
+        "retry_count": 0,
+        "equal": true
+      }
+    },
+    "unexpected_errors": []
+  },
+  {
+    "case": "29010-6",
+    "source": "16128167464/probes/wounded/knight-29010-baseline-6.log",
+    "source_sha256": "12e39c06cc7b234bc5d0f0ef74bb4ea19164e43d4eb5aaeedbe0c88bb1da7280",
+    "retry_sha256": "8f1b00b2305d6e78c593bf20adc7ee7bdd8aa388b283903d02d7ebeb3644cc6a",
+    "marker_equality": {
+      "BATTERY_PROBE": {
+        "source_count": 1,
+        "retry_count": 1,
+        "equal": true
+      },
+      "BATTERY_TRIAL": {
+        "source_count": 1,
+        "retry_count": 1,
+        "equal": true
+      },
+      "BATTERY_RNG_RECEIPT": {
+        "source_count": 22,
+        "retry_count": 22,
+        "equal": true
+      },
+      "BATTERY_REPLAY_PRE": {
+        "source_count": 1,
+        "retry_count": 1,
+        "equal": true
+      },
+      "BATTERY_COUNTERPART": {
+        "source_count": 0,
+        "retry_count": 0,
+        "equal": true
+      }
+    },
+    "unexpected_errors": []
+  },
+  {
+    "case": "29228-7",
+    "source": "16128870802/probes/holdout/mage-29228-baseline-7.log",
+    "source_sha256": "eaca7a2663eae1cbfe7e4b71bcf1d7c93968f3ef6f2360e511c596a8af3b4933",
+    "retry_sha256": "95ff52fc4f58703c385a89b0cec248d030a43c09a10f5b53220a6bbc999cbdf0",
+    "marker_equality": {
+      "BATTERY_PROBE": {
+        "source_count": 1,
+        "retry_count": 1,
+        "equal": true
+      },
+      "BATTERY_TRIAL": {
+        "source_count": 1,
+        "retry_count": 1,
+        "equal": true
+      },
+      "BATTERY_RNG_RECEIPT": {
+        "source_count": 26,
+        "retry_count": 26,
+        "equal": true
+      },
+      "BATTERY_REPLAY_PRE": {
+        "source_count": 1,
+        "retry_count": 1,
+        "equal": true
+      },
+      "BATTERY_COUNTERPART": {
+        "source_count": 0,
+        "retry_count": 0,
+        "equal": true
+      }
+    },
+    "unexpected_errors": [],
+    "excluded_first_retry": {
+      "sha256": "acf7a995925c65cd3c7b9998691d2ec173a8f7cbd31b95ea3f2b8b2162bfc93e",
+      "reason": "formation driver emitted an additional disabled counterpart marker; actual natural driver is guarded_run; not an exact raw-input rerun"
+    }
+  },
+  {
+    "case": "29503-6",
+    "source": "16128481513/holdout/probes/holdout/knight-29503-recruit-6.log",
+    "source_sha256": "92a0b17ae79e2f52fb0a2beff547ce12485b4dfafa3d0456b778e4018ee5243d",
+    "retry_sha256": "9cd69a578513e33b1b99b20eaf8f7adbbfde756e0d3bc21bc19e2402d2bf3248",
+    "marker_equality": {
+      "BATTERY_PROBE": {
+        "source_count": 1,
+        "retry_count": 1,
+        "equal": true
+      },
+      "BATTERY_TRIAL": {
+        "source_count": 1,
+        "retry_count": 1,
+        "equal": true
+      },
+      "BATTERY_RNG_RECEIPT": {
+        "source_count": 23,
+        "retry_count": 23,
+        "equal": true
+      },
+      "BATTERY_REPLAY_PRE": {
+        "source_count": 1,
+        "retry_count": 1,
+        "equal": true
+      },
+      "BATTERY_COUNTERPART": {
+        "source_count": 1,
+        "retry_count": 1,
+        "equal": true
+      }
+    },
+    "unexpected_errors": []
+  }
+]

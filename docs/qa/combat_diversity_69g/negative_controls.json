@@ -1,0 +1,22 @@
+{
+  "source_case": "knight-29402-recruit-7",
+  "source_sha256": "3a82e41bcf70a10faa271876bca2c2cf1057fae26e7edd705608c9332d0abdb6",
+  "negative_controls": [
+    {
+      "mutation": "wrong_rear_priority",
+      "rejected": "actual mounted guarded state/plan"
+    },
+    {
+      "mutation": "wrong_stage_label",
+      "rejected": "actual first guard order"
+    },
+    {
+      "mutation": "missing_nonterminal_kill",
+      "rejected": "outgoing kill/event journal mismatch"
+    },
+    {
+      "mutation": "fake_terminal_kill",
+      "rejected": "outgoing kill/event journal mismatch"
+    }
+  ]
+}
