@@ -20,6 +20,9 @@ func _rear_hold_seconds() -> int:
 func _guard_priority(_actor: BattleUnit) -> String:
 	return "nearest"
 
+func _guard_assault_priority(_actor: BattleUnit) -> String:
+	return "nearest"
+
 # A QA-only hook: the original placement solver remains authoritative.
 func _adjust_guard_points(_humans: Array[BattleUnit], _points: Dictionary) -> bool:
 	return true
@@ -90,7 +93,7 @@ func _prepare(b: Node) -> bool:
 				return false
 			for actor in humans:
 				actor.position=points[actor.visual_role]
-				c.plans[actor.visual_role].orders.assign([PRESETS.step("defense",_guard_priority(actor),"time",_front_hold_seconds() if actor==knight else _rear_hold_seconds()),PRESETS.step("assault")])
+				c.plans[actor.visual_role].orders.assign([PRESETS.step("defense",_guard_priority(actor),"time",_front_hold_seconds() if actor==knight else _rear_hold_seconds()),PRESETS.step("assault",_guard_assault_priority(actor))])
 		else:
 			branch="spacing"
 			# Exactly the audited 6.8 spread, never promote a fragile actor

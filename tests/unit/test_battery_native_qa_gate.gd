@@ -23,3 +23,18 @@ func test_headless_contract_unchanged() -> void:
 	assert_true(GATE._qa_battery_environment_allowed(true,PROFILE,"headless",PackedStringArray(),""))
 	assert_false(GATE._qa_battery_environment_allowed(true,"/home/player","headless",PackedStringArray(),"1"))
 	assert_false(GATE._qa_battery_environment_allowed(false,PROFILE,"headless",PackedStringArray(),"1"))
+
+func test_pending_native_reward_button_cannot_be_replaced_by_next_option() -> void:
+	var driver: GDScript=load(DRIVER)
+	var first:=Button.new()
+	var second:=Button.new()
+	add_child_autofree(first)
+	add_child_autofree(second)
+	assert_true(driver.pointer_owner_available(first,second),"available first option retains physical pointer ownership")
+	assert_false(driver.pointer_owner_available(first,first),"owner can finish its own wait")
+	first.disabled=true
+	assert_false(driver.pointer_owner_available(first,second),"disabled owner cannot starve next choice")
+	first.disabled=false
+	first.hide()
+	assert_false(driver.pointer_owner_available(first,second),"hidden owner cannot starve next choice")
+	assert_false(driver.pointer_owner_available(null,second),"freed owner cannot starve next choice")

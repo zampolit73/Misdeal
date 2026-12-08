@@ -5,6 +5,9 @@ var ordinary_hits: Array[Dictionary]=[]
 var received_hits: Array[Dictionary]=[]
 var outgoing_hits: Array[Dictionary]=[]
 
+func _tracks_outgoing() -> bool:
+	return preparation in ["guarded_depth40","guarded_finish"]
+
 func _prepare(b: Node) -> bool:
 	if not super._prepare(b):
 		return false
@@ -17,7 +20,7 @@ func _prepare(b: Node) -> bool:
 			actor.diagnostic_damage.connect(_observe_ordinary)
 		elif actor.visual_role!="jack":
 			actor.damage_received.connect(_observe_received)
-			if preparation in ["guarded_depth40","guarded_finish"]:
+			if _tracks_outgoing():
 				actor.diagnostic_damage.connect(_observe_outgoing)
 	return true
 
@@ -39,5 +42,5 @@ func _log(kind: String,fields: Dictionary={}) -> void:
 	super._log(kind,fields)
 	if kind=="battle_result" and is_instance_valid(current_scene) and current_scene.get_instance_id()==observed_instance:
 		print("BATTERY_FRONT_PRESSURE "+JSON.stringify({"attempt":prepared_attempts,"mode":preparation,"ordinary":ordinary_hits,"received":received_hits}))
-		if preparation in ["guarded_depth40","guarded_finish"]:
+		if _tracks_outgoing():
 			print("BATTERY_FINISH_ATTACKS "+JSON.stringify({"attempt":prepared_attempts,"mode":preparation,"outgoing":outgoing_hits}))

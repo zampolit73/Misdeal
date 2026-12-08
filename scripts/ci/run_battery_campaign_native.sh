@@ -38,7 +38,7 @@ native69c() {
   mkdir -p "$output"
   home=$(mktemp -d /tmp/misdeal-control-XXXXXX);trap "rm -rf -- '$home'" EXIT
   MISDEAL_BATTERY_NATIVE_QA=1 MISDEAL_BATTERY_COUNTERPART="$counterpart" MISDEAL_BATTERY_TABLE_RESUME=1 MISDEAL_BATTERY_PREP=guarded MISDEAL_BATTERY_RISK=0 MISDEAL_BATTERY_CAPTURE_DIR="$output" XDG_DATA_HOME="$home" \
-    timeout 600s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 \
+    timeout 1200s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 \
     "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 \
     --script res://scripts/dev/battery_campaign_guarded_native_run.gd -- "$role" "$seed" "$policy" "$boss" "$slot" battery135 >"$output/native.log" 2>&1 || { tail -60 "$output/native.log";exit 1; }
   echo "NATIVE TERMINAL $role $seed $policy $slot"

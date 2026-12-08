@@ -49,7 +49,7 @@ def held_cases(directory):
     return selected,evidence
 
 
-def guarded_receipt(path,tr,risk,target,mode="guarded",rear_hold=4,front_hold=2,rear_priority="nearest"):
+def guarded_receipt(path,tr,risk,target,mode="guarded",rear_hold=4,front_hold=2,rear_priority="nearest",rear_assault_priority="nearest"):
     p=replay.markers(path,"BATTERY_PREP")
     journals=replay.markers(path,"BATTERY_PREP_JOURNAL")
     starts=[r for r in rows(tr,"battle_start") if not r["details"]["wave"]]
@@ -87,13 +87,14 @@ def guarded_receipt(path,tr,risk,target,mode="guarded",rear_hold=4,front_hold=2,
         for x in humans:
             role=x["role"];hold=(front_hold if role=="knight" else rear_hold) if branch=="healthy_guard" else 4
             priority=rear_priority if branch=="healthy_guard" and role in ("mage","ranger") else "nearest"
-            expected=[assault] if branch=="solo" else [dict(assault,tactic="defense",limit=hold,priority=priority),assault]
+            second=rear_assault_priority if branch=="healthy_guard" and role in ("mage","ranger") else "nearest"
+            expected=[assault] if branch=="solo" else [dict(assault,tactic="defense",limit=hold,priority=priority),dict(assault,priority=second)]
             check(r["plans"][role]==expected,"wrong guard order")
             h=j["history"][role]
             check(h and h[0]["kind"]=="start" and h[0]["stage"]==1 and h[0]["order"]==("Натиск / Ближайший" if branch=="solo" else "Оборона / "+("Меньше HP" if priority=="weakest" else "Ближайший")),"actual first guard order")
             for e in h:
                 if e["kind"]=="start" and e["stage"]==2:
-                    check(branch!="solo" and e["time"]>=hold-.018 and e["order"]=="Натиск / Ближайший","guard stage timing")
+                    check(branch!="solo" and e["time"]>=hold-.018 and e["order"]=="Натиск / "+("Меньше HP" if second=="weakest" else "Ближайший"),"guard stage timing")
         r["journal"]=j["history"]
     return p
 

@@ -1,0 +1,5887 @@
+{
+  "verdict": "REJECTED",
+  "scope": "diagnostic pilot only; full 66 + fresh held selection required, never auto-promote",
+  "metrics": {
+    "n": 5,
+    "default": {
+      "wins": 5,
+      "downs": 5,
+      "mean_loss_pct": 48.847,
+      "contacts": 20
+    },
+    "spread": {
+      "wins": 5,
+      "downs": 6,
+      "mean_loss_pct": 62.618,
+      "contacts": 32
+    },
+    "guarded": {
+      "wins": 5,
+      "downs": 4,
+      "mean_loss_pct": 57.175,
+      "contacts": 20
+    },
+    "guarded_front4": {
+      "wins": 5,
+      "downs": 3,
+      "mean_loss_pct": 50.885,
+      "contacts": 21
+    },
+    "guarded_depth40": {
+      "wins": 5,
+      "downs": 3,
+      "mean_loss_pct": 48.254,
+      "contacts": 21
+    },
+    "guarded_finish": {
+      "wins": 5,
+      "downs": 3,
+      "mean_loss_pct": 48.254,
+      "contacts": 21
+    },
+    "guarded_late_finish": {
+      "wins": 5,
+      "downs": 2,
+      "mean_loss_pct": 46.299,
+      "contacts": 14
+    }
+  },
+  "errors": [],
+  "risks": [
+    {
+      "case": "knight-29402-recruit-7",
+      "baseline": "default",
+      "new_downs": [
+        "knight"
+      ],
+      "win": true
+    },
+    {
+      "case": "knight-29706-recruit-7",
+      "baseline": "default",
+      "new_downs": [
+        "knight"
+      ],
+      "win": true
+    }
+  ],
+  "nonfatal_regressions": [
+    {
+      "case": "knight-29706-recruit-7",
+      "baseline": "guarded_front4",
+      "delta_pp": 10.839
+    },
+    {
+      "case": "knight-29602-recruit-7",
+      "baseline": "default",
+      "delta_pp": 13.554
+    }
+  ],
+  "checks": 4683,
+  "blind_selected": [
+    [
+      "knight",
+      "29805",
+      "recruit",
+      "assault",
+      "6"
+    ],
+    [
+      "knight",
+      "29808",
+      "recruit",
+      "assault",
+      "7"
+    ],
+    [
+      "knight",
+      "29811",
+      "recruit",
+      "assault",
+      "6"
+    ],
+    [
+      "knight",
+      "29822",
+      "recruit",
+      "assault",
+      "7"
+    ],
+    [
+      "knight",
+      "29823",
+      "recruit",
+      "assault",
+      "6"
+    ],
+    [
+      "knight",
+      "29824",
+      "recruit",
+      "assault",
+      "7"
+    ],
+    [
+      "knight",
+      "29832",
+      "recruit",
+      "assault",
+      "7"
+    ],
+    [
+      "knight",
+      "29850",
+      "recruit",
+      "assault",
+      "7"
+    ],
+    [
+      "knight",
+      "29856",
+      "recruit",
+      "assault",
+      "7"
+    ]
+  ],
+  "terminal_routes": 40,
+  "continue_pairs": 5,
+  "gameplay_rng_receipts_per_arm": 232,
+  "fresh_probes": 65,
+  "negative_controls": [
+    {
+      "case": "wrong_second_priority",
+      "rejected": true,
+      "reason": "actual mounted guarded state/plan"
+    },
+    {
+      "case": "wrong_position",
+      "rejected": true,
+      "reason": "guarded coordinates not mounted"
+    },
+    {
+      "case": "resumed_rng",
+      "rejected": true,
+      "reason": "paired target offer/actors/draw states differ"
+    },
+    {
+      "case": "blank_reward_phase",
+      "rejected": true,
+      "reason": "new phase changed on Continue"
+    }
+  ],
+  "full_results_sha256": "a5fdadc3dd0c7559bcb73734e83dc0d8db033afa7486dc31f63476e9b7bf407e",
+  "records": [
+    {
+      "case": "knight-29402-recruit-7",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "target": "threadbare_theatre",
+      "initial": [
+        {
+          "clamped": true,
+          "editable": true,
+          "hp": 149.5,
+          "max_hp": 196.0,
+          "overlap": false,
+          "point": [
+            185.0,
+            334.399993896484
+          ],
+          "radius": 22.0,
+          "regions": [
+            [
+              140.0,
+              304.0,
+              395.0,
+              124.0
+            ]
+          ],
+          "role": "knight"
+        },
+        {
+          "clamped": true,
+          "editable": true,
+          "hp": 90.0,
+          "max_hp": 90.0,
+          "overlap": false,
+          "point": [
+            335.0,
+            365.0
+          ],
+          "radius": 22.0,
+          "regions": [
+            [
+              140.0,
+              304.0,
+              395.0,
+              124.0
+            ]
+          ],
+          "role": "ranger"
+        },
+        {
+          "clamped": true,
+          "editable": true,
+          "hp": 78.0,
+          "max_hp": 78.0,
+          "overlap": false,
+          "point": [
+            490.0,
+            397.399993896484
+          ],
+          "radius": 22.0,
+          "regions": [
+            [
+              140.0,
+              304.0,
+              395.0,
+              124.0
+            ]
+          ],
+          "role": "mage"
+        }
+      ],
+      "formation": 1,
+      "rng_receipts": 54,
+      "rng_sha256": "1e613df571050bc23663090fa2baa460f7e807d5a8abb3a69de47acad612745b",
+      "probe_sha256": "f39474d710795c1570f3c3deff3a5ae33c6d7483655f407b6543a8b0cd9fcb42",
+      "arms": {
+        "default": {
+          "raw_sha256": "02d982e785a58e4bfa288df581919f240e5583404956d9ce1a3f6d09ef44b459",
+          "loss_pct": 57.76377952755905,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": true,
+              "hp": 73.8,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 60.3,
+              "role": "ranger"
+            },
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 149.5,
+            "mage": 78.0,
+            "ranger": 90.0
+          },
+          "seconds": 13.2166666666669,
+          "contacts": 5,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                185.0,
+                334.399993896484
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                335.0,
+                365.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                490.0,
+                397.399993896484
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "fba14488a4486c0840e8bf7c98857733b2b430831e66cd7b6223965a422580d5",
+          "legacy_shutdown_errors": [
+            "ERROR: 6 resources still in use at exit (run with --verbose for details)."
+          ],
+          "historical": {
+            "raw_sha256": "e9676980a33b40eb98bb6edc3f7d5786ce6398e65b49628a3b66eb8dd7d15463",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          }
+        },
+        "spread": {
+          "raw_sha256": "8431f7108d2af7c3aa39d26b8ee2e2ace799426319a99af2d2f77e042a98c639",
+          "loss_pct": 76.18897637795276,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 42.15,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 33.45,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 149.5,
+            "mage": 78.0,
+            "ranger": 90.0
+          },
+          "seconds": 15.5833333333337,
+          "contacts": 7,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                447.0,
+                327.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                382.0,
+                405.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "693ea4c1814980309fb573fdaa04859772db4dc6732f317dcc8aee34dbbb1b36",
+          "legacy_shutdown_errors": [],
+          "historical": {
+            "raw_sha256": "ef79b4122869f2db44d4713bbf683d8ace7da37f72d15e62b81aa4dc42bebb36",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          }
+        },
+        "guarded": {
+          "raw_sha256": "1c433361d9c26c93094c8551c1fbaf95ff721ffd7ae26754fb680fdbffad3bb9",
+          "loss_pct": 57.48031496062992,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 57.0,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 78.0,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 149.5,
+            "mage": 78.0,
+            "ranger": 90.0
+          },
+          "seconds": 11.4333333333335,
+          "contacts": 2,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                447.0,
+                327.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                382.0,
+                327.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "b6d8e6e16118628449625240020ac477a28c12dffe7f0eda518f9ed96a1f3d34",
+          "legacy_shutdown_errors": [],
+          "historical": {
+            "raw_sha256": "f671ad843f2f1afa056fe5b078cded2465f3431265b4892f5f7fb7c2b3989a1e",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          }
+        },
+        "guarded_front4": {
+          "raw_sha256": "1812953511c93d6d065fa17dc6b9348299a5aa1bebf8a0c9eed2cbed4a1bd87a",
+          "loss_pct": 56.44094488188976,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 75.15,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 63.15,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 149.5,
+            "mage": 78.0,
+            "ranger": 90.0
+          },
+          "seconds": 13.9166666666669,
+          "contacts": 5,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                447.0,
+                327.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                382.0,
+                327.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "83413a0d175869eb9288fe37f90ca0aa38cc49304ab1aaf17434ca19c66bc0be",
+          "legacy_shutdown_errors": [],
+          "historical": {
+            "raw_sha256": "997582462208a0ff3a03ec93555bb199a40fdfacf51db08d7ec13b3d57b0f4a9",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          }
+        },
+        "guarded_depth40": {
+          "raw_sha256": "cb33edf509119da1bdb542500465390943ef1fe521dd6aae3429774ab1075adf",
+          "loss_pct": 56.44094488188976,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 75.15,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 63.15,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 149.5,
+            "mage": 78.0,
+            "ranger": 90.0
+          },
+          "seconds": 13.3333333333336,
+          "contacts": 5,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                472.0,
+                327.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                407.0,
+                327.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "a453711a027f80bb257885059ade2dd97b9024d566372e5d620da631581b0c5b",
+          "legacy_shutdown_errors": [
+            "ERROR: 6 resources still in use at exit (run with --verbose for details)."
+          ],
+          "historical": {
+            "raw_sha256": "6620a7c150dee36ec1049d39519b9027d2b104593cb785c99316e2603adf99fa",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          },
+          "pressure": [
+            {
+              "knight": {
+                "ordinary": 104.95,
+                "bolt": 44.55,
+                "received": 149.5,
+                "end": 0.0
+              },
+              "mage": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 63.15
+              },
+              "ranger": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 75.15
+              }
+            }
+          ],
+          "outgoing_sha256": "878652847c9b6ec085220f4510c91b47810574283eeb5d14ddc38d896cb745d5",
+          "second_stage_rear_hits": [
+            {
+              "hp_after": 77.4,
+              "killed": false,
+              "loss": 27.6,
+              "role": "mage",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.29999999999999
+            },
+            {
+              "hp_after": 61.8,
+              "killed": false,
+              "loss": 15.6,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.84999999999999
+            },
+            {
+              "hp_after": 16.62,
+              "killed": false,
+              "loss": 15.6,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 5.71666666666665
+            },
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 16.62,
+              "role": "mage",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 5.79999999999998
+            },
+            {
+              "hp_after": 59.4,
+              "killed": false,
+              "loss": 15.6,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 11.7166666666668
+            },
+            {
+              "hp_after": 14.22,
+              "killed": false,
+              "loss": 15.6,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 12.5666666666669
+            },
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 14.22,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 13.3333333333336
+            }
+          ]
+        },
+        "guarded_finish": {
+          "raw_sha256": "e463365d8c1ff781c37528aa78ddf13c30c1b1c408e8e44ddd46fd9ed32f3f2e",
+          "loss_pct": 56.44094488188976,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 75.15,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 63.15,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 149.5,
+            "mage": 78.0,
+            "ranger": 90.0
+          },
+          "seconds": 13.3333333333336,
+          "contacts": 5,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                472.0,
+                327.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                407.0,
+                327.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "3fd2e0a3c9bfbf995ee38d3a51f78501406f5e64a7febff44fa478defcb21948",
+          "legacy_shutdown_errors": [],
+          "historical": {
+            "raw_sha256": "3a82e41bcf70a10faa271876bca2c2cf1057fae26e7edd705608c9332d0abdb6",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          },
+          "pressure": [
+            {
+              "knight": {
+                "ordinary": 104.95,
+                "bolt": 44.55,
+                "received": 149.5,
+                "end": 0.0
+              },
+              "mage": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 63.15
+              },
+              "ranger": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 75.15
+              }
+            }
+          ],
+          "outgoing_sha256": "dffb25575d4b3c94744bccae7315eb7d3f3cc0872421e8c593e052c6d509cfe3",
+          "second_stage_rear_hits": [
+            {
+              "hp_after": 77.4,
+              "killed": false,
+              "loss": 27.6,
+              "role": "mage",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.29999999999999
+            },
+            {
+              "hp_after": 61.8,
+              "killed": false,
+              "loss": 15.6,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.84999999999999
+            },
+            {
+              "hp_after": 16.62,
+              "killed": false,
+              "loss": 15.6,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 5.71666666666665
+            },
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 16.62,
+              "role": "mage",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 5.79999999999998
+            },
+            {
+              "hp_after": 59.4,
+              "killed": false,
+              "loss": 15.6,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 11.7166666666668
+            },
+            {
+              "hp_after": 14.22,
+              "killed": false,
+              "loss": 15.6,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 12.5666666666669
+            },
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 14.22,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 13.3333333333336
+            }
+          ]
+        },
+        "guarded_late_finish": {
+          "raw_sha256": "a7bbd04b25bfeecc067118fb4663c4a18d8b086b07f043f67e93f3de81642bbc",
+          "loss_pct": 51.76377952755905,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 75.15,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 78.0,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 149.5,
+            "mage": 78.0,
+            "ranger": 90.0
+          },
+          "seconds": 9.1666666666667,
+          "contacts": 2,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                472.0,
+                327.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                407.0,
+                327.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "0b7bd73160adf2a7ca7a97de41f6b0c79c171f112d2c60ade329dcf686fab6b5",
+          "legacy_shutdown_errors": [
+            "ERROR: 6 resources still in use at exit (run with --verbose for details)."
+          ],
+          "pressure": [
+            {
+              "knight": {
+                "ordinary": 134.65,
+                "bolt": 14.85,
+                "received": 149.5,
+                "end": 0.0
+              },
+              "mage": {
+                "ordinary": 0,
+                "bolt": 0,
+                "received": 0,
+                "end": 78.0
+              },
+              "ranger": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 75.15
+              }
+            }
+          ],
+          "outgoing_sha256": "65f59ec7500305efeb8b55efe9673b53ccfbbeccd51ebdede43cd39b5f88bc23",
+          "second_stage_rear_hits": [
+            {
+              "hp_after": 59.4,
+              "killed": false,
+              "loss": 15.6,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 6.41666666666665
+            },
+            {
+              "hp_after": 43.8,
+              "killed": false,
+              "loss": 15.6,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 7.31666666666665
+            },
+            {
+              "hp_after": 16.2,
+              "killed": false,
+              "loss": 27.6,
+              "role": "mage",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 7.61666666666664
+            },
+            {
+              "hp_after": 0.6,
+              "killed": false,
+              "loss": 15.6,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 8.23333333333332
+            },
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 0.6,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 9.08333333333336
+            },
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 16.26,
+              "role": "mage",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 9.1666666666667
+            }
+          ]
+        },
+        "guarded_late_finish-resumed": {
+          "raw_sha256": "b3f6649d4701cec7ed670ec91c7846ad3ab7f3ca5779f676d0cb546897ae5e6b",
+          "loss_pct": 51.76377952755905,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 75.15,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 78.0,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 149.5,
+            "mage": 78.0,
+            "ranger": 90.0
+          },
+          "seconds": 9.1666666666667,
+          "contacts": 2,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                472.0,
+                327.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                407.0,
+                327.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "0b7bd73160adf2a7ca7a97de41f6b0c79c171f112d2c60ade329dcf686fab6b5",
+          "legacy_shutdown_errors": []
+        }
+      }
+    },
+    {
+      "case": "knight-29419-recruit-6",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "target": "threadbare_theatre",
+      "initial": [
+        {
+          "clamped": true,
+          "editable": true,
+          "hp": 124.0,
+          "max_hp": 124.0,
+          "overlap": false,
+          "point": [
+            185.0,
+            334.399993896484
+          ],
+          "radius": 22.0,
+          "regions": [
+            [
+              140.0,
+              304.0,
+              395.0,
+              124.0
+            ]
+          ],
+          "role": "knight"
+        },
+        {
+          "clamped": true,
+          "editable": true,
+          "hp": 106.83,
+          "max_hp": 108.0,
+          "overlap": false,
+          "point": [
+            335.0,
+            365.0
+          ],
+          "radius": 22.0,
+          "regions": [
+            [
+              140.0,
+              304.0,
+              395.0,
+              124.0
+            ]
+          ],
+          "role": "ranger"
+        },
+        {
+          "clamped": true,
+          "editable": true,
+          "hp": 96.0,
+          "max_hp": 96.0,
+          "overlap": false,
+          "point": [
+            490.0,
+            397.399993896484
+          ],
+          "radius": 22.0,
+          "regions": [
+            [
+              140.0,
+              304.0,
+              395.0,
+              124.0
+            ]
+          ],
+          "role": "mage"
+        }
+      ],
+      "formation": 0,
+      "rng_receipts": 39,
+      "rng_sha256": "5268230f7a12965bf860d25f3969e701ef7d3c4113c04c8ec0ba21ed7e924f27",
+      "probe_sha256": "4cd7341df18b213a4a22ec8bd0f161a694e6bcdea73305ba770a2ea6ab45bd26",
+      "arms": {
+        "default": {
+          "raw_sha256": "0d7b4911594338dd28bfc92784127d0e86e74dc52f14c01bea01d7e345d41e79",
+          "loss_pct": 43.00400819998164,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": true,
+              "hp": 109.15,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 77.13,
+              "role": "ranger"
+            },
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 124.0,
+            "mage": 96.0,
+            "ranger": 106.83
+          },
+          "seconds": 11.3000000000001,
+          "contacts": 4,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                185.0,
+                334.399993896484
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                335.0,
+                365.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                490.0,
+                397.399993896484
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "be5b252fdb29196b367c59273883b56b1026e1e4c48896f5fb0dbf78d9dcfb89",
+          "legacy_shutdown_errors": [],
+          "historical": {
+            "raw_sha256": "edc56cc53390bf43c05801824e736d11742714e2d153237860f40acf6777f918",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          }
+        },
+        "spread": {
+          "raw_sha256": "1c03664d2bda87488eb3d0d8812fe584e13d47274f3cb4b6a69fd2bb873bca76",
+          "loss_pct": 59.48046384970779,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 80.98,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 51.45,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 124.0,
+            "mage": 96.0,
+            "ranger": 106.83
+          },
+          "seconds": 12.9000000000002,
+          "contacts": 7,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                327.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                447.0,
+                405.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                382.0,
+                327.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "9efc482f73c3263e23d60aeed643cae3326a0f4f6916268b8e1de68ac4970222",
+          "legacy_shutdown_errors": [],
+          "historical": {
+            "raw_sha256": "f065e247b93eed66ace1928c294de8930ce3b5c0c662c2c8038e91be37866976",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          }
+        },
+        "guarded": {
+          "raw_sha256": "84bac80327a6b863fe61c690c20d7b24ef198c0ac9cbb9273d3b9231eee4e03d",
+          "loss_pct": 53.75883486828015,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 69.98,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 81.15,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 124.0,
+            "mage": 96.0,
+            "ranger": 106.83
+          },
+          "seconds": 14.2000000000003,
+          "contacts": 4,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                327.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                447.0,
+                405.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                382.0,
+                405.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "a9fa1aa09c0a9e61692a5af641aabb10fdd8767efb9ae3bedcb1c4222c70101b",
+          "legacy_shutdown_errors": [],
+          "historical": {
+            "raw_sha256": "80299835f361eaf3235ba66a6329a632efda27d9b85c95bae15be2f4a5040dd5",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          }
+        },
+        "guarded_front4": {
+          "raw_sha256": "b8a53dddb0bddbdd478f64f38a78308ba7a1fc598c9fd1203831200a87f85489",
+          "loss_pct": 53.75883486828015,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 69.98,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 81.15,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 124.0,
+            "mage": 96.0,
+            "ranger": 106.83
+          },
+          "seconds": 14.0166666666669,
+          "contacts": 4,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                327.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                447.0,
+                405.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                382.0,
+                405.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "7d5a4efd01755198bdadf34b2d39d3fdbe605e04e1396eecdcfd43fb26ae4def",
+          "legacy_shutdown_errors": [],
+          "historical": {
+            "raw_sha256": "a1acbd726b98e04a4b47405151b17edb74961bd78e10e646f2f869e54c8c2db5",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          }
+        },
+        "guarded_depth40": {
+          "raw_sha256": "a0cf5120178ecba6ecb83b5936d1f0fd36421daa1b8c07a3cb60a4e7d9cf7c23",
+          "loss_pct": 47.02750665483585,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 91.98,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 81.15,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 124.0,
+            "mage": 96.0,
+            "ranger": 106.83
+          },
+          "seconds": 12.1666666666669,
+          "contacts": 5,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                327.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                472.0,
+                405.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                407.0,
+                405.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "8e91a04eecb26e2e20830468b2f496ae2b27301419b72ff5f7ff6b585ae31fa8",
+          "legacy_shutdown_errors": [],
+          "historical": {
+            "raw_sha256": "4ab164d86117af80062eac84581d0586e9037bec8db67fe505f8f93a7171459d",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          },
+          "pressure": [
+            {
+              "knight": {
+                "ordinary": 83.0,
+                "bolt": 41.0,
+                "received": 124.0,
+                "end": 0.0
+              },
+              "mage": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 81.15
+              },
+              "ranger": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 91.98
+              }
+            }
+          ],
+          "outgoing_sha256": "9f2af892c37491b720fab9431b07fb05d15a2bbd6f9930e566b36c67166cdd33",
+          "second_stage_rear_hits": [
+            {
+              "hp_after": 48.012,
+              "killed": false,
+              "loss": 28.8,
+              "role": "mage",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.18333333333332
+            },
+            {
+              "hp_after": 31.212,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.51666666666666
+            },
+            {
+              "hp_after": 58.2,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 10.5500000000001
+            },
+            {
+              "hp_after": 41.4,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 11.3500000000001
+            },
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 10.08,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 12.1666666666669
+            }
+          ]
+        },
+        "guarded_finish": {
+          "raw_sha256": "820ec898e3de5d6b5a10d9f4f8202649f0a6d6d0ff71664ea46d82fb66aa88bf",
+          "loss_pct": 47.02750665483585,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 91.98,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 81.15,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 124.0,
+            "mage": 96.0,
+            "ranger": 106.83
+          },
+          "seconds": 12.1666666666669,
+          "contacts": 5,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                327.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                472.0,
+                405.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                407.0,
+                405.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "91922e82515bb760acf528782e06b864a835b2538460bab80b3cbb5c0912e666",
+          "legacy_shutdown_errors": [
+            "ERROR: 4 resources still in use at exit (run with --verbose for details)."
+          ],
+          "historical": {
+            "raw_sha256": "a21d5a1294dc7132ce311c35bfec8822d7361e4134a58383ef9e58688ff2f10a",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          },
+          "pressure": [
+            {
+              "knight": {
+                "ordinary": 83.0,
+                "bolt": 41.0,
+                "received": 124.0,
+                "end": 0.0
+              },
+              "mage": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 81.15
+              },
+              "ranger": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 91.98
+              }
+            }
+          ],
+          "outgoing_sha256": "d1bd43cc2099512cf4c800dd18452ec43770d18b43e2ea675e285ecfafc79818",
+          "second_stage_rear_hits": [
+            {
+              "hp_after": 48.012,
+              "killed": false,
+              "loss": 28.8,
+              "role": "mage",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.18333333333332
+            },
+            {
+              "hp_after": 31.212,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.51666666666666
+            },
+            {
+              "hp_after": 58.2,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 10.5500000000001
+            },
+            {
+              "hp_after": 41.4,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 11.3500000000001
+            },
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 10.08,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 12.1666666666669
+            }
+          ]
+        },
+        "guarded_late_finish": {
+          "raw_sha256": "def5156df8a96c3e0c03894392ea92f50a094f48b08f4a39080494968132fd9d",
+          "loss_pct": 42.43796469112382,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": true,
+              "hp": 0.150000000000006,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 91.98,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 96.0,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 124.0,
+            "mage": 96.0,
+            "ranger": 106.83
+          },
+          "seconds": 7.78333333333331,
+          "contacts": 2,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                327.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                472.0,
+                405.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                407.0,
+                405.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "202897f83cd8102e3d0c2689ce695c766a60ca4aa5a96323482babfc4789f9e4",
+          "legacy_shutdown_errors": [],
+          "pressure": [
+            {
+              "knight": {
+                "ordinary": 109.0,
+                "bolt": 14.85,
+                "received": 123.85,
+                "end": 0.150000000000006
+              },
+              "mage": {
+                "ordinary": 0,
+                "bolt": 0,
+                "received": 0,
+                "end": 96.0
+              },
+              "ranger": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 91.98
+              }
+            }
+          ],
+          "outgoing_sha256": "646f47169f6718ac60e329501bd32cedd8d3f4d2e15627dbba59aa96f27d3b11",
+          "second_stage_rear_hits": [
+            {
+              "hp_after": 58.2,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 6.01666666666665
+            },
+            {
+              "hp_after": 41.4,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 6.83333333333331
+            },
+            {
+              "hp_after": 12.6,
+              "killed": false,
+              "loss": 28.8,
+              "role": "mage",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 7.34999999999998
+            },
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 12.6,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 7.78333333333331
+            }
+          ]
+        },
+        "guarded_late_finish-resumed": {
+          "raw_sha256": "ecb29d32f4218a1408e89603f414f09b33af2a023af659ff0d7863c0b0093845",
+          "loss_pct": 42.43796469112382,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": true,
+              "hp": 0.150000000000006,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 91.98,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 96.0,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 124.0,
+            "mage": 96.0,
+            "ranger": 106.83
+          },
+          "seconds": 7.78333333333331,
+          "contacts": 2,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                327.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                472.0,
+                405.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                407.0,
+                405.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "202897f83cd8102e3d0c2689ce695c766a60ca4aa5a96323482babfc4789f9e4",
+          "legacy_shutdown_errors": []
+        }
+      }
+    },
+    {
+      "case": "knight-29706-recruit-7",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "target": "court_of_the_mute",
+      "initial": [
+        {
+          "clamped": true,
+          "editable": true,
+          "hp": 106.0,
+          "max_hp": 106.0,
+          "overlap": false,
+          "point": [
+            185.0,
+            334.399993896484
+          ],
+          "radius": 22.0,
+          "regions": [
+            [
+              140.0,
+              304.0,
+              395.0,
+              124.0
+            ]
+          ],
+          "role": "knight"
+        },
+        {
+          "clamped": true,
+          "editable": true,
+          "hp": 78.0,
+          "max_hp": 78.0,
+          "overlap": false,
+          "point": [
+            335.0,
+            365.0
+          ],
+          "radius": 22.0,
+          "regions": [
+            [
+              140.0,
+              304.0,
+              395.0,
+              124.0
+            ]
+          ],
+          "role": "mage"
+        },
+        {
+          "clamped": true,
+          "editable": true,
+          "hp": 90.0,
+          "max_hp": 90.0,
+          "overlap": false,
+          "point": [
+            490.0,
+            397.399993896484
+          ],
+          "radius": 22.0,
+          "regions": [
+            [
+              140.0,
+              304.0,
+              395.0,
+              124.0
+            ]
+          ],
+          "role": "ranger"
+        }
+      ],
+      "formation": 0,
+      "rng_receipts": 43,
+      "rng_sha256": "59fa4426b33a8b5ffcf28965d7ad196f9a009ae324fc8191d043c78c69af1b7d",
+      "probe_sha256": "39946e02eaaab354e87cc2687c3b8746f674d64a586e0cac77fdee4a4a00c3df",
+      "arms": {
+        "default": {
+          "raw_sha256": "4253b6f79184e51e74a9b7940ca4c47b28f1b99a54bb15a31647a5f70dd5d3f8",
+          "loss_pct": 54.52554744525548,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": true,
+              "hp": 76.3,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 48.3,
+              "role": "mage"
+            },
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "ranger"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 106.0,
+            "mage": 78.0,
+            "ranger": 90.0
+          },
+          "seconds": 12.3666666666669,
+          "contacts": 5,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                185.0,
+                334.399993896484
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                335.0,
+                365.0
+              ],
+              "role": "mage"
+            },
+            {
+              "position": [
+                490.0,
+                397.399993896484
+              ],
+              "role": "ranger"
+            }
+          ],
+          "arm_sha256": "aa67d6a42d15fb9758f94d1f640773e4a1ee40faa4ac6beaf9d07257fbc547e8",
+          "legacy_shutdown_errors": [],
+          "historical": {
+            "raw_sha256": "d7b57ec7861b8726891204ba89f368cf3ed216bebf43aa7987d509eb86e5d999",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          }
+        },
+        "spread": {
+          "raw_sha256": "1cfe280cf574077e158c7d572e8cf2029522ae5549760bf43a35665fd163a75f",
+          "loss_pct": 49.52554744525547,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 78.0,
+              "role": "mage"
+            },
+            {
+              "alive": true,
+              "hp": 60.3,
+              "role": "ranger"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 106.0,
+            "mage": 78.0,
+            "ranger": 90.0
+          },
+          "seconds": 11.9833333333335,
+          "contacts": 4,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                327.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                447.0,
+                405.0
+              ],
+              "role": "mage"
+            },
+            {
+              "position": [
+                382.0,
+                327.0
+              ],
+              "role": "ranger"
+            }
+          ],
+          "arm_sha256": "6333a6127fc94875f87a8d9a459736d60ed7700ce348e8f12ebf5a1c87af20dc",
+          "legacy_shutdown_errors": [
+            "ERROR: 5 resources still in use at exit (run with --verbose for details)."
+          ],
+          "historical": {
+            "raw_sha256": "acaeb3c4ee95d102d6a89c5425f7d08c161e70dbeb1a3ccfdd91728f0375107d",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          }
+        },
+        "guarded": {
+          "raw_sha256": "f0073dce5a5ace98522bea355628a4a3e29febb60a4b45d7e65529476fd9f938",
+          "loss_pct": 53.54014598540145,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 52.15,
+              "role": "mage"
+            },
+            {
+              "alive": true,
+              "hp": 75.15,
+              "role": "ranger"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 106.0,
+            "mage": 78.0,
+            "ranger": 90.0
+          },
+          "seconds": 13.0833333333336,
+          "contacts": 4,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                327.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                447.0,
+                405.0
+              ],
+              "role": "mage"
+            },
+            {
+              "position": [
+                382.0,
+                405.0
+              ],
+              "role": "ranger"
+            }
+          ],
+          "arm_sha256": "222b6661484d416b6237e70df99b1e6eea7d5b71998511bdf403db6521362fca",
+          "legacy_shutdown_errors": [],
+          "historical": {
+            "raw_sha256": "7ef06730000df4e5e542f29632c1d601c0da42eb6c0b6695652942eb5c2cb9d6",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          }
+        },
+        "guarded_front4": {
+          "raw_sha256": "690832913f0630f670f308a87716ccf02def4c1e43eb6a7cf4aac327871683a3",
+          "loss_pct": 38.68613138686131,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 78.0,
+              "role": "mage"
+            },
+            {
+              "alive": true,
+              "hp": 90.0,
+              "role": "ranger"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 106.0,
+            "mage": 78.0,
+            "ranger": 90.0
+          },
+          "seconds": 12.0833333333335,
+          "contacts": 2,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                327.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                447.0,
+                405.0
+              ],
+              "role": "mage"
+            },
+            {
+              "position": [
+                382.0,
+                405.0
+              ],
+              "role": "ranger"
+            }
+          ],
+          "arm_sha256": "4d7bdaf6b1a5da7e178af946bd19ad9e79834d485ad9f00d1db79ff74e5f97a8",
+          "legacy_shutdown_errors": [
+            "ERROR: 5 resources still in use at exit (run with --verbose for details)."
+          ],
+          "historical": {
+            "raw_sha256": "80ea044c55e36ef2ca571b8d33470f50d7835c1f60d518d9f1435166053ab8a1",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          }
+        },
+        "guarded_depth40": {
+          "raw_sha256": "04782563df061f110d86f91db9014b3384bc873eb59a0d5a20120dd38f89e2e0",
+          "loss_pct": 49.52554744525547,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 63.15,
+              "role": "mage"
+            },
+            {
+              "alive": true,
+              "hp": 75.15,
+              "role": "ranger"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 106.0,
+            "mage": 78.0,
+            "ranger": 90.0
+          },
+          "seconds": 12.1166666666668,
+          "contacts": 4,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                327.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                472.0,
+                405.0
+              ],
+              "role": "mage"
+            },
+            {
+              "position": [
+                407.0,
+                405.0
+              ],
+              "role": "ranger"
+            }
+          ],
+          "arm_sha256": "201cb37e83aa80918594510f6e5415f03fac2c280ff5b8d9758eb1afdde891cf",
+          "legacy_shutdown_errors": [],
+          "historical": {
+            "raw_sha256": "8361a9a7c587defb5fd3ed78a407e2f35382d9a0a07403e36febd608fafe0f06",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          },
+          "pressure": [
+            {
+              "knight": {
+                "ordinary": 76.3,
+                "bolt": 29.7,
+                "received": 106.0,
+                "end": 0.0
+              },
+              "mage": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 63.15
+              },
+              "ranger": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 75.15
+              }
+            }
+          ],
+          "outgoing_sha256": "5a2b2a3ce40e98a45d06026b413927caccbd1d5b6e73d9bc09d353f054e194f5",
+          "second_stage_rear_hits": [
+            {
+              "hp_after": 13.986,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.08333333333332
+            },
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 13.986,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.93333333333332
+            },
+            {
+              "hp_after": 14.88,
+              "killed": false,
+              "loss": 28.8,
+              "role": "mage",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 11.2666666666668
+            },
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 14.88,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 12.1166666666668
+            }
+          ]
+        },
+        "guarded_finish": {
+          "raw_sha256": "3351801277b9d5c64b837076fa0609194eb55e2d7593c4241888928815fc3cbe",
+          "loss_pct": 49.52554744525547,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 63.15,
+              "role": "mage"
+            },
+            {
+              "alive": true,
+              "hp": 75.15,
+              "role": "ranger"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 106.0,
+            "mage": 78.0,
+            "ranger": 90.0
+          },
+          "seconds": 12.1166666666668,
+          "contacts": 4,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                327.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                472.0,
+                405.0
+              ],
+              "role": "mage"
+            },
+            {
+              "position": [
+                407.0,
+                405.0
+              ],
+              "role": "ranger"
+            }
+          ],
+          "arm_sha256": "8ce4feea4a1c0b991f6c9f9ca97bedc854968807faaec34a5c2c9c998463e077",
+          "legacy_shutdown_errors": [],
+          "historical": {
+            "raw_sha256": "a2b7dff1f43ca51b446c7f242249001b1197c2273adaa5b6efdef7d1c7ad8909",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          },
+          "pressure": [
+            {
+              "knight": {
+                "ordinary": 76.3,
+                "bolt": 29.7,
+                "received": 106.0,
+                "end": 0.0
+              },
+              "mage": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 63.15
+              },
+              "ranger": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 75.15
+              }
+            }
+          ],
+          "outgoing_sha256": "80ce5175db862bee2e2f79a3d9354b37b1d67eb9cbffc30c2d8ea04053d19caa",
+          "second_stage_rear_hits": [
+            {
+              "hp_after": 13.986,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.08333333333332
+            },
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 13.986,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.93333333333332
+            },
+            {
+              "hp_after": 14.88,
+              "killed": false,
+              "loss": 28.8,
+              "role": "mage",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 11.2666666666668
+            },
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 14.88,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 12.1166666666668
+            }
+          ]
+        },
+        "guarded_late_finish": {
+          "raw_sha256": "6b0a9fa6a21ed726a013f3070b6de7115b3ccdc34a5e9e77a95d049f200dae5f",
+          "loss_pct": 49.52554744525547,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 63.15,
+              "role": "mage"
+            },
+            {
+              "alive": true,
+              "hp": 75.15,
+              "role": "ranger"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 106.0,
+            "mage": 78.0,
+            "ranger": 90.0
+          },
+          "seconds": 12.1166666666668,
+          "contacts": 4,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                327.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                472.0,
+                405.0
+              ],
+              "role": "mage"
+            },
+            {
+              "position": [
+                407.0,
+                405.0
+              ],
+              "role": "ranger"
+            }
+          ],
+          "arm_sha256": "2a47312298e005fc7f730b24a2d600701a505bc6cd3c0aa98c9b2486df778462",
+          "legacy_shutdown_errors": [
+            "ERROR: 4 resources still in use at exit (run with --verbose for details)."
+          ],
+          "pressure": [
+            {
+              "knight": {
+                "ordinary": 76.3,
+                "bolt": 29.7,
+                "received": 106.0,
+                "end": 0.0
+              },
+              "mage": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 63.15
+              },
+              "ranger": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 75.15
+              }
+            }
+          ],
+          "outgoing_sha256": "3bfdb1f5bd99891529b0b2310306cfbf5164b8e917a0008419c1f2fc19e144c9",
+          "second_stage_rear_hits": [
+            {
+              "hp_after": 13.986,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.08333333333332
+            },
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 13.986,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.93333333333332
+            },
+            {
+              "hp_after": 14.88,
+              "killed": false,
+              "loss": 28.8,
+              "role": "mage",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 11.2666666666668
+            },
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 14.88,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 12.1166666666668
+            }
+          ]
+        },
+        "guarded_late_finish-resumed": {
+          "raw_sha256": "055c6aa0ab02ab169e0f1d9f819c5134a5e51feb433226c5bf144d88411bcdb5",
+          "loss_pct": 49.52554744525547,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 63.15,
+              "role": "mage"
+            },
+            {
+              "alive": true,
+              "hp": 75.15,
+              "role": "ranger"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 106.0,
+            "mage": 78.0,
+            "ranger": 90.0
+          },
+          "seconds": 12.1166666666668,
+          "contacts": 4,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                327.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                472.0,
+                405.0
+              ],
+              "role": "mage"
+            },
+            {
+              "position": [
+                407.0,
+                405.0
+              ],
+              "role": "ranger"
+            }
+          ],
+          "arm_sha256": "2a47312298e005fc7f730b24a2d600701a505bc6cd3c0aa98c9b2486df778462",
+          "legacy_shutdown_errors": [
+            "ERROR: 5 resources still in use at exit (run with --verbose for details)."
+          ]
+        }
+      }
+    },
+    {
+      "case": "knight-29525-recruit-6",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "target": "gallows_volley",
+      "initial": [
+        {
+          "clamped": true,
+          "editable": true,
+          "hp": 124.0,
+          "max_hp": 124.0,
+          "overlap": false,
+          "point": [
+            185.0,
+            334.399993896484
+          ],
+          "radius": 22.0,
+          "regions": [
+            [
+              140.0,
+              304.0,
+              395.0,
+              124.0
+            ]
+          ],
+          "role": "knight"
+        },
+        {
+          "clamped": true,
+          "editable": true,
+          "hp": 96.0,
+          "max_hp": 96.0,
+          "overlap": false,
+          "point": [
+            335.0,
+            365.0
+          ],
+          "radius": 22.0,
+          "regions": [
+            [
+              140.0,
+              304.0,
+              395.0,
+              124.0
+            ]
+          ],
+          "role": "mage"
+        },
+        {
+          "clamped": true,
+          "editable": true,
+          "hp": 38.0,
+          "max_hp": 108.0,
+          "overlap": false,
+          "point": [
+            490.0,
+            397.399993896484
+          ],
+          "radius": 22.0,
+          "regions": [
+            [
+              140.0,
+              304.0,
+              395.0,
+              124.0
+            ]
+          ],
+          "role": "ranger"
+        }
+      ],
+      "formation": 1,
+      "rng_receipts": 42,
+      "rng_sha256": "feec2997947dd454edc1f972052c6d2381fdd83abb095213c71bd60fc539e3b2",
+      "probe_sha256": "ff42f06af7a09cec736f48bec6dbe12b0b320d2160e18d762c16258b9cd0cf6a",
+      "arms": {
+        "default": {
+          "raw_sha256": "8672894b0665f3e5752cb5921ea561635e224e697cc05369f4d7ac0293f49ebc",
+          "loss_pct": 53.37209302325581,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": true,
+              "hp": 109.15,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 11.15,
+              "role": "mage"
+            },
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "ranger"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 124.0,
+            "mage": 96.0,
+            "ranger": 38.0
+          },
+          "seconds": 9.05000000000003,
+          "contacts": 3,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                185.0,
+                334.399993896484
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                335.0,
+                365.0
+              ],
+              "role": "mage"
+            },
+            {
+              "position": [
+                490.0,
+                397.399993896484
+              ],
+              "role": "ranger"
+            }
+          ],
+          "arm_sha256": "8927b73a421f25c8bacd625acfd692f171449a12d47eacf9efa5de65fa25d1fa",
+          "legacy_shutdown_errors": [
+            "ERROR: 4 resources still in use at exit (run with --verbose for details)."
+          ],
+          "historical": {
+            "raw_sha256": "50c426dcc452c3cb863b0da0da455cc2c7c2874bc34018840a7e5e83d58a9858",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          }
+        },
+        "spread": {
+          "raw_sha256": "3a6d5401c987dbabbc83472cfcde7e9e204520768688a3d1716f6b5c948abd47",
+          "loss_pct": 77.07364341085271,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 59.15,
+              "role": "mage"
+            },
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "ranger"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 124.0,
+            "mage": 96.0,
+            "ranger": 38.0
+          },
+          "seconds": 14.666666666667,
+          "contacts": 7,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                447.0,
+                327.0
+              ],
+              "role": "mage"
+            },
+            {
+              "position": [
+                382.0,
+                405.0
+              ],
+              "role": "ranger"
+            }
+          ],
+          "arm_sha256": "221ba9b28f0acb7f1a2114acd7097de03c45a3d22cfc226747116fff236cbcac",
+          "legacy_shutdown_errors": [],
+          "historical": {
+            "raw_sha256": "ca667fce3d2a11904ced389e6bd329f36fdfcc9b3b948ab295caa762f937f090",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          }
+        },
+        "guarded": {
+          "raw_sha256": "a78a6e2f076870746a7efbe7136dce9ad5af716a7b8c6b8cacc07769a7ccae45",
+          "loss_pct": 63.83720930232558,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 70.15,
+              "role": "mage"
+            },
+            {
+              "alive": true,
+              "hp": 23.15,
+              "role": "ranger"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 124.0,
+            "mage": 96.0,
+            "ranger": 38.0
+          },
+          "seconds": 13.2000000000002,
+          "contacts": 4,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                447.0,
+                327.0
+              ],
+              "role": "mage"
+            },
+            {
+              "position": [
+                382.0,
+                327.0
+              ],
+              "role": "ranger"
+            }
+          ],
+          "arm_sha256": "0f1dfbebcf2319e3af87d55bb14ebe53b1451c32e699101c60b2921d69381a0b",
+          "legacy_shutdown_errors": [
+            "ERROR: 5 resources still in use at exit (run with --verbose for details)."
+          ],
+          "historical": {
+            "raw_sha256": "3bc350efdc134374d4ef4a8adb08c85e57ef4498da716d5979c8923659ff7ecf",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          }
+        },
+        "guarded_front4": {
+          "raw_sha256": "5690c855308e5607875f6a5d7c5d85817518a1480f263864447963a6ef7257b6",
+          "loss_pct": 55.91085271317829,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": true,
+              "hp": 9.45,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 81.15,
+              "role": "mage"
+            },
+            {
+              "alive": true,
+              "hp": 23.15,
+              "role": "ranger"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 124.0,
+            "mage": 96.0,
+            "ranger": 38.0
+          },
+          "seconds": 12.1333333333335,
+          "contacts": 5,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                447.0,
+                327.0
+              ],
+              "role": "mage"
+            },
+            {
+              "position": [
+                382.0,
+                327.0
+              ],
+              "role": "ranger"
+            }
+          ],
+          "arm_sha256": "b08af98f3716ef4e63221e0c614fcc6ae9472a86077d43ff1fedbb7a9303c616",
+          "legacy_shutdown_errors": [],
+          "historical": {
+            "raw_sha256": "ab0b46261c5629a32205af9b2888f7bd1c4b577321cb58ed3d11ee6d18f8729a",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          }
+        },
+        "guarded_depth40": {
+          "raw_sha256": "580752367706614348914e66a101331ddaeeb06454899715f5b0ba140bee5eed",
+          "loss_pct": 38.643410852713174,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": true,
+              "hp": 24.3,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 96.0,
+              "role": "mage"
+            },
+            {
+              "alive": true,
+              "hp": 38.0,
+              "role": "ranger"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 124.0,
+            "mage": 96.0,
+            "ranger": 38.0
+          },
+          "seconds": 11.6333333333335,
+          "contacts": 2,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                472.0,
+                327.0
+              ],
+              "role": "mage"
+            },
+            {
+              "position": [
+                407.0,
+                327.0
+              ],
+              "role": "ranger"
+            }
+          ],
+          "arm_sha256": "2281c8bc283e9dd2bcdb1957937f998c22fe72dc79dce5538d8d4f9fe8b1489f",
+          "legacy_shutdown_errors": [
+            "ERROR: 5 resources still in use at exit (run with --verbose for details)."
+          ],
+          "historical": {
+            "raw_sha256": "5d4ce5cda55ba5eaf51c984737a67628cc4d58fd828a6f70be5f71078689c06b",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          },
+          "pressure": [
+            {
+              "knight": {
+                "ordinary": 70.0,
+                "bolt": 29.7,
+                "received": 99.7,
+                "end": 24.3
+              },
+              "mage": {
+                "ordinary": 0,
+                "bolt": 0,
+                "received": 0,
+                "end": 96.0
+              },
+              "ranger": {
+                "ordinary": 0,
+                "bolt": 0,
+                "received": 0,
+                "end": 38.0
+              }
+            }
+          ],
+          "outgoing_sha256": "4938e36d7e4efc5a3b485e924b71c3d9516bf4f096ed7ad9cbcb4ab6542d5c82",
+          "second_stage_rear_hits": [
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 13.986,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.89999999999999
+            },
+            {
+              "hp_after": 14.88,
+              "killed": false,
+              "loss": 28.8,
+              "role": "mage",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 11.2333333333335
+            }
+          ]
+        },
+        "guarded_finish": {
+          "raw_sha256": "8be939e2f6cb7bd9c6a857995316528a888ff22f9e756d968c2e587e0175a9ed",
+          "loss_pct": 38.643410852713174,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": true,
+              "hp": 24.3,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 96.0,
+              "role": "mage"
+            },
+            {
+              "alive": true,
+              "hp": 38.0,
+              "role": "ranger"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 124.0,
+            "mage": 96.0,
+            "ranger": 38.0
+          },
+          "seconds": 11.6333333333335,
+          "contacts": 2,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                472.0,
+                327.0
+              ],
+              "role": "mage"
+            },
+            {
+              "position": [
+                407.0,
+                327.0
+              ],
+              "role": "ranger"
+            }
+          ],
+          "arm_sha256": "35836cb948b74a1ff11c06b95fa62830d92bb4335839a860c81972435cec292c",
+          "legacy_shutdown_errors": [],
+          "historical": {
+            "raw_sha256": "8dc174ed5de5ccde8390290bc428e21d44cfde4c08eb3939dc583011a9371e65",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          },
+          "pressure": [
+            {
+              "knight": {
+                "ordinary": 70.0,
+                "bolt": 29.7,
+                "received": 99.7,
+                "end": 24.3
+              },
+              "mage": {
+                "ordinary": 0,
+                "bolt": 0,
+                "received": 0,
+                "end": 96.0
+              },
+              "ranger": {
+                "ordinary": 0,
+                "bolt": 0,
+                "received": 0,
+                "end": 38.0
+              }
+            }
+          ],
+          "outgoing_sha256": "8ecf00ab82e1e4b8eb4d2e07a1d2bbb1002d3b4fa0294db98afac45f6c244976",
+          "second_stage_rear_hits": [
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 13.986,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.89999999999999
+            },
+            {
+              "hp_after": 14.88,
+              "killed": false,
+              "loss": 28.8,
+              "role": "mage",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 11.2333333333335
+            }
+          ]
+        },
+        "guarded_late_finish": {
+          "raw_sha256": "f6abaeab8b1a858280f53ec17b858b20bcef1b8640a2dd9ff03f47c17bff1d90",
+          "loss_pct": 38.643410852713174,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": true,
+              "hp": 24.3,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 96.0,
+              "role": "mage"
+            },
+            {
+              "alive": true,
+              "hp": 38.0,
+              "role": "ranger"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 124.0,
+            "mage": 96.0,
+            "ranger": 38.0
+          },
+          "seconds": 11.6333333333335,
+          "contacts": 2,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                472.0,
+                327.0
+              ],
+              "role": "mage"
+            },
+            {
+              "position": [
+                407.0,
+                327.0
+              ],
+              "role": "ranger"
+            }
+          ],
+          "arm_sha256": "e5d42155ff75a69db248669ab390b05d366e46b20e20bd7cc5aebd6de9717c71",
+          "legacy_shutdown_errors": [
+            "ERROR: 5 resources still in use at exit (run with --verbose for details)."
+          ],
+          "pressure": [
+            {
+              "knight": {
+                "ordinary": 70.0,
+                "bolt": 29.7,
+                "received": 99.7,
+                "end": 24.3
+              },
+              "mage": {
+                "ordinary": 0,
+                "bolt": 0,
+                "received": 0,
+                "end": 96.0
+              },
+              "ranger": {
+                "ordinary": 0,
+                "bolt": 0,
+                "received": 0,
+                "end": 38.0
+              }
+            }
+          ],
+          "outgoing_sha256": "d14f892827fc707b54e0cf93d7c1bbda743fcc24f4f8f7350320662826952e72",
+          "second_stage_rear_hits": [
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 13.986,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.89999999999999
+            },
+            {
+              "hp_after": 14.88,
+              "killed": false,
+              "loss": 28.8,
+              "role": "mage",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 11.2333333333335
+            }
+          ]
+        },
+        "guarded_late_finish-resumed": {
+          "raw_sha256": "7879a77440c58f94908d1c00da66b8d8f5b25ec20e1878bfac1bbf57c826695c",
+          "loss_pct": 38.643410852713174,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": true,
+              "hp": 24.3,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 96.0,
+              "role": "mage"
+            },
+            {
+              "alive": true,
+              "hp": 38.0,
+              "role": "ranger"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 124.0,
+            "mage": 96.0,
+            "ranger": 38.0
+          },
+          "seconds": 11.6333333333335,
+          "contacts": 2,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                472.0,
+                327.0
+              ],
+              "role": "mage"
+            },
+            {
+              "position": [
+                407.0,
+                327.0
+              ],
+              "role": "ranger"
+            }
+          ],
+          "arm_sha256": "e5d42155ff75a69db248669ab390b05d366e46b20e20bd7cc5aebd6de9717c71",
+          "legacy_shutdown_errors": []
+        }
+      }
+    },
+    {
+      "case": "knight-29602-recruit-7",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "target": "iron_wall",
+      "initial": [
+        {
+          "clamped": true,
+          "editable": true,
+          "hp": 214.0,
+          "max_hp": 214.0,
+          "overlap": false,
+          "point": [
+            185.0,
+            334.399993896484
+          ],
+          "radius": 22.0,
+          "regions": [
+            [
+              140.0,
+              304.0,
+              395.0,
+              124.0
+            ]
+          ],
+          "role": "knight"
+        },
+        {
+          "clamped": true,
+          "editable": true,
+          "hp": 108.0,
+          "max_hp": 108.0,
+          "overlap": false,
+          "point": [
+            335.0,
+            365.0
+          ],
+          "radius": 22.0,
+          "regions": [
+            [
+              140.0,
+              304.0,
+              395.0,
+              124.0
+            ]
+          ],
+          "role": "ranger"
+        },
+        {
+          "clamped": true,
+          "editable": true,
+          "hp": 43.2,
+          "max_hp": 96.0,
+          "overlap": false,
+          "point": [
+            490.0,
+            397.399993896484
+          ],
+          "radius": 22.0,
+          "regions": [
+            [
+              140.0,
+              304.0,
+              395.0,
+              124.0
+            ]
+          ],
+          "role": "mage"
+        }
+      ],
+      "formation": 1,
+      "rng_receipts": 54,
+      "rng_sha256": "214b746d95710adbf256fed8e23415f61023663bb6f97ce675e9a2376e1aad7f",
+      "probe_sha256": "50276428cb4674f19b34ad41848021963e86324cf36f9a5282e3ad813a296120",
+      "arms": {
+        "default": {
+          "raw_sha256": "979c781a08cbd33763c3ba4edbd8bd0a701cf5a24f14beb3ec64a47f0613c53e",
+          "loss_pct": 35.56955093099671,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": true,
+              "hp": 199.15,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 36.15,
+              "role": "ranger"
+            },
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 214.0,
+            "mage": 43.2,
+            "ranger": 108.0
+          },
+          "seconds": 9.1166666666667,
+          "contacts": 3,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                185.0,
+                334.399993896484
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                335.0,
+                365.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                490.0,
+                397.399993896484
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "c3741a04a834bf714b7f6c7f519f6ec3d5869b0d2c94034a80355b7b32fb833d",
+          "legacy_shutdown_errors": [
+            "ERROR: 6 resources still in use at exit (run with --verbose for details)."
+          ],
+          "historical": {
+            "raw_sha256": "ef491f6928ddb139e30e79fd640bd7dfe47eece747abc3ac5c22e5be5eea64e3",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          }
+        },
+        "spread": {
+          "raw_sha256": "67740a8d2c20797365113954a8bf27b790c29959ffc155d32cccb7020f556d56",
+          "loss_pct": 50.82146768893756,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": true,
+              "hp": 86.45,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 93.15,
+              "role": "ranger"
+            },
+            {
+              "alive": false,
+              "hp": 0.0,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 214.0,
+            "mage": 43.2,
+            "ranger": 108.0
+          },
+          "seconds": 12.6166666666669,
+          "contacts": 7,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                447.0,
+                327.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                382.0,
+                405.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "a11f5ab9da79ca5a3d4780fd371641c890303e67c86d6f3e335cf57e961c3b57",
+          "legacy_shutdown_errors": [],
+          "historical": {
+            "raw_sha256": "0b12ae36847cb7ae450acb26f3d254fb055698dfb1a4e4aad057788b9ac17466",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          }
+        },
+        "guarded": {
+          "raw_sha256": "984322682a821c795bd26b263707a90a0a868a9832c5290cd995589281219323",
+          "loss_pct": 57.25629791894851,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": true,
+              "hp": 49.45,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 93.15,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 13.5,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 214.0,
+            "mage": 43.2,
+            "ranger": 108.0
+          },
+          "seconds": 13.4500000000002,
+          "contacts": 6,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                447.0,
+                327.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                382.0,
+                327.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "fc120c44692e559d0fd827d3d106adc127a552a470bf6bdd505f0e0d61666f2e",
+          "legacy_shutdown_errors": [],
+          "historical": {
+            "raw_sha256": "221d06f9c32ad8a653d9d1dc4bbb3f5103194a5e45d44ec98e4443a3486e6843",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          }
+        },
+        "guarded_front4": {
+          "raw_sha256": "8de2121b576cf107191daa4ebb958db48796a1527d50c7aa5865e8b3f6271a0d",
+          "loss_pct": 49.63033953997809,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": true,
+              "hp": 62.45,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 93.15,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 28.35,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 214.0,
+            "mage": 43.2,
+            "ranger": 108.0
+          },
+          "seconds": 13.7833333333336,
+          "contacts": 5,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                447.0,
+                327.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                382.0,
+                327.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "d7c147dc9942110caf3140b2cb117b32d18a850605803ec2990229f6a70c9501",
+          "legacy_shutdown_errors": [
+            "ERROR: 6 resources still in use at exit (run with --verbose for details)."
+          ],
+          "historical": {
+            "raw_sha256": "80785c2df5022e42d963610ac5cc6dc71914caa2f0dfaebae94909cacc3ed433",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          }
+        },
+        "guarded_depth40": {
+          "raw_sha256": "d88d66c50b05099443c9f51ce832636a420eab64d72903e76d82794a8eb386f8",
+          "loss_pct": 49.63033953997809,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": true,
+              "hp": 62.45,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 93.15,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 28.35,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 214.0,
+            "mage": 43.2,
+            "ranger": 108.0
+          },
+          "seconds": 13.2000000000002,
+          "contacts": 5,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                472.0,
+                327.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                407.0,
+                327.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "17d62e9bfe1ee67662f3fa596ec8ce409e087f8a37b0662f52ac6e64bc6ea14b",
+          "legacy_shutdown_errors": [],
+          "historical": {
+            "raw_sha256": "fdc6f4dc61eec21adbc236300f3aadc54528f94b2dafca755e8c00620f6513c0",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          },
+          "pressure": [
+            {
+              "knight": {
+                "ordinary": 107.0,
+                "bolt": 44.55,
+                "received": 151.55,
+                "end": 62.45
+              },
+              "mage": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 28.35
+              },
+              "ranger": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 93.15
+              }
+            }
+          ],
+          "outgoing_sha256": "0a757943a2cb40144bea1d09c0fb4c2fd7c50b350970e84e3a9fa31fd45e98b3",
+          "second_stage_rear_hits": [
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 23.28,
+              "role": "mage",
+              "stage": 2,
+              "target": "Часовой 1 [#6]",
+              "time": 4.21666666666666
+            },
+            {
+              "hp_after": 76.506,
+              "killed": false,
+              "loss": 14.4,
+              "role": "mage",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.21666666666666
+            },
+            {
+              "hp_after": 28.386,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.76666666666666
+            },
+            {
+              "hp_after": 11.586,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 5.58333333333332
+            },
+            {
+              "hp_after": 58.2,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 11.5833333333335
+            },
+            {
+              "hp_after": 10.08,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 12.4333333333335
+            },
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 10.08,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 13.2000000000002
+            }
+          ]
+        },
+        "guarded_finish": {
+          "raw_sha256": "b1854527b10f23d1c475de5293e5cdce939807bf789109d3ce527eaf4fd76ba6",
+          "loss_pct": 49.63033953997809,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": true,
+              "hp": 62.45,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 93.15,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 28.35,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 214.0,
+            "mage": 43.2,
+            "ranger": 108.0
+          },
+          "seconds": 13.2000000000002,
+          "contacts": 5,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                472.0,
+                327.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                407.0,
+                327.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "1772976b922a8aec6f7c4cebf2047440f6fcbb62a5c8115d8271e951d08970d9",
+          "legacy_shutdown_errors": [],
+          "historical": {
+            "raw_sha256": "b953bb0c61f39dcfc7ccef80ded35e461e24f66285ae287c38c2326d0e8c65ad",
+            "arm": true,
+            "gameplay_rng": true,
+            "prep": true,
+            "journal": true
+          },
+          "pressure": [
+            {
+              "knight": {
+                "ordinary": 107.0,
+                "bolt": 44.55,
+                "received": 151.55,
+                "end": 62.45
+              },
+              "mage": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 28.35
+              },
+              "ranger": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 93.15
+              }
+            }
+          ],
+          "outgoing_sha256": "f58175ec4f9f028ed3e8d83c35e9ecaa9281db7a7928cb2c9146957689e36bbe",
+          "second_stage_rear_hits": [
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 23.28,
+              "role": "mage",
+              "stage": 2,
+              "target": "Часовой 1 [#6]",
+              "time": 4.21666666666666
+            },
+            {
+              "hp_after": 76.506,
+              "killed": false,
+              "loss": 14.4,
+              "role": "mage",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.21666666666666
+            },
+            {
+              "hp_after": 28.386,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.76666666666666
+            },
+            {
+              "hp_after": 11.586,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 5.58333333333332
+            },
+            {
+              "hp_after": 58.2,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 11.5833333333335
+            },
+            {
+              "hp_after": 10.08,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 12.4333333333335
+            },
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 10.08,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 13.2000000000002
+            }
+          ]
+        },
+        "guarded_late_finish": {
+          "raw_sha256": "3d2ff5b344d149d58ce8d8577671846824f5f4fc4a5f13ac4bd4c35fd222409b",
+          "loss_pct": 49.12376779846659,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": true,
+              "hp": 64.3,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 93.15,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 28.35,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 214.0,
+            "mage": 43.2,
+            "ranger": 108.0
+          },
+          "seconds": 12.7000000000002,
+          "contacts": 4,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                472.0,
+                327.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                407.0,
+                327.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "ea47b858458673f1fb75713bf70c8e68be4bce5cc0a141367271de9eef931103",
+          "legacy_shutdown_errors": [
+            "ERROR: 6 resources still in use at exit (run with --verbose for details)."
+          ],
+          "pressure": [
+            {
+              "knight": {
+                "ordinary": 120.0,
+                "bolt": 29.7,
+                "received": 149.7,
+                "end": 64.3
+              },
+              "mage": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 28.35
+              },
+              "ranger": {
+                "ordinary": 0,
+                "bolt": 14.85,
+                "received": 14.85,
+                "end": 93.15
+              }
+            }
+          ],
+          "outgoing_sha256": "4999f4e9d27267638e80a98c8bffe0fd2c287b0849bee31d2e7e0340308d61dd",
+          "second_stage_rear_hits": [
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 23.28,
+              "role": "mage",
+              "stage": 2,
+              "target": "Часовой 1 [#6]",
+              "time": 4.21666666666666
+            },
+            {
+              "hp_after": 76.506,
+              "killed": false,
+              "loss": 14.4,
+              "role": "mage",
+              "stage": 2,
+              "target": "Часовой 2 [#7]",
+              "time": 4.21666666666666
+            },
+            {
+              "hp_after": 58.2,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 6.43333333333332
+            },
+            {
+              "hp_after": 41.4,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 7.28333333333331
+            },
+            {
+              "hp_after": 24.6,
+              "killed": false,
+              "loss": 16.8,
+              "role": "ranger",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 8.04999999999998
+            },
+            {
+              "hp_after": 0.0,
+              "killed": true,
+              "loss": 24.6,
+              "role": "mage",
+              "stage": 2,
+              "target": "Расчётчик [#5]",
+              "time": 12.7000000000002
+            }
+          ]
+        },
+        "guarded_late_finish-resumed": {
+          "raw_sha256": "80437d261e716ee97a85fc925d4ddd89d500dcd103c2e605226bd7d58dd7f9d5",
+          "loss_pct": 49.12376779846659,
+          "won": true,
+          "first_actors": [
+            {
+              "alive": true,
+              "hp": 64.3,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 93.15,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 28.35,
+              "role": "mage"
+            }
+          ],
+          "first_start_hp": {
+            "knight": 214.0,
+            "mage": 43.2,
+            "ranger": 108.0
+          },
+          "seconds": 12.7000000000002,
+          "contacts": 4,
+          "plans": {
+            "knight": [
+              {
+                "condition": "time",
+                "limit": 2,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "mage": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "assault",
+                "target": null
+              }
+            ],
+            "ranger": [
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "nearest",
+                "tactic": "defense",
+                "target": null
+              },
+              {
+                "condition": "time",
+                "limit": 4,
+                "priority": "weakest",
+                "tactic": "assault",
+                "target": null
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": [
+                512.0,
+                405.0
+              ],
+              "role": "knight"
+            },
+            {
+              "position": [
+                472.0,
+                327.0
+              ],
+              "role": "ranger"
+            },
+            {
+              "position": [
+                407.0,
+                327.0
+              ],
+              "role": "mage"
+            }
+          ],
+          "arm_sha256": "ea47b858458673f1fb75713bf70c8e68be4bce5cc0a141367271de9eef931103",
+          "legacy_shutdown_errors": []
+        }
+      }
+    }
+  ],
+  "legacy_shutdown_resource_error_routes": 15,
+  "legacy_shutdown_resource_error_probes": [
+    "knight-29859-recruit-6.log",
+    "knight-29853-recruit-6.log",
+    "knight-29851-recruit-6.log",
+    "knight-29833-recruit-6.log",
+    "knight-29809-recruit-6.log",
+    "knight-29801-recruit-6.log"
+  ]
+}

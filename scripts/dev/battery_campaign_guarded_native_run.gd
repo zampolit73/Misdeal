@@ -245,6 +245,18 @@ func _control_scene_action(scene: Node, path: String) -> bool:
 		return true
 	return handled
 
+static func pointer_owner_available(pending: Button, candidate: Button) -> bool:
+	return is_instance_valid(pending) and pending!=candidate and pending.is_visible_in_tree() and not pending.disabled
+
+func _pointer_owner_blocks(button: Button) -> bool:
+	if pointer_button_id<0 or pointer_button_id==button.get_instance_id():
+		return false
+	var pending := instance_from_id(pointer_button_id) as Button
+	if pointer_owner_available(pending,button):
+		return true
+	pointer_button_id=-1
+	return false
+
 func _click(button: Variant, kind: String, data: Dictionary = {}) -> bool:
 	var use_input: bool=kind=="table_resume_click" or kind=="resume_click" or (had_target and state.active_card_id==target_card and state.cards_resolved+1==target_slot and kind in ["battle_start","battle_continue","reward","reward_receipt","result"])
 	if not use_input:
@@ -256,6 +268,11 @@ func _click(button: Variant, kind: String, data: Dictionary = {}) -> bool:
 	# pointer on the hero after the successful drag roundtrip.
 	if DisplayServer.get_name()!="headless":
 		var point: Vector2=button.get_global_transform_with_canvas()*(button.size*0.5)
+		# The parent reward loop tries each eligible choice in one frame.
+		# Once a button owns the pointer, another choice must not restart
+		# the three-frame wait. Only discard an unavailable/dead owner.
+		if _pointer_owner_blocks(button):
+			return false
 		if pointer_button_id!=button.get_instance_id():
 			pointer_button_id=button.get_instance_id()
 			pointer_frame=total_frames

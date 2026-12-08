@@ -1,0 +1,9 @@
+knight 29805 recruit assault 6
+knight 29808 recruit assault 7
+knight 29811 recruit assault 6
+knight 29822 recruit assault 7
+knight 29823 recruit assault 6
+knight 29824 recruit assault 7
+knight 29832 recruit assault 7
+knight 29850 recruit assault 7
+knight 29856 recruit assault 7
