@@ -95,21 +95,31 @@ func _walk_height(set: SpriteFrames) -> float:
 		h = maxf(h, float(_logical_frame_bounds(set.get_frame_texture("walk", i)).size.y))
 	return h
 
-func _load_living_poses() -> bool:
-	if living_poses.size() == POSE_ROWS.size(): return true
+func _load_living_poses(party: Array, companion: bool) -> bool:
+	# The committed post-resolution party already includes a joining hero.
+	# Retain only immutable rows used by configurations of this film, never
+	# upload a third hero or the dog solely because their art is in the atlas.
+	var needed: Array = party.duplicate()
+	if companion: needed.append("jack")
+	if needed.all(func(role): return living_poses.has(role)): return true
 	if not FileAccess.file_exists(POSE_ATLAS): return false
 	var image := Image.new()
 	if image.load_webp_from_buffer(Marshalls.base64_to_raw(FileAccess.get_file_as_string(POSE_ATLAS).strip_edges())) != OK: return false
 	if image.get_size() != Vector2i(4*POSE_CELL,4*POSE_CELL): return false
 	var decoded: Dictionary = {}
 	for y in POSE_ROWS.size():
+		var role: String = POSE_ROWS[y]
 		var row: Array[Texture2D] = []
+		var build_row := role in needed and not living_poses.has(role)
 		for x in 4:
 			var cel := image.get_region(Rect2i(x*POSE_CELL,y*POSE_CELL,POSE_CELL,POSE_CELL))
+			# Preserve validation of the full original logical atlas, even
+			# when some roles are not used by this movie.
 			if cel.get_used_rect().size == Vector2i.ZERO: return false
-			row.append(VIS.living_texture(POSE_ROWS[y],x,ImageTexture.create_from_image(cel)))
-		decoded[POSE_ROWS[y]] = row
-	living_poses = decoded
+			if build_row:
+				row.append(VIS.living_texture(role,x,ImageTexture.create_from_image(cel)))
+		if build_row: decoded[role] = row
+	living_poses.merge(decoded)
 	return true
 
 func _load_altar_recovery() -> bool:
@@ -172,7 +182,8 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	_frame_bounds.clear()
 	var state := CATALOG.action_for(id, resolved_action, party)
 	if id not in IDS or state.is_empty() or resolved_action not in scene_actions(id,party): return false
-	if not FileAccess.file_exists(PROFILE) or not _load_living_poses(): return false
+	var companion := resolved_action == "recruited" if id == "jack" else has_jack and "ranger" in party
+	if not FileAccess.file_exists(PROFILE) or not _load_living_poses(party, companion): return false
 	var json: Variant = JSON.parse_string(FileAccess.get_file_as_string(PROFILE))
 	if not json is Dictionary or not json.has(id): return false
 	profile = json[id]
@@ -240,7 +251,7 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	shadow_texture = _make_shadow()
 	if id in IDS:
 		var rear := REAR.new()
-		if not rear.build(): return false
+		if not rear.build_for(order): return false
 		rear_frames = REAR.frames
 	for role in order:
 		var source := VIS.side_frames(role)

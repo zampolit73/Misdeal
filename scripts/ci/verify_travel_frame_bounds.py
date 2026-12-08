@@ -5,6 +5,7 @@ import json
 import statistics
 import sys
 from pathlib import Path
+from travel_probe_diagnostics import inspect
 
 CASES = [
     ('forge', 'curse_forge', 'dead_mans_shield'),
@@ -29,8 +30,7 @@ def read(root, arm, renderer):
     raw = file.read_bytes()
     log = raw.decode(errors='replace')
     require((root / f'{arm}.exit').read_text().strip() == '0', f'{arm} exit')
-    require(not any(line.startswith(('SCRIPT ERROR', 'ERROR:', 'WARNING:'))
-                    for line in log.splitlines()), f'{arm} engine diagnostics')
+    allowed = inspect(log.splitlines(), renderer)
     rows = [json.loads(line[len('FILM621 '):]) for line in log.splitlines()
             if line.startswith('FILM621 ')]
     require([(r['family'], r['id'], r['action']) for r in rows] == CASES,
@@ -48,12 +48,12 @@ def read(root, arm, renderer):
             for pose in state['actors'].values():
                 require(len(pose) == 8 and len(pose[-1]) == 64
                         and all(c in '0123456789abcdef' for c in pose[-1]), 'frame hash')
-    return rows, hashlib.sha256(raw).hexdigest()
+    return rows, hashlib.sha256(raw).hexdigest(), allowed
 
 
 def verify(root, renderer):
-    direct, direct_sha = read(root, 'direct', renderer)
-    cached, cached_sha = read(root, 'cached', renderer)
+    direct, direct_sha, direct_allowed = read(root, 'direct', renderer)
+    cached, cached_sha, cached_allowed = read(root, 'cached', renderer)
     cases = []
     for a, b in zip(direct, cached):
         require(a['state'] == b['state'], f"{a['id']} exact motion/frame/state mismatch")
@@ -64,7 +64,9 @@ def verify(root, renderer):
                       'direct_median_us': statistics.median(a['seek_397_us']),
                       'cached_median_us': statistics.median(b['seek_397_us'])})
     result = {'renderer': renderer, 'direct_log_sha256': direct_sha,
-              'cached_log_sha256': cached_sha, 'exact_cases': len(cases),
+              'cached_log_sha256': cached_sha,
+              'startup_diagnostics': {'direct': direct_allowed, 'cached': cached_allowed},
+              'exact_cases': len(cases),
               'exact_sampled_states': len(cases)*9, 'cases': cases}
     (root / 'frame_bounds_results.json').write_text(json.dumps(result, indent=2)+'\n')
     print('TRAVEL_FRAME_BOUNDS', renderer, len(cases), 'exact films,', len(cases)*9, 'exact sampled states')

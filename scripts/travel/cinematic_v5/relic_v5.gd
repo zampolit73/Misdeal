@@ -128,7 +128,7 @@ func _configure_continuous(id: String, party: Array, resolved_action: String, ha
 	world.add_child(transactions)
 	if not transactions.build(id,action,profile,shadow_texture): return false
 	var rear := REAR.new()
-	if not rear.build(): return false
+	if not rear.build_for(order): return false
 	rear_frames = REAR.frames
 	for role in order:
 		var source := VIS.side_frames(role)

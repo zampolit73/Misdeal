@@ -98,7 +98,7 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	available = false
 	_frame_bounds.clear()
 	if resolved_action not in camp_actions(id,party): return false
-	if not FileAccess.file_exists(CAMP_PROFILE) or not _load_living_poses(): return false
+	if not FileAccess.file_exists(CAMP_PROFILE) or not _load_living_poses(party, has_jack and "ranger" in party): return false
 	var json: Variant = JSON.parse_string(FileAccess.get_file_as_string(CAMP_PROFILE))
 	if not json is Dictionary or not json.has(id): return false
 	profile = json[id]
@@ -151,7 +151,7 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 		if foreground==null: return false
 	shadow_texture = _make_shadow()
 	var rear := REAR.new()
-	if not rear.build(): return false
+	if not rear.build_for(order): return false
 	rear_frames = REAR.frames
 	for role in order:
 		var source := VIS.side_frames(role)

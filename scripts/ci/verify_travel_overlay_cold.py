@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from travel_probe_diagnostics import inspect
 
 FAMILIES = {
     'forge': ['forge'],
@@ -34,8 +35,7 @@ def read(root, case, arm, renderer):
     raw = path.read_bytes()
     lines = raw.decode(errors='replace').splitlines()
     require((root / f'{case}.exit').read_text().strip() == '0', f'{case} exit')
-    require(not any(l.startswith(('SCRIPT ERROR', 'ERROR:', 'WARNING:')) for l in lines),
-            f'{case} engine diagnostics')
+    allowed = inspect(lines, renderer)
     rows = [json.loads(l[len(PREFIX):]) for l in lines if l.startswith(PREFIX)]
     require(len(rows) == 1, f'{case} one receipt')
     r = rows[0]
@@ -62,21 +62,23 @@ def read(root, case, arm, renderer):
                 require(len(actor) == 6 and len(actor[-1]) == 64
                         and all(c in '0123456789abcdef' for c in actor[-1]), f'{case} pixel digest')
     require(all(type(r[k]) is int and r[k] > 0 for k in ['load_us', 'ready_us']), f'{case} timing')
-    return r, digest(raw)
+    return r, digest(raw), allowed
 
 
 def verify(candidate, renderer, reference=None):
     results = []
     for case in FAMILIES:
-        row, sha = read(candidate, case, 'candidate', renderer)
+        row, sha, allowed = read(candidate, case, 'candidate', renderer)
         out = {k: v for k, v in row.items() if k not in ['states', 'failures']}
         out['log_sha256'] = sha
+        out['startup_diagnostics'] = allowed
         out['state_sha256'] = digest(json.dumps(row['states'], sort_keys=True).encode())
         if reference:
-            control, control_sha = read(reference, case, 'reference', renderer)
+            control, control_sha, control_allowed = read(reference, case, 'reference', renderer)
             require(row['states'] == control['states'], f'{case} exact state parity')
             out['reference'] = {k: v for k, v in control.items() if k not in ['states', 'failures']}
             out['reference']['log_sha256'] = control_sha
+            out['reference']['startup_diagnostics'] = control_allowed
         results.append(out)
     return {'renderer': renderer, 'cases': results, 'exact_cases': len(results),
             'paired_reference': reference is not None}

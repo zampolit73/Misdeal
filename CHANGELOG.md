@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## 2026-12-08 — Last Battery 6.23 committed-party Travel assets
+
+- Allocate only committed active living/rear roles, preserve full source validation and exact texture/pose parity. 8 paired cold films/80 states, 1,087 direct/live contexts strict, actor HD and GUT green, natural two wins exact. Replayed prior native 6.21/6.22 raw with narrow X11 startup-only warning rule, original workflow statuses unchanged; 6.20 all five jobs green. Full-frame/owner/rights/packed and actual hardware remain. No deck, art or normal-loader change. [Report](docs/COMBAT_DIVERSITY_6_23.md).
+
 ## 2026-12-08 — Last Battery 6.22 selected Travel overlay
 
 - Load only the approved selected V5 family (zero for generic battle or V4), preserve exact inherited clocks/cues. 10 cold paired cases/20 clean processes, exact samples, median preparation 21.4% less (single observations); 554 live contexts/12,403 checks, missing atlas fallback 2/2, two real natural wins exact before/after/final. 6.18 all 12 native reverified (8 warmed clean, 4 legacy diagnostics); 6.20 canonical and Knight native clean. Full-frame/owner/rights still open; no deck/loader promotion. [Report](docs/COMBAT_DIVERSITY_6_22.md).

@@ -7,6 +7,7 @@ name: Last Battery travel frame bounds regression
       - '.github/workflows/battery-travel-frame-bounds.yml'
       - 'scripts/travel/cinematic_v5/*_v5.gd'
       - 'scripts/dev/travel_frame_bounds_probe.gd'
+      - 'scripts/ci/travel_probe_diagnostics.py'
       - 'scripts/ci/verify_travel_frame_bounds.py'
       - 'tests/unit/test_travel_v5_frame_bounds.gd'
 permissions:

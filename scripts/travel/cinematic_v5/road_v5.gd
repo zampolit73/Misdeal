@@ -151,7 +151,7 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	shadow_texture = _make_shadow()
 	if not _load_scene_layers(): return false
 	var rear := REAR.new()
-	if id!="lost_purse" and not rear.build(): return false
+	if id!="lost_purse" and not rear.build_for(order): return false
 	rear_frames = REAR.frames
 	for role in order:
 		var side := VIS.side_frames(role)
