@@ -45,7 +45,7 @@ jobs:
           status=0
           MISDEAL_BATTERY_NATIVE_QA=1 MISDEAL_BATTERY_COUNTERPART="$counterpart" MISDEAL_BATTERY_TABLE_RESUME=1 MISDEAL_BATTERY_PREP=guarded_reserve_support MISDEAL_BATTERY_RISK=0 MISDEAL_BATTERY_CAPTURE_DIR="$dest" XDG_DATA_HOME="$home" \
             timeout 1200s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 \
-            "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/battery_campaign_guarded_native_run.gd -- "$role" "$seed" "$policy" assault "$slot" battery135 > "$dest/native.log" 2>&1 || status=$?
+            "$GODOT" --verbose --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/battery_campaign_guarded_native_run.gd -- "$role" "$seed" "$policy" assault "$slot" battery135 > "$dest/native.log" 2>&1 || status=$?
           echo "$status" > "$dest/native.exit"
           python3 scripts/ci/verify_battery_reserve_native.py "$dest" "${{ matrix.case }}"
       - uses: actions/upload-artifact@v4
