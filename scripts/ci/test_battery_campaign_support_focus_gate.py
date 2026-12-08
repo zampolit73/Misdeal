@@ -11,14 +11,14 @@ def alter_attack_time(x):
  x['attacks'][0]['time']=-1
  return x
 tests=[
- ('wrong_second_priority','guarded_support_finish','BATTERY_PREP',alter_order,lambda _:True),
- ('wrong_position','guarded_support_finish','BATTERY_PREP',alter_point,lambda _:True),
- ('resumed_rng','guarded_support_finish-resumed','BATTERY_RNG_RECEIPT',alter_rng,lambda _:True),
- ('blank_reward_phase','guarded_support_finish','BATTERY_TRIAL',alter_phase,lambda x:x['kind']=='resume_leave'),
- ('negative_attack_time','guarded_support_finish','BATTERY_ENEMY_ATTACKS',alter_attack_time,lambda x:bool(x['attacks']))
+ ('wrong_second_priority','guarded_support_finish','BATTERY_PREP',alter_order,lambda _:True,"prepared state/plan wasn't actually mounted"),
+ ('wrong_position','guarded_support_finish','BATTERY_PREP',alter_point,lambda _:True,"prepared points not actually used"),
+ ('resumed_rng','guarded_support_finish-resumed','BATTERY_RNG_RECEIPT',alter_rng,lambda _:True,"candidate Continue RNG mismatch"),
+ ('blank_reward_phase','guarded_support_finish','BATTERY_TRIAL',alter_phase,lambda x:x['kind']=='resume_leave',"new phase changed on Continue"),
+ ('negative_attack_time','guarded_support_finish','BATTERY_ENEMY_ATTACKS',alter_attack_time,lambda x:bool(x['attacks']),"enemy attack timestamp outside actual battle")
 ]
 out=[]
-for tag,arm,marker,mutate,predicate in tests:
+for tag,arm,marker,mutate,predicate,expected_reason in tests:
  with tempfile.TemporaryDirectory() as td:
   root=pathlib.Path(td)
   for sub in ('probes','routes'):
@@ -26,16 +26,17 @@ for tag,arm,marker,mutate,predicate in tests:
    for p in (source/sub/'holdout').glob(base+'*.log'):shutil.copy2(p,dest/p.name)
   p=root/'routes'/'holdout'/f'{base}-{arm}.log'
   lines=p.read_text().splitlines()
-  for i,line in enumerate(lines):
-   if line.startswith(marker+' '):
-    x=json.loads(line[len(marker)+1:])
-    if predicate(x):
-     lines[i]=marker+' '+json.dumps(mutate(x));break
-  else: raise RuntimeError('missing mutation target')
+  indices=[i for i,line in enumerate(lines) if line.startswith(marker+' ') and predicate(json.loads(line[len(marker)+1:]))]
+  if not indices: raise RuntimeError('missing mutation target')
+  i=indices[-1] if tag=='resumed_rng' else indices[0]
+  x=json.loads(lines[i][len(marker)+1:])
+  lines[i]=marker+' '+json.dumps(mutate(x))
   p.write_text('\n'.join(lines)+'\n')
   try:
    v.verify_case(root,c)
   except AssertionError as e:
+   if expected_reason not in str(e):
+    raise RuntimeError(tag+' rejected by wrong gate: '+str(e))
    out.append({'case':tag,'rejected':True,'reason':str(e)})
   else:raise RuntimeError('mutation accepted '+tag)
 pathlib.Path(sys.argv[2]).write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n")

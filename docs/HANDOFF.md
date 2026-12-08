@@ -1,14 +1,16 @@
 # Misdeal — next session
 
-## 2026-12-08 — Continue from Combat Diversity 6.9i
+## 2026-12-08 — Continue from Combat Diversity 6.9i verifier repair
 
-- Current implementation commit: `4ce1c1a9ae6dcc8b23aa2dbe2bc1b118addffe15`, branch `art/battery-role-concepts`.
+- Current implementation before verifier repair: `4ce1c1a9ae6dcc8b23aa2dbe2bc1b118addffe15`; current branch is `art/battery-role-concepts`. The next commit adds replay dispatch and stronger negative assertions.
 - Draft PR: [#163](https://github.com/zampolit73/Misdeal/pull/163), stacked on draft [#162](https://github.com/zampolit73/Misdeal/pull/162). Do not merge either.
-- New [6.9i support-focus diagnostic Action](https://github.com/zampolit73/Misdeal/actions/runs/47996834165) is in progress. It adds a QA-only runner and enemy attack telemetry; only the second ASSAULT priority for rear Mage/Ranger changes from weakest to support. The rest of depth40, Knight-first DEFEND nearest, 2s/4s holds, stats, arena and RNG implementation remain unchanged.
-- Frozen diagnostic cases: 29402, 29419, 29706, 29525, 29602. Controls include default/spread/guarded/front4/depth40/first DEFEND/6.9h weakest late finish. The candidate has direct and Continue-resumed routes.
-- Nine previously selected natural holdouts from the earlier 60-profile blind cohort are reused exactly. Only their probe eligibility is revalidated; no target fights run in 6.9i diagnostic.
-- New marker `BATTERY_ENEMY_ATTACKS` records combat time, enemy attacker/target, positions/distance, damage/range/cooldown, target HP, active plan stage, Court verdict phase/marked hero, and Threadbare tether state. Timed positive damage must reconcile exactly with `BATTERY_FRONT_PRESSURE`; direct and resumed candidate timelines must match.
-- 6.9h weakest late finishing remains rejected: 29402 and 29706 add Knight downs; 29419 survives at 0.15 HP. Aggregate metrics are not enough to accept.
+- First [6.9i Action 47996834165](https://github.com/zampolit73/Misdeal/actions/runs/47996834165) completed import/GUT, all 45 routes and nine frozen probes, but the shared replay verifier omitted the new support mode from its special-receipt allowlist. It rejected the valid support plan before tactical comparison. The negative gate also counted early errors as mutation rejections; now require the exact intended assertion for each tamper case. Rerun after the fix; no tactical result is accepted from the first run.
+- The synthetic target encounter is `qa_diversity_last_battery` (skeleton sentinels + ranged bone archers), not the production Threadbare/Court encounter resources. Their tether/verdict controllers are absent from this fixture. Support priority selects the ranged bone archer; do not claim this test exercises special controller mechanics.
+- Frozen diagnostic cases: 29402, 29419, 29706, 29525, 29602. Controls include default/spread/guarded/front4/depth40/first DEFEND/6.9h weakest late finish. Candidate has direct and Continue-resumed routes.
+- Nine previously selected natural holdouts from the earlier 60-profile blind cohort are reused exactly. Only probe eligibility is revalidated; no target fights run on those nine.
+- `BATTERY_ENEMY_ATTACKS` records encounter ID, combat time, attacker/target, distance, target HP, active plan stage, and whether Court/Threadbare controllers are present; when present, it records their state. Timed positive damage reconciles to `BATTERY_FRONT_PRESSURE`; direct/resumed candidate timelines must match.
+- Raw exploratory logs (not strict acceptance): 29402/29706 Knight deaths and 29419 at 0.15 HP persist; 29525 worsens, 29602 improves versus late finishing. The candidate is not accepted.
+- 6.9h weakest late finishing remains rejected; 29402 and 29706 add Knight downs; 29419 survives at 0.15 HP. Aggregate metrics are not enough to accept.
 - 6.9h remote pilot [47994151879](https://github.com/zampolit73/Misdeal/actions/runs/47994151879) correctly failed strict probe validation on unselected seed 29851 due to 106 ObjectDB instances / 3 resources still in use at exit. Do not waive or hide this. Preserve the earlier nine selected holdouts.
 - Reward boundary repair [CI 47992854839](https://github.com/zampolit73/Misdeal/actions/runs/47992854839) is green and independently verified. Court 54-case matrix [47994428519](https://github.com/zampolit73/Misdeal/actions/runs/47994428519) is green.
 - PR smoke [47994428491](https://github.com/zampolit73/Misdeal/actions/runs/47994428491) is red because draft #162 introduces a 47th ordinary Act I card while readiness expects 46. Keep the test strict until the card is approved; no silent count update.

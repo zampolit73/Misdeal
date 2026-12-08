@@ -115,7 +115,7 @@ def compare(root, category, c, modes=MODES, extra_receipt=None):
         d=rows(tr,"deal")
         check(len(d)<=1 and (d[0]["target"] if d else "")==target, "actual target differs from natural probe")
         arm=route(ctrl,tr,digest,"battery135",target,slot,lane_bounds=(90,279,1080,163))
-        ps=extra_receipt(path,tr,risk,target) if m in ("guarded","guarded-resumed","guarded3","guarded3-resumed","guarded_front4","guarded_front4-resumed","guarded_depth40","guarded_depth40-resumed","guarded_finish","guarded_finish-resumed","guarded_late_finish","guarded_late_finish-resumed") and extra_receipt else (screen_receipt(path,tr,risk,target) if m=="screen" else prep.preparation_receipt(path,tr,m,risk,target))
+        ps=extra_receipt(path,tr,risk,target) if m in ("guarded","guarded-resumed","guarded3","guarded3-resumed","guarded_front4","guarded_front4-resumed","guarded_depth40","guarded_depth40-resumed","guarded_finish","guarded_finish-resumed","guarded_late_finish","guarded_late_finish-resumed","guarded_support_finish","guarded_support_finish-resumed") and extra_receipt else (screen_receipt(path,tr,risk,target) if m=="screen" else prep.preparation_receipt(path,tr,m,risk,target))
         rs=markers(path,"BATTERY_REPLAY_PRE")
         check(len(rs)==len(ps), "full checkpoint count")
         if target:

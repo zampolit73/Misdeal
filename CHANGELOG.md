@@ -3,8 +3,10 @@
 ## 2026-12-08 — Combat Diversity 6.9i QA
 
 - Added a QA-only support-target interruption candidate for the Last Battery. Rear Mage/Ranger second ASSAULT priority changes from weakest to support; production battle AI and game balance remain untouched.
-- Added read-only enemy attack timing/target telemetry, with exact reconciliation to the existing ordinary damage ledger and direct-vs-Continue timeline checks.
+- Added read-only enemy attack timing/target telemetry, including the active QA encounter ID and explicit presence/state of special encounter controllers; reconciles to the ordinary damage ledger and direct-vs-Continue timeline checks.
+- Fixed the shared replay verifier's special-receipt allowlist for the new support mode and strengthened negative tests so each mutation must fail at its intended assertion.
 - Reused the same nine previously selected natural holdouts; no target fights run during the diagnostic pilot.
+- First 6.9i CI attempt completed routes but did not reach tactical comparison because the shared verifier omitted the new mode; raw observations are explicitly non-acceptance evidence. The synthetic fixture has no Threadbare/Court controllers.
 - Recorded the 6.9h remote resource-exit issue on unselected seed 29851 (106 ObjectDB instances, 3 resources still in use at exit); strict QA remains unwaived.
 - 6.9h weakest late finishing remains rejected; PR #163 stays draft. No merge/release.
 

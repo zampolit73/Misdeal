@@ -8,6 +8,7 @@ name: Last Battery 6.9i support-target interruption diagnostic pilot
       - 'scripts/dev/battery_campaign_support_focus_run.gd'
       - 'scripts/ci/run_battery_campaign_support_focus_pilot.sh'
       - 'scripts/ci/verify_battery_campaign_support_focus_pilot.py'
+      - 'scripts/ci/verify_battery_campaign_replay.py'
       - 'scripts/ci/test_battery_campaign_support_focus_gate.py'
       - 'docs/qa/combat_diversity_69i/*'
 permissions:

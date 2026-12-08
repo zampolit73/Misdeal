@@ -74,28 +74,28 @@ func _observe_enemy_attack(attacker: BattleUnit, victim: BattleUnit) -> void:
 
 	var court_state: Dictionary = {}
 	var court: Variant = exposure_battle.get("court_verdict_controller")
-	if court != null and is_instance_valid(court):
+	court_state["present"] = court != null and is_instance_valid(court)
+	if bool(court_state["present"]):
 		var marked: Variant = court.get("marked_hero")
 		var marked_role := str(marked.visual_role) if is_instance_valid(marked) else ""
-		court_state = {
-			"phase": str(court.get("phase")),
-			"marked_role": marked_role,
-			"marked_target": is_instance_valid(marked) and marked == victim
-		}
+		court_state["phase"] = str(court.get("phase"))
+		court_state["marked_role"] = marked_role
+		court_state["marked_target"] = is_instance_valid(marked) and marked == victim
 
 	var thread_state: Dictionary = {}
 	var tether: Variant = exposure_battle.get("thread_tether_controller")
-	if tether != null and is_instance_valid(tether):
+	thread_state["present"] = tether != null and is_instance_valid(tether)
+	if bool(thread_state["present"]):
 		var puppeteer: Variant = tether.get("puppeteer")
-		var linked := attacker.visual_role == "bone_marionette" and bool(tether.is_linked(attacker))
-		thread_state = {
-			"puppeteer_alive": is_instance_valid(puppeteer) and bool(puppeteer.alive),
-			"attacker_linked": linked
-		}
+		thread_state["puppeteer_alive"] = is_instance_valid(puppeteer) and bool(puppeteer.alive)
+		thread_state["attacker_linked"] = bool(tether.is_linked(attacker))
 
 	var attacker_position := attacker.global_position
 	var victim_position := victim.global_position
+	var encounter: Variant = exposure_battle.get("encounter")
+	var encounter_id := str(encounter.encounter_id) if encounter != null else ""
 	enemy_attack_events.append({
+		"encounter": encounter_id,
 		"time": _combat_time(),
 		"attacker": attacker.visual_role,
 		"target": victim.visual_role,
