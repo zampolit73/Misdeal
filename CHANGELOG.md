@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## 2026-12-08 — Last Battery 6.16 actual off-deck campaign
+
+- Independently verified exact 6.14 native canonical and boot evidence plus 6.15 model. Added actual isolated Main→Table→Battle→Reward→Continue natural pilot, fixed QA-only terminal WAV drain; final 15/15 clean, 206 checks, 2 wins/2 refusals/11 no-offer. New exact-gate GUT 8/8 (94), strict CI and receipts. No live deck, production loader or RNG changes. Confirmed #162 native exit diagnostics independently.
+
 ## 2026-12-08 — Last Battery 6.15 isolated model
 
 - Add disposable exact natural policy/old-save model; 2×288 identical role/seed runs, 27,126 checks, 89 appearances VI–VIII, 31 hold-return pairs, prior 46/47 schema-3 fixtures restore exactly. GUT save 14/14 (275), four deliberate verifier rejects. Independent CI. No actual combat, normal deck or RNG/save schema change. [Report](docs/COMBAT_DIVERSITY_6_15.md).

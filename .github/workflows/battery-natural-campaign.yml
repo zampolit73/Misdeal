@@ -1,0 +1,56 @@
+name: Last Battery off-deck actual campaign pilot
+"on":
+  workflow_dispatch:
+  push:
+    branches: [art/battery-role-concepts]
+    paths:
+      - '.github/workflows/battery-natural-campaign.yml'
+      - 'scripts/dev/battery_natural_campaign_run.gd'
+      - 'scripts/ci/verify_battery_natural_campaign.py'
+      - 'scripts/ci/fixtures/battery_natural_campaign/**'
+      - 'scripts/core/scene_transition.gd'
+      - 'tests/unit/test_battery_native_qa_gate.gd'
+permissions:
+  contents: read
+env:
+  GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+jobs:
+  real-campaign-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and exact gate
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery-natural"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+          XDG_DATA_HOME=$(mktemp -d) timeout 180s "$GODOT" --headless --path . -s res://addons/gut/gut_cmdln.gd -gconfig= -gtest=res://tests/unit/test_battery_native_qa_gate.gd -gexit 2>&1 | tee "$dest/gate-gut.log"
+      - name: Actual campaign, legacy RNG, no forced offer or result
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery-natural"
+          for group in initial followup; do
+            mkdir -p "$dest/$group"
+            cp "scripts/ci/fixtures/battery_natural_campaign/$group.tsv" "$dest/$group/cases.tsv"
+            while read -r role seed policy mode; do
+              base="$dest/$group/$role-$seed"
+              home=$(mktemp -d /tmp/misdeal-control-battery-XXXXXX)
+              status=0
+              XDG_DATA_HOME="$home" MISDEAL_QA_WARM_SCENE_SCRIPTS=1 timeout 150s "$GODOT" --headless --path . --script res://scripts/dev/battery_natural_campaign_run.gd --fixed-fps 60 -- "$role" "$seed" "$policy" staged "$mode" > "$base.log" 2>&1 || status=$?
+              echo "$status" > "$base.exit"
+              rm -rf "$home"
+            done < "$dest/$group/cases.tsv"
+          done
+          python3 scripts/ci/verify_battery_natural_campaign.py "$dest" initial followup
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery-natural-campaign
+          path: ${{ runner.temp }}/battery-natural
+          if-no-files-found: error
+          retention-days: 14

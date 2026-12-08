@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**2026-12-08 — Battery 6.16 actual natural F5-path pilot.** [Report](COMBAT_DIVERSITY_6_16.md). Exact canonical native, boot native, model ZIP verification complete; actual disposable headless 15/15 clean after exit drain, two natural wins and two refusals. Next independent #162 native lifetime gate confirmed by raw logs, broader actual native campaign/production loading frame/startup/peak, Ranger-led/formation1/VII opportunities and owner/rights review. No production list or loader switch.
+
 **2026-12-08 — Battery 6.15 model proof.** [Report](COMBAT_DIVERSITY_6_15.md): exact repeat 288 role/seed model cohort, no early offers, hold/reject/return covered, old 46/47 v3 disk fixtures restored. Next exact native 6.14 boot/canonical + own real natural F5 routes, human art, production frame/startup/peak. Keep new card off-deck and #162/rights gates separate.
 
 **2026-12-08 — Battery 6.14.** [Report](COMBAT_DIVERSITY_6_14.md). Corrected exact native boot Main scope after independently reproducing red 4/4; actual canonical staged X11 visual/input review workflow added, local strict 80/80. Next both actual native gates, owner and card appearance, production loading/startup/peak/broader and old saves/natural draw. Main and live deck held, #162 and licensing independent.

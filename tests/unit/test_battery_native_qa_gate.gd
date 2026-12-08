@@ -108,3 +108,12 @@ func test_boot_warm_uses_the_same_driver_isolation() -> void:
 		assert_true(ResourceLoader.exists(path, "PackedScene"), "boot resource exists: " + path)
 		assert_false(seen.has(path), "unique boot path")
 		seen[path] = true
+
+func test_natural_candidate_warm_only_exact_headless_single_scene() -> void:
+	var args := PackedStringArray(["--script", "res://scripts/dev/battery_natural_campaign_run.gd"])
+	assert_true(GATE._qa_scene_script_warm_allowed(true, PROFILE, "headless", args, "1"))
+	assert_false(GATE._qa_scene_script_warm_allowed(true, PROFILE, "headless", args, "boot"))
+	assert_false(GATE._qa_scene_script_warm_allowed(true, PROFILE, "X11", args, "1"))
+	assert_false(GATE._qa_scene_script_warm_allowed(true, PROFILE, "headless", args, ""))
+	assert_false(GATE._qa_scene_script_warm_allowed(false, PROFILE, "headless", args, "1"))
+	assert_false(GATE._qa_scene_script_warm_allowed(true, "/home/player", "headless", args, "1"))

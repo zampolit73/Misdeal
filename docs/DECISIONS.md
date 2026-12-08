@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**2026-12-08 — Actual off-deck trial and headless teardown.** Candidate append scoped to before protagonist confirmation in exact disposable driver; retain legacy global RNG and normal scene/actions, no synthetic build/outcome, no exact seed contract. Only QA debug headless warm-single, terminal mixer drain strictly after result (no further gameplay); engine diagnostics remain strict. Do not generalize to production or admit candidate from finite pilot. [6.16 report](COMBAT_DIVERSITY_6_16.md).
+
 **2026-12-08 — Last Battery natural draw candidate proof only.** Keep provisional eligibility VI, tier 1. Test an append to the disposable model's remaining pool while leaving production list unchanged; existing saves must restore their exact IDs, not be migrated into new pools. Sample distribution is not a commitment to guaranteed encounter frequency or production RNG change. [6.15 report](COMBAT_DIVERSITY_6_15.md).
 
 **2026-12-08 — Native scope evidence.** Actual Main Continue returns are part of the native campaign transition contract; add only Main rather than relaxing prepared-path verification. Canonical off-deck QA uses its own exact disposable four-root X11 driver, not a production loader switch or natural draw. Native viewport dispatch and captured phase proof distinct from human approval. [6.14 report](COMBAT_DIVERSITY_6_14.md).

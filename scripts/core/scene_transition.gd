@@ -278,6 +278,8 @@ static func _qa_scene_script_warm_allowed(debug: bool, data_dir: String, display
 	var profile := data_dir.simplify_path()
 	if driver == "res://scripts/dev/battery_registered_smoke.gd":
 		return profile.begins_with("/tmp/misdeal-battery610-") and (display == "headless" or (display == "X11" and opt_in == "boot"))
+	if driver == "res://scripts/dev/battery_natural_campaign_run.gd":
+		return display == "headless" and opt_in == "1" and profile.begins_with("/tmp/misdeal-control-")
 	if driver == "res://scripts/dev/battery_campaign_guarded_native_run.gd":
 		return display == "X11" and profile.begins_with("/tmp/misdeal-control-")
 	return false
