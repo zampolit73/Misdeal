@@ -1,0 +1,77 @@
+{
+  "model_only": true,
+  "exact_fresh_process_match": true,
+  "samples": [
+    {
+      "log_sha256": "979de2025dc66c5087160d2daab29f22a15b8c6b3d6f0d1186a7734b36519531",
+      "receipt": {
+        "appearances_by_role": {
+          "knight": 34,
+          "mage": 34,
+          "ranger": 21
+        },
+        "base_count": 47,
+        "checks": 13563,
+        "chosen": 57,
+        "first_offer": {
+          "6": 35,
+          "7": 26,
+          "8": 28
+        },
+        "fixture_count": 48,
+        "held": 31,
+        "mode": "off_deck_candidate_model",
+        "old_save_disk_roundtrip": [
+          46,
+          47
+        ],
+        "rejected": 32,
+        "returned": 31,
+        "returns_at_intervention": 2,
+        "runs": 288,
+        "runs_with_offer": 89
+      }
+    },
+    {
+      "log_sha256": "979de2025dc66c5087160d2daab29f22a15b8c6b3d6f0d1186a7734b36519531",
+      "receipt": {
+        "appearances_by_role": {
+          "knight": 34,
+          "mage": 34,
+          "ranger": 21
+        },
+        "base_count": 47,
+        "checks": 13563,
+        "chosen": 57,
+        "first_offer": {
+          "6": 35,
+          "7": 26,
+          "8": 28
+        },
+        "fixture_count": 48,
+        "held": 31,
+        "mode": "off_deck_candidate_model",
+        "old_save_disk_roundtrip": [
+          46,
+          47
+        ],
+        "rejected": 32,
+        "returned": 31,
+        "returns_at_intervention": 2,
+        "runs": 288,
+        "runs_with_offer": 89
+      }
+    }
+  ],
+  "save_gut": {
+    "tests": 14,
+    "assertions": 275,
+    "exit": 0
+  },
+  "mutations_rejected": [
+    "early first offer",
+    "missing 46-card old fixture",
+    "mismatched fresh process receipt",
+    "engine exit leak"
+  ]
+}

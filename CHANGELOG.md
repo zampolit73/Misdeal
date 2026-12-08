@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## 2026-12-08 — Last Battery 6.15 isolated model
+
+- Add disposable exact natural policy/old-save model; 2×288 identical role/seed runs, 27,126 checks, 89 appearances VI–VIII, 31 hold-return pairs, prior 46/47 schema-3 fixtures restore exactly. GUT save 14/14 (275), four deliberate verifier rejects. Independent CI. No actual combat, normal deck or RNG/save schema change. [Report](docs/COMBAT_DIVERSITY_6_15.md).
+
 ## 2026-12-08 — Last Battery 6.14 native transition scope
 
 - Reproduce four exact native boot FAILs: clean gameplay/exit (220 checks), missing Main path twice each. Add Main to 13-root native campaign preparation, retain 4-root canonical stage and strict verifier.

@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**2026-12-08 — Last Battery natural draw candidate proof only.** Keep provisional eligibility VI, tier 1. Test an append to the disposable model's remaining pool while leaving production list unchanged; existing saves must restore their exact IDs, not be migrated into new pools. Sample distribution is not a commitment to guaranteed encounter frequency or production RNG change. [6.15 report](COMBAT_DIVERSITY_6_15.md).
+
 **2026-12-08 — Native scope evidence.** Actual Main Continue returns are part of the native campaign transition contract; add only Main rather than relaxing prepared-path verification. Canonical off-deck QA uses its own exact disposable four-root X11 driver, not a production loader switch or natural draw. Native viewport dispatch and captured phase proof distinct from human approval. [6.14 report](COMBAT_DIVERSITY_6_14.md).
 
 **2026-12-08 — Last Battery card versus arena.** Use a dedicated illustrative card scene, not the arena panorama itself, at established 448×274; the new isolated card art is a candidate, not approved art, and not part of the approved-art lock set until owner selection. Do not alter the approved B scene or combat resources; no change to live pool. Preserve generated source/prompt/hashes and separate development provenance from distribution clearance. [6.13 report](COMBAT_DIVERSITY_6_13.md).
