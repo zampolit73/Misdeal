@@ -34,9 +34,12 @@ func _ok(condition: bool, message: String) -> bool:
 		quit(1)
 	return condition
 
+func _natural_renderer_allowed() -> bool:
+	return DisplayServer.get_name()=="headless"
+
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
-	if not _ok(OS.is_debug_build() and DisplayServer.get_name()=="headless" and OS.get_user_data_dir().simplify_path().begins_with("/tmp/misdeal-control-") and args.size()==5 and args[4] in ["choose","reject"],"isolated headless candidate args"): return
+	if not _ok(OS.is_debug_build() and _natural_renderer_allowed() and OS.get_user_data_dir().simplify_path().begins_with("/tmp/misdeal-control-") and args.size()==5 and args[4] in ["choose","reject"],"isolated candidate args"): return
 	mode=args[4]
 	save=load("res://scripts/core/run_save_service.gd").instance()
 	await super._run()

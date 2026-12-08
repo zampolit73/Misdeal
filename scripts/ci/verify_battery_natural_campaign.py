@@ -10,9 +10,9 @@ CARD = 'last_battery'
 MAIN = 'res://scenes/main/main.tscn'
 
 
-def verify_case(root, role, seed, policy, mode):
+def verify_case(root, role, seed, policy, mode, require_warm=True):
     name = f'{role}-{seed}'
-    log, receipt = read_route(root, name)
+    log, receipt = read_route(root, name, require_warm=require_warm)
     rows = markers(log, 'BATTERY_NATURAL_RESULT ')
     require(len(rows) == 1 and receipt['exit_code'] == 0, f'{name}: no valid terminal result')
     r = rows[0]

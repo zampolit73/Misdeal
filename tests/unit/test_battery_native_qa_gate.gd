@@ -117,3 +117,19 @@ func test_natural_candidate_warm_only_exact_headless_single_scene() -> void:
 	assert_false(GATE._qa_scene_script_warm_allowed(true, PROFILE, "headless", args, ""))
 	assert_false(GATE._qa_scene_script_warm_allowed(false, PROFILE, "headless", args, "1"))
 	assert_false(GATE._qa_scene_script_warm_allowed(true, "/home/player", "headless", args, "1"))
+
+func test_natural_profile_isolated_both_modes_and_renderers() -> void:
+	var args := PackedStringArray(["--script","res://scripts/dev/battery_natural_profile_run.gd"])
+	var profile := "/tmp/misdeal-control-battery-profile-gate/godot/app_userdata/Misdeal"
+	for renderer in ["X11","headless"]:
+		for arm in ["1","boot"]:
+			assert_true(GATE._qa_scene_script_warm_allowed(true,profile,renderer,args,arm))
+			assert_false(GATE._qa_scene_script_warm_allowed(false,profile,renderer,args,arm))
+			assert_false(GATE._qa_scene_script_warm_allowed(true,PROFILE,renderer,args,arm))
+			assert_false(GATE._qa_scene_script_warm_allowed(true,profile,renderer,PackedStringArray(),arm))
+	assert_false(GATE._qa_scene_script_warm_allowed(true,profile,"X11",args,""))
+	assert_true(GATE._qa_natural_profile_allowed(true,profile,"X11",args), "legacy comparison")
+	assert_false(GATE._qa_natural_profile_allowed(false,profile,"X11",args))
+	assert_false(GATE._qa_natural_profile_allowed(true,PROFILE,"X11",args))
+	assert_false(GATE._qa_natural_profile_allowed(true,profile,"X11",PackedStringArray()))
+	assert_false(GATE._qa_natural_profile_allowed(true,profile,"X11",PackedStringArray(["--script",DRIVER])))

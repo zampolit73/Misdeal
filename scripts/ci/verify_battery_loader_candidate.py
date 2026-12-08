@@ -40,19 +40,19 @@ def markers(log, prefix):
     return [json.loads(line[len(prefix):]) for line in log.splitlines() if line.startswith(prefix)]
 
 
-def read_route(root, name, boot=False):
+def read_route(root, name, boot=False, require_warm=True):
     raw = (root / f'{name}.log').read_bytes()
     log = raw.decode('utf-8', errors='replace')
     exit_code = int((root / f'{name}.exit').read_text())
     warm = markers(log, WARM)
-    require(bool(warm), f'{name}: missing actual warm-single receipt')
+    require(bool(warm) if require_warm else not warm, f'{name}: unexpected warm-single receipt state')
     for row in warm:
         require(row['loaded'] is True and row['subthreads'] is False, f'{name}: wrong loader / missing resource')
         require(row['scripts'] > 0 and row['main_thread_us'] >= 0 and row['threaded_wait_us'] >= 0,
                 f'{name}: invalid timing or dependency receipt')
     result = {'name': name, 'exit_code': exit_code, 'log_sha256': hashlib.sha256(raw).hexdigest(),
                  'engine_diagnostics': [line for line in log.splitlines() if BAD.search(line)], 'transitions': warm,
-                 'max_main_thread_us': max(row['main_thread_us'] for row in warm)}
+                 'max_main_thread_us': max((row['main_thread_us'] for row in warm), default=None)}
     if boot:
         prep = markers(log, BOOT)
         require(len(prep) == 1 and log.index(BOOT) < log.index(WARM), f'{name}: missing single pre-transition boot')

@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**2026-12-08 — Last Battery 6.18 loading diagnosis.** [Report](COMBAT_DIVERSITY_6_18.md). Native natural profile three arms arranged; local boot script pass, full-frame fails (ready ~204ms Battery, 245ms Kennels, 187ms Table); prioritize measuring then shrinking incoming ready stalls, not global boot activation. Check exact native #162 before dependency promotion; owner art, release rights and production gates remain.
+
 **2026-12-08 — Last Battery 6.17 / Kennels dependency.** [Report](COMBAT_DIVERSITY_6_17.md). #162 5.11b warm headless 30/30 strict clean, native coverage and actual input/aggregate CI pending. Stack validated 80 canonical + 15 real natural + 2 Kennels, GUT 16/16. Next inspect exact CI, native natural and production loading frame/startup/peak, owner/rights before admission. No production change.
 
 **2026-12-08 — Battery 6.16 actual natural F5-path pilot.** [Report](COMBAT_DIVERSITY_6_16.md). Exact canonical native, boot native, model ZIP verification complete; actual disposable headless 15/15 clean after exit drain, two natural wins and two refusals. Next independent #162 native lifetime gate confirmed by raw logs, broader actual native campaign/production loading frame/startup/peak, Ranger-led/formation1/VII opportunities and owner/rights review. No production list or loader switch.

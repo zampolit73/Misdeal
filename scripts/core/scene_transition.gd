@@ -184,14 +184,19 @@ func change_to(scene_path: String) -> void:
 			load_path = "res://scenes/dev/kennels_campaign_trial/battle.tscn"
 		elif qa_armory_trial_active():
 			load_path = "res://scenes/dev/armory_campaign_trial/battle.tscn"
+	var profiling := _qa_natural_profile_enabled()
+	var load_started := Time.get_ticks_usec() if profiling else 0
 	var packed_scene: PackedScene = await _load_scene(load_path)
+	var load_us := Time.get_ticks_usec()-load_started if profiling else 0
 	if packed_scene == null:
 		_reset_veil()
 		return
 
 	# Instantiate before the blackout. _ready() does not run until the node is
 	# added to the tree, so this removes another chunk of work from the swap.
+	var instantiate_started := Time.get_ticks_usec() if profiling else 0
 	var next_scene: Node = packed_scene.instantiate()
+	var instantiate_us := Time.get_ticks_usec()-instantiate_started if profiling else 0
 	if next_scene == null:
 		push_error("Could not instantiate scene: %s" % scene_path)
 		_reset_veil()
@@ -211,7 +216,9 @@ func change_to(scene_path: String) -> void:
 
 	# Add the new scene while the old one still exists. There is never a frame
 	# where the viewport has no scene beneath the persistent autoload layer.
+	var ready_started := Time.get_ticks_usec() if profiling else 0
 	tree.root.add_child(next_scene)
+	var ready_us := Time.get_ticks_usec()-ready_started if profiling else 0
 	tree.current_scene = next_scene
 	# D369: chapter transitions retain the same persistent ambience mixer.
 	# Table and Battle select their precise location in their own _ready().
@@ -239,6 +246,8 @@ func change_to(scene_path: String) -> void:
 	fade_in.tween_property(_veil, "modulate:a", 0.0, FADE_IN_TIME)
 	await fade_in.finished
 
+	if profiling:
+		print("BATTERY_PROFILE_SWAP ", JSON.stringify({"scene":load_path,"load_wall_us":load_us,"instantiate_us":instantiate_us,"add_child_ready_us":ready_us,"transition_wall_us":Time.get_ticks_usec()-load_started}))
 	_reset_veil()
 
 
@@ -268,6 +277,15 @@ func _qa_battery_direct_load_enabled() -> bool:
 # 6.11: opt-in candidate for measuring main-thread script preparation while
 # retaining the existing async scene load, exact veil and ordinary input path.
 # This cannot be enabled by F5/F6 or by a release/player profile.
+static func _qa_natural_profile_allowed(debug: bool, data_dir: String, display: String, args: PackedStringArray) -> bool:
+	if not debug or display not in ["headless","X11"] or not data_dir.simplify_path().begins_with("/tmp/misdeal-control-battery-profile-"):
+		return false
+	var index := args.find("--script")
+	return index>=0 and index==args.rfind("--script") and not args.has("-s") and index+1<args.size() and args[index+1]=="res://scripts/dev/battery_natural_profile_run.gd"
+
+func _qa_natural_profile_enabled() -> bool:
+	return _qa_natural_profile_allowed(OS.is_debug_build(),OS.get_user_data_dir(),DisplayServer.get_name(),OS.get_cmdline_args())
+
 static func _qa_scene_script_warm_allowed(debug: bool, data_dir: String, display: String, args: PackedStringArray, opt_in: String) -> bool:
 	if not debug or opt_in not in ["1", "boot"] or display not in ["headless", "X11"]:
 		return false
@@ -280,6 +298,8 @@ static func _qa_scene_script_warm_allowed(debug: bool, data_dir: String, display
 		return profile.begins_with("/tmp/misdeal-battery610-") and (display == "headless" or (display == "X11" and opt_in == "boot"))
 	if driver == "res://scripts/dev/battery_natural_campaign_run.gd":
 		return display == "headless" and opt_in == "1" and profile.begins_with("/tmp/misdeal-control-")
+	if driver == "res://scripts/dev/battery_natural_profile_run.gd":
+		return _qa_natural_profile_allowed(debug,data_dir,display,args)
 	if driver == "res://scripts/dev/battery_campaign_guarded_native_run.gd":
 		return display == "X11" and profile.begins_with("/tmp/misdeal-control-")
 	return false
@@ -321,8 +341,13 @@ func _prepare_boot_scene_scripts() -> void:
 	var paths: Array[String] = []
 	paths.assign(BOOT_STAGED_SCENES)
 	var args := OS.get_cmdline_args()
-	if DisplayServer.get_name() == "X11" and args[args.find("--script")+1] == "res://scripts/dev/battery_campaign_guarded_native_run.gd":
+	var driver := args[args.find("--script")+1]
+	if DisplayServer.get_name() == "X11" and driver == "res://scripts/dev/battery_campaign_guarded_native_run.gd":
 		paths.append_array(BOOT_NATIVE_ADDITIONAL_SCENES)
+	elif driver == "res://scripts/dev/battery_natural_profile_run.gd":
+		for path: String in BOOT_NATIVE_ADDITIONAL_SCENES:
+			if not path.begins_with("res://scenes/dev/"):
+				paths.append(path)
 	for path: String in paths:
 		var scripts := _warm_scene_scripts(path)
 		for script: Resource in scripts:

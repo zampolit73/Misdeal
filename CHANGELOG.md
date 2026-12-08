@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## 2026-12-08 — Last Battery 6.18 performance diagnosis
+
+- Add exact isolated real-campaign three-arm performance profile, actual native target click support, process/draw/host peak memory and swap phase receipts; independent local headless comparison and phase spots quantify incoming ready stalls. GUT 9/9 (116), four tamper rejects; verified remote 6.16 and #162 headless ZIPs. Native profile queued; production loader/live deck unchanged.
+
 ## 2026-12-08 — Last Battery 6.17 stacked Kennels candidate
 
 - Corrected #162 coverage/lifetime diagnosis, synchronized independent 5.11b QA repair into Battery stack while retaining both exact distinct driver gates. Warm Kennels local 30/30 strict, 12 wins; combined GUT 16/16 (174), Battery staged 80/80 and natural 15/15 clean 206, two Kennels actual spot checks clean even with both flags enabled. Native #162 CI and production/owner/rights remain. No main merge.
