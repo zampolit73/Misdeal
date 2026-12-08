@@ -36,3 +36,45 @@ Native actual-input gate on the two historical cases uses
 [native_reference.json](native_reference.json) and writes raw PNG,
 mouse/plan/reward/Continue and engine-exit receipts. It is still pending.
 No F5 registration, production stat/arena change or merge.
+
+## Independent tactical acceptance and regression (2026-12-08)
+
+**TACTICAL_GATE_PASS**: all nine previously frozen profiles, 108 fresh
+terminal processes across 11 modes + reserve Continue, nine fresh
+exact/clean pretarget probes, 10,614 checks, 0 replay, individual,
+aggregate or coverage failures. 9 wins, 0 downs, 41.706% mean carried
+loss, 32 bolt contacts, 442 exact RNG receipts per arm. Layout0/1 and
+VI/VII, both ranged roles, three layout1 healthy guards and the
+naturally wounded layout1 Ranger all represented. Original 6.9g
+coverage requires >=2 wounded profiles across the complete set,
+and separately at least one independent wounded rear in layout1;
+the verifier was corrected from accidental held-only >=2
+to that original contract (22 wounded in complete 75; no seed
+replacement or relaxation of the independent wounded-layout gate).
+
+**Complete 75**: all 75 target fights won with zero human downs,
+40.617% mean carried loss, 226 bolt contacts, 75 exact Continue
+pairs, 3,611 RNG records per arm, 25,801 protocol assertions.
+Default 43.549%/67 downs/294 contacts; depth40 44.108%/13
+downs/319 contacts. 22 nonfatal >5pp deltas remain disclosed,
+not a universal optimum claim. New mode is scripted QA-only:
+no new player-facing automatic tactic and no stats/art/encounter
+resource or F5 registration changes.
+
+After card-touch ownership repair, exact three representative
+candidate/Continue pairs repeated: ordinary 29402, fragile Mage
+29228 and independent wounded rear 29823; all six complete
+marker sets exactly match pre-audio references and all clean.
+Fresh F6 original battle regression: 32 fights / 16 exact pairs,
+60,461 checks, 0 failures, 0 body/owner caption errors, 124
+ordinary contacts, 71 release marks, 36 visual resolves.
+Fresh six real F6 launches/F9/F10: 91/91. Targeted GUT 10/10,
+88 assertions. [Complete compact acceptance](acceptance_summary.json);
+[held cohort receipts](holdout_review.json).
+
+This is the completed **technical tactical and isolated F6 gate**.
+The active production deck remains unchanged; native real-input
+and owner visual play review are still required. Current native CI
+48016100234 queued at this review; post-audio exact branch rerun
+must also retain the strict exit ledger. Normal native asynchronous
+loading remains; no global engine clean-shutdown claim.

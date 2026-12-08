@@ -8,6 +8,7 @@ name: Last Battery 6.9j isolated verbose teardown diagnostics
       - 'scripts/ci/run_battery_exit_hygiene.sh'
       - 'scripts/ci/check_battery_exit_hygiene.py'
       - 'scripts/core/scene_transition.gd'
+      - 'scripts/audio/sound_director.gd'
       - 'scripts/dev/act1_control_run.gd'
       - 'scripts/dev/battery_campaign_preparation_run.gd'
       - 'docs/qa/combat_diversity_69j/*'

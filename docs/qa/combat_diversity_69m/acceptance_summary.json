@@ -1,0 +1,516 @@
+{
+  "verdict": "TACTICAL_GATE_PASS",
+  "scope": "isolated natural campaign QA fixture, no production card/registration or native/player approval",
+  "historical": 66,
+  "held": 9,
+  "terminal_candidate_pairs": 75,
+  "held_terminal_arms": 108,
+  "checks": 25801,
+  "rng_receipts_per_arm": 3611,
+  "wounded_profiles": 22,
+  "nonfatal_regressions": 22,
+  "metrics": {
+    "default": {
+      "wins": 75,
+      "downs": 67,
+      "mean_loss_pct": 43.54918674131609,
+      "contacts": 294
+    },
+    "spread": {
+      "wins": 75,
+      "downs": 26,
+      "mean_loss_pct": 52.11288579778381,
+      "contacts": 438
+    },
+    "guarded": {
+      "wins": 75,
+      "downs": 19,
+      "mean_loss_pct": 49.87975493466096,
+      "contacts": 333
+    },
+    "guarded_front4": {
+      "wins": 75,
+      "downs": 16,
+      "mean_loss_pct": 46.57547654546688,
+      "contacts": 324
+    },
+    "guarded_depth40": {
+      "wins": 75,
+      "downs": 13,
+      "mean_loss_pct": 44.10815599664057,
+      "contacts": 319
+    },
+    "guarded_finish": {
+      "wins": 75,
+      "downs": 13,
+      "mean_loss_pct": 44.10815599664057,
+      "contacts": 319
+    },
+    "guarded_reserve_support": {
+      "wins": 75,
+      "downs": 0,
+      "mean_loss_pct": 40.617019680351746,
+      "contacts": 226
+    }
+  },
+  "arena_regression": {
+    "raw_sha256": "5dddb4b6ef6c1c5a5e677d7e5af093f00367d691097f5a5337e858db46c0b0be",
+    "caption_errors": 0,
+    "caption_owner_errors": 0,
+    "caption_samples": 11234,
+    "cases": 32,
+    "checks": 60461,
+    "exact_pairs": 16,
+    "failures": 0,
+    "native_frames": 0,
+    "ordinary_contacts": {
+      "bone_archer": 71,
+      "skeleton": 53
+    },
+    "pairs": 16,
+    "release_marks": 71,
+    "tick_samples": 22436,
+    "visual_resolves": 36,
+    "warning_samples": 2988
+  },
+  "f6_routes": {
+    "raw_sha256": "9df437ef7a90bc2ab93fdfdaac569e337beb536877e795e5b37ae133c34964d7",
+    "checks": 91,
+    "failures": 0,
+    "replays": 6,
+    "routes": 6
+  },
+  "targeted_gut": {
+    "tests": 10,
+    "passed": 10,
+    "assertions": 88
+  },
+  "audio_final_pairs": {
+    "29525-probe": {
+      "archived_match": true,
+      "paired": true,
+      "clean": true,
+      "runs": {
+        "ordinary": {
+          "sha256": "d5ae35015cfd664dcac888c8cedff7f919b4418ca91c0a2b13b7d621b10cc6e5",
+          "exit": 0,
+          "runtime_errors": [],
+          "teardown": []
+        },
+        "verbose": {
+          "sha256": "3696a89a44f0482114dcc4519e29ee674397f0f80091570a43872a11271a6c58",
+          "exit": 0,
+          "runtime_errors": [],
+          "teardown": []
+        }
+      }
+    },
+    "29851-probe": {
+      "archived_match": true,
+      "paired": true,
+      "clean": true,
+      "runs": {
+        "ordinary": {
+          "sha256": "c573460020b756f2d43affe9f2a140e25188c18421f81ea2d7fc3cbb35748af8",
+          "exit": 0,
+          "runtime_errors": [],
+          "teardown": []
+        },
+        "verbose": {
+          "sha256": "a3f4675f9a1586914fd4a3e78397337f3adc37b5d83de9b544a60d3c96dc89e5",
+          "exit": 0,
+          "runtime_errors": [],
+          "teardown": []
+        }
+      }
+    },
+    "29402-support-resumed": {
+      "archived_match": true,
+      "paired": true,
+      "clean": true,
+      "runs": {
+        "ordinary": {
+          "sha256": "41af9b80219d0b4a121e588cd8ea52e0a6a0444bdcba31dbc1b0c6ca31353c09",
+          "exit": 0,
+          "runtime_errors": [],
+          "teardown": []
+        },
+        "verbose": {
+          "sha256": "7d00f9d7d620e0efbbad5352fad515a96652401af7214cee546dc23c250d7a55",
+          "exit": 0,
+          "runtime_errors": [],
+          "teardown": []
+        }
+      }
+    },
+    "29402-default": {
+      "archived_match": true,
+      "paired": true,
+      "clean": true,
+      "runs": {
+        "ordinary": {
+          "sha256": "20ae90ae6523e2792637cd0a78ab953c6773edc92672a64aaca23200242a5b0b",
+          "exit": 0,
+          "runtime_errors": [],
+          "teardown": []
+        },
+        "verbose": {
+          "sha256": "fbad293796dbc3fff7143f01db1c35f91d65f25cdfe3e95c60d38c0ad9558785",
+          "exit": 0,
+          "runtime_errors": [],
+          "teardown": []
+        }
+      }
+    },
+    "29823-probe": {
+      "archived_match": true,
+      "paired": true,
+      "clean": true,
+      "runs": {
+        "ordinary": {
+          "sha256": "d12d849affbd412937448f1e9140d7003050a57d3b8db0e35e6fa3b874f42a3f",
+          "exit": 0,
+          "runtime_errors": [],
+          "teardown": []
+        },
+        "verbose": {
+          "sha256": "96824093f001cdc547f03e15be6211ef3b71d7c8645ccf7114bcde391d5c6e42",
+          "exit": 0,
+          "runtime_errors": [],
+          "teardown": []
+        }
+      }
+    }
+  },
+  "post_audio_candidate_bridge": [
+    {
+      "case": "knight-29402-recruit-7-0",
+      "exact": true,
+      "clean": true,
+      "sha256": "7120784fb05baca335d0d7b3ed5952a70271872f75bd53ec9ce3eab97d18dd82",
+      "receipts": {
+        "BATTERY_COUNTERPART": {
+          "count": 1,
+          "sha256": "db073f93d0cdfa662cc0c15e9fa3fc962cd5d8d45836a48826455cc3d4220de1"
+        },
+        "BATTERY_ENEMY_ATTACKS": {
+          "count": 1,
+          "sha256": "6c8bca99d9604b8cba9b19f4edcb7cb64a996d855683ed2439939fcb8d43e32b"
+        },
+        "BATTERY_FINISH_ATTACKS": {
+          "count": 1,
+          "sha256": "ab1b66ce28ea4d611458c6fda81c5efdcf5475f4326ec4a2953fa1bad15a669e"
+        },
+        "BATTERY_FRONT_PRESSURE": {
+          "count": 1,
+          "sha256": "d75938a802aec827cb4efa0cd829830551816035cecd5d58e1e1fc0f7474b26e"
+        },
+        "BATTERY_PREP": {
+          "count": 1,
+          "sha256": "cbc15c61d19729e54ac1b3e8909ae3754ebf4302adf6ab307014deacaf00ecd8"
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "count": 1,
+          "sha256": "ab8e3a8cd718afb281532d37342ae8edd715541aa45b6c02c49e70d3cb9aa1ff"
+        },
+        "BATTERY_REAR_RESERVE": {
+          "count": 1,
+          "sha256": "a9020ff88ec838b562cde28fea78d3d91c45ae93cc9b4f72267f7d2a6afca52f"
+        },
+        "BATTERY_REPLAY_PRE": {
+          "count": 1,
+          "sha256": "dc6bb5a814df2bd7b0437bf467837f4cf0effad8627cc0e62572890cd29d81fa"
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "count": 54,
+          "sha256": "0c855365c986091d265e24d0bd388ae8e6727339382d678332edbe17ef43e5cf"
+        },
+        "BATTERY_TRIAL": {
+          "count": 9,
+          "sha256": "1a5dc51f4225b6eb10aae247fba971348fbf4ef1aca9965e938c370fa490ca60"
+        },
+        "CONTROL_SUMMARY": {
+          "count": 1,
+          "sha256": "5f409b95aee3d2295f8e1be0422188d2f0ab97572ffcd21bbba1e9cf0dcb7856"
+        }
+      }
+    },
+    {
+      "case": "knight-29402-recruit-7-1",
+      "exact": true,
+      "clean": true,
+      "sha256": "62d8f72acbd67b2646f7cda4cfffb35340588179eadff06d59290a971f9c9e73",
+      "receipts": {
+        "BATTERY_COUNTERPART": {
+          "count": 1,
+          "sha256": "db073f93d0cdfa662cc0c15e9fa3fc962cd5d8d45836a48826455cc3d4220de1"
+        },
+        "BATTERY_ENEMY_ATTACKS": {
+          "count": 1,
+          "sha256": "6c8bca99d9604b8cba9b19f4edcb7cb64a996d855683ed2439939fcb8d43e32b"
+        },
+        "BATTERY_FINISH_ATTACKS": {
+          "count": 1,
+          "sha256": "ab1b66ce28ea4d611458c6fda81c5efdcf5475f4326ec4a2953fa1bad15a669e"
+        },
+        "BATTERY_FRONT_PRESSURE": {
+          "count": 1,
+          "sha256": "d75938a802aec827cb4efa0cd829830551816035cecd5d58e1e1fc0f7474b26e"
+        },
+        "BATTERY_PREP": {
+          "count": 1,
+          "sha256": "cbc15c61d19729e54ac1b3e8909ae3754ebf4302adf6ab307014deacaf00ecd8"
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "count": 1,
+          "sha256": "ab8e3a8cd718afb281532d37342ae8edd715541aa45b6c02c49e70d3cb9aa1ff"
+        },
+        "BATTERY_REAR_RESERVE": {
+          "count": 1,
+          "sha256": "a9020ff88ec838b562cde28fea78d3d91c45ae93cc9b4f72267f7d2a6afca52f"
+        },
+        "BATTERY_REPLAY_PRE": {
+          "count": 1,
+          "sha256": "dc6bb5a814df2bd7b0437bf467837f4cf0effad8627cc0e62572890cd29d81fa"
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "count": 54,
+          "sha256": "0c855365c986091d265e24d0bd388ae8e6727339382d678332edbe17ef43e5cf"
+        },
+        "BATTERY_TABLE_RESUME": {
+          "count": 2,
+          "sha256": "e54bb83c93c8a15e8a5bffa9389210748336ac863639ff2810984f0ab05a04b7"
+        },
+        "BATTERY_TRIAL": {
+          "count": 9,
+          "sha256": "23b0f0c75f94051cc784825f649e98f8785e17ce0faa48ebd2475a0a4f6a2d5e"
+        },
+        "CONTROL_SUMMARY": {
+          "count": 1,
+          "sha256": "5f409b95aee3d2295f8e1be0422188d2f0ab97572ffcd21bbba1e9cf0dcb7856"
+        }
+      }
+    },
+    {
+      "case": "knight-29823-recruit-6-0",
+      "exact": true,
+      "clean": true,
+      "sha256": "b67cd0289131b3820c21aade6dab632b47672e1b01764a855f5b33889e1a8425",
+      "receipts": {
+        "BATTERY_COUNTERPART": {
+          "count": 1,
+          "sha256": "627dc9a58db291093719dc0f94e5a5312bd5c060d85b14af633c2643effcaa5d"
+        },
+        "BATTERY_ENEMY_ATTACKS": {
+          "count": 1,
+          "sha256": "d0395a66e73d5529a16bc583996fd927df8fa43660ee9a853e54c3075504f726"
+        },
+        "BATTERY_FINISH_ATTACKS": {
+          "count": 1,
+          "sha256": "482833d143e8b9a67e0c9b210df779bc70d4086d9b9b538e9b5a74ea73924479"
+        },
+        "BATTERY_FRONT_PRESSURE": {
+          "count": 1,
+          "sha256": "7dc299e4ae2cf2a99071d8c4e244e4e555e49d2fdb010fe49aecf8dc27f848db"
+        },
+        "BATTERY_PREP": {
+          "count": 1,
+          "sha256": "89dd0dc16c552e6fa957f9e8a77e974dce8a8150e66589c71bdf7288f8f61633"
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "count": 1,
+          "sha256": "1dc0bf31d74e6991029e6f3d61914190ad094c510ff48ccaedd57b06fbd99639"
+        },
+        "BATTERY_REAR_RESERVE": {
+          "count": 1,
+          "sha256": "4447e264703ea28af5bddc8cacdfc9ca7718ebbbe56e7115bf3e11c4ecaee554"
+        },
+        "BATTERY_REPLAY_PRE": {
+          "count": 1,
+          "sha256": "bb8fd8c67430eeca2d03d223ef12272d5d705e87a4de7fdffad3a38abe66fb78"
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "count": 53,
+          "sha256": "90b5c474b75c05ff282bec41aa5c894fbde9802989565e98fc3c5027a7fcba7b"
+        },
+        "BATTERY_TRIAL": {
+          "count": 9,
+          "sha256": "5a2ebed850d71a09f9af960e07d43c243e74b4a4bc07c0b140c9ca699f79df2b"
+        },
+        "CONTROL_SUMMARY": {
+          "count": 1,
+          "sha256": "0e33518a0231bd011640af805103ab41c1093ec3628552f26274cfbd3def02bc"
+        }
+      }
+    },
+    {
+      "case": "knight-29823-recruit-6-1",
+      "exact": true,
+      "clean": true,
+      "sha256": "56cfe6bedef9b07411745a9620da78e9debea5901a8649840751dedcec6eca39",
+      "receipts": {
+        "BATTERY_COUNTERPART": {
+          "count": 1,
+          "sha256": "627dc9a58db291093719dc0f94e5a5312bd5c060d85b14af633c2643effcaa5d"
+        },
+        "BATTERY_ENEMY_ATTACKS": {
+          "count": 1,
+          "sha256": "d0395a66e73d5529a16bc583996fd927df8fa43660ee9a853e54c3075504f726"
+        },
+        "BATTERY_FINISH_ATTACKS": {
+          "count": 1,
+          "sha256": "482833d143e8b9a67e0c9b210df779bc70d4086d9b9b538e9b5a74ea73924479"
+        },
+        "BATTERY_FRONT_PRESSURE": {
+          "count": 1,
+          "sha256": "7dc299e4ae2cf2a99071d8c4e244e4e555e49d2fdb010fe49aecf8dc27f848db"
+        },
+        "BATTERY_PREP": {
+          "count": 1,
+          "sha256": "89dd0dc16c552e6fa957f9e8a77e974dce8a8150e66589c71bdf7288f8f61633"
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "count": 1,
+          "sha256": "1dc0bf31d74e6991029e6f3d61914190ad094c510ff48ccaedd57b06fbd99639"
+        },
+        "BATTERY_REAR_RESERVE": {
+          "count": 1,
+          "sha256": "4447e264703ea28af5bddc8cacdfc9ca7718ebbbe56e7115bf3e11c4ecaee554"
+        },
+        "BATTERY_REPLAY_PRE": {
+          "count": 1,
+          "sha256": "bb8fd8c67430eeca2d03d223ef12272d5d705e87a4de7fdffad3a38abe66fb78"
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "count": 53,
+          "sha256": "90b5c474b75c05ff282bec41aa5c894fbde9802989565e98fc3c5027a7fcba7b"
+        },
+        "BATTERY_TABLE_RESUME": {
+          "count": 2,
+          "sha256": "c739e96ed1da5c209a50bffc4733eb1d80904fdfd9f73ccc32cd8a9a499d8a92"
+        },
+        "BATTERY_TRIAL": {
+          "count": 9,
+          "sha256": "75dce7cd007b87bcc1eec591b72c3afb907bc1a866ed1e5fa58bae4e2b896c47"
+        },
+        "CONTROL_SUMMARY": {
+          "count": 1,
+          "sha256": "0e33518a0231bd011640af805103ab41c1093ec3628552f26274cfbd3def02bc"
+        }
+      }
+    },
+    {
+      "case": "mage-29228-baseline-7-0",
+      "exact": true,
+      "clean": true,
+      "sha256": "3c3c026369032e2efbcb4a2bd5f27edc1aaf0dbf3f561766c063b7453ec19310",
+      "receipts": {
+        "BATTERY_COUNTERPART": {
+          "count": 1,
+          "sha256": "b9cd117206fa9c1959c2934aba1b233a0284b564fb98ee1184f1b589d1e3d98e"
+        },
+        "BATTERY_ENEMY_ATTACKS": {
+          "count": 1,
+          "sha256": "84a976b6ba2d2a6dbe09277d1ca0bf0d8b6a331fa6fa1c03fe7b1e1d08312f38"
+        },
+        "BATTERY_FINISH_ATTACKS": {
+          "count": 1,
+          "sha256": "3052bd9c774ca1836b86756f5251f270ebb7d73c88786e2ca14a928674c12894"
+        },
+        "BATTERY_FRONT_PRESSURE": {
+          "count": 1,
+          "sha256": "73c6a4e1758f379109d35348a97cd314a53114a57469627ee0eb8d9de87b46d7"
+        },
+        "BATTERY_PREP": {
+          "count": 1,
+          "sha256": "82ea2f2f6882f92582464ad8b14a69932f5876761710659153e9b27b6b3bb80d"
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "count": 1,
+          "sha256": "5bf184f2f7c18bdb684f73271bd16201b1f9af6c0d30f74bf60daadd947f6ca8"
+        },
+        "BATTERY_REAR_RESERVE": {
+          "count": 1,
+          "sha256": "a82217aec421a95ff85c2ecc33cb27c5ed79d90f5ac7a7f58717036e322ed327"
+        },
+        "BATTERY_REPLAY_PRE": {
+          "count": 1,
+          "sha256": "d76666c3fd90095256510644944c2e84d966c5e188a078902c6c6928a429133c"
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "count": 54,
+          "sha256": "0db2a424068ba224a4f92395c6b366245e01d986042930b834ad207d54bfaea6"
+        },
+        "BATTERY_TRIAL": {
+          "count": 9,
+          "sha256": "c2f94d4002b4e6a2e940b453aee5f17a7b2b1cec775a2de027693adc17900146"
+        },
+        "CONTROL_SUMMARY": {
+          "count": 1,
+          "sha256": "2b88077d69bde2b57607dd85b94b1f9776dfbe7dc030ae45a5023d8ba47f1945"
+        }
+      }
+    },
+    {
+      "case": "mage-29228-baseline-7-1",
+      "exact": true,
+      "clean": true,
+      "sha256": "e8d77f66f59ffcbd586c506b45fe082a48cb4e24221e857040d03bef57e5a6ee",
+      "receipts": {
+        "BATTERY_COUNTERPART": {
+          "count": 1,
+          "sha256": "b9cd117206fa9c1959c2934aba1b233a0284b564fb98ee1184f1b589d1e3d98e"
+        },
+        "BATTERY_ENEMY_ATTACKS": {
+          "count": 1,
+          "sha256": "84a976b6ba2d2a6dbe09277d1ca0bf0d8b6a331fa6fa1c03fe7b1e1d08312f38"
+        },
+        "BATTERY_FINISH_ATTACKS": {
+          "count": 1,
+          "sha256": "3052bd9c774ca1836b86756f5251f270ebb7d73c88786e2ca14a928674c12894"
+        },
+        "BATTERY_FRONT_PRESSURE": {
+          "count": 1,
+          "sha256": "73c6a4e1758f379109d35348a97cd314a53114a57469627ee0eb8d9de87b46d7"
+        },
+        "BATTERY_PREP": {
+          "count": 1,
+          "sha256": "82ea2f2f6882f92582464ad8b14a69932f5876761710659153e9b27b6b3bb80d"
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "count": 1,
+          "sha256": "5bf184f2f7c18bdb684f73271bd16201b1f9af6c0d30f74bf60daadd947f6ca8"
+        },
+        "BATTERY_REAR_RESERVE": {
+          "count": 1,
+          "sha256": "a82217aec421a95ff85c2ecc33cb27c5ed79d90f5ac7a7f58717036e322ed327"
+        },
+        "BATTERY_REPLAY_PRE": {
+          "count": 1,
+          "sha256": "d76666c3fd90095256510644944c2e84d966c5e188a078902c6c6928a429133c"
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "count": 54,
+          "sha256": "0db2a424068ba224a4f92395c6b366245e01d986042930b834ad207d54bfaea6"
+        },
+        "BATTERY_TABLE_RESUME": {
+          "count": 2,
+          "sha256": "e262bd4f87820d4b21ed5191cb5684d37d0c7755c3dc31b4e8561e12c27b19ab"
+        },
+        "BATTERY_TRIAL": {
+          "count": 9,
+          "sha256": "25cfc923e1bab4919de01801dd6c63b805a13c91bc1b31f0503ca7217a61db37"
+        },
+        "CONTROL_SUMMARY": {
+          "count": 1,
+          "sha256": "2b88077d69bde2b57607dd85b94b1f9776dfbe7dc030ae45a5023d8ba47f1945"
+        }
+      }
+    }
+  ],
+  "native": {
+    "initial_ci": 48016100234,
+    "status": "queued at review",
+    "owner_review": "pending"
+  }
+}

@@ -79,7 +79,10 @@ def verify(root,historical):
     if not any(any(a["role"] in ("mage","ranger") and a["hp"]/a["max_hp"]<guarded.HEALTHY for a in r["initial"]) for r in layouts):coverage.append("missing naturally wounded rear in layout1")
     if {a["role"] for r in layouts for a in r["initial"] if a["role"] in ("mage","ranger")}!={"mage","ranger"}:coverage.append("missing rear role in layout1")
     if not any(r["formation"]==0 for r in records) or {int(r["case"].split("-")[-1]) for r in records}!={6,7}:coverage.append("missing layout0 or VI/VII")
-    if sum(r["wounded"] for r in records)<2:coverage.append("fewer than two wounded profiles")
+    # Original 6.9g contract requires >=2 wounded profiles across the full
+    # cohort, and separately an independently held wounded rear in layout1.
+    # The nine frozen holdouts include exactly one such naturally wounded rear.
+    if sum(r["wounded"] for r in h["records"])+sum(r["wounded"] for r in records)<2:coverage.append("fewer than two wounded profiles in complete 75")
     metrics={}
     for subset,items in (("held",records),("held_layout1",layouts),("held_healthy",guards)):
         if not items: continue

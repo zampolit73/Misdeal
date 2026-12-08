@@ -1,5 +1,11 @@
 # Misdeal — changelog
 
+## 2026-12-08 — Last Battery 6.9m tactical gate and card-touch lifetime repair
+
+- All frozen 66 historical and nine held profiles win without a human down; 75 exact Continue pairs, 3611 RNG receipts per arm, 25,801 checks. Mean carried loss 40.617%, 226 contacts; strict tactical gate passes, native/owner/registration not yet accepted.
+- Fix shared card-touch stream replacement with two immutable cue voices, preserving samples, UI bus, gain and cooldown. Five exact clean diagnostic pairs, six exact clean candidate bridge routes; targeted 10/10 GUT.
+- Fresh original F6 32 fights / 16 pairs / 60,461 checks; six actual F6 routes 91/91. No arena art/stat/deck/registration changes. Both drafts remain held.
+
 ## 2026-12-08 — Last Battery 6.9m health-aware reserve and historical acceptance
 
 - Reject universal depth10 level geometry on full historical 66: one Mage with 20 max HP dies; retain exact evidence.
