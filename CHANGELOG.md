@@ -1,5 +1,14 @@
 # Misdeal — changelog
 
+## 2026-12-08 — Combat Diversity 6.9i QA
+
+- Added a QA-only support-target interruption candidate for the Last Battery. Rear Mage/Ranger second ASSAULT priority changes from weakest to support; production battle AI and game balance remain untouched.
+- Added read-only enemy attack timing/target telemetry, with exact reconciliation to the existing ordinary damage ledger and direct-vs-Continue timeline checks.
+- Reused the same nine previously selected natural holdouts; no target fights run during the diagnostic pilot.
+- Recorded the 6.9h remote resource-exit issue on unselected seed 29851 (106 ObjectDB instances, 3 resources still in use at exit); strict QA remains unwaived.
+- 6.9h weakest late finishing remains rejected; PR #163 stays draft. No merge/release.
+
+
 **Exact Reward CI verified green:** [47992854839](https://github.com/zampolit73/Misdeal/actions/runs/47992854839), exact code 7977370, artifact 16137312932 independently downloaded with SHA-256 6bdc711d4bb363f22fd2ab8996b324d0784d377bf2c12e5e666481585724bba6. Full raw logs rechecked identical results (60 fixture processes, 8 natural routes, 1610+807 checks, six negative rejects, GUT 21/21 1417); all 35 exact process receipts and four natural matched trajectories also equal local gameplay/state receipts. [Remote evidence](docs/qa/combat_diversity_69h/reward_remote.json). Native/pilot exact next [47994151790](https://github.com/zampolit73/Misdeal/actions/runs/47994151790) / [47994151879](https://github.com/zampolit73/Misdeal/actions/runs/47994151879) pending; tactical REJECTED, both drafts held, no live RNG migration.
 
 **Combat Diversity 6.9h — second ASSAULT finishing diagnostic (2026-12-08, draft #163):** [report](docs/COMBAT_DIVERSITY_6_9H.md). 40 fresh actual terminal routes, 5 matched/0 replay rejects/4683 checks, 5 Continue pairs 232 RNG receipts per arm; 60 blind probes 9 selected layout1 wounded 29823 retained. Depth40 losses 48.254→46.299%, contacts 21→14, downs 3→2 but two new Knight downs vs default, still REJECTED; both wounded rears alive. Native 6.9g 1/3, artifact all 17 PNGs verified; QA pointer ownership and software-render wall timeout repaired, GUT 7/7 1211, new exact native CI pending. No tactical approval/promotion, both drafts held.

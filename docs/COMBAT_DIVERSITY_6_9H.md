@@ -48,3 +48,7 @@ Predeclared 29801–29860 alternating VI/VII natural recruit, counterpart policy
 ## Next
 
 Late finishing reduced bolt contacts but brought more ordinary hits to the front. Investigate actual early ordinary attack timing and guard exposure on 29402/29419 (near zero HP)/29706 before another isolated one-axis policy using existing player plan/placement controls; test reducing ordinary pressure without forced operator focus or swapping a wounded rear into guard duty. Freeze change before exercising all 9 blinded profiles; full 66 historical + 9 natural, including both wounded roles/layouts, strict no new downs vs every previous control, exact RNG/Continue, mean/contact/coverage and native/player review. Need exact Reward CI + native retry results, intermittent RID/audio debt and separate live RNG migration/F5/registration. Keep both drafts and main unchanged.
+
+## Remote pilot rerun note (2026-12-08)
+
+The exact [6.9h remote pilot run 47994151879](https://github.com/zampolit73/Misdeal/actions/runs/47994151879) reproduced the tactical rejection: 29402 and 29706 still introduce new Knight downs; 29419 remains a 0.15-HP near-death. Its 60-profile independent probe sweep also encountered an unselected seed 29851 that reached a no-offer terminal checkpoint but exited with 106 ObjectDB instances leaked and 3 resources still in use. The strict verifier correctly rejected this run; this is recorded as engine/resource-exit debt, not waived. The nine previously selected holdouts from the earlier successful blind selection remain frozen and untouched.

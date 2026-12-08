@@ -29,3 +29,7 @@ This five-case pilot can only reject or remain incomplete. Even a clean pilot ca
 ## Production boundary
 
 No changes to production battle AI, enemy resources, card/deck registration, stats, arena art, F5 campaign RNG or reward rules. The candidate is opt-in in the QA driver only.
+
+## Frozen holdout and remote-run caveat
+
+The nine selected natural holdouts are reused from the earlier 60-profile blind selection and are not reselected based on 6.9i outcomes. The 6.9h remote rerun encountered a separate, unselected seed 29851 with 106 ObjectDB instances and 3 resources still in use at exit; the strict verifier correctly rejected that probe run. 6.9i validates only the nine frozen selected probe profiles and does not waive the 29851 resource-exit issue.
