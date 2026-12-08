@@ -18,6 +18,27 @@ var _qa_battery_trial_factor := 0
 var _qa_kennels_natural_trial_resolver: Callable
 var _qa_kennels_natural_trial_hound_hp_percent := 0
 
+# 6.12: only the measured route destinations; never warm the game's entire
+# scene inventory. Persistent references are limited to external scripts.
+const BOOT_STAGED_SCENES := [
+	"res://scenes/table/table.tscn",
+	"res://scenes/battle/battle.tscn",
+	"res://scenes/battle/last_battery/battle.tscn",
+	"res://scenes/reward/reward.tscn",
+]
+const BOOT_NATIVE_ADDITIONAL_SCENES := [
+	"res://scenes/intro/intro.tscn",
+	"res://scenes/class_select/class_select.tscn",
+	"res://scenes/event/act_choice.tscn",
+	"res://scenes/event/whispering_well.tscn",
+	"res://scenes/run_end/run_end.tscn",
+	"res://scenes/battle/cursed_armory/battle.tscn",
+	"res://scenes/battle/cursed_kennels/battle.tscn",
+	"res://scenes/dev/battery_campaign_trial/battle.tscn",
+]
+var _boot_scene_scripts: Dictionary = {}
+var _boot_prepared_paths: Array[String] = []
+
 # Explicit, process-local headless test seam. Never available to normal F5 or release.
 func set_qa_armory_trial_resolver(resolver: Callable) -> bool:
 	if not OS.is_debug_build() or DisplayServer.get_name() != "headless" or not OS.get_user_data_dir().begins_with("/tmp/misdeal-control-"):
@@ -130,6 +151,8 @@ func _ready() -> void:
 
 	_veil.modulate.a = 0.0
 	_veil.visible = false
+	if _qa_scene_script_boot_enabled():
+		_prepare_boot_scene_scripts()
 
 
 func change_to(scene_path: String) -> void:
@@ -245,7 +268,7 @@ func _qa_battery_direct_load_enabled() -> bool:
 # retaining the existing async scene load, exact veil and ordinary input path.
 # This cannot be enabled by F5/F6 or by a release/player profile.
 static func _qa_scene_script_warm_allowed(debug: bool, data_dir: String, display: String, args: PackedStringArray, opt_in: String) -> bool:
-	if not debug or opt_in != "1" or display not in ["headless", "X11"]:
+	if not debug or opt_in not in ["1", "boot"] or display not in ["headless", "X11"]:
 		return false
 	var index := args.find("--script")
 	if index < 0 or index != args.rfind("--script") or args.has("-s") or index+1 >= args.size():
@@ -281,6 +304,27 @@ static func _warm_scene_scripts(scene_path: String) -> Array[Resource]:
 			elif dep.get_extension() in ["tscn", "tres", "scn", "res"]:
 				pending.append(dep)
 	return retained
+
+func _qa_scene_script_boot_enabled() -> bool:
+	return OS.get_environment("MISDEAL_QA_WARM_SCENE_SCRIPTS") == "boot" and _qa_scene_script_warm_allowed(OS.is_debug_build(), OS.get_user_data_dir(), DisplayServer.get_name(), OS.get_cmdline_args(), "boot")
+
+func _prepare_boot_scene_scripts() -> void:
+	# Before the first visible scene (autoload _ready). Never rewarm each Main
+	# Continue, and never emit input, load saves or instantiate a scene here.
+	var start := Time.get_ticks_usec()
+	var memory_before := OS.get_static_memory_usage()
+	var before_scene := get_tree().current_scene == null
+	var initial_frames := Engine.get_process_frames()
+	var paths: Array[String] = []
+	paths.assign(BOOT_STAGED_SCENES)
+	if DisplayServer.get_name() == "X11":
+		paths.append_array(BOOT_NATIVE_ADDITIONAL_SCENES)
+	for path: String in paths:
+		var scripts := _warm_scene_scripts(path)
+		for script: Resource in scripts:
+			_boot_scene_scripts[script.resource_path] = script
+		_boot_prepared_paths.append(path)
+	print("SCENE_SCRIPT_BOOT ", JSON.stringify({"before_scene": before_scene, "initial_frames": initial_frames, "paths": _boot_prepared_paths, "unique_scripts": _boot_scene_scripts.size(), "main_thread_us": Time.get_ticks_usec()-start, "static_memory_delta_bytes": OS.get_static_memory_usage()-memory_before}))
 
 func _load_scene(scene_path: String) -> PackedScene:
 	if _qa_battery_direct_load_enabled():
@@ -318,7 +362,7 @@ func _load_scene(scene_path: String) -> PackedScene:
 			ResourceLoader.THREAD_LOAD_LOADED:
 				var loaded := ResourceLoader.load_threaded_get(scene_path) as PackedScene
 				if warm_enabled:
-					print("SCENE_SCRIPT_WARM ", JSON.stringify({"scene": scene_path, "scripts": prepared_scripts.size(), "main_thread_us": warm_us, "threaded_wait_us": Time.get_ticks_usec()-request_start, "subthreads": false, "loaded": loaded != null}))
+					print("SCENE_SCRIPT_WARM ", JSON.stringify({"scene": scene_path, "scripts": prepared_scripts.size(), "main_thread_us": warm_us, "threaded_wait_us": Time.get_ticks_usec()-request_start, "subthreads": false, "loaded": loaded != null, "boot_prepared": _boot_prepared_paths.has(scene_path)}))
 				return loaded
 			ResourceLoader.THREAD_LOAD_FAILED:
 				push_error("Threaded scene load failed: %s" % scene_path)

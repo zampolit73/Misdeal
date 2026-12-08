@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## 2026-12-08 — Last Battery 6.12 boot-prepared loader candidate
+
+- Add opt-in exact-disposable `boot` mode and independent strict staged/native timing CI. Four clean exact routes (80/80), 15 preparations 0.112–1.151 ms; startup cost 1.19–1.33 s, static memory delta 42.4 MB at boot. GUT 7/7 (80), four deliberate timing/scope rejects. Original 6.11 CI staged verified 80/80 strict; native remains pending. No normal loader, live deck, art, save/RNG change. [Report](docs/COMBAT_DIVERSITY_6_12.md).
+
 ## 2026-12-08 — Last Battery 6.11 scene loader candidate
 
 - Add isolated debug-only main-thread script preparation + single async load candidate, exact route gate, raw diagnostic/timing receipts and separate staged/native CI. Four clean real local staged routes 80/80, GUT 6/6 (49), four mutation rejects; baseline still leaks on opt-out. Existing native exact 110 checks confirmed from verified raw artifacts, strict red on 162 rc0 objects per process. Cold preparation 0.40–0.44 s battle and 0.20 s Reward; no production change/merge/deck inclusion. [Report](docs/COMBAT_DIVERSITY_6_11.md).

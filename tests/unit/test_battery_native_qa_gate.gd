@@ -84,3 +84,21 @@ func test_script_warm_traverses_canonical_inheritance() -> void:
 	var unique := {}
 	for path: String in paths: unique[path] = true
 	assert_eq(paths.size(), unique.size(), "no duplicates")
+
+
+func test_boot_warm_uses_the_same_driver_isolation() -> void:
+	var staged := PackedStringArray(["--script", "res://scripts/dev/battery_registered_smoke.gd"])
+	var native := PackedStringArray(["--script", DRIVER])
+	var staged_profile := "/tmp/misdeal-battery610-gate/godot/app_userdata/Misdeal"
+	assert_true(GATE._qa_scene_script_warm_allowed(true, staged_profile, "headless", staged, "boot"))
+	assert_true(GATE._qa_scene_script_warm_allowed(true, PROFILE, "X11", native, "boot"))
+	assert_false(GATE._qa_scene_script_warm_allowed(false, staged_profile, "headless", staged, "boot"), "release")
+	assert_false(GATE._qa_scene_script_warm_allowed(true, staged_profile, "headless", PackedStringArray(), "boot"), "ordinary F5/F6")
+	assert_false(GATE._qa_scene_script_warm_allowed(true, "/home/player", "X11", native, "boot"), "player profile")
+	assert_false(GATE._qa_scene_script_warm_allowed(true, PROFILE, "X11", PackedStringArray(["--script", "res://other.gd"]), "boot"), "unrelated driver")
+	assert_eq(GATE.BOOT_STAGED_SCENES.size(), 4, "narrow staged scope")
+	var seen := {}
+	for path: String in GATE.BOOT_STAGED_SCENES + GATE.BOOT_NATIVE_ADDITIONAL_SCENES:
+		assert_true(ResourceLoader.exists(path, "PackedScene"), "boot resource exists: " + path)
+		assert_false(seen.has(path), "unique boot path")
+		seen[path] = true
