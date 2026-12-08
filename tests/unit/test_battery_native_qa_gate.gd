@@ -38,3 +38,15 @@ func test_pending_native_reward_button_cannot_be_replaced_by_next_option() -> vo
 	first.hide()
 	assert_false(driver.pointer_owner_available(first,second),"hidden owner cannot starve next choice")
 	assert_false(driver.pointer_owner_available(null,second),"freed owner cannot starve next choice")
+
+
+func test_direct_loader_is_only_disposable_headless_battery_script() -> void:
+	var args := PackedStringArray(["--script", "res://scripts/dev/battery_campaign_support_focus_run.gd"])
+	assert_true(GATE._qa_battery_direct_load_allowed(true, PROFILE, "headless", args, "1", true))
+	assert_false(GATE._qa_battery_direct_load_allowed(false, PROFILE, "headless", args, "1", true))
+	assert_false(GATE._qa_battery_direct_load_allowed(true, PROFILE, "X11", args, "1", true))
+	assert_false(GATE._qa_battery_direct_load_allowed(true, PROFILE, "headless", args, "0", true))
+	assert_false(GATE._qa_battery_direct_load_allowed(true, PROFILE, "headless", args, "1", false))
+	assert_false(GATE._qa_battery_direct_load_allowed(true, "/tmp/misdeal-control-x/../../home/player", "headless", args, "1", true))
+	assert_false(GATE._qa_battery_direct_load_allowed(true, PROFILE, "headless", PackedStringArray(), "1", true))
+	assert_false(GATE._qa_battery_direct_load_allowed(true, PROFILE, "headless", PackedStringArray(["--script", "res://scripts/dev/other.gd"]), "1", true))

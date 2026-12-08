@@ -24,7 +24,10 @@ func _fail(reason: String) -> void:
 
 func _probe(status: String, details: Dictionary) -> void:
 	print("BATTERY_PROBE "+JSON.stringify({"role":role,"seed":run_seed,"policy":policy,"boss_plan":boss_plan,"slot":target_slot,"status":status,"risk":risk_prefix,"details":details}))
-	quit(0)
+	_request_control_exit(0)
+
+func _control_exit_drain_enabled() -> bool:
+	return DisplayServer.get_name() == "headless" and OS.get_environment("MISDEAL_QA_EXIT_DRAIN") != "0"
 
 func _choose_control_offer(options: Array, default_pick: Array) -> Array:
 	if risk_prefix and state.cards_resolved+1 < target_slot:

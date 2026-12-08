@@ -83,24 +83,38 @@ def receipt(path,tr,risk,target):
     return f.receipt(path,tr,risk,target)
 
 
-def verify_case(root,c):
-    r=replay.compare(root,"holdout",c,(*MODES,CANDIDATE+"-resumed"),receipt)
-    a,b=(r[m]["arm"] for m in (CANDIDATE,CANDIDATE+"-resumed"))
-    prev,new=r[d.CANDIDATE]["preparation"][0],r[CANDIDATE]["preparation"][0]
-    check(new["initial"]==prev["initial"] and new["final"]==prev["final"],"changed deployment or mounted actor")
+def verify_case(root,c, *, candidate=CANDIDATE, modes=MODES, receipt_fn=receipt, comparator=d.CANDIDATE, rear_hold=4, rear_shift=0):
+    r=replay.compare(root,"holdout",c,(*modes,candidate+"-resumed"),receipt_fn)
+    a,b=(r[m]["arm"] for m in (candidate,candidate+"-resumed"))
+    prev,new=r[comparator]["preparation"][0],r[candidate]["preparation"][0]
     branch,wounded=g.classification(new["initial"])
+    expected_final=json.loads(json.dumps(prev["final"]))
+    if rear_shift and branch=="healthy_guard":
+        for actor in expected_final:
+            if actor["role"] in ("mage","ranger"):
+                actor["point"][0]+=rear_shift
+    check(new["initial"]==prev["initial"] and new["final"]==expected_final,"changed deployment or mounted actor")
     expected=json.loads(json.dumps(prev["plans"]))
     if branch=="healthy_guard":
         for role,orders in expected.items():
-            if role in ("mage","ranger"): orders[1]["priority"]="support"
-    check(new["plans"]==expected,"changed more than ranged second assault")
-    check(a["positions"]==r[d.CANDIDATE]["arm"]["positions"],"changed mounted positions")
+            if role in ("mage","ranger"):
+                if comparator == CANDIDATE:
+                    orders[0]["limit"] = rear_hold
+                else:
+                    orders[1]["priority"] = "support"
+    check(new["plans"]==expected,"changed more than frozen single-axis rear tactic" if comparator == CANDIDATE else "changed more than ranged second assault")
+    expected_positions=json.loads(json.dumps(r[comparator]["arm"]["positions"]))
+    if rear_shift and branch=="healthy_guard":
+        for actor in expected_positions:
+            if actor["role"] in ("mage","ranger"):
+                actor["position"][0]+=rear_shift
+    check(a["positions"]==expected_positions,"changed mounted positions")
     check(all(a[k]==b[k] for k in ("positions","plans","attempts","checkpoint","end","last_deals")),"resumed candidate changed")
-    check(r[CANDIDATE]["preparation"]==r[CANDIDATE+"-resumed"]["preparation"],"resumed actual plan journal differs")
+    check(r[candidate]["preparation"]==r[candidate+"-resumed"]["preparation"],"resumed actual plan journal differs")
     if branch!="healthy_guard":
-        check(all(a[k]==r[d.CANDIDATE]["arm"][k] for k in ("positions","plans","attempts","checkpoint","end","last_deals")),"changed fallback")
+        check(all(a[k]==r[comparator]["arm"][k] for k in ("positions","plans","attempts","checkpoint","end","last_deals")),"changed fallback")
     base=root/"routes"/"holdout"
-    paths={m:base/(name(c)+"-"+m+".log") for m in (*MODES,CANDIDATE+"-resumed")}
+    paths={m:base/(name(c)+"-"+m+".log") for m in (*modes,candidate+"-resumed")}
     for path in paths.values():
         check(replay.markers(path,"BATTERY_COUNTERPART")==[{"enabled":True,"role":c[0],"seed":int(c[1])}],"wrong prefix policy")
         trial=replay.markers(path,"BATTERY_TRIAL")
@@ -109,16 +123,17 @@ def verify_case(root,c):
             phase=win[-1]["save"]["phase"]
             check(phase in ("major_upgrade","normal_loot"),"new canonical victory phase missing")
             check(all(x["save"]["phase"]==phase for x in trial if x["kind"] in ("resume_leave","resume_return")),"new phase changed on Continue")
-    ra,rb=(replay.markers(paths[m],"BATTERY_RNG_RECEIPT") for m in (CANDIDATE,CANDIDATE+"-resumed"))
+    ra,rb=(replay.markers(paths[m],"BATTERY_RNG_RECEIPT") for m in (candidate,candidate+"-resumed"))
     check(ra and ra==rb,"candidate Continue RNG mismatch")
-    rr=replay.markers(paths[CANDIDATE+"-resumed"],"BATTERY_TABLE_RESUME")
-    check(not replay.markers(paths[CANDIDATE],"BATTERY_TABLE_RESUME") and [x["phase"] for x in rr]==["leave","return"] and rr[0]["receipt"]==rr[1]["receipt"],"candidate Table Continue not exact")
-    outgoing={m:f.attacks(paths[m],r,m) for m in (d.CANDIDATE,f.CANDIDATE,"guarded_late_finish",CANDIDATE)}
-    check(outgoing[CANDIDATE]==replay.markers(paths[CANDIDATE+"-resumed"],"BATTERY_FINISH_ATTACKS"),"resumed observed attack ledger differs")
+    rr=replay.markers(paths[candidate+"-resumed"],"BATTERY_TABLE_RESUME")
+    check(not replay.markers(paths[candidate],"BATTERY_TABLE_RESUME") and [x["phase"] for x in rr]==["leave","return"] and rr[0]["receipt"]==rr[1]["receipt"],"candidate Table Continue not exact")
+    observed_modes=tuple(m for m in dict.fromkeys((d.CANDIDATE,f.CANDIDATE,"guarded_late_finish",CANDIDATE,"guarded_early_support",candidate)) if m in modes)
+    outgoing={m:f.attacks(paths[m],r,m,rear_hold if m==candidate else 2 if m=="guarded_early_support" else 4) for m in observed_modes}
+    check(outgoing[candidate]==replay.markers(paths[candidate+"-resumed"],"BATTERY_FINISH_ATTACKS"),"resumed observed attack ledger differs")
     # Actual ordinary and bolt accounting, not a model. Every received hit
     # is classified; damage and observed killed actors remain authoritative.
     pressure={}
-    for mode in (d.CANDIDATE,f.CANDIDATE,"guarded_late_finish",CANDIDATE):
+    for mode in observed_modes:
         history=replay.markers(paths[mode],"BATTERY_FRONT_PRESSURE")
         attempts=r[mode]["arm"]["attempts"]
         check(len(history)==len(attempts),"missing actual pressure ledger")
@@ -138,7 +153,7 @@ def verify_case(root,c):
     # Enemy attack and damage timestamps are QA-only observations from the actual BattleUnit signals.
     # Reconcile every positive ordinary hit with the legacy pressure ledger.
     attack_timing={}
-    for mode in (d.CANDIDATE,f.CANDIDATE,"guarded_late_finish",CANDIDATE):
+    for mode in observed_modes:
         events=replay.markers(paths[mode],"BATTERY_ENEMY_ATTACKS")
         pressure_rows=replay.markers(paths[mode],"BATTERY_FRONT_PRESSURE")
         attempts=r[mode]["arm"]["attempts"]
@@ -164,8 +179,8 @@ def verify_case(root,c):
                 "first_attack":min(attack_times) if attack_times else None,
                 "last_attack":max(attack_times) if attack_times else None})
         attack_timing[mode]={"events":events,"summary":summaries}
-    resumed_events=replay.markers(paths[CANDIDATE+"-resumed"],"BATTERY_ENEMY_ATTACKS")
-    check(attack_timing[CANDIDATE]["events"]==resumed_events,"resumed candidate enemy attack timeline changed")
+    resumed_events=replay.markers(paths[candidate+"-resumed"],"BATTERY_ENEMY_ATTACKS")
+    check(attack_timing[candidate]["events"]==resumed_events,"resumed candidate enemy attack timeline changed")
     return dict(r,branch=branch,wounded=wounded,outgoing=outgoing,pressure=pressure,attack_timing=attack_timing,rng_receipts=len(ra),
                 rng_sha256=hashlib.sha256(json.dumps(ra,sort_keys=True).encode()).hexdigest())
 

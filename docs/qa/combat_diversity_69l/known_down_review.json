@@ -1,0 +1,2347 @@
+{
+  "verdict": "SCREEN_ONLY",
+  "records": [
+    {
+      "case": "knight-29402-recruit-7",
+      "group": "targeted",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 9.15000000000003,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 14.5,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 60.3,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 63.15,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 149.5,
+          "mage": 78.0,
+          "ranger": 90.0
+        },
+        "carried_hp": {
+          "knight": 63.5,
+          "mage": 78.0,
+          "ranger": 82.8
+        },
+        "loss_pct": 56.55118110236221,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles": [
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    545.739624023438,
+                    334.586517333984
+                  ],
+                  "role": "ranger"
+                },
+                {
+                  "loss": 14.85,
+                  "point": [
+                    483.807312011719,
+                    339.250518798828
+                  ],
+                  "role": "mage"
+                }
+              ],
+              "lane": [
+                90.0,
+                311.586517333984,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                545.739624023438,
+                334.586517333984
+              ],
+              "release_time": 3.31666666666666,
+              "resolve_time": 3.11666666666666,
+              "safe": [
+                {
+                  "point": [
+                    580.783203125,
+                    397.149017333984
+                  ],
+                  "role": "knight"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 1.81666666666667
+            },
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    649.696838378906,
+                    314.878448486328
+                  ],
+                  "role": "ranger"
+                }
+              ],
+              "lane": [
+                90.0,
+                308.909606933594,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                644.480773925781,
+                331.909606933594
+              ],
+              "release_time": 7.81666666666664,
+              "resolve_time": 7.61666666666664,
+              "safe": [
+                {
+                  "point": [
+                    580.766906738281,
+                    404.298553466797
+                  ],
+                  "role": "knight"
+                },
+                {
+                  "point": [
+                    658.163452148438,
+                    364.470092773438
+                  ],
+                  "role": "mage"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 6.31666666666665
+            }
+          ],
+          "pressure_contacts": [
+            {
+              "after": 75.15,
+              "before": 90.0,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "ranger",
+              "source_damage": 11.0
+            },
+            {
+              "after": 63.15,
+              "before": 78.0,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "mage",
+              "source_damage": 11.0
+            },
+            {
+              "after": 60.3,
+              "before": 75.15,
+              "cycle": 1,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "ranger",
+              "source_damage": 11.0
+            }
+          ]
+        }
+      },
+      "raw_sha256": {
+        "probe": "35f91e62b614c53981b507db904ac4f3f47aea9899dd223fcba7f84cd32b0898",
+        "guarded_level_support": "fb2af65a228f152b7105b6454a0b2e2ca0e141c0bff7c617ab7622db3d24a891",
+        "guarded_level_support-resumed": "f9f87053d9535c1d65e2b9be9f0c158fc399dc01cc3f05b295d84dcd0bc9c87f"
+      },
+      "rng_count": 54,
+      "rng_sha256": "1e613df571050bc23663090fa2baa460f7e807d5a8abb3a69de47acad612745b"
+    },
+    {
+      "case": "knight-29419-recruit-6",
+      "group": "targeted",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 7.56666666666665,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 28.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 91.98,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 81.15,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 124.0,
+          "mage": 96.0,
+          "ranger": 106.83
+        },
+        "carried_hp": {
+          "knight": 59.0,
+          "mage": 96.0,
+          "ranger": 108.0
+        },
+        "loss_pct": 38.46036165590674,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 1,
+          "cancellations": 1,
+          "contacts": 2,
+          "bolt_damage": 29.7,
+          "cycles": [
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    544.406921386719,
+                    391.865478515625
+                  ],
+                  "role": "ranger"
+                },
+                {
+                  "loss": 14.85,
+                  "point": [
+                    486.167083740234,
+                    385.828918457031
+                  ],
+                  "role": "mage"
+                }
+              ],
+              "lane": [
+                90.0,
+                368.865478515625,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                544.406921386719,
+                391.865478515625
+              ],
+              "release_time": 3.31666666666666,
+              "resolve_time": 3.11666666666666,
+              "safe": [
+                {
+                  "point": [
+                    573.117492675781,
+                    324.368621826172
+                  ],
+                  "role": "knight"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 1.81666666666667
+            },
+            {
+              "contacts": [],
+              "lane": [
+                90.0,
+                377.110382080078,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                635.505493164062,
+                400.110382080078
+              ],
+              "release_time": -1.0,
+              "resolve_time": -1.0,
+              "safe": [],
+              "status": "cancelled",
+              "warning_time": 6.31666666666665
+            }
+          ],
+          "pressure_contacts": [
+            {
+              "after": 91.98,
+              "before": 106.83,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "ranger",
+              "source_damage": 11.0
+            },
+            {
+              "after": 81.15,
+              "before": 96.0,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "mage",
+              "source_damage": 11.0
+            }
+          ]
+        }
+      },
+      "raw_sha256": {
+        "probe": "3fe37e9810dc971b8615d58165605e2b1eb0f09ff6744a53042cfeeb6324f57f",
+        "guarded_level_support": "3eea4986bc680ad8c078d89da73f251bd72e4e81363a5c2d7fc4fc5aabcb07eb",
+        "guarded_level_support-resumed": "06d10ee000cd520b77bf95ec8c7a3cb88b7374236d0e572bc06139bcd94c831d"
+      },
+      "rng_count": 39,
+      "rng_sha256": "5268230f7a12965bf860d25f3969e701ef7d3c4113c04c8ec0ba21ed7e924f27"
+    },
+    {
+      "case": "knight-29424-recruit-7",
+      "group": "targeted",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 11.7833333333335,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 42.4,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 71.235,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 95.55,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 138.4,
+          "mage": 110.4,
+          "ranger": 100.935
+        },
+        "carried_hp": {
+          "knight": 77.0,
+          "mage": 110.4,
+          "ranger": 101.835
+        },
+        "loss_pct": 40.187570589160366,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles": [
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    545.739624023438,
+                    334.586517333984
+                  ],
+                  "role": "ranger"
+                },
+                {
+                  "loss": 14.85,
+                  "point": [
+                    483.807312011719,
+                    339.250518798828
+                  ],
+                  "role": "mage"
+                }
+              ],
+              "lane": [
+                90.0,
+                311.586517333984,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                545.739624023438,
+                334.586517333984
+              ],
+              "release_time": 3.31666666666666,
+              "resolve_time": 3.11666666666666,
+              "safe": [
+                {
+                  "point": [
+                    580.783203125,
+                    397.149017333984
+                  ],
+                  "role": "knight"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 1.81666666666667
+            },
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    650.891784667969,
+                    318.408325195312
+                  ],
+                  "role": "ranger"
+                }
+              ],
+              "lane": [
+                90.0,
+                309.94482421875,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                647.613708496094,
+                332.94482421875
+              ],
+              "release_time": 7.81666666666664,
+              "resolve_time": 7.61666666666664,
+              "safe": [
+                {
+                  "point": [
+                    677.5302734375,
+                    414.085968017578
+                  ],
+                  "role": "knight"
+                },
+                {
+                  "point": [
+                    661.936157226562,
+                    367.288635253906
+                  ],
+                  "role": "mage"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 6.31666666666665
+            },
+            {
+              "contacts": [],
+              "lane": [
+                90.0,
+                352.555694580078,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                986.163818359375,
+                375.555694580078
+              ],
+              "release_time": -1.0,
+              "resolve_time": -1.0,
+              "safe": [],
+              "status": "cancelled",
+              "warning_time": 10.8166666666668
+            }
+          ],
+          "pressure_contacts": [
+            {
+              "after": 86.085,
+              "before": 100.935,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "ranger",
+              "source_damage": 11.0
+            },
+            {
+              "after": 95.55,
+              "before": 110.4,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "mage",
+              "source_damage": 11.0
+            },
+            {
+              "after": 71.235,
+              "before": 86.085,
+              "cycle": 1,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "ranger",
+              "source_damage": 11.0
+            }
+          ]
+        }
+      },
+      "raw_sha256": {
+        "probe": "a08ed6ff2768a8e47608b1cd283a68e521aa92869fe1fabda377d178a8834d88",
+        "guarded_level_support": "9361e1afe1567116d95c8a40274f86291206288e1db88489d97ac3b17b95439e",
+        "guarded_level_support-resumed": "8621a8cdfde01ba2541cb5819a8906535ba87db83e71b9847bcbcaae3a74616f"
+      },
+      "rng_count": 40,
+      "rng_sha256": "109e13047a94faddf8bca8b68a9ba25d4c8276727bee3e0d250c1ee439effce9"
+    },
+    {
+      "case": "knight-29433-recruit-6",
+      "group": "targeted",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 8.95000000000002,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 19.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 56.925,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 63.15,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 154.0,
+          "mage": 78.0,
+          "ranger": 86.625
+        },
+        "carried_hp": {
+          "knight": 69.5,
+          "mage": 78.0,
+          "ranger": 79.425
+        },
+        "loss_pct": 56.35151039623382,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles": [
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    545.739624023438,
+                    334.586517333984
+                  ],
+                  "role": "ranger"
+                },
+                {
+                  "loss": 14.85,
+                  "point": [
+                    481.685028076172,
+                    338.669281005859
+                  ],
+                  "role": "mage"
+                }
+              ],
+              "lane": [
+                90.0,
+                311.586517333984,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                545.739624023438,
+                334.586517333984
+              ],
+              "release_time": 3.31666666666666,
+              "resolve_time": 3.11666666666666,
+              "safe": [
+                {
+                  "point": [
+                    575.906433105469,
+                    397.725189208984
+                  ],
+                  "role": "knight"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 1.81666666666667
+            },
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    644.75341796875,
+                    314.767822265625
+                  ],
+                  "role": "ranger"
+                }
+              ],
+              "lane": [
+                90.0,
+                308.376983642578,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                640.043640136719,
+                331.376983642578
+              ],
+              "release_time": 7.81666666666664,
+              "resolve_time": 7.61666666666664,
+              "safe": [
+                {
+                  "point": [
+                    575.722290039062,
+                    404.193756103516
+                  ],
+                  "role": "knight"
+                },
+                {
+                  "point": [
+                    654.307922363281,
+                    364.459228515625
+                  ],
+                  "role": "mage"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 6.31666666666665
+            }
+          ],
+          "pressure_contacts": [
+            {
+              "after": 71.775,
+              "before": 86.625,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "ranger",
+              "source_damage": 11.0
+            },
+            {
+              "after": 63.15,
+              "before": 78.0,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "mage",
+              "source_damage": 11.0
+            },
+            {
+              "after": 56.925,
+              "before": 71.775,
+              "cycle": 1,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "ranger",
+              "source_damage": 11.0
+            }
+          ]
+        }
+      },
+      "raw_sha256": {
+        "probe": "b840afa1790f36fad23d9b273c369890c325c8dc72ba3253b9c574c503fe0e2e",
+        "guarded_level_support": "0a38d3afcb11dbda1e6b8ee272e53e52131b5f07103cf75b9ce5b0896a6fa58c",
+        "guarded_level_support-resumed": "9d5ef756fa655c8bc2e8c25e9ae098f244bd1e002573a4c8552ffe47b4176e35"
+      },
+      "rng_count": 40,
+      "rng_sha256": "26bcb14d9af3c68f8f8650daf9a1464f2417014290888e0a33bb7e79e69249e3"
+    },
+    {
+      "case": "knight-29507-recruit-6",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 11.8500000000002,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 28.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 66.3,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 73.65,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 124.0,
+          "mage": 96.0,
+          "ranger": 88.5
+        },
+        "carried_hp": {
+          "knight": 59.0,
+          "mage": 90.3,
+          "ranger": 100.65
+        },
+        "loss_pct": 45.55915721231767,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles": [
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    542.388488769531,
+                    390.577972412109
+                  ],
+                  "role": "mage"
+                },
+                {
+                  "loss": 14.85,
+                  "point": [
+                    479.274841308594,
+                    391.461334228516
+                  ],
+                  "role": "ranger"
+                }
+              ],
+              "lane": [
+                90.0,
+                370.451507568359,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                535.244934082031,
+                393.451507568359
+              ],
+              "release_time": 3.31666666666666,
+              "resolve_time": 3.11666666666666,
+              "safe": [
+                {
+                  "point": [
+                    571.50634765625,
+                    324.367309570312
+                  ],
+                  "role": "knight"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 1.81666666666667
+            },
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    677.210266113281,
+                    392.853210449219
+                  ],
+                  "role": "mage"
+                }
+              ],
+              "lane": [
+                90.0,
+                367.130676269531,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                659.21240234375,
+                390.130676269531
+              ],
+              "release_time": 7.81666666666664,
+              "resolve_time": 7.61666666666664,
+              "safe": [
+                {
+                  "point": [
+                    703.668273925781,
+                    328.31689453125
+                  ],
+                  "role": "knight"
+                },
+                {
+                  "point": [
+                    638.892272949219,
+                    365.009307861328
+                  ],
+                  "role": "ranger"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 6.31666666666665
+            },
+            {
+              "contacts": [],
+              "lane": [
+                90.0,
+                333.623870849609,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                1011.48468017578,
+                356.623870849609
+              ],
+              "release_time": -1.0,
+              "resolve_time": -1.0,
+              "safe": [],
+              "status": "cancelled",
+              "warning_time": 10.8166666666668
+            }
+          ],
+          "pressure_contacts": [
+            {
+              "after": 81.15,
+              "before": 96.0,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "mage",
+              "source_damage": 11.0
+            },
+            {
+              "after": 73.65,
+              "before": 88.5,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "ranger",
+              "source_damage": 11.0
+            },
+            {
+              "after": 66.3,
+              "before": 81.15,
+              "cycle": 1,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "mage",
+              "source_damage": 11.0
+            }
+          ]
+        }
+      },
+      "raw_sha256": {
+        "probe": "7f13fc7c6170759497d4db05dbfec833a6d6e436fd5d29bf4f5ecb86edec9276",
+        "guarded_level_support": "bf90f54b60cbc1c6d9b280caa78295e543a172103df6040113f87b13826ba931",
+        "guarded_level_support-resumed": "cfb0484cfbe58d5cc6e4bbcdf5f18dc5616ff5aad84bec968126f88f522df442"
+      },
+      "rng_count": 37,
+      "rng_sha256": "4c69e805667c603abdc1eed428abf080ea24233d9d2fed563279a88cbe8046c2"
+    },
+    {
+      "case": "knight-29531-recruit-6",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 11.6666666666668,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 26.15,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 81.15,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 93.15,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 124.0,
+          "mage": 96.0,
+          "ranger": 108.0
+        },
+        "carried_hp": {
+          "knight": 57.15,
+          "mage": 96.0,
+          "ranger": 108.0
+        },
+        "loss_pct": 38.887195121951216,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles": [
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    542.844055175781,
+                    335.834014892578
+                  ],
+                  "role": "mage"
+                },
+                {
+                  "loss": 14.85,
+                  "point": [
+                    480.440826416016,
+                    336.138153076172
+                  ],
+                  "role": "ranger"
+                }
+              ],
+              "lane": [
+                90.0,
+                310.174285888672,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                532.170837402344,
+                333.174285888672
+              ],
+              "release_time": 3.31666666666666,
+              "resolve_time": 3.11666666666666,
+              "safe": [
+                {
+                  "point": [
+                    579.185241699219,
+                    397.344177246094
+                  ],
+                  "role": "knight"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 1.81666666666667
+            },
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    787.618591308594,
+                    398.366821289062
+                  ],
+                  "role": "knight"
+                }
+              ],
+              "lane": [
+                90.0,
+                381.090881347656,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                667.010864257812,
+                404.090881347656
+              ],
+              "release_time": 7.81666666666664,
+              "resolve_time": 7.61666666666664,
+              "safe": [
+                {
+                  "point": [
+                    744.748657226562,
+                    357.662536621094
+                  ],
+                  "role": "mage"
+                },
+                {
+                  "point": [
+                    698.0849609375,
+                    375.089263916016
+                  ],
+                  "role": "ranger"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 6.31666666666665
+            },
+            {
+              "contacts": [],
+              "lane": [
+                90.0,
+                359.750823974609,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                1070.54638671875,
+                382.750823974609
+              ],
+              "release_time": -1.0,
+              "resolve_time": -1.0,
+              "safe": [],
+              "status": "cancelled",
+              "warning_time": 10.8166666666668
+            }
+          ],
+          "pressure_contacts": [
+            {
+              "after": 81.15,
+              "before": 96.0,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "mage",
+              "source_damage": 11.0
+            },
+            {
+              "after": 93.15,
+              "before": 108.0,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "ranger",
+              "source_damage": 11.0
+            },
+            {
+              "after": 37.15,
+              "before": 52.0,
+              "cycle": 1,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "knight",
+              "source_damage": 11.0
+            }
+          ]
+        }
+      },
+      "raw_sha256": {
+        "probe": "ea60bdc836282a017cb34122dfc3e9633d31db6c06ee73ebc1d9db57c8104d09",
+        "guarded_level_support": "b1d8552b90466e09400ddbf95b5a5b205a860cbc2f8ddb94b1c91e0d287c2ea5",
+        "guarded_level_support-resumed": "c958538d230d140f3839d11769ae98cf653a6860b67edd5900fd6aa6c6948b27"
+      },
+      "rng_count": 52,
+      "rng_sha256": "770de01145871f98d4279d38f1bb8af3f38e8d4790975a6d1ba2bf118b093c8c"
+    },
+    {
+      "case": "knight-29555-recruit-6",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 7.61666666666664,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 28.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 78.3,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 63.05,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 124.0,
+          "mage": 77.9,
+          "ranger": 108.0
+        },
+        "carried_hp": {
+          "knight": 59.0,
+          "mage": 87.05,
+          "ranger": 105.3
+        },
+        "loss_pct": 45.35333978702807,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles": [
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    544.406921386719,
+                    391.865478515625
+                  ],
+                  "role": "ranger"
+                },
+                {
+                  "loss": 14.85,
+                  "point": [
+                    486.167083740234,
+                    385.828918457031
+                  ],
+                  "role": "mage"
+                }
+              ],
+              "lane": [
+                90.0,
+                368.865478515625,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                544.406921386719,
+                391.865478515625
+              ],
+              "release_time": 3.31666666666666,
+              "resolve_time": 3.11666666666666,
+              "safe": [
+                {
+                  "point": [
+                    573.117492675781,
+                    324.368621826172
+                  ],
+                  "role": "knight"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 1.81666666666667
+            },
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    637.786804199219,
+                    410.797332763672
+                  ],
+                  "role": "ranger"
+                }
+              ],
+              "lane": [
+                90.0,
+                377.177642822266,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                636.542724609375,
+                400.177642822266
+              ],
+              "release_time": -1.0,
+              "resolve_time": 7.61666666666664,
+              "safe": [
+                {
+                  "point": [
+                    657.397583007812,
+                    317.920989990234
+                  ],
+                  "role": "knight"
+                },
+                {
+                  "point": [
+                    653.168640136719,
+                    363.448455810547
+                  ],
+                  "role": "mage"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 6.31666666666665
+            }
+          ],
+          "pressure_contacts": [
+            {
+              "after": 93.15,
+              "before": 108.0,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "ranger",
+              "source_damage": 11.0
+            },
+            {
+              "after": 63.05,
+              "before": 77.9,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "mage",
+              "source_damage": 11.0
+            },
+            {
+              "after": 78.3,
+              "before": 93.15,
+              "cycle": 1,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "ranger",
+              "source_damage": 11.0
+            }
+          ]
+        }
+      },
+      "raw_sha256": {
+        "probe": "32586a8626f78d6449951bab38cd104c9ecf7e1358981b68fd2f54bd5f45bcca",
+        "guarded_level_support": "167ca169bdbbb595c8ef09b20ac0013ce9e50d6c942393e8a374ed20fe3302d5",
+        "guarded_level_support-resumed": "a745146a8c4b0d3658bbef257fe311521df766f632f0df62e4964c148b7713c4"
+      },
+      "rng_count": 40,
+      "rng_sha256": "78bec645e3ed87f3e12d84e5c7395c3cd5cbc67a4f2eb5ba413b1630d5a9b44a"
+    },
+    {
+      "case": "knight-29559-recruit-6",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 11.6000000000002,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 8.15,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 63.15,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 75.15,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 106.0,
+          "mage": 78.0,
+          "ranger": 90.0
+        },
+        "carried_hp": {
+          "knight": 34.65,
+          "mage": 78.0,
+          "ranger": 90.0
+        },
+        "loss_pct": 46.55109489051094,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles": [
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    542.388488769531,
+                    390.577972412109
+                  ],
+                  "role": "mage"
+                },
+                {
+                  "loss": 14.85,
+                  "point": [
+                    479.274841308594,
+                    391.461334228516
+                  ],
+                  "role": "ranger"
+                }
+              ],
+              "lane": [
+                90.0,
+                370.451507568359,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                535.244934082031,
+                393.451507568359
+              ],
+              "release_time": 3.31666666666666,
+              "resolve_time": 3.11666666666666,
+              "safe": [
+                {
+                  "point": [
+                    571.50634765625,
+                    324.367309570312
+                  ],
+                  "role": "knight"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 1.81666666666667
+            },
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    787.374450683594,
+                    336.127349853516
+                  ],
+                  "role": "knight"
+                }
+              ],
+              "lane": [
+                90.0,
+                302.980377197266,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                670.262878417969,
+                325.980377197266
+              ],
+              "release_time": 7.81666666666664,
+              "resolve_time": 7.61666666666664,
+              "safe": [
+                {
+                  "point": [
+                    741.665649414062,
+                    374.662872314453
+                  ],
+                  "role": "mage"
+                },
+                {
+                  "point": [
+                    696.271423339844,
+                    354.822418212891
+                  ],
+                  "role": "ranger"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 6.31666666666665
+            },
+            {
+              "contacts": [],
+              "lane": [
+                90.0,
+                338.300933837891,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                1071.23095703125,
+                361.300933837891
+              ],
+              "release_time": -1.0,
+              "resolve_time": -1.0,
+              "safe": [],
+              "status": "cancelled",
+              "warning_time": 10.8166666666668
+            }
+          ],
+          "pressure_contacts": [
+            {
+              "after": 63.15,
+              "before": 78.0,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "mage",
+              "source_damage": 11.0
+            },
+            {
+              "after": 75.15,
+              "before": 90.0,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "ranger",
+              "source_damage": 11.0
+            },
+            {
+              "after": 19.15,
+              "before": 34.0,
+              "cycle": 1,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "knight",
+              "source_damage": 11.0
+            }
+          ]
+        }
+      },
+      "raw_sha256": {
+        "probe": "cf9d70aed7b758eaff96d9dffc85e8fc3bc1b103f025cd9417658b66bb74785e",
+        "guarded_level_support": "f2530476cd967336c8f86d681501487ad603a5f5e6ee578922f17fd28e5d296d",
+        "guarded_level_support-resumed": "12ddcde71418c5ec66e5531775ee1babfdd909af199b11d277475bf5622177e1"
+      },
+      "rng_count": 40,
+      "rng_sha256": "ff2caf77c0c69882b750f2ffcb31a2f6d341488152f468237aff69bf2686217b"
+    },
+    {
+      "case": "knight-29706-recruit-7",
+      "group": "holdout69g",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 11.6500000000002,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 8.15,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 63.15,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 75.15,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 106.0,
+          "mage": 78.0,
+          "ranger": 90.0
+        },
+        "carried_hp": {
+          "knight": 34.65,
+          "mage": 78.0,
+          "ranger": 90.0
+        },
+        "loss_pct": 46.55109489051094,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles": [
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    542.388488769531,
+                    390.577972412109
+                  ],
+                  "role": "mage"
+                },
+                {
+                  "loss": 14.85,
+                  "point": [
+                    479.274841308594,
+                    391.461334228516
+                  ],
+                  "role": "ranger"
+                }
+              ],
+              "lane": [
+                90.0,
+                370.451507568359,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                535.244934082031,
+                393.451507568359
+              ],
+              "release_time": 3.31666666666666,
+              "resolve_time": 3.11666666666666,
+              "safe": [
+                {
+                  "point": [
+                    571.50634765625,
+                    324.367309570312
+                  ],
+                  "role": "knight"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 1.81666666666667
+            },
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    790.582092285156,
+                    336.440734863281
+                  ],
+                  "role": "knight"
+                }
+              ],
+              "lane": [
+                90.0,
+                303.072814941406,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                670.261596679688,
+                326.072814941406
+              ],
+              "release_time": 7.81666666666664,
+              "resolve_time": 7.61666666666664,
+              "safe": [
+                {
+                  "point": [
+                    744.847839355469,
+                    374.204833984375
+                  ],
+                  "role": "mage"
+                },
+                {
+                  "point": [
+                    698.755004882812,
+                    354.657165527344
+                  ],
+                  "role": "ranger"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 6.31666666666665
+            },
+            {
+              "contacts": [],
+              "lane": [
+                90.0,
+                338.077392578125,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                1071.25256347656,
+                361.077392578125
+              ],
+              "release_time": -1.0,
+              "resolve_time": -1.0,
+              "safe": [],
+              "status": "cancelled",
+              "warning_time": 10.8166666666668
+            }
+          ],
+          "pressure_contacts": [
+            {
+              "after": 63.15,
+              "before": 78.0,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "mage",
+              "source_damage": 11.0
+            },
+            {
+              "after": 75.15,
+              "before": 90.0,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "ranger",
+              "source_damage": 11.0
+            },
+            {
+              "after": 19.15,
+              "before": 34.0,
+              "cycle": 1,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "knight",
+              "source_damage": 11.0
+            }
+          ]
+        }
+      },
+      "raw_sha256": {
+        "probe": "dc65108f88ab00be237432fa1cef240cfb4849574c5708f880ffd228439bc543",
+        "guarded_level_support": "4f597e247ed22cd5aee2f4b4ce0d69414946b8c94d1f03df87af3f24ba70f57b",
+        "guarded_level_support-resumed": "6279242dc7899d2acd08d0252a0f57af0d700d2f75f8ab0d8dde4ce9c30f15ca"
+      },
+      "rng_count": 43,
+      "rng_sha256": "59fa4426b33a8b5ffcf28965d7ad196f9a009ae324fc8191d043c78c69af1b7d"
+    },
+    {
+      "case": "knight-29711-recruit-6",
+      "group": "holdout69g",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 11.8000000000002,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 42.4,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 80.7,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 67.86,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 138.4,
+          "mage": 110.4,
+          "ranger": 97.56
+        },
+        "carried_hp": {
+          "knight": 77.0,
+          "mage": 108.3,
+          "ranger": 98.46
+        },
+        "loss_pct": 44.866612772837506,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 4,
+          "bolt_damage": 59.4,
+          "cycles": [
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    542.844055175781,
+                    335.834014892578
+                  ],
+                  "role": "mage"
+                },
+                {
+                  "loss": 14.85,
+                  "point": [
+                    480.440826416016,
+                    336.138153076172
+                  ],
+                  "role": "ranger"
+                }
+              ],
+              "lane": [
+                90.0,
+                310.174285888672,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                532.170837402344,
+                333.174285888672
+              ],
+              "release_time": 3.31666666666666,
+              "resolve_time": 3.11666666666666,
+              "safe": [
+                {
+                  "point": [
+                    579.185241699219,
+                    397.344177246094
+                  ],
+                  "role": "knight"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 1.81666666666667
+            },
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    675.688842773438,
+                    336.146850585938
+                  ],
+                  "role": "mage"
+                },
+                {
+                  "loss": 14.85,
+                  "point": [
+                    627.669250488281,
+                    357.242462158203
+                  ],
+                  "role": "ranger"
+                }
+              ],
+              "lane": [
+                90.0,
+                316.978515625,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                667.621826171875,
+                339.978515625
+              ],
+              "release_time": 7.81666666666664,
+              "resolve_time": 7.61666666666664,
+              "safe": [
+                {
+                  "point": [
+                    667.865661621094,
+                    405.049743652344
+                  ],
+                  "role": "knight"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 6.31666666666665
+            },
+            {
+              "contacts": [],
+              "lane": [
+                90.0,
+                365.054809570312,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                973.287414550781,
+                388.054809570312
+              ],
+              "release_time": -1.0,
+              "resolve_time": -1.0,
+              "safe": [],
+              "status": "cancelled",
+              "warning_time": 10.8166666666668
+            }
+          ],
+          "pressure_contacts": [
+            {
+              "after": 95.55,
+              "before": 110.4,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "mage",
+              "source_damage": 11.0
+            },
+            {
+              "after": 82.71,
+              "before": 97.56,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "ranger",
+              "source_damage": 11.0
+            },
+            {
+              "after": 80.7,
+              "before": 95.55,
+              "cycle": 1,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "mage",
+              "source_damage": 11.0
+            },
+            {
+              "after": 67.86,
+              "before": 82.71,
+              "cycle": 1,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "ranger",
+              "source_damage": 11.0
+            }
+          ]
+        }
+      },
+      "raw_sha256": {
+        "probe": "91569c76bdce1c23b690f068e159e6757e19c9c6426c8d887bd384726921d2dd",
+        "guarded_level_support": "86c66ea4ae71963ade05c1adfe12ce4482f1b18f48d1c78d99c26a51009f810a",
+        "guarded_level_support-resumed": "5bca1d946a75ed8b105d05656242afefcbafe773f1e5807d1ac71028b162fe4b"
+      },
+      "rng_count": 52,
+      "rng_sha256": "15d314ed617085dbf3ea55b36037110ec9077805f16e228bb33e05bcbefb65a8"
+    },
+    {
+      "case": "knight-29718-recruit-7",
+      "group": "holdout69g",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 7.51666666666665,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 28.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 105.3225,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 93.3225,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 138.4,
+          "mage": 110.4,
+          "ranger": 122.4
+        },
+        "carried_hp": {
+          "knight": 62.6,
+          "mage": 110.4,
+          "ranger": 122.4
+        },
+        "loss_pct": 38.94261853448276,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 1,
+          "cancellations": 1,
+          "contacts": 2,
+          "bolt_damage": 34.155,
+          "cycles": [
+            {
+              "contacts": [
+                {
+                  "loss": 17.0775,
+                  "point": [
+                    544.406921386719,
+                    391.865478515625
+                  ],
+                  "role": "ranger"
+                },
+                {
+                  "loss": 17.0775,
+                  "point": [
+                    486.167083740234,
+                    385.828918457031
+                  ],
+                  "role": "mage"
+                }
+              ],
+              "lane": [
+                90.0,
+                368.865478515625,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                544.406921386719,
+                391.865478515625
+              ],
+              "release_time": 3.31666666666666,
+              "resolve_time": 3.11666666666666,
+              "safe": [
+                {
+                  "point": [
+                    573.117492675781,
+                    324.368621826172
+                  ],
+                  "role": "knight"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 1.81666666666667
+            },
+            {
+              "contacts": [],
+              "lane": [
+                90.0,
+                376.902313232422,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                635.98876953125,
+                399.902313232422
+              ],
+              "release_time": -1.0,
+              "resolve_time": -1.0,
+              "safe": [],
+              "status": "cancelled",
+              "warning_time": 6.31666666666665
+            }
+          ],
+          "pressure_contacts": [
+            {
+              "after": 105.3225,
+              "before": 122.4,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 17.0775,
+              "raw": 17.0775,
+              "role": "ranger",
+              "source_damage": 12.65
+            },
+            {
+              "after": 93.3225,
+              "before": 110.4,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 17.0775,
+              "raw": 17.0775,
+              "role": "mage",
+              "source_damage": 12.65
+            }
+          ]
+        }
+      },
+      "raw_sha256": {
+        "probe": "1b429864c75960d6bbb0edbd1ff0c02df37bdd8c4e7a067a69a91ab2258cf6bc",
+        "guarded_level_support": "f41db5b037085d69173749fac04c6a177af8f512d58c5121ff64fd582cbd922d",
+        "guarded_level_support-resumed": "2889e181f5f01d52f7615be44e8effe0ea54c8da63da67228160eb13fe4bc1d4"
+      },
+      "rng_count": 51,
+      "rng_sha256": "b9cee692e92247b3bf1a57536db41dab7e0a715956f6d71bb5751d36528c7c4b"
+    },
+    {
+      "case": "knight-29743-recruit-6",
+      "group": "holdout69g",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 7.69999999999998,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 28.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 78.3,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 81.15,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 124.0,
+          "mage": 96.0,
+          "ranger": 108.0
+        },
+        "carried_hp": {
+          "knight": 59.0,
+          "mage": 96.0,
+          "ranger": 105.3
+        },
+        "loss_pct": 42.85060975609757,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles": [
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    545.739624023438,
+                    334.586517333984
+                  ],
+                  "role": "ranger"
+                },
+                {
+                  "loss": 14.85,
+                  "point": [
+                    483.807312011719,
+                    339.250518798828
+                  ],
+                  "role": "mage"
+                }
+              ],
+              "lane": [
+                90.0,
+                311.586517333984,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                545.739624023438,
+                334.586517333984
+              ],
+              "release_time": 3.31666666666666,
+              "resolve_time": 3.11666666666666,
+              "safe": [
+                {
+                  "point": [
+                    580.783203125,
+                    397.149017333984
+                  ],
+                  "role": "knight"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 1.81666666666667
+            },
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    651.281555175781,
+                    318.85546875
+                  ],
+                  "role": "ranger"
+                }
+              ],
+              "lane": [
+                90.0,
+                310.0517578125,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                647.649047851562,
+                333.0517578125
+              ],
+              "release_time": -1.0,
+              "resolve_time": 7.61666666666664,
+              "safe": [
+                {
+                  "point": [
+                    672.243103027344,
+                    413.571136474609
+                  ],
+                  "role": "knight"
+                },
+                {
+                  "point": [
+                    663.19970703125,
+                    367.135925292969
+                  ],
+                  "role": "mage"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 6.31666666666665
+            }
+          ],
+          "pressure_contacts": [
+            {
+              "after": 93.15,
+              "before": 108.0,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "ranger",
+              "source_damage": 11.0
+            },
+            {
+              "after": 81.15,
+              "before": 96.0,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "mage",
+              "source_damage": 11.0
+            },
+            {
+              "after": 78.3,
+              "before": 93.15,
+              "cycle": 1,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "ranger",
+              "source_damage": 11.0
+            }
+          ]
+        }
+      },
+      "raw_sha256": {
+        "probe": "3644bd4425bd6cdaed6608edec4f0f6806895f9219d851ebfe0e3aab817328e6",
+        "guarded_level_support": "76b99642d753494fd93efb00cdcfcff00880e942843d3729139412952a767985",
+        "guarded_level_support-resumed": "0c3a6fd190e85f52884ee15080b440a5e8fb9de36bf454ad0c8db447f747efee"
+      },
+      "rng_count": 40,
+      "rng_sha256": "feba154f83b61966f92b229ae501c52b7161a2fd2cadc47e7d67df7393abf4c6"
+    },
+    {
+      "case": "knight-29756-recruit-7",
+      "group": "holdout69g",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 7.44999999999998,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 54.4,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 107.55,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 87.15,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 150.4,
+          "mage": 102.0,
+          "ranger": 122.4
+        },
+        "carried_hp": {
+          "knight": 104.0,
+          "mage": 110.4,
+          "ranger": 122.4
+        },
+        "loss_pct": 33.53788687299894,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 1,
+          "cancellations": 1,
+          "contacts": 2,
+          "bolt_damage": 29.7,
+          "cycles": [
+            {
+              "contacts": [
+                {
+                  "loss": 14.85,
+                  "point": [
+                    544.406921386719,
+                    391.865478515625
+                  ],
+                  "role": "ranger"
+                },
+                {
+                  "loss": 14.85,
+                  "point": [
+                    482.125396728516,
+                    387.567535400391
+                  ],
+                  "role": "mage"
+                }
+              ],
+              "lane": [
+                90.0,
+                368.865478515625,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                544.406921386719,
+                391.865478515625
+              ],
+              "release_time": 3.31666666666666,
+              "resolve_time": 3.11666666666666,
+              "safe": [
+                {
+                  "point": [
+                    568.046630859375,
+                    324.501342773438
+                  ],
+                  "role": "knight"
+                }
+              ],
+              "status": "resolved",
+              "warning_time": 1.81666666666667
+            },
+            {
+              "contacts": [],
+              "lane": [
+                90.0,
+                377.5234375,
+                1080.0,
+                46.0
+              ],
+              "lock": [
+                632.860168457031,
+                400.5234375
+              ],
+              "release_time": -1.0,
+              "resolve_time": -1.0,
+              "safe": [],
+              "status": "cancelled",
+              "warning_time": 6.31666666666665
+            }
+          ],
+          "pressure_contacts": [
+            {
+              "after": 107.55,
+              "before": 122.4,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "ranger",
+              "source_damage": 11.0
+            },
+            {
+              "after": 87.15,
+              "before": 102.0,
+              "cycle": 0,
+              "factor": 1.35,
+              "incoming_multiplier": 1.0,
+              "loss": 14.85,
+              "raw": 14.85,
+              "role": "mage",
+              "source_damage": 11.0
+            }
+          ]
+        }
+      },
+      "raw_sha256": {
+        "probe": "a99027286311e9663ab37bcad47cc6df17a8effdb5b3649e1c0cb4aef4b30193",
+        "guarded_level_support": "5d0d0ed6a4b61842a2ae56f92808e11b01430e4b6312bc0ff6192b8d1dc5060d",
+        "guarded_level_support-resumed": "feb87c0e06e7437ec54388f4a5572d7f472416abd9668fe19ca6fb6ef1c560aa"
+      },
+      "rng_count": 55,
+      "rng_sha256": "f38b1b89b3ccaf33e6b5fa3acdbf26fb7e81db43addb02f5b31191ebd80d16c7"
+    }
+  ],
+  "errors": [],
+  "risks": [],
+  "nonfatal": [
+    {
+      "case": "knight-29433-recruit-6",
+      "baseline": "default",
+      "delta_pp": 8.741
+    },
+    {
+      "case": "knight-29559-recruit-6",
+      "baseline": "guarded_front4",
+      "delta_pp": 7.865
+    },
+    {
+      "case": "knight-29706-recruit-7",
+      "baseline": "guarded_front4",
+      "delta_pp": 7.865
+    },
+    {
+      "case": "knight-29743-recruit-6",
+      "baseline": "default",
+      "delta_pp": 7.927
+    }
+  ],
+  "checks": 2879,
+  "scope": "historical receipt screening only; no independent battles or promotion"
+}

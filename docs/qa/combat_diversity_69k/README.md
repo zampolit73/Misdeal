@@ -14,3 +14,12 @@ RNG receipt and real Table Continue. Historical controls are explicitly
 archived; any residual engine hygiene defect blocks acceptance, regardless of
 outcome. Even a clean pilot only permits the independent 66+9 acceptance suite;
 native real-input, human review, live registration and migration remain separate.
+
+## Local exact result
+
+5 matched / 0 replay rejects / 5547 checks; ten fresh processes clean.
+All five first fights win but 5 human downs, 48.554% mean loss, 5 bolt
+contacts. Twelve individual new-down comparator failures (four profiles
+against default or other controls), thirteen nonfatal >5pp deltas. The
+front Knight remains the ordinary damage sink; reduced contact count is
+not survival. REJECTED. [Compact exact receipts](local_review.json).

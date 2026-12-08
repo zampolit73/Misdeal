@@ -7,6 +7,9 @@ name: Last Battery 6.9j isolated verbose teardown diagnostics
       - '.github/workflows/battery-campaign-exit-hygiene.yml'
       - 'scripts/ci/run_battery_exit_hygiene.sh'
       - 'scripts/ci/check_battery_exit_hygiene.py'
+      - 'scripts/core/scene_transition.gd'
+      - 'scripts/dev/act1_control_run.gd'
+      - 'scripts/dev/battery_campaign_preparation_run.gd'
       - 'docs/qa/combat_diversity_69j/*'
 permissions:
   contents: read
@@ -19,6 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        loader: [threaded, direct]
         case: [29402-default, 29402-support-resumed, 29525-probe, 29823-probe, 29851-probe]
     steps:
       - uses: actions/checkout@v4
@@ -32,11 +36,13 @@ jobs:
           XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
           if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
       - name: Compare ordinary and verbose logs and require clean teardown
+        env:
+          MISDEAL_QA_DIRECT_LOAD: ${{ matrix.loader == 'direct' && '1' || '0' }}
         run: bash scripts/ci/run_battery_exit_hygiene.sh "$RUNNER_TEMP/battery69j" "${{ matrix.case }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: battery69j-exit-${{ matrix.case }}
+          name: battery69j-exit-${{ matrix.loader }}-${{ matrix.case }}
           path: ${{ runner.temp }}/battery69j
           if-no-files-found: error
           retention-days: 14

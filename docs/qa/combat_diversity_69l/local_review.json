@@ -1,0 +1,1161 @@
+{
+  "verdict": "PILOT_ONLY",
+  "errors": [],
+  "risks": [],
+  "nonfatal_regressions": [
+    {
+      "case": "knight-29402-recruit-7",
+      "baseline": "guarded_early_support",
+      "delta_pp": 9.465
+    },
+    {
+      "case": "knight-29706-recruit-7",
+      "baseline": "guarded_front4",
+      "delta_pp": 7.865
+    },
+    {
+      "case": "knight-29525-recruit-6",
+      "baseline": "guarded_depth40",
+      "delta_pp": 16.55
+    },
+    {
+      "case": "knight-29525-recruit-6",
+      "baseline": "guarded_finish",
+      "delta_pp": 16.55
+    },
+    {
+      "case": "knight-29525-recruit-6",
+      "baseline": "guarded_late_finish",
+      "delta_pp": 16.55
+    },
+    {
+      "case": "knight-29525-recruit-6",
+      "baseline": "guarded_support_finish",
+      "delta_pp": 5.756
+    }
+  ],
+  "metrics": {
+    "default": {
+      "wins": 5,
+      "downs": 5,
+      "mean_loss_pct": 48.847,
+      "contacts": 20
+    },
+    "spread": {
+      "wins": 5,
+      "downs": 6,
+      "mean_loss_pct": 62.618,
+      "contacts": 32
+    },
+    "guarded": {
+      "wins": 5,
+      "downs": 4,
+      "mean_loss_pct": 57.175,
+      "contacts": 20
+    },
+    "guarded_front4": {
+      "wins": 5,
+      "downs": 3,
+      "mean_loss_pct": 50.885,
+      "contacts": 21
+    },
+    "guarded_depth40": {
+      "wins": 5,
+      "downs": 3,
+      "mean_loss_pct": 48.254,
+      "contacts": 21
+    },
+    "guarded_finish": {
+      "wins": 5,
+      "downs": 3,
+      "mean_loss_pct": 48.254,
+      "contacts": 21
+    },
+    "guarded_late_finish": {
+      "wins": 5,
+      "downs": 2,
+      "mean_loss_pct": 46.299,
+      "contacts": 14
+    },
+    "guarded_support_finish": {
+      "wins": 5,
+      "downs": 2,
+      "mean_loss_pct": 46.941,
+      "contacts": 13
+    },
+    "guarded_early_support": {
+      "wins": 5,
+      "downs": 5,
+      "mean_loss_pct": 48.554,
+      "contacts": 5
+    },
+    "guarded_level_support": {
+      "wins": 5,
+      "downs": 0,
+      "mean_loss_pct": 47.048,
+      "contacts": 15
+    }
+  },
+  "checks": 6201,
+  "fresh_exit_findings": [],
+  "archived_exit_hygiene": "BLOCKED",
+  "fresh_receipts": [
+    {
+      "path": "pilot/routes/holdout/knight-29402-recruit-7-guarded_level_support.log",
+      "exit_code": 0,
+      "complete": true,
+      "runtime_errors": [],
+      "teardown_lines": [],
+      "receipts": {
+        "BATTERY_COUNTERPART": {
+          "count": 1,
+          "sha256": "db073f93d0cdfa662cc0c15e9fa3fc962cd5d8d45836a48826455cc3d4220de1"
+        },
+        "BATTERY_ENEMY_ATTACKS": {
+          "count": 1,
+          "sha256": "16783c9f5bb75de9811ccd4ad5920768e2ccfd0b192de9cecf40a41e29604f6c"
+        },
+        "BATTERY_FINISH_ATTACKS": {
+          "count": 1,
+          "sha256": "a347637204de87f8e5ea138583e4401b00be0e276afbff4f3d6edbaa885b2aa2"
+        },
+        "BATTERY_FRONT_PRESSURE": {
+          "count": 1,
+          "sha256": "a5519053d2452ba81fec72ec64f4b7568ff2325ec5fec9942cfcda80f71bc86d"
+        },
+        "BATTERY_PREP": {
+          "count": 1,
+          "sha256": "aeb9014db227483ec8f0589347b76148e8ab2ebc45d8861e54492383c174120e"
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "count": 1,
+          "sha256": "e2cc560c0167caf52112bfe1659faa4a10dba7caa75e9d78986a22e7cdc8a109"
+        },
+        "BATTERY_REPLAY_PRE": {
+          "count": 1,
+          "sha256": "dc6bb5a814df2bd7b0437bf467837f4cf0effad8627cc0e62572890cd29d81fa"
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "count": 54,
+          "sha256": "0c855365c986091d265e24d0bd388ae8e6727339382d678332edbe17ef43e5cf"
+        },
+        "BATTERY_TRIAL": {
+          "count": 9,
+          "sha256": "1a5dc51f4225b6eb10aae247fba971348fbf4ef1aca9965e938c370fa490ca60"
+        },
+        "CONTROL_SUMMARY": {
+          "count": 1,
+          "sha256": "5f409b95aee3d2295f8e1be0422188d2f0ab97572ffcd21bbba1e9cf0dcb7856"
+        }
+      },
+      "sha256": "5b35270f082264835b7828fe9d055813011ee338b4ab380bfefbd086bc11c569"
+    },
+    {
+      "path": "pilot/routes/holdout/knight-29402-recruit-7-guarded_level_support-resumed.log",
+      "exit_code": 0,
+      "complete": true,
+      "runtime_errors": [],
+      "teardown_lines": [],
+      "receipts": {
+        "BATTERY_COUNTERPART": {
+          "count": 1,
+          "sha256": "db073f93d0cdfa662cc0c15e9fa3fc962cd5d8d45836a48826455cc3d4220de1"
+        },
+        "BATTERY_ENEMY_ATTACKS": {
+          "count": 1,
+          "sha256": "16783c9f5bb75de9811ccd4ad5920768e2ccfd0b192de9cecf40a41e29604f6c"
+        },
+        "BATTERY_FINISH_ATTACKS": {
+          "count": 1,
+          "sha256": "a347637204de87f8e5ea138583e4401b00be0e276afbff4f3d6edbaa885b2aa2"
+        },
+        "BATTERY_FRONT_PRESSURE": {
+          "count": 1,
+          "sha256": "a5519053d2452ba81fec72ec64f4b7568ff2325ec5fec9942cfcda80f71bc86d"
+        },
+        "BATTERY_PREP": {
+          "count": 1,
+          "sha256": "aeb9014db227483ec8f0589347b76148e8ab2ebc45d8861e54492383c174120e"
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "count": 1,
+          "sha256": "e2cc560c0167caf52112bfe1659faa4a10dba7caa75e9d78986a22e7cdc8a109"
+        },
+        "BATTERY_REPLAY_PRE": {
+          "count": 1,
+          "sha256": "dc6bb5a814df2bd7b0437bf467837f4cf0effad8627cc0e62572890cd29d81fa"
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "count": 54,
+          "sha256": "0c855365c986091d265e24d0bd388ae8e6727339382d678332edbe17ef43e5cf"
+        },
+        "BATTERY_TABLE_RESUME": {
+          "count": 2,
+          "sha256": "e54bb83c93c8a15e8a5bffa9389210748336ac863639ff2810984f0ab05a04b7"
+        },
+        "BATTERY_TRIAL": {
+          "count": 9,
+          "sha256": "23b0f0c75f94051cc784825f649e98f8785e17ce0faa48ebd2475a0a4f6a2d5e"
+        },
+        "CONTROL_SUMMARY": {
+          "count": 1,
+          "sha256": "5f409b95aee3d2295f8e1be0422188d2f0ab97572ffcd21bbba1e9cf0dcb7856"
+        }
+      },
+      "sha256": "3dcdabcf0bbdada33745c72aab5129c602f81353447a9ad70f9d62dd72c408ff"
+    },
+    {
+      "path": "pilot/routes/holdout/knight-29419-recruit-6-guarded_level_support.log",
+      "exit_code": 0,
+      "complete": true,
+      "runtime_errors": [],
+      "teardown_lines": [],
+      "receipts": {
+        "BATTERY_COUNTERPART": {
+          "count": 1,
+          "sha256": "0f22133cf34bfeb3cc3f3702ab124babdb106cd468ee9e038b6251cd1fa4ca32"
+        },
+        "BATTERY_ENEMY_ATTACKS": {
+          "count": 1,
+          "sha256": "95a5d6460d748e7237ba6adddf3b6aa01c2c4a931305b238ff871bbfaa8b6e7c"
+        },
+        "BATTERY_FINISH_ATTACKS": {
+          "count": 1,
+          "sha256": "253a96f0ec7d9b79b8a0a8e53377ad0963f7169d5afbbf28f94a55f6c149dddf"
+        },
+        "BATTERY_FRONT_PRESSURE": {
+          "count": 1,
+          "sha256": "6fcb5847cb5c40c7f661b354d0bae7ad8131e91f9898c433c3ecf1efc287f836"
+        },
+        "BATTERY_PREP": {
+          "count": 1,
+          "sha256": "6392c2c9934f3db4c5a12dedf1f83d240cfb0c34b7b9fac7ec85bbc4d9350099"
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "count": 1,
+          "sha256": "2347368a7177b6cf23836ae6d217d3f4940977f88d53eba34e44dee42c164f78"
+        },
+        "BATTERY_REPLAY_PRE": {
+          "count": 1,
+          "sha256": "2802d485ad64a25dee47518a88e0a9b223b60e247381db8963435ee57826032c"
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "count": 39,
+          "sha256": "9f9163c97d013d33d2abbf5b14e4ed1f4e23e5cf6086573e44380100d3fb6e0f"
+        },
+        "BATTERY_TRIAL": {
+          "count": 10,
+          "sha256": "5b9d4538780f6c91c9513044cd217c1e4bb0d6c448b8c454946b52cbea55df61"
+        },
+        "CONTROL_SUMMARY": {
+          "count": 1,
+          "sha256": "039691b5a9c24006f79ad357fff171db7c9033c882efd4a277ebf045f3efed56"
+        }
+      },
+      "sha256": "b6aedcea288d9acda5cac9cb89f5d00e013c59faab209110a68d277c6b2cf300"
+    },
+    {
+      "path": "pilot/routes/holdout/knight-29419-recruit-6-guarded_level_support-resumed.log",
+      "exit_code": 0,
+      "complete": true,
+      "runtime_errors": [],
+      "teardown_lines": [],
+      "receipts": {
+        "BATTERY_COUNTERPART": {
+          "count": 1,
+          "sha256": "0f22133cf34bfeb3cc3f3702ab124babdb106cd468ee9e038b6251cd1fa4ca32"
+        },
+        "BATTERY_ENEMY_ATTACKS": {
+          "count": 1,
+          "sha256": "95a5d6460d748e7237ba6adddf3b6aa01c2c4a931305b238ff871bbfaa8b6e7c"
+        },
+        "BATTERY_FINISH_ATTACKS": {
+          "count": 1,
+          "sha256": "253a96f0ec7d9b79b8a0a8e53377ad0963f7169d5afbbf28f94a55f6c149dddf"
+        },
+        "BATTERY_FRONT_PRESSURE": {
+          "count": 1,
+          "sha256": "6fcb5847cb5c40c7f661b354d0bae7ad8131e91f9898c433c3ecf1efc287f836"
+        },
+        "BATTERY_PREP": {
+          "count": 1,
+          "sha256": "6392c2c9934f3db4c5a12dedf1f83d240cfb0c34b7b9fac7ec85bbc4d9350099"
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "count": 1,
+          "sha256": "2347368a7177b6cf23836ae6d217d3f4940977f88d53eba34e44dee42c164f78"
+        },
+        "BATTERY_REPLAY_PRE": {
+          "count": 1,
+          "sha256": "2802d485ad64a25dee47518a88e0a9b223b60e247381db8963435ee57826032c"
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "count": 39,
+          "sha256": "9f9163c97d013d33d2abbf5b14e4ed1f4e23e5cf6086573e44380100d3fb6e0f"
+        },
+        "BATTERY_TABLE_RESUME": {
+          "count": 2,
+          "sha256": "d29218aafb4485898546363700b09bb6650391ee505ab26d33d05ce2b636eca6"
+        },
+        "BATTERY_TRIAL": {
+          "count": 10,
+          "sha256": "21068407e70c35202db48b362315f8d4e3d2fb3f719e87b878665e387e92d71e"
+        },
+        "CONTROL_SUMMARY": {
+          "count": 1,
+          "sha256": "039691b5a9c24006f79ad357fff171db7c9033c882efd4a277ebf045f3efed56"
+        }
+      },
+      "sha256": "6c820622468064b1f1807cb1c2e82e17b83b3baab9420ad82867abc36901ef20"
+    },
+    {
+      "path": "pilot/routes/holdout/knight-29706-recruit-7-guarded_level_support.log",
+      "exit_code": 0,
+      "complete": true,
+      "runtime_errors": [],
+      "teardown_lines": [],
+      "receipts": {
+        "BATTERY_COUNTERPART": {
+          "count": 1,
+          "sha256": "bd3c7543d78deb0a32d7c190211c5586b71c550bdc2859ed4233fd0343d5bdcc"
+        },
+        "BATTERY_ENEMY_ATTACKS": {
+          "count": 1,
+          "sha256": "2a3e61272c0e8765cd8be813267142bf4e09775dbd523db82818723b08b6c924"
+        },
+        "BATTERY_FINISH_ATTACKS": {
+          "count": 1,
+          "sha256": "06857f4167e1e4346488db07141b96955c403181188352dce79f2fe621c77b39"
+        },
+        "BATTERY_FRONT_PRESSURE": {
+          "count": 1,
+          "sha256": "63c6f2a5d9760643a7493ed8ff3aa4bebdba308e975f62cf07406c6249d2ef53"
+        },
+        "BATTERY_PREP": {
+          "count": 1,
+          "sha256": "4e3c119f2cc959a8b62e2da764c109e65ed81b963d405f9c535d3509f3358d6a"
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "count": 1,
+          "sha256": "75bba1f6e6ae7d328fdc2d4a2c453e94662f3093a6e66c61451a46b6fbd7caf5"
+        },
+        "BATTERY_REPLAY_PRE": {
+          "count": 1,
+          "sha256": "092946a297c88b85b54658ff936193739362ac8b600707167c3a9dbeb9e1c4bb"
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "count": 43,
+          "sha256": "71905826838afb43f32a1243d5fb3867eea3dc4dcc2970d2c8f475aec58abd48"
+        },
+        "BATTERY_TRIAL": {
+          "count": 10,
+          "sha256": "ba192cf427d351b33c77cc5c8a3f31b96ce965259783bac9ba530cd50a554025"
+        },
+        "CONTROL_SUMMARY": {
+          "count": 1,
+          "sha256": "f6e107a9f81604cb7c2f5359024426deae6ea879cbddba7c70b316c169215ae7"
+        }
+      },
+      "sha256": "465672af52e34a2aa425b9f5d23ce5a7d5624cbfc9177c3ef22ed6c342737beb"
+    },
+    {
+      "path": "pilot/routes/holdout/knight-29706-recruit-7-guarded_level_support-resumed.log",
+      "exit_code": 0,
+      "complete": true,
+      "runtime_errors": [],
+      "teardown_lines": [],
+      "receipts": {
+        "BATTERY_COUNTERPART": {
+          "count": 1,
+          "sha256": "bd3c7543d78deb0a32d7c190211c5586b71c550bdc2859ed4233fd0343d5bdcc"
+        },
+        "BATTERY_ENEMY_ATTACKS": {
+          "count": 1,
+          "sha256": "2a3e61272c0e8765cd8be813267142bf4e09775dbd523db82818723b08b6c924"
+        },
+        "BATTERY_FINISH_ATTACKS": {
+          "count": 1,
+          "sha256": "06857f4167e1e4346488db07141b96955c403181188352dce79f2fe621c77b39"
+        },
+        "BATTERY_FRONT_PRESSURE": {
+          "count": 1,
+          "sha256": "63c6f2a5d9760643a7493ed8ff3aa4bebdba308e975f62cf07406c6249d2ef53"
+        },
+        "BATTERY_PREP": {
+          "count": 1,
+          "sha256": "4e3c119f2cc959a8b62e2da764c109e65ed81b963d405f9c535d3509f3358d6a"
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "count": 1,
+          "sha256": "75bba1f6e6ae7d328fdc2d4a2c453e94662f3093a6e66c61451a46b6fbd7caf5"
+        },
+        "BATTERY_REPLAY_PRE": {
+          "count": 1,
+          "sha256": "092946a297c88b85b54658ff936193739362ac8b600707167c3a9dbeb9e1c4bb"
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "count": 43,
+          "sha256": "71905826838afb43f32a1243d5fb3867eea3dc4dcc2970d2c8f475aec58abd48"
+        },
+        "BATTERY_TABLE_RESUME": {
+          "count": 2,
+          "sha256": "00ac00d4ad57600039c88c41a2ef505e6c82131ffffa4dd31ea8bd2f6f4496bc"
+        },
+        "BATTERY_TRIAL": {
+          "count": 10,
+          "sha256": "932d7614cc2e6595d1c8949ae7fa3c2090b66f8f06a805b061b72c3f4ec45fb1"
+        },
+        "CONTROL_SUMMARY": {
+          "count": 1,
+          "sha256": "f6e107a9f81604cb7c2f5359024426deae6ea879cbddba7c70b316c169215ae7"
+        }
+      },
+      "sha256": "e84c6cff446bae030ae4c643b1575bd723b31f0c6ad9dbee778bd3c9640f99e5"
+    },
+    {
+      "path": "pilot/routes/holdout/knight-29525-recruit-6-guarded_level_support.log",
+      "exit_code": 0,
+      "complete": true,
+      "runtime_errors": [],
+      "teardown_lines": [],
+      "receipts": {
+        "BATTERY_COUNTERPART": {
+          "count": 1,
+          "sha256": "7ec5091ca63461c68c9949d55f94b965cc9e36127d84d4da9bb27812c811f76d"
+        },
+        "BATTERY_ENEMY_ATTACKS": {
+          "count": 1,
+          "sha256": "c7bccb152ef828779cf0b7cbc2e4a2e94b370ee00426e210a72659c1ba47d149"
+        },
+        "BATTERY_FINISH_ATTACKS": {
+          "count": 1,
+          "sha256": "c3c93c11ed21d77022e3d841c0da093c4dad6856ec6c93c4e9684e1730003a64"
+        },
+        "BATTERY_FRONT_PRESSURE": {
+          "count": 1,
+          "sha256": "e1266ef2a22876a9feb637d46f4383f1ac13f65b792b9e1cc61f0b364ffb5543"
+        },
+        "BATTERY_PREP": {
+          "count": 1,
+          "sha256": "6ad0281a05fb13c723cea827b21ef4c5244ed4c0696737040acff517cbc0b39f"
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "count": 1,
+          "sha256": "96601737f53655ad3ae889b33e280303058224aa9bdb2f46dbb343d396551486"
+        },
+        "BATTERY_REPLAY_PRE": {
+          "count": 1,
+          "sha256": "6e4dcf9528cbfb63b6c99f549187aebf23667325e53bd4fac89699203a23d84d"
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "count": 42,
+          "sha256": "c887c95ee735e321413e5432216a0cb6762ccfeda8aaea56e4de56c158cf26fa"
+        },
+        "BATTERY_TRIAL": {
+          "count": 9,
+          "sha256": "258faea3887ddc92e7c586f7c4f99cbd8d76b801382ea616de45d3940d295b0f"
+        },
+        "CONTROL_SUMMARY": {
+          "count": 1,
+          "sha256": "9179855b6af53cf994fa95917ad99a1c8af4d985b7186e13590aee94d1b1343d"
+        }
+      },
+      "sha256": "d256083f4d55851bc581f3127d24dbedab156c20f68f9e18eb85c6921fd58bed"
+    },
+    {
+      "path": "pilot/routes/holdout/knight-29525-recruit-6-guarded_level_support-resumed.log",
+      "exit_code": 0,
+      "complete": true,
+      "runtime_errors": [],
+      "teardown_lines": [],
+      "receipts": {
+        "BATTERY_COUNTERPART": {
+          "count": 1,
+          "sha256": "7ec5091ca63461c68c9949d55f94b965cc9e36127d84d4da9bb27812c811f76d"
+        },
+        "BATTERY_ENEMY_ATTACKS": {
+          "count": 1,
+          "sha256": "c7bccb152ef828779cf0b7cbc2e4a2e94b370ee00426e210a72659c1ba47d149"
+        },
+        "BATTERY_FINISH_ATTACKS": {
+          "count": 1,
+          "sha256": "c3c93c11ed21d77022e3d841c0da093c4dad6856ec6c93c4e9684e1730003a64"
+        },
+        "BATTERY_FRONT_PRESSURE": {
+          "count": 1,
+          "sha256": "e1266ef2a22876a9feb637d46f4383f1ac13f65b792b9e1cc61f0b364ffb5543"
+        },
+        "BATTERY_PREP": {
+          "count": 1,
+          "sha256": "6ad0281a05fb13c723cea827b21ef4c5244ed4c0696737040acff517cbc0b39f"
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "count": 1,
+          "sha256": "96601737f53655ad3ae889b33e280303058224aa9bdb2f46dbb343d396551486"
+        },
+        "BATTERY_REPLAY_PRE": {
+          "count": 1,
+          "sha256": "6e4dcf9528cbfb63b6c99f549187aebf23667325e53bd4fac89699203a23d84d"
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "count": 42,
+          "sha256": "c887c95ee735e321413e5432216a0cb6762ccfeda8aaea56e4de56c158cf26fa"
+        },
+        "BATTERY_TABLE_RESUME": {
+          "count": 2,
+          "sha256": "af3470a8436e0ff3a6792c48cead841a62957e768524caa9b07283bd9a07b9f0"
+        },
+        "BATTERY_TRIAL": {
+          "count": 9,
+          "sha256": "774f84cab849f8dad2a7a696e20f5fdb9b6d4f44e015c9b7c2a2bb7bc40ab0d5"
+        },
+        "CONTROL_SUMMARY": {
+          "count": 1,
+          "sha256": "9179855b6af53cf994fa95917ad99a1c8af4d985b7186e13590aee94d1b1343d"
+        }
+      },
+      "sha256": "517ae07bb8cbafe888e1c5a2b0f95ba314f35066eee4dd23c4bc530df450d383"
+    },
+    {
+      "path": "pilot/routes/holdout/knight-29602-recruit-7-guarded_level_support.log",
+      "exit_code": 0,
+      "complete": true,
+      "runtime_errors": [],
+      "teardown_lines": [],
+      "receipts": {
+        "BATTERY_COUNTERPART": {
+          "count": 1,
+          "sha256": "b5b923a5bb0dbc88f0325476fa650e2f27337a1f22bac934c570b758d956f7b1"
+        },
+        "BATTERY_ENEMY_ATTACKS": {
+          "count": 1,
+          "sha256": "e1ef5cb14af23e3fd44dd03a250aef2b884bbf9fa6e309357a2b4f2b67483001"
+        },
+        "BATTERY_FINISH_ATTACKS": {
+          "count": 1,
+          "sha256": "7d34edccb816ff0c9daf279bda34015a75912bc3111d252be8d75dde6faa3d23"
+        },
+        "BATTERY_FRONT_PRESSURE": {
+          "count": 1,
+          "sha256": "0ef32c7af38c8d35217e38b8f6379dbd2a27e11ec785eb578634c7141bc6d816"
+        },
+        "BATTERY_PREP": {
+          "count": 1,
+          "sha256": "400aa79af3bfac954c72e8260b414b37bbefce0e9991038b3330b25c4e70f04d"
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "count": 1,
+          "sha256": "0a245e29d05536a6620d56c13a3c93366b2d800ae43cccc5f494826825fdd7b7"
+        },
+        "BATTERY_REPLAY_PRE": {
+          "count": 1,
+          "sha256": "724f8a5f78667cbead588df712134cdadfa309c3d356056d0d445c6bd2468359"
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "count": 54,
+          "sha256": "b2abf7ed3ac5b8c1b58fee492da66d5b33466b7aea6492094d62aaadb2566451"
+        },
+        "BATTERY_TRIAL": {
+          "count": 9,
+          "sha256": "8ba52a76244d3a30aebb8ce534b661b3cd32ec034e3fd22b3e5de211a34e8833"
+        },
+        "CONTROL_SUMMARY": {
+          "count": 1,
+          "sha256": "e43ffb8c55c54646ba2c80736a6ecee54b79999de495a11bd1d3f0c484d8496f"
+        }
+      },
+      "sha256": "ff1bd1a7728b1cd7d21dafc0841ca5f098daf8efa9f04557708ace6e850dc03f"
+    },
+    {
+      "path": "pilot/routes/holdout/knight-29602-recruit-7-guarded_level_support-resumed.log",
+      "exit_code": 0,
+      "complete": true,
+      "runtime_errors": [],
+      "teardown_lines": [],
+      "receipts": {
+        "BATTERY_COUNTERPART": {
+          "count": 1,
+          "sha256": "b5b923a5bb0dbc88f0325476fa650e2f27337a1f22bac934c570b758d956f7b1"
+        },
+        "BATTERY_ENEMY_ATTACKS": {
+          "count": 1,
+          "sha256": "e1ef5cb14af23e3fd44dd03a250aef2b884bbf9fa6e309357a2b4f2b67483001"
+        },
+        "BATTERY_FINISH_ATTACKS": {
+          "count": 1,
+          "sha256": "7d34edccb816ff0c9daf279bda34015a75912bc3111d252be8d75dde6faa3d23"
+        },
+        "BATTERY_FRONT_PRESSURE": {
+          "count": 1,
+          "sha256": "0ef32c7af38c8d35217e38b8f6379dbd2a27e11ec785eb578634c7141bc6d816"
+        },
+        "BATTERY_PREP": {
+          "count": 1,
+          "sha256": "400aa79af3bfac954c72e8260b414b37bbefce0e9991038b3330b25c4e70f04d"
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "count": 1,
+          "sha256": "0a245e29d05536a6620d56c13a3c93366b2d800ae43cccc5f494826825fdd7b7"
+        },
+        "BATTERY_REPLAY_PRE": {
+          "count": 1,
+          "sha256": "724f8a5f78667cbead588df712134cdadfa309c3d356056d0d445c6bd2468359"
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "count": 54,
+          "sha256": "b2abf7ed3ac5b8c1b58fee492da66d5b33466b7aea6492094d62aaadb2566451"
+        },
+        "BATTERY_TABLE_RESUME": {
+          "count": 2,
+          "sha256": "1aeed2d7b47902353d88c536c63a9e9496f5c0cc3a5c6b9abf218f23be7b0ead"
+        },
+        "BATTERY_TRIAL": {
+          "count": 9,
+          "sha256": "045e2d762217c816337ade06bbb24fdf1186ee4ff142f5d05409bdfbda84f866"
+        },
+        "CONTROL_SUMMARY": {
+          "count": 1,
+          "sha256": "e43ffb8c55c54646ba2c80736a6ecee54b79999de495a11bd1d3f0c484d8496f"
+        }
+      },
+      "sha256": "712929e59902f294a066ca70e5b66f4b91469cfd1a44d2b5a051519207151fcf"
+    }
+  ],
+  "cases": [
+    {
+      "case": "knight-29402-recruit-7",
+      "rng_count": 54,
+      "rng_sha256": "1e613df571050bc23663090fa2baa460f7e807d5a8abb3a69de47acad612745b",
+      "positions": [
+        {
+          "position": [
+            512.0,
+            405.0
+          ],
+          "role": "knight"
+        },
+        {
+          "position": [
+            502.0,
+            327.0
+          ],
+          "role": "ranger"
+        },
+        {
+          "position": [
+            437.0,
+            327.0
+          ],
+          "role": "mage"
+        }
+      ],
+      "plans": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "support",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "support",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "actual": {
+        "won": true,
+        "loss_pct": 56.55118110236221,
+        "human_downs": 0,
+        "start_hp": {
+          "knight": 149.5,
+          "mage": 78.0,
+          "ranger": 90.0
+        },
+        "actors": [
+          {
+            "alive": true,
+            "hp": 14.5,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 60.3,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 63.15,
+            "role": "mage"
+          }
+        ],
+        "seconds": 9.15000000000003
+      },
+      "contacts": 3
+    },
+    {
+      "case": "knight-29419-recruit-6",
+      "rng_count": 39,
+      "rng_sha256": "5268230f7a12965bf860d25f3969e701ef7d3c4113c04c8ec0ba21ed7e924f27",
+      "positions": [
+        {
+          "position": [
+            512.0,
+            327.0
+          ],
+          "role": "knight"
+        },
+        {
+          "position": [
+            502.0,
+            405.0
+          ],
+          "role": "ranger"
+        },
+        {
+          "position": [
+            437.0,
+            405.0
+          ],
+          "role": "mage"
+        }
+      ],
+      "plans": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "support",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "support",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "actual": {
+        "won": true,
+        "loss_pct": 38.46036165590674,
+        "human_downs": 0,
+        "start_hp": {
+          "knight": 124.0,
+          "mage": 96.0,
+          "ranger": 106.83
+        },
+        "actors": [
+          {
+            "alive": true,
+            "hp": 28.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 91.98,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 81.15,
+            "role": "mage"
+          }
+        ],
+        "seconds": 7.56666666666665
+      },
+      "contacts": 2
+    },
+    {
+      "case": "knight-29706-recruit-7",
+      "rng_count": 43,
+      "rng_sha256": "59fa4426b33a8b5ffcf28965d7ad196f9a009ae324fc8191d043c78c69af1b7d",
+      "positions": [
+        {
+          "position": [
+            512.0,
+            327.0
+          ],
+          "role": "knight"
+        },
+        {
+          "position": [
+            502.0,
+            405.0
+          ],
+          "role": "mage"
+        },
+        {
+          "position": [
+            437.0,
+            405.0
+          ],
+          "role": "ranger"
+        }
+      ],
+      "plans": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "support",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "support",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "actual": {
+        "won": true,
+        "loss_pct": 46.55109489051094,
+        "human_downs": 0,
+        "start_hp": {
+          "knight": 106.0,
+          "mage": 78.0,
+          "ranger": 90.0
+        },
+        "actors": [
+          {
+            "alive": true,
+            "hp": 8.15,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 63.15,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 75.15,
+            "role": "ranger"
+          }
+        ],
+        "seconds": 11.6500000000002
+      },
+      "contacts": 3
+    },
+    {
+      "case": "knight-29525-recruit-6",
+      "rng_count": 42,
+      "rng_sha256": "feec2997947dd454edc1f972052c6d2381fdd83abb095213c71bd60fc539e3b2",
+      "positions": [
+        {
+          "position": [
+            512.0,
+            405.0
+          ],
+          "role": "knight"
+        },
+        {
+          "position": [
+            502.0,
+            327.0
+          ],
+          "role": "mage"
+        },
+        {
+          "position": [
+            437.0,
+            327.0
+          ],
+          "role": "ranger"
+        }
+      ],
+      "plans": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "support",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "support",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "actual": {
+        "won": true,
+        "loss_pct": 55.1937984496124,
+        "human_downs": 0,
+        "start_hp": {
+          "knight": 124.0,
+          "mage": 96.0,
+          "ranger": 38.0
+        },
+        "actors": [
+          {
+            "alive": true,
+            "hp": 41.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 66.3,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 8.3,
+            "role": "ranger"
+          }
+        ],
+        "seconds": 11.7166666666668
+      },
+      "contacts": 4
+    },
+    {
+      "case": "knight-29602-recruit-7",
+      "rng_count": 54,
+      "rng_sha256": "214b746d95710adbf256fed8e23415f61023663bb6f97ce675e9a2376e1aad7f",
+      "positions": [
+        {
+          "position": [
+            512.0,
+            405.0
+          ],
+          "role": "knight"
+        },
+        {
+          "position": [
+            502.0,
+            327.0
+          ],
+          "role": "ranger"
+        },
+        {
+          "position": [
+            437.0,
+            327.0
+          ],
+          "role": "mage"
+        }
+      ],
+      "plans": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "support",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "support",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "actual": {
+        "won": true,
+        "loss_pct": 38.48576122672508,
+        "human_downs": 0,
+        "start_hp": {
+          "knight": 214.0,
+          "mage": 43.2,
+          "ranger": 108.0
+        },
+        "actors": [
+          {
+            "alive": true,
+            "hp": 118.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 78.3,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 28.35,
+            "role": "mage"
+          }
+        ],
+        "seconds": 8.08333333333331
+      },
+      "contacts": 3
+    }
+  ]
+}

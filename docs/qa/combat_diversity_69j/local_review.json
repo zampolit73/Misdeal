@@ -1,0 +1,646 @@
+{
+  "godot": "4.7.2.stable",
+  "original_ci": 48011532890,
+  "phases": {
+    "69j": {
+      "29851-probe": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": false,
+        "runs": {
+          "ordinary": {
+            "sha256": "824353ef062f69da44aceb9d2872304bf302eb19ef548b50b8583e00d3d50976",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 2,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "b44833bbdabd5c2b6898eec5620081a8d6ab2cdd3a8e634cfc995c4e154152ad",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 110,
+            "leaked_instance_lines": [
+              "Leaked instance: RefCounted:9223372952135796312 - Reference count: 0",
+              "Leaked instance: RefCounted:9223374471212041845 - Reference count: 0",
+              "Leaked instance: RefCounted:9223374476530419318 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372105674917528 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372166559434393 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372952219682459 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372092857124510 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372951984801441 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372217880938146 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372106815768228 - Reference count: 0"
+            ]
+          }
+        }
+      },
+      "29525-probe": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": false,
+        "runs": {
+          "ordinary": {
+            "sha256": "159bb1f1293f53c532d4096df446a7274ef882527507b50f4f06b8a27d144c55",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 2,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "3a9eaf6876a0fe13277098ba20a8534241e64f06161b98a07371003bf69f2fe7",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 114,
+            "leaked_instance_lines": [
+              "Leaked instance: RefCounted:9223374213950211685 - Reference count: 0",
+              "Leaked instance: RefCounted:9223374209118373490 - Reference count: 0",
+              "Leaked instance: RefCounted:9223375762168481404 - Reference count: 0",
+              "Leaked instance: RefCounted:9223374218295510656 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372847127201423 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372092655797910 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372157550069400 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372105389704857 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372847060092571 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372847244641948 - Reference count: 0"
+            ]
+          }
+        }
+      },
+      "29402-support-resumed": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": false,
+        "runs": {
+          "ordinary": {
+            "sha256": "13bfb7361faaa94f57d451ea2313f5e778f2bcae69d95c1825972cb0998b65cf",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 2,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "c74e3b4d7813b4a05f5041088501ab53f4f74a489da947d8dba597661b554748",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 163,
+            "leaked_instance_lines": [
+              "Leaked instance: RefCounted:9223375741381510765 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372106077570672 - Reference count: 0",
+              "Leaked instance: RefCounted:9223374347832395387 - Reference count: 0",
+              "Leaked instance: RefCounted:9223374343201883772 - Reference count: 0",
+              "Leaked instance: RefCounted:9223376248086988430 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372904236844693 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372094199301795 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372683733894822 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372107805623977 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372170384639658 - Reference count: 0"
+            ]
+          }
+        }
+      },
+      "29402-default": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": false,
+        "runs": {
+          "ordinary": {
+            "sha256": "76e7e6d8df4cdb71ca2495a6de52272ff39420aa7b89926017b330363d553abc",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 1,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "6ed7e3107bd11cbada70bfd64e0ba11e3c2f431ab68a08bedec0eaf380ba91eb",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 173,
+            "leaked_instance_lines": [
+              "Leaked instance: RefCounted:9223372643518908016 - Reference count: 0",
+              "Leaked instance: RefCounted:9223374339208906363 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372852797900437 - Reference count: 0",
+              "Leaked instance: RefCounted:9223375800454088348 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372106580887199 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372203788076706 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372093863757476 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372852697237158 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372105406482088 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372158456039086 - Reference count: 0"
+            ]
+          }
+        }
+      },
+      "29823-probe": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": false,
+        "runs": {
+          "ordinary": {
+            "sha256": "76fd9ad7da0f6b8febe7add8acc9ece2461dc6b65528a079a2591a1ecec9e32f",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 1,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "8af1aff2d93a681a8c7b343f93476194ee9df727d5e05a51a1d189dc8b68fc82",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 111,
+            "leaked_instance_lines": [
+              "Leaked instance: RefCounted:9223373955060991617 - Reference count: 0",
+              "Leaked instance: RefCounted:9223373951235786370 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372744802961046 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372103057671831 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372092454471324 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372745222391453 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372104047527586 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372187061192355 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372148842694309 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372224994477740 - Reference count: 0"
+            ]
+          }
+        }
+      }
+    },
+    "drain": {
+      "29525-probe": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": false,
+        "runs": {
+          "ordinary": {
+            "sha256": "156fe3dd84c7ca6918ac0c1c61d683686a0cfd0ae7c34ca9257eb127d3b44a6f",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 1,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "f6e534ebf177ecdedd68a71019d70a3c70e1747d834513aece5ddac41d2335c4",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 62,
+            "leaked_instance_lines": [
+              "Leaked instance: RefCounted:9223372276701857370 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372277255505507 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372093159114392 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372092085372574 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372093427549858 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372095675696804 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372100272653989 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372098158724778 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372102587909805 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372104433403571 - Reference count: 0"
+            ]
+          }
+        }
+      },
+      "29851-probe": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": false,
+        "runs": {
+          "ordinary": {
+            "sha256": "bd6274ef0fdf265fbef16eabcda874396dd1d7273323a6848115e17096ca700a",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 1,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "066a6c08a90f98b449ecc9b2db377200b4a1334b3c95e239191cf827888b3749",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 54,
+            "leaked_instance_lines": [
+              "Leaked instance: AudioStreamPlaybackWAV:9223373005386679903 - Reference count: 1",
+              "Leaked instance: RefCounted:9223372289922303588 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372290962490982 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372098578155114 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372290442397299 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372093024896666 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372095776360099 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372093293332132 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372103560988328 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372100339762861 - Reference count: 0"
+            ]
+          }
+        }
+      },
+      "29402-support-resumed": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": false,
+        "runs": {
+          "ordinary": {
+            "sha256": "61a22a4d3b2cb6ce02c7821612aacda946b5f7b282453606f9b799da8c8932b6",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 1,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "4c4abc28490a007fc7b52a45ac4a5d81fabf902da8623c6b66b55a277d0e3abe",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 67,
+            "leaked_instance_lines": [
+              "Leaked instance: RefCounted:9223373208307107454 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372288429131397 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372288999556745 - Reference count: 0",
+              "Leaked instance: RefCounted:9223373211259897483 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372101379950238 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372094467737251 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372094719395496 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372097084982953 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372099232466608 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372103695206070 - Reference count: 0"
+            ]
+          }
+        }
+      },
+      "29402-default": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": false,
+        "runs": {
+          "ordinary": {
+            "sha256": "08532ec9c93d0875d9583eaca68c2bd6a0da388d0fe06ef18cf95e849cbf6c7d",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 1,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "d0ac759b422048e14e440d1addecdd44ef253e5db453d16c063daeab14f1deb5",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 68,
+            "leaked_instance_lines": [
+              "Leaked instance: RefCounted:9223372289184106091 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372289771308679 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372094434182813 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372093360440996 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372094669063847 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372096883656365 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372098829813423 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372100943742642 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372103544211124 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372105809135286 - Reference count: 0"
+            ]
+          }
+        }
+      },
+      "29823-probe": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": false,
+        "runs": {
+          "ordinary": {
+            "sha256": "4be1047515a80ca7447b7b2937fa79d17b04508bdbeefdcf44975d58c00f637f",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 1,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "779a17e25c299850b85031fac86b3402d4c7beaa582fca668afb1e93ebd303ee",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 63,
+            "leaked_instance_lines": [
+              "Leaked instance: RefCounted:9223372100272653930 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372261401036400 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372092051818134 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372092991342235 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372093293332131 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372094920722085 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372096581666470 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372098175501995 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372101782603443 - Reference count: 0",
+              "Leaked instance: RefCounted:9223372127065867977 - Reference count: 0"
+            ]
+          }
+        }
+      }
+    },
+    "direct": {
+      "29525-probe": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": true,
+        "runs": {
+          "ordinary": {
+            "sha256": "bedd7046a2c0a3fb1296a60ee831776d48e58154ca38ab3b81531214b7a4bf55",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 0,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "fae3586e84163baa29ae123cb97cd5f8027ce98a5241ab21f645f72568788d83",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 0,
+            "leaked_instance_lines": []
+          }
+        }
+      },
+      "29851-probe": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": false,
+        "runs": {
+          "ordinary": {
+            "sha256": "3418b77e4f573261c45e3949181bea7578d39381e7001b5a85c4adf62fee4507",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 1,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "dd95bd85f6c2a5360521cebc428d030f7b15cf5640a836c44b21c0bd0af3a1de",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 3,
+            "leaked_instance_lines": [
+              "Leaked instance: AudioStreamPlaybackWAV:9223372826809993799 - Reference count: 1",
+              "Leaked instance: AudioStreamWAV:9223372213854407354 - Reference count: 1"
+            ]
+          }
+        }
+      },
+      "29402-support-resumed": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": true,
+        "runs": {
+          "ordinary": {
+            "sha256": "d419faad0ca3bb2f836f5863e16d83b89c54cf0298a4d6486089082f58a4c2e4",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 0,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "a1c49de03f12fe54dece72f7884f5ef3eea6a86b8cbf921de208d3d93c48c92d",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 0,
+            "leaked_instance_lines": []
+          }
+        }
+      },
+      "29402-default": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": true,
+        "runs": {
+          "ordinary": {
+            "sha256": "bb4fba904649fc6b49bef58427753e560f172f13484d81d1d34c4012bec83326",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 0,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "2f272445677d57a2fcf9b3635760018ab5cf455af736600a9970294daafb7775",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 0,
+            "leaked_instance_lines": []
+          }
+        }
+      },
+      "29823-probe": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": true,
+        "runs": {
+          "ordinary": {
+            "sha256": "8c3559dea1e51807bb13e97fccf0423ad949e9f26a82ff41309428df96664a2f",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 0,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "f591c4a6ab2e5b0e990d568fe9ef16f17516f3b5f7657610b5f366ecd7c66480",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 0,
+            "leaked_instance_lines": []
+          }
+        }
+      }
+    },
+    "direct2": {
+      "29525-probe": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": true,
+        "runs": {
+          "ordinary": {
+            "sha256": "7d9a590dc396e9fb43d94eb32d5519818e1bf82c16365ab2fd96f4f9a13afb99",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 0,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "9cd34e0292d6051c48f71e5184cdb8d2e37958c772f7c54108c939a288bb72fc",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 0,
+            "leaked_instance_lines": []
+          }
+        }
+      },
+      "29851-probe": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": false,
+        "runs": {
+          "ordinary": {
+            "sha256": "9a8d8928591346f4b7102dfaf0aa5b5be36323e847984221031c93813aaefe4b",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 1,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "f242a8d929c39620728892acfd14f15b6cd0e75b95ca267396becdf84bba08b7",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 3,
+            "leaked_instance_lines": [
+              "Leaked instance: AudioStreamWAV:9223372213854407354 - Reference count: 1",
+              "Leaked instance: AudioStreamPlaybackWAV:9223372829796338519 - Reference count: 1"
+            ]
+          }
+        }
+      },
+      "29402-support-resumed": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": true,
+        "runs": {
+          "ordinary": {
+            "sha256": "a05ebe3c5dd4e734a685293c12604da3784193c43bfad5acfe46b78fa5f95684",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 0,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "f2309573b5408da7c792144c5b36984567b19533201a2235277b0f8c9b958e19",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 0,
+            "leaked_instance_lines": []
+          }
+        }
+      },
+      "29402-default": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": true,
+        "runs": {
+          "ordinary": {
+            "sha256": "0d7d74d73b20ac6134a661dc97a5ae7b81f208701835a54d06101a60535a58f8",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 0,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "b90fe22f0605bc1f4bfa1cee341d4a52ab71efd0264e2e6b2a0c759190db89c4",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 0,
+            "leaked_instance_lines": []
+          }
+        }
+      },
+      "29823-probe": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": true,
+        "runs": {
+          "ordinary": {
+            "sha256": "a85e286c8f9488b7440b71c82de840993f0ab2260949b42617a181ffe02f881c",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 0,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "eaf8eb0e9e81919c586e41e8fcf77fb9b611c7876c2b7ba93c66405080b018a7",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 0,
+            "leaked_instance_lines": []
+          }
+        }
+      }
+    },
+    "direct3": {
+      "29851-probe": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": false,
+        "runs": {
+          "ordinary": {
+            "sha256": "5014001b5101b4e7995ce841ce05dd8dcaefdc39af0a068d84b1bc2cb535eb8b",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 0,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "9e07b7cac9672ac96a90d8ff5c5c71ebe5b62f625abe1df3d3bba02007199c27",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 3,
+            "leaked_instance_lines": [
+              "Leaked instance: AudioStreamWAV:9223372213854407354 - Reference count: 1",
+              "Leaked instance: AudioStreamPlaybackWAV:9223372829746006768 - Reference count: 1"
+            ]
+          }
+        }
+      }
+    },
+    "direct-paced": {
+      "29851-probe": {
+        "paired": true,
+        "archived_match": true,
+        "engine_exit_clean": false,
+        "runs": {
+          "ordinary": {
+            "sha256": "d3def2f7c47d42f7e6dca70bb05115d80852caadacb521067ac5fa41b93bcfca",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 1,
+            "leaked_instance_lines": []
+          },
+          "verbose": {
+            "sha256": "e8233a83f5381211a3180bdc3e1066bf1d15e7e0d8bcb127b5bbce764fd866d4",
+            "exit_code": 0,
+            "complete": true,
+            "runtime_errors": [],
+            "teardown_lines": 3,
+            "leaked_instance_lines": [
+              "Leaked instance: AudioStreamWAV:9223372213854407354 - Reference count: 1",
+              "Leaked instance: AudioStreamPlaybackWAV:9223372829695675379 - Reference count: 1"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

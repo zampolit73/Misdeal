@@ -1,5 +1,11 @@
 # Misdeal — changelog
 
+## 2026-12-08 — Last Battery 6.9j/l, isolated QA cleanup and placement diagnostics
+
+- Retain exact ordinary versus verbose receipts; add bounded headless terminal audio drain and explicitly isolated direct-load diagnostic. Dual-loader CI preserves failures, no warning filtering. Four clean diagnostic pairs; historical 29851 residual WAV retention still open.
+- Reject earlier rear ASSAULT; freeze level geometry (30px advance from depth40). Five matched pilot cases, zero downs and 10 clean routes, 13/13 historical casualty cases with no new downs (39 clean processes). Full 66 screening underway, nine blind held targets untouched; no production gameplay or card registration.
+- Full GUT 491/492, known draft Kennels gallery count only; new isolation gate passes. No merge.
+
 ## 2026-12-08 — 6.9j QA teardown diagnostic
 
 - Add isolated ordinary/verbose paired matrix with five frozen exact marker references, strict runtime and engine-exit gate, and raw evidence artifacts. No production changes. Historical seed 29851 includes a distinct Moon Seal headless texture error; root cause unproven.

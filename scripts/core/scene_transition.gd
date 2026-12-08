@@ -224,7 +224,20 @@ func reload_current() -> void:
 	change_to(scene_path)
 
 
+# 6.9j: explicit disposable headless Battery QA diagnostic only.
+# Ordinary F5, native builds and the normal asynchronous path are unchanged.
+static func _qa_battery_direct_load_allowed(debug: bool, data_dir: String, display: String, args: PackedStringArray, opt_in: String, has_resolver: bool) -> bool:
+	if not debug or display != "headless" or not data_dir.simplify_path().begins_with("/tmp/misdeal-control-") or opt_in != "1" or not has_resolver:
+		return false
+	var index := args.find("--script")
+	return index >= 0 and index == args.rfind("--script") and not args.has("-s") and index + 1 < args.size() and args[index + 1].begins_with("res://scripts/dev/battery_campaign_") and args[index + 1].simplify_path() == args[index + 1]
+
+func _qa_battery_direct_load_enabled() -> bool:
+	return _qa_battery_direct_load_allowed(OS.is_debug_build(), OS.get_user_data_dir(), DisplayServer.get_name(), OS.get_cmdline_args(), OS.get_environment("MISDEAL_QA_DIRECT_LOAD"), _qa_battery_trial_resolver.is_valid())
+
 func _load_scene(scene_path: String) -> PackedScene:
+	if _qa_battery_direct_load_enabled():
+		return ResourceLoader.load(scene_path, "PackedScene") as PackedScene
 	# Threaded loading keeps the outgoing scene on screen instead of freezing on
 	# an empty viewport. Cached scenes may report ERR_BUSY; load_threaded_get()
 	# still resolves them through the existing request/cache.
