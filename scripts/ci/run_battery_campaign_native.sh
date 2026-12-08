@@ -8,6 +8,10 @@ mkdir -p "$dest"
 export DEST=$(cd "$dest" && pwd)
 if [[ "${3:-}" == "--late-cycle" ]]; then
   python3 scripts/ci/verify_battery_campaign_late_cycle.py --native-cases "$results" "$DEST/native_cases.txt"
+elif [[ "${3:-}" == "--frozen-depth" ]]; then
+  # Independently exercise the last exact 6.9e revision even if a fresh
+  # experimental headless job fails before artifact upload.
+  python3 scripts/ci/verify_battery_campaign_rear_depth.py --native-cases "$results" "$DEST/native_cases.txt"
 else
   python3 scripts/ci/verify_battery_campaign_formation.py --native-cases "$results" "$DEST/native_cases.txt"
 fi

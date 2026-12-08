@@ -17,6 +17,10 @@ func _front_hold_seconds() -> int:
 func _rear_hold_seconds() -> int:
 	return REAR_HOLD
 
+# A QA-only hook: the original placement solver remains authoritative.
+func _adjust_guard_points(_humans: Array[BattleUnit], _points: Dictionary) -> bool:
+	return true
+
 func _prepare(b: Node) -> bool:
 	if preparation!=_guarded_mode():
 		return super._prepare(b)
@@ -78,6 +82,9 @@ func _prepare(b: Node) -> bool:
 					return false
 				points[actor.visual_role]=chosen
 				fixed.append({"point":chosen,"radius":actor.body_radius})
+			if not _adjust_guard_points(humans,points):
+				_fail("candidate guard geometry rejected")
+				return false
 			for actor in humans:
 				actor.position=points[actor.visual_role]
 				c.plans[actor.visual_role].orders.assign([PRESETS.step("defense","nearest","time",_front_hold_seconds() if actor==knight else _rear_hold_seconds()),PRESETS.step("assault")])

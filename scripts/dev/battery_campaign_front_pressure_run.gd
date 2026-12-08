@@ -1,4 +1,4 @@
-extends "res://scripts/dev/battery_campaign_front_hold_run.gd"
+extends "res://scripts/dev/battery_campaign_rear_depth_run.gd"
 ## QA-only, read-only ordinary hit telemetry. No runtime attack or HP writes.
 var observed_instance := -1
 var ordinary_hits: Array[Dictionary]=[]
