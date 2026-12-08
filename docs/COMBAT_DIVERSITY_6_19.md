@@ -34,3 +34,11 @@ GUT seven targeted suites **46/46 (1,274 assertions)** including fresh strict vs
 ## Native dependency and next
 
 #162 exact fc76fdf Mage and Ranger native ZIPs downloaded, digest/revision verified and all per-case strict existing verifier checks recomputed on each role shard (aggregate contract intentionally not evaluated on incomplete shards). **20/20 clean, nine victories, 58 actual target pointer presses, 45 stage PNGs (unique within each victory), 319 checks**; Knight shard and aggregate pending. 6.18 native profile still queued at checkpoint. New exact 6.19 workflow: two natural native boot routes plus canonical native staged win/loss and strict headless. Need review exact artifacts; native display not tested locally. Next focus remaining planner/scene child setup, first usable startup and real full-frame performance. Owner card approval, rights and #162 aggregate/dependency remain. Normal loader unchanged and Battery still off-deck.
+
+## 6.19a — independent exact native Kennels aggregate
+
+After the 6.19 source commit, all three #162 native shards completed successfully. Downloaded Knight ZIP (16171546597), verified its advertised digest and revision fc76fdf, joined all 30 raw route logs/exit files and distinct captures with the two previously verified archives. Ran the **unmodified complete original strict verifier**: 30/30 clean, 12 genuine wins, 18 no-offer, both positions and formations, all three protagonists, 435 checks, 78 physical target input events and 60 stage captures. Official GitHub aggregate job was still queued at this checkpoint; the independent complete raw evidence is PASS.
+
+Additional shared-loader regression on the exact 6.19 source: Armory plate/armorer/watchman actual headless galleries each 1,635/1,635 checks (4,905 total), 25 cels/five states/four sprites, continuous playback and controls, clean exits. No native rendering claim for these local galleries.
+
+[Aggregate evidence](qa/combat_diversity_619/kennels_native_aggregate.json). This closes the observed #162 native candidate coverage/lifetime blocker, **not** production loader/readiness or PR merge permission. Both PRs still draft; ordinary loader and live deck unchanged, owner/rights and performance gates remain. Next 6.19 CI 48068588316 and 6.18 native profile 48065538942.

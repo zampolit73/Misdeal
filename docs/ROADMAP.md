@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**2026-12-08 — Last Battery 6.19a dependency evidence.** #162 complete actual native candidate 30/30 strict, 12 wins, all roles/slots/layouts, 78 presses; official aggregate queued. Technical candidate native/lifetime proof complete independently; remaining ordinary-loader performance, owner/rights, no main merge. #163 6.19 CI pending.
+
 **2026-12-08 — Last Battery 6.19 measured resource optimization.** [Report](COMBAT_DIVERSITY_6_19.md). Battery roles faster (~36% combined in two actual routes), Table repeated memory setup 59/36→5ms, preserved 50 cels and exact natural outcomes; strict stage and GUT. Full frame and native performance still fail/pending, no loader promotion. #162 Mage/Ranger native 20/20 clean, nine wins, Knight and strict aggregate pending. Next remaining planner/child ready hot paths and native receipt/owner/rights gates.
 
 **2026-12-08 — Last Battery 6.18 loading diagnosis.** [Report](COMBAT_DIVERSITY_6_18.md). Native natural profile three arms arranged; local boot script pass, full-frame fails (ready ~204ms Battery, 245ms Kennels, 187ms Table); prioritize measuring then shrinking incoming ready stalls, not global boot activation. Check exact native #162 before dependency promotion; owner art, release rights and production gates remain.
