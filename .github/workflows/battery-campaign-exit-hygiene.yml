@@ -1,0 +1,49 @@
+name: Last Battery 6.9j isolated verbose teardown diagnostics
+"on":
+  workflow_dispatch:
+  push:
+    branches: [art/battery-role-concepts]
+    paths:
+      - '.github/workflows/battery-campaign-exit-hygiene.yml'
+      - 'scripts/ci/run_battery_exit_hygiene.sh'
+      - 'scripts/ci/check_battery_exit_hygiene.py'
+      - 'scripts/core/scene_transition.gd'
+      - 'scripts/audio/sound_director.gd'
+      - 'scripts/dev/act1_control_run.gd'
+      - 'scripts/dev/battery_campaign_preparation_run.gd'
+      - 'docs/qa/combat_diversity_69j/*'
+permissions:
+  contents: read
+env:
+  GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+jobs:
+  teardown:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        loader: [threaded, direct]
+        case: [29402-default, 29402-support-resumed, 29525-probe, 29823-probe, 29851-probe]
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import exact revision
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery69j"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Compare ordinary and verbose logs and require clean teardown
+        env:
+          MISDEAL_QA_DIRECT_LOAD: ${{ matrix.loader == 'direct' && '1' || '0' }}
+        run: bash scripts/ci/run_battery_exit_hygiene.sh "$RUNNER_TEMP/battery69j" "${{ matrix.case }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery69j-exit-${{ matrix.loader }}-${{ matrix.case }}
+          path: ${{ runner.temp }}/battery69j
+          if-no-files-found: error
+          retention-days: 14

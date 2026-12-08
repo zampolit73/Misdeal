@@ -1,0 +1,5 @@
+# Last Battery — role concepts (Combat Diversity 6.0)
+
+2026-12-07. Original generated concept sheet; **concept only**, not owner selection, source animation frames, atlas or runtime sprites. [Exact prompt](prompt.txt) used text-only image generation. No reference images were supplied to the tool; existing project designs and selected gallery were inspected separately to inform the brief. Source generation `exec-fb04325d-43be-4dec-b927-0df71060df91.png`, 1536×1024 RGB, 1,773,314 bytes, SHA-256 `db70a517b4edd664bc91626148f32f14502262b1435b4e516f3727fe006ff9f7`; decoded RGB SHA-256 `a344424601c184c9d572a4863787dcdfaabd2dd2533cd7463f203ad188a299c1`. In-repository [lossless master](abc_concepts.webp) 1,166,886 bytes, SHA-256 `82b917a3b7e0fb3b8a8e8ea8249a17b3886c2218859952e82f331469d06059c0`. Pixel-identical RGB and dimensions verified with Pillow. Source folder excluded from Godot import. All six unedited designs retained.
+
+Development provenance only, no external intake, no independent legal clearance of commercial distribution or tool terms. See [review and gates](../../../docs/COMBAT_DIVERSITY_6_0.md).

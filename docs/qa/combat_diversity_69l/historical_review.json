@@ -1,0 +1,3890 @@
+{
+  "verdict": "REJECTED",
+  "records": [
+    {
+      "case": "knight-29201-recruit-6",
+      "group": "review",
+      "branch": "spacing",
+      "wounded": true,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 12.4166666666669,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 45.505,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 87.75,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 172.0,
+          "ranger": 101.115
+        },
+        "carried_hp": {
+          "knight": 112.88,
+          "ranger": 121.5
+        },
+        "loss_pct": 51.20919759075848,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 3,
+          "cancellations": 0,
+          "contacts": 4,
+          "bolt_damage": 53.46,
+          "cycles_sha256": "53922cd70f026eed71e1c2b70e8c4ec81eaa20cd1b31196d6aecd1ccc2334594",
+          "pressure_contacts_sha256": "03f06714b28ff767c71bae76b5c30e2323b1e36e7256520406a1243854d3603f"
+        }
+      },
+      "raw_sha256": {
+        "probe": "6686111a1cfa322eec0fd5d4b8150eb77390caca47bc2d43ce7682f13db9579e",
+        "guarded_level_support": "37700b666dec15633cc8fa7a90ae254f902d6193af5e64530bcd410287bff447",
+        "guarded_level_support-resumed": "57c5c6048858b0f42c6ea23611eaa14e0af9b200a8a9141c4b7d23d249a0c868"
+      },
+      "rng_count": 53,
+      "rng_sha256": "941a8b85b02db0250841e6dd01e4c194ab7ec160fab711c73cc03bfc7b9a2e74",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29203-recruit-7",
+      "group": "review",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 10.3833333333334,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 85.6,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 108.27,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 172.0,
+          "ranger": 135.0
+        },
+        "carried_hp": {
+          "knight": 128.6,
+          "ranger": 135.0
+        },
+        "loss_pct": 36.85016286644951,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 2,
+          "bolt_damage": 26.73,
+          "cycles_sha256": "7c65db50ff3c1212fbf1d85115d3400799c943cc35764dc7fd3e8f031ba76b44",
+          "pressure_contacts_sha256": "5668ed8d0f63dac90e79bf22eb255a13dd490ad2ebba8570ec5c87818f0ac4bd"
+        }
+      },
+      "raw_sha256": {
+        "probe": "de71a6972c9f04b541b7b2c28eef910799691d4c3421a45fbc8c7bf53ab48bb2",
+        "guarded_level_support": "37a68d061c9e2b407c2f89d63a3967e18351d016984121e108fdb98683ac4e88",
+        "guarded_level_support-resumed": "c5c10f8af53afeeeff3188588ffe53f9b1d1c9815bf10325547bfca2e68cf379"
+      },
+      "rng_count": 39,
+      "rng_sha256": "153004231d13c28eb6747182f98252257cebe3884f127f37f60895ea292a114f",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29204-baseline-7",
+      "group": "review",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 11.8166666666668,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 85.6,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 62.505,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 172.0,
+          "ranger": 89.235
+        },
+        "carried_hp": {
+          "knight": 128.6,
+          "ranger": 96.255
+        },
+        "loss_pct": 43.30583574176508,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 2,
+          "bolt_damage": 26.73,
+          "cycles_sha256": "3c0916ede44267c10cea551a7365068bb0b113a53444f5d6ad41c08211b71028",
+          "pressure_contacts_sha256": "36a0843c7505021ce35d794887c7de7c2c45f1385599974e97e8093fbe5ae495"
+        }
+      },
+      "raw_sha256": {
+        "probe": "8a495a92fdccc07e85e2b6959bb8899b35527d0527d820783541e75c82564e7a",
+        "guarded_level_support": "97103194359039a8ac164429f10227e1e4b8a6553a045a9c24a13839c902f923",
+        "guarded_level_support-resumed": "d768ead165fe565369ae2b1523499f8d4c21be5bcb62b15ca9318d3ea2ba252e"
+      },
+      "rng_count": 51,
+      "rng_sha256": "ccc67b8674f7ebff0116cab2a0f0d31b35df3b2004d61d4c9d103e7ca2a3485b",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29205-recruit-6",
+      "group": "review",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 8.31666666666666,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 204.7,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 89.82,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 314.5,
+          "ranger": 116.55
+        },
+        "carried_hp": {
+          "knight": 283.325,
+          "ranger": 123.57
+        },
+        "loss_pct": 31.67381974248928,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 2,
+          "bolt_damage": 26.73,
+          "cycles_sha256": "7dacf8d2e8f42ee5d2b346a5a932a9ef25d4a392417533fbc98f91a699ba4caf",
+          "pressure_contacts_sha256": "dc3443c917d488a5dd14d0fae8fe4bb946b74de86988e2d66e604b508d9a1a1d"
+        }
+      },
+      "raw_sha256": {
+        "probe": "5e881a119e9ce9ec3005a5e40f37655a580ee51508e40e0b3ea60dd694470630",
+        "guarded_level_support": "eaaf4907aa33616411f2cd54f2cf9eee6f3b7784c8083449048a729328466914",
+        "guarded_level_support-resumed": "77512c36dce0baa1d304dbe980545aeafa01063eed415d7b09b904b084fa69c1"
+      },
+      "rng_count": 52,
+      "rng_sha256": "e779a8e8f2d333afa37cdf4dc24ac9aa9cadb8ed1e5be23810fcf14aa3197539",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29206-baseline-6",
+      "group": "review",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 8.23333333333332,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 193.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 48.06,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 314.5,
+          "ranger": 74.79
+        },
+        "carried_hp": {
+          "knight": 271.625,
+          "ranger": 81.81
+        },
+        "loss_pct": 38.07701199619821,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 2,
+          "bolt_damage": 26.73,
+          "cycles_sha256": "005ba0a1038b2fcd062b18db076ebc41d708e6d5ee1eb77d93e8f12c416ae601",
+          "pressure_contacts_sha256": "07dbfb81771232f8f0f75850637935b237d0b6ed0f1c1c5f2319396b97efa08b"
+        }
+      },
+      "raw_sha256": {
+        "probe": "5ef7ca89c785f8a794b723e1b7db6178fc5d38c8852eb14eaa619f1e4ac14946",
+        "guarded_level_support": "588c02494454bd0eb476405672df72ba2275a9632976d056532799743d691aef",
+        "guarded_level_support-resumed": "3e348eaf9a2b63b2241d55daeccd9a42b7e3cde55366d4e33187947d66eeaebb"
+      },
+      "rng_count": 55,
+      "rng_sha256": "38257ab0846412a7b64d0fd677488287acffae69163b3aa1dea0510b36f340ec",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29207-recruit-7",
+      "group": "review",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 7.91666666666664,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 107.2,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 108.27,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 217.0,
+          "ranger": 135.0
+        },
+        "carried_hp": {
+          "knight": 176.45,
+          "ranger": 135.0
+        },
+        "loss_pct": 38.78693181818182,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 2,
+          "bolt_damage": 26.73,
+          "cycles_sha256": "1089df0ca29e080661c5aa84d6e5d7617b4b86576cd91f8b009471f84a94ad71",
+          "pressure_contacts_sha256": "5668ed8d0f63dac90e79bf22eb255a13dd490ad2ebba8570ec5c87818f0ac4bd"
+        }
+      },
+      "raw_sha256": {
+        "probe": "4b2178e69c01c109d7e70a33cf70f14fecc2ddbf18f36e2593441723ffac270b",
+        "guarded_level_support": "bcef75d4f2e122e94fc8ccc9b4a8865311d063a359ce77188e4485f8fe32ae0f",
+        "guarded_level_support-resumed": "c95b7ece0ed59c2b84282e001c1043de49df3ad718e6f51bdad9a652fed3e5f9"
+      },
+      "rng_count": 52,
+      "rng_sha256": "32a3fe5883f1f262ce106cb7643ebb982fafdc24f2d0f51fc5b093e4569b6ba7",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29208-baseline-7",
+      "group": "review",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 7.74999999999998,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 170.14,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 37.2105,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 269.5,
+          "ranger": 67.95
+        },
+        "carried_hp": {
+          "knight": 237.515,
+          "ranger": 70.9605
+        },
+        "loss_pct": 38.553711660986814,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 2,
+          "bolt_damage": 30.7395,
+          "cycles_sha256": "a07211299626dc34b0b7c794d275c476ce9f6d7c15dea75fa6dcc21fc6edfcb5",
+          "pressure_contacts_sha256": "fe526bfec213ef2485e64d50f650af034140a17e3007880f54b96730861daea7"
+        }
+      },
+      "raw_sha256": {
+        "probe": "048426b0bac95c15dd27cb2feb95dec5aa667222c8951a8a454c6a383c8c1be1",
+        "guarded_level_support": "f4e9b02d43949636c7d9cfb13f34da16eea4423574d9c2e46c4243ed9b050626",
+        "guarded_level_support-resumed": "a538663c6bb6b03b82f514784465e7bfd5721b4fd3e4a3896e413ba11d083b36"
+      },
+      "rng_count": 53,
+      "rng_sha256": "a040ba63761fd76dda501a7c5856f4eda4cc1e978d622169799038a9d0e99063",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29210-baseline-6",
+      "group": "review",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 12.4333333333335,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 80.335,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 112.905,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 190.0,
+          "ranger": 153.0
+        },
+        "carried_hp": {
+          "knight": 127.835,
+          "ranger": 151.155
+        },
+        "loss_pct": 43.66180758017493,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 3,
+          "cancellations": 0,
+          "contacts": 4,
+          "bolt_damage": 53.46,
+          "cycles_sha256": "d0584631178d2e15bbdec1b02885f9c97a7af3d98dded720c671e7ae6b87b05b",
+          "pressure_contacts_sha256": "cefcb190e01d43e66e9cfdd93f6fb6aa07b8c7bafd60d53d758ae336bcc0c7b2"
+        }
+      },
+      "raw_sha256": {
+        "probe": "8c501d1a2f5e039d23744da076a6d305acb7f71cfb8bce5648073a68bf5b9a43",
+        "guarded_level_support": "7ec00fe7d24c1bbc14fe057b28546bdde596098f7e6182ebf9ae769e00a9155c",
+        "guarded_level_support-resumed": "75474f969b65590907c26a327d4ff77869fde092cdc86700d37584a46bf27837"
+      },
+      "rng_count": 51,
+      "rng_sha256": "7c558a535074e5e8f6359dbe291b96e9963505b7d62407b1676fba8ef441d7a5",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29211-recruit-7",
+      "group": "review",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 11.9333333333335,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 97.6,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 94.725,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 184.0,
+          "ranger": 121.455
+        },
+        "carried_hp": {
+          "knight": 143.6,
+          "ranger": 131.475
+        },
+        "loss_pct": 37.036552028940434,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 2,
+          "bolt_damage": 26.73,
+          "cycles_sha256": "e338cc4e300711116eba6ff68a300da2087a8a8b21f485b0808ef63aeb490069",
+          "pressure_contacts_sha256": "f7fc885ca6e74fe2c7e13c2abf1495c4b1512cf37df8e8237b82d580c7ba07ef"
+        }
+      },
+      "raw_sha256": {
+        "probe": "1b62306d54c99a92b8fe6a8060ad06c54fcf666429d38dcdd02354263f814f82",
+        "guarded_level_support": "cfbbd12e5068a27318623088eeeab5c576d29659eef3ef40a52b99a470e7ae05",
+        "guarded_level_support-resumed": "926d738acb7ea846633a87a04322efe5f1d6256fdbe8898eb550cf5a90c0dbf0"
+      },
+      "rng_count": 52,
+      "rng_sha256": "9f8e0307c2266a2f0508febcb57ae97b2843093be29cd33718b21d440319ea50",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29212-baseline-7",
+      "group": "review",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 8.86666666666669,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 163.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 78.27,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 284.5,
+          "ranger": 105.0
+        },
+        "carried_hp": {
+          "knight": 234.125,
+          "ranger": 104.52
+        },
+        "loss_pct": 38.05648267008986,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 2,
+          "bolt_damage": 26.73,
+          "cycles_sha256": "d75cefffd3caa2a5e7d2556239a79dc14561b4fdc739616c7ae1c78efe24045b",
+          "pressure_contacts_sha256": "46fdf1a19b6b59a861172389bf6f70dc7f67eaad399afde83037000bd2c36923"
+        }
+      },
+      "raw_sha256": {
+        "probe": "0607fc22722b240039298be64c07e21f8bc2ed1530cfa4f07b6c5f2d118c495a",
+        "guarded_level_support": "d90c8375e5f6748660fb84f2dc82f375f92da3ec5fe04ed72a7b18a17a1b4995",
+        "guarded_level_support-resumed": "24bb4cd1567f1c063bce7feea10a3ce0375f2df733c5701db400040e13bc962e"
+      },
+      "rng_count": 52,
+      "rng_sha256": "9e9ce761a6ed2138360cf02b4dc2df3b2090810268408710b36370494f231537",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "mage-29228-baseline-7",
+      "group": "review",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 12.0833333333335,
+        "actors": [
+          {
+            "alive": false,
+            "hp": 0.0,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 64.47,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 51.6,
+            "role": "knight"
+          }
+        ],
+        "start_hp": {
+          "knight": 162.0,
+          "mage": 20.0,
+          "ranger": 81.5475
+        },
+        "carried_hp": {
+          "knight": 92.1,
+          "mage": 9.0,
+          "ranger": 86.97
+        },
+        "loss_pct": 55.95860328783237,
+        "human_downs": 1,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 3,
+          "bolt_damage": 37.0775,
+          "cycles_sha256": "b25a268b34f98c97fb434a98cbd7e813d42865f5ebd6edc1373be4132e08e91b",
+          "pressure_contacts_sha256": "3ffdee38c8b9f71538eb1f92a00271dea5bd71c3911caf7f899f1bf67b04c055"
+        }
+      },
+      "raw_sha256": {
+        "probe": "3329d6e5bb239b68973123caeaf5f884fd45ac1bac4ccb1238bab9ab40a7da72",
+        "guarded_level_support": "2144c8877bf78bccf4e452af0082c242c9b2ca37be57be6d3ba9e0ddf92802fa",
+        "guarded_level_support-resumed": "5ee4e61255b76eaa2d044d67fcd6c35fc0874482bf97ea5c4dbc7ee0bd6a081c"
+      },
+      "rng_count": 54,
+      "rng_sha256": "97da2c016adf8d233aa2396468d453b5906d0648930d53b63840b9ac6d80484f",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "mage-29236-baseline-7",
+      "group": "review",
+      "branch": "solo",
+      "wounded": true,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 3.54999999999999,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 46.22,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "mage": 58.1
+        },
+        "carried_hp": {
+          "mage": 67.12
+        },
+        "loss_pct": 20.447504302925992,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 1,
+          "resolves": 1,
+          "cancellations": 0,
+          "contacts": 1,
+          "bolt_damage": 11.88,
+          "cycles_sha256": "5990e67a52124e595251df69b6a6f0299bf10315c151bbc7adb8e0ecb6f07761",
+          "pressure_contacts_sha256": "3e3b8c1cb280906ee3ad4149cc46455dc60b29bc5b0bb47b3d1a436762f0d84d"
+        }
+      },
+      "raw_sha256": {
+        "probe": "61c8ca712957a09c36d81d98c9d68fc4416041aacc4ae6378aa52c6ef4e173e5",
+        "guarded_level_support": "a27facc68e0d0d33e51a65cc7500af15a7dfd9187df217a6b48831dc2d2ec245",
+        "guarded_level_support-resumed": "3b89369e9bd2a31d3366e42fb68d537814cc5605528ca11c2a17b082ca4ab393"
+      },
+      "rng_count": 53,
+      "rng_sha256": "32700631a6dd55b05a51d2ba6a6e9b1682d844d5d0c74a4b1d8b81b5200ba6ae",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29308-recruit-7",
+      "group": "review-counterpart",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 7.74999999999998,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 106.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 78.3,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 46.65,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 202.0,
+          "mage": 61.5,
+          "ranger": 108.0
+        },
+        "carried_hp": {
+          "knight": 156.5,
+          "mage": 70.65,
+          "ranger": 105.3
+        },
+        "loss_pct": 37.83310901749664,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "e0386efd3f121ea207231d8ea3f49f208ba741692e09fcc12015135d0ec806d5",
+          "pressure_contacts_sha256": "17e70be1e41f36157af9cae3e469587f38d33b2c66f01d55278f8d9daedd0bcc"
+        }
+      },
+      "raw_sha256": {
+        "probe": "1094921a99c86ca22df0275caf6a627d2e2d937a4a2c523715e43cb0078fb202",
+        "guarded_level_support": "74fb0d9cc291edf1f7a822379e678c57b349a7c61f6ca3d30d92be2dcfc5d18c",
+        "guarded_level_support-resumed": "c350d3aea4b00064cc14b74f9315ec0deb7f95bb66a70ba8acfb9ded04e55eb2"
+      },
+      "rng_count": 53,
+      "rng_sha256": "dd28896ed9c23d79c84f082f13e82875f6ab1dc15c3ad9d32cbff1670f14fa1e",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29402-recruit-7",
+      "group": "targeted",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 9.15000000000003,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 14.5,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 60.3,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 63.15,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 149.5,
+          "mage": 78.0,
+          "ranger": 90.0
+        },
+        "carried_hp": {
+          "knight": 63.5,
+          "mage": 78.0,
+          "ranger": 82.8
+        },
+        "loss_pct": 56.55118110236221,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "791d87620290125a595f442a0d00f2efaeedcd3b6d31a2055a28995bbbd89b39",
+          "pressure_contacts_sha256": "eb18561d598881f48f3d9066181c4683dcc540b1a8b75188c22f6eba34bbd4c3"
+        }
+      },
+      "raw_sha256": {
+        "probe": "35f91e62b614c53981b507db904ac4f3f47aea9899dd223fcba7f84cd32b0898",
+        "guarded_level_support": "fb2af65a228f152b7105b6454a0b2e2ca0e141c0bff7c617ab7622db3d24a891",
+        "guarded_level_support-resumed": "f9f87053d9535c1d65e2b9be9f0c158fc399dc01cc3f05b295d84dcd0bc9c87f"
+      },
+      "rng_count": 54,
+      "rng_sha256": "1e613df571050bc23663090fa2baa460f7e807d5a8abb3a69de47acad612745b",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29405-recruit-6",
+      "group": "targeted",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 8.5,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 115.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 70.155,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 46.65,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 250.0,
+          "mage": 61.5,
+          "ranger": 99.855
+        },
+        "carried_hp": {
+          "knight": 177.5,
+          "mage": 70.65,
+          "ranger": 97.155
+        },
+        "loss_pct": 43.648430188037096,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "f57094fe444ebbcf59170860f97dbbc4c8be249fbbbf801a783db2574a55f00d",
+          "pressure_contacts_sha256": "78a65ff02b4d74dd71abeaebc5198a5d3b8161a3b8079678a17b3dea910296ef"
+        }
+      },
+      "raw_sha256": {
+        "probe": "edc6ce1cf16a69156bf852f337a1754f3e69aee54de039d9d9eb1f2ae86e5c29",
+        "guarded_level_support": "3047c1637c779b95ab60d4fdf114bfc29a4b8babfc7f05d8cf48fed5195df77c",
+        "guarded_level_support-resumed": "84fb22e31e4e11a2ec9df72861d22abed9ee3748093551c34b04fe16360f2721"
+      },
+      "rng_count": 39,
+      "rng_sha256": "f056ec7fc9063109952295ff715488a07de93617746713a6898c544c60348eb9",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29408-recruit-7",
+      "group": "targeted",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 7.63333333333331,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 166.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 78.3,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 77.15,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 262.0,
+          "mage": 92.0,
+          "ranger": 108.0
+        },
+        "carried_hp": {
+          "knight": 231.5,
+          "mage": 96.0,
+          "ranger": 105.3
+        },
+        "loss_pct": 30.422077922077925,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "25ca8e833c9718446b272791e511dba5a5c9025db23d6e5035e006a086df001a",
+          "pressure_contacts_sha256": "da155cd7b7adfd9ed305ed477ccc03a51483dc3b1159cd7c3712439962ed6787"
+        }
+      },
+      "raw_sha256": {
+        "probe": "37ffed667deca5e2d892941099ba58ec8ead8786208bc0ae183bf00bf5ea009d",
+        "guarded_level_support": "985b80b35705d201c24c52518c1fc76e91ca9e7c969f6b66c442006e89742cc9",
+        "guarded_level_support-resumed": "8943d317271375a258d53e430570e0df7b111d74dc0748c9c8d0156327207d29"
+      },
+      "rng_count": 42,
+      "rng_sha256": "8d9de96782e39534a7d80561e9dae5f6398fc5181e04034115d4cf7a4a2492f9",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29413-recruit-6",
+      "group": "targeted",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 8.48333333333333,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 129.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 66.3,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 70.3,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 238.0,
+          "mage": 96.0,
+          "ranger": 100.0
+        },
+        "carried_hp": {
+          "knight": 188.5,
+          "mage": 90.3,
+          "ranger": 97.3
+        },
+        "loss_pct": 38.80184331797234,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 4,
+          "bolt_damage": 59.4,
+          "cycles_sha256": "66d5135f32e52f6629f91e482f198e831f82655d248fd15d7bb7c32ecf2999b4",
+          "pressure_contacts_sha256": "decebd4ac3addbbb0f9fb13b5a9b0717b248c6022989d4becac7b3d7dec61b55"
+        }
+      },
+      "raw_sha256": {
+        "probe": "976d5ec8cb0bff12c6549566a26a6955ca2469fea9e7e07c43822f2512b3ddc4",
+        "guarded_level_support": "c2b36f18b01963f08e0cdc98a3f5193f187bec7ff1e4f49b5c056dcbd99cc987",
+        "guarded_level_support-resumed": "ff1afa7fd24b04a646f2467ec869fb4ed710065ad27c2fdacf531db3d33d203f"
+      },
+      "rng_count": 55,
+      "rng_sha256": "2bf1bf8cb7eb371e7379c5854ed30fcb632a3e97ae3b07c791bdc8b97bea0cfa",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29419-recruit-6",
+      "group": "targeted",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 7.56666666666665,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 28.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 91.98,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 81.15,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 124.0,
+          "mage": 96.0,
+          "ranger": 106.83
+        },
+        "carried_hp": {
+          "knight": 59.0,
+          "mage": 96.0,
+          "ranger": 108.0
+        },
+        "loss_pct": 38.46036165590674,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 1,
+          "cancellations": 1,
+          "contacts": 2,
+          "bolt_damage": 29.7,
+          "cycles_sha256": "15613d2dfceba77b14c429fe5fa578e7c8821d119e8d0fee066dc8cbc7278331",
+          "pressure_contacts_sha256": "93f824b2ae8f2953dd75b947c5a707d16af9160a0382349be8bfe2ddf93287ae"
+        }
+      },
+      "raw_sha256": {
+        "probe": "3fe37e9810dc971b8615d58165605e2b1eb0f09ff6744a53042cfeeb6324f57f",
+        "guarded_level_support": "3eea4986bc680ad8c078d89da73f251bd72e4e81363a5c2d7fc4fc5aabcb07eb",
+        "guarded_level_support-resumed": "06d10ee000cd520b77bf95ec8c7a3cb88b7374236d0e572bc06139bcd94c831d"
+      },
+      "rng_count": 39,
+      "rng_sha256": "5268230f7a12965bf860d25f3969e701ef7d3c4113c04c8ec0ba21ed7e924f27",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29421-recruit-6",
+      "group": "targeted",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 8.16666666666665,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 51.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 66.3,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 70.5,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 160.0,
+          "mage": 96.0,
+          "ranger": 100.2
+        },
+        "carried_hp": {
+          "knight": 103.0,
+          "mage": 90.3,
+          "ranger": 97.5
+        },
+        "loss_pct": 47.27681078046041,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 4,
+          "bolt_damage": 59.4,
+          "cycles_sha256": "7406f414b843152476018150529ea9bd240231567021a65d8449d75596a6e449",
+          "pressure_contacts_sha256": "27b9b82838e5efdd2faa8a7a2c3f45dc6402cc382904ddbc3c62565d94294d68"
+        }
+      },
+      "raw_sha256": {
+        "probe": "8f0d747e56aee16cc13f537b633aa1e35f12c08d62f470aaa95e714d02ece18e",
+        "guarded_level_support": "e47267a3d35c3110e6e9920ddbca62cd3bdb3d7bc5301716e8ef872fc67edd03",
+        "guarded_level_support-resumed": "cc3725f68c2f5adc7e1353bbd69a580b1a3ed1b1c572e2faa4f9013e76ae8752"
+      },
+      "rng_count": 51,
+      "rng_sha256": "56f6aceec661de02d88f70ce463c1851488849d3d060a28d0904c94145550fa2",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29424-recruit-7",
+      "group": "targeted",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 11.7833333333335,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 42.4,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 71.235,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 95.55,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 138.4,
+          "mage": 110.4,
+          "ranger": 100.935
+        },
+        "carried_hp": {
+          "knight": 77.0,
+          "mage": 110.4,
+          "ranger": 101.835
+        },
+        "loss_pct": 40.187570589160366,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "fd372e41755915b8afb5e2814b327efc1e858366c99d3bdec4db5ad2d58de9ec",
+          "pressure_contacts_sha256": "1d0934bc81fb50af655daa90c3f467796aaf7540ca9e5bdee15658d3d668f39d"
+        }
+      },
+      "raw_sha256": {
+        "probe": "a08ed6ff2768a8e47608b1cd283a68e521aa92869fe1fabda377d178a8834d88",
+        "guarded_level_support": "9361e1afe1567116d95c8a40274f86291206288e1db88489d97ac3b17b95439e",
+        "guarded_level_support-resumed": "8621a8cdfde01ba2541cb5819a8906535ba87db83e71b9847bcbcaae3a74616f"
+      },
+      "rng_count": 40,
+      "rng_sha256": "109e13047a94faddf8bca8b68a9ba25d4c8276727bee3e0d250c1ee439effce9",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29426-recruit-7",
+      "group": "targeted",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 7.11666666666665,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 87.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 93.15,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 81.15,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 172.0,
+          "mage": 96.0,
+          "ranger": 108.0
+        },
+        "carried_hp": {
+          "knight": 130.0,
+          "mage": 96.0,
+          "ranger": 108.0
+        },
+        "loss_pct": 30.505319148936167,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 1,
+          "cancellations": 1,
+          "contacts": 2,
+          "bolt_damage": 29.7,
+          "cycles_sha256": "f14ee7d498f44cfcda14de75ed62e2e0dff9de2737e3f43d1509d6cd4a0e197c",
+          "pressure_contacts_sha256": "fb740de5e31bca5ec85ae00e63b1333c707e513c989d3f54c24966513ddfd71d"
+        }
+      },
+      "raw_sha256": {
+        "probe": "86fe0e318320510e06d254232a55fd3593e818cafb92e66213ca1370fc1d1373",
+        "guarded_level_support": "95201e8fe32f59d611445a5a1cd2ba0a5dd3ce1ab66ec0e3eb4c78c193c68efb",
+        "guarded_level_support-resumed": "cfe8b95b70d70a2530c59faa3c203b701a862866a4ba56ed01c227c07c24cdca"
+      },
+      "rng_count": 52,
+      "rng_sha256": "a3fc5c26d4a3f6f4a0d032c01cadbb1f9c622fb3af176d4cc64be835e5af944f",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29433-recruit-6",
+      "group": "targeted",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 8.95000000000002,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 19.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 56.925,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 63.15,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 154.0,
+          "mage": 78.0,
+          "ranger": 86.625
+        },
+        "carried_hp": {
+          "knight": 69.5,
+          "mage": 78.0,
+          "ranger": 79.425
+        },
+        "loss_pct": 56.35151039623382,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "bfd59fe100b1146368e0a919d8b2161e1b58b782eb44a9c6c5484732c87d1f6a",
+          "pressure_contacts_sha256": "410644bd46bcf5bf30bf707df0aa58768b20790ecc366f98e598a8d38717869d"
+        }
+      },
+      "raw_sha256": {
+        "probe": "b840afa1790f36fad23d9b273c369890c325c8dc72ba3253b9c574c503fe0e2e",
+        "guarded_level_support": "0a38d3afcb11dbda1e6b8ee272e53e52131b5f07103cf75b9ce5b0896a6fa58c",
+        "guarded_level_support-resumed": "9d5ef756fa655c8bc2e8c25e9ae098f244bd1e002573a4c8552ffe47b4176e35"
+      },
+      "rng_count": 40,
+      "rng_sha256": "26bcb14d9af3c68f8f8650daf9a1464f2417014290888e0a33bb7e79e69249e3",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29451-recruit-6",
+      "group": "targeted",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 8.45,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 116.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 66.3,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 41.1,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 238.0,
+          "mage": 96.0,
+          "ranger": 70.8
+        },
+        "carried_hp": {
+          "knight": 175.5,
+          "mage": 90.3,
+          "ranger": 68.1
+        },
+        "loss_pct": 44.812252964426875,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 4,
+          "bolt_damage": 59.4,
+          "cycles_sha256": "5351907e5da7e4c7c792806ec5c36f3147d48db4eb1de9d5a94c3f04ceb7b369",
+          "pressure_contacts_sha256": "4f1ab946c83f6699c4775a68d793f11be384fc0fbd57cf01ccdf08342d6b2a05"
+        }
+      },
+      "raw_sha256": {
+        "probe": "d7826d13ce6e507d999aacab75b3f96a36e3b44ac54c3865e6b973dec28e24fa",
+        "guarded_level_support": "0dcbe9c8316ae17e42ab07aa3bf38b147fc207f2dde47d668f802d48f93c2fba",
+        "guarded_level_support-resumed": "52be77e62f088988e95bcedd4d038363f082fc09cdd70310239ec550e33a85ed"
+      },
+      "rng_count": 39,
+      "rng_sha256": "8b2503070476a4d9ebf67d7a4955f77b65d459645958516aaed0485da7c40a9d",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29453-recruit-6",
+      "group": "targeted",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 8.55,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 129.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 66.3,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 34.8,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 238.0,
+          "mage": 96.0,
+          "ranger": 64.5
+        },
+        "carried_hp": {
+          "knight": 188.5,
+          "mage": 90.3,
+          "ranger": 61.8
+        },
+        "loss_pct": 42.25846925972397,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 4,
+          "bolt_damage": 59.4,
+          "cycles_sha256": "47832597b3ab0ecff8a2408dbbe79a2fdbc76290748e4a25e9a9e83e7c1aead0",
+          "pressure_contacts_sha256": "3fd0ce549ee7305c3a0bd9bcaaae0364c6ee9d2a23f1b063e7bdb19ee0827ec5"
+        }
+      },
+      "raw_sha256": {
+        "probe": "cbe33f9ce201dd380c41c5834ab20e20d4da2dc6adb6cc0dd25530596548f1a6",
+        "guarded_level_support": "eb3fc1565a0899c2368a92d0701f3f2dba2bed0048e3d2a685b0e402c4264442",
+        "guarded_level_support-resumed": "18c7dba255f4a2878492f8fedb8c982bf2e03540553a022a9523f775fda872f0"
+      },
+      "rng_count": 39,
+      "rng_sha256": "1db936e8669b7bb80b336d09c77a02192945ea397b6b77b839243190af7b30d7",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29502-recruit-7",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 8.28333333333332,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 145.7,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 61.845,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 8.64500000000001,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 286.0,
+          "mage": 96.0,
+          "ranger": 42.8
+        },
+        "carried_hp": {
+          "knight": 217.2,
+          "mage": 85.845,
+          "ranger": 35.645
+        },
+        "loss_pct": 49.107815442561204,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 4,
+          "bolt_damage": 68.31,
+          "cycles_sha256": "bafe3e58013ee2619430dcaa40127a04f717500023dd98c1879e13dcf5a9987b",
+          "pressure_contacts_sha256": "462db2ab516523444696a410acd6673d53ac4544b032cabe2d346456d38a3c62"
+        }
+      },
+      "raw_sha256": {
+        "probe": "9b68360aaa9c77da588be68b5be8d8f79e22a0a1cead173a0daa11f90f5c7beb",
+        "guarded_level_support": "074f1697c92e4df55b04c11b6633f9c66ce786bcb899a11c6eb9720c4c1b5390",
+        "guarded_level_support-resumed": "f9b97413864b3b0a4edb81f7c6c7e03268d557336d6148e2e4f2bf628db56c5a"
+      },
+      "rng_count": 42,
+      "rng_sha256": "c6e4200513d3da32a71e47b7bfa0aff47bf73318dfa98173a134f2b3269278e6",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29507-recruit-6",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 11.8500000000002,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 28.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 66.3,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 73.65,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 124.0,
+          "mage": 96.0,
+          "ranger": 88.5
+        },
+        "carried_hp": {
+          "knight": 59.0,
+          "mage": 90.3,
+          "ranger": 100.65
+        },
+        "loss_pct": 45.55915721231767,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "18b77127fdbfd234b7ca0581b5d3068ba608a3f4fd6013d5c50b53cc18b7b7aa",
+          "pressure_contacts_sha256": "667584351557d8be55f38980bc254dc7931ab4ceaf107be7d90cd39f42b901b5"
+        }
+      },
+      "raw_sha256": {
+        "probe": "7f13fc7c6170759497d4db05dbfec833a6d6e436fd5d29bf4f5ecb86edec9276",
+        "guarded_level_support": "bf90f54b60cbc1c6d9b280caa78295e543a172103df6040113f87b13826ba931",
+        "guarded_level_support-resumed": "cfb0484cfbe58d5cc6e4bbcdf5f18dc5616ff5aad84bec968126f88f522df442"
+      },
+      "rng_count": 37,
+      "rng_sha256": "4c69e805667c603abdc1eed428abf080ea24233d9d2fed563279a88cbe8046c2",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29511-recruit-6",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 8.36666666666666,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 105.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 42.3,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 54.3,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 214.0,
+          "mage": 72.0,
+          "ranger": 84.0
+        },
+        "carried_hp": {
+          "knight": 158.5,
+          "mage": 60.3,
+          "ranger": 75.3
+        },
+        "loss_pct": 45.513513513513516,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 4,
+          "bolt_damage": 59.4,
+          "cycles_sha256": "66d5135f32e52f6629f91e482f198e831f82655d248fd15d7bb7c32ecf2999b4",
+          "pressure_contacts_sha256": "7753ff4b213e4fa4b6a0553b0e30ae9ab1f1a7272e88ff7806686ca3b6fe80ca"
+        }
+      },
+      "raw_sha256": {
+        "probe": "f3537e90c6aecd1c22662accc71a6842950be6b13dbf3ea3b04d9baafdc90eaf",
+        "guarded_level_support": "a94fc0fbe02d2c6923e459a15c6a6f65fda06b66cd27d830736e2570b0776111",
+        "guarded_level_support-resumed": "fab27f468a67147403798a58ad28140c8270c12bb7ec3b27265f8118828745e9"
+      },
+      "rng_count": 51,
+      "rng_sha256": "b2cb0a432bbbf6f9b0cbc77243ad88548b9546f5decad914bd44a9ab7fc54df0",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29522-recruit-7",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 7.56666666666665,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 103.6,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 90.9225,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 27.3225,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 214.0,
+          "mage": 44.4,
+          "ranger": 108.0
+        },
+        "carried_hp": {
+          "knight": 157.1,
+          "mage": 51.3225,
+          "ranger": 108.0
+        },
+        "loss_pct": 39.45278384279476,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 1,
+          "cancellations": 1,
+          "contacts": 2,
+          "bolt_damage": 34.155,
+          "cycles_sha256": "a9693a007a57699a25255d0274da2043cb96324f5146074384abc6e9ac1ca648",
+          "pressure_contacts_sha256": "b513fcff1280711b18ef2a56c3c2d41b7cbb15458fc48fde96f98ff15e51a5f4"
+        }
+      },
+      "raw_sha256": {
+        "probe": "39a7c9dc6b2c62182a45fc81974b7b933c74af3364a8691826da871cc2f8a795",
+        "guarded_level_support": "eb7298bf623d3ddc4c5ec5ea89449a85c1b3ec62b753ee78b71eef5ec6eeaeeb",
+        "guarded_level_support-resumed": "6272df9b9006a5dcaaf514aae2cb6fcddd1131b480ff15769c1ed14e9a51f4cd"
+      },
+      "rng_count": 45,
+      "rng_sha256": "d6d218987769c47dcb0c7379f1d0d15e54329b2373b057d31de0f9689d93f6f5",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29525-recruit-6",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 11.7166666666668,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 41.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 66.3,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 8.3,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 124.0,
+          "mage": 96.0,
+          "ranger": 38.0
+        },
+        "carried_hp": {
+          "knight": 72.0,
+          "mage": 90.3,
+          "ranger": 35.3
+        },
+        "loss_pct": 55.1937984496124,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 4,
+          "bolt_damage": 59.4,
+          "cycles_sha256": "4683462ad21842b0be3ec204371fe2e2c9c80310cf98995338f51aadb1d46d71",
+          "pressure_contacts_sha256": "0e519ffd31cd7df7b27cf05d2e86049a31f367af6c45e0164ff5bdbf9de6d9da"
+        }
+      },
+      "raw_sha256": {
+        "probe": "508022aff18c5b88149782e8d502808cf858a7b9f893527349a4430e23f1c231",
+        "guarded_level_support": "ab7219fd1b31f7b2edea0d8adfd77651fe41831863c35073086a8736247d5874",
+        "guarded_level_support-resumed": "5e3a6f2bf9f5561944941dd546ed6aa6ad0e82e2ec3befae9d3d390d080983c1"
+      },
+      "rng_count": 42,
+      "rng_sha256": "feec2997947dd454edc1f972052c6d2381fdd83abb095213c71bd60fc539e3b2",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29526-recruit-7",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 8.24999999999999,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 51.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 66.3,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 62.1,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 160.0,
+          "mage": 96.0,
+          "ranger": 91.8
+        },
+        "carried_hp": {
+          "knight": 91.0,
+          "mage": 90.3,
+          "ranger": 89.1
+        },
+        "loss_pct": 48.4186313973548,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 4,
+          "bolt_damage": 59.4,
+          "cycles_sha256": "3436ade342cc6d3434940f711ca228a2876943ef7f35328e701856ff6edf75c7",
+          "pressure_contacts_sha256": "661d68477c5135c186e978817dbe8f095b660f25bc161d518aed85474342ef75"
+        }
+      },
+      "raw_sha256": {
+        "probe": "ab42a549d09655c93af51c0246a767e0c24cde64a65aafd64b800e77673fe144",
+        "guarded_level_support": "b948d6b7c335a794f72a96eb9a50e1003e87d0d79aa9647b7ad36c3d49525789",
+        "guarded_level_support-resumed": "ce19bb22400d562b6b22b756652bd47ef87a2415e02f83636e4bc35699a4f451"
+      },
+      "rng_count": 37,
+      "rng_sha256": "fdb6021b6d200674e5ee21b301d80786a11304120cfafc9fcee78a441fbd6b66",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29529-recruit-6",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 11.9500000000002,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 154.935,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 42.81,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 243.0,
+          "mage": 56.175
+        },
+        "carried_hp": {
+          "knight": 215.685,
+          "mage": 67.185
+        },
+        "loss_pct": 33.90323389320631,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 2,
+          "bolt_damage": 26.73,
+          "cycles_sha256": "5abda99dda66570880c5ca88900f21565f894b92177da762a6b84b3dde7facc6",
+          "pressure_contacts_sha256": "8ed25113e5e01ebb05aadd7386dfe933bd937d5532b677a3af820610c00c2835"
+        }
+      },
+      "raw_sha256": {
+        "probe": "0a0bfd6df325a9336234fdacb85922809241a557ce219a65ccd1567d8d73535a",
+        "guarded_level_support": "6c111ec7688a1c2286d45bf92ae2fc34105be28621c24ffb4172ba2c65849205",
+        "guarded_level_support-resumed": "b3b69db258396959d0851e57ced45f8855de3ca5b34609a22bf8ebc391c14666"
+      },
+      "rng_count": 42,
+      "rng_sha256": "270c1904cc3b20610af4ac5b5709133e00eeaa349ce6785c1ea93feb91414424",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29531-recruit-6",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 11.6666666666668,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 26.15,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 81.15,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 93.15,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 124.0,
+          "mage": 96.0,
+          "ranger": 108.0
+        },
+        "carried_hp": {
+          "knight": 57.15,
+          "mage": 96.0,
+          "ranger": 108.0
+        },
+        "loss_pct": 38.887195121951216,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "26463904c74d698859a18a08c4fc93957b5a406fd4d34fd0969d3dc5bb06c0e9",
+          "pressure_contacts_sha256": "2a6c6617fdea0b1c0a447803095b57dd3755f205f09ee701b29dc06f2c008c42"
+        }
+      },
+      "raw_sha256": {
+        "probe": "ea60bdc836282a017cb34122dfc3e9633d31db6c06ee73ebc1d9db57c8104d09",
+        "guarded_level_support": "b1d8552b90466e09400ddbf95b5a5b205a860cbc2f8ddb94b1c91e0d287c2ea5",
+        "guarded_level_support-resumed": "c958538d230d140f3839d11769ae98cf653a6860b67edd5900fd6aa6c6948b27"
+      },
+      "rng_count": 52,
+      "rng_sha256": "770de01145871f98d4279d38f1bb8af3f38e8d4790975a6d1ba2bf118b093c8c",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29532-recruit-7",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 11.0166666666668,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 91.15,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 69.15,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 41.75,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 178.0,
+          "mage": 56.6,
+          "ranger": 84.0
+        },
+        "carried_hp": {
+          "knight": 135.65,
+          "mage": 59.75,
+          "ranger": 84.0
+        },
+        "loss_pct": 36.5819209039548,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "d2dd1bb44bf6735d3d61246f0fbfdc7e0646c2f23a08a27c17fc12cf85b59203",
+          "pressure_contacts_sha256": "11fa944061fcd46ea412077b75f6f2db2193253bcf24f9de31978b5920dec51b"
+        }
+      },
+      "raw_sha256": {
+        "probe": "5d3621df7ff109b55c9c35fc969a27e61ad8241414286fe37a913189d2de4ca8",
+        "guarded_level_support": "4bfdbbcec8035b60c3bba57437e7cd7ed569d958ed65909f9c381913b3c7a71e",
+        "guarded_level_support-resumed": "739ca590246758833281b981a8d3f089ea309988002370461acf6d1b9fd0b7cd"
+      },
+      "rng_count": 44,
+      "rng_sha256": "c7f3c56cd93aa58485965d51c877bd145e9c881d9c403d4dfd8428620e6f8263",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29536-recruit-7",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 7.98333333333331,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 106.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 78.3,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 28.35,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 202.0,
+          "mage": 43.2,
+          "ranger": 108.0
+        },
+        "carried_hp": {
+          "knight": 156.5,
+          "mage": 52.35,
+          "ranger": 105.3
+        },
+        "loss_pct": 39.79331823329558,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "00cec3085193b4cae08ae2d76b518944916ac6014175f4c8925c8e64567308df",
+          "pressure_contacts_sha256": "e8a830c0cb831702d9c9a4983b3fbc77bd180b11664f0f45b22a54ce31c81ed4"
+        }
+      },
+      "raw_sha256": {
+        "probe": "a9cd0e8958b964ca0c3625ec33230f262b39e1013ad22c23221dbba6a9c4ba0a",
+        "guarded_level_support": "5bfcfa674e9c606ac1c5cd211d548f6336799dcfe45aec71404843b1c0f5c6a5",
+        "guarded_level_support-resumed": "c1e2b2949d306d80319586238d8bdee6c2a69c8067cb989eb56ef8f013e4588b"
+      },
+      "rng_count": 55,
+      "rng_sha256": "c26b8455bbf182d2ae7905916faf4be0b2f545e99620c4756545d545d9f0bd0b",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29537-recruit-6",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 8.38333333333333,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 130.4,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 80.7,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 27.96,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 252.4,
+          "mage": 110.4,
+          "ranger": 57.66
+        },
+        "carried_hp": {
+          "knight": 193.5,
+          "mage": 108.3,
+          "ranger": 58.56
+        },
+        "loss_pct": 43.14322408790373,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 4,
+          "bolt_damage": 59.4,
+          "cycles_sha256": "bd3b64f07ccf4daa42491d348de7391a2d594c267535b75bf40ba2febfc12ef0",
+          "pressure_contacts_sha256": "c877286664c12edcb69875b5f4525420982bbbed863d0d76043c98e4055cee82"
+        }
+      },
+      "raw_sha256": {
+        "probe": "35b1e4e5d427c920780e33c67939cd3af3e3caf409175f935e2478671e638818",
+        "guarded_level_support": "0cc78098d2b0c374a4188bd9e3a9d623ba5e71cb7915767f25a5b45f58ea9cb1",
+        "guarded_level_support-resumed": "ee89757c6a551680b2827036b162c243801812621e84245ac0c7043b4cd30aea"
+      },
+      "rng_count": 54,
+      "rng_sha256": "b53ae27c6907fec79c4ed3011ca40aa406eb32f48b016d84885d190a9359e9df",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29541-recruit-6",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 11.8166666666668,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 119.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 66.3,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 67.925,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 202.0,
+          "mage": 96.0,
+          "ranger": 97.625
+        },
+        "carried_hp": {
+          "knight": 169.5,
+          "mage": 90.3,
+          "ranger": 94.925
+        },
+        "loss_pct": 35.993680884676145,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 4,
+          "bolt_damage": 59.4,
+          "cycles_sha256": "73316d63e602d3890b34188b329974b0a7e65a9e790eaea0e20d0477a8d44a7b",
+          "pressure_contacts_sha256": "ecd0dfb883fd298decc208fc26ece755924b01decdd7f5db4da3c215b7815668"
+        }
+      },
+      "raw_sha256": {
+        "probe": "124b14e1f875d5ed34994aef2fc2ad84df451d207d3642285071550289b7d75c",
+        "guarded_level_support": "883a55c2fa5f339c5b92e2c10c8b4ccd98b5dd3f746749ca0e3a4e30e3540f05",
+        "guarded_level_support-resumed": "8e53653ee2b27ee23a1cd10fe6fb2ffc1bc999f3d51a36a3f6b894ed07cceb08"
+      },
+      "rng_count": 53,
+      "rng_sha256": "0461dadcab684e2266a59612d44aa9c8240a7e505dddae5f6784b1f2c02be23c",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29545-recruit-6",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 11.2333333333335,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 97.935,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 124.635,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 186.0,
+          "mage": 138.0
+        },
+        "carried_hp": {
+          "knight": 144.435,
+          "mage": 138.0
+        },
+        "loss_pct": 31.305555555555557,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 2,
+          "bolt_damage": 26.73,
+          "cycles_sha256": "8a47b4d38cde3c73808c51b1544c8e03d5d751ed4719bd9671ed05ab4730f8a5",
+          "pressure_contacts_sha256": "67c721f56e204ebdb1b965e0a95cd4e0abe9f410b0fa7ea41832dcd38db422ec"
+        }
+      },
+      "raw_sha256": {
+        "probe": "05cb3f941cc20f161a76aed4e3b639a1428faf2ab029e2a3ca7c58222bc2a87a",
+        "guarded_level_support": "a0a46c77beff15b0d7ae0bcb75334098f2ef59ddd54bd21f3c35e2a98fd0f88c",
+        "guarded_level_support-resumed": "c56f14f8bc29d85da928aa69f187a8f0e9a77dc7197f78825df9a4cbcc51855c"
+      },
+      "rng_count": 40,
+      "rng_sha256": "62e807cfad108e90e59b6fa810bc61ee64fc55ee7f1c4683af2a0b73667b8fbf",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29549-recruit-6",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 8.28333333333332,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 129.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 66.3,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 58.8,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 238.0,
+          "mage": 96.0,
+          "ranger": 88.5
+        },
+        "carried_hp": {
+          "knight": 200.5,
+          "mage": 90.3,
+          "ranger": 85.8
+        },
+        "loss_pct": 39.857988165680474,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 4,
+          "bolt_damage": 59.4,
+          "cycles_sha256": "159b75e39935702abe18f2a4ce624a6dc3bd8693724a2a1ffd9f76caa3aaf454",
+          "pressure_contacts_sha256": "e5374c2ff9532c0606bed7767362e80e3f2e34671e4e2d4a96c8ef8c5392c4a3"
+        }
+      },
+      "raw_sha256": {
+        "probe": "e394a69eca9bcb7adc8cee849288e366b2fb2c7477a8e2b5f4258dfdfc817970",
+        "guarded_level_support": "6e39c39b2aa3dc56283eecd1715e16cab34ab53ff72448c80b276f70380f2aae",
+        "guarded_level_support-resumed": "2fa579c3c57096a18580c41bf8abf172a51887a0340c9ef330e3a0bc4445c33e"
+      },
+      "rng_count": 40,
+      "rng_sha256": "8111cdcd7aa0bbbfac12eab64fe79f3a7ab005c4ca473137977249b2a3b1d116",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29550-recruit-7",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 8.03333333333331,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 154.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 66.3,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 4.5,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 250.0,
+          "mage": 96.0,
+          "ranger": 34.2
+        },
+        "carried_hp": {
+          "knight": 216.5,
+          "mage": 90.3,
+          "ranger": 31.5
+        },
+        "loss_pct": 40.87322461862178,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 4,
+          "bolt_damage": 59.4,
+          "cycles_sha256": "342e77a707c5a9fd726e8f4041763cfa21e88e5744752584ab4aeb575ee8a14e",
+          "pressure_contacts_sha256": "fb5716d72d0d20b069d12f5b2354d8131ffa4f25106d7e9c659fe073b68aae58"
+        }
+      },
+      "raw_sha256": {
+        "probe": "b27c00096885fd62ec0b9075126a14e14a86b60d553c5c261342188014606b13",
+        "guarded_level_support": "f4240abe7311d7a7fbb21975b3a0828b17ca73a97b7cef71ad2688bf1924716f",
+        "guarded_level_support-resumed": "327833341ec6bbee59431f25cf7693c8115b5e9d9f5db67a30f1f466d716056e"
+      },
+      "rng_count": 53,
+      "rng_sha256": "765953b67e46b368fed327bf7391656d90e77aedcc3e7be62d4504ad92d77407",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29554-recruit-7",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 7.51666666666665,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 76.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 73.35,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 81.15,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 172.0,
+          "mage": 96.0,
+          "ranger": 88.2
+        },
+        "carried_hp": {
+          "knight": 122.0,
+          "mage": 96.0,
+          "ranger": 100.35
+        },
+        "loss_pct": 35.28916339135317,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 1,
+          "cancellations": 1,
+          "contacts": 2,
+          "bolt_damage": 29.7,
+          "cycles_sha256": "79017401f9b01b09d7e76cada4854632dedd2b27d9ba1ebef144f48959e27380",
+          "pressure_contacts_sha256": "45f3a32f4078420a36e8ad61c00ffddf7ab7bafa3d324ca091d5e8db5302852d"
+        }
+      },
+      "raw_sha256": {
+        "probe": "b5b6ec06f7555c9b172e548e0d6abdd5936bf183116fc484bbf52747407d6374",
+        "guarded_level_support": "9b2bf0b51933c28c69da552a71dcf108eaa54f3345f25b58830a2b6f62b669eb",
+        "guarded_level_support-resumed": "1c6dfb691d4fb4ca9eb7ec1e8939d02f5e30d25d5b8d644cc77701a4564e367d"
+      },
+      "rng_count": 53,
+      "rng_sha256": "924e9a5c0ec1212478cd300c294a17869fa0c08127e61c386838f2111c9cda7d",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29555-recruit-6",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 7.61666666666664,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 28.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 78.3,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 63.05,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 124.0,
+          "mage": 77.9,
+          "ranger": 108.0
+        },
+        "carried_hp": {
+          "knight": 59.0,
+          "mage": 87.05,
+          "ranger": 105.3
+        },
+        "loss_pct": 45.35333978702807,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "2f36e825c5cc6a9c69791cb1a9e5cf7894d7eac189db5f41add2b472e97cac3c",
+          "pressure_contacts_sha256": "5e5ed57a0ee11574b1fac606452bc5ee3f74524ca71800376446e28f5fad8c9c"
+        }
+      },
+      "raw_sha256": {
+        "probe": "32586a8626f78d6449951bab38cd104c9ecf7e1358981b68fd2f54bd5f45bcca",
+        "guarded_level_support": "167ca169bdbbb595c8ef09b20ac0013ce9e50d6c942393e8a374ed20fe3302d5",
+        "guarded_level_support-resumed": "a745146a8c4b0d3658bbef257fe311521df766f632f0df62e4964c148b7713c4"
+      },
+      "rng_count": 40,
+      "rng_sha256": "78bec645e3ed87f3e12d84e5c7395c3cd5cbc67a4f2eb5ba413b1630d5a9b44a",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29559-recruit-6",
+      "group": "holdout",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 11.6000000000002,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 8.15,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 63.15,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 75.15,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 106.0,
+          "mage": 78.0,
+          "ranger": 90.0
+        },
+        "carried_hp": {
+          "knight": 34.65,
+          "mage": 78.0,
+          "ranger": 90.0
+        },
+        "loss_pct": 46.55109489051094,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "cabaa68d835bb053b0242b6959635691c5fca9f75645b5d3298888ac1a02a078",
+          "pressure_contacts_sha256": "c51eda4946a992744587a69a97b29fca2cae69097936a587ca2c8537350299df"
+        }
+      },
+      "raw_sha256": {
+        "probe": "cf9d70aed7b758eaff96d9dffc85e8fc3bc1b103f025cd9417658b66bb74785e",
+        "guarded_level_support": "f2530476cd967336c8f86d681501487ad603a5f5e6ee578922f17fd28e5d296d",
+        "guarded_level_support-resumed": "12ddcde71418c5ec66e5531775ee1babfdd909af199b11d277475bf5622177e1"
+      },
+      "rng_count": 40,
+      "rng_sha256": "ff2caf77c0c69882b750f2ffcb31a2f6d341488152f468237aff69bf2686217b",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29602-recruit-7",
+      "group": "independent",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 8.08333333333331,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 118.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 78.3,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 28.35,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 214.0,
+          "mage": 43.2,
+          "ranger": 108.0
+        },
+        "carried_hp": {
+          "knight": 171.5,
+          "mage": 52.35,
+          "ranger": 105.3
+        },
+        "loss_pct": 38.48576122672508,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "732b18e731505998e93463751d2343c1bf877b4c3ea58b472557124077577404",
+          "pressure_contacts_sha256": "e8a830c0cb831702d9c9a4983b3fbc77bd180b11664f0f45b22a54ce31c81ed4"
+        }
+      },
+      "raw_sha256": {
+        "probe": "30f422cefe02da8a2fea5d81290cf01b9c96e8a5a070bd67e0382da7c3192fc5",
+        "guarded_level_support": "78ce50be0a4e249f23b0b795cba01915c4f5b4c0118061692106a2618cd36fae",
+        "guarded_level_support-resumed": "148fea1082d87a588f67c0c5164af6a983946e75ae6bfc7b55fae3c7619ba198"
+      },
+      "rng_count": 54,
+      "rng_sha256": "214b746d95710adbf256fed8e23415f61023663bb6f97ce675e9a2376e1aad7f",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29616-recruit-7",
+      "group": "independent",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 8.24999999999999,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 129.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 66.3,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 62.1,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 238.0,
+          "mage": 96.0,
+          "ranger": 91.8
+        },
+        "carried_hp": {
+          "knight": 200.5,
+          "mage": 90.3,
+          "ranger": 89.1
+        },
+        "loss_pct": 39.54908407703148,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 4,
+          "bolt_damage": 59.4,
+          "cycles_sha256": "6b41e48a85d760ec4bba6633c671cbccfb5058127cdf15fc9c0732c2aea1b07f",
+          "pressure_contacts_sha256": "661d68477c5135c186e978817dbe8f095b660f25bc161d518aed85474342ef75"
+        }
+      },
+      "raw_sha256": {
+        "probe": "01ab49965b181e3f76a22cf3b6b5c4d026ceefabe2b1964037e4fcb207c264f4",
+        "guarded_level_support": "a3e1491388b35d8327d8023544e3ba97dfdffc5d81b4be660d0388a5ae516385",
+        "guarded_level_support-resumed": "8580efbd8b016a81104a0358db0f4d9970c5e2f73f8ca251956a47438db22d42"
+      },
+      "rng_count": 52,
+      "rng_sha256": "201e54d67b1dfb93fb2317f8fc92c47f25b5cdf2c4770da5711b59b95cd52ce8",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29626-recruit-7",
+      "group": "independent",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 8.63333333333334,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 116.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 78.3,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 58.25,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 238.0,
+          "mage": 73.1,
+          "ranger": 108.0
+        },
+        "carried_hp": {
+          "knight": 187.5,
+          "mage": 82.25,
+          "ranger": 105.3
+        },
+        "loss_pct": 39.73991887377714,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "d4367cc1c62b8bbe28bf87d4bdcad431a227e9a3470fbdea98e754fa63576c26",
+          "pressure_contacts_sha256": "3533d94050c9c7602120a20838dab5ad3971a99d1e79fc8566fc3f5e81bea30d"
+        }
+      },
+      "raw_sha256": {
+        "probe": "730aa73389bef635c2e94c94dc2dd5401664e5766220b08a106d6f2caf5e682a",
+        "guarded_level_support": "dbafec3d60dfad59451e82444bd9d5eb73c0b4ef7d95e62f1f05b4a0ddbeabc1",
+        "guarded_level_support-resumed": "12cb0d06943315316e19029bc9bc85aedc766429a843c239332533feab494725"
+      },
+      "rng_count": 54,
+      "rng_sha256": "a140e7f95a44e7330e4d3ad8f511dc1f1bd2112427185bf2230a298ed12ec673",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29629-recruit-6",
+      "group": "independent",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 11.7000000000002,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 41.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 66.3,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 47.8,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 124.0,
+          "mage": 96.0,
+          "ranger": 77.5
+        },
+        "carried_hp": {
+          "knight": 72.0,
+          "mage": 90.3,
+          "ranger": 74.8
+        },
+        "loss_pct": 47.865546218487395,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 4,
+          "bolt_damage": 59.4,
+          "cycles_sha256": "c15145dc4a5af445206dd0423d17b1cc0216d647b05e0107aa5ec353017d26de",
+          "pressure_contacts_sha256": "b42aee8a4e2964409fc434d2ce584a7bd9fbab3824bd5d6344cc609dd7ec93eb"
+        }
+      },
+      "raw_sha256": {
+        "probe": "c49190826d1523620689be3941a23d1ee4b202bab8eef5a3cc43e7326fae3e42",
+        "guarded_level_support": "e8d6f55c5812f76b64bd5b9045afdc555f55742ba1f41d7023660df4bcbdab38",
+        "guarded_level_support-resumed": "dac48d55490f567b017aa608380d97d4a089aec14c41898ec67aacd911add90e"
+      },
+      "rng_count": 42,
+      "rng_sha256": "30c6a4a6e63fa82a09bf4dfc4bf9848dd24bbfd1ec2611732c7f43fd3394289d",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29639-recruit-6",
+      "group": "independent",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 11.8000000000002,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 207.435,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 106.335,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 295.5,
+          "mage": 119.7
+        },
+        "carried_hp": {
+          "knight": 281.31,
+          "mage": 143.835
+        },
+        "loss_pct": 24.429190751445088,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 2,
+          "bolt_damage": 26.73,
+          "cycles_sha256": "39ac0d3ab030645fe9c3994bf6666799b26ed6a75251975f401b2ef31df3ae6e",
+          "pressure_contacts_sha256": "21095e62efa93625e5b8622de6f47ebf07d129298a3a4cb365a6afc47b0f0c09"
+        }
+      },
+      "raw_sha256": {
+        "probe": "87a2b4d459596ffdc933193502d0e9ce277e2a636c7db2ba854ce2bb237d7fb6",
+        "guarded_level_support": "9647c0bcf274657c1b330f8070d8661224217ee1e7df64d584ed61c48ee013b1",
+        "guarded_level_support-resumed": "77533ffd40cec16544007e8cad403b18c715cce392fa6dd2da50744dcc39e6f1"
+      },
+      "rng_count": 45,
+      "rng_sha256": "df67715b70ac6aa752f8bb3c3935efd134818823f4814937c517a34c0cbee33f",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29642-recruit-7",
+      "group": "independent",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 7.74999999999998,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 118.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 78.3,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 81.15,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 214.0,
+          "mage": 96.0,
+          "ranger": 108.0
+        },
+        "carried_hp": {
+          "knight": 171.5,
+          "mage": 96.0,
+          "ranger": 105.3
+        },
+        "loss_pct": 33.6244019138756,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "872449f205ef9564617a8b32ff90db9e0565c676d48becb6a1daa9ec7ada0c15",
+          "pressure_contacts_sha256": "22a716e02835a7c20ce757e4db8556d7adc99eb3f8618be052102e6266cbe3cc"
+        }
+      },
+      "raw_sha256": {
+        "probe": "9ea30b643071589bb02bf0d75c7f29b0e9d111dcaec616b0a32628dac1ecc364",
+        "guarded_level_support": "4e0022089032c7b9819c15f08e9b6ee8d070e04fb0fedd04f3c2936b62f3cc16",
+        "guarded_level_support-resumed": "0f659dcfe87cb9b1cbc6c3ed34b0a1720f6b6e599e40b57eabdb6dd97ae8154c"
+      },
+      "rng_count": 54,
+      "rng_sha256": "b5e07075a8ac51f41d020240ca3010bb439fcfa773b15af2b4d4a019bb6f0192",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29645-recruit-6",
+      "group": "independent",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 8.34999999999999,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 116.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 66.3,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 9.5,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 238.0,
+          "mage": 96.0,
+          "ranger": 39.2
+        },
+        "carried_hp": {
+          "knight": 175.5,
+          "mage": 90.3,
+          "ranger": 36.5
+        },
+        "loss_pct": 48.60664523043943,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 4,
+          "bolt_damage": 59.4,
+          "cycles_sha256": "23d89f962db9c65889bd6ab375a61375b32d3478bfe2a821f939c5b0bc7fa972",
+          "pressure_contacts_sha256": "b9ae6765bc8a7df68cb254629dd13c04c6ee80f17801880543d34948d686c5ab"
+        }
+      },
+      "raw_sha256": {
+        "probe": "b7632f517bb2676599458721381814a7e913379c81e8b275371aff24ebb18f6f",
+        "guarded_level_support": "09cdf34de4c6bebe1fda9c36644a1f676f6c6bf28e4a98065dd9161978111f65",
+        "guarded_level_support-resumed": "5ef0859daf366dd4086d6ea581edda6c48e00a2dcc00bd053a1def5395156657"
+      },
+      "rng_count": 53,
+      "rng_sha256": "2e215964b33e33cbedda15bfe08008674acaf617f7acbdb614bc0de7a3f307bf",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29649-recruit-6",
+      "group": "independent",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 8.06666666666665,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 77.4,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 92.7,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 95.55,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 186.4,
+          "mage": 110.4,
+          "ranger": 122.4
+        },
+        "carried_hp": {
+          "knight": 136.0,
+          "mage": 110.4,
+          "ranger": 122.4
+        },
+        "loss_pct": 36.629293893129784,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "e18e66a6036e24d39d6e5e31f040078802b892ccb4524b35f9338e3bf7899947",
+          "pressure_contacts_sha256": "6af7216661609caaacefeeccde9cfb764882bef12b27664a425d1edb6f3ed62e"
+        }
+      },
+      "raw_sha256": {
+        "probe": "62c26a71cc7960ece34ffb373c7564a0e42be0cb621a9ee51b4d5df715de074a",
+        "guarded_level_support": "1fded94c7a588a557dacd0ef6869b5d84c7cec4f52704554e3e10d0c60514220",
+        "guarded_level_support-resumed": "2412f76944c1bc7bdf5c7e4e8d6d6686299fb692df1e58e9cdc44c79c724026f"
+      },
+      "rng_count": 52,
+      "rng_sha256": "aea5e8bc68489ae49835266ff205758290dbd4e984859a85f48d909c5f652ec3",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29652-recruit-7",
+      "group": "independent",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 8.4,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 176.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 78.3,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 40.65,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 298.0,
+          "mage": 55.5,
+          "ranger": 108.0
+        },
+        "carried_hp": {
+          "knight": 250.5,
+          "mage": 64.65,
+          "ranger": 105.3
+        },
+        "loss_pct": 36.08884073672806,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "997b1e41765d84dc988ea20d9de4c1052c0f2f2bbb60f7370f72ad61b671b138",
+          "pressure_contacts_sha256": "66ed6b288e863278173e18f8a00e5a7b2f7af7f158f91daa8ceed0121a5270a4"
+        }
+      },
+      "raw_sha256": {
+        "probe": "21d6f056c8f85dbfb12ba0073db877e9f02262ac0d96605f351a1fa3fac7470a",
+        "guarded_level_support": "5b97ffb4466ec61009af119dd0dba624f7a6a9af73e2bc825e651e5c6febe520",
+        "guarded_level_support-resumed": "407dd385a9b7422797822d7534f496e458209492e142e7ae930df8397a872f05"
+      },
+      "rng_count": 54,
+      "rng_sha256": "1fccacc878b9144b186e3e66d82c0f0d62c7d4101fa42531b6a306bfa4f48d7c",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29660-recruit-7",
+      "group": "independent",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 8.78333333333335,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 115.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 60.3,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 63.15,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 250.0,
+          "mage": 78.0,
+          "ranger": 90.0
+        },
+        "carried_hp": {
+          "knight": 185.0,
+          "mage": 78.0,
+          "ranger": 82.8
+        },
+        "loss_pct": 42.95454545454545,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "2a6e4f6657eb28939c27ad9b7647a9bddd8b59e0affd2123926da0d36f631c81",
+          "pressure_contacts_sha256": "eb18561d598881f48f3d9066181c4683dcc540b1a8b75188c22f6eba34bbd4c3"
+        }
+      },
+      "raw_sha256": {
+        "probe": "0382649585f9630ed4cefaf81d503a76f9355b25a3ff771c55972d35fd1bad1e",
+        "guarded_level_support": "5326b584feaf1233ee2dea1b81cb41d459d93710c64a3c1223eabe512d1a9e6c",
+        "guarded_level_support-resumed": "863ea9aa7089965427f8353b274cff1c7a81063ae248fcd60fa47dacdb2b4ced"
+      },
+      "rng_count": 52,
+      "rng_sha256": "7e13ac526e9c80b7814a9e2ca79f20edb9fc49b7e4f19bfb7c8e176477ae196f",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29706-recruit-7",
+      "group": "holdout69g",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 11.6500000000002,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 8.15,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 63.15,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 75.15,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 106.0,
+          "mage": 78.0,
+          "ranger": 90.0
+        },
+        "carried_hp": {
+          "knight": 34.65,
+          "mage": 78.0,
+          "ranger": 90.0
+        },
+        "loss_pct": 46.55109489051094,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "f088ce1e7315cafb46c5da0a35ea56f6b912618d60ec46cdf71abd3348353699",
+          "pressure_contacts_sha256": "c51eda4946a992744587a69a97b29fca2cae69097936a587ca2c8537350299df"
+        }
+      },
+      "raw_sha256": {
+        "probe": "dc65108f88ab00be237432fa1cef240cfb4849574c5708f880ffd228439bc543",
+        "guarded_level_support": "4f597e247ed22cd5aee2f4b4ce0d69414946b8c94d1f03df87af3f24ba70f57b",
+        "guarded_level_support-resumed": "6279242dc7899d2acd08d0252a0f57af0d700d2f75f8ab0d8dde4ce9c30f15ca"
+      },
+      "rng_count": 43,
+      "rng_sha256": "59fa4426b33a8b5ffcf28965d7ad196f9a009ae324fc8191d043c78c69af1b7d",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29711-recruit-6",
+      "group": "holdout69g",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 11.8000000000002,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 42.4,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 80.7,
+            "role": "mage"
+          },
+          {
+            "alive": true,
+            "hp": 67.86,
+            "role": "ranger"
+          }
+        ],
+        "start_hp": {
+          "knight": 138.4,
+          "mage": 110.4,
+          "ranger": 97.56
+        },
+        "carried_hp": {
+          "knight": 77.0,
+          "mage": 108.3,
+          "ranger": 98.46
+        },
+        "loss_pct": 44.866612772837506,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 4,
+          "bolt_damage": 59.4,
+          "cycles_sha256": "838113410ddcd8b628d0d743bd74fda8109155595f5106f0ad45676b3e3bd138",
+          "pressure_contacts_sha256": "b7c7d98b6301a44e3ae865ff0464f79efe783cdf2a4649118fc0f8010a2c365b"
+        }
+      },
+      "raw_sha256": {
+        "probe": "91569c76bdce1c23b690f068e159e6757e19c9c6426c8d887bd384726921d2dd",
+        "guarded_level_support": "86c66ea4ae71963ade05c1adfe12ce4482f1b18f48d1c78d99c26a51009f810a",
+        "guarded_level_support-resumed": "5bca1d946a75ed8b105d05656242afefcbafe773f1e5807d1ac71028b162fe4b"
+      },
+      "rng_count": 52,
+      "rng_sha256": "15d314ed617085dbf3ea55b36037110ec9077805f16e228bb33e05bcbefb65a8",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29713-recruit-6",
+      "group": "holdout69g",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 8.43333333333333,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 103.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 74.61,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 81.15,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 238.0,
+          "mage": 96.0,
+          "ranger": 104.31
+        },
+        "carried_hp": {
+          "knight": 174.5,
+          "mage": 96.0,
+          "ranger": 101.61
+        },
+        "loss_pct": 40.96415778786704,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "26de80c968c4ab86b4ae56df0ced31f5c7e22d9079f5a5d382bcdb6ae4c4b542",
+          "pressure_contacts_sha256": "290b5dce99fe7790cefbc1124f2118dac07d90550ccd6d0f04ef4c9f6f242460"
+        }
+      },
+      "raw_sha256": {
+        "probe": "6db10ac2a1e057b179eae681186f503842a24498f3ada0c0aa4d26760795af18",
+        "guarded_level_support": "f67ddf348e7cb19b9bbc331058ee0fee662f4c9dee3fcb1854fefc646ac7a7fc",
+        "guarded_level_support-resumed": "95b90c7e05585e83e2bd5ce79864155a3c276573b141b79441e5cb0081c90be7"
+      },
+      "rng_count": 52,
+      "rng_sha256": "6b3870b8e843ca16628f3fa7402044e2449b2e29723db7585f4df558691a49b5",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29714-recruit-7",
+      "group": "holdout69g",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 8.16666666666665,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 64.4,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 74.7,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 77.55,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 186.4,
+          "mage": 92.4,
+          "ranger": 104.4
+        },
+        "carried_hp": {
+          "knight": 118.5,
+          "mage": 92.4,
+          "ranger": 100.8
+        },
+        "loss_pct": 43.46294363256786,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "ad58a45f0254b217cb36084bdd95831499e5cd746b28d352a0878f4776ac13fb",
+          "pressure_contacts_sha256": "26dc462248aa6d3912ac4d0776a76f0732742be13103687a6904b4a910eeefa8"
+        }
+      },
+      "raw_sha256": {
+        "probe": "8c6925e5cb713cbcba482489da8afeea7fb9e966ee9eaac33e04eef7be8ef762",
+        "guarded_level_support": "b4cd41997576415482a604b377373a5187d68d58ae778cc57ba80f70cc0a1713",
+        "guarded_level_support-resumed": "c1d83a14a4ec8b596737e0d717a70453c558aa82c5ebad31099361f53f6dbc2c"
+      },
+      "rng_count": 52,
+      "rng_sha256": "db018872f13767a1b9f4df76e3a6ce52cef059040276e0a03ae1030d6cefc186",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29716-recruit-7",
+      "group": "holdout69g",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 7.96666666666664,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 118.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 78.3,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 70.15,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 214.0,
+          "mage": 85.0,
+          "ranger": 108.0
+        },
+        "carried_hp": {
+          "knight": 171.5,
+          "mage": 94.15,
+          "ranger": 105.3
+        },
+        "loss_pct": 34.533169533169534,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "412d17ad157927190935990481e743928822e5cb58673eb45be222669b89f2a6",
+          "pressure_contacts_sha256": "15061af6c515c675dbfe880e22173b296a9cf4e5e4a5e7ab378590145c01b962"
+        }
+      },
+      "raw_sha256": {
+        "probe": "e7b3e2c61d36ee12841467474f8b1ec9ab66cec719dae9c0f17dad9852b015ec",
+        "guarded_level_support": "8f3f85114cf9518d9bbe0939bce17df244d594d013ca503922487b4e1c80a761",
+        "guarded_level_support-resumed": "e41cc566bbcfe319d49cc0d4549da6e5ce3a322d776018e6816414f3512164c2"
+      },
+      "rng_count": 53,
+      "rng_sha256": "59e8bb1768684cacd46a230bd5573d1affe28d9f792883be068030867aab0070",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29718-recruit-7",
+      "group": "holdout69g",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 7.51666666666665,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 28.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 105.3225,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 93.3225,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 138.4,
+          "mage": 110.4,
+          "ranger": 122.4
+        },
+        "carried_hp": {
+          "knight": 62.6,
+          "mage": 110.4,
+          "ranger": 122.4
+        },
+        "loss_pct": 38.94261853448276,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 1,
+          "cancellations": 1,
+          "contacts": 2,
+          "bolt_damage": 34.155,
+          "cycles_sha256": "8df9c40cad68edde23b69abd6bd61d79180b8bd6f0633cfc2104ef85f9d68a41",
+          "pressure_contacts_sha256": "0ec847475f49ed9db808e5e786b41735a6317040adfb300ae01bdf85f201611f"
+        }
+      },
+      "raw_sha256": {
+        "probe": "1b429864c75960d6bbb0edbd1ff0c02df37bdd8c4e7a067a69a91ab2258cf6bc",
+        "guarded_level_support": "f41db5b037085d69173749fac04c6a177af8f512d58c5121ff64fd582cbd922d",
+        "guarded_level_support-resumed": "2889e181f5f01d52f7615be44e8effe0ea54c8da63da67228160eb13fe4bc1d4"
+      },
+      "rng_count": 51,
+      "rng_sha256": "b9cee692e92247b3bf1a57536db41dab7e0a715956f6d71bb5751d36528c7c4b",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29720-recruit-7",
+      "group": "holdout69g",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 12.0000000000002,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 138.3,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 70.17,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 213.0,
+          "mage": 96.9
+        },
+        "carried_hp": {
+          "knight": 204.675,
+          "mage": 100.17
+        },
+        "loss_pct": 32.729912875120995,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 2,
+          "bolt_damage": 26.73,
+          "cycles_sha256": "dae61cae7c8c42983b48008919821079fee37ed484b99e3120ab234548772a20",
+          "pressure_contacts_sha256": "4e3741bb86edfb09e08a948b7cf2e340adccdddc5502e2a7eb8e98db3fcea506"
+        }
+      },
+      "raw_sha256": {
+        "probe": "936b7fb6a09c2b29c0e863b4a1f14708202fab94bf3c2209f45277cb28f7aab0",
+        "guarded_level_support": "664d8e43c97d3128c9c0000df1a093c46067f4db15aeee86c3811ef8e9c00b32",
+        "guarded_level_support-resumed": "24634825bc4c0e49b44fa396f20bce9cd6469bf614a716feadafbe40501d4c6e"
+      },
+      "rng_count": 45,
+      "rng_sha256": "1ae8033a8bca53167b835f0635e36c3ca27a1bc2b52effdc5d3290babafed813",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29722-recruit-7",
+      "group": "holdout69g",
+      "branch": "healthy_guard",
+      "wounded": true,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 11.9500000000002,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 177.435,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 40.635,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 265.5,
+          "mage": 54.0
+        },
+        "carried_hp": {
+          "knight": 243.81,
+          "mage": 70.635
+        },
+        "loss_pct": 31.746478873239436,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 2,
+          "bolt_damage": 26.73,
+          "cycles_sha256": "286664c436add011259a66f0031cff62a3b52c409e58b0b8cc8075e741529d9e",
+          "pressure_contacts_sha256": "c13ed7d35643306113c05465961eafad8ecabadd68888d25d89baace903ed469"
+        }
+      },
+      "raw_sha256": {
+        "probe": "a47e2a5c56d0c03254aa06ff7d490b6f9aec3dcc21a4ce56b2a7facb634ec035",
+        "guarded_level_support": "bce3628045a89fb4ff9e5fa4898b34a928eda8b5ed15ec6fed23d0c0c50b2e1a",
+        "guarded_level_support-resumed": "536f57321a3b52e0eed56784fab7f25ab4e8e1d448572865b056ab0fe5051456"
+      },
+      "rng_count": 54,
+      "rng_sha256": "0ee423630ee6f177f16909f86e85f6856267fb825575c4122148b72ee1fd56e0",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29734-recruit-7",
+      "group": "holdout69g",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 8.48333333333333,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 94.75,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 73.845,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 72.8225,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 250.0,
+          "mage": 89.9,
+          "ranger": 108.0
+        },
+        "carried_hp": {
+          "knight": 157.25,
+          "mage": 96.0,
+          "ranger": 100.845
+        },
+        "loss_pct": 46.10013395847287,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 51.2325,
+          "cycles_sha256": "32dd960441eff07f50e6dd982f870ab59c4e1ee7a63a8ecfc449317fc26fc0d6",
+          "pressure_contacts_sha256": "183482a252d82ef4fb49f866e160ae0abd446c2d48af648ecafd0b2f58fc556d"
+        }
+      },
+      "raw_sha256": {
+        "probe": "5fa141c697e3b618b5680d9f5fc4be53ed03c953d45ecd75dec05d6200856bb1",
+        "guarded_level_support": "6ba00a8f17e47a2b9dd0cbc3dc52d50f20f41e58e59d012563b7f1e79b688ea0",
+        "guarded_level_support-resumed": "2c95553c416751b524834db505efcc7bfc0858d734ca2a6b3583ac7c4aa101fb"
+      },
+      "rng_count": 54,
+      "rng_sha256": "77125d9999d32130fb5af32e365ba90eb5022d00378139bbb281cd32211c305a",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29738-recruit-7",
+      "group": "holdout69g",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 11.8666666666668,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 91.935,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 118.635,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 180.0,
+          "mage": 132.0
+        },
+        "carried_hp": {
+          "knight": 136.935,
+          "mage": 132.0
+        },
+        "loss_pct": 32.50961538461539,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 2,
+          "cancellations": 1,
+          "contacts": 2,
+          "bolt_damage": 26.73,
+          "cycles_sha256": "5ab75a140da2b7cf9912fcad8e231c24eb4d105c45b47ed52f78acd7fb6db816",
+          "pressure_contacts_sha256": "e791ac046157f7f67005aee9a40d83cf97f334f4ae3f620b2910add3862b1613"
+        }
+      },
+      "raw_sha256": {
+        "probe": "7b4858bab9b26598f8b7aeafc47b965b88cf009474ae97f00983ec11caf65204",
+        "guarded_level_support": "9c13a19f8e7709597ab988e017134d3a78b5089244a9672c0c653861abac3a76",
+        "guarded_level_support-resumed": "b96a537f1b4be503d66dcfc761b14b7edf3154931b60c5c2e7d486d1f2577019"
+      },
+      "rng_count": 37,
+      "rng_sha256": "eb4245d2687739eb3545bf5423b6cd9b66f52feb33f958166d770e105190e113",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29739-recruit-6",
+      "group": "holdout69g",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 8.55,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 108.8,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 71.1,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 65.55,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 230.8,
+          "mage": 80.4,
+          "ranger": 100.8
+        },
+        "carried_hp": {
+          "knight": 166.5,
+          "mage": 87.75,
+          "ranger": 96.3
+        },
+        "loss_pct": 40.4247572815534,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "f7c5df204a87208aa83a9c242b8dac2d0212fd342924e293f9b099c48ae0529e",
+          "pressure_contacts_sha256": "63c9ec37f90e5b97a1bcb48267a244aab00cbe6c8428cc8e27ce23f3196ef043"
+        }
+      },
+      "raw_sha256": {
+        "probe": "1fd820c3a0f5085676f1f4d8e244ddc7c2b3c9defcb41aeb52caf3fb220ae178",
+        "guarded_level_support": "b28743914db94948f1be22039a389d016a5e5ca8f1af3beb53ca5604a97939bc",
+        "guarded_level_support-resumed": "8f247ca155ea3ebbd2fda77b7e991e2f0a0bec3ced60c7d0fb1466af82640e46"
+      },
+      "rng_count": 52,
+      "rng_sha256": "1b01bccc932a6a3944489332b59fceb258714d65b312a46e917055fece272375",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29743-recruit-6",
+      "group": "holdout69g",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 7.69999999999998,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 28.0,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 78.3,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 81.15,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 124.0,
+          "mage": 96.0,
+          "ranger": 108.0
+        },
+        "carried_hp": {
+          "knight": 59.0,
+          "mage": 96.0,
+          "ranger": 105.3
+        },
+        "loss_pct": 42.85060975609757,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 2,
+          "cancellations": 0,
+          "contacts": 3,
+          "bolt_damage": 44.55,
+          "cycles_sha256": "d6b2000556297ec129a8eddca5d0abb39f7f0bd8863d61f660d4db856369660c",
+          "pressure_contacts_sha256": "22a716e02835a7c20ce757e4db8556d7adc99eb3f8618be052102e6266cbe3cc"
+        }
+      },
+      "raw_sha256": {
+        "probe": "3644bd4425bd6cdaed6608edec4f0f6806895f9219d851ebfe0e3aab817328e6",
+        "guarded_level_support": "76b99642d753494fd93efb00cdcfcff00880e942843d3729139412952a767985",
+        "guarded_level_support-resumed": "0c3a6fd190e85f52884ee15080b440a5e8fb9de36bf454ad0c8db447f747efee"
+      },
+      "rng_count": 40,
+      "rng_sha256": "feba154f83b61966f92b229ae501c52b7161a2fd2cadc47e7d67df7393abf4c6",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29756-recruit-7",
+      "group": "holdout69g",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 0,
+      "actual": {
+        "won": true,
+        "seconds": 7.44999999999998,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 54.4,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 107.55,
+            "role": "ranger"
+          },
+          {
+            "alive": true,
+            "hp": 87.15,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 150.4,
+          "mage": 102.0,
+          "ranger": 122.4
+        },
+        "carried_hp": {
+          "knight": 104.0,
+          "mage": 110.4,
+          "ranger": 122.4
+        },
+        "loss_pct": 33.53788687299894,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 2,
+          "resolves": 1,
+          "cancellations": 1,
+          "contacts": 2,
+          "bolt_damage": 29.7,
+          "cycles_sha256": "4dacc455e9908b7a19d5b3e729c0331b08d66b273b24c793374d646313565ad3",
+          "pressure_contacts_sha256": "80b2b3f1dcadefb41a050e4345cbe3a3fde9fce342940fe7697ac32ca217127e"
+        }
+      },
+      "raw_sha256": {
+        "probe": "a99027286311e9663ab37bcad47cc6df17a8effdb5b3649e1c0cb4aef4b30193",
+        "guarded_level_support": "5d0d0ed6a4b61842a2ae56f92808e11b01430e4b6312bc0ff6192b8d1dc5060d",
+        "guarded_level_support-resumed": "feb87c0e06e7437ec54388f4a5572d7f472416abd9668fe19ca6fb6ef1c560aa"
+      },
+      "rng_count": 55,
+      "rng_sha256": "f38b1b89b3ccaf33e6b5fa3acdbf26fb7e81db43addb02f5b31191ebd80d16c7",
+      "reserve": null,
+      "policy_fallback": false
+    },
+    {
+      "case": "knight-29759-recruit-6",
+      "group": "holdout69g",
+      "branch": "healthy_guard",
+      "wounded": false,
+      "formation": 1,
+      "actual": {
+        "won": true,
+        "seconds": 12.6000000000002,
+        "actors": [
+          {
+            "alive": true,
+            "hp": 73.34025,
+            "role": "knight"
+          },
+          {
+            "alive": true,
+            "hp": 91.89075,
+            "role": "mage"
+          }
+        ],
+        "start_hp": {
+          "knight": 186.0,
+          "mage": 138.0
+        },
+        "carried_hp": {
+          "knight": 134.84025,
+          "mage": 126.39075
+        },
+        "loss_pct": 49.00277777777778,
+        "human_downs": 0,
+        "bolt": {
+          "factor": 135,
+          "warnings": 3,
+          "resolves": 3,
+          "cancellations": 0,
+          "contacts": 4,
+          "bolt_damage": 61.479,
+          "cycles_sha256": "93b3717c825521f6caf143d28bd16c50a0297f57618abadd29cabd85fbeb50e7",
+          "pressure_contacts_sha256": "79066cfa2b931b9a979afcf879230a6876d17d35a8eab0ecf062a3a4455eff5a"
+        }
+      },
+      "raw_sha256": {
+        "probe": "805ca6a043c20f14040847616e441d936a0da7112b829bbbd4c0dddb921f4711",
+        "guarded_level_support": "86205cdfe80bece85f50b62fe9d5505520a2feaa495a3ecda36875b92bfbf423",
+        "guarded_level_support-resumed": "88b5e2bd28322b8285fec25f59f408708ea85728c54aa461bc351c8d0a36c318"
+      },
+      "rng_count": 37,
+      "rng_sha256": "9ad0138d7d993a9dd60863a7562f114841acf47a79b2a2c49b078200029ad204",
+      "reserve": null,
+      "policy_fallback": false
+    }
+  ],
+  "errors": [],
+  "risks": [
+    {
+      "case": "mage-29228-baseline-7",
+      "baseline": "guarded",
+      "new_downs": [
+        "mage"
+      ],
+      "win": true
+    },
+    {
+      "case": "mage-29228-baseline-7",
+      "baseline": "guarded_front4",
+      "new_downs": [
+        "mage"
+      ],
+      "win": true
+    },
+    {
+      "case": "mage-29228-baseline-7",
+      "baseline": "guarded_depth40",
+      "new_downs": [
+        "mage"
+      ],
+      "win": true
+    },
+    {
+      "case": "mage-29228-baseline-7",
+      "baseline": "guarded_finish",
+      "new_downs": [
+        "mage"
+      ],
+      "win": true
+    }
+  ],
+  "nonfatal": [
+    {
+      "case": "knight-29201-recruit-6",
+      "baseline": "default",
+      "delta_pp": 14.071
+    },
+    {
+      "case": "knight-29210-baseline-6",
+      "baseline": "default",
+      "delta_pp": 10.679
+    },
+    {
+      "case": "knight-29210-baseline-6",
+      "baseline": "spread",
+      "delta_pp": 10.679
+    },
+    {
+      "case": "knight-29210-baseline-6",
+      "baseline": "guarded_front4",
+      "delta_pp": 10.679
+    },
+    {
+      "case": "mage-29228-baseline-7",
+      "baseline": "guarded_front4",
+      "delta_pp": 6.782
+    },
+    {
+      "case": "mage-29236-baseline-7",
+      "baseline": "spread",
+      "delta_pp": 20.448
+    },
+    {
+      "case": "knight-29433-recruit-6",
+      "baseline": "default",
+      "delta_pp": 8.741
+    },
+    {
+      "case": "knight-29525-recruit-6",
+      "baseline": "guarded_depth40",
+      "delta_pp": 16.55
+    },
+    {
+      "case": "knight-29525-recruit-6",
+      "baseline": "guarded_finish",
+      "delta_pp": 16.55
+    },
+    {
+      "case": "knight-29550-recruit-7",
+      "baseline": "default",
+      "delta_pp": 6.668
+    },
+    {
+      "case": "knight-29559-recruit-6",
+      "baseline": "guarded_front4",
+      "delta_pp": 7.865
+    },
+    {
+      "case": "knight-29626-recruit-7",
+      "baseline": "default",
+      "delta_pp": 7.337
+    },
+    {
+      "case": "knight-29629-recruit-6",
+      "baseline": "guarded_depth40",
+      "delta_pp": 14.353
+    },
+    {
+      "case": "knight-29629-recruit-6",
+      "baseline": "guarded_finish",
+      "delta_pp": 14.353
+    },
+    {
+      "case": "knight-29645-recruit-6",
+      "baseline": "default",
+      "delta_pp": 9.472
+    },
+    {
+      "case": "knight-29706-recruit-7",
+      "baseline": "guarded_front4",
+      "delta_pp": 7.865
+    },
+    {
+      "case": "knight-29743-recruit-6",
+      "baseline": "default",
+      "delta_pp": 7.927
+    }
+  ],
+  "checks": 14141,
+  "scope": "historical receipt screening only; no independent battles or promotion"
+}

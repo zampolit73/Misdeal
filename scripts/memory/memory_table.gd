@@ -2,6 +2,16 @@ extends Control
 const PROFILE := preload("res://scripts/memory/memory_profile.gd")
 const VIEWER := preload("res://scripts/memory/memory_viewer.gd")
 const NAVIGATION := preload("res://scripts/table/table_navigation_v5.gd")
+const GLINT_PATH := "res://assets/story/a1v2/approved_vitrazh_memory.png"
+# The same fixed glint is drawn twice on each Table; keep the immutable imported
+# texture across roundtrips instead of recompiling/decompressing it every deal.
+static var _glint: Texture2D
+
+static func glint_texture() -> Texture2D:
+	if _glint == null:
+		_glint = load(GLINT_PATH) as Texture2D
+	return _glint
+
 var viewer: Control
 var button: Button
 var _glass: TextureRect
@@ -32,7 +42,7 @@ func _ready() -> void:
 		strip.position = Vector2(0 if x == 310 else -236,-50)
 		strip.size = Vector2(250,312.4)
 		strip.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		strip.texture = load("res://assets/story/a1v2/approved_vitrazh_memory.png") as Texture2D
+		strip.texture = glint_texture()
 		var strength: float = 0.08 + 0.22*_profile.unlocked.size()/24.0
 		strip.modulate = Color(0.3,0.3,0.3,strength)
 		strip.mouse_filter = Control.MOUSE_FILTER_IGNORE

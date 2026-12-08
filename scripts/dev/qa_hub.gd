@@ -254,18 +254,22 @@ func _show_group(group: String) -> void:
 		child.queue_free()
 	_visible_indices.clear()
 	var query:=_search.text.strip_edges().to_lower()
+	# A complete stable route ID selects that route, not references to it in other descriptions.
+	var exact_id: bool=not query.is_empty() and _entries.any(func(entry: Dictionary): return str(entry.id).to_lower()==query)
 	for index in range(_entries.size()):
 		var entry: Dictionary=_entries[index]
 		if _active_act!="ВСЕ АКТЫ" and entry.act != {"АКТ I":"I","АКТ II":"II","ОБЩЕЕ":"common"}[_active_act]: continue
 		if group=="ВСЁ" and entry.group=="АРХИВ": continue
 		if group!="ВСЁ" and entry.group!=group: continue
-		var haystack: String=(str(entry.title)+" "+str(entry.group)+" "+str(entry.scene)+" "+str(entry.get("search",""))+" "+str(entry.desc)).to_lower()
-		if not query.is_empty() and not haystack.contains(query): continue
+		var haystack: String=(str(entry.id)+" "+str(entry.get("card_id",""))+" "+str(entry.title)+" "+str(entry.group)+" "+str(entry.scene)+" "+str(entry.get("search",""))+" "+str(entry.desc)).to_lower()
+		if exact_id:
+			if str(entry.id).to_lower()!=query: continue
+		elif not query.is_empty() and not haystack.contains(query): continue
 		_visible_indices.append(index)
 		var button:=Button.new()
 		button.name="Scene"+str(index)
 		button.text=("[%s]  " % ("I" if entry.act=="I" else "II" if entry.act=="II" else "•"))+str(entry.title)
-		button.tooltip_text=str(entry.get("card_id",entry.scene))
+		button.tooltip_text=str(entry.id)+"\n"+str(entry.get("card_id",entry.scene))
 		button.alignment=HORIZONTAL_ALIGNMENT_LEFT
 		button.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 		button.custom_minimum_size=Vector2(444,38)
@@ -320,7 +324,7 @@ func _select(index: int) -> void:
 	_apply_fixed_controls(_entries[index] if index>=0 else {})
 	if index<0:
 		_detail_title.text="Ничего не найдено"
-		_detail_description.text="Измените запрос или раздел. Поиск работает также по ID карты и имени файла."
+		_detail_description.text="Измените запрос или раздел. Поиск работает также по ID маршрута, карты и имени файла."
 		_detail_path.text=""
 		_variant.hide()
 		_variant_label.hide()
@@ -346,7 +350,7 @@ func _select(index: int) -> void:
 	_variant_label.visible=_variant.visible
 	_detail_title.text=entry.title
 	_detail_description.text=entry.desc
-	_detail_path.text=str(entry.get("card_id",entry.get("road_id","")))+"  "+str(entry.scene)
+	_detail_path.text=str(entry.id)+"\n"+str(entry.get("card_id",entry.get("road_id","")))+"  "+str(entry.scene)
 	_status.text=session.error_message
 	_launch.disabled=not ResourceLoader.exists(entry.scene,"PackedScene") or not session.available
 	for button in _list.get_children():

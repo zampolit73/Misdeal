@@ -1,0 +1,3075 @@
+[
+  {
+    "case": "knight-29801-recruit-6",
+    "status": "no_offer",
+    "target": null,
+    "formation": null,
+    "branch": "none",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [],
+    "selected": false,
+    "sha256": "f55027551f80e70819192bcd2f06db188a936edac98bec0301e8d8f63f674f4c"
+  },
+  {
+    "case": "knight-29802-recruit-7",
+    "status": "eligible",
+    "target": "court_of_the_mute",
+    "formation": 0,
+    "branch": "healthy_guard",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 374.5,
+        "max_hp": 374.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 135.0,
+        "max_hp": 135.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "1b9d5a49497c187b71bf2a441ee97a66e8fdda3f11636b4ddc2333e331611773"
+  },
+  {
+    "case": "knight-29803-recruit-6",
+    "status": "eligible",
+    "target": "iron_wall",
+    "formation": 1,
+    "branch": "healthy_guard",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 314.5,
+        "max_hp": 314.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 135.0,
+        "max_hp": 135.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "59cca0940980c801e1fdbac2e683948bf1d03c3eaec19090a520085d2b5f51dd"
+  },
+  {
+    "case": "knight-29804-recruit-7",
+    "status": "eligible",
+    "target": "black_lantern_road",
+    "formation": 1,
+    "branch": "healthy_guard",
+    "wounded": true,
+    "wounded_rear": [
+      "ranger"
+    ],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 190.0,
+        "max_hp": 250.0,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 113.85,
+        "max_hp": 153.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "3fff7716e830f41c0fe2b3163114a92a6cd292f37313192f72cf041309e2a82a"
+  },
+  {
+    "case": "knight-29805-recruit-6",
+    "status": "eligible",
+    "target": "bone_crush",
+    "formation": 0,
+    "branch": "healthy_guard",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 328.5,
+        "max_hp": 328.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 127.2,
+        "max_hp": 138.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "mage"
+      }
+    ],
+    "selected": true,
+    "sha256": "b0d47b05ae1c80fca3e62ac8d75825224d59d711474c7ff1578350be0f8b4e34"
+  },
+  {
+    "case": "knight-29806-recruit-7",
+    "status": "eligible",
+    "target": "black_crossing",
+    "formation": 1,
+    "branch": "spacing",
+    "wounded": true,
+    "wounded_rear": [
+      "ranger"
+    ],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 172.0,
+        "max_hp": 329.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 81.81,
+        "max_hp": 135.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "1aa75126bc5f8ba509c0a5fab7c77c9fb2a4ecb2b3c80229aeb97b061273d84e"
+  },
+  {
+    "case": "knight-29807-recruit-6",
+    "status": "eligible",
+    "target": "iron_wall",
+    "formation": 0,
+    "branch": "healthy_guard",
+    "wounded": true,
+    "wounded_rear": [
+      "ranger"
+    ],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 247.0,
+        "max_hp": 247.0,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 39.825,
+        "max_hp": 112.5,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "d76950ff873be60288272980363bbc6840b215b59131841411152360efec0f70"
+  },
+  {
+    "case": "knight-29808-recruit-7",
+    "status": "eligible",
+    "target": "threadbare_theatre",
+    "formation": 0,
+    "branch": "healthy_guard",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 178.0,
+        "max_hp": 178.0,
+        "overlap": false,
+        "point": [
+          185.0,
+          334.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 66.0,
+        "max_hp": 66.0,
+        "overlap": false,
+        "point": [
+          335.0,
+          365.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 72.0,
+        "max_hp": 72.0,
+        "overlap": false,
+        "point": [
+          490.0,
+          397.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "mage"
+      }
+    ],
+    "selected": true,
+    "sha256": "6622c943f1b6f2e824184240e5862c88852185fff68416089be8b5cf30ac8569"
+  },
+  {
+    "case": "knight-29809-recruit-6",
+    "status": "no_offer",
+    "target": null,
+    "formation": null,
+    "branch": "none",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [],
+    "selected": false,
+    "sha256": "9eae3bdd4ca82f4b83d45b66cae5e95a623b3605d8b0ecb229ec6ad50809aa8e"
+  },
+  {
+    "case": "knight-29810-recruit-7",
+    "status": "eligible",
+    "target": "gallows_volley",
+    "formation": 0,
+    "branch": "healthy_guard",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 167.5,
+        "max_hp": 167.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 112.95,
+        "max_hp": 130.5,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "14d58dd003097017341e4d9c5842f6a39e0d91773db41b23f6d46b853724834b"
+  },
+  {
+    "case": "knight-29811-recruit-6",
+    "status": "eligible",
+    "target": "funeral_procession",
+    "formation": 0,
+    "branch": "healthy_guard",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 136.0,
+        "max_hp": 136.0,
+        "overlap": false,
+        "point": [
+          185.0,
+          334.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 90.855,
+        "max_hp": 108.0,
+        "overlap": false,
+        "point": [
+          335.0,
+          365.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 96.0,
+        "max_hp": 96.0,
+        "overlap": false,
+        "point": [
+          490.0,
+          397.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "mage"
+      }
+    ],
+    "selected": true,
+    "sha256": "3388500540d9f9f2083719b24a3758a8912615336ca753af09441cecc48c2d89"
+  },
+  {
+    "case": "knight-29812-recruit-7",
+    "status": "eligible",
+    "target": "bone_crush",
+    "formation": 0,
+    "branch": "healthy_guard",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 228.8,
+        "max_hp": 244.0,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 147.0,
+        "max_hp": 147.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "285cd50d742e520d34a9ab2748381a9ea1d2f0e26dba7c92176fe2c219db5fb7"
+  },
+  {
+    "case": "knight-29813-recruit-6",
+    "status": "eligible",
+    "target": "grave_bell",
+    "formation": 0,
+    "branch": "spacing",
+    "wounded": true,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 186.0,
+        "max_hp": 283.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 138.0,
+        "max_hp": 138.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "mage"
+      }
+    ],
+    "selected": false,
+    "sha256": "143b9795c5838efd351e9c08af2bc13fc2b2a03c5ca4cbb6c41ef9f312db48ef"
+  },
+  {
+    "case": "knight-29814-recruit-7",
+    "status": "eligible",
+    "target": "iron_wall",
+    "formation": 1,
+    "branch": "spacing",
+    "wounded": true,
+    "wounded_rear": [
+      "ranger"
+    ],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 160.0,
+        "max_hp": 238.0,
+        "overlap": false,
+        "point": [
+          185.0,
+          334.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 96.0,
+        "max_hp": 96.0,
+        "overlap": false,
+        "point": [
+          335.0,
+          365.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "mage"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 48.6,
+        "max_hp": 108.0,
+        "overlap": false,
+        "point": [
+          490.0,
+          397.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "5bbd3057f6c8ad6221d286329ab1b1a86c4b58f4c66fd8cf9222f5c3c5ba88f5"
+  },
+  {
+    "case": "knight-29815-recruit-6",
+    "status": "no_offer",
+    "target": null,
+    "formation": null,
+    "branch": "none",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [],
+    "selected": false,
+    "sha256": "5d02e4af6065cbef2f49a1d24a3371f3d4fd970608d08b54ad78b5e89ee57a2e"
+  },
+  {
+    "case": "knight-29816-recruit-7",
+    "status": "eligible",
+    "target": "funeral_procession",
+    "formation": 1,
+    "branch": "healthy_guard",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 172.0,
+        "max_hp": 172.0,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 135.0,
+        "max_hp": 135.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "33baf6da568e0302e5cb8044925366741ee70a1252e6d1e02d8a7405933ad1b0"
+  },
+  {
+    "case": "knight-29817-recruit-6",
+    "status": "eligible",
+    "target": "black_lantern_road",
+    "formation": 1,
+    "branch": "healthy_guard",
+    "wounded": true,
+    "wounded_rear": [
+      "ranger"
+    ],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 269.5,
+        "max_hp": 269.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 58.005,
+        "max_hp": 135.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "0e83496a12961f885a0b8d56d3562252dcc7d882f856a1e5cc5a360f51544dbf"
+  },
+  {
+    "case": "knight-29818-recruit-7",
+    "status": "eligible",
+    "target": "threadbare_theatre",
+    "formation": 1,
+    "branch": "spacing",
+    "wounded": true,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 172.0,
+        "max_hp": 269.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 135.0,
+        "max_hp": 135.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "1b10365918cbfd881440172ae7c9b415a765d7743d92339b84bf01da9ac9792d"
+  },
+  {
+    "case": "knight-29819-recruit-6",
+    "status": "eligible",
+    "target": "grave_bell",
+    "formation": 0,
+    "branch": "spacing",
+    "wounded": true,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 172.0,
+        "max_hp": 269.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 135.0,
+        "max_hp": 135.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "201694e4dcdccc0dea0434ed4e26304968e7418ea902981d1313a021480c82b3"
+  },
+  {
+    "case": "knight-29820-recruit-7",
+    "status": "eligible",
+    "target": "black_lantern_road",
+    "formation": 1,
+    "branch": "spacing",
+    "wounded": true,
+    "wounded_rear": [
+      "ranger"
+    ],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 172.0,
+        "max_hp": 256.0,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 105.75,
+        "max_hp": 159.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "7ebf876276cb64891eb42c1b1d4f1d6f8e4a787965855409e120825aee983484"
+  },
+  {
+    "case": "knight-29821-recruit-6",
+    "status": "eligible",
+    "target": "funeral_procession",
+    "formation": 1,
+    "branch": "solo",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 477.06,
+        "max_hp": 499.4,
+        "overlap": false,
+        "point": [
+          300.0,
+          352.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      }
+    ],
+    "selected": false,
+    "sha256": "6027db6a9d83025c2f52d65fb01f929c1d93b609a987a726b89e8534029cae4d"
+  },
+  {
+    "case": "knight-29822-recruit-7",
+    "status": "eligible",
+    "target": "iron_wall",
+    "formation": 0,
+    "branch": "healthy_guard",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 220.0,
+        "max_hp": 220.0,
+        "overlap": false,
+        "point": [
+          185.0,
+          334.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 78.0,
+        "max_hp": 78.0,
+        "overlap": false,
+        "point": [
+          335.0,
+          365.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "mage"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 90.0,
+        "max_hp": 90.0,
+        "overlap": false,
+        "point": [
+          490.0,
+          397.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": true,
+    "sha256": "ae74bdcba45e817b4d185dbeb656bb59be59b4e0c7b56f56cd7ddd61204537db"
+  },
+  {
+    "case": "knight-29823-recruit-6",
+    "status": "eligible",
+    "target": "threadbare_theatre",
+    "formation": 1,
+    "branch": "healthy_guard",
+    "wounded": true,
+    "wounded_rear": [
+      "ranger"
+    ],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 216.4,
+        "max_hp": 216.4,
+        "overlap": false,
+        "point": [
+          185.0,
+          334.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 110.4,
+        "max_hp": 110.4,
+        "overlap": false,
+        "point": [
+          335.0,
+          365.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "mage"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 39.56,
+        "max_hp": 122.4,
+        "overlap": false,
+        "point": [
+          490.0,
+          397.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": true,
+    "sha256": "8a489c4c4cf87195cdc890be393443c500a5c23554c2685b209a94bffdcc776a"
+  },
+  {
+    "case": "knight-29824-recruit-7",
+    "status": "eligible",
+    "target": "defiled_laboratory",
+    "formation": 1,
+    "branch": "healthy_guard",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 238.0,
+        "max_hp": 286.0,
+        "overlap": false,
+        "point": [
+          185.0,
+          334.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 96.0,
+        "max_hp": 96.0,
+        "overlap": false,
+        "point": [
+          335.0,
+          365.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "mage"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 108.0,
+        "max_hp": 108.0,
+        "overlap": false,
+        "point": [
+          490.0,
+          397.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": true,
+    "sha256": "431b889e862964d86862505a762d52592a5ed691a8368224e46b2f4bed7dcab3"
+  },
+  {
+    "case": "knight-29825-recruit-6",
+    "status": "eligible",
+    "target": "grave_bell",
+    "formation": 0,
+    "branch": "healthy_guard",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 172.0,
+        "max_hp": 172.0,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 134.361,
+        "max_hp": 135.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "cab94f1b350cbd5f561b9ac77d25e5d8c9ae08b191df1f6b58d71c33160c4da2"
+  },
+  {
+    "case": "knight-29826-recruit-7",
+    "status": "eligible",
+    "target": "defiled_laboratory",
+    "formation": 1,
+    "branch": "healthy_guard",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 205.0,
+        "max_hp": 265.0,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 123.0,
+        "max_hp": 123.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "df6e38d6ae58c94de78977dc9c22be6fe577bb3ce7ae67e0a5b7b83873f2fabe"
+  },
+  {
+    "case": "knight-29827-recruit-6",
+    "status": "eligible",
+    "target": "grave_bell",
+    "formation": 0,
+    "branch": "healthy_guard",
+    "wounded": true,
+    "wounded_rear": [
+      "ranger"
+    ],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 332.5,
+        "max_hp": 332.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 105.75,
+        "max_hp": 153.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "5c1effa0e30a079c2ed869473bb379955aeb6e33701871250f770db8dacf7240"
+  },
+  {
+    "case": "knight-29828-recruit-7",
+    "status": "eligible",
+    "target": "defiled_laboratory",
+    "formation": 1,
+    "branch": "spacing",
+    "wounded": true,
+    "wounded_rear": [
+      "ranger"
+    ],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 135.8,
+        "max_hp": 269.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 90.9,
+        "max_hp": 135.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "d83ab8dc7a04ffb9439525215c415c1e7941779db3b4df2bbf53f8343eae812b"
+  },
+  {
+    "case": "knight-29829-recruit-6",
+    "status": "no_offer",
+    "target": null,
+    "formation": null,
+    "branch": "none",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [],
+    "selected": false,
+    "sha256": "59079e6e03e384e37cb61fa8272985ed73cc7b8a55553643cebe9a1b91b26512"
+  },
+  {
+    "case": "knight-29830-recruit-7",
+    "status": "eligible",
+    "target": "threadbare_theatre",
+    "formation": 1,
+    "branch": "healthy_guard",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 247.0,
+        "max_hp": 307.0,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 141.081,
+        "max_hp": 165.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "32d592e74eb72212f87bc33b65efb2c9294eabc22c28d0c595eedc3ca0c054b4"
+  },
+  {
+    "case": "knight-29831-recruit-6",
+    "status": "eligible",
+    "target": "court_of_the_mute",
+    "formation": 0,
+    "branch": "spacing",
+    "wounded": true,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 186.0,
+        "max_hp": 283.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 131.7,
+        "max_hp": 138.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "mage"
+      }
+    ],
+    "selected": false,
+    "sha256": "ca00ead4e0538bf21f63e1a070b5f7239d2dfc646573326daf5fedfee9cc0581"
+  },
+  {
+    "case": "knight-29832-recruit-7",
+    "status": "eligible",
+    "target": "black_lantern_road",
+    "formation": 0,
+    "branch": "healthy_guard",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 250.0,
+        "max_hp": 250.0,
+        "overlap": false,
+        "point": [
+          185.0,
+          334.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 108.0,
+        "max_hp": 108.0,
+        "overlap": false,
+        "point": [
+          335.0,
+          365.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 96.0,
+        "max_hp": 96.0,
+        "overlap": false,
+        "point": [
+          490.0,
+          397.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "mage"
+      }
+    ],
+    "selected": true,
+    "sha256": "8c9c822ba87f95c85326f6c1b216a682ca2c16db9a5c13df47570cee9115d372"
+  },
+  {
+    "case": "knight-29833-recruit-6",
+    "status": "no_offer",
+    "target": null,
+    "formation": null,
+    "branch": "none",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [],
+    "selected": false,
+    "sha256": "33969307d87c5b14bb199c9e860e1dc0e8fb2ea38a85539f4bebdf2362124da6"
+  },
+  {
+    "case": "knight-29834-recruit-7",
+    "status": "eligible",
+    "target": "iron_wall",
+    "formation": 0,
+    "branch": "healthy_guard",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 314.5,
+        "max_hp": 329.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 106.83,
+        "max_hp": 135.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "42302bbd3c4e6bb648dca39b8fb6f3fca66f709aac2c5f05f0e83b83c8502336"
+  },
+  {
+    "case": "knight-29835-recruit-6",
+    "status": "eligible",
+    "target": "bone_crush",
+    "formation": 0,
+    "branch": "spacing",
+    "wounded": true,
+    "wounded_rear": [
+      "mage"
+    ],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 150.4,
+        "max_hp": 228.4,
+        "overlap": false,
+        "point": [
+          185.0,
+          334.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 122.4,
+        "max_hp": 122.4,
+        "overlap": false,
+        "point": [
+          335.0,
+          365.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 42.0,
+        "max_hp": 110.4,
+        "overlap": false,
+        "point": [
+          490.0,
+          397.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "mage"
+      }
+    ],
+    "selected": false,
+    "sha256": "eddb7a87686c1a71b43f156079d76539387177c63274353aa795798ff22d8619"
+  },
+  {
+    "case": "knight-29836-recruit-7",
+    "status": "eligible",
+    "target": "black_crossing",
+    "formation": 1,
+    "branch": "healthy_guard",
+    "wounded": true,
+    "wounded_rear": [
+      "ranger"
+    ],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 190.0,
+        "max_hp": 250.0,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 107.82,
+        "max_hp": 153.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "19f1fb118e330d5126196ee6ec2df63e5ddf583f3f83a27b0574492fe89ef61b"
+  },
+  {
+    "case": "knight-29837-recruit-6",
+    "status": "eligible",
+    "target": "funeral_procession",
+    "formation": 1,
+    "branch": "spacing",
+    "wounded": true,
+    "wounded_rear": [
+      "ranger"
+    ],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 194.5,
+        "max_hp": 292.0,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 50.625,
+        "max_hp": 112.5,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "218469eacdb7e368d306ae787c7f25ed832caa28f6b479424004cdb603dff434"
+  },
+  {
+    "case": "knight-29838-recruit-7",
+    "status": "eligible",
+    "target": "bone_crush",
+    "formation": 0,
+    "branch": "spacing",
+    "wounded": true,
+    "wounded_rear": [
+      "ranger"
+    ],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 183.95,
+        "max_hp": 269.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 38.205,
+        "max_hp": 135.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "4cf4b51020c268c6ae6ecb99b3cbde16217eeaf876c850b49222e3387854f690"
+  },
+  {
+    "case": "knight-29839-recruit-6",
+    "status": "eligible",
+    "target": "threadbare_theatre",
+    "formation": 0,
+    "branch": "healthy_guard",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 217.0,
+        "max_hp": 217.0,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 135.0,
+        "max_hp": 135.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "fdf0238d3874a527c38637bee884e397d5f7e0c2ae883279c5fe0e74a6c61238"
+  },
+  {
+    "case": "knight-29840-recruit-7",
+    "status": "eligible",
+    "target": "funeral_procession",
+    "formation": 1,
+    "branch": "spacing",
+    "wounded": true,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 172.0,
+        "max_hp": 329.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 103.8,
+        "max_hp": 135.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "62d5dc69804ee91f213394c2c8aac1390c341b23431f48480b107963ece947e2"
+  },
+  {
+    "case": "knight-29841-recruit-6",
+    "status": "eligible",
+    "target": "threadbare_theatre",
+    "formation": 0,
+    "branch": "healthy_guard",
+    "wounded": true,
+    "wounded_rear": [
+      "ranger"
+    ],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 332.5,
+        "max_hp": 332.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 113.85,
+        "max_hp": 153.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "08fd2bbd3acb23c638805c79c4cd341d69a27b43ed270e84f83a427a7f0d63ca"
+  },
+  {
+    "case": "knight-29842-recruit-7",
+    "status": "eligible",
+    "target": "defiled_laboratory",
+    "formation": 0,
+    "branch": "spacing",
+    "wounded": true,
+    "wounded_rear": [
+      "ranger"
+    ],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 161.9,
+        "max_hp": 228.4,
+        "overlap": false,
+        "point": [
+          185.0,
+          334.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 48.87,
+        "max_hp": 122.4,
+        "overlap": false,
+        "point": [
+          335.0,
+          365.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 110.4,
+        "max_hp": 110.4,
+        "overlap": false,
+        "point": [
+          490.0,
+          397.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "mage"
+      }
+    ],
+    "selected": false,
+    "sha256": "98fc3603ece967818b9357f33134986b16df1938908c80875e3af2bd21e9b644"
+  },
+  {
+    "case": "knight-29843-recruit-6",
+    "status": "eligible",
+    "target": "funeral_procession",
+    "formation": 0,
+    "branch": "spacing",
+    "wounded": true,
+    "wounded_rear": [
+      "ranger"
+    ],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 229.0,
+        "max_hp": 326.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 76.08,
+        "max_hp": 147.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "04d4cdddc6228a367dd76720f283f5224a8c208bedca203dcf52a15901d5d661"
+  },
+  {
+    "case": "knight-29844-recruit-7",
+    "status": "eligible",
+    "target": "defiled_laboratory",
+    "formation": 1,
+    "branch": "spacing",
+    "wounded": true,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 172.0,
+        "max_hp": 269.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 112.41,
+        "max_hp": 135.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "aa64eaf247d4b5ef93eade54f5190d661ab270d832312134d0f74f8a49e593b7"
+  },
+  {
+    "case": "knight-29845-recruit-6",
+    "status": "no_offer",
+    "target": null,
+    "formation": null,
+    "branch": "none",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [],
+    "selected": false,
+    "sha256": "c94d500f87eab33e8c5ba0c4d3121ab3b0cc8eb86423e1fb2660755e712adc19"
+  },
+  {
+    "case": "knight-29846-recruit-7",
+    "status": "eligible",
+    "target": "funeral_procession",
+    "formation": 0,
+    "branch": "spacing",
+    "wounded": true,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 174.4,
+        "max_hp": 252.4,
+        "overlap": false,
+        "point": [
+          185.0,
+          334.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 105.66,
+        "max_hp": 110.4,
+        "overlap": false,
+        "point": [
+          335.0,
+          365.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "mage"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 105.0,
+        "max_hp": 122.4,
+        "overlap": false,
+        "point": [
+          490.0,
+          397.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "d9200e3f1ec46a2d8e7e2d1a171512f6b7c8664cd1c8443122fbd9338e6f4307"
+  },
+  {
+    "case": "knight-29847-recruit-6",
+    "status": "no_offer",
+    "target": null,
+    "formation": null,
+    "branch": "none",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [],
+    "selected": false,
+    "sha256": "dfee9854011e89df9b0f4626324d3b020e404925b2b3330d35c885fe08f959e4"
+  },
+  {
+    "case": "knight-29848-recruit-7",
+    "status": "eligible",
+    "target": "black_lantern_road",
+    "formation": 1,
+    "branch": "healthy_guard",
+    "wounded": true,
+    "wounded_rear": [
+      "ranger"
+    ],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 269.5,
+        "max_hp": 269.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 81.45,
+        "max_hp": 135.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "7d7d16eee1cc761621b0ab173128b4e0185b4e02dcfd71494f58e8e602268cb1"
+  },
+  {
+    "case": "knight-29849-recruit-6",
+    "status": "eligible",
+    "target": "funeral_procession",
+    "formation": 1,
+    "branch": "solo",
+    "wounded": true,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 257.4,
+        "max_hp": 400.4,
+        "overlap": false,
+        "point": [
+          300.0,
+          352.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      }
+    ],
+    "selected": false,
+    "sha256": "a0e673b3666c69e065f390f3460558257eb8ca4b24c5d8c8dcfe406211c07410"
+  },
+  {
+    "case": "knight-29850-recruit-7",
+    "status": "eligible",
+    "target": "last_bell",
+    "formation": 1,
+    "branch": "healthy_guard",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 180.0,
+        "max_hp": 240.0,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 132.0,
+        "max_hp": 132.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "mage"
+      }
+    ],
+    "selected": true,
+    "sha256": "7a4e21650ff37e2a50735e4c80ca9cf366449c8e7ecba5b82ffb03a5464a7f8d"
+  },
+  {
+    "case": "knight-29851-recruit-6",
+    "status": "no_offer",
+    "target": null,
+    "formation": null,
+    "branch": "none",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [],
+    "selected": false,
+    "sha256": "57d28f0fb5deb7aca2ead009fd1f2fcba9105cf46b212f64f400fd06887f94df"
+  },
+  {
+    "case": "knight-29852-recruit-7",
+    "status": "eligible",
+    "target": "funeral_procession",
+    "formation": 1,
+    "branch": "spacing",
+    "wounded": true,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 172.0,
+        "max_hp": 232.0,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 135.0,
+        "max_hp": 135.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "20cc9ab87fc4aea25a717d708c9824492b5b14e7083b25b71195b17411318d88"
+  },
+  {
+    "case": "knight-29853-recruit-6",
+    "status": "no_offer",
+    "target": null,
+    "formation": null,
+    "branch": "none",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [],
+    "selected": false,
+    "sha256": "6c224e7f797808c5f9169948777a40504d4829497bff1ff8d07222156a3b4775"
+  },
+  {
+    "case": "knight-29854-recruit-7",
+    "status": "eligible",
+    "target": "funeral_procession",
+    "formation": 0,
+    "branch": "spacing",
+    "wounded": true,
+    "wounded_rear": [
+      "ranger"
+    ],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 160.0,
+        "max_hp": 238.0,
+        "overlap": false,
+        "point": [
+          185.0,
+          334.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 92.4,
+        "max_hp": 96.0,
+        "overlap": false,
+        "point": [
+          335.0,
+          365.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "mage"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 67.5,
+        "max_hp": 108.0,
+        "overlap": false,
+        "point": [
+          490.0,
+          397.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "02ecbd1d11f75d5ca61c316078587306c446db32d4e8f7fc91510f8732078929"
+  },
+  {
+    "case": "knight-29855-recruit-6",
+    "status": "no_offer",
+    "target": null,
+    "formation": null,
+    "branch": "none",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [],
+    "selected": false,
+    "sha256": "d151bc9b98c57fed2016f1fef49235aaf2db27963c64f5ebe674a2eec3aa177e"
+  },
+  {
+    "case": "knight-29856-recruit-7",
+    "status": "eligible",
+    "target": "bone_crush",
+    "formation": 0,
+    "branch": "healthy_guard",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 250.0,
+        "max_hp": 250.0,
+        "overlap": false,
+        "point": [
+          185.0,
+          334.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 108.0,
+        "max_hp": 108.0,
+        "overlap": false,
+        "point": [
+          335.0,
+          365.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 89.9,
+        "max_hp": 96.0,
+        "overlap": false,
+        "point": [
+          490.0,
+          397.399993896484
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "mage"
+      }
+    ],
+    "selected": true,
+    "sha256": "795db551fb3a19f7d63ddf9b77415263c2fc3f8e854ff12c4d4853594828c8c4"
+  },
+  {
+    "case": "knight-29857-recruit-6",
+    "status": "eligible",
+    "target": "black_crossing",
+    "formation": 1,
+    "branch": "healthy_guard",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 149.5,
+        "max_hp": 149.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 112.5,
+        "max_hp": 112.5,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "aba6539d4a636968f29f16c27fb796f6909bf37a687a8bedf8152e8155fe5be8"
+  },
+  {
+    "case": "knight-29858-recruit-7",
+    "status": "eligible",
+    "target": "black_lantern_road",
+    "formation": 0,
+    "branch": "spacing",
+    "wounded": true,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 172.0,
+        "max_hp": 269.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 123.66,
+        "max_hp": 135.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "190fc8b83b49ddff44cfb76fbea6df290d021042db56ae19b2073b6687003fe3"
+  },
+  {
+    "case": "knight-29859-recruit-6",
+    "status": "no_offer",
+    "target": null,
+    "formation": null,
+    "branch": "none",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [],
+    "selected": false,
+    "sha256": "9d5dbde65ddc1cc402fadf3773bc01eb2eef9b5a8c8b5f2ec46ea5293936f984"
+  },
+  {
+    "case": "knight-29860-recruit-7",
+    "status": "eligible",
+    "target": "black_lantern_road",
+    "formation": 0,
+    "branch": "healthy_guard",
+    "wounded": false,
+    "wounded_rear": [],
+    "actors": [
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 326.5,
+        "max_hp": 386.5,
+        "overlap": false,
+        "point": [
+          200.0,
+          338.0
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "knight"
+      },
+      {
+        "clamped": true,
+        "editable": true,
+        "hp": 125.55,
+        "max_hp": 147.0,
+        "overlap": false,
+        "point": [
+          435.0,
+          386.600006103516
+        ],
+        "radius": 22.0,
+        "regions": [
+          [
+            140.0,
+            304.0,
+            395.0,
+            124.0
+          ]
+        ],
+        "role": "ranger"
+      }
+    ],
+    "selected": false,
+    "sha256": "310edf53017c8bcbad57399959b1d1c90ac3f31b380595c2f2739c43167a94cc"
+  }
+]

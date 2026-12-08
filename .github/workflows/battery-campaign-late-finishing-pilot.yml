@@ -1,0 +1,46 @@
+name: Last Battery 6.9h second-stage finishing diagnostic pilot
+"on":
+  workflow_dispatch:
+  push:
+    branches: [art/battery-role-concepts]
+    paths:
+      - '.github/workflows/battery-campaign-late-finishing-pilot.yml'
+      - 'scripts/dev/battery_campaign_late_finishing_run.gd'
+      - 'scripts/dev/battery_campaign_guarded_run.gd'
+      - 'scripts/dev/battery_campaign_front_pressure_run.gd'
+      - 'scripts/ci/run_battery_campaign_late_finishing_pilot.sh'
+      - 'scripts/ci/verify_battery_campaign_late_finishing_pilot.py'
+      - 'scripts/ci/test_battery_campaign_late_finishing_gate.py'
+      - 'docs/qa/combat_diversity_69h/*inputs.txt'
+permissions:
+  contents: read
+env:
+  GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery69h"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Actual native pointer ownership regression
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) timeout 180s "$GODOT" --headless --path . -s res://addons/gut/gut_cmdln.gd -gconfig= -gtest=res://tests/unit/test_battery_native_qa_gate.gd,res://tests/unit/test_battle_svg_lifetime.gd,res://tests/unit/test_relic_alpha_crop.gd -gexit 2>&1 | tee "$RUNNER_TEMP/battery69h/gut.log"
+      - name: Five frozen diagnostic groups and blinded new cohort
+        run: bash scripts/ci/run_battery_campaign_late_finishing_pilot.sh "$RUNNER_TEMP/battery69h"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery69h-late-finishing-pilot
+          path: ${{ runner.temp }}/battery69h
+          if-no-files-found: error
+          retention-days: 14

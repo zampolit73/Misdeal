@@ -1,0 +1,95 @@
+{
+  "run": 48017196759,
+  "strict_status": "HYGIENE_BLOCKED",
+  "verifier_repair": "explicit reserve receipt dispatch for fixed native.log name; negative wrong mode rejected",
+  "cases": [
+    {
+      "artifact_id": 16150472878,
+      "zip_sha256": "ad5f9d3b4badcf83947f66075e5048b80ebde12a1235c9ecbec66d17ecb1c4c5",
+      "revision": "ae4108424d4ec0691b3a8edb0da3a3896541232f",
+      "case": "mage-29228-baseline-7",
+      "measured_native_match": true,
+      "checks": 55,
+      "presses": 7,
+      "frames": [
+        {
+          "name": "01_preparation",
+          "sha256": "fb729965eeb822f4030f3f254ebe1f8d924bc90ad7ddfb7f2734f5013beb5e4a"
+        },
+        {
+          "name": "02_warning",
+          "sha256": "d71107553e69ba2294ae56acaba0f6488d3f311cc9cfd7177df3e31bef4423fe"
+        },
+        {
+          "name": "03_discharge",
+          "sha256": "4cd46060dfbe873e89ddb797a31debd97368711e3dcbed5f8196695faa979aff"
+        },
+        {
+          "name": "04_result",
+          "sha256": "be19ebc4aee65a72743e3934db040dfdf0e50b1accbc1ba140fdd3b2d20ce6df"
+        },
+        {
+          "name": "05_reward",
+          "sha256": "a9171f4891ab22516bab3c25718360652889d11bee4b247c28af7a4490927a96"
+        },
+        {
+          "name": "06_table_after",
+          "sha256": "ae70a5139450301547229321ca1e76cfea0c6089f93a7c7e9808886165161e57"
+        }
+      ],
+      "hygiene": {
+        "exit_code": 0,
+        "complete": true,
+        "runtime_errors": [],
+        "teardown_lines": [
+          "WARNING: 162 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        ],
+        "sha256": "99897c92f04081aaa6e6f555da12e160f26e79b96a66cb6abecfa0f257447ebb"
+      }
+    },
+    {
+      "artifact_id": 16150288293,
+      "zip_sha256": "45275d489dd92997c6ff803e3bbece568fc5957c875dff8f4dffab551df957c1",
+      "revision": "ae4108424d4ec0691b3a8edb0da3a3896541232f",
+      "case": "knight-29402-recruit-7",
+      "measured_native_match": true,
+      "checks": 55,
+      "presses": 7,
+      "frames": [
+        {
+          "name": "01_preparation",
+          "sha256": "76bbd7183f69da9d74108068393ffd970ce8a90ff65402fc8f16e07ebb652c83"
+        },
+        {
+          "name": "02_warning",
+          "sha256": "d09dd35654e27faa245a5cc1687aa6e03542a0d2d1dd029da329bee8ae33456f"
+        },
+        {
+          "name": "03_discharge",
+          "sha256": "a0176b291f45d7bb547c548f1d2cc391e9f381abeda45882c6c683eb7fb64d9f"
+        },
+        {
+          "name": "04_result",
+          "sha256": "74f0d0fa1c69c36317176c11abf09f727d99f67df208191acd194becd914feae"
+        },
+        {
+          "name": "05_reward",
+          "sha256": "683f1d8f71f4f27d0dbab8438285394ff810711ee5e46ca926d6640373daf2c6"
+        },
+        {
+          "name": "06_table_after",
+          "sha256": "96e94f9d617e9848adcdc58e8a24d68c8886d9c17f737d5878f1112d210d6530"
+        }
+      ],
+      "hygiene": {
+        "exit_code": 0,
+        "complete": true,
+        "runtime_errors": [],
+        "teardown_lines": [
+          "WARNING: 162 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        ],
+        "sha256": "e062e3a3d2d6010d9abe3fe876efdc9d0ac2c37647efe32a64df7f7caa56fdae"
+      }
+    }
+  ]
+}

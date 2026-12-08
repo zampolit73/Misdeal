@@ -7,6 +7,8 @@ const PROTOTYPES := {
 	"weavers_yard": "res://resources/encounters/qa_combat_diversity/weavers_yard.tres",
 }
 @export var pilot_id := "last_battery"
+@export var battery_campaign_trial := false
+@export var registered_battery := false
 @export var linked_net := false
 @export var staged_net := false
 var diversity_hazard: Node2D
@@ -15,30 +17,55 @@ var _pilot_started := false
 var _last_phase := -1
 
 func _ready() -> void:
-	var session := get_tree().root.get_node_or_null("QAHubSession")
-	if not is_instance_valid(session) or not session.available or not RunState.has_chosen_protagonist():
-		set_process(false)
-		get_tree().change_scene_to_file.call_deferred("res://scenes/dev/qa_hub.tscn")
-		return
-	isolated_encounter_review = true
-	isolated_review_action_label = "В QA HUB"
-	isolated_review_finished.connect(session.return_to_hub)
-	var selection := clampi(int(session.last_entry.get("variant", 0)), 0, 3 if pilot_id == "weavers_yard" else 1)
-	protected_deployment = selection >= 2
-	RunState.combat_formation_by_card["qa_diversity_" + pilot_id] = selection % 2
+	if registered_battery:
+		if battery_campaign_trial or pilot_id != "last_battery" or not SceneTransition.last_battery_active():
+			push_error("BATTERY_REGISTERED_FAIL: invalid canonical route")
+			set_process(false)
+			get_tree().change_scene_to_file.call_deferred("res://scenes/main/main.tscn")
+			return
+	elif battery_campaign_trial:
+		if pilot_id != "last_battery" or SceneTransition.qa_battery_trial_factor() == 0 or not RunState.has_chosen_protagonist():
+			push_error("BATTERY_CAMPAIGN_TRIAL_FAIL: unauthorized route")
+			set_process(false)
+			get_tree().quit(1)
+			return
+	else:
+		var session := get_tree().root.get_node_or_null("QAHubSession")
+		if not is_instance_valid(session) or not session.available or not RunState.has_chosen_protagonist():
+			set_process(false)
+			get_tree().change_scene_to_file.call_deferred("res://scenes/dev/qa_hub.tscn")
+			return
+		isolated_encounter_review = true
+		isolated_review_action_label = "В QA HUB"
+		isolated_review_finished.connect(session.return_to_hub)
+		var selection := clampi(int(session.last_entry.get("variant", 0)), 0, 3 if pilot_id == "weavers_yard" else 1)
+		protected_deployment = selection >= 2
+		RunState.combat_formation_by_card["qa_diversity_" + pilot_id] = selection % 2
 	super._ready()
 	deal_label.text = "АКТ I · QA-МАКЕТ" if pilot_id == "last_battery" else "АКТ II · QA-МАКЕТ"
 	HUD.fit_battle_progress(deal_label)
 	diversity_hazard = _create_diversity_hazard()
 	units_layer.add_child(diversity_hazard)
 	diversity_hazard.configure(pilot_id, _get_combat_bounds(), units, linked_net)
+	if battle_finished:
+		diversity_hazard.stop()
 
 func _create_diversity_hazard() -> Node2D:
 	return STAGED.new() if staged_net else HAZARD.new()
 
+func _registered_encounter_id() -> String:
+	return RunState.active_card_id if battery_campaign_trial else super._registered_encounter_id()
+
 func _load_selected_encounter() -> EncounterData:
+	if registered_battery:
+		return super._load_selected_encounter().duplicate() as EncounterData
 	var data := load(PROTOTYPES[pilot_id]) as EncounterData
-	if pilot_id == "weavers_yard" and (linked_net or protected_deployment):
+	if battery_campaign_trial:
+		data = data.duplicate() as EncounterData
+		var original := load(RunState.selected_encounter_path) as EncounterData
+		if original.get_formation_count() == 1:
+			data.alternate_enemy_positions = PackedVector2Array()
+	elif pilot_id == "weavers_yard" and (linked_net or protected_deployment):
 		data = data.duplicate() as EncounterData
 	if protected_deployment:
 		# Same three live humans and exact UnitData. Spearman screens the
@@ -90,7 +117,8 @@ func _finish_battle(player_won: bool) -> void:
 	if is_instance_valid(diversity_hazard):
 		diversity_hazard.stop()
 	super._finish_battle(player_won)
-	result_subtitle.text = "QA-макет: механика проверяется отдельно, арт временный."
+	if not registered_battery:
+		result_subtitle.text = "QA-макет: механика проверяется отдельно, арт временный."
 
 func _exit_tree() -> void:
 	if is_instance_valid(diversity_hazard):

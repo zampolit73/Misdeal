@@ -130,7 +130,7 @@ func _run() -> void:
 		var act1_travel := 0
 		var trio := {"roles":["knight","ranger","mage"],"gold":200,"upgrades":true}
 		for entry: Dictionary in entries:
-			if entry.act!="I" or (entry.prep!="card" and entry.group!="TRAVEL"): continue
+			if entry.act!="I" or (entry.prep not in ["card","battery_registered_card"] and entry.group!="TRAVEL"): continue
 			var launch: Dictionary = entry.duplicate(true)
 			if launch.has("variants"): launch.variant=launch.variants.back().value
 			var scene := await _open(session,launch,trio)
@@ -196,8 +196,10 @@ func _run() -> void:
 					_check(fixture.case_id==entry.court133 and scene.combat_plan_controller.editable() and not scene.combat_started,"Court real fixed pre-fight "+entry.id)
 				_check(not court_replays.has(entry.id),"unique fixed replay "+entry.id)
 				court_replays[entry.id]=true
-			elif entry.prep=="card":
+			elif entry.prep in ["card","battery_registered_card"]:
 				_check(state.active_card_id==entry.card_id,"Act I active card "+entry.card_id)
+				if entry.prep == "battery_registered_card":
+					_check(entry.id == "card:last_battery" and state.selected_encounter_path == "res://resources/encounters/last_battery.tres" and state.combat_formation_by_card.get("last_battery", -1) == launch.variant, "Registered Battery uses exact encounter and selected formation")
 				if entry.card_id == "defiled_laboratory":
 					_check(scene.get_node_or_null("LabArenaArtPreview") == null and scene.battle_backdrop.living_profile_id.is_empty(), "Normal lab uses static B without QA preview")
 					var expected := Image.new()

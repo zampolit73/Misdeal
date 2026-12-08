@@ -1,5 +1,7 @@
 ## Guard Kennels independent registered candidate · Combat Diversity 5.10 (7 December 2026)
 
+**2026-12-08 — Last Battery dedicated card candidate (6.13).** Generated original 448×274 illustration of ballista with operator and sentry in B gallery, stage-only binding `assets/pixel/card_unification_v1/qa_battery/last_battery_candidate.webp` SHA256 `2c62106514e87beb0d8beabb6809ab5b31d8aaa1b74a677effddf5e5c196482e`. [Source/prompt/receipt](../assets/source_archive/combat_diversity_battery_card/README.md). B arena and D315 approved set unchanged. Owner and native card-composition review pending; no commercial clearance.
+
 Exact selected 5.4 card B, 5.2 living courtyard B and 5.0 strict hound/handler actor atlases and portraits bound to distinct card/encounter/UnitData identities. No new or edited source/runtime/imported art bytes; original provenance and unresolved commercial review unchanged. Review in F6 `diversity510`, not ordinary deck draw. [5.10](COMBAT_DIVERSITY_5_10.md).
 
 ## Kennels selected independent card B · Combat Diversity 5.4 (7 December 2026)

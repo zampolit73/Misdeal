@@ -1,0 +1,2273 @@
+{
+  "evidence": [
+    {
+      "case": "knight-29210-baseline-6",
+      "mode": "guarded",
+      "log_sha256": "d07d3a85277151bf8ad12402223ae66784804d2edca575a7f4a160a5a708cb78",
+      "base_sha256": "4095669e6892f8c17f720378eb44df3e87e20ae3986788094f677018f1811062",
+      "attempts": [
+        {
+          "knight": {
+            "start": 190.0,
+            "end": 41.905,
+            "ordinary": 108.0,
+            "bolt": 40.095,
+            "received": 148.095,
+            "net_recovery": 0.0,
+            "sources": {
+              "skeleton": {
+                "contacts": 5,
+                "loss": 58.5
+              },
+              "bone_archer": {
+                "contacts": 5,
+                "loss": 49.500000000000036
+              }
+            }
+          },
+          "ranger": {
+            "start": 153.0,
+            "end": 139.635,
+            "ordinary": 0,
+            "bolt": 13.365,
+            "received": 13.365,
+            "net_recovery": -0.0,
+            "sources": {}
+          }
+        }
+      ],
+      "telemetry": [
+        {
+          "attempt": 1,
+          "mode": "guarded",
+          "ordinary": [
+            {
+              "attacker": "skeleton",
+              "loss": 11.7,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 11.7,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 9.90000000000001,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 11.7,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 11.7,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 9.90000000000001,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 11.7,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 9.90000000000001,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 9.90000000000001,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 9.9,
+              "role": "knight"
+            }
+          ],
+          "received": [
+            {
+              "loss": 11.7,
+              "role": "knight"
+            },
+            {
+              "loss": 13.365,
+              "role": "knight"
+            },
+            {
+              "loss": 11.7,
+              "role": "knight"
+            },
+            {
+              "loss": 9.90000000000001,
+              "role": "knight"
+            },
+            {
+              "loss": 11.7,
+              "role": "knight"
+            },
+            {
+              "loss": 11.7,
+              "role": "knight"
+            },
+            {
+              "loss": 9.90000000000001,
+              "role": "knight"
+            },
+            {
+              "loss": 11.7,
+              "role": "knight"
+            },
+            {
+              "loss": 9.90000000000001,
+              "role": "knight"
+            },
+            {
+              "loss": 13.365,
+              "role": "knight"
+            },
+            {
+              "loss": 9.90000000000001,
+              "role": "knight"
+            },
+            {
+              "loss": 13.365,
+              "role": "knight"
+            },
+            {
+              "loss": 13.365,
+              "role": "ranger"
+            },
+            {
+              "loss": 9.9,
+              "role": "knight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "knight-29210-baseline-6",
+      "mode": "guarded_front4",
+      "log_sha256": "6be403ed2af0b5ffb192ef82f02f0e1ebbb121a595aaf1b3f8ded72239dd2e22",
+      "base_sha256": "27f2411b4cf7d55ccdab3dab5f7417cbf533b21e5358d5f3bf2efaaf5bde22c6",
+      "attempts": [
+        {
+          "knight": {
+            "start": 190.0,
+            "end": 76.87,
+            "ordinary": 86.4,
+            "bolt": 26.73,
+            "received": 113.13,
+            "net_recovery": 0.0,
+            "sources": {
+              "skeleton": {
+                "contacts": 4,
+                "loss": 46.8
+              },
+              "bone_archer": {
+                "contacts": 4,
+                "loss": 39.60000000000004
+              }
+            }
+          },
+          "ranger": {
+            "start": 153.0,
+            "end": 153.0,
+            "ordinary": 0,
+            "bolt": 0,
+            "received": 0,
+            "net_recovery": 0.0,
+            "sources": {}
+          }
+        }
+      ],
+      "telemetry": [
+        {
+          "attempt": 1,
+          "mode": "guarded_front4",
+          "ordinary": [
+            {
+              "attacker": "skeleton",
+              "loss": 11.7,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 11.7,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 9.90000000000001,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 11.7,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 11.7,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 9.90000000000001,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 9.90000000000001,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 9.90000000000001,
+              "role": "knight"
+            }
+          ],
+          "received": [
+            {
+              "loss": 13.365,
+              "role": "knight"
+            },
+            {
+              "loss": 11.7,
+              "role": "knight"
+            },
+            {
+              "loss": 11.7,
+              "role": "knight"
+            },
+            {
+              "loss": 9.90000000000001,
+              "role": "knight"
+            },
+            {
+              "loss": 11.7,
+              "role": "knight"
+            },
+            {
+              "loss": 11.7,
+              "role": "knight"
+            },
+            {
+              "loss": 9.90000000000001,
+              "role": "knight"
+            },
+            {
+              "loss": 9.90000000000001,
+              "role": "knight"
+            },
+            {
+              "loss": 13.365,
+              "role": "knight"
+            },
+            {
+              "loss": 9.90000000000001,
+              "role": "knight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "knight-29402-recruit-7",
+      "mode": "guarded",
+      "log_sha256": "97bbd4df902933125fc1754dc4f62d52d4d31a000aa435b3de5d3a629c0bec23",
+      "base_sha256": "f06a631acf7ef573d13c22b7dda1e0cdf5ba2ebcbbccccbee7d9e76f1fe15528",
+      "attempts": [
+        {
+          "knight": {
+            "start": 149.5,
+            "end": 0.0,
+            "ordinary": 122.0,
+            "bolt": 27.5,
+            "received": 149.5,
+            "net_recovery": 0.0,
+            "sources": {
+              "skeleton": {
+                "contacts": 6,
+                "loss": 78.0
+              },
+              "bone_archer": {
+                "contacts": 4,
+                "loss": 44.0
+              }
+            }
+          },
+          "mage": {
+            "start": 78.0,
+            "end": 78.0,
+            "ordinary": 0,
+            "bolt": 0,
+            "received": 0,
+            "net_recovery": 0.0,
+            "sources": {}
+          },
+          "ranger": {
+            "start": 90.0,
+            "end": 57.0,
+            "ordinary": 33.0,
+            "bolt": 0,
+            "received": 33.0,
+            "net_recovery": 0.0,
+            "sources": {
+              "bone_archer": {
+                "contacts": 3,
+                "loss": 33.0
+              }
+            }
+          }
+        }
+      ],
+      "telemetry": [
+        {
+          "attempt": 1,
+          "mode": "guarded",
+          "ordinary": [
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "ranger"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "ranger"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "ranger"
+            }
+          ],
+          "received": [
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 12.65,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "ranger"
+            },
+            {
+              "loss": 11.0,
+              "role": "ranger"
+            },
+            {
+              "loss": 11.0,
+              "role": "ranger"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "knight-29402-recruit-7",
+      "mode": "guarded_front4",
+      "log_sha256": "48da3106587d68c7fb277d2dc934e247ee4a147ea5dbe1ce9db84dc45dba3c72",
+      "base_sha256": "2257169755c7802f68003d682b1793f5b273aefe4f253712304676f238a87874",
+      "attempts": [
+        {
+          "knight": {
+            "start": 149.5,
+            "end": 0.0,
+            "ordinary": 104.95,
+            "bolt": 44.55,
+            "received": 149.5,
+            "net_recovery": 0.0,
+            "sources": {
+              "skeleton": {
+                "contacts": 4,
+                "loss": 52.0
+              },
+              "bone_archer": {
+                "contacts": 5,
+                "loss": 52.95
+              }
+            }
+          },
+          "mage": {
+            "start": 78.0,
+            "end": 63.15,
+            "ordinary": 0,
+            "bolt": 14.85,
+            "received": 14.85,
+            "net_recovery": -0.0,
+            "sources": {}
+          },
+          "ranger": {
+            "start": 90.0,
+            "end": 75.15,
+            "ordinary": 0,
+            "bolt": 14.85,
+            "received": 14.85,
+            "net_recovery": 0.0,
+            "sources": {}
+          }
+        }
+      ],
+      "telemetry": [
+        {
+          "attempt": 1,
+          "mode": "guarded_front4",
+          "ordinary": [
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 8.95,
+              "role": "knight"
+            }
+          ],
+          "received": [
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "ranger"
+            },
+            {
+              "loss": 14.85,
+              "role": "mage"
+            },
+            {
+              "loss": 8.95,
+              "role": "knight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "knight-29419-recruit-6",
+      "mode": "guarded",
+      "log_sha256": "35cc3dd6d4343447685204e0b095d748c292b612e2cfe301005153a537276c9d",
+      "base_sha256": "eff2515e22ad1dcba31b26fb9769eaff28e73d7985e76a5b8d4c49cef7fb5cce",
+      "attempts": [
+        {
+          "knight": {
+            "start": 124.0,
+            "end": 0.0,
+            "ordinary": 94.3,
+            "bolt": 29.7,
+            "received": 124.0,
+            "net_recovery": 0.0,
+            "sources": {
+              "skeleton": {
+                "contacts": 4,
+                "loss": 52.0
+              },
+              "bone_archer": {
+                "contacts": 4,
+                "loss": 42.3
+              }
+            }
+          },
+          "mage": {
+            "start": 96.0,
+            "end": 81.15,
+            "ordinary": 0,
+            "bolt": 14.85,
+            "received": 14.85,
+            "net_recovery": 0.0,
+            "sources": {}
+          },
+          "ranger": {
+            "start": 106.83,
+            "end": 69.98,
+            "ordinary": 22.0,
+            "bolt": 14.85,
+            "received": 36.85,
+            "net_recovery": 0.0,
+            "sources": {
+              "bone_archer": {
+                "contacts": 2,
+                "loss": 22.0
+              }
+            }
+          }
+        }
+      ],
+      "telemetry": [
+        {
+          "attempt": 1,
+          "mode": "guarded",
+          "ordinary": [
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 9.3,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "ranger"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "ranger"
+            }
+          ],
+          "received": [
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 9.3,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "ranger"
+            },
+            {
+              "loss": 14.85,
+              "role": "mage"
+            },
+            {
+              "loss": 11.0,
+              "role": "ranger"
+            },
+            {
+              "loss": 11.0,
+              "role": "ranger"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "knight-29419-recruit-6",
+      "mode": "guarded_front4",
+      "log_sha256": "1746382716831b4078560808886cfacc6e1425f17181b4e9fcf813dbff3c6991",
+      "base_sha256": "0c012999290b231bc219c777d2a8ef4017c8a3f7c09f0b00b2f1616ee23b7729",
+      "attempts": [
+        {
+          "knight": {
+            "start": 124.0,
+            "end": 0.0,
+            "ordinary": 94.3,
+            "bolt": 29.7,
+            "received": 124.0,
+            "net_recovery": 0.0,
+            "sources": {
+              "skeleton": {
+                "contacts": 4,
+                "loss": 52.0
+              },
+              "bone_archer": {
+                "contacts": 4,
+                "loss": 42.3
+              }
+            }
+          },
+          "mage": {
+            "start": 96.0,
+            "end": 81.15,
+            "ordinary": 0,
+            "bolt": 14.85,
+            "received": 14.85,
+            "net_recovery": 0.0,
+            "sources": {}
+          },
+          "ranger": {
+            "start": 106.83,
+            "end": 69.98,
+            "ordinary": 22.0,
+            "bolt": 14.85,
+            "received": 36.85,
+            "net_recovery": 0.0,
+            "sources": {
+              "bone_archer": {
+                "contacts": 2,
+                "loss": 22.0
+              }
+            }
+          }
+        }
+      ],
+      "telemetry": [
+        {
+          "attempt": 1,
+          "mode": "guarded_front4",
+          "ordinary": [
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 9.3,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "ranger"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "ranger"
+            }
+          ],
+          "received": [
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 9.3,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "ranger"
+            },
+            {
+              "loss": 14.85,
+              "role": "mage"
+            },
+            {
+              "loss": 11.0,
+              "role": "ranger"
+            },
+            {
+              "loss": 11.0,
+              "role": "ranger"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "knight-29421-recruit-6",
+      "mode": "guarded",
+      "log_sha256": "1852373386c115b7b450b615944397914a52bc3f7238c83a9219d13e9c069d38",
+      "base_sha256": "76c8d90e1c799901b696eeec0df830b20f3c0e711f9da4c319ac027d01dcdbe3",
+      "attempts": [
+        {
+          "knight": {
+            "start": 160.0,
+            "end": 8.45,
+            "ordinary": 107.0,
+            "bolt": 44.55,
+            "received": 151.55,
+            "net_recovery": 0.0,
+            "sources": {
+              "skeleton": {
+                "contacts": 4,
+                "loss": 52.0
+              },
+              "bone_archer": {
+                "contacts": 5,
+                "loss": 55.0
+              }
+            }
+          },
+          "mage": {
+            "start": 96.0,
+            "end": 81.15,
+            "ordinary": 0,
+            "bolt": 14.85,
+            "received": 14.85,
+            "net_recovery": 0.0,
+            "sources": {}
+          },
+          "ranger": {
+            "start": 100.2,
+            "end": 85.35,
+            "ordinary": 0,
+            "bolt": 14.85,
+            "received": 14.85,
+            "net_recovery": -0.0,
+            "sources": {}
+          }
+        }
+      ],
+      "telemetry": [
+        {
+          "attempt": 1,
+          "mode": "guarded",
+          "ordinary": [
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            }
+          ],
+          "received": [
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "mage"
+            },
+            {
+              "loss": 14.85,
+              "role": "ranger"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "knight-29421-recruit-6",
+      "mode": "guarded_front4",
+      "log_sha256": "6b1da5d9ccc70fdf1acfba6b590419b4df5db7ea2d174825f3a40803bcf3f1a3",
+      "base_sha256": "a2289347d9dddd4e0acb850cac644b4de738cd93a18648f207c8538081c2fe99",
+      "attempts": [
+        {
+          "knight": {
+            "start": 160.0,
+            "end": 8.45,
+            "ordinary": 107.0,
+            "bolt": 44.55,
+            "received": 151.55,
+            "net_recovery": 0.0,
+            "sources": {
+              "skeleton": {
+                "contacts": 4,
+                "loss": 52.0
+              },
+              "bone_archer": {
+                "contacts": 5,
+                "loss": 55.0
+              }
+            }
+          },
+          "mage": {
+            "start": 96.0,
+            "end": 81.15,
+            "ordinary": 0,
+            "bolt": 14.85,
+            "received": 14.85,
+            "net_recovery": 0.0,
+            "sources": {}
+          },
+          "ranger": {
+            "start": 100.2,
+            "end": 85.35,
+            "ordinary": 0,
+            "bolt": 14.85,
+            "received": 14.85,
+            "net_recovery": -0.0,
+            "sources": {}
+          }
+        }
+      ],
+      "telemetry": [
+        {
+          "attempt": 1,
+          "mode": "guarded_front4",
+          "ordinary": [
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            }
+          ],
+          "received": [
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "mage"
+            },
+            {
+              "loss": 14.85,
+              "role": "ranger"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "knight-29424-recruit-7",
+      "mode": "guarded",
+      "log_sha256": "8e00b831fc9e00cdbe47fb7c700c36c7255f7f5d0cd62baef74dfca6cd5480fd",
+      "base_sha256": "1c8ed588f393ea2920f4a9539efa61fae138712cabf8b7ef1f352ee8b7c080c4",
+      "attempts": [
+        {
+          "knight": {
+            "start": 138.4,
+            "end": 0.0,
+            "ordinary": 96.0,
+            "bolt": 42.4,
+            "received": 138.4,
+            "net_recovery": 0.0,
+            "sources": {
+              "skeleton": {
+                "contacts": 4,
+                "loss": 52.0
+              },
+              "bone_archer": {
+                "contacts": 4,
+                "loss": 44.0
+              }
+            }
+          },
+          "mage": {
+            "start": 110.4,
+            "end": 95.55,
+            "ordinary": 0,
+            "bolt": 14.85,
+            "received": 14.85,
+            "net_recovery": -0.0,
+            "sources": {}
+          },
+          "ranger": {
+            "start": 100.935,
+            "end": 64.085,
+            "ordinary": 22.0,
+            "bolt": 14.85,
+            "received": 36.85,
+            "net_recovery": -0.0,
+            "sources": {
+              "bone_archer": {
+                "contacts": 2,
+                "loss": 22.0
+              }
+            }
+          }
+        }
+      ],
+      "telemetry": [
+        {
+          "attempt": 1,
+          "mode": "guarded",
+          "ordinary": [
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "ranger"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "ranger"
+            }
+          ],
+          "received": [
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 12.7,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "ranger"
+            },
+            {
+              "loss": 14.85,
+              "role": "mage"
+            },
+            {
+              "loss": 11.0,
+              "role": "ranger"
+            },
+            {
+              "loss": 11.0,
+              "role": "ranger"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "knight-29424-recruit-7",
+      "mode": "guarded_front4",
+      "log_sha256": "40bad540faea4a47ebc3a1b68e3a6c17de841e12b8bf87ffc1cacb34a42a208b",
+      "base_sha256": "5a1578c7dcb427da11ce33b61061e08e8a4ed6db8ecb340c2df15a4aabcccbb2",
+      "attempts": [
+        {
+          "knight": {
+            "start": 138.4,
+            "end": 0.0,
+            "ordinary": 93.85,
+            "bolt": 44.55,
+            "received": 138.4,
+            "net_recovery": 0.0,
+            "sources": {
+              "skeleton": {
+                "contacts": 3,
+                "loss": 39.0
+              },
+              "bone_archer": {
+                "contacts": 5,
+                "loss": 54.85
+              }
+            }
+          },
+          "mage": {
+            "start": 110.4,
+            "end": 95.55,
+            "ordinary": 0,
+            "bolt": 14.85,
+            "received": 14.85,
+            "net_recovery": -0.0,
+            "sources": {}
+          },
+          "ranger": {
+            "start": 100.935,
+            "end": 86.085,
+            "ordinary": 0,
+            "bolt": 14.85,
+            "received": 14.85,
+            "net_recovery": -0.0,
+            "sources": {}
+          }
+        }
+      ],
+      "telemetry": [
+        {
+          "attempt": 1,
+          "mode": "guarded_front4",
+          "ordinary": [
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 10.85,
+              "role": "knight"
+            }
+          ],
+          "received": [
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "ranger"
+            },
+            {
+              "loss": 14.85,
+              "role": "mage"
+            },
+            {
+              "loss": 10.85,
+              "role": "knight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "knight-29426-recruit-7",
+      "mode": "guarded",
+      "log_sha256": "e482d5455fc8616d592512e20274605b1f5501605cd374bb58f8b652109641b0",
+      "base_sha256": "0c15831df6dace2ecf434b50a1b1c35a0d063c52a9ba6f472e20e2204a56596a",
+      "attempts": [
+        {
+          "knight": {
+            "start": 172.0,
+            "end": 7.45,
+            "ordinary": 120.0,
+            "bolt": 44.55,
+            "received": 164.55,
+            "net_recovery": 0.0,
+            "sources": {
+              "skeleton": {
+                "contacts": 5,
+                "loss": 65.0
+              },
+              "bone_archer": {
+                "contacts": 5,
+                "loss": 55.0
+              }
+            }
+          },
+          "mage": {
+            "start": 96.0,
+            "end": 81.15,
+            "ordinary": 0,
+            "bolt": 14.85,
+            "received": 14.85,
+            "net_recovery": 0.0,
+            "sources": {}
+          },
+          "ranger": {
+            "start": 108.0,
+            "end": 93.15,
+            "ordinary": 0,
+            "bolt": 14.85,
+            "received": 14.85,
+            "net_recovery": 0.0,
+            "sources": {}
+          }
+        }
+      ],
+      "telemetry": [
+        {
+          "attempt": 1,
+          "mode": "guarded",
+          "ordinary": [
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            }
+          ],
+          "received": [
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "ranger"
+            },
+            {
+              "loss": 14.85,
+              "role": "mage"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "knight-29426-recruit-7",
+      "mode": "guarded_front4",
+      "log_sha256": "470e277cd6ef276d760b8b3363cfa1300e66f2f0d0219ffb0e2ed87ce47e6893",
+      "base_sha256": "332bfe0e452917a9b823cff434291fc1938552fff78929f0d9d1bda20c7837cb",
+      "attempts": [
+        {
+          "knight": {
+            "start": 172.0,
+            "end": 31.45,
+            "ordinary": 96.0,
+            "bolt": 44.55,
+            "received": 140.55,
+            "net_recovery": 0.0,
+            "sources": {
+              "skeleton": {
+                "contacts": 4,
+                "loss": 52.0
+              },
+              "bone_archer": {
+                "contacts": 4,
+                "loss": 44.0
+              }
+            }
+          },
+          "mage": {
+            "start": 96.0,
+            "end": 81.15,
+            "ordinary": 0,
+            "bolt": 14.85,
+            "received": 14.85,
+            "net_recovery": 0.0,
+            "sources": {}
+          },
+          "ranger": {
+            "start": 108.0,
+            "end": 93.15,
+            "ordinary": 0,
+            "bolt": 14.85,
+            "received": 14.85,
+            "net_recovery": 0.0,
+            "sources": {}
+          }
+        }
+      ],
+      "telemetry": [
+        {
+          "attempt": 1,
+          "mode": "guarded_front4",
+          "ordinary": [
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            }
+          ],
+          "received": [
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "ranger"
+            },
+            {
+              "loss": 14.85,
+              "role": "mage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "knight-29433-recruit-6",
+      "mode": "guarded",
+      "log_sha256": "683c1192fad5e4371b5c7edccb92523de3b8d383296d35c327afc3eb79153d4f",
+      "base_sha256": "2aa4686e1707df6da9c1680b55f4fdede440781aa75ab82a4f42a1e2efc583f5",
+      "attempts": [
+        {
+          "knight": {
+            "start": 154.0,
+            "end": 0.0,
+            "ordinary": 122.0,
+            "bolt": 32.0,
+            "received": 154.0,
+            "net_recovery": 0.0,
+            "sources": {
+              "skeleton": {
+                "contacts": 6,
+                "loss": 78.0
+              },
+              "bone_archer": {
+                "contacts": 4,
+                "loss": 44.0
+              }
+            }
+          },
+          "mage": {
+            "start": 78.0,
+            "end": 63.15,
+            "ordinary": 0,
+            "bolt": 14.85,
+            "received": 14.85,
+            "net_recovery": -0.0,
+            "sources": {}
+          },
+          "ranger": {
+            "start": 86.625,
+            "end": 38.775,
+            "ordinary": 33.0,
+            "bolt": 14.85,
+            "received": 47.85,
+            "net_recovery": 0.0,
+            "sources": {
+              "bone_archer": {
+                "contacts": 3,
+                "loss": 33.0
+              }
+            }
+          }
+        }
+      ],
+      "telemetry": [
+        {
+          "attempt": 1,
+          "mode": "guarded",
+          "ordinary": [
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "ranger"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "ranger"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "ranger"
+            }
+          ],
+          "received": [
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 2.3,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "ranger"
+            },
+            {
+              "loss": 14.85,
+              "role": "mage"
+            },
+            {
+              "loss": 11.0,
+              "role": "ranger"
+            },
+            {
+              "loss": 11.0,
+              "role": "ranger"
+            },
+            {
+              "loss": 11.0,
+              "role": "ranger"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "knight-29433-recruit-6",
+      "mode": "guarded_front4",
+      "log_sha256": "0d91fc1730a4954da653f51a75f77dce7cd0661fb25eb23a654cdaf54fe01bf5",
+      "base_sha256": "c42f9f44842459bdd67b22d50c4b7dc48d94b248692942fcba4305eb869cb5d4",
+      "attempts": [
+        {
+          "knight": {
+            "start": 154.0,
+            "end": 0.0,
+            "ordinary": 109.45,
+            "bolt": 44.55,
+            "received": 154.0,
+            "net_recovery": 0.0,
+            "sources": {
+              "skeleton": {
+                "contacts": 4,
+                "loss": 52.0
+              },
+              "bone_archer": {
+                "contacts": 6,
+                "loss": 57.45
+              }
+            }
+          },
+          "mage": {
+            "start": 78.0,
+            "end": 63.15,
+            "ordinary": 0,
+            "bolt": 14.85,
+            "received": 14.85,
+            "net_recovery": -0.0,
+            "sources": {}
+          },
+          "ranger": {
+            "start": 86.625,
+            "end": 71.775,
+            "ordinary": 0,
+            "bolt": 14.85,
+            "received": 14.85,
+            "net_recovery": 0.0,
+            "sources": {}
+          }
+        }
+      ],
+      "telemetry": [
+        {
+          "attempt": 1,
+          "mode": "guarded_front4",
+          "ordinary": [
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "skeleton",
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "attacker": "bone_archer",
+              "loss": 2.45,
+              "role": "knight"
+            }
+          ],
+          "received": [
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 13.0,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "knight"
+            },
+            {
+              "loss": 14.85,
+              "role": "ranger"
+            },
+            {
+              "loss": 14.85,
+              "role": "mage"
+            },
+            {
+              "loss": 11.0,
+              "role": "knight"
+            },
+            {
+              "loss": 2.45,
+              "role": "knight"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

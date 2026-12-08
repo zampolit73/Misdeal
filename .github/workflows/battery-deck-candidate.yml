@@ -1,0 +1,48 @@
+name: Last Battery off-deck natural policy and old saves
+"on":
+  workflow_dispatch:
+  push:
+    branches: [art/battery-role-concepts]
+    paths:
+      - '.github/workflows/battery-deck-candidate.yml'
+      - 'scripts/dev/battery_natural_deck_smoke.gd'
+      - 'scripts/ci/verify_battery_deck_candidate.py'
+      - 'scripts/core/run_state.gd'
+      - 'scripts/core/run_save_service.gd'
+      - 'resources/cards/last_battery.tres'
+      - 'tests/unit/test_run_save.gd'
+permissions:
+  contents: read
+env:
+  GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and two exact fresh-process models
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery-deck"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+          XDG_DATA_HOME=$(mktemp -d) timeout 180s "$GODOT" --headless --path . -s res://addons/gut/gut_cmdln.gd -gconfig= -gtest=res://tests/unit/test_run_save.gd -gexit 2>&1 | tee "$dest/save-gut.log"
+          for run in 1 2; do
+            home=$(mktemp -d /tmp/misdeal-battery-deck-XXXXXX)
+            status=0
+            XDG_DATA_HOME="$home" timeout 240s "$GODOT" --headless --path . --script res://scripts/dev/battery_natural_deck_smoke.gd > "$dest/final-$run.log" 2>&1 || status=$?
+            echo "$status" > "$dest/final-$run.exit"
+            rm -rf "$home"
+          done
+          python3 scripts/ci/verify_battery_deck_candidate.py "$dest"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery-offdeck-model
+          path: ${{ runner.temp }}/battery-deck
+          if-no-files-found: error
+          retention-days: 14

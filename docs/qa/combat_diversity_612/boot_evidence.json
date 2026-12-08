@@ -1,0 +1,667 @@
+{
+  "date": "2026-12-08",
+  "base_revision": "863c90aea0c0a242470541c702597e586df5d959",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "actual_611_ci": {
+    "run_id": 48036625175,
+    "artifact_id": 16157955084,
+    "zip_sha256": "bde20c913ce7a12ebbad3bb3eba420adc3e299d34b45e2d375370660c69ca620",
+    "staged": {
+      "mode": "staged",
+      "strict_clean": true,
+      "interactive_warm_budget_pass": true,
+      "routes": [
+        {
+          "name": "win-0",
+          "exit_code": 0,
+          "log_sha256": "410a41665bc914509ba22cb4a1ea6c3ac05f591a1f6ebfa6bbcfb276cb5f495a",
+          "engine_diagnostics": [],
+          "transitions": [
+            {
+              "loaded": true,
+              "main_thread_us": 158,
+              "scene": "res://scenes/table/table.tscn",
+              "scripts": 6,
+              "subthreads": false,
+              "threaded_wait_us": 11069
+            },
+            {
+              "loaded": true,
+              "main_thread_us": 316665,
+              "scene": "res://scenes/battle/last_battery/battle.tscn",
+              "scripts": 9,
+              "subthreads": false,
+              "threaded_wait_us": 4602
+            },
+            {
+              "loaded": true,
+              "main_thread_us": 154187,
+              "scene": "res://scenes/reward/reward.tscn",
+              "scripts": 3,
+              "subthreads": false,
+              "threaded_wait_us": 4171
+            },
+            {
+              "loaded": true,
+              "main_thread_us": 100,
+              "scene": "res://scenes/reward/reward.tscn",
+              "scripts": 3,
+              "subthreads": false,
+              "threaded_wait_us": 3448
+            },
+            {
+              "loaded": true,
+              "main_thread_us": 188,
+              "scene": "res://scenes/table/table.tscn",
+              "scripts": 6,
+              "subthreads": false,
+              "threaded_wait_us": 8887
+            }
+          ],
+          "max_main_thread_us": 316665,
+          "receipt": {
+            "checks": 23,
+            "failures": 0,
+            "mode": "win",
+            "variant": 0,
+            "slot": 6,
+            "resolved": 6,
+            "last_deal_pending": false
+          }
+        },
+        {
+          "name": "win-3",
+          "exit_code": 0,
+          "log_sha256": "7ca28d4575b813686b8d6507f9cf1e25eb636f51852900c850fea0cc63b18561",
+          "engine_diagnostics": [],
+          "transitions": [
+            {
+              "loaded": true,
+              "main_thread_us": 154,
+              "scene": "res://scenes/table/table.tscn",
+              "scripts": 6,
+              "subthreads": false,
+              "threaded_wait_us": 11012
+            },
+            {
+              "loaded": true,
+              "main_thread_us": 317905,
+              "scene": "res://scenes/battle/last_battery/battle.tscn",
+              "scripts": 9,
+              "subthreads": false,
+              "threaded_wait_us": 4663
+            },
+            {
+              "loaded": true,
+              "main_thread_us": 152944,
+              "scene": "res://scenes/reward/reward.tscn",
+              "scripts": 3,
+              "subthreads": false,
+              "threaded_wait_us": 4029
+            },
+            {
+              "loaded": true,
+              "main_thread_us": 99,
+              "scene": "res://scenes/reward/reward.tscn",
+              "scripts": 3,
+              "subthreads": false,
+              "threaded_wait_us": 3485
+            },
+            {
+              "loaded": true,
+              "main_thread_us": 183,
+              "scene": "res://scenes/table/table.tscn",
+              "scripts": 6,
+              "subthreads": false,
+              "threaded_wait_us": 8852
+            }
+          ],
+          "max_main_thread_us": 317905,
+          "receipt": {
+            "checks": 23,
+            "failures": 0,
+            "mode": "win",
+            "variant": 3,
+            "slot": 7,
+            "resolved": 7,
+            "last_deal_pending": false
+          }
+        },
+        {
+          "name": "loss-1",
+          "exit_code": 0,
+          "log_sha256": "8d5c73e113b27ea2b9b5d36ccd60d4569d7c5e5afdea2a403b344322f2524174",
+          "engine_diagnostics": [],
+          "transitions": [
+            {
+              "loaded": true,
+              "main_thread_us": 163,
+              "scene": "res://scenes/table/table.tscn",
+              "scripts": 6,
+              "subthreads": false,
+              "threaded_wait_us": 10065
+            },
+            {
+              "loaded": true,
+              "main_thread_us": 316046,
+              "scene": "res://scenes/battle/last_battery/battle.tscn",
+              "scripts": 9,
+              "subthreads": false,
+              "threaded_wait_us": 4562
+            },
+            {
+              "loaded": true,
+              "main_thread_us": 411,
+              "scene": "res://scenes/battle/last_battery/battle.tscn",
+              "scripts": 9,
+              "subthreads": false,
+              "threaded_wait_us": 4581
+            }
+          ],
+          "max_main_thread_us": 316046,
+          "receipt": {
+            "checks": 21,
+            "failures": 0,
+            "mode": "loss",
+            "variant": 1,
+            "slot": 6,
+            "resolved": 5,
+            "last_deal_pending": true
+          }
+        },
+        {
+          "name": "reject-2",
+          "exit_code": 0,
+          "log_sha256": "fbd93a347e3ee37c15d75d3e702ab3eeb43594e1fd6673fcab1182f0a2c956e9",
+          "engine_diagnostics": [],
+          "transitions": [
+            {
+              "loaded": true,
+              "main_thread_us": 157,
+              "scene": "res://scenes/table/table.tscn",
+              "scripts": 6,
+              "subthreads": false,
+              "threaded_wait_us": 11033
+            },
+            {
+              "loaded": true,
+              "main_thread_us": 231046,
+              "scene": "res://scenes/battle/battle.tscn",
+              "scripts": 5,
+              "subthreads": false,
+              "threaded_wait_us": 3447
+            }
+          ],
+          "max_main_thread_us": 231046,
+          "receipt": {
+            "checks": 13,
+            "failures": 0,
+            "mode": "reject",
+            "variant": 2,
+            "slot": 7,
+            "resolved": 6,
+            "last_deal_pending": false
+          }
+        }
+      ]
+    },
+    "native_status_at_recording": "in_progress"
+  },
+  "broad_boot_rejected": {
+    "log_sha256": "607aa020938ea0b9060896fb6ac523627fb58bc36b66dfb9af4d2448fc9257b5",
+    "exit_code": 0,
+    "markers": {
+      "SCENE_SCRIPT_BOOT": [
+        {
+          "before_scene": true,
+          "initial_frames": 0,
+          "main_thread_us": 2445283,
+          "paths": [
+            "res://scenes/main/main.tscn",
+            "res://scenes/intro/intro.tscn",
+            "res://scenes/class_select/class_select.tscn",
+            "res://scenes/table/table.tscn",
+            "res://scenes/event/act_choice.tscn",
+            "res://scenes/event/whispering_well.tscn",
+            "res://scenes/event/prototype_card.tscn",
+            "res://scenes/battle/battle.tscn",
+            "res://scenes/battle/cursed_armory/battle.tscn",
+            "res://scenes/battle/cursed_kennels/battle.tscn",
+            "res://scenes/battle/last_battery/battle.tscn",
+            "res://scenes/reward/reward.tscn",
+            "res://scenes/run_end/run_end.tscn",
+            "res://scenes/archive/wizard_archive.tscn",
+            "res://scenes/travel/travel_transition.tscn"
+          ],
+          "static_memory_delta_bytes": 80252196,
+          "unique_scripts": 30
+        }
+      ],
+      "SCENE_SCRIPT_WARM": [
+        {
+          "boot_prepared": true,
+          "loaded": true,
+          "main_thread_us": 162,
+          "scene": "res://scenes/table/table.tscn",
+          "scripts": 6,
+          "subthreads": false,
+          "threaded_wait_us": 10858
+        },
+        {
+          "boot_prepared": true,
+          "loaded": true,
+          "main_thread_us": 528,
+          "scene": "res://scenes/battle/last_battery/battle.tscn",
+          "scripts": 9,
+          "subthreads": false,
+          "threaded_wait_us": 4363
+        },
+        {
+          "boot_prepared": true,
+          "loaded": true,
+          "main_thread_us": 222,
+          "scene": "res://scenes/reward/reward.tscn",
+          "scripts": 3,
+          "subthreads": false,
+          "threaded_wait_us": 4763
+        },
+        {
+          "boot_prepared": true,
+          "loaded": true,
+          "main_thread_us": 118,
+          "scene": "res://scenes/reward/reward.tscn",
+          "scripts": 3,
+          "subthreads": false,
+          "threaded_wait_us": 3432
+        },
+        {
+          "boot_prepared": true,
+          "loaded": true,
+          "main_thread_us": 572,
+          "scene": "res://scenes/table/table.tscn",
+          "scripts": 6,
+          "subthreads": false,
+          "threaded_wait_us": 10166
+        }
+      ],
+      "BATTERY610_REGISTERED_RESULT": [
+        {
+          "checks": 23,
+          "failures": 0,
+          "last_deal_pending": false,
+          "mode": "win",
+          "resolved": 6,
+          "slot": 6,
+          "variant": 0
+        }
+      ]
+    },
+    "engine_diagnostics": []
+  },
+  "narrow_boot": {
+    "mode": "staged_boot",
+    "strict_clean": true,
+    "interactive_warm_budget_pass": true,
+    "routes": [
+      {
+        "name": "win-0",
+        "exit_code": 0,
+        "log_sha256": "0c5fde631fb0964ec0022437b08c73df1349cfef051a6b7df79a67c965bec18a",
+        "engine_diagnostics": [],
+        "transitions": [
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 159,
+            "scene": "res://scenes/table/table.tscn",
+            "scripts": 6,
+            "subthreads": false,
+            "threaded_wait_us": 14389
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 578,
+            "scene": "res://scenes/battle/last_battery/battle.tscn",
+            "scripts": 9,
+            "subthreads": false,
+            "threaded_wait_us": 4445
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 130,
+            "scene": "res://scenes/reward/reward.tscn",
+            "scripts": 3,
+            "subthreads": false,
+            "threaded_wait_us": 4194
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 112,
+            "scene": "res://scenes/reward/reward.tscn",
+            "scripts": 3,
+            "subthreads": false,
+            "threaded_wait_us": 3313
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 304,
+            "scene": "res://scenes/table/table.tscn",
+            "scripts": 6,
+            "subthreads": false,
+            "threaded_wait_us": 15004
+          }
+        ],
+        "max_main_thread_us": 578,
+        "boot": {
+          "before_scene": true,
+          "initial_frames": 0,
+          "main_thread_us": 1276527,
+          "paths": [
+            "res://scenes/table/table.tscn",
+            "res://scenes/battle/battle.tscn",
+            "res://scenes/battle/last_battery/battle.tscn",
+            "res://scenes/reward/reward.tscn"
+          ],
+          "static_memory_delta_bytes": 42406899,
+          "unique_scripts": 17
+        },
+        "warm_budget_us": 16667,
+        "interactive_warm_budget_pass": true,
+        "receipt": {
+          "checks": 23,
+          "failures": 0,
+          "mode": "win",
+          "variant": 0,
+          "slot": 6,
+          "resolved": 6,
+          "last_deal_pending": false
+        }
+      },
+      {
+        "name": "win-3",
+        "exit_code": 0,
+        "log_sha256": "310193e52a237d959bce79749a0e120582efe2ddca327a8d510204316468427e",
+        "engine_diagnostics": [],
+        "transitions": [
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 183,
+            "scene": "res://scenes/table/table.tscn",
+            "scripts": 6,
+            "subthreads": false,
+            "threaded_wait_us": 14754
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 1151,
+            "scene": "res://scenes/battle/last_battery/battle.tscn",
+            "scripts": 9,
+            "subthreads": false,
+            "threaded_wait_us": 3451
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 125,
+            "scene": "res://scenes/reward/reward.tscn",
+            "scripts": 3,
+            "subthreads": false,
+            "threaded_wait_us": 3867
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 128,
+            "scene": "res://scenes/reward/reward.tscn",
+            "scripts": 3,
+            "subthreads": false,
+            "threaded_wait_us": 4013
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 479,
+            "scene": "res://scenes/table/table.tscn",
+            "scripts": 6,
+            "subthreads": false,
+            "threaded_wait_us": 10743
+          }
+        ],
+        "max_main_thread_us": 1151,
+        "boot": {
+          "before_scene": true,
+          "initial_frames": 0,
+          "main_thread_us": 1328771,
+          "paths": [
+            "res://scenes/table/table.tscn",
+            "res://scenes/battle/battle.tscn",
+            "res://scenes/battle/last_battery/battle.tscn",
+            "res://scenes/reward/reward.tscn"
+          ],
+          "static_memory_delta_bytes": 42406899,
+          "unique_scripts": 17
+        },
+        "warm_budget_us": 16667,
+        "interactive_warm_budget_pass": true,
+        "receipt": {
+          "checks": 23,
+          "failures": 0,
+          "mode": "win",
+          "variant": 3,
+          "slot": 7,
+          "resolved": 7,
+          "last_deal_pending": false
+        }
+      },
+      {
+        "name": "loss-1",
+        "exit_code": 0,
+        "log_sha256": "1b1c79ecdb94a289fde2959076c095f051d78dbe9116826611c0036deb61f7d8",
+        "engine_diagnostics": [],
+        "transitions": [
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 168,
+            "scene": "res://scenes/table/table.tscn",
+            "scripts": 6,
+            "subthreads": false,
+            "threaded_wait_us": 15747
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 629,
+            "scene": "res://scenes/battle/last_battery/battle.tscn",
+            "scripts": 9,
+            "subthreads": false,
+            "threaded_wait_us": 3001
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 421,
+            "scene": "res://scenes/battle/last_battery/battle.tscn",
+            "scripts": 9,
+            "subthreads": false,
+            "threaded_wait_us": 3535
+          }
+        ],
+        "max_main_thread_us": 629,
+        "boot": {
+          "before_scene": true,
+          "initial_frames": 0,
+          "main_thread_us": 1189844,
+          "paths": [
+            "res://scenes/table/table.tscn",
+            "res://scenes/battle/battle.tscn",
+            "res://scenes/battle/last_battery/battle.tscn",
+            "res://scenes/reward/reward.tscn"
+          ],
+          "static_memory_delta_bytes": 42406899,
+          "unique_scripts": 17
+        },
+        "warm_budget_us": 16667,
+        "interactive_warm_budget_pass": true,
+        "receipt": {
+          "checks": 21,
+          "failures": 0,
+          "mode": "loss",
+          "variant": 1,
+          "slot": 6,
+          "resolved": 5,
+          "last_deal_pending": true
+        }
+      },
+      {
+        "name": "reject-2",
+        "exit_code": 0,
+        "log_sha256": "71dba79ffc9ea86a53e4af05d5c321e8d3ee177cc77b4556ed1e9bfa40087a86",
+        "engine_diagnostics": [],
+        "transitions": [
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 223,
+            "scene": "res://scenes/table/table.tscn",
+            "scripts": 6,
+            "subthreads": false,
+            "threaded_wait_us": 15246
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 161,
+            "scene": "res://scenes/battle/battle.tscn",
+            "scripts": 5,
+            "subthreads": false,
+            "threaded_wait_us": 3121
+          }
+        ],
+        "max_main_thread_us": 223,
+        "boot": {
+          "before_scene": true,
+          "initial_frames": 0,
+          "main_thread_us": 1243746,
+          "paths": [
+            "res://scenes/table/table.tscn",
+            "res://scenes/battle/battle.tscn",
+            "res://scenes/battle/last_battery/battle.tscn",
+            "res://scenes/reward/reward.tscn"
+          ],
+          "static_memory_delta_bytes": 42406899,
+          "unique_scripts": 17
+        },
+        "warm_budget_us": 16667,
+        "interactive_warm_budget_pass": true,
+        "receipt": {
+          "checks": 13,
+          "failures": 0,
+          "mode": "reject",
+          "variant": 2,
+          "slot": 7,
+          "resolved": 6,
+          "last_deal_pending": false
+        }
+      }
+    ]
+  },
+  "opt_out": {
+    "log_sha256": "1ac6ff434b4eef70df6d7726df84cbe346e5454a81e2e7726b4d2a4caf3de25e",
+    "exit_code": 0,
+    "markers": {
+      "SCENE_SCRIPT_BOOT": [],
+      "SCENE_SCRIPT_WARM": [],
+      "BATTERY610_REGISTERED_RESULT": [
+        {
+          "checks": 13,
+          "failures": 0,
+          "last_deal_pending": false,
+          "mode": "reject",
+          "resolved": 6,
+          "slot": 7,
+          "variant": 2
+        }
+      ]
+    },
+    "engine_diagnostics": [
+      "WARNING: 14 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+      "Leaked instance: RefCounted:9223372370637489858 - Reference count: 0",
+      "Leaked instance: RefCounted:9223372354380367627 - Reference count: 0",
+      "Leaked instance: RefCounted:9223372368120912237 - Reference count: 0",
+      "Leaked instance: RefCounted:9223372371509909874 - Reference count: 0",
+      "Leaked instance: RefCounted:9223372367382714739 - Reference count: 0",
+      "Leaked instance: RefCounted:9223372363825944954 - Reference count: 0",
+      "Leaked instance: RefCounted:9223372362819312002 - Reference count: 0",
+      "Leaked instance: RefCounted:9223372363456846216 - Reference count: 0",
+      "Leaked instance: RefCounted:9223372367802145161 - Reference count: 0",
+      "Leaked instance: RefCounted:9223372342116227491 - Reference count: 0",
+      "Leaked instance: RefCounted:9223372347837258194 - Reference count: 0",
+      "Leaked instance: RefCounted:9223372346948065771 - Reference count: 0",
+      "Leaked instance: RefCounted:9223372342468549107 - Reference count: 0",
+      "Leaked instance: RefCounted:9223372371308583571 - Reference count: 0"
+    ]
+  },
+  "original_warm_mode": {
+    "log_sha256": "ded8de6cc5161b9441097b79ba9724c8331a93c886ebc143d2eaee573940f5e3",
+    "exit_code": 0,
+    "markers": {
+      "SCENE_SCRIPT_BOOT": [],
+      "SCENE_SCRIPT_WARM": [
+        {
+          "boot_prepared": false,
+          "loaded": true,
+          "main_thread_us": 173,
+          "scene": "res://scenes/table/table.tscn",
+          "scripts": 6,
+          "subthreads": false,
+          "threaded_wait_us": 13402
+        },
+        {
+          "boot_prepared": false,
+          "loaded": true,
+          "main_thread_us": 360618,
+          "scene": "res://scenes/battle/battle.tscn",
+          "scripts": 5,
+          "subthreads": false,
+          "threaded_wait_us": 4411
+        }
+      ],
+      "BATTERY610_REGISTERED_RESULT": [
+        {
+          "checks": 13,
+          "failures": 0,
+          "last_deal_pending": false,
+          "mode": "reject",
+          "resolved": 6,
+          "slot": 7,
+          "variant": 2
+        }
+      ]
+    },
+    "engine_diagnostics": []
+  },
+  "gut": {
+    "tests": 7,
+    "assertions": 80,
+    "log_sha256": "0183821d194b0a930758a28149563b9be0821a33cba84bb1ed54412f1f5c0b85"
+  },
+  "negative_rejects": [
+    "late-boot",
+    "unprepared-transition",
+    "slow-transition",
+    "no-boot"
+  ],
+  "limits": [
+    "Timing measures script preparation only; not native end-to-end frame time.",
+    "Static memory delta at warm startup not persistent incremental RSS or full run peak.",
+    "Native actual 6.11 remains in_progress; new boot native CI needed.",
+    "Ordinary F5/F6 and live deck unchanged."
+  ]
+}

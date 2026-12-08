@@ -1168,7 +1168,7 @@ func _resolve_debtor_bones(choice: String) -> void:
 	match choice:
 		"gamble":
 			RunState.set_event_outcome("debtor_bones", "gamble")
-			presentation_roll_success = randf() < 0.5
+			presentation_roll_success = RunState.act1_random.unit_float("campaign","event_roll:"+RunState.active_card_id) < 0.5
 			if presentation_roll_success:
 				RunState.gold += 45
 				_finish("Кости падают удачно. Получено 45 золота.")
@@ -1214,7 +1214,7 @@ func _resolve_faceless_card(choice: String) -> void:
 
 	match choice:
 		"reveal":
-			var outcome := randi_range(0, 2)
+			var outcome := RunState.act1_random.integer("campaign","event_outcome:"+RunState.active_card_id,0,2)
 			match outcome:
 				0:
 					RunState.gold += 60
@@ -1379,7 +1379,7 @@ func _resolve_rattling_bridge(choice: String) -> void:
 
 	match choice:
 		"rush":
-			presentation_roll_success = randf() < 0.5
+			presentation_roll_success = RunState.act1_random.unit_float("campaign","event_roll:"+RunState.active_card_id) < 0.5
 			if presentation_roll_success:
 				RunState.gold += 25
 				_finish("Мост выдерживает. Между костями нашлось 25 золота.")

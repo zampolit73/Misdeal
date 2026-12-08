@@ -215,10 +215,9 @@ func _hero_name(role: String) -> String:
 
 func _relic_icon(id: String) -> Texture2D:
 	if not _relic_textures.has(id):
-		var source := RELIC_ART.get_reliquary_texture(id)
+		var source := RELIC_ART.get_trimmed_reliquary_texture(id)
 		if source != null:
-			var image := source.get_image()
-			_relic_textures[id] = ImageTexture.create_from_image(image.get_region(image.get_used_rect()))
+			_relic_textures[id] = source
 	return _relic_textures.get(id) as Texture2D
 
 

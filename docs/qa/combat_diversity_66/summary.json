@@ -1,0 +1,873 @@
+{
+  "diagnostic_gate": {
+    "115": {
+      "checks": {
+        "all_wins": true,
+        "mid_pressure": true,
+        "no_added_downs": true,
+        "wounded_benefit": true
+      },
+      "pass": true
+    },
+    "135": {
+      "checks": {
+        "all_wins": true,
+        "mid_pressure": true,
+        "no_added_downs": true,
+        "wounded_benefit": true
+      },
+      "pass": true
+    }
+  },
+  "exact_6_5_controls": 44,
+  "factors": {
+    "115": {
+      "all": {
+        "bolt_damage": 1131.0365,
+        "cancellations": 16,
+        "cases": 44,
+        "contacts": 93,
+        "human_downs": 8,
+        "jack_downs": 4,
+        "max_loss_pct": 61.93,
+        "mean_battle_seconds": 9.199,
+        "mean_carried_hp_loss_pct": 35.257,
+        "min_loss_pct": 18.438,
+        "resolves": 80,
+        "warnings": 96,
+        "wins": 44
+      },
+      "early_solos": {
+        "bolt_damage": 279.312,
+        "cancellations": 4,
+        "cases": 12,
+        "contacts": 24,
+        "human_downs": 0,
+        "jack_downs": 0,
+        "max_loss_pct": 60.385,
+        "mean_battle_seconds": 9.628,
+        "mean_carried_hp_loss_pct": 45.938,
+        "min_loss_pct": 30.658,
+        "resolves": 24,
+        "warnings": 28,
+        "wins": 12
+      },
+      "mid": {
+        "bolt_damage": 458.942,
+        "cancellations": 4,
+        "cases": 20,
+        "contacts": 40,
+        "human_downs": 4,
+        "jack_downs": 0,
+        "max_loss_pct": 34.105,
+        "mean_battle_seconds": 8.649,
+        "mean_carried_hp_loss_pct": 30.145,
+        "min_loss_pct": 25.14,
+        "resolves": 34,
+        "warnings": 38,
+        "wins": 20
+      },
+      "mid_spread": {
+        "bolt_damage": 216.821,
+        "cancellations": 1,
+        "cases": 10,
+        "contacts": 19,
+        "human_downs": 2,
+        "jack_downs": 0,
+        "max_loss_pct": 33.439,
+        "mean_battle_seconds": 8.298,
+        "mean_carried_hp_loss_pct": 29.652,
+        "min_loss_pct": 25.14,
+        "resolves": 17,
+        "warnings": 18,
+        "wins": 10
+      },
+      "quick": {
+        "bolt_damage": 614.537,
+        "cancellations": 9,
+        "cases": 22,
+        "contacts": 50,
+        "human_downs": 4,
+        "jack_downs": 2,
+        "max_loss_pct": 61.93,
+        "mean_battle_seconds": 9.51,
+        "mean_carried_hp_loss_pct": 36.322,
+        "min_loss_pct": 18.438,
+        "resolves": 41,
+        "warnings": 50,
+        "wins": 22
+      },
+      "solo": {
+        "bolt_damage": 540.408,
+        "cancellations": 8,
+        "cases": 24,
+        "contacts": 48,
+        "human_downs": 0,
+        "jack_downs": 0,
+        "max_loss_pct": 60.385,
+        "mean_battle_seconds": 10.077,
+        "mean_carried_hp_loss_pct": 38.559,
+        "min_loss_pct": 26.568,
+        "resolves": 48,
+        "warnings": 56,
+        "wins": 24
+      },
+      "spread": {
+        "bolt_damage": 516.4995,
+        "cancellations": 7,
+        "cases": 22,
+        "contacts": 43,
+        "human_downs": 4,
+        "jack_downs": 2,
+        "max_loss_pct": 60.385,
+        "mean_battle_seconds": 8.888,
+        "mean_carried_hp_loss_pct": 34.191,
+        "min_loss_pct": 18.438,
+        "resolves": 39,
+        "warnings": 46,
+        "wins": 22
+      },
+      "wounded": {
+        "bolt_damage": 340.4115,
+        "cancellations": 4,
+        "cases": 8,
+        "contacts": 25,
+        "human_downs": 4,
+        "jack_downs": 0,
+        "max_loss_pct": 61.93,
+        "mean_battle_seconds": 11.071,
+        "mean_carried_hp_loss_pct": 40.423,
+        "min_loss_pct": 29.521,
+        "resolves": 18,
+        "warnings": 22,
+        "wins": 8
+      }
+    },
+    "135": {
+      "all": {
+        "bolt_damage": 1327.7385,
+        "cancellations": 16,
+        "cases": 44,
+        "contacts": 93,
+        "human_downs": 8,
+        "jack_downs": 4,
+        "max_loss_pct": 66.777,
+        "mean_battle_seconds": 9.199,
+        "mean_carried_hp_loss_pct": 36.844,
+        "min_loss_pct": 19.609,
+        "resolves": 80,
+        "warnings": 96,
+        "wins": 44
+      },
+      "early_solos": {
+        "bolt_damage": 327.888,
+        "cancellations": 4,
+        "cases": 12,
+        "contacts": 24,
+        "human_downs": 0,
+        "jack_downs": 0,
+        "max_loss_pct": 62.839,
+        "mean_battle_seconds": 9.628,
+        "mean_carried_hp_loss_pct": 47.752,
+        "min_loss_pct": 31.808,
+        "resolves": 24,
+        "warnings": 28,
+        "wins": 12
+      },
+      "mid": {
+        "bolt_damage": 538.758,
+        "cancellations": 4,
+        "cases": 20,
+        "contacts": 40,
+        "human_downs": 4,
+        "jack_downs": 0,
+        "max_loss_pct": 35.664,
+        "mean_battle_seconds": 8.649,
+        "mean_carried_hp_loss_pct": 31.413,
+        "min_loss_pct": 25.912,
+        "resolves": 34,
+        "warnings": 38,
+        "wins": 20
+      },
+      "mid_spread": {
+        "bolt_damage": 254.529,
+        "cancellations": 1,
+        "cases": 10,
+        "contacts": 19,
+        "human_downs": 2,
+        "jack_downs": 0,
+        "max_loss_pct": 34.982,
+        "mean_battle_seconds": 8.298,
+        "mean_carried_hp_loss_pct": 30.851,
+        "min_loss_pct": 25.912,
+        "resolves": 17,
+        "warnings": 18,
+        "wins": 10
+      },
+      "quick": {
+        "bolt_damage": 721.413,
+        "cancellations": 9,
+        "cases": 22,
+        "contacts": 50,
+        "human_downs": 4,
+        "jack_downs": 2,
+        "max_loss_pct": 66.777,
+        "mean_battle_seconds": 9.51,
+        "mean_carried_hp_loss_pct": 38.051,
+        "min_loss_pct": 19.609,
+        "resolves": 41,
+        "warnings": 50,
+        "wins": 22
+      },
+      "solo": {
+        "bolt_damage": 634.392,
+        "cancellations": 8,
+        "cases": 24,
+        "contacts": 48,
+        "human_downs": 0,
+        "jack_downs": 0,
+        "max_loss_pct": 62.839,
+        "mean_battle_seconds": 10.077,
+        "mean_carried_hp_loss_pct": 40.104,
+        "min_loss_pct": 27.795,
+        "resolves": 48,
+        "warnings": 56,
+        "wins": 24
+      },
+      "spread": {
+        "bolt_damage": 606.3255,
+        "cancellations": 7,
+        "cases": 22,
+        "contacts": 43,
+        "human_downs": 4,
+        "jack_downs": 2,
+        "max_loss_pct": 62.839,
+        "mean_battle_seconds": 8.888,
+        "mean_carried_hp_loss_pct": 35.638,
+        "min_loss_pct": 19.609,
+        "resolves": 39,
+        "warnings": 46,
+        "wins": 22
+      },
+      "wounded": {
+        "bolt_damage": 399.61350000000004,
+        "cancellations": 4,
+        "cases": 8,
+        "contacts": 25,
+        "human_downs": 4,
+        "jack_downs": 0,
+        "max_loss_pct": 66.777,
+        "mean_battle_seconds": 11.071,
+        "mean_carried_hp_loss_pct": 42.68,
+        "min_loss_pct": 30.884,
+        "resolves": 18,
+        "warnings": 22,
+        "wins": 8
+      }
+    },
+    "170": {
+      "all": {
+        "bolt_damage": 1585.0369999999996,
+        "cancellations": 21,
+        "cases": 44,
+        "contacts": 89,
+        "human_downs": 13,
+        "jack_downs": 4,
+        "max_loss_pct": 84.738,
+        "mean_battle_seconds": 9.394,
+        "mean_carried_hp_loss_pct": 41.225,
+        "min_loss_pct": 21.658,
+        "resolves": 79,
+        "warnings": 100,
+        "wins": 44
+      },
+      "early_solos": {
+        "bolt_damage": 412.896,
+        "cancellations": 4,
+        "cases": 12,
+        "contacts": 24,
+        "human_downs": 0,
+        "jack_downs": 0,
+        "max_loss_pct": 67.132,
+        "mean_battle_seconds": 9.628,
+        "mean_carried_hp_loss_pct": 50.928,
+        "min_loss_pct": 33.82,
+        "resolves": 24,
+        "warnings": 28,
+        "wins": 12
+      },
+      "mid": {
+        "bolt_damage": 678.4359999999996,
+        "cancellations": 8,
+        "cases": 20,
+        "contacts": 40,
+        "human_downs": 8,
+        "jack_downs": 0,
+        "max_loss_pct": 40.771,
+        "mean_battle_seconds": 8.953,
+        "mean_carried_hp_loss_pct": 35.103,
+        "min_loss_pct": 27.263,
+        "resolves": 34,
+        "warnings": 42,
+        "wins": 20
+      },
+      "mid_spread": {
+        "bolt_damage": 320.5179999999998,
+        "cancellations": 3,
+        "cases": 10,
+        "contacts": 19,
+        "human_downs": 4,
+        "jack_downs": 0,
+        "max_loss_pct": 40.771,
+        "mean_battle_seconds": 8.602,
+        "mean_carried_hp_loss_pct": 34.423,
+        "min_loss_pct": 27.263,
+        "resolves": 17,
+        "warnings": 20,
+        "wins": 10
+      },
+      "quick": {
+        "bolt_damage": 800.4659999999998,
+        "cancellations": 11,
+        "cases": 22,
+        "contacts": 45,
+        "human_downs": 6,
+        "jack_downs": 2,
+        "max_loss_pct": 67.132,
+        "mean_battle_seconds": 9.32,
+        "mean_carried_hp_loss_pct": 40.874,
+        "min_loss_pct": 21.658,
+        "resolves": 39,
+        "warnings": 50,
+        "wins": 22
+      },
+      "solo": {
+        "bolt_damage": 798.8639999999996,
+        "cancellations": 8,
+        "cases": 24,
+        "contacts": 48,
+        "human_downs": 0,
+        "jack_downs": 0,
+        "max_loss_pct": 67.132,
+        "mean_battle_seconds": 10.077,
+        "mean_carried_hp_loss_pct": 42.808,
+        "min_loss_pct": 29.942,
+        "resolves": 48,
+        "warnings": 56,
+        "wins": 24
+      },
+      "spread": {
+        "bolt_damage": 784.5709999999998,
+        "cancellations": 10,
+        "cases": 22,
+        "contacts": 44,
+        "human_downs": 7,
+        "jack_downs": 2,
+        "max_loss_pct": 84.738,
+        "mean_battle_seconds": 9.468,
+        "mean_carried_hp_loss_pct": 41.575,
+        "min_loss_pct": 21.658,
+        "resolves": 40,
+        "warnings": 50,
+        "wins": 22
+      },
+      "wounded": {
+        "bolt_damage": 416.28700000000003,
+        "cancellations": 5,
+        "cases": 8,
+        "contacts": 21,
+        "human_downs": 5,
+        "jack_downs": 0,
+        "max_loss_pct": 84.738,
+        "mean_battle_seconds": 11.385,
+        "mean_carried_hp_loss_pct": 51.757,
+        "min_loss_pct": 33.269,
+        "resolves": 17,
+        "warnings": 22,
+        "wins": 8
+      }
+    }
+  },
+  "first_lock_matches": 88,
+  "ordinary_mid_spread": {
+    "cases": 10,
+    "human_downs": 2,
+    "jack_downs": 0,
+    "max_loss_pct": 25.648,
+    "mean_battle_seconds": 8.293,
+    "mean_carried_hp_loss_pct": 22.014,
+    "min_loss_pct": 17.901,
+    "wins": 10
+  },
+  "paired_comparisons": {
+    "115": {
+      "all": {
+        "a": {
+          "cases": 44,
+          "human_downs": 13,
+          "jack_downs": 4,
+          "max_loss_pct": 84.738,
+          "mean_battle_seconds": 9.394,
+          "mean_carried_hp_loss_pct": 41.225,
+          "min_loss_pct": 21.658,
+          "wins": 44
+        },
+        "b": {
+          "cases": 44,
+          "human_downs": 8,
+          "jack_downs": 4,
+          "max_loss_pct": 61.93,
+          "mean_battle_seconds": 9.199,
+          "mean_carried_hp_loss_pct": 35.257,
+          "min_loss_pct": 18.438,
+          "wins": 44
+        },
+        "b_cheaper": 43,
+        "b_costlier": 1,
+        "b_loses_a_wins": 0,
+        "mean_b_minus_a_pp": -5.968,
+        "pairs": 44
+      },
+      "early_solos": {
+        "a": {
+          "cases": 12,
+          "human_downs": 0,
+          "jack_downs": 0,
+          "max_loss_pct": 67.132,
+          "mean_battle_seconds": 9.628,
+          "mean_carried_hp_loss_pct": 50.928,
+          "min_loss_pct": 33.82,
+          "wins": 12
+        },
+        "b": {
+          "cases": 12,
+          "human_downs": 0,
+          "jack_downs": 0,
+          "max_loss_pct": 60.385,
+          "mean_battle_seconds": 9.628,
+          "mean_carried_hp_loss_pct": 45.938,
+          "min_loss_pct": 30.658,
+          "wins": 12
+        },
+        "b_cheaper": 12,
+        "b_costlier": 0,
+        "b_loses_a_wins": 0,
+        "mean_b_minus_a_pp": -4.99,
+        "pairs": 12
+      },
+      "mid": {
+        "a": {
+          "cases": 20,
+          "human_downs": 8,
+          "jack_downs": 0,
+          "max_loss_pct": 40.771,
+          "mean_battle_seconds": 8.953,
+          "mean_carried_hp_loss_pct": 35.103,
+          "min_loss_pct": 27.263,
+          "wins": 20
+        },
+        "b": {
+          "cases": 20,
+          "human_downs": 4,
+          "jack_downs": 0,
+          "max_loss_pct": 34.105,
+          "mean_battle_seconds": 8.649,
+          "mean_carried_hp_loss_pct": 30.145,
+          "min_loss_pct": 25.14,
+          "wins": 20
+        },
+        "b_cheaper": 20,
+        "b_costlier": 0,
+        "b_loses_a_wins": 0,
+        "mean_b_minus_a_pp": -4.958,
+        "pairs": 20
+      },
+      "mid_spread": {
+        "a": {
+          "cases": 10,
+          "human_downs": 4,
+          "jack_downs": 0,
+          "max_loss_pct": 40.771,
+          "mean_battle_seconds": 8.602,
+          "mean_carried_hp_loss_pct": 34.423,
+          "min_loss_pct": 27.263,
+          "wins": 10
+        },
+        "b": {
+          "cases": 10,
+          "human_downs": 2,
+          "jack_downs": 0,
+          "max_loss_pct": 33.439,
+          "mean_battle_seconds": 8.298,
+          "mean_carried_hp_loss_pct": 29.652,
+          "min_loss_pct": 25.14,
+          "wins": 10
+        },
+        "b_cheaper": 10,
+        "b_costlier": 0,
+        "b_loses_a_wins": 0,
+        "mean_b_minus_a_pp": -4.771,
+        "pairs": 10
+      },
+      "quick": {
+        "a": {
+          "cases": 22,
+          "human_downs": 6,
+          "jack_downs": 2,
+          "max_loss_pct": 67.132,
+          "mean_battle_seconds": 9.32,
+          "mean_carried_hp_loss_pct": 40.874,
+          "min_loss_pct": 21.658,
+          "wins": 22
+        },
+        "b": {
+          "cases": 22,
+          "human_downs": 4,
+          "jack_downs": 2,
+          "max_loss_pct": 61.93,
+          "mean_battle_seconds": 9.51,
+          "mean_carried_hp_loss_pct": 36.322,
+          "min_loss_pct": 18.438,
+          "wins": 22
+        },
+        "b_cheaper": 21,
+        "b_costlier": 1,
+        "b_loses_a_wins": 0,
+        "mean_b_minus_a_pp": -4.552,
+        "pairs": 22
+      },
+      "solo": {
+        "a": {
+          "cases": 24,
+          "human_downs": 0,
+          "jack_downs": 0,
+          "max_loss_pct": 67.132,
+          "mean_battle_seconds": 10.077,
+          "mean_carried_hp_loss_pct": 42.808,
+          "min_loss_pct": 29.942,
+          "wins": 24
+        },
+        "b": {
+          "cases": 24,
+          "human_downs": 0,
+          "jack_downs": 0,
+          "max_loss_pct": 60.385,
+          "mean_battle_seconds": 10.077,
+          "mean_carried_hp_loss_pct": 38.559,
+          "min_loss_pct": 26.568,
+          "wins": 24
+        },
+        "b_cheaper": 24,
+        "b_costlier": 0,
+        "b_loses_a_wins": 0,
+        "mean_b_minus_a_pp": -4.249,
+        "pairs": 24
+      },
+      "spread": {
+        "a": {
+          "cases": 22,
+          "human_downs": 7,
+          "jack_downs": 2,
+          "max_loss_pct": 84.738,
+          "mean_battle_seconds": 9.468,
+          "mean_carried_hp_loss_pct": 41.575,
+          "min_loss_pct": 21.658,
+          "wins": 22
+        },
+        "b": {
+          "cases": 22,
+          "human_downs": 4,
+          "jack_downs": 2,
+          "max_loss_pct": 60.385,
+          "mean_battle_seconds": 8.888,
+          "mean_carried_hp_loss_pct": 34.191,
+          "min_loss_pct": 18.438,
+          "wins": 22
+        },
+        "b_cheaper": 22,
+        "b_costlier": 0,
+        "b_loses_a_wins": 0,
+        "mean_b_minus_a_pp": -7.384,
+        "pairs": 22
+      },
+      "wounded": {
+        "a": {
+          "cases": 8,
+          "human_downs": 5,
+          "jack_downs": 0,
+          "max_loss_pct": 84.738,
+          "mean_battle_seconds": 11.385,
+          "mean_carried_hp_loss_pct": 51.757,
+          "min_loss_pct": 33.269,
+          "wins": 8
+        },
+        "b": {
+          "cases": 8,
+          "human_downs": 4,
+          "jack_downs": 0,
+          "max_loss_pct": 61.93,
+          "mean_battle_seconds": 11.071,
+          "mean_carried_hp_loss_pct": 40.423,
+          "min_loss_pct": 29.521,
+          "wins": 8
+        },
+        "b_cheaper": 7,
+        "b_costlier": 1,
+        "b_loses_a_wins": 0,
+        "mean_b_minus_a_pp": -11.334,
+        "pairs": 8
+      }
+    },
+    "135": {
+      "all": {
+        "a": {
+          "cases": 44,
+          "human_downs": 13,
+          "jack_downs": 4,
+          "max_loss_pct": 84.738,
+          "mean_battle_seconds": 9.394,
+          "mean_carried_hp_loss_pct": 41.225,
+          "min_loss_pct": 21.658,
+          "wins": 44
+        },
+        "b": {
+          "cases": 44,
+          "human_downs": 8,
+          "jack_downs": 4,
+          "max_loss_pct": 66.777,
+          "mean_battle_seconds": 9.199,
+          "mean_carried_hp_loss_pct": 36.844,
+          "min_loss_pct": 19.609,
+          "wins": 44
+        },
+        "b_cheaper": 43,
+        "b_costlier": 1,
+        "b_loses_a_wins": 0,
+        "mean_b_minus_a_pp": -4.38,
+        "pairs": 44
+      },
+      "early_solos": {
+        "a": {
+          "cases": 12,
+          "human_downs": 0,
+          "jack_downs": 0,
+          "max_loss_pct": 67.132,
+          "mean_battle_seconds": 9.628,
+          "mean_carried_hp_loss_pct": 50.928,
+          "min_loss_pct": 33.82,
+          "wins": 12
+        },
+        "b": {
+          "cases": 12,
+          "human_downs": 0,
+          "jack_downs": 0,
+          "max_loss_pct": 62.839,
+          "mean_battle_seconds": 9.628,
+          "mean_carried_hp_loss_pct": 47.752,
+          "min_loss_pct": 31.808,
+          "wins": 12
+        },
+        "b_cheaper": 12,
+        "b_costlier": 0,
+        "b_loses_a_wins": 0,
+        "mean_b_minus_a_pp": -3.175,
+        "pairs": 12
+      },
+      "mid": {
+        "a": {
+          "cases": 20,
+          "human_downs": 8,
+          "jack_downs": 0,
+          "max_loss_pct": 40.771,
+          "mean_battle_seconds": 8.953,
+          "mean_carried_hp_loss_pct": 35.103,
+          "min_loss_pct": 27.263,
+          "wins": 20
+        },
+        "b": {
+          "cases": 20,
+          "human_downs": 4,
+          "jack_downs": 0,
+          "max_loss_pct": 35.664,
+          "mean_battle_seconds": 8.649,
+          "mean_carried_hp_loss_pct": 31.413,
+          "min_loss_pct": 25.912,
+          "wins": 20
+        },
+        "b_cheaper": 20,
+        "b_costlier": 0,
+        "b_loses_a_wins": 0,
+        "mean_b_minus_a_pp": -3.691,
+        "pairs": 20
+      },
+      "mid_spread": {
+        "a": {
+          "cases": 10,
+          "human_downs": 4,
+          "jack_downs": 0,
+          "max_loss_pct": 40.771,
+          "mean_battle_seconds": 8.602,
+          "mean_carried_hp_loss_pct": 34.423,
+          "min_loss_pct": 27.263,
+          "wins": 10
+        },
+        "b": {
+          "cases": 10,
+          "human_downs": 2,
+          "jack_downs": 0,
+          "max_loss_pct": 34.982,
+          "mean_battle_seconds": 8.298,
+          "mean_carried_hp_loss_pct": 30.851,
+          "min_loss_pct": 25.912,
+          "wins": 10
+        },
+        "b_cheaper": 10,
+        "b_costlier": 0,
+        "b_loses_a_wins": 0,
+        "mean_b_minus_a_pp": -3.572,
+        "pairs": 10
+      },
+      "quick": {
+        "a": {
+          "cases": 22,
+          "human_downs": 6,
+          "jack_downs": 2,
+          "max_loss_pct": 67.132,
+          "mean_battle_seconds": 9.32,
+          "mean_carried_hp_loss_pct": 40.874,
+          "min_loss_pct": 21.658,
+          "wins": 22
+        },
+        "b": {
+          "cases": 22,
+          "human_downs": 4,
+          "jack_downs": 2,
+          "max_loss_pct": 66.777,
+          "mean_battle_seconds": 9.51,
+          "mean_carried_hp_loss_pct": 38.051,
+          "min_loss_pct": 19.609,
+          "wins": 22
+        },
+        "b_cheaper": 21,
+        "b_costlier": 1,
+        "b_loses_a_wins": 0,
+        "mean_b_minus_a_pp": -2.823,
+        "pairs": 22
+      },
+      "solo": {
+        "a": {
+          "cases": 24,
+          "human_downs": 0,
+          "jack_downs": 0,
+          "max_loss_pct": 67.132,
+          "mean_battle_seconds": 10.077,
+          "mean_carried_hp_loss_pct": 42.808,
+          "min_loss_pct": 29.942,
+          "wins": 24
+        },
+        "b": {
+          "cases": 24,
+          "human_downs": 0,
+          "jack_downs": 0,
+          "max_loss_pct": 62.839,
+          "mean_battle_seconds": 10.077,
+          "mean_carried_hp_loss_pct": 40.104,
+          "min_loss_pct": 27.795,
+          "wins": 24
+        },
+        "b_cheaper": 24,
+        "b_costlier": 0,
+        "b_loses_a_wins": 0,
+        "mean_b_minus_a_pp": -2.704,
+        "pairs": 24
+      },
+      "spread": {
+        "a": {
+          "cases": 22,
+          "human_downs": 7,
+          "jack_downs": 2,
+          "max_loss_pct": 84.738,
+          "mean_battle_seconds": 9.468,
+          "mean_carried_hp_loss_pct": 41.575,
+          "min_loss_pct": 21.658,
+          "wins": 22
+        },
+        "b": {
+          "cases": 22,
+          "human_downs": 4,
+          "jack_downs": 2,
+          "max_loss_pct": 62.839,
+          "mean_battle_seconds": 8.888,
+          "mean_carried_hp_loss_pct": 35.638,
+          "min_loss_pct": 19.609,
+          "wins": 22
+        },
+        "b_cheaper": 22,
+        "b_costlier": 0,
+        "b_loses_a_wins": 0,
+        "mean_b_minus_a_pp": -5.937,
+        "pairs": 22
+      },
+      "wounded": {
+        "a": {
+          "cases": 8,
+          "human_downs": 5,
+          "jack_downs": 0,
+          "max_loss_pct": 84.738,
+          "mean_battle_seconds": 11.385,
+          "mean_carried_hp_loss_pct": 51.757,
+          "min_loss_pct": 33.269,
+          "wins": 8
+        },
+        "b": {
+          "cases": 8,
+          "human_downs": 4,
+          "jack_downs": 0,
+          "max_loss_pct": 66.777,
+          "mean_battle_seconds": 11.071,
+          "mean_carried_hp_loss_pct": 42.68,
+          "min_loss_pct": 30.884,
+          "wins": 8
+        },
+        "b_cheaper": 7,
+        "b_costlier": 1,
+        "b_loses_a_wins": 0,
+        "mean_b_minus_a_pp": -9.078,
+        "pairs": 8
+      }
+    }
+  },
+  "recommendation_percent": 135,
+  "runtime": {
+    "caption_body_intersections": 0,
+    "caption_owner_errors": 0,
+    "caption_rects": 421739,
+    "cases": 132,
+    "checks": 5808,
+    "contact_hits": 847,
+    "failures": 0,
+    "profiles": 11,
+    "proof_contacts": 186,
+    "triplets": 44
+  },
+  "unmitigated_nonlethal_proofs": 186,
+  "local_regressions": {
+    "route_smoke": {
+      "checks": 91,
+      "failures": 0,
+      "routes": 6,
+      "replays": 6
+    },
+    "original_63": {
+      "cases": 32,
+      "exact_pairs": 16,
+      "checks": 60461,
+      "failures": 0
+    },
+    "hub_navigation": {
+      "checks": 51,
+      "failures": 0,
+      "known_exit_leaks": 2
+    }
+  }
+}

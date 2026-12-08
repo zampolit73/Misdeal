@@ -30,6 +30,7 @@ static func scene_actions(id: String, party: Array) -> Array[String]:
 
 func configure_scene(id: String, party: Array, resolved_action: String, has_jack := false) -> bool:
 	available = false
+	_frame_bounds.clear()
 	if id not in IDS or party.is_empty() or party.size()>3 or resolved_action not in scene_actions(id,party):
 		return false
 	roles.clear()
@@ -260,7 +261,7 @@ func seek(time: float) -> void:
 		jack.texture=jack_frames.get_frame_texture(label,frame)
 		jack.texture_filter = VIS.filter_for(jack.texture)
 		jack.flip_h=direction<0
-		var used:=VIS.logical_image(jack.texture).get_used_rect()
+		var used:=_logical_frame_bounds(jack.texture)
 		var factor:=dog_height/jack_body_px
 		jack.scale=Vector2.ONE*factor
 		jack.position=foot-Vector2(0,(float(used.end.y)-48.0)*factor)

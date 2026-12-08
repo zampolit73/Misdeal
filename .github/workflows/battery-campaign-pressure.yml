@@ -1,0 +1,81 @@
+name: Last Battery natural VI-VII campaign pressure
+"on":
+  workflow_dispatch:
+  push:
+    branches: [main, art/battery-role-concepts]
+    paths:
+      - '.github/workflows/battery-campaign-pressure.yml'
+      - 'scripts/dev/battery_campaign_trial_run.gd'
+      - 'scripts/dev/combat_diversity_battery*.gd'
+      - 'scripts/dev/act1_control_run.gd'
+      - 'scripts/dev/combat_diversity_pilot_battle.gd'
+      - 'scripts/dev/combat_diversity_hazard.gd'
+      - 'scripts/dev/battery_campaign_guard_smoke.gd'
+      - 'scripts/dev/battery_damage_route_smoke.gd'
+      - 'scripts/ci/verify_kennels_campaign_trial.py'
+      - 'scenes/dev/battery_campaign_trial/**'
+      - 'docs/qa/combat_diversity_47/profiles.json'
+      - 'scripts/ci/verify_battery_campaign_trial.py'
+      - 'scripts/core/**'
+      - 'scripts/battle/**'
+      - 'resources/encounters/**'
+      - 'resources/units/**'
+      - 'resources/cards/**'
+      - 'resources/artifacts/**'
+      - 'resources/upgrades/**'
+      - 'docs/qa/combat_diversity_67/solo_followup.txt'
+      - 'docs/qa/combat_diversity_67/cases.txt'
+permissions:
+  contents: read
+jobs:
+  natural_pressure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery67"
+          mkdir -p "$dest/logs"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Run 27 isolated natural campaign routes
+        run: |
+          set -euo pipefail
+          export dest="$RUNNER_TEMP/battery67"
+          awk '{print $0,"control"; print $0,"battery170"; print $0,"battery135"}' docs/qa/combat_diversity_67/cases.txt docs/qa/combat_diversity_67/solo_followup.txt |
+            xargs -P2 -n6 bash -c '
+              set -euo pipefail
+              home=$(mktemp -d /tmp/misdeal-control-XXXXXX)
+              trap '\''rm -rf "$home"'\'' EXIT
+              log="$dest/logs/$1-$2-$3-$5-$6.log"
+              XDG_DATA_HOME="$home" timeout 300s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/battery_campaign_trial_run.gd -- "$@" >"$log" 2>&1 || { tail -80 "$log"; exit 1; }
+              echo "TERMINAL $1 $2 $3 $5 $6"
+            ' _
+      - name: Verify exact triples and summarize
+        run: python3 scripts/ci/verify_battery_campaign_trial.py "$RUNNER_TEMP/battery67/logs" "$RUNNER_TEMP/battery67/results.json"
+      - name: Headless activation gate and unchanged F6 routes
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery67"
+          for prefix in misdeal-control- misdeal-ordinary-; do
+            home=$(mktemp -d "/tmp/${prefix}XXXXXX")
+            XDG_DATA_HOME="$home" timeout 120s "$GODOT" --headless --path . --script res://scripts/dev/battery_campaign_guard_smoke.gd 2>&1 | tee "$dest/guard-${prefix}.log"
+            rm -rf "$home"
+            grep -q 'BATTERY_CAMPAIGN_GUARD_RESULT' "$dest/guard-${prefix}.log"
+            if grep -Eq 'SCRIPT ERROR|Parse Error|BATTERY_CAMPAIGN_GUARD_FAIL' "$dest/guard-${prefix}.log"; then exit 1; fi
+          done
+          XDG_DATA_HOME=$(mktemp -d) timeout 240s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/battery_damage_route_smoke.gd 2>&1 | tee "$dest/f6-smoke.log"
+          grep -q 'BATTERY_DAMAGE_ROUTE_RESULT' "$dest/f6-smoke.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|BATTERY_.*FAIL' "$dest/f6-smoke.log"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery-natural-VI-VII-pressure
+          path: ${{ runner.temp }}/battery67

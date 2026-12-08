@@ -96,8 +96,9 @@ func _build_boots() -> bool:
 
 func configure_scene(id: String, party: Array, resolved_action: String, has_jack := false) -> bool:
 	available = false
+	_frame_bounds.clear()
 	if resolved_action not in camp_actions(id,party): return false
-	if not FileAccess.file_exists(CAMP_PROFILE) or not _load_living_poses(): return false
+	if not FileAccess.file_exists(CAMP_PROFILE) or not _load_living_poses(party, has_jack and "ranger" in party): return false
 	var json: Variant = JSON.parse_string(FileAccess.get_file_as_string(CAMP_PROFILE))
 	if not json is Dictionary or not json.has(id): return false
 	profile = json[id]
@@ -150,7 +151,7 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 		if foreground==null: return false
 	shadow_texture = _make_shadow()
 	var rear := REAR.new()
-	if not rear.build(): return false
+	if not rear.build_for(order): return false
 	rear_frames = REAR.frames
 	for role in order:
 		var source := VIS.side_frames(role)
@@ -305,7 +306,7 @@ func _place_hero(role: String, t: float) -> void:
 	else:
 		actor.texture = set.get_frame_texture(clip,frame)
 	actor.texture_filter = VIS.filter_for(actor.texture)
-	var bounds := VIS.logical_image(actor.texture).get_used_rect()
+	var bounds := _logical_frame_bounds(actor.texture)
 	actor.position = foot-Vector2(0,(float(bounds.end.y)-48.0)*factor)
 	actor.scale = Vector2.ONE*factor
 	actor.flip_h = facing.x<0

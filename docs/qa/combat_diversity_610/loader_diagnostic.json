@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-08",
+  "source_revision": "176d4e8f793d67cd749568645931df076887e7c0",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "scope": "Local isolated verbose headless rejection route, slot VII, variant 2; actual ordinary Firing Square selected instead of Battery. Diagnostic only, not an actual native or production gate.",
+  "source_blob_restored": "f7866ae787fc5e4a25f54c5748e03afbebcb809e",
+  "result": {
+    "checks": 13,
+    "failures": 0,
+    "last_deal_pending": false,
+    "mode": "reject",
+    "resolved": 6,
+    "slot": 7,
+    "variant": 2
+  },
+  "cases": [
+    {
+      "loader": "normal threaded, use_sub_threads=true",
+      "retained": 14,
+      "refcount_zero": 14,
+      "log_sha256": "3a82e97aed8cc152e30f747034c8ce7d8648937578efe9c3889fe84509a3ff4c"
+    },
+    {
+      "loader": "threaded, use_sub_threads=false (temporary edit)",
+      "retained": 13,
+      "refcount_zero": 13,
+      "log_sha256": "d442aeb8bb423c1096733ddab2313658cec313f1e5fb86984de9d9981f259841"
+    },
+    {
+      "loader": "direct ResourceLoader.load (temporary edit)",
+      "retained": 0,
+      "refcount_zero": 0,
+      "log_sha256": "5c2d89379711cab39fc88a95161f729605106f99db79bc76be42a05c7c941c2d"
+    }
+  ],
+  "interpretation": "Same complete functional receipt across all three modes. The issue also reproduces without fighting Last Battery. Association with asynchronous loader on this route, not proof of a universal root cause or safe production replacement. No production code change and no gate relaxation.",
+  "ci": {
+    "native_verbose": 48024183597,
+    "staging": 48024183554,
+    "existing_dual_loader": 48017196732,
+    "status_at_recording": "queued"
+  }
+}

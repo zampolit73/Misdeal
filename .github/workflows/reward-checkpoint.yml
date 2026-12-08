@@ -1,0 +1,58 @@
+name: Reward checkpoint phase, exact Continue and cold restart
+"on":
+  workflow_dispatch:
+  push:
+    branches: [art/battery-role-concepts]
+    paths:
+      - '.github/workflows/reward-checkpoint.yml'
+      - 'scripts/core/run_save_service.gd'
+      - 'scripts/core/run_menu.gd'
+      - 'scripts/core/run_state.gd'
+      - 'scripts/core/act1_random_streams.gd'
+      - 'scripts/battle/battle.gd'
+      - 'scripts/reward/**'
+      - 'scripts/dev/reward_checkpoint*.gd'
+      - 'scripts/ci/run_reward_checkpoint.sh'
+      - 'scripts/ci/verify_reward_checkpoint.py'
+      - 'scripts/ci/test_reward_checkpoint_gate.py'
+      - 'tests/unit/test_run_save.gd'
+permissions:
+  contents: read
+env:
+  GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+jobs:
+  reward:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/reward-checkpoint"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Save and relic regression
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/reward-checkpoint"
+          XDG_DATA_HOME=$(mktemp -d) timeout 240s "$GODOT" --headless --path . -s res://addons/gut/gut_cmdln.gd -gconfig= -gtest=res://tests/unit/test_run_save.gd,res://tests/unit/test_relic_reward_presentation.gd,res://tests/unit/test_relic_alpha_crop.gd -gexit 2>&1 | tee "$dest/gut.log"
+          for prefix in misdeal-control misdeal-ordinary; do
+            home=$(mktemp -d /tmp/"$prefix"-XXXXXX)
+            XDG_DATA_HOME="$home" timeout 90s "$GODOT" --headless --path . --script res://scripts/dev/act1_random_streams_smoke.gd 2>&1 | tee "$dest/rng-$prefix.log"
+            rm -rf "$home"
+            grep -q 'ACT1_REPLAY_SMOKE_PASS' "$dest/rng-$prefix.log"
+            if grep -Eq 'SCRIPT ERROR|Parse Error|^ERROR:' "$dest/rng-$prefix.log"; then exit 1; fi
+          done
+      - name: Actual mounted five-phase matrix, cold process and natural victories
+        run: bash scripts/ci/run_reward_checkpoint.sh "$RUNNER_TEMP/reward-checkpoint"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reward-checkpoint-69h
+          path: ${{ runner.temp }}/reward-checkpoint
+          if-no-files-found: error
+          retention-days: 14

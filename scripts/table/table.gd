@@ -71,9 +71,15 @@ func _ready() -> void:
 		SCENE_ROUTER.change_to(self, "res://scenes/run_end/run_end.tscn")
 		return
 
+	var profile: bool = get_tree().root.get_node("SceneTransition")._qa_natural_profile_enabled()
+	var tick := Time.get_ticks_usec() if profile else 0
+	var phases := {}
 	SoundDirector.set_location("castle")
 	offer_buttons = [offer_a_button, offer_b_button]
 	_apply_ui_kit()
+	if profile:
+		phases["ui_kit"]=Time.get_ticks_usec()-tick
+		tick=Time.get_ticks_usec()
 	hold_a_button.pressed.connect(_on_hold_button_pressed.bind(0))
 	hold_b_button.pressed.connect(_on_hold_button_pressed.bind(1))
 	hold_a_button.tooltip_text = "Один раз за Act 1: карта вернётся через две раздачи. Если срок придётся на обязательный бой, она вернётся сразу после него."
@@ -94,6 +100,9 @@ func _ready() -> void:
 	wager_root.visible = false
 	wizard_backdrop.material = null
 	squad_button.pressed.connect(_toggle_squad_status)
+	if profile:
+		phases["controls"]=Time.get_ticks_usec()-tick
+		tick=Time.get_ticks_usec()
 	NAVIGATION.apply(squad_button, "squad")
 	archive_button = Button.new()
 	archive_button.name = "ArchiveGrimoire"
@@ -104,8 +113,14 @@ func _ready() -> void:
 	wager_accept_button.pressed.connect(_accept_wizard_wager)
 	wager_refuse_button.pressed.connect(_refuse_wizard_wager)
 
+	if profile:
+		phases["navigation"]=Time.get_ticks_usec()-tick
+		tick=Time.get_ticks_usec()
 	_configure_card_pivots()
 	add_child(preload("res://scripts/memory/memory_table.gd").new())
+	if profile:
+		phases["memory"]=Time.get_ticks_usec()-tick
+		tick=Time.get_ticks_usec()
 	if not RunState.camp_stop.is_empty():
 		selection_locked = true
 		cards_root.hide()
@@ -115,8 +130,17 @@ func _ready() -> void:
 		add_child(stop)
 		stop.finished.connect(_resume_after_camp_stop)
 	else:
-		_refresh_table()
+		var save := preload("res://scripts/core/run_save_service.gd").instance()
+		# A cached, already presented QA offer must not consume the next
+		# pending narration on reconstruction. Fresh deals still show it.
+		var cached_resume: bool = RunState.act1_random.enabled() and save.loading and not RunState.current_offer_ids.is_empty()
+		if RunState.act1_random.enabled():
+			save.loading = false
+		_refresh_table(not cached_resume)
 	_show_ledger_relic_mark()
+	if profile:
+		phases["refresh_or_camp"]=Time.get_ticks_usec()-tick
+		print("TABLE_READY_PROFILE ",JSON.stringify({"slot":RunState.cards_resolved,"sections_us":phases}))
 
 func _show_ledger_relic_mark() -> void:
 	var root := get_tree().root
@@ -874,6 +898,8 @@ func _play_table_audio(event_name: String) -> void:
 		table_audio.call("play_event", event_name)
 
 func _get_card_type_line(card: RunCardData) -> String:
+	if card.card_id == "last_battery":
+		return "БОЙ • БАЛЛИСТА"
 	if card.card_id == "cursed_kennels":
 		return "БОЙ • РЫВОК"
 	if OS.is_debug_build():

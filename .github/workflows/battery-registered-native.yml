@@ -1,0 +1,59 @@
+name: Last Battery canonical native card and battle review
+"on":
+  workflow_dispatch:
+  push:
+    branches: [art/battery-role-concepts]
+    paths:
+      - '.github/workflows/battery-registered-native.yml'
+      - 'scripts/dev/battery_registered_smoke.gd'
+      - 'scripts/ci/verify_battery_registered_native.py'
+      - 'scripts/core/scene_transition.gd'
+      - 'scripts/ci/verify_battery_loader_candidate.py'
+      - 'resources/cards/last_battery.tres'
+      - 'assets/pixel/card_unification_v1/qa_battery/**'
+permissions:
+  contents: read
+env:
+  GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [win-0, win-3, loss-1, reject-2]
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - name: Import exact revision
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery-canonical"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Actual X11 card, battle and checkpoint input
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery-canonical"
+          case="${{ matrix.case }}"
+          mode="${case%-*}"
+          variant="${case##*-}"
+          home=$(mktemp -d /tmp/misdeal-battery610-XXXXXX)
+          trap 'rm -rf "$home"' EXIT
+          status=0
+          MISDEAL_QA_WARM_SCENE_SCRIPTS=boot MISDEAL_BATTERY_REGISTERED_NATIVE=1 MISDEAL_BATTERY_REGISTERED_CAPTURES="$dest" XDG_DATA_HOME="$home" \
+            timeout 600s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 \
+            "$GODOT" --verbose --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/battery_registered_smoke.gd -- "$mode" "$variant" > "$dest/$case.log" 2>&1 || status=$?
+          echo "$status" > "$dest/$case.exit"
+          python3 scripts/ci/verify_battery_registered_native.py "$dest" "$case"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery-canonical-native-${{ matrix.case }}
+          path: ${{ runner.temp }}/battery-canonical
+          if-no-files-found: error
+          retention-days: 14

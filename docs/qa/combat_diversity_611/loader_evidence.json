@@ -1,0 +1,576 @@
+{
+  "date": "2026-12-08",
+  "baseline_revision": "99c3ab7ec663b03b69c5ca86ebd8e1a7f81bb380",
+  "godot": "4.7.2.stable.official.ed1daf0bf",
+  "remote_dual_matrix": {
+    "run_id": 48017196732,
+    "job_results": {
+      "direct_success": 5,
+      "threaded_failure": 5
+    },
+    "independent_sample_29402": {
+      "direct": {
+        "zip_sha256": "044bb3dbf53e58f12fe8493b8bf4d61a2fb8edd57242e9759e0b2746fe2a3b57",
+        "artifact_id": 16153039010,
+        "verbose": {
+          "log_sha256": "dcce1081a04d98b7834180e6cf55a0de754ccc832fd0cf070f41bf47caa8452f",
+          "refcount_zero": 0,
+          "engine_diagnostics": [],
+          "result": []
+        },
+        "ordinary": {
+          "log_sha256": "a275ea2914997139bf758180e91bb9f5c11bca5551c21ff1ea0d5481287bef5b",
+          "refcount_zero": 0,
+          "engine_diagnostics": [],
+          "result": []
+        }
+      },
+      "threaded": {
+        "zip_sha256": "566134eb95621df2d9739a31d3f1622e167876abd59b8cb09afb93d7dfdbd259",
+        "artifact_id": 16154287068,
+        "verbose": {
+          "log_sha256": "0740c31031d9b345390fa29fbf4c2d5a45f25ad90ac84a493e52f5a4b0750d7f",
+          "refcount_zero": 154,
+          "engine_diagnostics": [
+            "WARNING: 154 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          ],
+          "result": []
+        },
+        "ordinary": {
+          "log_sha256": "0fe9ed451994b97823730a1788c5fcc079deb43321213fe2b308448a2dd08555",
+          "refcount_zero": 0,
+          "engine_diagnostics": [
+            "WARNING: 154 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+          ],
+          "result": []
+        }
+      }
+    }
+  },
+  "remote_native_verbose": {
+    "run_id": 48024183597,
+    "source_revision": "176d4e8f793d67cd749568645931df076887e7c0",
+    "cases": [
+      {
+        "artifact_id": 16154690271,
+        "zip_sha256": "469354d1bebe0dcd20bf2837df7e3d7ec3a6e9ac06fbd20f7448e40c287e6bec",
+        "case": "mage-29228-baseline-7",
+        "checks": 55,
+        "presses": 7,
+        "frames": [
+          {
+            "name": "01_preparation",
+            "sha256": "fb729965eeb822f4030f3f254ebe1f8d924bc90ad7ddfb7f2734f5013beb5e4a"
+          },
+          {
+            "name": "02_warning",
+            "sha256": "d71107553e69ba2294ae56acaba0f6488d3f311cc9cfd7177df3e31bef4423fe"
+          },
+          {
+            "name": "03_discharge",
+            "sha256": "4cd46060dfbe873e89ddb797a31debd97368711e3dcbed5f8196695faa979aff"
+          },
+          {
+            "name": "04_result",
+            "sha256": "be19ebc4aee65a72743e3934db040dfdf0e50b1accbc1ba140fdd3b2d20ce6df"
+          },
+          {
+            "name": "05_reward",
+            "sha256": "a9171f4891ab22516bab3c25718360652889d11bee4b247c28af7a4490927a96"
+          },
+          {
+            "name": "06_table_after",
+            "sha256": "ae70a5139450301547229321ca1e76cfea0c6089f93a7c7e9808886165161e57"
+          }
+        ],
+        "raw_exit": 0,
+        "runtime_errors": [],
+        "retained": 162,
+        "strict_clean": false,
+        "log_sha256": "bf819562b4fed147b071a79542d075a2635cb641423268f9541e77dfd2193eef"
+      },
+      {
+        "artifact_id": 16152233954,
+        "zip_sha256": "a9e3560f2e8a7bdffcf2a9ce3f5c41e75aaffe7cac723269163455be369dd43e",
+        "case": "knight-29402-recruit-7",
+        "checks": 55,
+        "presses": 7,
+        "frames": [
+          {
+            "name": "01_preparation",
+            "sha256": "76bbd7183f69da9d74108068393ffd970ce8a90ff65402fc8f16e07ebb652c83"
+          },
+          {
+            "name": "02_warning",
+            "sha256": "d09dd35654e27faa245a5cc1687aa6e03542a0d2d1dd029da329bee8ae33456f"
+          },
+          {
+            "name": "03_discharge",
+            "sha256": "a0176b291f45d7bb547c548f1d2cc391e9f381abeda45882c6c683eb7fb64d9f"
+          },
+          {
+            "name": "04_result",
+            "sha256": "74f0d0fa1c69c36317176c11abf09f727d99f67df208191acd194becd914feae"
+          },
+          {
+            "name": "05_reward",
+            "sha256": "683f1d8f71f4f27d0dbab8438285394ff810711ee5e46ca926d6640373daf2c6"
+          },
+          {
+            "name": "06_table_after",
+            "sha256": "96e94f9d617e9848adcdc58e8a24d68c8886d9c17f737d5878f1112d210d6530"
+          }
+        ],
+        "raw_exit": 0,
+        "runtime_errors": [],
+        "retained": 162,
+        "strict_clean": false,
+        "log_sha256": "b014b16872a27d94de16aeaed7e76828a206362ed02880b7d97f4891b90120fc"
+      }
+    ]
+  },
+  "remote_staged": {
+    "run_id": 48024183554,
+    "artifact_id": 16152013906,
+    "zip_sha256": "15e1d8c5c1286504c1dd3f99bb3576caf9eede06cea3380e09570efab453dbc9",
+    "routes": {
+      "win-0": {
+        "log_sha256": "88a4a107454167f1a1c06a57383ca640ec738ac4aaf95fd5b25b496b933ea84a",
+        "refcount_zero": 56,
+        "engine_diagnostics": [
+          "WARNING: 56 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        ],
+        "result": [
+          {
+            "checks": 23,
+            "failures": 0,
+            "last_deal_pending": false,
+            "mode": "win",
+            "resolved": 6,
+            "slot": 6,
+            "variant": 0
+          }
+        ]
+      },
+      "win-3": {
+        "log_sha256": "e28628243c52695ebe1c029efbe5ca29e678b423560c69c5b7f667029ad3a1f0",
+        "refcount_zero": 56,
+        "engine_diagnostics": [
+          "WARNING: 56 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        ],
+        "result": [
+          {
+            "checks": 23,
+            "failures": 0,
+            "last_deal_pending": false,
+            "mode": "win",
+            "resolved": 7,
+            "slot": 7,
+            "variant": 3
+          }
+        ]
+      },
+      "loss-1": {
+        "log_sha256": "3773cd8dd316d1367c856d66053d514a017e8ba3892563ccee0d61395f4280fe",
+        "refcount_zero": 39,
+        "engine_diagnostics": [
+          "WARNING: 39 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        ],
+        "result": [
+          {
+            "checks": 21,
+            "failures": 0,
+            "last_deal_pending": true,
+            "mode": "loss",
+            "resolved": 5,
+            "slot": 6,
+            "variant": 1
+          }
+        ]
+      },
+      "reject-2": {
+        "log_sha256": "76841478792503ff4df500626ff3895a059587a8c4f382d9d191e000f448296b",
+        "refcount_zero": 23,
+        "engine_diagnostics": [
+          "WARNING: 23 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        ],
+        "result": [
+          {
+            "checks": 13,
+            "failures": 0,
+            "last_deal_pending": false,
+            "mode": "reject",
+            "resolved": 6,
+            "slot": 7,
+            "variant": 2
+          }
+        ]
+      }
+    }
+  },
+  "local_minimal_travel": {
+    "direct": {
+      "log_sha256": "1d73b06c347527e88e142d1ccd53dab9b83612ed48032128e7ac69ff9f4863ae",
+      "refcount_zero": 0,
+      "result": [
+        "TRAVEL_LOAD_LIFETIME_RESULT direct 3 3 0"
+      ]
+    },
+    "subthreads": {
+      "log_sha256": "4004b0fb505753e71e459fa96bc608d55f5794e67ab7b41a1b2bb72e8b9b6462",
+      "refcount_zero": 13,
+      "result": [
+        "TRAVEL_LOAD_LIFETIME_RESULT subthreads 3 3 0"
+      ]
+    },
+    "warm": {
+      "log_sha256": "965cdffcab0e8304d5f1526ec998b52208adc2c7347e83f6c005d28424a06088",
+      "refcount_zero": 0,
+      "result": [
+        "TRAVEL_LOAD_LIFETIME_RESULT warm 3 3 0"
+      ]
+    }
+  },
+  "local_partial_isolation": {
+    "warm": {
+      "reject-2": {
+        "log_sha256": "9301ca103cdbc33d3560dde97878675072193928ef3f57c26924e3a6b6f9bc4c",
+        "refcount_zero": 0,
+        "engine_diagnostics": [],
+        "result": [
+          {
+            "checks": 13,
+            "failures": 0,
+            "last_deal_pending": false,
+            "mode": "reject",
+            "resolved": 6,
+            "slot": 7,
+            "variant": 2
+          }
+        ]
+      },
+      "win-3": {
+        "log_sha256": "b6e72825be22f0367c92b91ed5cbfa7b42b1e656f4976a21fea61ac97a1bb7ba",
+        "refcount_zero": 5,
+        "engine_diagnostics": [
+          "WARNING: 5 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        ],
+        "result": [
+          {
+            "checks": 23,
+            "failures": 0,
+            "last_deal_pending": false,
+            "mode": "win",
+            "resolved": 7,
+            "slot": 7,
+            "variant": 3
+          }
+        ]
+      },
+      "loss-1": {
+        "log_sha256": "6f32bb657d30c32bd78a35260a4d7881305fd8b6605c96b6cc16a4f62ea246a5",
+        "refcount_zero": 10,
+        "engine_diagnostics": [
+          "WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        ],
+        "result": [
+          {
+            "checks": 21,
+            "failures": 0,
+            "last_deal_pending": true,
+            "mode": "loss",
+            "resolved": 5,
+            "slot": 6,
+            "variant": 1
+          }
+        ]
+      },
+      "win-0": {
+        "log_sha256": "fe8a71a98bee6dcf724c339e726c88250051e8a759bf8ff994e13531a3e2c1ab",
+        "refcount_zero": 5,
+        "engine_diagnostics": [
+          "WARNING: 5 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        ],
+        "result": [
+          {
+            "checks": 23,
+            "failures": 0,
+            "last_deal_pending": false,
+            "mode": "win",
+            "resolved": 6,
+            "slot": 6,
+            "variant": 0
+          }
+        ]
+      }
+    },
+    "warm-single": {
+      "win-0": {
+        "log_sha256": "9e069d72388b4ec65bc6924190167527149e780d02c4963583a6f6d2a3c04a99",
+        "refcount_zero": 0,
+        "engine_diagnostics": [],
+        "result": [
+          {
+            "checks": 23,
+            "failures": 0,
+            "last_deal_pending": false,
+            "mode": "win",
+            "resolved": 6,
+            "slot": 6,
+            "variant": 0
+          }
+        ]
+      },
+      "loss-1": {
+        "log_sha256": "6b8638039618c94ec57734d88b96f51f9dbc8f4f1219c42f0f90c10b20351e43",
+        "refcount_zero": 0,
+        "engine_diagnostics": [],
+        "result": [
+          {
+            "checks": 21,
+            "failures": 0,
+            "last_deal_pending": true,
+            "mode": "loss",
+            "resolved": 5,
+            "slot": 6,
+            "variant": 1
+          }
+        ]
+      }
+    }
+  },
+  "local_candidate": {
+    "mode": "staged",
+    "strict_clean": true,
+    "routes": [
+      {
+        "name": "win-0",
+        "exit_code": 0,
+        "log_sha256": "f557ded9e250555be235e70e541de89b5910b94fa1ad3f1318b01e71e8292cb9",
+        "engine_diagnostics": [],
+        "transitions": [
+          {
+            "loaded": true,
+            "main_thread_us": 182,
+            "scene": "res://scenes/table/table.tscn",
+            "scripts": 6,
+            "subthreads": false,
+            "threaded_wait_us": 13321
+          },
+          {
+            "loaded": true,
+            "main_thread_us": 400693,
+            "scene": "res://scenes/battle/last_battery/battle.tscn",
+            "scripts": 9,
+            "subthreads": false,
+            "threaded_wait_us": 4999
+          },
+          {
+            "loaded": true,
+            "main_thread_us": 201638,
+            "scene": "res://scenes/reward/reward.tscn",
+            "scripts": 3,
+            "subthreads": false,
+            "threaded_wait_us": 4586
+          },
+          {
+            "loaded": true,
+            "main_thread_us": 114,
+            "scene": "res://scenes/reward/reward.tscn",
+            "scripts": 3,
+            "subthreads": false,
+            "threaded_wait_us": 3371
+          },
+          {
+            "loaded": true,
+            "main_thread_us": 246,
+            "scene": "res://scenes/table/table.tscn",
+            "scripts": 6,
+            "subthreads": false,
+            "threaded_wait_us": 8649
+          }
+        ],
+        "max_main_thread_us": 400693,
+        "receipt": {
+          "checks": 23,
+          "failures": 0,
+          "mode": "win",
+          "variant": 0,
+          "slot": 6,
+          "resolved": 6,
+          "last_deal_pending": false
+        }
+      },
+      {
+        "name": "win-3",
+        "exit_code": 0,
+        "log_sha256": "73acfa3467f2981613456439c1004c85f168a76044ed365d91322ea3ed5cf2c1",
+        "engine_diagnostics": [],
+        "transitions": [
+          {
+            "loaded": true,
+            "main_thread_us": 192,
+            "scene": "res://scenes/table/table.tscn",
+            "scripts": 6,
+            "subthreads": false,
+            "threaded_wait_us": 17049
+          },
+          {
+            "loaded": true,
+            "main_thread_us": 442227,
+            "scene": "res://scenes/battle/last_battery/battle.tscn",
+            "scripts": 9,
+            "subthreads": false,
+            "threaded_wait_us": 4798
+          },
+          {
+            "loaded": true,
+            "main_thread_us": 205620,
+            "scene": "res://scenes/reward/reward.tscn",
+            "scripts": 3,
+            "subthreads": false,
+            "threaded_wait_us": 4681
+          },
+          {
+            "loaded": true,
+            "main_thread_us": 125,
+            "scene": "res://scenes/reward/reward.tscn",
+            "scripts": 3,
+            "subthreads": false,
+            "threaded_wait_us": 3686
+          },
+          {
+            "loaded": true,
+            "main_thread_us": 271,
+            "scene": "res://scenes/table/table.tscn",
+            "scripts": 6,
+            "subthreads": false,
+            "threaded_wait_us": 15820
+          }
+        ],
+        "max_main_thread_us": 442227,
+        "receipt": {
+          "checks": 23,
+          "failures": 0,
+          "mode": "win",
+          "variant": 3,
+          "slot": 7,
+          "resolved": 7,
+          "last_deal_pending": false
+        }
+      },
+      {
+        "name": "loss-1",
+        "exit_code": 0,
+        "log_sha256": "3f5f332e2b74075d619c5e669985b5de168ea690856308552085949ebcb5d3b6",
+        "engine_diagnostics": [],
+        "transitions": [
+          {
+            "loaded": true,
+            "main_thread_us": 223,
+            "scene": "res://scenes/table/table.tscn",
+            "scripts": 6,
+            "subthreads": false,
+            "threaded_wait_us": 13191
+          },
+          {
+            "loaded": true,
+            "main_thread_us": 435916,
+            "scene": "res://scenes/battle/last_battery/battle.tscn",
+            "scripts": 9,
+            "subthreads": false,
+            "threaded_wait_us": 3390
+          },
+          {
+            "loaded": true,
+            "main_thread_us": 575,
+            "scene": "res://scenes/battle/last_battery/battle.tscn",
+            "scripts": 9,
+            "subthreads": false,
+            "threaded_wait_us": 3977
+          }
+        ],
+        "max_main_thread_us": 435916,
+        "receipt": {
+          "checks": 21,
+          "failures": 0,
+          "mode": "loss",
+          "variant": 1,
+          "slot": 6,
+          "resolved": 5,
+          "last_deal_pending": true
+        }
+      },
+      {
+        "name": "reject-2",
+        "exit_code": 0,
+        "log_sha256": "73bae7b24ad3e8b17140cbbfd2ed608efa7a1e522060c699c67dcf6083a879ee",
+        "engine_diagnostics": [],
+        "transitions": [
+          {
+            "loaded": true,
+            "main_thread_us": 184,
+            "scene": "res://scenes/table/table.tscn",
+            "scripts": 6,
+            "subthreads": false,
+            "threaded_wait_us": 9953
+          },
+          {
+            "loaded": true,
+            "main_thread_us": 365012,
+            "scene": "res://scenes/battle/battle.tscn",
+            "scripts": 5,
+            "subthreads": false,
+            "threaded_wait_us": 3475
+          }
+        ],
+        "max_main_thread_us": 365012,
+        "receipt": {
+          "checks": 13,
+          "failures": 0,
+          "mode": "reject",
+          "variant": 2,
+          "slot": 7,
+          "resolved": 6,
+          "last_deal_pending": false
+        }
+      }
+    ]
+  },
+  "ordinary_opt_out_regression": {
+    "log_sha256": "4b206aef8f3faa6c565a3e391a31c0b21591f67162dc8097509421707ebc5d89",
+    "refcount_zero": 14,
+    "engine_diagnostics": [
+      "WARNING: 14 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+    ],
+    "result": [
+      {
+        "checks": 13,
+        "failures": 0,
+        "last_deal_pending": false,
+        "mode": "reject",
+        "resolved": 6,
+        "slot": 7,
+        "variant": 2
+      }
+    ]
+  },
+  "gut": {
+    "tests": 6,
+    "passed": 6,
+    "assertions": 49,
+    "log_sha256": "cd0a2cdd7681541e7edc4640f9c2cbdeef3089f7c497c756e7314f99534597fb"
+  },
+  "verifier_negative_rejects": [
+    "wrong-mode",
+    "wrong-receipt",
+    "leak",
+    "no-loader"
+  ],
+  "limitations": [
+    "Functional + headless candidate only; native X11 cannot bind local display. Actual new candidate native CI required.",
+    "Cold synchronous GDScript preparation is a potential visible stall, max observed 442227 us for canonical battle; no production performance pass.",
+    "Import exited 0, no parse errors; preexisting four non-runtime source/evidence image decode/import failures and GUT version request error locally.",
+    "No live deck, release or owner approval; ordinary production loader unchanged."
+  ]
+}

@@ -1,0 +1,59 @@
+name: Last Battery travel frame bounds regression
+"on":
+  workflow_dispatch:
+  push:
+    branches: [art/battery-role-concepts]
+    paths:
+      - '.github/workflows/battery-travel-frame-bounds.yml'
+      - 'scripts/travel/cinematic_v5/*_v5.gd'
+      - 'scripts/dev/travel_frame_bounds_probe.gd'
+      - 'scripts/ci/travel_probe_diagnostics.py'
+      - 'scripts/ci/verify_travel_frame_bounds.py'
+      - 'tests/unit/test_travel_v5_frame_bounds.gd'
+permissions:
+  contents: read
+env:
+  GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+jobs:
+  paired-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - name: Import and verify local geometry/lifetime
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/travel-frame-bounds"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+          XDG_DATA_HOME=$(mktemp -d) timeout 120s "$GODOT" --headless --path . -s res://addons/gut/gut_cmdln.gd -gconfig= -gtest=res://tests/unit/test_travel_v5_frame_bounds.gd -gexit 2>&1 | tee "$dest/gut.log"
+      - name: Actual X11 paired direct and cached geometry
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/travel-frame-bounds"
+          for arm in direct cached; do
+            home=$(mktemp -d /tmp/misdeal-control-621-XXXXXX)
+            status=0
+            XDG_DATA_HOME="$home" timeout 480s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/travel_frame_bounds_probe.gd -- "$arm" > "$dest/$arm.log" 2>&1 || status=$?
+            echo "$status" > "$dest/$arm.exit"
+            rm -rf "$home"
+          done
+          python3 scripts/ci/verify_travel_frame_bounds.py "$dest" X11
+      - name: Actual natural Mage VIII Battery route on X11
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/travel-frame-bounds"
+          args=("$dest" X11 boot mage 29604 baseline choose)
+          xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 python3 scripts/ci/run_battery_natural_profile.py "${args[@]}"
+          python3 scripts/ci/verify_battery_ready_profile.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery-travel-frame-bounds
+          path: ${{ runner.temp }}/travel-frame-bounds
+          if-no-files-found: error
+          retention-days: 14

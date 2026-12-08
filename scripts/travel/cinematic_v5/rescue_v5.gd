@@ -92,24 +92,34 @@ func _layer(path: String, z: int) -> Sprite2D:
 func _walk_height(set: SpriteFrames) -> float:
 	var h := 1.0
 	for i in set.get_frame_count("walk"):
-		h = maxf(h, float(VIS.logical_image(set.get_frame_texture("walk", i)).get_used_rect().size.y))
+		h = maxf(h, float(_logical_frame_bounds(set.get_frame_texture("walk", i)).size.y))
 	return h
 
-func _load_living_poses() -> bool:
-	if living_poses.size() == POSE_ROWS.size(): return true
+func _load_living_poses(party: Array, companion: bool) -> bool:
+	# The committed post-resolution party already includes a joining hero.
+	# Retain only immutable rows used by configurations of this film, never
+	# upload a third hero or the dog solely because their art is in the atlas.
+	var needed: Array = party.duplicate()
+	if companion: needed.append("jack")
+	if needed.all(func(role): return living_poses.has(role)): return true
 	if not FileAccess.file_exists(POSE_ATLAS): return false
 	var image := Image.new()
 	if image.load_webp_from_buffer(Marshalls.base64_to_raw(FileAccess.get_file_as_string(POSE_ATLAS).strip_edges())) != OK: return false
 	if image.get_size() != Vector2i(4*POSE_CELL,4*POSE_CELL): return false
 	var decoded: Dictionary = {}
 	for y in POSE_ROWS.size():
+		var role: String = POSE_ROWS[y]
 		var row: Array[Texture2D] = []
+		var build_row := role in needed and not living_poses.has(role)
 		for x in 4:
 			var cel := image.get_region(Rect2i(x*POSE_CELL,y*POSE_CELL,POSE_CELL,POSE_CELL))
+			# Preserve validation of the full original logical atlas, even
+			# when some roles are not used by this movie.
 			if cel.get_used_rect().size == Vector2i.ZERO: return false
-			row.append(VIS.living_texture(POSE_ROWS[y],x,ImageTexture.create_from_image(cel)))
-		decoded[POSE_ROWS[y]] = row
-	living_poses = decoded
+			if build_row:
+				row.append(VIS.living_texture(role,x,ImageTexture.create_from_image(cel)))
+		if build_row: decoded[role] = row
+	living_poses.merge(decoded)
 	return true
 
 func _load_altar_recovery() -> bool:
@@ -156,7 +166,7 @@ func _place_altar_waiting() -> bool:
 	if source == null or source.get_frame_count("walk") != 6: return false
 	var foot := _p(profile.recovery_anchors[0])
 	var factor := _ppm(maxf(foot.y,float(profile.elevated_support))) * float(STATURE_M["mage"]) / _walk_height(source)
-	var bounds := VIS.logical_image(altar_recovery[0]).get_used_rect()
+	var bounds := _logical_frame_bounds(altar_recovery[0])
 	waiting_layer.position = foot-Vector2(0,(float(bounds.end.y)-48.0)*factor)
 	waiting_layer.scale = Vector2.ONE*factor
 	waiting_layer.modulate = Color(0.88,0.82,0.78)
@@ -169,9 +179,11 @@ func _altar_pose(t: float) -> int:
 
 func configure_scene(id: String, party: Array, resolved_action: String, has_jack := false) -> bool:
 	available = false
+	_frame_bounds.clear()
 	var state := CATALOG.action_for(id, resolved_action, party)
 	if id not in IDS or state.is_empty() or resolved_action not in scene_actions(id,party): return false
-	if not FileAccess.file_exists(PROFILE) or not _load_living_poses(): return false
+	var companion := resolved_action == "recruited" if id == "jack" else has_jack and "ranger" in party
+	if not FileAccess.file_exists(PROFILE) or not _load_living_poses(party, companion): return false
 	var json: Variant = JSON.parse_string(FileAccess.get_file_as_string(PROFILE))
 	if not json is Dictionary or not json.has(id): return false
 	profile = json[id]
@@ -239,7 +251,7 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	shadow_texture = _make_shadow()
 	if id in IDS:
 		var rear := REAR.new()
-		if not rear.build(): return false
+		if not rear.build_for(order): return false
 		rear_frames = REAR.frames
 	for role in order:
 		var source := VIS.side_frames(role)
@@ -456,7 +468,7 @@ func _place_hero(role: String, t: float) -> void:
 	else:
 		actor.texture = set.get_frame_texture("walk", 0) if rear and clip == "idle" else set.get_frame_texture(clip, frame)
 		actor.texture_filter = VIS.filter_for(actor.texture)
-	var bounds := VIS.logical_image(actor.texture).get_used_rect()
+	var bounds := _logical_frame_bounds(actor.texture)
 	actor.position = foot - Vector2(0,(float(bounds.end.y)-48.0)*factor)
 	actor.scale = Vector2.ONE*factor
 	# Hold the action-facing orientation when velocity drops to zero.
@@ -494,7 +506,7 @@ func _place_dog(t: float) -> void:
 	jack.texture = living_poses["jack"][dog_pose_index] if dog_pose_index >= 0 else jack_frames.get_frame_texture(dog_clip,index)
 	jack.texture_filter = VIS.filter_for(jack.texture)
 	var factor := dog_height/jack_body_px
-	var bounds := VIS.logical_image(jack.texture).get_used_rect()
+	var bounds := _logical_frame_bounds(jack.texture)
 	jack.scale = Vector2.ONE*factor
 	jack.position = dog_foot-Vector2(0,(float(bounds.end.y)-48.0)*factor)
 	jack.z_index = 30+int(dog_foot.y)

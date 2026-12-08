@@ -39,10 +39,12 @@ func configure(owner_battle: Control) -> void:
 			plans[hero.visual_role] = plan
 		elif hero.team == 1:
 			first_wave_enemies.append(hero)
+	if battle.has_method("_qa_ready_mark"):battle._qa_ready_mark("planning_prepare")
 	ui = VIEW.new()
-	battle.add_child(ui)
-	ui.build(self)
+	ui.build(self, battle)
+	if battle.has_method("_qa_ready_mark"):battle._qa_ready_mark("planning_build")
 	_refresh_heroes()
+	if battle.has_method("_qa_ready_mark"):battle._qa_ready_mark("planning_heroes")
 	_hide_classic()
 	battle.combat_beginning.connect(_on_combat_beginning)
 	return_button = ui.button(ui, "Боевой план", Vector2(990, 542), Vector2(260, 31), show_planning)

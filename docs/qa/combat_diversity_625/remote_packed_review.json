@@ -1,0 +1,105 @@
+{
+  "revision": "8874932636d972053b20959bdfa0c20476918a53",
+  "workflow_run": 48093058408,
+  "workflow_conclusion": "success",
+  "artifact_id": 16182598749,
+  "artifact_zip_sha256": "f120c6feb351586ab517b5d2d59decaf8ea0a3a245f7c8cde13b896738b9799f",
+  "independent_verifier": "scripts/ci/run_battery_packed.py::verify_pair (unchanged exact revision; result equals published JSON)",
+  "pack_sha256": "de8823ad127824fad2781fa05e2c030f1d1cb4c70a9fc53a52de1f891b1856a5",
+  "pack_bytes": 896853766,
+  "archive_members": 6296,
+  "original_binary_files_exact": 967,
+  "original_text_files_exact": 386,
+  "runtime_exact_raw_files": 967,
+  "fresh_strict_processes": 24,
+  "stage_exact_cases": 4,
+  "stage_checks_per_arm": 80,
+  "party_exact_cases": 8,
+  "party_sampled_states": 80,
+  "staged_max_main_thread_us": {
+    "source": 539,
+    "packed": 2106
+  },
+  "raw_log_sha256": {
+    "battery/packed/party/camp_knight.log": "78219c92cf4bb6df2a8ba92e972e917286cf954bfbfd553d4d8561304ac310c9",
+    "battery/packed/party/camp_mage.log": "42396e7ec447e31f88658375e15139e5e162b0fda8d7c226ad6ce753b3a225d1",
+    "battery/packed/party/camp_solo.log": "92f170a08f29fb3fb7528ecbadf887d28a20637690f18d5c39f491861f61143e",
+    "battery/packed/party/jack_no.log": "730197b493d1d4c706934f6a1053e05530a4ad174f07be6ebf780b827c0253c3",
+    "battery/packed/party/jack_yes.log": "c9e0e986a21450c92b1769ec7ab8243bb80f6856f084a8efb522d6c9534e166d",
+    "battery/packed/party/relic_solo.log": "0cbe769e96cce657c2bc093ddffc458591938c25e2e9d55c0e888b297c9b2fea",
+    "battery/packed/party/rescue_duo.log": "5ab32ebbcea50613419641874f66e730d1bc1a1ca928dc36bce354f60d1356a7",
+    "battery/packed/party/road_duo.log": "34b70634e849b32cb3c2101bf9e002e46d9aef65eeaeb42032430fe6d9b6964f",
+    "battery/packed/staged/loss-1.log": "4528620d7251b449eeece1530c7d68060bda7374ddb04487c3d5811dac24573c",
+    "battery/packed/staged/reject-2.log": "1fe18ec1f698451831e4fd893fb13ba61de80f198b6b4a709ab57235d5c01307",
+    "battery/packed/staged/win-0.log": "c47bab7a62f1af501c10314cfd8432ef45ecc7af833fe5f0b498c4c630bce974",
+    "battery/packed/staged/win-3.log": "f6bebafae20c8bfb6cf31e089f5741531e27e4285a6301d9cc619b5853d1ece6",
+    "battery/source/party/camp_knight.log": "65cd3a4cd2122d647f9b0cce91ada9f03ebb1682a61fc0673bc59e477203949c",
+    "battery/source/party/camp_mage.log": "687a5db74f293ee9cd107872c84c6fe03269872af9482044b8d0a899aae00fd0",
+    "battery/source/party/camp_solo.log": "2e00ea9a0fcafa7c92aa4d98735d87b114c19312dde824f7ea3c454d666accd8",
+    "battery/source/party/jack_no.log": "8920f4ff55285084f1b3113d177aaecdee7ea8ffba9510a1237c6d06aa724a58",
+    "battery/source/party/jack_yes.log": "b0b1ad7032b165cbebced9cd516187341094222b4ed52e8fa525aa0f5b606001",
+    "battery/source/party/relic_solo.log": "1f27997d0c7be711d9afd93f94b115b4aa139e37d92f9bcd7466a6fef3725158",
+    "battery/source/party/rescue_duo.log": "88dc7a4836b4fb678a822e243f6af84feb4c6f7814af74db144660e4499d54e6",
+    "battery/source/party/road_duo.log": "96bdd9299638d9a925e05fa309ddc0a3506104db760074c28ee5165cf530a2ef",
+    "battery/source/staged/loss-1.log": "5c42fbcbaa08b8424b86dc4f0d2dd874c7ab2be14e1b5db1917dfbca133a2e1b",
+    "battery/source/staged/reject-2.log": "bb8c9aa2bc9583604dc6c6364c007c0834795d5024747f98bd0bb2eb39a7d43c",
+    "battery/source/staged/win-0.log": "9835225d913d07a4f1926cd5a66903b3462b0af23d6d7d72b86554e5a9741815",
+    "battery/source/staged/win-3.log": "1033789634ff1945aa11f0ab09f6d6710d5ce2e0c65dcb206ba562e9ae093244",
+    "duplication-summary.log": "52163947d52dac71bd5fb2b162a68029b9130be00896f3a862e9a298f5d165a8",
+    "export.log": "6bc1688b6de513e9b6b885b2a64d9a50b446062da1b5104ae59b759f1589928a",
+    "import.log": "3beb5b6a2b679cca132c47eef6233543ac08a79ed8a3a369b09b9cb4433e9556",
+    "raw-runtime.log": "0fb22fae24deb1c56620f298a58b66622879c3e097da3d57d6ce0ec5b84c432d",
+    "summary.log": "2293bff13b7163c245a7349395e8ecddc675ee6417c7c9388ab78606e9dc756c"
+  },
+  "import_diagnostics_open": [
+    "three historical comparison WebP decode/import failures",
+    "assets/concepts/approved_battle_direction.jpg decode/import failure"
+  ],
+  "export_diagnostics_open": [
+    "1275 ObjectDB instances retained",
+    "141 resources in use at exit",
+    "16 DummyTexture / 64 ShapedTextData / 4 FontAdvanced RIDs"
+  ],
+  "scope": "internal mounted data ZIP; no executable, commercial rights, actual Windows hardware, owner or ordinary F5 loader acceptance",
+  "failed_baseline_smoke": {
+    "run": 48093074849,
+    "job": 147571703034,
+    "tests": 511,
+    "passing": 509,
+    "failed": 2,
+    "assertions_passed": 107545,
+    "assertions_total": 107548,
+    "failures": [
+      "D361 ordinary card count 47 vs 46 and 48 gallery incl XIII vs 47",
+      "Living Arenas 25 registered Act I encounters vs 24"
+    ],
+    "batch03_live_native": "72/72 routes; exit resource diagnostic remains"
+  },
+  "static_contract": {
+    "deck_order": "main 46 IDs + cursed_kennels only",
+    "last_battery": "registered off-deck",
+    "encounter_ids": 25,
+    "canonical_arenas": 16,
+    "deliberate_mutations_rejected": 8,
+    "scope": "static equality checks only"
+  },
+  "local_targeted_gut": {
+    "godot": "4.7.2",
+    "exit": 0,
+    "scripts": 2,
+    "tests": 10,
+    "passing": 10,
+    "assertions": 22865,
+    "elapsed_seconds": 29.0,
+    "art_gallery": "48/48",
+    "living_arenas": "9/9",
+    "import_exit": 0,
+    "script_parse_errors": 0,
+    "known_fixture_warnings": {
+      "Act II unknown RunState card IDs": 18,
+      "bone_shepherd idle frame repair": 1
+    },
+    "gut_log_sha256": "4d7ab80d1b519d54514a50f256e12d85efd8e6f5a79c3e049977678b626142dd",
+    "import_log_sha256": "81aa8231a38dfc2f167d3fbbb7a0761146ecc535548c5265b2db5787adffd74a"
+  }
+}

@@ -111,7 +111,12 @@ static func entries() -> Array[Dictionary]:
 		var card: Resource=load(registry[id])
 		if card==null: continue
 		var battle: bool=card.resolution_type=="combat"
-		rows.append({"id":"card:"+str(id),"group":"БОЙ" if battle else "СОБЫТИЯ","title":str(card.title),"scene":("res://scenes/battle/"+str(id)+"/battle.tscn" if id in ["cursed_armory","cursed_kennels"] else "res://scenes/battle/battle.tscn") if battle else str(card.target_path),"desc":str(card.card_text)+(" · Читаемость боя: V включает/выключает пилот." if id == "last_bell" else ""), "prep":"card","card_id":str(id),"search":str(id)+" "+str(card.type_label), "combat_readability":id == "last_bell"})
+		rows.append({"id":"card:"+str(id),"group":"БОЙ" if battle else "СОБЫТИЯ","title":str(card.title),"scene":("res://scenes/battle/"+str(id)+"/battle.tscn" if id in ["cursed_armory","cursed_kennels","last_battery"] else "res://scenes/battle/battle.tscn") if battle else str(card.target_path),"desc":str(card.card_text)+(" · Читаемость боя: V включает/выключает пилот." if id == "last_bell" else ""), "prep":"card","card_id":str(id),"search":str(id)+" "+str(card.type_label), "combat_readability":id == "last_bell"})
+		if id == "last_battery":
+			rows.back()["prep"] = "battery_registered_card"
+			rows.back()["variant_label"] = "Расстановка врага (QA):"
+			rows.back()["variants"] = [{"label":"Первая","value":0},{"label":"Вторая","value":1}]
+			rows.back()["desc"] += " · Каноническая сцена, вне основной колоды. Авторская иллюстрация карты ожидает утверждения."
 		if id == "echo_crypt":
 			var row: Dictionary = rows.back()
 			row["variant_label"] = "Состояние склепа (QA):"
@@ -269,6 +274,28 @@ static func entries() -> Array[Dictionary]:
 			"variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1}],
 			"desc":"Механическое сравнение на выбранной артиллерийской галерее B; одинаковые противники и характеристики. Только QA."})
 		used[path] = true
+	var battery_original := "res://scenes/dev/combat_diversity_battery_original_b.tscn"
+	rows.append({"id":"diversity63:battery_original_b","act":"I","group":"БОЙ",
+		"title":"ПОСЛЕДНЯЯ БАТАРЕЯ · НОВЫЕ РОЛИ A · МЕХАНИКА B","scene":battery_original,"prep":"party","isolated":true,
+		"search":"diversity63 combat diversity last battery original operator sentry",
+		"variant_label":"Расстановка врага (QA):","variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1}],
+		"desc":"Настоящий бой на выбранной арене B: расчётчик и два часовых A, исходная механика B. Сравнение — diversity23:battery_b. F9 — повтор, F10 — хаб."})
+	used[battery_original] = true
+	# 6.6 one-axis damage candidates: original route remains the 1.70 control.
+	for pressure in [[135,"1,35"],[115,"1,15"]]:
+		var path := "res://scenes/dev/combat_diversity_battery_pressure_"+str(pressure[0])+".tscn"
+		rows.append({"id":"diversity66:battery_damage_"+str(pressure[0]),"act":"I","group":"БОЙ",
+			"title":"ПОСЛЕДНЯЯ БАТАРЕЯ · УРОН ЗАЛПА ×"+str(pressure[1]),"scene":path,"prep":"party","isolated":true,
+			"search":"diversity66 combat diversity last battery pressure damage",
+			"variant_label":"Расстановка врага (QA):",
+			"variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1}],
+			"desc":"Только множитель урона залпа. Исходный контроль ×1,70 — diversity63:battery_original_b. Роли, арена, обычные атаки, темп не меняются. F9 — повтор, F10 — хаб."})
+		used[path] = true
+	rows.append({"id":"diversity610:battery_registered_table","act":"I","group":"БОЙ",
+		"title":"ПОСЛЕДНЯЯ БАТАРЕЯ · VI/VII · ПРОБА КАМПАНИИ","scene":"res://scenes/table/table.tscn","prep":"battery_registered_table",
+		"search":"diversity610 last battery table campaign", "variant_label":"Позиция и расстановка (QA):",
+		"variants":[{"label":"VI · первая","value":0},{"label":"VI · вторая","value":1},{"label":"VII · первая","value":2},{"label":"VII · вторая","value":3}],
+		"desc":"Две карты на настоящем столе с отдельным QA-сохранением. Бой, награда, Продолжить. История до VI/VII синтетическая, арт карты временный. F9 — новый тест, F10 — хаб."})
 	# Orchard A/B: genuine ordinary attack targeting, identical roster.
 	for spec in [["a","A · обычные цели"],["b","B · совместная засада"]]:
 		var path := "res://scenes/dev/combat_diversity_orchard_" + str(spec[0]) + ".tscn"
@@ -329,6 +356,18 @@ static func entries() -> Array[Dictionary]:
 		"search":"diversity41 combat diversity cursed armory watchman",
 		"desc":"Оригинальный караульный B: короткий меч, пять состояний, обе стороны, ×1/×3, покадровая проверка. Не меняет боевые роли."})
 	used[watchman_preview] = true
+	var battery_operator_preview := "res://scenes/dev/battery_operator_animation_preview.tscn"
+	rows.append({"id":"diversity61:battery_operator_a","act":"I","group":"АНИМАЦИИ",
+		"title":"РАСЧЁТЧИК · A · 25 КАДРОВ (QA)","scene":battery_operator_preview,"prep":"","isolated":true,
+		"search":"diversity61 combat diversity last battery operator artillery crossbow",
+		"desc":"Выбранный расчётчик A: пять состояний, обе стороны, ×1/×3, покадровая проверка на выбранной арене B. Не меняет обычный бой."})
+	used[battery_operator_preview] = true
+	var battery_sentry_preview := "res://scenes/dev/battery_sentry_animation_preview.tscn"
+	rows.append({"id":"diversity62:battery_sentry_a","act":"I","group":"АНИМАЦИИ",
+		"title":"ЧАСОВОЙ · A · 25 КАДРОВ (QA)","scene":battery_sentry_preview,"prep":"","isolated":true,
+		"search":"diversity62 combat diversity last battery sentry sword melee",
+		"desc":"Выбранный часовой A: пять состояний, удар мечом, обе стороны, ×1/×3, покадровая проверка на выбранной арене B. Не меняет обычный бой."})
+	used[battery_sentry_preview] = true
 	# Original role atlases, isolated B/C mechanical controls.
 	for spec in [["b","B · БРОСКИ"],["c","C · РАЗДЕЛЬНАЯ ПЕРЕДЫШКА"]]:
 		var path := "res://scenes/dev/combat_diversity_kennels_pair_" + str(spec[0]) + ".tscn"

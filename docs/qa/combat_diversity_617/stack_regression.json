@@ -1,0 +1,689 @@
+{
+  "battery_parent": "5b85fe2c1b162fe243ebad21a6d2880ef810135f",
+  "kennels_parent": "fc76fdf7d3fa690c4a1e5fe5a578f04b87b78e28",
+  "ci": {
+    "prior_battery": 48060574986,
+    "kennels": 48062803289
+  },
+  "flags": "both exact driver env opt-ins set in every disposable test",
+  "source_digests": {
+    "scripts/core/scene_transition.gd": "12ce5627ac4983df2e9141b8763f41bd583bf6ca597fd6825a232fffc9c2a4c2",
+    "scripts/dev/act1_control_run.gd": "f9aa49631384f1a467760cc993157221cec1df55d5ce0e04729330517ddaf506",
+    "scripts/dev/qa_kennels_scene_loader.gd": "32525d6de67e3b936e9cc5f069a6172880193b0cc97b650e2e2c031152db70fd"
+  },
+  "gut": {
+    "passed": 16,
+    "assertions": 174
+  },
+  "staged": {
+    "clean": true,
+    "checks": 80,
+    "routes": [
+      {
+        "name": "win-0",
+        "exit_code": 0,
+        "log_sha256": "b8f44048f079598045379a78f129354f9b742d4b157e09d1ffc6a86c5785a54b",
+        "engine_diagnostics": [],
+        "max_main_thread_us": 460,
+        "boot": {
+          "before_scene": true,
+          "initial_frames": 0,
+          "main_thread_us": 1407613,
+          "paths": [
+            "res://scenes/table/table.tscn",
+            "res://scenes/battle/battle.tscn",
+            "res://scenes/battle/last_battery/battle.tscn",
+            "res://scenes/reward/reward.tscn"
+          ],
+          "static_memory_delta_bytes": 42405807,
+          "unique_scripts": 17
+        },
+        "warm_budget_us": 16667,
+        "interactive_warm_budget_pass": true,
+        "receipt": {
+          "checks": 23,
+          "failures": 0,
+          "mode": "win",
+          "variant": 0,
+          "slot": 6,
+          "resolved": 6,
+          "last_deal_pending": false
+        },
+        "kennels_warm_receipts": 0
+      },
+      {
+        "name": "win-3",
+        "exit_code": 0,
+        "log_sha256": "968f81a8b2629e9615018b379a3f77a0a389389559c060626eb7c7c428c4157e",
+        "engine_diagnostics": [],
+        "max_main_thread_us": 448,
+        "boot": {
+          "before_scene": true,
+          "initial_frames": 0,
+          "main_thread_us": 1514296,
+          "paths": [
+            "res://scenes/table/table.tscn",
+            "res://scenes/battle/battle.tscn",
+            "res://scenes/battle/last_battery/battle.tscn",
+            "res://scenes/reward/reward.tscn"
+          ],
+          "static_memory_delta_bytes": 42405807,
+          "unique_scripts": 17
+        },
+        "warm_budget_us": 16667,
+        "interactive_warm_budget_pass": true,
+        "receipt": {
+          "checks": 23,
+          "failures": 0,
+          "mode": "win",
+          "variant": 3,
+          "slot": 7,
+          "resolved": 7,
+          "last_deal_pending": false
+        },
+        "kennels_warm_receipts": 0
+      },
+      {
+        "name": "loss-1",
+        "exit_code": 0,
+        "log_sha256": "d170cdb6f823c3e973de4b4debd0ba81f8ad2b5eed350d91ab9204f7d539fc9a",
+        "engine_diagnostics": [],
+        "max_main_thread_us": 820,
+        "boot": {
+          "before_scene": true,
+          "initial_frames": 0,
+          "main_thread_us": 1433715,
+          "paths": [
+            "res://scenes/table/table.tscn",
+            "res://scenes/battle/battle.tscn",
+            "res://scenes/battle/last_battery/battle.tscn",
+            "res://scenes/reward/reward.tscn"
+          ],
+          "static_memory_delta_bytes": 42405807,
+          "unique_scripts": 17
+        },
+        "warm_budget_us": 16667,
+        "interactive_warm_budget_pass": true,
+        "receipt": {
+          "checks": 21,
+          "failures": 0,
+          "mode": "loss",
+          "variant": 1,
+          "slot": 6,
+          "resolved": 5,
+          "last_deal_pending": true
+        },
+        "kennels_warm_receipts": 0
+      },
+      {
+        "name": "reject-2",
+        "exit_code": 0,
+        "log_sha256": "bc626d6b782629623fe48044ba590da9b8be2ed1957c049f86d0e3cd6870e95c",
+        "engine_diagnostics": [],
+        "max_main_thread_us": 221,
+        "boot": {
+          "before_scene": true,
+          "initial_frames": 0,
+          "main_thread_us": 1548261,
+          "paths": [
+            "res://scenes/table/table.tscn",
+            "res://scenes/battle/battle.tscn",
+            "res://scenes/battle/last_battery/battle.tscn",
+            "res://scenes/reward/reward.tscn"
+          ],
+          "static_memory_delta_bytes": 42405807,
+          "unique_scripts": 17
+        },
+        "warm_budget_us": 16667,
+        "interactive_warm_budget_pass": true,
+        "receipt": {
+          "checks": 13,
+          "failures": 0,
+          "mode": "reject",
+          "variant": 2,
+          "slot": 7,
+          "resolved": 6,
+          "last_deal_pending": false
+        },
+        "kennels_warm_receipts": 0
+      }
+    ]
+  },
+  "natural": {
+    "off_deck_real_campaign_pilot": true,
+    "legacy_global_rng": true,
+    "exact_seed_replay_claim": false,
+    "clean": true,
+    "coverage": true,
+    "cases": 15,
+    "errors": [],
+    "wins": 2,
+    "rejects": 2,
+    "no_offers": 11,
+    "early_ends": 0,
+    "checks": 206,
+    "exact_prior_semantic_rows": 12,
+    "rows": [
+      {
+        "group": "initial",
+        "name": "knight-29228",
+        "log_sha256": "33ab098691287aac695c25e25ca0b2dd14e6e671788f3a55452fb2487d38a4ac",
+        "checks": 2,
+        "slot": 0,
+        "mode": "choose",
+        "status": "no_offer",
+        "offer": [],
+        "selected": [
+          "candle_seller",
+          "bone_shepherd",
+          "moon_seal",
+          "ash_rest",
+          "defiled_laboratory",
+          "jack",
+          "curse_forge",
+          "bone_tax"
+        ],
+        "attempts": [],
+        "reward_resumed": false,
+        "table_resumed": false,
+        "changed_fields": [],
+        "kennels_warm_receipts": 0,
+        "engine_diagnostics": []
+      },
+      {
+        "group": "initial",
+        "name": "ranger-29229",
+        "log_sha256": "186ca5b68d865f516077e401e8e4793f6bc292e69dff1c03581c72b934231476",
+        "checks": 2,
+        "slot": 0,
+        "mode": "choose",
+        "status": "no_offer",
+        "offer": [],
+        "selected": [
+          "whispering_well",
+          "bone_shepherd",
+          "ash_rest",
+          "lost_purse",
+          "bone_tax",
+          "threadbare_theatre",
+          "false_weights",
+          "gravedigger_shop"
+        ],
+        "attempts": [],
+        "reward_resumed": false,
+        "table_resumed": false,
+        "changed_fields": [],
+        "kennels_warm_receipts": 0,
+        "engine_diagnostics": []
+      },
+      {
+        "group": "initial",
+        "name": "mage-29230",
+        "log_sha256": "889b9610e4800feb18e4fb6a8190f2a215c59c148af6ca5efef7506cce5e7c6a",
+        "checks": 2,
+        "slot": 0,
+        "mode": "choose",
+        "status": "no_offer",
+        "offer": [],
+        "selected": [
+          "borrowed_boots",
+          "ash_rest",
+          "bone_shepherd",
+          "lost_purse",
+          "curse_forge",
+          "grave_bell",
+          "gravedigger_shop",
+          "echo_crypt"
+        ],
+        "attempts": [],
+        "reward_resumed": false,
+        "table_resumed": false,
+        "changed_fields": [],
+        "kennels_warm_receipts": 0,
+        "engine_diagnostics": []
+      },
+      {
+        "group": "initial",
+        "name": "knight-29402",
+        "log_sha256": "0303362775c441c7f664af22dd0bdeda73c3518a6aff68372e460b40e59657cb",
+        "checks": 2,
+        "slot": 0,
+        "mode": "reject",
+        "status": "no_offer",
+        "offer": [],
+        "selected": [
+          "candle_seller",
+          "graveyard_ambush",
+          "rattling_bridge",
+          "ash_rest",
+          "iron_wall",
+          "echo_crypt",
+          "bone_tax",
+          "curse_forge"
+        ],
+        "attempts": [],
+        "reward_resumed": false,
+        "table_resumed": false,
+        "changed_fields": [],
+        "kennels_warm_receipts": 0,
+        "engine_diagnostics": []
+      },
+      {
+        "group": "initial",
+        "name": "ranger-29403",
+        "log_sha256": "52ce74a262c28ddad5445a772c65a2b4e74134dec2a4da4a57d09419d5f6da7a",
+        "checks": 2,
+        "slot": 0,
+        "mode": "reject",
+        "status": "no_offer",
+        "offer": [],
+        "selected": [
+          "borrowed_boots",
+          "ash_rest",
+          "graveyard_ambush",
+          "lost_purse",
+          "grave_bell",
+          "gravedigger_shop",
+          "curse_forge",
+          "black_altar"
+        ],
+        "attempts": [],
+        "reward_resumed": false,
+        "table_resumed": false,
+        "changed_fields": [
+          "selected",
+          "state"
+        ],
+        "kennels_warm_receipts": 0,
+        "engine_diagnostics": []
+      },
+      {
+        "group": "initial",
+        "name": "mage-29404",
+        "log_sha256": "8774f05c1bce93eb67c636e2a5dc998d78591d6cf75ead3996671964cfee2fd5",
+        "checks": 2,
+        "slot": 0,
+        "mode": "reject",
+        "status": "no_offer",
+        "offer": [],
+        "selected": [
+          "rattling_bridge",
+          "bone_shepherd",
+          "ash_rest",
+          "debtor_bones",
+          "bone_tax",
+          "chained_prisoner",
+          "court_of_the_mute",
+          "unsent_letters"
+        ],
+        "attempts": [],
+        "reward_resumed": false,
+        "table_resumed": false,
+        "changed_fields": [],
+        "kennels_warm_receipts": 0,
+        "engine_diagnostics": []
+      },
+      {
+        "group": "initial",
+        "name": "knight-29602",
+        "log_sha256": "72824cec22c3e98995ce676354080025d0eab701b57e21dbc8ca4dab76810d6a",
+        "checks": 23,
+        "slot": 6,
+        "mode": "choose",
+        "status": "resolved",
+        "offer": [
+          "threadbare_theatre",
+          "last_battery"
+        ],
+        "selected": [
+          "candle_seller",
+          "lost_purse",
+          "cursed_kennels",
+          "ash_rest",
+          "jack",
+          "last_battery"
+        ],
+        "attempts": [
+          {
+            "before": {
+              "knight": 172.0,
+              "ranger": 135.0
+            },
+            "bolt_damage": 26.73,
+            "hits": 2,
+            "resolves": 2,
+            "seconds": 9.1166666666667,
+            "units": [
+              {
+                "alive": true,
+                "hp": 158.635,
+                "role": "knight"
+              },
+              {
+                "alive": true,
+                "hp": 58.635,
+                "role": "ranger"
+              },
+              {
+                "alive": false,
+                "hp": 0.0,
+                "role": "jack"
+              }
+            ],
+            "warnings": 2,
+            "won": true
+          }
+        ],
+        "reward_resumed": true,
+        "table_resumed": true,
+        "changed_fields": [
+          "attempts",
+          "offer",
+          "selected",
+          "state"
+        ],
+        "kennels_warm_receipts": 0,
+        "engine_diagnostics": []
+      },
+      {
+        "group": "initial",
+        "name": "ranger-29603",
+        "log_sha256": "8614a7642be8ed83e834f12d142cd017c4076330e20eec24810f50117dcd623d",
+        "checks": 2,
+        "slot": 0,
+        "mode": "choose",
+        "status": "no_offer",
+        "offer": [],
+        "selected": [
+          "candle_seller",
+          "bone_patrol",
+          "moon_seal",
+          "ash_rest",
+          "last_bell",
+          "black_altar",
+          "bone_tax",
+          "gravedigger_shop"
+        ],
+        "attempts": [],
+        "reward_resumed": false,
+        "table_resumed": false,
+        "changed_fields": [],
+        "kennels_warm_receipts": 0,
+        "engine_diagnostics": []
+      },
+      {
+        "group": "initial",
+        "name": "mage-29604",
+        "log_sha256": "54c06c64af2dfeecede94b4bc85b689ae7bb49b4f93cbecea111ea5fb8a4d134",
+        "checks": 80,
+        "slot": 8,
+        "mode": "choose",
+        "status": "resolved",
+        "offer": [
+          "echo_crypt",
+          "last_battery"
+        ],
+        "selected": [
+          "moon_seal",
+          "bone_shepherd",
+          "ash_rest",
+          "candle_seller",
+          "false_weights",
+          "gravedigger_shop",
+          "court_of_the_mute",
+          "last_battery"
+        ],
+        "attempts": [
+          {
+            "before": {
+              "mage": 83.5,
+              "ranger": 143.5965
+            },
+            "bolt_damage": 26.73,
+            "hits": 2,
+            "resolves": 2,
+            "seconds": 8.14999999999998,
+            "units": [
+              {
+                "alive": true,
+                "hp": 83.5,
+                "role": "mage"
+              },
+              {
+                "alive": true,
+                "hp": 42.1665,
+                "role": "ranger"
+              }
+            ],
+            "warnings": 2,
+            "won": true
+          }
+        ],
+        "reward_resumed": true,
+        "table_resumed": true,
+        "changed_fields": [],
+        "kennels_warm_receipts": 0,
+        "engine_diagnostics": []
+      },
+      {
+        "group": "followup",
+        "name": "knight-29602",
+        "log_sha256": "ebcce2b6e64fe7891866d5d4df86bc9f1e0cbcfecb64658ab0196e9dc69afb30",
+        "checks": 12,
+        "slot": 6,
+        "mode": "reject",
+        "status": "resolved",
+        "offer": [
+          "iron_wall",
+          "last_battery"
+        ],
+        "selected": [
+          "candle_seller",
+          "lost_purse",
+          "cursed_kennels",
+          "ash_rest",
+          "echo_crypt",
+          "iron_wall"
+        ],
+        "attempts": [],
+        "reward_resumed": false,
+        "table_resumed": true,
+        "changed_fields": [],
+        "kennels_warm_receipts": 0,
+        "engine_diagnostics": []
+      },
+      {
+        "group": "followup",
+        "name": "mage-29604",
+        "log_sha256": "5a334c8877bf14350b57c0fa25fab2004d429064abfe70a330aec3b5d797d7b7",
+        "checks": 69,
+        "slot": 8,
+        "mode": "reject",
+        "status": "resolved",
+        "offer": [
+          "echo_crypt",
+          "last_battery"
+        ],
+        "selected": [
+          "moon_seal",
+          "bone_shepherd",
+          "ash_rest",
+          "candle_seller",
+          "false_weights",
+          "gravedigger_shop",
+          "court_of_the_mute",
+          "echo_crypt"
+        ],
+        "attempts": [],
+        "reward_resumed": false,
+        "table_resumed": true,
+        "changed_fields": [],
+        "kennels_warm_receipts": 0,
+        "engine_diagnostics": []
+      },
+      {
+        "group": "followup",
+        "name": "ranger-29605",
+        "log_sha256": "f1002dbb4b81e94617af31d5944b71449f709acd12a9cf413ba1b7f9ac09e97a",
+        "checks": 2,
+        "slot": 0,
+        "mode": "reject",
+        "status": "no_offer",
+        "offer": [],
+        "selected": [
+          "whispering_well",
+          "ash_rest",
+          "bone_swarm",
+          "banner_seamstress",
+          "bone_tax",
+          "curse_forge",
+          "funeral_procession",
+          "echo_crypt"
+        ],
+        "attempts": [],
+        "reward_resumed": false,
+        "table_resumed": false,
+        "changed_fields": [],
+        "kennels_warm_receipts": 0,
+        "engine_diagnostics": []
+      },
+      {
+        "group": "followup",
+        "name": "ranger-29606",
+        "log_sha256": "e9ce188556bb6c954bf3686fddd74cbe813ce20898c4e75fda778e559ddcd774",
+        "checks": 2,
+        "slot": 0,
+        "mode": "choose",
+        "status": "no_offer",
+        "offer": [],
+        "selected": [
+          "lost_purse",
+          "graveyard_ambush",
+          "ash_rest",
+          "rattling_bridge",
+          "gravedigger_shop",
+          "funeral_procession",
+          "echo_crypt",
+          "bone_tax"
+        ],
+        "attempts": [],
+        "reward_resumed": false,
+        "table_resumed": false,
+        "changed_fields": [],
+        "kennels_warm_receipts": 0,
+        "engine_diagnostics": []
+      },
+      {
+        "group": "followup",
+        "name": "ranger-29607",
+        "log_sha256": "c313c3a8a8907b2286b0e4a293183bd8122a83adf4e806559c7d9e432f673362",
+        "checks": 2,
+        "slot": 0,
+        "mode": "choose",
+        "status": "no_offer",
+        "offer": [],
+        "selected": [
+          "whispering_well",
+          "bone_shepherd",
+          "ash_rest",
+          "moon_seal",
+          "gravedigger_shop",
+          "curse_forge",
+          "black_lantern_road",
+          "unsent_letters"
+        ],
+        "attempts": [],
+        "reward_resumed": false,
+        "table_resumed": false,
+        "changed_fields": [
+          "selected",
+          "state"
+        ],
+        "kennels_warm_receipts": 0,
+        "engine_diagnostics": []
+      },
+      {
+        "group": "followup",
+        "name": "ranger-29608",
+        "log_sha256": "54ccea7c57485d325050c77de164bf7b993271e1fc07acfb40770281f31fe616",
+        "checks": 2,
+        "slot": 0,
+        "mode": "choose",
+        "status": "no_offer",
+        "offer": [],
+        "selected": [
+          "ash_rest",
+          "bone_patrol",
+          "debtor_bones",
+          "rattling_bridge",
+          "curse_forge",
+          "black_lantern_road",
+          "jack",
+          "gravedigger_shop"
+        ],
+        "attempts": [],
+        "reward_resumed": false,
+        "table_resumed": false,
+        "changed_fields": [],
+        "kennels_warm_receipts": 0,
+        "engine_diagnostics": []
+      }
+    ]
+  },
+  "kennels_spot_check": [
+    {
+      "log_sha256": "41f7aa804756f78d6607c1618210e08e04b1cd84bbcec9a7b9bd76c919075c6b",
+      "case": "knight-4",
+      "exit": 0,
+      "result": {
+        "checks": 21,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "graveyard_ambush"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "knight": 149.5,
+          "ranger": 88.605
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "knight",
+        "seed": 4,
+        "selected": [
+          "ash_rest",
+          "debtor_bones",
+          "cursed_kennels"
+        ],
+        "slot": 3
+      },
+      "warm_kennels": 14,
+      "warm_battery": 0,
+      "terminal_drain": 1,
+      "diagnostics": []
+    },
+    {
+      "log_sha256": "291762efc54150c7094d952705bb31446ad1a474f67d4977ca7f315af089d668",
+      "case": "ranger-1",
+      "exit": 0,
+      "result": {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "ranger",
+        "seed": 1,
+        "selected": [
+          "moon_seal",
+          "ash_rest",
+          "grave_crossfire",
+          "debtor_bones"
+        ]
+      },
+      "warm_kennels": 12,
+      "warm_battery": 0,
+      "terminal_drain": 1,
+      "diagnostics": []
+    }
+  ]
+}

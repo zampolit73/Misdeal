@@ -1,0 +1,625 @@
+{
+  "base": "5ef9269d508fb192c05d2a4009d796787745e27f",
+  "scope": "local 6.3 patch; Godot 4.7.2 headless fixed 60; seed 713; actual F6 routes; controlled cases not in natural rows",
+  "result": {
+    "caption_errors": 0,
+    "caption_owner_errors": 0,
+    "caption_samples": 11234,
+    "cases": 32,
+    "checks": 60461,
+    "exact_pairs": 16,
+    "failures": 0,
+    "native_frames": 0,
+    "ordinary_contacts": {
+      "bone_archer": 71,
+      "skeleton": 53
+    },
+    "pairs": 16,
+    "release_marks": 71,
+    "tick_samples": 22436,
+    "visual_resolves": 36,
+    "warning_samples": 2988
+  },
+  "cases": [
+    {
+      "bolt_damage": 44.88,
+      "cancellations": 0,
+      "candidate": "b",
+      "events": 20,
+      "formation": 0,
+      "hits": 3,
+      "motion_sha256": "906eebdce95210860635a629d0b012fb77994cc292647b72e7fc66b7bee05410",
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "resolves": 3,
+      "seconds": 13.7166666666669,
+      "ticks": 871,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "bolt_damage": 44.88,
+      "cancellations": 0,
+      "candidate": "original",
+      "events": 20,
+      "formation": 0,
+      "hits": 3,
+      "motion_sha256": "906eebdce95210860635a629d0b012fb77994cc292647b72e7fc66b7bee05410",
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "resolves": 3,
+      "seconds": 13.7166666666669,
+      "ticks": 871,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "bolt_damage": 44.88,
+      "cancellations": 0,
+      "candidate": "b",
+      "events": 20,
+      "formation": 0,
+      "hits": 3,
+      "motion_sha256": "9f3d275e8afcf717df519a90598b534e5bba09a83562bb019d084e9b92f3141c",
+      "party": [
+        "knight"
+      ],
+      "policy": "spread",
+      "resolves": 3,
+      "seconds": 13.6666666666669,
+      "ticks": 868,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "bolt_damage": 44.88,
+      "cancellations": 0,
+      "candidate": "original",
+      "events": 20,
+      "formation": 0,
+      "hits": 3,
+      "motion_sha256": "9f3d275e8afcf717df519a90598b534e5bba09a83562bb019d084e9b92f3141c",
+      "party": [
+        "knight"
+      ],
+      "policy": "spread",
+      "resolves": 3,
+      "seconds": 13.6666666666669,
+      "ticks": 868,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "bolt_damage": 44.88,
+      "cancellations": 0,
+      "candidate": "b",
+      "events": 18,
+      "formation": 1,
+      "hits": 3,
+      "motion_sha256": "a28c0c03ad763b61a27da3c4b8fbcef2233e5de49183a30a608198020c3548fd",
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "resolves": 3,
+      "seconds": 13.7000000000003,
+      "ticks": 870,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "bolt_damage": 44.88,
+      "cancellations": 0,
+      "candidate": "original",
+      "events": 18,
+      "formation": 1,
+      "hits": 3,
+      "motion_sha256": "a28c0c03ad763b61a27da3c4b8fbcef2233e5de49183a30a608198020c3548fd",
+      "party": [
+        "knight"
+      ],
+      "policy": "packed",
+      "resolves": 3,
+      "seconds": 13.7000000000003,
+      "ticks": 870,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "bolt_damage": 44.88,
+      "cancellations": 0,
+      "candidate": "b",
+      "events": 18,
+      "formation": 1,
+      "hits": 3,
+      "motion_sha256": "c2036e400c2609a5c6274348b583ce6f77ebeedf56fd549854f49d8b1657ad12",
+      "party": [
+        "knight"
+      ],
+      "policy": "spread",
+      "resolves": 3,
+      "seconds": 13.7500000000003,
+      "ticks": 873,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "bolt_damage": 44.88,
+      "cancellations": 0,
+      "candidate": "original",
+      "events": 18,
+      "formation": 1,
+      "hits": 3,
+      "motion_sha256": "c2036e400c2609a5c6274348b583ce6f77ebeedf56fd549854f49d8b1657ad12",
+      "party": [
+        "knight"
+      ],
+      "policy": "spread",
+      "resolves": 3,
+      "seconds": 13.7500000000003,
+      "ticks": 873,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "bolt_damage": 29.92,
+      "cancellations": 0,
+      "candidate": "b",
+      "events": 18,
+      "formation": 0,
+      "hits": 2,
+      "motion_sha256": "27b58506c762b48435c31a8bd9fd7050b60017639007dba1d99007182fa9193b",
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "resolves": 2,
+      "seconds": 8.26666666666666,
+      "ticks": 544,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "bolt_damage": 29.92,
+      "cancellations": 0,
+      "candidate": "original",
+      "events": 18,
+      "formation": 0,
+      "hits": 2,
+      "motion_sha256": "27b58506c762b48435c31a8bd9fd7050b60017639007dba1d99007182fa9193b",
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "resolves": 2,
+      "seconds": 8.26666666666666,
+      "ticks": 544,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "bolt_damage": 29.92,
+      "cancellations": 0,
+      "candidate": "b",
+      "events": 18,
+      "formation": 0,
+      "hits": 2,
+      "motion_sha256": "f93e5ba93c47d4bb2e40ad72f20910ddb5bf27b1d05ef41ceb2099fd1c549ff8",
+      "party": [
+        "ranger"
+      ],
+      "policy": "spread",
+      "resolves": 2,
+      "seconds": 8.23333333333332,
+      "ticks": 542,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "bolt_damage": 29.92,
+      "cancellations": 0,
+      "candidate": "original",
+      "events": 18,
+      "formation": 0,
+      "hits": 2,
+      "motion_sha256": "f93e5ba93c47d4bb2e40ad72f20910ddb5bf27b1d05ef41ceb2099fd1c549ff8",
+      "party": [
+        "ranger"
+      ],
+      "policy": "spread",
+      "resolves": 2,
+      "seconds": 8.23333333333332,
+      "ticks": 542,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "bolt_damage": 29.92,
+      "cancellations": 0,
+      "candidate": "b",
+      "events": 17,
+      "formation": 1,
+      "hits": 2,
+      "motion_sha256": "8852dd34a045a2f3156ee9210f15b46a743a3779cd8f1d76953ade144fb31fd8",
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "resolves": 2,
+      "seconds": 8.34999999999999,
+      "ticks": 549,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "bolt_damage": 29.92,
+      "cancellations": 0,
+      "candidate": "original",
+      "events": 17,
+      "formation": 1,
+      "hits": 2,
+      "motion_sha256": "8852dd34a045a2f3156ee9210f15b46a743a3779cd8f1d76953ade144fb31fd8",
+      "party": [
+        "ranger"
+      ],
+      "policy": "packed",
+      "resolves": 2,
+      "seconds": 8.34999999999999,
+      "ticks": 549,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "bolt_damage": 29.92,
+      "cancellations": 0,
+      "candidate": "b",
+      "events": 17,
+      "formation": 1,
+      "hits": 2,
+      "motion_sha256": "81f8f641873d6dfc36b12550059b568948b919cefa3f79a09709f5c1adab18cc",
+      "party": [
+        "ranger"
+      ],
+      "policy": "spread",
+      "resolves": 2,
+      "seconds": 8.38333333333333,
+      "ticks": 551,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "bolt_damage": 29.92,
+      "cancellations": 0,
+      "candidate": "original",
+      "events": 17,
+      "formation": 1,
+      "hits": 2,
+      "motion_sha256": "81f8f641873d6dfc36b12550059b568948b919cefa3f79a09709f5c1adab18cc",
+      "party": [
+        "ranger"
+      ],
+      "policy": "spread",
+      "resolves": 2,
+      "seconds": 8.38333333333333,
+      "ticks": 551,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "bolt_damage": 14.96,
+      "cancellations": 1,
+      "candidate": "b",
+      "events": 11,
+      "formation": 0,
+      "hits": 1,
+      "motion_sha256": "fbfc87cdc1c260a927b908d7ca9ffe4f952eb5c03ffc15ef26bc1d3eb8ab3f7a",
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "resolves": 1,
+      "seconds": 7.01666666666665,
+      "ticks": 469,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "bolt_damage": 14.96,
+      "cancellations": 1,
+      "candidate": "original",
+      "events": 11,
+      "formation": 0,
+      "hits": 1,
+      "motion_sha256": "fbfc87cdc1c260a927b908d7ca9ffe4f952eb5c03ffc15ef26bc1d3eb8ab3f7a",
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "resolves": 1,
+      "seconds": 7.01666666666665,
+      "ticks": 469,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "bolt_damage": 14.96,
+      "cancellations": 1,
+      "candidate": "b",
+      "events": 11,
+      "formation": 0,
+      "hits": 1,
+      "motion_sha256": "0b1784e857c54037ece02ff3e515d43facbcbe0497e51ee801b626a75c4b8f12",
+      "party": [
+        "mage"
+      ],
+      "policy": "spread",
+      "resolves": 1,
+      "seconds": 6.99999999999998,
+      "ticks": 468,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "bolt_damage": 14.96,
+      "cancellations": 1,
+      "candidate": "original",
+      "events": 11,
+      "formation": 0,
+      "hits": 1,
+      "motion_sha256": "0b1784e857c54037ece02ff3e515d43facbcbe0497e51ee801b626a75c4b8f12",
+      "party": [
+        "mage"
+      ],
+      "policy": "spread",
+      "resolves": 1,
+      "seconds": 6.99999999999998,
+      "ticks": 468,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "bolt_damage": 14.96,
+      "cancellations": 1,
+      "candidate": "b",
+      "events": 11,
+      "formation": 1,
+      "hits": 1,
+      "motion_sha256": "5ac03990b59b08cd5929fc1e4610c4ea27af1eb606a16e717355b203226966b1",
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "resolves": 1,
+      "seconds": 7.08333333333331,
+      "ticks": 473,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "bolt_damage": 14.96,
+      "cancellations": 1,
+      "candidate": "original",
+      "events": 11,
+      "formation": 1,
+      "hits": 1,
+      "motion_sha256": "5ac03990b59b08cd5929fc1e4610c4ea27af1eb606a16e717355b203226966b1",
+      "party": [
+        "mage"
+      ],
+      "policy": "packed",
+      "resolves": 1,
+      "seconds": 7.08333333333331,
+      "ticks": 473,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "bolt_damage": 14.96,
+      "cancellations": 1,
+      "candidate": "b",
+      "events": 12,
+      "formation": 1,
+      "hits": 1,
+      "motion_sha256": "6236ced8b05dd042c721f7aa69c82a49981d99adb9e4467d1055c586771dc519",
+      "party": [
+        "mage"
+      ],
+      "policy": "spread",
+      "resolves": 1,
+      "seconds": 7.16666666666665,
+      "ticks": 478,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "bolt_damage": 14.96,
+      "cancellations": 1,
+      "candidate": "original",
+      "events": 12,
+      "formation": 1,
+      "hits": 1,
+      "motion_sha256": "6236ced8b05dd042c721f7aa69c82a49981d99adb9e4467d1055c586771dc519",
+      "party": [
+        "mage"
+      ],
+      "policy": "spread",
+      "resolves": 1,
+      "seconds": 7.16666666666665,
+      "ticks": 478,
+      "warnings": 2,
+      "win": true
+    },
+    {
+      "bolt_damage": 135.2,
+      "cancellations": 0,
+      "candidate": "b",
+      "events": 28,
+      "formation": 0,
+      "hits": 8,
+      "motion_sha256": "1ea8c528bc7e800f2f76971797877700911523cee65f4312d3428efbc9fe5ecb",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "packed",
+      "resolves": 3,
+      "seconds": 14.3833333333336,
+      "ticks": 911,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "bolt_damage": 135.2,
+      "cancellations": 0,
+      "candidate": "original",
+      "events": 28,
+      "formation": 0,
+      "hits": 8,
+      "motion_sha256": "1ea8c528bc7e800f2f76971797877700911523cee65f4312d3428efbc9fe5ecb",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "packed",
+      "resolves": 3,
+      "seconds": 14.3833333333336,
+      "ticks": 911,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "bolt_damage": 135.2,
+      "cancellations": 0,
+      "candidate": "b",
+      "events": 27,
+      "formation": 0,
+      "hits": 8,
+      "motion_sha256": "5ddbcd0acdfb3e8712d290f3e1f7edc0948f8afa4a35479924818ca2d5fc313b",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "spread",
+      "resolves": 3,
+      "seconds": 14.1333333333336,
+      "ticks": 896,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "bolt_damage": 135.2,
+      "cancellations": 0,
+      "candidate": "original",
+      "events": 27,
+      "formation": 0,
+      "hits": 8,
+      "motion_sha256": "5ddbcd0acdfb3e8712d290f3e1f7edc0948f8afa4a35479924818ca2d5fc313b",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "spread",
+      "resolves": 3,
+      "seconds": 14.1333333333336,
+      "ticks": 896,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "bolt_damage": 112.2,
+      "cancellations": 0,
+      "candidate": "b",
+      "events": 31,
+      "formation": 1,
+      "hits": 6,
+      "motion_sha256": "7c958c2825fb676da2f899fef6419b45e65efa12d36137776634213b56960822",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "packed",
+      "resolves": 3,
+      "seconds": 14.8833333333337,
+      "ticks": 941,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "bolt_damage": 112.2,
+      "cancellations": 0,
+      "candidate": "original",
+      "events": 31,
+      "formation": 1,
+      "hits": 6,
+      "motion_sha256": "7c958c2825fb676da2f899fef6419b45e65efa12d36137776634213b56960822",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "packed",
+      "resolves": 3,
+      "seconds": 14.8833333333337,
+      "ticks": 941,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "bolt_damage": 118.5,
+      "cancellations": 0,
+      "candidate": "b",
+      "events": 30,
+      "formation": 1,
+      "hits": 7,
+      "motion_sha256": "6ce6db625cca80d81a2498cfdfa7214ab65e0e94640510dbfd40e84c8c2aa829",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "spread",
+      "resolves": 3,
+      "seconds": 14.4333333333336,
+      "ticks": 914,
+      "warnings": 3,
+      "win": true
+    },
+    {
+      "bolt_damage": 118.5,
+      "cancellations": 0,
+      "candidate": "original",
+      "events": 30,
+      "formation": 1,
+      "hits": 7,
+      "motion_sha256": "6ce6db625cca80d81a2498cfdfa7214ab65e0e94640510dbfd40e84c8c2aa829",
+      "party": [
+        "ranger",
+        "knight",
+        "mage",
+        "jack"
+      ],
+      "policy": "spread",
+      "resolves": 3,
+      "seconds": 14.4333333333336,
+      "ticks": 914,
+      "warnings": 3,
+      "win": true
+    }
+  ]
+}

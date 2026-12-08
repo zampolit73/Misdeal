@@ -32,6 +32,11 @@ func _road_tangent(distance: float) -> Vector2:
 	return (_road_sample(distance+2.0)-_road_sample(distance-2.0)).normalized()
 
 func build() -> bool:
+	return build_for(["knight","ranger","mage"])
+
+# Legacy callers still request all roles. V5 knows the exact committed party.
+func build_for(party: Array) -> bool:
+	if party.is_empty() or not party.all(func(role): return role in ["knight","ranger","mage"]): return false
 	if not FileAccess.file_exists(DIR+"soles.json"): return false
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(DIR+"soles.json"))
 	if not parsed is Dictionary: return false
@@ -41,6 +46,8 @@ func build() -> bool:
 		if not FileAccess.file_exists(DIR+role+".png"): return false
 		var image := Image.new()
 		if image.load_png_from_buffer(FileAccess.get_file_as_bytes(DIR+role+".png"))!=OK or image.get_size()!=Vector2i(576,96): return false
+		# Preserve source validation even for a role that is not being uploaded.
+		if role not in party: continue
 		var texture := ImageTexture.create_from_image(image)
 		var animation := SpriteFrames.new()
 		animation.remove_animation("default")

@@ -1,0 +1,83 @@
+{
+  "scope": "local Godot 4.7.2 real isolated canonical routes, synthetic pre-slot fixture; normal threaded loader; not live F5 or native visual acceptance",
+  "functional_pass": true,
+  "strict_status": "HYGIENE_BLOCKED",
+  "routes": [
+    {
+      "case": "win0",
+      "checks": 23,
+      "failures": 0,
+      "last_deal_pending": false,
+      "mode": "win",
+      "resolved": 6,
+      "slot": 6,
+      "variant": 0,
+      "teardown_lines": [
+        "WARNING: 43 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ],
+      "log_sha256": "deac83c3a53a1a78b867a9b365f72632e091f6ebc9148a641340c89198b27b34"
+    },
+    {
+      "case": "win3",
+      "checks": 23,
+      "failures": 0,
+      "last_deal_pending": false,
+      "mode": "win",
+      "resolved": 7,
+      "slot": 7,
+      "variant": 3,
+      "teardown_lines": [
+        "WARNING: 43 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ],
+      "log_sha256": "03c9ae5073f4d750d9d6bb0d77aa765e6f8f1ba0a72ca8b44c2a81befff76425"
+    },
+    {
+      "case": "loss1",
+      "checks": 21,
+      "failures": 0,
+      "last_deal_pending": true,
+      "mode": "loss",
+      "resolved": 5,
+      "slot": 6,
+      "variant": 1,
+      "teardown_lines": [
+        "WARNING: 34 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ],
+      "log_sha256": "cb8e8723d2b9e2f7a1c1f6cf25bda7e4a8a012991deeaf5b917bbd1e71cdb20e"
+    },
+    {
+      "case": "reject2",
+      "checks": 13,
+      "failures": 0,
+      "last_deal_pending": false,
+      "mode": "reject",
+      "resolved": 6,
+      "slot": 7,
+      "variant": 2,
+      "teardown_lines": [
+        "WARNING: 14 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ],
+      "log_sha256": "e03606795480cb7a44664b17f9f4314f3439506c4c05d0a1c1ad3264d4013f50"
+    }
+  ],
+  "gut": {
+    "hub": {
+      "tests": 5,
+      "assertions": 1629
+    },
+    "save": {
+      "tests": 14,
+      "assertions": 275
+    },
+    "archive": {
+      "tests": 11,
+      "assertions": 492
+    }
+  },
+  "old_f6": {
+    "checks": 97,
+    "failures": 0,
+    "routes": 6,
+    "replays": 6
+  }
+}

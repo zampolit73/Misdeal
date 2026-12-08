@@ -1,0 +1,168 @@
+{
+  "revision": "0036da6fb2cc07cb2756c3fd2d8a5f0485f00014",
+  "archives": {
+    "16110038564": "614e18ec35c37c77de2811cd4a8c2a76b831de63d051bdb2b9d9556db4fe3194",
+    "16107204347": "e595c950b78ddfaa19f7d812c6421291976bba439b399bb916d31c0b479f1ba4",
+    "16108846817": "6b0bc3bedb8b7d7fcfd9047de2237fdc786d3a7c3f5e6acddf0e2d851f6586d1",
+    "16108339139": "491947b10b7d3740b145f272bb30e523ee4f1c1662eb8670c85926e29103a109",
+    "16108840652": "83ef0df78280305b468244e471ebd0bbb2f03a1682764d805d3fdbc9b6713994"
+  },
+  "remote_69e": {
+    "checks": 32544,
+    "matched": 42,
+    "errors": [],
+    "risks": [
+      {
+        "case": "knight-29402-recruit-7",
+        "baseline": "default",
+        "new_downs": [
+          "knight"
+        ],
+        "win": true
+      },
+      {
+        "case": "knight-29419-recruit-6",
+        "baseline": "default",
+        "new_downs": [
+          "knight"
+        ],
+        "win": true
+      },
+      {
+        "case": "knight-29424-recruit-7",
+        "baseline": "default",
+        "new_downs": [
+          "knight"
+        ],
+        "win": true
+      },
+      {
+        "case": "knight-29433-recruit-6",
+        "baseline": "default",
+        "new_downs": [
+          "knight"
+        ],
+        "win": true
+      },
+      {
+        "case": "knight-29507-recruit-6",
+        "baseline": "default",
+        "new_downs": [
+          "knight"
+        ],
+        "win": true
+      },
+      {
+        "case": "knight-29526-recruit-7",
+        "baseline": "default",
+        "new_downs": [
+          "knight"
+        ],
+        "win": true
+      },
+      {
+        "case": "knight-29526-recruit-7",
+        "baseline": "spread",
+        "new_downs": [
+          "knight"
+        ],
+        "win": true
+      },
+      {
+        "case": "knight-29531-recruit-6",
+        "baseline": "default",
+        "new_downs": [
+          "knight"
+        ],
+        "win": true
+      },
+      {
+        "case": "knight-29555-recruit-6",
+        "baseline": "default",
+        "new_downs": [
+          "knight"
+        ],
+        "win": true
+      },
+      {
+        "case": "knight-29559-recruit-6",
+        "baseline": "default",
+        "new_downs": [
+          "knight"
+        ],
+        "win": true
+      }
+    ],
+    "coverage_errors": [],
+    "pressure_count": 14
+  },
+  "legacy_68": {
+    "case": "knight-29010-baseline-7",
+    "mounted_probe_target": "gallows_volley",
+    "mounted_route_target": "threadbare_theatre",
+    "probe_gold": 115,
+    "route_gold": 145,
+    "prefixes": {
+      "default": "413166ceedf6e7249972bc3fcf487e9f5e2fde1305359e656cdb6d6a03112dec",
+      "spread": "413166ceedf6e7249972bc3fcf487e9f5e2fde1305359e656cdb6d6a03112dec",
+      "quick": "413166ceedf6e7249972bc3fcf487e9f5e2fde1305359e656cdb6d6a03112dec"
+    },
+    "probe_prefix_sha256": "413166ceedf6e7249972bc3fcf487e9f5e2fde1305359e656cdb6d6a03112dec",
+    "build_difference": {
+      "wizard_mark_danger_active": [
+        false,
+        true
+      ],
+      "wizard_memory_counts": [
+        {
+          "companion_lost": 2,
+          "defiance_ready": 1,
+          "deliberate_loner": 1,
+          "wager_decline": 1,
+          "wizard_mark_decline": 2
+        },
+        {
+          "companion_lost": 2,
+          "defiance_ready": 1,
+          "deliberate_loner": 1,
+          "wager_decline": 1,
+          "wizard_mark_accept": 1,
+          "wizard_mark_decline": 1
+        }
+      ]
+    },
+    "rejection": "wounded prefix did not replay exactly"
+  },
+  "remote_69": {
+    "checks": 3334,
+    "errors": [
+      {
+        "category": "primary",
+        "case": "knight-29001-recruit-7",
+        "reason": "/home/runner/work/_temp/battery69/routes/primary/knight-29001-recruit-7-screen.log: unexpected error: [\"ERROR: 1 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.\"]"
+      }
+    ]
+  },
+  "remote_69c": {
+    "case": "mage-29315-recruit-6",
+    "log_sha256": "e2cb69d82898f88acd133a238370d3d326dc8a99b61ea396245462f930f4ba7f",
+    "actual_error_stack": [
+      "ERROR: Parameter \"t\" is null.",
+      "   at: texture_2d_initialize (./servers/rendering/dummy/storage/texture_storage.h:85)",
+      "   GDScript backtrace (most recent call first):",
+      "       [0] set_living_enabled (res://scripts/battle/authored_backdrop.gd:225)",
+      "       [1] _configure_living_arena (res://scripts/battle/authored_backdrop.gd:206)",
+      "       [2] set_arena_id (res://scripts/battle/authored_backdrop.gd:122)",
+      "       [3] _ready (res://scripts/battle/authored_backdrop.gd:96)",
+      "       [4] change_to (res://scripts/core/scene_transition.gd:184)",
+      "       [5] _run (res://scripts/dev/act1_control_run.gd:109)"
+    ],
+    "status": "root cause unproven; no waiver"
+  },
+  "remote_69d": {
+    "run": 47926687771,
+    "headless": "failed at Set up job, no artifact",
+    "native": "failed downstream artifact download and upload",
+    "status": "native verification incomplete"
+  }
+}

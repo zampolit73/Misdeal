@@ -13,6 +13,7 @@ var reward_completed := false
 const UI_MOTION := preload("res://scripts/ui/ui_motion.gd")
 
 const SCENE_ROUTER := preload("res://scripts/core/scene_router.gd")
+const RUN_SAVE := preload("res://scripts/core/run_save_service.gd")
 
 const APPROVED_CHOICE_ART := preload("res://scripts/ui/approved_choice_art.gd")
 const CARD_ART_CATALOG := preload("res://scripts/ui/card_art_catalog.gd")
@@ -316,14 +317,14 @@ func _fit_v2_reward_copy(index: int) -> void:
 
 
 func _setup_initial_reward() -> void:
-	var save := preload("res://scripts/core/run_save_service.gd").instance()
+	var save := RUN_SAVE.instance()
 	if save.loading:
 		save.loading = false
 		if save.resume_phase == "bonus_upgrade":
 			_setup_bonus_upgrade_reward()
 			return
 	_refresh_run_stats()
-	if RunState.is_major_upgrade_due_for_active_card():
+	if RUN_SAVE.initial_reward_phase(RunState) == "major_upgrade":
 		_setup_major_upgrade_reward()
 	else:
 		_setup_card_reward()
@@ -352,6 +353,7 @@ func _setup_major_upgrade_reward() -> void:
 	progress_marks_label.visible = false
 	var offers := RunState.get_major_upgrade_offer_ids()
 	_setup_upgrade_buttons(offers)
+	_checkpoint_pending_choice()
 
 func _setup_bonus_upgrade_reward() -> void:
 	_remove_death_wager()
@@ -370,6 +372,20 @@ func _setup_bonus_upgrade_reward() -> void:
 		return
 
 	_setup_upgrade_buttons(offers)
+	_checkpoint_pending_choice()
+
+# SceneTransition assigns current_scene after _ready. Persist after ownership
+# is established on the first mount; subsequent phase changes are synchronous.
+func _checkpoint_pending_choice() -> void:
+	if get_tree().current_scene == self:
+		_persist_pending_choice()
+	else:
+		call_deferred("_persist_pending_choice")
+
+func _persist_pending_choice() -> void:
+	var menu := get_tree().root.get_node_or_null("RunMenu")
+	if is_instance_valid(menu):
+		menu.checkpoint_reward_choice(self)
 
 func _setup_upgrade_buttons(offers: Array[String]) -> void:
 	for index in range(reward_buttons.size()):
@@ -433,13 +449,11 @@ func _setup_card_reward() -> void:
 	_remove_development()
 	progress_marks_label.visible = false
 	hover_summary_label.visible = false
-	var active_card := RunState.get_active_card()
-	if active_card != null and active_card.card_id == "death_wager":
-		_setup_death_wager_reward()
-	elif active_card != null and active_card.card_id == "crypt_guard":
-		_setup_elite_reward()
-	else:
-		_setup_normal_loot()
+	match RUN_SAVE.initial_reward_phase(RunState):
+		"death_wager": _setup_death_wager_reward()
+		"elite_artifact": _setup_elite_reward()
+		_: _setup_normal_loot()
+	_checkpoint_pending_choice()
 
 func _setup_normal_loot() -> void:
 	reward_mode = "normal_loot"
@@ -552,7 +566,7 @@ func _setup_death_wager_reward() -> void:
 
 	var artifacts := RunState.get_available_artifact_ids()
 	if RunState.pending_wager_artifact_id.is_empty():
-		artifacts.shuffle()
+		RunState.act1_random.permute("reward","death_wager_artifacts",artifacts)
 		if not artifacts.is_empty(): RunState.pending_wager_artifact_id = artifacts[0]
 	elif artifacts.has(RunState.pending_wager_artifact_id):
 		artifacts.erase(RunState.pending_wager_artifact_id)

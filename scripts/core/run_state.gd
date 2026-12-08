@@ -176,6 +176,8 @@ const CARD_PATHS := {
 	"cursed_armory": "res://resources/cards/cursed_armory.tres",
 	# 5.11: independent Kennels; live tier-0 draw from III.
 	"cursed_kennels": "res://resources/cards/cursed_kennels.tres",
+	# Staged canonical card; not in ACT1_CARD_IDS until the independent release gates pass.
+	"last_battery": "res://resources/cards/last_battery.tres",
 	"grave_crossfire": "res://resources/cards/grave_crossfire.tres",
 	"iron_wall": "res://resources/cards/iron_wall.tres",
 	"last_bell": "res://resources/cards/last_bell.tres",
@@ -318,6 +320,16 @@ var wizard_memory_counts: Dictionary = {}
 var wizard_memory_pending_event := ""
 var wizard_memory_pending_detail := ""
 
+# The 6.9 replay stream is deliberately isolated from normal player runs and
+# historical control fixtures. Its state is carried by validated QA saves.
+var act1_random := preload("res://scripts/core/act1_random_streams.gd").new()
+
+func enable_qa_act1_random(seed_value: int) -> bool:
+	if not OS.get_user_data_dir().begins_with("/tmp/misdeal-control-") or not "--script" in OS.get_cmdline_args():
+		return false
+	act1_random.configure(seed_value)
+	return true
+
 func _ready() -> void:
 	call_deferred("_install_run_menu")
 	if remaining_card_ids.is_empty() and resolved_card_ids.is_empty() and active_card_id.is_empty():
@@ -410,9 +422,9 @@ func reset_run() -> void:
 		# The opening beat always gives the player one non-combat decision
 		# before Act 1 forces its first fight. Later tiers may open with combat.
 		if tier == 0:
-			forced_combat_slots.append(randi_range(1, 2))
+			forced_combat_slots.append(act1_random.integer("campaign","forced_opening",1,2))
 		else:
-			forced_combat_slots.append(randi_range(0, 2))
+			forced_combat_slots.append(act1_random.integer("campaign","forced_tier",0,2))
 
 	_schedule_wizard_meddling()
 	_schedule_wizard_wagers()
@@ -471,6 +483,8 @@ func is_card_eligible(card_id: String) -> bool:
 	# Earliest natural deal III; a Fate-held card remains eligible on return.
 	if card_id in ["cursed_armory", "cursed_kennels"]:
 		return cards_resolved >= 2
+	if card_id == "last_battery":
+		return cards_resolved >= 5
 	if preload("res://scripts/event/final_five_events.gd").IDS.has(card_id):
 		return not has_event_outcome(card_id)
 	return card_id != "jack" or (is_role_in_party("ranger") and not has_event_outcome("jack"))
@@ -495,7 +509,7 @@ func get_combat_formation_variant(card_id: String, variant_count: int) -> int:
 	if variant_count <= 1 or card_id.is_empty():
 		return 0
 	if not combat_formation_by_card.has(card_id):
-		combat_formation_by_card[card_id] = randi_range(0, variant_count - 1)
+		combat_formation_by_card[card_id] = act1_random.integer("campaign","formation",0,variant_count-1)
 	return clampi(int(combat_formation_by_card[card_id]), 0, variant_count - 1)
 
 func get_companion_fate(role: String) -> String:
@@ -844,7 +858,7 @@ func add_random_available_artifact() -> String:
 	if available.is_empty():
 		return ""
 
-	available.shuffle()
+	act1_random.permute("reward","available_artifact",available)
 	var artifact_id := available[0]
 	add_artifact(artifact_id)
 	return artifact_id
@@ -1214,7 +1228,7 @@ func _build_party_upgrade_offer() -> Array[String]:
 
 	if party_roles.size() == 1:
 		var solo_available := get_available_hero_upgrade_ids_for_role(party_roles[0])
-		solo_available.shuffle()
+		act1_random.permute("reward","solo_upgrade",solo_available)
 		for upgrade_id in solo_available:
 			if result.size() >= 3:
 				break
@@ -1226,12 +1240,12 @@ func _build_party_upgrade_offer() -> Array[String]:
 		var available := get_available_hero_upgrade_ids_for_role(role)
 		if available.is_empty():
 			continue
-		available.shuffle()
+		act1_random.permute("reward","party_upgrade",available)
 		result.append(available[0])
 		for index in range(1, available.size()):
 			leftovers.append(available[index])
 
-	leftovers.shuffle()
+	act1_random.permute("reward","upgrade_leftovers",leftovers)
 	for upgrade_id in leftovers:
 		if result.size() >= 3:
 			break
@@ -1339,8 +1353,8 @@ func _schedule_wizard_meddling() -> void:
 	if WIZARD_MEDDLING_PER_RUN <= 0:
 		return
 
-	var mid_slot := 4 + randi_range(0, 2)
-	var late_slot := 8 + randi_range(0, 2)
+	var mid_slot := 4 + act1_random.integer("campaign","meddle_mid_slot",0,2)
+	var late_slot := 8 + act1_random.integer("campaign","meddle_late_slot",0,2)
 	wizard_meddling_slots.append(mid_slot)
 
 	if WIZARD_MEDDLING_PER_RUN > 1:
@@ -1351,9 +1365,9 @@ func _schedule_wizard_marks() -> void:
 	if WIZARD_MARKS_PER_RUN <= 0:
 		return
 
-	wizard_mark_slots.append(1 + randi_range(0, 1))
+	wizard_mark_slots.append(1 + act1_random.integer("campaign","wizard_mark_slot",0,1))
 	if WIZARD_MARKS_PER_RUN > 1:
-		wizard_mark_slots.append(6 + randi_range(0, 2))
+		wizard_mark_slots.append(6 + act1_random.integer("campaign","wizard_late_mark",0,2))
 
 func _prepare_wizard_mark_if_due() -> void:
 	if not wizard_mark_card_id.is_empty() or wizard_mark_danger_active:
@@ -1369,7 +1383,7 @@ func _prepare_wizard_mark_if_due() -> void:
 	if wizard_meddling_pending or wizard_wager_pending:
 		return
 
-	var offer_index: int = randi_range(0, current_offer_ids.size() - 1)
+	var offer_index: int = act1_random.integer("campaign","wizard_mark_offer",0,current_offer_ids.size()-1)
 	wizard_mark_card_id = current_offer_ids[offer_index]
 	wizard_mark_consumed_slots.append(cards_resolved)
 
@@ -1379,7 +1393,7 @@ func _schedule_wizard_wagers() -> void:
 	if WIZARD_WAGERS_PER_RUN <= 0:
 		return
 
-	wizard_wager_slots.append(2 + randi_range(0, 1))
+	wizard_wager_slots.append(2 + act1_random.integer("campaign","wizard_wager_slot",0,1))
 	if WIZARD_WAGERS_PER_RUN > 1:
 		wizard_wager_slots.append(7)
 
@@ -1484,7 +1498,7 @@ func _ensure_current_offers() -> void:
 			if is_card_eligible(card_id):
 				candidates.append(card_id)
 
-	candidates.shuffle()
+	act1_random.permute("campaign","deal_candidates",candidates)
 
 	var returning_held_id: String = ""
 	if not held_card_id.is_empty() and held_card_return_at >= 0 and cards_resolved >= held_card_return_at:
@@ -1612,7 +1626,7 @@ func _prepare_wizard_meddling_if_due(protected_return_id: String = "") -> void:
 		return
 
 	var offer_indices: Array[int] = [0, 1]
-	offer_indices.shuffle()
+	act1_random.permute("campaign","meddle_indices",offer_indices)
 
 	for offer_index in offer_indices:
 		var original_id := current_offer_ids[offer_index]
@@ -1643,7 +1657,7 @@ func _prepare_wizard_meddling_if_due(protected_return_id: String = "") -> void:
 		if replacements.is_empty():
 			continue
 
-		replacements.shuffle()
+		act1_random.permute("campaign","meddle_candidates",replacements)
 		wizard_meddling_pending = true
 		wizard_meddling_offer_index = offer_index
 		wizard_meddling_original_id = original_id
@@ -1874,7 +1888,7 @@ func begin_last_deal() -> bool:
 	last_deal_pending = true
 	last_deal_offer_artifact_id = ""
 	if not artifact_ids.is_empty():
-		var index: int = randi_range(0, artifact_ids.size() - 1)
+		var index: int = act1_random.integer("reward","last_deal_artifact",0,artifact_ids.size()-1)
 		last_deal_offer_artifact_id = artifact_ids[index]
 	return true
 

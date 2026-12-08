@@ -29,8 +29,15 @@ def materialize(data, size, threshold):
 
 
 def pack(role):
-    source_dir = ROOT / f"assets/source_archive/combat_diversity_armory_{role}"
-    output = ROOT / f"assets/pixel/units/qa_combat_diversity_armory/{role}_b.webp.b64"
+    # Keep the existing Armory outputs byte-identical; reuse the exact same
+    # authored-cel packing contract for the independent Battery candidate.
+    if role in ("battery_operator", "battery_sentry"):
+        asset = role.removeprefix("battery_")
+        source_dir = ROOT / f"assets/source_archive/combat_diversity_battery_{asset}"
+        output = ROOT / f"assets/pixel/units/qa_combat_diversity_battery/{asset}_a.webp.b64"
+    else:
+        source_dir = ROOT / f"assets/source_archive/combat_diversity_armory_{role}"
+        output = ROOT / f"assets/pixel/units/qa_combat_diversity_armory/{role}_b.webp.b64"
     layout_bytes = (source_dir / "layout.json").read_bytes()
     layout = json.loads(layout_bytes)
     width, height = layout["cell_size"]
@@ -63,10 +70,24 @@ def pack(role):
         for a, b in selected_rects.get(source_id, []):
             assert y1 <= a or y0 >= b
         selected_rects.setdefault(source_id, []).append((y0, y1))
+        # Optional piecewise column boundary for overlapping x-projections
+        # of disjoint silhouettes. Every scanline is still partitioned once.
+        bands = spec.get("bands", [{"y": [y0, y1], "x": columns}])
+        assert bands[0]["y"][0] == y0 and bands[-1]["y"][1] == y1
+        for bi, band in enumerate(bands):
+            assert band["y"][0] < band["y"][1]
+            assert bi == 0 or bands[bi-1]["y"][1] == band["y"][0]
+            assert len(band["x"]) == 7 and band["x"][0] == 0 and band["x"][-1] == image.width
+            assert all(a < b for a, b in zip(band["x"], band["x"][1:]))
         material_count = 0
         for col in range(6):
-            rect = (columns[col], y0, columns[col + 1], y1)
-            crop = image.crop(rect)
+            rect = (min(b["x"][col] for b in bands), y0,
+                    max(b["x"][col+1] for b in bands), y1)
+            crop = Image.new("RGBA", (rect[2]-rect[0], y1-y0))
+            for band in bands:
+                a, b = band["x"][col:col+2]
+                u, v = band["y"]
+                crop.paste(image.crop((a, u, b, v)), (a-rect[0], u-y0))
             bbox = crop.getchannel("A").getbbox()
             if col >= COUNTS[row]:
                 assert bbox is None, (state, col, bbox)
@@ -116,5 +137,5 @@ def pack(role):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("role", choices=["armorer", "watchman"])
+    parser.add_argument("role", choices=["armorer", "watchman", "battery_operator", "battery_sentry"])
     pack(parser.parse_args().role)

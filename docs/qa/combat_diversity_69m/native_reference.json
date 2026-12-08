@@ -1,0 +1,999 @@
+[
+  {
+    "case": "mage-29228-baseline-7",
+    "input": [
+      "mage",
+      "29228",
+      "baseline",
+      "assault",
+      "7",
+      "review"
+    ],
+    "target": "court_of_the_mute",
+    "mount_checkpoint_sha256": "a62b39a19c50c37d1864f6419b86d6b9ede85e2e8a2e39f7b3db555a350180df",
+    "rng_count": 54,
+    "rng_sha256": "97da2c016adf8d233aa2396468d453b5906d0648930d53b63840b9ac6d80484f",
+    "arm": {
+      "formation": 0,
+      "pre": {
+        "boss": false,
+        "build": {
+          "artifact_ids": [],
+          "effective": {
+            "knight": {
+              "attack_interval": 0.9,
+              "attack_range": 56.0,
+              "attack_rate": 1.11111111111111,
+              "base_attack_interval": 0.9,
+              "base_attack_range": 56.0,
+              "base_attack_rate": 1.11111111111111,
+              "base_damage": 18.0,
+              "base_dps": 20.0,
+              "base_hp": 150.0,
+              "base_minimum_range": 0.0,
+              "base_move_speed": 84.0,
+              "base_splash_damage": 0.0,
+              "base_splash_radius": 0.0,
+              "damage": 20.4,
+              "dps": 22.6666666666667,
+              "hp": 162.0,
+              "minimum_range": 0.0,
+              "move_speed": 84.0,
+              "role": "knight",
+              "splash_damage": 0.0,
+              "splash_radius": 0.0,
+              "unit_name": "Рыцарь"
+            },
+            "mage": {
+              "attack_interval": 1.25,
+              "attack_range": 155.0,
+              "attack_rate": 0.8,
+              "base_attack_interval": 1.25,
+              "base_attack_range": 155.0,
+              "base_attack_rate": 0.8,
+              "base_damage": 24.0,
+              "base_dps": 19.2,
+              "base_hp": 80.0,
+              "base_minimum_range": 0.0,
+              "base_move_speed": 66.0,
+              "base_splash_damage": 0.5,
+              "base_splash_radius": 95.0,
+              "damage": 37.3428,
+              "dps": 29.87424,
+              "hp": 20.0,
+              "minimum_range": 0.0,
+              "move_speed": 66.0,
+              "role": "mage",
+              "splash_damage": 0.85,
+              "splash_radius": 170.0,
+              "unit_name": "Маг"
+            },
+            "ranger": {
+              "attack_interval": 0.72,
+              "attack_range": 185.0,
+              "attack_rate": 1.38888888888889,
+              "base_attack_interval": 0.72,
+              "base_attack_range": 185.0,
+              "base_attack_rate": 1.38888888888889,
+              "base_damage": 14.0,
+              "base_dps": 19.4444444444444,
+              "base_hp": 90.0,
+              "base_minimum_range": 0.0,
+              "base_move_speed": 72.0,
+              "base_splash_damage": 0.0,
+              "base_splash_radius": 0.0,
+              "damage": 15.6,
+              "dps": 21.6666666666667,
+              "hp": 90.0,
+              "minimum_range": 0.0,
+              "move_speed": 72.0,
+              "role": "ranger",
+              "splash_damage": 0.0,
+              "splash_radius": 0.0,
+              "unit_name": "Следопыт"
+            }
+          },
+          "event_outcomes": {
+            "debtor_bones": "gamble"
+          },
+          "hero_fates": {
+            "knight": "joined",
+            "mage": "protagonist",
+            "ranger": "joined"
+          },
+          "hero_upgrade_ids": [
+            "mage_wildfire",
+            "mage_glass_heart"
+          ],
+          "last_deal_hp_penalty": 0.0,
+          "oath_rank": 0,
+          "party_damage_bonus": -1.0,
+          "party_hp_bonus": -15.0,
+          "reckoning_profile": "scarred",
+          "rescue_scar_roles": [
+            "ranger",
+            "knight"
+          ],
+          "starting_style": "",
+          "wizard_debt_active": false,
+          "wizard_mark_danger_active": true,
+          "wizard_memory_counts": {
+            "companion_recruited": 2,
+            "rescue_scar": 2,
+            "wager_decline": 1,
+            "wizard_mark_accept": 2
+          },
+          "wizard_wagers_accepted": 0
+        },
+        "card": "court_of_the_mute",
+        "failed": false,
+        "gold": 100,
+        "hp": {
+          "knight": 162.0,
+          "mage": 20.0,
+          "ranger": 81.5475
+        },
+        "party": [
+          "mage",
+          "ranger",
+          "knight"
+        ],
+        "slot": 6
+      },
+      "actors": [
+        {
+          "attack_range": 155.0,
+          "damage": 37.3428,
+          "hp": 20.0,
+          "interval": 1.25,
+          "max_hp": 20.0,
+          "role": "mage",
+          "speed": 66.0
+        },
+        {
+          "attack_range": 185.0,
+          "damage": 15.6,
+          "hp": 81.5475,
+          "interval": 0.72,
+          "max_hp": 90.0,
+          "role": "ranger",
+          "speed": 72.0
+        },
+        {
+          "attack_range": 56.0,
+          "damage": 20.4,
+          "hp": 162.0,
+          "interval": 0.9,
+          "max_hp": 162.0,
+          "role": "knight",
+          "speed": 84.0
+        }
+      ],
+      "positions": [
+        {
+          "position": [
+            447.0,
+            405.0
+          ],
+          "role": "mage"
+        },
+        {
+          "position": [
+            382.0,
+            405.0
+          ],
+          "role": "ranger"
+        },
+        {
+          "position": [
+            512.0,
+            327.0
+          ],
+          "role": "knight"
+        }
+      ],
+      "plans": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "won": true,
+          "seconds": 11.9666666666668,
+          "actors": [
+            {
+              "alive": true,
+              "hp": 20.0,
+              "role": "mage"
+            },
+            {
+              "alive": true,
+              "hp": 81.5475,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 32.395,
+              "role": "knight"
+            }
+          ],
+          "start_hp": {
+            "knight": 162.0,
+            "mage": 20.0,
+            "ranger": 81.5475
+          },
+          "carried_hp": {
+            "knight": 72.895,
+            "mage": 20.0,
+            "ranger": 90.0
+          },
+          "loss_pct": 49.17709331334959,
+          "human_downs": 0,
+          "bolt": {
+            "factor": 135,
+            "warnings": 3,
+            "resolves": 2,
+            "cancellations": 1,
+            "contacts": 2,
+            "bolt_damage": 34.155,
+            "cycles": [
+              {
+                "contacts": [
+                  {
+                    "loss": 17.0775,
+                    "point": [
+                      558.125427246094,
+                      324.447967529297
+                    ],
+                    "role": "knight"
+                  }
+                ],
+                "lane": [
+                  90.0,
+                  304.0,
+                  1080.0,
+                  46.0
+                ],
+                "lock": [
+                  512.0,
+                  327.0
+                ],
+                "release_time": 3.31666666666666,
+                "resolve_time": 3.11666666666666,
+                "safe": [
+                  {
+                    "point": [
+                      487.155242919922,
+                      389.952545166016
+                    ],
+                    "role": "mage"
+                  },
+                  {
+                    "point": [
+                      419.587951660156,
+                      392.556915283203
+                    ],
+                    "role": "ranger"
+                  }
+                ],
+                "status": "resolved",
+                "warning_time": 1.81666666666667
+              },
+              {
+                "contacts": [
+                  {
+                    "loss": 17.0775,
+                    "point": [
+                      839.41357421875,
+                      340.547424316406
+                    ],
+                    "role": "knight"
+                  }
+                ],
+                "lane": [
+                  90.0,
+                  310.371612548828,
+                  1080.0,
+                  46.0
+                ],
+                "lock": [
+                  714.039428710938,
+                  333.371612548828
+                ],
+                "release_time": 7.81666666666664,
+                "resolve_time": 7.61666666666664,
+                "safe": [
+                  {
+                    "point": [
+                      724.285217285156,
+                      363.207977294922
+                    ],
+                    "role": "mage"
+                  },
+                  {
+                    "point": [
+                      672.651000976562,
+                      360.0244140625
+                    ],
+                    "role": "ranger"
+                  }
+                ],
+                "status": "resolved",
+                "warning_time": 6.31666666666665
+              },
+              {
+                "contacts": [],
+                "lane": [
+                  90.0,
+                  330.795928955078,
+                  1080.0,
+                  46.0
+                ],
+                "lock": [
+                  1070.87536621094,
+                  353.795928955078
+                ],
+                "release_time": -1.0,
+                "resolve_time": -1.0,
+                "safe": [],
+                "status": "cancelled",
+                "warning_time": 10.8166666666668
+              }
+            ],
+            "pressure_contacts": [
+              {
+                "after": 129.9725,
+                "before": 147.05,
+                "cycle": 0,
+                "factor": 1.35,
+                "incoming_multiplier": 1.0,
+                "loss": 17.0775,
+                "raw": 17.0775,
+                "role": "knight",
+                "source_damage": 12.65
+              },
+              {
+                "after": 57.695,
+                "before": 74.7725,
+                "cycle": 1,
+                "factor": 1.35,
+                "incoming_multiplier": 1.0,
+                "loss": 17.0775,
+                "raw": 17.0775,
+                "role": "knight",
+                "source_damage": 12.65
+              }
+            ]
+          }
+        }
+      ],
+      "checkpoint": {
+        "hp": {
+          "knight": 72.895,
+          "mage": 20.0,
+          "ranger": 90.0
+        },
+        "gold": 125,
+        "resolved_ids": [
+          "candle_seller",
+          "bone_shepherd",
+          "debtor_bones",
+          "ash_rest",
+          "defiled_laboratory",
+          "chained_prisoner",
+          "court_of_the_mute"
+        ],
+        "rewards": [
+          {
+            "mode": "normal_loot",
+            "id": "blood_coin"
+          }
+        ],
+        "resume_verified": true
+      },
+      "end": {
+        "boss_won": false,
+        "failed": true,
+        "resolved": 12,
+        "hp": {
+          "knight": 158.1,
+          "mage": 17.0,
+          "ranger": 66.0
+        },
+        "gold": 142,
+        "last_deals": 1,
+        "selected": [
+          "candle_seller",
+          "bone_shepherd",
+          "debtor_bones",
+          "ash_rest",
+          "defiled_laboratory",
+          "chained_prisoner",
+          "court_of_the_mute",
+          "curse_forge",
+          "last_signal",
+          "wizard_tithe",
+          "death_wager",
+          "faceless_card",
+          "bone_warden"
+        ],
+        "battles": 6,
+        "wins": 4
+      },
+      "last_deals": [
+        {
+          "card": "bone_warden",
+          "removed": [
+            "shieldbond"
+          ],
+          "hp_penalty": 0.0
+        }
+      ]
+    },
+    "reserve": {
+      "actors": [
+        {
+          "factor": 1.35,
+          "fragile": true,
+          "hit": 17.0775,
+          "hp": 20.0,
+          "role": "mage",
+          "source_damage": 12.65,
+          "taken": 1.0
+        },
+        {
+          "factor": 1.35,
+          "fragile": false,
+          "hit": 17.0775,
+          "hp": 81.5475,
+          "role": "ranger",
+          "source_damage": 12.65,
+          "taken": 1.0
+        }
+      ],
+      "attempt": 1,
+      "fragile_rear": true
+    }
+  },
+  {
+    "case": "knight-29402-recruit-7",
+    "input": [
+      "knight",
+      "29402",
+      "recruit",
+      "assault",
+      "7",
+      "targeted"
+    ],
+    "target": "threadbare_theatre",
+    "mount_checkpoint_sha256": "8ad0586b3d0588fa2ef8ba6f786a51a648bff05543a3ada86a5ba8295e365c22",
+    "rng_count": 54,
+    "rng_sha256": "1e613df571050bc23663090fa2baa460f7e807d5a8abb3a69de47acad612745b",
+    "arm": {
+      "formation": 1,
+      "pre": {
+        "boss": false,
+        "build": {
+          "artifact_ids": [],
+          "effective": {
+            "knight": {
+              "attack_interval": 1.035,
+              "attack_range": 56.0,
+              "attack_rate": 0.966183574879227,
+              "base_attack_interval": 0.9,
+              "base_attack_range": 56.0,
+              "base_attack_rate": 1.11111111111111,
+              "base_damage": 18.0,
+              "base_dps": 20.0,
+              "base_hp": 150.0,
+              "base_minimum_range": 0.0,
+              "base_move_speed": 84.0,
+              "base_splash_damage": 0.0,
+              "base_splash_radius": 0.0,
+              "damage": 29.58,
+              "dps": 28.5797101449275,
+              "hp": 196.0,
+              "minimum_range": 0.0,
+              "move_speed": 84.0,
+              "role": "knight",
+              "splash_damage": 0.0,
+              "splash_radius": 0.0,
+              "unit_name": "Рыцарь"
+            },
+            "mage": {
+              "attack_interval": 1.25,
+              "attack_range": 155.0,
+              "attack_rate": 0.8,
+              "base_attack_interval": 1.25,
+              "base_attack_range": 155.0,
+              "base_attack_rate": 0.8,
+              "base_damage": 24.0,
+              "base_dps": 19.2,
+              "base_hp": 80.0,
+              "base_minimum_range": 0.0,
+              "base_move_speed": 66.0,
+              "base_splash_damage": 0.5,
+              "base_splash_radius": 95.0,
+              "damage": 27.6,
+              "dps": 22.08,
+              "hp": 78.0,
+              "minimum_range": 0.0,
+              "move_speed": 66.0,
+              "role": "mage",
+              "splash_damage": 0.5,
+              "splash_radius": 95.0,
+              "unit_name": "Маг"
+            },
+            "ranger": {
+              "attack_interval": 0.72,
+              "attack_range": 185.0,
+              "attack_rate": 1.38888888888889,
+              "base_attack_interval": 0.72,
+              "base_attack_range": 185.0,
+              "base_attack_rate": 1.38888888888889,
+              "base_damage": 14.0,
+              "base_dps": 19.4444444444444,
+              "base_hp": 90.0,
+              "base_minimum_range": 0.0,
+              "base_move_speed": 72.0,
+              "base_splash_damage": 0.0,
+              "base_splash_radius": 0.0,
+              "damage": 15.6,
+              "dps": 21.6666666666667,
+              "hp": 90.0,
+              "minimum_range": 0.0,
+              "move_speed": 72.0,
+              "role": "ranger",
+              "splash_damage": 0.0,
+              "splash_radius": 0.0,
+              "unit_name": "Следопыт"
+            }
+          },
+          "event_outcomes": {
+            "debtor_bones": "gamble"
+          },
+          "hero_fates": {
+            "knight": "protagonist",
+            "mage": "joined",
+            "ranger": "joined"
+          },
+          "hero_upgrade_ids": [
+            "knight_executioner",
+            "knight_iron_oath"
+          ],
+          "last_deal_hp_penalty": 0.0,
+          "oath_rank": 0,
+          "party_damage_bonus": -1.0,
+          "party_hp_bonus": -15.0,
+          "reckoning_profile": "",
+          "rescue_scar_roles": [
+            "ranger"
+          ],
+          "starting_style": "",
+          "wizard_debt_active": false,
+          "wizard_mark_danger_active": false,
+          "wizard_memory_counts": {
+            "companion_recruited": 2,
+            "rescue_scar": 1,
+            "wager_decline": 1,
+            "wizard_mark_accept": 1
+          },
+          "wizard_wagers_accepted": 0
+        },
+        "card": "threadbare_theatre",
+        "failed": false,
+        "gold": 35,
+        "hp": {
+          "knight": 149.5,
+          "mage": 78.0,
+          "ranger": 90.0
+        },
+        "party": [
+          "knight",
+          "ranger",
+          "mage"
+        ],
+        "slot": 6
+      },
+      "actors": [
+        {
+          "attack_range": 56.0,
+          "damage": 29.58,
+          "hp": 149.5,
+          "interval": 1.035,
+          "max_hp": 196.0,
+          "role": "knight",
+          "speed": 84.0
+        },
+        {
+          "attack_range": 185.0,
+          "damage": 15.6,
+          "hp": 90.0,
+          "interval": 0.72,
+          "max_hp": 90.0,
+          "role": "ranger",
+          "speed": 72.0
+        },
+        {
+          "attack_range": 155.0,
+          "damage": 27.6,
+          "hp": 78.0,
+          "interval": 1.25,
+          "max_hp": 78.0,
+          "role": "mage",
+          "speed": 66.0
+        }
+      ],
+      "positions": [
+        {
+          "position": [
+            512.0,
+            405.0
+          ],
+          "role": "knight"
+        },
+        {
+          "position": [
+            502.0,
+            327.0
+          ],
+          "role": "ranger"
+        },
+        {
+          "position": [
+            437.0,
+            327.0
+          ],
+          "role": "mage"
+        }
+      ],
+      "plans": {
+        "knight": [
+          {
+            "condition": "time",
+            "limit": 2,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "mage": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "support",
+            "tactic": "assault",
+            "target": null
+          }
+        ],
+        "ranger": [
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "nearest",
+            "tactic": "defense",
+            "target": null
+          },
+          {
+            "condition": "time",
+            "limit": 4,
+            "priority": "support",
+            "tactic": "assault",
+            "target": null
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "won": true,
+          "seconds": 9.15000000000003,
+          "actors": [
+            {
+              "alive": true,
+              "hp": 14.5,
+              "role": "knight"
+            },
+            {
+              "alive": true,
+              "hp": 60.3,
+              "role": "ranger"
+            },
+            {
+              "alive": true,
+              "hp": 63.15,
+              "role": "mage"
+            }
+          ],
+          "start_hp": {
+            "knight": 149.5,
+            "mage": 78.0,
+            "ranger": 90.0
+          },
+          "carried_hp": {
+            "knight": 63.5,
+            "mage": 78.0,
+            "ranger": 82.8
+          },
+          "loss_pct": 56.55118110236221,
+          "human_downs": 0,
+          "bolt": {
+            "factor": 135,
+            "warnings": 2,
+            "resolves": 2,
+            "cancellations": 0,
+            "contacts": 3,
+            "bolt_damage": 44.55,
+            "cycles": [
+              {
+                "contacts": [
+                  {
+                    "loss": 14.85,
+                    "point": [
+                      545.739624023438,
+                      334.586517333984
+                    ],
+                    "role": "ranger"
+                  },
+                  {
+                    "loss": 14.85,
+                    "point": [
+                      483.807312011719,
+                      339.250518798828
+                    ],
+                    "role": "mage"
+                  }
+                ],
+                "lane": [
+                  90.0,
+                  311.586517333984,
+                  1080.0,
+                  46.0
+                ],
+                "lock": [
+                  545.739624023438,
+                  334.586517333984
+                ],
+                "release_time": 3.31666666666666,
+                "resolve_time": 3.11666666666666,
+                "safe": [
+                  {
+                    "point": [
+                      580.783203125,
+                      397.149017333984
+                    ],
+                    "role": "knight"
+                  }
+                ],
+                "status": "resolved",
+                "warning_time": 1.81666666666667
+              },
+              {
+                "contacts": [
+                  {
+                    "loss": 14.85,
+                    "point": [
+                      649.696838378906,
+                      314.878448486328
+                    ],
+                    "role": "ranger"
+                  }
+                ],
+                "lane": [
+                  90.0,
+                  308.909606933594,
+                  1080.0,
+                  46.0
+                ],
+                "lock": [
+                  644.480773925781,
+                  331.909606933594
+                ],
+                "release_time": 7.81666666666664,
+                "resolve_time": 7.61666666666664,
+                "safe": [
+                  {
+                    "point": [
+                      580.766906738281,
+                      404.298553466797
+                    ],
+                    "role": "knight"
+                  },
+                  {
+                    "point": [
+                      658.163452148438,
+                      364.470092773438
+                    ],
+                    "role": "mage"
+                  }
+                ],
+                "status": "resolved",
+                "warning_time": 6.31666666666665
+              }
+            ],
+            "pressure_contacts": [
+              {
+                "after": 75.15,
+                "before": 90.0,
+                "cycle": 0,
+                "factor": 1.35,
+                "incoming_multiplier": 1.0,
+                "loss": 14.85,
+                "raw": 14.85,
+                "role": "ranger",
+                "source_damage": 11.0
+              },
+              {
+                "after": 63.15,
+                "before": 78.0,
+                "cycle": 0,
+                "factor": 1.35,
+                "incoming_multiplier": 1.0,
+                "loss": 14.85,
+                "raw": 14.85,
+                "role": "mage",
+                "source_damage": 11.0
+              },
+              {
+                "after": 60.3,
+                "before": 75.15,
+                "cycle": 1,
+                "factor": 1.35,
+                "incoming_multiplier": 1.0,
+                "loss": 14.85,
+                "raw": 14.85,
+                "role": "ranger",
+                "source_damage": 11.0
+              }
+            ]
+          }
+        }
+      ],
+      "checkpoint": {
+        "hp": {
+          "knight": 63.5,
+          "mage": 78.0,
+          "ranger": 82.8
+        },
+        "gold": 60,
+        "resolved_ids": [
+          "candle_seller",
+          "graveyard_ambush",
+          "debtor_bones",
+          "ash_rest",
+          "court_of_the_mute",
+          "black_altar",
+          "threadbare_theatre"
+        ],
+        "rewards": [
+          {
+            "mode": "normal_loot",
+            "id": "blood_coin"
+          }
+        ],
+        "resume_verified": true
+      },
+      "end": {
+        "boss_won": false,
+        "failed": true,
+        "resolved": 12,
+        "hp": {
+          "knight": 181.45,
+          "mage": 42.0,
+          "ranger": 54.0
+        },
+        "gold": 10,
+        "last_deals": 1,
+        "selected": [
+          "candle_seller",
+          "graveyard_ambush",
+          "debtor_bones",
+          "ash_rest",
+          "court_of_the_mute",
+          "black_altar",
+          "threadbare_theatre",
+          "curse_forge",
+          "crypt_guard",
+          "wizard_tithe",
+          "last_camp",
+          "broken_crown",
+          "bone_warden"
+        ],
+        "battles": 6,
+        "wins": 4
+      },
+      "last_deals": [
+        {
+          "card": "bone_warden",
+          "removed": [
+            "broken_crown"
+          ],
+          "hp_penalty": 0.0
+        }
+      ]
+    },
+    "reserve": {
+      "actors": [
+        {
+          "factor": 1.35,
+          "fragile": false,
+          "hit": 14.85,
+          "hp": 90.0,
+          "role": "ranger",
+          "source_damage": 11.0,
+          "taken": 1.0
+        },
+        {
+          "factor": 1.35,
+          "fragile": false,
+          "hit": 14.85,
+          "hp": 78.0,
+          "role": "mage",
+          "source_damage": 11.0,
+          "taken": 1.0
+        }
+      ],
+      "attempt": 1,
+      "fragile_rear": false
+    }
+  }
+]

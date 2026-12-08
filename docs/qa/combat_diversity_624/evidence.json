@@ -1,0 +1,2836 @@
+{
+  "runtime_baseline": "5a982e4eb31d3b14727ad6861f68279e7a57aa77",
+  "local_test_harness_revision": "3bffeda3fbcc6fdc673ea741a875fc2cb9f82203",
+  "engine": "4.7.2",
+  "exact_remote_replays": [
+    {
+      "run": 48083984357,
+      "revision": "5a982e4eb31d3b14727ad6861f68279e7a57aa77",
+      "artifact_id": 16179305590,
+      "zip_sha256": "1246efbedb062fdc8144fbada255887ff43bda5d9276331f20070c695ddd2fec",
+      "status": "success",
+      "overlay": {
+        "headless": {
+          "renderer": "headless",
+          "cases": [
+            {
+              "after_packed": [],
+              "after_ready": [
+                "forge"
+              ],
+              "arm": "candidate",
+              "before": [],
+              "case": "forge",
+              "load_us": 58127,
+              "path": "res://scripts/travel/cinematic_v5/forge_v5.gd",
+              "ready_us": 276297,
+              "renderer": "headless",
+              "log_sha256": "416ac08c6983985e68ef6b2ba869e902b5e7b78a6f856f74cfb53a676f1d2329",
+              "startup_diagnostics": [],
+              "state_sha256": "604517f31a7379f7919fe7974c231b46e5fccab6c9d106ac866a7b40da8650d0"
+            },
+            {
+              "after_packed": [],
+              "after_ready": [
+                "forge",
+                "merchant"
+              ],
+              "arm": "candidate",
+              "before": [],
+              "case": "merchant",
+              "load_us": 59547,
+              "path": "res://scripts/travel/cinematic_v5/merchant_v5.gd",
+              "ready_us": 228777,
+              "renderer": "headless",
+              "log_sha256": "e9411c04e9e4a62dabff11fd0892b501ea0453fba29d6e9b9d349e1c31ef69e6",
+              "startup_diagnostics": [],
+              "state_sha256": "7df455fa1c312136464af1ee2732961297f6bcc167f1ab4dd9b8126b4669a664"
+            },
+            {
+              "after_packed": [],
+              "after_ready": [
+                "forge",
+                "road"
+              ],
+              "arm": "candidate",
+              "before": [],
+              "case": "road",
+              "load_us": 58488,
+              "path": "res://scripts/travel/cinematic_v5/road_v5.gd",
+              "ready_us": 252752,
+              "renderer": "headless",
+              "log_sha256": "ccbff4c5312c6be8ddb4b6411c74d3f4740da29a6922aadc07be985c87854c9e",
+              "startup_diagnostics": [],
+              "state_sha256": "e66a0ed64ca786332a43089b86d60d8ce48e5a2130d1347766be54131efba466"
+            },
+            {
+              "after_packed": [],
+              "after_ready": [
+                "forge",
+                "camp",
+                "rescue"
+              ],
+              "arm": "candidate",
+              "before": [],
+              "case": "camp",
+              "load_us": 58339,
+              "path": "res://scripts/travel/cinematic_v5/camp_v5.gd",
+              "ready_us": 333299,
+              "renderer": "headless",
+              "log_sha256": "aaacca57cbb0b4ecd3a6381a9d9900faec6dc74c272463269a8a04133b03c080",
+              "startup_diagnostics": [],
+              "state_sha256": "c2bc004d4315c5ccd25d289361211775faf4ce254fb249be6145d675d3e86bc7"
+            },
+            {
+              "after_packed": [],
+              "after_ready": [
+                "forge",
+                "relic",
+                "rescue"
+              ],
+              "arm": "candidate",
+              "before": [],
+              "case": "relic",
+              "load_us": 57884,
+              "path": "res://scripts/travel/cinematic_v5/relic_v5.gd",
+              "ready_us": 319304,
+              "renderer": "headless",
+              "log_sha256": "167c2fb3323066feeb1b953bafd8d9de0fe8c3c18bd81a5ec7cbdeaac466a36d",
+              "startup_diagnostics": [],
+              "state_sha256": "ba0a50feca7a67e1b211db55ca9436425b1915e0239167d940ee8b56a7773229"
+            },
+            {
+              "after_packed": [],
+              "after_ready": [
+                "forge",
+                "relic",
+                "ritual",
+                "rescue"
+              ],
+              "arm": "candidate",
+              "before": [],
+              "case": "ritual",
+              "load_us": 58544,
+              "path": "res://scripts/travel/cinematic_v5/ritual_v5.gd",
+              "ready_us": 340620,
+              "renderer": "headless",
+              "log_sha256": "20d3060c1ffab50a887876a64dfe040b97132324f3fc5b1e8995eb03c25ec4a7",
+              "startup_diagnostics": [],
+              "state_sha256": "d36374dc0658bf118f4dd0978c55b2ce4246d0936ccd1e1981d78dc96a62983f"
+            },
+            {
+              "after_packed": [],
+              "after_ready": [
+                "forge",
+                "relic",
+                "final",
+                "rescue"
+              ],
+              "arm": "candidate",
+              "before": [],
+              "case": "final",
+              "load_us": 58280,
+              "path": "res://scripts/travel/cinematic_v5/final_v5.gd",
+              "ready_us": 369687,
+              "renderer": "headless",
+              "log_sha256": "a590cfcee2a92938bc7bfeabd58c3f0b9d5914fe5b34e5280d2ece346d4c1b9f",
+              "startup_diagnostics": [],
+              "state_sha256": "a6d9c8472ee7f934ea6f2e8b2670cc927c8f52c23fafedf65c41060b4e5a09e8"
+            },
+            {
+              "after_packed": [],
+              "after_ready": [
+                "forge",
+                "rescue"
+              ],
+              "arm": "candidate",
+              "before": [],
+              "case": "rescue",
+              "load_us": 57737,
+              "path": "res://scripts/travel/cinematic_v5/rescue_v5.gd",
+              "ready_us": 334677,
+              "renderer": "headless",
+              "log_sha256": "0ffdbe2f71bcaa5e8bf6bbe261a12aff25adb69c01180cea196721b4ddc37764",
+              "startup_diagnostics": [],
+              "state_sha256": "8cb05c20880570d89d9763736d25bd295b18ccb9a6fd2cfa71a0e63d82506150"
+            },
+            {
+              "after_packed": [],
+              "after_ready": [],
+              "arm": "candidate",
+              "before": [],
+              "case": "battle",
+              "load_us": 57680,
+              "path": "",
+              "ready_us": 208722,
+              "renderer": "headless",
+              "log_sha256": "77f52720c5e813aaf375abe0179b21d7d7fcc5866918727def00f3dd17381dc3",
+              "startup_diagnostics": [],
+              "state_sha256": "433e4900481a4500833c4150d208c9fda2d81c9d60828782ad77ac5b0fd3f690"
+            },
+            {
+              "after_packed": [],
+              "after_ready": [],
+              "arm": "candidate",
+              "before": [],
+              "case": "legacy",
+              "load_us": 58179,
+              "path": "",
+              "ready_us": 199530,
+              "renderer": "headless",
+              "log_sha256": "f3fb8cca046983a2c539203ce39cae5665124a760d3b78db41cd7854310d1595",
+              "startup_diagnostics": [],
+              "state_sha256": "433e4900481a4500833c4150d208c9fda2d81c9d60828782ad77ac5b0fd3f690"
+            }
+          ],
+          "exact_cases": 10,
+          "paired_reference": false
+        },
+        "X11": {
+          "renderer": "X11",
+          "cases": [
+            {
+              "after_packed": [],
+              "after_ready": [
+                "forge"
+              ],
+              "arm": "candidate",
+              "before": [],
+              "case": "forge",
+              "load_us": 59749,
+              "path": "res://scripts/travel/cinematic_v5/forge_v5.gd",
+              "ready_us": 283753,
+              "renderer": "X11",
+              "log_sha256": "80fcc9cc9cad36d82ddcb3088486112441fe1cd3e30c2f895ecc80f27328489f",
+              "startup_diagnostics": [
+                "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+                "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)"
+              ],
+              "state_sha256": "604517f31a7379f7919fe7974c231b46e5fccab6c9d106ac866a7b40da8650d0"
+            },
+            {
+              "after_packed": [],
+              "after_ready": [
+                "forge",
+                "merchant"
+              ],
+              "arm": "candidate",
+              "before": [],
+              "case": "merchant",
+              "load_us": 58608,
+              "path": "res://scripts/travel/cinematic_v5/merchant_v5.gd",
+              "ready_us": 238268,
+              "renderer": "X11",
+              "log_sha256": "1bd2dea5a8c258f06a7df3963dec48cec50cd65c5416b24be7226d489a5716eb",
+              "startup_diagnostics": [
+                "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+                "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)"
+              ],
+              "state_sha256": "7df455fa1c312136464af1ee2732961297f6bcc167f1ab4dd9b8126b4669a664"
+            },
+            {
+              "after_packed": [],
+              "after_ready": [
+                "forge",
+                "road"
+              ],
+              "arm": "candidate",
+              "before": [],
+              "case": "road",
+              "load_us": 58382,
+              "path": "res://scripts/travel/cinematic_v5/road_v5.gd",
+              "ready_us": 262381,
+              "renderer": "X11",
+              "log_sha256": "e97bd9f0c34167383c576843fb812249eb83f80a8ada71d3745aaba41918554e",
+              "startup_diagnostics": [
+                "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+                "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)"
+              ],
+              "state_sha256": "e66a0ed64ca786332a43089b86d60d8ce48e5a2130d1347766be54131efba466"
+            },
+            {
+              "after_packed": [],
+              "after_ready": [
+                "forge",
+                "camp",
+                "rescue"
+              ],
+              "arm": "candidate",
+              "before": [],
+              "case": "camp",
+              "load_us": 60451,
+              "path": "res://scripts/travel/cinematic_v5/camp_v5.gd",
+              "ready_us": 345404,
+              "renderer": "X11",
+              "log_sha256": "77b85a3160452a9bed6768b725929fac8e30ed7522cb2c2be28d8d2a7afcd3c0",
+              "startup_diagnostics": [
+                "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+                "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)"
+              ],
+              "state_sha256": "c2bc004d4315c5ccd25d289361211775faf4ce254fb249be6145d675d3e86bc7"
+            },
+            {
+              "after_packed": [],
+              "after_ready": [
+                "forge",
+                "relic",
+                "rescue"
+              ],
+              "arm": "candidate",
+              "before": [],
+              "case": "relic",
+              "load_us": 59806,
+              "path": "res://scripts/travel/cinematic_v5/relic_v5.gd",
+              "ready_us": 329342,
+              "renderer": "X11",
+              "log_sha256": "74250f4d0e3b010a06f295c75eeca582954ebf91641967b5b3f893da19dd9bd3",
+              "startup_diagnostics": [
+                "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+                "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)"
+              ],
+              "state_sha256": "ba0a50feca7a67e1b211db55ca9436425b1915e0239167d940ee8b56a7773229"
+            },
+            {
+              "after_packed": [],
+              "after_ready": [
+                "forge",
+                "relic",
+                "ritual",
+                "rescue"
+              ],
+              "arm": "candidate",
+              "before": [],
+              "case": "ritual",
+              "load_us": 59782,
+              "path": "res://scripts/travel/cinematic_v5/ritual_v5.gd",
+              "ready_us": 355374,
+              "renderer": "X11",
+              "log_sha256": "43b81ec57f9f7a16fd0cf6277de4d726d2a654f7767f3748d71e870d015a0dcb",
+              "startup_diagnostics": [
+                "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+                "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)"
+              ],
+              "state_sha256": "d36374dc0658bf118f4dd0978c55b2ce4246d0936ccd1e1981d78dc96a62983f"
+            },
+            {
+              "after_packed": [],
+              "after_ready": [
+                "forge",
+                "relic",
+                "final",
+                "rescue"
+              ],
+              "arm": "candidate",
+              "before": [],
+              "case": "final",
+              "load_us": 59015,
+              "path": "res://scripts/travel/cinematic_v5/final_v5.gd",
+              "ready_us": 388137,
+              "renderer": "X11",
+              "log_sha256": "420f0ca2260fb53e3e9d89bd0286db3521b476744c4d8e353bd62d482fa91e89",
+              "startup_diagnostics": [
+                "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+                "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)"
+              ],
+              "state_sha256": "a6d9c8472ee7f934ea6f2e8b2670cc927c8f52c23fafedf65c41060b4e5a09e8"
+            },
+            {
+              "after_packed": [],
+              "after_ready": [
+                "forge",
+                "rescue"
+              ],
+              "arm": "candidate",
+              "before": [],
+              "case": "rescue",
+              "load_us": 59581,
+              "path": "res://scripts/travel/cinematic_v5/rescue_v5.gd",
+              "ready_us": 348018,
+              "renderer": "X11",
+              "log_sha256": "0d83f6c53a921c9121bee55fd2e7d71bb708a183cafc51930da57336ae00aa26",
+              "startup_diagnostics": [
+                "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+                "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)"
+              ],
+              "state_sha256": "8cb05c20880570d89d9763736d25bd295b18ccb9a6fd2cfa71a0e63d82506150"
+            },
+            {
+              "after_packed": [],
+              "after_ready": [],
+              "arm": "candidate",
+              "before": [],
+              "case": "battle",
+              "load_us": 59238,
+              "path": "",
+              "ready_us": 218529,
+              "renderer": "X11",
+              "log_sha256": "5532bdce2aabf4adfcd07f711149c6ffff67da27dfe46f0ba2fcdbbf12b845fe",
+              "startup_diagnostics": [
+                "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+                "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)"
+              ],
+              "state_sha256": "433e4900481a4500833c4150d208c9fda2d81c9d60828782ad77ac5b0fd3f690"
+            },
+            {
+              "after_packed": [],
+              "after_ready": [],
+              "arm": "candidate",
+              "before": [],
+              "case": "legacy",
+              "load_us": 60499,
+              "path": "",
+              "ready_us": 210281,
+              "renderer": "X11",
+              "log_sha256": "609d3a0a3cbe69a099717b68ab30446af870ca8ecfe46e5b1a9d133b87cca04d",
+              "startup_diagnostics": [
+                "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+                "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)"
+              ],
+              "state_sha256": "433e4900481a4500833c4150d208c9fda2d81c9d60828782ad77ac5b0fd3f690"
+            }
+          ],
+          "exact_cases": 10,
+          "paired_reference": false
+        }
+      },
+      "party": {
+        "headless": {
+          "renderer": "headless",
+          "paired_reference": false,
+          "cases": [
+            {
+              "arm": "candidate",
+              "case": "camp_knight",
+              "companion": false,
+              "config_us": 190078,
+              "living_rows": [
+                "knight",
+                "ranger"
+              ],
+              "party": [
+                "knight",
+                "ranger"
+              ],
+              "rear_rows": [
+                "knight",
+                "ranger"
+              ],
+              "renderer": "headless",
+              "log_sha256": "e1cacd3a68df2ee6effdff838d444ae77c543a7816270808fc1ab533bf6f4515",
+              "asset_sha256": "afd26be221cf385da91911737302c984e77056d526a1030d19e2bc636f892628",
+              "state_sha256": "5b64a091b4210c65b11219a8aaa5972605d5364e340c55eed9b8e025ede98501",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "camp_mage",
+              "companion": false,
+              "config_us": 197291,
+              "living_rows": [
+                "mage",
+                "ranger"
+              ],
+              "party": [
+                "mage",
+                "ranger"
+              ],
+              "rear_rows": [
+                "mage",
+                "ranger"
+              ],
+              "renderer": "headless",
+              "log_sha256": "a5b426876fb8b1ccefcbc339e7785227e9a4969bd890004d53411486c582c4e2",
+              "asset_sha256": "d26af38258920fe2d73a33e625f2ebb610cce7e585887efba44b8b2066f81ec3",
+              "state_sha256": "f72e7bf20e6892ce815ec2fc5331cba42aab5ace67a8ffebd5c35297c2370b87",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "camp_solo",
+              "companion": false,
+              "config_us": 139002,
+              "living_rows": [
+                "mage"
+              ],
+              "party": [
+                "mage"
+              ],
+              "rear_rows": [
+                "mage"
+              ],
+              "renderer": "headless",
+              "log_sha256": "5cf71e30c58782fa0a7c0712c0be6c8524e124dfd816b0fea78f91ab7b73b256",
+              "asset_sha256": "358fe0beefab7c7406dea3fc026b9915c8458ca747a5da418051f4481a242b74",
+              "state_sha256": "ff6a01b7bc779e2a31fba4b765d062e0137866a28e05d19f7cc8373d9f0d7cf7",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "rescue_duo",
+              "companion": false,
+              "config_us": 210766,
+              "living_rows": [
+                "knight",
+                "mage"
+              ],
+              "party": [
+                "knight",
+                "mage"
+              ],
+              "rear_rows": [
+                "knight",
+                "mage"
+              ],
+              "renderer": "headless",
+              "log_sha256": "d2d41a9fc07711b436f1a182116cee6eef5ec6ed10509e93f5fd103395fd42ec",
+              "asset_sha256": "2a5a6e1de58d382a2d3d5fda77c41e1cd987993cf1f152f216c88b2a14ae15cd",
+              "state_sha256": "dbea46ab3d95aeb6c7fc4ff78ead5dbe157e836bcb2fc624626569de1201e558",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "jack_yes",
+              "companion": true,
+              "config_us": 184596,
+              "living_rows": [
+                "jack",
+                "ranger"
+              ],
+              "party": [
+                "ranger"
+              ],
+              "rear_rows": [
+                "ranger"
+              ],
+              "renderer": "headless",
+              "log_sha256": "c60c9ffe7082338553afb156f83a918f0f6063bed6d6267c1b4129ae38e33bf6",
+              "asset_sha256": "0bc40a64c3157b2d1d3fb3cff4a8a527ad5d0d1cc0e4f89c8c102fe84d389e57",
+              "state_sha256": "fff6452c65aec9b95d5e2f70e60ef12f0d48e8908e3b086d895f887968d76442",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "jack_no",
+              "companion": false,
+              "config_us": 145410,
+              "living_rows": [
+                "ranger"
+              ],
+              "party": [
+                "ranger"
+              ],
+              "rear_rows": [
+                "ranger"
+              ],
+              "renderer": "headless",
+              "log_sha256": "7bda65290a2a49f99906e0912e67fe4597216820275330031e8eaa3cc5fcb893",
+              "asset_sha256": "3c89e9036b342b97293260f2242e1b40e980fdfb07952ae975a6c47e03ff0b5f",
+              "state_sha256": "e7ba46d9228bc9a269c33c4d62f0961c0c5380eb13d0df269e46dff74a76f57b",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "road_duo",
+              "companion": false,
+              "config_us": 136157,
+              "living_rows": [],
+              "party": [
+                "knight",
+                "mage"
+              ],
+              "rear_rows": [
+                "knight",
+                "mage"
+              ],
+              "renderer": "headless",
+              "log_sha256": "8ed525b52806392e84be78a0b445cc4e51a510e703ff02c109f4b806af3f7893",
+              "asset_sha256": "f72aa92a8c784d283a347fa2c3e15637744a25c2f70ce1b9277e78312ddf4d24",
+              "state_sha256": "a88584fdc6e79112e0b841f3cd3e2caac7e8eebea7e787029da8db43d0f089c6",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "relic_solo",
+              "companion": false,
+              "config_us": 128846,
+              "living_rows": [],
+              "party": [
+                "ranger"
+              ],
+              "rear_rows": [
+                "ranger"
+              ],
+              "renderer": "headless",
+              "log_sha256": "4aeb7842fb6b2588f484e71adb7d3ccaabdb3765ae3799d18b3d8811d7a5b7db",
+              "asset_sha256": "048edc574cb53547a38e711d9e450531e78790f1d4d083b4621fa2853ff5f978",
+              "state_sha256": "1be742721fc5ead76d57a7c481c7f736c1ecdbef2605dbee94860846ee6ba261",
+              "startup_diagnostics": []
+            }
+          ],
+          "exact_cases": 8,
+          "sampled_states": 80
+        },
+        "X11": {
+          "renderer": "X11",
+          "paired_reference": false,
+          "cases": [
+            {
+              "arm": "candidate",
+              "case": "camp_knight",
+              "companion": false,
+              "config_us": 191189,
+              "living_rows": [
+                "knight",
+                "ranger"
+              ],
+              "party": [
+                "knight",
+                "ranger"
+              ],
+              "rear_rows": [
+                "knight",
+                "ranger"
+              ],
+              "renderer": "X11",
+              "log_sha256": "c91c549bd77ca2ecf822c0429926ecadb3fe04e615bc7e3b6e912ec25491905a",
+              "asset_sha256": "afd26be221cf385da91911737302c984e77056d526a1030d19e2bc636f892628",
+              "state_sha256": "5b64a091b4210c65b11219a8aaa5972605d5364e340c55eed9b8e025ede98501",
+              "startup_diagnostics": [
+                "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+                "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)"
+              ]
+            },
+            {
+              "arm": "candidate",
+              "case": "camp_mage",
+              "companion": false,
+              "config_us": 202547,
+              "living_rows": [
+                "mage",
+                "ranger"
+              ],
+              "party": [
+                "mage",
+                "ranger"
+              ],
+              "rear_rows": [
+                "mage",
+                "ranger"
+              ],
+              "renderer": "X11",
+              "log_sha256": "de6ec27e917ad265ac8448d8c8857a07d7d5e7b4b6553458ff852873436fa1ce",
+              "asset_sha256": "d26af38258920fe2d73a33e625f2ebb610cce7e585887efba44b8b2066f81ec3",
+              "state_sha256": "f72e7bf20e6892ce815ec2fc5331cba42aab5ace67a8ffebd5c35297c2370b87",
+              "startup_diagnostics": [
+                "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+                "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)"
+              ]
+            },
+            {
+              "arm": "candidate",
+              "case": "camp_solo",
+              "companion": false,
+              "config_us": 143676,
+              "living_rows": [
+                "mage"
+              ],
+              "party": [
+                "mage"
+              ],
+              "rear_rows": [
+                "mage"
+              ],
+              "renderer": "X11",
+              "log_sha256": "6850b324c63d0bccbc498571cd577a8ad90ef1813dd1c9af6e99bef8fd31ac69",
+              "asset_sha256": "358fe0beefab7c7406dea3fc026b9915c8458ca747a5da418051f4481a242b74",
+              "state_sha256": "ff6a01b7bc779e2a31fba4b765d062e0137866a28e05d19f7cc8373d9f0d7cf7",
+              "startup_diagnostics": [
+                "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+                "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)"
+              ]
+            },
+            {
+              "arm": "candidate",
+              "case": "rescue_duo",
+              "companion": false,
+              "config_us": 218231,
+              "living_rows": [
+                "knight",
+                "mage"
+              ],
+              "party": [
+                "knight",
+                "mage"
+              ],
+              "rear_rows": [
+                "knight",
+                "mage"
+              ],
+              "renderer": "X11",
+              "log_sha256": "387f755d72773bae8fa59e93c4bdb488cd4c0418ce9fde37381e8979d1aba7f7",
+              "asset_sha256": "2a5a6e1de58d382a2d3d5fda77c41e1cd987993cf1f152f216c88b2a14ae15cd",
+              "state_sha256": "dbea46ab3d95aeb6c7fc4ff78ead5dbe157e836bcb2fc624626569de1201e558",
+              "startup_diagnostics": [
+                "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+                "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)"
+              ]
+            },
+            {
+              "arm": "candidate",
+              "case": "jack_yes",
+              "companion": true,
+              "config_us": 191603,
+              "living_rows": [
+                "jack",
+                "ranger"
+              ],
+              "party": [
+                "ranger"
+              ],
+              "rear_rows": [
+                "ranger"
+              ],
+              "renderer": "X11",
+              "log_sha256": "e18acfa4a7ed87ab5780f79557ea129ec2d3515fda9024c613d33b8923c09d04",
+              "asset_sha256": "0bc40a64c3157b2d1d3fb3cff4a8a527ad5d0d1cc0e4f89c8c102fe84d389e57",
+              "state_sha256": "fff6452c65aec9b95d5e2f70e60ef12f0d48e8908e3b086d895f887968d76442",
+              "startup_diagnostics": [
+                "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+                "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)"
+              ]
+            },
+            {
+              "arm": "candidate",
+              "case": "jack_no",
+              "companion": false,
+              "config_us": 150742,
+              "living_rows": [
+                "ranger"
+              ],
+              "party": [
+                "ranger"
+              ],
+              "rear_rows": [
+                "ranger"
+              ],
+              "renderer": "X11",
+              "log_sha256": "5e3f7af30c3ce68f9559554bc97a03d807f4987aa4831e7addf705ac6d53184f",
+              "asset_sha256": "3c89e9036b342b97293260f2242e1b40e980fdfb07952ae975a6c47e03ff0b5f",
+              "state_sha256": "e7ba46d9228bc9a269c33c4d62f0961c0c5380eb13d0df269e46dff74a76f57b",
+              "startup_diagnostics": [
+                "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+                "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)"
+              ]
+            },
+            {
+              "arm": "candidate",
+              "case": "road_duo",
+              "companion": false,
+              "config_us": 140789,
+              "living_rows": [],
+              "party": [
+                "knight",
+                "mage"
+              ],
+              "rear_rows": [
+                "knight",
+                "mage"
+              ],
+              "renderer": "X11",
+              "log_sha256": "b62b098353c41296d9ad6d533dc76e6923b77996cd000c497438729fbbc70aee",
+              "asset_sha256": "f72aa92a8c784d283a347fa2c3e15637744a25c2f70ce1b9277e78312ddf4d24",
+              "state_sha256": "a88584fdc6e79112e0b841f3cd3e2caac7e8eebea7e787029da8db43d0f089c6",
+              "startup_diagnostics": [
+                "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+                "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)"
+              ]
+            },
+            {
+              "arm": "candidate",
+              "case": "relic_solo",
+              "companion": false,
+              "config_us": 144092,
+              "living_rows": [],
+              "party": [
+                "ranger"
+              ],
+              "rear_rows": [
+                "ranger"
+              ],
+              "renderer": "X11",
+              "log_sha256": "5fafa1c629d1286af2ad15fe37ca7be75d69c9dbf8b28e2ec0887c84e6aacf80",
+              "asset_sha256": "048edc574cb53547a38e711d9e450531e78790f1d4d083b4621fa2853ff5f978",
+              "state_sha256": "1be742721fc5ead76d57a7c481c7f736c1ecdbef2605dbee94860846ee6ba261",
+              "startup_diagnostics": [
+                "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+                "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)"
+              ]
+            }
+          ],
+          "exact_cases": 8,
+          "sampled_states": 80
+        }
+      },
+      "live": {
+        "merchant": {
+          "sha256": "cf0f94900f0fc3b3adc90454720d25ff58fb1a5f101183d8bcc81fed8b2bd5b1",
+          "summary": "TRAVEL_MERCHANT_V5_LIVE_SMOKE: 69 V5 contexts · 1879 checks · 0 failures (fallback-only=false)"
+        },
+        "ritual": {
+          "sha256": "de63a64b5365e109651ee6110a1c6924cf3f31ca2ee84228166421882cdc8814",
+          "summary": "TRAVEL_RITUAL_V5_LIVE_SMOKE: 54 contexts · 1407 checks · 0 failures"
+        },
+        "final": {
+          "sha256": "989afbab783d65abb142ee2fc8564b6e801756aacda8bb23b91023e86a72a6a1",
+          "summary": "TRAVEL_FINAL_V5_LIVE_SMOKE: 84 contexts · 2193 checks · 0 failures"
+        },
+        "road": {
+          "sha256": "d54e9204241a87a36c95356a30e58f5fca932ecb0038ee23f87644e5ca7a4a53",
+          "summary": "TRAVEL_ROAD_V5_LIVE_SMOKE: 112 contexts · 2207 checks · 0 failures (fallback-only=false)"
+        },
+        "forge": {
+          "sha256": "616710a4bdb8c70d31aeaa29059c3f4f47f7151ca382e0a392065d1da86df632",
+          "summary": "TRAVEL_FORGE_V5_LIVE_SMOKE: 19 V5 contexts · 236 checks · 0 failures (fallback-only=false)"
+        },
+        "relic": {
+          "sha256": "e8daee11c241fa3a00f9c4b6dae0431bbcc9db4a712754b90fd7cebe15e27ad3",
+          "summary": "TRAVEL_RELIC_V5_LIVE_SMOKE: 39 contexts · 1017 checks · 0 failures"
+        },
+        "rescue": {
+          "sha256": "8a119dba2c08dfcb629eddf662176485c17bf31919094750c4c43e640bc3724e",
+          "summary": "TRAVEL_RESCUE_V5_LIVE_SMOKE: 86 contexts · 1360 checks · 0 failures"
+        },
+        "camp": {
+          "sha256": "6aa439372b66af8eecc0e202cf8f40c0abe16c6b59d46f1d87eff18e5b976964",
+          "summary": "TRAVEL_CAMP_V5_LIVE_SMOKE: 91 contexts · 2104 checks · 0 failures (fallback-only=false, missing-boots=false)"
+        }
+      }
+    },
+    {
+      "run": 48083984469,
+      "revision": "5a982e4eb31d3b14727ad6861f68279e7a57aa77",
+      "artifact_id": 16179560541,
+      "zip_sha256": "fa12fd32950c1194cf86229e15cb48629bf7959de6380efac09409d021fce674",
+      "status": "success",
+      "frame_bounds": {
+        "renderer": "X11",
+        "direct_log_sha256": "bcc213b4efcebcc5d8315fcbf0f789b21c9a123d392afafc1b45b88b858e1544",
+        "cached_log_sha256": "3c7f442684aac65f4dd541e4892e471eb260433b280c90da09e1d08010c3fc7c",
+        "startup_diagnostics": {
+          "direct": [
+            "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+            "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)"
+          ],
+          "cached": [
+            "WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+            "     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)"
+          ]
+        },
+        "exact_cases": 9,
+        "exact_sampled_states": 81,
+        "cases": [
+          {
+            "family": "forge",
+            "id": "curse_forge",
+            "action": "dead_mans_shield",
+            "state_sha256": "bd07a5e3da2e8cbff5d2843a8e22af4a848be69fcac97b1e3241eb2020b6da84",
+            "direct_config_us": 200747,
+            "cached_config_us": 204466,
+            "direct_seek_397_us": [
+              33033,
+              32500,
+              33397
+            ],
+            "cached_seek_397_us": [
+              6968,
+              6333,
+              6342
+            ],
+            "direct_median_us": 33033,
+            "cached_median_us": 6342
+          },
+          {
+            "family": "merchant",
+            "id": "candle_seller",
+            "action": "knight",
+            "state_sha256": "93b03f47f7780faec73032b56ed4ee04f46c4b280256d726461b6b1872c8fc92",
+            "direct_config_us": 33331,
+            "cached_config_us": 33701,
+            "direct_seek_397_us": [
+              33904,
+              33956,
+              34055
+            ],
+            "cached_seek_397_us": [
+              7353,
+              6791,
+              6826
+            ],
+            "direct_median_us": 33956,
+            "cached_median_us": 6826
+          },
+          {
+            "family": "road",
+            "id": "lost_purse",
+            "action": "safe",
+            "state_sha256": "0fb2a1d112594f1931c85f7aa0ef230f5b356c553ac0fea6d23fc99573ecce2d",
+            "direct_config_us": 61167,
+            "cached_config_us": 60410,
+            "direct_seek_397_us": [
+              108086,
+              106656,
+              106033
+            ],
+            "cached_seek_397_us": [
+              10246,
+              8746,
+              8744
+            ],
+            "direct_median_us": 106656,
+            "cached_median_us": 8746
+          },
+          {
+            "family": "road",
+            "id": "whispering_well",
+            "action": "rescue_blood",
+            "state_sha256": "12b9abbc5553eb1f6c90474e990c607134eab50290d2989a4666e572ed1f7f29",
+            "direct_config_us": 101460,
+            "cached_config_us": 87254,
+            "direct_seek_397_us": [
+              126290,
+              100279,
+              99784
+            ],
+            "cached_seek_397_us": [
+              10462,
+              9046,
+              9035
+            ],
+            "direct_median_us": 100279,
+            "cached_median_us": 9046
+          },
+          {
+            "family": "camp",
+            "id": "ash_rest",
+            "action": "recruit",
+            "state_sha256": "a00ce8e14423b7666cfdec282c20c60a39a222a5a0f862d056ed1afc308e3db7",
+            "direct_config_us": 68976,
+            "cached_config_us": 69956,
+            "direct_seek_397_us": [
+              113982,
+              113559,
+              112753
+            ],
+            "cached_seek_397_us": [
+              15182,
+              13132,
+              13099
+            ],
+            "direct_median_us": 113559,
+            "cached_median_us": 13132
+          },
+          {
+            "family": "relic",
+            "id": "wizard_tithe",
+            "action": "gold",
+            "state_sha256": "d9454d4e3b13d81dbce66209caff5ad5e13cd49c7c8801810d7065a75e42ba23",
+            "direct_config_us": 51377,
+            "cached_config_us": 50691,
+            "direct_seek_397_us": [
+              213519,
+              212397,
+              209513
+            ],
+            "cached_seek_397_us": [
+              19319,
+              17522,
+              17470
+            ],
+            "direct_median_us": 212397,
+            "cached_median_us": 17522
+          },
+          {
+            "family": "ritual",
+            "id": "echo_crypt",
+            "action": "relic_kept",
+            "state_sha256": "7f26c765108fc17e95f3599b7970411d76b98ad292fb070946d0352579841d8e",
+            "direct_config_us": 37010,
+            "cached_config_us": 35329,
+            "direct_seek_397_us": [
+              213509,
+              213270,
+              212256
+            ],
+            "cached_seek_397_us": [
+              18856,
+              16984,
+              16955
+            ],
+            "direct_median_us": 213270,
+            "cached_median_us": 16984
+          },
+          {
+            "family": "final",
+            "id": "unsent_letters",
+            "action": "release",
+            "state_sha256": "af9d44bf6dda86d850d07bb87845f8186ffdd685aeb47ab97215ce51c0082543",
+            "direct_config_us": 71451,
+            "cached_config_us": 70833,
+            "direct_seek_397_us": [
+              211181,
+              212196,
+              212863
+            ],
+            "cached_seek_397_us": [
+              17468,
+              15613,
+              15642
+            ],
+            "direct_median_us": 212196,
+            "cached_median_us": 15642
+          },
+          {
+            "family": "rescue",
+            "id": "black_altar",
+            "action": "rescue_blood",
+            "state_sha256": "5e51f0c39891069885b15daec22fc52ea2207b816337799e0d82b57122e21e15",
+            "direct_config_us": 65144,
+            "cached_config_us": 64583,
+            "direct_seek_397_us": [
+              104533,
+              105194,
+              103571
+            ],
+            "cached_seek_397_us": [
+              13783,
+              12012,
+              11951
+            ],
+            "direct_median_us": 104533,
+            "cached_median_us": 12012
+          }
+        ]
+      },
+      "native_mage": {
+        "arm": "boot",
+        "renderer": "X11",
+        "case": "mage-29604",
+        "semantic": {
+          "name": "mage-29604",
+          "sha256": "a20ed7a3b8c5eed0e4360b16f03067342b4dc8316b216a1d975edd8e41770786",
+          "engine_diagnostics": [],
+          "max_main_thread_us": 898,
+          "result": {
+            "attempts": [
+              {
+                "before": {
+                  "mage": 83.5,
+                  "ranger": 143.5965
+                },
+                "bolt_damage": 26.73,
+                "hits": 2,
+                "resolves": 2,
+                "seconds": 8.14999999999998,
+                "units": [
+                  {
+                    "alive": true,
+                    "hp": 83.5,
+                    "role": "mage"
+                  },
+                  {
+                    "alive": true,
+                    "hp": 42.1665,
+                    "role": "ranger"
+                  }
+                ],
+                "warnings": 2,
+                "won": true
+              }
+            ],
+            "checks": 96,
+            "choice": "last_battery",
+            "formation": 0,
+            "mode": "choose",
+            "offer": [
+              "echo_crypt",
+              "last_battery"
+            ],
+            "policy": "baseline",
+            "reward_resumed": true,
+            "role": "mage",
+            "seed": 29604,
+            "selected": [
+              "moon_seal",
+              "bone_shepherd",
+              "ash_rest",
+              "candle_seller",
+              "false_weights",
+              "gravedigger_shop",
+              "court_of_the_mute",
+              "last_battery"
+            ],
+            "slot": 8,
+            "state": {
+              "boss": false,
+              "build": {
+                "artifact_ids": [],
+                "effective": {
+                  "mage": {
+                    "attack_interval": 0.8125,
+                    "attack_range": 155.0,
+                    "attack_rate": 1.23076923076923,
+                    "base_attack_interval": 1.25,
+                    "base_attack_range": 155.0,
+                    "base_attack_rate": 0.8,
+                    "base_damage": 24.0,
+                    "base_dps": 19.2,
+                    "base_hp": 80.0,
+                    "base_minimum_range": 0.0,
+                    "base_move_speed": 66.0,
+                    "base_splash_damage": 0.5,
+                    "base_splash_radius": 95.0,
+                    "damage": 50.5296,
+                    "dps": 62.1902769230769,
+                    "hp": 83.5,
+                    "minimum_range": 0.0,
+                    "move_speed": 56.1,
+                    "role": "mage",
+                    "splash_damage": 0.5,
+                    "splash_radius": 95.0,
+                    "unit_name": "Маг"
+                  },
+                  "ranger": {
+                    "attack_interval": 0.4464,
+                    "attack_range": 185.0,
+                    "attack_rate": 2.24014336917563,
+                    "base_attack_interval": 0.72,
+                    "base_attack_range": 185.0,
+                    "base_attack_rate": 1.38888888888889,
+                    "base_damage": 14.0,
+                    "base_dps": 19.4444444444444,
+                    "base_hp": 90.0,
+                    "base_minimum_range": 0.0,
+                    "base_move_speed": 72.0,
+                    "base_splash_damage": 0.0,
+                    "base_splash_radius": 0.0,
+                    "damage": 15.834,
+                    "dps": 35.4704301075269,
+                    "hp": 159.0,
+                    "minimum_range": 0.0,
+                    "move_speed": 72.0,
+                    "role": "ranger",
+                    "splash_damage": 0.0,
+                    "splash_radius": 0.0,
+                    "unit_name": "Следопыт"
+                  }
+                },
+                "event_outcomes": {
+                  "false_weights": "fair",
+                  "moon_seal": "kept"
+                },
+                "hero_fates": {
+                  "knight": "unknown",
+                  "mage": "protagonist",
+                  "ranger": "joined"
+                },
+                "hero_upgrade_ids": [
+                  "mage_overload",
+                  "ranger_arrowstorm",
+                  "mage_glass_heart"
+                ],
+                "last_deal_hp_penalty": 0.0,
+                "oath_rank": 0,
+                "party_damage_bonus": 0.0,
+                "party_hp_bonus": 16.0,
+                "reckoning_profile": "",
+                "rescue_scar_roles": [
+                  "ranger"
+                ],
+                "starting_style": "",
+                "wizard_debt_active": false,
+                "wizard_mark_danger_active": false,
+                "wizard_memory_counts": {
+                  "companion_recruited": 1,
+                  "defiance_ready": 1,
+                  "rescue_scar": 1,
+                  "wager_decline": 2,
+                  "wizard_mark_accept": 1,
+                  "wizard_mark_decline": 1
+                },
+                "wizard_wagers_accepted": 0
+              },
+              "card": "",
+              "failed": false,
+              "gold": 68,
+              "hp": {
+                "mage": 83.5,
+                "ranger": 81.9165
+              },
+              "party": [
+                "mage",
+                "ranger"
+              ],
+              "slot": 8
+            },
+            "status": "resolved",
+            "table_resumed": true
+          }
+        },
+        "profile": {
+          "arm": "boot",
+          "draw_intervals": {
+            "frames": 5878,
+            "max_us": 714429,
+            "over_100ms": 18,
+            "over_50ms": 1142,
+            "p50_us": 29877,
+            "p95_us": 58245,
+            "p99_us": 69606
+          },
+          "first_main_action_us": 2663971,
+          "mode": "choose",
+          "native_presses": 6,
+          "outgoing_scene_intervals": {
+            "(startup)": {
+              "frames": 1,
+              "max_us": 6209,
+              "over_50ms": 0
+            },
+            "res://scenes/battle/battle.tscn": {
+              "frames": 1185,
+              "max_us": 521207,
+              "over_50ms": 3
+            },
+            "res://scenes/battle/last_battery/battle.tscn": {
+              "frames": 575,
+              "max_us": 39064,
+              "over_50ms": 0
+            },
+            "res://scenes/class_select/class_select.tscn": {
+              "frames": 68,
+              "max_us": 178146,
+              "over_50ms": 2
+            },
+            "res://scenes/event/act_choice.tscn": {
+              "frames": 2240,
+              "max_us": 714451,
+              "over_50ms": 1109
+            },
+            "res://scenes/intro/intro.tscn": {
+              "frames": 43,
+              "max_us": 86953,
+              "over_50ms": 1
+            },
+            "res://scenes/main/main.tscn": {
+              "frames": 102,
+              "max_us": 212035,
+              "over_50ms": 5
+            },
+            "res://scenes/reward/reward.tscn": {
+              "frames": 975,
+              "max_us": 553022,
+              "over_50ms": 8
+            },
+            "res://scenes/table/table.tscn": {
+              "frames": 690,
+              "max_us": 233340,
+              "over_50ms": 11
+            }
+          },
+          "peak_sampled_static_bytes": 123849113,
+          "process_intervals": {
+            "frames": 5879,
+            "max_us": 714451,
+            "over_100ms": 26,
+            "over_50ms": 1139,
+            "p50_us": 29877,
+            "p95_us": 58418,
+            "p99_us": 69577
+          },
+          "renderer": "X11",
+          "role": "mage",
+          "seed": 29604,
+          "terminal_us": 202432982
+        },
+        "host": {
+          "wall_us": 204706768,
+          "peak_rss_kib": 721832,
+          "exit_code": 0,
+          "renderer": "X11",
+          "arm": "boot"
+        },
+        "boot": [
+          {
+            "before_scene": true,
+            "initial_frames": 0,
+            "main_thread_us": 1505337,
+            "paths": [
+              "res://scenes/table/table.tscn",
+              "res://scenes/battle/battle.tscn",
+              "res://scenes/battle/last_battery/battle.tscn",
+              "res://scenes/reward/reward.tscn",
+              "res://scenes/main/main.tscn",
+              "res://scenes/intro/intro.tscn",
+              "res://scenes/class_select/class_select.tscn",
+              "res://scenes/event/act_choice.tscn",
+              "res://scenes/event/whispering_well.tscn",
+              "res://scenes/run_end/run_end.tscn",
+              "res://scenes/battle/cursed_armory/battle.tscn",
+              "res://scenes/battle/cursed_kennels/battle.tscn"
+            ],
+            "static_memory_delta_bytes": 15164594,
+            "unique_scripts": 27
+          }
+        ],
+        "transition_count": 26,
+        "not_boot_prepared": [],
+        "completed_swaps": [
+          {
+            "add_child_ready_us": 1884,
+            "instantiate_us": 310,
+            "load_wall_us": 8757,
+            "scene": "res://scenes/intro/intro.tscn",
+            "transition_wall_us": 264842
+          },
+          {
+            "add_child_ready_us": 67539,
+            "instantiate_us": 1761,
+            "load_wall_us": 22173,
+            "scene": "res://scenes/class_select/class_select.tscn",
+            "transition_wall_us": 427800
+          },
+          {
+            "add_child_ready_us": 148747,
+            "instantiate_us": 1584,
+            "load_wall_us": 20157,
+            "scene": "res://scenes/table/table.tscn",
+            "transition_wall_us": 732308
+          },
+          {
+            "add_child_ready_us": 26849,
+            "instantiate_us": 1460,
+            "load_wall_us": 17173,
+            "scene": "res://scenes/event/act_choice.tscn",
+            "transition_wall_us": 942998
+          },
+          {
+            "add_child_ready_us": 66620,
+            "instantiate_us": 1578,
+            "load_wall_us": 52437,
+            "scene": "res://scenes/table/table.tscn",
+            "transition_wall_us": 686202
+          },
+          {
+            "add_child_ready_us": 117787,
+            "instantiate_us": 1331,
+            "load_wall_us": 17521,
+            "scene": "res://scenes/battle/battle.tscn",
+            "transition_wall_us": 995207
+          },
+          {
+            "add_child_ready_us": 30154,
+            "instantiate_us": 947,
+            "load_wall_us": 20337,
+            "scene": "res://scenes/reward/reward.tscn",
+            "transition_wall_us": 575170
+          },
+          {
+            "add_child_ready_us": 72098,
+            "instantiate_us": 1782,
+            "load_wall_us": 48361,
+            "scene": "res://scenes/table/table.tscn",
+            "transition_wall_us": 656496
+          },
+          {
+            "add_child_ready_us": 30213,
+            "instantiate_us": 1454,
+            "load_wall_us": 17520,
+            "scene": "res://scenes/event/act_choice.tscn",
+            "transition_wall_us": 525405
+          },
+          {
+            "add_child_ready_us": 68500,
+            "instantiate_us": 1577,
+            "load_wall_us": 56069,
+            "scene": "res://scenes/table/table.tscn",
+            "transition_wall_us": 743714
+          },
+          {
+            "add_child_ready_us": 49929,
+            "instantiate_us": 1393,
+            "load_wall_us": 17721,
+            "scene": "res://scenes/event/act_choice.tscn",
+            "transition_wall_us": 567764
+          },
+          {
+            "add_child_ready_us": 64779,
+            "instantiate_us": 1699,
+            "load_wall_us": 59371,
+            "scene": "res://scenes/table/table.tscn",
+            "transition_wall_us": 845455
+          },
+          {
+            "add_child_ready_us": 41893,
+            "instantiate_us": 1407,
+            "load_wall_us": 19775,
+            "scene": "res://scenes/event/act_choice.tscn",
+            "transition_wall_us": 534293
+          },
+          {
+            "add_child_ready_us": 66546,
+            "instantiate_us": 1576,
+            "load_wall_us": 68837,
+            "scene": "res://scenes/table/table.tscn",
+            "transition_wall_us": 834982
+          },
+          {
+            "add_child_ready_us": 41258,
+            "instantiate_us": 1360,
+            "load_wall_us": 17286,
+            "scene": "res://scenes/event/act_choice.tscn",
+            "transition_wall_us": 542804
+          },
+          {
+            "add_child_ready_us": 71145,
+            "instantiate_us": 1879,
+            "load_wall_us": 52200,
+            "scene": "res://scenes/table/table.tscn",
+            "transition_wall_us": 707279
+          },
+          {
+            "add_child_ready_us": 91977,
+            "instantiate_us": 1521,
+            "load_wall_us": 18393,
+            "scene": "res://scenes/battle/battle.tscn",
+            "transition_wall_us": 469473
+          },
+          {
+            "add_child_ready_us": 21989,
+            "instantiate_us": 1147,
+            "load_wall_us": 20423,
+            "scene": "res://scenes/reward/reward.tscn",
+            "transition_wall_us": 563340
+          },
+          {
+            "add_child_ready_us": 74329,
+            "instantiate_us": 2072,
+            "load_wall_us": 47178,
+            "scene": "res://scenes/table/table.tscn",
+            "transition_wall_us": 674794
+          },
+          {
+            "add_child_ready_us": 82227,
+            "instantiate_us": 1689,
+            "load_wall_us": 16736,
+            "scene": "res://scenes/battle/last_battery/battle.tscn",
+            "transition_wall_us": 445328
+          },
+          {
+            "add_child_ready_us": 11352,
+            "instantiate_us": 1341,
+            "load_wall_us": 18549,
+            "scene": "res://scenes/reward/reward.tscn",
+            "transition_wall_us": 376861
+          },
+          {
+            "add_child_ready_us": 5328,
+            "instantiate_us": 1957,
+            "load_wall_us": 20945,
+            "scene": "res://scenes/main/main.tscn",
+            "transition_wall_us": 267483
+          },
+          {
+            "add_child_ready_us": 13354,
+            "instantiate_us": 1158,
+            "load_wall_us": 8814,
+            "scene": "res://scenes/reward/reward.tscn",
+            "transition_wall_us": 296004
+          },
+          {
+            "add_child_ready_us": 72219,
+            "instantiate_us": 1894,
+            "load_wall_us": 45428,
+            "scene": "res://scenes/table/table.tscn",
+            "transition_wall_us": 665011
+          },
+          {
+            "add_child_ready_us": 4549,
+            "instantiate_us": 2542,
+            "load_wall_us": 19964,
+            "scene": "res://scenes/main/main.tscn",
+            "transition_wall_us": 257068
+          },
+          {
+            "add_child_ready_us": 67936,
+            "instantiate_us": 1973,
+            "load_wall_us": 10343,
+            "scene": "res://scenes/table/table.tscn",
+            "transition_wall_us": 351895
+          }
+        ],
+        "clean": true,
+        "script_budget_pass": true,
+        "full_process_budget_50ms_pass": false
+      }
+    }
+  ],
+  "local_package": {
+    "raw_audit": {
+      "schema": "misdeal-internal-raw-export-audit-v1",
+      "source_revision": "3bffeda3fbcc6fdc673ea741a875fc2cb9f82203",
+      "manifest_sha256": "17e1eacf1c89e687f23a390b8fff8af8be575966b0c8e0d76c17f51841b28efd",
+      "archive": {
+        "archive_sha256": "5827cbf3f73a8529f4ad7cbcb7b5c6ce57eda5516978d1e034aba4b4a0a73ac1",
+        "archive_bytes": 896853804,
+        "zip_members": 6296,
+        "zip_crc_verified": true,
+        "uncompressed_bytes": 913483984,
+        "groups": {
+          "other": {
+            "members": 4908,
+            "uncompressed_bytes": 909970165
+          },
+          "developer_routes": {
+            "members": 1380,
+            "uncompressed_bytes": 3051131
+          },
+          "ambience": {
+            "members": 6,
+            "uncompressed_bytes": 312478
+          },
+          "unmapped_engine_internal": {
+            "members": 2,
+            "uncompressed_bytes": 150210
+          }
+        }
+      },
+      "exact_raw_files": 967,
+      "exact_raw_bytes": 312011247,
+      "exact_text_files": 386,
+      "runtime_exact_raw_files": 967,
+      "runtime_images": [
+        {
+          "decoded": true,
+          "height": 720,
+          "ok": true,
+          "path": "res://assets/pixel/travel/batch_02/blood_ledger/layers/base_1280.png",
+          "resource": true,
+          "texture": true,
+          "width": 1280
+        },
+        {
+          "decoded": true,
+          "height": 768,
+          "ok": true,
+          "path": "res://assets/pixel/travel/last_dawn_posthouse/bone_pigeon.png",
+          "resource": true,
+          "texture": true,
+          "width": 960
+        },
+        {
+          "decoded": true,
+          "height": 720,
+          "ok": true,
+          "path": "res://assets/pixel/travel/act2_batch2/mill/plate.webp",
+          "resource": false,
+          "texture": false,
+          "width": 1280
+        }
+      ],
+      "runtime_audio": [
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/armor-fall.ogg",
+          "seconds": 0.494195014238358
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/arrow-hit.ogg",
+          "seconds": 0.265600919723511
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/bones.ogg",
+          "seconds": 1.1319727897644
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/cloth-hit.ogg",
+          "seconds": 0.135192736983299
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/coins.ogg",
+          "seconds": 0.133786842226982
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/creak.ogg",
+          "seconds": 6.58126974105835
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/dice.ogg",
+          "seconds": 0.402471661567688
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/dungeon.ogg",
+          "seconds": 94.3097534179688
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/metal.ogg",
+          "seconds": 0.143446713685989
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/paper.ogg",
+          "seconds": 0.584081649780273
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/stone-door.ogg",
+          "seconds": 1.62517011165619
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/stone-step.ogg",
+          "seconds": 0.112789116799831
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/warden-bell.ogg",
+          "seconds": 1.74086165428162
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/wind.ogg",
+          "seconds": 5.95929145812988
+        },
+        {
+          "decoded": true,
+          "imported": true,
+          "path": "assets/audio/act1/wood-step.ogg",
+          "seconds": 0.251564621925354
+        }
+      ],
+      "exclusion_leaks": 0,
+      "unresolved_literal_paths": {},
+      "scope": "Conservative internal data ZIP diagnostic; not a complete dependency closure, executable, rights clearance, or release authorization.",
+      "profile": "trimmed-travel-02",
+      "excluded_authoring_prefixes": [
+        "assets/pixel/events/final_five/sources/",
+        "assets/pixel/travel/batch_02/blood_ledger/source/",
+        "assets/pixel/travel/batch_02/broken_crown/source/",
+        "assets/pixel/travel/batch_02/candle_seller/source/",
+        "assets/pixel/travel/batch_02/curse_forge/source/",
+        "assets/pixel/travel/batch_02/debtor_bones/source/",
+        "assets/pixel/travel/batch_02/rattling_bridge/source/",
+        "assets/pixel/travel/batch_02/wizard_tithe/source/",
+        "assets/pixel/travel/batch_02/broken_crown/small_props/source/"
+      ],
+      "pass": true
+    },
+    "raw_gate": {
+      "stage": "raw",
+      "functional_gate": "PASS",
+      "completion_line": 988,
+      "shutdown_status": "NO_OBSERVED_DIAGNOSTIC",
+      "shutdown_diagnostics": []
+    },
+    "raw_export_tests": 14,
+    "pairs": {
+      "staged": {
+        "source": [
+          {
+            "name": "win-0",
+            "exit_code": 0,
+            "log_sha256": "3c3b872c829af164214be1548a3eac27021ef22a8bb888d334c39f8fb8f07c7a",
+            "engine_diagnostics": [],
+            "transitions": [
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 187,
+                "scene": "res://scenes/table/table.tscn",
+                "scripts": 6,
+                "subthreads": false,
+                "threaded_wait_us": 17120
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 546,
+                "scene": "res://scenes/battle/last_battery/battle.tscn",
+                "scripts": 9,
+                "subthreads": false,
+                "threaded_wait_us": 2920
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 187,
+                "scene": "res://scenes/reward/reward.tscn",
+                "scripts": 3,
+                "subthreads": false,
+                "threaded_wait_us": 4638
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 147,
+                "scene": "res://scenes/reward/reward.tscn",
+                "scripts": 3,
+                "subthreads": false,
+                "threaded_wait_us": 4433
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 273,
+                "scene": "res://scenes/table/table.tscn",
+                "scripts": 6,
+                "subthreads": false,
+                "threaded_wait_us": 12375
+              }
+            ],
+            "max_main_thread_us": 546,
+            "boot": {
+              "before_scene": true,
+              "initial_frames": 0,
+              "main_thread_us": 1294917,
+              "paths": [
+                "res://scenes/table/table.tscn",
+                "res://scenes/battle/battle.tscn",
+                "res://scenes/battle/last_battery/battle.tscn",
+                "res://scenes/reward/reward.tscn"
+              ],
+              "static_memory_delta_bytes": 42474712,
+              "unique_scripts": 17
+            },
+            "warm_budget_us": 16667,
+            "interactive_warm_budget_pass": true,
+            "receipt": {
+              "checks": 23,
+              "failures": 0,
+              "mode": "win",
+              "variant": 0,
+              "slot": 6,
+              "resolved": 6,
+              "last_deal_pending": false
+            }
+          },
+          {
+            "name": "win-3",
+            "exit_code": 0,
+            "log_sha256": "cd242351cfcdd268abdf3b8d2ade53a79855c70055789e06cb3488ec0693caf7",
+            "engine_diagnostics": [],
+            "transitions": [
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 459,
+                "scene": "res://scenes/table/table.tscn",
+                "scripts": 6,
+                "subthreads": false,
+                "threaded_wait_us": 11588
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 588,
+                "scene": "res://scenes/battle/last_battery/battle.tscn",
+                "scripts": 9,
+                "subthreads": false,
+                "threaded_wait_us": 5041
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 366,
+                "scene": "res://scenes/reward/reward.tscn",
+                "scripts": 3,
+                "subthreads": false,
+                "threaded_wait_us": 4384
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 113,
+                "scene": "res://scenes/reward/reward.tscn",
+                "scripts": 3,
+                "subthreads": false,
+                "threaded_wait_us": 3841
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 248,
+                "scene": "res://scenes/table/table.tscn",
+                "scripts": 6,
+                "subthreads": false,
+                "threaded_wait_us": 10764
+              }
+            ],
+            "max_main_thread_us": 588,
+            "boot": {
+              "before_scene": true,
+              "initial_frames": 0,
+              "main_thread_us": 1231362,
+              "paths": [
+                "res://scenes/table/table.tscn",
+                "res://scenes/battle/battle.tscn",
+                "res://scenes/battle/last_battery/battle.tscn",
+                "res://scenes/reward/reward.tscn"
+              ],
+              "static_memory_delta_bytes": 42474712,
+              "unique_scripts": 17
+            },
+            "warm_budget_us": 16667,
+            "interactive_warm_budget_pass": true,
+            "receipt": {
+              "checks": 23,
+              "failures": 0,
+              "mode": "win",
+              "variant": 3,
+              "slot": 7,
+              "resolved": 7,
+              "last_deal_pending": false
+            }
+          },
+          {
+            "name": "loss-1",
+            "exit_code": 0,
+            "log_sha256": "6eb5a01c490930dc74eb9bd7f9c377fa00ed2c4fed1acde7a985ddf13c3b40fa",
+            "engine_diagnostics": [],
+            "transitions": [
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 173,
+                "scene": "res://scenes/table/table.tscn",
+                "scripts": 6,
+                "subthreads": false,
+                "threaded_wait_us": 13404
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 687,
+                "scene": "res://scenes/battle/last_battery/battle.tscn",
+                "scripts": 9,
+                "subthreads": false,
+                "threaded_wait_us": 3192
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 469,
+                "scene": "res://scenes/battle/last_battery/battle.tscn",
+                "scripts": 9,
+                "subthreads": false,
+                "threaded_wait_us": 3684
+              }
+            ],
+            "max_main_thread_us": 687,
+            "boot": {
+              "before_scene": true,
+              "initial_frames": 0,
+              "main_thread_us": 1551622,
+              "paths": [
+                "res://scenes/table/table.tscn",
+                "res://scenes/battle/battle.tscn",
+                "res://scenes/battle/last_battery/battle.tscn",
+                "res://scenes/reward/reward.tscn"
+              ],
+              "static_memory_delta_bytes": 42474712,
+              "unique_scripts": 17
+            },
+            "warm_budget_us": 16667,
+            "interactive_warm_budget_pass": true,
+            "receipt": {
+              "checks": 21,
+              "failures": 0,
+              "mode": "loss",
+              "variant": 1,
+              "slot": 6,
+              "resolved": 5,
+              "last_deal_pending": true
+            }
+          },
+          {
+            "name": "reject-2",
+            "exit_code": 0,
+            "log_sha256": "066105e1624da63766e5334202779c1752d7d80aa443e88d37360d7b3e105cc0",
+            "engine_diagnostics": [],
+            "transitions": [
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 170,
+                "scene": "res://scenes/table/table.tscn",
+                "scripts": 6,
+                "subthreads": false,
+                "threaded_wait_us": 12106
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 179,
+                "scene": "res://scenes/battle/battle.tscn",
+                "scripts": 5,
+                "subthreads": false,
+                "threaded_wait_us": 3182
+              }
+            ],
+            "max_main_thread_us": 179,
+            "boot": {
+              "before_scene": true,
+              "initial_frames": 0,
+              "main_thread_us": 1534519,
+              "paths": [
+                "res://scenes/table/table.tscn",
+                "res://scenes/battle/battle.tscn",
+                "res://scenes/battle/last_battery/battle.tscn",
+                "res://scenes/reward/reward.tscn"
+              ],
+              "static_memory_delta_bytes": 42474712,
+              "unique_scripts": 17
+            },
+            "warm_budget_us": 16667,
+            "interactive_warm_budget_pass": true,
+            "receipt": {
+              "checks": 13,
+              "failures": 0,
+              "mode": "reject",
+              "variant": 2,
+              "slot": 7,
+              "resolved": 6,
+              "last_deal_pending": false
+            }
+          }
+        ],
+        "packed": [
+          {
+            "name": "win-0",
+            "exit_code": 0,
+            "log_sha256": "5612b56a5e09a7cd131262088e9f57dc7062d0455062f504f2df45813b743005",
+            "engine_diagnostics": [],
+            "transitions": [
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 315,
+                "scene": "res://scenes/table/table.tscn",
+                "scripts": 6,
+                "subthreads": false,
+                "threaded_wait_us": 12010
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 1872,
+                "scene": "res://scenes/battle/last_battery/battle.tscn",
+                "scripts": 9,
+                "subthreads": false,
+                "threaded_wait_us": 3126
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 637,
+                "scene": "res://scenes/reward/reward.tscn",
+                "scripts": 3,
+                "subthreads": false,
+                "threaded_wait_us": 4956
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 417,
+                "scene": "res://scenes/reward/reward.tscn",
+                "scripts": 3,
+                "subthreads": false,
+                "threaded_wait_us": 2211
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 593,
+                "scene": "res://scenes/table/table.tscn",
+                "scripts": 6,
+                "subthreads": false,
+                "threaded_wait_us": 17156
+              }
+            ],
+            "max_main_thread_us": 1872,
+            "boot": {
+              "before_scene": true,
+              "initial_frames": 0,
+              "main_thread_us": 1164825,
+              "paths": [
+                "res://scenes/table/table.tscn",
+                "res://scenes/battle/battle.tscn",
+                "res://scenes/battle/last_battery/battle.tscn",
+                "res://scenes/reward/reward.tscn"
+              ],
+              "static_memory_delta_bytes": 38990414,
+              "unique_scripts": 17
+            },
+            "warm_budget_us": 16667,
+            "interactive_warm_budget_pass": true,
+            "receipt": {
+              "checks": 23,
+              "failures": 0,
+              "mode": "win",
+              "variant": 0,
+              "slot": 6,
+              "resolved": 6,
+              "last_deal_pending": false
+            }
+          },
+          {
+            "name": "win-3",
+            "exit_code": 0,
+            "log_sha256": "226ef1bfe0bba03aacf0181bf6d04f53e484ee3315cf7cdc89d2af52171979f5",
+            "engine_diagnostics": [],
+            "transitions": [
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 305,
+                "scene": "res://scenes/table/table.tscn",
+                "scripts": 6,
+                "subthreads": false,
+                "threaded_wait_us": 9568
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 1561,
+                "scene": "res://scenes/battle/last_battery/battle.tscn",
+                "scripts": 9,
+                "subthreads": false,
+                "threaded_wait_us": 3082
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 323,
+                "scene": "res://scenes/reward/reward.tscn",
+                "scripts": 3,
+                "subthreads": false,
+                "threaded_wait_us": 3190
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 370,
+                "scene": "res://scenes/reward/reward.tscn",
+                "scripts": 3,
+                "subthreads": false,
+                "threaded_wait_us": 2478
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 431,
+                "scene": "res://scenes/table/table.tscn",
+                "scripts": 6,
+                "subthreads": false,
+                "threaded_wait_us": 7417
+              }
+            ],
+            "max_main_thread_us": 1561,
+            "boot": {
+              "before_scene": true,
+              "initial_frames": 0,
+              "main_thread_us": 1030088,
+              "paths": [
+                "res://scenes/table/table.tscn",
+                "res://scenes/battle/battle.tscn",
+                "res://scenes/battle/last_battery/battle.tscn",
+                "res://scenes/reward/reward.tscn"
+              ],
+              "static_memory_delta_bytes": 38990414,
+              "unique_scripts": 17
+            },
+            "warm_budget_us": 16667,
+            "interactive_warm_budget_pass": true,
+            "receipt": {
+              "checks": 23,
+              "failures": 0,
+              "mode": "win",
+              "variant": 3,
+              "slot": 7,
+              "resolved": 7,
+              "last_deal_pending": false
+            }
+          },
+          {
+            "name": "loss-1",
+            "exit_code": 0,
+            "log_sha256": "56327ccc9d1e3d9433d0831893ae77fbb1f9a9cf53303a06a940011695c65d50",
+            "engine_diagnostics": [],
+            "transitions": [
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 308,
+                "scene": "res://scenes/table/table.tscn",
+                "scripts": 6,
+                "subthreads": false,
+                "threaded_wait_us": 8640
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 2071,
+                "scene": "res://scenes/battle/last_battery/battle.tscn",
+                "scripts": 9,
+                "subthreads": false,
+                "threaded_wait_us": 3197
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 1526,
+                "scene": "res://scenes/battle/last_battery/battle.tscn",
+                "scripts": 9,
+                "subthreads": false,
+                "threaded_wait_us": 4116
+              }
+            ],
+            "max_main_thread_us": 2071,
+            "boot": {
+              "before_scene": true,
+              "initial_frames": 0,
+              "main_thread_us": 1134636,
+              "paths": [
+                "res://scenes/table/table.tscn",
+                "res://scenes/battle/battle.tscn",
+                "res://scenes/battle/last_battery/battle.tscn",
+                "res://scenes/reward/reward.tscn"
+              ],
+              "static_memory_delta_bytes": 38990414,
+              "unique_scripts": 17
+            },
+            "warm_budget_us": 16667,
+            "interactive_warm_budget_pass": true,
+            "receipt": {
+              "checks": 21,
+              "failures": 0,
+              "mode": "loss",
+              "variant": 1,
+              "slot": 6,
+              "resolved": 5,
+              "last_deal_pending": true
+            }
+          },
+          {
+            "name": "reject-2",
+            "exit_code": 0,
+            "log_sha256": "11c0834e426e8c1b91d11132afd4b05a3d580d8f9ceec8d5ccb4323d6c23392c",
+            "engine_diagnostics": [],
+            "transitions": [
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 310,
+                "scene": "res://scenes/table/table.tscn",
+                "scripts": 6,
+                "subthreads": false,
+                "threaded_wait_us": 8557
+              },
+              {
+                "boot_prepared": true,
+                "loaded": true,
+                "main_thread_us": 434,
+                "scene": "res://scenes/battle/battle.tscn",
+                "scripts": 5,
+                "subthreads": false,
+                "threaded_wait_us": 1460
+              }
+            ],
+            "max_main_thread_us": 434,
+            "boot": {
+              "before_scene": true,
+              "initial_frames": 0,
+              "main_thread_us": 985997,
+              "paths": [
+                "res://scenes/table/table.tscn",
+                "res://scenes/battle/battle.tscn",
+                "res://scenes/battle/last_battery/battle.tscn",
+                "res://scenes/reward/reward.tscn"
+              ],
+              "static_memory_delta_bytes": 38990414,
+              "unique_scripts": 17
+            },
+            "warm_budget_us": 16667,
+            "interactive_warm_budget_pass": true,
+            "receipt": {
+              "checks": 13,
+              "failures": 0,
+              "mode": "reject",
+              "variant": 2,
+              "slot": 7,
+              "resolved": 6,
+              "last_deal_pending": false
+            }
+          }
+        ]
+      },
+      "party": {
+        "source": {
+          "renderer": "headless",
+          "paired_reference": false,
+          "cases": [
+            {
+              "arm": "candidate",
+              "case": "camp_knight",
+              "companion": false,
+              "config_us": 217549,
+              "living_rows": [
+                "knight",
+                "ranger"
+              ],
+              "party": [
+                "knight",
+                "ranger"
+              ],
+              "rear_rows": [
+                "knight",
+                "ranger"
+              ],
+              "renderer": "headless",
+              "log_sha256": "f8aea59b14c7e9477c415695ddf24b98593e7ee4403774b51c6d42cdfc7ad13c",
+              "asset_sha256": "afd26be221cf385da91911737302c984e77056d526a1030d19e2bc636f892628",
+              "state_sha256": "5b64a091b4210c65b11219a8aaa5972605d5364e340c55eed9b8e025ede98501",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "camp_mage",
+              "companion": false,
+              "config_us": 322889,
+              "living_rows": [
+                "mage",
+                "ranger"
+              ],
+              "party": [
+                "mage",
+                "ranger"
+              ],
+              "rear_rows": [
+                "mage",
+                "ranger"
+              ],
+              "renderer": "headless",
+              "log_sha256": "dec6c4770c5895f76c2063b3cb82818188704c51d201b2887bb19dd6316f7458",
+              "asset_sha256": "d26af38258920fe2d73a33e625f2ebb610cce7e585887efba44b8b2066f81ec3",
+              "state_sha256": "f72e7bf20e6892ce815ec2fc5331cba42aab5ace67a8ffebd5c35297c2370b87",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "camp_solo",
+              "companion": false,
+              "config_us": 224055,
+              "living_rows": [
+                "mage"
+              ],
+              "party": [
+                "mage"
+              ],
+              "rear_rows": [
+                "mage"
+              ],
+              "renderer": "headless",
+              "log_sha256": "ee5cd8b9548d302cabc20c9890cfc0e8b434d4ce2072eb594a5b0a203eca9f30",
+              "asset_sha256": "358fe0beefab7c7406dea3fc026b9915c8458ca747a5da418051f4481a242b74",
+              "state_sha256": "ff6a01b7bc779e2a31fba4b765d062e0137866a28e05d19f7cc8373d9f0d7cf7",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "rescue_duo",
+              "companion": false,
+              "config_us": 368357,
+              "living_rows": [
+                "knight",
+                "mage"
+              ],
+              "party": [
+                "knight",
+                "mage"
+              ],
+              "rear_rows": [
+                "knight",
+                "mage"
+              ],
+              "renderer": "headless",
+              "log_sha256": "1f8e6853bc547745ac14c03e55f8290e9f89ff0480298b1e67a167f37426a61f",
+              "asset_sha256": "2a5a6e1de58d382a2d3d5fda77c41e1cd987993cf1f152f216c88b2a14ae15cd",
+              "state_sha256": "dbea46ab3d95aeb6c7fc4ff78ead5dbe157e836bcb2fc624626569de1201e558",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "jack_yes",
+              "companion": true,
+              "config_us": 216349,
+              "living_rows": [
+                "jack",
+                "ranger"
+              ],
+              "party": [
+                "ranger"
+              ],
+              "rear_rows": [
+                "ranger"
+              ],
+              "renderer": "headless",
+              "log_sha256": "0cb2d075f2e615082c8efbe35bac5306332a81801231cdc87b23dd743b90c99b",
+              "asset_sha256": "0bc40a64c3157b2d1d3fb3cff4a8a527ad5d0d1cc0e4f89c8c102fe84d389e57",
+              "state_sha256": "fff6452c65aec9b95d5e2f70e60ef12f0d48e8908e3b086d895f887968d76442",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "jack_no",
+              "companion": false,
+              "config_us": 176955,
+              "living_rows": [
+                "ranger"
+              ],
+              "party": [
+                "ranger"
+              ],
+              "rear_rows": [
+                "ranger"
+              ],
+              "renderer": "headless",
+              "log_sha256": "e0ee67035e1757c9d0160a3e8daaa4a35b58787a207eb11f3a82c54a29aa1379",
+              "asset_sha256": "3c89e9036b342b97293260f2242e1b40e980fdfb07952ae975a6c47e03ff0b5f",
+              "state_sha256": "e7ba46d9228bc9a269c33c4d62f0961c0c5380eb13d0df269e46dff74a76f57b",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "road_duo",
+              "companion": false,
+              "config_us": 261969,
+              "living_rows": [],
+              "party": [
+                "knight",
+                "mage"
+              ],
+              "rear_rows": [
+                "knight",
+                "mage"
+              ],
+              "renderer": "headless",
+              "log_sha256": "ceecd6914b8a3abd5132adde9c9ea327bbc7c546cfe1350386d62817efe6aa5f",
+              "asset_sha256": "f72aa92a8c784d283a347fa2c3e15637744a25c2f70ce1b9277e78312ddf4d24",
+              "state_sha256": "a88584fdc6e79112e0b841f3cd3e2caac7e8eebea7e787029da8db43d0f089c6",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "relic_solo",
+              "companion": false,
+              "config_us": 188217,
+              "living_rows": [],
+              "party": [
+                "ranger"
+              ],
+              "rear_rows": [
+                "ranger"
+              ],
+              "renderer": "headless",
+              "log_sha256": "0e0770a9ee377a6e11ebcaf03e493de8725718a1e56864feb829d5577cbb0278",
+              "asset_sha256": "048edc574cb53547a38e711d9e450531e78790f1d4d083b4621fa2853ff5f978",
+              "state_sha256": "1be742721fc5ead76d57a7c481c7f736c1ecdbef2605dbee94860846ee6ba261",
+              "startup_diagnostics": []
+            }
+          ],
+          "exact_cases": 8,
+          "sampled_states": 80
+        },
+        "packed": {
+          "renderer": "headless",
+          "paired_reference": false,
+          "cases": [
+            {
+              "arm": "candidate",
+              "case": "camp_knight",
+              "companion": false,
+              "config_us": 228064,
+              "living_rows": [
+                "knight",
+                "ranger"
+              ],
+              "party": [
+                "knight",
+                "ranger"
+              ],
+              "rear_rows": [
+                "knight",
+                "ranger"
+              ],
+              "renderer": "headless",
+              "log_sha256": "bc43666f2726044336e468fe55e57d6298845a9820df2e88d6e65365403b7c8a",
+              "asset_sha256": "afd26be221cf385da91911737302c984e77056d526a1030d19e2bc636f892628",
+              "state_sha256": "5b64a091b4210c65b11219a8aaa5972605d5364e340c55eed9b8e025ede98501",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "camp_mage",
+              "companion": false,
+              "config_us": 351192,
+              "living_rows": [
+                "mage",
+                "ranger"
+              ],
+              "party": [
+                "mage",
+                "ranger"
+              ],
+              "rear_rows": [
+                "mage",
+                "ranger"
+              ],
+              "renderer": "headless",
+              "log_sha256": "bd936c9883fa2f6042623a864bad0ef191e8b584942af8857629b6f98c175b54",
+              "asset_sha256": "d26af38258920fe2d73a33e625f2ebb610cce7e585887efba44b8b2066f81ec3",
+              "state_sha256": "f72e7bf20e6892ce815ec2fc5331cba42aab5ace67a8ffebd5c35297c2370b87",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "camp_solo",
+              "companion": false,
+              "config_us": 257719,
+              "living_rows": [
+                "mage"
+              ],
+              "party": [
+                "mage"
+              ],
+              "rear_rows": [
+                "mage"
+              ],
+              "renderer": "headless",
+              "log_sha256": "f3d2ea79e48ec0cf61ba5f1f79b941a093b770de3a7f5fcf724dee6dc2e7652b",
+              "asset_sha256": "358fe0beefab7c7406dea3fc026b9915c8458ca747a5da418051f4481a242b74",
+              "state_sha256": "ff6a01b7bc779e2a31fba4b765d062e0137866a28e05d19f7cc8373d9f0d7cf7",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "rescue_duo",
+              "companion": false,
+              "config_us": 245351,
+              "living_rows": [
+                "knight",
+                "mage"
+              ],
+              "party": [
+                "knight",
+                "mage"
+              ],
+              "rear_rows": [
+                "knight",
+                "mage"
+              ],
+              "renderer": "headless",
+              "log_sha256": "350fde30f5dd5f7d02e617d593c4498246dcb8673d4b06b65cf81257f02313c1",
+              "asset_sha256": "2a5a6e1de58d382a2d3d5fda77c41e1cd987993cf1f152f216c88b2a14ae15cd",
+              "state_sha256": "dbea46ab3d95aeb6c7fc4ff78ead5dbe157e836bcb2fc624626569de1201e558",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "jack_yes",
+              "companion": true,
+              "config_us": 342156,
+              "living_rows": [
+                "jack",
+                "ranger"
+              ],
+              "party": [
+                "ranger"
+              ],
+              "rear_rows": [
+                "ranger"
+              ],
+              "renderer": "headless",
+              "log_sha256": "7f0ae35d05de554fc7ab9d49f8949629106ca7d629a1620c4834af55e272a78f",
+              "asset_sha256": "0bc40a64c3157b2d1d3fb3cff4a8a527ad5d0d1cc0e4f89c8c102fe84d389e57",
+              "state_sha256": "fff6452c65aec9b95d5e2f70e60ef12f0d48e8908e3b086d895f887968d76442",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "jack_no",
+              "companion": false,
+              "config_us": 170630,
+              "living_rows": [
+                "ranger"
+              ],
+              "party": [
+                "ranger"
+              ],
+              "rear_rows": [
+                "ranger"
+              ],
+              "renderer": "headless",
+              "log_sha256": "98c48b5a183ae4dbb1456a38814f6deec5b8ca8f9f2e3389fdeb7099734c14c8",
+              "asset_sha256": "3c89e9036b342b97293260f2242e1b40e980fdfb07952ae975a6c47e03ff0b5f",
+              "state_sha256": "e7ba46d9228bc9a269c33c4d62f0961c0c5380eb13d0df269e46dff74a76f57b",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "road_duo",
+              "companion": false,
+              "config_us": 187397,
+              "living_rows": [],
+              "party": [
+                "knight",
+                "mage"
+              ],
+              "rear_rows": [
+                "knight",
+                "mage"
+              ],
+              "renderer": "headless",
+              "log_sha256": "3c2304cc78a84125524eb7291a14acc424e4a68798c7da50f5881ff6de61b901",
+              "asset_sha256": "f72aa92a8c784d283a347fa2c3e15637744a25c2f70ce1b9277e78312ddf4d24",
+              "state_sha256": "a88584fdc6e79112e0b841f3cd3e2caac7e8eebea7e787029da8db43d0f089c6",
+              "startup_diagnostics": []
+            },
+            {
+              "arm": "candidate",
+              "case": "relic_solo",
+              "companion": false,
+              "config_us": 143172,
+              "living_rows": [],
+              "party": [
+                "ranger"
+              ],
+              "rear_rows": [
+                "ranger"
+              ],
+              "renderer": "headless",
+              "log_sha256": "1d7fb9f2b2b802ccb0e752cedae37c5ea7e3fe5d11ede5271655e7a6ced3457d",
+              "asset_sha256": "048edc574cb53547a38e711d9e450531e78790f1d4d083b4621fa2853ff5f978",
+              "state_sha256": "1be742721fc5ead76d57a7c481c7f736c1ecdbef2605dbee94860846ee6ba261",
+              "startup_diagnostics": []
+            }
+          ],
+          "exact_cases": 8,
+          "sampled_states": 80
+        }
+      },
+      "stage_exact_cases": 4,
+      "stage_checks_per_arm": 80,
+      "party_exact_cases": 8,
+      "party_sampled_states": 80,
+      "pack_sha256": "5827cbf3f73a8529f4ad7cbcb7b5c6ce57eda5516978d1e034aba4b4a0a73ac1",
+      "pack_bytes": 896853804,
+      "scope": "Internal mounted data ZIP, debug headless QA; no executable, rights clearance, or ordinary loader claim."
+    },
+    "negative_verifier_rejections": [
+      "altered packed atlas digest",
+      "altered staged check count"
+    ],
+    "import_diagnostics": [
+      "ERROR: [GUT] Could not get version info, response code:  0",
+      "ERROR: Failed decoding WebP image.",
+      "ERROR: Error loading image: 'res://docs/qa/living_arenas_v5/threadbare_theatre_motion_compare.webp'.",
+      "ERROR: Error importing 'res://docs/qa/living_arenas_v5/threadbare_theatre_motion_compare.webp'.",
+      "ERROR: Failed decoding WebP image.",
+      "ERROR: Error loading image: 'res://docs/qa/living_arenas_v5/firing_square_motion_compare.webp'.",
+      "ERROR: Error importing 'res://docs/qa/living_arenas_v5/firing_square_motion_compare.webp'.",
+      "ERROR: Failed decoding WebP image.",
+      "ERROR: Error loading image: 'res://docs/qa/living_arenas_v5/black_crossing_motion_compare.webp'.",
+      "ERROR: Error importing 'res://docs/qa/living_arenas_v5/black_crossing_motion_compare.webp'.",
+      "ERROR: Error loading image: 'res://assets/concepts/approved_battle_direction.jpg'.",
+      "ERROR: Error importing 'res://assets/concepts/approved_battle_direction.jpg'."
+    ],
+    "export_diagnostics": [
+      "WARNING: 1275 ObjectDB instances were leaked at exit (run with `--verbose` for details).",
+      "ERROR: 141 resources still in use at exit (run with --verbose for details).",
+      "ERROR: 16 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.",
+      "ERROR: 64 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.",
+      "ERROR: 4 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit."
+    ],
+    "log_sha256": {
+      "import.log": "830998303314b777a7b7127b5cd689eeb87248e03fdb4a9c3167b2d31f3874ef",
+      "export.log": "c51467500918527dad0c5106d2bd878f1a75e166c00142ee86c8823b2dd18878",
+      "raw-runtime.log": "0fb22fae24deb1c56620f298a58b66622879c3e097da3d57d6ce0ec5b84c432d",
+      "driver.log": "9c5ab418dc1a6e06ced7b112a94eab93b5aa0e65b1178e9e25957be63ccd8c54"
+    }
+  },
+  "rights": {
+    "scoped_battery": {
+      "scope": "Battery-specific registered source and runtime files only; not full rights inventory or clearance",
+      "baseline": "0e1dd62ac0c52cf02d7daa3e6a467cd9a6272c14",
+      "batches": [
+        {
+          "id": "combat-diversity-13-battery-art",
+          "status": "verified",
+          "evidence": "assets/source_archive/combat_diversity_battery_art/README.md",
+          "origin": "generated",
+          "files": [
+            {
+              "path": "assets/source_archive/combat_diversity_battery_art/a_master.webp",
+              "sha256": "b551ff499e4f16e1d895285cba0a23ac50da6bb783fd1d2c4b7193a1ea60c583"
+            },
+            {
+              "path": "assets/pixel/battle/arenas/qa_combat_diversity_battery/a.webp",
+              "sha256": "cdcd4b6f5563761e824be2ebc1e893571992c0e43904ed9a591e8a6c8749b0fc"
+            },
+            {
+              "path": "assets/source_archive/combat_diversity_battery_art/b_master.webp",
+              "sha256": "19cfd7c81dce2674328ba410f85a430a78ef327a35b28fefa6ffae7a022099d5"
+            },
+            {
+              "path": "assets/pixel/battle/arenas/qa_combat_diversity_battery/b.webp",
+              "sha256": "94830051b3da8879ad19a86c5045d92d749127c0ae99d784cb1c8c57a85f1381"
+            },
+            {
+              "path": "assets/source_archive/combat_diversity_battery_art/c_master.webp",
+              "sha256": "a4422336fb38f0caaf7f5cb2dbb522b6e3ba9b92654cb47980da8687fa9601de"
+            },
+            {
+              "path": "assets/pixel/battle/arenas/qa_combat_diversity_battery/c.webp",
+              "sha256": "6f80e9906c401c816693f27de12efe25d5a1f3a447e5bdb9a650f78aa82c5650"
+            },
+            {
+              "path": "assets/source_archive/combat_diversity_battery_art/.gdignore",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        },
+        {
+          "id": "combat-diversity-60-battery-role-concepts",
+          "status": "verified",
+          "evidence": "assets/source_archive/combat_diversity_battery_roles/README.md",
+          "origin": "generated",
+          "files": [
+            {
+              "path": "assets/source_archive/combat_diversity_battery_roles/.gdignore",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "assets/source_archive/combat_diversity_battery_roles/abc_concepts.webp",
+              "sha256": "82b917a3b7e0fb3b8a8e8ea8249a17b3886c2218859952e82f331469d06059c0"
+            },
+            {
+              "path": "assets/source_archive/combat_diversity_battery_roles/prompt.txt",
+              "sha256": "2edc12825eeb0aecf81c1aa7ba99f7b94ac53ec5fc67bf1d297a1f70ed785664"
+            }
+          ]
+        },
+        {
+          "id": "combat-diversity-61-battery-operator-a",
+          "status": "verified",
+          "evidence": "assets/source_archive/combat_diversity_battery_operator/README.md",
+          "origin": "generated",
+          "files": [
+            {
+              "path": "assets/source_archive/combat_diversity_battery_operator/.gdignore",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "assets/source_archive/combat_diversity_battery_operator/operator_a_master.webp",
+              "sha256": "0a2901e68e408fd2f17493169a4e41f1e033f101450a9c76931dfd2ce27f635b"
+            },
+            {
+              "path": "assets/source_archive/combat_diversity_battery_operator/prompt.txt",
+              "sha256": "6bdef5fa2413c27723c49a423850ce5beb7344ef53386abd24a05d1af8839e52"
+            },
+            {
+              "path": "assets/source_archive/combat_diversity_battery_operator/layout.json",
+              "sha256": "2096e45651ea8811a3cbbc5799994ac40df769754e9e1bdf59eb29f64a449d67"
+            },
+            {
+              "path": "assets/source_archive/combat_diversity_battery_operator/export.json",
+              "sha256": "323e0f5f4dd15d61e33dec14fcc1597f78fce2d90ce0efbaab30c6c88157a574"
+            },
+            {
+              "path": "assets/pixel/units/qa_combat_diversity_battery/operator_a.webp.b64",
+              "sha256": "98613b555e4b42422b35fb58447a6292cadd0c42ec6bd032de83570f3723a707"
+            }
+          ]
+        },
+        {
+          "id": "combat-diversity-62-battery-sentry-a",
+          "status": "verified",
+          "evidence": "assets/source_archive/combat_diversity_battery_sentry/README.md",
+          "origin": "generated",
+          "files": [
+            {
+              "path": "assets/source_archive/combat_diversity_battery_sentry/.gdignore",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "assets/source_archive/combat_diversity_battery_sentry/sentry_a_master.webp",
+              "sha256": "aa8b72ac4b508bde8cd5d316aad5123ff4a7533b039118423cce04b55b86dd56"
+            },
+            {
+              "path": "assets/source_archive/combat_diversity_battery_sentry/prompt.txt",
+              "sha256": "f355d547a409a5cae553fda95304626988292d2035ae3974e7334238ba0a6d17"
+            },
+            {
+              "path": "assets/source_archive/combat_diversity_battery_sentry/layout.json",
+              "sha256": "ad195c1a3e6e6ae15bd500f5b9d2518e6413355d4a695c4845bce08f97c8a2f0"
+            },
+            {
+              "path": "assets/source_archive/combat_diversity_battery_sentry/export.json",
+              "sha256": "0e9a6868387da82a8bed27394257d9b781a904b18cb01ea9c70563bf7fed7013"
+            },
+            {
+              "path": "assets/pixel/units/qa_combat_diversity_battery/sentry_a.webp.b64",
+              "sha256": "54d14445584aa326bd656272d41f686cd1d93819d7b793affe4899e2994a0286"
+            }
+          ]
+        },
+        {
+          "id": "combat-diversity-battery-card-candidate",
+          "status": "verified",
+          "evidence": "assets/source_archive/combat_diversity_battery_card/README.md",
+          "origin": "generated",
+          "files": [
+            {
+              "path": "assets/source_archive/combat_diversity_battery_card/master.webp",
+              "sha256": "91cf60b3c57a43a318a58712302fdcd0e1d9c8478787f0f76a20bcf06ee58d19"
+            },
+            {
+              "path": "assets/source_archive/combat_diversity_battery_card/.gdignore",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "assets/pixel/card_unification_v1/qa_battery/last_battery_candidate.webp",
+              "sha256": "2c62106514e87beb0d8beabb6809ab5b31d8aaa1b74a677effddf5e5c196482e"
+            }
+          ]
+        }
+      ],
+      "unresolved_legacy": [
+        "legacy-act1-audio",
+        "legacy-combat-audio-v2",
+        "legacy-combat-hotfix",
+        "legacy-d373-ambience",
+        "legacy-gut",
+        "legacy-gut-fonts",
+        "legacy-godot"
+      ],
+      "legacy_audit_completed": false,
+      "release_evidence": {
+        "godot_license_bundle": null,
+        "package_review_report": null
+      }
+    },
+    "verified_baseline_ancestor": true,
+    "preflight": {
+      "inventory": {
+        "exit": 1,
+        "sha256": "d40ff4969588d7a6a37490fa7479f35ecd1a5bd3b8cce6181f5c356e4a583f57",
+        "findings": [
+          "FAIL: Unregistered changed resource: assets/pixel/units/qa_combat_diversity_battery/validated_atlas_receipts.json",
+          "  66f8c9a1fb2958989d2d41244dbb26fe0106642e835a258b1245419026f9e54a  assets/pixel/units/qa_combat_diversity_battery/validated_atlas_receipts.json",
+          "WARN: legacy-act1-audio: legacy documentation only; release review pending",
+          "WARN: legacy-combat-audio-v2: legacy documentation only; release review pending",
+          "WARN: legacy-combat-hotfix: legacy documentation only; release review pending",
+          "WARN: legacy-d373-ambience: legacy documentation only; release review pending",
+          "WARN: legacy-gut: legacy documentation only; release review pending",
+          "WARN: legacy-gut-fonts: legacy documentation only; release review pending",
+          "WARN: legacy-godot: legacy documentation only; release review pending",
+          "WARN: Pre-baseline asset and dependency inventory has not been fully reviewed",
+          "License preflight: DEV; 879 changed resource(s), 878 registered path(s), 8 warning(s), 1 error(s)"
+        ]
+      },
+      "release": {
+        "exit": 1,
+        "sha256": "813a32965397555b023137cd163673f3391c3ba8348d213d01b4aa83efd3b835",
+        "findings": [
+          "FAIL: legacy-act1-audio: documented, not verified or excluded",
+          "FAIL: legacy-combat-audio-v2: documented, not verified or excluded",
+          "FAIL: legacy-combat-hotfix: documented, not verified or excluded",
+          "FAIL: legacy-d373-ambience: documented, not verified or excluded",
+          "FAIL: legacy-gut: documented, not verified or excluded",
+          "FAIL: legacy-gut-fonts: documented, not verified or excluded",
+          "FAIL: legacy-godot: documented, not verified or excluded",
+          "FAIL: Unregistered changed resource: assets/pixel/units/qa_combat_diversity_battery/validated_atlas_receipts.json",
+          "FAIL: Pre-baseline asset and dependency inventory has not been fully reviewed",
+          "FAIL: Release evidence missing: godot_license_bundle",
+          "FAIL: Release evidence missing: package_review_report",
+          "  66f8c9a1fb2958989d2d41244dbb26fe0106642e835a258b1245419026f9e54a  assets/pixel/units/qa_combat_diversity_battery/validated_atlas_receipts.json",
+          "License preflight: RELEASE; 879 changed resource(s), 878 registered path(s), 0 warning(s), 11 error(s)"
+        ]
+      },
+      "inventory-fixed": {
+        "exit": 0,
+        "sha256": "e0a3cbb0ee5a0aa943980d02be724366c206a6952598df773edf4f59c300817e",
+        "findings": [
+          "WARN: legacy-act1-audio: legacy documentation only; release review pending",
+          "WARN: legacy-combat-audio-v2: legacy documentation only; release review pending",
+          "WARN: legacy-combat-hotfix: legacy documentation only; release review pending",
+          "WARN: legacy-d373-ambience: legacy documentation only; release review pending",
+          "WARN: legacy-gut: legacy documentation only; release review pending",
+          "WARN: legacy-gut-fonts: legacy documentation only; release review pending",
+          "WARN: legacy-godot: legacy documentation only; release review pending",
+          "WARN: Pre-baseline asset and dependency inventory has not been fully reviewed",
+          "License preflight: DEV; 879 changed resource(s), 879 registered path(s), 8 warning(s), 0 error(s)"
+        ]
+      },
+      "release-fixed": {
+        "exit": 1,
+        "sha256": "20a67df3edff39564a12d3eec4ba876cac5d22b6932e4602cea29458a19dae8f",
+        "findings": [
+          "FAIL: legacy-act1-audio: documented, not verified or excluded",
+          "FAIL: legacy-combat-audio-v2: documented, not verified or excluded",
+          "FAIL: legacy-combat-hotfix: documented, not verified or excluded",
+          "FAIL: legacy-d373-ambience: documented, not verified or excluded",
+          "FAIL: legacy-gut: documented, not verified or excluded",
+          "FAIL: legacy-gut-fonts: documented, not verified or excluded",
+          "FAIL: legacy-godot: documented, not verified or excluded",
+          "FAIL: Pre-baseline asset and dependency inventory has not been fully reviewed",
+          "FAIL: Release evidence missing: godot_license_bundle",
+          "FAIL: Release evidence missing: package_review_report",
+          "License preflight: RELEASE; 879 changed resource(s), 879 registered path(s), 0 warning(s), 10 error(s)"
+        ]
+      }
+    },
+    "atlas_gut": {
+      "tests": 6,
+      "assertions": 307,
+      "exit": 0,
+      "log_sha256": "b5b90bed9be8eb513d2805ba749f72800cfb867d0159c42ea760e75e7cc4841d"
+    }
+  },
+  "boundaries": [
+    "No packed Windows executable/target GPU or owner approval.",
+    "No live deck, production loader, game rule or asset change.",
+    "Full-frame and commercial release remain blocked."
+  ]
+}

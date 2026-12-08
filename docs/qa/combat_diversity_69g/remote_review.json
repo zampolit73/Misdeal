@@ -1,0 +1,1464 @@
+{
+  "reviewed_revision": "39b831435a36ecca85d2e54c6a31d87c8f02e37b",
+  "workflows": {
+    "6.8": {
+      "run_id": 47971425080,
+      "conclusion": "success",
+      "artifacts": [
+        {
+          "id": 16127898375,
+          "sha256": "17df8e1f8e63fe331ad1fe8e1281cceaa68f14460ea8e25e0cdb85bd58303e09",
+          "errors": [],
+          "aggregate": {
+            "summary": {
+              "primary": {
+                "routes": 27,
+                "eligible_triplets": 7,
+                "no_offer_triplets": 2,
+                "default": {
+                  "first_wins": 7,
+                  "final_wins": 7,
+                  "mean_loss_pct": 39.519,
+                  "max_loss_pct": 67.846,
+                  "downs": 1,
+                  "contacts": 17,
+                  "reward_resume": 7,
+                  "xiii_reached": 5,
+                  "xiii_won": 3,
+                  "lower_loss_vs_default": 0,
+                  "higher_loss_vs_default": 0
+                },
+                "spread": {
+                  "first_wins": 7,
+                  "final_wins": 7,
+                  "mean_loss_pct": 33.27,
+                  "max_loss_pct": 48.427,
+                  "downs": 2,
+                  "contacts": 17,
+                  "reward_resume": 7,
+                  "xiii_reached": 5,
+                  "xiii_won": 2,
+                  "lower_loss_vs_default": 5,
+                  "higher_loss_vs_default": 0
+                },
+                "quick": {
+                  "first_wins": 7,
+                  "final_wins": 7,
+                  "mean_loss_pct": 33.011,
+                  "max_loss_pct": 49.508,
+                  "downs": 2,
+                  "contacts": 18,
+                  "reward_resume": 7,
+                  "xiii_reached": 5,
+                  "xiii_won": 2,
+                  "lower_loss_vs_default": 5,
+                  "higher_loss_vs_default": 0
+                }
+              },
+              "wounded": {
+                "routes": 6,
+                "eligible_triplets": 2,
+                "no_offer_triplets": 0,
+                "default": {
+                  "first_wins": 2,
+                  "final_wins": 2,
+                  "mean_loss_pct": 40.67,
+                  "max_loss_pct": 42.066,
+                  "downs": 0,
+                  "contacts": 5,
+                  "reward_resume": 2,
+                  "xiii_reached": 0,
+                  "xiii_won": 0,
+                  "lower_loss_vs_default": 0,
+                  "higher_loss_vs_default": 0
+                },
+                "spread": {
+                  "first_wins": 2,
+                  "final_wins": 2,
+                  "mean_loss_pct": 41.565,
+                  "max_loss_pct": 43.805,
+                  "downs": 0,
+                  "contacts": 5,
+                  "reward_resume": 2,
+                  "xiii_reached": 0,
+                  "xiii_won": 0,
+                  "lower_loss_vs_default": 1,
+                  "higher_loss_vs_default": 1
+                },
+                "quick": {
+                  "first_wins": 2,
+                  "final_wins": 2,
+                  "mean_loss_pct": 39.3,
+                  "max_loss_pct": 39.325,
+                  "downs": 0,
+                  "contacts": 5,
+                  "reward_resume": 2,
+                  "xiii_reached": 2,
+                  "xiii_won": 2,
+                  "lower_loss_vs_default": 1,
+                  "higher_loss_vs_default": 0
+                }
+              },
+              "probe_count": 24,
+              "probe_eligible": 20,
+              "selected_wounded": 2,
+              "combined": {
+                "routes": 33,
+                "eligible_triplets": 9,
+                "no_offer_triplets": 2,
+                "default": {
+                  "first_wins": 9,
+                  "final_wins": 9,
+                  "mean_loss_pct": 39.774,
+                  "max_loss_pct": 67.846,
+                  "downs": 1,
+                  "contacts": 22,
+                  "reward_resume": 9,
+                  "xiii_reached": 5,
+                  "xiii_won": 3,
+                  "lower_loss_vs_default": 0,
+                  "higher_loss_vs_default": 0
+                },
+                "spread": {
+                  "first_wins": 9,
+                  "final_wins": 9,
+                  "mean_loss_pct": 35.113,
+                  "max_loss_pct": 48.427,
+                  "downs": 2,
+                  "contacts": 22,
+                  "reward_resume": 9,
+                  "xiii_reached": 5,
+                  "xiii_won": 2,
+                  "lower_loss_vs_default": 6,
+                  "higher_loss_vs_default": 1
+                },
+                "quick": {
+                  "first_wins": 9,
+                  "final_wins": 9,
+                  "mean_loss_pct": 34.409,
+                  "max_loss_pct": 49.508,
+                  "downs": 2,
+                  "contacts": 23,
+                  "reward_resume": 9,
+                  "xiii_reached": 7,
+                  "xiii_won": 4,
+                  "lower_loss_vs_default": 6,
+                  "higher_loss_vs_default": 0
+                }
+              },
+              "exact_default_67": 7,
+              "first_rejected_triplets": 0,
+              "unresolved_triplets": 0,
+              "verified_terminal_routes": 33,
+              "checks": 2181
+            },
+            "record_count": 0
+          }
+        }
+      ]
+    },
+    "6.9": {
+      "run_id": 47971425019,
+      "conclusion": "failure",
+      "artifacts": [
+        {
+          "id": 16127623920,
+          "sha256": "79cbfc8749677e1a35be8729edce2c78ca1aae44b42375f24f56fdab9c52813c",
+          "errors": [],
+          "aggregate": {
+            "checks": 3407,
+            "errors": [],
+            "screen_rejections": [
+              {
+                "category": "primary",
+                "case": "knight-29001-recruit-7",
+                "new_downs": [
+                  "knight"
+                ],
+                "default_win": true,
+                "screen_win": true
+              },
+              {
+                "category": "primary",
+                "case": "ranger-29001-baseline-7",
+                "new_downs": [
+                  "mage"
+                ],
+                "default_win": true,
+                "screen_win": true
+              },
+              {
+                "category": "wounded",
+                "case": "mage-29020-baseline-6",
+                "new_downs": [
+                  "ranger"
+                ],
+                "default_win": true,
+                "screen_win": true
+              }
+            ],
+            "record_count": 13
+          }
+        }
+      ]
+    },
+    "6.9b": {
+      "run_id": 47971425168,
+      "conclusion": "failure",
+      "artifacts": [
+        {
+          "id": 16128167464,
+          "sha256": "7bc8782d284586db7099b660c93b7f726ee820e6e07a9206f7395f53debfea98",
+          "errors": [
+            {
+              "log": "probes/wounded/knight-29011-baseline-7.log",
+              "log_sha256": "ad35a10053b1c5c3e140dd01992bbaf0557f4e7b23c965ae6954f5119666683c",
+              "stack": [
+                "ERROR: Parameter \"t\" is null.",
+                "   at: texture_2d_initialize (./servers/rendering/dummy/storage/texture_storage.h:85)",
+                "   GDScript backtrace (most recent call first):",
+                "       [0] _get_runtime_texture (res://scripts/battle/authored_backdrop.gd:311)",
+                "       [1] set_arena_id (res://scripts/battle/authored_backdrop.gd:118)",
+                "       [2] _ready (res://scripts/battle/authored_backdrop.gd:96)",
+                "       [3] change_to (res://scripts/core/scene_transition.gd:184)",
+                "       [4] _run (res://scripts/dev/act1_control_run.gd:109)"
+              ]
+            },
+            {
+              "log": "probes/wounded/knight-29010-baseline-6.log",
+              "log_sha256": "12e39c06cc7b234bc5d0f0ef74bb4ea19164e43d4eb5aaeedbe0c88bb1da7280",
+              "stack": [
+                "ERROR: Parameter \"t\" is null.",
+                "   at: texture_2d_initialize (./servers/rendering/dummy/storage/texture_storage.h:85)",
+                "   GDScript backtrace (most recent call first):",
+                "       [0] _set_upgrade_card (res://scripts/reward/reward.gd:795)",
+                "       [1] _setup_upgrade_buttons (res://scripts/reward/reward.gd:388)",
+                "       [2] _setup_major_upgrade_reward (res://scripts/reward/reward.gd:354)",
+                "       [3] _setup_initial_reward (res://scripts/reward/reward.gd:327)",
+                "       [4] _ready (res://scripts/reward/reward.gd:99)",
+                "       [5] change_to (res://scripts/core/scene_transition.gd:184)",
+                "       [6] _run (res://scripts/dev/act1_control_run.gd:109)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "6.9c": {
+      "run_id": 47971425323,
+      "conclusion": "failure",
+      "artifacts": [
+        {
+          "id": 16128870802,
+          "sha256": "024fc0edd9b7f175536292d204fd521da0ee6590498296fd7a73691af1309dc5",
+          "errors": [
+            {
+              "log": "probes/holdout/mage-29228-baseline-7.log",
+              "log_sha256": "eaca7a2663eae1cbfe7e4b71bcf1d7c93968f3ef6f2360e511c596a8af3b4933",
+              "stack": [
+                "ERROR: Parameter \"t\" is null.",
+                "   at: texture_2d_initialize (./servers/rendering/dummy/storage/texture_storage.h:85)",
+                "   GDScript backtrace (most recent call first):",
+                "       [0] _apply_choice_texture_set (res://scripts/event/act_choice.gd:383)",
+                "       [1] _apply_approved_choice_art (res://scripts/event/act_choice.gd:280)",
+                "       [2] _ready (res://scripts/event/act_choice.gd:96)",
+                "       [3] change_to (res://scripts/core/scene_transition.gd:184)",
+                "       [4] _run (res://scripts/dev/act1_control_run.gd:109)"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 16128980929,
+          "sha256": "f068db3fd45533c9496c4fb4b6d44b480d4f02213af43e811ac45da9d7686cb9",
+          "errors": []
+        }
+      ]
+    },
+    "6.9d": {
+      "run_id": 47971425293,
+      "conclusion": "failure",
+      "artifacts": [
+        {
+          "id": 16129841669,
+          "sha256": "157e233483c5b995349ba9d47daf491007a8c8003c0350928225ba8b6a6d79ee",
+          "errors": [],
+          "aggregate": {
+            "checks": 18249,
+            "errors": [],
+            "risks": [
+              {
+                "case": "knight-29402-recruit-7",
+                "candidate": "guarded",
+                "baseline": "default",
+                "new_downs": [
+                  "knight"
+                ],
+                "win": true
+              },
+              {
+                "case": "knight-29402-recruit-7",
+                "candidate": "guarded3",
+                "baseline": "default",
+                "new_downs": [
+                  "knight"
+                ],
+                "win": true
+              },
+              {
+                "case": "knight-29419-recruit-6",
+                "candidate": "guarded",
+                "baseline": "default",
+                "new_downs": [
+                  "knight"
+                ],
+                "win": true
+              },
+              {
+                "case": "knight-29419-recruit-6",
+                "candidate": "guarded3",
+                "baseline": "default",
+                "new_downs": [
+                  "knight"
+                ],
+                "win": true
+              },
+              {
+                "case": "knight-29424-recruit-7",
+                "candidate": "guarded",
+                "baseline": "default",
+                "new_downs": [
+                  "knight"
+                ],
+                "win": true
+              },
+              {
+                "case": "knight-29424-recruit-7",
+                "candidate": "guarded3",
+                "baseline": "default",
+                "new_downs": [
+                  "knight"
+                ],
+                "win": true
+              },
+              {
+                "case": "knight-29433-recruit-6",
+                "candidate": "guarded",
+                "baseline": "default",
+                "new_downs": [
+                  "knight"
+                ],
+                "win": true
+              },
+              {
+                "case": "knight-29433-recruit-6",
+                "candidate": "guarded3",
+                "baseline": "default",
+                "new_downs": [
+                  "knight"
+                ],
+                "win": true
+              },
+              {
+                "group": "healthy_guard",
+                "candidate": "guarded3",
+                "reason": "no reduction in bolt contacts"
+              }
+            ],
+            "coverage_errors": [],
+            "record_count": 24
+          }
+        },
+        {
+          "id": 16131030063,
+          "sha256": "e6e68265199d15bf2ccb0e179a89f2ff684f278a4cd043fdb6aab43b93597aab",
+          "errors": [
+            {
+              "log": "knight-29453-recruit-6/native.log",
+              "log_sha256": "1333cd01d0f29ddcd2c8dc860e4390ec74c160057d2a3525f360fc995a32c27e",
+              "stack": [
+                "ERROR: BATTERY_PREPARATION_FAIL: native input/preview: actual button signal @Button@1238",
+                "   at: push_error (core/variant/variant_utility.cpp:1023)",
+                "   GDScript backtrace (most recent call first):",
+                "       [0] _fail (res://scripts/dev/battery_campaign_preparation_run.gd:22)",
+                "       [1] _require (res://scripts/dev/battery_campaign_guarded_native_run.gd:28)",
+                "       [2] _actual_button (res://scripts/dev/battery_campaign_guarded_native_run.gd:66)",
+                "       [3] _click (res://scripts/dev/battery_campaign_guarded_native_run.gd:257)",
+                "       [4] _run (res://scripts/dev/act1_control_run.gd:224)"
+              ]
+            },
+            {
+              "log": "knight-29405-recruit-6/native.log",
+              "log_sha256": "48d72ebda52ae76308dbe7aa39ee6d6c88ad7e1a7534e9829755f2e17f1af086",
+              "stack": [
+                "ERROR: BATTERY_PREPARATION_FAIL: native input/preview: actual button signal @Button@1258",
+                "   at: push_error (core/variant/variant_utility.cpp:1023)",
+                "   GDScript backtrace (most recent call first):",
+                "       [0] _fail (res://scripts/dev/battery_campaign_preparation_run.gd:22)",
+                "       [1] _require (res://scripts/dev/battery_campaign_guarded_native_run.gd:28)",
+                "       [2] _actual_button (res://scripts/dev/battery_campaign_guarded_native_run.gd:66)",
+                "       [3] _click (res://scripts/dev/battery_campaign_guarded_native_run.gd:257)",
+                "       [4] _run (res://scripts/dev/act1_control_run.gd:224)"
+              ]
+            },
+            {
+              "log": "knight-29402-recruit-7/native.log",
+              "log_sha256": "ccc60d42d4d292e952349849b02e395acb4fc3b9b82619c8dff791c06fd50f4c",
+              "stack": [
+                "ERROR: BATTERY_PREPARATION_FAIL: native input/preview: actual button signal @Button@1321",
+                "   at: push_error (core/variant/variant_utility.cpp:1023)",
+                "   GDScript backtrace (most recent call first):",
+                "       [0] _fail (res://scripts/dev/battery_campaign_preparation_run.gd:22)",
+                "       [1] _require (res://scripts/dev/battery_campaign_guarded_native_run.gd:28)",
+                "       [2] _actual_button (res://scripts/dev/battery_campaign_guarded_native_run.gd:66)",
+                "       [3] _click (res://scripts/dev/battery_campaign_guarded_native_run.gd:257)",
+                "       [4] _run (res://scripts/dev/act1_control_run.gd:224)"
+              ]
+            }
+          ],
+          "aggregate": {
+            "errors": [
+              {
+                "case": "knight-29405-recruit-6",
+                "reason": "/home/runner/work/_temp/battery69d-native/knight-29405-recruit-6/native.log: unexpected error: ['ERROR: BATTERY_PREPARATION_FAIL: native input/preview: actual button signal @Button@1258']"
+              },
+              {
+                "case": "knight-29402-recruit-7",
+                "reason": "/home/runner/work/_temp/battery69d-native/knight-29402-recruit-7/native.log: unexpected error: ['ERROR: BATTERY_PREPARATION_FAIL: native input/preview: actual button signal @Button@1321']"
+              },
+              {
+                "case": "knight-29453-recruit-6",
+                "reason": "/home/runner/work/_temp/battery69d-native/knight-29453-recruit-6/native.log: unexpected error: ['ERROR: BATTERY_PREPARATION_FAIL: native input/preview: actual button signal @Button@1238']"
+              }
+            ],
+            "record_count": 0
+          }
+        }
+      ]
+    },
+    "6.9e": {
+      "run_id": 47971425027,
+      "conclusion": "failure",
+      "artifacts": [
+        {
+          "id": 16128481513,
+          "sha256": "72d42a13632f082af9f61e65596a0d8f56b3e05a6a75749d93221c8d8428e9f3",
+          "errors": [
+            {
+              "log": "holdout/probes/holdout/knight-29503-recruit-6.log",
+              "log_sha256": "92a0b17ae79e2f52fb0a2beff547ce12485b4dfafa3d0456b778e4018ee5243d",
+              "stack": [
+                "ERROR: Parameter \"t\" is null.",
+                "   at: texture_2d_initialize (./servers/rendering/dummy/storage/texture_storage.h:85)",
+                "   GDScript backtrace (most recent call first):",
+                "       [0] _get_rattling_bridge_texture (res://scripts/ui/approved_event_choice_art.gd:161)",
+                "       [1] get_rattling_bridge_texture (res://scripts/ui/approved_event_choice_art.gd:117)",
+                "       [2] _apply_approved_choice_art (res://scripts/event/act_choice.gd:220)",
+                "       [3] _ready (res://scripts/event/act_choice.gd:96)",
+                "       [4] change_to (res://scripts/core/scene_transition.gd:184)",
+                "       [5] _run (res://scripts/dev/act1_control_run.gd:109)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "6.9f": {
+      "run_id": 47971425812,
+      "conclusion": "failure",
+      "artifacts": [
+        {
+          "id": 16130643633,
+          "sha256": "6523f5a56f73b5a75bca1b7f064255089c1d05974f2a9f5e00d18238019785f8",
+          "errors": [
+            {
+              "log": "review/routes/holdout/knight-29211-recruit-7-guarded_front4.log",
+              "log_sha256": "6cd6766f7a08e9e89e4ab4db8dfb671c952ad0d7e4a26775b6570eed34cfdec3",
+              "stack": [
+                "ERROR: Resource file not found:  (expected type: unknown)",
+                "   at: _load (core/io/resource_loader.cpp:325)"
+              ]
+            },
+            {
+              "log": "review/routes/holdout/knight-29211-recruit-7-guarded_front4.log",
+              "log_sha256": "6cd6766f7a08e9e89e4ab4db8dfb671c952ad0d7e4a26775b6570eed34cfdec3",
+              "stack": [
+                "ERROR: Resource file not found:  (expected type: unknown)",
+                "   at: _load (core/io/resource_loader.cpp:325)"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 16128442057,
+          "sha256": "612cd63e9a69258d655bcada9a019139864a8faf1e071182ab57032305c1babb",
+          "errors": [
+            {
+              "log": "knight-29525-recruit-6/native.log",
+              "log_sha256": "6f18c1f1c6d13097f408a03ed990dcb6b637bf48a001fdc96b370f4a8f855272",
+              "stack": [
+                "ERROR: BATTERY_PREPARATION_FAIL: native input/preview: actual button signal @Button@1214",
+                "   at: push_error (core/variant/variant_utility.cpp:1023)",
+                "   GDScript backtrace (most recent call first):",
+                "       [0] _fail (res://scripts/dev/battery_campaign_preparation_run.gd:22)",
+                "       [1] _require (res://scripts/dev/battery_campaign_guarded_native_run.gd:28)",
+                "       [2] _actual_button (res://scripts/dev/battery_campaign_guarded_native_run.gd:66)",
+                "       [3] _click (res://scripts/dev/battery_campaign_guarded_native_run.gd:257)",
+                "       [4] _run (res://scripts/dev/act1_control_run.gd:224)"
+              ]
+            },
+            {
+              "log": "knight-29511-recruit-6/native.log",
+              "log_sha256": "c0fbce5f764da2851feb9190b52d235329e3723a51f812112c043bb457d26369",
+              "stack": [
+                "ERROR: BATTERY_PREPARATION_FAIL: native input/preview: actual button signal @Button@1038",
+                "   at: push_error (core/variant/variant_utility.cpp:1023)",
+                "   GDScript backtrace (most recent call first):",
+                "       [0] _fail (res://scripts/dev/battery_campaign_preparation_run.gd:22)",
+                "       [1] _require (res://scripts/dev/battery_campaign_guarded_native_run.gd:28)",
+                "       [2] _actual_button (res://scripts/dev/battery_campaign_guarded_native_run.gd:66)",
+                "       [3] _click (res://scripts/dev/battery_campaign_guarded_native_run.gd:257)",
+                "       [4] _run (res://scripts/dev/act1_control_run.gd:224)"
+              ]
+            },
+            {
+              "log": "knight-29502-recruit-7/native.log",
+              "log_sha256": "023d95c9328de5e1ef748bbdfb60fe6d6ae036a635581189a55f022378d80923",
+              "stack": [
+                "ERROR: BATTERY_PREPARATION_FAIL: native input/preview: actual button signal @Button@1393",
+                "   at: push_error (core/variant/variant_utility.cpp:1023)",
+                "   GDScript backtrace (most recent call first):",
+                "       [0] _fail (res://scripts/dev/battery_campaign_preparation_run.gd:22)",
+                "       [1] _require (res://scripts/dev/battery_campaign_guarded_native_run.gd:28)",
+                "       [2] _actual_button (res://scripts/dev/battery_campaign_guarded_native_run.gd:66)",
+                "       [3] _click (res://scripts/dev/battery_campaign_guarded_native_run.gd:257)",
+                "       [4] _run (res://scripts/dev/act1_control_run.gd:224)"
+              ]
+            }
+          ],
+          "aggregate": {
+            "errors": [
+              {
+                "case": "knight-29502-recruit-7",
+                "reason": "/home/runner/work/_temp/battery69f-native/knight-29502-recruit-7/native.log: unexpected error: ['ERROR: BATTERY_PREPARATION_FAIL: native input/preview: actual button signal @Button@1393']"
+              },
+              {
+                "case": "knight-29511-recruit-6",
+                "reason": "/home/runner/work/_temp/battery69f-native/knight-29511-recruit-6/native.log: unexpected error: ['ERROR: BATTERY_PREPARATION_FAIL: native input/preview: actual button signal @Button@1038']"
+              },
+              {
+                "case": "knight-29525-recruit-6",
+                "reason": "/home/runner/work/_temp/battery69f-native/knight-29525-recruit-6/native.log: unexpected error: ['ERROR: BATTERY_PREPARATION_FAIL: native input/preview: actual button signal @Button@1214']"
+              }
+            ],
+            "record_count": 0
+          }
+        }
+      ],
+      "strict_reverification": {
+        "metrics": {
+          "all": {
+            "n": 51,
+            "default": {
+              "wins": 51,
+              "downs": 47,
+              "mean_loss_pct": 43.667,
+              "contacts": 196
+            },
+            "spread": {
+              "wins": 51,
+              "downs": 19,
+              "mean_loss_pct": 52.348,
+              "contacts": 297
+            },
+            "guarded": {
+              "wins": 51,
+              "downs": 12,
+              "mean_loss_pct": 49.892,
+              "contacts": 224
+            },
+            "guarded_front4": {
+              "wins": 51,
+              "downs": 10,
+              "mean_loss_pct": 46.508,
+              "contacts": 219
+            },
+            "guarded_depth40": {
+              "wins": 51,
+              "downs": 8,
+              "mean_loss_pct": 44.271,
+              "contacts": 217
+            }
+          },
+          "review": {
+            "n": 41,
+            "default": {
+              "wins": 41,
+              "downs": 37,
+              "mean_loss_pct": 44.717,
+              "contacts": 157
+            },
+            "spread": {
+              "wins": 41,
+              "downs": 16,
+              "mean_loss_pct": 52.405,
+              "contacts": 231
+            },
+            "guarded": {
+              "wins": 41,
+              "downs": 10,
+              "mean_loss_pct": 50.099,
+              "contacts": 175
+            },
+            "guarded_front4": {
+              "wins": 41,
+              "downs": 9,
+              "mean_loss_pct": 46.507,
+              "contacts": 171
+            },
+            "guarded_depth40": {
+              "wins": 41,
+              "downs": 8,
+              "mean_loss_pct": 44.68,
+              "contacts": 171
+            }
+          },
+          "holdout": {
+            "n": 10,
+            "default": {
+              "wins": 10,
+              "downs": 10,
+              "mean_loss_pct": 39.358,
+              "contacts": 39
+            },
+            "spread": {
+              "wins": 10,
+              "downs": 3,
+              "mean_loss_pct": 52.113,
+              "contacts": 66
+            },
+            "guarded": {
+              "wins": 10,
+              "downs": 2,
+              "mean_loss_pct": 49.041,
+              "contacts": 49
+            },
+            "guarded_front4": {
+              "wins": 10,
+              "downs": 1,
+              "mean_loss_pct": 46.511,
+              "contacts": 48
+            },
+            "guarded_depth40": {
+              "wins": 10,
+              "downs": 0,
+              "mean_loss_pct": 42.592,
+              "contacts": 46
+            }
+          },
+          "healthy_guard": {
+            "n": 49,
+            "default": {
+              "wins": 49,
+              "downs": 47,
+              "mean_loss_pct": 44.274,
+              "contacts": 193
+            },
+            "spread": {
+              "wins": 49,
+              "downs": 19,
+              "mean_loss_pct": 53.439,
+              "contacts": 293
+            },
+            "guarded": {
+              "wins": 49,
+              "downs": 12,
+              "mean_loss_pct": 50.466,
+              "contacts": 219
+            },
+            "guarded_front4": {
+              "wins": 49,
+              "downs": 10,
+              "mean_loss_pct": 46.944,
+              "contacts": 214
+            },
+            "guarded_depth40": {
+              "wins": 49,
+              "downs": 8,
+              "mean_loss_pct": 44.616,
+              "contacts": 212
+            }
+          },
+          "layout1_guard": {
+            "n": 21,
+            "default": {
+              "wins": 21,
+              "downs": 19,
+              "mean_loss_pct": 42.507,
+              "contacts": 83
+            },
+            "spread": {
+              "wins": 21,
+              "downs": 9,
+              "mean_loss_pct": 52.709,
+              "contacts": 132
+            },
+            "guarded": {
+              "wins": 21,
+              "downs": 6,
+              "mean_loss_pct": 49.761,
+              "contacts": 93
+            },
+            "guarded_front4": {
+              "wins": 21,
+              "downs": 5,
+              "mean_loss_pct": 46.376,
+              "contacts": 98
+            },
+            "guarded_depth40": {
+              "wins": 21,
+              "downs": 4,
+              "mean_loss_pct": 42.799,
+              "contacts": 88
+            }
+          },
+          "holdout_layout1": {
+            "n": 6,
+            "default": {
+              "wins": 6,
+              "downs": 6,
+              "mean_loss_pct": 38.019,
+              "contacts": 22
+            },
+            "spread": {
+              "wins": 6,
+              "downs": 2,
+              "mean_loss_pct": 50.472,
+              "contacts": 38
+            },
+            "guarded": {
+              "wins": 6,
+              "downs": 1,
+              "mean_loss_pct": 48.476,
+              "contacts": 29
+            },
+            "guarded_front4": {
+              "wins": 6,
+              "downs": 1,
+              "mean_loss_pct": 45.193,
+              "contacts": 28
+            },
+            "guarded_depth40": {
+              "wins": 6,
+              "downs": 0,
+              "mean_loss_pct": 40.717,
+              "contacts": 26
+            }
+          },
+          "wounded": {
+            "n": 20,
+            "default": {
+              "wins": 20,
+              "downs": 19,
+              "mean_loss_pct": 42.782,
+              "contacts": 66
+            },
+            "spread": {
+              "wins": 20,
+              "downs": 9,
+              "mean_loss_pct": 51.469,
+              "contacts": 117
+            },
+            "guarded": {
+              "wins": 20,
+              "downs": 2,
+              "mean_loss_pct": 50.244,
+              "contacts": 88
+            },
+            "guarded_front4": {
+              "wins": 20,
+              "downs": 1,
+              "mean_loss_pct": 48.223,
+              "contacts": 90
+            },
+            "guarded_depth40": {
+              "wins": 20,
+              "downs": 0,
+              "mean_loss_pct": 42.919,
+              "contacts": 79
+            }
+          }
+        },
+        "errors": [
+          {
+            "case": "knight-29211-recruit-7",
+            "group": "review",
+            "reason": "/tmp/16130643633/review/routes/holdout/knight-29211-recruit-7-guarded_front4.log: unexpected error: ['ERROR: Resource file not found:  (expected type: unknown)', 'ERROR: Resource file not found:  (expected type: unknown)']"
+          }
+        ],
+        "risks": [
+          {
+            "case": "knight-29402-recruit-7",
+            "baseline": "default",
+            "new_downs": [
+              "knight"
+            ],
+            "win": true
+          },
+          {
+            "case": "knight-29419-recruit-6",
+            "baseline": "default",
+            "new_downs": [
+              "knight"
+            ],
+            "win": true
+          },
+          {
+            "case": "knight-29424-recruit-7",
+            "baseline": "default",
+            "new_downs": [
+              "knight"
+            ],
+            "win": true
+          },
+          {
+            "case": "knight-29433-recruit-6",
+            "baseline": "default",
+            "new_downs": [
+              "knight"
+            ],
+            "win": true
+          },
+          {
+            "case": "knight-29507-recruit-6",
+            "baseline": "default",
+            "new_downs": [
+              "knight"
+            ],
+            "win": true
+          },
+          {
+            "case": "knight-29531-recruit-6",
+            "baseline": "default",
+            "new_downs": [
+              "knight"
+            ],
+            "win": true
+          },
+          {
+            "case": "knight-29555-recruit-6",
+            "baseline": "default",
+            "new_downs": [
+              "knight"
+            ],
+            "win": true
+          },
+          {
+            "case": "knight-29559-recruit-6",
+            "baseline": "default",
+            "new_downs": [
+              "knight"
+            ],
+            "win": true
+          }
+        ],
+        "coverage_errors": [],
+        "checks": 55275,
+        "nonfatal_regressions": [
+          {
+            "case": "knight-29201-recruit-6",
+            "baseline": "default",
+            "delta_pp": 14.071
+          },
+          {
+            "case": "knight-29207-recruit-7",
+            "baseline": "spread",
+            "delta_pp": 6.136
+          },
+          {
+            "case": "knight-29207-recruit-7",
+            "baseline": "guarded_front4",
+            "delta_pp": 6.136
+          },
+          {
+            "case": "knight-29210-baseline-6",
+            "baseline": "default",
+            "delta_pp": 7.793
+          },
+          {
+            "case": "knight-29210-baseline-6",
+            "baseline": "spread",
+            "delta_pp": 7.793
+          },
+          {
+            "case": "knight-29210-baseline-6",
+            "baseline": "guarded_front4",
+            "delta_pp": 7.793
+          },
+          {
+            "case": "knight-29212-baseline-7",
+            "baseline": "default",
+            "delta_pp": 7.633
+          },
+          {
+            "case": "mage-29228-baseline-7",
+            "baseline": "guarded_front4",
+            "delta_pp": 25.112
+          },
+          {
+            "case": "mage-29236-baseline-7",
+            "baseline": "spread",
+            "delta_pp": 20.448
+          },
+          {
+            "case": "knight-29433-recruit-6",
+            "baseline": "default",
+            "delta_pp": 13.495
+          },
+          {
+            "case": "knight-29522-recruit-7",
+            "baseline": "default",
+            "delta_pp": 13.478
+          },
+          {
+            "case": "knight-29531-recruit-6",
+            "baseline": "default",
+            "delta_pp": 7.973
+          },
+          {
+            "case": "knight-29532-recruit-7",
+            "baseline": "guarded",
+            "delta_pp": 5.869
+          },
+          {
+            "case": "knight-29536-recruit-7",
+            "baseline": "default",
+            "delta_pp": 14.539
+          },
+          {
+            "case": "knight-29550-recruit-7",
+            "baseline": "default",
+            "delta_pp": 10.573
+          },
+          {
+            "case": "knight-29555-recruit-6",
+            "baseline": "guarded_front4",
+            "delta_pp": 6.034
+          },
+          {
+            "case": "knight-29559-recruit-6",
+            "baseline": "guarded_front4",
+            "delta_pp": 14.854
+          },
+          {
+            "case": "knight-29602-recruit-7",
+            "baseline": "default",
+            "delta_pp": 14.061
+          },
+          {
+            "case": "knight-29626-recruit-7",
+            "baseline": "default",
+            "delta_pp": 10.845
+          },
+          {
+            "case": "knight-29642-recruit-7",
+            "baseline": "default",
+            "delta_pp": 7.105
+          },
+          {
+            "case": "knight-29645-recruit-6",
+            "baseline": "default",
+            "delta_pp": 9.432
+          },
+          {
+            "case": "knight-29652-recruit-7",
+            "baseline": "default",
+            "delta_pp": 6.078
+          }
+        ],
+        "matched": 51
+      }
+    }
+  },
+  "native_preparation": [
+    {
+      "case": "knight-29502-recruit-7",
+      "input": {
+        "alt": [
+          500.0,
+          327.0
+        ],
+        "checks": 36,
+        "drag": true,
+        "kind": "preparation_input",
+        "origin": [
+          512.0,
+          327.0
+        ],
+        "presses": 3,
+        "role": "knight"
+      },
+      "captures": [
+        "01_preparation"
+      ],
+      "frame_sha256": "7f81171c6a4ed3d21f1fb5459a9e0a45908a30d9f3730cc6bf7c2f4b07bd0a83"
+    },
+    {
+      "case": "knight-29511-recruit-6",
+      "input": {
+        "alt": [
+          500.0,
+          405.0
+        ],
+        "checks": 36,
+        "drag": true,
+        "kind": "preparation_input",
+        "origin": [
+          512.0,
+          405.0
+        ],
+        "presses": 3,
+        "role": "knight"
+      },
+      "captures": [
+        "01_preparation"
+      ],
+      "frame_sha256": "b95f01d82809c8392f0428297eb53783c401aa0d4e879d99fc597597a6d22dd2"
+    },
+    {
+      "case": "knight-29525-recruit-6",
+      "input": {
+        "alt": [
+          500.0,
+          405.0
+        ],
+        "checks": 36,
+        "drag": true,
+        "kind": "preparation_input",
+        "origin": [
+          512.0,
+          405.0
+        ],
+        "presses": 3,
+        "role": "knight"
+      },
+      "captures": [
+        "01_preparation"
+      ],
+      "frame_sha256": "0ea7c8520f35910d37632a76c37b2247d2a0944259bbfa78c62e71df072b0e7d"
+    }
+  ],
+  "retry_29211": [
+    {
+      "mode": "probe",
+      "source_sha256": "005fb9c157e29acd616941ffc0ac2dbb6d847ae83aabe210f47ac287c5a455d3",
+      "retry_sha256": "7f7f5fbc3c27198b84751920a8d1be48b5902fe7e63f63002d485419fb47548b",
+      "marker_equality": {
+        "BATTERY_PROBE": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_TRIAL": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "source_count": 23,
+          "retry_count": 23,
+          "equal": true
+        },
+        "BATTERY_REPLAY_PRE": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_PREP": {
+          "source_count": 0,
+          "retry_count": 0,
+          "equal": true
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "source_count": 0,
+          "retry_count": 0,
+          "equal": true
+        },
+        "BATTERY_TABLE_RESUME": {
+          "source_count": 0,
+          "retry_count": 0,
+          "equal": true
+        }
+      },
+      "retry_unexpected_errors": []
+    },
+    {
+      "mode": "default",
+      "source_sha256": "063c459781131a3f84c4f2c2e121f2eb00e297145045329d00c83ab498b1e8d8",
+      "retry_sha256": "a00956f8742bbe990a72cf9d52a5de0065cfd61751dc28415e223f027103381c",
+      "marker_equality": {
+        "BATTERY_PROBE": {
+          "source_count": 0,
+          "retry_count": 0,
+          "equal": true
+        },
+        "BATTERY_TRIAL": {
+          "source_count": 10,
+          "retry_count": 10,
+          "equal": true
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "source_count": 52,
+          "retry_count": 52,
+          "equal": true
+        },
+        "BATTERY_REPLAY_PRE": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_PREP": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_TABLE_RESUME": {
+          "source_count": 0,
+          "retry_count": 0,
+          "equal": true
+        }
+      },
+      "retry_unexpected_errors": []
+    },
+    {
+      "mode": "spread",
+      "source_sha256": "ce4252a340f3dc4502f7146eb1c63988b23d8a4779e701c62756addfd1de636d",
+      "retry_sha256": "33fd49c01bc5a137947f491fbaf2ce8be12f02b8c852e9bd44e5eebdad3dd0e6",
+      "marker_equality": {
+        "BATTERY_PROBE": {
+          "source_count": 0,
+          "retry_count": 0,
+          "equal": true
+        },
+        "BATTERY_TRIAL": {
+          "source_count": 10,
+          "retry_count": 10,
+          "equal": false
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "source_count": 52,
+          "retry_count": 52,
+          "equal": true
+        },
+        "BATTERY_REPLAY_PRE": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_PREP": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_TABLE_RESUME": {
+          "source_count": 0,
+          "retry_count": 0,
+          "equal": true
+        }
+      },
+      "trial_phase_differences": [
+        {
+          "kind": "resume_leave",
+          "source": "major_upgrade",
+          "retry": ""
+        }
+      ],
+      "trial_equal_except_phase": true,
+      "retry_unexpected_errors": []
+    },
+    {
+      "mode": "guarded",
+      "source_sha256": "90719fd5286a233031753d7d561e8824efc74ce3fedd8f7b277a65a7799fdeae",
+      "retry_sha256": "7c4fd5d635ebb4fc346e1ff59cd8e1237d8574186211942087fb5cf215818dd0",
+      "marker_equality": {
+        "BATTERY_PROBE": {
+          "source_count": 0,
+          "retry_count": 0,
+          "equal": true
+        },
+        "BATTERY_TRIAL": {
+          "source_count": 10,
+          "retry_count": 10,
+          "equal": true
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "source_count": 52,
+          "retry_count": 52,
+          "equal": true
+        },
+        "BATTERY_REPLAY_PRE": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_PREP": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_TABLE_RESUME": {
+          "source_count": 0,
+          "retry_count": 0,
+          "equal": true
+        }
+      },
+      "retry_unexpected_errors": []
+    },
+    {
+      "mode": "guarded-resumed",
+      "source_sha256": "6db3ac926c6d37f845dbee56a47ac25bbd758117ea11ff8c8b6328d203c4130c",
+      "retry_sha256": "e445374d57bba8f4eb463aa8ecb6f9f55262938b24efc72edeb93b0efd1d782d",
+      "marker_equality": {
+        "BATTERY_PROBE": {
+          "source_count": 0,
+          "retry_count": 0,
+          "equal": true
+        },
+        "BATTERY_TRIAL": {
+          "source_count": 10,
+          "retry_count": 10,
+          "equal": true
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "source_count": 52,
+          "retry_count": 52,
+          "equal": true
+        },
+        "BATTERY_REPLAY_PRE": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_PREP": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_TABLE_RESUME": {
+          "source_count": 2,
+          "retry_count": 2,
+          "equal": true
+        }
+      },
+      "retry_unexpected_errors": []
+    },
+    {
+      "mode": "guarded_front4",
+      "source_sha256": "6cd6766f7a08e9e89e4ab4db8dfb671c952ad0d7e4a26775b6570eed34cfdec3",
+      "retry_sha256": "c9461e45955960ec4db8839a5ffd077378aed865324ee0fab3dedf6859974768",
+      "marker_equality": {
+        "BATTERY_PROBE": {
+          "source_count": 0,
+          "retry_count": 0,
+          "equal": true
+        },
+        "BATTERY_TRIAL": {
+          "source_count": 10,
+          "retry_count": 10,
+          "equal": false
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "source_count": 52,
+          "retry_count": 52,
+          "equal": true
+        },
+        "BATTERY_REPLAY_PRE": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_PREP": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_TABLE_RESUME": {
+          "source_count": 0,
+          "retry_count": 0,
+          "equal": true
+        }
+      },
+      "trial_phase_differences": [
+        {
+          "kind": "resume_leave",
+          "source": "major_upgrade",
+          "retry": ""
+        }
+      ],
+      "trial_equal_except_phase": true,
+      "retry_unexpected_errors": []
+    },
+    {
+      "mode": "guarded_front4-resumed",
+      "source_sha256": "5072b478e640d0f42508ce7cf60db1e126daf92f0b838fa6a12fd02d8a46d4de",
+      "retry_sha256": "6374f6e6567bb22f9918dd13ac9b47c7daa16d2ed89be8ec2cc4c4e550507632",
+      "marker_equality": {
+        "BATTERY_PROBE": {
+          "source_count": 0,
+          "retry_count": 0,
+          "equal": true
+        },
+        "BATTERY_TRIAL": {
+          "source_count": 10,
+          "retry_count": 10,
+          "equal": true
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "source_count": 52,
+          "retry_count": 52,
+          "equal": true
+        },
+        "BATTERY_REPLAY_PRE": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_PREP": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_TABLE_RESUME": {
+          "source_count": 2,
+          "retry_count": 2,
+          "equal": true
+        }
+      },
+      "retry_unexpected_errors": []
+    },
+    {
+      "mode": "guarded_depth40",
+      "source_sha256": "56ca791bea6bb753429f0c2239b1fde5acd8ab0884420d097db638ab4a458d24",
+      "retry_sha256": "7a85f0ef622a9c78766a13f9a6b04fe348bc6ed3fff38aafddfa85f738ef398a",
+      "marker_equality": {
+        "BATTERY_PROBE": {
+          "source_count": 0,
+          "retry_count": 0,
+          "equal": true
+        },
+        "BATTERY_TRIAL": {
+          "source_count": 10,
+          "retry_count": 10,
+          "equal": true
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "source_count": 52,
+          "retry_count": 52,
+          "equal": true
+        },
+        "BATTERY_REPLAY_PRE": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_PREP": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_TABLE_RESUME": {
+          "source_count": 0,
+          "retry_count": 0,
+          "equal": true
+        }
+      },
+      "retry_unexpected_errors": []
+    },
+    {
+      "mode": "guarded_depth40-resumed",
+      "source_sha256": "713d6a12841e389be9dc5237c95b38f58bd23c23de176f21c9fdd7098fade439",
+      "retry_sha256": "23dfbf376aa6f6faaf4b4ee3477743fdc8d757f166774cec4b28b315c1e4229c",
+      "marker_equality": {
+        "BATTERY_PROBE": {
+          "source_count": 0,
+          "retry_count": 0,
+          "equal": true
+        },
+        "BATTERY_TRIAL": {
+          "source_count": 10,
+          "retry_count": 10,
+          "equal": false
+        },
+        "BATTERY_RNG_RECEIPT": {
+          "source_count": 52,
+          "retry_count": 52,
+          "equal": true
+        },
+        "BATTERY_REPLAY_PRE": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_PREP": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_PREP_JOURNAL": {
+          "source_count": 1,
+          "retry_count": 1,
+          "equal": true
+        },
+        "BATTERY_TABLE_RESUME": {
+          "source_count": 2,
+          "retry_count": 2,
+          "equal": true
+        }
+      },
+      "trial_phase_differences": [
+        {
+          "kind": "resume_leave",
+          "source": "",
+          "retry": "major_upgrade"
+        }
+      ],
+      "trial_equal_except_phase": true,
+      "retry_unexpected_errors": []
+    }
+  ]
+}

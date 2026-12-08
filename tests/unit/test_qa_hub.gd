@@ -84,6 +84,75 @@ func test_complete_catalog_search_archive_and_current_travel() -> void:
 	assert_gt(hub.get_visible_entries().size(),50)
 	await get_tree().process_frame
 
+func test_exact_qa_route_id_search_selects_only_the_requested_battery() -> void:
+	var hub:=HUB.instantiate()
+	add_child_autofree(hub)
+	await hub.initialized
+	await get_tree().process_frame
+	hub._open_act("АКТ I")
+	hub._show_group("БОЙ")
+	var search: LineEdit=hub.get_node("Search")
+	for id: String in ["diversity66:battery_damage_135", "DIVERSITY66:BATTERY_DAMAGE_115", "diversity63:battery_original_b"]:
+		search.text=id
+		search.text_changed.emit(id)
+		var rows: Array=hub.get_visible_entries()
+		assert_eq(rows.size(),1,id)
+		if rows.size()==1:
+			assert_eq(rows[0].id,id.to_lower())
+			assert_eq(hub.session.hub_selected,id.to_lower())
+			assert_true(hub._detail_path.text.begins_with(id.to_lower()+"\n"))
+		assert_false(hub.get_node("DetailPanel/LaunchButton").disabled,id)
+	search.text="Последняя батарея"
+	search.text_changed.emit(search.text)
+	assert_true(hub.get_visible_entries().any(func(row: Dictionary): return row.id=="diversity66:battery_damage_135"))
+	search.text="diversity66"
+	search.text_changed.emit(search.text)
+	assert_eq(hub.get_visible_entries().size(),2)
+	await get_tree().process_frame
+
+
+func test_battery_canonical_candidate_preserves_mechanics_and_stays_outside_live_deck() -> void:
+	var card:=RunState.get_card("last_battery")
+	assert_eq(card.card_id,"last_battery")
+	assert_eq(card.tier,1)
+	assert_eq(card.art_path,"res://assets/pixel/card_unification_v1/qa_battery/last_battery_candidate.webp")
+	var art := preload("res://scripts/ui/card_art_catalog.gd").get_run_card_texture("last_battery")
+	assert_not_null(art)
+	if art!=null:
+		assert_eq(art.resource_path,card.art_path)
+		assert_eq(art.get_size(),Vector2(448,274))
+	assert_false("last_battery" in RunState.ACT1_CARD_IDS)
+	var encounter:=load(card.target_path) as EncounterData
+	var baseline:=load("res://resources/encounters/qa_combat_diversity/last_battery.tres") as EncounterData
+	assert_eq(encounter.encounter_id,"last_battery")
+	for prop: String in ["arena_id","enemy_positions","alternate_enemy_positions","planning_hint","planning_hint_detail"]:
+		assert_eq(encounter.get(prop),baseline.get(prop),prop)
+	for i in range(3):
+		var actual:=load(encounter.enemy_unit_paths[i]) as UnitData
+		var expected:=load(baseline.enemy_unit_paths[i]) as UnitData
+		assert_ne(actual.resource_path,expected.resource_path)
+		for prop: Dictionary in expected.get_property_list():
+			if (prop.usage & PROPERTY_USAGE_SCRIPT_VARIABLE)!=0 and prop.name!="unit_name":
+				assert_eq(actual.get(prop.name),expected.get(prop.name),prop.name)
+	var hub:=HUB.instantiate()
+	add_child_autofree(hub)
+	await hub.initialized
+	await get_tree().process_frame
+	var route: Dictionary={}
+	for row: Dictionary in hub.get_entries():
+		if row.id=="card:last_battery":route=row
+	assert_false(route.is_empty())
+	if not route.is_empty():
+		route.variant=1
+		assert_true(hub.session.prepare(route,{"roles":["knight","mage"],"gold":200}))
+		assert_eq(RunState.cards_resolved,5)
+		assert_eq(RunState.active_card_id,"last_battery")
+		assert_eq(RunState.combat_formation_by_card["last_battery"],1)
+		assert_true(SceneTransition.last_battery_active())
+		assert_false(RunState.remaining_card_ids.has("last_battery"))
+		assert_eq(SAVE.shared.read_slot(RunState).state.current_offer_ids,["last_battery","firing_square"])
+
+
 func test_session_isolates_save_memory_and_restores_original_state_and_services() -> void:
 	var previous_save: RefCounted=SAVE.shared
 	var previous_memory: RefCounted=MEMORY.shared

@@ -1,0 +1,51 @@
+name: Last Battery canonical staging routes (not live deck)
+"on":
+  workflow_dispatch:
+  push:
+    branches: [art/battery-role-concepts]
+    paths:
+      - '.github/workflows/battery-registered-stage.yml'
+      - 'scripts/dev/battery_registered_smoke.gd'
+      - 'resources/cards/last_battery.tres'
+      - 'resources/encounters/last_battery.tres'
+      - 'resources/units/battery_*.tres'
+      - 'scenes/battle/last_battery/**'
+      - 'scripts/dev/combat_diversity_battery_*'
+permissions:
+  contents: read
+env:
+  GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and run real staged routes
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery610"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+          failed=0
+          for spec in 'win 0' 'win 3' 'loss 1' 'reject 2'; do
+            read -r mode variant <<< "$spec"
+            home=$(mktemp -d /tmp/misdeal-battery610-XXXXXX)
+            log="$dest/$mode-$variant.log"
+            code=0
+            XDG_DATA_HOME="$home" timeout 180s "$GODOT" --verbose --headless --path . --fixed-fps 60 --script res://scripts/dev/battery_registered_smoke.gd -- "$mode" "$variant" > "$log" 2>&1 || code=$?
+            echo "$code" > "$dest/$mode-$variant.exit"
+            rm -rf "$home"
+            if [[ "$code" != 0 ]] || [[ "$(grep -c '^BATTERY610_REGISTERED_RESULT ' "$log")" != 1 ]] || grep -Eq '^ERROR:|^SCRIPT ERROR:|ObjectDB instances were leaked at exit|resources still in use at exit|Leaked instance:|Resource still in use:' "$log"; then failed=1; fi
+            grep '^BATTERY610_REGISTERED_RESULT ' "$log" || true
+          done
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery610-staging
+          path: ${{ runner.temp }}/battery610
+          retention-days: 14

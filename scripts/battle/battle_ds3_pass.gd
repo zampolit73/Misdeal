@@ -14,7 +14,14 @@ const ENGRAVED_FRAME := preload("res://scripts/ui/battle_engraved_frame.gd")
 const PAINTED_ART := preload("res://scripts/ui/battle_reference_fragments.gd")
 const D303_APPROVED := preload("res://scripts/ui/battle_approved_modules.gd")
 const ORNAMENT_DIR := "res://assets/pixel/ui/squad_dossier_d287/"
-const GOTHIC_ART_DIR := "res://assets/pixel/ui/battle_ds3_d298/"
+# Retain the exact imported SVG resources across Battle scene lifetimes.
+# Repeated load/free of a plate on fast headless campaigns can race dummy
+# renderer initialization (uninitialized RID); these are the same source art.
+const GOTHIC_ART := {
+	"battle_command_plate.svg": preload("res://assets/pixel/ui/battle_ds3_d298/battle_command_plate.svg"),
+	"battle_fight_plate.svg": preload("res://assets/pixel/ui/battle_ds3_d298/battle_fight_plate.svg"),
+	"battle_filigree.svg": preload("res://assets/pixel/ui/battle_ds3_d298/battle_filigree.svg"),
+}
 const WIZARD_PLAQUE := "res://assets/pixel/ui/battle_ds3_d311/wizard_variant3_game.webp"
 
 const BRONZE := Color("#a66636")
@@ -306,8 +313,7 @@ static func _install_wizard_plaque(scene: Control) -> void:
 static func _wizard_text(panel: Panel, node_name: String, font_size: int, tint: Color, italic: bool) -> Label:
 	var field := Label.new()
 	field.name = node_name
-	var font := RIBBON_SKIN.serif()
-	font.font_italic = italic
+	var font := RIBBON_SKIN.serif(false, italic)
 	field.add_theme_font_override("font", font)
 	field.add_theme_font_size_override("font_size", font_size)
 	field.add_theme_color_override("font_color", tint)
@@ -538,7 +544,7 @@ static func _svg_decor(parent: Control, name: String, asset_name: String, at: Ve
 	art.stretch_mode = TextureRect.STRETCH_SCALE
 	art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	art.modulate = tint
-	art.texture = load(GOTHIC_ART_DIR + asset_name) as Texture2D
+	art.texture = GOTHIC_ART.get(asset_name) as Texture2D
 	if art.texture == null:
 		push_error("D298 missing battle Gothic source: " + asset_name)
 	parent.add_child(art)

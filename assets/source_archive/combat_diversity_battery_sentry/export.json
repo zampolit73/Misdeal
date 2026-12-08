@@ -1,0 +1,839 @@
+{
+  "layout_sha256": "ad195c1a3e6e6ae15bd500f5b9d2518e6413355d4a695c4845bce08f97c8a2f0",
+  "sources": {
+    "master": {
+      "file": "sentry_a_master.webp",
+      "size": [
+        1374,
+        1145
+      ],
+      "sha256": "aa8b72ac4b508bde8cd5d316aad5123ff4a7533b039118423cce04b55b86dd56",
+      "common_scale": 0.32599118942731276,
+      "material_total": 347507,
+      "selected_material": 347507,
+      "unselected_material": 0
+    }
+  },
+  "export_size": [
+    960,
+    520
+  ],
+  "export_sha256": "54d14445584aa326bd656272d41f686cd1d93819d7b793affe4899e2994a0286",
+  "cell_size": [
+    160,
+    104
+  ],
+  "sole_y": 100,
+  "binary_alpha_threshold": 128,
+  "distinct": 25,
+  "empty": 5,
+  "source_material_pixels_accounted_for": {
+    "idle": 61170,
+    "walk": 75364,
+    "attack": 91815,
+    "hit": 43949,
+    "death": 75209
+  },
+  "cells": [
+    {
+      "state": "idle",
+      "cel": 0,
+      "source": "master",
+      "source_crop": [
+        0,
+        0,
+        229,
+        244
+      ],
+      "source_alpha_bounds": [
+        64,
+        16,
+        191,
+        238
+      ],
+      "packed_alpha_bounds": [
+        62,
+        29,
+        103,
+        101
+      ],
+      "sha256_rgba": "e1026bde753125425177f7f3231f6a62f36aefd68be94f5d2890e036802063da",
+      "scaled_size": [
+        41,
+        72
+      ],
+      "paste_xy": [
+        62,
+        29
+      ]
+    },
+    {
+      "state": "idle",
+      "cel": 1,
+      "source": "master",
+      "source_crop": [
+        229,
+        0,
+        458,
+        244
+      ],
+      "source_alpha_bounds": [
+        61,
+        18,
+        189,
+        238
+      ],
+      "packed_alpha_bounds": [
+        61,
+        29,
+        103,
+        101
+      ],
+      "sha256_rgba": "dd925ecd2a08f5fffa379fa440e0c880fd9430579d348fe9f31244f6d719486c",
+      "scaled_size": [
+        42,
+        72
+      ],
+      "paste_xy": [
+        61,
+        29
+      ]
+    },
+    {
+      "state": "idle",
+      "cel": 2,
+      "source": "master",
+      "source_crop": [
+        458,
+        0,
+        687,
+        244
+      ],
+      "source_alpha_bounds": [
+        60,
+        11,
+        186,
+        238
+      ],
+      "packed_alpha_bounds": [
+        60,
+        27,
+        101,
+        101
+      ],
+      "sha256_rgba": "24cdc6d899e4c852263d6f3c687adabc8d6737304e3acf25a644daa0bbe1ed69",
+      "scaled_size": [
+        41,
+        74
+      ],
+      "paste_xy": [
+        60,
+        27
+      ]
+    },
+    {
+      "state": "idle",
+      "cel": 3,
+      "source": "master",
+      "source_crop": [
+        687,
+        0,
+        916,
+        244
+      ],
+      "source_alpha_bounds": [
+        55,
+        22,
+        185,
+        238
+      ],
+      "packed_alpha_bounds": [
+        58,
+        31,
+        100,
+        101
+      ],
+      "sha256_rgba": "84defdb6ee107cf697adb96a97028ea76e57d974ccbd06c75496bb6d7afb62ea",
+      "scaled_size": [
+        42,
+        70
+      ],
+      "paste_xy": [
+        58,
+        31
+      ]
+    },
+    {
+      "state": "walk",
+      "cel": 0,
+      "source": "master",
+      "source_crop": [
+        0,
+        244,
+        229,
+        473
+      ],
+      "source_alpha_bounds": [
+        46,
+        10,
+        188,
+        223
+      ],
+      "packed_alpha_bounds": [
+        57,
+        32,
+        103,
+        101
+      ],
+      "sha256_rgba": "6f7104c6fd37bab24c47a17fec42ee5b028780d859e98ab603cc85782aaf1108",
+      "scaled_size": [
+        46,
+        69
+      ],
+      "paste_xy": [
+        57,
+        32
+      ]
+    },
+    {
+      "state": "walk",
+      "cel": 1,
+      "source": "master",
+      "source_crop": [
+        229,
+        244,
+        458,
+        473
+      ],
+      "source_alpha_bounds": [
+        61,
+        11,
+        176,
+        220
+      ],
+      "packed_alpha_bounds": [
+        68,
+        33,
+        105,
+        101
+      ],
+      "sha256_rgba": "bcc88e38909b6039dc7b1d264615ca1b887062b744fc893e2050f9a6fb2bf468",
+      "scaled_size": [
+        37,
+        68
+      ],
+      "paste_xy": [
+        68,
+        33
+      ]
+    },
+    {
+      "state": "walk",
+      "cel": 2,
+      "source": "master",
+      "source_crop": [
+        458,
+        244,
+        687,
+        473
+      ],
+      "source_alpha_bounds": [
+        61,
+        6,
+        180,
+        220
+      ],
+      "packed_alpha_bounds": [
+        65,
+        31,
+        104,
+        101
+      ],
+      "sha256_rgba": "4965e04c3ce5c539a80f1488ffea5ae63dfc4096c9c786c44101fd50295d0d01",
+      "scaled_size": [
+        39,
+        70
+      ],
+      "paste_xy": [
+        65,
+        31
+      ]
+    },
+    {
+      "state": "walk",
+      "cel": 3,
+      "source": "master",
+      "source_crop": [
+        687,
+        244,
+        916,
+        473
+      ],
+      "source_alpha_bounds": [
+        54,
+        11,
+        180,
+        220
+      ],
+      "packed_alpha_bounds": [
+        65,
+        33,
+        106,
+        101
+      ],
+      "sha256_rgba": "22b82eba83ff90ae69c9c3b84316e91b20a28adc90e5cc988a85d22521660cb2",
+      "scaled_size": [
+        41,
+        68
+      ],
+      "paste_xy": [
+        65,
+        33
+      ]
+    },
+    {
+      "state": "walk",
+      "cel": 4,
+      "source": "master",
+      "source_crop": [
+        916,
+        244,
+        1145,
+        473
+      ],
+      "source_alpha_bounds": [
+        55,
+        11,
+        178,
+        221
+      ],
+      "packed_alpha_bounds": [
+        60,
+        33,
+        100,
+        101
+      ],
+      "sha256_rgba": "dabd0a28d50d924d824a677e4b57c3d59a6cc6d30d8f346b264ea276c48888fc",
+      "scaled_size": [
+        40,
+        68
+      ],
+      "paste_xy": [
+        60,
+        33
+      ]
+    },
+    {
+      "state": "walk",
+      "cel": 5,
+      "source": "master",
+      "source_crop": [
+        1145,
+        244,
+        1374,
+        473
+      ],
+      "source_alpha_bounds": [
+        61,
+        9,
+        176,
+        221
+      ],
+      "packed_alpha_bounds": [
+        66,
+        32,
+        103,
+        101
+      ],
+      "sha256_rgba": "2b3c9cab1ae0dd502a8f3702a70242875bfd45bddb992c9d8bd69b5a903fcd64",
+      "scaled_size": [
+        37,
+        69
+      ],
+      "paste_xy": [
+        66,
+        32
+      ]
+    },
+    {
+      "state": "attack",
+      "cel": 0,
+      "source": "master",
+      "source_crop": [
+        0,
+        473,
+        229,
+        706
+      ],
+      "source_alpha_bounds": [
+        60,
+        12,
+        192,
+        222
+      ],
+      "packed_alpha_bounds": [
+        61,
+        33,
+        104,
+        101
+      ],
+      "sha256_rgba": "0829f3246b89092e14ecf972af70e89c6fa42c061f7f7374eadc217c2ff5a654",
+      "scaled_size": [
+        43,
+        68
+      ],
+      "paste_xy": [
+        61,
+        33
+      ]
+    },
+    {
+      "state": "attack",
+      "cel": 1,
+      "source": "master",
+      "source_crop": [
+        229,
+        473,
+        458,
+        706
+      ],
+      "source_alpha_bounds": [
+        43,
+        15,
+        188,
+        223
+      ],
+      "packed_alpha_bounds": [
+        54,
+        33,
+        101,
+        101
+      ],
+      "sha256_rgba": "bc6e1a1c0fd2d05799b44bde18bbca3d062123a287c3a51a9c2287934f9da09f",
+      "scaled_size": [
+        47,
+        68
+      ],
+      "paste_xy": [
+        54,
+        33
+      ]
+    },
+    {
+      "state": "attack",
+      "cel": 2,
+      "source": "master",
+      "source_crop": [
+        458,
+        473,
+        687,
+        706
+      ],
+      "source_alpha_bounds": [
+        49,
+        5,
+        193,
+        224
+      ],
+      "packed_alpha_bounds": [
+        57,
+        30,
+        104,
+        101
+      ],
+      "sha256_rgba": "d749f5c1705a739c18eb7c4a4cbcbc582db786c019152fa6db0a6df67fe39068",
+      "scaled_size": [
+        47,
+        71
+      ],
+      "paste_xy": [
+        57,
+        30
+      ]
+    },
+    {
+      "state": "attack",
+      "cel": 3,
+      "source": "master",
+      "source_crop": [
+        687,
+        473,
+        954,
+        706
+      ],
+      "source_alpha_bounds": [
+        23,
+        19,
+        267,
+        224
+      ],
+      "packed_alpha_bounds": [
+        56,
+        34,
+        136,
+        101
+      ],
+      "sha256_rgba": "c29e0674637eb90d2c8cf1a96fb82207d46a73de8a8efba991642f853040398a",
+      "scaled_size": [
+        80,
+        67
+      ],
+      "paste_xy": [
+        56,
+        34
+      ]
+    },
+    {
+      "state": "attack",
+      "cel": 4,
+      "source": "master",
+      "source_crop": [
+        952,
+        473,
+        1150,
+        706
+      ],
+      "source_alpha_bounds": [
+        0,
+        24,
+        164,
+        224
+      ],
+      "packed_alpha_bounds": [
+        58,
+        36,
+        110,
+        101
+      ],
+      "sha256_rgba": "9d416d8d00693830e1f86b2fd6531aaa6d78ebc1d3d476cfceba4d8bb65e2f48",
+      "scaled_size": [
+        53,
+        65
+      ],
+      "paste_xy": [
+        58,
+        36
+      ]
+    },
+    {
+      "state": "attack",
+      "cel": 5,
+      "source": "master",
+      "source_crop": [
+        1150,
+        473,
+        1374,
+        706
+      ],
+      "source_alpha_bounds": [
+        46,
+        14,
+        181,
+        224
+      ],
+      "packed_alpha_bounds": [
+        59,
+        33,
+        103,
+        101
+      ],
+      "sha256_rgba": "bfa45abf05df60d27fab68151d1ab484eea74f33a1506285098dc82183db0f20",
+      "scaled_size": [
+        44,
+        68
+      ],
+      "paste_xy": [
+        59,
+        33
+      ]
+    },
+    {
+      "state": "hit",
+      "cel": 0,
+      "source": "master",
+      "source_crop": [
+        0,
+        706,
+        229,
+        933
+      ],
+      "source_alpha_bounds": [
+        49,
+        10,
+        187,
+        216
+      ],
+      "packed_alpha_bounds": [
+        55,
+        34,
+        100,
+        101
+      ],
+      "sha256_rgba": "3e339f14b0df5e2905eef9477fc3280a4b69ed86ede9557bdbdaa18ec7335f30",
+      "scaled_size": [
+        45,
+        67
+      ],
+      "paste_xy": [
+        55,
+        34
+      ]
+    },
+    {
+      "state": "hit",
+      "cel": 1,
+      "source": "master",
+      "source_crop": [
+        229,
+        706,
+        458,
+        933
+      ],
+      "source_alpha_bounds": [
+        61,
+        11,
+        187,
+        215
+      ],
+      "packed_alpha_bounds": [
+        59,
+        34,
+        100,
+        101
+      ],
+      "sha256_rgba": "08bf0c17b64487e6c1bed99394dd02b3524832e9616754b20c24b878d3e9553a",
+      "scaled_size": [
+        41,
+        67
+      ],
+      "paste_xy": [
+        59,
+        34
+      ]
+    },
+    {
+      "state": "hit",
+      "cel": 2,
+      "source": "master",
+      "source_crop": [
+        458,
+        706,
+        687,
+        933
+      ],
+      "source_alpha_bounds": [
+        52,
+        33,
+        180,
+        216
+      ],
+      "packed_alpha_bounds": [
+        59,
+        41,
+        101,
+        101
+      ],
+      "sha256_rgba": "76cb7a8d6af94e3ef5ee347b71350678b50746626443fbcb4bff6adc6a0713ac",
+      "scaled_size": [
+        42,
+        60
+      ],
+      "paste_xy": [
+        59,
+        41
+      ]
+    },
+    {
+      "state": "death",
+      "cel": 0,
+      "source": "master",
+      "source_crop": [
+        0,
+        933,
+        229,
+        1145
+      ],
+      "source_alpha_bounds": [
+        45,
+        11,
+        188,
+        206
+      ],
+      "packed_alpha_bounds": [
+        54,
+        37,
+        101,
+        101
+      ],
+      "sha256_rgba": "83f09253d362ce71b1ec0d6d0b5e92be41be23dedb0edcd24f23a9f36784ac29",
+      "scaled_size": [
+        47,
+        64
+      ],
+      "paste_xy": [
+        54,
+        37
+      ]
+    },
+    {
+      "state": "death",
+      "cel": 1,
+      "source": "master",
+      "source_crop": [
+        229,
+        933,
+        447,
+        1145
+      ],
+      "source_alpha_bounds": [
+        58,
+        34,
+        188,
+        204
+      ],
+      "packed_alpha_bounds": [
+        60,
+        46,
+        102,
+        101
+      ],
+      "sha256_rgba": "802f5d224e4ffc6cac4a157536872b149a2d71212850cbb7ceabf95463a1bfd8",
+      "scaled_size": [
+        42,
+        55
+      ],
+      "paste_xy": [
+        60,
+        46
+      ]
+    },
+    {
+      "state": "death",
+      "cel": 2,
+      "source": "master",
+      "source_crop": [
+        447,
+        933,
+        676,
+        1145
+      ],
+      "source_alpha_bounds": [
+        30,
+        58,
+        208,
+        202
+      ],
+      "packed_alpha_bounds": [
+        51,
+        54,
+        109,
+        101
+      ],
+      "sha256_rgba": "0a603aa7665792b0e634b49195a57e900318b4bcd310abe414908b23013a20ad",
+      "scaled_size": [
+        58,
+        47
+      ],
+      "paste_xy": [
+        51,
+        54
+      ]
+    },
+    {
+      "state": "death",
+      "cel": 3,
+      "source": "master",
+      "source_crop": [
+        676,
+        933,
+        898,
+        1145
+      ],
+      "source_alpha_bounds": [
+        20,
+        82,
+        205,
+        201
+      ],
+      "packed_alpha_bounds": [
+        50,
+        62,
+        110,
+        101
+      ],
+      "sha256_rgba": "fcd0d56815ac3f089169e6c325d9e35d1e17cbe062dd1b2a97ae3961bf1ceeb2",
+      "scaled_size": [
+        60,
+        39
+      ],
+      "paste_xy": [
+        50,
+        62
+      ]
+    },
+    {
+      "state": "death",
+      "cel": 4,
+      "source": "master",
+      "source_crop": [
+        898,
+        933,
+        1134,
+        1145
+      ],
+      "source_alpha_bounds": [
+        17,
+        110,
+        222,
+        197
+      ],
+      "packed_alpha_bounds": [
+        48,
+        73,
+        115,
+        101
+      ],
+      "sha256_rgba": "e98191872f2e59c1ccfdefef8d8f958b7195752b692046bf18b677a8cef5ad16",
+      "scaled_size": [
+        67,
+        28
+      ],
+      "paste_xy": [
+        48,
+        73
+      ]
+    },
+    {
+      "state": "death",
+      "cel": 5,
+      "source": "master",
+      "source_crop": [
+        1134,
+        933,
+        1374,
+        1145
+      ],
+      "source_alpha_bounds": [
+        13,
+        131,
+        234,
+        197
+      ],
+      "packed_alpha_bounds": [
+        45,
+        79,
+        117,
+        101
+      ],
+      "sha256_rgba": "fa48c97d6b01fec6c6bee6a2e56659f12eef56360fbb84bcf7ed3579082f4cde",
+      "scaled_size": [
+        72,
+        22
+      ],
+      "paste_xy": [
+        45,
+        79
+      ]
+    }
+  ]
+}

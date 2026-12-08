@@ -1,0 +1,61 @@
+name: Last Battery real tactical counterplay
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, art/battery-role-concepts]
+    paths:
+      - '.github/workflows/battery-tactical.yml'
+      - 'scripts/dev/battery_slot_pressure_audit.gd'
+      - 'scripts/dev/battery_tactical_audit.gd'
+      - 'scripts/dev/armory_slot*.gd'
+      - 'scripts/dev/armory_inherited_pressure_audit.gd'
+      - 'scripts/dev/combat_diversity_battery*.gd'
+      - 'scripts/dev/combat_diversity_armory*.gd'
+      - 'scripts/dev/qa_hub*.gd'
+      - 'scripts/ci/verify_battery_slot_pressure.py'
+      - 'scripts/ci/verify_battery_tactical.py'
+      - 'scripts/ci/verify_kennels_slot_pressure.py'
+      - 'scripts/core/run_state.gd'
+      - 'scripts/battle/**'
+      - 'resources/encounters/**'
+      - 'resources/units/**'
+      - 'resources/artifacts/**'
+      - 'resources/upgrades/**'
+      - 'scenes/battle/battle.tscn'
+      - 'scenes/dev/combat_diversity_battery*.tscn'
+      - 'docs/qa/combat_diversity_47/profiles.json'
+      - 'docs/qa/combat_diversity_64/cases.json'
+permissions:
+  contents: read
+jobs:
+  pressure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery-tactical"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Replay 88 actual prepared battles against frozen Battery B
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery-tactical"
+          XDG_DATA_HOME=$(mktemp -d) timeout 900s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/battery_tactical_audit.gd -- "$dest/cases.json" 2>&1 | tee "$dest/cases.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|BATTERY_SLOT_FAIL|DIVERSITY63_FAIL' "$dest/cases.log"; then exit 1; fi
+          python3 scripts/ci/verify_battery_tactical.py "$dest/cases.json" "$dest/summary.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery-tactical-pressure
+          path: ${{ runner.temp }}/battery-tactical/
+          if-no-files-found: error
+          retention-days: 14

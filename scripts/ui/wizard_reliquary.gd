@@ -182,11 +182,7 @@ func _update_highlight(niche: Button) -> void:
 
 func _item_art(id: String) -> Texture2D:
 	# Trim the atlas cell's transparent margin so the visible object rests on the cushion.
-	var texture := ART.get_reliquary_texture(id)
-	if texture == null:
-		return null
-	var image := texture.get_image()
-	return ImageTexture.create_from_image(image.get_region(image.get_used_rect()))
+	return ART.get_trimmed_reliquary_texture(id)
 
 
 static func rect(coordinates: Array) -> Rect2:

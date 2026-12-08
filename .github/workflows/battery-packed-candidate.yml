@@ -1,0 +1,46 @@
+name: Last Battery internal mounted data ZIP
+on:
+  workflow_dispatch:
+  push:
+    branches: [art/battery-role-concepts]
+    paths:
+      - '.github/workflows/battery-packed-candidate.yml'
+      - 'scripts/ci/run_demo_raw_export.sh'
+      - 'scripts/ci/run_battery_packed.py'
+      - 'scripts/ci/raw_export_*'
+      - 'scripts/ci/verify_battery_loader_candidate.py'
+      - 'scripts/ci/verify_travel_party_assets.py'
+      - 'scripts/ci/travel_probe_diagnostics.py'
+      - 'scripts/dev/battery_registered_smoke.gd'
+      - 'scripts/dev/travel_party_assets_probe.gd'
+      - 'scripts/travel/**'
+      - 'resources/cards/last_battery.tres'
+      - 'resources/encounters/last_battery.tres'
+      - 'resources/units/battery_*.tres'
+      - 'scenes/battle/last_battery/**'
+permissions:
+  contents: read
+jobs:
+  mounted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - run: python3 -m unittest discover -s scripts/ci -p 'test_raw_export.py' -v
+      - name: Pack and compare actual canonical and Travel routes
+        run: bash scripts/ci/run_demo_raw_export.sh "$RUNNER_TEMP/battery-packed" trimmed-travel-02 battery
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery-packed-candidate-evidence
+          path: |
+            ${{ runner.temp }}/battery-packed/**/*.txt
+            ${{ runner.temp }}/battery-packed/**/*.log
+            ${{ runner.temp }}/battery-packed/**/*.json
+            ${{ runner.temp }}/battery-packed/**/*.exit
+          if-no-files-found: error
+          retention-days: 14

@@ -265,6 +265,21 @@ func prepare(entry: Dictionary, options: Dictionary) -> bool:
 		state.boss_defeated=prep=="end_win"
 		state.run_failed=prep=="end_loss"
 		state.run_end_reason="Проверка итогового экрана в QA Hub."
+	if prep in ["battery_registered_table","battery_registered_card"]:
+		# Explicit synthetic checkpoint, not a natural route; never touch player files.
+		var variant:=int(entry.get("variant",0))
+		if variant not in [0,1,2,3] or not OS.is_debug_build(): return false
+		var history := ["lost_purse","bone_patrol","candle_seller","ash_rest","graveyard_ambush","bone_crush"]
+		state.cards_resolved=5+(variant>>1)
+		for previous: String in history.slice(0,state.cards_resolved):
+			state.remaining_card_ids.erase(previous)
+			state.resolved_card_ids.append(previous)
+			state.fate_choice_history.append({"chosen":previous,"rejected":""})
+		state.remaining_card_ids.append("last_battery")
+		state.current_offer_ids.assign(["last_battery","firing_square"])
+		state.combat_formation_by_card["last_battery"]=variant%2
+		if not qa_save.write_slot(state,SAVE.TABLE): return false
+		return state.choose_card("last_battery") if prep=="battery_registered_card" else true
 	if prep=="card":
 		var id: String=entry.card_id
 		var card: Resource=state.get_card(id)

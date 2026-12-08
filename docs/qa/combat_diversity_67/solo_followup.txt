@@ -1,0 +1,4 @@
+knight 29003 baseline assault 6
+knight 29003 baseline assault 7
+ranger 29001 baseline assault 6
+ranger 29001 baseline assault 7

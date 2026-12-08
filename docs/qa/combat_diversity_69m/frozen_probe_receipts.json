@@ -1,0 +1,200 @@
+{
+  "knight-29805-recruit-6": {
+    "BATTERY_COUNTERPART": {
+      "count": 1,
+      "sha256": "c4ffa84e3b62042c5565f3dae9db25a51ced5aaa5060477fffdb8a80d40350d2"
+    },
+    "BATTERY_PROBE": {
+      "count": 1,
+      "sha256": "bcf80cfb765cfc5ec9caa35e6f50acc5ba04eef7cc102c0531ce76fb0fb3fe0e"
+    },
+    "BATTERY_REPLAY_PRE": {
+      "count": 1,
+      "sha256": "a8833858f8fd832d84aae8a59eb90c303006fddc139a3dab2181fc6587ef91cd"
+    },
+    "BATTERY_RNG_RECEIPT": {
+      "count": 23,
+      "sha256": "99250f9c8319b452aa09b92d97e9c85a3544d24c8efe9e7ea58062a1ecb1e8f3"
+    },
+    "BATTERY_TRIAL": {
+      "count": 1,
+      "sha256": "8ab756258309e8aa3728a18a7220a8b1816400ffd31daf5a11cf9c4e6059e6fb"
+    }
+  },
+  "knight-29808-recruit-7": {
+    "BATTERY_COUNTERPART": {
+      "count": 1,
+      "sha256": "7c2fe44f88178400789f22d58d3910d9fc9a88435224bda2a88c33f0cdbd6907"
+    },
+    "BATTERY_PROBE": {
+      "count": 1,
+      "sha256": "1ff4a91993ad12c8c2aa7d040b6488773cf96eeb59a9507590d30546640d82ee"
+    },
+    "BATTERY_REPLAY_PRE": {
+      "count": 1,
+      "sha256": "d712b56caa22d36b3b9084adaae7acfec01490778b7e56ccc29922d49ecddeff"
+    },
+    "BATTERY_RNG_RECEIPT": {
+      "count": 26,
+      "sha256": "73ee68260841900ba6d8c241dc640ffa20265b9b4e4d6a8f18d4f02d4b8528bd"
+    },
+    "BATTERY_TRIAL": {
+      "count": 1,
+      "sha256": "f86305470126a69ac95872e098ca21e4ec5843909710325898bd7b72bc4565a4"
+    }
+  },
+  "knight-29811-recruit-6": {
+    "BATTERY_COUNTERPART": {
+      "count": 1,
+      "sha256": "f6be95da63039ba2d2c46caede14807a304eee7f3e2c732b5e5a0bbbd70a83e6"
+    },
+    "BATTERY_PROBE": {
+      "count": 1,
+      "sha256": "158cdf0b82a7c6f820f7b40d4dae099ecdb1913eaef86d95d4353253a3ed1672"
+    },
+    "BATTERY_REPLAY_PRE": {
+      "count": 1,
+      "sha256": "ad589380f30039afba2e14b27ae091c830dd8cd0f778986222bd3770c061c63d"
+    },
+    "BATTERY_RNG_RECEIPT": {
+      "count": 20,
+      "sha256": "3d117d598dc5593648137885974f0bddf0e914d017a303b0a60eb78932ac0f6d"
+    },
+    "BATTERY_TRIAL": {
+      "count": 1,
+      "sha256": "8b72c226b54561843da2e998dca26cc870ebac5f999ada103994466b6dd6c0ec"
+    }
+  },
+  "knight-29822-recruit-7": {
+    "BATTERY_COUNTERPART": {
+      "count": 1,
+      "sha256": "accd068a75d93f570677f04d8eabb9170ebd6be22161a236af52b42eaa09de27"
+    },
+    "BATTERY_PROBE": {
+      "count": 1,
+      "sha256": "5c2a49a11d91f2d62c602ff39f1e1a8594960f0c462e29001626df707ec9862a"
+    },
+    "BATTERY_REPLAY_PRE": {
+      "count": 1,
+      "sha256": "d315040efb2ff4045d47394f09719f417d8014b387cdc0ec57fbc2d9bc329086"
+    },
+    "BATTERY_RNG_RECEIPT": {
+      "count": 23,
+      "sha256": "7e68ab61e6d7a0fa9d74821d738582b8ab4d5400f9b7f4348407004d469aad41"
+    },
+    "BATTERY_TRIAL": {
+      "count": 1,
+      "sha256": "f1aca02a74ec8270b5f0095b6f66504a491585264c3cf0b60182c14e6ddb28a9"
+    }
+  },
+  "knight-29823-recruit-6": {
+    "BATTERY_COUNTERPART": {
+      "count": 1,
+      "sha256": "627dc9a58db291093719dc0f94e5a5312bd5c060d85b14af633c2643effcaa5d"
+    },
+    "BATTERY_PROBE": {
+      "count": 1,
+      "sha256": "8e9be33de870d458f1aaf64c0fd8e49d80233b48eed8b1783f15facd04a79921"
+    },
+    "BATTERY_REPLAY_PRE": {
+      "count": 1,
+      "sha256": "bb8fd8c67430eeca2d03d223ef12272d5d705e87a4de7fdffad3a38abe66fb78"
+    },
+    "BATTERY_RNG_RECEIPT": {
+      "count": 23,
+      "sha256": "d5ddccf82bb9ebd09b85bd54637f6d371cd04af98e199c3d9b707d440cdc767e"
+    },
+    "BATTERY_TRIAL": {
+      "count": 1,
+      "sha256": "5066ce18ac76a5692459197ad9c073b31a58e0139850d3eac68f3ddbf7d66122"
+    }
+  },
+  "knight-29824-recruit-7": {
+    "BATTERY_COUNTERPART": {
+      "count": 1,
+      "sha256": "479069f59633d033e39a2fb25230dc73f0875591fa9e7a77f9dd4fff8b01f58d"
+    },
+    "BATTERY_PROBE": {
+      "count": 1,
+      "sha256": "ff30eac598d9e3dacc2741506f201ac7ff0b48e9bb9f4c024739acb093e94c6d"
+    },
+    "BATTERY_REPLAY_PRE": {
+      "count": 1,
+      "sha256": "78f18fed544699b0232a41149b1034f68c212797dd0344f2ac904e2de043eace"
+    },
+    "BATTERY_RNG_RECEIPT": {
+      "count": 23,
+      "sha256": "12cf0286d703e364bb89c7bba21eded3fbaea6de75ed5c3c777214d1ee24ed0c"
+    },
+    "BATTERY_TRIAL": {
+      "count": 1,
+      "sha256": "a8d9091746789ca91ea8c0a0e0625d235e06335d9b17d585a81e2d65018d5fe9"
+    }
+  },
+  "knight-29832-recruit-7": {
+    "BATTERY_COUNTERPART": {
+      "count": 1,
+      "sha256": "2caafe5277b9ca70687b3f248eac5660535ba959564f60e690ea66acba2799a1"
+    },
+    "BATTERY_PROBE": {
+      "count": 1,
+      "sha256": "1423da13ddfbb41c7312280273faec8e3376c1eaeeb70ccbd8456c4de3b13dfe"
+    },
+    "BATTERY_REPLAY_PRE": {
+      "count": 1,
+      "sha256": "9ed0b32609971399ccac88906dbfc8d457c299a126e3ae70fd88a1ab55a18901"
+    },
+    "BATTERY_RNG_RECEIPT": {
+      "count": 23,
+      "sha256": "99c16c1c02d979eb39b6452d0189b7df13ee53d352f3157005c61166396b85dc"
+    },
+    "BATTERY_TRIAL": {
+      "count": 1,
+      "sha256": "ac52cf57becfe3921726758bc50a580b87c392027ee7e29115c47f70ca280678"
+    }
+  },
+  "knight-29850-recruit-7": {
+    "BATTERY_COUNTERPART": {
+      "count": 1,
+      "sha256": "f04345bd666294abb66473edafa77e3aed37b649090916e8e7a20a86ccb7cf85"
+    },
+    "BATTERY_PROBE": {
+      "count": 1,
+      "sha256": "5f042206f3744487d5316f6c6d3a643409b68eb4220fffe5b31f99a4870175fc"
+    },
+    "BATTERY_REPLAY_PRE": {
+      "count": 1,
+      "sha256": "94a34cb771040cff9ff2324d3f4a6a4153cd3930d6f246af37edd69cec1bf726"
+    },
+    "BATTERY_RNG_RECEIPT": {
+      "count": 23,
+      "sha256": "8f4360a4518e079c8fc0d0579a9b8c5db76b403b02d3be716804f09f51ff3239"
+    },
+    "BATTERY_TRIAL": {
+      "count": 1,
+      "sha256": "7c7124752f7893223fb8c7c73da0491b685ede91e726006870d6de4f1086c51e"
+    }
+  },
+  "knight-29856-recruit-7": {
+    "BATTERY_COUNTERPART": {
+      "count": 1,
+      "sha256": "b91d28c70801459c1a42edf90ebb7af77da83229581af8c1e04cee286e136aac"
+    },
+    "BATTERY_PROBE": {
+      "count": 1,
+      "sha256": "3e65c144fa0758cebc9d5fbbaa4ec8e58b974daf37cbc681ddf4d449a661b423"
+    },
+    "BATTERY_REPLAY_PRE": {
+      "count": 1,
+      "sha256": "03db95e4d7f4401bd5313c18169324d3f4945dfd8272645743e71188adfecc6f"
+    },
+    "BATTERY_RNG_RECEIPT": {
+      "count": 26,
+      "sha256": "1d8e99ec8df406403898fdc2f5d2a1d423262660caac906ba4874a6c6845c994"
+    },
+    "BATTERY_TRIAL": {
+      "count": 1,
+      "sha256": "9d4b55690ac3db2f7c2617f6396c35219989509ba9ab2384d2764adfedfdb5d0"
+    }
+  }
+}

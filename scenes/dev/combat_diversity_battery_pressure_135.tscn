@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/dev/combat_diversity_battery_original_b.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/dev/combat_diversity_battery_pressure_battle.gd" id="2"]
+
+[node name="CombatDiversityBatteryPressure135" instance=ExtResource("1")]
+script = ExtResource("2")
+bolt_damage_percent = 135

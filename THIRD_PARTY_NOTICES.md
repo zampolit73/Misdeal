@@ -1,3 +1,8 @@
+<!-- combat-diversity-62-battery-sentry-a: original generated candidate with selected concept reference, exact prompt, lossless master and deterministic atlas; assets/source_archive/combat_diversity_battery_sentry/README.md -->
+<!-- combat-diversity-61-battery-operator-a: original generated candidate with selected concept reference, exact prompt, lossless master and deterministic atlas; assets/source_archive/combat_diversity_battery_operator/README.md -->
+
+<!-- combat-diversity-60-battery-role-concepts: original text-only generated concept master and exact prompt; assets/source_archive/combat_diversity_battery_roles/README.md -->
+
 <!-- act2-convoy-road-scale-v2: original Misdeal plate with localized generated road edit; docs/qa/arena_scale_pass/README.md -->
 
 <!-- closing-market-motion-pilot: original shader, no third-party additions; docs/qa/closing_market_motion/README.md -->
@@ -310,3 +315,7 @@ Twelve generated project-origin cutouts in approved C style, lossless WebP 384×
 ## Guard Kennels original handler · Combat Diversity 3.3
 
 `combat-diversity-33-kennels-handler-candidate`: [exact source and export provenance](assets/source_archive/combat_diversity_kennels_handler/README.md). Project-only references, generated B candidate, no commercial rights clearance.
+
+## Last Battery validated atlas metadata · Combat Diversity 6.19
+
+`combat-diversity-619-battery-atlas-receipts`: project-original technical metadata with decoded WebP SHA-256 and 25 nonempty alpha bounds for each already registered A role atlas, no new artwork or external intake. [Exact loader validation](docs/COMBAT_DIVERSITY_6_19.md). Development provenance only; not commercial clearance.

@@ -1,0 +1,373 @@
+{
+  "run": 47988831138,
+  "artifact": 16135579830,
+  "artifact_sha256": "42ccc4311d66dd9dcadae79d753e5f4aaef94bf69531cdcf7b36dbe6660e368a",
+  "revision": "c5886ede28f5d9f3728c8da61303000557ccaa5e",
+  "strict_native": {
+    "evidence": [
+      {
+        "case": "knight-29525-recruit-6",
+        "log_sha256": "630b56d26f30c3109936dc8bede00cdbd51d26da096fe233a13840697ac51077",
+        "checks": 55,
+        "frames": [
+          {
+            "name": "01_preparation",
+            "sha256": "a8dec78dcadb49d2366aec757c00c0c298469021768afecca8ac0e2fcdb125b9"
+          },
+          {
+            "name": "02_warning",
+            "sha256": "05b7aa0b283426269df0f608dc758378dac277b3d4d3e6919ecf62e6c85d9f9c"
+          },
+          {
+            "name": "03_discharge",
+            "sha256": "15f3ae794e463e81447cbe941d9b758d54ccceeae151a3bbdf08f76cc36f3a8f"
+          },
+          {
+            "name": "04_result",
+            "sha256": "617f21ed6dd1fc46fe55eb293534694a625f53d3416d610d80c8b24c1ff7a3b9"
+          },
+          {
+            "name": "05_reward",
+            "sha256": "d797a75837ad53c50bfb67be8fc6f3ac807452aff883502a5a8203f4868c1d48"
+          },
+          {
+            "name": "06_table_after",
+            "sha256": "7d496b07fd3ec73e34149395047b365c28dedbb7cba48cc78d6ae116c9722bbd"
+          }
+        ]
+      }
+    ],
+    "errors": [
+      {
+        "case": "knight-29502-recruit-7",
+        "reason": "/home/runner/work/_temp/battery69g-native/knight-29502-recruit-7/native.log: no terminal run"
+      },
+      {
+        "case": "knight-29511-recruit-6",
+        "reason": "/home/runner/work/_temp/battery69g-native/knight-29511-recruit-6/native.log: no terminal run"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case": "knight-29502-recruit-7",
+      "sha256": "4863742c6147b879a4fab72acf6232e633cef98eebd232d30c3104fe0d2035e8",
+      "frames": [
+        {
+          "name": "01_preparation.png",
+          "sha256": "7f81171c6a4ed3d21f1fb5459a9e0a45908a30d9f3730cc6bf7c2f4b07bd0a83"
+        },
+        {
+          "name": "02_warning.png",
+          "sha256": "60125413b0f05aba1c3ef3d1e72455a35f7945860fc5887b5fc77f55b5977faa"
+        },
+        {
+          "name": "03_discharge.png",
+          "sha256": "95d9b2762565685cece149ab961970506ecee2ac7e2dc9cf5b2a89530e6b2260"
+        },
+        {
+          "name": "04_result.png",
+          "sha256": "16e0b475c7e8410579585e29751b3b434e7a79d0af5d11765a7db0b6e1065e03"
+        },
+        {
+          "name": "05_reward.png",
+          "sha256": "fba15778e1806383168dbac1421a62cbdff23789b92ed987fbc7ea0ca6944368"
+        },
+        {
+          "name": "06_table_after.png",
+          "sha256": "27fd04533304ff34525435374409812db5c770cba4ad1901a3004edcd7cc69de"
+        }
+      ],
+      "button_actions": [
+        "table_resume_click",
+        "battle_start",
+        "battle_continue",
+        "resume_click",
+        "reward"
+      ],
+      "actual_pointer": [
+        {
+          "action": "table_resume_click",
+          "actual": [
+            243.0,
+            394.0
+          ],
+          "point": [
+            243.5,
+            394.5
+          ]
+        },
+        {
+          "action": "battle_start",
+          "actual": [
+            1136.0,
+            579.0
+          ],
+          "point": [
+            1136.0,
+            579.5
+          ]
+        },
+        {
+          "action": "battle_continue",
+          "actual": [
+            790.0,
+            464.0
+          ],
+          "point": [
+            790.0,
+            464.0
+          ]
+        },
+        {
+          "action": "resume_click",
+          "actual": [
+            243.0,
+            394.0
+          ],
+          "point": [
+            243.5,
+            394.5
+          ]
+        },
+        {
+          "action": "reward",
+          "actual": [
+            640.0,
+            637.0
+          ],
+          "point": [
+            640.0,
+            637.0
+          ]
+        }
+      ],
+      "summary": [],
+      "last_control": {
+        "frame": 6322,
+        "kind": "checkpoint",
+        "path": null,
+        "mode": null,
+        "button": null
+      },
+      "errors": []
+    },
+    {
+      "case": "knight-29511-recruit-6",
+      "sha256": "8050897873bb37232cdcffb08665be6538e3c304ab4ef9b8e17b6bd9a7b7b46c",
+      "frames": [
+        {
+          "name": "01_preparation.png",
+          "sha256": "b95f01d82809c8392f0428297eb53783c401aa0d4e879d99fc597597a6d22dd2"
+        },
+        {
+          "name": "02_warning.png",
+          "sha256": "cec1fb7f607c1af2a1d55f0eb1773e72104f48f5c05a4116778b9d30b9f7b50c"
+        },
+        {
+          "name": "03_discharge.png",
+          "sha256": "175a3b7cded1c1b90fa591f58c667b28e48847de137b09c254ecec38e93e4772"
+        },
+        {
+          "name": "04_result.png",
+          "sha256": "b283486296b148bb00726eb5418fb9881a31e7fe75bb00d83d9ea4cb5a8bfd68"
+        },
+        {
+          "name": "05_reward.png",
+          "sha256": "089d781fd21fec0651e93b6d05b494bd710df81a3de93ef3a53d775805367730"
+        }
+      ],
+      "button_actions": [
+        "table_resume_click",
+        "battle_start",
+        "battle_continue",
+        "resume_click"
+      ],
+      "actual_pointer": [
+        {
+          "action": "table_resume_click",
+          "actual": [
+            243.0,
+            394.0
+          ],
+          "point": [
+            243.5,
+            394.5
+          ]
+        },
+        {
+          "action": "battle_start",
+          "actual": [
+            1136.0,
+            579.0
+          ],
+          "point": [
+            1136.0,
+            579.5
+          ]
+        },
+        {
+          "action": "battle_continue",
+          "actual": [
+            790.0,
+            464.0
+          ],
+          "point": [
+            790.0,
+            464.0
+          ]
+        },
+        {
+          "action": "resume_click",
+          "actual": [
+            243.0,
+            394.0
+          ],
+          "point": [
+            243.5,
+            394.5
+          ]
+        }
+      ],
+      "summary": [],
+      "last_control": {
+        "frame": 4404,
+        "kind": "resume_return",
+        "path": null,
+        "mode": null,
+        "button": null
+      },
+      "errors": []
+    },
+    {
+      "case": "knight-29525-recruit-6",
+      "sha256": "630b56d26f30c3109936dc8bede00cdbd51d26da096fe233a13840697ac51077",
+      "frames": [
+        {
+          "name": "01_preparation.png",
+          "sha256": "a8dec78dcadb49d2366aec757c00c0c298469021768afecca8ac0e2fcdb125b9"
+        },
+        {
+          "name": "02_warning.png",
+          "sha256": "05b7aa0b283426269df0f608dc758378dac277b3d4d3e6919ecf62e6c85d9f9c"
+        },
+        {
+          "name": "03_discharge.png",
+          "sha256": "15f3ae794e463e81447cbe941d9b758d54ccceeae151a3bbdf08f76cc36f3a8f"
+        },
+        {
+          "name": "04_result.png",
+          "sha256": "617f21ed6dd1fc46fe55eb293534694a625f53d3416d610d80c8b24c1ff7a3b9"
+        },
+        {
+          "name": "05_reward.png",
+          "sha256": "d797a75837ad53c50bfb67be8fc6f3ac807452aff883502a5a8203f4868c1d48"
+        },
+        {
+          "name": "06_table_after.png",
+          "sha256": "7d496b07fd3ec73e34149395047b365c28dedbb7cba48cc78d6ae116c9722bbd"
+        }
+      ],
+      "button_actions": [
+        "table_resume_click",
+        "battle_start",
+        "battle_continue",
+        "resume_click",
+        "reward"
+      ],
+      "actual_pointer": [
+        {
+          "action": "table_resume_click",
+          "actual": [
+            243.0,
+            394.0
+          ],
+          "point": [
+            243.5,
+            394.5
+          ]
+        },
+        {
+          "action": "battle_start",
+          "actual": [
+            1136.0,
+            579.0
+          ],
+          "point": [
+            1136.0,
+            579.5
+          ]
+        },
+        {
+          "action": "battle_continue",
+          "actual": [
+            790.0,
+            464.0
+          ],
+          "point": [
+            790.0,
+            464.0
+          ]
+        },
+        {
+          "action": "resume_click",
+          "actual": [
+            243.0,
+            394.0
+          ],
+          "point": [
+            243.5,
+            394.5
+          ]
+        },
+        {
+          "action": "reward",
+          "actual": [
+            640.0,
+            637.0
+          ],
+          "point": [
+            640.0,
+            637.0
+          ]
+        }
+      ],
+      "summary": [
+        {
+          "captures": [
+            "01_preparation",
+            "02_warning",
+            "03_discharge",
+            "04_result",
+            "05_reward",
+            "06_table_after"
+          ],
+          "checks": 55,
+          "kind": "summary",
+          "presses": 7,
+          "renderer": "X11"
+        }
+      ],
+      "last_control": {
+        "frame": 8696,
+        "kind": "summary",
+        "path": null,
+        "mode": null,
+        "button": null
+      },
+      "errors": []
+    }
+  ],
+  "decoded_pngs": 17,
+  "diagnosis": {
+    "29511": "Pointer owner repeatedly reset by multiple eligible reward options in the base loop; last real native action Resume Continue, frame 4404, 05_reward captured, no terminal. Code fix tested locally, native not yet proven.",
+    "29502": "Real battle/reward/06_table_after captured; final checkpoint at frame 6322. 600s native wall limit hit in original command window; longer 1200s wall budget preserves full terminal/frame gate. No claim of proven root beyond truncated route.",
+    "29525": "Actual full native route and six PNGs matched strict frozen comparison."
+  },
+  "new_gut": {
+    "tests": 7,
+    "passed": 7,
+    "asserts": 1211,
+    "sha256": "851d9c33053cd55393ce4c6635a674309a20a6d9fd35d3d572853d0d42247443"
+  }
+}

@@ -28,6 +28,7 @@ func _pass_through() -> bool:
 
 func configure_scene(id: String, party: Array, resolved_action: String, has_jack := false) -> bool:
 	available=false
+	_frame_bounds.clear()
 	if resolved_action not in final_actions(id,party): return false
 	if not FileAccess.file_exists(FINAL_PROFILE): return false
 	var data: Variant=JSON.parse_string(FileAccess.get_file_as_string(FINAL_PROFILE))

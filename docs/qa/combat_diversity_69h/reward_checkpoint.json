@@ -1,0 +1,1902 @@
+{
+  "fixture_processes": 60,
+  "fixture_checks": 1610,
+  "verifier_checks": 807,
+  "negative_controls": [
+    {
+      "case": "blank_phase",
+      "rejected": true,
+      "reason": "wrong phase/scene"
+    },
+    {
+      "case": "changed_offer",
+      "rejected": true,
+      "reason": "cached upgrade order differs"
+    },
+    {
+      "case": "altered_cold_rng",
+      "rejected": true,
+      "reason": "exact receipt mismatch: ('options', 'choice')"
+    },
+    {
+      "case": "wrong_battle_phase",
+      "rejected": true,
+      "reason": "actual phase mismatch"
+    },
+    {
+      "case": "changed_natural_hp",
+      "rejected": true,
+      "reason": "HP/gold changed on mount"
+    },
+    {
+      "case": "missing_victory",
+      "rejected": true,
+      "reason": "missing actual reward boundaries"
+    }
+  ],
+  "gut": {
+    "tests": 21,
+    "passed": 21,
+    "assertions": 1417,
+    "sha256": "6d9e2126258abbe3427e2f477adcb7c8373edd5ef4f4ee8f3068def802b5fd5a"
+  },
+  "fixture": [
+    {
+      "mode": "major_upgrade",
+      "route": "direct",
+      "exact": true,
+      "checks": 31,
+      "options": [
+        "knight_iron_oath",
+        "mage_wildfire",
+        "mage_overload"
+      ],
+      "log_sha256": "a808b21a0f9ecd7dfc2b6551aa7741469fd48525e0484a3ef63375bba8cf6ca3",
+      "choice_sha256": "c58f2968641421ff7ec7a5153763e2e71804936ceb88169bbd7e48c7990ce7a1",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "5925830178493400019"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "graveyard_ambush",
+        "bone_shepherd"
+      ],
+      "final_sha256": "66a12cf2da0f8d37555801fa02a23fb6b24b185ab5a8447a3f7af15794473657",
+      "final_rng": {
+        "campaign": "-6117750243495366285",
+        "combat": "198618325479435413",
+        "reward": "5925830178493400019"
+      }
+    },
+    {
+      "mode": "major_upgrade",
+      "route": "immediate",
+      "exact": true,
+      "checks": 40,
+      "options": [
+        "knight_iron_oath",
+        "mage_wildfire",
+        "mage_overload"
+      ],
+      "log_sha256": "0d688dbbb8aca73e95406a562479beac437a7ff354c40ef55ed9c080863a06a8",
+      "choice_sha256": "c58f2968641421ff7ec7a5153763e2e71804936ceb88169bbd7e48c7990ce7a1",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "5925830178493400019"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "graveyard_ambush",
+        "bone_shepherd"
+      ],
+      "final_sha256": "66a12cf2da0f8d37555801fa02a23fb6b24b185ab5a8447a3f7af15794473657",
+      "final_rng": {
+        "campaign": "-6117750243495366285",
+        "combat": "198618325479435413",
+        "reward": "5925830178493400019"
+      }
+    },
+    {
+      "mode": "major_upgrade",
+      "route": "legacy",
+      "exact": true,
+      "checks": 40,
+      "options": [
+        "knight_iron_oath",
+        "mage_wildfire",
+        "mage_overload"
+      ],
+      "log_sha256": "654dfc470d403f72ea4b2356c303312f101628c5c80dcb88ab31449b8ca11262",
+      "choice_sha256": "c58f2968641421ff7ec7a5153763e2e71804936ceb88169bbd7e48c7990ce7a1",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "5925830178493400019"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "graveyard_ambush",
+        "bone_shepherd"
+      ],
+      "final_sha256": "66a12cf2da0f8d37555801fa02a23fb6b24b185ab5a8447a3f7af15794473657",
+      "final_rng": {
+        "campaign": "-6117750243495366285",
+        "combat": "198618325479435413",
+        "reward": "5925830178493400019"
+      }
+    },
+    {
+      "mode": "major_upgrade",
+      "route": "auto",
+      "exact": true,
+      "checks": 40,
+      "options": [
+        "knight_iron_oath",
+        "mage_wildfire",
+        "mage_overload"
+      ],
+      "log_sha256": "f47711b058b50425c1cfd68592a2ff10158a1d19c833bb6f8dd2a0f60d1224da",
+      "choice_sha256": "c58f2968641421ff7ec7a5153763e2e71804936ceb88169bbd7e48c7990ce7a1",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "5925830178493400019"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "graveyard_ambush",
+        "bone_shepherd"
+      ],
+      "final_sha256": "66a12cf2da0f8d37555801fa02a23fb6b24b185ab5a8447a3f7af15794473657",
+      "final_rng": {
+        "campaign": "-6117750243495366285",
+        "combat": "198618325479435413",
+        "reward": "5925830178493400019"
+      }
+    },
+    {
+      "mode": "major_upgrade",
+      "route": "pause",
+      "exact": true,
+      "checks": 41,
+      "options": [
+        "knight_iron_oath",
+        "mage_wildfire",
+        "mage_overload"
+      ],
+      "log_sha256": "7928cf223359eb317563d5de0e6088d2bc7d8082e0e30ce51b9f63283e8c68b8",
+      "choice_sha256": "c58f2968641421ff7ec7a5153763e2e71804936ceb88169bbd7e48c7990ce7a1",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "5925830178493400019"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "graveyard_ambush",
+        "bone_shepherd"
+      ],
+      "final_sha256": "66a12cf2da0f8d37555801fa02a23fb6b24b185ab5a8447a3f7af15794473657",
+      "final_rng": {
+        "campaign": "-6117750243495366285",
+        "combat": "198618325479435413",
+        "reward": "5925830178493400019"
+      }
+    },
+    {
+      "mode": "major_upgrade",
+      "route": "cold_write",
+      "exact": true,
+      "checks": 20,
+      "options": [
+        "knight_iron_oath",
+        "mage_wildfire",
+        "mage_overload"
+      ],
+      "log_sha256": "239ef98dc09606de683b592a059ea4aa466de04790a08e68fc8d7c477ccfcc7d",
+      "choice_sha256": "c58f2968641421ff7ec7a5153763e2e71804936ceb88169bbd7e48c7990ce7a1",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "5925830178493400019"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      }
+    },
+    {
+      "mode": "major_upgrade",
+      "route": "cold_read",
+      "exact": true,
+      "checks": 23,
+      "options": [
+        "knight_iron_oath",
+        "mage_wildfire",
+        "mage_overload"
+      ],
+      "log_sha256": "766c523689e5ef09224685ce3d5effbe307a49481ef842f8918b3ea62bbee141",
+      "choice_sha256": "c58f2968641421ff7ec7a5153763e2e71804936ceb88169bbd7e48c7990ce7a1",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "5925830178493400019"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "graveyard_ambush",
+        "bone_shepherd"
+      ],
+      "final_sha256": "66a12cf2da0f8d37555801fa02a23fb6b24b185ab5a8447a3f7af15794473657",
+      "final_rng": {
+        "campaign": "-6117750243495366285",
+        "combat": "198618325479435413",
+        "reward": "5925830178493400019"
+      }
+    },
+    {
+      "mode": "major_upgrade",
+      "route": "direct",
+      "exact": false,
+      "checks": 26,
+      "options": [
+        "knight_executioner",
+        "mage_wildfire",
+        "mage_overload"
+      ],
+      "log_sha256": "328a97ddea329b584b056d5d513039b8cfa08eac0d0f52f98e761a36c91f4801",
+      "choice_sha256": "d9ed668d8c4d2a50ca128583f1e33b32d7c6cf472a3732fc78d283f5fe97d4e4",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "492c21996db0136f64d5fc592b20e2cd08657b88ceb5821b026ba1ca6d7762d7",
+      "final_rng": {}
+    },
+    {
+      "mode": "major_upgrade",
+      "route": "auto",
+      "exact": false,
+      "checks": 34,
+      "options": [
+        "knight_executioner",
+        "mage_wildfire",
+        "mage_overload"
+      ],
+      "log_sha256": "c7c068e89c3fc4fc6a1d76498ec17129f03ac6561d33d6ea2d85296d7a7243ec",
+      "choice_sha256": "d9ed668d8c4d2a50ca128583f1e33b32d7c6cf472a3732fc78d283f5fe97d4e4",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "492c21996db0136f64d5fc592b20e2cd08657b88ceb5821b026ba1ca6d7762d7",
+      "final_rng": {}
+    },
+    {
+      "mode": "major_upgrade",
+      "route": "pause",
+      "exact": false,
+      "checks": 35,
+      "options": [
+        "knight_executioner",
+        "mage_wildfire",
+        "mage_overload"
+      ],
+      "log_sha256": "25f18e107e99da3ce984923a2173170d08b635a93a9d9ccdb88674769f66b7c0",
+      "choice_sha256": "d9ed668d8c4d2a50ca128583f1e33b32d7c6cf472a3732fc78d283f5fe97d4e4",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "492c21996db0136f64d5fc592b20e2cd08657b88ceb5821b026ba1ca6d7762d7",
+      "final_rng": {}
+    },
+    {
+      "mode": "major_upgrade",
+      "route": "cold_write",
+      "exact": false,
+      "checks": 17,
+      "options": [
+        "knight_executioner",
+        "mage_wildfire",
+        "mage_overload"
+      ],
+      "log_sha256": "cd4aa2c6cc30772ca13cdc29d23e6888600b947d78882abec75b6846b4dc5e18",
+      "choice_sha256": "d9ed668d8c4d2a50ca128583f1e33b32d7c6cf472a3732fc78d283f5fe97d4e4",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      }
+    },
+    {
+      "mode": "major_upgrade",
+      "route": "cold_read",
+      "exact": false,
+      "checks": 19,
+      "options": [
+        "knight_executioner",
+        "mage_wildfire",
+        "mage_overload"
+      ],
+      "log_sha256": "04eaefeba9bfc7b9d82448c0b0f126960823f96008acfd32faed20800f32ca2e",
+      "choice_sha256": "d9ed668d8c4d2a50ca128583f1e33b32d7c6cf472a3732fc78d283f5fe97d4e4",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "graveyard_ambush",
+        "grave_crossfire"
+      ],
+      "final_sha256": "713921ad3ec87ea9578a6802ef3a560e4a6730d4f39447e9446160fdc6a78a89",
+      "final_rng": {}
+    },
+    {
+      "mode": "normal_loot",
+      "route": "direct",
+      "exact": true,
+      "checks": 24,
+      "options": [
+        "blood_coin",
+        "",
+        ""
+      ],
+      "log_sha256": "ba4307996218e4cc658ba891c8d1c9bae892a6768bee6cfaa20695b77b8a6b7f",
+      "choice_sha256": "fd95352cac7f13b0901cb9043ed1d4635677cf99351662c65be6b96c3f5d08ec",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "graveyard_ambush",
+        "bone_shepherd"
+      ],
+      "final_sha256": "8fa3999595e500d24c0cd21525d0b5e03085014ef2b3b3b9ab29a8e64ec867fd",
+      "final_rng": {
+        "campaign": "-6117750243495366285",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      }
+    },
+    {
+      "mode": "normal_loot",
+      "route": "immediate",
+      "exact": true,
+      "checks": 32,
+      "options": [
+        "blood_coin",
+        "",
+        ""
+      ],
+      "log_sha256": "ddf402d6a25a008515b0de98f9edb867d756337e27b255a6b4e1929f187a698a",
+      "choice_sha256": "fd95352cac7f13b0901cb9043ed1d4635677cf99351662c65be6b96c3f5d08ec",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "graveyard_ambush",
+        "bone_shepherd"
+      ],
+      "final_sha256": "8fa3999595e500d24c0cd21525d0b5e03085014ef2b3b3b9ab29a8e64ec867fd",
+      "final_rng": {
+        "campaign": "-6117750243495366285",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      }
+    },
+    {
+      "mode": "normal_loot",
+      "route": "legacy",
+      "exact": true,
+      "checks": 32,
+      "options": [
+        "blood_coin",
+        "",
+        ""
+      ],
+      "log_sha256": "c9d53389594851780cc8c43865661636155cf84790ec460007bbdab74eb05c6b",
+      "choice_sha256": "fd95352cac7f13b0901cb9043ed1d4635677cf99351662c65be6b96c3f5d08ec",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "graveyard_ambush",
+        "bone_shepherd"
+      ],
+      "final_sha256": "8fa3999595e500d24c0cd21525d0b5e03085014ef2b3b3b9ab29a8e64ec867fd",
+      "final_rng": {
+        "campaign": "-6117750243495366285",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      }
+    },
+    {
+      "mode": "normal_loot",
+      "route": "auto",
+      "exact": true,
+      "checks": 32,
+      "options": [
+        "blood_coin",
+        "",
+        ""
+      ],
+      "log_sha256": "106b4bd71d10d92c14266cd64ee96e8ccd4c1f0cce8fdb78bffd52d4fc366aa9",
+      "choice_sha256": "fd95352cac7f13b0901cb9043ed1d4635677cf99351662c65be6b96c3f5d08ec",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "graveyard_ambush",
+        "bone_shepherd"
+      ],
+      "final_sha256": "8fa3999595e500d24c0cd21525d0b5e03085014ef2b3b3b9ab29a8e64ec867fd",
+      "final_rng": {
+        "campaign": "-6117750243495366285",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      }
+    },
+    {
+      "mode": "normal_loot",
+      "route": "pause",
+      "exact": true,
+      "checks": 33,
+      "options": [
+        "blood_coin",
+        "",
+        ""
+      ],
+      "log_sha256": "df9f5811103cf4ec330350de9982f0d929f301d1e24041db8456ef19329a9878",
+      "choice_sha256": "fd95352cac7f13b0901cb9043ed1d4635677cf99351662c65be6b96c3f5d08ec",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "graveyard_ambush",
+        "bone_shepherd"
+      ],
+      "final_sha256": "8fa3999595e500d24c0cd21525d0b5e03085014ef2b3b3b9ab29a8e64ec867fd",
+      "final_rng": {
+        "campaign": "-6117750243495366285",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      }
+    },
+    {
+      "mode": "normal_loot",
+      "route": "cold_write",
+      "exact": true,
+      "checks": 18,
+      "options": [
+        "blood_coin",
+        "",
+        ""
+      ],
+      "log_sha256": "2063fd0740324b2150d2755b4d0afb148bf5ca111af1ccd8493b014edcc90950",
+      "choice_sha256": "fd95352cac7f13b0901cb9043ed1d4635677cf99351662c65be6b96c3f5d08ec",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      }
+    },
+    {
+      "mode": "normal_loot",
+      "route": "cold_read",
+      "exact": true,
+      "checks": 17,
+      "options": [
+        "blood_coin",
+        "",
+        ""
+      ],
+      "log_sha256": "94fa14c1c6766633817a724b52d3124bda0ea7db6cbe65eaad6654b7a8b7de78",
+      "choice_sha256": "fd95352cac7f13b0901cb9043ed1d4635677cf99351662c65be6b96c3f5d08ec",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "graveyard_ambush",
+        "bone_shepherd"
+      ],
+      "final_sha256": "8fa3999595e500d24c0cd21525d0b5e03085014ef2b3b3b9ab29a8e64ec867fd",
+      "final_rng": {
+        "campaign": "-6117750243495366285",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      }
+    },
+    {
+      "mode": "normal_loot",
+      "route": "direct",
+      "exact": false,
+      "checks": 20,
+      "options": [
+        "blood_coin",
+        "",
+        ""
+      ],
+      "log_sha256": "2c43dae914087ebaacbdebd02a7a1d4364c1e220b36e4c812e1fd4aceebc2c1e",
+      "choice_sha256": "0a5959c76fa41f0cff8c21ebfdb137800eacb44bcfedd769bdfb7c49170f6462",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "graveyard_ambush",
+        "bone_shepherd"
+      ],
+      "final_sha256": "4f53013c0b7927a97bc76982cf5f69f60bbdbe952008fa42eca4702d3500e2d4",
+      "final_rng": {}
+    },
+    {
+      "mode": "normal_loot",
+      "route": "auto",
+      "exact": false,
+      "checks": 27,
+      "options": [
+        "blood_coin",
+        "",
+        ""
+      ],
+      "log_sha256": "cf54ccf646ce794b143d13fc508c1724b71de32055c20f9f6f3df23efa9eab80",
+      "choice_sha256": "0a5959c76fa41f0cff8c21ebfdb137800eacb44bcfedd769bdfb7c49170f6462",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "graveyard_ambush",
+        "bone_shepherd"
+      ],
+      "final_sha256": "4f53013c0b7927a97bc76982cf5f69f60bbdbe952008fa42eca4702d3500e2d4",
+      "final_rng": {}
+    },
+    {
+      "mode": "normal_loot",
+      "route": "pause",
+      "exact": false,
+      "checks": 28,
+      "options": [
+        "blood_coin",
+        "",
+        ""
+      ],
+      "log_sha256": "c0fe3f0409616d1a5aeabe2244dcfa3dc56d76e84648e3ba2adacdd9e0805a02",
+      "choice_sha256": "0a5959c76fa41f0cff8c21ebfdb137800eacb44bcfedd769bdfb7c49170f6462",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "graveyard_ambush",
+        "bone_shepherd"
+      ],
+      "final_sha256": "4f53013c0b7927a97bc76982cf5f69f60bbdbe952008fa42eca4702d3500e2d4",
+      "final_rng": {}
+    },
+    {
+      "mode": "normal_loot",
+      "route": "cold_write",
+      "exact": false,
+      "checks": 15,
+      "options": [
+        "blood_coin",
+        "",
+        ""
+      ],
+      "log_sha256": "e3eb1779a467cf8c2f0f4280ff6a70581b9b8d000362130e7745ee46d13e6eb4",
+      "choice_sha256": "0a5959c76fa41f0cff8c21ebfdb137800eacb44bcfedd769bdfb7c49170f6462",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      }
+    },
+    {
+      "mode": "normal_loot",
+      "route": "cold_read",
+      "exact": false,
+      "checks": 14,
+      "options": [
+        "blood_coin",
+        "",
+        ""
+      ],
+      "log_sha256": "d4fad6b40eb8af65cd4121e7a5cee756c110495270f655f044dd1ea4f673093f",
+      "choice_sha256": "0a5959c76fa41f0cff8c21ebfdb137800eacb44bcfedd769bdfb7c49170f6462",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "graveyard_ambush",
+        "grave_crossfire"
+      ],
+      "final_sha256": "6d682ef89db7cf7f0178f366ca53283273e98f3d5c9c85a774dcdf5c432b83e3",
+      "final_rng": {}
+    },
+    {
+      "mode": "elite_artifact",
+      "route": "direct",
+      "exact": true,
+      "checks": 24,
+      "options": [
+        "dead_mans_shield",
+        "cracked_focus",
+        "sanguine_whetstone"
+      ],
+      "log_sha256": "de3971d0749be8246c58493a3200913d51d35f021103cd5b27391d383ffea82c",
+      "choice_sha256": "5ab315eb952003770c07f0d81d78307d676e5f974568d6392192c0f477f2aa47",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "4be079f2e2ed7d69b7a49644bc11077632630b2767576e15aff193dd97b243da",
+      "final_rng": {
+        "campaign": "931631845571608790",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      }
+    },
+    {
+      "mode": "elite_artifact",
+      "route": "immediate",
+      "exact": true,
+      "checks": 32,
+      "options": [
+        "dead_mans_shield",
+        "cracked_focus",
+        "sanguine_whetstone"
+      ],
+      "log_sha256": "36f0510940ed09f7b80c71df062a996a13960d55d39d78f0384dc1d80d44b89b",
+      "choice_sha256": "5ab315eb952003770c07f0d81d78307d676e5f974568d6392192c0f477f2aa47",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "4be079f2e2ed7d69b7a49644bc11077632630b2767576e15aff193dd97b243da",
+      "final_rng": {
+        "campaign": "931631845571608790",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      }
+    },
+    {
+      "mode": "elite_artifact",
+      "route": "legacy",
+      "exact": true,
+      "checks": 32,
+      "options": [
+        "dead_mans_shield",
+        "cracked_focus",
+        "sanguine_whetstone"
+      ],
+      "log_sha256": "3190ab294083c7ceaf6b77cea84603ff0b1112d008a35f7bf3a31c8a56837944",
+      "choice_sha256": "5ab315eb952003770c07f0d81d78307d676e5f974568d6392192c0f477f2aa47",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "4be079f2e2ed7d69b7a49644bc11077632630b2767576e15aff193dd97b243da",
+      "final_rng": {
+        "campaign": "931631845571608790",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      }
+    },
+    {
+      "mode": "elite_artifact",
+      "route": "auto",
+      "exact": true,
+      "checks": 32,
+      "options": [
+        "dead_mans_shield",
+        "cracked_focus",
+        "sanguine_whetstone"
+      ],
+      "log_sha256": "d9dfe46971fdf2de4acd158e95387b903a64882805bd31fb662ba5c67fbae826",
+      "choice_sha256": "5ab315eb952003770c07f0d81d78307d676e5f974568d6392192c0f477f2aa47",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "4be079f2e2ed7d69b7a49644bc11077632630b2767576e15aff193dd97b243da",
+      "final_rng": {
+        "campaign": "931631845571608790",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      }
+    },
+    {
+      "mode": "elite_artifact",
+      "route": "pause",
+      "exact": true,
+      "checks": 33,
+      "options": [
+        "dead_mans_shield",
+        "cracked_focus",
+        "sanguine_whetstone"
+      ],
+      "log_sha256": "690225d7df3aac14612cf24282d23e4269c7ac53023de6eaa6cd079993848953",
+      "choice_sha256": "5ab315eb952003770c07f0d81d78307d676e5f974568d6392192c0f477f2aa47",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "4be079f2e2ed7d69b7a49644bc11077632630b2767576e15aff193dd97b243da",
+      "final_rng": {
+        "campaign": "931631845571608790",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      }
+    },
+    {
+      "mode": "elite_artifact",
+      "route": "cold_write",
+      "exact": true,
+      "checks": 18,
+      "options": [
+        "dead_mans_shield",
+        "cracked_focus",
+        "sanguine_whetstone"
+      ],
+      "log_sha256": "eefdd5a6ab463a141b8e9e235c067dd3bf03e3315be013a7083d6fbd626a1751",
+      "choice_sha256": "5ab315eb952003770c07f0d81d78307d676e5f974568d6392192c0f477f2aa47",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      }
+    },
+    {
+      "mode": "elite_artifact",
+      "route": "cold_read",
+      "exact": true,
+      "checks": 17,
+      "options": [
+        "dead_mans_shield",
+        "cracked_focus",
+        "sanguine_whetstone"
+      ],
+      "log_sha256": "bcf46ca88d69270c640ca2f99d926daaf5da1c61eb4a3d34225d903c297ca6a0",
+      "choice_sha256": "5ab315eb952003770c07f0d81d78307d676e5f974568d6392192c0f477f2aa47",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "4be079f2e2ed7d69b7a49644bc11077632630b2767576e15aff193dd97b243da",
+      "final_rng": {
+        "campaign": "931631845571608790",
+        "combat": "198618325479435413",
+        "reward": "8481280803660679630"
+      }
+    },
+    {
+      "mode": "elite_artifact",
+      "route": "direct",
+      "exact": false,
+      "checks": 20,
+      "options": [
+        "dead_mans_shield",
+        "cracked_focus",
+        "sanguine_whetstone"
+      ],
+      "log_sha256": "78add5e9f0b0bc7045bcf7d1dfb35cec598319656fd454c8e8ff873105fa510f",
+      "choice_sha256": "f3d9335c7a2a8981c1cd85e28bd2f2011186dad045e4f15776cb64706d8f4725",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "bb67f7c93aa23696f80c1fb79c4a152779760cc659c1ae6f30e04d06e6f848fe",
+      "final_rng": {}
+    },
+    {
+      "mode": "elite_artifact",
+      "route": "auto",
+      "exact": false,
+      "checks": 27,
+      "options": [
+        "dead_mans_shield",
+        "cracked_focus",
+        "sanguine_whetstone"
+      ],
+      "log_sha256": "f6731546bb9bda81c61959e40bbfb582a4fa78d21f2b8c9665df75e45219ccb4",
+      "choice_sha256": "f3d9335c7a2a8981c1cd85e28bd2f2011186dad045e4f15776cb64706d8f4725",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "bb67f7c93aa23696f80c1fb79c4a152779760cc659c1ae6f30e04d06e6f848fe",
+      "final_rng": {}
+    },
+    {
+      "mode": "elite_artifact",
+      "route": "pause",
+      "exact": false,
+      "checks": 28,
+      "options": [
+        "dead_mans_shield",
+        "cracked_focus",
+        "sanguine_whetstone"
+      ],
+      "log_sha256": "eab791898c35216df65af8c10746409742dfd13c32a426647393c6cf5111e0ac",
+      "choice_sha256": "f3d9335c7a2a8981c1cd85e28bd2f2011186dad045e4f15776cb64706d8f4725",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "bb67f7c93aa23696f80c1fb79c4a152779760cc659c1ae6f30e04d06e6f848fe",
+      "final_rng": {}
+    },
+    {
+      "mode": "elite_artifact",
+      "route": "cold_write",
+      "exact": false,
+      "checks": 15,
+      "options": [
+        "dead_mans_shield",
+        "cracked_focus",
+        "sanguine_whetstone"
+      ],
+      "log_sha256": "5dd1c3823a48299a66405fb75b25a2699985d11c06de9ea004b9911492782e71",
+      "choice_sha256": "f3d9335c7a2a8981c1cd85e28bd2f2011186dad045e4f15776cb64706d8f4725",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      }
+    },
+    {
+      "mode": "elite_artifact",
+      "route": "cold_read",
+      "exact": false,
+      "checks": 14,
+      "options": [
+        "dead_mans_shield",
+        "cracked_focus",
+        "sanguine_whetstone"
+      ],
+      "log_sha256": "d7582a35e2dcc2fd2bcd031f48c5eefbac08d78b1d893c9dd3405b09c58aed8a",
+      "choice_sha256": "f3d9335c7a2a8981c1cd85e28bd2f2011186dad045e4f15776cb64706d8f4725",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "graveyard_ambush",
+        "bone_swarm"
+      ],
+      "final_sha256": "17a5848c0b99d9911c2adddea6db84d3842b96f51f7df2cdd5e13d5a54e7a100",
+      "final_rng": {}
+    },
+    {
+      "mode": "death_wager",
+      "route": "direct",
+      "exact": true,
+      "checks": 26,
+      "options": [
+        "gold",
+        "artifact:harvest_ring",
+        "bonus_upgrade"
+      ],
+      "log_sha256": "b7206e1790cf78252e41307c67119c5b497d55afd2836b9cdc3aa87b55c60451",
+      "choice_sha256": "c32e1bb1994947e8c570e0a6de5781f8c177fc9c55e45cfc9bad739156788a0d",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "2863982098935083360"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "1516bc42e9e855bd185e3733259ba5f70ab71ac2ea9bab48acdbad7faa5f7918",
+      "final_rng": {
+        "campaign": "931631845571608790",
+        "combat": "198618325479435413",
+        "reward": "2863982098935083360"
+      }
+    },
+    {
+      "mode": "death_wager",
+      "route": "immediate",
+      "exact": true,
+      "checks": 35,
+      "options": [
+        "gold",
+        "artifact:harvest_ring",
+        "bonus_upgrade"
+      ],
+      "log_sha256": "757aa4f8f85b3d7ec7697dbd687225af417507ee514e47ae455c46e0f033d054",
+      "choice_sha256": "c32e1bb1994947e8c570e0a6de5781f8c177fc9c55e45cfc9bad739156788a0d",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "2863982098935083360"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "1516bc42e9e855bd185e3733259ba5f70ab71ac2ea9bab48acdbad7faa5f7918",
+      "final_rng": {
+        "campaign": "931631845571608790",
+        "combat": "198618325479435413",
+        "reward": "2863982098935083360"
+      }
+    },
+    {
+      "mode": "death_wager",
+      "route": "legacy",
+      "exact": true,
+      "checks": 35,
+      "options": [
+        "gold",
+        "artifact:harvest_ring",
+        "bonus_upgrade"
+      ],
+      "log_sha256": "c0b0fca6b09b144cc2b8dde6a0b903fed3eeead71580c310649d150cc6a20a57",
+      "choice_sha256": "c32e1bb1994947e8c570e0a6de5781f8c177fc9c55e45cfc9bad739156788a0d",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "2863982098935083360"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "1516bc42e9e855bd185e3733259ba5f70ab71ac2ea9bab48acdbad7faa5f7918",
+      "final_rng": {
+        "campaign": "931631845571608790",
+        "combat": "198618325479435413",
+        "reward": "2863982098935083360"
+      }
+    },
+    {
+      "mode": "death_wager",
+      "route": "auto",
+      "exact": true,
+      "checks": 35,
+      "options": [
+        "gold",
+        "artifact:harvest_ring",
+        "bonus_upgrade"
+      ],
+      "log_sha256": "bcec025ad2f8a3ea2a75cf503265f7cdfdce12b9a9380b1f61c1170eb2d1cfa9",
+      "choice_sha256": "c32e1bb1994947e8c570e0a6de5781f8c177fc9c55e45cfc9bad739156788a0d",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "2863982098935083360"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "1516bc42e9e855bd185e3733259ba5f70ab71ac2ea9bab48acdbad7faa5f7918",
+      "final_rng": {
+        "campaign": "931631845571608790",
+        "combat": "198618325479435413",
+        "reward": "2863982098935083360"
+      }
+    },
+    {
+      "mode": "death_wager",
+      "route": "pause",
+      "exact": true,
+      "checks": 36,
+      "options": [
+        "gold",
+        "artifact:harvest_ring",
+        "bonus_upgrade"
+      ],
+      "log_sha256": "ec61746b239007c18e8c2b05c299fb0f13ee9333882c05c951382ef84e4b8745",
+      "choice_sha256": "c32e1bb1994947e8c570e0a6de5781f8c177fc9c55e45cfc9bad739156788a0d",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "2863982098935083360"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "1516bc42e9e855bd185e3733259ba5f70ab71ac2ea9bab48acdbad7faa5f7918",
+      "final_rng": {
+        "campaign": "931631845571608790",
+        "combat": "198618325479435413",
+        "reward": "2863982098935083360"
+      }
+    },
+    {
+      "mode": "death_wager",
+      "route": "cold_write",
+      "exact": true,
+      "checks": 20,
+      "options": [
+        "gold",
+        "artifact:harvest_ring",
+        "bonus_upgrade"
+      ],
+      "log_sha256": "befbd61082d9859e44dd7778d72557294fb0d0cd44bf31c0e5794291d80d216c",
+      "choice_sha256": "c32e1bb1994947e8c570e0a6de5781f8c177fc9c55e45cfc9bad739156788a0d",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "2863982098935083360"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      }
+    },
+    {
+      "mode": "death_wager",
+      "route": "cold_read",
+      "exact": true,
+      "checks": 18,
+      "options": [
+        "gold",
+        "artifact:harvest_ring",
+        "bonus_upgrade"
+      ],
+      "log_sha256": "8b81e30d99a3abb297942cb276fa34c0fdd9b1cc1df1361c8bab0eb9efa3c544",
+      "choice_sha256": "c32e1bb1994947e8c570e0a6de5781f8c177fc9c55e45cfc9bad739156788a0d",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "2863982098935083360"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "1516bc42e9e855bd185e3733259ba5f70ab71ac2ea9bab48acdbad7faa5f7918",
+      "final_rng": {
+        "campaign": "931631845571608790",
+        "combat": "198618325479435413",
+        "reward": "2863982098935083360"
+      }
+    },
+    {
+      "mode": "death_wager",
+      "route": "direct",
+      "exact": false,
+      "checks": 22,
+      "options": [
+        "gold",
+        "artifact:ash_chalice",
+        "bonus_upgrade"
+      ],
+      "log_sha256": "b45d6d55897845759d9b2096483343166dbc48420271490caa7185719740be66",
+      "choice_sha256": "1a022a3144015efb2642b42db239e8d6036dbb59909847022ebd3d1405eacd1c",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_patrol",
+        "grave_crossfire"
+      ],
+      "final_sha256": "b1bfa4b4296a942f84f6c380009474c1955fa6feba130f658719699af9094251",
+      "final_rng": {}
+    },
+    {
+      "mode": "death_wager",
+      "route": "auto",
+      "exact": false,
+      "checks": 30,
+      "options": [
+        "gold",
+        "artifact:ash_chalice",
+        "bonus_upgrade"
+      ],
+      "log_sha256": "005f35fb9527b548d3507a2f9771adbc1cd28e243ab72665beb64cd6cc853e15",
+      "choice_sha256": "1a022a3144015efb2642b42db239e8d6036dbb59909847022ebd3d1405eacd1c",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_patrol",
+        "grave_crossfire"
+      ],
+      "final_sha256": "b1bfa4b4296a942f84f6c380009474c1955fa6feba130f658719699af9094251",
+      "final_rng": {}
+    },
+    {
+      "mode": "death_wager",
+      "route": "pause",
+      "exact": false,
+      "checks": 31,
+      "options": [
+        "gold",
+        "artifact:ash_chalice",
+        "bonus_upgrade"
+      ],
+      "log_sha256": "f051b903779c8ed44f2add6e2d2203b4636bac3f559ae251473203912af4c1fb",
+      "choice_sha256": "1a022a3144015efb2642b42db239e8d6036dbb59909847022ebd3d1405eacd1c",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_patrol",
+        "grave_crossfire"
+      ],
+      "final_sha256": "b1bfa4b4296a942f84f6c380009474c1955fa6feba130f658719699af9094251",
+      "final_rng": {}
+    },
+    {
+      "mode": "death_wager",
+      "route": "cold_write",
+      "exact": false,
+      "checks": 17,
+      "options": [
+        "gold",
+        "artifact:ash_chalice",
+        "bonus_upgrade"
+      ],
+      "log_sha256": "64c391a66d2467f1d7a045e55733bc4ac5a6d44b2d00fe0e303e859f996ccaec",
+      "choice_sha256": "1a022a3144015efb2642b42db239e8d6036dbb59909847022ebd3d1405eacd1c",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      }
+    },
+    {
+      "mode": "death_wager",
+      "route": "cold_read",
+      "exact": false,
+      "checks": 15,
+      "options": [
+        "gold",
+        "artifact:ash_chalice",
+        "bonus_upgrade"
+      ],
+      "log_sha256": "009f7e697db5ff01f6357bbb1e1a9d014c8055c0364d17719ac179bf3f065b93",
+      "choice_sha256": "1a022a3144015efb2642b42db239e8d6036dbb59909847022ebd3d1405eacd1c",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "graveyard_ambush",
+        "bone_swarm"
+      ],
+      "final_sha256": "9ca67dc8d6b0fdd0d6fec4691718e61e595d5bd7d182e497f8474ae66f0cc022",
+      "final_rng": {}
+    },
+    {
+      "mode": "bonus_upgrade",
+      "route": "direct",
+      "exact": true,
+      "checks": 28,
+      "options": [
+        "knight_cleaver",
+        "mage_glass_heart",
+        "mage_wildfire"
+      ],
+      "log_sha256": "f3310d5a9f7784bc839d014490d80d62eebae0e3ae00622cec1db811830ae049",
+      "choice_sha256": "d995993e0bdf35ff842a6cb13030f2aa2722817b874f102f7d1c56ec34c7d00c",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "3563954549011425837"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "46d7573343dfd36f90d116277c3eba44dfe51fa6a20e7689a849841609f154c9",
+      "final_rng": {
+        "campaign": "931631845571608790",
+        "combat": "198618325479435413",
+        "reward": "3563954549011425837"
+      }
+    },
+    {
+      "mode": "bonus_upgrade",
+      "route": "immediate",
+      "exact": true,
+      "checks": 37,
+      "options": [
+        "knight_cleaver",
+        "mage_glass_heart",
+        "mage_wildfire"
+      ],
+      "log_sha256": "ca409274d0fd4a3ee88d94501d352bd85387c058c82bfd9b37e03b423658e7dd",
+      "choice_sha256": "d995993e0bdf35ff842a6cb13030f2aa2722817b874f102f7d1c56ec34c7d00c",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "3563954549011425837"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "46d7573343dfd36f90d116277c3eba44dfe51fa6a20e7689a849841609f154c9",
+      "final_rng": {
+        "campaign": "931631845571608790",
+        "combat": "198618325479435413",
+        "reward": "3563954549011425837"
+      }
+    },
+    {
+      "mode": "bonus_upgrade",
+      "route": "legacy",
+      "exact": true,
+      "checks": 37,
+      "options": [
+        "knight_cleaver",
+        "mage_glass_heart",
+        "mage_wildfire"
+      ],
+      "log_sha256": "c2164f21b610d0e4d2c0ab459f5fa9b254ae07eac2d210c2b7b1c77486078627",
+      "choice_sha256": "d995993e0bdf35ff842a6cb13030f2aa2722817b874f102f7d1c56ec34c7d00c",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "3563954549011425837"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "46d7573343dfd36f90d116277c3eba44dfe51fa6a20e7689a849841609f154c9",
+      "final_rng": {
+        "campaign": "931631845571608790",
+        "combat": "198618325479435413",
+        "reward": "3563954549011425837"
+      }
+    },
+    {
+      "mode": "bonus_upgrade",
+      "route": "auto",
+      "exact": true,
+      "checks": 37,
+      "options": [
+        "knight_cleaver",
+        "mage_glass_heart",
+        "mage_wildfire"
+      ],
+      "log_sha256": "4b334e1c9e070c5acf20e46b58cbb9759843adb3646de7b354dc06496505f430",
+      "choice_sha256": "d995993e0bdf35ff842a6cb13030f2aa2722817b874f102f7d1c56ec34c7d00c",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "3563954549011425837"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "46d7573343dfd36f90d116277c3eba44dfe51fa6a20e7689a849841609f154c9",
+      "final_rng": {
+        "campaign": "931631845571608790",
+        "combat": "198618325479435413",
+        "reward": "3563954549011425837"
+      }
+    },
+    {
+      "mode": "bonus_upgrade",
+      "route": "pause",
+      "exact": true,
+      "checks": 38,
+      "options": [
+        "knight_cleaver",
+        "mage_glass_heart",
+        "mage_wildfire"
+      ],
+      "log_sha256": "633b020cbc1dfbc42ccee93406052afcba24058da2fb3603f7857c4b424c010a",
+      "choice_sha256": "d995993e0bdf35ff842a6cb13030f2aa2722817b874f102f7d1c56ec34c7d00c",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "3563954549011425837"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "46d7573343dfd36f90d116277c3eba44dfe51fa6a20e7689a849841609f154c9",
+      "final_rng": {
+        "campaign": "931631845571608790",
+        "combat": "198618325479435413",
+        "reward": "3563954549011425837"
+      }
+    },
+    {
+      "mode": "bonus_upgrade",
+      "route": "cold_write",
+      "exact": true,
+      "checks": 22,
+      "options": [
+        "knight_cleaver",
+        "mage_glass_heart",
+        "mage_wildfire"
+      ],
+      "log_sha256": "34fc0d6290725851396b0e34802688393f4765c6c78196cf9157dfa84e29d1d4",
+      "choice_sha256": "d995993e0bdf35ff842a6cb13030f2aa2722817b874f102f7d1c56ec34c7d00c",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "3563954549011425837"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      }
+    },
+    {
+      "mode": "bonus_upgrade",
+      "route": "cold_read",
+      "exact": true,
+      "checks": 18,
+      "options": [
+        "knight_cleaver",
+        "mage_glass_heart",
+        "mage_wildfire"
+      ],
+      "log_sha256": "28ecc9d10fb828314105f00c1ccae911619973449057715236aea95672e83fc9",
+      "choice_sha256": "d995993e0bdf35ff842a6cb13030f2aa2722817b874f102f7d1c56ec34c7d00c",
+      "choice_rng": {
+        "campaign": "-9033801811222842097",
+        "combat": "198618325479435413",
+        "reward": "3563954549011425837"
+      },
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "bone_swarm",
+        "graveyard_ambush"
+      ],
+      "final_sha256": "46d7573343dfd36f90d116277c3eba44dfe51fa6a20e7689a849841609f154c9",
+      "final_rng": {
+        "campaign": "931631845571608790",
+        "combat": "198618325479435413",
+        "reward": "3563954549011425837"
+      }
+    },
+    {
+      "mode": "bonus_upgrade",
+      "route": "direct",
+      "exact": false,
+      "checks": 24,
+      "options": [
+        "knight_cleaver",
+        "mage_wildfire",
+        "mage_overload"
+      ],
+      "log_sha256": "d558b1577d0dc4adc6c38602878da0d6b7a296e21be3ad419e8acabb45bd84c9",
+      "choice_sha256": "5d5341d6015ea21b3e6b1c0546932e3a6b664462d5a39cccb83123db5163ee5a",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "grave_crossfire",
+        "bone_shepherd"
+      ],
+      "final_sha256": "c7b7b01e51e44696bbb380d12c7f2363313b68e8099db6d71c9e2347d78da648",
+      "final_rng": {}
+    },
+    {
+      "mode": "bonus_upgrade",
+      "route": "auto",
+      "exact": false,
+      "checks": 32,
+      "options": [
+        "knight_cleaver",
+        "mage_wildfire",
+        "mage_overload"
+      ],
+      "log_sha256": "e38f0dd016493f9e57ec643505bcab7b55cb6c1a91b3d8122130769452d4896d",
+      "choice_sha256": "5d5341d6015ea21b3e6b1c0546932e3a6b664462d5a39cccb83123db5163ee5a",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "grave_crossfire",
+        "bone_shepherd"
+      ],
+      "final_sha256": "c7b7b01e51e44696bbb380d12c7f2363313b68e8099db6d71c9e2347d78da648",
+      "final_rng": {}
+    },
+    {
+      "mode": "bonus_upgrade",
+      "route": "pause",
+      "exact": false,
+      "checks": 33,
+      "options": [
+        "knight_cleaver",
+        "mage_wildfire",
+        "mage_overload"
+      ],
+      "log_sha256": "dbc396b62414faf73895ec2fbf2df21211faa9ce70f54c413d52be0a245edb14",
+      "choice_sha256": "5d5341d6015ea21b3e6b1c0546932e3a6b664462d5a39cccb83123db5163ee5a",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "grave_crossfire",
+        "bone_shepherd"
+      ],
+      "final_sha256": "c7b7b01e51e44696bbb380d12c7f2363313b68e8099db6d71c9e2347d78da648",
+      "final_rng": {}
+    },
+    {
+      "mode": "bonus_upgrade",
+      "route": "cold_write",
+      "exact": false,
+      "checks": 19,
+      "options": [
+        "knight_cleaver",
+        "mage_wildfire",
+        "mage_overload"
+      ],
+      "log_sha256": "7926822d26f2030c9fa229c2bc6295a0dadc3efdc7d30ebe0b638e95e18d237e",
+      "choice_sha256": "5d5341d6015ea21b3e6b1c0546932e3a6b664462d5a39cccb83123db5163ee5a",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      }
+    },
+    {
+      "mode": "bonus_upgrade",
+      "route": "cold_read",
+      "exact": false,
+      "checks": 15,
+      "options": [
+        "knight_cleaver",
+        "mage_wildfire",
+        "mage_overload"
+      ],
+      "log_sha256": "984b3ae61ec360d2122a74a5fb46e1d9cf3e1b5c379d5dd64cb14d138c1a45b0",
+      "choice_sha256": "5d5341d6015ea21b3e6b1c0546932e3a6b664462d5a39cccb83123db5163ee5a",
+      "choice_rng": {},
+      "carried_hp": {
+        "knight": 225.0,
+        "mage": 77.0
+      },
+      "next_offer": [
+        "graveyard_ambush",
+        "bone_swarm"
+      ],
+      "final_sha256": "fd18fb8a27e23ea3484c471cc067103ed155501594d51f68ea630b5983cf04fd",
+      "final_rng": {}
+    }
+  ],
+  "natural": [
+    {
+      "case": "knight-29211-recruit-7",
+      "phase": "major_upgrade",
+      "choices": [
+        "knight_iron_oath",
+        "ranger_longshot",
+        "ranger_beast_trail"
+      ],
+      "hp": {
+        "knight": 128.57,
+        "ranger": 147.0
+      },
+      "gameplay_rng_receipts_per_arm": 52,
+      "rng_sha256": "9f8e0307c2266a2f0508febcb57ae97b2843093be29cd33718b21d440319ea50",
+      "proof_sha256": "dc88355e662c8642cde219cba117838492c0e4ccb56ace98f37a2052aa278809",
+      "prep_sha256": "f1a56c7de6eda9372539a7203cecc0d900b7856989574209e0dc3b723e702aa0",
+      "journal_sha256": "03abcc6455bab713eeef362a0c6508ebbdf5fe9ab80801f008c42627eba95f47",
+      "summary_sha256": "5c3e5dae9a74be25b826e07f39052312e03ca741b9d35b39f87b41837e7d2a76",
+      "ending": false,
+      "raw_sha256": [
+        "e58ba8a7982b8fe38920edcedcb0ad9dca9574f14e15c7d502f31009358d6066",
+        "306ed221e5e2810ea8889ca72663df84bd43b84c0c763b453fbb0830d27d4165"
+      ],
+      "cosmetic": [
+        [
+          [
+            "-6331631423183451074",
+            "-6331631423183451074"
+          ],
+          [
+            "-6331631423183451074",
+            "-6331631423183451074"
+          ]
+        ],
+        [
+          [
+            "-6331631423183451074",
+            "-6331631423183451074"
+          ],
+          [
+            "-6331631423183451074",
+            "-6331631423183451074"
+          ]
+        ]
+      ],
+      "old_raw_sha256": "7a85f0ef622a9c78766a13f9a6b04fe348bc6ed3fff38aafddfa85f738ef398a",
+      "matches_69g": {
+        "rng": true,
+        "summary": true,
+        "prep": true,
+        "journal": true
+      }
+    },
+    {
+      "case": "knight-29203-recruit-7",
+      "phase": "normal_loot",
+      "choices": [
+        "blood_coin",
+        "",
+        ""
+      ],
+      "hp": {
+        "knight": 113.57,
+        "ranger": 135.0
+      },
+      "gameplay_rng_receipts_per_arm": 39,
+      "rng_sha256": "153004231d13c28eb6747182f98252257cebe3884f127f37f60895ea292a114f",
+      "proof_sha256": "071184ae7c2c2592e7b3b3f75553fc1c9cf1462d01189fd1e7fdfe1c999c91f5",
+      "prep_sha256": "d008210ba5bf983d7537ec867ad65694ca85cb7ffb5d0f48022b48dc53959a6d",
+      "journal_sha256": "2da8f08e441a1d3c059b2156b3c8f14b173697f6dadd77eec89c1608f0425d62",
+      "summary_sha256": "3c71459e2c3c59af8b74020c6ff2375ec95f7653414e3a6a81c7016e9baae075",
+      "ending": false,
+      "raw_sha256": [
+        "6573bf1e36eab7deed9bbd5fbf40ab9d39c4fffb2957999882760af838ba46f5",
+        "edbb0960696631126bbed3d1152988b8c4be8025a1cdc37b8ca414d8bce7e850"
+      ],
+      "cosmetic": [
+        [
+          [
+            "-4789753610203097012",
+            "-4789753610203097012"
+          ],
+          [
+            "-4789753610203097012",
+            "-4789753610203097012"
+          ]
+        ],
+        [
+          [
+            "-4789753610203097012",
+            "-4789753610203097012"
+          ],
+          [
+            "-4789753610203097012",
+            "-4789753610203097012"
+          ]
+        ]
+      ],
+      "old_raw_sha256": "a0f77a5b98778ed04f21a9614d036699cc5a91d3c24a5be2f558beb30ccc3f58",
+      "matches_69g": {
+        "rng": true,
+        "summary": true,
+        "prep": true,
+        "journal": true
+      }
+    },
+    {
+      "case": "knight-29402-recruit-7",
+      "phase": "normal_loot",
+      "choices": [
+        "blood_coin",
+        "",
+        ""
+      ],
+      "hp": {
+        "knight": 88.2,
+        "mage": 78.0,
+        "ranger": 90.0
+      },
+      "gameplay_rng_receipts_per_arm": 54,
+      "rng_sha256": "1e613df571050bc23663090fa2baa460f7e807d5a8abb3a69de47acad612745b",
+      "proof_sha256": "abd8e9299d542a52e3b6ace016ff190fcfb322ce518f1d43078899e69c25d841",
+      "prep_sha256": "5944044d5d639865d222a31c5b0685086b4057500a87ac0646dcad8ebae7c699",
+      "journal_sha256": "2de06fd7abdef811ad4a8d21355306f53cb3f2731aff956a3290b8c82ffe3a0d",
+      "summary_sha256": "73678922eac1d685808eae189c1c66041e61e588ff027f1a7960461773d523a5",
+      "ending": false,
+      "raw_sha256": [
+        "190bd642e2ad56327c4bd1cd682ed056eadb366862f9f0d55dd57f5d069c1855",
+        "347f806996673fad2e7ddeaf8ec5183e2f85d02b817f1add0ad6f82fe0ea0a9b"
+      ],
+      "cosmetic": [
+        [
+          [
+            "-6555963091346790179",
+            "732502669986997175"
+          ],
+          [
+            "732502669986997175",
+            "732502669986997175"
+          ]
+        ],
+        [
+          [
+            "-6555963091346790179",
+            "732502669986997175"
+          ],
+          [
+            "-6555963091346790179",
+            "-6555963091346790179"
+          ]
+        ]
+      ],
+      "old_raw_sha256": "6620a7c150dee36ec1049d39519b9027d2b104593cb785c99316e2603adf99fa",
+      "matches_69g": {
+        "rng": true,
+        "summary": true,
+        "prep": true,
+        "journal": true
+      }
+    },
+    {
+      "case": "knight-29718-recruit-7",
+      "phase": "major_upgrade",
+      "choices": [
+        "knight_iron_oath",
+        "ranger_beast_trail",
+        "mage_glass_heart"
+      ],
+      "hp": {
+        "knight": 62.28,
+        "mage": 110.4,
+        "ranger": 122.4
+      },
+      "gameplay_rng_receipts_per_arm": 51,
+      "rng_sha256": "b9cee692e92247b3bf1a57536db41dab7e0a715956f6d71bb5751d36528c7c4b",
+      "proof_sha256": "13051a0db7cd477c5a36ba42e4b367524e38117bdfcb60e6cb1944825d96c7cc",
+      "prep_sha256": "962e6a41062bc3fb541c970e9c83f6fd84a746f2955846b7e908e77ebcce4f2e",
+      "journal_sha256": "38df2f31a99000aaa75c86efe68ac62d149923e06ce4f2589b459c14aed03a91",
+      "summary_sha256": "43c23488c2db4b2157ce95c127c60f4f55b33daf7b20bc971e3e5c670fd84e96",
+      "ending": true,
+      "raw_sha256": [
+        "1e168f0ce9981fd1651fdabdbdaae41cf1095d85f2cb5b383251809b8b8c0c3f",
+        "50cb84b071ca7297ad7970ffe0574d46d73d03630707f4cc8b4fd5224d70247a"
+      ],
+      "cosmetic": [
+        [
+          [
+            "-786206810083650969",
+            "-4883349549873089455"
+          ],
+          [
+            "-4883349549873089455",
+            "-4883349549873089455"
+          ]
+        ],
+        [
+          [
+            "-786206810083650969",
+            "-4883349549873089455"
+          ],
+          [
+            "-786206810083650969",
+            "-786206810083650969"
+          ]
+        ]
+      ],
+      "old_raw_sha256": "beb9e8cf146fa439710c8160cd9814042e7cab2be1a54eedc36ae9cf88907136",
+      "matches_69g": {
+        "rng": true,
+        "summary": true,
+        "prep": true,
+        "journal": true
+      }
+    }
+  ],
+  "full_results_sha256": "aa365d3d31f9b0bf2d0d16d4e8cbef31782700cbfe4753cddff8136bbb4cb50e"
+}

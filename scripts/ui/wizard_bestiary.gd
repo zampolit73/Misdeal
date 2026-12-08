@@ -94,6 +94,10 @@ func set_collection(enemies: Dictionary, error_message: String) -> void:
 		if enemies.has(id):
 			_enemy_ids.append_array(ARCHIVE.KENNELS_ENEMY_IDS)
 			break
+	for id in ARCHIVE.BATTERY_ENEMY_IDS:
+		if enemies.has(id):
+			_enemy_ids.append_array(ARCHIVE.BATTERY_ENEMY_IDS)
+			break
 	_page_count = ceili(float(_enemy_ids.size()) / _page_size)
 	var found := 0
 	for id in _enemy_ids:
@@ -171,7 +175,8 @@ func _idle_portrait(data: UnitData) -> Texture2D:
 	var id: String = data.resource_path.get_file().get_basename()
 	var armory: bool = id in ARCHIVE.ARMORY_ENEMY_IDS
 	var kennels: bool = id in ARCHIVE.KENNELS_ENEMY_IDS
-	var key: String = id if armory or kennels else role
+	var battery: bool = id in ARCHIVE.BATTERY_ENEMY_IDS
+	var key: String = id if armory or kennels or battery else role
 	if _portraits.has(key):
 		return _portraits[key] as Texture2D
 	var frames: SpriteFrames
@@ -184,12 +189,15 @@ func _idle_portrait(data: UnitData) -> Texture2D:
 	elif kennels:
 		var loader: Script = load("res://scripts/dev/kennels_hound_animation_preview.gd")
 		frames = loader.load_candidate(id == "kennels_handler")
+	elif battery:
+		var loader: Script = load("res://scripts/dev/battery_operator_animation_preview.gd")
+		frames = loader.load_operator_candidate() if id == "battery_operator" else loader.load_sentry_candidate()
 	else:
 		frames = ART.get_frames(role, true, true)
 	var still: Texture2D
 	if frames != null and frames.get_frame_count("idle") > 0:
 		still = frames.get_frame_texture("idle", 0)
-	elif not armory and not kennels:
+	elif not armory and not kennels and not battery:
 		still = ART.get_static_texture(role)
 	var portrait: ImageTexture
 	if still != null:
@@ -207,7 +215,9 @@ func _combat_features(data: UnitData) -> String:
 	if data.resource_path.get_file().get_basename() == "armory_plate":
 		features.append("Замах 110°: предупреждение 1,1 с. После удара получает на 25% больше урона в течение 1,6 с.")
 	var id := data.resource_path.get_file().get_basename()
-	if id == "kennels_hound":
+	if id == "battery_operator":
+		features.append("Баллиста: прицел 1,3 с, затем залп по отмеченной полосе. Гибель расчётчика отменяет залп.")
+	elif id == "kennels_hound":
 		features.append("По команде псаря бросается по заранее отмеченной линии. Первый живой герой или Джек на пути принимает удар.")
 	elif id == "kennels_handler":
 		features.append("Направляет поочерёдные рывки гончих. Его гибель отменяет особые рывки.")

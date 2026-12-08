@@ -1,0 +1,22 @@
+[
+  {
+    "case": "forged_hp",
+    "rejected": true,
+    "reason": "reserve actual source/actor differs"
+  },
+  {
+    "case": "forged_damage",
+    "rejected": true,
+    "reason": "reserve invalid damage/threshold"
+  },
+  {
+    "case": "forged_dispatch",
+    "rejected": true,
+    "reason": "reserve dispatch changed"
+  },
+  {
+    "case": "forged_plan",
+    "rejected": true,
+    "reason": "support actual mounted plan"
+  }
+]

@@ -229,6 +229,8 @@ var qa_cell_height := ANIM_CELL_HEIGHT
 var qa_sole_y := ANIM_SOLE_Y
 var qa_walk_settle := false
 var qa_attack_variant := "attack"
+# Optional instance-local socket for the authored release cel.
+var qa_ranged_release_anchor := Vector2.INF
 # Encounter-owned visual override only; native animation timer/RNG keeps running.
 var qa_held_attack_cel := -1
 var qa_command_texture: Texture2D
@@ -322,7 +324,7 @@ func _ready() -> void:
 	uses_polished_enemy_art = team == 1 and ANIMATION_LIBRARY.is_polished_enemy_frames(visual_role, sprite_frames)
 	if sprite_frames != null:
 		# Give each miniature its own quiet idle phase: no synchronized snap.
-		frame_time = randf_range(0.0, 0.70)
+		frame_time = get_node("/root/RunState").act1_random.interval("cosmetic","initial_idle:"+visual_role,0.0,0.70)
 		var idle_index: int = int(frame_time * sprite_frames.get_animation_speed("idle")) % sprite_frames.get_frame_count("idle")
 		art_sprite.texture = sprite_frames.get_frame_texture("idle", idle_index)
 	else:
@@ -689,7 +691,7 @@ func start_combat() -> void:
 	_relic_elapsed = 0.0
 	if team != 0 and not is_boss and not show_enemy_name:
 		name_label.visible = false
-	attack_cooldown = randf_range(0.0, 0.25)
+	attack_cooldown = get_node("/root/RunState").act1_random.interval("combat","opening_cooldown:"+visual_role,0.0,0.25)
 	target_refresh_cooldown = 0.0
 	if support_heal_interval > 0.0:
 		support_cooldown = support_heal_interval * 0.65
@@ -916,6 +918,11 @@ func _readability_ranged() -> bool:
 
 
 func _readability_release_origin() -> Vector2:
+	if qa_contact_frames != null and sprite_frames == qa_contact_frames and qa_ranged_release_anchor.is_finite():
+		var anchor := qa_ranged_release_anchor
+		if art_sprite.flip_h:
+			anchor.x = -anchor.x
+		return art_sprite.to_global(anchor)
 	if ANIMATION_LIBRARY.is_live_c3_hero_frames(visual_role, sprite_frames):
 		# From the approved 96px release cels: crystal tip / bow grip.
 		var anchor := Vector2(24, -32) if visual_role == "mage" else Vector2(32, 0)
@@ -1664,7 +1671,7 @@ func _update_frame_animation(delta: float) -> void:
 		if frame_state != desired:
 			frame_state = desired
 			# Stagger new idle loops, not the first few frames of each attack.
-			frame_time = randf_range(0.0, 0.30) if desired == "idle" else 0.0
+			frame_time = get_node("/root/RunState").act1_random.interval("cosmetic","idle_loop:"+visual_role,0.0,0.30) if desired == "idle" else 0.0
 
 	if sprite_frames.get_frame_count(frame_state) == 0:
 		return
@@ -1885,7 +1892,7 @@ func _attack_target() -> void:
 	if primary_loss > 0.0:
 		ATTACK_VISUALS.spawn(visual_role, get_parent(), primary_target.position)
 	if local_ranged:
-		_ranged_fx.ranged_contact(visual_role, global_position, _readability_release_origin(), impact_position, primary_loss > 0.0)
+		_ranged_fx.ranged_contact(visual_role, global_position, _readability_release_origin(), impact_position, primary_loss > 0.0, false, qa_contact_frames != null and sprite_frames == qa_contact_frames and qa_ranged_release_anchor.is_finite())
 	elif pilot:
 		if visual_role == "gart":
 			if primary_loss > 0.0:
