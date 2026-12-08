@@ -27,6 +27,12 @@ var evidence := {}
 var mounted := false
 var _reward_state := {}
 var _table_state := {}
+var candidate_loader := false
+var native_input := false
+var native_presses := 0
+var pointer_id := -1
+var pointer_frame := -1
+var pointer_started := -1
 const CARRY_FIELDS := ["hero_current_hp","party_roles","gold","artifact_ids","hero_upgrade_ids","cards_resolved","resolved_card_ids","combat_formation_by_card","active_card_id","fate_choice_history","last_deal_used"]
 
 func _ok(condition: bool, message: String) -> bool:
@@ -49,10 +55,70 @@ func _same_carry(saved: Dictionary) -> bool:
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	if not _ok(args.size() in [4,5] and OS.get_user_data_dir().begins_with("/tmp/misdeal-control-"),"isolated ordinary profile"): return
+	candidate_loader=preload("res://scripts/dev/qa_kennels_scene_loader.gd").enabled()
+	native_input=candidate_loader and DisplayServer.get_name()=="X11"
 	if args.size()==5: capture_dir=args[4]
+	if native_input and not _ok(not capture_dir.is_empty() and DirAccess.dir_exists_absolute(capture_dir),"native captures directory"): return
 	save=load("res://scripts/core/run_save_service.gd").instance()
 	archive=load("res://scripts/core/wizard_archive.gd").instance()
 	await super._run()
+
+func _control_exit_drain_enabled() -> bool:
+	return candidate_loader
+
+func _count_native_press() -> void:
+	native_presses+=1
+
+func _click(button: Variant, kind: String, data: Dictionary = {}) -> bool:
+	var actual_input: bool= native_input and (kind=="kennels_live_continue" or (kind=="deal" and data.get("chosen")==CARD) or (is_instance_valid(state) and state.active_card_id==CARD and kind in ["battle_start","battle_continue","reward","reward_receipt","last_deal_accept","defeat_end"]))
+	if not actual_input:
+		return super._click(button,kind,data)
+	if not is_instance_valid(button) or not button is Button or not button.is_visible_in_tree() or button.disabled or total_frames-action_frame<20:
+		return false
+	var id: int=button.get_instance_id()
+	if pointer_id>=0 and pointer_id!=id:
+		var pending := instance_from_id(pointer_id) as Button
+		if is_instance_valid(pending) and pending.is_visible_in_tree() and not pending.disabled:
+			return false
+		pointer_id=-1
+	var point: Vector2=button.get_global_transform_with_canvas()*(button.size*0.5)
+	if pointer_id!=id:
+		pointer_id=id
+		pointer_started=total_frames
+		pointer_frame=total_frames
+		root.warp_mouse(point)
+		return false
+	if total_frames-pointer_frame<3:
+		return false
+	var actual := root.get_mouse_position()
+	if actual.distance_to(point)>1.0:
+		if not _ok(total_frames-pointer_started<=90,"native pointer did not settle: "+kind):return false
+		pointer_frame=total_frames
+		root.warp_mouse(point)
+		return false
+	pointer_id=-1
+	action_frame=total_frames
+	var d:=data.duplicate()
+	d["button"]=button.name
+	d["text"]=button.text
+	_log(kind,d)
+	var before:=native_presses
+	button.pressed.connect(_count_native_press,CONNECT_ONE_SHOT)
+	var motion:=InputEventMouseMotion.new()
+	motion.position=point
+	root.push_input(motion,true)
+	for pressed: bool in [true,false]:
+		var event:=InputEventMouseButton.new()
+		event.position=point
+		event.button_index=MOUSE_BUTTON_LEFT
+		event.pressed=pressed
+		root.push_input(event,true)
+	if not _ok(native_presses==before+1,"actual native button signal "+kind):
+		if is_instance_valid(button) and button.pressed.is_connected(_count_native_press):
+			button.pressed.disconnect(_count_native_press)
+		return false
+	print("KENNELS_NATIVE_PRESS ",JSON.stringify({"action":kind,"button":d.button,"index":native_presses,"point":[point.x,point.y],"actual":[actual.x,actual.y]}))
+	return true
 
 func _choose_control_offer(options: Array, default_pick: Array) -> Array:
 	var position: int=state.cards_resolved+1
@@ -136,8 +202,9 @@ func _control_scene_action(scene: Node, path: String) -> bool:
 		return true
 	if path=="table":
 		if target_slot==0 and state.cards_resolved>=4:
+			if candidate_loader and (scene_frames<180 or scene.deal_in_progress):return true
 			print("KENNELS_LIVE_NO_OFFER ",JSON.stringify({"role":role,"seed":run_seed,"policy":policy,"checks":checks,"selected":selected}))
-			quit(0)
+			_request_control_exit(0)
 			return true
 		if target_slot>0 and state.cards_resolved==target_slot:
 			var data: Dictionary=save.read_slot(state)
@@ -153,7 +220,7 @@ func _control_scene_action(scene: Node, path: String) -> bool:
 				if not _ok(_same_carry(_table_state),"Main Continue restores exact resolved table and carried build"): return true
 				resumed_table=true
 				print("KENNELS_LIVE_PASS ",JSON.stringify({"role":role,"seed":run_seed,"policy":policy,"checks":checks,"slot":target_slot,"formation":formation,"offered":target_offer,"selected":selected,"evidence":evidence,"post_hp":state.hero_current_hp,"last_deal_used":state.last_deal_used,"resume_reward":resumed_reward,"resume_table":resumed_table}))
-				quit(0)
+				_request_control_exit(0)
 				return true
 	return false
 
@@ -161,4 +228,4 @@ func _finish(status: String) -> void:
 	# Terminal before target resolution is not an integration pass.
 	super._log("summary",{"status":status,"selected":selected,"target_slot":target_slot,"state":_snapshot()})
 	print("KENNELS_LIVE_EARLY_END ",JSON.stringify({"role":role,"seed":run_seed,"policy":policy,"status":status,"slot":target_slot,"selected":selected}))
-	quit(1 if target_slot>0 or status!="ended" else 0)
+	_request_control_exit(1 if target_slot>0 or status!="ended" else 0)

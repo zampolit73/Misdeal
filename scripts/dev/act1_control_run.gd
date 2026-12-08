@@ -94,7 +94,7 @@ func _drain_control_exit(code: int) -> void:
 	while Time.get_ticks_msec() < deadline:
 		await process_frame
 		OS.delay_msec(5)
-		RenderingServer.frame_post_draw.emit()
+		if DisplayServer.get_name()=="headless": RenderingServer.frame_post_draw.emit()
 	print("QA_EXIT_DRAIN ", JSON.stringify({"voices": voices, "wall_ms": 2000}))
 	quit(code)
 

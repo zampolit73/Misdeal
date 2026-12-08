@@ -7,44 +7,47 @@ on:
       - '.github/workflows/kennels-natural-deck.yml'
       - 'scripts/dev/kennels_natural_deck_smoke.gd'
       - 'scripts/dev/kennels_live_campaign_run.gd'
+      - 'scripts/dev/qa_kennels_scene_loader.gd'
       - 'scripts/dev/act1_control_run.gd'
       - 'scripts/dev/combat_diversity_kennels*.gd'
       - 'scripts/core/**'
+      - 'scripts/audio/sound_director.gd'
+      - 'tests/unit/test_d367_oak_table_pack.gd'
       - 'scripts/table/**'
       - 'scripts/battle/**'
       - 'scripts/reward/**'
       - 'scripts/ui/**'
       - 'scripts/ci/verify_kennels_live_campaign.py'
-      - 'docs/qa/combat_diversity_511/cases.txt'
+      - 'scripts/ci/run_kennels_live_cohort.sh'
+      - 'tests/unit/test_kennels_native_qa_loader.gd'
+      - 'docs/qa/combat_diversity_511/*.txt'
       - 'resources/cards/**'
       - 'resources/encounters/**'
       - 'resources/units/**'
       - 'scenes/battle/cursed_kennels/**'
 permissions:
   contents: read
+env:
+  GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
 jobs:
   campaign:
     strategy:
       fail-fast: false
       matrix:
-        mode: [headless, native]
+        mode: [headless, candidate-headless]
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
       MODE: ${{ matrix.mode }}
     steps:
       - uses: actions/checkout@v4
       - name: Install checksum-verified Godot
         run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
-      - name: Install virtual display
-        if: matrix.mode == 'native'
-        run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1-mesa-dri
       - name: Import
         run: |
           set -euo pipefail
           dest="$RUNNER_TEMP/kennels-live-deck"
-          mkdir -p "$dest/logs"
+          mkdir -p "$dest"
           git rev-parse HEAD > "$dest/revision.txt"
           XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
           if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
@@ -58,51 +61,89 @@ jobs:
           XDG_DATA_HOME="$home" timeout 300s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/kennels_natural_deck_smoke.gd 2>&1 | tee "$dest/cohort.log"
           grep -q '^KENNELS_DECK_PASS ' "$dest/cohort.log"
           if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|KENNELS_DECK_FAIL' "$dest/cohort.log"; then exit 1; fi
-      - name: Play genuine F5 cases from Main to restored post-Kennels Table
+      - name: Exact disposable loader gate
+        if: matrix.mode == 'candidate-headless'
         run: |
           set -euo pipefail
-          export dest="$RUNNER_TEMP/kennels-live-deck"
-          run_case() {
-            set -euo pipefail
-            local role=$1 seed=$2 policy=$3 plan=$4 expect=$5 home log
-            home=$(mktemp -d /tmp/misdeal-control-XXXXXX)
-            log="$dest/logs/$role-$seed-$policy.log"
-            if [[ "$MODE" == headless ]]; then
-              XDG_DATA_HOME="$home" timeout 300s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/kennels_live_campaign_run.gd -- "$role" "$seed" "$policy" "$plan" >"$log" 2>&1 || { tail -60 "$log"; return 1; }
-            else
-              local captures="$dest/screenshots/$role-$seed-$policy"
-              mkdir -p "$captures"
-              XDG_DATA_HOME="$home" timeout 300s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/kennels_live_campaign_run.gd -- "$role" "$seed" "$policy" "$plan" "$captures" >"$log" 2>&1 || { tail -60 "$log"; return 1; }
-              # Native rendering may consume RNG differently from headless. Keep the
-              # predeclared seeds, record both genuine outcomes, and require
-              # actual native coverage in the strict aggregate verifier.
-              if grep -q '^KENNELS_LIVE_PASS ' "$log"; then
-                for frame in 01_table 02_battle 03_result 04_reward 05_table_after; do
-                  test -s "$captures/$frame.png" || { echo "Missing native capture: $captures/$frame.png"; return 1; }
-                done
-              elif ! grep -q '^KENNELS_LIVE_NO_OFFER ' "$log"; then
-                tail -60 "$log"; return 1
-              fi
-            fi
-            rm -rf "$home"
-            if [[ "$MODE" == native ]]; then
-              grep -E '^KENNELS_LIVE_(PASS|NO_OFFER) ' "$log"
-            elif [[ "$expect" == pass ]]; then grep '^KENNELS_LIVE_PASS ' "$log"; else grep '^KENNELS_LIVE_NO_OFFER ' "$log"; fi
-          }
-          export -f run_case
-          if [[ "$MODE" == headless ]]; then
-            xargs -P2 -n5 bash -c 'run_case "$@"' _ < docs/qa/combat_diversity_511/cases.txt
-            python3 scripts/ci/verify_kennels_live_campaign.py "$dest/logs" "$dest/results.json"
-          else
-            while read -r role seed policy plan expect; do
-              run_case "$role" "$seed" "$policy" "$plan" "$expect"
-            done < docs/qa/combat_diversity_511/cases.txt
-            python3 scripts/ci/verify_kennels_live_campaign.py "$dest/logs" "$dest/results.json" --native
-          fi
+          XDG_DATA_HOME=$(mktemp -d) timeout 180s "$GODOT" --headless --path . -s res://addons/gut/gut_cmdln.gd -gconfig= -gtest=res://tests/unit/test_kennels_native_qa_loader.gd,res://tests/unit/test_d367_oak_table_pack.gd -gexit 2>&1 | tee "$RUNNER_TEMP/kennels-live-deck/gut.log"
+      - name: Play genuine F5 cases from Main to restored post-Kennels Table
+        run: bash scripts/ci/run_kennels_live_cohort.sh "$MODE" "$RUNNER_TEMP/kennels-live-deck"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: kennels-live-deck-${{ matrix.mode }}
           path: ${{ runner.temp }}/kennels-live-deck/
+          if-no-files-found: error
+          retention-days: 14
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        protagonist: [knight, ranger, mage]
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - name: Import and run native shard
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/kennels-native"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+          bash scripts/ci/run_kennels_live_cohort.sh native "$dest" "${{ matrix.protagonist }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kennels-native-${{ matrix.protagonist }}
+          path: ${{ runner.temp }}/kennels-native/
+          if-no-files-found: error
+          retention-days: 14
+  native-aggregate:
+    needs: native
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kennels-native-*
+          path: ${{ runner.temp }}/kennels-shards
+      - name: Verify all exact native receipts (strict engine AND gameplay)
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/kennels-shards"
+          dest="$RUNNER_TEMP/kennels-native-aggregate"
+          mkdir -p "$dest/logs" "$dest/screenshots"
+          git rev-parse HEAD > "$dest/revision.txt"
+          for role in knight ranger mage; do
+            shard="$src/kennels-native-$role"
+            cmp "$shard/revision.txt" "$dest/revision.txt"
+            test "$(find "$shard/logs" -name '*.log' | wc -l)" -eq 10
+            test "$(find "$shard/logs" -name '*.exit' | wc -l)" -eq 10
+            for file in "$shard/logs"/*; do
+              name=$(basename "$file")
+              [[ "$name" == "$role-"* && ! -e "$dest/logs/$name" ]]
+              cp "$file" "$dest/logs/"
+            done
+            for capture in "$shard/screenshots"/*; do
+              name=$(basename "$capture")
+              [[ "$name" == "$role-"* && ! -e "$dest/screenshots/$name" ]]
+              cp -r "$capture" "$dest/screenshots/"
+            done
+          done
+          python3 scripts/ci/verify_kennels_live_campaign.py "$dest/logs" "$dest/results.json" --candidate --native
+          test "${{ needs.native.result }}" = success
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kennels-native-aggregate-results
+          path: |
+            ${{ runner.temp }}/kennels-native-aggregate/revision.txt
+            ${{ runner.temp }}/kennels-native-aggregate/results.json
           if-no-files-found: error
           retention-days: 14

@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**2026-12-08 — Last Battery 6.17 / Kennels dependency.** [Report](COMBAT_DIVERSITY_6_17.md). #162 5.11b warm headless 30/30 strict clean, native coverage and actual input/aggregate CI pending. Stack validated 80 canonical + 15 real natural + 2 Kennels, GUT 16/16. Next inspect exact CI, native natural and production loading frame/startup/peak, owner/rights before admission. No production change.
+
 **2026-12-08 — Battery 6.16 actual natural F5-path pilot.** [Report](COMBAT_DIVERSITY_6_16.md). Exact canonical native, boot native, model ZIP verification complete; actual disposable headless 15/15 clean after exit drain, two natural wins and two refusals. Next independent #162 native lifetime gate confirmed by raw logs, broader actual native campaign/production loading frame/startup/peak, Ranger-led/formation1/VII opportunities and owner/rights review. No production list or loader switch.
 
 **2026-12-08 — Battery 6.15 model proof.** [Report](COMBAT_DIVERSITY_6_15.md): exact repeat 288 role/seed model cohort, no early offers, hold/reject/return covered, old 46/47 v3 disk fixtures restored. Next exact native 6.14 boot/canonical + own real natural F5 routes, human art, production frame/startup/peak. Keep new card off-deck and #162/rights gates separate.

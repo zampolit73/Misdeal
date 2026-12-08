@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## 2026-12-08 — Last Battery 6.17 stacked Kennels candidate
+
+- Corrected #162 coverage/lifetime diagnosis, synchronized independent 5.11b QA repair into Battery stack while retaining both exact distinct driver gates. Warm Kennels local 30/30 strict, 12 wins; combined GUT 16/16 (174), Battery staged 80/80 and natural 15/15 clean 206, two Kennels actual spot checks clean even with both flags enabled. Native #162 CI and production/owner/rights remain. No main merge.
+
 ## 2026-12-08 — Last Battery 6.16 actual off-deck campaign
 
 - Independently verified exact 6.14 native canonical and boot evidence plus 6.15 model. Added actual isolated Main→Table→Battle→Reward→Continue natural pilot, fixed QA-only terminal WAV drain; final 15/15 clean, 206 checks, 2 wins/2 refusals/11 no-offer. New exact-gate GUT 8/8 (94), strict CI and receipts. No live deck, production loader or RNG changes. Confirmed #162 native exit diagnostics independently.

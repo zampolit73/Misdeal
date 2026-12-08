@@ -333,12 +333,14 @@ func _prepare_boot_scene_scripts() -> void:
 func _load_scene(scene_path: String) -> PackedScene:
 	if _qa_battery_direct_load_enabled():
 		return ResourceLoader.load(scene_path, "PackedScene") as PackedScene
+	var kennels_loader := preload("res://scripts/dev/qa_kennels_scene_loader.gd")
+	var kennels_warm: bool = kennels_loader.enabled()
 	var prepared_scripts: Array[Resource] = []
 	var warm_enabled := _qa_scene_script_warm_allowed(OS.is_debug_build(), OS.get_user_data_dir(), DisplayServer.get_name(), OS.get_cmdline_args(), OS.get_environment("MISDEAL_QA_WARM_SCENE_SCRIPTS"))
 	var warm_us := 0
-	if warm_enabled:
+	if kennels_warm or warm_enabled:
 		var start := Time.get_ticks_usec()
-		prepared_scripts = _warm_scene_scripts(scene_path)
+		prepared_scripts = kennels_loader.prepare(scene_path) if kennels_warm else _warm_scene_scripts(scene_path)
 		warm_us = Time.get_ticks_usec()-start
 	var request_start := Time.get_ticks_usec()
 	# Threaded loading keeps the outgoing scene on screen instead of freezing on
@@ -347,7 +349,7 @@ func _load_scene(scene_path: String) -> PackedScene:
 	var request_error: Error = ResourceLoader.load_threaded_request(
 		scene_path,
 		"PackedScene",
-		not warm_enabled
+		not (warm_enabled or kennels_warm)
 	)
 
 	if request_error != OK and request_error != ERR_BUSY:
@@ -365,7 +367,9 @@ func _load_scene(scene_path: String) -> PackedScene:
 				await get_tree().process_frame
 			ResourceLoader.THREAD_LOAD_LOADED:
 				var loaded := ResourceLoader.load_threaded_get(scene_path) as PackedScene
-				if warm_enabled:
+				if kennels_warm:
+					print("KENNELS_SCRIPT_WARM ", JSON.stringify({"scene":scene_path,"scripts":prepared_scripts.size(),"prepare_us":warm_us,"threaded_wait_us":Time.get_ticks_usec()-request_start,"subthreads":false,"loaded":loaded!=null}))
+				elif warm_enabled:
 					print("SCENE_SCRIPT_WARM ", JSON.stringify({"scene": scene_path, "scripts": prepared_scripts.size(), "main_thread_us": warm_us, "threaded_wait_us": Time.get_ticks_usec()-request_start, "subthreads": false, "loaded": loaded != null, "boot_prepared": _boot_prepared_paths.has(scene_path)}))
 				return loaded
 			ResourceLoader.THREAD_LOAD_FAILED:

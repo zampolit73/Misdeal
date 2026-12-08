@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**2026-12-08 — Stacked QA isolation.** Preserve #162 original semantic control and strict warmed independent candidate; both distinct exact debug driver opt-ins are disjoint even when both env flags set. Original F5/F6 and non-QA release loader unchanged; after-terminal drain emits renderer sync manually only on headless. Neither candidate, limited sample nor developer visual self-review implies live deck admission. [6.17 report](COMBAT_DIVERSITY_6_17.md).
+
 **2026-12-08 — Actual off-deck trial and headless teardown.** Candidate append scoped to before protagonist confirmation in exact disposable driver; retain legacy global RNG and normal scene/actions, no synthetic build/outcome, no exact seed contract. Only QA debug headless warm-single, terminal mixer drain strictly after result (no further gameplay); engine diagnostics remain strict. Do not generalize to production or admit candidate from finite pilot. [6.16 report](COMBAT_DIVERSITY_6_16.md).
 
 **2026-12-08 — Last Battery natural draw candidate proof only.** Keep provisional eligibility VI, tier 1. Test an append to the disposable model's remaining pool while leaving production list unchanged; existing saves must restore their exact IDs, not be migrated into new pools. Sample distribution is not a commitment to guaranteed encounter frequency or production RNG change. [6.15 report](COMBAT_DIVERSITY_6_15.md).
