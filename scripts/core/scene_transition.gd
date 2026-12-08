@@ -191,13 +191,22 @@ func reload_current() -> void:
 
 
 func _load_scene(scene_path: String) -> PackedScene:
+	var qa_loader := preload("res://scripts/dev/qa_kennels_scene_loader.gd")
+	var qa_warm: bool = qa_loader.enabled()
+	var prepared_scripts: Array[Resource] = []
+	var prepare_us := 0
+	if qa_warm:
+		var start := Time.get_ticks_usec()
+		prepared_scripts = qa_loader.prepare(scene_path)
+		prepare_us = Time.get_ticks_usec()-start
+	var request_start := Time.get_ticks_usec()
 	# Threaded loading keeps the outgoing scene on screen instead of freezing on
 	# an empty viewport. Cached scenes may report ERR_BUSY; load_threaded_get()
 	# still resolves them through the existing request/cache.
 	var request_error: Error = ResourceLoader.load_threaded_request(
 		scene_path,
 		"PackedScene",
-		true
+		not qa_warm
 	)
 
 	if request_error != OK and request_error != ERR_BUSY:
@@ -214,7 +223,10 @@ func _load_scene(scene_path: String) -> PackedScene:
 			ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 				await get_tree().process_frame
 			ResourceLoader.THREAD_LOAD_LOADED:
-				return ResourceLoader.load_threaded_get(scene_path) as PackedScene
+				var loaded := ResourceLoader.load_threaded_get(scene_path) as PackedScene
+				if qa_warm:
+					print("KENNELS_SCRIPT_WARM ", JSON.stringify({"scene":scene_path,"scripts":prepared_scripts.size(),"prepare_us":prepare_us,"threaded_wait_us":Time.get_ticks_usec()-request_start,"subthreads":false,"loaded":loaded!=null}))
+				return loaded
 			ResourceLoader.THREAD_LOAD_FAILED:
 				push_error("Threaded scene load failed: %s" % scene_path)
 				return null

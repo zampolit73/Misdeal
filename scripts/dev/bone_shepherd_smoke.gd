@@ -122,9 +122,9 @@ func _validate_resources() -> void:
 		if deck_ids.has(card_id):
 			errors.append("Duplicate Act I card ID: " + String(card_id))
 		deck_ids[card_id] = true
-	if deck_ids.size() != 46:
-		errors.append("Act I must include 46 unique ordinary cards after Armory promotion")
-	for required_id in ["bone_shepherd", "funeral_procession", "defiled_laboratory", "threadbare_theatre", "cursed_armory"]:
+	if deck_ids.size() != 47:
+		errors.append("Act I must include 47 unique ordinary cards after Kennels promotion")
+	for required_id in ["bone_shepherd", "funeral_procession", "defiled_laboratory", "threadbare_theatre", "cursed_armory", "cursed_kennels"]:
 		if not deck_ids.has(required_id):
 			errors.append("Missing approved Act I card: " + required_id)
 	var art := ART_CATALOG.get_run_card_texture("bone_shepherd")

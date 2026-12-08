@@ -35,6 +35,8 @@ def read(path):
     trial = [json.loads(line[14:]) for line in log.splitlines() if line.startswith("KENNELS_TRIAL ")]
     need(control and trial and control[-1]["kind"] == "summary", f"{path}: incomplete")
     need(control[-1]["status"] == "ended", f"{path}: not terminal")
+    frozen = one(control, "historical_pool")
+    need(frozen["ids"] == historical_pool_ids() and frozen["count"] == 46, f"{path}: wrong pre-5.11 pool")
     need(all(not row["save_error"] for row in trial), f"{path}: invalid save")
     need(all(QA_ID not in row["save"].get("formation", {}) for row in trial),
          f"{path}: unregistered QA formation persisted")
@@ -188,7 +190,7 @@ def compare(directory, case):
         target = da["target"]
         offered = da["details"]["offered"]
         if target:
-            need(da["details"]["chosen"] == db["details"]["chosen"] == target and target in offered and target != "cursed_armory",
+            need(da["details"]["chosen"] == db["details"]["chosen"] == target and target in offered and target not in ("cursed_armory", "cursed_kennels"),
                  "target not naturally offered or is promoted Armory")
             need(card_type(target) == "tier_0_combat", "control is not an ordinary early combat")
             sa, sb = (rows(x[1],"battle_start")[0] for x in (a,b))
@@ -214,12 +216,17 @@ def card_type(card_id):
     return f"tier_{tier.group(1)}_{kind.group(1)}"
 
 
-def pool_snapshot():
+def historical_pool_ids():
     source = Path("scripts/core/run_state.gd").read_text()
     section = source.split("const ACT1_CARD_IDS := [", 1)[1].split("]", 1)[0]
     ids = re.findall(r'^\s*"([^"]+)"', section, re.MULTILINE)
-    need(len(ids) == len(set(ids)) and QA_ID not in ids and "cursed_armory" in ids, "invalid diagnostic pool")
-    return {"ordinary_count":len(ids), "by_tier_and_type":dict(sorted(Counter(card_type(i) for i in ids).items()))}
+    need(len(ids) == len(set(ids)) == 47 and QA_ID not in ids and "cursed_armory" in ids and "cursed_kennels" in ids, "invalid live pool")
+    return [card for card in ids if card != "cursed_kennels"]
+
+
+def pool_snapshot():
+    ids = historical_pool_ids()
+    return {"ordinary_count":len(ids), "live_count":47,"scope":"historical pre-5.11 diagnostic pool", "by_tier_and_type":dict(sorted(Counter(card_type(i) for i in ids).items()))}
 
 
 def individual(route):

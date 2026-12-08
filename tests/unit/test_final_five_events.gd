@@ -24,14 +24,14 @@ func fixture(id: String, count: int = 1) -> void:
 	RunState.wizard_debt_active = true
 
 func test_deck_resources_and_unique_art() -> void:
-	assert_eq(RunState.ACT1_CARD_IDS.size(),46, "40 original + 5 final events + Cursed Armory")
+	assert_eq(RunState.ACT1_CARD_IDS.size(),47, "40 original + 5 final events + Armory and Kennels")
 	var seen := {}
 	var pictures := {}
 	for id in RunState.ACT1_CARD_IDS:
 		assert_false(seen.has(id))
 		seen[id] = true
 		assert_not_null(RunState.get_card(id))
-	assert_true(seen.has("cursed_armory"), "Keep the promoted independent combat card")
+	assert_true(seen.has("cursed_armory") and seen.has("cursed_kennels"), "Keep both independent combat cards")
 	for id in EVENTS.IDS:
 		assert_true(seen.has(id), "Keep all five authored event cards: "+id)
 		var card := RunState.get_card(id)

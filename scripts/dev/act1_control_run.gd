@@ -21,6 +21,8 @@ var travel_count := 0
 var selected := []
 var battle_results := []
 var last_deals := 0
+var _historical_pool_prepared := false
+var _control_exit_pending := false
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -61,10 +63,47 @@ func _first(buttons: Array, kind: String, data: Dictionary = {}) -> bool:
 
 func _finish(status: String) -> void:
 	_log("summary",{"status":status,"state":_snapshot(),"battles":battles,"wins":wins,"last_deals":last_deals,"travel":travel_count,"selected":selected,"battle_results":battle_results,"reason":state.run_end_reason})
-	quit(0 if status=="ended" else 1)
+	_request_control_exit(0 if status=="ended" else 1)
+
+# QA-only: fixed-fps headless gameplay can outrun the wall-clock mixer.
+# A subclass can request a terminal drain after the last recorded action.
+func _control_exit_drain_enabled() -> bool:
+	return false
+
+func _request_control_exit(code: int) -> void:
+	if not _control_exit_drain_enabled():
+		quit(code)
+		return
+	if _control_exit_pending:
+		return
+	_control_exit_pending = true
+	# A no-offer probe may still record the current frame's ordinary deal,
+	# exactly as with SceneTree.quit(); never advance the driver another frame.
+	call_deferred("_drain_control_exit", code)
+
+func _drain_control_exit(code: int) -> void:
+	paused = true
+	var voices := 0
+	for kind in ["AudioStreamPlayer", "AudioStreamPlayer2D", "AudioStreamPlayer3D"]:
+		for voice in root.find_children("*", kind, true, false):
+			voice.process_mode = Node.PROCESS_MODE_ALWAYS
+			voice.stop()
+			voice.stream = null
+			voices += 1
+	var deadline := Time.get_ticks_msec() + 2000
+	while Time.get_ticks_msec() < deadline:
+		await process_frame
+		OS.delay_msec(5)
+		if DisplayServer.get_name()=="headless": RenderingServer.frame_post_draw.emit()
+	print("QA_EXIT_DRAIN ", JSON.stringify({"voices": voices, "wall_ms": 2000}))
+	quit(code)
 
 func _choose_control_offer(_options: Array, default_pick: Array) -> Array:
 	return default_pick
+
+# Historical pre-5.11 diagnostics replay the 46-card pool. Ordinary F5 runs never opt in.
+func _use_pre_kennels_pool() -> bool:
+	return false
 
 # Optional QA-only observer; ordinary control runs never intercept actions.
 func _control_scene_action(_scene: Node, _path: String) -> bool:
@@ -93,6 +132,8 @@ func _run() -> void:
 	change_scene_to_file("res://scenes/main/main.tscn")
 	while total_frames<500000:
 		await process_frame
+		if _control_exit_pending:
+			return
 		total_frames+=1
 		# Match the existing release QA observer in headless mode.
 		if DisplayServer.get_name()=="headless": RenderingServer.frame_post_draw.emit()
@@ -113,6 +154,14 @@ func _run() -> void:
 			continue
 		if scene_frames<25 or root.get_node("SceneTransition")._busy: continue
 		var path := s.scene_file_path.get_file().get_basename()
+		if path == "class_select" and _use_pre_kennels_pool() and not _historical_pool_prepared:
+			if not state.current_offer_ids.is_empty() or state.cards_resolved != 0 or state.has_chosen_protagonist() or state.remaining_card_ids.count("cursed_kennels") != 1:
+				push_error("CONTROL: cannot replay historical pool before the first deal")
+				quit(1)
+				return
+			state.remaining_card_ids.erase("cursed_kennels")
+			_historical_pool_prepared = true
+			_log("historical_pool", {"ids":state.remaining_card_ids.duplicate(),"count":state.remaining_card_ids.size()})
 		if _control_scene_action(s, path): continue
 		match path:
 			"main": _click(s.start_button,"new_game")

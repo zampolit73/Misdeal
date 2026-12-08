@@ -86,3 +86,29 @@ func test_card_touch_shared_cooldown_and_quiet_ui_bus() -> void:
 	var stream := shared.stream
 	SoundDirector.play_card_touch(true)
 	assert_same(shared.stream, stream, "Shared cue also throttles lift/lay")
+
+
+func test_card_touch_keeps_immutable_streams_and_shared_cooldown() -> void:
+	SoundDirector._last_card_touch_ms = -100000
+	SoundDirector.play_card_touch(false)
+	var lift: AudioStreamPlayer = SoundDirector._card_touch
+	var lift_stream := lift.stream
+	SoundDirector._last_card_touch_ms = -100000
+	SoundDirector.play_card_touch(true)
+	var lay: AudioStreamPlayer = SoundDirector._card_touch
+	var lay_stream := lay.stream
+	assert_ne(lift, lay, "Separate persistent voices")
+	assert_ne(lift_stream, lay_stream, "Distinct approved cues")
+	assert_same(lift.stream, lift_stream, "Landing never replaces lift WAV")
+	assert_eq(lay.bus, "UI")
+	assert_almost_eq(lay.volume_db, -22.0, 0.01)
+	assert_eq(SoundDirector._card_touch_voices.size(), 2)
+	# The one cooldown remains shared across both inputs.
+	SoundDirector.play_card_touch(false)
+	assert_same(SoundDirector._card_touch, lay)
+	SoundDirector._last_card_touch_ms = -100000
+	SoundDirector.play_card_touch(false)
+	assert_same(SoundDirector._card_touch, lift)
+	assert_same(lay.stream, lay_stream, "Lift never replaces landing WAV")
+	lift.stop()
+	lay.stop()

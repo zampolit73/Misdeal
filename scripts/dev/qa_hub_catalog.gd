@@ -394,7 +394,7 @@ static func entries() -> Array[Dictionary]:
 			"search":"diversity510 kennels registered campaign",
 			"variant_label":"Расстановка / давление:",
 			"variants":[{"label":"Первый пёс сверху · полное здоровье","value":0},{"label":"Первый пёс снизу · полное здоровье","value":1},{"label":"Первый пёс сверху · 1 HP (стресс-тест)","value":2},{"label":"Первый пёс снизу · 1 HP (стресс-тест)","value":3}],
-			"desc":"Две самостоятельные карты: Караульная Псарня (+50% HP гончих) и Костяной пастырь. Отдельный QA-профиль; пока не в обычной колоде. F9 — новый тест, F10 — хаб."})
+			"desc":"Две самостоятельные карты: Караульная Псарня (+50% HP гончих) и Костяной пастырь. Отдельный QA-профиль; карта доступна и в обычной колоде. F9 — новый тест, F10 — хаб."})
 		rows.append({"id":registered_id+"_resume","act":"I","group":"БОЙ","title":"ПСАРНЯ · "+roman+" · ПРОДОЛЖИТЬ НОВУЮ КАРТУ",
 			"scene":"res://scenes/main/main.tscn","prep":"","kennels_campaign_slot":slot,"kennels_registered":true,"kennels_campaign_resume":true,
 			"search":"diversity510 kennels registered campaign",
