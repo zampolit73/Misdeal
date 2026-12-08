@@ -3,6 +3,7 @@ const SAVE := preload("res://scripts/core/run_save_service.gd")
 const MEMORY := preload("res://scripts/memory/memory_profile.gd")
 var service: RefCounted
 func before_each() -> void:
+	assert_eq(DirAccess.make_dir_recursive_absolute("res://.tmp"),OK,"isolated test save directory")
 	service=SAVE.new()
 	SAVE.shared=service
 	MEMORY.shared=MEMORY.new()
@@ -15,6 +16,15 @@ func test_all_authored_fields_are_audited() -> void:
 	var names:=[]
 	for item in RunState.get_script().get_script_property_list():
 		if item.usage & PROPERTY_USAGE_SCRIPT_VARIABLE: names.append(item.name)
+	# The opt-in RNG object is the sole non-FIELDS script variable. Its
+	# independently validated int64 receipt is stored as a top-level QA key,
+	# never an unserializable Resource or a live schema field.
+	assert_has(names,"act1_random")
+	assert_does_not_have(SAVE.FIELDS,"act1_random")
+	assert_true(RunState.act1_random is RefCounted)
+	assert_false(RunState.act1_random.enabled())
+	assert_false(service.snapshot(RunState).has("qa_act1_rng"))
+	names.erase("act1_random")
 	assert_eq(names.size(),SAVE.FIELDS.size())
 	for key in names: assert_has(SAVE.FIELDS,key)
 func test_roundtrip_all_roles_and_no_partial_corrupt_load() -> void:
@@ -221,3 +231,33 @@ func test_next_run_keeps_collection_and_failed_reset_keeps_run() -> void:
 	assert_false(service.prepare_new_game())
 	assert_eq(FileAccess.get_file_as_bytes(service.path),previous)
 	assert_eq(MEMORY.instance().unlocked,["SG13"])
+
+func test_initial_reward_phase_is_pure_and_legacy_blank_remains_valid() -> void:
+	for entry in [["bone_patrol","normal_loot"],["crypt_guard","elite_artifact"],["death_wager","death_wager"]]:
+		RunState.reset_run()
+		RunState.choose_protagonist("mage")
+		RunState.current_offer_ids.assign([entry[0],"moon_seal"])
+		assert_true(RunState.choose_card(entry[0]))
+		RunState.last_battle_won=true
+		var before: Dictionary=service.snapshot(RunState,SAVE.REWARD)
+		assert_eq(SAVE.initial_reward_phase(RunState),"major_upgrade")
+		assert_eq(service.snapshot(RunState,SAVE.REWARD).state,before.state)
+		assert_true(service.validate(before,RunState),"legacy blank victory checkpoint")
+		RunState.claimed_upgrade_tiers.append(RunState.get_active_card().tier)
+		before=service.snapshot(RunState,SAVE.REWARD)
+		assert_eq(SAVE.initial_reward_phase(RunState),entry[1])
+		assert_eq(service.snapshot(RunState,SAVE.REWARD).state,before.state)
+		assert_true(service.validate(service.snapshot(RunState,SAVE.REWARD,entry[1]),RunState))
+
+func test_autosave_signature_includes_phase_but_not_wall_clock() -> void:
+	var menu := get_tree().root.get_node("RunMenu")
+	RunState.current_offer_ids.assign(["death_wager","moon_seal"])
+	assert_true(RunState.choose_card("death_wager"))
+	RunState.last_battle_won=true
+	var wager: Dictionary=service.snapshot(RunState,SAVE.REWARD,"death_wager")
+	var bonus: Dictionary=wager.duplicate(true)
+	bonus.phase="bonus_upgrade"
+	var later: Dictionary=wager.duplicate(true)
+	later.saved_at="2099-12-31T23:59:59"
+	assert_eq(menu._signature_for(wager.duplicate(true)),menu._signature_for(later))
+	assert_ne(menu._signature_for(wager),menu._signature_for(bonus),"phase-only transitions are distinct")

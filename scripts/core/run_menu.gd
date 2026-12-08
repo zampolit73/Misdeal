@@ -24,25 +24,49 @@ func safe_scene() -> String:
 		if scene.get("selection_locked") or scene.get("deal_in_progress"): return ""
 		return path
 	if path==SAVE.REWARD:
-		for button in scene.get("reward_buttons"):
-			if not button.disabled: return path
+		if scene.reward_input_locked or scene.reward_completed or scene.reward_mode.is_empty(): return ""
+		for index in scene.reward_buttons.size():
+			# The original buttons also back the DS3 development/wager/relic views.
+			if not scene.option_ids[index].is_empty() and not scene.reward_buttons[index].disabled: return path
 	if path=="res://scenes/event/act_choice.tscn" and scene.get("resolved"):
 		return SAVE.TABLE
 	if path=="res://scenes/run_end/run_end.tscn": return SAVE.TABLE
 	return ""
 
+func _phase(path: String) -> String:
+	return str(get_tree().current_scene.get("reward_mode")) if path==SAVE.REWARD else ""
+
 func checkpoint() -> bool:
 	var path := safe_scene()
 	if path.is_empty(): return false
 	if path==SAVE.CAMPAIGN: return get_tree().current_scene.campaign_checkpoint()
-	var phase := ""
-	if path==SAVE.REWARD: phase=str(get_tree().current_scene.get("reward_mode"))
-	var ok: bool=SAVE.instance().write_slot(RunState,path,phase)
+	var ok: bool=SAVE.instance().write_slot(RunState,path,_phase(path))
 	if ok: last_signature = signature()
 	return ok
 
+func _signature_for(data: Dictionary) -> String:
+	# Phase is meaningful; only wall-clock time is excluded.
+	data.erase("saved_at")
+	return var_to_bytes(data).hex_encode()
+
 func signature() -> String:
-	return var_to_bytes(SAVE.instance().snapshot(RunState,safe_scene())).hex_encode()
+	var path := safe_scene()
+	if path.is_empty(): return ""
+	return _signature_for(SAVE.instance().snapshot(RunState,path,_phase(path)))
+
+# Reward builds random offers before exposing them. Persist that exact
+# boundary even when the 0.5s periodic tick has not arrived yet.
+func checkpoint_reward_choice(scene: Node) -> void:
+	if get_tree().current_scene != scene or safe_scene()!=SAVE.REWARD or not RunState.has_chosen_protagonist() or not RunState.has_active_card() or not RunState.last_battle_won:
+		return
+	var service := SAVE.instance()
+	if service.path.is_empty(): return # presentation-only QA
+	var key := signature()
+	var on_disk: Dictionary = service.read_slot(RunState)
+	if not on_disk.is_empty() and _signature_for(on_disk)==key:
+		last_signature=key
+	else:
+		checkpoint()
 
 func _process(delta: float) -> void:
 	if get_tree().paused: return
@@ -50,11 +74,9 @@ func _process(delta: float) -> void:
 	if timer<0.5: return
 	timer=0
 	if safe_scene().is_empty() or safe_scene()==SAVE.CAMPAIGN or not RunState.has_chosen_protagonist(): return
-	# Time is excluded from the change detector.
-	var data: Dictionary=SAVE.instance().snapshot(RunState,safe_scene())
-	data.erase("saved_at")
-	var key:=var_to_bytes(data).hex_encode()
-	if key!=last_signature and checkpoint(): last_signature=key
+	var key:=signature()
+	if key!=last_signature:
+		checkpoint()
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not(event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE): return

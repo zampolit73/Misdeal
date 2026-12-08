@@ -1961,7 +1961,7 @@ func _finish_battle(player_won: bool) -> void:
 			RunState.gold += int(payout.effect_value)
 			side_objective_reward_text += "\n%s · +%d золота" % [payout.title, int(payout.effect_value)]
 		if RunState.has_active_card():
-			RUN_SAVE.instance().write_slot(RunState, RUN_SAVE.REWARD)
+			RUN_SAVE.instance().write_slot(RunState, RUN_SAVE.REWARD, RUN_SAVE.initial_reward_phase(RunState))
 		_play_battle_audio("victory")
 		result_label.text = "ПОБЕДА"
 		if _is_boss_encounter():

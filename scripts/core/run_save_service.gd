@@ -25,6 +25,19 @@ static func instance() -> RefCounted:
 			shared.path = "user://current_run.json"
 	return shared
 
+# The battle checkpoint and the first Reward screen must agree even if no
+# autosave tick occurred. This is a pure classification: no offer or RNG draw.
+static func initial_reward_phase(state: Node) -> String:
+	if state.is_major_upgrade_due_for_active_card():
+		return "major_upgrade"
+	var card: RunCardData = state.get_active_card()
+	if card != null:
+		if card.card_id == "death_wager":
+			return "death_wager"
+		if card.card_id == "crypt_guard":
+			return "elite_artifact"
+	return "normal_loot"
+
 func snapshot(state: Node, scene: String = TABLE, phase: String = "") -> Dictionary:
 	var values := {}
 	for key in FIELDS:
