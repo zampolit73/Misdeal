@@ -16,3 +16,19 @@ Same five historical pilots, all nine prior controls, exact fresh Continue.
 No independent frozen target fight before the pilot passes. No promotion from
 five cases; strict individual no-new-down / no lost win, full 66+9, native
 and player review gates unchanged.
+
+## Historical screening frozen before additional battles
+
+The five-case diagnostic returned 5/5 wins, 0 human downs, 47.048% mean
+carried loss, 15 bolt contacts, 6201 checks, no replay rejects or new
+individual downs against nine controls. All ten fresh routes completed
+cleanly. Six nonfatal >5pp deltas remain. This is not acceptance.
+Freeze every 66 historical profile from the actual 6.9g result, including
+all 13 individually rejected guard cases as a first screening subset.
+First verify the natural mounted probe and checkpoint against the archived
+66-case receipt, then execute level and its Continue. Any new down versus
+an actual archived control or lost win disqualifies the candidate. No target
+fight on the nine independent holdouts unless the historical screen and
+full prior controls pass. Compare all cohort mean/contact gates before
+promotion. This historical screen is not a waiver of remaining audio
+teardown, native or F5 gates.
