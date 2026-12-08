@@ -2,18 +2,17 @@ extends CanvasLayer
 signal finished
 const VIS := preload("res://scripts/travel/travel_actor_visuals.gd")
 const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
-const PANORAMA := preload("res://scripts/travel/travel_panorama.gd")
 const GROUND_FX := preload("res://scripts/travel/travel_ground_fx.gd")
 const STAGING := preload("res://scripts/travel/travel_staging_v4.gd")
 const V3 := preload("res://scripts/travel/travel_v3_motion.gd")
-const FORGE_V5 := preload("res://scripts/travel/cinematic_v5/forge_v5.gd")
-const MERCHANT_V5 := preload("res://scripts/travel/cinematic_v5/merchant_v5.gd")
-const ROAD_V5 := preload("res://scripts/travel/cinematic_v5/road_v5.gd")
-const CAMP_V5 := preload("res://scripts/travel/cinematic_v5/camp_v5.gd")
-const RELIC_V5 := preload("res://scripts/travel/cinematic_v5/relic_v5.gd")
-const RITUAL_V5 := preload("res://scripts/travel/cinematic_v5/ritual_v5.gd")
-const FINAL_V5 := preload("res://scripts/travel/cinematic_v5/final_v5.gd")
-const RESCUE_V5 := preload("res://scripts/travel/cinematic_v5/rescue_v5.gd")
+const FORGE_V5_PATH := "res://scripts/travel/cinematic_v5/forge_v5.gd"
+const MERCHANT_V5_PATH := "res://scripts/travel/cinematic_v5/merchant_v5.gd"
+const ROAD_V5_PATH := "res://scripts/travel/cinematic_v5/road_v5.gd"
+const CAMP_V5_PATH := "res://scripts/travel/cinematic_v5/camp_v5.gd"
+const RELIC_V5_PATH := "res://scripts/travel/cinematic_v5/relic_v5.gd"
+const RITUAL_V5_PATH := "res://scripts/travel/cinematic_v5/ritual_v5.gd"
+const FINAL_V5_PATH := "res://scripts/travel/cinematic_v5/final_v5.gd"
+const RESCUE_V5_PATH := "res://scripts/travel/cinematic_v5/rescue_v5.gd"
 # Explicit production allowlist; future F6 candidates are not auto-activated.
 const LIVE_MERCHANT_IDS := ["candle_seller", "blood_ledger", "gravedigger_shop"]
 const LIVE_ROAD_IDS := ["rattling_bridge", "whispering_well", "lost_purse"]
@@ -147,10 +146,27 @@ func _ready() -> void:
 	available = true
 	update_frame()
 
+static func _cinematic_script_path(id: String) -> String:
+	if id == "curse_forge": return FORGE_V5_PATH
+	if id in LIVE_MERCHANT_IDS: return MERCHANT_V5_PATH
+	if id in LIVE_ROAD_IDS: return ROAD_V5_PATH
+	if id in LIVE_CAMP_IDS: return CAMP_V5_PATH
+	if id in LIVE_RELIC_IDS: return RELIC_V5_PATH
+	if id in LIVE_RITUAL_IDS: return RITUAL_V5_PATH
+	if id in LIVE_FINAL_IDS: return FINAL_V5_PATH
+	if id in LIVE_RESCUE_IDS: return RESCUE_V5_PATH
+	return ""
+
 func _build_cinematic_v5() -> bool:
 	var id := str(context.get("resolved_card_id", ""))
 	# Only explicitly accepted scene IDs may replace their V4 presentation.
-	if id != "curse_forge" and id not in LIVE_MERCHANT_IDS and id not in LIVE_ROAD_IDS and id not in LIVE_CAMP_IDS and id not in LIVE_RELIC_IDS and id not in LIVE_RITUAL_IDS and id not in LIVE_FINAL_IDS and id not in LIVE_RESCUE_IDS: return false
+	var path := _cinematic_script_path(id)
+	if path.is_empty(): return false
+	# Load only the explicitly selected family; V4 and ordinary battle
+	# travel must not compile all eight V5 scripts on first presentation.
+	var script := load(path) as Script
+	if script == null or not script.can_instantiate(): return false
+	var film: Node2D = script.new()
 	# Render the authored z-order into one texture. The existing CanvasGroup
 	# can then cross-dissolve it once, keeping captions/skip above the movie.
 	var viewport := SubViewport.new()
@@ -159,23 +175,6 @@ func _build_cinematic_v5() -> bool:
 	viewport.disable_3d = true
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	stage.add_child(viewport)
-	var film: Node2D
-	if id == "curse_forge":
-		film = FORGE_V5.new()
-	elif id in LIVE_MERCHANT_IDS:
-		film = MERCHANT_V5.new()
-	elif id in LIVE_ROAD_IDS:
-		film = ROAD_V5.new()
-	elif id in LIVE_CAMP_IDS:
-		film = CAMP_V5.new()
-	elif id in LIVE_RELIC_IDS:
-		film = RELIC_V5.new()
-	elif id in LIVE_RITUAL_IDS:
-		film = RITUAL_V5.new()
-	elif id in LIVE_RESCUE_IDS:
-		film = RESCUE_V5.new()
-	else:
-		film = FINAL_V5.new()
 	viewport.add_child(film)
 	var roles: Array = context.get("party_roles", [])
 	var action := str(context.get("visual_action", ""))
@@ -202,15 +201,15 @@ func _build_cinematic_v5() -> bool:
 		camp_v5 = film
 	elif id in LIVE_RELIC_IDS:
 		relic_v5 = film
-		SoundDirector.play_scene_cue(self, "dungeon" if id=="debtor_bones" else "wind", -26.0, 1.0, RELIC_V5.DURATION)
+		SoundDirector.play_scene_cue(self, "dungeon" if id=="debtor_bones" else "wind", -26.0, 1.0, film.DURATION)
 	elif id in LIVE_RITUAL_IDS:
 		ritual_v5 = film
-		SoundDirector.play_scene_cue(self, "dungeon" if id=="echo_crypt" else "wind", -26.0, 1.0, RITUAL_V5.DURATION)
+		SoundDirector.play_scene_cue(self, "dungeon" if id=="echo_crypt" else "wind", -26.0, 1.0, film.DURATION)
 	elif id in LIVE_RESCUE_IDS:
 		rescue_v5 = film
 	else:
 		final_v5 = film
-		SoundDirector.play_scene_cue(self, "dungeon" if id in ["false_weights","faceless_card"] else "wind", -26.0, 1.0, FINAL_V5.DURATION)
+		SoundDirector.play_scene_cue(self, "dungeon" if id in ["false_weights","faceless_card"] else "wind", -26.0, 1.0, film.DURATION)
 	var picture := TextureRect.new()
 	picture.name = "ForgeV5Picture" if id == "curse_forge" else ("MerchantV5Picture" if id in LIVE_MERCHANT_IDS else ("RoadV5Picture" if id in LIVE_ROAD_IDS else ("CampV5Picture" if id in LIVE_CAMP_IDS else "RelicV5Picture")))
 	if id in LIVE_RITUAL_IDS: picture.name = "RitualV5Picture"
@@ -274,18 +273,18 @@ func _play_travel_cues(previous: float) -> void:
 			for beat in forge_v5.strikes:
 				if previous < beat and elapsed >= beat:
 					SoundDirector.play_scene_cue(self, "metal", -10.0)
-			if forge_v5.action != "leave" and previous < FORGE_V5.HANDOFF and elapsed >= FORGE_V5.HANDOFF:
+			if forge_v5.action != "leave" and previous < film.HANDOFF and elapsed >= film.HANDOFF:
 				SoundDirector.play_scene_cue(self, "coins", -12.0)
 		elif film == road_v5:
 			# Match the accepted F6 road cues, including the silent detail shot.
-			if previous < ROAD_V5.HANDOFF and elapsed >= ROAD_V5.HANDOFF:
+			if previous < film.HANDOFF and elapsed >= film.HANDOFF:
 				if road_v5.scene_id == "rattling_bridge" and road_v5.action in ["rush_failure", "recruit"]:
 					SoundDirector.play_scene_cue(self, "creak", -15.0)
 				elif road_v5.action in ["rush_success", "scavenge", "loot_recruitment", "rescue_gold", "pay_refund", "pay_upgrade", "pay_relic", "safe", "greedy", "all_in"]:
 					SoundDirector.play_scene_cue(self, "coins", -12.0)
 		elif film == camp_v5:
 			# Exact cues from the accepted Camp F6, shared Ambient bus.
-			if previous < CAMP_V5.HANDOFF and elapsed >= CAMP_V5.HANDOFF:
+			if previous < film.HANDOFF and elapsed >= film.HANDOFF:
 				if camp_v5.action == "rescue_gold":
 					SoundDirector.play_scene_cue(self, "coins", -12.0)
 				elif camp_v5.action in ["hobnails","knight","loot","abandon_loot"]:
@@ -294,9 +293,9 @@ func _play_travel_cues(previous: float) -> void:
 					SoundDirector.play_scene_cue(self, "cloth-hit", -22.0)
 		elif film == relic_v5:
 			# Same beats and samples as the accepted continuous relic preview.
-			if previous < RELIC_V5.DETAIL_IN and elapsed >= RELIC_V5.DETAIL_IN and relic_v5.action.begins_with("gamble"):
+			if previous < film.DETAIL_IN and elapsed >= film.DETAIL_IN and relic_v5.action.begins_with("gamble"):
 				SoundDirector.play_scene_cue(self, "dice", -13.0)
-			if previous < RELIC_V5.HANDOFF and elapsed >= RELIC_V5.HANDOFF:
+			if previous < film.HANDOFF and elapsed >= film.HANDOFF:
 				if relic_v5.action in ["gold","safe","gamble_success"]:
 					SoundDirector.play_scene_cue(self, "coins", -12.0)
 				elif relic_v5.action=="break" and relic_v5.scene_id=="debtor_bones":
@@ -307,7 +306,7 @@ func _play_travel_cues(previous: float) -> void:
 					SoundDirector.play_scene_cue(self, "cloth-hit", -22.0)
 		elif film == ritual_v5:
 			# Same samples, gain and handoff as the approved ritual preview.
-			if previous < RITUAL_V5.HANDOFF and elapsed >= RITUAL_V5.HANDOFF:
+			if previous < film.HANDOFF and elapsed >= film.HANDOFF:
 				var action: String = ritual_v5.action
 				if action in ["gold", "keep", "sell"] or action.begins_with("gold_"):
 					SoundDirector.play_scene_cue(self, "coins", -12.0)
@@ -321,7 +320,7 @@ func _play_travel_cues(previous: float) -> void:
 					SoundDirector.play_scene_cue(self, "paper", -18.0)
 		elif film == final_v5:
 			# Exact accepted final-five F6 handoff samples and gains.
-			if previous < FINAL_V5.HANDOFF and elapsed >= FINAL_V5.HANDOFF:
+			if previous < film.HANDOFF and elapsed >= film.HANDOFF:
 				var action: String = final_v5.action
 				if action in ["silence","reveal_gold","burn_gold","bribe","bribe_scar","witnessless"] or action.ends_with("_empty"):
 					SoundDirector.play_scene_cue(self, "coins", -12.0)
@@ -335,12 +334,12 @@ func _play_travel_cues(previous: float) -> void:
 					SoundDirector.play_scene_cue(self, "paper", -18.0)
 		elif film == rescue_v5:
 			# Exact accepted F6 rescue handoff samples and gains.
-			if previous < RESCUE_V5.HANDOFF and elapsed >= RESCUE_V5.HANDOFF:
+			if previous < film.HANDOFF and elapsed >= film.HANDOFF:
 				if rescue_v5.scene_id == "chained_prisoner" and rescue_v5.action in ["recruit","mentor","chains_relic","chains_empty","loot_recruitment","loot"]:
 					SoundDirector.play_scene_cue(self, "metal", -15.0)
 				elif (rescue_v5.scene_id=="black_altar" and rescue_v5.action=="rescue_gold") or (rescue_v5.scene_id=="jack" and rescue_v5.action=="token"):
 					SoundDirector.play_scene_cue(self, "coins", -12.0)
-		elif previous < MERCHANT_V5.HANDOFF and elapsed >= MERCHANT_V5.HANDOFF:
+		elif previous < film.HANDOFF and elapsed >= film.HANDOFF:
 			# Exact approved F6 cues, now using the common in-game Ambient bus.
 			# Ledger refusal closes its book; other refusals have no purchase cue.
 			if merchant_v5.scene_id == "blood_ledger" and merchant_v5.action != "gold":
@@ -413,8 +412,9 @@ func _active_cinematic() -> Node2D:
 	return rescue_v5 if is_instance_valid(rescue_v5) else null
 
 func duration() -> float:
-	if is_instance_valid(_active_cinematic()):
-		return FORGE_V5.DURATION
+	var film := _active_cinematic()
+	if is_instance_valid(film):
+		return film.DURATION
 	return clampf(float(context.get("duration_sec",4.0)),3.0,5.0)
 
 func update_frame() -> void:
@@ -429,7 +429,7 @@ func update_frame() -> void:
 		film.seek(time)
 		if film == merchant_v5 and merchant_v5.scene_id == "blood_ledger" and merchant_v5.action == "blood":
 			var line := "Книга раскрыта. В строке ещё нет подписи."
-			if time >= MERCHANT_V5.HANDOFF:
+			if time >= film.HANDOFF:
 				line = "Книга приняла плату."
 				var finding := String(context.get("blood_ledger_finding", ""))
 				if not finding.is_empty():

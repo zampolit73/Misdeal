@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**2026-12-08 — Last Battery 6.22 cold overlay scope.** [Report](COMBAT_DIVERSITY_6_22.md). Selected film only, zero V5 for ordinary battle/V4, 10 fresh paired cases exact, 554 live/12403 checks clean. Both actual natural wins unchanged, full-frame gate unresolved. Next measure camp/rescue ready hot paths, especially ash_rest; separate systemic stalls from arena acceptance. Latest native/owner/rights still open.
+
 **2026-12-08 — Last Battery 6.21 Travel latency.** [Report](COMBAT_DIVERSITY_6_21.md). Exact motion/pixels of nine actual films with 72–90% less CPU seek time, eight smoke families clean; two natural campaigns exact. 6.19 native canonical/natural clean, latest 6.20 native/6.21 paired native pending. Arena content functional; remaining global transition stalls separate from arena, measure cold Travel overlay load/construction. Dedicated card owner, release rights and ordinary loader performance/lifetime before deck admission.
 
 **2026-12-08 — Last Battery 6.20 planner optimization.** [Report](COMBAT_DIVERSITY_6_20.md). Preparation UI build ~80% faster in two natural Battery fights, same terminal and control geometry, native new revision pending. #162 official candidate native aggregate green; first 6.18 native clean natural win, X11 software full-frame fails. Continue bounded loader/performance and owner/rights before deck admission; no more tactical/art redesign without a specific defect.

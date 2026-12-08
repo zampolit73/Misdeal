@@ -1,0 +1,79 @@
+name: Last Battery selected Travel overlay regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [art/battery-role-concepts]
+    paths:
+      - '.github/workflows/battery-travel-overlay-cold.yml'
+      - 'scripts/travel/travel_transition.gd'
+      - 'scripts/travel/cinematic_v5/*_v5.gd'
+      - 'scripts/dev/travel_overlay_cold_probe.gd'
+      - 'scripts/ci/verify_travel_overlay_cold.py'
+permissions:
+  contents: read
+env:
+  GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+jobs:
+  overlay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/travel-overlay-cold"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Exact fresh-process scope, headless and X11
+        run: |
+          set -euo pipefail
+          for renderer in headless X11; do
+            dest="$RUNNER_TEMP/travel-overlay-cold/$renderer"
+            mkdir -p "$dest"
+            for case in forge merchant road camp relic ritual final rescue battle legacy; do
+              home=$(mktemp -d /tmp/misdeal-control-622-XXXXXX)
+              status=0
+              if [ "$renderer" = headless ]; then
+                XDG_DATA_HOME="$home" timeout 120s "$GODOT" --headless --path . --script res://scripts/dev/travel_overlay_cold_probe.gd -- "$case" candidate > "$dest/$case.log" 2>&1 || status=$?
+              else
+                XDG_DATA_HOME="$home" timeout 180s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/travel_overlay_cold_probe.gd -- "$case" candidate > "$dest/$case.log" 2>&1 || status=$?
+              fi
+              echo "$status" > "$dest/$case.exit"
+              rm -rf "$home"
+            done
+            python3 scripts/ci/verify_travel_overlay_cold.py "$dest" "$renderer"
+          done
+      - name: Actual router and live cue regressions
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/travel-overlay-cold/live"
+          mkdir -p "$dest"
+          for family in forge merchant road camp relic ritual final rescue; do
+            home=$(mktemp -d /tmp/misdeal-control-622-XXXXXX)
+            XDG_DATA_HOME="$home" timeout 300s "$GODOT" --headless --path . --script "res://scripts/dev/travel_${family}_v5_live_smoke.gd" --fixed-fps 60 2>&1 | tee "$dest/$family.log"
+            rm -rf "$home"
+            if grep -Eq '^SCRIPT ERROR|^ERROR:|^WARNING:' "$dest/$family.log"; then exit 1; fi
+            case "$family" in
+              forge) expected='19 V5 contexts · 236 checks · 0 failures (fallback-only=false)' ;;
+              merchant) expected='69 V5 contexts · 1879 checks · 0 failures (fallback-only=false)' ;;
+              road) expected='112 contexts · 2207 checks · 0 failures (fallback-only=false)' ;;
+              camp) expected='91 contexts · 2104 checks · 0 failures (fallback-only=false, missing-boots=false)' ;;
+              relic) expected='39 contexts · 1017 checks · 0 failures' ;;
+              ritual) expected='54 contexts · 1407 checks · 0 failures' ;;
+              final) expected='84 contexts · 2193 checks · 0 failures' ;;
+              rescue) expected='86 contexts · 1360 checks · 0 failures' ;;
+            esac
+            test "$(grep -Fxc "TRAVEL_${family^^}_V5_LIVE_SMOKE: $expected" "$dest/$family.log")" = 1
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery-travel-overlay-cold
+          path: ${{ runner.temp }}/travel-overlay-cold
+          if-no-files-found: error
+          retention-days: 14

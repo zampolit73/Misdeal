@@ -1,0 +1,1357 @@
+{
+  "base_revision": "15f58c4b11cda73396062ff159fe5f91cc910578",
+  "godot": "4.7.2",
+  "local_renderer": "headless",
+  "cold_pairs": {
+    "renderer": "headless",
+    "cases": [
+      {
+        "after_packed": [],
+        "after_ready": [
+          "forge"
+        ],
+        "arm": "candidate",
+        "before": [],
+        "case": "forge",
+        "load_us": 81675,
+        "path": "res://scripts/travel/cinematic_v5/forge_v5.gd",
+        "ready_us": 484521,
+        "renderer": "headless",
+        "log_sha256": "6cca652f50c4eaf0c4ba1f5e27c5b75ba520f566fb8aa4142d9da378a067c77b",
+        "state_sha256": "604517f31a7379f7919fe7974c231b46e5fccab6c9d106ac866a7b40da8650d0",
+        "reference": {
+          "after_packed": [
+            "forge",
+            "merchant",
+            "road",
+            "camp",
+            "relic",
+            "ritual",
+            "final",
+            "rescue"
+          ],
+          "after_ready": [
+            "forge",
+            "merchant",
+            "road",
+            "camp",
+            "relic",
+            "ritual",
+            "final",
+            "rescue"
+          ],
+          "arm": "reference",
+          "before": [],
+          "case": "forge",
+          "load_us": 257945,
+          "path": "res://scripts/travel/cinematic_v5/forge_v5.gd",
+          "ready_us": 464178,
+          "renderer": "headless",
+          "log_sha256": "764317bacce7f50d02d65bbf7badfa318499318bb47379956520340ca15754c8"
+        }
+      },
+      {
+        "after_packed": [],
+        "after_ready": [
+          "forge",
+          "merchant"
+        ],
+        "arm": "candidate",
+        "before": [],
+        "case": "merchant",
+        "load_us": 70119,
+        "path": "res://scripts/travel/cinematic_v5/merchant_v5.gd",
+        "ready_us": 361081,
+        "renderer": "headless",
+        "log_sha256": "fa68672d5cd6f166992d0306740abf1826504bb64334b2a3c8648af9d1a645b4",
+        "state_sha256": "7df455fa1c312136464af1ee2732961297f6bcc167f1ab4dd9b8126b4669a664",
+        "reference": {
+          "after_packed": [
+            "forge",
+            "merchant",
+            "road",
+            "camp",
+            "relic",
+            "ritual",
+            "final",
+            "rescue"
+          ],
+          "after_ready": [
+            "forge",
+            "merchant",
+            "road",
+            "camp",
+            "relic",
+            "ritual",
+            "final",
+            "rescue"
+          ],
+          "arm": "reference",
+          "before": [],
+          "case": "merchant",
+          "load_us": 251072,
+          "path": "res://scripts/travel/cinematic_v5/merchant_v5.gd",
+          "ready_us": 358268,
+          "renderer": "headless",
+          "log_sha256": "b1cc40b616da7ebcf98cfcdc773e9b74edd128452fc88197fec8887b09a6c9f6"
+        }
+      },
+      {
+        "after_packed": [],
+        "after_ready": [
+          "forge",
+          "road"
+        ],
+        "arm": "candidate",
+        "before": [],
+        "case": "road",
+        "load_us": 81372,
+        "path": "res://scripts/travel/cinematic_v5/road_v5.gd",
+        "ready_us": 308722,
+        "renderer": "headless",
+        "log_sha256": "692525a4713116bb0c93ff0a118092c463cab470cfddf43ccd3d23ddd5e66aac",
+        "state_sha256": "e66a0ed64ca786332a43089b86d60d8ce48e5a2130d1347766be54131efba466",
+        "reference": {
+          "after_packed": [
+            "forge",
+            "merchant",
+            "road",
+            "camp",
+            "relic",
+            "ritual",
+            "final",
+            "rescue"
+          ],
+          "after_ready": [
+            "forge",
+            "merchant",
+            "road",
+            "camp",
+            "relic",
+            "ritual",
+            "final",
+            "rescue"
+          ],
+          "arm": "reference",
+          "before": [],
+          "case": "road",
+          "load_us": 211872,
+          "path": "res://scripts/travel/cinematic_v5/road_v5.gd",
+          "ready_us": 283357,
+          "renderer": "headless",
+          "log_sha256": "d471a3d7e8d292e4581259d74df92051304e9370c80b6fbab5c1fe95cef7c358"
+        }
+      },
+      {
+        "after_packed": [],
+        "after_ready": [
+          "forge",
+          "camp",
+          "rescue"
+        ],
+        "arm": "candidate",
+        "before": [],
+        "case": "camp",
+        "load_us": 74174,
+        "path": "res://scripts/travel/cinematic_v5/camp_v5.gd",
+        "ready_us": 454690,
+        "renderer": "headless",
+        "log_sha256": "1b3e4b4f3133c33fb2fc0c6a2403b8c3e55fff8aa2e21b35e4899fcaf35c95c2",
+        "state_sha256": "c2bc004d4315c5ccd25d289361211775faf4ce254fb249be6145d675d3e86bc7",
+        "reference": {
+          "after_packed": [
+            "forge",
+            "merchant",
+            "road",
+            "camp",
+            "relic",
+            "ritual",
+            "final",
+            "rescue"
+          ],
+          "after_ready": [
+            "forge",
+            "merchant",
+            "road",
+            "camp",
+            "relic",
+            "ritual",
+            "final",
+            "rescue"
+          ],
+          "arm": "reference",
+          "before": [],
+          "case": "camp",
+          "load_us": 256510,
+          "path": "res://scripts/travel/cinematic_v5/camp_v5.gd",
+          "ready_us": 497765,
+          "renderer": "headless",
+          "log_sha256": "de36c1d57b83935b0541bf24754a6b2ffe3fdab7a17203190f3cc29c5d416c2b"
+        }
+      },
+      {
+        "after_packed": [],
+        "after_ready": [
+          "forge",
+          "relic",
+          "rescue"
+        ],
+        "arm": "candidate",
+        "before": [],
+        "case": "relic",
+        "load_us": 165664,
+        "path": "res://scripts/travel/cinematic_v5/relic_v5.gd",
+        "ready_us": 398908,
+        "renderer": "headless",
+        "log_sha256": "f588c40104b13dd377295fe4e3c1e3b1df5bbf819d98a10ea0529009fbe5f2ff",
+        "state_sha256": "ba0a50feca7a67e1b211db55ca9436425b1915e0239167d940ee8b56a7773229",
+        "reference": {
+          "after_packed": [
+            "forge",
+            "merchant",
+            "road",
+            "camp",
+            "relic",
+            "ritual",
+            "final",
+            "rescue"
+          ],
+          "after_ready": [
+            "forge",
+            "merchant",
+            "road",
+            "camp",
+            "relic",
+            "ritual",
+            "final",
+            "rescue"
+          ],
+          "arm": "reference",
+          "before": [],
+          "case": "relic",
+          "load_us": 237412,
+          "path": "res://scripts/travel/cinematic_v5/relic_v5.gd",
+          "ready_us": 330601,
+          "renderer": "headless",
+          "log_sha256": "3b3fd39514bdcd772530bb0cc305cd3e3404a76d1cd266e01e3704c683115f64"
+        }
+      },
+      {
+        "after_packed": [],
+        "after_ready": [
+          "forge",
+          "relic",
+          "ritual",
+          "rescue"
+        ],
+        "arm": "candidate",
+        "before": [],
+        "case": "ritual",
+        "load_us": 72514,
+        "path": "res://scripts/travel/cinematic_v5/ritual_v5.gd",
+        "ready_us": 372102,
+        "renderer": "headless",
+        "log_sha256": "daf903c64ca29af3cdb8882f2e8a11dd6f3a9c93d451de8bec24f8ceed733077",
+        "state_sha256": "d36374dc0658bf118f4dd0978c55b2ce4246d0936ccd1e1981d78dc96a62983f",
+        "reference": {
+          "after_packed": [
+            "forge",
+            "merchant",
+            "road",
+            "camp",
+            "relic",
+            "ritual",
+            "final",
+            "rescue"
+          ],
+          "after_ready": [
+            "forge",
+            "merchant",
+            "road",
+            "camp",
+            "relic",
+            "ritual",
+            "final",
+            "rescue"
+          ],
+          "arm": "reference",
+          "before": [],
+          "case": "ritual",
+          "load_us": 221238,
+          "path": "res://scripts/travel/cinematic_v5/ritual_v5.gd",
+          "ready_us": 332186,
+          "renderer": "headless",
+          "log_sha256": "b6b18fea1c74755524e95dffce619b1ecdbeb0bc246f122d2e4b6ea37c3842f4"
+        }
+      },
+      {
+        "after_packed": [],
+        "after_ready": [
+          "forge",
+          "relic",
+          "final",
+          "rescue"
+        ],
+        "arm": "candidate",
+        "before": [],
+        "case": "final",
+        "load_us": 75280,
+        "path": "res://scripts/travel/cinematic_v5/final_v5.gd",
+        "ready_us": 457883,
+        "renderer": "headless",
+        "log_sha256": "95a0fc2f7e762133a781b4d2a3e7f0c67cfbb4b33d2170f2c2de7424058a291b",
+        "state_sha256": "a6d9c8472ee7f934ea6f2e8b2670cc927c8f52c23fafedf65c41060b4e5a09e8",
+        "reference": {
+          "after_packed": [
+            "forge",
+            "merchant",
+            "road",
+            "camp",
+            "relic",
+            "ritual",
+            "final",
+            "rescue"
+          ],
+          "after_ready": [
+            "forge",
+            "merchant",
+            "road",
+            "camp",
+            "relic",
+            "ritual",
+            "final",
+            "rescue"
+          ],
+          "arm": "reference",
+          "before": [],
+          "case": "final",
+          "load_us": 260885,
+          "path": "res://scripts/travel/cinematic_v5/final_v5.gd",
+          "ready_us": 343880,
+          "renderer": "headless",
+          "log_sha256": "4c1e126873564edd05e7989173ab7caa9b65106cc8c8c432e4530dc9c7e29722"
+        }
+      },
+      {
+        "after_packed": [],
+        "after_ready": [
+          "forge",
+          "rescue"
+        ],
+        "arm": "candidate",
+        "before": [],
+        "case": "rescue",
+        "load_us": 66892,
+        "path": "res://scripts/travel/cinematic_v5/rescue_v5.gd",
+        "ready_us": 458243,
+        "renderer": "headless",
+        "log_sha256": "5693be8237f32db0d99604b830446cb706415211604333824c89a685d3874460",
+        "state_sha256": "8cb05c20880570d89d9763736d25bd295b18ccb9a6fd2cfa71a0e63d82506150",
+        "reference": {
+          "after_packed": [
+            "forge",
+            "merchant",
+            "road",
+            "camp",
+            "relic",
+            "ritual",
+            "final",
+            "rescue"
+          ],
+          "after_ready": [
+            "forge",
+            "merchant",
+            "road",
+            "camp",
+            "relic",
+            "ritual",
+            "final",
+            "rescue"
+          ],
+          "arm": "reference",
+          "before": [],
+          "case": "rescue",
+          "load_us": 195561,
+          "path": "res://scripts/travel/cinematic_v5/rescue_v5.gd",
+          "ready_us": 447274,
+          "renderer": "headless",
+          "log_sha256": "17fea84cc879be2311b262017ec7f385bf0fd892da7420357e47aec2b7491100"
+        }
+      },
+      {
+        "after_packed": [],
+        "after_ready": [],
+        "arm": "candidate",
+        "before": [],
+        "case": "battle",
+        "load_us": 70187,
+        "path": "",
+        "ready_us": 319219,
+        "renderer": "headless",
+        "log_sha256": "f22686fe2b644ffc5c70e30948b7cfcd5bd914fafc0720bd7fb9fd60584f1888",
+        "state_sha256": "433e4900481a4500833c4150d208c9fda2d81c9d60828782ad77ac5b0fd3f690",
+        "reference": {
+          "after_packed": [
+            "forge",
+            "merchant",
+            "road",
+            "camp",
+            "relic",
+            "ritual",
+            "final",
+            "rescue"
+          ],
+          "after_ready": [
+            "forge",
+            "merchant",
+            "road",
+            "camp",
+            "relic",
+            "ritual",
+            "final",
+            "rescue"
+          ],
+          "arm": "reference",
+          "before": [],
+          "case": "battle",
+          "load_us": 194926,
+          "path": "",
+          "ready_us": 303191,
+          "renderer": "headless",
+          "log_sha256": "e6d17e943f0602a59d29161e1c28be9c6902d7dad5c69b40aa69580be77119fd"
+        }
+      },
+      {
+        "after_packed": [],
+        "after_ready": [],
+        "arm": "candidate",
+        "before": [],
+        "case": "legacy",
+        "load_us": 69401,
+        "path": "",
+        "ready_us": 219403,
+        "renderer": "headless",
+        "log_sha256": "1ca80d66167a71b477fa02d27f6e570ee9dc4cf9efdeb7193e35995598a8873e",
+        "state_sha256": "433e4900481a4500833c4150d208c9fda2d81c9d60828782ad77ac5b0fd3f690",
+        "reference": {
+          "after_packed": [
+            "forge",
+            "merchant",
+            "road",
+            "camp",
+            "relic",
+            "ritual",
+            "final",
+            "rescue"
+          ],
+          "after_ready": [
+            "forge",
+            "merchant",
+            "road",
+            "camp",
+            "relic",
+            "ritual",
+            "final",
+            "rescue"
+          ],
+          "arm": "reference",
+          "before": [],
+          "case": "legacy",
+          "load_us": 315606,
+          "path": "",
+          "ready_us": 226209,
+          "renderer": "headless",
+          "log_sha256": "03ac4f67347018c7d723bfb56ba2d1dfa89d0babebf078942824d88be02c9959"
+        }
+      }
+    ],
+    "exact_cases": 10,
+    "paired_reference": true
+  },
+  "live_smoke": {
+    "camp": {
+      "contexts": 91,
+      "checks": 2104,
+      "failures": 0,
+      "exit": 0,
+      "log_sha256": "6aa439372b66af8eecc0e202cf8f40c0abe16c6b59d46f1d87eff18e5b976964"
+    },
+    "final": {
+      "contexts": 84,
+      "checks": 2193,
+      "failures": 0,
+      "exit": 0,
+      "log_sha256": "989afbab783d65abb142ee2fc8564b6e801756aacda8bb23b91023e86a72a6a1"
+    },
+    "forge": {
+      "contexts": 19,
+      "checks": 236,
+      "failures": 0,
+      "exit": 0,
+      "log_sha256": "616710a4bdb8c70d31aeaa29059c3f4f47f7151ca382e0a392065d1da86df632"
+    },
+    "merchant": {
+      "contexts": 69,
+      "checks": 1879,
+      "failures": 0,
+      "exit": 0,
+      "log_sha256": "cf0f94900f0fc3b3adc90454720d25ff58fb1a5f101183d8bcc81fed8b2bd5b1"
+    },
+    "relic": {
+      "contexts": 39,
+      "checks": 1017,
+      "failures": 0,
+      "exit": 0,
+      "log_sha256": "e8daee11c241fa3a00f9c4b6dae0431bbcc9db4a712754b90fd7cebe15e27ad3"
+    },
+    "rescue": {
+      "contexts": 86,
+      "checks": 1360,
+      "failures": 0,
+      "exit": 0,
+      "log_sha256": "8a119dba2c08dfcb629eddf662176485c17bf31919094750c4c43e640bc3724e"
+    },
+    "ritual": {
+      "contexts": 54,
+      "checks": 1407,
+      "failures": 0,
+      "exit": 0,
+      "log_sha256": "de63a64b5365e109651ee6110a1c6924cf3f31ca2ee84228166421882cdc8814"
+    },
+    "road": {
+      "contexts": 112,
+      "checks": 2207,
+      "failures": 0,
+      "exit": 0,
+      "log_sha256": "d54e9204241a87a36c95356a30e58f5fca932ecb0038ee23f87644e5ca7a4a53"
+    }
+  },
+  "negative_verifier_rejections": [
+    "eager_candidate_cache",
+    "changed_pose",
+    "missing_case"
+  ],
+  "real_campaign": {
+    "knight-29602": {
+      "before_profile": {
+        "clean": true,
+        "log_sha256": "720702729a02f19c9668098607633396f76df97c4246c6ab3a5237efe75450cd",
+        "terminal_sha256": "61b1bc645429d07e927df9c34da1cc07243474dfcae1ed1408b9fff91b6edd53",
+        "checks": 24,
+        "process": {
+          "frames": 5061,
+          "max_us": 396040,
+          "over_100ms": 17,
+          "over_50ms": 21,
+          "p50_us": 354,
+          "p95_us": 912,
+          "p99_us": 4524
+        },
+        "host": {
+          "wall_us": 10952833,
+          "peak_rss_kib": 378964,
+          "exit_code": 0,
+          "renderer": "headless",
+          "arm": "boot"
+        },
+        "full_process_budget_50ms_pass": false,
+        "travel_phases": [
+          {
+            "id": "candle_seller",
+            "instantiate_us": 31,
+            "load_us": 221925,
+            "ready_us": 171072
+          },
+          {
+            "id": "lost_purse",
+            "instantiate_us": 25,
+            "load_us": 122,
+            "ready_us": 102293
+          },
+          {
+            "id": "cursed_kennels",
+            "instantiate_us": 34,
+            "load_us": 159,
+            "ready_us": 189950
+          },
+          {
+            "id": "ash_rest",
+            "instantiate_us": 27,
+            "load_us": 86,
+            "ready_us": 319359
+          },
+          {
+            "id": "echo_crypt",
+            "instantiate_us": 25,
+            "load_us": 79,
+            "ready_us": 98195
+          },
+          {
+            "id": "last_battery",
+            "instantiate_us": 28,
+            "load_us": 111,
+            "ready_us": 3663
+          }
+        ],
+        "ready_subphases": [
+          {
+            "data_us": 28465,
+            "film_us": 136877,
+            "id": "candle_seller",
+            "total_us": 170910,
+            "ui_us": 5143
+          },
+          {
+            "data_us": 17163,
+            "film_us": 80568,
+            "id": "lost_purse",
+            "total_us": 102194,
+            "ui_us": 4116
+          },
+          {
+            "data_us": 26346,
+            "film_us": 288068,
+            "id": "ash_rest",
+            "total_us": 319232,
+            "ui_us": 4085
+          },
+          {
+            "data_us": 370,
+            "film_us": 93592,
+            "id": "echo_crypt",
+            "total_us": 98077,
+            "ui_us": 4034
+          }
+        ]
+      },
+      "after_profile": {
+        "clean": true,
+        "log_sha256": "cc7eab023f940de991a194bbae463b2c5fce4daa6e0858a044e809d50292e885",
+        "terminal_sha256": "61b1bc645429d07e927df9c34da1cc07243474dfcae1ed1408b9fff91b6edd53",
+        "checks": 24,
+        "process": {
+          "frames": 5032,
+          "max_us": 415275,
+          "over_100ms": 17,
+          "over_50ms": 22,
+          "p50_us": 396,
+          "p95_us": 1008,
+          "p99_us": 4974
+        },
+        "host": {
+          "wall_us": 11474896,
+          "peak_rss_kib": 378880,
+          "exit_code": 0,
+          "renderer": "headless",
+          "arm": "boot"
+        },
+        "full_process_budget_50ms_pass": false,
+        "travel_phases": [
+          {
+            "id": "candle_seller",
+            "instantiate_us": 57,
+            "load_us": 52427,
+            "ready_us": 219687
+          },
+          {
+            "id": "lost_purse",
+            "instantiate_us": 25,
+            "load_us": 86,
+            "ready_us": 125307
+          },
+          {
+            "id": "cursed_kennels",
+            "instantiate_us": 35,
+            "load_us": 144,
+            "ready_us": 166158
+          },
+          {
+            "id": "ash_rest",
+            "instantiate_us": 31,
+            "load_us": 84,
+            "ready_us": 411727
+          },
+          {
+            "id": "echo_crypt",
+            "instantiate_us": 29,
+            "load_us": 110,
+            "ready_us": 149696
+          },
+          {
+            "id": "last_battery",
+            "instantiate_us": 38,
+            "load_us": 159,
+            "ready_us": 5444
+          }
+        ],
+        "ready_subphases": [
+          {
+            "data_us": 35314,
+            "film_us": 177781,
+            "id": "candle_seller",
+            "total_us": 219503,
+            "ui_us": 5889
+          },
+          {
+            "data_us": 17799,
+            "film_us": 102443,
+            "id": "lost_purse",
+            "total_us": 125191,
+            "ui_us": 4441
+          },
+          {
+            "data_us": 23252,
+            "film_us": 382968,
+            "id": "ash_rest",
+            "total_us": 411626,
+            "ui_us": 4570
+          },
+          {
+            "data_us": 277,
+            "film_us": 144550,
+            "id": "echo_crypt",
+            "total_us": 149596,
+            "ui_us": 4680
+          }
+        ]
+      },
+      "final_uninstrumented": {
+        "clean": true,
+        "log_sha256": "0e3c87508a4cd32d4aa6a644b2ce88a9a532a8881aac4f85e4b655934c7ede8b",
+        "terminal_sha256": "61b1bc645429d07e927df9c34da1cc07243474dfcae1ed1408b9fff91b6edd53",
+        "checks": 24,
+        "process": {
+          "frames": 5167,
+          "max_us": 388428,
+          "over_100ms": 15,
+          "over_50ms": 21,
+          "p50_us": 346,
+          "p95_us": 909,
+          "p99_us": 4309
+        },
+        "host": {
+          "wall_us": 10352081,
+          "peak_rss_kib": 379508,
+          "exit_code": 0,
+          "renderer": "headless",
+          "arm": "boot"
+        },
+        "full_process_budget_50ms_pass": false,
+        "travel_phases": [],
+        "ready_subphases": []
+      }
+    },
+    "mage-29604": {
+      "before_profile": {
+        "clean": true,
+        "log_sha256": "79aeb60f7e7c5a75c70ab79e60e89ecfd04d69822cf7f6868756b19ee0553b76",
+        "terminal_sha256": "0abfafff27699eeca30d3bb19c7e56610de3ff721dec74fbe9e355f386f606eb",
+        "checks": 81,
+        "process": {
+          "frames": 6510,
+          "max_us": 776292,
+          "over_100ms": 18,
+          "over_50ms": 29,
+          "p50_us": 408,
+          "p95_us": 1171,
+          "p99_us": 6369
+        },
+        "host": {
+          "wall_us": 13645382,
+          "peak_rss_kib": 420568,
+          "exit_code": 0,
+          "renderer": "headless",
+          "arm": "boot"
+        },
+        "full_process_budget_50ms_pass": false,
+        "travel_phases": [
+          {
+            "id": "moon_seal",
+            "instantiate_us": 192,
+            "load_us": 524327,
+            "ready_us": 247503
+          },
+          {
+            "id": "bone_shepherd",
+            "instantiate_us": 36,
+            "load_us": 160,
+            "ready_us": 115304
+          },
+          {
+            "id": "ash_rest",
+            "instantiate_us": 26,
+            "load_us": 89,
+            "ready_us": 451908
+          },
+          {
+            "id": "candle_seller",
+            "instantiate_us": 34,
+            "load_us": 127,
+            "ready_us": 68881
+          },
+          {
+            "id": "false_weights",
+            "instantiate_us": 25,
+            "load_us": 158,
+            "ready_us": 66534
+          },
+          {
+            "id": "gravedigger_shop",
+            "instantiate_us": 843,
+            "load_us": 322,
+            "ready_us": 121905
+          },
+          {
+            "id": "court_of_the_mute",
+            "instantiate_us": 82,
+            "load_us": 124,
+            "ready_us": 4321
+          },
+          {
+            "id": "last_battery",
+            "instantiate_us": 37,
+            "load_us": 151,
+            "ready_us": 4587
+          }
+        ],
+        "ready_subphases": [
+          {
+            "data_us": 25716,
+            "film_us": 213304,
+            "id": "moon_seal",
+            "total_us": 247319,
+            "ui_us": 7387
+          },
+          {
+            "data_us": 170,
+            "film_us": 444649,
+            "id": "ash_rest",
+            "total_us": 451594,
+            "ui_us": 6686
+          },
+          {
+            "data_us": 25874,
+            "film_us": 38254,
+            "id": "candle_seller",
+            "total_us": 68776,
+            "ui_us": 3949
+          },
+          {
+            "data_us": 21930,
+            "film_us": 40100,
+            "id": "false_weights",
+            "total_us": 66388,
+            "ui_us": 4093
+          },
+          {
+            "data_us": 34432,
+            "film_us": 78537,
+            "id": "gravedigger_shop",
+            "total_us": 121449,
+            "ui_us": 7636
+          }
+        ]
+      },
+      "after_profile": {
+        "clean": true,
+        "log_sha256": "f2c730ee0fc57eaf8f271118258e5005578056380c93c3105bd62ae2129176c9",
+        "terminal_sha256": "0abfafff27699eeca30d3bb19c7e56610de3ff721dec74fbe9e355f386f606eb",
+        "checks": 81,
+        "process": {
+          "frames": 6608,
+          "max_us": 503508,
+          "over_100ms": 20,
+          "over_50ms": 26,
+          "p50_us": 398,
+          "p95_us": 1124,
+          "p99_us": 4605
+        },
+        "host": {
+          "wall_us": 12267113,
+          "peak_rss_kib": 421144,
+          "exit_code": 0,
+          "renderer": "headless",
+          "arm": "boot"
+        },
+        "full_process_budget_50ms_pass": false,
+        "travel_phases": [
+          {
+            "id": "moon_seal",
+            "instantiate_us": 280,
+            "load_us": 182499,
+            "ready_us": 316748
+          },
+          {
+            "id": "bone_shepherd",
+            "instantiate_us": 31,
+            "load_us": 121,
+            "ready_us": 165191
+          },
+          {
+            "id": "ash_rest",
+            "instantiate_us": 25,
+            "load_us": 78,
+            "ready_us": 287176
+          },
+          {
+            "id": "candle_seller",
+            "instantiate_us": 27,
+            "load_us": 80,
+            "ready_us": 108646
+          },
+          {
+            "id": "false_weights",
+            "instantiate_us": 26,
+            "load_us": 79,
+            "ready_us": 160334
+          },
+          {
+            "id": "gravedigger_shop",
+            "instantiate_us": 30,
+            "load_us": 94,
+            "ready_us": 116970
+          },
+          {
+            "id": "court_of_the_mute",
+            "instantiate_us": 31,
+            "load_us": 131,
+            "ready_us": 4633
+          },
+          {
+            "id": "last_battery",
+            "instantiate_us": 38,
+            "load_us": 153,
+            "ready_us": 4582
+          }
+        ],
+        "ready_subphases": [
+          {
+            "data_us": 35827,
+            "film_us": 272887,
+            "id": "moon_seal",
+            "total_us": 316276,
+            "ui_us": 6605
+          },
+          {
+            "data_us": 125,
+            "film_us": 282671,
+            "id": "ash_rest",
+            "total_us": 287026,
+            "ui_us": 4155
+          },
+          {
+            "data_us": 28142,
+            "film_us": 74981,
+            "id": "candle_seller",
+            "total_us": 108534,
+            "ui_us": 5031
+          },
+          {
+            "data_us": 16901,
+            "film_us": 137576,
+            "id": "false_weights",
+            "total_us": 160232,
+            "ui_us": 5514
+          },
+          {
+            "data_us": 18308,
+            "film_us": 92584,
+            "id": "gravedigger_shop",
+            "total_us": 116870,
+            "ui_us": 5347
+          }
+        ]
+      },
+      "final_uninstrumented": {
+        "clean": true,
+        "log_sha256": "f5c55fe2bc9fbf55480fb09677f950b1bc6d92388bcbf9cf38a583582590dfc9",
+        "terminal_sha256": "0abfafff27699eeca30d3bb19c7e56610de3ff721dec74fbe9e355f386f606eb",
+        "checks": 81,
+        "process": {
+          "frames": 6689,
+          "max_us": 463432,
+          "over_100ms": 19,
+          "over_50ms": 27,
+          "p50_us": 366,
+          "p95_us": 1087,
+          "p99_us": 4839
+        },
+        "host": {
+          "wall_us": 11712663,
+          "peak_rss_kib": 421020,
+          "exit_code": 0,
+          "renderer": "headless",
+          "arm": "boot"
+        },
+        "full_process_budget_50ms_pass": false,
+        "travel_phases": [],
+        "ready_subphases": []
+      }
+    }
+  },
+  "remote_new": {
+    "16175242599": {
+      "revision": "392e722a785e795ba21f65c8ad9f34974d009409",
+      "zip_sha256": "6830fcc3d7bc7ab36d3b6e7c1aec4de8aeac643771375b53ed0bbc720bf1395e",
+      "canonical_case": "loss-1",
+      "receipt": {
+        "checks": 21,
+        "failures": 0,
+        "mode": "loss",
+        "variant": 1,
+        "slot": 6,
+        "resolved": 5,
+        "last_deal_pending": true
+      },
+      "clean": true,
+      "presses": 4,
+      "frames": 6,
+      "log_sha256": "9e99d9c2caa7c3bef5bf276f3d1b97e496a277b1e82bf6a72d1323fec949f62a"
+    },
+    "16175262804": {
+      "revision": "3b5c67e1c42824829d163fa9fe8081f356f60545",
+      "zip_sha256": "e715767827a870131191d9ea472b0befb912fdb07d4511912e7f1f489cbcc955",
+      "arm": "legacy",
+      "case": "knight-29602",
+      "mode": "choose",
+      "clean": false,
+      "checks": 40,
+      "presses": 7,
+      "diagnostics": [
+        "WARNING: 134 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ],
+      "terminal_sha256": "ead09b7526f7eede0c427dc86efa31392387dd33af82d0422895193f93072dff",
+      "process": {
+        "frames": 4533,
+        "max_us": 1109270,
+        "over_100ms": 28,
+        "over_50ms": 2246,
+        "p50_us": 48860,
+        "p95_us": 86128,
+        "p99_us": 93180
+      },
+      "host": {
+        "wall_us": 249633744,
+        "peak_rss_kib": 815100,
+        "exit_code": 0,
+        "renderer": "X11",
+        "arm": "legacy"
+      },
+      "log_sha256": "5c144ee25f29dcd4f5b713bc46cb5662fcc69bcd67ed41e59b92bb5e9fc68366"
+    },
+    "16176209034": {
+      "revision": "392e722a785e795ba21f65c8ad9f34974d009409",
+      "zip_sha256": "677675eaf7d8ccf4b9d535e1a25fc134629dc8d4fd7e486d508fb20352341b13",
+      "arm": "boot",
+      "case": "knight-29602",
+      "mode": "choose",
+      "clean": true,
+      "checks": 40,
+      "presses": 7,
+      "diagnostics": [],
+      "terminal_sha256": "ead09b7526f7eede0c427dc86efa31392387dd33af82d0422895193f93072dff",
+      "process": {
+        "frames": 4443,
+        "max_us": 1078107,
+        "over_100ms": 28,
+        "over_50ms": 2232,
+        "p50_us": 50766,
+        "p95_us": 82870,
+        "p99_us": 92798
+      },
+      "host": {
+        "wall_us": 237117111,
+        "peak_rss_kib": 703328,
+        "exit_code": 0,
+        "renderer": "X11",
+        "arm": "boot"
+      },
+      "log_sha256": "d26fc3d419e722b1eb8e44c9cd3d293cdac1fc5105ad2673a02b1bca3aa53886"
+    },
+    "16176311740": {
+      "revision": "3b5c67e1c42824829d163fa9fe8081f356f60545",
+      "zip_sha256": "e8fbdecd5bcf481a0576492fe67c73bf3b4e22db4b060d57928db2cc2a1b3099",
+      "arm": "boot",
+      "case": "ranger-29605",
+      "mode": "reject",
+      "clean": true,
+      "checks": 3,
+      "presses": 0,
+      "diagnostics": [],
+      "terminal_sha256": "089499947afa5b4b734cf066c411a2ef3c55cb691e2842ee7c8e84fa6c3979e7",
+      "process": {
+        "frames": 5155,
+        "max_us": 1223700,
+        "over_100ms": 69,
+        "over_50ms": 3074,
+        "p50_us": 69846,
+        "p95_us": 88544,
+        "p99_us": 102452
+      },
+      "host": {
+        "wall_us": 319644582,
+        "peak_rss_kib": 730168,
+        "exit_code": 0,
+        "renderer": "X11",
+        "arm": "boot"
+      },
+      "log_sha256": "b07fe5f8ac235276d55e74409a690c5f3585e6d5811f692daf4761f6254ffb54"
+    },
+    "16176312288": {
+      "revision": "3b5c67e1c42824829d163fa9fe8081f356f60545",
+      "zip_sha256": "66eed190a8c8fa9816010e57dd058aa0246b35c938b36e947aa335f6efd57f4f",
+      "arm": "single",
+      "case": "knight-29602",
+      "mode": "choose",
+      "clean": true,
+      "checks": 40,
+      "presses": 7,
+      "diagnostics": [],
+      "terminal_sha256": "ead09b7526f7eede0c427dc86efa31392387dd33af82d0422895193f93072dff",
+      "process": {
+        "frames": 4444,
+        "max_us": 771497,
+        "over_100ms": 27,
+        "over_50ms": 1867,
+        "p50_us": 38004,
+        "p95_us": 62952,
+        "p99_us": 67993
+      },
+      "host": {
+        "wall_us": 186859643,
+        "peak_rss_kib": 714520,
+        "exit_code": 0,
+        "renderer": "X11",
+        "arm": "single"
+      },
+      "log_sha256": "f2142a2a4a6f984b6be7b6e985ab4df5ef0892109714203f71bdfaa948ce2952"
+    },
+    "16176735229": {
+      "revision": "3b5c67e1c42824829d163fa9fe8081f356f60545",
+      "zip_sha256": "ba195d87d820a45f24c3cc6a5b26a309434c0e7e44649b5c8277570f2cf96df3",
+      "arm": "single",
+      "case": "ranger-29605",
+      "mode": "reject",
+      "clean": true,
+      "checks": 3,
+      "presses": 0,
+      "diagnostics": [],
+      "terminal_sha256": "089499947afa5b4b734cf066c411a2ef3c55cb691e2842ee7c8e84fa6c3979e7",
+      "process": {
+        "frames": 5155,
+        "max_us": 928154,
+        "over_100ms": 30,
+        "over_50ms": 2596,
+        "p50_us": 50732,
+        "p95_us": 64210,
+        "p99_us": 72090
+      },
+      "host": {
+        "wall_us": 233127194,
+        "peak_rss_kib": 717824,
+        "exit_code": 0,
+        "renderer": "X11",
+        "arm": "single"
+      },
+      "log_sha256": "70a3f41ce96fe9dcc9fb1f85c7f6845b6bb71b63737409cf67aa6c6eebc5f0f9"
+    },
+    "16177551110": {
+      "revision": "392e722a785e795ba21f65c8ad9f34974d009409",
+      "zip_sha256": "3cc55b1b64c57578b0335850298dc275be4a6e5b6b5f4be02ed630c536b10ab3",
+      "canonical_case": "win-0",
+      "receipt": {
+        "checks": 23,
+        "failures": 0,
+        "mode": "win",
+        "variant": 0,
+        "slot": 6,
+        "resolved": 6,
+        "last_deal_pending": false
+      },
+      "clean": true,
+      "presses": 7,
+      "frames": 8,
+      "log_sha256": "8243a0b7f23959fce9e2739d02869b4f2550c0d2a3eb42e0a2aaaffdb10d615c"
+    }
+  },
+  "remote_618_groups": {
+    "mage-29604-choose": {
+      "legacy": {
+        "artifact_id": "16173002287",
+        "zip_sha256": "4f395b3f1a13e23be8aebe5ddaa66500f2acb8bb0c99dfa249c25aadbe1784d1",
+        "terminal_sha256": "12ff24f4ad1dbba4736cace362b18681a7d2cef71bcb29bc37d18be1f8bc720c",
+        "clean": false,
+        "checks": 96,
+        "presses": 6,
+        "diagnostics": [
+          "WARNING: 138 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        ],
+        "max_process_us": 1203707,
+        "peak_rss_kib": 849268,
+        "script_budget_pass": false,
+        "full_process_budget_50ms_pass": false
+      },
+      "single": {
+        "artifact_id": "16174050287",
+        "zip_sha256": "3d672d8bb5113a20f3e94f54a9447c5a5572ab80d74bfd234656e934f194e4ee",
+        "terminal_sha256": "12ff24f4ad1dbba4736cace362b18681a7d2cef71bcb29bc37d18be1f8bc720c",
+        "clean": true,
+        "checks": 96,
+        "presses": 6,
+        "diagnostics": [],
+        "max_process_us": 1205891,
+        "peak_rss_kib": 751804,
+        "script_budget_pass": false,
+        "full_process_budget_50ms_pass": false
+      },
+      "boot": {
+        "artifact_id": "16171469210",
+        "zip_sha256": "edc42a151d7905f2e23cd0c2ad3d68e7755284ba4f963d87debf14868779125b",
+        "terminal_sha256": "12ff24f4ad1dbba4736cace362b18681a7d2cef71bcb29bc37d18be1f8bc720c",
+        "clean": true,
+        "checks": 96,
+        "presses": 6,
+        "diagnostics": [],
+        "max_process_us": 1101868,
+        "peak_rss_kib": 742524,
+        "script_budget_pass": true,
+        "full_process_budget_50ms_pass": false
+      }
+    },
+    "knight-29602-choose": {
+      "boot": {
+        "artifact_id": "16173909758",
+        "zip_sha256": "21b53c54cbb2cb2a5cf434a8509100514f388128966c25d6a42cd96a3612ff40",
+        "terminal_sha256": "ead09b7526f7eede0c427dc86efa31392387dd33af82d0422895193f93072dff",
+        "clean": true,
+        "checks": 40,
+        "presses": 7,
+        "diagnostics": [],
+        "max_process_us": 1076603,
+        "peak_rss_kib": 698820,
+        "script_budget_pass": true,
+        "full_process_budget_50ms_pass": false
+      },
+      "single": {
+        "artifact_id": "16176312288",
+        "zip_sha256": "66eed190a8c8fa9816010e57dd058aa0246b35c938b36e947aa335f6efd57f4f",
+        "terminal_sha256": "ead09b7526f7eede0c427dc86efa31392387dd33af82d0422895193f93072dff",
+        "clean": true,
+        "checks": 40,
+        "presses": 7,
+        "diagnostics": [],
+        "max_process_us": 771497,
+        "peak_rss_kib": 714520,
+        "script_budget_pass": false,
+        "full_process_budget_50ms_pass": false
+      },
+      "legacy": {
+        "artifact_id": "16175262804",
+        "zip_sha256": "e715767827a870131191d9ea472b0befb912fdb07d4511912e7f1f489cbcc955",
+        "terminal_sha256": "ead09b7526f7eede0c427dc86efa31392387dd33af82d0422895193f93072dff",
+        "clean": false,
+        "checks": 40,
+        "presses": 7,
+        "diagnostics": [
+          "WARNING: 134 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        ],
+        "max_process_us": 1109270,
+        "peak_rss_kib": 815100,
+        "script_budget_pass": false,
+        "full_process_budget_50ms_pass": false
+      }
+    },
+    "knight-29602-reject": {
+      "legacy": {
+        "artifact_id": "16174198280",
+        "zip_sha256": "f728c294fd6aa1ff6da4ecaca072e4640651189249df4d199bd8897d55d682ea",
+        "terminal_sha256": "20dd3af8f7f8832137fe803dded1338b04942e4aca3ca8e2a64acf18addca68f",
+        "clean": false,
+        "checks": 24,
+        "presses": 2,
+        "diagnostics": [
+          "WARNING: 120 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        ],
+        "max_process_us": 763316,
+        "peak_rss_kib": 778720,
+        "script_budget_pass": false,
+        "full_process_budget_50ms_pass": false
+      },
+      "single": {
+        "artifact_id": "16175228863",
+        "zip_sha256": "05798395df3ff2c06ce6a966e82384acfe604057d8d306d66718f901cdd15110",
+        "terminal_sha256": "20dd3af8f7f8832137fe803dded1338b04942e4aca3ca8e2a64acf18addca68f",
+        "clean": true,
+        "checks": 24,
+        "presses": 2,
+        "diagnostics": [],
+        "max_process_us": 1096260,
+        "peak_rss_kib": 689476,
+        "script_budget_pass": false,
+        "full_process_budget_50ms_pass": false
+      },
+      "boot": {
+        "artifact_id": "16175780746",
+        "zip_sha256": "4c6a89f564f57d75cafb64f344c1f488c32f9065722d911b730851c0aad2a14a",
+        "terminal_sha256": "20dd3af8f7f8832137fe803dded1338b04942e4aca3ca8e2a64acf18addca68f",
+        "clean": true,
+        "checks": 24,
+        "presses": 2,
+        "diagnostics": [],
+        "max_process_us": 1051352,
+        "peak_rss_kib": 699136,
+        "script_budget_pass": true,
+        "full_process_budget_50ms_pass": false
+      }
+    },
+    "ranger-29605-reject": {
+      "legacy": {
+        "artifact_id": "16173174221",
+        "zip_sha256": "cf98d43aa2bf7f571d8832aa59eafadbcaa16eb3dd6e21bf3b35ca1874f8da8b",
+        "terminal_sha256": "089499947afa5b4b734cf066c411a2ef3c55cb691e2842ee7c8e84fa6c3979e7",
+        "clean": false,
+        "checks": 3,
+        "presses": 0,
+        "diagnostics": [
+          "WARNING: 115 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+        ],
+        "max_process_us": 961727,
+        "peak_rss_kib": 820792,
+        "script_budget_pass": false,
+        "full_process_budget_50ms_pass": false
+      },
+      "single": {
+        "artifact_id": "16176735229",
+        "zip_sha256": "ba195d87d820a45f24c3cc6a5b26a309434c0e7e44649b5c8277570f2cf96df3",
+        "terminal_sha256": "089499947afa5b4b734cf066c411a2ef3c55cb691e2842ee7c8e84fa6c3979e7",
+        "clean": true,
+        "checks": 3,
+        "presses": 0,
+        "diagnostics": [],
+        "max_process_us": 928154,
+        "peak_rss_kib": 717824,
+        "script_budget_pass": false,
+        "full_process_budget_50ms_pass": false
+      },
+      "boot": {
+        "artifact_id": "16176311740",
+        "zip_sha256": "e8fbdecd5bcf481a0576492fe67c73bf3b4e22db4b060d57928db2cc2a1b3099",
+        "terminal_sha256": "089499947afa5b4b734cf066c411a2ef3c55cb691e2842ee7c8e84fa6c3979e7",
+        "clean": true,
+        "checks": 3,
+        "presses": 0,
+        "diagnostics": [],
+        "max_process_us": 1223700,
+        "peak_rss_kib": 730168,
+        "script_budget_pass": true,
+        "full_process_budget_50ms_pass": false
+      }
+    }
+  },
+  "missing_smith_atlas_fallback": {
+    "exit": 0,
+    "checks": 2,
+    "log_sha256": "9b78ffc2c480652dfc51436d3b5bb67a3cebf24b762e967d082ee311b3aea383",
+    "source_restored": true
+  }
+}

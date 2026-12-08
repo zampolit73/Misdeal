@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## 2026-12-08 — Last Battery 6.22 selected Travel overlay
+
+- Load only the approved selected V5 family (zero for generic battle or V4), preserve exact inherited clocks/cues. 10 cold paired cases/20 clean processes, exact samples, median preparation 21.4% less (single observations); 554 live contexts/12,403 checks, missing atlas fallback 2/2, two real natural wins exact before/after/final. 6.18 all 12 native reverified (8 warmed clean, 4 legacy diagnostics); 6.20 canonical and Knight native clean. Full-frame/owner/rights still open; no deck/loader promotion. [Report](docs/COMBAT_DIVERSITY_6_22.md).
+
 ## 2026-12-08 — Last Battery 6.21 Travel exact frame bounds
 
 - Reuse original logical alpha rectangle per configured V5 film; eight families, nine paired films/81 exact states, 72–90% less CPU seek time. 2/2 GUT (470), eight full smokes 706 contexts/105,322 checks, two natural wins identical before/after (105/arm). Remote 6.19 native 180 checks/24 presses/14 canonical captures clean and 6.20 headless 47/47/80 stage. Global frame gate still fails; owner/rights/production loader unchanged. [Report](docs/COMBAT_DIVERSITY_6_21.md).
