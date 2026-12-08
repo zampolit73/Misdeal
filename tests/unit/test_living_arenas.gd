@@ -1,6 +1,34 @@
 extends GutTest
 const BACKDROP := preload("res://scripts/battle/authored_backdrop.gd")
 const PROFILE := preload("res://scripts/battle/living_arena_profile.gd")
+# Exact stacked registry: includes staged Last Battery outside the ordinary deck.
+const EXPECTED_ACT1_ENCOUNTERS := {
+	"black_crossing": "black_crossing",
+	"black_lantern_road": "black_lantern_road",
+	"bone_crush": "bone_crush",
+	"bone_patrol": "crypt",
+	"bone_ritual": "bone_ritual",
+	"bone_shepherd": "graveyard",
+	"bone_swarm": "bone_swarm",
+	"bone_warden": "warden",
+	"court_of_the_mute": "court_of_the_mute",
+	"crypt_guard": "crypt",
+	"cursed_armory": "iron_wall",
+	"cursed_kennels": "crypt",
+	"death_wager": "ossuary",
+	"defiled_laboratory": "crypt",
+	"firing_square": "firing_square",
+	"funeral_procession": "graveyard",
+	"gallows_volley": "gallows",
+	"grave_bell": "graveyard",
+	"grave_crossfire": "grave_crossfire",
+	"graveyard_ambush": "graveyard",
+	"iron_wall": "iron_wall",
+	"last_battery": "firing_square",
+	"last_bell": "last_bell",
+	"ossuary_gate": "ossuary",
+	"threadbare_theatre": "threadbare_theatre",
+}
 
 func after_each() -> void:
 	get_tree().paused = false
@@ -230,7 +258,9 @@ func test_identical_real_battle_results_with_fx_on_and_off() -> void:
 			tested_encounters[encounter.encounter_id] = encounter.arena_id
 			tested_arenas[encounter.arena_id] = true
 	assert_eq(tested_arenas.size(), 16)
-	assert_eq(tested_encounters.size(), 24, "Includes independent Armory and Kennels resources")
+	assert_eq(tested_encounters.size(), 25, "Includes the registered off-deck Battery as well as Armory and Kennels")
+	assert_eq(tested_encounters, EXPECTED_ACT1_ENCOUNTERS, "Exact Act I resource IDs and canonical arena routing")
+	assert_eq(tested_encounters.get("last_battery", ""), "firing_square", "Battery uses canonical base arena routing; dedicated art/bolt timing has its own integration suite")
 	assert_eq(tested_encounters.get("cursed_armory", ""), "iron_wall", "Canonical base arena route; dedicated forge is covered by Armory integration")
 	assert_eq(tested_encounters.get("cursed_kennels", ""), "crypt", "Canonical base arena; dedicated courtyard tested in Kennels integration")
 	act2_unprofiled.sort()

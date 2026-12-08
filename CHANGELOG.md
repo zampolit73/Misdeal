@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## 2026-12-08 — Last Battery 6.25 package evidence and exact QA registry
+
+- Independently verify original mounted CI ZIP and exact 24/24 route logs; repair two stale broad test contracts with explicit 47 ordered candidate cards (Battery off-deck) and 25 encounter-to-arena routes. Keep art/real FX tests intact and avoid false PASS marker. Focused GUT 10/10, 22,865 assertions; broad rerun pending. No gameplay/art/deck/loader/main change. [Report](docs/COMBAT_DIVERSITY_6_25.md).
+
 ## 2026-12-08 — Last Battery 6.24 mounted candidate and inventory
 
 - Exact 6.23 native workflows green and independently replayed. Add narrow internal mounted ZIP source-pair harness (four canonical modes, eight Travel configurations, 24 strict processes, all exact). 967 binary/386 text assets verified, 14 raw unit tests, 2 tamper rejects. Recover full pinned history and register existing 6.19 technical atlas receipt, full DEV 879/879 zero errors, atlas GUT 6/6 (307). Publication still blocked by 10 legacy/evidence items; import/export diagnostic findings, owner/card, actual hardware and global frame gates explicit. No art, gameplay, deck, save, production loader or main change. [Report](docs/COMBAT_DIVERSITY_6_24.md).

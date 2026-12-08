@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**2026-12-08 — Last Battery 6.25 candidate regression closure.** [Report](COMBAT_DIVERSITY_6_25.md). Independent exact packed CI PASS, focused broad QA repair 10/10; full PR smoke pending. Keep candidate owner/target native executable review separate from global transition/rights/import/export gates. No live registration or more arena redesign absent a specific defect.
+
 **2026-12-08 — Last Battery 6.24 technical content/package candidate.** [Report](COMBAT_DIVERSITY_6_24.md). All 6.23 native lanes green; 24 exact source/mounted debug routes clean, raw 967 binary/386 text verified; full DEV inventory repaired (879/879, 0 errors). Arena mechanics and candidate package functional. Next owner card + target Windows runtime/native packed review; global transition performance and legacy rights are distinct project-level workstreams. No more arena design/asset changes without defect; retain off-deck until explicit gates.
 
 **2026-12-08 — Last Battery 6.23 party-scoped assets.** [Report](COMBAT_DIVERSITY_6_23.md). Eight cold paired films exact, 1,087 direct/live contexts clean, natural wins unchanged. Native 6.20 complete; previous 6.21/6.22 raw X11 verified after exact startup-only diagnostics correction; new native lane pending. Arena mechanics candidate functional; separate remaining global decode/transition cost from content acceptance, check target hardware, owner card and rights before promotion.

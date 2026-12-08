@@ -1,6 +1,6 @@
 # Last Battery — remaining owner review
 
-**Current canonical route (6.24)** · branch `art/battery-role-concepts`, draft PR #163 stacked on draft #162. The old 6.6 route below is historical; use the actual card/table route first.
+**Current canonical route (6.25)** · branch `art/battery-role-concepts`, draft PR #163 stacked on draft #162. The old 6.6 route below is historical; use the actual card/table route first.
 
 1. With the candidate branch checked out and current, launch Godot 4.7.x → F6 → **АКТ I / БОЙ** → search the exact ID `diversity610:battery_registered_table`. The current title is «ПОСЛЕДНЯЯ БАТАРЕЯ · VI/VII · ПРОБА КАМПАНИИ». Direct card entry: `card:last_battery`. The ID is not in ordinary main/F5.
 2. Select the dedicated 448×274 card artwork, now distinct from the approved arena B panoramic plate. See [art source and exact receipt](../../../assets/source_archive/combat_diversity_battery_card/README.md); the illustration still needs owner approval. Do not conflate this with already approved B arena and A participants.
@@ -36,8 +36,7 @@ Do not merge while the native and registration gates are pending.
    29228 / 29402. F6 alone is not approval of a new live F5 card.
 
 No live deck registration or real F5 RNG migration performed by this
-pass. Draft base #162 has the known 47-vs-46 card-gallery gate; resolve
-that with owner approval before changing ordinary card counts.
+pass. Draft base #162 has 47 ordinary candidate cards; main has 46. The 6.25 stacked tests pin this exact difference and the off-deck Battery registration. Candidate regression PASS does not resolve either owner acceptance or deck admission.
 
 **Exact follow-up evidence:** [Native 6.9m post-audio CI](https://github.com/zampolit73/Misdeal/actions/runs/48017196759) and [strict dual-loader CI](https://github.com/zampolit73/Misdeal/actions/runs/48017196732), queued at the last check. [Archived 6.3 visual control review](README.md#exact-post-audio-ci-and-archived-native-frame-review) is not a substitute for current real input or player approval.
 

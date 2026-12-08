@@ -5,7 +5,56 @@ extends GutTest
 # It does not render the final UI, play fights or replace human F5 acceptance.
 const STATE := preload("res://scripts/core/run_state.gd")
 const CATALOG := preload("res://scripts/ui/card_art_catalog.gd")
-const EXPECTED_ACT1_CARDS := 46
+const EXPECTED_ACT1_CARD_IDS := [
+    "banner_seamstress",
+    "unsent_letters",
+    "borrowed_boots",
+    "false_weights",
+    "last_signal",
+    "jack",
+    "bone_patrol",
+    "bone_shepherd",
+    "moon_seal",
+    "graveyard_ambush",
+    "whispering_well",
+    "ash_rest",
+    "debtor_bones",
+    "rattling_bridge",
+    "lost_purse",
+    "candle_seller",
+    "gallows_volley",
+    "grave_bell",
+    "funeral_procession",
+    "defiled_laboratory",
+    "threadbare_theatre",
+    "black_crossing",
+    "echo_crypt",
+    "bone_crush",
+    "black_altar",
+    "chained_prisoner",
+    "gravedigger_shop",
+    "curse_forge",
+    "bone_tax",
+    "crypt_guard",
+    "faceless_card",
+    "wizard_tithe",
+    "ossuary_gate",
+    "blood_ledger",
+    "broken_crown",
+    "last_camp",
+    "death_wager",
+    "bone_swarm",
+    "grave_crossfire",
+    "iron_wall",
+    "last_bell",
+    "firing_square",
+    "bone_ritual",
+    "black_lantern_road",
+    "court_of_the_mute",
+    "cursed_armory",
+    "cursed_kennels", # Draft #162 candidate; not main/owner acceptance.
+]
+const EXPECTED_ACT1_CARDS := 47
 const MIN_ART_SIZE := Vector2i(200, 120)
 
 
@@ -18,8 +67,14 @@ func test_all_first_act_cards_and_boss_have_loadable_art_and_targets() -> void:
         unique_ids[id] = true
         cards.append(id)
     assert_eq(cards.size(), EXPECTED_ACT1_CARDS, "Act I deck size changed unexpectedly")
+    assert_eq(PackedStringArray(cards), PackedStringArray(EXPECTED_ACT1_CARD_IDS), "Exact ordered 46-card main baseline plus the single #162 Kennels candidate")
     assert_true(unique_ids.has("cursed_armory"), "Promoted Armory must remain in the ordinary deck")
+    assert_true(unique_ids.has("cursed_kennels"), "The stacked candidate has exactly the registered Kennels addition")
+    assert_false(unique_ids.has("last_battery"), "Last Battery is registered off-deck until separate owner and release gates")
+    var battery_registered := String(STATE.CARD_PATHS.get("last_battery", "")) == "res://resources/cards/last_battery.tres"
+    assert_true(battery_registered, "Off-deck Battery still has its canonical card resource")
     assert_false(unique_ids.has(STATE.BOSS_CARD_ID), "Boss must not be in the normal deck")
+    var exact_pool := PackedStringArray(cards) == PackedStringArray(EXPECTED_ACT1_CARD_IDS)
     cards.append(STATE.BOSS_CARD_ID)
 
     var missing_cards: Array[String] = []
@@ -68,5 +123,6 @@ func test_all_first_act_cards_and_boss_have_loadable_art_and_targets() -> void:
     assert_true(missing_art.is_empty(), "Missing/unreadable card art: " + ", ".join(PackedStringArray(missing_art)))
     assert_true(wrong_sizes.is_empty(), "Too-small card art: " + ", ".join(PackedStringArray(wrong_sizes)))
     assert_eq(displayed, EXPECTED_ACT1_CARDS + 1, "All %d ordinary card illustrations plus boss XIII must display" % EXPECTED_ACT1_CARDS)
-    print("D361_ART_READINESS_PASS: %d/%d card records (%d Act I + XIII), live catalog/fallback pixels and targets" % [
-        displayed, EXPECTED_ACT1_CARDS + 1, EXPECTED_ACT1_CARDS])
+    if exact_pool and battery_registered and displayed == EXPECTED_ACT1_CARDS + 1 and missing_cards.is_empty() and invalid_targets.is_empty() and missing_art.is_empty() and wrong_sizes.is_empty():
+        print("D361_ART_READINESS_PASS: %d/%d card records (%d Act I + XIII), live catalog/fallback pixels and targets" % [
+            displayed, EXPECTED_ACT1_CARDS + 1, EXPECTED_ACT1_CARDS])
