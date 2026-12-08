@@ -29,3 +29,5 @@ Do not merge while the native and registration gates are pending.
 No live deck registration or real F5 RNG migration performed by this
 pass. Draft base #162 has the known 47-vs-46 card-gallery gate; resolve
 that with owner approval before changing ordinary card counts.
+
+**Exact follow-up evidence:** [Native 6.9m post-audio CI](https://github.com/zampolit73/Misdeal/actions/runs/48017196759) and [strict dual-loader CI](https://github.com/zampolit73/Misdeal/actions/runs/48017196732), queued at the last check. [Archived 6.3 visual control review](README.md#exact-post-audio-ci-and-archived-native-frame-review) is not a substitute for current real input or player approval.

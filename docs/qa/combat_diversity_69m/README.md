@@ -78,3 +78,9 @@ and owner visual play review are still required. Current native CI
 48016100234 queued at this review; post-audio exact branch rerun
 must also retain the strict exit ledger. Normal native asynchronous
 loading remains; no global engine clean-shutdown claim.
+
+## Exact post-audio CI and archived native frame review
+
+Current exact implementation: [`ae410842`](https://github.com/zampolit73/Misdeal/commit/ae4108424d4ec0691b3a8edb0da3a3896541232f). [Native real pointer and Continue, 29228/29402](https://github.com/zampolit73/Misdeal/actions/runs/48017196759) and [strict headless dual-loader matrix](https://github.com/zampolit73/Misdeal/actions/runs/48017196732) are both queued at the last check. No new native verdict inferred from local headless passes.
+
+Independently downloaded the original 6.3 actual native [run 47879046388](https://github.com/zampolit73/Misdeal/actions/runs/47879046388), artifact 16084999776 (ZIP SHA-256 `967c52d35879167dd1230674b2fd340e5542a126f8b099e1fa03cc5e4aae646f`). Its manifest reports 8 cases, 4 exact pairs, 19,461 assertions, 56 native frames, zero failures and caption errors. Inspected unedited 1280×720 `original_ranger_knight_mage_jack_1_packed_{prep,warning,discharge}.png`: scene B, silhouettes, hero/foe health and plan labels legible; warning and discharge use the same horizontal amber lane with right-edge port and contact flashes. Crowded actors naturally overlap during the packed control; the right-edge port is still the documented procedural QA representation, not an approved final hardware art asset. This is archived control evidence only, not fresh 6.9m capture or owner visual/feel approval.
