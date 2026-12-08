@@ -13,7 +13,7 @@ import verify_battery_campaign_finishing as f
 import verify_battery_campaign_guarded as g
 import verify_battery_campaign_rear_depth as d
 import verify_battery_campaign_replay as replay
-from verify_battery_campaign_trial import check
+from verify_battery_campaign_trial import check, rows
 from verify_battery_campaign_preparation import name
 
 ROOT=Path("docs/qa/combat_diversity_69i")
@@ -22,9 +22,61 @@ MODES=(*f.MODES,"guarded_late_finish",CANDIDATE)
 PILOT=(29402,29419,29706,29525,29602)
 
 
+def support_guarded_receipt(path,tr,risk,target):
+    p=replay.markers(path,"BATTERY_PREP")
+    journals=replay.markers(path,"BATTERY_PREP_JOURNAL")
+    starts=[x for x in rows(tr,"battle_start") if not x["details"]["wave"]]
+    check(len(p)==len(journals)==len(starts),"support guarded preparation count")
+    if not target:
+        check(not p,"unexpected no-offer support preparation")
+        return []
+    assault={"tactic":"assault","priority":"nearest","condition":"time","limit":4,"target":None}
+    def priority_label(value):
+        return {"weakest":"Меньше HP","support":"Целитель → стрелок"}.get(value,"Ближайший")
+    for i,(prep_row,journal,start) in enumerate(zip(p,journals,starts,strict=True),1):
+        actual=start["actual"];guard=prep_row["guarded"]
+        check(prep_row["mode"]==journal["mode"]==CANDIDATE and prep_row["risk"]==risk and prep_row["attempt"]==journal["attempt"]==i,"support guarded identity")
+        check(prep_row["state"]==start["details"]["state"] and prep_row["plans"]==actual["plans"] and prep_row["formation"]==actual["formation"],"support actual mounted plan")
+        check([{"role":x["role"],"position":x["point"]} for x in prep_row["final"]]==actual["positions"],"support coordinates not mounted")
+        fields=("role","hp","max_hp","radius")
+        check([{k:x[k] for k in fields} for x in prep_row["initial"]]==[{k:x[k] for k in fields} for x in prep_row["final"]],"support changed actor identity/HP")
+        check([x for x in prep_row["initial"] if x["role"]=="jack"]==[x for x in prep_row["final"] if x["role"]=="jack"],"support moved autonomous Jack")
+        branch,_=g.classification(prep_row["initial"])
+        check(guard["branch"]==branch and guard["threshold"]==g.HEALTHY,"support wrong frozen branch")
+        check(guard["source"]==actual["enemy_units"][0]["position"] and guard["lane_half"]==23.0,"support wrong source or lane")
+        check(guard["front"]==("knight" if branch=="healthy_guard" else ""),"support assigned fragile guard")
+        humans=[x for x in prep_row["final"] if x["role"]!="jack"]
+        if branch=="solo":
+            check(prep_row["initial"]==prep_row["final"],"support changed solo fallback")
+        else:
+            for actor in humans:g.prep.valid_placement(actor,prep_row["final"])
+        if branch=="healthy_guard":
+            front=next(x for x in humans if x["role"]=="knight")
+            area=front["regions"][0];center_y=area[1]+area[3]/2
+            check((front["point"][1]<=center_y if guard["source"][1]<=center_y else front["point"][1]>=center_y),"support guard wrong warning side")
+            for actor in humans:
+                if actor["role"]!="knight":
+                    check(actor["point"][0]<front["point"][0] and abs(actor["point"][1]-front["point"][1])>46.0,"support rear not outside predicted lane")
+                    check(math.dist(front["point"],guard["source"])<math.dist(actor["point"],guard["source"]),"support rear closer to source than guard")
+        check(set(prep_row["plans"])==set(journal["history"])=={x["role"] for x in humans},"support plan/journal roles")
+        for actor in humans:
+            role=actor["role"]
+            hold=(2 if role=="knight" else 4) if branch=="healthy_guard" else 4
+            second="support" if branch=="healthy_guard" and role in ("mage","ranger") else "nearest"
+            expected=[assault] if branch=="solo" else [dict(assault,tactic="defense",limit=hold,priority="nearest"),dict(assault,priority=second)]
+            check(prep_row["plans"][role]==expected,"support changed more than rear second priority")
+            history=journal["history"][role]
+            check(history and history[0]["kind"]=="start" and history[0]["stage"]==1 and history[0]["order"]==("Натиск / Ближайший" if branch=="solo" else "Оборона / Ближайший"),"support actual first guard order")
+            for event in history:
+                if event["kind"]=="start" and event["stage"]==2:
+                    check(branch!="solo" and event["time"]>=hold-.018 and event["order"]=="Натиск / "+priority_label(second),"support stage timing/priority label")
+        prep_row["journal"]=journal["history"]
+    return p
+
+
 def receipt(path,tr,risk,target):
     if path.stem.endswith(("-"+CANDIDATE,"-"+CANDIDATE+"-resumed")):
-        return g.guarded_receipt(path,tr,risk,target,CANDIDATE,4,2,"nearest","support")
+        return support_guarded_receipt(path,tr,risk,target)
     if path.stem.endswith(("-guarded_late_finish","-guarded_late_finish-resumed")):
         return g.guarded_receipt(path,tr,risk,target,"guarded_late_finish",4,2,"nearest","weakest")
     return f.receipt(path,tr,risk,target)
@@ -123,7 +175,9 @@ def verify(root,out):
             r=verify_case(root/"pilot",c[:-1])
             records.append(r)
             actual=g.first(r,CANDIDATE)
-            for mode in f.MODES:
+            for mode in MODES:
+                if mode == CANDIDATE:
+                    continue
                 ref=g.first(r,mode)
                 if g.downs(actual)-g.downs(ref) or (ref["won"] and not actual["won"]):
                     risks.append({"case":r["case"],"baseline":mode,"new_downs":sorted(g.downs(actual)-g.downs(ref)),"win":actual["won"]})
@@ -141,15 +195,16 @@ def verify(root,out):
         errors.append({"case":"blind_independent_probes","reason":str(exc)})
     metrics=f.metric(records)
     if records:
-        a=[g.first(r,CANDIDATE) for r in records]
-        metrics[CANDIDATE]={"wins":sum(t["won"] for t in a),"downs":sum(len(g.downs(t)) for t in a),
-                            "mean_loss_pct":round(statistics.mean(t["loss_pct"] for t in a),3),"contacts":sum(t["bolt"]["contacts"] for t in a)}
+        for mode in ("guarded_late_finish",CANDIDATE):
+            a=[g.first(r,mode) for r in records]
+            metrics[mode]={"wins":sum(t["won"] for t in a),"downs":sum(len(g.downs(t)) for t in a),
+                           "mean_loss_pct":round(statistics.mean(t["loss_pct"] for t in a),3),"contacts":sum(t["bolt"]["contacts"] for t in a)}
     verdict="REJECTED" if risks else "INCOMPLETE"
     result={"verdict":verdict,"scope":"diagnostic pilot only; full 66 + fresh held selection required, never auto-promote",
             "records":records,"errors":errors,"risks":risks,"nonfatal_regressions":nonfatal,"metrics":metrics,
             "blind_probes":probes,"blind_selected":selection,"checks":g.base.CHECKS}
     out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
-    print("BATTERY69H_PILOT",verdict,len(records),"matched",len(errors),"replay rejects",g.base.CHECKS,"checks")
+    print("BATTERY69I_PILOT",verdict,len(records),"matched",len(errors),"replay rejects",g.base.CHECKS,"checks")
     print("METRICS",json.dumps(metrics))
     for row in risks:print("GUARD_REJECTED",row)
     for row in errors:print("REPLAY_REJECTED",row)
