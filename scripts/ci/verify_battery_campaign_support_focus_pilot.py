@@ -166,6 +166,30 @@ def verify_case(root,c):
                 rng_sha256=hashlib.sha256(json.dumps(ra,sort_keys=True).encode()).hexdigest())
 
 
+def frozen_holdout(directory):
+    selected=[tuple(l.split()) for l in (ROOT/"selected_inputs.txt").read_text().splitlines() if l.strip()]
+    expected=[tuple(l.split()) for l in Path("docs/qa/combat_diversity_69h/selected_inputs.txt").read_text().splitlines() if l.strip()]
+    check(selected==expected,"altered frozen independent holdout selection")
+    evidence=[]
+    for c in selected:
+        path=directory/"probes"/"holdout"/(name(c)+".log")
+        p,_=replay.probe(path)
+        check((p["role"],str(p["seed"]),p["policy"],p["boss_plan"],str(p["slot"]))==c and not p["risk"],"frozen holdout input mismatch")
+        check(not rows(replay.markers(path,"BATTERY_TRIAL"),"battle_start"),"frozen holdout was selected using target fight")
+        check(p["status"]=="eligible","frozen holdout is no longer eligible")
+        detail=p["details"];actors=detail.get("actors",[])
+        check(detail.get("target") and actors,"frozen holdout lacks natural mounted party")
+        humans=[a for a in actors if a["role"]!="jack"]
+        check(set(a["role"] for a in humans)==set(detail["state"]["hp"]) and all(a["hp"]==detail["state"]["hp"][a["role"]] for a in humans),"frozen holdout HP not carried")
+        branch,wounded=g.classification(actors)
+        check(branch=="healthy_guard" or wounded,"frozen holdout no longer qualifies")
+        wounded_rear=[a["role"] for a in humans if a["role"] in ("mage","ranger") and a["hp"]/a["max_hp"]<g.HEALTHY]
+        evidence.append({"case":name(c),"status":p["status"],"target":detail.get("target"),"formation":detail.get("formation"),
+            "branch":branch,"wounded":wounded,"wounded_rear":wounded_rear,"actors":actors,"selected":True,
+            "sha256":hashlib.sha256(path.read_bytes()).hexdigest()})
+    return selected,evidence
+
+
 def verify(root,out):
     inputs=[tuple(l.split()) for l in (ROOT/"pilot_inputs.txt").read_text().splitlines()]
     check(tuple(int(c[1]) for c in inputs)==PILOT,"altered frozen diagnostic pilot")
@@ -187,12 +211,9 @@ def verify(root,out):
             errors.append({"case":name(c[:-1]),"reason":str(exc)})
     selection=[];probes=[]
     try:
-        selection,probes=d.holdout(root/"independent",ROOT,29801)
-        expected=[tuple(x.split()) for x in Path("docs/qa/combat_diversity_69h/selected_inputs.txt").read_text().splitlines() if x.strip()]
-        check(selection==expected,"frozen nine-case independent holdout selection changed")
-        (ROOT/"selected_inputs.txt").write_text("".join(" ".join(c)+"\n" for c in selection))
-    except (AssertionError,FileNotFoundError,ValueError,KeyError) as exc:
-        errors.append({"case":"blind_independent_probes","reason":str(exc)})
+        selection,probes=frozen_holdout(root/"independent")
+    except (AssertionError,FileNotFoundError,ValueError,KeyError,StopIteration) as exc:
+        errors.append({"case":"frozen_independent_holdout","reason":str(exc)})
     metrics=f.metric(records)
     if records:
         for mode in ("guarded_late_finish",CANDIDATE):
@@ -208,7 +229,7 @@ def verify(root,out):
     print("METRICS",json.dumps(metrics))
     for row in risks:print("GUARD_REJECTED",row)
     for row in errors:print("REPLAY_REJECTED",row)
-    print("FROZEN_INDEPENDENT",len(selection),"selected from",len(probes))
+    print("FROZEN_INDEPENDENT",len(selection),"validated from prior 60-profile selection")
     # Promotion is impossible on this subset even if no individual rejects.
     return 1
 

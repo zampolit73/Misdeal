@@ -26,7 +26,7 @@ if [[ "${BATTERY69I_FUNCTIONS_ONLY:-0}" == 1 ]]; then return 0;fi
 status=0
 awk '{print $1,$2,$3,$4,$5,"pilot","probe";for (i=1;i<=9;i++) {split("default spread guarded guarded_front4 guarded_depth40 guarded_finish guarded_late_finish guarded_support_finish guarded_support_finish-resumed",a," ");print $1,$2,$3,$4,$5,"pilot",a[i]}}' docs/qa/combat_diversity_69i/pilot_inputs.txt |
   xargs -r -P"$PARALLEL" -n7 bash -c 'supportfocus "$@"' _ || status=1
-awk '{print $0,"independent","probe"}' docs/qa/combat_diversity_69i/inputs.txt |
+awk '{print $0,"independent","probe"}' docs/qa/combat_diversity_69i/selected_inputs.txt |
   xargs -r -P"$PARALLEL" -n7 bash -c 'supportfocus "$@"' _ || status=1
 python3 scripts/ci/verify_battery_campaign_support_focus_pilot.py "$DEST" "$DEST/results.json" || status=1
 python3 scripts/ci/test_battery_campaign_support_focus_gate.py "$DEST" "$DEST/negative.json" || status=1

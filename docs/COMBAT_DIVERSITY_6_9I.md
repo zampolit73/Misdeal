@@ -9,7 +9,7 @@ The two recurring Act I pressure patterns have authored support dependencies:
 - **Threadbare Theatre:** the puppeteer maintains protective threads on its marionettes. It is a ranged target and qualifies for the existing support priority.
 - **Court of the Mute:** the Ash Scrivener starts the verdict cycle; the bailiffs temporarily focus the marked hero. The scrivener is a ranged target and qualifies for the same existing priority.
 
-The candidate changes only the second **ASSAULT** priority of rear Mage/Ranger from weakest to support. Existing depth40 deployment, Knight-first DEFEND nearest, 2s/4s hold timing, legal placement solver, hero stats, enemy stats, encounter rules and ordinary gameplay RNG remain unchanged.
+The candidate changes only the second **ASSAULT** priority of rear Mage/Ranger from weakest to support. Existing depth40 deployment, Knight-first DEFEND nearest, 2s/4s hold timing, legal placement solver, hero stats, enemy stats, encounter rules and RNG implementation remain unchanged; actual per-route RNG receipts are checked.
 
 ## Diagnostic scope
 
@@ -18,7 +18,7 @@ The candidate changes only the second **ASSAULT** priority of rear Mage/Ranger f
 - Actual campaign routes, target battle, reward checkpoint and Continue.
 - Exact gameplay RNG receipts and plan journals.
 - Read-only enemy attack telemetry: combat time, attacker, actual target, distance, attack interval/range, target HP, active hero plan stage, Court verdict mark/phase and Threadbare tether state.
-- A 60-profile natural probe cohort. The previously selected nine profiles remain frozen and their target fights are not run in this diagnostic pilot.
+- Nine previously selected natural holdouts from the earlier 60-profile blind cohort. Their selection is reused exactly; their target fights are not run in this diagnostic pilot.
 
 ## Rejection rules
 
