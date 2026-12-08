@@ -880,6 +880,8 @@ func _play_table_audio(event_name: String) -> void:
 		table_audio.call("play_event", event_name)
 
 func _get_card_type_line(card: RunCardData) -> String:
+	if card.card_id == "last_battery":
+		return "БОЙ • БАЛЛИСТА"
 	if card.card_id == "cursed_kennels":
 		return "БОЙ • РЫВОК"
 	if OS.is_debug_build():

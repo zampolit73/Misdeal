@@ -21,6 +21,8 @@ func _ready() -> void:
 
 func _load_selected_encounter() -> EncounterData:
 	var data := super._load_selected_encounter().duplicate() as EncounterData
+	if registered_battery:
+		return data
 	data.title += " · " + mechanic_variant.to_upper()
 	if mechanic_variant == "a":
 		data.planning_hint = "ОБЫЧНЫЕ АТАКИ · КОНТРОЛЬНАЯ ГРУППА."
@@ -31,4 +33,5 @@ func _load_selected_encounter() -> EncounterData:
 
 func _finish_battle(player_won: bool) -> void:
 	super._finish_battle(player_won)
-	result_subtitle.text = "QA: механика "+mechanic_variant.to_upper()+" · выбранная арена B. Не входит в кампанию."
+	if not registered_battery:
+		result_subtitle.text = "QA: механика "+mechanic_variant.to_upper()+" · выбранная арена B. Не входит в кампанию."

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RunCardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/run_card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+card_id = "last_battery"
+title = "ПОСЛЕДНЯЯ БАТАРЕЯ"
+card_text = "Расчёт баллисты отмечает полосу обстрела. Разделите отряд по линиям или устраните расчёт."
+wizard_line = "Они всё ещё держат стену. Не стойте на одной линии."
+type_label = "БОЙ"
+tier = 1
+resolution_type = "combat"
+target_path = "res://resources/encounters/last_battery.tres"
+art_path = "res://assets/pixel/battle/arenas/qa_combat_diversity_battery/b.webp"

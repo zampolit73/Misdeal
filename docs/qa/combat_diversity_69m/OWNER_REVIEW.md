@@ -31,3 +31,7 @@ pass. Draft base #162 has the known 47-vs-46 card-gallery gate; resolve
 that with owner approval before changing ordinary card counts.
 
 **Exact follow-up evidence:** [Native 6.9m post-audio CI](https://github.com/zampolit73/Misdeal/actions/runs/48017196759) and [strict dual-loader CI](https://github.com/zampolit73/Misdeal/actions/runs/48017196732), queued at the last check. [Archived 6.3 visual control review](README.md#exact-post-audio-ci-and-archived-native-frame-review) is not a substitute for current real input or player approval.
+
+## 6.10 follow-up
+
+Both original 6.9m X11 cases subsequently matched, but remain hygiene blocked. See [recheck](../combat_diversity_610/native_69m_recheck.json). Canonical staged Table is now `diversity610:battery_registered_table` (VI/VII, two layouts); direct `card:last_battery`. Separate card art is temporary, ordinary live deck still unchanged. See [6.10](../../COMBAT_DIVERSITY_6_10.md).

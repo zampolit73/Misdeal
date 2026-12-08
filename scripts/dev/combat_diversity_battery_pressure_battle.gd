@@ -16,7 +16,7 @@ func _ready() -> void:
 	if bolt_damage_percent not in [135,115]:
 		_fail_art("invalid isolated bolt damage variant")
 		return
-	deal_label.text = "АКТ I · QA · БАЛЛИСТА ×"+_factor_label()
+	deal_label.text = RunState.get_progress_text() if registered_battery else "АКТ I · QA · БАЛЛИСТА ×"+_factor_label()
 	HUD.fit_battle_progress(deal_label)
 
 func _factor_label() -> String:
@@ -24,4 +24,5 @@ func _factor_label() -> String:
 
 func _finish_battle(player_won: bool) -> void:
 	super._finish_battle(player_won)
-	result_subtitle.text = "QA: залп ×"+_factor_label()+" · обычные атаки без изменений."
+	if not registered_battery:
+		result_subtitle.text = "QA: залп ×"+_factor_label()+" · обычные атаки без изменений."

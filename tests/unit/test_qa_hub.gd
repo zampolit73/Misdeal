@@ -111,6 +111,42 @@ func test_exact_qa_route_id_search_selects_only_the_requested_battery() -> void:
 	await get_tree().process_frame
 
 
+func test_battery_canonical_candidate_preserves_mechanics_and_stays_outside_live_deck() -> void:
+	var card:=RunState.get_card("last_battery")
+	assert_eq(card.card_id,"last_battery")
+	assert_eq(card.tier,1)
+	assert_false("last_battery" in RunState.ACT1_CARD_IDS)
+	var encounter:=load(card.target_path) as EncounterData
+	var baseline:=load("res://resources/encounters/qa_combat_diversity/last_battery.tres") as EncounterData
+	assert_eq(encounter.encounter_id,"last_battery")
+	for prop: String in ["arena_id","enemy_positions","alternate_enemy_positions","planning_hint","planning_hint_detail"]:
+		assert_eq(encounter.get(prop),baseline.get(prop),prop)
+	for i in range(3):
+		var actual:=load(encounter.enemy_unit_paths[i]) as UnitData
+		var expected:=load(baseline.enemy_unit_paths[i]) as UnitData
+		assert_ne(actual.resource_path,expected.resource_path)
+		for prop: Dictionary in expected.get_property_list():
+			if (prop.usage & PROPERTY_USAGE_SCRIPT_VARIABLE)!=0 and prop.name!="unit_name":
+				assert_eq(actual.get(prop.name),expected.get(prop.name),prop.name)
+	var hub:=HUB.instantiate()
+	add_child_autofree(hub)
+	await hub.initialized
+	await get_tree().process_frame
+	var route: Dictionary={}
+	for row: Dictionary in hub.get_entries():
+		if row.id=="card:last_battery":route=row
+	assert_false(route.is_empty())
+	if not route.is_empty():
+		route.variant=1
+		assert_true(hub.session.prepare(route,{"roles":["knight","mage"],"gold":200}))
+		assert_eq(RunState.cards_resolved,5)
+		assert_eq(RunState.active_card_id,"last_battery")
+		assert_eq(RunState.combat_formation_by_card["last_battery"],1)
+		assert_true(SceneTransition.last_battery_active())
+		assert_false(RunState.remaining_card_ids.has("last_battery"))
+		assert_eq(SAVE.shared.read_slot(RunState).state.current_offer_ids,["last_battery","firing_square"])
+
+
 func test_session_isolates_save_memory_and_restores_original_state_and_services() -> void:
 	var previous_save: RefCounted=SAVE.shared
 	var previous_memory: RefCounted=MEMORY.shared

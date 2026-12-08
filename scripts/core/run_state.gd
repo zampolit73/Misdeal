@@ -176,6 +176,8 @@ const CARD_PATHS := {
 	"cursed_armory": "res://resources/cards/cursed_armory.tres",
 	# 5.11: independent Kennels; live tier-0 draw from III.
 	"cursed_kennels": "res://resources/cards/cursed_kennels.tres",
+	# Staged canonical card; not in ACT1_CARD_IDS until the independent release gates pass.
+	"last_battery": "res://resources/cards/last_battery.tres",
 	"grave_crossfire": "res://resources/cards/grave_crossfire.tres",
 	"iron_wall": "res://resources/cards/iron_wall.tres",
 	"last_bell": "res://resources/cards/last_bell.tres",
@@ -481,6 +483,8 @@ func is_card_eligible(card_id: String) -> bool:
 	# Earliest natural deal III; a Fate-held card remains eligible on return.
 	if card_id in ["cursed_armory", "cursed_kennels"]:
 		return cards_resolved >= 2
+	if card_id == "last_battery":
+		return cards_resolved >= 5
 	if preload("res://scripts/event/final_five_events.gd").IDS.has(card_id):
 		return not has_event_outcome(card_id)
 	return card_id != "jack" or (is_role_in_party("ranger") and not has_event_outcome("jack"))

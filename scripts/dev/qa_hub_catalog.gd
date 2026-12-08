@@ -111,7 +111,12 @@ static func entries() -> Array[Dictionary]:
 		var card: Resource=load(registry[id])
 		if card==null: continue
 		var battle: bool=card.resolution_type=="combat"
-		rows.append({"id":"card:"+str(id),"group":"БОЙ" if battle else "СОБЫТИЯ","title":str(card.title),"scene":("res://scenes/battle/"+str(id)+"/battle.tscn" if id in ["cursed_armory","cursed_kennels"] else "res://scenes/battle/battle.tscn") if battle else str(card.target_path),"desc":str(card.card_text)+(" · Читаемость боя: V включает/выключает пилот." if id == "last_bell" else ""), "prep":"card","card_id":str(id),"search":str(id)+" "+str(card.type_label), "combat_readability":id == "last_bell"})
+		rows.append({"id":"card:"+str(id),"group":"БОЙ" if battle else "СОБЫТИЯ","title":str(card.title),"scene":("res://scenes/battle/"+str(id)+"/battle.tscn" if id in ["cursed_armory","cursed_kennels","last_battery"] else "res://scenes/battle/battle.tscn") if battle else str(card.target_path),"desc":str(card.card_text)+(" · Читаемость боя: V включает/выключает пилот." if id == "last_bell" else ""), "prep":"card","card_id":str(id),"search":str(id)+" "+str(card.type_label), "combat_readability":id == "last_bell"})
+		if id == "last_battery":
+			rows.back()["prep"] = "battery_registered_card"
+			rows.back()["variant_label"] = "Расстановка врага (QA):"
+			rows.back()["variants"] = [{"label":"Первая","value":0},{"label":"Вторая","value":1}]
+			rows.back()["desc"] += " · Каноническая сцена, вне основной колоды. Временный арт карты."
 		if id == "echo_crypt":
 			var row: Dictionary = rows.back()
 			row["variant_label"] = "Состояние склепа (QA):"
@@ -286,6 +291,11 @@ static func entries() -> Array[Dictionary]:
 			"variants":[{"label":"Первая","value":0},{"label":"Вторая","value":1}],
 			"desc":"Только множитель урона залпа. Исходный контроль ×1,70 — diversity63:battery_original_b. Роли, арена, обычные атаки, темп не меняются. F9 — повтор, F10 — хаб."})
 		used[path] = true
+	rows.append({"id":"diversity610:battery_registered_table","act":"I","group":"БОЙ",
+		"title":"ПОСЛЕДНЯЯ БАТАРЕЯ · VI/VII · ПРОБА КАМПАНИИ","scene":"res://scenes/table/table.tscn","prep":"battery_registered_table",
+		"search":"diversity610 last battery table campaign", "variant_label":"Позиция и расстановка (QA):",
+		"variants":[{"label":"VI · первая","value":0},{"label":"VI · вторая","value":1},{"label":"VII · первая","value":2},{"label":"VII · вторая","value":3}],
+		"desc":"Две карты на настоящем столе с отдельным QA-сохранением. Бой, награда, Продолжить. История до VI/VII синтетическая, арт карты временный. F9 — новый тест, F10 — хаб."})
 	# Orchard A/B: genuine ordinary attack targeting, identical roster.
 	for spec in [["a","A · обычные цели"],["b","B · совместная засада"]]:
 		var path := "res://scenes/dev/combat_diversity_orchard_" + str(spec[0]) + ".tscn"

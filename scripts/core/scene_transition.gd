@@ -56,6 +56,10 @@ func qa_battery_trial_factor() -> int:
 	return 0
 
 # Shared by table selection and ordinary save/retry reconstruction. No QA alias.
+func last_battery_active() -> bool:
+	var state := get_tree().root.get_node_or_null("RunState")
+	return state != null and state.active_card_id == "last_battery" and state.selected_encounter_path == "res://resources/encounters/last_battery.tres" and state.has_chosen_protagonist()
+
 func cursed_kennels_active() -> bool:
 	var state := get_tree().root.get_node_or_null("RunState")
 	return state != null and state.active_card_id == "cursed_kennels" and state.selected_encounter_path == "res://resources/encounters/cursed_kennels.tres" and state.has_chosen_protagonist()
@@ -148,6 +152,8 @@ func change_to(scene_path: String) -> void:
 			load_path = "res://scenes/battle/cursed_armory/battle.tscn"
 		elif cursed_kennels_active():
 			load_path = "res://scenes/battle/cursed_kennels/battle.tscn"
+		elif last_battery_active():
+			load_path = "res://scenes/battle/last_battery/battle.tscn"
 		elif qa_battery_trial_factor() != 0:
 			load_path = "res://scenes/dev/battery_campaign_trial/battle.tscn"
 		elif qa_kennels_trial_active():

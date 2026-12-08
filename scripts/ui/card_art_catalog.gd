@@ -147,6 +147,9 @@ static func get_run_card_texture(card_id: String) -> Texture2D:
 				var candidate: Texture2D = session.armory_trial_art(card_id)
 				if candidate != null:
 					return candidate
+	# Staging only: approved arena plate used temporarily until dedicated card art review.
+	if card_id == "last_battery":
+		return load("res://assets/pixel/battle/arenas/qa_combat_diversity_battery/b.webp") as Texture2D
 	if card_id == "cursed_kennels":
 		return load("res://assets/pixel/card_unification_v1/qa_kennels/b.webp") as Texture2D
 	if card_id == "cursed_armory":

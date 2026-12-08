@@ -8,6 +8,7 @@ const PROTOTYPES := {
 }
 @export var pilot_id := "last_battery"
 @export var battery_campaign_trial := false
+@export var registered_battery := false
 @export var linked_net := false
 @export var staged_net := false
 var diversity_hazard: Node2D
@@ -16,7 +17,13 @@ var _pilot_started := false
 var _last_phase := -1
 
 func _ready() -> void:
-	if battery_campaign_trial:
+	if registered_battery:
+		if battery_campaign_trial or pilot_id != "last_battery" or not SceneTransition.last_battery_active():
+			push_error("BATTERY_REGISTERED_FAIL: invalid canonical route")
+			set_process(false)
+			get_tree().change_scene_to_file.call_deferred("res://scenes/main/main.tscn")
+			return
+	elif battery_campaign_trial:
 		if pilot_id != "last_battery" or SceneTransition.qa_battery_trial_factor() == 0 or not RunState.has_chosen_protagonist():
 			push_error("BATTERY_CAMPAIGN_TRIAL_FAIL: unauthorized route")
 			set_process(false)
@@ -50,6 +57,8 @@ func _registered_encounter_id() -> String:
 	return RunState.active_card_id if battery_campaign_trial else super._registered_encounter_id()
 
 func _load_selected_encounter() -> EncounterData:
+	if registered_battery:
+		return super._load_selected_encounter().duplicate() as EncounterData
 	var data := load(PROTOTYPES[pilot_id]) as EncounterData
 	if battery_campaign_trial:
 		data = data.duplicate() as EncounterData
@@ -108,7 +117,8 @@ func _finish_battle(player_won: bool) -> void:
 	if is_instance_valid(diversity_hazard):
 		diversity_hazard.stop()
 	super._finish_battle(player_won)
-	result_subtitle.text = "QA-макет: механика проверяется отдельно, арт временный."
+	if not registered_battery:
+		result_subtitle.text = "QA-макет: механика проверяется отдельно, арт временный."
 
 func _exit_tree() -> void:
 	if is_instance_valid(diversity_hazard):

@@ -18,4 +18,5 @@ func _ready() -> void:
 
 func _finish_battle(player_won: bool) -> void:
 	super._finish_battle(player_won)
-	result_subtitle.text = "QA: арена " + preview_label + (" · оформление выбрано." if preview_selected else " · вариант для сравнения.")
+	if not registered_battery:
+		result_subtitle.text = "QA: арена " + preview_label + (" · оформление выбрано." if preview_selected else " · вариант для сравнения.")

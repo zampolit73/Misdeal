@@ -72,7 +72,8 @@ func _fail_art(reason: String) -> void:
 
 func _finish_battle(player_won: bool) -> void:
 	super._finish_battle(player_won)
-	result_subtitle.text = "QA: расчётчик и часовые A · арена и механика B."
+	if not registered_battery:
+		result_subtitle.text = "QA: расчётчик и часовые A · арена и механика B."
 
 # Same painted-bound collision-resolved readouts used by other role proposals.
 func _painted_rect(tex: Texture2D) -> Rect2:
