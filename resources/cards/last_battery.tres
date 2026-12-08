@@ -12,4 +12,4 @@ type_label = "БОЙ"
 tier = 1
 resolution_type = "combat"
 target_path = "res://resources/encounters/last_battery.tres"
-art_path = "res://assets/pixel/battle/arenas/qa_combat_diversity_battery/b.webp"
+art_path = "res://assets/pixel/card_unification_v1/qa_battery/last_battery_candidate.webp"

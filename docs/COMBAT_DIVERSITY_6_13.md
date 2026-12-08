@@ -1,0 +1,14 @@
+# Combat Diversity 6.13 — independent Last Battery run-card candidate
+
+2026-12-08. Off-deck candidate art only. [Prompt, source, provenance and exact receipt](../assets/source_archive/combat_diversity_battery_card/README.md). The 448×274 standalone card shows the last working ballista, skeletal operator and one visible sentry in the selected B gallery. It is not a new battlefield or a mechanical change. Exact B background, two combat sentries, ×1.35, eligibility, RNG, normal loader and all previously approved art untouched. Do not count this as approval of the candidate illustration or live registration.
+
+## Verification
+
+- [6.11 exact CI](https://github.com/zampolit73/Misdeal/actions/runs/48036625175) all 3 jobs SUCCESS. Independently downloaded both artifact ZIPs, matched published SHA-256 and exact revision, reran native reserve and strict loader verifiers: 2/2, 110 checks, 14 physical presses, 12 distinct captured stages, no engine error/leak diagnostics. 38 transitions per route, maximum synchronous preparation 344.478 / 465.885 ms (cold Table); do not enable this global mode. 6.11 native cases are guarded campaign trials, not a native capture of this new canonical card.
+- [6.12 exact CI](https://github.com/zampolit73/Misdeal/actions/runs/48038298486) staging SUCCESS, ZIP 16157802086 hash independently matched, exact verifier PASS (4/4, 80/80 clean, 15 transition preps 0.110–0.556 ms; waits 3.356–11.310 ms; before-frame startup operation 1.020–1.029 s, static delta 42,406,899 bytes). Native boot matrix remains pending at writing.
+- New card candidate: local Godot 4.7.2 import exit 0, no parser errors; QA Hub GUT 5/5 / 1,633 assertions; exact canonical routes 4/4 / 80/80 clean (VI/VII natural wins, VI 1HP forced loss/Continue, VII refusal). Actual Table selected art must be the candidate texture path and 448×274, not merely nonnull. Exact QA opt-in boot verifier: 15 preps 0.111–0.550 ms, waits 2.960–12.910 ms. These headless checks do not prove native composited card appearance.
+- [Compact exact evidence](qa/combat_diversity_613/card_and_loader_evidence.json). Registry records generated provenance and exact new file hashes; immutable license ancestor unavailable in shallow clone, so full inventory could not complete; release rights review remains open. No outside asset intake.
+
+## Owner review
+
+F6 / Act I / БОЙ / `diversity610:battery_registered_table`; view candidate on the actual table, then select it to enter unchanged Artillery Gallery. `card:last_battery` is the direct arena route, not the card presentation. No owner approval inferred. Next finish native 6.12 timing/teardown, full first-visible menu/peak memory and broader production scenes, canonical actual native/old save/natural draw and prior #162 gates; no main merge/live deck until separate acceptance.

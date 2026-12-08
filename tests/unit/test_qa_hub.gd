@@ -115,6 +115,12 @@ func test_battery_canonical_candidate_preserves_mechanics_and_stays_outside_live
 	var card:=RunState.get_card("last_battery")
 	assert_eq(card.card_id,"last_battery")
 	assert_eq(card.tier,1)
+	assert_eq(card.art_path,"res://assets/pixel/card_unification_v1/qa_battery/last_battery_candidate.webp")
+	var art := preload("res://scripts/ui/card_art_catalog.gd").get_run_card_texture("last_battery")
+	assert_not_null(art)
+	if art!=null:
+		assert_eq(art.resource_path,card.art_path)
+		assert_eq(art.get_size(),Vector2(448,274))
 	assert_false("last_battery" in RunState.ACT1_CARD_IDS)
 	var encounter:=load(card.target_path) as EncounterData
 	var baseline:=load("res://resources/encounters/qa_combat_diversity/last_battery.tres") as EncounterData

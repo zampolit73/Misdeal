@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## 2026-12-08 — Last Battery 6.13 dedicated card candidate
+
+- Replace the off-deck last_battery temporary B thumbnail with original 448×274 dedicated art, exact path/dimensions verified in actual Table. Preserve lossless master, provenance and hashes. 4/4 strict routes 80/80, GUT 5/5 (1,633). Owner approval pending; no arena, combat, deck or normal loader change.
+- Independently verify exact CI 6.11 native 2/2 clean / 110 checks / 12 captures / 14 presses, and remote 6.12 staging 80/80, max main-thread prep 0.556 ms. Native boot pending. [Report](docs/COMBAT_DIVERSITY_6_13.md).
+
 ## 2026-12-08 — Last Battery 6.12 boot-prepared loader candidate
 
 - Add opt-in exact-disposable `boot` mode and independent strict staged/native timing CI. Four clean exact routes (80/80), 15 preparations 0.112–1.151 ms; startup cost 1.19–1.33 s, static memory delta 42.4 MB at boot. GUT 7/7 (80), four deliberate timing/scope rejects. Original 6.11 CI staged verified 80/80 strict; native remains pending. No normal loader, live deck, art, save/RNG change. [Report](docs/COMBAT_DIVERSITY_6_12.md).

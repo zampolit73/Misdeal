@@ -4,6 +4,7 @@ extends "res://scripts/dev/armory_manual_trial_smoke.gd"
 const BATTERY := "res://scenes/battle/last_battery/battle.tscn"
 const ENCOUNTER := "res://resources/encounters/last_battery.tres"
 const ROUTE := "diversity610:battery_registered_table"
+const CARD_ART := "res://assets/pixel/card_unification_v1/qa_battery/last_battery_candidate.webp"
 
 func _continue_to(path: String) -> Node:
 	change_scene_to_file(MAIN)
@@ -68,7 +69,8 @@ func _run() -> void:
 		if is_instance_valid(selected):break
 	if not _check(is_instance_valid(selected),"real offer button after Continue"):return
 	if mode!="reject":
-		if not _check(selected.get_node("Title").text=="ПОСЛЕДНЯЯ БАТАРЕЯ" and selected.get_node("Art").texture!=null,"real card copy and temporary approved plate"):return
+		var art := selected.get_node("Art").texture as Texture2D
+		if not _check(selected.get_node("Title").text=="ПОСЛЕДНЯЯ БАТАРЕЯ" and art!=null and art.resource_path==CARD_ART and art.get_size()==Vector2(448,274),"real card copy and exact dedicated candidate art"):return
 	selected.pressed.emit()
 	var b:=await _wait_scene(BATTERY if mode!="reject" else BATTLE)
 	if b==null:return

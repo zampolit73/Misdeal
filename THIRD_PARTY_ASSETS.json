@@ -3116,6 +3116,24 @@
         "assets/source_archive/combat_diversity_battery_sentry/export.json": "0e9a6868387da82a8bed27394257d9b781a904b18cb01ea9c70563bf7fed7013",
         "assets/pixel/units/qa_combat_diversity_battery/sentry_a.webp.b64": "54d14445584aa326bd656272d41f686cd1d93819d7b793affe4899e2994a0286"
       }
+    },
+    {
+      "id": "combat-diversity-battery-card-candidate",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and technical export",
+      "revision": "2026-12-08 dedicated off-deck Last Battery card candidate",
+      "obtained_on": "2026-12-08",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/combat_diversity_battery_card/README.md",
+      "rights_review": "Development-use provenance verified only: generated from three established project references with exact prompt, original and decoded pixel hashes, lossless master, runtime resize receipt. No external source intake. Owner art acceptance still pending; historical reference and tool/output commercial rights remain open.",
+      "files": {
+        "assets/source_archive/combat_diversity_battery_card/master.webp": "91cf60b3c57a43a318a58712302fdcd0e1d9c8478787f0f76a20bcf06ee58d19",
+        "assets/source_archive/combat_diversity_battery_card/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/pixel/card_unification_v1/qa_battery/last_battery_candidate.webp": "2c62106514e87beb0d8beabb6809ab5b31d8aaa1b74a677effddf5e5c196482e"
+      }
     }
   ],
   "release": {
