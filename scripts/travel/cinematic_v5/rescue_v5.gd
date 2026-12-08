@@ -92,7 +92,7 @@ func _layer(path: String, z: int) -> Sprite2D:
 func _walk_height(set: SpriteFrames) -> float:
 	var h := 1.0
 	for i in set.get_frame_count("walk"):
-		h = maxf(h, float(VIS.logical_image(set.get_frame_texture("walk", i)).get_used_rect().size.y))
+		h = maxf(h, float(_logical_frame_bounds(set.get_frame_texture("walk", i)).size.y))
 	return h
 
 func _load_living_poses() -> bool:
@@ -156,7 +156,7 @@ func _place_altar_waiting() -> bool:
 	if source == null or source.get_frame_count("walk") != 6: return false
 	var foot := _p(profile.recovery_anchors[0])
 	var factor := _ppm(maxf(foot.y,float(profile.elevated_support))) * float(STATURE_M["mage"]) / _walk_height(source)
-	var bounds := VIS.logical_image(altar_recovery[0]).get_used_rect()
+	var bounds := _logical_frame_bounds(altar_recovery[0])
 	waiting_layer.position = foot-Vector2(0,(float(bounds.end.y)-48.0)*factor)
 	waiting_layer.scale = Vector2.ONE*factor
 	waiting_layer.modulate = Color(0.88,0.82,0.78)
@@ -169,6 +169,7 @@ func _altar_pose(t: float) -> int:
 
 func configure_scene(id: String, party: Array, resolved_action: String, has_jack := false) -> bool:
 	available = false
+	_frame_bounds.clear()
 	var state := CATALOG.action_for(id, resolved_action, party)
 	if id not in IDS or state.is_empty() or resolved_action not in scene_actions(id,party): return false
 	if not FileAccess.file_exists(PROFILE) or not _load_living_poses(): return false
@@ -456,7 +457,7 @@ func _place_hero(role: String, t: float) -> void:
 	else:
 		actor.texture = set.get_frame_texture("walk", 0) if rear and clip == "idle" else set.get_frame_texture(clip, frame)
 		actor.texture_filter = VIS.filter_for(actor.texture)
-	var bounds := VIS.logical_image(actor.texture).get_used_rect()
+	var bounds := _logical_frame_bounds(actor.texture)
 	actor.position = foot - Vector2(0,(float(bounds.end.y)-48.0)*factor)
 	actor.scale = Vector2.ONE*factor
 	# Hold the action-facing orientation when velocity drops to zero.
@@ -494,7 +495,7 @@ func _place_dog(t: float) -> void:
 	jack.texture = living_poses["jack"][dog_pose_index] if dog_pose_index >= 0 else jack_frames.get_frame_texture(dog_clip,index)
 	jack.texture_filter = VIS.filter_for(jack.texture)
 	var factor := dog_height/jack_body_px
-	var bounds := VIS.logical_image(jack.texture).get_used_rect()
+	var bounds := _logical_frame_bounds(jack.texture)
 	jack.scale = Vector2.ONE*factor
 	jack.position = dog_foot-Vector2(0,(float(bounds.end.y)-48.0)*factor)
 	jack.z_index = 30+int(dog_foot.y)

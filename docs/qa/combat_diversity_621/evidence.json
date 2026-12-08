@@ -1,0 +1,1425 @@
+{
+  "base_revision": "392e722a785e795ba21f65c8ad9f34974d009409",
+  "godot": "4.7.2",
+  "local_renderer": "headless",
+  "paired_geometry": {
+    "renderer": "headless",
+    "direct_log_sha256": "e8853a0494b731079a9b0536586d090209147e3baca6dbdf85e31a79aee9ed2a",
+    "cached_log_sha256": "67106c6896c70e10e15aba8c3aeb87066a8ddfc285673743dbb5b05ae60459d9",
+    "exact_cases": 9,
+    "exact_sampled_states": 81,
+    "cases": [
+      {
+        "family": "forge",
+        "id": "curse_forge",
+        "action": "dead_mans_shield",
+        "state_sha256": "bd07a5e3da2e8cbff5d2843a8e22af4a848be69fcac97b1e3241eb2020b6da84",
+        "direct_config_us": 410989,
+        "cached_config_us": 243763,
+        "direct_seek_397_us": [
+          32849,
+          34023,
+          34534
+        ],
+        "cached_seek_397_us": [
+          9183,
+          8601,
+          9160
+        ],
+        "direct_median_us": 34023,
+        "cached_median_us": 9160
+      },
+      {
+        "family": "merchant",
+        "id": "candle_seller",
+        "action": "knight",
+        "state_sha256": "93b03f47f7780faec73032b56ed4ee04f46c4b280256d726461b6b1872c8fc92",
+        "direct_config_us": 46704,
+        "cached_config_us": 39448,
+        "direct_seek_397_us": [
+          34418,
+          37630,
+          35550
+        ],
+        "cached_seek_397_us": [
+          11111,
+          9014,
+          9977
+        ],
+        "direct_median_us": 35550,
+        "cached_median_us": 9977
+      },
+      {
+        "family": "road",
+        "id": "lost_purse",
+        "action": "safe",
+        "state_sha256": "0fb2a1d112594f1931c85f7aa0ef230f5b356c553ac0fea6d23fc99573ecce2d",
+        "direct_config_us": 66711,
+        "cached_config_us": 63003,
+        "direct_seek_397_us": [
+          124272,
+          119461,
+          118729
+        ],
+        "cached_seek_397_us": [
+          14081,
+          13694,
+          12400
+        ],
+        "direct_median_us": 119461,
+        "cached_median_us": 13694
+      },
+      {
+        "family": "road",
+        "id": "whispering_well",
+        "action": "rescue_blood",
+        "state_sha256": "12b9abbc5553eb1f6c90474e990c607134eab50290d2989a4666e572ed1f7f29",
+        "direct_config_us": 153499,
+        "cached_config_us": 110829,
+        "direct_seek_397_us": [
+          113817,
+          113152,
+          126780
+        ],
+        "cached_seek_397_us": [
+          15462,
+          14396,
+          13438
+        ],
+        "direct_median_us": 113817,
+        "cached_median_us": 14396
+      },
+      {
+        "family": "camp",
+        "id": "ash_rest",
+        "action": "recruit",
+        "state_sha256": "a00ce8e14423b7666cfdec282c20c60a39a222a5a0f862d056ed1afc308e3db7",
+        "direct_config_us": 92918,
+        "cached_config_us": 89534,
+        "direct_seek_397_us": [
+          126099,
+          123718,
+          189175
+        ],
+        "cached_seek_397_us": [
+          32295,
+          17454,
+          17768
+        ],
+        "direct_median_us": 126099,
+        "cached_median_us": 17768
+      },
+      {
+        "family": "relic",
+        "id": "wizard_tithe",
+        "action": "gold",
+        "state_sha256": "d9454d4e3b13d81dbce66209caff5ad5e13cd49c7c8801810d7065a75e42ba23",
+        "direct_config_us": 70188,
+        "cached_config_us": 62699,
+        "direct_seek_397_us": [
+          226121,
+          232697,
+          234654
+        ],
+        "cached_seek_397_us": [
+          25649,
+          22668,
+          22412
+        ],
+        "direct_median_us": 232697,
+        "cached_median_us": 22668
+      },
+      {
+        "family": "ritual",
+        "id": "echo_crypt",
+        "action": "relic_kept",
+        "state_sha256": "7f26c765108fc17e95f3599b7970411d76b98ad292fb070946d0352579841d8e",
+        "direct_config_us": 42856,
+        "cached_config_us": 41449,
+        "direct_seek_397_us": [
+          233118,
+          231918,
+          235371
+        ],
+        "cached_seek_397_us": [
+          25755,
+          24350,
+          25831
+        ],
+        "direct_median_us": 233118,
+        "cached_median_us": 25755
+      },
+      {
+        "family": "final",
+        "id": "unsent_letters",
+        "action": "release",
+        "state_sha256": "af9d44bf6dda86d850d07bb87845f8186ffdd685aeb47ab97215ce51c0082543",
+        "direct_config_us": 91788,
+        "cached_config_us": 77361,
+        "direct_seek_397_us": [
+          227605,
+          220086,
+          229775
+        ],
+        "cached_seek_397_us": [
+          22665,
+          21664,
+          22421
+        ],
+        "direct_median_us": 227605,
+        "cached_median_us": 22421
+      },
+      {
+        "family": "rescue",
+        "id": "black_altar",
+        "action": "rescue_blood",
+        "state_sha256": "5e51f0c39891069885b15daec22fc52ea2207b816337799e0d82b57122e21e15",
+        "direct_config_us": 194220,
+        "cached_config_us": 105947,
+        "direct_seek_397_us": [
+          122165,
+          116664,
+          116923
+        ],
+        "cached_seek_397_us": [
+          22087,
+          24322,
+          18353
+        ],
+        "direct_median_us": 116923,
+        "cached_median_us": 22087
+      }
+    ]
+  },
+  "smoke": {
+    "camp": {
+      "contexts": 122,
+      "checks": 20151,
+      "failures": 0,
+      "exit": 0,
+      "log_sha256": "12a60ab737dab2b030a12f79dc1a7852e90bec127b331a620a44d84612532d28"
+    },
+    "final": {
+      "contexts": 79,
+      "checks": 6938,
+      "failures": 0,
+      "exit": 0,
+      "log_sha256": "a395484caa6b44084435f8552b2e0fcba53e3f096009bd1971f93e48ca67d514"
+    },
+    "forge": {
+      "contexts": 19,
+      "checks": 4471,
+      "failures": 0,
+      "exit": 0,
+      "log_sha256": "11251281e69862d41999279c34f09876d15897b6c125837b8999b1d3704814d5"
+    },
+    "merchant": {
+      "contexts": 66,
+      "checks": 11870,
+      "failures": 0,
+      "exit": 0,
+      "log_sha256": "b2b16ecd688fb24a999520aba2ebb7e437a84c28b0db42efa8d1582409686360"
+    },
+    "relic": {
+      "contexts": 132,
+      "checks": 26589,
+      "failures": 0,
+      "exit": 0,
+      "log_sha256": "2dc07ab89d9ff35ee7b38dcd0847a95aa15aa65051628dc779a8fc12658a1410"
+    },
+    "rescue": {
+      "contexts": 128,
+      "checks": 21490,
+      "failures": 0,
+      "exit": 0,
+      "log_sha256": "b0a3eb25219a7708b29ee719324dce9dd1883e03dfe4c958304da4f31620ab76"
+    },
+    "ritual": {
+      "contexts": 51,
+      "checks": 3967,
+      "failures": 0,
+      "exit": 0,
+      "log_sha256": "e10f0f7573304222ab7c64483eb6f1255ce7c649c8dea8e1b54875a798d05225"
+    },
+    "road": {
+      "contexts": 109,
+      "checks": 9846,
+      "failures": 0,
+      "exit": 0,
+      "log_sha256": "8cf5a67d9063febe9d2d11de421589a01f04a74d2d3438e82a8a7b7b4d8655a1"
+    }
+  },
+  "gut": {
+    "tests": 2,
+    "assertions": 470,
+    "failures": 0,
+    "log_sha256": "133195e8bb919598f1693826630da6034ea65edbf2286e6df42c2321d78dd424"
+  },
+  "natural_pairs": {
+    "knight-29602": {
+      "before": {
+        "clean": true,
+        "log_sha256": "1f6ce013d3900957ac149befef8eff9eaeec056a40fe71320fda2c90808a558a",
+        "terminal": {
+          "attempts": [
+            {
+              "before": {
+                "knight": 149.5,
+                "ranger": 112.5
+              },
+              "bolt_damage": 26.73,
+              "hits": 2,
+              "resolves": 2,
+              "seconds": 9.15000000000003,
+              "units": [
+                {
+                  "alive": true,
+                  "hp": 136.135,
+                  "role": "knight"
+                },
+                {
+                  "alive": true,
+                  "hp": 2.83499999999998,
+                  "role": "ranger"
+                }
+              ],
+              "warnings": 2,
+              "won": true
+            }
+          ],
+          "checks": 24,
+          "choice": "last_battery",
+          "formation": 0,
+          "mode": "choose",
+          "offer": [
+            "iron_wall",
+            "last_battery"
+          ],
+          "policy": "baseline",
+          "reward_resumed": true,
+          "role": "knight",
+          "seed": 29602,
+          "selected": [
+            "candle_seller",
+            "lost_purse",
+            "cursed_kennels",
+            "ash_rest",
+            "echo_crypt",
+            "last_battery"
+          ],
+          "slot": 6,
+          "state": {
+            "boss": false,
+            "build": {
+              "artifact_ids": [
+                "oath_banner"
+              ],
+              "effective": {
+                "knight": {
+                  "attack_interval": 1.035,
+                  "attack_range": 56.0,
+                  "attack_rate": 0.966183574879227,
+                  "base_attack_interval": 0.9,
+                  "base_attack_range": 56.0,
+                  "base_attack_rate": 1.11111111111111,
+                  "base_damage": 18.0,
+                  "base_dps": 20.0,
+                  "base_hp": 150.0,
+                  "base_minimum_range": 0.0,
+                  "base_move_speed": 84.0,
+                  "base_splash_damage": 0.0,
+                  "base_splash_radius": 0.0,
+                  "damage": 37.845,
+                  "dps": 36.5652173913044,
+                  "hp": 247.0,
+                  "minimum_range": 0.0,
+                  "move_speed": 84.0,
+                  "role": "knight",
+                  "splash_damage": 0.0,
+                  "splash_radius": 0.0,
+                  "unit_name": "Рыцарь"
+                },
+                "ranger": {
+                  "attack_interval": 0.72,
+                  "attack_range": 185.0,
+                  "attack_rate": 1.38888888888889,
+                  "base_attack_interval": 0.72,
+                  "base_attack_range": 185.0,
+                  "base_attack_rate": 1.38888888888889,
+                  "base_damage": 14.0,
+                  "base_dps": 19.4444444444444,
+                  "base_hp": 90.0,
+                  "base_minimum_range": 0.0,
+                  "base_move_speed": 72.0,
+                  "base_splash_damage": 0.0,
+                  "base_splash_radius": 0.0,
+                  "damage": 20.3,
+                  "dps": 28.1944444444444,
+                  "hp": 112.5,
+                  "minimum_range": 0.0,
+                  "move_speed": 72.0,
+                  "role": "ranger",
+                  "splash_damage": 0.0,
+                  "splash_radius": 0.0,
+                  "unit_name": "Следопыт"
+                }
+              },
+              "event_outcomes": {
+                "echo_crypt": "opened",
+                "lost_purse": "safe"
+              },
+              "hero_fates": {
+                "knight": "protagonist",
+                "mage": "unknown",
+                "ranger": "joined"
+              },
+              "hero_upgrade_ids": [
+                "knight_executioner",
+                "knight_iron_oath"
+              ],
+              "last_deal_hp_penalty": 0.0,
+              "oath_rank": 0,
+              "party_damage_bonus": 0.0,
+              "party_hp_bonus": -15.0,
+              "reckoning_profile": "",
+              "rescue_scar_roles": [
+                "ranger"
+              ],
+              "starting_style": "",
+              "wizard_debt_active": false,
+              "wizard_mark_danger_active": false,
+              "wizard_memory_counts": {
+                "companion_recruited": 1,
+                "rescue_scar": 1,
+                "wager_decline": 1,
+                "wizard_mark_accept": 1
+              },
+              "wizard_wagers_accepted": 0
+            },
+            "card": "",
+            "failed": false,
+            "gold": 85,
+            "hp": {
+              "knight": 149.5,
+              "ranger": 30.96
+            },
+            "party": [
+              "knight",
+              "ranger"
+            ],
+            "slot": 6
+          },
+          "status": "resolved",
+          "table_resumed": true
+        },
+        "process": {
+          "frames": 5047,
+          "max_us": 418029,
+          "over_100ms": 16,
+          "over_50ms": 22,
+          "p50_us": 470,
+          "p95_us": 1543,
+          "p99_us": 5481
+        },
+        "host": {
+          "wall_us": 12005515,
+          "peak_rss_kib": 379132,
+          "exit_code": 0,
+          "renderer": "headless",
+          "arm": "boot"
+        },
+        "full_process_budget_50ms_pass": false
+      },
+      "after": {
+        "clean": true,
+        "log_sha256": "57300894c9eb4b3afe82036d9ca51fb786f4bd9b5211b6924482db81cdf2a06b",
+        "terminal": {
+          "attempts": [
+            {
+              "before": {
+                "knight": 149.5,
+                "ranger": 112.5
+              },
+              "bolt_damage": 26.73,
+              "hits": 2,
+              "resolves": 2,
+              "seconds": 9.15000000000003,
+              "units": [
+                {
+                  "alive": true,
+                  "hp": 136.135,
+                  "role": "knight"
+                },
+                {
+                  "alive": true,
+                  "hp": 2.83499999999998,
+                  "role": "ranger"
+                }
+              ],
+              "warnings": 2,
+              "won": true
+            }
+          ],
+          "checks": 24,
+          "choice": "last_battery",
+          "formation": 0,
+          "mode": "choose",
+          "offer": [
+            "iron_wall",
+            "last_battery"
+          ],
+          "policy": "baseline",
+          "reward_resumed": true,
+          "role": "knight",
+          "seed": 29602,
+          "selected": [
+            "candle_seller",
+            "lost_purse",
+            "cursed_kennels",
+            "ash_rest",
+            "echo_crypt",
+            "last_battery"
+          ],
+          "slot": 6,
+          "state": {
+            "boss": false,
+            "build": {
+              "artifact_ids": [
+                "oath_banner"
+              ],
+              "effective": {
+                "knight": {
+                  "attack_interval": 1.035,
+                  "attack_range": 56.0,
+                  "attack_rate": 0.966183574879227,
+                  "base_attack_interval": 0.9,
+                  "base_attack_range": 56.0,
+                  "base_attack_rate": 1.11111111111111,
+                  "base_damage": 18.0,
+                  "base_dps": 20.0,
+                  "base_hp": 150.0,
+                  "base_minimum_range": 0.0,
+                  "base_move_speed": 84.0,
+                  "base_splash_damage": 0.0,
+                  "base_splash_radius": 0.0,
+                  "damage": 37.845,
+                  "dps": 36.5652173913044,
+                  "hp": 247.0,
+                  "minimum_range": 0.0,
+                  "move_speed": 84.0,
+                  "role": "knight",
+                  "splash_damage": 0.0,
+                  "splash_radius": 0.0,
+                  "unit_name": "Рыцарь"
+                },
+                "ranger": {
+                  "attack_interval": 0.72,
+                  "attack_range": 185.0,
+                  "attack_rate": 1.38888888888889,
+                  "base_attack_interval": 0.72,
+                  "base_attack_range": 185.0,
+                  "base_attack_rate": 1.38888888888889,
+                  "base_damage": 14.0,
+                  "base_dps": 19.4444444444444,
+                  "base_hp": 90.0,
+                  "base_minimum_range": 0.0,
+                  "base_move_speed": 72.0,
+                  "base_splash_damage": 0.0,
+                  "base_splash_radius": 0.0,
+                  "damage": 20.3,
+                  "dps": 28.1944444444444,
+                  "hp": 112.5,
+                  "minimum_range": 0.0,
+                  "move_speed": 72.0,
+                  "role": "ranger",
+                  "splash_damage": 0.0,
+                  "splash_radius": 0.0,
+                  "unit_name": "Следопыт"
+                }
+              },
+              "event_outcomes": {
+                "echo_crypt": "opened",
+                "lost_purse": "safe"
+              },
+              "hero_fates": {
+                "knight": "protagonist",
+                "mage": "unknown",
+                "ranger": "joined"
+              },
+              "hero_upgrade_ids": [
+                "knight_executioner",
+                "knight_iron_oath"
+              ],
+              "last_deal_hp_penalty": 0.0,
+              "oath_rank": 0,
+              "party_damage_bonus": 0.0,
+              "party_hp_bonus": -15.0,
+              "reckoning_profile": "",
+              "rescue_scar_roles": [
+                "ranger"
+              ],
+              "starting_style": "",
+              "wizard_debt_active": false,
+              "wizard_mark_danger_active": false,
+              "wizard_memory_counts": {
+                "companion_recruited": 1,
+                "rescue_scar": 1,
+                "wager_decline": 1,
+                "wizard_mark_accept": 1
+              },
+              "wizard_wagers_accepted": 0
+            },
+            "card": "",
+            "failed": false,
+            "gold": 85,
+            "hp": {
+              "knight": 149.5,
+              "ranger": 30.96
+            },
+            "party": [
+              "knight",
+              "ranger"
+            ],
+            "slot": 6
+          },
+          "status": "resolved",
+          "table_resumed": true
+        },
+        "process": {
+          "frames": 5090,
+          "max_us": 397455,
+          "over_100ms": 15,
+          "over_50ms": 22,
+          "p50_us": 400,
+          "p95_us": 1113,
+          "p99_us": 4775
+        },
+        "host": {
+          "wall_us": 11258650,
+          "peak_rss_kib": 379240,
+          "exit_code": 0,
+          "renderer": "headless",
+          "arm": "boot"
+        },
+        "full_process_budget_50ms_pass": false
+      },
+      "exact_terminal": true
+    },
+    "mage-29604": {
+      "before": {
+        "clean": true,
+        "log_sha256": "21c6d9e12931d00dcc7db9ec803f099d4e1af34b0c83b80b45fa462e30bc9888",
+        "terminal": {
+          "attempts": [
+            {
+              "before": {
+                "mage": 83.5,
+                "ranger": 143.5965
+              },
+              "bolt_damage": 26.73,
+              "hits": 2,
+              "resolves": 2,
+              "seconds": 8.14999999999998,
+              "units": [
+                {
+                  "alive": true,
+                  "hp": 83.5,
+                  "role": "mage"
+                },
+                {
+                  "alive": true,
+                  "hp": 42.1665,
+                  "role": "ranger"
+                }
+              ],
+              "warnings": 2,
+              "won": true
+            }
+          ],
+          "checks": 81,
+          "choice": "last_battery",
+          "formation": 0,
+          "mode": "choose",
+          "offer": [
+            "echo_crypt",
+            "last_battery"
+          ],
+          "policy": "baseline",
+          "reward_resumed": true,
+          "role": "mage",
+          "seed": 29604,
+          "selected": [
+            "moon_seal",
+            "bone_shepherd",
+            "ash_rest",
+            "candle_seller",
+            "false_weights",
+            "gravedigger_shop",
+            "court_of_the_mute",
+            "last_battery"
+          ],
+          "slot": 8,
+          "state": {
+            "boss": false,
+            "build": {
+              "artifact_ids": [],
+              "effective": {
+                "mage": {
+                  "attack_interval": 0.8125,
+                  "attack_range": 155.0,
+                  "attack_rate": 1.23076923076923,
+                  "base_attack_interval": 1.25,
+                  "base_attack_range": 155.0,
+                  "base_attack_rate": 0.8,
+                  "base_damage": 24.0,
+                  "base_dps": 19.2,
+                  "base_hp": 80.0,
+                  "base_minimum_range": 0.0,
+                  "base_move_speed": 66.0,
+                  "base_splash_damage": 0.5,
+                  "base_splash_radius": 95.0,
+                  "damage": 50.5296,
+                  "dps": 62.1902769230769,
+                  "hp": 83.5,
+                  "minimum_range": 0.0,
+                  "move_speed": 56.1,
+                  "role": "mage",
+                  "splash_damage": 0.5,
+                  "splash_radius": 95.0,
+                  "unit_name": "Маг"
+                },
+                "ranger": {
+                  "attack_interval": 0.4464,
+                  "attack_range": 185.0,
+                  "attack_rate": 2.24014336917563,
+                  "base_attack_interval": 0.72,
+                  "base_attack_range": 185.0,
+                  "base_attack_rate": 1.38888888888889,
+                  "base_damage": 14.0,
+                  "base_dps": 19.4444444444444,
+                  "base_hp": 90.0,
+                  "base_minimum_range": 0.0,
+                  "base_move_speed": 72.0,
+                  "base_splash_damage": 0.0,
+                  "base_splash_radius": 0.0,
+                  "damage": 15.834,
+                  "dps": 35.4704301075269,
+                  "hp": 159.0,
+                  "minimum_range": 0.0,
+                  "move_speed": 72.0,
+                  "role": "ranger",
+                  "splash_damage": 0.0,
+                  "splash_radius": 0.0,
+                  "unit_name": "Следопыт"
+                }
+              },
+              "event_outcomes": {
+                "false_weights": "fair",
+                "moon_seal": "kept"
+              },
+              "hero_fates": {
+                "knight": "unknown",
+                "mage": "protagonist",
+                "ranger": "joined"
+              },
+              "hero_upgrade_ids": [
+                "mage_overload",
+                "ranger_arrowstorm",
+                "mage_glass_heart"
+              ],
+              "last_deal_hp_penalty": 0.0,
+              "oath_rank": 0,
+              "party_damage_bonus": 0.0,
+              "party_hp_bonus": 16.0,
+              "reckoning_profile": "",
+              "rescue_scar_roles": [
+                "ranger"
+              ],
+              "starting_style": "",
+              "wizard_debt_active": false,
+              "wizard_mark_danger_active": false,
+              "wizard_memory_counts": {
+                "companion_recruited": 1,
+                "defiance_ready": 1,
+                "rescue_scar": 1,
+                "wager_decline": 2,
+                "wizard_mark_accept": 1,
+                "wizard_mark_decline": 1
+              },
+              "wizard_wagers_accepted": 0
+            },
+            "card": "",
+            "failed": false,
+            "gold": 68,
+            "hp": {
+              "mage": 83.5,
+              "ranger": 81.9165
+            },
+            "party": [
+              "mage",
+              "ranger"
+            ],
+            "slot": 8
+          },
+          "status": "resolved",
+          "table_resumed": true
+        },
+        "process": {
+          "frames": 6608,
+          "max_us": 430909,
+          "over_100ms": 19,
+          "over_50ms": 28,
+          "p50_us": 438,
+          "p95_us": 1237,
+          "p99_us": 5074
+        },
+        "host": {
+          "wall_us": 12657020,
+          "peak_rss_kib": 420644,
+          "exit_code": 0,
+          "renderer": "headless",
+          "arm": "boot"
+        },
+        "full_process_budget_50ms_pass": false
+      },
+      "after": {
+        "clean": true,
+        "log_sha256": "44a2fd0451dd9188c51279101b5a3a448caeb1e402b7e8da26f1848f25cd0e01",
+        "terminal": {
+          "attempts": [
+            {
+              "before": {
+                "mage": 83.5,
+                "ranger": 143.5965
+              },
+              "bolt_damage": 26.73,
+              "hits": 2,
+              "resolves": 2,
+              "seconds": 8.14999999999998,
+              "units": [
+                {
+                  "alive": true,
+                  "hp": 83.5,
+                  "role": "mage"
+                },
+                {
+                  "alive": true,
+                  "hp": 42.1665,
+                  "role": "ranger"
+                }
+              ],
+              "warnings": 2,
+              "won": true
+            }
+          ],
+          "checks": 81,
+          "choice": "last_battery",
+          "formation": 0,
+          "mode": "choose",
+          "offer": [
+            "echo_crypt",
+            "last_battery"
+          ],
+          "policy": "baseline",
+          "reward_resumed": true,
+          "role": "mage",
+          "seed": 29604,
+          "selected": [
+            "moon_seal",
+            "bone_shepherd",
+            "ash_rest",
+            "candle_seller",
+            "false_weights",
+            "gravedigger_shop",
+            "court_of_the_mute",
+            "last_battery"
+          ],
+          "slot": 8,
+          "state": {
+            "boss": false,
+            "build": {
+              "artifact_ids": [],
+              "effective": {
+                "mage": {
+                  "attack_interval": 0.8125,
+                  "attack_range": 155.0,
+                  "attack_rate": 1.23076923076923,
+                  "base_attack_interval": 1.25,
+                  "base_attack_range": 155.0,
+                  "base_attack_rate": 0.8,
+                  "base_damage": 24.0,
+                  "base_dps": 19.2,
+                  "base_hp": 80.0,
+                  "base_minimum_range": 0.0,
+                  "base_move_speed": 66.0,
+                  "base_splash_damage": 0.5,
+                  "base_splash_radius": 95.0,
+                  "damage": 50.5296,
+                  "dps": 62.1902769230769,
+                  "hp": 83.5,
+                  "minimum_range": 0.0,
+                  "move_speed": 56.1,
+                  "role": "mage",
+                  "splash_damage": 0.5,
+                  "splash_radius": 95.0,
+                  "unit_name": "Маг"
+                },
+                "ranger": {
+                  "attack_interval": 0.4464,
+                  "attack_range": 185.0,
+                  "attack_rate": 2.24014336917563,
+                  "base_attack_interval": 0.72,
+                  "base_attack_range": 185.0,
+                  "base_attack_rate": 1.38888888888889,
+                  "base_damage": 14.0,
+                  "base_dps": 19.4444444444444,
+                  "base_hp": 90.0,
+                  "base_minimum_range": 0.0,
+                  "base_move_speed": 72.0,
+                  "base_splash_damage": 0.0,
+                  "base_splash_radius": 0.0,
+                  "damage": 15.834,
+                  "dps": 35.4704301075269,
+                  "hp": 159.0,
+                  "minimum_range": 0.0,
+                  "move_speed": 72.0,
+                  "role": "ranger",
+                  "splash_damage": 0.0,
+                  "splash_radius": 0.0,
+                  "unit_name": "Следопыт"
+                }
+              },
+              "event_outcomes": {
+                "false_weights": "fair",
+                "moon_seal": "kept"
+              },
+              "hero_fates": {
+                "knight": "unknown",
+                "mage": "protagonist",
+                "ranger": "joined"
+              },
+              "hero_upgrade_ids": [
+                "mage_overload",
+                "ranger_arrowstorm",
+                "mage_glass_heart"
+              ],
+              "last_deal_hp_penalty": 0.0,
+              "oath_rank": 0,
+              "party_damage_bonus": 0.0,
+              "party_hp_bonus": 16.0,
+              "reckoning_profile": "",
+              "rescue_scar_roles": [
+                "ranger"
+              ],
+              "starting_style": "",
+              "wizard_debt_active": false,
+              "wizard_mark_danger_active": false,
+              "wizard_memory_counts": {
+                "companion_recruited": 1,
+                "defiance_ready": 1,
+                "rescue_scar": 1,
+                "wager_decline": 2,
+                "wizard_mark_accept": 1,
+                "wizard_mark_decline": 1
+              },
+              "wizard_wagers_accepted": 0
+            },
+            "card": "",
+            "failed": false,
+            "gold": 68,
+            "hp": {
+              "mage": 83.5,
+              "ranger": 81.9165
+            },
+            "party": [
+              "mage",
+              "ranger"
+            ],
+            "slot": 8
+          },
+          "status": "resolved",
+          "table_resumed": true
+        },
+        "process": {
+          "frames": 6720,
+          "max_us": 389156,
+          "over_100ms": 19,
+          "over_50ms": 26,
+          "p50_us": 357,
+          "p95_us": 1039,
+          "p99_us": 4938
+        },
+        "host": {
+          "wall_us": 11507606,
+          "peak_rss_kib": 419880,
+          "exit_code": 0,
+          "renderer": "headless",
+          "arm": "boot"
+        },
+        "full_process_budget_50ms_pass": false
+      },
+      "exact_terminal": true
+    }
+  },
+  "remote": {
+    "16171469210": {
+      "revision": "3b5c67e1c42824829d163fa9fe8081f356f60545",
+      "zip_sha256": "edc42a151d7905f2e23cd0c2ad3d68e7755284ba4f963d87debf14868779125b",
+      "arm": "boot",
+      "case": "mage-29604",
+      "clean": true,
+      "checks": 96,
+      "mode": "choose",
+      "slot": 8,
+      "choice": "last_battery",
+      "won": null,
+      "presses": 6,
+      "engine_diagnostics": [],
+      "process": {
+        "frames": 5880,
+        "max_us": 1101868,
+        "over_100ms": 235,
+        "over_50ms": 2816,
+        "p50_us": 45351,
+        "p95_us": 85506,
+        "p99_us": 106765
+      },
+      "draw": {
+        "frames": 5879,
+        "max_us": 1101810,
+        "over_100ms": 237,
+        "over_50ms": 2816,
+        "p50_us": 45322,
+        "p95_us": 85695,
+        "p99_us": 106881
+      },
+      "host": {
+        "wall_us": 309301382,
+        "peak_rss_kib": 742524,
+        "exit_code": 0,
+        "renderer": "X11",
+        "arm": "boot"
+      },
+      "log_sha256": "27a213a0367dc5b9897e184d0f24f98bc7be85e4a6726d9793f7ddb4e5ae4b14"
+    },
+    "16172945944": {
+      "revision": "02cd83d8e442b6c944a248e757d0b1bc5c5a273d",
+      "zip_sha256": "b169357202d72088e3d7ade23624deba7e8da940babff676a7ff2ad25b9dc958",
+      "canonical_case": "win-0",
+      "receipt": {
+        "checks": 23,
+        "failures": 0,
+        "mode": "win",
+        "variant": 0,
+        "slot": 6,
+        "resolved": 6,
+        "last_deal_pending": false
+      },
+      "clean": true,
+      "presses": 7,
+      "frames": 8,
+      "hazard": {
+        "resolves": 3,
+        "warnings": 3
+      },
+      "log_sha256": "3eab5f2ecc2b999721ed92b79baa8843ee9d508a8c40b19b1c2ddacb551f0e6c"
+    },
+    "16173002287": {
+      "revision": "3b5c67e1c42824829d163fa9fe8081f356f60545",
+      "zip_sha256": "4f395b3f1a13e23be8aebe5ddaa66500f2acb8bb0c99dfa249c25aadbe1784d1",
+      "arm": "legacy",
+      "case": "mage-29604",
+      "clean": false,
+      "checks": 96,
+      "mode": "choose",
+      "slot": 8,
+      "choice": "last_battery",
+      "won": null,
+      "presses": 6,
+      "engine_diagnostics": [
+        "WARNING: 138 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ],
+      "process": {
+        "frames": 5963,
+        "max_us": 1203707,
+        "over_100ms": 579,
+        "over_50ms": 3033,
+        "p50_us": 53418,
+        "p95_us": 107120,
+        "p99_us": 130811
+      },
+      "draw": {
+        "frames": 5962,
+        "max_us": 1280518,
+        "over_100ms": 581,
+        "over_50ms": 3030,
+        "p50_us": 53343,
+        "p95_us": 107329,
+        "p99_us": 130815
+      },
+      "host": {
+        "wall_us": 363532138,
+        "peak_rss_kib": 849268,
+        "exit_code": 0,
+        "renderer": "X11",
+        "arm": "legacy"
+      },
+      "log_sha256": "c68ed7539d38adbaa5b327bad4b650413cf6a59f8e06db4c99577ff409fcfbdd"
+    },
+    "16173174221": {
+      "revision": "3b5c67e1c42824829d163fa9fe8081f356f60545",
+      "zip_sha256": "cf98d43aa2bf7f571d8832aa59eafadbcaa16eb3dd6e21bf3b35ca1874f8da8b",
+      "arm": "legacy",
+      "case": "ranger-29605",
+      "clean": false,
+      "checks": 3,
+      "mode": "reject",
+      "slot": 0,
+      "choice": "",
+      "won": null,
+      "presses": 0,
+      "engine_diagnostics": [
+        "WARNING: 115 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ],
+      "process": {
+        "frames": 5221,
+        "max_us": 961727,
+        "over_100ms": 25,
+        "over_50ms": 2611,
+        "p50_us": 50006,
+        "p95_us": 63846,
+        "p99_us": 70529
+      },
+      "draw": {
+        "frames": 5220,
+        "max_us": 961696,
+        "over_100ms": 24,
+        "over_50ms": 2612,
+        "p50_us": 50038,
+        "p95_us": 63810,
+        "p99_us": 69302
+      },
+      "host": {
+        "wall_us": 237190098,
+        "peak_rss_kib": 820792,
+        "exit_code": 0,
+        "renderer": "X11",
+        "arm": "legacy"
+      },
+      "log_sha256": "8756f7e266d1385fa6a570b2f82204c00d6f8c4d978a18e073d01c067e01581e"
+    },
+    "16173909758": {
+      "revision": "3b5c67e1c42824829d163fa9fe8081f356f60545",
+      "zip_sha256": "21b53c54cbb2cb2a5cf434a8509100514f388128966c25d6a42cd96a3612ff40",
+      "arm": "boot",
+      "case": "knight-29602",
+      "clean": true,
+      "checks": 40,
+      "mode": "choose",
+      "slot": 6,
+      "choice": "last_battery",
+      "won": null,
+      "presses": 7,
+      "engine_diagnostics": [],
+      "process": {
+        "frames": 4443,
+        "max_us": 1076603,
+        "over_100ms": 25,
+        "over_50ms": 2245,
+        "p50_us": 51868,
+        "p95_us": 85017,
+        "p99_us": 90939
+      },
+      "draw": {
+        "frames": 4442,
+        "max_us": 1076603,
+        "over_100ms": 26,
+        "over_50ms": 2242,
+        "p50_us": 51703,
+        "p95_us": 85024,
+        "p99_us": 91483
+      },
+      "host": {
+        "wall_us": 247580459,
+        "peak_rss_kib": 698820,
+        "exit_code": 0,
+        "renderer": "X11",
+        "arm": "boot"
+      },
+      "log_sha256": "c92d1625d81501ceb00ffa045b54fb5497c718b99db863a1cbfa55ec0a1910d0"
+    },
+    "16174050287": {
+      "revision": "3b5c67e1c42824829d163fa9fe8081f356f60545",
+      "zip_sha256": "3d672d8bb5113a20f3e94f54a9447c5a5572ab80d74bfd234656e934f194e4ee",
+      "arm": "single",
+      "case": "mage-29604",
+      "clean": true,
+      "checks": 96,
+      "mode": "choose",
+      "slot": 8,
+      "choice": "last_battery",
+      "won": null,
+      "presses": 6,
+      "engine_diagnostics": [],
+      "process": {
+        "frames": 5879,
+        "max_us": 1205891,
+        "over_100ms": 249,
+        "over_50ms": 2922,
+        "p50_us": 49260,
+        "p95_us": 93705,
+        "p99_us": 114201
+      },
+      "draw": {
+        "frames": 5878,
+        "max_us": 1205883,
+        "over_100ms": 252,
+        "over_50ms": 2921,
+        "p50_us": 49245,
+        "p95_us": 93846,
+        "p99_us": 114260
+      },
+      "host": {
+        "wall_us": 331989812,
+        "peak_rss_kib": 751804,
+        "exit_code": 0,
+        "renderer": "X11",
+        "arm": "single"
+      },
+      "log_sha256": "4b8dee934c7347d00eec68910f71914f217e510cb91d17326f6dcd3dd26ff548"
+    },
+    "16174114038": {
+      "revision": "392e722a785e795ba21f65c8ad9f34974d009409",
+      "zip_sha256": "2d19054b1f9cc8d9f59434ba537a15abbbb734d7dfeed98fe98c86006748e162",
+      "gut_tests": 47,
+      "gut_assertions": 1342,
+      "strict_clean": true,
+      "staged_checks": 80,
+      "gut_log_sha256": "73bd61b551a8be759d8f3060ed77844e96fa65d12485a90bce8decc6d056e564"
+    },
+    "16174198280": {
+      "revision": "3b5c67e1c42824829d163fa9fe8081f356f60545",
+      "zip_sha256": "f728c294fd6aa1ff6da4ecaca072e4640651189249df4d199bd8897d55d682ea",
+      "arm": "legacy",
+      "case": "knight-29602",
+      "clean": false,
+      "checks": 24,
+      "mode": "reject",
+      "slot": 6,
+      "choice": "iron_wall",
+      "won": null,
+      "presses": 2,
+      "engine_diagnostics": [
+        "WARNING: 120 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ],
+      "process": {
+        "frames": 5100,
+        "max_us": 763316,
+        "over_100ms": 22,
+        "over_50ms": 690,
+        "p50_us": 20203,
+        "p95_us": 52133,
+        "p99_us": 55839
+      },
+      "draw": {
+        "frames": 5099,
+        "max_us": 763262,
+        "over_100ms": 20,
+        "over_50ms": 692,
+        "p50_us": 20109,
+        "p95_us": 52145,
+        "p99_us": 55803
+      },
+      "host": {
+        "wall_us": 166169853,
+        "peak_rss_kib": 778720,
+        "exit_code": 0,
+        "renderer": "X11",
+        "arm": "legacy"
+      },
+      "log_sha256": "658d0fc42aa228c58927bfdc91158fa7b0ded7d7aedb0905b341dcabdc1237b5"
+    },
+    "16174976988": {
+      "revision": "02cd83d8e442b6c944a248e757d0b1bc5c5a273d",
+      "zip_sha256": "55816fbd742ee3d33f8fd82b2e7f62888b9ec33755a26bc8e0d83aab0ec36ce5",
+      "canonical_case": "loss-1",
+      "receipt": {
+        "checks": 21,
+        "failures": 0,
+        "mode": "loss",
+        "variant": 1,
+        "slot": 6,
+        "resolved": 5,
+        "last_deal_pending": true
+      },
+      "clean": true,
+      "presses": 4,
+      "frames": 6,
+      "hazard": {
+        "resolves": 1,
+        "warnings": 1
+      },
+      "log_sha256": "d4770a05368cd00789da88cdb5d4cbfe0adf618c710bf27f9e7017ce28014ad6"
+    },
+    "16175228863": {
+      "revision": "3b5c67e1c42824829d163fa9fe8081f356f60545",
+      "zip_sha256": "05798395df3ff2c06ce6a966e82384acfe604057d8d306d66718f901cdd15110",
+      "arm": "single",
+      "case": "knight-29602",
+      "clean": true,
+      "checks": 24,
+      "mode": "reject",
+      "slot": 6,
+      "choice": "iron_wall",
+      "won": null,
+      "presses": 2,
+      "engine_diagnostics": [],
+      "process": {
+        "frames": 5022,
+        "max_us": 1096260,
+        "over_100ms": 31,
+        "over_50ms": 2243,
+        "p50_us": 33601,
+        "p95_us": 83044,
+        "p99_us": 91167
+      },
+      "draw": {
+        "frames": 5021,
+        "max_us": 1096197,
+        "over_100ms": 30,
+        "over_50ms": 2239,
+        "p50_us": 33428,
+        "p95_us": 83093,
+        "p99_us": 91130
+      },
+      "host": {
+        "wall_us": 258661786,
+        "peak_rss_kib": 689476,
+        "exit_code": 0,
+        "renderer": "X11",
+        "arm": "single"
+      },
+      "log_sha256": "2ff11aaa1dd5040bda2e9e25f9799b60b15e2a89c44328df6746886dad5a5796"
+    },
+    "16175482585": {
+      "revision": "02cd83d8e442b6c944a248e757d0b1bc5c5a273d",
+      "zip_sha256": "33943b25c1d6715d4917a5c7c6b0e379b083746ccd8204b8d64f04e1a25c1af3",
+      "arm": "boot",
+      "case": "knight-29602",
+      "clean": true,
+      "checks": 40,
+      "mode": "choose",
+      "slot": 6,
+      "choice": "last_battery",
+      "won": null,
+      "presses": 7,
+      "engine_diagnostics": [],
+      "process": {
+        "frames": 4444,
+        "max_us": 1085019,
+        "over_100ms": 27,
+        "over_50ms": 2247,
+        "p50_us": 51518,
+        "p95_us": 83786,
+        "p99_us": 94568
+      },
+      "draw": {
+        "frames": 4443,
+        "max_us": 1084951,
+        "over_100ms": 28,
+        "over_50ms": 2244,
+        "p50_us": 51523,
+        "p95_us": 83821,
+        "p99_us": 94569
+      },
+      "host": {
+        "wall_us": 238484140,
+        "peak_rss_kib": 703508,
+        "exit_code": 0,
+        "renderer": "X11",
+        "arm": "boot"
+      },
+      "log_sha256": "4c72461a35ae6773b2e731f570b51aeb4d7fdba450f6e9cfaa3055d4918ff298"
+    },
+    "16175780746": {
+      "revision": "3b5c67e1c42824829d163fa9fe8081f356f60545",
+      "zip_sha256": "4c6a89f564f57d75cafb64f344c1f488c32f9065722d911b730851c0aad2a14a",
+      "arm": "boot",
+      "case": "knight-29602",
+      "clean": true,
+      "checks": 24,
+      "mode": "reject",
+      "slot": 6,
+      "choice": "iron_wall",
+      "won": null,
+      "presses": 2,
+      "engine_diagnostics": [],
+      "process": {
+        "frames": 5023,
+        "max_us": 1051352,
+        "over_100ms": 28,
+        "over_50ms": 2231,
+        "p50_us": 31712,
+        "p95_us": 82420,
+        "p99_us": 92527
+      },
+      "draw": {
+        "frames": 5022,
+        "max_us": 1051369,
+        "over_100ms": 28,
+        "over_50ms": 2228,
+        "p50_us": 31619,
+        "p95_us": 82451,
+        "p99_us": 92359
+      },
+      "host": {
+        "wall_us": 257776421,
+        "peak_rss_kib": 699136,
+        "exit_code": 0,
+        "renderer": "X11",
+        "arm": "boot"
+      },
+      "log_sha256": "5a99cb6c44a377eb3fe95babb5a3944f80caf682773a293962fa8669d3c8049d"
+    },
+    "16175935286": {
+      "revision": "02cd83d8e442b6c944a248e757d0b1bc5c5a273d",
+      "zip_sha256": "d33acedab57c480df53e22a5b64dd4615d65177c89141e70bd5958d3d09c34e3",
+      "arm": "boot",
+      "case": "mage-29604",
+      "clean": true,
+      "checks": 96,
+      "mode": "choose",
+      "slot": 8,
+      "choice": "last_battery",
+      "won": null,
+      "presses": 6,
+      "engine_diagnostics": [],
+      "process": {
+        "frames": 5879,
+        "max_us": 1171295,
+        "over_100ms": 257,
+        "over_50ms": 2880,
+        "p50_us": 48435,
+        "p95_us": 93877,
+        "p99_us": 111388
+      },
+      "draw": {
+        "frames": 5878,
+        "max_us": 1171287,
+        "over_100ms": 259,
+        "over_50ms": 2877,
+        "p50_us": 48403,
+        "p95_us": 93991,
+        "p99_us": 111424
+      },
+      "host": {
+        "wall_us": 322477514,
+        "peak_rss_kib": 737564,
+        "exit_code": 0,
+        "renderer": "X11",
+        "arm": "boot"
+      },
+      "log_sha256": "1d4092d9231050be331978695f14f901ddcc650664c2b648e6f3175ce90be742"
+    }
+  }
+}

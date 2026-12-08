@@ -16,6 +16,7 @@ static func ritual_actions(id: String, party: Array) -> Array[String]:
 
 func configure_scene(id: String, party: Array, resolved_action: String, has_jack := false) -> bool:
 	available=false
+	_frame_bounds.clear()
 	resolved_patch=null
 	middle_patch=null
 	if resolved_action not in ritual_actions(id,party): return false

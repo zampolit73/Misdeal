@@ -70,6 +70,7 @@ func _make_reflection(key: String) -> void:
 
 func configure_scene(id: String, party: Array, resolved_action: String, has_jack := false) -> bool:
 	available = false
+	_frame_bounds.clear()
 	if resolved_action not in relic_actions(id,party): return false
 	if not FileAccess.file_exists(RELIC_PROFILE): return false
 	var json: Variant = JSON.parse_string(FileAccess.get_file_as_string(RELIC_PROFILE))
@@ -224,7 +225,7 @@ func _reflect(key: String, actor: Sprite2D, foot: Vector2, t: float) -> void:
 	echo.flip_h=actor.flip_h
 	echo.flip_v=true
 	echo.scale=Vector2(actor.scale.x,actor.scale.y*0.31)
-	var bounds := VIS.logical_image(actor.texture).get_used_rect()
+	var bounds := _logical_frame_bounds(actor.texture)
 	echo.position=foot+Vector2(0,(float(bounds.end.y)-48.0)*echo.scale.y+1.0)
 	echo.modulate=actor.modulate
 	echo.visible=actor.visible
@@ -253,7 +254,7 @@ func _place_hero(role: String, t: float) -> void:
 		actor.texture=set.get_frame_texture(clip,frame)
 	var height := _height(foot,role)
 	var factor := height/float(rear_heights[role] if rear else walk_heights[role])
-	var bounds := VIS.logical_image(actor.texture).get_used_rect()
+	var bounds := _logical_frame_bounds(actor.texture)
 	actor.texture_filter=VIS.filter_for(actor.texture)
 	actor.position=foot-Vector2(0,(float(bounds.end.y)-48.0)*factor)
 	actor.scale=Vector2.ONE*factor

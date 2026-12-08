@@ -59,6 +59,16 @@ var elapsed := 0.0
 var selected := -1
 var current_frame: Dictionary = {}
 var strikes: Array[float] = []
+# One finite movie owns its sampled frame geometry. The approved frame
+# textures are immutable during that configuration. Keep Rect2i only as
+# values; clear the retained texture keys on every reconfiguration.
+var _frame_bounds: Dictionary[Texture2D, Rect2i] = {}
+
+func _logical_frame_bounds(texture: Texture2D) -> Rect2i:
+	if not _frame_bounds.has(texture):
+		_frame_bounds[texture] = VIS.logical_image(texture).get_used_rect()
+	return _frame_bounds[texture]
+
 
 static func pixels_per_meter(foot_y: float) -> float:
 	return maxf(1.0, (foot_y - HORIZON) * PIXELS_PER_DEPTH_METER)
@@ -109,6 +119,7 @@ func _make_shadow() -> Texture2D:
 
 func configure(party: Array, resolved_action: String, has_jack := false) -> bool:
 	available = false
+	_frame_bounds.clear()
 	if party.is_empty() or party.size() > 3 or resolved_action not in allowed_actions(party):
 		return false
 	roles.clear()
@@ -330,7 +341,7 @@ func seek(time: float) -> void:
 		jack.texture = jack_frames.get_frame_texture(label,frame)
 		jack.texture_filter = VIS.filter_for(jack.texture)
 		jack.flip_h = true
-		var used := VIS.logical_image(jack.texture).get_used_rect()
+		var used := _logical_frame_bounds(jack.texture)
 		var factor := dog_height/jack_body_px
 		jack.scale = Vector2.ONE*factor
 		jack.position = foot-Vector2(0,(float(used.end.y)-48.0)*factor)

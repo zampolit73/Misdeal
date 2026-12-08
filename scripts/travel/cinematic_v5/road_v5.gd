@@ -91,6 +91,7 @@ func _well_pose(t: float) -> int:
 
 func configure_scene(id: String, party: Array, resolved_action: String, has_jack := false, preview_well_mage := false) -> bool:
 	available = false
+	_frame_bounds.clear()
 	if id not in IDS or party.is_empty() or party.size()>3 or resolved_action not in scene_actions(id,party): return false
 	roles.clear()
 	for role in party:
@@ -180,7 +181,7 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 func _walk_height(set: SpriteFrames) -> float:
 	var h := 1.0
 	for i in set.get_frame_count("walk"):
-		h = maxf(h,float(VIS.logical_image(set.get_frame_texture("walk",i)).get_used_rect().size.y))
+		h = maxf(h,float(_logical_frame_bounds(set.get_frame_texture("walk",i)).size.y))
 	return h
 
 func _layer(path: String, z: int) -> Sprite2D:
@@ -197,7 +198,7 @@ func _place_well_waiting() -> bool:
 	if frames==null or frames.get_frame_count("walk")!=6: return false
 	var foot := _p(profile.recovery_anchors[0])
 	var factor := float(STATURE_M["mage"])*_ppm(maxf(foot.y,float(profile.recruit_ground_y)))/_walk_height(frames)
-	var bounds := VIS.logical_image(well_mage_poses[0]).get_used_rect()
+	var bounds := _logical_frame_bounds(well_mage_poses[0])
 	waiting_layer.scale = Vector2.ONE*factor
 	well_waiting_origin = foot-Vector2(0,(float(bounds.end.y)-48)*factor)
 	waiting_layer.position = well_waiting_origin
@@ -387,7 +388,7 @@ func _place_hero(role: String,t: float) -> void:
 	else:
 		actor.texture = set.get_frame_texture(label,frame)
 	actor.texture_filter = VIS.filter_for(actor.texture)
-	var bounds := VIS.logical_image(actor.texture).get_used_rect()
+	var bounds := _logical_frame_bounds(actor.texture)
 	var height := _road_height(foot,role)
 	var factor := height/float(walk_heights[role] if is_rear else side_heights[role])
 	actor.position = foot-Vector2(0,(float(bounds.end.y)-48)*factor)
@@ -434,7 +435,7 @@ func seek(time: float) -> void:
 			# registered stone front occludes the real same-character cel,
 			# rather than cross-fading to the unrelated painted sink actor.
 			var u := smoothstep(HANDOFF,WELL_SINK_END,t)
-			var height := float(VIS.logical_image(waiting_layer.texture).get_used_rect().size.y)*waiting_layer.scale.y
+			var height := float(_logical_frame_bounds(waiting_layer.texture).size.y)*waiting_layer.scale.y
 			waiting_layer.position = well_waiting_origin+Vector2(0,(height+20.0)*u)
 			waiting_layer.visible = t<WELL_SINK_END
 	if is_instance_valid(sink_layer):
@@ -459,7 +460,7 @@ func seek(time: float) -> void:
 		jack.texture = jack_frames.get_frame_texture(clip,frame)
 		jack.texture_filter = VIS.filter_for(jack.texture)
 		var scale_factor := h/jack_body_px
-		var bounds := VIS.logical_image(jack.texture).get_used_rect()
+		var bounds := _logical_frame_bounds(jack.texture)
 		jack.scale = Vector2.ONE*scale_factor
 		jack.position = foot-Vector2(0,(float(bounds.end.y)-48)*scale_factor)
 		jack.z_index = 30+int(foot.y)

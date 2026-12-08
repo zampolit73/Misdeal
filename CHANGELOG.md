@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## 2026-12-08 — Last Battery 6.21 Travel exact frame bounds
+
+- Reuse original logical alpha rectangle per configured V5 film; eight families, nine paired films/81 exact states, 72–90% less CPU seek time. 2/2 GUT (470), eight full smokes 706 contexts/105,322 checks, two natural wins identical before/after (105/arm). Remote 6.19 native 180 checks/24 presses/14 canonical captures clean and 6.20 headless 47/47/80 stage. Global frame gate still fails; owner/rights/production loader unchanged. [Report](docs/COMBAT_DIVERSITY_6_21.md).
+
 ## 2026-12-08 — Last Battery 6.20 preparation UI construction
 
 - Build explicitly positioned planning preparation off-tree and mount before compact HUD; exact control geometry retained. Two natural Battery wins exact, planner 42–44→8–9ms, GUT 34/34 (1026), staged 80/80 strict. Remote #162 official aggregate exact; remote 6.19 headless and first 6.18 native clean win independently verified. No-warm single loader rejected; full frame/native latest/owner/rights still unresolved. No main/deck changes.
