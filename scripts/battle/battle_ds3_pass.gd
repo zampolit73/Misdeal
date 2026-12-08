@@ -313,8 +313,7 @@ static func _install_wizard_plaque(scene: Control) -> void:
 static func _wizard_text(panel: Panel, node_name: String, font_size: int, tint: Color, italic: bool) -> Label:
 	var field := Label.new()
 	field.name = node_name
-	var font := RIBBON_SKIN.serif()
-	font.font_italic = italic
+	var font := RIBBON_SKIN.serif(false, italic)
 	field.add_theme_font_override("font", font)
 	field.add_theme_font_size_override("font_size", font_size)
 	field.add_theme_color_override("font_color", tint)

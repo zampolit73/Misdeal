@@ -23,8 +23,11 @@ func _ready() -> void:
 	super._ready()
 	if not is_instance_valid(diversity_hazard):
 		return
+	_qa_ready_begin()
 	var operator_pack := CANDIDATE.load_operator_candidate()
+	_qa_ready_mark("operator_atlas")
 	var sentry_pack := CANDIDATE.load_sentry_candidate()
+	_qa_ready_mark("sentry_atlas")
 	var packs: Array[SpriteFrames] = [operator_pack,sentry_pack,sentry_pack]
 	var enemies: Array[BattleUnit] = []
 	for actor: BattleUnit in units:
@@ -45,22 +48,26 @@ func _ready() -> void:
 			if actor.sprite_frames.get_frame_count(state) != frames.get_frame_count(state) or not is_equal_approx(actor.sprite_frames.get_animation_speed(state),frames.get_animation_speed(state)) or actor.sprite_frames.get_animation_loop(state) != frames.get_animation_loop(state):
 				_fail_art("native animation clock mismatch")
 				return
+	_qa_ready_mark("clock_validation")
 	for i in range(3):
 		var actor := enemies[i]
 		var top := float(CANDIDATE.CELL.y)
 		for cel in range(packs[i].get_frame_count("idle")):
-			top = minf(top,float(packs[i].get_frame_texture("idle",cel).get_image().get_used_rect().position.y))
+			top = minf(top,_painted_rect(packs[i].get_frame_texture("idle",cel)).position.y)
 		if not actor.install_qa_enemy_frames(packs[i],CONTACT,ROLE_NAMES[i],top,float(CANDIDATE.CELL.y),CANDIDATE.SOLE_Y+0.5,true):
 			_fail_art("candidate install rejected")
 			return
 		actor.name_label.visible = true
 		actor.show_enemy_name = false
 		actor.name_label_anchor_y = BattleUnit.FLOOR_CONTACT_Y + 3.0
+	_qa_ready_mark("install_and_readback")
 	# Measured tip of released crossbow in cel 3, relative to wide cell centre.
 	enemies[0].qa_ranged_release_anchor = Vector2(30,-12)
 	original_art_ready = true
 	deal_label.text = "АКТ I · QA · БАТАРЕЯ · НОВЫЕ РОЛИ"
 	HUD.fit_battle_progress(deal_label)
+	_qa_ready_mark("final_labels")
+	_qa_ready_report("battery_roles")
 
 func _fail_art(reason: String) -> void:
 	push_error("BATTERY_ORIGINAL_ART_FAIL: "+reason)
@@ -79,8 +86,11 @@ func _finish_battle(player_won: bool) -> void:
 func _painted_rect(tex: Texture2D) -> Rect2:
 	var id := tex.get_instance_id()
 	if not _caption_material_cache.has(id):
-		var image := tex.get_image()
-		_caption_material_cache[id] = Rect2(image.get_used_rect()) if image != null else Rect2(Vector2.ZERO,tex.get_size())
+		if tex.has_meta(CANDIDATE.VALIDATED_CEL_BOUNDS):
+			_caption_material_cache[id] = Rect2(tex.get_meta(CANDIDATE.VALIDATED_CEL_BOUNDS))
+		else:
+			var image := tex.get_image()
+			_caption_material_cache[id] = Rect2(image.get_used_rect()) if image != null else Rect2(Vector2.ZERO,tex.get_size())
 	return _caption_material_cache[id]
 
 func _idle_envelope(actor: BattleUnit) -> Rect2:

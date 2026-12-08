@@ -150,6 +150,27 @@ const READABILITY := preload("res://scripts/battle/combat_readability_preview.gd
 var combat_readability_preview := false
 var _readability_fx: READABILITY
 
+# Exact disposable 6.19 profile. No resource retention or gameplay writes.
+var _qa_ready_tick := 0
+var _qa_ready_sections: Dictionary = {}
+
+func _qa_ready_begin() -> void:
+	if get_tree().root.get_node("SceneTransition")._qa_natural_profile_enabled():
+		_qa_ready_sections.clear()
+		_qa_ready_tick=Time.get_ticks_usec()
+
+func _qa_ready_mark(phase: String) -> void:
+	if _qa_ready_tick==0:return
+	var now := Time.get_ticks_usec()
+	_qa_ready_sections[phase]=now-_qa_ready_tick
+	_qa_ready_tick=now
+
+func _qa_ready_report(scope: String) -> void:
+	if _qa_ready_tick==0:return
+	print("BATTLE_READY_PROFILE ",JSON.stringify({"scene":scene_file_path,"encounter":encounter.encounter_id,"scope":scope,"sections_us":_qa_ready_sections}))
+	_qa_ready_sections.clear()
+	_qa_ready_tick=0
+
 func _ready() -> void:
 	if not RunState.has_chosen_protagonist():
 		SCENE_ROUTER.change_to(self, "res://scenes/class_select/class_select.tscn")
@@ -159,7 +180,9 @@ func _ready() -> void:
 	# Mark actual battles even when nested in the Act II road or another QA scene.
 	if get_tree().root.get_node_or_null("QAHubSession") != null:
 		add_to_group("qa_toolbar_blocker")
+	_qa_ready_begin()
 	_apply_ui_kit()
+	_qa_ready_mark("ui_kit")
 	fight_button.pressed.connect(_on_fight_pressed)
 	restart_button.pressed.connect(_on_restart_pressed)
 	continue_button.pressed.connect(_on_continue_pressed)
@@ -194,18 +217,21 @@ func _ready() -> void:
 	restart_button.disabled = true
 	continue_button.visible = false
 	continue_button.disabled = true
+	_qa_ready_mark("signals_and_tactics")
 	encounter = _load_selected_encounter()
 	_setup_readability_preview()
 	SoundDirector.set_location(SoundDirector.location_for_arena(encounter.arena_id))
 	enemy_formation_variant = RunState.get_combat_formation_variant(
 		_registered_encounter_id(), encounter.get_formation_count()
 	)
+	_qa_ready_mark("encounter_and_audio")
 	if battle_backdrop.has_method("set_arena_id"):
 		battle_backdrop.call("set_arena_id", encounter.arena_id, encounter.encounter_id)
 	if arena_visual.has_method("set_arena_id"):
 		arena_visual.call("set_arena_id", encounter.arena_id, encounter.encounter_id)
 	if arena_visual.has_method("set_boss_mode"):
 		arena_visual.call("set_boss_mode", _is_boss_encounter())
+	_qa_ready_mark("arena_backdrop")
 	title_label.text = encounter.title.to_upper()
 	HUD.fit_battle_title(title_label)
 	deal_label.text = ("АКТ II · ЮЖНАЯ ДОРОГА" if campaign_result_callback.is_valid() else "АКТ II · ПРОБНЫЙ БОЙ") if isolated_encounter_review else RunState.get_progress_text()
@@ -234,7 +260,9 @@ func _ready() -> void:
 	intro_title.visible = false
 	intro_encounter.visible = false
 	_configure_side_objective()
+	_qa_ready_mark("labels_and_objective")
 	_spawn_encounter()
+	_qa_ready_mark("spawn_special")
 	if _is_boss_encounter():
 		if RunState.last_deal_pending:
 			# Continue directly to a saved defeat's choice.
@@ -247,12 +275,15 @@ func _ready() -> void:
 			warden_intro = null
 	_setup_target_preview()
 	_begin_preparation_phase()
+	_qa_ready_mark("target_and_preparation")
 	if not combat_planning_disabled:
 		combat_plan_controller = CAMPAIGN_PLANNING.new()
 		add_child(combat_plan_controller)
 		combat_plan_controller.configure(self)
 	if RunState.last_deal_pending:
 		_finish_battle(false)
+	_qa_ready_mark("planning_and_defeat")
+	_qa_ready_report("base")
 
 func _setup_target_preview() -> void:
 	target_preview = TARGET_PREVIEW_SCRIPT.new() as BattleTargetPreview
@@ -358,6 +389,7 @@ func _spawn_encounter() -> void:
 				break
 		_separate_jack_from_heroes()
 
+	_qa_ready_mark("spawn_heroes")
 	var enemy_spawn_positions: PackedVector2Array = encounter.get_enemy_positions_for_formation(enemy_formation_variant)
 	var enemy_count: int = mini(encounter.enemy_unit_paths.size(), enemy_spawn_positions.size())
 
@@ -373,6 +405,7 @@ func _spawn_encounter() -> void:
 
 		_spawn_unit(enemy_data, 1, enemy_spawn_positions[index], enemy_name)
 
+	_qa_ready_mark("spawn_enemies")
 	_setup_bone_shepherd_whistle()
 	_setup_funeral_procession_rite()
 	_setup_defiled_laboratory_hazards()

@@ -15,6 +15,7 @@ const WATCHMAN_SCALE := 1.25 * 0.78 * 1.049
 @export var watchman_variant := false
 const PLATE_BACKDROP := preload("res://assets/pixel/battle/arenas/arena_redraw_v2/iron_wall.webp")
 const CELL := Vector2i(160, 104)
+const VALIDATED_CEL_BOUNDS := &"misdeal_validated_cel_bounds"
 const SOLE_Y := 100
 const PLATE_SCALE := 1.25 * 1.08 * 1.043
 const FPS := [2.7, 7.0, 16.0, 12.0, 10.0]
@@ -30,7 +31,10 @@ static func load_armorer_candidate() -> SpriteFrames:
 static func load_watchman_candidate() -> SpriteFrames:
 	return _load_strict_candidate(WATCHMAN_ATLAS)
 
-static func _load_strict_candidate(path: String) -> SpriteFrames:
+# An exact-byte receipt can replace repeated per-cel CPU validation for a
+# previously verified immutable atlas. Any digest/receipt mismatch takes the
+# original strict path (including empty cells and unique pixel fingerprints).
+static func _load_strict_candidate(path: String, receipt: Dictionary = {}) -> SpriteFrames:
 	if not FileAccess.file_exists(path):
 		return null
 	var image := Image.new()
@@ -38,10 +42,27 @@ static func _load_strict_candidate(path: String) -> SpriteFrames:
 	if raw.is_empty() or image.load_webp_from_buffer(raw) != OK or image.get_size() != CELL * Vector2i(6, 5):
 		return null
 	image.convert(Image.FORMAT_RGBA8)
+	var pinned_bounds: Array = []
+	if receipt.has("sha256") and receipt.has("bounds") and receipt.bounds is Array and receipt.bounds.size()==25:
+		var hash := HashingContext.new()
+		hash.start(HashingContext.HASH_SHA256)
+		hash.update(raw)
+		if hash.finish().hex_encode()==receipt.sha256:
+			for entry in receipt.bounds:
+				if not entry is Array or entry.size()!=4:
+					pinned_bounds.clear()
+					break
+				var b := Rect2i(int(entry[0]),int(entry[1]),int(entry[2]),int(entry[3]))
+				if not b.has_area() or b.position.x<2 or b.position.y<2 or b.end.x>CELL.x-2 or b.end.y!=SOLE_Y+1:
+					pinned_bounds.clear()
+					break
+				pinned_bounds.append(b)
+	var exact := not pinned_bounds.is_empty()
 	var texture := ImageTexture.create_from_image(image)
 	var result := SpriteFrames.new()
 	result.remove_animation("default")
 	var fingerprints: Dictionary = {}
+	var frame_index := 0
 	for row in range(STATES.size()):
 		var state: String = STATES[row]
 		result.add_animation(state)
@@ -49,27 +70,36 @@ static func _load_strict_candidate(path: String) -> SpriteFrames:
 		result.set_animation_loop(state, row < 2)
 		for col in range(6):
 			var region := Rect2i(Vector2i(col, row) * CELL, CELL)
-			var cel := image.get_region(region)
-			var bounds := cel.get_used_rect()
-			if col >= COUNTS[row]:
-				if bounds.has_area():
+			var bounds: Rect2i
+			if exact:
+				if col >= COUNTS[row]:
+					continue
+				bounds=pinned_bounds[frame_index]
+			else:
+				var cel := image.get_region(region)
+				bounds=cel.get_used_rect()
+				if col >= COUNTS[row]:
+					if bounds.has_area():
+						return null
+					continue
+				var hashing := HashingContext.new()
+				hashing.start(HashingContext.HASH_SHA256)
+				hashing.update(cel.get_data())
+				var fingerprint := hashing.finish().hex_encode()
+				if fingerprints.has(fingerprint):
 					return null
-				continue
+				fingerprints[fingerprint] = true
 			if not bounds.has_area() or bounds.position.x < 2 or bounds.position.y < 2 or bounds.end.x > CELL.x - 2 or bounds.end.y != SOLE_Y + 1:
 				return null
-			var hashing := HashingContext.new()
-			hashing.start(HashingContext.HASH_SHA256)
-			hashing.update(cel.get_data())
-			var fingerprint := hashing.finish().hex_encode()
-			if fingerprints.has(fingerprint):
-				return null
-			fingerprints[fingerprint] = true
+			frame_index+=1
 			var tile := AtlasTexture.new()
 			tile.atlas = texture
 			tile.region = Rect2(region)
 			tile.filter_clip = true
+			# Exact bounds were already measured on the decoded CPU cel.
+			tile.set_meta(VALIDATED_CEL_BOUNDS, bounds)
 			result.add_frame(state, tile)
-	return result if fingerprints.size() == 25 else null
+	return result if frame_index==25 and (exact or fingerprints.size()==25) else null
 
 func _ready() -> void:
 	frames = load_watchman_candidate() if watchman_variant else (load_armorer_candidate() if armorer_variant else load_plate_candidate())

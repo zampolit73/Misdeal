@@ -1,0 +1,95 @@
+name: Last Battery 6.19 ready resource reuse
+"on":
+  workflow_dispatch:
+  push:
+    branches: [art/battery-role-concepts]
+    paths:
+      - '.github/workflows/battery-ready-reuse.yml'
+      - 'scripts/ci/verify_battery_ready_profile.py'
+      - 'scripts/dev/battery_operator_animation_preview.gd'
+      - 'assets/pixel/units/qa_combat_diversity_battery/validated_atlas_receipts.json'
+      - 'tests/unit/test_battery_ready_resource_reuse.gd'
+permissions:
+  contents: read
+env:
+  GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+jobs:
+  strict-headless:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import, exact resource and canonical route regressions
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery-ready"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+          XDG_DATA_HOME=$(mktemp -d) timeout 180s "$GODOT" --headless --path . -s res://addons/gut/gut_cmdln.gd -gconfig= -gtest=res://tests/unit/test_battery_ready_resource_reuse.gd,res://tests/unit/test_combat_hud_visual_v1.gd,res://tests/unit/test_combat_planning.gd,res://tests/unit/test_a1v2_memory.gd,res://tests/unit/test_battery_native_qa_gate.gd,res://tests/unit/test_hud_visual_v2.gd,res://tests/unit/test_battle_result_visual_v2.gd -gexit 2>&1 | tee "$dest/gut.log"
+          for spec in 'win 0' 'win 3' 'loss 1' 'reject 2'; do
+            read -r mode variant <<< "$spec"
+            home=$(mktemp -d /tmp/misdeal-battery610-XXXXXX)
+            status=0
+            XDG_DATA_HOME="$home" MISDEAL_QA_WARM_SCENE_SCRIPTS=boot timeout 150s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/battery_registered_smoke.gd -- "$mode" "$variant" > "$dest/$mode-$variant.log" 2>&1 || status=$?
+            echo "$status" > "$dest/$mode-$variant.exit"
+            rm -rf "$home"
+          done
+          python3 scripts/ci/verify_battery_loader_candidate.py "$dest" staged_boot
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery-ready-headless
+          path: ${{ runner.temp }}/battery-ready
+          if-no-files-found: error
+          retention-days: 14
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [natural-knight, natural-mage, win-0, loss-1]
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - name: Import exact revision
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery-ready-native"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Natural native phases or canonical native input and captures
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery-ready-native"
+          case="${{ matrix.case }}"
+          if [[ "$case" == natural-* ]]; then
+            role="${case#natural-}"
+            seed=29602
+            [[ "$role" != mage ]] || seed=29604
+            args=("$dest" X11 boot "$role" "$seed" baseline choose)
+            xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 python3 scripts/ci/run_battery_natural_profile.py "${args[@]}"
+            python3 scripts/ci/verify_battery_ready_profile.py "${args[@]}"
+          else
+            mode="${case%-*}"
+            variant="${case##*-}"
+            home=$(mktemp -d /tmp/misdeal-battery610-XXXXXX)
+            trap 'rm -rf "$home"' EXIT
+            status=0
+            MISDEAL_QA_WARM_SCENE_SCRIPTS=boot MISDEAL_BATTERY_REGISTERED_NATIVE=1 MISDEAL_BATTERY_REGISTERED_CAPTURES="$dest" XDG_DATA_HOME="$home" timeout 600s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --verbose --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/battery_registered_smoke.gd -- "$mode" "$variant" > "$dest/$case.log" 2>&1 || status=$?
+            echo "$status" > "$dest/$case.exit"
+            python3 scripts/ci/verify_battery_registered_native.py "$dest" "$case"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery-ready-${{ matrix.case }}
+          path: ${{ runner.temp }}/battery-ready-native
+          if-no-files-found: error
+          retention-days: 14

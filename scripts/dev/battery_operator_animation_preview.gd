@@ -1,6 +1,7 @@
 extends "res://scripts/dev/armory_plate_animation_preview.gd"
 ## Selected A role galleries. No live role registration.
 @export var sentry_variant := false
+const VALIDATED_ATLASES := preload("res://assets/pixel/units/qa_combat_diversity_battery/validated_atlas_receipts.json")
 const OPERATOR_ATLAS := "res://assets/pixel/units/qa_combat_diversity_battery/operator_a.webp.b64"
 const OPERATOR_ROLE := "qa_battery_operator_a"
 const OPERATOR_SCALE := 1.25 * 1.005
@@ -9,11 +10,20 @@ const SENTRY_ROLE := "qa_battery_sentry_a"
 const SENTRY_SCALE := 1.25 * 1.081
 const BATTERY_BACKDROP := preload("res://assets/pixel/battle/arenas/qa_combat_diversity_battery/b.webp")
 
+# These two authored packs are immutable after construction. Do not cache
+# a failed validation; repeat the strict check if an asset could not load.
+static var _operator_pack: SpriteFrames
+static var _sentry_pack: SpriteFrames
+
 static func load_operator_candidate() -> SpriteFrames:
-	return _load_strict_candidate(OPERATOR_ATLAS)
+	if _operator_pack == null:
+		_operator_pack = _load_strict_candidate(OPERATOR_ATLAS,VALIDATED_ATLASES.data.operator)
+	return _operator_pack
 
 static func load_sentry_candidate() -> SpriteFrames:
-	return _load_strict_candidate(SENTRY_ATLAS)
+	if _sentry_pack == null:
+		_sentry_pack = _load_strict_candidate(SENTRY_ATLAS,VALIDATED_ATLASES.data.sentry)
+	return _sentry_pack
 
 func _ready() -> void:
 	frames = load_sentry_candidate() if sentry_variant else load_operator_candidate()

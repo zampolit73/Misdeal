@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## 2026-12-08 — Last Battery 6.19 ready resource optimization
+
+- Profile incoming scene ready subphases; reuse exact immutable memory texture, font variants and Battery role packs. Pin validated atlas bytes/bounds to avoid redundant per-cel validation/readback; strict fallback and 50-cel equality. Local exact natural before/after wins, 46/46 GUT 1274, 80/80 stage, ordinary opt-out Warden victory with legacy exit warning. Full frame/native/owner/release gates remain; no main/deck/loader promotion.
+
 ## 2026-12-08 — Last Battery 6.18 performance diagnosis
 
 - Add exact isolated real-campaign three-arm performance profile, actual native target click support, process/draw/host peak memory and swap phase receipts; independent local headless comparison and phase spots quantify incoming ready stalls. GUT 9/9 (116), four tamper rejects; verified remote 6.16 and #162 headless ZIPs. Native profile queued; production loader/live deck unchanged.

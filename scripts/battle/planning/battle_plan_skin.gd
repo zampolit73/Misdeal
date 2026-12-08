@@ -13,15 +13,23 @@ static var _tile_styles: Dictionary = {}
 static var _dock_style: StyleBoxTexture
 static var _strike_texture: Texture2D
 static var _objective_style: StyleBoxTexture
+static var _serif_fonts: Dictionary = {}
 const PALE := Color("#f4d4a2")
 const GILT := Color("#bd8c56")
 const PAPER := Rect2(91, 354, 204, 29)
 const METAL := Rect2(110, 12, 398, 86)
 
-static func serif(bold: bool = false) -> SystemFont:
-	var font := SystemFont.new()
-	font.font_names = PackedStringArray(["Georgia", "Cambria", "Noto Serif", "DejaVu Serif"])
-	font.font_weight = 700 if bold else 400
+# Shared, read-only authored typography, including the Wizard's italic
+# text as a distinct resource. Callers must request a variant, never mutate it.
+static func serif(bold: bool = false, italic: bool = false) -> SystemFont:
+	var key := int(bold)+2*int(italic)
+	var font: SystemFont = _serif_fonts.get(key)
+	if font == null:
+		font = SystemFont.new()
+		font.font_names = PackedStringArray(["Georgia", "Cambria", "Noto Serif", "DejaVu Serif"])
+		font.font_weight = 700 if bold else 400
+		font.font_italic = italic
+		_serif_fonts[key]=font
 	return font
 
 static func slice(source: Texture2D, region: Rect2) -> AtlasTexture:

@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**2026-12-08 — Last Battery 6.19 measured resource optimization.** [Report](COMBAT_DIVERSITY_6_19.md). Battery roles faster (~36% combined in two actual routes), Table repeated memory setup 59/36→5ms, preserved 50 cels and exact natural outcomes; strict stage and GUT. Full frame and native performance still fail/pending, no loader promotion. #162 Mage/Ranger native 20/20 clean, nine wins, Knight and strict aggregate pending. Next remaining planner/child ready hot paths and native receipt/owner/rights gates.
+
 **2026-12-08 — Last Battery 6.18 loading diagnosis.** [Report](COMBAT_DIVERSITY_6_18.md). Native natural profile three arms arranged; local boot script pass, full-frame fails (ready ~204ms Battery, 245ms Kennels, 187ms Table); prioritize measuring then shrinking incoming ready stalls, not global boot activation. Check exact native #162 before dependency promotion; owner art, release rights and production gates remain.
 
 **2026-12-08 — Last Battery 6.17 / Kennels dependency.** [Report](COMBAT_DIVERSITY_6_17.md). #162 5.11b warm headless 30/30 strict clean, native coverage and actual input/aggregate CI pending. Stack validated 80 canonical + 15 real natural + 2 Kennels, GUT 16/16. Next inspect exact CI, native natural and production loading frame/startup/peak, owner/rights before admission. No production change.
