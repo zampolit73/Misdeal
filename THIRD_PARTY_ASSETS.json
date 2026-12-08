@@ -3056,6 +3056,24 @@
         "assets/source_archive/combat_diversity_kennels_card/export.json": "46fabf5de0139a4d66b1b927382b471cc5ac4d4d571c504c48c98ea9997996bb",
         "assets/pixel/card_unification_v1/qa_kennels/b.webp": "cc9f9bfa552d409580fff0d8e53403f04b201687e0c46b6f421c43c5bfeff0bf"
       }
+    },
+    {
+      "id": "combat-diversity-70-orchard-role-concepts",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation",
+      "revision": "2026-12-08 Combat Diversity 7.0 original Orchard A/B/C role concepts",
+      "obtained_on": "2026-12-08",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/combat_diversity_orchard_roles/README.md",
+      "rights_review": "Original text-only image generation with exact prompt, untouched RGB PNG, git blob and SHA-256 receipt. Owner-selected existing B arena inspected as internal context, no reference image attached and no external intake. Development provenance only; no owner selection, animation, runtime import, or independent commercial distribution clearance.",
+      "files": {
+        "assets/source_archive/combat_diversity_orchard_roles/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/combat_diversity_orchard_roles/abc_concepts.png": "48b64347516ab4b390884f2071251c8b3a768013eb3e7ea33cb17baac47c70d1",
+        "assets/source_archive/combat_diversity_orchard_roles/prompt.txt": "55e00a7e79d83f5f13281d443195c6f93aff4b31b670bb9e9c806d7eb94d3645"
+      }
     }
   ],
   "release": {

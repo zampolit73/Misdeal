@@ -1,3 +1,7 @@
+## Abandoned Apple Orchard original role concepts — Combat Diversity 7.0
+
+Original text-only 1536×1024 concept board (A/B/C, living slinger/ambusher/spearman); [exact source and prompt](../assets/source_archive/combat_diversity_orchard_roles/README.md), [content checkpoint](COMBAT_DIVERSITY_7_0.md). A recommended, unapproved. Source-only, no runtime sprites, animation, scene changes, native or release clearance.
+
 ## Guard Kennels independent registered candidate · Combat Diversity 5.10 (7 December 2026)
 
 Exact selected 5.4 card B, 5.2 living courtyard B and 5.0 strict hound/handler actor atlases and portraits bound to distinct card/encounter/UnitData identities. No new or edited source/runtime/imported art bytes; original provenance and unresolved commercial review unchanged. Review in F6 `diversity510`, not ordinary deck draw. [5.10](COMBAT_DIVERSITY_5_10.md).
