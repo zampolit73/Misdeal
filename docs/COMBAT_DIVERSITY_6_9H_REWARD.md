@@ -1,5 +1,7 @@
 # Combat Diversity 6.9h — deterministic Reward checkpoint (2026-12-08)
 
+**Exact Reward CI verified green:** [47992854839](https://github.com/zampolit73/Misdeal/actions/runs/47992854839), exact code 7977370, artifact 16137312932 independently downloaded with SHA-256 6bdc711d4bb363f22fd2ab8996b324d0784d377bf2c12e5e666481585724bba6. Full raw logs rechecked identical results (60 fixture processes, 8 natural routes, 1610+807 checks, six negative rejects, GUT 21/21 1417); all 35 exact process receipts and four natural matched trajectories also equal local gameplay/state receipts. [Remote evidence](qa/combat_diversity_69h/reward_remote.json). Native/pilot exact next [47994151790](https://github.com/zampolit73/Misdeal/actions/runs/47994151790) / [47994151879](https://github.com/zampolit73/Misdeal/actions/runs/47994151879) pending; tactical REJECTED, both drafts held, no live RNG migration.
+
 Stacked draft #163, `art/battery-role-concepts`; baseline 6.9g evidence `e702939e`, #162 separate draft. This is a **save-boundary repair**, not an accepted tactic or the live Act I RNG migration. Preserve owner-approved A operator/sentries, B arena/lane, 1.35, production stats, deck, encounter registration and F5 campaign rules. No merge.
 
 ## Diagnosis and implementation
@@ -33,6 +35,6 @@ Real pre-6.9g historical campaign selection policy, target VI/VII (these four VI
 
 ## Next gate
 
-1. Verify exact new GitHub Action and prior 6.9g native workflow 47988831138 artifacts/jobs. Prior 6.9g tactical rejection (13 individual guard deaths vs default and independent wounded layout1 missing) remains. Intermittent RID/older native failures remain separate.
+1. Exact Reward Action verified green above; review new native retry 47994151790 artifacts/jobs (prior 47988831138 failed 2/3). Prior 6.9g tactical rejection (13 individual guard deaths vs default and independent wounded layout1 missing) remains. Intermittent RID/older native failures remain separate.
 2. Isolate rear **second ASSAULT weakest** versus depth40 nearest and 6.9g first-stage weakest, with exact same nearest initial hold, 2s front / 4s rear, A/B art/factor and placement. Freeze a natural independent cohort before outcome; full all-controls no-new-down, exact replay, mean/contact, both layouts/ranged roles and wounded coverage before any acceptance. Diagnostic subset can reject, cannot promote. Preserve all past raw receipts; use newly canonical phase only on fresh runs.
 3. Production RNG migration is still blocked by separate old-save/F5/ordinary isolation and player/native/registration gates. Do not merge #162 or #163.

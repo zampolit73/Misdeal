@@ -1,6 +1,8 @@
 # Combat Diversity 6.9h — late ranged finishing: diagnostic REJECTED (2026-12-08)
 
-Keep #163 stacked on unmerged draft #162. [Separate Reward repair](COMBAT_DIVERSITY_6_9H_REWARD.md), commit `7977370ae44a7c24d2bb3482a069e78283f1e758`, 60 fixtures/10 cold pairs/8 natural runs, locally green; exact new [CI 47992854839](https://github.com/zampolit73/Misdeal/actions/runs/47992854839) currently running. No live RNG migration. Approved A roles, B arena/lane and 1.35 unchanged.
+**Exact Reward CI verified green:** [47992854839](https://github.com/zampolit73/Misdeal/actions/runs/47992854839), exact code 7977370, artifact 16137312932 independently downloaded with SHA-256 6bdc711d4bb363f22fd2ab8996b324d0784d377bf2c12e5e666481585724bba6. Full raw logs rechecked identical results (60 fixture processes, 8 natural routes, 1610+807 checks, six negative rejects, GUT 21/21 1417); all 35 exact process receipts and four natural matched trajectories also equal local gameplay/state receipts. [Remote evidence](qa/combat_diversity_69h/reward_remote.json). Native/pilot exact next [47994151790](https://github.com/zampolit73/Misdeal/actions/runs/47994151790) / [47994151879](https://github.com/zampolit73/Misdeal/actions/runs/47994151879) pending; tactical REJECTED, both drafts held, no live RNG migration.
+
+Keep #163 stacked on unmerged draft #162. [Separate Reward repair](COMBAT_DIVERSITY_6_9H_REWARD.md), commit `7977370ae44a7c24d2bb3482a069e78283f1e758`, 60 fixtures/10 cold pairs/8 natural runs, locally green; exact new [CI 47992854839](https://github.com/zampolit73/Misdeal/actions/runs/47992854839) verified green (remote receipt above). No live RNG migration. Approved A roles, B arena/lane and 1.35 unchanged.
 
 ## One-axis actual plans
 
