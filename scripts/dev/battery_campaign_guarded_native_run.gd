@@ -1,4 +1,4 @@
-extends "res://scripts/dev/battery_campaign_formation_run.gd"
+extends "res://scripts/dev/battery_campaign_reserve_support_run.gd"
 ## Native evidence of the same QA preparation on the real campaign screen.
 ## The policy computes legal placements/orders; the UI roundtrip and target
 ## start/Continue/reward are actual viewport input, not pressed.emit().

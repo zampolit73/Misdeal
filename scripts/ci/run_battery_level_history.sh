@@ -3,10 +3,16 @@
 set -euo pipefail
 dest=${1:?output directory}; cohort=${2:?frozen inputs file}
 mkdir -p "$dest"/{routes,probes}/holdout
+variant=${3:-level}
+case "$variant" in
+  level) export MODE=guarded_level_support DRIVER=battery_campaign_level_support_run ;;
+  reserve) export MODE=guarded_reserve_support DRIVER=battery_campaign_reserve_support_run ;;
+  *) exit 2 ;;
+esac
 export DEST=$(cd "$dest" && pwd) GODOT="${GODOT:-godot}"
 history_trial() {
   local role=$1 seed=$2 policy=$3 boss=$4 slot=$5 group=$6 mode=$7
-  local driver=battery_campaign_level_support_run counterpart=1 resume=0 log home status=0
+  local driver="$DRIVER" counterpart=1 resume=0 log home status=0
   [[ "$group" != review ]] || counterpart=0
   if [[ "$mode" == probe ]]; then
     driver=battery_campaign_formation_run
@@ -24,5 +30,5 @@ history_trial() {
   return "$status"
 }
 export -f history_trial
-awk '{print $0,"probe";print $0,"guarded_level_support";print $0,"guarded_level_support-resumed"}' "$cohort" | \
+awk -v mode="$MODE" '{print $0,"probe";print $0,mode;print $0,mode"-resumed"}' "$cohort" | \
   xargs -r -P"${PARALLEL:-2}" -n7 bash -c 'history_trial "$@"' _

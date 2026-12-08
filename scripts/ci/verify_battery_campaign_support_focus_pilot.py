@@ -23,7 +23,7 @@ MODES=(*f.MODES,"guarded_late_finish",CANDIDATE)
 PILOT=(29402,29419,29706,29525,29602)
 
 
-def support_guarded_receipt(path,tr,risk,target,mode=CANDIDATE,rear_hold=4):
+def support_guarded_receipt(path,tr,risk,target,mode=CANDIDATE,rear_hold=4,reserve=False):
     p=replay.markers(path,"BATTERY_PREP")
     journals=replay.markers(path,"BATTERY_PREP_JOURNAL")
     starts=[x for x in rows(tr,"battle_start") if not x["details"]["wave"]]
@@ -31,6 +31,8 @@ def support_guarded_receipt(path,tr,risk,target,mode=CANDIDATE,rear_hold=4):
     if not target:
         check(not p,"unexpected no-offer support preparation")
         return []
+    reserve_rows=replay.markers(path,"BATTERY_REAR_RESERVE") if reserve else []
+    if reserve: check(len(reserve_rows)==len(p),"missing reserve decision")
     assault={"tactic":"assault","priority":"nearest","condition":"time","limit":4,"target":None}
     def priority_label(value):
         return {"weakest":"Меньше HP","support":"Целитель → стрелок"}.get(value,"Ближайший")
@@ -47,6 +49,18 @@ def support_guarded_receipt(path,tr,risk,target,mode=CANDIDATE,rear_hold=4):
         check(guard["source"]==actual["enemy_units"][0]["position"] and guard["lane_half"]==23.0,"support wrong source or lane")
         check(guard["front"]==("knight" if branch=="healthy_guard" else ""),"support assigned fragile guard")
         humans=[x for x in prep_row["final"] if x["role"]!="jack"]
+        fragile=False
+        if reserve:
+            decision=reserve_rows[i-1]
+            check(decision["attempt"]==i,"wrong reserve attempt")
+            rears={a["role"]:a for a in prep_row["initial"] if a["role"] in ("mage","ranger")}
+            check(set(rears)=={a["role"] for a in decision["actors"]} and len(rears)==len(decision["actors"]),"reserve actor set")
+            for a in decision["actors"]:
+                check(a["hp"]==rears[a["role"]]["hp"] and a["source_damage"]==actual["enemy_units"][0]["damage"] and a["factor"]==actual["actual_multiplier"],"reserve actual source/actor differs")
+                check(math.isclose(a["hit"],a["source_damage"]*a["factor"]*a["taken"],abs_tol=1e-8) and a["fragile"]==(a["hp"]<=2*a["hit"]),"reserve invalid damage/threshold")
+            fragile=any(a["fragile"] for a in decision["actors"])
+            check(decision["fragile_rear"]==fragile,"reserve dispatch changed")
+            prep_row["reserve"]=decision
         if branch=="solo":
             check(prep_row["initial"]==prep_row["final"],"support changed solo fallback")
         else:
@@ -62,8 +76,8 @@ def support_guarded_receipt(path,tr,risk,target,mode=CANDIDATE,rear_hold=4):
         check(set(prep_row["plans"])==set(journal["history"])=={x["role"] for x in humans},"support plan/journal roles")
         for actor in humans:
             role=actor["role"]
-            hold=(2 if role=="knight" else rear_hold) if branch=="healthy_guard" else 4
-            second="support" if branch=="healthy_guard" and role in ("mage","ranger") else "nearest"
+            hold=(4 if fragile else 2 if role=="knight" else rear_hold) if branch=="healthy_guard" else 4
+            second="support" if branch=="healthy_guard" and role in ("mage","ranger") and not fragile else "nearest"
             expected=[assault] if branch=="solo" else [dict(assault,tactic="defense",limit=hold,priority="nearest"),dict(assault,priority=second)]
             check(prep_row["plans"][role]==expected,"support changed more than rear second priority")
             history=journal["history"][role]

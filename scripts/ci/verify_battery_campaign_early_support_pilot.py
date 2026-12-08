@@ -15,6 +15,7 @@ ROOT=Path("docs/qa/combat_diversity_69k")
 CANDIDATE="guarded_early_support"
 MODES=(*support.MODES,CANDIDATE)
 LEVEL="guarded_level_support"
+RESERVE="guarded_reserve_support"
 
 
 def receipt(path,tr,risk,target):
@@ -22,6 +23,8 @@ def receipt(path,tr,risk,target):
         return support.support_guarded_receipt(path,tr,risk,target,CANDIDATE,2)
     if path.stem.endswith(("-"+LEVEL,"-"+LEVEL+"-resumed")):
         return support.support_guarded_receipt(path,tr,risk,target,LEVEL,4)
+    if path.stem.endswith(("-"+RESERVE,"-"+RESERVE+"-resumed")):
+        return support.support_guarded_receipt(path,tr,risk,target,RESERVE,4,reserve=True)
     return support.receipt(path,tr,risk,target)
 
 

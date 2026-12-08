@@ -1,5 +1,11 @@
 # Misdeal — changelog
 
+## 2026-12-08 — Last Battery 6.9m health-aware reserve and historical acceptance
+
+- Reject universal depth10 level geometry on full historical 66: one Mage with 20 max HP dies; retain exact evidence.
+- QA-only health reserve dispatch uses current HP vs two actual bolt hits, choosing audited front4 for fragile rear. Historical 66/66 victories, zero downs, 40.468% mean loss, 194 contacts; exact Continue and no aggregate/individual fail. Nine independently frozen probes verified, held target fights and native proof pending.
+- No production stats, art, card/deck registration or merge.
+
 ## 2026-12-08 — Last Battery 6.9j/l, isolated QA cleanup and placement diagnostics
 
 - Retain exact ordinary versus verbose receipts; add bounded headless terminal audio drain and explicitly isolated direct-load diagnostic. Dual-loader CI preserves failures, no warning filtering. Four clean diagnostic pairs; historical 29851 residual WAV retention still open.

@@ -32,3 +32,10 @@ fight on the nine independent holdouts unless the historical screen and
 full prior controls pass. Compare all cohort mean/contact gates before
 promotion. This historical screen is not a waiver of remaining audio
 teardown, native or F5 gates.
+
+Full historical screen: 66/66 matched, no replay rejects, 14,141
+checks, 198 fresh clean processes (66 real probes, 132 routes), 3,169
+exact RNG receipts per arm. 66 wins, one new Mage down (29228, 20 max
+HP), 40.571% mean loss, 195 contacts. All 13 old Knight losses gone,
+but four individual failures against surviving controls, so REJECTED.
+[Compact complete historical evidence](historical_review.json).
