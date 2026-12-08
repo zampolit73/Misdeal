@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## 2026-12-08 — Last Battery 6.24 mounted candidate and inventory
+
+- Exact 6.23 native workflows green and independently replayed. Add narrow internal mounted ZIP source-pair harness (four canonical modes, eight Travel configurations, 24 strict processes, all exact). 967 binary/386 text assets verified, 14 raw unit tests, 2 tamper rejects. Recover full pinned history and register existing 6.19 technical atlas receipt, full DEV 879/879 zero errors, atlas GUT 6/6 (307). Publication still blocked by 10 legacy/evidence items; import/export diagnostic findings, owner/card, actual hardware and global frame gates explicit. No art, gameplay, deck, save, production loader or main change. [Report](docs/COMBAT_DIVERSITY_6_24.md).
+
 ## 2026-12-08 — Last Battery 6.23 committed-party Travel assets
 
 - Allocate only committed active living/rear roles, preserve full source validation and exact texture/pose parity. 8 paired cold films/80 states, 1,087 direct/live contexts strict, actor HD and GUT green, natural two wins exact. Replayed prior native 6.21/6.22 raw with narrow X11 startup-only warning rule, original workflow statuses unchanged; 6.20 all five jobs green. Full-frame/owner/rights/packed and actual hardware remain. No deck, art or normal-loader change. [Report](docs/COMBAT_DIVERSITY_6_23.md).

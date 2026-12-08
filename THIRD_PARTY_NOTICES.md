@@ -315,3 +315,7 @@ Twelve generated project-origin cutouts in approved C style, lossless WebP 384×
 ## Guard Kennels original handler · Combat Diversity 3.3
 
 `combat-diversity-33-kennels-handler-candidate`: [exact source and export provenance](assets/source_archive/combat_diversity_kennels_handler/README.md). Project-only references, generated B candidate, no commercial rights clearance.
+
+## Last Battery validated atlas metadata · Combat Diversity 6.19
+
+`combat-diversity-619-battery-atlas-receipts`: project-original technical metadata with decoded WebP SHA-256 and 25 nonempty alpha bounds for each already registered A role atlas, no new artwork or external intake. [Exact loader validation](docs/COMBAT_DIVERSITY_6_19.md). Development provenance only; not commercial clearance.

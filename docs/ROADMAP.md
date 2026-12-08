@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**2026-12-08 — Last Battery 6.24 technical content/package candidate.** [Report](COMBAT_DIVERSITY_6_24.md). All 6.23 native lanes green; 24 exact source/mounted debug routes clean, raw 967 binary/386 text verified; full DEV inventory repaired (879/879, 0 errors). Arena mechanics and candidate package functional. Next owner card + target Windows runtime/native packed review; global transition performance and legacy rights are distinct project-level workstreams. No more arena design/asset changes without defect; retain off-deck until explicit gates.
+
 **2026-12-08 — Last Battery 6.23 party-scoped assets.** [Report](COMBAT_DIVERSITY_6_23.md). Eight cold paired films exact, 1,087 direct/live contexts clean, natural wins unchanged. Native 6.20 complete; previous 6.21/6.22 raw X11 verified after exact startup-only diagnostics correction; new native lane pending. Arena mechanics candidate functional; separate remaining global decode/transition cost from content acceptance, check target hardware, owner card and rights before promotion.
 
 **2026-12-08 — Last Battery 6.22 cold overlay scope.** [Report](COMBAT_DIVERSITY_6_22.md). Selected film only, zero V5 for ordinary battle/V4, 10 fresh paired cases exact, 554 live/12403 checks clean. Both actual natural wins unchanged, full-frame gate unresolved. Next measure camp/rescue ready hot paths, especially ash_rest; separate systemic stalls from arena acceptance. Latest native/owner/rights still open.

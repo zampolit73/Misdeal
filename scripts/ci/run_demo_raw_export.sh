@@ -6,6 +6,8 @@ cd "$root"
 godot=$(realpath "${GODOT:?set GODOT to the tested Godot editor binary}")
 out=${1:?provide an output directory outside the checkout}
 profile=${2:-trimmed-travel-02}
+scope=${3:-full}
+case "$scope" in full|battery) ;; *) echo "Unknown internal scope: $scope" >&2; exit 2 ;; esac
 case "$profile" in
   conservative) preset=scripts/ci/raw_export_presets.cfg ;;
   trimmed-final-five) preset=scripts/ci/raw_export_presets_trimmed.cfg; baseline_profile=conservative; baseline_preset=scripts/ci/raw_export_presets.cfg ;;
@@ -81,7 +83,7 @@ run_raw_audit() {
   python3 scripts/ci/audit_raw_duplication.py --root . --pack "$pack" --manifest "$manifest" \
     --audit "$out/${prefix}raw-audit.json" --output "$out/${prefix}duplication.json" | tee "$out/${prefix}duplication-summary.log"
 }
-if [[ "$profile" != conservative ]]; then
+if [[ "$profile" != conservative && "$scope" == full ]]; then
   python3 scripts/ci/raw_export_manifest.py --root . --profile "$baseline_profile" --output "$out/baseline-manifest.json"
   cp "$baseline_preset" export_presets.cfg
   cp export_presets.cfg "$out/baseline-presets.txt"
@@ -97,7 +99,11 @@ XDG_DATA_HOME="$tmp/profile" timeout 300s "$godot" --headless --path . --export-
 check_parse "$out/export.log"
 test -s "$tmp/RawCandidate.zip"
 run_raw_audit "$tmp/RawCandidate.zip" "$MISDEAL_RAW_EXPORT_MANIFEST" "$out/export.log" ""
-if [[ "$profile" != conservative ]]; then
+if [[ "$scope" == battery ]]; then
+  python3 scripts/ci/run_battery_packed.py "$tmp/RawCandidate.zip" "$out/battery"
+  exit 0
+fi
+if [[ "$profile" != conservative && "$scope" == full ]]; then
   python3 scripts/ci/compare_trimmed_export.py --baseline "$tmp/Baseline.zip" --candidate "$tmp/RawCandidate.zip" \
     --baseline-manifest "$out/baseline-manifest.json" --candidate-manifest "$MISDEAL_RAW_EXPORT_MANIFEST" \
     --output "$out/trimmed-comparison.json" | tee "$out/trimmed-comparison.log"

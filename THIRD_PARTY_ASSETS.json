@@ -3134,6 +3134,22 @@
         "assets/source_archive/combat_diversity_battery_card/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "assets/pixel/card_unification_v1/qa_battery/last_battery_candidate.webp": "2c62106514e87beb0d8beabb6809ab5b31d8aaa1b74a677effddf5e5c196482e"
       }
+    },
+    {
+      "id": "combat-diversity-619-battery-atlas-receipts",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / technical atlas validation",
+      "revision": "2026-12-08 Last Battery 6.19 exact 50-cel technical validation metadata (02cd83d8)",
+      "obtained_on": "2026-12-08",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/COMBAT_DIVERSITY_6_19.md",
+      "rights_review": "Internal technical data derived only from the two already registered project-origin operator and sentry atlases; exact decoded WebP SHA-256 and 25 original nonempty alpha bounds per role. No new art or external intake. Development provenance only; historical reference, tool/output and distribution rights remain separate.",
+      "files": {
+        "assets/pixel/units/qa_combat_diversity_battery/validated_atlas_receipts.json": "66f8c9a1fb2958989d2d41244dbb26fe0106642e835a258b1245419026f9e54a"
+      }
     }
   ],
   "release": {

@@ -1,5 +1,14 @@
 # Last Battery — remaining owner review
 
+**Current canonical route (6.24)** · branch `art/battery-role-concepts`, draft PR #163 stacked on draft #162. The old 6.6 route below is historical; use the actual card/table route first.
+
+1. With the candidate branch checked out and current, launch Godot 4.7.x → F6 → **АКТ I / БОЙ** → search the exact ID `diversity610:battery_registered_table`. The current title is «ПОСЛЕДНЯЯ БАТАРЕЯ · VI/VII · ПРОБА КАМПАНИИ». Direct card entry: `card:last_battery`. The ID is not in ordinary main/F5.
+2. Select the dedicated 448×274 card artwork, now distinct from the approved arena B panoramic plate. See [art source and exact receipt](../../../assets/source_archive/combat_diversity_battery_card/README.md); the illustration still needs owner approval. Do not conflate this with already approved B arena and A participants.
+3. On both layouts, watch the actual bolt warning, locked lane, discharge/hit, enemy contact and battle/reward/Continue; F9 reset and F10 return. Check readability, art, timing and sound on the target machine. Report any specific defect or explicit card approval.
+4. Keep source/natively verified content separate from the remaining whole-game full-frame, distribution-rights and ordinary deck admission gates. The staged candidate remains off-deck, no merge.
+
+## Historical 6.9m instructions (superseded route only)
+
 Branch `art/battery-role-concepts`, draft PR #163 stacked on draft #162.
 Do not merge while the native and registration gates are pending.
 
