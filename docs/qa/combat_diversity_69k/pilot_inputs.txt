@@ -1,0 +1,5 @@
+knight 29402 recruit assault 7 targeted
+knight 29419 recruit assault 6 targeted
+knight 29706 recruit assault 7 holdout69g
+knight 29525 recruit assault 6 holdout
+knight 29602 recruit assault 7 independent

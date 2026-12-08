@@ -32,7 +32,7 @@ def receipt(path,tr,risk,target):
         return g.guarded_receipt(path,tr,risk,target,CANDIDATE,4,2,"weakest")
     return f.receipt(path,tr,risk,target)
 
-def attacks(path,record,mode):
+def attacks(path,record,mode,rear_hold=4):
     """Verify real outgoing hit/kill signals against the actual plan journal."""
     telem=replay.markers(path,"BATTERY_FINISH_ATTACKS")
     ps=record[mode]["preparation"]
@@ -57,7 +57,7 @@ def attacks(path,record,mode):
                       and result[0]["stage"]==final["stage"] and result[0]["time"]==final["time"],
                       "outgoing kill/event journal mismatch")
             if p["guarded"]["branch"]=="healthy_guard" and role in ("mage","ranger"):
-                check(all(a["time"]<=4+.018 if a["stage"]==1 else a["time"]>=4-.018 for a in hits),"incorrect ranged stage attack time")
+                check(all(a["time"]<=rear_hold+.018 if a["stage"]==1 else a["time"]>=rear_hold-.018 for a in hits),"incorrect ranged stage attack time")
     return telem
 
 def compare(root,c,group):

@@ -23,7 +23,7 @@ MODES=(*f.MODES,"guarded_late_finish",CANDIDATE)
 PILOT=(29402,29419,29706,29525,29602)
 
 
-def support_guarded_receipt(path,tr,risk,target):
+def support_guarded_receipt(path,tr,risk,target,mode=CANDIDATE,rear_hold=4):
     p=replay.markers(path,"BATTERY_PREP")
     journals=replay.markers(path,"BATTERY_PREP_JOURNAL")
     starts=[x for x in rows(tr,"battle_start") if not x["details"]["wave"]]
@@ -36,7 +36,7 @@ def support_guarded_receipt(path,tr,risk,target):
         return {"weakest":"Меньше HP","support":"Целитель → стрелок"}.get(value,"Ближайший")
     for i,(prep_row,journal,start) in enumerate(zip(p,journals,starts,strict=True),1):
         actual=start["actual"];guard=prep_row["guarded"]
-        check(prep_row["mode"]==journal["mode"]==CANDIDATE and prep_row["risk"]==risk and prep_row["attempt"]==journal["attempt"]==i,"support guarded identity")
+        check(prep_row["mode"]==journal["mode"]==mode and prep_row["risk"]==risk and prep_row["attempt"]==journal["attempt"]==i,"support guarded identity")
         check(prep_row["state"]==start["details"]["state"] and prep_row["plans"]==actual["plans"] and prep_row["formation"]==actual["formation"],"support actual mounted plan")
         check([{"role":x["role"],"position":x["point"]} for x in prep_row["final"]]==actual["positions"],"support coordinates not mounted")
         fields=("role","hp","max_hp","radius")
@@ -62,7 +62,7 @@ def support_guarded_receipt(path,tr,risk,target):
         check(set(prep_row["plans"])==set(journal["history"])=={x["role"] for x in humans},"support plan/journal roles")
         for actor in humans:
             role=actor["role"]
-            hold=(2 if role=="knight" else 4) if branch=="healthy_guard" else 4
+            hold=(2 if role=="knight" else rear_hold) if branch=="healthy_guard" else 4
             second="support" if branch=="healthy_guard" and role in ("mage","ranger") else "nearest"
             expected=[assault] if branch=="solo" else [dict(assault,tactic="defense",limit=hold,priority="nearest"),dict(assault,priority=second)]
             check(prep_row["plans"][role]==expected,"support changed more than rear second priority")
