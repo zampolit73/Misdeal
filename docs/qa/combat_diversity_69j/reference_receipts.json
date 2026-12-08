@@ -1,0 +1,148 @@
+{
+  "29402-default": {
+    "BATTERY_COUNTERPART": {
+      "count": 1,
+      "sha256": "db073f93d0cdfa662cc0c15e9fa3fc962cd5d8d45836a48826455cc3d4220de1"
+    },
+    "BATTERY_ENEMY_ATTACKS": {
+      "count": 1,
+      "sha256": "76a4699b82b4c11539c5055d11609b658b16b70794ea93581dbf3491c991a2b4"
+    },
+    "BATTERY_FRONT_PRESSURE": {
+      "count": 1,
+      "sha256": "7c7177925b7b9e0ebc9d798a4d6cd7244ea50f690b30cc75c382043f03af6e58"
+    },
+    "BATTERY_PREP": {
+      "count": 1,
+      "sha256": "ff1b9c1a660f5b72dee7453c6f1e9b09c8bae6cb0e4cb4223a2b2bd2bf2246c3"
+    },
+    "BATTERY_PREP_JOURNAL": {
+      "count": 1,
+      "sha256": "1132477b5a7f4022147b25d0c9a64d7a85cbc63ba2a30ac4208c8af2d37b4205"
+    },
+    "BATTERY_REPLAY_PRE": {
+      "count": 1,
+      "sha256": "dc6bb5a814df2bd7b0437bf467837f4cf0effad8627cc0e62572890cd29d81fa"
+    },
+    "BATTERY_RNG_RECEIPT": {
+      "count": 54,
+      "sha256": "0c855365c986091d265e24d0bd388ae8e6727339382d678332edbe17ef43e5cf"
+    },
+    "BATTERY_TRIAL": {
+      "count": 9,
+      "sha256": "ca10dc0099403869a45d20aae6e7c53e8cdd45d90bbb2b03293d5037ae00babc"
+    },
+    "CONTROL_SUMMARY": {
+      "count": 1,
+      "sha256": "344508706f05a26e31d10a5faacd9e722d7318478a6e227978421e6ea604a67b"
+    }
+  },
+  "29402-support-resumed": {
+    "BATTERY_COUNTERPART": {
+      "count": 1,
+      "sha256": "db073f93d0cdfa662cc0c15e9fa3fc962cd5d8d45836a48826455cc3d4220de1"
+    },
+    "BATTERY_ENEMY_ATTACKS": {
+      "count": 1,
+      "sha256": "99cc0a2f44e3a3701a4bbaa58e4531e549711584b0e38820249ecf265a382f0e"
+    },
+    "BATTERY_FINISH_ATTACKS": {
+      "count": 1,
+      "sha256": "b4e401741d8c3473404072c41b5dc85df43a33287bc7f346682b83ce0e417a75"
+    },
+    "BATTERY_FRONT_PRESSURE": {
+      "count": 1,
+      "sha256": "db3ed0dacbc7c013eb608ad6eec686fda1c2a70c18417db6e10547bf2529d6ff"
+    },
+    "BATTERY_PREP": {
+      "count": 1,
+      "sha256": "2be97d9e718e88bb9b3b63adda74c1f93f2b3ca382c16a87e507f2e69db49d6b"
+    },
+    "BATTERY_PREP_JOURNAL": {
+      "count": 1,
+      "sha256": "40bac9134b48e6701b00d348cab4f03b32641b22370719a0bae73d75a19ad7dc"
+    },
+    "BATTERY_REPLAY_PRE": {
+      "count": 1,
+      "sha256": "dc6bb5a814df2bd7b0437bf467837f4cf0effad8627cc0e62572890cd29d81fa"
+    },
+    "BATTERY_RNG_RECEIPT": {
+      "count": 54,
+      "sha256": "0c855365c986091d265e24d0bd388ae8e6727339382d678332edbe17ef43e5cf"
+    },
+    "BATTERY_TABLE_RESUME": {
+      "count": 2,
+      "sha256": "e54bb83c93c8a15e8a5bffa9389210748336ac863639ff2810984f0ab05a04b7"
+    },
+    "BATTERY_TRIAL": {
+      "count": 9,
+      "sha256": "f9a2bde5011010debcb4f0f8ae2db0257b4bb0f4a40a8de6b136816333a46a08"
+    },
+    "CONTROL_SUMMARY": {
+      "count": 1,
+      "sha256": "c234d34edb4c26d5a91b63fd4710c07d77badcc738de5d7975467b8c58324977"
+    }
+  },
+  "29525-probe": {
+    "BATTERY_COUNTERPART": {
+      "count": 1,
+      "sha256": "7ec5091ca63461c68c9949d55f94b965cc9e36127d84d4da9bb27812c811f76d"
+    },
+    "BATTERY_PROBE": {
+      "count": 1,
+      "sha256": "11104c78dcff239f5aca94d619444429ba9f95b4db3f2251371597ad4899c10f"
+    },
+    "BATTERY_REPLAY_PRE": {
+      "count": 1,
+      "sha256": "6e4dcf9528cbfb63b6c99f549187aebf23667325e53bd4fac89699203a23d84d"
+    },
+    "BATTERY_RNG_RECEIPT": {
+      "count": 23,
+      "sha256": "4461507ba9edffe5402382e74674d4a304fa89222a3671f478f23a534370e739"
+    },
+    "BATTERY_TRIAL": {
+      "count": 1,
+      "sha256": "4e45a93452d5fa52e91a3a43b4dcbe1e4f831bc0f807b4a0663056e3ead76191"
+    }
+  },
+  "29823-probe": {
+    "BATTERY_COUNTERPART": {
+      "count": 1,
+      "sha256": "627dc9a58db291093719dc0f94e5a5312bd5c060d85b14af633c2643effcaa5d"
+    },
+    "BATTERY_PROBE": {
+      "count": 1,
+      "sha256": "8e9be33de870d458f1aaf64c0fd8e49d80233b48eed8b1783f15facd04a79921"
+    },
+    "BATTERY_REPLAY_PRE": {
+      "count": 1,
+      "sha256": "bb8fd8c67430eeca2d03d223ef12272d5d705e87a4de7fdffad3a38abe66fb78"
+    },
+    "BATTERY_RNG_RECEIPT": {
+      "count": 23,
+      "sha256": "d5ddccf82bb9ebd09b85bd54637f6d371cd04af98e199c3d9b707d440cdc767e"
+    },
+    "BATTERY_TRIAL": {
+      "count": 1,
+      "sha256": "5066ce18ac76a5692459197ad9c073b31a58e0139850d3eac68f3ddbf7d66122"
+    }
+  },
+  "29851-probe": {
+    "BATTERY_COUNTERPART": {
+      "count": 1,
+      "sha256": "2d510699a989e9a017ac7a3c5902ee8d0b1233d1d5e56ec84565c06ba813092c"
+    },
+    "BATTERY_PROBE": {
+      "count": 1,
+      "sha256": "6646b18f92ffa8bc4b67e42d5c28dd428dc1ccd8e7f756c6b77d65672623a81b"
+    },
+    "BATTERY_RNG_RECEIPT": {
+      "count": 20,
+      "sha256": "8695601bb8aaa88d53975b8b7cacb3d09a6a1c759a74192c74f1cad2c90e6e6d"
+    },
+    "BATTERY_TRIAL": {
+      "count": 1,
+      "sha256": "9afd289da3247474ee6e2b48d1c41eb15b289212e9226391549b6dfe828d09ef"
+    }
+  }
+}

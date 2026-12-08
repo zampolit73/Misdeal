@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## 2026-12-08 — 6.9j QA teardown diagnostic
+
+- Add isolated ordinary/verbose paired matrix with five frozen exact marker references, strict runtime and engine-exit gate, and raw evidence artifacts. No production changes. Historical seed 29851 includes a distinct Moon Seal headless texture error; root cause unproven.
+
 ## 2026-12-08 — Combat Diversity 6.9i exact evidence repair
 
 - Fix missing math import and exact negative assertion reasons; require a clean baseline and reject wrong encounter/controller receipts.
