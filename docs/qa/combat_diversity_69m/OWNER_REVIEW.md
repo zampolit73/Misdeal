@@ -4,7 +4,7 @@ Branch `art/battery-role-concepts`, draft PR #163 stacked on draft #162.
 Do not merge while the native and registration gates are pending.
 
 1. Pull the branch locally, run Godot 4.7.x, open F6 → Act I → БОЙ →
-   `diversity66:battery_damage_135` (approved A role sprites / B arena,
+   `diversity66:battery_damage_135` or search «Последняя батарея» and select «ПОСЛЕДНЯЯ БАТАРЕЯ · УРОН ЗАЛПА ×1,35» (approved A role sprites / B arena,
    1.35 damage). F9 resets, F10 returns. The older
    `diversity63:battery_original_b` remains an art/mechanics control.
 2. At 1× view both existing enemy layouts. Confirm the 1.8s delay,

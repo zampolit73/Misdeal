@@ -84,6 +84,33 @@ func test_complete_catalog_search_archive_and_current_travel() -> void:
 	assert_gt(hub.get_visible_entries().size(),50)
 	await get_tree().process_frame
 
+func test_exact_qa_route_id_search_selects_only_the_requested_battery() -> void:
+	var hub:=HUB.instantiate()
+	add_child_autofree(hub)
+	await hub.initialized
+	await get_tree().process_frame
+	hub._open_act("АКТ I")
+	hub._show_group("БОЙ")
+	var search: LineEdit=hub.get_node("Search")
+	for id: String in ["diversity66:battery_damage_135", "DIVERSITY66:BATTERY_DAMAGE_115", "diversity63:battery_original_b"]:
+		search.text=id
+		search.text_changed.emit(id)
+		var rows: Array=hub.get_visible_entries()
+		assert_eq(rows.size(),1,id)
+		if rows.size()==1:
+			assert_eq(rows[0].id,id.to_lower())
+			assert_eq(hub.session.hub_selected,id.to_lower())
+			assert_true(hub._detail_path.text.begins_with(id.to_lower()+"\n"))
+		assert_false(hub.get_node("DetailPanel/LaunchButton").disabled,id)
+	search.text="Последняя батарея"
+	search.text_changed.emit(search.text)
+	assert_true(hub.get_visible_entries().any(func(row: Dictionary): return row.id=="diversity66:battery_damage_135"))
+	search.text="diversity66"
+	search.text_changed.emit(search.text)
+	assert_eq(hub.get_visible_entries().size(),2)
+	await get_tree().process_frame
+
+
 func test_session_isolates_save_memory_and_restores_original_state_and_services() -> void:
 	var previous_save: RefCounted=SAVE.shared
 	var previous_memory: RefCounted=MEMORY.shared

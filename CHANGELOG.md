@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## 2026-12-08 — QA Hub route ID search
+
+- **2026-12-08 — QA Hub exact-route search fixed (Battery #163).** The user could not find `diversity66:battery_damage_135`: the existing search indexed title/path/description but not stable route IDs. Exact known IDs now select only their route within the active act/category; partial IDs and card IDs remain searchable. The details and hover show the route ID. F6 → Act I / БОЙ → `diversity66:battery_damage_135` or «ПОСЛЕДНЯЯ БАТАРЕЯ · УРОН ЗАЛПА ×1,35». Godot 4.7.2 local GUT 4/4 (1,534 assertions), actual isolated hub search/Enter launch + six battles/replays/F10 97/97; old code reproduced the missing IDs. No combat, live deck, save, native or merge status changes.
+
 ## 2026-12-08 — Last Battery 6.9m tactical gate and card-touch lifetime repair
 
 - All frozen 66 historical and nine held profiles win without a human down; 75 exact Continue pairs, 3611 RNG receipts per arm, 25,801 checks. Mean carried loss 40.617%, 226 contacts; strict tactical gate passes, native/owner/registration not yet accepted.

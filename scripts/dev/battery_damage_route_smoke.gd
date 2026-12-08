@@ -48,8 +48,21 @@ func _run() -> void:
 		for factor: int in FACTORS:
 			var entry: Dictionary=routes[factor].duplicate(true)
 			entry.variant=formation
+			hub._open_act("АКТ I")
+			hub._show_group("БОЙ")
+			var search: LineEdit=hub.get_node("Search")
+			search.text=entry.id
+			search.text_changed.emit(search.text)
+			var visible: Array=hub.get_visible_entries()
+			_check(visible.size()==1 and visible[0].id==entry.id,"real F6 exact-ID search")
+			if visible.size()!=1 or visible[0].id!=entry.id or hub._launch.disabled:
+				quit(1)
+				return
+			hub._apply_control_values({"roles":["knight","ranger"],"gold":200,"upgrades":false,"recruitment":true})
+			hub._variant.select(formation)
 			seed(CASE_SEED)
-			_check(session.launch_entry(entry,{"roles":["knight","ranger"],"gold":200,"upgrades":false,"recruitment":true}),"real F6 launch")
+			search.text_submitted.emit(search.text)
+			_check(session.last_entry.get("id", "")==entry.id and session.last_entry.get("variant")==formation,"real F6 search Enter launch")
 			var b:=await _wait_scene(entry.scene) as Control
 			if b==null:
 				quit(1)
@@ -76,6 +89,10 @@ func _run() -> void:
 			_inspect(b,factor,formation)
 			_check(_snapshot(b)==opened and session.last_entry.id==entry.id and session.last_entry.variant==formation,"F9 preserves isolated factor and resets preparation")
 			session.return_to_hub()
-			_check(is_instance_valid(await _wait_scene(HUB)),"actual F10 return")
+			hub=await _wait_scene(HUB)
+			_check(is_instance_valid(hub),"actual F10 return")
+			if not is_instance_valid(hub):
+				quit(1)
+				return
 	print("BATTERY_DAMAGE_ROUTE_RESULT "+JSON.stringify({"checks":checks,"failures":failures,"routes":6,"replays":6}))
 	quit(0 if failures==0 else 1)
