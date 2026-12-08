@@ -9,8 +9,11 @@ func _preparation_modes() -> Array[String]:
 func _guarded_mode() -> String:
 	return "guarded_depth40" if preparation=="guarded_depth40" else super._guarded_mode()
 
+func _uses_rear_depth() -> bool:
+	return preparation=="guarded_depth40"
+
 func _adjust_guard_points(humans: Array[BattleUnit], points: Dictionary) -> bool:
-	if preparation!="guarded_depth40":
+	if not _uses_rear_depth():
 		return super._adjust_guard_points(humans,points)
 	var front: Vector2=points["knight"]
 	for actor in humans:

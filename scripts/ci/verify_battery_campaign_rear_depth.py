@@ -26,9 +26,9 @@ def review_inputs():
     return inputs
 
 
-def holdout(root):
-    inputs=cases(ROOT/"inputs.txt")
-    check(inputs==[("knight",str(s),"recruit","assault",str(6+(s-29601)%2)) for s in range(29601,29661)],"altered frozen 6.9f cohort")
+def holdout(root, inputs_root=ROOT, first_seed=29601):
+    inputs=cases(inputs_root/"inputs.txt")
+    check(inputs==[("knight",str(s),"recruit","assault",str(6+(s-first_seed)%2)) for s in range(first_seed,first_seed+60)],"altered frozen 6.9f cohort")
     selected=[]; evidence=[]
     for c in inputs:
         p=root/"probes"/"holdout"/(name(c)+".log")

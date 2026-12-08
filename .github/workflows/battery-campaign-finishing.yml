@@ -1,0 +1,85 @@
+name: Last Battery 6.9g rear finishing fire and native pointer proof
+"on":
+  workflow_dispatch:
+  push:
+    branches: [art/battery-role-concepts]
+    paths:
+      - '.github/workflows/battery-campaign-finishing.yml'
+      - 'scripts/dev/battery_campaign_*run.gd'
+      - 'scripts/dev/battery_campaign_guard_smoke.gd'
+      - 'scripts/ci/*battery_campaign*.py'
+      - 'scripts/ci/run_battery_campaign_finishing.sh'
+      - 'docs/qa/combat_diversity_69g/*inputs.txt'
+      - 'docs/qa/combat_diversity_69f/*inputs.txt'
+      - 'docs/qa/combat_diversity_69f/native_input.json'
+      - 'scripts/core/**'
+      - 'scripts/battle/**'
+      - 'tests/unit/test_battery_native_qa_gate.gd'
+      - 'tests/unit/test_battle_svg_lifetime.gd'
+      - 'resources/cards/**'
+      - 'resources/encounters/**'
+      - 'resources/units/**'
+permissions:
+  contents: read
+env:
+  GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+jobs:
+  finishing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery69g"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Native QA isolation and affected presentation regressions
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery69g"
+          XDG_DATA_HOME=$(mktemp -d) timeout 240s "$GODOT" --headless --path . -s res://addons/gut/gut_cmdln.gd -gconfig= -gtest=res://tests/unit/test_battery_native_qa_gate.gd,res://tests/unit/test_battle_svg_lifetime.gd,res://tests/unit/test_relic_alpha_crop.gd -gexit 2>&1 | tee "$dest/gut.log"
+          for prefix in misdeal-control misdeal-reject; do
+            home=$(mktemp -d /tmp/"$prefix"-XXXXXX)
+            XDG_DATA_HOME="$home" timeout 120s "$GODOT" --headless --path . --script res://scripts/dev/battery_campaign_guard_smoke.gd 2>&1 | tee "$dest/guard-$prefix.log"
+            rm -rf "$home"
+          done
+      - name: Previous 52 profiles and new fixed natural independent cohort
+        run: bash scripts/ci/run_battery_campaign_finishing.sh "$RUNNER_TEMP/battery69g"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery69g-finishing
+          path: ${{ runner.temp }}/battery69g
+          if-no-files-found: error
+          retention-days: 14
+  native-frozen-69e-guard:
+    # No dependency on the fresh experimental headless job; compare to the
+    # exact complete, checksum-verified 6.9e remote receipt.
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/battery69g-native"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Exact native guard and negative control
+        run: bash scripts/ci/run_battery_campaign_native.sh docs/qa/combat_diversity_69f/native_input.json "$RUNNER_TEMP/battery69g-native" --frozen-depth
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: battery69g-native-frozen-69e-guard
+          path: ${{ runner.temp }}/battery69g-native
+          if-no-files-found: error
+          retention-days: 14

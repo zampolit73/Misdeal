@@ -21,6 +21,8 @@ var drag_origin := Vector2.ZERO
 var drag_alt := Vector2.ZERO
 var drag_origin_view := Vector2.ZERO
 var drag_alt_view := Vector2.ZERO
+var pointer_button_id := -1
+var pointer_frame := -1
 
 func _require(ok: bool, reason: String) -> bool:
 	native_checks += 1
@@ -249,6 +251,24 @@ func _click(button: Variant, kind: String, data: Dictionary = {}) -> bool:
 		return super._click(button,kind,data)
 	if not is_instance_valid(button) or not button is Button or not button.is_visible_in_tree() or button.disabled or total_frames-action_frame<20:
 		return false
+	# BattleUnit._input picks using the real window pointer before GUI
+	# dispatch. A synthetic event at the start button alone leaves that
+	# pointer on the hero after the successful drag roundtrip.
+	if DisplayServer.get_name()!="headless":
+		var point: Vector2=button.get_global_transform_with_canvas()*(button.size*0.5)
+		if pointer_button_id!=button.get_instance_id():
+			pointer_button_id=button.get_instance_id()
+			pointer_frame=total_frames
+			root.warp_mouse(point)
+			return false
+		if total_frames-pointer_frame<3:
+			return false
+		if root.get_mouse_position().distance_to(point)>1.0:
+			if total_frames-pointer_frame>20:
+				_fail("native button pointer did not reach "+str(button.name))
+			return false
+		print("BATTERY_NATIVE_POINTER "+JSON.stringify({"action":kind,"point":[point.x,point.y],"actual":[root.get_mouse_position().x,root.get_mouse_position().y]}))
+		pointer_button_id=-1
 	action_frame=total_frames
 	var d:=data.duplicate()
 	d["button"]=button.name

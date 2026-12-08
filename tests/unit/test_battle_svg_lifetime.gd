@@ -30,3 +30,30 @@ func test_imported_decor_is_pinned_and_reused_across_mounts() -> void:
 		assert_false(is_instance_valid(parent))
 		for asset: String in FILES:
 			assert_true(is_instance_id_valid(ids[asset]), "resource survives unmounted scene")
+
+# Reproduce the actual default-crypt _ready -> living material attachment
+# before the final encounter plate replaces it. No skip of native/headless
+# rendering and no production repair assumed for the intermittent CI RID.
+func test_default_crypt_living_backdrop_mount_switch_and_teardown() -> void:
+	const BACKDROP := preload("res://scripts/battle/authored_backdrop.gd")
+	const PROFILE := preload("res://scripts/battle/living_arena_profile.gd")
+	var mask := PROFILE.mask_for("crypt")
+	for index in 30:
+		var node := BACKDROP.new()
+		add_child(node)
+		await get_tree().process_frame
+		assert_eq(node.arena_id,"crypt")
+		assert_not_null(node.texture)
+		assert_eq(node.texture.get_size(),Vector2(1280,720))
+		assert_same(node.material,node.living_material)
+		assert_same(node.living_material.get_shader_parameter("source_plate"),node.texture)
+		assert_same(node.living_material.get_shader_parameter("region_mask"),mask)
+		node.set_arena_id("crypt","defiled_laboratory")
+		assert_null(node.material)
+		node.set_arena_id("graveyard")
+		assert_not_null(node.material)
+		await get_tree().process_frame
+		node.queue_free()
+		await get_tree().process_frame
+		assert_false(is_instance_valid(node))
+		assert_same(PROFILE.mask_for("crypt"),mask)

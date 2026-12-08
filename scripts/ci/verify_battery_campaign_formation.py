@@ -149,7 +149,11 @@ def native(root,results,out):
             expected_names=["01_preparation","02_warning","03_discharge","04_result","05_reward","06_table_after"]
             check([f["name"] for f in rows(info,"capture")]==expected_names,"missing native stages")
             check(len(rows(info,"preparation_input"))==1 and rows(info,"preparation_input")[0]["drag"],"missing native plan/drag")
-            actions={x["action"] for x in rows(info,"button")}
+            buttons=rows(info,"button")
+            pointer=replay.markers(log,"BATTERY_NATIVE_POINTER")
+            check([x["action"] for x in pointer]==[x["action"] for x in buttons],"missing physical pointer/button correspondence")
+            check(all(sum((p-a)**2 for p,a in zip(x["point"],x["actual"],strict=True))<=1.0 for x in pointer),"native pointer not at button")
+            actions={x["action"] for x in buttons}
             check({"table_resume_click","battle_start","battle_continue","resume_click","reward"}<=actions,"missing actual input actions")
             r0=next(r0 for r0 in results["records"] if r0["case"]==r["case"])
             ps=g.guarded_receipt(log,tr,False,r0["target"])
