@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""6.9i diagnostic pilot: all six previous controls plus candidate and real Continue.
+"""6.9i diagnostic pilot: all seven previous controls plus candidate and real Continue.
 This limited pilot can reject but cannot promote a tactic. New cohort probes
 are selected blindly before any of their target fights.
 """
 import hashlib
 import json
+import math
 import statistics
 import sys
 from pathlib import Path
@@ -13,7 +14,7 @@ import verify_battery_campaign_finishing as f
 import verify_battery_campaign_guarded as g
 import verify_battery_campaign_rear_depth as d
 import verify_battery_campaign_replay as replay
-from verify_battery_campaign_trial import check, rows
+from verify_battery_campaign_trial import QA_ID, check, rows
 from verify_battery_campaign_preparation import name
 
 ROOT=Path("docs/qa/combat_diversity_69i")
@@ -146,6 +147,9 @@ def verify_case(root,c):
         for idx,(event,pressure_row,attempt) in enumerate(zip(events,pressure_rows,attempts,strict=True),1):
             check(event["attempt"]==idx and event["mode"]==mode,"enemy attack telemetry identity")
             attacks=event["attacks"];damage=event["damage"]
+            check(all(x.get("encounter")==QA_ID and x.get("court")=={"present":False}
+                      and x.get("thread")=={"present":False} for x in attacks),
+                  "enemy attack fixture/controller mismatch")
             attack_times=[float(x["time"]) for x in attacks]
             damage_times=[float(x["time"]) for x in damage]
             check(attack_times==sorted(attack_times) and damage_times==sorted(damage_times),"enemy attack times are not monotonic")
@@ -190,6 +194,22 @@ def frozen_holdout(directory):
     return selected,evidence
 
 
+def exit_hygiene(root):
+    # Older route readers permit the legacy resource-exit line only so the
+    # tactical ledgers remain analyzable. Never mistake that for engine hygiene.
+    findings=[]
+    for path in sorted(root.rglob("*.log")):
+        if not ({"routes","probes"} & set(path.relative_to(root).parts)):
+            continue
+        lines=[line for line in path.read_text().splitlines()
+               if "ObjectDB instances were leaked at exit" in line
+               or "resources still in use at exit" in line]
+        if lines:
+            findings.append({"path":str(path.relative_to(root)),"lines":lines,
+                             "sha256":hashlib.sha256(path.read_bytes()).hexdigest()})
+    return {"status":"BLOCKED" if findings else "PASS","findings":findings}
+
+
 def verify(root,out):
     inputs=[tuple(l.split()) for l in (ROOT/"pilot_inputs.txt").read_text().splitlines()]
     check(tuple(int(c[1]) for c in inputs)==PILOT,"altered frozen diagnostic pilot")
@@ -221,15 +241,18 @@ def verify(root,out):
             metrics[mode]={"wins":sum(t["won"] for t in a),"downs":sum(len(g.downs(t)) for t in a),
                            "mean_loss_pct":round(statistics.mean(t["loss_pct"] for t in a),3),"contacts":sum(t["bolt"]["contacts"] for t in a)}
     verdict="REJECTED" if risks else "INCOMPLETE"
+    hygiene=exit_hygiene(root)
     result={"verdict":verdict,"scope":"diagnostic pilot only; full 66 + fresh held selection required, never auto-promote",
             "records":records,"errors":errors,"risks":risks,"nonfatal_regressions":nonfatal,"metrics":metrics,
-            "blind_probes":probes,"blind_selected":selection,"checks":g.base.CHECKS}
+            "blind_probes":probes,"blind_selected":selection,"checks":g.base.CHECKS,
+            "engine_exit_hygiene":hygiene}
     out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
     print("BATTERY69I_PILOT",verdict,len(records),"matched",len(errors),"replay rejects",g.base.CHECKS,"checks")
     print("METRICS",json.dumps(metrics))
     for row in risks:print("GUARD_REJECTED",row)
     for row in errors:print("REPLAY_REJECTED",row)
     print("FROZEN_INDEPENDENT",len(selection),"validated from prior 60-profile selection")
+    print("ENGINE_EXIT_HYGIENE",hygiene["status"],len(hygiene["findings"]),"affected logs")
     # Promotion is impossible on this subset even if no individual rejects.
     return 1
 

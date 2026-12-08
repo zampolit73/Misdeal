@@ -1,5 +1,13 @@
 # Misdeal — next session
 
+## 2026-12-08 — Continue after 6.9i strict offline rejection
+
+**2026-12-08 — Combat Diversity 6.9i REJECTED; engine-exit hygiene BLOCKED.** [Exact CI 47999840941](https://github.com/zampolit73/Misdeal/actions/runs/47999840941) ran 45 routes and 14 probes, GUT 7/7 (1211). Python NameError and wrong negative assertion fixed; downloaded artifact 16140848545 verified SHA-256 and replayed offline: 5 matched, 0 replay rejects, 5076 checks, 7 intended negative rejects, 232 RNG receipts per arm, five exact Continue pairs and nine frozen probe-only holdouts. Late support 46.941% loss/13 contacts/2 downs; two new Knight deaths vs default persist (29402, 29706), 29419 0.15 HP, 29525 worsens. All 59 route/probe logs contain ObjectDB exit warnings, 27 resource errors; explicit separate hygiene ledger is BLOCKED (legacy compatible gameplay reader is not engine PASS). [Report](COMBAT_DIVERSITY_6_9I.md), [evidence](qa/combat_diversity_69i/remote_review.json). No production changes or merge; next isolate QA teardown and verify exact unchanged gameplay receipts before further tactic experiments.
+
+- Branch art/battery-role-concepts, #163 draft stacked on #162 draft; main 1bf5a964 unchanged, 46 cards. Do not merge.
+- Exact original remote logs: artifact 16140848545, head 3c4173b5b2bb0e5ee3f48f1c0d82c36c273ef952, CI 47999840941; all digest receipts recorded. Fresh CI on verifier repair still required. The diagnostic CLI intentionally returns 1; distinguish actual tactical rejection from technical failure.
+- Next investigate the QA teardown lifetime: reproduce one affected route and one probe with verbose object/resource IDs; inspect common driver shutdown/mounted scene and signal cleanup before a small QA-only repair. Preserve exact gameplay/RNG/Continue/HP and raw failed logs, no suppression; validate both the historical 29851 and representative clean/affected cases. No new targeting candidate or frozen holdout fights until hygiene is understood. Then one-axis early rear release vs same 6.9i geometry and priority, if still useful. Native real-input and actual player review, independent live RNG migration/old-save/F5 and registration stay separate.
+
 ## 2026-12-08 — Continue from Combat Diversity 6.9i verifier repair
 
 - Current implementation before verifier repair: `4ce1c1a9ae6dcc8b23aa2dbe2bc1b118addffe15`; current branch is `art/battery-role-concepts`. The next commit adds replay dispatch and stronger negative assertions.

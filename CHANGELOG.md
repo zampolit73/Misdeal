@@ -1,5 +1,11 @@
 # Misdeal — changelog
 
+## 2026-12-08 — Combat Diversity 6.9i exact evidence repair
+
+- Fix missing math import and exact negative assertion reasons; require a clean baseline and reject wrong encounter/controller receipts.
+- Verified the exact rerun artifact offline: 5 matched, 5076 checks, 7 negative rejects, 5 Continue pairs, 232 RNG receipts, 9 frozen probes. Late support rejected: two new Knight downs vs default.
+- Record explicit engine-exit hygiene blocker: 59 ObjectDB warnings, 27 resource-exit errors; no waiver. No gameplay or art change.
+
 ## 2026-12-08 — Combat Diversity 6.9i QA
 
 - Added a QA-only support-target interruption candidate for the Last Battery. Rear Mage/Ranger second ASSAULT priority changes from weakest to support; production battle AI and game balance remain untouched.
