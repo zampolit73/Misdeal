@@ -116,7 +116,7 @@ static func entries() -> Array[Dictionary]:
 			rows.back()["prep"] = "battery_registered_card"
 			rows.back()["variant_label"] = "Расстановка врага (QA):"
 			rows.back()["variants"] = [{"label":"Первая","value":0},{"label":"Вторая","value":1}]
-			rows.back()["desc"] += " · Каноническая сцена, вне основной колоды. Временный арт карты."
+			rows.back()["desc"] += " · Каноническая сцена, вне основной колоды. Авторская иллюстрация карты ожидает утверждения."
 		if id == "echo_crypt":
 			var row: Dictionary = rows.back()
 			row["variant_label"] = "Состояние склепа (QA):"

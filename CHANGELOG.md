@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## 2026-12-08 — Last Battery QA closure and owner review
+
+- Include the specialized registered Battery route in the real F6 Act I registry traversal and retain exact card/encounter/formation checks; correct stale card-art description. Prior smoke failed only the missing registry route; no new exploratory test matrix. Owner card approval and explicit deck admission remain pending. No combat, art, ordinary deck, loader or main change. [Closure](docs/COMBAT_DIVERSITY_6_25.md#final-qa-closure-and-next-content).
+
 ## 2026-12-08 — Last Battery 6.25 package evidence and exact QA registry
 
 - Independently verify original mounted CI ZIP and exact 24/24 route logs; repair two stale broad test contracts with explicit 47 ordered candidate cards (Battery off-deck) and 25 encounter-to-arena routes. Keep art/real FX tests intact and avoid false PASS marker. Focused GUT 10/10, 22,865 assertions; broad rerun pending. No gameplay/art/deck/loader/main change. [Report](docs/COMBAT_DIVERSITY_6_25.md).
