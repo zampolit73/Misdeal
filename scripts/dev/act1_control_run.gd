@@ -22,6 +22,7 @@ var selected := []
 var battle_results := []
 var last_deals := 0
 var _historical_pool_prepared := false
+var _control_exit_pending := false
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -62,7 +63,40 @@ func _first(buttons: Array, kind: String, data: Dictionary = {}) -> bool:
 
 func _finish(status: String) -> void:
 	_log("summary",{"status":status,"state":_snapshot(),"battles":battles,"wins":wins,"last_deals":last_deals,"travel":travel_count,"selected":selected,"battle_results":battle_results,"reason":state.run_end_reason})
-	quit(0 if status=="ended" else 1)
+	_request_control_exit(0 if status=="ended" else 1)
+
+# QA-only: fixed-fps headless gameplay can outrun the wall-clock mixer.
+# A subclass can request a terminal drain after the last recorded action.
+func _control_exit_drain_enabled() -> bool:
+	return false
+
+func _request_control_exit(code: int) -> void:
+	if not _control_exit_drain_enabled():
+		quit(code)
+		return
+	if _control_exit_pending:
+		return
+	_control_exit_pending = true
+	# A no-offer probe may still record the current frame's ordinary deal,
+	# exactly as with SceneTree.quit(); never advance the driver another frame.
+	call_deferred("_drain_control_exit", code)
+
+func _drain_control_exit(code: int) -> void:
+	paused = true
+	var voices := 0
+	for kind in ["AudioStreamPlayer", "AudioStreamPlayer2D", "AudioStreamPlayer3D"]:
+		for voice in root.find_children("*", kind, true, false):
+			voice.process_mode = Node.PROCESS_MODE_ALWAYS
+			voice.stop()
+			voice.stream = null
+			voices += 1
+	var deadline := Time.get_ticks_msec() + 2000
+	while Time.get_ticks_msec() < deadline:
+		await process_frame
+		OS.delay_msec(5)
+		if DisplayServer.get_name()=="headless": RenderingServer.frame_post_draw.emit()
+	print("QA_EXIT_DRAIN ", JSON.stringify({"voices": voices, "wall_ms": 2000}))
+	quit(code)
 
 func _choose_control_offer(_options: Array, default_pick: Array) -> Array:
 	return default_pick
@@ -98,6 +132,8 @@ func _run() -> void:
 	change_scene_to_file("res://scenes/main/main.tscn")
 	while total_frames<500000:
 		await process_frame
+		if _control_exit_pending:
+			return
 		total_frames+=1
 		# Match the existing release QA observer in headless mode.
 		if DisplayServer.get_name()=="headless": RenderingServer.frame_post_draw.emit()

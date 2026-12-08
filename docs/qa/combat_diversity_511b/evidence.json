@@ -1,0 +1,3613 @@
+{
+  "base_revision": "43dacb133ed6fa54b7f1c848dda1b61c09336330",
+  "audio_code_source": "5b85fe2c1b162fe243ebad21a6d2880ef810135f",
+  "source_digests": {
+    "scripts/audio/sound_director.gd": "4992fd26629da4ad716a6cc47f90d99d3eb7fc7643b4cbe97589d07dc121f9a3",
+    "scripts/dev/qa_kennels_scene_loader.gd": "32525d6de67e3b936e9cc5f069a6172880193b0cc97b650e2e2c031152db70fd",
+    "scripts/core/scene_transition.gd": "3ccc0fc1907c17d12fcf83618f117cd265b9f33a43270ca9c297829dd926ec20",
+    "scripts/dev/act1_control_run.gd": "1e1c09c5d89f1f3e0d0bd0ef27fb27354433a83f2db520a8f2fc0f23d01953db",
+    "scripts/dev/kennels_live_campaign_run.gd": "99a21e547613baacbe0f229aaf15aadd60b5a15faf6678b058da9d4f578e476f",
+    "scripts/ci/verify_kennels_live_campaign.py": "83e221460d9ebd2c022a317d244a5116f9d30aecc7aa88574b18d11c232e1d14",
+    "scripts/ci/run_kennels_live_cohort.sh": "dc9d569808c104a43eb71984e12beddb74eb76b0074b738291f18c08c90194c8",
+    ".github/workflows/kennels-natural-deck.yml": "329a745164e9a33243bdd1363951ebf7200dab91125873c6f6028d88b809319e"
+  },
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "prior_remote": {
+    "run_id": 47871182447,
+    "native_artifact": 16085671925,
+    "native_zip_sha256": "d9f81bcc86dd1a91ad2573882bed258345ae76e180d0d9dfbcacb173f0b6b5e4",
+    "headless_artifact": 16083038192,
+    "headless_zip_sha256": "6155796bacb14ff1ac0568c6722f07116c355ad292354d0dfa79d7600be30615",
+    "native": {
+      "mode": "native",
+      "candidate": false,
+      "coverage": false,
+      "engine_exit_clean": false,
+      "actual_routes": 15,
+      "target_wins": 5,
+      "not_offered": 10,
+      "checks": 137,
+      "native_presses": 0,
+      "rows": [
+        {
+          "checks": 1,
+          "policy": "baseline",
+          "role": "knight",
+          "seed": 1,
+          "selected": [
+            "moon_seal",
+            "ash_rest",
+            "grave_crossfire",
+            "whispering_well"
+          ],
+          "native_capture_sha256": {},
+          "outcome": "none",
+          "log_sha256": "fd9690eec0e2f56f1425173b30c744fdcb611a254b5bdd5691614123c2995c96",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false
+        },
+        {
+          "checks": 1,
+          "policy": "recruit",
+          "role": "knight",
+          "seed": 2,
+          "selected": [
+            "lost_purse",
+            "bone_shepherd",
+            "candle_seller",
+            "ash_rest"
+          ],
+          "native_capture_sha256": {},
+          "outcome": "none",
+          "log_sha256": "f3f0c78ffb636d093d27253a0762ecad0b1f92c2b54591bd9b88a1727140e2e2",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false
+        },
+        {
+          "checks": 1,
+          "policy": "baseline",
+          "role": "knight",
+          "seed": 3,
+          "selected": [
+            "debtor_bones",
+            "grave_crossfire",
+            "candle_seller",
+            "borrowed_boots"
+          ],
+          "native_capture_sha256": {},
+          "outcome": "none",
+          "log_sha256": "fc64fcbc2533832d635f13c32646dd571830ce9ec01db5dfc4184ce548452399",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false
+        },
+        {
+          "checks": 26,
+          "formation": 1,
+          "last_deal_used": false,
+          "offered": [
+            "cursed_kennels",
+            "graveyard_ambush"
+          ],
+          "policy": "recruit",
+          "post_hp": {
+            "knight": 194.5,
+            "ranger": 88.605
+          },
+          "resume_reward": true,
+          "resume_table": true,
+          "role": "knight",
+          "seed": 4,
+          "selected": [
+            "ash_rest",
+            "debtor_bones",
+            "cursed_kennels"
+          ],
+          "slot": 3,
+          "native_capture_sha256": {
+            "01_table.png": "4e3efa8edd1caa6d5c4eb22a328a677c407a5d61118b5b009bc6dda85e5a23de",
+            "02_battle.png": "89c86421a6fd3841e62b8e88eaf636aa817d5121fac1e85963ce7585894cf563",
+            "03_result.png": "0e793b5fdd913c806b5cd88e2c70b27a94149c342e33050ed9e01759f98a547c",
+            "04_reward.png": "2ef9c942ce874d2b3c2a6020f8e17618054c5b1994f972cdf7fc85f3e69871b4",
+            "05_table_after.png": "0282688bad4d34f7b3f438b9563db35eda973b9e49063736bc08776d69ee556c"
+          },
+          "outcome": "pass",
+          "log_sha256": "ee70128de7dbe12f81ec23cf9ed2294954e52998d3fcba3a279d074ffda3d64f",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": true,
+          "attempts": [
+            {
+              "contacts": 1,
+              "humans": [
+                {
+                  "alive": true,
+                  "hp": 194.5,
+                  "role": "knight"
+                },
+                {
+                  "alive": true,
+                  "hp": 60.48,
+                  "role": "ranger"
+                }
+              ],
+              "intercepts": 0,
+              "launches": 1,
+              "lunge_damage": 9.0,
+              "lunge_hits": 1,
+              "seconds": 7.19999999999998,
+              "warnings": 1,
+              "won": true
+            }
+          ],
+          "pre_choice_sha256": "3593e7e7e4217095eec17871e9c51841126474b45e320ab3394b775db4315bca",
+          "mounted_hp": {
+            "knight": 194.5,
+            "ranger": 112.5
+          }
+        },
+        {
+          "checks": 1,
+          "policy": "baseline",
+          "role": "knight",
+          "seed": 5,
+          "selected": [
+            "borrowed_boots",
+            "ash_rest",
+            "graveyard_ambush",
+            "whispering_well"
+          ],
+          "native_capture_sha256": {},
+          "outcome": "none",
+          "log_sha256": "75307c6ed123f165f52a0d0379ba13d1dc8de6366d1bbf91b7cab7586a14b046",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false
+        },
+        {
+          "checks": 1,
+          "policy": "baseline",
+          "role": "ranger",
+          "seed": 1,
+          "selected": [
+            "moon_seal",
+            "ash_rest",
+            "grave_crossfire",
+            "debtor_bones"
+          ],
+          "native_capture_sha256": {},
+          "outcome": "none",
+          "log_sha256": "eb4057c6412c816f437a1423c4776e8a2b545cad8dfe9d205ee18675e60f3151",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false
+        },
+        {
+          "checks": 1,
+          "policy": "recruit",
+          "role": "ranger",
+          "seed": 2,
+          "selected": [
+            "lost_purse",
+            "bone_shepherd",
+            "candle_seller",
+            "ash_rest"
+          ],
+          "native_capture_sha256": {},
+          "outcome": "none",
+          "log_sha256": "32d83cacaaeccd189f52c99886db4c3af8362553648b574af30b217eb69abf8a",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false
+        },
+        {
+          "checks": 25,
+          "formation": 1,
+          "last_deal_used": false,
+          "offered": [
+            "cursed_kennels",
+            "whispering_well"
+          ],
+          "policy": "baseline",
+          "post_hp": {
+            "ranger": 114.33
+          },
+          "resume_reward": true,
+          "resume_table": true,
+          "role": "ranger",
+          "seed": 3,
+          "selected": [
+            "debtor_bones",
+            "grave_crossfire",
+            "candle_seller",
+            "cursed_kennels"
+          ],
+          "slot": 4,
+          "native_capture_sha256": {
+            "01_table.png": "5b57167932607520443eb95dc7a9ee6717ec9f05a7def10e0c83d73cf89e9f90",
+            "02_battle.png": "c3778a11a555dee6f9d64f09e2b791a0df1a67328572c77de3fb2457e5d470a0",
+            "03_result.png": "f5d857267ff8407a80c284ef985a453725f81155830047b33f77890f65673a6c",
+            "04_reward.png": "75c2672106c045235a5c26abb929f9f4686e888b4ce54cab22d2d59929a8231b",
+            "05_table_after.png": "fec0ea681389329cc1f2f0b57c16b625aa13ddb4e6b6fc2695019b8a640e5acd"
+          },
+          "outcome": "pass",
+          "log_sha256": "ac22c4035d3e57d33adae9293887357034088657956d5594a1d3a0a0a49a2ce4",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false,
+          "attempts": [
+            {
+              "contacts": 1,
+              "humans": [
+                {
+                  "alive": true,
+                  "hp": 81.33,
+                  "role": "ranger"
+                }
+              ],
+              "intercepts": 0,
+              "launches": 1,
+              "lunge_damage": 8.0,
+              "lunge_hits": 1,
+              "seconds": 6.18333333333332,
+              "warnings": 1,
+              "won": true
+            }
+          ],
+          "pre_choice_sha256": "64c791b6fd43b0b3cb8e6e2583437f05bf5d22172fcbdc862e2177bba084455a",
+          "mounted_hp": {
+            "ranger": 113.33
+          }
+        },
+        {
+          "checks": 25,
+          "formation": 1,
+          "last_deal_used": false,
+          "offered": [
+            "cursed_kennels",
+            "graveyard_ambush"
+          ],
+          "policy": "recruit",
+          "post_hp": {
+            "ranger": 165.0
+          },
+          "resume_reward": true,
+          "resume_table": true,
+          "role": "ranger",
+          "seed": 4,
+          "selected": [
+            "ash_rest",
+            "debtor_bones",
+            "cursed_kennels"
+          ],
+          "slot": 3,
+          "native_capture_sha256": {
+            "01_table.png": "e35975e0035c814fd721c749f8755a4d6733ca64e3238c6e7a06d17188ce4867",
+            "02_battle.png": "76a9f7231b03575602916f22e6680141b412edb7527c6a7ad48c4865d2ea119c",
+            "03_result.png": "bd54c640de101d1438e4cb7532eb2dbcb85704234e2da993216d6916c0c81a08",
+            "04_reward.png": "bcaf35dd1cd3618c655b7c16a6f3371cc489d977b56d497a436d77db69cd302b",
+            "05_table_after.png": "7d5583aa56d5510b44952c0d19f08fdb74315ce0a3ee924154657b85f437fe9d"
+          },
+          "outcome": "pass",
+          "log_sha256": "e1ef4d1063b7b6c0796fdb50c19a836c7afc3857732c45d2f8f703d186335578",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": true,
+          "attempts": [
+            {
+              "contacts": 1,
+              "humans": [
+                {
+                  "alive": true,
+                  "hp": 133.0,
+                  "role": "ranger"
+                }
+              ],
+              "intercepts": 0,
+              "launches": 1,
+              "lunge_damage": 8.0,
+              "lunge_hits": 1,
+              "seconds": 6.56666666666665,
+              "warnings": 1,
+              "won": true
+            }
+          ],
+          "pre_choice_sha256": "8febc930e18aba43dbd3a36164053a97b1015250ea66c71508e8e39e1118fa18",
+          "mounted_hp": {
+            "ranger": 165.0
+          }
+        },
+        {
+          "checks": 1,
+          "policy": "baseline",
+          "role": "ranger",
+          "seed": 5,
+          "selected": [
+            "borrowed_boots",
+            "ash_rest",
+            "graveyard_ambush",
+            "moon_seal"
+          ],
+          "native_capture_sha256": {},
+          "outcome": "none",
+          "log_sha256": "337eda004eab64a60232c7510876073f2e27e00903f5e06d0d858322dde2f54c",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false
+        },
+        {
+          "checks": 1,
+          "policy": "baseline",
+          "role": "mage",
+          "seed": 1,
+          "selected": [
+            "moon_seal",
+            "ash_rest",
+            "grave_crossfire",
+            "whispering_well"
+          ],
+          "native_capture_sha256": {},
+          "outcome": "none",
+          "log_sha256": "95776b3b23f62cf0dbe07cc8501666bcbccc95c85e702952bc731fcf2a078b39",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false
+        },
+        {
+          "checks": 25,
+          "formation": 1,
+          "last_deal_used": false,
+          "offered": [
+            "ash_rest",
+            "cursed_kennels"
+          ],
+          "policy": "recruit",
+          "post_hp": {
+            "mage": 99.0
+          },
+          "resume_reward": true,
+          "resume_table": true,
+          "role": "mage",
+          "seed": 2,
+          "selected": [
+            "lost_purse",
+            "bone_shepherd",
+            "cursed_kennels"
+          ],
+          "slot": 3,
+          "native_capture_sha256": {
+            "01_table.png": "7bdb95e54b32c71ac1eb5fe68621565f81cd385a02dc275ab39d94eeffedb0d1",
+            "02_battle.png": "596b02ed00289af1cc7fab639045b09e8523ccb264745cc42fe32bbb3ac3a164",
+            "03_result.png": "9f11f2195fbac270c0bbed4fdacae1b9eb61b263b9b29af1794653493c46723e",
+            "04_reward.png": "4cc700109e56288d5ba9b561b72c4f5a4b0edcf8f7f4870ffa9b30411578f1be",
+            "05_table_after.png": "07bbd69c5d85531a49b8a429560205e4a9353752491731fe18ee80c6342d8fe9"
+          },
+          "outcome": "pass",
+          "log_sha256": "10a29d08c207637c8b475d373bb5bfc679adfdeff17e3ab9899ac566862c7478",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": true,
+          "attempts": [
+            {
+              "contacts": 1,
+              "humans": [
+                {
+                  "alive": true,
+                  "hp": 75.0,
+                  "role": "mage"
+                }
+              ],
+              "intercepts": 0,
+              "launches": 1,
+              "lunge_damage": 8.0,
+              "lunge_hits": 1,
+              "seconds": 5.76666666666665,
+              "warnings": 1,
+              "won": true
+            }
+          ],
+          "pre_choice_sha256": "5624ee1b6a0dbcbb8d73ef449663a929be7fee639f75be35f3a0ebe5a77dbafb",
+          "mounted_hp": {
+            "mage": 99.0
+          }
+        },
+        {
+          "checks": 1,
+          "policy": "baseline",
+          "role": "mage",
+          "seed": 3,
+          "selected": [
+            "debtor_bones",
+            "grave_crossfire",
+            "candle_seller",
+            "borrowed_boots"
+          ],
+          "native_capture_sha256": {},
+          "outcome": "none",
+          "log_sha256": "d0a465b20d1c17c766adfd4c7393ea105bff7cb37b2b41d6ca1d782522d8f2e2",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false
+        },
+        {
+          "checks": 26,
+          "formation": 1,
+          "last_deal_used": false,
+          "offered": [
+            "cursed_kennels",
+            "graveyard_ambush"
+          ],
+          "policy": "recruit",
+          "post_hp": {
+            "mage": 89.5,
+            "ranger": 112.5
+          },
+          "resume_reward": true,
+          "resume_table": true,
+          "role": "mage",
+          "seed": 4,
+          "selected": [
+            "ash_rest",
+            "debtor_bones",
+            "cursed_kennels"
+          ],
+          "slot": 3,
+          "native_capture_sha256": {
+            "01_table.png": "4e3efa8edd1caa6d5c4eb22a328a677c407a5d61118b5b009bc6dda85e5a23de",
+            "02_battle.png": "1ef1657e34ed811bef1b27ab9dccdb048be4935960dbca934d23504fe57e9f43",
+            "03_result.png": "33cecd22ccf2e91bada90d43fb0dda6257f193866129b689bfcb62227f912aa8",
+            "04_reward.png": "4fba76129d7b8ed659705317e1bee1dd7ef8d5aeaaa5136c1634156a95318851",
+            "05_table_after.png": "07977706ff216c2490db8df2c2fdf1becc1f4099150fff9ea4ecac5df75e9747"
+          },
+          "outcome": "pass",
+          "log_sha256": "7916e641cf2bb04fddc6083b48deca574e3f45cd1373768b7ca89652b7e11fa4",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false,
+          "attempts": [
+            {
+              "contacts": 1,
+              "humans": [
+                {
+                  "alive": true,
+                  "hp": 89.5,
+                  "role": "mage"
+                },
+                {
+                  "alive": true,
+                  "hp": 87.48,
+                  "role": "ranger"
+                }
+              ],
+              "intercepts": 0,
+              "launches": 1,
+              "lunge_damage": 9.0,
+              "lunge_hits": 1,
+              "seconds": 6.59999999999998,
+              "warnings": 2,
+              "won": true
+            }
+          ],
+          "pre_choice_sha256": "75fe8ce937d976f7aae70b4fe66247e3dbd61d4182bc00923c286e5fdfdb39c0",
+          "mounted_hp": {
+            "mage": 89.5,
+            "ranger": 112.5
+          }
+        },
+        {
+          "checks": 1,
+          "policy": "baseline",
+          "role": "mage",
+          "seed": 5,
+          "selected": [
+            "borrowed_boots",
+            "ash_rest",
+            "graveyard_ambush",
+            "whispering_well"
+          ],
+          "native_capture_sha256": {},
+          "outcome": "none",
+          "log_sha256": "fea7772c841f73a713399b661114dad7c764ce531013e1397659abb9c9d08d75",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false
+        }
+      ]
+    },
+    "legacy_headless": {
+      "mode": "headless",
+      "candidate": false,
+      "coverage": true,
+      "engine_exit_clean": false,
+      "actual_routes": 15,
+      "target_wins": 6,
+      "not_offered": 9,
+      "checks": 133,
+      "native_presses": 0,
+      "rows": [
+        {
+          "checks": 1,
+          "policy": "baseline",
+          "role": "knight",
+          "seed": 1,
+          "selected": [
+            "moon_seal",
+            "ash_rest",
+            "grave_crossfire",
+            "rattling_bridge"
+          ],
+          "outcome": "none",
+          "log_sha256": "20f2f67f28493a9bcac8bd9e32dffee9310571b1f29e633452347467d14ebea6",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false
+        },
+        {
+          "checks": 21,
+          "formation": 0,
+          "last_deal_used": false,
+          "offered": [
+            "cursed_kennels",
+            "whispering_well"
+          ],
+          "policy": "recruit",
+          "post_hp": {
+            "knight": 217.0,
+            "ranger": 134.73
+          },
+          "resume_reward": true,
+          "resume_table": true,
+          "role": "knight",
+          "seed": 2,
+          "selected": [
+            "lost_purse",
+            "bone_shepherd",
+            "ash_rest",
+            "cursed_kennels"
+          ],
+          "slot": 4,
+          "outcome": "pass",
+          "log_sha256": "f2047999abeebdba772eafeeb1b39e32a43cd4354862e8b485a4a6ca2c9edc92",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false,
+          "attempts": [
+            {
+              "contacts": 2,
+              "humans": [
+                {
+                  "alive": true,
+                  "hp": 217.0,
+                  "role": "knight"
+                },
+                {
+                  "alive": true,
+                  "hp": 100.98,
+                  "role": "ranger"
+                }
+              ],
+              "intercepts": 1,
+              "launches": 2,
+              "lunge_damage": 18.0,
+              "lunge_hits": 2,
+              "seconds": 7.08333333333331,
+              "warnings": 2,
+              "won": true
+            }
+          ],
+          "pre_choice_sha256": "7f5cf6b6c683568298a249f09b83650adb40e151a0664eb57925e23bdf08de94",
+          "mounted_hp": {
+            "knight": 217.0,
+            "ranger": 135.0
+          }
+        },
+        {
+          "checks": 1,
+          "policy": "baseline",
+          "role": "knight",
+          "seed": 3,
+          "selected": [
+            "debtor_bones",
+            "grave_crossfire",
+            "ash_rest",
+            "whispering_well"
+          ],
+          "outcome": "none",
+          "log_sha256": "3694eec829492ccdf8d1aa729c1b457692eb1c8daf48be7013992ca681f06297",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false
+        },
+        {
+          "checks": 21,
+          "formation": 1,
+          "last_deal_used": false,
+          "offered": [
+            "cursed_kennels",
+            "graveyard_ambush"
+          ],
+          "policy": "recruit",
+          "post_hp": {
+            "knight": 194.5,
+            "ranger": 88.605
+          },
+          "resume_reward": true,
+          "resume_table": true,
+          "role": "knight",
+          "seed": 4,
+          "selected": [
+            "ash_rest",
+            "debtor_bones",
+            "cursed_kennels"
+          ],
+          "slot": 3,
+          "outcome": "pass",
+          "log_sha256": "4c90d7fd9703a25d36358036416b7f3e8b72910d89d079b644a71aca12f47ef0",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false,
+          "attempts": [
+            {
+              "contacts": 1,
+              "humans": [
+                {
+                  "alive": true,
+                  "hp": 194.5,
+                  "role": "knight"
+                },
+                {
+                  "alive": true,
+                  "hp": 60.48,
+                  "role": "ranger"
+                }
+              ],
+              "intercepts": 0,
+              "launches": 1,
+              "lunge_damage": 9.0,
+              "lunge_hits": 1,
+              "seconds": 7.19999999999998,
+              "warnings": 1,
+              "won": true
+            }
+          ],
+          "pre_choice_sha256": "3593e7e7e4217095eec17871e9c51841126474b45e320ab3394b775db4315bca",
+          "mounted_hp": {
+            "knight": 194.5,
+            "ranger": 112.5
+          }
+        },
+        {
+          "checks": 1,
+          "policy": "baseline",
+          "role": "knight",
+          "seed": 5,
+          "selected": [
+            "borrowed_boots",
+            "ash_rest",
+            "graveyard_ambush",
+            "whispering_well"
+          ],
+          "outcome": "none",
+          "log_sha256": "5c7e0442d15a8aeea16708ba56243d96259fb4777a02637a2f07951752afabb5",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": true
+        },
+        {
+          "checks": 1,
+          "policy": "baseline",
+          "role": "ranger",
+          "seed": 1,
+          "selected": [
+            "moon_seal",
+            "ash_rest",
+            "grave_crossfire",
+            "banner_seamstress"
+          ],
+          "outcome": "none",
+          "log_sha256": "c8950a68d4e5eacb9833e93dbe942c54c503042dca73dfd3ce50530f159a6e41",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": true
+        },
+        {
+          "checks": 20,
+          "formation": 0,
+          "last_deal_used": false,
+          "offered": [
+            "cursed_kennels",
+            "whispering_well"
+          ],
+          "policy": "recruit",
+          "post_hp": {
+            "ranger": 165.0
+          },
+          "resume_reward": true,
+          "resume_table": true,
+          "role": "ranger",
+          "seed": 2,
+          "selected": [
+            "lost_purse",
+            "bone_shepherd",
+            "ash_rest",
+            "cursed_kennels"
+          ],
+          "slot": 4,
+          "outcome": "pass",
+          "log_sha256": "90441fdc19e8a771544f355250cd6256e308b7d8df7de07b19529dfc26f1af99",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false,
+          "attempts": [
+            {
+              "contacts": 1,
+              "humans": [
+                {
+                  "alive": true,
+                  "hp": 133.0,
+                  "role": "ranger"
+                }
+              ],
+              "intercepts": 0,
+              "launches": 1,
+              "lunge_damage": 8.0,
+              "lunge_hits": 1,
+              "seconds": 5.88333333333332,
+              "warnings": 1,
+              "won": true
+            }
+          ],
+          "pre_choice_sha256": "47cc26cc948a64225de09416e5c6a5827f43156523bc0c33e1018ad6915e8f13",
+          "mounted_hp": {
+            "ranger": 165.0
+          }
+        },
+        {
+          "checks": 1,
+          "policy": "baseline",
+          "role": "ranger",
+          "seed": 3,
+          "selected": [
+            "debtor_bones",
+            "grave_crossfire",
+            "candle_seller",
+            "whispering_well"
+          ],
+          "outcome": "none",
+          "log_sha256": "33651ff20c7eae92fb8d35c479209b11f014cf66d36f30b1c8a19df932aab6fd",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false
+        },
+        {
+          "checks": 20,
+          "formation": 1,
+          "last_deal_used": false,
+          "offered": [
+            "cursed_kennels",
+            "graveyard_ambush"
+          ],
+          "policy": "recruit",
+          "post_hp": {
+            "ranger": 132.0
+          },
+          "resume_reward": true,
+          "resume_table": true,
+          "role": "ranger",
+          "seed": 4,
+          "selected": [
+            "ash_rest",
+            "debtor_bones",
+            "cursed_kennels"
+          ],
+          "slot": 3,
+          "outcome": "pass",
+          "log_sha256": "abcd4a3a38d1e4b46b611d9b9134ef2153592cea86602e5a02cdc0d2eb1e5ea8",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": true,
+          "attempts": [
+            {
+              "contacts": 1,
+              "humans": [
+                {
+                  "alive": true,
+                  "hp": 133.0,
+                  "role": "ranger"
+                }
+              ],
+              "intercepts": 0,
+              "launches": 1,
+              "lunge_damage": 8.0,
+              "lunge_hits": 1,
+              "seconds": 6.56666666666665,
+              "warnings": 1,
+              "won": true
+            }
+          ],
+          "pre_choice_sha256": "8febc930e18aba43dbd3a36164053a97b1015250ea66c71508e8e39e1118fa18",
+          "mounted_hp": {
+            "ranger": 165.0
+          }
+        },
+        {
+          "checks": 1,
+          "policy": "baseline",
+          "role": "ranger",
+          "seed": 5,
+          "selected": [
+            "borrowed_boots",
+            "ash_rest",
+            "graveyard_ambush",
+            "moon_seal"
+          ],
+          "outcome": "none",
+          "log_sha256": "0cafabed7c5030b52653b4aab32aaaff25af12a41788b41a51edf8055fa74b4e",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false
+        },
+        {
+          "checks": 1,
+          "policy": "baseline",
+          "role": "mage",
+          "seed": 1,
+          "selected": [
+            "moon_seal",
+            "ash_rest",
+            "grave_crossfire",
+            "rattling_bridge"
+          ],
+          "outcome": "none",
+          "log_sha256": "f0e0d12da50f4e47178480fc9da2eef6eec015461d01a4a156e0498961c9f223",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false
+        },
+        {
+          "checks": 1,
+          "policy": "recruit",
+          "role": "mage",
+          "seed": 2,
+          "selected": [
+            "lost_purse",
+            "bone_shepherd",
+            "candle_seller",
+            "ash_rest"
+          ],
+          "outcome": "none",
+          "log_sha256": "93d0aa542e6cda3350a005bfab73c61abd7d01be1c3b68f849102596b2ba14fd",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false
+        },
+        {
+          "checks": 1,
+          "policy": "baseline",
+          "role": "mage",
+          "seed": 3,
+          "selected": [
+            "debtor_bones",
+            "grave_crossfire",
+            "ash_rest",
+            "borrowed_boots"
+          ],
+          "outcome": "none",
+          "log_sha256": "b14063529ebbf449ce177cd90479adc787235103f8d134ad52eab0ed12034ce2",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false
+        },
+        {
+          "checks": 21,
+          "formation": 1,
+          "last_deal_used": false,
+          "offered": [
+            "cursed_kennels",
+            "graveyard_ambush"
+          ],
+          "policy": "recruit",
+          "post_hp": {
+            "mage": 89.5,
+            "ranger": 112.5
+          },
+          "resume_reward": true,
+          "resume_table": true,
+          "role": "mage",
+          "seed": 4,
+          "selected": [
+            "ash_rest",
+            "debtor_bones",
+            "cursed_kennels"
+          ],
+          "slot": 3,
+          "outcome": "pass",
+          "log_sha256": "2e79d77c91257a66f39557f54b9d2093369e34d6c65c1d4c432bb15f561ba6cc",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false,
+          "attempts": [
+            {
+              "contacts": 1,
+              "humans": [
+                {
+                  "alive": true,
+                  "hp": 89.5,
+                  "role": "mage"
+                },
+                {
+                  "alive": true,
+                  "hp": 87.48,
+                  "role": "ranger"
+                }
+              ],
+              "intercepts": 0,
+              "launches": 1,
+              "lunge_damage": 9.0,
+              "lunge_hits": 1,
+              "seconds": 6.59999999999998,
+              "warnings": 2,
+              "won": true
+            }
+          ],
+          "pre_choice_sha256": "75fe8ce937d976f7aae70b4fe66247e3dbd61d4182bc00923c286e5fdfdb39c0",
+          "mounted_hp": {
+            "mage": 89.5,
+            "ranger": 112.5
+          }
+        },
+        {
+          "checks": 21,
+          "formation": 0,
+          "last_deal_used": false,
+          "offered": [
+            "lost_purse",
+            "cursed_kennels"
+          ],
+          "policy": "baseline",
+          "post_hp": {
+            "mage": 71.5,
+            "ranger": 59.985
+          },
+          "resume_reward": true,
+          "resume_table": true,
+          "role": "mage",
+          "seed": 5,
+          "selected": [
+            "borrowed_boots",
+            "ash_rest",
+            "graveyard_ambush",
+            "cursed_kennels"
+          ],
+          "slot": 4,
+          "outcome": "pass",
+          "log_sha256": "14d85549f95e11697ec85a6f49217f965f63e264d84b46522561a7c9d1688836",
+          "teardown_objectdb_warning": true,
+          "teardown_resource_warning": false,
+          "attempts": [
+            {
+              "contacts": 2,
+              "humans": [
+                {
+                  "alive": true,
+                  "hp": 71.5,
+                  "role": "mage"
+                },
+                {
+                  "alive": true,
+                  "hp": 23.235,
+                  "role": "ranger"
+                }
+              ],
+              "intercepts": 1,
+              "launches": 2,
+              "lunge_damage": 18.0,
+              "lunge_hits": 2,
+              "seconds": 5.39999999999999,
+              "warnings": 2,
+              "won": true
+            }
+          ],
+          "pre_choice_sha256": "163a5cc25a67e163bb1de56950f03083fc2e3fa693db04542ff2d319eecbe5ef",
+          "mounted_hp": {
+            "mage": 71.5,
+            "ranger": 50.235
+          }
+        }
+      ]
+    },
+    "confirmed_native_failure": "minimum six genuine target victories (five observed), formation 0 absent; all 15 also have exit leak warnings"
+  },
+  "warm_before_audio_backport": {
+    "mode": "headless",
+    "candidate": true,
+    "coverage": true,
+    "engine_exit_clean": false,
+    "actual_routes": 30,
+    "target_wins": 12,
+    "not_offered": 18,
+    "checks": 267,
+    "native_presses": 0,
+    "rows": [
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "knight",
+        "seed": 1,
+        "selected": [
+          "moon_seal",
+          "ash_rest",
+          "grave_crossfire",
+          "whispering_well"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 457405,
+        "outcome": "none",
+        "log_sha256": "a414c667f105ea6615ae1a1c6325998f0a435e5ddc502053734e24b30eb98d13",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "recruit",
+        "role": "knight",
+        "seed": 2,
+        "selected": [
+          "lost_purse",
+          "bone_shepherd",
+          "candle_seller",
+          "ash_rest"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 438418,
+        "outcome": "none",
+        "log_sha256": "8871d1f00d02833d7732428c3b59f2009f183d1628b3360ad9d7615657459502",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "knight",
+        "seed": 3,
+        "selected": [
+          "debtor_bones",
+          "grave_crossfire",
+          "candle_seller",
+          "borrowed_boots"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 472181,
+        "outcome": "none",
+        "log_sha256": "c291d63f9ec49f0188b3fe938627b463c9d7fb5776f939569ce64cf593d2ac08",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 21,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "graveyard_ambush"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "knight": 194.5,
+          "ranger": 88.605
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "knight",
+        "seed": 4,
+        "selected": [
+          "ash_rest",
+          "debtor_bones",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "native_presses": 0,
+        "warm_transitions": 14,
+        "max_prepare_us": 584964,
+        "outcome": "pass",
+        "log_sha256": "2d5b8904127a86b7123f99359239522c288ed37f2170d287bccfbe02b1d4ba9b",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 194.5,
+                "role": "knight"
+              },
+              {
+                "alive": true,
+                "hp": 60.48,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 9.0,
+            "lunge_hits": 1,
+            "seconds": 7.19999999999998,
+            "warnings": 1,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "3593e7e7e4217095eec17871e9c51841126474b45e320ab3394b775db4315bca",
+        "mounted_hp": {
+          "knight": 194.5,
+          "ranger": 112.5
+        }
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "knight",
+        "seed": 5,
+        "selected": [
+          "borrowed_boots",
+          "ash_rest",
+          "graveyard_ambush",
+          "whispering_well"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 504680,
+        "outcome": "none",
+        "log_sha256": "4f18474c81c9940168194cfb6de6c3b638cc584f7b4cff5c402cdda9d988e378",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "ranger",
+        "seed": 1,
+        "selected": [
+          "moon_seal",
+          "ash_rest",
+          "grave_crossfire",
+          "debtor_bones"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 450360,
+        "outcome": "none",
+        "log_sha256": "481de87d04183324b1f640fe349f4262024975fe2f4f68e3e943656ee686bcd2",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "recruit",
+        "role": "ranger",
+        "seed": 2,
+        "selected": [
+          "lost_purse",
+          "bone_shepherd",
+          "candle_seller",
+          "ash_rest"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 516774,
+        "outcome": "none",
+        "log_sha256": "19934facedc33858c44725cd03a4ca0dd043598e48f92a5c65a27eb7a19a475a",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 20,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "whispering_well"
+        ],
+        "policy": "baseline",
+        "post_hp": {
+          "ranger": 114.33
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "ranger",
+        "seed": 3,
+        "selected": [
+          "debtor_bones",
+          "grave_crossfire",
+          "candle_seller",
+          "cursed_kennels"
+        ],
+        "slot": 4,
+        "native_presses": 0,
+        "warm_transitions": 17,
+        "max_prepare_us": 493659,
+        "outcome": "pass",
+        "log_sha256": "5f6fc34327c11b69cc045f3b545d966cb18f912963caaf71df42fa716ce402f6",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 81.33,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 8.0,
+            "lunge_hits": 1,
+            "seconds": 6.18333333333332,
+            "warnings": 1,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "64c791b6fd43b0b3cb8e6e2583437f05bf5d22172fcbdc862e2177bba084455a",
+        "mounted_hp": {
+          "ranger": 113.33
+        }
+      },
+      {
+        "checks": 20,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "graveyard_ambush"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "ranger": 165.0
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "ranger",
+        "seed": 4,
+        "selected": [
+          "ash_rest",
+          "debtor_bones",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "native_presses": 0,
+        "warm_transitions": 14,
+        "max_prepare_us": 664753,
+        "outcome": "pass",
+        "log_sha256": "09f4482341b8259aae24abf5167a7247a3b4b12acd0297a8068f9bb2a7c5eb9e",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 133.0,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 8.0,
+            "lunge_hits": 1,
+            "seconds": 6.56666666666665,
+            "warnings": 1,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "8febc930e18aba43dbd3a36164053a97b1015250ea66c71508e8e39e1118fa18",
+        "mounted_hp": {
+          "ranger": 165.0
+        }
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "ranger",
+        "seed": 5,
+        "selected": [
+          "borrowed_boots",
+          "ash_rest",
+          "graveyard_ambush",
+          "moon_seal"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 447551,
+        "outcome": "none",
+        "log_sha256": "c9f9b03898f9402ba4a87b6365f1fe891445937e98f6029fcadbbc612034f31a",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "mage",
+        "seed": 1,
+        "selected": [
+          "moon_seal",
+          "ash_rest",
+          "grave_crossfire",
+          "whispering_well"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 449334,
+        "outcome": "none",
+        "log_sha256": "aa846a12bef2fe060f8a8c932a4e94aee4c7b87a61c4362a8307d2807dd2dbc7",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 20,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "ash_rest",
+          "cursed_kennels"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "mage": 99.0
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "mage",
+        "seed": 2,
+        "selected": [
+          "lost_purse",
+          "bone_shepherd",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "native_presses": 0,
+        "warm_transitions": 15,
+        "max_prepare_us": 466271,
+        "outcome": "pass",
+        "log_sha256": "274e2f9c475cc7b88a77e86090c066e1d3155811f1a506d8d93f0f462d7d8779",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 75.0,
+                "role": "mage"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 8.0,
+            "lunge_hits": 1,
+            "seconds": 5.76666666666665,
+            "warnings": 1,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "5624ee1b6a0dbcbb8d73ef449663a929be7fee639f75be35f3a0ebe5a77dbafb",
+        "mounted_hp": {
+          "mage": 99.0
+        }
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "mage",
+        "seed": 3,
+        "selected": [
+          "debtor_bones",
+          "grave_crossfire",
+          "candle_seller",
+          "borrowed_boots"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 359021,
+        "outcome": "none",
+        "log_sha256": "2e3f9d2e334a3dbea7e87b82422d1804346f5047854ba2af165c2f55e0e1a5d6",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 21,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "graveyard_ambush"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "mage": 89.5,
+          "ranger": 112.5
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "mage",
+        "seed": 4,
+        "selected": [
+          "ash_rest",
+          "debtor_bones",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "native_presses": 0,
+        "warm_transitions": 14,
+        "max_prepare_us": 570287,
+        "outcome": "pass",
+        "log_sha256": "7c0eb7a52960bdc1b4196ac1659bc1a4bc4770ed1852ff9c62d80047aebbad6e",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 89.5,
+                "role": "mage"
+              },
+              {
+                "alive": true,
+                "hp": 87.48,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 9.0,
+            "lunge_hits": 1,
+            "seconds": 6.59999999999998,
+            "warnings": 2,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "75fe8ce937d976f7aae70b4fe66247e3dbd61d4182bc00923c286e5fdfdb39c0",
+        "mounted_hp": {
+          "mage": 89.5,
+          "ranger": 112.5
+        }
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "mage",
+        "seed": 5,
+        "selected": [
+          "borrowed_boots",
+          "ash_rest",
+          "graveyard_ambush",
+          "whispering_well"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 433091,
+        "outcome": "none",
+        "log_sha256": "e082c79721510fa68552b0d212c797dfa84ffe72b7a7521c6b504afb8bfcdacb",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "recruit",
+        "role": "knight",
+        "seed": 6,
+        "selected": [
+          "lost_purse",
+          "graveyard_ambush",
+          "ash_rest",
+          "rattling_bridge"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 421661,
+        "outcome": "none",
+        "log_sha256": "6a7ac1ba0dd79c56941e88c49e4f6e06203d2cd597597c135403ac559ed24868",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 21,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "whispering_well",
+          "cursed_kennels"
+        ],
+        "policy": "baseline",
+        "post_hp": {
+          "knight": 235.0,
+          "ranger": 46.35
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "knight",
+        "seed": 7,
+        "selected": [
+          "banner_seamstress",
+          "ash_rest",
+          "graveyard_ambush",
+          "cursed_kennels"
+        ],
+        "slot": 4,
+        "native_presses": 0,
+        "warm_transitions": 17,
+        "max_prepare_us": 366186,
+        "outcome": "pass",
+        "log_sha256": "ade8b8bb26e5d61b3135e5bdba0aa5ea9dca8ef937b1071e39384ca1ea782ae6",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 235.0,
+                "role": "knight"
+              },
+              {
+                "alive": true,
+                "hp": 8.10000000000002,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 9.0,
+            "lunge_hits": 1,
+            "seconds": 7.34999999999998,
+            "warnings": 1,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "097781c83c085e1004b702b5867416536b2970e11e7ef3de842583a7389deee6",
+        "mounted_hp": {
+          "knight": 235.0,
+          "ranger": 69.12
+        }
+      },
+      {
+        "checks": 1,
+        "policy": "recruit",
+        "role": "knight",
+        "seed": 8,
+        "selected": [
+          "whispering_well",
+          "graveyard_ambush",
+          "ash_rest",
+          "debtor_bones"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 361294,
+        "outcome": "none",
+        "log_sha256": "8fe4a8fb9f6f69dc9fb7661b1944ad34082f2fef17e02d62d1d66e647ef30e15",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "knight",
+        "seed": 9,
+        "selected": [
+          "borrowed_boots",
+          "bone_swarm",
+          "ash_rest",
+          "lost_purse"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 375598,
+        "outcome": "none",
+        "log_sha256": "4934024e670e56ae692735b6bf8bb5bdd62aa61f209ef3f4a7f755fcd78ee61a",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 22,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "cursed_armory"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "knight": 160.0,
+          "mage": 96.0,
+          "ranger": 91.53
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "knight",
+        "seed": 10,
+        "selected": [
+          "whispering_well",
+          "ash_rest",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "native_presses": 0,
+        "warm_transitions": 14,
+        "max_prepare_us": 388314,
+        "outcome": "pass",
+        "log_sha256": "21cc438600c2f803b2c57825c1cb8141e9defcc0382dd2ee85d94800b0f2d74b",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 160.0,
+                "role": "knight"
+              },
+              {
+                "alive": true,
+                "hp": 96.0,
+                "role": "mage"
+              },
+              {
+                "alive": true,
+                "hp": 64.53,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 11.5,
+            "lunge_hits": 1,
+            "seconds": 6.53333333333332,
+            "warnings": 2,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "b2723269b58bf6b49611275a141112c888c3d425320895b1c0be26cbc73a2146",
+        "mounted_hp": {
+          "knight": 160.0,
+          "mage": 96.0,
+          "ranger": 108.0
+        }
+      },
+      {
+        "checks": 1,
+        "policy": "recruit",
+        "role": "ranger",
+        "seed": 6,
+        "selected": [
+          "lost_purse",
+          "graveyard_ambush",
+          "ash_rest",
+          "candle_seller"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 375507,
+        "outcome": "none",
+        "log_sha256": "46178d6ef2c641f2c1ffe28d2ce61383fb50d8558e9d65a9b81a05fa399ac199",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "ranger",
+        "seed": 7,
+        "selected": [
+          "banner_seamstress",
+          "ash_rest",
+          "graveyard_ambush",
+          "whispering_well"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 395315,
+        "outcome": "none",
+        "log_sha256": "063f054ca57619846a4369b7d552a8007769cbb427b51508c24c15247d2c47ea",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 21,
+        "formation": 0,
+        "last_deal_used": false,
+        "offered": [
+          "candle_seller",
+          "cursed_kennels"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "mage": 37.305,
+          "ranger": 100.5
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "ranger",
+        "seed": 8,
+        "selected": [
+          "whispering_well",
+          "graveyard_ambush",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "native_presses": 0,
+        "warm_transitions": 15,
+        "max_prepare_us": 442215,
+        "outcome": "pass",
+        "log_sha256": "32eceadab7a54f62c6fcd83247e982007a3986c5e415810b7201db548164d5ba",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 100.5,
+                "role": "ranger"
+              },
+              {
+                "alive": true,
+                "hp": 7.305,
+                "role": "mage"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 9.0,
+            "lunge_hits": 1,
+            "seconds": 5.78333333333332,
+            "warnings": 2,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "f3553b5c9e11c1f400f7e6781a05cfa93cb9562c814d875b6f557b20a16190ae",
+        "mounted_hp": {
+          "mage": 41.325,
+          "ranger": 100.5
+        }
+      },
+      {
+        "checks": 20,
+        "formation": 0,
+        "last_deal_used": false,
+        "offered": [
+          "ash_rest",
+          "cursed_kennels"
+        ],
+        "policy": "baseline",
+        "post_hp": {
+          "ranger": 209.8
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "ranger",
+        "seed": 9,
+        "selected": [
+          "borrowed_boots",
+          "bone_swarm",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "native_presses": 0,
+        "warm_transitions": 15,
+        "max_prepare_us": 531035,
+        "outcome": "pass",
+        "log_sha256": "bc65e2983a3e693c3a419bc78f8d2561d3ceecfc0e2c501cff7a7009a4af337b",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 155.9,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 8.0,
+            "lunge_hits": 1,
+            "seconds": 9.48333333333338,
+            "warnings": 1,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "4fd9b4abb49eef44f40e9531f7132ad82bed952046c55543a3d7ff4969d4756b",
+        "mounted_hp": {
+          "ranger": 195.9
+        }
+      },
+      {
+        "checks": 21,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "cursed_armory"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "mage": 120.0,
+          "ranger": 100.5
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "ranger",
+        "seed": 10,
+        "selected": [
+          "whispering_well",
+          "candle_seller",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "native_presses": 0,
+        "warm_transitions": 14,
+        "max_prepare_us": 485614,
+        "outcome": "pass",
+        "log_sha256": "901c5891a739a52c9e6aeb391f56c0d93d43274e18486d84fb6ab6f5979368b0",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 123.0,
+                "role": "ranger"
+              },
+              {
+                "alive": true,
+                "hp": 91.227,
+                "role": "mage"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 10.35,
+            "lunge_hits": 1,
+            "seconds": 6.66666666666665,
+            "warnings": 2,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "bd58e6207a677cc6c98429d8c2efcc2d81fc18742a39131c7fab336e8eb97da0",
+        "mounted_hp": {
+          "mage": 120.0,
+          "ranger": 123.0
+        }
+      },
+      {
+        "checks": 1,
+        "policy": "recruit",
+        "role": "mage",
+        "seed": 6,
+        "selected": [
+          "lost_purse",
+          "graveyard_ambush",
+          "candle_seller",
+          "banner_seamstress"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 431358,
+        "outcome": "none",
+        "log_sha256": "cb07d5a425b8038158e486f128dbdc75c9e6be6f8f50a174f74781a4692d01c2",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "mage",
+        "seed": 7,
+        "selected": [
+          "banner_seamstress",
+          "ash_rest",
+          "graveyard_ambush",
+          "rattling_bridge"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 508204,
+        "outcome": "none",
+        "log_sha256": "b698af719f197fe4aa7cbe721664ea1abc639c79a8c993e0621728be639f3e11",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "recruit",
+        "role": "mage",
+        "seed": 8,
+        "selected": [
+          "lost_purse",
+          "graveyard_ambush",
+          "candle_seller",
+          "moon_seal"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 495092,
+        "outcome": "none",
+        "log_sha256": "1a891137d98a2e1866afc99315a8189d3b7910ef9eea7b9a28232dce9a04c395",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 21,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "whispering_well"
+        ],
+        "policy": "baseline",
+        "post_hp": {
+          "mage": 124.0,
+          "ranger": 147.0
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "mage",
+        "seed": 9,
+        "selected": [
+          "borrowed_boots",
+          "bone_swarm",
+          "ash_rest",
+          "cursed_kennels"
+        ],
+        "slot": 4,
+        "native_presses": 0,
+        "warm_transitions": 17,
+        "max_prepare_us": 494474,
+        "outcome": "pass",
+        "log_sha256": "e48b406559e972639e8eb0b0378a4b6bf3f366d15124881a6953cc58c0ffc2e5",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 124.0,
+                "role": "mage"
+              },
+              {
+                "alive": true,
+                "hp": 118.227,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 10.35,
+            "lunge_hits": 1,
+            "seconds": 6.78333333333331,
+            "warnings": 2,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "1dd0a0ff08a75c417d88fd74e270faa54d98585fda2afa2d223447a7b50bac2b",
+        "mounted_hp": {
+          "mage": 124.0,
+          "ranger": 147.0
+        }
+      },
+      {
+        "checks": 21,
+        "formation": 0,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "bone_swarm"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "mage": 89.5,
+          "ranger": 106.605
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "mage",
+        "seed": 10,
+        "selected": [
+          "debtor_bones",
+          "ash_rest",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "native_presses": 0,
+        "warm_transitions": 14,
+        "max_prepare_us": 536223,
+        "outcome": "pass",
+        "log_sha256": "db4341146a4a0b9f27cbfac0215e34a083f807cb7aecd5074406c2840790d1ef",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 2,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 89.5,
+                "role": "mage"
+              },
+              {
+                "alive": true,
+                "hp": 78.48,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 1,
+            "launches": 2,
+            "lunge_damage": 18.0,
+            "lunge_hits": 2,
+            "seconds": 6.74999999999998,
+            "warnings": 2,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "5a7942f4f671ba702698ec37f3a2b099cf2d79e6e0eff471afb9085dde931a83",
+        "mounted_hp": {
+          "mage": 89.5,
+          "ranger": 112.5
+        }
+      }
+    ]
+  },
+  "verbose": {
+    "knight_1_log_sha256": "0eb6253457aa2cdabb1ed44618ddee893bcbf1e87cd00e716d3350e894609573",
+    "ranger_3_log_sha256": "0d1510e0ff85328405302b56aeb4ee6b85276bb49b258a40f36e1774bb9bacb4",
+    "identified_instance_types": [
+      "AudioStreamWAV",
+      "AudioStreamPlaybackWAV"
+    ],
+    "resource_path_reported": false
+  },
+  "final_warm_candidate": {
+    "mode": "headless",
+    "candidate": true,
+    "coverage": true,
+    "engine_exit_clean": true,
+    "actual_routes": 30,
+    "target_wins": 12,
+    "not_offered": 18,
+    "checks": 266,
+    "native_presses": 0,
+    "rows": [
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "knight",
+        "seed": 1,
+        "selected": [
+          "moon_seal",
+          "ash_rest",
+          "grave_crossfire",
+          "whispering_well"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 433969,
+        "outcome": "none",
+        "log_sha256": "4fa6c9f6b028378c6d2dcd8a2dfba1406f3414b7736108f69c9ae626b225f474",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "recruit",
+        "role": "knight",
+        "seed": 2,
+        "selected": [
+          "lost_purse",
+          "bone_shepherd",
+          "candle_seller",
+          "ash_rest"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 790444,
+        "outcome": "none",
+        "log_sha256": "df612bfabd3c8c16c6c5c6f4100ae6062c7d74df8fe68e45ac4db4da049a8d09",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "knight",
+        "seed": 3,
+        "selected": [
+          "debtor_bones",
+          "grave_crossfire",
+          "candle_seller",
+          "borrowed_boots"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 466769,
+        "outcome": "none",
+        "log_sha256": "9e6ff6e6ed957466a19d1dbb6e8cc13dc350fd4cc95e0a478ebaa97428476e0d",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 21,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "graveyard_ambush"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "knight": 149.5,
+          "ranger": 88.605
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "knight",
+        "seed": 4,
+        "selected": [
+          "ash_rest",
+          "debtor_bones",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "native_presses": 0,
+        "warm_transitions": 14,
+        "max_prepare_us": 574478,
+        "outcome": "pass",
+        "log_sha256": "e8f4ffba3277083f0e4dab25534d92de4b5c90323e96ac09fd882d2f0ac5f31c",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 194.5,
+                "role": "knight"
+              },
+              {
+                "alive": true,
+                "hp": 60.48,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 9.0,
+            "lunge_hits": 1,
+            "seconds": 7.19999999999998,
+            "warnings": 1,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "3593e7e7e4217095eec17871e9c51841126474b45e320ab3394b775db4315bca",
+        "mounted_hp": {
+          "knight": 194.5,
+          "ranger": 112.5
+        }
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "knight",
+        "seed": 5,
+        "selected": [
+          "borrowed_boots",
+          "ash_rest",
+          "graveyard_ambush",
+          "whispering_well"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 474796,
+        "outcome": "none",
+        "log_sha256": "28c4b07d50eeb818d7d402b4373c575b0047262b8540c563df2f93a1a90a625e",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "ranger",
+        "seed": 1,
+        "selected": [
+          "moon_seal",
+          "ash_rest",
+          "grave_crossfire",
+          "debtor_bones"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 679436,
+        "outcome": "none",
+        "log_sha256": "223525fa0c7aa7710dad97ab406865cfc43e6cb10e1dd22b377b79a51010cc6b",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 20,
+        "formation": 0,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "whispering_well"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "ranger": 165.0
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "ranger",
+        "seed": 2,
+        "selected": [
+          "lost_purse",
+          "bone_shepherd",
+          "ash_rest",
+          "cursed_kennels"
+        ],
+        "slot": 4,
+        "native_presses": 0,
+        "warm_transitions": 17,
+        "max_prepare_us": 434047,
+        "outcome": "pass",
+        "log_sha256": "592d0ae7ae9fab93a936cd55fbd43a306745c090209c94ab44b189d4475e7e12",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 133.0,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 8.0,
+            "lunge_hits": 1,
+            "seconds": 5.88333333333332,
+            "warnings": 1,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "47cc26cc948a64225de09416e5c6a5827f43156523bc0c33e1018ad6915e8f13",
+        "mounted_hp": {
+          "ranger": 165.0
+        }
+      },
+      {
+        "checks": 20,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "whispering_well"
+        ],
+        "policy": "baseline",
+        "post_hp": {
+          "ranger": 114.33
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "ranger",
+        "seed": 3,
+        "selected": [
+          "debtor_bones",
+          "grave_crossfire",
+          "candle_seller",
+          "cursed_kennels"
+        ],
+        "slot": 4,
+        "native_presses": 0,
+        "warm_transitions": 17,
+        "max_prepare_us": 533527,
+        "outcome": "pass",
+        "log_sha256": "e742a1872734c45499f657e915d65d39abc0e6372162d48f88b42712acf5267e",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 81.33,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 8.0,
+            "lunge_hits": 1,
+            "seconds": 6.18333333333332,
+            "warnings": 1,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "64c791b6fd43b0b3cb8e6e2583437f05bf5d22172fcbdc862e2177bba084455a",
+        "mounted_hp": {
+          "ranger": 113.33
+        }
+      },
+      {
+        "checks": 20,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "graveyard_ambush"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "ranger": 165.0
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "ranger",
+        "seed": 4,
+        "selected": [
+          "ash_rest",
+          "debtor_bones",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "native_presses": 0,
+        "warm_transitions": 14,
+        "max_prepare_us": 762519,
+        "outcome": "pass",
+        "log_sha256": "9f1ef2f9973b30888cffa72378fe934537076595d41b5de27f8673ca43420f64",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 133.0,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 8.0,
+            "lunge_hits": 1,
+            "seconds": 6.56666666666665,
+            "warnings": 1,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "8febc930e18aba43dbd3a36164053a97b1015250ea66c71508e8e39e1118fa18",
+        "mounted_hp": {
+          "ranger": 165.0
+        }
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "ranger",
+        "seed": 5,
+        "selected": [
+          "borrowed_boots",
+          "ash_rest",
+          "graveyard_ambush",
+          "moon_seal"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 601783,
+        "outcome": "none",
+        "log_sha256": "0f630bab76abfeb2a82131ec74bcce78a554235721db40f19085cc1c8cffa743",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "mage",
+        "seed": 1,
+        "selected": [
+          "moon_seal",
+          "ash_rest",
+          "grave_crossfire",
+          "whispering_well"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 568657,
+        "outcome": "none",
+        "log_sha256": "d343b3f62f0627944fea9ba9b8f65c7be84c73d8f27d07d6d59c61c3da0a9ca2",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 20,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "ash_rest",
+          "cursed_kennels"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "mage": 99.0
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "mage",
+        "seed": 2,
+        "selected": [
+          "lost_purse",
+          "bone_shepherd",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "native_presses": 0,
+        "warm_transitions": 15,
+        "max_prepare_us": 544910,
+        "outcome": "pass",
+        "log_sha256": "45b0b40fa325f011148ffeba82331c5121e8fb6c4a17a2cfa0626e1483730af7",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 75.0,
+                "role": "mage"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 8.0,
+            "lunge_hits": 1,
+            "seconds": 5.76666666666665,
+            "warnings": 1,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "5624ee1b6a0dbcbb8d73ef449663a929be7fee639f75be35f3a0ebe5a77dbafb",
+        "mounted_hp": {
+          "mage": 99.0
+        }
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "mage",
+        "seed": 3,
+        "selected": [
+          "debtor_bones",
+          "grave_crossfire",
+          "candle_seller",
+          "borrowed_boots"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 564423,
+        "outcome": "none",
+        "log_sha256": "1d5a3c1f8cdff518eb2830a2ea56ea052e65f72e658f75757daf8f9c0b702790",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 21,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "graveyard_ambush"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "mage": 89.5,
+          "ranger": 112.5
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "mage",
+        "seed": 4,
+        "selected": [
+          "ash_rest",
+          "debtor_bones",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "native_presses": 0,
+        "warm_transitions": 14,
+        "max_prepare_us": 648225,
+        "outcome": "pass",
+        "log_sha256": "997d533c4a54e589e97d1bc126f8770157f79e6b3dd96745d71445eef279c11a",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 89.5,
+                "role": "mage"
+              },
+              {
+                "alive": true,
+                "hp": 87.48,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 9.0,
+            "lunge_hits": 1,
+            "seconds": 6.59999999999998,
+            "warnings": 2,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "75fe8ce937d976f7aae70b4fe66247e3dbd61d4182bc00923c286e5fdfdb39c0",
+        "mounted_hp": {
+          "mage": 89.5,
+          "ranger": 112.5
+        }
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "mage",
+        "seed": 5,
+        "selected": [
+          "borrowed_boots",
+          "ash_rest",
+          "graveyard_ambush",
+          "whispering_well"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 430671,
+        "outcome": "none",
+        "log_sha256": "5b0283a418ec7df19221637dc5b1e37d1edf29d28565319b9494d239d580f701",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "recruit",
+        "role": "knight",
+        "seed": 6,
+        "selected": [
+          "lost_purse",
+          "graveyard_ambush",
+          "ash_rest",
+          "rattling_bridge"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 457296,
+        "outcome": "none",
+        "log_sha256": "600e388f59335e25092ecbb152cca619eae9cf6d2714e47ba7f0c4e5d3a569f7",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "knight",
+        "seed": 7,
+        "selected": [
+          "banner_seamstress",
+          "ash_rest",
+          "graveyard_ambush",
+          "borrowed_boots"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 521166,
+        "outcome": "none",
+        "log_sha256": "79b2b5e109d9cc9b7237da629792ce832d1a1cad4711c5a72237d96dc0b5fa94",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "recruit",
+        "role": "knight",
+        "seed": 8,
+        "selected": [
+          "whispering_well",
+          "graveyard_ambush",
+          "ash_rest",
+          "debtor_bones"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 459660,
+        "outcome": "none",
+        "log_sha256": "cd6c4ae90737c8dbd58834e6bd9a5800967944e0722ac9bece5b84cbf0e79d7d",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "knight",
+        "seed": 9,
+        "selected": [
+          "borrowed_boots",
+          "bone_swarm",
+          "ash_rest",
+          "lost_purse"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 397997,
+        "outcome": "none",
+        "log_sha256": "ffc78d33930e23458b8b93137e0aa344954fc78168db8f175ce94ceae6e0754d",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 22,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "cursed_armory"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "knight": 160.0,
+          "mage": 96.0,
+          "ranger": 91.53
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "knight",
+        "seed": 10,
+        "selected": [
+          "whispering_well",
+          "ash_rest",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "native_presses": 0,
+        "warm_transitions": 14,
+        "max_prepare_us": 503194,
+        "outcome": "pass",
+        "log_sha256": "ae6a56f318bb3eee25dde40ef06d7afe798cb48c9a11c204745f62c2de9b2ea1",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 160.0,
+                "role": "knight"
+              },
+              {
+                "alive": true,
+                "hp": 96.0,
+                "role": "mage"
+              },
+              {
+                "alive": true,
+                "hp": 64.53,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 11.5,
+            "lunge_hits": 1,
+            "seconds": 6.53333333333332,
+            "warnings": 2,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "b2723269b58bf6b49611275a141112c888c3d425320895b1c0be26cbc73a2146",
+        "mounted_hp": {
+          "knight": 160.0,
+          "mage": 96.0,
+          "ranger": 108.0
+        }
+      },
+      {
+        "checks": 1,
+        "policy": "recruit",
+        "role": "ranger",
+        "seed": 6,
+        "selected": [
+          "lost_purse",
+          "graveyard_ambush",
+          "ash_rest",
+          "candle_seller"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 438697,
+        "outcome": "none",
+        "log_sha256": "699fa48c7606639c47602753ec6ec4b4ad5ff1227e723d953c689a191d52180a",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "ranger",
+        "seed": 7,
+        "selected": [
+          "banner_seamstress",
+          "ash_rest",
+          "graveyard_ambush",
+          "whispering_well"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 417402,
+        "outcome": "none",
+        "log_sha256": "2aa019e45928ec3927c004fb189490a4a2c949c06ac81d49232911fac1e3f418",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 21,
+        "formation": 0,
+        "last_deal_used": false,
+        "offered": [
+          "candle_seller",
+          "cursed_kennels"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "mage": 37.305,
+          "ranger": 100.5
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "ranger",
+        "seed": 8,
+        "selected": [
+          "whispering_well",
+          "graveyard_ambush",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "native_presses": 0,
+        "warm_transitions": 15,
+        "max_prepare_us": 423505,
+        "outcome": "pass",
+        "log_sha256": "9a4b5a1b76c5cbc6e6dfbaa1b0fb3068cc0d1eacaec21d684184d1ad60edb8c0",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 100.5,
+                "role": "ranger"
+              },
+              {
+                "alive": true,
+                "hp": 7.305,
+                "role": "mage"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 9.0,
+            "lunge_hits": 1,
+            "seconds": 5.78333333333332,
+            "warnings": 2,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "f3553b5c9e11c1f400f7e6781a05cfa93cb9562c814d875b6f557b20a16190ae",
+        "mounted_hp": {
+          "mage": 41.325,
+          "ranger": 100.5
+        }
+      },
+      {
+        "checks": 20,
+        "formation": 0,
+        "last_deal_used": false,
+        "offered": [
+          "ash_rest",
+          "cursed_kennels"
+        ],
+        "policy": "baseline",
+        "post_hp": {
+          "ranger": 209.8
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "ranger",
+        "seed": 9,
+        "selected": [
+          "borrowed_boots",
+          "bone_swarm",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "native_presses": 0,
+        "warm_transitions": 15,
+        "max_prepare_us": 465346,
+        "outcome": "pass",
+        "log_sha256": "d359c7457c79a8b8059c721acc83ca791ff565a43c09a65412cb38b6fed3be37",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 155.9,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 8.0,
+            "lunge_hits": 1,
+            "seconds": 9.48333333333338,
+            "warnings": 1,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "4fd9b4abb49eef44f40e9531f7132ad82bed952046c55543a3d7ff4969d4756b",
+        "mounted_hp": {
+          "ranger": 195.9
+        }
+      },
+      {
+        "checks": 21,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "cursed_armory"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "mage": 120.0,
+          "ranger": 100.5
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "ranger",
+        "seed": 10,
+        "selected": [
+          "whispering_well",
+          "candle_seller",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "native_presses": 0,
+        "warm_transitions": 14,
+        "max_prepare_us": 572245,
+        "outcome": "pass",
+        "log_sha256": "5ed2c1b333c2a5fe1d5a46af265cecf317933ef4590d8341713725b5c1037de1",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 123.0,
+                "role": "ranger"
+              },
+              {
+                "alive": true,
+                "hp": 91.227,
+                "role": "mage"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 10.35,
+            "lunge_hits": 1,
+            "seconds": 6.66666666666665,
+            "warnings": 2,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "bd58e6207a677cc6c98429d8c2efcc2d81fc18742a39131c7fab336e8eb97da0",
+        "mounted_hp": {
+          "mage": 120.0,
+          "ranger": 123.0
+        }
+      },
+      {
+        "checks": 1,
+        "policy": "recruit",
+        "role": "mage",
+        "seed": 6,
+        "selected": [
+          "lost_purse",
+          "graveyard_ambush",
+          "candle_seller",
+          "banner_seamstress"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 372236,
+        "outcome": "none",
+        "log_sha256": "76fb5dfc68800e6cdd62f63f99bac7685d39a0a5fa49995e6cafd32cd6f03884",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "mage",
+        "seed": 7,
+        "selected": [
+          "banner_seamstress",
+          "ash_rest",
+          "graveyard_ambush",
+          "rattling_bridge"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 370762,
+        "outcome": "none",
+        "log_sha256": "78647b7fe3bfb8f72955c1f414504a6783fdda80dd6780d76aad01a4d38310fe",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "recruit",
+        "role": "mage",
+        "seed": 8,
+        "selected": [
+          "lost_purse",
+          "graveyard_ambush",
+          "candle_seller",
+          "moon_seal"
+        ],
+        "native_presses": 0,
+        "warm_transitions": 12,
+        "max_prepare_us": 420885,
+        "outcome": "none",
+        "log_sha256": "0545d4280a60403a478d523ae7f56851a957db9def710f7540872dda0eaf10bd",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 21,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "whispering_well"
+        ],
+        "policy": "baseline",
+        "post_hp": {
+          "mage": 124.0,
+          "ranger": 147.0
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "mage",
+        "seed": 9,
+        "selected": [
+          "borrowed_boots",
+          "bone_swarm",
+          "ash_rest",
+          "cursed_kennels"
+        ],
+        "slot": 4,
+        "native_presses": 0,
+        "warm_transitions": 17,
+        "max_prepare_us": 367517,
+        "outcome": "pass",
+        "log_sha256": "43086f3fde2ad2d8c83fe204e19763679271bea8ac858f323cddfc3d56dec038",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 124.0,
+                "role": "mage"
+              },
+              {
+                "alive": true,
+                "hp": 118.227,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 10.35,
+            "lunge_hits": 1,
+            "seconds": 6.78333333333331,
+            "warnings": 2,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "1dd0a0ff08a75c417d88fd74e270faa54d98585fda2afa2d223447a7b50bac2b",
+        "mounted_hp": {
+          "mage": 124.0,
+          "ranger": 147.0
+        }
+      },
+      {
+        "checks": 21,
+        "formation": 0,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "bone_swarm"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "mage": 89.5,
+          "ranger": 106.605
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "mage",
+        "seed": 10,
+        "selected": [
+          "debtor_bones",
+          "ash_rest",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "native_presses": 0,
+        "warm_transitions": 14,
+        "max_prepare_us": 386615,
+        "outcome": "pass",
+        "log_sha256": "e50fca5a645bebb7d96f52748f23a8627a71217042a4b187f2cedde71df8ab30",
+        "teardown_objectdb_warning": false,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 2,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 89.5,
+                "role": "mage"
+              },
+              {
+                "alive": true,
+                "hp": 78.48,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 1,
+            "launches": 2,
+            "lunge_damage": 18.0,
+            "lunge_hits": 2,
+            "seconds": 6.74999999999998,
+            "warnings": 2,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "5a7942f4f671ba702698ec37f3a2b099cf2d79e6e0eff471afb9085dde931a83",
+        "mounted_hp": {
+          "mage": 89.5,
+          "ranger": 112.5
+        }
+      }
+    ]
+  },
+  "final_legacy_control": {
+    "mode": "headless",
+    "candidate": false,
+    "coverage": true,
+    "engine_exit_clean": false,
+    "actual_routes": 15,
+    "target_wins": 6,
+    "not_offered": 9,
+    "checks": 133,
+    "native_presses": 0,
+    "rows": [
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "knight",
+        "seed": 1,
+        "selected": [
+          "moon_seal",
+          "ash_rest",
+          "grave_crossfire",
+          "rattling_bridge"
+        ],
+        "outcome": "none",
+        "log_sha256": "8ee17ab640b0a28706da903fc9c5c31883592468d943a294e97e666761306b94",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 21,
+        "formation": 0,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "whispering_well"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "knight": 217.0,
+          "ranger": 134.73
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "knight",
+        "seed": 2,
+        "selected": [
+          "lost_purse",
+          "bone_shepherd",
+          "ash_rest",
+          "cursed_kennels"
+        ],
+        "slot": 4,
+        "outcome": "pass",
+        "log_sha256": "1ee7d59e8689a53ea25086cce713e63ce13231a55633824e3c9e81c4d6dbc5e2",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 2,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 217.0,
+                "role": "knight"
+              },
+              {
+                "alive": true,
+                "hp": 100.98,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 1,
+            "launches": 2,
+            "lunge_damage": 18.0,
+            "lunge_hits": 2,
+            "seconds": 7.08333333333331,
+            "warnings": 2,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "7f5cf6b6c683568298a249f09b83650adb40e151a0664eb57925e23bdf08de94",
+        "mounted_hp": {
+          "knight": 217.0,
+          "ranger": 135.0
+        }
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "knight",
+        "seed": 3,
+        "selected": [
+          "debtor_bones",
+          "grave_crossfire",
+          "ash_rest",
+          "whispering_well"
+        ],
+        "outcome": "none",
+        "log_sha256": "5e4536c39aed2dbfd87f3ca8a5328c9cfbd984fd7d9ca63bc4fca75f97beef67",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 21,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "graveyard_ambush"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "knight": 194.5,
+          "ranger": 88.605
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "knight",
+        "seed": 4,
+        "selected": [
+          "ash_rest",
+          "debtor_bones",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "outcome": "pass",
+        "log_sha256": "c2d76dfb74aea3ca27d13268a9a589c83c65d5519d7f5ad124a7eae70bd5d39b",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": true,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 194.5,
+                "role": "knight"
+              },
+              {
+                "alive": true,
+                "hp": 60.48,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 9.0,
+            "lunge_hits": 1,
+            "seconds": 7.19999999999998,
+            "warnings": 1,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "3593e7e7e4217095eec17871e9c51841126474b45e320ab3394b775db4315bca",
+        "mounted_hp": {
+          "knight": 194.5,
+          "ranger": 112.5
+        }
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "knight",
+        "seed": 5,
+        "selected": [
+          "borrowed_boots",
+          "ash_rest",
+          "graveyard_ambush",
+          "whispering_well"
+        ],
+        "outcome": "none",
+        "log_sha256": "cf5bc598d9d4f74780601d55c89b27ff62f0d37680e5ab8c950e480bab954148",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": true
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "ranger",
+        "seed": 1,
+        "selected": [
+          "moon_seal",
+          "ash_rest",
+          "grave_crossfire",
+          "banner_seamstress"
+        ],
+        "outcome": "none",
+        "log_sha256": "7689fbbcd429152ec8dacb1dd19c9b63859fe582e7540bbeffa97ce5e2cb4d89",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": true
+      },
+      {
+        "checks": 20,
+        "formation": 0,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "whispering_well"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "ranger": 165.0
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "ranger",
+        "seed": 2,
+        "selected": [
+          "lost_purse",
+          "bone_shepherd",
+          "ash_rest",
+          "cursed_kennels"
+        ],
+        "slot": 4,
+        "outcome": "pass",
+        "log_sha256": "361e7003c4c3cbce2c6bf332658ec3b8312b21ecc86358a109abac34c16f6a4b",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 133.0,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 8.0,
+            "lunge_hits": 1,
+            "seconds": 5.88333333333332,
+            "warnings": 1,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "47cc26cc948a64225de09416e5c6a5827f43156523bc0c33e1018ad6915e8f13",
+        "mounted_hp": {
+          "ranger": 165.0
+        }
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "ranger",
+        "seed": 3,
+        "selected": [
+          "debtor_bones",
+          "grave_crossfire",
+          "candle_seller",
+          "whispering_well"
+        ],
+        "outcome": "none",
+        "log_sha256": "064f7bdf8730b3f64756a54682494f05dd7d6c0c034bab1a95816a755b60cdf0",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 20,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "graveyard_ambush"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "ranger": 132.0
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "ranger",
+        "seed": 4,
+        "selected": [
+          "ash_rest",
+          "debtor_bones",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "outcome": "pass",
+        "log_sha256": "7c52943882a185045043ca2cc0effe8ec842269ff26d2e086c66b12ded342df5",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": true,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 133.0,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 8.0,
+            "lunge_hits": 1,
+            "seconds": 6.56666666666665,
+            "warnings": 1,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "8febc930e18aba43dbd3a36164053a97b1015250ea66c71508e8e39e1118fa18",
+        "mounted_hp": {
+          "ranger": 165.0
+        }
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "ranger",
+        "seed": 5,
+        "selected": [
+          "borrowed_boots",
+          "ash_rest",
+          "graveyard_ambush",
+          "moon_seal"
+        ],
+        "outcome": "none",
+        "log_sha256": "3af756cf4ae366b40815d3e4f750407a5ab7372f4c70db8f4305b6fd0517d39a",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "mage",
+        "seed": 1,
+        "selected": [
+          "moon_seal",
+          "ash_rest",
+          "grave_crossfire",
+          "rattling_bridge"
+        ],
+        "outcome": "none",
+        "log_sha256": "e0589a6ff91f0785a707b47d4a4a6bd518e39e7bbb86d52b264607c671c918f8",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "recruit",
+        "role": "mage",
+        "seed": 2,
+        "selected": [
+          "lost_purse",
+          "bone_shepherd",
+          "candle_seller",
+          "ash_rest"
+        ],
+        "outcome": "none",
+        "log_sha256": "78d6ffa37d3b5f4e3b8d54e6b6d446443d3a273ba0105e792e2def9e7105f1c7",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 1,
+        "policy": "baseline",
+        "role": "mage",
+        "seed": 3,
+        "selected": [
+          "debtor_bones",
+          "grave_crossfire",
+          "ash_rest",
+          "borrowed_boots"
+        ],
+        "outcome": "none",
+        "log_sha256": "ab0ecbd6d1bf12d787cb8fdfc50ac6b962bbe81a28c5c9fbd47e20930a922c14",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false
+      },
+      {
+        "checks": 21,
+        "formation": 1,
+        "last_deal_used": false,
+        "offered": [
+          "cursed_kennels",
+          "graveyard_ambush"
+        ],
+        "policy": "recruit",
+        "post_hp": {
+          "mage": 89.5,
+          "ranger": 112.5
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "mage",
+        "seed": 4,
+        "selected": [
+          "ash_rest",
+          "debtor_bones",
+          "cursed_kennels"
+        ],
+        "slot": 3,
+        "outcome": "pass",
+        "log_sha256": "1a8b80398a4c24c3ba53c37cbb9e6b21ca7bb6a48ddfa131887f587aef4b722b",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": true,
+        "attempts": [
+          {
+            "contacts": 1,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 89.5,
+                "role": "mage"
+              },
+              {
+                "alive": true,
+                "hp": 87.48,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 0,
+            "launches": 1,
+            "lunge_damage": 9.0,
+            "lunge_hits": 1,
+            "seconds": 6.59999999999998,
+            "warnings": 2,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "75fe8ce937d976f7aae70b4fe66247e3dbd61d4182bc00923c286e5fdfdb39c0",
+        "mounted_hp": {
+          "mage": 89.5,
+          "ranger": 112.5
+        }
+      },
+      {
+        "checks": 21,
+        "formation": 0,
+        "last_deal_used": false,
+        "offered": [
+          "lost_purse",
+          "cursed_kennels"
+        ],
+        "policy": "baseline",
+        "post_hp": {
+          "mage": 71.5,
+          "ranger": 59.985
+        },
+        "resume_reward": true,
+        "resume_table": true,
+        "role": "mage",
+        "seed": 5,
+        "selected": [
+          "borrowed_boots",
+          "ash_rest",
+          "graveyard_ambush",
+          "cursed_kennels"
+        ],
+        "slot": 4,
+        "outcome": "pass",
+        "log_sha256": "20b60ebfe2e1853fadb64d12f5710708e0beb8193d8caf685a53bfa599854b0e",
+        "teardown_objectdb_warning": true,
+        "teardown_resource_warning": false,
+        "attempts": [
+          {
+            "contacts": 2,
+            "humans": [
+              {
+                "alive": true,
+                "hp": 71.5,
+                "role": "mage"
+              },
+              {
+                "alive": true,
+                "hp": 23.235,
+                "role": "ranger"
+              }
+            ],
+            "intercepts": 1,
+            "launches": 2,
+            "lunge_damage": 18.0,
+            "lunge_hits": 2,
+            "seconds": 5.39999999999999,
+            "warnings": 2,
+            "won": true
+          }
+        ],
+        "pre_choice_sha256": "163a5cc25a67e163bb1de56950f03083fc2e3fa693db04542ff2d319eecbe5ef",
+        "mounted_hp": {
+          "mage": 71.5,
+          "ranger": 50.235
+        }
+      }
+    ]
+  },
+  "unchanged_legacy_gameplay_receipts": 15,
+  "unchanged_candidate_gameplay_receipts_vs_first_warm_pilot": 27,
+  "tests": {
+    "gut": 8,
+    "assertions": 80,
+    "negative_mutations": [
+      "missing warm",
+      "wrong subthreads",
+      "missing drain",
+      "additional gameplay",
+      "engine leak",
+      "failed process"
+    ]
+  },
+  "native_candidate_local": "unavailable (local AF_UNIX virtual X socket operation denied); remote CI pending"
+}

@@ -35,6 +35,7 @@ var _act1_streams: Dictionary = {}
 var _feedback: AudioStreamPlayer
 var _card_touch: AudioStreamPlayer
 var _card_touch_streams: Array[AudioStreamWAV] = []
+var _card_touch_voices: Array[AudioStreamPlayer] = []
 var _last_card_touch_ms := -100000
 
 
@@ -71,20 +72,29 @@ func play_feedback(cue: String, pitch: float = 1.0) -> void:
 	_feedback.play()
 
 
-# One quiet shared tactile voice, separate from outcome feedback.
+# One quiet tactile cue at a time, separate from outcome feedback.
+# Keep each generated WAV attached to its own persistent voice: replacing a
+# running stream could retain the old playback in the Godot Dummy mixer.
+# The original automatic voice name is retained; the added voice has a name.
 func play_card_touch(landing: bool) -> void:
 	var now := Time.get_ticks_msec()
 	if now - _last_card_touch_ms < 150:
 		return
 	_last_card_touch_ms = now
-	if _card_touch == null:
-		_card_touch = AudioStreamPlayer.new()
-		_card_touch.bus = BUS_UI
-		_card_touch.volume_db = -22.0
-		add_child(_card_touch)
+	if _card_touch_voices.is_empty():
 		_card_touch_streams = [CARD_TOUCH.make_card_touch(false), CARD_TOUCH.make_card_touch(true)]
-	_card_touch.stop()
-	_card_touch.stream = _card_touch_streams[1 if landing else 0]
+		for stream in _card_touch_streams:
+			var voice := AudioStreamPlayer.new()
+			if not _card_touch_voices.is_empty():
+				voice.name = "CardTouchLay"
+			voice.bus = BUS_UI
+			voice.volume_db = -22.0
+			voice.stream = stream
+			add_child(voice)
+			_card_touch_voices.append(voice)
+	if is_instance_valid(_card_touch):
+		_card_touch.stop()
+	_card_touch = _card_touch_voices[1 if landing else 0]
 	_card_touch.play()
 
 

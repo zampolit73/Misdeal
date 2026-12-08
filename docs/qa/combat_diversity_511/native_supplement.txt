@@ -1,0 +1,15 @@
+knight 6 recruit assault observe
+knight 7 baseline assault observe
+knight 8 recruit assault observe
+knight 9 baseline assault observe
+knight 10 recruit assault observe
+ranger 6 recruit assault observe
+ranger 7 baseline assault observe
+ranger 8 recruit assault observe
+ranger 9 baseline assault observe
+ranger 10 recruit assault observe
+mage 6 recruit assault observe
+mage 7 baseline assault observe
+mage 8 recruit assault observe
+mage 9 baseline assault observe
+mage 10 recruit assault observe
