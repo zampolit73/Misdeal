@@ -10,6 +10,8 @@ name: Last Battery 6.12 boot-prepared loader (strict)
       - 'scripts/dev/battery_registered_smoke.gd'
       - 'scripts/dev/battery_campaign_guarded_native_run.gd'
       - 'tests/unit/test_battery_native_qa_gate.gd'
+      - 'tests/ci/test_battery_registered_native_verifier.py'
+      - 'scripts/ci/verify_battery_registered_native.py'
 permissions:
   contents: read
 env:
@@ -20,6 +22,7 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests/ci -p test_battery_registered_native_verifier.py -v
       - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
       - name: Import and run real staged routes
         run: |

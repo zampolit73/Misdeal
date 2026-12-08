@@ -17,6 +17,7 @@ ORDINARY = 'res://scenes/battle/battle.tscn'
 TRIAL = 'res://scenes/dev/battery_campaign_trial/battle.tscn'
 BOOT_STAGED = [TABLE, ORDINARY, BATTERY, REWARD]
 BOOT_NATIVE = BOOT_STAGED + [
+    'res://scenes/main/main.tscn',
     'res://scenes/intro/intro.tscn', 'res://scenes/class_select/class_select.tscn',
     'res://scenes/event/act_choice.tscn', 'res://scenes/event/whispering_well.tscn',
     'res://scenes/run_end/run_end.tscn', 'res://scenes/battle/cursed_armory/battle.tscn',
@@ -67,19 +68,24 @@ def read_route(root, name, boot=False):
     return log, result
 
 
+def read_staged_case(root, name, boot):
+    checks, slot, resolved, pending, scenes = CASES[name]
+    log, result = read_route(root, name, boot)
+    expected = {'checks': checks, 'failures': 0, 'mode': name.split('-')[0], 'variant': int(name[-1]),
+                'slot': slot, 'resolved': resolved, 'last_deal_pending': pending}
+    require(markers(log, 'BATTERY610_REGISTERED_RESULT ') == [expected], f'{name}: staged receipt mismatch')
+    require([row['scene'] for row in result['transitions']] == scenes, f'{name}: transition coverage differs')
+    result['receipt'] = expected
+    return result
+
+
 def verify(root, mode):
     boot = mode.endswith("_boot")
     mode = mode.removesuffix("_boot")
     results = []
     if mode == 'staged':
-        for name, (checks, slot, resolved, pending, scenes) in CASES.items():
-            log, result = read_route(root, name, boot)
-            expected = {'checks': checks, 'failures': 0, 'mode': name.split('-')[0], 'variant': int(name[-1]),
-                        'slot': slot, 'resolved': resolved, 'last_deal_pending': pending}
-            require(markers(log, 'BATTERY610_REGISTERED_RESULT ') == [expected], f'{name}: staged receipt mismatch')
-            require([row['scene'] for row in result['transitions']] == scenes, f'{name}: transition coverage differs')
-            result['receipt'] = expected
-            results.append(result)
+        for name in CASES:
+            results.append(read_staged_case(root, name, boot))
     elif mode == 'native':
         _, result = read_route(root, 'native', boot)
         require({TABLE, TRIAL, REWARD} <= {row['scene'] for row in result['transitions']}, 'native: missing critical transition')

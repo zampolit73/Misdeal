@@ -1,5 +1,10 @@
 # Misdeal — changelog
 
+## 2026-12-08 — Last Battery 6.14 native transition scope
+
+- Reproduce four exact native boot FAILs: clean gameplay/exit (220 checks), missing Main path twice each. Add Main to 13-root native campaign preparation, retain 4-root canonical stage and strict verifier.
+- Add canonical X11 visual/input matrix for all four actual Table/battle outcome cases with pointer and frame verification; native not yet run at new revision. Local 80/80 strict, GUT 7/7 (88), Python verifier 3/3. No ordinary loader/live deck or art/mechanic changes. [Report](docs/COMBAT_DIVERSITY_6_14.md).
+
 ## 2026-12-08 — Last Battery 6.13 dedicated card candidate
 
 - Replace the off-deck last_battery temporary B thumbnail with original 448×274 dedicated art, exact path/dimensions verified in actual Table. Preserve lossless master, provenance and hashes. 4/4 strict routes 80/80, GUT 5/5 (1,633). Owner approval pending; no arena, combat, deck or normal loader change.

@@ -27,6 +27,7 @@ const BOOT_STAGED_SCENES := [
 	"res://scenes/reward/reward.tscn",
 ]
 const BOOT_NATIVE_ADDITIONAL_SCENES := [
+	"res://scenes/main/main.tscn", # actual Main Continue roundtrips
 	"res://scenes/intro/intro.tscn",
 	"res://scenes/class_select/class_select.tscn",
 	"res://scenes/event/act_choice.tscn",
@@ -276,7 +277,7 @@ static func _qa_scene_script_warm_allowed(debug: bool, data_dir: String, display
 	var driver := args[index+1]
 	var profile := data_dir.simplify_path()
 	if driver == "res://scripts/dev/battery_registered_smoke.gd":
-		return display == "headless" and profile.begins_with("/tmp/misdeal-battery610-")
+		return profile.begins_with("/tmp/misdeal-battery610-") and (display == "headless" or (display == "X11" and opt_in == "boot"))
 	if driver == "res://scripts/dev/battery_campaign_guarded_native_run.gd":
 		return display == "X11" and profile.begins_with("/tmp/misdeal-control-")
 	return false
@@ -317,7 +318,8 @@ func _prepare_boot_scene_scripts() -> void:
 	var initial_frames := Engine.get_process_frames()
 	var paths: Array[String] = []
 	paths.assign(BOOT_STAGED_SCENES)
-	if DisplayServer.get_name() == "X11":
+	var args := OS.get_cmdline_args()
+	if DisplayServer.get_name() == "X11" and args[args.find("--script")+1] == "res://scripts/dev/battery_campaign_guarded_native_run.gd":
 		paths.append_array(BOOT_NATIVE_ADDITIONAL_SCENES)
 	for path: String in paths:
 		var scripts := _warm_scene_scripts(path)

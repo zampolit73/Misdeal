@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**2026-12-08 — Native scope evidence.** Actual Main Continue returns are part of the native campaign transition contract; add only Main rather than relaxing prepared-path verification. Canonical off-deck QA uses its own exact disposable four-root X11 driver, not a production loader switch or natural draw. Native viewport dispatch and captured phase proof distinct from human approval. [6.14 report](COMBAT_DIVERSITY_6_14.md).
+
 **2026-12-08 — Last Battery card versus arena.** Use a dedicated illustrative card scene, not the arena panorama itself, at established 448×274; the new isolated card art is a candidate, not approved art, and not part of the approved-art lock set until owner selection. Do not alter the approved B scene or combat resources; no change to live pool. Preserve generated source/prompt/hashes and separate development provenance from distribution clearance. [6.13 report](COMBAT_DIVERSITY_6_13.md).
 
 **2026-12-08 — Scene loader 6.12 (diagnostic scope only).** Prefer bounded startup preparation of specific external scripts over blocking interactive card choice or indiscriminate scene preload. Narrow stage candidate before any scene, holds unique script references, actual normal async request/veil retained. Measured startup/static-memory cost and script-only budget; no implication of native full-frame or production performance. Do not expand ordinary path until actual native and broader measurements; no new live card/save/RNG/art approval. [Report](COMBAT_DIVERSITY_6_12.md).

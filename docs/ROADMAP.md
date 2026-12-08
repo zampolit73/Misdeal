@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**2026-12-08 — Battery 6.14.** [Report](COMBAT_DIVERSITY_6_14.md). Corrected exact native boot Main scope after independently reproducing red 4/4; actual canonical staged X11 visual/input review workflow added, local strict 80/80. Next both actual native gates, owner and card appearance, production loading/startup/peak/broader and old saves/natural draw. Main and live deck held, #162 and licensing independent.
+
 **2026-12-08 — Battery 6.13 card visual candidate.** [Report](COMBAT_DIVERSITY_6_13.md). Dedicated off-deck artwork ready for owner F6 review; exact local stage clean, native 6.11 clean, remote 6.12 stage clean; 6.12 native and actual card native compositing pending. Keep B arena immutable; finish production loading/startup/peak/broader/old-save and natural draw before any live deck decision. Commercial rights and #162 independent gates remain.
 
 **2026-12-08 — Battery 6.12 timing improvement.** [Evidence](COMBAT_DIVERSITY_6_12.md): cold script warm work moved before first scene on isolated four-route proof; all 15 interactive preparations <1.2ms, clean 80/80. Actual native boot/6.11 reference, first-visible menu/peak memory and broader scene/old-save tests before production switch. Keep all native/owner/card-art/live deck and #162 gates separate.

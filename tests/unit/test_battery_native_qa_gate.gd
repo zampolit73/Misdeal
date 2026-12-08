@@ -92,11 +92,17 @@ func test_boot_warm_uses_the_same_driver_isolation() -> void:
 	var staged_profile := "/tmp/misdeal-battery610-gate/godot/app_userdata/Misdeal"
 	assert_true(GATE._qa_scene_script_warm_allowed(true, staged_profile, "headless", staged, "boot"))
 	assert_true(GATE._qa_scene_script_warm_allowed(true, PROFILE, "X11", native, "boot"))
+	assert_true(GATE._qa_scene_script_warm_allowed(true, staged_profile, "X11", staged, "boot"), "canonical actual X11 route")
+	assert_false(GATE._qa_scene_script_warm_allowed(true, staged_profile, "X11", staged, "1"), "old warm mode unchanged")
+	assert_false(GATE._qa_scene_script_warm_allowed(true, PROFILE, "X11", staged, "boot"), "wrong canonical namespace")
+	assert_false(GATE._qa_scene_script_warm_allowed(true, "/home/player", "X11", staged, "boot"), "player profile")
 	assert_false(GATE._qa_scene_script_warm_allowed(false, staged_profile, "headless", staged, "boot"), "release")
 	assert_false(GATE._qa_scene_script_warm_allowed(true, staged_profile, "headless", PackedStringArray(), "boot"), "ordinary F5/F6")
 	assert_false(GATE._qa_scene_script_warm_allowed(true, "/home/player", "X11", native, "boot"), "player profile")
 	assert_false(GATE._qa_scene_script_warm_allowed(true, PROFILE, "X11", PackedStringArray(["--script", "res://other.gd"]), "boot"), "unrelated driver")
 	assert_eq(GATE.BOOT_STAGED_SCENES.size(), 4, "narrow staged scope")
+	assert_true(GATE.BOOT_NATIVE_ADDITIONAL_SCENES.has("res://scenes/main/main.tscn"), "native Main Continue must be prepared")
+	assert_gt(GATE._warm_scene_scripts("res://scenes/main/main.tscn").size(), 0, "actual Main script dependencies")
 	var seen := {}
 	for path: String in GATE.BOOT_STAGED_SCENES + GATE.BOOT_NATIVE_ADDITIONAL_SCENES:
 		assert_true(ResourceLoader.exists(path, "PackedScene"), "boot resource exists: " + path)
