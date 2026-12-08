@@ -1,0 +1,102 @@
+{
+  "exact_retries": [
+    {
+      "seed": "29315",
+      "attempt": 1,
+      "boss_plan": "assault",
+      "original_sha256": "e2cb69d82898f88acd133a238370d3d326dc8a99b61ea396245462f930f4ba7f",
+      "retry_sha256": "06ea0cb5e465153f1291526be5e8e417c3fd3b259b3ec486bb90d402318ba297",
+      "markers_exact": {
+        "BATTERY_PROBE": true,
+        "BATTERY_RNG_RECEIPT": true,
+        "BATTERY_REPLAY_PRE": true,
+        "BATTERY_TRIAL": true,
+        "BATTERY_PREP": true,
+        "BATTERY_PREP_JOURNAL": true
+      },
+      "unexpected_errors": []
+    },
+    {
+      "seed": "29315",
+      "attempt": 2,
+      "boss_plan": "assault",
+      "original_sha256": "e2cb69d82898f88acd133a238370d3d326dc8a99b61ea396245462f930f4ba7f",
+      "retry_sha256": "c1b7a629fefa22227b940e0788c5f3175d8865b367711f3586045cbeee0cb79f",
+      "markers_exact": {
+        "BATTERY_PROBE": true,
+        "BATTERY_RNG_RECEIPT": true,
+        "BATTERY_REPLAY_PRE": true,
+        "BATTERY_TRIAL": true,
+        "BATTERY_PREP": true,
+        "BATTERY_PREP_JOURNAL": true
+      },
+      "unexpected_errors": []
+    },
+    {
+      "seed": "29315",
+      "attempt": 3,
+      "boss_plan": "assault",
+      "original_sha256": "e2cb69d82898f88acd133a238370d3d326dc8a99b61ea396245462f930f4ba7f",
+      "retry_sha256": "aeca79430c8ec1eb6603fb840f3d9b58d77d9151975440dceed86667ec8d51a5",
+      "markers_exact": {
+        "BATTERY_PROBE": true,
+        "BATTERY_RNG_RECEIPT": true,
+        "BATTERY_REPLAY_PRE": true,
+        "BATTERY_TRIAL": true,
+        "BATTERY_PREP": true,
+        "BATTERY_PREP_JOURNAL": true
+      },
+      "unexpected_errors": []
+    },
+    {
+      "seed": "29001",
+      "attempt": 1,
+      "boss_plan": "staged",
+      "original_sha256": "6cdfa40775e21969949ca9ff5225a3cd7453dc4e01efff48b946397e576b0a9c",
+      "retry_sha256": "72ad760ac7baea99bb52e4cf87fa1d841feebc656a83d4ed28eb2ca4d07cad79",
+      "markers_exact": {
+        "BATTERY_PROBE": true,
+        "BATTERY_RNG_RECEIPT": true,
+        "BATTERY_REPLAY_PRE": true,
+        "BATTERY_TRIAL": true,
+        "BATTERY_PREP": true,
+        "BATTERY_PREP_JOURNAL": true
+      },
+      "unexpected_errors": []
+    },
+    {
+      "seed": "29001",
+      "attempt": 2,
+      "boss_plan": "staged",
+      "original_sha256": "6cdfa40775e21969949ca9ff5225a3cd7453dc4e01efff48b946397e576b0a9c",
+      "retry_sha256": "8c91c9dc4218ffba014fd033f926fc4797898d7c434c3f42bb7817b1397ec960",
+      "markers_exact": {
+        "BATTERY_PROBE": true,
+        "BATTERY_RNG_RECEIPT": true,
+        "BATTERY_REPLAY_PRE": true,
+        "BATTERY_TRIAL": true,
+        "BATTERY_PREP": true,
+        "BATTERY_PREP_JOURNAL": true
+      },
+      "unexpected_errors": []
+    },
+    {
+      "seed": "29001",
+      "attempt": 3,
+      "boss_plan": "staged",
+      "original_sha256": "6cdfa40775e21969949ca9ff5225a3cd7453dc4e01efff48b946397e576b0a9c",
+      "retry_sha256": "a73909a3f882105e8eb285452ee91d2913adc7aacef3b2616180d624a335482a",
+      "markers_exact": {
+        "BATTERY_PROBE": true,
+        "BATTERY_RNG_RECEIPT": true,
+        "BATTERY_REPLAY_PRE": true,
+        "BATTERY_TRIAL": true,
+        "BATTERY_PREP": true,
+        "BATTERY_PREP_JOURNAL": true
+      },
+      "unexpected_errors": []
+    }
+  ],
+  "preliminary_invalid_input": "29001 initially used assault not staged; excluded from exact retries, no errors but metadata mismatched. Corrected to original staged input.",
+  "resolution": "Flakes not reproduced; cause and fix unproven; old raw errors remain rejected."
+}
