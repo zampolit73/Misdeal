@@ -241,16 +241,65 @@ static func _qa_battery_direct_load_allowed(debug: bool, data_dir: String, displ
 func _qa_battery_direct_load_enabled() -> bool:
 	return _qa_battery_direct_load_allowed(OS.is_debug_build(), OS.get_user_data_dir(), DisplayServer.get_name(), OS.get_cmdline_args(), OS.get_environment("MISDEAL_QA_DIRECT_LOAD"), _qa_battery_trial_resolver.is_valid())
 
+# 6.11: opt-in candidate for measuring main-thread script preparation while
+# retaining the existing async scene load, exact veil and ordinary input path.
+# This cannot be enabled by F5/F6 or by a release/player profile.
+static func _qa_scene_script_warm_allowed(debug: bool, data_dir: String, display: String, args: PackedStringArray, opt_in: String) -> bool:
+	if not debug or opt_in != "1" or display not in ["headless", "X11"]:
+		return false
+	var index := args.find("--script")
+	if index < 0 or index != args.rfind("--script") or args.has("-s") or index+1 >= args.size():
+		return false
+	var driver := args[index+1]
+	var profile := data_dir.simplify_path()
+	if driver == "res://scripts/dev/battery_registered_smoke.gd":
+		return display == "headless" and profile.begins_with("/tmp/misdeal-battery610-")
+	if driver == "res://scripts/dev/battery_campaign_guarded_native_run.gd":
+		return display == "X11" and profile.begins_with("/tmp/misdeal-control-")
+	return false
+
+static func _warm_scene_scripts(scene_path: String) -> Array[Resource]:
+	# Keep the script resources alive through the background request. A script
+	# compiled on the main thread also resolves its own preloads there.
+	var retained: Array[Resource] = []
+	var pending: Array[String] = [scene_path]
+	var visited: Dictionary = {}
+	while not pending.is_empty():
+		var path: String = pending.pop_back()
+		if visited.has(path): continue
+		visited[path] = true
+		for dependency: String in ResourceLoader.get_dependencies(path):
+			var dep := dependency.get_slice("::", dependency.get_slice_count("::")-1)
+			if not dep.begins_with("res://") or visited.has(dep): continue
+			if dep.get_extension() == "gd":
+				visited[dep] = true
+				var script := ResourceLoader.load(dep, "Script")
+				if script == null:
+					push_error("Scene script warmup failed: " + dep)
+				else:
+					retained.append(script)
+			elif dep.get_extension() in ["tscn", "tres", "scn", "res"]:
+				pending.append(dep)
+	return retained
+
 func _load_scene(scene_path: String) -> PackedScene:
 	if _qa_battery_direct_load_enabled():
 		return ResourceLoader.load(scene_path, "PackedScene") as PackedScene
+	var prepared_scripts: Array[Resource] = []
+	var warm_enabled := _qa_scene_script_warm_allowed(OS.is_debug_build(), OS.get_user_data_dir(), DisplayServer.get_name(), OS.get_cmdline_args(), OS.get_environment("MISDEAL_QA_WARM_SCENE_SCRIPTS"))
+	var warm_us := 0
+	if warm_enabled:
+		var start := Time.get_ticks_usec()
+		prepared_scripts = _warm_scene_scripts(scene_path)
+		warm_us = Time.get_ticks_usec()-start
+	var request_start := Time.get_ticks_usec()
 	# Threaded loading keeps the outgoing scene on screen instead of freezing on
 	# an empty viewport. Cached scenes may report ERR_BUSY; load_threaded_get()
 	# still resolves them through the existing request/cache.
 	var request_error: Error = ResourceLoader.load_threaded_request(
 		scene_path,
 		"PackedScene",
-		true
+		not warm_enabled
 	)
 
 	if request_error != OK and request_error != ERR_BUSY:
@@ -267,7 +316,10 @@ func _load_scene(scene_path: String) -> PackedScene:
 			ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 				await get_tree().process_frame
 			ResourceLoader.THREAD_LOAD_LOADED:
-				return ResourceLoader.load_threaded_get(scene_path) as PackedScene
+				var loaded := ResourceLoader.load_threaded_get(scene_path) as PackedScene
+				if warm_enabled:
+					print("SCENE_SCRIPT_WARM ", JSON.stringify({"scene": scene_path, "scripts": prepared_scripts.size(), "main_thread_us": warm_us, "threaded_wait_us": Time.get_ticks_usec()-request_start, "subthreads": false, "loaded": loaded != null}))
+				return loaded
 			ResourceLoader.THREAD_LOAD_FAILED:
 				push_error("Threaded scene load failed: %s" % scene_path)
 				return null

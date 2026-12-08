@@ -50,3 +50,37 @@ func test_direct_loader_is_only_disposable_headless_battery_script() -> void:
 	assert_false(GATE._qa_battery_direct_load_allowed(true, "/tmp/misdeal-control-x/../../home/player", "headless", args, "1", true))
 	assert_false(GATE._qa_battery_direct_load_allowed(true, PROFILE, "headless", PackedStringArray(), "1", true))
 	assert_false(GATE._qa_battery_direct_load_allowed(true, PROFILE, "headless", PackedStringArray(["--script", "res://scripts/dev/other.gd"]), "1", true))
+
+
+func test_script_warm_mode_requires_exact_disposable_driver() -> void:
+	var staged := PackedStringArray(["--script", "res://scripts/dev/battery_registered_smoke.gd"])
+	var native := PackedStringArray(["--script", DRIVER])
+	var staged_profile := "/tmp/misdeal-battery610-gate/godot/app_userdata/Misdeal"
+	assert_true(GATE._qa_scene_script_warm_allowed(true, staged_profile, "headless", staged, "1"))
+	assert_true(GATE._qa_scene_script_warm_allowed(true, PROFILE, "X11", native, "1"))
+	assert_false(GATE._qa_scene_script_warm_allowed(false, staged_profile, "headless", staged, "1"), "release")
+	assert_false(GATE._qa_scene_script_warm_allowed(true, staged_profile, "headless", staged, "0"), "default off")
+	assert_false(GATE._qa_scene_script_warm_allowed(true, PROFILE, "headless", native, "1"), "wrong renderer")
+	assert_false(GATE._qa_scene_script_warm_allowed(true, staged_profile, "X11", staged, "1"), "wrong renderer")
+	assert_false(GATE._qa_scene_script_warm_allowed(true, PROFILE, "headless", staged, "1"), "wrong profile namespace")
+	assert_false(GATE._qa_scene_script_warm_allowed(true, "/home/player", "X11", native, "1"), "player profile")
+	assert_false(GATE._qa_scene_script_warm_allowed(true, "/tmp/misdeal-control-x/../../home/player", "X11", native, "1"), "path traversal")
+	assert_false(GATE._qa_scene_script_warm_allowed(true, staged_profile, "headless", PackedStringArray(), "1"), "F5/F6")
+	assert_false(GATE._qa_scene_script_warm_allowed(true, staged_profile, "headless", PackedStringArray(["--script", "res://scripts/dev/other.gd"]), "1"), "unrelated driver")
+	assert_false(GATE._qa_scene_script_warm_allowed(true, staged_profile, "headless", PackedStringArray(["--script"]), "1"), "missing driver")
+	assert_false(GATE._qa_scene_script_warm_allowed(true, PROFILE, "X11", PackedStringArray(["--script", DRIVER, "--script", "res://other.gd"]), "1"), "ambiguous driver")
+	assert_false(GATE._qa_scene_script_warm_allowed(true, PROFILE, "X11", PackedStringArray(["--script", DRIVER, "-s", "res://other.gd"]), "1"), "alternate script flag")
+
+func test_script_warm_traverses_canonical_inheritance() -> void:
+	var scripts := GATE._warm_scene_scripts("res://scenes/battle/last_battery/battle.tscn")
+	var paths: Array[String] = []
+	for script: Resource in scripts:
+		paths.append(script.resource_path)
+	assert_true(paths.has("res://scripts/dev/combat_diversity_battery_pressure_battle.gd"))
+	assert_true(paths.has("res://scripts/dev/combat_diversity_battery_original_battle.gd"))
+	assert_true(paths.has("res://scripts/dev/combat_diversity_battery_mechanic_battle.gd"))
+	assert_true(paths.has("res://scripts/dev/combat_diversity_battery_art_battle.gd"))
+	assert_eq(paths.size(), 9, "all unique external script dependencies in current inheritance")
+	var unique := {}
+	for path: String in paths: unique[path] = true
+	assert_eq(paths.size(), unique.size(), "no duplicates")
