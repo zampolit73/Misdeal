@@ -191,3 +191,54 @@ func _order(tactic: String) -> Dictionary:
 
 func _row(role: String, hero: String, stage: String, tactic: String, remaining: String) -> Dictionary:
 	return {"role": role, "hero": hero, "stage": stage, "tactic": tactic, "remaining": remaining}
+
+
+# The detached preparation path must retain the mounted HUD's authored
+# compact geometry, focus, text and controls. No timing assertion in GUT.
+class PlanViewStub extends Node:
+	func is_production_mode() -> bool: return true
+	func return_to_hub() -> void: pass
+	func show_setup() -> void: pass
+	func start_planned_battle() -> void: pass
+	func arm_target() -> void: pass
+	func cancel_target() -> void: pass
+
+func _plan_view_snapshot(node: Node, path: String, result: Dictionary) -> void:
+	if node is Control:
+		var control := node as Control
+		var row := [control.get_class(), control.position, control.size, control.visible,
+			control.mouse_filter, control.focus_mode, control.get_anchor(SIDE_LEFT),
+			control.get_anchor(SIDE_TOP), control.get_anchor(SIDE_RIGHT), control.get_anchor(SIDE_BOTTOM)]
+		if control is Label or control is Button:
+			row.append(control.text)
+		if control is OptionButton:
+			for index in control.item_count:
+				row.append(control.get_item_text(index))
+		if control is SpinBox:
+			row.append_array([control.min_value, control.max_value, control.step, control.suffix])
+		result[path] = row
+	for index in node.get_child_count():
+		_plan_view_snapshot(node.get_child(index), path + "/" + str(index), result)
+
+func test_detached_preparation_matches_live_mounted_build() -> void:
+	var view_script := preload("res://scripts/battle/planning/battle_plan_ui.gd")
+	var pilot := PlanViewStub.new()
+	add_child_autofree(pilot)
+	var original := view_script.new()
+	add_child_autofree(original)
+	original.build(pilot)
+	var candidate := view_script.new()
+	candidate.build(pilot, self)
+	autofree(candidate)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var expected := {}
+	var actual := {}
+	_plan_view_snapshot(original, "", expected)
+	_plan_view_snapshot(candidate, "", actual)
+	assert_gt(expected.size(), 50, "Complete preparation and mounted live HUD")
+	assert_eq(actual.size(), expected.size())
+	for path in expected:
+		assert_eq(actual.get(path), expected[path], path)
+	assert_same(candidate.get_parent(), self)
+	assert_eq(candidate.hud.get_node("OrderRow1/Hero").size, original.hud.get_node("OrderRow1/Hero").size)

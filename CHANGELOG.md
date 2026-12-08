@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## 2026-12-08 — Last Battery 6.20 preparation UI construction
+
+- Build explicitly positioned planning preparation off-tree and mount before compact HUD; exact control geometry retained. Two natural Battery wins exact, planner 42–44→8–9ms, GUT 34/34 (1026), staged 80/80 strict. Remote #162 official aggregate exact; remote 6.19 headless and first 6.18 native clean win independently verified. No-warm single loader rejected; full frame/native latest/owner/rights still unresolved. No main/deck changes.
+
 ## 2026-12-08 — Last Battery 6.19 ready resource optimization
 
 - Profile incoming scene ready subphases; reuse exact immutable memory texture, font variants and Battery role packs. Pin validated atlas bytes/bounds to avoid redundant per-cel validation/readback; strict fallback and 50-cel equality. Local exact natural before/after wins, 46/46 GUT 1274, 80/80 stage, ordinary opt-out Warden victory with legacy exit warning. Full frame/native/owner/release gates remain; no main/deck/loader promotion.

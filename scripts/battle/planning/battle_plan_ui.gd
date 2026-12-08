@@ -101,7 +101,7 @@ func option(parent: Node, names: Array, at: Vector2, dimensions: Vector2) -> Opt
 	parent.add_child(item)
 	return item
 
-func build(owner_pilot: Node) -> void:
+func build(owner_pilot: Node, mount_parent: Node = null) -> void:
 	pilot = owner_pilot
 	layer = 40
 	plan_marker = Node2D.new()
@@ -183,6 +183,11 @@ func build(owner_pilot: Node) -> void:
 	_etched_label(field, "Расставьте героев, затем откройте боевой план.", Vector2(25, 6), Vector2(839, 30), 16)
 	open_plan_button = button(field, "Открыть боевой план", Vector2(958, 6), Vector2(237, 30), show_overview)
 	SKIN.action(open_plan_button, panel_font, true)
+	# Preparation controls have explicit geometry and can be assembled without
+	# repeated in-tree theme/layout propagation. Enter the tree before building
+	# the live HUD: its compact Label sizes depend on the active theme.
+	if mount_parent != null:
+		mount_parent.add_child(self)
 	hud = LIVE_HUD.new()
 	add_child(hud)
 	hud.build()

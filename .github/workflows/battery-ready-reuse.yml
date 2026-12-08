@@ -1,4 +1,4 @@
-name: Last Battery 6.19 ready resource reuse
+name: Last Battery ready resource and planner regression
 "on":
   workflow_dispatch:
   push:
@@ -9,6 +9,9 @@ name: Last Battery 6.19 ready resource reuse
       - 'scripts/dev/battery_operator_animation_preview.gd'
       - 'assets/pixel/units/qa_combat_diversity_battery/validated_atlas_receipts.json'
       - 'tests/unit/test_battery_ready_resource_reuse.gd'
+      - 'scripts/battle/planning/battle_plan_campaign.gd'
+      - 'scripts/battle/planning/battle_plan_ui.gd'
+      - 'tests/unit/test_combat_hud_visual_v1.gd'
 permissions:
   contents: read
 env:

@@ -1,0 +1,2430 @@
+{
+  "baseline_revision": "6597060c6ad805562ccedc0be95a7e5d4b12139f",
+  "baseline_source": "02cd83d8e442b6c944a248e757d0b1bc5c5a273d",
+  "engine": "Godot 4.7.2, local headless",
+  "change": "prepare detached; enter tree before live HUD build",
+  "routes": [
+    {
+      "case": "knight-29602",
+      "exact_terminal_equal": true,
+      "terminal": {
+        "attempts": [
+          {
+            "before": {
+              "knight": 149.5,
+              "ranger": 112.5
+            },
+            "bolt_damage": 26.73,
+            "hits": 2,
+            "resolves": 2,
+            "seconds": 9.15000000000003,
+            "units": [
+              {
+                "alive": true,
+                "hp": 136.135,
+                "role": "knight"
+              },
+              {
+                "alive": true,
+                "hp": 2.83499999999998,
+                "role": "ranger"
+              }
+            ],
+            "warnings": 2,
+            "won": true
+          }
+        ],
+        "checks": 24,
+        "choice": "last_battery",
+        "formation": 0,
+        "mode": "choose",
+        "offer": [
+          "iron_wall",
+          "last_battery"
+        ],
+        "policy": "baseline",
+        "reward_resumed": true,
+        "role": "knight",
+        "seed": 29602,
+        "selected": [
+          "candle_seller",
+          "lost_purse",
+          "cursed_kennels",
+          "ash_rest",
+          "echo_crypt",
+          "last_battery"
+        ],
+        "slot": 6,
+        "state": {
+          "boss": false,
+          "build": {
+            "artifact_ids": [
+              "oath_banner"
+            ],
+            "effective": {
+              "knight": {
+                "attack_interval": 1.035,
+                "attack_range": 56.0,
+                "attack_rate": 0.966183574879227,
+                "base_attack_interval": 0.9,
+                "base_attack_range": 56.0,
+                "base_attack_rate": 1.11111111111111,
+                "base_damage": 18.0,
+                "base_dps": 20.0,
+                "base_hp": 150.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 84.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 37.845,
+                "dps": 36.5652173913044,
+                "hp": 247.0,
+                "minimum_range": 0.0,
+                "move_speed": 84.0,
+                "role": "knight",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Рыцарь"
+              },
+              "ranger": {
+                "attack_interval": 0.72,
+                "attack_range": 185.0,
+                "attack_rate": 1.38888888888889,
+                "base_attack_interval": 0.72,
+                "base_attack_range": 185.0,
+                "base_attack_rate": 1.38888888888889,
+                "base_damage": 14.0,
+                "base_dps": 19.4444444444444,
+                "base_hp": 90.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 72.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 20.3,
+                "dps": 28.1944444444444,
+                "hp": 112.5,
+                "minimum_range": 0.0,
+                "move_speed": 72.0,
+                "role": "ranger",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Следопыт"
+              }
+            },
+            "event_outcomes": {
+              "echo_crypt": "opened",
+              "lost_purse": "safe"
+            },
+            "hero_fates": {
+              "knight": "protagonist",
+              "mage": "unknown",
+              "ranger": "joined"
+            },
+            "hero_upgrade_ids": [
+              "knight_executioner",
+              "knight_iron_oath"
+            ],
+            "last_deal_hp_penalty": 0.0,
+            "oath_rank": 0,
+            "party_damage_bonus": 0.0,
+            "party_hp_bonus": -15.0,
+            "reckoning_profile": "",
+            "rescue_scar_roles": [
+              "ranger"
+            ],
+            "starting_style": "",
+            "wizard_debt_active": false,
+            "wizard_mark_danger_active": false,
+            "wizard_memory_counts": {
+              "companion_recruited": 1,
+              "rescue_scar": 1,
+              "wager_decline": 1,
+              "wizard_mark_accept": 1
+            },
+            "wizard_wagers_accepted": 0
+          },
+          "card": "",
+          "failed": false,
+          "gold": 85,
+          "hp": {
+            "knight": 149.5,
+            "ranger": 30.96
+          },
+          "party": [
+            "knight",
+            "ranger"
+          ],
+          "slot": 6
+        },
+        "status": "resolved",
+        "table_resumed": true
+      },
+      "before": {
+        "phase": {
+          "name": "knight-29602",
+          "renderer": "headless",
+          "arm": "boot",
+          "actual_battery_mounts": 1,
+          "battle_ready": [
+            {
+              "encounter": "cursed_kennels",
+              "scene": "res://scenes/battle/cursed_kennels/battle.tscn",
+              "scope": "base",
+              "sections_us": {
+                "arena_backdrop": 87,
+                "encounter_and_audio": 365,
+                "labels_and_objective": 500,
+                "planning_and_defeat": 355,
+                "planning_build": 48843,
+                "planning_heroes": 4266,
+                "planning_prepare": 45,
+                "signals_and_tactics": 207,
+                "spawn_enemies": 22757,
+                "spawn_heroes": 722,
+                "spawn_special": 18,
+                "target_and_preparation": 4041,
+                "ui_kit": 43995
+              }
+            },
+            {
+              "encounter": "last_battery",
+              "scene": "res://scenes/battle/last_battery/battle.tscn",
+              "scope": "base",
+              "sections_us": {
+                "arena_backdrop": 18957,
+                "encounter_and_audio": 569,
+                "labels_and_objective": 1357,
+                "planning_and_defeat": 321,
+                "planning_build": 42091,
+                "planning_heroes": 3853,
+                "planning_prepare": 98,
+                "signals_and_tactics": 205,
+                "spawn_enemies": 35058,
+                "spawn_heroes": 2414,
+                "spawn_special": 16,
+                "target_and_preparation": 5501,
+                "ui_kit": 24505
+              }
+            },
+            {
+              "encounter": "last_battery",
+              "scene": "res://scenes/battle/last_battery/battle.tscn",
+              "scope": "battery_roles",
+              "sections_us": {
+                "clock_validation": 68,
+                "final_labels": 402,
+                "install_and_readback": 223,
+                "operator_atlas": 17630,
+                "sentry_atlas": 10962
+              }
+            }
+          ],
+          "table_ready": [
+            {
+              "sections_us": {
+                "controls": 59,
+                "memory": 42242,
+                "navigation": 6289,
+                "refresh_or_camp": 16482,
+                "ui_kit": 46229
+              },
+              "slot": 0
+            },
+            {
+              "sections_us": {
+                "controls": 98,
+                "memory": 4984,
+                "navigation": 4594,
+                "refresh_or_camp": 50785,
+                "ui_kit": 31663
+              },
+              "slot": 1
+            },
+            {
+              "sections_us": {
+                "controls": 59,
+                "memory": 4840,
+                "navigation": 3773,
+                "refresh_or_camp": 17504,
+                "ui_kit": 24075
+              },
+              "slot": 2
+            },
+            {
+              "sections_us": {
+                "controls": 56,
+                "memory": 4252,
+                "navigation": 4410,
+                "refresh_or_camp": 17715,
+                "ui_kit": 25447
+              },
+              "slot": 3
+            },
+            {
+              "sections_us": {
+                "controls": 49,
+                "memory": 4832,
+                "navigation": 3640,
+                "refresh_or_camp": 11834,
+                "ui_kit": 26510
+              },
+              "slot": 4
+            },
+            {
+              "sections_us": {
+                "controls": 37,
+                "memory": 4311,
+                "navigation": 3664,
+                "refresh_or_camp": 27601,
+                "ui_kit": 26923
+              },
+              "slot": 5
+            },
+            {
+              "sections_us": {
+                "controls": 38,
+                "memory": 4607,
+                "navigation": 4041,
+                "refresh_or_camp": 18327,
+                "ui_kit": 30344
+              },
+              "slot": 6
+            },
+            {
+              "sections_us": {
+                "controls": 53,
+                "memory": 4225,
+                "navigation": 4065,
+                "refresh_or_camp": 1754,
+                "ui_kit": 26821
+              },
+              "slot": 6
+            }
+          ],
+          "log_sha256": "6b3be4f881c9a5572aebab6708b21b4f71584bc3260e32a8952f80d27e11ceb1",
+          "full_process_budget_50ms_pass": false
+        },
+        "host": {
+          "wall_us": 10874231,
+          "peak_rss_kib": 378764,
+          "exit_code": 0,
+          "renderer": "headless",
+          "arm": "boot"
+        },
+        "process_intervals": {
+          "frames": 5019,
+          "max_us": 379996,
+          "over_100ms": 13,
+          "over_50ms": 21,
+          "p50_us": 427,
+          "p95_us": 1064,
+          "p99_us": 4928
+        },
+        "battery_swap": [
+          {
+            "add_child_ready_us": 195748,
+            "instantiate_us": 2050,
+            "load_wall_us": 3718,
+            "scene": "res://scenes/battle/last_battery/battle.tscn",
+            "transition_wall_us": 219557
+          }
+        ]
+      },
+      "after": {
+        "phase": {
+          "name": "knight-29602",
+          "renderer": "headless",
+          "arm": "boot",
+          "actual_battery_mounts": 1,
+          "battle_ready": [
+            {
+              "encounter": "cursed_kennels",
+              "scene": "res://scenes/battle/cursed_kennels/battle.tscn",
+              "scope": "base",
+              "sections_us": {
+                "arena_backdrop": 103,
+                "encounter_and_audio": 764,
+                "labels_and_objective": 501,
+                "planning_and_defeat": 446,
+                "planning_build": 28777,
+                "planning_heroes": 5190,
+                "planning_prepare": 51,
+                "signals_and_tactics": 359,
+                "spawn_enemies": 43041,
+                "spawn_heroes": 752,
+                "spawn_special": 19,
+                "target_and_preparation": 8103,
+                "ui_kit": 63936
+              }
+            },
+            {
+              "encounter": "last_battery",
+              "scene": "res://scenes/battle/last_battery/battle.tscn",
+              "scope": "base",
+              "sections_us": {
+                "arena_backdrop": 14167,
+                "encounter_and_audio": 702,
+                "labels_and_objective": 763,
+                "planning_and_defeat": 347,
+                "planning_build": 8580,
+                "planning_heroes": 3405,
+                "planning_prepare": 61,
+                "signals_and_tactics": 199,
+                "spawn_enemies": 24308,
+                "spawn_heroes": 2128,
+                "spawn_special": 16,
+                "target_and_preparation": 3940,
+                "ui_kit": 21001
+              }
+            },
+            {
+              "encounter": "last_battery",
+              "scene": "res://scenes/battle/last_battery/battle.tscn",
+              "scope": "battery_roles",
+              "sections_us": {
+                "clock_validation": 65,
+                "final_labels": 384,
+                "install_and_readback": 171,
+                "operator_atlas": 14422,
+                "sentry_atlas": 9302
+              }
+            }
+          ],
+          "table_ready": [
+            {
+              "sections_us": {
+                "controls": 46,
+                "memory": 87512,
+                "navigation": 9462,
+                "refresh_or_camp": 22805,
+                "ui_kit": 46800
+              },
+              "slot": 0
+            },
+            {
+              "sections_us": {
+                "controls": 33,
+                "memory": 4777,
+                "navigation": 3580,
+                "refresh_or_camp": 48258,
+                "ui_kit": 22993
+              },
+              "slot": 1
+            },
+            {
+              "sections_us": {
+                "controls": 36,
+                "memory": 4008,
+                "navigation": 3529,
+                "refresh_or_camp": 16767,
+                "ui_kit": 26428
+              },
+              "slot": 2
+            },
+            {
+              "sections_us": {
+                "controls": 45,
+                "memory": 4973,
+                "navigation": 3759,
+                "refresh_or_camp": 21001,
+                "ui_kit": 27672
+              },
+              "slot": 3
+            },
+            {
+              "sections_us": {
+                "controls": 44,
+                "memory": 5420,
+                "navigation": 4214,
+                "refresh_or_camp": 13203,
+                "ui_kit": 29906
+              },
+              "slot": 4
+            },
+            {
+              "sections_us": {
+                "controls": 34,
+                "memory": 4172,
+                "navigation": 3466,
+                "refresh_or_camp": 22691,
+                "ui_kit": 23188
+              },
+              "slot": 5
+            },
+            {
+              "sections_us": {
+                "controls": 36,
+                "memory": 4149,
+                "navigation": 3889,
+                "refresh_or_camp": 17839,
+                "ui_kit": 24414
+              },
+              "slot": 6
+            },
+            {
+              "sections_us": {
+                "controls": 47,
+                "memory": 4935,
+                "navigation": 3564,
+                "refresh_or_camp": 2118,
+                "ui_kit": 31300
+              },
+              "slot": 6
+            }
+          ],
+          "log_sha256": "15c830d5aebb34ca10a71c0a9f28289d76e2047d5b78953fd84626435bf1eb67",
+          "full_process_budget_50ms_pass": false
+        },
+        "host": {
+          "wall_us": 11159139,
+          "peak_rss_kib": 378936,
+          "exit_code": 0,
+          "renderer": "headless",
+          "arm": "boot"
+        },
+        "process_intervals": {
+          "frames": 5094,
+          "max_us": 406548,
+          "over_100ms": 16,
+          "over_50ms": 22,
+          "p50_us": 426,
+          "p95_us": 1072,
+          "p99_us": 4715
+        },
+        "battery_swap": [
+          {
+            "add_child_ready_us": 131083,
+            "instantiate_us": 2332,
+            "load_wall_us": 4522,
+            "scene": "res://scenes/battle/last_battery/battle.tscn",
+            "transition_wall_us": 154735
+          }
+        ]
+      }
+    },
+    {
+      "case": "mage-29604",
+      "exact_terminal_equal": true,
+      "terminal": {
+        "attempts": [
+          {
+            "before": {
+              "mage": 83.5,
+              "ranger": 143.5965
+            },
+            "bolt_damage": 26.73,
+            "hits": 2,
+            "resolves": 2,
+            "seconds": 8.14999999999998,
+            "units": [
+              {
+                "alive": true,
+                "hp": 83.5,
+                "role": "mage"
+              },
+              {
+                "alive": true,
+                "hp": 42.1665,
+                "role": "ranger"
+              }
+            ],
+            "warnings": 2,
+            "won": true
+          }
+        ],
+        "checks": 81,
+        "choice": "last_battery",
+        "formation": 0,
+        "mode": "choose",
+        "offer": [
+          "echo_crypt",
+          "last_battery"
+        ],
+        "policy": "baseline",
+        "reward_resumed": true,
+        "role": "mage",
+        "seed": 29604,
+        "selected": [
+          "moon_seal",
+          "bone_shepherd",
+          "ash_rest",
+          "candle_seller",
+          "false_weights",
+          "gravedigger_shop",
+          "court_of_the_mute",
+          "last_battery"
+        ],
+        "slot": 8,
+        "state": {
+          "boss": false,
+          "build": {
+            "artifact_ids": [],
+            "effective": {
+              "mage": {
+                "attack_interval": 0.8125,
+                "attack_range": 155.0,
+                "attack_rate": 1.23076923076923,
+                "base_attack_interval": 1.25,
+                "base_attack_range": 155.0,
+                "base_attack_rate": 0.8,
+                "base_damage": 24.0,
+                "base_dps": 19.2,
+                "base_hp": 80.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 66.0,
+                "base_splash_damage": 0.5,
+                "base_splash_radius": 95.0,
+                "damage": 50.5296,
+                "dps": 62.1902769230769,
+                "hp": 83.5,
+                "minimum_range": 0.0,
+                "move_speed": 56.1,
+                "role": "mage",
+                "splash_damage": 0.5,
+                "splash_radius": 95.0,
+                "unit_name": "Маг"
+              },
+              "ranger": {
+                "attack_interval": 0.4464,
+                "attack_range": 185.0,
+                "attack_rate": 2.24014336917563,
+                "base_attack_interval": 0.72,
+                "base_attack_range": 185.0,
+                "base_attack_rate": 1.38888888888889,
+                "base_damage": 14.0,
+                "base_dps": 19.4444444444444,
+                "base_hp": 90.0,
+                "base_minimum_range": 0.0,
+                "base_move_speed": 72.0,
+                "base_splash_damage": 0.0,
+                "base_splash_radius": 0.0,
+                "damage": 15.834,
+                "dps": 35.4704301075269,
+                "hp": 159.0,
+                "minimum_range": 0.0,
+                "move_speed": 72.0,
+                "role": "ranger",
+                "splash_damage": 0.0,
+                "splash_radius": 0.0,
+                "unit_name": "Следопыт"
+              }
+            },
+            "event_outcomes": {
+              "false_weights": "fair",
+              "moon_seal": "kept"
+            },
+            "hero_fates": {
+              "knight": "unknown",
+              "mage": "protagonist",
+              "ranger": "joined"
+            },
+            "hero_upgrade_ids": [
+              "mage_overload",
+              "ranger_arrowstorm",
+              "mage_glass_heart"
+            ],
+            "last_deal_hp_penalty": 0.0,
+            "oath_rank": 0,
+            "party_damage_bonus": 0.0,
+            "party_hp_bonus": 16.0,
+            "reckoning_profile": "",
+            "rescue_scar_roles": [
+              "ranger"
+            ],
+            "starting_style": "",
+            "wizard_debt_active": false,
+            "wizard_mark_danger_active": false,
+            "wizard_memory_counts": {
+              "companion_recruited": 1,
+              "defiance_ready": 1,
+              "rescue_scar": 1,
+              "wager_decline": 2,
+              "wizard_mark_accept": 1,
+              "wizard_mark_decline": 1
+            },
+            "wizard_wagers_accepted": 0
+          },
+          "card": "",
+          "failed": false,
+          "gold": 68,
+          "hp": {
+            "mage": 83.5,
+            "ranger": 81.9165
+          },
+          "party": [
+            "mage",
+            "ranger"
+          ],
+          "slot": 8
+        },
+        "status": "resolved",
+        "table_resumed": true
+      },
+      "before": {
+        "phase": {
+          "name": "mage-29604",
+          "renderer": "headless",
+          "arm": "boot",
+          "actual_battery_mounts": 1,
+          "battle_ready": [
+            {
+              "encounter": "bone_shepherd",
+              "scene": "res://scenes/battle/battle.tscn",
+              "scope": "base",
+              "sections_us": {
+                "arena_backdrop": 19910,
+                "encounter_and_audio": 348,
+                "labels_and_objective": 1024,
+                "planning_and_defeat": 486,
+                "planning_build": 68496,
+                "planning_heroes": 4992,
+                "planning_prepare": 46,
+                "signals_and_tactics": 274,
+                "spawn_enemies": 37803,
+                "spawn_heroes": 1191,
+                "spawn_special": 48,
+                "target_and_preparation": 10112,
+                "ui_kit": 63405
+              }
+            },
+            {
+              "encounter": "court_of_the_mute",
+              "scene": "res://scenes/battle/battle.tscn",
+              "scope": "base",
+              "sections_us": {
+                "arena_backdrop": 20804,
+                "encounter_and_audio": 394,
+                "labels_and_objective": 813,
+                "planning_and_defeat": 483,
+                "planning_build": 39933,
+                "planning_heroes": 4388,
+                "planning_prepare": 93,
+                "signals_and_tactics": 204,
+                "spawn_enemies": 36130,
+                "spawn_heroes": 2443,
+                "spawn_special": 61,
+                "target_and_preparation": 8902,
+                "ui_kit": 24927
+              }
+            },
+            {
+              "encounter": "last_battery",
+              "scene": "res://scenes/battle/last_battery/battle.tscn",
+              "scope": "base",
+              "sections_us": {
+                "arena_backdrop": 13949,
+                "encounter_and_audio": 635,
+                "labels_and_objective": 944,
+                "planning_and_defeat": 430,
+                "planning_build": 44068,
+                "planning_heroes": 4038,
+                "planning_prepare": 64,
+                "signals_and_tactics": 476,
+                "spawn_enemies": 21953,
+                "spawn_heroes": 2948,
+                "spawn_special": 18,
+                "target_and_preparation": 3581,
+                "ui_kit": 20927
+              }
+            },
+            {
+              "encounter": "last_battery",
+              "scene": "res://scenes/battle/last_battery/battle.tscn",
+              "scope": "battery_roles",
+              "sections_us": {
+                "clock_validation": 67,
+                "final_labels": 456,
+                "install_and_readback": 150,
+                "operator_atlas": 10014,
+                "sentry_atlas": 8602
+              }
+            }
+          ],
+          "table_ready": [
+            {
+              "sections_us": {
+                "controls": 52,
+                "memory": 40191,
+                "navigation": 4699,
+                "refresh_or_camp": 51728,
+                "ui_kit": 44261
+              },
+              "slot": 0
+            },
+            {
+              "sections_us": {
+                "controls": 41,
+                "memory": 4194,
+                "navigation": 3718,
+                "refresh_or_camp": 15850,
+                "ui_kit": 27098
+              },
+              "slot": 1
+            },
+            {
+              "sections_us": {
+                "controls": 52,
+                "memory": 4854,
+                "navigation": 4018,
+                "refresh_or_camp": 22815,
+                "ui_kit": 33341
+              },
+              "slot": 2
+            },
+            {
+              "sections_us": {
+                "controls": 45,
+                "memory": 5654,
+                "navigation": 5417,
+                "refresh_or_camp": 15142,
+                "ui_kit": 28557
+              },
+              "slot": 3
+            },
+            {
+              "sections_us": {
+                "controls": 55,
+                "memory": 4468,
+                "navigation": 3842,
+                "refresh_or_camp": 12599,
+                "ui_kit": 29686
+              },
+              "slot": 4
+            },
+            {
+              "sections_us": {
+                "controls": 52,
+                "memory": 4528,
+                "navigation": 4067,
+                "refresh_or_camp": 15197,
+                "ui_kit": 29030
+              },
+              "slot": 5
+            },
+            {
+              "sections_us": {
+                "controls": 81,
+                "memory": 6406,
+                "navigation": 4385,
+                "refresh_or_camp": 20681,
+                "ui_kit": 28257
+              },
+              "slot": 6
+            },
+            {
+              "sections_us": {
+                "controls": 60,
+                "memory": 4711,
+                "navigation": 4874,
+                "refresh_or_camp": 20776,
+                "ui_kit": 26139
+              },
+              "slot": 7
+            },
+            {
+              "sections_us": {
+                "controls": 47,
+                "memory": 4220,
+                "navigation": 3900,
+                "refresh_or_camp": 23282,
+                "ui_kit": 25242
+              },
+              "slot": 8
+            },
+            {
+              "sections_us": {
+                "controls": 56,
+                "memory": 5052,
+                "navigation": 4543,
+                "refresh_or_camp": 17134,
+                "ui_kit": 31231
+              },
+              "slot": 8
+            }
+          ],
+          "log_sha256": "ecf9fe618664b0ad4603b7437ac3301532dc5128cf57482cf587a9576358e5aa",
+          "full_process_budget_50ms_pass": false
+        },
+        "host": {
+          "wall_us": 12615983,
+          "peak_rss_kib": 420392,
+          "exit_code": 0,
+          "renderer": "headless",
+          "arm": "boot"
+        },
+        "process_intervals": {
+          "frames": 6711,
+          "max_us": 473249,
+          "over_100ms": 20,
+          "over_50ms": 26,
+          "p50_us": 436,
+          "p95_us": 1353,
+          "p99_us": 5568
+        },
+        "battery_swap": [
+          {
+            "add_child_ready_us": 157186,
+            "instantiate_us": 1954,
+            "load_wall_us": 7753,
+            "scene": "res://scenes/battle/last_battery/battle.tscn",
+            "transition_wall_us": 185078
+          }
+        ]
+      },
+      "after": {
+        "phase": {
+          "name": "mage-29604",
+          "renderer": "headless",
+          "arm": "boot",
+          "actual_battery_mounts": 1,
+          "battle_ready": [
+            {
+              "encounter": "bone_shepherd",
+              "scene": "res://scenes/battle/battle.tscn",
+              "scope": "base",
+              "sections_us": {
+                "arena_backdrop": 19898,
+                "encounter_and_audio": 598,
+                "labels_and_objective": 619,
+                "planning_and_defeat": 338,
+                "planning_build": 18563,
+                "planning_heroes": 4581,
+                "planning_prepare": 40,
+                "signals_and_tactics": 194,
+                "spawn_enemies": 24178,
+                "spawn_heroes": 871,
+                "spawn_special": 43,
+                "target_and_preparation": 3695,
+                "ui_kit": 45849
+              }
+            },
+            {
+              "encounter": "court_of_the_mute",
+              "scene": "res://scenes/battle/battle.tscn",
+              "scope": "base",
+              "sections_us": {
+                "arena_backdrop": 20469,
+                "encounter_and_audio": 671,
+                "labels_and_objective": 699,
+                "planning_and_defeat": 395,
+                "planning_build": 9062,
+                "planning_heroes": 3844,
+                "planning_prepare": 58,
+                "signals_and_tactics": 179,
+                "spawn_enemies": 35075,
+                "spawn_heroes": 2134,
+                "spawn_special": 56,
+                "target_and_preparation": 3734,
+                "ui_kit": 20526
+              }
+            },
+            {
+              "encounter": "last_battery",
+              "scene": "res://scenes/battle/last_battery/battle.tscn",
+              "scope": "base",
+              "sections_us": {
+                "arena_backdrop": 13330,
+                "encounter_and_audio": 442,
+                "labels_and_objective": 576,
+                "planning_and_defeat": 292,
+                "planning_build": 8823,
+                "planning_heroes": 3497,
+                "planning_prepare": 64,
+                "signals_and_tactics": 384,
+                "spawn_enemies": 19706,
+                "spawn_heroes": 2297,
+                "spawn_special": 14,
+                "target_and_preparation": 3621,
+                "ui_kit": 19187
+              }
+            },
+            {
+              "encounter": "last_battery",
+              "scene": "res://scenes/battle/last_battery/battle.tscn",
+              "scope": "battery_roles",
+              "sections_us": {
+                "clock_validation": 65,
+                "final_labels": 371,
+                "install_and_readback": 151,
+                "operator_atlas": 12752,
+                "sentry_atlas": 10208
+              }
+            }
+          ],
+          "table_ready": [
+            {
+              "sections_us": {
+                "controls": 43,
+                "memory": 36806,
+                "navigation": 4357,
+                "refresh_or_camp": 45033,
+                "ui_kit": 36351
+              },
+              "slot": 0
+            },
+            {
+              "sections_us": {
+                "controls": 34,
+                "memory": 4007,
+                "navigation": 3907,
+                "refresh_or_camp": 13052,
+                "ui_kit": 22274
+              },
+              "slot": 1
+            },
+            {
+              "sections_us": {
+                "controls": 65,
+                "memory": 5556,
+                "navigation": 5075,
+                "refresh_or_camp": 26983,
+                "ui_kit": 31322
+              },
+              "slot": 2
+            },
+            {
+              "sections_us": {
+                "controls": 39,
+                "memory": 5286,
+                "navigation": 4086,
+                "refresh_or_camp": 16912,
+                "ui_kit": 28790
+              },
+              "slot": 3
+            },
+            {
+              "sections_us": {
+                "controls": 35,
+                "memory": 4027,
+                "navigation": 3601,
+                "refresh_or_camp": 12068,
+                "ui_kit": 28263
+              },
+              "slot": 4
+            },
+            {
+              "sections_us": {
+                "controls": 64,
+                "memory": 4261,
+                "navigation": 4123,
+                "refresh_or_camp": 12580,
+                "ui_kit": 24569
+              },
+              "slot": 5
+            },
+            {
+              "sections_us": {
+                "controls": 46,
+                "memory": 4598,
+                "navigation": 4295,
+                "refresh_or_camp": 17656,
+                "ui_kit": 26996
+              },
+              "slot": 6
+            },
+            {
+              "sections_us": {
+                "controls": 49,
+                "memory": 5223,
+                "navigation": 4432,
+                "refresh_or_camp": 23890,
+                "ui_kit": 25487
+              },
+              "slot": 7
+            },
+            {
+              "sections_us": {
+                "controls": 41,
+                "memory": 4729,
+                "navigation": 3788,
+                "refresh_or_camp": 27375,
+                "ui_kit": 26164
+              },
+              "slot": 8
+            },
+            {
+              "sections_us": {
+                "controls": 48,
+                "memory": 4694,
+                "navigation": 4066,
+                "refresh_or_camp": 17592,
+                "ui_kit": 26917
+              },
+              "slot": 8
+            }
+          ],
+          "log_sha256": "86c46e66b2f1273b2a44844ba65e6ed2fc430376a1635fd64c59351a39c22c0c",
+          "full_process_budget_50ms_pass": false
+        },
+        "host": {
+          "wall_us": 11706278,
+          "peak_rss_kib": 420980,
+          "exit_code": 0,
+          "renderer": "headless",
+          "arm": "boot"
+        },
+        "process_intervals": {
+          "frames": 6594,
+          "max_us": 381944,
+          "over_100ms": 18,
+          "over_50ms": 27,
+          "p50_us": 428,
+          "p95_us": 1202,
+          "p99_us": 4968
+        },
+        "battery_swap": [
+          {
+            "add_child_ready_us": 118524,
+            "instantiate_us": 1318,
+            "load_wall_us": 3695,
+            "scene": "res://scenes/battle/last_battery/battle.tscn",
+            "transition_wall_us": 141213
+          }
+        ]
+      }
+    }
+  ],
+  "microbench": {
+    "all_detached_rejected": {
+      "raw_log_sha256": "9bb1f7929a9cf1719b587e3ea832dd803830dd0901dfeb029089aa74dc8754c3",
+      "rows": [
+        {
+          "changes": [],
+          "detached": false,
+          "nodes": 64,
+          "total_us": 266874
+        },
+        {
+          "changes": [
+            [
+              "/2/4/1",
+              "[\"Label\", (24.0, 0.0), (82.0, 21.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]",
+              "[\"Label\", (24.0, 0.0), (82.0, 23.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]"
+            ],
+            [
+              "/2/4/2",
+              "[\"Label\", (109.0, 0.0), (24.0, 21.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]",
+              "[\"Label\", (109.0, 0.0), (24.0, 23.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]"
+            ],
+            [
+              "/2/4/3",
+              "[\"Label\", (138.0, 0.0), (85.0, 21.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]",
+              "[\"Label\", (138.0, 0.0), (85.0, 23.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]"
+            ],
+            [
+              "/2/4/4",
+              "[\"Label\", (225.0, 0.0), (83.0, 21.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]",
+              "[\"Label\", (225.0, 0.0), (83.0, 23.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]"
+            ],
+            [
+              "/2/5/1",
+              "[\"Label\", (24.0, 0.0), (82.0, 21.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]",
+              "[\"Label\", (24.0, 0.0), (82.0, 23.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]"
+            ],
+            [
+              "/2/5/2",
+              "[\"Label\", (109.0, 0.0), (24.0, 21.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]",
+              "[\"Label\", (109.0, 0.0), (24.0, 23.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]"
+            ],
+            [
+              "/2/5/3",
+              "[\"Label\", (138.0, 0.0), (85.0, 21.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]",
+              "[\"Label\", (138.0, 0.0), (85.0, 23.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]"
+            ],
+            [
+              "/2/5/4",
+              "[\"Label\", (225.0, 0.0), (83.0, 21.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]",
+              "[\"Label\", (225.0, 0.0), (83.0, 23.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]"
+            ],
+            [
+              "/2/6/1",
+              "[\"Label\", (24.0, 0.0), (82.0, 21.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]",
+              "[\"Label\", (24.0, 0.0), (82.0, 23.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]"
+            ],
+            [
+              "/2/6/2",
+              "[\"Label\", (109.0, 0.0), (24.0, 21.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]",
+              "[\"Label\", (109.0, 0.0), (24.0, 23.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]"
+            ],
+            [
+              "/2/6/3",
+              "[\"Label\", (138.0, 0.0), (85.0, 21.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]",
+              "[\"Label\", (138.0, 0.0), (85.0, 23.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]"
+            ],
+            [
+              "/2/6/4",
+              "[\"Label\", (225.0, 0.0), (83.0, 21.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]",
+              "[\"Label\", (225.0, 0.0), (83.0, 23.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]"
+            ],
+            [
+              "/2/7/1",
+              "[\"Label\", (8.0, 2.0), (300.0, 18.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]",
+              "[\"Label\", (8.0, 2.0), (300.0, 23.0), true, 2, 0, 0.0, 0.0, 0.0, 0.0, \"\"]"
+            ]
+          ],
+          "detached": true,
+          "nodes": 64,
+          "total_us": 8051
+        },
+        {
+          "detached": false,
+          "nodes": 64,
+          "total_us": 33967,
+          "changed_controls": 0
+        },
+        {
+          "detached": true,
+          "nodes": 64,
+          "total_us": 8993,
+          "changed_controls": 13
+        },
+        {
+          "detached": false,
+          "nodes": 64,
+          "total_us": 33793,
+          "changed_controls": 0
+        },
+        {
+          "detached": true,
+          "nodes": 64,
+          "total_us": 7551,
+          "changed_controls": 13
+        },
+        {
+          "detached": false,
+          "nodes": 64,
+          "total_us": 41711,
+          "changed_controls": 0
+        },
+        {
+          "detached": true,
+          "nodes": 64,
+          "total_us": 12454,
+          "changed_controls": 13
+        },
+        {
+          "detached": false,
+          "nodes": 64,
+          "total_us": 33497,
+          "changed_controls": 0
+        },
+        {
+          "detached": true,
+          "nodes": 64,
+          "total_us": 8706,
+          "changed_controls": 13
+        },
+        {
+          "detached": false,
+          "nodes": 64,
+          "total_us": 34849,
+          "changed_controls": 0
+        },
+        {
+          "detached": true,
+          "nodes": 64,
+          "total_us": 7423,
+          "changed_controls": 13
+        }
+      ],
+      "mounted_repeat_median_us": 33967,
+      "detached_repeat_median_us": 8706
+    },
+    "hybrid": {
+      "raw_log_sha256": "955b76689a6d6820ec74484fa1a24ac742d0e735ae3f7e8ad4090cb581d70802",
+      "rows": [
+        {
+          "changes": [],
+          "detached": false,
+          "nodes": 64,
+          "total_us": 292782
+        },
+        {
+          "changes": [],
+          "detached": true,
+          "nodes": 64,
+          "total_us": 7758
+        },
+        {
+          "detached": false,
+          "nodes": 64,
+          "total_us": 35799,
+          "changed_controls": 0
+        },
+        {
+          "detached": true,
+          "nodes": 64,
+          "total_us": 9991,
+          "changed_controls": 0
+        },
+        {
+          "detached": false,
+          "nodes": 64,
+          "total_us": 34494,
+          "changed_controls": 0
+        },
+        {
+          "detached": true,
+          "nodes": 64,
+          "total_us": 7751,
+          "changed_controls": 0
+        },
+        {
+          "detached": false,
+          "nodes": 64,
+          "total_us": 36257,
+          "changed_controls": 0
+        },
+        {
+          "detached": true,
+          "nodes": 64,
+          "total_us": 8089,
+          "changed_controls": 0
+        },
+        {
+          "detached": false,
+          "nodes": 64,
+          "total_us": 34764,
+          "changed_controls": 0
+        },
+        {
+          "detached": true,
+          "nodes": 64,
+          "total_us": 8308,
+          "changed_controls": 0
+        },
+        {
+          "detached": false,
+          "nodes": 64,
+          "total_us": 36560,
+          "changed_controls": 0
+        },
+        {
+          "detached": true,
+          "nodes": 64,
+          "total_us": 9380,
+          "changed_controls": 0
+        }
+      ],
+      "mounted_repeat_median_us": 35799,
+      "detached_repeat_median_us": 8308
+    }
+  },
+  "cold_travel_probe": [
+    {
+      "arm": "direct",
+      "pass": 1,
+      "log_sha256": "f06fc81a97e403f38691e3ac74993c38c38b42c68648dc06b274a354a0eb4d91",
+      "receipt": "LOADER620 direct loaded=true wall_us=248879",
+      "diagnostics": []
+    },
+    {
+      "arm": "direct",
+      "pass": 2,
+      "log_sha256": "3c4fa00d3b50af15f455a8d911148d202734de785952f173a23b995cfced60b3",
+      "receipt": "LOADER620 direct loaded=true wall_us=247825",
+      "diagnostics": []
+    },
+    {
+      "arm": "direct",
+      "pass": 3,
+      "log_sha256": "192b4fd7a40ce36da0dcfe3338eeac0257b8b5d2d69e09f8f12196ab2d862c1b",
+      "receipt": "LOADER620 direct loaded=true wall_us=218109",
+      "diagnostics": []
+    },
+    {
+      "arm": "single",
+      "pass": 1,
+      "log_sha256": "545a81d861bf7d30c82bd426783203d00f37e42ca8673315bea727b1582883a4",
+      "receipt": "LOADER620 single loaded=true wall_us=228373",
+      "diagnostics": [
+        "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ]
+    },
+    {
+      "arm": "single",
+      "pass": 2,
+      "log_sha256": "9832f2ec050bab157c1003297480a9ab14fd326972a48706deb642201f47c96f",
+      "receipt": "LOADER620 single loaded=true wall_us=316140",
+      "diagnostics": [
+        "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ]
+    },
+    {
+      "arm": "single",
+      "pass": 3,
+      "log_sha256": "0a8d0810ed29d7c226d7520bf481cea199d88bc4d0d7f0d41d035161a7a0ef94",
+      "receipt": "LOADER620 single loaded=true wall_us=207703",
+      "diagnostics": [
+        "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ]
+    },
+    {
+      "arm": "subthreads",
+      "pass": 1,
+      "log_sha256": "86258adde4cc3bc6a4cb002f4c5826cf20a32df629aadcedfdb80afbe73d8248",
+      "receipt": "LOADER620 subthreads loaded=true wall_us=235366",
+      "diagnostics": [
+        "WARNING: 14 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ]
+    },
+    {
+      "arm": "subthreads",
+      "pass": 2,
+      "log_sha256": "09db50c5a8f96e6a1d71370ba6819c723c40f9f39cfbfcb706a435b464338344",
+      "receipt": "LOADER620 subthreads loaded=true wall_us=256037",
+      "diagnostics": [
+        "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ]
+    },
+    {
+      "arm": "subthreads",
+      "pass": 3,
+      "log_sha256": "8d6fe06dad20e81ffbeebc3d97e9c86ab7b17c6fa458ba3344e95d448a6a0068",
+      "receipt": "LOADER620 subthreads loaded=true wall_us=256211",
+      "diagnostics": [
+        "WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details)."
+      ]
+    }
+  ],
+  "staged": {
+    "mode": "staged_boot",
+    "strict_clean": true,
+    "interactive_warm_budget_pass": true,
+    "routes": [
+      {
+        "name": "win-0",
+        "exit_code": 0,
+        "log_sha256": "df41aff7401e1712db9e6dce8197996abfb89607b766811ed9092601364b67ec",
+        "engine_diagnostics": [],
+        "transitions": [
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 444,
+            "scene": "res://scenes/table/table.tscn",
+            "scripts": 6,
+            "subthreads": false,
+            "threaded_wait_us": 11744
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 681,
+            "scene": "res://scenes/battle/last_battery/battle.tscn",
+            "scripts": 9,
+            "subthreads": false,
+            "threaded_wait_us": 3240
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 245,
+            "scene": "res://scenes/reward/reward.tscn",
+            "scripts": 3,
+            "subthreads": false,
+            "threaded_wait_us": 4001
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 116,
+            "scene": "res://scenes/reward/reward.tscn",
+            "scripts": 3,
+            "subthreads": false,
+            "threaded_wait_us": 3918
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 248,
+            "scene": "res://scenes/table/table.tscn",
+            "scripts": 6,
+            "subthreads": false,
+            "threaded_wait_us": 8760
+          }
+        ],
+        "max_main_thread_us": 681,
+        "boot": {
+          "before_scene": true,
+          "initial_frames": 0,
+          "main_thread_us": 1404814,
+          "paths": [
+            "res://scenes/table/table.tscn",
+            "res://scenes/battle/battle.tscn",
+            "res://scenes/battle/last_battery/battle.tscn",
+            "res://scenes/reward/reward.tscn"
+          ],
+          "static_memory_delta_bytes": 42474712,
+          "unique_scripts": 17
+        },
+        "warm_budget_us": 16667,
+        "interactive_warm_budget_pass": true,
+        "receipt": {
+          "checks": 23,
+          "failures": 0,
+          "mode": "win",
+          "variant": 0,
+          "slot": 6,
+          "resolved": 6,
+          "last_deal_pending": false
+        }
+      },
+      {
+        "name": "win-3",
+        "exit_code": 0,
+        "log_sha256": "8af4962854bb0a60996a7e28fa2efffbe4cde612bacf29a74c82947c5ac86864",
+        "engine_diagnostics": [],
+        "transitions": [
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 192,
+            "scene": "res://scenes/table/table.tscn",
+            "scripts": 6,
+            "subthreads": false,
+            "threaded_wait_us": 10508
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 837,
+            "scene": "res://scenes/battle/last_battery/battle.tscn",
+            "scripts": 9,
+            "subthreads": false,
+            "threaded_wait_us": 4394
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 252,
+            "scene": "res://scenes/reward/reward.tscn",
+            "scripts": 3,
+            "subthreads": false,
+            "threaded_wait_us": 4819
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 140,
+            "scene": "res://scenes/reward/reward.tscn",
+            "scripts": 3,
+            "subthreads": false,
+            "threaded_wait_us": 3763
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 245,
+            "scene": "res://scenes/table/table.tscn",
+            "scripts": 6,
+            "subthreads": false,
+            "threaded_wait_us": 13149
+          }
+        ],
+        "max_main_thread_us": 837,
+        "boot": {
+          "before_scene": true,
+          "initial_frames": 0,
+          "main_thread_us": 1252560,
+          "paths": [
+            "res://scenes/table/table.tscn",
+            "res://scenes/battle/battle.tscn",
+            "res://scenes/battle/last_battery/battle.tscn",
+            "res://scenes/reward/reward.tscn"
+          ],
+          "static_memory_delta_bytes": 42474712,
+          "unique_scripts": 17
+        },
+        "warm_budget_us": 16667,
+        "interactive_warm_budget_pass": true,
+        "receipt": {
+          "checks": 23,
+          "failures": 0,
+          "mode": "win",
+          "variant": 3,
+          "slot": 7,
+          "resolved": 7,
+          "last_deal_pending": false
+        }
+      },
+      {
+        "name": "loss-1",
+        "exit_code": 0,
+        "log_sha256": "2b0b2e671e2467bad1375707a7b2e98120a016f353b2990a88be04c089669220",
+        "engine_diagnostics": [],
+        "transitions": [
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 171,
+            "scene": "res://scenes/table/table.tscn",
+            "scripts": 6,
+            "subthreads": false,
+            "threaded_wait_us": 11654
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 546,
+            "scene": "res://scenes/battle/last_battery/battle.tscn",
+            "scripts": 9,
+            "subthreads": false,
+            "threaded_wait_us": 4341
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 412,
+            "scene": "res://scenes/battle/last_battery/battle.tscn",
+            "scripts": 9,
+            "subthreads": false,
+            "threaded_wait_us": 3606
+          }
+        ],
+        "max_main_thread_us": 546,
+        "boot": {
+          "before_scene": true,
+          "initial_frames": 0,
+          "main_thread_us": 1291014,
+          "paths": [
+            "res://scenes/table/table.tscn",
+            "res://scenes/battle/battle.tscn",
+            "res://scenes/battle/last_battery/battle.tscn",
+            "res://scenes/reward/reward.tscn"
+          ],
+          "static_memory_delta_bytes": 42474712,
+          "unique_scripts": 17
+        },
+        "warm_budget_us": 16667,
+        "interactive_warm_budget_pass": true,
+        "receipt": {
+          "checks": 21,
+          "failures": 0,
+          "mode": "loss",
+          "variant": 1,
+          "slot": 6,
+          "resolved": 5,
+          "last_deal_pending": true
+        }
+      },
+      {
+        "name": "reject-2",
+        "exit_code": 0,
+        "log_sha256": "bcd996839acd8afebd29a946760f2dab50f926f4030c7ca80d915f2a0c96eec9",
+        "engine_diagnostics": [],
+        "transitions": [
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 165,
+            "scene": "res://scenes/table/table.tscn",
+            "scripts": 6,
+            "subthreads": false,
+            "threaded_wait_us": 10744
+          },
+          {
+            "boot_prepared": true,
+            "loaded": true,
+            "main_thread_us": 176,
+            "scene": "res://scenes/battle/battle.tscn",
+            "scripts": 5,
+            "subthreads": false,
+            "threaded_wait_us": 2983
+          }
+        ],
+        "max_main_thread_us": 176,
+        "boot": {
+          "before_scene": true,
+          "initial_frames": 0,
+          "main_thread_us": 1406338,
+          "paths": [
+            "res://scenes/table/table.tscn",
+            "res://scenes/battle/battle.tscn",
+            "res://scenes/battle/last_battery/battle.tscn",
+            "res://scenes/reward/reward.tscn"
+          ],
+          "static_memory_delta_bytes": 42474712,
+          "unique_scripts": 17
+        },
+        "warm_budget_us": 16667,
+        "interactive_warm_budget_pass": true,
+        "receipt": {
+          "checks": 13,
+          "failures": 0,
+          "mode": "reject",
+          "variant": 2,
+          "slot": 7,
+          "resolved": 6,
+          "last_deal_pending": false
+        }
+      }
+    ]
+  },
+  "gut": {
+    "tests": 34,
+    "passed": 34,
+    "asserts": 1026,
+    "log_sha256": "215336ec4c6cacb7816794875324e95635527b6d6215a7e921ee47fd38cbb317"
+  },
+  "remote_618_native": {
+    "artifact": 16171469210,
+    "zip_sha256": "edc42a151d7905f2e23cd0c2ad3d68e7755284ba4f963d87debf14868779125b",
+    "revision": "3b5c67e1c42824829d163fa9fe8081f356f60545",
+    "verified": {
+      "arm": "boot",
+      "renderer": "X11",
+      "case": "mage-29604",
+      "semantic": {
+        "name": "mage-29604",
+        "sha256": "27a213a0367dc5b9897e184d0f24f98bc7be85e4a6726d9793f7ddb4e5ae4b14",
+        "engine_diagnostics": [],
+        "max_main_thread_us": 928,
+        "result": {
+          "attempts": [
+            {
+              "before": {
+                "mage": 83.5,
+                "ranger": 143.5965
+              },
+              "bolt_damage": 26.73,
+              "hits": 2,
+              "resolves": 2,
+              "seconds": 8.14999999999998,
+              "units": [
+                {
+                  "alive": true,
+                  "hp": 83.5,
+                  "role": "mage"
+                },
+                {
+                  "alive": true,
+                  "hp": 42.1665,
+                  "role": "ranger"
+                }
+              ],
+              "warnings": 2,
+              "won": true
+            }
+          ],
+          "checks": 96,
+          "choice": "last_battery",
+          "formation": 0,
+          "mode": "choose",
+          "offer": [
+            "echo_crypt",
+            "last_battery"
+          ],
+          "policy": "baseline",
+          "reward_resumed": true,
+          "role": "mage",
+          "seed": 29604,
+          "selected": [
+            "moon_seal",
+            "bone_shepherd",
+            "ash_rest",
+            "candle_seller",
+            "false_weights",
+            "gravedigger_shop",
+            "court_of_the_mute",
+            "last_battery"
+          ],
+          "slot": 8,
+          "state": {
+            "boss": false,
+            "build": {
+              "artifact_ids": [],
+              "effective": {
+                "mage": {
+                  "attack_interval": 0.8125,
+                  "attack_range": 155.0,
+                  "attack_rate": 1.23076923076923,
+                  "base_attack_interval": 1.25,
+                  "base_attack_range": 155.0,
+                  "base_attack_rate": 0.8,
+                  "base_damage": 24.0,
+                  "base_dps": 19.2,
+                  "base_hp": 80.0,
+                  "base_minimum_range": 0.0,
+                  "base_move_speed": 66.0,
+                  "base_splash_damage": 0.5,
+                  "base_splash_radius": 95.0,
+                  "damage": 50.5296,
+                  "dps": 62.1902769230769,
+                  "hp": 83.5,
+                  "minimum_range": 0.0,
+                  "move_speed": 56.1,
+                  "role": "mage",
+                  "splash_damage": 0.5,
+                  "splash_radius": 95.0,
+                  "unit_name": "Маг"
+                },
+                "ranger": {
+                  "attack_interval": 0.4464,
+                  "attack_range": 185.0,
+                  "attack_rate": 2.24014336917563,
+                  "base_attack_interval": 0.72,
+                  "base_attack_range": 185.0,
+                  "base_attack_rate": 1.38888888888889,
+                  "base_damage": 14.0,
+                  "base_dps": 19.4444444444444,
+                  "base_hp": 90.0,
+                  "base_minimum_range": 0.0,
+                  "base_move_speed": 72.0,
+                  "base_splash_damage": 0.0,
+                  "base_splash_radius": 0.0,
+                  "damage": 15.834,
+                  "dps": 35.4704301075269,
+                  "hp": 159.0,
+                  "minimum_range": 0.0,
+                  "move_speed": 72.0,
+                  "role": "ranger",
+                  "splash_damage": 0.0,
+                  "splash_radius": 0.0,
+                  "unit_name": "Следопыт"
+                }
+              },
+              "event_outcomes": {
+                "false_weights": "fair",
+                "moon_seal": "kept"
+              },
+              "hero_fates": {
+                "knight": "unknown",
+                "mage": "protagonist",
+                "ranger": "joined"
+              },
+              "hero_upgrade_ids": [
+                "mage_overload",
+                "ranger_arrowstorm",
+                "mage_glass_heart"
+              ],
+              "last_deal_hp_penalty": 0.0,
+              "oath_rank": 0,
+              "party_damage_bonus": 0.0,
+              "party_hp_bonus": 16.0,
+              "reckoning_profile": "",
+              "rescue_scar_roles": [
+                "ranger"
+              ],
+              "starting_style": "",
+              "wizard_debt_active": false,
+              "wizard_mark_danger_active": false,
+              "wizard_memory_counts": {
+                "companion_recruited": 1,
+                "defiance_ready": 1,
+                "rescue_scar": 1,
+                "wager_decline": 2,
+                "wizard_mark_accept": 1,
+                "wizard_mark_decline": 1
+              },
+              "wizard_wagers_accepted": 0
+            },
+            "card": "",
+            "failed": false,
+            "gold": 68,
+            "hp": {
+              "mage": 83.5,
+              "ranger": 81.9165
+            },
+            "party": [
+              "mage",
+              "ranger"
+            ],
+            "slot": 8
+          },
+          "status": "resolved",
+          "table_resumed": true
+        }
+      },
+      "profile": {
+        "arm": "boot",
+        "draw_intervals": {
+          "frames": 5879,
+          "max_us": 1101810,
+          "over_100ms": 237,
+          "over_50ms": 2816,
+          "p50_us": 45322,
+          "p95_us": 85695,
+          "p99_us": 106881
+        },
+        "first_main_action_us": 4435800,
+        "mode": "choose",
+        "native_presses": 6,
+        "outgoing_scene_intervals": {
+          "(startup)": {
+            "frames": 1,
+            "max_us": 20948,
+            "over_50ms": 0
+          },
+          "res://scenes/battle/battle.tscn": {
+            "frames": 1185,
+            "max_us": 750304,
+            "over_50ms": 3
+          },
+          "res://scenes/battle/last_battery/battle.tscn": {
+            "frames": 575,
+            "max_us": 54745,
+            "over_50ms": 1
+          },
+          "res://scenes/class_select/class_select.tscn": {
+            "frames": 68,
+            "max_us": 274423,
+            "over_50ms": 2
+          },
+          "res://scenes/event/act_choice.tscn": {
+            "frames": 2240,
+            "max_us": 1101868,
+            "over_50ms": 2036
+          },
+          "res://scenes/intro/intro.tscn": {
+            "frames": 43,
+            "max_us": 124690,
+            "over_50ms": 1
+          },
+          "res://scenes/main/main.tscn": {
+            "frames": 103,
+            "max_us": 282296,
+            "over_50ms": 5
+          },
+          "res://scenes/reward/reward.tscn": {
+            "frames": 975,
+            "max_us": 788195,
+            "over_50ms": 756
+          },
+          "res://scenes/table/table.tscn": {
+            "frames": 690,
+            "max_us": 338419,
+            "over_50ms": 12
+          }
+        },
+        "peak_sampled_static_bytes": 125892480,
+        "process_intervals": {
+          "frames": 5880,
+          "max_us": 1101868,
+          "over_100ms": 235,
+          "over_50ms": 2816,
+          "p50_us": 45351,
+          "p95_us": 85506,
+          "p99_us": 106765
+        },
+        "renderer": "X11",
+        "role": "mage",
+        "seed": 29604,
+        "terminal_us": 307019203
+      },
+      "host": {
+        "wall_us": 309301382,
+        "peak_rss_kib": 742524,
+        "exit_code": 0,
+        "renderer": "X11",
+        "arm": "boot"
+      },
+      "boot": [
+        {
+          "before_scene": true,
+          "initial_frames": 0,
+          "main_thread_us": 2175448,
+          "paths": [
+            "res://scenes/table/table.tscn",
+            "res://scenes/battle/battle.tscn",
+            "res://scenes/battle/last_battery/battle.tscn",
+            "res://scenes/reward/reward.tscn",
+            "res://scenes/main/main.tscn",
+            "res://scenes/intro/intro.tscn",
+            "res://scenes/class_select/class_select.tscn",
+            "res://scenes/event/act_choice.tscn",
+            "res://scenes/event/whispering_well.tscn",
+            "res://scenes/run_end/run_end.tscn",
+            "res://scenes/battle/cursed_armory/battle.tscn",
+            "res://scenes/battle/cursed_kennels/battle.tscn"
+          ],
+          "static_memory_delta_bytes": 15093673,
+          "unique_scripts": 27
+        }
+      ],
+      "transition_count": 26,
+      "not_boot_prepared": [],
+      "completed_swaps": [
+        {
+          "add_child_ready_us": 2297,
+          "instantiate_us": 339,
+          "load_wall_us": 11477,
+          "scene": "res://scenes/intro/intro.tscn",
+          "transition_wall_us": 399835
+        },
+        {
+          "add_child_ready_us": 94879,
+          "instantiate_us": 4004,
+          "load_wall_us": 33736,
+          "scene": "res://scenes/class_select/class_select.tscn",
+          "transition_wall_us": 653654
+        },
+        {
+          "add_child_ready_us": 230559,
+          "instantiate_us": 2269,
+          "load_wall_us": 31032,
+          "scene": "res://scenes/table/table.tscn",
+          "transition_wall_us": 1102339
+        },
+        {
+          "add_child_ready_us": 35976,
+          "instantiate_us": 1844,
+          "load_wall_us": 25252,
+          "scene": "res://scenes/event/act_choice.tscn",
+          "transition_wall_us": 1373947
+        },
+        {
+          "add_child_ready_us": 139410,
+          "instantiate_us": 2186,
+          "load_wall_us": 86440,
+          "scene": "res://scenes/table/table.tscn",
+          "transition_wall_us": 1095302
+        },
+        {
+          "add_child_ready_us": 184528,
+          "instantiate_us": 1616,
+          "load_wall_us": 24259,
+          "scene": "res://scenes/battle/battle.tscn",
+          "transition_wall_us": 1475310
+        },
+        {
+          "add_child_ready_us": 42017,
+          "instantiate_us": 1217,
+          "load_wall_us": 31211,
+          "scene": "res://scenes/reward/reward.tscn",
+          "transition_wall_us": 875934
+        },
+        {
+          "add_child_ready_us": 148011,
+          "instantiate_us": 2283,
+          "load_wall_us": 69703,
+          "scene": "res://scenes/table/table.tscn",
+          "transition_wall_us": 1017903
+        },
+        {
+          "add_child_ready_us": 41147,
+          "instantiate_us": 1643,
+          "load_wall_us": 26961,
+          "scene": "res://scenes/event/act_choice.tscn",
+          "transition_wall_us": 781567
+        },
+        {
+          "add_child_ready_us": 144787,
+          "instantiate_us": 2195,
+          "load_wall_us": 84110,
+          "scene": "res://scenes/table/table.tscn",
+          "transition_wall_us": 1144711
+        },
+        {
+          "add_child_ready_us": 67994,
+          "instantiate_us": 1771,
+          "load_wall_us": 25748,
+          "scene": "res://scenes/event/act_choice.tscn",
+          "transition_wall_us": 839293
+        },
+        {
+          "add_child_ready_us": 137102,
+          "instantiate_us": 2237,
+          "load_wall_us": 83390,
+          "scene": "res://scenes/table/table.tscn",
+          "transition_wall_us": 1300531
+        },
+        {
+          "add_child_ready_us": 57966,
+          "instantiate_us": 1696,
+          "load_wall_us": 25635,
+          "scene": "res://scenes/event/act_choice.tscn",
+          "transition_wall_us": 789006
+        },
+        {
+          "add_child_ready_us": 142866,
+          "instantiate_us": 2021,
+          "load_wall_us": 107315,
+          "scene": "res://scenes/table/table.tscn",
+          "transition_wall_us": 1330427
+        },
+        {
+          "add_child_ready_us": 57096,
+          "instantiate_us": 1748,
+          "load_wall_us": 25670,
+          "scene": "res://scenes/event/act_choice.tscn",
+          "transition_wall_us": 838272
+        },
+        {
+          "add_child_ready_us": 146685,
+          "instantiate_us": 2308,
+          "load_wall_us": 81723,
+          "scene": "res://scenes/table/table.tscn",
+          "transition_wall_us": 1121906
+        },
+        {
+          "add_child_ready_us": 153055,
+          "instantiate_us": 1642,
+          "load_wall_us": 25004,
+          "scene": "res://scenes/battle/battle.tscn",
+          "transition_wall_us": 726327
+        },
+        {
+          "add_child_ready_us": 29511,
+          "instantiate_us": 1341,
+          "load_wall_us": 31210,
+          "scene": "res://scenes/reward/reward.tscn",
+          "transition_wall_us": 869029
+        },
+        {
+          "add_child_ready_us": 149863,
+          "instantiate_us": 2560,
+          "load_wall_us": 72851,
+          "scene": "res://scenes/table/table.tscn",
+          "transition_wall_us": 1038904
+        },
+        {
+          "add_child_ready_us": 171428,
+          "instantiate_us": 1967,
+          "load_wall_us": 24754,
+          "scene": "res://scenes/battle/last_battery/battle.tscn",
+          "transition_wall_us": 736772
+        },
+        {
+          "add_child_ready_us": 13931,
+          "instantiate_us": 1428,
+          "load_wall_us": 26855,
+          "scene": "res://scenes/reward/reward.tscn",
+          "transition_wall_us": 582876
+        },
+        {
+          "add_child_ready_us": 6306,
+          "instantiate_us": 2607,
+          "load_wall_us": 30426,
+          "scene": "res://scenes/main/main.tscn",
+          "transition_wall_us": 413438
+        },
+        {
+          "add_child_ready_us": 15299,
+          "instantiate_us": 1344,
+          "load_wall_us": 12478,
+          "scene": "res://scenes/reward/reward.tscn",
+          "transition_wall_us": 456047
+        },
+        {
+          "add_child_ready_us": 145860,
+          "instantiate_us": 2374,
+          "load_wall_us": 70785,
+          "scene": "res://scenes/table/table.tscn",
+          "transition_wall_us": 1049924
+        },
+        {
+          "add_child_ready_us": 5596,
+          "instantiate_us": 2591,
+          "load_wall_us": 29957,
+          "scene": "res://scenes/main/main.tscn",
+          "transition_wall_us": 411758
+        },
+        {
+          "add_child_ready_us": 158016,
+          "instantiate_us": 2246,
+          "load_wall_us": 27459,
+          "scene": "res://scenes/table/table.tscn",
+          "transition_wall_us": 644847
+        }
+      ],
+      "clean": true,
+      "script_budget_pass": true,
+      "full_process_budget_50ms_pass": false
+    }
+  },
+  "remote_619_headless": {
+    "artifact": 16172087690,
+    "zip_sha256": "9882e77062ed533774bc72afa0637ded1aee2e84855997e081c6cd07c3f9ee87",
+    "revision": "02cd83d8e442b6c944a248e757d0b1bc5c5a273d",
+    "gut_tests": 46,
+    "gut_asserts": 1274,
+    "staged": {
+      "mode": "staged_boot",
+      "strict_clean": true,
+      "interactive_warm_budget_pass": true,
+      "routes": [
+        {
+          "name": "win-0",
+          "exit_code": 0,
+          "log_sha256": "13bb638b010e707cd4832942064bca7c1545e5ad082759977bec15815c309f64",
+          "engine_diagnostics": [],
+          "transitions": [
+            {
+              "boot_prepared": true,
+              "loaded": true,
+              "main_thread_us": 241,
+              "scene": "res://scenes/table/table.tscn",
+              "scripts": 6,
+              "subthreads": false,
+              "threaded_wait_us": 13411
+            },
+            {
+              "boot_prepared": true,
+              "loaded": true,
+              "main_thread_us": 647,
+              "scene": "res://scenes/battle/last_battery/battle.tscn",
+              "scripts": 9,
+              "subthreads": false,
+              "threaded_wait_us": 5572
+            },
+            {
+              "boot_prepared": true,
+              "loaded": true,
+              "main_thread_us": 182,
+              "scene": "res://scenes/reward/reward.tscn",
+              "scripts": 3,
+              "subthreads": false,
+              "threaded_wait_us": 5587
+            },
+            {
+              "boot_prepared": true,
+              "loaded": true,
+              "main_thread_us": 137,
+              "scene": "res://scenes/reward/reward.tscn",
+              "scripts": 3,
+              "subthreads": false,
+              "threaded_wait_us": 4678
+            },
+            {
+              "boot_prepared": true,
+              "loaded": true,
+              "main_thread_us": 286,
+              "scene": "res://scenes/table/table.tscn",
+              "scripts": 6,
+              "subthreads": false,
+              "threaded_wait_us": 12136
+            }
+          ],
+          "max_main_thread_us": 647,
+          "boot": {
+            "before_scene": true,
+            "initial_frames": 0,
+            "main_thread_us": 1358798,
+            "paths": [
+              "res://scenes/table/table.tscn",
+              "res://scenes/battle/battle.tscn",
+              "res://scenes/battle/last_battery/battle.tscn",
+              "res://scenes/reward/reward.tscn"
+            ],
+            "static_memory_delta_bytes": 42473264,
+            "unique_scripts": 17
+          },
+          "warm_budget_us": 16667,
+          "interactive_warm_budget_pass": true,
+          "receipt": {
+            "checks": 23,
+            "failures": 0,
+            "mode": "win",
+            "variant": 0,
+            "slot": 6,
+            "resolved": 6,
+            "last_deal_pending": false
+          }
+        },
+        {
+          "name": "win-3",
+          "exit_code": 0,
+          "log_sha256": "8b06184778a0d1a1bf902257f44aba78b1b0fadbcb127bc2d2457a55932d9801",
+          "engine_diagnostics": [],
+          "transitions": [
+            {
+              "boot_prepared": true,
+              "loaded": true,
+              "main_thread_us": 244,
+              "scene": "res://scenes/table/table.tscn",
+              "scripts": 6,
+              "subthreads": false,
+              "threaded_wait_us": 13431
+            },
+            {
+              "boot_prepared": true,
+              "loaded": true,
+              "main_thread_us": 622,
+              "scene": "res://scenes/battle/last_battery/battle.tscn",
+              "scripts": 9,
+              "subthreads": false,
+              "threaded_wait_us": 5584
+            },
+            {
+              "boot_prepared": true,
+              "loaded": true,
+              "main_thread_us": 194,
+              "scene": "res://scenes/reward/reward.tscn",
+              "scripts": 3,
+              "subthreads": false,
+              "threaded_wait_us": 4829
+            },
+            {
+              "boot_prepared": true,
+              "loaded": true,
+              "main_thread_us": 132,
+              "scene": "res://scenes/reward/reward.tscn",
+              "scripts": 3,
+              "subthreads": false,
+              "threaded_wait_us": 4624
+            },
+            {
+              "boot_prepared": true,
+              "loaded": true,
+              "main_thread_us": 313,
+              "scene": "res://scenes/table/table.tscn",
+              "scripts": 6,
+              "subthreads": false,
+              "threaded_wait_us": 12128
+            }
+          ],
+          "max_main_thread_us": 622,
+          "boot": {
+            "before_scene": true,
+            "initial_frames": 0,
+            "main_thread_us": 1342072,
+            "paths": [
+              "res://scenes/table/table.tscn",
+              "res://scenes/battle/battle.tscn",
+              "res://scenes/battle/last_battery/battle.tscn",
+              "res://scenes/reward/reward.tscn"
+            ],
+            "static_memory_delta_bytes": 42473264,
+            "unique_scripts": 17
+          },
+          "warm_budget_us": 16667,
+          "interactive_warm_budget_pass": true,
+          "receipt": {
+            "checks": 23,
+            "failures": 0,
+            "mode": "win",
+            "variant": 3,
+            "slot": 7,
+            "resolved": 7,
+            "last_deal_pending": false
+          }
+        },
+        {
+          "name": "loss-1",
+          "exit_code": 0,
+          "log_sha256": "77f61fcb780f55c2cbf906f4c3bac5f0658c2404939ba0165417000bc8ec5405",
+          "engine_diagnostics": [],
+          "transitions": [
+            {
+              "boot_prepared": true,
+              "loaded": true,
+              "main_thread_us": 234,
+              "scene": "res://scenes/table/table.tscn",
+              "scripts": 6,
+              "subthreads": false,
+              "threaded_wait_us": 13400
+            },
+            {
+              "boot_prepared": true,
+              "loaded": true,
+              "main_thread_us": 661,
+              "scene": "res://scenes/battle/last_battery/battle.tscn",
+              "scripts": 9,
+              "subthreads": false,
+              "threaded_wait_us": 5714
+            },
+            {
+              "boot_prepared": true,
+              "loaded": true,
+              "main_thread_us": 554,
+              "scene": "res://scenes/battle/last_battery/battle.tscn",
+              "scripts": 9,
+              "subthreads": false,
+              "threaded_wait_us": 5715
+            }
+          ],
+          "max_main_thread_us": 661,
+          "boot": {
+            "before_scene": true,
+            "initial_frames": 0,
+            "main_thread_us": 1346749,
+            "paths": [
+              "res://scenes/table/table.tscn",
+              "res://scenes/battle/battle.tscn",
+              "res://scenes/battle/last_battery/battle.tscn",
+              "res://scenes/reward/reward.tscn"
+            ],
+            "static_memory_delta_bytes": 42473264,
+            "unique_scripts": 17
+          },
+          "warm_budget_us": 16667,
+          "interactive_warm_budget_pass": true,
+          "receipt": {
+            "checks": 21,
+            "failures": 0,
+            "mode": "loss",
+            "variant": 1,
+            "slot": 6,
+            "resolved": 5,
+            "last_deal_pending": true
+          }
+        },
+        {
+          "name": "reject-2",
+          "exit_code": 0,
+          "log_sha256": "836d308b766da80f936c012a3be7bb6e822204054a0265b4167b8bdfa28a8494",
+          "engine_diagnostics": [],
+          "transitions": [
+            {
+              "boot_prepared": true,
+              "loaded": true,
+              "main_thread_us": 234,
+              "scene": "res://scenes/table/table.tscn",
+              "scripts": 6,
+              "subthreads": false,
+              "threaded_wait_us": 14096
+            },
+            {
+              "boot_prepared": true,
+              "loaded": true,
+              "main_thread_us": 200,
+              "scene": "res://scenes/battle/battle.tscn",
+              "scripts": 5,
+              "subthreads": false,
+              "threaded_wait_us": 5546
+            }
+          ],
+          "max_main_thread_us": 234,
+          "boot": {
+            "before_scene": true,
+            "initial_frames": 0,
+            "main_thread_us": 1359974,
+            "paths": [
+              "res://scenes/table/table.tscn",
+              "res://scenes/battle/battle.tscn",
+              "res://scenes/battle/last_battery/battle.tscn",
+              "res://scenes/reward/reward.tscn"
+            ],
+            "static_memory_delta_bytes": 42473264,
+            "unique_scripts": 17
+          },
+          "warm_budget_us": 16667,
+          "interactive_warm_budget_pass": true,
+          "receipt": {
+            "checks": 13,
+            "failures": 0,
+            "mode": "reject",
+            "variant": 2,
+            "slot": 7,
+            "resolved": 6,
+            "last_deal_pending": false
+          }
+        }
+      ]
+    }
+  },
+  "kennels_official_aggregate": {
+    "artifact": 16171651914,
+    "zip_sha256": "9476052fab473eeedf8c159d0919da23e91cc5dfc736581b8a2f9ac157287291",
+    "revision": "fc76fdf7d3fa690c4a1e5fe5a578f04b87b78e28",
+    "exact_independent_equal": true,
+    "coverage": true,
+    "engine_exit_clean": true,
+    "actual_routes": 30,
+    "target_wins": 12,
+    "not_offered": 18,
+    "checks": 435,
+    "native_presses": 78
+  }
+}
