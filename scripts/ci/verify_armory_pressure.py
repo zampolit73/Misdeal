@@ -6,7 +6,9 @@ import json
 from pathlib import Path
 from statistics import mean
 
-from verify_armory_campaign_trial import BATTLE, FORGE, REWARD, TABLE, QA_ID, BAD, need, rows, one
+from verify_armory_campaign_trial import (
+    BATTLE, FORGE, REWARD, TABLE, QA_ID, CANONICAL_SPECIAL_TARGETS, BAD, need, rows, one,
+)
 
 
 def inspect(path, mode, role, seed, policy, boss_plan, slot):
@@ -17,7 +19,7 @@ def inspect(path, mode, role, seed, policy, boss_plan, slot):
     trial = [json.loads(line[13:]) for line in log.splitlines() if line.startswith("ARMORY_TRIAL ")]
     sweeps = [json.loads(line[16:]) for line in log.splitlines() if line.startswith("ARMORY_PRESSURE ")]
     end = one(control, "pressure_end")
-    need(end["status"] == "resolved" and end["state"]["slot"] == slot, f"{path}: did not reach target checkpoint")
+    need(end["status"] == "resolved" and end["state"]["slot"] == slot, f"{path}: did not reach target checkpoint: {end}")
     need(all(not t["save_error"] and QA_ID not in t["save"].get("formation", {}) for t in trial), f"{path}: invalid save/formation")
     deal, start, result, leave, click, returned, point = (one(trial, k) for k in
         ("deal", "battle_start", "battle_result", "resume_leave", "resume_click", "resume_return", "checkpoint"))
@@ -25,10 +27,17 @@ def inspect(path, mode, role, seed, policy, boss_plan, slot):
     need((deal["role"], deal["seed"], deal["policy"], deal["boss_plan"], deal["slot"], deal["mode"]) ==
          (role, seed, policy, boss_plan, slot, mode), f"{path}: wrong arguments")
     need(target and deal["details"]["chosen"] == target and target in deal["details"]["offered"], "not naturally offered")
+    need(target not in CANONICAL_SPECIAL_TARGETS, f"{path}: canonical target {target} is not a historical control")
+    if "eligible_targets" in deal:
+        eligible = deal["eligible_targets"]
+        need(eligible and target == eligible[0] and
+             all(c in deal["details"]["offered"] and c not in CANONICAL_SPECIAL_TARGETS for c in eligible),
+             f"{path}: invalid eligible targets {eligible}")
     expected_path = FORGE if mode == "forge" else BATTLE
     for record in (start, result):
         actual = record["actual"]
-        need(record["target"] == target and actual["path"] == expected_path and not actual["isolated"], "wrong actual battle")
+        need(record["target"] == target and actual["path"] == expected_path and not actual["isolated"],
+             f"{path}: target={target} expected={expected_path} actual={actual}")
         need(actual["encounter"] == (QA_ID if mode == "forge" else target), "wrong encounter")
         if mode == "forge":
             need(actual["art"] and actual["living"] and len(actual["enemies"]) == 3, "wrong forge")

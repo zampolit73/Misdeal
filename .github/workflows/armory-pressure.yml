@@ -1,6 +1,14 @@
 name: Cursed Armory natural wounded-party pressure
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/armory-pressure.yml'
+      - 'scripts/dev/armory_campaign_trial_run.gd'
+      - 'scripts/dev/armory_pressure_run.gd'
+      - 'scripts/ci/verify_armory_campaign_trial.py'
+      - 'scripts/ci/verify_armory_pressure.py'
   push:
     branches: [main]
     paths:

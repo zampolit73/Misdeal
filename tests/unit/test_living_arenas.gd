@@ -230,8 +230,39 @@ func test_identical_real_battle_results_with_fx_on_and_off() -> void:
 			tested_encounters[encounter.encounter_id] = encounter.arena_id
 			tested_arenas[encounter.arena_id] = true
 	assert_eq(tested_arenas.size(), 16)
-	assert_eq(tested_encounters.size(), 23, "Includes the independent Cursed Armory resource")
+	# Pin the exact registered cohort; a missing encounter cannot be hidden by
+	# adding a different one, and special canonical routes stay covered separately.
+	var expected_encounters := {
+		"black_crossing": "black_crossing",
+		"black_lantern_road": "black_lantern_road",
+		"bone_crush": "bone_crush",
+		"bone_patrol": "crypt",
+		"bone_ritual": "bone_ritual",
+		"bone_shepherd": "graveyard",
+		"bone_swarm": "bone_swarm",
+		"bone_warden": "warden",
+		"court_of_the_mute": "court_of_the_mute",
+		"crypt_guard": "crypt",
+		"cursed_armory": "iron_wall",
+		"cursed_kennels": "crypt",
+		"death_wager": "ossuary",
+		"defiled_laboratory": "crypt",
+		"firing_square": "firing_square",
+		"funeral_procession": "graveyard",
+		"gallows_volley": "gallows",
+		"grave_bell": "graveyard",
+		"grave_crossfire": "grave_crossfire",
+		"graveyard_ambush": "graveyard",
+		"iron_wall": "iron_wall",
+		"last_bell": "last_bell",
+		"ossuary_gate": "ossuary",
+		"threadbare_theatre": "threadbare_theatre",
+	}
+	assert_eq(tested_encounters.size(), expected_encounters.size(), "All 24 registered Act I encounters")
+	for encounter_id: String in expected_encounters:
+		assert_eq(tested_encounters.get(encounter_id, ""), expected_encounters[encounter_id], encounter_id + " base arena")
 	assert_eq(tested_encounters.get("cursed_armory", ""), "iron_wall", "Canonical base arena route; dedicated forge is covered by Armory integration")
+	assert_eq(tested_encounters.get("cursed_kennels", ""), "crypt", "Registered Kennels base route; dedicated courtyard has its own integration")
 	act2_unprofiled.sort()
 	assert_eq(act2_unprofiled, ["act2_closing_market", "act2_false_receipt", "act2_two_uniforms"])
 
