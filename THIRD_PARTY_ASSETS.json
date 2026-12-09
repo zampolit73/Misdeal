@@ -3056,6 +3056,22 @@
         "assets/source_archive/combat_diversity_kennels_card/export.json": "46fabf5de0139a4d66b1b927382b471cc5ac4d4d571c504c48c98ea9997996bb",
         "assets/pixel/card_unification_v1/qa_kennels/b.webp": "cc9f9bfa552d409580fff0d8e53403f04b201687e0c46b6f421c43c5bfeff0bf"
       }
+    },
+    {
+      "id": "q01-concept-archive-import-marker",
+      "status": "verified",
+      "origin": "original",
+      "author": "DARK FORGE / Misdeal",
+      "revision": "Q01c empty Godot import marker only",
+      "obtained_on": "2026-12-10",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/QUALITY_STABILITY_Q01.md",
+      "rights_review": "Project-authored empty .gdignore configuration only; no third-party inputs and no change to the original concept images. This entry does not grant rights or change the legacy asset/release audit.",
+      "files": {
+        "assets/concepts/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
     }
   ],
   "release": {

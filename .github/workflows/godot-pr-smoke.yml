@@ -38,6 +38,10 @@ jobs:
         shell: bash
         run: python3 -m unittest discover -s scripts/ci -p 'test_smart_qa_select.py' -v
 
+      - name: Verify concept archive isolation
+        shell: bash
+        run: python3 scripts/ci/check_concept_archive.py
+
       - name: Determine SAFE native QA mode and affected scenes
         id: scope
         shell: bash
