@@ -1,6 +1,7 @@
 extends Control
 
 const SCENE_ROUTER := preload("res://scripts/core/scene_router.gd")
+const RUN_SAVE := preload("res://scripts/core/run_save_service.gd")
 
 const SQUAD_STATUS_SCENE := preload("res://scenes/table/squad_status.tscn")
 const FATE_SPREAD_SCENE := preload("res://scenes/table/fate_spread_overlay.tscn")
@@ -54,6 +55,7 @@ var fate_spread_overlay: Control
 var pending_fate_milestone := 0
 var default_wizard_line := ""
 var selection_locked := false
+var _choice_save_error := ""
 var deal_in_progress := false
 var dealt_offer_signature := ""
 var card_rest_positions: Dictionary = {}
@@ -580,7 +582,6 @@ func _on_offer_button_pressed(button: Button) -> void:
 	if RunState.is_card_held(card.card_id):
 		_set_wizard_line("«Нет-нет. Эту карту ты попросил придержать. Выбирай другую.»")
 		return
-	_clear_ledger_relic_mark()
 	_choose_card(card)
 
 func _on_offer_button_mouse_entered(button: Button) -> void:
@@ -960,7 +961,7 @@ func _apply_card_style(button: Button, card: RunCardData) -> void:
 func _preview_card(card: RunCardData) -> void:
 	if selection_locked:
 		return
-	_set_wizard_line(card.wizard_line)
+	_set_wizard_line(_choice_save_error if not _choice_save_error.is_empty() else card.wizard_line)
 
 func _set_wizard_line(message: String) -> void:
 	wizard_line.text = message
@@ -970,7 +971,7 @@ func _set_wizard_line(message: String) -> void:
 func _restore_wizard_line() -> void:
 	if selection_locked:
 		return
-	_set_wizard_line(default_wizard_line)
+	_set_wizard_line(_choice_save_error if not _choice_save_error.is_empty() else default_wizard_line)
 
 func _show_wizard_wager() -> void:
 	if deal_in_progress:
@@ -1126,11 +1127,25 @@ func _choose_card(card: RunCardData) -> void:
 	if not can_open_table_modal():
 		return
 
-	preload("res://scripts/core/run_save_service.gd").instance().write_slot(RunState)
+	# A fresh choice is destructive (offer, deck, mark, history). Do not
+	# accept it unless the existing pre-choice checkpoint can be written.
+	# An already-active card uses the legacy continuation path; a TABLE
+	# checkpoint cannot represent an unfinished active card.
+	var save := RUN_SAVE.instance()
+	if not RunState.has_active_card() and not save.write_slot(RunState):
+		_choice_save_error = "Сохранение не удалось. Карта не выбрана. Повторите попытку."
+		_set_wizard_line(_choice_save_error)
+		wizard_line.tooltip_text = save.error_message if not save.error_message.is_empty() else _choice_save_error
+		return
+	if not _choice_save_error.is_empty():
+		_choice_save_error = ""
+		wizard_line.tooltip_text = ""
+		_set_wizard_line(default_wizard_line)
 	var was_marked: bool = RunState.is_wizard_marked_card(card.card_id)
 	if not RunState.choose_card(card.card_id):
 		return
 
+	_clear_ledger_relic_mark()
 	selection_locked = true
 	_disable_offer_buttons()
 	hold_a_button.visible = false
