@@ -926,8 +926,14 @@ func _show_ending() -> void:
 	_button(panel, "Отправить в город", Rect2(180, 190, 540, 54), choose_ending.bind("city"))
 	_button(panel, "Вернуть деревням", Rect2(180, 256, 540, 54), choose_ending.bind("villages"), false)
 	var divide := _button(panel, "Разделить зерно по происхождению", Rect2(180, 322, 540, 54), choose_ending.bind("divide"), false)
-	divide.disabled = not (route.facts.has("grain_proof") and route.facts.has("transport"))
-	divide.tooltip_text = "Нужны сверенная ведомость и транспорт."
+	divide.name = "DivideGrainButton"
+	var proof := route.facts.has("grain_proof")
+	var transport := route.facts.has("transport")
+	divide.disabled = not (proof and transport)
+	var requirements := "Ведомость: %s  ·  Транспорт: %s" % ["есть" if proof else "нет", "есть" if transport else "нет"]
+	divide.tooltip_text = requirements
+	_label(panel, requirements, Rect2(45, 381, 810, 34), 16)
+	panel.get_child(panel.get_child_count() - 1).name = "GrainRequirements"
 
 func choose_ending(choice: String) -> bool:
 	if phase != "epilogue" or not _safe(): return false
