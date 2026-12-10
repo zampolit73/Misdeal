@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-17: verify exact mill source-layer extraction and stage offline V3 rigid spoke/blade geometry loop; backing draft still unapproved, no runtime changes.
+
 - 2026-12-10 — QC-17: independently verify Hay V2 and wheel B/C paired native evidence; reject wheel B/C visually, begin source-layer separation in isolated QA. No production runtime change.
 
 - 2026-12-10 — QC-17: Hay V2 retry and wheel-face A/B native jobs green; stage source-textured wheel-paddle C and B/C native recording. Perceptual and paired evidence review remain; no production runtime change.
