@@ -298,12 +298,16 @@ func _run() -> void:
 	b.combat_audio.diagnostic_cue.connect(_cue)
 	_connect_units(b)
 	if OS.has_environment("ARENA_MOTION_V2"):
+		if route == "scout_solo" and OS.get_environment("ARENA_MOTION_V2") != "LIVE":
+			b.battle_backdrop.call("configure_watchtower_rain_living", true)
 		var material: ShaderMaterial = b.battle_backdrop.material as ShaderMaterial
 		var expected_shader := "res://shaders/burning_hay_living.gdshader"
 		if route == "mill_water":
 			expected_shader = "res://shaders/mill_water_living.gdshader"
 		elif route == "water_gate":
 			expected_shader = "res://shaders/water_gate_living.gdshader"
+		elif route == "scout_solo":
+			expected_shader = "res://shaders/watchtower_rain_living.gdshader"
 		if material == null or material.shader.resource_path != expected_shader:
 			_fail("Expected production arena animation not active")
 			return
