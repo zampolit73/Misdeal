@@ -1,0 +1,55 @@
+name: QC-19 Hound source audition
+on:
+  push:
+    branches: [qa/qc19-hound-vocal]
+    paths:
+      - '.github/workflows/qc19-hound-source.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Acquire original CC0 recording for review outside player assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/hound-source"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          printf '%s\n' 'https://opengameart.org/content/dog-growl' 'https://opengameart.org/sites/default/files/dog-growl.ogg' 'bonebrah — Dog Growl — 2023-05-04 — CC0 1.0' 'https://creativecommons.org/publicdomain/zero/1.0/' > "$dest/source.txt"
+          curl --fail --location --retry 2 --connect-timeout 15 --max-time 90 --user-agent 'Misdeal source review/1.0' 'https://opengameart.org/sites/default/files/dog-growl.ogg' --output "$dest/original.ogg"
+          test "$(head -c 4 "$dest/original.ogg")" = OggS
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffprobe -v error -show_streams -show_format -of json "$dest/original.ogg" > "$dest/original_probe.json"
+          # One short audition edit, not approved runtime audio.
+          ffmpeg -nostdin -v error -i "$dest/original.ogg" -vn -af 'highpass=f=75,lowpass=f=6000,silenceremove=start_periods=1:start_duration=0.015:start_threshold=-48dB,atrim=duration=0.65,afade=t=in:st=0:d=0.012,afade=t=out:st=0.57:d=0.08' -ac 1 -ar 24000 -c:a pcm_s16le "$dest/hound-attack-audition.wav"
+          python3 - "$dest" <<'PY'
+          import array, hashlib, json, pathlib, sys, wave, math
+          p=pathlib.Path(sys.argv[1])
+          with wave.open(str(p/"hound-attack-audition.wav"),"rb") as w:
+              assert w.getnchannels()==1 and w.getsampwidth()==2 and w.getframerate()==24000
+              x=array.array("h",w.readframes(w.getnframes()))
+              assert 3600<=len(x)<=15600, "Clip too short or too long"
+              peak=max(map(abs,x))
+              assert peak>100 and peak<32767, "Silent or clipped clip; review source"
+              rms=math.sqrt(sum(v*v for v in x)/len(x))
+          report={"source_sha256":hashlib.sha256((p/"original.ogg").read_bytes()).hexdigest(),"edit_sha256":hashlib.sha256((p/"hound-attack-audition.wav").read_bytes()).hexdigest(),"sample_rate":24000,"samples":len(x),"seconds":len(x)/24000,"peak_dbfs":20*math.log10(peak/32768),"rms_dbfs":20*math.log10(rms/32768),"status":"audition only; not imported or licensed in game registry yet"}
+          (p/"report.json").write_text(json.dumps(report,indent=2)+"\n")
+          print(json.dumps(report,indent=2))
+          PY
+          (cd "$dest" && sha256sum original.ogg original_probe.json hound-attack-audition.wav report.json source.txt revision.txt > evidence.sha256)
+      - name: Retain source and audition evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qc19-hound-source-audition
+          path: ${{ runner.temp }}/hound-source/
+          if-no-files-found: error
+          retention-days: 14
