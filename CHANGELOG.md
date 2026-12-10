@@ -1,5 +1,8 @@
 # Misdeal — changelog
 
+## 2026-12-10 — Travel action contacts
+- Enable scoped mill repair and boat departure foley on the actual shared player; two native A/B gates and refusal pass. No change to approved visuals, route outcomes or duration.
+
 ## 2026-12-10 — QC-19 armor contact recovery
 - Recover closely spaced Knight armor contacts with a 50ms recipient-specific minimum; no change to combat or other cue dispositions in the native pair. Hound vocal retained. Subjective audio review remains open.
 

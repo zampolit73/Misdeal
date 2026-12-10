@@ -1,0 +1,32 @@
+{
+  "revision": "9a70445b75b0632f67935a9056d5e5a0a40e2940",
+  "run": 48627961841,
+  "status": "success",
+  "mill": {
+    "artifact": 16446226967,
+    "digest": "sha256:776575f0216471f9f0db96654525843358a467f700d52dbb7479c7ad3ec7804a",
+    "contacts": [
+      4.46666666666666,
+      4.91666666666665
+    ],
+    "pcm_sha256": [
+      "af47f035d9c7af26d1ca2253c20620bd51fe01fd27096adcd5f9759adc06d6fc",
+      "4e30074ae5110fb1a85adab10e86836cc8777f11e2b0007aff54d9c613ea21fc"
+    ]
+  },
+  "boat": {
+    "artifact": 16446921227,
+    "digest": "sha256:4333476c879ba2ddeb06c9c1d12153caef31860f0ccccf8d7af467f1a8b377c7",
+    "contacts": [
+      4.46666666666666,
+      7.61666666666664
+    ],
+    "pcm_sha256": [
+      "c153be6612e8db48ac3758c64a27c722b10a0fd1f6bcf393f499a7c08dfbd280",
+      "881e5e1bc5e05918e967f315f870912e98fcdca98fbddbc585562717c2c1e553"
+    ]
+  },
+  "pcm_frames_per_side": 463200,
+  "refusal": "headless B pass",
+  "scope": "runner log and artifact metadata; not independently downloaded; no subjective acceptance"
+}
