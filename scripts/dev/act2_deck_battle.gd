@@ -81,6 +81,7 @@ var burning_hay_living := true
 var water_gate_living := true
 var watchtower_rain_living := true
 var night_collectors_living := true
+var captains_yard_living := false
 var _trap_progress: Line2D
 var _snare_ring: Line2D
 
@@ -212,6 +213,8 @@ func _ready() -> void:
 		battle_backdrop.call("configure_watchtower_rain_living", true)
 	if road_card.id == "act2_night_collectors" and night_collectors_living:
 		battle_backdrop.call("configure_night_collectors_living", true)
+	if road_card.id == "act2_two_captains_yard" and captains_yard_living:
+		battle_backdrop.call("configure_captains_yard_living", true)
 	_setup_role_notice()
 	if not road_card.fight.has("target"):
 		return

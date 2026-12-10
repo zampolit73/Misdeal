@@ -4,6 +4,7 @@ extends SceneTree
 const ROUTES := {
 	"mill_water":"road_battle:act2_mill_channel",
 	"water_gate":"road_battle:act2_water_gate",
+	"captains_yard":"road_battle:act2_two_captains_yard",
 	"night_collectors":"road_battle:act2_night_collectors",
 	"last_bell_jack":"card:last_bell",
 	"two_uniforms":"road_battle:act2_two_uniforms",
@@ -299,6 +300,8 @@ func _run() -> void:
 	b.combat_audio.diagnostic_cue.connect(_cue)
 	_connect_units(b)
 	if OS.has_environment("ARENA_MOTION_V2"):
+		if route == "captains_yard" and OS.get_environment("ARENA_MOTION_V2") != "LIVE":
+			b.battle_backdrop.call("configure_captains_yard_living", true)
 		var material: ShaderMaterial = b.battle_backdrop.material as ShaderMaterial
 		var expected_shader := "res://shaders/burning_hay_living.gdshader"
 		if route == "mill_water":
@@ -309,6 +312,8 @@ func _run() -> void:
 			expected_shader = "res://shaders/watchtower_rain_living.gdshader"
 		elif route == "night_collectors":
 			expected_shader = "res://shaders/night_collectors_living.gdshader"
+		elif route == "captains_yard":
+			expected_shader = "res://shaders/captains_yard_living.gdshader"
 		if material == null or material.shader.resource_path != expected_shader:
 			_fail("Expected production arena animation not active")
 			return
