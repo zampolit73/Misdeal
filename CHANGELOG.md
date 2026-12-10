@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-17: independently confirm production Mill V2 and final isolated wheel V5 pair; add offline ZIP comparator to avoid repeated manual checks. No runtime change.
+
 - 2026-12-10 — QC-17: stage Water Gate source-local current in an isolated A/B branch; Mill production V2 native green, Hay main gate pending. No new main runtime change.
 
 - 2026-12-10 — QC-17: activate independently verified V2 water and flame/smoke on the two exact Act II arenas; retain original static wheel and isolated V4/V5. Native main gate pending.
