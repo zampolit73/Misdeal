@@ -144,3 +144,32 @@ func test_starting_styles_apply_the_authored_class_tradeoffs() -> void:
 			"mage":
 				assert_almost_eq(alt.splash_radius, base.splash_radius + 18.0, 0.01)
 				assert_almost_eq(alt.damage, base.damage * 0.92, 0.01)
+
+
+func test_act2_enemy_discoveries_persist_without_changing_legacy_achievements() -> void:
+	var old_awards: Dictionary = profile.achievements.duplicate(true)
+	var ids: Array = ARCHIVE.ACT2_ENEMY_IDS.duplicate()
+	ids.append_array(["jack", "invalid_enemy", "gart"])
+	profile.record_enemies(ids)
+	assert_eq(profile.enemies.size(), 11)
+	for id in ARCHIVE.ACT2_ENEMY_IDS:
+		assert_has(profile.enemies, id)
+	assert_eq(profile.achievements, old_awards)
+	var restored := ARCHIVE.new()
+	restored.open_profile(profile.path)
+	assert_eq(restored.enemies, profile.enemies)
+	assert_eq(ARCHIVE.ENEMY_IDS.size(), 26)
+
+
+func test_archive_identity_preserves_authored_paths_and_explicit_act2_copies() -> void:
+	var source := load("res://resources/units/royal_deserter_shield.tres") as UnitData
+	assert_eq(ARCHIVE.enemy_resource_id(source), "royal_deserter_shield")
+	var copy := source.duplicate() as UnitData
+	assert_eq(copy.resource_path, "")
+	assert_eq(ARCHIVE.enemy_resource_id(copy), "", "No role guessing")
+	copy.set_meta("archive_enemy_id", "royal_deserter_shield")
+	assert_eq(ARCHIVE.enemy_resource_id(copy), "royal_deserter_shield")
+	copy.set_meta("archive_enemy_id", "bone_warden")
+	assert_eq(ARCHIVE.enemy_resource_id(copy), "", "Only registered Act II runtime copies")
+	var old := load("res://resources/units/armory_watchman.tres") as UnitData
+	assert_eq(ARCHIVE.enemy_resource_id(old), "armory_watchman", "Keep distinct Act I IDs")

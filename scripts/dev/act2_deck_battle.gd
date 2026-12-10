@@ -169,7 +169,9 @@ func _spawn_unit(data: UnitData, team: int, spawn_position: Vector2, name_overri
 	# Garrison encounters explicitly retain authored shield/crossbow stats.
 	# Road patrols keep their existing lighter tier-specific values.
 	if team == 1 and not road_card.fight.get("native", false) and not road_card.fight.get("garrison", false) and data.visual_role in ["royal_deserter_shield", "road_deserter_crossbow"]:
+		var source_id := data.resource_path.get_file().get_basename()
 		data = data.duplicate() as UnitData
+		data.set_meta("archive_enemy_id", source_id)
 		var tier := int(road_card.tier)
 		var ranged := data.visual_role == "road_deserter_crossbow"
 		data.max_hp = (41.0 if ranged else 69.0) + 8.0 * tier

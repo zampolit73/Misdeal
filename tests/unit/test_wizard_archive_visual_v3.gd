@@ -177,3 +177,29 @@ func test_second_page_keeps_unknown_names_hidden_and_navigation_works() -> void:
 	assert_eq(relic._buttons[0].accessibility_name, "Скрытая реликвия")
 	relic._previous.pressed.emit()
 	assert_eq(relic._page, 0)
+
+
+func test_act2_bestiary_reuses_combat_art_and_hides_undiscovered_enemies() -> void:
+	profile.enemies = {"gart": true, "road_field_medic": true}
+	var before: Dictionary = profile.enemies.duplicate(true)
+	var screen := _open()
+	screen._tabs[1].pressed.emit()
+	var bestiary: Control = screen._bestiary
+	assert_eq(bestiary._count.text, "Встречено 2 / 37")
+	var index: int = bestiary._enemy_ids.find("gart")
+	bestiary._show_page(floori(float(index) / bestiary._page_size))
+	bestiary._slots[index % bestiary._page_size].pressed.emit()
+	assert_eq(bestiary._title.text, "Гарт")
+	assert_not_null(bestiary._portrait.texture)
+	assert_true(bestiary._description.text.contains("50%"))
+	index = bestiary._enemy_ids.find("royal_deserter_shield")
+	bestiary._show_page(floori(float(index) / bestiary._page_size))
+	bestiary._slots[index % bestiary._page_size].pressed.emit()
+	assert_eq(bestiary._title.text, "Неизвестный противник")
+	assert_null(bestiary._portrait.texture)
+	assert_eq(profile.enemies, before)
+	for id in ARCHIVE.ACT2_ENEMY_IDS:
+		var data := load("res://resources/units/%s.tres" % id) as UnitData
+		assert_not_null(data, id)
+		if data != null:
+			assert_not_null(bestiary._idle_portrait(data), id)
