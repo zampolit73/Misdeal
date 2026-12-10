@@ -87,6 +87,10 @@ func _run() -> void:
 	await _settle()
 	_check(is_instance_valid(table.squad_status) and not table.cards_root.visible, "real squad inspection owns view")
 	await _capture("squad", table)
+	_check(table.squad_status.has_node("Frame/CodexBook"), "approved Codex artwork active")
+	for host_path in ["Frame", "Frame/PortraitFrame", "Frame/BuildPanel", "Frame/RelicsPanel", "Frame/CommonPanel"]:
+		var chrome: Control = table.squad_status.get_node_or_null(host_path + "/_MisdealChrome")
+		_check(chrome != null and not chrome.is_visible_in_tree(), "no duplicate chrome " + host_path)
 	await _close_modal(table, ids)
 	table.offer_buttons[0].emit_signal("inspect_requested")
 	await _settle()
