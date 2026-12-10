@@ -26,17 +26,23 @@ func _run() -> void:
 func _eligible(card: Resource) -> bool:
 	return card != null and card.tier == 0 and card.resolution_type == "combat" and card.type_label == "БОЙ"
 
+# The historical comparison replaces a generic battle, not a canonical special
+# scene (which intentionally wins dispatch before the QA resolver). Keep the
+# combat-first prefix policy unchanged; restrict only the compared target.
+func _eligible_target(card: Resource) -> bool:
+	return _eligible(card) and card.card_id not in ["cursed_armory", "cursed_kennels"]
+
 func _choose_control_offer(options: Array, default_pick: Array) -> Array:
 	if state.cards_resolved+1 != target_slot:
 		return default_pick
 	for option in options:
-		if _eligible(option[1]):
+		if _eligible_target(option[1]):
 			target_card = option[1].card_id
 			return option
 	return default_pick
 
 func _should_replace() -> bool:
-	return is_instance_valid(state) and state.cards_resolved+1 == target_slot and not target_card.is_empty() and state.active_card_id == target_card and _eligible(state.get_card(target_card)) and state.selected_encounter_path == state.get_card(target_card).target_path
+	return is_instance_valid(state) and state.cards_resolved+1 == target_slot and not target_card.is_empty() and state.active_card_id == target_card and _eligible_target(state.get_card(target_card)) and state.selected_encounter_path == state.get_card(target_card).target_path
 
 func _control_scene_action(scene: Node, path: String) -> bool:
 	# Exercise Main -> Continue through the actual validated Reward checkpoint,
@@ -69,6 +75,12 @@ func _log(kind: String, fields: Dictionary = {}) -> void:
 	if not relevant:
 		return
 	var data := {"kind":kind,"role":role,"seed":run_seed,"policy":policy,"boss_plan":boss_plan,"slot":target_slot,"mode":trial_mode,"target":target_card,"details":fields}
+	if kind == "deal":
+		var eligible_targets: Array[String] = []
+		for offered_id: String in fields.get("offered", []):
+			if _eligible_target(state.get_card(offered_id)):
+				eligible_targets.append(offered_id)
+		data["eligible_targets"] = eligible_targets
 	var saved: Dictionary = save.read_slot(state)
 	data["save"] = {} if saved.is_empty() else {"scene":saved.scene,"phase":saved.phase,"active":saved.state.active_card_id,"resolved":saved.state.cards_resolved,"hp":saved.state.hero_current_hp,"gold":saved.state.gold,"formation":saved.state.combat_formation_by_card,"resolved_ids":saved.state.resolved_card_ids,"last_deal":saved.state.last_deal_pending}
 	data["save_error"] = save.error_message

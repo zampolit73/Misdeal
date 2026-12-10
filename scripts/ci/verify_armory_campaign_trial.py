@@ -10,6 +10,7 @@ FORGE = "res://scenes/dev/armory_campaign_trial/battle.tscn"
 REWARD = "res://scenes/reward/reward.tscn"
 TABLE = "res://scenes/table/table.tscn"
 QA_ID = "qa_diversity_cursed_armory"
+CANONICAL_SPECIAL_TARGETS = frozenset({"cursed_armory", "cursed_kennels"})
 BAD = ("SCRIPT ERROR", "Parse Error", "Assertion failed",
        "ARMORY_CAMPAIGN_TRIAL_FAIL", "ARMORY_ORIGINAL_ART_FAIL", "Failed to load script")
 
@@ -71,12 +72,14 @@ def check_route(control, trial, digest, mode, matched_card):
         need(FORGE not in route and not starts and not results, "unexpected replacement")
         return {"log_sha256": digest, "target": "", "end": compact_end(terminal),
                 "last_deals": last_deal_payments(control)}
+    need(matched_card not in CANONICAL_SPECIAL_TARGETS, f"canonical target {matched_card} is not a historical control")
     need(starts and len(starts) == len(results), "target start/result missing")
     expected = FORGE if mode == "forge" else BATTLE
     need(route.count(FORGE) == (len(starts) if mode == "forge" else 0), "replacement escaped target")
     for row in starts + results:
         a = row["actual"]
-        need(a["path"] == expected and not a["isolated"], "not actual campaign Battle")
+        need(a["path"] == expected and not a["isolated"],
+             f"{mode} target={matched_card}: expected {expected}, actual {a}")
         need(a["encounter"] == (QA_ID if mode == "forge" else matched_card), "wrong encounter")
         if mode == "forge":
             need(a["art"] and a["living"] and len(a["enemies"]) == 3, "wrong approved candidate")
@@ -139,6 +142,14 @@ def compare(directory, name):
     for key in ("role","seed","policy","boss_plan","slot","target","details"):
         need(da[key] == db[key], f"{name}: pre-selection mismatch {key}")
     target = da["target"]
+    # New drivers record the actual eligible subset. Historic logs without this
+    # field keep their original verification contract; never invent a target.
+    if "eligible_targets" in da or "eligible_targets" in db:
+        need(da.get("eligible_targets") == db.get("eligible_targets"), f"{name}: eligibility diverged")
+        eligible = da["eligible_targets"]
+        need(all(c in da["details"]["offered"] and c not in CANONICAL_SPECIAL_TARGETS for c in eligible),
+             f"{name}: invalid eligible target set {eligible}")
+        need(target == (eligible[0] if eligible else ""), f"{name}: wrong eligible target {target!r}")
     if target:
         need(da["details"]["chosen"] == db["details"]["chosen"] == target, "target not naturally offered")
         sa, sb = (rows(x[1],"battle_start")[0] for x in (a,b))

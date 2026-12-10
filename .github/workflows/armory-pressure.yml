@@ -1,6 +1,15 @@
 name: Cursed Armory natural wounded-party pressure
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/armory-pressure.yml'
+      - 'scripts/dev/armory_campaign_trial_run.gd'
+      - 'scripts/dev/armory_pressure_run.gd'
+      - 'scripts/ci/verify_armory_campaign_trial.py'
+      - 'scripts/ci/verify_armory_pressure.py'
+      - 'scripts/ci/test_verify_armory_pressure.py'
   push:
     branches: [main]
     paths:
@@ -10,6 +19,7 @@ on:
       - 'scripts/dev/act1_control_run.gd'
       - 'scripts/dev/combat_diversity_armory*.gd'
       - 'scripts/ci/verify_armory_pressure.py'
+      - 'scripts/ci/test_verify_armory_pressure.py'
       - 'scripts/ci/verify_armory_campaign_trial.py'
       - 'scripts/core/**'
       - 'scripts/battle/**'
@@ -29,6 +39,8 @@ jobs:
       GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
     steps:
       - uses: actions/checkout@v4
+      - name: Verify excluded-draw contracts
+        run: python3 -m unittest discover -s scripts/ci -p 'test_verify_armory_pressure.py' -v
       - name: Install checksum-verified Godot
         run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
       - name: Import

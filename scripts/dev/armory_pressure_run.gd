@@ -1,6 +1,14 @@
 extends "res://scripts/dev/armory_campaign_trial_run.gd"
 ## Actual campaign prefix, combat-first selection (no stats/HP/offer writes).
-## Stop after the target's resolved reward or a genuine terminal outcome.
+## Stop after the target's resolved reward, explicit ineligibility or a terminal outcome.
+var pressure_no_eligible := false
+
+# SceneTree.quit is deferred; never let the parent's current offer click
+# execute after recording an ineligible target.
+func _click(button: Variant, kind: String, data: Dictionary = {}) -> bool:
+	if pressure_no_eligible:
+		return false
+	return super._click(button, kind, data)
 
 func _choose_control_offer(options: Array, default_pick: Array) -> Array:
 	var position: int = state.cards_resolved + 1
@@ -11,8 +19,13 @@ func _choose_control_offer(options: Array, default_pick: Array) -> Array:
 		return default_pick
 	if position == target_slot:
 		var pick := super._choose_control_offer(options,default_pick)
-		if target_card.is_empty():
-			_log("pressure_end",{"status":"no_eligible_offer","state":_snapshot(),"offers":options.map(func(o):return o[1].card_id),"selected":selected})
+		if target_card.is_empty() and not pressure_no_eligible:
+			pressure_no_eligible = true
+			var offer_cards: Array[Dictionary] = []
+			for option in options:
+				var card: Resource = option[1]
+				offer_cards.append({"id":card.card_id,"tier":card.tier,"resolution_type":card.resolution_type,"type_label":card.type_label})
+			_log("pressure_end",{"status":"no_eligible_offer","state":_snapshot(),"offers":options.map(func(o):return o[1].card_id),"offer_cards":offer_cards,"selected":selected,"mode":trial_mode,"target_slot":target_slot})
 			quit(0)
 		return pick
 	return default_pick

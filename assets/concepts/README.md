@@ -1,0 +1,3 @@
+# Archived visual direction — not runtime art
+
+Both files were added as archival references: battle direction in `e17451b26657cc4e4af069e52ab569a337138ed1`, table direction in `904c24547f2ed4f0693df14157f7e8f63171d230`. Keep both original Git blobs and paths intact. The battle JPEG has an incomplete end marker; the exact full original is not recovered. Do not regenerate, repair by appending an EOI, or replace either approved reference without owner review. `.gdignore` prevents editor import, not a rights clearance. `scripts/ci/check_concept_archive.py` checks original hashes and direct references in the complete checkout; real Godot smoke must also pass. See [Q01 evidence](../../docs/QUALITY_STABILITY_Q01.md).
