@@ -206,6 +206,17 @@ func _configure_living_arena() -> void:
 	set_living_enabled(living_enabled)
 
 # QA-only reversible comparison; no campaign or persistence setting.
+# Exact Burning Hay plate only; use existing pause/result/clock lifecycle.
+func configure_burning_hay_living(enabled: bool) -> void:
+	if texture == null or texture.resource_path != "res://assets/pixel/battle/arenas/act2_southern_road/burning_hay.webp":
+		return
+	living_profile_id = ""
+	_configure_living_arena()
+	if enabled:
+		living_material = ShaderMaterial.new()
+		living_material.shader = preload("res://shaders/burning_hay_living.gdshader")
+	set_living_enabled(living_enabled)
+
 func set_living_motion_v5(enabled: bool) -> void:
 	living_motion_v5 = enabled and living_profile_id in LIVING_PROFILE.V5_PREVIEW and living_material != null
 	if living_material != null:

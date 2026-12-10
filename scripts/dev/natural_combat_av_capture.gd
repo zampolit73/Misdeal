@@ -295,6 +295,8 @@ func _run() -> void:
 		return
 	b.combat_audio.diagnostic_cue.connect(_cue)
 	_connect_units(b)
+	if route == "firepot_solo" and OS.has_environment("HAY_LIVING"):
+		b.battle_backdrop.call("configure_burning_hay_living", OS.get_environment("HAY_LIVING") == "B")
 	_log({"type":"route_start","scene":b.scene_file_path,"fixture":options,"jack_fixture":route=="last_bell_jack","fixed_fps":60,"variant":variant,"ranged_live":true})
 	var began := false
 	var last_wave_started := 0
@@ -325,6 +327,9 @@ func _run() -> void:
 			_fail("No battle after draw")
 			return
 		_sample(b)
+		if route == "firepot_solo" and OS.has_environment("HAY_LIVING"):
+			var plate: Control = b.battle_backdrop
+			_log({"type":"hay_living","active":plate.material != null,"elapsed":float(plate.living_elapsed),"finished":bool(plate.living_finished)})
 		if variant.begins_with("enemy97_"):
 			_sample_specials(b)
 		if variant == "enemy97_enemy101_live":
