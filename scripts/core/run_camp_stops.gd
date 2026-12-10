@@ -89,6 +89,33 @@ static func price(state: Node, item: String) -> int:
 	return amount
 
 
+# Read-only maximum savings on the *remaining* actual VIII stock.
+# Gold is deliberately not a constraint: this is an optimistic ceiling,
+# not a promise that the player can afford all the items.
+static func key_purchase_quote(state: Node) -> Dictionary:
+	var key_action := "relic/usurer_key"
+	var stop: Dictionary = state.camp_stop
+	if stop.get("slot", -1) != SHOP_SLOT or state.has_artifact("usurer_key"):
+		return {}
+	if key_action not in stop.stock or key_action in stop.sold:
+		return {}
+	var key: ArtifactData = state.get_artifact("usurer_key")
+	if key == null:
+		return {}
+	var cost := price(state, key_action)
+	var saving := 0
+	var count := 0
+	for item: String in stop.stock:
+		if not item.begins_with("relic/") or item == key_action or item in stop.sold:
+			continue
+		if state.has_artifact(item.get_slice("/", 1)):
+			continue
+		var regular := price(state, item)
+		saving += regular - ceili(float(regular) * key.effect_value)
+		count += 1
+	return {"cost": cost, "saving": saving, "net": saving - cost, "count": count}
+
+
 static func rest_fraction(state: Node) -> float:
 	var base: float = CHARTER.SCARS_REST if CHARTER.oath_applies(state.oath_rank, 2) else REST_HEAL
 	var flask: ArtifactData = state.get_relic_effects(state.protagonist_role).get("rest_bonus")

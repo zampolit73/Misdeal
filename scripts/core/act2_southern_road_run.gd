@@ -7,6 +7,14 @@ const RIVER := preload("res://scripts/event/act2_red_sails_rules.gd")
 const GART_BREAD := preload("res://scripts/event/act2_gart_bread.gd")
 const BOSS_ID := "act2_gart_xiii"
 const ACT_LENGTH := 12
+# Bounded candidate: existing early choices affect later purchases.
+# No new option, flag, asset, save field, ending or combat modifier.
+const ROAD_FAVORS := {
+	"act2_salt_for_flour": {"food": ["mill_repaired", 3, "Восстановленная мельница: скидка на муку."]},
+	"act2_carters_in_ditch": {"hire": ["carter_helped", 4, "Возчики помнят помощь: скидка на подводу."]},
+	"act2_last_lodging": {"rest": ["shelter_open", 3, "Семьи помнят укрытие: скидка на ночлег."]},
+}
+var road_favors_enabled := false
 # The existing narrative flags are also the journal's factual vocabulary.
 # Text only: no new conditions, rewards, outcomes or save fields.
 const FIGHT_FACT_COPY := {
@@ -108,6 +116,7 @@ func options(state: Node) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for option in active.get("options", []):
 		var entry: Dictionary = option.duplicate()
+		_apply_road_favor(entry)
 		entry.enabled = _available(state, entry)
 		if active.id == RIVER.LEDGER or active.id == RIVER.HEALER:
 			entry.gold = -RIVER.price(state, active.id, entry.id)
@@ -119,6 +128,20 @@ func options(state: Node) -> Array[Dictionary]:
 				GART_BREAD.FAMILY: entry.gold = -GART_BREAD.FAMILY_GOLD
 		result.append(entry)
 	return result
+
+func _apply_road_favor(entry: Dictionary) -> void:
+	if not road_favors_enabled:
+		return
+	var choices: Dictionary = ROAD_FAVORS.get(active.id, {})
+	var favor: Array = choices.get(entry.id, [])
+	if favor.is_empty() or not facts.has(favor[0]):
+		return
+	var original := int(entry.get("gold", 0))
+	if original >= 0:
+		return
+	entry.gold = mini(0, original + int(favor[1]))
+	entry.road_favor = favor[2]
+	entry.road_saving = entry.gold - original
 
 func _available(state: Node, option: Dictionary) -> bool:
 	match active.id:
@@ -179,6 +202,8 @@ func resolve_event(state: Node, option_id: String) -> String:
 				state.set_event_outcome(active.id, option_id)
 		var gold_delta: int = state.gold - original_gold
 		var summary := title
+		if option.has("road_favor"):
+			summary += " · " + String(option.road_favor)
 		if gold_delta != 0:
 			summary += " · %+d золота" % gold_delta
 		if healed > 0.0:

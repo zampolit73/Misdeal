@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## 2026-12-10 — Informed relic purchases and optional road consequences
+- Merchant displays real remaining-stock maximum key savings and owned-relic interactions; 32/32 focused tests passed.
+- Act II optional F6 experiment links three earlier choices to modest later discounts; 2/2 resolver tests passed, F6 toggle itself not separately validated. Normal campaign unchanged.
+
 ## 2026-12-10 — Travel action contacts
 - Enable scoped mill repair and boat departure foley on the actual shared player; two native A/B gates and refusal pass. No change to approved visuals, route outcomes or duration.
 

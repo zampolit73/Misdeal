@@ -314,3 +314,49 @@ func test_usurer_key_cannot_discount_its_own_purchase_and_flask_only_buff_rest()
 	RunState.record_battle_health("knight", maximum * 0.30)
 	assert_true(STOPS.apply(RunState, "rest"))
 	assert_almost_eq(RunState.get_hero_current_hp("knight"), maximum * 0.80, 0.01)
+
+
+func test_key_purchase_quote_uses_remaining_stock_and_never_spends_or_grants() -> void:
+	RunState.gold = 200
+	RunState.cards_resolved = 8
+	RunState.camp_stop = {"slot": 8, "stock": ["relic/usurer_key", "relic/iron_rosary", "relic/scar_seal", "heal"], "sold": []}
+	var original := RunState.camp_stop.duplicate(true)
+	assert_eq(STOPS.key_purchase_quote(RunState), {"cost": 50, "saving": 25, "net": -25, "count": 2})
+	assert_eq(RunState.camp_stop, original)
+	assert_eq(RunState.gold, 200)
+	assert_false(RunState.has_artifact("usurer_key"))
+	RunState.oath_rank = 1
+	var ordinary := STOPS.price(RunState, "relic/iron_rosary")
+	var premium := STOPS.price(RunState, "relic/scar_seal")
+	var saving := ordinary - ceili(ordinary * 0.8) + premium - ceili(premium * 0.8)
+	assert_eq(STOPS.key_purchase_quote(RunState).saving, saving)
+	RunState.oath_rank = 0
+	assert_true(STOPS.apply(RunState, "relic/iron_rosary"))
+	assert_eq(STOPS.key_purchase_quote(RunState), {"cost": 50, "saving": 15, "net": -35, "count": 1})
+	assert_true(STOPS.apply(RunState, "relic/usurer_key"))
+	assert_true(STOPS.key_purchase_quote(RunState).is_empty())
+	assert_eq(STOPS.price(RunState, "relic/scar_seal"), 60)
+	assert_true(STOPS.apply(RunState, "leave"))
+	assert_true(STOPS.key_purchase_quote(RunState).is_empty())
+
+
+func test_merchant_key_face_updates_and_held_relic_links_are_read_only() -> void:
+	RunState.gold = 200
+	RunState.cards_resolved = 8
+	RunState.camp_stop = {"slot": 8, "stock": ["relic/usurer_key", "relic/iron_rosary", "relic/shieldbond", "heal"], "sold": []}
+	RunState.recruit_companion("ranger", "QA")
+	RunState.add_artifact("dead_mans_shield")
+	var view := preload("res://scripts/table/merchant_view.gd").new()
+	add_child_autofree(view)
+	view.build("QA", "QA")
+	await get_tree().process_frame
+	var key: Dictionary = view._offers["relic/usurer_key"]
+	assert_string_contains(key.description.text, "до 20")
+	assert_string_contains(key.button.tooltip_text, "-30")
+	assert_string_contains(view._offers["relic/shieldbond"].button.tooltip_text, "СВЯЗКА")
+	assert_eq(RunState.gold, 200)
+	assert_false(RunState.has_artifact("shieldbond"))
+	assert_true(STOPS.apply(RunState, "relic/iron_rosary"))
+	view.refresh()
+	assert_string_contains(key.description.text, "до 10")
+	assert_string_contains(key.button.tooltip_text, "-40")
