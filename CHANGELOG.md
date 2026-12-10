@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-08 Mill packed B4 improves caption separation; spread pending. QC-16 temporary Jack silhouette cue staged, no new main runtime change. [Evidence/checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
+
 - 2026-12-10 — QC-08: Mill B4 safe lane retention candidate staged in QA branch using existing A/B native runner; production Mill unchanged pending bounded motion comparison. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
 
 - 2026-12-10 — QC-08: enable owner-aware cached Armory preparation captions after native A/B and idle stability evidence; no art, combat rules or live HUD lane changes. Next Mill. [Evidence](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
