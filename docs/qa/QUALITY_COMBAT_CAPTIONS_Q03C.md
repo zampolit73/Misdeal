@@ -1,0 +1,7 @@
+# Q03c — Armory joined caption candidate
+
+10.12.2026; isolated branch only, base `07d5f6aa62cd9a0c14712fd7a09e188f2cf71a9a`. Motion Q03b restarted after typed-array capture failure; no motion conclusions yet. Static Q03a source demonstrates watchman HP-bottom to ink-top gap 178–180 px in formation 0.
+
+A uses exact existing layout. B enables one instance-only flag after freeze: the existing joined enemy HP/name block can additionally search horizontal offsets ±100..225 with the same obstacle union, screen bounds, padding, vertical lanes and original candidate as fallback. Search only when joining names during preparation; no change to live combat, existing hero captions, input, UnitData, actor transforms, art or mechanics. Flag false by default. Do not merge this branch as implementation.
+
+Four setups (both formations × solo/trio), same mounted frame, eight native 1280×720 PNGs. Actual painted bounds, HP/name bounds, leader displacement from authored anchor, intersections and gap reported. PASS refers only to valid capture. Candidate must reduce abnormal watchman displacement and not increase caption/body or caption/caption intersections; horizontal side labels must remain unambiguous, native review required. Gap may become signed if bar is alongside rather than above; compare actual leader displacement and image, not vertical gap alone. If no improvement, reject B. Next inspect screenshots; retain old A in main. Q03b motion capture independent.

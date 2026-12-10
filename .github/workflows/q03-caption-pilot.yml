@@ -1,0 +1,58 @@
+name: Q03 Armory caption A B pilot
+on:
+  push:
+    branches: [qa/quality-q03-caption-pilot]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  caption-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/q03-caption"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/q03-caption/import.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/q03-caption/import.log"
+      - name: Capture same native frame with two caption layouts
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/q03-caption"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 160s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
+            env LIBGL_ALWAYS_SOFTWARE=1 /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --path . --windowed \
+            --resolution 1280x720 --rendering-method gl_compatibility --script res://scripts/dev/q03_native_caption_capture.gd -- "$dest" 2>&1 | tee "$dest/capture.log"
+          grep -Fq Q03_CAPTION_CAPTURE_PASS "$dest/capture.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|Q03_CAPTION_FAIL' "$dest/capture.log"
+          python3 - <<'PY'
+          import json, os, pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"q03-caption"
+          d=json.loads((p/"measurements.json").read_text())
+          assert not d["failures"]
+          assert {(c["formation"],c["party"]) for c in d["cases"]} == {(0,1),(0,3),(1,1),(1,3)}
+          assert len(list(p.glob("*.png"))) == 8
+          report=[]
+          for c in d["cases"]:
+              a,b=c["variants"]
+              assert [a["variant"],b["variant"]] == ["A","B"]
+              assert a["factor"]==b["factor"]==1.0
+              assert [(x["role"],x["ink"]) for x in a["actors"]]==[(x["role"],x["ink"]) for x in b["actors"]]
+              # Report candidate regressions without relabeling capture failure.
+              k=["hp_body_aabb_pairs","caption_body_aabb_pairs","caption_pairs"]
+              old=next(x for x in a["actors"] if x["role"]=="bone_thrall")
+              new=next(x for x in b["actors"] if x["role"]=="bone_thrall")
+              report.append({"formation":c["formation"],"party":c["party"],"A_leader":old["leader_displacement"],"B_leader":new["leader_displacement"],"A_gap":old["hp_bottom_to_ink_top"],"B_gap":new["hp_bottom_to_ink_top"],"regressions":[x for x in k if b[x]>a[x]]})
+          (p/"comparison.json").write_text(json.dumps(report,indent=2))
+          print("Q03_CAPTION_COMPARISON",json.dumps(report))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q03-caption-pilot
+          path: ${{ runner.temp }}/q03-caption
+          retention-days: 14

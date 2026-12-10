@@ -143,3 +143,41 @@ func _caption_obstacles() -> Array[Rect2]:
 
 func _join_enemy_caption(unit: BattleUnit) -> bool:
 	return original_art_ready and unit.team == 1 and unit.qa_contact_frames != null and not combat_live and not battle_finished
+
+
+# Q03c isolated comparison. False on every ordinary route; only the
+# disposable native capture toggles this instance flag after mounting.
+var qa_caption_side_lanes := false
+var _q03_join_search := false
+
+func _joined_enemy_readout(unit: BattleUnit, occupied: Array[Rect2]) -> Rect2:
+	_q03_join_search = qa_caption_side_lanes
+	var result := super._joined_enemy_readout(unit, occupied)
+	_q03_join_search = false
+	return result
+
+func _readout_rect(anchor: Vector2, extent: Vector2, occupied: Array[Rect2], prefer_up: bool) -> Rect2:
+	var baseline := super._readout_rect(anchor, extent, occupied, prefer_up)
+	if not _q03_join_search:
+		return baseline
+	var area := Rect2(8.0, 145.0, 1264.0, 411.0)
+	anchor.x = clampf(anchor.x, area.position.x, area.end.x - extent.x)
+	anchor.y = clampf(anchor.y, area.position.y, area.end.y - extent.y)
+	var best := baseline
+	var best_distance := baseline.position.distance_squared_to(anchor) if _float_lane_clear(baseline, area, occupied) else INF
+	var lane_height := extent.y + 5.0
+	# Preserve the existing joined name and HP block, obstacle union and
+	# priority. Extend only horizontal candidate search, never actor placement.
+	for lane in range(14):
+		var dy := lane * lane_height
+		if dy * dy >= best_distance:
+			break
+		for direction in [-1.0 if prefer_up else 1.0, 1.0 if prefer_up else -1.0]:
+			for dx in [-100.0, 100.0, -125.0, 125.0, -150.0, 150.0, -175.0, 175.0, -200.0, 200.0, -225.0, 225.0]:
+				var candidate := Rect2(anchor + Vector2(dx, direction * dy), extent)
+				var distance := candidate.position.distance_squared_to(anchor)
+				if distance >= best_distance or not _float_lane_clear(candidate, area, occupied):
+					continue
+				best = candidate
+				best_distance = distance
+	return best
