@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-17: enable independently verified Burning Hay and Mill Channel local environment motion; unchanged gameplay and PCM. Final damage caption gate pending. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
+
 - 2026-12-10 — QC-08: stage actual HP-loss combat captions; focused unit gate pending; QC-17 both native arena runs identified. Final bounded queue, no production change. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
 
 - 2026-12-10 — QC-17: stage local Mill Channel waterfall/reflections on exact approved source; Burning Hay and Mill native A/B pending, no production runtime change. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
