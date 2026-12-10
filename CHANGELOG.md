@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-19: separate hound audio profile and CC0 source audition candidate, no asset import or production audio changes. Main smoke docs-only; runtime integration still pending.
+
 - 2026-12-10 — QC-19: rebase isolated Ranger contact anchor onto live Mage/C3 and launch single native pair; Knight recovery partial evidence, remaining gates pending.
 
 - 2026-12-10 — QC-19: activate paired-native-verified primary Mage crystal fracture (local visual only); 12891 exact original rows and exact PCM; stage isolated Ranger contact anchoring, NOT RUN.
