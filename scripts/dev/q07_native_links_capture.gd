@@ -116,7 +116,7 @@ func _linked_route() -> void:
 	_check(line.text == wager, "actual offer debt summary")
 	await _save("wager_result",{"text":line.text})
 	await _event_frame("act2_carters_in_ditch","fix","cart_unlocked",true)
-	var cart := host.route.resolve_event(state,"fix")
+	var cart: String = host.route.resolve_event(state,"fix")
 	_check(cart == "Подвода починена найденным колесом" and host.route.facts.has("transport") and state.gold == 46, "actual linked repair")
 	_check(host.route.facts.has("wheel"), "existing persistent fact not consumed")
 	_check(not host.route.facts.has("grain_proof"), "no implied proof")
