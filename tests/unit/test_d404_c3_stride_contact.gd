@@ -70,3 +70,55 @@ func test_non_c3_walk_is_still_wall_clock_driven() -> void:
 	assert_eq(skeleton.frame_state, "walk")
 	assert_eq(skeleton.art_sprite.texture, skeleton.sprite_frames.get_frame_texture("walk", 1),
 		"All enemies and archived v2 sprites retain their old walk cadence")
+
+
+# QC-16: existing D404 hold remains the A control; B changes only the
+# displayed texture after a genuine stationary dwell, not the walk clock.
+func test_opt_in_hero_stop_settles_only_extended_walk_pose() -> void:
+	for role in HEROES:
+		var hero := _actor(role)
+		hero.qa_hero_walk_settle = true
+		hero.combat_started = true
+		hero.visual_moving = true
+		hero._update_frame_animation(1.0 / 60.0)
+		hero.position.x += 13.0
+		hero._update_frame_animation(1.0 / 60.0)
+		var extended := hero.sprite_frames.get_frame_texture("walk", 1)
+		assert_eq(hero.art_sprite.texture, extended, role)
+		hero.visual_moving = false
+		var clock := hero.frame_time
+		for i in range(2):
+			hero._present_walk_settle(Vector2.ZERO, 1.0 / 60.0)
+			assert_eq(hero.art_sprite.texture, extended, role + " no premature settle")
+		hero._present_walk_settle(Vector2.ZERO, 1.0 / 60.0)
+		assert_eq(hero.art_sprite.texture, hero.sprite_frames.get_frame_texture("idle", 0), role)
+		assert_eq(hero.frame_state, "walk", role + " logical hysteresis remains")
+		assert_eq(hero.frame_time, clock, role + " distance clock unchanged")
+		hero.visual_moving = true
+		hero.position.x += 2.0
+		hero._update_frame_animation(1.0 / 60.0)
+		hero._present_walk_settle(Vector2(2.0, 0.0), 1.0 / 60.0)
+		assert_eq(hero.art_sprite.texture, extended, role + " resumed gait uses original clock")
+		assert_eq(hero._walk_settle_elapsed, 0.0)
+		hero.visual_moving = false
+		hero._play_frame_one_shot("attack")
+		var attack_pose := hero.art_sprite.texture
+		hero._present_walk_settle(Vector2.ZERO, 0.2)
+		assert_eq(hero.art_sprite.texture, attack_pose, role + " strike owns pose")
+		hero._play_frame_one_shot("hit")
+		var hit_pose := hero.art_sprite.texture
+		hero._present_walk_settle(Vector2.ZERO, 0.2)
+		assert_eq(hero.art_sprite.texture, hit_pose, role + " recoil owns pose")
+
+
+func test_default_hero_and_jack_do_not_use_candidate_settle() -> void:
+	for role in ["knight", "jack"]:
+		var actor := _actor(role)
+		actor.qa_hero_walk_settle = role == "jack"
+		actor.combat_started = true
+		actor.frame_state = "walk"
+		actor.visual_moving = false
+		var extended := actor.sprite_frames.get_frame_texture("walk", 1)
+		actor.art_sprite.texture = extended
+		actor._present_walk_settle(Vector2.ZERO, 0.2)
+		assert_eq(actor.art_sprite.texture, extended, role + " remains on original renderer")

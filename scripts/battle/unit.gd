@@ -33,6 +33,8 @@ var _hit_recovery_started := false
 # Settle a stopped human enemy out of an extended walking pose.
 const WALK_SETTLE_ROLES := ["road_deserter_crossbow","royal_deserter_shield","road_firepot"]
 var _walk_settle_elapsed := 0.0
+# QC-16 experiment: exact approved C3 hero art, opt-in only.
+var qa_hero_walk_settle := false
 # Horizontal visual travel dead zone (pixels/sec), not a movement rule.
 const WALK_FACING_SPEED := 18.0
 const WALK_FACING_HORIZONTAL_RATIO := 0.55
@@ -1617,12 +1619,13 @@ func _present_hit_recovery(displacement: Vector2, delta: float) -> void:
 # Visual presentation only. The original distance-driven walk clock,
 # hysteresis and idle RNG stay intact. Never replace wind-up or recoil.
 func _present_walk_settle(displacement: Vector2, delta: float) -> void:
-	if team != 1 or (visual_role not in WALK_SETTLE_ROLES and not (qa_walk_settle and qa_contact_frames != null and sprite_frames == qa_contact_frames)):
+	var hero_candidate := qa_hero_walk_settle and team == 0 and ANIMATION_LIBRARY.is_live_c3_hero_frames(visual_role, sprite_frames)
+	if not hero_candidate and (team != 1 or (visual_role not in WALK_SETTLE_ROLES and not (qa_walk_settle and qa_contact_frames != null and sprite_frames == qa_contact_frames))):
 		return
 	if not alive or not combat_started or frame_state != "walk" or attack_animating or visual_moving or displacement.length() >= 0.20:
 		_walk_settle_elapsed = 0.0
 		return
-	if not uses_polished_enemy_art or not (_live_enemy_contact_sync() or (visual_role == "road_deserter_crossbow" and _live_pet_crossbow_contact_sync())):
+	if not hero_candidate and (not uses_polished_enemy_art or not (_live_enemy_contact_sync() or (visual_role == "road_deserter_crossbow" and _live_pet_crossbow_contact_sync()))):
 		_walk_settle_elapsed = 0.0
 		return
 	if sprite_frames.get_frame_count("walk") != 6 or sprite_frames.get_frame_count("idle") < 1:

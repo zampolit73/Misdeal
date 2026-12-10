@@ -100,6 +100,8 @@ func _connect_units(b: Control) -> void:
 	for u: BattleUnit in b.units:
 		if u.visual_role=="jack": jack_seen=true
 		if not u.diagnostic_attack.is_connected(_attack):
+			# Only the isolated recorder may opt into the QC-16 hero candidate.
+			u.qa_hero_walk_settle = OS.get_environment("HERO_WALK_SETTLE") == "B"
 			u.diagnostic_attack.connect(_attack)
 			u.diagnostic_damage.connect(_damage)
 			if (variant.begins_with("enemy96_") or variant.begins_with("enemy97_")):
@@ -143,6 +145,10 @@ func _sample(b: Control) -> void:
 				"art_scale":[u.art_sprite.scale.x,u.art_sprite.scale.y],"root_scale":[u.scale.x,u.scale.y],
 				"art_rotation":u.art_sprite.rotation,"state_elapsed":u.frame_time})
 		_log(a)
+		if OS.has_environment("HERO_WALK_SETTLE") and u.team == 0 and u.visual_role in ["knight", "ranger", "mage"] and u.sprite_frames != null:
+			# Separate row so the existing gameplay stream can be compared unchanged.
+			var actual_idle := u.art_sprite.texture == u.sprite_frames.get_frame_texture("idle", 0)
+			_log({"type":"hero_stop_pose","id":key,"role":u.visual_role,"enabled":u.qa_hero_walk_settle,"state":u.frame_state,"walk_cel":cel if u.frame_state == "walk" else -1,"idle_zero":actual_idle,"settle_elapsed":u._walk_settle_elapsed,"dx":d.x,"dy":d.y,"moving":u.visual_moving,"attacking":u.attack_animating,"alive":u.alive,"combat_started":u.combat_started})
 
 # Observe the actual special controllers, not synthetic ability calls.
 func _sample_specials(b: Control) -> void:
