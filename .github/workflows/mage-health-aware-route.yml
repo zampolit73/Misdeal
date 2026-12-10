@@ -1,0 +1,62 @@
+name: Mage matched development policy
+on:
+  push:
+    branches: [qa/mage-health-aware-route]
+    paths: ['.github/workflows/mage-health-aware-route.yml']
+permissions:
+  contents: read
+jobs:
+  comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare same-seed natural routes with only reward policy changed
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/revision.txt
+          timeout 300s "$godot" --headless --path . --editor --import --quit > evidence/import.log 2>&1
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+          for variant in control health_aware; do
+            export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-mage-XXXXXX)
+            script=act1_control_run.gd
+            if [[ "$variant" == health_aware ]]; then script=act1_mage_health_aware_run.gd; fi
+            timeout 240s "$godot" --headless --fixed-fps 60 --path . --script "res://scripts/dev/$script" -- mage 29003 recruit staged > "evidence/$variant.log" 2>&1
+            ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "evidence/$variant.log"
+          done
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          result={}
+          for mode in ("control","health_aware"):
+              rows=[json.loads(l[8:]) for l in Path(f"evidence/{mode}.log").read_text().splitlines() if l.startswith("CONTROL ")]
+              end=[r for r in rows if r["kind"]=="summary"]
+              assert len(end)==1 and end[0]["status"]=="ended"
+              r=end[0]
+              assert r["role"]=="mage" and r["seed"]==29003 and r["policy"]=="recruit" and r["boss_plan"]=="staged"
+              s=r["state"]
+              assert (s["boss"] is True and s["failed"] is False) or (s["boss"] is False and s["failed"] is True)
+              changes=[x for x in rows if x.get("health_aware")]
+              assert not changes or mode=="health_aware"
+              for x in changes:
+                  assert x["id"]!=x["first"] and x["id"] in [o["id"] for o in x["offers"]]
+              result[mode]={"won":s["boss"],"battles":r["battles"],"wins":r["wins"],"last_deals":r["last_deals"],"selected":r["selected"],"upgrades":s["build"]["hero_upgrade_ids"],"changes":changes,"mage_max_hp":s["build"]["effective"].get("mage",{}).get("hp"),"boss_results":[{"won":b["won"],"hp":b["hp"]} for b in r["battle_results"] if b["encounter"]=="bone_warden"]}
+          Path("evidence/comparison.json").write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          for mode,r in result.items():
+              print("MAGE_POLICY_RESULT", mode, json.dumps({**r,"changes":[{"first":x["first"],"selected":x["id"],"offers":x["offers"]} for x in r["changes"]]},ensure_ascii=False))
+          assert result["health_aware"]["changes"], "No alternative selection exercised; inconclusive comparison"
+          PY
+          if python3 -c 'import json; exit(0 if json.load(open("evidence/comparison.json"))["health_aware"]["won"] else 1)'; then
+            timeout 240s "$godot" --headless --fixed-fps 60 --path . --script res://scripts/dev/act2_campaign_natural_smoke.gd -- 713 2>&1 | tee evidence/act2.log
+            grep -Fq 'ACT II natural campaign: 126/126 checks; 0 failures' evidence/act2.log
+            ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/act2.log
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mage-health-aware-comparison
+          path: evidence/
+          retention-days: 30
