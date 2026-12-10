@@ -2,6 +2,7 @@ extends SceneTree
 # QA only. One authentic isolated F6 fight per process; Movie Maker records
 # actual framebuffer and mixer on a fixed 60 Hz clock. No damage injection.
 const ROUTES := {
+	"mill_water":"road_battle:act2_mill_channel",
 	"last_bell_jack":"card:last_bell",
 	"two_uniforms":"road_battle:act2_two_uniforms",
 	"bone_warden":"card:bone_warden",
@@ -295,6 +296,20 @@ func _run() -> void:
 		return
 	b.combat_audio.diagnostic_cue.connect(_cue)
 	_connect_units(b)
+	if OS.has_environment("ARENA_MOTION_V2"):
+		var material: ShaderMaterial = b.battle_backdrop.material as ShaderMaterial
+		if material == null or material.shader.resource_path != ("res://shaders/mill_water_living.gdshader" if route == "mill_water" else "res://shaders/burning_hay_living.gdshader"):
+			_fail("Expected production arena animation not active")
+			return
+		material.set_shader_parameter("visible_motion_v2", true)
+		var wheel_variant := OS.get_environment("ARENA_MOTION_V2")
+		var atlas_image := Image.new()
+		if atlas_image.load(OS.get_environment("MILL_WHEEL_ATLAS")) != OK or atlas_image.get_size() != Vector2i(1600, 2145):
+			_fail("Wheel atlas missing or wrong dimensions")
+			return
+		var atlas_texture := ImageTexture.create_from_image(atlas_image)
+		material.set_shader_parameter("wheel_atlas", atlas_texture)
+		material.set_shader_parameter("wheel_atlas_enabled", wheel_variant == "B")
 	_log({"type":"route_start","scene":b.scene_file_path,"fixture":options,"jack_fixture":route=="last_bell_jack","fixed_fps":60,"variant":variant,"ranged_live":true})
 	var began := false
 	var last_wave_started := 0
@@ -325,6 +340,12 @@ func _run() -> void:
 			_fail("No battle after draw")
 			return
 		_sample(b)
+		if OS.has_environment("ARENA_MOTION_V2"):
+			var plate: Control = b.battle_backdrop
+			var material: ShaderMaterial = plate.material as ShaderMaterial
+			_log({"type":"arena_motion_v2","enabled":bool(material.get_shader_parameter("wheel_atlas_enabled")),"elapsed":float(plate.living_elapsed),"finished":bool(plate.living_finished)})
+			if i in [0, 15, 30, 45, 59, 180]:
+				root.get_texture().get_image().save_png(out.path_join("arena_%d.png" % i))
 		if variant.begins_with("enemy97_"):
 			_sample_specials(b)
 		if variant == "enemy97_enemy101_live":
