@@ -1,0 +1,46 @@
+name: Gameplay native visual review
+on:
+  push:
+    branches: [qa/gameplay-visual-acceptance]
+    paths: ['.github/workflows/gameplay-visual-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import and capture real game UI
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          if ! command -v xvfb-run >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri
+          fi
+          export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-visual-XXXXXX)
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/revision.txt
+          timeout 300s "$godot" --headless --path . --editor --import --quit > evidence/import.log 2>&1
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+          timeout 120s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$godot" --path . --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --script res://scripts/dev/gameplay_visual_review.gd -- "$PWD/evidence" 2>&1 | tee evidence/capture.log
+          grep -Fq 'GAMEPLAY_VISUAL_RESULT 9/9 frames; 0 failures' evidence/capture.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/capture.log
+          python3 - <<'PY'
+          import struct
+          from pathlib import Path
+          frames=sorted(Path("evidence").glob("*.png"))
+          assert len(frames)==9
+          for p in frames:
+              raw=p.read_bytes()
+              assert raw[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack(">II",raw[16:24])==(1280,720)
+          PY
+          (cd evidence && sha256sum *.png revision.txt > manifest.sha256)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gameplay-native-visual-review
+          path: evidence/
+          retention-days: 30
