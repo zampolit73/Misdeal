@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-19: activate paired-native-verified primary Mage crystal fracture (local visual only); 12891 exact original rows and exact PCM; stage isolated Ranger contact anchoring, NOT RUN.
+
 - 2026-12-10 — QC-16: activate native-verified guarded C3 hero stop settle; 20 changed display samples, exact gameplay and audio. QC-19: isolated Mage contact VFX candidate, native QA pending.
 
 - 2026-12-10 — QC-17: Captains Yard LIVE gate verified; exact gameplay and PCM payload; close current scoped arena technical gates. QC-16: launch isolated Knight/Mage late HIT A/B; results pending.

@@ -1,0 +1,36 @@
+{
+  "qa_revision": "133952c378cf89e0022ce825a7138ce8db8413bc",
+  "run": 48610021644,
+  "verified_zip_count": 2,
+  "verified_manifest_members": 20,
+  "focused_gut": {
+    "tests": 2,
+    "passed": 2,
+    "assertions": 1807
+  },
+  "routes": [
+    {
+      "route": "captains_yard",
+      "artifact_id": 16436815959,
+      "sha256": "d1457c19668eb364af8f421a94d3e853ed5b3809be4eb4a4a14fe6db81e0f4b5",
+      "native_frames_per_side": 1035,
+      "matched_original_rows": 6574,
+      "visual_samples": 1029,
+      "primary_active_samples": 60,
+      "secondary_active_samples": 0,
+      "pcm_payload_sha256": "658ff1cfdd32d8e412cb9798ec378a63e65b8f0e7713c2a68718a67201bab34a"
+    },
+    {
+      "route": "last_bell_jack",
+      "artifact_id": 16436795912,
+      "sha256": "616933cfcd659a59872c6d07a56810c49ea9e3eb601ea8a34d371bf4de919bbc",
+      "native_frames_per_side": 763,
+      "matched_original_rows": 6317,
+      "visual_samples": 757,
+      "primary_active_samples": 69,
+      "secondary_active_samples": 45,
+      "pcm_payload_sha256": "dc4d9a2520170acb9b57d51f17cf1a7904dee7f7f93c5a2a61fac2f2fd529cd9"
+    }
+  ],
+  "verified": "CRC, published archive hashes, manifest, normalized original rows, exact mark lists/lifetimes, exact PCM format/payload and terminal cleanup independently compared. Six distinct primary hits with two native-scale offsets each inspected as paired stills; actual video retained, no human 1x approval. B core is visibly stronger without large screen overlap in sampled frames; no performance claim. Production activation exact drawing only. Integrated tests pending."
+}

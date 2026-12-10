@@ -250,7 +250,42 @@ func _arcane_cinders(mark: Dictionary, progress: float, fade: float) -> void:
 	if mark.hit:
 		var side := -1.0 if target.x < source.x else 1.0
 		var center := target + Vector2(-side * 13.0, CHEST_Y)
-		_cinder_cluster(center, progress, fade, 24.0 if not mark.secondary else 13.0, 7 if not mark.secondary else 4, palette)
+		if mark.role == "mage" and not mark.secondary:
+			var bearing := source.direction_to(target)
+			if bearing.is_zero_approx(): bearing = Vector2.RIGHT
+			for facet in _mage_crystal_facets(bearing, progress):
+				var points := PackedVector2Array()
+				for p: Vector2 in facet.points:
+					points.append((center + p).round())
+				_ranged_canvas.draw_colored_polygon(points, Color(facet.tint, fade * float(facet.alpha)))
+		else:
+			_cinder_cluster(center, progress, fade, 24.0 if not mark.secondary else 13.0, 7 if not mark.secondary else 4, palette)
+
+
+
+# A finite cluster of angular crystal facets, not a beam or another hit.
+# The first few frames show a contrasting split core; then five fragments
+# separate in the existing 0.24 s window. Local offsets only, no RNG.
+static func _mage_crystal_facets(bearing: Vector2, progress: float) -> Array[Dictionary]:
+	var facets: Array[Dictionary] = []
+	var t := clampf(progress, 0.0, 1.0)
+	var normal := bearing.orthogonal()
+	var spread := 1.0 - pow(1.0 - t, 2.0)
+	if t < 0.30:
+		var core_scale := 1.0 - t * 1.8
+		facets.append({"points": PackedVector2Array([-bearing * 10.0 * core_scale, -normal * 11.0 * core_scale, bearing * 12.0 * core_scale, normal * 10.0 * core_scale]), "tint": INK, "alpha": 0.84})
+		facets.append({"points": PackedVector2Array([-bearing * 8.0 * core_scale, -normal * 8.0 * core_scale, bearing * 8.0 * core_scale, normal * 6.0 * core_scale]), "tint": SPELL_SHARD, "alpha": 0.95})
+		facets.append({"points": PackedVector2Array([-bearing * 6.0 * core_scale, -normal * 7.0 * core_scale, bearing * 3.0 * core_scale, normal * 2.0 * core_scale]), "tint": SPELL_CORE, "alpha": 0.92})
+	for i in range(5):
+		var angle: float = [-1.30, -0.63, 0.22, 0.91, 2.27][i]
+		var axis := bearing.rotated(angle)
+		var cross := axis.orthogonal()
+		var distance: float = [21.0, 25.0, 23.0, 20.0, 15.0][i]
+		var at := axis * (5.0 + (distance - 5.0) * spread) - Vector2(0.0, 2.0 * t)
+		var length := (8.0 if i % 2 == 0 else 6.0) * (1.0 - 0.62 * t)
+		var width := (3.0 if i % 2 == 0 else 2.0) * (1.0 - 0.45 * t)
+		facets.append({"points": PackedVector2Array([at - axis * length * 0.35 - cross * width, at + axis * length, at + cross * width * 0.7]), "tint": SPELL_CORE if i == 1 and t < 0.40 else (SPELL_ASH if i == 4 else SPELL_SHARD), "alpha": 0.92})
+	return facets
 
 
 func _cinder_cluster(center: Vector2, progress: float, fade: float, reach: float, count: int, palette: Array[Color]) -> void:
