@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**QC-17 — recovery and scoped lighting rollout (2026-12-10):** Enable exact previously verified Night Collectors lighting after restored main update; preserve additive isolated Captains Yard candidate and existing production effects, no force-push or repeat of completed A/B. Perceptual approval remains open.
+
 **QC-17 bounded next-arena policy (2026-12-10):** Owner approved the proposed order and avoiding repeated micro-iterations. Promote scoped native-verified Water Gate current; preserve approved plate and archive wheel experiments. Watchtower moving rain is a candidate, not an accepted production asset. No release work. [Checkpoint](qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
 
 **QC-17 scoped animation rollout (2026-12-10):** After owner continuation, apply exact native-verified water and fire/smoke V2 to their existing two encounter-local material hooks, keeping original wheel art and prior V1 paths. No inference of final perceptual approval; wheel V4/V5 remains experimental. [Checkpoint](qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
