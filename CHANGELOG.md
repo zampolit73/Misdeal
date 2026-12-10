@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-17 recovery branch: Night Collectors A/B verified, activation prepared but not on main; Captains Yard QA candidate preserved separately. Main ref write blocked.
+
 - 2026-12-10 — QC-17: verify Watchtower LIVE against native B; Night Collectors B green, retry control A after runner FFmpeg failure. No main runtime changes.
 
 - 2026-12-10 — QC-17: stage synchronized Night Collectors windows, barn and wet-ground reflections in isolated QA. No main runtime change.
