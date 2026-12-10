@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-17: Mill V2 paired evidence verified; Hay control infrastructure retry; stage opt-in projected rotating wheel-spoke pilot. No production runtime change.
+
 - 2026-12-10 — QC-17: owner did not notice V1 arena motion; stage more visible source-local flame/smoke/water V2, native comparison pending. No production runtime change.
 
 - 2026-12-10 — QC-08: display actual HP lost on lethal hits, retain full impact and rules; two focused tests added, 12/12 candidate pass. Reference Gap Closure candidate queue complete; integrated regression and player acceptance remain. [Final report](docs/qa/REFERENCE_GAP_CLOSURE_FINAL.md).
