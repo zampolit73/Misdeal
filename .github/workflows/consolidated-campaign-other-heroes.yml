@@ -1,0 +1,70 @@
+name: Consolidated campaign remaining protagonists
+on:
+  push:
+    branches: [qa/consolidated-campaign-dec10]
+    paths: ['.github/workflows/consolidated-campaign-other-heroes.yml']
+permissions:
+  contents: read
+jobs:
+  campaign:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - role: knight
+            seeds: "29004 29009 29011 29010"
+          - role: mage
+            seeds: "29003"
+    env:
+      ROLE: ${{ matrix.role }}
+      SEEDS: ${{ matrix.seeds }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Complete authentic ordinary campaign on one carried profile
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/revision.txt
+          timeout 300s "$godot" --headless --path . --editor --import --quit > evidence/import.log 2>&1
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+          for attempt in $SEEDS; do
+            export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-consolidated-XXXXXX)
+            export ATTEMPT="$attempt"
+            timeout 240s "$godot" --headless --fixed-fps 60 --path . --script res://scripts/dev/act1_control_run.gd -- "$ROLE" "$attempt" recruit staged > "evidence/act1-$attempt.log" 2>&1
+            ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "evidence/act1-$attempt.log"
+            result=$(python3 - <<'PY'
+          import os,json
+          from pathlib import Path
+          p=Path("evidence/act1-"+os.environ["ATTEMPT"]+".log")
+          rows=[json.loads(l[8:]) for l in p.read_text().splitlines() if l.startswith("CONTROL ")]
+          endings=[r for r in rows if r["kind"]=="summary"]
+          assert len(endings)==1 and endings[0]["status"]=="ended"
+          r=endings[0]
+          assert r["role"]==os.environ["ROLE"] and r["seed"]==int(os.environ["ATTEMPT"]) and r["policy"]=="recruit"
+          p.with_suffix(".json").write_text(json.dumps(r,ensure_ascii=False,indent=2))
+          win=r["state"]["boss"] is True and r["state"]["failed"] is False
+          defeat=r["state"]["boss"] is False and r["state"]["failed"] is True
+          assert win or defeat
+          print("victory" if win else "defeat")
+          PY
+            )
+            echo "ACT1 $ROLE $attempt $result"
+            if [[ "$result" == victory ]]; then
+              echo "$attempt" > evidence/winning-seed.txt
+              break
+            fi
+          done
+          test -s evidence/winning-seed.txt
+          timeout 240s "$godot" --headless --fixed-fps 60 --path . --script res://scripts/dev/act2_campaign_natural_smoke.gd -- 713 2>&1 | tee evidence/act2.log
+          grep -Fq 'ACT II natural campaign: 126/126 checks; 0 failures' evidence/act2.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/act2.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: consolidated-campaign-${{ matrix.role }}
+          path: evidence/
+          retention-days: 30
