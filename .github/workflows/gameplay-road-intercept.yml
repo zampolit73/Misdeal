@@ -1,0 +1,31 @@
+name: Gameplay road intercept consequence
+on:
+  push:
+    branches: [qa/gameplay-road-intercept]
+    paths: ['.github/workflows/gameplay-road-intercept.yml']
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import and verify actual intercept window
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' import.log
+          timeout 120s "$godot" --headless --path . --script res://scripts/dev/act2_road_intercept_smoke.gd 2>&1 | tee intercept.log
+          grep -Fq ROAD_INTERCEPT_PASS intercept.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' intercept.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: road-intercept
+          path: |
+            import.log
+            intercept.log
+          retention-days: 14
