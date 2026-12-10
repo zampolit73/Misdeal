@@ -1,0 +1,32 @@
+name: Gameplay granary controlled fight comparison
+on:
+  push:
+    branches: [qa/gameplay-granary-formations]
+    paths: ['.github/workflows/gameplay-granary-playtest.yml']
+permissions:
+  contents: read
+jobs:
+  comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import and compare natural fights
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' import.log
+          timeout 180s "$godot" --headless --path . --fixed-fps 60 --script res://scripts/dev/act2_granary_playtest.gd 2>&1 | tee playtest.log
+          test "$(grep -c '^GRANARY_RESULT ' playtest.log)" = 4
+          grep -Fq GRANARY_PLAYTEST_PASS playtest.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' playtest.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: granary-fight-comparison
+          path: |
+            import.log
+            playtest.log
+          retention-days: 14
