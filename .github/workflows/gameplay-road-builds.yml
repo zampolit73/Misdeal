@@ -21,6 +21,7 @@ jobs:
           timeout 180s "$godot" --headless --path . -s res://addons/gut/gut_cmdln.gd -gtest=res://tests/unit/test_act2_market_builds.gd,res://tests/unit/test_act2_road_favors.gd -gconfig= -gexit -glog=1 2>&1 | tee gut.log
           grep -Fq 'test_normal_market_unchanged_and_pilot_offers_two_solo_defenses' gut.log
           grep -Fq 'test_party_cover_and_owned_relic_filter' gut.log
+          grep -Fq 'test_exhausted_market_never_offers_ineligible_or_owned_gear' gut.log
           grep -Fq 'All tests passed!' gut.log
           ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' gut.log
       - uses: actions/upload-artifact@v4
