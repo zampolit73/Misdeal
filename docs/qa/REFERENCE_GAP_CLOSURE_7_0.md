@@ -1,0 +1,39 @@
+# DARK FORGE — Reference Gap Closure 7.0
+
+2026-12-10. Owner explicitly paused commercial packaging and authorized return to quality. Base main `31cad2c0423b7ffa1617e63845f69deca29b6860`. Source [R2 registry](https://docs.google.com/spreadsheets/d/1SdD7PnxNzu44jXqx8mkLEiY3UMOmS7ca7Rw3lpe9koo/edit), R2 Criteria/Defect Ledger/QA Matrix/Quality Roadmap. 412 DF records; 207 visually verified (180 static, 27 different-frame), 205 H after full repeat pass. R2 research completed for available evidence only; no inference of unseen material. Do not retry identical inaccessible sources without a new channel. This is a crosswalk of existing evidence, not a new full audit or new player acceptance. Q01 scoped technical gate accepted; no claim all QC criteria closed. Latest selected main [48538899430](https://github.com/zampolit73/Misdeal/actions/runs/48538899430) SUCCESS, GUT 492/492; ObjectDB/resource warnings remain. Q08 diagnostics 48539329168 and 48540166069 SUCCESS at their isolated revisions; do not promote or continue packaging until owner resumes. Public distribution remains NO GO.
+
+| Criterion | Scope | Status | Existing evidence | Remaining acceptance work |
+|---|---|---|---|---|
+| QC-01 | Arena scale/perspective | PARTIAL | Q03a 30 native frames, 10 cases; A retained | Actual 1x scale/feet and role visibility across both acts; do not globally enlarge. |
+| QC-02 | Environment/Travel/props | PARTIAL | Q07e historical 72 Act I midpoint frames; Batch03 72 routes on current CI | Act II current motion, prop continuity and lighting, representative branches. |
+| QC-03 | Physical cards/DS3 | PARTIAL | Physical C1.7 approved; Q05 table and reader sampled | D381 Fate baked data/cleanup masks; approved clean plate recovery or reviewed exact repair, all I–XIII/held/discard. |
+| QC-04 | Card inspection | PARTIAL | Q05c–e native first offer and reader, no state commit | Long content, late/disabled/unknown, physical input and return focus in both acts. |
+| QC-05 | Typography/visual hierarchy | PARTIAL | Q05b/f/h/j/k native targeted improvements | Small window, actual Windows/Linux font and contrast; font comparison deferred by owner. |
+| QC-06 | Input/modal focus | PARTIAL | Q05 menu Escape and focus, representative event first choice | Keyboard and pointer across modal/cancel flows, click-through, pause/retry; supported devices only. |
+| QC-07 | Combat planning/target truth | PARTIAL | Current smoke all encounter/wave planning step passed | Actual live editing and target recognition with dense formations; preserve Ribbon A. |
+| QC-08 | HUD/event identity | OPEN DEFECT | Q03 Armory watchman other-owner geometry; Mill live overlap; B2/B3 not promoted | First Armory owner-aware preparation candidate; then Mill stable live captions and overkill semantics. |
+| QC-09 | Reward/shop/development truth | PARTIAL | Q02 scoped save retry; Q05 interval/debt text, Q06 merchant sampled | Intermediate reward/camp and physical duplicate input, actual shop transaction/Continue. |
+| QC-10 | UI motion/result | PARTIAL | D417 current selected smoke, Batch03 routes | End-to-end natural-speed input recovery and skip/cancel; reduced motion only candidate. |
+| QC-11 | Fate/history/save | PARTIAL | Q02 7 fault cases; Q07a–d controlled outcome checks | Three protagonists/three endings, separate-process restart, intermediate writes, memory/archive atomicity. |
+| QC-12 | Event cause/consequence | PARTIAL | Q07d 229 checks, 29 result-copy updates, 45 cards retained | 24/24 and 63/63 full inventory and representative native physical choices; Act II props and outcome art. |
+| QC-13 | Hero identity/skills | PARTIAL | Q06b 3x25 atlases and sampled frames, Q05 development descriptions | 9/9 skill illustration action distinction and cross-surface character identity; Mage variation requires owner review. |
+| QC-14 | Enemy/group readability | PARTIAL | Q06a 11 human archive roles, Q06c text and sampled role cues | At actual battle size distinguish medic/scout/trapper/banner, enemies beyond sampled roster; no blanket redraw. |
+| QC-15 | Relic silhouettes | PARTIAL | Q06d 25/25 archive items and merchant, accepted V2 C | Actual reward/dossier/merchant canonical icon mapping, unknown slots and all detail states; retain art. |
+| QC-16 | Locomotion/contact/reactions | PARTIAL | Q04e 69 hero attacks/76 damage diagnostics, Q03 sampled motion | Normal-speed Jack dense overlap and Homunculus special contact; stop/turn/recovery; subjective physicality. |
+| QC-17 | Arena local animation | PARTIAL | Historical Kennels/Armory loops; Q01 registry and scope | Canonical local animation at 1x across remaining profiles; stable floor and no combat obstruction. |
+| QC-18 | VFX event/telegraph/cleanup | PARTIAL | Q04a held impact pilot, historical special encounters | Jack/Homunculus priority, cancel/intercept/terminal cleanup and truthful targets; no global timings. |
+| QC-19 | VFX readability/audio | PARTIAL | Q04b/d 3 fights PCM, 1 armor cue candidate, no listening approval | Normal speed sensory review, hound audio suitable rights, Mage/Ranger VFX readability, no excessive layers. |
+| QC-20 | Menu/Continue | PARTIAL | Q05b native four states, Q02 scoped save guards | Actual pause/Main/relaunch and corrupted saves on supported target; preserve Menu V2. |
+| QC-21 | Rights/evidence/release | DEFERRED RELEASE | 10 strict blockers; Q08 diagnostic runs complete; owner paused build | No further export/publishing; preserve rights policy for any new media. Resume only after owner decision. |
+
+Evidence details: [Q01](../QUALITY_STABILITY_Q01.md), [Q02](../QUALITY_CAMPAIGN_Q02.md), [Q03](QUALITY_COMBAT_VISUAL_Q03_RESULT.md), [Q04](QUALITY_COMBAT_IMPACT_Q04A.md), [Q05](QUALITY_INTERFACE_MENU_Q05.md), [Q06](QUALITY_CHARACTER_RELIC_Q06.md), [Q07](QUALITY_WORLD_NARRATIVE_Q07.md). Status PARTIAL means scoped evidence exists but full criterion remains open, not a failure of all gameplay. Avoid counting tests as artistic approvals.
+
+## Execution order
+
+1. QC-08 Armory preparation owner identity (proven static geometry, first actual visual improvement). Candidate `fdb60faf95561b152ac5780f7066675ba075d38d`, branch `qa/reference-gap-armory-caption`, [native A/B 48542354652](https://github.com/zampolit73/Misdeal/actions/runs/48542354652). Default false; current production A retained. Candidate uses joined block, same idle ink envelope, same obstacles, prioritizes own-vs-other HP distance then anchor displacement, local side lanes; four matched frozen native scenes (2 formations × solo/trio), owner distance for every actor, no intersections, unchanged persistent state. No live motion or acceptance claim. Inspect actual images, reject new ambiguity, assess preparation stability/performance before owner review/promotion. Existing Q03 B2/B3 live Mill candidates remain isolated.
+2. QC-16/18/19: targeted actual Jack/Homunculus and visual/audio motion at 1x, then Mill HP stability; avoid generic re-testing or global animation/scale changes.
+3. QC-03/05/06: Fate clean plate recovery and specific interaction/readability gaps; approved art/fonts remain locked. Typography comparison only if owner resumes it.
+4. QC-13/14/15 and QC-02/12: 9 skill images, role readability, actual Act II event/Travel narrative atmosphere and selected real outcome routes. Provide visual comparisons for new/replacement approved art as D168 requires.
+5. QC-09/11/20 and remaining criteria: targeted real reliability checks and owner play acceptance, not additional volume for its own sake. Q08 on hold.
+
+After each meaningful change update this crosswalk and Project State/Handoff/Roadmap/Changelog. Use existing actual native artifacts where relevant; no blanket repaint, balance changes or new mechanics. Preserve user approvals. Only close a criterion when its scope is met, not after a narrow pilot.
