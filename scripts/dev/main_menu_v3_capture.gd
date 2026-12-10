@@ -1,8 +1,8 @@
 extends SceneTree
-const PREVIEW := preload("res://scenes/dev/main_menu_v3_preview.tscn")
-const SAVE := preload("res://scripts/core/run_save_service.gd")
-const MEMORY := preload("res://scripts/memory/memory_profile.gd")
-const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
+var PREVIEW: PackedScene
+var SAVE: GDScript
+var MEMORY: GDScript
+var ARCHIVE: GDScript
 const NAMES := ["ContinueButton", "StartButton", "WizardArchiveButton", "ExitButton"]
 var checks := 0
 var failed := 0
@@ -33,6 +33,15 @@ func _run() -> void:
 		quit(2)
 		return
 	destination = args[0]
+	# Load dependencies only after project autoloads have entered the tree.
+	await process_frame
+	PREVIEW = load("res://scenes/dev/main_menu_v3_preview.tscn")
+	SAVE = load("res://scripts/core/run_save_service.gd")
+	MEMORY = load("res://scripts/memory/memory_profile.gd")
+	ARCHIVE = load("res://scripts/core/wizard_archive.gd")
+	if PREVIEW == null or SAVE == null or MEMORY == null or ARCHIVE == null:
+		quit(1)
+		return
 	DirAccess.make_dir_recursive_absolute(destination)
 	root.size = Vector2i(1280, 720)
 	var ordinary_paths := ["user://current_run.json", "user://memory_glass.json", "user://wizard_archive.json"]
@@ -41,6 +50,10 @@ func _run() -> void:
 		original[path] = FileAccess.get_file_as_bytes(path) if FileAccess.file_exists(path) else null
 	for mode in ["empty", "valid", "corrupt"]:
 		var menu := PREVIEW.instantiate()
+		if not _check(menu.get_script() != null and menu.get_script().can_instantiate(), "preview script loaded"):
+			menu.free()
+			quit(1)
+			return
 		menu.preview_mode = mode
 		root.add_child(menu)
 		await process_frame
