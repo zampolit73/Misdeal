@@ -1,0 +1,97 @@
+name: QC-19 Stage licensed hound asset
+on:
+  push:
+    branches: [qa/qc19-hound-import]
+    paths:
+      - '.github/workflows/qc19-hound-import.yml'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: qc19-hound-import
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/qa/qc19-hound-import'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Materialize exactly the reviewed recording and license
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/hound-import"
+          mkdir -p "$dest"
+          curl --fail --location --retry 2 --max-time 90 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/16437411248/zip" -o "$dest/source.zip"
+          echo "bb3d443d0a31b4b515446a96018cb1bb3fd663536484c9dd46a6cc72ddf81ec4  $dest/source.zip" | sha256sum --check
+          unzip -q "$dest/source.zip" -d "$dest/source"
+          (cd "$dest/source" && sha256sum --check evidence.sha256)
+          test ! -e assets/audio/combat/v2/hound-attack.wav
+          mkdir -p assets/source_archive/qc19_hound_vocal licenses/qc19-hound-vocal
+          cp "$dest/source/original.ogg" assets/source_archive/qc19_hound_vocal/dog-growl.ogg
+          cp "$dest/source/hound-attack-audition.wav" assets/audio/combat/v2/hound-attack.wav
+          touch assets/source_archive/qc19_hound_vocal/.gdignore
+          curl --fail --location --retry 2 --max-time 90 'https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt' -o licenses/qc19-hound-vocal/CC0-1.0.txt
+          grep -Fq 'CC0 1.0 Universal' licenses/qc19-hound-vocal/CC0-1.0.txt
+          grep -Fq 'Limitations and Disclaimers' licenses/qc19-hound-vocal/CC0-1.0.txt
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          files={
+            "assets/source_archive/qc19_hound_vocal/dog-growl.ogg":"75655fe1bb7415dcd5af93fee82224544bdb03580e710b35e7547388281ab3d5",
+            "assets/audio/combat/v2/hound-attack.wav":"cb38c3c42c055686b761c37be6da5039f660fb5dad8ef6a2e3bb855e2ce09d92",
+            "assets/source_archive/qc19_hound_vocal/.gdignore":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          }
+          for p,h in files.items():
+              assert hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()==h, p
+          entry={"id":"qc19-hound-vocal-bonebrah","status":"verified","origin":"third-party","author":"bonebrah","source_url":"https://opengameart.org/content/dog-growl","revision":"2023-05-04 original dog-growl.ogg, exact source artifact 16437411248 and source/edit SHA256","obtained_on":"2026-12-10","licenses":["CC0-1.0"],"license_files":["licenses/qc19-hound-vocal/CC0-1.0.txt"],"evidence":"docs/provenance/qc19-hound-vocal.md","files":files}
+          p=pathlib.Path("THIRD_PARTY_ASSETS.json")
+          raw=p.read_text()
+          j=json.loads(raw)
+          assert not any(x["id"]==entry["id"] for x in j["new_resources"])
+          marker='\n  ],\n  "release":'
+          assert raw.count(marker)==1
+          raw=raw.replace(marker,",\n"+'\n'.join('    '+line for line in json.dumps(entry,ensure_ascii=False,indent=2).splitlines())+marker)
+          assert json.loads(raw)["new_resources"]==j["new_resources"]+[entry]
+          p.write_text(raw)
+          PY
+          python scripts/dev/check_licenses.py --inventory | tee "$dest/inventory.log"
+          git add -- assets/source_archive/qc19_hound_vocal/.gdignore assets/source_archive/qc19_hound_vocal/dog-growl.ogg assets/audio/combat/v2/hound-attack.wav licenses/qc19-hound-vocal/CC0-1.0.txt THIRD_PARTY_ASSETS.json
+      - name: Install verified Godot and check live asset routing
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          dest="$RUNNER_TEMP/hound-import"
+          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"
+          timeout 180s "$godot" --headless --path . -s res://addons/gut/gut_cmdln.gd -gtest=res://tests/unit/test_qc19_hound_audio_profile.gd,res://tests/unit/test_d368_combat_foley.gd -gconfig= -gexit -glog=1 2>&1 | tee "$dest/gut.log"
+          grep -Fq 'test_only_hound_attack_routes_to_dedicated_recording' "$dest/gut.log"
+          grep -Fq 'test_combat_palette_has_recorded_cues_and_rotates_stone_steps_at_native_pitch' "$dest/gut.log"
+          grep -Fq 'All tests passed!' "$dest/gut.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/gut.log"
+          git add -- assets/audio/combat/v2/hound-attack.wav.import
+      - name: Commit only verified import to isolated QA branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/qa/qc19-hound-import
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --cached --name-only
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Materialize exact CC0 hound source and verified live asset [skip ci]'
+          git push origin HEAD:refs/heads/qa/qc19-hound-import
+      - name: Retain import evidence
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qc19-hound-import-evidence
+          path: ${{ runner.temp }}/hound-import/*.log
+          if-no-files-found: warn
+          retention-days: 14

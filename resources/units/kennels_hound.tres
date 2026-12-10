@@ -6,6 +6,7 @@
 script = ExtResource("1_unit_data")
 unit_name = "Костяная гончая"
 visual_role = "bone_thrall"
+audio_profile = "kennels_hound"
 max_hp = 93.0
 damage = 10.0
 attack_interval = 0.72

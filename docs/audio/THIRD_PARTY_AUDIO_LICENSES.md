@@ -81,3 +81,7 @@ The Freesound takes were trimmed around the real transient, peak-matched and giv
 | `bow-release-a.wav` | [saturdaysoundguy / Freesound](https://freesound.org/people/saturdaysoundguy/sounds/394178/) | [Official HQ audio](https://cdn.freesound.org/previews/394/394178_7280678-hq.mp3) | CC0 1.0 |
 | `bow-release-b.wav` | [saturdaysoundguy / Freesound](https://freesound.org/people/saturdaysoundguy/sounds/394179/) | [Official HQ audio](https://cdn.freesound.org/previews/394/394179_7280678-hq.mp3) | CC0 1.0 |
 | `arrow-impact.wav` | [JoeDinesSound / Freesound](https://freesound.org/people/JoeDinesSound/sounds/534956/) | [Official HQ audio](https://cdn.freesound.org/previews/534/534956_579267-hq.mp3) | CC0 1.0 |
+
+## QC-19 hound vocal
+
+`assets/audio/combat/v2/hound-attack.wav`: bonebrah, [Dog Growl](https://opengameart.org/content/dog-growl), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Edited short attack vocal; exact original and edited hashes, recipe and audition recorded in [provenance](../provenance/qc19-hound-vocal.md).
