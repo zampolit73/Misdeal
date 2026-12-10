@@ -7,6 +7,24 @@ const RIVER := preload("res://scripts/event/act2_red_sails_rules.gd")
 const GART_BREAD := preload("res://scripts/event/act2_gart_bread.gd")
 const BOSS_ID := "act2_gart_xiii"
 const ACT_LENGTH := 12
+# The existing narrative flags are also the journal's factual vocabulary.
+# Text only: no new conditions, rewards, outcomes or save fields.
+const FIGHT_FACT_COPY := {
+	"road_cleared": "Перекрёсток открыт",
+	"village_rations": "Деревенский паёк возвращён",
+	"mill_recovered_sacks": "Мешки у мельницы отбиты",
+	"quiet_road": "Сигнал дозорного сорван",
+	"grain_kept": "Зерно у обоза сохранено",
+	"grain_reserved": "Запас зерна в амбаре сохранён",
+	"horn_stopped": "Сигнал сорван, резерв ослаблен",
+	"genuine_seal": "Подлинная печать у отряда",
+}
+const MISSED_FACT_COPY := {
+	"village_rations": "Паёк не удалось вернуть",
+	"quiet_road": "Сигнал не удалось сорвать",
+	"grain_kept": "Носильщик не перехвачен вовремя",
+	"horn_stopped": "Сигнал не удалось сорвать",
+}
 const BOSS := {
 	"id": BOSS_ID, "number": 13, "tier": 2, "title": "Гарт, хозяин Южной дороги",
 	"art_path": "res://assets/pixel/act2_southern_road/cards/act2_gart_xiii.webp",
@@ -200,7 +218,9 @@ func resolve_fight(state: Node, won: bool, objective: bool) -> String:
 	if fight.has("flag") and (not fight.has("target") or objective):
 		facts[fight.flag] = true
 		outcome = fight.flag
-		summary += " · " + ("Цель выполнена" if fight.has("target") else "Результат записан")
+		summary += " · " + String(FIGHT_FACT_COPY.get(fight.flag, "Цель выполнена" if fight.has("target") else "Результат записан"))
+	elif fight.has("target") and MISSED_FACT_COPY.has(fight.get("flag", "")):
+		summary += " · " + String(MISSED_FACT_COPY[fight.flag])
 	if active.id == RIVER.RECEIPT:
 		outcome = "book_recovered" if objective else "book_lost"
 		if objective:

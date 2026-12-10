@@ -53,6 +53,7 @@ func _run() -> void:
 	_check(battles == 21, "21 actual encounter entries")
 	_check(special_fights == 14, "14 of 21 cards now use special living roles")
 	_check_links(model, state)
+	_check_narrative_results(model, state)
 
 	var seen := {}
 	for route_seed in range(32):
@@ -418,3 +419,31 @@ func _fight(battle: Control) -> bool:
 			if actor.team == 0 or actor.visual_role == "gart":
 				print("ROUTE_GART_RESULT ", actor.visual_role, " hp=", actor.hp, "/", actor.max_hp)
 	return _check(battle.battle_finished and root.get_node("RunState").last_battle_won, "natural victory: " + battle.encounter.encounter_id)
+
+
+func _check_narrative_results(model: RefCounted, state: Node) -> void:
+	# Exercise existing resolution code for each authored flag, including a
+	# missed timed objective. No combat result is synthesized in the live game.
+	for card: Dictionary in RUN.CATALOG.data:
+		if not card.has("fight") or not card.fight.has("flag"):
+			continue
+		var flag: String = card.fight.flag
+		state.reset_run()
+		state.choose_protagonist("knight")
+		model.setup(713)
+		model.active = card
+		var gold: int = state.gold
+		var summary: String = model.resolve_fight(state, true, true)
+		_check(RUN.FIGHT_FACT_COPY.has(flag) and summary.contains(RUN.FIGHT_FACT_COPY.get(flag, "")), card.id + " specific story consequence")
+		_check(model.facts.has(flag) and state.get_event_outcome(card.id) == flag, card.id + " original outcome")
+		_check(state.gold - gold == int(card.fight.reward) and model.history.back().result == summary, card.id + " unchanged reward and journal")
+		if card.fight.has("target"):
+			state.reset_run()
+			state.choose_protagonist("knight")
+			model.setup(713)
+			model.active = card
+			gold = state.gold
+			summary = model.resolve_fight(state, true, false)
+			_check(RUN.MISSED_FACT_COPY.has(flag) and summary.contains(RUN.MISSED_FACT_COPY.get(flag, "")), card.id + " truthful missed objective")
+			_check(not model.facts.has(flag) and state.get_event_outcome(card.id) == "victory", card.id + " no false flag")
+			_check(state.gold - gold == int(card.fight.reward), card.id + " unchanged missed objective reward")
