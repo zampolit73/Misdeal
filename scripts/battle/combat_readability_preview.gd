@@ -27,6 +27,8 @@ const INK := Color("34201c")
 const BONE := Color("f4ddaa")
 
 var enabled := true
+# QC-19 opt-in: short primary Ranger contact follows only its true recipient.
+var qa_ranger_contact_anchor := false
 var windups: Dictionary = {}
 var marks: Array[Dictionary] = []
 var clock := 0.0
@@ -88,14 +90,18 @@ func contact(role: String, source: Vector2, target: Vector2, mitigated: bool) ->
 	})
 
 
-func ranged_contact(role: String, source: Vector2, release: Vector2, target: Vector2, hit: bool, secondary := false) -> void:
+func ranged_contact(role: String, source: Vector2, release: Vector2, target: Vector2, hit: bool, secondary := false, victim: Node2D = null) -> void:
 	var family := ranged_family(role)
 	if not enabled or family.is_empty():
 		return
-	_add_mark({
+	var mark := {
 		"role": role, "family": family, "source": to_local(source), "release": to_local(release), "target": to_local(target),
 		"hit": hit, "secondary": secondary, "age": 0.0, "lifetime": 0.24 if family == "spell" else 0.18,
-	})
+	}
+	if qa_ranger_contact_anchor and role == "ranger" and hit and not secondary and is_instance_valid(victim):
+		mark["recipient_ref"] = weakref(victim)
+		mark["recipient_start"] = to_local(victim.global_position)
+	_add_mark(mark)
 
 
 func gart_impact(center: Vector2, radius: float, actual_hits: Array[Vector2]) -> void:
@@ -203,6 +209,20 @@ func _slash(source: Vector2, target: Vector2, fade: float, mitigated: bool) -> v
 	draw_polyline(points, Color(STEEL, fade * 0.92), 2.0, true)
 
 
+# Keep the existing impact bearing and local ink; never launch a second projectile.
+# A weak reference cannot extend an actor's lifecycle. Large discontinuities
+# are bounded, and missing actors fall back to the original contact.
+func _arrow_contact_offset(mark: Dictionary) -> Vector2:
+	if not mark.has("recipient_ref"):
+		return Vector2.ZERO
+	var ref: WeakRef = mark.recipient_ref
+	var actor := ref.get_ref() as Node2D
+	if not is_instance_valid(actor) or not actor.is_inside_tree() or actor.is_queued_for_deletion():
+		return Vector2.ZERO
+	var start: Vector2 = mark.recipient_start
+	return (to_local(actor.global_position) - start).limit_length(24.0)
+
+
 func _wooden_arrow(mark: Dictionary, progress: float, fade: float) -> void:
 	var source: Vector2 = mark.source
 	var target: Vector2 = mark.target
@@ -217,7 +237,7 @@ func _wooden_arrow(mark: Dictionary, progress: float, fade: float) -> void:
 		_fleck(release - normal * 5.0 - bearing * (6.0 + 8.0 * progress), ARROW_SHAFT, fade, 2.0)
 	if not mark.hit:
 		return
-	var contact_point := target + Vector2(0.0, CHEST_Y) - bearing * 15.0
+	var contact_point := target + Vector2(0.0, CHEST_Y) - bearing * 15.0 + _arrow_contact_offset(mark)
 	if mark.secondary:
 		# A relic's splash is not a second arrow.
 		_fleck(contact_point + normal * 5.0 * progress, ARROW_SHAFT, fade, 3.0)
