@@ -1,0 +1,38 @@
+name: Development health projection
+on:
+  push:
+    branches: [qa/development-hp-projection]
+    paths: ['.github/workflows/development-hp-projection.yml']
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import and verify actual upgrade projection
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-development-hp-XXXXXX)
+          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' import.log
+          timeout 120s "$godot" --headless --path . -s res://addons/gut/gut_cmdln.gd -gtest=res://tests/unit/test_development_hp_projection.gd -gconfig= -gexit -glog=1 2>&1 | tee test.log
+          grep -Fq 'All tests passed!' test.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' test.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=re.sub(r'\x1b\[[0-9;]*m','',Path('test.log').read_text())
+          assert re.search(r'(?m)^Passing Tests\s+2\s*$',s)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: development-hp-projection
+          path: |
+            import.log
+            test.log
+          retention-days: 14
