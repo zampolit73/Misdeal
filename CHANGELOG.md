@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-14: enable verified scout countdown; QC-15 stage named relic medallions and full dossier tooltips, retain all approved art. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
+
 - 2026-12-10 — QC-14: fix isolated scout QA parse and attach countdown to objective actor; stage road medic moving heal effect, native checks pending, no production change. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
 
 - 2026-12-10 — QC-02: enable native-verified Travel transitions and contact cue requests for mill/fisher; stage QC-14 actual scout intercept objective countdown. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
