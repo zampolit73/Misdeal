@@ -1,4 +1,4 @@
-name: QC-17 Mill wheel V4 atlas native A B
+name: QC-17 Mill wheel V5 water release B C
 
 on:
   workflow_dispatch:
@@ -32,10 +32,10 @@ jobs:
         include:
           - route: mill_water
             variant: live
-            visual: A
+            visual: B
           - route: mill_water
             variant: live
-            visual: B
+            visual: C
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -98,7 +98,8 @@ jobs:
           d=pathlib.Path(sys.argv[1])
           rows = [json.loads(x) for x in (d/"events.jsonl").read_text().splitlines()]
           samples = [x for x in rows if x["type"]=="arena_motion_v2"]
-          assert samples and all(x["enabled"] == (sys.argv[2]=="B") for x in samples)
+          assert samples and all(x["enabled"] for x in samples)
+          assert all(x["drips"] == (sys.argv[2]=="C") for x in samples)
           done = [x["elapsed"] for x in samples if x["finished"]]
           assert done and max(done)-min(done)<0.00001
           assert max(x["elapsed"] for x in samples)>1.0
@@ -111,7 +112,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: mill-wheel-v4-native-${{ matrix.route }}-${{ matrix.visual }}
+          name: mill-wheel-v5-native-${{ matrix.route }}-${{ matrix.visual }}
           path: |
             ${{ runner.temp }}/natural-av/
             !${{ runner.temp }}/natural-av/native.avi

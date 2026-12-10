@@ -5,11 +5,45 @@ uniform float elapsed = 0.0;
 uniform bool visible_motion_v2 = false;
 // QA-only frame atlas; false in all ordinary gameplay.
 uniform bool wheel_atlas_enabled = false;
+uniform bool wheel_drips_enabled = false;
 uniform sampler2D wheel_atlas : source_color, filter_nearest, repeat_disable;
 const vec2 PLATE = vec2(1280.0,720.0);
 float patch(vec2 p, vec2 center, vec2 extent) {
 	return 1.0-smoothstep(0.48,1.0,length((p-center)/extent));
 }
+// Wheel water pilot: release at the emerging lower-left paddle, use
+// exactly the atlas clock/12-blade cadence. Fixed bounds avoid the masonry,
+// axle and tactical floor. Small cool reflections rather than glowing VFX.
+vec2 wheel_drip(vec2 p) {
+	float drops = 0.0;
+	float spray = 0.0;
+	float cycle = 7.5 / 12.0;
+	float clock = elapsed / cycle - 2.45 / 6.28318530718 * 12.0;
+	for (int i = 0; i < 5; i++) {
+		float n = float(i);
+		float depth = 0.48 + 0.11*n;
+		float yoff = 71.0*sin(2.45);
+		vec2 start = vec2(990.0 + 55.0*cos(2.45) + 0.15*yoff - 39.0*depth,244.0+yoff-3.0*depth);
+		float age = fract(clock - n*0.075)*cycle;
+		// y = y0 + vy*t + 1/2*g*t²; choose a locally fixed water line.
+		float impact = (sqrt(100.0+480.0*(315.0-start.y))-10.0)/240.0;
+		vec2 pos = start + vec2(-7.0*age,10.0*age + 120.0*age*age);
+		if (age < impact) {
+			float fade = smoothstep(0.0,0.06,age)*(1.0-smoothstep(impact-0.045,impact,age));
+			vec2 d = (p-pos)/vec2(0.85,1.4+age*4.2);
+			drops = max(drops,(1.0-smoothstep(0.35,1.0,length(d)))*fade*(0.62+0.07*n));
+		} else if (age < impact+0.15) {
+			float t = (age-impact)/0.15;
+			vec2 origin = vec2(start.x-7.0*impact,315.0);
+			vec2 spread = vec2((n-2.0)*2.8*t,-7.0*4.0*t*(1.0-t));
+			float dot_mask = 1.0-smoothstep(0.25,1.0,length((p-origin-spread)/vec2(1.0,1.1)));
+			spray = max(spray,dot_mask*sin(t*3.14159265)*0.63);
+		}
+	}
+	float edge = smoothstep(898.0,902.0,p.x)*(1.0-smoothstep(944.0,948.0,p.x))*smoothstep(281.0,285.0,p.y)*(1.0-smoothstep(317.0,321.0,p.y));
+	return vec2(drops,spray)*edge;
+}
+
 void fragment() {
 	vec4 original = texture(TEXTURE,UV);
 	vec2 p = UV*PLATE;
@@ -59,6 +93,11 @@ void fragment() {
 		vec2 sample_px = cell * vec2(160.0,165.0) + floor(p-vec2(880.0,160.0)) + vec2(0.5);
 		vec4 wheel = texture(wheel_atlas,sample_px/vec2(1600.0,2145.0));
 		col = mix(col,wheel.rgb,wheel.a);
+	}
+	if (wheel_atlas_enabled && wheel_drips_enabled && p.x >= 898.0 && p.x < 948.0 && p.y >= 281.0 && p.y < 321.0) {
+		vec2 water = wheel_drip(p);
+		col = mix(col,vec3(0.59,0.60,0.61),water.x*0.78);
+		col = mix(col,vec3(0.76,0.77,0.76),water.y*0.75);
 	}
 	COLOR = vec4(col,original.a);
 }

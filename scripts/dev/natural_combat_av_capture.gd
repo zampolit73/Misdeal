@@ -309,7 +309,8 @@ func _run() -> void:
 			return
 		var atlas_texture := ImageTexture.create_from_image(atlas_image)
 		material.set_shader_parameter("wheel_atlas", atlas_texture)
-		material.set_shader_parameter("wheel_atlas_enabled", wheel_variant == "B")
+		material.set_shader_parameter("wheel_atlas_enabled", wheel_variant in ["B", "C"])
+		material.set_shader_parameter("wheel_drips_enabled", wheel_variant == "C")
 	_log({"type":"route_start","scene":b.scene_file_path,"fixture":options,"jack_fixture":route=="last_bell_jack","fixed_fps":60,"variant":variant,"ranged_live":true})
 	var began := false
 	var last_wave_started := 0
@@ -343,7 +344,7 @@ func _run() -> void:
 		if OS.has_environment("ARENA_MOTION_V2"):
 			var plate: Control = b.battle_backdrop
 			var material: ShaderMaterial = plate.material as ShaderMaterial
-			_log({"type":"arena_motion_v2","enabled":bool(material.get_shader_parameter("wheel_atlas_enabled")),"elapsed":float(plate.living_elapsed),"finished":bool(plate.living_finished)})
+			_log({"type":"arena_motion_v2","enabled":bool(material.get_shader_parameter("wheel_atlas_enabled")),"drips":bool(material.get_shader_parameter("wheel_drips_enabled")),"elapsed":float(plate.living_elapsed),"finished":bool(plate.living_finished)})
 			if i in [0, 15, 30, 45, 59, 180]:
 				root.get_texture().get_image().save_png(out.path_join("arena_%d.png" % i))
 		if variant.begins_with("enemy97_"):
