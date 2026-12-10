@@ -2284,7 +2284,14 @@ func _play_hit_feedback(
 	scale = Vector2.ONE if authored_hit else Vector2(punch_scale, punch_scale)
 	# A screen-space diagonal is not a jump above the arena. Preserve
 	# lateral recoil; the authored HIT cels already describe the body pose.
-	hit_kick_offset = Vector2(kick_direction.normalized().x * kick_distance * 0.4, 0.0) if authored_hit \
+	# Q04a isolated held-armour impact: same pose and original tween.
+	# Stronger horizontal recoil only on the opted-in guard's held sweep.
+	var recoil_factor := 0.4
+	if authored_hit and visual_role == "crypt_guard" and qa_contact_frames != null \
+			and sprite_frames == qa_contact_frames and qa_held_attack_cel >= 0 and not combat_started \
+			and bool(get_meta("qa_q04_held_recoil", false)):
+		recoil_factor = 0.9
+	hit_kick_offset = Vector2(kick_direction.normalized().x * kick_distance * recoil_factor, 0.0) if authored_hit \
 		else kick_direction.normalized() * kick_distance + Vector2(0.0, -1.0)
 	art_sprite.modulate = base_art_modulate if authored_hit else hit_tint
 	if authored_hit:
