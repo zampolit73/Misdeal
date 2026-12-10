@@ -55,3 +55,19 @@ func test_party_cover_and_owned_relic_filter() -> void:
 	RunState.add_artifact("mourning_knot")
 	assert_eq(_option("gear").relic,"iron_rosary")
 	assert_true(_option("gear_alt").is_empty())
+
+func test_exhausted_market_never_offers_ineligible_or_owned_gear() -> void:
+	road.market_build_choices_enabled = true
+	RunState.add_artifact("mourning_knot")
+	RunState.add_artifact("iron_rosary")
+	assert_eq(road.options(RunState).size(), 2)
+	assert_true(_option("gear").is_empty())
+	assert_true(_option("gear_alt").is_empty())
+	assert_eq(road.resolve_event(RunState, "gear"), "")
+	assert_eq(RunState.gold, 18)
+	assert_true(RunState.recruit_companion("knight", "QA"))
+	assert_eq(_option("gear").relic, "shieldbond")
+	RunState.add_artifact("shieldbond")
+	assert_eq(road.options(RunState).size(), 2)
+	assert_true(_option("gear").is_empty())
+	assert_eq(RunState.gold, 18)
