@@ -1,5 +1,8 @@
 # Misdeal — changelog
 
+## 2026-12-10 — Road intercept consequence
+- Optional F6 prior watchtower success extends Signal Horn intercept by two seconds; 27/27 scoped checks, unchanged ordinary campaign.
+
 ## 2026-12-10 — Granary tactical experiment
 - Optional F6 granary alternate deployment with same enemy roster, stats, reward and art; 40/40 preparation checks, natural comparison pending. Default campaign unchanged.
 

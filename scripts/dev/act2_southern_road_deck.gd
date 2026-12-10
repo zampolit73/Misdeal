@@ -520,7 +520,7 @@ func _granary_formation_preview() -> bool:
 func _show_card() -> void:
 	_new_screen("card")
 	_mount_table()
-	var data: Dictionary = route.active
+	var data: Dictionary = route.combat_card()
 	var options := route.options(state)
 	if not options.is_empty() and options[0].has("choice_art"):
 		_show_illustrated_event(data, options)
@@ -749,7 +749,7 @@ func _open_battle() -> void:
 		battle.set("market_motion_preview", not campaign_live and id == RED_RULES.MARKET)
 	else:
 		battle.set_script(DECK_BATTLE)
-		battle.set("road_card", route.active)
+		battle.set("road_card", route.combat_card())
 		battle.set("road_facts", route.facts)
 		battle.set("granary_formation_preview", _granary_formation_preview())
 	battle.set("isolated_encounter_review", true)

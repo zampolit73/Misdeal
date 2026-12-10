@@ -113,6 +113,19 @@ func choose(card_id: String) -> bool:
 	offered.clear()
 	return true
 
+# F6-only consequence: a previously silenced watchtower delays the next alarm.
+# Return an encounter-local copy; never mutate the catalog or persisted active card.
+func combat_card() -> Dictionary:
+	if not road_favors_enabled or active.get("id", "") != "act2_signal_horn" or not facts.has("quiet_road"):
+		return active
+	var card := active.duplicate(true)
+	card.fight.time = int(card.fight.time) + 2
+	var consequence := "Дозор с вышки сорван: на перехват сигнальщика на 2 сек. больше."
+	card.description += "\n" + consequence
+	card.planning_hint = "Перехват сигнальщика: %d сек. вместо 8." % int(card.fight.time)
+	card.planning_hint_detail = consequence
+	return card
+
 func options(state: Node) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for option in _authored_options(state):
