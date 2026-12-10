@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-17: promote verified Water Gate current, production gates green for Water Gate/Mill/Hay; stage Watchtower rain A/B in isolation.
+
 - 2026-12-10 — QC-17: independently confirm production Mill V2 and final isolated wheel V5 pair; add offline ZIP comparator to avoid repeated manual checks. No runtime change.
 
 - 2026-12-10 — QC-17: stage Water Gate source-local current in an isolated A/B branch; Mill production V2 native green, Hay main gate pending. No new main runtime change.
