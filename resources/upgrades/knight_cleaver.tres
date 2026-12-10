@@ -6,7 +6,7 @@
 script = ExtResource("1_upgrade")
 upgrade_id = "knight_cleaver"
 title = "РАЗМАШИСТЫЙ УДАР"
-description = "Удары Рыцаря задевают врагов рядом с целью на 45% урона, но атаки становятся на 12% медленнее."
+description = "Удары Рыцаря задевают врагов рядом с целью на 45% урона, но интервал между атаками увеличивается на 12%."
 target_role = "knight"
 attack_interval_multiplier = 1.12
 splash_radius_bonus = 72.0
