@@ -20,9 +20,9 @@ func _ready() -> void:
 	$Tagline.add_theme_font_size_override("font_size", 19)
 	$Tagline.add_theme_color_override("font_color", BONE)
 	start_button.pressed.connect(_on_start_button_pressed)
-	var qa := get_tree().root.get_node_or_null("QAHubSession")
 	var resume := get_node_or_null("ContinueButton") as Button
-	if is_instance_valid(qa) and qa.persistent_campaign_active() and resume != null and not resume.disabled:
+	# Continue is the safe default when the current checkpoint is valid.
+	if resume != null and not resume.disabled:
 		resume.grab_focus()
 	else:
 		start_button.grab_focus()
@@ -59,7 +59,7 @@ func _on_start_button_pressed() -> void:
 func _begin_new_run(reset_memory: bool = true) -> void:
 	var service := preload("res://scripts/core/run_save_service.gd").instance()
 	if not service.prepare_new_game(reset_memory):
-		status_label.text=service.error_message
+		_set_menu_status(service.error_message, true)
 		return
 	RunState.reset_run()
 	SCENE_ROUTER.change_to(self,"res://scenes/intro/intro.tscn")
@@ -68,7 +68,6 @@ func _setup_save_menu() -> void:
 	var session := get_tree().root.get_node_or_null("QAHubSession")
 	var qa_trial: bool = is_instance_valid(session) and session.persistent_campaign_active()
 	start_button.text="В QA HUB" if qa_trial else "НОВАЯ ИГРА"
-	_style_menu_button(start_button, 280, PRIMARY)
 	var archive := Button.new()
 	archive.name = "WizardArchiveButton"
 	archive.text = "АРХИВ ВОЛШЕБНИКА"
@@ -86,15 +85,19 @@ func _setup_save_menu() -> void:
 	resume.name="ContinueButton"
 	resume.text="ПРОДОЛЖИТЬ"
 	resume.disabled=not service.can_continue(RunState,data) or (qa_trial and bool(data.get("finished",false)))
+	# Preserve the existing button plates and positions. Only ordinary menu
+	# primary emphasis follows the available continuation; QA hub unchanged.
+	var resume_primary := not qa_trial and not resume.disabled
+	_style_menu_button(start_button, 280, SECONDARY if resume_primary else PRIMARY)
 	add_child(resume)
-	_style_menu_button(resume, 363, SECONDARY)
+	_style_menu_button(resume, 363, PRIMARY if resume_primary else SECONDARY)
 	move_child(resume, archive.get_index())
 	_style_menu_button(archive, 440, SECONDARY)
 	resume.pressed.connect(func():
 		var current: Dictionary=service.read_slot(RunState)
 		var target: String=service.continue_scene(RunState,current)
 		if not target.is_empty(): SCENE_ROUTER.change_to(self,target)
-		else: status_label.text=service.error_message)
+		else: _set_menu_status(service.error_message, true))
 	var exit_button:=Button.new()
 	exit_button.name = "ExitButton"
 	exit_button.text="ВЫХОД"
@@ -114,10 +117,10 @@ func _setup_save_menu() -> void:
 	status_label.position=Vector2(80,590)
 	status_label.size=Vector2(327,55)
 	status_label.add_theme_color_override("font_color", BONE)
-	status_label.add_theme_font_size_override("font_size", 13)
+	status_label.add_theme_font_size_override("font_size", 15)
 	status_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	status_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	status_label.text=service.error_message
+	_set_menu_status(service.error_message, not service.error_message.is_empty())
 	if qa_trial:
 		var kennels: bool = session.kennels_campaign_active()
 		var slot: int = session.kennels_profile.slot if kennels else session.armory_profile.slot
@@ -126,9 +129,22 @@ func _setup_save_menu() -> void:
 	if not data.is_empty() and not data.finished:
 		var road: bool=data.version==service.CAMPAIGN_SCHEMA
 		var count: int=data.road.history.size() if road else data.state.cards_resolved
-		status_label.text="%s · Акт %s · %d/12 · %s" % [{"knight":"Рыцарь","ranger":"Следопыт","mage":"Маг"}[data.state.protagonist_role],"II" if road else "I",count,data.saved_at.replace("T"," ")]
+		_set_menu_status("%s · Акт %s · %d/12\nСохранено: %s" % [{"knight":"Рыцарь","ranger":"Следопыт","mage":"Маг"}[data.state.protagonist_role],"II" if road else "I",count,_menu_save_time(data.saved_at)])
 	elif not data.is_empty() and not resume.disabled:
 		status_label.text="Акт I завершён · Южная дорога ждёт"
+
+
+func _set_menu_status(message: String, warning := false) -> void:
+	status_label.text = message
+	status_label.add_theme_color_override("font_color", Color("edb47d") if warning else BONE)
+
+
+func _menu_save_time(value: String) -> String:
+	# A valid save has an ISO timestamp; keep an unexpected legacy string
+	# readable rather than changing the stored value or rejecting a save.
+	if value.length() >= 16 and value.substr(4,1) == "-" and value.substr(7,1) == "-":
+		return "%s.%s.%s, %s" % [value.substr(8,2),value.substr(5,2),value.substr(0,4),value.substr(11,5)]
+	return value.replace("T", " ")
 
 
 func _style_menu_button(button: Button, y: float, plate: Texture2D) -> void:
