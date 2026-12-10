@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-02: enable native-verified Travel transitions and contact cue requests for mill/fisher; stage QC-14 actual scout intercept objective countdown. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
+
 - 2026-12-10 — QC-02: fix typed frame name in isolated Travel native QA after parse failure; replacement run pending, no production change. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
 
 - 2026-12-10 — QC-03/QC-14: enable native-verified Fate cloth/header repair and road support cues; stage QC-02 Travel fades and contact audio candidate. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
