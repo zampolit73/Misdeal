@@ -34,3 +34,21 @@ Original artifact 16370780037: compute Euclidean distance between closed HP and 
 
 ## Deferred targeted shutdown reproduction
 Post-merge Kennels campaign artifact 16369973479: independent ZIP scan 36/36 summary logs and 36 ObjectDB warnings; 13 logs report 6 resources still in use, 1 reports 4, and one contains unexpected DummyTexture RID error. Failing exact route: `mage 29002 recruit staged 4 kennels`; actual terminal was defeat at XIII, not a crash during the battle. Use isolated `/tmp/misdeal-control-XXXXXX` XDG_DATA_HOME, verified Godot 4.7.2 `--headless --path . --fixed-fps 60 --verbose --script res://scripts/dev/kennels_campaign_trial_run.gd -- mage 29002 recruit staged 4 kennels`. Compare control and repeat only this case first, no seed substitution and no error suppression. Inspect leaked types and actual owner before proposing teardown correction; immediate SceneTree.quit from control driver is a hypothesis, not proof. No rerun launched while motion and caption CI are active.
+
+
+## Q03c A/B result — partial candidate
+[Run 48484511057](https://github.com/zampolit73/Misdeal/actions/runs/48484511057) PASS; [artifact 16372121855](https://github.com/zampolit73/Misdeal/actions/runs/48484511057/artifacts/16372121855), eight native frozen PNGs. Actual trio A/B visually inspected for both formations. Watchman f0 solo own/nearest other distances A 178.0/83.6, B 44.4/52.4; trio A 180.0/86.0, B 42.4/52.4. Leader displacement 179.1→131.9px both. f1 remains 50.0/28.2 and 49.0/28.2; all four pairs zero HP/body, caption/body, caption/caption AABB intersections. B moves joined watchman label alongside its own silhouette, improves f0; f1 remains visually identifiable by leader but geometry still ambiguous. Do not globally approve or merge B. Candidate C may score valid lanes by own-vs-other distance, preserve closest unambiguous option and existing style. No new target lines.
+
+## Q03b real fight ledger — video packaging failure
+Run 48484278699 all 6 Godot captures completed, 6/6 wins, all jobs FAIL after successful AVI write: ffmpeg command not found. AVI excluded from uploaded artifacts; unavailable for review. Raw surviving archives independently checked for consecutive ticks and unique engine frames, ordered event sequence and matching summary counts. Table: live frames / HP-body AABB frames / events / artifact.
+
+| Arena | Policy | Live | HP-body | Events | Artifact |
+|---|---|---:|---:|---:|---:|
+| Armory | packed |358|0|65|16371207969|
+| Armory | spread |517|0|79|16372735407|
+| Kennels | packed |331|0|56|16371058638|
+| Kennels | spread |446|0|66|16371143342|
+| Mill | packed |486|486|32|16371148811|
+| Mill | spread |600|35|38|16373050804|
+
+Total 3746 sampled frames, 2738 live, 336 events. Mill packed Ranger ink intersects Mage HP in every live sample; spread 24 such pairs, Mage own ink/HP 29 and Knight ink vs shield enemy HP 6, some concurrent. Bounds include weapons, not actual occluded pixel count. No unknown living displayed poses or horizontal reversed walk in sampled eligible movement. No claim of good contact, sound, gait or actual visual quality without video. Mill lacks the scene-specific silhouette obstacle override used by Armory/Kennels. Reuse proven local painted-rectangle reservation as isolated live-caption candidate only after reviewing videos, require same authoritative event and state ledger and no added ambiguity. Corrected CI dependency and AVI fallback in motion head 3311f6a674537ac2e09cac56c6448c04fb0e3b69; no capture logic or production changes. Q02 scoped acceptance unchanged; full restart and Kennels shutdown issue remain.
