@@ -1,0 +1,49 @@
+name: Consolidated campaign control route
+on:
+  push:
+    branches: [qa/consolidated-campaign-dec10]
+    paths: ['.github/workflows/consolidated-campaign-dec10.yml']
+permissions:
+  contents: read
+jobs:
+  ranger:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Earn Act I victory then complete ordinary Act II on same isolated profile
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-consolidated-XXXXXX)
+          git rev-parse HEAD > revision.txt
+          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' import.log
+          timeout 240s "$godot" --headless --fixed-fps 60 --path . --script res://scripts/dev/act1_control_run.gd -- ranger 29002 baseline assault 2>&1 | tee act1.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' act1.log
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          rows=[json.loads(line[8:]) for line in Path("act1.log").read_text().splitlines() if line.startswith("CONTROL ")]
+          endings=[r for r in rows if r["kind"]=="summary"]
+          assert len(endings)==1 and endings[0]["status"]=="ended"
+          result=endings[0]
+          assert result["role"]=="ranger" and result["seed"]==29002 and result["policy"]=="baseline"
+          Path("act1-summary.json").write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          assert result["state"]["boss"] is True and result["state"]["failed"] is False, "Actual Act I defeat; preserve result, no synthetic victory"
+          PY
+          timeout 240s "$godot" --headless --fixed-fps 60 --path . --script res://scripts/dev/act2_campaign_natural_smoke.gd -- 713 2>&1 | tee act2.log
+          grep -Fq 'ACT II natural campaign: 126/126 checks; 0 failures' act2.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' act2.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: consolidated-campaign-ranger
+          path: |
+            revision.txt
+            import.log
+            act1.log
+            act1-summary.json
+            act2.log
+          retention-days: 30
