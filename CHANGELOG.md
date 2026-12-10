@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-18 laboratory source-specific spill/telegraph and QC-05 readable Fate history promoted after native checks; all nine existing skill illustrations reviewed and retained. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
+
 - 2026-12-10 — QC-05: stage adaptive Fate history panel, larger text and full wrapped consequences; production unchanged pending native capture. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
 
 - 2026-12-10 — QC-18: stage source-specific laboratory warning and death-spill VFX candidate, production unchanged pending native A/B. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
