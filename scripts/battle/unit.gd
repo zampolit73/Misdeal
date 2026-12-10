@@ -30,6 +30,8 @@ const C3_WALK_MAX_PIXELS_PER_SAMPLE := 18.0
 const HIT_RECOVERY_ROLES := ["bone_thrall","skeleton","road_cleaver","road_scout","road_firepot","road_cutthroat","royal_deserter_shield","road_deserter_crossbow","ash_scrivener","bone_marionette","bone_shepherd","bone_warden","crypt_guard","lantern_archer","oil_acolyte","ossuary_lamb","pallbearer","plague_alchemist","road_spearman","unstable_homunculus","road_field_medic"]
 const HIT_RECOVERY_START := 0.185
 var _hit_recovery_started := false
+# QC-16 separate opt-in; only source-reviewed C3 hero roles.
+var qa_hero_hit_recovery := false
 # Settle a stopped human enemy out of an extended walking pose.
 const WALK_SETTLE_ROLES := ["road_deserter_crossbow","royal_deserter_shield","road_firepot"]
 var _walk_settle_elapsed := 0.0
@@ -1590,7 +1592,8 @@ func _uses_grounded_authored_motion() -> bool:
 # use the first authored WALK pose as a short grounded transition; normal
 # gait takes over at its original clock and distance. No new root offset.
 func _present_hit_recovery(displacement: Vector2, delta: float) -> void:
-	if team != 1 or visual_role not in HIT_RECOVERY_ROLES:
+	var hero_candidate := qa_hero_hit_recovery and team == 0 and visual_role in ["knight", "mage"] and ANIMATION_LIBRARY.is_live_c3_hero_frames(visual_role, sprite_frames)
+	if not hero_candidate and (team != 1 or visual_role not in HIT_RECOVERY_ROLES):
 		return
 	# HIT may still be the state for one tick after its timer reaches zero.
 	# Do not reintroduce the last recoil cel on that boundary.
@@ -1598,7 +1601,7 @@ func _present_hit_recovery(displacement: Vector2, delta: float) -> void:
 		return
 	var crossbow_recovery := visual_role == "road_deserter_crossbow" and _live_pet_crossbow_contact_sync()
 	var boss_recovery := visual_role == "bone_warden" and _live_boss_contact_sync()
-	if not uses_polished_enemy_art or not (_live_enemy_contact_sync() or crossbow_recovery or boss_recovery):
+	if not hero_candidate and (not uses_polished_enemy_art or not (_live_enemy_contact_sync() or crossbow_recovery or boss_recovery)):
 		return
 	if sprite_frames.get_frame_count("hit") != 3 or sprite_frames.get_frame_count("walk") != 6:
 		return

@@ -101,6 +101,7 @@ func _connect_units(b: Control) -> void:
 	for u: BattleUnit in b.units:
 		if u.visual_role=="jack": jack_seen=true
 		if not u.diagnostic_attack.is_connected(_attack):
+			u.qa_hero_hit_recovery = OS.get_environment("HERO_HIT_RECOVERY") == "B"
 			u.diagnostic_attack.connect(_attack)
 			u.diagnostic_damage.connect(_damage)
 			if (variant.begins_with("enemy96_") or variant.begins_with("enemy97_")):
@@ -144,6 +145,15 @@ func _sample(b: Control) -> void:
 				"art_scale":[u.art_sprite.scale.x,u.art_sprite.scale.y],"root_scale":[u.scale.x,u.scale.y],
 				"art_rotation":u.art_sprite.rotation,"state_elapsed":u.frame_time})
 		_log(a)
+		if OS.has_environment("HERO_HIT_RECOVERY") and u.team == 0 and u.visual_role in ["knight", "mage"] and u.sprite_frames != null:
+			var displayed := ""
+			for anim in ["hit", "walk", "idle"]:
+				for n in range(u.sprite_frames.get_frame_count(anim)):
+					if u.art_sprite.texture == u.sprite_frames.get_frame_texture(anim, n):
+						displayed = "%s:%d" % [anim, n]
+						break
+				if not displayed.is_empty(): break
+			_log({"type":"hero_hit_recovery","id":key,"role":u.visual_role,"enabled":u.qa_hero_hit_recovery,"state":u.frame_state,"elapsed":u.frame_time,"displayed":displayed,"latched":u._hit_recovery_started,"dx":d.x,"dy":d.y,"moving":u.visual_moving,"attacking":u.attack_animating,"alive":u.alive,"facing_left":facing_left})
 
 # Observe the actual special controllers, not synthetic ability calls.
 func _sample_specials(b: Control) -> void:

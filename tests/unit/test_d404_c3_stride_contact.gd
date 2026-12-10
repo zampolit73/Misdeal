@@ -70,3 +70,52 @@ func test_non_c3_walk_is_still_wall_clock_driven() -> void:
 	assert_eq(skeleton.frame_state, "walk")
 	assert_eq(skeleton.art_sprite.texture, skeleton.sprite_frames.get_frame_texture("walk", 1),
 		"All enemies and archived v2 sprites retain their old walk cadence")
+
+
+# QC-16 separate hit-recovery experiment, not the stop candidate.
+func test_opt_in_hero_hit_recovery_keeps_one_shot_clock_and_facing() -> void:
+	for role in ["knight", "mage"]:
+		var hero := _actor(role)
+		hero.qa_hero_hit_recovery = true
+		hero.combat_started = true
+		hero.visual_moving = true
+		hero._set_facing_left(false)
+		hero._play_frame_one_shot("hit")
+		hero.frame_time = 0.18
+		hero.art_sprite.texture = hero.sprite_frames.get_frame_texture("hit", 2)
+		var recoil := hero.art_sprite.texture
+		var timer := hero.frame_one_shot_time
+		hero._present_hit_recovery(Vector2(1.3, 0.0), 1.0 / 60.0)
+		assert_eq(hero.art_sprite.texture, recoil, role + " early recoil retained")
+		hero.frame_time = 0.20
+		hero._present_hit_recovery(Vector2(-1.3, 0.0), 1.0 / 60.0)
+		assert_eq(hero.art_sprite.texture, recoil, role + " backwards displacement not a gait")
+		hero._present_hit_recovery(Vector2(1.3, 0.0), 1.0 / 60.0)
+		assert_eq(hero.art_sprite.texture, hero.sprite_frames.get_frame_texture("walk", 0), role)
+		assert_eq(hero.frame_state, "hit")
+		assert_eq(hero.frame_time, 0.20)
+		assert_eq(hero.frame_one_shot_time, timer)
+		assert_true(hero._hit_recovery_started)
+		hero.visual_moving = false
+		hero._present_hit_recovery(Vector2.ZERO, 1.0 / 60.0)
+		assert_eq(hero.art_sprite.texture, hero.sprite_frames.get_frame_texture("idle", 0))
+		hero._update_frame_animation(1.0 / 60.0)
+		assert_eq(hero.art_sprite.texture, hero.sprite_frames.get_frame_texture("idle", 0), role + " no replay")
+		hero._play_frame_one_shot("hit")
+		assert_false(hero._hit_recovery_started)
+		assert_eq(hero.art_sprite.texture, hero.sprite_frames.get_frame_texture("hit", 0))
+
+
+func test_hero_hit_recovery_excludes_unreviewed_and_default_roles() -> void:
+	for role in ["knight", "ranger"]:
+		var hero := _actor(role)
+		hero.qa_hero_hit_recovery = role == "ranger"
+		hero.combat_started = true
+		hero.visual_moving = true
+		hero._set_facing_left(false)
+		hero._play_frame_one_shot("hit")
+		hero.frame_time = 0.22
+		hero.art_sprite.texture = hero.sprite_frames.get_frame_texture("hit", 2)
+		hero._present_hit_recovery(Vector2(1.3, 0.0), 1.0 / 60.0)
+		assert_eq(hero.art_sprite.texture, hero.sprite_frames.get_frame_texture("hit", 2))
+		assert_false(hero._hit_recovery_started)
