@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-19: rebase hound audio audition on live recovery/arrow; launch native paired Kennels using exact retained source WAV. No new runtime asset or sound in main.
+
 - 2026-12-10 — QC-16/QC-19: promote native-verified Knight/Mage late HIT recovery and Ranger primary recipient anchor; exact mechanics/audio, preserve previous VFX; hound CC0 source audition obtained, not imported.
 
 - 2026-12-10 — QC-19: separate hound audio profile and CC0 source audition candidate, no asset import or production audio changes. Main smoke docs-only; runtime integration still pending.
