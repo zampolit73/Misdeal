@@ -1,0 +1,54 @@
+name: Mage initial Well choice
+on:
+  push:
+    branches: [qa/mage-well-decline]
+    paths: ['.github/workflows/mage-well-decline.yml']
+permissions:
+  contents: read
+jobs:
+  comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay same seed with only initial Well decision changed
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/revision.txt
+          export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-well-XXXXXX)
+          timeout 300s "$godot" --headless --path . --editor --import --quit > evidence/import.log 2>&1
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+          timeout 240s "$godot" --headless --fixed-fps 60 --path . --script res://scripts/dev/act1_mage_well_decline_run.gd -- mage 29003 recruit staged > evidence/act1.log 2>&1
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/act1.log
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          rows=[json.loads(l[8:]) for l in Path("evidence/act1.log").read_text().splitlines() if l.startswith("CONTROL ")]
+          changed=[r for r in rows if r["kind"]=="well_decline_policy"]
+          assert len(changed)==1 and changed[0]["state"]["slot"]==0
+          ends=[r for r in rows if r["kind"]=="summary"]
+          assert len(ends)==1 and ends[0]["status"]=="ended"
+          r=ends[0]
+          assert r["role"]=="mage" and r["seed"]==29003 and r["policy"]=="recruit" and r["boss_plan"]=="staged"
+          s=r["state"]
+          assert (s["boss"] is True and s["failed"] is False) or (s["boss"] is False and s["failed"] is True)
+          first=[r for r in rows if r["kind"]=="checkpoint" and r["slot"]==1]
+          assert len(first)==1 and first[0]["build"]["event_outcomes"].get("whispering_well")=="leave"
+          result={"won":s["boss"],"battles":r["battles"],"wins":r["wins"],"last_deals":r["last_deals"],"selected":r["selected"],"upgrades":s["build"]["hero_upgrade_ids"],"first_checkpoint_hp":first[0]["build"]["effective"]["mage"]["hp"],"mage_max_hp":s["build"]["effective"]["mage"]["hp"],"boss_results":[{"won":b["won"],"hp":b["hp"],"units":b["units"]} for b in r["battle_results"] if b["encounter"]=="bone_warden"]}
+          Path("evidence/result.json").write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print("MAGE_WELL_RESULT",json.dumps(result,ensure_ascii=False))
+          PY
+          if python3 -c 'import json; exit(0 if json.load(open("evidence/result.json"))["won"] else 1)'; then
+            timeout 240s "$godot" --headless --fixed-fps 60 --path . --script res://scripts/dev/act2_campaign_natural_smoke.gd -- 713 2>&1 | tee evidence/act2.log
+            grep -Fq 'ACT II natural campaign: 126/126 checks; 0 failures' evidence/act2.log
+            ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/act2.log
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mage-well-decline
+          path: evidence/
+          retention-days: 30
