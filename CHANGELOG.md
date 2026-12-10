@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — Freeze continuation checkpoint: integrated 502/502, hound native A/B passed, hound import blocked by six unregistered live arena shaders; exact next action documented. No runtime change.
+
 - 2026-12-10 — Integrated runtime 95317b2 passed 502/502 GUT and native routes; QC-19 hound native A/B verified. Exact licensed asset staged for import in QA only, no main runtime change.
 
 - 2026-12-10 — QC-19: hound audition QA dependency preflight repair; staged Knight-only armor cue spacing from verified Q04d evidence, NOT RUN. No live audio change.
