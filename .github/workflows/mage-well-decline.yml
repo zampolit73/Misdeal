@@ -3,6 +3,9 @@ on:
   push:
     branches: [qa/mage-well-decline]
     paths: ['.github/workflows/mage-well-decline.yml']
+concurrency:
+  group: mage-well-decline
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -36,7 +39,9 @@ jobs:
           s=r["state"]
           assert (s["boss"] is True and s["failed"] is False) or (s["boss"] is False and s["failed"] is True)
           first=[r for r in rows if r["kind"]=="checkpoint" and r["slot"]==1]
-          assert len(first)==1 and first[0]["build"]["event_outcomes"].get("whispering_well")=="leave"
+          assert len(first)==1 and r["selected"][0]=="whispering_well"
+          assert "mage_glass_heart" not in first[0]["build"]["hero_upgrade_ids"]
+          assert first[0]["build"]["party_hp_bonus"]==changed[0]["state"]["build"]["party_hp_bonus"]
           result={"won":s["boss"],"battles":r["battles"],"wins":r["wins"],"last_deals":r["last_deals"],"selected":r["selected"],"upgrades":s["build"]["hero_upgrade_ids"],"first_checkpoint_hp":first[0]["build"]["effective"]["mage"]["hp"],"mage_max_hp":s["build"]["effective"]["mage"]["hp"],"boss_results":[{"won":b["won"],"hp":b["hp"],"units":b["units"]} for b in r["battle_results"] if b["encounter"]=="bone_warden"]}
           Path("evidence/result.json").write_text(json.dumps(result,ensure_ascii=False,indent=2))
           print("MAGE_WELL_RESULT",json.dumps(result,ensure_ascii=False))
