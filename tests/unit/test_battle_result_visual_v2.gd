@@ -4,6 +4,7 @@ const BATTLE := preload("res://scenes/battle/battle.tscn")
 const MENU := preload("res://scripts/ui/system_dialog.gd")
 const SAVE := preload("res://scripts/core/run_save_service.gd")
 var _original_path := ""
+var _fault_path := ""
 
 
 func before_each() -> void:
@@ -16,6 +17,11 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	if not _fault_path.is_empty():
+		for suffix in ["", ".tmp", ".bak"]:
+			if FileAccess.file_exists(_fault_path + suffix) or DirAccess.dir_exists_absolute(_fault_path + suffix):
+				DirAccess.remove_absolute(_fault_path + suffix)
+		_fault_path = ""
 	SAVE.instance().path = _original_path
 	RunState.reset_run()
 
@@ -166,3 +172,96 @@ func test_restored_pending_offer_uses_same_result_and_no_charge() -> void:
 	assert_true(RunState.last_deal_pending)
 	assert_false(RunState.last_deal_used)
 	assert_eq(battle.last_deal_price_label.text + "\n" + battle.get_node("ResultOverlay/ResultPriceDetail").text, original_price)
+
+
+# Q02: actual result controls with a real failed temp-file write. No player
+# save path or simulated save success; only result completion is injected.
+func _fault_checkpoint() -> PackedByteArray:
+	var active := RunState.active_card_id
+	RunState.active_card_id = ""
+	_fault_path = "user://q02_battle_result_%d.json" % Time.get_ticks_usec()
+	SAVE.instance().path = _fault_path
+	assert_true(SAVE.instance().write_slot(RunState))
+	var bytes := FileAccess.get_file_as_bytes(_fault_path)
+	RunState.active_card_id = active
+	assert_eq(DirAccess.make_dir_absolute(_fault_path + ".tmp"), OK)
+	return bytes
+
+
+func _retry_button(battle: Control) -> Button:
+	return battle.get_node_or_null("ResultOverlay/SaveRetryDialog/Panel/RetrySaveButton") as Button
+
+
+func test_q02_victory_save_retry_keeps_exact_gold_and_health() -> void:
+	var battle := _battle()
+	assert_true(RunState.add_artifact("marked_coin"))
+	battle.side_objective_id = "fast_crush"
+	battle.side_objective_failed = false
+	battle.combat_elapsed = 1.0
+	var bytes := _fault_checkpoint()
+	var before_gold := RunState.gold
+	battle._finish_battle(true)
+	assert_gt(RunState.gold, before_gold)
+	var result: Dictionary = SAVE.instance().snapshot(RunState, SAVE.REWARD).state
+	var retry := _retry_button(battle)
+	assert_not_null(retry)
+	if retry == null: return
+	assert_true(battle.continue_button.disabled)
+	battle.continue_button.pressed.emit()
+	battle._finish_battle(true)
+	retry.pressed.emit()
+	assert_eq(FileAccess.get_file_as_bytes(_fault_path), bytes)
+	assert_eq(SAVE.instance().snapshot(RunState, SAVE.REWARD).state, result)
+	assert_eq(DirAccess.remove_absolute(_fault_path + ".tmp"), OK)
+	retry.pressed.emit()
+	assert_false(battle.continue_button.disabled)
+	assert_eq(SAVE.instance().read_slot(RunState).scene, SAVE.REWARD)
+	assert_eq(SAVE.instance().read_slot(RunState).state, result)
+
+
+func test_q02_last_deal_offer_retry_does_not_reroll_price() -> void:
+	var battle := _battle()
+	assert_true(RunState.add_artifact("marked_coin"))
+	var bytes := _fault_checkpoint()
+	battle._finish_battle(false)
+	assert_true(RunState.last_deal_pending)
+	var price := RunState.get_last_deal_price_text()
+	var result: Dictionary = SAVE.instance().snapshot(RunState, SAVE.BATTLE).state
+	var retry := _retry_button(battle)
+	assert_not_null(retry)
+	if retry == null: return
+	assert_true(battle.last_deal_accept_button.disabled)
+	assert_true(battle.last_deal_refuse_button.disabled)
+	battle.last_deal_accept_button.pressed.emit()
+	battle.last_deal_refuse_button.pressed.emit()
+	retry.pressed.emit()
+	assert_eq(FileAccess.get_file_as_bytes(_fault_path), bytes)
+	assert_eq(SAVE.instance().snapshot(RunState, SAVE.BATTLE).state, result)
+	assert_eq(DirAccess.remove_absolute(_fault_path + ".tmp"), OK)
+	retry.pressed.emit()
+	assert_false(battle.last_deal_accept_button.disabled)
+	assert_false(battle.last_deal_refuse_button.disabled)
+	assert_eq(RunState.get_last_deal_price_text(), price)
+	assert_eq(SAVE.instance().read_slot(RunState).state, result)
+
+
+func test_q02_final_defeat_must_persist_before_run_end() -> void:
+	RunState.last_deal_used = true
+	var battle := _battle()
+	var bytes := _fault_checkpoint()
+	battle._finish_battle(false)
+	assert_true(RunState.run_failed)
+	var result: Dictionary = SAVE.instance().snapshot(RunState).state
+	var retry := _retry_button(battle)
+	assert_not_null(retry)
+	if retry == null: return
+	assert_true(battle.last_deal_refuse_button.disabled)
+	battle.last_deal_refuse_button.pressed.emit()
+	retry.pressed.emit()
+	assert_eq(FileAccess.get_file_as_bytes(_fault_path), bytes)
+	assert_eq(SAVE.instance().snapshot(RunState).state, result)
+	assert_eq(DirAccess.remove_absolute(_fault_path + ".tmp"), OK)
+	retry.pressed.emit()
+	assert_false(battle.last_deal_refuse_button.disabled)
+	assert_true(SAVE.instance().read_slot(RunState).finished)
+	assert_eq(SAVE.instance().read_slot(RunState).state, result)

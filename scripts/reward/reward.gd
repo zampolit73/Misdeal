@@ -13,6 +13,8 @@ var reward_completed := false
 const UI_MOTION := preload("res://scripts/ui/ui_motion.gd")
 
 const SCENE_ROUTER := preload("res://scripts/core/scene_router.gd")
+const RUN_SAVE := preload("res://scripts/core/run_save_service.gd")
+const SYSTEM_DIALOG := preload("res://scripts/ui/system_dialog.gd")
 
 const APPROVED_CHOICE_ART := preload("res://scripts/ui/approved_choice_art.gd")
 const CARD_ART_CATALOG := preload("res://scripts/ui/card_art_catalog.gd")
@@ -1039,7 +1041,7 @@ func _finish_reward(message: String, relic: bool = false, receipt: Dictionary = 
 	var travel_context: Dictionary = preload("res://scripts/travel/travel_catalog.gd").context_for(resolved_id,"victory",RunState.party_roles,"",RunState.last_battle_won and resolved_card != null and resolved_card.resolution_type == "combat")
 	_refresh_run_stats()
 	RunState.complete_active_card()
-	var saved: bool = preload("res://scripts/core/run_save_service.gd").instance().write_slot(RunState)
+	var saved: bool = RUN_SAVE.instance().write_slot(RunState)
 	summary_label.text = message
 	if relic and not receipt.is_empty():
 		RunState.set_meta("build_feedback", "%s · %s" % [receipt.title, receipt.short])
@@ -1060,6 +1062,15 @@ func _finish_reward(message: String, relic: bool = false, receipt: Dictionary = 
 		_death_wager.show_message(message)
 	elif is_instance_valid(_development):
 		_development.update_text(message, run_stats_label.text)
+	if not saved:
+		# The reward and card completion have already happened. Never call
+		# _finish_reward or the choice handler again to recover a failed save.
+		var dialog := SYSTEM_DIALOG.new()
+		dialog.name = "SaveRetryDialog"
+		add_child(dialog)
+		dialog.present_save_retry(func() -> bool: return RUN_SAVE.instance().write_slot(RunState))
+		await dialog.save_retried
+		saved = true
 	if relic and not receipt.is_empty():
 		_relic_receipt = RELIC_RECEIPT.new()
 		add_child(_relic_receipt)

@@ -1,4 +1,5 @@
 extends Control
+signal save_retried
 ## System confirmations share Main Menu V2 materials, without changing save rules.
 const PRIMARY := preload("res://assets/pixel/main/menu_v2/primary.webp")
 const SECONDARY := preload("res://assets/pixel/main/menu_v2/secondary.webp")
@@ -14,6 +15,8 @@ static var _dialog_textures: Dictionary = {}
 
 var _previous_focus: Control
 var _finished := false
+var _save_retry: Callable
+var _scene_retry_locked := false
 
 
 func present_new_game(begin_run: Callable) -> void:
@@ -25,6 +28,33 @@ func present_new_game(begin_run: Callable) -> void:
 	_label(panel, "Note", "Архив Волшебника будет сохранён.\nПрежний прогресс останется в резервной копии.", Rect2(30, 308, 560, 60), 19, COPY)
 	var cancel_button := _button(panel, "CancelButton", "ОТМЕНА [ESC]", Rect2(164, 383, 292, 49), SECONDARY, Callable())
 	_link_focus([next_run, reset, cancel_button])
+
+
+# Only retries persistence of an already-computed outcome. The caller owns
+# the transaction and must keep its original action controls locked.
+func present_save_retry(retry: Callable) -> void:
+	_save_retry = retry
+	z_index = 400
+	_build_panel("СОХРАНЕНИЕ НЕ УДАЛОСЬ", Vector2(660, 306))
+	var panel := get_node("Panel") as Control
+	_label(panel, "Message", "Результат уже получен. Повторите запись.\nНаграда или цена не будут применены снова.", Rect2(30, 80, 600, 64), 19, COPY)
+	var button := _button(panel, "RetrySaveButton", "ПОВТОРИТЬ ЗАПИСЬ", Rect2(95, 157, 470, 62), PRIMARY, func(): save_retried.emit())
+	_label(panel, "Note", "ESC — меню паузы. Загрузка вернёт к прежней точке.", Rect2(24, 234, 612, 40), 16, COPY)
+	_link_focus([button])
+
+
+func present_scene_retry(retry: Callable, can_cancel: bool = false) -> void:
+	_scene_retry_locked = not can_cancel
+	_build_panel("ПЕРЕХОД НЕ УДАЛСЯ", Vector2(660, 306))
+	var panel := get_node("Panel") as Control
+	_label(panel, "Message", "Не удалось открыть следующую сцену.\nТекущий результат не будет применён повторно.", Rect2(30, 80, 600, 64), 19, COPY)
+	var button := _button(panel, "RetrySceneButton", "ПОВТОРИТЬ ПЕРЕХОД", Rect2(95, 157, 470, 62), PRIMARY, retry)
+	if can_cancel:
+		var cancel_button := _button(panel, "CancelButton", "ОТМЕНА [ESC]", Rect2(184, 234, 292, 49), SECONDARY, Callable())
+		_link_focus([button, cancel_button])
+	else:
+		_label(panel, "Note", "ESC — меню паузы. Загрузка вернёт к сохранению.", Rect2(24, 234, 612, 40), 16, COPY)
+		_link_focus([button])
 
 
 func present_return_to_menu(leave_run: Callable) -> void:
@@ -192,18 +222,27 @@ func _link_focus(buttons: Array[Button]) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	# Let the existing pause menu offer explicit load/return-to-menu choices.
+	# Escape must not dismiss an unresolved save retry.
+	if _save_retry.is_valid() or _scene_retry_locked:
+		return
 	if visible and not _finished and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		cancel()
 
 
 func cancel() -> void:
-	_finish(Callable())
+	if not _save_retry.is_valid() and not _scene_retry_locked:
+		_finish(Callable())
 
 
 func _finish(callback: Callable) -> void:
 	if _finished:
 		return
+	if _save_retry.is_valid():
+		if not callback.is_valid() or not bool(_save_retry.call()):
+			return
+		_save_retry = Callable()
 	_finished = true
 	hide()
 	queue_free()

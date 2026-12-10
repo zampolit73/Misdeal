@@ -1,0 +1,132 @@
+extends GutTest
+
+const SAVE := preload("res://scripts/core/run_save_service.gd")
+const MEMORY := preload("res://scripts/memory/memory_profile.gd")
+const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
+const CATALOG := preload("res://scripts/travel/travel_catalog.gd")
+const EVENT := preload("res://scenes/event/act_choice.tscn")
+const REWARD := preload("res://scenes/reward/reward.tscn")
+
+class NavigationProbe extends Node:
+	var _busy := false
+	var paths: Array[String] = []
+	func change_to(path: String) -> void: paths.append(path)
+
+var service: RefCounted
+var old_save: RefCounted
+var old_memory: RefCounted
+var old_archive: RefCounted
+var original_transition: Node
+var probe: NavigationProbe
+var slot_path := ""
+var old_travel_enabled: bool
+
+func before_each() -> void:
+	old_save = SAVE.shared
+	old_memory = MEMORY.shared
+	old_archive = ARCHIVE.shared
+	service = SAVE.new()
+	SAVE.shared = service
+	MEMORY.shared = MEMORY.new()
+	ARCHIVE.shared = ARCHIVE.new()
+	RunState.reset_run()
+	RunState.choose_protagonist("knight")
+	slot_path = "user://q02_outcome_save_%d.json" % Time.get_ticks_usec()
+	service.path = slot_path
+	old_travel_enabled = CATALOG.enabled
+	CATALOG.enabled = false
+	original_transition = get_tree().root.get_node("SceneTransition")
+	original_transition.name = "OriginalTransitionQ02"
+	probe = NavigationProbe.new()
+	probe.name = "SceneTransition"
+	get_tree().root.add_child(probe)
+
+func after_each() -> void:
+	if is_instance_valid(probe): probe.free()
+	original_transition.name = "SceneTransition"
+	CATALOG.enabled = old_travel_enabled
+	for suffix in ["", ".tmp", ".bak"]:
+		if FileAccess.file_exists(slot_path + suffix) or DirAccess.dir_exists_absolute(slot_path + suffix):
+			DirAccess.remove_absolute(slot_path + suffix)
+	service.path = ""
+	RunState.reset_run()
+	SAVE.shared = old_save
+	MEMORY.shared = old_memory
+	ARCHIVE.shared = old_archive
+
+func _block_write() -> void:
+	assert_eq(DirAccess.make_dir_absolute(slot_path + ".tmp"), OK)
+
+func _unblock_write() -> void:
+	assert_eq(DirAccess.remove_absolute(slot_path + ".tmp"), OK)
+
+func _retry(scene: Control) -> Button:
+	return scene.get_node_or_null("SaveRetryDialog/Panel/RetrySaveButton") as Button
+
+func test_event_outcome_retries_save_without_repeating_effect() -> void:
+	RunState.current_offer_ids.assign(["banner_seamstress", "ash_rest"])
+	assert_true(service.write_slot(RunState))
+	var disk_before := FileAccess.get_file_as_bytes(slot_path)
+	assert_true(RunState.choose_card("banner_seamstress"))
+	var scene := EVENT.instantiate()
+	add_child_autofree(scene)
+	_block_write()
+	scene.choice_a.pressed.emit()
+	assert_true(scene.resolved)
+	assert_eq(RunState.party_hp_bonus, 12.0)
+	assert_eq(RunState.cards_resolved, 1)
+	var resolved_state: Dictionary = service.snapshot(RunState).state
+	var retry := _retry(scene)
+	assert_not_null(retry)
+	if retry == null: return
+	assert_true(scene.continue_button.disabled)
+	scene.continue_button.pressed.emit()
+	scene.choice_a.pressed.emit()
+	retry.pressed.emit()
+	assert_eq(probe.paths.size(), 0)
+	assert_eq(FileAccess.get_file_as_bytes(slot_path), disk_before)
+	assert_eq(service.snapshot(RunState).state, resolved_state)
+	_unblock_write()
+	retry.pressed.emit()
+	assert_false(scene.continue_button.disabled)
+	assert_eq(service.read_slot(RunState).state, resolved_state)
+	scene.continue_button.pressed.emit()
+	scene.continue_button.pressed.emit()
+	assert_eq(probe.paths, [SAVE.TABLE])
+	assert_eq(service.snapshot(RunState).state, resolved_state)
+	scene.queue_free()
+	await get_tree().process_frame
+
+func test_normal_loot_retries_save_before_navigation_without_double_gold() -> void:
+	RunState.current_offer_ids.assign(["bone_patrol", "ash_rest"])
+	assert_true(RunState.choose_card("bone_patrol"))
+	RunState.last_battle_won = true
+	RunState.claimed_upgrade_tiers.append(0)
+	assert_true(service.write_slot(RunState, SAVE.REWARD))
+	var disk_before := FileAccess.get_file_as_bytes(slot_path)
+	var gold_before: int = RunState.gold
+	var reward := REWARD.instantiate()
+	add_child_autofree(reward)
+	assert_eq(reward.reward_mode, "normal_loot")
+	_block_write()
+	reward.reward_buttons[0].pressed.emit()
+	assert_true(reward.reward_completed)
+	assert_eq(RunState.gold, gold_before + 25)
+	assert_eq(RunState.cards_resolved, 1)
+	var resolved_state: Dictionary = service.snapshot(RunState).state
+	var retry := _retry(reward)
+	assert_not_null(retry)
+	if retry == null: return
+	reward.reward_buttons[0].pressed.emit()
+	retry.pressed.emit()
+	assert_eq(FileAccess.get_file_as_bytes(slot_path), disk_before)
+	assert_eq(service.snapshot(RunState).state, resolved_state)
+	assert_eq(probe.paths.size(), 0)
+	_unblock_write()
+	retry.pressed.emit()
+	assert_eq(service.read_slot(RunState).state, resolved_state)
+	await get_tree().create_timer(0.55).timeout
+	assert_eq(probe.paths, [SAVE.TABLE])
+	assert_eq(service.snapshot(RunState).state, resolved_state)
+	reward.queue_free()
+	await get_tree().process_frame

@@ -112,6 +112,8 @@ var units: Array[BattleUnit] = []
 var combat_started := false
 var combat_live := false
 var battle_finished := false
+var _result_save_pending := false
+var _result_navigation_started := false
 # D382 — only resources with a complete second-wave plan enter intermission.
 var battle_wave_index := 1
 ## QA can compare the original art with the same battle setup.
@@ -1853,6 +1855,8 @@ func _show_final_defeat() -> void:
 	_set_status("Эта версия партии закончилась.")
 
 func _on_last_deal_accept_pressed() -> void:
+	if _result_save_pending or _result_navigation_started:
+		return
 	last_deal_accept_button.disabled = true
 	last_deal_refuse_button.disabled = true
 	if campaign_accept_callback.is_valid():
@@ -1864,9 +1868,12 @@ func _on_last_deal_accept_pressed() -> void:
 		_set_status(RUN_SAVE.instance().error_message)
 		RESULT_VISUAL.show_save_error($ResultOverlay, status_label.text)
 		return
+	_result_navigation_started = true
 	SCENE_ROUTER.reload_current(self)
 
 func _on_last_deal_refuse_pressed() -> void:
+	if _result_save_pending or _result_navigation_started:
+		return
 	if isolated_encounter_review:
 		last_deal_refuse_button.disabled = true
 		isolated_review_finished.emit()
@@ -1874,11 +1881,44 @@ func _on_last_deal_refuse_pressed() -> void:
 	last_deal_accept_button.disabled = true
 	last_deal_refuse_button.disabled = true
 	var reason := "Вы приняли поражение в бою «%s»." % encounter.title
-	if RunState.last_deal_pending:
-		RunState.refuse_last_deal(reason)
-	else:
-		RunState.end_run_in_defeat(reason)
+	var saved := RunState.refuse_last_deal(reason) if RunState.last_deal_pending else RunState.end_run_in_defeat(reason)
+	if not saved:
+		_retry_result_checkpoint(RUN_SAVE.TABLE, _open_run_end)
+		return
+	_open_run_end()
+
+
+func _open_run_end() -> void:
+	if _result_navigation_started:
+		return
+	_result_navigation_started = true
 	SCENE_ROUTER.change_to(self, "res://scenes/run_end/run_end.tscn")
+
+
+# ResultOverlay is a separate CanvasLayer (20). Keep the retry above the
+# result controls, but below the existing pause menu (100).
+func _retry_result_checkpoint(scene_path: String, after_save: Callable = Callable()) -> void:
+	if _result_save_pending:
+		return
+	_result_save_pending = true
+	var actions: Array[Button] = []
+	for button in [continue_button, last_deal_accept_button, last_deal_refuse_button]:
+		if button.visible and not button.disabled:
+			actions.append(button)
+		button.disabled = true
+	var dialog := INTRO_MENU.new()
+	dialog.name = "SaveRetryDialog"
+	$ResultOverlay.add_child(dialog)
+	dialog.save_retried.connect(func():
+		_result_save_pending = false
+		if after_save.is_valid():
+			after_save.call()
+		else:
+			for button in actions:
+				button.disabled = false
+			if not actions.is_empty():
+				actions[0].grab_focus())
+	dialog.present_save_retry(func() -> bool: return RUN_SAVE.instance().write_slot(RunState, scene_path))
 
 
 func _finish_battle(player_won: bool) -> void:
@@ -1935,6 +1975,7 @@ func _finish_battle(player_won: bool) -> void:
 	last_deal_accept_button.visible = false
 	last_deal_refuse_button.visible = false
 
+	var failed_checkpoint := ""
 	if isolated_encounter_review:
 		result_label.text = "ПОБЕДА" if player_won else "ПОРАЖЕНИЕ"
 		result_subtitle.text = "Дорога свободна. Но на мундирах — разные знаки." if player_won else "Дезертиры удержали дорогу."
@@ -1960,8 +2001,8 @@ func _finish_battle(player_won: bool) -> void:
 		if payout != null and (RunState.wizard_mark_danger_active or not side_objective_reward_text.is_empty()):
 			RunState.gold += int(payout.effect_value)
 			side_objective_reward_text += "\n%s · +%d золота" % [payout.title, int(payout.effect_value)]
-		if RunState.has_active_card():
-			RUN_SAVE.instance().write_slot(RunState, RUN_SAVE.REWARD)
+		if RunState.has_active_card() and not RUN_SAVE.instance().write_slot(RunState, RUN_SAVE.REWARD):
+			failed_checkpoint = RUN_SAVE.REWARD
 		_play_battle_audio("victory")
 		result_label.text = "ПОБЕДА"
 		if _is_boss_encounter():
@@ -1993,12 +2034,14 @@ func _finish_battle(player_won: bool) -> void:
 			RunState.record_wizard_memory("battle_defeat", _registered_encounter_id())
 			_play_battle_audio("defeat")
 			if RunState.begin_last_deal() and RunState.has_active_card():
-				RUN_SAVE.instance().write_slot(RunState, RUN_SAVE.BATTLE)
+				if not RUN_SAVE.instance().write_slot(RunState, RUN_SAVE.BATTLE):
+					failed_checkpoint = RUN_SAVE.BATTLE
 		if RunState.last_deal_pending:
 			_show_last_deal_offer()
 		else:
 			if RunState.has_active_card():
-				RunState.end_run_in_defeat("Вы проиграли бой «%s»." % encounter.title)
+				if not RunState.end_run_in_defeat("Вы проиграли бой «%s»." % encounter.title):
+					failed_checkpoint = RUN_SAVE.TABLE
 			_show_final_defeat()
 
 	result_scrim.visible = true
@@ -2014,6 +2057,8 @@ func _finish_battle(player_won: bool) -> void:
 	if campaign_result_callback.is_valid():
 		campaign_result_callback.call(player_won)
 	RESULT_VISUAL.present($ResultOverlay, player_won, encounter.title, status_label.text, review)
+	if not failed_checkpoint.is_empty():
+		_retry_result_checkpoint(failed_checkpoint)
 
 func _play_battle_audio(event_name: String) -> void:
 	if combat_audio != null and combat_audio.has_method("play_event"):
@@ -2028,15 +2073,20 @@ func _on_restart_pressed() -> void:
 
 
 func _on_continue_pressed() -> void:
+	if _result_save_pending or _result_navigation_started:
+		return
 	continue_button.disabled = true
 	if isolated_encounter_review:
 		isolated_review_finished.emit()
 		return
 
 	if RunState.last_battle_won:
+		_result_navigation_started = true
 		SCENE_ROUTER.change_to(self, "res://scenes/reward/reward.tscn")
 		return
 
-	RunState.end_run_in_defeat("Вы проиграли бой «%s»." % encounter.title)
-	SCENE_ROUTER.change_to(self, "res://scenes/run_end/run_end.tscn")
+	if not RunState.end_run_in_defeat("Вы проиграли бой «%s»." % encounter.title):
+		_retry_result_checkpoint(RUN_SAVE.TABLE, _open_run_end)
+		return
+	_open_run_end()
 

@@ -1915,19 +1915,21 @@ func accept_last_deal() -> bool:
 		return false
 	return true
 
-func end_run_in_defeat(reason: String) -> void:
+func end_run_in_defeat(reason: String) -> bool:
 	if run_failed:
-		return
+		# Already computed; retrying persistence must not record defeat again.
+		return RUN_SAVE.instance().write_slot(self)
 	last_deal_pending = false
 	last_deal_offer_artifact_id = ""
 	run_failed = true
 	run_end_reason = reason
 	record_wizard_memory("run_defeat", active_card_id)
-	preload("res://scripts/core/run_save_service.gd").instance().write_slot(self)
+	return RUN_SAVE.instance().write_slot(self)
 
-func refuse_last_deal(reason: String) -> void:
-	record_wizard_memory("last_deal_refuse", active_card_id)
-	end_run_in_defeat(reason)
+func refuse_last_deal(reason: String) -> bool:
+	if not run_failed:
+		record_wizard_memory("last_deal_refuse", active_card_id)
+	return end_run_in_defeat(reason)
 
 func resolve_whispering_well() -> void:
 	whispering_well_resolved = true

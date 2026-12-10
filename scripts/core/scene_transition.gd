@@ -11,6 +11,7 @@ const FADE_IN_TIME := 0.16
 
 var _veil: ColorRect
 var _busy := false
+var _scene_retry_layer: CanvasLayer
 var _presentation_to_dismiss: WeakRef
 var _qa_armory_trial_resolver: Callable
 var _qa_kennels_natural_trial_resolver: Callable
@@ -100,6 +101,7 @@ func change_to(scene_path: String) -> void:
 	if _busy or scene_path.is_empty():
 		return
 
+	_clear_scene_retry()
 	_busy = true
 
 	# Block duplicate input immediately, but keep the current scene fully
@@ -122,15 +124,15 @@ func change_to(scene_path: String) -> void:
 			load_path = "res://scenes/dev/armory_campaign_trial/battle.tscn"
 	var packed_scene: PackedScene = await _load_scene(load_path)
 	if packed_scene == null:
-		_reset_veil()
+		_show_scene_retry(scene_path, load_path)
 		return
 
 	# Instantiate before the blackout. _ready() does not run until the node is
 	# added to the tree, so this removes another chunk of work from the swap.
 	var next_scene: Node = packed_scene.instantiate()
 	if next_scene == null:
-		push_error("Could not instantiate scene: %s" % scene_path)
-		_reset_veil()
+		push_error("Could not instantiate scene: %s" % load_path)
+		_show_scene_retry(scene_path, load_path)
 		return
 
 	var fade_out: Tween = create_tween()
@@ -190,7 +192,38 @@ func reload_current() -> void:
 	change_to(scene_path)
 
 
+# Keep the outgoing scene and its already-computed state. Retry the requested
+# logical route, not the card selection / event / reward / battle handler.
+func _show_scene_retry(scene_path: String, load_path: String) -> void:
+	_reset_veil()
+	push_warning("Scene transition failed: %s (resolved: %s). The current scene is retained." % [scene_path, load_path])
+	var source := get_tree().current_scene
+	if source == null:
+		return
+	var source_path := source.scene_file_path
+	var can_cancel := source_path.contains("/main/") or source_path.contains("/intro/") or source_path.contains("/archive/")
+	_scene_retry_layer = CanvasLayer.new()
+	_scene_retry_layer.name = "SceneRetryLayer"
+	_scene_retry_layer.layer = 90 # Above battle/Travel, below pause (100).
+	add_child(_scene_retry_layer)
+	var dialog: Control = load("res://scripts/ui/system_dialog.gd").new()
+	dialog.name = "SceneRetryDialog"
+	_scene_retry_layer.add_child(dialog)
+	# On an explicit load/menu navigation, change_to clears this pending route.
+	dialog.call("present_scene_retry", func(): change_to(scene_path), can_cancel)
+
+
+func _clear_scene_retry() -> void:
+	if is_instance_valid(_scene_retry_layer):
+		var previous := _scene_retry_layer
+		_scene_retry_layer = null
+		remove_child(previous)
+		previous.queue_free()
+
+
 func _load_scene(scene_path: String) -> PackedScene:
+	if not ResourceLoader.exists(scene_path, "PackedScene"):
+		return null
 	# Threaded loading keeps the outgoing scene on screen instead of freezing on
 	# an empty viewport. Cached scenes may report ERR_BUSY; load_threaded_get()
 	# still resolves them through the existing request/cache.

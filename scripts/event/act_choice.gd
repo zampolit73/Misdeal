@@ -5,6 +5,8 @@ const BUILD_FEEDBACK := preload("res://scripts/ui/run_build_feedback.gd")
 const FINAL_FIVE := preload("res://scripts/event/final_five_events.gd")
 
 const SCENE_ROUTER := preload("res://scripts/core/scene_router.gd")
+const RUN_SAVE := preload("res://scripts/core/run_save_service.gd")
+const SYSTEM_DIALOG := preload("res://scripts/ui/system_dialog.gd")
 const CASTLE_MEMORY_TEXT := preload("res://scripts/story/act1_castle_memory_text.gd")
 
 const CARD_ART_CATALOG := preload("res://scripts/ui/card_art_catalog.gd")
@@ -62,6 +64,7 @@ var presentation_roll_success: Variant = null
 var presentation_recruitment := false
 var resolving_leave := false
 var returning := false
+var _save_pending := false
 var _entry_gold := 0
 var _entry_hp := 0.0
 var _entry_relics := 0
@@ -1622,7 +1625,8 @@ func _finish(message: String, batch_03_action: String = "") -> void:
 	_disable_choices()
 	_record_castle_memory_for_event()
 	RunState.complete_active_card()
-	preload("res://scripts/core/run_save_service.gd").instance().write_slot(RunState)
+	var save := RUN_SAVE.instance()
+	_save_pending = not save.write_slot(RunState)
 	result_label.text = message
 	var after := BUILD_FEEDBACK.capture(RunState)
 	var delta := BUILD_FEEDBACK.changes(_entry_build, after, 1)
@@ -1633,6 +1637,16 @@ func _finish(message: String, batch_03_action: String = "") -> void:
 	SoundDirector.play_event_result(_entry_gold, _entry_hp, _entry_relics)
 	_refresh_run_labels()
 	choice_view.show_result(continue_button)
+	if _save_pending:
+		continue_button.disabled = true
+		var dialog := SYSTEM_DIALOG.new()
+		dialog.name = "SaveRetryDialog"
+		add_child(dialog)
+		dialog.save_retried.connect(func():
+			_save_pending = false
+			continue_button.disabled = false
+			continue_button.grab_focus())
+		dialog.present_save_retry(func() -> bool: return RUN_SAVE.instance().write_slot(RunState))
 
 
 func _disable_choices() -> void:
@@ -1654,7 +1668,7 @@ func _refresh_run_labels() -> void:
 	artifacts_label.tooltip_text = artifacts_label.text
 
 func _return_to_table() -> void:
-	if not resolved or returning:
+	if not resolved or returning or _save_pending:
 		return
 	returning = true
 	continue_button.disabled = true
