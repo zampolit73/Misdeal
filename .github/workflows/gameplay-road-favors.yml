@@ -1,0 +1,33 @@
+name: Gameplay Act II road favors
+on:
+  push:
+    branches: [qa/gameplay-road-favors]
+    paths: ['.github/workflows/gameplay-road-favors.yml']
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import and targeted actual resolver tests
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' import.log
+          timeout 180s "$godot" --headless --path . -s res://addons/gut/gut_cmdln.gd -gtest=res://tests/unit/test_act2_road_favors.gd -gconfig= -gexit -glog=1 2>&1 | tee gut.log
+          grep -Fq 'test_real_prior_choices_unlock_three_bounded_later_favors' gut.log
+          grep -Fq 'test_no_favor_without_prior_fact_and_other_options_unchanged' gut.log
+          grep -Fq 'All tests passed!' gut.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' gut.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: road-favors
+          path: |
+            import.log
+            gut.log
+          retention-days: 14

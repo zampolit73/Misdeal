@@ -609,6 +609,11 @@ func _show_illustrated_event(data: Dictionary, options: Array[Dictionary]) -> vo
 		var outcome := PackedStringArray([option.choice_preview])
 		var body := PackedStringArray([option.choice_preview])
 		var effects: Array[Dictionary] = []
+		if option.has("road_favor"):
+			var favor_copy := String(option.road_favor) + " −%d золота" % int(option.road_saving)
+			outcome.append(favor_copy)
+			body.append(favor_copy)
+			effects.append({"text": "Скидка −%d золота" % int(option.road_saving), "ink": CARD_SKIN.UNIFIED.POSITIVE})
 		if gold > 0:
 			var value := "+%d золота" % gold
 			outcome.append(value)
