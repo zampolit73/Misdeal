@@ -24,6 +24,8 @@ var spills := 0
 var running := false
 var _elapsed_pulse := 0.0
 var _marked_position := Vector2.ZERO
+# QA opt-in; visual source metadata does not participate in damage resolution.
+var laboratory_spill_visuals := false
 
 
 func _ready() -> void:
@@ -85,7 +87,7 @@ func advance_battle(delta: float) -> void:
 			remaining = WARNING_SECONDS
 			warnings += 1
 		else:
-			zones.append({"position": _marked_position, "remaining": ACTIVE_SECONDS})
+			zones.append({"position": _marked_position, "remaining": ACTIVE_SECONDS, "spill": false})
 			phase = WAITING
 			remaining = COOLDOWN_SECONDS
 	queue_redraw()
@@ -118,7 +120,7 @@ func _choose_target_position() -> Vector2:
 func _on_minion_died(unit: BattleUnit) -> void:
 	if not running or not is_instance_valid(unit):
 		return
-	zones.append({"position": unit.position, "remaining": ACTIVE_SECONDS})
+	zones.append({"position": unit.position, "remaining": ACTIVE_SECONDS, "spill": true})
 	spills += 1
 	queue_redraw()
 
@@ -135,8 +137,51 @@ func _damage_in_zones() -> void:
 
 
 func _draw() -> void:
+	if laboratory_spill_visuals:
+		_draw_grounded_hazards()
+		return
 	for zone in zones:
 		draw_circle(zone["position"], RADIUS, Color(0.32, 0.64, 0.17, 0.16))
 		draw_arc(zone["position"], RADIUS, 0.0, TAU, 36, Color(0.54, 0.86, 0.21, 0.82), 2.0)
 	if running and phase == WARNING and is_instance_valid(alchemist) and alchemist.alive:
 		draw_arc(_marked_position, RADIUS, 0.0, TAU, 36, Color(0.94, 0.53, 0.15, 0.95), 3.0)
+
+
+# Preserve the full actual damage circle. Only internal texture, source
+# distinction and the existing warning's time visualization change.
+func _draw_grounded_hazards() -> void:
+	for zone in zones:
+		var center: Vector2 = zone["position"]
+		var age := ACTIVE_SECONDS - float(zone["remaining"])
+		var spill: bool = zone.get("spill", false)
+		var pigment := Color(0.31, 0.53, 0.13, 0.18) if spill else Color(0.26, 0.45, 0.19, 0.13)
+		draw_circle(center, RADIUS, pigment)
+		# Irregular nested puddle, bounded well inside the authoritative radius.
+		# Deterministic geometry: no RNG or simulation changes.
+		var reach := lerpf(0.48, 0.88, clampf(age / 0.24, 0.0, 1.0))
+		if not spill:
+			reach = 0.82
+		for band in range(2):
+			var shape := PackedVector2Array()
+			for i in range(40):
+				var angle := TAU * float(i) / 40.0
+				var uneven := 0.82 + 0.08 * sin(angle * 5.0 + float(band)) + 0.06 * cos(angle * 9.0)
+				var radius := RADIUS * reach * uneven * (1.0 - 0.26 * float(band))
+				shape.append(center + Vector2.from_angle(angle) * radius)
+			var ink := Color(0.43, 0.61, 0.17, 0.19) if spill else Color(0.32, 0.55, 0.25, 0.14)
+			draw_colored_polygon(shape, ink)
+		# Exact collision boundary never shrinks, even as the stain dissipates.
+		draw_arc(center, RADIUS, 0.0, TAU, 64, Color(0.67, 0.77, 0.30, 0.85), 1.7, true)
+		if spill and age < 0.30:
+			var splash := clampf(age / 0.30, 0.0, 1.0)
+			for i in range(7):
+				var angle := TAU * float(i) / 7.0 + 0.23
+				var point := center + Vector2.from_angle(angle) * RADIUS * lerpf(0.22, 0.73, splash)
+				draw_circle(point, lerpf(3.0, 1.0, splash), Color(0.73, 0.85, 0.37, 0.75 * (1.0 - splash)))
+	if running and phase == WARNING and is_instance_valid(alchemist) and alchemist.alive:
+		# Full amber boundary is visible from the first warning frame.
+		draw_circle(_marked_position, RADIUS, Color(0.67, 0.38, 0.12, 0.075))
+		draw_arc(_marked_position, RADIUS, 0.0, TAU, 64, Color(0.94, 0.53, 0.15, 0.65), 1.8, true)
+		var progress := clampf(1.0 - remaining / WARNING_SECONDS, 0.0, 1.0)
+		if progress > 0.0:
+			draw_arc(_marked_position, RADIUS, -PI / 2.0, -PI / 2.0 + TAU * progress, 64, Color(1.0, 0.71, 0.28, 0.97), 3.0, true)

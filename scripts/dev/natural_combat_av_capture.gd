@@ -295,6 +295,8 @@ func _run() -> void:
 		return
 	b.combat_audio.diagnostic_cue.connect(_cue)
 	_connect_units(b)
+	if route == "lab_solo" and OS.has_environment("LAB_VFX") and is_instance_valid(b.laboratory_hazards_controller):
+		b.laboratory_hazards_controller.laboratory_spill_visuals = OS.get_environment("LAB_VFX") == "B"
 	_log({"type":"route_start","scene":b.scene_file_path,"fixture":options,"jack_fixture":route=="last_bell_jack","fixed_fps":60,"variant":variant,"ranged_live":true})
 	var began := false
 	var last_wave_started := 0
