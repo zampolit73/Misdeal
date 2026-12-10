@@ -125,9 +125,17 @@ func _show_start() -> void:
 	party.select(2)
 	panel.add_child(party)
 	RESULT_STYLE._style_action(party, Rect2(200, 169, 380, 50), false, 18, true)
-	_button(panel, "НАЧАТЬ ЗАБЕГ", Rect2(200, 276, 380, 57), func(): start_review(party.selected + 1, randi()))
+	# Explicit F6-only opt-in. Production entry and Continue are unchanged.
+	var favors := CheckButton.new()
+	favors.name = "RoadFavorsPreview"
+	favors.text = "Последствия решений · эксперимент"
+	favors.position = Vector2(170, 226)
+	favors.size = Vector2(440, 36)
+	favors.button_pressed = false
+	panel.add_child(favors)
+	_button(panel, "НАЧАТЬ ЗАБЕГ", Rect2(200, 276, 380, 57), func(): start_review(party.selected + 1, randi(), favors.button_pressed))
 
-func start_review(count: int, route_seed: int) -> bool:
+func start_review(count: int, route_seed: int, favors: bool = false) -> bool:
 	if campaign_live or not _safe() or phase != "setup" or not campaign_source.is_empty() or count < 1 or count > 3:
 		return false
 	state.reset_run()
@@ -138,6 +146,7 @@ func start_review(count: int, route_seed: int) -> bool:
 			return false
 	state.gold = 40
 	route.setup(route_seed)
+	route.road_favors_enabled = favors
 	active_seed = route_seed
 	last_message = ""
 	_show_offers()
