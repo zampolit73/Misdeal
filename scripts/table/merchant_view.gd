@@ -5,6 +5,7 @@ signal action_requested(action: String)
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
 const UI := preload("res://scripts/ui/wizard_reliquary.gd")
 const STOPS := preload("res://scripts/core/run_camp_stops.gd")
+const RELIC_FEEDBACK := preload("res://scripts/reward/relic_reward_feedback.gd")
 const DESIGN := preload("res://assets/pixel/ui/merchant_v2/layout_1280x720.json")
 const PLATE := preload("res://assets/pixel/ui/merchant_v2/merchant_plate.webp")
 const BONE := Color("e5c8ab")
@@ -71,6 +72,7 @@ func refresh() -> Array[Button]:
 		offer.status.visible = button.disabled
 		offer.status.text = reason if item in RunState.camp_stop.sold else "%d золота\n%s" % [price, reason]
 		offer.status.tooltip_text = offer.status.text
+		_refresh_relic_information(item, offer)
 		if button.disabled:
 			for points in range(13, 9, -1):
 				offer.status.add_theme_font_size_override("font_size", points)
@@ -86,6 +88,32 @@ func refresh() -> Array[Button]:
 				return _items
 		_leave.grab_focus()
 	return _items
+
+
+func _refresh_relic_information(item: String, offer: Dictionary) -> void:
+	if not item.begins_with("relic/"):
+		return
+	var id := item.get_slice("/", 1)
+	var artifact := RunState.get_artifact(id)
+	if artifact == null:
+		return
+	var info: String = RELIC_FEEDBACK.tooltip(RELIC_FEEDBACK.preview(RunState, id))
+	var face: Label = offer.description
+	var copy := artifact.description
+	if item == "relic/usurer_key":
+		var quote := STOPS.key_purchase_quote(RunState)
+		if not quote.is_empty():
+			copy = "Скидка 20%. Экономия до %d золота при цене %d." % [quote.saving, quote.cost]
+			var net: int = quote.net
+			info += "\n\nОстаток лавки: %d реликв. Максимальная экономия %d; цена ключа %d; итог %s%d золота. Даже если купить всё. Лечение и развитие без скидки." % [quote.count, quote.saving, quote.cost, "+" if net > 0 else "", net]
+	var point: int = offer.description_point
+	var font := face.get_theme_font("font")
+	while point > 12 and font.get_multiline_string_size(copy, HORIZONTAL_ALIGNMENT_CENTER, face.size.x, point).y + 4 > face.size.y:
+		point -= 1
+	face.add_theme_font_size_override("font_size", point)
+	face.text = copy
+	face.tooltip_text = info
+	offer.button.tooltip_text = artifact.title + "\n" + info
 
 
 func _mount(slot: Dictionary, item: String) -> void:
@@ -132,7 +160,7 @@ func _mount(slot: Dictionary, item: String) -> void:
 		plate.texture = UNIFIED.button_texture("disabled" if button.disabled else ("pressed" if button.is_pressed() else ("hover" if button.has_focus() or button.is_hovered() else "idle")), false)
 	for signal_value: Signal in [button.focus_entered, button.focus_exited, button.mouse_entered, button.mouse_exited, button.button_down, button.button_up]:
 		signal_value.connect(refresh_plate)
-	_offers[item] = {"button": button, "art": art, "plate": plate, "price": purchase, "status": status_label}
+	_offers[item] = {"button": button, "art": art, "plate": plate, "price": purchase, "status": status_label, "description": copy, "description_point": 15 if item.begins_with("relic/") else 14}
 
 
 func _listed_upgrade(role: String, item: String) -> HeroUpgradeData:
