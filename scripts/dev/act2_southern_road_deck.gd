@@ -43,6 +43,13 @@ const SAVE := preload("res://scripts/core/run_save_service.gd")
 const MEMORY := preload("res://scripts/memory/memory_profile.gd")
 const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
 const ROLES := {"knight":"Рыцарь", "ranger":"Следопыт", "mage":"Маг"}
+# Four chapter anchors, not random dialogue or new narrative facts.
+const CHAPTER_WIZARD_LINES := {
+	1: "«Смотри: Гарт раздаёт хлеб у мельницы. Пока дорога в город открыта.»",
+	5: "«Люди Гарта открыли переправу. Теперь даже рыбаки платят. Вот тебе и сделка.»",
+	9: "«С ярмарки уходят семьи. Гарт держит обоз и возчиков у заставы. Ставки растут.»",
+	13: "«Гарт хочет гарантий для деревень. Ты требуешь отпустить людей. Последняя карта.»",
+}
 const CHOICE_REQUIREMENTS := {
 	"repair_iron": "Требуется железо кузнеца",
 	"wheel": "Требуется колесо со старого тракта",
@@ -254,7 +261,7 @@ func _mount_table() -> void:
 	table.get_node("ReviewLegend").hide()
 	table.set_process_unhandled_key_input(false)
 
-func _mount_offer_table(slot: int, excerpt: String) -> void:
+func _mount_offer_table(slot: int, excerpt: String, chapter_line: bool) -> void:
 	# The packed Act I Table is the shared visual template. Its root controller
 	# is removed BEFORE entering the tree; no Act I deals, awards or saves run.
 	table_view = (load("res://scenes/table/table.tscn") as PackedScene).instantiate() as Control
@@ -284,6 +291,12 @@ func _mount_offer_table(slot: int, excerpt: String) -> void:
 	var wizard := table_view.get_node("WizardLine") as Label
 	wizard.text = excerpt
 	HUD.fit_wizard_line(wizard)
+	var speaker := table_view.get_node("WizardLinePanel/Speaker") as Label
+	speaker.text = "ВОЛШЕБНИК" if chapter_line else "ИТОГ"
+	# The chapter narration must not erase the preceding actual outcome.
+	if chapter_line and not last_message.is_empty():
+		wizard.tooltip_text = "Предыдущая карта: " + last_message
+		wizard.mouse_filter = Control.MOUSE_FILTER_PASS
 	table_view.get_node("DeckCount").text = "%02d" % maxi(0, route.remaining.size() - (0 if slot == 13 else route.offered.size()))
 	table_view.get_node("DiscardCount").text = "%02d" % _rejected_count()
 	table_view.get_node("CardInspectHint").text = "ПКМ ПО КАРТЕ — ЧИТАТЬ ПОДРОБНЕЕ"
@@ -319,15 +332,9 @@ func _show_offers() -> void:
 	_new_screen("offer")
 	var offers := route.deal()
 	var slot := route.history.size() + 1
-	var excerpt: String = last_message
-	if slot in [1, 5, 9, 13]:
-		excerpt = [
-			"У мельницы Гарт раздаёт хлеб. Дорога к городу всё ещё открыта.",
-			"Люди Гарта открыли переправу. Теперь они берут плату даже с рыбаков.",
-			"Семьи покидают ярмарку. Гарт удерживает обоз и возчиков у заставы.",
-			"Гарт просит гарантий для деревень. Герой требует сначала отпустить людей."
-		][(slot - 1) / 4]
-	_mount_offer_table(slot, excerpt)
+	var chapter_line := CHAPTER_WIZARD_LINES.has(slot)
+	var excerpt: String = CHAPTER_WIZARD_LINES.get(slot, last_message)
+	_mount_offer_table(slot, excerpt, chapter_line)
 	var first: Button
 	for index in offers.size():
 		var position := OFFER_COPY.SINGLE_CARD_POSITION if offers.size() == 1 else (OFFER_COPY.LEFT_CARD_POSITION if index == 0 else OFFER_COPY.RIGHT_CARD_POSITION)
