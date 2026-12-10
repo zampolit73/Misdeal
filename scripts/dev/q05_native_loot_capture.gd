@@ -67,10 +67,16 @@ func _run() -> void:
 			var amount: Label=reward.get_node_or_null("LootAmount")
 			_check(amount!=null and amount.text==("+50 золота" if profile=="debt_loot" else "+25 золота"),profile+" exact gold")
 			_check(options==["blood_coin"],profile+" normal loot option")
+			if profile=="debt_loot":
+				_check(reward.title_label.text=="ДВОЙНАЯ ДОБЫЧА" and reward.summary_label.text.contains("чтобы погасить долг") and state.wizard_debt_active,"debt promise remains prospective until claim")
 		elif profile=="elite":
 			_check(reward.has_node("EliteTrophy") and options.size()==3,"actual elite trophy options")
 			for id in options:
 				_check(state.get_available_artifact_ids().has(id),"eligible relic "+String(id))
+			var quiver: ArtifactData=state.get_artifact("blind_quiver")
+			_check(options.has("blind_quiver") and is_equal_approx(quiver.attack_interval_multiplier,0.78),"actual quiver modifier retained")
+			var description: Label=reward.get_node("EliteTrophy/Option%d/Description"%options.find("blind_quiver"))
+			_check(description.text==quiver.description and description.text.contains("Интервал атак") and description.text.contains("22%"),"exact quiver copy")
 		else:
 			_check(reward.has_node("DeathWager") and options.size()==3,"actual wager options")
 			_check(options[0]=="gold" and String(options[1]).begins_with("artifact:") and options[2]=="bonus_upgrade","actual wager semantics")
@@ -82,6 +88,8 @@ func _run() -> void:
 			_check(image.save_png(output.path_join(profile+".png"))==OK,profile+" capture")
 		var labels: Array=[]
 		_labels(reward,labels)
+		for label in labels:
+			_check(label.lines<=label.visible_lines,profile+" unclipped "+String(label.path))
 		_check(state.gold==before_gold and Array(state.artifact_ids)==before_artifacts and Array(state.hero_upgrade_ids)==before_upgrades and state.wizard_debt_active==before_debt,profile+" no reward claimed or debt consumed")
 		observations.append({"profile":profile,"mode":reward.reward_mode,"options":options,"labels":labels,"debt":before_debt})
 		current_scene=null
