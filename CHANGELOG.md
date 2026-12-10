@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-05: stage adaptive Fate history panel, larger text and full wrapped consequences; production unchanged pending native capture. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
+
 - 2026-12-10 — QC-18: stage source-specific laboratory warning and death-spill VFX candidate, production unchanged pending native A/B. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
 
 - 2026-12-10 — QC-16: enable temporary depth-aware Jack silhouette contour after paired native Last Bell evidence; no gameplay or art changes. [Evidence](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
