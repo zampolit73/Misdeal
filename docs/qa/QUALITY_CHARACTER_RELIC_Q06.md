@@ -20,3 +20,5 @@ Reference inputs: DARK FORGE [integration handoff](https://docs.google.com/docum
 ## Q06a retry
 
 Run [48509787506](https://github.com/zampolit73/Misdeal/actions/runs/48509787506) FAILED: native command-line SceneTree preloads compiled archive/RunState/SoundDirector dependencies before autoload registration; then missing tabs and timeout 124. No frames or acceptance. Editor import had completed. Replace QA runner preloads with deferred dynamic load, guard tab initialization, require native display; runtime candidate unchanged. Add targeted real GUT and actual Act II campaign entry/start smoke using the existing production host and a controlled completed Act I checkpoint (not a full run). Check no discoveries during preparation, exact live enemy IDs at combat start, archive reload. Q05 full regression 48508745209 cancelled during GUT; not a pass.
+
+Retry workflow 48510859698 rejected invalid YAML before job execution: regex end-of-line marker expanded during text replacement. Reconstructed workflow by literal insertion; no production source changed.

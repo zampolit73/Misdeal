@@ -57,22 +57,8 @@ jobs:
           python3 - "$dest/gut.log" <<'PY'
           import pathlib, re, sys
           s = re.sub(r'\x1b\[[0-9;]*m','',pathlib.Path(sys.argv[1]).read_text())
-          a = re.search(r'(?m)^Tests\s+(\d+)\s*
-        if: always()
-        with:
-          name: q06-bestiary-native
-          path: |
-            ${{ runner.temp }}/q06-bestiary/
-          retention-days: 14
-,s)
-          b = re.search(r'(?m)^Passing Tests\s+(\d+)\s*
-        if: always()
-        with:
-          name: q06-bestiary-native
-          path: |
-            ${{ runner.temp }}/q06-bestiary/
-          retention-days: 14
-,s)
+          a = re.search(r'(?m)^Tests\s+(\d+)\s*$',s)
+          b = re.search(r'(?m)^Passing Tests\s+(\d+)\s*$',s)
           assert a and b and int(a.group(1)) >= 13 and a.group(1) == b.group(1), s[-3000:]
           PY
           timeout 100s "$godot" --headless --path . --audio-driver Dummy --script res://scripts/dev/q06_act2_archive_live.gd 2>&1 | tee "$dest/live.log"
