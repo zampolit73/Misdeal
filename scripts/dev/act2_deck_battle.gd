@@ -441,8 +441,9 @@ func _update_scout_objective_cue(left: float) -> void:
 		_scout_ring.width = 2.5
 		_scout_ring.default_color = Color("e4b17a")
 		_scout_ring.z_index = 93
-		units_layer.add_child(_scout_ring)
-	_scout_ring.position = objective_actor.position + Vector2(0, BattleUnit.FLOOR_CONTACT_Y)
+		_scout_ring.z_as_relative = false
+		objective_actor.add_child(_scout_ring)
+	_scout_ring.position = Vector2(0, BattleUnit.FLOOR_CONTACT_Y)
 	_scout_ring.points = _support_ellipse(maxf(25.0, objective_actor.body_radius + 7.0), 10.0, clampf(left / float(road_card.fight.time), 0.0, 1.0))
 	_scout_ring.show()
 
