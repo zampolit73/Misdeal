@@ -4,6 +4,7 @@ render_mode unshaded;
 uniform float elapsed = 0.0;
 uniform bool visible_motion_v2 = false;
 uniform bool wheel_motion_pilot = false;
+uniform bool wheel_paddles_pilot = false;
 const vec2 PLATE = vec2(1280.0,720.0);
 float patch(vec2 p, vec2 center, vec2 extent) {
 	return 1.0-smoothstep(0.48,1.0,length((p-center)/extent));
@@ -40,6 +41,47 @@ vec3 wheel_face(vec3 base, vec2 p, sampler2D source) {
 	wood *= 1.0-0.24*edge;
 	vec3 face = mix(backing,wood,timber);
 	return mix(base,face,m);
+}
+
+// C pilot: the exposed cylinder flank and the near rim move on the same
+// projected angular clock as the spokes. Reuse a registered original
+// paddle/wood cell; do not rotate masonry, water or the entire backdrop.
+// The fixed ellipse is a silhouette, not a static painted crossbar.
+// Limited visible arc only: this is not a separated full-wheel asset.
+float wheel_band_inner(float y) {
+	float dy = y-244.0;
+	float v = dy/71.0;
+	return 993.0+0.16*dy-59.0*sqrt(max(0.0,1.0-v*v));
+}
+float wheel_band_width(float y) {
+	return 36.0-5.0*abs(y-244.0)/71.0;
+}
+vec3 wheel_paddle_band(vec3 base, vec2 p, sampler2D source) {
+	if (p.y <= 189.0 || p.y >= 300.0 || p.x <= 891.0 || p.x >= 970.0) { return base; }
+	float inner = wheel_band_inner(p.y);
+	float width = wheel_band_width(p.y);
+	float across = (p.x-(inner-width))/width;
+	if (across <= 0.0 || across >= 1.0) { return base; }
+	// Preserve exact original silhouette, dark edge and occluders.
+	float mask = smoothstep(0.0,0.09,across)*(1.0-smoothstep(0.91,1.0,across));
+	mask *= smoothstep(189.0,199.0,p.y)*(1.0-smoothstep(289.0,300.0,p.y));
+	float v = clamp((p.y-244.0)/71.0,-0.99,0.99);
+	// Left arc of clockwise wheel travels upward. Inverse mapping therefore
+	// samples increasing source angle as elapsed increases. Fourteen
+	// estimated repeating paddles; same .84 rad/s as the face.
+	float phase = fract((asin(v)+elapsed*0.84+0.16)/0.44879895);
+	float sample_y = mix(217.0,246.0,phase);
+	float sample_x = wheel_band_inner(sample_y)-wheel_band_width(sample_y)*(1.0-across);
+	vec3 moving = texture(source,vec2(sample_x,sample_y)/PLATE).rgb;
+	// Feather the repeated timber cell seam instead of a discontinuous
+	// flash. Both samples remain inside the original exposed paddle band.
+	float seam = smoothstep(0.91,1.0,phase);
+	float seam_y = 217.0;
+	float seam_x = wheel_band_inner(seam_y)-wheel_band_width(seam_y)*(1.0-across);
+	moving = mix(moving,texture(source,vec2(seam_x,seam_y)/PLATE).rgb,seam);
+	// Retain stationary lighting on the cylinder, avoiding bright new VFX.
+	moving *= mix(0.84,1.0,smoothstep(0.0,0.48,across));
+	return mix(base,moving,mask);
 }
 
 void fragment() {
@@ -87,6 +129,9 @@ void fragment() {
 	}
 	if (wheel_motion_pilot) {
 		col = wheel_face(col,p,TEXTURE);
+	}
+	if (wheel_paddles_pilot) {
+		col = wheel_paddle_band(col,p,TEXTURE);
 	}
 	COLOR = vec4(col,original.a);
 }
