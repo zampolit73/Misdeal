@@ -114,6 +114,14 @@ func _mount_card(button: Button, index: int) -> void:
 		CARD_SKIN.bind_physical_feedback(button, [], "mini")
 	CARD_SKIN.bind_action(button, frame, action)
 
+func _on_start_button_pressed() -> void:
+	super._on_start_button_pressed()
+	var dialog := get_node_or_null("SystemDialog") as Control
+	if is_instance_valid(dialog):
+		# The existing physical card controller raises the focused card.
+		# A real modal must be painted above those temporary card layers.
+		dialog.z_index = 100
+
 func _exit_tree() -> void:
 	# Keep the isolated singleton profile during actual scene routing so
 	# the normal game never picks up a real slot during this preview process.
