@@ -1,5 +1,8 @@
 # Misdeal — changelog
 
+## 2026-12-10 — QC-19 dedicated hound attack
+- Use exact licensed recorded dog growl for Kennels Hound attack only, preserving mechanical role and other cues. DEV 0 errors and 10/10 focused GUT; normal-speed subjective listening remains open.
+
 ## 2026-12-10 — QC-19 shader provenance repair
 - Register exact six already-live QC-17 shader sources and evidence; no runtime changes. DEV inventory pending; legacy release review unchanged.
 

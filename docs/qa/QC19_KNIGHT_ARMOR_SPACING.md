@@ -6,3 +6,6 @@ Actual armor request ticks/recipient roles: 270 crypt_guard, 293 knight, 304 kni
 
 
 2026-12-10: candidate rebased additively onto main 77b0ce080dcca024abb5ff0a1741ad87e1835f4c. Preserved current live mixer, previous native evidence, flag false by default, no production change. Current import job 48625733019 still executing; do not start a new native gate until it resolves. Old Q04d hardcoded historical frame/event hash includes pose data and is not a current baseline after hero motion fixes; compare same-revision A/B, exact mechanics and cue requests, only positive observed Knight recipient recovery, no other disposition changes or clipping. No new Godot test run yet.
+
+
+Current live base e088d9d596f7dfd8e63431621f199487fb1fe227 includes dedicated hound vocal. Same exact false-default narrow 50ms candidate applied additively; actual prior Q04d packed Armory fixture adapted only for candidate switch; one same-revision A/B gate with focused GUT, full non-mixer equality, actual cue dispositions and PCM/no clipping. No historic pose hash, no coverage means park, no subjective listening claim. Hound stays live in both sides.

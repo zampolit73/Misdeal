@@ -2522,7 +2522,11 @@ func _play_combat_audio(event_name: String) -> void:
 		return
 	if diagnostic_audio_requested.has_connections():
 		diagnostic_audio_requested.emit(self, event_name)
-	get_tree().call_group("combat_audio", "play_event", event_name, visual_role)
+	var profile := unit_data.audio_profile if unit_data != null else ""
+	if profile.is_empty():
+		get_tree().call_group("combat_audio", "play_event", event_name, visual_role)
+	else:
+		get_tree().call_group("combat_audio", "play_event", event_name, visual_role, profile)
 
 func _draw() -> void:
 	# A very soft localized value separation prevents detailed stonework from

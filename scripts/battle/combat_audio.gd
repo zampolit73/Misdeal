@@ -28,6 +28,8 @@ const CUES := {
 	"strong_magic": ["spell-heavy", 250, 4, -5.0],
 	"enemy_attack": ["skeleton-swing", 155, 2, -12.0],
 	"creature_attack": ["spell-hit", 195, 2, -11.0],
+	# Dedicated Kennels vocal: exact licensed native-audition recording.
+	"hound_attack": ["hound-attack", 155, 2, -12.0],
 	"enemy_step": ["", 135, 1, -21.0],
 	"enemy_hit": ["bone-hit", 175, 3, -9.0],
 	"hit": ["body-hit", 175, 3, -10.0],
@@ -70,7 +72,7 @@ var _steps: Array[AudioStream] = []
 var _last_played_ms: Dictionary = {}
 var _pitch_rng := RandomNumberGenerator.new()
 var _qa_recording_clock_fps := 0
-# Isolated QC-19 candidate; existing live timing is the A control.
+# Isolated QA candidate; never enabled by normal gameplay.
 var qa_knight_armor_spacing := false
 
 
@@ -111,14 +113,21 @@ func get_qa_recording_clock_fps() -> int:
 	return _qa_recording_clock_fps
 
 
+static func _hound_vocal_family(family: String, profile: String) -> String:
+	if profile == "kennels_hound" and family == "enemy_attack":
+		return "hound_attack"
+	return family
+
+
 static func _cue_minimum_ms(family: String, role: String, knight_armor_spacing: bool) -> int:
 	if knight_armor_spacing and family == "hit_armor" and role == "knight":
 		return 50
 	return int(CUES[family][1])
 
 
-func play_event(event_name: String, role: String = "") -> void:
+func play_event(event_name: String, role: String = "", profile: String = "") -> void:
 	var family := _get_attack_stream_key(role) if event_name == "attack" else event_name
+	family = _hound_vocal_family(family, profile)
 	if not CUES.has(family):
 		_trace_cue(event_name, role, family, "unknown")
 		return

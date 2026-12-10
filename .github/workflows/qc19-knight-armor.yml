@@ -1,0 +1,65 @@
+name: QC-19 bounded Knight armor native comparison
+on:
+  push:
+    branches: [qa/qc19-knight-armor-spacing]
+    paths: ['.github/workflows/qc19-knight-armor.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install recording dependencies and verified Godot
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null || ! command -v xvfb-run >/dev/null; then
+            sudo apt-get update -o Acquire::Retries=3 -o APT::Update::Error-Mode=any -qq
+            sudo apt-get install -y -qq ffmpeg xvfb libgl1-mesa-dri
+          fi
+          command -v xvfb-run
+          ffmpeg -version
+          ffprobe -version
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and focused GUT
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/qc19-knight-armor"
+          mkdir -p "$dest"
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          git rev-parse HEAD > "$dest/revision.txt"
+          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"
+          timeout 180s "$godot" --headless --path . -s res://addons/gut/gut_cmdln.gd -gtest=res://tests/unit/test_qc19_knight_armor_spacing.gd,res://tests/unit/test_qc19_hound_audio_profile.gd -gconfig= -gexit -glog=1 2>&1 | tee "$dest/gut.log"
+          grep -Fq 'test_retained_armory_armor_request_timeline' "$dest/gut.log"
+          grep -Fq 'test_only_hound_attack_routes_to_dedicated_recording' "$dest/gut.log"
+          grep -Fq 'All tests passed!' "$dest/gut.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/gut.log"
+      - name: One current-revision natural Armory pair
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/qc19-knight-armor"
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          for variant in A B; do
+            dest="$root/$variant"
+            mkdir -p "$dest"
+            cp "$root/revision.txt" "$dest/revision.txt"
+            XDG_DATA_HOME=$(mktemp -d) timeout 480s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$godot" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --write-movie "$dest/native.avi" --fixed-fps 60 --script res://scripts/dev/qc19_knight_armor_capture.gd -- "$dest" cursed_armory packed "$variant" 2>&1 | tee "$dest/capture.log"
+            grep -Fq Q03_MOTION_PASS "$dest/capture.log"
+            ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|Q03_MOTION_FAIL|Shader compilation failed' "$dest/capture.log"
+            ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:v:0 -map 0:a:0 -c:v libx264 -threads 2 -preset fast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$dest/motion.mp4"
+            ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:a:0 -c:a pcm_s16le "$dest/mixer.wav"
+            ffprobe -v error -show_streams -show_format -of json "$dest/motion.mp4" > "$dest/video_probe.json"
+            (cd "$dest" && sha256sum native.avi > native_source.sha256 && sha256sum motion.mp4 mixer.wav events.jsonl summary.json video_probe.json revision.txt > evidence.sha256)
+            rm "$dest/native.avi"
+          done
+          python3 scripts/ci/compare_qc19_knight_armor.py "$root"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qc19-knight-armor-native
+          path: |
+            ${{ runner.temp }}/qc19-knight-armor/
+          if-no-files-found: warn
+          retention-days: 14

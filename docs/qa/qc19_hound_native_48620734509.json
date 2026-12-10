@@ -39,9 +39,26 @@
     "subjective_listening": "pending"
   },
   "import": {
-    "revision": "d47da0a2bba200b0e0107b4b9372aaf102f2cf8a",
-    "run": 48622374271,
-    "status": "in_progress",
-    "main_runtime_unchanged": true
+    "revision": "b906e1958361a6919339e738fdb2eb853d68fa82",
+    "run": 48625733019,
+    "status": "success",
+    "stage_commit": "aea3876adfb3c86dec04b16d262dfe948d0a204d",
+    "pre_import": {
+      "changed": 867,
+      "registered": 867,
+      "warnings": 8,
+      "errors": 0
+    },
+    "post_import": {
+      "changed": 870,
+      "registered": 870,
+      "warnings": 8,
+      "errors": 0
+    },
+    "gut": {
+      "passed": 10,
+      "total": 10
+    },
+    "production_decision": "promote exact scoped tested assets and code; subjective listening pending"
   }
 }
