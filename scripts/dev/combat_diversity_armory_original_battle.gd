@@ -149,6 +149,10 @@ func _join_enemy_caption(unit: BattleUnit) -> bool:
 # Opt-in per instance until paired visual acceptance. Never changes combat lanes.
 var qa_caption_owner_aware := false
 var _gap_caption_owner: BattleUnit
+# One exact-input result per actor; no stale occupancy or approximate geometry.
+var _gap_caption_cache: Dictionary = {}
+var qa_caption_cache_hits := 0
+var qa_caption_cache_misses := 0
 
 func _joined_enemy_readout(unit: BattleUnit, occupied: Array[Rect2]) -> Rect2:
 	if not qa_caption_owner_aware or not _join_enemy_caption(unit):
@@ -184,13 +188,12 @@ func _gap_caption_score(block: Rect2, hp_offset: Vector2, hp_size: Vector2, own:
 	return Vector2(maxf(0.0, own_gap - nearest + 5.0), block.position.distance_squared_to(anchor))
 
 func _readout_rect(anchor: Vector2, extent: Vector2, occupied: Array[Rect2], prefer_up: bool) -> Rect2:
-	var baseline := super._readout_rect(anchor, extent, occupied, prefer_up)
 	if not is_instance_valid(_gap_caption_owner):
-		return baseline
+		return super._readout_rect(anchor, extent, occupied, prefer_up)
 	var owner := _gap_caption_owner
 	var own := _gap_actor_ink(owner)
 	if not own.has_area():
-		return baseline
+		return super._readout_rect(anchor, extent, occupied, prefer_up)
 	var others: Array[Rect2] = []
 	for actor: BattleUnit in units:
 		if actor != owner and is_instance_valid(actor) and actor.alive:
@@ -202,12 +205,21 @@ func _readout_rect(anchor: Vector2, extent: Vector2, occupied: Array[Rect2], pre
 	var bar_local := Rect2(Vector2(-hp_size.x * 0.5 - 15.0, -5.0), hp_size + Vector2(15.0, 10.0))
 	var name_local := Rect2(Vector2(-name_size.x * 0.5, -name_size.y - 2.0), name_size)
 	var hp_offset := Vector2(-hp_size.x * 0.5, 0.0) - bar_local.merge(name_local).position
+	var owner_id := owner.get_instance_id()
+	var inputs := [anchor, extent, prefer_up, own, others, hp_offset, hp_size, occupied.duplicate()]
+	var cached: Dictionary = _gap_caption_cache.get(owner_id, {})
+	if not cached.is_empty() and cached["inputs"] == inputs:
+		qa_caption_cache_hits += 1
+		return cached["rect"]
+	qa_caption_cache_misses += 1
+	var baseline := super._readout_rect(anchor, extent, occupied, prefer_up)
 	var area := Rect2(8.0, 145.0, 1264.0, 411.0)
 	anchor.x = clampf(anchor.x, area.position.x, area.end.x - extent.x)
 	anchor.y = clampf(anchor.y, area.position.y, area.end.y - extent.y)
 	var best := baseline
 	var score := _gap_caption_score(best, hp_offset, hp_size, own, others, anchor) if _float_lane_clear(best, area, occupied) else Vector2(INF, INF)
 	if score.x <= 0.0:
+		_gap_caption_cache[owner_id] = {"inputs":inputs,"rect":baseline}
 		return baseline
 	var candidates: Array[Vector2] = []
 	for lane in range(14):
@@ -225,4 +237,5 @@ func _readout_rect(anchor: Vector2, extent: Vector2, occupied: Array[Rect2], pre
 		if next_score.x < score.x or (is_equal_approx(next_score.x, score.x) and next_score.y < score.y):
 			score = next_score
 			best = candidate
+	_gap_caption_cache[owner_id] = {"inputs":inputs,"rect":best}
 	return best

@@ -166,6 +166,38 @@ func _capture_case(id: String, formation: int, count: int) -> void:
 		_check(png.save_png(out.path_join(name)) == OK, name + " saved")
 		_check(save.shared.snapshot(state).state == baseline, name + " unchanged persisted state")
 		result.variants.append({"variant":LABELS[index],"factor":factor,"file":name,"actors":actors,"body_aabb_pairs":body_pairs,"hp_body_aabb_pairs":bar_body_pairs,"caption_body_aabb_pairs":caption_body_pairs,"caption_pairs":caption_pairs})
+	# New gate: repeated identical input must reuse exactly the same layout.
+	var before: Array = []
+	for actor in battle.units:
+		before.append([actor.health_bar.get_global_rect(), actor.name_label.get_global_rect()])
+	battle._gap_caption_cache.clear()
+	var hits_before: int = battle.qa_caption_cache_hits
+	var misses_before: int = battle.qa_caption_cache_misses
+	var cold_start := Time.get_ticks_usec()
+	battle._layout_unit_captions()
+	var cold_us := Time.get_ticks_usec() - cold_start
+	var warm_start := Time.get_ticks_usec()
+	for repeat in range(60):
+		battle._layout_unit_captions()
+	var warm_us := Time.get_ticks_usec() - warm_start
+	var hits: int = battle.qa_caption_cache_hits - hits_before
+	var misses: int = battle.qa_caption_cache_misses - misses_before
+	_check(hits == 180 and misses == 3, tag + " exact-input reuse for three enemies")
+	for i in range(battle.units.size()):
+		var actor: BattleUnit = battle.units[i]
+		_check(before[i] == [actor.health_bar.get_global_rect(), actor.name_label.get_global_rect()], tag + " cached layout identical")
+	# Actual idle frames (not a fight): report any layout shifts.
+	battle.process_mode = Node.PROCESS_MODE_INHERIT
+	var shifts := 0
+	for sample in range(12):
+		await create_timer(0.1).timeout
+		for i in range(battle.units.size()):
+			var actor: BattleUnit = battle.units[i]
+			if before[i] != [actor.health_bar.get_global_rect(), actor.name_label.get_global_rect()]:
+				shifts += 1
+	battle.process_mode = Node.PROCESS_MODE_DISABLED
+	result["cache_probe"] = {"cold_us":cold_us,"warm_total_us":warm_us,"warm_iterations":60,"hits":hits,"misses":misses,"idle_rect_shifts":shifts,"idle_samples":12}
+	_check(save.shared.snapshot(state).state == baseline, tag + " preparation probe leaves state unchanged")
 	cases.append(result)
 	current_scene = null
 	battle.free()
