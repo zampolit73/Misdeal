@@ -3072,6 +3072,27 @@
       "files": {
         "assets/concepts/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
+    },
+    {
+      "id": "qc17-six-live-arena-shaders",
+      "status": "verified",
+      "origin": "original",
+      "author": "DARK FORGE / Misdeal project; repository author zampolit73",
+      "revision": "QC-17 live shaders at d97fe70d8d7a007271c06f86805c7c28a355f35f; individual commit history in evidence",
+      "obtained_on": "2026-12-10",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Reviewed each exact source and project implementation history. All six current main SHA-256 independently computed and match the failed import runner inventory. Project-specific analytic masks and standard shader math sampling existing approved plates; no third-party shader library, imported code, new media or dependency identified in reviewed history. Existing plate and reference rights remain subject to prior review; no legacy or commercial clearance. PROJECT-ORIGIN is a provenance marker, not a legal license.",
+      "evidence": "docs/provenance/qc17-live-arena-shaders.md",
+      "files": {
+        "shaders/burning_hay_living.gdshader": "e79b6235a1f749618e7054ca6edcc8fc6e191e7c5838db4e74a55e8a968cfc93",
+        "shaders/captains_yard_living.gdshader": "c5cd48e9c372c7f0835c804145c6512d33e2e9d36e4de16203f0616f49a3faa1",
+        "shaders/mill_water_living.gdshader": "d7347864c513d881a6d6077a60a81f0d3aaff6b400666f98f584500929608fbf",
+        "shaders/night_collectors_living.gdshader": "d2e9a8d45eedfc0c6815e26f3fe8b91737dc53eff1933ef3789d650284040365",
+        "shaders/watchtower_rain_living.gdshader": "dfab2c500b9bf4af5b67694c3bef3a2c8861bfd9962ffa1ad06f8dd0099fad40",
+        "shaders/water_gate_living.gdshader": "d612c6529e08b01657a6094507dd279e630e8e32d69d779bd4bef552eaa4d334"
+      }
     }
   ],
   "release": {
