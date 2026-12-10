@@ -42,7 +42,7 @@ jobs:
               with p.open("rb") as f:
                   header = f.read(24)
               assert header[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II",header[16:24]) == (1280,720)
-          assert not (root/"qa_menu_fixture.json").exists()
+          assert not list(root.glob("qa_menu_fixture.json*"))
           print("Q05_NATIVE_MENU_VERIFIED", json.dumps(report, ensure_ascii=False))
           PY
           (cd "$dest" && sha256sum *.png observations.json revision.txt > evidence.sha256)
@@ -52,5 +52,5 @@ jobs:
           name: q05-menu-native
           path: |
             ${{ runner.temp }}/q05-menu/
-            !${{ runner.temp }}/q05-menu/qa_menu_fixture.json
+            !${{ runner.temp }}/q05-menu/qa_menu_fixture.json*
           retention-days: 14
