@@ -1,0 +1,119 @@
+extends "res://scripts/main.gd"
+## F6-only prototype. Same production menu actions, isolated synthetic profile.
+const CARD_SKIN := preload("res://scripts/ui/unified_card_skin.gd")
+const CARD_ART := preload("res://scripts/ui/card_art_catalog.gd")
+const SAVE := preload("res://scripts/core/run_save_service.gd")
+const MEMORY := preload("res://scripts/memory/memory_profile.gd")
+const CARD_NAMES := ["ContinueButton", "StartButton", "WizardArchiveButton", "ExitButton"]
+const ART_IDS := ["faceless_card", "ossuary_gate", "blood_ledger", "rattling_bridge"]
+const CARD_SIZE := Vector2(200, 228)
+@export_enum("empty", "valid", "corrupt") var preview_mode: String = "valid"
+var fixture_path := ""
+var fixture_ready := false
+var _menu_caption: Label
+
+func _ready() -> void:
+	if not OS.is_debug_build():
+		queue_free()
+		return
+	_prepare_isolated_profile()
+	if not fixture_ready:
+		push_error("MENU_V3: isolated profile setup failed")
+		return
+	super._ready()
+	_apply_table_layout()
+
+func _prepare_isolated_profile() -> void:
+	# Do not open any real save, memory, or archive path, even when launched
+	# directly from the editor. Fresh unique synthetic slot per preview.
+	SAVE.shared = SAVE.new()
+	MEMORY.shared = MEMORY.new()
+	ARCHIVE.shared = ARCHIVE.new()
+	fixture_path = "user://qa_menu_v3_%s_%s.json" % [str(OS.get_process_id()), str(Time.get_ticks_usec())]
+	SAVE.shared.path = fixture_path
+	RunState.reset_run()
+	RunState.choose_protagonist("ranger")
+	if preview_mode == "valid":
+		RunState.get_offer_cards()
+		fixture_ready = SAVE.shared.write_slot(RunState)
+	elif preview_mode == "corrupt":
+		var file := FileAccess.open(fixture_path, FileAccess.WRITE)
+		if file != null:
+			file.store_string("invalid synthetic checkpoint")
+			file.close()
+			fixture_ready = true
+	else:
+		fixture_ready = true
+
+func _apply_table_layout() -> void:
+	# Keep the current approved background and logo until the clean A plate
+	# is imported. This is a functional layout preview, not final artwork.
+	var scrim := ColorRect.new()
+	scrim.name = "PreviewTableShade"
+	scrim.color = Color(0.06, 0.025, 0.02, 0.75)
+	add_child(scrim)
+	CARD_SKIN.place(scrim, Rect2(0, 387, 1280, 333))
+	move_child(scrim, approved_splash.get_index() + 1)
+	var resume := get_node("ContinueButton") as Button
+	$Tagline.text = "«Ты ведь не думал, что наша партия окончена?»" if not resume.disabled else "«Садись. Проклятая партия уже разложена.»"
+	$Tagline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	$Tagline.size = Vector2(390, 60)
+	$Tagline.position = Vector2(49, 220)
+	status_label.position = Vector2(80, 642)
+	status_label.size = Vector2(1120, 46)
+	status_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	status_label.add_theme_font_size_override("font_size", 16)
+	_menu_caption = CARD_SKIN.label(self, "PreviewCaption", "V3 · ПРОТОТИП КОМПОНОВКИ · ВРЕМЕННЫЙ АРТ", Rect2(815, 14, 445, 28), 14, CARD_SKIN.MUTED)
+	var ordered: Array[Button] = []
+	for i in CARD_NAMES.size():
+		var button := get_node(CARD_NAMES[i]) as Button
+		_mount_card(button, i)
+		if not button.disabled:
+			ordered.append(button)
+	for i in ordered.size():
+		var button := ordered[i]
+		var previous := button.get_path_to(ordered[posmod(i - 1, ordered.size())])
+		var next := button.get_path_to(ordered[(i + 1) % ordered.size()])
+		button.focus_neighbor_left = previous
+		button.focus_neighbor_right = next
+		button.focus_neighbor_top = previous
+		button.focus_neighbor_bottom = next
+		button.focus_previous = previous
+		button.focus_next = next
+	if resume.disabled:
+		start_button.grab_focus()
+	else:
+		resume.grab_focus()
+
+func _mount_card(button: Button, index: int) -> void:
+	CARD_SKIN.blank_button(button)
+	# Preserve native Button.text and action signals; draw only the separate
+	# card labels, with no duplicate painted text or overlapping click target.
+	for style in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color", "font_hover_pressed_color"]:
+		button.add_theme_color_override(style, Color.TRANSPARENT)
+	button.position = Vector2(168 + index * 248, 405)
+	button.size = CARD_SIZE
+	var frame := CARD_SKIN.mount(button, Rect2(Vector2.ZERO, CARD_SIZE), 0.60)
+	var picture := TextureRect.new()
+	picture.name = "MenuCardIllustration"
+	picture.texture = CARD_ART.get_run_card_texture(ART_IDS[index])
+	button.add_child(picture)
+	CARD_SKIN.fit_art(picture, Rect2(13, 14, 174, 128), false)
+	var action := CARD_SKIN.action(button, Rect2(12, 146, 176, 58), button.text, 20)
+	var caption := action.get_node("Caption") as Label
+	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	caption.size = Vector2(176, 58)
+	button.accessibility_description = button.text
+	if button.disabled:
+		button.accessibility_description += ". Нет доступного сохранения."
+		picture.modulate = Color(0.50, 0.50, 0.50)
+		CARD_SKIN.label(button, "DisabledReason", "НЕТ СОХРАНЕНИЯ", Rect2(10, 203, 180, 18), 11, CARD_SKIN.DISABLED)
+	else:
+		CARD_SKIN.bind_physical_feedback(button, [], "mini")
+	CARD_SKIN.bind_action(button, frame, action)
+
+func _exit_tree() -> void:
+	# Keep the isolated singleton profile during actual scene routing so
+	# the normal game never picks up a real slot during this preview process.
+	# The unique fixture is intentionally isolated; no ordinary save is touched.
+	pass
