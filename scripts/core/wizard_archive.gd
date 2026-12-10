@@ -8,6 +8,10 @@ const CHARTER := preload("res://scripts/core/run_charter.gd")
 const SAVE_PATH := "user://wizard_archive.json"
 const KENNELS_ENEMY_IDS := ["kennels_hound", "kennels_handler"]
 const ARMORY_ENEMY_IDS := ["armory_plate", "armory_armorer", "armory_watchman"]
+const ACT2_ENEMY_IDS := ["royal_deserter_shield", "road_deserter_crossbow", "road_scout",
+	"road_field_medic", "road_trapper", "road_cleaver", "road_firepot", "road_banner",
+	"road_spearman", "road_cutthroat", "gart"]
+# ENEMY_IDS retains the original Act I achievement denominator.
 const ENEMY_IDS := ["ash_scrivener", "bone_archer", "bone_bailiff", "bone_marionette",
 	"bone_raider", "bone_shepherd", "bone_thrall", "bone_warden", "crypt_guard", "crypt_sentinel",
 	"drowned_ferryman", "drowned_hand", "extinguished_guide", "funeral_priest", "grave_bellkeeper",
@@ -142,7 +146,7 @@ func _commit() -> void:
 func record_enemies(ids: Array, run_uid: String = "") -> void:
 	if path.is_empty(): return
 	for id in ids:
-		if (id in ENEMY_IDS or id in ARMORY_ENEMY_IDS or id in KENNELS_ENEMY_IDS) and not enemies.has(id):
+		if (id in ENEMY_IDS or id in ARMORY_ENEMY_IDS or id in KENNELS_ENEMY_IDS or id in ACT2_ENEMY_IDS) and not enemies.has(id):
 			enemies[id] = true
 			_dirty = true
 	_evaluate_achievements({}, run_uid, Time.get_datetime_string_from_system())

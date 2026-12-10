@@ -144,3 +144,18 @@ func test_starting_styles_apply_the_authored_class_tradeoffs() -> void:
 			"mage":
 				assert_almost_eq(alt.splash_radius, base.splash_radius + 18.0, 0.01)
 				assert_almost_eq(alt.damage, base.damage * 0.92, 0.01)
+
+
+func test_act2_enemy_discoveries_persist_without_changing_legacy_achievements() -> void:
+	var old_awards: Dictionary = profile.achievements.duplicate(true)
+	var ids: Array = ARCHIVE.ACT2_ENEMY_IDS.duplicate()
+	ids.append_array(["jack", "invalid_enemy", "gart"])
+	profile.record_enemies(ids)
+	assert_eq(profile.enemies.size(), 11)
+	for id in ARCHIVE.ACT2_ENEMY_IDS:
+		assert_has(profile.enemies, id)
+	assert_eq(profile.achievements, old_awards)
+	var restored := ARCHIVE.new()
+	restored.open_profile(profile.path)
+	assert_eq(restored.enemies, profile.enemies)
+	assert_eq(ARCHIVE.ENEMY_IDS.size(), 26)

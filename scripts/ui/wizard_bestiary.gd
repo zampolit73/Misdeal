@@ -94,6 +94,10 @@ func set_collection(enemies: Dictionary, error_message: String) -> void:
 		if enemies.has(id):
 			_enemy_ids.append_array(ARCHIVE.KENNELS_ENEMY_IDS)
 			break
+	for id in ARCHIVE.ACT2_ENEMY_IDS:
+		if enemies.has(id):
+			_enemy_ids.append_array(ARCHIVE.ACT2_ENEMY_IDS)
+			break
 	_page_count = ceili(float(_enemy_ids.size()) / _page_size)
 	var found := 0
 	for id in _enemy_ids:
@@ -201,6 +205,8 @@ func _idle_portrait(data: UnitData) -> Texture2D:
 
 
 func _combat_features(data: UnitData) -> String:
+	if data.resource_path.get_file().get_basename() == "gart":
+		return "Командир Южной дороги. Широкий удар поражает соседние цели. При %d%% здоровья Гарт впадает в ярость." % roundi(data.enrage_threshold * 100.0)
 	if data.is_boss:
 		return "Противник XIII. Тяжёлые удары поражают область вокруг цели."
 	var features := PackedStringArray()

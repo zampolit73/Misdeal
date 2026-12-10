@@ -700,13 +700,13 @@ func _spawn_unit(
 
 	if combat_started and combat_live:
 		unit.start_combat()
-		if team == 1 and RunState.has_active_card():
+		if team == 1 and (RunState.has_active_card() or campaign_result_callback.is_valid()):
 			var arrival: Array[String] = [data.resource_path.get_file().get_basename()]
 			ARCHIVE.instance().record_enemies(arrival, preload("res://scripts/memory/memory_profile.gd").instance().run_uid)
 
 
 func _archive_enemy_roster() -> void:
-	if not RunState.has_active_card():
+	if not (RunState.has_active_card() or campaign_result_callback.is_valid()):
 		return
 	var ids: Array[String] = []
 	for unit in units:
