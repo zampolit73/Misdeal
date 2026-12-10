@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-16: isolated Knight/Mage late HIT visual recovery candidate 9ed8795 from native evidence; runtime NOT RUN, main behavior unchanged.
+
 - 2026-12-10 — QC-16: launch focused D404 and native hero-stop paired gate 48607622881; no main hero changes. Captains Yard production gate 48607482294 running.
 
 - 2026-12-10 — QC-17: verify Night Collectors LIVE; recover Captains Yard actual A/B evidence, enable exact scoped cloth shader and require ffprobe preflight. Original A/B CI red (tool missing); LIVE pending.
