@@ -147,9 +147,7 @@ func _authored_options(state: Node) -> Array:
 		for id: String in ["mourning_knot", "iron_rosary"]:
 			if not state.has_artifact(id) and ids.size() < 2:
 				ids.append(id)
-		if ids.is_empty():
-			result.append(option)
-			continue
+		# No eligible unowned gear: leave the food and pass choices only.
 		for i in ids.size():
 			var relic: ArtifactData = state.get_artifact(ids[i])
 			if relic == null:
