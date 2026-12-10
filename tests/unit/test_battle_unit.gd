@@ -99,3 +99,42 @@ func test_float_readouts_use_real_values_and_preserve_actor_transform() -> void:
 	assert_eq(texts, ["-<1", "+<1"])
 	assert_eq(unit.global_position, origin)
 	assert_eq(unit.hp, unit.max_hp)
+
+
+func test_lethal_damage_readout_reports_actual_remaining_hp() -> void:
+	var unit := _knight()
+	unit.hp = 7.0
+	unit.health_bar.value = unit.hp
+	var losses: Array[float] = []
+	unit.damage_received.connect(func(_victim: BattleUnit, loss: float) -> void: losses.append(loss))
+	unit.take_damage(40.0, "", Vector2.ZERO, null, true)
+	var texts: Array[String] = []
+	for n in get_tree().get_nodes_in_group("combat_float_readouts"):
+		if n.get_parent().get_parent() == unit.get_parent():
+			texts.append(n.text)
+			assert_eq(n.get_theme_font_size("font_size"), 17, "Full strike still owns impact intensity")
+	assert_eq(texts, ["-7"])
+	assert_eq(losses, [7.0])
+	assert_eq(unit.hp, 0.0)
+	assert_false(unit.alive)
+	unit.take_damage(100.0)
+	var count := 0
+	for n in get_tree().get_nodes_in_group("combat_float_readouts"):
+		if n.get_parent().get_parent() == unit.get_parent():
+			count += 1
+	assert_eq(count, 1, "Dead unit cannot emit another damage readout")
+
+
+func test_fractional_lethal_damage_after_mitigation_is_not_overstated() -> void:
+	var unit := _knight()
+	unit.hp = 0.25
+	unit.health_bar.value = unit.hp
+	unit.damage_taken_multiplier = 0.5
+	unit.take_damage(2.0, "", Vector2.ZERO, null, true)
+	var texts: Array[String] = []
+	for n in get_tree().get_nodes_in_group("combat_float_readouts"):
+		if n.get_parent().get_parent() == unit.get_parent():
+			texts.append(n.text)
+	assert_eq(texts, ["-<1"])
+	assert_eq(unit.hp, 0.0)
+	assert_false(unit.alive)

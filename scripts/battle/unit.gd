@@ -2096,7 +2096,8 @@ func take_damage(amount: float, source_role: String = "", source_position: Vecto
 		applied_amount = _apply_relic_guard(applied_amount)
 	var strong_hit := applied_amount >= maxf(18.0, max_hp * 0.18)
 	if applied_amount > 0.0:
-		_show_damage_number(applied_amount, strong_hit)
+		# Readout reports HP actually lost; impact intensity still uses full strike.
+		_show_damage_number(minf(before_hp, applied_amount), strong_hit)
 		_play_hit_feedback(source_position, source_role, strong_hit)
 		if not local_ranged_feedback:
 			_spawn_impact_sparks(source_role, source_position, strong_hit)
