@@ -78,6 +78,12 @@ static func apply(scene: Control) -> bool:
 	var frame := scene.get_node("Frame") as Panel
 	_place(frame, 0, 0, 1280, 720)
 	frame.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	# The book and authored frames supply their own border ornament. The
+	# legacy high-z HUD chrome otherwise crosses the compressed section titles.
+	for host_path in ["Frame", "Frame/PortraitFrame", "Frame/BuildPanel", "Frame/RelicsPanel", "Frame/CommonPanel"]:
+		var chrome := scene.get_node_or_null(host_path + "/_MisdealChrome") as Control
+		if chrome != null:
+			chrome.hide()
 	var book := TextureRect.new()
 	book.name = "CodexBook"
 	book.texture = _book
