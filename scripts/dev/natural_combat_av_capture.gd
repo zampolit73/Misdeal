@@ -295,6 +295,9 @@ func _run() -> void:
 		return
 	b.combat_audio.diagnostic_cue.connect(_cue)
 	_connect_units(b)
+	if route == "last_bell_jack" and OS.has_environment("JACK_OUTLINE"):
+		b.jack_occlusion_probe = true
+		b.jack_occlusion_enabled = OS.get_environment("JACK_OUTLINE") == "B"
 	_log({"type":"route_start","scene":b.scene_file_path,"fixture":options,"jack_fixture":route=="last_bell_jack","fixed_fps":60,"variant":variant,"ranged_live":true})
 	var began := false
 	var last_wave_started := 0
@@ -325,6 +328,8 @@ func _run() -> void:
 			_fail("No battle after draw")
 			return
 		_sample(b)
+		if b.jack_occlusion_probe:
+			_log({"type":"jack_occlusion","ratio":b._jack_occlusion.ratio,"active":b._jack_occlusion.active,"combat":b.combat_live and not b.battle_finished})
 		if variant.begins_with("enemy97_"):
 			_sample_specials(b)
 		if variant == "enemy97_enemy101_live":
