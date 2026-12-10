@@ -294,6 +294,8 @@ func _run() -> void:
 	if fx==null or not fx.enabled:
 		_fail("Approved live ranged renderer missing")
 		return
+	if OS.has_environment("MAGE_CRYSTAL_IMPACT"):
+		fx.qa_mage_crystal_impact = OS.get_environment("MAGE_CRYSTAL_IMPACT") == "B"
 	if not _configure_recording_clock(b):
 		_fail("QA recording clock rejected; requires a fresh 60Hz native Movie Maker battle")
 		return
@@ -354,6 +356,15 @@ func _run() -> void:
 			_fail("No battle after draw")
 			return
 		_sample(b)
+		if OS.has_environment("MAGE_CRYSTAL_IMPACT"):
+			var primary: Array[Dictionary] = []
+			var splash: Array[Dictionary] = []
+			for mark: Dictionary in fx.marks:
+				if mark.get("role") != "mage" or not mark.get("hit", false): continue
+				var m := {"age":mark.age,"lifetime":mark.lifetime,"source":[mark.source.x,mark.source.y],"target":[mark.target.x,mark.target.y]}
+				if mark.secondary: splash.append(m)
+				else: primary.append(m)
+			_log({"type":"mage_impact_visual","enabled":fx.qa_mage_crystal_impact,"primary":primary,"splash":splash,"finished":b.battle_finished})
 		if OS.has_environment("ARENA_MOTION_V2"):
 			var plate: Control = b.battle_backdrop
 			var material: ShaderMaterial = plate.material as ShaderMaterial
