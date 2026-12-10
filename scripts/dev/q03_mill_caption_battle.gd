@@ -4,6 +4,8 @@ extends "res://scripts/dev/act2_deck_battle.gd"
 var qa_reserve_silhouettes := false
 var _paint_cache: Dictionary = {}
 var _idle_cache: Dictionary = {}
+# B2: transient geometry of the visible owners in this caption pass only.
+var _owner_ink: Dictionary = {}
 
 func _painted(texture: Texture2D) -> Rect2:
 	var id := texture.get_instance_id()
@@ -28,6 +30,7 @@ func _idle_envelope(actor: BattleUnit) -> Rect2:
 
 func _caption_obstacles() -> Array[Rect2]:
 	var result: Array[Rect2] = super._caption_obstacles()
+	_owner_ink.clear()
 	if not qa_reserve_silhouettes or not isolated_encounter_review or road_card.get("id","") != "act2_mill_channel":
 		return result
 	for actor: BattleUnit in units:
@@ -45,5 +48,70 @@ func _caption_obstacles() -> Array[Rect2]:
 		if sprite.flip_v:
 			painted.position.y = tex.get_size().y-painted.end.y
 		painted.position += sprite.get_rect().position
-		result.append(sprite.global_transform*painted)
+		var ink := sprite.global_transform * painted
+		result.append(ink)
+		_owner_ink[actor] = ink
 	return result
+
+# Only intercept an actual HP placement request. Name, warning and transient
+# readouts still use the inherited layout. All actor/gameplay state is untouched.
+func _readout_rect(anchor: Vector2, extent: Vector2, occupied: Array[Rect2], prefer_up: bool) -> Rect2:
+	var baseline := super._readout_rect(anchor, extent, occupied, prefer_up)
+	if _owner_ink.is_empty():
+		return baseline
+	var owner: BattleUnit = null
+	for actor: BattleUnit in units:
+		if not _owner_ink.has(actor) or not actor.health_bar.is_visible_in_tree():
+			continue
+		var desired := actor.global_position + actor.health_bar_anchor - Vector2(15.0, 5.0)
+		var expected_extent := actor.health_bar.size + Vector2(15.0, 10.0)
+		if anchor.is_equal_approx(desired) and extent.is_equal_approx(expected_extent):
+			owner = actor
+			break
+	if owner == null:
+		return baseline
+	var area := Rect2(8.0, 145.0, 1264.0, 411.0)
+	var own_ink: Rect2 = _owner_ink[owner]
+	var best := baseline
+	var best_score := INF
+	if _float_lane_clear(baseline, area, occupied):
+		best_score = _owner_score(baseline, owner, own_ink, anchor)
+	# Preserve the original collision-safe fallback, but search horizontal
+	# alternatives and positions just above/below the actual painted body.
+	# The collision extent includes the badge and padding; the score uses HP only.
+	var ys: Array[float] = [anchor.y, own_ink.position.y - extent.y - 4.0, own_ink.end.y + 4.0]
+	for lane in range(1, 9):
+		ys.append(anchor.y - lane * (extent.y + 5.0))
+		ys.append(anchor.y + lane * (extent.y + 5.0))
+	var xs: Array[float] = [anchor.x, own_ink.position.x - extent.x - 4.0, own_ink.end.x + 4.0, own_ink.get_center().x - extent.x * 0.5]
+	for lane in range(1, 6):
+		xs.append(anchor.x - lane * 25.0)
+		xs.append(anchor.x + lane * 25.0)
+	for y: float in ys:
+		for x: float in xs:
+			var candidate := Rect2(Vector2(clampf(x, area.position.x, area.end.x - extent.x), clampf(y, area.position.y, area.end.y - extent.y)), extent)
+			if not _float_lane_clear(candidate, area, occupied):
+				continue
+			var score := _owner_score(candidate, owner, own_ink, anchor)
+			if score < best_score:
+				best_score = score
+				best = candidate
+	return best
+
+func _rect_gap(a: Rect2, b: Rect2) -> float:
+	var dx := maxf(0.0, maxf(a.position.x - b.end.x, b.position.x - a.end.x))
+	var dy := maxf(0.0, maxf(a.position.y - b.end.y, b.position.y - a.end.y))
+	return Vector2(dx, dy).length()
+
+func _owner_score(candidate: Rect2, owner: BattleUnit, own_ink: Rect2, anchor: Vector2) -> float:
+	var bar := Rect2(candidate.position + Vector2(15.0, 5.0), owner.health_bar.size)
+	var own_gap := _rect_gap(bar, own_ink)
+	var other_gap := INF
+	for actor in _owner_ink:
+		if actor != owner:
+			var other_ink: Rect2 = _owner_ink[actor]
+			other_gap = minf(other_gap, _rect_gap(bar, other_ink))
+	var risk := maxf(0.0, own_gap - other_gap - 15.0)
+	# Prefer no wrong-nearest-owner risk; then keep both the actual body and
+	# the authored anchor close. No claim of temporal stability until native review.
+	return (100000.0 if risk > 0.0 else 0.0) + risk * 100.0 + own_gap * 2.0 + candidate.position.distance_to(anchor)
