@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-17: promote verified Watchtower moving rain; independently verify Hay and Water Gate production evidence.
+
 - 2026-12-10 — QC-17: promote verified Water Gate current, production gates green for Water Gate/Mill/Hay; stage Watchtower rain A/B in isolation.
 
 - 2026-12-10 — QC-17: independently confirm production Mill V2 and final isolated wheel V5 pair; add offline ZIP comparator to avoid repeated manual checks. No runtime change.
