@@ -58,6 +58,7 @@ const FORMATIONS := [
 
 var road_card: Dictionary
 var road_facts: Dictionary
+var granary_formation_preview := false
 var objective_actor: BattleUnit
 var objective_recovered := false
 var scout_objective_visual := true
@@ -103,6 +104,10 @@ func _load_selected_encounter() -> EncounterData:
 	if fight.get("alternate", false):
 		data.alternate_enemy_positions = PackedVector2Array(FORMATIONS[2].slice(0, fight.pattern.length()))
 		data.alternate_formation_hint = "Щитоносец меняет подход, стрелок и знаменосец меняют линии." if BANNER in data.enemy_unit_paths else "Стрелок выходит с ближней стороны, заслон держит дальнюю."
+	# F6-only controlled tactical comparison: same roster, a nearer medic.
+	if granary_formation_preview and road_card.id == "act2_sealed_granary":
+		data.alternate_enemy_positions = PackedVector2Array([Vector2(935, 350), Vector2(805, 170), Vector2(1100, 390)])
+		data.alternate_formation_hint = "Лекарь ближе к отряду, щитоносец держит другой фланг, стрелок остаётся в тылу."
 	if fight.has("target"):
 		var index := int(fight.target)
 		data.enemy_names[index] = "Дозорный" if data.enemy_unit_paths[index] == SCOUT or fight.get("quiet_wave", false) else "Бегущий налётчик"

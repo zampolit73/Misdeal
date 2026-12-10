@@ -1,5 +1,8 @@
 # Misdeal — changelog
 
+## 2026-12-10 — Granary tactical experiment
+- Optional F6 granary alternate deployment with same enemy roster, stats, reward and art; 40/40 preparation checks, natural comparison pending. Default campaign unchanged.
+
 ## 2026-12-10 — Optional Act II build variety
 - F6 protagonist/party size selection and opt-in protective market alternatives; no ordinary campaign change.
 - Corrected candidate 06a6df0: 5/5 targeted Godot tests, 95 assertions; native UI verification pending.
