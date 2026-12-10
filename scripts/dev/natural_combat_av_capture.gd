@@ -304,6 +304,8 @@ func _run() -> void:
 			expected_shader = "res://shaders/mill_water_living.gdshader"
 		elif route == "water_gate":
 			expected_shader = "res://shaders/water_gate_living.gdshader"
+		elif route == "scout_solo":
+			expected_shader = "res://shaders/watchtower_rain_living.gdshader"
 		if material == null or material.shader.resource_path != expected_shader:
 			_fail("Expected production arena animation not active")
 			return

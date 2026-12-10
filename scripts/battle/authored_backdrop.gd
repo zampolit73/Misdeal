@@ -243,6 +243,18 @@ func configure_water_gate_living(enabled: bool) -> void:
 		living_material.set_shader_parameter("visible_motion_v2", true)
 	set_living_enabled(living_enabled)
 
+# Exact rain-painted Watchtower plate; native A/B-verified local motion.
+func configure_watchtower_rain_living(enabled: bool) -> void:
+	if texture == null or texture.resource_path != "res://assets/pixel/battle/arenas/act2_southern_road/watchtower_whistle.webp":
+		return
+	living_profile_id = ""
+	_configure_living_arena()
+	if enabled:
+		living_material = ShaderMaterial.new()
+		living_material.shader = preload("res://shaders/watchtower_rain_living.gdshader")
+		living_material.set_shader_parameter("visible_motion_v2", true)
+	set_living_enabled(living_enabled)
+
 func set_living_motion_v5(enabled: bool) -> void:
 	living_motion_v5 = enabled and living_profile_id in LIVING_PROFILE.V5_PREVIEW and living_material != null
 	if living_material != null:
