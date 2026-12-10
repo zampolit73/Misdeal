@@ -1,0 +1,56 @@
+name: Q05 native table baseline
+on:
+  push:
+    branches: [qa/quality-q05-table]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: q05-table-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and capture actual table
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/q05-table"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          export XDG_DATA_HOME=$(mktemp -d)
+          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"
+          timeout 100s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
+            env LIBGL_ALWAYS_SOFTWARE=1 "$godot" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy \
+            --script res://scripts/dev/q05_native_table_capture.gd -- "$dest" 2>&1 | tee "$dest/capture.log"
+          grep -Fq Q05_TABLE_CAPTURE_PASS "$dest/capture.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|Q05_TABLE_FAIL' "$dest/capture.log"
+          python3 - "$dest" <<'PY'
+          import json, pathlib, struct, sys
+          root = pathlib.Path(sys.argv[1])
+          report = json.loads((root/"observations.json").read_text())
+          assert not report["failures"]
+          assert [x["screen"] for x in report["observations"]] == ["table","fate","squad","card_reader"]
+          assert all(x["cards_resolved"]==0 and x["offer_ids"]==report["observations"][0]["offer_ids"] for x in report["observations"])
+          assert [x["modal"] for x in report["observations"]]==[False,True,True,True]
+          assert {p.stem for p in root.glob("*.png")} == {"table","fate","squad","card_reader"}
+          for p in root.glob("*.png"):
+              with p.open("rb") as f:
+                  header = f.read(24)
+              assert header[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II",header[16:24]) == (1280,720)
+          print("Q05_NATIVE_TABLE_VERIFIED", json.dumps(report, ensure_ascii=False))
+          PY
+          (cd "$dest" && sha256sum *.png observations.json revision.txt > evidence.sha256)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q05-table-native
+          path: |
+            ${{ runner.temp }}/q05-table/
+          retention-days: 14
