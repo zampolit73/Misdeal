@@ -1,5 +1,8 @@
 # Misdeal — changelog
 
+## 2026-12-10 — Development health projection
+- HP-changing development cards display actual before/after maximum HP, including existing modifiers and floor; full reader retains original effects and projection. Two focused tests passed; no gameplay balance change.
+
 ## 2026-12-10 — Direct Southern Road review
 - F6 setup now offers five isolated control situations, with existing party and experiment controls and return to setup; 73/73 scoped checks. Ordinary campaign unchanged.
 
