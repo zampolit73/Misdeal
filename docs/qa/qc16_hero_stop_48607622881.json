@@ -1,0 +1,60 @@
+{
+  "qa_revision": "f2e20b30403d7f8b08488d8fe465b6abd43b18d5",
+  "run": 48607622881,
+  "archives": [
+    {
+      "id": 16435830833,
+      "sha256": "41d6460a706d7cff6a057964c838e0d3fbe646956be09cd89af9be72530c904a",
+      "route": "last_bell_jack",
+      "frames": 763,
+      "paired_rows": 8588,
+      "changes": {
+        "knight": [
+          608,
+          609
+        ]
+      },
+      "pcm_sha256": "7c62ca23eeded3fa7a14ab94a543e59a20771808ad2cf7ec275b1b41c5df82e2"
+    },
+    {
+      "id": 16435348681,
+      "sha256": "a655721650170bf4c0a7b326fa67047a6182815670bcda8d545d086e723a5429",
+      "route": "night_collectors",
+      "frames": 496,
+      "paired_rows": 3966,
+      "changes": {
+        "mage": [
+          288,
+          289,
+          290,
+          291,
+          292,
+          293,
+          294,
+          295,
+          296
+        ],
+        "ranger": [
+          313,
+          314,
+          315,
+          316,
+          317,
+          318,
+          319,
+          320,
+          321
+        ]
+      },
+      "pcm_sha256": "ca72209ab181f780d132b26f65b3479fe7805a0e6bb0f81108eecc2c5eb26ec2"
+    }
+  ],
+  "verified_manifest_members": 20,
+  "zip_crc_verified": true,
+  "gut": {
+    "tests": 5,
+    "passed": 5,
+    "assertions": 61
+  },
+  "scope": "exact visual pose change only; raw state and gameplay equality after normalization, exact WAV, three native-scale crop pairs reviewed. Human full-speed acceptance and integrated CI pending."
+}

@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-16: activate native-verified guarded C3 hero stop settle; 20 changed display samples, exact gameplay and audio. QC-19: isolated Mage contact VFX candidate, native QA pending.
+
 - 2026-12-10 — QC-17: Captains Yard LIVE gate verified; exact gameplay and PCM payload; close current scoped arena technical gates. QC-16: launch isolated Knight/Mage late HIT A/B; results pending.
 
 - 2026-12-10 — QC-16: isolated Knight/Mage late HIT visual recovery candidate 9ed8795 from native evidence; runtime NOT RUN, main behavior unchanged.

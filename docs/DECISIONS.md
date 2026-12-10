@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**QC-16 C3 stop presentation:** reuse 0.05s stationary visual settle only for exact approved C3 hero art; retain 0.18s logical hysteresis and all mechanics/audio. Paired native evidence covers all three heroes, no fallback/Jack rollout.
+
 **QC-17 bounded Captains Yard rollout:** independently recovered exact paired gameplay, mixer and bounded cloth pixels despite missing ffprobe after capture; enable exact candidate only, corrected LIVE gate pending, no human acceptance or general arena warp.
 
 **QC-17 — recovery and scoped lighting rollout (2026-12-10):** Enable exact previously verified Night Collectors lighting after restored main update; preserve additive isolated Captains Yard candidate and existing production effects, no force-push or repeat of completed A/B. Perceptual approval remains open.
