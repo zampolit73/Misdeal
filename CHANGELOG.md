@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-17: activate independently verified V2 water and flame/smoke on the two exact Act II arenas; retain original static wheel and isolated V4/V5. Native main gate pending.
+
 - 2026-12-10 — QC-17: verify native V5 C against prior V4 B; prepare final bounded wheel review, preserve original runtime and stop micro-iterations pending art decision.
 
 - 2026-12-10 — QC-17: V4 wheel atlas and native A/B verified exactly; stage synchronized V5 droplets and splash for isolated comparison. No main runtime change.

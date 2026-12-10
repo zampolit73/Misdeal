@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**QC-17 scoped animation rollout (2026-12-10):** After owner continuation, apply exact native-verified water and fire/smoke V2 to their existing two encounter-local material hooks, keeping original wheel art and prior V1 paths. No inference of final perceptual approval; wheel V4/V5 remains experimental. [Checkpoint](qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
+
 
 **Owner delivery priority (2026-12-10):** Prefer bounded, verified player-visible changes in main over prolonged experiment-only cycles. Preserve approved art and fundamental design; use focused checks and retain rollback. QC-08 Armory preparation B is a scoped presentation correction; no global caption rollout or final visual acceptance. Q08 release remains deferred. [Active checkpoint](qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
 
