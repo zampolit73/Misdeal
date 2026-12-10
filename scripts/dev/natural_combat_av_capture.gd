@@ -175,6 +175,11 @@ func _sample_road102(b: Control) -> void:
 		if is_instance_valid(actor):
 			links.append("%s:%s" % [actor.visual_role, actor.attack_interval])
 	links.sort()
+	if route == "scout_solo" and OS.has_environment("SCOUT_OBJECTIVE_VFX"):
+		var marker: Line2D = b._scout_ring
+		var left := maxf(0.0, float(b.road_card.fight.time) - b.combat_elapsed)
+		var eligible := b.combat_live and not b.battle_finished and not b.objective_recovered and left > 0.0 and is_instance_valid(objective) and objective.alive and objective.visual_role == "road_scout"
+		_log({"type":"scout_overlay","eligible":eligible,"visible":is_instance_valid(marker) and marker.is_visible_in_tree(),"left":left,"position_error":marker.position.distance_to(objective.position + Vector2(0, BattleUnit.FLOOR_CONTACT_Y)) if is_instance_valid(marker) and is_instance_valid(objective) else -1.0})
 	_log({"type":"special","kind":"road","wave":b.battle_wave_index,
 		"objective_role":objective.visual_role if is_instance_valid(objective) else "",
 		"objective_recovered":b.objective_recovered,
@@ -295,6 +300,8 @@ func _run() -> void:
 		return
 	b.combat_audio.diagnostic_cue.connect(_cue)
 	_connect_units(b)
+	if route == "scout_solo" and OS.has_environment("SCOUT_OBJECTIVE_VFX"):
+		b.scout_objective_visual = OS.get_environment("SCOUT_OBJECTIVE_VFX") == "B"
 	_log({"type":"route_start","scene":b.scene_file_path,"fixture":options,"jack_fixture":route=="last_bell_jack","fixed_fps":60,"variant":variant,"ranged_live":true})
 	var began := false
 	var last_wave_started := 0

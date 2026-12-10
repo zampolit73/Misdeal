@@ -60,6 +60,8 @@ var road_card: Dictionary
 var road_facts: Dictionary
 var objective_actor: BattleUnit
 var objective_recovered := false
+var scout_objective_visual := false
+var _scout_ring: Line2D
 var objective_panel: Label
 var role_notice: Label
 var trap_marker: Polygon2D
@@ -417,6 +419,7 @@ func _update_objective() -> void:
 	if not is_instance_valid(objective_panel):
 		return
 	var left := maxf(0.0, float(road_card.fight.time) - combat_elapsed)
+	_update_scout_objective_cue(left)
 	if objective_recovered:
 		objective_panel.text = "ПЕРЕХВАТ УДАЛСЯ"
 	elif left > 0.0:
@@ -424,7 +427,28 @@ func _update_objective() -> void:
 	else:
 		objective_panel.text = "ВРЕМЯ ИСТЕКЛО · бой продолжается"
 
+# The optional intercept target is the actual authored scout, not every scout.
+# Read-only countdown: do not modify the objective clock, targeting or reward.
+func _update_scout_objective_cue(left: float) -> void:
+	var active := scout_objective_visual and combat_live and not battle_finished and not objective_recovered and left > 0.0 and is_instance_valid(objective_actor) and objective_actor.alive and objective_actor.visual_role == "road_scout"
+	if not active:
+		if is_instance_valid(_scout_ring):
+			_scout_ring.hide()
+		return
+	if not is_instance_valid(_scout_ring):
+		_scout_ring = Line2D.new()
+		_scout_ring.name = "ScoutInterceptTime"
+		_scout_ring.width = 2.5
+		_scout_ring.default_color = Color("e4b17a")
+		_scout_ring.z_index = 93
+		units_layer.add_child(_scout_ring)
+	_scout_ring.position = objective_actor.position + Vector2(0, BattleUnit.FLOOR_CONTACT_Y)
+	_scout_ring.points = _support_ellipse(maxf(25.0, objective_actor.body_radius + 7.0), 10.0, clampf(left / float(road_card.fight.time), 0.0, 1.0))
+	_scout_ring.show()
+
 func _on_unit_died(dead_unit: BattleUnit) -> void:
+	if dead_unit == objective_actor and is_instance_valid(_scout_ring):
+		_scout_ring.hide()
 	if is_instance_valid(banner_actor) and dead_unit == banner_actor:
 		_clear_banner()
 		role_notice.text = "ЗНАМЕНОСЕЦ ПАЛ · усиление снято"
@@ -439,6 +463,8 @@ func _on_unit_died(dead_unit: BattleUnit) -> void:
 	super._on_unit_died(dead_unit)
 
 func _finish_battle(player_won: bool) -> void:
+	if is_instance_valid(_scout_ring):
+		_scout_ring.hide()
 	_restore_snare()
 	_clear_banner()
 	if is_instance_valid(trap_marker):
