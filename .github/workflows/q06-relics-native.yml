@@ -1,0 +1,65 @@
+name: Q06 relics and menu regression
+on:
+  push:
+    branches: [qa/quality-q06-relics]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: q06-relics-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and verify save menu
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/q06-relics"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          export XDG_DATA_HOME=$(mktemp -d)
+          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"
+          timeout 120s "$godot" --headless --path . -s res://addons/gut/gut_cmdln.gd -gtest=res://tests/unit/test_run_save.gd -gconfig= -gexit -glog=1 2>&1 | tee "$dest/gut.log"
+          grep -Fq 'All tests passed!' "$dest/gut.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/gut.log"
+      - name: Native reliquary and camp merchant
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/q06-relics"
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          export XDG_DATA_HOME=$(mktemp -d)
+          timeout 120s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
+            env LIBGL_ALWAYS_SOFTWARE=1 "$godot" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy \
+            --script res://scripts/dev/visual_polish_matrix.gd -- "$dest" "$(git rev-parse HEAD)" "archive_reliquary_full,archive_reliquary_page2,camp_merchant_relics" 2>&1 | tee "$dest/capture.log"
+          grep -Fq 'VISUAL_MATRIX_PASS: 3 real frames' "$dest/capture.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/capture.log"
+          python3 - "$dest" <<'PY'
+          import json, pathlib, struct, sys, re
+          root = pathlib.Path(sys.argv[1])
+          report = json.loads((root/"manifest.json").read_text())
+          expected = {"archive_reliquary_full","archive_reliquary_page2","camp_merchant_relics"}
+          assert {x["name"] for x in report["frames"]} == expected
+          assert len(report["frames"]) == 3 and report["viewport"] == [1280,720]
+          for name in expected:
+              header = (root/(name+".png")).read_bytes()[:24]
+              assert header[:8].hex() == "89504e470d0a1a0a" and struct.unpack(">II",header[16:24]) == (1280,720)
+          log = (root/"gut.log").read_text(errors="replace")
+          log = re.sub(r"\x1b\[[0-9;]*m","",log)
+          assert re.search(r"(?m)^Tests\s+12\s*$",log)
+          assert re.search(r"(?m)^Passing Tests\s+12\s*$",log)
+          print("Q06_RELICS_NATIVE_PASS 3/3; menu GUT 12/12")
+          PY
+          (cd "$dest" && sha256sum *.png manifest.json revision.txt gut.log > evidence.sha256)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q06-relics-native
+          path: ${{ runner.temp }}/q06-relics/
+          retention-days: 14

@@ -145,7 +145,13 @@ func test_cancel_new_game_confirmation_changes_nothing() -> void:
 	var gold := RunState.gold
 	var screen := load("res://scenes/main/main.tscn").instantiate() as Control
 	add_child_autofree(screen)
-	screen.call("_on_start_button_pressed")
+	var start := screen.get_node("StartButton") as Button
+	assert_eq(get_viewport().gui_get_focus_owner(), screen.get_node("ContinueButton"), "Valid checkpoint defaults to Continue")
+	# Model the player selecting New Game, rather than calling the handler
+	# while a different menu control owns focus.
+	start.grab_focus()
+	assert_eq(get_viewport().gui_get_focus_owner(), start)
+	start.pressed.emit()
 	var dialog := screen.get_node_or_null("SystemDialog")
 	assert_not_null(dialog)
 	assert_eq(get_viewport().gui_get_focus_owner(), dialog.get_node("Panel/CancelButton"))
