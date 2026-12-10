@@ -2,6 +2,8 @@
 
 ## Start here
 
+**Current owner priority:** [Reference Gap Closure continuation checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md). This overrides historical next-step notes. Continue from the saved criterion and candidate; do not restart the research or resume Q08 packaging without explicit owner direction. Reconcile with any newer saved checkpoint.
+
 Check the current `main` revision in [zampolit73/Misdeal](https://github.com/zampolit73/Misdeal). GitHub and the checked implementation establish technical status. User approvals establish design and art intent. Read [Concept](docs/CONCEPT.md), [Project State](docs/PROJECT_STATE.md), [Roadmap](docs/ROADMAP.md) and [Decisions](docs/DECISIONS.md). For the next action open [Handoff](docs/HANDOFF.md). Use the [index](docs/INDEX.md) to load only relevant specialist material. Verify connected GitHub tools before asking for access or files.
 
 ## Work on Misdeal
