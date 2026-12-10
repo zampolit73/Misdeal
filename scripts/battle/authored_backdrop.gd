@@ -215,6 +215,7 @@ func configure_burning_hay_living(enabled: bool) -> void:
 	if enabled:
 		living_material = ShaderMaterial.new()
 		living_material.shader = preload("res://shaders/burning_hay_living.gdshader")
+		living_material.set_shader_parameter("visible_motion_v2", true)
 	set_living_enabled(living_enabled)
 
 # Source-registered water only. No motion on the wheel, bridge or floor.
@@ -226,6 +227,7 @@ func configure_mill_water_living(enabled: bool) -> void:
 	if enabled:
 		living_material = ShaderMaterial.new()
 		living_material.shader = preload("res://shaders/mill_water_living.gdshader")
+		living_material.set_shader_parameter("visible_motion_v2", true)
 	set_living_enabled(living_enabled)
 
 func set_living_motion_v5(enabled: bool) -> void:
