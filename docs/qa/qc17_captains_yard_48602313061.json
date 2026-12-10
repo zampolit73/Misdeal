@@ -1,0 +1,77 @@
+{
+  "source_revision": "3f3a2a8f18529f8f59508b8891b8958e376067b9",
+  "run": 48602313061,
+  "run_conclusion": "failure: both captures and encodes succeeded, ffprobe unavailable after encode; no original AVI, report or in-job manifest retained",
+  "archives": [
+    {
+      "id": 16433700779,
+      "sha256": "5b21dd0f047284ab1095520ef0abfc96b4ed97562ff9052cc8da46e7f89480ad"
+    },
+    {
+      "id": 16433730548,
+      "sha256": "ad7f69129ae493835ac092cb38b782fc4465a36c9b669b04340ccc58a0fdc66f"
+    }
+  ],
+  "zip_crc_pass": true,
+  "frames_per_side": 1035,
+  "fps": 60,
+  "seconds": 17.25,
+  "raw_rows_equal": 6573,
+  "motion_samples_per_side": 1029,
+  "pcm_sha256": "c03e387b9c918ad36c73b3a50925d434bcac4b536f35d0f3d5695426d1c6d6ce",
+  "natural_result_sample": 908,
+  "attacks": 17,
+  "damage": 18,
+  "freeze_elapsed": 15.166666666667,
+  "frames": [
+    {
+      "sample": 0,
+      "changed": 4828,
+      "changed_at_least_10": 1708,
+      "outside_polygon_masks": 0
+    },
+    {
+      "sample": 15,
+      "changed": 4937,
+      "changed_at_least_10": 1837,
+      "outside_polygon_masks": 0
+    },
+    {
+      "sample": 30,
+      "changed": 5012,
+      "changed_at_least_10": 1931,
+      "outside_polygon_masks": 0
+    },
+    {
+      "sample": 45,
+      "changed": 5031,
+      "changed_at_least_10": 2009,
+      "outside_polygon_masks": 0
+    },
+    {
+      "sample": 59,
+      "changed": 5016,
+      "changed_at_least_10": 1972,
+      "outside_polygon_masks": 0
+    },
+    {
+      "sample": 180,
+      "changed": 5004,
+      "changed_at_least_10": 1949,
+      "outside_polygon_masks": 0
+    }
+  ],
+  "night_collectors_live": {
+    "run": 48602132165,
+    "artifact": 16433227069,
+    "sha256": "957739044928419649ac08afd17e21c38a81e016539ac56511e70d1d9a0618d9",
+    "candidate_artifact": 16430981734,
+    "manifest_members_verified": 22,
+    "raw_rows_equal": 2495,
+    "pcm_equal": true,
+    "pcm_sha256": "ca72209ab181f780d132b26f65b3479fe7805a0e6bb0f81108eecc2c5eb26ec2",
+    "clock_offset_seconds": 0.03333333333333333,
+    "freeze_both": true
+  },
+  "limits": "Encoded MP4 locally probed, archive digests/CRC and actual telemetry/PCM/native PNG compared. Captains original AVI and in-job manifest/report missing; cannot mark original workflow green. Sampled native still reviewed, no human 1x acceptance. Exact localized cloth enabled with targeted LIVE gate; no new art or gameplay."
+}

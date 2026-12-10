@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-17: verify Night Collectors LIVE; recover Captains Yard actual A/B evidence, enable exact scoped cloth shader and require ffprobe preflight. Original A/B CI red (tool missing); LIVE pending.
+
 - 2026-12-10 — QC-16: isolated opt-in C3 hero stop presentation candidate 5415c41, focused test/recorder staged; runtime not run, main gameplay unchanged.
 
 - 2026-12-10 — QC-17: restore main update, activate native-verified Night Collectors lighting, rebase isolated Captains Yard cloth QA. LIVE and cloth native gates pending.

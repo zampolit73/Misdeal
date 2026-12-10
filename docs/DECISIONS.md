@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**QC-17 bounded Captains Yard rollout:** independently recovered exact paired gameplay, mixer and bounded cloth pixels despite missing ffprobe after capture; enable exact candidate only, corrected LIVE gate pending, no human acceptance or general arena warp.
+
 **QC-17 — recovery and scoped lighting rollout (2026-12-10):** Enable exact previously verified Night Collectors lighting after restored main update; preserve additive isolated Captains Yard candidate and existing production effects, no force-push or repeat of completed A/B. Perceptual approval remains open.
 
 **QC-17 bounded next-arena policy (2026-12-10):** Owner approved the proposed order and avoiding repeated micro-iterations. Promote scoped native-verified Water Gate current; preserve approved plate and archive wheel experiments. Watchtower moving rain is a candidate, not an accepted production asset. No release work. [Checkpoint](qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
