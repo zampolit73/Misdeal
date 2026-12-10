@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-17: V4 wheel atlas and native A/B verified exactly; stage synchronized V5 droplets and splash for isolated comparison. No main runtime change.
+
 - 2026-12-10 — QC-17: V3 offline runner missing FFmpeg; supersede with complete projected V4 wheel, validated local 125-cell atlas, isolated native A/B staged. Main runtime unchanged.
 
 - 2026-12-10 — QC-17: verify exact mill source-layer extraction and stage offline V3 rigid spoke/blade geometry loop; backing draft still unapproved, no runtime changes.
