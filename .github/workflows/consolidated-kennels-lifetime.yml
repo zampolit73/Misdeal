@@ -1,0 +1,58 @@
+name: Single Kennels shutdown diagnostic
+on:
+  push:
+    branches: [qa/consolidated-campaign-dec10]
+    paths: ['.github/workflows/consolidated-kennels-lifetime.yml']
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import and compare original failing case across renderer modes
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/revision.txt
+          timeout 300s "$godot" --headless --path . --editor --import --quit > evidence/import.log 2>&1
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+          for display in headless native; do
+            export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-kennels-lifetime-XXXXXX)
+            if [[ "$display" == headless ]]; then
+              prefix=("$godot" --headless)
+            else
+              if ! command -v xvfb-run >/dev/null; then
+                echo "Native renderer unavailable" > evidence/native-unavailable.txt
+                continue
+              fi
+              prefix=(xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$godot" --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720)
+            fi
+            rc=0
+            timeout 240s "${prefix[@]}" --verbose --path . --fixed-fps 60 --script res://scripts/dev/kennels_campaign_trial_run.gd -- ranger 29015 recruit staged 3 kennels > "evidence/$display.log" 2>&1 || rc=$?
+            echo "$rc" > "evidence/$display.exit"
+            grep -E '^Leaked instance:|^Resource still in use:|^WARNING:.*leaked|^ERROR:' "evidence/$display.log" | tail -100 || true
+          done
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          reports={}
+          for p in Path("evidence").glob("*.exit"):
+              log=p.with_suffix(".log").read_text(errors="replace")
+              rows=[json.loads(l[8:]) for l in log.splitlines() if l.startswith("CONTROL ")]
+              endings=[r for r in rows if r["kind"]=="summary"]
+              reports[p.stem]={"exit":int(p.read_text()),"terminal":len(endings)==1 and endings[0]["status"]=="ended","errors":[l for l in log.splitlines() if l.startswith("ERROR:")],"leaked":[l for l in log.splitlines() if l.startswith(("Leaked instance:","Resource still in use:","WARNING:"))]}
+          Path("evidence/diagnostic.json").write_text(json.dumps(reports,ensure_ascii=False,indent=2))
+          print("LIFETIME_DIAGNOSTIC",json.dumps({k:{**v,"leaked":len(v["leaked"])} for k,v in reports.items()}))
+          assert reports.get("headless",{}).get("terminal") and reports["headless"]["exit"]==0
+          assert all(v["terminal"] and v["exit"]==0 for v in reports.values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kennels-single-lifetime
+          path: evidence/
+          retention-days: 30
