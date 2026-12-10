@@ -1527,6 +1527,10 @@ func _layout_unit_captions() -> void:
 			last_rite_controller.place_warning_readout(warning)
 			occupied.append(warning)
 	_layout_float_readouts(occupied)
+	if combat_live and not battle_finished and (jack_occlusion_enabled or jack_occlusion_probe):
+		_jack_occlusion.update(units, units_layer, jack_occlusion_enabled)
+	else:
+		_jack_occlusion.clear()
 
 
 func _layout_float_readouts(occupied: Array[Rect2]) -> void:
@@ -2090,3 +2094,7 @@ func _on_continue_pressed() -> void:
 		return
 	_open_run_end()
 
+# Scoped presentation-only cue; verified native Last Bell A/B.
+var jack_occlusion_enabled := true
+var jack_occlusion_probe := false
+var _jack_occlusion := preload("res://scripts/battle/jack_occlusion_contour.gd").new()
