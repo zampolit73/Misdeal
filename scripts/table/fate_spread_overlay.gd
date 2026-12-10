@@ -302,6 +302,7 @@ func _show_history_detail(index: int) -> void:
 		var record: Dictionary = road_view.history[index]
 		detail_title.text = "%s  •  %s" % [_roman(index + 1), record.title]
 		detail_body.text = record.result
+		_fit_history_detail()
 		_position_history_detail()
 		detail_panel.show()
 		return
@@ -320,8 +321,24 @@ func _show_history_detail(index: int) -> void:
 
 	detail_title.text = "%s  •  %s" % [_roman(index + 1), chosen_title]
 	detail_body.text = "ВЫБРАНО: %s   |   ОТВЕРГНУТО: %s" % [chosen_title, rejected_title]
+	_fit_history_detail()
 	_position_history_detail()
 	detail_panel.visible = true
+
+
+# Measure the real wrapped strings at the existing theme font.
+func _fit_history_detail() -> void:
+	var width := 440.0
+	var top := 12.0
+	for label: Label in [detail_title, detail_body]:
+		label.size.x = width - 32.0
+		var font := label.get_theme_font("font")
+		var font_size := label.get_theme_font_size("font_size")
+		var measured := font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, label.size.x, font_size)
+		label.position = Vector2(16.0, top)
+		label.size.y = maxf(ceilf(measured.y) + 6.0, 22.0)
+		top += label.size.y + 6.0
+	detail_panel.size = Vector2(width, top + 6.0)
 
 
 func _position_history_detail() -> void:
