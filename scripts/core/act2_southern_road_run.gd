@@ -15,6 +15,7 @@ const ROAD_FAVORS := {
 	"act2_last_lodging": {"rest": ["shelter_open", 3, "Семьи помнят укрытие: скидка на ночлег."]},
 }
 var road_favors_enabled := false
+var market_build_choices_enabled := false
 # The existing narrative flags are also the journal's factual vocabulary.
 # Text only: no new conditions, rewards, outcomes or save fields.
 const FIGHT_FACT_COPY := {
@@ -114,7 +115,7 @@ func choose(card_id: String) -> bool:
 
 func options(state: Node) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
-	for option in active.get("options", []):
+	for option in _authored_options(state):
 		var entry: Dictionary = option.duplicate()
 		_apply_road_favor(entry)
 		entry.enabled = _available(state, entry)
@@ -127,6 +128,38 @@ func options(state: Node) -> Array[Dictionary]:
 				GART_BREAD.TAKE: entry.heal = GART_BREAD.RATION_HP
 				GART_BREAD.FAMILY: entry.gold = -GART_BREAD.FAMILY_GOLD
 		result.append(entry)
+	return result
+
+# F6-only pilot: preserve the food/pass options, price and authored market.
+# Two mutually exclusive protective approaches; never offer an owned relic.
+func _authored_options(state: Node) -> Array:
+	var original: Array = active.get("options", [])
+	if not market_build_choices_enabled or active.get("id", "") != "act2_salt_for_flour":
+		return original
+	var result: Array = []
+	for option: Dictionary in original:
+		if option.id != "gear":
+			result.append(option)
+			continue
+		var ids: Array[String] = []
+		if state.get_party_size() > 1 and "knight" in state.party_roles and not state.has_artifact("shieldbond"):
+			ids.append("shieldbond")
+		for id: String in ["mourning_knot", "iron_rosary"]:
+			if not state.has_artifact(id) and ids.size() < 2:
+				ids.append(id)
+		if ids.is_empty():
+			result.append(option)
+			continue
+		for i in ids.size():
+			var relic: ArtifactData = state.get_artifact(ids[i])
+			if relic == null:
+				continue
+			var entry := option.duplicate()
+			entry.id = "gear" if i == 0 else "gear_alt"
+			entry.relic = ids[i]
+			entry.label = "Купить " + relic.title.to_lower()
+			entry.choice_preview = "Защитное снаряжение с речного рынка."
+			result.append(entry)
 	return result
 
 func _apply_road_favor(entry: Dictionary) -> void:
@@ -199,7 +232,7 @@ func resolve_event(state: Node, option_id: String) -> String:
 						healed += state.change_hero_hp(role, float(option.heal))
 				for flag in option.get("flags", []):
 					facts[flag] = true
-				state.set_event_outcome(active.id, option_id)
+				state.set_event_outcome(active.id, "gear" if active.id == "act2_salt_for_flour" and option_id == "gear_alt" else option_id)
 		var gold_delta: int = state.gold - original_gold
 		var summary := title
 		if option.has("road_favor"):
