@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-08: enable owner-aware cached Armory preparation captions after native A/B and idle stability evidence; no art, combat rules or live HUD lane changes. Next Mill. [Evidence](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
+
 - 2026-12-10 — QC-08 Armory: verified eight native A/B frames and archived result in [active checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md). Opt-in exact-input cache candidate and stability probe on QA branch; no production runtime, art, combat rules, release or owner-approval change.
 
 **ACTIVE CONTINUATION — Reference Gap Closure 7.0 (owner priority, 2026-12-10):** Read [the current checkpoint](qa/REFERENCE_GAP_CLOSURE_HANDOFF.md) and [21-criterion ledger](qa/REFERENCE_GAP_CLOSURE_7_0.md) before following any historical next-step notes. Q08 packaging/publication is explicitly paused. Do not restart the 412-reference research or the completed Q01–Q07 scoped checks. Next: inspect Armory candidate fdb60faf95561b152ac5780f7066675ba075d38d and native run 48542354652; update checkpoint after each logical step.

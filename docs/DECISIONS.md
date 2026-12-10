@@ -1,5 +1,8 @@
 # Misdeal — active decision register
 
+
+**Owner delivery priority (2026-12-10):** Prefer bounded, verified player-visible changes in main over prolonged experiment-only cycles. Preserve approved art and fundamental design; use focused checks and retain rollback. QC-08 Armory preparation B is a scoped presentation correction; no global caption rollout or final visual acceptance. Q08 release remains deferred. [Active checkpoint](qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
+
 **Owner decision — quality before packaging (2026-12-10):** Q08 is on hold until explicitly resumed. Continue Reference Gap Closure 7.0 against the existing 21 criteria and evidence, without restarting 412-reference research or claiming scoped tests equal artistic acceptance. [Active checkpoint](qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
 
 **Q02 — checkpoint and navigation recovery invariant (2026-12-10):** Require a successful pre-choice checkpoint before destructive new Table selection; after an outcome is computed, retry persistence only, never replay payment/reward, RNG or completion. A failed scene load retains source and retries the logical destination, preserving canonical route resolution. Reuse existing SystemDialog materials. Explicit load/exit may discard unsaved changes. No new save schema, no general cross-file atomicity promise. [Q02 scope and evidence](QUALITY_CAMPAIGN_Q02.md).

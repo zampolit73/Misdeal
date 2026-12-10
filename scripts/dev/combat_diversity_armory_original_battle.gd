@@ -143,3 +143,100 @@ func _caption_obstacles() -> Array[Rect2]:
 
 func _join_enemy_caption(unit: BattleUnit) -> bool:
 	return original_art_ready and unit.team == 1 and unit.qa_contact_frames != null and not combat_live and not battle_finished
+
+
+# Reference Gap Closure: preparation-only owner-aware joined caption.
+# Enabled for the registered Armory presentation after paired native evidence.
+# Reversible per instance for A/B review; never changes live combat lanes.
+var qa_caption_owner_aware := true
+var _gap_caption_owner: BattleUnit
+# One exact-input result per actor; no stale occupancy or approximate geometry.
+var _gap_caption_cache: Dictionary = {}
+var qa_caption_cache_hits := 0
+var qa_caption_cache_misses := 0
+
+func _joined_enemy_readout(unit: BattleUnit, occupied: Array[Rect2]) -> Rect2:
+	if not qa_caption_owner_aware or not _join_enemy_caption(unit):
+		return super._joined_enemy_readout(unit, occupied)
+	_gap_caption_owner = unit
+	var result := super._joined_enemy_readout(unit, occupied)
+	_gap_caption_owner = null
+	return result
+
+func _gap_actor_ink(actor: BattleUnit) -> Rect2:
+	var sprite := actor.art_sprite
+	if not sprite.is_visible_in_tree() or sprite.texture == null:
+		return Rect2()
+	var painted := _idle_envelope(actor)
+	if sprite.flip_h:
+		painted.position.x = sprite.texture.get_size().x - painted.end.x
+	if sprite.flip_v:
+		painted.position.y = sprite.texture.get_size().y - painted.end.y
+	painted.position += sprite.get_rect().position
+	return sprite.global_transform * painted
+
+func _gap_rect_distance(a: Rect2, b: Rect2) -> float:
+	var dx := maxf(0.0, maxf(a.position.x - b.end.x, b.position.x - a.end.x))
+	var dy := maxf(0.0, maxf(a.position.y - b.end.y, b.position.y - a.end.y))
+	return Vector2(dx, dy).length()
+
+func _gap_caption_score(block: Rect2, hp_offset: Vector2, hp_size: Vector2, own: Rect2, others: Array[Rect2], anchor: Vector2) -> Vector2:
+	var hp := Rect2(block.position + hp_offset, hp_size)
+	var own_gap := _gap_rect_distance(hp, own)
+	var nearest := INF
+	for other in others:
+		nearest = minf(nearest, _gap_rect_distance(hp, other))
+	return Vector2(maxf(0.0, own_gap - nearest + 5.0), block.position.distance_squared_to(anchor))
+
+func _readout_rect(anchor: Vector2, extent: Vector2, occupied: Array[Rect2], prefer_up: bool) -> Rect2:
+	if not is_instance_valid(_gap_caption_owner):
+		return super._readout_rect(anchor, extent, occupied, prefer_up)
+	var owner := _gap_caption_owner
+	var own := _gap_actor_ink(owner)
+	if not own.has_area():
+		return super._readout_rect(anchor, extent, occupied, prefer_up)
+	var others: Array[Rect2] = []
+	for actor: BattleUnit in units:
+		if actor != owner and is_instance_valid(actor) and actor.alive:
+			var ink := _gap_actor_ink(actor)
+			if ink.has_area():
+				others.append(ink)
+	var hp_size := owner.health_bar.size
+	var name_size := _name_readout_extent(owner.name_label)
+	var bar_local := Rect2(Vector2(-hp_size.x * 0.5 - 15.0, -5.0), hp_size + Vector2(15.0, 10.0))
+	var name_local := Rect2(Vector2(-name_size.x * 0.5, -name_size.y - 2.0), name_size)
+	var hp_offset := Vector2(-hp_size.x * 0.5, 0.0) - bar_local.merge(name_local).position
+	var owner_id := owner.get_instance_id()
+	var inputs := [anchor, extent, prefer_up, own, others, hp_offset, hp_size, occupied.duplicate()]
+	var cached: Dictionary = _gap_caption_cache.get(owner_id, {})
+	if not cached.is_empty() and cached["inputs"] == inputs:
+		qa_caption_cache_hits += 1
+		return cached["rect"]
+	qa_caption_cache_misses += 1
+	var baseline := super._readout_rect(anchor, extent, occupied, prefer_up)
+	var area := Rect2(8.0, 145.0, 1264.0, 411.0)
+	anchor.x = clampf(anchor.x, area.position.x, area.end.x - extent.x)
+	anchor.y = clampf(anchor.y, area.position.y, area.end.y - extent.y)
+	var best := baseline
+	var score := _gap_caption_score(best, hp_offset, hp_size, own, others, anchor) if _float_lane_clear(best, area, occupied) else Vector2(INF, INF)
+	if score.x <= 0.0:
+		_gap_caption_cache[owner_id] = {"inputs":inputs,"rect":baseline}
+		return baseline
+	var candidates: Array[Vector2] = []
+	for lane in range(14):
+		for sign_y in [-1.0, 1.0]:
+			for x in range(-225, 226, 25):
+				candidates.append(anchor + Vector2(x, sign_y * lane * (extent.y + 5.0)))
+	for y in [own.position.y - extent.y - 4.0, own.position.y, own.get_center().y - extent.y * 0.5, own.end.y - extent.y, own.end.y + 4.0]:
+		candidates.append(Vector2(own.position.x - extent.x - 4.0, y))
+		candidates.append(Vector2(own.end.x + 4.0, y))
+	for pos in candidates:
+		var candidate := Rect2(pos, extent)
+		if not _float_lane_clear(candidate, area, occupied):
+			continue
+		var next_score := _gap_caption_score(candidate, hp_offset, hp_size, own, others, anchor)
+		if next_score.x < score.x or (is_equal_approx(next_score.x, score.x) and next_score.y < score.y):
+			score = next_score
+			best = candidate
+	_gap_caption_cache[owner_id] = {"inputs":inputs,"rect":best}
+	return best
