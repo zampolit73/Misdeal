@@ -4,6 +4,7 @@ extends SceneTree
 const ROUTES := {
 	"mill_water":"road_battle:act2_mill_channel",
 	"water_gate":"road_battle:act2_water_gate",
+	"night_collectors":"road_battle:act2_night_collectors",
 	"last_bell_jack":"card:last_bell",
 	"two_uniforms":"road_battle:act2_two_uniforms",
 	"bone_warden":"card:bone_warden",
@@ -306,6 +307,8 @@ func _run() -> void:
 			expected_shader = "res://shaders/water_gate_living.gdshader"
 		elif route == "scout_solo":
 			expected_shader = "res://shaders/watchtower_rain_living.gdshader"
+		elif route == "night_collectors":
+			expected_shader = "res://shaders/night_collectors_living.gdshader"
 		if material == null or material.shader.resource_path != expected_shader:
 			_fail("Expected production arena animation not active")
 			return
