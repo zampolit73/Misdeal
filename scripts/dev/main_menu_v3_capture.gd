@@ -1,0 +1,91 @@
+extends SceneTree
+const PREVIEW := preload("res://scenes/dev/main_menu_v3_preview.tscn")
+const SAVE := preload("res://scripts/core/run_save_service.gd")
+const MEMORY := preload("res://scripts/memory/memory_profile.gd")
+const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
+const NAMES := ["ContinueButton", "StartButton", "WizardArchiveButton", "ExitButton"]
+var checks := 0
+var failed := 0
+var frames := 0
+var destination := ""
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+func _check(ok: bool, message: String) -> bool:
+	checks += 1
+	if not ok:
+		failed += 1
+		push_error("MENU_V3: " + message)
+	return ok
+
+func _capture(file: String) -> void:
+	await create_timer(0.5).timeout
+	await RenderingServer.frame_post_draw
+	var img := root.get_texture().get_image()
+	if _check(img != null and img.get_size() == Vector2i(1280, 720), file + " framebuffer"):
+		if _check(img.save_png(destination.path_join(file + ".png")) == OK, file + " saved"):
+			frames += 1
+
+func _run() -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.size() != 1 or not args[0].is_absolute_path() or DisplayServer.get_name() == "headless":
+		quit(2)
+		return
+	destination = args[0]
+	DirAccess.make_dir_recursive_absolute(destination)
+	root.size = Vector2i(1280, 720)
+	var ordinary_paths := ["user://current_run.json", "user://memory_glass.json", "user://wizard_archive.json"]
+	var original := {}
+	for path in ordinary_paths:
+		original[path] = FileAccess.get_file_as_bytes(path) if FileAccess.file_exists(path) else null
+	for mode in ["empty", "valid", "corrupt"]:
+		var menu := PREVIEW.instantiate()
+		menu.preview_mode = mode
+		root.add_child(menu)
+		await process_frame
+		if not _check(menu.fixture_ready, "isolated profile " + mode):
+			quit(1)
+			return
+		var resume := menu.get_node("ContinueButton") as Button
+		var start := menu.get_node("StartButton") as Button
+		_check(SAVE.shared.path == menu.fixture_path and SAVE.shared.path.begins_with("user://qa_menu_v3_"), "separate save")
+		_check(MEMORY.shared.path.is_empty() and ARCHIVE.shared.path.is_empty(), "no real memory/archive")
+		_check(resume.disabled == (mode != "valid"), "Continue eligibility")
+		_check(root.gui_get_focus_owner() == (resume if mode == "valid" else start), "initial keyboard focus")
+		var rects: Array[Rect2] = []
+		for node_name in NAMES:
+			var button := menu.get_node(node_name) as Button
+			var card_rect := button.get_global_rect()
+			_check(card_rect.size == Vector2(200, 228) and Rect2(0,0,1280,720).encloses(card_rect), node_name + " actual bounds")
+			_check(button.get_node_or_null("UnifiedCardFrame") != null and button.get_node_or_null("MenuCardIllustration") != null, node_name + " separate face/art")
+			for rect in rects:
+				_check(not rect.intersects(card_rect), node_name + " no overlapping hitbox")
+			rects.append(card_rect)
+		_check(start.get_node(start.focus_neighbor_right) == menu.get_node("WizardArchiveButton"), "horizontal focus next")
+		_check(start.get_node(start.focus_neighbor_left) == (resume if mode == "valid" else menu.get_node("ExitButton")), "horizontal focus skips disabled")
+		await _capture(mode)
+		if mode == "valid":
+			var original_bytes := FileAccess.get_file_as_bytes(menu.fixture_path)
+			start.grab_focus()
+			start.pressed.emit()
+			await process_frame
+			var dialog := menu.get_node_or_null("SystemDialog") as Control
+			if _check(is_instance_valid(dialog), "actual new game confirmation"):
+				_check(root.gui_get_focus_owner() == dialog.get_node("Panel/CancelButton"), "safe Cancel default")
+				_check(dialog.z_index > start.z_index, "modal above cards")
+				await _capture("valid_confirmation")
+				dialog.get_node("Panel/CancelButton").pressed.emit()
+				await process_frame
+				_check(root.gui_get_focus_owner() == start, "cancel restores originating card focus")
+				_check(FileAccess.get_file_as_bytes(menu.fixture_path) == original_bytes, "cancel preserves checkpoint bytes")
+		var path: String = menu.fixture_path
+		menu.free()
+		await process_frame
+		for suffix in ["", ".bak", ".tmp"]:
+			if FileAccess.file_exists(path + suffix):
+				DirAccess.remove_absolute(path + suffix)
+	for path in ordinary_paths:
+		_check((FileAccess.get_file_as_bytes(path) if FileAccess.file_exists(path) else null) == original[path], "untouched ordinary profile")
+	print("MENU_V3_RESULT %d/%d checks, %d/4 frames, %d failures" % [checks-failed, checks, frames, failed])
+	quit(0 if failed == 0 and frames == 4 else 1)
