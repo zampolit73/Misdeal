@@ -91,6 +91,8 @@ func _mount_card(button: Button, index: int) -> void:
 	# card labels, with no duplicate painted text or overlapping click target.
 	for style in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color", "font_hover_pressed_color"]:
 		button.add_theme_color_override(style, Color.TRANSPARENT)
+	# Native text remains accessible, but must not inflate the card minimum.
+	button.add_theme_font_size_override("font_size", 1)
 	button.position = Vector2(168 + index * 248, 405)
 	button.size = CARD_SIZE
 	var frame := CARD_SKIN.mount(button, Rect2(Vector2.ZERO, CARD_SIZE), 0.60)
