@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-08: stage actual HP-loss combat captions; focused unit gate pending; QC-17 both native arena runs identified. Final bounded queue, no production change. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
+
 - 2026-12-10 — QC-17: stage local Mill Channel waterfall/reflections on exact approved source; Burning Hay and Mill native A/B pending, no production runtime change. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
 
 - 2026-12-10 — QC-15: enable verified canonical relic names and descriptions in dossier; QC-17 stage local Burning Hay flame/smoke motion candidate. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
