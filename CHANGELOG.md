@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-17: stage synchronized Night Collectors windows, barn and wet-ground reflections in isolated QA. No main runtime change.
+
 - 2026-12-10 — QC-17: promote verified Watchtower moving rain; independently verify Hay and Water Gate production evidence.
 
 - 2026-12-10 — QC-17: promote verified Water Gate current, production gates green for Water Gate/Mill/Hay; stage Watchtower rain A/B in isolation.
