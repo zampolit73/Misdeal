@@ -108,7 +108,18 @@ func _new_screen(next: String) -> void:
 	add_child(screen)
 	screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
+# Explicit isolated fixtures for player review, not a natural draw or campaign.
+const REVIEW_CASES := [
+	{"id": "act2_salt_for_flour", "title": "Рынок · реликвии", "fact": ""},
+	{"id": "act2_salt_for_flour", "title": "Рынок · мельница восстановлена", "fact": "mill_repaired"},
+	{"id": "act2_sealed_granary", "title": "Амбар · расстановка", "fact": ""},
+	{"id": "act2_signal_horn", "title": "Рог · обычный дозор", "fact": ""},
+	{"id": "act2_signal_horn", "title": "Рог · дозор с вышки сорван", "fact": "quiet_road"},
+]
+var review_case_index := -1
+
 func _show_start() -> void:
+	review_case_index = -1
 	_new_screen("setup")
 	_mount_table()
 	var panel := _panel(Rect2(250, 230, 780, 418))
@@ -142,10 +153,28 @@ func _show_start() -> void:
 	favors.button_pressed = false
 	panel.add_child(favors)
 	_button(panel, "НАЧАТЬ ЗАБЕГ", Rect2(200, 276, 380, 57), func(): start_review(party.selected + 1, randi(), favors.button_pressed, state.HERO_ROLES[protagonist.selected]))
+	var review := OptionButton.new()
+	review.name = "ReviewCase"
+	for item in REVIEW_CASES:
+		review.add_item(item.title)
+	panel.add_child(review)
+	RESULT_STYLE._style_action(review, Rect2(24, 350, 440, 43), false, 16, true)
+	review.tooltip_text = "Одна контрольная карта, не обычный забег. Факты в названии заданы для проверки. Переключатель эксперимента действует и здесь."
+	var open := _button(panel, "ПРОВЕРИТЬ КАРТУ", Rect2(474, 350, 282, 43), func(): start_review(party.selected + 1, 713, favors.button_pressed, state.HERO_ROLES[protagonist.selected], review.selected), false)
+	open.name = "ReviewCaseOpen"
+	open.tooltip_text = review.tooltip_text
 
-func start_review(count: int, route_seed: int, favors: bool = false, protagonist: String = "knight") -> bool:
-	if campaign_live or not _safe() or phase != "setup" or not campaign_source.is_empty() or count < 1 or count > 3:
+func start_review(count: int, route_seed: int, favors: bool = false, protagonist: String = "knight", review_index: int = -1) -> bool:
+	if campaign_live or not _safe() or phase != "setup" or not campaign_source.is_empty() or count < 1 or count > 3 or review_index < -1 or review_index >= REVIEW_CASES.size():
 		return false
+	var fixture: Dictionary = {}
+	if review_index >= 0:
+		for card in RUN.CATALOG.data:
+			if card.id == REVIEW_CASES[review_index].id:
+				fixture = card
+				break
+		if fixture.is_empty():
+			return false
 	state.reset_run()
 	if not state.choose_protagonist(protagonist):
 		return false
@@ -160,7 +189,17 @@ func start_review(count: int, route_seed: int, favors: bool = false, protagonist
 	route.market_build_choices_enabled = favors
 	active_seed = route_seed
 	last_message = ""
-	_show_offers()
+	review_case_index = review_index
+	if review_index >= 0:
+		var fact: String = REVIEW_CASES[review_index].fact
+		if not fact.is_empty():
+			route.facts[fact] = true
+		route.offered.append(fixture)
+		if not route.choose(fixture.id):
+			return false
+		_show_card()
+	else:
+		_show_offers()
 	return true
 
 ## F6 stays in-memory; production commits the new road to the campaign slot.
@@ -349,6 +388,9 @@ func _rejected_count() -> int:
 	return maxi(0, RUN.CATALOG.data.size() - route.remaining.size() - route.history.size() - active_count)
 
 func _show_offers() -> void:
+	if not campaign_live and review_case_index >= 0 and not route.history.is_empty():
+		_show_review_result(last_message)
+		return
 	_new_screen("offer")
 	var offers := route.deal()
 	var slot := route.history.size() + 1
@@ -985,7 +1027,20 @@ func choose_ending(choice: String) -> bool:
 	_show_end(true, copy[choice])
 	return true
 
+func _show_review_result(message: String) -> void:
+	_new_screen("done")
+	_mount_table()
+	var panel := _panel(Rect2(220, 220, 840, 420))
+	_label(panel, "КОНТРОЛЬНАЯ КАРТА ЗАВЕРШЕНА", Rect2(30, 18, 780, 67), 30)
+	_label(panel, REVIEW_CASES[review_case_index].title, Rect2(40, 92, 760, 44), 20)
+	_label(panel, message, Rect2(40, 142, 760, 74), 20)
+	_label(panel, _status(), Rect2(40, 224, 760, 52), 16)
+	_button(panel, "К ВЫБОРУ ПРОВЕРКИ", Rect2(220, 316, 400, 54), _show_start)
+
 func _show_end(victory: bool, message: String) -> void:
+	if not campaign_live and review_case_index >= 0:
+		_show_review_result(message)
+		return
 	_new_screen("done")
 	_mount_table()
 	var panel := _panel(Rect2(220, 220, 840, 420))
