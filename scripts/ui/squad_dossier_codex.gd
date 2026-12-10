@@ -197,6 +197,7 @@ static func apply(scene: Control) -> bool:
 			connector.color = LINE
 		var slot := frame.get_node("RelicSlot%d" % (i + 1)) as Panel
 		_place(slot, cx - 50, 407, 100, 77)
+		slot.mouse_filter = Control.MOUSE_FILTER_PASS
 		slot.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 		for child in slot.get_children():
 			if "Filigree" in str(child.name):
@@ -206,7 +207,9 @@ static func apply(scene: Control) -> bool:
 		var symbol := slot.get_node("Symbol") as Label
 		_label(symbol, 25, GOLD, HORIZONTAL_ALIGNMENT_CENTER)
 		_place(symbol, 15, 0, 70, 70)
-		_new_label(frame, "CodexRelicState%d" % (i + 1), "", cx - 68, 479, 136, 21, 15)
+		var relic_caption := _new_label(frame, "CodexRelicState%d" % (i + 1), "", cx - 68, 479, 136, 21, 15)
+		relic_caption.clip_text = true
+		relic_caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_place(frame.get_node("BuildList"), 685, 304, 471, 56)
 	_place(frame.get_node("RelicsList"), 685, 502, 471, 58)
 	for path in ["BuildList", "RelicsList"]:
@@ -290,7 +293,19 @@ static func refresh(scene: Control, role: String, available: bool) -> void:
 		symbol.visible = not picture.visible
 		symbol.text = "◆" if i < artifacts.size() else "—"
 		var state := frame.get_node("CodexRelicState%d" % (i + 1)) as Label
-		state.text = ("Реликвия" if i < artifacts.size() else "Пусто") if available else "Недоступно"
+		var occupied := i < artifacts.size()
+		state.text = str(artifacts[i].title) if occupied else ("Пусто" if available else "Недоступно")
+		state.add_theme_color_override("font_color", GOLD if occupied else MUTED)
+		state.add_theme_font_size_override("font_size", 15)
+		if occupied:
+			var font := state.get_theme_font("font")
+			for points in range(15, 10, -1):
+				state.add_theme_font_size_override("font_size", points)
+				if font.get_string_size(state.text, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x <= state.size.x - 2.0:
+					break
+			slot.tooltip_text = str(artifacts[i].title) + "\n" + str(artifacts[i].description)
+		else:
+			slot.tooltip_text = "Нет реликвии" if available else "Недоступно"
 	for path in ["BuildList", "RelicsList"]:
 		var list := frame.get_node(path) as RichTextLabel
 		list.text = list.text.replace("#756b68", "#bca78c").replace("#bcae9e", "#dfc6a6")
