@@ -139,8 +139,9 @@ func resolve_event(state: Node, option_id: String) -> String:
 	for option in options(state):
 		if option.id != option_id or not option.enabled:
 			continue
-		var title: String = option.label
+		var title: String = option.get("result_copy", option.label)
 		var original_gold: int = state.gold
+		var original_debt := debt
 		var healed := 0.0
 		match active.id:
 			GART_BREAD.ID:
@@ -159,7 +160,6 @@ func resolve_event(state: Node, option_id: String) -> String:
 				match result.outcome:
 					RIVER.PROOF:
 						facts["grain_proof"] = true
-						title = "Печати сверены. Получена копия ведомости."
 					RIVER.WAGONS:
 						facts["transport"] = true
 					"infirmary_supplied":
@@ -183,6 +183,12 @@ func resolve_event(state: Node, option_id: String) -> String:
 			summary += " · %+d золота" % gold_delta
 		if healed > 0.0:
 			summary += " · +%s HP отряду" % String.num(healed, 1)
+		if debt > original_debt:
+			summary += " · долг +%d" % (debt - original_debt)
+		if option.has("relic"):
+			var relic := state.get_artifact(option.relic) as ArtifactData
+			if relic != null:
+				summary += " · " + relic.title
 		_complete(summary)
 		return summary
 	return ""

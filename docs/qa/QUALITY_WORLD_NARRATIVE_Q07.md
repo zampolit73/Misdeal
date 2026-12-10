@@ -1,5 +1,7 @@
 # Q07 — World & Narrative Polish
 
+**Q07d native evidence / promotion (2026-12-10):** [48535967816](https://github.com/zampolit73/Misdeal/actions/runs/48535967816) SUCCESS on `ca88531e21f34fd66565ab3bd1f2c4591cde1c61`: 229/229 bounded checks, 4 actual 1280×720 frames reviewed (cart locked/unlocked, wager result +6 gold/debt +9, linked ending), artifact 16400149781 SHA256 `1645ba7735b085f14a8e61e6ce181d01c2a5ccb4f4f6002b5d37596a80bb3756`, ZIP CRC and all six evidence hashes independently verified. Promote exactly tested catalogue blob `2a76b1d5ac2659e5cc6b03316a85831201334c81` and run model blob `63f22f9e46958863a7f2f65a11eb33646f39e4c9`; both main preimages equal branch fork 7733393. 29/63 choice result descriptions, 45 cards retained, no game-rule/art/schema change. Controlled boss, not natural full run. Existing full selected regression remains 492/492 at 0982b32; current main regression pending. Q07e bounded atmosphere review still open; preserve accepted art and 72 historical Travel routes. Next Q08 current internal package and rights evidence; strict release remains NO GO (10 errors), no public distribution or export preset yet. No inferred owner acceptance.
+
 2026-12-10. Preparation while Q06d is still pending; base 4d6c35d.
 
 ## Q07a: specific battle consequences (candidate)
