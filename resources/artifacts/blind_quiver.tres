@@ -6,7 +6,7 @@
 script = ExtResource("1_artifact")
 artifact_id = "blind_quiver"
 title = "СЛЕПОЙ КОЛЧАН"
-description = "Следопыт атакует на 22% быстрее, но старается держаться ещё дальше от врага."
+description = "Интервал атак Следопыта сокращается на 22%. Он держится дальше от врага."
 target_role = "ranger"
 attack_interval_multiplier = 0.78
 minimum_range_bonus = 55.0

@@ -454,8 +454,8 @@ func _setup_normal_loot() -> void:
 	summary_label.text = "Развитие приходит редко. Золото — чаще."
 	hint_label.text = "Золото тратится на событиях и в лавках."
 	if multiplier > 1:
-		title_label.text = "ДОЛГ ПОГАШЕН"
-		summary_label.text = "Волшебник удваивает обычную добычу. На этот раз он держит слово."
+		title_label.text = "ДВОЙНАЯ ДОБЫЧА"
+		summary_label.text = "Волшебник удваивает добычу. Заберите её, чтобы погасить долг."
 
 	option_ids[0] = "blood_coin"
 	var loot_art_key := "gold_windfall" if multiplier > 1 else "blood_coin"
