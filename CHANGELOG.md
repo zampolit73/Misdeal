@@ -1,5 +1,8 @@
 # Misdeal — changelog
 
+## 2026-12-10 — Direct Southern Road review
+- F6 setup now offers five isolated control situations, with existing party and experiment controls and return to setup; 73/73 scoped checks. Ordinary campaign unchanged.
+
 ## 2026-12-10 — Road intercept consequence
 - Optional F6 prior watchtower success extends Signal Horn intercept by two seconds; 27/27 scoped checks, unchanged ordinary campaign.
 
