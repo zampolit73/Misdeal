@@ -75,3 +75,8 @@ godot --headless --path . -s addons/gut/gut_cmdln.gd -gconfig= -gtest=res://test
 ```
 
 Smart QA запускает маршрутный smoke и прежний native capture (PNG) в Visual/Release. Headless подтверждает запуск/состояние/переходы, но не визуальное совпадение или звук. Старые снимки хаба: [Travel](qa/qa_hub/travel.jpg), [превью](qa/qa_hub/in_preview.jpg), [поиск](qa/qa_hub/search.jpg); они относятся к предыдущему UI.
+
+
+## QC-17 — quick review of the two affected arena animations
+
+F6 on `scenes/dev/qa_hub.tscn` → **Акт II / БОЙ** → search `act2_mill_channel` (Мельничный рукав · расстановка) or `act2_burning_hay` (Подожжённое сено · расстановка). Use the battle route, not the card/Travel route. Watch at normal speed in preparation and live battle, without zooming/cropping; animation freezes at battle result. F9 repeats, F10 returns. V1 is the current main runtime; V2 is a separate unpromoted candidate, not available in ordinary main yet. This is a quick isolated review; it does not alter the real campaign save.
