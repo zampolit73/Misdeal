@@ -1,0 +1,56 @@
+name: Q05 native menu baseline
+on:
+  push:
+    branches: [qa/quality-q05-menu]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: q05-menu-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and capture actual menu
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/q05-menu"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          export XDG_DATA_HOME=$(mktemp -d)
+          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"
+          timeout 100s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
+            env LIBGL_ALWAYS_SOFTWARE=1 "$godot" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy \
+            --script res://scripts/dev/q05_native_menu_capture.gd -- "$dest" 2>&1 | tee "$dest/capture.log"
+          grep -Fq Q05_MENU_CAPTURE_PASS "$dest/capture.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|Q05_MENU_FAIL' "$dest/capture.log"
+          python3 - "$dest" <<'PY'
+          import json, pathlib, struct, sys
+          root = pathlib.Path(sys.argv[1])
+          report = json.loads((root/"observations.json").read_text())
+          assert not report["failures"]
+          assert [x["state"] for x in report["observations"]] == ["empty","resume_ranger","corrupt"]
+          assert {p.stem for p in root.glob("*.png")} == {"empty","resume_ranger","corrupt","resume_new_game_confirm"}
+          for p in root.glob("*.png"):
+              with p.open("rb") as f:
+                  header = f.read(24)
+              assert header[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II",header[16:24]) == (1280,720)
+          assert not (root/"qa_menu_fixture.json").exists()
+          print("Q05_NATIVE_MENU_VERIFIED", json.dumps(report, ensure_ascii=False))
+          PY
+          (cd "$dest" && sha256sum *.png observations.json revision.txt > evidence.sha256)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q05-menu-native
+          path: |
+            ${{ runner.temp }}/q05-menu/
+            !${{ runner.temp }}/q05-menu/qa_menu_fixture.json
+          retention-days: 14
