@@ -118,35 +118,46 @@ func _show_start() -> void:
 		return
 	_label(panel, "Двенадцать выборов на дороге. Гарт ждёт у городских ворот.", Rect2(34, 84, 712, 57), 19)
 	var party := OptionButton.new()
-	party.position = Vector2(200, 169)
-	party.size = Vector2(380, 50)
-	for pick in ["Рыцарь", "Рыцарь + Следопыт", "Рыцарь + Следопыт + Маг"]:
+	party.position = Vector2(394, 169)
+	party.size = Vector2(186, 50)
+	for pick in ["Один герой", "Два героя", "Три героя"]:
 		party.add_item(pick)
 	party.select(2)
 	panel.add_child(party)
-	RESULT_STYLE._style_action(party, Rect2(200, 169, 380, 50), false, 18, true)
+	RESULT_STYLE._style_action(party, Rect2(394, 169, 186, 50), false, 17, true)
+	var protagonist := OptionButton.new()
+	protagonist.name = "ReviewProtagonist"
+	for title in ["Рыцарь", "Следопыт", "Маг"]:
+		protagonist.add_item(title)
+	panel.add_child(protagonist)
+	protagonist.position = Vector2(200, 169)
+	protagonist.size = Vector2(186, 50)
+	RESULT_STYLE._style_action(protagonist, Rect2(200, 169, 186, 50), false, 17, true)
 	# Explicit F6-only opt-in. Production entry and Continue are unchanged.
 	var favors := CheckButton.new()
 	favors.name = "RoadFavorsPreview"
-	favors.text = "Последствия решений · эксперимент"
+	favors.text = "Решения и развитие · эксперимент"
 	favors.position = Vector2(170, 226)
 	favors.size = Vector2(440, 36)
 	favors.button_pressed = false
 	panel.add_child(favors)
-	_button(panel, "НАЧАТЬ ЗАБЕГ", Rect2(200, 276, 380, 57), func(): start_review(party.selected + 1, randi(), favors.button_pressed))
+	_button(panel, "НАЧАТЬ ЗАБЕГ", Rect2(200, 276, 380, 57), func(): start_review(party.selected + 1, randi(), favors.button_pressed, state.HERO_ROLES[protagonist.selected]))
 
-func start_review(count: int, route_seed: int, favors: bool = false) -> bool:
+func start_review(count: int, route_seed: int, favors: bool = false, protagonist: String = "knight") -> bool:
 	if campaign_live or not _safe() or phase != "setup" or not campaign_source.is_empty() or count < 1 or count > 3:
 		return false
 	state.reset_run()
-	if not state.choose_protagonist("knight"):
+	if not state.choose_protagonist(protagonist):
 		return false
-	for index in range(1, count):
-		if not state.recruit_companion(state.HERO_ROLES[index], "Состав пробного забега Южной дороги"):
+	for role: String in state.HERO_ROLES:
+		if state.get_party_size() >= count:
+			break
+		if role != protagonist and not state.recruit_companion(role, "Состав пробного забега Южной дороги"):
 			return false
 	state.gold = 40
 	route.setup(route_seed)
 	route.road_favors_enabled = favors
+	route.market_build_choices_enabled = favors
 	active_seed = route_seed
 	last_message = ""
 	_show_offers()

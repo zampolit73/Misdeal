@@ -1,5 +1,9 @@
 # Misdeal — changelog
 
+## 2026-12-10 — Optional Act II build variety
+- F6 protagonist/party size selection and opt-in protective market alternatives; no ordinary campaign change.
+- Corrected candidate 06a6df0: 5/5 targeted Godot tests, 95 assertions; native UI verification pending.
+
 ## 2026-12-10 — Informed relic purchases and optional road consequences
 - Merchant displays real remaining-stock maximum key savings and owned-relic interactions; 32/32 focused tests passed.
 - Act II optional F6 experiment links three earlier choices to modest later discounts; 2/2 resolver tests passed, F6 toggle itself not separately validated. Normal campaign unchanged.
