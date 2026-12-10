@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-16: launch focused D404 and native hero-stop paired gate 48607622881; no main hero changes. Captains Yard production gate 48607482294 running.
+
 - 2026-12-10 — QC-17: verify Night Collectors LIVE; recover Captains Yard actual A/B evidence, enable exact scoped cloth shader and require ffprobe preflight. Original A/B CI red (tool missing); LIVE pending.
 
 - 2026-12-10 — QC-16: isolated opt-in C3 hero stop presentation candidate 5415c41, focused test/recorder staged; runtime not run, main gameplay unchanged.
