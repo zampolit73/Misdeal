@@ -78,6 +78,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: q04-armor-audio-source-fallback-${{ matrix.arena }}-${{ matrix.policy }}
-          path: ${{ runner.temp }}/q04-armor-audio/native.avi
+          path: ${{ runner.temp }}/q04-armor-audio/**/native.avi
           if-no-files-found: ignore
           retention-days: 7
