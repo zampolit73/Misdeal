@@ -514,6 +514,9 @@ func choose_card(id: String) -> bool:
 	_show_card()
 	return true
 
+func _granary_formation_preview() -> bool:
+	return not campaign_live and route.market_build_choices_enabled and route.active.get("id", "") == "act2_sealed_granary"
+
 func _show_card() -> void:
 	_new_screen("card")
 	_mount_table()
@@ -554,10 +557,12 @@ func _show_card() -> void:
 		if data.id == RUN.BOSS_ID:
 			_label(panel, "Широкий удар топора задевает бойцов рядом с целью. При 50% здоровья Гарт впадает в ярость.", Rect2(542, 151, 470, 100), 18)
 		formation = null
-		if data.fight.get("alternate", false):
+		var granary_preview := _granary_formation_preview()
+		if data.fight.get("alternate", false) or granary_preview:
 			formation = OptionButton.new()
-			formation.add_item("Прямая позиция")
-			formation.add_item("Боковой подход")
+			formation.name = "EnemyFormation"
+			formation.add_item("Лекарь за щитом" if granary_preview else "Прямая позиция")
+			formation.add_item("Лекарь на ближнем фланге" if granary_preview else "Боковой подход")
 			if campaign_live: formation.select(campaign_formation)
 			panel.add_child(formation)
 			formation.position = Vector2(542, 173)
@@ -746,6 +751,7 @@ func _open_battle() -> void:
 		battle.set_script(DECK_BATTLE)
 		battle.set("road_card", route.active)
 		battle.set("road_facts", route.facts)
+		battle.set("granary_formation_preview", _granary_formation_preview())
 	battle.set("isolated_encounter_review", true)
 	battle.set("combat_readability_preview", not campaign_live and id == RUN.BOSS_ID)
 	battle.set("isolated_review_action_label", "ДАЛЬШЕ")
