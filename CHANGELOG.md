@@ -1,5 +1,8 @@
 # Misdeal — changelog
 
+## 2026-12-10 — QC-19 armor contact recovery
+- Recover closely spaced Knight armor contacts with a 50ms recipient-specific minimum; no change to combat or other cue dispositions in the native pair. Hound vocal retained. Subjective audio review remains open.
+
 ## 2026-12-10 — QC-19 dedicated hound attack
 - Use exact licensed recorded dog growl for Kennels Hound attack only, preserving mechanical role and other cues. DEV 0 errors and 10/10 focused GUT; normal-speed subjective listening remains open.
 

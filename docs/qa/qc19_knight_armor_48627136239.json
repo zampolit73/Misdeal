@@ -1,0 +1,30 @@
+{
+  "candidate": "d193953fb3b9be79f5ef1383805b8fcbfc3b734e",
+  "run": 48627136239,
+  "artifact": 16446930362,
+  "artifact_digest_reported": "sha256:1c7e97ad9e72c0f2c2e3b24367a1c44233507ea4ca69833df455a3a893551faf",
+  "gut": {
+    "passed": 4,
+    "total": 4
+  },
+  "non_mixer_rows": 649,
+  "matching_cue_requests": 58,
+  "changed_dispositions": [
+    {
+      "tick": 423,
+      "event": "hit_armor",
+      "role": "knight",
+      "from": "throttled",
+      "to": "played"
+    }
+  ],
+  "pcm": {
+    "frames": 453600,
+    "A_peak_dbfs": -15.854675349424463,
+    "B_peak_dbfs": -16.54416277964012,
+    "A_sha256": "7fa88a4d65e9792ece0e6e5606b0ac665518e9da02476a21fb14f8cec99fda5d",
+    "B_sha256": "11fc1ab51e6655de3108992c03c1e93c44f1e04189d95ee1532b87a73d772ea6",
+    "clipped_samples": 0
+  },
+  "evidence_scope": "GitHub runner logs and reported artifact metadata; archive not independently downloaded this turn. Same-revision fixed 60Hz native pair; not wall-clock playback or subjective listening. Cue voice assignments may differ."
+}

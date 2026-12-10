@@ -117,6 +117,14 @@ static func _hound_vocal_family(family: String, profile: String) -> String:
 	return family
 
 
+# Preserve the shared family clock; only the Knight recipient may play
+# another armor contact after 50ms. Other recipients keep their original limit.
+static func _cue_minimum_ms(family: String, role: String) -> int:
+	if family == "hit_armor" and role == "knight":
+		return 50
+	return int(CUES[family][1])
+
+
 func play_event(event_name: String, role: String = "", profile: String = "") -> void:
 	var family := _get_attack_stream_key(role) if event_name == "attack" else event_name
 	family = _hound_vocal_family(family, profile)
@@ -129,7 +137,7 @@ func play_event(event_name: String, role: String = "", profile: String = "") -> 
 	if _qa_recording_clock_fps > 0:
 		now = floori(float(Engine.get_process_frames()) * 1000.0 / float(_qa_recording_clock_fps))
 	var previous := int(_last_played_ms.get(family, -100000))
-	var minimum := int(settings[1])
+	var minimum := _cue_minimum_ms(family, role)
 	var throttled := now - previous < minimum
 	if diagnostic_recording_clock.has_connections():
 		diagnostic_recording_clock.emit(event_name, role, family, {
