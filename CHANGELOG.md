@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-17: verify native V5 C against prior V4 B; prepare final bounded wheel review, preserve original runtime and stop micro-iterations pending art decision.
+
 - 2026-12-10 — QC-17: V4 wheel atlas and native A/B verified exactly; stage synchronized V5 droplets and splash for isolated comparison. No main runtime change.
 
 - 2026-12-10 — QC-17: V3 offline runner missing FFmpeg; supersede with complete projected V4 wheel, validated local 125-cell atlas, isolated native A/B staged. Main runtime unchanged.
