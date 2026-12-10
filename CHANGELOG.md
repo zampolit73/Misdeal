@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-16: enable temporary depth-aware Jack silhouette contour after paired native Last Bell evidence; no gameplay or art changes. [Evidence](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
+
 - 2026-12-10 — QC-08: enable verified Mill B4 stable health readouts in the actual Act II encounter, both native packed/spread fights mechanically identical. [Evidence](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
 
 - 2026-12-10 — QC-08 Mill packed B4 improves caption separation; spread pending. QC-16 temporary Jack silhouette cue staged, no new main runtime change. [Evidence/checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
