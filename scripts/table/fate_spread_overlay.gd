@@ -47,6 +47,8 @@ const BOSS_BORDER := Color(0.92, 0.18, 0.10, 1.0)
 # Presentation-only snapshot, set before _ready by the Act II table.
 # Never populate the Act I deck/history fields to impersonate a road run.
 var road_view: Dictionary = {}
+var reference_texture_repair := true
+var _header_repair: Control
 
 func _resolved_count() -> int:
 	return road_view.history.size() if not road_view.is_empty() else RunState.cards_resolved
@@ -81,8 +83,44 @@ func _ready() -> void:
 		var card_back := CARD_DS3_SKIN.UNIFIED.CARD_BACK
 		if card_back != null:
 			legacy_back.texture = card_back
+	set_reference_texture_repair(reference_texture_repair)
 	refresh()
 	_animate_in()
+
+
+# Reversible, presentation-only repair. HeaderMask stays opaque; restore
+# the original rules and erase only the baked example rows on top.
+func set_reference_texture_repair(enabled: bool) -> void:
+	reference_texture_repair = enabled
+	var source: Texture2D = $Frame/ApprovedBackdrop.texture
+	if enabled and source != null and not is_instance_valid(_header_repair):
+		_header_repair = Control.new()
+		_header_repair.name = "ReferenceHeaderRepair"
+		_header_repair.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		$Frame/HeaderMask.add_child(_header_repair)
+		_header_patch(source, Rect2(370, 42, 560, 70), Rect2(0, 0, 560, 70))
+		# Subtitle and counters (including baked icons), not decorative rules.
+		_header_patch(source, Rect2(840, 45, 45, 20), Rect2(91, 2, 360, 25))
+		_header_patch(source, Rect2(880, 78, 22, 24), Rect2(16, 35, 514, 28))
+	if is_instance_valid(_header_repair):
+		_header_repair.visible = enabled
+	reference_cleanup.set("texture_repair", enabled and source != null)
+	reference_cleanup.refresh()
+
+
+func _header_patch(source: Texture2D, region: Rect2, target: Rect2) -> void:
+	var atlas := AtlasTexture.new()
+	atlas.atlas = source
+	atlas.region = region
+	atlas.filter_clip = true
+	var patch := TextureRect.new()
+	patch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	patch.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	patch.stretch_mode = TextureRect.STRETCH_SCALE
+	patch.texture = atlas
+	patch.position = target.position
+	patch.size = target.size
+	_header_repair.add_child(patch)
 
 
 func refresh() -> void:

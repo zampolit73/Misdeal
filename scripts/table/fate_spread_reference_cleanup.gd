@@ -13,6 +13,18 @@ const SLOT_ROTATIONS_DEG := FATE_GEOMETRY.SLOT_ROTATIONS_DEG
 
 var resolved_override := -1
 var boss_override := false
+var texture_repair := false
+# A clean dark cloth donor from the exact approved painting, away from
+# cards, numerals, borders and props. The original bitmap is never modified.
+const CLOTH_DONOR := Rect2(258.0, 430.0, 66.0, 62.0)
+@onready var _backdrop: TextureRect = get_node("../../ApprovedBackdrop")
+
+func _cover(rect: Rect2, fallback: Color) -> void:
+	if texture_repair and is_instance_valid(_backdrop) and _backdrop.texture != null:
+		# Full opacity remains essential: no old reference glyph may bleed.
+		draw_texture_rect_region(_backdrop.texture, rect, CLOTH_DONOR, Color(0.83, 0.83, 0.83, 1.0))
+	else:
+		draw_rect(rect, fallback)
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -33,11 +45,11 @@ func _draw() -> void:
 	# future card is visible, cover ONLY that numeral for the live "VI" label.
 	# From step VI onward, the regular full-card mask includes its numeral.
 	if not _slot_needs_live_cover(5):
-		draw_rect(FATE_GEOMETRY.PRINTED_SIXTH_ROMAN_MASK,
+		_cover(FATE_GEOMETRY.PRINTED_SIXTH_ROMAN_MASK,
 			Color(CLOTH.r, CLOTH.g, CLOTH.b, 1.0))
 
 	if boss_override if resolved_override >= 0 else (RunState.is_boss_due() or RunState.active_card_id == RunState.BOSS_CARD_ID or RunState.boss_defeated):
-		draw_rect(Rect2(312.0, 154.0, 156.0, 214.0), Color(0.026, 0.010, 0.014, 0.96))
+		_cover(Rect2(312.0, 154.0, 156.0, 214.0), Color(0.026, 0.010, 0.014, 0.96))
 
 
 func _slot_needs_live_cover(index: int) -> bool:
@@ -57,14 +69,15 @@ func _draw_slot_mask(index: int) -> void:
 	draw_set_transform(center, rotation, Vector2.ONE)
 
 	var card_rect := Rect2(-CARD_MASK_SIZE * 0.5, CARD_MASK_SIZE)
-	draw_rect(card_rect, CLOTH)
-	draw_rect(card_rect.grow(-2.0), CLOTH_EDGE, false, 1.0)
+	_cover(card_rect, CLOTH)
+	if not texture_repair:
+		draw_rect(card_rect.grow(-2.0), CLOTH_EDGE, false, 1.0)
 
 	# Cover only the baked Roman numeral immediately above a replaced card.
 	var numeral_rect := Rect2(
 		Vector2(-NUMERAL_MASK_SIZE.x * 0.5, -CARD_MASK_SIZE.y * 0.5 - 13.0),
 		NUMERAL_MASK_SIZE
 	)
-	draw_rect(numeral_rect, Color(CLOTH.r, CLOTH.g, CLOTH.b, 0.94))
+	_cover(numeral_rect, Color(CLOTH.r, CLOTH.g, CLOTH.b, 0.94))
 
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
