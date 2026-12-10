@@ -1,0 +1,57 @@
+name: Q03 native motion baseline
+on:
+  push:
+    branches: [qa/quality-q03-motion-pilot]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: q03-motion-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        arena: [cursed_armory, cursed_kennels, act2_mill_channel]
+        policy: [packed, spread]
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      ARENA: ${{ matrix.arena }}
+      POLICY: ${{ matrix.policy }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/q03-motion"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"
+      - name: Record complete natural battle (native 60 Hz)
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/q03-motion"
+          XDG_DATA_HOME=$(mktemp -d) timeout 900s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
+            env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy \
+            --write-movie "$dest/native.avi" --fixed-fps 60 --script res://scripts/dev/q03_native_motion_capture.gd -- "$dest" "$ARENA" "$POLICY" 2>&1 | tee "$dest/capture.log"
+          grep -Fq Q03_MOTION_PASS "$dest/capture.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|Q03_MOTION_FAIL|Shader compilation failed' "$dest/capture.log"
+          ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:v:0 -an -c:v libx264 -threads 2 -preset fast -crf 18 -pix_fmt yuv420p -movflags +faststart "$dest/motion.mp4"
+          ffprobe -v error -show_streams -show_format -of json "$dest/motion.mp4" > "$dest/video_probe.json"
+          python3 scripts/ci/verify_q03_motion_capture.py "$dest" "$ARENA" "$POLICY"
+          (cd "$dest" && sha256sum native.avi > native_source.sha256 && sha256sum motion.mp4 events.jsonl summary.json video_probe.json revision.txt > evidence.sha256)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q03-motion-${{ matrix.arena }}-${{ matrix.policy }}
+          path: |
+            ${{ runner.temp }}/q03-motion/
+            !${{ runner.temp }}/q03-motion/native.avi
+          retention-days: 14
