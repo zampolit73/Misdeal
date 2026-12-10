@@ -295,6 +295,11 @@ func _run() -> void:
 		return
 	b.combat_audio.diagnostic_cue.connect(_cue)
 	_connect_units(b)
+	if route in ["trapper_solo", "banner_solo"] and OS.has_environment("ROAD_SUPPORT_VFX"):
+		b.road_support_visuals = OS.get_environment("ROAD_SUPPORT_VFX") == "B"
+		if b.road_support_visuals and is_instance_valid(b.trap_marker):
+			b.trap_marker.queue_free()
+			b._create_trap_marker()
 	_log({"type":"route_start","scene":b.scene_file_path,"fixture":options,"jack_fixture":route=="last_bell_jack","fixed_fps":60,"variant":variant,"ranged_live":true})
 	var began := false
 	var last_wave_started := 0
