@@ -6,6 +6,8 @@ var _paint_cache: Dictionary = {}
 var _idle_cache: Dictionary = {}
 # B2: transient geometry of the visible owners in this caption pass only.
 var _owner_ink: Dictionary = {}
+# B3: previous safe slot relative to the actor, presentation-only.
+var _previous_hp_offset: Dictionary = {}
 
 func _painted(texture: Texture2D) -> Rect2:
 	var id := texture.get_instance_id()
@@ -58,6 +60,7 @@ func _caption_obstacles() -> Array[Rect2]:
 func _readout_rect(anchor: Vector2, extent: Vector2, occupied: Array[Rect2], prefer_up: bool) -> Rect2:
 	var baseline := super._readout_rect(anchor, extent, occupied, prefer_up)
 	if _owner_ink.is_empty():
+		_previous_hp_offset.clear()
 		return baseline
 	var owner: BattleUnit = null
 	for actor: BattleUnit in units:
@@ -84,6 +87,16 @@ func _readout_rect(anchor: Vector2, extent: Vector2, occupied: Array[Rect2], pre
 		ys.append(anchor.y - lane * (extent.y + 5.0))
 		ys.append(anchor.y + lane * (extent.y + 5.0))
 	var xs: Array[float] = [anchor.x, own_ink.position.x - extent.x - 4.0, own_ink.end.x + 4.0, own_ink.get_center().x - extent.x * 0.5]
+	if _previous_hp_offset.has(owner):
+		var previous: Vector2 = owner.global_position + _previous_hp_offset[owner]
+		var retained := Rect2(previous, extent)
+		if _float_lane_clear(retained, area, occupied):
+			var retained_score := _owner_score(retained, owner, own_ink, anchor)
+			if retained_score < best_score:
+				best = retained
+				best_score = retained_score
+		xs.append(previous.x)
+		ys.append(previous.y)
 	for lane in range(1, 6):
 		xs.append(anchor.x - lane * 25.0)
 		xs.append(anchor.x + lane * 25.0)
@@ -96,6 +109,10 @@ func _readout_rect(anchor: Vector2, extent: Vector2, occupied: Array[Rect2], pre
 			if score < best_score:
 				best_score = score
 				best = candidate
+	if _float_lane_clear(best, area, occupied):
+		_previous_hp_offset[owner] = best.position - owner.global_position
+	else:
+		_previous_hp_offset.erase(owner)
 	return best
 
 func _rect_gap(a: Rect2, b: Rect2) -> float:
@@ -114,4 +131,10 @@ func _owner_score(candidate: Rect2, owner: BattleUnit, own_ink: Rect2, anchor: V
 	var risk := maxf(0.0, own_gap - other_gap - 15.0)
 	# Prefer no wrong-nearest-owner risk; then keep both the actual body and
 	# the authored anchor close. No claim of temporal stability until native review.
-	return (100000.0 if risk > 0.0 else 0.0) + risk * 100.0 + own_gap * 2.0 + candidate.position.distance_to(anchor)
+	var movement := 0.0
+	if _previous_hp_offset.has(owner):
+		var previous: Vector2 = owner.global_position + _previous_hp_offset[owner]
+		movement = candidate.position.distance_to(previous)
+	# Hard ownership priority stays intact. Prefer the authored anchor and
+	# avoid gratuitous lane hops; an unsafe old lane never gets retained.
+	return (100000.0 if risk > 0.0 else 0.0) + risk * 100.0 + own_gap * 0.5 + candidate.position.distance_to(anchor) * 2.0 + movement * 1.5
