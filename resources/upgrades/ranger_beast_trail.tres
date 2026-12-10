@@ -6,7 +6,7 @@
 script = ExtResource("1_upgrade")
 upgrade_id = "ranger_beast_trail"
 title = "ЗВЕРИНАЯ ТРОПА"
-description = "Следопыт двигается на 35% быстрее, отступает раньше и стреляет на 10% быстрее, но теряет 15 здоровья."
+description = "Следопыт двигается на 35% быстрее, отступает раньше и сокращает интервал между выстрелами на 10%, но теряет 15 здоровья."
 target_role = "ranger"
 hp_bonus = -15.0
 attack_interval_multiplier = 0.90
