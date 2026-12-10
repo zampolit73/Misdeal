@@ -10,7 +10,7 @@ permissions:
   actions: read
 jobs:
   native:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -35,11 +35,23 @@ jobs:
           set -euo pipefail
           dest="$RUNNER_TEMP/hound-vocal"
           if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg
+            # Do not let a partial/stale index silently pass update. Retry
+            # the stable LTS mirror before deciding a package is unavailable.
+            ready=0
+            for attempt in 1 2 3; do
+              if sudo apt-get -o Acquire::Retries=3 -o APT::Update::Error-Mode=any update && sudo apt-get install -y --no-install-recommends xvfb libgl1-mesa-dri ffmpeg; then
+                ready=1
+                break
+              fi
+              sleep 5
+            done
+            test "$ready" = 1
           fi
+          command -v xvfb-run
           command -v ffmpeg
           command -v ffprobe
+          ffmpeg -version
+          ffprobe -version
           timeout 300s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
           ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"
       - name: Focused hound profile GUT
@@ -80,3 +92,11 @@ jobs:
             !${{ runner.temp }}/hound-vocal/source.zip
           if-no-files-found: error
           retention-days: 14
+      - name: Retain original native captures if encoding or verification fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qc19-hound-vocal-native-fallback
+          path: ${{ runner.temp }}/hound-vocal/**/native.avi
+          if-no-files-found: ignore
+          retention-days: 7
