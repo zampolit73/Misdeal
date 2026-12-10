@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-03/QC-14: enable native-verified Fate cloth/header repair and road support cues; stage QC-02 Travel fades and contact audio candidate. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
+
 - 2026-12-10 — QC-14/QC-18: stage actual trap arming/snared duration and banner recipient visual cues; production unchanged pending native A/B. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
 
 - 2026-12-10 — QC-03: stage source-locked original cloth/header repair for Fate Spread; production unchanged pending paired native visual review. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
