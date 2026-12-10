@@ -45,6 +45,41 @@ jobs:
           print("Q06_NATIVE_BESTIARY_VERIFIED", json.dumps(report, ensure_ascii=False))
           PY
           (cd "$dest" && sha256sum *.png observations.json revision.txt > evidence.sha256)
+      - name: Targeted archive GUT and actual campaign entry
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/q06-bestiary"
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          export XDG_DATA_HOME=$(mktemp -d)
+          timeout 120s "$godot" --headless --path . -s res://addons/gut/gut_cmdln.gd -gtest=res://tests/unit/test_wizard_archive.gd,res://tests/unit/test_wizard_archive_visual_v3.gd -gconfig= -gexit -glog=1 2>&1 | tee "$dest/gut.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/gut.log"
+          grep -Fq 'All tests passed!' "$dest/gut.log"
+          python3 - "$dest/gut.log" <<'PY'
+          import pathlib, re, sys
+          s = re.sub(r'\x1b\[[0-9;]*m','',pathlib.Path(sys.argv[1]).read_text())
+          a = re.search(r'(?m)^Tests\s+(\d+)\s*
+        if: always()
+        with:
+          name: q06-bestiary-native
+          path: |
+            ${{ runner.temp }}/q06-bestiary/
+          retention-days: 14
+,s)
+          b = re.search(r'(?m)^Passing Tests\s+(\d+)\s*
+        if: always()
+        with:
+          name: q06-bestiary-native
+          path: |
+            ${{ runner.temp }}/q06-bestiary/
+          retention-days: 14
+,s)
+          assert a and b and int(a.group(1)) >= 13 and a.group(1) == b.group(1), s[-3000:]
+          PY
+          timeout 100s "$godot" --headless --path . --audio-driver Dummy --script res://scripts/dev/q06_act2_archive_live.gd 2>&1 | tee "$dest/live.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|ACT II campaign:' "$dest/live.log"
+          grep -Fq 'Q06_ACT2_DISCOVERIES' "$dest/live.log"
+          grep -Eq 'Q06_ACT2_LIVE: [0-9]+/[0-9]+ checks; 0 failures' "$dest/live.log"
+          (cd "$dest" && sha256sum gut.log live.log >> evidence.sha256)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
