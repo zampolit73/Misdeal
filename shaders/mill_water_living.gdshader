@@ -3,10 +3,45 @@ render_mode unshaded;
 // Registered against the exact approved 1280x720 Mill Channel plate.
 uniform float elapsed = 0.0;
 uniform bool visible_motion_v2 = false;
+uniform bool wheel_motion_pilot = false;
 const vec2 PLATE = vec2(1280.0,720.0);
 float patch(vec2 p, vec2 center, vec2 extent) {
 	return 1.0-smoothstep(0.48,1.0,length((p-center)/extent));
 }
+// Experimental projected wheel-face geometry, not a rotating rectangle of
+// the plate. Keep the baked axle, outer rim, paddles, wall and masonry fixed.
+// The small clean background patch is reconstructed from adjacent dark wood;
+// this pilot must be judged in native motion before any production decision.
+vec3 wheel_face(vec3 base, vec2 p, sampler2D source) {
+	float dy = p.y-244.0;
+	vec2 q = vec2((p.x-993.0-0.16*dy)/59.0,dy/71.0);
+	float r = length(q);
+	if (r >= 0.94 || r <= 0.18 || p.x >= 1024.0) { return base; }
+	float stone_left = 977.0-max(0.0,p.y-255.0)*0.18;
+	if (p.y >= 254.0 && p.x >= stone_left) { return base; }
+	float m = smoothstep(0.18,0.30,r)*(1.0-smoothstep(0.80,0.94,r));
+	m *= 1.0-smoothstep(1018.0,1024.0,p.x);
+	m *= 1.0-smoothstep(251.0,254.0,p.y)*smoothstep(stone_left-3.0,stone_left,p.x);
+	// Stationary backing: reuse a small dark gap from this same wheel face.
+	vec2 backing_uv = (vec2(1009.0,202.0)+vec2(mod(p.x,5.0),mod(p.y,12.0)))/PLATE;
+	vec3 backing = texture(source,backing_uv).rgb*0.62;
+	backing = clamp(backing,vec3(0.055,0.045,0.038),vec3(0.21,0.17,0.14));
+	float angle = atan(q.y,q.x)-elapsed*0.84;
+	// Eight independent radial beams, advancing in the projected wheel plane.
+	float sector = mod(angle+0.39269908,0.78539816)-0.39269908;
+	float distance = abs(sin(sector))*r;
+	float half_width = mix(0.052,0.033,smoothstep(0.28,0.9,r));
+	float timber = 1.0-smoothstep(half_width,half_width+0.011,distance);
+	// Reuse the actual vertical spoke grain; only the geometry rotates.
+	vec2 wood_uv = vec2(992.0+clamp(sin(sector)*r/half_width,-1.0,1.0)*2.0,224.0-r*36.0)/PLATE;
+	vec3 wood = texture(source,wood_uv).rgb;
+	float edge = smoothstep(0.0,half_width,distance);
+	wood = mix(wood,vec3(0.31,0.22,0.14),0.24);
+	wood *= 1.0-0.24*edge;
+	vec3 face = mix(backing,wood,timber);
+	return mix(base,face,m);
+}
+
 void fragment() {
 	vec4 original = texture(TEXTURE,UV);
 	vec2 p = UV*PLATE;
@@ -49,6 +84,9 @@ void fragment() {
 		vec2 shift = vec2(2.2*ripple,0.6*sin(p.x*0.08+elapsed*1.7))*pool;
 		col = mix(col,texture(TEXTURE,UV+shift/PLATE).rgb,pool*0.78);
 		col *= 1.0+pool*ripple*0.035;
+	}
+	if (wheel_motion_pilot) {
+		col = wheel_face(col,p,TEXTURE);
 	}
 	COLOR = vec4(col,original.a);
 }
