@@ -2,6 +2,7 @@ extends SceneTree
 # QA only. One authentic isolated F6 fight per process; Movie Maker records
 # actual framebuffer and mixer on a fixed 60 Hz clock. No damage injection.
 const ROUTES := {
+	"mill_water":"road_battle:act2_mill_channel",
 	"last_bell_jack":"card:last_bell",
 	"two_uniforms":"road_battle:act2_two_uniforms",
 	"bone_warden":"card:bone_warden",
@@ -295,6 +296,8 @@ func _run() -> void:
 		return
 	b.combat_audio.diagnostic_cue.connect(_cue)
 	_connect_units(b)
+	if route == "mill_water" and OS.has_environment("MILL_WATER"):
+		b.battle_backdrop.call("configure_mill_water_living", OS.get_environment("MILL_WATER") == "B")
 	_log({"type":"route_start","scene":b.scene_file_path,"fixture":options,"jack_fixture":route=="last_bell_jack","fixed_fps":60,"variant":variant,"ranged_live":true})
 	var began := false
 	var last_wave_started := 0
@@ -325,6 +328,11 @@ func _run() -> void:
 			_fail("No battle after draw")
 			return
 		_sample(b)
+		if route == "mill_water" and OS.has_environment("MILL_WATER"):
+			var plate: Control = b.battle_backdrop
+			_log({"type":"mill_water","active":plate.material != null,"elapsed":float(plate.living_elapsed),"finished":bool(plate.living_finished)})
+			if i in [0, 30, 59, 180]:
+				root.get_texture().get_image().save_png(out.path_join("mill_%d.png" % i))
 		if variant.begins_with("enemy97_"):
 			_sample_specials(b)
 		if variant == "enemy97_enemy101_live":
