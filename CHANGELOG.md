@@ -1,5 +1,8 @@
 # Misdeal — changelog
 
+## 2026-12-11 — Native UI readability
+- Fit complete party status in Southern Road active card; show actual HP projection first in upgrade reader. Native nine-frame review passed, no art or gameplay change.
+
 ## 2026-12-10 — Development health projection
 - HP-changing development cards display actual before/after maximum HP, including existing modifiers and floor; full reader retains original effects and projection. Two focused tests passed; no gameplay balance change.
 

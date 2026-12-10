@@ -812,7 +812,9 @@ func _set_upgrade_card(index: int, upgrade_id: String, upgrade: HeroUpgradeData)
 	_style_v2_reward_copy(index, _get_upgrade_quick_effect(upgrade_id), UPGRADE_EFFECT_CARD_COPY.get(upgrade_id, ""))
 	var hp_copy := _development_hp_projection(upgrade_id)
 	if not hp_copy.is_empty():
-		button.accessibility_description += "\n\n" + hp_copy
+		# The reader already renders the title above its body. Put the current
+		# build projection first so it is visible without scrolling.
+		button.accessibility_description = "%s\n%s\n%s" % [hp_copy, _get_upgrade_quick_effect(upgrade_id), upgrade.description]
 
 func _set_reward_card(index: int, art_key: String, kicker: String, title: String, description: String) -> void:
 	var button := reward_buttons[index]

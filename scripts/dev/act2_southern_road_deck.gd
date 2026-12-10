@@ -594,7 +594,12 @@ func _show_card() -> void:
 		if lead == "three_yards_miller_witness":
 			copy += "\nМельник подскажет, какую печать сверить. Копии пока нет."
 	_label(panel, copy, Rect2(32, 344, 466, 139), 19)
-	_label(panel, _status(), Rect2(542, 83, 470, 66), 16)
+	_label(panel, _status(true), Rect2(542, 83, 470, 66), 15)
+	var status_label := panel.get_child(panel.get_child_count() - 1) as Label
+	status_label.name = "ActivePartyStatus"
+	# Assign the final width after wrapping is enabled: the initial one-line
+	# minimum otherwise expands the label beyond the painted panel.
+	status_label.size = Vector2(470, 66)
 	if data.has("fight"):
 		if data.id == RUN.BOSS_ID:
 			_label(panel, "Широкий удар топора задевает бойцов рядом с целью. При 50% здоровья Гарт впадает в ярость.", Rect2(542, 151, 470, 100), 18)
@@ -1071,12 +1076,19 @@ func _show_journal() -> void:
 		"art": textures, "boss_art": _offer_art(RUN.BOSS), "boss_won": route.boss_won}
 	_mount_modal(spread, previous)
 
-func _status() -> String:
+func _status(compact: bool = false) -> String:
 	var parts: PackedStringArray = ["Золото %d" % state.gold]
 	if not campaign_source.is_empty() and state.wizard_debt_active:
 		parts.append("Долг I акта")
+	var heroes := PackedStringArray()
 	for role in state.party_roles:
-		parts.append("%s %s/%s HP" % [ROLES.get(role, role), String.num(state.get_hero_current_hp(role), 1), String.num(state.get_hero_max_hp(role), 1)])
+		heroes.append("%s %s/%s HP" % [ROLES.get(role, role), String.num(state.get_hero_current_hp(role), 1), String.num(state.get_hero_max_hp(role), 1)])
+	if compact:
+		var rows := PackedStringArray(["  ·  ".join(parts)])
+		for i in range(0, heroes.size(), 2):
+			rows.append("  ·  ".join(heroes.slice(i, mini(i + 2, heroes.size()))))
+		return "\n".join(rows)
+	parts.append_array(heroes)
 	return "  ·  ".join(parts)
 
 func _panel(bounds: Rect2) -> Panel:
