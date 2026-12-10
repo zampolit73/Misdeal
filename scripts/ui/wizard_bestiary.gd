@@ -205,6 +205,13 @@ func _idle_portrait(data: UnitData) -> Texture2D:
 
 
 func _combat_features(data: UnitData) -> String:
+	match data.resource_path.get_file().get_basename():
+		"road_field_medic":
+			return "Лечит раненых союзников рядом, но не себя. Цель для «Охоты»."
+		"road_trapper":
+			return "Силок замедляет первого героя в зоне после подготовки. Обойдите её."
+		"road_banner":
+			return "Ускоряет атаки союзников рядом. Устраните знаменосца, чтобы снять усиление."
 	if data.resource_path.get_file().get_basename() == "gart":
 		return "Командир Южной дороги. Широкий удар поражает соседние цели. При %d%% здоровья Гарт впадает в ярость." % roundi(data.enrage_threshold * 100.0)
 	if data.is_boss:
