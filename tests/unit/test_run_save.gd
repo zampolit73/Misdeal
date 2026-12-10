@@ -3,6 +3,8 @@ const SAVE := preload("res://scripts/core/run_save_service.gd")
 const MEMORY := preload("res://scripts/memory/memory_profile.gd")
 var service: RefCounted
 func before_each() -> void:
+	# Isolated execution on a clean checkout must not depend on other suites.
+	assert_eq(DirAccess.make_dir_recursive_absolute("res://.tmp"), OK)
 	service=SAVE.new()
 	SAVE.shared=service
 	MEMORY.shared=MEMORY.new()
@@ -154,6 +156,8 @@ func test_cancel_new_game_confirmation_changes_nothing() -> void:
 	start.pressed.emit()
 	var dialog := screen.get_node_or_null("SystemDialog")
 	assert_not_null(dialog)
+	if dialog == null:
+		return
 	assert_eq(get_viewport().gui_get_focus_owner(), dialog.get_node("Panel/CancelButton"))
 	screen.call("_on_start_button_pressed")
 	assert_eq(screen.get_node("SystemDialog"), dialog, "Duplicate open is ignored")
