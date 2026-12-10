@@ -701,7 +701,7 @@ func _spawn_unit(
 	if combat_started and combat_live:
 		unit.start_combat()
 		if team == 1 and (RunState.has_active_card() or campaign_result_callback.is_valid()):
-			var arrival: Array[String] = [data.resource_path.get_file().get_basename()]
+			var arrival: Array[String] = [ARCHIVE.enemy_resource_id(data)]
 			ARCHIVE.instance().record_enemies(arrival, preload("res://scripts/memory/memory_profile.gd").instance().run_uid)
 
 
@@ -711,7 +711,7 @@ func _archive_enemy_roster() -> void:
 	var ids: Array[String] = []
 	for unit in units:
 		if unit.team == 1 and unit.alive:
-			ids.append(unit.unit_data.resource_path.get_file().get_basename())
+			ids.append(ARCHIVE.enemy_resource_id(unit.unit_data))
 	ARCHIVE.instance().record_enemies(ids, preload("res://scripts/memory/memory_profile.gd").instance().run_uid)
 
 func _project_spawn_on_floor(source_position: Vector2, team: int = -1) -> Vector2:

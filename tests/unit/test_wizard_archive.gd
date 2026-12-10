@@ -159,3 +159,17 @@ func test_act2_enemy_discoveries_persist_without_changing_legacy_achievements() 
 	restored.open_profile(profile.path)
 	assert_eq(restored.enemies, profile.enemies)
 	assert_eq(ARCHIVE.ENEMY_IDS.size(), 26)
+
+
+func test_archive_identity_preserves_authored_paths_and_explicit_act2_copies() -> void:
+	var source := load("res://resources/units/royal_deserter_shield.tres") as UnitData
+	assert_eq(ARCHIVE.enemy_resource_id(source), "royal_deserter_shield")
+	var copy := source.duplicate() as UnitData
+	assert_eq(copy.resource_path, "")
+	assert_eq(ARCHIVE.enemy_resource_id(copy), "", "No role guessing")
+	copy.set_meta("archive_enemy_id", "royal_deserter_shield")
+	assert_eq(ARCHIVE.enemy_resource_id(copy), "royal_deserter_shield")
+	copy.set_meta("archive_enemy_id", "bone_warden")
+	assert_eq(ARCHIVE.enemy_resource_id(copy), "", "Only registered Act II runtime copies")
+	var old := load("res://resources/units/armory_watchman.tres") as UnitData
+	assert_eq(ARCHIVE.enemy_resource_id(old), "armory_watchman", "Keep distinct Act I IDs")

@@ -143,6 +143,17 @@ func _commit() -> void:
 		achievements_unlocked.emit(granted)
 
 
+# Runtime copies may have no Resource path; only explicit authored identity
+# metadata from the Act II spawn path is accepted. Never infer an Act I ID
+# from visual_role, since several distinct enemies share the same art.
+static func enemy_resource_id(data: UnitData) -> String:
+	var id := data.resource_path.get_file().get_basename()
+	if not id.is_empty():
+		return id
+	var source_id := String(data.get_meta("archive_enemy_id", ""))
+	return source_id if source_id in ACT2_ENEMY_IDS else ""
+
+
 func record_enemies(ids: Array, run_uid: String = "") -> void:
 	if path.is_empty(): return
 	for id in ids:

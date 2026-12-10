@@ -21,12 +21,24 @@ func _run() -> void:
 		var battle: Control = host.battle
 		var before: Dictionary = ARCHIVE.instance().enemies.duplicate(true)
 		var expected: Array[String] = []
+		for source_path: String in battle.encounter.enemy_unit_paths:
+			var id := source_path.get_file().get_basename()
+			if id not in expected:
+				expected.append(id)
+			_check(id in ARCHIVE.ACT2_ENEMY_IDS, "authored Act II human identity " + id)
+		var live_ids: Array[String] = []
+		var copied := 0
 		for actor in battle.units:
 			if actor.team == 1 and actor.alive:
-				var id: String = actor.unit_data.resource_path.get_file().get_basename()
-				if id not in expected:
-					expected.append(id)
-				_check(id in ARCHIVE.ACT2_ENEMY_IDS, "actual Act II human identity " + id)
+				var id: String = ARCHIVE.enemy_resource_id(actor.unit_data)
+				if id not in live_ids:
+					live_ids.append(id)
+				if actor.unit_data.resource_path.is_empty():
+					copied += 1
+		live_ids.sort()
+		expected.sort()
+		_check(live_ids == expected, "spawned identities match independent encounter paths")
+		_check(copied > 0, "actual duplicate resource path covered")
 		_check(not expected.is_empty(), "nonempty live roster")
 		_check(not state.has_active_card() and battle.campaign_result_callback.is_valid(), "Act II production context without Act I card")
 		_check(before.is_empty(), "preparation does not discover enemies")
