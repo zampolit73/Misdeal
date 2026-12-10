@@ -16,6 +16,7 @@ static var _dialog_textures: Dictionary = {}
 var _previous_focus: Control
 var _finished := false
 var _save_retry: Callable
+var _scene_retry_locked := false
 
 
 func present_new_game(begin_run: Callable) -> void:
@@ -40,6 +41,20 @@ func present_save_retry(retry: Callable) -> void:
 	var button := _button(panel, "RetrySaveButton", "ПОВТОРИТЬ ЗАПИСЬ", Rect2(95, 157, 470, 62), PRIMARY, func(): save_retried.emit())
 	_label(panel, "Note", "ESC — меню паузы. Загрузка вернёт к прежней точке.", Rect2(24, 234, 612, 40), 16, COPY)
 	_link_focus([button])
+
+
+func present_scene_retry(retry: Callable, can_cancel: bool = false) -> void:
+	_scene_retry_locked = not can_cancel
+	_build_panel("ПЕРЕХОД НЕ УДАЛСЯ", Vector2(660, 306))
+	var panel := get_node("Panel") as Control
+	_label(panel, "Message", "Не удалось открыть следующую сцену.\nТекущий результат не будет применён повторно.", Rect2(30, 80, 600, 64), 19, COPY)
+	var button := _button(panel, "RetrySceneButton", "ПОВТОРИТЬ ПЕРЕХОД", Rect2(95, 157, 470, 62), PRIMARY, retry)
+	if can_cancel:
+		var cancel_button := _button(panel, "CancelButton", "ОТМЕНА [ESC]", Rect2(184, 234, 292, 49), SECONDARY, Callable())
+		_link_focus([button, cancel_button])
+	else:
+		_label(panel, "Note", "ESC — меню паузы. Загрузка вернёт к сохранению.", Rect2(24, 234, 612, 40), 16, COPY)
+		_link_focus([button])
 
 
 func present_return_to_menu(leave_run: Callable) -> void:
@@ -209,7 +224,7 @@ func _link_focus(buttons: Array[Button]) -> void:
 func _input(event: InputEvent) -> void:
 	# Let the existing pause menu offer explicit load/return-to-menu choices.
 	# Escape must not dismiss an unresolved save retry.
-	if _save_retry.is_valid():
+	if _save_retry.is_valid() or _scene_retry_locked:
 		return
 	if visible and not _finished and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
@@ -217,7 +232,7 @@ func _input(event: InputEvent) -> void:
 
 
 func cancel() -> void:
-	if not _save_retry.is_valid():
+	if not _save_retry.is_valid() and not _scene_retry_locked:
 		_finish(Callable())
 
 

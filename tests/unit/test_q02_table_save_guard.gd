@@ -1,7 +1,5 @@
 extends GutTest
 
-**Q02b — Table pre-choice save guard (2026-12-10; stacked candidate, NOT RUN):** [scope and next gate](QUALITY_CAMPAIGN_Q02.md). On a fresh Act I card choice, require successful pre-choice save before any deck/mark mutation. Preserve offers, selection and visible error on write failure; allow retry without double payment. Existing active-card continuation unchanged (TABLE cannot encode active card). Real Table GUT fault injection added. No art, balance, save schema, or Act II changes. Branch `qa/quality-q02-campaign-reliability` based on Q01c; wait for Q01 merge/full CI before integration. Remaining event/reward/battle completion and transition recovery not implemented.
-
 const SAVE := preload("res://scripts/core/run_save_service.gd")
 const MEMORY := preload("res://scripts/memory/memory_profile.gd")
 const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
