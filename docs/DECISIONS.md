@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**QC-16/QC-19 production presentation:** exact C3 Knight/Mage late recovery and Ranger actual recipient weak-reference contact offset only, no timing or damage changes; keep scoped art and existing lifetimes; evidence from paired native recordings, integrated and player review separate.
+
 **QC-19 primary Mage contact:** replace the old primary cinder draw with the exact native-reviewed bounded crystal facets only; keep confirmed hit event, release/splash/miss, original 0.24s lifetime, no beams, no gameplay/audio or asset changes. Sampled visual improvement, human full-rate acceptance separate.
 
 **QC-16 C3 stop presentation:** reuse 0.05s stationary visual settle only for exact approved C3 hero art; retain 0.18s logical hysteresis and all mechanics/audio. Paired native evidence covers all three heroes, no fallback/Jack rollout.

@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-16/QC-19: promote native-verified Knight/Mage late HIT recovery and Ranger primary recipient anchor; exact mechanics/audio, preserve previous VFX; hound CC0 source audition obtained, not imported.
+
 - 2026-12-10 — QC-19: separate hound audio profile and CC0 source audition candidate, no asset import or production audio changes. Main smoke docs-only; runtime integration still pending.
 
 - 2026-12-10 — QC-19: rebase isolated Ranger contact anchor onto live Mage/C3 and launch single native pair; Knight recovery partial evidence, remaining gates pending.

@@ -1,0 +1,45 @@
+{
+  "recovery": {
+    "revision": "1f6d496ea419ed88a511e28b0a30d771db08cf15",
+    "run": 48609099568,
+    "archives": [
+      {
+        "id": 16434578777,
+        "sha256": "3cf58458d92b4890282777b0d521dd80e81d9f29ce624dfded94da4ca01d9e71",
+        "paired_rows": 8632,
+        "changed": {
+          "knight": 15
+        },
+        "original_unchanged_rows": 6559,
+        "pcm_payload_sha256": "658ff1cfdd32d8e412cb9798ec378a63e65b8f0e7713c2a68718a67201bab34a"
+      },
+      {
+        "id": 16438040417,
+        "sha256": "9094ec764576727fb6fc7abd3c8fbd40a4d024293ca7f79bb990cdb7bfdc1f88",
+        "paired_rows": 7831,
+        "changed": {
+          "mage": 5
+        },
+        "original_unchanged_rows": 6312,
+        "pcm_payload_sha256": "dc4d9a2520170acb9b57d51f17cf1a7904dee7f7f93c5a2a61fac2f2fd529cd9"
+      }
+    ],
+    "manifest_verified": 20,
+    "gut": "5/5, 55 assertions"
+  },
+  "arrow": {
+    "revision": "72d1eaf9be2d0c199c48e47f699f0fda468117c8",
+    "run": 48612425345,
+    "artifact": 16437616989,
+    "sha256": "ab80d024b84f11d642f896793f210a8de27759dc9ccb1c281a865860609027b0",
+    "manifest_verified": 10,
+    "matched_original_rows": 6574,
+    "primary_hits": 7,
+    "active_arrow_samples": 68,
+    "moved_arrow_samples": 37,
+    "max_offset_px": 10.200265802940594,
+    "pcm_payload_sha256": "658ff1cfdd32d8e412cb9798ec378a63e65b8f0e7713c2a68718a67201bab34a",
+    "gut": "2/2, 16 assertions"
+  },
+  "limitations": "Actual sampled frames and exact normalized gameplay / PCM; integrated production gate and player 1x approval pending."
+}
