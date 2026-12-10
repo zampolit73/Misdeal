@@ -1,0 +1,47 @@
+{
+  "integrated": {
+    "revision": "95317b228bc03628276f1cb035917b3a41d58565",
+    "run": 48618789415,
+    "gut": 502,
+    "passing": 502,
+    "planning_encounters": 22,
+    "travel_routes": 72,
+    "travel_passed": 72
+  },
+  "hound": {
+    "revision": "c32ecc5a321844777272939b0d017dd9219e4a2b",
+    "run": 48620734509,
+    "artifact": 16442070192,
+    "sha256": "e3019ee7f6db6ec2e0dae28ee061385b19a212b483a7b1296feb18ac65c7afc7",
+    "zip_crc": true,
+    "manifest_members": 16,
+    "gut": {
+      "passed": 2,
+      "total": 2,
+      "assertions": 16
+    },
+    "exact_non_mixer_rows": 4038,
+    "matching_mixer_requests": 47,
+    "actual_mapped_attack_samples": [
+      166,
+      206
+    ],
+    "played": 2,
+    "disposition_changes": {},
+    "pcm_frames": 455200,
+    "pcm_a_sha256": "6b09e4f84c592aa08634e7bb843eb9ad4d517e35d25376b5d2914281e979546e",
+    "pcm_b_sha256": "919946af281d0fe81946c08b6e527e4a81c98c971a692f5104598ce3d41776c4",
+    "changed_pcm_frames": 55496,
+    "first_changed_seconds": 2.8600833333333333,
+    "last_changed_seconds": 4.099458333333334,
+    "peak_a_dbfs": -17.33789558594094,
+    "peak_b_dbfs": -17.310624324485975,
+    "subjective_listening": "pending"
+  },
+  "import": {
+    "revision": "d47da0a2bba200b0e0107b4b9372aaf102f2cf8a",
+    "run": 48622374271,
+    "status": "in_progress",
+    "main_runtime_unchanged": true
+  }
+}
