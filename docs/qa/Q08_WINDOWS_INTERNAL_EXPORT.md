@@ -1,0 +1,10 @@
+# Q08 — Windows internal export and Godot/GUT provenance
+
+2026-12-10. Base 31cad2c0423b7ffa1617e63845f69deca29b6860. No runtime changes and no release authorization.
+
+- Godot tag 4.7.2-stable resolves to ed1daf0bf001b61586d9930840f2f1394092c079. Exact upstream LICENSE.txt and COPYRIGHT.txt archived under licenses/godot-4.7.2/ with Git blobs 0e3ba08d6b2e8cf435241829c96f10b74e4356fe and 758917ae4c861384e9596e2271534a4534859d87. See https://github.com/godotengine/godot/tree/ed1daf0bf001b61586d9930840f2f1394092c079 and https://docs.godotengine.org/en/4.7/about/complying_with_licenses.html.
+- Official non-.NET templates archive (release 372477026): SHA256 f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011; 1,281,349,702 bytes. Candidate workflow verifies actual download, selects Windows x86_64 release template, uses the existing E raw-copy manifest and temporary preset, builds EXE + separate PCK, copies both upstream notices beside them, checks PE architecture, PCK header, raw runtime hashes/decode, and known GUT resource/import path absence. Evidence only; no distribution, no upload of binaries, no active project preset. Linux-mounted PCK is not native Windows execution.
+- GUT comparison: pinned upstream aeb5d4f3f7f0a6c9b5e178876d6c99b791fda605, 258/259 identical Git blobs, only GutBottomPanel.gd changed, no added/missing paths. All 13 font files exact upstream. See q08_gut_upstream_inventory.json. This is provenance only, not proof of subasset licenses; check Courier Prime, Lobster Two, Source Code Pro and other media. Existing GUT exclusion in E is not final package evidence.
+- Registry deliberately unchanged until actual evidence and rights review; 10 strict blockers remain. Current raw pack CI 48539329168 and main regression 48538899430 still running at this checkpoint. Q07e static historical review in branch qa/quality-q08-current-package; audio/motion/Act II manual acceptance open.
+
+Next: inspect actual CI logs, correct only concrete failures, record exact package hashes and exclusion scope. Do not label Windows launch passed without native Windows execution. No gate bypass.

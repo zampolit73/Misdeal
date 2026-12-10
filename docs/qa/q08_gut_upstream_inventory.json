@@ -1,0 +1,1563 @@
+{
+  "source_revision": "31cad2c0423b7ffa1617e63845f69deca29b6860",
+  "upstream_revision": "aeb5d4f3f7f0a6c9b5e178876d6c99b791fda605",
+  "comparison": "Git blob identity, not legal clearance",
+  "local_count": 259,
+  "upstream_count": 259,
+  "files": [
+    {
+      "path": "addons/gut/GutScene.gd",
+      "local_blob": "abb9689655f83502c1e9cd973dff9f5d5b104f6a",
+      "upstream_blob": "abb9689655f83502c1e9cd973dff9f5d5b104f6a",
+      "match": true
+    },
+    {
+      "path": "addons/gut/GutScene.gd.uid",
+      "local_blob": "46e710f3679692a4ee79edc2891d0f3c6c1898b0",
+      "upstream_blob": "46e710f3679692a4ee79edc2891d0f3c6c1898b0",
+      "match": true
+    },
+    {
+      "path": "addons/gut/GutScene.tscn",
+      "local_blob": "82638cc5bd37f833d361842ecce77a35101a47ed",
+      "upstream_blob": "82638cc5bd37f833d361842ecce77a35101a47ed",
+      "match": true
+    },
+    {
+      "path": "addons/gut/LICENSE.md",
+      "local_blob": "a38ac231fed3febe257c9e5fc31efb8ec7a39f90",
+      "upstream_blob": "a38ac231fed3febe257c9e5fc31efb8ec7a39f90",
+      "match": true
+    },
+    {
+      "path": "addons/gut/UserFileViewer.gd",
+      "local_blob": "73b6a004a947a24190c83573a9347022cb211150",
+      "upstream_blob": "73b6a004a947a24190c83573a9347022cb211150",
+      "match": true
+    },
+    {
+      "path": "addons/gut/UserFileViewer.gd.uid",
+      "local_blob": "50a409a4e43a3f44a68c37f1880c354510fcf343",
+      "upstream_blob": "50a409a4e43a3f44a68c37f1880c354510fcf343",
+      "match": true
+    },
+    {
+      "path": "addons/gut/UserFileViewer.tscn",
+      "local_blob": "15e2e86980b2c4400996ed4bbfc26f2c7e3ae362",
+      "upstream_blob": "15e2e86980b2c4400996ed4bbfc26f2c7e3ae362",
+      "match": true
+    },
+    {
+      "path": "addons/gut/autofree.gd",
+      "local_blob": "240cd93fb9b5026f869a803520ede08b33d8fda5",
+      "upstream_blob": "240cd93fb9b5026f869a803520ede08b33d8fda5",
+      "match": true
+    },
+    {
+      "path": "addons/gut/autofree.gd.uid",
+      "local_blob": "13162c80857b168795e45600c14a180d3163ebda",
+      "upstream_blob": "13162c80857b168795e45600c14a180d3163ebda",
+      "match": true
+    },
+    {
+      "path": "addons/gut/awaiter.gd",
+      "local_blob": "6c23442c76bd015215d30d5dc15ffa410fb1cd68",
+      "upstream_blob": "6c23442c76bd015215d30d5dc15ffa410fb1cd68",
+      "match": true
+    },
+    {
+      "path": "addons/gut/awaiter.gd.uid",
+      "local_blob": "d8cae05e7e283eceeb4408c766a179c2b875a0ae",
+      "upstream_blob": "d8cae05e7e283eceeb4408c766a179c2b875a0ae",
+      "match": true
+    },
+    {
+      "path": "addons/gut/cli/change_project_warnings.gd",
+      "local_blob": "9dcf7d2454085782a41abdd224467159d4b46e3c",
+      "upstream_blob": "9dcf7d2454085782a41abdd224467159d4b46e3c",
+      "match": true
+    },
+    {
+      "path": "addons/gut/cli/change_project_warnings.gd.uid",
+      "local_blob": "c8c765de566934d9396313130e1db0bae0ea56fc",
+      "upstream_blob": "c8c765de566934d9396313130e1db0bae0ea56fc",
+      "match": true
+    },
+    {
+      "path": "addons/gut/cli/gut_cli.gd",
+      "local_blob": "4bc17de9218043ec6334aa0cf72ee44bd0f6001a",
+      "upstream_blob": "4bc17de9218043ec6334aa0cf72ee44bd0f6001a",
+      "match": true
+    },
+    {
+      "path": "addons/gut/cli/gut_cli.gd.uid",
+      "local_blob": "d57070b20b2c73c3cde4557d85dfb2680bb49878",
+      "upstream_blob": "d57070b20b2c73c3cde4557d85dfb2680bb49878",
+      "match": true
+    },
+    {
+      "path": "addons/gut/cli/optparse.gd",
+      "local_blob": "48ee9cc9019629a761d7e5ebbcae27fd0c052d11",
+      "upstream_blob": "48ee9cc9019629a761d7e5ebbcae27fd0c052d11",
+      "match": true
+    },
+    {
+      "path": "addons/gut/cli/optparse.gd.uid",
+      "local_blob": "efcf3e15a94f5f4dd43a0ef4fda0106b11d2ec30",
+      "upstream_blob": "efcf3e15a94f5f4dd43a0ef4fda0106b11d2ec30",
+      "match": true
+    },
+    {
+      "path": "addons/gut/collected_script.gd",
+      "local_blob": "7b7324e1460a313c769b4b41b47df934fe90e0b4",
+      "upstream_blob": "7b7324e1460a313c769b4b41b47df934fe90e0b4",
+      "match": true
+    },
+    {
+      "path": "addons/gut/collected_script.gd.uid",
+      "local_blob": "ae2a94a930ec31728c385b6d0ec8a9b67ba951aa",
+      "upstream_blob": "ae2a94a930ec31728c385b6d0ec8a9b67ba951aa",
+      "match": true
+    },
+    {
+      "path": "addons/gut/collected_test.gd",
+      "local_blob": "3e30a134f59edd39fb1f32cc21edf321655f7068",
+      "upstream_blob": "3e30a134f59edd39fb1f32cc21edf321655f7068",
+      "match": true
+    },
+    {
+      "path": "addons/gut/collected_test.gd.uid",
+      "local_blob": "97778edcb49e083f334bd05634e33b7def197809",
+      "upstream_blob": "97778edcb49e083f334bd05634e33b7def197809",
+      "match": true
+    },
+    {
+      "path": "addons/gut/comparator.gd",
+      "local_blob": "8510d67f85999ba09b29de3bb367765b82050855",
+      "upstream_blob": "8510d67f85999ba09b29de3bb367765b82050855",
+      "match": true
+    },
+    {
+      "path": "addons/gut/comparator.gd.uid",
+      "local_blob": "10c63ff70e7ac59ddb8050b69654dbde3118cb60",
+      "upstream_blob": "10c63ff70e7ac59ddb8050b69654dbde3118cb60",
+      "match": true
+    },
+    {
+      "path": "addons/gut/compare_result.gd",
+      "local_blob": "1a8afb5da23419374de8b54b701d71e55b6c325b",
+      "upstream_blob": "1a8afb5da23419374de8b54b701d71e55b6c325b",
+      "match": true
+    },
+    {
+      "path": "addons/gut/compare_result.gd.uid",
+      "local_blob": "aed99a43209649b7b14884f92928089c46474d9f",
+      "upstream_blob": "aed99a43209649b7b14884f92928089c46474d9f",
+      "match": true
+    },
+    {
+      "path": "addons/gut/diff_formatter.gd",
+      "local_blob": "05f898f6b28ef878d44aa80cb80d97f478ca7b9c",
+      "upstream_blob": "05f898f6b28ef878d44aa80cb80d97f478ca7b9c",
+      "match": true
+    },
+    {
+      "path": "addons/gut/diff_formatter.gd.uid",
+      "local_blob": "56628596a8e26ca0edefa4323cc15d2435f4ed0f",
+      "upstream_blob": "56628596a8e26ca0edefa4323cc15d2435f4ed0f",
+      "match": true
+    },
+    {
+      "path": "addons/gut/diff_tool.gd",
+      "local_blob": "d1b5091588bc1c89196a1de4842ce2806e1302a9",
+      "upstream_blob": "d1b5091588bc1c89196a1de4842ce2806e1302a9",
+      "match": true
+    },
+    {
+      "path": "addons/gut/diff_tool.gd.uid",
+      "local_blob": "1e49604077dbfb5f87e69319642106da12dd3c0f",
+      "upstream_blob": "1e49604077dbfb5f87e69319642106da12dd3c0f",
+      "match": true
+    },
+    {
+      "path": "addons/gut/double_templates/double_data_template.txt",
+      "local_blob": "294c7dfaf092ccf1b41bbc3a53d2023cbfe14606",
+      "upstream_blob": "294c7dfaf092ccf1b41bbc3a53d2023cbfe14606",
+      "match": true
+    },
+    {
+      "path": "addons/gut/double_templates/function_template.txt",
+      "local_blob": "2a41eb3e6e83e2c2d50632e480f674426f83f2ee",
+      "upstream_blob": "2a41eb3e6e83e2c2d50632e480f674426f83f2ee",
+      "match": true
+    },
+    {
+      "path": "addons/gut/double_templates/init_template.txt",
+      "local_blob": "9b43474d08781f8ce2125ae5316b08d5cf3eded4",
+      "upstream_blob": "9b43474d08781f8ce2125ae5316b08d5cf3eded4",
+      "match": true
+    },
+    {
+      "path": "addons/gut/double_templates/script_template.txt",
+      "local_blob": "be174ecaab0820072e854cef4135d202e9fb46a7",
+      "upstream_blob": "be174ecaab0820072e854cef4135d202e9fb46a7",
+      "match": true
+    },
+    {
+      "path": "addons/gut/double_templates/singleton_template.txt",
+      "local_blob": "df1c6c4bd8182c9b6920eccceabc8d60fd0db4e0",
+      "upstream_blob": "df1c6c4bd8182c9b6920eccceabc8d60fd0db4e0",
+      "match": true
+    },
+    {
+      "path": "addons/gut/double_tools.gd",
+      "local_blob": "148df65b7082a8643d02f43831cd0f47a3b6f9ed",
+      "upstream_blob": "148df65b7082a8643d02f43831cd0f47a3b6f9ed",
+      "match": true
+    },
+    {
+      "path": "addons/gut/double_tools.gd.uid",
+      "local_blob": "0113fa67ce5da2d704641f0bb89e4048c8adf8b6",
+      "upstream_blob": "0113fa67ce5da2d704641f0bb89e4048c8adf8b6",
+      "match": true
+    },
+    {
+      "path": "addons/gut/doubler.gd",
+      "local_blob": "878b9e157bf4a49907fe103db17e04a2df6a1bd3",
+      "upstream_blob": "878b9e157bf4a49907fe103db17e04a2df6a1bd3",
+      "match": true
+    },
+    {
+      "path": "addons/gut/doubler.gd.uid",
+      "local_blob": "abcc296f3aa3a1cf4aa27b318a2f83d40d405f1c",
+      "upstream_blob": "abcc296f3aa3a1cf4aa27b318a2f83d40d405f1c",
+      "match": true
+    },
+    {
+      "path": "addons/gut/dynamic_gdscript.gd",
+      "local_blob": "2ce766766c73a5fe809aea9d94f8f94f9da7b338",
+      "upstream_blob": "2ce766766c73a5fe809aea9d94f8f94f9da7b338",
+      "match": true
+    },
+    {
+      "path": "addons/gut/dynamic_gdscript.gd.uid",
+      "local_blob": "3c64ffa251dac640e4d832c2d6db4ce411b593ba",
+      "upstream_blob": "3c64ffa251dac640e4d832c2d6db4ce411b593ba",
+      "match": true
+    },
+    {
+      "path": "addons/gut/editor_caret_context_notifier.gd",
+      "local_blob": "a1b2fd9cc05fe22535da91e39efbb4f70e448ea9",
+      "upstream_blob": "a1b2fd9cc05fe22535da91e39efbb4f70e448ea9",
+      "match": true
+    },
+    {
+      "path": "addons/gut/editor_caret_context_notifier.gd.uid",
+      "local_blob": "22cec653105828921b63c793e34cb87541f71052",
+      "upstream_blob": "22cec653105828921b63c793e34cb87541f71052",
+      "match": true
+    },
+    {
+      "path": "addons/gut/error_tracker.gd",
+      "local_blob": "c53c957f34d9c2b92c04a3103e47cad604d4cfd5",
+      "upstream_blob": "c53c957f34d9c2b92c04a3103e47cad604d4cfd5",
+      "match": true
+    },
+    {
+      "path": "addons/gut/error_tracker.gd.uid",
+      "local_blob": "40ca39292909a89448e2af57f25d07fbe48a94a6",
+      "upstream_blob": "40ca39292909a89448e2af57f25d07fbe48a94a6",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/AnonymousPro-Bold.ttf",
+      "local_blob": "1d4bf2b5265bfc9dcb92eeabd5d3691035361a9a",
+      "upstream_blob": "1d4bf2b5265bfc9dcb92eeabd5d3691035361a9a",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/AnonymousPro-Bold.ttf.import",
+      "local_blob": "23867ed44fa29a70a38d9a9dc8128d28059c437a",
+      "upstream_blob": "23867ed44fa29a70a38d9a9dc8128d28059c437a",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/AnonymousPro-BoldItalic.ttf",
+      "local_blob": "12863cadbec64a3f918932540eacf8d9c4d86c3a",
+      "upstream_blob": "12863cadbec64a3f918932540eacf8d9c4d86c3a",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/AnonymousPro-BoldItalic.ttf.import",
+      "local_blob": "0ec1e76d01e674e028da91d99cd336337f362b65",
+      "upstream_blob": "0ec1e76d01e674e028da91d99cd336337f362b65",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/AnonymousPro-Italic.ttf",
+      "local_blob": "f6870b7c4e5af796982cc026e159e844c5ad8233",
+      "upstream_blob": "f6870b7c4e5af796982cc026e159e844c5ad8233",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/AnonymousPro-Italic.ttf.import",
+      "local_blob": "b5610ecff814266e413c5ef800dbad315f9bd698",
+      "upstream_blob": "b5610ecff814266e413c5ef800dbad315f9bd698",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/AnonymousPro-Regular.ttf",
+      "local_blob": "57aa893826db03a74c98480093e5c9942798391b",
+      "upstream_blob": "57aa893826db03a74c98480093e5c9942798391b",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/AnonymousPro-Regular.ttf.import",
+      "local_blob": "82f2fc5dd27f53d8b7df12ce5abeb6fdfd1276c3",
+      "upstream_blob": "82f2fc5dd27f53d8b7df12ce5abeb6fdfd1276c3",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/CourierPrime-Bold.ttf",
+      "local_blob": "91d6de4f34673fd3030df55c98016ba84e5c8283",
+      "upstream_blob": "91d6de4f34673fd3030df55c98016ba84e5c8283",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/CourierPrime-Bold.ttf.import",
+      "local_blob": "c498c6c7096a16e8ca29ae9dd5c4de3445efe3f6",
+      "upstream_blob": "c498c6c7096a16e8ca29ae9dd5c4de3445efe3f6",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/CourierPrime-BoldItalic.ttf",
+      "local_blob": "0afaa98dffc35a90e900dfb15e142a7f71224c1b",
+      "upstream_blob": "0afaa98dffc35a90e900dfb15e142a7f71224c1b",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/CourierPrime-BoldItalic.ttf.import",
+      "local_blob": "30bf3fe6022c82515f9a0733a0014d388795ab95",
+      "upstream_blob": "30bf3fe6022c82515f9a0733a0014d388795ab95",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/CourierPrime-Italic.ttf",
+      "local_blob": "f8a20bd097284f65ea89f88f742f6d2278df9215",
+      "upstream_blob": "f8a20bd097284f65ea89f88f742f6d2278df9215",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/CourierPrime-Italic.ttf.import",
+      "local_blob": "ca308547b393313ba004b8d2660df939d9b69c5f",
+      "upstream_blob": "ca308547b393313ba004b8d2660df939d9b69c5f",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/CourierPrime-Regular.ttf",
+      "local_blob": "4f638f6992274404f825f3f943bb1d21b02888c2",
+      "upstream_blob": "4f638f6992274404f825f3f943bb1d21b02888c2",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/CourierPrime-Regular.ttf.import",
+      "local_blob": "fc5d760c81f481bbe2aab40268e9b5f8e05c4c80",
+      "upstream_blob": "fc5d760c81f481bbe2aab40268e9b5f8e05c4c80",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/LobsterTwo-Bold.ttf",
+      "local_blob": "2e979fbff2caae0ac51c9eb23d63d3f10cfc3b3b",
+      "upstream_blob": "2e979fbff2caae0ac51c9eb23d63d3f10cfc3b3b",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/LobsterTwo-Bold.ttf.import",
+      "local_blob": "f03d313c9b6bb17a4d6fe2b28d7959fa7c393e9d",
+      "upstream_blob": "f03d313c9b6bb17a4d6fe2b28d7959fa7c393e9d",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/LobsterTwo-BoldItalic.ttf",
+      "local_blob": "8bbf8d827893ecca3fcba0ba65f20a945f1bf543",
+      "upstream_blob": "8bbf8d827893ecca3fcba0ba65f20a945f1bf543",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/LobsterTwo-BoldItalic.ttf.import",
+      "local_blob": "36fb353ebb6f8c571d1906d802be5b23416fd804",
+      "upstream_blob": "36fb353ebb6f8c571d1906d802be5b23416fd804",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/LobsterTwo-Italic.ttf",
+      "local_blob": "b88ec1723c6cc760834716848772f4ca035cd5ea",
+      "upstream_blob": "b88ec1723c6cc760834716848772f4ca035cd5ea",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/LobsterTwo-Italic.ttf.import",
+      "local_blob": "faba19ba3a36d62b605dbc9f368e60008f9cdcd8",
+      "upstream_blob": "faba19ba3a36d62b605dbc9f368e60008f9cdcd8",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/LobsterTwo-Regular.ttf",
+      "local_blob": "556c45e7d1d6e89bcb94c012d14707cd97d4718b",
+      "upstream_blob": "556c45e7d1d6e89bcb94c012d14707cd97d4718b",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/LobsterTwo-Regular.ttf.import",
+      "local_blob": "56cdadb02d786ddeb8253f0ce0070c36ca3a4ecd",
+      "upstream_blob": "56cdadb02d786ddeb8253f0ce0070c36ca3a4ecd",
+      "match": true
+    },
+    {
+      "path": "addons/gut/fonts/OFL.txt",
+      "local_blob": "3ed0152c4cee56b8c8b39c94d80d3c0f9cf67ca7",
+      "upstream_blob": "3ed0152c4cee56b8c8b39c94d80d3c0f9cf67ca7",
+      "match": true
+    },
+    {
+      "path": "addons/gut/get_editor_interface.gd",
+      "local_blob": "6ad312a4eae523e6278ef294a96daa9d9fc9ea9a",
+      "upstream_blob": "6ad312a4eae523e6278ef294a96daa9d9fc9ea9a",
+      "match": true
+    },
+    {
+      "path": "addons/gut/get_editor_interface.gd.uid",
+      "local_blob": "56aa1c10504182cc8c13b1ccd237a7d80c696c8c",
+      "upstream_blob": "56aa1c10504182cc8c13b1ccd237a7d80c696c8c",
+      "match": true
+    },
+    {
+      "path": "addons/gut/godot_singletons.gd",
+      "local_blob": "2fab531b1a5b35f913eb5c500a562d578ffb4bd0",
+      "upstream_blob": "2fab531b1a5b35f913eb5c500a562d578ffb4bd0",
+      "match": true
+    },
+    {
+      "path": "addons/gut/godot_singletons.gd.uid",
+      "local_blob": "89afbb43181b4ce4b8cf603d2da3b1d057c4624d",
+      "upstream_blob": "89afbb43181b4ce4b8cf603d2da3b1d057c4624d",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/EditorRadioButton.tres",
+      "local_blob": "fa040281b8607b5aee6bbc5a4384c51064c24598",
+      "upstream_blob": "fa040281b8607b5aee6bbc5a4384c51064c24598",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/GutBottomPanel.gd",
+      "local_blob": "ce4986a0dd495e1078f819b1dbf4f7762383648e",
+      "upstream_blob": "391884810883ce3abd528a9bfbd31c9b1c41e622",
+      "match": false
+    },
+    {
+      "path": "addons/gut/gui/GutBottomPanel.gd.uid",
+      "local_blob": "0de51df098f6b99c10cf7d458e30145bbcab6dec",
+      "upstream_blob": "0de51df098f6b99c10cf7d458e30145bbcab6dec",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/GutBottomPanel.tscn",
+      "local_blob": "15cef4803443eab8f10c47199051525372b28795",
+      "upstream_blob": "15cef4803443eab8f10c47199051525372b28795",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/GutControl.gd",
+      "local_blob": "ba6382277b4be080be3437bde9095b9cdb1440c5",
+      "upstream_blob": "ba6382277b4be080be3437bde9095b9cdb1440c5",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/GutControl.gd.uid",
+      "local_blob": "5776194ff923ea64a80afdff0b8ce89d5ed5112b",
+      "upstream_blob": "5776194ff923ea64a80afdff0b8ce89d5ed5112b",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/GutControl.tscn",
+      "local_blob": "58301a21aa08a3c86504c565e0bee87404990483",
+      "upstream_blob": "58301a21aa08a3c86504c565e0bee87404990483",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/GutLogo.tscn",
+      "local_blob": "e73d259966f4ff2ecbc3ebf273eccc8fceab29ca",
+      "upstream_blob": "e73d259966f4ff2ecbc3ebf273eccc8fceab29ca",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/GutRunner.gd",
+      "local_blob": "767d4c8ea9e31bf076d115ffb990c03eda850334",
+      "upstream_blob": "767d4c8ea9e31bf076d115ffb990c03eda850334",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/GutRunner.gd.uid",
+      "local_blob": "b5971e8ca43f327152599c174aa0cb0e92e9274b",
+      "upstream_blob": "b5971e8ca43f327152599c174aa0cb0e92e9274b",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/GutRunner.tscn",
+      "local_blob": "a4e966fc89d174006657b3f7ac619daee4e76cfe",
+      "upstream_blob": "a4e966fc89d174006657b3f7ac619daee4e76cfe",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/GutSceneTheme.tres",
+      "local_blob": "157320aa149011cedbcf39490430ea559da4f35f",
+      "upstream_blob": "157320aa149011cedbcf39490430ea559da4f35f",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/MinGui.tscn",
+      "local_blob": "f347e5c51413d864bcfda926f0b29baef9ec7cb9",
+      "upstream_blob": "f347e5c51413d864bcfda926f0b29baef9ec7cb9",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/NormalGui.tscn",
+      "local_blob": "e729d0d741446a79741b4b12f5b153e0693e0476",
+      "upstream_blob": "e729d0d741446a79741b4b12f5b153e0693e0476",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/OutputText.gd",
+      "local_blob": "fddd9994fd5f9672d06208216e65d81bd6aa1295",
+      "upstream_blob": "fddd9994fd5f9672d06208216e65d81bd6aa1295",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/OutputText.gd.uid",
+      "local_blob": "7538795b1c8499f66369d651e67895f03904ffd5",
+      "upstream_blob": "7538795b1c8499f66369d651e67895f03904ffd5",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/OutputText.tscn",
+      "local_blob": "b666c1537b1229ba4e6bb2fe203e025c72bdc760",
+      "upstream_blob": "b666c1537b1229ba4e6bb2fe203e025c72bdc760",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/ResizeHandle.gd",
+      "local_blob": "a79f6e3739e924e7aed96f081e58d5c07facc5e1",
+      "upstream_blob": "a79f6e3739e924e7aed96f081e58d5c07facc5e1",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/ResizeHandle.gd.uid",
+      "local_blob": "a537485f0bff71007693e15393c3b3c4849b81de",
+      "upstream_blob": "a537485f0bff71007693e15393c3b3c4849b81de",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/ResizeHandle.tscn",
+      "local_blob": "b13d9e5aefaecf98fc3a5ebe0850537258b83e11",
+      "upstream_blob": "b13d9e5aefaecf98fc3a5ebe0850537258b83e11",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/ResultsTree.gd",
+      "local_blob": "45e5f2818a5bbbd85426cb6b8aead6d1bb6a1bd9",
+      "upstream_blob": "45e5f2818a5bbbd85426cb6b8aead6d1bb6a1bd9",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/ResultsTree.gd.uid",
+      "local_blob": "dee3727409297ee2bbf5445ef0ef3384571a2a01",
+      "upstream_blob": "dee3727409297ee2bbf5445ef0ef3384571a2a01",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/ResultsTree.tscn",
+      "local_blob": "8868f87c9cc543423a9f04bd9f90e3988bf51056",
+      "upstream_blob": "8868f87c9cc543423a9f04bd9f90e3988bf51056",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/RunAtCursor.gd",
+      "local_blob": "57475dfe66264f7a40f8303e941dbba038b6307e",
+      "upstream_blob": "57475dfe66264f7a40f8303e941dbba038b6307e",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/RunAtCursor.gd.uid",
+      "local_blob": "944da03f34beee4118287919b51836b83db4f6f7",
+      "upstream_blob": "944da03f34beee4118287919b51836b83db4f6f7",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/RunAtCursor.tscn",
+      "local_blob": "8fa5886d17fc0f2f55bf81f1de477229b04cb539",
+      "upstream_blob": "8fa5886d17fc0f2f55bf81f1de477229b04cb539",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/RunExternally.gd",
+      "local_blob": "d98571be1912b39377bf4ca65c5834a7473c285c",
+      "upstream_blob": "d98571be1912b39377bf4ca65c5834a7473c285c",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/RunExternally.gd.uid",
+      "local_blob": "2be6465dead4c85fa25ddb38db21dd824020de35",
+      "upstream_blob": "2be6465dead4c85fa25ddb38db21dd824020de35",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/RunExternally.tscn",
+      "local_blob": "c72926d12ee664815f222e7097f453560e3186de",
+      "upstream_blob": "c72926d12ee664815f222e7097f453560e3186de",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/RunResults.gd",
+      "local_blob": "83c9f5eec0d12f0e7d2f08662293da62470d8577",
+      "upstream_blob": "83c9f5eec0d12f0e7d2f08662293da62470d8577",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/RunResults.gd.uid",
+      "local_blob": "27be8b7a525376cdd4938d356ac20ca1a7ab447f",
+      "upstream_blob": "27be8b7a525376cdd4938d356ac20ca1a7ab447f",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/RunResults.tscn",
+      "local_blob": "240016862c1180a3788f0e4e004bb79893e388e9",
+      "upstream_blob": "240016862c1180a3788f0e4e004bb79893e388e9",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/Settings.tscn",
+      "local_blob": "d82774052a1c2d8145fe61ecab7f9fa584022e9b",
+      "upstream_blob": "d82774052a1c2d8145fe61ecab7f9fa584022e9b",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/ShellOutOptions.gd",
+      "local_blob": "a101fca8cbe414a71d1c2240de65723c7ae9bda0",
+      "upstream_blob": "a101fca8cbe414a71d1c2240de65723c7ae9bda0",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/ShellOutOptions.gd.uid",
+      "local_blob": "22c90ecf90f840632a3692aa5a41a904fcb4fb84",
+      "upstream_blob": "22c90ecf90f840632a3692aa5a41a904fcb4fb84",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/ShellOutOptions.tscn",
+      "local_blob": "72442a5d2c453adf2788fb8e54e4d1fd6ba142a9",
+      "upstream_blob": "72442a5d2c453adf2788fb8e54e4d1fd6ba142a9",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/ShortcutButton.gd",
+      "local_blob": "f6afafccf9985d1773985a0746215222ee33ecd4",
+      "upstream_blob": "f6afafccf9985d1773985a0746215222ee33ecd4",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/ShortcutButton.gd.uid",
+      "local_blob": "1e756d874c9fbe8b9322280baebf7c5a433ae0ae",
+      "upstream_blob": "1e756d874c9fbe8b9322280baebf7c5a433ae0ae",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/ShortcutButton.tscn",
+      "local_blob": "896854a33f41eb320adf4ac5b058df2d40c869a6",
+      "upstream_blob": "896854a33f41eb320adf4ac5b058df2d40c869a6",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/ShortcutDialog.gd",
+      "local_blob": "283de1d21c33d8a9b3c1488f7d01536a568d8de5",
+      "upstream_blob": "283de1d21c33d8a9b3c1488f7d01536a568d8de5",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/ShortcutDialog.gd.uid",
+      "local_blob": "7883ae07e0b972fe96fce4f5b341f41c6369822e",
+      "upstream_blob": "7883ae07e0b972fe96fce4f5b341f41c6369822e",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/ShortcutDialog.tscn",
+      "local_blob": "546d4e1fe91c9ce49187d6cea4a4efc15d4bbcc9",
+      "upstream_blob": "546d4e1fe91c9ce49187d6cea4a4efc15d4bbcc9",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/about.gd",
+      "local_blob": "b982207d92bbef6e4c880e9b49fbe505f4d5b418",
+      "upstream_blob": "b982207d92bbef6e4c880e9b49fbe505f4d5b418",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/about.gd.uid",
+      "local_blob": "beeb0f82f4da5aba4797eb071cd5ed1f44d571a4",
+      "upstream_blob": "beeb0f82f4da5aba4797eb071cd5ed1f44d571a4",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/about.tscn",
+      "local_blob": "bddb85290ddcd9c274d55601496d5995f369f585",
+      "upstream_blob": "bddb85290ddcd9c274d55601496d5995f369f585",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/arrow.png",
+      "local_blob": "d407714ccdeb1e30c6e363aab27146d3f9a03e97",
+      "upstream_blob": "d407714ccdeb1e30c6e363aab27146d3f9a03e97",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/arrow.png.import",
+      "local_blob": "9c5e98c27758af1106bb7b09c17b196a6b3aaac6",
+      "upstream_blob": "9c5e98c27758af1106bb7b09c17b196a6b3aaac6",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/check_for_update.gd",
+      "local_blob": "821baf807ad44d1d2afd92dbf910dde5d4f8dd78",
+      "upstream_blob": "821baf807ad44d1d2afd92dbf910dde5d4f8dd78",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/check_for_update.gd.uid",
+      "local_blob": "eee7c254c1442be7e9a8834436b74df0f059cfb8",
+      "upstream_blob": "eee7c254c1442be7e9a8834436b74df0f059cfb8",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/check_for_update.tscn",
+      "local_blob": "3b1fca7f70a6154c348397c0d4230e4fecea069a",
+      "upstream_blob": "3b1fca7f70a6154c348397c0d4230e4fecea069a",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/editor_globals.gd",
+      "local_blob": "da64eb45741376d03a7f6dd206e174e7694e098c",
+      "upstream_blob": "da64eb45741376d03a7f6dd206e174e7694e098c",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/editor_globals.gd.uid",
+      "local_blob": "c3ae213f4f735562074311c39b31a1fc9dccb225",
+      "upstream_blob": "c3ae213f4f735562074311c39b31a1fc9dccb225",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/gut_config_gui.gd",
+      "local_blob": "52e38674cfe82099c520eea636c7b7eca2fe6d7e",
+      "upstream_blob": "52e38674cfe82099c520eea636c7b7eca2fe6d7e",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/gut_config_gui.gd.uid",
+      "local_blob": "3aa4cd472c02deedcef2862875340b2015cd5bac",
+      "upstream_blob": "3aa4cd472c02deedcef2862875340b2015cd5bac",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/gut_dock.gd",
+      "local_blob": "08155d375747bc0e1b685730113b91a50c9c60ed",
+      "upstream_blob": "08155d375747bc0e1b685730113b91a50c9c60ed",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/gut_dock.gd.uid",
+      "local_blob": "95a4bccbb4510a4680a6170a9f5661cf51010b18",
+      "upstream_blob": "95a4bccbb4510a4680a6170a9f5661cf51010b18",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/gut_gui.gd",
+      "local_blob": "618e19962fe5eded8333dbd5822b6afe94fcd5cb",
+      "upstream_blob": "618e19962fe5eded8333dbd5822b6afe94fcd5cb",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/gut_gui.gd.uid",
+      "local_blob": "329177a2e4fea61662b0af8ba7a30ba8d956ae21",
+      "upstream_blob": "329177a2e4fea61662b0af8ba7a30ba8d956ae21",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/gut_logo.gd",
+      "local_blob": "1d88b0d465102c81f5f23728c6d2c67efcab98ee",
+      "upstream_blob": "1d88b0d465102c81f5f23728c6d2c67efcab98ee",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/gut_logo.gd.uid",
+      "local_blob": "359575dedbcb6abcac4dac849f628de2c884b6a8",
+      "upstream_blob": "359575dedbcb6abcac4dac849f628de2c884b6a8",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/gut_user_preferences.gd",
+      "local_blob": "1e22c023d9e3b60acca5d8e9d39aac64eb52a61c",
+      "upstream_blob": "1e22c023d9e3b60acca5d8e9d39aac64eb52a61c",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/gut_user_preferences.gd.uid",
+      "local_blob": "d4f3d4dff5a35ebf38335759e9d71fdedefa360f",
+      "upstream_blob": "d4f3d4dff5a35ebf38335759e9d71fdedefa360f",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/option_maker.gd",
+      "local_blob": "a2b1473f5f011c50f5c9ec0e9af356a18c66a88d",
+      "upstream_blob": "a2b1473f5f011c50f5c9ec0e9af356a18c66a88d",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/option_maker.gd.uid",
+      "local_blob": "13a94b4c73ea364deefa3bff745f5a0fb508c81f",
+      "upstream_blob": "13a94b4c73ea364deefa3bff745f5a0fb508c81f",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/panel_controls.gd",
+      "local_blob": "227322e9c7fd69cac10ab657a22243e809bc53a4",
+      "upstream_blob": "227322e9c7fd69cac10ab657a22243e809bc53a4",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/panel_controls.gd.uid",
+      "local_blob": "3b6d8f40640746674cfef635bcccd60e5978b50d",
+      "upstream_blob": "3b6d8f40640746674cfef635bcccd60e5978b50d",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/play.png",
+      "local_blob": "06fbff3bf95daacb8079f76ebd4230627ac7fb09",
+      "upstream_blob": "06fbff3bf95daacb8079f76ebd4230627ac7fb09",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/play.png.import",
+      "local_blob": "e1a8f0ab728d51205cc1f05955a1be7987cc5b1e",
+      "upstream_blob": "e1a8f0ab728d51205cc1f05955a1be7987cc5b1e",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/run_from_editor.gd",
+      "local_blob": "1d5d77bcaea0ff1bbc72cead908f12efc2d8c250",
+      "upstream_blob": "1d5d77bcaea0ff1bbc72cead908f12efc2d8c250",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/run_from_editor.gd.uid",
+      "local_blob": "b782883fed4088367d1fe3ec3444cc32a475c180",
+      "upstream_blob": "b782883fed4088367d1fe3ec3444cc32a475c180",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/run_from_editor.tscn",
+      "local_blob": "a979090354c7780f9ceffb4f81689d39b2f36435",
+      "upstream_blob": "a979090354c7780f9ceffb4f81689d39b2f36435",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/update_required.gd",
+      "local_blob": "55edfc3275f2f3c296810744f20145b0a6653639",
+      "upstream_blob": "55edfc3275f2f3c296810744f20145b0a6653639",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/update_required.gd.uid",
+      "local_blob": "972c2ac9f0c98bad1c18ebe1c19c392be5092a24",
+      "upstream_blob": "972c2ac9f0c98bad1c18ebe1c19c392be5092a24",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gui/update_required.tscn",
+      "local_blob": "bfd21a990b52a5f14935c90c40773543fb3c8640",
+      "upstream_blob": "bfd21a990b52a5f14935c90c40773543fb3c8640",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut.gd",
+      "local_blob": "cd8f1980f9d0bbdaa2aa2ffd4b24f05ac7616bd1",
+      "upstream_blob": "cd8f1980f9d0bbdaa2aa2ffd4b24f05ac7616bd1",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut.gd.uid",
+      "local_blob": "8b845144a295d1c7d87acb1100c3d2e24ac7b333",
+      "upstream_blob": "8b845144a295d1c7d87acb1100c3d2e24ac7b333",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_cmdln.gd",
+      "local_blob": "51c2937a0f30fc60a61da4144469692365e67926",
+      "upstream_blob": "51c2937a0f30fc60a61da4144469692365e67926",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_cmdln.gd.uid",
+      "local_blob": "4766ae767e5f3ff7911450324567ced4b685d1a2",
+      "upstream_blob": "4766ae767e5f3ff7911450324567ced4b685d1a2",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_config.gd",
+      "local_blob": "0d4f949547e2aaa88223ecac64e42c896ca773e7",
+      "upstream_blob": "0d4f949547e2aaa88223ecac64e42c896ca773e7",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_config.gd.uid",
+      "local_blob": "a1644762d8e33ce38933cb3aa9d9d11941e9e0b2",
+      "upstream_blob": "a1644762d8e33ce38933cb3aa9d9d11941e9e0b2",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_constants.gd",
+      "local_blob": "e1b964dbb3edc4faaba66b88ce697a4e7e1fd8fb",
+      "upstream_blob": "e1b964dbb3edc4faaba66b88ce697a4e7e1fd8fb",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_constants.gd.uid",
+      "local_blob": "ef3bd6b9c7b20985ccffc631d7c7c65f16705843",
+      "upstream_blob": "ef3bd6b9c7b20985ccffc631d7c7c65f16705843",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_fonts.gd",
+      "local_blob": "875aef64f998e69d4025fb7bc9c39a600636432a",
+      "upstream_blob": "875aef64f998e69d4025fb7bc9c39a600636432a",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_fonts.gd.uid",
+      "local_blob": "12d85fb7095665f2135523cc99d50f83ca3c59d7",
+      "upstream_blob": "12d85fb7095665f2135523cc99d50f83ca3c59d7",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_loader.gd",
+      "local_blob": "28d3f38410edba3f2b21b4b0399f90000db870b6",
+      "upstream_blob": "28d3f38410edba3f2b21b4b0399f90000db870b6",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_loader.gd.uid",
+      "local_blob": "de5b25dd0a08adfa77e713ca5375ead1ba57bd8a",
+      "upstream_blob": "de5b25dd0a08adfa77e713ca5375ead1ba57bd8a",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_loader_the_scene.tscn",
+      "local_blob": "8fbd0101f023d749b5278d2490f3455b9cf80bbf",
+      "upstream_blob": "8fbd0101f023d749b5278d2490f3455b9cf80bbf",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_menu.gd",
+      "local_blob": "9e5d055fa152076a764296dd830ce69c855927f5",
+      "upstream_blob": "9e5d055fa152076a764296dd830ce69c855927f5",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_menu.gd.uid",
+      "local_blob": "53a33c7c16ec83097abce528188e7f371c611860",
+      "upstream_blob": "53a33c7c16ec83097abce528188e7f371c611860",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_plugin.gd",
+      "local_blob": "01b2f41677670973dc7e14595716c5b70ac57b78",
+      "upstream_blob": "01b2f41677670973dc7e14595716c5b70ac57b78",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_plugin.gd.uid",
+      "local_blob": "25811f96dc305c9e2775690811fa1d9d3e5adf11",
+      "upstream_blob": "25811f96dc305c9e2775690811fa1d9d3e5adf11",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_to_move.gd",
+      "local_blob": "925f281779446533875b6703172616c08e7e994e",
+      "upstream_blob": "925f281779446533875b6703172616c08e7e994e",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_to_move.gd.uid",
+      "local_blob": "a85c47585ecac1d52f8badedb9c98b967359a8f5",
+      "upstream_blob": "a85c47585ecac1d52f8badedb9c98b967359a8f5",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_tracked_error.gd",
+      "local_blob": "729a26f433f4bc2e8df32e6e60a4a227d913f8f2",
+      "upstream_blob": "729a26f433f4bc2e8df32e6e60a4a227d913f8f2",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_tracked_error.gd.uid",
+      "local_blob": "de081abae06f72d6618ce057a0539fc753bb6902",
+      "upstream_blob": "de081abae06f72d6618ce057a0539fc753bb6902",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_vscode_debugger.gd",
+      "local_blob": "03f04bd04444691bba50ae9dc2ce58c54af29473",
+      "upstream_blob": "03f04bd04444691bba50ae9dc2ce58c54af29473",
+      "match": true
+    },
+    {
+      "path": "addons/gut/gut_vscode_debugger.gd.uid",
+      "local_blob": "a470c0612d8fb3653ae0c12e8f128c3c944ee104",
+      "upstream_blob": "a470c0612d8fb3653ae0c12e8f128c3c944ee104",
+      "match": true
+    },
+    {
+      "path": "addons/gut/hook_script.gd",
+      "local_blob": "cbc9fd16917eeb7469ed2d944786b39a54a7b90a",
+      "upstream_blob": "cbc9fd16917eeb7469ed2d944786b39a54a7b90a",
+      "match": true
+    },
+    {
+      "path": "addons/gut/hook_script.gd.uid",
+      "local_blob": "a24103bd965a0ccd10f60040ee4b61d5285d52df",
+      "upstream_blob": "a24103bd965a0ccd10f60040ee4b61d5285d52df",
+      "match": true
+    },
+    {
+      "path": "addons/gut/icon.png",
+      "local_blob": "9ad6a1dd9959cc5f88d593408c8adbdbd18e7639",
+      "upstream_blob": "9ad6a1dd9959cc5f88d593408c8adbdbd18e7639",
+      "match": true
+    },
+    {
+      "path": "addons/gut/icon.png.import",
+      "local_blob": "e127d29b854664be90935695e046ef1ce09b7d8a",
+      "upstream_blob": "e127d29b854664be90935695e046ef1ce09b7d8a",
+      "match": true
+    },
+    {
+      "path": "addons/gut/images/Folder.svg",
+      "local_blob": "00ff7a95e94769f7bfc538bb58ffde54ec398f0e",
+      "upstream_blob": "00ff7a95e94769f7bfc538bb58ffde54ec398f0e",
+      "match": true
+    },
+    {
+      "path": "addons/gut/images/Folder.svg.import",
+      "local_blob": "2ac0e4af55988aa97822b6e79947ae3207859587",
+      "upstream_blob": "2ac0e4af55988aa97822b6e79947ae3207859587",
+      "match": true
+    },
+    {
+      "path": "addons/gut/images/GutIconV2_base.png",
+      "local_blob": "ff4caff60091cdddeb88188d0dbc6405f2846d15",
+      "upstream_blob": "ff4caff60091cdddeb88188d0dbc6405f2846d15",
+      "match": true
+    },
+    {
+      "path": "addons/gut/images/GutIconV2_base.png.import",
+      "local_blob": "a7e5ce4ef1061b67bd869fd02d92774321bd5102",
+      "upstream_blob": "a7e5ce4ef1061b67bd869fd02d92774321bd5102",
+      "match": true
+    },
+    {
+      "path": "addons/gut/images/GutIconV2_no_shine.png",
+      "local_blob": "4d917ba98819b4b1c8b543b768681a0f832db3ae",
+      "upstream_blob": "4d917ba98819b4b1c8b543b768681a0f832db3ae",
+      "match": true
+    },
+    {
+      "path": "addons/gut/images/GutIconV2_no_shine.png.import",
+      "local_blob": "15739a15d2b69beecca46e79bc56b6be5efa4c20",
+      "upstream_blob": "15739a15d2b69beecca46e79bc56b6be5efa4c20",
+      "match": true
+    },
+    {
+      "path": "addons/gut/images/HSplitContainer.svg",
+      "local_blob": "8def1c0f7525c75ace48f155c036b249578c6312",
+      "upstream_blob": "8def1c0f7525c75ace48f155c036b249578c6312",
+      "match": true
+    },
+    {
+      "path": "addons/gut/images/HSplitContainer.svg.import",
+      "local_blob": "37a460aa010ec7538167d244434afd1a4d26b8cc",
+      "upstream_blob": "37a460aa010ec7538167d244434afd1a4d26b8cc",
+      "match": true
+    },
+    {
+      "path": "addons/gut/images/Script.svg",
+      "local_blob": "b105e17e3a589893fb09579298f6e95b94f276a8",
+      "upstream_blob": "b105e17e3a589893fb09579298f6e95b94f276a8",
+      "match": true
+    },
+    {
+      "path": "addons/gut/images/Script.svg.import",
+      "local_blob": "8dc4fbf85bbaceef777ad4f865c9194398399c9b",
+      "upstream_blob": "8dc4fbf85bbaceef777ad4f865c9194398399c9b",
+      "match": true
+    },
+    {
+      "path": "addons/gut/images/VSplitContainer.svg",
+      "local_blob": "84ecd623440bd8de57c4c0746b625eb96b9bd267",
+      "upstream_blob": "84ecd623440bd8de57c4c0746b625eb96b9bd267",
+      "match": true
+    },
+    {
+      "path": "addons/gut/images/VSplitContainer.svg.import",
+      "local_blob": "0dd7f164fc1a790469ec3e51e73c28509d670f52",
+      "upstream_blob": "0dd7f164fc1a790469ec3e51e73c28509d670f52",
+      "match": true
+    },
+    {
+      "path": "addons/gut/images/eyey.png",
+      "local_blob": "d3d388ae28bae0480c66b636dc2e2e3e2443e182",
+      "upstream_blob": "d3d388ae28bae0480c66b636dc2e2e3e2443e182",
+      "match": true
+    },
+    {
+      "path": "addons/gut/images/eyey.png.import",
+      "local_blob": "a30299e4695e7e47b96e9afad7291c9de175b2a1",
+      "upstream_blob": "a30299e4695e7e47b96e9afad7291c9de175b2a1",
+      "match": true
+    },
+    {
+      "path": "addons/gut/images/green.png",
+      "local_blob": "c81fd09d931c7ac01599424b0d0d8eba5f0e3ef4",
+      "upstream_blob": "c81fd09d931c7ac01599424b0d0d8eba5f0e3ef4",
+      "match": true
+    },
+    {
+      "path": "addons/gut/images/green.png.import",
+      "local_blob": "25c077010867fd2b1d21b6f08b4f0371059cd5b7",
+      "upstream_blob": "25c077010867fd2b1d21b6f08b4f0371059cd5b7",
+      "match": true
+    },
+    {
+      "path": "addons/gut/images/red.png",
+      "local_blob": "3d9dec14b3dd89ec36dbb5b7008c36a10afe8e4b",
+      "upstream_blob": "3d9dec14b3dd89ec36dbb5b7008c36a10afe8e4b",
+      "match": true
+    },
+    {
+      "path": "addons/gut/images/red.png.import",
+      "local_blob": "3edaaa6b54988efceed7e382bf05c6b65fef4c3c",
+      "upstream_blob": "3edaaa6b54988efceed7e382bf05c6b65fef4c3c",
+      "match": true
+    },
+    {
+      "path": "addons/gut/images/yellow.png",
+      "local_blob": "8b7dc35b0fc95b004901c205612515c2c3621942",
+      "upstream_blob": "8b7dc35b0fc95b004901c205612515c2c3621942",
+      "match": true
+    },
+    {
+      "path": "addons/gut/images/yellow.png.import",
+      "local_blob": "c56b0a8c60c5d38a66bd7e65cc094b78af9073d1",
+      "upstream_blob": "c56b0a8c60c5d38a66bd7e65cc094b78af9073d1",
+      "match": true
+    },
+    {
+      "path": "addons/gut/inner_class_registry.gd",
+      "local_blob": "cf17a746bcb668523022a77e676eae37f54a7be9",
+      "upstream_blob": "cf17a746bcb668523022a77e676eae37f54a7be9",
+      "match": true
+    },
+    {
+      "path": "addons/gut/inner_class_registry.gd.uid",
+      "local_blob": "ebb01e015f10fa401b69793affc7246a95ff1bf8",
+      "upstream_blob": "ebb01e015f10fa401b69793affc7246a95ff1bf8",
+      "match": true
+    },
+    {
+      "path": "addons/gut/input_factory.gd",
+      "local_blob": "e04b44165854d736771281781abb6d0b20a65e14",
+      "upstream_blob": "e04b44165854d736771281781abb6d0b20a65e14",
+      "match": true
+    },
+    {
+      "path": "addons/gut/input_factory.gd.uid",
+      "local_blob": "df4fdecbae1cc7de0c61b799f5362cdb9e37fb63",
+      "upstream_blob": "df4fdecbae1cc7de0c61b799f5362cdb9e37fb63",
+      "match": true
+    },
+    {
+      "path": "addons/gut/input_sender.gd",
+      "local_blob": "5ea623ddc448e0f2c55bec139aa66d1736e33a11",
+      "upstream_blob": "5ea623ddc448e0f2c55bec139aa66d1736e33a11",
+      "match": true
+    },
+    {
+      "path": "addons/gut/input_sender.gd.uid",
+      "local_blob": "1ff32fc3ad588aeabeb3852ce190f9dd97630e63",
+      "upstream_blob": "1ff32fc3ad588aeabeb3852ce190f9dd97630e63",
+      "match": true
+    },
+    {
+      "path": "addons/gut/junit_xml_export.gd",
+      "local_blob": "466e4379641b0133af4da2a0655a14266f43b41e",
+      "upstream_blob": "466e4379641b0133af4da2a0655a14266f43b41e",
+      "match": true
+    },
+    {
+      "path": "addons/gut/junit_xml_export.gd.uid",
+      "local_blob": "ccf518ecf9d9ddf307794f07da69fc0de5f479cc",
+      "upstream_blob": "ccf518ecf9d9ddf307794f07da69fc0de5f479cc",
+      "match": true
+    },
+    {
+      "path": "addons/gut/lazy_loader.gd",
+      "local_blob": "9d42fa038f882957db62786dc54bf982cd1b8fea",
+      "upstream_blob": "9d42fa038f882957db62786dc54bf982cd1b8fea",
+      "match": true
+    },
+    {
+      "path": "addons/gut/lazy_loader.gd.uid",
+      "local_blob": "0ce4b79134e058a276a2ba30cc3d29a8a16db14a",
+      "upstream_blob": "0ce4b79134e058a276a2ba30cc3d29a8a16db14a",
+      "match": true
+    },
+    {
+      "path": "addons/gut/logger.gd",
+      "local_blob": "d9ce7238fc67aa8549bc2e483cc815c5d479395d",
+      "upstream_blob": "d9ce7238fc67aa8549bc2e483cc815c5d479395d",
+      "match": true
+    },
+    {
+      "path": "addons/gut/logger.gd.uid",
+      "local_blob": "dc0510b259a6068d2a9c50f9897c5efc83830cd8",
+      "upstream_blob": "dc0510b259a6068d2a9c50f9897c5efc83830cd8",
+      "match": true
+    },
+    {
+      "path": "addons/gut/menu_manager.gd.uid",
+      "local_blob": "5a157a46bb4caed90008ec513587ca9952363a49",
+      "upstream_blob": "5a157a46bb4caed90008ec513587ca9952363a49",
+      "match": true
+    },
+    {
+      "path": "addons/gut/method_maker.gd",
+      "local_blob": "540982d6adf366f91cb09a3788b540bae88ec7a5",
+      "upstream_blob": "540982d6adf366f91cb09a3788b540bae88ec7a5",
+      "match": true
+    },
+    {
+      "path": "addons/gut/method_maker.gd.uid",
+      "local_blob": "e57102f09e87a468be38c42b8182eea774e35080",
+      "upstream_blob": "e57102f09e87a468be38c42b8182eea774e35080",
+      "match": true
+    },
+    {
+      "path": "addons/gut/one_to_many.gd",
+      "local_blob": "652c0f7ce7c9a9227ea4657c5a37549c2ed3ce28",
+      "upstream_blob": "652c0f7ce7c9a9227ea4657c5a37549c2ed3ce28",
+      "match": true
+    },
+    {
+      "path": "addons/gut/one_to_many.gd.uid",
+      "local_blob": "62745fecd2c690e36984d6d02e527049e9a38267",
+      "upstream_blob": "62745fecd2c690e36984d6d02e527049e9a38267",
+      "match": true
+    },
+    {
+      "path": "addons/gut/orphan_counter.gd",
+      "local_blob": "ea9057c7ad042c9c54fca0c6a55e163af91fb30c",
+      "upstream_blob": "ea9057c7ad042c9c54fca0c6a55e163af91fb30c",
+      "match": true
+    },
+    {
+      "path": "addons/gut/orphan_counter.gd.uid",
+      "local_blob": "e67f4a21835d6bcadeec3b256e2076a2d2bf7e62",
+      "upstream_blob": "e67f4a21835d6bcadeec3b256e2076a2d2bf7e62",
+      "match": true
+    },
+    {
+      "path": "addons/gut/parameter_factory.gd",
+      "local_blob": "906545a816fac0e5f4a9fed3f6e9b6f9761eb0d2",
+      "upstream_blob": "906545a816fac0e5f4a9fed3f6e9b6f9761eb0d2",
+      "match": true
+    },
+    {
+      "path": "addons/gut/parameter_factory.gd.uid",
+      "local_blob": "c02e8081f8c6e215e1b4520b6b878f9923389555",
+      "upstream_blob": "c02e8081f8c6e215e1b4520b6b878f9923389555",
+      "match": true
+    },
+    {
+      "path": "addons/gut/parameter_handler.gd",
+      "local_blob": "794d693472972034c89606b5b53d4b5540d8d1af",
+      "upstream_blob": "794d693472972034c89606b5b53d4b5540d8d1af",
+      "match": true
+    },
+    {
+      "path": "addons/gut/parameter_handler.gd.uid",
+      "local_blob": "355ad4f11b75715d93d8a261a8dcad751c9bf712",
+      "upstream_blob": "355ad4f11b75715d93d8a261a8dcad751c9bf712",
+      "match": true
+    },
+    {
+      "path": "addons/gut/plugin.cfg",
+      "local_blob": "64cd593b7c57492096820583d785e9fef4ddf092",
+      "upstream_blob": "64cd593b7c57492096820583d785e9fef4ddf092",
+      "match": true
+    },
+    {
+      "path": "addons/gut/printers.gd",
+      "local_blob": "9742356fc2d4e6921a076c16e8df3749014e1bd4",
+      "upstream_blob": "9742356fc2d4e6921a076c16e8df3749014e1bd4",
+      "match": true
+    },
+    {
+      "path": "addons/gut/printers.gd.uid",
+      "local_blob": "9880ad241b59095996dacc103b32ba3b8634e76c",
+      "upstream_blob": "9880ad241b59095996dacc103b32ba3b8634e76c",
+      "match": true
+    },
+    {
+      "path": "addons/gut/result_exporter.gd",
+      "local_blob": "ee5a5aeb27fe83de3fb7f40468490da3dd69789a",
+      "upstream_blob": "ee5a5aeb27fe83de3fb7f40468490da3dd69789a",
+      "match": true
+    },
+    {
+      "path": "addons/gut/result_exporter.gd.uid",
+      "local_blob": "704483246ca715e6df03d1e4f129f5758ca782fa",
+      "upstream_blob": "704483246ca715e6df03d1e4f129f5758ca782fa",
+      "match": true
+    },
+    {
+      "path": "addons/gut/script_parser.gd",
+      "local_blob": "ffde3998b54d2e644e33abefa94dc7cd4a1bbf9c",
+      "upstream_blob": "ffde3998b54d2e644e33abefa94dc7cd4a1bbf9c",
+      "match": true
+    },
+    {
+      "path": "addons/gut/script_parser.gd.uid",
+      "local_blob": "ab606339896770a26ecfb22a2588291a84b90dfb",
+      "upstream_blob": "ab606339896770a26ecfb22a2588291a84b90dfb",
+      "match": true
+    },
+    {
+      "path": "addons/gut/signal_watcher.gd",
+      "local_blob": "0ffc1f69134e648d6a8eb75de79bd7e49c858b8f",
+      "upstream_blob": "0ffc1f69134e648d6a8eb75de79bd7e49c858b8f",
+      "match": true
+    },
+    {
+      "path": "addons/gut/signal_watcher.gd.uid",
+      "local_blob": "f2ca904369f073a54fa7ad531ce31f80b2422f35",
+      "upstream_blob": "f2ca904369f073a54fa7ad531ce31f80b2422f35",
+      "match": true
+    },
+    {
+      "path": "addons/gut/singleton_parser.gd",
+      "local_blob": "2c5f002dec030ec8f55432dfdc27a0b94b7f234c",
+      "upstream_blob": "2c5f002dec030ec8f55432dfdc27a0b94b7f234c",
+      "match": true
+    },
+    {
+      "path": "addons/gut/singleton_parser.gd.uid",
+      "local_blob": "74a6ff4590832dd608dd79d45f0eeded85a63d4a",
+      "upstream_blob": "74a6ff4590832dd608dd79d45f0eeded85a63d4a",
+      "match": true
+    },
+    {
+      "path": "addons/gut/source_code_pro.fnt",
+      "local_blob": "eb6b9b859954c85bc878e93e6893d6f552b01a9e",
+      "upstream_blob": "eb6b9b859954c85bc878e93e6893d6f552b01a9e",
+      "match": true
+    },
+    {
+      "path": "addons/gut/source_code_pro.fnt.import",
+      "local_blob": "a2bf84963c50f1c608b2cc0eaf15e862cfaed77f",
+      "upstream_blob": "a2bf84963c50f1c608b2cc0eaf15e862cfaed77f",
+      "match": true
+    },
+    {
+      "path": "addons/gut/spy.gd",
+      "local_blob": "0441ba94d9bf2e1f28a9d9742eae4e552ce0a401",
+      "upstream_blob": "0441ba94d9bf2e1f28a9d9742eae4e552ce0a401",
+      "match": true
+    },
+    {
+      "path": "addons/gut/spy.gd.uid",
+      "local_blob": "40add5138a48ab7fca46d7110def1a542ce9e0fd",
+      "upstream_blob": "40add5138a48ab7fca46d7110def1a542ce9e0fd",
+      "match": true
+    },
+    {
+      "path": "addons/gut/strutils.gd",
+      "local_blob": "d9450a0079eba1d875bc998495956b6c7115129c",
+      "upstream_blob": "d9450a0079eba1d875bc998495956b6c7115129c",
+      "match": true
+    },
+    {
+      "path": "addons/gut/strutils.gd.uid",
+      "local_blob": "87b98e92c72ca2c36f07b4a1a2fc796e1e8cdde3",
+      "upstream_blob": "87b98e92c72ca2c36f07b4a1a2fc796e1e8cdde3",
+      "match": true
+    },
+    {
+      "path": "addons/gut/stub_params.gd",
+      "local_blob": "8c7157abf5657f85910eae477a98d68735c74bc5",
+      "upstream_blob": "8c7157abf5657f85910eae477a98d68735c74bc5",
+      "match": true
+    },
+    {
+      "path": "addons/gut/stub_params.gd.uid",
+      "local_blob": "a5ba1a3276a432fd0a65e784c472c47bb0753693",
+      "upstream_blob": "a5ba1a3276a432fd0a65e784c472c47bb0753693",
+      "match": true
+    },
+    {
+      "path": "addons/gut/stubber.gd",
+      "local_blob": "eda7ee9c05387b7cc8d0acb75891b12b29bc8c05",
+      "upstream_blob": "eda7ee9c05387b7cc8d0acb75891b12b29bc8c05",
+      "match": true
+    },
+    {
+      "path": "addons/gut/stubber.gd.uid",
+      "local_blob": "3db8dc1a3b6ff90f21125ddc4db32e4f127411c8",
+      "upstream_blob": "3db8dc1a3b6ff90f21125ddc4db32e4f127411c8",
+      "match": true
+    },
+    {
+      "path": "addons/gut/stubs.gd",
+      "local_blob": "4fe25897bc262fb5395d17d50260d8a9066efc83",
+      "upstream_blob": "4fe25897bc262fb5395d17d50260d8a9066efc83",
+      "match": true
+    },
+    {
+      "path": "addons/gut/stubs.gd.uid",
+      "local_blob": "ae47d19c8ba7a7981f3c4d46dd9d9a1df79f2022",
+      "upstream_blob": "ae47d19c8ba7a7981f3c4d46dd9d9a1df79f2022",
+      "match": true
+    },
+    {
+      "path": "addons/gut/summary.gd",
+      "local_blob": "0b862c00f5fefebefda3ae6480bc25ca360bfe80",
+      "upstream_blob": "0b862c00f5fefebefda3ae6480bc25ca360bfe80",
+      "match": true
+    },
+    {
+      "path": "addons/gut/summary.gd.uid",
+      "local_blob": "d8ccd92ad542b039ec19041974569ebe80c8a6a9",
+      "upstream_blob": "d8ccd92ad542b039ec19041974569ebe80c8a6a9",
+      "match": true
+    },
+    {
+      "path": "addons/gut/test.gd",
+      "local_blob": "fd41caa7723274710b6a2d4422ba561cb2faaabd",
+      "upstream_blob": "fd41caa7723274710b6a2d4422ba561cb2faaabd",
+      "match": true
+    },
+    {
+      "path": "addons/gut/test.gd.uid",
+      "local_blob": "222586f8b3c66d1f087646ddedd322fd4c75b439",
+      "upstream_blob": "222586f8b3c66d1f087646ddedd322fd4c75b439",
+      "match": true
+    },
+    {
+      "path": "addons/gut/test_collector.gd",
+      "local_blob": "c934c3e8e218f3485c4df21d33d631c45db2d7c4",
+      "upstream_blob": "c934c3e8e218f3485c4df21d33d631c45db2d7c4",
+      "match": true
+    },
+    {
+      "path": "addons/gut/test_collector.gd.uid",
+      "local_blob": "8f83309ba92c63b2ca39aa32546700cfe570f5d8",
+      "upstream_blob": "8f83309ba92c63b2ca39aa32546700cfe570f5d8",
+      "match": true
+    },
+    {
+      "path": "addons/gut/thing_counter.gd",
+      "local_blob": "40e71ef92be94f544208482d3fb7de0ea414c820",
+      "upstream_blob": "40e71ef92be94f544208482d3fb7de0ea414c820",
+      "match": true
+    },
+    {
+      "path": "addons/gut/thing_counter.gd.uid",
+      "local_blob": "537b433a1ae7dbfb2683bbe4647050fe186b5c1b",
+      "upstream_blob": "537b433a1ae7dbfb2683bbe4647050fe186b5c1b",
+      "match": true
+    },
+    {
+      "path": "addons/gut/update_detector.gd",
+      "local_blob": "0fce0232f7a37d83f92edb6dd1cf596a9edeca8c",
+      "upstream_blob": "0fce0232f7a37d83f92edb6dd1cf596a9edeca8c",
+      "match": true
+    },
+    {
+      "path": "addons/gut/update_detector.gd.uid",
+      "local_blob": "aaacb7b7033b467961fda749129163aa7a15ca6d",
+      "upstream_blob": "aaacb7b7033b467961fda749129163aa7a15ca6d",
+      "match": true
+    },
+    {
+      "path": "addons/gut/utils.gd",
+      "local_blob": "3bea3a9ef1a2afd4dbdde239d8bd96daf140ee20",
+      "upstream_blob": "3bea3a9ef1a2afd4dbdde239d8bd96daf140ee20",
+      "match": true
+    },
+    {
+      "path": "addons/gut/utils.gd.uid",
+      "local_blob": "c3d591d9dd76318a668ec74ffe869704d88f0e40",
+      "upstream_blob": "c3d591d9dd76318a668ec74ffe869704d88f0e40",
+      "match": true
+    },
+    {
+      "path": "addons/gut/version_conversion.gd",
+      "local_blob": "114a94611d665cd62da492873588a4e539aa9a14",
+      "upstream_blob": "114a94611d665cd62da492873588a4e539aa9a14",
+      "match": true
+    },
+    {
+      "path": "addons/gut/version_conversion.gd.uid",
+      "local_blob": "e69ecb7ddbbc275f0eb4da432ac3fa65a85e34c9",
+      "upstream_blob": "e69ecb7ddbbc275f0eb4da432ac3fa65a85e34c9",
+      "match": true
+    },
+    {
+      "path": "addons/gut/version_numbers.gd",
+      "local_blob": "247642466b0265f56b2b8dabf0ca852ca41473c5",
+      "upstream_blob": "247642466b0265f56b2b8dabf0ca852ca41473c5",
+      "match": true
+    },
+    {
+      "path": "addons/gut/version_numbers.gd.uid",
+      "local_blob": "3a2dac37dffab51b6083b8bb16fa21cd25463eac",
+      "upstream_blob": "3a2dac37dffab51b6083b8bb16fa21cd25463eac",
+      "match": true
+    },
+    {
+      "path": "addons/gut/versions.json",
+      "local_blob": "4465533d27464a6a9f905e42101dc7dc30786a5a",
+      "upstream_blob": "4465533d27464a6a9f905e42101dc7dc30786a5a",
+      "match": true
+    },
+    {
+      "path": "addons/gut/warnings_manager.gd",
+      "local_blob": "e9aeee2daa02dab28c4c627cfd8ca6848eb0ff33",
+      "upstream_blob": "e9aeee2daa02dab28c4c627cfd8ca6848eb0ff33",
+      "match": true
+    },
+    {
+      "path": "addons/gut/warnings_manager.gd.uid",
+      "local_blob": "bb86e6fd0d2f8fa920e5f8a10b33a3b65be43c52",
+      "upstream_blob": "bb86e6fd0d2f8fa920e5f8a10b33a3b65be43c52",
+      "match": true
+    }
+  ]
+}

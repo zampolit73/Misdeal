@@ -1,0 +1,30 @@
+name: Q08 internal Windows export (not for distribution)
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/quality-q08-windows-package]
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Verify pinned upstream license blobs
+        run: |
+          test "$(git hash-object licenses/godot-4.7.2/GODOT_LICENSE.txt)" = 0e3ba08d6b2e8cf435241829c96f10b74e4356fe
+          test "$(git hash-object licenses/godot-4.7.2/GODOT_COPYRIGHT.txt)" = 758917ae4c861384e9596e2271534a4534859d87
+      - name: Build actual internal Windows EXE and separate PCK
+        run: bash scripts/ci/run_q08_windows_internal.sh "$RUNNER_TEMP/q08-windows"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q08-windows-text-evidence
+          path: ${{ runner.temp }}/q08-windows/
+          if-no-files-found: error
+          retention-days: 30
