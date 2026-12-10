@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-18: stage source-specific laboratory warning and death-spill VFX candidate, production unchanged pending native A/B. [Checkpoint](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
+
 - 2026-12-10 — QC-16: enable temporary depth-aware Jack silhouette contour after paired native Last Bell evidence; no gameplay or art changes. [Evidence](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
 
 - 2026-12-10 — QC-08: enable verified Mill B4 stable health readouts in the actual Act II encounter, both native packed/spread fights mechanically identical. [Evidence](docs/qa/REFERENCE_GAP_CLOSURE_HANDOFF.md).
