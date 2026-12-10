@@ -1,0 +1,56 @@
+name: Q05 native development baseline
+on:
+  push:
+    branches: [qa/quality-q05-development]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: q05-development-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and capture actual development
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/q05-development"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          export XDG_DATA_HOME=$(mktemp -d)
+          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"
+          timeout 100s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
+            env LIBGL_ALWAYS_SOFTWARE=1 "$godot" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy \
+            --script res://scripts/dev/q05_native_development_capture.gd -- "$dest" 2>&1 | tee "$dest/capture.log"
+          grep -Fq Q05_DEVELOPMENT_CAPTURE_PASS "$dest/capture.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|Q05_DEVELOPMENT_FAIL' "$dest/capture.log"
+          python3 - "$dest" <<'PY'
+          import json, pathlib, struct, sys
+          root = pathlib.Path(sys.argv[1])
+          report = json.loads((root/"observations.json").read_text())
+          assert not report["failures"]
+          assert [x["profile"] for x in report["observations"]] == ["knight","ranger","mage","trio"]
+          assert all(len(x["options"])==3 and all(o["role"] in x["party"] for o in x["options"]) for x in report["observations"])
+          assert {o["role"] for o in report["observations"][-1]["options"]}=={"knight","ranger","mage"}
+          assert {p.stem for p in root.glob("*.png")} == {"knight","ranger","mage","trio"}
+          for p in root.glob("*.png"):
+              with p.open("rb") as f:
+                  header = f.read(24)
+              assert header[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II",header[16:24]) == (1280,720)
+          print("Q05_NATIVE_DEVELOPMENT_VERIFIED", json.dumps(report, ensure_ascii=False))
+          PY
+          (cd "$dest" && sha256sum *.png observations.json revision.txt > evidence.sha256)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q05-development-native
+          path: |
+            ${{ runner.temp }}/q05-development/
+          retention-days: 14
