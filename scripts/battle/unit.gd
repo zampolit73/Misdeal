@@ -1916,7 +1916,7 @@ func _attack_target() -> void:
 	if primary_loss > 0.0:
 		ATTACK_VISUALS.spawn(visual_role, get_parent(), primary_target.position)
 	if local_ranged:
-		_ranged_fx.ranged_contact(visual_role, global_position, _readability_release_origin(), impact_position, primary_loss > 0.0)
+		_ranged_fx.ranged_contact(visual_role, global_position, _readability_release_origin(), impact_position, primary_loss > 0.0, false, primary_target)
 	elif pilot:
 		if visual_role == "gart":
 			if primary_loss > 0.0:

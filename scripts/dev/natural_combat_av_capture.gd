@@ -294,6 +294,8 @@ func _run() -> void:
 	if fx==null or not fx.enabled:
 		_fail("Approved live ranged renderer missing")
 		return
+	if OS.has_environment("RANGER_CONTACT_ANCHOR"):
+		fx.qa_ranger_contact_anchor = OS.get_environment("RANGER_CONTACT_ANCHOR") == "B"
 	if not _configure_recording_clock(b):
 		_fail("QA recording clock rejected; requires a fresh 60Hz native Movie Maker battle")
 		return
@@ -354,6 +356,13 @@ func _run() -> void:
 			_fail("No battle after draw")
 			return
 		_sample(b)
+		if OS.has_environment("RANGER_CONTACT_ANCHOR"):
+			var arrows: Array[Dictionary] = []
+			for mark: Dictionary in fx.marks:
+				if mark.get("role") != "ranger" or not mark.get("hit", false) or mark.get("secondary", false): continue
+				var offset: Vector2 = fx._arrow_contact_offset(mark)
+				arrows.append({"age":mark.age,"lifetime":mark.lifetime,"source":[mark.source.x,mark.source.y],"target":[mark.target.x,mark.target.y],"offset":[offset.x,offset.y]})
+			_log({"type":"ranger_contact_anchor","enabled":fx.qa_ranger_contact_anchor,"arrows":arrows,"finished":b.battle_finished})
 		if OS.has_environment("ARENA_MOTION_V2"):
 			var plate: Control = b.battle_backdrop
 			var material: ShaderMaterial = plate.material as ShaderMaterial
