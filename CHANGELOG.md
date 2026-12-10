@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-10 — QC-17: Hay V2 retry and wheel-face A/B native jobs green; stage source-textured wheel-paddle C and B/C native recording. Perceptual and paired evidence review remain; no production runtime change.
+
 - 2026-12-10 — QC-17: Mill V2 paired evidence verified; Hay control infrastructure retry; stage opt-in projected rotating wheel-spoke pilot. No production runtime change.
 
 - 2026-12-10 — QC-17: owner did not notice V1 arena motion; stage more visible source-local flame/smoke/water V2, native comparison pending. No production runtime change.
