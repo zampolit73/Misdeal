@@ -105,6 +105,31 @@ func _connect_units(b: Control) -> void:
 			u.diagnostic_audio_requested.connect(_requested)
 			u.boss_enraged.connect(_phase)
 
+func _sample_medic_tracking(b: Control) -> void:
+	var links := 0
+	var rings := 0
+	var error := 0.0
+	var invalid := 0
+	for child: Node in b.units_layer.get_children():
+		var fx := child as Line2D
+		if fx == null or not fx.has_meta("medic_recipient") or not fx.is_visible_in_tree():
+			continue
+		var source_ref: WeakRef = fx.get_meta("medic_source")
+		var target_ref: WeakRef = fx.get_meta("medic_recipient")
+		var source := source_ref.get_ref() as BattleUnit
+		var recipient := target_ref.get_ref() as BattleUnit
+		if not is_instance_valid(source) or not is_instance_valid(recipient) or not source.alive or not recipient.alive or not source.combat_started or not recipient.combat_started:
+			invalid += 1
+			continue
+		if fx.has_meta("medic_ring"):
+			rings += 1
+			error = maxf(error, fx.position.distance_to(recipient.position + Vector2(0, BattleUnit.FLOOR_CONTACT_Y)))
+		else:
+			links += 1
+			error = maxf(error, fx.points[0].distance_to(source.position + Vector2(0, -18)))
+			error = maxf(error, fx.points[1].distance_to(recipient.position + Vector2(0, -18)))
+	_log({"type":"medic_overlay","links":links,"rings":rings,"invalid":invalid,"position_error":error,"live":bool(b.combat_live) and not bool(b.battle_finished)})
+
 func _sample(b: Control) -> void:
 	for u: BattleUnit in b.units:
 		if not is_instance_valid(u.art_sprite): continue
@@ -295,6 +320,10 @@ func _run() -> void:
 		return
 	b.combat_audio.diagnostic_cue.connect(_cue)
 	_connect_units(b)
+	if route == "medic_solo" and OS.has_environment("MEDIC_TRACKING_VFX"):
+		for actor: BattleUnit in b.units:
+			if actor.visual_role == "road_field_medic":
+				actor.road_medic_tracking = OS.get_environment("MEDIC_TRACKING_VFX") == "B"
 	_log({"type":"route_start","scene":b.scene_file_path,"fixture":options,"jack_fixture":route=="last_bell_jack","fixed_fps":60,"variant":variant,"ranged_live":true})
 	var began := false
 	var last_wave_started := 0
@@ -325,6 +354,8 @@ func _run() -> void:
 			_fail("No battle after draw")
 			return
 		_sample(b)
+		if route == "medic_solo" and OS.has_environment("MEDIC_TRACKING_VFX"):
+			_sample_medic_tracking(b)
 		if variant.begins_with("enemy97_"):
 			_sample_specials(b)
 		if variant == "enemy97_enemy101_live":
