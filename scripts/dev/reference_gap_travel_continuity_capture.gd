@@ -63,7 +63,7 @@ func _run() -> void:
 			if i == 119 or i == 479:
 				await process_frame
 				await RenderingServer.frame_post_draw
-				var name := case[1]+"_%d" % i
+				var name: String = str(case[1])+"_%d" % i
 				var img := root.get_texture().get_image()
 				_check(img.save_png(out.path_join(name+".png")) == OK,name)
 				observations.append({"frame":name,"steps":movie.step_cues,"text":movie.text.text})
