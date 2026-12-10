@@ -155,6 +155,7 @@ var uses_polished_enemy_art := false
 @export var support_heal_interval: float = 0.0
 @export var support_heal_radius: float = 0.0
 @export var support_heal_amount: float = 0.0
+var road_medic_tracking := false
 @export var is_boss: bool = false
 # Optional enrage phase without giant boss presentation or Act I encounter flow.
 @export var has_enrage_phase: bool = false
@@ -1211,7 +1212,15 @@ func _show_support_link(recipient: BattleUnit) -> void:
 	link.z_index = 1900
 	get_parent().add_child(link)
 	var link_tween := link.create_tween()
+	var tracking := road_medic_tracking and visual_role == "road_field_medic"
+	if tracking:
+		link.set_meta("medic_source", weakref(self))
+		link.set_meta("medic_recipient", weakref(recipient))
+		link_tween.set_parallel(true)
+		link_tween.tween_method(_track_medic_link.bind(link, weakref(recipient)), 0.0, 1.0, 0.40)
 	link_tween.tween_property(link, "modulate:a", 0.0, 0.40)
+	if tracking:
+		link_tween.chain()
 	link_tween.tween_callback(link.queue_free)
 
 	var halo := Line2D.new()
@@ -1227,9 +1236,30 @@ func _show_support_link(recipient: BattleUnit) -> void:
 	get_parent().add_child(halo)
 	var ring_tween := halo.create_tween()
 	ring_tween.set_parallel(true)
+	if tracking:
+		halo.set_meta("medic_source", weakref(self))
+		halo.set_meta("medic_recipient", weakref(recipient))
+		halo.set_meta("medic_ring", true)
+		ring_tween.tween_method(_track_medic_ring.bind(halo, weakref(recipient)), 0.0, 1.0, 0.42)
 	ring_tween.tween_property(halo, "scale", Vector2(1.25, 1.25), 0.42)
 	ring_tween.tween_property(halo, "modulate:a", 0.0, 0.42)
 	ring_tween.chain().tween_callback(halo.queue_free)
+
+
+# Presentation follows only the real healed recipient for the existing lifetime.
+func _track_medic_link(_progress: float, link: Line2D, recipient_ref: WeakRef) -> void:
+	var recipient := recipient_ref.get_ref() as BattleUnit
+	if not alive or not combat_started or not is_instance_valid(recipient) or not recipient.alive or not recipient.combat_started:
+		link.hide()
+		return
+	link.points = PackedVector2Array([position + Vector2(0, -18), recipient.position + Vector2(0, -18)])
+
+func _track_medic_ring(_progress: float, halo: Line2D, recipient_ref: WeakRef) -> void:
+	var recipient := recipient_ref.get_ref() as BattleUnit
+	if not alive or not combat_started or not is_instance_valid(recipient) or not recipient.alive or not recipient.combat_started:
+		halo.hide()
+		return
+	halo.position = recipient.position + Vector2(0, FLOOR_CONTACT_Y)
 
 
 func heal(amount: float) -> void:
