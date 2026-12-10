@@ -406,7 +406,7 @@ func _present_development() -> void:
 			"title": upgrade_title_labels[index].text,
 			"role": upgrade_role_labels[index].text,
 			"art": upgrade_portraits[index].texture,
-			"effect": _get_upgrade_quick_effect(id),
+			"effect": _development_effect(id),
 			"tooltip": reward_buttons[index].accessibility_description,
 		})
 	var stage := "ДОП.  " + RunState.get_extra_upgrade_progress_text()
@@ -810,6 +810,9 @@ func _set_upgrade_card(index: int, upgrade_id: String, upgrade: HeroUpgradeData)
 	upgrade_title_labels[index].add_theme_color_override("font_color", _get_role_color(upgrade.target_role).lightened(0.12))
 	upgrade_description_labels[index].text = upgrade.description
 	_style_v2_reward_copy(index, _get_upgrade_quick_effect(upgrade_id), UPGRADE_EFFECT_CARD_COPY.get(upgrade_id, ""))
+	var hp_copy := _development_hp_projection(upgrade_id)
+	if not hp_copy.is_empty():
+		button.accessibility_description += "\n\n" + hp_copy
 
 func _set_reward_card(index: int, art_key: String, kicker: String, title: String, description: String) -> void:
 	var button := reward_buttons[index]
@@ -853,6 +856,33 @@ func _set_upgrade_nodes_visible(index: int, visible: bool) -> void:
 	upgrade_description_labels[index].visible = visible
 	upgrade_quick_labels[index].visible = false
 	upgrade_choose_bars[index].visible = visible
+
+# Show the actual resulting health ceiling, including multipliers and existing scars.
+# No mutation of the build or change to authored upgrade effects.
+func _development_hp_projection(upgrade_id: String) -> String:
+	var upgrade := RunState.get_hero_upgrade(upgrade_id)
+	if upgrade == null or is_zero_approx(upgrade.hp_bonus) or RunState.has_hero_upgrade(upgrade_id):
+		return ""
+	var projection: Dictionary = RunState.preview_max_hp_changes(0.0, upgrade_id).get(upgrade.target_role, {})
+	if projection.is_empty():
+		return ""
+	return "Макс. HP: %s → %s" % [String.num(float(projection.before), 1), String.num(float(projection.after), 1)]
+
+func _development_effect(upgrade_id: String) -> String:
+	var effect := _get_upgrade_quick_effect(upgrade_id)
+	var projection := _development_hp_projection(upgrade_id)
+	if projection.is_empty():
+		return effect
+	var upgrade := RunState.get_hero_upgrade(upgrade_id)
+	var lines := effect.split("  •  ", false)
+	for i in lines.size():
+		if lines[i].ends_with(" HP"):
+			var before := RunState.get_hero_max_hp(upgrade.target_role)
+			var after := float(RunState.preview_max_hp_changes(0.0, upgrade_id)[upgrade.target_role].after)
+			var sign_text := "−" if after < before else "+" if after > before else ""
+			lines[i] = sign_text + projection
+			return "  •  ".join(lines)
+	return effect
 
 func _get_upgrade_quick_effect(upgrade_id: String) -> String:
 	match upgrade_id:
