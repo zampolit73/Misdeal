@@ -72,6 +72,16 @@ func _run() -> void:
 				continue
 			_check(button.get_node("Title").text==upgrade.title,profile+" actual title")
 			_check(not button.disabled and button.visible,profile+" option selectable")
+			var interval_lines := 0
+			for child in button.get_children():
+				if child is Label and String(child.name).begins_with("Effect") and child.text.ends_with("ИНТЕРВАЛ АТАК"):
+					interval_lines += 1
+					var delta := roundi((upgrade.attack_interval_multiplier - 1.0) * 100.0)
+					var expected := ("+" if delta > 0 else "−") + str(absi(delta)) + "% ИНТЕРВАЛ АТАК"
+					_check(child.text == expected, profile+" actual interval modifier "+ids[i])
+					var skin := preload("res://scripts/ui/unified_card_skin.gd")
+					_check(child.get_theme_color("font_color") == (skin.NEGATIVE if delta > 0 else skin.POSITIVE),profile+" correct interval benefit color")
+			_check(interval_lines == (0 if is_equal_approx(upgrade.attack_interval_multiplier,1.0) else 1),profile+" interval line count")
 			options.append({"id":ids[i],"role":upgrade.target_role,"title":upgrade.title,"description":button.accessibility_description})
 		await process_frame
 		await RenderingServer.frame_post_draw
@@ -80,6 +90,8 @@ func _run() -> void:
 		if image!=null:
 			_check(image.save_png(output.path_join(profile+".png"))==OK,profile+" capture")
 		_labels(development,labels)
+		for label in labels:
+			_check(label.lines <= label.visible_lines,profile+" unclipped "+String(label.path))
 		_check(Array(state.hero_upgrade_ids)==before and state.cards_resolved==0,profile+" no reward granted")
 		observations.append({"profile":profile,"party":Array(state.party_roles),"options":options,"labels":labels})
 		current_scene=null
