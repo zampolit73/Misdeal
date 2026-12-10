@@ -70,6 +70,8 @@ var _steps: Array[AudioStream] = []
 var _last_played_ms: Dictionary = {}
 var _pitch_rng := RandomNumberGenerator.new()
 var _qa_recording_clock_fps := 0
+# Isolated QC-19 candidate; existing live timing is the A control.
+var qa_knight_armor_spacing := false
 
 
 func _ready() -> void:
@@ -109,6 +111,12 @@ func get_qa_recording_clock_fps() -> int:
 	return _qa_recording_clock_fps
 
 
+static func _cue_minimum_ms(family: String, role: String, knight_armor_spacing: bool) -> int:
+	if knight_armor_spacing and family == "hit_armor" and role == "knight":
+		return 50
+	return int(CUES[family][1])
+
+
 func play_event(event_name: String, role: String = "") -> void:
 	var family := _get_attack_stream_key(role) if event_name == "attack" else event_name
 	if not CUES.has(family):
@@ -120,7 +128,7 @@ func play_event(event_name: String, role: String = "") -> void:
 	if _qa_recording_clock_fps > 0:
 		now = floori(float(Engine.get_process_frames()) * 1000.0 / float(_qa_recording_clock_fps))
 	var previous := int(_last_played_ms.get(family, -100000))
-	var minimum := int(settings[1])
+	var minimum := _cue_minimum_ms(family, role, qa_knight_armor_spacing)
 	var throttled := now - previous < minimum
 	if diagnostic_recording_clock.has_connections():
 		diagnostic_recording_clock.emit(event_name, role, family, {
