@@ -6,7 +6,7 @@
 script = ExtResource("1_upgrade")
 upgrade_id = "ranger_longshot"
 title = "ДАЛЬНИЙ ВЫСТРЕЛ"
-description = "Следопыт наносит на 30% больше урона и держит большую дистанцию, но стреляет на 18% медленнее."
+description = "Следопыт наносит на 30% больше урона и держит большую дистанцию, но интервал между выстрелами увеличивается на 18%."
 target_role = "ranger"
 damage_multiplier = 1.30
 attack_interval_multiplier = 1.18
