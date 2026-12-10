@@ -28,6 +28,8 @@ const CUES := {
 	"strong_magic": ["spell-heavy", 250, 4, -5.0],
 	"enemy_attack": ["skeleton-swing", 155, 2, -12.0],
 	"creature_attack": ["spell-hit", 195, 2, -11.0],
+	# Dedicated Kennels vocal: exact licensed native-audition recording.
+	"hound_attack": ["hound-attack", 155, 2, -12.0],
 	"enemy_step": ["", 135, 1, -21.0],
 	"enemy_hit": ["bone-hit", 175, 3, -9.0],
 	"hit": ["body-hit", 175, 3, -10.0],
@@ -109,8 +111,15 @@ func get_qa_recording_clock_fps() -> int:
 	return _qa_recording_clock_fps
 
 
-func play_event(event_name: String, role: String = "") -> void:
+static func _hound_vocal_family(family: String, profile: String) -> String:
+	if profile == "kennels_hound" and family == "enemy_attack":
+		return "hound_attack"
+	return family
+
+
+func play_event(event_name: String, role: String = "", profile: String = "") -> void:
 	var family := _get_attack_stream_key(role) if event_name == "attack" else event_name
+	family = _hound_vocal_family(family, profile)
 	if not CUES.has(family):
 		_trace_cue(event_name, role, family, "unknown")
 		return

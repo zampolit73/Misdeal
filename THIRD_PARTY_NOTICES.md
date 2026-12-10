@@ -310,3 +310,7 @@ Twelve generated project-origin cutouts in approved C style, lossless WebP 384×
 ## Guard Kennels original handler · Combat Diversity 3.3
 
 `combat-diversity-33-kennels-handler-candidate`: [exact source and export provenance](assets/source_archive/combat_diversity_kennels_handler/README.md). Project-only references, generated B candidate, no commercial rights clearance.
+
+## QC-19 — hound vocal
+
+`qc19-hound-vocal-bonebrah`: bonebrah, [Dog Growl](https://opengameart.org/content/dog-growl), 2023-05-04, [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). Original dog recording; edited for a short attack (filter, trim, fades, mono PCM). [Exact source/edit provenance](docs/provenance/qc19-hound-vocal.md). No additional rights claim.

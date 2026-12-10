@@ -3093,6 +3093,27 @@
         "shaders/watchtower_rain_living.gdshader": "dfab2c500b9bf4af5b67694c3bef3a2c8861bfd9962ffa1ad06f8dd0099fad40",
         "shaders/water_gate_living.gdshader": "d612c6529e08b01657a6094507dd279e630e8e32d69d779bd4bef552eaa4d334"
       }
+    },
+    {
+      "id": "qc19-hound-vocal-bonebrah",
+      "status": "verified",
+      "origin": "third-party",
+      "author": "bonebrah",
+      "source_url": "https://opengameart.org/content/dog-growl",
+      "revision": "2023-05-04 original dog-growl.ogg, exact source artifact 16437411248 and source/edit SHA256",
+      "obtained_on": "2026-12-10",
+      "licenses": [
+        "CC0-1.0"
+      ],
+      "license_files": [
+        "licenses/qc19-hound-vocal/CC0-1.0.txt"
+      ],
+      "evidence": "docs/provenance/qc19-hound-vocal.md",
+      "files": {
+        "assets/source_archive/qc19_hound_vocal/dog-growl.ogg": "75655fe1bb7415dcd5af93fee82224544bdb03580e710b35e7547388281ab3d5",
+        "assets/audio/combat/v2/hound-attack.wav": "cb38c3c42c055686b761c37be6da5039f660fb5dad8ef6a2e3bb855e2ce09d92",
+        "assets/source_archive/qc19_hound_vocal/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
     }
   ],
   "release": {
