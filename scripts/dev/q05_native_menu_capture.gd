@@ -74,7 +74,7 @@ func _run() -> void:
 		_check(resume.disabled == (kind != "resume_ranger"), kind + " genuine continue eligibility")
 		_check(focus == (resume if kind == "resume_ranger" else start), kind + " safe initial focus")
 		var start_plate := start.get_theme_stylebox("normal") as StyleBoxTexture
-		var resume_plate := resume.get_theme_stylebox("normal") as StyleBoxTexture
+		var resume_plate := resume.get_theme_stylebox("disabled" if resume.disabled else "normal") as StyleBoxTexture
 		_check(start_plate.texture.resource_path.ends_with("secondary.webp" if kind == "resume_ranger" else "primary.webp"), kind + " start primary policy")
 		_check(resume_plate.texture.resource_path.ends_with("primary.webp" if kind == "resume_ranger" else "disabled.webp"), kind + " resume primary policy")
 		if kind == "resume_ranger":
