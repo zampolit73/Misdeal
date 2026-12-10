@@ -19,6 +19,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Verify existing DEV inventory before importing new asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/hound-import"
+          python scripts/dev/check_licenses.py --inventory 2>&1 | tee "$RUNNER_TEMP/hound-import/pre-import-inventory.log"
       - name: Materialize exactly the reviewed recording and license
         env:
           GH_TOKEN: ${{ github.token }}
