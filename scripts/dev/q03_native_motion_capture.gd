@@ -29,7 +29,8 @@ func _fail(message: String) -> void:
 
 func _log(row: Dictionary) -> void:
 	row.merge({"tick":tick,"engine_frame":Engine.get_process_frames(),"stage":stage,"seconds":battle.combat_elapsed})
-	ledger.store_line(JSON.stringify(row))
+	if ledger != null:
+		ledger.store_line(JSON.stringify(row))
 
 func _xy(v: Vector2) -> Array:
 	return [v.x,v.y]
@@ -115,10 +116,10 @@ func _ink(s: Sprite2D) -> Rect2:
 	return s.get_global_transform_with_canvas()*r
 
 func _hazard() -> Dictionary:
-	if battle.get("armory_hazard") != null:
+	if battle.encounter.encounter_id == "cursed_armory":
 		var h: Node = battle.armory_hazard
 		return {"kind":"sweep","phase":h.phase,"running":h.running,"held":h.held,"warnings":h.warnings,"resolves":h.resolves,"hits":h.hits,"cancellations":h.cancellations,"origin":_xy(h.locked_origin),"direction":_xy(h.locked_direction)}
-	if battle.get("kennels_tactics") != null:
+	if battle.encounter.encounter_id == "cursed_kennels":
 		var h: Node = battle.kennels_tactics
 		return {"kind":"lunge","phase":h.phase,"running":h.running,"warnings":h.warnings,"launches":h.launches,"contacts":h.contacts,"misses":h.misses,"cancellations":h.cancellations,"intercepts":h.intercepts,"origin":_xy(h.origin),"endpoint":_xy(h.endpoint),"source":_id(h.source) if is_instance_valid(h.source) else -1}
 	return {}
@@ -219,7 +220,8 @@ func _run() -> void:
 		_fail("real combat planner unavailable")
 		return
 	load("res://scripts/battle/planning/battle_plan_presets.gd").apply(plan.plans,"assault")
-	var positions: Array[Vector2] = [Vector2(505,365),Vector2(455,330),Vector2(455,405)] if policy=="packed" else [Vector2(505,365),Vector2(245,330),Vector2(180,405)]
+	var positions: Array[Vector2] = []
+	positions.assign([Vector2(505,365),Vector2(455,330),Vector2(455,405)] if policy=="packed" else [Vector2(505,365),Vector2(245,330),Vector2(180,405)])
 	var placed: Array=[]
 	var j:=0
 	for a: BattleUnit in battle.units:

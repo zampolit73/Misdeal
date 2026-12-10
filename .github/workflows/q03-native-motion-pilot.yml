@@ -38,7 +38,7 @@ jobs:
         run: |
           set -euo pipefail
           dest="$RUNNER_TEMP/q03-motion"
-          XDG_DATA_HOME=$(mktemp -d) timeout 900s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
+          XDG_DATA_HOME=$(mktemp -d) timeout 900s python3 scripts/ci/run_q03_capture.py xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
             env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy \
             --write-movie "$dest/native.avi" --fixed-fps 60 --script res://scripts/dev/q03_native_motion_capture.gd -- "$dest" "$ARENA" "$POLICY" 2>&1 | tee "$dest/capture.log"
           grep -Fq Q03_MOTION_PASS "$dest/capture.log"
