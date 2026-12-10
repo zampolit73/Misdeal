@@ -121,6 +121,9 @@ func play_event(event_name: String, role: String = "") -> void:
 		now = floori(float(Engine.get_process_frames()) * 1000.0 / float(_qa_recording_clock_fps))
 	var previous := int(_last_played_ms.get(family, -100000))
 	var minimum := int(settings[1])
+	# Q04d: isolated recorder-only experiment. Never changes ordinary F5.
+	if family == "hit_armor" and _qa_recording_clock_fps == 60 and bool(get_meta("qa_q04_armor_audio", false)):
+		minimum = 50
 	var throttled := now - previous < minimum
 	if diagnostic_recording_clock.has_connections():
 		diagnostic_recording_clock.emit(event_name, role, family, {
