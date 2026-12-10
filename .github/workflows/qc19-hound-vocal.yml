@@ -1,0 +1,82 @@
+name: QC-19 Hound vocal native audition
+on:
+  push:
+    branches: [qa/qc19-hound-vocal]
+    paths:
+      - '.github/workflows/qc19-hound-vocal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch exact retained source audition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/hound-vocal"
+          mkdir -p "$dest"
+          curl --fail --location --retry 2 --max-time 90 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/16437411248/zip" -o "$dest/source.zip"
+          echo "bb3d443d0a31b4b515446a96018cb1bb3fd663536484c9dd46a6cc72ddf81ec4  $dest/source.zip" | sha256sum --check
+          unzip -q "$dest/source.zip" -d "$dest/source"
+          (cd "$dest/source" && sha256sum --check evidence.sha256)
+          echo "cb38c3c42c055686b761c37be6da5039f660fb5dad8ef6a2e3bb855e2ce09d92  $dest/source/hound-attack-audition.wav" | sha256sum --check
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Verify dependencies and import
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/hound-vocal"
+          if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg
+          fi
+          command -v ffmpeg
+          command -v ffprobe
+          timeout 300s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"
+      - name: Focused hound profile GUT
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/hound-gut-profile"
+          timeout 180s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . -s res://addons/gut/gut_cmdln.gd -gtest=res://tests/unit/test_qc19_hound_audio_profile.gd -gconfig= -gexit -glog=1 2>&1 | tee "$RUNNER_TEMP/hound-vocal/gut.log"
+          grep -Fq 'test_only_opt_in_hound_attack_is_routed_to_vocal' "$RUNNER_TEMP/hound-vocal/gut.log"
+          grep -Fq 'All tests passed!' "$RUNNER_TEMP/hound-vocal/gut.log"
+      - name: Record actual registered Kennels A B
+        shell: bash
+        run: |
+          set -euo pipefail
+          for side in A B; do
+            dest="$RUNNER_TEMP/hound-vocal/$side"
+            mkdir -p "$dest"
+            git rev-parse HEAD > "$dest/revision.txt"
+            export XDG_DATA_HOME="$RUNNER_TEMP/hound-vocal-profile-$side"
+            mkdir -p "$XDG_DATA_HOME"
+            timeout 720s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 HOUND_VOCAL="$side" HOUND_AUDITION_WAV="$RUNNER_TEMP/hound-vocal/source/hound-attack-audition.wav" /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --write-movie "$dest/native.avi" --fixed-fps 60 --script res://scripts/dev/natural_combat_av_capture.gd -- "$dest" kennels live fixed 2>&1 | tee "$dest/capture.log"
+            grep -Fq 'NATURAL_AV_PASS kennels' "$dest/capture.log"
+            ! grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|NATURAL_AV_FAIL' "$dest/capture.log"
+            ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:v:0 -map 0:a:0 -c:v libx264 -threads 2 -preset fast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$dest/motion.mp4"
+            ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:a:0 -c:a pcm_s16le "$dest/mixer.wav"
+            python3 scripts/ci/verify_natural_combat_av.py "$dest" kennels live
+            (cd "$dest" && sha256sum motion.mp4 mixer.wav events.jsonl report.json revision.txt > evidence.sha256)
+          done
+          python3 scripts/ci/compare_hound_vocal.py "$RUNNER_TEMP/hound-vocal/A" "$RUNNER_TEMP/hound-vocal/B"
+      - name: Retain complete audition evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qc19-hound-vocal-kennels
+          path: |
+            ${{ runner.temp }}/hound-vocal/
+            !${{ runner.temp }}/hound-vocal/**/native.avi
+            !${{ runner.temp }}/hound-vocal/source.zip
+          if-no-files-found: error
+          retention-days: 14

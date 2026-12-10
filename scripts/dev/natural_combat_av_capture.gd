@@ -2,6 +2,7 @@ extends SceneTree
 # QA only. One authentic isolated F6 fight per process; Movie Maker records
 # actual framebuffer and mixer on a fixed 60 Hz clock. No damage injection.
 const ROUTES := {
+	"kennels":"card:cursed_kennels",
 	"mill_water":"road_battle:act2_mill_channel",
 	"water_gate":"road_battle:act2_water_gate",
 	"captains_yard":"road_battle:act2_two_captains_yard",
@@ -92,7 +93,7 @@ func _phase(u: BattleUnit) -> void:
 	_log({"type":"phase","actor":_actor(u)})
 
 func _requested(u: BattleUnit, event: String) -> void:
-	_log({"type":"actor_cue","event":event,"actor":_actor(u),"anim":u.frame_state,"attacking":u.attack_animating})
+	_log({"type":"actor_cue","event":event,"actor":_actor(u),"anim":u.frame_state,"attacking":u.attack_animating,"audio_profile":u.unit_data.audio_profile if u.unit_data != null else ""})
 
 func _cue(event: String, role: String, family: String, disposition: String, voice: int, displaced: int) -> void:
 	_log({"type":"cue","event":event,"role":role,"family":family,"disposition":disposition,"voice":voice,"displaced_priority":displaced})
@@ -297,6 +298,30 @@ func _run() -> void:
 	if not _configure_recording_clock(b):
 		_fail("QA recording clock rejected; requires a fresh 60Hz native Movie Maker battle")
 		return
+	if OS.has_environment("HOUND_VOCAL"):
+		var side := OS.get_environment("HOUND_VOCAL")
+		if route != "kennels" or side not in ["A", "B"] or not is_instance_valid(b.kennels_tactics):
+			_fail("Hound audition requires registered Kennels battle")
+			return
+		var hounds := 0
+		for actor: BattleUnit in b.units:
+			if actor.unit_data != null and actor.unit_data.audio_profile == "kennels_hound":
+				hounds += 1
+				if actor.visual_role != "bone_thrall" or actor.unit_data.resource_path != "res://resources/units/kennels_hound.tres":
+					_fail("Unexpected hound identity")
+					return
+		if hounds != 2:
+			_fail("Expected two real registered hounds")
+			return
+		if side == "B":
+			var path := OS.get_environment("HOUND_AUDITION_WAV")
+			if not path.is_absolute_path() or FileAccess.get_sha256(path) != "cb38c3c42c055686b761c37be6da5039f660fb5dad8ef6a2e3bb855e2ce09d92":
+				_fail("Audition WAV hash mismatch")
+				return
+			var stream := AudioStreamWAV.load_from_file(path)
+			if not b.combat_audio.enable_qa_hound_vocal(stream):
+				_fail("Hound vocal opt-in rejected")
+				return
 	b.combat_audio.diagnostic_cue.connect(_cue)
 	_connect_units(b)
 	if OS.has_environment("ARENA_MOTION_V2"):
@@ -354,6 +379,9 @@ func _run() -> void:
 			_fail("No battle after draw")
 			return
 		_sample(b)
+		if route == "kennels" and is_instance_valid(b.kennels_tactics):
+			var h: Node = b.kennels_tactics
+			_log({"type":"kennels_special","warnings":h.warnings,"launches":h.launches,"contacts":h.contacts,"intercepts":h.intercepts,"lunge_hits":h.lunge_hits,"lunge_damage":h.lunge_damage,"phase":h.phase,"running":h.running})
 		if OS.has_environment("ARENA_MOTION_V2"):
 			var plate: Control = b.battle_backdrop
 			var material: ShaderMaterial = plate.material as ShaderMaterial
