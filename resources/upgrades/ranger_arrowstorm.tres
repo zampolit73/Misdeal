@@ -6,7 +6,7 @@
 script = ExtResource("1_upgrade")
 upgrade_id = "ranger_arrowstorm"
 title = "ГРАД СТРЕЛ"
-description = "Следопыт стреляет на 38% быстрее, но каждая стрела наносит на 22% меньше урона."
+description = "Интервал между выстрелами Следопыта сокращается на 38%, но каждая стрела наносит на 22% меньше урона."
 target_role = "ranger"
 damage_multiplier = 0.78
 attack_interval_multiplier = 0.62
