@@ -73,6 +73,9 @@ var banner_links: Dictionary = {}
 var banner_intervals: Dictionary = {}
 var trap_hits := 0
 var banner_peak := 0
+var road_support_visuals := true
+var _trap_progress: Line2D
+var _snare_ring: Line2D
 
 func _load_selected_encounter() -> EncounterData:
 	var fight: Dictionary = road_card.fight
@@ -258,6 +261,12 @@ func _create_trap_marker() -> void:
 	rope.width = 2.0
 	rope.default_color = Color(0.78, 0.57, 0.35, 0.86)
 	trap_marker.add_child(rope)
+	if road_support_visuals:
+		_trap_progress = Line2D.new()
+		_trap_progress.name = "TrapArmingProgress"
+		_trap_progress.width = 3.0
+		_trap_progress.default_color = Color("f2c68c")
+		trap_marker.add_child(_trap_progress)
 
 func _process(delta: float) -> void:
 	super._process(delta)
@@ -281,9 +290,14 @@ func _update_trap(delta: float) -> void:
 		snare_left -= delta
 		if snare_left <= 0.0 or not snared.alive:
 			_restore_snare()
+	if road_support_visuals:
+		_update_snare_ring()
 	if trap_consumed:
 		return
 	trap_armed = combat_elapsed >= TRAP_ARM_TIME
+	if is_instance_valid(_trap_progress):
+		_trap_progress.points = _support_ellipse(TRAP_HALF_WIDTH, TRAP_HALF_HEIGHT, clampf(combat_elapsed / TRAP_ARM_TIME, 0.0, 1.0))
+		_trap_progress.default_color = Color("e8a16b") if trap_armed else Color("f2c68c")
 	if not trap_armed:
 		return
 	trap_marker.color = Color(0.81, 0.29, 0.12, 0.21)
@@ -303,9 +317,13 @@ func _update_trap(delta: float) -> void:
 		trap_marker.hide()
 		role_notice.text = "СИЛОК СРАБОТАЛ · %s замедлен." % actor.display_name
 		actor._show_status_text("СИЛОК", Color("e4b17a"))
+		if road_support_visuals:
+			_update_snare_ring()
 		break
 
 func _restore_snare() -> void:
+	if is_instance_valid(_snare_ring):
+		_snare_ring.hide()
 	if is_instance_valid(snared):
 		snared.wave_move_speed_multiplier = snared_factor
 		snared = null
@@ -328,12 +346,23 @@ func _update_banner() -> void:
 			link.width = 1.6
 			link.default_color = Color(0.80, 0.61, 0.35, 0.45)
 			link.z_index = 92
+			if road_support_visuals:
+				link.width = 2.5
+				link.default_color = Color(0.86, 0.66, 0.37, 0.78)
+				var knot := Polygon2D.new()
+				knot.name = "BannerRecipient"
+				knot.polygon = PackedVector2Array([Vector2(-5,0),Vector2(0,-4),Vector2(5,0),Vector2(0,4)])
+				knot.color = Color("d9b77c")
+				link.add_child(knot)
 			units_layer.add_child(link)
 			banner_links[actor] = link
 			actor._show_status_text("ПОД ЗНАМЕНЕМ", Color("d9b77c"))
 		if in_range and banner_links.has(actor):
 			var line: Line2D = banner_links[actor]
 			line.points = PackedVector2Array([banner_actor.position + Vector2(0, 29), actor.position + Vector2(0, 29)])
+			var knot := line.get_node_or_null("BannerRecipient") as Polygon2D
+			if knot != null:
+				knot.position = line.points[1]
 		elif not in_range:
 			_restore_banner_actor(actor)
 	for actor in banner_intervals.keys():
@@ -355,6 +384,34 @@ func _restore_banner_actor(actor) -> void:
 func _clear_banner() -> void:
 	for actor in banner_intervals.keys():
 		_restore_banner_actor(actor)
+
+# Small floor-level cues use existing timers and actual linked actors.
+# No extra status text, hit feedback or simulation state.
+func _support_ellipse(rx: float, ry: float, fraction: float) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	if fraction <= 0.0:
+		return points
+	var steps := maxi(2, ceili(48.0 * fraction))
+	for i in range(steps + 1):
+		var angle := -PI / 2.0 + TAU * fraction * float(i) / float(steps)
+		points.append(Vector2(cos(angle) * rx, sin(angle) * ry))
+	return points
+
+func _update_snare_ring() -> void:
+	if not is_instance_valid(snared) or not snared.alive or snare_left <= 0.0:
+		if is_instance_valid(_snare_ring):
+			_snare_ring.hide()
+		return
+	if not is_instance_valid(_snare_ring):
+		_snare_ring = Line2D.new()
+		_snare_ring.name = "SnareTimeRemaining"
+		_snare_ring.width = 2.5
+		_snare_ring.default_color = Color("e8b477")
+		_snare_ring.z_index = 93
+		units_layer.add_child(_snare_ring)
+	_snare_ring.position = snared.position + Vector2(0, BattleUnit.FLOOR_CONTACT_Y)
+	_snare_ring.points = _support_ellipse(maxf(24.0, snared.body_radius + 7.0), 9.0, clampf(snare_left / TRAP_DURATION, 0.0, 1.0))
+	_snare_ring.show()
 
 func _update_objective() -> void:
 	if not is_instance_valid(objective_panel):
