@@ -15,7 +15,8 @@
         "flags": [
           "guide"
         ],
-        "gold": -5
+        "gold": -5,
+        "result_copy": "Проводник найден"
       },
       {
         "id": "wheel",
@@ -24,7 +25,8 @@
         "label": "Снять целое колесо",
         "flags": [
           "wheel"
-        ]
+        ],
+        "result_copy": "Колесо у отряда"
       }
     ]
   },
@@ -87,7 +89,8 @@
         "debt": 9,
         "flags": [
           "wheel"
-        ]
+        ],
+        "result_copy": "Колесо получено по ставке"
       },
       {
         "id": "refuse",
@@ -114,7 +117,8 @@
         "id": "pay_for_family",
         "choice_art": "res://assets/pixel/events/act2/choices/act2_bread_with_crown/pay_for_family.webp",
         "choice_preview": "Купить хлеб семье. Мельник подскажет, какую печать искать в ведомости.",
-        "label": "Оплатить хлеб семье"
+        "label": "Оплатить хлеб семье",
+        "result_copy": "Хлеб семье оплачен. Найден свидетель"
       },
       {
         "id": "leave",
@@ -191,7 +195,8 @@
         "label": "Оставить железо дорожным мастерам",
         "flags": [
           "repair_iron"
-        ]
+        ],
+        "result_copy": "Железо оставлено мастерам"
       }
     ]
   },
@@ -239,7 +244,8 @@
         "gold": -8,
         "flags": [
           "mill_repaired"
-        ]
+        ],
+        "result_copy": "Мельница запущена"
       },
       {
         "id": "restore_iron",
@@ -251,7 +257,8 @@
         ],
         "flags": [
           "mill_repaired"
-        ]
+        ],
+        "result_copy": "Мельница запущена с помощью железа"
       },
       {
         "id": "buy",
@@ -465,7 +472,8 @@
         "flags": [
           "deserters_left",
           "guide"
-        ]
+        ],
+        "result_copy": "Беглецы ушли. Проводник найден"
       },
       {
         "id": "hire",
@@ -475,7 +483,8 @@
         "gold": -4,
         "flags": [
           "guide"
-        ]
+        ],
+        "result_copy": "Проводники наняты"
       },
       {
         "id": "pass",
@@ -516,7 +525,8 @@
         "label": "Переписать список поборов",
         "flags": [
           "debt_list"
-        ]
+        ],
+        "result_copy": "Список должников у отряда"
       },
       {
         "id": "redeem",
@@ -560,7 +570,8 @@
         "gold": -8,
         "flags": [
           "road_crew"
-        ]
+        ],
+        "result_copy": "Дорожная бригада собрана"
       },
       {
         "id": "supplies",
@@ -572,7 +583,8 @@
         ],
         "flags": [
           "road_crew"
-        ]
+        ],
+        "result_copy": "Дорожная бригада получила железо"
       },
       {
         "id": "pass",
@@ -626,13 +638,15 @@
         "id": "check",
         "choice_art": "res://assets/pixel/events/act2/choices/act2_grain_ledger/check.webp",
         "choice_preview": "Сверить печати и получить документальное подтверждение происхождения зерна.",
-        "label": "Сверить ведомость"
+        "label": "Сверить ведомость",
+        "result_copy": "Печати сверены. Копия ведомости получена"
       },
       {
         "id": "wagons",
         "choice_art": "res://assets/pixel/events/act2/choices/act2_grain_ledger/wagons.webp",
         "choice_preview": "Договориться с возчиками о подводах. Копии ведомости не будет.",
-        "label": "Нанять подводы"
+        "label": "Нанять подводы",
+        "result_copy": "Подводы наняты. Копии ведомости нет"
       },
       {
         "id": "leave",
@@ -660,7 +674,8 @@
         "id": "fund",
         "choice_art": "res://assets/pixel/events/act2/choices/act2_river_healer/fund.webp",
         "choice_preview": "Оплатить припасы для лазарета. Лечение отряда сюда не входит.",
-        "label": "Помочь лазарету"
+        "label": "Помочь лазарету",
+        "result_copy": "Лазарет получил помощь"
       },
       {
         "id": "leave",
@@ -733,7 +748,8 @@
         ],
         "flags": [
           "transport"
-        ]
+        ],
+        "result_copy": "Подвода починена найденным колесом"
       },
       {
         "id": "hire",
@@ -743,7 +759,8 @@
         "gold": -10,
         "flags": [
           "transport"
-        ]
+        ],
+        "result_copy": "Подвода нанята"
       },
       {
         "id": "pass",
@@ -786,7 +803,8 @@
         "label": "Сопроводить раненых",
         "flags": [
           "carters_safe"
-        ]
+        ],
+        "result_copy": "Раненые возчики в безопасности"
       },
       {
         "id": "rent",
@@ -796,7 +814,8 @@
         "gold": -9,
         "flags": [
           "transport"
-        ]
+        ],
+        "result_copy": "Подводы наняты"
       }
     ]
   },
@@ -830,7 +849,8 @@
         "gold": -10,
         "flags": [
           "family_released"
-        ]
+        ],
+        "result_copy": "Задержанные выкуплены"
       },
       {
         "id": "back_way",
@@ -842,7 +862,8 @@
         ],
         "flags": [
           "family_released"
-        ]
+        ],
+        "result_copy": "Задержанные выведены дорогой беглецов"
       },
       {
         "id": "pass",
@@ -870,7 +891,8 @@
         ],
         "flags": [
           "toll_disputed"
-        ]
+        ],
+        "result_copy": "Поборы оспорены по записи"
       },
       {
         "id": "list",
@@ -882,7 +904,8 @@
         ],
         "flags": [
           "toll_disputed"
-        ]
+        ],
+        "result_copy": "Поборы оспорены по списку"
       },
       {
         "id": "pay",
@@ -892,7 +915,8 @@
         "gold": -7,
         "flags": [
           "guide"
-        ]
+        ],
+        "result_copy": "Проводник нанят"
       },
       {
         "id": "pass",
@@ -1016,7 +1040,8 @@
         "gold": -9,
         "flags": [
           "bridge_repaired"
-        ]
+        ],
+        "result_copy": "Настил моста восстановлен"
       },
       {
         "id": "crew",
@@ -1028,7 +1053,8 @@
         ],
         "flags": [
           "bridge_repaired"
-        ]
+        ],
+        "result_copy": "Настил восстановлен дорожной бригадой"
       },
       {
         "id": "path",
@@ -1037,7 +1063,8 @@
         "label": "Спросить о сухом проходе",
         "flags": [
           "guide"
-        ]
+        ],
+        "result_copy": "Проводник найден"
       }
     ]
   },
@@ -1087,7 +1114,8 @@
         "flags": [
           "carters_safe",
           "transport"
-        ]
+        ],
+        "result_copy": "Раненые вывезены. Транспорт получен"
       },
       {
         "id": "stay",
@@ -1096,7 +1124,8 @@
         "label": "Остаться с людьми",
         "flags": [
           "stand_with_carters"
-        ]
+        ],
+        "result_copy": "Отряд остался с возчиками"
       }
     ]
   }
