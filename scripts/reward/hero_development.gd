@@ -91,7 +91,11 @@ func _build_effect(button: Button, area: Rect2, effect: String, slot: Dictionary
 	var row_height := area.size.y / lines.size()
 	for i in lines.size():
 		var line := lines[i]
-		var ink := UNIFIED.NEGATIVE if line.begins_with("−") else UNIFIED.POSITIVE
+		# A longer attack interval is a penalty; a shorter interval is a benefit.
+		var penalty := line.begins_with("−")
+		if line.ends_with("ИНТЕРВАЛ АТАК"):
+			penalty = line.begins_with("+")
+		var ink := UNIFIED.NEGATIVE if penalty else UNIFIED.POSITIVE
 		var label := UNIFIED.label(button, "Effect%d" % i, "", Rect2(area.position + Vector2(0, i * row_height), Vector2(area.size.x, row_height)), font_size, ink)
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.text = line

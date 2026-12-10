@@ -46,14 +46,14 @@ const ROLE_FALLBACK_ART := {
 # _get_upgrade_quick_effect() remains unchanged in the reader and gameplay.
 # A physical DS3 parchment strip is only tall enough for TWO compact lines.
 const UPGRADE_EFFECT_CARD_COPY := {
-	"knight_iron_oath": "+65 HP\n−15% СК. АТАКИ",
+	"knight_iron_oath": "+65 HP\n+15% ИНТЕРВАЛ",
 	"knight_executioner": "+45% УРОН\n−30 HP",
-	"knight_cleaver": "45% СПЛЭШ\n−12% СК. АТАКИ",
-	"ranger_longshot": "+30% УРОН · +ДАЛЬНОСТЬ\n−18% ТЕМП",
-	"ranger_arrowstorm": "+38% ТЕМП\n−22% УРОН СТРЕЛЫ",
-	"ranger_beast_trail": "+35% ДВИЖ. · +10% ТЕМП\n−15 HP",
+	"knight_cleaver": "45% УРОНА ПО ОБЛАСТИ\n+12% ИНТЕРВАЛ",
+	"ranger_longshot": "+30% УРОН · +ДАЛЬНОСТЬ\n+18% ИНТЕРВАЛ АТАК",
+	"ranger_arrowstorm": "−38% ИНТЕРВАЛ АТАК\n−22% УРОН СТРЕЛЫ",
+	"ranger_beast_trail": "+35% ДВИЖ. · −10% ИНТЕРВАЛ АТАК\n−15 HP",
 	"mage_glass_heart": "+65% УРОН\n−35 HP",
-	"mage_overload": "+35% ТЕМП · −12% УРОН\n−15% ДВИЖ.",
+	"mage_overload": "−35% ИНТЕРВАЛ АТАК · −12% УРОН\n−15% ДВИЖ.",
 	"mage_wildfire": "+ШИР. ВЗРЫВ · +ПОБОЧ. УРОН\n−18% ОСН. УРОН",
 }
 
@@ -857,23 +857,23 @@ func _set_upgrade_nodes_visible(index: int, visible: bool) -> void:
 func _get_upgrade_quick_effect(upgrade_id: String) -> String:
 	match upgrade_id:
 		"knight_iron_oath":
-			return "+65 HP  •  −15% СКОРОСТЬ АТАКИ"
+			return "+65 HP  •  +15% ИНТЕРВАЛ АТАК"
 		"knight_executioner":
 			return "+45% УРОН  •  −30 HP"
 		"knight_cleaver":
-			return "45% СПЛЭШ  •  −12% СКОРОСТЬ АТАКИ"
+			return "45% УРОНА ПО ОБЛАСТИ  •  +12% ИНТЕРВАЛ АТАК"
 		"ranger_longshot":
-			return "+30% УРОН  •  +ДАЛЬНОСТЬ  •  −18% ТЕМП"
+			return "+30% УРОН  •  +ДАЛЬНОСТЬ  •  +18% ИНТЕРВАЛ АТАК"
 		"ranger_arrowstorm":
-			return "+38% ТЕМП  •  −22% УРОН СТРЕЛЫ"
+			return "−38% ИНТЕРВАЛ АТАК  •  −22% УРОН СТРЕЛЫ"
 		"ranger_beast_trail":
-			return "+35% ДВИЖЕНИЕ  •  +10% ТЕМП  •  −15 HP"
+			return "+35% ДВИЖЕНИЕ  •  −10% ИНТЕРВАЛ АТАК  •  −15 HP"
 		"mage_glass_heart":
 			return "+65% УРОН  •  −35 HP"
 		"mage_overload":
-			return "+35% ТЕМП  •  −12% УРОН  •  −15% ДВИЖЕНИЕ"
+			return "−35% ИНТЕРВАЛ АТАК  •  −12% УРОН  •  −15% ДВИЖЕНИЕ"
 		"mage_wildfire":
-			return "+ШИРОКИЙ ВЗРЫВ  •  +ПОБОЧНЫЙ УРОН  •  −18% ОСНОВНОЙ"
+			return "+ШИРОКИЙ ВЗРЫВ  •  +ПОБОЧНЫЙ УРОН  •  −18% ОСНОВНОЙ УРОН"
 		_:
 			return "ПЕРЕПИСЫВАЕТ БИЛД ГЕРОЯ"
 

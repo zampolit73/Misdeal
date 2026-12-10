@@ -6,7 +6,7 @@
 script = ExtResource("1_upgrade")
 upgrade_id = "knight_iron_oath"
 title = "ЖЕЛЕЗНАЯ КЛЯТВА"
-description = "Рыцарь получает +65 здоровья, но атакует на 15% медленнее. Превращает его в настоящий якорь строя."
+description = "Рыцарь получает +65 здоровья, но интервал между его атаками увеличивается на 15%. Превращает его в настоящий якорь строя."
 target_role = "knight"
 hp_bonus = 65.0
 attack_interval_multiplier = 1.15
