@@ -1,4 +1,4 @@
-name: Gameplay merchant choice truth
+name: Gameplay merchant choice truth (format fix)
 on:
   push:
     branches: [qa/gameplay-merchant-choice-truth]

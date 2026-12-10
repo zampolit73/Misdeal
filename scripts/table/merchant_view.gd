@@ -103,7 +103,7 @@ func _refresh_relic_information(item: String, offer: Dictionary) -> void:
 	if item == "relic/usurer_key":
 		var quote := STOPS.key_purchase_quote(RunState)
 		if not quote.is_empty():
-			copy = "Скидка 20%. Экономия до %d золота при цене %d." % [quote.saving, quote.cost]
+			copy = "Скидка 20%%. Экономия до %d золота при цене %d." % [quote.saving, quote.cost]
 			var net: int = quote.net
 			info += "\n\nОстаток лавки: %d реликв. Максимальная экономия %d; цена ключа %d; итог %s%d золота. Даже если купить всё. Лечение и развитие без скидки." % [quote.count, quote.saving, quote.cost, "+" if net > 0 else "", net]
 	var point: int = offer.description_point
