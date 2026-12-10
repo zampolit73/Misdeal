@@ -3,6 +3,7 @@ extends SceneTree
 # actual framebuffer and mixer on a fixed 60 Hz clock. No damage injection.
 const ROUTES := {
 	"mill_water":"road_battle:act2_mill_channel",
+	"water_gate":"road_battle:act2_water_gate",
 	"last_bell_jack":"card:last_bell",
 	"two_uniforms":"road_battle:act2_two_uniforms",
 	"bone_warden":"card:bone_warden",
@@ -298,7 +299,12 @@ func _run() -> void:
 	_connect_units(b)
 	if OS.has_environment("ARENA_MOTION_V2"):
 		var material: ShaderMaterial = b.battle_backdrop.material as ShaderMaterial
-		if material == null or material.shader.resource_path != ("res://shaders/mill_water_living.gdshader" if route == "mill_water" else "res://shaders/burning_hay_living.gdshader"):
+		var expected_shader := "res://shaders/burning_hay_living.gdshader"
+		if route == "mill_water":
+			expected_shader = "res://shaders/mill_water_living.gdshader"
+		elif route == "water_gate":
+			expected_shader = "res://shaders/water_gate_living.gdshader"
+		if material == null or material.shader.resource_path != expected_shader:
 			_fail("Expected production arena animation not active")
 			return
 		# LIVE must inspect the real production setting, never override it.

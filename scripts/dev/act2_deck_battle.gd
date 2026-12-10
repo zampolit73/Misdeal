@@ -78,6 +78,7 @@ var banner_peak := 0
 var road_support_visuals := true
 var mill_water_living := true
 var burning_hay_living := true
+var water_gate_living := true
 var _trap_progress: Line2D
 var _snare_ring: Line2D
 
@@ -203,6 +204,8 @@ func _ready() -> void:
 		battle_backdrop.call("configure_burning_hay_living", burning_hay_living)
 	if road_card.id == "act2_mill_channel":
 		battle_backdrop.call("configure_mill_water_living", mill_water_living)
+	if road_card.id == "act2_water_gate" and water_gate_living:
+		battle_backdrop.call("configure_water_gate_living", true)
 	_setup_role_notice()
 	if not road_card.fight.has("target"):
 		return
