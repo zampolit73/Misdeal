@@ -76,6 +76,8 @@ var banner_intervals: Dictionary = {}
 var trap_hits := 0
 var banner_peak := 0
 var road_support_visuals := true
+var mill_water_living := true
+var burning_hay_living := true
 var _trap_progress: Line2D
 var _snare_ring: Line2D
 
@@ -197,6 +199,10 @@ func _ready() -> void:
 	super._ready()
 	var profile := _active_arena_profile()
 	battle_backdrop.texture = load(profile.plate if not profile.is_empty() else PLATES[int(road_card.tier)])
+	if road_card.id == "act2_burning_hay":
+		battle_backdrop.call("configure_burning_hay_living", burning_hay_living)
+	if road_card.id == "act2_mill_channel":
+		battle_backdrop.call("configure_mill_water_living", mill_water_living)
 	_setup_role_notice()
 	if not road_card.fight.has("target"):
 		return
