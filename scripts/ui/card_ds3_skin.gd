@@ -109,11 +109,13 @@ static func grade(art: TextureRect) -> void:
 static func table_study_size() -> Vector2:
     return Vector2(211, 338)
 
-static func apply_table(button: Button) -> bool:
+static func apply_table(button: Button, legacy_gallery: bool = false) -> bool:
     if button.has_node("DS3CardFrame"):
         return true
-    var extent := table_study_size()
-    var experimental := extent != TABLE_SIZE
+    # The legacy mixed QA gallery has its own fixed 272px clip-well geometry.
+    # Keep that explicitly separate until its complete layout is migrated.
+    var extent := TABLE_SIZE if legacy_gallery else table_study_size()
+    var experimental := not legacy_gallery
     button.custom_minimum_size = extent
     button.size = extent
     button.clip_contents = false
@@ -128,7 +130,8 @@ static func apply_table(button: Button) -> bool:
         window = Rect2((extent.x - art_width) * 0.5, 36.0, art_width, art_height)
     var well := _new_art_well(button, "DS3ArtWell", window.position, window.size)
     var stock_textures: Dictionary = {}
-    stock_textures = TAROT_STOCK.textures()
+    if experimental:
+        stock_textures = TAROT_STOCK.textures()
     var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, extent), 0.53, "DS3CardFrame", false, stock_textures)
     button.move_child(substrate, 0)
     button.move_child(well, 2)
@@ -170,12 +173,12 @@ static func apply_table(button: Button) -> bool:
     return true
 
 # Keep the larger V3 type when it fits; long localized titles still get two lines.
-static func fit_table_copy(label: Label, preferred: int, minimum: int, max_lines: int) -> void:
+static func fit_table_copy(label: Label, preferred: int, minimum: int, max_lines: int, legacy_gallery: bool = false) -> void:
     var font := label.get_theme_font("font")
     for point in range(preferred, minimum - 1, -1):
         label.add_theme_font_size_override("font_size", point)
         var bounds := font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_CENTER, label.size.x, point)
-        if table_study_size() != TABLE_SIZE:
+        if not legacy_gallery:
             # Label wrapping includes theme line spacing, unlike a raw Font
             # measurement. Check the actual shaped lines on the live label.
             var lines := label.get_line_count()

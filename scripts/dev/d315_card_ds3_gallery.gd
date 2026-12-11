@@ -127,7 +127,7 @@ func _card_widget(title: String, type_name: String, full_text: String,
         node.mouse_filter = Control.MOUSE_FILTER_IGNORE
         button.add_child(node)
     gallery_grid.add_child(button)
-    if not SKIN.apply_table(button):
+    if not SKIN.apply_table(button, true):
         return
     (button.get_node("Art") as TextureRect).texture = art
 
@@ -135,7 +135,7 @@ func _card_widget(title: String, type_name: String, full_text: String,
     category.text = type_name
     var heading := button.get_node("Title") as Label
     heading.text = title
-    SKIN.fit_table_copy(heading, 18, 15, 2)
+    SKIN.fit_table_copy(heading, 18, 15, 2, true)
 
     # Label.clip_text clips horizontally but DOES NOT constrain multiline
     # vertical drawing. This explicit nested clipping well does both.
@@ -159,7 +159,7 @@ func _card_widget(title: String, type_name: String, full_text: String,
     body.clip_text = true
     body.max_lines_visible = 2
     body.text = _short_copy(full_text)
-    SKIN.fit_table_copy(body, 15, 13, 2)
+    SKIN.fit_table_copy(body, 15, 13, 2, true)
 
     var hint := button.get_node("Hint") as Label
     hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

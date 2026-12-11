@@ -238,7 +238,12 @@ func test_ds3_table_faces_use_stock_without_replacing_live_art() -> void:
 		button.add_child(label)
 	assert_true(ds3.apply_table(button))
 	var frame := button.get_node("DS3CardFrame") as TextureRect
-	assert_eq(frame.texture, SKIN.FRAME)
+	var stock := preload("res://scripts/ui/tarot_card_stock.gd")
+	assert_eq(frame.texture, stock.textures()["face"])
+	assert_true(SKIN.is_open_face(frame))
+	assert_eq(frame.size, Vector2(211, 338))
+	assert_eq(frame.get_node("PaperCut/EndGrain").texture, stock.textures()["cut"])
+	assert_eq(ds3.table_back_texture(), stock.back_texture())
 	assert_not_null(frame.get_node_or_null("PaperStock"))
 	assert_eq(art.texture, SKIN.CARD_BACK)
 	assert_eq(button.get_node("Art"), art)

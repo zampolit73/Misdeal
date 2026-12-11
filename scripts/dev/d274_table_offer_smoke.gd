@@ -2,6 +2,7 @@ extends SceneTree
 
 const SKIN := preload("res://scripts/table/table_offer_skin.gd")
 const CARD := preload("res://scripts/ui/unified_card_skin.gd")
+const STOCK := preload("res://scripts/ui/tarot_card_stock.gd")
 const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
 const LORE_SCENE := preload("res://scenes/table/card_lore_inspect.tscn")
 
@@ -29,15 +30,18 @@ func _verify() -> void:
 	SKIN.style_hold_button(hb)
 	# D315: approval superseded the historical DS2 parchment art.
 	var valid := a.has_node("DS3CardFrame") and b.has_node("DS3CardFrame")
-	valid = valid and a.size == Vector2(272, 338) and b.size == Vector2(272, 338)
+	valid = valid and a.size.is_equal_approx(Vector2(211, 338)) and b.size.is_equal_approx(Vector2(211, 338))
 	for card in [a, b]:
 		var skin := card.get_node_or_null("DS3CardFrame") as TextureRect
 		valid = valid and skin != null and skin.texture != null
 		if skin != null and skin.texture != null:
 			var pixels: Image = skin.texture.get_image()
-			valid = valid and skin.texture == CARD.FRAME and pixels.get_size() == Vector2i(520, 908)
+			valid = valid and skin.texture == STOCK.textures()["face"] and pixels.get_size() == Vector2i(422, 676) and CARD.is_open_face(skin)
 			valid = valid and skin.get_node_or_null("PaperStock") is Panel
-			valid = valid and pixels.get_pixel(200, 200).a > 0.95
+			valid = valid and pixels.get_pixel(200, 200).a > 0.95 and pixels.get_pixel(0, 0).a < 0.01
+			valid = valid and skin.size.is_equal_approx(card.size)
+			valid = valid and skin.get_node("PaperCut/EndGrain").texture == STOCK.textures()["cut"]
+			valid = valid and card.get_node_or_null("TarotTypeMark") is TextureRect
 			valid = valid and skin.mouse_filter == Control.MOUSE_FILTER_IGNORE
 		valid = valid and card.get_node_or_null("DS3Roman") != null
 	valid = valid and a.get_node("Art") is TextureRect and a.get_node("Hint") is Label

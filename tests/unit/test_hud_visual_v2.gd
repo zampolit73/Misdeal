@@ -77,8 +77,8 @@ func test_table_grouped_actual_metrics_and_legacy_contour_coverage() -> void:
 		_fits(panel, panel.get_node("MetricName%d" % index))
 	assert_eq(wizard.get_node("Speaker").text, "ВОЛШЕБНИК")
 	_fits(wizard, table.wizard_line)
-	assert_almost_eq(table.offer_a_button.size, Vector2(272, 338), Vector2(0.01, 0.01))
-	assert_almost_eq(table.offer_b_button.size, Vector2(272, 338), Vector2(0.01, 0.01))
+	assert_almost_eq(table.offer_a_button.size, Vector2(211, 338), Vector2(0.01, 0.01))
+	assert_almost_eq(table.offer_b_button.size, Vector2(211, 338), Vector2(0.01, 0.01))
 
 
 func test_table_live_conditions_reflow_without_moving_dialogue_and_full_copy() -> void:

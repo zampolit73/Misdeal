@@ -82,8 +82,8 @@ func _verify() -> void:
 		if not card.has_node("DS3CardFrame") or not card.has_node("DS3Roman") or card.get_node("Art").texture == null:
 			_fail("approved painted encounter card art/paratext missing")
 			return
-		if card.size != Vector2(272, 338):
-			_fail("existing card size changed")
+		if not card.size.is_equal_approx(Vector2(211, 338)):
+			_fail("approved B card size changed")
 			return
 		if not card.has_signal("inspect_requested") or card.pressed.get_connections().is_empty():
 			_fail("original choose/inspect callback disconnected")
@@ -127,6 +127,7 @@ func _verify() -> void:
 	var stock := physical_card.get_node("DS3CardFrame/PaperStock") as Panel
 	var stock_style := stock.get_theme_stylebox("panel") as StyleBoxFlat
 	var rest_shadow := stock_style.shadow_size
+	var shadow_factor := 211.0 / 272.0
 	var cut := physical_card.get_node("DS3CardFrame/PaperCut/EndGrain") as TextureRect
 	var rest_cut := cut.position
 	var lift = physical_card.get_node("TableCardLift")
@@ -166,12 +167,12 @@ func _verify() -> void:
 	if art.material != lift.projection or title.material != lift.projection or title.clip_text or not lift.cast_shadow.visible or stock.visible or lift.cast_shadow.get_parent() != physical_card.get_parent():
 		_fail("Pilot must project live art and text together with separate table shadow")
 		return
-	if lift.cast_shadow.position.y <= home_position.y + 10.0 or lift.cast_style.shadow_size < 20 or cut.position.y <= rest_cut.y:
+	if lift.cast_shadow.position.y <= home_position.y + 10.0 or lift.cast_style.shadow_size < roundi(20.0 * shadow_factor) or cut.position.y <= rest_cut.y:
 		_fail("Pilot cast shadow must stay below the card with soft spread")
 		return
 	physical_card.button_down.emit()
 	await create_timer(0.14).timeout
-	if not is_equal_approx(float(lift.projection.get_shader_parameter("height_px")), -2.0) or not lift.angles.is_zero_approx() or lift.cast_style.shadow_size > 4 or cut.position.y >= rest_cut.y or cut.position.y <= 0.0:
+	if not is_equal_approx(float(lift.projection.get_shader_parameter("height_px")), -2.0 * shadow_factor) or not lift.angles.is_zero_approx() or lift.cast_style.shadow_size > 4 or cut.position.y >= rest_cut.y or cut.position.y <= 0.0:
 		_fail("Pilot press did not return to contact")
 		return
 	physical_card.button_up.emit()
