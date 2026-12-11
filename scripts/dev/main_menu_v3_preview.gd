@@ -7,6 +7,11 @@ const MEMORY := preload("res://scripts/memory/memory_profile.gd")
 const CARD_NAMES := ["ContinueButton", "StartButton", "WizardArchiveButton", "ExitButton"]
 const ART_IDS := ["faceless_card", "ossuary_gate", "blood_ledger", "rattling_bridge"]
 const CARD_SIZE := Vector2(200, 228)
+const CLEAN_TABLE := preload("res://assets/pixel/class_select/d281_clean_table_hd.webp")
+const TABLE_MOTION := preload("res://shaders/main_menu_v3_motion_preview.gdshader")
+@export var motion_preview := true
+var _motion_material: ShaderMaterial
+var _motion_seconds := 0.0
 @export_enum("empty", "valid", "corrupt") var preview_mode: String = "valid"
 var fixture_path := ""
 var fixture_ready := false
@@ -47,12 +52,28 @@ func _prepare_isolated_profile() -> void:
 	else:
 		fixture_ready = not FileAccess.file_exists(fixture_path)
 
+func _process(delta: float) -> void:
+	if is_instance_valid(_motion_material):
+		set_motion_time(_motion_seconds + delta)
+
+func set_motion_time(seconds: float) -> void:
+	_motion_seconds = seconds
+	if is_instance_valid(_motion_material):
+		_motion_material.set_shader_parameter("motion_seconds", seconds)
+
 func _apply_table_layout() -> void:
-	# Keep the current approved background and logo until the clean A plate
-	# is imported. This is a functional layout preview, not final artwork.
+	# D281 is a reversible motion/layout stand-in, NOT the selected A art.
+	# Keep exact original pixels and the approved logo; do not redraw the face.
+	if motion_preview:
+		approved_splash.texture = CLEAN_TABLE
+		_motion_material = ShaderMaterial.new()
+		_motion_material.shader = TABLE_MOTION
+		approved_splash.material = _motion_material
+		$Logo.position = Vector2(24, 12)
+		$Logo.size = Vector2(260, 116)
 	var scrim := ColorRect.new()
 	scrim.name = "PreviewTableShade"
-	scrim.color = Color(0.06, 0.025, 0.02, 0.75)
+	scrim.color = Color(0.06, 0.025, 0.02, 0.20 if motion_preview else 0.75)
 	add_child(scrim)
 	CARD_SKIN.place(scrim, Rect2(0, 387, 1280, 333))
 	move_child(scrim, approved_splash.get_index() + 1)
@@ -61,11 +82,14 @@ func _apply_table_layout() -> void:
 	$Tagline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	$Tagline.size = Vector2(390, 60)
 	$Tagline.position = Vector2(49, 220)
+	if motion_preview:
+		$Tagline.position = Vector2(430, 326)
+		$Tagline.size = Vector2(420, 60)
 	status_label.position = Vector2(80, 642)
 	status_label.size = Vector2(1120, 46)
 	status_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	status_label.add_theme_font_size_override("font_size", 16)
-	_menu_caption = CARD_SKIN.label(self, "PreviewCaption", "V3 · ПРОТОТИП КОМПОНОВКИ · ВРЕМЕННЫЙ АРТ", Rect2(815, 14, 445, 28), 14, CARD_SKIN.MUTED)
+	_menu_caption = CARD_SKIN.label(self, "PreviewCaption", "V3 · ПРОБА АНИМАЦИИ · ВРЕМЕННЫЙ АРТ" if motion_preview else "V3 · ПРОТОТИП КОМПОНОВКИ · ВРЕМЕННЫЙ АРТ", Rect2(815, 14, 445, 28), 14, CARD_SKIN.MUTED)
 	var ordered: Array[Button] = []
 	for i in CARD_NAMES.size():
 		var button := get_node(CARD_NAMES[i]) as Button
