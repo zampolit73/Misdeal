@@ -60,6 +60,8 @@ func _run() -> void:
 		if not _check(menu.fixture_ready, "isolated profile " + mode):
 			quit(1)
 			return
+		print("MENU_V3_MODE ", mode, " fixture_exists=", FileAccess.file_exists(menu.fixture_path))
+		_check(FileAccess.file_exists(menu.fixture_path) == (mode != "empty"), "fixture file presence " + mode)
 		var resume := menu.get_node("ContinueButton") as Button
 		var start := menu.get_node("StartButton") as Button
 		_check(SAVE.shared.path == menu.fixture_path and SAVE.shared.path.begins_with("user://qa_menu_v3_"), "separate save")
