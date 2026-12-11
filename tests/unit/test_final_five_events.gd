@@ -9,7 +9,10 @@ func test_all_original_forty_card_resources_are_preserved() -> void:
 	for card in baseline.cards:
 		assert_true(RunState.ACT1_CARD_IDS.has(card.id))
 		var content := FileAccess.get_file_as_string("res://"+card.path).replace("\r\n","\n")
-		assert_eq(content.sha256_text(),card.sha256_lf,"Original resource changed: "+card.id)
+		# Cards 1.3 intentionally changes only card_text/card_preview on these two.
+		# Retain the immutable historical baseline; pin exact reviewed replacement files.
+		var approved_copy_hashes := {"blood_ledger": "ea2cd74b6d7b9a0c451af7e4b8e0867ba7b0d4686c319c5d56e31df34ea8156a", "death_wager": "c7497fb58b34791ceec1b05f13e096b5bc11d9dca815e9acc753532584973c21"}
+		assert_eq(content.sha256_text(),String(approved_copy_hashes.get(card.id,card.sha256_lf)),"Original resource changed: "+card.id)
 
 func after_each() -> void:
 	RunState.reset_run()

@@ -1,0 +1,45 @@
+name: Cards 1.4 approved Ledger art
+on:
+  push:
+    branches: [qa/cards14-blood-ledger-approved]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify source and DEV inventory
+        run: |
+          echo '34c5da3b499b2427f5e1c46d81159fe88dd81c1709b178c643a93a0895231a9a  assets/source_archive/cards14_blood_ledger/approved_master.png' | sha256sum -c -
+          echo '852399e6edce7062be23938b57e19026553298d22a38a970766142f26d2c1f4c  assets/pixel/card_unification_v1/run/blood_ledger_cards14_approved_b.webp' | sha256sum -c -
+          python scripts/dev/check_licenses.py --inventory
+      - name: Install Godot and display
+        run: |
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - name: Actual Table and reader, exact selected pixels
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/cards14-data"
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/cards14-config"
+          mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" evidence
+          GODOT=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee evidence/import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+          timeout 120s xvfb-run -a -s '-screen 0 1400x820x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/visual_polish_matrix.gd -- "$PWD/evidence" "$GITHUB_SHA" cards11_ledger,cards11_armory,cards11_wager 2>&1 | tee evidence/native.log
+          grep -Fq 'VISUAL_MATRIX_PASS: 6 ' evidence/native.log
+          grep -Fq CARDS14_APPROVED_ART_PASS evidence/native.log
+          test "$(grep -c CARDS11_READER_PASS evidence/native.log)" -eq 3
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|CARDS11_FAIL' evidence/native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cards14-native
+          path: evidence/
+          retention-days: 30

@@ -176,7 +176,9 @@ func _run() -> void:
 		var description: Label = card_button.get_node("Description")
 		var copy_font := description.get_theme_font("font")
 		var copy_size := description.get_theme_font_size("font_size")
-		if not _check(description.text == state.get_card(card_id).card_text and copy_font.get_multiline_string_size(description.text,HORIZONTAL_ALIGNMENT_CENTER,description.size.x,copy_size).y <= description.size.y,"whole compact card description fits"): return
+		var card_data := state.get_card(card_id) as RunCardData
+		var expected_copy := card_data.card_preview if not card_data.card_preview.is_empty() else card_data.card_text
+		if not _check(description.text == expected_copy and copy_font.get_multiline_string_size(description.text,HORIZONTAL_ALIGNMENT_CENTER,description.size.x,copy_size).y <= description.size.y,"whole compact card description fits"): return
 		if not _check(state.cards_resolved==slot-1 and state.combat_formation_by_card[card_id]==variant%2 and state.get_hero_current_hp("knight")==(1.0 if variant>=2 else state.get_hero_max_hp("knight")),"initial fixture and formation"): return
 		await _capture("table")
 		if not await _inspect_offer(table,card_button):return

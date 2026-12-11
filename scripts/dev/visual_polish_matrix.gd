@@ -266,6 +266,21 @@ func _fixture(kind: String) -> void:
 			push_error("CARDS11_FAIL: authored preview not shown intact " + expected_id)
 			quit(1)
 			return
+		if expected_id == "blood_ledger":
+			var approved_path := "res://assets/pixel/card_unification_v1/run/blood_ledger_cards14_approved_b.webp"
+			var approved_image := Image.new()
+			if FileAccess.get_sha256(approved_path) != "852399e6edce7062be23938b57e19026553298d22a38a970766142f26d2c1f4c" or approved_image.load_webp_from_buffer(FileAccess.get_file_as_bytes(approved_path)) != OK:
+				push_error("CARDS11_FAIL: approved Ledger asset missing or changed")
+				quit(1)
+				return
+			var displayed_image := art.texture.get_image()
+			approved_image.convert(Image.FORMAT_RGBA8)
+			displayed_image.convert(Image.FORMAT_RGBA8)
+			if displayed_image.get_size() != Vector2i(448, 274) or displayed_image.get_data() != approved_image.get_data():
+				push_error("CARDS11_FAIL: actual Ledger face differs from approved pixels")
+				quit(1)
+				return
+			print("CARDS14_APPROVED_ART_PASS")
 		await _save(capture_name, path)
 		offer.emit_signal("inspect_requested")
 		await create_timer(0.4).timeout

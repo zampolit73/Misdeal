@@ -27,7 +27,8 @@ const RUN_CARDS := {
 	"act2_two_uniforms": "run/act2_two_uniforms_approved_option3.webp.b64",
 	# D331 user-approved individual card scene compositions.
 	"bone_crush": "run/bone_crush_d331_approved_option2.webp",
-	"blood_ledger": "run/blood_ledger_d331_approved_scribe.webp",
+	# Cards 1.4 owner-approved object-first B; D331 remains tracked for rollback.
+	"blood_ledger": "run/blood_ledger_cards14_approved_b.webp",
 	# D319 user-picked third Black Altar painting, derived from approved triptych.
 	"black_altar": "run/black_altar_d319_option3.webp",
 	"bone_patrol": "run/bone_patrol_d333_approved_tower.webp",

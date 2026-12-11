@@ -318,3 +318,7 @@ Twelve generated project-origin cutouts in approved C style, lossless WebP 384×
 ## Project-origin Main Menu V4.1 — dedicated card illustrations
 
 `main-menu-v41-dedicated-card-art`: Misdeal project / ChatGPT image generation and deterministic packing, 2026-12-11. Four menu illustrations and exact generated source. [Provenance](assets/source_archive/main_menu_v41/README.md). No identified external ingredient; tool/reference rights review and final art approval remain open.
+
+## Cards 1.4 — Blood Ledger approved B
+
+`cards14-blood-ledger-approved-b`: Misdeal project / ChatGPT image generation, 2026-12-11. Exact owner-selected source and lossless runtime crop. [Provenance](assets/source_archive/cards14_blood_ledger/README.md). PROJECT-ORIGIN, DEV only; commercial rights review remains open.

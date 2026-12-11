@@ -3171,6 +3171,24 @@
         "assets/source_archive/main_menu_v41/menu_cards_master.png": "aaed57ef80fdc23abddac360abcce84eecd16eaa66e3210ede18b4be72bd1740",
         "assets/source_archive/main_menu_v41/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
+    },
+    {
+      "id": "cards14-blood-ledger-approved-b",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and deterministic packing",
+      "revision": "2026-12-11 generation 5b2bb19c-32f3-4837-aecc-48b4bb36e783, owner-approved B final",
+      "obtained_on": "2026-12-11",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/cards14_blood_ledger/README.md",
+      "rights_review": "Exact source and lossless 448x274 crop verified against transferred Git blob IDs and SHA-256; project-only references, exact internal prompt unavailable. DEV provenance, owner visual approval; commercial rights review remains open.",
+      "files": {
+        "assets/source_archive/cards14_blood_ledger/approved_master.png": "34c5da3b499b2427f5e1c46d81159fe88dd81c1709b178c643a93a0895231a9a",
+        "assets/pixel/card_unification_v1/run/blood_ledger_cards14_approved_b.webp": "852399e6edce7062be23938b57e19026553298d22a38a970766142f26d2c1f4c",
+        "assets/source_archive/cards14_blood_ledger/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
     }
   ],
   "release": {
