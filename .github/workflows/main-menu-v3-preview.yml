@@ -1,5 +1,5 @@
 name: Main Menu V3 table prototype
-# V4.0: printed card faces and contextual dialogue regression
+# V4.1: dedicated art bytes and native card binding
 on:
   push:
     branches: [qa/main-menu-v3-table]
@@ -34,6 +34,11 @@ jobs:
           git rev-parse HEAD > evidence/revision.txt
           python scripts/dev/check_licenses.py --inventory 2>&1 | tee evidence/license-inventory.log
           echo "c58b8b81e3b59d804f1283e8cb1ff8c1f9825d83ef7a87b7ba6cc89bced175a6  assets/pixel/main/menu_v3/canon_candidate.png" | sha256sum -c -
+          echo "a5dff665ae84b9fb7eef6fa86a3582f6e38e01f4ac7fb4b86f5a6aa325c5afe8  assets/pixel/main/menu_v3/cards_v41/continue.webp" | sha256sum -c -
+          echo "addb6cc2611459c92d1387fb1081f79080521c949ceaf930da62669aafdfae02  assets/pixel/main/menu_v3/cards_v41/new_game.webp" | sha256sum -c -
+          echo "1a5b19232716c5ee650eb90f1c1660f413d18b763a9e26ceff316ce76eddce84  assets/pixel/main/menu_v3/cards_v41/archive.webp" | sha256sum -c -
+          echo "b8dd4187044bc5e9bbfe9a45a4b4fe9980caa9e4d5054a187e97cda2bb570e24  assets/pixel/main/menu_v3/cards_v41/exit.webp" | sha256sum -c -
+          echo "aaed57ef80fdc23abddac360abcce84eecd16eaa66e3210ede18b4be72bd1740  assets/source_archive/main_menu_v41/menu_cards_master.png" | sha256sum -c -
           timeout 300s "$godot" --headless --path . --editor --import --quit > evidence/import.log 2>&1
           ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|Shader compilation failed|Shader Error' evidence/import.log
           timeout 120s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$godot" --path . --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --script res://scripts/dev/main_menu_v3_capture.gd -- "$PWD/evidence" 2>&1 | tee evidence/capture.log

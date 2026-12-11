@@ -1,5 +1,8 @@
 # Misdeal — changelog
 
+## 2026-12-11 — Main Menu V4.1 (QA branch only)
+- Add four dedicated menu illustrations and exact generated master with verified Git blob identities; retain printed title, original input, motion and save behavior. V4.0 native 144/144 passed; V4.1 native/owner review pending.
+
 ## 2026-12-11 — Main Menu V4.0 (QA branch only)
 - Replace nested action plates with live printed titles and larger reused art; keep original interactions, add targeted native checks and fix preview workflow path filter. Native and artistic review pending.
 

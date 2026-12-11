@@ -1,3 +1,6 @@
+## Main Menu V4.1 — dedicated menu cards (QA only)
+Four new registered 348×292 lossless WebP textures, actual 174×146 window, separate live title and original bronze physical card. [Master and crop provenance](../assets/source_archive/main_menu_v41/README.md). Exact binary transfer verified; native and owner review pending.
+
 ## Main Menu V3.8 — clean canon-based candidate (QA only)
 Exact source and 1280×720 runtime PNG in [provenance](../assets/source_archive/main_menu_v3/README.md). Existing D281 stand-in retained; new candidate is not recovered A or approved final art. Native verification pending.
 

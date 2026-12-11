@@ -4,6 +4,7 @@ var SAVE: GDScript
 var MEMORY: GDScript
 var ARCHIVE: GDScript
 const NAMES := ["ContinueButton", "StartButton", "WizardArchiveButton", "ExitButton"]
+const MENU_ART_FILES := ["continue.webp", "new_game.webp", "archive.webp", "exit.webp"]
 var checks := 0
 var failed := 0
 var frames := 0
@@ -106,6 +107,9 @@ func _run() -> void:
 			var art := button.get_node_or_null("MenuCardIllustration") as TextureRect
 			_check(title != null and title.text == button.text and button.get_node_or_null("UnifiedAction") == null, node_name + " printed title, no nested plate")
 			_check(art != null and art.texture != null and art.size == Vector2(174, 146), node_name + " larger live illustration")
+			if art != null and art.texture != null:
+				_check(art.texture.resource_path == "res://assets/pixel/main/menu_v3/cards_v41/" + MENU_ART_FILES[NAMES.find(node_name)], node_name + " exact dedicated texture")
+				_check(art.texture.get_size() == Vector2(348, 292), node_name + " exact 2x art dimensions")
 			if title != null:
 				_check(title.mouse_filter == Control.MOUSE_FILTER_IGNORE and title.get_line_count() * title.get_line_height() <= title.size.y, node_name + " title fits and cannot intercept input")
 			for rect in rects:

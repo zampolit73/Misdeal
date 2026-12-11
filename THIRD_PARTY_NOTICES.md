@@ -314,3 +314,7 @@ Twelve generated project-origin cutouts in approved C style, lossless WebP 384×
 ## QC-19 — hound vocal
 
 `qc19-hound-vocal-bonebrah`: bonebrah, [Dog Growl](https://opengameart.org/content/dog-growl), 2023-05-04, [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). Original dog recording; edited for a short attack (filter, trim, fades, mono PCM). [Exact source/edit provenance](docs/provenance/qc19-hound-vocal.md). No additional rights claim.
+
+## Project-origin Main Menu V4.1 — dedicated card illustrations
+
+`main-menu-v41-dedicated-card-art`: Misdeal project / ChatGPT image generation and deterministic packing, 2026-12-11. Four menu illustrations and exact generated source. [Provenance](assets/source_archive/main_menu_v41/README.md). No identified external ingredient; tool/reference rights review and final art approval remain open.

@@ -3150,6 +3150,27 @@
         "shaders/main_menu_v3_logo_key.gdshader": "9824f3c3aaba5e744ad6942e93cb0f7e50812f4dd4feff3bdac50816092d2b15",
         "shaders/main_menu_v3_canon_motion.gdshader": "129314d854b5d291a3fd124bdecdff2c673573755897a349efbada6a3ed5cc78"
       }
+    },
+    {
+      "id": "main-menu-v41-dedicated-card-art",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and deterministic packing",
+      "revision": "2026-12-11 generation 53982fe5-13a2-4cf8-89fd-0237b78c8269; four separate QA menu cards",
+      "obtained_on": "2026-12-11",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/main_menu_v41/README.md",
+      "rights_review": "Exact generated master and four lossless WebP crops transferred with verified matching Git blob identities and local SHA-256. Original project visual brief, no identified external asset or dependency; exact internal generator prompt unavailable. DEV provenance only; owner art acceptance and commercial tool/reference rights review remain open.",
+      "files": {
+        "assets/pixel/main/menu_v3/cards_v41/continue.webp": "a5dff665ae84b9fb7eef6fa86a3582f6e38e01f4ac7fb4b86f5a6aa325c5afe8",
+        "assets/pixel/main/menu_v3/cards_v41/new_game.webp": "addb6cc2611459c92d1387fb1081f79080521c949ceaf930da62669aafdfae02",
+        "assets/pixel/main/menu_v3/cards_v41/archive.webp": "1a5b19232716c5ee650eb90f1c1660f413d18b763a9e26ceff316ce76eddce84",
+        "assets/pixel/main/menu_v3/cards_v41/exit.webp": "b8dd4187044bc5e9bbfe9a45a4b4fe9980caa9e4d5054a187e97cda2bb570e24",
+        "assets/source_archive/main_menu_v41/menu_cards_master.png": "aaed57ef80fdc23abddac360abcce84eecd16eaa66e3210ede18b4be72bd1740",
+        "assets/source_archive/main_menu_v41/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
     }
   ],
   "release": {

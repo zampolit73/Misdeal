@@ -6,6 +6,13 @@ const SAVE := preload("res://scripts/core/run_save_service.gd")
 const MEMORY := preload("res://scripts/memory/memory_profile.gd")
 const CARD_NAMES := ["ContinueButton", "StartButton", "WizardArchiveButton", "ExitButton"]
 const ART_IDS := ["faceless_card", "ossuary_gate", "blood_ledger", "rattling_bridge"]
+const MENU_ART: Array[Texture2D] = [
+	preload("res://assets/pixel/main/menu_v3/cards_v41/continue.webp"),
+	preload("res://assets/pixel/main/menu_v3/cards_v41/new_game.webp"),
+	preload("res://assets/pixel/main/menu_v3/cards_v41/archive.webp"),
+	preload("res://assets/pixel/main/menu_v3/cards_v41/exit.webp"),
+]
+@export var dedicated_card_art := true
 const CARD_SIZE := Vector2(200, 228)
 const CLEAN_TABLE := preload("res://assets/pixel/class_select/d281_clean_table_hd.webp")
 const TABLE_MOTION := preload("res://shaders/main_menu_v3_motion_preview.gdshader")
@@ -153,14 +160,14 @@ func _mount_card(button: Button, index: int) -> void:
 	var frame := CARD_SKIN.mount(button, Rect2(Vector2.ZERO, CARD_SIZE), 0.60)
 	var picture := TextureRect.new()
 	picture.name = "MenuCardIllustration"
-	picture.texture = CARD_ART.get_run_card_texture(ART_IDS[index])
+	picture.texture = MENU_ART[index] if dedicated_card_art else CARD_ART.get_run_card_texture(ART_IDS[index])
 	button.add_child(picture)
 	CARD_SKIN.fit_art(picture, Rect2(13, 14, 174, 146) if printed_card_preview else Rect2(13, 14, 174, 128), printed_card_preview)
 	var action: TextureRect
 	var caption: Label
 	if printed_card_preview:
 		# One continuous printed face, not a smaller button on top of a card.
-		# Keep the existing registered art; cropping is a reversible preview.
+		# Dedicated 2x art matches the printed window; legacy art is reversible.
 		var rule := ColorRect.new()
 		rule.name = "PrintedRule"
 		rule.color = Color("927047")
