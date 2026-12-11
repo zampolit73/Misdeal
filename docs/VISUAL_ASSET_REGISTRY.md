@@ -1,3 +1,9 @@
+## Main Menu V4.1 — dedicated menu cards (QA only)
+Four new registered 348×292 lossless WebP textures, actual 174×146 window, separate live title and original bronze physical card. [Master and crop provenance](../assets/source_archive/main_menu_v41/README.md). Exact binary transfer verified; native and owner review pending.
+
+## Main Menu V3.8 — clean canon-based candidate (QA only)
+Exact source and 1280×720 runtime PNG in [provenance](../assets/source_archive/main_menu_v3/README.md). Existing D281 stand-in retained; new candidate is not recovered A or approved final art. Native verification pending.
+
 ## Guard Kennels independent registered candidate · Combat Diversity 5.10 (7 December 2026)
 
 Exact selected 5.4 card B, 5.2 living courtyard B and 5.0 strict hound/handler actor atlases and portraits bound to distinct card/encounter/UnitData identities. No new or edited source/runtime/imported art bytes; original provenance and unresolved commercial review unchanged. Review in F6 `diversity510`, not ordinary deck draw. [5.10](COMBAT_DIVERSITY_5_10.md).
