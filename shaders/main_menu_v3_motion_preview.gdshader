@@ -45,6 +45,6 @@ void fragment() {
 	base.rgb *= 1.0 + light * vec3(0.16, 0.11, 0.055);
 	float haze = smoke(p, vec2(60.0, 180.0), 1.0, t)
 		+ smoke(p, vec2(1238.0, 198.0), 3.0, t);
-	base.rgb = mix(base.rgb, vec3(0.53, 0.47, 0.40), clamp(haze * 0.075, 0.0, 0.09));
+	base.rgb = mix(base.rgb, vec3(0.53, 0.47, 0.40), clamp(haze * 0.13, 0.0, 0.14));
 	COLOR = base * tint;
 }
