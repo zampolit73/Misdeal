@@ -4,6 +4,8 @@ extends RefCounted
 # All source texts, card IDs, effects, rewards, click handlers and art catalogs
 # remain authoritative. Never paste composite card mockups over controls.
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
+const TAROT_STOCK := preload("res://scripts/ui/tarot_card_stock.gd")
+const TYPE_MARKS := preload("res://scripts/ui/tarot_type_marks.gd")
 const FRONT := "res://assets/pixel/ui/card_ds3_locked/front_frame.webp"
 const BACK := "res://assets/pixel/ui/card_ds3_locked/card_back.webp"
 const INK := "res://assets/pixel/ui/card_ds3_locked/ink_substrate.webp"
@@ -103,22 +105,35 @@ static func grade(art: TextureRect) -> void:
     art.material = null
     art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 
+# Approved B Table geometry; legacy CARD_SIZE remains the slot-centering reference.
+static func table_study_size() -> Vector2:
+    return Vector2(211, 338)
+
 static func apply_table(button: Button) -> bool:
     if button.has_node("DS3CardFrame"):
         return true
-    button.custom_minimum_size = TABLE_SIZE
-    button.size = TABLE_SIZE
+    var extent := table_study_size()
+    var experimental := extent != TABLE_SIZE
+    button.custom_minimum_size = extent
+    button.size = extent
     button.clip_contents = false
     _empty_button(button)
-    var substrate := _new_face_stone(button, "DS3CardStone", TABLE_SIZE)
+    var substrate := _new_face_stone(button, "DS3CardStone", extent)
     button.move_child(substrate, 0)
-    var window := UNIFIED.art_rect(TABLE_SIZE, 0.53)
+    var window := UNIFIED.art_rect(extent, 0.53)
+    if experimental:
+        # Reserve real room for two title lines and a three-line preview.
+        var art_width := minf(extent.x - 26.0, 216.0)
+        var art_height := art_width * 274.0 / 448.0
+        window = Rect2((extent.x - art_width) * 0.5, 36.0, art_width, art_height)
     var well := _new_art_well(button, "DS3ArtWell", window.position, window.size)
-    var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, TABLE_SIZE), 0.53, "DS3CardFrame")
+    var stock_textures: Dictionary = {}
+    stock_textures = TAROT_STOCK.textures()
+    var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, extent), 0.53, "DS3CardFrame", false, stock_textures)
     button.move_child(substrate, 0)
     button.move_child(well, 2)
     var art := button.get_node("Art") as TextureRect
-    UNIFIED.fit_art(art, window)
+    UNIFIED.fit_art(art, window, not experimental)
     button.move_child(art, 3)
     var title := button.get_node("Title") as Label
     UNIFIED.style_label(title, Rect2(13, 181, 246, 38), 18, UNIFIED.GOLD, true)
@@ -135,6 +150,22 @@ static func apply_table(button: Button) -> bool:
     var mark := button.get_node("Mark") as Label
     UNIFIED.style_label(mark, Rect2(12, 37, 248, 23), 11, Color("#ffd0a1"), true)
     var roman := UNIFIED.label(button, "DS3Roman", "", Rect2(25, 7, 40, 27), 13, UNIFIED.GOLD)
+    if experimental:
+        var title_y := window.end.y + 5.0
+        var body_y := title_y + 48.0 + 4.0
+        UNIFIED.style_label(title, Rect2(13, title_y, extent.x - 26, 48), 18, UNIFIED.GOLD, true)
+        UNIFIED.style_label(category, Rect2(43, 7, extent.x - 86, 27), 14, UNIFIED.GOLD, true, false)
+        UNIFIED.style_label(roman, Rect2(13, 7, 29, 27), 13, UNIFIED.GOLD)
+        if uses_r3_back():
+            var type_mark := _new_art(button, "TarotTypeMark", null, Vector2(22, 22))
+            type_mark.position = Vector2(extent.x - 36, 9.5)
+            type_mark.hide()
+        UNIFIED.style_label(body, Rect2(15, body_y, extent.x - 30, 285.0 - body_y), 15, UNIFIED.COPY)
+        UNIFIED.place(action, Rect2(17, 290, extent.x - 34, 33))
+        UNIFIED.style_label(hint, Rect2(17, 290, extent.x - 34, 33), 16, UNIFIED.GOLD, true, false)
+        UNIFIED.style_label(mark, Rect2(12, 37, extent.x - 24, 23), 11, Color("#ffd0a1"), true)
+        # Approved printed action, with no separate plate.
+        action.self_modulate.a = 0.0
     UNIFIED.bind_action(button, frame, action)
     return true
 
@@ -144,8 +175,34 @@ static func fit_table_copy(label: Label, preferred: int, minimum: int, max_lines
     for point in range(preferred, minimum - 1, -1):
         label.add_theme_font_size_override("font_size", point)
         var bounds := font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_CENTER, label.size.x, point)
-        if bounds.y <= minf(label.size.y, font.get_height(point) * max_lines + 1.0):
+        if table_study_size() != TABLE_SIZE:
+            # Label wrapping includes theme line spacing, unlike a raw Font
+            # measurement. Check the actual shaped lines on the live label.
+            var lines := label.get_line_count()
+            var used_height := font.get_height(point) * lines + label.get_theme_constant("line_spacing") * maxi(0, lines - 1)
+            if lines <= max_lines and used_height <= label.size.y + 0.5 and label.get_visible_line_count() >= lines:
+                break
+        elif bounds.y <= minf(label.size.y, font.get_height(point) * max_lines + 1.0):
             break
+
+static func update_table_type(button: Button, type_label: String) -> void:
+    var mark := button.get_node_or_null("TarotTypeMark") as TextureRect
+    if mark == null:
+        return
+    mark.texture = TYPE_MARKS.for_type(type_label)
+    mark.visible = mark.texture != null
+    if uses_r3_back():
+        var frame := button.get_node("DS3CardFrame") as TextureRect
+        var face := TAROT_STOCK.rank_face(type_label)
+        frame.texture = face
+        frame.set_meta("open_face", face)
+        var category := button.get_node("Type") as Label
+        var ink := UNIFIED.GOLD
+        match type_label:
+            "ЭЛИТА": ink = Color("#eed4a3")
+            "БОСС": ink = Color("#f0a58b")
+        category.add_theme_color_override("font_color", ink)
+        mark.self_modulate = Color("#ffc9a9") if type_label == "БОСС" else Color.WHITE
 
 static func update_table_roman(button: Button, number: int) -> void:
     var mark := button.get_node_or_null("DS3Roman") as Label
@@ -154,8 +211,14 @@ static func update_table_roman(button: Button, number: int) -> void:
     const ROMAN := ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII"]
     mark.text = ROMAN[clampi(number - 1, 0, 12)]
 
+static func uses_r3_back() -> bool:
+    return true
+
+static func table_back_texture() -> Texture2D:
+    return TAROT_STOCK.back_texture() if uses_r3_back() else UNIFIED.CARD_BACK
+
 static func apply_table_backs(scene: Control) -> void:
-    var back := UNIFIED.CARD_BACK
+    var back := table_back_texture()
     if back == null:
         return
     # The sealed/dealt face stays hidden; only the original live Back textures
@@ -167,6 +230,38 @@ static func apply_table_backs(scene: Control) -> void:
             view.material = null
             view.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
             view.stretch_mode = TextureRect.STRETCH_SCALE
+            if uses_r3_back():
+                var center := view.position + view.size * 0.5
+                view.size = table_study_size()
+                view.position = center - view.size * 0.5
+                view.pivot_offset = view.size * 0.5
+
+# Preserve the actual visibility of face nodes, including conditional marks.
+static func show_deal_back(button: Button, closed: bool) -> void:
+    if not uses_r3_back():
+        return
+    var back := button.get_node_or_null("R3DealBack") as TextureRect
+    if closed:
+        if back == null:
+            back = _new_art(button, "R3DealBack", table_back_texture(), button.size)
+            back.hide()
+        if back.visible:
+            return
+        var states: Dictionary = {}
+        for child in button.get_children():
+            if child is CanvasItem and child != back:
+                states[child] = child.visible
+                child.hide()
+        button.set_meta("r3_face_visibility", states)
+        button.move_child(back, -1)
+        back.show()
+    elif back != null and back.visible:
+        back.hide()
+        var states: Dictionary = button.get_meta("r3_face_visibility", {})
+        for child in states:
+            if is_instance_valid(child):
+                child.visible = states[child]
+        button.remove_meta("r3_face_visibility")
 
 static func apply_reward(button: Button, portrait: TextureRect,
         role: Label, heading: Label, effect: Label, description: Label) -> bool:

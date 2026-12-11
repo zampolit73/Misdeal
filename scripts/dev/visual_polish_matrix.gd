@@ -6,6 +6,7 @@ const UPGRADES: Array[String] = ["knight_iron_oath", "knight_executioner", "knig
 var destination := ""
 var revision := ""
 var manifest: Array[Dictionary] = []
+var cards20_failures: Array[String] = []
 var scene: Control
 var state: Node
 
@@ -29,11 +30,11 @@ func _run() -> void:
 	if args.size() == 3:
 		kinds.append_array(["table_hover_tilt", "table_press", "class_knight_lift",
 			"event_blood_ledger_lift", "reward_major_upgrade_lift", "reward_elite_artifact_lift",
-			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager"])
+			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss", "table_r3_deal", "cards11_types_shop", "cards11_types_rest", "cards11_types_artifact", "cards11_types_special", "cards11_types_elite"])
 	for kind in kinds:
 		if args.size() == 3 and kind not in args[2].split(","):
 			continue
-		planned += 1 + (4 if kind == "battle_trio" else (1 if kind == "end_full" or kind.begins_with("cards11_") else 0))
+		planned += 1 + (4 if kind == "battle_trio" else (1 if kind == "end_full" or kind.begins_with("cards11_") or kind == "table_r3_deal" else 0))
 		await _fixture(kind)
 	if manifest.size() != planned:
 		push_error("Visual matrix incomplete: " + str(manifest.size()))
@@ -43,6 +44,10 @@ func _run() -> void:
 	var output := FileAccess.open(destination.path_join("manifest.json"), FileAccess.WRITE)
 	output.store_string(JSON.stringify({"revision":revision, "viewport":[viewport_size.x,viewport_size.y], "frames":manifest}, "  "))
 	output.close()
+	if not cards20_failures.is_empty():
+		push_error("CARDS20_FAIL: " + str(cards20_failures.size()) + " layout failures; full frame manifest retained")
+		quit(1)
+		return
 	print("VISUAL_MATRIX_PASS: ", manifest.size(), " real frames at ", revision)
 	quit()
 
@@ -151,10 +156,16 @@ func _fixture(kind: String) -> void:
 		state.call("select_encounter", "res://resources/encounters/%s.tres" % encounter)
 		state.set("sacrifice_order_ready", kind == "battle_orders4" or kind == "battle_orders5")
 		state.set("defiance_order_ready", kind == "battle_orders5")
-	var card_review_ids := {"cards11_armory": "cursed_armory", "cards11_ledger": "blood_ledger", "cards11_wager": "death_wager"}
+	var card_review_ids := {"cards11_armory": "cursed_armory", "cards11_ledger": "blood_ledger", "cards11_wager": "death_wager", "cards11_boss": "bone_warden", "cards11_types_shop": "gravedigger_shop", "cards11_types_rest": "ash_rest", "cards11_types_artifact": "curse_forge", "cards11_types_special": "wizard_tithe", "cards11_types_elite": "crypt_guard"}
 	if card_review_ids.has(kind):
 		# Isolated presentation fixture, not a natural deal or progression test.
 		var review_offers: Array[String] = [String(card_review_ids[kind]), "lost_purse"]
+		if kind == "cards11_boss":
+			state.set("cards_resolved", 12)
+			state.set("resolved_card_ids", COMPLETED.duplicate())
+			# The controlled boss case starts after the automatic XII recap.
+			state.set("fate_spread_last_milestone_shown", 12)
+			review_offers.assign(["bone_warden"])
 		state.set("current_offer_ids", review_offers)
 	if kind.begins_with("table_"):
 		var offers: Array[String] = ["lost_purse", "whispering_well"]
@@ -167,7 +178,32 @@ func _fixture(kind: String) -> void:
 		return
 	root.add_child(scene)
 	current_scene = scene
+	if kind == "table_r3_deal":
+		var left := scene.get_node("Cards/BonePatrolCard") as Button
+		var right := scene.get_node("Cards/GraveyardCard") as Button
+		var a := left.get_node_or_null("R3DealBack") as TextureRect
+		var b := right.get_node_or_null("R3DealBack") as TextureRect
+		if a == null or b == null or a.texture != b.texture or not a.visible or not b.visible or left.get_node("Art").visible or right.get_node("Art").visible or left.get_node("Title").visible or right.get_node("Title").visible or not left.disabled or not right.disabled:
+			cards20_failures.append("R3 closed state identity/privacy")
+			push_error("CARDS20_FAIL: R3 closed state identity/privacy")
+		else:
+			print("CARDS23_CLOSED_PASS: shared R3; face nodes hidden; input disabled")
+		await create_timer(0.12).timeout
+		if left.modulate.a < 0.999 or right.modulate.a < 0.999:
+			cards20_failures.append("R3 translucent paper")
+			push_error("CARDS20_FAIL: R3 translucent paper")
+		else:
+			print("CARDS25_OPAQUE_PASS: both cards alpha 1 during deal")
+		await _save("table_r3_closed", path)
 	await create_timer(0.8).timeout
+	if kind == "table_r3_deal":
+		for subject: Button in [scene.get_node("Cards/BonePatrolCard"), scene.get_node("Cards/GraveyardCard")]:
+			var back := subject.get_node_or_null("R3DealBack") as TextureRect
+			if back == null or back.visible or not subject.get_node("Art").visible or not subject.get_node("Title").visible or subject.disabled:
+				cards20_failures.append("R3 reveal failed " + str(subject.name))
+				push_error("CARDS20_FAIL: R3 reveal")
+		if cards20_failures.is_empty():
+			print("CARDS23_REVEAL_PASS: original art/copy restored and input enabled")
 	if kind in ["archive_reliquary_full", "archive_reliquary_page2"]:
 		var reliquary: Control = scene._reliquary
 		if kind == "archive_reliquary_page2":
@@ -228,6 +264,12 @@ func _fixture(kind: String) -> void:
 			if id.begins_with(role): ids.append(id)
 		scene.call("_setup_upgrade_buttons", ids)
 	await create_timer(0.35).timeout
+	if kind in ["table_hover_tilt", "table_press"] and true:
+		var subject := scene.get_node("Cards/GraveyardCard" if kind == "table_hover_tilt" else "Cards/BonePatrolCard") as Button
+		var controller := subject.get_node("TableCardLift")
+		if int(controller.get("mode")) != (1 if kind == "table_hover_tilt" else -1):
+			cards20_failures.append("tarot material did not preserve " + kind)
+			push_error("CARDS20_FAIL: tarot material lift/press")
 	if preview_lift:
 		var found: Array[Node] = []
 		_find_lifts(scene, found)
@@ -266,6 +308,63 @@ func _fixture(kind: String) -> void:
 			push_error("CARDS11_FAIL: authored preview not shown intact " + expected_id)
 			quit(1)
 			return
+		var shape := "B"
+		var expected_width: float = {"A": 225.0, "B": 211.0, "C": 254.0}.get(shape, 272.0)
+		var before_failures := cards20_failures.size()
+		for card_button: Button in [offer, scene.get_node("Cards/GraveyardCard")]:
+			# Some legal offers are single-card states. Do not inspect hidden
+			# stale controls from an absent second offer.
+			if not card_button.is_visible_in_tree():
+				continue
+			var copy := card_button.get_node("Description") as Label
+			var heading := card_button.get_node("Title") as Label
+			var image := card_button.get_node("Art") as TextureRect
+			var hint := card_button.get_node("Hint") as Label
+			var font := copy.get_theme_font("font")
+			var point := copy.get_theme_font_size("font_size")
+			var copy_height := font.get_multiline_string_size(copy.text, HORIZONTAL_ALIGNMENT_CENTER, copy.size.x, point).y
+			var issues: Array[String] = []
+			if true:
+				var type_mark := card_button.get_node_or_null("TarotTypeMark") as TextureRect
+				var category := card_button.get_node("Type") as Label
+				var actual := state.call("get_card", String(card_button.get_meta("card_id"))) as RunCardData
+				var symbols := preload("res://scripts/ui/tarot_type_marks.gd")
+				if type_mark == null or actual == null or category.text != actual.type_label or type_mark.texture == null or type_mark.texture != symbols.for_type(actual.type_label) or not type_mark.visible or category.get_rect().intersects(type_mark.get_rect()):
+					issues.append("type engraving")
+				else:
+					print("CARDS24_TYPE_PASS: ", actual.type_label, " ", actual.card_id)
+					if true:
+						var rank_stock := preload("res://scripts/ui/tarot_card_stock.gd")
+						var rank_frame := card_button.get_node("DS3CardFrame") as TextureRect
+						var rank_face := rank_stock.rank_face(actual.type_label)
+						var rank_base := rank_stock.textures()["face"] as Texture2D
+						var rare := actual.type_label in ["ЭЛИТА", "БОСС"]
+						if rank_frame.texture != rank_face or rank_frame.get_meta("open_face") != rank_face or (rank_face != rank_base) != rare:
+							issues.append("rank ink identity")
+						else:
+							print("CARDS25_RANK_PASS: ", actual.type_label, " ", actual.card_id)
+			if true:
+				var frame := card_button.get_node("DS3CardFrame") as TextureRect
+				var ply := frame.get_node("PaperCut/EndGrain") as TextureRect
+				if frame.texture.get_size() != Vector2(422,676) or ply.texture.get_size() != frame.texture.get_size() or frame.texture.get_image().get_pixel(0,0).a >= 0.01:
+					issues.append("tarot material")
+			if card_button.size.distance_to(Vector2(expected_width, 338)) > 0.5:
+				issues.append("card size")
+			if copy_height > copy.size.y + 1.0 or copy.get_visible_line_count() < copy.get_line_count():
+				issues.append("copy fit")
+			if heading.get_visible_line_count() < heading.get_line_count():
+				issues.append("title fit")
+			if heading.get_rect().intersects(copy.get_rect()) or copy.get_rect().intersects(hint.get_rect()):
+				issues.append("overlap")
+			if shape in ["A", "B", "C"] and (image.stretch_mode != TextureRect.STRETCH_KEEP_ASPECT_CENTERED or absf(image.size.aspect() - 448.0 / 274.0) > 0.01):
+				issues.append("art aspect")
+			print("CARDS20_MEASURE ", JSON.stringify({"shape":shape, "id":card_button.get_meta("card_id",""), "size":str(card_button.size), "title":heading.text, "title_rect":str(heading.get_rect()), "title_lines":heading.get_line_count(), "title_visible":heading.get_visible_line_count(), "copy_rect":str(copy.get_rect()), "copy_lines":copy.get_line_count(), "copy_visible":copy.get_visible_line_count(), "copy_height":copy_height, "hint_rect":str(hint.get_rect()), "issues":issues}))
+			if not issues.is_empty():
+				var failure := shape + " " + str(card_button.get_meta("card_id","")) + ": " + ", ".join(issues)
+				cards20_failures.append(failure)
+				push_error("CARDS20_FAIL: " + failure)
+		if cards20_failures.size() == before_failures:
+			print("CARDS20_SHAPE_PASS ", shape, " width=", expected_width)
 		await _save(capture_name, path)
 		offer.emit_signal("inspect_requested")
 		await create_timer(0.4).timeout

@@ -178,7 +178,7 @@ func target_angles(point: Vector2) -> Vector2:
 
 func pose(target_mode: int, point: Vector2 = Vector2.ZERO) -> void:
 	if target_mode != 0 and ((button is BaseButton and button.disabled) or not button.is_visible_in_tree()
-			or not frame.is_visible_in_tree() or frame.texture != _skin.FRAME):
+			or not frame.is_visible_in_tree() or not _skin.is_open_face(frame)):
 		reset()
 		return
 	if mode == target_mode:
@@ -284,7 +284,7 @@ func _process(_delta: float) -> void:
 	# Entrance/parent transforms, HBox layout and viewport shifts can change
 	# while the cursor is stationary; the shader must track the live plane.
 	if _engaged:
-		if (button is BaseButton and button.disabled) or not frame.is_visible_in_tree() or frame.texture != _skin.FRAME:
+		if (button is BaseButton and button.disabled) or not frame.is_visible_in_tree() or not _skin.is_open_face(frame):
 			reset()
 		else:
 			_paint()
