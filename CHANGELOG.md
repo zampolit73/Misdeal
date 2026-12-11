@@ -1,5 +1,8 @@
 # Misdeal — changelog
 
+## 2026-12-11 — Main Menu V3.9 (QA branch only)
+- Contextual Wizard dialogue reacts to enabled card hover and keyboard focus; opening greeting and confirmation behavior retained. V3.8 native 94/94 verified; V3.9 focused checks staged, not yet run.
+
 ## 2026-12-11 — Main Menu V3.8 (QA branch only)
 - Stage actual new clean canon-based background PNG and local motion masks; preserve live card actions, original logo and V2 production menu. Native and owner art review pending.
 

@@ -20,6 +20,15 @@ var _motion_seconds := 0.0
 var fixture_path := ""
 var fixture_ready := false
 var _menu_caption: Label
+var _wizard_greeting := ""
+var _wizard_hover_index := -1
+var _wizard_focus_index := -1
+const WIZARD_LINES := [
+	"«Твоя партия ещё не окончена.»",
+	"«Новая судьба? Тогда ставь всё на карту.»",
+	"«Я помню каждую твою сделку.»",
+	"«Уходишь? Стол будет ждать.»",
+]
 
 func _ready() -> void:
 	if not OS.is_debug_build():
@@ -85,7 +94,8 @@ func _apply_table_layout() -> void:
 	CARD_SKIN.place(scrim, Rect2(0, 387, 1280, 333))
 	move_child(scrim, approved_splash.get_index() + 1)
 	var resume := get_node("ContinueButton") as Button
-	$Tagline.text = "«Ты ведь не думал, что наша партия окончена?»" if not resume.disabled else "«Садись. Проклятая партия уже разложена.»"
+	_wizard_greeting = "«Ты ведь не думал, что наша партия окончена?»" if not resume.disabled else "«Садись. Проклятая партия уже разложена.»"
+	$Tagline.text = _wizard_greeting
 	$Tagline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	$Tagline.size = Vector2(390, 60)
 	$Tagline.position = Vector2(49, 220)
@@ -124,6 +134,10 @@ func _apply_table_layout() -> void:
 		start_button.grab_focus()
 	else:
 		resume.grab_focus()
+	# Initial automatic focus must not replace the opening greeting.
+	_wizard_focus_index = -1
+	_wizard_hover_index = -1
+	_refresh_wizard_line()
 
 func _mount_card(button: Button, index: int) -> void:
 	CARD_SKIN.blank_button(button)
@@ -152,7 +166,40 @@ func _mount_card(button: Button, index: int) -> void:
 		CARD_SKIN.label(button, "DisabledReason", "НЕТ СОХРАНЕНИЯ", Rect2(10, 203, 180, 18), 11, CARD_SKIN.DISABLED)
 	else:
 		CARD_SKIN.bind_physical_feedback(button, [], "mini")
+		button.mouse_entered.connect(_wizard_hover_entered.bind(index))
+		button.mouse_exited.connect(_wizard_hover_exited.bind(index))
+		button.focus_entered.connect(_wizard_focus_entered.bind(index))
+		button.focus_exited.connect(_wizard_focus_exited.bind(index))
 	CARD_SKIN.bind_action(button, frame, action)
+
+func _wizard_hover_entered(index: int) -> void:
+	_wizard_hover_index = index
+	_refresh_wizard_line()
+
+func _wizard_hover_exited(index: int) -> void:
+	if _wizard_hover_index == index:
+		_wizard_hover_index = -1
+	_refresh_wizard_line()
+
+func _wizard_focus_entered(index: int) -> void:
+	_wizard_focus_index = index
+	_refresh_wizard_line()
+
+func _wizard_focus_exited(index: int) -> void:
+	if _wizard_focus_index == index:
+		_wizard_focus_index = -1
+	_refresh_wizard_line()
+
+func _refresh_wizard_line() -> void:
+	var dialog := get_node_or_null("SystemDialog")
+	if is_instance_valid(dialog) and not dialog.is_queued_for_deletion():
+		$Tagline.text = _wizard_greeting
+		return
+	var index := _wizard_hover_index if _wizard_hover_index >= 0 else _wizard_focus_index
+	if index == 1 and start_button.text == "В QA HUB":
+		$Tagline.text = "«Вернёмся к испытаниям.»"
+	else:
+		$Tagline.text = WIZARD_LINES[index] if index >= 0 and index < WIZARD_LINES.size() else _wizard_greeting
 
 func _on_start_button_pressed() -> void:
 	super._on_start_button_pressed()
@@ -161,6 +208,7 @@ func _on_start_button_pressed() -> void:
 		# The existing physical card controller raises the focused card.
 		# A real modal must be painted above those temporary card layers.
 		dialog.z_index = 100
+		_refresh_wizard_line()
 
 func _exit_tree() -> void:
 	# Keep the isolated singleton profile during actual scene routing so

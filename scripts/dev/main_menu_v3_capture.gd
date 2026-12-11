@@ -108,7 +108,23 @@ func _run() -> void:
 		_check(start.get_node(start.focus_neighbor_right) == menu.get_node("WizardArchiveButton"), "horizontal focus next")
 		_check(start.get_node(start.focus_neighbor_left) == (resume if mode == "valid" else menu.get_node("ExitButton")), "horizontal focus skips disabled")
 		await _capture(mode)
+		var tagline := menu.get_node("Tagline") as Label
+		var archive := menu.get_node("WizardArchiveButton") as Button
+		var exit_card := menu.get_node("ExitButton") as Button
+		archive.grab_focus()
+		await process_frame
+		_check(tagline.text == "«Я помню каждую твою сделку.»", "archive focus Wizard line " + mode)
+		exit_card.mouse_entered.emit()
+		_check(tagline.text == "«Уходишь? Стол будет ждать.»", "hover overrides focus " + mode)
+		exit_card.mouse_exited.emit()
+		_check(tagline.text == "«Я помню каждую твою сделку.»", "mouse leave restores keyboard focus line " + mode)
+		start.grab_focus()
+		await process_frame
+		_check(tagline.text == "«Новая судьба? Тогда ставь всё на карту.»", "new game focus Wizard line " + mode)
 		if mode == "valid":
+			resume.grab_focus()
+			await process_frame
+			_check(tagline.text == "«Твоя партия ещё не окончена.»", "Continue focus Wizard line")
 			await _check_motion(menu)
 			var original_bytes := FileAccess.get_file_as_bytes(menu.fixture_path)
 			start.grab_focus()
@@ -118,6 +134,7 @@ func _run() -> void:
 			if _check(is_instance_valid(dialog), "actual new game confirmation"):
 				_check(root.gui_get_focus_owner() == dialog.get_node("Panel/CancelButton"), "safe Cancel default")
 				_check(dialog.z_index > start.z_index, "modal above cards")
+				_check(tagline.text == menu._wizard_greeting, "Wizard does not distract during confirmation")
 				await _capture("valid_confirmation")
 				dialog.get_node("Panel/CancelButton").pressed.emit()
 				await process_frame
