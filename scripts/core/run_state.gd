@@ -939,7 +939,7 @@ func get_hero_unit_data(role: String) -> UnitData:
 	push_warning("Could not load hero UnitData: %s" % path)
 	return null
 
-func get_effective_hero_stats(role: String, raw_hp_delta: float = 0.0, preview_artifact: ArtifactData = null) -> Dictionary:
+func get_effective_hero_stats(role: String, raw_hp_delta: float = 0.0, preview_artifact: ArtifactData = null, preview_upgrade: HeroUpgradeData = null) -> Dictionary:
 	if not is_role_in_party(role):
 		return {}
 
@@ -966,7 +966,11 @@ func get_effective_hero_stats(role: String, raw_hp_delta: float = 0.0, preview_a
 	var move_speed := base_move_speed
 	damage *= get_jack_damage_multiplier(role)
 
-	for upgrade in get_hero_upgrades_for_role(role):
+	# Append a candidate only to the local calculation, in the same order as a real claim.
+	var upgrades := get_hero_upgrades_for_role(role)
+	if preview_upgrade != null and preview_upgrade.target_role == role and not has_hero_upgrade(preview_upgrade.upgrade_id):
+		upgrades.append(preview_upgrade)
+	for upgrade in upgrades:
 		hp += upgrade.hp_bonus
 		damage *= upgrade.damage_multiplier
 		attack_interval = maxf(0.2, attack_interval * upgrade.attack_interval_multiplier)

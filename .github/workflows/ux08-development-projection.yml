@@ -1,0 +1,33 @@
+name: UX08 development projection
+on:
+  push:
+    branches: [qa/ux08-development-projection]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  projection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read-only development projection and reward tests
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          mkdir -p evidence
+          export XDG_DATA_HOME=$(mktemp -d)
+          git rev-parse HEAD > evidence/revision.txt
+          timeout 300s "$godot" --headless --path . --editor --import --quit > evidence/import.log 2>&1
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|Shader Error' evidence/import.log
+          timeout 170s "$godot" --headless --path . -s res://addons/gut/gut_cmdln.gd -gtest=res://tests/unit/test_relic_reward_presentation.gd -gconfig= -gexit -glog=1 2>&1 | tee evidence/gut.log
+          grep -Fq 'UX08_DEVELOPMENT_PROJECTION_CHECKED' evidence/gut.log
+          grep -Fq 'All tests passed' evidence/gut.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/gut.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ux08-development-projection
+          path: evidence/
+          retention-days: 30

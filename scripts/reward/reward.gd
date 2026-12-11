@@ -810,11 +810,10 @@ func _set_upgrade_card(index: int, upgrade_id: String, upgrade: HeroUpgradeData)
 	upgrade_title_labels[index].add_theme_color_override("font_color", _get_role_color(upgrade.target_role).lightened(0.12))
 	upgrade_description_labels[index].text = upgrade.description
 	_style_v2_reward_copy(index, _get_upgrade_quick_effect(upgrade_id), UPGRADE_EFFECT_CARD_COPY.get(upgrade_id, ""))
-	var hp_copy := _development_hp_projection(upgrade_id)
-	if not hp_copy.is_empty():
-		# The reader already renders the title above its body. Put the current
-		# build projection first so it is visible without scrolling.
-		button.accessibility_description = "%s\n%s\n%s" % [hp_copy, _get_upgrade_quick_effect(upgrade_id), upgrade.description]
+	var projection := _development_stat_projection(upgrade_id)
+	if not projection.is_empty():
+		# The reader uses the same combat formula as the actual claim.
+		button.accessibility_description = "%s\n\n%s\n%s" % [projection, _get_upgrade_quick_effect(upgrade_id), upgrade.description]
 
 func _set_reward_card(index: int, art_key: String, kicker: String, title: String, description: String) -> void:
 	var button := reward_buttons[index]
@@ -861,6 +860,22 @@ func _set_upgrade_nodes_visible(index: int, visible: bool) -> void:
 
 # Show the actual resulting health ceiling, including multipliers and existing scars.
 # No mutation of the build or change to authored upgrade effects.
+func _development_stat_projection(upgrade_id: String) -> String:
+	var upgrade := RunState.get_hero_upgrade(upgrade_id)
+	if upgrade == null or RunState.has_hero_upgrade(upgrade_id) or not RunState.is_role_in_party(upgrade.target_role):
+		return ""
+	var before := RunState.get_effective_hero_stats(upgrade.target_role)
+	var after := RunState.get_effective_hero_stats(upgrade.target_role, 0.0, null, upgrade)
+	var lines := PackedStringArray()
+	var stats := {"hp": "Макс. HP", "damage": "Урон", "attack_rate": "Атак/с",
+		"attack_range": "Дальность", "minimum_range": "Мин. дистанция",
+		"move_speed": "Скорость", "splash_radius": "Радиус", "splash_damage": "Доля сплэша"}
+	for key in stats:
+		if not is_equal_approx(float(before[key]), float(after[key])):
+			var point := 1 if key == "hp" else 2
+			lines.append("%s: %s → %s" % [stats[key], String.num(float(before[key]), point), String.num(float(after[key]), point)])
+	return "\n".join(lines)
+
 func _development_hp_projection(upgrade_id: String) -> String:
 	var upgrade := RunState.get_hero_upgrade(upgrade_id)
 	if upgrade == null or is_zero_approx(upgrade.hp_bonus) or RunState.has_hero_upgrade(upgrade_id):
