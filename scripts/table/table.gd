@@ -351,14 +351,14 @@ func _refresh_table(show_memory: bool = true) -> void:
 		default_wizard_line = "Двенадцать карт позади. Осталась та, которую я берег."
 	elif RunState.has_active_card():
 		default_wizard_line = "Ты уже выбрал карту. Она всё ещё ждёт, пока ты закончишь начатое."
-	elif RunState.cards_resolved == 0 and not RunState.wizard_debt_active:
+	elif RunState.wizard_debt_active:
+		default_wizard_line = "Я помню твой долг. Следующий бой тоже будет помнить."
+	elif RunState.cards_resolved == 0:
 		default_wizard_line = FIRST_HELD_LINE if RunState.has_held_card() else FIRST_DEAL_LINE
 	elif RunState.cards_resolved == 1 and not RunState.wizard_debt_active and not RunState.has_held_card():
 		default_wizard_line = SECOND_DEAL_LINE
 	elif RunState.cards_resolved < 4:
 		default_wizard_line = "Начнём вежливо. Выбери, чем именно испортить себе вечер."
-	elif RunState.wizard_debt_active:
-		default_wizard_line = "Я помню твой долг. Следующий бой тоже будет помнить."
 	elif RunState.cards_resolved < 8:
 		default_wizard_line = "Теперь ставки становятся интереснее. Выбирай."
 	else:
