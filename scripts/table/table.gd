@@ -499,6 +499,7 @@ func _setup_offer_button(button: Button, card: RunCardData) -> void:
 			art.texture = texture
 
 	_apply_card_style(button, card)
+	CARD_DS3_SKIN.update_table_type(button, card.type_label)
 	CARD_DS3_SKIN.update_table_roman(button, 13 if card.card_id == RunState.BOSS_CARD_ID else RunState.cards_resolved + 1)
 
 func _refresh_hold_buttons(offers: Array[RunCardData]) -> void:

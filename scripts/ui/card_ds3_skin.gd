@@ -5,6 +5,7 @@ extends RefCounted
 # remain authoritative. Never paste composite card mockups over controls.
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
 const TAROT_STOCK := preload("res://scripts/ui/tarot_card_stock.gd")
+const TYPE_MARKS := preload("res://scripts/ui/tarot_type_marks.gd")
 const FRONT := "res://assets/pixel/ui/card_ds3_locked/front_frame.webp"
 const BACK := "res://assets/pixel/ui/card_ds3_locked/card_back.webp"
 const INK := "res://assets/pixel/ui/card_ds3_locked/ink_substrate.webp"
@@ -161,6 +162,10 @@ static func apply_table(button: Button) -> bool:
         UNIFIED.style_label(title, Rect2(13, title_y, extent.x - 26, 48), 18, UNIFIED.GOLD, true)
         UNIFIED.style_label(category, Rect2(43, 7, extent.x - 86, 27), 14, UNIFIED.GOLD, true, false)
         UNIFIED.style_label(roman, Rect2(13, 7, 29, 27), 13, UNIFIED.GOLD)
+        if uses_r3_back() and OS.get_environment("MISDEAL_CARD_TYPE_STUDY") == "engraved":
+            var type_mark := _new_art(button, "TarotTypeMark", null, Vector2(22, 22))
+            type_mark.position = Vector2(extent.x - 36, 9.5)
+            type_mark.hide()
         UNIFIED.style_label(body, Rect2(15, body_y, extent.x - 30, 285.0 - body_y), 15, UNIFIED.COPY)
         UNIFIED.place(action, Rect2(17, 290, extent.x - 34, 33))
         UNIFIED.style_label(hint, Rect2(17, 290, extent.x - 34, 33), 16, UNIFIED.GOLD, true, false)
@@ -188,6 +193,13 @@ static func fit_table_copy(label: Label, preferred: int, minimum: int, max_lines
                 break
         elif bounds.y <= minf(label.size.y, font.get_height(point) * max_lines + 1.0):
             break
+
+static func update_table_type(button: Button, type_label: String) -> void:
+    var mark := button.get_node_or_null("TarotTypeMark") as TextureRect
+    if mark == null:
+        return
+    mark.texture = TYPE_MARKS.for_type(type_label)
+    mark.visible = mark.texture != null
 
 static func update_table_roman(button: Button, number: int) -> void:
     var mark := button.get_node_or_null("DS3Roman") as Label

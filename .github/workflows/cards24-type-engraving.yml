@@ -1,0 +1,52 @@
+name: Cards 2.4 engraved type marks
+on:
+  push:
+    branches: [qa/cards24-type-engraving]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        material: [tarot]
+    env:
+      MISDEAL_CARD_SHAPE_STUDY: B
+      MISDEAL_CARD_STOCK_STUDY: ${{ matrix.material }}
+      MISDEAL_CARD_TYPE_STUDY: engraved
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot and display
+        run: |
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - name: Import and compare real Table
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          export XDG_DATA_HOME="$RUNNER_TEMP/cards20-data"
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/cards20-config"
+          "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee evidence/import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+          for size in 1280x720 960x540; do
+            revision="$GITHUB_SHA"
+            if [[ "$size" == 960x540 ]]; then revision="$revision-960"; fi
+            mkdir -p "evidence/$size"
+            timeout 150s xvfb-run -a -s '-screen 0 1400x820x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution "$size" --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/visual_polish_matrix.gd -- "$PWD/evidence/$size" "$revision" cards11_armory,cards11_ledger,cards11_wager,cards11_boss,table_hover_tilt,table_press,table_held,table_one,table_r3_deal,cards11_types_shop,cards11_types_rest,cards11_types_artifact,cards11_types_special,cards11_types_elite 2>&1 | tee "evidence/$size/native.log"
+            grep -Fq 'VISUAL_MATRIX_PASS: 24 ' "evidence/$size/native.log"
+            test "$(grep -c CARDS20_SHAPE_PASS "evidence/$size/native.log")" -eq 9
+            grep -Fq CARDS23_CLOSED_PASS "evidence/$size/native.log"
+            grep -Fq CARDS23_REVEAL_PASS "evidence/$size/native.log"
+            ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|CARDS20_FAIL|CARDS11_FAIL' "evidence/$size/native.log"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cards24-type-engraving
+          path: evidence/
+          retention-days: 30

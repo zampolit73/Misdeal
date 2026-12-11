@@ -30,7 +30,7 @@ func _run() -> void:
 	if args.size() == 3:
 		kinds.append_array(["table_hover_tilt", "table_press", "class_knight_lift",
 			"event_blood_ledger_lift", "reward_major_upgrade_lift", "reward_elite_artifact_lift",
-			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss", "table_r3_deal"])
+			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss", "table_r3_deal", "cards11_types_shop", "cards11_types_rest", "cards11_types_artifact", "cards11_types_special", "cards11_types_elite"])
 	for kind in kinds:
 		if args.size() == 3 and kind not in args[2].split(","):
 			continue
@@ -156,7 +156,7 @@ func _fixture(kind: String) -> void:
 		state.call("select_encounter", "res://resources/encounters/%s.tres" % encounter)
 		state.set("sacrifice_order_ready", kind == "battle_orders4" or kind == "battle_orders5")
 		state.set("defiance_order_ready", kind == "battle_orders5")
-	var card_review_ids := {"cards11_armory": "cursed_armory", "cards11_ledger": "blood_ledger", "cards11_wager": "death_wager", "cards11_boss": "bone_warden"}
+	var card_review_ids := {"cards11_armory": "cursed_armory", "cards11_ledger": "blood_ledger", "cards11_wager": "death_wager", "cards11_boss": "bone_warden", "cards11_types_shop": "gravedigger_shop", "cards11_types_rest": "ash_rest", "cards11_types_artifact": "curse_forge", "cards11_types_special": "wizard_tithe", "cards11_types_elite": "crypt_guard"}
 	if card_review_ids.has(kind):
 		# Isolated presentation fixture, not a natural deal or progression test.
 		var review_offers: Array[String] = [String(card_review_ids[kind]), "lost_purse"]
@@ -319,6 +319,15 @@ func _fixture(kind: String) -> void:
 			var point := copy.get_theme_font_size("font_size")
 			var copy_height := font.get_multiline_string_size(copy.text, HORIZONTAL_ALIGNMENT_CENTER, copy.size.x, point).y
 			var issues: Array[String] = []
+			if OS.get_environment("MISDEAL_CARD_TYPE_STUDY") == "engraved":
+				var type_mark := card_button.get_node_or_null("TarotTypeMark") as TextureRect
+				var category := card_button.get_node("Type") as Label
+				var actual := state.call("get_card", String(card_button.get_meta("card_id"))) as RunCardData
+				var symbols := preload("res://scripts/ui/tarot_type_marks.gd")
+				if type_mark == null or actual == null or category.text != actual.type_label or type_mark.texture == null or type_mark.texture != symbols.for_type(actual.type_label) or not type_mark.visible or category.get_rect().intersects(type_mark.get_rect()):
+					issues.append("type engraving")
+				else:
+					print("CARDS24_TYPE_PASS: ", actual.type_label, " ", actual.card_id)
 			if OS.get_environment("MISDEAL_CARD_STOCK_STUDY") == "tarot":
 				var frame := card_button.get_node("DS3CardFrame") as TextureRect
 				var ply := frame.get_node("PaperCut/EndGrain") as TextureRect
