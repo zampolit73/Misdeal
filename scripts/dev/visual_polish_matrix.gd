@@ -372,7 +372,7 @@ func _fixture(kind: String) -> void:
 			if seal == null or seal.visible != (hint.text == "ВЫБРАТЬ") or hint.visible == seal.visible:
 				issues.append("printed footer")
 			var parchment := (card_button.get_node("DS3CardFrame") as TextureRect).texture.get_image().get_pixel(210, 540)
-			if parchment.r < 0.56 or copy.get_theme_color("font_color").r > 0.30:
+			if parchment.r < 0.52 or copy.get_theme_color("font_color").r > 0.30 or copy.get_theme_font("font") != print_skin.body_font():
 				issues.append("paper ink contrast")
 			if issues.is_empty():
 				print("CARDS30_PRINT_PASS: ", card_button.get_meta("card_id"))

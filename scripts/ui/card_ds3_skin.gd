@@ -164,11 +164,12 @@ static func apply_table(button: Button, legacy_gallery: bool = false) -> bool:
         type_mark.position = Vector2(extent.x - 35, 9)
         type_mark.hide()
         UNIFIED.style_label(body, Rect2(15, 245, 181, 55), 15, PRINTED.BODY_INK)
+        body.add_theme_font_override("font", PRINTED.body_font())
         UNIFIED.place(action, Rect2(17, 302, extent.x - 34, 28))
         UNIFIED.style_label(hint, Rect2(17, 302, extent.x - 34, 28), 14, PRINTED.INK, true, false)
         UNIFIED.style_label(mark, Rect2(12, 37, extent.x - 24, 23), 11, Color("#ffd0a1"), true)
-        var seal := _new_art(button, "PrintedFooterSeal", PRINTED.seal(), Vector2(132, 19))
-        seal.position = Vector2(39.5, 310)
+        var seal := _new_art(button, "PrintedFooterSeal", PRINTED.seal(), Vector2(146, 21))
+        seal.position = Vector2(32.5, 308)
         action.self_modulate.a = 0.0
     UNIFIED.bind_action(button, frame, action)
     return true

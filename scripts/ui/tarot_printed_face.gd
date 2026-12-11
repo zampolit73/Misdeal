@@ -2,6 +2,10 @@ extends RefCounted
 ## Cards 3.1: reference B aged, printed face; existing R3 back and B2 cut untouched.
 const STOCK := preload("res://scripts/ui/tarot_card_stock.gd")
 const SIZE := Vector2i(422, 676)
+# Rectified material swatch and edge strips extracted from the approved B reference.
+const REFERENCE_MATERIAL := preload("res://assets/pixel/ui/tarot_b2/reference_material_b32.webp")
+static var _reference: Image
+static var _body_font: SystemFont
 const ART_RECT := Rect2(10, 29, 191, 181)
 const INK := Color("#24180f")
 const BODY_INK := Color("#302014")
@@ -13,11 +17,33 @@ static func _distance(p: Vector2, inset: float, radius: float) -> float:
 	var q := p.abs() - Vector2(SIZE) * 0.5 + Vector2.ONE * (inset + radius)
 	return q.max(Vector2.ZERO).length() + minf(maxf(q.x, q.y), 0.0) - radius
 
+static func body_font() -> Font:
+	if _body_font == null:
+		_body_font = SystemFont.new()
+		_body_font.font_names = PackedStringArray(["Georgia", "Liberation Serif", "DejaVu Serif", "Times New Roman"])
+		_body_font.font_italic = true
+		_body_font.font_weight = 400
+	return _body_font
+
+static func _reference_image() -> Image:
+	if _reference == null:
+		_reference = REFERENCE_MATERIAL.get_image()
+		_reference.convert(Image.FORMAT_RGBA8)
+		_reference.resize(SIZE.x, SIZE.y, Image.INTERPOLATE_LANCZOS)
+	return _reference
+
+# Mirror a small text-free reference patch to avoid hard tiling seams.
+static func _paper_sample(ref: Image, x: int, y: int) -> Color:
+	var u := posmod(x + int(y / 9), 168)
+	var v := posmod(y + int(x / 7), 168)
+	return ref.get_pixel(168 + mini(u, 167 - u), 296 + mini(v, 167 - v))
+
 static func rank_face(type_label: String) -> Texture2D:
 	var key := type_label if type_label in ["ЭЛИТА", "БОСС"] else "ordinary"
 	if _faces.has(key):
 		return _faces[key] as Texture2D
 	var dark := (STOCK.textures()["face"] as Texture2D).get_image()
+	var ref := _reference_image()
 	var image := Image.create_empty(SIZE.x, SIZE.y, false, Image.FORMAT_RGBA8)
 	var ink := Color("#72512e")
 	if key == "ЭЛИТА":
@@ -52,12 +78,24 @@ static func rank_face(type_label: String) -> Texture2D:
 			paper = paper.lerp(Color("#dfc39a"), rubbed * 0.66)
 			paper = Color(clampf(paper.r + grain,0.0,1.0), clampf(paper.g + grain * 0.8,0.0,1.0), clampf(paper.b + grain * 0.65,0.0,1.0), source.a)
 			var line := 1.0 - smoothstep(0.55, 1.85, absf(_distance(p, 14.0, 11.0)))
+			# Actual reference fibers and dark worn edge, not synthetic noise alone.
+			var swatch := _paper_sample(ref, x, y)
+			var material := Color(swatch.r, swatch.g, swatch.b, source.a)
+			paper = paper.lerp(material, 0.32 + 0.12 * wear)
+			var rectangular_edge := minf(minf(float(x), float(SIZE.x - 1 - x)), minf(float(y), float(SIZE.y - 1 - y)))
+			var reference_weight := 1.0 - smoothstep(11.0, 22.0, rectangular_edge)
+			if y > 650 and x > 70 and x < 352:
+				reference_weight = 1.0 - smoothstep(5.0, 10.0, float(SIZE.y - 1 - y))
+			var reference_edge := ref.get_pixel(x, y)
+			reference_edge.a = source.a
+			paper = paper.lerp(reference_edge, reference_weight * 0.94)
 			var printed := ink
 			printed.a = source.a
-			image.set_pixel(x, y, paper.lerp(printed, line * (0.75 + 0.17 * fleck)))
+			var rank_weight := 0.38 if key != "ordinary" else 0.14
+			image.set_pixel(x, y, paper.lerp(printed, line * (rank_weight + 0.12 * fleck)))
 	# Printed lower corner flourishes; no text is baked into the face.
 	var corners := Image.new()
-	var corner_svg := '<svg xmlns="http://www.w3.org/2000/svg" width="422" height="676" viewBox="0 0 422 676"><g fill="none" stroke="#503219" stroke-width="1.8" stroke-linecap="round"><path d="M18 616Q33 642 65 658H18Z M20 642Q34 636 43 653 M23 625Q42 641 35 652 M42 650q12 -10 17 5"/><path d="M404 616Q389 642 357 658H404Z M402 642Q388 636 379 653 M399 625Q380 641 387 652 M380 650q-12 -10 -17 5"/></g></svg>'
+	var corner_svg := '<svg xmlns="http://www.w3.org/2000/svg" width="422" height="676" viewBox="0 0 422 676"><g fill="none" stroke="#3f2615" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g id="corner"><path d="M19 612Q29 640 66 658H19Z M22 617Q35 630 43 644T62 654 M24 653Q24 632 35 638Q47 646 34 650Q27 646 32 643 M42 651q7 -13 16 -2 M27 628q13 -1 16 9 M24 655h20 M21 620v33"/><path d="M28 626l5 4-5 2z M45 648l7 3-5 4z" fill="#51331b"/></g><path d="M403 612Q393 640 356 658H403Z M400 617Q387 630 379 644T360 654 M398 653Q398 632 387 638Q375 646 388 650Q395 646 390 643 M380 651q-7 -13 -16 -2 M395 628q-13 -1 -16 9 M398 655h-20 M401 620v33"/><path d="M394 626l-5 4 5 2z M377 648l-7 3 5 4z" fill="#51331b"/><path d="M91 487H197M225 487H331" stroke-width="1.3"/><path d="M211 481l3 6-3 6-3-6z" fill="#3f2615"/></g></svg>'
 	if corners.load_svg_from_string(corner_svg) == OK:
 		corners.convert(Image.FORMAT_RGBA8)
 		image.blend_rect(corners, Rect2i(Vector2i.ZERO, SIZE), Vector2i.ZERO)
@@ -88,14 +126,17 @@ static func aperture() -> Texture2D:
 			var line := 1.0 - smoothstep(0.35, 1.15, absf(distance))
 			if cover <= 0.0 and line <= 0.0:
 				continue
-			var c := paper.get_pixel(x, y).lerp(Color("#775233"), line * 0.88)
-			c.a = maxf(cover, line * 0.8)
+			var c := paper.get_pixel(x, y).lerp(Color("#51331b"), line * 0.93)
+			# Dark printed spandrels, with light engraved ornament, as on the reference.
+			if p.y < top and p.y >= 29.5 and p.x > 11.0 and p.x < 200.0:
+				c = c.lerp(Color("#302015"), smoothstep(0.0, 1.3, top - p.y) * 0.92)
+			c.a = maxf(cover, line * 0.9)
 			image.set_pixel(x, y, c)
 	# Same draw quad as Art: identical UV interpolation under projective lift.
 	var cropped := image.get_region(Rect2i(20, 58, 382, 362))
 	# Delicate engraved corners outside the curved image aperture.
 	var ornaments := Image.new()
-	var svg := '<svg xmlns="http://www.w3.org/2000/svg" width="382" height="362" viewBox="0 0 382 362"><g fill="none" stroke="#56361d" stroke-width="1.7" stroke-linecap="round"><path d="M3 66V3H64 M7 10Q27 2 42 8Q15 18 9 44Z M9 16q14 0 10 13q-14 6-10 -13 M25 9q9 13 19 1 M379 66V3H318 M375 10Q355 2 340 8Q367 18 373 44Z M373 16q-14 0-10 13q14 6 10 -13 M357 9q-9 13-19 1"/></g></svg>'
+	var svg := '<svg xmlns="http://www.w3.org/2000/svg" width="382" height="362" viewBox="0 0 382 362"><g fill="none" stroke="#c19a60" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 71V3H101 M6 64Q17 20 84 6 M7 8Q33 3 55 8 M9 15q16 -8 26 2q5 11 -7 13q-10 2 -10 -7q4 -5 8 0 M32 7q14 2 17 12q-1 9 -11 9 M8 39q4 -17 14 -11q10 9 0 17q-8 4 -8 -3 M9 56q12 -11 10 -19 M43 12q13 -8 20 -4 M18 12l3 3-4 5-3-4z"/><path d="M379 71V3H281 M376 64Q365 20 298 6 M375 8Q349 3 327 8 M373 15q-16 -8 -26 2q-5 11 7 13q10 2 10 -7q-4 -5 -8 0 M350 7q-14 2 -17 12q1 9 11 9 M374 39q-4 -17 -14 -11q-10 9 0 17q8 4 8 -3 M373 56q-12 -11 -10 -19 M339 12q-13 -8 -20 -4 M364 12l-3 3 4 5 3-4z"/></g></svg>'
 	if ornaments.load_svg_from_string(svg) == OK:
 		ornaments.convert(Image.FORMAT_RGBA8)
 		cropped.blend_rect(ornaments, Rect2i(Vector2i.ZERO, Vector2i(382,362)), Vector2i.ZERO)
@@ -105,7 +146,7 @@ static func aperture() -> Texture2D:
 static func seal() -> Texture2D:
 	if _seal == null:
 		var image := Image.new()
-		var svg := '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="44" viewBox="0 0 160 22"><g fill="none" stroke="#805832" stroke-width="1" stroke-linecap="round"><path d="M8 11h54m36 0h54M55 11q8 -6 12 0m26 0q4 -6 12 0"/><path d="M80 3l8 8-8 8-8-8z"/><circle cx="80" cy="11" r="2.5"/></g></svg>'
+		var svg := '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="44" viewBox="0 0 160 22"><g fill="none" stroke="#382417" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15Q20 3 41 11T65 12 M9 15Q21 19 33 13 M20 11q12 -8 19 -3 M27 14q12 7 21 2 M39 10q12 -8 20 0 M47 16q10 -5 14 -3 M151 15Q140 3 119 11T95 12 M151 15Q139 19 127 13 M140 11q-12 -8 -19 -3 M133 14q-12 7 -21 2 M121 10q-12 -8 -20 0 M113 16q-10 -5 -14 -3"/><circle cx="80" cy="11" r="8.3"/><path d="M81 5A6 6 0 1 1 76 16A7.5 7.5 0 0 0 81 5Z" fill="#382417" stroke-width=".7"/><path d="M65 11l3 -2 3 2-3 2z M95 11l-3 -2-3 2 3 2z" fill="#382417"/></g></svg>'
 		if image.load_svg_from_string(svg) == OK:
 			_seal = ImageTexture.create_from_image(image)
 	return _seal
