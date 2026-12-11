@@ -169,9 +169,14 @@ func _run() -> void:
 						else: choices=[s.choice_b,s.choice_a,s.choice_c,s.leave_button] if cardid in ["black_altar","last_camp"] else [s.choice_a,s.choice_b,s.choice_c,s.leave_button]
 					_first(choices,"event_choice",_snapshot())
 			"whispering_well":
-				var choices: Array = [s.pay_button,s.accept_button,s.leave_button]
-				if policy=="baseline" and role=="knight" and state.can_recruit_companion("mage"): choices=[s.leave_button]
-				_first(choices,"well_choice",_snapshot())
+				# A resolved Well now waits for the same explicit receipt acknowledgement as ActChoice.
+				var receipt := s.get_node_or_null("ContinueButton") as Button
+				if is_instance_valid(receipt) and receipt.is_visible_in_tree():
+					_click(receipt,"well_continue",_snapshot())
+				else:
+					var choices: Array = [s.pay_button,s.accept_button,s.leave_button]
+					if policy=="baseline" and role=="knight" and state.can_recruit_companion("mage"): choices=[s.leave_button]
+					_first(choices,"well_choice",_snapshot())
 			"prototype_card": _click(s.continue_button,"prototype_continue",_snapshot())
 			"battle":
 				if s.warden_intro!=null: pass # let the intro play, no forced state
