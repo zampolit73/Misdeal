@@ -1,5 +1,5 @@
 name: Main Menu V3 table prototype
-# V3.4: native motion frames and regional face stability
+# V3.6: check logo key and bounded smoke correction
 on:
   push:
     branches: [qa/main-menu-v3-table]
