@@ -1,5 +1,5 @@
 name: Main Menu V3 table prototype
-# V3.2: validate deferred autoload-safe capture
+# V3.3: validate empty fixture without automatic checkpoint
 on:
   push:
     branches: [qa/main-menu-v3-table]
