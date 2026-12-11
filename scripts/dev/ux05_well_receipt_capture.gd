@@ -27,9 +27,11 @@ func _run() -> void:
 	state.call("reset_run")
 	state.call("choose_protagonist", "knight")
 	state.set("gold", 25)
-	state.set("current_offer_ids", ["whispering_well"])
+	# Match existing event fixture adapters: explicit typed offer before choice.
+	var offers: Array[String] = ["whispering_well"]
+	state.set("current_offer_ids", offers)
 	if not state.call("choose_card", "whispering_well"):
-		push_error("UX05_FAIL: fixture choice")
+		push_error("UX05_FAIL: typed fixture choice")
 		quit(1)
 		return
 	var well := load("res://scenes/event/whispering_well.tscn").instantiate() as Control
