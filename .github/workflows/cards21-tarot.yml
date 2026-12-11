@@ -1,4 +1,4 @@
-name: Cards 2.1 approved B paper comparison
+name: Cards 2.2 approved B2 paper comparison
 on:
   push:
     branches: [qa/cards21-tarot-material]

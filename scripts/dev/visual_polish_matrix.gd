@@ -163,6 +163,8 @@ func _fixture(kind: String) -> void:
 		if kind == "cards11_boss":
 			state.set("cards_resolved", 12)
 			state.set("resolved_card_ids", COMPLETED.duplicate())
+			# The controlled boss case starts after the automatic XII recap.
+			state.set("fate_spread_last_milestone_shown", 12)
 			review_offers.assign(["bone_warden"])
 		state.set("current_offer_ids", review_offers)
 	if kind.begins_with("table_"):

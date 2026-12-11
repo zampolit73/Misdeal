@@ -1,5 +1,5 @@
 extends RefCounted
-## Original deterministic paper stock for the B material study. No card art.
+## B2 approved warm aged paper direction; procedural approximation of the owner-selected preview. No card art.
 const EXTENT := Vector2i(422, 676)
 static var _textures: Dictionary = {}
 
@@ -7,6 +7,9 @@ static func _distance(p: Vector2, inset: float, radius: float) -> float:
 	var half := Vector2(EXTENT) * 0.5 - Vector2.ONE * inset
 	var q := p.abs() - half + Vector2.ONE * radius
 	return q.max(Vector2.ZERO).length() + minf(maxf(q.x, q.y), 0.0) - radius
+
+static func _noise(x: int, y: int) -> float:
+	return float((x * 31337 + y * 6971 + x * y * 17) & 255) / 255.0 - 0.5
 
 static func textures() -> Dictionary:
 	if not _textures.is_empty():
@@ -20,19 +23,28 @@ static func textures() -> Dictionary:
 	cut.resize(face.size())
 	light.resize(face.size())
 	var center := Vector2(w, h) * 0.5
+	var clouds := FastNoiseLite.new()
+	clouds.seed = 7319
+	clouds.frequency = 0.027
+	var fibers := FastNoiseLite.new()
+	fibers.seed = 4823
+	fibers.frequency = 0.15
 	for y in range(h):
 		for x in range(w):
 			var p := Vector2(x + 0.5, y + 0.5) - center
 			var edge := _distance(p, 1.0, 15.0)
 			var alpha := clampf(0.5 - edge, 0.0, 1.0)
 			var index := (y * w + x) * 4
-			var grain := float((x * 31337 + y * 6971 + x * y * 17) & 255) / 255.0 - 0.5
-			var shade := 1.0 - 0.12 * clampf(p.length() / center.length(), 0.0, 1.0)
-			var paper := Color(0.105, 0.087, 0.071) * shade + Color(grain * 0.016, grain * 0.014, grain * 0.011)
+			var grain := _noise(x, y)
+			var cloud := clouds.get_noise_2d(x, y)
+			var fiber := fibers.get_noise_2d(x, y * 0.55)
+			var variation := cloud * 0.040 + fiber * 0.012 + grain * 0.014
+			var shade := 1.0 - 0.08 * clampf(p.length() / center.length(), 0.0, 1.0)
+			var paper := Color(0.169, 0.140, 0.110) * shade + Color(variation, variation * 0.84, variation * 0.64)
 			var rim := 1.0 - smoothstep(0.7, 1.8, absf(_distance(p, 10.0, 10.0)))
-			var bronze := Color(0.48, 0.355, 0.226) * (0.92 + grain * 0.12)
-			var worn := (1.0 - smoothstep(0.0, 4.5, absf(edge))) * 0.38
-			paper = paper.lerp(Color(0.23, 0.155, 0.095), worn)
+			var bronze := Color(0.50, 0.365, 0.224) * (0.87 + cloud * 0.19 + grain * 0.12)
+			var worn := (1.0 - smoothstep(0.0, 15.0, absf(edge))) * (0.28 + 0.10 * cloud)
+			paper = paper.lerp(Color(0.29, 0.20, 0.12), worn)
 			paper = paper.lerp(bronze, rim)
 			face[index] = roundi(clampf(paper.r, 0.0, 1.0) * 255.0)
 			face[index + 1] = roundi(clampf(paper.g, 0.0, 1.0) * 255.0)
