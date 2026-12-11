@@ -14,6 +14,7 @@ const CANON_MOTION := preload("res://shaders/main_menu_v3_canon_motion.gdshader"
 @export var canonical_art_preview := true
 const LOGO_KEY := preload("res://shaders/main_menu_v3_logo_key.gdshader")
 @export var motion_preview := true
+@export var printed_card_preview := true
 var _motion_material: ShaderMaterial
 var _motion_seconds := 0.0
 @export_enum("empty", "valid", "corrupt") var preview_mode: String = "valid"
@@ -154,11 +155,24 @@ func _mount_card(button: Button, index: int) -> void:
 	picture.name = "MenuCardIllustration"
 	picture.texture = CARD_ART.get_run_card_texture(ART_IDS[index])
 	button.add_child(picture)
-	CARD_SKIN.fit_art(picture, Rect2(13, 14, 174, 128), false)
-	var action := CARD_SKIN.action(button, Rect2(12, 146, 176, 58), button.text, 20)
-	var caption := action.get_node("Caption") as Label
-	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	caption.size = Vector2(176, 58)
+	CARD_SKIN.fit_art(picture, Rect2(13, 14, 174, 146) if printed_card_preview else Rect2(13, 14, 174, 128), printed_card_preview)
+	var action: TextureRect
+	var caption: Label
+	if printed_card_preview:
+		# One continuous printed face, not a smaller button on top of a card.
+		# Keep the existing registered art; cropping is a reversible preview.
+		var rule := ColorRect.new()
+		rule.name = "PrintedRule"
+		rule.color = Color("927047")
+		button.add_child(rule)
+		CARD_SKIN.place(rule, Rect2(24, 166, 152, 1))
+		caption = CARD_SKIN.label(button, "PrintedTitle", button.text, Rect2(12, 173, 176, 43 if not button.disabled else 29), 19 if index == 2 else 21, CARD_SKIN.GOLD, true)
+		caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	else:
+		action = CARD_SKIN.action(button, Rect2(12, 146, 176, 58), button.text, 20)
+		caption = action.get_node("Caption") as Label
+		caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		caption.size = Vector2(176, 58)
 	button.accessibility_description = button.text
 	if button.disabled:
 		button.accessibility_description += ". Нет доступного сохранения."
@@ -170,7 +184,16 @@ func _mount_card(button: Button, index: int) -> void:
 		button.mouse_exited.connect(_wizard_hover_exited.bind(index))
 		button.focus_entered.connect(_wizard_focus_entered.bind(index))
 		button.focus_exited.connect(_wizard_focus_exited.bind(index))
-	CARD_SKIN.bind_action(button, frame, action)
+	if printed_card_preview:
+		var refresh := func() -> void:
+			var highlighted := (button.has_focus() or button.is_hovered()) and not button.disabled
+			CARD_SKIN.shade_frame(frame, 0.87 if button.disabled else (1.06 if highlighted else 1.0), highlighted)
+			caption.add_theme_color_override("font_color", CARD_SKIN.DISABLED if button.disabled else CARD_SKIN.GOLD)
+		for signal_value: Signal in [button.mouse_entered, button.mouse_exited, button.focus_entered, button.focus_exited, button.button_down, button.button_up]:
+			signal_value.connect(refresh)
+		refresh.call()
+	else:
+		CARD_SKIN.bind_action(button, frame, action)
 
 func _wizard_hover_entered(index: int) -> void:
 	_wizard_hover_index = index

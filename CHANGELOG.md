@@ -1,5 +1,8 @@
 # Misdeal — changelog
 
+## 2026-12-11 — Main Menu V4.0 (QA branch only)
+- Replace nested action plates with live printed titles and larger reused art; keep original interactions, add targeted native checks and fix preview workflow path filter. Native and artistic review pending.
+
 ## 2026-12-11 — Main Menu V3.9 (QA branch only)
 - Contextual Wizard dialogue reacts to enabled card hover and keyboard focus; opening greeting and confirmation behavior retained. V3.8 native 94/94 verified; V3.9 focused checks staged, not yet run.
 

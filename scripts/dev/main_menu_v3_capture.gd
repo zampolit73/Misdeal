@@ -102,6 +102,12 @@ func _run() -> void:
 			var card_rect := button.get_global_rect()
 			_check(card_rect.size == Vector2(200, 228) and Rect2(0,0,1280,720).encloses(card_rect), node_name + " actual bounds")
 			_check(button.get_node_or_null("UnifiedCardFrame") != null and button.get_node_or_null("MenuCardIllustration") != null, node_name + " separate face/art")
+			var title := button.get_node_or_null("PrintedTitle") as Label
+			var art := button.get_node_or_null("MenuCardIllustration") as TextureRect
+			_check(title != null and title.text == button.text and button.get_node_or_null("UnifiedAction") == null, node_name + " printed title, no nested plate")
+			_check(art != null and art.texture != null and art.size == Vector2(174, 146), node_name + " larger live illustration")
+			if title != null:
+				_check(title.mouse_filter == Control.MOUSE_FILTER_IGNORE and title.get_line_count() * title.get_line_height() <= title.size.y, node_name + " title fits and cannot intercept input")
 			for rect in rects:
 				_check(not rect.intersects(card_rect), node_name + " no overlapping hitbox")
 			rects.append(card_rect)
