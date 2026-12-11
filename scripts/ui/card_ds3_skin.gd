@@ -196,8 +196,14 @@ static func update_table_roman(button: Button, number: int) -> void:
     const ROMAN := ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII"]
     mark.text = ROMAN[clampi(number - 1, 0, 12)]
 
+static func uses_r3_back() -> bool:
+    return table_study_size() == Vector2(211, 338) and OS.get_environment("MISDEAL_CARD_STOCK_STUDY") == "tarot"
+
+static func table_back_texture() -> Texture2D:
+    return TAROT_STOCK.back_texture() if uses_r3_back() else UNIFIED.CARD_BACK
+
 static func apply_table_backs(scene: Control) -> void:
-    var back := UNIFIED.CARD_BACK
+    var back := table_back_texture()
     if back == null:
         return
     # The sealed/dealt face stays hidden; only the original live Back textures
@@ -209,6 +215,38 @@ static func apply_table_backs(scene: Control) -> void:
             view.material = null
             view.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
             view.stretch_mode = TextureRect.STRETCH_SCALE
+            if uses_r3_back():
+                var center := view.position + view.size * 0.5
+                view.size = table_study_size()
+                view.position = center - view.size * 0.5
+                view.pivot_offset = view.size * 0.5
+
+# Preserve the actual visibility of face nodes, including conditional marks.
+static func show_deal_back(button: Button, closed: bool) -> void:
+    if not uses_r3_back():
+        return
+    var back := button.get_node_or_null("R3DealBack") as TextureRect
+    if closed:
+        if back == null:
+            back = _new_art(button, "R3DealBack", table_back_texture(), button.size)
+            back.hide()
+        if back.visible:
+            return
+        var states: Dictionary = {}
+        for child in button.get_children():
+            if child is CanvasItem and child != back:
+                states[child] = child.visible
+                child.hide()
+        button.set_meta("r3_face_visibility", states)
+        button.move_child(back, -1)
+        back.show()
+    elif back != null and back.visible:
+        back.hide()
+        var states: Dictionary = button.get_meta("r3_face_visibility", {})
+        for child in states:
+            if is_instance_valid(child):
+                child.visible = states[child]
+        button.remove_meta("r3_face_visibility")
 
 static func apply_reward(button: Button, portrait: TextureRect,
         role: Label, heading: Label, effect: Label, description: Label) -> bool:

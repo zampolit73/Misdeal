@@ -30,11 +30,11 @@ func _run() -> void:
 	if args.size() == 3:
 		kinds.append_array(["table_hover_tilt", "table_press", "class_knight_lift",
 			"event_blood_ledger_lift", "reward_major_upgrade_lift", "reward_elite_artifact_lift",
-			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss"])
+			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss", "table_r3_deal"])
 	for kind in kinds:
 		if args.size() == 3 and kind not in args[2].split(","):
 			continue
-		planned += 1 + (4 if kind == "battle_trio" else (1 if kind == "end_full" or kind.begins_with("cards11_") else 0))
+		planned += 1 + (4 if kind == "battle_trio" else (1 if kind == "end_full" or kind.begins_with("cards11_") or kind == "table_r3_deal" else 0))
 		await _fixture(kind)
 	if manifest.size() != planned:
 		push_error("Visual matrix incomplete: " + str(manifest.size()))
@@ -178,7 +178,27 @@ func _fixture(kind: String) -> void:
 		return
 	root.add_child(scene)
 	current_scene = scene
+	if kind == "table_r3_deal":
+		var left := scene.get_node("Cards/BonePatrolCard") as Button
+		var right := scene.get_node("Cards/GraveyardCard") as Button
+		var a := left.get_node_or_null("R3DealBack") as TextureRect
+		var b := right.get_node_or_null("R3DealBack") as TextureRect
+		if a == null or b == null or a.texture != b.texture or not a.visible or not b.visible or left.get_node("Art").visible or right.get_node("Art").visible or left.get_node("Title").visible or right.get_node("Title").visible or not left.disabled or not right.disabled:
+			cards20_failures.append("R3 closed state identity/privacy")
+			push_error("CARDS20_FAIL: R3 closed state identity/privacy")
+		else:
+			print("CARDS23_CLOSED_PASS: shared R3; face nodes hidden; input disabled")
+		await create_timer(0.12).timeout
+		await _save("table_r3_closed", path)
 	await create_timer(0.8).timeout
+	if kind == "table_r3_deal":
+		for subject: Button in [scene.get_node("Cards/BonePatrolCard"), scene.get_node("Cards/GraveyardCard")]:
+			var back := subject.get_node_or_null("R3DealBack") as TextureRect
+			if back == null or back.visible or not subject.get_node("Art").visible or not subject.get_node("Title").visible or subject.disabled:
+				cards20_failures.append("R3 reveal failed " + str(subject.name))
+				push_error("CARDS20_FAIL: R3 reveal")
+		if cards20_failures.is_empty():
+			print("CARDS23_REVEAL_PASS: original art/copy restored and input enabled")
 	if kind in ["archive_reliquary_full", "archive_reliquary_page2"]:
 		var reliquary: Control = scene._reliquary
 		if kind == "archive_reliquary_page2":

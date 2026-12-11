@@ -2,6 +2,8 @@ extends RefCounted
 ## B2 approved warm aged paper direction; procedural approximation of the owner-selected preview. No card art.
 const EXTENT := Vector2i(422, 676)
 static var _textures: Dictionary = {}
+const R3_ENGRAVING := preload("res://assets/pixel/ui/tarot_b2/r3_engraving.svg")
+static var _back: Texture2D
 
 static func _distance(p: Vector2, inset: float, radius: float) -> float:
 	var half := Vector2(EXTENT) * 0.5 - Vector2.ONE * inset
@@ -65,3 +67,17 @@ static func textures() -> Dictionary:
 		"light": ImageTexture.create_from_image(Image.create_from_data(w, h, false, Image.FORMAT_RGBA8, light))
 	}
 	return _textures
+
+# Exact selected engraving on the same deterministic B2 paper.
+# One cached texture for every card; no ID, ordinal or run input.
+static func back_texture() -> Texture2D:
+	if _back == null:
+		var face_texture := textures()["face"] as Texture2D
+		var paper := face_texture.get_image()
+		var engraving := R3_ENGRAVING.get_image()
+		engraving.convert(Image.FORMAT_RGBA8)
+		engraving.resize(EXTENT.x, EXTENT.y, Image.INTERPOLATE_LANCZOS)
+		paper.convert(Image.FORMAT_RGBA8)
+		paper.blend_rect(engraving, Rect2i(Vector2i.ZERO, EXTENT), Vector2i.ZERO)
+		_back = ImageTexture.create_from_image(paper)
+	return _back

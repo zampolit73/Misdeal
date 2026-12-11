@@ -1,4 +1,4 @@
-name: Cards 2.2 approved B2 paper comparison
+name: Cards 2.3 approved R3 deal pilot
 on:
   push:
     branches: [qa/cards21-tarot-material]
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        material: [original, tarot]
+        material: [tarot]
     env:
       MISDEAL_CARD_SHAPE_STUDY: B
       MISDEAL_CARD_STOCK_STUDY: ${{ matrix.material }}
@@ -36,14 +36,16 @@ jobs:
             revision="$GITHUB_SHA"
             if [[ "$size" == 960x540 ]]; then revision="$revision-960"; fi
             mkdir -p "evidence/$size"
-            timeout 150s xvfb-run -a -s '-screen 0 1400x820x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution "$size" --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/visual_polish_matrix.gd -- "$PWD/evidence/$size" "$revision" cards11_armory,cards11_ledger,cards11_wager,cards11_boss,table_hover_tilt,table_press,table_held,table_one 2>&1 | tee "evidence/$size/native.log"
-            grep -Fq 'VISUAL_MATRIX_PASS: 12 ' "evidence/$size/native.log"
+            timeout 150s xvfb-run -a -s '-screen 0 1400x820x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution "$size" --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/visual_polish_matrix.gd -- "$PWD/evidence/$size" "$revision" cards11_armory,cards11_ledger,cards11_wager,cards11_boss,table_hover_tilt,table_press,table_held,table_one,table_r3_deal 2>&1 | tee "evidence/$size/native.log"
+            grep -Fq 'VISUAL_MATRIX_PASS: 14 ' "evidence/$size/native.log"
             test "$(grep -c CARDS20_SHAPE_PASS "evidence/$size/native.log")" -eq 4
+            grep -Fq CARDS23_CLOSED_PASS "evidence/$size/native.log"
+            grep -Fq CARDS23_REVEAL_PASS "evidence/$size/native.log"
             ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|CARDS20_FAIL|CARDS11_FAIL' "evidence/$size/native.log"
           done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cards21-${{ matrix.material }}
+          name: cards23-r3
           path: evidence/
           retention-days: 30

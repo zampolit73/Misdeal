@@ -387,6 +387,7 @@ func _refresh_table(show_memory: bool = true) -> void:
 			button.visible = false
 			continue
 
+		CARD_DS3_SKIN.show_deal_back(button, false)
 		button.visible = true
 		_card_lift(button).reset()
 		_setup_offer_button(button, offers[index])
@@ -756,6 +757,7 @@ func _animate_deal_if_needed(offers: Array[RunCardData]) -> void:
 			start_modulate = Color(0.62, 0.22, 0.18, 0.34)
 
 		_kill_card_motion(button)
+		CARD_DS3_SKIN.show_deal_back(button, true)
 		button.position = DEAL_SOURCE_POSITION
 		button.rotation = start_rotation
 		button.scale = start_scale
@@ -769,6 +771,8 @@ func _animate_deal_if_needed(offers: Array[RunCardData]) -> void:
 		tween.tween_property(button, "rotation", rest_rotation, duration).set_delay(delay).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		tween.tween_property(button, "scale", Vector2.ONE, duration - 0.04).set_delay(delay).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		tween.tween_property(button, "modulate", Color.WHITE, duration - 0.08).set_delay(delay)
+		if CARD_DS3_SKIN.uses_r3_back():
+			tween.tween_callback(CARD_DS3_SKIN.show_deal_back.bind(button, false)).set_delay(delay + duration * 0.72)
 
 	var total_delay := 0.56 if deal_mode == "pleased" else (0.38 if deal_mode == "irritated" else 0.50)
 	total_delay += maxf(0.0, float(visible_index - 1) * (0.16 if deal_mode == "pleased" else (0.09 if deal_mode == "irritated" else 0.13)))
@@ -860,6 +864,7 @@ func _restore_card_pose_immediate(button: Button) -> void:
 
 
 func _kill_card_motion(button: Button) -> void:
+	CARD_DS3_SKIN.show_deal_back(button, false)
 	_card_lift(button).reset()
 	var tween_value = card_motion_tweens.get(button.name)
 	if tween_value is Tween:
@@ -1219,7 +1224,7 @@ func _animate_card_choice(chosen_card_id: String) -> void:
 
 		if button_card_id == chosen_card_id:
 			button.z_index = 30
-			tween.tween_property(button, "position", SINGLE_CARD_POSITION + Vector2(0.0, 24.0), 0.30).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			tween.tween_property(button, "position", SINGLE_CARD_POSITION + Vector2((TABLE_OFFER_SKIN.CARD_SIZE.x - button.size.x) * 0.5, 24.0), 0.30).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			tween.tween_property(button, "rotation", 0.0, 0.26)
 			tween.tween_property(button, "scale", Vector2(1.08, 1.08), 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 			tween.tween_property(button, "modulate", Color(1.08, 0.98, 0.90, 1.0), 0.22)
