@@ -2,6 +2,7 @@ extends Control
 const PROFILE := preload("res://scripts/memory/memory_profile.gd")
 const VIEWER := preload("res://scripts/memory/memory_viewer.gd")
 const NAVIGATION := preload("res://scripts/table/table_navigation_v5.gd")
+const MEMORY_HINT := "Память: найденные фрагменты прошлого · M"
 var viewer: Control
 var button: Button
 var _glass: TextureRect
@@ -18,6 +19,7 @@ func _ready() -> void:
 	button.pressed.connect(open_viewer)
 	add_child(button)
 	NAVIGATION.apply(button, "memory")
+	button.tooltip_text = MEMORY_HINT
 	_glass = button.get_node("GlassLight")
 	_refresh_progress()
 	# Narrow architectural glints, confined to background beside the hood.
@@ -66,7 +68,7 @@ func open_viewer() -> void:
 	if not table.can_open_table_modal():
 		return
 	viewer = VIEWER.new()
-	button.tooltip_text = ""
+	button.tooltip_text = MEMORY_HINT
 	table.mount_table_modal(viewer, button)
 
 func _unhandled_key_input(event: InputEvent) -> void:

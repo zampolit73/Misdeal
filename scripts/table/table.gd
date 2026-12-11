@@ -16,6 +16,9 @@ const CARD_LORE_INSPECT_SCENE := preload("res://scenes/table/card_lore_inspect.t
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
 const CARD_LIFT := preload("res://scripts/table/table_card_lift.gd")
 const NAVIGATION := preload("res://scripts/table/table_navigation_v5.gd")
+const FIRST_DEAL_LINE := "Выбери одну карту — другую сброшу. ПКМ — подробности."
+const FIRST_HELD_LINE := "Эту карту я верну через две раздачи. Выбирай другую."
+const SECOND_DEAL_LINE := "Двенадцать карт, затем XIII — бой с надзирателем."
 
 const LEFT_CARD_POSITION := TABLE_OFFER_SKIN.LEFT_CARD_POSITION
 const RIGHT_CARD_POSITION := TABLE_OFFER_SKIN.RIGHT_CARD_POSITION
@@ -78,7 +81,7 @@ func _ready() -> void:
 	_apply_ui_kit()
 	hold_a_button.pressed.connect(_on_hold_button_pressed.bind(0))
 	hold_b_button.pressed.connect(_on_hold_button_pressed.bind(1))
-	hold_a_button.tooltip_text = "Один раз за Act 1: карта вернётся через две раздачи. Если срок придётся на обязательный бой, она вернётся сразу после него."
+	hold_a_button.tooltip_text = "Один раз за акт I: отложить эту карту и выбрать другую. Она вернётся через две раздачи; если срок придётся на обязательный бой — сразу после него."
 	hold_b_button.tooltip_text = hold_a_button.tooltip_text
 	for button in offer_buttons:
 		button.pressed.connect(_on_offer_button_pressed.bind(button))
@@ -97,11 +100,14 @@ func _ready() -> void:
 	wizard_backdrop.material = null
 	squad_button.pressed.connect(_toggle_squad_status)
 	NAVIGATION.apply(squad_button, "squad")
+	squad_button.tooltip_text = "Отряд: здоровье, навыки и реликвии героев · Tab"
 	archive_button = Button.new()
 	archive_button.name = "ArchiveGrimoire"
 	add_child(archive_button)
 	NAVIGATION.apply(archive_button, "archive")
+	archive_button.tooltip_text = "Архив: реликвии, противники, испытания и записи партий · A"
 	archive_button.pressed.connect(_open_archive)
+	fate_spread_button.tooltip_text = "Расклад судьбы: выбранные и отвергнутые карты, путь к XIII · R"
 	fate_spread_button.pressed.connect(_toggle_fate_spread)
 	wager_accept_button.pressed.connect(_accept_wizard_wager)
 	wager_refuse_button.pressed.connect(_refuse_wizard_wager)
@@ -344,6 +350,10 @@ func _refresh_table(show_memory: bool = true) -> void:
 		default_wizard_line = "Двенадцать карт позади. Осталась та, которую я берег."
 	elif RunState.has_active_card():
 		default_wizard_line = "Ты уже выбрал карту. Она всё ещё ждёт, пока ты закончишь начатое."
+	elif RunState.cards_resolved == 0 and not RunState.wizard_debt_active:
+		default_wizard_line = FIRST_HELD_LINE if RunState.has_held_card() else FIRST_DEAL_LINE
+	elif RunState.cards_resolved == 1 and not RunState.wizard_debt_active and not RunState.has_held_card():
+		default_wizard_line = SECOND_DEAL_LINE
 	elif RunState.cards_resolved < 4:
 		default_wizard_line = "Начнём вежливо. Выбери, чем именно испортить себе вечер."
 	elif RunState.wizard_debt_active:
@@ -521,7 +531,11 @@ func _on_hold_button_pressed(offer_index: int) -> void:
 		_refresh_hold_buttons(offers)
 		return
 
-	_set_wizard_line("«Хочешь оставить её на потом? Хорошо. Я верну её через две раздачи.»")
+	if RunState.cards_resolved == 0:
+		default_wizard_line = FIRST_HELD_LINE
+		_set_wizard_line(default_wizard_line)
+	else:
+		_set_wizard_line("«Хочешь оставить её на потом? Хорошо. Я верну её через две раздачи.»")
 	if table_spread_visual != null and table_spread_visual.has_method("pulse_ritual"):
 		table_spread_visual.call("pulse_ritual", "hold")
 	_setup_offer_button(card_button, card)
