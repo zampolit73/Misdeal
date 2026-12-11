@@ -194,7 +194,7 @@ func _show_result(action: String) -> void:
 		result_label.text += "\n" + delta
 	SoundDirector.play_event_result(_entry_gold, _entry_hp, _entry_relics)
 	_refresh_gold()
-	choice_view.show_result(continue_button)
+	choice_view.show_result(continue_button, true)
 	if _save_pending:
 		continue_button.disabled = true
 		var dialog := SYSTEM_DIALOG.new()

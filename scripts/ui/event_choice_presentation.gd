@@ -103,7 +103,7 @@ func build(surface: Control, row: HBoxContainer, title: Label, quote: Label, des
 	_wire_focus()
 
 
-func show_result(continue_button: Button = null) -> void:
+func show_result(continue_button: Button = null, expanded_receipt := false) -> void:
 	_finished = true
 	_hint.hide()
 	for button in _cards:
@@ -128,6 +128,10 @@ func show_result(continue_button: Button = null) -> void:
 		continue_button.z_index = 3
 		_place(continue_button, Rect2(923, 649, 234, 42))
 		_result.size.x = 789
+		if expanded_receipt:
+			# Cards end at y623. Use only the spare footer space; do not move the cards.
+			_place(_footer, Rect2(96, 632, 1088, 78))
+			_place(_result, Rect2(123, 638, 789, 66))
 		continue_button.grab_focus()
 	_fit(_result, 13)
 

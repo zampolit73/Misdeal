@@ -51,7 +51,10 @@ func _run() -> void:
 	_check(proceed.visible and not proceed.disabled and proceed.has_focus(), "Continue available and focused")
 	var result := well.get_node("Result") as Label
 	_check(result.visible and result.text.contains("Теперь он идёт с вами"), "real result")
+	print("UX05_RECEIPT_LAYOUT: lines=%d visible=%d font=%d rect=%s" % [result.get_line_count(), result.get_visible_line_count(), result.get_theme_font_size("font_size"), result.get_global_rect()])
 	_check(result.get_visible_line_count() == result.get_line_count(), "result fits")
+	_check(result.get_global_rect().end.y <= 710 and result.get_global_rect().position.y >= 623, "receipt stays in safe footer")
+	_check(result.get_theme_font_size("font_size") >= 13, "receipt readable font floor")
 	_check(not result.get_global_rect().intersects(proceed.get_global_rect()), "no overlap")
 	await _capture(args[0], "receipt")
 	proceed.pressed.emit()
