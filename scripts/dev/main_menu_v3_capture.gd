@@ -47,10 +47,10 @@ func _check_motion(menu: Control) -> void:
 	menu.set_process(false)
 	var first := await _motion_frame(menu, 0.0, "motion_0")
 	var second := await _motion_frame(menu, 1.1, "motion_1")
-	_check(_changed_pixels(first, second, Rect2i(435, 156, 130, 98)) > 0, "robe moves")
-	_check(_changed_pixels(first, second, Rect2i(26, 145, 68, 80)) > 0, "candle changes")
-	_check(_changed_pixels(first, second, Rect2i(36, 90, 48, 70)) > 0, "smoke changes")
-	_check(_changed_pixels(first, second, Rect2i(600, 100, 80, 135)) == 0, "face and beard stay fixed")
+	_check(_changed_pixels(first, second, Rect2i(385, 195, 130, 110)) > 0, "robe moves")
+	_check(_changed_pixels(first, second, Rect2i(20, 244, 68, 80)) > 0, "candle changes")
+	_check(_changed_pixels(first, second, Rect2i(30, 190, 48, 70)) > 0, "smoke changes")
+	_check(_changed_pixels(first, second, Rect2i(585, 95, 130, 230)) == 0, "face and beard stay fixed")
 	menu.set_process(true)
 
 func _run() -> void:
@@ -88,6 +88,8 @@ func _run() -> void:
 			return
 		print("MENU_V3_MODE ", mode, " fixture_exists=", FileAccess.file_exists(menu.fixture_path))
 		_check(FileAccess.file_exists(menu.fixture_path) == (mode != "empty"), "fixture file presence " + mode)
+		var backdrop := menu.get_node("ApprovedSplash") as TextureRect
+		_check(backdrop.texture.resource_path == "res://assets/pixel/main/menu_v3/canon_candidate.png", "new actual candidate texture")
 		var resume := menu.get_node("ContinueButton") as Button
 		var start := menu.get_node("StartButton") as Button
 		_check(SAVE.shared.path == menu.fixture_path and SAVE.shared.path.begins_with("user://qa_menu_v3_"), "separate save")

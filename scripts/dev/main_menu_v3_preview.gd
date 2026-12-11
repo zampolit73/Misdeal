@@ -9,6 +9,9 @@ const ART_IDS := ["faceless_card", "ossuary_gate", "blood_ledger", "rattling_bri
 const CARD_SIZE := Vector2(200, 228)
 const CLEAN_TABLE := preload("res://assets/pixel/class_select/d281_clean_table_hd.webp")
 const TABLE_MOTION := preload("res://shaders/main_menu_v3_motion_preview.gdshader")
+const CANON_TABLE := preload("res://assets/pixel/main/menu_v3/canon_candidate.png")
+const CANON_MOTION := preload("res://shaders/main_menu_v3_canon_motion.gdshader")
+@export var canonical_art_preview := true
 const LOGO_KEY := preload("res://shaders/main_menu_v3_logo_key.gdshader")
 @export var motion_preview := true
 var _motion_material: ShaderMaterial
@@ -63,12 +66,12 @@ func set_motion_time(seconds: float) -> void:
 		_motion_material.set_shader_parameter("motion_seconds", seconds)
 
 func _apply_table_layout() -> void:
-	# D281 is a reversible motion/layout stand-in, NOT the selected A art.
-	# Keep exact original pixels and the approved logo; do not redraw the face.
+	# New canon-based clean plate, not recovered A. D281 remains selectable.
+	# The original logo and live card/action nodes are retained.
 	if motion_preview:
-		approved_splash.texture = CLEAN_TABLE
+		approved_splash.texture = CANON_TABLE if canonical_art_preview else CLEAN_TABLE
 		_motion_material = ShaderMaterial.new()
-		_motion_material.shader = TABLE_MOTION
+		_motion_material.shader = CANON_MOTION if canonical_art_preview else TABLE_MOTION
 		approved_splash.material = _motion_material
 		$Logo.position = Vector2(24, 12)
 		var logo_material := ShaderMaterial.new()
@@ -77,7 +80,7 @@ func _apply_table_layout() -> void:
 		$Logo.size = Vector2(260, 116)
 	var scrim := ColorRect.new()
 	scrim.name = "PreviewTableShade"
-	scrim.color = Color(0.06, 0.025, 0.02, 0.20 if motion_preview else 0.75)
+	scrim.color = Color(0.06, 0.025, 0.02, 0.0 if motion_preview and canonical_art_preview else (0.20 if motion_preview else 0.75))
 	add_child(scrim)
 	CARD_SKIN.place(scrim, Rect2(0, 387, 1280, 333))
 	move_child(scrim, approved_splash.get_index() + 1)
@@ -89,11 +92,18 @@ func _apply_table_layout() -> void:
 	if motion_preview:
 		$Tagline.position = Vector2(430, 326)
 		$Tagline.size = Vector2(420, 60)
+		if canonical_art_preview:
+			$Tagline.position = Vector2(320, 411)
+			$Tagline.size = Vector2(640, 34)
 	status_label.position = Vector2(80, 642)
 	status_label.size = Vector2(1120, 46)
 	status_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	status_label.add_theme_font_size_override("font_size", 16)
-	_menu_caption = CARD_SKIN.label(self, "PreviewCaption", "V3 · ПРОБА АНИМАЦИИ · ВРЕМЕННЫЙ АРТ" if motion_preview else "V3 · ПРОТОТИП КОМПОНОВКИ · ВРЕМЕННЫЙ АРТ", Rect2(815, 14, 445, 28), 14, CARD_SKIN.MUTED)
+	if motion_preview and canonical_art_preview:
+		status_label.position = Vector2(80, 680)
+		status_label.size = Vector2(1120, 40)
+		status_label.add_theme_font_size_override("font_size", 14)
+	_menu_caption = CARD_SKIN.label(self, "PreviewCaption", "V3 · КАНДИДАТ АРТА" if motion_preview and canonical_art_preview else ("V3 · ПРОБА АНИМАЦИИ · ВРЕМЕННЫЙ АРТ" if motion_preview else "V3 · ПРОТОТИП КОМПОНОВКИ · ВРЕМЕННЫЙ АРТ"), Rect2(815, 14, 445, 28), 14, CARD_SKIN.MUTED)
 	var ordered: Array[Button] = []
 	for i in CARD_NAMES.size():
 		var button := get_node(CARD_NAMES[i]) as Button
@@ -123,7 +133,7 @@ func _mount_card(button: Button, index: int) -> void:
 		button.add_theme_color_override(style, Color.TRANSPARENT)
 	# Native text remains accessible, but must not inflate the card minimum.
 	button.add_theme_font_size_override("font_size", 1)
-	button.position = Vector2(168 + index * 248, 405)
+	button.position = Vector2(168 + index * 248, 451 if motion_preview and canonical_art_preview else 405)
 	button.size = CARD_SIZE
 	var frame := CARD_SKIN.mount(button, Rect2(Vector2.ZERO, CARD_SIZE), 0.60)
 	var picture := TextureRect.new()

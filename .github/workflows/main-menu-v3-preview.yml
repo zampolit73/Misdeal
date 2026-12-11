@@ -1,5 +1,5 @@
 name: Main Menu V3 table prototype
-# V3.6: check logo key and bounded smoke correction
+# V3.8: exact new canon candidate art and traced local motion
 on:
   push:
     branches: [qa/main-menu-v3-table]
@@ -12,6 +12,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Import and review isolated menu layout
         run: |
           set -euo pipefail
@@ -24,6 +26,8 @@ jobs:
           export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-menu-v3-XXXXXX)
           mkdir -p evidence
           git rev-parse HEAD > evidence/revision.txt
+          python scripts/dev/check_licenses.py --inventory 2>&1 | tee evidence/license-inventory.log
+          echo "c58b8b81e3b59d804f1283e8cb1ff8c1f9825d83ef7a87b7ba6cc89bced175a6  assets/pixel/main/menu_v3/canon_candidate.png" | sha256sum -c -
           timeout 300s "$godot" --headless --path . --editor --import --quit > evidence/import.log 2>&1
           ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|Shader compilation failed|Shader Error' evidence/import.log
           timeout 120s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$godot" --path . --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --script res://scripts/dev/main_menu_v3_capture.gd -- "$PWD/evidence" 2>&1 | tee evidence/capture.log

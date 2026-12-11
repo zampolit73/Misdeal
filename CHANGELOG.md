@@ -1,5 +1,8 @@
 # Misdeal — changelog
 
+## 2026-12-11 — Main Menu V3.8 (QA branch only)
+- Stage actual new clean canon-based background PNG and local motion masks; preserve live card actions, original logo and V2 production menu. Native and owner art review pending.
+
 ## 2026-12-11 — Native UI readability
 - Fit complete party status in Southern Road active card; show actual HP projection first in upgrade reader. Native nine-frame review passed, no art or gameplay change.
 

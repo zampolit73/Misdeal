@@ -3114,6 +3114,42 @@
         "assets/audio/combat/v2/hound-attack.wav": "cb38c3c42c055686b761c37be6da5039f660fb5dad8ef6a2e3bb855e2ce09d92",
         "assets/source_archive/qc19_hound_vocal/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
+    },
+    {
+      "id": "main-menu-v3-canon-art-preview",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation and technical packing",
+      "revision": "2026-12-11 generation 81ab42a1-9dfb-40a3-bf5f-da94f3bc2fb6; QA candidate",
+      "obtained_on": "2026-12-11",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/main_menu_v3/README.md",
+      "rights_review": "Exact project-generated source and 1280x720 RGB resample, local SHA-256 and Git blob identities match transfer. Existing project-owned V2 and D281 visual reference family, no external art intake identified; exact tool prompt and reference attachment list unavailable. DEV provenance only, no owner art approval or commercial clearance.",
+      "files": {
+        "assets/source_archive/main_menu_v3/canon_candidate_master.png": "90a81322abb8a1982c7f60dbecbd7bb11b9587bca17fe72c0a0b94703b42b9b0",
+        "assets/pixel/main/menu_v3/canon_candidate.png": "c58b8b81e3b59d804f1283e8cb1ff8c1f9825d83ef7a87b7ba6cc89bced175a6",
+        "assets/source_archive/main_menu_v3/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "main-menu-v3-preview-shaders",
+      "status": "verified",
+      "origin": "original",
+      "author": "DARK FORGE / Misdeal",
+      "revision": "V3.4/V3.6/V3.8 isolated menu motion and logo key",
+      "obtained_on": "2026-12-11",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "assets/source_archive/main_menu_v3/README.md",
+      "rights_review": "Project-authored shader math, local original ClassSelect logo key derivation; no external code or dependency. DEV-only candidate; existing artwork rights and release review remain open.",
+      "files": {
+        "shaders/main_menu_v3_motion_preview.gdshader": "b41a0c89bc6778c7a2f5cd6cd89ccd83293e21f4f6aad371e85088ebfda6a5f3",
+        "shaders/main_menu_v3_logo_key.gdshader": "9824f3c3aaba5e744ad6942e93cb0f7e50812f4dd4feff3bdac50816092d2b15",
+        "shaders/main_menu_v3_canon_motion.gdshader": "129314d854b5d291a3fd124bdecdff2c673573755897a349efbada6a3ed5cc78"
+      }
     }
   ],
   "release": {
