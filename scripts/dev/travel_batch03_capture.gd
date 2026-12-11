@@ -315,10 +315,9 @@ func run() -> void:
 		var result := _economy()
 		button.pressed.emit()
 		assert(_economy() == result, "Repeated button must preserve result")
-		if id != "whispering_well":
-			assert(event.travel_context.get("visual_action") == action, id + ":" + action)
-			event.continue_button.pressed.emit()
-			event.continue_button.pressed.emit()
+		assert(event.travel_context.get("visual_action") == action, id + ":" + action)
+		event.continue_button.pressed.emit()
+		event.continue_button.pressed.emit()
 		var view := await _wait_for("", true)
 		assert(view != null and view.available, id + ":" + action + " panorama unavailable")
 		view.set_process(false)
