@@ -1,0 +1,34 @@
+name: UX first player cycle native
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/ux-player-cycle]
+permissions:
+  contents: read
+jobs:
+  cycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Real opening cycle and native frames
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          mkdir -p evidence/frames
+          export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-ux-cycle-XXXXXX)
+          git rev-parse HEAD > evidence/revision.txt
+          timeout 300s "$godot" --headless --path . --editor --import --quit > evidence/import.log 2>&1
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|Shader Error' evidence/import.log
+          if ! command -v xvfb-run >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri; fi
+          timeout 360s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$godot" --path . --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 --script res://scripts/dev/ux_player_cycle_capture.gd -- knight 29004 recruit staged "$PWD/evidence/frames" 2>&1 | tee evidence/cycle.log
+          grep -Fq 'UX_CYCLE_RESULT: PASS' evidence/cycle.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|UX_CYCLE_FAIL' evidence/cycle.log
+          (cd evidence && sha256sum revision.txt cycle.log frames/*.png > manifest.sha256)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ux-player-cycle-native
+          path: evidence/
+          retention-days: 30
