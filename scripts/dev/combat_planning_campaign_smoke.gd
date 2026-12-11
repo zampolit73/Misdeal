@@ -188,9 +188,19 @@ func _run() -> void:
 	var waves := spawn_battle("iron_wall", ["knight", "ranger", "mage"])
 	await process_frame
 	var wave_driver: Node = waves.combat_plan_controller
+	wave_driver.plans.knight.resize_orders(2)
+	wave_driver.plans.knight.orders[0].condition = "time"
+	wave_driver.plans.knight.orders[0].limit = 12
+	wave_driver.plans.knight.orders[1].tactic = "hunt"
 	wave_driver.start_planned_battle()
 	await create_timer(1.4).timeout
 	if not verify(waves.combat_live, "iron wall intro failed"): return
+	# Controlled transition via the actual executor (not a natural timed run).
+	wave_driver.ui.update_live(0.0)
+	var wave_executor: RefCounted = wave_driver.executors.knight
+	if not verify(wave_executor.advance("time"), "wave I controlled order change failed"): return
+	wave_driver.ui.update_live(0.0)
+	if not verify(wave_driver.ui.hud.notice_panel.visible and wave_driver.ui.notice_text.contains("II Охота"), "wave I transition must be visible"): return
 	var first: Array[BattleUnit] = []
 	for unit in waves.units:
 		if unit.team == 1 and unit.alive:
@@ -200,6 +210,7 @@ func _run() -> void:
 			enemy.take_damage(enemy.hp + 10000.0)
 		await process_frame
 	if not verify(waves.wave_intermission, "iron wall wave break did not begin"): return
+	if not verify(wave_driver.ui.hud_stages.is_empty() and wave_driver.ui.notice_text.is_empty() and wave_driver.ui.notice_time == 0.0 and not wave_driver.ui.hud.notice_panel.visible and not wave_driver.ui.hud.visible, "wave I HUD state must clear at intermission"): return
 	if not verify(wave_driver.ui.overview.visible, "wave break did not offer replanning"): return
 	for hero in waves.units:
 		if hero.team == 0 and hero.alive:
@@ -211,6 +222,9 @@ func _run() -> void:
 	wave_driver.start_planned_battle()
 	await create_timer(1.4).timeout
 	if not verify(waves.battle_wave_index == 2 and waves.combat_live, "wave II did not begin"): return
+	wave_driver.ui.update_live(0.0)
+	if not verify(wave_driver.ui.hud_stages.get("knight", -1) == 0 and wave_driver.ui.notice_text.is_empty() and not wave_driver.ui.hud.notice_panel.visible, "wave II starts at I without a false transition"): return
+	print("UX07_WAVE_HUD_PASS: real wave I transition, intermission reset, wave II initial stage")
 	await cleanup_battle(waves)
 
 	print("COMBAT_PLANNING_CAMPAIGN_NATIVE_PASS: %d encounters + solo/duo/trio + special fallback + two-wave handoff" % count)
