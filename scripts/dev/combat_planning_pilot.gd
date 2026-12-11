@@ -224,7 +224,7 @@ func start_planned_battle() -> void:
 			executors[unit.visual_role]=executor
 			unit.plan_executor=executor
 	ui.hide_preparation()
-	ui.hud.visible=false
+	ui.reset_live_orders()
 	battle._on_fight_pressed()
 
 func arm_target() -> void:
@@ -293,6 +293,7 @@ func _process(delta: float) -> void:
 				histories[role]=executor.journal.duplicate(true)
 				executor.disconnect_unit()
 			executors.clear()
+			ui.reset_live_orders()
 			if _rebind_assignments(false):
 				ui.fallback_message = "Цели первой волны сброшены. Новые враги появятся после запуска."
 			for unit in battle.units:

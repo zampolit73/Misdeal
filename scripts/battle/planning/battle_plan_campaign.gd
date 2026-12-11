@@ -190,7 +190,7 @@ func start_planned_battle() -> void:
 		executors[hero.visual_role] = runner
 		hero.plan_executor = runner
 	ui.hide_preparation()
-	ui.hud.hide()
+	ui.reset_live_orders()
 	battle._on_fight_pressed()
 
 func _on_combat_beginning() -> void:
@@ -272,6 +272,7 @@ func on_wave_intermission() -> void:
 			hero.plan_executor = null
 		executor.disconnect_unit()
 	executors.clear()
+	ui.reset_live_orders()
 	for plan in plans.values():
 		for order in plan.orders:
 			clear_assignment(order)

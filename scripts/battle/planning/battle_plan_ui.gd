@@ -577,6 +577,14 @@ func update_hover(enemy: BattleUnit) -> void:
 		DS3.apply_surface(marker, "dossier" if candidate == enemy else "table")
 		marker.scale = Vector2.ONE * (1.14 if candidate == enemy else 1.0)
 
+func reset_live_orders() -> void:
+	# The displayed stage belongs to the current wave, not to a hero's whole battle.
+	hud_stages.clear()
+	notice_text = ""
+	notice_time = 0.0
+	hud.present_transition("", false)
+	hud.hide()
+
 func update_live(delta: float) -> void:
 	if hover_source != null:
 		_update_plan_marker()
