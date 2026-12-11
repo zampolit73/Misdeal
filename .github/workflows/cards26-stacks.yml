@@ -1,0 +1,48 @@
+name: Cards 2.6 tabletop R3 stack faces
+on:
+  push:
+    branches: [qa/cards26-table-stacks]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot and native display
+        run: |
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - name: Import, D274 and native stack review
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          export XDG_DATA_HOME="$RUNNER_TEMP/cards26-data"
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/cards26-config"
+          "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee evidence/import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+          timeout 60s "$GODOT" --headless --path . --script res://scripts/dev/d274_table_offer_smoke.gd 2>&1 | tee evidence/d274.log
+          grep -Fq 'D278_TABLE_UI_PASS' evidence/d274.log
+          ! grep -Eq 'SCRIPT ERROR|D274_TABLE_UI_FAIL' evidence/d274.log
+          for size in 1280x720 960x540; do
+            revision="$GITHUB_SHA"
+            if [[ "$size" == 960x540 ]]; then revision="$revision-960"; fi
+            mkdir -p "evidence/$size"
+            timeout 150s xvfb-run -a -s '-screen 0 1400x820x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution "$size" --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/visual_polish_matrix.gd -- "$PWD/evidence/$size" "$revision" table_two,table_r3_deal,table_one,table_held,cards11_boss 2>&1 | tee "evidence/$size/native.log"
+            grep -Fq 'VISUAL_MATRIX_PASS: 7 ' "evidence/$size/native.log"
+            test "$(grep -c CARDS26_STACK_PASS "evidence/$size/native.log")" -eq 5
+            grep -Fq CARDS23_CLOSED_PASS "evidence/$size/native.log"
+            grep -Fq CARDS23_REVEAL_PASS "evidence/$size/native.log"
+            ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|CARDS20_FAIL|CARDS11_FAIL' "evidence/$size/native.log"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cards26-table-stacks
+          path: evidence/
+          retention-days: 30
