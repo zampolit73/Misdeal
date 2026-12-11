@@ -115,6 +115,18 @@ func _run() -> void:
 			for rect in rects:
 				_check(not rect.intersects(card_rect), node_name + " no overlapping hitbox")
 			rects.append(card_rect)
+		var status := menu.get_node("Status") as Label
+		var status_rect := status.get_global_rect()
+		var lowest_card_bottom := 0.0
+		for rect in rects:
+			lowest_card_bottom = maxf(lowest_card_bottom, rect.end.y)
+		_check(status_rect.position.y >= lowest_card_bottom + 6.0 and status_rect.end.y <= 712.0, "status safe area below cards " + mode)
+		if not status.text.is_empty():
+			_check(status.get_line_count() == 1 and status.get_line_height() <= status.size.y, "complete one-line status fits " + mode)
+		if mode == "valid":
+			_check(status.text.contains("Следопыт · Акт I · 0/12") and status.text.contains("Сохранено:") and not status.text.contains("\n"), "valid save summary retains progress and timestamp")
+		elif mode == "corrupt":
+			_check(status.text.contains("Сохранение повреждено"), "corrupt warning retained")
 		_check(start.get_node(start.focus_neighbor_right) == menu.get_node("WizardArchiveButton"), "horizontal focus next")
 		_check(start.get_node(start.focus_neighbor_left) == (resume if mode == "valid" else menu.get_node("ExitButton")), "horizontal focus skips disabled")
 		await _capture(mode)

@@ -118,8 +118,11 @@ func _apply_table_layout() -> void:
 	status_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	status_label.add_theme_font_size_override("font_size", 16)
 	if motion_preview and canonical_art_preview:
-		status_label.position = Vector2(80, 680)
-		status_label.size = Vector2(1120, 40)
+		# The inherited two-line summary extended past the 720px viewport.
+		# Keep every field on one line in the safe strip below the cards.
+		status_label.text = status_label.text.replace("\n", "   ·   ")
+		status_label.position = Vector2(80, 686)
+		status_label.size = Vector2(1120, 26)
 		status_label.add_theme_font_size_override("font_size", 14)
 	_menu_caption = CARD_SKIN.label(self, "PreviewCaption", "V3 · КАНДИДАТ АРТА" if motion_preview and canonical_art_preview else ("V3 · ПРОБА АНИМАЦИИ · ВРЕМЕННЫЙ АРТ" if motion_preview else "V3 · ПРОТОТИП КОМПОНОВКИ · ВРЕМЕННЫЙ АРТ"), Rect2(815, 14, 445, 28), 14, CARD_SKIN.MUTED)
 	var ordered: Array[Button] = []
@@ -146,6 +149,11 @@ func _apply_table_layout() -> void:
 	_wizard_focus_index = -1
 	_wizard_hover_index = -1
 	_refresh_wizard_line()
+
+func _set_menu_status(message: String, warning := false) -> void:
+	# Also preserve later error/status updates in the isolated preview.
+	var display_message := message.replace("\n", "   ·   ") if motion_preview and canonical_art_preview else message
+	super._set_menu_status(display_message, warning)
 
 func _mount_card(button: Button, index: int) -> void:
 	CARD_SKIN.blank_button(button)

@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Main Menu V4.2 (QA branch only, 2026-12-11):** V4.1 native [48733888161](https://github.com/zampolit73/Misdeal/actions/runs/48733888161) SUCCESS 168/168, 4/4 states, 0 failures; DEV inventory 882/882, 0 errors, 8 legacy warnings. Downloaded artifact 16495678117, SHA256 b74ed15682b1b71516e4702aceeb13a8e0f55ee2231f47bffbe6b843c607583b matches upload, ZIP CRC good, all seven manifest hashes verified and revision 2488669 exact. Reviewed four actual 1280x720 state frames: dedicated illustrations clear, confirmation readable; valid save timestamp clipped by bottom screen edge. V4.2 only flattens the preview status into a single line in y686..712 safe area, keeps all progress/timestamp text and warning color, adds native bounds/line-fit and valid/corrupt content assertions. Existing card art, hitboxes, motion, dialog and real save code unchanged. New native gate not yet verified; review corrected valid frame and obtain owner visual acceptance before production promotion. Main 9cfb2c7 separate integrated [48647358145](https://github.com/zampolit73/Misdeal/actions/runs/48647358145) SUCCESS 515/515 GUT, 508 F6 routes, Travel 72/72; all 11 triggered workflows green. Kennels 5.11 remains gated, Q08 paused; no claim of final release or Windows player acceptance.
+
 ## 2026-12-11 — Main Menu V4.1 (QA branch only)
 - Add four dedicated menu illustrations and exact generated master with verified Git blob identities; retain printed title, original input, motion and save behavior. V4.0 native 144/144 passed; V4.1 native/owner review pending.
 
