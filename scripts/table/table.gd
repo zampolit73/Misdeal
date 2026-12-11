@@ -762,6 +762,9 @@ func _animate_deal_if_needed(offers: Array[RunCardData]) -> void:
 		button.position = DEAL_SOURCE_POSITION
 		button.rotation = start_rotation
 		button.scale = start_scale
+		# Solid paper stays opaque throughout the R3 deal. Preserve motion and timing.
+		if CARD_DS3_SKIN.uses_r3_back():
+			start_modulate = Color.WHITE
 		button.modulate = start_modulate
 		button.z_index = 6
 

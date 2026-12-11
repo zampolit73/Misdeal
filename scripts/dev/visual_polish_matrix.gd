@@ -189,6 +189,11 @@ func _fixture(kind: String) -> void:
 		else:
 			print("CARDS23_CLOSED_PASS: shared R3; face nodes hidden; input disabled")
 		await create_timer(0.12).timeout
+		if left.modulate.a < 0.999 or right.modulate.a < 0.999:
+			cards20_failures.append("R3 translucent paper")
+			push_error("CARDS20_FAIL: R3 translucent paper")
+		else:
+			print("CARDS25_OPAQUE_PASS: both cards alpha 1 during deal")
 		await _save("table_r3_closed", path)
 	await create_timer(0.8).timeout
 	if kind == "table_r3_deal":
@@ -328,6 +333,16 @@ func _fixture(kind: String) -> void:
 					issues.append("type engraving")
 				else:
 					print("CARDS24_TYPE_PASS: ", actual.type_label, " ", actual.card_id)
+					if OS.get_environment("MISDEAL_CARD_RANK_STUDY") == "ink":
+						var rank_stock := preload("res://scripts/ui/tarot_card_stock.gd")
+						var rank_frame := card_button.get_node("DS3CardFrame") as TextureRect
+						var rank_face := rank_stock.rank_face(actual.type_label)
+						var rank_base := rank_stock.textures()["face"] as Texture2D
+						var rare := actual.type_label in ["ЭЛИТА", "БОСС"]
+						if rank_frame.texture != rank_face or rank_frame.get_meta("open_face") != rank_face or (rank_face != rank_base) != rare:
+							issues.append("rank ink identity")
+						else:
+							print("CARDS25_RANK_PASS: ", actual.type_label, " ", actual.card_id)
 			if OS.get_environment("MISDEAL_CARD_STOCK_STUDY") == "tarot":
 				var frame := card_button.get_node("DS3CardFrame") as TextureRect
 				var ply := frame.get_node("PaperCut/EndGrain") as TextureRect

@@ -1,4 +1,4 @@
-name: Cards 2.4 engraved type marks
+name: Cards 2.5 rank ink and opaque deal
 on:
   push:
     branches: [qa/cards24-type-engraving]
@@ -16,6 +16,7 @@ jobs:
       MISDEAL_CARD_SHAPE_STUDY: B
       MISDEAL_CARD_STOCK_STUDY: ${{ matrix.material }}
       MISDEAL_CARD_TYPE_STUDY: engraved
+      MISDEAL_CARD_RANK_STUDY: ink
       GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
     steps:
       - uses: actions/checkout@v4
@@ -42,11 +43,13 @@ jobs:
             test "$(grep -c CARDS20_SHAPE_PASS "evidence/$size/native.log")" -eq 9
             grep -Fq CARDS23_CLOSED_PASS "evidence/$size/native.log"
             grep -Fq CARDS23_REVEAL_PASS "evidence/$size/native.log"
+            grep -Fq CARDS25_OPAQUE_PASS "evidence/$size/native.log"
+            test "$(grep -c CARDS25_RANK_PASS "evidence/$size/native.log")" -eq 17
             ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|CARDS20_FAIL|CARDS11_FAIL' "evidence/$size/native.log"
           done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cards24-type-engraving
+          name: cards25-rank-ink
           path: evidence/
           retention-days: 30

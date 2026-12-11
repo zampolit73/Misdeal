@@ -4,6 +4,7 @@ const EXTENT := Vector2i(422, 676)
 static var _textures: Dictionary = {}
 const R3_ENGRAVING := preload("res://assets/pixel/ui/tarot_b2/r3_engraving.svg")
 static var _back: Texture2D
+static var _rank_faces: Dictionary = {}
 
 static func _distance(p: Vector2, inset: float, radius: float) -> float:
 	var half := Vector2(EXTENT) * 0.5 - Vector2.ONE * inset
@@ -81,3 +82,28 @@ static func back_texture() -> Texture2D:
 		paper.blend_rect(engraving, Rect2i(Vector2i.ZERO, EXTENT), Vector2i.ZERO)
 		_back = ImageTexture.create_from_image(paper)
 	return _back
+
+# Rarity is printed ink on the open face only. Preserve every alpha pixel,
+# the underlying paper, exact artwork and the common R3 back.
+static func rank_face(type_label: String) -> Texture2D:
+	var base := textures()["face"] as Texture2D
+	if type_label not in ["ЭЛИТА", "БОСС"]:
+		return base
+	if not _rank_faces.has(type_label):
+		var image := base.get_image()
+		image.convert(Image.FORMAT_RGBA8)
+		var center := Vector2(EXTENT) * 0.5
+		var ink := Color("#a18155") if type_label == "ЭЛИТА" else Color("#a05e48")
+		for y in range(EXTENT.y):
+			for x in range(EXTENT.x):
+				var p := Vector2(x + 0.5, y + 0.5) - center
+				var distance := absf(_distance(p, 10.0, 10.0))
+				var amount := 1.0 - smoothstep(0.7, 1.8, distance)
+				if amount <= 0.0:
+					continue
+				var old := image.get_pixel(x, y)
+				var tint := ink * (0.95 + _noise(x, y) * 0.12)
+				tint.a = old.a
+				image.set_pixel(x, y, old.lerp(tint, amount * 0.86))
+		_rank_faces[type_label] = ImageTexture.create_from_image(image)
+	return _rank_faces[type_label] as Texture2D

@@ -200,6 +200,18 @@ static func update_table_type(button: Button, type_label: String) -> void:
         return
     mark.texture = TYPE_MARKS.for_type(type_label)
     mark.visible = mark.texture != null
+    if OS.get_environment("MISDEAL_CARD_RANK_STUDY") == "ink":
+        var frame := button.get_node("DS3CardFrame") as TextureRect
+        var face := TAROT_STOCK.rank_face(type_label)
+        frame.texture = face
+        frame.set_meta("open_face", face)
+        var category := button.get_node("Type") as Label
+        var ink := UNIFIED.GOLD
+        match type_label:
+            "ЭЛИТА": ink = Color("#eed4a3")
+            "БОСС": ink = Color("#f0a58b")
+        category.add_theme_color_override("font_color", ink)
+        mark.self_modulate = Color("#ffc9a9") if type_label == "БОСС" else Color.WHITE
 
 static func update_table_roman(button: Button, number: int) -> void:
     var mark := button.get_node_or_null("DS3Roman") as Label
