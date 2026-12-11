@@ -367,7 +367,7 @@ func _fixture(kind: String) -> void:
 			var print_skin := preload("res://scripts/ui/tarot_printed_face.gd")
 			var aperture := card_button.get_node_or_null("PrintedAperture") as TextureRect
 			var seal := card_button.get_node_or_null("PrintedFooterSeal") as TextureRect
-			if image.stretch_mode != TextureRect.STRETCH_KEEP_ASPECT_COVERED or not image.get_rect().is_equal_approx(print_skin.ART_RECT) or aperture == null or aperture.texture != print_skin.aperture() or aperture.mouse_filter != Control.MOUSE_FILTER_IGNORE:
+			if image.stretch_mode != TextureRect.STRETCH_KEEP_ASPECT_COVERED or not image.get_rect().is_equal_approx(print_skin.ART_RECT) or aperture == null or aperture.texture != print_skin.aperture() or not aperture.get_rect().is_equal_approx(image.get_rect()) or aperture.texture.get_size() != Vector2(374, 312) or aperture.mouse_filter != Control.MOUSE_FILTER_IGNORE:
 				issues.append("printed arch")
 			if seal == null or seal.visible != (hint.text == "ВЫБРАТЬ") or hint.visible == seal.visible:
 				issues.append("printed footer")

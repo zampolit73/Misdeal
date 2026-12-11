@@ -67,7 +67,8 @@ static func aperture() -> Texture2D:
 			var c := paper.get_pixel(x, y).lerp(Color("#775233"), line * 0.88)
 			c.a = maxf(cover, line * 0.8)
 			image.set_pixel(x, y, c)
-	_aperture = ImageTexture.create_from_image(image)
+	# Same draw quad as Art: identical UV interpolation under projective lift.
+	_aperture = ImageTexture.create_from_image(image.get_region(Rect2i(24, 64, 374, 312)))
 	return _aperture
 
 static func seal() -> Texture2D:

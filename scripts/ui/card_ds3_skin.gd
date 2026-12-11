@@ -138,7 +138,8 @@ static func apply_table(button: Button, legacy_gallery: bool = false) -> bool:
     UNIFIED.fit_art(art, window, true)
     button.move_child(art, 3)
     if experimental:
-        var aperture := _new_art(button, "PrintedAperture", PRINTED.aperture(), extent)
+        var aperture := _new_art(button, "PrintedAperture", PRINTED.aperture(), window.size)
+        aperture.position = window.position
         button.move_child(aperture, art.get_index() + 1)
     var title := button.get_node("Title") as Label
     UNIFIED.style_label(title, Rect2(13, 181, 246, 38), 18, UNIFIED.GOLD, true)
