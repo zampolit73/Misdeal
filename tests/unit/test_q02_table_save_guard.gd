@@ -84,3 +84,32 @@ func test_failed_prechoice_save_preserves_table_then_accepts_once_on_retry() -> 
 	assert_eq(RunState.gold, before.gold + mark_reward, "Double click cannot award again")
 	table.queue_free()
 	await get_tree().process_frame
+
+
+func test_ux09_reward_feedback_survives_card_preview_and_refresh() -> void:
+	RunState.cards_resolved = 1
+	RunState.wizard_mark_card_id = ""
+	var feedback := "Стеклянное сердце · Маг: урон 20 → 33"
+	RunState.set_meta("build_feedback", feedback)
+	var before: Dictionary = service.snapshot(RunState).state
+	var table := TABLE.instantiate()
+	add_child_autofree(table)
+	await get_tree().create_timer(1.5).timeout
+	assert_true(table.can_open_table_modal())
+	assert_eq(table.default_wizard_line, feedback)
+	assert_eq(table.wizard_line.text, feedback)
+	assert_false(RunState.has_meta("build_feedback"))
+	assert_string_contains(table.squad_button.tooltip_text, feedback)
+	table.call("_preview_card", RunState.get_card("ash_rest"))
+	assert_ne(table.wizard_line.text, feedback)
+	table.call("_restore_wizard_line")
+	assert_eq(table.wizard_line.text, feedback)
+	assert_eq(table.wizard_line.tooltip_text, feedback)
+	table.call("_refresh_table", false)
+	assert_eq(table.wizard_line.text, feedback)
+	assert_eq(service.snapshot(RunState).state, before, "presentation does not change saved fields")
+	RunState.wizard_debt_active = true
+	table.call("_refresh_table", false)
+	assert_string_contains(table.wizard_line.text, "долг")
+	assert_string_contains(table.squad_button.tooltip_text, feedback, "reward remains available without hiding debt")
+	print("UX09_RETURN_FEEDBACK_CHECKED")

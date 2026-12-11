@@ -57,6 +57,7 @@ var squad_status: Control
 var fate_spread_overlay: Control
 var pending_fate_milestone := 0
 var default_wizard_line := ""
+var _return_feedback := ""
 var selection_locked := false
 var _choice_save_error := ""
 var deal_in_progress := false
@@ -350,14 +351,14 @@ func _refresh_table(show_memory: bool = true) -> void:
 		default_wizard_line = "Двенадцать карт позади. Осталась та, которую я берег."
 	elif RunState.has_active_card():
 		default_wizard_line = "Ты уже выбрал карту. Она всё ещё ждёт, пока ты закончишь начатое."
-	elif RunState.cards_resolved == 0 and not RunState.wizard_debt_active:
+	elif RunState.wizard_debt_active:
+		default_wizard_line = "Я помню твой долг. Следующий бой тоже будет помнить."
+	elif RunState.cards_resolved == 0:
 		default_wizard_line = FIRST_HELD_LINE if RunState.has_held_card() else FIRST_DEAL_LINE
 	elif RunState.cards_resolved == 1 and not RunState.wizard_debt_active and not RunState.has_held_card():
 		default_wizard_line = SECOND_DEAL_LINE
 	elif RunState.cards_resolved < 4:
 		default_wizard_line = "Начнём вежливо. Выбери, чем именно испортить себе вечер."
-	elif RunState.wizard_debt_active:
-		default_wizard_line = "Я помню твой долг. Следующий бой тоже будет помнить."
 	elif RunState.cards_resolved < 8:
 		default_wizard_line = "Теперь ставки становятся интереснее. Выбирай."
 	else:
@@ -369,11 +370,15 @@ func _refresh_table(show_memory: bool = true) -> void:
 		if not context_line.is_empty():
 			default_wizard_line = context_line
 
-	_set_wizard_line(default_wizard_line)
+	var _ordinary_return_line := default_wizard_line
+	# Keep the last actual reward for this table visit, even during previews.
 	if RunState.has_meta("build_feedback"):
-		_set_wizard_line(String(RunState.get_meta("build_feedback")))
-		wizard_line.tooltip_text = wizard_line.text
+		_return_feedback = String(RunState.get_meta("build_feedback"))
 		RunState.remove_meta("build_feedback")
+		squad_button.tooltip_text = "Отряд: здоровье, навыки и реликвии героев · Tab"
+		if not _return_feedback.is_empty():
+			squad_button.tooltip_text += "\nПоследняя награда: " + _return_feedback
+	_set_wizard_line(default_wizard_line)
 
 	var offers := RunState.get_offer_cards()
 	for index in range(offer_buttons.size()):
@@ -415,6 +420,15 @@ func _refresh_table(show_memory: bool = true) -> void:
 			if not castle_line.is_empty():
 				default_wizard_line = castle_line
 				_set_wizard_line(default_wizard_line)
+	# Explicit Wizard actions, debt, marks, held cards, boss and narrative
+	# memory retain their established precedence. Ordinary return feedback is
+	# the default line so pointer previews and readers can restore it.
+	if not _return_feedback.is_empty() and not selection_locked and not RunState.has_active_card() \
+			and not RunState.is_boss_due() and not RunState.wizard_debt_active and not RunState.wizard_mark_danger_active \
+			and not RunState.has_held_card() and RunState.cards_resolved not in [3, 7, 11] \
+			and default_wizard_line == _ordinary_return_line:
+		default_wizard_line = _return_feedback
+		_set_wizard_line(default_wizard_line)
 
 func _play_wizard_memory_tell(event_id: String) -> void:
 	if event_id.is_empty() or not is_inside_tree():
@@ -980,6 +994,9 @@ func _preview_card(card: RunCardData) -> void:
 func _set_wizard_line(message: String) -> void:
 	wizard_line.text = message
 	HUD.fit_wizard_line(wizard_line)
+	if not _return_feedback.is_empty() and message == _return_feedback:
+		wizard_line.tooltip_text = _return_feedback
+		wizard_line.mouse_filter = Control.MOUSE_FILTER_PASS
 
 
 func _restore_wizard_line() -> void:
