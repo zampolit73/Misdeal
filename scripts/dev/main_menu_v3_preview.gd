@@ -9,6 +9,7 @@ const ART_IDS := ["faceless_card", "ossuary_gate", "blood_ledger", "rattling_bri
 const CARD_SIZE := Vector2(200, 228)
 const CLEAN_TABLE := preload("res://assets/pixel/class_select/d281_clean_table_hd.webp")
 const TABLE_MOTION := preload("res://shaders/main_menu_v3_motion_preview.gdshader")
+const LOGO_KEY := preload("res://shaders/main_menu_v3_logo_key.gdshader")
 @export var motion_preview := true
 var _motion_material: ShaderMaterial
 var _motion_seconds := 0.0
@@ -70,6 +71,9 @@ func _apply_table_layout() -> void:
 		_motion_material.shader = TABLE_MOTION
 		approved_splash.material = _motion_material
 		$Logo.position = Vector2(24, 12)
+		var logo_material := ShaderMaterial.new()
+		logo_material.shader = LOGO_KEY
+		$Logo.material = logo_material
 		$Logo.size = Vector2(260, 116)
 	var scrim := ColorRect.new()
 	scrim.name = "PreviewTableShade"
