@@ -27,6 +27,32 @@ func _capture(file: String) -> void:
 		if _check(img.save_png(destination.path_join(file + ".png")) == OK, file + " saved"):
 			frames += 1
 
+func _motion_frame(menu: Control, seconds: float, file: String) -> Image:
+	menu.call("set_motion_time", seconds)
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var img := root.get_texture().get_image()
+	_check(img.save_png(destination.path_join(file + ".png")) == OK, file + " saved")
+	return img
+
+func _changed_pixels(a: Image, b: Image, region: Rect2i) -> int:
+	var count := 0
+	for y in range(region.position.y, region.end.y, 2):
+		for x in range(region.position.x, region.end.x, 2):
+			if a.get_pixel(x, y) != b.get_pixel(x, y):
+				count += 1
+	return count
+
+func _check_motion(menu: Control) -> void:
+	menu.set_process(false)
+	var first := await _motion_frame(menu, 0.0, "motion_0")
+	var second := await _motion_frame(menu, 1.1, "motion_1")
+	_check(_changed_pixels(first, second, Rect2i(435, 156, 130, 98)) > 0, "robe moves")
+	_check(_changed_pixels(first, second, Rect2i(26, 145, 68, 80)) > 0, "candle changes")
+	_check(_changed_pixels(first, second, Rect2i(36, 90, 48, 70)) > 0, "smoke changes")
+	_check(_changed_pixels(first, second, Rect2i(600, 100, 80, 135)) == 0, "face and beard stay fixed")
+	menu.set_process(true)
+
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size() != 1 or not args[0].is_absolute_path() or DisplayServer.get_name() == "headless":
@@ -81,6 +107,7 @@ func _run() -> void:
 		_check(start.get_node(start.focus_neighbor_left) == (resume if mode == "valid" else menu.get_node("ExitButton")), "horizontal focus skips disabled")
 		await _capture(mode)
 		if mode == "valid":
+			await _check_motion(menu)
 			var original_bytes := FileAccess.get_file_as_bytes(menu.fixture_path)
 			start.grab_focus()
 			start.pressed.emit()
