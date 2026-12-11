@@ -1,0 +1,50 @@
+name: Main Menu V4 candidate real routes
+on:
+  push:
+    branches: [qa/main-menu-v3-table]
+    paths:
+      - '.github/workflows/main-menu-v4-routes.yml'
+      - 'scripts/dev/run_save_capture.gd'
+      - 'scripts/ui/main_menu_table.gd'
+      - 'scenes/main/main_table_candidate.tscn'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  routes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify real menu actions on a disposable profile
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          if ! command -v xvfb-run >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri
+          fi
+          export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-menu-v4-routes-XXXXXX)
+          mkdir -p evidence/save evidence/reset evidence/archive evidence/exit
+          git rev-parse HEAD > evidence/revision.txt
+          timeout 300s "$godot" --headless --path . --editor --import --quit > evidence/import.log 2>&1
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|Shader compilation failed|Shader Error' evidence/import.log
+          run_case() {
+            local dir="$1" mode="$2" marker="$3"
+            timeout 120s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$godot" --path . --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --script res://scripts/dev/run_save_capture.gd -- "$PWD/evidence/$dir" "$mode" table-candidate 2>&1 | tee "evidence/$mode.log"
+            grep -Fq "$marker" "evidence/$mode.log"
+            ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|Shader compilation failed|Shader Error|Assertion failed|MENU_CANDIDATE_.*FAIL' "evidence/$mode.log"
+          }
+          run_case save write RUN_SAVE_NATIVE_PASS
+          run_case save read RUN_SAVE_RESTART_PASS
+          run_case reset new-game NEW_GAME_MEMORY_RESET_PASS
+          run_case archive archive MENU_CANDIDATE_ARCHIVE_PASS
+          run_case exit exit MENU_CANDIDATE_EXIT_REQUEST
+          (cd evidence && find . -type f ! -name manifest.sha256 -print0 | sort -z | xargs -0 sha256sum > manifest.sha256)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: main-menu-v4-real-routes
+          path: evidence/
+          retention-days: 30
