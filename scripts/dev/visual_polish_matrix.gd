@@ -262,6 +262,10 @@ func _fixture(kind: String) -> void:
 			push_error("CARDS11_FAIL: wrong/unready offer " + expected_id)
 			quit(1)
 			return
+		if not data.card_preview.is_empty() and (data.card_preview.length() > 56 or description.text != data.card_preview):
+			push_error("CARDS11_FAIL: authored preview not shown intact " + expected_id)
+			quit(1)
+			return
 		await _save(capture_name, path)
 		offer.emit_signal("inspect_requested")
 		await create_timer(0.4).timeout
