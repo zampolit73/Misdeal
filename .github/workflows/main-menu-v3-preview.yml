@@ -7,6 +7,8 @@ on:
       - '.github/workflows/main-menu-v3-preview.yml'
       - 'scripts/dev/main_menu_v3_*.gd'
       - 'scenes/dev/main_menu_v3_preview.tscn'
+      - 'scenes/main/main_table_candidate.tscn'
+      - 'scripts/ui/main_menu_table.gd'
       - 'assets/pixel/main/menu_v3/**'
       - 'shaders/main_menu_v3_*.gdshader'
   workflow_dispatch:

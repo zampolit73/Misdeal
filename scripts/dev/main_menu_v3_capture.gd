@@ -1,5 +1,6 @@
 extends SceneTree
 var PREVIEW: PackedScene
+var CANDIDATE: PackedScene
 var SAVE: GDScript
 var MEMORY: GDScript
 var ARCHIVE: GDScript
@@ -63,10 +64,11 @@ func _run() -> void:
 	# Load dependencies only after project autoloads have entered the tree.
 	await process_frame
 	PREVIEW = load("res://scenes/dev/main_menu_v3_preview.tscn")
+	CANDIDATE = load("res://scenes/main/main_table_candidate.tscn")
 	SAVE = load("res://scripts/core/run_save_service.gd")
 	MEMORY = load("res://scripts/memory/memory_profile.gd")
 	ARCHIVE = load("res://scripts/core/wizard_archive.gd")
-	if PREVIEW == null or SAVE == null or MEMORY == null or ARCHIVE == null:
+	if PREVIEW == null or CANDIDATE == null or SAVE == null or MEMORY == null or ARCHIVE == null:
 		quit(1)
 		return
 	DirAccess.make_dir_recursive_absolute(destination)
@@ -164,6 +166,38 @@ func _run() -> void:
 				_check(FileAccess.get_file_as_bytes(menu.fixture_path) == original_bytes, "cancel preserves checkpoint bytes")
 		var path: String = menu.fixture_path
 		menu.free()
+		await process_frame
+		# The actual candidate scene must consume the existing isolated services,
+		# never replace them or create a synthetic save by itself.
+		var save_service = SAVE.shared
+		var memory_service = MEMORY.shared
+		var archive_service = ARCHIVE.shared
+		var prior_bytes = FileAccess.get_file_as_bytes(path) if FileAccess.file_exists(path) else null
+		var live := CANDIDATE.instantiate()
+		if not _check(live.get_script() != null and live.get_script().can_instantiate(), "candidate script loaded"):
+			live.free()
+			quit(1)
+			return
+		root.add_child(live)
+		await process_frame
+		_check(SAVE.shared == save_service and MEMORY.shared == memory_service and ARCHIVE.shared == archive_service and SAVE.shared.path == path, "candidate retains existing services " + mode)
+		_check((FileAccess.get_file_as_bytes(path) if FileAccess.file_exists(path) else null) == prior_bytes, "candidate open preserves save bytes " + mode)
+		_check(live.get_node_or_null("PreviewCaption") == null, "candidate has no QA caption " + mode)
+		var live_resume := live.get_node("ContinueButton") as Button
+		var live_start := live.get_node("StartButton") as Button
+		_check(live_resume.disabled == (mode != "valid"), "candidate Continue eligibility " + mode)
+		_check(root.gui_get_focus_owner() == (live_resume if mode == "valid" else live_start), "candidate initial focus " + mode)
+		_check((live.get_node("ApprovedSplash") as TextureRect).texture.resource_path == "res://assets/pixel/main/menu_v3/canon_candidate.png", "candidate uses approved-for-review art")
+		for node_name in NAMES:
+			_check(live.get_node(node_name).get_node_or_null("PrintedTitle") != null, "candidate actual printed face " + node_name)
+		if mode == "valid":
+			var live_status := live.get_node("Status") as Label
+			_check(live_status.get_line_count() == 1 and live_status.get_global_rect().end.y <= 712.0 and live_status.text.contains("Сохранено:"), "candidate complete save summary")
+			await create_timer(0.5).timeout
+			await RenderingServer.frame_post_draw
+			var live_img := root.get_texture().get_image()
+			_check(live_img != null and live_img.get_size() == Vector2i(1280,720) and live_img.save_png(destination.path_join("candidate_valid.png")) == OK, "actual candidate frame saved")
+		live.free()
 		await process_frame
 		for suffix in ["", ".bak", ".tmp"]:
 			if FileAccess.file_exists(path + suffix):
