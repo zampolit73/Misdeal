@@ -1,5 +1,5 @@
 name: Main Menu V3 table prototype
-# V3.3: validate empty fixture without automatic checkpoint
+# V3.4: native motion frames and regional face stability
 on:
   push:
     branches: [qa/main-menu-v3-table]
@@ -25,10 +25,10 @@ jobs:
           mkdir -p evidence
           git rev-parse HEAD > evidence/revision.txt
           timeout 300s "$godot" --headless --path . --editor --import --quit > evidence/import.log 2>&1
-          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|Shader compilation failed|Shader Error' evidence/import.log
           timeout 120s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$godot" --path . --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --script res://scripts/dev/main_menu_v3_capture.gd -- "$PWD/evidence" 2>&1 | tee evidence/capture.log
           grep -Eq 'MENU_V3_RESULT [0-9]+/[0-9]+ checks, 4/4 frames, 0 failures' evidence/capture.log
-          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/capture.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|Shader compilation failed|Shader Error' evidence/capture.log
           (cd evidence && sha256sum *.png revision.txt > manifest.sha256)
       - uses: actions/upload-artifact@v4
         if: always()
