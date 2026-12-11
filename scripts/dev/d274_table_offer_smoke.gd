@@ -2,7 +2,7 @@ extends SceneTree
 
 const SKIN := preload("res://scripts/table/table_offer_skin.gd")
 const CARD := preload("res://scripts/ui/unified_card_skin.gd")
-const STOCK := preload("res://scripts/ui/tarot_card_stock.gd")
+const STOCK := preload("res://scripts/ui/tarot_printed_face.gd")
 const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
 const LORE_SCENE := preload("res://scenes/table/card_lore_inspect.tscn")
 

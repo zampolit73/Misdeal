@@ -499,6 +499,7 @@ func _setup_offer_button(button: Button, card: RunCardData) -> void:
 			art.texture = texture
 
 	_apply_card_style(button, card)
+	CARD_DS3_SKIN.update_printed_footer(button)
 	CARD_DS3_SKIN.update_table_type(button, card.type_label)
 	CARD_DS3_SKIN.update_table_roman(button, 13 if card.card_id == RunState.BOSS_CARD_ID else RunState.cards_resolved + 1)
 
@@ -1149,6 +1150,7 @@ func _play_pending_wizard_meddling() -> void:
 	_setup_offer_button(button, new_card)
 	var hint_label := button.get_node("Hint") as Label
 	hint_label.text = "ПОДМЕНЕНО"
+	CARD_DS3_SKIN.update_printed_footer(button)
 
 	button.scale = Vector2(0.06, 1.0)
 	button.modulate = Color(1.0, 0.50, 0.34, 1.0)
@@ -1159,6 +1161,7 @@ func _play_pending_wizard_meddling() -> void:
 	await open_tween.finished
 
 	hint_label.text = _get_hint_text(new_card)
+	CARD_DS3_SKIN.update_printed_footer(button)
 	var old_title := old_card.title if old_card != null else "та карта"
 	default_wizard_line = "«%s»? Нет. Сегодня ты получишь «%s». Так интереснее." % [old_title, new_card.title]
 	_set_wizard_line(default_wizard_line)

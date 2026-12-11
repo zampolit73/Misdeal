@@ -5,6 +5,7 @@ extends RefCounted
 # remain authoritative. Never paste composite card mockups over controls.
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
 const TAROT_STOCK := preload("res://scripts/ui/tarot_card_stock.gd")
+const PRINTED := preload("res://scripts/ui/tarot_printed_face.gd")
 const TYPE_MARKS := preload("res://scripts/ui/tarot_type_marks.gd")
 const FRONT := "res://assets/pixel/ui/card_ds3_locked/front_frame.webp"
 const BACK := "res://assets/pixel/ui/card_ds3_locked/card_back.webp"
@@ -124,20 +125,21 @@ static func apply_table(button: Button, legacy_gallery: bool = false) -> bool:
     button.move_child(substrate, 0)
     var window := UNIFIED.art_rect(extent, 0.53)
     if experimental:
-        # Reserve real room for two title lines and a three-line preview.
-        var art_width := minf(extent.x - 26.0, 216.0)
-        var art_height := art_width * 274.0 / 448.0
-        window = Rect2((extent.x - art_width) * 0.5, 36.0, art_width, art_height)
+        # Cards 3.0 B: larger, arched print window; source art is never distorted.
+        window = PRINTED.ART_RECT
     var well := _new_art_well(button, "DS3ArtWell", window.position, window.size)
     var stock_textures: Dictionary = {}
     if experimental:
-        stock_textures = TAROT_STOCK.textures()
+        stock_textures = PRINTED.textures()
     var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, extent), 0.53, "DS3CardFrame", false, stock_textures)
     button.move_child(substrate, 0)
     button.move_child(well, 2)
     var art := button.get_node("Art") as TextureRect
-    UNIFIED.fit_art(art, window, not experimental)
+    UNIFIED.fit_art(art, window, true)
     button.move_child(art, 3)
+    if experimental:
+        var aperture := _new_art(button, "PrintedAperture", PRINTED.aperture(), extent)
+        button.move_child(aperture, art.get_index() + 1)
     var title := button.get_node("Title") as Label
     UNIFIED.style_label(title, Rect2(13, 181, 246, 38), 18, UNIFIED.GOLD, true)
     title.max_lines_visible = 2
@@ -154,20 +156,18 @@ static func apply_table(button: Button, legacy_gallery: bool = false) -> bool:
     UNIFIED.style_label(mark, Rect2(12, 37, 248, 23), 11, Color("#ffd0a1"), true)
     var roman := UNIFIED.label(button, "DS3Roman", "", Rect2(25, 7, 40, 27), 13, UNIFIED.GOLD)
     if experimental:
-        var title_y := window.end.y + 5.0
-        var body_y := title_y + 48.0 + 4.0
-        UNIFIED.style_label(title, Rect2(13, title_y, extent.x - 26, 48), 18, UNIFIED.GOLD, true)
-        UNIFIED.style_label(category, Rect2(43, 7, extent.x - 86, 27), 14, UNIFIED.GOLD, true, false)
-        UNIFIED.style_label(roman, Rect2(13, 7, 29, 27), 13, UNIFIED.GOLD)
-        if uses_r3_back():
-            var type_mark := _new_art(button, "TarotTypeMark", null, Vector2(22, 22))
-            type_mark.position = Vector2(extent.x - 36, 9.5)
-            type_mark.hide()
-        UNIFIED.style_label(body, Rect2(15, body_y, extent.x - 30, 285.0 - body_y), 15, UNIFIED.COPY)
-        UNIFIED.place(action, Rect2(17, 290, extent.x - 34, 33))
-        UNIFIED.style_label(hint, Rect2(17, 290, extent.x - 34, 33), 16, UNIFIED.GOLD, true, false)
+        UNIFIED.style_label(title, Rect2(14, 188, 183, 45), 18, PRINTED.INK, true)
+        UNIFIED.style_label(category, Rect2(43, 6, extent.x - 86, 26), 13, PRINTED.INK, true, false)
+        UNIFIED.style_label(roman, Rect2(13, 6, 29, 26), 13, PRINTED.INK)
+        var type_mark := _new_art(button, "TarotTypeMark", null, Vector2(20, 20))
+        type_mark.position = Vector2(extent.x - 35, 9)
+        type_mark.hide()
+        UNIFIED.style_label(body, Rect2(14, 236, 183, 65), 15, PRINTED.BODY_INK)
+        UNIFIED.place(action, Rect2(17, 302, extent.x - 34, 28))
+        UNIFIED.style_label(hint, Rect2(17, 302, extent.x - 34, 28), 14, PRINTED.INK, true, false)
         UNIFIED.style_label(mark, Rect2(12, 37, extent.x - 24, 23), 11, Color("#ffd0a1"), true)
-        # Approved printed action, with no separate plate.
+        var seal := _new_art(button, "PrintedFooterSeal", PRINTED.seal(), Vector2(132, 19))
+        seal.position = Vector2(39.5, 306)
         action.self_modulate.a = 0.0
     UNIFIED.bind_action(button, frame, action)
     return true
@@ -196,16 +196,25 @@ static func update_table_type(button: Button, type_label: String) -> void:
     mark.visible = mark.texture != null
     if uses_r3_back():
         var frame := button.get_node("DS3CardFrame") as TextureRect
-        var face := TAROT_STOCK.rank_face(type_label)
+        var face := PRINTED.rank_face(type_label)
         frame.texture = face
         frame.set_meta("open_face", face)
         var category := button.get_node("Type") as Label
-        var ink := UNIFIED.GOLD
+        var ink := PRINTED.INK
         match type_label:
-            "ЭЛИТА": ink = Color("#eed4a3")
-            "БОСС": ink = Color("#f0a58b")
+            "ЭЛИТА": ink = Color("#6d441b")
+            "БОСС": ink = Color("#7e3025")
         category.add_theme_color_override("font_color", ink)
-        mark.self_modulate = Color("#ffc9a9") if type_label == "БОСС" else Color.WHITE
+        mark.self_modulate = Color("#80533a") if type_label == "БОСС" else Color("#6e583f")
+
+# Ordinary selection uses the table instruction; special states stay explicit.
+static func update_printed_footer(button: Button) -> void:
+    var seal := button.get_node_or_null("PrintedFooterSeal") as TextureRect
+    if seal == null:
+        return
+    var hint := button.get_node("Hint") as Label
+    seal.visible = hint.text == "ВЫБРАТЬ"
+    hint.visible = not seal.visible
 
 static func update_table_roman(button: Button, number: int) -> void:
     var mark := button.get_node_or_null("DS3Roman") as Label
