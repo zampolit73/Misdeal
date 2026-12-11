@@ -1,0 +1,10 @@
+# Main Menu V4.1 — dedicated illustrations (QA only)
+Generated 2026-12-11, ImageGen generation 53982fe5-13a2-4cf8-89fd-0237b78c8269. Visual brief: a unified candlelit dark-fantasy pixel-art set with interrupted tarot spread (Continue), ribbon-sealed deck (New Game), locked grimoire (Archive), open gothic door to moonlit landscape (Exit); no UI text or baked card borders. Exact internal prompt/reference attachment list unavailable; no identified external asset or dependency. The four symbols were chosen by the assistant, not owner-approved final art.
+- Exact master: RGB 1371x1147, 2411948 bytes, Git blob b39b5fb84c70f112f402054469db66e4e918c035, SHA256 aaed57ef80fdc23abddac360abcce84eecd16eaa66e3210ede18b4be72bd1740.
+- Pillow RGB conversion, crop boxes in original coordinates (left, top, right, bottom): Continue (0,0,683,571); New Game (687,0,1371,571); Archive (0,575,683,1147); Exit (687,575,1371,1147). Two-pixel seam exclusion around center; Lanczos resize each to 348x292, lossless WebP. No further redraw; runtime 174x146.
+- continue.webp: SHA256 a5dff665ae84b9fb7eef6fa86a3582f6e38e01f4ac7fb4b86f5a6aa325c5afe8, Git blob 234aa2599b91db0268c8085bea2e263c99045380.
+- new_game.webp: SHA256 addb6cc2611459c92d1387fb1081f79080521c949ceaf930da62669aafdfae02, Git blob 160b524a28069bf4028366d5fc4917c7f3eea19c.
+- archive.webp: SHA256 1a5b19232716c5ee650eb90f1c1660f413d18b763a9e26ceff316ce76eddce84, Git blob d7578e14c0470549e9eef5b00469fb730cd322f6.
+- exit.webp: SHA256 b8dd4187044bc5e9bbfe9a45a4b4fe9980caa9e4d5054a187e97cda2bb570e24, Git blob d9b973da0d3d9c9a0e8f164d6500f7f7c97b6565.
+- Exact master and runtime blobs were transferred via private project visual archive and compared to local git hash-object; all five matched. Private backup: https://drive.google.com/file/d/1h6g5zOYWk7xS0PMvIDT_egvOAkmwMZXu/view . No new shared access.
+- PROJECT-ORIGIN DEV registry marker, not a legal license or commercial clearance. Tool/reference rights and owner visual approval remain open. Source excluded from Godot import by .gdignore. No changes to gameplay, original art, or existing card geometry.

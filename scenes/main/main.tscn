@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3]
 
-[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/ui/main_menu_table.gd" id="1_main"]
 [ext_resource type="Texture2D" path="res://assets/pixel/main/menu_v2/backdrop.webp" id="2_backdrop"]
 [ext_resource type="Texture2D" path="res://assets/pixel/main/menu_v2/logo.webp" id="3_logo"]
 [ext_resource type="Shader" path="res://shaders/main_menu_candle.gdshader" id="4_flame"]
