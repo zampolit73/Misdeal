@@ -10,6 +10,8 @@ const APPROVED_EVENT_CHOICE_ART := preload("res://scripts/ui/approved_event_choi
 const CHOICE_VIEW := preload("res://scripts/ui/event_choice_presentation.gd")
 const CHOICE_COPY := preload("res://scripts/event/event_choice_copy.gd")
 const COIN_PRICE := 25
+const RUN_SAVE := preload("res://scripts/core/run_save_service.gd")
+const SYSTEM_DIALOG := preload("res://scripts/ui/system_dialog.gd")
 
 @onready var wizard_line: Label = $WizardLine
 @onready var description_label: Label = $Description
@@ -25,12 +27,17 @@ const COIN_PRICE := 25
 @onready var pay_warning: Label = $Choices/PayCoin/Warning
 @onready var leave_warning: Label = $Choices/Leave/Warning
 @onready var choices: HBoxContainer = $Choices
+@onready var continue_button: Button = $ContinueButton
 
 var _entry_gold := 0
 var _entry_hp := 0.0
 var _entry_relics := 0
 var _entry_build: Dictionary
 var choice_view := CHOICE_VIEW.new()
+var travel_context: Dictionary = {}
+var _resolved := false
+var _returning := false
+var _save_pending := false
 
 
 func _ready() -> void:
@@ -39,6 +46,7 @@ func _ready() -> void:
 	accept_button.pressed.connect(_on_accept_gift)
 	pay_button.pressed.connect(_on_pay_coin)
 	leave_button.pressed.connect(_on_leave)
+	continue_button.pressed.connect(_return_to_table)
 	if RunState.can_recruit_companion("mage"):
 		wizard_line.text = "«Ты слышишь его голос? В прошлый раз ты полез за ним.»"
 		description_label.text = "Из чёрной воды зовёт молодой маг. Это не призрак — это момент, который вы однажды изменили."
@@ -170,7 +178,14 @@ func _apply_choice_art() -> void:
 		art.visible = art.texture != null
 
 
-func _show_result() -> void:
+func _show_result(action: String) -> void:
+	if _resolved:
+		return
+	_resolved = true
+	travel_context = TRAVEL_CATALOG.context_for("whispering_well", "", RunState.party_roles,
+		wizard_line.text, false, {"batch_03_action": action, "jack_companion": RunState.has_jack_companion()})
+	RunState.complete_active_card()
+	_save_pending = not RUN_SAVE.instance().write_slot(RunState)
 	var after := BUILD_FEEDBACK.capture(RunState)
 	var delta := BUILD_FEEDBACK.changes(_entry_build, after, 1)
 	if not delta.is_empty():
@@ -179,7 +194,17 @@ func _show_result() -> void:
 		result_label.text += "\n" + delta
 	SoundDirector.play_event_result(_entry_gold, _entry_hp, _entry_relics)
 	_refresh_gold()
-	choice_view.show_result()
+	choice_view.show_result(continue_button)
+	if _save_pending:
+		continue_button.disabled = true
+		var dialog := SYSTEM_DIALOG.new()
+		dialog.name = "SaveRetryDialog"
+		add_child(dialog)
+		dialog.save_retried.connect(func() -> void:
+			_save_pending = false
+			continue_button.disabled = false
+			continue_button.grab_focus())
+		dialog.present_save_retry(func() -> bool: return RUN_SAVE.instance().write_slot(RunState))
 
 
 func _on_accept_gift() -> void:
@@ -192,9 +217,7 @@ func _on_accept_gift() -> void:
 		RunState.add_rescue_scar("mage")
 		RunState.resolve_whispering_well()
 		result_label.text = "Вода становится чёрной. Молодой маг выбирается наружу.\nШЁПОТ ПОД КОЖЕЙ: -12 макс. HP протагониста."
-		_show_result()
-		await get_tree().create_timer(0.8).timeout
-		_return_to_table("rescue_blood")
+		_show_result("rescue_blood")
 		return
 
 	var role := ""
@@ -218,9 +241,7 @@ func _on_accept_gift() -> void:
 		_get_role_label(role),
 		upgrade.title
 	]
-	_show_result()
-	await get_tree().create_timer(0.8).timeout
-	_return_to_table("gift_upgrade")
+	_show_result("gift_upgrade")
 
 func _on_pay_coin() -> void:
 	if pay_button.disabled or RunState.gold < COIN_PRICE:
@@ -232,9 +253,7 @@ func _on_pay_coin() -> void:
 		RunState.recruit_companion("mage", "Вы выкупили его у Шепчущего колодца за двадцать пять монет.")
 		RunState.resolve_whispering_well()
 		result_label.text = "Монеты исчезают без всплеска. Колодец отпускает молодого мага.\nТеперь он идёт с вами."
-		_show_result()
-		await get_tree().create_timer(0.8).timeout
-		_return_to_table("rescue_gold")
+		_show_result("rescue_gold")
 		return
 
 	_disable_choices()
@@ -260,9 +279,7 @@ func _on_pay_coin() -> void:
 		result_label.text = "Монета исчезает без всплеска. Со дна всплывает реликвия: %s." % artifact.title
 
 	RunState.resolve_whispering_well()
-	_show_result()
-	await get_tree().create_timer(0.8).timeout
-	_return_to_table(action)
+	_show_result(action)
 
 func _on_leave() -> void:
 	if leave_button.disabled:
@@ -273,9 +290,7 @@ func _on_leave() -> void:
 		RunState.lose_companion("mage", "Вы услышали его голос в колодце и всё равно отошли.")
 	RunState.resolve_whispering_well()
 	result_label.text = "Ты отходишь от края. Волшебник тихо смеётся."
-	_show_result()
-	await get_tree().create_timer(0.65).timeout
-	_return_to_table("leave_lost" if lost_mage else "leave")
+	_show_result("leave_lost" if lost_mage else "leave")
 
 func _get_role_label(role: String) -> String:
 	match role:
@@ -293,10 +308,9 @@ func _disable_choices() -> void:
 	pay_button.disabled = true
 	leave_button.disabled = true
 
-func _return_to_table(action: String) -> void:
-	var travel := TRAVEL_CATALOG.context_for("whispering_well", "", RunState.party_roles,
-		wizard_line.text, false, {"batch_03_action": action, "jack_companion": RunState.has_jack_companion()})
-	RunState.complete_active_card()
-	# Like ordinary events, persist the resolved card before the travel scene.
-	preload("res://scripts/core/run_save_service.gd").instance().write_slot(RunState)
-	SCENE_ROUTER.after_resolution(self, travel)
+func _return_to_table() -> void:
+	if not _resolved or _returning or _save_pending:
+		return
+	_returning = true
+	continue_button.disabled = true
+	SCENE_ROUTER.after_resolution(self, travel_context)

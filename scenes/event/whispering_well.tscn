@@ -472,3 +472,11 @@ text = "Выберите ответ."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
+
+[node name="ContinueButton" type="Button" parent="."]
+visible = false
+offset_left = 923.0
+offset_top = 649.0
+offset_right = 1157.0
+offset_bottom = 691.0
+text = "К СТОЛУ"
