@@ -22,7 +22,8 @@ float smoke(vec2 p, vec2 origin, float phase, float t) {
 	float rise = origin.y - p.y;
 	float envelope = smoothstep(3.0, 18.0, rise) * (1.0 - smoothstep(53.0, 90.0, rise));
 	float center = origin.x + sin(rise * 0.075 + t * 0.9 + phase) * (2.0 + rise * 0.07);
-	float plume = exp(-pow((p.x - center) / (2.2 + max(rise, 0.0) * 0.045), 2.0));
+	float distance = (p.x - center) / (2.2 + max(rise, 0.0) * 0.045);
+	float plume = exp(-distance * distance);
 	return envelope * plume * (0.45 + 0.35 * sin(rise * 0.11 - t * 1.3 + phase));
 }
 
