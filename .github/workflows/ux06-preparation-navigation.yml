@@ -1,0 +1,32 @@
+name: UX06 preparation navigation
+on:
+  push:
+    branches: [qa/ux06-preparation-navigation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  planning:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Campaign planning navigation
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          mkdir -p evidence
+          export XDG_DATA_HOME=$(mktemp -d)
+          git rev-parse HEAD > evidence/revision.txt
+          timeout 300s "$godot" --headless --path . --editor --import --quit > evidence/import.log 2>&1
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|Shader Error' evidence/import.log
+          timeout 170s "$godot" --headless --path . --audio-driver Dummy --script res://scripts/dev/combat_planning_campaign_smoke.gd 2>&1 | tee evidence/planning.log
+          grep -Fq 'COMBAT_PLANNING_CAMPAIGN_NATIVE_PASS' evidence/planning.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|COMBAT_PLANNING_CAMPAIGN_FAIL' evidence/planning.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ux06-preparation-navigation
+          path: evidence/
+          retention-days: 30

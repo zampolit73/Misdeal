@@ -133,6 +133,7 @@ func build(owner_pilot: Node) -> void:
 	var settings := button(overview, "Сброс плана" if pilot.has_method("is_production_mode") and pilot.is_production_mode() else "Настройки", Vector2(880, 1), Vector2(118, 31), pilot.show_setup)
 	field_button = button(overview, "Поле боя", Vector2(655, 1), Vector2(95, 31), show_field)
 	SKIN.action(field_button, panel_font)
+	field_button.tooltip_text = "Свернуть план, чтобы осмотреть поле и расставить героев. Приказы сохраняются."
 	field_button.hide()
 	start_button = button(overview, "НАЧАТЬ БОЙ", Vector2(1007, 0), Vector2(202, 33), pilot.start_planned_battle)
 	SKIN.action(hub, panel_font)
@@ -238,9 +239,11 @@ func preserve_deployment_view() -> void:
 		if unit.alive and unit.global_position.y + 56.0 > frame_top:
 			overlaps = true
 			break
-	field_button.visible = overlaps
-	header_engraving.visible = not overlaps
-	board_hint.size.x = 401 if overlaps else 502
+	# In the campaign, field/plan navigation is a player action, not just an overlap recovery.
+	var show_field_control: bool = overlaps or (pilot.has_method("is_production_mode") and pilot.is_production_mode())
+	field_button.visible = show_field_control
+	header_engraving.visible = not show_field_control
+	board_hint.size.x = 401 if show_field_control else 502
 	if overlaps:
 		show_field()
 
@@ -447,6 +450,9 @@ func refresh_board() -> void:
 	if encounter != null and not pilot.battle.wave_intermission:
 		advice = encounter.planning_hint
 		detail_advice = encounter.planning_hint_detail
+	if advice.is_empty() and pilot.has_method("is_production_mode") and pilot.is_production_mode():
+		advice = "Нажмите на приказ, чтобы изменить его."
+		detail_advice = "У каждого героя свой план. Нажмите на приказ для настройки или + для следующего приказа. Поле боя — расстановка без сброса плана."
 	board_hint.text = fallback_message if not fallback_message.is_empty() else advice
 	board_hint.tooltip_text = fallback_message if not fallback_message.is_empty() else (detail_advice if not detail_advice.is_empty() else advice)
 	for role in hero_roles:
