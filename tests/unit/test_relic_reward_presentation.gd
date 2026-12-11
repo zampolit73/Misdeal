@@ -202,3 +202,25 @@ func test_receipt_layout_all_items_and_single_continue_even_after_save_failure()
 		assert_true(pane._continue.disabled)
 		pane.queue_free()
 		await get_tree().process_frame
+
+
+func test_ux08_all_development_projections_match_actual_claim() -> void:
+	RunState.add_artifact("sanguine_whetstone")
+	RunState.add_rescue_scar("mage")
+	for id: String in RunState.HERO_UPGRADE_PATHS:
+		var upgrade := RunState.get_hero_upgrade(id)
+		var role := upgrade.target_role
+		var original := _snapshot()
+		var projected := RunState.get_effective_hero_stats(role, 0.0, null, upgrade)
+		assert_eq(_snapshot(), original, id + " read-only projection")
+		assert_true(RunState.add_hero_upgrade(id), id)
+		assert_eq(RunState.get_effective_hero_stats(role), projected, id + " exact combat stats")
+		assert_eq(RunState.get_effective_hero_stats(role, 0.0, null, upgrade), projected, id + " no double stack")
+	# Repeat solo Mage to cover the party multiplier and HP floor.
+	RunState.reset_run()
+	RunState.choose_protagonist("mage")
+	var glass := RunState.get_hero_upgrade("mage_glass_heart")
+	var solo := RunState.get_effective_hero_stats("mage", 0.0, null, glass)
+	assert_true(RunState.add_hero_upgrade("mage_glass_heart"))
+	assert_eq(RunState.get_effective_hero_stats("mage"), solo)
+	print("UX08_DEVELOPMENT_PROJECTION_CHECKED")
