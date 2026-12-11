@@ -125,9 +125,10 @@ static func apply_table(button: Button) -> bool:
     button.move_child(substrate, 0)
     var window := UNIFIED.art_rect(extent, 0.53)
     if experimental:
-        var art_width := extent.x - 26.0
+        # Reserve real room for two title lines and a three-line preview.
+        var art_width := minf(extent.x - 26.0, 216.0)
         var art_height := art_width * 274.0 / 448.0
-        window = Rect2(13.0, 40.0, art_width, art_height)
+        window = Rect2((extent.x - art_width) * 0.5, 36.0, art_width, art_height)
     var well := _new_art_well(button, "DS3ArtWell", window.position, window.size)
     var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, extent), 0.53, "DS3CardFrame")
     button.move_child(substrate, 0)
@@ -152,8 +153,8 @@ static func apply_table(button: Button) -> bool:
     var roman := UNIFIED.label(button, "DS3Roman", "", Rect2(25, 7, 40, 27), 13, UNIFIED.GOLD)
     if experimental:
         var title_y := window.end.y + 5.0
-        var body_y := title_y + 40.0
-        UNIFIED.style_label(title, Rect2(13, title_y, extent.x - 26, 40), 18, UNIFIED.GOLD, true)
+        var body_y := title_y + 48.0 + 4.0
+        UNIFIED.style_label(title, Rect2(13, title_y, extent.x - 26, 48), 18, UNIFIED.GOLD, true)
         UNIFIED.style_label(category, Rect2(43, 7, extent.x - 86, 27), 14, UNIFIED.GOLD, true, false)
         UNIFIED.style_label(roman, Rect2(13, 7, 29, 27), 13, UNIFIED.GOLD)
         UNIFIED.style_label(body, Rect2(15, body_y, extent.x - 30, 285.0 - body_y), 15, UNIFIED.COPY)
@@ -174,7 +175,14 @@ static func fit_table_copy(label: Label, preferred: int, minimum: int, max_lines
     for point in range(preferred, minimum - 1, -1):
         label.add_theme_font_size_override("font_size", point)
         var bounds := font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_CENTER, label.size.x, point)
-        if bounds.y <= minf(label.size.y, font.get_height(point) * max_lines + 1.0):
+        if table_study_size() != TABLE_SIZE:
+            # Label wrapping includes theme line spacing, unlike a raw Font
+            # measurement. Check the actual shaped lines on the live label.
+            var lines := label.get_line_count()
+            var used_height := font.get_height(point) * lines + label.get_theme_constant("line_spacing") * maxi(0, lines - 1)
+            if lines <= max_lines and used_height <= label.size.y + 0.5 and label.get_visible_line_count() >= lines:
+                break
+        elif bounds.y <= minf(label.size.y, font.get_height(point) * max_lines + 1.0):
             break
 
 static func update_table_roman(button: Button, number: int) -> void:

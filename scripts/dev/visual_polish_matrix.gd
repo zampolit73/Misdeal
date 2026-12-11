@@ -6,6 +6,7 @@ const UPGRADES: Array[String] = ["knight_iron_oath", "knight_executioner", "knig
 var destination := ""
 var revision := ""
 var manifest: Array[Dictionary] = []
+var cards20_failures: Array[String] = []
 var scene: Control
 var state: Node
 
@@ -43,6 +44,10 @@ func _run() -> void:
 	var output := FileAccess.open(destination.path_join("manifest.json"), FileAccess.WRITE)
 	output.store_string(JSON.stringify({"revision":revision, "viewport":[viewport_size.x,viewport_size.y], "frames":manifest}, "  "))
 	output.close()
+	if not cards20_failures.is_empty():
+		push_error("CARDS20_FAIL: " + str(cards20_failures.size()) + " layout failures; full frame manifest retained")
+		quit(1)
+		return
 	print("VISUAL_MATRIX_PASS: ", manifest.size(), " real frames at ", revision)
 	quit()
 
@@ -268,22 +273,37 @@ func _fixture(kind: String) -> void:
 			return
 		var shape := OS.get_environment("MISDEAL_CARD_SHAPE_STUDY")
 		var expected_width: float = {"A": 225.0, "B": 211.0, "C": 254.0}.get(shape, 272.0)
+		var before_failures := cards20_failures.size()
 		for card_button: Button in [offer, scene.get_node("Cards/GraveyardCard")]:
+			# Some legal offers are single-card states. Do not inspect hidden
+			# stale controls from an absent second offer.
+			if not card_button.is_visible_in_tree():
+				continue
 			var copy := card_button.get_node("Description") as Label
 			var heading := card_button.get_node("Title") as Label
 			var image := card_button.get_node("Art") as TextureRect
 			var hint := card_button.get_node("Hint") as Label
 			var font := copy.get_theme_font("font")
 			var point := copy.get_theme_font_size("font_size")
-			if card_button.size != Vector2(expected_width, 338) or font.get_multiline_string_size(copy.text, HORIZONTAL_ALIGNMENT_CENTER, copy.size.x, point).y > copy.size.y + 1.0 or heading.get_rect().intersects(copy.get_rect()) or copy.get_rect().intersects(hint.get_rect()):
-				push_error("CARDS20_FAIL: geometry or copy fit " + shape + " " + str(card_button.name))
-				quit(1)
-				return
+			var copy_height := font.get_multiline_string_size(copy.text, HORIZONTAL_ALIGNMENT_CENTER, copy.size.x, point).y
+			var issues: Array[String] = []
+			if card_button.size.distance_to(Vector2(expected_width, 338)) > 0.5:
+				issues.append("card size")
+			if copy_height > copy.size.y + 1.0 or copy.get_visible_line_count() < copy.get_line_count():
+				issues.append("copy fit")
+			if heading.get_visible_line_count() < heading.get_line_count():
+				issues.append("title fit")
+			if heading.get_rect().intersects(copy.get_rect()) or copy.get_rect().intersects(hint.get_rect()):
+				issues.append("overlap")
 			if shape in ["A", "B", "C"] and (image.stretch_mode != TextureRect.STRETCH_KEEP_ASPECT_CENTERED or absf(image.size.aspect() - 448.0 / 274.0) > 0.01):
-				push_error("CARDS20_FAIL: art aspect " + shape)
-				quit(1)
-				return
-		print("CARDS20_SHAPE_PASS ", shape, " width=", expected_width)
+				issues.append("art aspect")
+			print("CARDS20_MEASURE ", JSON.stringify({"shape":shape, "id":card_button.get_meta("card_id",""), "size":str(card_button.size), "title":heading.text, "title_rect":str(heading.get_rect()), "title_lines":heading.get_line_count(), "title_visible":heading.get_visible_line_count(), "copy_rect":str(copy.get_rect()), "copy_lines":copy.get_line_count(), "copy_visible":copy.get_visible_line_count(), "copy_height":copy_height, "hint_rect":str(hint.get_rect()), "issues":issues}))
+			if not issues.is_empty():
+				var failure := shape + " " + str(card_button.get_meta("card_id","")) + ": " + ", ".join(issues)
+				cards20_failures.append(failure)
+				push_error("CARDS20_FAIL: " + failure)
+		if cards20_failures.size() == before_failures:
+			print("CARDS20_SHAPE_PASS ", shape, " width=", expected_width)
 		await _save(capture_name, path)
 		offer.emit_signal("inspect_requested")
 		await create_timer(0.4).timeout
