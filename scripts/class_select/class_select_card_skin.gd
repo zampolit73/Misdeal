@@ -56,8 +56,8 @@ static func prepare(button: Button) -> void:
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_label(button.get_node("ClassTitle"), Rect2(14, 190, 254, 32), 27, BONE)
 	_label(button.get_node("Role"), Rect2(16, 223, 250, 22), 17, BONE)
-	_label(button.get_node("Description"), Rect2(20, 255, 242, 43), 17, BONE)
-	_label(button.get_node("Stats"), Rect2(20, 257, 242, 40), 19, BONE)
+	_label(button.get_node("Description"), Rect2(20, 250, 242, 22), 16, BONE)
+	_label(button.get_node("Stats"), Rect2(20, 275, 242, 23), 17, MUTED)
 
 	var rim := Panel.new()
 	rim.name = "SelectionRim"

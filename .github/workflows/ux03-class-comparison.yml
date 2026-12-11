@@ -1,0 +1,40 @@
+name: UX03 class comparison
+on:
+  push:
+    branches: [qa/ux03-class-comparison]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  class-select:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Native class comparison and confirmation
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          if ! command -v xvfb-run >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri
+          fi
+          mkdir -p evidence/frames
+          export XDG_DATA_HOME=$(mktemp -d)
+          git rev-parse HEAD > evidence/revision.txt
+          timeout 300s "$godot" --headless --path . --editor --import --quit > evidence/import.log 2>&1
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|Shader Error' evidence/import.log
+          timeout 60s "$godot" --headless --path . --script res://scripts/dev/d279_class_select_smoke.gd 2>&1 | tee evidence/smoke.log
+          grep -Fq D282_CLASS_SELECT_PASS evidence/smoke.log
+          export XDG_DATA_HOME=$(mktemp -d)
+          timeout 90s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$godot" --path . --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 --script res://scripts/dev/d415_capture_class_select.gd -- "$PWD/evidence/frames" 2>&1 | tee evidence/capture.log
+          grep -Fq D415_CLASS_SELECT_CAPTURE_PASS evidence/capture.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|UX03_FAIL|D279_CLASS_SELECT_FAIL' evidence/{smoke,capture}.log
+          (cd evidence && find . -type f ! -name manifest.sha256 -print0 | sort -z | xargs -0 sha256sum > manifest.sha256)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ux03-class-comparison
+          path: evidence/
+          retention-days: 30
