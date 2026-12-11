@@ -32,8 +32,10 @@ func _prepare_isolated_profile() -> void:
 	fixture_path = "user://qa_menu_v3_%s_%s.json" % [str(OS.get_process_id()), str(Time.get_ticks_usec())]
 	SAVE.shared.path = fixture_path
 	RunState.reset_run()
-	RunState.choose_protagonist("ranger")
+	# Choosing a protagonist writes a checkpoint automatically. Only the
+	# valid fixture may do so; empty must have no file at all.
 	if preview_mode == "valid":
+		RunState.choose_protagonist("ranger")
 		RunState.get_offer_cards()
 		fixture_ready = SAVE.shared.write_slot(RunState)
 	elif preview_mode == "corrupt":
@@ -43,7 +45,7 @@ func _prepare_isolated_profile() -> void:
 			file.close()
 			fixture_ready = true
 	else:
-		fixture_ready = true
+		fixture_ready = not FileAccess.file_exists(fixture_path)
 
 func _apply_table_layout() -> void:
 	# Keep the current approved background and logo until the clean A plate
