@@ -103,22 +103,37 @@ static func grade(art: TextureRect) -> void:
     art.material = null
     art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 
+# Branch-only physical card studies, using identical canonical art/copy.
+static func table_study_size() -> Vector2:
+    match OS.get_environment("MISDEAL_CARD_SHAPE_STUDY"):
+        "A": return Vector2(225, 338)
+        "B": return Vector2(211, 338)
+        "C": return Vector2(254, 338)
+    return TABLE_SIZE
+
 static func apply_table(button: Button) -> bool:
     if button.has_node("DS3CardFrame"):
         return true
-    button.custom_minimum_size = TABLE_SIZE
-    button.size = TABLE_SIZE
+    var extent := table_study_size()
+    var study := OS.get_environment("MISDEAL_CARD_SHAPE_STUDY")
+    var experimental := extent != TABLE_SIZE
+    button.custom_minimum_size = extent
+    button.size = extent
     button.clip_contents = false
     _empty_button(button)
-    var substrate := _new_face_stone(button, "DS3CardStone", TABLE_SIZE)
+    var substrate := _new_face_stone(button, "DS3CardStone", extent)
     button.move_child(substrate, 0)
-    var window := UNIFIED.art_rect(TABLE_SIZE, 0.53)
+    var window := UNIFIED.art_rect(extent, 0.53)
+    if experimental:
+        var art_width := extent.x - 26.0
+        var art_height := art_width * 274.0 / 448.0
+        window = Rect2(13.0, 40.0, art_width, art_height)
     var well := _new_art_well(button, "DS3ArtWell", window.position, window.size)
-    var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, TABLE_SIZE), 0.53, "DS3CardFrame")
+    var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, extent), 0.53, "DS3CardFrame")
     button.move_child(substrate, 0)
     button.move_child(well, 2)
     var art := button.get_node("Art") as TextureRect
-    UNIFIED.fit_art(art, window)
+    UNIFIED.fit_art(art, window, not experimental)
     button.move_child(art, 3)
     var title := button.get_node("Title") as Label
     UNIFIED.style_label(title, Rect2(13, 181, 246, 38), 18, UNIFIED.GOLD, true)
@@ -135,6 +150,21 @@ static func apply_table(button: Button) -> bool:
     var mark := button.get_node("Mark") as Label
     UNIFIED.style_label(mark, Rect2(12, 37, 248, 23), 11, Color("#ffd0a1"), true)
     var roman := UNIFIED.label(button, "DS3Roman", "", Rect2(25, 7, 40, 27), 13, UNIFIED.GOLD)
+    if experimental:
+        var title_y := window.end.y + 5.0
+        var body_y := title_y + 40.0
+        UNIFIED.style_label(title, Rect2(13, title_y, extent.x - 26, 40), 18, UNIFIED.GOLD, true)
+        UNIFIED.style_label(category, Rect2(43, 7, extent.x - 86, 27), 14, UNIFIED.GOLD, true, false)
+        UNIFIED.style_label(roman, Rect2(13, 7, 29, 27), 13, UNIFIED.GOLD)
+        UNIFIED.style_label(body, Rect2(15, body_y, extent.x - 30, 285.0 - body_y), 15, UNIFIED.COPY)
+        UNIFIED.place(action, Rect2(17, 290, extent.x - 34, 33))
+        UNIFIED.style_label(hint, Rect2(17, 290, extent.x - 34, 33), 16, UNIFIED.GOLD, true, false)
+        UNIFIED.style_label(mark, Rect2(12, 37, extent.x - 24, 23), 11, Color("#ffd0a1"), true)
+        # B tests a printed action rather than a glued-on plate; C reduces the plate.
+        if study == "B":
+            action.self_modulate.a = 0.0
+        elif study == "C":
+            action.self_modulate.a = 0.55
     UNIFIED.bind_action(button, frame, action)
     return true
 

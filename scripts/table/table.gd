@@ -672,6 +672,8 @@ func _layout_offer_cards(offer_count: int) -> void:
 				rest_position = RIGHT_CARD_POSITION
 				rest_rotation = RIGHT_CARD_ROTATION
 
+		# Preserve the original slot centers with narrower study cards.
+		rest_position.x += (TABLE_OFFER_SKIN.CARD_SIZE.x - button.size.x) * 0.5
 		card_rest_positions[button.name] = rest_position
 		card_rest_rotations[button.name] = rest_rotation
 		if not deal_in_progress:

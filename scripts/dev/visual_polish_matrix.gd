@@ -266,6 +266,24 @@ func _fixture(kind: String) -> void:
 			push_error("CARDS11_FAIL: authored preview not shown intact " + expected_id)
 			quit(1)
 			return
+		var shape := OS.get_environment("MISDEAL_CARD_SHAPE_STUDY")
+		var expected_width: float = {"A": 225.0, "B": 211.0, "C": 254.0}.get(shape, 272.0)
+		for card_button: Button in [offer, scene.get_node("Cards/GraveyardCard")]:
+			var copy := card_button.get_node("Description") as Label
+			var heading := card_button.get_node("Title") as Label
+			var image := card_button.get_node("Art") as TextureRect
+			var hint := card_button.get_node("Hint") as Label
+			var font := copy.get_theme_font("font")
+			var point := copy.get_theme_font_size("font_size")
+			if card_button.size != Vector2(expected_width, 338) or font.get_multiline_string_size(copy.text, HORIZONTAL_ALIGNMENT_CENTER, copy.size.x, point).y > copy.size.y + 1.0 or heading.get_rect().intersects(copy.get_rect()) or copy.get_rect().intersects(hint.get_rect()):
+				push_error("CARDS20_FAIL: geometry or copy fit " + shape + " " + str(card_button.name))
+				quit(1)
+				return
+			if shape in ["A", "B", "C"] and (image.stretch_mode != TextureRect.STRETCH_KEEP_ASPECT_CENTERED or absf(image.size.aspect() - 448.0 / 274.0) > 0.01):
+				push_error("CARDS20_FAIL: art aspect " + shape)
+				quit(1)
+				return
+		print("CARDS20_SHAPE_PASS ", shape, " width=", expected_width)
 		await _save(capture_name, path)
 		offer.emit_signal("inspect_requested")
 		await create_timer(0.4).timeout
