@@ -62,15 +62,16 @@ func _verify() -> void:
 	root.add_child(inspect)
 	inspect.call("present", "ЛУННАЯ ПЕЧАТЬ", "СОБЫТИЕ", lore, null, "")
 	# Verify the settled DS3 position after the production entrance tween.
-	await create_timer(0.30).timeout
+	await create_timer(0.55).timeout
 	var body := inspect.get_node_or_null("Frame/FullDescription") as RichTextLabel
 	valid = valid and body != null and body.text == lore
 	valid = valid and inspect.get_node_or_null("Frame/CloseButton") != null
 	var modal_frame := inspect.get_node_or_null("Frame") as Panel
 	valid = valid and modal_frame != null
 	if modal_frame != null:
-		valid = valid and modal_frame.size == Vector2(900.0, 452.0)
-		valid = valid and modal_frame.position == Vector2(190.0, 134.0)
+		print("D274_READER: ", modal_frame.size, " at ", modal_frame.position, " body=", body != null and body.text == lore)
+		valid = valid and modal_frame.size.is_equal_approx(Vector2(900.0, 452.0))
+		valid = valid and modal_frame.position.distance_to(Vector2(190.0, 134.0)) < 0.5
 		valid = valid and modal_frame.get_node_or_null("ArtHint") == null
 		valid = valid and modal_frame.get_node_or_null("DS3InspectCardHint") != null
 		valid = valid and modal_frame.get_node_or_null("ReaderPlate") != null

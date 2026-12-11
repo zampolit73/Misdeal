@@ -157,18 +157,18 @@ static func apply_table(button: Button, legacy_gallery: bool = false) -> bool:
     UNIFIED.style_label(mark, Rect2(12, 37, 248, 23), 11, Color("#ffd0a1"), true)
     var roman := UNIFIED.label(button, "DS3Roman", "", Rect2(25, 7, 40, 27), 13, UNIFIED.GOLD)
     if experimental:
-        UNIFIED.style_label(title, Rect2(14, 188, 183, 45), 18, PRINTED.INK, true)
+        UNIFIED.style_label(title, Rect2(13, 194, 185, 48), 18, PRINTED.INK, true)
         UNIFIED.style_label(category, Rect2(43, 6, extent.x - 86, 26), 13, PRINTED.INK, true, false)
         UNIFIED.style_label(roman, Rect2(13, 6, 29, 26), 13, PRINTED.INK)
         var type_mark := _new_art(button, "TarotTypeMark", null, Vector2(20, 20))
         type_mark.position = Vector2(extent.x - 35, 9)
         type_mark.hide()
-        UNIFIED.style_label(body, Rect2(14, 236, 183, 65), 15, PRINTED.BODY_INK)
+        UNIFIED.style_label(body, Rect2(15, 245, 181, 58), 15, PRINTED.BODY_INK)
         UNIFIED.place(action, Rect2(17, 302, extent.x - 34, 28))
         UNIFIED.style_label(hint, Rect2(17, 302, extent.x - 34, 28), 14, PRINTED.INK, true, false)
         UNIFIED.style_label(mark, Rect2(12, 37, extent.x - 24, 23), 11, Color("#ffd0a1"), true)
         var seal := _new_art(button, "PrintedFooterSeal", PRINTED.seal(), Vector2(132, 19))
-        seal.position = Vector2(39.5, 306)
+        seal.position = Vector2(39.5, 310)
         action.self_modulate.a = 0.0
     UNIFIED.bind_action(button, frame, action)
     return true
