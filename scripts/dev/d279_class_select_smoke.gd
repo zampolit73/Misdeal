@@ -58,17 +58,22 @@ func _verify() -> void:
 		valid = valid and Rect2(Vector2.ZERO, b.custom_minimum_size).encloses(portrait.get_rect())
 		valid = valid and stats.text.contains(str(roundi(float(unit.get("max_hp")))))
 		valid = valid and stats.text.contains(str(roundi(float(unit.get("damage")))))
-		valid = valid and not stats.visible
+		valid = valid and stats.visible and stats.text.begins_with("База:")
+		var desc := b.get_node("Description") as Label
+		valid = valid and desc.text == ["Большой запас здоровья", "Частые дальние атаки", "Урон по площади"][i]
+		valid = valid and not desc.get_rect().intersects(stats.get_rect())
+		valid = valid and Rect2(Vector2.ZERO, b.custom_minimum_size).encloses(stats.get_rect())
+		valid = valid and stats.get_theme_font("font").get_string_size(stats.text, HORIZONTAL_ALIGNMENT_LEFT, -1, stats.get_theme_font_size("font_size")).x <= stats.size.x
 		valid = valid and (b.get_node("Description") as Label).visible
 
 	buttons[0].mouse_entered.emit()
 	valid = valid and (buttons[0].get_node("SelectionRim") as Panel).visible
 	valid = valid and (buttons[0].get_node("Stats") as Label).visible
-	valid = valid and not (buttons[0].get_node("Description") as Label).visible
+	valid = valid and (buttons[0].get_node("Description") as Label).visible
 	valid = valid and confirm.disabled and not bool(game_state.call("has_chosen_protagonist"))
 	buttons[0].mouse_exited.emit()
 	valid = valid and not (buttons[0].get_node("SelectionRim") as Panel).visible
-	valid = valid and not (buttons[0].get_node("Stats") as Label).visible
+	valid = valid and (buttons[0].get_node("Stats") as Label).visible
 	buttons[1].pressed.emit()
 	valid = valid and (buttons[1].get_node("SelectionRim") as Panel).visible
 	valid = valid and selection.get("selected_role") == "ranger"

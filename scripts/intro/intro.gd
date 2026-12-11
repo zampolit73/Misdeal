@@ -26,7 +26,8 @@ const WIZARD_BONE := Color("edceaa")
 @onready var dialogue_panel: Panel = $Dialogue
 @onready var lines: VBoxContainer = $Dialogue/Lines
 @onready var skip_button: Button = $SkipButton
-@onready var hint_label: Label = $Hint
+@onready var back_button: Button = $BackButton
+@onready var next_button: Button = $NextButton
 @onready var fade: ColorRect = $Fade
 
 var frame_index := 0
@@ -35,7 +36,6 @@ var transitioning := false
 
 func _ready() -> void:
 	dialogue_panel.add_theme_stylebox_override("panel", _plate(Color("131012d6"), Color("775b4699"), 12))
-	hint_label.add_theme_font_override("font", TYPE.heading_font())
 	skip_button.add_theme_font_override("font", TYPE.heading_font())
 	skip_button.add_theme_color_override("font_color", BONE)
 	skip_button.add_theme_color_override("font_hover_color", WIZARD_BONE)
@@ -49,8 +49,19 @@ func _ready() -> void:
 	focus.draw_center = false
 	focus.set_expand_margin_all(2)
 	skip_button.add_theme_stylebox_override("focus", focus)
+	for button: Button in [back_button, next_button]:
+		button.add_theme_font_override("font", TYPE.heading_font())
+		for state: String in ["normal", "hover", "pressed", "disabled", "focus"]:
+			button.add_theme_stylebox_override(state, skip_button.get_theme_stylebox(state))
+		for state: String in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color"]:
+			button.add_theme_color_override(state, skip_button.get_theme_color(state))
+	back_button.tooltip_text = "Предыдущий кадр · ← / Backspace"
+	skip_button.tooltip_text = "Перейти к выбору героя · Esc"
+	back_button.pressed.connect(_back)
+	next_button.pressed.connect(_advance)
 	skip_button.pressed.connect(_on_skip_pressed)
 	_show_frame(0)
+	next_button.grab_focus()
 
 	transitioning = true
 	fade.modulate.a = 1.0
@@ -69,14 +80,25 @@ func _unhandled_input(event: InputEvent) -> void:
 func _input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
-	var advance_key: bool = event.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]
-	if not advance_key and event.keycode != KEY_ESCAPE:
+	var activate_key: bool = event.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]
+	var back_key: bool = event.keycode in [KEY_LEFT, KEY_BACKSPACE]
+	if not activate_key and not back_key and event.keycode not in [KEY_RIGHT, KEY_ESCAPE]:
 		return
 	get_viewport().set_input_as_handled()
-	if event.keycode == KEY_ESCAPE or skip_button.has_focus():
+	if transitioning:
+		return
+	if event.keycode == KEY_ESCAPE or (activate_key and skip_button.has_focus()):
 		_finish_intro()
+	elif back_key or (activate_key and back_button.has_focus()):
+		_back()
 	else:
 		_advance()
+
+
+func _back() -> void:
+	if transitioning or frame_index == 0:
+		return
+	_transition_to_frame(frame_index - 1)
 
 
 func _advance() -> void:
@@ -124,8 +146,15 @@ func _show_frame(index: int) -> void:
 		lines.add_child(line)
 
 	var final_frame := index == FRAMES.size() - 1
-	hint_label.text = "КЛИК / ENTER — НАЧАТЬ РАЗДАЧУ" if final_frame else "КЛИК / ПРОБЕЛ — ДАЛЕЕ"
-	hint_label.position.y = 73.0 if index == 3 else 678.0
+	var progress := "%d/%d" % [index + 1, FRAMES.size()]
+	next_button.text = ("%s · Выбрать героя" if final_frame else "%s · Далее") % progress
+	next_button.tooltip_text = "Выбрать героя · → / Enter / Пробел" if final_frame else "Следующий кадр · → / Enter / Пробел"
+	back_button.position.y = 73.0 if index == 3 else 674.0
+	next_button.position.y = back_button.position.y
+	var back_had_focus := back_button.has_focus()
+	back_button.disabled = index == 0
+	if back_button.disabled and back_had_focus:
+		next_button.grab_focus()
 
 
 func _plate(fill: Color, edge: Color, padding: int) -> StyleBoxFlat:
@@ -150,6 +179,8 @@ func _finish_intro() -> void:
 		return
 	transitioning = true
 	skip_button.disabled = true
+	back_button.disabled = true
+	next_button.disabled = true
 
 	var tween := create_tween()
 	tween.tween_property(fade, "modulate:a", 1.0, 0.18)

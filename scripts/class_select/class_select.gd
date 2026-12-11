@@ -6,6 +6,11 @@ const CHARTER := preload("res://scripts/core/run_charter.gd")
 const ARCHIVE := preload("res://scripts/core/wizard_archive.gd")
 const UI := preload("res://scripts/ui/misdeal_ui_kit.gd")
 const HERO_ROLES: Array[String] = ["knight", "ranger", "mage"]
+const CLASS_SUMMARY := {
+	"knight": "Большой запас здоровья",
+	"ranger": "Частые дальние атаки",
+	"mage": "Урон по площади",
+}
 const WIZARD_DEFAULT := "— Начнём с простого. Выбери ту версию себя, которой ещё доверяешь."
 const WIZARD_REACTIONS := {
 	"knight": "— Этот всё ещё верит, что сталь решает больше, чем страх.",
@@ -59,12 +64,14 @@ func _ready() -> void:
 		CARD_SKIN.prepare(button)
 		var unit: Resource = load(RunState.HERO_UNIT_PATHS[role]) as Resource
 		if unit != null:
-			(button.get_node("Stats") as Label).text = "%d HP    •    %d УРОН" % [
+			(button.get_node("Stats") as Label).text = "База: %d HP · %d урона" % [
 				roundi(float(unit.get("max_hp"))),
 				roundi(float(unit.get("damage")))
 			]
 		else:
 			push_error("ClassSelect missing hero data for " + role)
+		(button.get_node("Description") as Label).text = CLASS_SUMMARY[role]
+		button.tooltip_text = "Базовые характеристики без эффектов отряда, стиля и реликвий."
 		button.pressed.connect(_select_role.bind(role))
 		button.mouse_entered.connect(_on_card_hover.bind(role, true))
 		button.mouse_exited.connect(_on_card_hover.bind(role, false))
@@ -177,9 +184,9 @@ func _refresh_cards() -> void:
 		var preview := role == hovered_role
 		var stats := button.get_node("Stats") as Label
 		var desc := button.get_node("Description") as Label
-		var show_stats := active or preview
-		stats.visible = show_stats
-		desc.visible = not show_stats
+		# Keep all three classes comparable before and after selection.
+		stats.visible = true
+		desc.visible = true
 		CARD_SKIN.set_state(button, active, preview)
 		CARD_SKIN.UNIFIED.set_rest_z_index(button, 15 if active else 0)
 

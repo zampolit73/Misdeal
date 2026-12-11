@@ -18,6 +18,14 @@ func _capture() -> void:
 	root.add_child(screen)
 	current_scene = screen
 	await create_timer(0.6).timeout
+	for role in ["knight", "ranger", "mage"]:
+		var card := screen.get_node("Frame/Cards/" + role.capitalize()) as Button
+		var stats := card.get_node("Stats") as Label
+		var summary := card.get_node("Description") as Label
+		if not stats.visible or not summary.visible or stats.get_rect().intersects(summary.get_rect()) or stats.get_visible_line_count() != stats.get_line_count() or summary.get_visible_line_count() != summary.get_line_count():
+			push_error("UX03_FAIL: comparison text not visible or overlapping: " + role)
+			quit(1)
+			return
 	await _save(args[0], "initial")
 	for role in ["knight", "ranger", "mage"]:
 		var button := screen.get_node("Frame/Cards/" + role.capitalize()) as Button
