@@ -1,0 +1,123 @@
+name: Cards 1.4 original regression gates
+on:
+  push:
+    branches: [qa/cards14-blood-ledger-approved]
+permissions:
+  contents: read
+jobs:
+  gut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/misdeal-smart-qa"
+          timeout 300s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/misdeal-smart-qa/import.log"
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/misdeal-smart-qa/import.log"
+      - name: GUT 9.7.1 real GDScript unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f addons/gut/plugin.cfg
+          mkdir -p "$RUNNER_TEMP/misdeal-smart-qa"
+          # Compare 22 complete fights across Living Arenas and D420 art variants.
+          timeout 240s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
+            --headless --path . -s res://addons/gut/gut_cmdln.gd \
+            -gdir=res://tests/unit -gconfig= -gexit -glog=1 \
+            2>&1 | tee "$RUNNER_TEMP/misdeal-smart-qa/gut-unit.log"
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          raw = (Path(os.environ["RUNNER_TEMP"]) / "misdeal-smart-qa/gut-unit.log").read_text(errors="replace")
+          text = re.sub(r"\x1b\[[0-9;]*m", "", raw)
+          # GUT can report "All tests passed" while silently ignoring a
+          # newly added test file with a GDScript parse error. Treat failed
+          # test collection as a hard CI failure, not a reduced test count.
+          collection_failure = re.search(
+              r'SCRIPT ERROR: Parse Error|ERROR: Failed to load script "res://tests/|'
+              r'Ignoring script res://tests/unit/test_[^ ]+ because it does not extend GutTest',
+              text,
+          )
+          assert collection_failure is None, f"GUT failed to collect a test: {collection_failure.group(0) if collection_failure else ''}"
+          runs = re.search(r"(?m)^Tests\s+(\d+)\s*$", text)
+          passes = re.search(r"(?m)^Passing Tests\s+(\d+)\s*$", text)
+          assert runs and passes, "GUT test summary missing: likely failed to discover tests"
+          count = int(runs.group(1))
+          assert count >= 13 and int(passes.group(1)) == count, (
+              f"expected at least 13 GUT cases, saw {count} / {passes.group(1)} passed"
+          )
+          assert "All tests passed!" in text, "GUT reported an incomplete run"
+          print(f"GUT_VERIFIED_PASS: {count}/{count} real tests")
+          PY
+          echo '✅ GUT 9.7.1: at least 13 real BattleUnit/RunState tests executed and passed.' >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cards14-gut
+          path: ${{ runner.temp }}/misdeal-smart-qa/
+  trial:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [headless, native]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      MODE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Install virtual display
+        if: matrix.mode == 'native'
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - name: Import
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/armory-registered"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Exercise registered battle via real F6 and restart checkpoints
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/armory-registered"
+          home=$(mktemp -d /tmp/misdeal-armory49-XXXXXX)
+          run_phase() {
+            local phase=$1 slot=$2 variant=$3
+            local log="$dest/$phase-$slot.log"
+            if [[ "$MODE" == headless ]]; then
+              XDG_DATA_HOME="$home" timeout 180s "$GODOT" --headless --path . --fixed-fps 60 --script res://scripts/dev/armory_manual_trial_smoke.gd -- "$phase" "$slot" "$variant" 2>&1 | tee "$log"
+            else
+              mkdir -p "$dest/screenshots/$slot"
+              XDG_DATA_HOME="$home" timeout 300s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/armory_manual_trial_smoke.gd -- "$phase" "$slot" "$variant" "$dest/screenshots/$slot" 2>&1 | tee "$log"
+            fi
+            grep -q 'ARMORY_MANUAL_PASS' "$log"
+            if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|ARMORY_MANUAL_FAIL|ARMORY_ORIGINAL_ART_FAIL|ARMORY_REGISTERED_FAIL|Shader compilation failed' "$log"; then exit 1; fi
+          }
+          run_phase registered_offer 3 0
+          run_phase registered_resume_offer 3 0
+          run_phase registered_win_reward 3 0
+          run_phase registered_resume_reward 3 0
+          run_phase registered_resume_table 3 0
+          home=$(mktemp -d /tmp/misdeal-armory49-XXXXXX)
+          run_phase registered_win 3 1
+          home=$(mktemp -d /tmp/misdeal-armory49-XXXXXX)
+          run_phase registered_loss 3 3
+          run_phase registered_resume_loss 3 3
+          run_phase registered_resume_retry 3 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: armory-registered-${{ matrix.mode }}
+          path: ${{ runner.temp }}/armory-registered/
+          if-no-files-found: error
+          retention-days: 14
