@@ -1,0 +1,50 @@
+name: Cards 1.2 native copy comparison
+on:
+  push:
+    branches: [qa/cards11-copy]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install Godot and display
+        run: |
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - name: Native comparison in production Table and reader
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/cards11-data"
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/cards11-config"
+          mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" evidence
+          GODOT=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee evidence/import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+          cards=(resources/cards/cursed_armory.tres resources/cards/blood_ledger.tres resources/cards/death_wager.tres)
+          for variant in baseline candidate; do
+            if [ "$variant" = baseline ]; then
+              for card in "${cards[@]}"; do git show 152c2cc4e7548e78f4fb7142a1b78f1ecec4fef3:"$card" > "$card"; done
+            else
+              git restore -- "${cards[@]}"
+            fi
+            mkdir -p "$PWD/evidence/$variant"
+            timeout 120s xvfb-run -a -s '-screen 0 1400x820x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/visual_polish_matrix.gd -- "$PWD/evidence/$variant" "$GITHUB_SHA-$variant" cards11_armory,cards11_ledger,cards11_wager 2>&1 | tee "evidence/$variant.log"
+            grep -Fq 'VISUAL_MATRIX_PASS: 6 ' "evidence/$variant.log"
+            test "$(grep -c CARDS11_READER_PASS "evidence/$variant.log")" -eq 3
+            ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|CARDS11_FAIL' "evidence/$variant.log"
+          done
+          git diff --exit-code -- "${cards[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cards11-native-comparison
+          path: evidence/
+          retention-days: 30
