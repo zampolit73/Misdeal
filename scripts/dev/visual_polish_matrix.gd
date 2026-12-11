@@ -30,7 +30,7 @@ func _run() -> void:
 	if args.size() == 3:
 		kinds.append_array(["table_hover_tilt", "table_press", "class_knight_lift",
 			"event_blood_ledger_lift", "reward_major_upgrade_lift", "reward_elite_artifact_lift",
-			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager"])
+			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss"])
 	for kind in kinds:
 		if args.size() == 3 and kind not in args[2].split(","):
 			continue
@@ -156,10 +156,14 @@ func _fixture(kind: String) -> void:
 		state.call("select_encounter", "res://resources/encounters/%s.tres" % encounter)
 		state.set("sacrifice_order_ready", kind == "battle_orders4" or kind == "battle_orders5")
 		state.set("defiance_order_ready", kind == "battle_orders5")
-	var card_review_ids := {"cards11_armory": "cursed_armory", "cards11_ledger": "blood_ledger", "cards11_wager": "death_wager"}
+	var card_review_ids := {"cards11_armory": "cursed_armory", "cards11_ledger": "blood_ledger", "cards11_wager": "death_wager", "cards11_boss": "bone_warden"}
 	if card_review_ids.has(kind):
 		# Isolated presentation fixture, not a natural deal or progression test.
 		var review_offers: Array[String] = [String(card_review_ids[kind]), "lost_purse"]
+		if kind == "cards11_boss":
+			state.set("cards_resolved", 12)
+			state.set("resolved_card_ids", COMPLETED.duplicate())
+			review_offers.assign(["bone_warden"])
 		state.set("current_offer_ids", review_offers)
 	if kind.begins_with("table_"):
 		var offers: Array[String] = ["lost_purse", "whispering_well"]
@@ -233,6 +237,12 @@ func _fixture(kind: String) -> void:
 			if id.begins_with(role): ids.append(id)
 		scene.call("_setup_upgrade_buttons", ids)
 	await create_timer(0.35).timeout
+	if kind in ["table_hover_tilt", "table_press"] and OS.get_environment("MISDEAL_CARD_STOCK_STUDY") == "tarot":
+		var subject := scene.get_node("Cards/GraveyardCard" if kind == "table_hover_tilt" else "Cards/BonePatrolCard") as Button
+		var controller := subject.get_node("TableCardLift")
+		if int(controller.get("mode")) != (1 if kind == "table_hover_tilt" else -1):
+			cards20_failures.append("tarot material did not preserve " + kind)
+			push_error("CARDS20_FAIL: tarot material lift/press")
 	if preview_lift:
 		var found: Array[Node] = []
 		_find_lifts(scene, found)
@@ -287,6 +297,11 @@ func _fixture(kind: String) -> void:
 			var point := copy.get_theme_font_size("font_size")
 			var copy_height := font.get_multiline_string_size(copy.text, HORIZONTAL_ALIGNMENT_CENTER, copy.size.x, point).y
 			var issues: Array[String] = []
+			if OS.get_environment("MISDEAL_CARD_STOCK_STUDY") == "tarot":
+				var frame := card_button.get_node("DS3CardFrame") as TextureRect
+				var ply := frame.get_node("PaperCut/EndGrain") as TextureRect
+				if frame.texture.get_size() != Vector2(422,676) or ply.texture.get_size() != frame.texture.get_size() or frame.texture.get_image().get_pixel(0,0).a >= 0.01:
+					issues.append("tarot material")
 			if card_button.size.distance_to(Vector2(expected_width, 338)) > 0.5:
 				issues.append("card size")
 			if copy_height > copy.size.y + 1.0 or copy.get_visible_line_count() < copy.get_line_count():

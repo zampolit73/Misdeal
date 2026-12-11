@@ -1,0 +1,55 @@
+extends RefCounted
+## Original deterministic paper stock for the B material study. No card art.
+const EXTENT := Vector2i(422, 676)
+static var _textures: Dictionary = {}
+
+static func _distance(p: Vector2, inset: float, radius: float) -> float:
+	var half := Vector2(EXTENT) * 0.5 - Vector2.ONE * inset
+	var q := p.abs() - half + Vector2.ONE * radius
+	return q.max(Vector2.ZERO).length() + minf(maxf(q.x, q.y), 0.0) - radius
+
+static func textures() -> Dictionary:
+	if not _textures.is_empty():
+		return _textures
+	var w := EXTENT.x
+	var h := EXTENT.y
+	var face := PackedByteArray()
+	var cut := PackedByteArray()
+	var light := PackedByteArray()
+	face.resize(w * h * 4)
+	cut.resize(face.size())
+	light.resize(face.size())
+	var center := Vector2(w, h) * 0.5
+	for y in range(h):
+		for x in range(w):
+			var p := Vector2(x + 0.5, y + 0.5) - center
+			var edge := _distance(p, 1.0, 15.0)
+			var alpha := clampf(0.5 - edge, 0.0, 1.0)
+			var index := (y * w + x) * 4
+			var grain := float((x * 31337 + y * 6971 + x * y * 17) & 255) / 255.0 - 0.5
+			var shade := 1.0 - 0.12 * clampf(p.length() / center.length(), 0.0, 1.0)
+			var paper := Color(0.105, 0.087, 0.071) * shade + Color(grain * 0.016, grain * 0.014, grain * 0.011)
+			var rim := 1.0 - smoothstep(0.7, 1.8, absf(_distance(p, 10.0, 10.0)))
+			var bronze := Color(0.48, 0.355, 0.226) * (0.92 + grain * 0.12)
+			var worn := (1.0 - smoothstep(0.0, 4.5, absf(edge))) * 0.38
+			paper = paper.lerp(Color(0.23, 0.155, 0.095), worn)
+			paper = paper.lerp(bronze, rim)
+			face[index] = roundi(clampf(paper.r, 0.0, 1.0) * 255.0)
+			face[index + 1] = roundi(clampf(paper.g, 0.0, 1.0) * 255.0)
+			face[index + 2] = roundi(clampf(paper.b, 0.0, 1.0) * 255.0)
+			face[index + 3] = roundi(alpha * 255.0)
+			cut[index] = 255
+			cut[index + 1] = 255
+			cut[index + 2] = 255
+			cut[index + 3] = face[index + 3]
+			var edge_light := alpha * (1.0 - smoothstep(0.0, 2.5, absf(edge))) * clampf(0.65 - (p.x / w + p.y / h), 0.0, 1.0)
+			light[index] = 255
+			light[index + 1] = 255
+			light[index + 2] = 255
+			light[index + 3] = roundi(edge_light * 255.0)
+	_textures = {
+		"face": ImageTexture.create_from_image(Image.create_from_data(w, h, false, Image.FORMAT_RGBA8, face)),
+		"cut": ImageTexture.create_from_image(Image.create_from_data(w, h, false, Image.FORMAT_RGBA8, cut)),
+		"light": ImageTexture.create_from_image(Image.create_from_data(w, h, false, Image.FORMAT_RGBA8, light))
+	}
+	return _textures

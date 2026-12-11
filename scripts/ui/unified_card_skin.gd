@@ -45,13 +45,14 @@ static func place(node: Control, area: Rect2) -> void:
 	node.size = area.size
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-static func mount(host: Control, area: Rect2, split: float = SPLIT, node_name := "UnifiedCardFrame", mask_baked := false) -> TextureRect:
+static func mount(host: Control, area: Rect2, split: float = SPLIT, node_name := "UnifiedCardFrame", mask_baked := false, stock_textures: Dictionary = {}) -> TextureRect:
 	var frame := TextureRect.new()
 	frame.name = node_name
 	frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	frame.stretch_mode = TextureRect.STRETCH_SCALE
 	frame.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	frame.texture = face(split)
+	frame.texture = stock_textures.get("face", face(split)) as Texture2D
+	frame.set_meta("open_face", frame.texture)
 	host.add_child(frame)
 	place(frame, area)
 	host.move_child(frame, 0)
@@ -72,7 +73,7 @@ static func mount(host: Control, area: Rect2, split: float = SPLIT, node_name :=
 	for spec in [["EndGrain", Color("30221a")], ["PaperCore", Color("8b6844")], ["FaceSeam", Color("493428")]]:
 		var ply := TextureRect.new()
 		ply.name = spec[0]
-		ply.texture = _paper_cut_mask()
+		ply.texture = stock_textures.get("cut", _paper_cut_mask()) as Texture2D
 		ply.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		ply.stretch_mode = TextureRect.STRETCH_SCALE
 		ply.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -84,7 +85,7 @@ static func mount(host: Control, area: Rect2, split: float = SPLIT, node_name :=
 	# focus rectangle. The printed bronze border itself is not redrawn.
 	var highlight := TextureRect.new()
 	highlight.name = "PaperFocus"
-	highlight.texture = _paper_edge_light()
+	highlight.texture = stock_textures.get("light", _paper_edge_light()) as Texture2D
 	highlight.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	highlight.stretch_mode = TextureRect.STRETCH_SCALE
 	highlight.self_modulate = Color("edc69aa8")
@@ -154,6 +155,9 @@ static func _apply_cut_depth(frame: TextureRect, elevation: float) -> void:
 	(cut.get_node("EndGrain") as Control).position = offset
 	(cut.get_node("PaperCore") as Control).position = offset * 0.74
 	(cut.get_node("FaceSeam") as Control).position = offset * 0.42
+
+static func is_open_face(frame: TextureRect) -> bool:
+	return frame.texture == frame.get_meta("open_face", FRAME)
 
 # Hidden and sealed cards retain their former surfaces and stock.
 static func set_face_texture(frame: TextureRect, texture: Texture2D) -> void:
@@ -293,7 +297,7 @@ static func shade_frame(frame: TextureRect, brightness: float, raised: bool = fa
 	frame.modulate = Color(value, value, value)
 	var edge := frame.get_node_or_null("PaperFocus") as CanvasItem
 	if edge != null:
-		edge.visible = brightness > 1.01 and frame.texture == FRAME
+		edge.visible = brightness > 1.01 and is_open_face(frame)
 	# When the card has a physical pose controller, that alone drives its
 	# shadow. A focus/selection ink refresh must not cancel a held pose.
 	if not frame.get_parent().has_meta("physical_layers") and not frame.get_parent().has_meta("table_card_lift"):

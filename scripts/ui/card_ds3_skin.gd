@@ -4,6 +4,7 @@ extends RefCounted
 # All source texts, card IDs, effects, rewards, click handlers and art catalogs
 # remain authoritative. Never paste composite card mockups over controls.
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
+const TAROT_STOCK := preload("res://scripts/ui/tarot_card_stock.gd")
 const FRONT := "res://assets/pixel/ui/card_ds3_locked/front_frame.webp"
 const BACK := "res://assets/pixel/ui/card_ds3_locked/card_back.webp"
 const INK := "res://assets/pixel/ui/card_ds3_locked/ink_substrate.webp"
@@ -130,7 +131,10 @@ static func apply_table(button: Button) -> bool:
         var art_height := art_width * 274.0 / 448.0
         window = Rect2((extent.x - art_width) * 0.5, 36.0, art_width, art_height)
     var well := _new_art_well(button, "DS3ArtWell", window.position, window.size)
-    var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, extent), 0.53, "DS3CardFrame")
+    var stock_textures: Dictionary = {}
+    if study == "B" and OS.get_environment("MISDEAL_CARD_STOCK_STUDY") == "tarot":
+        stock_textures = TAROT_STOCK.textures()
+    var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, extent), 0.53, "DS3CardFrame", false, stock_textures)
     button.move_child(substrate, 0)
     button.move_child(well, 2)
     var art := button.get_node("Art") as TextureRect
