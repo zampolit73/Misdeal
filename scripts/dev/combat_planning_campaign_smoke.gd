@@ -82,7 +82,7 @@ func _run() -> void:
 			driver.show_setup()
 			if not verify(hint.text == driver.ui.fallback_message and hint.tooltip_text == driver.ui.fallback_message, "Reset notice retains precedence"): return
 		else:
-			if not verify(driver.ui.board_hint.text.is_empty(), encounter_id + " unexpected encounter advice"): return
+			if not verify(driver.ui.board_hint.text == "Измени приказ или сразу начни бой." and driver.ui.board_hint.tooltip_text.contains("автоматически"), encounter_id + " missing generic preparation guidance"): return
 		if not verify(driver.first_wave_enemies.size() >= 1, encounter_id + " enemy roster empty"): return
 		if not verify(driver.ui.preparation.position.y >= 559.0, encounter_id + " panel outside lower strip"): return
 		count += 1

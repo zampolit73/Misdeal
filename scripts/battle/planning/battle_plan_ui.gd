@@ -8,6 +8,8 @@ const STAGES := ["I", "II", "III"]
 const PRIORITIES := ["Ближайший", "Слабейший", "Самый дальний", "Поддержка"]
 const CONDITIONS := ["По времени", "После нанесения урона", "После получения урона", "После личного убийства", "При здоровье ≤ 50%"]
 const TACTIC_HINTS := ["Быстро сближается с целью.", "Удерживает позицию, с которой начал приказ.", "Обходит врагов; не меняет цель на ближайшего."]
+const DEFAULT_PLAN_HINT := "Измени приказ или сразу начни бой."
+const DEFAULT_PLAN_DETAIL := "Герои выполняют приказы автоматически. Нажми приказ, чтобы изменить тактику и цель. «Классика» — общий приказ для отряда."
 const PREPARATION_WIDTH := 1224.0
 const PREPARATION_BOTTOM := 714.0
 
@@ -135,6 +137,10 @@ func build(owner_pilot: Node) -> void:
 	SKIN.action(field_button, panel_font)
 	field_button.hide()
 	start_button = button(overview, "НАЧАТЬ БОЙ", Vector2(1007, 0), Vector2(202, 33), pilot.start_planned_battle)
+	if pilot.has_method("is_production_mode") and pilot.is_production_mode():
+		hub.tooltip_text = "Классика: общий тактический приказ для отряда вместо индивидуального плана."
+		settings.tooltip_text = "Заменить все приказы одним Натиском для каждого героя."
+		start_button.tooltip_text = "Начать автобой с текущим планом. Герои сами выполнят приказы."
 	SKIN.action(hub, panel_font)
 	SKIN.action(settings, panel_font)
 	SKIN.action(start_button, panel_font, true)
@@ -447,6 +453,9 @@ func refresh_board() -> void:
 	if encounter != null and not pilot.battle.wave_intermission:
 		advice = encounter.planning_hint
 		detail_advice = encounter.planning_hint_detail
+	if advice.is_empty() and detail_advice.is_empty() and pilot.has_method("is_production_mode") and pilot.is_production_mode() and not pilot.battle.wave_intermission:
+		advice = DEFAULT_PLAN_HINT
+		detail_advice = DEFAULT_PLAN_DETAIL
 	board_hint.text = fallback_message if not fallback_message.is_empty() else advice
 	board_hint.tooltip_text = fallback_message if not fallback_message.is_empty() else (detail_advice if not detail_advice.is_empty() else advice)
 	for role in hero_roles:
