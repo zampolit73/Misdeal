@@ -29,11 +29,11 @@ func _run() -> void:
 	if args.size() == 3:
 		kinds.append_array(["table_hover_tilt", "table_press", "class_knight_lift",
 			"event_blood_ledger_lift", "reward_major_upgrade_lift", "reward_elite_artifact_lift",
-			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "camp_merchant_relics"])
+			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager"])
 	for kind in kinds:
 		if args.size() == 3 and kind not in args[2].split(","):
 			continue
-		planned += 1 + (4 if kind == "battle_trio" else (1 if kind == "end_full" else 0))
+		planned += 1 + (4 if kind == "battle_trio" else (1 if kind == "end_full" or kind.begins_with("cards11_") else 0))
 		await _fixture(kind)
 	if manifest.size() != planned:
 		push_error("Visual matrix incomplete: " + str(manifest.size()))
@@ -151,6 +151,11 @@ func _fixture(kind: String) -> void:
 		state.call("select_encounter", "res://resources/encounters/%s.tres" % encounter)
 		state.set("sacrifice_order_ready", kind == "battle_orders4" or kind == "battle_orders5")
 		state.set("defiance_order_ready", kind == "battle_orders5")
+	var card_review_ids := {"cards11_armory": "cursed_armory", "cards11_ledger": "blood_ledger", "cards11_wager": "death_wager"}
+	if card_review_ids.has(kind):
+		# Isolated presentation fixture, not a natural deal or progression test.
+		var review_offers: Array[String] = [String(card_review_ids[kind]), "lost_purse"]
+		state.set("current_offer_ids", review_offers)
 	if kind.begins_with("table_"):
 		var offers: Array[String] = ["lost_purse", "whispering_well"]
 		state.set("current_offer_ids", offers)
@@ -243,7 +248,42 @@ func _fixture(kind: String) -> void:
 			chosen = scene.slot_panels[0].get_node("PhysicalCardLift")
 		chosen.pose(1, Vector2(0.65, 0.35))
 		await create_timer(0.3).timeout
-	await _save(capture_name, path)
+	if card_review_ids.has(kind):
+		var offer := scene.get_node("Cards/BonePatrolCard") as Button
+		var expected_id := String(card_review_ids[kind])
+		for attempt in range(40):
+			if scene.call("can_open_table_modal"):
+				break
+			await create_timer(0.1).timeout
+		var data := state.call("get_card", expected_id) as RunCardData
+		var art := offer.get_node("Art") as TextureRect
+		var description := offer.get_node("Description") as Label
+		if data == null or String(offer.get_meta("card_id", "")) != expected_id or not offer.is_visible_in_tree() or art.texture == null or description.text.is_empty() or not scene.call("can_open_table_modal"):
+			push_error("CARDS11_FAIL: wrong/unready offer " + expected_id)
+			quit(1)
+			return
+		if not data.card_preview.is_empty() and (data.card_preview.length() > 56 or description.text != data.card_preview):
+			push_error("CARDS11_FAIL: authored preview not shown intact " + expected_id)
+			quit(1)
+			return
+		await _save(capture_name, path)
+		offer.emit_signal("inspect_requested")
+		await create_timer(0.4).timeout
+		var reader := scene.get("card_lore_inspect") as Control
+		if not is_instance_valid(reader):
+			push_error("CARDS11_FAIL: actual inspector did not open " + expected_id)
+			quit(1)
+			return
+		var full := reader.get_node("Frame/FullDescription") as RichTextLabel
+		var inspect_art := reader.get_node("Frame/LoreArt") as TextureRect
+		if full.text != data.card_text or inspect_art.texture != art.texture:
+			push_error("CARDS11_FAIL: reader content/art mismatch " + expected_id)
+			quit(1)
+			return
+		print("CARDS11_READER_PASS ", expected_id, " preview=", description.text, " full=", full.text)
+		await _save(capture_name + "_reader", path)
+	else:
+		await _save(capture_name, path)
 	if kind == "end_full":
 		scene.get_node("SummaryScroll").scroll_vertical = 100000
 		await process_frame

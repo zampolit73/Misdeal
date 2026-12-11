@@ -465,8 +465,9 @@ func _setup_offer_button(button: Button, card: RunCardData) -> void:
 	type_label.text = card.type_label if button.has_node("DS3CardFrame") else _get_card_type_line(card)
 	# DS3's small ink well allows two lines only. The authoritative
 	# unabridged text stays in RunCardData and the real RMB reader.
+	var face_copy := card.card_preview if not card.card_preview.strip_edges().is_empty() else card.card_text
 	description_label.text = TABLE_OFFER_SKIN.short_description(
-		card.card_text, 56 if button.has_node("DS3CardFrame") else 100
+		face_copy, 56 if button.has_node("DS3CardFrame") else 100
 	)
 	hint_label.text = _get_hint_text(card)
 	if button.has_node("DS3CardFrame"):
