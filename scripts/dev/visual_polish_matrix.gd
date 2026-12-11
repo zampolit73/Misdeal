@@ -178,6 +178,14 @@ func _fixture(kind: String) -> void:
 		return
 	root.add_child(scene)
 	current_scene = scene
+	if path == "table/table.tscn":
+		var stacks := scene.get_node_or_null("WizardBackdrop/R3StackFaces") as Control
+		var expected_back := preload("res://scripts/ui/tarot_card_stock.gd").back_texture()
+		if stacks == null or not stacks.is_visible_in_tree() or stacks.mouse_filter != Control.MOUSE_FILTER_IGNORE or stacks.get("shared_back") != expected_back:
+			cards20_failures.append("R3 stack surface identity/input")
+			push_error("CARDS20_FAIL: R3 stack surface identity/input")
+		else:
+			print("CARDS26_STACK_PASS: both painted tops use shared R3 stock")
 	if kind == "table_r3_deal":
 		var left := scene.get_node("Cards/BonePatrolCard") as Button
 		var right := scene.get_node("Cards/GraveyardCard") as Button

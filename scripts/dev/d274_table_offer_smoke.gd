@@ -24,10 +24,17 @@ func _verify() -> void:
 	var b := table.get_node("Cards/GraveyardCard") as Button
 	var ha := table.get_node("Cards/HoldAButton") as Button
 	var hb := table.get_node("Cards/HoldBButton") as Button
-	SKIN.prepare(a)
-	SKIN.prepare(b)
-	SKIN.style_hold_button(ha)
-	SKIN.style_hold_button(hb)
+	# Verify the actual mounted production Table, not off-tree Controls whose
+	# minimum-size changes have not settled yet.
+	var run := root.get_node("RunState")
+	run.call("reset_run")
+	run.call("choose_protagonist", "knight")
+	var offers: Array[String] = ["bone_patrol", "whispering_well"]
+	run.set("current_offer_ids", offers)
+	root.add_child(table)
+	current_scene = table
+	await create_timer(0.85).timeout
+	print("D274_LIVE: ", a.size, " / ", b.size, " Hold ", ha.position, " / ", hb.position)
 	# D315: approval superseded the historical DS2 parchment art.
 	var valid := a.has_node("DS3CardFrame") and b.has_node("DS3CardFrame")
 	valid = valid and a.size.is_equal_approx(Vector2(211, 338)) and b.size.is_equal_approx(Vector2(211, 338))
@@ -44,8 +51,10 @@ func _verify() -> void:
 			valid = valid and card.get_node_or_null("TarotTypeMark") is TextureRect
 			valid = valid and skin.mouse_filter == Control.MOUSE_FILTER_IGNORE
 		valid = valid and card.get_node_or_null("DS3Roman") != null
+		valid = valid and card.visible and not card.disabled
+		print("D274_CARD: ", card.name, " size=", card.size, " valid=", valid)
 	valid = valid and a.get_node("Art") is TextureRect and a.get_node("Hint") is Label
-	valid = valid and ha.position.y == 295.0 and hb.position.y == 295.0
+	valid = valid and ha.position.is_equal_approx(Vector2(388, 247)) and hb.position.is_equal_approx(Vector2(776, 247))
 	valid = valid and SKIN.short_description("Длинное описание должно быть доступно для просмотра на карте.") != ""
 	var lore := "ЛУННАЯ ПЕЧАТЬ\nСОБЫТИЕ\n\nВ погребальной чаше лежит серебряная печать. Она ещё помнит, кому должны были открыть склеп."
 	valid = valid and a.has_signal("inspect_requested") and b.has_signal("inspect_requested")
