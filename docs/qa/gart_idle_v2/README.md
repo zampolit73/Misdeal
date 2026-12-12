@@ -15,3 +15,11 @@ Source OpenAI ImageGen 65f4c354-4d0a-457e-895d-96c93a8c9087 from original Gart a
 ![Gart walking comparison](walk-ab.jpg)
 
 OpenAI ImageGen d30f6aeb-44fe-4a95-84a4-b0ca9becb018 from V2 source and original atlas. In this directory run `cat stride.part* > stride.png` (SHA256 99e9daccc4d1a35e62e8e799b02130f40148c0b820568e0810dc2880d91399a7), then python walk.py with Pillow. Rights inventory pending.
+
+## V2 attack · QA only
+
+[Native capture 0a7b972](https://github.com/zampolit73/Misdeal/actions/runs/49030487418) passed all five evidence checksums. [Muted 1x clip](attack-ab.mp4) starts at 9.5s, walk branch left vs attack candidate right. Matched previous gameplay and WAV hashes above, 40 attacks and 40 damage events across all units, result sample 1294. Only cells 12–17 differ from walk.webp, 25 distinct occupied cells, foot baseline exclusive 93. Attack pose indices 1 through 5 occurred 46, 18, 25, 16 and 6 frames respectively. Pose 0 not seen in this fight. First contact reads clearly against the shield, cape spreads, then old narrow hit pose returns. Next match three hit poses to this mantle, review first interruption around engine frame 608 and the later recovery at 895–900, then address death. Earlier walk arm jump and banner still open. No runtime change, rights inventory and owner acceptance pending.
+
+![Windup through interruption](attack-ab.jpg)
+
+OpenAI ImageGen 92d056e7-dea9-4661-b6d7-6ddb3b7ce78c referenced the first three rows of walk.webp at 2x. Run python attack.py in this directory with Pillow. Joined attack.part* SHA256 2bd00ce766952840802c6e914b5054cf1a6339edf7886a42b34161d422a228bd. Output SHA256 840d5241798da9bd228d6ba2869f763d244a5d7f67cbd5b9e1a0d38cee4c0b27.
