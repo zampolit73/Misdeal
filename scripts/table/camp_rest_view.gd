@@ -6,6 +6,9 @@ const STOPS := preload("res://scripts/core/run_camp_stops.gd")
 const UI := preload("res://scripts/ui/wizard_reliquary.gd")
 const KIT := preload("res://scripts/ui/misdeal_ui_kit.gd")
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
+const PRINTED := preload("res://scripts/ui/tarot_printed_face.gd")
+const PRINTED_NEGATIVE := Color("#823c31")
+const PRINTED_MUTED := Color("#63503d")
 const ASSETS := "res://assets/pixel/ui/camp_rest_v2/"
 const DESIGN := preload(ASSETS + "layout_1280x720.json")
 const PLATE := preload(ASSETS + "runtime/rest_plate.webp")
@@ -119,18 +122,32 @@ func _card(card: Dictionary, title: String) -> Button:
 	# ENTIRE old frame including its projecting finials; sample only its art.
 	var button := UI.hotspot(self, UI.rect(card.v3_card_rect), title)
 	var extent := button.size
-	var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, extent), CARD_SPLIT, "UnifiedCardFrame", true)
+	var stock := PRINTED.textures()
+	stock["face"] = PRINTED.unruled_face()
+	var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, extent), CARD_SPLIT, "UnifiedCardFrame", true, stock)
 	var atlas := AtlasTexture.new()
 	atlas.atlas = PLATE
 	atlas.region = UI.rect(card.v3_art_crop)
 	atlas.filter_clip = true
-	var art := UI.picture(button, atlas, UNIFIED.art_rect(extent, CARD_SPLIT))
+	var window := UNIFIED.art_rect(extent, CARD_SPLIT)
+	var art := UI.picture(button, atlas, window)
 	art.name = "CardArt"
-	UNIFIED.fit_art(art, UNIFIED.art_rect(extent, CARD_SPLIT))
-	UNIFIED.label(button, "Kind", "ПРИВАЛ", Rect2(18, 9, extent.x - 36, 32), 15, UNIFIED.GOLD, true)
-	UNIFIED.label(button, "Title", title, Rect2(15, 194, extent.x - 30, 40), 20, UNIFIED.GOLD, true)
+	UNIFIED.fit_art(art, window)
+	var aperture := UI.picture(button, PRINTED.aperture(), window)
+	aperture.name = "PrintedAperture"
+	aperture.stretch_mode = TextureRect.STRETCH_SCALE
+	aperture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	UNIFIED.label(button, "Kind", "ПРИВАЛ", Rect2(18, 9, extent.x - 36, 32), 15, PRINTED.INK, true)
+	UNIFIED.label(button, "Title", title, Rect2(15, 194, extent.x - 30, 40), 20, PRINTED.INK, true)
 	var action := UNIFIED.action(button, Rect2(25, extent.y - 50, extent.x - 50, 38), "ВЫБРАТЬ", 17)
-	UNIFIED.bind_action(button, frame, action)
+	var refresh := func() -> void:
+		UNIFIED.refresh(button, frame, action)
+		action.self_modulate = Color("#795737")
+		(action.get_node("Caption") as Label).add_theme_color_override("font_color", PRINTED_MUTED if button.disabled else PRINTED.INK)
+	for event_signal: Signal in [button.mouse_entered, button.mouse_exited, button.focus_entered, button.focus_exited, button.button_down, button.button_up]:
+		event_signal.connect(refresh)
+	button.set_meta("unified_refresh", refresh)
+	refresh.call()
 	action_buttons.append(button)
 	return button
 
@@ -143,7 +160,7 @@ func _disable(button: Button, reason: String) -> void:
 	if description != null:
 		description.size.y = SELECTOR_Y - COPY_TOP - 6
 		_fit_description(button, description)
-	UNIFIED.label(button, "Availability", reason, Rect2(17, SELECTOR_Y, button.size.x - 34, 30), 14, UNIFIED.NEGATIVE, true)
+	UNIFIED.label(button, "Availability", reason, Rect2(17, SELECTOR_Y, button.size.x - 34, 30), 14, PRINTED_NEGATIVE, true)
 	var action := button.get_node("UnifiedAction") as TextureRect
 	(action.get_node("Caption") as Label).text = "НЕДОСТУПНО"
 	button.get_meta("unified_refresh").call()
@@ -154,7 +171,7 @@ func _disable(button: Button, reason: String) -> void:
 
 func _description(button: Button, training: bool = false) -> Label:
 	var height := SELECTOR_Y - COPY_TOP - 6 if training else button.size.y - 55 - COPY_TOP
-	return UNIFIED.label(button, "Description", "", Rect2(18, COPY_TOP, button.size.x - 36, height), 16, UNIFIED.COPY)
+	return UNIFIED.label(button, "Description", "", Rect2(18, COPY_TOP, button.size.x - 36, height), 16, PRINTED.INK)
 
 
 func _set_description(button: Button, label: Label, description: String) -> void:
