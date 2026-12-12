@@ -163,7 +163,7 @@ static func apply_table(button: Button, legacy_gallery: bool = false) -> bool:
         var type_mark := _new_art(button, "TarotTypeMark", null, Vector2(20, 20))
         type_mark.position = Vector2(extent.x - 35, 9)
         type_mark.hide()
-        UNIFIED.style_label(body, Rect2(15, 245, 181, 55), 15, PRINTED.BODY_INK)
+        UNIFIED.style_label(body, Rect2(13, 245, 185, 55), 16, PRINTED.BODY_INK)
         body.add_theme_font_override("font", PRINTED.body_font())
         UNIFIED.place(action, Rect2(17, 302, extent.x - 34, 28))
         UNIFIED.style_label(hint, Rect2(17, 302, extent.x - 34, 28), 14, PRINTED.INK, true, false)

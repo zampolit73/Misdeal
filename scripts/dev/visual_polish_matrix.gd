@@ -374,9 +374,12 @@ func _fixture(kind: String) -> void:
 			var parchment := (card_button.get_node("DS3CardFrame") as TextureRect).texture.get_image().get_pixel(210, 540)
 			if parchment.r < 0.52 or copy.get_theme_color("font_color").r > 0.30 or copy.get_theme_font("font") != print_skin.body_font():
 				issues.append("paper ink contrast")
+			var printed_font := copy.get_theme_font("font") as SystemFont
+			if printed_font == null or not printed_font.font_italic or printed_font.font_weight != 700 or point < 13 or point > 16:
+				issues.append("printed body typography")
 			if issues.is_empty():
 				print("CARDS30_PRINT_PASS: ", card_button.get_meta("card_id"))
-			print("CARDS20_MEASURE ", JSON.stringify({"shape":shape, "id":card_button.get_meta("card_id",""), "size":str(card_button.size), "title":heading.text, "title_rect":str(heading.get_rect()), "title_lines":heading.get_line_count(), "title_visible":heading.get_visible_line_count(), "copy_rect":str(copy.get_rect()), "copy_lines":copy.get_line_count(), "copy_visible":copy.get_visible_line_count(), "copy_height":copy_height, "hint_rect":str(hint.get_rect()), "issues":issues}))
+			print("CARDS20_MEASURE ", JSON.stringify({"shape":shape, "id":card_button.get_meta("card_id",""), "size":str(card_button.size), "title":heading.text, "title_rect":str(heading.get_rect()), "title_lines":heading.get_line_count(), "title_visible":heading.get_visible_line_count(), "copy_rect":str(copy.get_rect()), "copy_lines":copy.get_line_count(), "copy_visible":copy.get_visible_line_count(), "copy_height":copy_height, "copy_point":point, "hint_rect":str(hint.get_rect()), "issues":issues}))
 			if not issues.is_empty():
 				var failure := shape + " " + str(card_button.get_meta("card_id","")) + ": " + ", ".join(issues)
 				cards20_failures.append(failure)

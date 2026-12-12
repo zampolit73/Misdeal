@@ -8,7 +8,7 @@ static var _reference: Image
 static var _body_font: SystemFont
 const ART_RECT := Rect2(10, 29, 191, 181)
 const INK := Color("#24180f")
-const BODY_INK := Color("#302014")
+const BODY_INK := Color("#24180f")
 static var _faces: Dictionary = {}
 static var _aperture: Texture2D
 static var _seal: Texture2D
@@ -22,7 +22,7 @@ static func body_font() -> Font:
 		_body_font = SystemFont.new()
 		_body_font.font_names = PackedStringArray(["Georgia", "Liberation Serif", "DejaVu Serif", "Times New Roman"])
 		_body_font.font_italic = true
-		_body_font.font_weight = 400
+		_body_font.font_weight = 700 # Heavier printed italic retains strokes at 75% viewport scale.
 	return _body_font
 
 static func _reference_image() -> Image:
