@@ -85,12 +85,6 @@ func _fixture(kind: String) -> void:
 		var stock: Dictionary = stops.open(state, 8)
 		stock.stock = ["relic/usurer_key", "relic/ash_chalice", "relic/oath_banner", "upgrade/ranger", "heal"]
 		state.set("camp_stop", stock)
-	elif kind == "reward_elite_gold":
-		assert(scene.option_ids[0] == "elite_gold")
-		assert(scene._elite_trophy._cards.size() == 1)
-	elif kind == "reward_wager_gold":
-		assert(scene.option_ids[1] == "fallback_gold")
-		assert(scene._death_wager._buttons.size() == 3)
 	elif kind == "reader": path = "table/card_lore_inspect.tscn"
 	elif kind.begins_with("act2_"): path = "dev/act2_southern_road_deck.tscn"
 	elif kind == "main": path = "main/main.tscn"
@@ -236,6 +230,12 @@ func _fixture(kind: String) -> void:
 			assert(reliquary._status.text == "НИША ЗАКРЫТА")
 		else:
 			reliquary._buttons[reliquary._ids.find("ash_grimoire")].pressed.emit()
+	elif kind == "reward_elite_gold":
+		assert(scene.option_ids[0] == "elite_gold")
+		assert(scene._elite_trophy._cards.size() == 1)
+	elif kind == "reward_wager_gold":
+		assert(scene.option_ids[1] == "fallback_gold")
+		assert(scene._death_wager._buttons.size() == 3)
 	elif kind == "reader":
 		scene.call("present", "МОГИЛЬНЫЙ ЗВОН", "БОЙ", "Звонарь исцеляет нежить. Проверка полного описания карты.",
 			preload("res://scripts/ui/card_art_catalog.gd").get_run_card_texture("grave_bell"))
