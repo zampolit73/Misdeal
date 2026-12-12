@@ -526,9 +526,9 @@ func _refresh_slots() -> void:
 		_apply_panel_style(panel, accent, state == "current", state)
 		_fit_spread_title(title)
 		if panel.has_node("DS3CardFrame") and state == "done":
-			title.add_theme_color_override("font_color", CARD_DS3_SKIN.INK_TEXT)
+			title.add_theme_color_override("font_color", CARD_DS3_SKIN.PRINTED.INK)
 		if panel.has_node("DS3CardFrame") and state == "current":
-			title.add_theme_color_override("font_color", CARD_DS3_SKIN.INK_TEXT if not card_id.is_empty() else CARD_DS3_SKIN.BONE)
+			title.add_theme_color_override("font_color", CARD_DS3_SKIN.PRINTED.INK if not card_id.is_empty() else CARD_DS3_SKIN.BONE)
 
 
 func _fit_spread_title(title: Label) -> void:
@@ -549,7 +549,9 @@ func _refresh_boss() -> void:
 	# Before XIII becomes active, use the approved reference's chained skull card
 	# directly. It is part of the visual target and is not run-specific state.
 	boss_panel.visible = active
+	CARD_DS3_SKIN.set_mini_revealed(boss_panel, active, false, "БОСС")
 	if not active:
+		boss_title.text = ""
 		boss_art.texture = null
 		boss_art.visible = false
 		if boss_seal_visual != null:
@@ -562,7 +564,7 @@ func _refresh_boss() -> void:
 		if boss_seal_visual.has_method("configure"):
 			boss_seal_visual.call("configure", _resolved_count(), true)
 
-	boss_title.add_theme_color_override("font_color", CARD_DS3_SKIN.INK_TEXT if boss_panel.has_node("DS3CardFrame") else Color(1.0, 0.72, 0.48, 1.0))
+	boss_title.add_theme_color_override("font_color", CARD_DS3_SKIN.PRINTED.INK if boss_panel.has_node("DS3CardFrame") else Color(1.0, 0.72, 0.48, 1.0))
 	boss_art.texture = road_view.boss_art as Texture2D if not road_view.is_empty() else CARD_ART_CATALOG.get_run_card_texture(RunState.BOSS_CARD_ID)
 	boss_art.visible = boss_art.texture != null
 	boss_title.text = "ГАРТ" if not road_view.is_empty() else "КОСТЯНОЙ\nНАДЗИРАТЕЛЬ"
@@ -571,6 +573,8 @@ func _refresh_boss() -> void:
 func _refresh_held() -> void:
 	if not road_view.is_empty():
 		CARD_DS3_SKIN.set_mini_revealed($Frame/HeldPanel, false, true)
+		held_art.texture = null
+		held_title.text = ""
 		held_art.hide()
 		held_title.hide()
 		held_title_plate.hide()
@@ -588,7 +592,7 @@ func _refresh_held() -> void:
 		held_title_plate.color = Color(0.80, 0.70, 0.55, 0.98)
 		held_title.add_theme_color_override("font_color", Color(0.20, 0.12, 0.08, 1.0))
 		if $Frame/HeldPanel.has_node("DS3SidebarFrame"):
-			held_title.add_theme_color_override("font_color", CARD_DS3_SKIN.INK_TEXT)
+			held_title.add_theme_color_override("font_color", CARD_DS3_SKIN.PRINTED.INK)
 		held_status.text = "1/1 • ВЕРНЁТСЯ"
 	else:
 		held_art.texture = null
@@ -605,6 +609,8 @@ func _refresh_discard() -> void:
 		var count: int = road_view.rejected
 		discard_status.text = "%d %s" % [count, _card_word(count)]
 		CARD_DS3_SKIN.set_mini_revealed(discard_card_layer, false, true)
+		discard_art.texture = null
+		discard_title.text = ""
 		discard_art.hide()
 		discard_title.hide()
 		discard_title_plate.hide()
@@ -634,7 +640,7 @@ func _refresh_discard() -> void:
 	discard_title_plate.color = Color(0.80, 0.70, 0.55, 0.98)
 	discard_title.add_theme_color_override("font_color", Color(0.20, 0.12, 0.08, 1.0))
 	if discard_card_layer.has_node("DS3SidebarFrame"):
-		discard_title.add_theme_color_override("font_color", CARD_DS3_SKIN.INK_TEXT)
+		discard_title.add_theme_color_override("font_color", CARD_DS3_SKIN.PRINTED.INK)
 
 
 func _animate_in() -> void:

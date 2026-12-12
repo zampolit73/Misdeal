@@ -118,6 +118,45 @@ func test_future_and_empty_held_miniatures_do_not_reveal_art() -> void:
 	assert_null(spread.get_node("Frame/DiscardPanel/CardLayer/Art").texture)
 	for slot in spread.slot_panels:
 		assert_false(slot.get_node("DS3ArtWell").visible)
+		assert_false(slot.get_node("DS3CardPrintedAperture").visible)
+
+func test_fate_printed_known_to_unknown_refresh_preserves_privacy() -> void:
+	RunState.reset_run()
+	RunState.choose_protagonist("knight")
+	RunState.resolved_card_ids.append("graveyard_ambush")
+	RunState.cards_resolved = 1
+	RunState.rejected_card_ids.append("bone_patrol")
+	RunState.held_card_id = "grave_bell"
+	RunState.held_card_return_at = 3
+	var spread := FATE.instantiate()
+	add_child_autofree(spread)
+	await get_tree().process_frame
+	var printed := preload("res://scripts/ui/tarot_printed_face.gd")
+	var slot: Panel = spread.slot_panels[0]
+	var frame := slot.get_node("DS3CardFrame") as TextureRect
+	var art := slot.get_node("Art") as TextureRect
+	var aperture := slot.get_node("DS3CardPrintedAperture") as TextureRect
+	assert_eq(frame.texture, printed.rank_face(""))
+	assert_not_null(art.texture)
+	assert_true(aperture.visible)
+	assert_eq(aperture.get_rect(), art.get_rect())
+	assert_true(SKIN.is_open_face(frame))
+	assert_eq(spread.get_node("Frame/HeldPanel/DS3SidebarFrame").texture, printed.rank_face(""))
+	assert_eq(spread.get_node("Frame/DiscardPanel/CardLayer/DS3SidebarFrame").texture, printed.rank_face(""))
+	var lift := slot.get_node("PhysicalCardLift")
+	lift.pose(1, Vector2(0.4, 0.3))
+	assert_eq(lift.mode, 1)
+	RunState.reset_run()
+	spread.refresh()
+	assert_eq(frame.texture, SKIN.face(SKIN.MINI_SPLIT, true))
+	assert_false(SKIN.is_open_face(frame))
+	assert_null(art.texture)
+	assert_false(aperture.visible)
+	assert_eq(lift.mode, 0)
+	assert_false(frame.get_node("PaperCut").visible)
+	assert_null(spread.get_node("Frame/HeldPanel/Art").texture)
+	assert_null(spread.get_node("Frame/DiscardPanel/CardLayer/Art").texture)
+	assert_false(spread.boss_panel.visible)
 
 func test_c2_face_assets_and_gold_action() -> void:
 	assert_eq(SKIN.FRAME.resource_path, "res://assets/pixel/ui/physical_cards_c2/bronze_face.webp")
@@ -167,8 +206,10 @@ func test_c2_copy_contrast_and_semantic_colors_on_actual_face() -> void:
 	add_child_autofree(spread)
 	await get_tree().process_frame
 	var title := spread.slot_panels[0].get_node("CardTitle") as Label
-	assert_eq(title.get_theme_color("font_color"), SKIN.GOLD)
-	assert_eq(spread.slot_panels[0].get_node("DS3CardFrame").texture, SKIN.FRAME)
+	var printed := preload("res://scripts/ui/tarot_printed_face.gd")
+	assert_eq(title.get_theme_color("font_color"), printed.INK)
+	assert_eq(spread.slot_panels[0].get_node("DS3CardFrame").texture, printed.rank_face(""))
+	assert_true(spread.slot_panels[0].get_node("DS3CardPrintedAperture").visible)
 	assert_true(spread.slot_panels[0].get_node("DS3CardFrame/PaperCut").visible)
 
 func test_protagonist_cards_share_c2_stock_and_stable_click_area() -> void:
