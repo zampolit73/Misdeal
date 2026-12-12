@@ -2,7 +2,7 @@ name: Gart native comparison 960
 
 on:
   push:
-    branches: [qa/gart-final]
+    branches: [qa/gart-framebuffer]
 permissions:
   contents: read
 
@@ -28,6 +28,7 @@ jobs:
           dest="$RUNNER_TEMP/natural-av/art"
           asset=assets/pixel/units/act2_golden_harvest/gart.webp.b64
           sed -i 's/1280,720/960,540/g;s/1280x720/960x540/g' scripts/dev/natural_combat_av_capture.gd
+          sed -i '/^\s*_sample(b)$/a\\t\tif i in [480, 487, 493, 502, 512, 522, 532, 542, 554, 566, 580, 590, 598, 601, 606, 614, 621, 633, 923, 931, 940, 948, 957]:\n\t\t\troot.get_texture().get_image().save_png(out.path_join("frame_%04d.png" % i))' scripts/dev/natural_combat_av_capture.gd
           if [ "$WAVE" = alone ]; then
             sed -i '/^\s*start_battle()$/i\\t\t\troute.facts["deserters_left"] = true' scripts/dev/qa_hub_act2_preview.gd
           fi
