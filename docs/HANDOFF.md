@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Cards 4.5 current checkpoint:** [relic promotion and adaptive decision readability](qa/CARDS_45_CHECKPOINT.md) — reward 4.2 in main `b35eb0a`, 525/525 GUT + native PASS; 4.5 candidate `d64c21d` in QA. Integrated audit fallback fixture repaired at `2291058`, retest pending. Q08 paused, Kennels gated.
+
 **Cards 4.4 current checkpoint:** [integrated visual audit](qa/CARDS_44_CHECKPOINT.md) — QA `6c4d016`, 53 isolated fixtures per resolution, 126 planned frames; Cards 4.2 retest and audit running. Camp remains in main; reward candidate only in QA. Q08 paused, Kennels gated.
 
 **Cards 4.3 current checkpoint:** [camp integrated / relic retest](qa/CARDS_43_CHECKPOINT.md) — Camp 4.1 in main `999243b`, 524/524 GUT and native PASS. Relic 4.2 native PASS, 523/525 GUT; test-only precision repair `c6075f4` awaiting retest. Preserve Q08 pause and Kennels gate.
