@@ -346,25 +346,41 @@ static func style_reward_copy(button: Button, role: Label, heading: Label,
 static func apply_inspection(host: Control, illustration: TextureRect) -> bool:
     if host.has_node("DS3InspectFrame"):
         return true
-    const AT := Vector2(76, 45)
-    const EXTENT := Vector2(250, 340)
+    # Same physical B footprint as both offer tables, centred in the existing
+    # reader mount. The right-hand description/annotation and controls are untouched.
+    const AT := Vector2(95.5, 46)
+    const EXTENT := Vector2(211, 338)
     var stone := _new_face_stone(host, "DS3InspectStone", EXTENT)
     stone.position = AT
     host.move_child(stone, illustration.get_index())
-    var frame := UNIFIED.mount(host, Rect2(AT, EXTENT), 0.64, "DS3InspectFrame")
+    var frame := UNIFIED.mount(host, Rect2(AT, EXTENT), 0.64, "DS3InspectFrame", false, PRINTED.textures())
     host.move_child(frame, illustration.get_index() - 1)
-    var window := UNIFIED.art_rect(EXTENT, 0.64)
+    var window := PRINTED.ART_RECT
     window.position += AT
     var well := _new_art_well(host, "DS3InspectArtWell", window.position, window.size)
     host.move_child(well, illustration.get_index())
     UNIFIED.fit_art(illustration, window)
-    UNIFIED.label(host, "DS3InspectCardType", "", Rect2(AT + Vector2(15, 8), Vector2(220, 23)), 12, UNIFIED.INK, true)
-    var title := UNIFIED.label(host, "DS3InspectCardTitle", "", Rect2(AT + Vector2(17, 221), Vector2(216, 62)), 20, UNIFIED.INK, true)
+    var aperture := _new_art(host, "DS3InspectPrintedAperture", PRINTED.aperture(), window.size)
+    aperture.position = window.position
+    host.move_child(aperture, illustration.get_index() + 1)
+    var category := UNIFIED.label(host, "DS3InspectCardType", "", Rect2(AT + Vector2(13, 6), Vector2(185, 26)), 13, PRINTED.INK, true)
+    category.autowrap_mode = TextServer.AUTOWRAP_OFF
+    var title := UNIFIED.label(host, "DS3InspectCardTitle", "", Rect2(AT + Vector2(13, 211), Vector2(185, 77)), 20, PRINTED.INK, true)
     title.max_lines_visible = 3
-    UNIFIED.label(host, "DS3InspectCardHint", "ИЗ КНИГИ СУДЬБЫ", Rect2(AT + Vector2(14, 290), Vector2(222, 30)), 14, UNIFIED.MUTED)
-    UNIFIED.bind_face_preview(host, frame, [frame, well, illustration,
-        host.get_node("DS3InspectCardType"), title, host.get_node("DS3InspectCardHint")], "compact")
+    var hint := UNIFIED.label(host, "DS3InspectCardHint", "ИЗ КНИГИ СУДЬБЫ", Rect2(AT + Vector2(13, 288), Vector2(185, 22)), 12, PRINTED.INK)
+    var seal := _new_art(host, "DS3InspectPrintedSeal", PRINTED.seal(), Vector2(146, 21))
+    seal.position = AT + Vector2(32.5, 310)
+    UNIFIED.bind_face_preview(host, frame, [frame, well, illustration, aperture, category, title, hint, seal], "compact")
     return true
+
+static func update_inspection_rank(host: Control, category: String) -> void:
+    var frame := host.get_node_or_null("DS3InspectFrame") as TextureRect
+    if frame == null:
+        return
+    var face := PRINTED.rank_face(category)
+    frame.set_meta("open_face", face)
+    UNIFIED.set_face_texture(frame, face)
+    frame.get_node("PaperCut").show()
 
 static func apply_spread_slot(panel: Panel, art: TextureRect, title_plate: ColorRect,
         title: Label, dimensions: Vector2) -> void:
