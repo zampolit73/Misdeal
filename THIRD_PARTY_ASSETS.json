@@ -218,6 +218,20 @@
   ],
   "new_resources": [
     {
+      "id": "sprite-review-contact-sheet",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project",
+      "revision": "e0bbf4bc45de7dc7fd0834bbb3a63dd93bcbc977",
+      "obtained_on": "2026-12-13",
+      "licenses": ["PROJECT-ORIGIN"],
+      "rights_review": "Internal QA contact sheet from 39 existing project atlases at f2ab886. Original arrangement and role labels, no external art or embedded font files. Documentation only.",
+      "evidence": "docs/qa/sprite_review/README.md",
+      "files": {
+        "docs/qa/sprite_review/roster.png": "9b26885a81b128b69fef470c50f451de8c8c260354faf00485031aae653ccd8c"
+      }
+    },
+    {
       "id": "act2-convoy-road-scale-v2",
       "status": "verified",
       "origin": "generated",
