@@ -15,7 +15,7 @@ const BACKDROP_GRADE := Color(0.91, 0.86, 0.83)
 const ROW_BOUNDS := Rect2(96, 169, 1088, SKIN.HEIGHT)
 
 var ledger_pilot := false
-var printed_pilot := false
+var printed_pilot := true
 var _cards: Array[Button] = []
 var _actions: Array[Button] = []
 var _pending: Button

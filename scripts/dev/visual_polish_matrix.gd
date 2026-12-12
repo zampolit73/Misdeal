@@ -29,7 +29,7 @@ func _run() -> void:
 	# Extra physical states are opt-in to keep the full matrix contract at 61.
 	if args.size() == 3:
 		kinds.append_array(["table_hover_tilt", "table_press", "class_knight_lift",
-			"event_blood_ledger_lift", "event_blood_ledger_poor", "reward_major_upgrade_lift", "reward_elite_artifact_lift",
+			"event_blood_ledger_lift", "event_blood_ledger_poor", "event_lost_purse", "event_black_altar", "event_lost_purse_lift", "reward_major_upgrade_lift", "reward_elite_artifact_lift",
 			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_offer_scope", "act2_boss_printed", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss", "table_r3_deal", "cards11_types_shop", "cards11_types_rest", "cards11_types_artifact", "cards11_types_special", "cards11_types_elite"])
 	for kind in kinds:
 		if args.size() == 3 and kind not in args[2].split(","):

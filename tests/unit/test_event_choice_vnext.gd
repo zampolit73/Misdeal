@@ -41,14 +41,19 @@ func test_every_production_event_has_readable_cards_for_solo_and_trio() -> void:
 				if frame != null:
 					assert_eq(frame.get_global_rect(), card.get_global_rect(), definition.card_id)
 					assert_eq(frame.mouse_filter, Control.MOUSE_FILTER_IGNORE)
-					assert_eq(frame.texture, EVENT_SKIN.decision_face() if definition.card_id == "blood_ledger" else SKIN.FRAME)
+					assert_eq(frame.texture, EVENT_SKIN.decision_face())
 					assert_not_null(frame.get_node_or_null("PaperStock"))
+					assert_true(SKIN.is_open_face(frame))
+					var aperture := card.get_node("DecisionPrintedAperture") as TextureRect
+					assert_eq(aperture.get_rect(), art.get_rect(), definition.card_id)
+					assert_eq(aperture.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+					assert_true(frame.get_node("PaperCut").visible)
 					assert_lt(frame.z_index, art.z_index)
 				assert_true(row.get_global_rect().encloses(card.get_global_rect()), definition.card_id)
 				for key in ["Action", "Cost", "Outcome", "Availability"]:
 					var label := card.get_node("Copy/" + key) as Label
 					if not label.text.is_empty():
-						var inks := [EVENT_SKIN.PAPER_INK, EVENT_SKIN.PAPER_NEGATIVE, EVENT_SKIN.PAPER_POSITIVE, EVENT_SKIN.PAPER_MUTED] if definition.card_id == "blood_ledger" else [SKIN.GOLD, SKIN.COPY, SKIN.NEGATIVE, SKIN.POSITIVE]
+						var inks := [EVENT_SKIN.PAPER_INK, EVENT_SKIN.PAPER_NEGATIVE, EVENT_SKIN.PAPER_POSITIVE, EVENT_SKIN.PAPER_MUTED]
 						assert_true(label.get_theme_color("font_color") in inks, "Event copy contrast: " + key)
 						assert_lte(float(label.get_line_count() * (label.get_line_height() + 1)), label.size.y,
 							"%s/%s/%s: %s" % [definition.card_id, card.name, key, label.text])
@@ -263,7 +268,7 @@ func test_tarot_purse_real_card_copy_and_all_outcomes() -> void:
 				event.queue_free()
 				continue
 			var frame := card.get_node("DecisionFrame") as TextureRect
-			assert_eq(frame.texture, SKIN.FRAME)
+			assert_eq(frame.texture, EVENT_SKIN.decision_face())
 			assert_not_null(frame.get_node_or_null("PaperStock"))
 			assert_eq(_text(card, "Reward"), "+%d золота" % spec[2] if spec[2] > 0 else "Нет награды")
 			if spec[3] == 0.0:
@@ -271,7 +276,7 @@ func test_tarot_purse_real_card_copy_and_all_outcomes() -> void:
 				assert_null(card.get_node_or_null("Copy/PrintedBlood"))
 			else:
 				assert_not_null(card.get_node_or_null("Copy/PrintedBlood"))
-				assert_eq((card.get_node("Copy/Cost") as Label).get_theme_color("font_color"), SKIN.NEGATIVE)
+				assert_eq((card.get_node("Copy/Cost") as Label).get_theme_color("font_color"), EVENT_SKIN.PAPER_NEGATIVE)
 				assert_eq(_text(card, "Outcome"), String(card.get_meta("event_hp_projection")))
 			if spec[1] == "untouched":
 				assert_eq(card.get_node("ActionType").text, "IV  /  ОТКАЗ")
@@ -316,7 +321,7 @@ func test_tarot_hp_floor_is_not_marked_as_actual_loss() -> void:
 	var event := _open(ACT)
 	var card := _card(event, "Panel/Choices/ChoiceC")
 	assert_eq(_text(card,"Cost"), "Макс. HP без изменений")
-	assert_eq((card.get_node("Copy/Cost") as Label).get_theme_color("font_color"), SKIN.COPY)
+	assert_eq((card.get_node("Copy/Cost") as Label).get_theme_color("font_color"), EVENT_SKIN.PAPER_INK)
 	assert_null(card.get_node_or_null("Copy/PrintedBlood"))
 	assert_string_contains(_text(card,"Outcome"), "Маг: 20 → 20")
 

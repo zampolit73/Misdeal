@@ -1,0 +1,75 @@
+name: Cards 3.8b all event decisions printed
+on:
+  push:
+    branches: [qa/cards38b-events-printed]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot and display
+        run: |
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - name: Verify actual event frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          mkdir -p evidence
+          export XDG_DATA_HOME="$RUNNER_TEMP/cards38b-data"
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/cards38b-config"
+          "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee evidence/import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+          for size in 1280x720 960x540; do
+            revision="$GITHUB_SHA"
+            if [[ "$size" == 960x540 ]]; then revision="$revision-960"; fi
+            mkdir -p "evidence/$size"
+            timeout 180s xvfb-run -a -s '-screen 0 1400x820x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution "$size" --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/visual_polish_matrix.gd -- "$PWD/evidence/$size" "$revision" event_blood_ledger,event_blood_ledger_poor,event_blood_ledger_lift,event_bone_tax,event_lost_purse,event_lost_purse_lift,event_black_altar,event_resolved,event_chained_prisoner,event_unsent_letters,event_banner_seamstress,event_curse_forge,well_poor,well_rich,well_selected,act2_event_lift 2>&1 | tee "evidence/$size/native.log"
+            grep -Fq 'VISUAL_MATRIX_PASS: 16 ' "evidence/$size/native.log"
+            ! grep -Eq 'SCRIPT ERROR|Parse Error|CARDS20_FAIL|CARDS11_FAIL' "evidence/$size/native.log"
+          done
+          timeout 90s "$GODOT" --headless --path . --audio-driver Dummy --script res://scripts/dev/act2_fate_roadside_smoke.gd 2>&1 | tee evidence/roadside.log
+          grep -Eq 'ACT2_FATE_ROADSIDE: [0-9]+ checks, 0 failures' evidence/roadside.log
+          timeout 180s "$GODOT" --headless --path . --audio-driver Dummy --script res://scripts/dev/act2_event_choice_cards_smoke.gd 2>&1 | tee evidence/act2-event.log
+          grep -Eq 'ACT II event choice cards: [0-9]+ events, [0-9]+ choices, [0-9]+/[0-9]+ checks' evidence/act2-event.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cards38b-events-native
+          path: evidence/
+          retention-days: 30
+  gut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Verify full GUT regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' import.log
+          timeout 240s "$GODOT" --headless --path . -s res://addons/gut/gut_cmdln.gd -gdir=res://tests/unit -gconfig= -gexit -glog=1 2>&1 | tee gut.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          text = re.sub(r"\x1b\[[0-9;]*m", "", Path("gut.log").read_text(errors="replace"))
+          tests = re.search(r"(?m)^Tests\s+(\d+)\s*$", text)
+          passed = re.search(r"(?m)^Passing Tests\s+(\d+)\s*$", text)
+          assert tests and passed and int(tests.group(1)) >= 522 and passed.group(1) == tests.group(1)
+          assert "All tests passed!" in text and not re.search(r"SCRIPT ERROR: Parse Error|Ignoring script res://tests/unit/", text)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cards38b-events-gut
+          path: gut.log
+          retention-days: 30
