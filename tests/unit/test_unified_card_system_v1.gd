@@ -236,10 +236,15 @@ func test_ds3_table_faces_use_stock_without_replacing_live_art() -> void:
 		var label := Label.new()
 		label.name = key
 		button.add_child(label)
-	assert_true(ds3.apply_table(button))
+	assert_true(ds3.apply_table(button, false, true))
 	var frame := button.get_node("DS3CardFrame") as TextureRect
 	var stock := preload("res://scripts/ui/tarot_card_stock.gd")
-	assert_eq(frame.texture, stock.textures()["face"])
+	var printed := preload("res://scripts/ui/tarot_printed_face.gd")
+	assert_eq(frame.texture, printed.rank_face(""))
+	var aperture := button.get_node("PrintedAperture") as TextureRect
+	assert_eq(aperture.get_rect(), art.get_rect())
+	assert_eq(aperture.texture, printed.aperture())
+	assert_eq(aperture.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 	assert_true(SKIN.is_open_face(frame))
 	assert_eq(frame.size, Vector2(211, 338))
 	assert_eq(frame.get_node("PaperCut/EndGrain").texture, stock.textures()["cut"])
@@ -249,6 +254,50 @@ func test_ds3_table_faces_use_stock_without_replacing_live_art() -> void:
 	assert_eq(button.get_node("Art"), art)
 	assert_eq(frame.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 
+
+func test_printed_previews_do_not_mutate_canonical_cards() -> void:
+	var skin := preload("res://scripts/table/table_offer_skin.gd")
+	var expected := {
+		"lost_purse": "Монеты в кошеле. Мёртвая рука сжимается.",
+		"whispering_well": "Чёрная вода шепчет знакомыми голосами.",
+		"bone_warden": "Удар по площади. Подкрепление при 50% здоровья.",
+		"gravedigger_shop": "По одному боевому секрету на героя.",
+		"ash_rest": "Тёплый пепел хранит следы былых спутников.",
+		"wizard_tithe": "Золото, кровь или долг волшебнику.",
+	}
+	for id: String in expected:
+		var card := load("res://resources/cards/%s.tres" % id) as RunCardData
+		assert_not_null(card)
+		var original := card.card_text
+		assert_eq(skin.authored_printed_preview(card), expected[id])
+		assert_true(skin.authored_printed_preview(card).length() <= 56)
+		assert_eq(card.card_text, original)
+		assert_eq(card.card_preview, "")
+
+func test_nonpilot_table_preserves_dark_stock_and_live_hint() -> void:
+	var ds3 := preload("res://scripts/ui/card_ds3_skin.gd")
+	var stock := preload("res://scripts/ui/tarot_card_stock.gd")
+	var button := Button.new()
+	add_child_autofree(button)
+	var art := TextureRect.new()
+	art.name = "Art"
+	art.texture = SKIN.CARD_BACK
+	button.add_child(art)
+	for key in ["Title", "Type", "Description", "Hint", "Mark"]:
+		var label := Label.new()
+		label.name = key
+		button.add_child(label)
+	assert_true(ds3.apply_table(button))
+	assert_false(button.has_node("PrintedAperture"))
+	assert_false(button.has_node("PrintedFooterSeal"))
+	assert_eq(button.get_node("DS3CardFrame").texture, stock.rank_face(""))
+	assert_eq(button.size, Vector2(211, 338))
+	assert_eq(art.texture, SKIN.CARD_BACK)
+	assert_eq(art.stretch_mode, TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
+	ds3.update_table_type(button, "БОСС")
+	assert_eq(button.get_node("DS3CardFrame").texture, stock.rank_face("БОСС"))
+	ds3.update_printed_footer(button)
+	assert_true(button.get_node("Hint").visible)
 
 func test_continuous_pointer_motion_only_retargets_lean_and_shadow_tracks_contact() -> void:
 	var button := Button.new()

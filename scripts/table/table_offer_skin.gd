@@ -13,10 +13,24 @@ const LEFT_CARD_ROTATION := -0.010
 const RIGHT_CARD_ROTATION := 0.010
 const BRONZE := Color("#a66b3d")
 
+# Presentation-only short copy for the printed Act I face. Canonical card
+# resources remain immutable; the full reader still uses card_text.
+const PRINTED_PREVIEWS := {
+	"lost_purse": "Монеты в кошеле. Мёртвая рука сжимается.",
+	"whispering_well": "Чёрная вода шепчет знакомыми голосами.",
+	"bone_warden": "Удар по площади. Подкрепление при 50% здоровья.",
+	"gravedigger_shop": "По одному боевому секрету на героя.",
+	"ash_rest": "Тёплый пепел хранит следы былых спутников.",
+	"wizard_tithe": "Золото, кровь или долг волшебнику.",
+}
+
+static func authored_printed_preview(card: RunCardData) -> String:
+	return String(PRINTED_PREVIEWS.get(card.card_id, card.card_preview))
+
 static func prepare(button: Button) -> void:
 	# D315: visual source of truth is the user-approved DS3 card sheet.
 	# DS2 is a safe fallback only when optional binaries fail to import.
-	if DS3_CARD.apply_table(button):
+	if DS3_CARD.apply_table(button, false, true):
 		return
 	button.custom_minimum_size = CARD_SIZE
 	button.size = CARD_SIZE
