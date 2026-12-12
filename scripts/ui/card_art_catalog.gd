@@ -135,6 +135,9 @@ static var bone_warden_card_texture: Texture2D
 static var combat_expansion_card_textures: Dictionary = {}
 
 static func get_run_card_texture(card_id: String) -> Texture2D:
+	var reference := preload("res://scripts/ui/cards51_atlas.gd").region(card_id)
+	if reference != null:
+		return reference
 	if OS.is_debug_build():
 		var tree := Engine.get_main_loop() as SceneTree
 		if tree != null:

@@ -159,6 +159,9 @@ static func relic_safe_window(window: Rect2) -> Rect2:
 
 
 static func seal() -> Texture2D:
+	var reference := preload("res://scripts/ui/cards51_atlas.gd").region("footer")
+	if reference != null:
+		return reference
 	if _seal == null:
 		var image := Image.new()
 		var svg := '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="44" viewBox="0 0 160 22"><g fill="none" stroke="#382417" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15Q20 3 41 11T65 12 M9 15Q21 19 33 13 M20 11q12 -8 19 -3 M27 14q12 7 21 2 M39 10q12 -8 20 0 M47 16q10 -5 14 -3 M151 15Q140 3 119 11T95 12 M151 15Q139 19 127 13 M140 11q-12 -8 -19 -3 M133 14q-12 7 -21 2 M121 10q-12 -8 -20 0 M113 16q-10 -5 -14 -3"/><circle cx="80" cy="11" r="8.3"/><path d="M81 5A6 6 0 1 1 76 16A7.5 7.5 0 0 0 81 5Z" fill="#382417" stroke-width=".7"/><path d="M65 11l3 -2 3 2-3 2z M95 11l-3 -2-3 2 3 2z" fill="#382417"/></g></svg>'

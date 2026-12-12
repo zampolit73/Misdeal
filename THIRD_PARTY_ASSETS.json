@@ -3189,6 +3189,22 @@
       }
     },
     {
+      "id": "cards51-owner-reference",
+      "status": "documented",
+      "origin": "generated",
+      "author": "Misdeal owner supplied reference, original authorship unconfirmed",
+      "revision": "Cards 5.1 unmodified owner WebP 941x1672",
+      "obtained_on": "2026-12-13",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/qa/CARDS_51.md",
+      "rights_review": "Owner-provided project concept, QA use only. Generation history and commercial rights unresolved. Do not distribute.",
+      "files": {
+        "assets/pixel/ui/tarot_b2/cards51_reference.webp": "7607f310ec849f6075e9fe0f2183c3ed5ae5889459e6ccc36b777b506e839269"
+      }
+    },
+    {
       "id": "cards-b32-reference-paper",
       "status": "verified",
       "origin": "generated",
