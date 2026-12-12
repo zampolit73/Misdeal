@@ -1,0 +1,5 @@
+# Gart V2 · integration candidate
+
+Pending visual approval. No combat logic, scaling or timing changes. The single runtime file is the same no-wrap base64 used by the [native test](https://github.com/zampolit73/Misdeal/actions/runs/49031291887). Decoded WebP SHA256 38cb7575b7f45aea50dabb989549fedc54fe27661e75278508f45298711678bb.
+
+[Immutable source, four generation IDs, packers, hashes and native evidence](https://github.com/zampolit73/Misdeal/tree/ae6826343a36d8237778339dfe7fd6e3b9a3b5a0/docs/qa/gart_idle_v2). OpenAI ImageGen via ChatGPT on 2026-12-13. Inputs limited to registered project Gart (act2-gart-animation-pilot, original Git blob c0abd36b8a174b6f531264f042c1579eddd9496f) and successive derivatives. No external art, fonts or textures. Prompt summary: retain human likeness and proportions, broaden tawny fur cape, accent burgundy scarf, animate six alternating walking poses, six attack poses, three reactions and six collapse poses. Packed via nearest-neighbor into 96px cells with transparent unused cells. No generator or authoring dependencies shipped. Project origin and file identity only. No claim of exclusivity or release clearance.
