@@ -342,7 +342,7 @@ func _fixture(kind: String) -> void:
 				else:
 					print("CARDS24_TYPE_PASS: ", actual.type_label, " ", actual.card_id)
 					if true:
-						var rank_stock := preload("res://scripts/ui/tarot_card_stock.gd")
+						var rank_stock := preload("res://scripts/ui/tarot_printed_face.gd")
 						var rank_frame := card_button.get_node("DS3CardFrame") as TextureRect
 						var rank_face := rank_stock.rank_face(actual.type_label)
 						var rank_base := rank_stock.textures()["face"] as Texture2D
@@ -364,9 +364,22 @@ func _fixture(kind: String) -> void:
 				issues.append("title fit")
 			if heading.get_rect().intersects(copy.get_rect()) or copy.get_rect().intersects(hint.get_rect()):
 				issues.append("overlap")
-			if shape in ["A", "B", "C"] and (image.stretch_mode != TextureRect.STRETCH_KEEP_ASPECT_CENTERED or absf(image.size.aspect() - 448.0 / 274.0) > 0.01):
-				issues.append("art aspect")
-			print("CARDS20_MEASURE ", JSON.stringify({"shape":shape, "id":card_button.get_meta("card_id",""), "size":str(card_button.size), "title":heading.text, "title_rect":str(heading.get_rect()), "title_lines":heading.get_line_count(), "title_visible":heading.get_visible_line_count(), "copy_rect":str(copy.get_rect()), "copy_lines":copy.get_line_count(), "copy_visible":copy.get_visible_line_count(), "copy_height":copy_height, "hint_rect":str(hint.get_rect()), "issues":issues}))
+			var print_skin := preload("res://scripts/ui/tarot_printed_face.gd")
+			var aperture := card_button.get_node_or_null("PrintedAperture") as TextureRect
+			var seal := card_button.get_node_or_null("PrintedFooterSeal") as TextureRect
+			if image.stretch_mode != TextureRect.STRETCH_KEEP_ASPECT_COVERED or not image.get_rect().is_equal_approx(print_skin.ART_RECT) or aperture == null or aperture.texture != print_skin.aperture() or not aperture.get_rect().is_equal_approx(image.get_rect()) or aperture.texture.get_size() != Vector2(382, 362) or aperture.mouse_filter != Control.MOUSE_FILTER_IGNORE:
+				issues.append("printed arch")
+			if seal == null or seal.visible != (hint.text == "ВЫБРАТЬ") or hint.visible == seal.visible:
+				issues.append("printed footer")
+			var parchment := (card_button.get_node("DS3CardFrame") as TextureRect).texture.get_image().get_pixel(210, 540)
+			if parchment.r < 0.52 or copy.get_theme_color("font_color").r > 0.30 or copy.get_theme_font("font") != print_skin.body_font():
+				issues.append("paper ink contrast")
+			var printed_font := copy.get_theme_font("font") as SystemFont
+			if printed_font == null or not printed_font.font_italic or printed_font.font_weight != 700 or point < 13 or point > 16:
+				issues.append("printed body typography")
+			if issues.is_empty():
+				print("CARDS30_PRINT_PASS: ", card_button.get_meta("card_id"))
+			print("CARDS20_MEASURE ", JSON.stringify({"shape":shape, "id":card_button.get_meta("card_id",""), "size":str(card_button.size), "title":heading.text, "title_rect":str(heading.get_rect()), "title_lines":heading.get_line_count(), "title_visible":heading.get_visible_line_count(), "copy_rect":str(copy.get_rect()), "copy_lines":copy.get_line_count(), "copy_visible":copy.get_visible_line_count(), "copy_height":copy_height, "copy_point":point, "hint_rect":str(hint.get_rect()), "issues":issues}))
 			if not issues.is_empty():
 				var failure := shape + " " + str(card_button.get_meta("card_id","")) + ": " + ", ".join(issues)
 				cards20_failures.append(failure)
@@ -390,6 +403,15 @@ func _fixture(kind: String) -> void:
 		print("CARDS11_READER_PASS ", expected_id, " preview=", description.text, " full=", full.text)
 		await _save(capture_name + "_reader", path)
 	else:
+		if kind == "table_two":
+			for card_button: Button in [scene.get_node("Cards/BonePatrolCard"), scene.get_node("Cards/GraveyardCard")]:
+				var data := state.call("get_card", String(card_button.get_meta("card_id", ""))) as RunCardData
+				var copy := card_button.get_node("Description") as Label
+				if data == null or data.card_preview.is_empty() or copy.text != data.card_preview or copy.get_visible_line_count() < copy.get_line_count():
+					push_error("CARDS11_FAIL: first deal authored preview or visible lines")
+					quit(1)
+					return
+			print("CARDS34_FIRST_DEAL_PREVIEW_PASS")
 		await _save(capture_name, path)
 	if kind == "end_full":
 		scene.get_node("SummaryScroll").scroll_vertical = 100000

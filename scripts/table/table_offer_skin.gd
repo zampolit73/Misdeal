@@ -16,7 +16,7 @@ const BRONZE := Color("#a66b3d")
 static func prepare(button: Button) -> void:
 	# D315: visual source of truth is the user-approved DS3 card sheet.
 	# DS2 is a safe fallback only when optional binaries fail to import.
-	if DS3_CARD.apply_table(button):
+	if DS3_CARD.apply_table(button, false, true):
 		return
 	button.custom_minimum_size = CARD_SIZE
 	button.size = CARD_SIZE

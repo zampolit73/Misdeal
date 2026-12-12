@@ -3171,6 +3171,38 @@
         "assets/source_archive/main_menu_v41/menu_cards_master.png": "aaed57ef80fdc23abddac360abcce84eecd16eaa66e3210ede18b4be72bd1740",
         "assets/source_archive/main_menu_v41/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
+    },
+    {
+      "id": "cards-b2-r3-fate-astrolabe",
+      "status": "verified",
+      "origin": "original",
+      "author": "DARK FORGE / Misdeal",
+      "revision": "Owner-selected R3 on 2026-12-11; exact archived SVG blob 88a36b8539b9256071397ae958d368986e4c478d",
+      "obtained_on": "2026-12-11",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/provenance/cards-b2-r3-printed-reference.md",
+      "rights_review": "Original geometric design per archived study; matching runtime and archive Git blob. No external asset identified. DEV provenance only; release review remains open.",
+      "files": {
+        "assets/pixel/ui/tarot_b2/r3_engraving.svg": "37d5caafbb912ca9d5c4fd2651a22e3016d5ff6df5201240fd2af88a6ecb13f8"
+      }
+    },
+    {
+      "id": "cards-b32-reference-paper",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT image generation; owner-supplied approved reference and project technical extraction",
+      "revision": "Cards 3.2 0481993114deab29c848c9eabecee8ad04d58cf3; exact material-only WebP",
+      "obtained_on": "2026-12-11",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/provenance/cards-b2-r3-printed-reference.md",
+      "rights_review": "Prior project record identifies owner-supplied generated reference and text-free material extraction; exact WebP bytes verified. Full reference currently unavailable; prompt, tool/reference rights and commercial review remain open. DEV provenance only, not clearance or exact visual acceptance.",
+      "files": {
+        "assets/pixel/ui/tarot_b2/reference_material_b32.webp": "e4bfac7483c4cb21c19fca0b99bd320d2183556d84b90966bad6e88be7c12a69"
+      }
     }
   ],
   "release": {

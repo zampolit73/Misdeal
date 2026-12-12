@@ -318,3 +318,7 @@ Twelve generated project-origin cutouts in approved C style, lossless WebP 384×
 ## Project-origin Main Menu V4.1 — dedicated card illustrations
 
 `main-menu-v41-dedicated-card-art`: Misdeal project / ChatGPT image generation and deterministic packing, 2026-12-11. Four menu illustrations and exact generated source. [Provenance](assets/source_archive/main_menu_v41/README.md). No identified external ingredient; tool/reference rights review and final art approval remain open.
+
+## Cards B2/R3 and printed reference paper
+
+`cards-b2-r3-fate-astrolabe` and `cards-b32-reference-paper`: project-origin original engraving and owner-supplied generated reference derivative. [DEV provenance](docs/provenance/cards-b2-r3-printed-reference.md). Release review remains open.
