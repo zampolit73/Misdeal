@@ -7,3 +7,11 @@
 All 10 evidence checksums passed. Both runs 40 attacks, 40 damage events, result sample 1294, equal gameplay hash 3d5c2ba8e970f7af87070caed78c38c0d52f81fac309b69ad02cf73e1f9e95b1 and equal mixer WAV 53a5c2c745729136e38b2320ade594771a56c33a50a429006333ef77eec932e9. Only cells 0–3 differ. Same 1.25 scale, exclusive sole 93. New idle widths 58–63 vs 54–56, heights 80–82 vs 79–83. Wave banner obscures the head during part of the initial 49 idle samples. Cape width snaps back on first walk. Do not promote idle alone. Next match six walk poses to scarf and mantle, preserve foot phase and combat timing, compare entrance and movement before extending to attack/hit/death. Review banner independently.
 
 Source OpenAI ImageGen 65f4c354-4d0a-457e-895d-96c93a8c9087 from original Gart atlas. Run python docs/qa/gart_idle_v2/pack.py at repository root. Candidate SHA256 409b3819f8151d4b01b42b93d88162e68c3f9681264f276e84eefdee531f32bf. Rights inventory and owner acceptance pending. Exclude temporary workflow from main.
+
+## V2 walk · QA only
+
+[Native run f74bfecc](https://github.com/zampolit73/Misdeal/actions/runs/49029136636) passed. [Muted 1x comparison](walk-ab.mp4) from 8.1 s, idle V2 on left and walk V2 on right. All five checksums verified. Gameplay and PCM hashes identical to idle test above. Same 40 attacks, 40 damage events, result sample 1294. Only cells 6–11 changed vs candidate.webp. 25 distinct poses, exclusive walk bottom 93. Cape now opens on the first step. Check abrupt arm shift on walk 1→2 (zero-based) and narrower original attack silhouette before considering promotion. Next focus on the arm swing and transition into attack. Banner remains separate. No runtime promotion.
+
+![Gart walking comparison](walk-ab.jpg)
+
+OpenAI ImageGen d30f6aeb-44fe-4a95-84a4-b0ca9becb018 from V2 source and original atlas. In this directory run `cat stride.part* > stride.png` (SHA256 99e9daccc4d1a35e62e8e799b02130f40148c0b820568e0810dc2880d91399a7), then python walk.py with Pillow. Rights inventory pending.

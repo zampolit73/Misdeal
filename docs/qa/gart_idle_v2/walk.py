@@ -12,4 +12,4 @@ for j,i in enumerate([0,1,5,3,4,2]):
  print(d.getbbox())
  b.paste(d,(96*j,96))
 b.save('walk.webp',lossless=True,exact=True)
-b.crop((0,0,576,288)).resize((1152,576),0).save('/tmp/walk.png')
+b.crop((0,0,576,288)).resize((1152,576),0).save('walk-preview.png')
