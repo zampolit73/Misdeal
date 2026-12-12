@@ -1,0 +1,15 @@
+name: Gart package inventory
+on:
+  push:
+    branches: [qa/gart-inventory2]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - run: python3 scripts/dev/check_licenses.py --inventory
