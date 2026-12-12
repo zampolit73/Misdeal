@@ -23,3 +23,12 @@ OpenAI ImageGen d30f6aeb-44fe-4a95-84a4-b0ca9becb018 from V2 source and original
 ![Windup through interruption](attack-ab.jpg)
 
 OpenAI ImageGen 92d056e7-dea9-4661-b6d7-6ddb3b7ce78c referenced the first three rows of walk.webp at 2x. Run python attack.py in this directory with Pillow. Joined attack.part* SHA256 2bd00ce766952840802c6e914b5054cf1a6339edf7886a42b34161d422a228bd. Output SHA256 840d5241798da9bd228d6ba2869f763d244a5d7f67cbd5b9e1a0d38cee4c0b27.
+
+## V2 complete atlas · QA only
+
+[Godot recording a070435](https://github.com/zampolit73/Misdeal/actions/runs/49031291887) passed. 5/5 evidence checksums verified. [Hit](hit-ab.mp4) and [fall](fall-ab.mp4) are synchronized muted real-time crops, previous attack test left, complete V2 right. [All 25 poses](roster.png). Same gameplay and PCM hashes as above, 40 attacks and 40 damage events, result sample 1294. All nine new poses displayed. First hit engine frames 608/616/621, death 927/933/939/944/951/957. 24/25 displayed over fight, attack index 0 absent. Knight partly hides the last three poses. All nine cells share exclusive bottom 93. Only cells 18–20 and 24–29 changed.
+
+![First interruption](hit-ab.jpg)
+![Collapse](fall-ab.jpg)
+
+OpenAI ImageGen 74b14e6e-0b5a-4962-b92b-fb153e4c5883 based on 2x attack.webp. Run python fall.py with Pillow here. Joined source SHA256 d9f0350e67e648811b1ddef058ce66125e9b47bc05ce7835b1a675b239410e41. Complete gart_v2.webp SHA256 38cb7575b7f45aea50dabb989549fedc54fe27661e75278508f45298711678bb. Next compare entire V2 against production at 960×540 and 1280×720 including walk arm shift and alternate encounter without deserters. Check rights inventory and owner acceptance before integrating only final art. Wave banner separate. No runtime edits.
