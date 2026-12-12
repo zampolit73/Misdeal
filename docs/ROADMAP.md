@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Cards 4.4 current checkpoint:** [integrated visual audit](qa/CARDS_44_CHECKPOINT.md) — QA `6c4d016`, 53 isolated fixtures per resolution, 126 planned frames; Cards 4.2 retest and audit running. Camp remains in main; reward candidate only in QA. Q08 paused, Kennels gated.
+
 **Cards 4.3 current checkpoint:** [camp integrated / relic retest](qa/CARDS_43_CHECKPOINT.md) — Camp 4.1 in main `999243b`, 524/524 GUT and native PASS. Relic 4.2 native PASS, 523/525 GUT; test-only precision repair `c6075f4` awaiting retest. Preserve Q08 pause and Kennels gate.
 
 **Cards 4.2 current checkpoint:** [relic size and reward readability](qa/CARDS_42_CHECKPOINT.md) — candidate `16afdbc` on `qa/cards42-relic-readability`; native/GUT running. Camp 4.1 also remains in QA. No new runtime promotion. Preserve archive, Q08 pause and Kennels gate.
