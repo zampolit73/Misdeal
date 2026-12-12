@@ -1,0 +1,19 @@
+extends SceneTree
+func _init():
+	var a = Image.load_from_file("base.webp")
+	var b = Image.load_from_file("v32.webp")
+	assert(b.get_size()==Vector2i(576,480))
+	var poses = {}
+	for j in 5:
+		for i in 6:
+			var rect = Rect2(i*96,j*96,96,96)
+			var frame = b.get_region(rect)
+			assert(frame.is_invisible()==(i >= [4,6,6,3,6][j]))
+			if j==1:
+				assert(frame.get_used_rect().end.y==93)
+				rect.size.y=64
+				poses[frame.get_data().hex_encode()]=true
+			assert(a.get_region(rect).get_data()==b.get_region(rect).get_data())
+	assert(poses.size()==6)
+	print("PASS 30 cells, 6 unique walks, top 64 unchanged")
+	quit()
