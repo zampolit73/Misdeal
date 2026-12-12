@@ -1,8 +1,8 @@
-name: Gart walk V2 native
+name: Gart attack V2 native
 
 on:
   push:
-    branches: [qa/gart-walk-v2]
+    branches: [qa/gart-attack-v2]
 permissions:
   contents: read
 
@@ -25,7 +25,7 @@ jobs:
           set -euo pipefail
           dest="$RUNNER_TEMP/natural-av/art"
           asset=assets/pixel/units/act2_golden_harvest/gart.webp.b64
-          base64 -w0 docs/qa/gart_idle_v2/walk.webp > "$asset"
+          base64 -w0 docs/qa/gart_idle_v2/attack.webp > "$asset"
           git diff --stat
       - name: Import and prepare native video tools
         shell: bash
@@ -67,7 +67,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gart-walk-v2-native
+          name: gart-attack-v2-native
           path: |
             ${{ runner.temp }}/natural-av/
             !${{ runner.temp }}/natural-av/native.avi
