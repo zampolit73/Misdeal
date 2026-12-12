@@ -218,6 +218,22 @@
   ],
   "new_resources": [
     {
+      "id": "firepot-v3-idle-concept",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "2026-12-12 Firepot V3 idle concept, generation d9858599-2126-49fa-9875-ce268ef46842; native 96x96 review cell",
+      "obtained_on": "2026-12-12",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original generated concept using internal existing Firepot role and project style only. Source PNG retained in conversation with exact digest in evidence; normalized review cell archived here, not a runtime atlas. No third-party asset identified; tool terms and commercial release clearance remain outstanding.",
+      "evidence": "docs/qa/ENEMY_ART_MOTION_NEXT.md",
+      "files": {
+        "assets/source_archive/enemy_visual_upgrade/firepot_v3_idle_concept.webp": "fb58ee319ff75a055edfa9584c0d5ce995d772c63f3acbed82f6361c85174125"
+      }
+    },
+    {
       "id": "act2-convoy-road-scale-v2",
       "status": "verified",
       "origin": "generated",
