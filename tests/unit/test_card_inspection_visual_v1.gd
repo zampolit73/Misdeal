@@ -114,6 +114,42 @@ func test_reward_reader_uses_live_upgrade_and_never_claims() -> void:
 	assert_false(reward.reward_completed)
 	assert_eq(get_viewport().gui_get_focus_owner(), button)
 
+func test_printed_reader_uses_exact_b_stock_and_keeps_full_copy() -> void:
+	var reader := READER.instantiate()
+	add_child_autofree(reader)
+	await get_tree().process_frame
+	var printed := preload("res://scripts/ui/tarot_printed_face.gd")
+	var unified := preload("res://scripts/ui/unified_card_skin.gd")
+	var art := preload("res://scripts/ui/card_art_catalog.gd").get_run_card_texture("bone_warden")
+	var copy := "Полное описание карты. ".repeat(30)
+	reader.present("КОСТЯНОЙ НАДЗИРАТЕЛЬ", "БОСС", copy, art, "Дополнительное правило")
+	var frame := reader.frame.get_node("DS3InspectFrame") as TextureRect
+	var aperture := reader.frame.get_node("DS3InspectPrintedAperture") as TextureRect
+	assert_eq(frame.size, Vector2(211, 338))
+	assert_eq(frame.texture, printed.rank_face("БОСС"))
+	assert_true(frame.get_node("PaperCut").visible)
+	assert_true(unified.is_open_face(frame))
+	assert_eq(aperture.get_rect(), reader.lore_art.get_rect())
+	assert_eq(reader.lore_art.texture, art)
+	assert_eq(reader.lore_body.text, copy)
+	assert_eq(reader.annotation.text, "Дополнительное правило")
+	assert_true(reader.annotation.visible)
+	var physical_title: Label = reader.frame.get_node("DS3InspectCardTitle")
+	assert_eq(physical_title.text, "КОСТЯНОЙ НАДЗИРАТЕЛЬ")
+	# The stock has a fixed engraved rule at y=243.5. Neither text area
+	# may overlap it: use the exact offer title grid above the ornament.
+	assert_eq(physical_title.position - frame.position, Vector2(13, 194))
+	assert_lt(physical_title.get_rect().end.y, frame.position.y + 243.5)
+	var hint: Label = reader.frame.get_node("DS3InspectCardHint")
+	assert_gt(hint.position.y, frame.position.y + 243.5)
+	assert_eq(reader.lore_body.position, Vector2(402, 170))
+	reader.present("МОГИЛЬНЫЙ ЗВОН", "БОЙ", "Описание", art)
+	assert_eq(frame.texture, printed.rank_face(""))
+	assert_false(reader.annotation.visible)
+	assert_eq(reader.lore_body.text, "Описание")
+	assert_true(frame.get_node("PaperCut").visible)
+
+
 func _key(reader: Control, code: Key) -> void:
 	var event := InputEventKey.new()
 	event.keycode = code

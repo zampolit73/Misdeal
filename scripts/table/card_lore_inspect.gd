@@ -109,12 +109,14 @@ func present(card_title: String, card_type: String, full_text: String, card_art:
 	var physical_title := frame.get_node_or_null("DS3InspectCardTitle") as Label
 	if physical_title != null:
 		physical_title.text = card_title
+		_fit_physical_title(physical_title)
 	var physical_type := frame.get_node_or_null("DS3InspectCardType") as Label
 	if physical_type != null:
 		# The full type/role is always on the right; the small tab uses its
 		# existing leading category, not a newly invented classification.
 		physical_type.text = card_type.get_slice(" • ", 0)
-		_fit_line(physical_type, 10, 7)
+		_fit_line(physical_type, 13, 9)
+		CARD_DS3_SKIN.update_inspection_rank(frame, physical_type.text)
 	lore_kind.text = card_type
 	_fit_line(lore_kind, 18, 14)
 	lore_body.text = full_text
@@ -220,3 +222,12 @@ func _fit_line(label: Label, preferred: int, smallest: int) -> void:
 	while point > smallest and font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, point).x > label.size.x:
 		point -= 1
 	label.add_theme_font_size_override("font_size", point)
+
+
+func _fit_physical_title(label: Label) -> void:
+	var font := label.get_theme_font("font")
+	for point in [18, 17, 16, 15, 14, 13, 12]:
+		label.add_theme_font_size_override("font_size", point)
+		var measured := font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_CENTER, label.size.x - 2.0, point)
+		if measured.y <= minf(label.size.y, font.get_height(point) * 3.0 + 2.0):
+			break
