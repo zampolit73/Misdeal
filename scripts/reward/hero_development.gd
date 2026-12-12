@@ -4,6 +4,10 @@ signal chosen(index: int)
 signal inspect_input(event: InputEvent, index: int)
 
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
+const PRINTED := preload("res://scripts/ui/tarot_printed_face.gd")
+const PRINTED_POSITIVE := Color("#344129")
+const PRINTED_NEGATIVE := Color("#732d31")
+const PRINTED_DISABLED := Color("#63503d")
 const UI := preload("res://scripts/ui/wizard_reliquary.gd")
 const ART := "res://assets/pixel/ui/reward_development_v1/"
 const LAYOUT := preload("res://assets/pixel/ui/reward_development_v1/layout_1280x720.json")
@@ -14,9 +18,11 @@ var _quote: Label
 var _stats: Label
 var _locked := false
 var _picked := -1
+var _printed_pilot := false
 
 
-func build(offers: Array[Dictionary], title: String, stage: String, hint: String) -> void:
+func build(offers: Array[Dictionary], title: String, stage: String, hint: String, printed_pilot := false) -> void:
+	_printed_pilot = printed_pilot
 	name = "HeroDevelopment"
 	z_index = 100
 	size = Vector2(1280, 720)
@@ -55,16 +61,31 @@ func _build_card(slot: Dictionary, offer: Dictionary, _colors: Dictionary) -> Bu
 	_buttons.append(button)
 
 	var extent := area.size
-	var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, extent), 0.45, "UnifiedCardFrame", true)
-	var art := UI.picture(button, offer.art, UNIFIED.art_rect(extent))
-	UNIFIED.fit_art(art, UNIFIED.art_rect(extent))
-	UNIFIED.label(button, "Role", offer.role, Rect2(15, 8, extent.x - 30, 34), 15, UNIFIED.INK, true)
-	UNIFIED.label(button, "Title", offer.title, Rect2(16, extent.y * 0.46, extent.x - 32, 53), 21, UNIFIED.INK, true)
+	var stock: Dictionary = {}
+	if _printed_pilot:
+		stock = PRINTED.textures()
+		stock["face"] = PRINTED.unruled_face()
+	var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, extent), 0.45, "UnifiedCardFrame", true, stock)
+	var window := UNIFIED.art_rect(extent)
+	var art := UI.picture(button, offer.art, window)
+	UNIFIED.fit_art(art, window)
+	if _printed_pilot:
+		art.name = "DevelopmentArt"
+		var aperture := UI.picture(button, PRINTED.aperture(), window)
+		aperture.name = "PrintedAperture"
+		aperture.stretch_mode = TextureRect.STRETCH_SCALE
+		aperture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	var ink := PRINTED.INK if _printed_pilot else UNIFIED.INK
+	UNIFIED.label(button, "Role", offer.role, Rect2(15, 8, extent.x - 30, 34), 15, ink, true)
+	UNIFIED.label(button, "Title", offer.title, Rect2(16, extent.y * 0.46, extent.x - 32, 53), 21, ink, true)
 	_build_effect(button, Rect2(16, extent.y * 0.46 + 55, extent.x - 32, extent.y * 0.54 - 115), offer.effect, slot)
 	var cta := UNIFIED.action(button, Rect2(25, extent.y - 54, extent.x - 50, 42), "ВЫБРАТЬ", 19)
 	var refresh := func() -> void:
 		UNIFIED.refresh(button, frame, cta, _locked and _picked == index)
 		cta.get_node("Caption").text = "ВЫБРАНО" if _locked and _picked == index else "ВЫБРАТЬ"
+		if _printed_pilot:
+			cta.self_modulate = Color("#795737")
+			cta.get_node("Caption").add_theme_color_override("font_color", PRINTED_DISABLED if button.disabled and _picked != index else PRINTED.INK)
 	button.mouse_entered.connect(refresh)
 	button.mouse_exited.connect(refresh)
 	button.focus_entered.connect(refresh)
@@ -96,6 +117,8 @@ func _build_effect(button: Button, area: Rect2, effect: String, slot: Dictionary
 		if line.ends_with("ИНТЕРВАЛ АТАК"):
 			penalty = line.begins_with("+")
 		var ink := UNIFIED.NEGATIVE if penalty else UNIFIED.POSITIVE
+		if _printed_pilot:
+			ink = PRINTED_NEGATIVE if penalty else PRINTED_POSITIVE
 		var label := UNIFIED.label(button, "Effect%d" % i, "", Rect2(area.position + Vector2(0, i * row_height), Vector2(area.size.x, row_height)), font_size, ink)
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.text = line

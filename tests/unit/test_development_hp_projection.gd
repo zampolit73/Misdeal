@@ -53,7 +53,7 @@ func test_actual_development_card_and_reader_show_projection() -> void:
 	var line := card.get_node("Effect1") as Label
 	assert_string_contains(line.text, expected)
 	assert_true(line.text.begins_with("−"))
-	assert_eq(line.get_theme_color("font_color"), reward._development.UNIFIED.NEGATIVE)
+	assert_eq(line.get_theme_color("font_color"), reward._development.PRINTED_NEGATIVE)
 	await get_tree().process_frame
 	assert_true(line.get_line_count() * line.get_theme_font("font").get_height(line.get_theme_font_size("font_size")) <= line.size.y + 1.0)
 	assert_false(RunState.has_hero_upgrade("mage_glass_heart"))
