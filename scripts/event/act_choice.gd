@@ -134,6 +134,8 @@ func _build_choice_view() -> void:
 			leave_button.set_meta("event_no_reward", true)
 		cards.append(leave_button)
 	choice_view.ledger_pilot = active_card.card_id == "blood_ledger"
+	# Cards 3.8: explicit isolated event pilot; no other event opts in yet.
+	choice_view.printed_pilot = active_card.card_id == "blood_ledger"
 	for button in cards:
 		if button.visible:
 			CHOICE_COPY.prepare(button)

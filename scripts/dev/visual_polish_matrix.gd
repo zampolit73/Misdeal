@@ -29,7 +29,7 @@ func _run() -> void:
 	# Extra physical states are opt-in to keep the full matrix contract at 61.
 	if args.size() == 3:
 		kinds.append_array(["table_hover_tilt", "table_press", "class_knight_lift",
-			"event_blood_ledger_lift", "reward_major_upgrade_lift", "reward_elite_artifact_lift",
+			"event_blood_ledger_lift", "event_blood_ledger_poor", "reward_major_upgrade_lift", "reward_elite_artifact_lift",
 			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_offer_scope", "act2_boss_printed", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss", "table_r3_deal", "cards11_types_shop", "cards11_types_rest", "cards11_types_artifact", "cards11_types_special", "cards11_types_elite"])
 	for kind in kinds:
 		if args.size() == 3 and kind not in args[2].split(","):
@@ -124,8 +124,8 @@ func _fixture(kind: String) -> void:
 			state.set("claimed_upgrade_tiers", claimed)
 	elif kind.begins_with("event_") or kind.begins_with("shop_"):
 		path = "event/act_choice.tscn"
-		state.set("active_card_id", "gravedigger_shop" if kind.begins_with("shop_") else ("moon_seal" if kind == "event_resolved" else kind.trim_prefix("event_")))
-		state.set("gold", 0 if kind == "shop_poor" else 100)
+		state.set("active_card_id", "gravedigger_shop" if kind.begins_with("shop_") else ("moon_seal" if kind == "event_resolved" else ("blood_ledger" if kind == "event_blood_ledger_poor" else kind.trim_prefix("event_"))))
+		state.set("gold", 0 if kind in ["shop_poor", "event_blood_ledger_poor"] else 100)
 		if kind == "event_bone_tax":
 			state.call("choose_protagonist", "mage")
 			state.call("recruit_companion", "knight", "native visual QA")

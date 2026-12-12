@@ -2,7 +2,7 @@ extends RefCounted
 ## Physical Cards C · event-choice motion delegates to the shared card behavior.
 ## Decoration and tactile response only; no gameplay input or state mutation.
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
-const VISUALS := ["DecisionFrame", "ChoiceArt", "ActionType", "Copy"]
+const VISUALS := ["DecisionFrame", "ChoiceArt", "DecisionPrintedAperture", "ActionType", "Copy"]
 const GOLD_INK := Color("e8cb95")
 const BLOOD_INK := UNIFIED.NEGATIVE
 const FREE_INK := UNIFIED.COPY

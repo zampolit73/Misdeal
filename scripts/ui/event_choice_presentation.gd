@@ -15,6 +15,7 @@ const BACKDROP_GRADE := Color(0.91, 0.86, 0.83)
 const ROW_BOUNDS := Rect2(96, 169, 1088, SKIN.HEIGHT)
 
 var ledger_pilot := false
+var printed_pilot := false
 var _cards: Array[Button] = []
 var _actions: Array[Button] = []
 var _pending: Button
@@ -89,6 +90,8 @@ func build(surface: Control, row: HBoxContainer, title: Label, quote: Label, des
 		for button in _cards:
 			_enlarge_copy(button, width)
 	for button in _cards:
+		if printed_pilot:
+			SKIN.ink_copy(button)
 		PHYSICAL.prepare_motion(button)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 14)
@@ -118,7 +121,7 @@ func show_result(continue_button: Button = null, expanded_receipt := false) -> v
 		var action := button.get_node("Copy/UnifiedAction") as TextureRect
 		action.texture = UNIFIED.button_texture("pressed" if button == _pending else "disabled")
 		action.get_node("Caption").text = "ВЫБРАНО" if button == _pending else "ЗАВЕРШЕНО"
-		action.get_node("Caption").add_theme_color_override("font_color", UNIFIED.GOLD if button == _pending else UNIFIED.DISABLED)
+		action.get_node("Caption").add_theme_color_override("font_color", (SKIN.PAPER_INK if button == _pending else SKIN.PAPER_MUTED) if printed_pilot else (UNIFIED.GOLD if button == _pending else UNIFIED.DISABLED))
 		_shade_card(button, 1.16 if button == _pending else 0.8)
 		button.focus_mode = Control.FOCUS_NONE
 	_result.show()
@@ -176,7 +179,7 @@ func _build_card(button: Button, index: int, width: int) -> bool:
 	art.modulate = Color("d6cec8") if button.disabled else Color.WHITE
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_place(art, UNIFIED.art_rect(button.custom_minimum_size, SKIN.SPLIT))
-	SKIN.mount(button, button.custom_minimum_size)
+	SKIN.mount(button, button.custom_minimum_size, printed_pilot)
 	_shade_card(button, 0.95 if button.disabled else 1.0)
 	var category := _label(button, "ActionType", "%s  /  %s" % [ROMAN[index], kind],
 		Rect2(20, 8, width - 40, 34), 16, accent, false)
@@ -329,6 +332,9 @@ func _shade_card(button: Button, brightness: float, raised: bool = false) -> voi
 func _enlarge_copy(button: Button, width: int) -> void:
 	var art := button.get_node("ChoiceArt") as TextureRect
 	art.size.y -= SKIN.COPY_EXPANSION
+	var aperture := button.get_node_or_null("DecisionPrintedAperture") as TextureRect
+	if aperture != null:
+		aperture.size = art.size
 	var copy := button.get_node("Copy") as Control
 	# Preserve spacing of every header, rule, seal and value; keep the
 	# restriction and printed action fixed along the lower edge.
