@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+- 2026-12-12 Cards 4.9: verified adaptive decision copy and common row expansion integrated at 70799c0; Linux/Windows 526/526, 32 native frames. No gameplay change; owner visual/rights gates open.
+
 **Cards 4.8 current checkpoint:** [Fate promotion and final decision gate](docs/qa/CARDS_48_CHECKPOINT.md) — Fate in main `08acf9c`, 526/526 GUT + 24 frames. Baseline Windows green. Final decision compromise (15 enabled / 14 disabled) combined QA `6050a3b`, Linux/Windows pending; no decision promotion. Q08 paused, Kennels gated.
 
 **Cards 4.7 current checkpoint:** [decision and Fate fit repairs / Windows QA](docs/qa/CARDS_47_CHECKPOINT.md) — combined 4.4 green; decision retest `2a0e7af`, Fate retest `0f29883`, Windows baseline `2047098`. No runtime promotion; exact B and local Windows visual review open. Q08 paused, Kennels gated.
