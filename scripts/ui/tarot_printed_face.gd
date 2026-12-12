@@ -12,7 +12,6 @@ const BODY_INK := Color("#24180f")
 static var _faces: Dictionary = {}
 static var _aperture: Texture2D
 static var _seal: Texture2D
-static var _unruled_face: Texture2D
 
 static func _distance(p: Vector2, inset: float, radius: float) -> float:
 	var q := p.abs() - Vector2(SIZE) * 0.5 + Vector2.ONE * (inset + radius)
@@ -39,10 +38,11 @@ static func _paper_sample(ref: Image, x: int, y: int) -> Color:
 	var v := posmod(y + int(x / 7), 168)
 	return ref.get_pixel(168 + mini(u, 167 - u), 296 + mini(v, 167 - v))
 
-static func rank_face(type_label: String) -> Texture2D:
+static func rank_face(type_label: String, engraved_rule := true) -> Texture2D:
 	var key := type_label if type_label in ["ЭЛИТА", "БОСС"] else "ordinary"
-	if _faces.has(key):
-		return _faces[key] as Texture2D
+	var cache_key := key if engraved_rule else key + "_unruled"
+	if _faces.has(cache_key):
+		return _faces[cache_key] as Texture2D
 	var dark := (STOCK.textures()["face"] as Texture2D).get_image()
 	var ref := _reference_image()
 	var image := Image.create_empty(SIZE.x, SIZE.y, false, Image.FORMAT_RGBA8)
@@ -97,24 +97,19 @@ static func rank_face(type_label: String) -> Texture2D:
 	# Printed lower corner flourishes; no text is baked into the face.
 	var corners := Image.new()
 	var corner_svg := '<svg xmlns="http://www.w3.org/2000/svg" width="422" height="676" viewBox="0 0 422 676"><g fill="none" stroke="#3f2615" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g id="corner"><path d="M19 612Q29 640 66 658H19Z M22 617Q35 630 43 644T62 654 M24 653Q24 632 35 638Q47 646 34 650Q27 646 32 643 M42 651q7 -13 16 -2 M27 628q13 -1 16 9 M24 655h20 M21 620v33"/><path d="M28 626l5 4-5 2z M45 648l7 3-5 4z" fill="#51331b"/></g><path d="M403 612Q393 640 356 658H403Z M400 617Q387 630 379 644T360 654 M398 653Q398 632 387 638Q375 646 388 650Q395 646 390 643 M380 651q-7 -13 -16 -2 M395 628q-13 -1 -16 9 M398 655h-20 M401 620v33"/><path d="M394 626l-5 4 5 2z M377 648l-7 3 5 4z" fill="#51331b"/><path d="M91 487H197M225 487H331" stroke-width="1.3"/><path d="M211 481l3 6-3 6-3-6z" fill="#3f2615"/></g></svg>'
+	if not engraved_rule:
+		# Omit the offer-only ornament at render time; never smear paper pixels.
+		corner_svg = corner_svg.replace('<path d="M91 487H197M225 487H331" stroke-width="1.3"/><path d="M211 481l3 6-3 6-3-6z" fill="#3f2615"/>', "")
 	if corners.load_svg_from_string(corner_svg) == OK:
 		corners.convert(Image.FORMAT_RGBA8)
 		image.blend_rect(corners, Rect2i(Vector2i.ZERO, SIZE), Vector2i.ZERO)
-	_faces[key] = ImageTexture.create_from_image(image)
-	return _faces[key] as Texture2D
+	_faces[cache_key] = ImageTexture.create_from_image(image)
+	return _faces[cache_key] as Texture2D
 
 # Alternate text grids (decisions, development) keep B paper and edge but
 # need to place their own rules. Never mutate the cached canonical offer face.
 static func unruled_face() -> Texture2D:
-	if _unruled_face == null:
-		var image := rank_face("").get_image()
-		for y in range(478, 496):
-			for x in range(87, 335):
-				var before := image.get_pixel(x, 477)
-				var after := image.get_pixel(x, 496)
-				image.set_pixel(x, y, before.lerp(after, float(y - 477) / 19.0))
-		_unruled_face = ImageTexture.create_from_image(image)
-	return _unruled_face
+	return rank_face("", false)
 
 static func textures() -> Dictionary:
 	var result := STOCK.textures().duplicate()
