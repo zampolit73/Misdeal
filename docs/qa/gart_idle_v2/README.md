@@ -32,3 +32,9 @@ OpenAI ImageGen 92d056e7-dea9-4661-b6d7-6ddb3b7ce78c referenced the first three 
 ![Collapse](fall-ab.jpg)
 
 OpenAI ImageGen 74b14e6e-0b5a-4962-b92b-fb153e4c5883 based on 2x attack.webp. Run python fall.py with Pillow here. Joined source SHA256 d9f0350e67e648811b1ddef058ce66125e9b47bc05ce7835b1a675b239410e41. Complete gart_v2.webp SHA256 38cb7575b7f45aea50dabb989549fedc54fe27661e75278508f45298711678bb. Next compare entire V2 against production at 960×540 and 1280×720 including walk arm shift and alternate encounter without deserters. Check rights inventory and owner acceptance before integrating only final art. Wave banner separate. No runtime edits.
+
+## Final comparison · 13 December 2026
+
+[Clean staged package](https://github.com/zampolit73/Misdeal/commit/5be77302ccbd636b9f6063fe1657ed9b125eec41) · [full history inventory PASS](https://github.com/zampolit73/Misdeal/actions/runs/49032571608). Main 3ec0419 registers the roster only. Do not merge this QA branch. Package contains no workflow. Owner visual acceptance pending. Release audit separate.
+
+[1280×720 original vs V2](compare720.mp4) from original 9c9270d vs a070435, 1x muted crops. [Native PNG run](https://github.com/zampolit73/Misdeal/actions/runs/49032535027): verified 92 PNGs of 960×540, 23 per job. Movie Maker containers still encoded 1280×720, so use direct framebuffer captures for small resolution. Same revision, different atlas per pair, seed 713. All 16 evidence hashes passed. Entire JSONL and PCM WAV byte-identical within each pair. Default 40 attacks / result 1294, deserters_left 31 / 913. [Default](normal.jpg) · [Gart alone in wave two](alone.jpg). Left original, right V2. Mantle and contact read better. Arm still shifts abruptly in walk 1→2. Next test an intermediate forearm angle preserving foot placement, compare on the same fixtures, then present for approval. Banner overlap separate. No runtime promotion.
