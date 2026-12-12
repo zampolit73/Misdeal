@@ -30,7 +30,7 @@ func _run() -> void:
 	if args.size() == 3:
 		kinds.append_array(["table_hover_tilt", "table_press", "class_knight_lift",
 			"event_blood_ledger_lift", "reward_major_upgrade_lift", "reward_elite_artifact_lift",
-			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss", "table_r3_deal", "cards11_types_shop", "cards11_types_rest", "cards11_types_artifact", "cards11_types_special", "cards11_types_elite"])
+			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_offer_scope", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss", "table_r3_deal", "cards11_types_shop", "cards11_types_rest", "cards11_types_artifact", "cards11_types_special", "cards11_types_elite"])
 	for kind in kinds:
 		if args.size() == 3 and kind not in args[2].split(","):
 			continue
@@ -312,7 +312,8 @@ func _fixture(kind: String) -> void:
 			push_error("CARDS11_FAIL: wrong/unready offer " + expected_id)
 			quit(1)
 			return
-		if not data.card_preview.is_empty() and (data.card_preview.length() > 56 or description.text != data.card_preview):
+		var authored := preload("res://scripts/table/table_offer_skin.gd").authored_printed_preview(data)
+		if not authored.is_empty() and (authored.length() > 56 or description.text != authored):
 			push_error("CARDS11_FAIL: authored preview not shown intact " + expected_id)
 			quit(1)
 			return
@@ -407,11 +408,26 @@ func _fixture(kind: String) -> void:
 			for card_button: Button in [scene.get_node("Cards/BonePatrolCard"), scene.get_node("Cards/GraveyardCard")]:
 				var data := state.call("get_card", String(card_button.get_meta("card_id", ""))) as RunCardData
 				var copy := card_button.get_node("Description") as Label
-				if data == null or data.card_preview.is_empty() or copy.text != data.card_preview or copy.get_visible_line_count() < copy.get_line_count():
+				var authored := preload("res://scripts/table/table_offer_skin.gd").authored_printed_preview(data) if data != null else ""
+				if authored.is_empty() or copy.text != authored or copy.get_visible_line_count() < copy.get_line_count():
 					push_error("CARDS11_FAIL: first deal authored preview or visible lines")
 					quit(1)
 					return
 			print("CARDS34_FIRST_DEAL_PREVIEW_PASS")
+		if kind == "act2_offer_scope":
+			var count := 0
+			var stock := preload("res://scripts/ui/tarot_card_stock.gd")
+			for node in scene.screen.get_children():
+				if node is Button and String(node.name).begins_with("Offer_"):
+					count += 1
+					if node.has_node("PrintedAperture") or node.has_node("PrintedFooterSeal") or node.get_node("DS3CardFrame").texture != stock.rank_face("") or not node.get_node("Hint").visible or node.size != Vector2(211, 338):
+						cards20_failures.append("Act II inherited printed pilot")
+						push_error("CARDS20_FAIL: Act II scope")
+			if count != 2:
+				cards20_failures.append("Act II first offer count")
+				push_error("CARDS20_FAIL: Act II offer coverage")
+			else:
+				print("CARDS34_ACT2_SCOPE_PASS: ", count, " dark offers")
 		await _save(capture_name, path)
 	if kind == "end_full":
 		scene.get_node("SummaryScroll").scroll_vertical = 100000

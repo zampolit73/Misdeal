@@ -7,7 +7,6 @@ script = ExtResource("1_card")
 card_id = "gravedigger_shop"
 title = "ЛАВКА МОГИЛЬЩИКА"
 card_text = "Могильщик продаёт чужие боевые секреты — по одному для каждого героя."
-card_preview = "По одному боевому секрету на героя."
 wizard_line = "Покупай. Деньги всё равно не переживут тебя."
 type_label = "ЛАВКА"
 tier = 1

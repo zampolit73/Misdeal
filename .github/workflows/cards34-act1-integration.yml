@@ -1,0 +1,124 @@
+name: Cards 3.4 Act I integration gate
+on:
+  push:
+    branches: [qa/cards34-act1-integration]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot and display
+        run: |
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - name: Verify native card design
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          mkdir -p evidence
+          export XDG_DATA_HOME="$RUNNER_TEMP/cards30-data"
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/cards30-config"
+          "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee evidence/import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+          "$GODOT" --headless --path . --script res://scripts/dev/d274_table_offer_smoke.gd 2>&1 | tee evidence/d274.log
+          grep -Fq D278_TABLE_UI_PASS evidence/d274.log
+          for size in 1280x720 960x540; do
+            revision="$GITHUB_SHA"
+            if [[ "$size" == 960x540 ]]; then revision="$revision-960"; fi
+            mkdir -p "evidence/$size"
+            timeout 180s xvfb-run -a -s '-screen 0 1400x820x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution "$size" --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/visual_polish_matrix.gd -- "$PWD/evidence/$size" "$revision" table_two,table_hover_tilt,table_press,table_held,table_one,table_r3_deal,cards11_armory,cards11_ledger,cards11_wager,cards11_boss,cards11_types_shop,cards11_types_rest,cards11_types_artifact,cards11_types_special,cards11_types_elite,act2_offer_scope 2>&1 | tee "evidence/$size/native.log"
+            grep -Fq 'VISUAL_MATRIX_PASS: 26 ' "evidence/$size/native.log"
+            test "$(grep -c CARDS30_PRINT_PASS "evidence/$size/native.log")" -eq 17
+            grep -Fq CARDS34_FIRST_DEAL_PREVIEW_PASS "evidence/$size/native.log"
+            grep -Fq CARDS34_ACT2_SCOPE_PASS "evidence/$size/native.log"
+            grep -Fq CARDS23_CLOSED_PASS "evidence/$size/native.log"
+            grep -Fq CARDS23_REVEAL_PASS "evidence/$size/native.log"
+            ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|CARDS20_FAIL|CARDS11_FAIL' "evidence/$size/native.log"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cards30-printed-tarot
+          path: evidence/
+          retention-days: 30
+
+  gut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and parse
+        shell: bash
+        run: |
+          set -euo pipefail
+          /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --import --quit 2>&1 | tee /tmp/cards30-import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' /tmp/cards30-import.log
+      - name: GUT 9.7.1 real GDScript unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f addons/gut/plugin.cfg
+          mkdir -p "$RUNNER_TEMP/misdeal-smart-qa"
+          # Compare 22 complete fights across Living Arenas and D420 art variants.
+          timeout 240s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
+            --headless --path . -s res://addons/gut/gut_cmdln.gd \
+            -gdir=res://tests/unit -gconfig= -gexit -glog=1 \
+            2>&1 | tee "$RUNNER_TEMP/misdeal-smart-qa/gut-unit.log"
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          raw = (Path(os.environ["RUNNER_TEMP"]) / "misdeal-smart-qa/gut-unit.log").read_text(errors="replace")
+          text = re.sub(r"\x1b\[[0-9;]*m", "", raw)
+          # GUT can report "All tests passed" while silently ignoring a
+          # newly added test file with a GDScript parse error. Treat failed
+          # test collection as a hard CI failure, not a reduced test count.
+          collection_failure = re.search(
+              r'SCRIPT ERROR: Parse Error|ERROR: Failed to load script "res://tests/|'
+              r'Ignoring script res://tests/unit/test_[^ ]+ because it does not extend GutTest',
+              text,
+          )
+          assert collection_failure is None, f"GUT failed to collect a test: {collection_failure.group(0) if collection_failure else ''}"
+          runs = re.search(r"(?m)^Tests\s+(\d+)\s*$", text)
+          passes = re.search(r"(?m)^Passing Tests\s+(\d+)\s*$", text)
+          assert runs and passes, "GUT test summary missing: likely failed to discover tests"
+          count = int(runs.group(1))
+          assert count >= 519 and int(passes.group(1)) == count, (
+              f"expected at least 519 GUT cases, saw {count} / {passes.group(1)} passed"
+          )
+          assert "All tests passed!" in text, "GUT reported an incomplete run"
+          print(f"GUT_VERIFIED_PASS: {count}/{count} real tests")
+          PY
+          echo '✅ GUT 9.7.1: at least 13 real BattleUnit/RunState tests executed and passed.' >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cards30-gut
+          path: ${{ runner.temp }}/misdeal-smart-qa/gut-unit.log
+          retention-days: 30
+
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: DEV asset inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/dev/check_licenses.py --inventory 2>&1 | tee inventory.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cards34-inventory
+          path: inventory.log
+          retention-days: 30

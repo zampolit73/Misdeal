@@ -255,6 +255,25 @@ func test_ds3_table_faces_use_stock_without_replacing_live_art() -> void:
 	assert_eq(frame.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 
 
+func test_printed_previews_do_not_mutate_canonical_cards() -> void:
+	var skin := preload("res://scripts/table/table_offer_skin.gd")
+	var expected := {
+		"lost_purse": "Монеты в кошеле. Мёртвая рука сжимается.",
+		"whispering_well": "Чёрная вода шепчет знакомыми голосами.",
+		"bone_warden": "Удар по площади. Подкрепление при 50% здоровья.",
+		"gravedigger_shop": "По одному боевому секрету на героя.",
+		"ash_rest": "Тёплый пепел хранит следы былых спутников.",
+		"wizard_tithe": "Золото, кровь или долг волшебнику.",
+	}
+	for id: String in expected:
+		var card := load("res://resources/cards/%s.tres" % id) as RunCardData
+		assert_not_null(card)
+		var original := card.card_text
+		assert_eq(skin.authored_printed_preview(card), expected[id])
+		assert_true(skin.authored_printed_preview(card).length() <= 56)
+		assert_eq(card.card_text, original)
+		assert_eq(card.card_preview, "")
+
 func test_nonpilot_table_preserves_dark_stock_and_live_hint() -> void:
 	var ds3 := preload("res://scripts/ui/card_ds3_skin.gd")
 	var stock := preload("res://scripts/ui/tarot_card_stock.gd")
