@@ -384,7 +384,7 @@ static func _mini(host: Control, art: TextureRect, title_plate: ColorRect, title
     var bg := _new_face_stone(host, prefix + "Stone", dimensions)
     bg.position = at
     host.move_child(bg, art.get_index())
-    var frame := UNIFIED.mount(host, Rect2(at, dimensions), UNIFIED.MINI_SPLIT, prefix + "Frame")
+    var frame := UNIFIED.mount(host, Rect2(at, dimensions), UNIFIED.MINI_SPLIT, prefix + "Frame", false, PRINTED.textures())
     host.move_child(frame, art.get_index() - 1)
     var window := UNIFIED.art_rect(dimensions, UNIFIED.MINI_SPLIT, false)
     window.position += at
@@ -392,18 +392,30 @@ static func _mini(host: Control, art: TextureRect, title_plate: ColorRect, title
     var well := _new_art_well(host, well_name, window.position, window.size)
     host.move_child(well, art.get_index())
     UNIFIED.fit_art(art, window)
+    # Miniatures retain the approved board footprint, not the full card layout.
+    var aperture := _new_art(host, prefix + "PrintedAperture", PRINTED.aperture(), window.size)
+    aperture.position = window.position
+    host.move_child(aperture, art.get_index() + 1)
     title_plate.modulate.a = 0.0
     UNIFIED.style_label(title, Rect2(at + Vector2(dimensions.x * 0.06, dimensions.y * 0.73),
-        Vector2(dimensions.x * 0.88, dimensions.y * 0.23)), 11 if dimensions.x < 110 else 13, UNIFIED.GOLD, true, true)
+        Vector2(dimensions.x * 0.88, dimensions.y * 0.23)), 11 if dimensions.x < 110 else 13, PRINTED.INK, true, true)
     title.max_lines_visible = 2
     title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-    UNIFIED.bind_face_preview(host, frame, [frame, well, art, title], "spread" if prefix == "DS3Card" else "mini",
+    UNIFIED.bind_face_preview(host, frame, [frame, well, art, aperture, title], "spread" if prefix == "DS3Card" else "mini",
         prefix == "DS3Card" and host.mouse_filter != Control.MOUSE_FILTER_IGNORE)
 
-static func set_mini_revealed(host: Control, revealed: bool, sidebar: bool = false) -> void:
+static func set_mini_revealed(host: Control, revealed: bool, sidebar: bool = false, rank: String = "") -> void:
     var frame := host.get_node_or_null("DS3SidebarFrame" if sidebar else "DS3CardFrame") as TextureRect
     if frame != null:
-        UNIFIED.set_face_texture(frame, UNIFIED.face(UNIFIED.MINI_SPLIT, not revealed))
+        var face := PRINTED.rank_face(rank)
+        frame.set_meta("open_face", face)
+        UNIFIED.set_face_texture(frame, face if revealed else UNIFIED.face(UNIFIED.MINI_SPLIT, true))
+        # The generic legacy setter knows only its original FRAME silhouette.
+        # Restore the cut only for a revealed custom-stock miniature.
+        frame.get_node("PaperCut").visible = revealed
+    var aperture := host.get_node_or_null("DS3SidebarPrintedAperture" if sidebar else "DS3CardPrintedAperture") as TextureRect
+    if aperture != null:
+        aperture.visible = revealed
     var well := host.get_node_or_null("DS3SidebarArtWell" if sidebar else "DS3ArtWell") as Panel
     if well != null:
         well.visible = revealed
