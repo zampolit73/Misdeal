@@ -134,7 +134,14 @@ func test_printed_reader_uses_exact_b_stock_and_keeps_full_copy() -> void:
 	assert_eq(reader.lore_body.text, copy)
 	assert_eq(reader.annotation.text, "Дополнительное правило")
 	assert_true(reader.annotation.visible)
-	assert_eq(reader.frame.get_node("DS3InspectCardTitle").text, "КОСТЯНОЙ НАДЗИРАТЕЛЬ")
+	var physical_title: Label = reader.frame.get_node("DS3InspectCardTitle")
+	assert_eq(physical_title.text, "КОСТЯНОЙ НАДЗИРАТЕЛЬ")
+	# The stock has a fixed engraved rule at y=243.5. Neither text area
+	# may overlap it: use the exact offer title grid above the ornament.
+	assert_eq(physical_title.position - frame.position, Vector2(13, 194))
+	assert_lt(physical_title.get_rect().end.y, frame.position.y + 243.5)
+	var hint: Label = reader.frame.get_node("DS3InspectCardHint")
+	assert_gt(hint.position.y, frame.position.y + 243.5)
 	assert_eq(reader.lore_body.position, Vector2(402, 170))
 	reader.present("МОГИЛЬНЫЙ ЗВОН", "БОЙ", "Описание", art)
 	assert_eq(frame.texture, printed.rank_face(""))

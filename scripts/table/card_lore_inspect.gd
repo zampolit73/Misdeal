@@ -226,7 +226,7 @@ func _fit_line(label: Label, preferred: int, smallest: int) -> void:
 
 func _fit_physical_title(label: Label) -> void:
 	var font := label.get_theme_font("font")
-	for point in [20, 19, 18, 17, 16, 15, 14]:
+	for point in [18, 17, 16, 15, 14, 13, 12]:
 		label.add_theme_font_size_override("font_size", point)
 		var measured := font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_CENTER, label.size.x - 2.0, point)
 		if measured.y <= minf(label.size.y, font.get_height(point) * 3.0 + 2.0):

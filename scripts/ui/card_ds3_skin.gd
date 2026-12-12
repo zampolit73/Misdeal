@@ -365,9 +365,9 @@ static func apply_inspection(host: Control, illustration: TextureRect) -> bool:
     host.move_child(aperture, illustration.get_index() + 1)
     var category := UNIFIED.label(host, "DS3InspectCardType", "", Rect2(AT + Vector2(13, 6), Vector2(185, 26)), 13, PRINTED.INK, true)
     category.autowrap_mode = TextServer.AUTOWRAP_OFF
-    var title := UNIFIED.label(host, "DS3InspectCardTitle", "", Rect2(AT + Vector2(13, 211), Vector2(185, 77)), 20, PRINTED.INK, true)
+    var title := UNIFIED.label(host, "DS3InspectCardTitle", "", Rect2(AT + Vector2(13, 194), Vector2(185, 48)), 18, PRINTED.INK, true)
     title.max_lines_visible = 3
-    var hint := UNIFIED.label(host, "DS3InspectCardHint", "ИЗ КНИГИ СУДЬБЫ", Rect2(AT + Vector2(13, 288), Vector2(185, 22)), 12, PRINTED.INK)
+    var hint := UNIFIED.label(host, "DS3InspectCardHint", "ИЗ КНИГИ СУДЬБЫ", Rect2(AT + Vector2(13, 260), Vector2(185, 25)), 12, PRINTED.INK)
     var seal := _new_art(host, "DS3InspectPrintedSeal", PRINTED.seal(), Vector2(146, 21))
     seal.position = AT + Vector2(32.5, 310)
     UNIFIED.bind_face_preview(host, frame, [frame, well, illustration, aperture, category, title, hint, seal], "compact")
