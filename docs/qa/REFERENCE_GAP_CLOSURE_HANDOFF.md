@@ -1,5 +1,7 @@
 # DARK FORGE — Reference Gap Closure 7.0 — active continuation checkpoint
 
+**Cards 4.7 current checkpoint:** [decision and Fate fit repairs / Windows QA](CARDS_47_CHECKPOINT.md) — combined 4.4 green; decision retest `2a0e7af`, Fate retest `0f29883`, Windows baseline `2047098`. No runtime promotion; exact B and local Windows visual review open. Q08 paused, Kennels gated.
+
 **Cards 4.6 current checkpoint:** [integrated evidence and Fate readability](CARDS_46_CHECKPOINT.md) — all four native groups PASS across corrected QA fixtures (126 frames), 525/525 combined GUT. 4.5 rich Ledger 15px, poor 14px below target; 4.6 Fate candidate `5064342` in QA. No new runtime promotion. Q08 paused, Kennels gated.
 
 **Cards 4.5 current checkpoint:** [relic promotion and adaptive decision readability](CARDS_45_CHECKPOINT.md) — reward 4.2 in main `b35eb0a`, 525/525 GUT + native PASS; 4.5 candidate `d64c21d` in QA. Integrated audit fallback fixture repaired at `2291058`, retest pending. Q08 paused, Kennels gated.
