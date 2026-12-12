@@ -158,6 +158,37 @@ func test_fate_printed_known_to_unknown_refresh_preserves_privacy() -> void:
 	assert_null(spread.get_node("Frame/DiscardPanel/CardLayer/Art").texture)
 	assert_false(spread.boss_panel.visible)
 
+func test_fate_printed_arc_painter_order_and_roman_reset() -> void:
+	RunState.reset_run()
+	RunState.choose_protagonist("knight")
+	var spread := FATE.instantiate()
+	add_child_autofree(spread)
+	await get_tree().process_frame
+	var geometry := preload("res://scripts/table/fate_spread_geometry.gd")
+	for index in range(12):
+		var slot: Panel = spread.slot_panels[index]
+		assert_eq(slot.size, geometry.SLOT_SIZE)
+		assert_eq(slot.position, geometry.SLOT_CENTERS[index] - geometry.SLOT_SIZE * 0.5)
+	# On both arcs, the higher neighbour is painted last to protect its title.
+	for pair in [[3, 4], [4, 5], [9, 8], [10, 9]]:
+		assert_gt(spread.slot_panels[pair[0]].get_index(), spread.slot_panels[pair[1]].get_index())
+	var fourth: Label = spread.slot_panels[3].get_node("Roman")
+	var fifth: Label = spread.slot_panels[4].get_node("Roman")
+	assert_eq(fourth.position, Vector2(-4.0, -14.0))
+	assert_eq(fifth.position, Vector2(-55.0, 18.0))
+	for index in range(5):
+		RunState.resolved_card_ids.append("graveyard_ambush")
+	RunState.cards_resolved = 5
+	spread.refresh()
+	assert_eq(fourth.position, Vector2(103.0, 38.0))
+	assert_eq(fifth.position, Vector2(103.0, 38.0))
+	RunState.reset_run()
+	spread.refresh()
+	assert_eq(fourth.position, Vector2(-4.0, -14.0))
+	assert_eq(fifth.position, Vector2(-55.0, 18.0))
+	assert_null(spread.slot_panels[3].get_node("Art").texture)
+
+
 func test_c2_face_assets_and_gold_action() -> void:
 	assert_eq(SKIN.FRAME.resource_path, "res://assets/pixel/ui/physical_cards_c2/bronze_face.webp")
 	assert_eq(SKIN.CARD_BACK.resource_path, "res://assets/pixel/ui/cursed_deck_v2/card_back.webp")

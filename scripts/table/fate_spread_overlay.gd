@@ -14,6 +14,9 @@ const SLOT_CENTER := FATE_GEOMETRY.CENTER
 const BOSS_SIZE := Vector2(142.0, 194.0)
 const SLOT_CENTERS := FATE_GEOMETRY.SLOT_CENTERS
 const SLOT_ROTATIONS_DEG := FATE_GEOMETRY.SLOT_ROTATIONS_DEG
+# Bottom-to-top painter order: an upper card may cover the art of a lower
+# card, never its neighbour's printed title. Keep the approved slot geometry.
+const SLOT_DRAW_ORDER := [6, 7, 5, 4, 8, 3, 9, 2, 10, 11, 1, 0]
 
 const SLOT_FILL := Color(0.030, 0.020, 0.026, 0.96)
 const SLOT_BORDER := Color(0.34, 0.22, 0.19, 0.78)
@@ -270,6 +273,9 @@ func _build_slots() -> void:
 
 		slot_panels.append(panel)
 
+	for slot_index in SLOT_DRAW_ORDER:
+		spread_area.move_child(slot_panels[slot_index], -1)
+
 	boss_panel = Panel.new()
 	boss_panel.name = "BossSlot"
 	boss_panel.size = BOSS_SIZE
@@ -496,6 +502,7 @@ func _refresh_slots() -> void:
 			title.text = "СЛЕДУЮЩАЯ" if state == "current" else "НЕИЗВЕСТНО"
 
 		CARD_DS3_SKIN.set_mini_revealed(panel, not card_id.is_empty())
+		_place_slot_roman(panel.get_node("Roman") as Label, index, not card_id.is_empty())
 		var use_reference_future: bool = state == "future" and index >= 4 and index != 11
 		panel.visible = not use_reference_future
 		if use_reference_future:
@@ -529,6 +536,24 @@ func _refresh_slots() -> void:
 			title.add_theme_color_override("font_color", CARD_DS3_SKIN.PRINTED.INK)
 		if panel.has_node("DS3CardFrame") and state == "current":
 			title.add_theme_color_override("font_color", CARD_DS3_SKIN.PRINTED.INK if not card_id.is_empty() else CARD_DS3_SKIN.BONE)
+
+
+func _place_slot_roman(roman: Label, index: int, revealed: bool) -> void:
+	# Only move revealed marks on the crowded side arcs. Unknown/reference
+	# numerals keep their existing positions and never expose card identity.
+	roman.position = Vector2(-4.0, -14.0)
+	roman.size = Vector2(SLOT_SIZE.x + 8.0, 18.0)
+	if index == 4:
+		roman.position = Vector2(-55.0, 18.0)
+		roman.size = Vector2(52.0, 20.0)
+	if not revealed:
+		return
+	if index in [3, 4, 5]:
+		roman.position = Vector2(SLOT_SIZE.x + 3.0, 38.0)
+		roman.size = Vector2(26.0, 20.0)
+	elif index in [8, 9]:
+		roman.position = Vector2(-29.0, 38.0)
+		roman.size = Vector2(26.0, 20.0)
 
 
 func _fit_spread_title(title: Label) -> void:
