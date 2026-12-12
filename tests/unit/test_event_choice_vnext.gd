@@ -30,10 +30,16 @@ func test_every_production_event_has_readable_cards_for_solo_and_trio() -> void:
 			var row := event.get_node("Choices" if definition.target_path == WELL.resource_path else "Panel/Choices") as HBoxContainer
 			assert_eq(row.get_global_rect(), Rect2(96, 169, 1088, 454), definition.card_id)
 			var visible_cards := 0
+			var row_expansion := -1
 			for card: Button in row.get_children():
 				if not card.visible:
 					continue
 				visible_cards += 1
+				var expansion := int(card.get_meta("decision_copy_expansion", 0))
+				assert_between(expansion, 0, EVENT_SKIN.COPY_EXPANSION)
+				if row_expansion == -1:
+					row_expansion = expansion
+				assert_eq(expansion, row_expansion, "One common copy layout per row")
 				var art := card.get_node("ChoiceArt") as TextureRect
 				assert_not_null(art.texture, definition.card_id)
 				var frame := card.get_node_or_null("DecisionFrame") as TextureRect
@@ -50,6 +56,12 @@ func test_every_production_event_has_readable_cards_for_solo_and_trio() -> void:
 					assert_true(frame.get_node("PaperCut").visible)
 					assert_lt(frame.z_index, art.z_index)
 				assert_true(row.get_global_rect().encloses(card.get_global_rect()), definition.card_id)
+				var outcome := card.get_node("Copy/Outcome") as Label
+				var availability := card.get_node("Copy/Availability") as Label
+				var action := card.get_node("Copy/UnifiedAction") as TextureRect
+				assert_lte(outcome.get_rect().end.y, action.position.y, definition.card_id)
+				if not availability.text.is_empty():
+					assert_lte(outcome.get_rect().end.y, availability.position.y, definition.card_id)
 				for key in ["Action", "Cost", "Outcome", "Availability"]:
 					var label := card.get_node("Copy/" + key) as Label
 					if not label.text.is_empty():
