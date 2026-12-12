@@ -278,7 +278,10 @@ func _build_effect_copy(button: Button, copy: Control, width: int, cost: String,
 		_fit(effect_label, 13)
 		outcome_y += maxi(20, _text_height(effect_label))
 	var body_detail := String(button.get_meta("event_body", detail))
-	var body := _label(copy, "Outcome", body_detail, Rect2(20, outcome_y, text_width, maxi(20, end_y - outcome_y)), 15 if width == 260 else 16, UNIFIED.COPY, true)
+	# Use the full safe paper width for prose rather than shortening the art.
+	# Keep the cost, rules, restriction and action at their authored insets.
+	var body_margin := 12 if printed_pilot else 20
+	var body := _label(copy, "Outcome", body_detail, Rect2(body_margin, outcome_y, width - body_margin * 2, maxi(20, end_y - outcome_y)), 15 if width == 260 else 16, UNIFIED.COPY, true)
 	body.add_theme_font_override("font", UNIFIED.serif())
 	body.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	_fit(body, 13)
