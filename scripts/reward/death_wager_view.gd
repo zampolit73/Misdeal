@@ -65,7 +65,7 @@ func _build_card(index: int, slot: Dictionary, offer: Dictionary, texture: Textu
 	var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, extent), 0.45, "UnifiedCardFrame", true, stock)
 	var window := UNIFIED.art_rect(extent)
 	var art := UI.picture(button, texture, window)
-	UNIFIED.fit_art(art, _relic_safe_window(window) if _printed_pilot and relic else window, not relic)
+	UNIFIED.fit_art(art, PRINTED.relic_safe_window(window) if _printed_pilot and relic else window, not relic)
 	if _printed_pilot:
 		art.name = "RewardArt"
 		var aperture := UI.picture(button, PRINTED.aperture(), window)
@@ -74,7 +74,7 @@ func _build_card(index: int, slot: Dictionary, offer: Dictionary, texture: Textu
 		aperture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	UNIFIED.label(button, "Kind", ("РЕЛИКВИЯ · " + preview.get("role", "ОТРЯД")) if relic else "НАГРАДА", Rect2(14, 8, extent.x - 28, 34), 15, PRINTED.INK if _printed_pilot else UNIFIED.INK, true)
 	UNIFIED.label(button, "Title", String(offer.title).to_upper(), Rect2(14, extent.y * 0.46, extent.x - 28, 52), 22, PRINTED.INK if _printed_pilot else UNIFIED.INK, true)
-	UNIFIED.label(button, "Description", offer.description, Rect2(16, extent.y * 0.46 + 54, extent.x - 32, extent.y * 0.54 - 113), 17, PRINTED.INK if _printed_pilot else UNIFIED.COPY)
+	UNIFIED.label(button, "Description", offer.description, Rect2(16, extent.y * 0.46 + 54, extent.x - 32, extent.y * 0.54 - 113), 19 if _printed_pilot else 17, PRINTED.INK if _printed_pilot else UNIFIED.COPY)
 	var cta := UNIFIED.action(button, Rect2(25, extent.y - 54, extent.x - 50, 42), "ВЫБРАТЬ", 19)
 	var refresh := func() -> void:
 		UNIFIED.refresh(button, frame, cta)
@@ -121,12 +121,7 @@ func set_locked(locked: bool, selected := -1) -> void:
 
 func _offer_art(id: String, slot: Dictionary, gold_art: String) -> Texture2D:
 	if id.begins_with("artifact:"):
-		var texture := ArtifactArtCatalog.get_reliquary_texture(id.get_slice(":", 1))
-		if texture == null:
-			return null
-		var image := texture.get_image()
-		var used := image.get_used_rect()
-		return ImageTexture.create_from_image(image.get_region(used)) if used.has_area() else texture
+		return ArtifactArtCatalog.get_trimmed_reliquary_texture(id.get_slice(":", 1))
 	return load(ASSETS + (slot.upgrade_art if id == "bonus_upgrade" else gold_art)) as Texture2D
 
 
@@ -170,7 +165,3 @@ func _ink_action(button: Button, plate: TextureRect, selected := false) -> void:
 	plate.self_modulate = Color("#795737")
 	plate.get_node("Caption").add_theme_color_override("font_color", PRINTED_MUTED if button.disabled and not selected else PRINTED.INK)
 
-
-# Transparent relic silhouettes stay entirely inside the curved aperture.
-func _relic_safe_window(window: Rect2) -> Rect2:
-	return Rect2(window.position + window.size * Vector2(0.12, 0.20), window.size * Vector2(0.76, 0.64))

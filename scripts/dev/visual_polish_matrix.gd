@@ -30,7 +30,7 @@ func _run() -> void:
 	if args.size() == 3:
 		kinds.append_array(["table_hover_tilt", "table_press", "class_knight_lift",
 			"event_blood_ledger_lift", "event_blood_ledger_poor", "event_lost_purse", "event_black_altar", "event_lost_purse_lift", "reward_major_upgrade_lift", "reward_elite_artifact_lift",
-			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_offer_scope", "act2_boss_printed", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "archive_reliquary_locked", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss", "table_r3_deal", "cards11_types_shop", "cards11_types_rest", "cards11_types_artifact", "cards11_types_special", "cards11_types_elite"])
+			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_offer_scope", "act2_boss_printed", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "archive_reliquary_locked", "reward_elite_gold", "reward_wager_gold", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss", "table_r3_deal", "cards11_types_shop", "cards11_types_rest", "cards11_types_artifact", "cards11_types_special", "cards11_types_elite"])
 	for kind in kinds:
 		if args.size() == 3 and kind not in args[2].split(","):
 			continue
@@ -85,6 +85,12 @@ func _fixture(kind: String) -> void:
 		var stock: Dictionary = stops.open(state, 8)
 		stock.stock = ["relic/usurer_key", "relic/ash_chalice", "relic/oath_banner", "upgrade/ranger", "heal"]
 		state.set("camp_stop", stock)
+	elif kind == "reward_elite_gold":
+		assert(scene.option_ids[0] == "elite_gold")
+		assert(scene._elite_trophy._cards.size() == 1)
+	elif kind == "reward_wager_gold":
+		assert(scene.option_ids[1] == "fallback_gold")
+		assert(scene._death_wager._buttons.size() == 3)
 	elif kind == "reader": path = "table/card_lore_inspect.tscn"
 	elif kind.begins_with("act2_"): path = "dev/act2_southern_road_deck.tscn"
 	elif kind == "main": path = "main/main.tscn"
@@ -121,7 +127,11 @@ func _fixture(kind: String) -> void:
 		if kind == "fate_final": state.set("boss_defeated", true)
 	elif kind.begins_with("reward_") or kind.begins_with("upgrade_"):
 		path = "reward/reward.tscn"
-		state.set("active_card_id", "death_wager" if kind == "reward_death_wager" else ("crypt_guard" if kind == "reward_elite_artifact" else "bone_patrol"))
+		state.set("active_card_id", "death_wager" if kind in ["reward_death_wager", "reward_wager_gold"] else ("crypt_guard" if kind in ["reward_elite_artifact", "reward_elite_gold"] else "bone_patrol"))
+		if kind in ["reward_elite_gold", "reward_wager_gold"]:
+			var owned: Array[String] = []
+			owned.assign(state.ARTIFACT_PATHS.keys())
+			state.set("artifact_ids", owned)
 		if kind not in ["reward_major_upgrade", "reward_details"] and not kind.begins_with("upgrade_"):
 			var claimed: Array[int] = [0,1,2]
 			state.set("claimed_upgrade_tiers", claimed)

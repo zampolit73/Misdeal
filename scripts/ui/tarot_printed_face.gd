@@ -152,6 +152,12 @@ static func aperture() -> Texture2D:
 	_aperture = ImageTexture.create_from_image(cropped)
 	return _aperture
 
+# Shared inset for transparent object art. Stay clear of the engraved corners
+# and curved lower aperture edge while using more of the printable window.
+static func relic_safe_window(window: Rect2) -> Rect2:
+	return Rect2(window.position + window.size * Vector2(0.10, 0.14), window.size * Vector2(0.80, 0.72))
+
+
 static func seal() -> Texture2D:
 	if _seal == null:
 		var image := Image.new()

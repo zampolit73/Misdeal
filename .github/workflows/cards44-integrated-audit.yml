@@ -1,0 +1,112 @@
+name: Cards 4.4 integrated visual audit
+on:
+  push:
+    branches: [qa/cards44-integrated-audit]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [table, fate, decisions, rewards]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot and display
+        run: |
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - name: Capture isolated production fixtures and measure label sizes
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          mkdir -p evidence
+          export XDG_DATA_HOME="$RUNNER_TEMP/cards44-data"
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/cards44-config"
+          "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee evidence/import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+          case "${{ matrix.group }}" in
+            table) fixtures="main class_knight class_ranger class_mage class_knight_lift table_two table_hover_tilt table_press table_held table_r3_deal cards11_armory cards11_types_shop cards11_types_rest cards11_types_artifact cards11_types_special cards11_types_elite cards11_boss" ;;
+            fate) fixtures="fate_0 fate_4 fate_8 fate_12 fate_final fate_4_slot_lift reader_lift act2_offer_lift act2_offer_scope act2_boss_printed" ;;
+            decisions) fixtures="event_blood_ledger event_blood_ledger_poor event_bone_tax event_lost_purse_lift event_black_altar event_resolved well_poor well_rich act2_event_lift camp_rest_iv camp_rest_xii camp_rest_iv_training_lift camp_merchant_relics" ;;
+            rewards) fixtures="reward_major_upgrade reward_bonus_upgrade reward_details reward_death_wager reward_death_wager_lift reward_elite_artifact reward_elite_artifact_lift reward_elite_gold reward_wager_gold reward_normal_loot archive_reliquary_full archive_reliquary_page2 archive_reliquary_locked" ;;
+          esac
+          for size in 1280x720 960x540; do
+            revision="$GITHUB_SHA"
+            if [[ "$size" == 960x540 ]]; then revision="$revision-960"; fi
+            for fixture in $fixtures; do
+              out="$PWD/evidence/$size/$fixture"
+              mkdir -p "$out"
+              XDG_DATA_HOME="$RUNNER_TEMP/cards44-data/$size/$fixture" XDG_CONFIG_HOME="$RUNNER_TEMP/cards44-config/$size/$fixture" timeout 60s xvfb-run -a -s '-screen 0 1400x820x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution "$size" --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/visual_polish_matrix.gd -- "$out" "$revision" "$fixture" 2>&1 | tee "$out/native.log"
+              count=1
+              case "$fixture" in cards11_*|table_r3_deal|act2_offer_scope|act2_boss_printed) count=2;; esac
+              grep -Fq "VISUAL_MATRIX_PASS: $count " "$out/native.log"
+              ! grep -Eq 'SCRIPT ERROR|Parse Error|CARDS20_FAIL|CARDS11_FAIL|Assertion failed' "$out/native.log"
+              python3 - "$out" "$size" "$count" "$revision" <<'PY'
+          from pathlib import Path
+          import json, sys, struct, hashlib
+          out = Path(sys.argv[1])
+          size = tuple(map(int, sys.argv[2].split("x")))
+          manifest = json.loads((out / "manifest.json").read_text())
+          assert tuple(manifest["viewport"]) == size
+          assert manifest["revision"] == sys.argv[4]
+          assert len(manifest["frames"]) == int(sys.argv[3])
+          audit = []
+          for frame in manifest["frames"]:
+              image = (out / (frame["name"] + ".png")).read_bytes()
+              assert image[:8] == bytes.fromhex("89504e470d0a1a0a")
+              assert struct.unpack(">II", image[16:24]) == size
+              labels = [c for c in frame["controls"] if c["text"].strip()]
+              small = [{"path":c["path"],"text":c["text"],"design_font":c["font"],"scaled_font":round(c["font"]*size[0]/1280,2)} for c in labels if c["font"]*size[0]/1280 < 11]
+              audit.append({"name":frame["name"],"sha256":hashlib.sha256(image).hexdigest(),"label_count":len(labels),"small_labels_review_only":small})
+          (out / "audit.json").write_text(json.dumps(audit, ensure_ascii=False, indent=2))
+          PY
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cards44-${{ matrix.group }}-native
+          path: evidence/
+          retention-days: 30
+  gut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Full GUT and native route regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' import.log
+          timeout 240s "$GODOT" --headless --path . -s res://addons/gut/gut_cmdln.gd -gdir=res://tests/unit -gconfig= -gexit -glog=1 2>&1 | tee gut.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          text = re.sub(r"\x1b\[[0-9;]*m", "", Path("gut.log").read_text(errors="replace"))
+          tests = re.search(r"(?m)^Tests\s+(\d+)\s*$", text)
+          passed = re.search(r"(?m)^Passing Tests\s+(\d+)\s*$", text)
+          assert tests and passed and int(tests.group(1)) >= 525 and passed.group(1) == tests.group(1)
+          assert "All tests passed!" in text and not re.search(r"SCRIPT ERROR: Parse Error|Ignoring script res://tests/unit/", text)
+          PY
+          timeout 90s "$GODOT" --headless --path . --audio-driver Dummy --script res://scripts/dev/act2_fate_roadside_smoke.gd 2>&1 | tee roadside.log
+          grep -Eq 'ACT2_FATE_ROADSIDE: [0-9]+ checks, 0 failures' roadside.log
+          timeout 180s "$GODOT" --headless --path . --audio-driver Dummy --script res://scripts/dev/act2_event_choice_cards_smoke.gd 2>&1 | tee act2-event.log
+          grep -Eq 'ACT II event choice cards: [0-9]+ events, [0-9]+ choices, [0-9]+/[0-9]+ checks' act2-event.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cards44-combined-gut
+          path: |
+            gut.log
+            roadside.log
+            act2-event.log
+          retention-days: 30
