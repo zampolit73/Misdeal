@@ -245,6 +245,31 @@ func test_fate_printed_known_to_unknown_refresh_preserves_privacy() -> void:
 	assert_null(spread.get_node("Frame/DiscardPanel/CardLayer/Art").texture)
 	assert_false(spread.boss_panel.visible)
 
+func test_fate_readout_larger_without_moving_slots_or_revealing_unknowns() -> void:
+	RunState.reset_run()
+	RunState.choose_protagonist("knight")
+	var spread := FATE.instantiate()
+	add_child_autofree(spread)
+	await get_tree().process_frame
+	assert_eq(spread.subtitle.get_theme_font_size("font_size"), 16)
+	assert_eq(spread.counts_label.get_theme_font_size("font_size"), 15)
+	assert_eq(spread.phase_label.get_theme_font_size("font_size"), 14)
+	assert_eq(spread.held_status.get_theme_font_size("font_size"), 14)
+	assert_eq(spread.discard_status.get_theme_font_size("font_size"), 14)
+	assert_eq(spread.close_button.get_theme_font_size("font_size"), 14)
+	for index in range(12):
+		assert_eq(spread.slot_panels[index].get_node("Roman").get_theme_font_size("font_size"), 14)
+		assert_null(spread.slot_panels[index].get_node("Art").texture)
+	for slot in [4, 8, 12]:
+		RunState.cards_resolved = slot
+		spread.refresh()
+		for label: Label in [spread.subtitle, spread.counts_label, spread.phase_label, spread.held_status, spread.discard_status]:
+			var font := label.get_theme_font("font")
+			var point := label.get_theme_font_size("font_size")
+			assert_lte(font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, point).x, label.size.x + 0.01, label.text)
+			assert_lte(font.get_height(point), label.size.y + 0.01, label.text)
+
+
 func test_fate_printed_arc_painter_order_and_roman_reset() -> void:
 	RunState.reset_run()
 	RunState.choose_protagonist("knight")

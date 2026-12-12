@@ -224,7 +224,7 @@ func _build_slots() -> void:
 			roman.size = Vector2(52.0, 20.0)
 		roman.text = _roman(index + 1)
 		roman.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		roman.add_theme_font_size_override("font_size", 12)
+		roman.add_theme_font_size_override("font_size", 14)
 		roman.add_theme_color_override("font_color", Color(0.92, 0.72, 0.46, 0.96))
 		roman.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		panel.add_child(roman)
