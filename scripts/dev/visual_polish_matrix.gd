@@ -30,11 +30,11 @@ func _run() -> void:
 	if args.size() == 3:
 		kinds.append_array(["table_hover_tilt", "table_press", "class_knight_lift",
 			"event_blood_ledger_lift", "reward_major_upgrade_lift", "reward_elite_artifact_lift",
-			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_offer_scope", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss", "table_r3_deal", "cards11_types_shop", "cards11_types_rest", "cards11_types_artifact", "cards11_types_special", "cards11_types_elite"])
+			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_offer_scope", "act2_boss_printed", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss", "table_r3_deal", "cards11_types_shop", "cards11_types_rest", "cards11_types_artifact", "cards11_types_special", "cards11_types_elite"])
 	for kind in kinds:
 		if args.size() == 3 and kind not in args[2].split(","):
 			continue
-		planned += 1 + (4 if kind == "battle_trio" else (1 if kind == "end_full" or kind.begins_with("cards11_") or kind == "table_r3_deal" else 0))
+		planned += 1 + (4 if kind == "battle_trio" else (1 if kind == "end_full" or kind.begins_with("cards11_") or kind in ["table_r3_deal", "act2_offer_scope", "act2_boss_printed"] else 0))
 		await _fixture(kind)
 	if manifest.size() != planned:
 		push_error("Visual matrix incomplete: " + str(manifest.size()))
@@ -228,6 +228,12 @@ func _fixture(kind: String) -> void:
 			scene.route.active = scene.RUN.CATALOG.data[0]
 			scene._show_card()
 		else:
+			if kind == "act2_boss_printed":
+				# Controlled fixture; natural progression is covered by route smoke.
+				for slot in range(12):
+					var deal: Array = scene.route.deal()
+					scene.route.choose(deal[0].id)
+					scene.route._complete("visual fixture")
 			scene._show_offers()
 	elif kind == "intro_end":
 		scene.call("_show_frame", 5)
@@ -284,7 +290,7 @@ func _fixture(kind: String) -> void:
 		var candidates: Array[Node] = []
 		for lift in found:
 			lift.reset()
-			if lift.frame.is_visible_in_tree() and lift.frame.texture == lift._skin.FRAME and not (lift.button is BaseButton and lift.button.disabled):
+			if lift.frame.is_visible_in_tree() and lift._skin.is_open_face(lift.frame) and not (lift.button is BaseButton and lift.button.disabled):
 				candidates.append(lift)
 		if candidates.is_empty():
 			push_error("No open physical card in fixture " + capture_name)
@@ -414,21 +420,43 @@ func _fixture(kind: String) -> void:
 					quit(1)
 					return
 			print("CARDS34_FIRST_DEAL_PREVIEW_PASS")
-		if kind == "act2_offer_scope":
-			var count := 0
-			var stock := preload("res://scripts/ui/tarot_card_stock.gd")
-			for node in scene.screen.get_children():
-				if node is Button and String(node.name).begins_with("Offer_"):
-					count += 1
-					if node.has_node("PrintedAperture") or node.has_node("PrintedFooterSeal") or node.get_node("DS3CardFrame").texture != stock.rank_face("") or not node.get_node("Hint").visible or node.size != Vector2(211, 338):
-						cards20_failures.append("Act II inherited printed pilot")
-						push_error("CARDS20_FAIL: Act II scope")
-			if count != 2:
-				cards20_failures.append("Act II first offer count")
+		if kind in ["act2_offer_scope", "act2_boss_printed"]:
+			var offers: Array = scene.route.deal()
+			var first: Button
+			var printed := preload("res://scripts/ui/tarot_printed_face.gd")
+			if offers.size() != (1 if kind == "act2_boss_printed" else 2):
 				push_error("CARDS20_FAIL: Act II offer coverage")
-			else:
-				print("CARDS34_ACT2_SCOPE_PASS: ", count, " dark offers")
-		await _save(capture_name, path)
+				quit(1)
+				return
+			for data: Dictionary in offers:
+				var node := scene.screen.get_node("Offer_" + String(data.id)) as Button
+				if first == null:
+					first = node
+				var copy := node.get_node("Description") as Label
+				var title := node.get_node("Title") as Label
+				var hint := node.get_node("Hint") as Label
+				var category := node.get_node("Type") as Label
+				var seal := node.get_node("PrintedFooterSeal") as TextureRect
+				var mark := node.get_node("TarotTypeMark") as TextureRect
+				var boss: bool = String(data.id) == String(scene.RUN.BOSS_ID)
+				if not node.has_node("PrintedAperture") or node.size != Vector2(211,338) or node.get_node("DS3CardFrame").texture != printed.rank_face(category.text) or not mark.visible or mark.texture == null or seal.visible == boss or hint.visible != boss or copy.text != scene.PRINTED_PREVIEWS.for_card(data) or copy.get_visible_line_count() != copy.get_line_count() or title.get_visible_line_count() != title.get_line_count() or title.get_rect().intersects(copy.get_rect()) or copy.get_rect().intersects(hint.get_rect()):
+					cards20_failures.append("Act II printed card " + String(data.id))
+					push_error("CARDS20_FAIL: Act II printed card " + String(data.id))
+			await _save(capture_name, path)
+			if not scene._inspect_card(first, offers[0], first.get_node("Type").text):
+				push_error("CARDS11_FAIL: Act II reader open")
+				quit(1)
+				return
+			await create_timer(0.4).timeout
+			var reader: Control = scene.screen.get_node("JourneyCardReader")
+			if reader.lore_body.text != offers[0].description or reader.lore_art.texture != first.get_node("Art").texture:
+				push_error("CARDS11_FAIL: Act II reader data")
+				quit(1)
+				return
+			print("CARDS35_ACT2_PRINT_PASS: ", kind, " ", offers.size(), " offers and full reader")
+			await _save(capture_name + "_reader", path)
+		else:
+			await _save(capture_name, path)
 	if kind == "end_full":
 		scene.get_node("SummaryScroll").scroll_vertical = 100000
 		await process_frame
