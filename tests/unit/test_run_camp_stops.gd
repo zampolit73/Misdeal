@@ -108,8 +108,8 @@ func _open_rest_view() -> Control:
 	return view
 
 
-func test_both_rest_screens_use_black_gold_cards_and_existing_art() -> void:
-	var skin := preload("res://scripts/ui/unified_card_skin.gd")
+func test_both_rest_screens_use_printed_b_cards_and_existing_art() -> void:
+	var paper := preload("res://scripts/ui/tarot_printed_face.gd")
 	for slot in [4, 12]:
 		RunState.camp_stop = STOPS.open(RunState, slot)
 		var view := _open_rest_view()
@@ -121,7 +121,13 @@ func test_both_rest_screens_use_black_gold_cards_and_existing_art() -> void:
 			var title := button.get_node("Title") as Label
 			var description := button.get_node("Description") as Label
 			var action := button.get_node("UnifiedAction") as TextureRect
-			assert_eq(frame.texture, skin.FRAME)
+			assert_eq(frame.texture, paper.unruled_face())
+			assert_eq(frame.get_node("PaperCut/PaperCore").texture, paper.textures()["cut"])
+			var aperture := button.get_node("PrintedAperture") as TextureRect
+			assert_eq(aperture.texture, paper.aperture())
+			assert_eq(aperture.get_meta("physical_rest", aperture.position), art.get_meta("physical_rest", art.position))
+			assert_eq(aperture.size, art.size)
+			assert_eq(aperture.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 			var rest_rect := Rect2(frame.get_meta("physical_rest", frame.position), frame.size)
 			assert_eq(rest_rect, Rect2(Vector2.ZERO, button.size))
 			assert_eq(button.get_node("OldPlateMask").get_rect(), rest_rect)
@@ -130,8 +136,9 @@ func test_both_rest_screens_use_black_gold_cards_and_existing_art() -> void:
 			assert_true((art.get_meta("physical_rest", art.position) as Vector2).y + art.size.y <= (title.get_meta("physical_rest", title.position) as Vector2).y)
 			assert_true((title.get_meta("physical_rest", title.position) as Vector2).y + title.size.y <= (description.get_meta("physical_rest", description.position) as Vector2).y)
 			assert_true((description.get_meta("physical_rest", description.position) as Vector2).y + description.size.y <= (action.get_meta("physical_rest", action.position) as Vector2).y)
-			assert_eq(title.get_theme_color("font_color"), skin.GOLD)
-			assert_eq(description.get_theme_color("font_color"), skin.COPY)
+			assert_eq(title.get_theme_color("font_color"), paper.INK)
+			assert_eq(description.get_theme_color("font_color"), paper.INK)
+			assert_eq(action.get_node("Caption").get_theme_color("font_color"), paper.INK)
 			assert_eq(action.get_node("Caption").text, "ВЫБРАТЬ")
 			assert_eq(art.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 			if description.max_lines_visible == -1:
@@ -189,7 +196,8 @@ func test_unavailable_camp_cards_show_visible_restriction_and_skip_focus() -> vo
 		assert_true(button.disabled)
 		assert_eq(button.focus_mode, Control.FOCUS_NONE)
 		assert_false(reason.text.is_empty())
-		assert_eq(reason.get_theme_color("font_color"), skin.NEGATIVE)
+		assert_eq(reason.get_theme_color("font_color"), view.PRINTED_NEGATIVE)
+		assert_eq(button.get_node("UnifiedAction/Caption").get_theme_color("font_color"), view.PRINTED_MUTED)
 		assert_eq(button.get_node("UnifiedAction/Caption").text, "НЕДОСТУПНО")
 		assert_eq(button.get_node("UnifiedAction").texture, skin.button_texture("disabled"))
 		assert_string_contains(button.accessibility_description, reason.text)

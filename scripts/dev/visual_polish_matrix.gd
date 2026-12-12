@@ -30,7 +30,7 @@ func _run() -> void:
 	if args.size() == 3:
 		kinds.append_array(["table_hover_tilt", "table_press", "class_knight_lift",
 			"event_blood_ledger_lift", "event_blood_ledger_poor", "event_lost_purse", "event_black_altar", "event_lost_purse_lift", "reward_major_upgrade_lift", "reward_elite_artifact_lift",
-			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_offer_scope", "act2_boss_printed", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss", "table_r3_deal", "cards11_types_shop", "cards11_types_rest", "cards11_types_artifact", "cards11_types_special", "cards11_types_elite"])
+			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_offer_scope", "act2_boss_printed", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "archive_reliquary_locked", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss", "table_r3_deal", "cards11_types_shop", "cards11_types_rest", "cards11_types_artifact", "cards11_types_special", "cards11_types_elite"])
 	for kind in kinds:
 		if args.size() == 3 and kind not in args[2].split(","):
 			continue
@@ -65,12 +65,15 @@ func _fixture(kind: String) -> void:
 	if kind == "battle_duo":
 		state.call("recruit_companion", "ranger", "native visual QA")
 	var path := "table/table.tscn"
-	if kind in ["archive_reliquary_full", "archive_reliquary_page2"]:
+	if kind in ["archive_reliquary_full", "archive_reliquary_page2", "archive_reliquary_locked"]:
 		path = "archive/wizard_archive.tscn"
 		var archive = load("res://scripts/core/wizard_archive.gd")
 		var profile = archive.new()
-		for id: String in state.ARTIFACT_PATHS:
-			profile.relics[id] = true
+		if kind == "archive_reliquary_locked":
+			profile.relics["dead_mans_shield"] = true
+		else:
+			for id: String in state.ARTIFACT_PATHS:
+				profile.relics[id] = true
 		archive.shared = profile
 	elif kind == "camp_merchant_relics":
 		state.call("recruit_companion", "ranger", "native visual QA")
@@ -212,11 +215,15 @@ func _fixture(kind: String) -> void:
 				push_error("CARDS20_FAIL: R3 reveal")
 		if cards20_failures.is_empty():
 			print("CARDS23_REVEAL_PASS: original art/copy restored and input enabled")
-	if kind in ["archive_reliquary_full", "archive_reliquary_page2"]:
+	if kind in ["archive_reliquary_full", "archive_reliquary_page2", "archive_reliquary_locked"]:
 		var reliquary: Control = scene._reliquary
 		if kind == "archive_reliquary_page2":
 			reliquary._show_page(1)
 			reliquary._buttons[reliquary._ids.find("ash_chalice") - reliquary._page_size].pressed.emit()
+		elif kind == "archive_reliquary_locked":
+			reliquary._buttons[reliquary._ids.find("ash_grimoire")].pressed.emit()
+			assert(reliquary._title.text == "Неизвестная реликвия")
+			assert(reliquary._status.text == "НИША ЗАКРЫТА")
 		else:
 			reliquary._buttons[reliquary._ids.find("ash_grimoire")].pressed.emit()
 	elif kind == "reader":
