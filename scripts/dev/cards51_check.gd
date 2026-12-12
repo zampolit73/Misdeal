@@ -28,7 +28,7 @@ func _check() -> void:
 		if id in ["lost_purse", "whispering_well"]:
 			if pilot != (texture == ATLAS.region(id)) or texture.get_image() == null:
 				failures += 1
-	if FACE.seal() == null or (FACE.seal() == ATLAS.region("footer")) != pilot:
+	if FACE.seal() == null or (pilot and FACE.seal().get_image().get_pixel(0, 0).a > 0.1):
 		failures += 1
 	if FACE.aperture().get_size() != Vector2(382, 362):
 		failures += 1
