@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Cards 4.6 current checkpoint:** [integrated evidence and Fate readability](qa/CARDS_46_CHECKPOINT.md) — all four native groups PASS across corrected QA fixtures (126 frames), 525/525 combined GUT. 4.5 rich Ledger 15px, poor 14px below target; 4.6 Fate candidate `5064342` in QA. No new runtime promotion. Q08 paused, Kennels gated.
+
 **Cards 4.5 current checkpoint:** [relic promotion and adaptive decision readability](qa/CARDS_45_CHECKPOINT.md) — reward 4.2 in main `b35eb0a`, 525/525 GUT + native PASS; 4.5 candidate `d64c21d` in QA. Integrated audit fallback fixture repaired at `2291058`, retest pending. Q08 paused, Kennels gated.
 
 **Cards 4.4 current checkpoint:** [integrated visual audit](qa/CARDS_44_CHECKPOINT.md) — QA `6c4d016`, 53 isolated fixtures per resolution, 126 planned frames; Cards 4.2 retest and audit running. Camp remains in main; reward candidate only in QA. Q08 paused, Kennels gated.
