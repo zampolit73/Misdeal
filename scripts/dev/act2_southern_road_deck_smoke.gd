@@ -101,6 +101,8 @@ func _run() -> void:
 			_check(boss_art != null and boss_art.get_size() == Vector2(1254, 627), "approved XIII imports")
 			var boss_offer := host.screen.get_node("Offer_" + RUN.BOSS_ID) as Button
 			_check(boss_offer.get_node("Art").texture == boss_art and boss_offer.get_node("DS3Roman").text == "XIII" and boss_offer.get_node("Type").text == "БОСС", "actual XIII uses approved face and boss label")
+			_check_printed_offer(host, boss_offer, card)
+			_check(boss_offer.position == host.OFFER_COPY.SINGLE_CARD_POSITION + Vector2(30.5, 0), "XIII centered in original slot")
 			_check(host._inspect_card(boss_offer, card, "БОСС"), "actual XIII reader opens")
 			var boss_reader: Control = host.screen.get_node("JourneyCardReader")
 			_check(boss_reader.lore_art.texture == boss_art and not host.choose_card(card.id), "XIII reader retains exact art and prevents premature choice")
@@ -162,7 +164,8 @@ func _verify_table(host: Control) -> void:
 	var viewport := Rect2(0, 0, 1280, 720)
 	_check(viewport.encloses(first.get_global_rect()) and viewport.encloses(second.get_global_rect()), "offers fit 1280x720")
 	_check(not first.get_global_rect().intersects(second.get_global_rect()) and not first.get_global_rect().intersects(track.get_global_rect()), "offer spacing fits progress")
-	_check(first.position == host.OFFER_COPY.LEFT_CARD_POSITION and second.position == host.OFFER_COPY.RIGHT_CARD_POSITION and first.size == Vector2(272,338) and second.size == first.size and first.scale == Vector2.ONE and second.scale == Vector2.ONE, "exact Act I deal geometry")
+	var offset := Vector2(30.5, 0)
+	_check(first.position == host.OFFER_COPY.LEFT_CARD_POSITION + offset and second.position == host.OFFER_COPY.RIGHT_CARD_POSITION + offset and first.size == Vector2(211,338) and second.size == first.size and first.scale == Vector2.ONE and second.scale == Vector2.ONE, "exact centered Act I B deal geometry")
 	_check(chrome.get_node("HudPanel").position == Vector2(312,13) and chrome.get_node("HudPanel").size == Vector2(656,54), "approved shared HUD geometry")
 	_check(chrome.get_node("SquadButton/Caption").text == "Отряд [Tab]" and chrome.get_node("ArchiveGrimoire/Caption").text == "Архив [A]", "identical navigation props")
 	_check(not chrome.get_node("Cards").visible and not chrome.get_node("WagerOverlay/Root").visible, "no inactive Act I controls")
@@ -209,6 +212,7 @@ func _verify_table(host: Control) -> void:
 		_check(approved != null and approved.get_size() == expected_size, "approved art imports: " + card.id)
 		var offer: Button = host._offer_card(card, Vector2(15, 235), 1)
 		_check(approved != null and offer.get_node("Art").texture == approved, "approved offer face: " + card.id)
+		_check_printed_offer(host, offer, card)
 		_check(host._inspect_card(offer, card, "ЮЖНАЯ ДОРОГА"), "reader opens: " + card.id)
 		reader = host.screen.get_node("JourneyCardReader")
 		_check(approved != null and reader.lore_art.texture == approved, "approved reader art: " + card.id)
@@ -223,6 +227,23 @@ func _verify_table(host: Control) -> void:
 		host.route.active = {}
 		host._show_offers()
 	_check(host.route.deal() == offers, "checking all 45 approved faces keeps the offer pair")
+
+func _check_printed_offer(host: Control, offer: Button, card: Dictionary) -> void:
+	var printed := preload("res://scripts/ui/tarot_printed_face.gd")
+	var copy := offer.get_node("Description") as Label
+	var heading := offer.get_node("Title") as Label
+	var hint := offer.get_node("Hint") as Label
+	var category := offer.get_node("Type") as Label
+	var mark := offer.get_node("TarotTypeMark") as TextureRect
+	var seal := offer.get_node("PrintedFooterSeal") as TextureRect
+	var frame := offer.get_node("DS3CardFrame") as TextureRect
+	var body := String(host.PRINTED_PREVIEWS.COPY.get(card.id, ""))
+	_check(not body.is_empty() and body.length() <= 56 and copy.text == body, "complete printed preview: " + card.id)
+	_check(copy.get_visible_line_count() == copy.get_line_count() and heading.get_visible_line_count() == heading.get_line_count(), "visible printed copy: " + card.id)
+	_check(not heading.get_rect().intersects(copy.get_rect()) and not copy.get_rect().intersects(hint.get_rect()), "printed text separation: " + card.id)
+	_check(frame.texture == printed.rank_face(category.text) and mark.visible and mark.texture != null, "printed rank and type: " + card.id)
+	_check(seal.visible == (card.id != RUN.BOSS_ID) and hint.visible == (card.id == RUN.BOSS_ID), "printed footer state: " + card.id)
+	_check(offer.size == Vector2(211,338) and offer.has_node("PrintedAperture"), "printed B geometry: " + card.id)
 
 func _verify_action_layout(host: Control, card: Dictionary) -> void:
 	var illustration := host.screen.find_child("ActiveCardArt", true, false) as TextureRect

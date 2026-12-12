@@ -1,0 +1,46 @@
+name: Cards 3.5 Act II printed offers
+on:
+  push:
+    branches: [qa/cards35-act2-printed]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot and display
+        run: |
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - name: Verify both acts
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          mkdir -p evidence
+          export XDG_DATA_HOME="$RUNNER_TEMP/cards35-data"
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/cards35-config"
+          "$GODOT" --headless --path . --editor --import --quit 2>&1 | tee evidence/import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+          for size in 1280x720 960x540; do
+            revision="$GITHUB_SHA"
+            if [[ "$size" == 960x540 ]]; then revision="$revision-960"; fi
+            mkdir -p "evidence/$size"
+            timeout 180s xvfb-run -a -s '-screen 0 1400x820x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$GODOT" --path . --windowed --resolution "$size" --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/visual_polish_matrix.gd -- "$PWD/evidence/$size" "$revision" table_two,cards11_boss,act2_offer_scope,act2_offer_lift,act2_boss_printed 2>&1 | tee "evidence/$size/native.log"
+            grep -Fq 'VISUAL_MATRIX_PASS: 8 ' "evidence/$size/native.log"
+            test "$(grep -c CARDS35_ACT2_PRINT_PASS "evidence/$size/native.log")" -eq 2
+            grep -Fq CARDS34_FIRST_DEAL_PREVIEW_PASS "evidence/$size/native.log"
+            ! grep -Eq 'SCRIPT ERROR|Parse Error|CARDS20_FAIL|CARDS11_FAIL' "evidence/$size/native.log"
+          done
+          timeout 600s "$GODOT" --headless --path . --audio-driver Dummy --script res://scripts/dev/act2_southern_road_deck_smoke.gd 2>&1 | tee evidence/route.log
+          grep -Eq 'ACT2_SOUTHERN_ROAD_DECK: [0-9]+ checks, 0 failures' evidence/route.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|SOUTHERN_ROAD:' evidence/route.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cards35-act2-native
+          path: evidence/
+          retention-days: 30

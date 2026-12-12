@@ -22,6 +22,7 @@ const RED_TRAVEL := preload("res://scripts/dev/act2_red_sails_travel.gd")
 const ART := preload("res://scripts/ui/card_art_catalog.gd")
 const CARD_SKIN := preload("res://scripts/ui/card_ds3_skin.gd")
 const OFFER_COPY := preload("res://scripts/table/table_offer_skin.gd")
+const PRINTED_PREVIEWS := preload("res://scripts/ui/act2_printed_previews.gd")
 const READER := preload("res://scenes/table/card_lore_inspect.tscn")
 const GART_MILL := preload("res://assets/pixel/intro/act2_gateway/gart_mill.webp")
 const CHAPTER_PLATES := [
@@ -421,7 +422,7 @@ func _offer_card(data: Dictionary, position: Vector2, slot: int) -> Button:
 	if data.id == RUN.BOSS_ID:
 		kind = "БОСС"
 	var copies := {
-		"Title": data.title, "Type": kind, "Description": OFFER_COPY.short_description(data.description, 56),
+		"Title": data.title, "Type": kind, "Description": OFFER_COPY.short_description(PRINTED_PREVIEWS.for_card(data), 56),
 		"Hint": "ПРИНЯТЬ ВЫЗОВ" if data.id == RUN.BOSS_ID else "ВЫБРАТЬ", "Mark": ""
 	}
 	for key: String in copies:
@@ -429,12 +430,14 @@ func _offer_card(data: Dictionary, position: Vector2, slot: int) -> Button:
 		label.name = key
 		label.text = copies[key]
 		button.add_child(label)
-	CARD_SKIN.apply_table(button)
+	CARD_SKIN.apply_table(button, false, true)
 	CARD_SKIN.fit_table_copy(button.get_node("Title"), 18, 15, 2)
-	CARD_SKIN.fit_table_copy(button.get_node("Description"), 15, 13, 3)
+	CARD_SKIN.fit_table_copy(button.get_node("Description"), 16, 13, 3)
 	CARD_SKIN.update_table_roman(button, slot)
+	CARD_SKIN.update_table_type(button, kind)
+	CARD_SKIN.update_printed_footer(button)
 	CARD_SKIN.grade(art)
-	button.position = position
+	button.position = position + Vector2((OFFER_COPY.CARD_SIZE.x - button.size.x) * 0.5, 0)
 	button.scale = Vector2.ONE
 	button.pivot_offset = button.size * 0.5
 	button.z_index = 2
