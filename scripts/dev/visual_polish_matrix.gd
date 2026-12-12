@@ -403,6 +403,15 @@ func _fixture(kind: String) -> void:
 		print("CARDS11_READER_PASS ", expected_id, " preview=", description.text, " full=", full.text)
 		await _save(capture_name + "_reader", path)
 	else:
+		if kind == "table_two":
+			for card_button: Button in [scene.get_node("Cards/BonePatrolCard"), scene.get_node("Cards/GraveyardCard")]:
+				var data := state.call("get_card", String(card_button.get_meta("card_id", ""))) as RunCardData
+				var copy := card_button.get_node("Description") as Label
+				if data == null or data.card_preview.is_empty() or copy.text != data.card_preview or copy.get_visible_line_count() < copy.get_line_count():
+					push_error("CARDS11_FAIL: first deal authored preview or visible lines")
+					quit(1)
+					return
+			print("CARDS34_FIRST_DEAL_PREVIEW_PASS")
 		await _save(capture_name, path)
 	if kind == "end_full":
 		scene.get_node("SummaryScroll").scroll_vertical = 100000
