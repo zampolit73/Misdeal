@@ -54,8 +54,18 @@ func _verify() -> void:
     if not (reader.get_node_or_null("Frame/DS3InspectStone") is ColorRect):
         _fail("inspector still double-stacks back border under front frame")
         return
-    if card_frame.size != Vector2(250, 340) or card_art == null or card_art.material != null:
-        _fail("full-card inspector dimensions or original art rendering are incorrect")
+    # Cards 3.7a intentionally replaces the old 250x340 surface with B.
+    # Preserve source-art and input contracts; test the new physical stock.
+    var printed := preload("res://scripts/ui/tarot_printed_face.gd")
+    var aperture := reader.get_node_or_null("Frame/DS3InspectPrintedAperture") as TextureRect
+    if card_frame.size != Vector2(211, 338) or card_art == null or card_art.texture != source_art or card_art.material != null:
+        _fail("printed full-card inspector dimensions or original art rendering are incorrect")
+        return
+    if card_frame.texture != printed.rank_face("") or not card_frame.get_node("PaperCut").visible:
+        _fail("full-card inspector does not use the shared B paper and cut")
+        return
+    if aperture == null or aperture.texture != printed.aperture() or aperture.get_rect() != card_art.get_rect() or aperture.mouse_filter != Control.MOUSE_FILTER_IGNORE:
+        _fail("full-card inspector printed aperture is misaligned or blocks input")
         return
     if physical_title == null or physical_title.text != "МОГИЛЬНЫЙ ЗВОН":
         _fail("inspector's real title is not printed inside the painted card")
