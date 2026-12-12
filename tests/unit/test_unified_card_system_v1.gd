@@ -61,6 +61,43 @@ func test_development_and_wager_use_same_face_and_keep_real_selection() -> void:
 	wager._buttons[0].pressed.emit()
 	assert_signal_emitted_with_parameters(wager, "chosen", [0])
 
+func test_printed_development_keeps_real_effects_and_selection() -> void:
+	var printed := preload("res://scripts/ui/tarot_printed_face.gd")
+	var view := DEVELOP.new()
+	add_child_autofree(view)
+	var art := preload("res://scripts/ui/card_art_catalog.gd").get_upgrade_texture("knight_iron_oath")
+	var offers: Array[Dictionary] = [
+		{"index": 0, "title": "ЖЕЛЕЗНАЯ КЛЯТВА", "role": "РЫЦАРЬ", "art": art, "effect": "+65 HP  •  +15% ИНТЕРВАЛ АТАК", "tooltip": "Полные сведения"},
+	]
+	view.build(offers, "РАЗВИТИЕ", "I", "ПКМ", true)
+	await get_tree().process_frame
+	var button := view._buttons[0]
+	var frame := button.get_node("UnifiedCardFrame") as TextureRect
+	var aperture := button.get_node("PrintedAperture") as TextureRect
+	var portrait := button.get_node("DevelopmentArt") as TextureRect
+	assert_eq(frame.texture, printed.unruled_face())
+	assert_ne(frame.texture, printed.rank_face(""))
+	assert_true(SKIN.is_open_face(frame))
+	assert_true(frame.get_node("PaperCut").visible)
+	assert_eq(_rest_rect(aperture), _rest_rect(portrait))
+	assert_eq(portrait.texture, art)
+	assert_eq(button.accessibility_description, "Полные сведения")
+	assert_eq(button.get_node("Effect0").text, "+65 HP")
+	assert_eq(button.get_node("Effect1").text, "+15% ИНТЕРВАЛ АТАК")
+	assert_eq(button.get_node("Effect0").get_theme_color("font_color"), DEVELOP.PRINTED_POSITIVE)
+	assert_eq(button.get_node("Effect1").get_theme_color("font_color"), DEVELOP.PRINTED_NEGATIVE)
+	var bounds := button.get_global_rect()
+	var lift := button.get_node("PhysicalCardLift")
+	lift.pose(1, Vector2(0.3, 0.2))
+	assert_eq(aperture.material, lift.projection)
+	assert_eq(button.get_global_rect(), bounds)
+	watch_signals(view)
+	button.pressed.emit()
+	assert_signal_emitted_with_parameters(view, "chosen", [0])
+	view.set_locked(true, 0)
+	assert_eq(button.get_node("UnifiedAction/Caption").text, "ВЫБРАНО")
+	assert_true(button.disabled)
+
 func test_elite_selection_is_not_confirmation() -> void:
 	RunState.reset_run()
 	RunState.choose_protagonist("knight")

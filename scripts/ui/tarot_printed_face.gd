@@ -12,6 +12,7 @@ const BODY_INK := Color("#24180f")
 static var _faces: Dictionary = {}
 static var _aperture: Texture2D
 static var _seal: Texture2D
+static var _unruled_face: Texture2D
 
 static func _distance(p: Vector2, inset: float, radius: float) -> float:
 	var q := p.abs() - Vector2(SIZE) * 0.5 + Vector2.ONE * (inset + radius)
@@ -101,6 +102,19 @@ static func rank_face(type_label: String) -> Texture2D:
 		image.blend_rect(corners, Rect2i(Vector2i.ZERO, SIZE), Vector2i.ZERO)
 	_faces[key] = ImageTexture.create_from_image(image)
 	return _faces[key] as Texture2D
+
+# Alternate text grids (decisions, development) keep B paper and edge but
+# need to place their own rules. Never mutate the cached canonical offer face.
+static func unruled_face() -> Texture2D:
+	if _unruled_face == null:
+		var image := rank_face("").get_image()
+		for y in range(478, 496):
+			for x in range(87, 335):
+				var before := image.get_pixel(x, 477)
+				var after := image.get_pixel(x, 496)
+				image.set_pixel(x, y, before.lerp(after, float(y - 477) / 19.0))
+		_unruled_face = ImageTexture.create_from_image(image)
+	return _unruled_face
 
 static func textures() -> Dictionary:
 	var result := STOCK.textures().duplicate()

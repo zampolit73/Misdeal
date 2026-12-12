@@ -420,7 +420,7 @@ func _present_development() -> void:
 	_development.chosen.connect(_on_reward_button_pressed)
 	_development.inspect_input.connect(_on_reward_detail_input)
 	var hint := hint_label.text.replace("\nПКМ / F — полное описание награды.", " · ПКМ / F — подробности")
-	_development.build(offers, title_label.text, stage, hint)
+	_development.build(offers, title_label.text, stage, hint, reward_mode == "major_upgrade")
 	_development.update_text(summary_label.text, run_stats_label.text)
 
 
