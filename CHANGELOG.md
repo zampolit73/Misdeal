@@ -1,4 +1,6 @@
 # Misdeal — changelog
+**Cards 5.1 QA only** — [two offers and native comparison](/docs/qa/CARDS_51.md), 58bddc8. Default Cards 4.9 retained. Next correct lifted title clearance and stock proportions before rollout.
+
 
 - 2026-12-12 Cards 4.9: verified adaptive decision copy and common row expansion integrated at 70799c0; Linux/Windows 526/526, 32 native frames. No gameplay change; owner visual/rights gates open.
 
