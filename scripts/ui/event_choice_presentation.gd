@@ -82,13 +82,17 @@ func build(surface: Control, row: HBoxContainer, title: Label, quote: Label, des
 		if button.visible:
 			_cards.append(button)
 	var width := 260 if _cards.size() == 4 else 312
-	var needs_extra_copy := false
+	var expansion := 0
 	for index in _cards.size():
-		if _build_card(_cards[index], index, width):
-			needs_extra_copy = true
-	if needs_extra_copy:
+		var button := _cards[index]
+		var overflow := _build_card(button, index, width)
+		if printed_pilot:
+			expansion = maxi(expansion, _required_copy_expansion(button, width))
+		elif overflow:
+			expansion = SKIN.COPY_EXPANSION
+	if expansion > 0:
 		for button in _cards:
-			_enlarge_copy(button, width)
+			_enlarge_copy(button, width, expansion)
 	for button in _cards:
 		if printed_pilot:
 			SKIN.ink_copy(button)
@@ -252,7 +256,7 @@ func _build_effect_copy(button: Button, copy: Control, width: int, cost: String,
 	var header_color := Color("efbc89") if String(button.get_meta("event_kind", "")) == "РИСК" else MUTED
 	var effect_heading := ("ПОЛУЧАЕШЬ" if not button.disabled else "УСЛОВИЕ") if ledger_pilot else "ПОСЛЕДСТВИЯ"
 	_caption(copy, "EffectHeader", effect_heading, Rect2(20, header_y, text_width, 17), header_color)
-	var availability := _label(copy, "Availability", restriction, Rect2(20, 365, text_width, 36), 14, UNIFIED.NEGATIVE, true)
+	var availability := _label(copy, "Availability", restriction, Rect2(20, 365, text_width, 36), 15 if printed_pilot else 14, UNIFIED.NEGATIVE, true)
 	availability.add_theme_font_override("font", UNIFIED.serif())
 	availability.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	_fit(availability, 12)
@@ -312,7 +316,7 @@ func _build_tarot_reward_copy(button: Button, copy: Control, width: int, cost: S
 	body.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	body.add_theme_font_override("font", SKIN.serif())
 	_fit(body, 13)
-	var availability := _label(copy, "Availability", restriction, Rect2(20, 377, width - 40, 24), 13, UNIFIED.NEGATIVE, true)
+	var availability := _label(copy, "Availability", restriction, Rect2(20, 377, width - 40, 24), 15 if printed_pilot else 13, UNIFIED.NEGATIVE, true)
 	availability.add_theme_font_override("font", SKIN.serif())
 	_fit(availability, 12)
 	_action_plate(button, copy, width)
@@ -329,9 +333,23 @@ func _shade_card(button: Button, brightness: float, raised: bool = false) -> voi
 	PHYSICAL.shade(button.get_node("DecisionFrame"), brightness, raised)
 
 
-func _enlarge_copy(button: Button, width: int) -> void:
+# Only borrow illustration space when the preferred printed body actually
+# needs it. One common amount keeps every choice in a row aligned.
+func _required_copy_expansion(button: Button, width: int) -> int:
+	var body := button.get_node("Copy/Outcome") as Label
+	if body.text.is_empty():
+		return 0
+	var current := body.get_theme_font_size("font_size")
+	var preferred := 15 if width == 260 else 16
+	body.add_theme_font_size_override("font_size", preferred)
+	var missing := maxi(0, _text_height(body) - ceili(body.size.y))
+	body.add_theme_font_size_override("font_size", current)
+	return mini(SKIN.COPY_EXPANSION, ceili(float(missing) / 8.0) * 8)
+
+
+func _enlarge_copy(button: Button, width: int, expansion: int) -> void:
 	var art := button.get_node("ChoiceArt") as TextureRect
-	art.size.y -= SKIN.COPY_EXPANSION
+	art.size.y -= expansion
 	var aperture := button.get_node_or_null("DecisionPrintedAperture") as TextureRect
 	if aperture != null:
 		aperture.size = art.size
@@ -340,9 +358,10 @@ func _enlarge_copy(button: Button, width: int) -> void:
 	# restriction and printed action fixed along the lower edge.
 	for child in copy.get_children():
 		if child is Control and child.name not in ["Availability", "UnifiedAction"]:
-			child.position.y -= SKIN.COPY_EXPANSION
+			child.position.y -= expansion
 	var body := copy.get_node("Outcome") as Label
-	body.size.y += SKIN.COPY_EXPANSION
+	body.size.y += expansion
+	button.set_meta("decision_copy_expansion", expansion)
 	body.add_theme_font_size_override("font_size", 15 if width == 260 else 16)
 	_fit(body, 12)
 
