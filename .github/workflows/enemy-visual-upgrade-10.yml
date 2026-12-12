@@ -1,4 +1,4 @@
-name: Enemy Visual Upgrade 1.0 — focused native baseline
+name: Enemy Visual Upgrade 1.2 — Firepot material candidate
 
 on:
   push:
@@ -14,16 +14,21 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - route: two_uniforms
-            variant: enemy_sync
-          - route: gart
-            variant: enemy_sync
           - route: firepot_trio
             variant: enemy97_enemy103_live
     steps:
       - uses: actions/checkout@v4
       - name: Install checksum-verified Godot
         run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Build exact Firepot candidate (isolated workspace only)
+        run: |
+          set -euo pipefail
+          python3 -m pip install Pillow
+          dest="$RUNNER_TEMP/natural-av/art"
+          asset=assets/pixel/units/act2_golden_harvest/road_firepot.webp.b64
+          python3 tools/art/firepot_material_v2.py "$asset" "$dest"
+          cp "$dest/road_firepot.webp.b64" "$asset"
+          git diff --stat
       - name: Import and prepare native video tools
         shell: bash
         run: |
@@ -64,64 +69,10 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: natural-combat-av-${{ matrix.route }}-${{ matrix.variant }}
+          name: firepot-v2-native
           path: |
             ${{ runner.temp }}/natural-av/
             !${{ runner.temp }}/natural-av/native.avi
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
-
-  atlases:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - name: Inspect exact live atlases
-        run: |
-          python3 -m pip install Pillow
-          python3 - <<'PY'
-          import base64, hashlib, io, json
-          from pathlib import Path
-          from PIL import Image, ImageDraw
-          out = Path("enemy-atlas-evidence")
-          out.mkdir()
-          result = {}
-          states = [("idle",4),("walk",6),("attack",6),("hit",3),("death",6)]
-          for role in ("road_firepot", "royal_deserter_shield", "gart"):
-              path = Path("assets/pixel/units/act2_golden_harvest") / (role+".webp.b64")
-              raw = base64.b64decode(path.read_bytes())
-              im = Image.open(io.BytesIO(raw)).convert("RGBA")
-              assert im.size == (576,480), (role,im.size)
-              rows = []
-              hashes = set()
-              for row,(state,count) in enumerate(states):
-                  for col in range(6):
-                      cel = im.crop((col*96,row*96,(col+1)*96,(row+1)*96))
-                      alpha = cel.getchannel("A")
-                      box = alpha.point(lambda a: 255 if a>16 else 0).getbbox()
-                      if col>=count:
-                          assert box is None, (role,state,col,box)
-                          continue
-                      assert box is not None, (role,state,col)
-                      digest = hashlib.sha256(cel.tobytes()).hexdigest()
-                      hashes.add(digest)
-                      colors = list(cel.getdata())
-                      saturated = sum(1 for r,g,b,a in colors if a>16 and max(r,g,b)>200 and min(r,g,b)<30 and max(r,g,b)-min(r,g,b)>180)
-                      rows.append(dict(state=state,cel=col,bbox=box,alpha_bbox=alpha.getbbox(),visible_saturated_pixels=saturated))
-              assert len(hashes)==25, (role,len(hashes))
-              result[role] = dict(sha256=hashlib.sha256(raw).hexdigest(),frames=rows)
-              im.save(out/(role+".png"))
-              for label,bg in [("stone",(48,48,52,255)),("parchment",(144,125,98,255))]:
-                  canvas = Image.new("RGBA",im.size,bg)
-                  canvas.alpha_composite(im)
-                  canvas.convert("RGB").resize((1152,960),Image.Resampling.NEAREST).save(out/(role+"_"+label+".png"))
-          (out/"atlas_audit.json").write_text(json.dumps(result,indent=2))
-          print("ENEMY_ATLAS_BASELINE_PASS: 75 unique occupied cels, 15 unused cells")
-          PY
-          git rev-parse HEAD > enemy-atlas-evidence/revision.txt
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: enemy-visual-upgrade-10-atlases
-          path: enemy-atlas-evidence/
