@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Cards 4.2 current checkpoint:** [relic size and reward readability](qa/CARDS_42_CHECKPOINT.md) — candidate `16afdbc` on `qa/cards42-relic-readability`; native/GUT running. Camp 4.1 also remains in QA. No new runtime promotion. Preserve archive, Q08 pause and Kennels gate.
+
 **Cards 4.1 current checkpoint:** [camp printed pilot and archive scope](qa/CARDS_41_CHECKPOINT.md) — candidate `4f5444b` on `qa/cards41-camp-printed`. Native/GUT and actual frame review pending; no camp runtime promotion. Combined prior native PASS, combined GUT not confirmed; Armory eligibility failed again. Keep Q08 paused.
 
 **Cards 3.8c / 4.0 integrated:** [974624b](https://github.com/zampolit73/Misdeal/commit/974624b71a52d031a52debe79d1237f1e4968dba) — shared event and reward printed stock, both pilots 524/524 GUT, 48 native frames. See [current integration checkpoint](qa/CARDS_40_INTEGRATION.md) for evidence, residuals and next Archive/Reliquary task. Combined main checks pending.
