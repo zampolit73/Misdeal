@@ -65,7 +65,7 @@ func build(ids: Array[String], title: String, quote: String, empty_cache_art: Te
 	var controls := "← →  выбрать  ·  Enter  подтвердить  ·  ПКМ / F  подробности"
 	if RunState.wizard_debt_active:
 		controls += "  ·  Долг остаётся"
-	UI.caption(self, Rect2(388, 687, 850, 20), controls, int(design.hint.font_size), BONE)
+	UI.caption(self, Rect2(388, 684, 850, 23), controls, 15 if _printed_pilot else int(design.hint.font_size), BONE)
 
 	for index in _cards.size():
 		var card := _cards[index]
@@ -98,8 +98,11 @@ func _build_slot(slot: Dictionary, index: int, id: String, empty_cache_art: Text
 		stock["face"] = PRINTED.unruled_face()
 	var frame := UNIFIED.mount(card, Rect2(Vector2.ZERO, extent), 0.45, "UnifiedCardFrame", true, stock)
 	var window := UNIFIED.art_rect(extent)
-	var art := UI.picture(card, ArtifactArtCatalog.get_reliquary_texture(id) if item != null else empty_cache_art, window)
-	UNIFIED.fit_art(art, _relic_safe_window(window) if _printed_pilot and item != null else window, item == null)
+	var texture := empty_cache_art
+	if item != null:
+		texture = ArtifactArtCatalog.get_trimmed_reliquary_texture(id) if _printed_pilot else ArtifactArtCatalog.get_reliquary_texture(id)
+	var art := UI.picture(card, texture, window)
+	UNIFIED.fit_art(art, PRINTED.relic_safe_window(window) if _printed_pilot and item != null else window, item == null)
 	if _printed_pilot:
 		art.name = "RewardArt"
 		var aperture := UI.picture(card, PRINTED.aperture(), window)
@@ -108,7 +111,7 @@ func _build_slot(slot: Dictionary, index: int, id: String, empty_cache_art: Text
 		aperture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	UNIFIED.label(card, "Kind", ("РЕЛИКВИЯ · " + preview.role) if item != null else "НАГРАДА", Rect2(14, 8, extent.x - 28, 30), 15, PRINTED.INK if _printed_pilot else UNIFIED.INK, true)
 	UNIFIED.label(card, "Title", title, Rect2(14, extent.y * 0.46, extent.x - 28, 52), 20, PRINTED.INK if _printed_pilot else UNIFIED.INK, true)
-	UNIFIED.label(card, "Description", description, Rect2(16, extent.y * 0.46 + 54, extent.x - 32, extent.y * 0.54 - 96), 16, PRINTED.INK if _printed_pilot else UNIFIED.COPY)
+	UNIFIED.label(card, "Description", description, Rect2(16, extent.y * 0.46 + 54, extent.x - 32, extent.y * 0.54 - 96), 18 if _printed_pilot else 16, PRINTED.INK if _printed_pilot else UNIFIED.COPY)
 	var status := UNIFIED.action(card, Rect2(25, extent.y - 45, extent.x - 50, 33), "ВЫБРАТЬ", 15)
 	var refresh := func() -> void:
 		UNIFIED.refresh(card, frame, status, _selected == index)
@@ -179,7 +182,3 @@ func _local(bounds: Array, origin: Vector2) -> Rect2:
 func _texture(path: String) -> Texture2D:
 	return load(ART + path) as Texture2D
 
-
-# Transparent relic silhouettes stay entirely inside the curved aperture.
-func _relic_safe_window(window: Rect2) -> Rect2:
-	return Rect2(window.position + window.size * Vector2(0.12, 0.20), window.size * Vector2(0.76, 0.64))

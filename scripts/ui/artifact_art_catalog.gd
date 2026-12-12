@@ -55,6 +55,19 @@ static func get_reliquary_texture(artifact_id: String) -> Texture2D:
 	return _reliquary_cell(RELIQUARY_ATLAS, index % 3, floori(index / 3.0))
 
 
+# Only a presentation derivative: remove transparent padding, never recolor or
+# resample the canonical relic. Archive/inventory callers keep the original.
+static func get_trimmed_reliquary_texture(artifact_id: String) -> Texture2D:
+	var source := get_reliquary_texture(artifact_id)
+	if source == null:
+		return null
+	var image := source.get_image()
+	if image == null:
+		return source
+	var used := image.get_used_rect()
+	return ImageTexture.create_from_image(image.get_region(used)) if used.has_area() else source
+
+
 static func _reliquary_cell(sheet: Texture2D, column: int, row: int) -> AtlasTexture:
 	var atlas := AtlasTexture.new()
 	atlas.atlas = sheet

@@ -60,13 +60,14 @@ func test_development_and_wager_use_same_face_and_keep_real_selection() -> void:
 	var ids: Array[String] = ["gold", "artifact:dead_mans_shield", "bonus_upgrade"]
 	var rewards: Array[Dictionary] = [
 		{"title": "ЗОЛОТОЙ КУШ", "description": "+60 золота"},
-		{"title": "ЩИТ МЕРТВЕЦА", "description": "Защита от удара"},
+		{"title": "ЩИТ МЕРТВЕЦА", "description": RunState.get_artifact("dead_mans_shield").description},
 		{"title": "УДВОИТЬ СТАВКУ", "description": "Получить ещё один выбор развития героя.\nДоп. развитие: 0/3"}
 	]
 	wager.build(ids, rewards, "ВЫИГРЫШ", "", "", true)
 	await get_tree().process_frame
 	for button in wager._buttons:
 		_assert_face(button, true)
+	_assert_trimmed_relic(wager._buttons[1], "dead_mans_shield")
 	watch_signals(wager)
 	wager._buttons[0].pressed.emit()
 	assert_signal_emitted_with_parameters(wager, "chosen", [0])
@@ -108,6 +109,44 @@ func test_printed_development_keeps_real_effects_and_selection() -> void:
 	assert_eq(button.get_node("UnifiedAction/Caption").text, "ВЫБРАНО")
 	assert_true(button.disabled)
 
+func _assert_trimmed_relic(button: Button, id: String) -> void:
+	var paper := preload("res://scripts/ui/tarot_printed_face.gd")
+	var art := button.get_node("RewardArt") as TextureRect
+	var aperture := button.get_node("PrintedAperture") as TextureRect
+	var original := ArtifactArtCatalog.get_reliquary_texture(id).get_image()
+	var expected := original.get_region(original.get_used_rect())
+	assert_eq(art.texture.get_image().get_data(), expected.get_data(), id + ": preserve exact visible pixels")
+	var actual := _rest_rect(art)
+	var safe := paper.relic_safe_window(_rest_rect(aperture))
+	assert_almost_eq(actual.position.x, safe.position.x, 0.001)
+	assert_almost_eq(actual.position.y, safe.position.y, 0.001)
+	assert_almost_eq(actual.size.x, safe.size.x, 0.001)
+	assert_almost_eq(actual.size.y, safe.size.y, 0.001)
+	assert_eq(art.stretch_mode, TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
+	assert_gt(art.size.y, aperture.size.y * 0.64)
+	assert_eq(button.get_node("Description").text, RunState.get_artifact(id).description)
+
+
+func test_all_relics_trim_only_transparent_padding_and_fit_safe_aperture() -> void:
+	var paper := preload("res://scripts/ui/tarot_printed_face.gd")
+	var mask := paper.aperture().get_image()
+	var safe := paper.relic_safe_window(Rect2(Vector2.ZERO, Vector2(mask.get_size())))
+	# Verify the entire inset is transparent, not just the bounding rectangle.
+	var max_alpha := 0.0
+	for y in range(ceili(safe.position.y), floori(safe.end.y)):
+		for x in range(ceili(safe.position.x), floori(safe.end.x)):
+			max_alpha = maxf(max_alpha, mask.get_pixel(x, y).a)
+	assert_lt(max_alpha, 0.05, "No engraved aperture pixels obscure the safe art region")
+	for id: String in RunState.ARTIFACT_PATHS:
+		var original := ArtifactArtCatalog.get_reliquary_texture(id)
+		var image := original.get_image()
+		var used := image.get_used_rect()
+		var cropped := ArtifactArtCatalog.get_trimmed_reliquary_texture(id).get_image()
+		assert_eq(cropped.get_size(), used.size, id)
+		assert_eq(cropped.get_data(), image.get_region(used).get_data(), id)
+		assert_eq(ArtifactArtCatalog.get_reliquary_texture(id), original, "Canonical resource untouched")
+
+
 func test_elite_selection_is_not_confirmation() -> void:
 	RunState.reset_run()
 	RunState.choose_protagonist("knight")
@@ -116,8 +155,9 @@ func test_elite_selection_is_not_confirmation() -> void:
 	var ids: Array[String] = ["dead_mans_shield", "cracked_focus", "broken_crown"]
 	view.build(ids, "РЕЛИКВИИ", "", SKIN.FRAME, true)
 	await get_tree().process_frame
-	for button in view._cards:
-		_assert_face(button, true)
+	for index in view._cards.size():
+		_assert_face(view._cards[index], true)
+		_assert_trimmed_relic(view._cards[index], ids[index])
 	watch_signals(view)
 	view._cards[1].pressed.emit()
 	assert_eq(view._selected, 1)
