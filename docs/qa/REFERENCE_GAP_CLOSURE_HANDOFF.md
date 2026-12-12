@@ -1,5 +1,7 @@
 # DARK FORGE — Reference Gap Closure 7.0 — active continuation checkpoint
 
+**Cards 3.8c / 4.0 integrated:** [974624b](https://github.com/zampolit73/Misdeal/commit/974624b71a52d031a52debe79d1237f1e4968dba) — shared event and reward printed stock, both pilots 524/524 GUT, 48 native frames. See [current integration checkpoint](CARDS_40_INTEGRATION.md) for evidence, residuals and next Archive/Reliquary task. Combined main checks pending.
+
 2026-12-10. Owner explicitly stopped packaging and approved continuing reference-driven improvement, not restarting the research. This checkpoint supersedes the old Q08-next instructions in historical handoff notes. Always reconcile current main and any newer checkpoint before acting.
 
 ## Read first
