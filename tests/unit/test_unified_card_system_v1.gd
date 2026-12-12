@@ -13,10 +13,20 @@ func after_each() -> void:
 func _rest_rect(layer: Control) -> Rect2:
 	return Rect2(layer.get_meta("physical_rest", layer.position), layer.size)
 
-func _assert_face(button: Button) -> void:
+func _assert_face(button: Button, printed := false) -> void:
 	var face := button.get_node("UnifiedCardFrame") as TextureRect
 	assert_eq(_rest_rect(face), Rect2(Vector2.ZERO, button.size))
-	assert_eq(face.texture, SKIN.face())
+	var paper := preload("res://scripts/ui/tarot_printed_face.gd")
+	assert_eq(face.texture, paper.unruled_face() if printed else SKIN.face())
+	if printed:
+		assert_true(SKIN.is_open_face(face))
+		assert_true(face.get_node("PaperCut").visible)
+		var aperture := button.get_node("PrintedAperture") as TextureRect
+		assert_eq(aperture.texture, paper.aperture())
+		assert_eq(aperture.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+		var art := button.get_node_or_null("RewardArt") as TextureRect
+		if art != null:
+			assert_true(_rest_rect(aperture).encloses(_rest_rect(art)))
 	assert_not_null(face.get_node_or_null("PaperStock"))
 	assert_eq(face.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 	var cta := button.get_node("UnifiedAction") as TextureRect
@@ -35,10 +45,10 @@ func test_development_and_wager_use_same_face_and_keep_real_selection() -> void:
 		{"index": 0, "title": "ЖЕЛЕЗНАЯ КЛЯТВА", "role": "РЫЦАРЬ", "art": art, "effect": "+65 HP  •  −15% СКОРОСТЬ АТАКИ", "tooltip": "Полные сведения"},
 		{"index": 1, "title": "РАЗМАШИСТЫЙ УДАР", "role": "РЫЦАРЬ", "art": art, "effect": "45% СПЛЭШ  •  −12% СКОРОСТЬ АТАКИ", "tooltip": "Полные сведения"},
 	]
-	view.build(offers, "РАЗВИТИЕ", "I", "ПКМ")
+	view.build(offers, "РАЗВИТИЕ", "I", "ПКМ", true)
 	await get_tree().process_frame
 	for button in view._buttons:
-		_assert_face(button)
+		_assert_face(button, true)
 	watch_signals(view)
 	view._buttons[1].pressed.emit()
 	assert_signal_emitted_with_parameters(view, "chosen", [1])
@@ -53,10 +63,10 @@ func test_development_and_wager_use_same_face_and_keep_real_selection() -> void:
 		{"title": "ЩИТ МЕРТВЕЦА", "description": "Защита от удара"},
 		{"title": "УДВОИТЬ СТАВКУ", "description": "Получить ещё один выбор развития героя.\nДоп. развитие: 0/3"}
 	]
-	wager.build(ids, rewards, "ВЫИГРЫШ", "", "")
+	wager.build(ids, rewards, "ВЫИГРЫШ", "", "", true)
 	await get_tree().process_frame
 	for button in wager._buttons:
-		_assert_face(button)
+		_assert_face(button, true)
 	watch_signals(wager)
 	wager._buttons[0].pressed.emit()
 	assert_signal_emitted_with_parameters(wager, "chosen", [0])
@@ -104,10 +114,10 @@ func test_elite_selection_is_not_confirmation() -> void:
 	var view := TROPHY.new()
 	add_child_autofree(view)
 	var ids: Array[String] = ["dead_mans_shield", "cracked_focus", "broken_crown"]
-	view.build(ids, "РЕЛИКВИИ", "", SKIN.FRAME)
+	view.build(ids, "РЕЛИКВИИ", "", SKIN.FRAME, true)
 	await get_tree().process_frame
 	for button in view._cards:
-		_assert_face(button)
+		_assert_face(button, true)
 	watch_signals(view)
 	view._cards[1].pressed.emit()
 	assert_eq(view._selected, 1)

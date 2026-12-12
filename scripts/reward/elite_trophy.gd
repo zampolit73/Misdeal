@@ -5,6 +5,8 @@ signal inspect_input(event: InputEvent, index: int)
 
 const FEEDBACK := preload("res://scripts/reward/relic_reward_feedback.gd")
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
+const PRINTED := preload("res://scripts/ui/tarot_printed_face.gd")
+const PRINTED_MUTED := Color("#63503d")
 const UI := preload("res://scripts/ui/wizard_reliquary.gd")
 const ART := "res://assets/pixel/ui/reward_elite_v1/"
 const LAYOUT := preload("res://assets/pixel/ui/reward_elite_v1/layout_1280x720.json")
@@ -18,9 +20,11 @@ var _quote: Label
 var _selected := -1
 var _previews: Array[Dictionary] = []
 var _original_quote := ""
+var _printed_pilot := false
 
 
-func build(ids: Array[String], title: String, quote: String, empty_cache_art: Texture2D) -> void:
+func build(ids: Array[String], title: String, quote: String, empty_cache_art: Texture2D, printed_pilot := false) -> void:
+	_printed_pilot = printed_pilot
 	name = "EliteTrophy"
 	z_index = 100
 	size = Vector2(1280, 720)
@@ -88,17 +92,30 @@ func _build_slot(slot: Dictionary, index: int, id: String, empty_cache_art: Text
 	card.tooltip_text = ""
 	_cards.append(card)
 	var extent := area.size
-	var frame := UNIFIED.mount(card, Rect2(Vector2.ZERO, extent), 0.45, "UnifiedCardFrame", true)
+	var stock: Dictionary = {}
+	if _printed_pilot:
+		stock = PRINTED.textures()
+		stock["face"] = PRINTED.unruled_face()
+	var frame := UNIFIED.mount(card, Rect2(Vector2.ZERO, extent), 0.45, "UnifiedCardFrame", true, stock)
 	var window := UNIFIED.art_rect(extent)
 	var art := UI.picture(card, ArtifactArtCatalog.get_reliquary_texture(id) if item != null else empty_cache_art, window)
-	UNIFIED.fit_art(art, window, item == null)
-	UNIFIED.label(card, "Kind", ("РЕЛИКВИЯ · " + preview.role) if item != null else "НАГРАДА", Rect2(14, 8, extent.x - 28, 30), 15, UNIFIED.INK, true)
-	UNIFIED.label(card, "Title", title, Rect2(14, extent.y * 0.46, extent.x - 28, 52), 20, UNIFIED.INK, true)
-	UNIFIED.label(card, "Description", description, Rect2(16, extent.y * 0.46 + 54, extent.x - 32, extent.y * 0.54 - 96), 16, UNIFIED.COPY)
+	UNIFIED.fit_art(art, _relic_safe_window(window) if _printed_pilot and item != null else window, item == null)
+	if _printed_pilot:
+		art.name = "RewardArt"
+		var aperture := UI.picture(card, PRINTED.aperture(), window)
+		aperture.name = "PrintedAperture"
+		aperture.stretch_mode = TextureRect.STRETCH_SCALE
+		aperture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	UNIFIED.label(card, "Kind", ("РЕЛИКВИЯ · " + preview.role) if item != null else "НАГРАДА", Rect2(14, 8, extent.x - 28, 30), 15, PRINTED.INK if _printed_pilot else UNIFIED.INK, true)
+	UNIFIED.label(card, "Title", title, Rect2(14, extent.y * 0.46, extent.x - 28, 52), 20, PRINTED.INK if _printed_pilot else UNIFIED.INK, true)
+	UNIFIED.label(card, "Description", description, Rect2(16, extent.y * 0.46 + 54, extent.x - 32, extent.y * 0.54 - 96), 16, PRINTED.INK if _printed_pilot else UNIFIED.COPY)
 	var status := UNIFIED.action(card, Rect2(25, extent.y - 45, extent.x - 50, 33), "ВЫБРАТЬ", 15)
 	var refresh := func() -> void:
 		UNIFIED.refresh(card, frame, status, _selected == index)
 		status.get_node("Caption").text = "ВЫБРАНО" if _selected == index else "ВЫБРАТЬ"
+		if _printed_pilot:
+			status.self_modulate = Color("#795737")
+			status.get_node("Caption").add_theme_color_override("font_color", PRINTED_MUTED if card.disabled and _selected != index else PRINTED.INK)
 	for signal_value: Signal in [card.mouse_entered, card.mouse_exited, card.focus_entered, card.focus_exited, card.button_down, card.button_up]:
 		signal_value.connect(refresh)
 	UNIFIED.bind_physical_feedback(card)
@@ -161,3 +178,8 @@ func _local(bounds: Array, origin: Vector2) -> Rect2:
 
 func _texture(path: String) -> Texture2D:
 	return load(ART + path) as Texture2D
+
+
+# Transparent relic silhouettes stay entirely inside the curved aperture.
+func _relic_safe_window(window: Rect2) -> Rect2:
+	return Rect2(window.position + window.size * Vector2(0.12, 0.20), window.size * Vector2(0.76, 0.64))

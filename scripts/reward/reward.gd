@@ -420,7 +420,7 @@ func _present_development() -> void:
 	_development.chosen.connect(_on_reward_button_pressed)
 	_development.inspect_input.connect(_on_reward_detail_input)
 	var hint := hint_label.text.replace("\nПКМ / F — полное описание награды.", " · ПКМ / F — подробности")
-	_development.build(offers, title_label.text, stage, hint, reward_mode == "major_upgrade")
+	_development.build(offers, title_label.text, stage, hint, true)
 	_development.update_text(summary_label.text, run_stats_label.text)
 
 
@@ -595,7 +595,7 @@ func _present_death_wager(offers: Array[Dictionary]) -> void:
 	add_child(_death_wager)
 	_death_wager.chosen.connect(_on_reward_button_pressed)
 	_death_wager.inspect_input.connect(_on_reward_detail_input)
-	var art := _death_wager.build(option_ids, offers, title_label.text, summary_label.text, hint_label.text)
+	var art := _death_wager.build(option_ids, offers, title_label.text, summary_label.text, hint_label.text, true)
 	for index in offers.size():
 		var offer := offers[index]
 		upgrade_title_labels[index].text = offer.title
@@ -667,7 +667,7 @@ func _present_elite_trophy(empty_cache_art: Texture2D = null) -> void:
 	add_child(_elite_trophy)
 	_elite_trophy.confirmed.connect(_on_reward_button_pressed)
 	_elite_trophy.inspect_input.connect(_on_reward_detail_input)
-	_elite_trophy.build(ids, title_label.text, summary_label.text, empty_cache_art)
+	_elite_trophy.build(ids, title_label.text, summary_label.text, empty_cache_art, true)
 	for index in ids.size():
 		reward_buttons[index].accessibility_description = _elite_trophy._cards[index].accessibility_description
 
