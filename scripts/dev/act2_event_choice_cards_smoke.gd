@@ -1,5 +1,6 @@
 extends SceneTree
 const SKIN := preload("res://scripts/ui/unified_card_skin.gd")
+const EVENT_SKIN := preload("res://scripts/ui/event_choice_skin.gd")
 ## Exercises the shared event UI on the same deck controller used by the campaign.
 
 var failures := 0
@@ -120,9 +121,11 @@ func _inspect(deck: Control, event: Dictionary, gold: int) -> void:
 		var label: String = "%s/%s at %d gold" % [event.id, option.id, gold]
 		var button := row.get_node(option.id) as Button
 		var frame := button.get_node("DecisionFrame") as TextureRect
-		_check(frame.texture == SKIN.FRAME and frame.has_node("PaperStock") and (frame.get_node_or_null("PaperCut") as Control) != null and frame.get_node("PaperCut").visible, "shared C2 face: " + label)
+		_check(frame.texture == EVENT_SKIN.decision_face() and SKIN.is_open_face(frame) and frame.has_node("PaperStock") and (frame.get_node_or_null("PaperCut") as Control) != null and frame.get_node("PaperCut").visible, "shared B decision face: " + label)
 		_check(button.has_node("Copy/CostHeader") and button.has_node("Copy/EffectHeader"), "explicit cost/effect: " + label)
 		var art := button.get_node("ChoiceArt") as TextureRect
+		var aperture := button.get_node("DecisionPrintedAperture") as TextureRect
+		_check(aperture.get_rect() == art.get_rect() and aperture.mouse_filter == Control.MOUSE_FILTER_IGNORE, "aligned noninteractive aperture: " + label)
 		_check(art.texture != null and art.texture.resource_path == option.choice_art, "mapped texture: " + label)
 		if gold == 100:
 			_check(not seen_art.has(option.choice_art), "distinct art path: " + label)
@@ -135,7 +138,7 @@ func _inspect(deck: Control, event: Dictionary, gold: int) -> void:
 		var typed_rows: Array = button.get_meta("event_effect_rows", [])
 		for index in typed_rows.size():
 			var effect := button.get_node("Copy/Effect%d" % index) as Label
-			_check(effect.text == typed_rows[index].text and effect.get_theme_color("font_color") == typed_rows[index].ink and effect.get_line_count() * (effect.get_line_height() + 1) <= effect.size.y, "typed effect row: " + label)
+			_check(effect.text == typed_rows[index].text and effect.get_theme_color("font_color") == EVENT_SKIN.paper_ink(typed_rows[index].ink) and effect.get_line_count() * (effect.get_line_height() + 1) <= effect.size.y, "typed effect row: " + label)
 		_check(button.get_global_rect().end.x <= 1184 and button.get_global_rect().end.y <= 641, "card within safe area: " + label)
 		for part in ["Action", "Cost", "Outcome", "Availability"]:
 			var copy := button.get_node("Copy/" + part) as Label
