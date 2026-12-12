@@ -1,0 +1,52 @@
+name: Cards 4.8 combined Windows layout compatibility
+on:
+  push:
+    branches: [qa/cards48-final-fit]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verified official Godot 4.7.2
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'godot-win.zip'
+          $dir = Join-Path $env:RUNNER_TEMP 'godot-win'
+          Invoke-WebRequest -Uri 'https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip' -OutFile $archive
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne '731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953') { throw 'Unexpected Godot ZIP hash' }
+          Expand-Archive $archive -DestinationPath $dir
+          $exe = Get-ChildItem $dir -Recurse -File -Filter '*console.exe' | Select-Object -First 1
+          if (!$exe) { throw 'Console Godot binary not found' }
+          "GODOT_EXE=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Import and record actual Windows font availability
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          Get-ChildItem "$env:WINDIR\Fonts" -File | Select-Object -ExpandProperty Name | Set-Content evidence/windows-font-files.txt
+          & $env:GODOT_EXE --version | Tee-Object evidence/version.txt
+          & $env:GODOT_EXE --headless --path . --editor --import --quit 2>&1 | Tee-Object evidence/import.log
+          if ($LASTEXITCODE -ne 0 -or (Select-String -Path evidence/import.log -Pattern 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' -Quiet)) { throw 'Import failed' }
+      - name: Full Windows GUT and card route checks
+        shell: pwsh
+        run: |
+          & $env:GODOT_EXE --headless --path . --audio-driver Dummy -s res://addons/gut/gut_cmdln.gd -gdir=res://tests/unit -gconfig= -gexit -glog=1 2>&1 | Tee-Object evidence/gut.log
+          if ($LASTEXITCODE -ne 0) { throw 'GUT failed' }
+          $log = Get-Content evidence/gut.log -Raw
+          $log = $log -replace '\x1b\[[0-9;]*m',''
+          $tests = [regex]::Match($log,'(?m)^Tests\s+(\d+)\s*$')
+          $passed = [regex]::Match($log,'(?m)^Passing Tests\s+(\d+)\s*$')
+          if (!$tests.Success -or !$passed.Success -or [int]$tests.Groups[1].Value -lt 526 -or $tests.Groups[1].Value -ne $passed.Groups[1].Value -or $log -notmatch 'All tests passed!') { throw 'Incomplete GUT pass' }
+          & $env:GODOT_EXE --headless --path . --audio-driver Dummy --script res://scripts/dev/act2_event_choice_cards_smoke.gd 2>&1 | Tee-Object evidence/act2-events.log
+          if ($LASTEXITCODE -ne 0 -or !(Select-String -Path evidence/act2-events.log -Pattern '24 events, 63 choices, 1985/1985 checks' -Quiet)) { throw 'Act II event checks failed' }
+          & $env:GODOT_EXE --headless --path . --audio-driver Dummy --script res://scripts/dev/d316_card_surfaces_smoke.gd 2>&1 | Tee-Object evidence/fate-reader.log
+          if ($LASTEXITCODE -ne 0 -or !(Select-String -Path evidence/fate-reader.log -Pattern 'D316_CARD_SURFACES_NATIVE_PASS' -Quiet)) { throw 'Fate/reader checks failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cards48-windows-layout
+          path: evidence/
+          retention-days: 30
