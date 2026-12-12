@@ -3,6 +3,7 @@ extends GutTest
 const ACT := preload("res://scenes/event/act_choice.tscn")
 const WELL := preload("res://scenes/event/whispering_well.tscn")
 const SKIN := preload("res://scripts/ui/unified_card_skin.gd")
+const EVENT_SKIN := preload("res://scripts/ui/event_choice_skin.gd")
 
 
 func after_each() -> void:
@@ -40,14 +41,15 @@ func test_every_production_event_has_readable_cards_for_solo_and_trio() -> void:
 				if frame != null:
 					assert_eq(frame.get_global_rect(), card.get_global_rect(), definition.card_id)
 					assert_eq(frame.mouse_filter, Control.MOUSE_FILTER_IGNORE)
-					assert_eq(frame.texture, SKIN.FRAME)
+					assert_eq(frame.texture, EVENT_SKIN.decision_face() if definition.card_id == "blood_ledger" else SKIN.FRAME)
 					assert_not_null(frame.get_node_or_null("PaperStock"))
 					assert_lt(frame.z_index, art.z_index)
 				assert_true(row.get_global_rect().encloses(card.get_global_rect()), definition.card_id)
 				for key in ["Action", "Cost", "Outcome", "Availability"]:
 					var label := card.get_node("Copy/" + key) as Label
 					if not label.text.is_empty():
-						assert_true(label.get_theme_color("font_color") in [SKIN.GOLD, SKIN.COPY, SKIN.NEGATIVE, SKIN.POSITIVE], "C2 event copy contrast: " + key)
+						var inks := [EVENT_SKIN.PAPER_INK, EVENT_SKIN.PAPER_NEGATIVE, EVENT_SKIN.PAPER_POSITIVE, EVENT_SKIN.PAPER_MUTED] if definition.card_id == "blood_ledger" else [SKIN.GOLD, SKIN.COPY, SKIN.NEGATIVE, SKIN.POSITIVE]
+						assert_true(label.get_theme_color("font_color") in inks, "Event copy contrast: " + key)
 						assert_lte(float(label.get_line_count() * (label.get_line_height() + 1)), label.size.y,
 							"%s/%s/%s: %s" % [definition.card_id, card.name, key, label.text])
 				if card.disabled:
@@ -207,6 +209,33 @@ func test_random_relic_price_not_misrepresented_as_final_max_hp() -> void:
 	assert_eq(_text(blood, "CostHeader"), "МАКС. HP ДО НАГРАДЫ")
 	assert_eq(_text(blood, "Cost"), "Маг: 176 → 121")
 	assert_string_contains(_text(blood, "Outcome"), "Случайная реликвия")
+
+
+func test_blood_ledger_printed_pilot_preserves_costs_and_input() -> void:
+	_reset("blood_ledger", 0, "mage")
+	var event := _open(ACT)
+	await get_tree().process_frame
+	var blood := _card(event, "Panel/Choices/ChoiceB")
+	var frame := blood.get_node("DecisionFrame") as TextureRect
+	var aperture := blood.get_node("DecisionPrintedAperture") as TextureRect
+	var art := blood.get_node("ChoiceArt") as TextureRect
+	assert_eq(frame.texture, EVENT_SKIN.decision_face())
+	assert_true(SKIN.is_open_face(frame))
+	assert_true(frame.get_node("PaperCut").visible)
+	assert_eq(aperture.get_rect(), art.get_rect())
+	assert_eq(aperture.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	assert_eq(_text(blood, "Cost"), "Маг: 176 → 121")
+	assert_eq((blood.get_node("Copy/Cost") as Label).get_theme_color("font_color"), EVENT_SKIN.PAPER_NEGATIVE)
+	assert_string_contains(_text(blood, "Outcome"), "Случайная реликвия")
+	var previous_gold := RunState.gold
+	var previous_hp := RunState.get_hero_max_hp("mage")
+	var lift := blood.get_node("PhysicalCardLift")
+	lift.pose(1, Vector2(0.4, 0.3))
+	assert_eq(lift.mode, 1)
+	assert_eq(aperture.material, lift.projection)
+	assert_eq(RunState.gold, previous_gold)
+	assert_eq(RunState.get_hero_max_hp("mage"), previous_hp)
+	lift.reset()
 
 
 func test_tarot_purse_real_card_copy_and_all_outcomes() -> void:
