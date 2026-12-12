@@ -1,0 +1,25 @@
+name: Cards 3.4 archive inventory correction
+on:
+  push:
+    branches: [qa/cards34-inventory-fix]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: DEV asset inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/dev/check_licenses.py --inventory 2>&1 | tee inventory.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cards34-corrected-inventory
+          path: inventory.log
+          retention-days: 30

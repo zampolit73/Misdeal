@@ -3203,6 +3203,24 @@
       "files": {
         "assets/pixel/ui/tarot_b2/reference_material_b32.webp": "e4bfac7483c4cb21c19fca0b99bd320d2183556d84b90966bad6e88be7c12a69"
       }
+    },
+    {
+      "id": "cards-r1-r2-r3-archived-designs",
+      "status": "verified",
+      "origin": "original",
+      "author": "DARK FORGE / Misdeal",
+      "revision": "Cards 2.2 archived geometric design studies; exact checked-in SVGs",
+      "obtained_on": "2026-12-11",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "evidence": "docs/provenance/cards-b2-r3-printed-reference.md",
+      "rights_review": "Project-authored geometric designs per archived README. R1 and R2 rejected alternatives remain QA-only; R3 matches selected runtime blob. Exact SHA-256s reported by DEV inventory run 48980672245. No external asset identified; no commercial clearance.",
+      "files": {
+        "docs/qa/cards22_backs/R1_engraving.svg": "91b1bbadb1bb79a62d234cc600a3f19f429fdfee902b6dc2d517040221ba0ac6",
+        "docs/qa/cards22_backs/R2_engraving.svg": "06899dddf3db2c17458f06c34370fbbc437d5c8514beab873c228c0a6898d936",
+        "docs/qa/cards22_backs/R3_engraving.svg": "37d5caafbb912ca9d5c4fd2651a22e3016d5ff6df5201240fd2af88a6ecb13f8"
+      }
     }
   ],
   "release": {
