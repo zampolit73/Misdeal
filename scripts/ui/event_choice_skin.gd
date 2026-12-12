@@ -7,7 +7,6 @@ const PAPER_INK := Color("#24180f")
 const PAPER_NEGATIVE := Color("#792b24")
 const PAPER_POSITIVE := Color("#344b25")
 const PAPER_MUTED := Color("#573d28")
-static var _decision_face: Texture2D
 const SPLIT := 0.40
 const PANEL := preload("res://assets/pixel/ui/squad_dossier_d413/panel.webp")
 const HEIGHT := 454
@@ -21,15 +20,7 @@ static func serif(bold: bool = false) -> Font:
 # Decision cards need uninterrupted paper for their live cost/effect rows.
 # The source stock's fixed central rule belongs to the offer grid, not this grid.
 static func decision_face() -> Texture2D:
-	if _decision_face == null:
-		var image := PRINTED.rank_face("").get_image()
-		for y in range(478, 496):
-			for x in range(87, 335):
-				var before := image.get_pixel(x, 477)
-				var after := image.get_pixel(x, 496)
-				image.set_pixel(x, y, before.lerp(after, float(y - 477) / 19.0))
-		_decision_face = ImageTexture.create_from_image(image)
-	return _decision_face
+	return PRINTED.unruled_face()
 
 
 static func paper_ink(legacy: Color) -> Color:
