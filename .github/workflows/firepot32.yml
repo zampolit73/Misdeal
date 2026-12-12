@@ -1,8 +1,8 @@
-name: Firepot V3.2 native
+name: Firepot V3.3 native
 
 on:
   push:
-    branches: [qa/firepot32-native]
+    branches: [qa/firepot33]
 permissions:
   contents: read
 
@@ -25,7 +25,7 @@ jobs:
           set -euo pipefail
           dest="$RUNNER_TEMP/natural-av/art"
           asset=assets/pixel/units/act2_golden_harvest/road_firepot.webp.b64
-          base64 -w0 docs/qa/firepot31/v32.webp > "$asset"
+          base64 -w0 docs/qa/firepot31/v33.webp > "$asset"
           git diff --stat
       - name: Import and prepare native video tools
         shell: bash
@@ -67,7 +67,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: firepot-v32-native
+          name: firepot-v33-native
           path: |
             ${{ runner.temp }}/natural-av/
             !${{ runner.temp }}/natural-av/native.avi
