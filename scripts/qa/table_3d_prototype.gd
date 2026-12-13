@@ -400,7 +400,7 @@ func _build_cards() -> void:
 		var card := Node3D.new()
 		card.name = "Offer%d" % i
 		add_child(card)
-		card.position = Vector3(-0.91 + i * 1.82, 1.10 + CARD_HEIGHT * 0.5 * cos(CARD_ANGLE), 1.74)
+		card.position = Vector3(-0.91 + i * 1.82, 1.10 + CARD_HEIGHT * 0.5 * cos(CARD_ANGLE), 1.60)
 		card.rotation.x = CARD_ANGLE
 		cards.append(card)
 		card_origins.append(card.position)
