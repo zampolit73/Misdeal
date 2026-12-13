@@ -1,0 +1,152 @@
+extends Node
+const STAGE := preload("res://scripts/qa/table_3d_stage.gd")
+const SAVE := preload("res://scripts/core/run_save_service.gd")
+const TABLE := "res://scenes/table/table.tscn"
+var enabled := true
+var evidence := ""
+var base_visibility := {}
+var table: Control
+
+func launch() -> void:
+	var session := get_parent()
+	if SAVE.instance() != session.qa_save or not session.qa_save.path.begins_with(session.sandbox+"/"):
+		_fail("profile isolation")
+		return
+	RunState.reset_run()
+	if not RunState.choose_protagonist("knight"):
+		_fail("knight unavailable")
+		return
+	evidence = OS.get_environment("MISDEAL_LIVE_TABLE_QA")
+	if not evidence.is_empty():
+		# Only the automated path pins the first deal.
+		RunState.current_offer_ids.assign(["lost_purse","bone_patrol"])
+
+	if get_tree().change_scene_to_file(TABLE) != OK:
+		_fail("table unavailable")
+	elif not evidence.is_empty():
+		_check()
+
+# SceneTransition also swaps current_scene directly after a threaded load.
+func _process(_delta: float) -> void:
+	var current := get_tree().current_scene
+	if current != null and (not is_instance_valid(table) or current != table) and current.scene_file_path in [TABLE, get_parent().HUB]:
+		_enter_scene()
+
+func _enter_scene() -> void:
+	var scene := get_tree().current_scene
+	if scene == null or scene.scene_file_path != TABLE:
+		if scene != null and scene.scene_file_path == get_parent().HUB:
+			queue_free()
+		return
+	table = scene as Control
+	base_visibility.clear()
+	for key in ["Background","WizardBackdrop","TableVisual"]:
+		base_visibility[key] = table.get_node(key).visible
+	_apply()
+
+func _apply() -> void:
+	var stage := table.get_node_or_null("DealerHall")
+	if enabled and stage == null:
+		stage = STAGE.new()
+		stage.name = "DealerHall"
+		table.add_child(stage)
+		if stage.body_study == null or stage.costume_surfaces != 10:
+			enabled = false
+	if not enabled and stage != null:
+		table.remove_child(stage)
+		stage.queue_free()
+	for key: String in base_visibility:
+		table.get_node(key).visible = false if enabled else base_visibility[key]
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F4 and not event.alt_pressed:
+		if is_instance_valid(table) and table == get_tree().current_scene and table.can_open_table_modal():
+			get_viewport().set_input_as_handled()
+			enabled = not enabled
+			_apply()
+
+func _fail(reason: String) -> void:
+	push_error("LIVE_TABLE_FAIL "+reason)
+	get_tree().quit(1)
+
+func _frame(id: String) -> void:
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		if get_viewport().get_texture().get_image().save_png(evidence.path_join(id+".png")) != OK:
+			_fail("capture "+id)
+
+func _wait_scene(path: String) -> bool:
+	for i: int in range(1200):
+		if DisplayServer.get_name() == "headless":
+			OS.delay_msec(3)
+		await get_tree().process_frame
+		var scene := get_tree().current_scene
+		if scene != null and scene.scene_file_path == path and not SceneTransition._busy:
+			if path != TABLE or (table == scene and scene.can_open_table_modal()):
+				return true
+	return false
+
+func _check() -> void:
+	if not await _wait_scene(TABLE) or not enabled:
+		_fail("initial deal")
+		return
+	await _frame("01_offer")
+	var ids := RunState.current_offer_ids.duplicate()
+	var toggle := InputEventKey.new()
+	toggle.keycode = KEY_F4
+	toggle.pressed = true
+	_input(toggle)
+	await get_tree().process_frame
+	if enabled or not table.get_node("WizardBackdrop").visible:
+		_fail("fallback")
+		return
+	await _frame("02_fallback")
+	_input(toggle)
+	if not enabled or RunState.current_offer_ids != ids:
+		_fail("switch changed offer")
+		return
+	var save := SAVE.instance()
+	var button := table.get_node("Cards/BonePatrolCard") as Button
+	button.pressed.emit()
+	if RunState.active_card_id != "lost_purse" or not await _wait_scene("res://scenes/event/act_choice.tscn"):
+		_fail("event entry")
+		return
+	var before: Dictionary = save.read_slot(RunState)
+	if before.is_empty() or before.state.current_offer_ids != ids:
+		_fail("pre-choice checkpoint")
+		return
+	var event := get_tree().current_scene
+	await _frame("03_event")
+	var gold_before := RunState.gold
+	event.choice_a.pressed.emit()
+	if RunState.gold <= gold_before or RunState.cards_resolved != 1:
+		_fail("event resolution")
+		return
+	var after: Dictionary = save.read_slot(RunState)
+	if after.is_empty() or after.state.gold != RunState.gold or after.state.cards_resolved != 1:
+		_fail("post-event checkpoint")
+		return
+	event.continue_button.pressed.emit()
+	if not await _wait_scene(TABLE) or not table.has_node("DealerHall"):
+		_fail("return")
+		return
+	await _frame("04_return")
+	print("LIVE_EVENT_PASS gold=",RunState.gold," resolved=",RunState.cards_resolved," offers=",RunState.current_offer_ids)
+	if not save.apply_slot(RunState, before) or RunState.current_offer_ids != ids or RunState.gold != gold_before:
+		_fail("restore")
+		return
+	if get_tree().change_scene_to_file(TABLE) != OK or not await _wait_scene(TABLE):
+		_fail("restored table")
+		return
+	await _frame("05_restored")
+	table.get_node("Cards/GraveyardCard").pressed.emit()
+	if RunState.active_card_id != "bone_patrol" or not await _wait_scene("res://scenes/battle/battle.tscn"):
+		_fail("battle route")
+		return
+	await get_tree().create_timer(0.6).timeout
+	await _frame("06_battle")
+	print("LIVE_TABLE_PASS restore and battle ",RunState.active_card_id)
+	get_tree().current_scene.queue_free()
+	for i: int in range(6):
+		await get_tree().process_frame
+	get_tree().quit()

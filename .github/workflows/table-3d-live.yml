@@ -1,0 +1,49 @@
+name: Table 3D isolated campaign path
+on:
+  push:
+    branches: [qa/table-3d-prototype]
+    paths:
+      - 'scripts/qa/table_3d_run.gd'
+      - 'scripts/qa/table_3d_session.gd'
+      - 'scripts/qa/table_3d_stage.gd'
+      - 'scenes/qa/table_3d_run.tscn'
+      - '.github/workflows/table-3d-live.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and parse
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee evidence/import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+      - name: Verify Table state, event resolution, checkpoint and combat
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          for size in 1280x720 960x540; do
+            export MISDEAL_LIVE_TABLE_QA="$PWD/evidence/$size"
+            mkdir -p "$MISDEAL_LIVE_TABLE_QA"
+            log="$MISDEAL_LIVE_TABLE_QA/native.log"
+            LIBGL_ALWAYS_SOFTWARE=1 timeout 240s xvfb-run -a "$godot" --path . --audio-driver Dummy --resolution "$size" res://scenes/qa/table_3d_run.tscn 2>&1 | tee "$log"
+            grep -Fq 'LIVE_EVENT_PASS' "$log"
+            grep -Fq 'LIVE_TABLE_PASS' "$log"
+            if grep -Eq 'SCRIPT ERROR|LIVE_TABLE_FAIL|Shader compilation failed' "$log"; then exit 1; fi
+            test -s "$MISDEAL_LIVE_TABLE_QA/06_battle.png"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: table-3d-live
+          path: evidence/
