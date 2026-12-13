@@ -3,6 +3,9 @@ on:
   push:
     branches: [feature/typography-a-integration]
   workflow_dispatch:
+concurrency:
+  group: typography-production-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -24,10 +27,10 @@ jobs:
             BoldItalic = 'f17db8af71e24d2066b587546021d4f0b296be389512b658dec3c09affeb11a7'
           }
           foreach ($style in $hashes.Keys) {
-            $file = "assets/fonts/liberation_serif/LiberationSerif-$style.ttf"
+            $file = "assets/fonts/liberation/LiberationSerif-$style.ttf"
             if ((Get-FileHash $file).Hash.ToLower() -ne $hashes[$style]) { throw "Font hash mismatch: $style" }
           }
-          if (!(Test-Path assets/fonts/liberation_serif/LICENSE.txt)) { throw 'License missing' }
+          if (!(Test-Path assets/fonts/liberation/OFL.txt)) { throw 'License missing' }
           $name = 'Godot_v4.7.2-stable_win64'
           Invoke-WebRequest "https://github.com/godotengine/godot/releases/download/4.7.2-stable/$name.exe.zip" -OutFile "$env:RUNNER_TEMP/g.zip"
           Expand-Archive "$env:RUNNER_TEMP/g.zip" "$env:RUNNER_TEMP/g"
@@ -59,6 +62,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate asset license inventory
+        shell: bash
+        run: python3 scripts/dev/check_licenses.py --inventory
       - name: Import production font resources
         shell: bash
         run: |
