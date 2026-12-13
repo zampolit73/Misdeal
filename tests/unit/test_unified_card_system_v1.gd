@@ -755,3 +755,17 @@ func test_offer_pair_centers_and_stable_wear() -> void:
 	assert_not_null(purse)
 	assert_ne(purse, printed.wear_for("whispering_well"))
 	assert_eq(purse, printed.wear_for("lost_purse"))
+
+func test_paper_washes_vary_independently_of_folds_and_spare_live_copy() -> void:
+	var printed := preload("res://scripts/ui/tarot_printed_face.gd")
+	var seen := {}
+	for variant in range(8):
+		var layer := Image.create_empty(422, 676, false, Image.FORMAT_RGBA8)
+		printed._stain_edges(layer, variant)
+		assert_true(layer.get_used_rect().has_area())
+		assert_false(layer.get_region(Rect2i(29, 0, 364, 676)).get_used_rect().has_area())
+		assert_false(layer.get_region(Rect2i(20, 58, 382, 362)).get_used_rect().has_area())
+		var signature := hash(layer.get_data())
+		assert_false(seen.has(signature))
+		seen[signature] = true
+	assert_eq(seen.size(), 8)

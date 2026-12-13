@@ -12,6 +12,8 @@ static func region(key: String) -> Texture2D:
 	if not REGIONS.has(key) or OS.get_environment("MISDEAL_CARDS51") != "1":
 		return null
 	if not _cache.has(key):
+		if not ResourceLoader.exists(SOURCE):
+			return null
 		var source := load(SOURCE) as Texture2D
 		if source == null or source.get_size() != Vector2(941, 1672):
 			return null

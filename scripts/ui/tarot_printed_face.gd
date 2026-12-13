@@ -210,11 +210,48 @@ const FOLDS := [
 static var _wear: Dictionary = {}
 
 static func wear_for(id: String) -> Texture2D:
-	var index := (id.hash() >> 1) % FOLDS.size()
-	if not _wear.has(index):
+	var variant := (id.hash() >> 1) % 8
+	var index := variant % FOLDS.size()
+	if not _wear.has(variant):
 		var image := Image.new()
 		var svg := '<svg xmlns="http://www.w3.org/2000/svg" width="422" height="676"><g fill="none" stroke-linejoin="round"><path d="%s" stroke="#4c2410" stroke-width="3" opacity=".8"/><path d="%s" transform="translate(1 2)" stroke="#ffe1a4" stroke-width="1.6" opacity=".9"/></g></svg>' % [FOLDS[index], FOLDS[index]]
 		if image.load_svg_from_string(svg) != OK:
 			return null
-		_wear[index] = ImageTexture.create_from_image(image)
-	return _wear[index]
+		_stain_edges(image, variant)
+		_wear[variant] = ImageTexture.create_from_image(image)
+	return _wear[variant]
+
+# Local, reproducible washes. Only touch the margins, never the live type,
+# transparent cut corners or illustration. No calls to the run's RNG.
+static func _stain_edges(image: Image, variant: int) -> void:
+	var noise := FastNoiseLite.new()
+	noise.seed = 5309 + variant * 137
+	noise.frequency = 0.083
+	noise.fractal_octaves = 3
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4761 + 913 * variant
+	for i in range(10):
+		var left := (i + variant) % 2 == 0
+		var cx := rng.randi_range(10, 23)
+		var cy := rng.randi_range(428, 611)
+		var rx := rng.randi_range(13, 28)
+		var ry := rng.randi_range(12, 31)
+		if i < 2:
+			cy = 24
+			ry = 21
+		elif i < 4:
+			cy = rng.randi_range(120, 375)
+		for y in range(maxi(9, cy - ry), mini(644, cy + ry)):
+			var limit := 19 if y < 420 else 29
+			for x in range(5, limit):
+				var u := x if left else SIZE.x - 1 - x
+				if y < 42 and _distance(Vector2(u, y) - Vector2(SIZE) * 0.5, 4, 24) >= 0:
+					continue
+				var d := Vector2(float(x - cx) / rx, float(y - cy) / ry).length()
+				var grain := noise.get_noise_2d(u, y)
+				var edge := d + grain * 0.55
+				var rim := 1.0 - smoothstep(0.0, 0.16, absf(edge - 0.72))
+				var wash := 1.0 - smoothstep(0.42, 0.94, edge)
+				var fade := 1.0 - smoothstep(limit - 8.0, limit, x)
+				var ink := Color(0.28, 0.105, 0.036, (wash * 0.32 + rim * 0.34) * fade)
+				image.set_pixel(u, y, ink.blend(image.get_pixel(u, y)))
