@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Table 3D V0.17b (2026-12-14)** F6 hall and input playback available. Remaining gates include finger articulation, target GPU timing, integration via existing Table/RunState, recovery and 2D fallback. No production approval.
+
 **Table 3D V0.16b (2026-12-14)** Costume and book contact study now in native review. Outstanding: hall depth, stained glass, natural hand articulation, full-speed motion, target hardware frame timing. Preserve production 2D until the art gate passes.
 
 **Table 3D V0.15b (2026-12-14)** Neck and hood deformation now in isolated preview. Remaining gates include facial detail in motion, cloth material, hand articulation, book contact, hall depth and performance on target hardware.

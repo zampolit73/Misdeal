@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.17b (2026-12-14)** The F6 hall now combines the dealer, parallax city, candlelight and two event resources in scenes/qa/table_3d_hall.tscn. Keep V0.17b as the working isolated hall. Both resolutions passed. 66 PNGs across five profiles plus 192 native path frames. Card interior samples match V0.16b exactly. Remaining weaknesses include repeated distant silhouettes and rigid fingers.
+
 **Table 3D V0.16b (2026-12-14)** Separate costume lighting and palm shading F6 scene. Keep V0.16b as a separate QA candidate. All eight scene/size captures passed. Inspected front-view card interiors and HUD sample were pixel-identical to V0.15b at both sizes. Softer contact and clearer shoulder contour, still stiff fingers and flat glass.
 
 **Table 3D V0.15b (2026-12-14)** Blender head, beard, cowl and shoulder cape weighted to the seated rig. Keep V0.15b in QA. All six scene/size combinations passed, 36 PNGs including 18 pose samples. Broad cheek reflections reduced, thin cool edge still visible on the left. Integrated hood reads better but cloth and hall still fall short of 2D.

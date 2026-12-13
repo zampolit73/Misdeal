@@ -1,4 +1,11 @@
-# Table 3D prototype — V0.16b fabric and light
+# Table 3D — moonlit hall and recorded input path
+
+**Table 3D V0.17b (2026-12-14)** Open scenes/qa/table_3d_hall.tscn in Godot 4.7.2 and press F6. Right click for the reader, Esc to close, drag with right button to orbit, left click or 1/2 to choose, R to restore both cards. Keep V0.17b as the working isolated hall. Both resolutions passed. 66 PNGs across five profiles plus 192 native path frames. Card interior samples match V0.16b exactly. Remaining weaknesses include repeated distant silhouettes and rigid fingers.
+
+- Reject e96cf7c / 49161804097 / 16696144146: blend_add halo emitted square RGB despite alpha, and front-lit banners washed out. 38852ef / 49162440127 / 16696885546: attenuate RGB with zero border, reduce shelf lighting, correct standard material. Compare fabric/ and hall/ on the same run, with Windows 2D table_two.png from 16682913672 as the historical art bar.
+- Original code only. Existing D416 table_clean.webp cropped at runtime for distant city and textile emblem. City is a flat far plane. Shelves, arches, piers, railings, hanging cloth, books, table, candle geometry, cards and skinned character are 3D. Retains the existing card faces and art C. No external assets. DEV inventory 895/895, eight existing warnings, no errors.
+- scripts/qa/table_3d_playthrough.gd drives actual input handlers at a fixed step. Tests both selections, reader, repeat choice protection and reset. 192 frames at 24 Hz demonstrate motion, not hardware FPS. No audio track. For CI evidence see path.log and play/. Scope ends at the two offers. Full text and wizard replies use the actual lost_purse and rattling_bridge resources. The face previews are still fixed. No run, save slot, event resolution or combat is modified.
+- Previous profiles remain available. Before live integration evaluate finger articulation and frame time, and preserve the production Table checkpoint before any selection, existing event routes and 2D fallback.
 
 **Table 3D V0.16b (2026-12-14)** F6 scenes/qa/table_3d_fabric_preview.tscn. Keep V0.16b as a separate QA candidate. All eight scene/size captures passed. Inspected front-view card interiors and HUD sample were pixel-identical to V0.15b at both sizes. Softer contact and clearer shoulder contour, still stiff fingers and flat glass.
 

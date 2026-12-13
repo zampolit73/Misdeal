@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Table 3D V0.17b (2026-12-14)** The isolated hall reuses the city and standard from the existing D416 table master as material inputs. No replacement of the table with a screenshot. Both event resources are read-only. No RunState calls, save writes or F5 routing changes from this scene.
+
 **Table 3D V0.16b (2026-12-14)** Costume-only light and UV-bound cloth shader in the isolated preview. Contact is a wrist-driven attenuation of book materials, not a scene-wide shadow algorithm. Keep all prior entries intact. No campaign change.
 
 **Table 3D V0.15b (2026-12-14)** One eight-bone GLB for body and head previews. Keep the C artwork sampled in rest UV space and retain the former independent head for comparison. QA-only source checkout, no promotion to F5.
