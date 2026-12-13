@@ -20,10 +20,10 @@ def material(name,rgb,metal=0):
     m.roughness=.84-.48*metal
     return m
 
-velvet=material('Aubergine',(.064,.033,.047))
-wine=material('Madder',(.24,.018,.025))
+velvet=material('Aubergine',(.018,.010,.018))
+wine=material('Madder',(.075,.006,.011))
 edge=material('OldGold',(.48,.23,.074),.72)
-skin=material('Umber',(.23,.118,.072))
+skin=material('Umber',(.18,.082,.043))
 bpy.ops.object.armature_add(enter_editmode=True)
 rig=bpy.context.object
 rig.name='DealerBody'
@@ -76,6 +76,13 @@ def garment(name,points,count,weights,style):
         for loop,(x,y) in zip(f.loop_indices,[(0,0),(1,0),(1,1),(0,1)]):
             uv.data[loop].uv=((col+x)/count,(row+y)/(len(points)//count-1))
     bind(obj,lambda v:weights[v.index//count])
+    # Smooth the drape before export, keeping normalized joint weights.
+    smooth=obj.modifiers.new('Cloth','SUBSURF')
+    smooth.levels=1
+    smooth.render_levels=1
+    bpy.context.view_layer.objects.active=obj
+    bpy.ops.object.modifier_move_up(modifier=smooth.name)
+    bpy.ops.object.modifier_apply(modifier=smooth.name)
 
 n=64
 pts=[]
@@ -87,7 +94,7 @@ for i,(y,w,d) in enumerate(rows):
         fold=1+.065*cos(12*a+.42*i)+.03*sin(21*a-.3*i)
         pts.append(xyz((w*sin(a)*fold,y-.10*cos(a)**4,d*cos(a)*fold)))
 garment('Mantle',pts,n,[{'Chest':1}]*len(rows),
-        lambda i,j: 1 if min(j,63-j) in (4,5) else 0)
+        lambda i,j: 1 if min(j,63-j) in (5,) else 0)
 
 def make_hand(side,s):
     # Union palm, thenar pad and curved digits before smoothing and reduction.
@@ -165,7 +172,7 @@ for side,s in [(-1,'L'),(1,'R')]:
             if i >= 12 and sin(a) < 0:
                 r *= 1-min(.25,(i-11)*.06)
             pts.append(p+r*(cos(a)*u+.86*sin(a)*v))
-    garment('Sleeve'+s,pts,n,weights,lambda i,j:2 if i in (15,17) else 1 if i>=14 or j in (14,15) else 0)
+    garment('Sleeve'+s,pts,n,weights,lambda i,j:2 if i in (15,17) else 1 if i>=14 or j == 15 else 0)
     make_hand(side,s)
 
 bpy.ops.export_scene.gltf(filepath=sys.argv[-1],export_format='GLB',export_skins=True,export_animations=False)

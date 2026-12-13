@@ -3264,7 +3264,7 @@
       "status": "verified",
       "origin": "original",
       "author": "Misdeal project / Codex",
-      "revision": "23ddb74c24af68111f0b4dc5c03a4e673dd0d9c4",
+      "revision": "V0.14b-b21c04f63548",
       "obtained_on": "2026-12-13",
       "licenses": [
         "PROJECT-ORIGIN"
@@ -3272,7 +3272,7 @@
       "rights_review": "Project-authored source only. No third-party assets or templates. QA only, no distribution approval.",
       "evidence": "tools/table_3d/PROVENANCE.md",
       "files": {
-        "tools/table_3d/body.glb": "83f4c4a8b4d226f9f26bda8812071aee1da47a7003bc0ba7f7704da1c2713634"
+        "tools/table_3d/body.glb": "b21c04f63548d57dd9c65d7da2553f4f0665519ac129d05768fe1481464049f8"
       }
     },
     {

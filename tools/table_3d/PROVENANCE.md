@@ -8,7 +8,7 @@ The GLB is a QA-only study under .gdignore, loaded from source by the preview
 scene. No release approval or third-party license grant implied. Review
 rights and complete distribution inventory before any runtime promotion.
 
-body.glb SHA-256 83f4c4a8b4d226f9f26bda8812071aee1da47a7003bc0ba7f7704da1c2713634
+body.glb SHA-256 b21c04f63548d57dd9c65d7da2553f4f0665519ac129d05768fe1481464049f8
 
 Run the command in dealer_body.py from the project root for a new candidate.
 Recheck geometry, material appearance and digest before replacing this revision.

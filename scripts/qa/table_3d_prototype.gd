@@ -815,6 +815,19 @@ func _capture_preview(directory: String) -> void:
 		push_error("TABLE_3D_CAPTURE_ANGLE_FAILED")
 		get_tree().quit(1)
 		return
+	# Sample the actual pose driver with a fixed camera for game-scale
+	# inspection independent of runner FPS. Not a real-time playback test.
+	if body_study != null and first.get_width() == 1280:
+		set_process(false)
+		for frame: int in range(9):
+			gesture_age = frame * 1.24 / 8.0
+			_animate_dealer(0.0)
+			await RenderingServer.frame_post_draw
+			var sample := get_viewport().get_texture().get_image()
+			if sample.save_png(directory.path_join("gesture_%02d.png" % frame)) != OK:
+				get_tree().quit(1)
+				return
+		set_process(true)
 	if not await _check_demo_interactions():
 		get_tree().quit(1)
 		return
