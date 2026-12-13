@@ -23,6 +23,9 @@ const LOGO: Texture2D = preload("res://assets/pixel/table/misdeal_logo.png")
 @export var wizard_animation_player_path: NodePath
 @export var wizard_idle_animation: StringName = &""
 var using_authored_wizard: bool = false
+const APPROVED_TABLE_ART := "res://assets/pixel/table/d416_clean_center/table_clean.webp"
+var approved_art: Image
+var art_mode: String = ""
 var surface_shader: Shader
 var face_viewports: Array[SubViewport] = []
 var camera: Camera3D
@@ -56,6 +59,9 @@ var paper: Material
 var wax: Material
 
 func _ready() -> void:
+	art_mode = OS.get_environment("MISDEAL_TABLE3D_ART")
+	if art_mode in ["table", "wizard", "both"]:
+		_load_approved_art()
 	stone = _surface(Color("25242b"), 0.0, 0.93, 0)
 	masonry = _surface(Color("24232a"), 0.0, 0.96, 5)
 	gold = _surface(Color("af7941"), 0.58, 0.39, 1)
@@ -241,6 +247,8 @@ func _build_table() -> void:
 	for x: float in [-2.5, 2.5]:
 		for z: float in [-1.6, 1.6]:
 			_cylinder(self, 0.25, 0.33, 0.8, Vector3(x, 0.4, z), wood, 12)
+	if art_mode in ["table", "both"] and _mount_art_tabletop():
+		return
 	var rune := _glow(Color("771c20"), 0.11)
 	for radius: float in [0.95, 2.15, 2.95, 3.38]:
 		var ring := _ring(self, radius, 0.022, Vector3(0, 1.088, 0), rune)
@@ -284,13 +292,21 @@ func _build_wizard() -> void:
 	var skin := _surface(Color("4b362e"), 0.0, 0.83, 3)
 	var shadow := _mat(Color("140c12"))
 	var beard := _surface(Color("67615c"), 0.0, 0.88, 4)
-	var beard_high := _surface(Color("938980"), 0.0, 0.91, 4)
+	var beard_high: Material = _surface(Color("938980"), 0.0, 0.91, 4)
+	var face_skin: Material = skin
+	var beard_material: Material = beard
+	if art_mode in ["wizard", "both"] and approved_art != null:
+		var face_map := ImageTexture.create_from_image(approved_art.get_region(Rect2i(589, 103, 103, 145)))
+		face_skin = _wizard_print_material(face_map, Color("4b362e"))
+		beard_material = _wizard_print_material(face_map, Color("67615c"))
+		beard_high = _wizard_print_material(face_map, Color("938980"))
+		print("TABLE_3D_ART_WIZARD_PASS")
 	_loft(wizard, [Vector3(0, 0.0, 0), Vector3(0, 0.75, -0.03), Vector3(0, 1.32, 0), Vector3(0, 1.63, -0.05)], [Vector2(1.18, 0.54), Vector2(1.10, 0.51), Vector2(1.25, 0.48), Vector2(0.47, 0.33)], cloth, 0.10)
 	# An actual open hood, not a sphere over a face. Its forward rim is
 	# narrower at the chin and pointed above the forehead.
 	_hood(wizard)
 	_sphere(wizard, Vector3(0, 1.97, 0.13), Vector3(0.76, 1.01, 0.35), shadow)
-	_sculpt_face(wizard, skin)
+	_sculpt_face(wizard, face_skin)
 	# The eyes remain mostly under the hood; a narrow, recessed upper face.
 	for side: float in [-1.0, 1.0]:
 		_sphere(wizard, Vector3(side * 0.123, 2.075, 0.625), Vector3(0.13, 0.037, 0.028), shadow)
@@ -301,7 +317,7 @@ func _build_wizard() -> void:
 		var layer := float(floori(float(i) / 27.0))
 		var length := 0.85 - absf(x) * 1.5 + sin(i * 2.4) * 0.105
 		var z := 0.66 + layer * 0.05 - absf(x) * 0.25
-		_loft(wizard, [Vector3(x, 1.77, z), Vector3(x * 1.08 + 0.018 * sin(i), 1.52, z + 0.10), Vector3(x * 0.78 + 0.032 * sin(i*1.7), 1.77 - length, z + 0.055)], [Vector2(0.024, 0.032), Vector2(0.018, 0.025), Vector2(0.001, 0.001)], beard_high if i % 7 == 0 else beard, 0.12, 10)
+		_loft(wizard, [Vector3(x, 1.77, z), Vector3(x * 1.08 + 0.018 * sin(i), 1.52, z + 0.10), Vector3(x * 0.78 + 0.032 * sin(i*1.7), 1.77 - length, z + 0.055)], [Vector2(0.024, 0.032), Vector2(0.018, 0.025), Vector2(0.001, 0.001)], beard_high if i % 7 == 0 else beard_material, 0.12, 10)
 	for side: float in [-1.0, 1.0]:
 		var sleeve := [Vector3(side * 0.8, 1.30, 0.0), Vector3(side * 1.26, 0.88, 0.36), Vector3(side * 1.62, 0.44, 0.90), Vector3(side * 1.76, 0.25, 1.38)]
 		_loft(wizard, sleeve, [Vector2(0.43, 0.45), Vector2(0.47, 0.39), Vector2(0.41, 0.34), Vector2(0.23, 0.19)], cloth, 0.12)
@@ -1098,3 +1114,75 @@ func _check_demo_interactions() -> bool:
 	_inspect_card(0)
 	print("TABLE_3D_INTERACTION_PASS")
 	return true
+
+# Reuse the existing approved game art, not a new external texture or a
+# full-screen plate. The table remains a spatial mesh with a planar UV map;
+# the face and beard retain their sculpted vertices and view-dependent depth.
+func _load_approved_art() -> void:
+	var source := Image.new()
+	if source.load_webp_from_buffer(FileAccess.get_file_as_bytes(APPROVED_TABLE_ART)) != OK or source.get_size() != Vector2i(1280, 720):
+		push_error("TABLE_3D_ART_SOURCE_FAIL")
+		return
+	approved_art = source
+
+func _mount_art_tabletop() -> bool:
+	if approved_art == null:
+		return false
+	# This ellipse is entirely on the existing painted tabletop, clear of
+	# baked HUD, cards, holders and wizard. Use only its circular UV domain.
+	var patch := approved_art.get_region(Rect2i(243, 323, 794, 332))
+	var texture := ImageTexture.create_from_image(patch)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = texture
+	mat.roughness = 0.82
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	# Small emission floor preserves dark ink in ambient light. Physical
+	# lighting and real shadows still respond to the moving scene lights.
+	mat.emission_enabled = true
+	mat.emission_texture = texture
+	mat.emission = Color.WHITE
+	mat.emission_energy_multiplier = 0.20
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	const RADIUS := 3.75
+	for i: int in range(128):
+		var a := TAU * float(i) / 128.0
+		var b := TAU * float(i+1) / 128.0
+		for p: Vector3 in [Vector3.ZERO, Vector3(cos(a), 0.0, sin(a)), Vector3(cos(b), 0.0, sin(b))]:
+			st.set_normal(Vector3.UP)
+			st.set_uv(Vector2(p.x, p.z) * 0.5 + Vector2(0.5, 0.5))
+			st.add_vertex(p * RADIUS)
+	var tabletop := _mesh(self, st.commit(), Vector3(0, 1.086, 0), mat)
+	tabletop.name = "ApprovedArtTabletop"
+	tabletop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	print("TABLE_3D_ART_TABLE_PASS")
+	return true
+
+func _wizard_print_material(texture: Texture2D, fallback_color: Color) -> ShaderMaterial:
+	var shader := Shader.new()
+	shader.code = """
+shader_type spatial;
+render_mode cull_disabled;
+uniform sampler2D print_map : source_color, filter_linear, repeat_disable;
+uniform vec4 fallback_color : source_color;
+varying vec3 sculpt_position;
+void vertex(){
+	sculpt_position = VERTEX;
+}
+void fragment(){
+	vec2 uv = vec2(sculpt_position.x / 0.72 + 0.5, (2.20 - sculpt_position.y) / 1.27);
+	vec2 margin = min(uv, vec2(1.0)-uv);
+	float edge = smoothstep(0.0,0.07,min(margin.x,margin.y));
+	float front = smoothstep(0.38,0.58,sculpt_position.z);
+	float weight = edge * front * 0.86;
+	vec3 ink = texture(print_map, clamp(uv, vec2(0.0), vec2(1.0))).rgb;
+	ALBEDO = mix(fallback_color.rgb, ink, weight);
+	ROUGHNESS = 0.88;
+	EMISSION = ink * weight * 0.24;
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	mat.set_shader_parameter("print_map", texture)
+	mat.set_shader_parameter("fallback_color", fallback_color)
+	return mat
