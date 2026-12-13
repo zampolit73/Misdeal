@@ -1,5 +1,8 @@
 # Misdeal — project state
 
+**Table 3D V0.3 — QA only (2026-12-13):** V0.2 actual native captures verified and reviewed (four frames; wizard scale and composition inadequate). V0.3 candidate b3462eb adjusts player-eye camera, card angle, wizard scale/face/beard, glass tracery and mock HUD; [native check](https://github.com/zampolit73/Misdeal/actions/runs/49147531408) pending. [Review and next step](qa/TABLE_3D_PROTOTYPE.md). No main changes or game integration.
+
+
 **Table 3D V0.2 — QA branch only (2026-12-13):** Original procedural folded wizard and gothic table, world-scale materials, canonical printed event art on real spatial cards, closer orbit camera. V0.1 native capture passed; [V0.2 native review](https://github.com/zampolit73/Misdeal/actions/runs/49146971069) pending at authoring. [Scope and next action](qa/TABLE_3D_PROTOTYPE.md). No main/runtime or game rule changes.
 
 
