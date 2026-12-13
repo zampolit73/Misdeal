@@ -20,14 +20,14 @@ func _build_room() -> void:
 		_pier(Vector3(5.92*side,0,-2.45),0.41)
 		_pier(Vector3(6.48*side,0,0.48),0.52)
 		_floor_candelabrum(Vector3(side*4.45, 0, -1.05))
-		_add_bay_light(Vector3(side*4.68,2.66,-1.48),Color("ff792e"),1.8,3.75)
+		_add_bay_light(Vector3(side*4.68,2.66,-1.48),Color("ff792e"),0.77,3.32)
 		_add_bay_light(Vector3(side*4.23,3.5,-6.55),Color("789bdb"),1.5,4.2)
 		# Candle shelves on the two piers nearest the throne.
 		_box(self,Vector3(1.1,0.14,0.75),Vector3(side*2.02,2.78,-5.54),bronze)
 		_box(self,Vector3(0.74,0.3,0.6),Vector3(side*2.02,2.59,-5.72),stone)
 		for i: int in range(3):
 			_candle(Vector3(side*(1.69+i*0.33),2.85,-5.48),[0.43,0.72,0.32][i],false)
-		_add_bay_light(Vector3(side*2.0,3.62,-5.2),Color("ff882f"),1.3,2.4)
+		_add_bay_light(Vector3(side*2.0,3.62,-5.2),Color("ff882f"),0.52,2.1)
 	print("TABLE_3D_HALL_PASS")
 
 func _pier(p: Vector3, r: float) -> void:
@@ -50,10 +50,10 @@ func _bay(side: float) -> void:
 	var paint := _mat(Color.WHITE)
 	paint.albedo_texture = ImageTexture.create_from_image(city)
 	paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	paint.albedo_color = Color("dce6fc") if side > 0 else Color("a8b7d5")
+	paint.albedo_color = Color("a7b4d3") if side > 0 else Color("8294ae")
 	var plane := QuadMesh.new()
-	plane.size = Vector2(6.5,6.33)
-	var skyline := _mesh(self,plane,Vector3(side*4.84,3.1,-9.65),paint)
+	plane.size = Vector2(5.18,5.92)
+	var skyline := _mesh(self,plane,Vector3(side*4.84,3.66,-9.65),paint)
 	skyline.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for edge: float in [-1.0,1.0]:
 		_box(self,Vector3(0.45,8.0,3.45),Vector3(x+edge*2.03,4,-7.78),masonry)
@@ -78,13 +78,20 @@ func _standard(side: float) -> void:
 	# Folded cloth, with the emblem above a cut hem. No HUD inside this crop.
 	var cloth_map := approved_art.get_region(Rect2i(1109,66,85,94))
 	cloth_map.generate_mipmaps()
-	var weave := _mat(Color("e0b3af"),0.0,0.94)
-	weave.albedo_texture = ImageTexture.create_from_image(cloth_map)
-	weave.emission_enabled = true
-	weave.emission_texture = weave.albedo_texture
-	weave.emission = Color("bc8383")
-	weave.emission_energy_multiplier = 0.54
-	weave.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var shader := Shader.new()
+	shader.code = """
+shader_type spatial;
+render_mode unshaded, cull_disabled;
+uniform sampler2D standard_map : source_color, filter_linear_mipmap;
+void fragment(){
+	vec3 ink = texture(standard_map,UV).rgb;
+	float fold = 0.74+0.21*sin(UV.x*29.0)+0.08*sin(UV.x*49.0);
+	ALBEDO=ink*fold*vec3(0.85,0.53,0.47);
+}
+"""
+	var weave := ShaderMaterial.new()
+	weave.shader = shader
+	weave.set_shader_parameter("standard_map",ImageTexture.create_from_image(cloth_map))
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i: int in range(33):
@@ -133,12 +140,55 @@ void fragment(){
 	fire.shader = wick_shader
 	flame.material_override = fire
 	var halo := _make_candle_halo(flame.position)
-	(halo.mesh as QuadMesh).size = Vector2(1.22,1.22)
-	(halo.material_override as ShaderMaterial).set_shader_parameter("halo_energy", 0.38)
+	if flames.size() == 1:
+		# Compatibility blend_add sums RGB. Bake the entire falloff into
+		# the color so every border texel contributes exactly zero.
+		halo_shader.code = """
+shader_type spatial;
+render_mode unshaded, blend_add, depth_draw_never, cull_disabled;
+void vertex(){
+	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0],INV_VIEW_MATRIX[1],INV_VIEW_MATRIX[2],MODEL_MATRIX[3]);
+}
+void fragment(){
+	vec2 p=(UV-vec2(0.5))*2.0;
+	float d=dot(p,p);
+	float fade=(0.46*exp(-16.0*d)+0.10*exp(-4.0*d))*(1.0-smoothstep(0.48,0.98,d));
+	ALBEDO=vec3(1.0,0.29,0.045)*fade;
+	ALPHA=1.0;
+}
+"""
+	(halo.mesh as QuadMesh).size = Vector2(1.08,1.08)
 
 func _build_table() -> void:
 	# Retain the raised inlays. Vary only the leather under them.
 	var previous := leather
-	leather = _surface(Color("421f1c"),0.03,0.71,3)
+	leather = _surface(Color("331919"),0.03,0.71,3)
 	super._build_table()
 	leather = previous
+
+# The preview reads the canonical two event resources. It never consumes
+# a run offer or writes to the campaign save slot.
+var offers: Array[RunCardData] = [
+	preload("res://resources/cards/lost_purse.tres"),
+	preload("res://resources/cards/rattling_bridge.tres")
+]
+
+func _build_overlay() -> void:
+	super._build_overlay()
+	inspect_copy.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	inspect_copy.add_theme_font_size_override("font_size", 20)
+	inspect_copy.position = Vector2(24,124)
+	inspect_copy.size = Vector2(372,132)
+
+func _inspect_card(index: int) -> void:
+	super._inspect_card(index)
+	if inspected >= 0:
+		inspect_copy.text = offers[inspected].card_text
+
+func _update_status() -> void:
+	if selected < 0:
+		voice_label.text = "ВОЛШЕБНИК   |   Выбери одну карту — другую сброшу."
+		status.text = "ЛКМ / 1–2 — выбор  ·  ПКМ — читать / тянуть камеру"
+	else:
+		voice_label.text = "ВОЛШЕБНИК   |   " + offers[selected].wizard_line
+		status.text = "ПКМ — прочитать карту  ·  R — раздать заново"

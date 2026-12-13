@@ -60,6 +60,7 @@ var clock: float = 0.0
 var orbit: float = 0.0
 var orbit_goal: float = 0.0
 var status: Label
+var voice_label: Label
 var inspect_panel: Panel
 var inspect_title: Label
 var inspect_copy: Label
@@ -684,7 +685,7 @@ func _build_overlay() -> void:
 		_hud_label(column, str(entry[0]), 13, false)
 		_hud_label(column, str(entry[1]), 22, true)
 	var voice := _plaque(overlay, Rect2(322, 72, 636, 32))
-	var voice_label := _hud_label(voice, "ВОЛШЕБНИК   |   Выбери одну карту — другую сброшу.", 17, false, true)
+	voice_label = _hud_label(voice, "ВОЛШЕБНИК   |   Выбери одну карту — другую сброшу.", 17, false, true)
 	voice_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var footer := _plaque(overlay, Rect2(329, 684, 622, 26))
 	status = _hud_label(footer, "", 16, false)
@@ -1525,7 +1526,6 @@ func _make_candle_halo(pos: Vector3) -> MeshInstance3D:
 		halo_shader.code = """
 shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled;
-uniform float halo_energy = 0.19;
 void vertex() {
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3]);
 }
@@ -1533,7 +1533,7 @@ void fragment() {
 	float r = length((UV - vec2(0.5))*2.0);
 	float a = exp(-r*r*7.0)*(1.0-smoothstep(0.55,1.0,r));
 	ALBEDO = vec3(1.0,0.27,0.045);
-	ALPHA = a*halo_energy;
+	ALPHA = a*0.19;
 }
 """
 	var material := ShaderMaterial.new()

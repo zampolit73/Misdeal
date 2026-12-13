@@ -3,6 +3,7 @@ on:
   push:
     branches: [qa/table-3d-prototype]
     paths:
+      - 'scripts/qa/table_3d_playthrough.gd'
       - 'scripts/qa/table_3d_hall.gd'
       - 'scenes/qa/table_3d_hall.tscn'
       - 'scripts/qa/dealer_body.gd'
@@ -89,6 +90,17 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE=1 timeout 90s xvfb-run -a "$godot" --path . --audio-driver Dummy --script res://scripts/qa/table_3d_wizard_asset_smoke.gd 2>&1 | tee evidence/wizard_asset.log
           grep -Fq 'TABLE_3D_WIZARD_ASSET_PASS' evidence/wizard_asset.log
           ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|TABLE_3D_WIZARD_ASSET_FAIL' evidence/wizard_asset.log
+      - name: Record actual hall input path
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          export MISDEAL_HALL_FRAMES="$PWD/evidence/play"
+          mkdir -p "$MISDEAL_HALL_FRAMES"
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 300s xvfb-run -a "$godot" --path . --audio-driver Dummy --resolution 960x540 --fixed-fps 24 --script res://scripts/qa/table_3d_playthrough.gd 2>&1 | tee evidence/path.log
+          grep -Fq 'TABLE_3D_PATH_PASS 192 native=true' evidence/path.log
+          test -s evidence/play/frame_191.jpg
+          if grep -Eq 'ERROR:|SCRIPT ERROR|Shader compilation failed' evidence/path.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
