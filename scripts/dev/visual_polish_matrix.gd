@@ -28,7 +28,7 @@ func _run() -> void:
 	var kinds := ["main", "intro_open", "intro_end", "class_idle", "class_knight", "class_ranger", "class_mage", "table_two", "table_hover", "table_one", "table_held", "camp_rest_iv", "camp_rest_xii", "dossier_knight", "dossier_ranger", "dossier_mage", "dossier_lost", "fate_0", "fate_4", "fate_8", "fate_12", "fate_final", "reward_major_upgrade", "reward_bonus_upgrade", "reward_normal_loot", "reward_death_wager", "reward_elite_artifact", "reward_details", "upgrade_knight", "upgrade_ranger", "upgrade_mage", "event_moon_seal", "event_resolved", "event_blood_ledger", "event_chained_prisoner", "event_bone_tax", "event_unsent_letters", "event_last_signal", "event_banner_seamstress", "event_curse_forge", "shop_poor", "shop_rich", "shop_bought", "well_poor", "well_rich", "well_selected", "well_alternative", "end_victory", "end_defeat", "end_full", "battle_solo", "battle_duo", "battle_trio", "battle_orders4", "battle_orders5", "battle_wave"]
 	# Extra physical states are opt-in to keep the full matrix contract at 61.
 	if args.size() == 3:
-		kinds.append_array(["table_hover_tilt", "table_press", "class_knight_lift",
+		kinds.append_array(["table_hover_tilt", "table_press", "table_return", "class_knight_lift",
 			"event_blood_ledger_lift", "event_blood_ledger_poor", "event_lost_purse", "event_black_altar", "event_lost_purse_lift", "reward_major_upgrade_lift", "reward_elite_artifact_lift",
 			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_offer_scope", "act2_long_titles", "act2_boss_printed", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "archive_reliquary_locked", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss", "table_r3_deal", "cards11_types_shop", "cards11_types_rest", "cards11_types_artifact", "cards11_types_special", "cards11_types_elite"])
 	for kind in kinds:
@@ -253,10 +253,20 @@ func _fixture(kind: String) -> void:
 		scene.call("_select_role", kind.trim_prefix("class_"))
 	elif kind.begins_with("dossier_"):
 		scene.call("_select_role", "mage" if kind == "dossier_lost" else kind.trim_prefix("dossier_"), false)
-	elif kind in ["table_hover", "table_hover_tilt", "table_press"]:
+	elif kind in ["table_hover", "table_hover_tilt", "table_press", "table_return"]:
 		var card: Button = scene.get_node("Cards/GraveyardCard" if kind == "table_hover_tilt" else "Cards/BonePatrolCard")
 		card.mouse_entered.emit()
 		scene._animate_offer_lean(card, Vector2(0.85, 0.65) if kind == "table_hover_tilt" else Vector2(-0.45, -0.35))
+		if kind == "table_return":
+			await create_timer(0.3).timeout
+			card.release_focus()
+			card.mouse_exited.emit()
+			await create_timer(0.35).timeout
+			var lift := card.get_node("TableCardLift")
+			if lift.mode != 0 or lift.cast_shadow.visible or not lift.stock.visible:
+				push_error("Offer failed to settle after hover")
+				quit(1)
+				return
 		if kind == "table_press":
 			await create_timer(0.24).timeout
 			card.button_down.emit()

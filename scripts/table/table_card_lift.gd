@@ -55,6 +55,7 @@ var _engaged := false
 var _skin: Script
 var _layers: Array = []
 var _table := false
+var _printed_offer := false
 var _rise := LIFT
 var _raised_scale := RAISED_SCALE
 var _pitch := PITCH
@@ -75,6 +76,10 @@ func setup(card: Control, skin: Script, card_frame: TextureRect, layers: Array =
 	_skin = skin
 	frame = card_frame
 	_table = table_sibling
+	_printed_offer = card.has_node("PrintedOfferRule") and OS.get_environment("MISDEAL_CARDS51") == "1"
+	if _printed_offer:
+		frame.set_meta("printed_offer_depth", true)
+		_skin.set_card_shadow(frame, false, false, true)
 	_layers = layers
 	stock = frame.get_node("PaperStock") as Panel
 	rim = frame.get_node("PaperFocus") as TextureRect
@@ -304,6 +309,10 @@ func _paint() -> void:
 	projection.set_shader_parameter("face_scale", face_scale)
 	# The shadow remains in the stationary host's plane, not in the shader.
 	var offset := Vector2(3.0 + 8.0 * height, 5.0 + 11.0 * height - 3.0 * contact) * _shadow_factor
+	if _printed_offer:
+		# A low light from the dealer casts the raised silhouette toward the player.
+		# Attenuate lateral motion on contact, independently of cursor velocity.
+		offset = Vector2(1.5 + height * (4.0 - sin(angles.y) * 26.0), 4.0 + 13.0 * height - 2.0 * contact)
 	cast_shadow.position = button.position + offset if _table else frame.position + offset
 	cast_shadow.rotation = button.rotation if _table else frame.rotation
 	cast_shadow.scale = Vector2.ONE * (1.0 + 0.025 * height)
@@ -311,6 +320,10 @@ func _paint() -> void:
 	cast_style.shadow_offset = Vector2.ZERO
 	cast_style.bg_color.a = 0.36 - 0.18 * height + 0.10 * contact
 	cast_style.shadow_color = Color(0.012, 0.006, 0.002, 0.66 - 0.22 * height)
+	if _printed_offer:
+		cast_style.shadow_size = roundi(5.0 + 14.0 * height - 3.0 * contact)
+		cast_style.bg_color.a = 0.58 - 0.28 * height + 0.08 * contact
+		cast_style.shadow_color = Color(0.045, 0.016, 0.006, 0.71 - 0.20 * height)
 	rim.visible = height > 0.025
 	rim.self_modulate = Color(0.94, 0.80, 0.63, height * clampf(0.66 - angles.y * 1.0, 0.42, 0.88))
 

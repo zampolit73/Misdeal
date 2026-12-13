@@ -781,3 +781,38 @@ func test_engraving_keeps_live_art_clear_and_seal_centered() -> void:
 	assert_true(seal.get_region(Rect2i(10, 4, 110, 36)).get_used_rect().has_area())
 	assert_true(seal.get_region(Rect2i(200, 4, 110, 36)).get_used_rect().has_area())
 	assert_eq(seal.get_pixel(0, 0).a, 0.0)
+
+func test_table_offer_edge_and_shadow_follow_lift_press_and_reset() -> void:
+	var button := Button.new()
+	add_child_autofree(button)
+	button.size = Vector2(185, 338)
+	var marker := Control.new()
+	marker.name = "PrintedOfferRule"
+	button.add_child(marker)
+	var frame := SKIN.mount(button, Rect2(Vector2.ZERO, button.size))
+	var lift := preload("res://scripts/table/table_card_lift.gd").new()
+	button.add_child(lift)
+	lift.setup(button, SKIN, frame, [], "table", true)
+	var edge := frame.get_node("PaperCut/EndGrain") as Control
+	var hitbox := button.get_global_rect()
+	var rest := edge.position
+	lift.pose(1, Vector2.RIGHT)
+	await get_tree().create_timer(0.35).timeout
+	assert_gt(edge.position.y, rest.y)
+	var spread := lift.cast_style.shadow_size
+	var right := lift.cast_shadow.position.x
+	lift.pose(1, Vector2.LEFT)
+	await get_tree().create_timer(0.25).timeout
+	if OS.get_environment("MISDEAL_CARDS51") == "1":
+		assert_lt(lift.cast_shadow.position.x, right)
+		assert_almost_eq(edge.position.y, 5.4, 0.01)
+	lift.pose(-1)
+	await get_tree().create_timer(0.25).timeout
+	assert_lt(lift.cast_style.shadow_size, spread)
+	assert_lt(edge.position.y, rest.y)
+	lift.pose(0)
+	await get_tree().create_timer(0.35).timeout
+	assert_eq(edge.position, rest)
+	assert_eq(button.get_global_rect(), hitbox)
+	assert_false(lift.cast_shadow.visible)
+	assert_true(lift.stock.visible)
