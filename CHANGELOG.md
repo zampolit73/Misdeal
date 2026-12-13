@@ -1,4 +1,7 @@
 # Misdeal — changelog
+
+**Table 3D prototype 0.1 (2026-12-13, QA branch only)** — isolated owner-requested 3D Wizard table experiment with real meshes, candle lights, orbit camera and two interactive sample cards. [Scope and F6 instructions](docs/qa/TABLE_3D_PROTOTYPE.md). No campaign integration or native visual acceptance yet; existing 2D runtime, Typography 2.3 and known gates remain unchanged.
+
 **Typography 2.3** — Larger bold serif damage/healing numbers (18px; strong 22px), verified on Windows A/B at 1280 and 960. No combat-rule or art change. Integrated CI pending; existing compact-card fit and pressure trial failures tracked.
 
 **Typography 2.2** — Larger adaptive printed card titles (up to 22px) and bolder 23px Wizard menu greeting. Windows A/B passed; original illustrations, rules and text preserved. Main regression pending.
