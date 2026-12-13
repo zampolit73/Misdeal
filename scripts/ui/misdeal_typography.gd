@@ -1,12 +1,19 @@
 extends RefCounted
-## Exact, unmodified Liberation Serif 2.1.5 (SIL OFL 1.1).
-## Preserve authored sizes and select real font faces.
-const REGULAR := preload("res://assets/fonts/liberation/LiberationSerif-Regular.ttf")
-const BOLD := preload("res://assets/fonts/liberation/LiberationSerif-Bold.ttf")
-const ITALIC := preload("res://assets/fonts/liberation/LiberationSerif-Italic.ttf")
-const BOLD_ITALIC := preload("res://assets/fonts/liberation/LiberationSerif-BoldItalic.ttf")
+## Unmodified Liberation Serif 2.1.5 (SIL OFL 1.1).
+## First editor scan must not preload an unimported TTF.
+## Resolve each real face only when a live UI requests it.
+const FONT_ROOT := "res://assets/fonts/liberation/LiberationSerif-"
+static var _faces: Dictionary = {}
 
 static func face(bold := false, italic := false) -> Font:
-	if bold:
-		return BOLD_ITALIC if italic else BOLD
-	return ITALIC if italic else REGULAR
+	var style := "BoldItalic" if bold and italic else ("Bold" if bold else ("Italic" if italic else "Regular"))
+	if not _faces.has(style):
+		var font := load(FONT_ROOT + style + ".ttf") as FontFile
+		assert(font != null, "Bundled Liberation Serif face not imported: " + style)
+		if font == null:
+			push_error("Bundled font missing: " + style)
+			return ThemeDB.fallback_font
+		for letter in "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя0123456789«»—":
+			assert(font.has_char(letter.unicode_at(0)), "Missing Cyrillic/punctuation in " + style)
+		_faces[style] = font
+	return _faces[style] as Font
