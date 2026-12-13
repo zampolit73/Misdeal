@@ -424,13 +424,29 @@ func test_ds3_table_faces_use_stock_without_replacing_live_art() -> void:
 	var frame := button.get_node("DS3CardFrame") as TextureRect
 	var stock := preload("res://scripts/ui/tarot_card_stock.gd")
 	var printed := preload("res://scripts/ui/tarot_printed_face.gd")
-	assert_eq(frame.texture, printed.rank_face(""))
+	var pilot := OS.get_environment("MISDEAL_CARDS51") != "0"
+	assert_eq(frame.texture, printed.rank_face("", not pilot))
+	assert_eq(button.has_node("PrintedOfferRule"), pilot)
+	if pilot:
+		var rule := button.get_node("PrintedOfferRule") as TextureRect
+		assert_eq(rule.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+		assert_not_null(rule.texture)
+		var heading := button.get_node("Title") as Label
+		var regular := heading.get_theme_font("font")
+		heading.text = "Последнее предложение Гарта"
+		ds3.fit_table_copy(heading, 18, 15, 2)
+		assert_true(heading.get_line_count() <= 2)
+		heading.text = "Крипта"
+		ds3.fit_table_copy(heading, 18, 15, 2)
+		assert_eq(heading.get_theme_font("font"), regular)
+		assert_eq(heading.get_theme_font_size("font_size"), 18)
+		assert_eq(rule.get_rect().get_center(), Vector2(92.5, 245))
 	var aperture := button.get_node("PrintedAperture") as TextureRect
 	assert_eq(aperture.get_rect(), art.get_rect())
 	assert_eq(aperture.texture, printed.aperture())
 	assert_eq(aperture.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 	assert_true(SKIN.is_open_face(frame))
-	assert_eq(frame.size, Vector2(211, 338))
+	assert_eq(frame.size, Vector2(185 if pilot else 211, 338))
 	assert_eq(frame.get_node("PaperCut/EndGrain").texture, stock.textures()["cut"])
 	assert_eq(ds3.table_back_texture(), stock.back_texture())
 	assert_not_null(frame.get_node_or_null("PaperStock"))
@@ -724,3 +740,79 @@ func test_selected_knight_art_tracks_the_real_shop_and_well_offer() -> void:
 		assert_eq(RunState.add_next_extra_hero_upgrade("knight"), expected_id)
 	seen.sort()
 	assert_eq(seen, ["knight_cleaver", "knight_executioner", "knight_iron_oath"])
+
+func test_offer_pair_centers_and_stable_wear() -> void:
+	var layout := preload("res://scripts/table/table_offer_skin.gd")
+	var printed := preload("res://scripts/ui/tarot_printed_face.gd")
+	var pilot := OS.get_environment("MISDEAL_CARDS51") != "0"
+	var width := 185.0 if pilot else 211.0
+	var left := layout.offer_origin(layout.LEFT_CARD_POSITION, width)
+	var right := layout.offer_origin(layout.RIGHT_CARD_POSITION, width)
+	assert_eq(right.x - left.x - width, 41.0 if pilot else 99.0)
+	assert_eq(left.x + right.x + width, 1280.0)
+	assert_eq(layout.offer_origin(layout.SINGLE_CARD_POSITION, width).x + width * 0.5, 640.0)
+	var purse := printed.wear_for("lost_purse")
+	assert_not_null(purse)
+	assert_ne(purse, printed.wear_for("whispering_well"))
+	assert_eq(purse, printed.wear_for("lost_purse"))
+
+func test_paper_washes_vary_independently_of_folds_and_spare_live_copy() -> void:
+	var printed := preload("res://scripts/ui/tarot_printed_face.gd")
+	var seen := {}
+	for variant in range(8):
+		var layer := Image.create_empty(422, 676, false, Image.FORMAT_RGBA8)
+		printed._stain_edges(layer, variant)
+		assert_true(layer.get_used_rect().has_area())
+		assert_false(layer.get_region(Rect2i(29, 0, 364, 676)).get_used_rect().has_area())
+		assert_false(layer.get_region(Rect2i(20, 58, 382, 362)).get_used_rect().has_area())
+		var signature := hash(layer.get_data())
+		assert_false(seen.has(signature))
+		seen[signature] = true
+	assert_eq(seen.size(), 8)
+
+func test_engraving_keeps_live_art_clear_and_seal_centered() -> void:
+	var printed := preload("res://scripts/ui/tarot_printed_face.gd")
+	var aperture := printed.aperture().get_image()
+	var seal := printed.seal().get_image()
+	assert_eq(aperture.get_size(), Vector2i(382, 362))
+	assert_false(aperture.get_region(Rect2i(4, 80, 374, 238)).get_used_rect().has_area())
+	assert_eq(seal.get_size(), Vector2i(320, 44))
+	assert_lt(absf(seal.get_used_rect().get_center().x - 160), 2.0)
+	assert_true(seal.get_region(Rect2i(10, 4, 110, 36)).get_used_rect().has_area())
+	assert_true(seal.get_region(Rect2i(200, 4, 110, 36)).get_used_rect().has_area())
+	assert_eq(seal.get_pixel(0, 0).a, 0.0)
+
+func test_table_offer_edge_and_shadow_follow_lift_press_and_reset() -> void:
+	var button := Button.new()
+	add_child_autofree(button)
+	button.size = Vector2(185, 338)
+	var marker := Control.new()
+	marker.name = "PrintedOfferRule"
+	button.add_child(marker)
+	var frame := SKIN.mount(button, Rect2(Vector2.ZERO, button.size))
+	var lift := preload("res://scripts/table/table_card_lift.gd").new()
+	button.add_child(lift)
+	lift.setup(button, SKIN, frame, [], "table", true)
+	var edge := frame.get_node("PaperCut/EndGrain") as Control
+	var hitbox := button.get_global_rect()
+	var rest := edge.position
+	lift.pose(1, Vector2.RIGHT)
+	await get_tree().create_timer(0.35).timeout
+	assert_gt(edge.position.y, rest.y)
+	var spread := lift.cast_style.shadow_size
+	var right := lift.cast_shadow.position.x
+	lift.pose(1, Vector2.LEFT)
+	await get_tree().create_timer(0.25).timeout
+	if OS.get_environment("MISDEAL_CARDS51") != "0":
+		assert_lt(lift.cast_shadow.position.x, right)
+		assert_almost_eq(edge.position.y, 5.4, 0.01)
+	lift.pose(-1)
+	await get_tree().create_timer(0.25).timeout
+	assert_lt(lift.cast_style.shadow_size, spread)
+	assert_lt(edge.position.y, rest.y)
+	lift.pose(0)
+	await get_tree().create_timer(0.35).timeout
+	assert_eq(edge.position, rest)
+	assert_eq(button.get_global_rect(), hitbox)
+	assert_false(lift.cast_shadow.visible)
+	assert_true(lift.stock.visible)

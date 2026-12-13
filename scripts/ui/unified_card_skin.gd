@@ -152,6 +152,12 @@ static func _apply_cut_depth(frame: TextureRect, elevation: float) -> void:
 		return
 	var factor := clampf(frame.size.x / 260.0, 0.30, 1.2)
 	var offset := (Vector2(1.7, 3.2) + elevation * (Vector2(1.1, 1.6) if elevation >= 0.0 else Vector2(0.8, 1.4))) * factor
+	if frame.get_meta("printed_offer_depth", false):
+		# Preserve a legible core at 75% scale even on narrow tarot faces.
+		var raised := maxf(elevation, 0.0)
+		var contact := maxf(-elevation, 0.0)
+		offset = Vector2(1.5 + 1.2 * raised, 3.8 + 1.6 * raised - 1.1 * contact)
+		(cut.get_node("PaperCore") as TextureRect).self_modulate = Color("#b78a53").lerp(Color("#d6a873"), raised)
 	(cut.get_node("EndGrain") as Control).position = offset
 	(cut.get_node("PaperCore") as Control).position = offset * 0.74
 	(cut.get_node("FaceSeam") as Control).position = offset * 0.42

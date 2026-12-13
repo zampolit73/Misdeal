@@ -195,6 +195,11 @@ func _apply_ui_kit() -> void:
 	# either side of the Fate Spread bar, never move it under the pointer.
 	hold_a_button.position = Vector2(388, 247)
 	hold_b_button.position = Vector2(776, 247)
+	if OS.get_environment("MISDEAL_CARDS51") != "0":
+		# Preserve the eight-pixel gutters around Fate and align the outer edges.
+		hold_a_button.size.x = 90
+		hold_b_button.size.x = 90
+		hold_a_button.position.x = 504 - hold_a_button.size.x
 	CARD_DS3_SKIN.apply_table_backs(self)
 
 
@@ -203,7 +208,16 @@ func _input(event: InputEvent) -> void:
 		return
 
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_R:
+		var focused := get_viewport().gui_get_focus_owner()
+		if event.keycode in [KEY_LEFT, KEY_RIGHT] and (focused == null or focused in offer_buttons):
+			var target := offer_buttons[0 if event.keycode == KEY_LEFT else 1]
+			if target.is_visible_in_tree() and not target.disabled:
+				target.grab_focus()
+				get_viewport().set_input_as_handled()
+		elif (event.physical_keycode == KEY_I or event.keycode == KEY_I) and focused in offer_buttons:
+			get_viewport().set_input_as_handled()
+			_on_offer_inspect_requested(focused as Button)
+		elif event.keycode == KEY_R:
 			get_viewport().set_input_as_handled()
 			_toggle_fate_spread()
 		elif event.keycode == KEY_TAB:
@@ -645,6 +659,7 @@ func _on_offer_inspect_requested(button: Button) -> void:
 		annotation = "ПЕЧАТЬ: +%d золота. Следующий бой: урон врагов +15%%." % RunState.get_wizard_mark_gold_reward()
 	if RunState.is_card_held(card.card_id):
 		annotation += "\nУДЕРЖАНО: карта вернётся через две раздачи."
+	button.grab_focus()
 	card_lore_inspect = CARD_LORE_INSPECT_SCENE.instantiate() as Control
 	mount_table_modal(card_lore_inspect, button)
 	card_lore_inspect.call("present", card.title, _get_card_type_line(card), card.card_text, art, annotation)
@@ -676,8 +691,7 @@ func _layout_offer_cards(offer_count: int) -> void:
 				rest_position = RIGHT_CARD_POSITION
 				rest_rotation = RIGHT_CARD_ROTATION
 
-		# Preserve the original slot centers with narrower study cards.
-		rest_position.x += (TABLE_OFFER_SKIN.CARD_SIZE.x - button.size.x) * 0.5
+		rest_position = TABLE_OFFER_SKIN.offer_origin(rest_position, button.size.x)
 		card_rest_positions[button.name] = rest_position
 		card_rest_rotations[button.name] = rest_rotation
 		if not deal_in_progress:
@@ -761,6 +775,16 @@ func _animate_deal_if_needed(offers: Array[RunCardData]) -> void:
 
 		_kill_card_motion(button)
 		CARD_DS3_SKIN.show_deal_back(button, true)
+		if button.has_node("PrintedOfferRule"):
+			# The first card clears the second while crossing the table.
+			button.z_index = 9 - visible_index
+			button.modulate = Color.WHITE
+			var flight := button.create_tween()
+			card_motion_tweens[button.name] = flight
+			var step := TABLE_OFFER_SKIN._printed_deal_step.bind(button, rest_position, start_rotation, rest_rotation)
+			step.call(0.0)
+			flight.tween_method(step, 0.0, 1.0, duration + 0.09).set_delay(delay)
+			continue
 		button.position = DEAL_SOURCE_POSITION
 		button.rotation = start_rotation
 		button.scale = start_scale
@@ -1232,6 +1256,9 @@ func _animate_card_choice(chosen_card_id: String) -> void:
 
 		if button_card_id == chosen_card_id:
 			button.z_index = 30
+			if button.has_node("PrintedOfferRule"):
+				TABLE_OFFER_SKIN.animate_choice(button, tween, true)
+				continue
 			tween.tween_property(button, "position", SINGLE_CARD_POSITION + Vector2((TABLE_OFFER_SKIN.CARD_SIZE.x - button.size.x) * 0.5, 24.0), 0.30).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			tween.tween_property(button, "rotation", 0.0, 0.26)
 			tween.tween_property(button, "scale", Vector2(1.08, 1.08), 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -1239,6 +1266,9 @@ func _animate_card_choice(chosen_card_id: String) -> void:
 		else:
 			has_rejected = true
 			button.z_index = 8
+			if button.has_node("PrintedOfferRule"):
+				TABLE_OFFER_SKIN.animate_choice(button, tween, false)
+				continue
 			tween.tween_property(button, "position", DISCARD_TARGET_POSITION, 0.30).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 			tween.tween_property(button, "rotation", 0.13, 0.30)
 			tween.tween_property(button, "scale", Vector2(0.42, 0.42), 0.30)

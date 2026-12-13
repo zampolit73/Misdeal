@@ -24,17 +24,20 @@ func _run() -> void:
 	var viewport_size := Vector2i(960, 540) if revision.ends_with("-960") else Vector2i(1280, 720)
 	root.size = viewport_size
 	state = root.get_node("RunState")
+	if args.size() == 3 and args[2] in ["motion60", "right61", "road61", "road_left61"]:
+		await _record_motion(args[2])
+		return
 	var planned := 0
 	var kinds := ["main", "intro_open", "intro_end", "class_idle", "class_knight", "class_ranger", "class_mage", "table_two", "table_hover", "table_one", "table_held", "camp_rest_iv", "camp_rest_xii", "dossier_knight", "dossier_ranger", "dossier_mage", "dossier_lost", "fate_0", "fate_4", "fate_8", "fate_12", "fate_final", "reward_major_upgrade", "reward_bonus_upgrade", "reward_normal_loot", "reward_death_wager", "reward_elite_artifact", "reward_details", "upgrade_knight", "upgrade_ranger", "upgrade_mage", "event_moon_seal", "event_resolved", "event_blood_ledger", "event_chained_prisoner", "event_bone_tax", "event_unsent_letters", "event_last_signal", "event_banner_seamstress", "event_curse_forge", "shop_poor", "shop_rich", "shop_bought", "well_poor", "well_rich", "well_selected", "well_alternative", "end_victory", "end_defeat", "end_full", "battle_solo", "battle_duo", "battle_trio", "battle_orders4", "battle_orders5", "battle_wave"]
 	# Extra physical states are opt-in to keep the full matrix contract at 61.
 	if args.size() == 3:
-		kinds.append_array(["table_hover_tilt", "table_press", "class_knight_lift",
+		kinds.append_array(["table_hover_tilt", "table_press", "table_return", "class_knight_lift",
 			"event_blood_ledger_lift", "event_blood_ledger_poor", "event_lost_purse", "event_black_altar", "event_lost_purse_lift", "reward_major_upgrade_lift", "reward_elite_artifact_lift",
-			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_offer_scope", "act2_boss_printed", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "archive_reliquary_locked", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss", "table_r3_deal", "cards11_types_shop", "cards11_types_rest", "cards11_types_artifact", "cards11_types_special", "cards11_types_elite"])
+			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_offer_scope", "act2_long_titles", "act2_boss_printed", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "archive_reliquary_locked", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss", "table_r3_deal", "cards11_types_shop", "cards11_types_rest", "cards11_types_artifact", "cards11_types_special", "cards11_types_elite"])
 	for kind in kinds:
 		if args.size() == 3 and kind not in args[2].split(","):
 			continue
-		planned += 1 + (4 if kind == "battle_trio" else (1 if kind == "end_full" or kind.begins_with("cards11_") or kind in ["table_r3_deal", "act2_offer_scope", "act2_boss_printed"] else 0))
+		planned += 1 + (4 if kind == "battle_trio" else (1 if kind == "end_full" or kind.begins_with("cards11_") or kind in ["table_r3_deal", "act2_offer_scope", "act2_long_titles", "act2_boss_printed"] else 0))
 		await _fixture(kind)
 	if manifest.size() != planned:
 		push_error("Visual matrix incomplete: " + str(manifest.size()))
@@ -235,6 +238,11 @@ func _fixture(kind: String) -> void:
 			scene.route.active = scene.RUN.CATALOG.data[0]
 			scene._show_card()
 		else:
+			if kind == "act2_long_titles":
+				for id in ["act2_gart_last_offer", "act2_sealed_granary"]:
+					for entry: Dictionary in scene.RUN.CATALOG.data:
+						if entry.id == id:
+							scene.route.offered.append(entry)
 			if kind == "act2_boss_printed":
 				# Controlled fixture; natural progression is covered by route smoke.
 				for slot in range(12):
@@ -242,16 +250,28 @@ func _fixture(kind: String) -> void:
 					scene.route.choose(deal[0].id)
 					scene.route._complete("visual fixture")
 			scene._show_offers()
+			if OS.get_environment("MISDEAL_CARDS51") != "0":
+				await create_timer(0.72).timeout
 	elif kind == "intro_end":
 		scene.call("_show_frame", 5)
 	elif kind.begins_with("class_") and kind != "class_idle":
 		scene.call("_select_role", kind.trim_prefix("class_"))
 	elif kind.begins_with("dossier_"):
 		scene.call("_select_role", "mage" if kind == "dossier_lost" else kind.trim_prefix("dossier_"), false)
-	elif kind in ["table_hover", "table_hover_tilt", "table_press"]:
+	elif kind in ["table_hover", "table_hover_tilt", "table_press", "table_return"]:
 		var card: Button = scene.get_node("Cards/GraveyardCard" if kind == "table_hover_tilt" else "Cards/BonePatrolCard")
 		card.mouse_entered.emit()
 		scene._animate_offer_lean(card, Vector2(0.85, 0.65) if kind == "table_hover_tilt" else Vector2(-0.45, -0.35))
+		if kind == "table_return":
+			await create_timer(0.3).timeout
+			card.release_focus()
+			card.mouse_exited.emit()
+			await create_timer(0.35).timeout
+			var lift := card.get_node("TableCardLift")
+			if lift.mode != 0 or lift.cast_shadow.visible or not lift.stock.visible:
+				push_error("Offer failed to settle after hover")
+				quit(1)
+				return
 		if kind == "table_press":
 			await create_timer(0.24).timeout
 			card.button_down.emit()
@@ -332,6 +352,8 @@ func _fixture(kind: String) -> void:
 			return
 		var shape := "B"
 		var expected_width: float = {"A": 225.0, "B": 211.0, "C": 254.0}.get(shape, 272.0)
+		if OS.get_environment("MISDEAL_CARDS51") != "0":
+			expected_width = 185.0
 		var before_failures := cards20_failures.size()
 		for card_button: Button in [offer, scene.get_node("Cards/GraveyardCard")]:
 			# Some legal offers are single-card states. Do not inspect hidden
@@ -358,8 +380,8 @@ func _fixture(kind: String) -> void:
 					if true:
 						var rank_stock := preload("res://scripts/ui/tarot_printed_face.gd")
 						var rank_frame := card_button.get_node("DS3CardFrame") as TextureRect
-						var rank_face := rank_stock.rank_face(actual.type_label)
-						var rank_base := rank_stock.textures()["face"] as Texture2D
+						var rank_face := rank_stock.rank_face(actual.type_label, OS.get_environment("MISDEAL_CARDS51") == "0")
+						var rank_base := rank_stock.rank_face("", OS.get_environment("MISDEAL_CARDS51") == "0")
 						var rare := actual.type_label in ["ЭЛИТА", "БОСС"]
 						if rank_frame.texture != rank_face or rank_frame.get_meta("open_face") != rank_face or (rank_face != rank_base) != rare:
 							issues.append("rank ink identity")
@@ -381,7 +403,7 @@ func _fixture(kind: String) -> void:
 			var print_skin := preload("res://scripts/ui/tarot_printed_face.gd")
 			var aperture := card_button.get_node_or_null("PrintedAperture") as TextureRect
 			var seal := card_button.get_node_or_null("PrintedFooterSeal") as TextureRect
-			if image.stretch_mode != TextureRect.STRETCH_KEEP_ASPECT_COVERED or not image.get_rect().is_equal_approx(print_skin.ART_RECT) or aperture == null or aperture.texture != print_skin.aperture() or not aperture.get_rect().is_equal_approx(image.get_rect()) or aperture.texture.get_size() != Vector2(382, 362) or aperture.mouse_filter != Control.MOUSE_FILTER_IGNORE:
+			if image.stretch_mode != TextureRect.STRETCH_KEEP_ASPECT_COVERED or not image.get_rect().is_equal_approx(Rect2(10, 29, expected_width - 20, 181)) or aperture == null or aperture.texture != print_skin.aperture() or not aperture.get_rect().is_equal_approx(image.get_rect()) or aperture.texture.get_size() != Vector2(382, 362) or aperture.mouse_filter != Control.MOUSE_FILTER_IGNORE:
 				issues.append("printed arch")
 			if seal == null or seal.visible != (hint.text == "ВЫБРАТЬ") or hint.visible == seal.visible:
 				issues.append("printed footer")
@@ -418,6 +440,16 @@ func _fixture(kind: String) -> void:
 		await _save(capture_name + "_reader", path)
 	else:
 		if kind == "table_two":
+			if OS.get_environment("MISDEAL_CARDS51") != "0":
+				var left := scene.get_node("Cards/BonePatrolCard") as Button
+				var right := scene.get_node("Cards/GraveyardCard") as Button
+				var hold_left := scene.get_node("Cards/HoldAButton") as Button
+				var hold_right := scene.get_node("Cards/HoldBButton") as Button
+				var fate_rect: Rect2 = scene.get_node("FateSpreadButton").get_global_rect()
+				if absf(right.position.x - left.position.x - left.size.x - 41.0) > 1.0 or hold_left.get_global_rect().intersects(fate_rect) or hold_right.get_global_rect().intersects(fate_rect) or left.get_node("PrintedWear").texture == right.get_node("PrintedWear").texture:
+					push_error("Cards 5.5 pair gap, hold overlap or repeated wear")
+					quit(1)
+					return
 			for card_button: Button in [scene.get_node("Cards/BonePatrolCard"), scene.get_node("Cards/GraveyardCard")]:
 				var data := state.call("get_card", String(card_button.get_meta("card_id", ""))) as RunCardData
 				var copy := card_button.get_node("Description") as Label
@@ -427,7 +459,7 @@ func _fixture(kind: String) -> void:
 					quit(1)
 					return
 			print("CARDS34_FIRST_DEAL_PREVIEW_PASS")
-		if kind in ["act2_offer_scope", "act2_boss_printed"]:
+		if kind in ["act2_offer_scope", "act2_long_titles", "act2_boss_printed"]:
 			var offers: Array = scene.route.deal()
 			var first: Button
 			var printed := preload("res://scripts/ui/tarot_printed_face.gd")
@@ -446,7 +478,7 @@ func _fixture(kind: String) -> void:
 				var seal := node.get_node("PrintedFooterSeal") as TextureRect
 				var mark := node.get_node("TarotTypeMark") as TextureRect
 				var boss: bool = String(data.id) == String(scene.RUN.BOSS_ID)
-				if not node.has_node("PrintedAperture") or node.size != Vector2(211,338) or node.get_node("DS3CardFrame").texture != printed.rank_face(category.text) or not mark.visible or mark.texture == null or seal.visible == boss or hint.visible != boss or copy.text != scene.PRINTED_PREVIEWS.for_card(data) or copy.get_visible_line_count() != copy.get_line_count() or title.get_visible_line_count() != title.get_line_count() or title.get_rect().intersects(copy.get_rect()) or copy.get_rect().intersects(hint.get_rect()):
+				if not node.has_node("PrintedAperture") or not node.size.is_equal_approx(Vector2(185 if OS.get_environment("MISDEAL_CARDS51") != "0" else 211,338)) or node.disabled or node.get_node("DS3CardFrame").texture != printed.rank_face(category.text, OS.get_environment("MISDEAL_CARDS51") == "0") or not mark.visible or mark.texture == null or seal.visible == boss or hint.visible != boss or copy.text != scene.PRINTED_PREVIEWS.for_card(data) or copy.get_visible_line_count() != copy.get_line_count() or title.get_visible_line_count() != title.get_line_count() or title.get_rect().intersects(copy.get_rect()) or copy.get_rect().intersects(hint.get_rect()):
 					cards20_failures.append("Act II printed card " + String(data.id))
 					push_error("CARDS20_FAIL: Act II printed card " + String(data.id))
 			await _save(capture_name, path)
@@ -456,6 +488,11 @@ func _fixture(kind: String) -> void:
 				return
 			await create_timer(0.4).timeout
 			var reader: Control = scene.screen.get_node("JourneyCardReader")
+			var physical := reader.find_child("DS3InspectCardTitle", true, false) as Label
+			if physical == null or physical.uppercase != (OS.get_environment("MISDEAL_CARDS51") != "0") or physical.text != offers[0].title or physical.get_line_count() != physical.get_visible_line_count():
+				push_error("Act II reader heading clipped or mutated")
+				quit(1)
+				return
 			if reader.lore_body.text != offers[0].description or reader.lore_art.texture != first.get_node("Art").texture:
 				push_error("CARDS11_FAIL: Act II reader data")
 				quit(1)
@@ -532,3 +569,94 @@ func _sheets() -> void:
 			var local_index := i-first
 			sheet.blit_rect(picture,Rect2i(0,0,320,180),Vector2i((local_index%4)*320,(local_index/4)*216))
 		sheet.save_png(destination.path_join("sheet_%02d.png" % (first/12)))
+
+# Controlled presentation playback. Skip save writes and the transition to the
+# next scene so the final pose can be inspected. Run with --fixed-fps 60.
+func _record_motion(kind: String) -> void:
+	state.call("reset_run")
+	state.call("choose_protagonist", "knight")
+	var ids: Array[String] = ["lost_purse", "whispering_well"]
+	state.set("current_offer_ids", ids)
+	var road := kind.begins_with("road")
+	var second := kind in ["right61", "road61"]
+	var path := "dev/act2_southern_road_deck" if road else "table/table"
+	scene = load(ROOT + path + ".tscn").instantiate()
+	root.add_child(scene)
+	current_scene = scene
+	var left: Button
+	var right: Button
+	if road:
+		scene.route.setup(4201)
+		scene._show_offers()
+		var pair: Array = scene.route.deal()
+		left = scene.screen.get_node("Offer_" + str(pair[0].id))
+		right = scene.screen.get_node("Offer_" + str(pair[1].id))
+	else:
+		left = scene.get_node("Cards/BonePatrolCard")
+		right = scene.get_node("Cards/GraveyardCard")
+	var chosen := right if second else left
+	var rejected := left if second else right
+	var selected_id := String(chosen.get_meta("card_id"))
+	var pilot := OS.get_environment("MISDEAL_CARDS51") != "0"
+	var narrow := [false, false]
+	for i in 132:
+		if i == 62:
+			chosen.grab_focus()
+			chosen.mouse_entered.emit()
+			if not road:
+				scene._animate_offer_lean(chosen, Vector2(0.42 if second else -0.42, 0.35))
+		if i == 87:
+			chosen.button_down.emit()
+		if i == 94:
+			if chosen.disabled:
+				quit(1)
+				return
+			if road:
+				chosen.pressed.emit()
+				rejected.pressed.emit()
+				if scene.phase != "choosing" or scene.route.active.id != selected_id:
+					push_error("Road choice did not lock")
+					quit(1)
+					return
+			else:
+				if not state.call("choose_card", selected_id):
+					quit(1)
+					return
+				scene.selection_locked = true
+				scene._disable_offer_buttons()
+				scene.hold_a_button.hide()
+				scene.hold_b_button.hide()
+				scene._animate_card_choice(selected_id)
+		if i == 113 and pilot:
+			if not rejected.get_node("R3DealBack").visible or chosen.get_node("R3DealBack").visible or chosen.z_index <= rejected.z_index or absf(chosen.position.x + chosen.size.x * 0.5 - 640.0) > 1.0:
+				push_error("Invalid final pose")
+				quit(1)
+				return
+		await process_frame
+		if i < 45:
+			for k in 2:
+				var card: Button = [left, right][k]
+				if card.scale.x < 0.20 and card.scale.y > 0.85:
+					narrow[k] = true
+				if card.get_node("R3DealBack").visible == card.get_node("Art").visible:
+					push_error("Face/back visibility mismatch")
+					quit(1)
+					return
+		if DisplayServer.get_name() != "headless":
+			await RenderingServer.frame_post_draw
+			if root.get_texture().get_image().save_jpg(destination.path_join("f%03d.jpg" % i), 0.97) != OK:
+				quit(1)
+				return
+	if pilot and (false in narrow or (road and (scene.phase != "card" or scene.route.active.id != selected_id))):
+		push_error("Invalid flip or choice pose " + str(narrow))
+		quit(1)
+		return
+	scene.queue_free()
+	scene = null
+	await process_frame
+	await process_frame
+	# Fixed FPS may outrun the audio mixer. Let queued stop commands drain.
+	OS.delay_msec(160)
+	await process_frame
+	print("MOTION60_PASS ", narrow)
+	quit()

@@ -5,6 +5,8 @@ const DECK_BATTLE := "res://scripts/dev/act2_deck_battle.gd"
 const SCENE := "res://scenes/dev/act2_southern_road_deck.tscn"
 var failures := 0
 var checks := 0
+var pilot := OS.get_environment("MISDEAL_CARDS51") != "0"
+var offer_size := Vector2(185 if pilot else 211, 338)
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -96,13 +98,15 @@ func _run() -> void:
 				break
 		var boss_art: Texture2D
 		if slot == 12:
+			if pilot:
+				await create_timer(0.72).timeout
 			_check(options.size() == 1 and card.id == RUN.BOSS_ID and host.route.history.size() == 12, "only XIII follows twelve resolved cards")
 			boss_art = load("res://assets/pixel/act2_southern_road/cards/act2_gart_xiii.webp") as Texture2D
 			_check(boss_art != null and boss_art.get_size() == Vector2(1254, 627), "approved XIII imports")
 			var boss_offer := host.screen.get_node("Offer_" + RUN.BOSS_ID) as Button
 			_check(boss_offer.get_node("Art").texture == boss_art and boss_offer.get_node("DS3Roman").text == "XIII" and boss_offer.get_node("Type").text == "БОСС", "actual XIII uses approved face and boss label")
 			_check_printed_offer(host, boss_offer, card)
-			_check(boss_offer.position == host.OFFER_COPY.SINGLE_CARD_POSITION + Vector2(30.5, 0), "XIII centered in original slot")
+			_check(boss_offer.position.is_equal_approx(Vector2(640 - offer_size.x / 2, 329)), "XIII centered in original slot")
 			_check(host._inspect_card(boss_offer, card, "БОСС"), "actual XIII reader opens")
 			var boss_reader: Control = host.screen.get_node("JourneyCardReader")
 			_check(boss_reader.lore_art.texture == boss_art and not host.choose_card(card.id), "XIII reader retains exact art and prevents premature choice")
@@ -153,6 +157,15 @@ func _run() -> void:
 		await process_frame
 	quit(1 if failures else 0)
 
+func _tap(code: Key) -> void:
+	for down in [true, false]:
+		var key := InputEventKey.new()
+		key.keycode = code
+		key.physical_keycode = code
+		key.pressed = down
+		root.push_input(key)
+		await process_frame
+
 func _verify_table(host: Control) -> void:
 	await process_frame
 	var offers: Array = host.route.deal()
@@ -161,11 +174,25 @@ func _verify_table(host: Control) -> void:
 	_check(chrome.get_node("HudPanel/MetricValue0").text == "1/12" and track.visible, "shared Act I HUD and Fate control")
 	var first := host.screen.get_node("Offer_" + offers[0].id) as Button
 	var second := host.screen.get_node("Offer_" + offers[1].id) as Button
+	if pilot:
+		_check(first.disabled and second.disabled, "input locked during deal")
+		await create_timer(0.72).timeout
+		_check(not first.disabled and not second.disabled, "input restored after deal")
+		await _tap(KEY_RIGHT)
+		_check(second.has_focus(), "right arrow selects second offer")
+		await _tap(KEY_I)
+		_check(host._offer_modal_open(), "keyboard opens reader")
+		await _tap(KEY_ESCAPE)
+		await create_timer(0.3).timeout
+		_check(second.has_focus() and not host._offer_modal_open() and host.route.deal() == offers, "Escape restores second offer without choosing")
+		await _tap(KEY_LEFT)
+		_check(first.has_focus(), "left arrow returns to first offer")
 	var viewport := Rect2(0, 0, 1280, 720)
 	_check(viewport.encloses(first.get_global_rect()) and viewport.encloses(second.get_global_rect()), "offers fit 1280x720")
 	_check(not first.get_global_rect().intersects(second.get_global_rect()) and not first.get_global_rect().intersects(track.get_global_rect()), "offer spacing fits progress")
-	var offset := Vector2(30.5, 0)
-	_check(first.position == host.OFFER_COPY.LEFT_CARD_POSITION + offset and second.position == host.OFFER_COPY.RIGHT_CARD_POSITION + offset and first.size == Vector2(211,338) and second.size == first.size and first.scale == Vector2.ONE and second.scale == Vector2.ONE, "exact centered Act I B deal geometry")
+	var left := Vector2(434.5 if pilot else 379.5, 329)
+	var right := Vector2(660.5 if pilot else 689.5, 329)
+	_check(first.position == left and second.position == right and first.size.is_equal_approx(offer_size) and second.size.is_equal_approx(offer_size) and first.scale == Vector2.ONE and second.scale == Vector2.ONE, "exact centered Act I B deal geometry")
 	_check(chrome.get_node("HudPanel").position == Vector2(312,13) and chrome.get_node("HudPanel").size == Vector2(656,54), "approved shared HUD geometry")
 	_check(chrome.get_node("SquadButton/Caption").text == "Отряд [Tab]" and chrome.get_node("ArchiveGrimoire/Caption").text == "Архив [A]", "identical navigation props")
 	_check(not chrome.get_node("Cards").visible and not chrome.get_node("WagerOverlay/Root").visible, "no inactive Act I controls")
@@ -241,9 +268,9 @@ func _check_printed_offer(host: Control, offer: Button, card: Dictionary) -> voi
 	_check(not body.is_empty() and body.length() <= 56 and copy.text == body, "complete printed preview: " + card.id)
 	_check(copy.get_visible_line_count() == copy.get_line_count() and heading.get_visible_line_count() == heading.get_line_count(), "visible printed copy: " + card.id)
 	_check(not heading.get_rect().intersects(copy.get_rect()) and not copy.get_rect().intersects(hint.get_rect()), "printed text separation: " + card.id)
-	_check(frame.texture == printed.rank_face(category.text) and mark.visible and mark.texture != null, "printed rank and type: " + card.id)
+	_check(frame.texture == printed.rank_face(category.text, not pilot) and offer.has_node("PrintedOfferRule") == pilot and mark.visible and mark.texture != null, "printed rank and type: " + card.id)
 	_check(seal.visible == (card.id != RUN.BOSS_ID) and hint.visible == (card.id == RUN.BOSS_ID), "printed footer state: " + card.id)
-	_check(offer.size == Vector2(211,338) and offer.has_node("PrintedAperture"), "printed B geometry: " + card.id)
+	_check(offer.size.is_equal_approx(offer_size) and offer.has_node("PrintedAperture"), "printed B geometry: " + card.id)
 
 func _verify_action_layout(host: Control, card: Dictionary) -> void:
 	var illustration := host.screen.find_child("ActiveCardArt", true, false) as TextureRect

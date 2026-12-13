@@ -118,6 +118,8 @@ static func apply_table(button: Button, legacy_gallery: bool = false, printed_fa
     var extent := TABLE_SIZE if legacy_gallery else table_study_size()
     var experimental := not legacy_gallery
     var printed := experimental and printed_face
+    if printed and OS.get_environment("MISDEAL_CARDS51") != "0":
+        extent.x = 185
     button.custom_minimum_size = extent
     button.size = extent
     button.clip_contents = false
@@ -128,6 +130,7 @@ static func apply_table(button: Button, legacy_gallery: bool = false, printed_fa
     if printed:
         # Cards 3.0 B: explicit Act I pilot; source art is never distorted.
         window = PRINTED.ART_RECT
+        window.size.x = extent.x - 20
     elif experimental:
         # Reserve real room for two title lines and a three-line preview.
         var art_width := minf(extent.x - 26.0, 216.0)
@@ -137,6 +140,8 @@ static func apply_table(button: Button, legacy_gallery: bool = false, printed_fa
     var stock_textures: Dictionary = {}
     if experimental:
         stock_textures = PRINTED.textures() if printed else TAROT_STOCK.textures()
+        if printed and OS.get_environment("MISDEAL_CARDS51") != "0":
+            stock_textures["face"] = PRINTED.unruled_face()
     var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, extent), 0.53, "DS3CardFrame", false, stock_textures)
     button.move_child(substrate, 0)
     button.move_child(well, 2)
@@ -163,19 +168,25 @@ static func apply_table(button: Button, legacy_gallery: bool = false, printed_fa
     UNIFIED.style_label(mark, Rect2(12, 37, 248, 23), 11, Color("#ffd0a1"), true)
     var roman := UNIFIED.label(button, "DS3Roman", "", Rect2(25, 7, 40, 27), 13, UNIFIED.GOLD)
     if printed:
-        UNIFIED.style_label(title, Rect2(13, 194, 185, 48), 18, PRINTED.INK, true)
-        UNIFIED.style_label(category, Rect2(43, 6, extent.x - 86, 26), 13, PRINTED.INK, true, false)
+        UNIFIED.style_label(title, Rect2(13, 194, extent.x - 26, 48), 18, PRINTED.INK, true)
+        UNIFIED.style_label(category, Rect2(36, 6, extent.x - 72, 26) if extent.x < 211 else Rect2(43, 6, extent.x - 86, 26), 13, PRINTED.INK, true, false)
         UNIFIED.style_label(roman, Rect2(13, 6, 29, 26), 13, PRINTED.INK)
         var type_mark := _new_art(button, "TarotTypeMark", null, Vector2(20, 20))
         type_mark.position = Vector2(extent.x - 35, 9)
         type_mark.hide()
-        UNIFIED.style_label(body, Rect2(13, 245, 185, 55), 16, PRINTED.BODY_INK)
+        UNIFIED.style_label(body, Rect2(13, 245, extent.x - 26, 55), 16, PRINTED.BODY_INK)
         body.add_theme_font_override("font", PRINTED.body_font())
         UNIFIED.place(action, Rect2(17, 302, extent.x - 34, 28))
         UNIFIED.style_label(hint, Rect2(17, 302, extent.x - 34, 28), 14, PRINTED.INK, true, false)
         UNIFIED.style_label(mark, Rect2(12, 37, extent.x - 24, 23), 11, Color("#ffd0a1"), true)
+        if OS.get_environment("MISDEAL_CARDS51") != "0":
+            _new_art(button, "PrintedWear", null, extent)
+            var rule := _new_art(button, "PrintedOfferRule", PRINTED.offer_rule(), Vector2(144, 10))
+            rule.position = Vector2((extent.x - rule.size.x) * 0.5, 240)
+            title.add_theme_constant_override("line_spacing", -2)
+            title.uppercase = true
         var seal := _new_art(button, "PrintedFooterSeal", PRINTED.seal(), Vector2(146, 21))
-        seal.position = Vector2(32.5, 308)
+        seal.position = Vector2((extent.x - seal.size.x) * 0.5, 308)
         action.self_modulate.a = 0.0
     elif experimental:
         var title_y := window.end.y + 5.0
@@ -198,6 +209,10 @@ static func apply_table(button: Button, legacy_gallery: bool = false, printed_fa
 
 # Keep the larger V3 type when it fits; long localized titles still get two lines.
 static func fit_table_copy(label: Label, preferred: int, minimum: int, max_lines: int, legacy_gallery: bool = false) -> void:
+    # Table buttons are reused between deals. Restore normal tracking first.
+    if label.has_meta("offer_regular"):
+        label.add_theme_font_override("font", label.get_meta("offer_regular"))
+        label.remove_meta("offer_regular")
     var font := label.get_theme_font("font")
     for point in range(preferred, minimum - 1, -1):
         label.add_theme_font_size_override("font_size", point)
@@ -212,6 +227,13 @@ static func fit_table_copy(label: Label, preferred: int, minimum: int, max_lines
         elif bounds.y <= minf(label.size.y, font.get_height(point) * max_lines + 1.0):
             break
 
+    if label.uppercase and label.get_line_count() > max_lines and label.name == "Title":
+        var compact := FontVariation.new()
+        compact.base_font = font
+        compact.spacing_glyph = -1
+        label.set_meta("offer_regular", font)
+        label.add_theme_font_override("font", compact)
+
 static func update_table_type(button: Button, type_label: String) -> void:
     var mark := button.get_node_or_null("TarotTypeMark") as TextureRect
     if mark == null:
@@ -220,7 +242,10 @@ static func update_table_type(button: Button, type_label: String) -> void:
     mark.visible = mark.texture != null
     if uses_r3_back() and button.has_node("PrintedAperture"):
         var frame := button.get_node("DS3CardFrame") as TextureRect
-        var face := PRINTED.rank_face(type_label)
+        var wear := button.get_node_or_null("PrintedWear") as TextureRect
+        if wear != null:
+            wear.texture = PRINTED.wear_for(String(button.get_meta("card_id", "")))
+        var face := PRINTED.rank_face(type_label, not button.has_node("PrintedOfferRule"))
         frame.texture = face
         frame.set_meta("open_face", face)
         var category := button.get_node("Type") as Label
@@ -367,6 +392,9 @@ static func apply_inspection(host: Control, illustration: TextureRect) -> bool:
     category.autowrap_mode = TextServer.AUTOWRAP_OFF
     var title := UNIFIED.label(host, "DS3InspectCardTitle", "", Rect2(AT + Vector2(13, 194), Vector2(185, 48)), 18, PRINTED.INK, true)
     title.max_lines_visible = 3
+    if OS.get_environment("MISDEAL_CARDS51") != "0":
+        title.uppercase = true
+        title.add_theme_constant_override("line_spacing", -2)
     var hint := UNIFIED.label(host, "DS3InspectCardHint", "ИЗ КНИГИ СУДЬБЫ", Rect2(AT + Vector2(13, 260), Vector2(185, 25)), 12, PRINTED.INK)
     var seal := _new_art(host, "DS3InspectPrintedSeal", PRINTED.seal(), Vector2(146, 21))
     seal.position = AT + Vector2(32.5, 310)

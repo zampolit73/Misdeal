@@ -55,7 +55,17 @@ func test_table_open_close_preserves_real_card_and_annotation() -> void:
 	card.grab_focus()
 	var offers := RunState.current_offer_ids.duplicate()
 	var gold: int = RunState.gold
-	table.call("_on_offer_inspect_requested", card)
+	for code in [KEY_RIGHT, KEY_LEFT, KEY_I]:
+		var key := InputEventKey.new()
+		key.keycode = code
+		key.pressed = true
+		get_viewport().push_input(key)
+		key.pressed = false
+		get_viewport().push_input(key)
+		if code == KEY_RIGHT:
+			assert_true(table.offer_b_button.has_focus())
+		if code == KEY_LEFT:
+			assert_true(card.has_focus())
 	var reader: Control = table.card_lore_inspect
 	assert_not_null(reader)
 	if reader == null:

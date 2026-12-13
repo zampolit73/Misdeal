@@ -399,15 +399,38 @@ func _show_offers() -> void:
 	var excerpt: String = CHAPTER_WIZARD_LINES.get(slot, last_message)
 	_mount_offer_table(slot, excerpt, chapter_line)
 	var first: Button
+	var moving: Array[Button] = []
 	for index in offers.size():
 		var position := OFFER_COPY.SINGLE_CARD_POSITION if offers.size() == 1 else (OFFER_COPY.LEFT_CARD_POSITION if index == 0 else OFFER_COPY.RIGHT_CARD_POSITION)
 		var card := _offer_card(offers[index], position, slot)
 		card.rotation = 0.0 if offers.size() == 1 else (OFFER_COPY.LEFT_CARD_ROTATION if index == 0 else OFFER_COPY.RIGHT_CARD_ROTATION)
+		if card.has_node("PrintedOfferRule"):
+			moving.append(card)
+			card.disabled = true
+			card.z_index = 8 - index
+			var step := OFFER_COPY._printed_deal_step.bind(card, card.position, -0.13, card.rotation)
+			step.call(0.0)
+			card.create_tween().tween_method(step, 0.0, 1.0, 0.43).set_delay(index * 0.13)
 		if index == 0:
 			first = card
 	if is_instance_valid(first):
-		first.grab_focus()
 		table_audio.play_event("deal")
+		if moving.is_empty():
+			first.grab_focus()
+		else:
+			screen.create_tween().tween_callback(_finish_offer_deal.bind(screen, moving)).set_delay(0.50 + 0.13 * (moving.size() - 1))
+
+func _finish_offer_deal(owner_screen: Control, cards: Array[Button]) -> void:
+	if owner_screen != screen or phase != "offer":
+		return
+	if cards.size() == 2:
+		cards[0].focus_neighbor_right = cards[0].get_path_to(cards[1])
+		cards[1].focus_neighbor_left = cards[1].get_path_to(cards[0])
+	for card in cards:
+		card.disabled = false
+		card.z_index = 2
+	if not _offer_modal_open():
+		cards[0].grab_focus()
 
 func _offer_card(data: Dictionary, position: Vector2, slot: int) -> Button:
 	var button := Button.new()
@@ -434,17 +457,18 @@ func _offer_card(data: Dictionary, position: Vector2, slot: int) -> Button:
 	CARD_SKIN.fit_table_copy(button.get_node("Title"), 18, 15, 2)
 	CARD_SKIN.fit_table_copy(button.get_node("Description"), 16, 13, 3)
 	CARD_SKIN.update_table_roman(button, slot)
+	button.set_meta("card_id", data.id)
 	CARD_SKIN.update_table_type(button, kind)
 	CARD_SKIN.update_printed_footer(button)
 	CARD_SKIN.grade(art)
-	button.position = position + Vector2((OFFER_COPY.CARD_SIZE.x - button.size.x) * 0.5, 0)
+	button.position = OFFER_COPY.offer_origin(position, button.size.x)
 	button.scale = Vector2.ONE
 	button.pivot_offset = button.size * 0.5
 	button.z_index = 2
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.get_node("Mark").hide()
 	CARD_SKIN.UNIFIED.bind_physical_feedback(button, [], "table")
-	button.pressed.connect(choose_card.bind(data.id))
+	button.pressed.connect(_press_offer.bind(button, data.id))
 	button.gui_input.connect(_offer_input.bind(button, data, kind))
 	return button
 
@@ -464,8 +488,8 @@ func _offer_art(data: Dictionary) -> Texture2D:
 
 func _offer_input(event: InputEvent, button: Button, data: Dictionary, kind: String) -> void:
 	var secondary_click: bool = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT
-	var keyboard: bool = event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_I
-	if (secondary_click or keyboard) and _inspect_card(button, data, kind):
+	var keyboard: bool = event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode == KEY_I or event.keycode == KEY_I)
+	if not button.disabled and (secondary_click or keyboard) and _inspect_card(button, data, kind):
 		button.accept_event()
 
 func _inspect_card(button: Button, data: Dictionary, kind: String) -> bool:
@@ -545,7 +569,16 @@ func _input(event: InputEvent) -> void:
 		_: return
 	get_viewport().set_input_as_handled()
 
+func _press_offer(button: Button, id: String) -> void:
+	if button.disabled or button.get_parent() != screen:
+		return
+	_commit_offer(id, button.has_node("PrintedOfferRule"))
+
+# Programmatic consumers expect the next screen immediately.
 func choose_card(id: String) -> bool:
+	return _commit_offer(id, false)
+
+func _commit_offer(id: String, animate: bool) -> bool:
 	if phase != "offer" or _offer_modal_open() or not _safe():
 		return false
 	var before:=_transaction() if campaign_live else {}
@@ -556,8 +589,23 @@ func choose_card(id: String) -> bool:
 		_show_save_error()
 		return false
 	table_audio.play_event("select")
-	_show_card()
+	if animate:
+		phase = "choosing"
+		for child in screen.get_children():
+			if child is Button and child.has_node("PrintedOfferRule"):
+				CARD_SKIN.UNIFIED.reset_card_lift(child)
+				child.disabled = true
+				var selected := String(child.get_meta("card_id")) == id
+				child.z_index = 30 if selected else 8
+				OFFER_COPY.animate_choice(child, child.create_tween().set_parallel(true), selected)
+		screen.create_tween().tween_callback(_finish_offer_choice.bind(screen)).set_delay(0.34)
+	else:
+		_show_card()
 	return true
+
+func _finish_offer_choice(owner_screen: Control) -> void:
+	if screen == owner_screen and phase == "choosing":
+		_show_card()
 
 func _granary_formation_preview() -> bool:
 	return not campaign_live and route.market_build_choices_enabled and route.active.get("id", "") == "act2_sealed_granary"

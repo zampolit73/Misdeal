@@ -51,6 +51,9 @@ static func apply(scene: Control, progress_override := "", condition_override :=
 		counter.add_theme_color_override("font_color", PARCHMENT)
 		counter.add_theme_font_size_override("font_size", 12)
 	var lore_hint := scene.get_node("CardInspectHint") as Label
+	if OS.get_environment("MISDEAL_CARDS51") != "0":
+		# The table shadow sits at z=1 and can reach the reading prompt.
+		lore_hint.z_index = 3
 	lore_hint.add_theme_color_override("font_color", Color(0.82, 0.72, 0.61, 0.96))
 
 	# The approved V1 plate owns only the modal presentation.

@@ -11,6 +11,16 @@ const RIGHT_CARD_POSITION := Vector2(659.0, 329.0)
 const SINGLE_CARD_POSITION := Vector2(504.0, 329.0)
 const LEFT_CARD_ROTATION := -0.010
 const RIGHT_CARD_ROTATION := 0.010
+const PAIR_GAP := 41.0
+
+# Both acts use the same table center. A lone offer stays in its original slot.
+static func offer_origin(slot: Vector2, width: float) -> Vector2:
+	var origin := slot + Vector2((CARD_SIZE.x - width) * 0.5, 0)
+	if OS.get_environment("MISDEAL_CARDS51") != "0" and slot != SINGLE_CARD_POSITION:
+		var center := SINGLE_CARD_POSITION.x + CARD_SIZE.x * 0.5
+		origin.x = center + PAIR_GAP * 0.5 if slot.x > SINGLE_CARD_POSITION.x else center - PAIR_GAP * 0.5 - width
+	return origin
+
 const BRONZE := Color("#a66b3d")
 
 # Presentation-only short copy for the printed Act I face. Canonical card
@@ -215,3 +225,33 @@ static func _strip(host: Control, strip_name: String, at: Vector2, dimensions: V
 static func _set_rect(target: Control, at: Vector2, dimensions: Vector2) -> void:
 	target.position = at
 	target.size = dimensions
+
+# Orthographic half-turn, with a nonzero spine at the edge-on pose.
+static func _printed_turn(button: Button, phase: float, size_factor: float, revealing: bool) -> void:
+	var angle := PI * phase
+	DS3_CARD.show_deal_back(button, (phase < 0.5) == revealing)
+	button.scale = Vector2(maxf(absf(cos(angle)), 0.022), 1.0) * size_factor
+
+static func _printed_deal_step(t: float, button: Button, rest: Vector2, from_angle: float, to_angle: float) -> void:
+	var progress := 1.0 - pow(1.0 - t, 2.4)
+	var source := Vector2(165, 485) - button.size * 0.5
+	button.position = source.lerp(rest, progress) - Vector2(0, 42 * sin(PI * t))
+	button.rotation = lerpf(from_angle, to_angle, progress)
+	_printed_turn(button, smoothstep(0.25, 0.92, t), lerpf(0.69, 1.0, progress), true)
+
+static func _printed_discard_step(t: float, button: Button, start: Vector2, from_angle: float) -> void:
+	var target := Vector2(1130, 479) - button.size * 0.5
+	var progress := smoothstep(0.0, 1.0, t)
+	button.position = start.lerp(target, progress) - Vector2(0, 37 * sin(PI * t))
+	button.rotation = lerpf(from_angle, 0.13, progress)
+	_printed_turn(button, smoothstep(0.03, 0.83, t), lerpf(1.0, 0.68, progress), false)
+
+static func animate_choice(button: Button, tween: Tween, selected: bool) -> void:
+	if selected:
+		var center := offer_origin(SINGLE_CARD_POSITION, button.size.x)
+		tween.tween_property(button, "position", center - Vector2(0, 17), 0.29).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		tween.tween_property(button, "rotation", 0.0, 0.22)
+		tween.tween_property(button, "scale", Vector2.ONE * 1.08, 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	else:
+		tween.tween_method(_printed_discard_step.bind(button, button.position, button.rotation), 0.0, 1.0, 0.30)
+		tween.tween_property(button, "modulate:a", 0.0, 0.06).set_delay(0.24)

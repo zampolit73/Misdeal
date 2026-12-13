@@ -82,7 +82,7 @@ func _verify() -> void:
 		if not card.has_node("DS3CardFrame") or not card.has_node("DS3Roman") or card.get_node("Art").texture == null:
 			_fail("approved painted encounter card art/paratext missing")
 			return
-		if not card.size.is_equal_approx(Vector2(211, 338)):
+		if not card.size.is_equal_approx(Vector2(211 if OS.get_environment("MISDEAL_CARDS51") == "0" else 185, 338)):
 			_fail("approved B card size changed")
 			return
 		if not card.has_signal("inspect_requested") or card.pressed.get_connections().is_empty():
@@ -127,7 +127,7 @@ func _verify() -> void:
 	var stock := physical_card.get_node("DS3CardFrame/PaperStock") as Panel
 	var stock_style := stock.get_theme_stylebox("panel") as StyleBoxFlat
 	var rest_shadow := stock_style.shadow_size
-	var shadow_factor := 211.0 / 272.0
+	var shadow_factor := physical_card.size.x / 272.0
 	var cut := physical_card.get_node("DS3CardFrame/PaperCut/EndGrain") as TextureRect
 	var rest_cut := cut.position
 	var lift = physical_card.get_node("TableCardLift")
