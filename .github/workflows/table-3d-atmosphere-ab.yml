@@ -33,13 +33,14 @@ jobs:
         run: |
           set -euo pipefail
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
-          export MISDEAL_TABLE3D_ART=wizard
-          export MISDEAL_TABLE3D_ATMOSPHERE="$ATMOSPHERE_MODE"
+          unset MISDEAL_TABLE3D_ART MISDEAL_TABLE3D_ATMOSPHERE
+          scene=res://scenes/qa/table_3d_prototype.tscn
+          if [[ "$ATMOSPHERE_MODE" == 1 ]]; then scene=res://scenes/qa/table_3d_atmosphere_preview.tscn; fi
           for size in 1280x720 960x540; do
             dir="$PWD/evidence/$size"
             mkdir -p "$dir"
             export MISDEAL_TABLE3D_CAPTURE="$dir"
-            LIBGL_ALWAYS_SOFTWARE=1 timeout 120s xvfb-run -a "$godot" --path . --audio-driver Dummy --resolution "$size" res://scenes/qa/table_3d_prototype.tscn 2>&1 | tee "$dir/native.log"
+            LIBGL_ALWAYS_SOFTWARE=1 timeout 120s xvfb-run -a "$godot" --path . --audio-driver Dummy --resolution "$size" "$scene" 2>&1 | tee "$dir/native.log"
             grep -Fq 'TABLE_3D_NATIVE_CAPTURE_PASS' "$dir/native.log"
             grep -Fq 'TABLE_3D_INTERACTION_PASS' "$dir/native.log"
             grep -Fq 'TABLE_3D_CARD_FRAMING_PASS' "$dir/native.log"
@@ -47,7 +48,13 @@ jobs:
             grep -Fq 'TABLE_3D_ART_WIZARD_PASS' "$dir/native.log"
             grep -Fq 'TABLE_3D_FACE_CACHE_PASS 2' "$dir/native.log"
             ! grep -Fq 'TABLE_3D_ART_TABLE_PASS' "$dir/native.log"
-            if [[ "$ATMOSPHERE_MODE" == 1 ]]; then grep -Fq 'TABLE_3D_ATMOSPHERE_PASS' "$dir/native.log"; else ! grep -Fq 'TABLE_3D_ATMOSPHERE_PASS' "$dir/native.log"; fi
+            if [[ "$ATMOSPHERE_MODE" == 1 ]]; then
+              grep -Fq 'TABLE_3D_PROFILE wizard atmosphere=true' "$dir/native.log"
+              grep -Fq 'TABLE_3D_ATMOSPHERE_PASS' "$dir/native.log"
+            else
+              grep -Fq 'TABLE_3D_PROFILE wizard atmosphere=false' "$dir/native.log"
+              ! grep -Fq 'TABLE_3D_ATMOSPHERE_PASS' "$dir/native.log"
+            fi
             for frame in front angle inspect; do test -s "$dir/table_3d_${frame}.png"; done
           done
           printf '%s\n' "$GITHUB_SHA" > evidence/revision.txt
