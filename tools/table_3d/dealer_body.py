@@ -202,7 +202,7 @@ def surface(name, points, n, mats, stripe, weights, portrait=False):
         for k,l in enumerate(f.loop_indices):
             v=points[mesh.loops[l].vertex_index]
             if portrait:
-                uv.data[l].uv=(.5+v.x/.755,1-(2.20-v.z)/1.26)
+                uv.data[l].uv=(.5+v.x/.755,1-(2.20-v.z)/(1.26+.08*min(1,max(0,(1.65-v.z)/.60))))
             else:
                 uv.data[l].uv=((j+int(k in (1,2)))/n,(i+int(k>=2))/(len(points)//n-1))
     def skinning(v):
@@ -221,7 +221,7 @@ profile=[
     (1.781,.271,.48,.22),(1.749,.278,.49,.21),(1.69,.289,.52,.226),
     (1.60,.28,.565,.204),(1.51,.265,.621,.178),(1.405,.236,.671,.142),
     (1.284,.204,.709,.126),(1.167,.169,.752,.094),(1.065,.122,.78,.061),
-    (.997,.075,.802,.033),(.967,.006,.814,.003)]
+    (.963,.060,.802,.033),(.900,.003,.814,.003)]
 points=[]
 n=96
 for y,w,c,d in profile:
@@ -239,11 +239,15 @@ for y,w,c,d in profile:
         hair=min(1,max(0,(1.82-y)*6))
         z+=max(0,cos(a))**2*height+hair*w*.088*sin(15*a+5*y+sin(a*4))
         x+=hair*.015*sin(11*y)
-        points.append(xyz((x,y,z)))
+        # Vary the hem of the beard without detaching separate strands.
+        fall=hair*min(1,w/.085)*min(1,max(0,(1.5-y)/.38))
+        delta=.044*fall*(sin(a*9+.65)+.42*cos(a*19))
+        points.append(xyz((x+fall*.008*sin(a*13),y+delta,z)))
 surface('Visage',points,n,[skin],lambda i,j:0,[1]*len(points),True)
 
 hood=material('Midnight',(.011,.009,.017))
-lining=material('Shadow',(.002,.001,.003))
+lining=material('Shadow',(.001,.0004,.0007))
+binding=material('Oxblood',(.038,.004,.006))
 # z, width, axis, upper radius, lower drop
 rings=[(-.57,.02,2.1,.03,.03),(-.47,.395,2.11,.54,.65),
        (-.21,.55,2.10,.64,.76),(.08,.594,2.04,.65,.90),
@@ -266,7 +270,7 @@ for i,(z,w,y,top,low) in enumerate(rings):
         forward=z+.095*max(0,t)**4*min(1,i/7)-.23*fall**3
         points.append(xyz((x,h+abs(t)*ripple*.42,forward)))
         weights.append(min(1,max(0,(h-1.21)/.63)))
-surface('Cowl',points,n,[hood,wine,lining],lambda i,j:1 if i in (7,8) else 2 if i>=9 else 0,weights)
+surface('Cowl',points,n,[hood,binding,lining],lambda i,j:1 if i in (7,8) else 2 if i>=9 else 0,weights)
 
 # Bias-cut shoulder cape set into the hood, with alternating deep folds.
 points,weights=[],[]
@@ -281,6 +285,6 @@ for row in range(13):
         z=cos(a)*(.345+.19*t)+.187*front**4+fold*.7
         points.append(xyz((x,h,z)))
         weights.append(.58*(1-t)**2)
-surface('Mantlet',points,n,[velvet,wine],lambda i,j:int(i==10),weights)
+surface('Mantlet',points,n,[velvet,binding],lambda i,j:int(i==10),weights)
 
 bpy.ops.export_scene.gltf(filepath=sys.argv[-1],export_format='GLB',export_skins=True,export_animations=False)

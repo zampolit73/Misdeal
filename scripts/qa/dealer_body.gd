@@ -35,6 +35,17 @@ func mount() -> bool:
 			return false
 		if mesh.name in [&"Visage", &"Mantlet", &"Cowl"]:
 			mesh.hide()
+			# The hood lining is occluded from the hall. Prevent the blue
+			# environment reflection from outlining the cheeks.
+			if mesh.name == &"Cowl":
+				for i: int in range(mesh.mesh.get_surface_count()):
+					var mat := mesh.mesh.surface_get_material(i)
+					if mat != null and mat.resource_name == "Shadow":
+						var lining := StandardMaterial3D.new()
+						lining.cull_mode = BaseMaterial3D.CULL_DISABLED
+						lining.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+						lining.albedo_color = Color("09050a")
+						mesh.set_surface_override_material(i, lining)
 	return meshes.size() == 10
 
 func reveal_head(ink: Material) -> void:
