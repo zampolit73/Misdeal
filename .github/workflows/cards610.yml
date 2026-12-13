@@ -1,0 +1,66 @@
+name: Cards 6.10 event text
+on:
+  push:
+    branches: [qa/cards610-vellum]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - run: |
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+          engine=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          "$engine" --headless --import
+          for mode in after before; do
+            if [ "$mode" = before ]; then git restore --source=0c5ad091b70198b8b46f492cc4dd4e1c6a80ca1d scripts/ui; fi
+            for w in 1280 960; do
+              xvfb-run -a -s '-screen 0 1400x820x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$engine" --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/visual_polish_matrix.gd -- "/tmp/review/$mode/$w" "$mode-$w" event_banner_seamstress,event_blood_ledger_poor,event_lost_purse,event_unsent_letters,well_alternative,event_resolved,act2_event_lift,table_two
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: decision-comparison
+          path: /tmp/review
+
+
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          $name = 'Godot_v4.7.2-stable_win64'
+          Invoke-WebRequest "https://github.com/godotengine/godot/releases/download/4.7.2-stable/$name.exe.zip" -OutFile "$env:RUNNER_TEMP/g.zip"
+          Expand-Archive "$env:RUNNER_TEMP/g.zip" "$env:RUNNER_TEMP/g"
+          $exe = "$env:RUNNER_TEMP/g/${name}_console.exe"
+          & $exe --headless --import
+          if ($LASTEXITCODE) { exit 1 }
+          foreach ($w in 1280,960) {
+            $out = "$env:RUNNER_TEMP/review/$w".Replace('\','/')
+            & $exe --windowed --resolution 1280x720 --rendering-method gl_compatibility --rendering-driver opengl3_angle --audio-driver Dummy --script res://scripts/dev/visual_polish_matrix.gd -- $out "$env:GITHUB_SHA-$w" "event_banner_seamstress,event_lost_purse,event_unsent_letters,event_blood_ledger_poor,event_resolved,act2_event_lift"
+            if ($LASTEXITCODE) { exit 1 }
+          }
+          & $exe --headless -s res://addons/gut/gut_cmdln.gd -gconfig= "-gtest=res://tests/unit/test_card_inspection_visual_v1.gd,res://tests/unit/test_event_choice_vnext.gd,res://tests/unit/test_unified_card_system_v1.gd" -gexit
+          if ($LASTEXITCODE) { exit 1 }
+          & $exe --headless -s scripts/dev/cards51_check.gd
+          if ($LASTEXITCODE) { exit 1 }
+          Write-Output "Road checks"
+          & $exe --headless -s scripts/dev/act2_event_choice_cards_smoke.gd
+          if ($LASTEXITCODE) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-review
+          path: ${{ runner.temp }}/review
+
+

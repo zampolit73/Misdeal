@@ -129,16 +129,43 @@ static func action_ink(plate: TextureRect, muted: bool, active: bool) -> void:
 			UNIFIED.place(sprig, Rect2(center.x + (gap if right else -gap - span), center.y - 8, span, 16))
 
 
+# Keep the existing row and illustration bounds. Fit the final live text
+# after the common row expansion so a larger point never shrinks the art.
+static func _print_label(label: Label, face: Font, preferred: int) -> void:
+	label.add_theme_font_override("font", face)
+	for point in range(preferred, 11, -1):
+		label.add_theme_font_size_override("font_size", point)
+		if label.text.is_empty():
+			break
+		if label.autowrap_mode == TextServer.AUTOWRAP_OFF and face.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, point).x > label.size.x:
+			continue
+		var lines := label.get_line_count()
+		if lines * (label.get_line_height() + 1) <= label.size.y and label.get_visible_line_count() == lines:
+			break
+
+
 static func ink_copy(button: Button) -> void:
 	var category := button.get_node("ActionType") as Label
 	category.add_theme_color_override("font_color", paper_ink(category.get_theme_color("font_color")))
 	var copy := button.get_node("Copy") as Control
+	_print_label(category, EVENT_STORY, 17)
 	_space_heading(category)
 	var first_rule := true
 	for child in copy.get_children():
 		if child is Label:
 			if child.name in ["CostHeader", "EffectHeader", "RewardHeader"]:
+				_print_label(child, EVENT_TITLE, 14)
 				_space_heading(child)
+			elif child.name == "Action":
+				_print_label(child, EVENT_TITLE, 21)
+			elif child.name == "Outcome":
+				_print_label(child, EVENT_STORY, 18)
+			elif child.name == "Availability":
+				_print_label(child, EVENT_VOICE, 16)
+			elif child.name == "Cost" and child.text == "Без платы":
+				_print_label(child, EVENT_STORY, 16)
+			elif child.name in ["Cost", "Reward"] or String(child.name).begins_with("Effect"):
+				_print_label(child, EVENT_TITLE, 18)
 			child.add_theme_color_override("font_color", paper_ink(child.get_theme_color("font_color")))
 		elif child is ColorRect:
 			if first_rule:
@@ -149,6 +176,7 @@ static func ink_copy(button: Button) -> void:
 	var action := copy.get_node("UnifiedAction") as TextureRect
 	action.self_modulate = Color("#795737")
 	var caption := action.get_node("Caption") as Label
+	_print_label(caption, EVENT_TITLE, 17)
 	_space_heading(caption)
 	caption.add_theme_color_override("font_color", PAPER_MUTED if button.disabled else PAPER_INK)
 	action_ink(action, button.disabled, false)
