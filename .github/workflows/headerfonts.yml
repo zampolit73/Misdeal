@@ -1,0 +1,21 @@
+name: Verify event fonts
+on:
+  push:
+    branches: [qa/cards69-fonts]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir -p /tmp/typography
+          curl --fail --location --retry 3 'https://github.com/liberationfonts/liberation-fonts/files/7261482/liberation-fonts-ttf-2.1.5.tar.gz' -o /tmp/typography/fonts.tar.gz
+          echo '7191c669bf38899f73a2094ed00f7b800553364f90e2637010a69c0e268f25d0  /tmp/typography/fonts.tar.gz' | sha256sum -c -
+          tar -xzf /tmp/typography/fonts.tar.gz -C /tmp/typography
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-serif
+          path: |
+            /tmp/typography/liberation-fonts-ttf-2.1.5/LiberationSerif-*.ttf
+            /tmp/typography/liberation-fonts-ttf-2.1.5/LICENSE
