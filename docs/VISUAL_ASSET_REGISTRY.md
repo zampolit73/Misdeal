@@ -1,4 +1,5 @@
 ## Main Menu V4.1 — dedicated menu cards (QA only)
+**Cards 5.7 QA** — [standalone purse and well, provenance and checks](/docs/qa/CARDS_51.md), 52d8f161. Screenshot removed, original default art preserved.
 **Cards 5.1 QA only** — [two offers and native comparison](/docs/qa/CARDS_51.md), 58bddc8. Default Cards 4.9 retained. Next correct lifted title clearance and stock proportions before rollout.
 
 Four new registered 348×292 lossless WebP textures, actual 174×146 window, separate live title and original bronze physical card. [Master and crop provenance](../assets/source_archive/main_menu_v41/README.md). Exact binary transfer verified; native and owner review pending.

@@ -1,4 +1,5 @@
 # Misdeal — project state
+**Cards 5.7 QA** — [standalone purse and well, provenance and checks](/docs/qa/CARDS_51.md), 52d8f161. Screenshot removed, original default art preserved.
 **Cards 5.6 QA** — [margin wear and export checks](/docs/qa/CARDS_51.md), d50e19ce. Source screenshot excluded from demo packs. Baseline GUT scene error open.
 **Cards 5.5 QA** — [pair spacing and stable folds](/docs/qa/CARDS_51.md), 5d81b4d5. Next vary stains and resolve source dependency.
 **Cards 5.4 QA** — [185×338 offer study](/docs/qa/CARDS_51.md), d16bffe2. Next tune pair gap and long-title density. Default unchanged.
