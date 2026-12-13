@@ -38,9 +38,11 @@ static func _paper_sample(ref: Image, x: int, y: int) -> Color:
 	var v := posmod(y + int(x / 7), 168)
 	return ref.get_pixel(168 + mini(u, 167 - u), 296 + mini(v, 167 - v))
 
-static func rank_face(type_label: String, engraved_rule := true) -> Texture2D:
+static func rank_face(type_label: String, engraved_rule := true, decision := false) -> Texture2D:
 	var key := type_label if type_label in ["ЭЛИТА", "БОСС"] else "ordinary"
 	var cache_key := key if engraved_rule else key + "_unruled"
+	if decision:
+		cache_key = "decision_v64"
 	if _faces.has(cache_key):
 		return _faces[cache_key] as Texture2D
 	var dark := (STOCK.textures()["face"] as Texture2D).get_image()
@@ -71,6 +73,22 @@ static func rank_face(type_label: String, engraved_rule := true) -> Texture2D:
 			var cloud := stains.get_noise_2d(x, y)
 			var fiber := fibers.get_noise_2d(x, y * 0.70)
 			var fleck := marks.get_noise_2d(x, y)
+			if decision:
+				# Pale vellum, dry ink and a narrow rubbed lip. Retain the
+				# actual cut alpha and leave the copy area free of dark blooms.
+				var rim := absf(edge)
+				var margin := 1.0 - smoothstep(3.0, 42.0 + cloud * 24.0, rim)
+				var tooth := fibers.get_noise_2d(x * 1.4, y * 5.1)
+				var value := cloud * 0.042 + fiber * 0.020 + tooth * 0.046
+				var vellum := Color("#dfbf8c").lerp(Color("#885020"), margin * (0.46 + fleck * 0.36))
+				vellum = vellum.lerp(Color("#774421"), smoothstep(0.31, 0.63, fleck + cloud * 0.35) * (0.055 + margin * 0.34))
+				var rule := 1.0 - smoothstep(0.42, 1.35, absf(rim - 10.0 + fiber * 0.55))
+				var lip := 1.0 - smoothstep(0.6, 2.3, absf(rim - 4.0 + cloud))
+				vellum = vellum.lerp(Color("#432614"), rule * (0.78 + fiber * 0.21))
+				vellum = vellum.lerp(Color("#ffe0a0"), lip * (0.6 + fleck * 0.3))
+				vellum = vellum.lerp(Color("#452316"), (1.0 - smoothstep(0.0, 2.5, rim)) * 0.9)
+				image.set_pixel(x, y, Color(vellum.r + value, vellum.g + value, vellum.b + value * 0.88, source.a))
+				continue
 			var grain := clampf((source.r - 0.16) * 1.15, -0.07, 0.05) + cloud * 0.15 + fiber * 0.047
 			var wear := 1.0 - smoothstep(2.0, 26.0 + cloud * 15.0, absf(edge))
 			var paper := paper_base.lerp(Color("#664126"), wear * (0.50 + 0.25 * cloud))
