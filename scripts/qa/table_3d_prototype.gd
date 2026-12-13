@@ -14,6 +14,15 @@ const CARD_ANGLE: float = -0.80
 const WIZARD_SCALE := Vector3(1.52, 1.32, 1.0)
 const LOGO: Texture2D = preload("res://assets/pixel/table/misdeal_logo.png")
 
+# Optional independently authored GLB/tscn. The fallback remains the V0.5
+# technical blockout until a visually approved, rights-cleared asset exists.
+@export var wizard_model: PackedScene
+@export var wizard_model_offset := Vector3.ZERO
+@export var wizard_model_scale := Vector3.ONE
+@export var wizard_model_rotation_degrees := Vector3.ZERO
+@export var wizard_animation_player_path: NodePath
+@export var wizard_idle_animation: StringName = &""
+var using_authored_wizard: bool = false
 var surface_shader: Shader
 var face_viewports: Array[SubViewport] = []
 var camera: Camera3D
@@ -252,6 +261,8 @@ func _build_wizard() -> void:
 	wizard.name = "Wizard"
 	add_child(wizard)
 	wizard.position = Vector3(0, 1.02, -2.91)
+	if _mount_authored_wizard():
+		return
 	wizard.scale = WIZARD_SCALE
 	var skin := _surface(Color("4b362e"), 0.0, 0.83, 3)
 	var shadow := _mat(Color("140c12"))
@@ -532,7 +543,8 @@ func _process(delta: float) -> void:
 		var target := card_origins[i] + Vector3(0, 0.34 if raised else 0.0, 0)
 		card.position = card.position.lerp(target, blend)
 		card.rotation.x = lerpf(card.rotation.x, -0.65 if raised else CARD_ANGLE, blend)
-	wizard.scale.y = WIZARD_SCALE.y * (1.0 + sin(clock * 1.35) * 0.008)
+	if not using_authored_wizard:
+		wizard.scale.y = WIZARD_SCALE.y * (1.0 + sin(clock * 1.35) * 0.008)
 	for i: int in range(flames.size()):
 		flames[i].scale.y = 0.30 * (1.0 + sin(clock * 8.0 + i * 2.7) * 0.11)
 		flames[i].rotation.z = sin(clock * 4.0 + i) * 0.12
@@ -818,4 +830,36 @@ func _check_offer_framing() -> bool:
 	orbit = saved_orbit
 	_update_camera()
 	print("TABLE_3D_CARD_FRAMING_PASS")
+	return true
+
+func _mount_authored_wizard() -> bool:
+	if wizard_model == null:
+		return false
+	var instance := wizard_model.instantiate()
+	if not instance is Node3D:
+		instance.free()
+		push_warning("Table 3D: wizard asset requires a Node3D root; using blockout")
+		return false
+	var model := instance as Node3D
+	if not model is MeshInstance3D and model.find_children("*", "MeshInstance3D", true, false).is_empty():
+		model.free()
+		push_warning("Table 3D: wizard asset has no mesh; using blockout")
+		return false
+	wizard.add_child(model)
+	model.position = wizard_model_offset
+	model.scale = wizard_model_scale
+	model.rotation_degrees = wizard_model_rotation_degrees
+	using_authored_wizard = true
+	if not wizard_idle_animation.is_empty():
+		var player: AnimationPlayer
+		if not wizard_animation_player_path.is_empty():
+			player = model.get_node_or_null(wizard_animation_player_path) as AnimationPlayer
+		else:
+			var players := model.find_children("*", "AnimationPlayer", true, false)
+			if players.size() == 1:
+				player = players[0] as AnimationPlayer
+		if player != null and player.has_animation(wizard_idle_animation):
+			player.play(wizard_idle_animation)
+		else:
+			push_warning("Table 3D: explicit idle clip/player missing; imported model remains static")
 	return true
