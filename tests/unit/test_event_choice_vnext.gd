@@ -76,6 +76,7 @@ func test_every_production_event_has_readable_cards_for_solo_and_trio() -> void:
 				var outcome := card.get_node("Copy/Outcome") as Label
 				var availability := card.get_node("Copy/Availability") as Label
 				var action := card.get_node("Copy/UnifiedAction") as TextureRect
+				_check_action_ink(action, not card.disabled)
 				assert_lte(outcome.get_rect().end.y, action.position.y, definition.card_id)
 				if not availability.text.is_empty():
 					assert_lte(outcome.get_rect().end.y, availability.position.y, definition.card_id)
@@ -93,6 +94,19 @@ func test_every_production_event_has_readable_cards_for_solo_and_trio() -> void:
 			event.queue_free()
 			await get_tree().process_frame
 	assert_eq(total, 24, "Inventory of production event screens")
+
+
+func _check_action_ink(plate: TextureRect, enabled: bool) -> void:
+	var caption := plate.get_node("Caption") as Label
+	var half := caption.get_theme_font("font").get_string_size(caption.text, HORIZONTAL_ALIGNMENT_CENTER, -1, caption.get_theme_font_size("font_size")).x / 2.0
+	var left := plate.get_node("SprigLeft") as TextureRect
+	var right := plate.get_node("SprigRight") as TextureRect
+	for side in [left, right]:
+		assert_eq(side.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+		assert_eq(side.visible, enabled)
+	if enabled:
+		assert_lte(left.get_rect().end.x, plate.size.x / 2.0 - half - 8.0)
+		assert_gte(right.position.x, plate.size.x / 2.0 + half + 8.0)
 
 
 func test_well_coin_restriction_focus_hover_and_single_recruitment() -> void:
@@ -122,6 +136,8 @@ func test_well_coin_restriction_focus_hover_and_single_recruitment() -> void:
 	assert_eq(RunState.gold, 0)
 	assert_true(RunState.is_role_in_party("mage"))
 	assert_eq(_text(coin, "Availability"), "ВЫБРАНО")
+	_check_action_ink(coin.get_node("Copy/UnifiedAction"), true)
+	_check_action_ink(event.get_node("Choices/Leave/Copy/UnifiedAction"), false)
 	assert_string_contains(event.get_node("Result").text, "Теперь он идёт с вами")
 
 

@@ -1,4 +1,5 @@
 # Misdeal — active roadmap
+**Cards 6.6** — [Printed event action states](qa/CARDS_64.md) complete on Linux. Next check Windows typography. Illustrations unchanged.
 **Cards 6.5** — [Decision typography and paper edges](qa/CARDS_64.md) verified on Linux. Keep artwork unchanged. Next check Windows font fallback.
 **Cards 6.4** — [Decision parchment](qa/CARDS_64.md) integrated for both acts. Other surfaces and illustrations unchanged.
 **Cards 6.3** — [Hold and Fate keyboard return](qa/CARDS_62.md). Both sides verified, original illustrations retained.

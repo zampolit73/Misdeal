@@ -5,3 +5,7 @@
 ## Cards 6.5 — 2026-12-13
 Event decisions only. Directional edge highlights, muted warm field, tapered title engraving, secondary rule and width-checked tracking on small headings. Original illustrations, gameplay and copy intact.
 [Linux comparison](https://github.com/zampolit73/Misdeal/actions/runs/49099274717) against afe1c6c5. Inspected Banner Seamstress at 1280 and 960, Blood Ledger and Lost Purse at 960. Table pair pixel-identical at both widths. Local Godot 4.7.2 GUT 27 unified and 12 event tests passed including heading and input checks. Road 1985/1985. Exit resource warnings remain. Windows visual check pending. Keep illustrations frozen.
+
+## Cards 6.6 — event actions, 2026-12-13
+Printed event decisions only. Paired ink sprigs track the live label width, shift to red on focus or selection and hide for unavailable or completed options. No changes to illustrations, hit areas or consequences.
+[Native Linux comparison](https://github.com/zampolit73/Misdeal/actions/runs/49114245764) against ef557a88, 1280 and 960. Inspected Banner Seamstress, Blood Ledger and resolved Moon Seal. Table pair unchanged at both sizes. GUT 39/39 (8043 assertions), Road event smoke 1985/1985. Hosted Windows footer check remains open. Keep illustration pause.

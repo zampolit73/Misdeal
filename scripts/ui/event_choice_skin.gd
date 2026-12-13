@@ -93,6 +93,42 @@ static func _title_divider(line: ColorRect) -> void:
 	line.color = Color.TRANSPARENT
 
 
+
+# A pair of small printer's ornaments follows the live caption, including
+# the wider end-of-event labels. The original plate still owns feedback.
+static var _sprig: Texture2D
+
+static func action_ink(plate: TextureRect, muted: bool, active: bool) -> void:
+	var caption := plate.get_node("Caption") as Label
+	if _sprig == null:
+		var image := Image.new()
+		var svg := '<svg xmlns="http://www.w3.org/2000/svg" width="152" height="40" viewBox="0 0 76 20"><g fill="#fff"><path d="M1 12Q17 5 34 10T63 10Q49 16 33 12T1 12M13 9Q20 7 27 9Q22 2 13 3Q16 5 18 7ZM27 10Q34 8 43 12Q39 6 29 4L33 8ZM46 12Q50 5 60 4Q56 10 46 12M17 9Q12 16 4 16Q8 11 17 9M39 12Q32 20 22 16Q26 16 30 12ZM62 10L68 8L70 4L72 8L76 10L72 12L70 16L68 12Z"/></g></svg>'
+		if image.load_svg_from_string(svg) != OK:
+			return
+		_sprig = ImageTexture.create_from_image(image)
+	var font := caption.get_theme_font("font")
+	var width := font.get_string_size(caption.text, HORIZONTAL_ALIGNMENT_CENTER, -1, caption.get_theme_font_size("font_size")).x
+	var gap := ceilf(width * 0.5) + 9.0
+	var center := plate.size * 0.5
+	var span := minf(65.0, center.x - gap - 15.0)
+	for right in [false, true]:
+		var key := "SprigRight" if right else "SprigLeft"
+		var sprig := plate.get_node_or_null(key) as TextureRect
+		if sprig == null:
+			sprig = TextureRect.new()
+			sprig.name = key
+			sprig.texture = _sprig
+			sprig.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			sprig.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			sprig.flip_h = right
+			sprig.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			plate.add_child(sprig)
+		sprig.visible = not muted and span >= 29.0
+		if sprig.visible:
+			sprig.self_modulate = Color("#732813") if active else Color("#543315")
+			UNIFIED.place(sprig, Rect2(center.x + (gap if right else -gap - span), center.y - 8, span, 16))
+
+
 static func ink_copy(button: Button) -> void:
 	var category := button.get_node("ActionType") as Label
 	category.add_theme_color_override("font_color", paper_ink(category.get_theme_color("font_color")))
@@ -113,7 +149,9 @@ static func ink_copy(button: Button) -> void:
 	var action := copy.get_node("UnifiedAction") as TextureRect
 	action.self_modulate = Color("#795737")
 	var caption := action.get_node("Caption") as Label
+	_space_heading(caption)
 	caption.add_theme_color_override("font_color", PAPER_MUTED if button.disabled else PAPER_INK)
+	action_ink(action, button.disabled, false)
 
 static func shade(button: Button, brightness: float) -> void:
 	var frame := button.get_node("DecisionFrame") as TextureRect

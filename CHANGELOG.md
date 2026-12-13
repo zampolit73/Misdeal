@@ -1,4 +1,5 @@
 # Misdeal — changelog
+**Cards 6.6** — Engraved event actions highlight focus and mark the selected choice.
 **Cards 6.5** — Event titles now have engraved dividers, spaced section labels and directional paper edges.
 **Cards 6.4** — Quieter parchment behind event text, finer ink borders and separate folds on adjacent choices.
 **Cards 6.3** — Closing Fate restores the initiating card or Hold control. Up and Down link each offer to its Hold button. After holding, focus moves to the other offer.
