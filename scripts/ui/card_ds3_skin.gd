@@ -210,6 +210,10 @@ static func apply_table(button: Button, legacy_gallery: bool = false, printed_fa
 # Keep the larger V3 type when it fits; long localized titles still get two lines.
 static func fit_table_copy(label: Label, preferred: int, minimum: int, max_lines: int, legacy_gallery: bool = false) -> void:
     # Table buttons are reused between deals. Restore normal tracking first.
+    if label.has_meta("offer_text_width"):
+        label.size.x = label.get_meta("offer_text_width")
+        label.scale.x = 1.0
+        label.remove_meta("offer_text_width")
     if label.has_meta("offer_regular"):
         label.add_theme_font_override("font", label.get_meta("offer_regular"))
         label.remove_meta("offer_regular")
@@ -235,14 +239,13 @@ static func fit_table_copy(label: Label, preferred: int, minimum: int, max_lines
         label.add_theme_font_override("font", compact)
         # Windows glyph metrics can still wrap the last word to a third line.
         # Keep the minimum point size and adjust only this title's width.
-        for ratio in [0.95, 0.90, 0.85]:
+        var width := label.size.x
+        for extra in [8.0, 16.0, 24.0, 32.0]:
             if label.get_line_count() <= max_lines and label.get_visible_line_count() == label.get_line_count():
                 break
-            var narrow := FontVariation.new()
-            narrow.base_font = font
-            narrow.spacing_glyph = -1
-            narrow.transform = Transform2D.IDENTITY.scaled(Vector2(ratio, 1.0))
-            label.add_theme_font_override("font", narrow)
+            label.set_meta("offer_text_width", width)
+            label.size.x = width + extra
+            label.scale.x = width / label.size.x
 
 static func update_table_type(button: Button, type_label: String) -> void:
     var mark := button.get_node_or_null("TarotTypeMark") as TextureRect

@@ -22,6 +22,7 @@ jobs:
           if ($LASTEXITCODE) { exit 1 }
           & $exe --headless -s scripts/dev/cards51_check.gd
           if ($LASTEXITCODE) { exit 1 }
+          Write-Output "Road checks"
           & $exe --headless -s scripts/dev/act2_southern_road_deck_smoke.gd
           if ($LASTEXITCODE) { exit 1 }
           foreach ($w in 1280,960) {
