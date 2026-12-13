@@ -177,3 +177,39 @@ static func plate_style(compact: bool = false) -> StyleBoxTexture:
 	box.set_content_margin_all(0)
 	box.modulate_color = Color("a79c94")
 	return box
+
+
+# Only a committed choice receives the ribbon. The caption stays live.
+static var _verdict: Texture2D
+
+static func mark_selected(plate: TextureRect) -> void:
+	if _verdict == null:
+		var image := Image.new()
+		var svg := """<svg xmlns="http://www.w3.org/2000/svg" width="520" height="72" viewBox="0 0 260 36">
+		<defs><linearGradient id="wine" x2="0" y2="1">
+		<stop stop-color="#481414"/><stop offset=".24" stop-color="#8d2d21"/>
+		<stop offset=".8" stop-color="#681912"/><stop offset="1" stop-color="#3a1011"/>
+		</linearGradient></defs>
+		<path fill="url(#wine)" stroke="#401913" stroke-width="1.4" d="M1 3L24 5L30 1H230L236 5L259 3L250 18L259 33L236 31L230 35H30L24 31L1 33L10 18Z"/>
+		<path fill="none" stroke="#d39a58" d="M7 6L25 8L31 4H229L235 8L253 6L246 18L253 30L235 28L229 32H31L25 28L7 30L14 18Z"/>
+		<path fill="#e6b874" d="M15 18L19 13L23 18L19 23ZM237 18L241 13L245 18L241 23Z"/>
+		</svg>"""
+		if image.load_svg_from_string(svg) != OK:
+			return
+		_verdict = ImageTexture.create_from_image(image)
+	plate.texture = _verdict
+	plate.self_modulate = Color.WHITE
+	var caption := plate.get_node("Caption") as Label
+	caption.add_theme_color_override("font_color", Color("#ffe8b2"))
+	if not plate.has_node("SprigLeft") or not plate.has_node("SprigRight"):
+		return
+	var left := plate.get_node("SprigLeft") as TextureRect
+	var trim := maxf(0.0, 0.11 * plate.size.x - left.position.x)
+	for side in ["SprigLeft", "SprigRight"]:
+		var ornament := plate.get_node(side) as TextureRect
+		ornament.self_modulate = Color("#edbf78")
+		# Reserve the notched ends without moving the inner points.
+		if ornament.visible and trim > 0:
+			ornament.size.x -= trim
+			if side == "SprigLeft":
+				ornament.position.x += trim

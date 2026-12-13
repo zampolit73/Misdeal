@@ -1,4 +1,5 @@
 # Misdeal — active roadmap
+**Cards 6.8** — [Confirmed event choice ribbon](qa/CARDS_64.md). Linux verified. Windows ribbon review pending. Artwork unchanged.
 **Cards 6.7** — [Event focus follows the prompt](qa/CARDS_64.md). Windows footer review and mixed keyboard/mouse tests passed. Illustrations unchanged.
 **Cards 6.6** — [Printed event action states](qa/CARDS_64.md) complete on Linux. Next check Windows typography. Illustrations unchanged.
 **Cards 6.5** — [Decision typography and paper edges](qa/CARDS_64.md) verified on Linux. Keep artwork unchanged. Next check Windows font fallback.

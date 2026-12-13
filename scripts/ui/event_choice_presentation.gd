@@ -128,6 +128,8 @@ func show_result(continue_button: Button = null, expanded_receipt := false) -> v
 		action.get_node("Caption").add_theme_color_override("font_color", (SKIN.PAPER_INK if button == _pending else SKIN.PAPER_MUTED) if printed_pilot else (UNIFIED.GOLD if button == _pending else UNIFIED.DISABLED))
 		if printed_pilot:
 			SKIN.action_ink(action, button != _pending, button == _pending)
+			if button == _pending:
+				SKIN.mark_selected(action)
 		_shade_card(button, 1.16 if button == _pending else 0.8)
 		button.focus_mode = Control.FOCUS_NONE
 	_result.show()

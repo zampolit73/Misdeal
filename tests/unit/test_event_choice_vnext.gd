@@ -136,7 +136,15 @@ func test_well_coin_restriction_focus_hover_and_single_recruitment() -> void:
 	assert_eq(RunState.gold, 0)
 	assert_true(RunState.is_role_in_party("mage"))
 	assert_eq(_text(coin, "Availability"), "ВЫБРАНО")
-	_check_action_ink(coin.get_node("Copy/UnifiedAction"), true)
+	var picked := coin.get_node("Copy/UnifiedAction") as TextureRect
+	var other := event.get_node("Choices/Leave/Copy/UnifiedAction") as TextureRect
+	assert_eq(picked.get_node("Caption").text, "ВЫБРАНО")
+	assert_eq(other.get_node("Caption").text, "ЗАВЕРШЕНО")
+	assert_eq(picked.texture.get_size(), Vector2(520, 72))
+	assert_ne(picked.texture, other.texture)
+	assert_eq(picked.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+	assert_almost_eq(picked.get_node("SprigLeft").size, picked.get_node("SprigRight").size, Vector2(0.001, 0.001))
+	_check_action_ink(picked, true)
 	_check_action_ink(event.get_node("Choices/Leave/Copy/UnifiedAction"), false)
 	assert_string_contains(event.get_node("Result").text, "Теперь он идёт с вами")
 

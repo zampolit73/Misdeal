@@ -1,4 +1,5 @@
 # Misdeal — changelog
+**Cards 6.8** — A burgundy ribbon marks the confirmed choice in printed event results.
 **Cards 6.7** — Fixed Enter targeting the wrong choice after switching between mouse and keyboard in events.
 **Cards 6.6** — Engraved event actions highlight focus and mark the selected choice.
 **Cards 6.5** — Event titles now have engraved dividers, spaced section labels and directional paper edges.
