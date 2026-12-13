@@ -36,8 +36,8 @@ void fragment(){
 	float thread=(field(p*vec2(117,73))-0.5)*grain_fade;
 	float facing=clamp(abs(dot(NORMAL,VIEW)),0.0,1.0);
 	float pile=pow(1.0-facing,3.0);
-	float tone=0.56+0.46*patchiness+0.38*nap+0.45*thread;
-	ALBEDO=dye.rgb*tone*(0.83+0.90*pile);
+	float tone=0.75+0.30*patchiness+0.22*nap+0.33*thread;
+	ALBEDO=dye.rgb*tone*(0.87+0.79*pile);
 	ROUGHNESS=clamp(0.93-0.10*nap-0.08*thread,0.74,1.0);
 	SPECULAR=0.19+0.12*pile;
 }
@@ -67,7 +67,7 @@ void fragment(){
 	edge.name = "CostumeEdge"
 	edge.light_cull_mask = COSTUME_LAYER
 	edge.light_color = Color("b2c5fa")
-	edge.light_energy = 2.1
+	edge.light_energy = 1.85
 	edge.omni_range = 5.2
 	edge.position = Vector3(2.75, 4.64, -2.74)
 	stage.add_child(edge)

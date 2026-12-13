@@ -67,7 +67,7 @@ jobs:
             export MISDEAL_TABLE3D_CAPTURE="$PWD/evidence/fabric/$size"
             mkdir -p "$MISDEAL_TABLE3D_CAPTURE"
             LIBGL_ALWAYS_SOFTWARE=1 timeout 120s xvfb-run -a "$godot" --path . --audio-driver Dummy --resolution "$size" res://scenes/qa/table_3d_fabric_preview.tscn 2>&1 | tee "$MISDEAL_TABLE3D_CAPTURE/native.log"
-            for tag in FABRIC HEAD BODY INTERACTION CARD_FRAMING NATIVE_CAPTURE; do
+            for tag in CONTACT FABRIC HEAD BODY INTERACTION CARD_FRAMING NATIVE_CAPTURE; do
               grep -Fq "TABLE_3D_${tag}_PASS" "$MISDEAL_TABLE3D_CAPTURE/native.log"
             done
             if grep -Eq 'ERROR:|SCRIPT ERROR|Parse Error|Shader compilation failed' "$MISDEAL_TABLE3D_CAPTURE/native.log"; then exit 1; fi

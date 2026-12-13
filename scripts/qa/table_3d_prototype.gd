@@ -109,7 +109,7 @@ func _ready() -> void:
 	if preview_fabric and body_study != null:
 		costume_surfaces = preload("res://scripts/qa/dealer_fabric.gd").apply(body_study.rig, self)
 		_update_contact()
-		if costume_surfaces == 10 and book_surfaces.size() == 2:
+		if costume_surfaces == 10 and book_surfaces.size() == 2 and (not capture_mode or _check_book_contact()):
 			print("TABLE_3D_FABRIC_PASS ", costume_surfaces)
 		else:
 			push_error("TABLE_3D_FABRIC_FAIL")
@@ -507,6 +507,26 @@ func _update_contact() -> void:
 		var contact := Vector3(center.x, center.z, weight)
 		for mat: ShaderMaterial in book_surfaces[i]:
 			mat.set_shader_parameter("palm", contact)
+
+func _check_book_contact() -> bool:
+	# Verify the values actually sent to the cover shaders, in both directions.
+	for pick: int in range(2):
+		for frame: int in range(9):
+			body_study.pose(0.0, pick, sin(PI * frame / 8.0))
+			_update_contact()
+			for i: int in range(2):
+				if book_surfaces[i].is_empty():
+					return false
+				for mat: ShaderMaterial in book_surfaces[i]:
+					var contact: Vector3 = mat.get_shader_parameter("palm")
+					if (i == pick or frame in [0, 8]) and contact.z < 0.99:
+						return false
+					if i != pick and frame == 4 and contact.z > 0.01:
+						return false
+	body_study.pose(0.0, -1, 0.0)
+	_update_contact()
+	print("TABLE_3D_CONTACT_PASS")
+	return true
 
 func _candle(pos: Vector3, height: float, with_light: bool) -> void:
 	_cylinder(self, 0.19, 0.26, 0.09, pos + Vector3.UP * 0.045, gold)
@@ -941,12 +961,10 @@ void fragment(){
 		float joint=smoothstep(0.015,0.050,min(edge.x,edge.y));
 		tone=mix(0.55,0.76+0.28*hash3(vec3(floor(cell),0.0))+0.16*broad,joint);
 	}
-	AO=1.0;
 	if(palm.z>0.0){
 		vec2 delta=(p.xz-palm.xy)/vec2(0.48,0.49);
-		float shade=(1.0-smoothstep(0.18,1.0,dot(delta,delta)))*palm.z;
-		tone*=1.0-0.70*shade;
-		AO=1.0-0.68*shade;
+		float shade=(1.0-smoothstep(0.04,1.0,dot(delta,delta)))*palm.z;
+		tone*=1.0-0.59*shade;
 	}
 	ALBEDO=base_color.rgb*tone;
 	ROUGHNESS=clamp(rough+(fine-0.5)*0.16,0.05,1.0);
