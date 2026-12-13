@@ -1,0 +1,55 @@
+name: Table 3D approved art materials A-B-C-D
+on:
+  push:
+    branches: [qa/table-3d-prototype]
+    paths:
+      - '.github/workflows/table-3d-art-materials-ab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [baseline, table, wizard, both]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          timeout 300s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --import --quit 2>&1 | tee evidence/import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+      - name: Native frames and interaction checks
+        shell: bash
+        env:
+          ART_MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          if [[ "$ART_MODE" != baseline ]]; then export MISDEAL_TABLE3D_ART="$ART_MODE"; fi
+          for size in 1280x720 960x540; do
+            dir="$PWD/evidence/$size"
+            mkdir -p "$dir"
+            export MISDEAL_TABLE3D_CAPTURE="$dir"
+            LIBGL_ALWAYS_SOFTWARE=1 timeout 120s xvfb-run -a "$godot" --path . --audio-driver Dummy --resolution "$size" res://scenes/qa/table_3d_prototype.tscn 2>&1 | tee "$dir/native.log"
+            grep -Fq 'TABLE_3D_NATIVE_CAPTURE_PASS' "$dir/native.log"
+            grep -Fq 'TABLE_3D_INTERACTION_PASS' "$dir/native.log"
+            grep -Fq 'TABLE_3D_CARD_FRAMING_PASS' "$dir/native.log"
+            ! grep -Eiq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|Shader compilation failed|TABLE_3D_ART_SOURCE_FAIL' "$dir/native.log"
+            if [[ "$ART_MODE" == table || "$ART_MODE" == both ]]; then grep -Fq 'TABLE_3D_ART_TABLE_PASS' "$dir/native.log"; else ! grep -Fq 'TABLE_3D_ART_TABLE_PASS' "$dir/native.log"; fi
+            if [[ "$ART_MODE" == wizard || "$ART_MODE" == both ]]; then grep -Fq 'TABLE_3D_ART_WIZARD_PASS' "$dir/native.log"; else ! grep -Fq 'TABLE_3D_ART_WIZARD_PASS' "$dir/native.log"; fi
+            for frame in front angle inspect; do test -s "$dir/table_3d_${frame}.png"; done
+          done
+          printf '%s\n' "$GITHUB_SHA" > evidence/revision.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: art-materials-${{ matrix.mode }}
+          path: evidence/
