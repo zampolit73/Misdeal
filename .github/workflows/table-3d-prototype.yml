@@ -37,6 +37,7 @@ jobs:
             LIBGL_ALWAYS_SOFTWARE=1 timeout 120s xvfb-run -a "$godot" --path . --audio-driver Dummy --resolution "$size" res://scenes/qa/table_3d_prototype.tscn 2>&1 | tee "evidence/$size/native.log"
             grep -Fq 'TABLE_3D_NATIVE_CAPTURE_PASS' "evidence/$size/native.log"
             grep -Fq 'TABLE_3D_INTERACTION_PASS' "evidence/$size/native.log"
+            grep -Fq 'TABLE_3D_FACE_CACHE_PASS 2' "evidence/$size/native.log"
             test -s "evidence/$size/table_3d_inspect.png"
             ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "evidence/$size/native.log"
             test -s "evidence/$size/table_3d_front.png"
