@@ -63,6 +63,9 @@ func _ready() -> void:
 	capture_mode = not OS.get_environment("MISDEAL_TABLE3D_CAPTURE").is_empty()
 	get_window().focus_exited.connect(_cancel_camera_drag)
 	art_mode = OS.get_environment("MISDEAL_TABLE3D_ART")
+	# V0.11: retain the original table; use the reviewed wizard material by default.
+	if art_mode.is_empty():
+		art_mode = "wizard"
 	if art_mode in ["table", "wizard", "both"]:
 		_load_approved_art()
 	stone = _surface(Color("25242b"), 0.0, 0.93, 0)
@@ -84,6 +87,11 @@ func _ready() -> void:
 	_build_cards()
 	_build_camera()
 	_build_overlay()
+	# UPDATE_ONCE is not reliably reflected in the exposed property on this
+	# renderer. Freeze explicitly after real draws, never before the controls
+	# have been rendered. A failed cache must not blank cards in interactive QA.
+	if DisplayServer.get_name() != "headless":
+		await _freeze_card_faces()
 	var capture_dir := OS.get_environment("MISDEAL_TABLE3D_CAPTURE")
 	if not capture_dir.is_empty():
 		_capture_preview(capture_dir)
@@ -421,9 +429,8 @@ func _face_texture(index: int) -> Texture2D:
 	_face_label(base, CARD_TITLES[index], Rect2(20, 417, 382, 78), 36, true)
 	_face_label(base, CARD_COPY[index], Rect2(25, 496, 372, 120), 30, true, true)
 	_face_image(base, PRINTED.seal(), Rect2(65, 621, 292, 42))
-	# The printed face is immutable for this offer. Render after all children
-	# are ready, then keep the resulting texture while the 3D card moves.
-	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+	# Allow the first two rendered frames before explicitly freezing.
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	return viewport.get_texture()
 
 func _face_image(parent: Control, texture: Texture2D, area: Rect2, cover: bool = false) -> void:
@@ -702,6 +709,9 @@ func _capture_preview(directory: String) -> void:
 	var inspect_frame := get_viewport().get_texture().get_image()
 	if inspect_frame.is_empty() or inspect_frame.save_png(directory.path_join("table_3d_inspect.png")) != OK:
 		push_error("TABLE_3D_INSPECT_CAPTURE_FAIL")
+		get_tree().quit(1)
+		return
+	if not _check_card_face_cache():
 		get_tree().quit(1)
 		return
 	print("TABLE_3D_NATIVE_CAPTURE_PASS")
@@ -1204,24 +1214,37 @@ void fragment(){
 	mat.set_shader_parameter("fallback_color", fallback_color)
 	return mat
 
+func _freeze_card_faces() -> void:
+	for i: int in range(2):
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+	for viewport in face_viewports:
+		var image := viewport.get_texture().get_image()
+		if not _valid_card_face(image):
+			push_warning("TABLE_3D_FACE_CACHE_FALLBACK: keep rendering invalid face")
+			continue
+		viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+
+func _valid_card_face(image: Image) -> bool:
+	if image == null or image.is_empty() or image.get_size() != Vector2i(422, 676):
+		return false
+	var min_luma := 1.0
+	var max_luma := 0.0
+	for y: int in range(24, 652, 16):
+		for x: int in range(16, 406, 16):
+			var luma := image.get_pixel(x, y).get_luminance()
+			min_luma = minf(min_luma, luma)
+			max_luma = maxf(max_luma, luma)
+	return max_luma - min_luma >= 0.15
+
 func _check_card_face_cache() -> bool:
 	for viewport in face_viewports:
 		if viewport.render_target_update_mode != SubViewport.UPDATE_DISABLED:
 			push_error("TABLE_3D_FACE_CACHE_FAIL: viewport still updating")
 			return false
 		var image := viewport.get_texture().get_image()
-		if image.is_empty() or image.get_size() != Vector2i(422, 676):
-			push_error("TABLE_3D_FACE_CACHE_FAIL: missing card pixels")
-			return false
-		var min_luma := 1.0
-		var max_luma := 0.0
-		for y: int in range(24, 652, 16):
-			for x: int in range(16, 406, 16):
-				var luma := image.get_pixel(x, y).get_luminance()
-				min_luma = minf(min_luma, luma)
-				max_luma = maxf(max_luma, luma)
-		if max_luma - min_luma < 0.15:
-			push_error("TABLE_3D_FACE_CACHE_FAIL: uniform face")
+		if not _valid_card_face(image):
+			push_error("TABLE_3D_FACE_CACHE_FAIL: missing or uniform face pixels")
 			return false
 	print("TABLE_3D_FACE_CACHE_PASS ", face_viewports.size())
 	return true
