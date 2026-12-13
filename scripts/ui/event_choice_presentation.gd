@@ -384,7 +384,12 @@ func _bind(button: Button) -> void:
 
 
 func _enter(button: Button) -> void:
+	if _finished or is_instance_valid(_active_reader):
+		return
 	_hovered = button
+	# Enter and F must target the same decision as the visible prompt.
+	if not button.disabled and button.is_visible_in_tree():
+		button.grab_focus()
 	_update_hint()
 	_lift(button, button.is_pressed())
 
@@ -412,6 +417,12 @@ func _tarot_tilt(button: Button) -> Vector2:
 func _tarot_pointer(event: InputEvent, button: Button) -> void:
 	if _finished:
 		return
+	if event is InputEventKey and is_instance_valid(_hovered) and _hovered.disabled:
+		if event.is_action("ui_accept") or event.keycode == KEY_F:
+			button.accept_event()
+			return
+	if event is InputEventMouseMotion and _hovered != button and not event.relative.is_zero_approx():
+		_enter(button)
 	var inspect: bool = (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed) or (event is InputEventKey and event.keycode == KEY_F and event.pressed and not event.echo)
 	if inspect:
 		button.accept_event()
@@ -424,6 +435,10 @@ func _tarot_pointer(event: InputEvent, button: Button) -> void:
 
 
 func _focus_changed(button: Button) -> void:
+	if button.has_focus() and is_instance_valid(_hovered) and _hovered != button:
+		var previous := _hovered
+		_hovered = null
+		_lift(previous, false)
 	_update_hint()
 	_lift(button, bool(button.get_meta("tarot_held", false)))
 
@@ -478,7 +493,7 @@ func _wire_focus() -> void:
 
 
 func _focus_first(button: Button) -> void:
-	if not _finished and is_instance_valid(button) and button.is_visible_in_tree() and not button.disabled:
+	if not _finished and is_instance_valid(button) and button.is_visible_in_tree() and not button.disabled and button.get_viewport().gui_get_focus_owner() not in _actions:
 		button.grab_focus()
 
 
