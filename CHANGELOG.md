@@ -1,4 +1,5 @@
 # Misdeal — changelog
+**Cards 6.11** — Updated decision details and full story typography. Quote and narrative preserve internal paragraph breaks.
 **Cards 6.10** — Event decisions use Liberation Serif with bold prices and effects, regular prose and italic restrictions.
 **Cards 6.9** — Event headers use a gold title, italic wizard dialogue and a separate narrative line in Liberation Serif.
 **Cards 6.8** — A burgundy ribbon marks the confirmed choice in printed event results.

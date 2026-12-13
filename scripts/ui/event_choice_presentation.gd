@@ -23,7 +23,7 @@ var _hint: Label
 var _footer: Panel
 var _result: Label
 var _reader_button: Button
-var _reader_text := ""
+var _reader_parts: Array[String] = []
 var _finished := false
 var _hovered: Button
 var _active_reader: Control
@@ -74,7 +74,7 @@ func build(surface: Control, row: HBoxContainer, title: Label, quote: Label, des
 	quote.max_lines_visible = 1
 	quote.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	description.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	_reader_text = "%s\n\n%s" % [quote.text, description.text]
+	_reader_parts = [quote.text, description.text]
 	_reader_button = _small_button(surface, "Читать полностью", Rect2(997, 122, 160, 28))
 	_reader_button.pressed.connect(_open_reader.bind(title.text))
 	_reader_button.hide()
@@ -514,6 +514,11 @@ func _open_choice_reader(button: Button) -> void:
 	PHYSICAL.reset_motion(button)
 	_active_reader = READER.instantiate() as Control
 	_footer.get_parent().add_child(_active_reader)
+	# Apply before present() measures the category. Other inspections keep their own theme.
+	_active_reader.lore_title.add_theme_font_override("font", SKIN.EVENT_TITLE)
+	_active_reader.lore_title.add_theme_font_size_override("font_size", 26)
+	_active_reader.lore_kind.add_theme_font_override("font", SKIN.EVENT_VOICE)
+	_active_reader.lore_body.add_theme_font_override("normal_font", SKIN.EVENT_STORY)
 	_active_reader.present(action, "РЕШЕНИЕ · " + String(button.get_meta("event_kind", "ВЫБОР")),
 		button.accessibility_description.trim_prefix(action + "\n"), (button.get_node("ChoiceArt") as TextureRect).texture)
 	_active_reader.closed.connect(func() -> void: _active_reader = null)
@@ -531,22 +536,33 @@ func _open_reader(title: String) -> void:
 	column.offset_bottom = -12
 	var heading := Label.new()
 	heading.text = title
+	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	heading.add_theme_font_override("font", SKIN.EVENT_TITLE)
+	heading.add_theme_font_size_override("font_size", 24)
 	UI.apply_screen_copy(heading, SELECTED_INK)
 	column.add_child(heading)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	column.add_child(scroll)
-	var body := Label.new()
-	body.text = _reader_text
-	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	UI.apply_screen_copy(body, SELECTED_INK)
-	scroll.add_child(body)
+	var pages := VBoxContainer.new()
+	pages.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pages.add_theme_constant_override("separation", 12)
+	scroll.add_child(pages)
+	for index in _reader_parts.size():
+		var body := Label.new()
+		body.text = _reader_parts[index]
+		body.visible = not body.text.is_empty()
+		body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		body.add_theme_font_override("font", SKIN.EVENT_VOICE if index == 0 else SKIN.EVENT_STORY)
+		body.add_theme_font_size_override("font_size", 20)
+		UI.apply_screen_copy(body, SELECTED_INK)
+		pages.add_child(body)
 	var close := Button.new()
 	close.text = "Закрыть"
 	column.add_child(close)
 	UI.apply_action_button(close, UI.BRONZE, false)
+	close.add_theme_font_override("font", SKIN.EVENT_TITLE)
 	close.pressed.connect(popup.hide)
 	popup.popup_hide.connect(popup.queue_free)
 	add_child(popup)

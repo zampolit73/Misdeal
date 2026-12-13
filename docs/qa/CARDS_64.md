@@ -22,3 +22,6 @@ Typography A on the three event text labels only. Vendored exact Liberation Seri
 
 ## Cards 6.10 — event decision copy
 Use bundled Liberation Serif on printed options after row layout. Paid costs, rewards and numeric effects use bold, free costs and narrative use regular, restrictions use italic. Keep text, click areas, art and rule logic. [Native review](https://github.com/zampolit73/Misdeal/actions/runs/49119758614) at 1280 and 960. Inspected Banner Seamstress, Blood Ledger and Lost Purse. Table pair unchanged pixel for pixel at both widths. Linux GUT 534/534 (26 warnings), Windows targeted 47/47, Act II smoke 2011/2011 on both. Preserve illustration freeze. Next check the full event reader separately.
+
+## Cards 6.11 — event readers
+Apply Liberation Serif to the decision reading column before fitting its category. Full story keeps the original quote and narration as separate labels inside one scroll area. Other card readers and art are unchanged. Godot 4.7.2 Linux headless GUT 24/24, 8366 assertions across anti_slop_technical, event_choice_vnext and card_inspection_visual_v1. Act II 2011/2011, six leaked objects reported on exit. Next verify both readers visually on Windows at 960×540 and 1280×720, including long titles and restricted decisions. Keep illustrations frozen.

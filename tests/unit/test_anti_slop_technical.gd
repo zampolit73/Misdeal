@@ -1,5 +1,6 @@
 extends GutTest
 
+const SKIN := preload("res://scripts/ui/event_choice_skin.gd")
 const EVENT := preload("res://scenes/event/act_choice.tscn")
 
 func after_each() -> void:
@@ -30,6 +31,9 @@ func test_event_reader_preserves_copy_and_never_pays_for_inspection() -> void:
 	if not is_instance_valid(view._active_reader):
 		return
 	var body: RichTextLabel = view._active_reader.lore_body
+	assert_eq(body.get_theme_font("normal_font"), SKIN.EVENT_STORY)
+	assert_eq(view._active_reader.lore_title.get_theme_font("font"), SKIN.EVENT_TITLE)
+	assert_eq(view._active_reader.lore_kind.get_theme_font("font"), SKIN.EVENT_VOICE)
 	assert_eq(body.text, card.accessibility_description.trim_prefix(String(card.get_meta("event_action")) + "\n"))
 	assert_eq(RunState.gold, before)
 	assert_false(RunState.has_event_outcome("blood_ledger"))
@@ -37,6 +41,27 @@ func test_event_reader_preserves_copy_and_never_pays_for_inspection() -> void:
 	await get_tree().process_frame
 	assert_null(view._active_reader)
 	assert_eq(RunState.gold, before)
+
+func test_full_event_story_scrolls_without_losing_paragraphs() -> void:
+	var view := preload("res://scripts/ui/event_choice_presentation.gd").new()
+	add_child_autofree(view)
+	view._reader_parts = ["— Слушай.\n\nНе перебивай.", "Подкрепление обещали к утру. ".repeat(100)]
+	view._open_reader("Знамя на бинты")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var popup := view.get_child(0) as PopupPanel
+	var column := popup.get_child(0) as VBoxContainer
+	var scroll := column.get_child(1) as ScrollContainer
+	var pages := scroll.get_child(0)
+	assert_eq(column.get_child(0).get_theme_font("font"), SKIN.EVENT_TITLE)
+	assert_eq(pages.get_child(0).get_theme_font("font"), SKIN.EVENT_VOICE)
+	assert_eq(pages.get_child(1).get_theme_font("font"), SKIN.EVENT_STORY)
+	for index in 2:
+		assert_eq(pages.get_child(index).text, view._reader_parts[index])
+	assert_gt(pages.size.y, scroll.size.y)
+	assert_lte(pages.size.x, scroll.size.x)
+	popup.hide()
+	await get_tree().process_frame
 
 func test_achievement_toast_waits_for_modal_and_preserves_remaining_time() -> void:
 	var notice := preload("res://scripts/ui/achievement_notice.gd").new()
