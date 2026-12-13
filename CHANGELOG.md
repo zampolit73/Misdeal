@@ -1,5 +1,8 @@
 # Misdeal — changelog
 
+**Table 3D V0.2 — QA branch only (2026-12-13):** Original procedural folded wizard and gothic table, world-scale materials, canonical printed event art on real spatial cards, closer orbit camera. V0.1 native capture passed; [V0.2 native review](https://github.com/zampolit73/Misdeal/actions/runs/49146971069) pending at authoring. [Scope and next action](docs/qa/TABLE_3D_PROTOTYPE.md). No main/runtime or game rule changes.
+
+
 **Table 3D prototype 0.1 (2026-12-13, QA branch only)** — isolated owner-requested 3D Wizard table experiment with real meshes, candle lights, orbit camera and two interactive sample cards. [Scope and F6 instructions](docs/qa/TABLE_3D_PROTOTYPE.md). No campaign integration or native visual acceptance yet; existing 2D runtime, Typography 2.3 and known gates remain unchanged.
 
 **Typography 2.3** — Larger bold serif damage/healing numbers (18px; strong 22px), verified on Windows A/B at 1280 and 960. No combat-rule or art change. Integrated CI pending; existing compact-card fit and pressure trial failures tracked.
