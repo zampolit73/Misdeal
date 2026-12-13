@@ -1,4 +1,5 @@
 # Misdeal — changelog
+**Cards 6.7** — Fixed Enter targeting the wrong choice after switching between mouse and keyboard in events.
 **Cards 6.6** — Engraved event actions highlight focus and mark the selected choice.
 **Cards 6.5** — Event titles now have engraved dividers, spaced section labels and directional paper edges.
 **Cards 6.4** — Quieter parchment behind event text, finer ink borders and separate folds on adjacent choices.

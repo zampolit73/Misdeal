@@ -1,4 +1,5 @@
 # Misdeal — next session
+**Cards 6.7** — [Event focus follows the prompt](qa/CARDS_64.md). Windows footer review and mixed keyboard/mouse tests passed. Illustrations unchanged.
 **Cards 6.6** — [Printed event action states](qa/CARDS_64.md) complete on Linux. Next check Windows typography. Illustrations unchanged.
 **Cards 6.5** — [Decision typography and paper edges](qa/CARDS_64.md) verified on Linux. Keep artwork unchanged. Next check Windows font fallback.
 **Cards 6.4** — [Decision parchment](qa/CARDS_64.md) integrated for both acts. Other surfaces and illustrations unchanged.

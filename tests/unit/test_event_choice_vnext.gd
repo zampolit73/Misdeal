@@ -390,3 +390,48 @@ func _card(event: Control, path: String) -> Button:
 
 func _text(card: Button, field: String) -> String:
 	return (card.get_node("Copy/" + field) as Label).text
+
+func test_mixed_input_hint_and_enter_follow_one_choice() -> void:
+	_reset("whispering_well", 25)
+	var event := _open(WELL)
+	await get_tree().process_frame
+	var blood := _card(event, "Choices/AcceptGift")
+	var coin := _card(event, "Choices/PayCoin")
+	var hint := event.get_node("EventContext/Hint") as Label
+	blood.grab_focus()
+	coin.mouse_entered.emit()
+	assert_true(coin.has_focus(), "Enter targets the hovered choice")
+	assert_string_contains(hint.text, coin.get_meta("event_action"))
+	blood.grab_focus()
+	assert_string_contains(hint.text, blood.get_meta("event_action"))
+	var motion := InputEventMouseMotion.new()
+	motion.relative = Vector2(5, 0)
+	coin.gui_input.emit(motion)
+	assert_true(coin.has_focus())
+	for down in [true, false]:
+		var key := InputEventKey.new()
+		key.keycode = KEY_ENTER
+		key.pressed = down
+		get_viewport().push_input(key)
+		await get_tree().process_frame
+	assert_eq(RunState.gold, 0)
+	assert_true(RunState.is_role_in_party("mage"))
+	event.queue_free()
+
+func test_blocked_hover_cannot_accept_a_different_choice() -> void:
+	_reset("whispering_well", 24)
+	var event := _open(WELL)
+	await get_tree().process_frame
+	var leave := _card(event, "Choices/Leave")
+	leave.grab_focus()
+	_card(event, "Choices/PayCoin").mouse_entered.emit()
+	for down in [true, false]:
+		var key := InputEventKey.new()
+		key.keycode = KEY_ENTER
+		key.pressed = down
+		get_viewport().push_input(key)
+		await get_tree().process_frame
+	assert_true(leave.has_focus())
+	assert_true(event.get_node("EventContext/Hint").visible)
+	assert_eq(event.get_node("EventContext/Hint").text, "Недостаточно золота")
+	event.queue_free()

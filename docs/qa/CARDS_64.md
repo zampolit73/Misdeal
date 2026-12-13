@@ -9,3 +9,7 @@ Event decisions only. Directional edge highlights, muted warm field, tapered tit
 ## Cards 6.6 — event actions, 2026-12-13
 Printed event decisions only. Paired ink sprigs track the live label width, shift to red on focus or selection and hide for unavailable or completed options. No changes to illustrations, hit areas or consequences.
 [Native Linux comparison](https://github.com/zampolit73/Misdeal/actions/runs/49114245764) against ef557a88, 1280 and 960. Inspected Banner Seamstress, Blood Ledger and resolved Moon Seal. Table pair unchanged at both sizes. GUT 39/39 (8043 assertions), Road event smoke 1985/1985. Hosted Windows footer check remains open. Keep illustration pause.
+
+## Cards 6.7 — mixed input, 2026-12-13
+Whispering Well regression on 6.6: with 25 gold, hovering PayCoin while AcceptGift had focus and pressing Enter left 25 gold. Now pointer entry takes focus, keyboard movement clears stale hover and actual mouse motion reacquires it. Enter and F cannot target a different offer through a blocked hint. Verified recruitment and gold after Enter and a blocked case at 24 gold.
+[Hosted Windows](https://github.com/zampolit73/Misdeal/actions/runs/49115308306) 47/47 including both new regressions. Road event checks 1985/1985. ANGLE captures at 1280 and 960, artifact 16676543410. Reviewed three and four choices, blocked, selected and Act II. Linux GUT 534/534, 26 warnings. No art or rules changes. Next check switching inputs during controller navigation.
