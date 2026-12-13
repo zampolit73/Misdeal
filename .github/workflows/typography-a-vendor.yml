@@ -1,0 +1,49 @@
+name: Typography A vendor verified assets (QA only)
+on:
+  push:
+    branches: [qa/typography-a-class-planning]
+    paths:
+      - '.github/workflows/typography-a-vendor.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  vendor:
+    if: github.ref == 'refs/heads/qa/typography-a-class-planning'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: qa/typography-a-class-planning
+      - name: Stage exact upstream OFL font files
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest=assets/fonts/typography_qa
+          tmp="$(mktemp -d)"
+          mkdir -p "$dest"
+          curl --fail --location --retry 3 'https://github.com/liberationfonts/liberation-fonts/files/7261482/liberation-fonts-ttf-2.1.5.tar.gz' -o "$tmp/fonts.tar.gz"
+          echo "7191c669bf38899f73a2094ed00f7b800553364f90e2637010a69c0e268f25d0  $tmp/fonts.tar.gz" | sha256sum -c -
+          tar -xzf "$tmp/fonts.tar.gz" -C "$tmp"
+          src="$tmp/liberation-fonts-ttf-2.1.5"
+          for style in Regular Bold Italic BoldItalic; do
+            cp "$src/LiberationSerif-$style.ttf" "$dest/"
+          done
+          cp "$src/LICENSE" "$dest/LICENSE.txt"
+          (
+            cd "$dest"
+            sha256sum -c <<'HASHES'
+          058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74  LiberationSerif-Regular.ttf
+          d754ba427cfe0bca54ae052384baa8f842da5bd6550ad4da024ac441e7a7d5ce  LiberationSerif-Bold.ttf
+          0e3dea9f8d613e006ccfa62201f33e265d19167bd0907725c3e145368b04fc2e  LiberationSerif-Italic.ttf
+          f17db8af71e24d2066b587546021d4f0b296be389512b658dec3c09affeb11a7  LiberationSerif-BoldItalic.ttf
+          HASHES
+          )
+          grep -qi 'SIL OPEN FONT LICENSE' "$dest/LICENSE.txt"
+          git add -- "$dest/LiberationSerif-Regular.ttf" "$dest/LiberationSerif-Bold.ttf" "$dest/LiberationSerif-Italic.ttf" "$dest/LiberationSerif-BoldItalic.ttf" "$dest/LICENSE.txt"
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='Misdeal QA' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'assets: vendor exact Liberation Serif 2.1.5 and OFL license [skip ci]'
+          git push origin HEAD:refs/heads/qa/typography-a-class-planning

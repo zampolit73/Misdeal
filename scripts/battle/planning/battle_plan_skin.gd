@@ -19,12 +19,13 @@ const GILT := Color("#bd8c56")
 const PAPER := Rect2(91, 354, 204, 29)
 const METAL := Rect2(110, 12, 398, 86)
 
-static func serif(bold: bool = false) -> Font:
+static func serif(bold: bool = false, italic: bool = false) -> Font:
 	if TYPOGRAPHY_QA.enabled():
-		return TYPOGRAPHY_QA.face(bold)
+		return TYPOGRAPHY_QA.face(bold, italic)
 	var font := SystemFont.new()
 	font.font_names = PackedStringArray(["Georgia", "Cambria", "Noto Serif", "DejaVu Serif"])
 	font.font_weight = 700 if bold else 400
+	font.font_italic = italic
 	return font
 
 static func slice(source: Texture2D, region: Rect2) -> AtlasTexture:
