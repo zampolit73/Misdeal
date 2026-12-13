@@ -195,6 +195,11 @@ func _apply_ui_kit() -> void:
 	# either side of the Fate Spread bar, never move it under the pointer.
 	hold_a_button.position = Vector2(388, 247)
 	hold_b_button.position = Vector2(776, 247)
+	if OS.get_environment("MISDEAL_CARDS51") == "1":
+		# Preserve the eight-pixel gutters around Fate and align the outer edges.
+		hold_a_button.size.x = 90
+		hold_b_button.size.x = 90
+		hold_a_button.position.x = 504 - hold_a_button.size.x
 	CARD_DS3_SKIN.apply_table_backs(self)
 
 
@@ -676,8 +681,7 @@ func _layout_offer_cards(offer_count: int) -> void:
 				rest_position = RIGHT_CARD_POSITION
 				rest_rotation = RIGHT_CARD_ROTATION
 
-		# Preserve the original slot centers with narrower study cards.
-		rest_position.x += (TABLE_OFFER_SKIN.CARD_SIZE.x - button.size.x) * 0.5
+		rest_position = TABLE_OFFER_SKIN.offer_origin(rest_position, button.size.x)
 		card_rest_positions[button.name] = rest_position
 		card_rest_rotations[button.name] = rest_rotation
 		if not deal_in_progress:

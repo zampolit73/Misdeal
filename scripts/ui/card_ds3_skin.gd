@@ -180,6 +180,7 @@ static func apply_table(button: Button, legacy_gallery: bool = false, printed_fa
         UNIFIED.style_label(hint, Rect2(17, 302, extent.x - 34, 28), 14, PRINTED.INK, true, false)
         UNIFIED.style_label(mark, Rect2(12, 37, extent.x - 24, 23), 11, Color("#ffd0a1"), true)
         if OS.get_environment("MISDEAL_CARDS51") == "1":
+            _new_art(button, "PrintedWear", null, extent)
             var rule := _new_art(button, "PrintedOfferRule", PRINTED.offer_rule(), Vector2(144, 10))
             rule.position = Vector2((extent.x - rule.size.x) * 0.5, 240)
             title.add_theme_constant_override("line_spacing", -2)
@@ -241,6 +242,9 @@ static func update_table_type(button: Button, type_label: String) -> void:
     mark.visible = mark.texture != null
     if uses_r3_back() and button.has_node("PrintedAperture"):
         var frame := button.get_node("DS3CardFrame") as TextureRect
+        var wear := button.get_node_or_null("PrintedWear") as TextureRect
+        if wear != null:
+            wear.texture = PRINTED.wear_for(String(button.get_meta("card_id", "")))
         var face := PRINTED.rank_face(type_label, not button.has_node("PrintedOfferRule"))
         frame.texture = face
         frame.set_meta("open_face", face)

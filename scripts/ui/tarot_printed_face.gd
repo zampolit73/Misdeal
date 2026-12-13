@@ -104,7 +104,7 @@ static func rank_face(type_label: String, engraved_rule := true) -> Texture2D:
 	# Printed lower corner flourishes; no text is baked into the face.
 	var corners := Image.new()
 	var corner_svg := '<svg xmlns="http://www.w3.org/2000/svg" width="422" height="676" viewBox="0 0 422 676"><g fill="none" stroke="#3f2615" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g id="corner"><path d="M19 612Q29 640 66 658H19Z M22 617Q35 630 43 644T62 654 M24 653Q24 632 35 638Q47 646 34 650Q27 646 32 643 M42 651q7 -13 16 -2 M27 628q13 -1 16 9 M24 655h20 M21 620v33"/><path d="M28 626l5 4-5 2z M45 648l7 3-5 4z" fill="#51331b"/></g><path d="M403 612Q393 640 356 658H403Z M400 617Q387 630 379 644T360 654 M398 653Q398 632 387 638Q375 646 388 650Q395 646 390 643 M380 651q-7 -13 -16 -2 M395 628q-13 -1 -16 9 M398 655h-20 M401 620v33"/><path d="M394 626l-5 4 5 2z M377 648l-7 3 5 4z" fill="#51331b"/><path d="M91 487H197M225 487H331" stroke-width="1.3"/><path d="M211 481l3 6-3 6-3-6z" fill="#3f2615"/></g></svg>'
-	if pilot:
+	if pilot and engraved_rule:
 		# Broken diagonal folds kept within the paper rim, away from type.
 		var folds := "M7 44L33 16L38 17L48 6 M11 46L21 35 M378 8L388 19L400 21L416 39 M6 572L15 568L22 559 M11 626L34 646L39 646L64 669 M359 671L377 649L385 647L397 627L406 622L416 605 M391 646L414 619"
 		corner_svg = corner_svg.replace("</svg>", '<g fill="none" stroke-linejoin="round"><path d="%s" stroke="#4c2410" stroke-width="3" opacity=".8"/><path d="%s" transform="translate(1 2)" stroke="#ffe1a4" stroke-width="1.6" opacity=".9"/></g></svg>' % [folds, folds])
@@ -199,3 +199,22 @@ static func offer_rule() -> Texture2D:
 		if image.load_svg_from_string(svg) == OK:
 			_offer_rule = ImageTexture.create_from_image(image)
 	return _offer_rule
+
+# Small transparent ink plates avoid generating four full parchment stocks per rank.
+const FOLDS := [
+	"M8 47L22 32L25 32L48 6 M10 51L20 39 M6 512L17 506 M352 669L367 657L370 651L386 645L415 602 M389 651L412 623",
+	"M360 6L384 20L391 20L416 50 M378 8L402 25 M6 612L19 628L27 629L50 662 M8 646L26 664 M415 566L405 554",
+	"M7 70L17 54L18 45L35 27L39 18L58 6 M8 62L14 50 M391 8L415 31 M8 637L38 669 M342 670L375 654L389 636L416 617",
+	"M7 32L30 7 M341 7L362 15L366 21L382 24L416 60 M400 32L410 46 M6 597L26 624L35 627L46 648L72 670 M389 670L414 643"
+]
+static var _wear: Dictionary = {}
+
+static func wear_for(id: String) -> Texture2D:
+	var index := (id.hash() >> 1) % FOLDS.size()
+	if not _wear.has(index):
+		var image := Image.new()
+		var svg := '<svg xmlns="http://www.w3.org/2000/svg" width="422" height="676"><g fill="none" stroke-linejoin="round"><path d="%s" stroke="#4c2410" stroke-width="3" opacity=".8"/><path d="%s" transform="translate(1 2)" stroke="#ffe1a4" stroke-width="1.6" opacity=".9"/></g></svg>' % [FOLDS[index], FOLDS[index]]
+		if image.load_svg_from_string(svg) != OK:
+			return null
+		_wear[index] = ImageTexture.create_from_image(image)
+	return _wear[index]

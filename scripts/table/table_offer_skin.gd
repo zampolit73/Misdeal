@@ -11,6 +11,16 @@ const RIGHT_CARD_POSITION := Vector2(659.0, 329.0)
 const SINGLE_CARD_POSITION := Vector2(504.0, 329.0)
 const LEFT_CARD_ROTATION := -0.010
 const RIGHT_CARD_ROTATION := 0.010
+const PAIR_GAP := 41.0
+
+# Both acts use the same table center. A lone offer stays in its original slot.
+static func offer_origin(slot: Vector2, width: float) -> Vector2:
+	var origin := slot + Vector2((CARD_SIZE.x - width) * 0.5, 0)
+	if OS.get_environment("MISDEAL_CARDS51") == "1" and slot != SINGLE_CARD_POSITION:
+		var center := SINGLE_CARD_POSITION.x + CARD_SIZE.x * 0.5
+		origin.x = center + PAIR_GAP * 0.5 if slot.x > SINGLE_CARD_POSITION.x else center - PAIR_GAP * 0.5 - width
+	return origin
+
 const BRONZE := Color("#a66b3d")
 
 # Presentation-only short copy for the printed Act I face. Canonical card

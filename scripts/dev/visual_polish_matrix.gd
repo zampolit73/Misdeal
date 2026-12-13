@@ -425,6 +425,16 @@ func _fixture(kind: String) -> void:
 		await _save(capture_name + "_reader", path)
 	else:
 		if kind == "table_two":
+			if OS.get_environment("MISDEAL_CARDS51") == "1":
+				var left := scene.get_node("Cards/BonePatrolCard") as Button
+				var right := scene.get_node("Cards/GraveyardCard") as Button
+				var hold_left := scene.get_node("Cards/HoldAButton") as Button
+				var hold_right := scene.get_node("Cards/HoldBButton") as Button
+				var fate_rect: Rect2 = scene.get_node("FateSpreadButton").get_global_rect()
+				if absf(right.position.x - left.position.x - left.size.x - 41.0) > 1.0 or hold_left.get_global_rect().intersects(fate_rect) or hold_right.get_global_rect().intersects(fate_rect) or left.get_node("PrintedWear").texture == right.get_node("PrintedWear").texture:
+					push_error("Cards 5.5 pair gap, hold overlap or repeated wear")
+					quit(1)
+					return
 			for card_button: Button in [scene.get_node("Cards/BonePatrolCard"), scene.get_node("Cards/GraveyardCard")]:
 				var data := state.call("get_card", String(card_button.get_meta("card_id", ""))) as RunCardData
 				var copy := card_button.get_node("Description") as Label

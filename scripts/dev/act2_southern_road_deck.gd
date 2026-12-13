@@ -434,10 +434,11 @@ func _offer_card(data: Dictionary, position: Vector2, slot: int) -> Button:
 	CARD_SKIN.fit_table_copy(button.get_node("Title"), 18, 15, 2)
 	CARD_SKIN.fit_table_copy(button.get_node("Description"), 16, 13, 3)
 	CARD_SKIN.update_table_roman(button, slot)
+	button.set_meta("card_id", data.id)
 	CARD_SKIN.update_table_type(button, kind)
 	CARD_SKIN.update_printed_footer(button)
 	CARD_SKIN.grade(art)
-	button.position = position + Vector2((OFFER_COPY.CARD_SIZE.x - button.size.x) * 0.5, 0)
+	button.position = OFFER_COPY.offer_origin(position, button.size.x)
 	button.scale = Vector2.ONE
 	button.pivot_offset = button.size * 0.5
 	button.z_index = 2

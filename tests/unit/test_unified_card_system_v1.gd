@@ -740,3 +740,18 @@ func test_selected_knight_art_tracks_the_real_shop_and_well_offer() -> void:
 		assert_eq(RunState.add_next_extra_hero_upgrade("knight"), expected_id)
 	seen.sort()
 	assert_eq(seen, ["knight_cleaver", "knight_executioner", "knight_iron_oath"])
+
+func test_offer_pair_centers_and_stable_wear() -> void:
+	var layout := preload("res://scripts/table/table_offer_skin.gd")
+	var printed := preload("res://scripts/ui/tarot_printed_face.gd")
+	var pilot := OS.get_environment("MISDEAL_CARDS51") == "1"
+	var width := 185.0 if pilot else 211.0
+	var left := layout.offer_origin(layout.LEFT_CARD_POSITION, width)
+	var right := layout.offer_origin(layout.RIGHT_CARD_POSITION, width)
+	assert_eq(right.x - left.x - width, 41.0 if pilot else 99.0)
+	assert_eq(left.x + right.x + width, 1280.0)
+	assert_eq(layout.offer_origin(layout.SINGLE_CARD_POSITION, width).x + width * 0.5, 640.0)
+	var purse := printed.wear_for("lost_purse")
+	assert_not_null(purse)
+	assert_ne(purse, printed.wear_for("whispering_well"))
+	assert_eq(purse, printed.wear_for("lost_purse"))
