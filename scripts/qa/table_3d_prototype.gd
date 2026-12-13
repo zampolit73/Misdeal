@@ -662,6 +662,15 @@ func _capture_preview(directory: String) -> void:
 		push_error("TABLE_3D_CAPTURE_ANGLE_FAILED")
 		get_tree().quit(1)
 		return
+	if not await _check_demo_interactions():
+		get_tree().quit(1)
+		return
+	await RenderingServer.frame_post_draw
+	var inspect_frame := get_viewport().get_texture().get_image()
+	if inspect_frame.is_empty() or inspect_frame.save_png(directory.path_join("table_3d_inspect.png")) != OK:
+		push_error("TABLE_3D_INSPECT_CAPTURE_FAIL")
+		get_tree().quit(1)
+		return
 	print("TABLE_3D_NATIVE_CAPTURE_PASS")
 	get_tree().quit()
 
@@ -1039,4 +1048,53 @@ func _mount_review_book(pos: Vector3, angle: float) -> bool:
 	mount.rotation.y = angle
 	mount.position = pos - (Basis(Vector3.UP, angle) * base) * factor
 	print("TABLE_3D_GRIMOIRE_MOUNT_PASS")
+	return true
+
+func _check_demo_interactions() -> bool:
+	_reset_demo()
+	orbit = 0.0
+	_update_camera()
+	# Drive real input handlers; projected center must resolve to the correct mesh.
+	for i: int in range(cards.size()):
+		var center := camera.unproject_position(cards[i].global_position)
+		if _pick_card(center) != i:
+			push_error("TABLE_3D_INTERACTION_FAIL: ray pick")
+			return false
+		var right := InputEventMouseButton.new()
+		right.button_index = MOUSE_BUTTON_RIGHT
+		right.position = center
+		right.pressed = true
+		_unhandled_input(right)
+		right.pressed = false
+		_unhandled_input(right)
+		if inspected != i or not inspect_panel.visible or inspect_title.text != CARD_TITLES[i]:
+			push_error("TABLE_3D_INTERACTION_FAIL: inspect")
+			return false
+		var escape := InputEventKey.new()
+		escape.keycode = KEY_ESCAPE
+		escape.pressed = true
+		_unhandled_input(escape)
+		if inspected != -1 or inspect_panel.visible:
+			push_error("TABLE_3D_INTERACTION_FAIL: close reader")
+			return false
+	var choose := InputEventKey.new()
+	choose.keycode = KEY_2
+	choose.pressed = true
+	_unhandled_input(choose)
+	await get_tree().create_timer(0.85).timeout
+	if selected != 1 or cards[0].visible or not cards[1].visible:
+		push_error("TABLE_3D_INTERACTION_FAIL: select and discard")
+		return false
+	choose.keycode = KEY_1
+	_unhandled_input(choose)
+	if selected != 1:
+		push_error("TABLE_3D_INTERACTION_FAIL: double selection")
+		return false
+	choose.keycode = KEY_R
+	_unhandled_input(choose)
+	if selected != -1 or not cards[0].visible or not cards[1].visible:
+		push_error("TABLE_3D_INTERACTION_FAIL: reset")
+		return false
+	_inspect_card(0)
+	print("TABLE_3D_INTERACTION_PASS")
 	return true
