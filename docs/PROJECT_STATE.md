@@ -1,4 +1,6 @@
 # Misdeal — project state
+**VQ10.5 — owner art direction (2026-12-13):** Owner prefers existing arena art to all three stylized Graveyard concepts. Keep original paintings, perspective and identity; no global redraw. Continue local authentic environment motion and physicality. Graveyard lighting A retained; VQ10.4 actor contrast capture failed at wrong encounter, no promotion. Iron Wall cloth QA candidate [c20ee49](https://github.com/zampolit73/Misdeal/commit/c20ee4935f5e6226fbe689e97536e8c83063c9a4), [native A/B run 49106817084](https://github.com/zampolit73/Misdeal/actions/runs/49106817084) in progress at inspection. Next verify two native videos, raw combat rows and PCM, inspect cloth edges; no runtime change until evidence. [Exact checkpoint](https://github.com/zampolit73/Misdeal/blob/qa/vq105-iron-wall-cloth/docs/qa/VQ105_IRON_WALL_CLOTH.md). Preserve Cards 6.5 and illustration freeze, Q08 pause and Kennels gate.
+
 **Cards 6.5** — [Decision typography and paper edges](qa/CARDS_64.md) verified on Linux. Keep artwork unchanged. Next check Windows font fallback.
 **Cards 6.4** — [Decision parchment](qa/CARDS_64.md) integrated for both acts. Other surfaces and illustrations unchanged.
 **Cards 6.3** — [Hold and Fate keyboard return](qa/CARDS_62.md). Both sides verified, original illustrations retained.
