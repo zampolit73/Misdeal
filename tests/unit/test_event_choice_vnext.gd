@@ -88,6 +88,11 @@ func test_every_production_event_has_readable_cards_for_solo_and_trio() -> void:
 				var availability := card.get_node("Copy/Availability") as Label
 				var action := card.get_node("Copy/UnifiedAction") as TextureRect
 				_check_action_ink(action, not card.disabled)
+				assert_eq(outcome.get_theme_font("font"), EVENT_SKIN.EVENT_STORY)
+				assert_eq(availability.get_theme_font("font"), EVENT_SKIN.EVENT_VOICE)
+				assert_eq(card.get_node("Copy/Action").get_theme_font("font"), EVENT_SKIN.EVENT_TITLE)
+				var price := card.get_node("Copy/Cost") as Label
+				assert_eq(price.get_theme_font("font"), EVENT_SKIN.EVENT_STORY if price.text == "Без платы" else EVENT_SKIN.EVENT_TITLE)
 				assert_lte(outcome.get_rect().end.y, action.position.y, definition.card_id)
 				if not availability.text.is_empty():
 					assert_lte(outcome.get_rect().end.y, availability.position.y, definition.card_id)

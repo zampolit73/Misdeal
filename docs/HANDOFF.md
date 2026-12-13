@@ -1,4 +1,5 @@
 # Misdeal — next session
+**Cards 6.10** — [Printed event options](qa/CARDS_64.md) use bundled Liberation Serif in both acts. Windows and Linux verified. Next check the reader. Artwork frozen.
 **Cards 6.9** — [Event headers](qa/CARDS_64.md) use bundled Typography A in both acts. Linux and Windows verified. Reuse assets/fonts/liberation for later approved screens. Keep illustrations frozen.
 **Cards 6.8** — [Confirmed event choice ribbon](qa/CARDS_64.md). Linux verified. Windows ribbon review pending. Artwork unchanged.
 **Cards 6.7** — [Event focus follows the prompt](qa/CARDS_64.md). Windows footer review and mixed keyboard/mouse tests passed. Illustrations unchanged.

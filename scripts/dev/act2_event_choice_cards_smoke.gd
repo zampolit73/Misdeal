@@ -138,6 +138,7 @@ func _inspect(deck: Control, event: Dictionary, gold: int) -> void:
 		var typed_rows: Array = button.get_meta("event_effect_rows", [])
 		for index in typed_rows.size():
 			var effect := button.get_node("Copy/Effect%d" % index) as Label
+			_check(effect.get_theme_font("font") == EVENT_SKIN.EVENT_TITLE, "printed numeric effect: " + label)
 			_check(effect.text == typed_rows[index].text and effect.get_theme_color("font_color") == EVENT_SKIN.paper_ink(typed_rows[index].ink) and effect.get_line_count() * (effect.get_line_height() + 1) <= effect.size.y, "typed effect row: " + label)
 		_check(button.get_global_rect().end.x <= 1184 and button.get_global_rect().end.y <= 641, "card within safe area: " + label)
 		for part in ["Action", "Cost", "Outcome", "Availability"]:
