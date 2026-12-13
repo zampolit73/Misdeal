@@ -38,6 +38,9 @@ var surface_shader: Shader
 var face_viewports: Array[SubViewport] = []
 var capture_mode: bool = false
 var camera: Camera3D
+const DEALER_BODY := preload("res://scripts/qa/dealer_body.gd")
+@export var preview_body := false
+var body_study: DEALER_BODY
 var head_joint: Node3D
 var arm_joints: Array[Node3D] = []
 var gesture_age := 2.0
@@ -337,7 +340,17 @@ func _build_wizard() -> void:
 		beard_material = _wizard_print_material(face_map, Color("67615c"))
 		beard_high = _wizard_print_material(face_map, Color("938980"))
 		print("TABLE_3D_ART_WIZARD_PASS")
-	_loft(wizard, [Vector3(0, 0.0, 0), Vector3(0, 0.75, -0.03), Vector3(0, 1.32, 0), Vector3(0, 1.63, -0.05)], [Vector2(1.18, 0.54), Vector2(0.94, 0.51), Vector2(0.90, 0.48), Vector2(0.47, 0.33)], cloth, 0.10)
+	if preview_body:
+		body_study = DEALER_BODY.new()
+		wizard.add_child(body_study)
+		if body_study.mount() and body_study.check_motion():
+			print("TABLE_3D_BODY_PASS")
+		else:
+			body_study.free()
+			body_study = null
+			push_error("TABLE_3D_BODY_FAIL")
+	if body_study == null:
+		_loft(wizard, [Vector3(0, 0.0, 0), Vector3(0, 0.75, -0.03), Vector3(0, 1.32, 0), Vector3(0, 1.63, -0.05)], [Vector2(1.18, 0.54), Vector2(0.94, 0.51), Vector2(0.90, 0.48), Vector2(0.47, 0.33)], cloth, 0.10)
 	# An actual open hood, not a sphere over a face. Its forward rim is
 	# narrower at the chin and pointed above the forehead.
 	head_joint = Node3D.new()
@@ -360,6 +373,8 @@ func _build_wizard() -> void:
 		var length := 0.85 - absf(x) * 1.5 + sin(i * 2.4) * 0.105
 		var z := 0.66 + layer * 0.05 - absf(x) * 0.25
 		_loft(head, [Vector3(x, 1.77, z), Vector3(x * 1.08 + 0.018 * sin(i), 1.52, z + 0.10), Vector3(x * 0.78 + 0.032 * sin(i*1.7), 1.77 - length, z + 0.055)], [Vector2(0.024, 0.032), Vector2(0.018, 0.025), Vector2(0.001, 0.001)], beard_high if i % 7 == 0 else beard_material, 0.12, 10)
+	if body_study != null:
+		return
 	for side: float in [-1.0, 1.0]:
 		var joint := Node3D.new()
 		wizard.add_child(joint)
@@ -415,6 +430,9 @@ func _animate_dealer(delta: float) -> void:
 	var beat := sin(PI * clampf(gesture_age / 1.24, 0.0, 1.0))
 	head_joint.rotation.y = lerpf(head_joint.rotation.y, turn, blend)
 	head_joint.rotation.x = 0.014 * sin(clock*1.35) + beat*0.085
+	if body_study != null:
+		body_study.pose(clock, selected, beat)
+		return
 	for i: int in range(arm_joints.size()):
 		var sweep := beat if selected >= 0 and i != selected else 0.0
 		arm_joints[i].rotation.x = -0.18 * sweep
