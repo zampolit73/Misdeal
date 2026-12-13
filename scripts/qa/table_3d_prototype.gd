@@ -26,6 +26,10 @@ var using_authored_wizard: bool = false
 const APPROVED_TABLE_ART := "res://assets/pixel/table/d416_clean_center/table_clean.webp"
 var approved_art: Image
 var art_mode: String = ""
+var atmosphere: bool = false
+var candle_cores: Array[MeshInstance3D] = []
+var candle_halos: Array[MeshInstance3D] = []
+var halo_shader: Shader
 var surface_shader: Shader
 var face_viewports: Array[SubViewport] = []
 var capture_mode: bool = false
@@ -78,6 +82,7 @@ func _ready() -> void:
 	ink = _mat(Color("291b17"), 0.0, 0.9)
 	paper = _surface(Color("c6a478"), 0.0, 0.91, 3)
 	wax = _surface(Color("a53f29"), 0.0, 0.64, 3)
+	atmosphere = OS.get_environment("MISDEAL_TABLE3D_ATMOSPHERE") == "1"
 	_build_environment()
 	_build_room()
 	_build_table()
@@ -183,10 +188,19 @@ func _build_environment() -> void:
 	rim.light_color = Color("a1b8ff")
 	rim.light_energy = 1.7
 	rim.omni_range = 6.0
+	if atmosphere:
+		# Preserve readable cards and use the colder rear bays for depth.
+		env.ambient_light_energy = 0.18
+		key.light_energy = 0.84
+		_add_bay_light(Vector3(-4.0, 3.1, -6.9), Color("6686ba"), 1.25, 5.0)
+		_add_bay_light(Vector3(4.0, 3.1, -6.9), Color("577cae"), 1.10, 5.0)
 
 func _build_room() -> void:
 	_box(self, Vector3(20, 0.24, 20), Vector3(0, -0.12, 0), stone)
-	_box(self, Vector3(17, 8, 0.45), Vector3(0, 4, -6.3), masonry)
+	if atmosphere:
+		_build_recessed_wall()
+	else:
+		_box(self, Vector3(17, 8, 0.45), Vector3(0, 4, -6.3), masonry)
 	_box(self, Vector3(0.45, 8, 14), Vector3(-8.4, 4, -0.3), masonry)
 	_box(self, Vector3(0.45, 8, 14), Vector3(8.4, 4, -0.3), masonry)
 	for side: float in [-1.0, 1.0]:
@@ -202,6 +216,8 @@ func _build_room() -> void:
 				_cylinder(self, 0.045, 0.067, 5.68, p + Vector3(cos(a)*0.31, 3.38, sin(a)*0.31), stone, 8)
 		_window(side * 3.75)
 		_wall_relief(side)
+		if atmosphere:
+			_build_bay_details(side)
 		for z: float in [-4.8, -1.2]:
 			_gothic_arch(side * 4.75, z)
 			_floor_candelabrum(Vector3(side * 4.4, 0.0, z))
@@ -372,6 +388,14 @@ func _candle(pos: Vector3, height: float, with_light: bool) -> void:
 	var flame := _sphere(self, pos + Vector3.UP * (height + 0.23), Vector3(0.11, 0.30, 0.11), _glow(Color("ffbc55"), 2.2))
 	flame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	flames.append(flame)
+	if atmosphere:
+		# Two nested flames and a soft localized optical bloom, no full-screen blur.
+		flame.material_override = _glow(Color("e86720"), 1.65)
+		var core := _sphere(self, flame.position - Vector3.UP * 0.035, Vector3(0.063, 0.185, 0.063), _glow(Color("fff0b4"), 2.7))
+		core.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		candle_cores.append(core)
+		var halo := _make_candle_halo(flame.position)
+		candle_halos.append(halo)
 	if with_light:
 		var light := OmniLight3D.new()
 		add_child(light)
@@ -671,6 +695,12 @@ func _process(delta: float) -> void:
 		flames[i].rotation.z = sin(clock * 4.0 + i) * 0.12
 	for i: int in range(lights.size()):
 		lights[i].light_energy = 1.3 + sin(clock * 7.0 + i * 2.3) * 0.15
+	if atmosphere:
+		for i: int in range(candle_cores.size()):
+			var pulse := 1.0 + sin(clock * 8.0 + i * 2.7) * 0.11
+			candle_cores[i].scale.y = 0.185 * pulse
+			candle_cores[i].rotation.z = flames[i].rotation.z
+			candle_halos[i].scale = Vector3.ONE * (1.0 + sin(clock * 5.0 + i * 1.9) * 0.055)
 
 func _capture_preview(directory: String) -> void:
 	# Record the actual generated textures; a successful screenshot alone
@@ -714,6 +744,12 @@ func _capture_preview(directory: String) -> void:
 	if not _check_card_face_cache():
 		get_tree().quit(1)
 		return
+	if atmosphere:
+		if candle_cores.size() != flames.size() or candle_halos.size() != flames.size():
+			push_error("TABLE_3D_ATMOSPHERE_FAIL")
+			get_tree().quit(1)
+			return
+		print("TABLE_3D_ATMOSPHERE_PASS ", flames.size())
 	print("TABLE_3D_NATIVE_CAPTURE_PASS")
 	get_tree().quit()
 
@@ -1248,3 +1284,60 @@ func _check_card_face_cache() -> bool:
 			return false
 	print("TABLE_3D_FACE_CACHE_PASS ", face_viewports.size())
 	return true
+
+# Opt-in atmosphere pass. A/B keeps the same camera, cards, wizard and table.
+func _add_bay_light(pos: Vector3, tint: Color, energy: float, radius: float) -> void:
+	var light := OmniLight3D.new()
+	add_child(light)
+	light.position = pos
+	light.light_color = tint
+	light.light_energy = energy
+	light.omni_range = radius
+	light.shadow_enabled = false
+
+func _build_recessed_wall() -> void:
+	# Actual spaces behind the front pilasters, rather than painted depth.
+	_box(self, Vector3(17, 8, 0.4), Vector3(0, 4, -9.0), masonry)
+	_box(self, Vector3(3.7, 8, 0.45), Vector3(0, 4, -6.3), masonry)
+	for side: float in [-1.0, 1.0]:
+		_box(self, Vector3(2.2, 8, 0.45), Vector3(side * 7.4, 4, -6.3), masonry)
+		_box(self, Vector3(4.45, 1.45, 0.45), Vector3(side * 4.05, 0.725, -6.3), masonry)
+		_box(self, Vector3(4.45, 1.1, 0.45), Vector3(side * 4.05, 7.45, -6.3), masonry)
+		_box(self, Vector3(0.35, 8, 2.6), Vector3(side * 2.15, 4, -7.55), stone)
+		_box(self, Vector3(0.35, 8, 2.6), Vector3(side * 6.2, 4, -7.55), stone)
+		_box(self, Vector3(4.0, 0.2, 2.6), Vector3(side * 4.15, 1.43, -7.55), stone)
+
+func _build_bay_details(side: float) -> void:
+	for offset: float in [-1.65, 1.65]:
+		var x := side * 4.05 + offset
+		for z: float in [-6.35, -7.55, -8.5]:
+			_cylinder(self, 0.16, 0.22, 4.75, Vector3(x, 3.85, z), stone, 12)
+			_box(self, Vector3(0.55, 0.19, 0.55), Vector3(x, 6.16, z), stone)
+	# Repeated arches at different world depths are revealed by camera orbit.
+	for z: float in [-6.35, -7.55, -8.5]:
+		_gothic_arch(side * 4.05, z)
+	_add_bay_light(Vector3(side * 4.7, 2.65, -4.8), Color("ed712c"), 0.65, 3.0)
+
+func _make_candle_halo(pos: Vector3) -> MeshInstance3D:
+	if halo_shader == null:
+		halo_shader = Shader.new()
+		halo_shader.code = """
+shader_type spatial;
+render_mode unshaded, blend_add, depth_draw_never, cull_disabled;
+void vertex() {
+	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3]);
+}
+void fragment() {
+	float r = length((UV - vec2(0.5))*2.0);
+	float a = exp(-r*r*7.0)*(1.0-smoothstep(0.55,1.0,r));
+	ALBEDO = vec3(1.0,0.27,0.045);
+	ALPHA = a*0.19;
+}
+"""
+	var material := ShaderMaterial.new()
+	material.shader = halo_shader
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.64, 0.64)
+	var halo := _mesh(self, quad, pos, material)
+	halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return halo
