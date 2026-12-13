@@ -250,6 +250,8 @@ func _fixture(kind: String) -> void:
 					scene.route.choose(deal[0].id)
 					scene.route._complete("visual fixture")
 			scene._show_offers()
+			if OS.get_environment("MISDEAL_CARDS51") == "1":
+				await create_timer(0.72).timeout
 	elif kind == "intro_end":
 		scene.call("_show_frame", 5)
 	elif kind.begins_with("class_") and kind != "class_idle":
@@ -476,7 +478,7 @@ func _fixture(kind: String) -> void:
 				var seal := node.get_node("PrintedFooterSeal") as TextureRect
 				var mark := node.get_node("TarotTypeMark") as TextureRect
 				var boss: bool = String(data.id) == String(scene.RUN.BOSS_ID)
-				if not node.has_node("PrintedAperture") or node.size != Vector2(185 if OS.get_environment("MISDEAL_CARDS51") == "1" else 211,338) or node.get_node("DS3CardFrame").texture != printed.rank_face(category.text, OS.get_environment("MISDEAL_CARDS51") != "1") or not mark.visible or mark.texture == null or seal.visible == boss or hint.visible != boss or copy.text != scene.PRINTED_PREVIEWS.for_card(data) or copy.get_visible_line_count() != copy.get_line_count() or title.get_visible_line_count() != title.get_line_count() or title.get_rect().intersects(copy.get_rect()) or copy.get_rect().intersects(hint.get_rect()):
+				if not node.has_node("PrintedAperture") or not node.size.is_equal_approx(Vector2(185 if OS.get_environment("MISDEAL_CARDS51") == "1" else 211,338)) or node.disabled or node.get_node("DS3CardFrame").texture != printed.rank_face(category.text, OS.get_environment("MISDEAL_CARDS51") != "1") or not mark.visible or mark.texture == null or seal.visible == boss or hint.visible != boss or copy.text != scene.PRINTED_PREVIEWS.for_card(data) or copy.get_visible_line_count() != copy.get_line_count() or title.get_visible_line_count() != title.get_line_count() or title.get_rect().intersects(copy.get_rect()) or copy.get_rect().intersects(hint.get_rect()):
 					cards20_failures.append("Act II printed card " + String(data.id))
 					push_error("CARDS20_FAIL: Act II printed card " + String(data.id))
 			await _save(capture_name, path)
