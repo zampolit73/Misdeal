@@ -24,8 +24,8 @@ func _run() -> void:
 	var viewport_size := Vector2i(960, 540) if revision.ends_with("-960") else Vector2i(1280, 720)
 	root.size = viewport_size
 	state = root.get_node("RunState")
-	if args.size() == 3 and args[2] == "motion60":
-		await _record_motion()
+	if args.size() == 3 and args[2] in ["motion60", "right61", "road61", "road_left61"]:
+		await _record_motion(args[2])
 		return
 	var planned := 0
 	var kinds := ["main", "intro_open", "intro_end", "class_idle", "class_knight", "class_ranger", "class_mage", "table_two", "table_hover", "table_one", "table_held", "camp_rest_iv", "camp_rest_xii", "dossier_knight", "dossier_ranger", "dossier_mage", "dossier_lost", "fate_0", "fate_4", "fate_8", "fate_12", "fate_final", "reward_major_upgrade", "reward_bonus_upgrade", "reward_normal_loot", "reward_death_wager", "reward_elite_artifact", "reward_details", "upgrade_knight", "upgrade_ranger", "upgrade_mage", "event_moon_seal", "event_resolved", "event_blood_ledger", "event_chained_prisoner", "event_bone_tax", "event_unsent_letters", "event_last_signal", "event_banner_seamstress", "event_curse_forge", "shop_poor", "shop_rich", "shop_bought", "well_poor", "well_rich", "well_selected", "well_alternative", "end_victory", "end_defeat", "end_full", "battle_solo", "battle_duo", "battle_trio", "battle_orders4", "battle_orders5", "battle_wave"]
@@ -570,34 +570,66 @@ func _sheets() -> void:
 
 # Controlled presentation playback. Skip save writes and the transition to the
 # next scene so the final pose can be inspected. Run with --fixed-fps 60.
-func _record_motion() -> void:
+func _record_motion(kind: String) -> void:
 	state.call("reset_run")
 	state.call("choose_protagonist", "knight")
 	var ids: Array[String] = ["lost_purse", "whispering_well"]
 	state.set("current_offer_ids", ids)
-	scene = load("res://scenes/table/table.tscn").instantiate()
+	var road := kind.begins_with("road")
+	var second := kind in ["right61", "road61"]
+	var path := "dev/act2_southern_road_deck" if road else "table/table"
+	scene = load(ROOT + path + ".tscn").instantiate()
 	root.add_child(scene)
 	current_scene = scene
-	var left := scene.get_node("Cards/BonePatrolCard") as Button
-	var right := scene.get_node("Cards/GraveyardCard") as Button
+	var left: Button
+	var right: Button
+	if road:
+		scene.route.setup(4201)
+		scene._show_offers()
+		var pair: Array = scene.route.deal()
+		left = scene.screen.get_node("Offer_" + str(pair[0].id))
+		right = scene.screen.get_node("Offer_" + str(pair[1].id))
+	else:
+		left = scene.get_node("Cards/BonePatrolCard")
+		right = scene.get_node("Cards/GraveyardCard")
+	var chosen := right if second else left
+	var rejected := left if second else right
+	var selected_id := String(chosen.get_meta("card_id"))
 	var pilot := OS.get_environment("MISDEAL_CARDS51") == "1"
 	var narrow := [false, false]
 	for i in 132:
 		if i == 62:
-			left.mouse_entered.emit()
-			scene._animate_offer_lean(left, Vector2(-0.42, 0.35))
+			chosen.grab_focus()
+			chosen.mouse_entered.emit()
+			if not road:
+				scene._animate_offer_lean(chosen, Vector2(0.42 if second else -0.42, 0.35))
 		if i == 87:
-			left.button_down.emit()
+			chosen.button_down.emit()
 		if i == 94:
-			if left.disabled or not state.call("choose_card", "lost_purse"):
-				push_error("Cannot choose first offer")
+			if chosen.disabled:
 				quit(1)
 				return
-			scene.selection_locked = true
-			scene._disable_offer_buttons()
-			scene.hold_a_button.hide()
-			scene.hold_b_button.hide()
-			scene._animate_card_choice("lost_purse")
+			if road:
+				chosen.pressed.emit()
+				rejected.pressed.emit()
+				if scene.phase != "choosing" or scene.route.active.id != selected_id:
+					push_error("Road choice did not lock")
+					quit(1)
+					return
+			else:
+				if not state.call("choose_card", selected_id):
+					quit(1)
+					return
+				scene.selection_locked = true
+				scene._disable_offer_buttons()
+				scene.hold_a_button.hide()
+				scene.hold_b_button.hide()
+				scene._animate_card_choice(selected_id)
+		if i == 113 and pilot:
+			if not rejected.get_node("R3DealBack").visible or chosen.get_node("R3DealBack").visible or chosen.z_index <= rejected.z_index or absf(chosen.position.x + chosen.size.x * 0.5 - 640.0) > 1.0:
+				push_error("Invalid final pose")
+				quit(1)
+				return
 		await process_frame
 		if i < 45:
 			for k in 2:
@@ -613,7 +645,7 @@ func _record_motion() -> void:
 			if root.get_texture().get_image().save_jpg(destination.path_join("f%03d.jpg" % i), 0.97) != OK:
 				quit(1)
 				return
-	if pilot and (false in narrow or not right.get_node("R3DealBack").visible or left.get_node("R3DealBack").visible or absf(left.position.x + left.size.x * 0.5 - 640.0) > 1.0):
+	if pilot and (false in narrow or (road and (scene.phase != "card" or scene.route.active.id != selected_id))):
 		push_error("Invalid flip or choice pose " + str(narrow))
 		quit(1)
 		return
