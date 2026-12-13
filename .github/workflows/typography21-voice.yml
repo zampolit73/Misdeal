@@ -1,0 +1,62 @@
+name: Typography 2.1 Wizard voice A-B
+on:
+  push:
+    branches: [qa/typography21-wizard-voice]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ['0', '1']
+    env:
+      MISDEAL_TYPOGRAPHY21: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify bundled assets and import
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = "$env:RUNNER_TEMP/typography"
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          $hashes = @{
+            Regular = '058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74'
+            Bold = 'd754ba427cfe0bca54ae052384baa8f842da5bd6550ad4da024ac441e7a7d5ce'
+            Italic = '0e3dea9f8d613e006ccfa62201f33e265d19167bd0907725c3e145368b04fc2e'
+            BoldItalic = 'f17db8af71e24d2066b587546021d4f0b296be389512b658dec3c09affeb11a7'
+          }
+          foreach ($style in $hashes.Keys) {
+            $file = "assets/fonts/liberation/LiberationSerif-$style.ttf"
+            if ((Get-FileHash $file).Hash.ToLower() -ne $hashes[$style]) { throw "Font hash mismatch: $style" }
+          }
+          if (!(Test-Path assets/fonts/liberation/OFL.txt)) { throw 'License missing' }
+          $name = 'Godot_v4.7.2-stable_win64'
+          Invoke-WebRequest "https://github.com/godotengine/godot/releases/download/4.7.2-stable/$name.exe.zip" -OutFile "$env:RUNNER_TEMP/g.zip"
+          Expand-Archive "$env:RUNNER_TEMP/g.zip" "$env:RUNNER_TEMP/g"
+          $exe = "$env:RUNNER_TEMP/g/${name}_console.exe"
+          & $exe --headless --path . --editor --import --quit 2>&1 | Tee-Object "$dir/import.log"
+          if ($LASTEXITCODE -or (Select-String -Path "$dir/import.log" -Pattern 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' -Quiet)) { throw 'Import failed' }
+      - name: Native game screens without QA flags
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = "$env:RUNNER_TEMP/g/Godot_v4.7.2-stable_win64_console.exe"
+          foreach ($width in 1280,960) {
+            $height = if ($width -eq 960) { 540 } else { 720 }
+            $rev = if ($width -eq 960) { "$env:GITHUB_SHA-960" } else { "$env:GITHUB_SHA" }
+            $out = "$env:RUNNER_TEMP/typography/$width".Replace('\','/')
+            New-Item -ItemType Directory -Force $out | Out-Null
+            & $exe --path . --windowed --resolution "${width}x${height}" --rendering-method gl_compatibility --rendering-driver opengl3_angle --audio-driver Dummy --script res://scripts/dev/visual_polish_matrix.gd -- $out $rev "main,table_two,battle_solo,battle_orders5" 2>&1 | Tee-Object "$out/native.log"
+            if ($LASTEXITCODE -or !(Select-String -Path "$out/native.log" -Pattern 'VISUAL_MATRIX_PASS: 4 ' -Quiet) -or (Select-String -Path "$out/native.log" -Pattern 'SCRIPT ERROR|Parse Error|Parser Error|CARDS20_FAIL' -Quiet)) { throw "Native matrix failed: $width" }
+            $manifest = Get-Content "$out/manifest.json" -Raw | ConvertFrom-Json
+            if ($manifest.frames.Count -ne 4 -or $manifest.viewport[0] -ne $width -or $manifest.viewport[1] -ne $height) { throw "Manifest mismatch: $width" }
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: typography21-windows-${{ matrix.variant }}
+          path: ${{ runner.temp }}/typography

@@ -555,6 +555,13 @@ func _save(label: String, path: String) -> void:
 		quit(1)
 	var text: Array[Dictionary] = []
 	_collect(scene,text)
+	for node_name in ["Tagline", "WizardLine", "WizardCommentary"]:
+		var voice := scene.get_node_or_null(node_name) as Label
+		if voice != null and voice.is_visible_in_tree():
+			var face := voice.get_theme_font("font")
+			print("TYPOGRAPHY21_VOICE ", JSON.stringify({"frame":label,"node":node_name,"text":voice.text,"point":voice.get_theme_font_size("font_size"),"face":face.resource_path,"lines":voice.get_line_count(),"visible_lines":voice.get_visible_line_count(),"tooltip":voice.tooltip_text,"bounds":str(voice.size)}))
+			if OS.get_environment("MISDEAL_TYPOGRAPHY21") == "1" and node_name == "Tagline" and voice.get_line_count() != voice.get_visible_line_count():
+				cards20_failures.append("Wizard greeting clipped")
 	manifest.append({"name":label,"scene":path,"party":state.get("party_roles").duplicate(),"active_card":state.get("active_card_id"),"gold":state.get("gold"),"controls":text})
 	print("MATRIX_FRAME: ",label)
 

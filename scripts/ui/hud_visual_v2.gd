@@ -94,8 +94,10 @@ static func refresh_table_stats(scene: Control, progress_override := "", conditi
 
 
 static func fit_wizard_line(label: Label) -> void:
-	_style_text(label, 16, COPY, _font(false, true), HORIZONTAL_ALIGNMENT_LEFT)
-	_fit_copy(label, WIZARD_COPY, 16, 13, 2, COPY)
+	var preview := OS.get_environment("MISDEAL_TYPOGRAPHY21") == "1"
+	var point := 20 if preview else 16
+	_style_text(label, point, COPY, _font(preview, true), HORIZONTAL_ALIGNMENT_LEFT)
+	_fit_copy(label, WIZARD_COPY, point, 13, 2, COPY)
 
 
 static func apply_battle(scene: Control) -> void:
@@ -173,8 +175,10 @@ static func fit_battle_enemy(label: Label) -> void:
 
 
 static func fit_battle_commentary(label: Label) -> void:
-	_battle_text(label, 17, COPY, _font(false, true), HORIZONTAL_ALIGNMENT_CENTER)
-	_fit_copy(label, BATTLE_WIZARD_COPY, 17, 12, 2, COPY)
+	var preview := OS.get_environment("MISDEAL_TYPOGRAPHY21") == "1"
+	var point := 21 if preview else 17
+	_battle_text(label, point, COPY, _font(preview, true), HORIZONTAL_ALIGNMENT_CENTER)
+	_fit_copy(label, BATTLE_WIZARD_COPY, point, 12, 2, COPY)
 
 
 static func _battle_text(label: Label, point: int, tint: Color, font: Font, alignment: HorizontalAlignment) -> void:
