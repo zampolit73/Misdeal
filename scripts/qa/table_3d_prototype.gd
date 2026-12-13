@@ -371,8 +371,8 @@ func _build_wizard() -> void:
 		_tailor_sleeve(arm, side)
 		var hand := Node3D.new()
 		arm.add_child(hand)
-		hand.position = Vector3(-side * 0.05, 0.274, 0.08)
-		_sculpt_hand(hand, side, _surface(Color("946554"), 0.0, 0.81, 3))
+		hand.position = Vector3(-side * 0.05, 0.225, 0.08)
+		_sculpt_hand(hand, side, _surface(Color("775045"), 0.0, 0.81, 3))
 
 # Cross sections from neck through elbow to wrist. The seam follows the
 # outside of the arm, keeping the cuff weave continuous across the bend.
@@ -1004,20 +1004,50 @@ func _sculpt_face(parent: Node3D, skin: Material) -> void:
 	_mesh(parent, st.commit(), Vector3.ZERO, skin)
 
 func _sculpt_hand(parent: Node3D, side: float, skin: Material) -> void:
-	# Palm, four tapering articulated fingers, and inward thumb.
-	var x := side * 1.78
-	_loft(parent,[Vector3(x,0.22,1.37),Vector3(x,0.17,1.53),Vector3(x,0.15,1.66)],[Vector2(0.15,0.10),Vector2(0.22,0.095),Vector2(0.19,0.075)],skin,0.035,24)
-	var nails := _surface(Color("9d7b65"),0.0,0.72,3)
-	for i: int in range(4):
-		var fx := x + (float(i)-1.5)*0.105
-		var end_z := 1.94-absf(float(i)-1.55)*0.062
-		_loft(parent,[Vector3(fx,0.15,1.60),Vector3(fx+side*0.009,0.18,1.73),Vector3(fx+side*0.014,0.12,end_z-0.04),Vector3(fx+side*0.014,0.095,end_z)],[Vector2(0.053,0.058),Vector2(0.05,0.052),Vector2(0.044,0.041),Vector2(0.025,0.025)],skin,0.035,16)
-		_sphere(parent,Vector3(fx+side*0.014,0.136,end_z-0.04),Vector3(0.061,0.021,0.075),nails)
-		if i==1:
-			var ring := _ring(parent,0.058,0.026,Vector3(fx,0.16,1.69),gold)
-			ring.rotation.x=PI/2.0
-			_sphere(parent,Vector3(fx,0.225,1.69),Vector3(0.095,0.045,0.09),red)
-	_loft(parent,[Vector3(x-side*0.15,0.19,1.49),Vector3(x-side*0.25,0.13,1.61),Vector3(x-side*0.28,0.10,1.72)],[Vector2(0.078,0.065),Vector2(0.06,0.052),Vector2(0.033,0.035)],skin,0.035,16)
+	# Each knuckle spans four columns of the same palm. Side walls start
+	# only at the web. Fixed transverse axes avoid twisting at the joints.
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var ends := [1.94, 1.99, 1.95, 1.88]
+	for digit: int in range(4):
+		var last: Array[Vector3] = []
+		var end: float = ends[digit]
+		var axis := float(digit) - 1.5
+		for row: int in range(10):
+			var loop: Array[Vector3] = []
+			var z: float = [1.32,1.45,1.55,1.62,1.69,1.75,end-0.085,end-0.04,end-0.012,end][row]
+			var y: float = [0.23,0.20,0.18,0.17,0.165,0.158,0.144,0.118,0.115,0.115][row]
+			var height: float = [0.11,0.111,0.108,0.091,0.064,0.057,0.06,0.047,0.035,0.006][row]
+			var width: float = [0.036,0.044,0.048,0.049,0.046,0.042,0.043,0.039,0.031,0.005][row]
+			for j: int in range(10):
+				var u := float(j if j < 5 else 9-j)*0.5-1.0
+				var sign_y := 1.0 if j < 5 else -1.0
+				var x := (2.0*axis+u)*width
+				var profile := 1.0 - 0.38*pow(x/0.20,2.0)
+				if row >= 4:
+					x = axis*(0.098 + 0.002*(row-4)) + u*width
+					profile = sqrt(1.0-0.96*u*u)
+				elif row >= 2:
+					profile += (1.0-u*u)*0.14
+				loop.append(Vector3(side*(1.78+x),y+sign_y*height*profile,z))
+			if row > 0:
+				for j: int in range(10):
+					if row <= 3 and ((j == 4 and digit < 3) or (j == 9 and digit > 0)):
+						continue
+					var k := (j+1)%10
+					for p: Vector3 in [last[j],loop[j],loop[k],last[j],loop[k],last[k]]:
+						st.add_vertex(p)
+			last = loop
+		for j: int in range(1,9):
+			for p: Vector3 in [last[0],last[j],last[j+1]]:
+				st.add_vertex(p)
+	st.index()
+	st.generate_normals()
+	_mesh(parent, st.commit(), Vector3.ZERO, skin)
+	var ring := _ring(parent,0.061,0.024,Vector3(side*1.83,0.165,1.69),gold)
+	ring.rotation.x = PI/2.0
+	_sphere(parent,Vector3(side*1.83,0.228,1.69),Vector3(0.078,0.043,0.078),red)
+	_loft(parent,[Vector3(side*1.65,0.19,1.47),Vector3(side*1.56,0.155,1.59),Vector3(side*1.53,0.116,1.72),Vector3(side*1.54,0.115,1.76)],[Vector2(0.082,0.072),Vector2(0.066,0.056),Vector2(0.046,0.043),Vector2(0.018,0.018)],skin,0.0,16)
 
 func _floor_candelabrum(p: Vector3) -> void:
 	# All rear flames now have a continuous physical path to the floor.
