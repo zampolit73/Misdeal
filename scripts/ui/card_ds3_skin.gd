@@ -180,6 +180,7 @@ static func apply_table(button: Button, legacy_gallery: bool = false, printed_fa
             var rule := _new_art(button, "PrintedOfferRule", PRINTED.offer_rule(), Vector2(144, 10))
             rule.position = Vector2(33.5, 240)
             title.add_theme_constant_override("line_spacing", -2)
+            title.uppercase = true
         var seal := _new_art(button, "PrintedFooterSeal", PRINTED.seal(), Vector2(146, 21))
         seal.position = Vector2(32.5, 308)
         action.self_modulate.a = 0.0
@@ -373,6 +374,9 @@ static func apply_inspection(host: Control, illustration: TextureRect) -> bool:
     category.autowrap_mode = TextServer.AUTOWRAP_OFF
     var title := UNIFIED.label(host, "DS3InspectCardTitle", "", Rect2(AT + Vector2(13, 194), Vector2(185, 48)), 18, PRINTED.INK, true)
     title.max_lines_visible = 3
+    if OS.get_environment("MISDEAL_CARDS51") == "1":
+        title.uppercase = true
+        title.add_theme_constant_override("line_spacing", -2)
     var hint := UNIFIED.label(host, "DS3InspectCardHint", "ИЗ КНИГИ СУДЬБЫ", Rect2(AT + Vector2(13, 260), Vector2(185, 25)), 12, PRINTED.INK)
     var seal := _new_art(host, "DS3InspectPrintedSeal", PRINTED.seal(), Vector2(146, 21))
     seal.position = AT + Vector2(32.5, 310)

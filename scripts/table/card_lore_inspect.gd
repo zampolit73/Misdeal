@@ -225,6 +225,9 @@ func _fit_line(label: Label, preferred: int, smallest: int) -> void:
 
 
 func _fit_physical_title(label: Label) -> void:
+	if label.uppercase:
+		CARD_DS3_SKIN.fit_table_copy(label, 18, 12, 2)
+		return
 	var font := label.get_theme_font("font")
 	for point in [18, 17, 16, 15, 14, 13, 12]:
 		label.add_theme_font_size_override("font_size", point)
