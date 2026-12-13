@@ -418,7 +418,6 @@ static func apply_inspection(host: Control, illustration: TextureRect) -> bool:
     if OS.get_environment("MISDEAL_CARDS51") != "0":
         title.uppercase = true
         title.add_theme_constant_override("line_spacing", -2)
-            body.add_theme_constant_override("line_spacing", -2)
     var hint := UNIFIED.label(host, "DS3InspectCardHint", "ИЗ КНИГИ СУДЬБЫ", Rect2(AT + Vector2(13, 260), Vector2(185, 25)), 12, PRINTED.INK)
     var seal := _new_art(host, "DS3InspectPrintedSeal", PRINTED.seal(), Vector2(146, 21))
     seal.position = AT + Vector2(32.5, 310)
