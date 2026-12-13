@@ -218,6 +218,28 @@
   ],
   "new_resources": [
     {
+      "id": "event-liberation-serif",
+      "status": "verified",
+      "origin": "third-party",
+      "author": "Google Corporation and Red Hat, Inc.",
+      "source_url": "https://github.com/liberationfonts/liberation-fonts/files/7261482/liberation-fonts-ttf-2.1.5.tar.gz",
+      "revision": "2.1.5",
+      "obtained_on": "2026-12-13",
+      "licenses": [
+        "OFL-1.1"
+      ],
+      "license_files": [
+        "assets/fonts/liberation/OFL.txt"
+      ],
+      "evidence": "docs/provenance/event-serif.md",
+      "files": {
+        "assets/fonts/liberation/LiberationSerif-Bold.ttf": "d754ba427cfe0bca54ae052384baa8f842da5bd6550ad4da024ac441e7a7d5ce",
+        "assets/fonts/liberation/LiberationSerif-Italic.ttf": "0e3dea9f8d613e006ccfa62201f33e265d19167bd0907725c3e145368b04fc2e",
+        "assets/fonts/liberation/LiberationSerif-Regular.ttf": "058ea80864aef09a23f45cbec2bb5400bc3dfbdea01c3f10538a21fcb497fb74",
+        "assets/fonts/liberation/OFL.txt": "93fed46019c38bbe566b479d22148e2e8a1e85ada614accb0211c37b2c61c19b"
+      }
+    },
+    {
       "id": "sprite-review-contact-sheet",
       "status": "verified",
       "origin": "original",
