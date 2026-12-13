@@ -1,4 +1,12 @@
-# Table 3D prototype — V0.13a dealer study
+# Table 3D prototype — V0.14b skinned dealer preview
+
+**Table 3D V0.14b (2026-12-13)** Body preview (source checkout only). Keep V0.14b as a separate QA candidate. Both sizes passed, 12 scene frames plus nine gesture samples. Improved shoulder folds, no obvious wrist separation in the sampled sweep. Hands remain stiff and the face and hall still fall below 2D.
+
+- Open scenes/qa/table_3d_body_preview.tscn via F6. The existing prototype stays V0.13a. R resets, 1/2 selects. External PackedScene still takes priority. No production loading, save or transition changes.
+- Blender 4.3.2 script tools/table_3d/dealer_body.py builds body.glb. See PROVENANCE.md. One Skeleton3D drives chest and two shoulder/elbow/wrist chains. Separate skinned mantle, sleeves, hands, rings. Each hand voxel-unioned and reduced to 993 vertices. Shoulders act as anchors. Head, hood and beard still use the prior procedural pivot. No individual finger bones. Joint pose via GDScript, no baked full-character clip.
+- 23ddb74 native run 49156907981 / 16694585549: 12 frames, both scene entries at 1280x720 and 960x540. First rig too bright and angular. f310c95 uses subdivided cloth, narrower darker trim. Run 49157530866 / 16694547223. Compare with historical Windows 2D table_two.png 16682913672. CI uses llvmpipe, V-Sync unsupported. Treat the gesture samples as pose evidence only.
+- Headless Godot 4.7.2, both directions sampled at 76 steps each using the hand vertices transformed by their wrist bone. Lowest Y about 1.414 at rest and 1.672 at apex. This does not prove collision-free contact with every book detail. DEV license inventory 895/895, eight existing warnings, zero errors. No release review.
+- Next: correct hood/shoulder continuity and palm detail, then inspect full-speed motion and contact shadows. No integration until art and performance are verified.
 
 **Table 3D V0.13a (2026-12-13)** Native review of dc9b221. 4f01ea6 joins the four finger roots to the palm. Run 49154872279 passed both resolutions and PackedScene smoke (16694045332). Hands now visible over books, fingers angular and shoulders too dark versus 2D. Keep QA only.
 
