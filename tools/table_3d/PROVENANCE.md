@@ -8,7 +8,7 @@ The GLB is a QA-only study under .gdignore, loaded from source by the preview
 scene. No release approval or third-party license grant implied. Review
 rights and complete distribution inventory before any runtime promotion.
 
-body.glb SHA-256 b21c04f63548d57dd9c65d7da2553f4f0665519ac129d05768fe1481464049f8
+body.glb SHA-256 5b3e254e82cd460a4561ae529e2498c09033f3925fda5fd90c578446eec381e0
 
 Run the command in dealer_body.py from the project root for a new candidate.
 Recheck geometry, material appearance and digest before replacing this revision.
@@ -17,3 +17,5 @@ V0.13a comparison shader scripts/qa/dealer_velvet.gdshader was authored
 directly in Godot's spatial shader language for the same project in
 dc9b221. It uses only UV arithmetic and numeric color constants. No
 external source, textures, imported templates or dependencies.
+
+V0.15 (14 December 2026) adds original scripted facial topology, cowl and shoulder folds on the same rig. The shader samples the existing C crop of assets/pixel/table/d416_clean_center/table_clean.webp at runtime. No new image or external resource is embedded in the GLB.

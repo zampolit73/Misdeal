@@ -40,6 +40,8 @@ var capture_mode: bool = false
 var camera: Camera3D
 const DEALER_BODY := preload("res://scripts/qa/dealer_body.gd")
 @export var preview_body := false
+@export var preview_head := false
+var gaze_yaw := 0.0
 var body_study: DEALER_BODY
 var head_joint: Node3D
 var arm_joints: Array[Node3D] = []
@@ -349,6 +351,11 @@ func _build_wizard() -> void:
 			body_study.free()
 			body_study = null
 			push_error("TABLE_3D_BODY_FAIL")
+	if preview_head and body_study != null and approved_art != null:
+		var print_map := ImageTexture.create_from_image(approved_art.get_region(Rect2i(589, 103, 103, 145)))
+		body_study.reveal_head(_portrait_material(print_map))
+		print("TABLE_3D_HEAD_PASS")
+		return
 	if body_study == null:
 		_loft(wizard, [Vector3(0, 0.0, 0), Vector3(0, 0.75, -0.03), Vector3(0, 1.32, 0), Vector3(0, 1.63, -0.05)], [Vector2(1.18, 0.54), Vector2(0.94, 0.51), Vector2(0.90, 0.48), Vector2(0.47, 0.33)], cloth, 0.10)
 	# An actual open hood, not a sphere over a face. Its forward rim is
@@ -428,8 +435,13 @@ func _animate_dealer(delta: float) -> void:
 	var turn := 0.0 if focus < 0 else (-0.17 if focus == 0 else 0.17)
 	var blend := 1.0 - exp(-5.5 * delta)
 	var beat := sin(PI * clampf(gesture_age / 1.24, 0.0, 1.0))
-	head_joint.rotation.y = lerpf(head_joint.rotation.y, turn, blend)
-	head_joint.rotation.x = 0.014 * sin(clock*1.35) + beat*0.085
+	gaze_yaw = lerpf(gaze_yaw, turn, blend)
+	var pitch := 0.014 * sin(clock*1.35) + beat*0.085
+	if head_joint != null:
+		head_joint.rotation.y = gaze_yaw
+		head_joint.rotation.x = pitch
+	elif body_study != null:
+		body_study.aim(gaze_yaw, pitch)
 	if body_study != null:
 		body_study.pose(clock, selected, beat)
 		return
@@ -1467,3 +1479,26 @@ void fragment() {
 	var halo := _mesh(self, quad, pos, material)
 	halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return halo
+
+# UVs are authored in the rest mesh so turning the head never slides
+# the approved ink across the moving surface.
+func _portrait_material(texture: Texture2D) -> ShaderMaterial:
+	var shader := Shader.new()
+	shader.code = """
+shader_type spatial;
+render_mode cull_disabled;
+uniform sampler2D portrait : source_color, filter_linear, repeat_disable;
+void fragment(){
+	vec3 ink = texture(portrait, clamp(UV, vec2(0.001), vec2(0.999))).rgb;
+	float fade = smoothstep(0.0, 0.10, UV.y) * (1.0 - smoothstep(0.88, 0.975, UV.y));
+	float silver = smoothstep(0.30, 0.46, UV.y);
+	vec3 tint = mix(vec3(1.0,0.93,0.88),vec3(0.85,1.0,1.13),silver);
+	ALBEDO = ink * tint * fade;
+	EMISSION = ink * tint * fade * 0.29;
+	ROUGHNESS = 0.91;
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	mat.set_shader_parameter("portrait", texture)
+	return mat

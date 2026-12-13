@@ -37,6 +37,7 @@ def joint(name,point,parent=None):
         b.parent=bones[parent]
 
 joint('Chest',(0,.35,0))
+joint('Head',(0,1.58,.21),'Chest')
 for side,s in [(-1,'L'),(1,'R')]:
     joint('Shoulder'+s,(side*.69,1.39,0),'Chest')
     joint('Elbow'+s,(side*1.33,.56,.48),'Shoulder'+s)
@@ -174,5 +175,112 @@ for side,s in [(-1,'L'),(1,'R')]:
             pts.append(p+r*(cos(a)*u+.86*sin(a)*v))
     garment('Sleeve'+s,pts,n,weights,lambda i,j:2 if i in (15,17) else 1 if i>=14 or j == 15 else 0)
     make_hand(side,s)
+
+# Crown, facing and shoulder fall. The face opening is offset toward
+# the player. The lower skirt stays with the mantle as the head turns.
+from math import exp
+
+def surface(name, points, n, mats, stripe, weights, portrait=False):
+    faces=[]
+    for row in range(len(points)//n-1):
+        for j in range(n):
+            p=row*n+j
+            q=row*n+(j+1)%n
+            faces.append((p,q,q+n,p+n))
+    mesh=bpy.data.meshes.new(name)
+    mesh.from_pydata(points,[],faces)
+    mesh.update()
+    obj=bpy.data.objects.new(name,mesh)
+    scene.collection.objects.link(obj)
+    for m in mats:
+        m.use_backface_culling=False
+        mesh.materials.append(m)
+    uv=mesh.uv_layers.new()
+    for f in mesh.polygons:
+        i,j=divmod(f.index,n)
+        f.material_index=stripe(i,j)
+        for k,l in enumerate(f.loop_indices):
+            v=points[mesh.loops[l].vertex_index]
+            if portrait:
+                uv.data[l].uv=(.5+v.x/.755,1-(2.20-v.z)/1.26)
+            else:
+                uv.data[l].uv=((j+int(k in (1,2)))/n,(i+int(k>=2))/(len(points)//n-1))
+    def skinning(v):
+        w=weights[v.index]
+        return {'Head':w,'Chest':1-w}
+    bind(obj,skinning)
+
+# One continuous skull, jaw and beard surface. Profile sections include
+# the chin break, mouth, alar wings, orbital recesses and cheek planes.
+profile=[
+    (2.46,.01,.33,.03),(2.42,.19,.33,.16),(2.34,.272,.341,.233),
+    (2.24,.309,.35,.266),(2.16,.312,.36,.26),(2.125,.306,.37,.248),
+    (2.079,.297,.38,.232),(2.038,.289,.39,.238),(2.00,.282,.404,.238),
+    (1.965,.271,.414,.229),(1.93,.264,.43,.217),(1.90,.255,.45,.205),
+    (1.864,.259,.46,.232),(1.835,.266,.47,.219),(1.809,.27,.472,.215),
+    (1.781,.271,.48,.22),(1.749,.278,.49,.21),(1.69,.289,.52,.226),
+    (1.60,.28,.565,.204),(1.51,.265,.621,.178),(1.405,.236,.671,.142),
+    (1.284,.204,.709,.126),(1.167,.169,.752,.094),(1.065,.122,.78,.061),
+    (.997,.075,.802,.033),(.967,.006,.814,.003)]
+points=[]
+n=96
+for y,w,c,d in profile:
+    for j in range(n):
+        a=tau*j/n
+        x=w*sin(a)
+        z=c+d*cos(a)
+        def relief(cx,cy,rx,ry):
+            return exp(-((abs(x)-cx)/rx)**2-((y-cy)/ry)**2)
+        height=(.136*relief(0,2.019,.049,.123)+.099*relief(0,1.968,.060,.042)
+                +.056*relief(.062,1.96,.033,.029)-.028*relief(.049,1.929,.023,.018)
+                -.05*relief(.132,2.079,.082,.035)+.061*relief(.122,2.144,.095,.032)
+                +.049*relief(.177,2.004,.059,.059)+.039*relief(.071,1.867,.056,.046)
+                -.023*relief(.026,1.811,.12,.012))
+        hair=min(1,max(0,(1.82-y)*6))
+        z+=max(0,cos(a))**2*height+hair*w*.088*sin(15*a+5*y+sin(a*4))
+        x+=hair*.015*sin(11*y)
+        points.append(xyz((x,y,z)))
+surface('Visage',points,n,[skin],lambda i,j:0,[1]*len(points),True)
+
+hood=material('Midnight',(.011,.009,.017))
+lining=material('Shadow',(.002,.001,.003))
+# z, width, axis, upper radius, lower drop
+rings=[(-.57,.02,2.1,.03,.03),(-.47,.395,2.11,.54,.65),
+       (-.21,.55,2.10,.64,.76),(.08,.594,2.04,.65,.90),
+       (.32,.58,2.02,.604,.92),(.52,.52,1.995,.51,.92),
+       (.69,.451,1.98,.422,.84),(.79,.393,1.97,.332,.79),
+       (.82,.382,1.97,.303,.78),(.818,.364,1.97,.286,.755),
+       (.78,.357,1.97,.275,.73),(.65,.365,1.97,.269,.66),
+       (.40,.366,1.97,.279,.54),(.19,.305,1.97,.31,.49),
+       (.125,.015,1.97,.01,.01)]
+points,weights=[],[]
+for i,(z,w,y,top,low) in enumerate(rings):
+    for j in range(n):
+        a=tau*j/n
+        t=cos(a)
+        fall=max(0,-t)
+        flare=fall**1.35 if 1<i<8 else 0
+        ripple=(.038*sin(9*a+i*.37)+.016*sin(17*a-.48*i))*min(1,w*3)
+        h=y+t*(top if t>=0 else low)+.055*max(0,t)**9
+        x=sin(a)*w*(1+ripple+.76*flare)
+        forward=z+.095*max(0,t)**4*min(1,i/7)-.23*fall**3
+        points.append(xyz((x,h+abs(t)*ripple*.42,forward)))
+        weights.append(min(1,max(0,(h-1.21)/.63)))
+surface('Cowl',points,n,[hood,wine,lining],lambda i,j:1 if i in (7,8) else 2 if i>=9 else 0,weights)
+
+# Bias-cut shoulder cape set into the hood, with alternating deep folds.
+points,weights=[],[]
+for row in range(13):
+    t=row/12
+    for j in range(n):
+        a=tau*j/n
+        fold=.047*sin(10*a+1.9*t)+.023*cos(16*a-2*t)
+        x=sin(a)*(.389+.769*t)*(1+fold)
+        front=max(0,cos(a))
+        h=1.80-.20*t-.26*t*t-.51*t*front**6+fold*t
+        z=cos(a)*(.345+.19*t)+.187*front**4+fold*.7
+        points.append(xyz((x,h,z)))
+        weights.append(.58*(1-t)**2)
+surface('Mantlet',points,n,[velvet,wine],lambda i,j:int(i==10),weights)
 
 bpy.ops.export_scene.gltf(filepath=sys.argv[-1],export_format='GLB',export_skins=True,export_animations=False)

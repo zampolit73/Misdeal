@@ -4,6 +4,8 @@ var rig: Skeleton3D
 var elbows: Array[int] = []
 var wrists: Array[int] = []
 var chest: int
+var head: int
+var portrait: MeshInstance3D
 
 func mount() -> bool:
 	var doc := GLTFDocument.new()
@@ -18,6 +20,10 @@ func mount() -> bool:
 	if rig == null:
 		return false
 	chest = rig.find_bone("Chest")
+	head = rig.find_bone("Head")
+	portrait = model.find_child("Visage", true, false) as MeshInstance3D
+	if head < 0 or portrait == null:
+		return false
 	for suffix: String in ["L", "R"]:
 		elbows.append(rig.find_bone("Elbow"+suffix))
 		wrists.append(rig.find_bone("Wrist"+suffix))
@@ -27,7 +33,17 @@ func mount() -> bool:
 	for mesh: MeshInstance3D in meshes:
 		if mesh.skin == null:
 			return false
-	return meshes.size() == 7
+		if mesh.name in [&"Visage", &"Mantlet", &"Cowl"]:
+			mesh.hide()
+	return meshes.size() == 10
+
+func reveal_head(ink: Material) -> void:
+	portrait.material_override = ink
+	for part: String in ["Visage", "Cowl", "Mantlet"]:
+		(rig.find_child(part, true, false) as MeshInstance3D).show()
+
+func aim(yaw: float, pitch: float) -> void:
+	rig.set_bone_pose_rotation(head, Quaternion(Vector3.UP, yaw) * Quaternion(Vector3.RIGHT, pitch))
 
 func pose(time: float, selected: int, beat: float) -> void:
 	# Rotate the chest about the vertical to keep both hands supported.
@@ -41,6 +57,13 @@ func pose(time: float, selected: int, beat: float) -> void:
 func check_motion() -> bool:
 	pose(0, -1, 0)
 	rig.force_update_all_bone_transforms()
+	for yaw: float in [-0.17, 0.17]:
+		aim(yaw, 0.085)
+		rig.force_update_all_bone_transforms()
+		var nose := rig.get_bone_global_pose(head) * Vector3(0, 0.39, 0.61)
+		if nose.x * signf(yaw) < 0.09:
+			return false
+	aim(0.0, 0.0)
 	var rest := [rig.get_bone_global_pose(wrists[0]).origin, rig.get_bone_global_pose(wrists[1]).origin]
 	for pick: int in range(2):
 		pose(0, pick, 1)
