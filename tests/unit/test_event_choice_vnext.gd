@@ -29,6 +29,7 @@ func test_every_production_event_has_readable_cards_for_solo_and_trio() -> void:
 			await get_tree().process_frame
 			var row := event.get_node("Choices" if definition.target_path == WELL.resource_path else "Panel/Choices") as HBoxContainer
 			assert_eq(row.get_global_rect(), Rect2(96, 169, 1088, 454), definition.card_id)
+			var wear_patterns: Array[Texture2D] = []
 			var visible_cards := 0
 			var row_expansion := -1
 			for card: Button in row.get_children():
@@ -48,6 +49,13 @@ func test_every_production_event_has_readable_cards_for_solo_and_trio() -> void:
 					assert_eq(frame.get_global_rect(), card.get_global_rect(), definition.card_id)
 					assert_eq(frame.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 					assert_eq(frame.texture, EVENT_SKIN.decision_face())
+					var wear := card.get_node("DecisionWear") as TextureRect
+					assert_not_null(wear.texture)
+					assert_false(wear.texture in wear_patterns, "Unique folds per visible choice")
+					wear_patterns.append(wear.texture)
+					assert_eq(wear.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+					assert_eq(wear.get_rect(), frame.get_rect())
+					assert_lt(wear.z_index, art.z_index)
 					assert_not_null(frame.get_node_or_null("PaperStock"))
 					assert_true(SKIN.is_open_face(frame))
 					var aperture := card.get_node("DecisionPrintedAperture") as TextureRect

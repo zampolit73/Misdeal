@@ -20,7 +20,7 @@ static func serif(bold: bool = false) -> Font:
 # Decision cards need uninterrupted paper for their live cost/effect rows.
 # The source stock's fixed central rule belongs to the offer grid, not this grid.
 static func decision_face() -> Texture2D:
-	return PRINTED.unruled_face()
+	return PRINTED.rank_face("", false, true)
 
 
 static func paper_ink(legacy: Color) -> Color:
@@ -33,7 +33,7 @@ static func paper_ink(legacy: Color) -> Color:
 	return PAPER_INK
 
 
-static func mount(button: Button, extent: Vector2, printed := false) -> void:
+static func mount(button: Button, extent: Vector2, printed := false, slot := 0) -> void:
 	UNIFIED.blank_button(button)
 	var stock: Dictionary = {}
 	if printed:
@@ -43,6 +43,15 @@ static func mount(button: Button, extent: Vector2, printed := false) -> void:
 	var art := button.get_node("ChoiceArt") as TextureRect
 	art.z_index = 1
 	if printed:
+		var wear := TextureRect.new()
+		wear.name = "DecisionWear"
+		wear.texture = PRINTED.wear_for("choice_" + str(slot * 2))
+		wear.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		wear.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		wear.self_modulate.a = 0.65
+		button.add_child(wear)
+		button.move_child(wear, art.get_index())
+		UNIFIED.place(wear, Rect2(Vector2.ZERO, extent))
 		var aperture := TextureRect.new()
 		aperture.name = "DecisionPrintedAperture"
 		aperture.texture = PRINTED.aperture()

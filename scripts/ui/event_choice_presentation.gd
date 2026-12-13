@@ -183,7 +183,7 @@ func _build_card(button: Button, index: int, width: int) -> bool:
 	art.modulate = Color("d6cec8") if button.disabled else Color.WHITE
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_place(art, UNIFIED.art_rect(button.custom_minimum_size, SKIN.SPLIT))
-	SKIN.mount(button, button.custom_minimum_size, printed_pilot)
+	SKIN.mount(button, button.custom_minimum_size, printed_pilot, index)
 	_shade_card(button, 0.95 if button.disabled else 1.0)
 	var category := _label(button, "ActionType", "%s  /  %s" % [ROMAN[index], kind],
 		Rect2(20, 8, width - 40, 34), 16, accent, false)

@@ -1,4 +1,5 @@
 # Misdeal — changelog
+**Cards 6.4** — Quieter parchment behind event text, finer ink borders and separate folds on adjacent choices.
 **Cards 6.3** — Closing Fate restores the initiating card or Hold control. Up and Down link each offer to its Hold button. After holding, focus moves to the other offer.
 **Cards 6.2.1** — [Windows and Linux review complete](/docs/qa/CARDS_62.md). Long titles and descriptions fit on hosted Windows. Local F5 remains open. Keep artwork frozen.
 **Cards 6.2** — Both acts now deal printed cards with matching turns and discard motion. Arrow keys focus an offer, I opens details and Escape restores focus. Original illustrations retained.

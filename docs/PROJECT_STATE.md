@@ -1,4 +1,5 @@
 # Misdeal — project state
+**Cards 6.4** — [Decision parchment](qa/CARDS_64.md) integrated for both acts. Other surfaces and illustrations unchanged.
 **Cards 6.3** — [Hold and Fate keyboard return](qa/CARDS_62.md). Both sides verified, original illustrations retained.
 **Cards 6.2.1** — [Windows and Linux review complete](/docs/qa/CARDS_62.md). Long titles and descriptions fit on hosted Windows. Local F5 remains open. Keep artwork frozen.
 **Cards 6.2** — [Printed table offers](/docs/qa/CARDS_62.md) are the default in both acts. Original art retained. Keyboard inspection and focus return verified headlessly.
