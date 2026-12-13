@@ -2,6 +2,11 @@ name: Table 3D prototype native preview
 on:
   push:
     branches: [qa/table-3d-prototype]
+    paths:
+      - 'scripts/qa/table_3d_prototype.gd'
+      - 'scripts/qa/table_3d_wizard_asset_smoke.gd'
+      - 'scenes/qa/table_3d_prototype.tscn'
+      - '.github/workflows/table-3d-prototype.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,6 +36,8 @@ jobs:
             export MISDEAL_TABLE3D_CAPTURE="$PWD/evidence/$size"
             LIBGL_ALWAYS_SOFTWARE=1 timeout 120s xvfb-run -a "$godot" --path . --audio-driver Dummy --resolution "$size" res://scenes/qa/table_3d_prototype.tscn 2>&1 | tee "evidence/$size/native.log"
             grep -Fq 'TABLE_3D_NATIVE_CAPTURE_PASS' "evidence/$size/native.log"
+            grep -Fq 'TABLE_3D_INTERACTION_PASS' "evidence/$size/native.log"
+            test -s "evidence/$size/table_3d_inspect.png"
             ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "evidence/$size/native.log"
             test -s "evidence/$size/table_3d_front.png"
             test -s "evidence/$size/table_3d_angle.png"
