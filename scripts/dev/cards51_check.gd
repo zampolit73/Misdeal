@@ -33,6 +33,7 @@ func _check() -> void:
 	if FACE.aperture().get_size() != Vector2(382, 362):
 		failures += 1
 	failures += _check_road_titles(pilot)
+	failures += _check_first_act(files)
 	print("Cards51 pilot=", pilot, " resources=", total, " failures=", failures)
 	quit(1 if failures or total == 0 else 0)
 
@@ -49,6 +50,10 @@ func _check_road_titles(pilot: bool) -> int:
 		var title := card.get_node("Title") as Label
 		var point := title.get_theme_font_size("font_size")
 		var lines := title.get_line_count()
+		var copy := card.get_node("Description") as Label
+		if copy.get_visible_line_count() != copy.get_line_count() or copy.get_line_count() > 3:
+			push_error("Body overflow: " + original)
+			failures += 1
 		if title.uppercase != pilot or title.text != original or data.title != original or lines > 2 or lines != title.get_visible_line_count() or point < 15:
 			push_error("Heading overflow or mutation: " + original)
 			failures += 1
@@ -57,4 +62,39 @@ func _check_road_titles(pilot: bool) -> int:
 	deck.screen.free()
 	deck.free()
 	print("ROAD TITLES ", records.size(), " failures=", failures)
+	return failures
+
+func _check_first_act(files: PackedStringArray) -> int:
+	var skin = load("res://scripts/ui/card_ds3_skin.gd")
+	var offers = load("res://scripts/table/table_offer_skin.gd")
+	var button := Button.new()
+	root.add_child(button)
+	var art := TextureRect.new()
+	art.name = "Art"
+	button.add_child(art)
+	for key in ["Title", "Type", "Description", "Hint", "Mark"]:
+		var label := Label.new()
+		label.name = key
+		button.add_child(label)
+	skin.apply_table(button, false, true)
+	var title := button.get_node("Title") as Label
+	var body := button.get_node("Description") as Label
+	var failures := 0
+	var count := 0
+	for file in files:
+		if not file.ends_with(".tres") or file.begins_with("act2_"):
+			continue
+		var data := load("res://resources/cards/" + file)
+		count += 1
+		title.text = data.title
+		var preview: String = offers.authored_printed_preview(data)
+		body.text = offers.short_description(data.card_text if preview.is_empty() else preview, 56)
+		skin.fit_table_copy(title, 18, 15, 2)
+		skin.fit_table_copy(body, 16, 13, 3)
+		for label: Label in [title, body]:
+			if label.get_line_count() > label.max_lines_visible or label.get_visible_line_count() != label.get_line_count():
+				push_error(file + " overflow " + label.text)
+				failures += 1
+	button.free()
+	print("ACT I ", count, " failures=", failures)
 	return failures

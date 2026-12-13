@@ -431,13 +431,22 @@ func test_ds3_table_faces_use_stock_without_replacing_live_art() -> void:
 		var rule := button.get_node("PrintedOfferRule") as TextureRect
 		assert_eq(rule.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 		assert_not_null(rule.texture)
-		assert_eq(rule.get_rect().get_center(), Vector2(105.5, 245))
+		var heading := button.get_node("Title") as Label
+		var regular := heading.get_theme_font("font")
+		heading.text = "Последнее предложение Гарта"
+		ds3.fit_table_copy(heading, 18, 15, 2)
+		assert_true(heading.get_line_count() <= 2)
+		heading.text = "Крипта"
+		ds3.fit_table_copy(heading, 18, 15, 2)
+		assert_eq(heading.get_theme_font("font"), regular)
+		assert_eq(heading.get_theme_font_size("font_size"), 18)
+		assert_eq(rule.get_rect().get_center(), Vector2(92.5, 245))
 	var aperture := button.get_node("PrintedAperture") as TextureRect
 	assert_eq(aperture.get_rect(), art.get_rect())
 	assert_eq(aperture.texture, printed.aperture())
 	assert_eq(aperture.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 	assert_true(SKIN.is_open_face(frame))
-	assert_eq(frame.size, Vector2(211, 338))
+	assert_eq(frame.size, Vector2(185 if pilot else 211, 338))
 	assert_eq(frame.get_node("PaperCut/EndGrain").texture, stock.textures()["cut"])
 	assert_eq(ds3.table_back_texture(), stock.back_texture())
 	assert_not_null(frame.get_node_or_null("PaperStock"))

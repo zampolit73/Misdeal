@@ -337,6 +337,8 @@ func _fixture(kind: String) -> void:
 			return
 		var shape := "B"
 		var expected_width: float = {"A": 225.0, "B": 211.0, "C": 254.0}.get(shape, 272.0)
+		if OS.get_environment("MISDEAL_CARDS51") == "1":
+			expected_width = 185.0
 		var before_failures := cards20_failures.size()
 		for card_button: Button in [offer, scene.get_node("Cards/GraveyardCard")]:
 			# Some legal offers are single-card states. Do not inspect hidden
@@ -386,7 +388,7 @@ func _fixture(kind: String) -> void:
 			var print_skin := preload("res://scripts/ui/tarot_printed_face.gd")
 			var aperture := card_button.get_node_or_null("PrintedAperture") as TextureRect
 			var seal := card_button.get_node_or_null("PrintedFooterSeal") as TextureRect
-			if image.stretch_mode != TextureRect.STRETCH_KEEP_ASPECT_COVERED or not image.get_rect().is_equal_approx(print_skin.ART_RECT) or aperture == null or aperture.texture != print_skin.aperture() or not aperture.get_rect().is_equal_approx(image.get_rect()) or aperture.texture.get_size() != Vector2(382, 362) or aperture.mouse_filter != Control.MOUSE_FILTER_IGNORE:
+			if image.stretch_mode != TextureRect.STRETCH_KEEP_ASPECT_COVERED or not image.get_rect().is_equal_approx(Rect2(10, 29, expected_width - 20, 181)) or aperture == null or aperture.texture != print_skin.aperture() or not aperture.get_rect().is_equal_approx(image.get_rect()) or aperture.texture.get_size() != Vector2(382, 362) or aperture.mouse_filter != Control.MOUSE_FILTER_IGNORE:
 				issues.append("printed arch")
 			if seal == null or seal.visible != (hint.text == "ВЫБРАТЬ") or hint.visible == seal.visible:
 				issues.append("printed footer")
@@ -451,7 +453,7 @@ func _fixture(kind: String) -> void:
 				var seal := node.get_node("PrintedFooterSeal") as TextureRect
 				var mark := node.get_node("TarotTypeMark") as TextureRect
 				var boss: bool = String(data.id) == String(scene.RUN.BOSS_ID)
-				if not node.has_node("PrintedAperture") or node.size != Vector2(211,338) or node.get_node("DS3CardFrame").texture != printed.rank_face(category.text, OS.get_environment("MISDEAL_CARDS51") != "1") or not mark.visible or mark.texture == null or seal.visible == boss or hint.visible != boss or copy.text != scene.PRINTED_PREVIEWS.for_card(data) or copy.get_visible_line_count() != copy.get_line_count() or title.get_visible_line_count() != title.get_line_count() or title.get_rect().intersects(copy.get_rect()) or copy.get_rect().intersects(hint.get_rect()):
+				if not node.has_node("PrintedAperture") or node.size != Vector2(185 if OS.get_environment("MISDEAL_CARDS51") == "1" else 211,338) or node.get_node("DS3CardFrame").texture != printed.rank_face(category.text, OS.get_environment("MISDEAL_CARDS51") != "1") or not mark.visible or mark.texture == null or seal.visible == boss or hint.visible != boss or copy.text != scene.PRINTED_PREVIEWS.for_card(data) or copy.get_visible_line_count() != copy.get_line_count() or title.get_visible_line_count() != title.get_line_count() or title.get_rect().intersects(copy.get_rect()) or copy.get_rect().intersects(hint.get_rect()):
 					cards20_failures.append("Act II printed card " + String(data.id))
 					push_error("CARDS20_FAIL: Act II printed card " + String(data.id))
 			await _save(capture_name, path)
