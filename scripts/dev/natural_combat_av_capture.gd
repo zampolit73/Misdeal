@@ -2,6 +2,7 @@ extends SceneTree
 # QA only. One authentic isolated F6 fight per process; Movie Maker records
 # actual framebuffer and mixer on a fixed 60 Hz clock. No damage injection.
 const ROUTES := {
+	"iron_wall":"card:iron_wall",
 	"mill_water":"road_battle:act2_mill_channel",
 	"water_gate":"road_battle:act2_water_gate",
 	"captains_yard":"road_battle:act2_two_captains_yard",
@@ -297,6 +298,13 @@ func _run() -> void:
 	if not _configure_recording_clock(b):
 		_fail("QA recording clock rejected; requires a fresh 60Hz native Movie Maker battle")
 		return
+	if OS.has_environment("VQ105_CLOTH"):
+		var plate: Control = b.battle_backdrop
+		var mat := plate.material as ShaderMaterial
+		if route != "iron_wall" or b.encounter.encounter_id != "iron_wall" or plate.living_profile_id != "iron_wall" or mat == null or mat.shader.resource_path != "res://shaders/living_arena.gdshader":
+			_fail("VQ105 requires exact living Iron Wall encounter")
+			return
+		mat.set_shader_parameter("vq105_iron_cloth", OS.get_environment("VQ105_CLOTH") == "B")
 	b.combat_audio.diagnostic_cue.connect(_cue)
 	_connect_units(b)
 	if OS.has_environment("ARENA_MOTION_V2"):
@@ -354,6 +362,12 @@ func _run() -> void:
 			_fail("No battle after draw")
 			return
 		_sample(b)
+		if OS.has_environment("VQ105_CLOTH"):
+			var plate: Control = b.battle_backdrop
+			var mat := plate.material as ShaderMaterial
+			_log({"type":"vq105_cloth","enabled":bool(mat.get_shader_parameter("vq105_iron_cloth")),"elapsed":float(plate.living_elapsed),"finished":bool(plate.living_finished)})
+			if i in [0, 15, 30, 45, 59, 180]:
+				root.get_texture().get_image().save_png(out.path_join("arena_%d.png" % i))
 		if OS.has_environment("ARENA_MOTION_V2"):
 			var plate: Control = b.battle_backdrop
 			var material: ShaderMaterial = plate.material as ShaderMaterial

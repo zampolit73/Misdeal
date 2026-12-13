@@ -17,6 +17,8 @@ uniform vec4 reaction_area = vec4(0.0, 0.0, 1.0, 1.0);
 uniform vec2 reaction_gain = vec2(0.0);
 // V5 is opt-in from the real F6 living-arena playtest. The campaign remains V4.1.
 uniform bool motion_v5 = false;
+// VQ10.5 QA-only: exact Iron Wall plate, heavy hanging cloth.
+uniform bool vq105_iron_cloth = false;
 uniform int visible_motion = 0;
 uniform vec4 visible_area = vec4(0.0, 0.0, 1.0, 1.0);
 const vec2 PLATE = vec2(1280.0, 720.0);
@@ -277,6 +279,16 @@ void fragment() {
 				float ribbon = smoothstep(0.1, 0.85, sin(p.y * 0.055 + p.x * 0.012 - elapsed * 1.45));
 				color.rgb += vec3(0.085, 0.115, 0.16) * ribbon * locality * (1.0 - reaction_strength);
 			}
+		}
+	}
+	if (vq105_iron_cloth && arena_mode == 5 && p.y < 235.0) {
+		// Interior of the two painted red standards. Fixed mounting,
+		// damaged outer edge and tactical floor remain the original pixels.
+		vec2 fold = cloth_fold(p, vec4(511.0, 35.0, 24.0, 222.0), 0.5, 8.0)
+			+ cloth_fold(p, vec4(1110.0, 4.0, 23.0, 215.0), 2.1, 7.5);
+		if (length(fold) > 0.01) {
+			vec3 shifted = texture(source_plate, UV + fold / PLATE).rgb;
+			color.rgb += shifted - original.rgb;
 		}
 	}
 	COLOR = vec4(color.rgb,original.a);
