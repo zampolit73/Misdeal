@@ -398,7 +398,7 @@ func _fixture(kind: String) -> void:
 				issues.append("card size")
 			if copy_height > copy.size.y + 1.0 or copy.get_visible_line_count() < copy.get_line_count():
 				issues.append("copy fit")
-			if heading.get_visible_line_count() < heading.get_line_count():
+			if heading.get_visible_line_count() < heading.get_line_count() or heading.get_line_count() > 2:
 				issues.append("title fit")
 			if heading.get_rect().intersects(copy.get_rect()) or copy.get_rect().intersects(hint.get_rect()):
 				issues.append("overlap")
@@ -420,7 +420,7 @@ func _fixture(kind: String) -> void:
 				issues.append("printed body typography")
 			if issues.is_empty():
 				print("CARDS30_PRINT_PASS: ", card_button.get_meta("card_id"))
-			print("CARDS20_MEASURE ", JSON.stringify({"shape":shape, "id":card_button.get_meta("card_id",""), "size":str(card_button.size), "title":heading.text, "title_rect":str(heading.get_rect()), "title_lines":heading.get_line_count(), "title_visible":heading.get_visible_line_count(), "copy_rect":str(copy.get_rect()), "copy_lines":copy.get_line_count(), "copy_visible":copy.get_visible_line_count(), "copy_height":copy_height, "copy_point":point, "hint_rect":str(hint.get_rect()), "issues":issues}))
+			print("CARDS20_MEASURE ", JSON.stringify({"shape":shape, "id":card_button.get_meta("card_id",""), "size":str(card_button.size), "title":heading.text, "title_rect":str(heading.get_rect()), "title_point":heading.get_theme_font_size("font_size"), "title_uppercase":heading.uppercase, "title_lines":heading.get_line_count(), "title_visible":heading.get_visible_line_count(), "copy_rect":str(copy.get_rect()), "copy_lines":copy.get_line_count(), "copy_visible":copy.get_visible_line_count(), "copy_height":copy_height, "copy_point":point, "hint_rect":str(hint.get_rect()), "issues":issues}))
 			if not issues.is_empty():
 				var failure := shape + " " + str(card_button.get_meta("card_id","")) + ": " + ", ".join(issues)
 				cards20_failures.append(failure)
@@ -494,7 +494,7 @@ func _fixture(kind: String) -> void:
 			await create_timer(0.4).timeout
 			var reader: Control = scene.screen.get_node("JourneyCardReader")
 			var physical := reader.find_child("DS3InspectCardTitle", true, false) as Label
-			if physical == null or physical.uppercase != (OS.get_environment("MISDEAL_CARDS51") != "0") or physical.text != offers[0].title or physical.get_line_count() != physical.get_visible_line_count():
+			if physical == null or physical.uppercase or physical.text != offers[0].title or physical.get_line_count() != physical.get_visible_line_count():
 				push_error("Act II reader heading clipped or mutated")
 				quit(1)
 				return

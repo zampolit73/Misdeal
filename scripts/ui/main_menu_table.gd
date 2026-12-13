@@ -38,6 +38,23 @@ func _ready() -> void:
 	_apply_table_layout()
 	$Tagline.add_theme_font_override("font", TYPOGRAPHY.face(false, true))
 	status_label.add_theme_font_override("font", TYPOGRAPHY.face())
+	_style_wizard_greeting()
+
+func _style_wizard_greeting() -> void:
+	# One legible point size for all four live menu responses and both greetings.
+	var label := $Tagline as Label
+	var font := TYPOGRAPHY.face(true, true)
+	var samples: Array[String] = ["«Ты ведь не думал, что наша партия окончена?»", "«Садись. Проклятая партия уже разложена.»", "«Вернёмся к испытаниям.»"]
+	for line in WIZARD_LINES:
+		samples.append(line)
+	var point := 23
+	for line in samples:
+		while point > 19 and font.get_multiline_string_size(line, HORIZONTAL_ALIGNMENT_CENTER, label.size.x - 4.0, point).y > label.size.y - 2.0:
+			point -= 1
+	label.add_theme_font_override("font", font)
+	label.add_theme_font_size_override("font_size", point)
+	label.add_theme_color_override("font_outline_color", Color("#20130c"))
+	label.add_theme_constant_override("outline_size", 1)
 
 func _process(delta: float) -> void:
 	if is_instance_valid(_motion_material):

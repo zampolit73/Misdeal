@@ -1,4 +1,6 @@
 # Misdeal — changelog
+**Typography 2.2** — Larger adaptive printed card titles (up to 22px) and bolder 23px Wizard menu greeting. Windows A/B passed; original illustrations, rules and text preserved. Main regression pending.
+
 
 **Typography A 1.9 — Bundled Liberation Serif across shared cards, main menu, class selection, battle HUD, tactical orders and unit names. Real bold/italic faces, existing art and gameplay preserved. 535 unit tests and 32 Windows frames passed on integration candidate.**
 
