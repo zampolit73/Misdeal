@@ -2,6 +2,7 @@ extends SceneTree
 # QA only. One authentic isolated F6 fight per process; Movie Maker records
 # actual framebuffer and mixer on a fixed 60 Hz clock. No damage injection.
 const ROUTES := {
+	"iron_wall":"card:iron_wall",
 	"mill_water":"road_battle:act2_mill_channel",
 	"water_gate":"road_battle:act2_water_gate",
 	"captains_yard":"road_battle:act2_two_captains_yard",
@@ -46,6 +47,50 @@ var attack_count := 0
 var damage_count := 0
 var jack_seen := false
 var previous: Dictionary = {}
+
+# QA metrics kept outside combat telemetry: actual visible painted bounds.
+var _vq111_ink_cache: Dictionary = {}
+var _vq111_live_samples := 0
+var _vq111_hp_overlap := 0
+var _vq111_name_overlap := 0
+
+func _vq111_measure(b: Control) -> void:
+	if not b.combat_live or b.battle_finished:
+		return
+	_vq111_live_samples += 1
+	var bodies: Array[Rect2] = []
+	for actor: BattleUnit in b.units:
+		if not is_instance_valid(actor) or not actor.alive:
+			continue
+		var sprite := actor.art_sprite
+		if not sprite.is_visible_in_tree() or sprite.texture == null:
+			continue
+		var tex := sprite.texture
+		var key := tex.get_instance_id()
+		if not _vq111_ink_cache.has(key):
+			var img := tex.get_image()
+			_vq111_ink_cache[key] = Rect2(img.get_used_rect()) if img != null else Rect2(Vector2.ZERO, tex.get_size())
+		var painted: Rect2 = _vq111_ink_cache[key]
+		if not painted.has_area():
+			continue
+		if sprite.flip_h:
+			painted.position.x = tex.get_size().x - painted.end.x
+		if sprite.flip_v:
+			painted.position.y = tex.get_size().y - painted.end.y
+		painted.position += sprite.get_rect().position
+		bodies.append(sprite.global_transform * painted)
+	var hp_hit := false
+	var name_hit := false
+	for actor: BattleUnit in b.units:
+		if not is_instance_valid(actor) or not actor.alive:
+			continue
+		for ink: Rect2 in bodies:
+			if actor.health_bar.is_visible_in_tree() and actor.health_bar.get_global_rect().intersects(ink):
+				hp_hit = true
+			if actor.name_label.is_visible_in_tree() and actor.name_label.get_global_rect().intersects(ink):
+				name_hit = true
+	_vq111_hp_overlap += int(hp_hit)
+	_vq111_name_overlap += int(name_hit)
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -354,6 +399,10 @@ func _run() -> void:
 			_fail("No battle after draw")
 			return
 		_sample(b)
+		if OS.has_environment("VQ111_CAPTIONS"):
+			_vq111_measure(b)
+			if i in [0, 300, 400, 405, 420, 423, 480, 600, 900, 1200]:
+				root.get_texture().get_image().save_png(out.path_join("arena_%d.png" % i))
 		if OS.has_environment("ARENA_MOTION_V2"):
 			var plate: Control = b.battle_backdrop
 			var material: ShaderMaterial = plate.material as ShaderMaterial
@@ -386,6 +435,12 @@ func _run() -> void:
 		_fail("Jack was not present")
 		return
 	_log({"type":"summary","result_frame":result_frame,"attack_count":attack_count,"damage_count":damage_count,"phase_count":phase_count,"jack_seen":jack_seen,"last_sample":frame_i,"forced_damage":false,"variant":variant})
+	if OS.has_environment("VQ111_CAPTIONS"):
+		var metrics := {"live_samples":_vq111_live_samples,"hp_body_overlap_samples":_vq111_hp_overlap,"name_body_overlap_samples":_vq111_name_overlap}
+		var metric_file := FileAccess.open(out.path_join("caption_metrics.json"), FileAccess.WRITE)
+		metric_file.store_string(JSON.stringify(metrics))
+		metric_file.close()
+		print("VQ111_METRICS ", JSON.stringify(metrics))
 	log_file.close()
 	print("NATURAL_AV_PASS ",route," attacks=",attack_count," damage=",damage_count," phases=",phase_count)
 	quit()
