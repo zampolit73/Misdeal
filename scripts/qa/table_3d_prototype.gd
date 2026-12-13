@@ -30,6 +30,7 @@ var orbit_goal: float = 0.0
 var status: Label
 var stone: Material
 var gold: Material
+var masonry: Material
 var wood: Material
 var leather: Material
 var cloth: Material
@@ -40,6 +41,7 @@ var wax: Material
 
 func _ready() -> void:
 	stone = _surface(Color("32303b"), 0.0, 0.93, 0)
+	masonry = _surface(Color("322d35"), 0.0, 0.96, 5)
 	gold = _surface(Color("af7941"), 0.58, 0.39, 1)
 	wood = _surface(Color("442019"), 0.0, 0.57, 2)
 	leather = _surface(Color("312020"), 0.0, 0.66, 3)
@@ -150,19 +152,25 @@ func _build_environment() -> void:
 
 func _build_room() -> void:
 	_box(self, Vector3(20, 0.24, 20), Vector3(0, -0.12, 0), stone)
-	_box(self, Vector3(17, 8, 0.45), Vector3(0, 4, -6.3), stone)
-	_box(self, Vector3(0.45, 8, 14), Vector3(-8.4, 4, -0.3), stone)
-	_box(self, Vector3(0.45, 8, 14), Vector3(8.4, 4, -0.3), stone)
+	_box(self, Vector3(17, 8, 0.45), Vector3(0, 4, -6.3), masonry)
+	_box(self, Vector3(0.45, 8, 14), Vector3(-8.4, 4, -0.3), masonry)
+	_box(self, Vector3(0.45, 8, 14), Vector3(8.4, 4, -0.3), masonry)
 	for side: float in [-1.0, 1.0]:
 		for z: float in [-5.7, -2.5, 1.0]:
 			var p := Vector3(side * 5.8, 0, z)
 			_box(self, Vector3(0.94, 0.4, 0.94), p + Vector3.UP * 0.2, stone)
 			_cylinder(self, 0.30, 0.43, 6.3, p + Vector3.UP * 3.35, stone, 12)
 			_box(self, Vector3(0.9, 0.32, 0.9), p + Vector3.UP * 6.55, stone)
+			for y: float in [0.43, 0.55, 6.20, 6.34]:
+				_cylinder(self, 0.44, 0.46, 0.095, p + Vector3.UP * y, stone, 20)
+			for i: int in range(8):
+				var a := TAU * i / 8.0
+				_cylinder(self, 0.045, 0.067, 5.68, p + Vector3(cos(a)*0.31, 3.38, sin(a)*0.31), stone, 8)
 		_window(side * 3.75)
+		_wall_relief(side)
 		for z: float in [-4.8, -1.2]:
 			_gothic_arch(side * 4.75, z)
-			_candle(Vector3(side * 4.4, 1.9, z), 0.65, false)
+			_floor_candelabrum(Vector3(side * 4.4, 0.0, z))
 		var banner := _box(self, Vector3(1.2, 3.8, 0.055), Vector3(side * 1.8, 4.6, -5.95), red)
 		banner.rotation.z = side * 0.025
 		_beam(self, Vector3(side * 1.8 - 0.78, 6.53, -5.86), Vector3(side * 1.8 + 0.78, 6.53, -5.86), 0.09, gold)
@@ -254,13 +262,11 @@ func _build_wizard() -> void:
 	# narrower at the chin and pointed above the forehead.
 	_hood(wizard)
 	_sphere(wizard, Vector3(0, 2.02, 0.34), Vector3(0.73, 0.96, 0.39), shadow)
-	_sphere(wizard, Vector3(0, 1.90, 0.44), Vector3(0.53, 0.65, 0.38), skin)
-	# A recessed, shadowed upper face: nose and brow rather than a round exposed head.
-	_sphere(wizard, Vector3(0, 2.12, 0.60), Vector3(0.59, 0.21, 0.24), shadow)
-	_sphere(wizard, Vector3(0, 1.96, 0.64), Vector3(0.14, 0.29, 0.22), skin)
+	_sculpt_face(wizard, skin)
+	# The eyes remain mostly under the hood; a narrow, recessed upper face.
 	for side: float in [-1.0, 1.0]:
-		_sphere(wizard, Vector3(side * 0.18, 1.87, 0.64), Vector3(0.24, 0.20, 0.16), skin)
-		_sphere(wizard, Vector3(side * 0.14, 1.78, 0.73), Vector3(0.31, 0.12, 0.19), beard).rotation.z = side * -0.30
+		_sphere(wizard, Vector3(side * 0.123, 2.075, 0.625), Vector3(0.13, 0.037, 0.028), shadow)
+		_loft(wizard, [Vector3(side*0.025,1.825,0.725),Vector3(side*0.13,1.79,0.74),Vector3(side*0.25,1.73,0.68)], [Vector2(0.045,0.038),Vector2(0.044,0.039),Vector2(0.005,0.005)], beard_high, 0.13, 12)
 	# Layered tapering beard strands, with an irregular silhouette.
 	for i: int in range(41):
 		var x := float(i % 21 - 10) * 0.027
@@ -272,16 +278,12 @@ func _build_wizard() -> void:
 		var sleeve := [Vector3(side * 0.8, 1.30, 0.0), Vector3(side * 1.26, 0.88, 0.36), Vector3(side * 1.62, 0.44, 0.90), Vector3(side * 1.76, 0.25, 1.38)]
 		_loft(wizard, sleeve, [Vector2(0.43, 0.45), Vector2(0.47, 0.39), Vector2(0.41, 0.34), Vector2(0.23, 0.19)], cloth, 0.12)
 		_loft(wizard, [Vector3(side * 1.69, 0.31, 1.24), Vector3(side * 1.76, 0.25, 1.38)], [Vector2(0.29, 0.24), Vector2(0.25, 0.21)], red, 0.05)
-		_sphere(wizard, Vector3(side * 1.78, 0.18, 1.52), Vector3(0.43, 0.19, 0.45), skin)
-		for i: int in range(4):
-			var x := side * 1.78 + (i - 1.5) * 0.105
-			var tip := 1.88 - absf(i - 1.5) * 0.05
-			_sphere(wizard, Vector3(x, 0.13, 1.74), Vector3(0.095, 0.125, 0.29), skin)
-			_sphere(wizard, Vector3(x, 0.105, tip), Vector3(0.09, 0.09, 0.13), skin)
-			if i == 1:
-				var ring := _ring(wizard, 0.057, 0.024, Vector3(x, 0.14, 1.70), gold)
-				ring.rotation.x = PI / 2
-				_sphere(wizard, Vector3(x, 0.206, 1.70), Vector3(0.09, 0.045, 0.09), red)
+		_sculpt_hand(wizard, side, skin)
+		# Raised seams and embroidered sleeve trim follow the fabric.
+		for stripe: int in range(3):
+			var z := 0.74 + stripe * 0.14
+			var x := side * (1.47 + stripe * 0.075)
+			_beam(wizard, Vector3(x-side*0.23,0.78-stripe*0.12,z), Vector3(x+side*0.14,0.61-stripe*0.09,z+0.04), 0.026, red)
 		_beam(wizard, Vector3(side * 0.42, 1.59, 0.39), Vector3(side * 0.77, 0.25, 0.57), 0.065, red)
 
 func _book(pos: Vector3, angle: float) -> void:
@@ -573,13 +575,14 @@ uniform float metal = 0.0;
 uniform float rough = 0.8;
 uniform int kind = 0;
 varying vec3 surface_pos;
+varying vec3 surface_normal;
 float hash3(vec3 p) { return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }
 float n3(vec3 p) {
 	vec3 i=floor(p); vec3 f=fract(p); f=f*f*(3.0-2.0*f);
 	return mix(mix(mix(hash3(i),hash3(i+vec3(1,0,0)),f.x),mix(hash3(i+vec3(0,1,0)),hash3(i+vec3(1,1,0)),f.x),f.y),
 	mix(mix(hash3(i+vec3(0,0,1)),hash3(i+vec3(1,0,1)),f.x),mix(hash3(i+vec3(0,1,1)),hash3(i+vec3(1,1,1)),f.x),f.y),f.z);
 }
-void vertex(){ surface_pos=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; }
+void vertex(){ surface_pos=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; surface_normal=normalize(MODEL_NORMAL_MATRIX*NORMAL); }
 void fragment(){
 	vec3 p=surface_pos;
 	float broad=n3(p*3.0);
@@ -593,6 +596,14 @@ void fragment(){
 		tone=0.76+0.26*broad+0.06*weave;
 	} else if(kind==1){
 		tone=0.66+0.43*broad+0.1*fine;
+	}
+	if(kind==5){
+		float u=abs(surface_normal.x)>0.5?p.z:p.x;
+		float row=floor(p.y/0.48);
+		vec2 cell=vec2(u/0.94+mod(row,2.0)*0.5,p.y/0.48);
+		vec2 edge=min(fract(cell),1.0-fract(cell));
+		float joint=smoothstep(0.015,0.050,min(edge.x,edge.y));
+		tone=mix(0.30,0.72+0.42*hash3(vec3(floor(cell),0.0))+0.18*broad,joint);
 	}
 	ALBEDO=base_color.rgb*tone;
 	ROUGHNESS=clamp(rough+(fine-0.5)*0.16,0.05,1.0);
@@ -698,3 +709,78 @@ func _gothic_arch(x: float, z: float) -> void:
 			var next := Vector3(x+side*0.85*cos(t*PI*0.5),4.4+1.4*sin(t*PI*0.5),z)
 			_beam(self,last,next,0.25,stone)
 			last=next
+
+# A continuous anatomical face surface rather than intersecting facial spheres.
+# Local +Z is the visible face; shadowed areas remain under the real hood mesh.
+func _sculpt_face(parent: Node3D, skin: Material) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rows: Array[PackedVector3Array] = []
+	var steps := 64
+	for j: int in range(41):
+		var t := PI * float(j) / 40.0
+		var y := 1.99 + cos(t) * 0.35
+		var row := PackedVector3Array()
+		for i: int in range(steps):
+			var a := TAU * i / steps
+			var x := sin(t) * cos(a) * 0.27
+			var front := maxf(0.0, sin(a))
+			var z := 0.40 + sin(t) * sin(a) * 0.205
+			# Orbital depression, cheekbones, hooked nose and chin.
+			var eye := exp(-pow((absf(x)-0.125)/0.060,2.0)-pow((y-2.075)/0.042,2.0))
+			var brow := exp(-pow((absf(x)-0.13)/0.085,2.0)-pow((y-2.14)/0.038,2.0))
+			var cheek := exp(-pow((absf(x)-0.17)/0.055,2.0)-pow((y-1.97)/0.058,2.0))
+			var bridge := exp(-pow(x/0.052,2.0)-pow((y-2.025)/0.105,2.0))
+			var tip := exp(-pow(x/0.074,2.0)-pow((y-1.936)/0.045,2.0))
+			var lip := exp(-pow(x/0.145,2.0)-pow((y-1.835)/0.027,2.0))
+			z += pow(front, 4.0) * (-0.065*eye+0.043*brow+0.054*cheek+0.12*bridge+0.10*tip+0.025*lip)
+			row.append(Vector3(x,y,z))
+		rows.append(row)
+	for j: int in range(rows.size()-1):
+		for i: int in range(steps):
+			var k := (i+1)%steps
+			for p: Vector3 in [rows[j][i],rows[j+1][i],rows[j+1][k],rows[j][i],rows[j+1][k],rows[j][k]]:
+				st.add_vertex(p)
+	st.generate_normals()
+	_mesh(parent, st.commit(), Vector3.ZERO, skin)
+
+func _sculpt_hand(parent: Node3D, side: float, skin: Material) -> void:
+	# Palm, four tapering articulated fingers, and inward thumb.
+	var x := side * 1.78
+	_loft(parent,[Vector3(x,0.22,1.37),Vector3(x,0.17,1.53),Vector3(x,0.15,1.66)],[Vector2(0.15,0.10),Vector2(0.22,0.095),Vector2(0.19,0.075)],skin,0.035,24)
+	var nails := _surface(Color("9d7b65"),0.0,0.72,3)
+	for i: int in range(4):
+		var fx := x + (float(i)-1.5)*0.105
+		var end_z := 1.94-absf(float(i)-1.55)*0.062
+		_loft(parent,[Vector3(fx,0.15,1.60),Vector3(fx+side*0.009,0.18,1.73),Vector3(fx+side*0.014,0.12,end_z-0.04),Vector3(fx+side*0.014,0.095,end_z)],[Vector2(0.053,0.058),Vector2(0.05,0.052),Vector2(0.044,0.041),Vector2(0.025,0.025)],skin,0.035,16)
+		_sphere(parent,Vector3(fx+side*0.014,0.136,end_z-0.04),Vector3(0.061,0.021,0.075),nails)
+		if i==1:
+			var ring := _ring(parent,0.058,0.026,Vector3(fx,0.16,1.69),gold)
+			ring.rotation.x=PI/2.0
+			_sphere(parent,Vector3(fx,0.225,1.69),Vector3(0.095,0.045,0.09),red)
+	_loft(parent,[Vector3(x-side*0.15,0.19,1.49),Vector3(x-side*0.25,0.13,1.61),Vector3(x-side*0.28,0.10,1.72)],[Vector2(0.078,0.065),Vector2(0.06,0.052),Vector2(0.033,0.035)],skin,0.035,16)
+
+func _floor_candelabrum(p: Vector3) -> void:
+	# All rear flames now have a continuous physical path to the floor.
+	_cylinder(self,0.16,0.38,0.12,p+Vector3.UP*0.06,gold,24)
+	_cylinder(self,0.10,0.16,0.23,p+Vector3.UP*0.20,gold,16)
+	_cylinder(self,0.05,0.08,1.48,p+Vector3.UP*1.0,gold,16)
+	_sphere(self,p+Vector3.UP*1.71,Vector3(0.22,0.24,0.22),gold)
+	for side: float in [-1.0,1.0]:
+		var a := p+Vector3(0,1.58,0)
+		for i: int in range(1,11):
+			var t := float(i)/10.0
+			var b := p+Vector3(side*0.38*t,1.58-0.16*sin(t*PI)+0.28*t,0)
+			_beam(self,a,b,0.055,gold)
+			a=b
+		_candle(p+Vector3(side*0.38,1.86,0),0.46,false)
+	_candle(p+Vector3.UP*1.89,0.67,false)
+
+func _wall_relief(side: float) -> void:
+	# Stone base course and pilasters behind the window, leaving the glass open.
+	_box(self,Vector3(7.9,0.24,0.22),Vector3(side*4.15,0.32,-5.98),stone)
+	_box(self,Vector3(7.9,0.11,0.15),Vector3(side*4.15,1.42,-5.99),stone)
+	for x: float in [1.25,6.0,7.65]:
+		_box(self,Vector3(0.34,6.7,0.27),Vector3(side*x,3.65,-5.94),stone)
+		_box(self,Vector3(0.56,0.24,0.34),Vector3(side*x,0.55,-5.88),stone)
+		_box(self,Vector3(0.56,0.22,0.34),Vector3(side*x,6.74,-5.88),stone)
