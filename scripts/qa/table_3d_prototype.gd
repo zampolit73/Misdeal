@@ -28,6 +28,7 @@ var approved_art: Image
 var art_mode: String = ""
 var surface_shader: Shader
 var face_viewports: Array[SubViewport] = []
+var capture_mode: bool = false
 var camera: Camera3D
 var wizard: Node3D
 var cards: Array[Node3D] = []
@@ -59,6 +60,8 @@ var paper: Material
 var wax: Material
 
 func _ready() -> void:
+	capture_mode = not OS.get_environment("MISDEAL_TABLE3D_CAPTURE").is_empty()
+	get_window().focus_exited.connect(_cancel_camera_drag)
 	art_mode = OS.get_environment("MISDEAL_TABLE3D_ART")
 	if art_mode in ["table", "wizard", "both"]:
 		_load_approved_art()
@@ -404,7 +407,7 @@ func _face_texture(index: int) -> Texture2D:
 	viewport.size = Vector2i(422, 676)
 	viewport.disable_3d = true
 	viewport.transparent_bg = false
-	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(viewport)
 	face_viewports.append(viewport)
 	var base := ColorRect.new()
@@ -418,6 +421,9 @@ func _face_texture(index: int) -> Texture2D:
 	_face_label(base, CARD_TITLES[index], Rect2(20, 417, 382, 78), 36, true)
 	_face_label(base, CARD_COPY[index], Rect2(25, 496, 372, 120), 30, true, true)
 	_face_image(base, PRINTED.seal(), Rect2(65, 621, 292, 42))
+	# The printed face is immutable for this offer. Render after all children
+	# are ready, then keep the resulting texture while the 3D card moves.
+	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	return viewport.get_texture()
 
 func _face_image(parent: Control, texture: Texture2D, area: Rect2, cover: bool = false) -> void:
@@ -597,6 +603,10 @@ func _reset_demo() -> void:
 		cards[i].rotation = Vector3(CARD_ANGLE, 0, 0)
 	_update_status()
 
+func _cancel_camera_drag() -> void:
+	right_down = false
+	right_drag_distance = 0.0
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
@@ -634,7 +644,7 @@ func _process(delta: float) -> void:
 	var blend := 1.0 - exp(-10.0 * delta)
 	orbit = lerpf(orbit, orbit_goal, blend)
 	_update_camera()
-	hovered = _pick_card(get_viewport().get_mouse_position())
+	hovered = -1 if capture_mode else _pick_card(get_viewport().get_mouse_position())
 	for i: int in range(cards.size()):
 		var card := cards[i]
 		var raised := i == selected or (selected == -1 and inspected == -1 and i == hovered)
@@ -656,6 +666,13 @@ func _process(delta: float) -> void:
 		lights[i].light_energy = 1.3 + sin(clock * 7.0 + i * 2.3) * 0.15
 
 func _capture_preview(directory: String) -> void:
+	# Record the actual generated textures; a successful screenshot alone
+	# cannot detect a blank or continuously updating face render target.
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	if not _check_card_face_cache():
+		get_tree().quit(1)
+		return
 	if not _check_offer_framing():
 		get_tree().quit(1)
 		return
@@ -1186,3 +1203,25 @@ void fragment(){
 	mat.set_shader_parameter("print_map", texture)
 	mat.set_shader_parameter("fallback_color", fallback_color)
 	return mat
+
+func _check_card_face_cache() -> bool:
+	for viewport in face_viewports:
+		if viewport.render_target_update_mode != SubViewport.UPDATE_DISABLED:
+			push_error("TABLE_3D_FACE_CACHE_FAIL: viewport still updating")
+			return false
+		var image := viewport.get_texture().get_image()
+		if image.is_empty() or image.get_size() != Vector2i(422, 676):
+			push_error("TABLE_3D_FACE_CACHE_FAIL: missing card pixels")
+			return false
+		var min_luma := 1.0
+		var max_luma := 0.0
+		for y: int in range(24, 652, 16):
+			for x: int in range(16, 406, 16):
+				var luma := image.get_pixel(x, y).get_luminance()
+				min_luma = minf(min_luma, luma)
+				max_luma = maxf(max_luma, luma)
+		if max_luma - min_luma < 0.15:
+			push_error("TABLE_3D_FACE_CACHE_FAIL: uniform face")
+			return false
+	print("TABLE_3D_FACE_CACHE_PASS ", face_viewports.size())
+	return true
