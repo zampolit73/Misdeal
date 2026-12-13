@@ -1,4 +1,5 @@
 # Misdeal — project state
+**Cards 5.4 QA** — [185×338 offer study](/docs/qa/CARDS_51.md), d16bffe2. Next tune pair gap and long-title density. Default unchanged.
 **Cards 5.3 QA** — [46 Road titles and reader evidence](/docs/qa/CARDS_51.md), 8e2bfa12. Next compare narrower stock. Default unchanged.
 **Cards 5.1 QA only** — [two offers and native comparison](/docs/qa/CARDS_51.md), 58bddc8. Default Cards 4.9 retained. Next correct lifted title clearance and stock proportions before rollout.
 **Cards 5.2 QA** — [divider clearance and parchment](/docs/qa/CARDS_51.md), b0b85205. Native comparison passed. Next check Act II heading case and proportions.
