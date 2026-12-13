@@ -1,4 +1,6 @@
 # Misdeal — changelog
+**Cards 6.2** — Both acts now deal printed cards with matching turns and discard motion. Arrow keys focus an offer, I opens details and Escape restores focus. Original illustrations retained.
+
 
 - 2026-12-12 Cards 4.9: verified adaptive decision copy and common row expansion integrated at 70799c0; Linux/Windows 526/526, 32 native frames. No gameplay change; owner visual/rights gates open.
 
