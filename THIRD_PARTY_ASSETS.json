@@ -3189,19 +3189,20 @@
       }
     },
     {
-      "id": "cards51-owner-reference",
-      "status": "documented",
+      "id": "cards57-engraved-events",
+      "status": "verified",
       "origin": "generated",
-      "author": "Misdeal owner supplied reference, original authorship unconfirmed",
-      "revision": "Cards 5.1 unmodified owner WebP 941x1672",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "Cards 5.7 generation exec-1ae051a9-a25d-4db5-9d2c-2e39c43d2c6f",
       "obtained_on": "2026-12-13",
       "licenses": [
         "PROJECT-ORIGIN"
       ],
       "evidence": "docs/qa/CARDS_51.md",
-      "rights_review": "Owner-provided project concept, QA use only. Generation history and commercial rights unresolved. Do not distribute.",
+      "rights_review": "Original text-to-image generation, no image inputs. Project provenance verified for development. Commercial review pending.",
       "files": {
-        "assets/pixel/ui/tarot_b2/cards51_reference.webp": "7607f310ec849f6075e9fe0f2183c3ed5ae5889459e6ccc36b777b506e839269"
+        "assets/pixel/ui/tarot_b2/whispering_well_57.webp": "415f398270a6d4c376dc6eb0db836f445cfc3164ff706937e97e0c43d35e9e66",
+        "assets/pixel/ui/tarot_b2/lost_purse_57.webp": "aa40b2783cb0a5eaa2832fd352b47f81b69e380362d86d62b531089652f24fc0"
       }
     },
     {

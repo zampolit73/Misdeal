@@ -195,6 +195,18 @@ func _verify() -> void:
             _fail("D333 approved card scene has wrong 448x274 dimensions: " + asset_path)
             return
         var selected := CATALOG.get_run_card_texture(String(approved["id"]))
+        const PILOT_HASHES := {
+            "lost_purse": "aa40b2783cb0a5eaa2832fd352b47f81b69e380362d86d62b531089652f24fc0",
+            "whispering_well": "415f398270a6d4c376dc6eb0db836f445cfc3164ff706937e97e0c43d35e9e66"
+        }
+        var event_id := String(approved["id"])
+        if OS.get_environment("MISDEAL_CARDS51") == "1" and PILOT_HASHES.has(event_id):
+            var path57 := "res://assets/pixel/ui/tarot_b2/" + event_id + "_57.webp"
+            if selected == null or selected.resource_path != path57 or selected.get_size() != Vector2(448, 448) or FileAccess.get_sha256(path57) != PILOT_HASHES[event_id]:
+                _fail("Cards 5.7 pilot texture mismatch: " + event_id)
+                return
+            # Also run all original D333 / D343 pixel assertions on the fallback.
+            selected = CARD_ART.get_run_texture(event_id)
         if selected == null or selected.get_size() != Vector2(448, 274):
             _fail("D333 selected asset did not override card catalog: " + str(approved["id"]))
             return

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dm6n6p6qbblbg"
-path="res://.godot/imported/cards51_reference.webp-da7e9565c5f80a2d0c893be987a771c9.ctex"
+uid="uid://xf7s27hhiq6i"
+path="res://.godot/imported/lost_purse_57.webp-870b431c8ccf591d4c1d9cfa933642a1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pixel/ui/tarot_b2/cards51_reference.webp"
-dest_files=["res://.godot/imported/cards51_reference.webp-da7e9565c5f80a2d0c893be987a771c9.ctex"]
+source_file="res://assets/pixel/ui/tarot_b2/lost_purse_57.webp"
+dest_files=["res://.godot/imported/lost_purse_57.webp-870b431c8ccf591d4c1d9cfa933642a1.ctex"]
 
 [params]
 
