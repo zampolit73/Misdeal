@@ -126,6 +126,8 @@ func show_result(continue_button: Button = null, expanded_receipt := false) -> v
 		action.texture = UNIFIED.button_texture("pressed" if button == _pending else "disabled")
 		action.get_node("Caption").text = "ВЫБРАНО" if button == _pending else "ЗАВЕРШЕНО"
 		action.get_node("Caption").add_theme_color_override("font_color", (SKIN.PAPER_INK if button == _pending else SKIN.PAPER_MUTED) if printed_pilot else (UNIFIED.GOLD if button == _pending else UNIFIED.DISABLED))
+		if printed_pilot:
+			SKIN.action_ink(action, button != _pending, button == _pending)
 		_shade_card(button, 1.16 if button == _pending else 0.8)
 		button.focus_mode = Control.FOCUS_NONE
 	_result.show()
@@ -433,6 +435,8 @@ func _refresh_frame(button: Button, held: bool = false) -> void:
 	_shade_card(button, 0.94 if held else (1.13 if highlighted else 1.0), _hovered == button and not held)
 	var plate := button.get_node("Copy/UnifiedAction") as TextureRect
 	plate.texture = UNIFIED.button_texture("pressed" if held else ("hover" if highlighted else "idle"))
+	if printed_pilot:
+		SKIN.action_ink(plate, false, held or highlighted)
 
 
 func _update_hint() -> void:
