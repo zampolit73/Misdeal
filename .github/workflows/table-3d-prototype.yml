@@ -3,6 +3,8 @@ on:
   push:
     branches: [qa/table-3d-prototype]
     paths:
+      - 'scripts/qa/table_3d_hall.gd'
+      - 'scenes/qa/table_3d_hall.tscn'
       - 'scripts/qa/dealer_body.gd'
       - 'scripts/qa/dealer_fabric.gd'
       - 'scenes/qa/table_3d_fabric_preview.tscn'
@@ -68,6 +70,13 @@ jobs:
             mkdir -p "$MISDEAL_TABLE3D_CAPTURE"
             LIBGL_ALWAYS_SOFTWARE=1 timeout 120s xvfb-run -a "$godot" --path . --audio-driver Dummy --resolution "$size" res://scenes/qa/table_3d_fabric_preview.tscn 2>&1 | tee "$MISDEAL_TABLE3D_CAPTURE/native.log"
             for tag in CONTACT FABRIC HEAD BODY INTERACTION CARD_FRAMING NATIVE_CAPTURE; do
+              grep -Fq "TABLE_3D_${tag}_PASS" "$MISDEAL_TABLE3D_CAPTURE/native.log"
+            done
+            if grep -Eq 'ERROR:|SCRIPT ERROR|Parse Error|Shader compilation failed' "$MISDEAL_TABLE3D_CAPTURE/native.log"; then exit 1; fi
+            export MISDEAL_TABLE3D_CAPTURE="$PWD/evidence/hall/$size"
+            mkdir -p "$MISDEAL_TABLE3D_CAPTURE"
+            LIBGL_ALWAYS_SOFTWARE=1 timeout 120s xvfb-run -a "$godot" --path . --audio-driver Dummy --resolution "$size" res://scenes/qa/table_3d_hall.tscn 2>&1 | tee "$MISDEAL_TABLE3D_CAPTURE/native.log"
+            for tag in HALL CONTACT FABRIC HEAD BODY INTERACTION CARD_FRAMING NATIVE_CAPTURE; do
               grep -Fq "TABLE_3D_${tag}_PASS" "$MISDEAL_TABLE3D_CAPTURE/native.log"
             done
             if grep -Eq 'ERROR:|SCRIPT ERROR|Parse Error|Shader compilation failed' "$MISDEAL_TABLE3D_CAPTURE/native.log"; then exit 1; fi
