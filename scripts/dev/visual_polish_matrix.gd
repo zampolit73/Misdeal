@@ -364,9 +364,11 @@ func _fixture(kind: String) -> void:
 			var heading := card_button.get_node("Title") as Label
 			var image := card_button.get_node("Art") as TextureRect
 			var hint := card_button.get_node("Hint") as Label
-			var font := copy.get_theme_font("font")
 			var point := copy.get_theme_font_size("font_size")
-			var copy_height := font.get_multiline_string_size(copy.text, HORIZONTAL_ALIGNMENT_CENTER, copy.size.x, point).y
+			# Measure the shaped Label including its actual interline spacing.
+			var copy_height := maxi(0, copy.get_line_count() - 1) * copy.get_theme_constant("line_spacing")
+			for line_index in range(copy.get_line_count()):
+				copy_height += copy.get_line_height(line_index)
 			var issues: Array[String] = []
 			if true:
 				var type_mark := card_button.get_node_or_null("TarotTypeMark") as TextureRect

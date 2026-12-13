@@ -435,9 +435,20 @@ func test_ds3_table_faces_use_stock_without_replacing_live_art() -> void:
 		var regular := heading.get_theme_font("font")
 		heading.text = "Последнее предложение Гарта"
 		ds3.fit_table_copy(heading, 18, 15, 2)
-		assert_true(heading.get_line_count() <= 2)
+		assert_true(heading.get_line_count() <= 2, "Gart lines=%s size=%s point=%s" % [heading.get_line_count(), heading.size, heading.get_theme_font_size("font_size")])
+		assert_eq(heading.get_visible_line_count(), heading.get_line_count())
+		assert_eq(heading.text, "Последнее предложение Гарта")
 		heading.text = "Крипта"
 		ds3.fit_table_copy(heading, 18, 15, 2)
+		heading.size.x = 148.0
+		heading.text = "Последнее предложение Гарта"
+		ds3.fit_table_copy(heading, 18, 15, 2)
+		assert_eq(heading.get_line_count(), 2)
+		assert_almost_eq(heading.size.x * heading.scale.x, 148.0, 0.01)
+		heading.text = "Крипта"
+		ds3.fit_table_copy(heading, 18, 15, 2)
+		assert_eq(heading.scale.x, 1.0)
+		assert_eq(heading.size.x, 148.0)
 		assert_eq(heading.get_theme_font("font"), regular)
 		assert_eq(heading.get_theme_font_size("font_size"), 18)
 		assert_eq(rule.get_rect().get_center(), Vector2(92.5, 245))

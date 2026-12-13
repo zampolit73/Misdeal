@@ -1,4 +1,5 @@
 # Misdeal — active roadmap
+**Cards 6.2.1** — [Windows and Linux review complete](/docs/qa/CARDS_62.md). Long titles and descriptions fit on hosted Windows. Local F5 remains open. Keep artwork frozen.
 **Cards 6.2** — Printed offers and keyboard navigation integrated. Pending Windows visual review of [the combined version](/docs/qa/CARDS_62.md).
 
 

@@ -184,6 +184,7 @@ static func apply_table(button: Button, legacy_gallery: bool = false, printed_fa
             var rule := _new_art(button, "PrintedOfferRule", PRINTED.offer_rule(), Vector2(144, 10))
             rule.position = Vector2((extent.x - rule.size.x) * 0.5, 240)
             title.add_theme_constant_override("line_spacing", -2)
+            body.add_theme_constant_override("line_spacing", -2)
             title.uppercase = true
         var seal := _new_art(button, "PrintedFooterSeal", PRINTED.seal(), Vector2(146, 21))
         seal.position = Vector2((extent.x - seal.size.x) * 0.5, 308)
@@ -210,6 +211,10 @@ static func apply_table(button: Button, legacy_gallery: bool = false, printed_fa
 # Keep the larger V3 type when it fits; long localized titles still get two lines.
 static func fit_table_copy(label: Label, preferred: int, minimum: int, max_lines: int, legacy_gallery: bool = false) -> void:
     # Table buttons are reused between deals. Restore normal tracking first.
+    if label.has_meta("offer_text_width"):
+        label.size.x = label.get_meta("offer_text_width")
+        label.scale.x = 1.0
+        label.remove_meta("offer_text_width")
     if label.has_meta("offer_regular"):
         label.add_theme_font_override("font", label.get_meta("offer_regular"))
         label.remove_meta("offer_regular")
@@ -233,6 +238,24 @@ static func fit_table_copy(label: Label, preferred: int, minimum: int, max_lines
         compact.spacing_glyph = -1
         label.set_meta("offer_regular", font)
         label.add_theme_font_override("font", compact)
+    # Windows uses Georgia for printed descriptions. Keep the original point
+    # size and visual bounds when wider glyphs force an extra line.
+    if not legacy_gallery and label.name in ["Title", "Description"] and label.get_parent() != null and label.get_parent().has_node("PrintedOfferRule"):
+        if label.get_line_count() <= max_lines and label.get_visible_line_count() == label.get_line_count():
+            return
+        var width := label.size.x
+        for extra in [8.0, 16.0, 24.0, 32.0, 40.0]:
+            if label.get_line_count() <= max_lines and label.get_visible_line_count() == label.get_line_count():
+                break
+            label.set_meta("offer_text_width", width)
+            label.size.x = width + extra
+            label.scale.x = width / label.size.x
+        if label.name == "Description" and label.get_line_count() > max_lines:
+            var tighter := FontVariation.new()
+            tighter.base_font = font
+            tighter.spacing_glyph = -1
+            label.set_meta("offer_regular", font)
+            label.add_theme_font_override("font", tighter)
 
 static func update_table_type(button: Button, type_label: String) -> void:
     var mark := button.get_node_or_null("TarotTypeMark") as TextureRect
