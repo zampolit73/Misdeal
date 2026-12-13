@@ -1,4 +1,5 @@
 # Misdeal — active roadmap
+**Cards 5.9 QA** — [paper core and shadow](/docs/qa/CARDS_51.md), d3900b06. Keep illustrations frozen. Next inspect deal and flip motion.
 **Cards 5.8 QA** — [frame and crescent](/docs/qa/CARDS_51.md), 2870b8fd. Owner paused illustration changes. Next inspect card stock and shadows.
 **Cards 5.7 QA** — [standalone purse and well, provenance and checks](/docs/qa/CARDS_51.md), 52d8f161. Screenshot removed, original default art preserved.
 **Cards 5.6 QA** — [margin wear and export checks](/docs/qa/CARDS_51.md), d50e19ce. Source screenshot excluded from demo packs. Baseline GUT scene error open.
