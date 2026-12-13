@@ -100,8 +100,6 @@ func _cue(event: String, role: String, family: String, disposition: String, voic
 
 func _connect_units(b: Control) -> void:
 	for u: BattleUnit in b.units:
-		if OS.get_environment("VQ107_SHADOW") == "B" and not u.qa_vq107_contact_shadow:
-			u.set_qa_vq107_contact_shadow(true)
 		if u.visual_role=="jack": jack_seen=true
 		if not u.diagnostic_attack.is_connected(_attack):
 			u.diagnostic_attack.connect(_attack)
@@ -360,7 +358,7 @@ func _run() -> void:
 		if OS.has_environment("VQ107_SHADOW"):
 			for actor: BattleUnit in b.units:
 				if actor.qa_vq107_contact_shadow != (OS.get_environment("VQ107_SHADOW") == "B"):
-					_fail("VQ107 actor shadow variant mismatch")
+					_fail("VQ107 actor shadow variant mismatch at sample %d wave %d role %s" % [i, b.battle_wave_index, actor.visual_role])
 					return
 			if i in [0, 15, 30, 45, 59, 180, 300, 480]:
 				root.get_texture().get_image().save_png(out.path_join("arena_%d.png" % i))

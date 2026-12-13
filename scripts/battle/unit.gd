@@ -313,6 +313,8 @@ func get_preview_target() -> BattleUnit:
 	return _find_preferred_enemy()
 
 func _ready() -> void:
+	# QA branch only: select variant before the first draw, including wave reinforcements.
+	qa_vq107_contact_shadow = OS.get_environment("VQ107_SHADOW") == "B"
 	hp = max_hp
 	add_to_group("combat_units")
 	name_label.text = display_name
