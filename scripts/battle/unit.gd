@@ -2349,6 +2349,12 @@ func _spawn_impact_sparks(source_role: String, source_position: Vector2, strong_
 	elif source_role in ["ranger", "bone_archer", "road_deserter_crossbow", "road_scout"]:
 		spark_color = Color(1.0, 0.86, 0.52, 0.94)
 
+	# QA only: test material-specific melee sparks without changing node count,
+	# damage, hit poses, RNG, or the existing ranged/magic feedback.
+	var material_contact := OS.get_environment("VQ110_IMPACT") == "B" \
+		and not source_role.is_empty() and not source_role in COMBAT_SOUND.RANGED_ROLES \
+		and not source_role in COMBAT_SOUND.MAGIC_ROLES \
+		and visual_role in ["knight", "crypt_guard", "road_sentinel", "bone_bailiff", "royal_deserter_shield"]
 	var spark_count := 5 if strong_hit else 3
 	for index in range(spark_count):
 		var spark := Line2D.new()
@@ -2358,13 +2364,22 @@ func _spawn_impact_sparks(source_role: String, source_position: Vector2, strong_
 		var center_offset := float(spark_count - 1) * 0.5
 		var angle := (float(index) - center_offset) * angle_step
 		var ray := direction.rotated(angle) * (12.0 + float(index % 3) * (4.0 if strong_hit else 3.0))
-		spark.points = PackedVector2Array([impact_position, impact_position + ray])
+		if material_contact:
+			# Short, distinct hot fragments on metal, not a uniform orange fan.
+			spark.width = 1.6 if index % 2 == 0 else 2.3
+			spark.default_color = Color(1.0, 0.90, 0.64, 0.96) if index % 2 == 0 else Color(0.94, 0.58, 0.23, 0.88)
+			ray = direction.rotated(angle * 1.18) * (9.0 + float(index % 3) * 5.0)
+			var start := impact_position + ray.normalized() * 3.0
+			spark.points = PackedVector2Array([start, start + ray])
+		else:
+			spark.points = PackedVector2Array([impact_position, impact_position + ray])
 		spark.z_index = 2050
 		get_parent().add_child(spark)
 
 		var tween := spark.create_tween()
 		tween.set_parallel(true)
-		tween.tween_property(spark, "position", direction * (4.0 + float(index) * 2.0), 0.16)
+		var drift := ray.normalized() * (11.0 + float(index % 3) * 5.0) if material_contact else direction * (4.0 + float(index) * 2.0)
+		tween.tween_property(spark, "position", drift, 0.16).set_trans(Tween.TRANS_QUAD if material_contact else Tween.TRANS_LINEAR).set_ease(Tween.EASE_OUT)
 		tween.tween_property(spark, "modulate:a", 0.0, 0.16)
 		tween.chain().tween_callback(spark.queue_free)
 

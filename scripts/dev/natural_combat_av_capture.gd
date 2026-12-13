@@ -2,6 +2,7 @@ extends SceneTree
 # QA only. One authentic isolated F6 fight per process; Movie Maker records
 # actual framebuffer and mixer on a fixed 60 Hz clock. No damage injection.
 const ROUTES := {
+	"iron_wall":"card:iron_wall",
 	"mill_water":"road_battle:act2_mill_channel",
 	"water_gate":"road_battle:act2_water_gate",
 	"captains_yard":"road_battle:act2_two_captains_yard",
@@ -354,6 +355,8 @@ func _run() -> void:
 			_fail("No battle after draw")
 			return
 		_sample(b)
+		if OS.has_environment("VQ110_IMPACT") and i in [0, 300, 303, 306, 309, 312, 400, 405, 410, 420, 423, 428, 480]:
+			root.get_texture().get_image().save_png(out.path_join("arena_%d.png" % i))
 		if OS.has_environment("ARENA_MOTION_V2"):
 			var plate: Control = b.battle_backdrop
 			var material: ShaderMaterial = plate.material as ShaderMaterial
