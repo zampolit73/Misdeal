@@ -213,3 +213,34 @@ static func mark_selected(plate: TextureRect) -> void:
 			ornament.size.x -= trim
 			if side == "SprigLeft":
 				ornament.position.x += trim
+
+
+# Event lettering stays local to the three live narrative labels.
+const EVENT_TITLE := preload("res://assets/fonts/liberation/LiberationSerif-Bold.ttf")
+const EVENT_VOICE := preload("res://assets/fonts/liberation/LiberationSerif-Italic.ttf")
+const EVENT_STORY := preload("res://assets/fonts/liberation/LiberationSerif-Regular.ttf")
+static var _header_print: Texture2D
+
+static func header_print(panel: Panel) -> void:
+	if _header_print == null:
+		var image := Image.new()
+		var svg := """<svg xmlns="http://www.w3.org/2000/svg" width="2176" height="238" viewBox="0 0 1088 119">
+		<defs>
+		<linearGradient id="wash"><stop stop-color="#571c16" stop-opacity=".76"/><stop offset=".52" stop-color="#341912" stop-opacity=".36"/><stop offset="1" stop-color="#100e0c" stop-opacity=".15"/></linearGradient>
+		<linearGradient id="fade"><stop stop-color="#daac67"/><stop offset="1" stop-color="#80502d" stop-opacity="0"/></linearGradient>
+		</defs>
+		<rect x="6" y="6" width="1076" height="107" rx="9" fill="url(#wash)"/>
+		<path fill="url(#fade)" d="M18 15L20 22V99L18 106L16 99V22Z M26 44H727V45H26Z"/>
+		<g fill="#edbf78"><path d="M18 12L22 19L18 26L14 19ZM18 94L22 101L18 108L14 101Z"/></g>
+		<g transform="translate(1035 26)" fill="#d9a76a"><path d="M-10 -14A17 17 0 1 1 -10 14A15 15 0 1 0 -10 -14Z M-9 0L-3 -2L0 -10L3 -2L9 0L3 2L0 10L-3 2Z M-20 0L-16 -2L-14 0L-16 2Z M-25 0L-142 .6L-25 1.2Z"/></g>
+		</svg>"""
+		if image.load_svg_from_string(svg) != OK:
+			return
+		_header_print = ImageTexture.create_from_image(image)
+	var layer := TextureRect.new()
+	layer.name = "NarrativePrint"
+	layer.texture = _header_print
+	layer.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	layer.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	panel.add_child(layer)
+	UNIFIED.place(layer, Rect2(Vector2.ZERO, panel.size))

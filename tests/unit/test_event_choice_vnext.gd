@@ -30,6 +30,17 @@ func test_every_production_event_has_readable_cards_for_solo_and_trio() -> void:
 			var row := event.get_node("Choices" if definition.target_path == WELL.resource_path else "Panel/Choices") as HBoxContainer
 			assert_eq(row.get_global_rect(), Rect2(96, 169, 1088, 454), definition.card_id)
 			var wear_patterns: Array[Texture2D] = []
+			var surface := row.get_parent()
+			var event_heading := surface.get_node("Title") as Label
+			var speech := surface.get_node("WizardLine") as Label
+			var story := surface.get_node("Description") as Label
+			assert_eq(event_heading.get_theme_font("font"), EVENT_SKIN.EVENT_TITLE)
+			assert_eq(speech.get_theme_font("font"), EVENT_SKIN.EVENT_VOICE)
+			assert_eq(story.get_theme_font("font"), EVENT_SKIN.EVENT_STORY)
+			assert_lte(EVENT_SKIN.EVENT_TITLE.get_string_size(event_heading.text, HORIZONTAL_ALIGNMENT_LEFT, -1, event_heading.get_theme_font_size("font_size")).x, event_heading.size.x)
+			assert_lte(story.get_rect().end.y, row.position.y)
+			assert_eq(story.get_visible_line_count(), mini(2, story.get_line_count()), definition.card_id)
+			assert_eq(surface.get_node("EventHeader/NarrativePrint").mouse_filter, Control.MOUSE_FILTER_IGNORE)
 			var visible_cards := 0
 			var row_expansion := -1
 			for card: Button in row.get_children():

@@ -1,4 +1,5 @@
 # Misdeal — next session
+**Cards 6.9** — [Event headers](qa/CARDS_64.md) use bundled Typography A in both acts. Linux and Windows verified. Reuse assets/fonts/liberation for later approved screens. Keep illustrations frozen.
 **Cards 6.8** — [Confirmed event choice ribbon](qa/CARDS_64.md). Linux verified. Windows ribbon review pending. Artwork unchanged.
 **Cards 6.7** — [Event focus follows the prompt](qa/CARDS_64.md). Windows footer review and mixed keyboard/mouse tests passed. Illustrations unchanged.
 **Cards 6.6** — [Printed event action states](qa/CARDS_64.md) complete on Linux. Next check Windows typography. Illustrations unchanged.

@@ -1,4 +1,5 @@
 # Misdeal — project state
+**Cards 6.9** — [Event headers](qa/CARDS_64.md) use bundled Typography A in both acts. Linux and Windows verified. Reuse assets/fonts/liberation for later approved screens. Keep illustrations frozen.
 **Typography A — owner selection (2026-12-13):** Liberation Serif selected from four artistic mockups. Use unmodified licensed Liberation Serif 2.1.5 (OFL 1.1), regular/bold/italic as appropriate; preserve approved art, geometry, copy and input. This approves typeface direction, not the generated layouts or a global runtime replacement. [QA pilot 76e7e9b](https://github.com/zampolit73/Misdeal/commit/76e7e9bb33e1fb055992a3fad99c39c6d7162093) compares actual shared card serif helpers and printed italic using exact upstream FontFile in runner, native 1280/960; fonts not yet vendored in main. Inspect fit and actual-scale results, then bundle exact verified fonts with license and migrate screen by screen. Existing defaults remain until native acceptance. No gameplay changes.
 
 **Cards 6.8** — [Confirmed event choice ribbon](qa/CARDS_64.md). Linux verified. Windows ribbon review pending. Artwork unchanged.

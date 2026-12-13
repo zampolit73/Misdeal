@@ -52,7 +52,7 @@ func build(surface: Control, row: HBoxContainer, title: Label, quote: Label, des
 		result: Label, stats: Array[Label], cards: Array[Button]) -> void:
 	_result = result
 	_plate(surface, "EventStats", Rect2(96, 17, 1088, 33), true)
-	_plate(surface, "EventHeader", Rect2(96, 46, 1088, 119))
+	SKIN.header_print(_plate(surface, "EventHeader", Rect2(96, 46, 1088, 119)))
 	for index in stats.size():
 		var bounds := Rect2(123, 21, 1034, 24)
 		if stats.size() == 2:
@@ -61,10 +61,16 @@ func build(surface: Control, row: HBoxContainer, title: Label, quote: Label, des
 		stats[index].text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		stats[index].tooltip_text = stats[index].text
 		stats[index].mouse_filter = Control.MOUSE_FILTER_PASS
-	_style_label(title, Rect2(123, 54, 1034, 38), 30, BONE, false)
-	title.add_theme_font_override("font", SKIN.serif())
-	_style_label(quote, Rect2(123, 90, 1034, 23), 15, BONE, false)
-	_style_label(description, Rect2(123, 110, 1034, 45), 15, BONE, true)
+	_style_label(title, Rect2(123, 52, 858, 37), 30, Color("#ffdf9f"), false)
+	title.add_theme_font_override("font", SKIN.EVENT_TITLE)
+	for point in range(30, 17, -1):
+		title.add_theme_font_size_override("font_size", point)
+		if SKIN.EVENT_TITLE.get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, point).x <= title.size.x:
+			break
+	_style_label(quote, Rect2(123, 91, 1034, 22), 18, Color("#f3c588"), false)
+	quote.add_theme_font_override("font", SKIN.EVENT_VOICE)
+	_style_label(description, Rect2(123, 113, 1034, 45), 17, BONE, true)
+	description.add_theme_font_override("font", SKIN.EVENT_STORY)
 	quote.max_lines_visible = 1
 	quote.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	description.vertical_alignment = VERTICAL_ALIGNMENT_TOP
@@ -73,7 +79,7 @@ func build(surface: Control, row: HBoxContainer, title: Label, quote: Label, des
 	_reader_button.pressed.connect(_open_reader.bind(title.text))
 	_reader_button.hide()
 	if description.get_line_count() > 2 or quote.get_theme_font("font").get_string_size(
-			quote.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x > quote.size.x:
+			quote.text, HORIZONTAL_ALIGNMENT_LEFT, -1, quote.get_theme_font_size("font_size")).x > quote.size.x:
 		description.size.x = 867
 		_reader_button.show()
 	description.max_lines_visible = 2
