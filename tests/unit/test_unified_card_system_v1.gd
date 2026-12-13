@@ -424,7 +424,14 @@ func test_ds3_table_faces_use_stock_without_replacing_live_art() -> void:
 	var frame := button.get_node("DS3CardFrame") as TextureRect
 	var stock := preload("res://scripts/ui/tarot_card_stock.gd")
 	var printed := preload("res://scripts/ui/tarot_printed_face.gd")
-	assert_eq(frame.texture, printed.rank_face(""))
+	var pilot := OS.get_environment("MISDEAL_CARDS51") == "1"
+	assert_eq(frame.texture, printed.rank_face("", not pilot))
+	assert_eq(button.has_node("PrintedOfferRule"), pilot)
+	if pilot:
+		var rule := button.get_node("PrintedOfferRule") as TextureRect
+		assert_eq(rule.mouse_filter, Control.MOUSE_FILTER_IGNORE)
+		assert_not_null(rule.texture)
+		assert_eq(rule.get_rect().get_center(), Vector2(105.5, 245))
 	var aperture := button.get_node("PrintedAperture") as TextureRect
 	assert_eq(aperture.get_rect(), art.get_rect())
 	assert_eq(aperture.texture, printed.aperture())

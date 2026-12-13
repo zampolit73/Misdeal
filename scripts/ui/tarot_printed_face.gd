@@ -51,6 +51,8 @@ static func rank_face(type_label: String, engraved_rule := true) -> Texture2D:
 		ink = Color("#8d5a24")
 	elif key == "БОСС":
 		ink = Color("#833e2e")
+	var pilot := OS.get_environment("MISDEAL_CARDS51") == "1"
+	var paper_base := Color("#d49b65") if pilot else Color("#c6a477")
 	var stains := FastNoiseLite.new()
 	stains.seed = 3191
 	stains.frequency = 0.019
@@ -71,7 +73,7 @@ static func rank_face(type_label: String, engraved_rule := true) -> Texture2D:
 			var fleck := marks.get_noise_2d(x, y)
 			var grain := clampf((source.r - 0.16) * 1.15, -0.07, 0.05) + cloud * 0.15 + fiber * 0.047
 			var wear := 1.0 - smoothstep(2.0, 26.0 + cloud * 15.0, absf(edge))
-			var paper := Color("#c6a477").lerp(Color("#664126"), wear * (0.50 + 0.25 * cloud))
+			var paper := paper_base.lerp(Color("#664126"), wear * (0.50 + 0.25 * cloud))
 			var spot := smoothstep(0.23, 0.56, fleck + cloud * 0.28)
 			paper = paper.lerp(Color("#74502c"), spot * (0.21 + wear * 0.27))
 			# Pale rubbed fibers on the outermost edge; broken ink instead of a glow.
@@ -83,6 +85,11 @@ static func rank_face(type_label: String, engraved_rule := true) -> Texture2D:
 			var swatch := _paper_sample(ref, x, y)
 			var material := Color(swatch.r, swatch.g, swatch.b, source.a)
 			paper = paper.lerp(material, 0.32 + 0.12 * wear)
+			if pilot:
+				# Keep the writing field quiet and concentrate patina near the edge.
+				var patina := smoothstep(0.05, 0.48, fleck + cloud * 0.48)
+				paper = paper.lerp(Color("#653114", source.a), patina * (0.12 + 0.36 * wear))
+				paper = paper.lerp(Color("#f6bf81", source.a), rubbed * 0.38)
 			var rectangular_edge := minf(minf(float(x), float(SIZE.x - 1 - x)), minf(float(y), float(SIZE.y - 1 - y)))
 			var reference_weight := 1.0 - smoothstep(11.0, 22.0, rectangular_edge)
 			if y > 650 and x > 70 and x < 352:
@@ -100,8 +107,6 @@ static func rank_face(type_label: String, engraved_rule := true) -> Texture2D:
 	if not engraved_rule:
 		# Omit the offer-only ornament at render time; never smear paper pixels.
 		corner_svg = corner_svg.replace('<path d="M91 487H197M225 487H331" stroke-width="1.3"/><path d="M211 481l3 6-3 6-3-6z" fill="#3f2615"/>', "")
-	if engraved_rule and OS.get_environment("MISDEAL_CARDS51") == "1":
-		corner_svg = corner_svg.replace("487H", "495H").replace("211 481", "211 489")
 	if corners.load_svg_from_string(corner_svg) == OK:
 		corners.convert(Image.FORMAT_RGBA8)
 		image.blend_rect(corners, Rect2i(Vector2i.ZERO, SIZE), Vector2i.ZERO)
@@ -179,3 +184,14 @@ static func seal() -> Texture2D:
 		if image.load_svg_from_string(svg) == OK:
 			_seal = ImageTexture.create_from_image(image)
 	return _seal
+
+# A short, separate quad follows the projection of the adjacent glyphs.
+# The full paper quad interpolates between distant corners during lift.
+static var _offer_rule: Texture2D
+static func offer_rule() -> Texture2D:
+	if _offer_rule == null:
+		var image := Image.new()
+		var svg := '<svg xmlns="http://www.w3.org/2000/svg" width="288" height="20" viewBox="0 0 144 10"><path fill="#321b0e" d="M0 5L58 4L64 5L58 6Z M144 5L86 4L80 5L86 6Z M72 0L73.5 3.5L78 5L73.5 6.5L72 10L70.5 6.5L66 5L70.5 3.5Z"/></svg>'
+		if image.load_svg_from_string(svg) == OK:
+			_offer_rule = ImageTexture.create_from_image(image)
+	return _offer_rule

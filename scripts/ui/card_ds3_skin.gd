@@ -137,6 +137,8 @@ static func apply_table(button: Button, legacy_gallery: bool = false, printed_fa
     var stock_textures: Dictionary = {}
     if experimental:
         stock_textures = PRINTED.textures() if printed else TAROT_STOCK.textures()
+        if printed and OS.get_environment("MISDEAL_CARDS51") == "1":
+            stock_textures["face"] = PRINTED.unruled_face()
     var frame := UNIFIED.mount(button, Rect2(Vector2.ZERO, extent), 0.53, "DS3CardFrame", false, stock_textures)
     button.move_child(substrate, 0)
     button.move_child(well, 2)
@@ -174,6 +176,10 @@ static func apply_table(button: Button, legacy_gallery: bool = false, printed_fa
         UNIFIED.place(action, Rect2(17, 302, extent.x - 34, 28))
         UNIFIED.style_label(hint, Rect2(17, 302, extent.x - 34, 28), 14, PRINTED.INK, true, false)
         UNIFIED.style_label(mark, Rect2(12, 37, extent.x - 24, 23), 11, Color("#ffd0a1"), true)
+        if OS.get_environment("MISDEAL_CARDS51") == "1":
+            var rule := _new_art(button, "PrintedOfferRule", PRINTED.offer_rule(), Vector2(144, 10))
+            rule.position = Vector2(33.5, 240)
+            title.add_theme_constant_override("line_spacing", -2)
         var seal := _new_art(button, "PrintedFooterSeal", PRINTED.seal(), Vector2(146, 21))
         seal.position = Vector2(32.5, 308)
         action.self_modulate.a = 0.0
@@ -220,7 +226,7 @@ static func update_table_type(button: Button, type_label: String) -> void:
     mark.visible = mark.texture != null
     if uses_r3_back() and button.has_node("PrintedAperture"):
         var frame := button.get_node("DS3CardFrame") as TextureRect
-        var face := PRINTED.rank_face(type_label)
+        var face := PRINTED.rank_face(type_label, not button.has_node("PrintedOfferRule"))
         frame.texture = face
         frame.set_meta("open_face", face)
         var category := button.get_node("Type") as Label
