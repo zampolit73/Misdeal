@@ -2,6 +2,7 @@ extends RefCounted
 ## Approved localized HUD presentation for the existing Table and Battle.
 ## Original scenes still own every action, rule, run value and status message.
 
+const TYPOGRAPHY := preload("res://scripts/ui/misdeal_typography.gd")
 const MENU := preload("res://scripts/ui/system_dialog.gd")
 const TYPE := preload("res://scripts/class_select/class_select_card_skin.gd")
 const GOLD := Color("e8cb95")
@@ -29,8 +30,6 @@ const LEDGER_RELIC_MARK := &"blood_ledger_relic_mark"
 const TABLE_RELIC_METRIC := 4
 const METRIC_NAMES := ["КАРТА", "ЗОЛОТО", "ОТРЯД", "РАЗВИТИЕ", "РЕЛИКВИИ"]
 
-static var _bold: SystemFont
-static var _italic: SystemFont
 
 
 static func apply_table(scene: Control, progress_override := "", condition_override := "") -> void:
@@ -308,17 +307,7 @@ static func present_modifiers(scene: Control, full_text: String) -> void:
 
 
 static func _font(bold := false, italic := false) -> Font:
-	if bold:
-		if _bold == null:
-			_bold = TYPE.heading_font().duplicate() as SystemFont
-			_bold.font_weight = 700
-		return _bold
-	if italic:
-		if _italic == null:
-			_italic = TYPE.heading_font().duplicate() as SystemFont
-			_italic.font_italic = true
-		return _italic
-	return TYPE.heading_font()
+	return TYPOGRAPHY.face(bold, italic)
 
 
 static func _style_plate(panel: Panel, bounds: Rect2, retain := "") -> void:

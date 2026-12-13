@@ -1,5 +1,6 @@
 extends RefCounted
 ## Physical Cards C — shared stock, tactile motion and live card states. No gameplay actions.
+const TYPOGRAPHY := preload("res://scripts/ui/misdeal_typography.gd")
 const FRAME := preload("res://assets/pixel/ui/physical_cards_c2/bronze_face.webp")
 const MOTION := preload("res://scripts/ui/ui_motion.gd")
 const LIFT := preload("res://scripts/table/table_card_lift.gd")
@@ -21,7 +22,6 @@ const PHYSICAL_HOVER_TIME := 0.16
 const PHYSICAL_PRESS_TIME := 0.08
 const PHYSICAL_Z_INDEX := 20
 
-static var _fonts: Dictionary = {}
 static var _buttons: Dictionary = {}
 static var _cut_mask: Texture2D
 static var _edge_light: Texture2D
@@ -31,12 +31,8 @@ static func face(_split: float = SPLIT, hidden: bool = false) -> Texture2D:
 	return UNKNOWN if hidden else FRAME
 
 static func serif(bold: bool = false) -> Font:
-	if not _fonts.has(bold):
-		var font := SystemFont.new()
-		font.font_names = PackedStringArray(["Georgia", "Liberation Serif", "DejaVu Serif", "Times New Roman"])
-		font.font_weight = 700 if bold else 400
-		_fonts[bold] = font
-	return _fonts[bold]
+	return TYPOGRAPHY.face(bold)
+
 
 static func place(node: Control, area: Rect2) -> void:
 	node.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
