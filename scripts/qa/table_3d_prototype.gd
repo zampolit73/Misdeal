@@ -50,6 +50,9 @@ func _ready() -> void:
 	_build_cards()
 	_build_camera()
 	_build_overlay()
+	var capture_dir := OS.get_environment("MISDEAL_TABLE3D_CAPTURE")
+	if not capture_dir.is_empty():
+		_capture_preview(capture_dir)
 
 func _mat(color: Color, metallic: float = 0.0, roughness: float = 0.8) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -392,3 +395,27 @@ func _process(delta: float) -> void:
 		flames[i].rotation.z = sin(clock * 4.0 + i) * 0.12
 	for i: int in range(lights.size()):
 		lights[i].light_energy = 1.3 + sin(clock * 7.0 + i * 2.3) * 0.15
+
+func _capture_preview(directory: String) -> void:
+	# Native-only evidence. Capture the initial view and a visibly different angle.
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var first := get_viewport().get_texture().get_image()
+	if first.is_empty() or first.save_png(directory.path_join("table_3d_front.png")) != OK:
+		push_error("TABLE_3D_CAPTURE_FRONT_FAILED")
+		get_tree().quit(1)
+		return
+	orbit = 0.30
+	orbit_goal = 0.30
+	_update_camera()
+	selected = 0
+	_update_status()
+	await get_tree().create_timer(0.55).timeout
+	await RenderingServer.frame_post_draw
+	var second := get_viewport().get_texture().get_image()
+	if second.is_empty() or second.save_png(directory.path_join("table_3d_angle.png")) != OK:
+		push_error("TABLE_3D_CAPTURE_ANGLE_FAILED")
+		get_tree().quit(1)
+		return
+	print("TABLE_3D_NATIVE_CAPTURE_PASS")
+	get_tree().quit()
