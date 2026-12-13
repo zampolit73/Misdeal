@@ -412,8 +412,11 @@ func _fixture(kind: String) -> void:
 			var parchment := (card_button.get_node("DS3CardFrame") as TextureRect).texture.get_image().get_pixel(210, 540)
 			if parchment.r < 0.52 or copy.get_theme_color("font_color").r > 0.30 or copy.get_theme_font("font") != print_skin.body_font():
 				issues.append("paper ink contrast")
-			var printed_font := copy.get_theme_font("font") as SystemFont
-			if printed_font == null or not printed_font.font_italic or printed_font.font_weight != 700 or point < 13 or point > 16:
+			var printed_font := copy.get_theme_font("font")
+			var style_ok := printed_font is FontFile and printed_font.resource_path.ends_with("LiberationSerif-BoldItalic.ttf")
+			for letter in "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя0123456789":
+				style_ok = style_ok and printed_font.has_char(letter.unicode_at(0))
+			if not style_ok or point < 13 or point > 16:
 				issues.append("printed body typography")
 			if issues.is_empty():
 				print("CARDS30_PRINT_PASS: ", card_button.get_meta("card_id"))

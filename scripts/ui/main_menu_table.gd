@@ -1,5 +1,6 @@
 extends "res://scripts/main.gd"
 ## Candidate table presentation. Reuses the normal menu actions and services.
+const TYPOGRAPHY := preload("res://scripts/ui/misdeal_typography.gd")
 const CARD_SKIN := preload("res://scripts/ui/unified_card_skin.gd")
 const CARD_ART := preload("res://scripts/ui/card_art_catalog.gd")
 const CARD_NAMES := ["ContinueButton", "StartButton", "WizardArchiveButton", "ExitButton"]
@@ -35,6 +36,8 @@ const WIZARD_LINES := [
 func _ready() -> void:
 	super._ready()
 	_apply_table_layout()
+	$Tagline.add_theme_font_override("font", TYPOGRAPHY.face(false, true))
+	status_label.add_theme_font_override("font", TYPOGRAPHY.face())
 
 func _process(delta: float) -> void:
 	if is_instance_valid(_motion_material):

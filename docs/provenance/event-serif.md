@@ -1,3 +1,5 @@
 # Event header lettering
 
 Liberation Serif Regular, Bold and Italic, unmodified from [Liberation Fonts 2.1.5](https://github.com/liberationfonts/liberation-fonts/files/7261482/liberation-fonts-ttf-2.1.5.tar.gz). [Archive verification](https://github.com/zampolit73/Misdeal/actions/runs/49117716314) used SHA-256 7191c669bf38899f73a2094ed00f7b800553364f90e2637010a69c0e268f25d0. The upstream LICENSE is bundled unchanged as assets/fonts/liberation/OFL.txt. Keep this notice and license with distributed builds. Per-file SHA-256 values in THIRD_PARTY_ASSETS.json. Owner chose Typography A for screen-by-screen adoption on 2026-12-13.
+
+Typography A integration extends this exact same package with unmodified BoldItalic, SHA-256 `f17db8af71e24d2066b587546021d4f0b296be389512b658dec3c09affeb11a7`. [Verified upstream vendor run](https://github.com/zampolit73/Misdeal/actions/runs/49123163282), source blob from `451caa543fd0b8e3bac74be22114fbd52a580fd4`. The existing OFL.txt covers all four faces; no duplicate family imported. The production helper uses the same canonical directory as Cards 6.9–6.11. This is an inventory update, not release clearance.

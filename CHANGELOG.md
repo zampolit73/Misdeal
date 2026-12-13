@@ -1,4 +1,7 @@
 # Misdeal — changelog
+
+**Typography A 1.9 — Bundled Liberation Serif across shared cards, main menu, class selection, battle HUD, tactical orders and unit names. Real bold/italic faces, existing art and gameplay preserved. 535 unit tests and 32 Windows frames passed on integration candidate.**
+
 **Cards 6.11** — Updated decision details and full story typography. Quote and narrative preserve internal paragraph breaks.
 **Cards 6.10** — Event decisions use Liberation Serif with bold prices and effects, regular prose and italic restrictions.
 **Cards 6.9** — Event headers use a gold title, italic wizard dialogue and a separate narrative line in Liberation Serif.

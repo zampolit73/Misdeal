@@ -1,19 +1,16 @@
 extends RefCounted
 
+const TYPOGRAPHY := preload("res://scripts/ui/misdeal_typography.gd")
 const BONE := Color("e3c6a8")
 const MUTED := Color("c4aa8f")
 const RIBBON := preload("res://assets/pixel/main/menu_v2/primary.webp")
 const CARD_SIZE := Vector2(282, 308)
 const UNIFIED := preload("res://scripts/ui/unified_card_skin.gd")
 
-static var _heading: SystemFont
 
 
 static func heading_font() -> Font:
-	if _heading == null:
-		_heading = SystemFont.new()
-		_heading.font_names = PackedStringArray(["Georgia", "Liberation Serif", "DejaVu Serif", "Times New Roman"])
-	return _heading
+	return TYPOGRAPHY.face()
 
 
 static func prepare_screen(scene: Control) -> void:

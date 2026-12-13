@@ -1,11 +1,11 @@
 extends RefCounted
 ## Cards 3.1: reference B aged, printed face; existing R3 back and B2 cut untouched.
+const TYPOGRAPHY := preload("res://scripts/ui/misdeal_typography.gd")
 const STOCK := preload("res://scripts/ui/tarot_card_stock.gd")
 const SIZE := Vector2i(422, 676)
 # Rectified material swatch and edge strips extracted from the approved B reference.
 const REFERENCE_MATERIAL := preload("res://assets/pixel/ui/tarot_b2/reference_material_b32.webp")
 static var _reference: Image
-static var _body_font: SystemFont
 const ART_RECT := Rect2(10, 29, 191, 181)
 const INK := Color("#24180f")
 const BODY_INK := Color("#24180f")
@@ -18,12 +18,8 @@ static func _distance(p: Vector2, inset: float, radius: float) -> float:
 	return q.max(Vector2.ZERO).length() + minf(maxf(q.x, q.y), 0.0) - radius
 
 static func body_font() -> Font:
-	if _body_font == null:
-		_body_font = SystemFont.new()
-		_body_font.font_names = PackedStringArray(["Georgia", "Liberation Serif", "DejaVu Serif", "Times New Roman"])
-		_body_font.font_italic = true
-		_body_font.font_weight = 700 # Heavier printed italic retains strokes at 75% viewport scale.
-	return _body_font
+	return TYPOGRAPHY.face(true, true)
+
 
 static func _reference_image() -> Image:
 	if _reference == null:

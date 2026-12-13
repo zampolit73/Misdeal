@@ -325,4 +325,6 @@ Twelve generated project-origin cutouts in approved C style, lossless WebP 384×
 
 ## event-liberation-serif — Liberation Serif 2.1.5
 
-Regular, Bold and Italic from [Liberation Fonts](https://github.com/liberationfonts/liberation-fonts), unmodified. Digitized data copyright (c) 2010 Google Corporation with Reserved Font Arimo, Tinos and Cousine. Copyright (c) 2012 Red Hat, Inc. with Reserved Font Name Liberation. Distributed under the [SIL Open Font License 1.1](assets/fonts/liberation/OFL.txt).
+Typography A: Regular, Bold, Italic and Bold Italic share one canonical licensed package in `assets/fonts/liberation/`.
+
+Regular, Bold, Italic and Bold Italic from [Liberation Fonts](https://github.com/liberationfonts/liberation-fonts), unmodified. Digitized data copyright (c) 2010 Google Corporation with Reserved Font Arimo, Tinos and Cousine. Copyright (c) 2012 Red Hat, Inc. with Reserved Font Name Liberation. Distributed under the [SIL Open Font License 1.1](assets/fonts/liberation/OFL.txt).

@@ -1,4 +1,7 @@
 ## Relic Reward UX (3 December 2026)
+
+**Typography A 1.9 — core rollout (2026-12-13): exact candidate `87d8f0c` passed [production Windows and Linux](https://github.com/zampolit73/Misdeal/actions/runs/49124677803): 535/535 GUT, campaign planning 22 encounters plus solo/duo/trio/fallback/two-wave handoff, 32 Windows native frames (16 each at 1280x720 and 960x540), DEV license inventory 893/893 registered, 8 warnings, zero errors. Native Windows ZIP 16681235614 SHA256 08d24d008dd6efa4802abebdf2de5c208164a164c9918a3d8fe06a979cd26b6b verified, CRC clean and both manifests matched; reviewed six actual 1280 frames (menu, table, class, planning, event, long-title reader) in contact sheet, no obvious clipping. Promote exact tested runtime and registry blobs, no QA workflow. Existing event assets reused; only new BoldItalic added, shared lazy cache uses `assets/fonts/liberation/`. Cards 6.11 retained. Scope: shared cards, main menu, class select, battle HUD, tactical panel, unit names. No changes to art, geometry, authored point sizes, combat rules or saves. Archive, damage numbers, unconverted labels remain out of scope. Post-main CI and local F5 review pending; release clearance/export check remains open. Next: visible text hierarchy pass (prioritize title/readability rather than another font selection), after main smoke. Q08 paused.**
+
 **Typography A — owner selection (2026-12-13):** Liberation Serif selected from four artistic mockups. Use unmodified licensed Liberation Serif 2.1.5 (OFL 1.1), regular/bold/italic as appropriate; preserve approved art, geometry, copy and input. This approves typeface direction, not the generated layouts or a global runtime replacement. [QA pilot 76e7e9b](https://github.com/zampolit73/Misdeal/commit/76e7e9bb33e1fb055992a3fad99c39c6d7162093) compares actual shared card serif helpers and printed italic using exact upstream FontFile in runner, native 1280/960; fonts not yet vendored in main. Inspect fit and actual-scale results, then bundle exact verified fonts with license and migrate screen by screen. Existing defaults remain until native acceptance. No gameplay changes.
 
 
@@ -456,7 +459,7 @@ Rules:
 
 ## 2. Typography
 
-Owner selected Liberation Serif (Typography A). Until the exact licensed font is bundled and native layout passes, retain existing production fonts. Migrate screen by screen, never blindly replace Cyrillic glyphs. Apply roles with `MisdealUIKit.apply_text_role(label, role, color)` in newly built UI.
+Owner selected Liberation Serif (Typography A). Core rollout uses the four bundled Liberation Serif faces via `scripts/ui/misdeal_typography.gd`; existing unconverted labels retain their fonts. Migrate screen by screen, never blindly replace Cyrillic glyphs. Apply roles with `MisdealUIKit.apply_text_role(label, role, color)` in newly built UI.
 
 | Role | Token | Reference size @ 1280×720 | Typical use |
 | --- | --- | --- | --- |
