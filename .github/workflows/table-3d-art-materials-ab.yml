@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
-          if [[ "$ART_MODE" != baseline ]]; then export MISDEAL_TABLE3D_ART="$ART_MODE"; fi
+          export MISDEAL_TABLE3D_ART="$ART_MODE"
           for size in 1280x720 960x540; do
             dir="$PWD/evidence/$size"
             mkdir -p "$dir"
