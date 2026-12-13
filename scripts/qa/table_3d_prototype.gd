@@ -38,6 +38,9 @@ var surface_shader: Shader
 var face_viewports: Array[SubViewport] = []
 var capture_mode: bool = false
 var camera: Camera3D
+var head_joint: Node3D
+var arm_joints: Array[Node3D] = []
+var gesture_age := 2.0
 var wizard: Node3D
 var cards: Array[Node3D] = []
 var card_origins: Array[Vector3] = []
@@ -334,34 +337,88 @@ func _build_wizard() -> void:
 		beard_material = _wizard_print_material(face_map, Color("67615c"))
 		beard_high = _wizard_print_material(face_map, Color("938980"))
 		print("TABLE_3D_ART_WIZARD_PASS")
-	_loft(wizard, [Vector3(0, 0.0, 0), Vector3(0, 0.75, -0.03), Vector3(0, 1.32, 0), Vector3(0, 1.63, -0.05)], [Vector2(1.18, 0.54), Vector2(1.10, 0.51), Vector2(1.25, 0.48), Vector2(0.47, 0.33)], cloth, 0.10)
+	_loft(wizard, [Vector3(0, 0.0, 0), Vector3(0, 0.75, -0.03), Vector3(0, 1.32, 0), Vector3(0, 1.63, -0.05)], [Vector2(1.18, 0.54), Vector2(0.94, 0.51), Vector2(0.90, 0.48), Vector2(0.47, 0.33)], cloth, 0.10)
 	# An actual open hood, not a sphere over a face. Its forward rim is
 	# narrower at the chin and pointed above the forehead.
-	_hood(wizard)
-	_sphere(wizard, Vector3(0, 1.97, 0.13), Vector3(0.76, 1.01, 0.35), shadow)
-	_sculpt_face(wizard, face_skin)
+	head_joint = Node3D.new()
+	wizard.add_child(head_joint)
+	head_joint.position = Vector3(0, 1.58, 0)
+	var head := Node3D.new()
+	head_joint.add_child(head)
+	head.position = -head_joint.position
+	_hood(head)
+	_sphere(head, Vector3(0, 1.97, 0.13), Vector3(0.76, 1.01, 0.35), shadow)
+	_sculpt_face(head, face_skin)
 	# The eyes remain mostly under the hood; a narrow, recessed upper face.
 	for side: float in [-1.0, 1.0]:
-		_sphere(wizard, Vector3(side * 0.123, 2.075, 0.625), Vector3(0.13, 0.037, 0.028), shadow)
-		_loft(wizard, [Vector3(side*0.025,1.825,0.725),Vector3(side*0.13,1.79,0.74),Vector3(side*0.25,1.73,0.68)], [Vector2(0.045,0.038),Vector2(0.044,0.039),Vector2(0.005,0.005)], beard_high, 0.13, 12)
+		_sphere(head, Vector3(side * 0.123, 2.075, 0.625), Vector3(0.13, 0.037, 0.028), shadow)
+		_loft(head, [Vector3(side*0.025,1.825,0.725),Vector3(side*0.13,1.79,0.74),Vector3(side*0.25,1.73,0.68)], [Vector2(0.045,0.038),Vector2(0.044,0.039),Vector2(0.005,0.005)], beard_high, 0.13, 12)
 	# Layered tapering beard strands, with an irregular silhouette.
 	for i: int in range(81):
 		var x := float(i % 27 - 13) * 0.021
 		var layer := float(floori(float(i) / 27.0))
 		var length := 0.85 - absf(x) * 1.5 + sin(i * 2.4) * 0.105
 		var z := 0.66 + layer * 0.05 - absf(x) * 0.25
-		_loft(wizard, [Vector3(x, 1.77, z), Vector3(x * 1.08 + 0.018 * sin(i), 1.52, z + 0.10), Vector3(x * 0.78 + 0.032 * sin(i*1.7), 1.77 - length, z + 0.055)], [Vector2(0.024, 0.032), Vector2(0.018, 0.025), Vector2(0.001, 0.001)], beard_high if i % 7 == 0 else beard_material, 0.12, 10)
+		_loft(head, [Vector3(x, 1.77, z), Vector3(x * 1.08 + 0.018 * sin(i), 1.52, z + 0.10), Vector3(x * 0.78 + 0.032 * sin(i*1.7), 1.77 - length, z + 0.055)], [Vector2(0.024, 0.032), Vector2(0.018, 0.025), Vector2(0.001, 0.001)], beard_high if i % 7 == 0 else beard_material, 0.12, 10)
 	for side: float in [-1.0, 1.0]:
-		var sleeve := [Vector3(side * 0.8, 1.30, 0.0), Vector3(side * 1.26, 0.88, 0.36), Vector3(side * 1.62, 0.44, 0.90), Vector3(side * 1.76, 0.25, 1.38)]
-		_loft(wizard, sleeve, [Vector2(0.43, 0.45), Vector2(0.47, 0.39), Vector2(0.41, 0.34), Vector2(0.23, 0.19)], cloth, 0.12)
-		_loft(wizard, [Vector3(side * 1.69, 0.31, 1.24), Vector3(side * 1.76, 0.25, 1.38)], [Vector2(0.29, 0.24), Vector2(0.25, 0.21)], red, 0.05)
-		_sculpt_hand(wizard, side, skin)
-		# Raised seams and embroidered sleeve trim follow the fabric.
-		for stripe: int in range(3):
-			var z := 0.74 + stripe * 0.14
-			var x := side * (1.47 + stripe * 0.075)
-			_beam(wizard, Vector3(x-side*0.23,0.78-stripe*0.12,z), Vector3(x+side*0.14,0.61-stripe*0.09,z+0.04), 0.026, red)
-		_beam(wizard, Vector3(side * 0.42, 1.59, 0.39), Vector3(side * 0.77, 0.25, 0.57), 0.065, red)
+		var joint := Node3D.new()
+		wizard.add_child(joint)
+		arm_joints.append(joint)
+		joint.position = Vector3(side * 1.36, 0.58, 0.50)
+		var arm := Node3D.new()
+		joint.add_child(arm)
+		arm.position = -joint.position
+		_tailor_sleeve(arm, side)
+		var hand := Node3D.new()
+		arm.add_child(hand)
+		hand.position = Vector3(-side * 0.05, 0.274, 0.08)
+		_sculpt_hand(hand, side, _surface(Color("946554"), 0.0, 0.81, 3))
+
+# Cross sections from neck through elbow to wrist. The seam follows the
+# outside of the arm, keeping the cuff weave continuous across the bend.
+func _tailor_sleeve(arm: Node3D, side: float) -> void:
+	var path: Array[Vector3] = [
+		Vector3(0.48,1.38,-0.08), Vector3(0.77,1.32,0.0),
+		Vector3(1.02,1.12,0.12), Vector3(1.19,0.82,0.25),
+		Vector3(1.34,0.59,0.48), Vector3(1.53,0.56,0.79),
+		Vector3(1.64,0.54,1.06), Vector3(1.70,0.52,1.27),
+		Vector3(1.73,0.50,1.48)]
+	var widths := PackedFloat32Array([0.26,0.37,0.39,0.35,0.34,0.32,0.29,0.24,0.19])
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	const N := 48
+	for i: int in range(path.size()):
+		var axis := (path[mini(i+1,path.size()-1)] - path[maxi(0,i-1)]).normalized()
+		var across := Vector3.UP.cross(axis).normalized()
+		var up := axis.cross(across)
+		for j: int in range(N+1):
+			var theta := TAU * j / N
+			var depth := 0.09 * sin(5.0*theta + i*0.45) + 0.045 * cos(8.0*theta - i)
+			var point := path[i] + widths[i]*(1.0+depth)*(across*cos(theta)+up*sin(theta)*0.86)
+			point.x *= side
+			st.set_uv(Vector2(float(j)/N, float(i)/8.0))
+			st.add_vertex(point)
+			if i > 0 and j > 0:
+				var k := i*(N+1)+j
+				for idx: int in [k-N-2,k-N-1,k,k-N-2,k,k-1]:
+					st.add_index(idx)
+	st.generate_normals()
+	var fabric := ShaderMaterial.new()
+	fabric.shader = preload("res://scripts/qa/dealer_velvet.gdshader")
+	_mesh(arm, st.commit(), Vector3.ZERO, fabric)
+
+func _animate_dealer(delta: float) -> void:
+	gesture_age += delta
+	var focus := selected if selected >= 0 else (inspected if inspected >= 0 else hovered)
+	var turn := 0.0 if focus < 0 else (-0.17 if focus == 0 else 0.17)
+	var blend := 1.0 - exp(-5.5 * delta)
+	var beat := sin(PI * clampf(gesture_age / 1.24, 0.0, 1.0))
+	head_joint.rotation.y = lerpf(head_joint.rotation.y, turn, blend)
+	head_joint.rotation.x = 0.014 * sin(clock*1.35) + beat*0.085
+	for i: int in range(arm_joints.size()):
+		var sweep := beat if selected >= 0 and i != selected else 0.0
+		arm_joints[i].rotation.x = -0.18 * sweep
+		arm_joints[i].rotation.y = (0.12 if i == 0 else -0.12) * sweep
 
 func _book(pos: Vector3, angle: float) -> void:
 	if book_scene != null and _mount_review_book(pos, angle):
@@ -425,7 +482,7 @@ func _build_props() -> void:
 		_book(Vector3(side * 2.65, 1.09, -1.15), side * -0.22)
 		_candle(Vector3(side * 3.42, 1.09, -0.50), 0.82, false)
 		for i: int in range(3):
-			_candle(Vector3(side * (2.8 + i * 0.24), 1.09, -1.95 + i * 0.28), 0.38 + (i % 2) * 0.22, i == 1)
+			_candle(Vector3(side * (3.18 + i * 0.16), 1.09, -1.95 + i * 0.28), 0.38 + (i % 2) * 0.22, i == 1)
 		var stack := Node3D.new()
 		add_child(stack)
 		stack.position = Vector3(side * 2.63, 1.11, 1.3)
@@ -616,6 +673,7 @@ func _choose_card(index: int) -> void:
 	if inspected != -1 or selected != -1 or index < 0 or index >= cards.size():
 		return
 	selected = index
+	gesture_age = 0.0
 	_update_status()
 
 func _inspect_card(index: int) -> void:
@@ -633,6 +691,7 @@ func _close_inspect() -> void:
 func _reset_demo() -> void:
 	_close_inspect()
 	selected = -1
+	gesture_age = 2.0
 	orbit_goal = 0.0
 	for i: int in range(cards.size()):
 		cards[i].show()
@@ -695,7 +754,7 @@ func _process(delta: float) -> void:
 		if selected != -1 and i != selected and card.position.distance_to(target) < 0.04:
 			card.hide()
 	if not using_authored_wizard:
-		wizard.scale.y = WIZARD_SCALE.y * (1.0 + sin(clock * 1.35) * 0.008)
+		_animate_dealer(delta)
 	for i: int in range(flames.size()):
 		flames[i].scale.y = 0.30 * (1.0 + sin(clock * 8.0 + i * 2.7) * 0.11)
 		flames[i].rotation.z = sin(clock * 4.0 + i) * 0.12

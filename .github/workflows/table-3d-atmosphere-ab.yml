@@ -1,4 +1,4 @@
-name: Table 3D atmosphere A-B
+name: Table 3D atmosphere A-B - dealer pose review
 on:
   push:
     branches: [qa/table-3d-prototype]
