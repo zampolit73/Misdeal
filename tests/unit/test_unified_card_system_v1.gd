@@ -769,3 +769,15 @@ func test_paper_washes_vary_independently_of_folds_and_spare_live_copy() -> void
 		assert_false(seen.has(signature))
 		seen[signature] = true
 	assert_eq(seen.size(), 8)
+
+func test_engraving_keeps_live_art_clear_and_seal_centered() -> void:
+	var printed := preload("res://scripts/ui/tarot_printed_face.gd")
+	var aperture := printed.aperture().get_image()
+	var seal := printed.seal().get_image()
+	assert_eq(aperture.get_size(), Vector2i(382, 362))
+	assert_false(aperture.get_region(Rect2i(4, 80, 374, 238)).get_used_rect().has_area())
+	assert_eq(seal.get_size(), Vector2i(320, 44))
+	assert_lt(absf(seal.get_used_rect().get_center().x - 160), 2.0)
+	assert_true(seal.get_region(Rect2i(10, 4, 110, 36)).get_used_rect().has_area())
+	assert_true(seal.get_region(Rect2i(200, 4, 110, 36)).get_used_rect().has_area())
+	assert_eq(seal.get_pixel(0, 0).a, 0.0)
