@@ -10,7 +10,9 @@ const CARD_COPY: Array[String] = ["Монеты в кошеле.\nМёртвая
 const BACK_ART: Texture2D = preload("res://assets/pixel/table/card_back_runtime.svg")
 const CARD_WIDTH: float = 1.62
 const CARD_HEIGHT: float = 2.595
-const CARD_ANGLE: float = -0.57
+const CARD_ANGLE: float = -0.80
+const WIZARD_SCALE := Vector3(1.52, 1.32, 1.0)
+const LOGO: Texture2D = preload("res://assets/pixel/table/misdeal_logo.png")
 
 var surface_shader: Shader
 var face_viewports: Array[SubViewport] = []
@@ -124,7 +126,7 @@ func _build_environment() -> void:
 	env.background_color = Color("100e19")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color("a4a5c6")
-	env.ambient_light_energy = 0.48
+	env.ambient_light_energy = 0.32
 	world.environment = env
 	add_child(world)
 	var fill := DirectionalLight3D.new()
@@ -135,7 +137,7 @@ func _build_environment() -> void:
 	var key := OmniLight3D.new()
 	key.position = Vector3(0, 4.7, 3.0)
 	key.light_color = Color("ffce9b")
-	key.light_energy = 1.55
+	key.light_energy = 1.22
 	key.omni_range = 10.0
 	key.shadow_enabled = true
 	add_child(key)
@@ -143,7 +145,7 @@ func _build_environment() -> void:
 	add_child(rim)
 	rim.position = Vector3(-1.8, 4.3, -3.9)
 	rim.light_color = Color("a1b8ff")
-	rim.light_energy = 1.5
+	rim.light_energy = 1.7
 	rim.omni_range = 6.0
 
 func _build_room() -> void:
@@ -166,19 +168,40 @@ func _build_room() -> void:
 		_beam(self, Vector3(side * 1.8 - 0.78, 6.53, -5.86), Vector3(side * 1.8 + 0.78, 6.53, -5.86), 0.09, gold)
 
 func _window(x: float) -> void:
-	var dark := _mat(Color("100c1b"))
-	var glass_colors: Array[Color] = [Color("732136"), Color("aa5927"), Color("263e73"), Color("63305c")]
+	var dark := _mat(Color("140e1a"))
+	var lead := _surface(Color("453025"), 0.42, 0.63, 1)
+	var colors: Array[Color] = [Color("8c2231"), Color("b85821"), Color("253b70"), Color("57345e"), Color("b17b31")]
 	_box(self, Vector3(2.35, 3.3, 0.06), Vector3(x, 3.38, -6.02), dark)
-	for column: int in range(4):
-		for row: int in range(6):
-			var hue := glass_colors[(column + row * 3) % glass_colors.size()]
-			_box(self, Vector3(0.48, 0.48, 0.07), Vector3(x + (column - 1.5) * 0.54, 2.0 + row * 0.54, -5.96), _glow(hue, 0.42))
-	for sign_value: float in [-1.0, 1.0]:
-		_box(self, Vector3(0.2, 3.5, 0.23), Vector3(x + sign_value * 1.19, 3.35, -5.85), gold)
-	for i: int in range(18):
-		var a := PI * float(i) / 18.0
-		var b := PI * float(i + 1) / 18.0
-		_beam(self, Vector3(x + cos(a) * 1.19, 5.03 + sin(a) * 1.5, -5.84), Vector3(x + cos(b) * 1.19, 5.03 + sin(b) * 1.5, -5.84), 0.19, gold)
+	# Leaded diamond panes instead of the placeholder checkerboard.
+	for row: int in range(7):
+		for col: int in range(5):
+			var cx := x + (col - 2.0) * 0.46 + (0.23 if row % 2 else 0.0)
+			var cy := 1.97 + row * 0.43
+			if absf(cx - x) > 1.02:
+				continue
+			var pane := _box(self, Vector3(0.305, 0.305, 0.035), Vector3(cx, cy, -5.96), _glow(colors[(row + col * 2) % colors.size()], 0.44))
+			pane.rotation.z = PI / 4.0
+	for side: float in [-1.0, 1.0]:
+		_box(self, Vector3(0.19, 3.55, 0.23), Vector3(x + side * 1.19, 3.35, -5.85), lead)
+		var last := Vector3(x + side * 1.19, 5.01, -5.84)
+		for i: int in range(1, 19):
+			var t := float(i) / 18.0
+			var point := Vector3(x + side * 1.19 * cos(t * PI * 0.5), 5.01 + 1.51 * sin(t * PI * 0.5), -5.84)
+			_beam(self, last, point, 0.19, lead)
+			last = point
+	# Rose tracery and narrow central lancet.
+	var rose_center := Vector3(x, 4.97, -5.83)
+	for radius: float in [0.34, 0.76]:
+		var ring := _ring(self, radius, 0.065, rose_center, lead)
+		ring.rotation.x = PI / 2.0
+	for i: int in range(12):
+		var a := TAU * i / 12.0
+		var b := a + TAU / 12.0
+		var v := Vector3(cos(a), sin(a), 0)
+		_beam(self, rose_center + v * 0.32, rose_center + v * 0.75, 0.045, lead)
+		var glass := _sphere(self, rose_center + Vector3(cos((a+b)*0.5),sin((a+b)*0.5),-0.035)*0.54, Vector3(0.25,0.25,0.035), _glow(colors[i % colors.size()],0.75))
+		glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_beam(self, Vector3(x,1.76,-5.82), Vector3(x,4.20,-5.82), 0.06, lead)
 
 func _build_table() -> void:
 	_cylinder(self, 3.98, 3.98, 0.32, Vector3(0, 0.88, 0), wood, 96)
@@ -193,7 +216,7 @@ func _build_table() -> void:
 	for x: float in [-2.5, 2.5]:
 		for z: float in [-1.6, 1.6]:
 			_cylinder(self, 0.25, 0.33, 0.8, Vector3(x, 0.4, z), wood, 12)
-	var rune := _glow(Color("982b29"), 0.18)
+	var rune := _glow(Color("771c20"), 0.11)
 	for radius: float in [0.95, 2.15, 2.95, 3.38]:
 		var ring := _ring(self, radius, 0.022, Vector3(0, 1.088, 0), rune)
 		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -221,24 +244,30 @@ func _build_wizard() -> void:
 	wizard.name = "Wizard"
 	add_child(wizard)
 	wizard.position = Vector3(0, 1.02, -2.91)
-	var skin := _surface(Color("92705b"), 0.0, 0.83, 3)
+	wizard.scale = WIZARD_SCALE
+	var skin := _surface(Color("664d42"), 0.0, 0.83, 3)
 	var shadow := _mat(Color("140c12"))
-	var beard := _surface(Color("8f8b82"), 0.0, 0.88, 4)
+	var beard := _surface(Color("67615c"), 0.0, 0.88, 4)
+	var beard_high := _surface(Color("938980"), 0.0, 0.91, 4)
 	_loft(wizard, [Vector3(0, 0.0, 0), Vector3(0, 0.75, -0.03), Vector3(0, 1.32, 0), Vector3(0, 1.63, -0.05)], [Vector2(1.18, 0.54), Vector2(1.10, 0.51), Vector2(1.25, 0.48), Vector2(0.47, 0.33)], cloth, 0.10)
 	# An actual open hood, not a sphere over a face. Its forward rim is
 	# narrower at the chin and pointed above the forehead.
 	_hood(wizard)
 	_sphere(wizard, Vector3(0, 2.02, 0.34), Vector3(0.73, 0.96, 0.39), shadow)
-	_sphere(wizard, Vector3(0, 1.90, 0.50), Vector3(0.53, 0.65, 0.38), skin)
-	_sphere(wizard, Vector3(0, 1.96, 0.72), Vector3(0.16, 0.27, 0.22), skin)
+	_sphere(wizard, Vector3(0, 1.90, 0.44), Vector3(0.53, 0.65, 0.38), skin)
+	# A recessed, shadowed upper face: nose and brow rather than a round exposed head.
+	_sphere(wizard, Vector3(0, 2.12, 0.60), Vector3(0.59, 0.21, 0.24), shadow)
+	_sphere(wizard, Vector3(0, 1.96, 0.64), Vector3(0.14, 0.29, 0.22), skin)
 	for side: float in [-1.0, 1.0]:
 		_sphere(wizard, Vector3(side * 0.18, 1.87, 0.64), Vector3(0.24, 0.20, 0.16), skin)
 		_sphere(wizard, Vector3(side * 0.14, 1.78, 0.73), Vector3(0.31, 0.12, 0.19), beard).rotation.z = side * -0.30
 	# Layered tapering beard strands, with an irregular silhouette.
-	for i: int in range(15):
-		var x := float(i - 7) * 0.039
-		var length := 0.79 - absf(x) * 1.25 + sin(i * 2.4) * 0.06
-		_loft(wizard, [Vector3(x, 1.77, 0.68), Vector3(x * 1.08, 1.53, 0.75), Vector3(x * 0.87, 1.77 - length, 0.73)], [Vector2(0.075, 0.08), Vector2(0.064, 0.06), Vector2(0.005, 0.005)], beard, 0.15, 12)
+	for i: int in range(41):
+		var x := float(i % 21 - 10) * 0.027
+		var layer := float(i / 21)
+		var length := 0.85 - absf(x) * 1.5 + sin(i * 2.4) * 0.105
+		var z := 0.66 + layer * 0.05 - absf(x) * 0.25
+		_loft(wizard, [Vector3(x, 1.77, z), Vector3(x * 1.08 + 0.018 * sin(i), 1.52, z + 0.10), Vector3(x * 0.78 + 0.032 * sin(i*1.7), 1.77 - length, z + 0.055)], [Vector2(0.035, 0.047), Vector2(0.029, 0.036), Vector2(0.002, 0.002)], beard_high if i % 5 == 0 else beard, 0.18, 8)
 	for side: float in [-1.0, 1.0]:
 		var sleeve := [Vector3(side * 0.8, 1.30, 0.0), Vector3(side * 1.26, 0.88, 0.36), Vector3(side * 1.62, 0.44, 0.90), Vector3(side * 1.76, 0.25, 1.38)]
 		_loft(wizard, sleeve, [Vector2(0.43, 0.45), Vector2(0.47, 0.39), Vector2(0.41, 0.34), Vector2(0.23, 0.19)], cloth, 0.12)
@@ -369,7 +398,7 @@ func _build_cards() -> void:
 		var card := Node3D.new()
 		card.name = "Offer%d" % i
 		add_child(card)
-		card.position = Vector3(-0.94 + i * 1.88, 1.10 + CARD_HEIGHT * 0.5 * cos(CARD_ANGLE), 1.70)
+		card.position = Vector3(-0.94 + i * 1.88, 1.10 + CARD_HEIGHT * 0.5 * cos(CARD_ANGLE), 2.02)
 		card.rotation.x = CARD_ANGLE
 		cards.append(card)
 		card_origins.append(card.position)
@@ -383,13 +412,13 @@ func _build_cards() -> void:
 func _build_camera() -> void:
 	camera = Camera3D.new()
 	add_child(camera)
-	camera.fov = 43.0
+	camera.fov = 45.0
 	camera.current = true
 	_update_camera()
 
 func _update_camera() -> void:
-	camera.position = Vector3(sin(orbit) * 8.6, 5.15, cos(orbit) * 8.6)
-	camera.look_at(Vector3(0, 2.15, -0.45))
+	camera.position = Vector3(sin(orbit) * 7.85, 4.85, cos(orbit) * 7.85)
+	camera.look_at(Vector3(0, 2.55, -0.55))
 
 func _build_overlay() -> void:
 	var canvas := CanvasLayer.new()
@@ -398,38 +427,66 @@ func _build_overlay() -> void:
 	canvas.add_child(overlay)
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var title := Label.new()
-	overlay.add_child(title)
-	title.position = Vector2(24, 18)
-	title.text = "MISDEAL  /  3D · QA"
-	title.add_theme_font_override("font", TYPE.face(true))
-	title.add_theme_font_size_override("font_size", 26)
-	var header := Label.new()
-	overlay.add_child(header)
-	header.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	header.offset_top = 16
-	header.offset_bottom = 46
-	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	header.text = "КАРТА  1/12     ·     ЗОЛОТО  0     ·     ОТРЯД  1/3     ·     РЕЛИКВИИ  0"
-	header.add_theme_font_override("font", TYPE.face(true))
-	header.add_theme_font_size_override("font_size", 19)
-	header.add_theme_color_override("font_color", Color("e9cda0"))
-	title.add_theme_color_override("font_color", Color("e9cda0"))
-	status = Label.new()
-	overlay.add_child(status)
-	status.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	status.offset_top = -52
-	status.offset_bottom = -12
-	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	status.add_theme_font_size_override("font_size", 18)
-	status.add_theme_color_override("font_color", Color("e9cda0"))
+	var logo := TextureRect.new()
+	overlay.add_child(logo)
+	logo.texture = LOGO
+	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	logo.position = Vector2(16, 14)
+	logo.size = Vector2(205, 104)
+	logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var stats := _plaque(overlay, Rect2(304, 16, 672, 50))
+	var bar := HBoxContainer.new()
+	stats.add_child(bar)
+	bar.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for entry: Array in [["КАРТА","1/12"],["ЗОЛОТО","0"],["ОТРЯД","1/3"],["РАЗВИТИЕ","0"],["РЕЛИКВИИ","0"]]:
+		var column := VBoxContainer.new()
+		bar.add_child(column)
+		column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		column.alignment = BoxContainer.ALIGNMENT_CENTER
+		column.add_theme_constant_override("separation", 0)
+		_hud_label(column, str(entry[0]), 13, false)
+		_hud_label(column, str(entry[1]), 22, true)
+	var voice := _plaque(overlay, Rect2(322, 72, 636, 32))
+	var voice_label := _hud_label(voice, "ВОЛШЕБНИК   |   Выбери одну карту — другую сброшу.", 17, false, true)
+	voice_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var footer := _plaque(overlay, Rect2(329, 674, 622, 32))
+	status = _hud_label(footer, "", 16, false)
+	status.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_update_status()
+
+func _plaque(parent: Control, area: Rect2) -> Panel:
+	var panel := Panel.new()
+	parent.add_child(panel)
+	panel.position = area.position
+	panel.size = area.size
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("181011e8")
+	style.border_color = Color("8c623e")
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(3)
+	panel.add_theme_stylebox_override("panel", style)
+	return panel
+
+func _hud_label(parent: Control, value: String, font_px: int, bold: bool, italic: bool = false) -> Label:
+	var label := Label.new()
+	parent.add_child(label)
+	label.text = value
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_font_override("font", TYPE.face(bold, italic))
+	label.add_theme_font_size_override("font_size", font_px)
+	label.add_theme_color_override("font_color", Color("e9cda0"))
+	return label
 
 func _update_status() -> void:
 	if selected == -1:
-		status.text = "ПКМ + движение — камера  •  ЛКМ — выбрать карту  •  R — сброс"
+		status.text = "ПКМ + движение — камера  ·  ЛКМ — выбор  ·  R — сброс"
 	else:
-		status.text = "Карта %d выбрана (демо)  •  R — сброс  •  ПКМ — камера" % (selected + 1)
+		status.text = "Карта %d выбрана (демо)  ·  R — сброс  ·  ПКМ — камера" % (selected + 1)
 
 func _pick_card(screen_pos: Vector2) -> int:
 	var origin := camera.project_ray_origin(screen_pos)
@@ -472,8 +529,8 @@ func _process(delta: float) -> void:
 		var raised := i == hovered or i == selected
 		var target := card_origins[i] + Vector3(0, 0.34 if raised else 0.0, 0)
 		card.position = card.position.lerp(target, blend)
-		card.rotation.x = lerpf(card.rotation.x, -0.38 if raised else CARD_ANGLE, blend)
-	wizard.scale.y = 1.0 + sin(clock * 1.35) * 0.012
+		card.rotation.x = lerpf(card.rotation.x, -0.65 if raised else CARD_ANGLE, blend)
+	wizard.scale.y = WIZARD_SCALE.y * (1.0 + sin(clock * 1.35) * 0.008)
 	for i: int in range(flames.size()):
 		flames[i].scale.y = 0.30 * (1.0 + sin(clock * 8.0 + i * 2.7) * 0.11)
 		flames[i].rotation.z = sin(clock * 4.0 + i) * 0.12
@@ -489,8 +546,8 @@ func _capture_preview(directory: String) -> void:
 		push_error("TABLE_3D_CAPTURE_FRONT_FAILED")
 		get_tree().quit(1)
 		return
-	orbit = 0.30
-	orbit_goal = 0.30
+	orbit = 0.22
+	orbit_goal = 0.22
 	_update_camera()
 	selected = 0
 	_update_status()
@@ -612,7 +669,7 @@ func _drape() -> void:
 		var row := PackedVector3Array()
 		for j: int in range(128):
 			var a := TAU * j / 128.0
-			var radius := 3.78 + t * 0.23 + sin(a*20.0) * 0.07 * t
+			var radius := 3.78 + t * 0.23 + sin(a*20.0) * 0.10 * t
 			row.append(Vector3(cos(a)*radius, 1.07 - t*(0.44+0.10*sin(a*7.0)), sin(a)*radius))
 		rows.append(row)
 	for i: int in range(3):
