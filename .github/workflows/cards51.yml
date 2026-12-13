@@ -19,6 +19,7 @@ jobs:
           for mode in 0 1; do
             export MISDEAL_CARDS51=$mode
             "$engine" --headless -s scripts/dev/cards51_check.gd
+            xvfb-run -a -s '-screen 0 1400x820x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$engine" --fixed-fps 60 --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/visual_polish_matrix.gd -- "/tmp/cards51/motion-$mode" "$GITHUB_SHA" motion60
             for width in 1280 960; do
               xvfb-run -a -s '-screen 0 1400x820x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$engine" --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/visual_polish_matrix.gd -- "/tmp/cards51/$mode-$width" "$GITHUB_SHA-$width" table_two,table_hover,table_hover_tilt,table_press,table_return,table_held,table_one,table_r3_deal,cards11_boss,act2_offer_scope,act2_long_titles,act2_boss_printed
             done

@@ -765,6 +765,16 @@ func _animate_deal_if_needed(offers: Array[RunCardData]) -> void:
 
 		_kill_card_motion(button)
 		CARD_DS3_SKIN.show_deal_back(button, true)
+		if button.has_node("PrintedOfferRule"):
+			# The first card clears the second while crossing the table.
+			button.z_index = 9 - visible_index
+			button.modulate = Color.WHITE
+			var flight := button.create_tween()
+			card_motion_tweens[button.name] = flight
+			var step := _printed_deal_step.bind(button, rest_position, start_rotation, rest_rotation)
+			step.call(0.0)
+			flight.tween_method(step, 0.0, 1.0, duration + 0.09).set_delay(delay)
+			continue
 		button.position = DEAL_SOURCE_POSITION
 		button.rotation = start_rotation
 		button.scale = start_scale
@@ -787,6 +797,26 @@ func _animate_deal_if_needed(offers: Array[RunCardData]) -> void:
 	var total_delay := 0.56 if deal_mode == "pleased" else (0.38 if deal_mode == "irritated" else 0.50)
 	total_delay += maxf(0.0, float(visible_index - 1) * (0.16 if deal_mode == "pleased" else (0.09 if deal_mode == "irritated" else 0.13)))
 	call_deferred("_finish_deal_animation", total_delay)
+
+# Orthographic half-turn, with a nonzero spine at the edge-on pose.
+func _printed_turn(button: Button, phase: float, size_factor: float, revealing: bool) -> void:
+	var angle := PI * phase
+	CARD_DS3_SKIN.show_deal_back(button, (phase < 0.5) == revealing)
+	button.scale = Vector2(maxf(absf(cos(angle)), 0.022), 1.0) * size_factor
+
+func _printed_deal_step(t: float, button: Button, rest: Vector2, from_angle: float, to_angle: float) -> void:
+	var progress := 1.0 - pow(1.0 - t, 2.4)
+	var source := Vector2(165, 485) - button.size * 0.5
+	button.position = source.lerp(rest, progress) - Vector2(0, 42 * sin(PI * t))
+	button.rotation = lerpf(from_angle, to_angle, progress)
+	_printed_turn(button, smoothstep(0.25, 0.92, t), lerpf(0.69, 1.0, progress), true)
+
+func _printed_discard_step(t: float, button: Button, start: Vector2, from_angle: float) -> void:
+	var target := Vector2(1130, 479) - button.size * 0.5
+	var progress := smoothstep(0.0, 1.0, t)
+	button.position = start.lerp(target, progress) - Vector2(0, 37 * sin(PI * t))
+	button.rotation = lerpf(from_angle, 0.13, progress)
+	_printed_turn(button, smoothstep(0.03, 0.83, t), lerpf(1.0, 0.68, progress), false)
 
 func _play_deal_sounds(card_count: int) -> void:
 	for index in range(card_count):
@@ -1236,6 +1266,12 @@ func _animate_card_choice(chosen_card_id: String) -> void:
 
 		if button_card_id == chosen_card_id:
 			button.z_index = 30
+			if button.has_node("PrintedOfferRule"):
+				var center := TABLE_OFFER_SKIN.offer_origin(SINGLE_CARD_POSITION, button.size.x)
+				tween.tween_property(button, "position", center - Vector2(0, 17), 0.29).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+				tween.tween_property(button, "rotation", 0.0, 0.22)
+				tween.tween_property(button, "scale", Vector2.ONE * 1.08, 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+				continue
 			tween.tween_property(button, "position", SINGLE_CARD_POSITION + Vector2((TABLE_OFFER_SKIN.CARD_SIZE.x - button.size.x) * 0.5, 24.0), 0.30).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			tween.tween_property(button, "rotation", 0.0, 0.26)
 			tween.tween_property(button, "scale", Vector2(1.08, 1.08), 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -1243,6 +1279,10 @@ func _animate_card_choice(chosen_card_id: String) -> void:
 		else:
 			has_rejected = true
 			button.z_index = 8
+			if button.has_node("PrintedOfferRule"):
+				tween.tween_method(_printed_discard_step.bind(button, button.position, button.rotation), 0.0, 1.0, 0.30)
+				tween.tween_property(button, "modulate:a", 0.0, 0.06).set_delay(0.24)
+				continue
 			tween.tween_property(button, "position", DISCARD_TARGET_POSITION, 0.30).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 			tween.tween_property(button, "rotation", 0.13, 0.30)
 			tween.tween_property(button, "scale", Vector2(0.42, 0.42), 0.30)

@@ -24,6 +24,9 @@ func _run() -> void:
 	var viewport_size := Vector2i(960, 540) if revision.ends_with("-960") else Vector2i(1280, 720)
 	root.size = viewport_size
 	state = root.get_node("RunState")
+	if args.size() == 3 and args[2] == "motion60":
+		await _record_motion()
+		return
 	var planned := 0
 	var kinds := ["main", "intro_open", "intro_end", "class_idle", "class_knight", "class_ranger", "class_mage", "table_two", "table_hover", "table_one", "table_held", "camp_rest_iv", "camp_rest_xii", "dossier_knight", "dossier_ranger", "dossier_mage", "dossier_lost", "fate_0", "fate_4", "fate_8", "fate_12", "fate_final", "reward_major_upgrade", "reward_bonus_upgrade", "reward_normal_loot", "reward_death_wager", "reward_elite_artifact", "reward_details", "upgrade_knight", "upgrade_ranger", "upgrade_mage", "event_moon_seal", "event_resolved", "event_blood_ledger", "event_chained_prisoner", "event_bone_tax", "event_unsent_letters", "event_last_signal", "event_banner_seamstress", "event_curse_forge", "shop_poor", "shop_rich", "shop_bought", "well_poor", "well_rich", "well_selected", "well_alternative", "end_victory", "end_defeat", "end_full", "battle_solo", "battle_duo", "battle_trio", "battle_orders4", "battle_orders5", "battle_wave"]
 	# Extra physical states are opt-in to keep the full matrix contract at 61.
@@ -564,3 +567,62 @@ func _sheets() -> void:
 			var local_index := i-first
 			sheet.blit_rect(picture,Rect2i(0,0,320,180),Vector2i((local_index%4)*320,(local_index/4)*216))
 		sheet.save_png(destination.path_join("sheet_%02d.png" % (first/12)))
+
+# Controlled presentation playback. Skip save writes and the transition to the
+# next scene so the final pose can be inspected. Run with --fixed-fps 60.
+func _record_motion() -> void:
+	state.call("reset_run")
+	state.call("choose_protagonist", "knight")
+	var ids: Array[String] = ["lost_purse", "whispering_well"]
+	state.set("current_offer_ids", ids)
+	scene = load("res://scenes/table/table.tscn").instantiate()
+	root.add_child(scene)
+	current_scene = scene
+	var left := scene.get_node("Cards/BonePatrolCard") as Button
+	var right := scene.get_node("Cards/GraveyardCard") as Button
+	var pilot := OS.get_environment("MISDEAL_CARDS51") == "1"
+	var narrow := [false, false]
+	for i in 132:
+		if i == 62:
+			left.mouse_entered.emit()
+			scene._animate_offer_lean(left, Vector2(-0.42, 0.35))
+		if i == 87:
+			left.button_down.emit()
+		if i == 94:
+			if left.disabled or not state.call("choose_card", "lost_purse"):
+				push_error("Cannot choose first offer")
+				quit(1)
+				return
+			scene.selection_locked = true
+			scene._disable_offer_buttons()
+			scene.hold_a_button.hide()
+			scene.hold_b_button.hide()
+			scene._animate_card_choice("lost_purse")
+		await process_frame
+		if i < 45:
+			for k in 2:
+				var card: Button = [left, right][k]
+				if card.scale.x < 0.20 and card.scale.y > 0.85:
+					narrow[k] = true
+				if card.get_node("R3DealBack").visible == card.get_node("Art").visible:
+					push_error("Face/back visibility mismatch")
+					quit(1)
+					return
+		if DisplayServer.get_name() != "headless":
+			await RenderingServer.frame_post_draw
+			if root.get_texture().get_image().save_jpg(destination.path_join("f%03d.jpg" % i), 0.97) != OK:
+				quit(1)
+				return
+	if pilot and (false in narrow or not right.get_node("R3DealBack").visible or left.get_node("R3DealBack").visible or absf(left.position.x + left.size.x * 0.5 - 640.0) > 1.0):
+		push_error("Invalid flip or choice pose " + str(narrow))
+		quit(1)
+		return
+	scene.queue_free()
+	scene = null
+	await process_frame
+	await process_frame
+	# Fixed FPS may outrun the audio mixer. Let queued stop commands drain.
+	OS.delay_msec(160)
+	await process_frame
+	print("MOTION60_PASS ", narrow)
+	quit()
