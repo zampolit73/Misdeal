@@ -454,7 +454,7 @@ func _offer_card(data: Dictionary, position: Vector2, slot: int) -> Button:
 		label.text = copies[key]
 		button.add_child(label)
 	CARD_SKIN.apply_table(button, false, true)
-	CARD_SKIN.fit_table_copy(button.get_node("Title"), 18, 15, 2)
+	CARD_SKIN.fit_table_copy(button.get_node("Title"), 22 if button.has_node("PrintedOfferRule") and CARD_SKIN.title_hierarchy_preview() else 18, 15, 2)
 	CARD_SKIN.fit_table_copy(button.get_node("Description"), 16, 13, 3)
 	CARD_SKIN.update_table_roman(button, slot)
 	button.set_meta("card_id", data.id)

@@ -107,6 +107,9 @@ static func grade(art: TextureRect) -> void:
     art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 
 # Approved B Table geometry; legacy CARD_SIZE remains the slot-centering reference.
+static func title_hierarchy_preview() -> bool:
+    return OS.get_environment("MISDEAL_TYPOGRAPHY20") == "1"
+
 static func table_study_size() -> Vector2:
     return Vector2(211, 338)
 
@@ -185,7 +188,7 @@ static func apply_table(button: Button, legacy_gallery: bool = false, printed_fa
             rule.position = Vector2((extent.x - rule.size.x) * 0.5, 240)
             title.add_theme_constant_override("line_spacing", -2)
             body.add_theme_constant_override("line_spacing", -2)
-            title.uppercase = true
+            title.uppercase = not title_hierarchy_preview()
         var seal := _new_art(button, "PrintedFooterSeal", PRINTED.seal(), Vector2(146, 21))
         seal.position = Vector2((extent.x - seal.size.x) * 0.5, 308)
         action.self_modulate.a = 0.0
@@ -238,8 +241,8 @@ static func fit_table_copy(label: Label, preferred: int, minimum: int, max_lines
         compact.spacing_glyph = -1
         label.set_meta("offer_regular", font)
         label.add_theme_font_override("font", compact)
-    # Windows uses Georgia for printed descriptions. Keep the original point
-    # size and visual bounds when wider glyphs force an extra line.
+    # Keep long printed descriptions inside their original physical bounds.
+    # Preserve point size and visual bounds when glyphs force an extra line.
     if not legacy_gallery and label.name in ["Title", "Description"] and label.get_parent() != null and label.get_parent().has_node("PrintedOfferRule"):
         if label.get_line_count() <= max_lines and label.get_visible_line_count() == label.get_line_count():
             return
@@ -416,7 +419,7 @@ static func apply_inspection(host: Control, illustration: TextureRect) -> bool:
     var title := UNIFIED.label(host, "DS3InspectCardTitle", "", Rect2(AT + Vector2(13, 194), Vector2(185, 48)), 18, PRINTED.INK, true)
     title.max_lines_visible = 3
     if OS.get_environment("MISDEAL_CARDS51") != "0":
-        title.uppercase = true
+        title.uppercase = not title_hierarchy_preview()
         title.add_theme_constant_override("line_spacing", -2)
     var hint := UNIFIED.label(host, "DS3InspectCardHint", "ИЗ КНИГИ СУДЬБЫ", Rect2(AT + Vector2(13, 260), Vector2(185, 25)), 12, PRINTED.INK)
     var seal := _new_art(host, "DS3InspectPrintedSeal", PRINTED.seal(), Vector2(146, 21))

@@ -225,6 +225,9 @@ func _fit_line(label: Label, preferred: int, smallest: int) -> void:
 
 
 func _fit_physical_title(label: Label) -> void:
+	if CARD_DS3_SKIN.title_hierarchy_preview() and OS.get_environment("MISDEAL_CARDS51") != "0":
+		CARD_DS3_SKIN.fit_table_copy(label, 22, 12, 2)
+		return
 	if label.uppercase:
 		CARD_DS3_SKIN.fit_table_copy(label, 18, 12, 2)
 		return
