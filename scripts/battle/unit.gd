@@ -2528,6 +2528,12 @@ func _play_combat_audio(event_name: String) -> void:
 	else:
 		get_tree().call_group("combat_audio", "play_event", event_name, visual_role, profile)
 
+var qa_vq107_contact_shadow := false
+
+func set_qa_vq107_contact_shadow(enabled: bool) -> void:
+	qa_vq107_contact_shadow = enabled
+	queue_redraw()
+
 func _draw() -> void:
 	# A very soft localized value separation prevents detailed stonework from
 	# swallowing the silhouette. No solid glow or UI-looking halo.
@@ -2546,9 +2552,18 @@ func _draw() -> void:
 	# The 96px atlas sprite is centered above the unit origin. Its sole
 	# should meet the floor at +36px; the previous +22px ring floated.
 	draw_set_transform(Vector2(0.0, 36.0), 0.0, Vector2(1.0, 0.30))
-	draw_circle(Vector2.ZERO, ring_radius + 10.0, Color(0.0, 0.0, 0.0, 0.21))
-	draw_circle(Vector2.ZERO, ring_radius + 4.0, Color(0.0, 0.0, 0.0, 0.40))
-	draw_circle(Vector2.ZERO, ring_radius * 0.66, Color(0.0, 0.0, 0.0, 0.24))
+	if qa_vq107_contact_shadow:
+		# QA only: softly tapered ground shadow, with compact sole contact.
+		# Preserve ring placement, selection, silhouettes, and corpse fade.
+		for i in range(12):
+			var t := float(i) / 11.0
+			var radius := lerpf(ring_radius + 12.0, ring_radius * 0.48, t)
+			draw_circle(Vector2(0.0, 2.0), radius, Color(0.006, 0.008, 0.013, lerpf(0.025, 0.085, t)))
+		draw_circle(Vector2.ZERO, ring_radius * 0.43, Color(0.0, 0.0, 0.0, 0.20))
+	else:
+		draw_circle(Vector2.ZERO, ring_radius + 10.0, Color(0.0, 0.0, 0.0, 0.21))
+		draw_circle(Vector2.ZERO, ring_radius + 4.0, Color(0.0, 0.0, 0.0, 0.40))
+		draw_circle(Vector2.ZERO, ring_radius * 0.66, Color(0.0, 0.0, 0.0, 0.24))
 	# A corpse keeps its contact shadow until its authored fade, not
 	# the live team/support/boss identity rings. Revival restores them.
 	if alive:
