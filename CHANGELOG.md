@@ -1,5 +1,8 @@
 # Misdeal — changelog
 
+**Table 3D V0.4 — QA only (2026-12-13):** candidate [ec7faba](https://github.com/zampolit73/Misdeal/commit/ec7faba1b19510707c11655f4b6789d83f4bffa4) replaces intersecting facial spheres with a continuous procedural anatomical surface (nose, cheekbones, orbital recesses, brow), adds curved finger/thumb/palm meshes and nail/ring geometry, sleeve seams, real floor candelabra replacing floating rear candles, fluted columns, wall relief and staggered masonry shader. Based on V0.3, which was still running at inspection. No external art, no changes to original cards or main. [V0.4 native run](https://github.com/zampolit73/Misdeal/actions/runs/49147851352) queued at authoring; [V0.3](https://github.com/zampolit73/Misdeal/actions/runs/49147531408) pending. Do not claim artistic improvement until both actual front/orbit frames are inspected at 1280/960. V0.2 remains last confirmed native pass. Character remains a procedural approximation, not an artist-authored rigged sculpt. Next review and select best revision, fix any parse/shader errors, no new variants before evidence.
+
+
 **Table 3D V0.3 — QA only (2026-12-13):** V0.2 actual native captures verified and reviewed (four frames; wizard scale and composition inadequate). V0.3 candidate b3462eb adjusts player-eye camera, card angle, wizard scale/face/beard, glass tracery and mock HUD; [native check](https://github.com/zampolit73/Misdeal/actions/runs/49147531408) pending. [Review and next step](docs/qa/TABLE_3D_PROTOTYPE.md). No main changes or game integration.
 
 
