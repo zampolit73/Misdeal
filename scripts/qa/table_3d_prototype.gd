@@ -1,15 +1,19 @@
 extends Node3D
 ## Isolated visual prototype. Never reads or writes campaign state.
 
-const CARD_ART: Array[Texture2D] = [
-	preload("res://assets/pixel/table/cards/bone_patrol.png"),
-	preload("res://assets/pixel/table/cards/graveyard_ambush.png"),
-]
+const ART := preload("res://scripts/ui/card_art_catalog.gd")
+const PRINTED := preload("res://scripts/ui/tarot_printed_face.gd")
+const TYPE := preload("res://scripts/ui/misdeal_typography.gd")
+const CARD_IDS: Array[String] = ["lost_purse", "rattling_bridge"]
+const CARD_TITLES: Array[String] = ["КОШЕЛЬ\nМЕРТВЕЦА", "ГРЕМУЧИЙ\nМОСТ"]
+const CARD_COPY: Array[String] = ["Монеты в кошеле.\nМёртвая рука\nсжимается.", "Костяной мост\nтрещит под ногами.\nНа другой стороне…"]
 const BACK_ART: Texture2D = preload("res://assets/pixel/table/card_back_runtime.svg")
-const CARD_WIDTH: float = 1.32
-const CARD_HEIGHT: float = 2.08
-const CARD_ANGLE: float = -1.10
+const CARD_WIDTH: float = 1.62
+const CARD_HEIGHT: float = 2.595
+const CARD_ANGLE: float = -0.57
 
+var surface_shader: Shader
+var face_viewports: Array[SubViewport] = []
 var camera: Camera3D
 var wizard: Node3D
 var cards: Array[Node3D] = []
@@ -22,26 +26,26 @@ var clock: float = 0.0
 var orbit: float = 0.0
 var orbit_goal: float = 0.0
 var status: Label
-var stone: StandardMaterial3D
-var gold: StandardMaterial3D
-var wood: StandardMaterial3D
-var leather: StandardMaterial3D
-var cloth: StandardMaterial3D
-var red: StandardMaterial3D
-var ink: StandardMaterial3D
-var paper: StandardMaterial3D
-var wax: StandardMaterial3D
+var stone: Material
+var gold: Material
+var wood: Material
+var leather: Material
+var cloth: Material
+var red: Material
+var ink: Material
+var paper: Material
+var wax: Material
 
 func _ready() -> void:
-	stone = _mat(Color("27262d"), 0.0, 0.94)
-	gold = _mat(Color("957141"), 0.65, 0.46)
-	wood = _mat(Color("291510"), 0.0, 0.73)
-	leather = _mat(Color("211416"), 0.0, 0.85)
-	cloth = _mat(Color("190e17"), 0.0, 0.95)
-	red = _mat(Color("6b2025"), 0.0, 0.88)
+	stone = _surface(Color("32303b"), 0.0, 0.93, 0)
+	gold = _surface(Color("af7941"), 0.58, 0.39, 1)
+	wood = _surface(Color("442019"), 0.0, 0.57, 2)
+	leather = _surface(Color("312020"), 0.0, 0.66, 3)
+	cloth = _surface(Color("211923"), 0.0, 0.92, 4)
+	red = _surface(Color("76202a"), 0.0, 0.86, 4)
 	ink = _mat(Color("291b17"), 0.0, 0.9)
-	paper = _mat(Color("c6a478"), 0.0, 0.91)
-	wax = _mat(Color("9c4430"), 0.0, 0.7)
+	paper = _surface(Color("c6a478"), 0.0, 0.91, 3)
+	wax = _surface(Color("a53f29"), 0.0, 0.64, 3)
 	_build_environment()
 	_build_room()
 	_build_table()
@@ -120,7 +124,7 @@ func _build_environment() -> void:
 	env.background_color = Color("100e19")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color("a4a5c6")
-	env.ambient_light_energy = 0.32
+	env.ambient_light_energy = 0.48
 	world.environment = env
 	add_child(world)
 	var fill := DirectionalLight3D.new()
@@ -131,10 +135,16 @@ func _build_environment() -> void:
 	var key := OmniLight3D.new()
 	key.position = Vector3(0, 4.7, 3.0)
 	key.light_color = Color("ffce9b")
-	key.light_energy = 1.35
+	key.light_energy = 1.55
 	key.omni_range = 10.0
 	key.shadow_enabled = true
 	add_child(key)
+	var rim := OmniLight3D.new()
+	add_child(rim)
+	rim.position = Vector3(-1.8, 4.3, -3.9)
+	rim.light_color = Color("a1b8ff")
+	rim.light_energy = 1.5
+	rim.omni_range = 6.0
 
 func _build_room() -> void:
 	_box(self, Vector3(20, 0.24, 20), Vector3(0, -0.12, 0), stone)
@@ -148,6 +158,9 @@ func _build_room() -> void:
 			_cylinder(self, 0.30, 0.43, 6.3, p + Vector3.UP * 3.35, stone, 12)
 			_box(self, Vector3(0.9, 0.32, 0.9), p + Vector3.UP * 6.55, stone)
 		_window(side * 3.75)
+		for z: float in [-4.8, -1.2]:
+			_gothic_arch(side * 4.75, z)
+			_candle(Vector3(side * 4.4, 1.9, z), 0.65, false)
 		var banner := _box(self, Vector3(1.2, 3.8, 0.055), Vector3(side * 1.8, 4.6, -5.95), red)
 		banner.rotation.z = side * 0.025
 		_beam(self, Vector3(side * 1.8 - 0.78, 6.53, -5.86), Vector3(side * 1.8 + 0.78, 6.53, -5.86), 0.09, gold)
@@ -172,10 +185,15 @@ func _build_table() -> void:
 	_cylinder(self, 3.77, 3.77, 0.045, Vector3(0, 1.06, 0), leather, 96)
 	_ring(self, 3.88, 0.095, Vector3(0, 1.05, 0), gold)
 	_ring(self, 3.93, 0.052, Vector3(0, 0.79, 0), gold)
+	_ring(self, 3.91, 0.15, Vector3(0, 0.90, 0), wood)
+	_drape()
+	for i: int in range(48):
+		var a := TAU * i / 48.0
+		_sphere(self, Vector3(cos(a) * 3.985, 0.88, sin(a) * 3.985), Vector3(0.075, 0.075, 0.075), gold)
 	for x: float in [-2.5, 2.5]:
 		for z: float in [-1.6, 1.6]:
 			_cylinder(self, 0.25, 0.33, 0.8, Vector3(x, 0.4, z), wood, 12)
-	var rune := _mat(Color("70272d"), 0.0, 0.91)
+	var rune := _glow(Color("982b29"), 0.18)
 	for radius: float in [0.95, 2.15, 2.95, 3.38]:
 		var ring := _ring(self, radius, 0.022, Vector3(0, 1.088, 0), rune)
 		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -186,36 +204,56 @@ func _build_table() -> void:
 		var p := Vector3(cos(a) * 3.18, 1.09, sin(a) * 3.18)
 		var mark := _box(self, Vector3(0.075, 0.015, 0.2), p, rune)
 		mark.rotation.y = -a
+	for side: float in [-1.0, 1.0]:
+		_crescent(Vector3(side * 2.05, 1.09, 0.26), side)
 
 func _build_wizard() -> void:
-	_box(self, Vector3(1.92, 3.4, 0.25), Vector3(0, 2.3, -3.8), wood)
-	_box(self, Vector3(2.14, 0.15, 0.4), Vector3(0, 4.06, -3.8), gold)
-	wizard = Node3D.new()
-	wizard.name = "WizardSilhouette"
-	add_child(wizard)
-	wizard.position = Vector3(0, 1.02, -3.05)
-	_cylinder(wizard, 0.68, 1.02, 1.6, Vector3(0, 0.75, 0), cloth, 12).scale.z = 0.65
-	_sphere(wizard, Vector3(0, 1.28, 0), Vector3(2.22, 0.89, 0.98), cloth)
-	var skin := _mat(Color("82614e"))
-	var face_shadow := _mat(Color("160f15"))
-	var beard := _mat(Color("85817c"))
-	_sphere(wizard, Vector3(0, 2.05, -0.04), Vector3(1.40, 1.65, 1.1), cloth)
-	_sphere(wizard, Vector3(0, 2.02, 0.40), Vector3(0.91, 1.18, 0.35), face_shadow)
-	_sphere(wizard, Vector3(0, 1.94, 0.54), Vector3(0.62, 0.77, 0.36), skin)
-	_box(wizard, Vector3(0.72, 0.15, 0.24), Vector3(0, 2.18, 0.62), cloth)
-	_sphere(wizard, Vector3(0, 1.97, 0.75), Vector3(0.18, 0.28, 0.24), skin)
-	for i: int in range(7):
-		var offset := float(i - 3) * 0.083
-		var length := 0.76 - absf(offset) * 0.65
-		var tuft := _sphere(wizard, Vector3(offset, 1.55 - length * 0.15, 0.72), Vector3(0.19, length, 0.25), beard)
-		tuft.rotation.z = offset * 0.55
+	_box(self, Vector3(2.48, 3.5, 0.35), Vector3(0, 2.35, -3.87), wood)
+	_sphere(self, Vector3(0, 3.18, -3.63), Vector3(2.13, 2.1, 0.3), leather)
 	for side: float in [-1.0, 1.0]:
-		_beam(wizard, Vector3(side * 0.88, 1.25, 0.1), Vector3(side * 1.45, 0.23, 1.17), 0.55, cloth)
-		_beam(wizard, Vector3(side * 0.88, 1.29, 0.38), Vector3(side * 1.42, 0.28, 1.44), 0.065, red)
-		_sphere(wizard, Vector3(side * 1.47, 0.21, 1.50), Vector3(0.38, 0.18, 0.46), skin)
+		_cylinder(self, 0.12, 0.17, 3.45, Vector3(side * 1.27, 2.38, -3.73), gold, 12)
+		_cylinder(self, 0.0, 0.22, 0.44, Vector3(side * 1.27, 4.28, -3.73), gold, 8)
+	for i: int in range(24):
+		var a := PI * i / 24.0
+		var b := PI * (i + 1) / 24.0
+		_beam(self, Vector3(cos(a) * 1.24, 3.35 + sin(a) * 1.04, -3.6), Vector3(cos(b) * 1.24, 3.35 + sin(b) * 1.04, -3.6), 0.105, gold)
+	wizard = Node3D.new()
+	wizard.name = "Wizard"
+	add_child(wizard)
+	wizard.position = Vector3(0, 1.02, -2.91)
+	var skin := _surface(Color("92705b"), 0.0, 0.83, 3)
+	var shadow := _mat(Color("140c12"))
+	var beard := _surface(Color("8f8b82"), 0.0, 0.88, 4)
+	_loft(wizard, [Vector3(0, 0.0, 0), Vector3(0, 0.75, -0.03), Vector3(0, 1.32, 0), Vector3(0, 1.63, -0.05)], [Vector2(1.18, 0.54), Vector2(1.10, 0.51), Vector2(1.25, 0.48), Vector2(0.47, 0.33)], cloth, 0.10)
+	# An actual open hood, not a sphere over a face. Its forward rim is
+	# narrower at the chin and pointed above the forehead.
+	_hood(wizard)
+	_sphere(wizard, Vector3(0, 2.02, 0.34), Vector3(0.73, 0.96, 0.39), shadow)
+	_sphere(wizard, Vector3(0, 1.90, 0.50), Vector3(0.53, 0.65, 0.38), skin)
+	_sphere(wizard, Vector3(0, 1.96, 0.72), Vector3(0.16, 0.27, 0.22), skin)
+	for side: float in [-1.0, 1.0]:
+		_sphere(wizard, Vector3(side * 0.18, 1.87, 0.64), Vector3(0.24, 0.20, 0.16), skin)
+		_sphere(wizard, Vector3(side * 0.14, 1.78, 0.73), Vector3(0.31, 0.12, 0.19), beard).rotation.z = side * -0.30
+	# Layered tapering beard strands, with an irregular silhouette.
+	for i: int in range(15):
+		var x := float(i - 7) * 0.039
+		var length := 0.79 - absf(x) * 1.25 + sin(i * 2.4) * 0.06
+		_loft(wizard, [Vector3(x, 1.77, 0.68), Vector3(x * 1.08, 1.53, 0.75), Vector3(x * 0.87, 1.77 - length, 0.73)], [Vector2(0.075, 0.08), Vector2(0.064, 0.06), Vector2(0.005, 0.005)], beard, 0.15, 12)
+	for side: float in [-1.0, 1.0]:
+		var sleeve := [Vector3(side * 0.8, 1.30, 0.0), Vector3(side * 1.26, 0.88, 0.36), Vector3(side * 1.62, 0.44, 0.90), Vector3(side * 1.76, 0.25, 1.38)]
+		_loft(wizard, sleeve, [Vector2(0.43, 0.45), Vector2(0.47, 0.39), Vector2(0.41, 0.34), Vector2(0.23, 0.19)], cloth, 0.12)
+		_loft(wizard, [Vector3(side * 1.69, 0.31, 1.24), Vector3(side * 1.76, 0.25, 1.38)], [Vector2(0.29, 0.24), Vector2(0.25, 0.21)], red, 0.05)
+		_sphere(wizard, Vector3(side * 1.78, 0.18, 1.52), Vector3(0.43, 0.19, 0.45), skin)
 		for i: int in range(4):
-			_sphere(wizard, Vector3(side * 1.47 + (i - 1.5) * 0.09, 0.15, 1.76), Vector3(0.075, 0.12, 0.34), skin)
-		_beam(wizard, Vector3(side * 0.61, 2.34, 0.43), Vector3(side * 0.35, 1.60, 0.64), 0.065, red)
+			var x := side * 1.78 + (i - 1.5) * 0.105
+			var tip := 1.88 - absf(i - 1.5) * 0.05
+			_sphere(wizard, Vector3(x, 0.13, 1.74), Vector3(0.095, 0.125, 0.29), skin)
+			_sphere(wizard, Vector3(x, 0.105, tip), Vector3(0.09, 0.09, 0.13), skin)
+			if i == 1:
+				var ring := _ring(wizard, 0.057, 0.024, Vector3(x, 0.14, 1.70), gold)
+				ring.rotation.x = PI / 2
+				_sphere(wizard, Vector3(x, 0.206, 1.70), Vector3(0.09, 0.045, 0.09), red)
+		_beam(wizard, Vector3(side * 0.42, 1.59, 0.39), Vector3(side * 0.77, 0.25, 0.57), 0.065, red)
 
 func _book(pos: Vector3, angle: float) -> void:
 	var book := Node3D.new()
@@ -229,11 +267,19 @@ func _book(pos: Vector3, angle: float) -> void:
 	_box(book, Vector3(0.87, 0.025, 0.075), Vector3(0, 0.29, 0.32), gold)
 	_box(book, Vector3(0.87, 0.025, 0.075), Vector3(0, 0.29, -0.32), gold)
 	_ring(book, 0.18, 0.04, Vector3(0, 0.30, 0), gold)
+	for x: float in [-0.36, 0.36]:
+		for z: float in [-0.49, 0.49]:
+			_box(book, Vector3(0.14, 0.035, 0.14), Vector3(x, 0.30, z), gold)
+	for i: int in range(8):
+		_box(book, Vector3(0.82, 0.005, 0.009), Vector3(0, 0.045 + i * 0.023, 0.573), wood)
 	_box(book, Vector3(0.12, 0.025, 1.18), Vector3(0.13, 0.31, 0.04), leather)
 
 func _candle(pos: Vector3, height: float, with_light: bool) -> void:
 	_cylinder(self, 0.19, 0.26, 0.09, pos + Vector3.UP * 0.045, gold)
 	_cylinder(self, 0.105, 0.12, height, pos + Vector3.UP * (height * 0.5 + 0.08), wax, 16)
+	for i: int in range(4):
+		var a := i * TAU / 4.0 + height
+		_sphere(self, pos + Vector3(cos(a) * 0.10, height * 0.65 + 0.08, sin(a) * 0.10), Vector3(0.065, height * (0.35 + i * 0.09), 0.065), wax)
 	_cylinder(self, 0.02, 0.02, 0.07, pos + Vector3.UP * (height + 0.11), ink, 8)
 	var flame := _sphere(self, pos + Vector3.UP * (height + 0.23), Vector3(0.11, 0.30, 0.11), _glow(Color("ffbc55"), 2.2))
 	flame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -259,6 +305,7 @@ func _quad(parent: Node3D, texture: Texture2D, size: Vector2, pos: Vector3) -> v
 func _build_props() -> void:
 	for side: float in [-1.0, 1.0]:
 		_book(Vector3(side * 2.65, 1.09, -1.15), side * -0.22)
+		_candle(Vector3(side * 3.42, 1.09, -0.50), 0.82, false)
 		for i: int in range(3):
 			_candle(Vector3(side * (2.8 + i * 0.24), 1.09, -1.95 + i * 0.28), 0.38 + (i % 2) * 0.22, i == 1)
 		var stack := Node3D.new()
@@ -266,57 +313,83 @@ func _build_props() -> void:
 		stack.position = Vector3(side * 2.63, 1.11, 1.3)
 		stack.rotation.y = side * 0.10
 		_box(stack, Vector3(1.22, 0.065, 1.76), Vector3.ZERO, gold)
-		for i: int in range(12):
-			_box(stack, Vector3(1.03, 0.027, 1.57), Vector3(0, 0.06 + i * 0.023, 0), paper if i % 3 == 0 else leather)
+		for i: int in range(18):
+			var layer := _box(stack, Vector3(1.03, 0.018, 1.57), Vector3(sin(i * 1.7) * 0.012, 0.045 + i * 0.016, cos(i * 0.9) * 0.009), paper if i % 4 == 0 else leather)
+			layer.rotation.y = sin(i * 1.9) * 0.012
 		var back := Node3D.new()
 		stack.add_child(back)
 		back.position.y = 0.335
 		back.rotation.x = -PI / 2.0
 		_quad(back, BACK_ART, Vector2(1.03, 1.57), Vector3.ZERO)
 
-func _printed_text(parent: Node3D, text: String, pos: Vector3, font_size: int, pixel_size: float) -> void:
-	var label := Label3D.new()
+func _face_texture(index: int) -> Texture2D:
+	var viewport := SubViewport.new()
+	viewport.size = Vector2i(422, 676)
+	viewport.disable_3d = true
+	viewport.transparent_bg = false
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(viewport)
+	face_viewports.append(viewport)
+	var base := ColorRect.new()
+	base.color = Color("725032")
+	base.size = Vector2(422, 676)
+	viewport.add_child(base)
+	_face_image(base, PRINTED.rank_face("СОБЫТИЕ"), Rect2(0, 0, 422, 676))
+	_face_image(base, ART.get_run_card_texture(CARD_IDS[index]), Rect2(20, 58, 382, 362), true)
+	_face_image(base, PRINTED.aperture(), Rect2(20, 58, 382, 362))
+	_face_label(base, "I     СОБЫТИЕ     ◇", Rect2(20, 10, 382, 44), 28, true)
+	_face_label(base, CARD_TITLES[index], Rect2(20, 411, 382, 81), 39, true)
+	_face_label(base, CARD_COPY[index], Rect2(25, 496, 372, 120), 30, true, true)
+	_face_image(base, PRINTED.seal(), Rect2(65, 621, 292, 42))
+	return viewport.get_texture()
+
+func _face_image(parent: Control, texture: Texture2D, area: Rect2, cover: bool = false) -> void:
+	var image := TextureRect.new()
+	parent.add_child(image)
+	image.texture = texture
+	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED if cover else TextureRect.STRETCH_SCALE
+	image.position = area.position
+	image.size = area.size
+
+func _face_label(parent: Control, value: String, area: Rect2, size_px: int, bold: bool = false, italic: bool = false) -> void:
+	var label := Label.new()
 	parent.add_child(label)
-	label.position = pos
-	label.text = text
-	label.font_size = font_size
-	label.pixel_size = pixel_size
-	label.modulate = Color("362117")
-	label.outline_size = 0
-	label.no_depth_test = false
+	label.text = value
+	label.position = area.position
+	label.size = area.size
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.add_theme_font_override("font", TYPE.face(bold, italic))
+	label.add_theme_color_override("font_color", PRINTED.INK)
+	label.add_theme_font_size_override("font_size", size_px)
 
 func _build_cards() -> void:
-	var titles: Array[String] = ["КОСТЯНОЙ\nПАТРУЛЬ", "ЗАСАДА НА\nКЛАДБИЩЕ"]
 	for i: int in range(2):
 		var card := Node3D.new()
 		card.name = "Offer%d" % i
 		add_child(card)
-		card.position = Vector3(-0.77 + i * 1.54, 1.61, 1.52)
+		card.position = Vector3(-0.94 + i * 1.88, 1.10 + CARD_HEIGHT * 0.5 * cos(CARD_ANGLE), 1.70)
 		card.rotation.x = CARD_ANGLE
 		cards.append(card)
 		card_origins.append(card.position)
-		_box(card, Vector3(CARD_WIDTH, CARD_HEIGHT, 0.047), Vector3.ZERO, paper)
-		_box(card, Vector3(CARD_WIDTH - 0.075, CARD_HEIGHT - 0.075, 0.008), Vector3(0, 0, 0.027), gold)
-		_box(card, Vector3(CARD_WIDTH - 0.12, CARD_HEIGHT - 0.12, 0.008), Vector3(0, 0, 0.033), paper)
-		_quad(card, CARD_ART[i], Vector2(1.14, 0.94), Vector3(0, 0.23, 0.040))
-		_printed_text(card, "I     СОБЫТИЕ     I", Vector3(0, 0.83, 0.044), 25, 0.004)
-		_printed_text(card, titles[i], Vector3(0, -0.50, 0.044), 34, 0.0048)
-		_printed_text(card, "◇  MISDEAL  ◇", Vector3(0, -0.88, 0.044), 23, 0.004)
+		_box(card, Vector3(CARD_WIDTH, CARD_HEIGHT, 0.035), Vector3.ZERO, paper)
+		_quad(card, _face_texture(i), Vector2(CARD_WIDTH, CARD_HEIGHT), Vector3(0, 0, 0.019))
 		var rear := Node3D.new()
 		card.add_child(rear)
 		rear.rotation.y = PI
-		_quad(rear, BACK_ART, Vector2(CARD_WIDTH, CARD_HEIGHT), Vector3(0, 0, 0.026))
+		_quad(rear, BACK_ART, Vector2(CARD_WIDTH, CARD_HEIGHT), Vector3(0, 0, 0.019))
 
 func _build_camera() -> void:
 	camera = Camera3D.new()
 	add_child(camera)
-	camera.fov = 47.0
+	camera.fov = 43.0
 	camera.current = true
 	_update_camera()
 
 func _update_camera() -> void:
-	camera.position = Vector3(sin(orbit) * 9.2, 5.75, cos(orbit) * 9.2)
-	camera.look_at(Vector3(0, 1.58, -0.8))
+	camera.position = Vector3(sin(orbit) * 8.6, 5.15, cos(orbit) * 8.6)
+	camera.look_at(Vector3(0, 2.15, -0.45))
 
 func _build_overlay() -> void:
 	var canvas := CanvasLayer.new()
@@ -328,8 +401,19 @@ func _build_overlay() -> void:
 	var title := Label.new()
 	overlay.add_child(title)
 	title.position = Vector2(24, 18)
-	title.text = "MISDEAL  /  TABLE 3D"
+	title.text = "MISDEAL  /  3D · QA"
+	title.add_theme_font_override("font", TYPE.face(true))
 	title.add_theme_font_size_override("font_size", 26)
+	var header := Label.new()
+	overlay.add_child(header)
+	header.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	header.offset_top = 16
+	header.offset_bottom = 46
+	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	header.text = "КАРТА  1/12     ·     ЗОЛОТО  0     ·     ОТРЯД  1/3     ·     РЕЛИКВИИ  0"
+	header.add_theme_font_override("font", TYPE.face(true))
+	header.add_theme_font_size_override("font_size", 19)
+	header.add_theme_color_override("font_color", Color("e9cda0"))
 	title.add_theme_color_override("font_color", Color("e9cda0"))
 	status = Label.new()
 	overlay.add_child(status)
@@ -388,7 +472,7 @@ func _process(delta: float) -> void:
 		var raised := i == hovered or i == selected
 		var target := card_origins[i] + Vector3(0, 0.34 if raised else 0.0, 0)
 		card.position = card.position.lerp(target, blend)
-		card.rotation.x = lerpf(card.rotation.x, -0.92 if raised else CARD_ANGLE, blend)
+		card.rotation.x = lerpf(card.rotation.x, -0.38 if raised else CARD_ANGLE, blend)
 	wizard.scale.y = 1.0 + sin(clock * 1.35) * 0.012
 	for i: int in range(flames.size()):
 		flames[i].scale.y = 0.30 * (1.0 + sin(clock * 8.0 + i * 2.7) * 0.11)
@@ -398,7 +482,7 @@ func _process(delta: float) -> void:
 
 func _capture_preview(directory: String) -> void:
 	# Native-only evidence. Capture the initial view and a visibly different angle.
-	await get_tree().process_frame
+	await get_tree().create_timer(0.75).timeout
 	await RenderingServer.frame_post_draw
 	var first := get_viewport().get_texture().get_image()
 	if first.is_empty() or first.save_png(directory.path_join("table_3d_front.png")) != OK:
@@ -419,3 +503,141 @@ func _capture_preview(directory: String) -> void:
 		return
 	print("TABLE_3D_NATIVE_CAPTURE_PASS")
 	get_tree().quit()
+
+# Procedural, world-scale materials. No imported or generated raster assets.
+func _surface(color: Color, metallic: float, rough: float, kind: int) -> ShaderMaterial:
+	if surface_shader == null:
+		surface_shader = Shader.new()
+		surface_shader.code = """
+shader_type spatial;
+render_mode cull_disabled;
+uniform vec4 base_color : source_color = vec4(0.3,0.2,0.15,1.0);
+uniform float metal = 0.0;
+uniform float rough = 0.8;
+uniform int kind = 0;
+varying vec3 surface_pos;
+float hash3(vec3 p) { return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }
+float n3(vec3 p) {
+	vec3 i=floor(p); vec3 f=fract(p); f=f*f*(3.0-2.0*f);
+	return mix(mix(mix(hash3(i),hash3(i+vec3(1,0,0)),f.x),mix(hash3(i+vec3(0,1,0)),hash3(i+vec3(1,1,0)),f.x),f.y),
+	mix(mix(hash3(i+vec3(0,0,1)),hash3(i+vec3(1,0,1)),f.x),mix(hash3(i+vec3(0,1,1)),hash3(i+vec3(1,1,1)),f.x),f.y),f.z);
+}
+void vertex(){ surface_pos=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; }
+void fragment(){
+	vec3 p=surface_pos;
+	float broad=n3(p*3.0);
+	float fine=n3(p*52.0);
+	float tone=0.72+0.45*broad+0.16*fine;
+	if(kind==2){
+		float grain=n3(p*vec3(3.0,20.0,48.0));
+		tone=0.62+0.52*grain+0.2*broad;
+	} else if(kind==4){
+		float weave=sin(p.x*230.0)*sin(p.y*190.0);
+		tone=0.76+0.26*broad+0.06*weave;
+	} else if(kind==1){
+		tone=0.66+0.43*broad+0.1*fine;
+	}
+	ALBEDO=base_color.rgb*tone;
+	ROUGHNESS=clamp(rough+(fine-0.5)*0.16,0.05,1.0);
+	METALLIC=metal;
+}
+"""
+	var m := ShaderMaterial.new()
+	m.shader = surface_shader
+	m.set_shader_parameter("base_color", color)
+	m.set_shader_parameter("metal", metallic)
+	m.set_shader_parameter("rough", rough)
+	m.set_shader_parameter("kind", kind)
+	return m
+
+func _loft(parent: Node3D, centers: Array, radii: Array, material: Material, folds: float, segments: int = 32) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rings: Array[PackedVector3Array] = []
+	for i: int in range(centers.size()):
+		var center: Vector3 = centers[i]
+		var before: Vector3 = centers[maxi(0, i - 1)]
+		var after: Vector3 = centers[mini(centers.size() - 1, i + 1)]
+		var axis := (after - before).normalized()
+		var u := axis.cross(Vector3.FORWARD).normalized()
+		if u.length_squared() < 0.01:
+			u = Vector3.RIGHT
+		var v := axis.cross(u).normalized()
+		var radius: Vector2 = radii[i]
+		var ring := PackedVector3Array()
+		for j: int in range(segments):
+			var angle := TAU * j / segments
+			var ripple := 1.0 + folds * (sin(angle * 7.0 + i * 0.55) + 0.35 * cos(angle * 11.0 - i))
+			ring.append(center + (u * cos(angle) * radius.x + v * sin(angle) * radius.y) * ripple)
+		rings.append(ring)
+	for i: int in range(rings.size() - 1):
+		for j: int in range(segments):
+			var k := (j + 1) % segments
+			for point: Vector3 in [rings[i][j], rings[i+1][j], rings[i+1][k], rings[i][j], rings[i+1][k], rings[i][k]]:
+				st.add_vertex(point)
+	st.generate_normals()
+	_mesh(parent, st.commit(), Vector3.ZERO, material)
+
+func _hood(parent: Node3D) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rings: Array[PackedVector3Array] = []
+	for i: int in range(5):
+		var t := float(i) / 4.0
+		var ring := PackedVector3Array()
+		for j: int in range(48):
+			var a := TAU * j / 48.0
+			var x := cos(a) * lerpf(0.06, 0.56, t)
+			var y := sin(a) * lerpf(0.07, 0.69, t)
+			if sin(a) > 0.0:
+				y += pow(sin(a), 8.0) * t * 0.16
+			ring.append(Vector3(x * (1.0 + 0.055 * sin(a*9.0+i)), 2.04 + y, lerpf(-0.57, 0.59, t) + 0.12 * sin(a) * t))
+		rings.append(ring)
+	for i: int in range(4):
+		for j: int in range(48):
+			var k := (j+1)%48
+			for p: Vector3 in [rings[i][j], rings[i+1][j], rings[i+1][k], rings[i][j], rings[i+1][k], rings[i][k]]:
+				st.add_vertex(p)
+	st.generate_normals()
+	_mesh(parent, st.commit(), Vector3.ZERO, cloth)
+	for j: int in range(48):
+		_beam(parent, rings[4][j], rings[4][(j+1)%48], 0.045, red)
+
+func _drape() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rows: Array[PackedVector3Array] = []
+	for i: int in range(4):
+		var t := float(i) / 3.0
+		var row := PackedVector3Array()
+		for j: int in range(128):
+			var a := TAU * j / 128.0
+			var radius := 3.78 + t * 0.23 + sin(a*20.0) * 0.07 * t
+			row.append(Vector3(cos(a)*radius, 1.07 - t*(0.44+0.10*sin(a*7.0)), sin(a)*radius))
+		rows.append(row)
+	for i: int in range(3):
+		for j: int in range(128):
+			var k := (j+1)%128
+			for p: Vector3 in [rows[i][j],rows[i+1][j],rows[i+1][k],rows[i][j],rows[i+1][k],rows[i][k]]:
+				st.add_vertex(p)
+	st.generate_normals()
+	_mesh(self, st.commit(), Vector3.ZERO, red)
+
+func _crescent(center: Vector3, side: float) -> void:
+	for i: int in range(22):
+		var a := -1.05 + i * 3.8 / 22.0
+		var b := -1.05 + (i + 1) * 3.8 / 22.0
+		_beam(self, center + Vector3(side*cos(a)*0.32,0,sin(a)*0.32), center + Vector3(side*cos(b)*0.32,0,sin(b)*0.32), 0.045, gold)
+
+func _gothic_arch(x: float, z: float) -> void:
+	var a := Vector3(x - 0.85, 0.2, z)
+	var b := Vector3(x + 0.85, 0.2, z)
+	for p: Vector3 in [a,b]:
+		_cylinder(self,0.20,0.26,4.2,p+Vector3.UP*2.1,stone,12)
+	for side: float in [-1.0,1.0]:
+		var last := Vector3(x + side*0.85,4.4,z)
+		for i: int in range(1,13):
+			var t := float(i)/12.0
+			var next := Vector3(x+side*0.85*cos(t*PI*0.5),4.4+1.4*sin(t*PI*0.5),z)
+			_beam(self,last,next,0.25,stone)
+			last=next
