@@ -35,6 +35,14 @@ jobs:
             test -s "evidence/$size/table_3d_front.png"
             test -s "evidence/$size/table_3d_angle.png"
           done
+      - name: Validate replaceable wizard asset and idle clip
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 90s xvfb-run -a "$godot" --path . --audio-driver Dummy --script res://scripts/qa/table_3d_wizard_asset_smoke.gd 2>&1 | tee evidence/wizard_asset.log
+          grep -Fq 'TABLE_3D_WIZARD_ASSET_PASS' evidence/wizard_asset.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script|TABLE_3D_WIZARD_ASSET_FAIL' evidence/wizard_asset.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
