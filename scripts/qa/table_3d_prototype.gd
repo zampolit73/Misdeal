@@ -16,6 +16,10 @@ const LOGO: Texture2D = preload("res://assets/pixel/table/misdeal_logo.png")
 
 # Optional independently authored GLB/tscn. The fallback remains the V0.5
 # technical blockout until a visually approved, rights-cleared asset exists.
+@export_group("QA visual profile")
+@export_enum("baseline", "table", "wizard", "both") var preview_art: String = "wizard"
+@export var preview_atmosphere: bool = false
+@export_group("Wizard asset")
 @export var wizard_model: PackedScene
 @export var wizard_model_offset := Vector3.ZERO
 @export var wizard_model_scale := Vector3.ONE
@@ -69,7 +73,7 @@ func _ready() -> void:
 	art_mode = OS.get_environment("MISDEAL_TABLE3D_ART")
 	# V0.11: retain the original table; use the reviewed wizard material by default.
 	if art_mode.is_empty():
-		art_mode = "wizard"
+		art_mode = preview_art
 	if art_mode in ["table", "wizard", "both"]:
 		_load_approved_art()
 	stone = _surface(Color("25242b"), 0.0, 0.93, 0)
@@ -82,7 +86,9 @@ func _ready() -> void:
 	ink = _mat(Color("291b17"), 0.0, 0.9)
 	paper = _surface(Color("c6a478"), 0.0, 0.91, 3)
 	wax = _surface(Color("a53f29"), 0.0, 0.64, 3)
-	atmosphere = OS.get_environment("MISDEAL_TABLE3D_ATMOSPHERE") == "1"
+	var atmosphere_override := OS.get_environment("MISDEAL_TABLE3D_ATMOSPHERE")
+	atmosphere = preview_atmosphere if atmosphere_override.is_empty() else atmosphere_override == "1"
+	print("TABLE_3D_PROFILE ", art_mode, " atmosphere=", atmosphere)
 	_build_environment()
 	_build_room()
 	_build_table()
