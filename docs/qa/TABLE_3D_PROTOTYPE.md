@@ -1,9 +1,11 @@
-# Table 3D prototype 0.1 — 2026-12-13
+# Table 3D prototype 0.2 — 2026-12-13
 
-Owner asked for a 3D scene based on the supplied current Wizard table screenshot. This is a reversible visual experiment based on main a50a2e8, not an approval to replace the campaign or change game design.
+Owner requested implementation of the illustrated cinematic 3D table direction, not another mockup. Baseline 0.1 native Godot 4.7.2 workflow [49139271743](https://github.com/zampolit73/Misdeal/actions/runs/49139271743) passed at 1280×720 and 960×540, front + orbit screenshots. V0.2 runtime candidate [13fd07d](https://github.com/zampolit73/Misdeal/commit/13fd07d424e748aaffac0e43b70a07a2274d4a5b), [native run 49146971069](https://github.com/zampolit73/Misdeal/actions/runs/49146971069) in progress when recorded.
 
 - Open `scenes/qa/table_3d_prototype.tscn`, F6. Right-drag camera, hover and click either card, R resets.
-- Real Node3D geometry: circular table and engraved rings, room/pillars/windows, books/decks, candle lights, placeholder Wizard, cards with existing bone patrol / graveyard art and back. No new external assets, no changed original illustrations, no run-state reads/writes or new dependencies.
-- Deliberately stylized primitive blockout, not a high-fidelity sculpt or faithful reproduction of the screenshot. Demo labels/choices do not represent live card rules; no battle or save integration.
-- Native capture is opt-in through MISDEAL_TABLE3D_CAPTURE pointing to an existing output directory. Front and angled selected-card PNGs expected. Runtime/native review not yet verified at authoring; compare at 1280x720, then 960x540 and inspect input/lighting.
-- Main table, main menu, Typography 2.3 and outstanding compact-card fit / release-rights gates stay untouched. Do not merge until actual visual review and owner approval. Next if approved: art quality pass, then design an adapter to the existing card UI without changing gameplay.
+- Real meshes: folded wizard robe/sleeves/hood, layered beard, modeled hands/rings, chair, draped circular table, occult engraving and crescents, gothic arch geometry, books, layered decks, wax and actual candle lights. Added procedural surface shader and cool rim lighting; no external assets.
+- Cards are real spatial meshes using 422×676 SubViewport textures, existing printed stock/aperture/seal, existing Liberation Serif and the production art catalog for lost_purse and rattling_bridge. Titles and copy are static demo presentation based on the owner reference; not live card data or rules. Camera changed to a closer composition, card inclination increased toward player. Existing card selection is a demo, no campaign writes.
+- Current wizard remains an original procedural approximation, not an authored high-detail character sculpt. Scene is not yet visually matched to the concept; UI is a partial mock HUD, no complete game integration. Native screenshot results must be inspected before approval. No change to main or original illustration files.
+- Next: verify exact candidate native logs and actual-scale captures. Fix parse/render issues, framing, visual hierarchy or mesh quality before considering QA Hub entry or any main integration. Preserve prior typography / compact-card fit, Q08 pause and rights gate.
+
+Baseline notes: V0.1 was a reversible primitive blockout based on main a50a2e8. Capture is opt-in with MISDEAL_TABLE3D_CAPTURE pointing to an existing directory.
