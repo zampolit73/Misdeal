@@ -1,0 +1,42 @@
+name: Table 3D prototype native preview
+on:
+  push:
+    branches: [qa/table-3d-prototype]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and parse
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee evidence/import.log
+          ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' evidence/import.log
+      - name: Capture actual 3D views
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          for size in 1280x720 960x540; do
+            mkdir -p "evidence/$size"
+            export MISDEAL_TABLE3D_CAPTURE="$PWD/evidence/$size"
+            LIBGL_ALWAYS_SOFTWARE=1 timeout 120s xvfb-run -a "$godot" --path . --audio-driver Dummy --resolution "$size" res://scenes/qa/table_3d_prototype.tscn 2>&1 | tee "evidence/$size/native.log"
+            grep -Fq 'TABLE_3D_NATIVE_CAPTURE_PASS' "evidence/$size/native.log"
+            ! grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "evidence/$size/native.log"
+            test -s "evidence/$size/table_3d_front.png"
+            test -s "evidence/$size/table_3d_angle.png"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: table-3d-native
+          path: evidence/
