@@ -1,4 +1,5 @@
 # Misdeal — next session
+**Cards 6.5** — [Decision typography and paper edges](qa/CARDS_64.md) verified on Linux. Keep artwork unchanged. Next check Windows font fallback.
 **Cards 6.4** — [Decision parchment](qa/CARDS_64.md) integrated for both acts. Other surfaces and illustrations unchanged.
 **Cards 6.3** — [Hold and Fate keyboard return](qa/CARDS_62.md) complete. Next verify gamepad focus and single-offer navigation. Keep illustrations frozen.
 **Cards 6.2.1** — [Windows and Linux review complete](/docs/qa/CARDS_62.md). Long titles and descriptions fit on hosted Windows. Local F5 remains open. Keep artwork frozen.

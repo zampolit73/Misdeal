@@ -56,6 +56,15 @@ func test_every_production_event_has_readable_cards_for_solo_and_trio() -> void:
 					assert_eq(wear.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 					assert_eq(wear.get_rect(), frame.get_rect())
 					assert_lt(wear.z_index, art.z_index)
+					var dividers := card.find_children("TitleEngraving", "TextureRect", true, false)
+					assert_eq(dividers.size(), 1, definition.card_id)
+					if dividers.size() == 1:
+						assert_eq(dividers[0].mouse_filter, Control.MOUSE_FILTER_IGNORE)
+					for heading_path in ["ActionType", "Copy/CostHeader", "Copy/EffectHeader", "Copy/RewardHeader"]:
+						var heading := card.get_node_or_null(heading_path) as Label
+						if heading != null:
+							assert_eq(heading.get_line_count(), 1, heading.text)
+							assert_eq(heading.get_visible_line_count(), 1, heading.text)
 					assert_not_null(frame.get_node_or_null("PaperStock"))
 					assert_true(SKIN.is_open_face(frame))
 					var aperture := card.get_node("DecisionPrintedAperture") as TextureRect
