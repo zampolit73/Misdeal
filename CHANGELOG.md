@@ -1,4 +1,5 @@
 # Misdeal — changelog
+**Cards 6.1 QA** — [Both acts, left and right choice playback](/docs/qa/CARDS_51.md), 1cec48d1. Illustrations frozen. Next check keyboard and reader return.
 **Cards 6.0 QA** — [Act I deal and choice playback](/docs/qa/CARDS_51.md), d6562a36. Next test the opposite selection and Act II. Illustrations frozen.
 **Cards 5.9 QA** — [paper core and shadow](/docs/qa/CARDS_51.md), d3900b06. Keep illustrations frozen. Next inspect deal and flip motion.
 **Cards 5.8 QA** — [frame and crescent](/docs/qa/CARDS_51.md), 2870b8fd. Owner paused illustration changes. Next inspect card stock and shadows.
