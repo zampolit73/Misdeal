@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Table 3D V0.16b (2026-12-14)** Costume-only light and UV-bound cloth shader in the isolated preview. Contact is a wrist-driven attenuation of book materials, not a scene-wide shadow algorithm. Keep all prior entries intact. No campaign change.
+
 **Table 3D V0.15b (2026-12-14)** One eight-bone GLB for body and head previews. Keep the C artwork sampled in rest UV space and retain the former independent head for comparison. QA-only source checkout, no promotion to F5.
 
 **Table 3D V0.14b (2026-12-13)** Separate Blender study with GLTFDocument under tools/table_3d/.gdignore, source checkout only. Preserve standalone V0.13a and external PackedScene paths. No campaign or release asset decision.

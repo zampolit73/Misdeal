@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Table 3D V0.16b (2026-12-14)** Costume and book contact study now in native review. Outstanding: hall depth, stained glass, natural hand articulation, full-speed motion, target hardware frame timing. Preserve production 2D until the art gate passes.
+
 **Table 3D V0.15b (2026-12-14)** Neck and hood deformation now in isolated preview. Remaining gates include facial detail in motion, cloth material, hand articulation, book contact, hall depth and performance on target hardware.
 
 **Table 3D V0.14b (2026-12-13)** QA only. Body rig implemented. Remaining art gate: integrate the neck and head, refine cloth and finger articulation, check contact in motion and measure frame times on target hardware. Keep campaign integration gated.

@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.16b (2026-12-14)** Added a separate F6 clothing and light preview, isolated velvet shader, per-book contact and checks of both wrist directions. Gameplay and card data unchanged.
+
 **Table 3D V0.15b (2026-12-14)** Added separate F6 dealer head study, connected shoulder fall, rest UV portrait, blended head rotation and paired native comparison. Existing campaign unchanged.
 
 **Table 3D V0.14b (2026-12-13)** Added isolated skinned upper-body preview, native paired frames, gesture samples and provenance for body and prior velvet shader. Main and campaign unchanged.

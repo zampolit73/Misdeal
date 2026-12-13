@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.16b (2026-12-14)** Separate costume lighting and palm shading F6 scene. Keep V0.16b as a separate QA candidate. All eight scene/size captures passed. Inspected front-view card interiors and HUD sample were pixel-identical to V0.15b at both sizes. Softer contact and clearer shoulder contour, still stiff fingers and flat glass.
+
 **Table 3D V0.15b (2026-12-14)** Blender head, beard, cowl and shoulder cape weighted to the seated rig. Keep V0.15b in QA. All six scene/size combinations passed, 36 PNGs including 18 pose samples. Broad cheek reflections reduced, thin cool edge still visible on the left. Integrated hood reads better but cloth and hall still fall short of 2D.
 
 **Table 3D V0.14b (2026-12-13)** Separate F6 scene scenes/qa/table_3d_body_preview.tscn. Seven-bone body, existing art-C head. Keep V0.14b as a separate QA candidate. Both sizes passed, 12 scene frames plus nine gesture samples. Improved shoulder folds, no obvious wrist separation in the sampled sweep. Hands remain stiff and the face and hall still fall below 2D.

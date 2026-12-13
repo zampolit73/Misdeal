@@ -1,4 +1,11 @@
-# Table 3D prototype — V0.15b head and hood
+# Table 3D prototype — V0.16b fabric and light
+
+**Table 3D V0.16b (2026-12-14)** F6 scenes/qa/table_3d_fabric_preview.tscn. Keep V0.16b as a separate QA candidate. All eight scene/size captures passed. Inspected front-view card interiors and HUD sample were pixel-identical to V0.15b at both sizes. Softer contact and clearer shoulder contour, still stiff fingers and flat glass.
+
+- 0ed173e, run 49160208910, artifact 16695672525: broad tonal variation on the chest and overly black contact in the lifted hand comparison. 4b7134b, run 49160719401, artifact 16695402984: reduced dye variation and edge light, removed double darkening by ambient occlusion. Historical Windows 2D reference table_two.png 16682913672. Compare with head/ on the same run.
+- No new external resources. scripts/qa/dealer_fabric.gd contains original shader code. Ten costume surfaces use the existing skinned UVs. Additional omni light affects only costume mesh instances, with no extra shadow map. The inner hood stays unlit. Each book has separate materials. The position of its soft contact patch follows the corresponding wrist in world space. No physically simulated contact or finger bones. External book overrides are outside this study.
+- Local 77 joint samples per direction checked the attenuation. The capture also tests actual per-material values for nine poses each direction. Native gesture frames are discrete poses, not real-time FPS evidence. DEV inventory 895/895, eight inherited warnings, no errors. No production approval.
+- Next: hall depth, masonry and glass against 2D. Check hands and fingers near the book spine, plus performance on target hardware before considering any rollout.
 
 **Table 3D V0.15b (2026-12-14)** F6 scenes/qa/table_3d_head_preview.tscn. Keep V0.15b in QA. All six scene/size combinations passed, 36 PNGs including 18 pose samples. Broad cheek reflections reduced, thin cool edge still visible on the left. Integrated hood reads better but cloth and hall still fall short of 2D.
 
