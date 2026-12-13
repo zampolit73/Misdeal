@@ -93,6 +93,9 @@ func test_float_readouts_use_real_values_and_preserve_actor_transform() -> void:
 	for n in get_tree().get_nodes_in_group("combat_float_readouts"):
 		if n.get_parent().get_parent() == unit.get_parent():
 			texts.append(n.text)
+			assert_eq(n.get_theme_font_size("font_size"), 18 if OS.get_environment("MISDEAL_TYPOGRAPHY23") == "1" else 14)
+			if OS.get_environment("MISDEAL_TYPOGRAPHY23") == "1":
+				assert_true(n.get_theme_font("font").resource_path.ends_with("LiberationSerif-Bold.ttf"))
 			assert_eq(n.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 			assert_false(n.z_as_relative)
 			assert_gt(n.size.x, 0.0)
@@ -112,7 +115,7 @@ func test_lethal_damage_readout_reports_actual_remaining_hp() -> void:
 	for n in get_tree().get_nodes_in_group("combat_float_readouts"):
 		if n.get_parent().get_parent() == unit.get_parent():
 			texts.append(n.text)
-			assert_eq(n.get_theme_font_size("font_size"), 17, "Full strike still owns impact intensity")
+			assert_eq(n.get_theme_font_size("font_size"), 22 if OS.get_environment("MISDEAL_TYPOGRAPHY23") == "1" else 17, "Full strike still owns impact intensity")
 	assert_eq(texts, ["-7"])
 	assert_eq(losses, [7.0])
 	assert_eq(unit.hp, 0.0)

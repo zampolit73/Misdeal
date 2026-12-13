@@ -2259,6 +2259,11 @@ func _show_float_readout(message: String, color: Color, font_size: int, rise: fl
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.z_as_relative = false
 	label.z_index = 2101
+	# Numeric feedback only: the existing allocator measures the actual Label.
+	# Status words retain their original typography, geometry and timing.
+	if OS.get_environment("MISDEAL_TYPOGRAPHY23") == "1" and (message.begins_with("-") or message.begins_with("+")):
+		label.add_theme_font_override("font", TYPOGRAPHY.face(true))
+		font_size = 22 if font_size >= 17 else 18
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_color_override("font_outline_color", Color(0.025, 0.018, 0.015, 0.95))

@@ -33,11 +33,11 @@ func _run() -> void:
 	if args.size() == 3:
 		kinds.append_array(["table_hover_tilt", "table_press", "table_return", "class_knight_lift",
 			"event_blood_ledger_lift", "event_blood_ledger_poor", "event_lost_purse", "event_black_altar", "event_lost_purse_lift", "reward_major_upgrade_lift", "reward_elite_artifact_lift",
-			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_offer_scope", "act2_long_titles", "act2_boss_printed", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "archive_reliquary_locked", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss", "table_r3_deal", "cards11_types_shop", "cards11_types_rest", "cards11_types_artifact", "cards11_types_special", "cards11_types_elite"])
+			"reward_death_wager_lift", "camp_rest_iv_lift", "camp_rest_iv_training_lift", "fate_4_lift", "fate_4_slot_lift", "reader_lift", "act2_offer_lift", "act2_offer_scope", "act2_long_titles", "act2_boss_printed", "act2_event_lift", "archive_reliquary_full", "archive_reliquary_page2", "archive_reliquary_locked", "camp_merchant_relics", "cards11_armory", "cards11_ledger", "cards11_wager", "cards11_boss", "table_r3_deal", "cards11_types_shop", "cards11_types_rest", "cards11_types_artifact", "cards11_types_special", "cards11_types_elite", "battle_readouts"])
 	for kind in kinds:
 		if args.size() == 3 and kind not in args[2].split(","):
 			continue
-		planned += 1 + (4 if kind == "battle_trio" else (1 if kind == "end_full" or kind.begins_with("cards11_") or kind in ["table_r3_deal", "act2_offer_scope", "act2_long_titles", "act2_boss_printed"] else 0))
+		planned += 1 + (3 if kind == "battle_readouts" else 4 if kind == "battle_trio" else (1 if kind == "end_full" or kind.begins_with("cards11_") or kind in ["table_r3_deal", "act2_offer_scope", "act2_long_titles", "act2_boss_printed"] else 0))
 		await _fixture(kind)
 	if manifest.size() != planned:
 		push_error("Visual matrix incomplete: " + str(manifest.size()))
@@ -62,7 +62,7 @@ func _fixture(kind: String) -> void:
 	seed(418)
 	state.call("reset_run")
 	state.call("choose_protagonist", "knight")
-	if kind.begins_with("reward_") or kind.begins_with("upgrade_") or kind.begins_with("dossier_") or kind == "end_full" or kind == "battle_trio" or kind.begins_with("battle_orders") or kind == "battle_wave":
+	if kind.begins_with("reward_") or kind.begins_with("upgrade_") or kind.begins_with("dossier_") or kind == "end_full" or kind in ["battle_trio", "battle_readouts"] or kind.begins_with("battle_orders") or kind == "battle_wave":
 		state.call("recruit_companion", "ranger", "native visual QA")
 		if kind != "dossier_lost": state.call("recruit_companion", "mage", "native visual QA")
 	if kind == "battle_duo":
@@ -510,6 +510,43 @@ func _fixture(kind: String) -> void:
 		scene.get_node("SummaryScroll").scroll_vertical = 100000
 		await process_frame
 		await _save("end_full_scrolled", path)
+	if kind == "battle_readouts":
+		# Real production combat, controlled presentation samples, no fabricated labels.
+		scene.get_node("FightButton").pressed.emit()
+		await create_timer(1.1).timeout
+		if not scene.get("combat_live"):
+			cards20_failures.append("combat readout: battle did not start")
+			return
+		var hero: BattleUnit
+		var foe: BattleUnit
+		for actor: BattleUnit in scene.get("units"):
+			actor.set_process(false)
+			actor.set_physics_process(false)
+			if actor.alive and actor.team == 0 and actor.visual_role == "knight":
+				hero = actor
+			if actor.alive and actor.team == 1 and foe == null:
+				foe = actor
+		if hero == null or foe == null:
+			cards20_failures.append("combat readout: missing actors")
+			return
+		await create_timer(0.6).timeout
+		var before := hero.hp
+		hero.take_damage(8.0, "", Vector2.ZERO, null, true)
+		foe.take_damage(8.0, "", Vector2.ZERO, null, true)
+		await process_frame
+		_check_numeric_readouts("damage", 14)
+		await _save("battle_readout_damage", path)
+		await create_timer(0.6).timeout
+		hero.heal(5.0)
+		await process_frame
+		_check_numeric_readouts("heal", 14)
+		await _save("battle_readout_heal", path)
+		await create_timer(0.6).timeout
+		hero.take_damage(35.0, "", Vector2.ZERO, null, true)
+		await process_frame
+		_check_numeric_readouts("strong", 17)
+		await _save("battle_readout_strong", path)
+		print("TYPOGRAPHY23_HP ", JSON.stringify({"before":before,"after":hero.hp,"foe":foe.hp}))
 	if kind == "battle_trio":
 		scene.get_node("FightButton").pressed.emit()
 		await create_timer(1.0).timeout
@@ -531,6 +568,25 @@ func _fixture(kind: String) -> void:
 	scene.queue_free()
 	await process_frame
 	await process_frame
+
+func _check_numeric_readouts(stage: String, original_point: int) -> void:
+	var candidate := OS.get_environment("MISDEAL_TYPOGRAPHY23") == "1"
+	var found := 0
+	for node in get_nodes_in_group("combat_float_readouts"):
+		var label := node as Label
+		if label == null or not scene.is_ancestor_of(label) or not (label.text.begins_with("-") or label.text.begins_with("+")):
+			continue
+		found += 1
+		var face := label.get_theme_font("font")
+		var point := label.get_theme_font_size("font_size")
+		var expected := (22 if original_point >= 17 else 18) if candidate else original_point
+		var fits := face.get_string_size(label.text, HORIZONTAL_ALIGNMENT_CENTER, -1, point).x <= label.size.x
+		print("TYPOGRAPHY23_FLOAT ", JSON.stringify({"stage":stage,"text":label.text,"point":point,"face":face.resource_path,"size":str(label.size),"position":str(label.global_position),"color":str(label.get_theme_color("font_color")),"fits":fits}))
+		if point != expected or not fits or (candidate and not face.resource_path.ends_with("LiberationSerif-Bold.ttf")):
+			cards20_failures.append("combat numeric typography: " + stage)
+	if found < (2 if stage == "damage" else 1):
+		cards20_failures.append("combat numeric readout missing: " + stage)
+
 
 func _find_lifts(node: Node, found: Array[Node]) -> void:
 	if node.name == "PhysicalCardLift":
