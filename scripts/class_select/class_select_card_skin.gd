@@ -1,5 +1,6 @@
 extends RefCounted
 
+const TYPOGRAPHY_QA := preload("res://scripts/ui/typography_a_qa.gd")
 const BONE := Color("e3c6a8")
 const MUTED := Color("c4aa8f")
 const RIBBON := preload("res://assets/pixel/main/menu_v2/primary.webp")
@@ -10,6 +11,8 @@ static var _heading: SystemFont
 
 
 static func heading_font() -> Font:
+	if TYPOGRAPHY_QA.enabled():
+		return TYPOGRAPHY_QA.face()
 	if _heading == null:
 		_heading = SystemFont.new()
 		_heading.font_names = PackedStringArray(["Georgia", "Liberation Serif", "DejaVu Serif", "Times New Roman"])

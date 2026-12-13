@@ -1,5 +1,6 @@
 extends RefCounted
 ## Cinematic Command Ribbon A: native translucent shades, restrained gold and live text.
+const TYPOGRAPHY_QA := preload("res://scripts/ui/typography_a_qa.gd")
 const DS3 := preload("res://scripts/ui/misdeal_ds3.gd")
 const FRAGMENTS := preload("res://scripts/ui/battle_reference_fragments.gd")
 const DOSSIER := preload("res://assets/pixel/ui/squad_dossier_d413/panel.webp")
@@ -18,7 +19,9 @@ const GILT := Color("#bd8c56")
 const PAPER := Rect2(91, 354, 204, 29)
 const METAL := Rect2(110, 12, 398, 86)
 
-static func serif(bold: bool = false) -> SystemFont:
+static func serif(bold: bool = false) -> Font:
+	if TYPOGRAPHY_QA.enabled():
+		return TYPOGRAPHY_QA.face(bold)
 	var font := SystemFont.new()
 	font.font_names = PackedStringArray(["Georgia", "Cambria", "Noto Serif", "DejaVu Serif"])
 	font.font_weight = 700 if bold else 400

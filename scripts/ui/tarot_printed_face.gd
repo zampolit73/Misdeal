@@ -1,5 +1,6 @@
 extends RefCounted
 ## Cards 3.1: reference B aged, printed face; existing R3 back and B2 cut untouched.
+const TYPOGRAPHY_QA := preload("res://scripts/ui/typography_a_qa.gd")
 const STOCK := preload("res://scripts/ui/tarot_card_stock.gd")
 const SIZE := Vector2i(422, 676)
 # Rectified material swatch and edge strips extracted from the approved B reference.
@@ -19,9 +20,8 @@ static func _distance(p: Vector2, inset: float, radius: float) -> float:
 
 static func body_font() -> Font:
 	if _body_font == null:
-		if OS.get_environment("MISDEAL_FONT_QA") == "liberation":
-			_body_font = load("res://assets/fonts/typography_qa/LiberationSerif-BoldItalic.ttf") as FontFile
-			assert(_body_font != null, "Typography QA font missing")
+		if TYPOGRAPHY_QA.enabled():
+			_body_font = TYPOGRAPHY_QA.face(true, true)
 		else:
 			var system := SystemFont.new()
 			system.font_names = PackedStringArray(["Georgia", "Liberation Serif", "DejaVu Serif", "Times New Roman"])

@@ -1,5 +1,6 @@
 extends RefCounted
 ## Physical Cards C — shared stock, tactile motion and live card states. No gameplay actions.
+const TYPOGRAPHY_QA := preload("res://scripts/ui/typography_a_qa.gd")
 const FRAME := preload("res://assets/pixel/ui/physical_cards_c2/bronze_face.webp")
 const MOTION := preload("res://scripts/ui/ui_motion.gd")
 const LIFT := preload("res://scripts/table/table_card_lift.gd")
@@ -31,11 +32,8 @@ static func face(_split: float = SPLIT, hidden: bool = false) -> Texture2D:
 	return UNKNOWN if hidden else FRAME
 
 static func serif(bold: bool = false) -> Font:
-	if not _fonts.has(bold) and OS.get_environment("MISDEAL_FONT_QA") == "liberation":
-		var path := "res://assets/fonts/typography_qa/LiberationSerif-Bold.ttf" if bold else "res://assets/fonts/typography_qa/LiberationSerif-Regular.ttf"
-		var bundled := load(path) as FontFile
-		assert(bundled != null, "Typography QA font missing")
-		_fonts[bold] = bundled
+	if TYPOGRAPHY_QA.enabled():
+		return TYPOGRAPHY_QA.face(bold)
 	if not _fonts.has(bold):
 		var font := SystemFont.new()
 		font.font_names = PackedStringArray(["Georgia", "Liberation Serif", "DejaVu Serif", "Times New Roman"])

@@ -1,6 +1,7 @@
 class_name BattleUnit
 extends Node2D
 
+const TYPOGRAPHY_QA := preload("res://scripts/ui/typography_a_qa.gd")
 const COMBAT_SOUND := preload("res://scripts/battle/combat_audio.gd")
 const HUMAN_ENEMY_ROLES := ["royal_deserter_shield", "road_deserter_crossbow", "gart", "road_scout", "road_field_medic", "road_trapper", "road_cleaver", "road_firepot", "road_banner", "road_spearman", "road_cutthroat"]
 const CREATURE_AUDIO_ROLES := ["ossuary_lamb", "drowned_hand", "unstable_homunculus", "jack"]
@@ -316,6 +317,8 @@ func _ready() -> void:
 	hp = max_hp
 	add_to_group("combat_units")
 	name_label.text = display_name
+	if TYPOGRAPHY_QA.enabled():
+		name_label.add_theme_font_override("font", TYPOGRAPHY_QA.face(true))
 	name_label.visible = team == 0 or is_boss or show_enemy_name
 	# The redesigned blue Knight atlas is loaded through the animation library.
 	# Retain static v4 fallback for a missing or unreadable file.
