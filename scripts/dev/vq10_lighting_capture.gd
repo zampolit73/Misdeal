@@ -2,7 +2,7 @@ extends SceneTree
 ## QA only: compare three background light treatments on one paused live Battle.
 ## Do not change production art, arena shader, units, input, or campaign routes.
 
-const BATTLE := preload("res://scenes/battle/battle.tscn")
+const BATTLE_SCENE := "res://scenes/battle/battle.tscn"
 const ENCOUNTER := "res://resources/encounters/graveyard_ambush.tres"
 var _battle: Control
 var _overlay: TextureRect
@@ -31,7 +31,15 @@ func _run() -> void:
 		_fail("Knight selection failed")
 		return
 	state.call("select_encounter", ENCOUNTER)
-	_battle = BATTLE.instantiate() as Control
+	# Load only after autoloads are registered, as in the existing CI4 harness.
+	var packed := load(BATTLE_SCENE) as PackedScene
+	if packed == null:
+		_fail("production Battle scene could not be loaded")
+		return
+	_battle = packed.instantiate() as Control
+	if _battle == null:
+		_fail("production Battle scene could not be instantiated")
+		return
 	root.add_child(_battle)
 	await process_frame
 	var encounter := _battle.get("encounter") as EncounterData
