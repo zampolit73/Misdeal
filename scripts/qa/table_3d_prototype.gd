@@ -37,6 +37,13 @@ var clock: float = 0.0
 var orbit: float = 0.0
 var orbit_goal: float = 0.0
 var status: Label
+var inspect_panel: Panel
+var inspect_title: Label
+var inspect_copy: Label
+var inspected: int = -1
+var right_drag_distance: float = 0.0
+var right_down: bool = false
+var book_scene: PackedScene
 var stone: Material
 var gold: Material
 var masonry: Material
@@ -63,6 +70,7 @@ func _ready() -> void:
 	_build_room()
 	_build_table()
 	_build_wizard()
+	_prepare_review_book()
 	_build_props()
 	_build_cards()
 	_build_camera()
@@ -307,6 +315,8 @@ func _build_wizard() -> void:
 		_beam(wizard, Vector3(side * 0.42, 1.59, 0.39), Vector3(side * 0.77, 0.25, 0.57), 0.065, red)
 
 func _book(pos: Vector3, angle: float) -> void:
+	if book_scene != null and _mount_review_book(pos, angle):
+		return
 	var book := Node3D.new()
 	add_child(book)
 	book.position = pos
@@ -476,6 +486,17 @@ func _build_overlay() -> void:
 	var footer := _plaque(overlay, Rect2(329, 684, 622, 26))
 	status = _hud_label(footer, "", 16, false)
 	status.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	inspect_panel = _plaque(overlay, Rect2(430, 206, 420, 274))
+	var close_hint := _hud_label(inspect_panel, "ПОДРОБНОСТИ  ·  ESC — закрыть", 15, true)
+	close_hint.position = Vector2(12, 12)
+	close_hint.size = Vector2(396, 32)
+	inspect_title = _hud_label(inspect_panel, "", 27, true)
+	inspect_title.position = Vector2(18, 52)
+	inspect_title.size = Vector2(384, 76)
+	inspect_copy = _hud_label(inspect_panel, "", 22, false, true)
+	inspect_copy.position = Vector2(18, 135)
+	inspect_copy.size = Vector2(384, 105)
+	inspect_panel.hide()
 	_update_status()
 
 func _plaque(parent: Control, area: Rect2) -> Panel:
@@ -506,39 +527,91 @@ func _hud_label(parent: Control, value: String, font_px: int, bold: bool, italic
 
 func _update_status() -> void:
 	if selected == -1:
-		status.text = "ПКМ + движение — камера  ·  ЛКМ — выбор  ·  R — сброс"
+		status.text = "ЛКМ / 1–2 — выбор  ·  ПКМ — читать / тянуть камеру  ·  R — сброс"
 	else:
-		status.text = "Карта %d выбрана (демо)  ·  R — сброс  ·  ПКМ — камера" % (selected + 1)
+		status.text = "Карта %d выбрана (демо)  ·  R — новая раздача  ·  ПКМ — читать" % (selected + 1)
 
 func _pick_card(screen_pos: Vector2) -> int:
 	var origin := camera.project_ray_origin(screen_pos)
 	var direction := camera.project_ray_normal(screen_pos)
+	var nearest := INF
+	var result := -1
 	for i: int in range(cards.size()):
 		var card := cards[i]
+		if not card.visible:
+			continue
 		var normal := card.global_basis.z.normalized()
 		var denominator := normal.dot(direction)
 		if absf(denominator) < 0.001:
 			continue
 		var t := normal.dot(card.global_position - origin) / denominator
-		if t <= 0.0:
+		if t <= 0.0 or t >= nearest:
 			continue
 		var local := card.to_local(origin + direction * t)
 		if absf(local.x) <= CARD_WIDTH * 0.5 and absf(local.y) <= CARD_HEIGHT * 0.5:
-			return i
-	return -1
+			nearest = t
+			result = i
+	return result
+
+func _choose_card(index: int) -> void:
+	if inspected != -1 or selected != -1 or index < 0 or index >= cards.size():
+		return
+	selected = index
+	_update_status()
+
+func _inspect_card(index: int) -> void:
+	if index < 0 or index >= cards.size() or not cards[index].visible:
+		return
+	inspected = index
+	inspect_title.text = CARD_TITLES[index]
+	inspect_copy.text = CARD_COPY[index]
+	inspect_panel.show()
+
+func _close_inspect() -> void:
+	inspected = -1
+	inspect_panel.hide()
+
+func _reset_demo() -> void:
+	_close_inspect()
+	selected = -1
+	orbit_goal = 0.0
+	for i: int in range(cards.size()):
+		cards[i].show()
+		cards[i].position = card_origins[i]
+		cards[i].rotation = Vector3(CARD_ANGLE, 0, 0)
+	_update_status()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
-		orbit_goal = clampf(orbit_goal - event.relative.x * 0.003, -0.22, 0.22)
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.keycode:
+			KEY_R:
+				_reset_demo()
+			KEY_ESCAPE:
+				_close_inspect()
+			KEY_1:
+				_choose_card(0)
+			KEY_2:
+				_choose_card(1)
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
+		if event.pressed:
+			right_down = true
+			right_drag_distance = 0.0
+		else:
+			if right_down and right_drag_distance < 6.0:
+				if inspected != -1:
+					_close_inspect()
+				else:
+					_inspect_card(_pick_card(event.position))
+			right_down = false
+	elif event is InputEventMouseMotion and right_down:
+		right_drag_distance += event.relative.length()
+		if inspected == -1 and right_drag_distance >= 6.0:
+			orbit_goal = clampf(orbit_goal - event.relative.x * 0.003, -0.22, 0.22)
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		var hit := _pick_card(event.position)
-		if hit >= 0:
-			selected = hit
-			_update_status()
-	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R:
-		selected = -1
-		orbit_goal = 0.0
-		_update_status()
+		if inspected != -1:
+			_close_inspect()
+		else:
+			_choose_card(_pick_card(event.position))
 
 func _process(delta: float) -> void:
 	clock += delta
@@ -548,10 +621,16 @@ func _process(delta: float) -> void:
 	hovered = _pick_card(get_viewport().get_mouse_position())
 	for i: int in range(cards.size()):
 		var card := cards[i]
-		var raised := i == hovered or i == selected
+		var raised := i == selected or (selected == -1 and inspected == -1 and i == hovered)
 		var target := card_origins[i] + Vector3(0, 0.34 if raised else 0.0, 0)
+		var target_angle := -0.65 if raised else CARD_ANGLE
+		if selected != -1 and i != selected:
+			target = Vector3(2.63, 1.49, 1.3)
+			target_angle = -PI * 0.5
 		card.position = card.position.lerp(target, blend)
-		card.rotation.x = lerpf(card.rotation.x, -0.65 if raised else CARD_ANGLE, blend)
+		card.rotation.x = lerpf(card.rotation.x, target_angle, blend)
+		if selected != -1 and i != selected and card.position.distance_to(target) < 0.04:
+			card.hide()
 	if not using_authored_wizard:
 		wizard.scale.y = WIZARD_SCALE.y * (1.0 + sin(clock * 1.35) * 0.008)
 	for i: int in range(flames.size()):
@@ -575,9 +654,8 @@ func _capture_preview(directory: String) -> void:
 	orbit = 0.22
 	orbit_goal = 0.22
 	_update_camera()
-	selected = 0
-	_update_status()
-	await get_tree().create_timer(0.55).timeout
+	_choose_card(0)
+	await get_tree().create_timer(0.70).timeout
 	await RenderingServer.frame_post_draw
 	var second := get_viewport().get_texture().get_image()
 	if second.is_empty() or second.save_png(directory.path_join("table_3d_angle.png")) != OK:
@@ -907,4 +985,58 @@ func _mount_review_throne(path: String) -> bool:
 	mount.scale = Vector3.ONE * factor
 	mount.position = Vector3(0, 0, -3.87) - base * factor
 	print("TABLE_3D_THRONE_MOUNT_PASS ", factor)
+	return true
+
+func _prepare_review_book() -> void:
+	var path := OS.get_environment("MISDEAL_TABLE3D_GRIMOIRE")
+	if path.is_empty():
+		return
+	const EXPECTED_SHA := "74a123f3db3e1563df3ed5281d424c766e83bead50d11d9582b674c43e02970a"
+	if FileAccess.get_sha256(path) != EXPECTED_SHA:
+		push_error("TABLE_3D_GRIMOIRE_HASH_FAIL")
+		return
+	var document := GLTFDocument.new()
+	var state := GLTFState.new()
+	if document.append_from_file(path, state) != OK:
+		push_error("TABLE_3D_GRIMOIRE_PARSE_FAIL")
+		return
+	var model := document.generate_scene(state) as Node3D
+	if model == null:
+		push_error("TABLE_3D_GRIMOIRE_GENERATE_FAIL")
+		return
+	var packed := PackedScene.new()
+	if packed.pack(model) == OK:
+		book_scene = packed
+	else:
+		push_error("TABLE_3D_GRIMOIRE_PACK_FAIL")
+	model.free()
+
+func _mount_review_book(pos: Vector3, angle: float) -> bool:
+	var model := book_scene.instantiate() as Node3D
+	if model == null:
+		push_error("TABLE_3D_GRIMOIRE_MOUNT_FAIL")
+		return false
+	var mount := Node3D.new()
+	add_child(mount)
+	mount.add_child(model)
+	var meshes := model.find_children("*", "MeshInstance3D", true, false)
+	if model is MeshInstance3D:
+		meshes.append(model)
+	var bounds := AABB()
+	var first := true
+	for child in meshes:
+		var mesh := child as MeshInstance3D
+		var box := mesh.global_transform * mesh.get_aabb()
+		bounds = box if first else bounds.merge(box)
+		first = false
+	if first or bounds.size.z < 0.01:
+		mount.queue_free()
+		push_error("TABLE_3D_GRIMOIRE_MOUNT_FAIL")
+		return false
+	var factor := 1.20 / bounds.size.z
+	var base := Vector3(bounds.get_center().x, bounds.position.y, bounds.get_center().z)
+	mount.scale = Vector3.ONE * factor
+	mount.rotation.y = angle
+	mount.position = pos - (Basis(Vector3.UP, angle) * base) * factor
+	print("TABLE_3D_GRIMOIRE_MOUNT_PASS")
 	return true
