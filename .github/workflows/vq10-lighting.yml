@@ -1,0 +1,72 @@
+name: Visual Quality 10.0 lighting native pilot
+on:
+  push:
+    branches: [qa/visual-quality-10-lighting]
+    paths:
+      - scripts/dev/vq10_lighting_capture.gd
+      - .github/workflows/vq10-lighting.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Prepare display
+        run: |
+          set -euo pipefail
+          if ! command -v xvfb-run >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri
+          fi
+          mkdir -p "$RUNNER_TEMP/vq10"
+      - name: Import original project
+        run: |
+          set -euo pipefail
+          timeout 300s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/vq10/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/vq10/import.log"; then exit 1; fi
+      - name: Native A B C capture at both resolutions
+        run: |
+          set -euo pipefail
+          for width in 1280 960; do
+            height=720
+            if [ "$width" = 960 ]; then height=540; fi
+            out="$RUNNER_TEMP/vq10/$width"
+            mkdir -p "$out" "$out/user-data"
+            timeout 100s xvfb-run -a -s "-screen 0 ${width}x${height}x24 +extension GLX +render -noreset" env LIBGL_ALWAYS_SOFTWARE=1 XDG_DATA_HOME="$out/user-data" /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --path . --windowed --resolution "${width}x${height}" --rendering-method gl_compatibility --script res://scripts/dev/vq10_lighting_capture.gd -- "$out" "$width" 2>&1 | tee "$out/native.log"
+            grep -Fq VQ10_CAPTURE_PASS "$out/native.log"
+            if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|VQ10_CAPTURE_FAIL' "$out/native.log"; then exit 1; fi
+          done
+      - name: Verify original PNG dimensions and manifest
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, pathlib, struct
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "vq10"
+          lines = []
+          for width, height in [(1280,720),(960,540)]:
+              for state in ("prep","combat"):
+                  for variant in ("A-baseline","B-restrained","C-atmospheric","A-return"):
+                      p = root / str(width) / f"{state}-{variant}.png"
+                      data = p.read_bytes()
+                      assert data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR"
+                      assert struct.unpack(">II", data[16:24]) == (width,height), p
+                      assert len(data) > 10000, p
+                      lines.append(f"{hashlib.sha256(data).hexdigest()}  {p.relative_to(root)}")
+          (root / "manifest.sha256").write_text("\n".join(lines)+"\n")
+          print("VQ10_PNG_PASS: 16 native images")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vq10-lighting-native
+          path: |
+            ${{ runner.temp }}/vq10/*.log
+            ${{ runner.temp }}/vq10/*/*.log
+            ${{ runner.temp }}/vq10/*/*.png
+            ${{ runner.temp }}/vq10/manifest.sha256
+          if-no-files-found: warn
+          retention-days: 14
