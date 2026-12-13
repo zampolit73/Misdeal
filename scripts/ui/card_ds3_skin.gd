@@ -233,6 +233,16 @@ static func fit_table_copy(label: Label, preferred: int, minimum: int, max_lines
         compact.spacing_glyph = -1
         label.set_meta("offer_regular", font)
         label.add_theme_font_override("font", compact)
+        # Windows glyph metrics can still wrap the last word to a third line.
+        # Keep the minimum point size and adjust only this title's width.
+        for ratio in [0.95, 0.90, 0.85]:
+            if label.get_line_count() <= max_lines and label.get_visible_line_count() == label.get_line_count():
+                break
+            var narrow := FontVariation.new()
+            narrow.base_font = font
+            narrow.spacing_glyph = -1
+            narrow.transform = Transform2D.IDENTITY.scaled(Vector2(ratio, 1.0))
+            label.add_theme_font_override("font", narrow)
 
 static func update_table_type(button: Button, type_label: String) -> void:
     var mark := button.get_node_or_null("TarotTypeMark") as TextureRect

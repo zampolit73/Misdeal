@@ -18,7 +18,9 @@ jobs:
           $exe = "$env:RUNNER_TEMP/g/${name}_console.exe"
           & $exe --headless --import
           if ($LASTEXITCODE) { exit 1 }
-          & $exe --headless -s res://addons/gut/gut_cmdln.gd -gconfig= -gtest=res://tests/unit/test_card_inspection_visual_v1.gd,res://tests/unit/test_hud_visual_v2.gd,res://tests/unit/test_unified_card_system_v1.gd -gexit
+          & $exe --headless -s res://addons/gut/gut_cmdln.gd -gconfig= "-gtest=res://tests/unit/test_card_inspection_visual_v1.gd,res://tests/unit/test_hud_visual_v2.gd,res://tests/unit/test_unified_card_system_v1.gd" -gexit
+          if ($LASTEXITCODE) { exit 1 }
+          & $exe --headless -s scripts/dev/cards51_check.gd
           if ($LASTEXITCODE) { exit 1 }
           & $exe --headless -s scripts/dev/act2_southern_road_deck_smoke.gd
           if ($LASTEXITCODE) { exit 1 }
