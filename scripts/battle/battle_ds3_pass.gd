@@ -6,6 +6,7 @@ extends RefCounted
 # Gameplay, tactical data, unit positions, scene geometry and arena images
 # stay in the production Battle. The ornate fragments are already approved
 # D287 dossier art, never a baked picture of fake buttons or stats.
+const TYPOGRAPHY_QA := preload("res://scripts/ui/typography_a_qa.gd")
 const DS3 := preload("res://scripts/ui/misdeal_ds3.gd")
 const RIBBON_SKIN := preload("res://scripts/battle/planning/battle_plan_skin.gd")
 const HUD := preload("res://scripts/ui/hud_visual_v2.gd")
@@ -228,8 +229,13 @@ static func layout_tactics(scene: Control) -> void:
 static func _apply_typography(scene: Control) -> void:
 	# System serif is available on Windows (Georgia/Cambria) with cross-platform
 	# Cyrillic fallbacks. No external font bytes or baked language in the art.
-	var serif := SystemFont.new()
-	serif.font_names = PackedStringArray(["Georgia", "Cambria", "Noto Serif", "DejaVu Serif", "Times New Roman"])
+	var serif: Font
+	if TYPOGRAPHY_QA.enabled():
+		serif = TYPOGRAPHY_QA.face()
+	else:
+		var system := SystemFont.new()
+		system.font_names = PackedStringArray(["Georgia", "Cambria", "Noto Serif", "DejaVu Serif", "Times New Roman"])
+		serif = system
 	for name in ["Title", "DealLabel", "OrderLabel", "PartyLabel", "EnemyLabel"]:
 		(scene.get_node(name) as Label).add_theme_font_override("font", serif)
 	for name in ["AssaultOrderButton", "HuntOrderButton", "FormationOrderButton", "SacrificeOrderButton", "DefianceOrderButton", "FightButton", "ResultOverlay/ContinueButton"]:

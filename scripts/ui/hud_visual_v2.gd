@@ -2,6 +2,7 @@ extends RefCounted
 ## Approved localized HUD presentation for the existing Table and Battle.
 ## Original scenes still own every action, rule, run value and status message.
 
+const TYPOGRAPHY_QA := preload("res://scripts/ui/typography_a_qa.gd")
 const MENU := preload("res://scripts/ui/system_dialog.gd")
 const TYPE := preload("res://scripts/class_select/class_select_card_skin.gd")
 const GOLD := Color("e8cb95")
@@ -308,6 +309,8 @@ static func present_modifiers(scene: Control, full_text: String) -> void:
 
 
 static func _font(bold := false, italic := false) -> Font:
+	if TYPOGRAPHY_QA.enabled():
+		return TYPOGRAPHY_QA.face(bold, italic)
 	if bold:
 		if _bold == null:
 			_bold = TYPE.heading_font().duplicate() as SystemFont
