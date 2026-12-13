@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Table 3D V0.15b (2026-12-14)** Neck and hood deformation now in isolated preview. Remaining gates include facial detail in motion, cloth material, hand articulation, book contact, hall depth and performance on target hardware.
+
 **Table 3D V0.14b (2026-12-13)** QA only. Body rig implemented. Remaining art gate: integrate the neck and head, refine cloth and finger articulation, check contact in motion and measure frame times on target hardware. Keep campaign integration gated.
 
 **Table 3D V0.13a (2026-12-13)** Keep the dealer in QA until skinned hands, face, cloth and table contact hold up against 2D at both sizes. Require frame times on target hardware before campaign wiring.

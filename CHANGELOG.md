@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.15b (2026-12-14)** Added separate F6 dealer head study, connected shoulder fall, rest UV portrait, blended head rotation and paired native comparison. Existing campaign unchanged.
+
 **Table 3D V0.14b (2026-12-13)** Added isolated skinned upper-body preview, native paired frames, gesture samples and provenance for body and prior velvet shader. Main and campaign unchanged.
 
 **Table 3D V0.13a (2026-12-13)** Experimental branch only. Changed dealer silhouette, sleeve UVs, cuffs, hand placement and candle spacing. Head tracks focus and opposite arm reacts to a pick. Added isolated Blender GLB skin/animation check. 4f01ea6 joins the four finger roots to the palm. Run 49154872279 passed both resolutions and PackedScene smoke (16694045332). Hands now visible over books, fingers angular and shoulders too dark versus 2D. Keep QA only.

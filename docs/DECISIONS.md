@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Table 3D V0.15b (2026-12-14)** One eight-bone GLB for body and head previews. Keep the C artwork sampled in rest UV space and retain the former independent head for comparison. QA-only source checkout, no promotion to F5.
+
 **Table 3D V0.14b (2026-12-13)** Separate Blender study with GLTFDocument under tools/table_3d/.gdignore, source checkout only. Preserve standalone V0.13a and external PackedScene paths. No campaign or release asset decision.
 
 **Table 3D V0.13a (2026-12-13)** Retain wizard material C, original table and atmosphere off. Native A/B 49153278079 and 49153483731 showed little gain in the playing view. Atmospheric effects remain available in the preview scene. This is a reversible QA choice.

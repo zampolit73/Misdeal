@@ -1,4 +1,11 @@
-# Table 3D prototype — V0.14b skinned dealer preview
+# Table 3D prototype — V0.15b head and hood
+
+**Table 3D V0.15b (2026-12-14)** F6 scenes/qa/table_3d_head_preview.tscn. Keep V0.15b in QA. All six scene/size combinations passed, 36 PNGs including 18 pose samples. Broad cheek reflections reduced, thin cool edge still visible on the left. Integrated hood reads better but cloth and hall still fall short of 2D.
+
+- 410d30b / run 49158712975 / 16694883790: first skinned head. Blue lining highlights outline the cheeks, saturated facing and a uniform beard hem. 881a3a1 / run 49159365753 / 16695555585: unlit lining, softer oxblood trim and irregular beard silhouette. Compare V0.13a prototype, V0.14b body entry and head preview on the same revision. Prior 2D evidence: Windows table_two.png 16682913672. Do not present these as fresh main captures.
+- Blender 4.3.2 script tools/table_3d/dealer_body.py. One Skeleton3D, eight bones, ten skinned meshes. Visage combines face and beard with UVs sampling the existing art-C crop. No separate hair simulation. Cowl and Mantlet mix Head and Chest weights. GDScript yaw and nod; no facial bone animation. V0.14b hides the three new surfaces. Check provenance and SHA before any promotion.
+- Godot 4.7.2 checks both yaw directions and wrist motion at mount. Native capture pairs 1280x720 and 960x540 plus fixed pose samples at 1280. Poses do not establish full-speed playback quality. CI software rendering has no V-Sync. DEV inventory 895/895 with eight existing warnings and no errors. No release approval.
+- Next: inspect grazing light on shoulders, cloth texture and hand contact before working on the hall. Keep the existing 2D campaign and card system.
 
 **Table 3D V0.14b (2026-12-13)** Body preview (source checkout only). Keep V0.14b as a separate QA candidate. Both sizes passed, 12 scene frames plus nine gesture samples. Improved shoulder folds, no obvious wrist separation in the sampled sweep. Hands remain stiff and the face and hall still fall below 2D.
 

@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.15b (2026-12-14)** Blender head, beard, cowl and shoulder cape weighted to the seated rig. Keep V0.15b in QA. All six scene/size combinations passed, 36 PNGs including 18 pose samples. Broad cheek reflections reduced, thin cool edge still visible on the left. Integrated hood reads better but cloth and hall still fall short of 2D.
+
 **Table 3D V0.14b (2026-12-13)** Separate F6 scene scenes/qa/table_3d_body_preview.tscn. Seven-bone body, existing art-C head. Keep V0.14b as a separate QA candidate. Both sizes passed, 12 scene frames plus nine gesture samples. Improved shoulder folds, no obvious wrist separation in the sampled sweep. Hands remain stiff and the face and hall still fall below 2D.
 
 **Table 3D V0.13a (2026-12-13)** QA branch only. UV sleeves, articulated gaze and rejection gesture at dc9b221. Separate Blender rig study de801be passes in Godot 4.7.2. 4f01ea6 joins the four finger roots to the palm. Run 49154872279 passed both resolutions and PackedScene smoke (16694045332). Hands now visible over books, fingers angular and shoulders too dark versus 2D. Keep QA only.
