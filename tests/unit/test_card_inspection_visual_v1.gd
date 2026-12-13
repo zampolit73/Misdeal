@@ -165,3 +165,58 @@ func _key(reader: Control, code: Key) -> void:
 	event.keycode = code
 	event.pressed = true
 	reader._input(event)
+
+func _tap_table_key(code: Key) -> void:
+	for down in [true, false]:
+		var event := InputEventKey.new()
+		event.keycode = code
+		event.physical_keycode = code
+		event.pressed = down
+		get_viewport().push_input(event)
+		await get_tree().process_frame
+
+func test_keyboard_hold_right_and_spread() -> void:
+	await _verify_keyboard_hold(1)
+
+func test_keyboard_hold_left_and_spread() -> void:
+	await _verify_keyboard_hold(0)
+
+func _verify_keyboard_hold(index: int) -> void:
+	RunState.reset_run()
+	RunState.choose_protagonist("knight")
+	RunState.current_offer_ids.assign(["lost_purse", "whispering_well"])
+	var table := TABLE.instantiate()
+	add_child_autofree(table)
+	await get_tree().create_timer(1.5).timeout
+	var offers := RunState.current_offer_ids.duplicate()
+	var hold: Button = table.hold_b_button if index == 1 else table.hold_a_button
+	await _tap_table_key(KEY_RIGHT if index == 1 else KEY_LEFT)
+	assert_true(table.offer_buttons[index].has_focus())
+	await _tap_table_key(KEY_R)
+	assert_true(table.has_table_modal())
+	await get_tree().create_timer(0.4).timeout
+	await _tap_table_key(KEY_ESCAPE)
+	await get_tree().create_timer(0.5).timeout
+	assert_false(table.has_table_modal())
+	assert_true(table.offer_buttons[index].has_focus(), "Return to selected offer")
+	await _tap_table_key(KEY_UP)
+	assert_true(hold.has_focus(), "Hold above selected offer")
+	if not hold.has_focus():
+		return
+	await _tap_table_key(KEY_DOWN)
+	assert_true(table.offer_buttons[index].has_focus())
+	await _tap_table_key(KEY_UP)
+	await _tap_table_key(KEY_R)
+	assert_true(table.has_table_modal())
+	await get_tree().create_timer(0.4).timeout
+	await _tap_table_key(KEY_ESCAPE)
+	await get_tree().create_timer(0.5).timeout
+	assert_true(hold.has_focus(), "Return to Hold")
+	if not hold.has_focus():
+		return
+	await _tap_table_key(KEY_ENTER)
+	await get_tree().create_timer(1.2).timeout
+	assert_eq(RunState.held_card_id, offers[index])
+	assert_true(table.offer_buttons[1 - index].has_focus(), "Focus moves to the other offer")
+	assert_eq(RunState.current_offer_ids, offers)
+	assert_false(RunState.has_active_card())

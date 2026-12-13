@@ -1,4 +1,5 @@
 # Misdeal — next session
+**Cards 6.3** — [Hold and Fate keyboard return](qa/CARDS_62.md) complete. Next verify gamepad focus and single-offer navigation. Keep illustrations frozen.
 **Cards 6.2.1** — [Windows and Linux review complete](/docs/qa/CARDS_62.md). Long titles and descriptions fit on hosted Windows. Local F5 remains open. Keep artwork frozen.
 **Cards 6.2** — [Original artwork and printed offers](/docs/qa/CARDS_62.md) shipped together. Next check F5 at 1280×720 and 960×540 on Windows. Keep illustrations frozen.
 

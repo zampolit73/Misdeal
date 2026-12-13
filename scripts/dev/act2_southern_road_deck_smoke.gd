@@ -185,6 +185,12 @@ func _verify_table(host: Control) -> void:
 		await _tap(KEY_ESCAPE)
 		await create_timer(0.3).timeout
 		_check(second.has_focus() and not host._offer_modal_open() and host.route.deal() == offers, "Escape restores second offer without choosing")
+		await _tap(KEY_R)
+		_check(host.screen.has_node("JourneyJournal"), "keyboard opens Road spread")
+		await create_timer(0.4).timeout
+		await _tap(KEY_ESCAPE)
+		await create_timer(0.5).timeout
+		_check(second.has_focus() and not host._offer_modal_open() and host.route.deal() == offers, "Road spread restores right offer")
 		await _tap(KEY_LEFT)
 		_check(first.has_focus(), "left arrow returns to first offer")
 	var viewport := Rect2(0, 0, 1280, 720)

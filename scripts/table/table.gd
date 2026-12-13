@@ -303,6 +303,10 @@ func _toggle_fate_spread() -> void:
 	if fate_spread_overlay == null:
 		return
 
+	# Hiding the cards releases GUI focus immediately.
+	var return_to := get_viewport().gui_get_focus_owner()
+	if return_to == null:
+		return_to = fate_spread_button
 	# The inspection view owns the whole screen. Hide the live deal instead of
 	# letting offer cards/hold controls compete with the historical spread.
 	cards_root.visible = false
@@ -311,7 +315,7 @@ func _toggle_fate_spread() -> void:
 
 	fate_spread_overlay.z_index = 4095
 	fate_spread_overlay.tree_exited.connect(_on_fate_spread_closed)
-	mount_table_modal(fate_spread_overlay, fate_spread_button)
+	mount_table_modal(fate_spread_overlay, return_to)
 
 	if pending_fate_milestone > 0 and fate_spread_overlay.has_method("play_milestone"):
 		var milestone := pending_fate_milestone
@@ -526,6 +530,9 @@ func _refresh_hold_buttons(offers: Array[RunCardData]) -> void:
 		var hold_button: Button = hold_buttons[index]
 		hold_button.visible = show_hold and index < offers.size()
 		hold_button.disabled = not hold_button.visible
+		var offer := offer_buttons[index]
+		offer.focus_neighbor_top = offer.get_path_to(hold_button) if hold_button.visible else NodePath("")
+		hold_button.focus_neighbor_bottom = hold_button.get_path_to(offer)
 		hold_button.text = "УДЕРЖАТЬ"
 
 	if RunState.has_held_card():
@@ -550,6 +557,7 @@ func _on_hold_button_pressed(offer_index: int) -> void:
 	var card := offers[offer_index]
 	var card_button := offer_buttons[offer_index]
 	var hold_button := hold_a_button if offer_index == 0 else hold_b_button
+	var from_hold := hold_button.has_focus()
 
 	selection_locked = true
 	_disable_offer_buttons()
@@ -562,6 +570,8 @@ func _on_hold_button_pressed(offer_index: int) -> void:
 		_restore_card_pose_immediate(card_button)
 		_enable_offer_buttons()
 		_refresh_hold_buttons(offers)
+		if from_hold:
+			card_button.grab_focus()
 		return
 
 	if RunState.cards_resolved == 0:
@@ -578,6 +588,8 @@ func _on_hold_button_pressed(offer_index: int) -> void:
 	selection_locked = false
 	_enable_offer_buttons()
 	_refresh_hold_buttons(offers)
+	if from_hold:
+		offer_buttons[1 - offer_index].grab_focus()
 
 
 func _animate_card_hold_stamp(card_button: Button, hold_button: Button) -> void:
