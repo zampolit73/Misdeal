@@ -12,3 +12,8 @@ body.glb SHA-256 83f4c4a8b4d226f9f26bda8812071aee1da47a7003bc0ba7f7704da1c271363
 
 Run the command in dealer_body.py from the project root for a new candidate.
 Recheck geometry, material appearance and digest before replacing this revision.
+
+V0.13a comparison shader scripts/qa/dealer_velvet.gdshader was authored
+directly in Godot's spatial shader language for the same project in
+dc9b221. It uses only UV arithmetic and numeric color constants. No
+external source, textures, imported templates or dependencies.
