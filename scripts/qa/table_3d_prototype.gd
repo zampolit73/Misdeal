@@ -247,7 +247,13 @@ func _build_table() -> void:
 	for side: float in [-1.0, 1.0]:
 		_crescent(Vector3(side * 2.05, 1.09, 0.26), side)
 
-func _build_wizard() -> void:
+func _build_throne() -> void:
+	# QA only: exact independently reviewed GLB in a temporary runner directory.
+	var candidate := OS.get_environment("MISDEAL_TABLE3D_THRONE")
+	if not candidate.is_empty():
+		if _mount_review_throne(candidate):
+			return
+		push_error("TABLE_3D_THRONE_MOUNT_FAIL")
 	_box(self, Vector3(2.48, 3.5, 0.35), Vector3(0, 2.35, -3.87), wood)
 	_sphere(self, Vector3(0, 3.18, -3.63), Vector3(2.13, 2.1, 0.3), leather)
 	for side: float in [-1.0, 1.0]:
@@ -257,6 +263,9 @@ func _build_wizard() -> void:
 		var a := PI * i / 24.0
 		var b := PI * (i + 1) / 24.0
 		_beam(self, Vector3(cos(a) * 1.24, 3.35 + sin(a) * 1.04, -3.6), Vector3(cos(b) * 1.24, 3.35 + sin(b) * 1.04, -3.6), 0.105, gold)
+
+func _build_wizard() -> void:
+	_build_throne()
 	wizard = Node3D.new()
 	wizard.name = "Wizard"
 	add_child(wizard)
@@ -862,4 +871,40 @@ func _mount_authored_wizard() -> bool:
 			player.play(wizard_idle_animation)
 		else:
 			push_warning("Table 3D: explicit idle clip/player missing; imported model remains static")
+	return true
+
+func _mount_review_throne(path: String) -> bool:
+	const EXPECTED_SHA := "40f06baa125ed9a95b2295fc47bfbf50f55219d777cf5e9ee578919c10a61fca"
+	if FileAccess.get_sha256(path) != EXPECTED_SHA:
+		return false
+	var document := GLTFDocument.new()
+	var state := GLTFState.new()
+	if document.append_from_file(path, state) != OK:
+		return false
+	var model := document.generate_scene(state) as Node3D
+	if model == null:
+		return false
+	var mount := Node3D.new()
+	mount.name = "ReviewedThrone"
+	add_child(mount)
+	mount.add_child(model)
+	var meshes := model.find_children("*", "MeshInstance3D", true, false)
+	if model is MeshInstance3D:
+		meshes.append(model)
+	var bounds := AABB()
+	var first := true
+	for child in meshes:
+		var mesh := child as MeshInstance3D
+		var box := mesh.global_transform * mesh.get_aabb()
+		bounds = box if first else bounds.merge(box)
+		first = false
+	if first or bounds.size.y < 0.01:
+		mount.queue_free()
+		return false
+	# Keep uniform proportions. Center X/Z and rest the chair on the floor.
+	var factor := 4.52 / bounds.size.y
+	var base := Vector3(bounds.get_center().x, bounds.position.y, bounds.get_center().z)
+	mount.scale = Vector3.ONE * factor
+	mount.position = Vector3(0, 0, -3.87) - base * factor
+	print("TABLE_3D_THRONE_MOUNT_PASS ", factor)
 	return true
