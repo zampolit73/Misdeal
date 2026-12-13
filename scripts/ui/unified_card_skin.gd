@@ -31,6 +31,11 @@ static func face(_split: float = SPLIT, hidden: bool = false) -> Texture2D:
 	return UNKNOWN if hidden else FRAME
 
 static func serif(bold: bool = false) -> Font:
+	if not _fonts.has(bold) and OS.get_environment("MISDEAL_FONT_QA") == "liberation":
+		var path := "res://assets/fonts/typography_qa/LiberationSerif-Bold.ttf" if bold else "res://assets/fonts/typography_qa/LiberationSerif-Regular.ttf"
+		var bundled := load(path) as FontFile
+		assert(bundled != null, "Typography QA font missing")
+		_fonts[bold] = bundled
 	if not _fonts.has(bold):
 		var font := SystemFont.new()
 		font.font_names = PackedStringArray(["Georgia", "Liberation Serif", "DejaVu Serif", "Times New Roman"])

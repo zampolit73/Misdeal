@@ -5,7 +5,7 @@ const SIZE := Vector2i(422, 676)
 # Rectified material swatch and edge strips extracted from the approved B reference.
 const REFERENCE_MATERIAL := preload("res://assets/pixel/ui/tarot_b2/reference_material_b32.webp")
 static var _reference: Image
-static var _body_font: SystemFont
+static var _body_font: Font
 const ART_RECT := Rect2(10, 29, 191, 181)
 const INK := Color("#24180f")
 const BODY_INK := Color("#24180f")
@@ -19,10 +19,15 @@ static func _distance(p: Vector2, inset: float, radius: float) -> float:
 
 static func body_font() -> Font:
 	if _body_font == null:
-		_body_font = SystemFont.new()
-		_body_font.font_names = PackedStringArray(["Georgia", "Liberation Serif", "DejaVu Serif", "Times New Roman"])
-		_body_font.font_italic = true
-		_body_font.font_weight = 700 # Heavier printed italic retains strokes at 75% viewport scale.
+		if OS.get_environment("MISDEAL_FONT_QA") == "liberation":
+			_body_font = load("res://assets/fonts/typography_qa/LiberationSerif-BoldItalic.ttf") as FontFile
+			assert(_body_font != null, "Typography QA font missing")
+		else:
+			var system := SystemFont.new()
+			system.font_names = PackedStringArray(["Georgia", "Liberation Serif", "DejaVu Serif", "Times New Roman"])
+			system.font_italic = true
+			system.font_weight = 700
+			_body_font = system
 	return _body_font
 
 static func _reference_image() -> Image:
