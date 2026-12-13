@@ -8,8 +8,8 @@ const CARD_IDS: Array[String] = ["lost_purse", "rattling_bridge"]
 const CARD_TITLES: Array[String] = ["КОШЕЛЬ\nМЕРТВЕЦА", "ГРЕМУЧИЙ\nМОСТ"]
 const CARD_COPY: Array[String] = ["Монеты в кошеле.\nМёртвая рука\nсжимается.", "Костяной мост\nтрещит под ногами.\nНа другой стороне…"]
 const BACK_ART: Texture2D = preload("res://assets/pixel/table/card_back_runtime.svg")
-const CARD_WIDTH: float = 1.62
-const CARD_HEIGHT: float = 2.595
+const CARD_WIDTH: float = 1.47
+const CARD_HEIGHT: float = 2.355
 const CARD_ANGLE: float = -0.80
 const WIZARD_SCALE := Vector3(1.52, 1.32, 1.0)
 const LOGO: Texture2D = preload("res://assets/pixel/table/misdeal_logo.png")
@@ -40,8 +40,8 @@ var paper: Material
 var wax: Material
 
 func _ready() -> void:
-	stone = _surface(Color("32303b"), 0.0, 0.93, 0)
-	masonry = _surface(Color("322d35"), 0.0, 0.96, 5)
+	stone = _surface(Color("25242b"), 0.0, 0.93, 0)
+	masonry = _surface(Color("24232a"), 0.0, 0.96, 5)
 	gold = _surface(Color("af7941"), 0.58, 0.39, 1)
 	wood = _surface(Color("442019"), 0.0, 0.57, 2)
 	leather = _surface(Color("312020"), 0.0, 0.66, 3)
@@ -128,18 +128,18 @@ func _build_environment() -> void:
 	env.background_color = Color("100e19")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color("a4a5c6")
-	env.ambient_light_energy = 0.32
+	env.ambient_light_energy = 0.22
 	world.environment = env
 	add_child(world)
 	var fill := DirectionalLight3D.new()
 	fill.light_color = Color("a5b8ef")
-	fill.light_energy = 0.36
+	fill.light_energy = 0.23
 	fill.rotation_degrees = Vector3(-40, -155, 0)
 	add_child(fill)
 	var key := OmniLight3D.new()
-	key.position = Vector3(0, 4.7, 3.0)
+	key.position = Vector3(0, 3.4, 3.6)
 	key.light_color = Color("ffce9b")
-	key.light_energy = 1.22
+	key.light_energy = 1.00
 	key.omni_range = 10.0
 	key.shadow_enabled = true
 	add_child(key)
@@ -253,7 +253,7 @@ func _build_wizard() -> void:
 	add_child(wizard)
 	wizard.position = Vector3(0, 1.02, -2.91)
 	wizard.scale = WIZARD_SCALE
-	var skin := _surface(Color("664d42"), 0.0, 0.83, 3)
+	var skin := _surface(Color("4b362e"), 0.0, 0.83, 3)
 	var shadow := _mat(Color("140c12"))
 	var beard := _surface(Color("67615c"), 0.0, 0.88, 4)
 	var beard_high := _surface(Color("938980"), 0.0, 0.91, 4)
@@ -261,19 +261,19 @@ func _build_wizard() -> void:
 	# An actual open hood, not a sphere over a face. Its forward rim is
 	# narrower at the chin and pointed above the forehead.
 	_hood(wizard)
-	_sphere(wizard, Vector3(0, 2.02, 0.34), Vector3(0.73, 0.96, 0.39), shadow)
+	_sphere(wizard, Vector3(0, 1.97, 0.13), Vector3(0.76, 1.01, 0.35), shadow)
 	_sculpt_face(wizard, skin)
 	# The eyes remain mostly under the hood; a narrow, recessed upper face.
 	for side: float in [-1.0, 1.0]:
 		_sphere(wizard, Vector3(side * 0.123, 2.075, 0.625), Vector3(0.13, 0.037, 0.028), shadow)
 		_loft(wizard, [Vector3(side*0.025,1.825,0.725),Vector3(side*0.13,1.79,0.74),Vector3(side*0.25,1.73,0.68)], [Vector2(0.045,0.038),Vector2(0.044,0.039),Vector2(0.005,0.005)], beard_high, 0.13, 12)
 	# Layered tapering beard strands, with an irregular silhouette.
-	for i: int in range(41):
-		var x := float(i % 21 - 10) * 0.027
-		var layer := float(i / 21)
+	for i: int in range(81):
+		var x := float(i % 27 - 13) * 0.021
+		var layer := float(floori(float(i) / 27.0))
 		var length := 0.85 - absf(x) * 1.5 + sin(i * 2.4) * 0.105
 		var z := 0.66 + layer * 0.05 - absf(x) * 0.25
-		_loft(wizard, [Vector3(x, 1.77, z), Vector3(x * 1.08 + 0.018 * sin(i), 1.52, z + 0.10), Vector3(x * 0.78 + 0.032 * sin(i*1.7), 1.77 - length, z + 0.055)], [Vector2(0.035, 0.047), Vector2(0.029, 0.036), Vector2(0.002, 0.002)], beard_high if i % 5 == 0 else beard, 0.18, 8)
+		_loft(wizard, [Vector3(x, 1.77, z), Vector3(x * 1.08 + 0.018 * sin(i), 1.52, z + 0.10), Vector3(x * 0.78 + 0.032 * sin(i*1.7), 1.77 - length, z + 0.055)], [Vector2(0.024, 0.032), Vector2(0.018, 0.025), Vector2(0.001, 0.001)], beard_high if i % 7 == 0 else beard, 0.12, 10)
 	for side: float in [-1.0, 1.0]:
 		var sleeve := [Vector3(side * 0.8, 1.30, 0.0), Vector3(side * 1.26, 0.88, 0.36), Vector3(side * 1.62, 0.44, 0.90), Vector3(side * 1.76, 0.25, 1.38)]
 		_loft(wizard, sleeve, [Vector2(0.43, 0.45), Vector2(0.47, 0.39), Vector2(0.41, 0.34), Vector2(0.23, 0.19)], cloth, 0.12)
@@ -365,11 +365,11 @@ func _face_texture(index: int) -> Texture2D:
 	base.color = Color("725032")
 	base.size = Vector2(422, 676)
 	viewport.add_child(base)
-	_face_image(base, PRINTED.rank_face("СОБЫТИЕ"), Rect2(0, 0, 422, 676))
+	_face_image(base, PRINTED.rank_face("СОБЫТИЕ", false), Rect2(0, 0, 422, 676))
 	_face_image(base, ART.get_run_card_texture(CARD_IDS[index]), Rect2(20, 58, 382, 362), true)
 	_face_image(base, PRINTED.aperture(), Rect2(20, 58, 382, 362))
 	_face_label(base, "I     СОБЫТИЕ     ◇", Rect2(20, 10, 382, 44), 28, true)
-	_face_label(base, CARD_TITLES[index], Rect2(20, 411, 382, 81), 39, true)
+	_face_label(base, CARD_TITLES[index], Rect2(20, 417, 382, 78), 36, true)
 	_face_label(base, CARD_COPY[index], Rect2(25, 496, 372, 120), 30, true, true)
 	_face_image(base, PRINTED.seal(), Rect2(65, 621, 292, 42))
 	return viewport.get_texture()
@@ -400,7 +400,7 @@ func _build_cards() -> void:
 		var card := Node3D.new()
 		card.name = "Offer%d" % i
 		add_child(card)
-		card.position = Vector3(-0.94 + i * 1.88, 1.10 + CARD_HEIGHT * 0.5 * cos(CARD_ANGLE), 2.02)
+		card.position = Vector3(-0.91 + i * 1.82, 1.10 + CARD_HEIGHT * 0.5 * cos(CARD_ANGLE), 1.74)
 		card.rotation.x = CARD_ANGLE
 		cards.append(card)
 		card_origins.append(card.position)
@@ -420,7 +420,7 @@ func _build_camera() -> void:
 
 func _update_camera() -> void:
 	camera.position = Vector3(sin(orbit) * 7.85, 4.85, cos(orbit) * 7.85)
-	camera.look_at(Vector3(0, 2.55, -0.55))
+	camera.look_at(Vector3(0, 2.31, -0.55))
 
 func _build_overlay() -> void:
 	var canvas := CanvasLayer.new()
@@ -453,7 +453,7 @@ func _build_overlay() -> void:
 	var voice := _plaque(overlay, Rect2(322, 72, 636, 32))
 	var voice_label := _hud_label(voice, "ВОЛШЕБНИК   |   Выбери одну карту — другую сброшу.", 17, false, true)
 	voice_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var footer := _plaque(overlay, Rect2(329, 674, 622, 32))
+	var footer := _plaque(overlay, Rect2(329, 684, 622, 26))
 	status = _hud_label(footer, "", 16, false)
 	status.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_update_status()
@@ -509,7 +509,7 @@ func _pick_card(screen_pos: Vector2) -> int:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
-		orbit_goal = clampf(orbit_goal - event.relative.x * 0.003, -0.36, 0.36)
+		orbit_goal = clampf(orbit_goal - event.relative.x * 0.003, -0.22, 0.22)
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var hit := _pick_card(event.position)
 		if hit >= 0:
@@ -540,6 +540,9 @@ func _process(delta: float) -> void:
 		lights[i].light_energy = 1.3 + sin(clock * 7.0 + i * 2.3) * 0.15
 
 func _capture_preview(directory: String) -> void:
+	if not _check_offer_framing():
+		get_tree().quit(1)
+		return
 	# Native-only evidence. Capture the initial view and a visibly different angle.
 	await get_tree().create_timer(0.75).timeout
 	await RenderingServer.frame_post_draw
@@ -603,7 +606,7 @@ void fragment(){
 		vec2 cell=vec2(u/0.94+mod(row,2.0)*0.5,p.y/0.48);
 		vec2 edge=min(fract(cell),1.0-fract(cell));
 		float joint=smoothstep(0.015,0.050,min(edge.x,edge.y));
-		tone=mix(0.30,0.72+0.42*hash3(vec3(floor(cell),0.0))+0.18*broad,joint);
+		tone=mix(0.55,0.76+0.28*hash3(vec3(floor(cell),0.0))+0.16*broad,joint);
 	}
 	ALBEDO=base_color.rgb*tone;
 	ROUGHNESS=clamp(rough+(fine-0.5)*0.16,0.05,1.0);
@@ -651,15 +654,19 @@ func _hood(parent: Node3D) -> void:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var rings: Array[PackedVector3Array] = []
 	for i: int in range(5):
-		var t := float(i) / 4.0
 		var ring := PackedVector3Array()
+		var radius_x: float = [0.06, 0.43, 0.57, 0.49, 0.36][i]
+		var radius_y: float = [0.07, 0.59, 0.79, 0.68, 0.43][i]
+		var center_y: float = [2.10, 2.10, 2.06, 1.99, 1.84][i]
+		var depth: float = [-0.60, -0.35, -0.02, 0.40, 0.78][i]
 		for j: int in range(48):
 			var a := TAU * j / 48.0
-			var x := cos(a) * lerpf(0.06, 0.56, t)
-			var y := sin(a) * lerpf(0.07, 0.69, t)
-			if sin(a) > 0.0:
-				y += pow(sin(a), 8.0) * t * 0.16
-			ring.append(Vector3(x * (1.0 + 0.055 * sin(a*9.0+i)), 2.04 + y, lerpf(-0.57, 0.59, t) + 0.12 * sin(a) * t))
+			var x := cos(a) * radius_x
+			var y := sin(a) * radius_y
+			if sin(a) > 0.0 and i < 4:
+				y += pow(sin(a), 8.0) * 0.15
+			var lip := 0.18 * maxf(0.0, sin(a)) if i == 4 else 0.0
+			ring.append(Vector3(x * (1.0 + 0.045 * sin(a*9.0+i)), center_y + y, depth + lip))
 		rings.append(ring)
 	for i: int in range(4):
 		for j: int in range(48):
@@ -669,7 +676,7 @@ func _hood(parent: Node3D) -> void:
 	st.generate_normals()
 	_mesh(parent, st.commit(), Vector3.ZERO, cloth)
 	for j: int in range(48):
-		_beam(parent, rings[4][j], rings[4][(j+1)%48], 0.045, red)
+		_beam(parent, rings[4][j], rings[4][(j+1)%48], 0.018, red)
 
 func _drape() -> void:
 	var st := SurfaceTool.new()
@@ -784,3 +791,31 @@ func _wall_relief(side: float) -> void:
 		_box(self,Vector3(0.34,6.7,0.27),Vector3(side*x,3.65,-5.94),stone)
 		_box(self,Vector3(0.56,0.24,0.34),Vector3(side*x,0.55,-5.88),stone)
 		_box(self,Vector3(0.56,0.22,0.34),Vector3(side*x,6.74,-5.88),stone)
+
+# Check the complete projected physical card, not just its center. Keep the
+# playable card faces clear of the fixed HUD at both capture resolutions.
+func _check_offer_framing() -> bool:
+	var saved_orbit := orbit
+	var size_px := get_viewport().get_visible_rect().size
+	for angle: float in [-0.22, 0.0, 0.22]:
+		orbit = angle
+		_update_camera()
+		for i: int in range(cards.size()):
+			var card := cards[i]
+			var rest_pos := card.position
+			var rest_angle := card.rotation.x
+			for raised: bool in [false, true]:
+				card.position = card_origins[i] + Vector3(0, 0.34 if raised else 0.0, 0)
+				card.rotation.x = -0.65 if raised else CARD_ANGLE
+				for x: float in [-CARD_WIDTH*0.5, CARD_WIDTH*0.5]:
+					for y: float in [-CARD_HEIGHT*0.5, CARD_HEIGHT*0.5]:
+						var point := camera.unproject_position(card.to_global(Vector3(x, y, 0.019)))
+						if point.x < size_px.x * 0.015 or point.x > size_px.x * 0.985 or point.y < size_px.y * 0.15 or point.y > size_px.y * 0.94:
+							push_error("TABLE_3D_CARD_FRAMING_FAIL: %s %s %s %s" % [angle, i, raised, point])
+							return false
+			card.position = rest_pos
+			card.rotation.x = rest_angle
+	orbit = saved_orbit
+	_update_camera()
+	print("TABLE_3D_CARD_FRAMING_PASS")
+	return true
