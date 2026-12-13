@@ -77,15 +77,20 @@ static func rank_face(type_label: String, engraved_rule := true, decision := fal
 				# Pale vellum, dry ink and a narrow rubbed lip. Retain the
 				# actual cut alpha and leave the copy area free of dark blooms.
 				var rim := absf(edge)
+				# Grazing light on the raised cut and a reverse bevel at the ink groove.
+				var side := -signf(p.x) if absf(p.x) - SIZE.x * 0.5 > absf(p.y) - SIZE.y * 0.5 else -signf(p.y)
+				var ridge := 1.0 - smoothstep(0.5, 6.0, absf(rim - 4.5))
+				var groove := 1.0 - smoothstep(0.3, 2.3, absf(rim - 12.0))
 				var margin := 1.0 - smoothstep(3.0, 42.0 + cloud * 24.0, rim)
 				var tooth := fibers.get_noise_2d(x * 1.4, y * 5.1)
 				var value := cloud * 0.042 + fiber * 0.020 + tooth * 0.046
-				var vellum := Color("#dfbf8c").lerp(Color("#885020"), margin * (0.46 + fleck * 0.36))
+				value += side * (ridge * 0.13 - groove * 0.085)
+				var vellum := Color("#dbb786").lerp(Color("#885020"), margin * (0.46 + fleck * 0.36))
 				vellum = vellum.lerp(Color("#774421"), smoothstep(0.31, 0.63, fleck + cloud * 0.35) * (0.055 + margin * 0.34))
 				var rule := 1.0 - smoothstep(0.42, 1.35, absf(rim - 10.0 + fiber * 0.55))
 				var lip := 1.0 - smoothstep(0.6, 2.3, absf(rim - 4.0 + cloud))
 				vellum = vellum.lerp(Color("#432614"), rule * (0.78 + fiber * 0.21))
-				vellum = vellum.lerp(Color("#ffe0a0"), lip * (0.6 + fleck * 0.3))
+				vellum = vellum.lerp(Color("#ffe0a0"), lip * (0.42 + fleck * 0.3))
 				vellum = vellum.lerp(Color("#452316"), (1.0 - smoothstep(0.0, 2.5, rim)) * 0.9)
 				image.set_pixel(x, y, Color(vellum.r + value, vellum.g + value, vellum.b + value * 0.88, source.a))
 				continue
