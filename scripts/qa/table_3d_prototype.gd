@@ -41,6 +41,9 @@ var camera: Camera3D
 const DEALER_BODY := preload("res://scripts/qa/dealer_body.gd")
 @export var preview_body := false
 @export var preview_head := false
+@export var preview_fabric := false
+var book_surfaces: Array[Array] = []
+var costume_surfaces := 0
 var gaze_yaw := 0.0
 var body_study: DEALER_BODY
 var head_joint: Node3D
@@ -103,6 +106,13 @@ func _ready() -> void:
 	_build_wizard()
 	_prepare_review_book()
 	_build_props()
+	if preview_fabric and body_study != null:
+		costume_surfaces = preload("res://scripts/qa/dealer_fabric.gd").apply(body_study.rig, self)
+		_update_contact()
+		if costume_surfaces == 10 and book_surfaces.size() == 2:
+			print("TABLE_3D_FABRIC_PASS ", costume_surfaces)
+		else:
+			push_error("TABLE_3D_FABRIC_FAIL")
 	_build_cards()
 	_build_camera()
 	_build_overlay()
@@ -444,6 +454,8 @@ func _animate_dealer(delta: float) -> void:
 		body_study.aim(gaze_yaw, pitch)
 	if body_study != null:
 		body_study.pose(clock, selected, beat)
+		if preview_fabric:
+			_update_contact()
 		return
 	for i: int in range(arm_joints.size()):
 		var sweep := beat if selected >= 0 and i != selected else 0.0
@@ -470,6 +482,31 @@ func _book(pos: Vector3, angle: float) -> void:
 	for i: int in range(8):
 		_box(book, Vector3(0.82, 0.005, 0.009), Vector3(0, 0.045 + i * 0.023, 0.573), wood)
 	_box(book, Vector3(0.12, 0.025, 1.18), Vector3(0.13, 0.31, 0.04), leather)
+
+	if preview_fabric:
+		# Duplicate each cover material once per book. No uniforms on the
+		# original red/gold materials are modified by a moving hand.
+		var copies := {}
+		for child in book.get_children():
+			var mesh := child as MeshInstance3D
+			if mesh == null or not mesh.material_override is ShaderMaterial:
+				continue
+			var src := mesh.material_override
+			if not copies.has(src):
+				copies[src] = src.duplicate()
+			mesh.material_override = copies[src]
+		book_surfaces.append(copies.values())
+
+func _update_contact() -> void:
+	for i: int in range(book_surfaces.size()):
+		var rig := body_study.rig
+		var joint := rig.get_bone_global_pose(body_study.wrists[i])
+		# Near the middle of the fingers, offset from the wrist in bind space.
+		var center := rig.to_global(joint * Vector3(0, -0.105, 0.365))
+		var weight := 1.0 - smoothstep(1.46, 1.70, center.y)
+		var contact := Vector3(center.x, center.z, weight)
+		for mat: ShaderMaterial in book_surfaces[i]:
+			mat.set_shader_parameter("palm", contact)
 
 func _candle(pos: Vector3, height: float, with_light: bool) -> void:
 	_cylinder(self, 0.19, 0.26, 0.09, pos + Vector3.UP * 0.045, gold)
@@ -872,6 +909,7 @@ uniform vec4 base_color : source_color = vec4(0.3,0.2,0.15,1.0);
 uniform float metal = 0.0;
 uniform float rough = 0.8;
 uniform int kind = 0;
+uniform vec3 palm = vec3(0.0);
 varying vec3 surface_pos;
 varying vec3 surface_normal;
 float hash3(vec3 p) { return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }
@@ -902,6 +940,13 @@ void fragment(){
 		vec2 edge=min(fract(cell),1.0-fract(cell));
 		float joint=smoothstep(0.015,0.050,min(edge.x,edge.y));
 		tone=mix(0.55,0.76+0.28*hash3(vec3(floor(cell),0.0))+0.16*broad,joint);
+	}
+	AO=1.0;
+	if(palm.z>0.0){
+		vec2 delta=(p.xz-palm.xy)/vec2(0.48,0.49);
+		float shade=(1.0-smoothstep(0.18,1.0,dot(delta,delta)))*palm.z;
+		tone*=1.0-0.70*shade;
+		AO=1.0-0.68*shade;
 	}
 	ALBEDO=base_color.rgb*tone;
 	ROUGHNESS=clamp(rough+(fine-0.5)*0.16,0.05,1.0);
