@@ -98,6 +98,17 @@ func _run() -> void:
 			if "ranger" in party:
 				var action: String = ROAD.scene_actions(id,party)[0]
 				_check(stage.configure_scene(id,party,action,false) and not is_instance_valid(stage.jack),"no invented Jack")
+	for crossing in ["careful","rush_success","rush_failure","scavenge"]:
+		_check(stage.configure_scene("rattling_bridge",["knight"],crossing),"bridge fixture")
+		_check(stage.planks.size()==(0 if crossing=="scavenge" else 7),"crossing-only geometry")
+		stage.seek(3.35)
+		var loaded: Vector2 = stage.party_feet.knight
+		_check(loaded==stage.shadows.knight.position and loaded==stage.current_frame.knight.foot,"contact shadow follows planks")
+		if crossing=="rush_failure":
+			_check(stage.planks[3].polygon[4].y-stage.planks[3].uv[4].y>6.0,"slip loads the loose board")
+		stage.seek(5.1)
+		stage.seek(3.35)
+		_check(loaded==stage.party_feet.knight,"deterministic deck replay")
 	_check(not stage.configure_scene("rattling_bridge",["knight"],"recruit"),"no rescue without actual Ranger")
 	_check(not stage.configure_scene("rattling_bridge",["knight","ranger"],"abandon"),"no lost Ranger in party")
 	_check(not stage.configure_scene("whispering_well",["knight"],"rescue_gold"),"no rescue without actual mage")

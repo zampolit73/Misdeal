@@ -42,6 +42,7 @@ var insert: Node2D
 var insert_base: Sprite2D
 var insert_result: Sprite2D
 var insert_grip: Sprite2D
+var grip_shadow: Sprite2D
 var ripple: Node2D
 var rear_frames: Dictionary
 var walk_heights: Dictionary = {}
@@ -124,6 +125,7 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	add_child(world)
 	insert = null
 	insert_grip = null
+	grip_shadow = null
 	state_layer = null
 	waiting_layer = null
 	sink_layer = null
@@ -153,6 +155,7 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 		material.shader = LIGHT
 		material.set_shader_parameter("scene_kind",2 if id=="rattling_bridge" else 1)
 		plate.material = material
+	_build_span()
 	shadow_texture = _make_shadow()
 	if not _load_scene_layers(): return false
 	var rear := REAR.new()
@@ -283,7 +286,9 @@ func _load_scene_layers() -> bool:
 				# coin/purse. The clean final then lies behind the live glove.
 				var grip_tex := _load_texture(PURSE+"animation/"+("safe_grip.png" if action=="safe" else "purse_lift_grip.png"))
 				if grip_tex==null: return false
-				insert_grip = _sprite(grip_tex,insert,2,Vector2.ZERO,false)
+				grip_shadow = _sprite(grip_tex,insert,2,Vector2.ZERO,false)
+				grip_shadow.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+				insert_grip = _sprite(grip_tex,insert,3,Vector2.ZERO,false)
 				insert_grip.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 				insert_grip.scale = Vector2(1280.0/1672.0,720.0/941.0)
 	return true
@@ -374,7 +379,106 @@ func _road_foot(time: float, role: String) -> Vector2:
 		return _polyline(points.slice(4),smoothstep(DEPARTURE,DURATION,time))
 	return _polyline(points.slice(3),smoothstep(DEPARTURE,DURATION,time))
 
+# Plank corners traced on the approved 1280x720 plate, near edge last.
+# UVs stay fixed. The two ends bear the weight; the middle bows independently.
+const BOARDS := [
+	[416,466,1000,508,491,536], [360,488,979,536,512,565],
+	[302,508,944,562,535,592], [256,530,913,590,558,620],
+	[210,554,878,617,585,651], [172,582,832,647,615,683],
+	[145,613,787,678,648,716]
+]
+var planks: Array[Polygon2D] = []
+var seams: Array[Polygon2D] = []
+
+func _build_span() -> void:
+	planks.clear()
+	seams.clear()
+	if scene_id != "rattling_bridge" or action not in ["rush_failure","rush_success","careful"]:
+		return
+	for b in BOARDS:
+		var points := PackedVector2Array()
+		for i in range(9):
+			var u := i / 8.0
+			points.append(Vector2(lerpf(b[0], b[2], u), lerpf(b[1], b[3], u)))
+		for i in range(8,-1,-1):
+			var u := i / 8.0
+			points.append(Vector2(lerpf(b[0], b[2], u), lerpf(b[4], b[5], u)))
+		var gap := Polygon2D.new()
+		gap.color = Color(0.045,0.028,0.032,0.78)
+		gap.polygon = points
+		world.add_child(gap)
+		seams.append(gap)
+		var board := Polygon2D.new()
+		board.texture = plate.texture
+		board.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		board.uv = points
+		board.polygon = points
+		board.z_index = 1
+		world.add_child(board)
+		planks.append(board)
+
+func _load_span(t: float) -> void:
+	if planks.is_empty(): return
+	var loads := PackedFloat32Array()
+	loads.resize(planks.size())
+	var slow := action == "careful"
+	var impact := 0.0
+	if action == "rush_failure":
+		var dt := maxf(0.0, t - HANDOFF + 0.015)
+		impact = sin(dt * 12.0) * exp(-dt * 3.8)
+	var tension := 0.0
+	for role in order:
+		var foot: Vector2 = party_feet[role]
+		var velocity := _road_foot(t, role).distance_to(_road_foot(maxf(t-0.08,0.0),role))
+		var phase := float(current_frame[role].phase)
+		var beat := (0.5 + 0.5 * cos(phase * TAU / 3.0)) * smoothstep(0.0,9.0,velocity)
+		var weight := (0.65 + beat * (1.6 if slow else 4.2)) * smoothstep(420.0,570.0,foot.y)
+		tension += weight
+		for i in planks.size():
+			var b: Array = BOARDS[i]
+			var u := clampf(inverse_lerp(b[0],b[2],foot.x),0.0,1.0)
+			var center := lerpf(b[1]+b[4],b[3]+b[5],u)*0.5
+			loads[i] += weight * (1.0 - smoothstep(2.0,34.0,absf(foot.y-center)))
+	loads[3] += impact * 15.0
+	loads[2] += impact * 4.0
+	for i in planks.size():
+		var points := planks[i].uv
+		var drop := clampf(loads[i],-4.0,11.0)
+		for j in 9:
+			var bend := drop * sin(PI*j/8.0)
+			points[j].y += bend
+			points[17-j].y += bend
+		planks[i].polygon = points
+		seams[i].visible = absf(drop)>0.03
+		planks[i].visible = seams[i].visible
+	# Keep feet and their contact shadows together without changing route data.
+	for role in order:
+		var foot: Vector2 = party_feet[role]
+		var offset := 0.0
+		for i in planks.size():
+			var b: Array = BOARDS[i]
+			var u := clampf(inverse_lerp(b[0],b[2],foot.x),0.0,1.0)
+			var center := lerpf(b[1]+b[4],b[3]+b[5],u)*0.5
+			offset += clampf(loads[i],-4.0,11.0) * sin(PI*u) * (1.0-smoothstep(4.0,26.0,absf(foot.y-center)))
+		actors[role].position.y += offset
+		shadows[role].position.y += offset
+		party_feet[role] = foot + Vector2(0.0, offset)
+		current_frame[role].foot = party_feet[role]
+	(plate.material as ShaderMaterial).set_shader_parameter("chain_load", tension*0.48 + impact*18.0)
+
+func _bridge_failure_camera(t: float) -> Transform2D:
+	# Presentation only: emphasize the existing authored slip, without
+	# moving the deck, actors, collision geometry or the resolution clock.
+	var envelope := smoothstep(HANDOFF - 0.75, HANDOFF - 0.12, t) * (1.0 - smoothstep(HANDOFF + 0.65, 5.5, t))
+	var base_envelope := smoothstep(0.7, ARRIVAL, t) * (1.0 - smoothstep(DEPARTURE, 6.4, t))
+	var zoom := 1.012 + base_envelope * 0.09 + envelope * 0.045
+	var focus := Vector2(640.0, 360.0).lerp(_p(profile.focus), clampf(0.7 * base_envelope + 0.15 * envelope, 0.0, 1.0))
+	return Transform2D(0.0, Vector2.ONE * zoom, 0.0, Vector2(clampf(640.0 - focus.x * zoom, 1280.0 - 1280.0 * zoom, 0.0), clampf(360.0 - focus.y * zoom, 720.0 - 720.0 * zoom, 0.0)))
+
+
 func _road_camera(t: float) -> Transform2D:
+	if scene_id == "rattling_bridge" and action == "rush_failure":
+		return _bridge_failure_camera(t)
 	if scene_id=="lost_purse" and t>=INSERT_OUT:
 		var z := lerpf(1.50,1.47,smoothstep(INSERT_OUT,DURATION,t))
 		return Transform2D(0,Vector2.ONE*z,0,Vector2(1280*(1-z),-210*(z-1)))
@@ -392,7 +496,9 @@ func _place_hero(role: String,t: float) -> void:
 	var velocity := _road_foot(minf(DURATION,t+0.06),role)-_road_foot(maxf(0,t-0.06),role)
 	var moving := velocity.length()>0.7
 	var local_pose := well_recovery_preview and role==joining and t<WELL_MAGE_WALK
-	var is_rear := scene_id!="lost_purse" and moving and not (role==joining and scene_id=="whispering_well" and t<(WELL_MAGE_WALK if well_recovery_preview else MAGE_LAND))
+	var slipping := scene_id=="rattling_bridge" and action=="rush_failure" and role==order[0] and t>=ARRIVAL and t<DEPARTURE
+	# A planted foot reverses velocity at the slip apex. Never switch facing there.
+	var is_rear := not slipping and scene_id!="lost_purse" and moving and not (role==joining and scene_id=="whispering_well" and t<(WELL_MAGE_WALK if well_recovery_preview else MAGE_LAND))
 	# The recruited mage faces the actual route when clearing the rim;
 	# the side pose is used only during the initial standing transition.
 	var set: SpriteFrames = rear_frames[role] if is_rear else side_frames[role]
@@ -413,8 +519,11 @@ func _place_hero(role: String,t: float) -> void:
 	actor.scale = Vector2.ONE*factor
 	actor.flip_h = not moving and not is_rear and scene_id=="whispering_well" and role!=joining
 	actor.rotation = 0.0
-	if scene_id=="rattling_bridge" and action=="rush_failure" and role==order[0] and t>HANDOFF-0.16 and t<HANDOFF+0.48:
-		actor.rotation = -sin(PI*smoothstep(HANDOFF-0.16,HANDOFF+0.48,t))*0.05
+	if slipping:
+		var lean := sin(PI*smoothstep(HANDOFF-0.16,HANDOFF+0.48,t))
+		actor.rotation = -lean*0.145
+		# Counter the origin shift so the lean pivots near the boots.
+		actor.position.x += (foot.y-actor.position.y)*sin(actor.rotation)
 	actor.z_index = 30+int(foot.y)
 	actor.modulate = Color(0.88,0.91,1.0) if scene_id=="whispering_well" else (Color(1.0,0.79,0.65) if scene_id=="lost_purse" else Color(0.90,0.91,0.95))
 	actor.visible = present
@@ -508,6 +617,7 @@ func seek(time: float) -> void:
 	if is_instance_valid(ripple): ripple.queue_redraw()
 	visible_roles.clear()
 	for role in order: _place_hero(role,t)
+	_load_span(t)
 	if is_instance_valid(jack):
 		var rf: Dictionary = current_frame.ranger
 		var foot: Vector2 = rf.foot
@@ -532,11 +642,31 @@ func seek(time: float) -> void:
 	if is_instance_valid(insert):
 		insert.visible = shot=="detail"
 		world.visible = not insert.visible
-		var zoom := lerpf(1.025,1.075,smoothstep(INSERT_IN,INSERT_OUT,t))
+		# A tighter coin insert, a short recoil for the closing fist, and a still refusal.
+		var peak := 1.16 if action=="safe" else 1.095
+		var zoom := lerpf(1.025,peak,smoothstep(INSERT_IN,HANDOFF+0.14,t))
+		if action=="untouched": zoom = 1.025
+		if action=="greedy": zoom -= 0.06*smoothstep(HANDOFF+0.08,HANDOFF+0.4,t)
 		insert.transform = Transform2D(0,Vector2.ONE*zoom,0,Vector2(-100*(zoom-1),-450*(zoom-1)))
 		insert_result.modulate.a = (1.0 if t>=HANDOFF else 0.0) if is_instance_valid(insert_grip) else smoothstep(HANDOFF,HANDOFF+0.16,t)
 		if is_instance_valid(insert_grip):
-			var u := smoothstep(HANDOFF+0.12,INSERT_OUT-0.06,t)
-			var start := Vector2(330,490) if action=="safe" else Vector2(160,490)
-			insert_grip.position = (start+Vector2(420*u,560*u*u))*insert_grip.scale
+			# Both original cels already contain loot. Only the approaching cast
+			# shadow is visible before the atomic change of the painted outcome.
+			var coins := action=="safe"
+			var reach := smoothstep(HANDOFF-0.40,HANDOFF,t)
+			var lift := smoothstep(HANDOFF,HANDOFF+(0.20 if coins else 0.31),t)
+			var pull := smoothstep(HANDOFF+(0.10 if coins else 0.19),INSERT_OUT-0.06,t)
+			var contact := Vector2(330,490) if coins else Vector2(160,490)
+			var rise := Vector2(28,-38) if coins else Vector2(6,-64)
+			var away := Vector2(480,600) if coins else Vector2(340,620)
+			insert_grip.position = (contact+rise*lift+Vector2(away.x*pull,away.y*pull*pull))*insert_grip.scale
+			# Keep the cropped cuff below frame as the wrist lifts about the knot.
+			var pivot := Vector2(200,130)*insert_grip.scale
+			insert_grip.rotation = 0.0 if coins else 0.21+0.18*lift
+			insert_grip.position += pivot-pivot.rotated(insert_grip.rotation)
+			grip_shadow.rotation = insert_grip.rotation
+			grip_shadow.scale = insert_grip.scale
+			grip_shadow.position = insert_grip.position + Vector2(160,250)*(1.0-reach) + Vector2(-12,12)*lift
+			grip_shadow.modulate = Color(0.06,0.025,0.015,0.47*reach*(1.0-lift))
+			grip_shadow.visible = shot=="detail" and reach>0.0 and lift<1.0
 			insert_grip.visible = shot=="detail" and t>=HANDOFF and t<INSERT_OUT-0.06
