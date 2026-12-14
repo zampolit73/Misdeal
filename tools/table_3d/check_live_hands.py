@@ -21,6 +21,24 @@ vertices = 0
 for obj in parts:
     if obj.find_armature() != rig or not obj.data.uv_layers:
         raise RuntimeError(("Missing skin or UVs", obj.name))
+    if obj.name in ("Cowl", "SleeveL", "SleeveR", "Mantlet", "Mantle"):
+        mats={m.name:m for m in obj.data.materials}
+        trim=mats["Oxblood" if obj.name in ("Cowl","Mantlet") else "Madder"]
+        art=next(n.image for n in trim.node_tree.nodes if n.type=="TEX_IMAGE")
+        if tuple(art.size)!=(1024,512):
+            raise RuntimeError(("Missing trim repeat",obj.name))
+        if obj.name=="Mantlet":
+            for name in ("GarnetClasp","PatinatedBrassClasp","BlackSilver"):
+                if name not in mats:
+                    raise RuntimeError(("Missing clasp",name))
+            # All rigid fasteners must follow the chest, including both chains.
+            group=obj.vertex_groups["Chest"]
+            for poly in obj.data.polygons:
+                mat=obj.data.materials[poly.material_index]
+                if mat.name in ("GarnetClasp","PatinatedBrassClasp","BlackSilver"):
+                    if any(group.weight(i)<.999 for i in poly.vertices):
+                        raise RuntimeError("Detached collar hardware")
+        print("GARMENT_PASS",obj.name)
     if obj.name == "Visage":
         if len(obj.data.uv_layers) != 2:
             raise RuntimeError("Expected separate complexion and rest-space UVs")

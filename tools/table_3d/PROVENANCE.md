@@ -8,7 +8,7 @@ The GLB is a QA-only study under .gdignore, loaded from source by the preview
 scene. No release approval or third-party license grant implied. Review
 rights and complete distribution inventory before any runtime promotion.
 
-body.glb SHA-256 46a250eba35d74f4b65543cfb8ceb0ff4b83c3725a430188c0faa222c669240b
+body.glb SHA-256 7b98928abca7005f895c5d42ae70a0505bba86dfe6adfac470b498cdb04a5f22
 
 Run the command in dealer_body.py from the project root for a new candidate.
 Recheck geometry, material appearance and digest before replacing this revision.
@@ -49,3 +49,11 @@ Two original OpenAI ImageGen outputs generated in this work session for Misdeal 
 Project inputs generated directly for this commission. No third-party credits introduced. The clothing shader also retains the existing D416 sample on the sleeves. The face now uses a dedicated UV map and rest-space shading coordinates. Blender's extra fine fibers stay outside the runtime GLB. Compare and approve the actual game separately.
 
 The registry verifies project origin and file integrity for the QA study. Keep authoring inputs under .gdignore. This is not distribution clearance or an assertion of exclusive rights. Retain the generation history, review the applicable OpenAI output terms, reference record and player package before release.
+
+## V0.30 — 2026-12-15
+
+The owner requested a closer level of detail across the costume. The revised seated rig has 137,468 triangles, ten skinned meshes and 25 bones. New relief, sleeve gathers, tailored seams, metal fasteners, links, nail and knuckle adjustments, and the embroidered repeat are original project work by Codex in Blender 4.3.2. No new third-party media, scans, models, packages or generated image inputs. The two original V0.29 source maps above remain unchanged.
+
+dealer_body.py runs dealer_regalia.py in the same Blender process. The latter constructs the repeating 1024 × 512 Thorn embroidery material from cubic strokes, reflected thread patterns, rails and deterministic wear using Blender's bundled NumPy. It creates fitted welt meshes, two garnet clasps and two strings of 35 and 39 individually modeled links. No material needs an external disk path at runtime. The embedded embroidery JPEG in this GLB has SHA-256 194a86dc08b12ad0605644bf90cc2fc913d9ccc9ba0c34c4fda1eb3c2d00ec4a.
+
+The new shader reads the trim and brocade from the GLB and still samples the existing sleeve reference from D416. Image provenance, QA scope and release limitations from V0.29 still apply. The packed Blender studio uses its own lights and extra fibers.

@@ -125,7 +125,7 @@ void fragment(){
 }
 """
 	for mesh: MeshInstance3D in meshes:
-		if String(mesh.name).begins_with("Signets"):
+		if String(mesh.name).begins_with("Signets") or mesh.name == &"Mantlet":
 			for j: int in range(mesh.mesh.get_surface_count()):
 				var finish := mesh.mesh.surface_get_material(j) as StandardMaterial3D
 				if finish == null:
@@ -136,9 +136,18 @@ void fragment(){
 					finish.roughness = 0.48
 					finish.albedo_color = Color("694639")
 				elif finish.resource_name.begins_with("Garnet"):
-					finish.roughness = 0.21
+					finish.roughness = 0.23
+					finish.emission_enabled = true
+					finish.emission = Color("45070b")
 		if String(mesh.name).begins_with("Hand"):
 			mesh.material_override = skin
+		if mesh.name in [&"Cowl", &"SleeveL", &"SleeveR", &"Mantlet"]:
+			for i: int in range(mesh.mesh.get_surface_count()):
+				var seam := mesh.mesh.surface_get_material(i) as StandardMaterial3D
+				if seam != null and seam.resource_name in ["OldGold","Burnished"]:
+					seam.albedo_color = Color("591814")
+					seam.metallic = 0.36
+					seam.roughness = 0.53
 		if mesh.skin == null:
 			return false
 		if mesh.name in [&"Visage", &"Mantlet", &"Cowl"]:
@@ -177,18 +186,20 @@ void fragment(){
 	// At gameplay distance a single pixel covers several whiskers. Blend
 	// their normals towards the larger jaw to avoid sparkling under the key.
 	vec3 mass=normalize(vec3(x*2.70,-0.20,1.0));
-	NORMAL=normalize(mix(NORMAL,mass,0.53*locks));
+	NORMAL=normalize(mix(NORMAL,mass,0.46*locks));
 	float planes = max(0.0,dot(normalize(vec3(-0.75,0.57,0.39)),NORMAL));
 	float nose = exp(-pow(abs(x)*26.0,2.0)-pow(abs(y-1.983)*11.0,2.0));
 	float cheek = exp(-pow(abs(abs(x)-0.17)*10.0,2.0)-pow(abs(y-1.95)*15.0,2.0));
 	// UV follows the painted skin and individual locks. UV2 is the rest
 	// position used to cast a stable hood shadow across the animated face.
-	vec3 sample_rgb=texture(sculpt,UV,0.28+0.41*locks).rgb;
+	vec3 sample_rgb=texture(sculpt,UV,0.04+0.24*locks).rgb;
 	float hood=1.0-0.79*smoothstep(2.035,2.164,y+abs(x)*0.13);
 	vec3 skin=sample_rgb*(ao*(0.47+0.55*planes)+0.18*nose);
 	skin*=mix(vec3(1.0),vec3(1.10,0.90,0.83),cheek);
 	float fiber=(0.51+0.42*planes)*(0.50+0.50*rim);
-	vec3 hair=sample_rgb*vec3(0.93,0.99,1.045)*fiber;
+	vec3 hair=sample_rgb*vec3(0.96,1.0,1.06)*fiber;
+	float comb=sin((x+0.012*sin(20.0*y+25.0*x))*186.0);
+	hair*=1.0+0.125*comb*(1.0-smoothstep(1.57,1.81,y));
 	vec3 relief=mix(pigment.rgb*ao,mix(skin,hair,locks),painted);
 	ALBEDO=mix(relief,pigment.rgb,shine)*max(hood,shine*0.70);
 	float crease_light=max(0.0,dot(NORMAL,normalize(vec3(-0.89,0.19,0.39))));

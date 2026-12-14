@@ -3,7 +3,7 @@ blender -b --factory-startup -t 2 --python-exit-code 1 -P tools/table_3d/dealer_
 Coordinates below are the table prototype's local axes, before WIZARD_SCALE.
 """
 import sys
-from math import sin, cos, tau
+from math import sin, cos, tau, exp
 import bpy
 from mathutils import Vector
 
@@ -119,7 +119,7 @@ def garment(name,points,count,weights,style):
 
 n=64
 pts=[]
-rows=[(-.12,1.08,.52),(.36,1.41,.54),(.71,1.22,.53),(.96,1.08,.51),
+rows=[(-.88,1.17,.86),(-.37,1.26,.77),(-.11,1.38,.68),(.36,1.41,.54),(.71,1.22,.53),(.96,1.08,.51),
       (1.23,.98,.49),(1.42,.93,.43),(1.51,.77,.38),(1.63,.48,.30)]
 for i,(y,w,d) in enumerate(rows):
     for j in range(n):
@@ -191,7 +191,7 @@ def make_hand(side,s):
     smooth.iterations=4
     bpy.ops.object.modifier_apply(modifier=smooth.name)
     dec=hand.modifiers.new('Reduce','DECIMATE')
-    dec.ratio=.135
+    dec.ratio=.154
     bpy.ops.object.modifier_apply(modifier=dec.name)
     hand.data.materials.append(skin)
     # Bind-space coordinates for warm knuckles and flexion creases.
@@ -203,6 +203,22 @@ def make_hand(side,s):
     for loop in hand.data.loops:
         point=hand.data.vertices[loop.vertex_index].co
         uv.data[loop.index].uv=(abs(point.x)-1.33,1.0-(-point.y-1.30))
+    # Recess short curved creases at the two joints on the dorsal surface.
+    # Taper them around the sides of the phalanx, outside the nail beds.
+    for v in hand.data.vertices:
+        x,h,z=abs(v.co.x),v.co.z,-v.co.y
+        if x<1.505 or z<1.78:continue
+        pitch=.091+.025*min(1,max(0,(z-1.738)*3.54))
+        i=min(3,max(0,round((x-1.724)/pitch+1.5)))
+        d=(x-1.724)/pitch-(i-1.5)
+        t=(z-1.738)/lengths[i]
+        middle=.43-.10*t
+        mask=max(0,min(1,(h-middle)*22))*max(0,1-(2.4*d)**2)
+        w=t-.22*d*d+.008*sin(x*95+i)
+        loss=sum(strength*exp(-((w-loc)/width)**2) for loc,width,strength in
+                 [(.434,.022,.003),(.489,.021,.005),(.535,.023,.0025),(.762,.021,.0028),(.794,.017,.0021)])
+        v.co.z-=mask*loss
+    hand.data.update()
     def finger_weights(v):
         x,z=abs(v.co.x),-v.co.y
         spacing=.091+.025*min(1,max(0,(z-1.738)*3.54))
@@ -231,7 +247,7 @@ def make_hand(side,s):
         along=cross.cross(normal)
         center=xyz((x,.384,z))
         plate=[]
-        for row,taper in enumerate((.36,.78,.94,1.,1.,.99,.96,.92,.73)):
+        for row,taper in enumerate((.57,.85,.97,1.,1.,.99,.97,.93,.79)):
             t=(row-4)/4
             for j in range(9):
                 f=(j-4)/4
@@ -336,14 +352,18 @@ for side,s in [(-1,'L'),(1,'R')]:
             strength=max(0,min(1,(u-1)/6,(18-u)/4))*max(0,min(1,1+sin(a)))
             phase=tau*(.472*u+.19*sin(2*a+u*.31)+side*.08*cos(3*a-u*.64))
             crest=(.5+.5*cos(phase))**2
-            expansion=.055+.185*crest-.048*sin(phase)
+            # Compression near the elbow breaks the bore into overlapping folds.
+            drag=sin(3*a+u*.68+.36*side)
+            lip=exp(-((u-14.45-.09*drag)/.23)**2)+exp(-((u-18.36)/.26)**2)
+            pinch=exp(-((u-11.0+.61*drag)/.38)**2)
+            expansion=.045+.205*crest-.057*sin(phase)+.23*lip-.135*pinch
+            expansion+=.054*cos(16*a+u*.46+side*.76)*(.5+.5*drag)
             drape.append(base+strength*((base-center)*expansion-axis*.032*crest))
-    garment('Sleeve'+s,drape,n,skin_rows,lambda i,j:2 if i in (46,53) else 1 if 45<=i<=54 else 0)
+    garment('Sleeve'+s,drape,n,skin_rows,lambda i,j:2 if i in (15,20,43,55) else 1 if 44<=i<=54 else 0)
     make_hand(side,s)
 
 # Crown, facing and shoulder fall. The face opening is offset toward
 # the player. The lower skirt stays with the mantle as the head turns.
-from math import exp
 
 def surface(name, points, n, mats, stripe, weights, portrait=False):
     faces=[]
@@ -473,33 +493,33 @@ for side in (-1,1):
     for i in range(19):
         t=i/18
         x,y,z=eye(t)
-        rows.append([(x,y+(v-.54)*.034*sin(pi*t),z+.012*sin(pi*t)*sin(pi*v)) for v in [0,.25,.5,.75,1]])
+        rows.append([(x,y+(v-.56)*.029*sin(pi*t),z+.012*sin(pi*t)*sin(pi*v)) for v in [0,.25,.5,.75,1]])
     loft(rows[::-1] if side>0 else rows,white,blink,False)
     for upper in (True,False):
         line=[]
         for i in range(17):
             t=i/16
             x,y,z=eye(t)
-            line.append((x,y+(.021 if upper else -.020)*sin(pi*t),z,.0018+(.010 if upper else .007)*sin(pi*t),.012))
+            line.append((x,y+(.016 if upper else -.018)*sin(pi*t),z+.004,.0020+(.011 if upper else .007)*sin(pi*t),.012))
         sweep(line,flesh,8,lid if upper else 'Head')
         if upper:
             sweep([(x,y-r*.81,z+.008,r*.26,.0035) for x,y,z,r,d in line],crease,6,lid)
     x,y,z=eye(.465)
-    oval(x,y+.001,z+.012,.026,.020,.009,dark,iris)
-    oval(x,y+.001,z+.015,.021,.018,.009,amber,iris)
-    oval(x,y+.001,z+.020,.012,.014,.007,dark,iris)
+    oval(x,y+.001,z+.012,.023,.016,.008,dark,iris)
+    oval(x,y+.001,z+.015,.019,.015,.008,amber,iris)
+    oval(x,y+.001,z+.020,.010,.010,.006,dark,iris)
     oval(x-.008,y+.005,z+.027,.0025,.0025,.0025,glint,iris)
     oval(x+.009,y-.006,z+.026,.0017,.0017,.002,glint,iris)
     # Raised brows: a dark underlayer and individual salt-and-pepper hairs.
-    for j in range(15):
+    for j in range(22):
         strand=[]
-        u=j/14
+        u=j/21
         for k in range(10):
             t=k/9
             xx=.043+.208*t+.007*sin(12*j+t)
-            yy=2.067+.028*u+.031*sin(t*2.65)-.019*t*t+.006*sin(6*t+3*u)+side*.004
-            zz=.789-.135*t**2+.019*sin(t*3.1415)+.004*cos(j*5+t)-.025*t
-            r=(.0002+.0038*sin(pi*t)**.67)*(1+.4*sin(j))
+            yy=2.067+.028*u+.031*sin(t*2.65)-.019*t*t+.006*sin(6*t+3*u)+side*.004+.004*sin(7*j+t*8)
+            zz=.789-.135*t**2+.019*sin(t*3.1415)+.004*cos(j*5+t)-.025*t+.007*sin(pi*t)
+            r=(.0002+.0033*sin(pi*t)**.67)*(1+.4*sin(j))
             strand.append((side*xx,yy,zz,r,r*.73))
         sweep(strand,coal if j%4 else ash,4,'Brow'+suffix)
     oval(side*.052,1.853,.841,.015,.006,.006,crease)
@@ -633,7 +653,7 @@ for i,(z,w,y,top,low) in enumerate(rings):
         t=cos(a)
         fall=max(0,-t)
         flare=fall**1.35 if 1<i<8 else 0
-        ripple=(.066*sin(8*a+i*.28)+.027*sin(15*a-.28*i))*min(1,w*3)*(1 if i<7 else .32)
+        ripple=(.070*sin(8*a+i*.28)+.030*sin(15*a-.28*i)+.015*sin(22*a-.42*i+.4))*min(1,w*3)*(1 if i<7 else .32)
         h=y+t*(top if t>=0 else low)+.125*max(0,t)**16-.034*max(0,t)**3
         x=sin(a)*w*(1+ripple+.90*flare)
         forward=z+.153*max(0,t)**4*min(1,i/7)-.19*fall**3
@@ -649,8 +669,11 @@ for row,(i,t) in enumerate(rows):
         a=i*n+j
         b=min(i+1,len(rings)-1)*n+j
         v=points[a].lerp(points[b],t)
-        if row in (7,8,10,11):
-            v.y-=.018
+        if row in (6,7,8,10,11):
+            v.y-=(.016 if row in (6,11) else .006)
+            v.x*=1.022 if row in (6,11) else 1.006
+        if row==9:
+            v.y-=.008
             v.x*=1.012
         rim.append(v)
         blend.append(weights[a]*(1-t)+weights[b]*t)
@@ -663,6 +686,13 @@ for width,depth in [(.28,.46),(.39,.52),(.405,.586),(.27,.575),(.018,.536)]:
         rim.append(xyz((width*sin(a),h,depth-.14*max(0,-cos(a)))))
         blend.append(min(1,max(0,(h-1.21)/.63)))
 braid=material('Burnished',(.099,.005,.006),.46)
+# The shallow folds soften towards the crown. Keep the front opening pinned.
+for _ in range(2):
+    original=rim[:]
+    for row in range(1,6):
+        for j in range(n):
+            i=row*n+j
+            rim[i]=original[i].lerp((original[i-n]+original[i+n])*.5,.32)
 surface('Cowl',rim,n,[hood,binding,lining,braid],lambda i,j:3 if i in (7,10) else 2 if i>=12 else 1 if i>=8 or (i==6 and j%8==0) else 0,blend)
 
 # Bias-cut shoulder cape set into the hood, with alternating deep folds.
@@ -671,13 +701,13 @@ for row in range(14):
     t=row/12 if row<12 else (.935 if row==12 else 1.)
     for j in range(n):
         a=tau*j/n
-        fold=.067*sin(10*a+1.45*t)+.029*cos(16*a-2*t)
+        fold=.08*sin(10*a+1.45*t)+.035*cos(16*a-2*t)+.017*sin(23*a+.8*t)
         x=sin(a)*(.398+.72*t)*(1+fold)
         front=max(0,cos(a))
         h=1.85-.09*t-.64*t*t-.62*t*front**5+fold*t+.094*sin(3.14*t)
         # A turned edge and a second narrow welt sit proud of the shoulder.
-        lift=(.041 if row==10 else .012 if row==11 else .038 if row==12 else 0)
-        z=cos(a)*(.375+.17*t)+.225*front**4+fold*.7+lift*front
+        lift=(.041 if row in (6,10,12) else .021 if row in (7,9) else -.009 if row==11 else 0)
+        z=cos(a)*(.398+.212*t)+.225*front**4+fold*.7+lift*front
         x+=sin(a)*lift
         h+=lift*.57-.087*front**4*t
         points.append(xyz((x,h,z)))
@@ -703,5 +733,7 @@ for m in (flesh,lips,ash,coal,salt):
     map_material(m,face_tex)
 for m in (velvet,hood):
     map_material(m,weave_tex)
+import runpy
+runpy.run_path(str(source/'dealer_regalia.py'))['tailor'](material,bind,xyz,map_material)
 bpy.ops.export_scene.gltf(filepath=sys.argv[-1],export_format='GLB',export_skins=True,
     export_animations=False,export_image_format='JPEG',export_jpeg_quality=92)

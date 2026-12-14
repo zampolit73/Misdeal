@@ -14,7 +14,7 @@ func _check() -> void:
 	if stage.approved_art.load_webp_from_buffer(FileAccess.get_file_as_bytes("res://assets/pixel/table/d416_clean_center/table_clean.webp")) != OK:
 		quit(2)
 		return
-	if FileAccess.get_sha256(MODEL) != "46a250eba35d74f4b65543cfb8ceb0ff4b83c3725a430188c0faa222c669240b":
+	if FileAccess.get_sha256(MODEL) != "7b98928abca7005f895c5d42ae70a0505bba86dfe6adfac470b498cdb04a5f22":
 		quit(3)
 		return
 	var dealer := BODY.new()
@@ -48,6 +48,21 @@ func _check() -> void:
 	dealer.reveal_head(ink)
 	if FABRIC.apply(dealer.rig,stage) != 10:
 		quit(5)
+		return
+	var trims := 0
+	for node: Node in dealer.rig.get_children():
+		var garment := node as MeshInstance3D
+		if garment == null:
+			continue
+		for i: int in range(garment.mesh.get_surface_count()):
+			var base := garment.mesh.surface_get_material(i) as StandardMaterial3D
+			if base == null or base.resource_name not in ["Oxblood", "Madder"]:
+				continue
+			if base.albedo_texture != null and garment.get_surface_override_material(i) != null:
+				trims += 1
+	if trims != 5:
+		push_error("Missing embroidery on one or more panels")
+		quit(8)
 		return
 	start = Time.get_ticks_usec()
 	for i in range(240):

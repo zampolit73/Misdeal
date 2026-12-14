@@ -59,7 +59,7 @@ s.camera.data.dof.use_dof=True
 s.camera.data.dof.focus_distance=(s.camera.location-Vector((1.79,-1.86,.205))).length
 s.camera.data.dof.aperture_fstop=1.55
 point(s.camera)
-for pos,e,col in [((1.82,-2.81,.55),3.1,(1,.72,.55)),((1.06,-2.21,.86),10,(1,.58,.36)),((2.76,-1.3,1.26),14,(.33,.51,.84)),((2.25,-1.34,.66),12,(1,.42,.14))]:
+for pos,e,col in [((1.82,-2.81,.55),1.8,(1,.72,.55)),((1.06,-2.21,.86),2.8,(1,.58,.36)),((2.76,-1.3,1.26),5.2,(.33,.51,.84)),((2.25,-1.34,.66),4.4,(1,.42,.14))]:
  bpy.ops.object.light_add(type='AREA',location=pos)
  l=bpy.context.object;l.data.energy=e;l.data.size=.42;l.data.color=col;point(l)
 s.frame_start=1
@@ -149,18 +149,18 @@ s.camera.name='Signet detail'
 bpy.ops.object.camera_add(location=(0,-8.9,3.0))
 s.camera=bpy.context.object
 s.camera.name='Seated pose'
-s.camera.data.lens=49
+s.camera.data.lens=54
 def aim(o):o.rotation_euler=(Vector((0,-.68,1.23))-o.location).to_track_quat('-Z','Y').to_euler()
 aim(s.camera)
-for pos,e,col in [((-1.55,-1.62,1.77),51,(1,.65,.42)),((1.1,.28,2.58),105,(.22,.42,.76)),((.63,-2.21,1.45),14,(.86,.77,.83)),((-1.82,.34,2.66),63,(1,.21,.066))]:
+for pos,e,col in [((-1.32,-1.97,2.06),55,(1,.68,.45)),((1.1,.28,2.58),79,(.22,.42,.76)),((.63,-2.21,1.45),17,(.86,.77,.83)),((-1.82,.34,2.66),49,(1,.21,.066)),((-1.78,-2.28,.86),4,(.76,.63,.52))]:
  bpy.ops.object.light_add(type='AREA',location=pos)
  l=bpy.context.object;l.data.energy=e;l.data.size=.78;l.data.color=col;aim(l)
 wide=s.camera
 bpy.ops.object.camera_add(location=(-.45,-4.04,1.91))
 s.camera=bpy.context.object
 s.camera.name='Face and beard'
-s.camera.data.lens=40.4
-s.camera.rotation_euler=(Vector((0,-.725,1.81))-s.camera.location).to_track_quat('-Z','Y').to_euler()
+s.camera.data.lens=36.5
+s.camera.rotation_euler=(Vector((0,-.725,1.718))-s.camera.location).to_track_quat('-Z','Y').to_euler()
 
 # Local skin tones and grooves from the same reference coordinates as the engine.
 from math import cos,exp
@@ -196,15 +196,37 @@ for m in bpy.data.materials:
     shader.inputs['Base Color'].default_value=color
     silk=m.name in ('Madder','Midnight','Oxblood','Aubergine','Burnished')
     img=next((n for n in nd if n.type=='TEX_IMAGE'),None)
+    if img and m.name in ('Madder','Oxblood'):
+        depth=nd.new('ShaderNodeHueSaturation')
+        depth.inputs['Value'].default_value=.79
+        depth.inputs['Saturation'].default_value=1.03
+        link(img.outputs['Color'],depth.inputs['Color'])
+        link(depth.outputs[0],shader.inputs['Base Color'])
+        shade=nd.new("ShaderNodeRGBToBW")
+        link(img.outputs['Color'],shade.inputs[0])
+        thread=nd.new('ShaderNodeValToRGB')
+        thread.color_ramp.elements[0].position=.026
+        thread.color_ramp.elements[1].position=.22
+        thread.color_ramp.elements[1].color=(.73,.73,.73,1.)
+        link(shade.outputs[0],thread.inputs[0])
+        link(thread.outputs[0],shader.inputs["Metallic"])
+        bump=nd.new("ShaderNodeBump")
+        bump.inputs["Strength"].default_value=.56
+        bump.inputs["Distance"].default_value=.005
+        link(shade.outputs[0],bump.inputs["Height"])
+        link(bump.outputs[0],shader.inputs["Normal"])
+        shader.inputs['Roughness'].default_value=.45
+        shader.inputs['Sheen Weight'].default_value=.053
+        continue
     if img:
         color_node=nd.new('ShaderNodeHueSaturation')
         color_node.inputs['Saturation'].default_value=.78 if not silk else .65
-        color_node.inputs['Value'].default_value=.63 if m.name=='Weathered' else .62 if silk else .48
+        color_node.inputs['Value'].default_value=.63 if m.name=='Weathered' else .84 if silk else .48
         link(img.outputs['Color'],color_node.inputs['Color'])
         link(color_node.outputs['Color'],shader.inputs['Base Color'])
         bump=nd.new("ShaderNodeBump")
         bump.inputs["Strength"].default_value=.32
-        bump.inputs["Distance"].default_value=.0025 if silk else .0019
+        bump.inputs["Distance"].default_value=.0065 if silk else .0019
         link(img.outputs['Color'],bump.inputs['Height'])
         link(bump.outputs[0],shader.inputs["Normal"])
         shader.inputs['Roughness'].default_value=.56 if not silk else .84
@@ -222,8 +244,8 @@ for m in bpy.data.materials:
         shader.inputs['Emission Color'].default_value=(1,.80,.54,1)
         shader.inputs['Emission Strength'].default_value=1.0
     if m.name.startswith('Garnet'):
-        shader.inputs['Coat Weight'].default_value=.65
-        shader.inputs['Roughness'].default_value=.23
+        shader.inputs['Coat Weight'].default_value=.38
+        shader.inputs['Roughness'].default_value=.30
     if m.name in ('Weathered','Umber','Vermilion') or silk:
         tex=nd.new('ShaderNodeTexCoord')
         noise=nd.new('ShaderNodeTexNoise')
@@ -283,49 +305,16 @@ for m in bpy.data.materials:
 
     if m.name.startswith('PatinatedBrass'):
         shader.inputs['Roughness'].default_value=.27
-        shader.inputs['Metallic'].default_value=.89
+        shader.inputs['Metallic'].default_value=.81
     if m.name.startswith('Horn'):
         shader.inputs['Roughness'].default_value=.42
         shader.inputs['Base Color'].default_value=(.255,.163,.123,1)
         shader.inputs['Coat Weight'].default_value=.094
-    if m.name in ('Madder','Oxblood','Burnished'):
-        def op(code,a,b=0):
-            node=nd.new('ShaderNodeMath')
-            node.operation=code
-            for index,val in enumerate((a,b)):
-                if isinstance(val,(int,float)): node.inputs[index].default_value=val
-                else: link(val,node.inputs[index])
-            return node.outputs[0]
-        axis=nd.new('ShaderNodeSeparateXYZ')
-        link(tex.outputs['UV'],axis.inputs[0])
-        x,y=axis.outputs[0],axis.outputs[1]
-        along=op('MULTIPLY',x,100.53 if m.name=='Madder' else 226.194)
-        across=op('MULTIPLY',y,34.4)
-        a=op('SINE',op('ADD',along,across))
-        b=op('SINE',op('SUBTRACT',along,across))
-        motif=op('POWER',op('ABSOLUTE',op('MAXIMUM',a,b)),14)
-        paint=nd.new("ShaderNodeMixRGB")
-        paint.inputs[1].default_value=(.025,.0018,.003,1)
-        paint.inputs[2].default_value=(.102,.009,.006,1)
-        link(motif,paint.inputs[0])
-        # Worn thread. Fine twists and worn brass accents follow the hood's UV rails.
-        fleck=op('SINE',op('MULTIPLY',x,1760.))
-        fleck=op('ADD',.61,op('MULTIPLY',fleck,.36))
-        fleck=op('MULTIPLY',fleck,noise.outputs['Fac'])
-        raised=op('MULTIPLY',motif,fleck)
-        if m.name=='Burnished':
-            raised=op('ADD',raised,op('MULTIPLY',fleck,.52))
-        surface=nd.new('ShaderNodeMixRGB')
-        link(raised,surface.inputs[0])
-        link(paint.outputs[0],surface.inputs[1])
-        surface.inputs[2].default_value=(.41,.18,.044,1)
-        link(surface.outputs[0],shader.inputs['Base Color'])
-        link(raised,shader.inputs['Metallic'])
-        shader.inputs['Roughness'].default_value=.59
-        link(op('ADD',noise.outputs['Fac'],op('MULTIPLY',motif,.84)),bump.inputs['Height'])
-    if m.name in ('IronGrey','Silver','Charcoal'):
-        shader.inputs['Roughness'].default_value=.66
-        shader.inputs['Base Color'].default_value=tuple(x*.76 for x in color[:3])+(1,)
+    if m.name=='Burnished' or m.name=='OldGold':
+        shader.inputs['Base Color'].default_value=(.12,.033,.008,1)
+        shader.inputs['Metallic'].default_value=.36
+        shader.inputs['Roughness'].default_value=.52
+
 # Optional studio surface. The GLB was exported before this geometry was added.
 desk=bpy.data.collections.new("Studio | removable leather support")
 s.collection.children.link(desk)
@@ -416,4 +405,4 @@ bpy.ops.object.select_all(action='DESELECT')
 bpy.context.view_layer.objects.active=rig
 rig.select_set(True)
 bpy.ops.file.pack_all()
-bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath("Wizard29_Animated.blend"),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath("Wizard30_Animated.blend"),compress=True)
