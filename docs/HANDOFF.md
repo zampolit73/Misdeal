@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.29 (2026-12-15)** Resume on qa/table-3d-prototype at e2a7525 (runtime and studio) and capture 16812337054. In Godot 4.7.2 open scenes/qa/table_3d_run.tscn and press F6. Hover left, right, then return to idle and press F4. Inspect the hood, gaze, fingertip shadows and silhouette against D416. Check the actual 960x540 view before approving art. Keep 2D default. Outstanding work includes measured Windows rendered frame times, teardown investigation, full campaign coverage and a full repository inventory in a clone with baseline history.
+
 **Table 3D V0.28 (2026-12-15)** Resume at 6a0ea3b on qa/table-3d-prototype. F6 scenes/qa/table_3d_run.tscn, F4 while idle. Check native artifact 16808046373 frames 32, 48, 79 and 01_offer against 02_fallback at both sizes. Further art work should address sleeve folds at gameplay scale and interaction of light with leather. Windows rendered frame timing, full campaign and shutdown leak investigation remain open.
 
 **Table 3D V0.27** Resume on qa/table-3d-prototype at 0088479. F6 scenes/qa/table_3d_run.tscn and F4 at an idle offer. Check frames 32, 48, 79 of artifact 16802998891 for the face in motion. Compare finger shading, robe contrast and leather response with D416. Retain the 2D default while graphical Windows performance, full run testing and teardown issues are open.

@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.29 (2026-12-15)** The seated dealer in the 3D study now has a new head profile, independently textured skin and locks, woven fabric and a faster eye response. The default table remains D416. The Blender studio has extra curve fibers and separate lighting. Use the Godot capture for game review.
+
 **Table 3D V0.28 (2026-12-15)** Seated dealer QA now has wider arched palms, fitted nails and a single verified HandRest UV. Moving fingertip contact, aged metal, candle reflections, grazing cloth light and the lid shadows are visible in the isolated scene. Production remains 2D.
 
 **Table 3D V0.27** The isolated dealer has a fuller split beard, refined eyelids and brows, shaped fingers, fitted nail plates, stepped signet settings and stitched hood and collar borders. No production switch.

@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.29 (2026-12-15)** Rebuilt the seated wizard’s facial planes, brow, nose, eye rims, moustache and beard, added dedicated complexion and fabric maps and separated eye motion from the slower head turn in the QA table. Added a portable Blender studio setup and strengthened reimport and Windows PCK checks. Added mip filtering for live glTF materials where absent and damped the specular response of subpixel beard strands.
+
 **Table 3D V0.28 (2026-12-15)** Fixed the wrong UV set on both dealer hands. Sculpted the arch, fitted all ten plates to the skin and added individual fingertip shadows. Tuned the face, robe, candle cups, wax and leather reflections. The Blender import check verifies rest UVs and animated nail fit.
 
 **Table 3D V0.27** Rebuilt finger sections and bezels, added creases and wisps to the face, broadened the beard and tailored the collar in Blender. Added UV and skin checks to check_live_hands.py.

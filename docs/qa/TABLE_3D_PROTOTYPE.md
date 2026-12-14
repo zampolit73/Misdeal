@@ -1,5 +1,22 @@
 # Table 3D — playable QA run and hall study
 
+**Table 3D V0.29 (2026-12-15)** e2a7525 passed native preview 49397252053 (192 input frames), isolated event, restore and battle 49397252347 (artifact 16812337054, 120 focus frames) and headless Windows PCK 49397252386 (90,491 us to mount, 2,014 us for 240 poses including skeleton updates, no GPU measurement). Windows checks the embedded facial surfaces and an eye reversal before the neck completes its turn. Rendered Godot 4.7.2 Compatibility footage was captured on Linux llvmpipe. Idle D416 fallback was pixel-identical to V0.28 at 960×540 and 1280×720. The live test still reports 32 leaked ObjectDB instances at exit. Asset scope is a seated upper body in QA. Production remains 2D.
+
+V0.29 checks in Blender 4.3.2 covered ten skinned meshes, 25 bones, 56,282 imported weighted vertices, 102,504 triangles, the two face UV channels and five texture-bearing face materials, 18 gesture samples and 120 idle frames including fingertip and nail fit. Minimum plane clearance was 0.00572. The three changed binary inputs match the scoped hashes in THIRD_PARTY_ASSETS.json. Full check_licenses.py --inventory could not establish the baseline ancestry in a workspace without a full clone. Run it with complete Git history before any promotion.
+
+Earlier 25c59ba (live capture 16811011817) showed aliasing on the beard and shoulders. The filtered material in e2a7525 softens detail. Over the 120 captured 1280×720 reel frames, mean absolute frame-to-frame change in the high-frequency luminance of the beard crop (54×44 at 613,169, residual after subtracting a 1 px Gaussian blur) fell from 12.37 to 4.10 on a 0–255 scale. This includes actual head motion. It is a local diagnostic, not an FPS or quality score. Review the new game view against D416 for hand pose, sleeve detail and facial expression.
+### Rebuild the Blender study
+
+Use Blender 4.3.2 from the repository root. The destination GLB is a fresh candidate. The scene is written to Wizard29_Animated.blend in the current directory. Use a separate output directory or back up existing work before regenerating. The generator loads the two authored images relative to its script.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P tools/table_3d/dealer_body.py -P tools/table_3d/dealer_studio.py -- candidate.glb
+blender -b --factory-startup --python-exit-code 1 -P tools/table_3d/check_live_hands.py
+```
+
+The second command reimports the committed body.glb. The optional studio script adds three cameras, keyframes on frames 1–120 at 24 fps, a removable leather support and 2,008 extra whisker curves. Select Face and beard, Signet detail or Seated pose and render in Cycles. The packed studio file was reopened and checked at eight poses. Its lights, set and curves are excluded from the Godot asset. In Godot, UV0 carries the complexion and the secondary UV carries the rest-space shadow coordinates. Each hand keeps its single HandRest channel.
+
+
 **Table 3D V0.28 (2026-12-15)** 6a0ea3b passed native 49388223332, isolated event, restore and battle 49388223337 (artifact 16808046373, 120 frames) and Windows headless PCK 49388223423 (mount 32253 us, 240 poses 2010 us). The first pass 41593a3 failed peak contact. Keep height sampling on the wrist centerline and apply only the lateral shadow offset after the pose transform. Blender 4.3.2 reimport verified both hand UV maps, 49,548 weighted vertices, 18 gesture samples and 120 idle frames including 810 nail vertices per sample. Minimum gap 0.00572. Run blender -b --factory-startup --python-exit-code 1 -P tools/table_3d/check_live_hands.py. Fallback AE=0 vs V0.27 at 1280x720 and 960x540. Live teardown still reports 32 ObjectDB instances. Studio lighting is separate from the in-engine captures.
 
 **Table 3D V0.27** 0088479 passed native 49380146428, live 49380146374 (artifact 16802998891, 120 frames, event, restore and battle) and Windows PCK 49380146632 (headless mount 30950 us, 240 poses 1765 us). Blender 4.3.2 reimport passed for 49,242 weighted vertices, 18 gesture samples and 120 separate idle frames, lowest clearance 0.00572. Run blender -b --factory-startup --python-exit-code 1 -P tools/table_3d/check_live_hands.py. Fallback AE=0 vs V0.26 at both sizes. Live shutdown still reports 32 ObjectDB instances. The separate Blender portrait uses studio lighting and procedural materials. Use the Godot offer and reel to judge in-game appearance.

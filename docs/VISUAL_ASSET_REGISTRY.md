@@ -1,3 +1,5 @@
+**Table 3D V0.29 (2026-12-15)** QA only. The seated dealer now contains original scripted geometry with two project-generated inputs. Exact source and GLB hashes, image briefs and review limits are in [the creation record](../tools/table_3d/PROVENANCE.md) and THIRD_PARTY_ASSETS.json (qa-dealer-body-014). No change to D416 or approved production art.
+
 ## Main Menu V4.1 — dedicated menu cards (QA only)
 Four new registered 348×292 lossless WebP textures, actual 174×146 window, separate live title and original bronze physical card. [Master and crop provenance](../assets/source_archive/main_menu_v41/README.md). Exact binary transfer verified; native and owner review pending.
 
