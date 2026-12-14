@@ -1,3 +1,5 @@
+**Table 3D V0.30 (2026-12-15)** QA table only. See [creation record](../tools/table_3d/PROVENANCE.md) and qa-dealer-body-014. The GLB at 7c0fb76 includes new original procedural embroidery, skinned binding, hardware, cuff and face changes. The two V0.29 source images remain unchanged. No production approval.
+
 **Table 3D V0.29 (2026-12-15)** QA only. The seated dealer now contains original scripted geometry with two project-generated inputs. Exact source and GLB hashes, image briefs and review limits are in [the creation record](../tools/table_3d/PROVENANCE.md) and THIRD_PARTY_ASSETS.json (qa-dealer-body-014). No change to D416 or approved production art.
 
 ## Main Menu V4.1 — dedicated menu cards (QA only)

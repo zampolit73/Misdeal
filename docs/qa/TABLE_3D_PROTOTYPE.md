@@ -1,5 +1,20 @@
 # Table 3D — playable QA run and hall study
 
+**Table 3D V0.30 (2026-12-15)** 2f30f26 passed native preview 49402401029 (192 path frames), isolated event, checkpoint restore and battle 49402401052 (artifact 16814916131, 120 focus frames), and Windows headless PCK 49402401795 (74,871 us mount, 1,777 us for 240 poses, no GPU timing). D416 fallback was pixel-identical to V0.29 at 1280×720 and 960×540. Linux Compatibility captures used Godot 4.7.2 and llvmpipe. Live shutdown continues to report 32 ObjectDB instances. The first pass at 7c0fb76 (artifact 16813207643) had overly bright red panels and faint embroidery. The second pass reduces saturation, gives narrow gold rails antialiased coverage, and broadens chain reflections at gameplay distance.
+
+**Model and checks.** Blender 4.3.2 reimport found 25 bones, ten meshes, 137,468 triangles, 75,196 imported weighted vertices and five garment panels sampling the 1024 × 512 embroidery. Both clasp settings and 74 links follow the chest. The raised piping uses the local weights of the underlying seam. The live hand check covered 18 gestures, 120 idle samples and the fit of ten nail plates. Minimum clearance was 0.00533. The studio was reopened and inspected for its three cameras, three packed textures, eye lead, blink, fingertip clearance and 2,008 additional fibers. Studio curves and leather support are absent from the runtime asset.
+
+**Rebuild.** Use Blender 4.3.2 from the project root. The first command writes Wizard30_Animated.blend and a new GLB candidate to the current folder. Avoid overwriting authored edits. The hand and garment check reads the committed body.glb. The final command requires a new destination file.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P tools/table_3d/dealer_body.py -P tools/table_3d/dealer_studio.py -- candidate30.glb
+blender -b --factory-startup --python-exit-code 1 -P tools/table_3d/check_live_hands.py
+blender -b Wizard30_Animated.blend --python-exit-code 1 -P tools/table_3d/export_dealer_preview.py -- Wizard30_Review.glb
+```
+
+The portable review GLB was reimported into Blender and rendered at frame 31. It contains nine embedded images across three PBR sets, the five-second rig action, and no lights or studio props. Its relief is derived from the surface colors and thread pattern. Do not substitute this file for the runtime GLB. The project registry and the three scoped SHA-256 checks agree. The full inventory check could not establish baseline ancestry without a local Git clone. Run it with complete history before promotion. The asset remains a seated upper-body study.
+
+
 **Table 3D V0.29 (2026-12-15)** e2a7525 passed native preview 49397252053 (192 input frames), isolated event, restore and battle 49397252347 (artifact 16812337054, 120 focus frames) and headless Windows PCK 49397252386 (90,491 us to mount, 2,014 us for 240 poses including skeleton updates, no GPU measurement). Windows checks the embedded facial surfaces and an eye reversal before the neck completes its turn. Rendered Godot 4.7.2 Compatibility footage was captured on Linux llvmpipe. Idle D416 fallback was pixel-identical to V0.28 at 960×540 and 1280×720. The live test still reports 32 leaked ObjectDB instances at exit. Asset scope is a seated upper body in QA. Production remains 2D.
 
 V0.29 checks in Blender 4.3.2 covered ten skinned meshes, 25 bones, 56,282 imported weighted vertices, 102,504 triangles, the two face UV channels and five texture-bearing face materials, 18 gesture samples and 120 idle frames including fingertip and nail fit. Minimum plane clearance was 0.00572. The three changed binary inputs match the scoped hashes in THIRD_PARTY_ASSETS.json. Full check_licenses.py --inventory could not establish the baseline ancestry in a workspace without a full clone. Run it with complete Git history before any promotion.
