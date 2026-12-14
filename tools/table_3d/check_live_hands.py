@@ -59,6 +59,17 @@ for obj in parts:
             x += ((x - 1.724) * .148 + .063) * u * u * (3 - 2 * u)
             if abs(abs(point.x) - x) > .0001 or abs(-point.y - z - max(0,z-1.46)*.056) > .0001:
                 raise RuntimeError(("Rest UV mismatch", obj.name, loop.index))
+        if len(obj.data.vertices) < 6000:
+            raise RuntimeError(("Missing refined palm", obj.name))
+        # All four fingers have distinct tap controls. A missing or empty
+        # group would otherwise slip through the height-only clearance check.
+        for digit in range(4):
+            name="Digit"+obj.name[-1]+str(digit)
+            key=obj.vertex_groups[name].index
+            tips=[v for v in obj.data.vertices if any(
+                g.group==key and g.weight>.99 for g in v.groups)]
+            if len(tips)<50 or max(-v.co.y for v in tips)<2.04:
+                raise RuntimeError(("Incomplete finger", name, len(tips)))
         print("HAND_REST_UV_PASS", obj.name)
     for v in obj.data.vertices:
         total = sum(g.weight for g in v.groups)
