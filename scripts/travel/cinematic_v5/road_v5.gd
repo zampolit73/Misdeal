@@ -179,7 +179,7 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 		jack = _sprite(jack_frames.get_frame_texture("walk",0),world,30,Vector2.ZERO)
 		jack.texture_filter = VIS.filter_for(jack.texture)
 		jack_shadow = _shadow(shadow_texture,Vector2.ZERO,60.0,20)
-	if scene_id == "whispering_well" and well_recovery_preview:
+	if scene_id == "whispering_well" and (well_recovery_preview or well_loss_preview):
 		well_cinematic_mist = Sprite2D.new()
 		well_cinematic_mist.name = "WellCinematicMist"
 		well_cinematic_mist.texture = _mist_texture()
@@ -460,6 +460,18 @@ func _well_cinematic_camera(time: float) -> Transform2D:
 
 
 
+func _well_loss_camera(time: float) -> Transform2D:
+	# Hold on the original aperture through the authored sinking animation.
+	var envelope := smoothstep(HANDOFF - 0.9, HANDOFF, time) * (1.0 - smoothstep(WELL_SINK_END + 0.35, 6.35, time))
+	var zoom := 1.012 + envelope * 0.10
+	var focus := Vector2(640.0, 360.0).lerp(Vector2(530.0, 420.0), envelope * 0.82)
+	var origin := Vector2(
+		clampf(640.0 - focus.x * zoom, 1280.0 - 1280.0 * zoom, 0.0),
+		clampf(360.0 - focus.y * zoom, 720.0 - 720.0 * zoom, 0.0)
+	)
+	return Transform2D(0.0, Vector2.ONE * zoom, 0.0, origin)
+
+
 func seek(time: float) -> void:
 	if not available: return
 	elapsed = clampf(time,0,DURATION)
@@ -468,7 +480,7 @@ func seek(time: float) -> void:
 	prop_changed = t>=HANDOFF and action not in ["careful","abandon","leave","untouched"]
 	world.transform = _road_camera(t)
 	if is_instance_valid(well_cinematic_mist):
-		world.transform = _well_cinematic_camera(t)
+		world.transform = _well_loss_camera(t) if well_loss_preview else _well_cinematic_camera(t)
 		var mist_material := well_cinematic_mist.material as ShaderMaterial
 		mist_material.set_shader_parameter("elapsed", t)
 	if plate.material is ShaderMaterial: plate.material.set_shader_parameter("elapsed",t)
