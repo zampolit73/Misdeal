@@ -1,5 +1,7 @@
 # Table 3D — playable QA run and hall study
 
+**Table 3D V0.19 (2026-12-14)** Use F6 on scenes/qa/table_3d_run.tscn. The fixed camera aligns the existing 2D Squad and Archive buttons to two oak lecterns with bronze trim. Keep the orbit study separate. Reject 4dec131 because candles intersected the desks. b850f16 moves them behind the desks and adds window tracery. Run 49231602819, artifact 16725113745 passed both resolutions through battle planning. At 960x540 the F4 fallback matches V0.18 exactly. Memory partly occludes a right candle. The 32 ObjectDB exit warning remains.
+
 **Table 3D V0.18 (2026-12-14)** Open scenes/qa/table_3d_run.tscn in Godot 4.7.2 and press F6 for a fresh Knight run. Normal offers are random. Use F4 at an idle table to compare the same hand. The QA profile is separate and starts fresh on launch. The older hall-only scene below retains its own demo controls.
 
 The live scene uses the existing 2D cards and HUD over a 3D room and dealer. Hover or focus directs the dealer's attention. Only an accepted selection triggers the gesture. The two decorative demo cards and demo input are disabled. The pile captions belong to the QA view, while the original labels keep their count updates and discard pulse.

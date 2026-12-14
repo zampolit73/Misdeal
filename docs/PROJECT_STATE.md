@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.19 (2026-12-14)** The playable QA hall has braced oak lecterns and raised candles. Navigation books still use the original 2D controls.
+
 **Table 3D V0.18 (2026-12-14)** F6 scenes/qa/table_3d_run.tscn starts a fresh isolated Knight run with real offers. F4 on the idle table switches the scenery without changing the deal. The production entry point stays 2D.
 
 **Table 3D V0.17b (2026-12-14)** The F6 hall now combines the dealer, parallax city, candlelight and two event resources in scenes/qa/table_3d_hall.tscn. Keep V0.17b as the working isolated hall. Both resolutions passed. 66 PNGs across five profiles plus 192 native path frames. Card interior samples match V0.16b exactly. Remaining weaknesses include repeated distant silhouettes and rigid fingers.

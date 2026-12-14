@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.19 (2026-12-14)** Continue from b850f16 in scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Review the upper right candle behind Memory and improve material contrast before wider rollout. V0.18 gameplay checks remain applicable.
+
 **Table 3D V0.18 (2026-12-14)** Resume from bc4f7d0 on qa/table-3d-prototype. Use scenes/qa/table_3d_run.tscn for gameplay and table_3d_hall.tscn only for the art study. See docs/qa/TABLE_3D_PROTOTYPE.md for test scope. Next compare verbose shutdown logs against a 2D-only control and complete a battle through rewards and return.
 
 **Table 3D V0.17b (2026-12-14)** Start from 38852ef in qa/table-3d-prototype. F6 scenes/qa/table_3d_hall.tscn. See docs/qa/TABLE_3D_PROTOTYPE.md. Keep V0.17b as the working isolated hall. Both resolutions passed. 66 PNGs across five profiles plus 192 native path frames. Card interior samples match V0.16b exactly. Remaining weaknesses include repeated distant silhouettes and rigid fingers. Keep production 2D. Do not build another campaign. Next look at finger articulation, full-resolution face and target hardware frame times before considering a live table adapter.
