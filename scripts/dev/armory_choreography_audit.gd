@@ -11,7 +11,6 @@ var covered := 0
 var peak := 0.0
 var total_ticks := 0
 var total_events := 0
-var measures: Array[Dictionary] = []
 var sample_alpha := false
 
 func _expects_link(_candidate: String) -> bool:
@@ -85,7 +84,9 @@ func _sample_coverage() -> void:
 		if u.alive and u.art_sprite.is_visible_in_tree():
 			ordered.append(u)
 	ordered.sort_custom(func(a: BattleUnit,b: BattleUnit) -> bool:
-		return a.z_index > b.z_index if a.z_index != b.z_index else a.get_index() > b.get_index())
+		var za := int(active.display_point(a).y) if current=="c" else a.z_index
+		var zb := int(active.display_point(b).y) if current=="c" else b.z_index
+		return za > zb if za != zb else a.get_index() > b.get_index())
 	var seen := {}
 	for u in ordered:
 		var sprite := u.art_sprite
@@ -111,7 +112,6 @@ func _measure(candidate: String, formation: int, party: Array, policy: String) -
 		"pixels":painted,"occluded":covered,"fraction":float(covered)/maxi(painted,1),"worst":peak}
 	if sample_alpha:
 		print("STAGE_COVERAGE ", JSON.stringify(observation))
-	measures.append(observation)
 	return {"initial":result.start,"ticks":ticks,"events":events,"result":result.row,"observation":observation}
 
 func _run() -> void:

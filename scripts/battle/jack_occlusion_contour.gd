@@ -42,7 +42,7 @@ func clear() -> void:
 	_needed = false
 	if is_instance_valid(_overlay): _overlay.hide()
 
-func update(units: Array[BattleUnit], layer: Node, enabled: bool) -> void:
+func update(units: Array[BattleUnit], layer: Node, enabled: bool, floor_view := Transform2D.IDENTITY) -> void:
 	var pet: BattleUnit
 	for actor in units:
 		if is_instance_valid(actor) and actor.alive and actor.team == 0 and actor.visual_role == "jack":
@@ -57,18 +57,27 @@ func update(units: Array[BattleUnit], layer: Node, enabled: bool) -> void:
 		clear()
 		return
 	var rect := art.get_rect()
-	var pet_bounds: Rect2 = art.global_transform * rect
+	var projected := floor_view != Transform2D.IDENTITY
+	var pet_transform := art.global_transform
+	if projected:
+		pet_transform.origin += floor_view * pet.position - pet.position
+	var pet_depth := int((floor_view * pet.position).y) if projected else pet.z_index
+	var pet_bounds: Rect2 = pet_transform * rect
 	var blockers: Array[Dictionary] = []
 	for actor in units:
 		if not is_instance_valid(actor) or actor == pet or not actor.alive: continue
-		if actor.z_index < pet.z_index or (actor.z_index == pet.z_index and actor.get_index() <= pet.get_index()): continue
+		var depth := int((floor_view * actor.position).y) if projected else actor.z_index
+		if depth < pet_depth or (depth == pet_depth and actor.get_index() <= pet.get_index()): continue
 		var other := actor.art_sprite
 		if not is_instance_valid(other) or other.texture == null or not other.is_visible_in_tree() or actor.modulate.a < 0.8: continue
-		var bounds: Rect2 = other.global_transform * other.get_rect()
+		var other_transform := other.global_transform
+		if projected:
+			other_transform.origin += floor_view * actor.position - actor.position
+		var bounds: Rect2 = other_transform * other.get_rect()
 		if not bounds.intersects(pet_bounds): continue
 		var mask := _image(other)
 		if mask == null or mask.is_empty(): continue
-		blockers.append({"image":mask,"rect":other.get_rect(),"inverse":other.global_transform.affine_inverse(),"flip_h":other.flip_h,"flip_v":other.flip_v})
+		blockers.append({"image":mask,"rect":other.get_rect(),"inverse":other_transform.affine_inverse(),"flip_h":other.flip_h,"flip_v":other.flip_v})
 	var total := 0
 	var hidden := 0
 	if not blockers.is_empty():
@@ -80,7 +89,7 @@ func update(units: Array[BattleUnit], layer: Node, enabled: bool) -> void:
 				var uv := Vector2((x+0.5)/img.get_width(),(y+0.5)/img.get_height())
 				if art.flip_h: uv.x = 1.0-uv.x
 				if art.flip_v: uv.y = 1.0-uv.y
-				var point := art.to_global(rect.position + uv * rect.size)
+				var point := pet_transform * (rect.position + uv * rect.size)
 				for b in blockers:
 					if _opaque_at(b.image,b.rect,b.inverse * point,b.flip_h,b.flip_v):
 						hidden += 1
@@ -104,6 +113,6 @@ func update(units: Array[BattleUnit], layer: Node, enabled: bool) -> void:
 	_overlay.offset = art.offset
 	_overlay.flip_h = art.flip_h
 	_overlay.flip_v = art.flip_v
-	_overlay.global_transform = art.global_transform
+	_overlay.global_transform = pet_transform
 	_overlay.modulate = Color(1,1,1,0.65)
 	_overlay.show()

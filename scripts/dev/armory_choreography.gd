@@ -29,6 +29,9 @@ func _exit_tree() -> void:
 		RenderingServer.frame_pre_draw.disconnect(_submit_actors)
 	super._exit_tree()
 
+func _select_armorer_pose(attacker: BattleUnit, victim: BattleUnit) -> void:
+	attacker.select_qa_attack_variant(DIRECTIONAL.choose(display_point(attacker),display_point(victim)))
+
 func _on_attack(actor: BattleUnit, _victim: BattleUnit) -> void:
 	strikes[actor] = combat_elapsed
 	impacts.erase(actor)
@@ -48,22 +51,32 @@ func _process(delta: float) -> void:
 	super._process(delta)
 	if not combat_live or battle_finished or not directional_ready:
 		return
-	# Turn gently into depth on approach, then keep a fixed projection.
+	# Ease into the arena depth. Turn the sight line only as the formations
+	# converge. All actors and the sector receive the exact same linear map.
 	var weight := smoothstep(0.0, 2.15, combat_elapsed)
-	var basis := Transform2D(Vector2(1.0 + 0.16*weight, 0), Vector2(1.32*weight, 1.0 + 0.58*weight), Vector2.ZERO)
+	var left := INF
+	var right := -INF
+	for u: BattleUnit in units:
+		if is_instance_valid(u):
+			left = minf(left,u.position.x)
+			right = maxf(right,u.position.x)
+	var angle := 0.49 * weight * (1.0 - smoothstep(220,450,right - left))
+	var basis := Transform2D(Vector2(1.0 + 0.19*weight, -angle), Vector2(0.99*weight, 1.0 + 0.92*weight), Vector2.ZERO)
 	basis.origin = FOCUS - basis * FOCUS - Vector2(0, 30*weight)
-	# Respect extreme legal placements at both edges of the playfield.
-	var limit := 1.0
+	# Keep extreme legal deployments on the painted floor by reducing
+	# the projection as a whole. Never clamp just one projected actor.
+	var limit := Vector2.ONE
 	for u: BattleUnit in units:
 		if not is_instance_valid(u):
 			continue
-		var shift := (basis * u.position).x - u.position.x
-		if absf(shift) > 0.01:
-			var margin := (1160.0 - u.position.x) if shift > 0.0 else (u.position.x - 80.0)
-			limit = minf(limit, maxf(0.0, margin / absf(shift)))
-	basis.x.x = lerpf(1.0, basis.x.x, limit)
-	basis.y.x *= limit
-	basis.origin.x *= limit
+		var shift := basis * u.position - u.position
+		for axis in [0,1]:
+			if absf(shift[axis]) > 0.01:
+				var edge := Vector2(1160,452) if shift[axis] > 0 else Vector2(80,213)
+				limit[axis] = minf(limit[axis],clampf((edge[axis]-u.position[axis])/shift[axis],0.0,1.0))
+	basis.x = Vector2.RIGHT + (basis.x - Vector2.RIGHT) * limit
+	basis.y = Vector2.DOWN + (basis.y - Vector2.DOWN) * limit
+	basis.origin *= limit
 	view = basis
 	armory_hazard.floor_view = view
 
@@ -79,6 +92,7 @@ func _submit_actors() -> void:
 		var draw := actor.transform
 		draw.origin = display_point(actor)
 		RenderingServer.canvas_item_set_transform(actor.get_canvas_item(), draw)
+		RenderingServer.canvas_item_set_z_index(actor.get_canvas_item(), int(draw.origin.y))
 
 	for child in units_layer.get_children():
 		if child is Line2D and child.has_meta("armory_origin"):
@@ -158,7 +172,7 @@ func _layout_unit_captions() -> void:
 		var ink := sprite.global_transform * rect
 		ink.position += display_point(actor) - actor.position
 		occupied.append(ink)
-	visible_actors.sort_custom(func(a: BattleUnit, b: BattleUnit) -> bool: return a.position.y < b.position.y)
+	visible_actors.sort_custom(func(a: BattleUnit, b: BattleUnit) -> bool: return display_point(a).y < display_point(b).y)
 	for actor in visible_actors:
 		var shift := display_point(actor) - actor.position
 		var hp := actor.health_bar
@@ -179,6 +193,10 @@ func _layout_unit_captions() -> void:
 			occupied.append(chosen)
 	_project_effects()
 	_layout_projected_floats(occupied)
+	if combat_live and not battle_finished and (jack_occlusion_enabled or jack_occlusion_probe):
+		_jack_occlusion.update(units,units_layer,jack_occlusion_enabled,view)
+	else:
+		_jack_occlusion.clear()
 
 func _layout_projected_floats(occupied: Array[Rect2]) -> void:
 	var area := Rect2(8,145,1264,411)
