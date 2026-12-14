@@ -287,12 +287,21 @@ for row,(i,t) in enumerate(rows):
             v.x*=1.012
         rim.append(v)
         blend.append(weights[a]*(1-t)+weights[b]*t)
-surface('Cowl',rim,n,[hood,binding,lining,edge],lambda i,j:3 if i in (7,10) else 2 if i>=12 else 1 if i>=8 or (i==6 and j%8==0) else 0,blend)
+# Close the back of the opening with a pleated dark lining behind the cheeks.
+# The last existing row is already a near-point. Return to the jaw at depth.
+for width,depth in [(.28,.46),(.39,.52),(.405,.586),(.27,.575),(.018,.536)]:
+    for j in range(n):
+        a=tau*j/n
+        h=1.91+cos(a)*(.39 if cos(a)>0 else .62)
+        rim.append(xyz((width*sin(a),h,depth-.14*max(0,-cos(a)))))
+        blend.append(min(1,max(0,(h-1.21)/.63)))
+braid=material('Burnished',(.194,.087,.027),.46)
+surface('Cowl',rim,n,[hood,binding,lining,braid],lambda i,j:3 if i in (7,10) else 2 if i>=12 else 1 if i>=8 or (i==6 and j%8==0) else 0,blend)
 
 # Bias-cut shoulder cape set into the hood, with alternating deep folds.
 points,weights=[],[]
-for row in range(13):
-    t=row/12
+for row in range(14):
+    t=row/12 if row<12 else (.935 if row==12 else 1.)
     for j in range(n):
         a=tau*j/n
         fold=.067*sin(10*a+1.45*t)+.029*cos(16*a-2*t)
@@ -302,6 +311,6 @@ for row in range(13):
         z=cos(a)*(.372+.26*t)+.187*front**4+fold*.7
         points.append(xyz((x,h,z)))
         weights.append(.58*(1-t)**2)
-surface('Mantlet',points,n,[velvet,binding,edge],lambda i,j:2 if i==11 or (i==9 and j%8==0) else int(i in (9,10)),weights)
+surface('Mantlet',points,n,[velvet,binding,braid],lambda i,j:2 if i==11 else int(i in (10,12)),weights)
 
 bpy.ops.export_scene.gltf(filepath=sys.argv[-1],export_format='GLB',export_skins=True,export_animations=False)
