@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.23 (2026-12-14)** Added gaze, lid and asymmetric eyebrow animation, skin shading and tapered beard geometry to the QA model.
+
 **Table 3D V0.22 (2026-12-14)** Replaced portrait projection on the QA dealer with modeled facial features, tapered locks, hood shading and runtime eye, beard and finger motion.
 
 **Table 3D V0.21 (2026-12-14)** Updated the Blender dealer source and GLB and added live workflow triggers for model and fabric changes.

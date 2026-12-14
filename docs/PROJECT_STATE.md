@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.23 (2026-12-14)** Live QA dealer uses 25 bones with independent irises, lids and eyebrows. Thin tapered beard locks replace the previous broad strips.
+
 **Table 3D V0.22 (2026-12-14)** The QA hall uses a modeled face with separate eye surfaces, lip and cheek geometry and independent locks. The seated upper body has 19 bones. Production remains unchanged.
 
 **Table 3D V0.21 (2026-12-14)** The QA dealer has a reshaped cowl, lined opening, burnished edging, wider mantle, sculpted hands and revised beard on the original eight-bone rig.
