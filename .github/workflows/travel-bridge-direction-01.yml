@@ -2,15 +2,14 @@ name: Travel Bridge A/B experiment
 
 on:
   push:
-    branches: [qa/travel-bridge-direction-01-01]
+    branches: [qa/travel-bridge-direction-01]
     paths:
       - '.github/workflows/travel-bridge-direction-01.yml'
       - 'scenes/dev/travel_bridge_ab_preview.tscn'
       - 'scripts/dev/travel_bridge_ab_preview.gd'
       - 'scripts/dev/travel_bridge_ab_capture.gd'
-      - 'scripts/dev/travel_whispering_well_experiment.gd'
-      - 'shaders/travel_well_experiment_mist.gdshader'
-      - 'tests/unit/test_travel_whispering_well_experiment.gd'
+      - 'scripts/dev/travel_bridge_baseline.gd'
+      - 'scripts/travel/cinematic_v5/road_v5.gd'
   workflow_dispatch:
 
 permissions:
