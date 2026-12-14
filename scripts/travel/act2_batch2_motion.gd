@@ -239,6 +239,12 @@ func _sample(keys: Array,t: float,base: Dictionary) -> Dictionary:
 		result.show=bool(prev[4])
 	return result
 
+# Integral of a linear run-up. Gear, stone and flour use one replayable clock.
+func _drive_seconds(t: float) -> float:
+	var since := maxf(0.0,t-4.9)
+	const RUN_UP := 0.84
+	return since*since/(2.0*RUN_UP) if since<RUN_UP else since-RUN_UP*0.5
+
 func _stage_layer(key: String,t: float) -> void:
 	var spec: Dictionary=profile.layers[key]
 	var base := {"pose":0,"at":_vec(spec.at),"show":not bool(spec.get("hidden",false))}
@@ -275,7 +281,7 @@ func _stage_layer(key: String,t: float) -> void:
 		shadow.position=value.at
 		shadow.visible=value.show and not (key=="boatman")
 	node.visible=value.show
-	node.rotation=(t-4.9)*1.5 if key=="gear" and spin else 0.0
+	node.rotation=_drive_seconds(t)*1.5 if key=="gear" and spin else 0.0
 	if key=="smoke":
 		node.modulate.a=0.65+0.15*sin(t*2.0)
 
@@ -288,12 +294,15 @@ func seek(time: float) -> void:
 	for key in layer_nodes:
 		_stage_layer(key,elapsed)
 	if profile.folder=="mill":
-		var spin_time := maxf(0.0,elapsed-4.9) if motion.get("spin",false) else 0.0
+		var spin_time := _drive_seconds(elapsed) if motion.get("spin",false) else 0.0
 		(plate.material as ShaderMaterial).set_shader_parameter("turns",spin_time)
 		for i in flour_particles.size():
 			var particle := flour_particles[i]
-			var u := fposmod(spin_time*1.6+i*0.073,1.0)
+			var age := maxf(0.0,elapsed-5.06)
+			var u := fposmod(age*(1.46+0.08*float(i%4))+i*0.073,1.0)
+			var spread := sin(i*7.13)
+			var release := smoothstep(0.0,0.45,age-u*0.55)
 			particle.visible=spin_time>0.0
-			particle.position=Vector2(1010.0+sin(i*7.13)*15.0+u*sin(i*2.34)*9.0,461.0+u*76.0)
-			particle.modulate.a=sin(u*PI)*0.65
+			particle.position=Vector2(1010.0+spread*(6.0+u*17.0)+u*u*11.0,461.0+u*u*76.0)
+			particle.modulate.a=sin(u*PI)*release*0.85
 			particle.scale=Vector2.ONE*(0.45+float(i%3)*0.28)
