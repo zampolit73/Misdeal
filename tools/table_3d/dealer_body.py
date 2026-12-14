@@ -1,4 +1,4 @@
-"""Original Misdeal seated upper body. Blender 4.3.2, factory empty scene.
+"""Misdeal seated upper body with CC0 hm08 anatomy. Blender 4.3.2, factory empty scene.
 blender -b --factory-startup -t 2 --python-exit-code 1 -P tools/table_3d/dealer_body.py -- /tmp/body.glb
 Coordinates below are the table prototype's local axes, before WIZARD_SCALE.
 """
@@ -129,74 +129,25 @@ for i,(y,w,d) in enumerate(rows):
 garment('Mantle',pts,n,[{'Chest':1}]*len(rows),
         lambda i,j: 1 if min(j,63-j) in (5,) else 0)
 
+from pathlib import Path
+import runpy
+source=Path(__file__).resolve().parent
+anatomy=runpy.run_path(str(source/'dealer_anatomy.py'))
+
 def make_hand(side,s):
-    # Union palm, thenar pad and curved digits before smoothing and reduction.
-    parts=[]
-    def pad(x,y,z,rx,ry,rz,tilt=0):
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=10,location=xyz((side*x,y,z)))
-        p=bpy.context.object
-        p.scale=(rx,rz,ry)
-        p.rotation_euler.x=tilt
-        parts.append(p)
-    pad(1.715,.434,1.486,.141,.097,.208)
-    pad(1.724,.404,1.645,.189,.106,.18)
-    pad(1.613,.393,1.634,.106,.093,.149)
-    pad(1.48,.384,1.76,.071,.074,.148,.26)
-    pad(1.456,.353,1.848,.056,.052,.086,.34)
-    pad(1.555,.406,1.675,.077,.081,.151)
-    # Continuous digit sections. Raised proximal joints, flexion valleys,
-    # flattened nail bed and a rounded pad at the leather contact point.
     lengths=[.419,.454,.409,.328]
     def shaft(i,t):
         x=1.724+(i-1.5)*(.091+.025*min(1,max(0,t*1.48)))
         return x,1.738+lengths[i]*t
-    for i,length in enumerate(lengths):
-        x=1.724+(i-1.5)*.091
-        pad(x,.439,1.717,.058,.103-.004*i,.094)
-        pad(x,.49-i*.004,1.632,.023,.032,.141,-.19)
-        sections=[(-.16,.428,.035,.041),(.0,.447,.052,.074),
-          (.16,.446,.049,.061),(.32,.425,.046,.054),(.402,.42,.045,.051),
-          (.46,.417,.05,.058),(.512,.412,.048,.052),(.55,.404,.043,.046),
-          (.68,.384,.042,.044),(.726,.376,.044,.047),(.77,.37,.043,.045),
-          (.83,.358,.041,.044),(.91,.348,.040,.048),(.976,.341,.038,.041),
-          (1.016,.34,.031,.037),(1.044,.34,.02,.026),(1.057,.34,.005,.009)]
-        contour=[]
-        for t,h,w,d in sections:
-            x,z=shaft(i,t)
-            h+=(.014-.005*i)*max(0,1-abs(t-.46)*2.1)
-            for k in range(16):
-                a=tau*k/16
-                contour.append(xyz((side*(x+w*cos(a)*(.89 if i==3 else 1)),h+d*sin(a),z)))
-        last=len(contour)-16
-        polygons=[(j+k,j+(k+1)%16,j+16+(k+1)%16,j+16+k) for j in range(0,last,16) for k in range(16)]
-        polygons.extend([tuple(reversed(range(16))),tuple(range(last,last+16))])
-        m=bpy.data.meshes.new("Digit form")
-        m.from_pydata(contour,[],polygons)
-        if side<0: m.flip_normals()
-        o=bpy.data.objects.new("Digit form",m)
-        scene.collection.objects.link(o)
-        parts.append(o)
-    bpy.ops.object.select_all(action='DESELECT')
-    for p in parts:
-        p.select_set(True)
-    hand=parts[0]
+    mesh=bpy.data.meshes.new("Palm"+s)
+    points,faces=anatomy['palm'](side,xyz)
+    mesh.from_pydata(points,[],faces)
+    mesh.update()
+    hand=bpy.data.objects.new("Hand"+s,mesh)
+    scene.collection.objects.link(hand)
     bpy.context.view_layer.objects.active=hand
-    bpy.ops.object.join()
-    bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
-    hand.name='Hand'+s
-    hand.data.remesh_voxel_size=.009
-    bpy.ops.object.voxel_remesh()
-    smooth=hand.modifiers.new('Tendons','SMOOTH')
-    smooth.factor=.75
-    smooth.iterations=4
-    bpy.ops.object.modifier_apply(modifier=smooth.name)
-    dec=hand.modifiers.new('Reduce','DECIMATE')
-    dec.ratio=.154
-    bpy.ops.object.modifier_apply(modifier=dec.name)
     hand.data.materials.append(skin)
     # Bind-space coordinates for warm knuckles and flexion creases.
-    # The remesh may keep a UV map from the original palm sphere. Godot
-    # samples TEXCOORD_0, so export only the authored rest coordinates.
     while hand.data.uv_layers:
         hand.data.uv_layers.remove(hand.data.uv_layers[0])
     uv=hand.data.uv_layers.new(name='HandRest')
@@ -207,7 +158,7 @@ def make_hand(side,s):
     # Taper them around the sides of the phalanx, outside the nail beds.
     for v in hand.data.vertices:
         x,h,z=abs(v.co.x),v.co.z,-v.co.y
-        if x<1.505 or z<1.78:continue
+        if x<1.501 or z<1.78:continue
         pitch=.091+.025*min(1,max(0,(z-1.738)*3.54))
         i=min(3,max(0,round((x-1.724)/pitch+1.5)))
         d=(x-1.724)/pitch-(i-1.5)
@@ -216,7 +167,7 @@ def make_hand(side,s):
         mask=max(0,min(1,(h-middle)*22))*max(0,1-(2.4*d)**2)
         w=t-.22*d*d+.008*sin(x*95+i)
         loss=sum(strength*exp(-((w-loc)/width)**2) for loc,width,strength in
-                 [(.434,.022,.003),(.489,.021,.005),(.535,.023,.0025),(.762,.021,.0028),(.794,.017,.0021)])
+                 [(.423,.021,.004),(.472,.019,.006),(.506,.018,.004),(.558,.019,.003),(.742,.018,.0046),(.784,.016,.0032)])
         v.co.z-=mask*loss
     hand.data.update()
     def finger_weights(v):
@@ -236,7 +187,7 @@ def make_hand(side,s):
         piece.data.materials.append(mat)
         piece.vertex_groups.new(name='Digit'+s+str(i)).add([v.index for v in piece.data.vertices],1.,'REPLACE')
         parts.append(piece)
-    # Fit the plates directly onto the smoothed remesh. Sink the perimeter
+    # Fit the plates directly onto the relaxed knuckle surface. Sink the perimeter
     # slightly so each free edge meets its pad even during a tap.
     from mathutils.bvhtree import BVHTree
     shell=BVHTree.FromPolygons([v.co for v in hand.data.vertices],
@@ -245,7 +196,8 @@ def make_hand(side,s):
         normal=Vector((tilt,-.28,1.)).normalized()
         cross=Vector((1,0,-tilt)).normalized()
         along=cross.cross(normal)
-        center=xyz((x,.384,z))
+        if digit<0:along-=cross*.40*side
+        center=xyz((x,.330,z))
         plate=[]
         for row,taper in enumerate((.57,.85,.97,1.,1.,.99,.97,.93,.79)):
             t=(row-4)/4
@@ -268,31 +220,31 @@ def make_hand(side,s):
             parts.append(o)
         else:
             mount(digit,nail)
-    nail_plate(side*1.442,1.877,.030,.038,-.36*side,-1)
+    nail_plate(side*1.418,1.857,.016,.023,-.18*side,-1)
     for i,length in enumerate(lengths):
-        nail_plate(side*shaft(i,.94)[0],1.738+length*.934,
-                   .025 if i<3 else .021,.037 if i<3 else .030,0,i)
+        nail_plate(side*[1.549,1.664,1.781,1.899][i],1.738+length*.902,
+                   .018 if i<3 else .014,.027 if i<3 else .021,0,i)
         if i==3: continue
-        x=side*shaft(i,.219)[0]
-        z=shaft(i,.219)[1]
+        x=side*(shaft(i,.246)[0]+[.006,.006,.006][i])
+        z=shaft(i,.246)[1]
         for offset in (-.014,.014,0):
-            bpy.ops.mesh.primitive_torus_add(major_segments=24,minor_segments=6,major_radius=.058,
-                minor_radius=.011 if not offset else .005,location=xyz((x,.451-offset*.29,z+offset)))
+            bpy.ops.mesh.primitive_torus_add(major_segments=24,minor_segments=6,major_radius=[.044,.048,.047][i],
+                minor_radius=.011 if not offset else .005,location=xyz((x,.422-offset*.20,z+offset)))
             bpy.context.object.rotation_euler.x=1.29
-            bpy.context.object.scale.x=.89
+            bpy.context.object.scale.x=.96
             mount(i,brass)
         if i==1:
             # Thin stepped bezel around an oval garnet, with eight claws.
-            for h,r,mat in [(.505,.052,brass),(.523,.036,gem)]:
+            for h,r,mat in [(.468,.048,brass),(.486,.033,gem)]:
                 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=r,location=xyz((x,h,z)))
                 bpy.context.object.scale=(.94,1.17,.54)
                 mount(i,mat)
-            bpy.ops.mesh.primitive_torus_add(major_segments=24,minor_segments=6,major_radius=.037,minor_radius=.0045,location=xyz((x,.522,z)))
+            bpy.ops.mesh.primitive_torus_add(major_segments=24,minor_segments=6,major_radius=.037,minor_radius=.0045,location=xyz((x,.485,z)))
             bpy.context.object.scale.y=1.22
             mount(i,brass)
             for k in range(8):
                 a=tau*k/8
-                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.0065,location=xyz((x+.036*cos(a),.527,z+.043*sin(a))))
+                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.0065,location=xyz((x+.036*cos(a),.490,z+.040*sin(a))))
                 mount(i,brass)
     bpy.ops.object.select_all(action='DESELECT')
     for piece in parts: piece.select_set(True)
@@ -359,6 +311,7 @@ for side,s in [(-1,'L'),(1,'R')]:
             expansion=.045+.205*crest-.057*sin(phase)+.23*lip-.135*pinch
             expansion+=.054*cos(16*a+u*.46+side*.76)*(.5+.5*drag)
             drape.append(base+strength*((base-center)*expansion-axis*.032*crest))
+    drape=runpy.run_path(str(source/'dealer_cloth.py'))['settle'](drape,n,'Drape'+s)
     garment('Sleeve'+s,drape,n,skin_rows,lambda i,j:2 if i in (15,20,43,55) else 1 if 44<=i<=54 else 0)
     make_hand(side,s)
 
@@ -402,7 +355,7 @@ flesh=material('Weathered',(.192,.088,.056))
 lips=material('Vermilion',(.081,.026,.018))
 crease=material('Crease',(.065,.017,.011))
 dark=material('Pupil',(.003,.001,.001))
-white=material('Sclera',(.209,.146,.10))
+white=material('Sclera',(.13,.084,.057))
 amber=material('Iris',(.096,.046,.012))
 glint=material('Catchlight',(.97,.83,.59))
 ash=material('IronGrey',(.161,.145,.127))
@@ -442,74 +395,41 @@ def oval(x,y,z,w,h,d,mat,bone='Head'):
         rows.append([(x+w*sin(a)*cos(tau*j/16),y+h*cos(a),z+d*sin(a)*sin(tau*j/16)) for j in range(16)])
     loft(rows,mat,bone)
 
-# Irregular spacing across the brow, nasion, alae, philtrum and chin.
-# The sculpt is in rig space and remains independent of the surface map.
-profile=[(2.47,.01,.40,.02),(2.40,.226,.41,.23),(2.31,.305,.42,.29),
- (2.22,.316,.426,.297),(2.142,.309,.435,.30),(2.087,.309,.44,.288),
- (2.04,.307,.45,.265),(2.00,.316,.46,.265),(1.935,.311,.47,.269),
- (1.89,.298,.48,.263),(1.825,.284,.49,.266),(1.765,.272,.495,.262),
- (1.69,.246,.516,.249),(1.625,.209,.535,.247),(1.56,.136,.56,.211),
- (1.52,.015,.56,.03)]
-def depth(x,y,w,c,d,a):
-    u=abs(x)
-    def hill(cx,cy,rx,ry):
-        return exp(-((u-cx)/rx)**2-((y-cy)/ry)**2)
-    brow=2.080+.224*u-.28*u*u+.007*sin(x*19)
-    lid=2.023+.012*cos((u-.135)*25)
-    relief=(.070*hill(.14,brow,.115,.044)-.041*hill(.137,2.044,.079,.029)
-       +.044*hill(.166,1.958,.098,.061)-.026*hill(.217,1.836,.049,.11)
-       +.014*hill(.144,lid-.011,.075,.015)-.009*hill(.136,lid-.026,.076,.008)
-       +.098*hill(0,1.995,.042,.139)+.079*hill(0,1.925,.061,.092)
-       +.068*hill(.003,1.872,.049,.041)+.072*hill(.06,1.875,.032,.024)
-       -.029*hill(.045,1.852,.019,.011)-.019*hill(.002,1.827,.062,.012)
-       +.052*hill(.043,1.778,.112,.064)-.019*hill(.10+.45*(1.87-y),1.819,.013,.076)
-       -.014*hill(.022+.15*(y-2.1),2.135,.008,.052)+.043*hill(.02,1.639,.114,.051))
-    for k in range(3):
-        relief-=.004*hill(.10,2.168+k*.029+.006*cos(39*x+k)+.15*u*u,.121,.005)
-    for k in range(3):
-        relief-=.006*hill(.234,2.025-.013*k+(.29-.28*k)*(u-.221),.045,.004)
-    return c+d*cos(a)+max(0,cos(a))**2*relief
-rows=[]
-for i in range(len(profile)-1):
-    for q in range(6):
-        y,w,c,d=[a+(b-a)*q/6 for a,b in zip(profile[i],profile[i+1])]
-        row=[]
-        for j in range(104):
-            a=tau*j/104
-            a-=.47*sin(a)
-            x=w*sin(a)
-            row.append((x,y,depth(x,y,w,c,d,a)))
-        rows.append(row)
-loft(rows[::-1],flesh)
+# Fitted hm08 surface. Bind the orbital rim to the same moving eyelid
+# as the foreground lashes, leaving the bony brow stationary.
+head_points,head_faces=anatomy["head"](xyz)
+P.extend(head_points)
+F.extend(head_faces)
+for face in head_faces:
+    v=sum((P[i] for i in face),Vector())/len(face)
+    area=(v.x/.119)**2+((v.z-1.735+.013*(v.x/.119)**2)/.030)**2
+    M.append((crease if -v.y<.776 else lips) if area<1 and -v.y>.754 else flesh)
+W.extend(['Head']*len(P))
 cranium=len(P)
 for side in (-1,1):
     suffix='L' if side<0 else 'R'
     blink='Blink'+suffix
     iris='Iris'+suffix
     lid='Lid'+suffix
-    def eye(t):
-        return side*(.071+.142*t),2.040+.004*t-.004*cos(2*pi*t)+side*.002,.735-.057*t+.025*sin(pi*t)
-    rows=[]
-    for i in range(19):
-        t=i/18
-        x,y,z=eye(t)
-        rows.append([(x,y+(v-.56)*.029*sin(pi*t),z+.012*sin(pi*t)*sin(pi*v)) for v in [0,.25,.5,.75,1]])
-    loft(rows[::-1] if side>0 else rows,white,blink,False)
-    for upper in (True,False):
-        line=[]
-        for i in range(17):
-            t=i/16
-            x,y,z=eye(t)
-            line.append((x,y+(.016 if upper else -.018)*sin(pi*t),z+.004,.0020+(.011 if upper else .007)*sin(pi*t),.012))
-        sweep(line,flesh,8,lid if upper else 'Head')
-        if upper:
-            sweep([(x,y-r*.81,z+.008,r*.26,.0035) for x,y,z,r,d in line],crease,6,lid)
-    x,y,z=eye(.465)
+    # The sclera and iris sit behind the natural opening of the lids.
+    oval(side*.137,2.043,.658,.082,.069,.056,white,blink)
+    x,y,z=side*.135,2.042,.693
     oval(x,y+.001,z+.012,.023,.016,.008,dark,iris)
-    oval(x,y+.001,z+.015,.019,.015,.008,amber,iris)
-    oval(x,y+.001,z+.020,.010,.010,.006,dark,iris)
+    oval(x,y+.001,z+.015,.019,.018,.008,amber,iris)
+    oval(x,y+.001,z+.020,.0105,.012,.006,dark,iris)
     oval(x-.008,y+.005,z+.027,.0025,.0025,.0025,glint,iris)
     oval(x+.009,y-.006,z+.026,.0017,.0017,.002,glint,iris)
+    # Catch the light along the lower waterline and darken the lash root.
+    for upper in (True,False):
+        line=[]
+        for j in range(21):
+            t=j/20
+            u=sin(pi*t)
+            xx=.075+t*.126
+            yy=2.041+.004*t+(.017 if upper else -.016)*u+.002*side
+            zz=.695+.021*u+.010*(.50-t)
+            line.append((side*xx,yy,zz,.0002+.0018*u,.0018*u))
+        sweep(line,crease if upper else flesh,5,lid if upper else 'Head')
     # Raised brows: a dark underlayer and individual salt-and-pepper hairs.
     for j in range(22):
         strand=[]
@@ -517,12 +437,12 @@ for side in (-1,1):
         for k in range(10):
             t=k/9
             xx=.043+.208*t+.007*sin(12*j+t)
-            yy=2.067+.028*u+.031*sin(t*2.65)-.019*t*t+.006*sin(6*t+3*u)+side*.004+.004*sin(7*j+t*8)
+            yy=2.067+.028*u+.031*sin(t*2.65)-.019*t*t+.006*sin(6*t+3*u)+side*.004+.005*sin(7*j+t*8)
             zz=.789-.135*t**2+.019*sin(t*3.1415)+.004*cos(j*5+t)-.025*t+.007*sin(pi*t)
-            r=(.0002+.0033*sin(pi*t)**.67)*(1+.4*sin(j))
+            r=(.0002+.00365*sin(pi*t)**.67)*(1+.4*sin(j))
             strand.append((side*xx,yy,zz,r,r*.73))
         sweep(strand,coal if j%4 else ash,4,'Brow'+suffix)
-    oval(side*.052,1.853,.841,.015,.006,.006,crease)
+
 # Jaw and beard base and tapered locks.
 for i in range(17):
     t=i/16
@@ -565,7 +485,7 @@ for side in [-1,1]:
             x=.002+.186*t**.76+.019*u*t+.007*sin(3*u+t*6)
             y=1.841-.074*u-.032*t-.151*t**2.8+.009*cos(7*t+u*2)+.005*side+.006*sin(5*j+5*t)
             z=.827+.037*sin(t*pi)-.051*t+.014*u+.009*cos(j*3)+.044*t**4
-            r=.00035+.012*sin(pi*t)**.72
+            r=.00035+.010*sin(pi*t)**.72
             path.append((x*side,y,z,r,r*.94))
         guides.append((path,'Head'))
         sweep(path,hair[j%5],6)
@@ -575,12 +495,10 @@ for side in [-1,1]:
         sweep(whisker,coal if j%3 else salt,4)
 for j in range(-7,8):
     u=j/7
-    sweep([(.092*u,1.685-.012*abs(u),.788,.002,.003),
+    sweep([(.092*u,1.691-.012*abs(u),.788,.002,.003),
            (.119*u,1.653,.843,.009,.012),
            (.136*u,1.605,.869,.012,.014),
            (.142*u+.009*sin(j),1.52+.026*cos(j),.876,.001,.001)],hair[j%5],5,'Beard')
-for dy,r,mat in [(.012,.016,lips),(-.015,.018,lips),(0,.0035,crease)]:
-    sweep([(i*.010,1.727+dy-.012*(i/10)**2+.002*sin(i*.36),.824-.047*(i/10)**2+(.015 if dy==0 else 0),r*(1-(i/11)**2),r) for i in range(-10,11)],mat)
 mesh=bpy.data.meshes.new('Visage')
 mesh.from_pydata(P,[],F)
 mesh.update()
@@ -626,6 +544,14 @@ mesh.uv_layers.active_index=0
 mesh.uv_layers[0].active_render=True
 def face_weight(v):
     joint=W[v.index]
+    if v.index<cranium:
+        x,y,z=abs(v.co.x),v.co.z,-v.co.y
+        t=anatomy['smooth']
+        side='L' if v.co.x<0 else 'R'
+        w=t(.061,.102,x)*t(.219,.171,x)*t(.654,.697,z)
+        lid=t(2.042,2.055,y)*t(2.113,2.059,y)*w
+        brow=t(2.059,2.094,y)*t(2.16,2.116,y)*w*.44
+        return {'Head':1-lid-brow,'Lid'+side:lid,'Brow'+side:brow}
     if joint.startswith('Lid') or joint.startswith('Brow'):
         t=max(0,min(1,(abs(v.co.x)-.071)/.142))
         w=sin(t*pi) if joint.startswith('Lid') else 1-.65*t
@@ -717,8 +643,6 @@ surface('Mantlet',points,n,[velvet,binding,braid],lambda i,j:2 if i==11 else int
 # Keep image source paths relative to this script. Both resources ship inside
 # the QA GLB. The player import graph has no dependency on the authoring PNGs.
 bpy.app.driver_namespace['misdeal_guides']=guides
-from pathlib import Path
-source=Path(__file__).resolve().parent
 face_tex=bpy.data.images.load(str(source/'face.png'))
 weave_tex=bpy.data.images.load(str(source/'brocade.png'))
 def map_material(m,img):
@@ -733,7 +657,7 @@ for m in (flesh,lips,ash,coal,salt):
     map_material(m,face_tex)
 for m in (velvet,hood):
     map_material(m,weave_tex)
-import runpy
 runpy.run_path(str(source/'dealer_regalia.py'))['tailor'](material,bind,xyz,map_material)
 bpy.ops.export_scene.gltf(filepath=sys.argv[-1],export_format='GLB',export_skins=True,
     export_animations=False,export_image_format='JPEG',export_jpeg_quality=92)
+

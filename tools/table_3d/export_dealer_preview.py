@@ -1,6 +1,6 @@
 """Export a portable PBR review copy from the open dealer studio in Blender 4.3.2.
 
-blender -b Wizard30_Animated.blend --python-exit-code 1 -P tools/table_3d/export_dealer_preview.py -- Wizard30_Review.glb
+blender -b Wizard31_Animated.blend --python-exit-code 1 -P tools/table_3d/export_dealer_preview.py -- Wizard31_Review.glb
 Does not save the changes to the .blend. The QA game consumes body.glb instead.
 """
 from pathlib import Path
@@ -112,3 +112,4 @@ bpy.ops.export_scene.gltf(filepath=str(out),export_format='GLB',use_selection=Tr
     export_skins=True,export_animations=True,export_frame_range=True,export_force_sampling=True,
     export_animation_mode='ACTIVE_ACTIONS',export_tangents=True,export_image_format='JPEG',
     export_jpeg_quality=94)
+

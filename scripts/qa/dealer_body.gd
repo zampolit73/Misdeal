@@ -87,7 +87,7 @@ void fragment() {
 	float digits_mask = smoothstep(0.175,0.235,UV.x);
 	float pores = fract(52.982*fract(dot(floor(UV*vec2(88.0,106.0)),vec2(0.06711,0.00584))));
 	float pigment = 0.93+0.14*pores+0.05*sin(36.0*UV.x+5.0*sin(y*23.0));
-	float fold = min(abs(along-0.52),abs(along-0.78));
+	float fold = min(abs(along-0.476),abs(along-0.752));
 	float aa = clamp(fwidth(along),0.012,0.125);
 	float bend = digits_mask*(1.0-smoothstep(0.009,0.018+aa*0.51,fold));
 	float crown = exp(-pow(abs(along-0.455)*11.0,2.0));
@@ -99,7 +99,13 @@ void fragment() {
 	float edge = pow(1.0-clamp(dot(NORMAL,VIEW),0.0,1.0),2.0);
 	float grazing = max(0.0,dot(NORMAL,normalize(vec3(-0.82,0.53,-0.21))));
 	float pad = exp(-pow(abs(along-0.735)*22.0,2.0))*digits_mask;
-	float tone = 0.92+0.20*tendon+0.19*crown+0.18*pad-0.31*bend-0.21*cuticle;
+	float tone = 0.94+0.24*tendon+0.19*crown+0.18*pad-0.37*bend-0.22*cuticle;
+	// A shallow cool vein crosses the back of the hand. Rest UVs keep it fixed
+	// during wrist turns, and the footprint broadens it at gameplay distance.
+	float axis=0.424+0.39*(y-0.28)+0.009*sin(42.0*y+7.208)+0.004*sin(73.0*y);
+	float spread=0.011+0.45*fwidth(UV.x);
+	float vein=exp(-pow(abs(UV.x-axis)/spread,2.0)-pow(abs(y-0.322)/0.137,4.0))*0.011/spread;
+	base*=vec3(1.0-0.19*vein,1.0-0.04*vein,1.0+0.03*vein);
 	ALBEDO = base*tone*occlusion*pigment+joint*vec3(0.089,0.035,0.014);
 	ALBEDO *= 1.0-0.50*edge;
 	EMISSION = vec3(0.19,0.089,0.043)*grazing*(0.32+edge)*pigment+ALBEDO*0.049;
@@ -107,7 +113,7 @@ void fragment() {
 	SPECULAR = 0.29;
 }
 """
-	skin.set_shader_parameter("complexion", Color("704635"))
+	skin.set_shader_parameter("complexion", Color("80523e"))
 	var metal := ShaderMaterial.new()
 	metal.shader = Shader.new()
 	metal.shader.code = """
@@ -151,7 +157,7 @@ void fragment(){
 					mesh.set_surface_override_material(j,filigree if mesh.name == &"Mantlet" else metal)
 				elif finish.resource_name.begins_with("Horn"):
 					finish.roughness = 0.48
-					finish.albedo_color = Color("694639")
+					finish.albedo_color = Color("815948")
 				elif finish.resource_name.begins_with("Garnet"):
 					finish.roughness = 0.32
 					finish.emission_enabled = true
@@ -213,16 +219,22 @@ void fragment(){
 	float hood=1.0-0.79*smoothstep(2.035,2.164,y+abs(x)*0.13);
 	vec3 skin=sample_rgb*(ao*(0.47+0.55*planes)+0.18*nose);
 	skin*=mix(vec3(1.0),vec3(1.10,0.90,0.83),cheek);
-	float fiber=(0.51+0.42*planes)*(0.50+0.50*rim);
-	vec3 hair=sample_rgb*vec3(0.96,1.0,1.06)*fiber;
+	float silver=1.0-smoothstep(1.54,1.94,y);
+	float fiber=(0.53+0.44*planes)*(0.56+0.44*rim);
+	vec3 ash=mix(sample_rgb,vec3(dot(sample_rgb,vec3(0.23,0.64,0.13))),0.52*silver);
+	vec3 hair=ash*vec3(0.94,1.01,1.11)*fiber;
 	float comb=sin((x+0.012*sin(20.0*y+25.0*x))*186.0);
 	hair*=1.0+0.125*comb*(1.0-smoothstep(1.57,1.81,y));
 	vec3 relief=mix(pigment.rgb*ao,mix(skin,hair,locks),painted);
 	ALBEDO=mix(relief,pigment.rgb,shine)*max(hood,shine*0.70);
 	float crease_light=max(0.0,dot(NORMAL,normalize(vec3(-0.89,0.19,0.39))));
 	float lantern=crease_light*hood*(0.27+0.73*rim);
-	EMISSION=ALBEDO*(0.11+shine*0.42+locks*0.34)+vec3(0.084,0.035,0.015)*lantern*(1.0-0.71*locks);
-	SPECULAR=0.16+0.14*shine-0.09*locks;
+	EMISSION=ALBEDO*(0.11+shine*0.42+locks*0.46)+vec3(0.084,0.035,0.015)*lantern*(1.0-0.71*locks);
+	// Cool light on the far jaw is kept off the sockets and scalp.
+	float moon=pow(max(0.0,dot(NORMAL,normalize(vec3(0.83,0.44,0.24)))),3.0);
+	float fringe=smoothstep(0.10,0.27,abs(x));
+	EMISSION+=vec3(0.070,0.107,0.161)*moon*hood*fringe*locks;
+	SPECULAR=0.19+0.14*shine-0.12*locks;
 	ROUGHNESS=0.66+0.24*locks-0.31*shine;
 }
 """

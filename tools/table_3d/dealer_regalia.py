@@ -6,9 +6,9 @@ import bpy
 import numpy as np
 
 
-def jacquard():
+def jacquard(width=1024):
     """Weave a symmetrical two-to-one repeat. Red silk, gold leaf and couching."""
-    width,height=1024,512
+    height=width//2
     Y,X=np.mgrid[:height,:width].astype(np.float32)
     X=(X+.5)/height-1
     Y=(Y+.5)/height-.5
@@ -72,13 +72,18 @@ def jacquard():
     rng=np.random.default_rng(3443)
     nap=rng.normal(0,.041,u.shape).astype(np.float32)
     threads=.83+.09*np.cos(tau*(X*151+Y*54))+.095*np.sin(tau*(X*87-Y*132))+nap
-    cloth=(.80+.15*np.cos(v*53)+.12*np.cos(X*11*pi)+nap)[...,None]*np.array([83.,8.,16.])
+    if width>=4096:
+        # Individually resolved fine silk filaments and cross-plies on the
+        # studio repeat. Stay below Nyquist at 2048 texels per unit.
+        threads+=.082*np.sin(tau*(X*628+Y*221+gold*1.7))
+        threads+=.053*np.cos(tau*(X*104-Y*577+silk*1.9))
+    cloth=(.80+.15*np.cos(v*53)+.12*np.cos(X*11*pi)+nap)[...,None]*np.array([83.,8.,16.],np.float32)
     cloth*=1-.65*(v>.369)[...,None]
     cloth+=np.exp(-((u+v*.58-.163)*53)**2)[...,None]*[58,10,7]
     cloth+=silk[...,None]*threads[...,None]*np.array([155.,22.,20.])
     wear=.96+.14*np.sin(43*X+32*Y)*np.sin(21*X-18*Y)
-    crest=gold*.92+.37*(np.roll(gold,2,0)-np.roll(gold,-2,0))
-    alloy=((.38+.80*crest)*threads*wear)[...,None]*np.array([211.,121.,53.])
+    crest=gold*.92+.37*(np.roll(gold,width//512,0)-np.roll(gold,-width//512,0))
+    alloy=((.38+.80*crest)*threads*wear)[...,None]*np.array([211.,121.,53.],np.float32)
     amount=np.minimum(1,gold*3.5)[...,None]
     rgb=cloth*(1-amount)+amount*alloy
     tex=bpy.data.images.new("Thorn embroidery",width,height,alpha=False)
@@ -291,3 +296,4 @@ def tailor(make_material,bind,xyz,map_material):
     welt('Cowl',96,[(6,.007),(11,.005)],'Burnished',bind)
     welt('Mantlet',96,[(7,.008),(10,.007),(12,.007)],'Burnished',bind)
     closures(make_material,bind,xyz)
+

@@ -56,9 +56,9 @@ void fragment(){
 	float wax=pow(max(0.0,dot(world_n,normalize(vec3(-0.89,0.44,-0.11)))),3.0);
 	float moon=pow(max(0.0,dot(world_n,normalize(vec3(0.83,0.54,-0.33)))),3.0);
 	float grazing=pow(1.0-facing,1.55);
-	vec3 velvet=vec3(0.39,0.145,0.049)*wax+vec3(0.105,0.178,0.29)*moon;
+	vec3 velvet=vec3(0.39,0.145,0.049)*wax+vec3(0.12,0.204,0.34)*moon;
 	float crest=pow(pleat,10.0)*sleeve;
-	vec3 rim=velvet*tuft*(0.23+0.81*grazing)+vec3(0.058,0.024,0.016)*crest;
+	vec3 rim=velvet*tuft*(0.26+0.84*grazing)+vec3(0.058,0.024,0.016)*crest;
 	// In the distance gold stitches share pixels with the red silk ground.
 	// Retain a dark silhouette and reserve highlights for the raised thread.
 	float gilt=smoothstep(0.063,0.31,weave.g)*border;
@@ -76,7 +76,7 @@ void fragment(){
 	METALLIC=0.15*gilt;
 	ROUGHNESS=0.94-0.13*nap-0.27*gilt;
 	EMISSION=ALBEDO*(0.105+0.09*border)+rim*(1.0-0.63*border)
-		+(0.79*gilt+bound)*vec3(0.43,0.23,0.069)*gleam;
+		+(0.68*gilt+0.85*bound)*vec3(0.43,0.23,0.069)*gleam;
 }
 """
 	var weave := Image.new()
@@ -122,7 +122,7 @@ void fragment(){
 	edge.name = "CostumeEdge"
 	edge.light_cull_mask = COSTUME_LAYER
 	edge.light_color = Color("85b4ed")
-	edge.light_energy = 2.62
+	edge.light_energy = 3.08
 	edge.omni_range = 5.2
 	edge.position = Vector3(2.75, 3.52, -3.32)
 	stage.add_child(edge)

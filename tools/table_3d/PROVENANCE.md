@@ -8,7 +8,7 @@ The GLB is a QA-only study under .gdignore, loaded from source by the preview
 scene. No release approval or third-party license grant implied. Review
 rights and complete distribution inventory before any runtime promotion.
 
-body.glb SHA-256 7b98928abca7005f895c5d42ae70a0505bba86dfe6adfac470b498cdb04a5f22
+body.glb SHA-256 643c5f437b6a7c1b3cd43c5cb622fd5291accf6bf407f5d062b2d0e98b835d7a
 
 Run the command in dealer_body.py from the project root for a new candidate.
 Recheck geometry, material appearance and digest before replacing this revision.
@@ -57,3 +57,17 @@ The owner requested a closer level of detail across the costume. The revised sea
 dealer_body.py runs dealer_regalia.py in the same Blender process. The latter constructs the repeating 1024 × 512 Thorn embroidery material from cubic strokes, reflected thread patterns, rails and deterministic wear using Blender's bundled NumPy. It creates fitted welt meshes, two garnet clasps and two strings of 35 and 39 individually modeled links. No material needs an external disk path at runtime. The embedded embroidery JPEG in this GLB has SHA-256 194a86dc08b12ad0605644bf90cc2fc913d9ccc9ba0c34c4fda1eb3c2d00ec4a.
 
 The new shader reads the trim and brocade from the GLB and still samples the existing sleeve reference from D416. Image provenance, QA scope and release limitations from V0.29 still apply. The packed Blender studio uses its own lights and extra fibers.
+
+## V0.31 — 2026-12-15
+
+The owner requested a hybrid anatomical rebuild while preserving the original seated wizard and 2D fallback. Source revision [MakeHuman a8bc2d54ff0ac92e78ff71431b1023eda42bf482](https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482) with [license split](../../licenses/makehuman-hm08/LICENSE.md) and [CC0 asset license](../../licenses/makehuman-hm08/LICENSE.ASSETS.md) archived from that revision. Checked the headers of both inputs, their Git object hashes and the asset license. Rights holders listed at release were Data Collection AB, Joel Palmius and Jonas Hauquier. Original target by Manuel Bastioni, copyright transferred in 2016. No MakeHuman engine, plugins, third-party textures or external scripts are shipped.
+
+Source paths within makehuman/data and exact SHA-256 digests
+
+- 3dobjs/base.obj — 8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c
+- targets/macrodetails/caucasian-male-old.target — b0d2b1d58cba0358af59833740e70229265f7da1c20a11240f4123b7192cfd6d
+- Derived hm08.json — 34d61de9a245887e96ce47a74bf3f4c000692ebd5a569d018d12035a5dda7702
+
+Run `python tools/table_3d/extract.py /path/to/makehuman/data` only to regenerate the supplied CC0 excerpt from these exact sources. The file contains the aged head and one hand with joint centers. The Blender generator reads that excerpt locally. dealer_anatomy.py remaps facial planes, lids and expression and fits the hands through the joint centers and pad constraints. dealer_cloth.py settles the sleeve cages under gravity in Blender with pinned edges before skinning. The runtime export contains the fixed drape, 162,228 triangles, the existing 25-bone rig and three embedded images. No new game dependency. Project-authored costume and characters, V0.29 face and brocade sources, QA scope, generation terms and distribution checks still apply. The CC0 grant on source data is not a grant on the combined project.
+
+The separate studio rebuilds the thread repeat from the authored curves at 4096 × 2048. The runtime uses 1024 × 512 for the same repeat. Studio-only fibers, lighting, camera action and portable review maps are not replacements for gameplay evidence.

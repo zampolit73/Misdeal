@@ -328,3 +328,8 @@ Twelve generated project-origin cutouts in approved C style, lossless WebP 384×
 Typography A: Regular, Bold, Italic and Bold Italic share one canonical licensed package in `assets/fonts/liberation/`.
 
 Regular, Bold, Italic and Bold Italic from [Liberation Fonts](https://github.com/liberationfonts/liberation-fonts), unmodified. Digitized data copyright (c) 2010 Google Corporation with Reserved Font Arimo, Tinos and Cousine. Copyright (c) 2012 Red Hat, Inc. with Reserved Font Name Liberation. Distributed under the [SIL Open Font License 1.1](assets/fonts/liberation/OFL.txt).
+
+
+## qa-dealer-hm08-031
+
+The optional 3D table uses fitted head and hand geometry from [MakeHuman hm08](https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482), base.obj and caucasian-male-old.target. The source asset license is [CC0 1.0](licenses/makehuman-hm08/LICENSE.ASSETS.md). Copyright (C) 2020 Data Collection AB, Joel Palmius and Jonas Hauquier. Original target copyright (C) 2014 Manuel Bastioni, transferred in 2016. Cropped, aged, reshaped and rigged for the seated Misdeal dealer. No upstream program code is bundled. The CC0 reference applies to those source assets only. See [provenance](tools/table_3d/PROVENANCE.md) for the additional project inputs.

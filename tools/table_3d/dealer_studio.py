@@ -6,7 +6,16 @@ blender -b --factory-startup --python-exit-code 1 -P tools/table_3d/dealer_body.
 """
 import bpy,os
 from mathutils import Vector
+from pathlib import Path
+import runpy
 s=bpy.context.scene
+# Only the studio and review export need the full 4K working repeat.
+# Generate it from vector curves, replacing the packed 1K game map.
+previous=bpy.data.images['Thorn embroidery']
+lace=runpy.run_path(str(Path(__file__).with_name('dealer_regalia.py')))['jacquard'](4096)
+previous.user_remap(lace)
+bpy.data.images.remove(previous)
+lace.name='Thorn embroidery'
 s.render.engine='CYCLES'
 s.cycles.samples=112
 s.cycles.use_denoising=False
@@ -103,7 +112,7 @@ def add_fibers():
     from random import Random
     rng=Random(104)
     hair_mats=[]
-    for i,col in enumerate([(.026,.016,.012),(.105,.081,.062),(.190,.164,.132),(.315,.308,.284)]):
+    for i,col in enumerate([(.026,.016,.012),(.127,.107,.09),(.232,.222,.209),(.415,.408,.387)]):
         m=bpy.data.materials.new('Whiskers '+str(i))
         m.diffuse_color=(*col,1)
         m.roughness=.78
@@ -124,12 +133,12 @@ def add_fibers():
         ob.matrix_world=rig.matrix_world.copy()
         for guide,parent in guides:
             if parent!=bone:continue
-            for j in range(28 if bone=='Beard' else 22):
+            for j in range(41 if bone=='Beard' else 29):
                 sp=strokes.splines.new('NURBS')
                 sp.points.add(len(guide)-1)
                 sp.order_u=3
                 sp.use_endpoint_u=True
-                sp.material_index=rng.choices([0,1,2,3],[.22,.40,.26,.12])[0]
+                sp.material_index=rng.choices([0,1,2,3],[.21,.33,.31,.15])[0]
                 offset=rng.uniform(-1,1)
                 amp=rng.uniform(.002,.010)
                 floor=rng.uniform(.75,1.21)
@@ -141,7 +150,7 @@ def add_fibers():
                     y+=offset*r*.77*sin(11*t+phase)-length*t*t
                     z+=floor*d+amp*(.7+sin(16*t+phase))+.005
                     sp.points[j].co=(x,-z,y,1)
-                    sp.points[j].radius=(.9+.42*sin(phase))*(1-t**3)+.04
+                    sp.points[j].radius=(.82+.38*sin(phase))*(1-t**3)+.04
 
 add_fibers()
 
@@ -152,7 +161,7 @@ s.camera.name='Seated pose'
 s.camera.data.lens=54
 def aim(o):o.rotation_euler=(Vector((0,-.68,1.23))-o.location).to_track_quat('-Z','Y').to_euler()
 aim(s.camera)
-for pos,e,col in [((-1.32,-1.97,2.06),55,(1,.68,.45)),((1.1,.28,2.58),79,(.22,.42,.76)),((.63,-2.21,1.45),17,(.86,.77,.83)),((-1.82,.34,2.66),49,(1,.21,.066)),((-1.78,-2.28,.86),4,(.76,.63,.52))]:
+for pos,e,col in [((-1.55,-1.94,2.32),52,(1,.68,.45)),((1.1,.28,2.58),90,(.22,.42,.76)),((.63,-2.21,1.45),13,(.86,.77,.83)),((-1.82,.34,2.66),49,(1,.21,.066)),((-1.78,-2.28,.86),4,(.76,.63,.52))]:
  bpy.ops.object.light_add(type='AREA',location=pos)
  l=bpy.context.object;l.data.energy=e;l.data.size=.78;l.data.color=col;aim(l)
 wide=s.camera
@@ -178,8 +187,15 @@ for suffix in ['L','R']:
         t=(y-.438)/span+.043*(1-ridge)
         groove=exp(-((t-.52)*33)**2)+.85*exp(-((t-.78)*39)**2)
         joint=exp(-((y-.432)*20)**2)*ridge
-        light=.72+.32*ridge+.29*joint-.46*groove
-        attr.data[loop.vertex_index].color=(light*.162+.033*joint,light*.086,light*.062,1)
+        # Small irregular tributaries across the dorsal skin and darkened
+        # transverse folds. Keep them registered in the animated rest UV.
+        x=uv.x
+        vein=0
+        for start,slope in ((.292,-.29),(.424,.39),(.553,.13)):
+            axis=start+(y-.28)*slope+.009*sin(42*y+start*17)+.004*sin(73*y)
+            vein+=exp(-((x-axis)/.010)**2-((y-.322)/.137)**4)
+        light=.76+.24*ridge+.32*joint-.38*groove-.092*vein
+        attr.data[loop.vertex_index].color=(light*.198+.035*joint-.016*vein,light*.102+.007*vein,light*.074+.010*vein,1)
 
 s.view_settings.look='AgX - Medium High Contrast'
 for m in bpy.data.materials:
@@ -285,7 +301,7 @@ for m in bpy.data.materials:
         link(noise.outputs[0],relief.inputs[1])
         link(fold.outputs[0],relief.inputs[2])
         link(relief.outputs[0],bump.inputs['Height'])
-        bump.inputs['Strength'].default_value=.48
+        bump.inputs['Strength'].default_value=.38
         bump.inputs['Distance'].default_value=.0031
         stain=nd.new("ShaderNodeTexNoise")
         stain.inputs['Scale'].default_value=48
@@ -307,8 +323,8 @@ for m in bpy.data.materials:
         shader.inputs['Roughness'].default_value=.27
         shader.inputs['Metallic'].default_value=.81
     if m.name.startswith('Horn'):
-        shader.inputs['Roughness'].default_value=.42
-        shader.inputs['Base Color'].default_value=(.255,.163,.123,1)
+        shader.inputs['Roughness'].default_value=.51
+        shader.inputs['Base Color'].default_value=(.223,.136,.108,1)
         shader.inputs['Coat Weight'].default_value=.094
     if m.name=='Burnished' or m.name=='OldGold':
         shader.inputs['Base Color'].default_value=(.12,.033,.008,1)
@@ -405,4 +421,4 @@ bpy.ops.object.select_all(action='DESELECT')
 bpy.context.view_layer.objects.active=rig
 rig.select_set(True)
 bpy.ops.file.pack_all()
-bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath("Wizard30_Animated.blend"),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath("Wizard31_Animated.blend"),compress=True)

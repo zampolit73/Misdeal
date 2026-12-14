@@ -3264,17 +3264,38 @@
       "status": "verified",
       "origin": "generated",
       "author": "Misdeal project / Codex, Blender 4.3.2 and OpenAI ImageGen",
-      "revision": "V0.30-7b98928abca7",
+      "revision": "V0.29 source maps retained for V0.31",
       "obtained_on": "2026-12-15",
       "licenses": [
         "PROJECT-ORIGIN"
       ],
-      "rights_review": "Project-authored meshes, procedural embroidery and two first-party generated texture inputs for the owner's Misdeal brief, created here without reference images, imported characters or third-party models. Exact generation origin and SHA-256 checked for QA. See PROVENANCE.md for the creation record and limits. Review applicable output terms and final export separately before release.",
+      "rights_review": "Both original, text-only first-party texture inputs and hashes retained from V0.29. The V0.31 model uses CC0 anatomy registered separately below. Review applicable output terms and final exports before release.",
       "evidence": "tools/table_3d/PROVENANCE.md",
       "files": {
-        "tools/table_3d/body.glb": "7b98928abca7005f895c5d42ae70a0505bba86dfe6adfac470b498cdb04a5f22",
         "tools/table_3d/face.png": "cbbda5af5fbbd03c826bfbf3c38b6c9e2d17065590cd5e62f4639c73435a9dc2",
         "tools/table_3d/brocade.png": "97c4831869ebf5abc39abf148350bc5211e6700db0ae8eaf694ab49b954fa269"
+      }
+    },
+    {
+      "id": "qa-dealer-hm08-031",
+      "status": "verified",
+      "origin": "third-party",
+      "author": "MakeHuman Team / Data Collection AB, Joel Palmius and Jonas Hauquier. Misdeal adaptation by Codex.",
+      "source_url": "https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "revision": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "CC0-1.0"
+      ],
+      "license_files": [
+        "licenses/makehuman-hm08/LICENSE.md",
+        "licenses/makehuman-hm08/LICENSE.ASSETS.md"
+      ],
+      "evidence": "tools/table_3d/PROVENANCE.md",
+      "notes": "License field covers upstream anatomical data only. Includes original Misdeal work and the two project textures from qa-dealer-body-014 in the QA GLB. No MakeHuman application code. No change to release gate.",
+      "files": {
+        "tools/table_3d/hm08.json": "34d61de9a245887e96ce47a74bf3f4c000692ebd5a569d018d12035a5dda7702",
+        "tools/table_3d/body.glb": "643c5f437b6a7c1b3cd43c5cb622fd5291accf6bf407f5d062b2d0e98b835d7a"
       }
     },
     {
