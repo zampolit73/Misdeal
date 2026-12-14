@@ -43,13 +43,13 @@ void fragment(){
 	float pile=pow(1.0-facing,2.65);
 	float grain_fade=1.0-smoothstep(0.23,1.0,max(fwidth(p.x),fwidth(p.y))*66.0);
 	float thread=(field(p*vec2(117,73))-0.5)*grain_fade;
-	vec3 weave=texture(brocade,UV,0.12).rgb;
+	vec3 weave=texture(brocade,UV,0.12-0.66*border).rgb;
 	float phase=54.0*p.y+2.3*sin(p.x*12.566+p.y*3.7)+0.84*mottling;
 	float pleat=0.5+0.5*cos(phase);
 	float tuft=0.52+0.56*nap+0.22*thread;
 	vec2 fold_uv=vec2(0.5+0.46*cos(6.283185*p.x),0.5+0.48*cos(9.42*p.y));
 	vec3 braid=texture(damask,fold_uv).rgb;
-	vec3 cloth=(dye.rgb*0.58+weave*0.76+braid*0.33*sleeve)*tuft;
+	vec3 cloth=(dye.rgb*0.57+weave*0.61+braid*0.25*sleeve)*tuft;
 	cloth*=mix(1.0,0.69+0.59*pleat,sleeve);
 	cloth*=0.87+0.34*mottling+0.48*pile;
 	vec3 world_n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
@@ -61,15 +61,22 @@ void fragment(){
 	vec3 rim=velvet*tuft*(0.23+0.81*grazing)+vec3(0.058,0.024,0.016)*crest;
 	// In the distance gold stitches share pixels with the red silk ground.
 	// Retain a dark silhouette and reserve highlights for the raised thread.
-	float gilt=smoothstep(0.088,0.43,weave.g)*border;
+	float gilt=smoothstep(0.063,0.31,weave.g)*border;
+	// Conserve a narrow thread's coverage as the panel recedes. The gold
+	// rails align with the two edges of the jacquard source repeat.
+	float footprint=clamp(fwidth(UV.y),0.008,0.54);
+	float rail=abs(abs(UV.y-0.5)-0.428);
+	float bound=(1.0-smoothstep(0.012,0.026+footprint*0.62,rail))
+		*min(1.0,0.061/footprint)*border;
+	float gleam=(0.47+0.46*wax+0.22*moon)*(0.83+0.29*nap);
 	float curve=1.0-smoothstep(0.41,0.5,abs(UV.y-0.5));
-	vec3 satin=weave*vec3(0.86,0.62,0.61)*(0.84+0.16*curve);
-	ALBEDO=mix(cloth*(1.0-0.13*hood),satin,border);
+	vec3 satin=weave*vec3(0.57,0.67,0.59)*(0.84+0.16*curve);
+	ALBEDO=mix(cloth*(1.0-0.13*hood),satin,border)+vec3(0.19,0.080,0.029)*bound;
 	SPECULAR=0.11+0.14*pile+0.12*gilt;
-	METALLIC=0.33*gilt;
+	METALLIC=0.15*gilt;
 	ROUGHNESS=0.94-0.13*nap-0.27*gilt;
 	EMISSION=ALBEDO*(0.105+0.09*border)+rim*(1.0-0.63*border)
-		+gilt*vec3(0.14,0.069,0.026)*(0.26+wax+0.52*moon);
+		+(0.79*gilt+bound)*vec3(0.43,0.23,0.069)*gleam;
 }
 """
 	var weave := Image.new()

@@ -124,6 +124,23 @@ void fragment(){
 	EMISSION=vec3(0.93,0.69,0.34)*(hit+0.61*rim+0.36*band);
 }
 """
+	# The tiny interlocked links have a broader response than the signets.
+	var filigree := ShaderMaterial.new()
+	filigree.shader = Shader.new()
+	filigree.shader.code = """
+shader_type spatial;
+render_mode cull_disabled;
+void fragment(){
+	vec3 n=normalize(NORMAL);
+	float key=max(0.0,dot(n,normalize(vec3(-0.68,0.53,0.48))));
+	float rim=max(0.0,dot(n,normalize(vec3(0.83,0.34,0.13))));
+	ALBEDO=vec3(0.39,0.21,0.084);
+	ROUGHNESS=0.52;
+	METALLIC=0.53;
+	SPECULAR=0.20;
+	EMISSION=vec3(0.40,0.23,0.10)*(0.36+0.59*key+0.31*rim);
+}
+"""
 	for mesh: MeshInstance3D in meshes:
 		if String(mesh.name).begins_with("Signets") or mesh.name == &"Mantlet":
 			for j: int in range(mesh.mesh.get_surface_count()):
@@ -131,12 +148,12 @@ void fragment(){
 				if finish == null:
 					continue
 				if finish.resource_name.begins_with("PatinatedBrass"):
-					mesh.set_surface_override_material(j,metal)
+					mesh.set_surface_override_material(j,filigree if mesh.name == &"Mantlet" else metal)
 				elif finish.resource_name.begins_with("Horn"):
 					finish.roughness = 0.48
 					finish.albedo_color = Color("694639")
 				elif finish.resource_name.begins_with("Garnet"):
-					finish.roughness = 0.23
+					finish.roughness = 0.32
 					finish.emission_enabled = true
 					finish.emission = Color("45070b")
 		if String(mesh.name).begins_with("Hand"):
@@ -145,9 +162,9 @@ void fragment(){
 			for i: int in range(mesh.mesh.get_surface_count()):
 				var seam := mesh.mesh.surface_get_material(i) as StandardMaterial3D
 				if seam != null and seam.resource_name in ["OldGold","Burnished"]:
-					seam.albedo_color = Color("591814")
+					seam.albedo_color = Color("401214")
 					seam.metallic = 0.36
-					seam.roughness = 0.53
+					seam.roughness = 0.68
 		if mesh.skin == null:
 			return false
 		if mesh.name in [&"Visage", &"Mantlet", &"Cowl"]:
