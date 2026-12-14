@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.25 (2026-12-14)** Seated QA dealer now has staggered hands with articulated garnet settings, tapered fingers and fitted nails. Cuffs carry a double embroidered border. Production 2D and save logic unchanged.
+
 **Table 3D V0.24 (2026-12-14)** QA dealer framing now follows D416, with the beard above the Fate row and wrists seated on the hide. F4 returns to the original 2D layout. Production entry and saves unchanged.
 
 **Table 3D V0.23 (2026-12-14)** Live QA dealer uses 25 bones with independent irises, lids and eyebrows. Thin tapered beard locks replace the previous broad strips.
