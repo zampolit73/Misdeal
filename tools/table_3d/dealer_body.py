@@ -225,8 +225,8 @@ def surface(name, points, n, mats, stripe, weights, portrait=False):
 # Continuous facial planes plus inset eyes, lids and swept locks.
 # Coordinates are local to the seated figure. No image projection.
 from math import pi, sqrt
-flesh=material('Weathered',(.236,.098,.052))
-lips=material('Vermilion',(.147,.041,.022))
+flesh=material('Weathered',(.192,.088,.056))
+lips=material('Vermilion',(.081,.026,.018))
 crease=material('Crease',(.065,.017,.011))
 dark=material('Pupil',(.003,.001,.001))
 white=material('Sclera',(.375,.30,.227))
@@ -336,20 +336,20 @@ for i in range(17):
     t=i/16
     x=.294*(1-.90*t**1.55)
     z=.573+.22*t
-    row=[(x*sin(a*tau/48),1.85-.856*t,z+(.208-.151*t)*cos(a*tau/48)) for a in range(48)]
+    row=[(x*sin(a*tau/48),1.748-.754*t,z+(.221-.164*t)*cos(a*tau/48)) for a in range(48)]
     if i==0: beard=[]
     beard.append(row)
 loft(beard[::-1],coal,'Beard')
 for i in range(-20,21):
     u=i/20
-    start=1.724+.194*abs(u)**2+.013*cos(i*4)
+    start=1.766+.223*abs(u)**2+.018*cos(i*4)
     end=1.012+.358*abs(u)**1.4+.061*sin(7*i)
     path=[]
     for j in range(11):
         t=j/10
         x=.283*u*(1-.48*t*t)+.019*sin(t*9+u*5)*t+.009*sin(12*t+i)
-        z=.792-.192*abs(u)**2+.08*t+.023*cos(7*t+i)
-        r=.034*(1-t**3)*(.64+.36*sin(pi*t))+.001
+        z=.792-.192*abs(u)**2+.08*t+.023*cos(7*t+i)-.109*max(0,1-t*5)**2
+        r=.034*(1-t**3)*(.64+.36*sin(pi*t))*min(1,.12+8*t)+.001
         path.append((x,start+(end-start)*t,z,r,.034*(1-t*t)))
     sweep(path,hair[(i*i+7*i+1)%5],8,'Beard')
     sweep([(x+.008,y,z+d*.88,r*.20,d*.21) for x,y,z,r,d in path],ash if i%3 else salt,5,'Beard')
@@ -361,7 +361,7 @@ for side in [-1,1]:
           (side*.19,1.81-.014*j,.773,.016,.017),
           (side*(.199+.009*j),1.725-.018*j,.788,.001,.001)],hair[j%5])
 for dy,r,mat in [(.017,.018,lips),(-.012,.017,lips),(0,.005,crease)]:
-    sweep([(i*.012,1.792+dy-.024*(i/10)**2,.801-.042*(i/10)**2+(.014 if dy==0 else 0),r*(1-(i/11)**2),r) for i in range(-10,11)],mat)
+    sweep([(i*.012,1.787+dy-.024*(i/10)**2,.801-.042*(i/10)**2+(.014 if dy==0 else 0),r*(1-(i/11)**2),r) for i in range(-10,11)],mat)
 mesh=bpy.data.meshes.new('Visage')
 mesh.from_pydata(P,[],F)
 mesh.update()
@@ -371,6 +371,11 @@ materials=list(dict.fromkeys(M))
 for m in materials:
     m.use_backface_culling=False
     mesh.materials.append(m)
+# Bind hood occlusion coordinates to the moving face, including blink poses.
+uv=mesh.uv_layers.new()
+for loop in mesh.loops:
+    v=mesh.vertices[loop.vertex_index].co
+    uv.data[loop.index].uv=(.5+v.x,v.z/3)
 for f,m in zip(mesh.polygons,M):
     f.material_index=materials.index(m)
 bind(obj,lambda v:{W[v.index]:1})

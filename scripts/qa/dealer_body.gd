@@ -57,16 +57,36 @@ func mount() -> bool:
 
 func reveal_head(_ink: Material) -> void:
 	# Preserve the modeled eyes, skin, lips and hair as distinct lit surfaces.
+	var shader := Shader.new()
+	shader.code = """
+shader_type spatial;
+render_mode cull_disabled;
+uniform vec4 pigment : source_color;
+uniform float shine;
+void fragment(){
+	float x = UV.x-0.5;
+	float y = (1.0-UV.y)*3.0;
+	float rim = 1.0-smoothstep(0.14,0.32,abs(x));
+	float shade = 1.0-smoothstep(2.01,2.23,y+abs(x)*0.30);
+	float orbit = length(vec2((abs(x)-0.128)*8.0,(y-2.057)*14.0));
+	float ao = (0.19+0.81*rim)*(0.10+0.9*shade)*(0.48+0.52*smoothstep(0.3,1.15,orbit));
+	float planes = max(0.0,dot(normalize(vec3(-0.75,0.57,0.39)),NORMAL));
+	float nose = exp(-pow(abs(x)*26.0,2.0)-pow(abs(y-1.983)*11.0,2.0));
+	vec3 dye = pigment.rgb*(ao*(0.24+1.04*planes)+0.38*nose);
+	ALBEDO = mix(dye,pigment.rgb,shine);
+	EMISSION = ALBEDO*(0.085+shine*0.37);
+	SPECULAR = 0.13;
+	ROUGHNESS = 0.8;
+}
+"""
 	for index: int in range(portrait.mesh.get_surface_count()):
 		var source := portrait.mesh.surface_get_material(index) as StandardMaterial3D
 		if source == null:
 			continue
-		var mat := source.duplicate() as StandardMaterial3D
-		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-		mat.emission_enabled = true
-		mat.emission = mat.albedo_color
-		mat.emission_energy_multiplier = 0.26 if source.resource_name != "Catchlight" else 1.1
-		mat.metallic_specular = 0.12
+		var mat := ShaderMaterial.new()
+		mat.shader = shader
+		mat.set_shader_parameter("pigment",source.albedo_color)
+		mat.set_shader_parameter("shine",1.0 if source.resource_name in ["Iris","Catchlight"] else (0.37 if source.resource_name == "Sclera" else 0.0))
 		portrait.set_surface_override_material(index,mat)
 	for part: String in ["Visage", "Cowl", "Mantlet"]:
 		(rig.find_child(part, true, false) as MeshInstance3D).show()
