@@ -62,7 +62,7 @@ func mount() -> bool:
 						mesh.set_surface_override_material(i, lining)
 	return meshes.size() == 10
 
-func reveal_head(_ink: Material) -> void:
+func reveal_head(ink: Material) -> void:
 	# Preserve the modeled eyes, skin, lips and hair as distinct lit surfaces.
 	var shader := Shader.new()
 	shader.code = """
@@ -70,6 +70,7 @@ shader_type spatial;
 render_mode cull_disabled;
 uniform vec4 pigment : source_color;
 uniform float shine;
+uniform sampler2D paint : source_color, filter_linear, repeat_disable;
 void fragment(){
 	float x = UV.x-0.5;
 	float y = (1.0-UV.y)*3.0;
@@ -83,8 +84,15 @@ void fragment(){
 	vec3 dye = pigment.rgb*(ao*(0.33+0.93*planes)+0.23*nose);
 	dye *= mix(vec3(1.0),vec3(1.13,0.90,0.82),cheek);
 	dye *= mix(vec3(1.24,1.27,1.29),vec3(1.0),smoothstep(1.68,1.83,y));
-	ALBEDO = mix(dye,pigment.rgb,shine);
-	EMISSION = ALBEDO*(0.085+shine*0.37);
+	// D416 nose, moustache and beard in bind-space. Preserve modeled eyes.
+	vec2 uv=vec2(0.5+x*1.32,0.158+(1.944-y)*0.715);
+	vec3 brush=texture(paint,clamp(uv,vec2(0.001),vec2(0.999))).rgb;
+	float coverage=(1.0-smoothstep(0.224,0.312,abs(x)))*(1.0-smoothstep(1.95,2.04,y));
+	float hood=1.0-0.89*smoothstep(1.963,2.083,y+abs(x)*0.13);
+	float hair=1.0-smoothstep(1.78,1.94,y);
+	vec3 relief=mix(dye,brush*(0.63+0.64*planes)+dye*0.26,coverage*(0.54+hair*0.34));
+	ALBEDO = mix(relief,pigment.rgb,shine)*hood;
+	EMISSION = ALBEDO*(0.10+shine*0.15+hair*0.12);
 	SPECULAR = 0.13;
 	ROUGHNESS = 0.8;
 }
@@ -95,6 +103,7 @@ void fragment(){
 			continue
 		var mat := ShaderMaterial.new()
 		mat.shader = shader
+		mat.set_shader_parameter("paint",ink.get_shader_parameter("portrait"))
 		mat.set_shader_parameter("pigment",source.albedo_color)
 		mat.set_shader_parameter("shine",1.0 if source.resource_name in ["Iris","Catchlight"] else (0.37 if source.resource_name == "Sclera" else 0.0))
 		portrait.set_surface_override_material(index,mat)

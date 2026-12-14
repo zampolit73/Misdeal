@@ -21,10 +21,10 @@ func _ready() -> void:
 	super._ready()
 	set_process_unhandled_input(false)
 	if body_study != null:
-		body_study.rig.set_bone_pose_scale(body_study.head, Vector3(1.12,1.055,1.13))
-	_add_bay_light(Vector3(-1.33,3.19,-0.94),Color("ffcd99"),1.06,3.5)
+		body_study.rig.set_bone_pose_scale(body_study.head, Vector3(1.03,1.045,1.11))
+	_add_bay_light(Vector3(-1.33,3.19,-0.94),Color("ffcd99"),0.69,3.5)
 	_add_bay_light(Vector3(1.75,3.85,-3.54),Color("869edf"),1.85,3.1)
-	_add_bay_light(Vector3(0.42,3.83,-0.92),Color("ffe0ba"),0.78,2.45)
+	_add_bay_light(Vector3(0.42,3.83,-0.92),Color("ffe0ba"),0.38,2.45)
 	add_child(reflection)
 	reflection.light_color = Color("ffaf5c")
 	reflection.omni_range = 3.4
@@ -59,7 +59,18 @@ func _floor_candelabrum(p: Vector3) -> void:
 	_cylinder(self,0.49,0.49,0.08,base+Vector3.UP*0.90,bronze,8)
 	super._floor_candelabrum(base+Vector3.UP*0.94)
 
+const SEAT := 0.94
+
 func _build_room() -> void:
+	var first := get_child_count()
+	_build_gallery()
+	# Keep the lecterns registered to their fixed UI while lowering the eye line.
+	for i: int in range(first,get_child_count()):
+		var item := get_child(i) as Node3D
+		if item != null:
+			item.position.y -= SEAT
+
+func _build_gallery() -> void:
 	super._build_room()
 	if bronze == null:
 		return
@@ -117,9 +128,18 @@ func _process(delta: float) -> void:
 	lean = lerpf(lean,target,1.0-exp(-5.2*delta))
 	# Pivot at the lecterns so the painted navigation stays seated.
 	camera.position.x += lean*0.24
-	camera.look_at(Vector3(0,2.31,-0.55))
+	camera.position.y -= SEAT
+	camera.look_at(Vector3(0,2.31-SEAT,-0.55))
 	reflection.position = Vector3(lean*1.57,2.05,0.52)
 	reflection.light_energy = absf(lean)*0.84
+
+func _build_props() -> void:
+	var first := get_child_count()
+	super._build_props()
+	for i: int in range(first,get_child_count()):
+		var prop := get_child(i) as Node3D
+		if prop != null and is_equal_approx(prop.position.z,1.3) and is_equal_approx(absf(prop.position.x),2.63):
+			prop.position = Vector3(signf(prop.position.x)*2.36,1.11,2.32)
 
 func _quad(parent: Node3D, texture: Texture2D, size: Vector2, pos: Vector3) -> void:
 	super._quad(parent,texture,size,pos)

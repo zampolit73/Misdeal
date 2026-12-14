@@ -20,10 +20,10 @@ def material(name,rgb,metal=0):
     m.roughness=.84-.48*metal
     return m
 
-velvet=material('Aubergine',(.018,.010,.018))
-wine=material('Madder',(.075,.006,.011))
-edge=material('OldGold',(.48,.23,.074),.72)
-skin=material('Umber',(.125,.056,.033))
+velvet=material('Aubergine',(.009,.008,.011))
+wine=material('Madder',(.035,.003,.007))
+edge=material('OldGold',(.18,.046,.017),.64)
+skin=material('Umber',(.082,.037,.024))
 bpy.ops.object.armature_add(enter_editmode=True)
 rig=bpy.context.object
 rig.name='DealerBody'
@@ -152,13 +152,41 @@ def make_hand(side,s):
         t=min(1,max(0,(z-1.721)/.08)) if x>1.52 else 0
         return {'Digit'+s+str(i):t,'Wrist'+s:1-t}
     bind(hand,finger_weights)
-    bpy.ops.mesh.primitive_torus_add(major_segments=24,minor_segments=8,major_radius=.056,
-        minor_radius=.012,location=xyz((side*1.77,.387,1.81)))
-    ring=bpy.context.object
-    ring.rotation_euler.x=1.36
+    # Separate hard surfaces follow each articulated digit.
+    parts=[]
+    brass=material('PatinatedBrass'+s,(.25,.108,.04),.71)
+    gem=material('Garnet'+s,(.214,.005,.008),.31)
+    nail=material('Horn'+s,(.19,.087,.057))
+    def mount(i,mat):
+        piece=bpy.context.object
+        piece.data.materials.append(mat)
+        piece.vertex_groups.new(name='Digit'+s+str(i)).add([v.index for v in piece.data.vertices],1.,'REPLACE')
+        parts.append(piece)
+    for i,length in enumerate([.297,.326,.30,.233]):
+        x=side*(1.724+(i-1.5)*.116)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=12,ring_count=8,location=xyz((x,.379,1.738+length*.887)))
+        bpy.context.object.scale=(.027,.035,.008)
+        bpy.context.object.rotation_euler.x=.51
+        mount(i,nail)
+        if i==3: continue
+        x=side*(1.724+(i-1.5)*.091)
+        bpy.ops.mesh.primitive_torus_add(major_segments=20,minor_segments=8,major_radius=.057,
+            minor_radius=.013 if i==1 else .009,location=xyz((x,.392,1.809)))
+        bpy.context.object.rotation_euler.x=1.36
+        mount(i,brass)
+        if i==1:
+            for h,r,mat in [(.451,.045,edge),(.463,.031,gem)]:
+                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=r,location=xyz((x,h,1.817)))
+                bpy.context.object.scale=(1,1.1,.62)
+                mount(i,mat)
+    bpy.ops.object.select_all(action='DESELECT')
+    for piece in parts: piece.select_set(True)
+    bpy.context.view_layer.objects.active=parts[0]
+    bpy.ops.object.join()
     bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
-    ring.data.materials.append(edge)
-    bind(ring,lambda v:{'Digit'+s+'2':1})
+    piece=bpy.context.object
+    piece.name='Signets'+s
+    bind(piece,lambda v:{})
 
 for side,s in [(-1,'L'),(1,'R')]:
     stations=[(.38,1.36,-.10,.18),(.54,1.36,-.05,.32),(.72,1.32,.0,.385),
@@ -182,7 +210,7 @@ for side,s in [(-1,'L'),(1,'R')]:
         weights.append({'Chest':chest,'Shoulder'+s:1-chest-elbow,'Elbow'+s:elbow-wrist,'Wrist'+s:wrist})
         for j in range(n):
             a=tau*j/n
-            fold=(.095*sin(6*a+i*.39)+.054*cos(11*a-i*.52)+.045*cos(3*a+i))
+            fold=(.14*sin(6*a+i*.39)+.054*cos(11*a-i*.52)+.045*cos(3*a+i))
             r=stations[i][-1]*(1+fold)
             # Ease the lower cuff over the raised book cover.
             if i >= 12 and sin(a) < 0:
@@ -235,9 +263,9 @@ dark=material('Pupil',(.003,.001,.001))
 white=material('Sclera',(.375,.30,.227))
 amber=material('Iris',(.146,.061,.021))
 glint=material('Catchlight',(.97,.83,.59))
-ash=material('IronGrey',(.121,.096,.08))
+ash=material('IronGrey',(.161,.145,.127))
 salt=material('Silver',(.274,.24,.201))
-coal=material('Charcoal',(.038,.03,.023))
+coal=material('Charcoal',(.062,.049,.042))
 hair=[ash,coal,ash,salt,ash]
 P,F,M,W=[],[],[],[]
 def loft(rows,mat,bone='Head',closed=True):
@@ -351,7 +379,7 @@ loft(beard[::-1],coal,'Beard')
 for i in range(-31,32):
     u=i/31
     start=1.805+.224*abs(u)**2+.012*cos(i*4)
-    end=1.006+.331*abs(u)**1.55+.052*sin(7*i)
+    end=1.003+.277*abs(u)**1.55+.052*sin(7*i)
     path=[]
     for j in range(20):
         t=j/19
@@ -399,7 +427,7 @@ def face_weight(v):
 bind(obj,face_weight)
 n=96
 
-hood=material('Midnight',(.011,.009,.017))
+hood=material('Midnight',(.007,.005,.008))
 lining=material('Shadow',(.001,.0004,.0007))
 binding=material('Oxblood',(.038,.004,.006))
 # z, width, axis, upper radius, lower drop
@@ -447,7 +475,7 @@ for width,depth in [(.28,.46),(.39,.52),(.405,.586),(.27,.575),(.018,.536)]:
         h=1.91+cos(a)*(.39 if cos(a)>0 else .62)
         rim.append(xyz((width*sin(a),h,depth-.14*max(0,-cos(a)))))
         blend.append(min(1,max(0,(h-1.21)/.63)))
-braid=material('Burnished',(.194,.087,.027),.46)
+braid=material('Burnished',(.122,.009,.008),.46)
 surface('Cowl',rim,n,[hood,binding,lining,braid],lambda i,j:3 if i in (7,10) else 2 if i>=12 else 1 if i>=8 or (i==6 and j%8==0) else 0,blend)
 
 # Bias-cut shoulder cape set into the hood, with alternating deep folds.
@@ -457,9 +485,9 @@ for row in range(14):
     for j in range(n):
         a=tau*j/n
         fold=.067*sin(10*a+1.45*t)+.029*cos(16*a-2*t)
-        x=sin(a)*(.389+.875*t)*(1+fold)
+        x=sin(a)*(.415+.99*t)*(1+fold)
         front=max(0,cos(a))
-        h=1.84+.06*t-.49*t*t-.52*t*front**6+fold*t+.094*sin(3.14*t)
+        h=1.86+.10*t-.49*t*t-.52*t*front**6+fold*t+.094*sin(3.14*t)
         z=cos(a)*(.372+.26*t)+.187*front**4+fold*.7
         points.append(xyz((x,h,z)))
         weights.append(.58*(1-t)**2)

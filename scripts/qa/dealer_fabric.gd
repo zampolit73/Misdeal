@@ -3,10 +3,10 @@ extends RefCounted
 ## deformation. The key uses its own visual layer so it cannot relight cards.
 const COSTUME_LAYER := 1 << 12
 const TONES := {
-	"Midnight": Color("201d2b"),
-	"Aubergine": Color("2d202b"),
-	"Oxblood": Color("3d1018"),
-	"Madder": Color("511621"),
+	"Midnight": Color("15121a"),
+	"Aubergine": Color("15141c"),
+	"Oxblood": Color("390810"),
+	"Madder": Color("380914"),
 }
 
 static func apply(rig: Skeleton3D, stage: Node3D) -> int:
@@ -36,7 +36,7 @@ void fragment(){
 	float thread=(field(p*vec2(117,73))-0.5)*grain_fade;
 	float facing=clamp(abs(dot(NORMAL,VIEW)),0.0,1.0);
 	float pile=pow(1.0-facing,3.0);
-	float tone=0.75+0.30*patchiness+0.22*nap+0.33*thread;
+	float tone=0.49+0.54*patchiness+0.35*nap+0.46*thread;
 	ALBEDO=dye.rgb*tone*(0.87+0.79*pile);
 	ROUGHNESS=clamp(0.93-0.10*nap-0.08*thread,0.74,1.0);
 	SPECULAR=0.19+0.12*pile;
@@ -67,7 +67,7 @@ void fragment(){
 	edge.name = "CostumeEdge"
 	edge.light_cull_mask = COSTUME_LAYER
 	edge.light_color = Color("b2c5fa")
-	edge.light_energy = 1.85
+	edge.light_energy = 1.41
 	edge.omni_range = 5.2
 	edge.position = Vector3(2.75, 4.64, -2.74)
 	stage.add_child(edge)
