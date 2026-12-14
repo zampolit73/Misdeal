@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**[Armory combat 1.0](docs/qa/ARMORY_COMBAT_1.md) · QA only · 2026-12-15** — Added a matched F6 Armory pair, editable example orders on T, visible windup link, cancellation, recovery countdown and HP-loss summary. Includes an isolated replay audit and native capture. The campaign keeps the original behavior.
+
 **Travel 2.3–2.5 · 2026-12-15** — [Production changes](https://github.com/zampolit73/Misdeal/commit/148eeaf390a75ea862c03c972c356d68229e41c0) on 3663587. Seven local textured planks, pinned chain spans and stable facing at the slip apex for the bridge. The purse uses a cast shadow and separate coin and bag trajectories. The repaired Act II grinder accelerates with its gear and releases flour after startup. Existing illustrations, outcome keys, timing, save logic and Well 2.2 retained.
 
 

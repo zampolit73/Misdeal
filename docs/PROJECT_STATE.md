@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**[Armory combat 1.0](qa/ARMORY_COMBAT_1.md) · QA only · 2026-12-15** — Two isolated F6 routes compare the existing swing with a one-time Armorer interrupt. The 48 simulated fights yielded 15 interruptions in 24 B scenarios and matched controls in the other nine. The original four forge replays match. No live changes or balance approval.
+
 **Travel 2.3–2.5 · 2026-12-15** — [Production changes](https://github.com/zampolit73/Misdeal/commit/148eeaf390a75ea862c03c972c356d68229e41c0) on 3663587. Seven local textured planks, pinned chain spans and stable facing at the slip apex for the bridge. The purse uses a cast shadow and separate coin and bag trajectories. The repaired Act II grinder accelerates with its gear and releases flour after startup. Existing illustrations, outcome keys, timing, save logic and Well 2.2 retained.
 
 Bridge [056282a](https://github.com/zampolit73/Misdeal/actions/runs/49401410465) artifact 16815370742 (109 contexts, 9863 checks, 24 fps A/B, 1280×720 and a 960×540 slip still). Purse [d5c1079](https://github.com/zampolit73/Misdeal/actions/runs/49400837686) artifact 16813019691 (four insert outcomes, 9863 checks). Mill [1a8566f](https://github.com/zampolit73/Misdeal/actions/runs/49401649312) artifact 16813359334 (63 contexts, 7588 checks). These are isolated Godot 4.7.2 captures. No full campaign, audio, save or frame-time certification.
