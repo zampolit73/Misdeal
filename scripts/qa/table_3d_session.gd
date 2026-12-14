@@ -131,6 +131,16 @@ func _check() -> void:
 		_fail("initial deal")
 		return
 	await _frame("01_offer")
+	if OS.get_environment("MISDEAL_DEALER_REEL") == "1":
+		# --fixed-fps 24 in CI only. Capture every rendered frame, no interpolation.
+		for frame: int in range(120):
+			if frame == 12:
+				table.offer_buttons[0].grab_focus()
+			if frame == 55:
+				table.offer_buttons[1].grab_focus()
+			if frame == 96:
+				table.offer_buttons[1].release_focus()
+			await _frame("reel_%03d" % frame)
 	var stage := table.get_node("DealerHall")
 	for i: int in [0,1]:
 		var offer := table.offer_buttons[i] as Button

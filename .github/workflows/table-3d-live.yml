@@ -37,10 +37,13 @@ jobs:
             export MISDEAL_LIVE_TABLE_QA="$PWD/evidence/$size"
             mkdir -p "$MISDEAL_LIVE_TABLE_QA"
             log="$MISDEAL_LIVE_TABLE_QA/native.log"
-            LIBGL_ALWAYS_SOFTWARE=1 timeout 240s xvfb-run -a "$godot" --path . --audio-driver Dummy --resolution "$size" res://scenes/qa/table_3d_run.tscn 2>&1 | tee "$log"
+            export MISDEAL_DEALER_REEL=0
+            if [[ "$size" == 1280x720 ]]; then export MISDEAL_DEALER_REEL=1; fi
+            LIBGL_ALWAYS_SOFTWARE=1 timeout 330s xvfb-run -a "$godot" --path . --fixed-fps 24 --audio-driver Dummy --resolution "$size" res://scenes/qa/table_3d_run.tscn 2>&1 | tee "$log"
             grep -Fq 'LIVE_EVENT_PASS' "$log"
             grep -Fq 'LIVE_TABLE_PASS' "$log"
-            if grep -Eq 'SCRIPT ERROR|LIVE_TABLE_FAIL|Shader compilation failed' "$log"; then exit 1; fi
+            if grep -Eq '^ERROR:|SCRIPT ERROR|LIVE_TABLE_FAIL|Shader compilation failed' "$log"; then exit 1; fi
+            if [[ "$size" == 1280x720 ]]; then test -s "$MISDEAL_LIVE_TABLE_QA/reel_119.png"; fi
             test -s "$MISDEAL_LIVE_TABLE_QA/06_battle.png"
           done
       - uses: actions/upload-artifact@v4
