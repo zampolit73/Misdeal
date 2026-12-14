@@ -117,17 +117,18 @@ def make_hand(side,s):
     pad(1.715,.434,1.486,.141,.097,.208)
     pad(1.724,.404,1.645,.189,.106,.18)
     pad(1.613,.393,1.634,.106,.093,.149)
-    pad(1.515,.365,1.753,.064,.064,.125,.24)
-    pad(1.566,.39,1.675,.074,.07,.134)
-    for i,length in enumerate([.297,.326,.30,.233]):
+    pad(1.49,.369,1.764,.061,.062,.141,.24)
+    pad(1.555,.39,1.675,.078,.07,.134)
+    for i,length in enumerate([.343,.378,.34,.273]):
         x=1.724+(i-1.5)*.091
         outer=x+(i-1.5)*.025
-        r=.045 if i<3 else .038
+        r=.043 if i<3 else .037
         pad(x,.40,1.732,r*1.19,.078-.004*i,.10)
-        pad(x,.467-i*.004,1.64,r*.42,.036,.128,-.16)
+        pad(x,.467-i*.004,1.64,r*.44,.040,.135,-.16)
         pad(outer,.374,1.738+length*.52,r*1.04,.054,.056)
         pad(x,.384,1.738+length*.28,r,.054,length*.38,.20)
-        pad(outer,.352,1.738+length*.72,r*.92,.047,length*.32,.32)
+        pad(outer,.360,1.738+length*.706,r*.94,.048,length*.26,.28)
+        pad(outer,.345,1.738+length*.916,r*.91,.043,length*.138,.18)
     bpy.ops.object.select_all(action='DESELECT')
     for p in parts:
         p.select_set(True)
@@ -136,37 +137,42 @@ def make_hand(side,s):
     bpy.ops.object.join()
     bpy.ops.object.transform_apply(location=True,rotation=True,scale=True)
     hand.name='Hand'+s
-    hand.data.remesh_voxel_size=.012
+    hand.data.remesh_voxel_size=.009
     bpy.ops.object.voxel_remesh()
     smooth=hand.modifiers.new('Tendons','SMOOTH')
     smooth.factor=.75
-    smooth.iterations=5
+    smooth.iterations=4
     bpy.ops.object.modifier_apply(modifier=smooth.name)
     dec=hand.modifiers.new('Reduce','DECIMATE')
-    dec.ratio=.13
+    dec.ratio=.095
     bpy.ops.object.modifier_apply(modifier=dec.name)
     hand.data.materials.append(skin)
+    # Bind-space coordinates for warm knuckles and flexion creases.
+    uv=hand.data.uv_layers.new(name='HandRest')
+    for loop in hand.data.loops:
+        point=hand.data.vertices[loop.vertex_index].co
+        uv.data[loop.index].uv=(abs(point.x)-1.33,1.0-(-point.y-1.30))
     def finger_weights(v):
         x,z=abs(v.co.x),-v.co.y
         i=min(3,max(0,round((x-1.724)/.091+1.5)))
-        t=min(1,max(0,(z-1.721)/.08)) if x>1.52 else 0
+        t=min(1,max(0,(z-1.721)/.08)) if x>1.524 else 0
         return {'Digit'+s+str(i):t,'Wrist'+s:1-t}
     bind(hand,finger_weights)
     # Separate hard surfaces follow each articulated digit.
     parts=[]
-    brass=material('PatinatedBrass'+s,(.25,.108,.04),.71)
-    gem=material('Garnet'+s,(.214,.005,.008),.31)
-    nail=material('Horn'+s,(.19,.087,.057))
+    brass=material('PatinatedBrass'+s,(.37,.18,.066),.65)
+    gem=material('Garnet'+s,(.44,.009,.012),.26)
+    nail=material('Horn'+s,(.169,.087,.06))
     def mount(i,mat):
         piece=bpy.context.object
         piece.data.materials.append(mat)
         piece.vertex_groups.new(name='Digit'+s+str(i)).add([v.index for v in piece.data.vertices],1.,'REPLACE')
         parts.append(piece)
-    for i,length in enumerate([.297,.326,.30,.233]):
+    for i,length in enumerate([.343,.378,.34,.273]):
         x=side*(1.724+(i-1.5)*.116)
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=12,ring_count=8,location=xyz((x,.379,1.738+length*.887)))
-        bpy.context.object.scale=(.027,.035,.008)
-        bpy.context.object.rotation_euler.x=.51
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=12,ring_count=8,location=xyz((x,.386,1.738+length*.935)))
+        bpy.context.object.scale=(.024,.029,.0045)
+        bpy.context.object.rotation_euler.x=.24
         mount(i,nail)
         if i==3: continue
         x=side*(1.724+(i-1.5)*.091)
@@ -175,7 +181,7 @@ def make_hand(side,s):
         bpy.context.object.rotation_euler.x=1.36
         mount(i,brass)
         if i==1:
-            for h,r,mat in [(.451,.045,edge),(.463,.031,gem)]:
+            for h,r,mat in [(.457,.052,brass),(.477,.034,gem)]:
                 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=r,location=xyz((x,h,1.817)))
                 bpy.context.object.scale=(1,1.1,.62)
                 mount(i,mat)

@@ -44,7 +44,28 @@ func mount() -> bool:
 	if lids.has(-1) or irises.has(-1) or brows.has(-1) or beard < 0 or eyes.has(-1) or digits.has(-1) or chest < 0 or elbows.has(-1) or wrists.has(-1):
 		return false
 	var meshes := model.find_children("*", "MeshInstance3D", true, false)
+	var skin := ShaderMaterial.new()
+	skin.shader = Shader.new()
+	skin.shader.code = """
+shader_type spatial;
+render_mode diffuse_burley;
+void fragment() {
+	// Rest-space staining follows the digits as the dealer drums on the table.
+	float y = UV.y;
+	float spacing = mix(0.091,0.116,smoothstep(0.44,0.74,y));
+	float ridge = 0.5-0.5*cos(6.283185*(UV.x-0.394)/spacing);
+	float joint = exp(-pow(abs(y-0.432)*20.0,2.0))*ridge;
+	float bend = exp(-pow(abs(y-0.601)*35.0,2.0));
+	float tendon = smoothstep(0.19,0.40,y)*(1.0-smoothstep(0.44,0.70,y))*ridge;
+	vec3 base = mix(vec3(0.067,0.029,0.023),vec3(0.121,0.056,0.038),smoothstep(0.11,0.34,y));
+	ALBEDO = base*(0.89+0.25*tendon-0.19*bend)+joint*vec3(0.047,0.009,0.004);
+	ROUGHNESS = 0.78-0.12*joint;
+	SPECULAR = 0.22;
+}
+"""
 	for mesh: MeshInstance3D in meshes:
+		if String(mesh.name).begins_with("Hand"):
+			mesh.material_override = skin
 		if mesh.skin == null:
 			return false
 		if mesh.name in [&"Visage", &"Mantlet", &"Cowl"]:

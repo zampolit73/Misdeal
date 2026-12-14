@@ -14,7 +14,7 @@ func _check() -> void:
 	if stage.approved_art.load_webp_from_buffer(FileAccess.get_file_as_bytes("res://assets/pixel/table/d416_clean_center/table_clean.webp")) != OK:
 		quit(2)
 		return
-	if FileAccess.get_sha256(MODEL) != "415a501ee434f7aa4804158c07f9568a17fd0de95515b252c71d5640c233a733":
+	if FileAccess.get_sha256(MODEL) != "d0b850633bab1d87bfe42e31a6a8deecd202e4ae2b482c0f3155fa59d57cb9cc":
 		quit(3)
 		return
 	var dealer := BODY.new()

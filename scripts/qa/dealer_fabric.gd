@@ -57,6 +57,13 @@ void fragment(){
 	float fall=mix(1.0,0.18+1.12*pow(crease,0.68),sleeve);
 	ALBEDO*=fall;
 	vec3 trim=vec3(0.139,0.006,0.004)*sleeve*piping;
+	// Paired embroidered borders and interlocking lozenges at the turned cuff.
+	float band=abs(UV.y-0.197);
+	float aa=clamp(fwidth(UV.y),0.002,0.035);
+	float border=1.0-smoothstep(0.006,0.006+aa,abs(band-0.066));
+	float motif=abs(fract(UV.x*12.0)-0.5)*0.084;
+	float pattern=1.0-smoothstep(0.004,0.004+aa,abs(band+motif-0.042));
+	trim+=sleeve*(border+pattern*0.69)*(0.48+nap)*vec3(0.124,0.023,0.011);
 	ALBEDO+=trim;
 	EMISSION=ALBEDO*0.12+braid*amount*0.20+trim*0.23;
 	SPECULAR=0.10+0.16*pile;
