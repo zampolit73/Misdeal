@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.18 (2026-12-14)** Resume from bc4f7d0 on qa/table-3d-prototype. Use scenes/qa/table_3d_run.tscn for gameplay and table_3d_hall.tscn only for the art study. See docs/qa/TABLE_3D_PROTOTYPE.md for test scope. Next compare verbose shutdown logs against a 2D-only control and complete a battle through rewards and return.
+
 **Table 3D V0.17b (2026-12-14)** Start from 38852ef in qa/table-3d-prototype. F6 scenes/qa/table_3d_hall.tscn. See docs/qa/TABLE_3D_PROTOTYPE.md. Keep V0.17b as the working isolated hall. Both resolutions passed. 66 PNGs across five profiles plus 192 native path frames. Card interior samples match V0.16b exactly. Remaining weaknesses include repeated distant silhouettes and rigid fingers. Keep production 2D. Do not build another campaign. Next look at finger articulation, full-resolution face and target hardware frame times before considering a live table adapter.
 
 **Table 3D V0.16b (2026-12-14)** Continue qa/table-3d-prototype from 4b7134b. Open scenes/qa/table_3d_fabric_preview.tscn via F6 and see docs/qa/TABLE_3D_PROTOTYPE.md. Keep V0.16b as a separate QA candidate. All eight scene/size captures passed. Inspected front-view card interiors and HUD sample were pixel-identical to V0.15b at both sizes. Softer contact and clearer shoulder contour, still stiff fingers and flat glass. Next: compare the gothic hall with the 2D table. Address flat stained glass and masonry depth without competing with cards. Keep hand articulation and target performance open.

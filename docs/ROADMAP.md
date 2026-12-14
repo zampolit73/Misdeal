@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Table 3D V0.18 (2026-12-14)** Playable QA bridge verified through the event loop and entry into battle. Before promotion test battle completion, rewards, restart persistence in a dedicated profile, other heroes and Act II. Retain the 2D default pending art review.
+
 **Table 3D V0.17b (2026-12-14)** F6 hall and input playback available. Remaining gates include finger articulation, target GPU timing, integration via existing Table/RunState, recovery and 2D fallback. No production approval.
 
 **Table 3D V0.16b (2026-12-14)** Costume and book contact study now in native review. Outstanding: hall depth, stained glass, natural hand articulation, full-speed motion, target hardware frame timing. Preserve production 2D until the art gate passes.

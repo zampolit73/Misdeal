@@ -1,4 +1,12 @@
-# Table 3D — moonlit hall and recorded input path
+# Table 3D — playable QA run and hall study
+
+**Table 3D V0.18 (2026-12-14)** Open scenes/qa/table_3d_run.tscn in Godot 4.7.2 and press F6 for a fresh Knight run. Normal offers are random. Use F4 at an idle table to compare the same hand. The QA profile is separate and starts fresh on launch. The older hall-only scene below retains its own demo controls.
+
+The live scene uses the existing 2D cards and HUD over a 3D room and dealer. Hover or focus directs the dealer's attention. Only an accepted selection triggers the gesture. The two decorative demo cards and demo input are disabled. The pile captions belong to the QA view, while the original labels keep their count updates and discard pulse.
+
+GitHub Actions run 49164127754 on d6e0e62 exposed missing captions. Run 49229661760 on bc4f7d0 repeats the route after fixing both piles. The native test sets MISDEAL_LIVE_TABLE_QA to an evidence directory and pins only the first hand. It emits button signals, resolves lost_purse for 15 gold, checks the next deal, reapplies the earlier checkpoint read from disk, then chooses bone_patrol through battle planning. This covers in-process restoration, not a cold restart or a complete fight. No change to main.
+
+Verified 1280x720 and 960x540 on Linux Xvfb, artifact 16724182411, six frames per size. The restored run snapshot resets gold and cards but does not rewind profile achievement notifications. Both runs reported 32 ObjectDB instances at shutdown. Compare verbose teardown against a matching 2D-only run before attributing the warning.
 
 **Table 3D V0.17b (2026-12-14)** Open scenes/qa/table_3d_hall.tscn in Godot 4.7.2 and press F6. Right click for the reader, Esc to close, drag with right button to orbit, left click or 1/2 to choose, R to restore both cards. Keep V0.17b as the working isolated hall. Both resolutions passed. 66 PNGs across five profiles plus 192 native path frames. Card interior samples match V0.16b exactly. Remaining weaknesses include repeated distant silhouettes and rigid fingers.
 
