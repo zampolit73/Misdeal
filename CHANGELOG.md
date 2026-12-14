@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II enemy review · 2026-12-15** — Recovered the original Firepot V3 sheet and tested the existing V3.3 gait and recovery alongside Gart V2.1 with two revised walking poses. [Record](docs/qa/ENEMY_ART_MOTION_NEXT.md) and [playable comparison](https://github.com/zampolit73/Misdeal/commit/0547f5bb21cfe6864e21523733038bd17b5daa4f). Both atlases remain outside production pending visual approval.
+
 **Travel 2.3–2.5 · 2026-12-15** — [Production changes](https://github.com/zampolit73/Misdeal/commit/148eeaf390a75ea862c03c972c356d68229e41c0) on 3663587. Seven local textured planks, pinned chain spans and stable facing at the slip apex for the bridge. The purse uses a cast shadow and separate coin and bag trajectories. The repaired Act II grinder accelerates with its gear and releases flour after startup. Existing illustrations, outcome keys, timing, save logic and Well 2.2 retained.
 
 
