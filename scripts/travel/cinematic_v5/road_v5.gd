@@ -374,7 +374,19 @@ func _road_foot(time: float, role: String) -> Vector2:
 		return _polyline(points.slice(4),smoothstep(DEPARTURE,DURATION,time))
 	return _polyline(points.slice(3),smoothstep(DEPARTURE,DURATION,time))
 
+func _bridge_failure_camera(t: float) -> Transform2D:
+	# Presentation only: emphasize the existing authored slip, without
+	# moving the deck, actors, collision geometry or the resolution clock.
+	var envelope := smoothstep(HANDOFF - 0.75, HANDOFF - 0.12, t) * (1.0 - smoothstep(HANDOFF + 0.65, 5.5, t))
+	var base_envelope := smoothstep(0.7, ARRIVAL, t) * (1.0 - smoothstep(DEPARTURE, 6.4, t))
+	var zoom := 1.012 + base_envelope * 0.09 + envelope * 0.045
+	var focus := Vector2(640.0, 360.0).lerp(_p(profile.focus), clampf(0.7 * base_envelope + 0.15 * envelope, 0.0, 1.0))
+	return Transform2D(0.0, Vector2.ONE * zoom, 0.0, Vector2(clampf(640.0 - focus.x * zoom, 1280.0 - 1280.0 * zoom, 0.0), clampf(360.0 - focus.y * zoom, 720.0 - 720.0 * zoom, 0.0)))
+
+
 func _road_camera(t: float) -> Transform2D:
+	if scene_id == "rattling_bridge" and action == "rush_failure":
+		return _bridge_failure_camera(t)
 	if scene_id=="lost_purse" and t>=INSERT_OUT:
 		var z := lerpf(1.50,1.47,smoothstep(INSERT_OUT,DURATION,t))
 		return Transform2D(0,Vector2.ONE*z,0,Vector2(1280*(1-z),-210*(z-1)))
