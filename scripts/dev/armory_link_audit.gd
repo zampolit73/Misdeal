@@ -111,7 +111,7 @@ func _check_window(early: bool) -> void:
 	_check(h.interrupted and h.broken_early == early and h.phase == h.RECOVER and h.held, "one cancellation on correct edge")
 	_check(h.resolves == 0 and h.cancellations == 1 and h.footprint.is_empty() and hero.hp == hp, "no impact after cancellation")
 	_check(is_equal_approx(h.source.damage_taken_multiplier, 1.0) and b._recovery_pose(h) == 5, "vulnerable without contact cel")
-	h.advance(2.69)
+	h.advance(h.STAGGER - 0.01)
 	_check(h.phase == h.RECOVER and b._recovery_pose(h) == -1, "full exposure")
 	h.advance(0.02)
 	_check(h.phase == h.WARN and h.warnings == 2 and is_equal_approx(h.source.damage_taken_multiplier, 0.8), "second swing restores prior multiplier")

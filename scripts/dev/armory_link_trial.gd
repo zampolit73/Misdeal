@@ -15,8 +15,8 @@ func _load_selected_encounter() -> EncounterData:
 	var data := LIVE.duplicate() as EncounterData
 	data.encounter_id = DEFINITION.encounter_id
 	if link_enabled:
-		data.planning_hint = "Раньте Оружейника при первом замахе."
-		data.planning_hint_detail = "Раньте Оружейника во время первого замаха доспехов или убейте его заранее. Удар сорвётся. Доспехи получат на 25% больше урона в течение 2,7 с. Следующие замахи сорвать нельзя."
+		data.planning_hint = "Сорвите замах ударом по Оружейнику."
+		data.planning_hint_detail = "Раньте Оружейника во время первого замаха доспехов или убейте его заранее. Удар сорвётся. Доспехи получат на 25% больше урона в течение 3 с. Следующие замахи сорвать нельзя."
 		data.wizard_line = "Видишь, кто держит нити? А ты всё бьёшь по железу."
 	return data
 
@@ -70,13 +70,14 @@ func _process(delta: float) -> void:
 		return
 	var line := ""
 	if h.phase == SWEEP.WARN and h.warnings == 1:
-		line = "СВЯЗЬ · ОРУЖЕЙНИК · %.1f с" % snappedf(ceilf(h.remaining * 10.0) / 10.0, 0.1)
+		line = "СВЯЗЬ · ОРУЖЕЙНИК"
 	elif h.phase == SWEEP.RECOVER:
-		if h.warnings == 1 and h.interrupted:
-			line = "СРЫВ · ЛАТЫ "
+		if h.warnings == 1 and h.interrupted and h.remaining > LINK.STAGGER - 1.0:
+			line = "ЗАМАХ СОРВАН"
 		else:
-			line = "ДОСПЕХИ "
-		line += "+25%% УРОНА · %.1f с" % (ceilf(h.remaining * 10.0) / 10.0)
+			line = "ЛАТЫ · +25% УРОНА"
+	if not line.is_empty():
+		line += (" · %.1f с" % (ceilf(h.remaining * 10.0) / 10.0)).replace(".", ",")
 	if line != last_display:
 		last_display = line
 		if not line.is_empty():
@@ -92,4 +93,5 @@ func _finish_battle(player_won: bool) -> void:
 			hp += actor.hp
 	var h := armory_hazard
 	var summary := "Замах сорван" if link_enabled and h.interrupted else "Взмахов — %d" % h.resolves
-	result_subtitle.text = "%s · Потеряно %.1f HP" % [summary, opening_hp - hp]
+	_set_enemy_label("НЕЖИТЬ")
+	result_subtitle.text = ("%s · Потеряно %.1f HP" % [summary, opening_hp - hp]).replace(".", ",")
