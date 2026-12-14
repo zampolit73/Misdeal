@@ -221,6 +221,14 @@ static func entries() -> Array[Dictionary]:
 		"variant_label":"Расстановка врага (QA):","variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
 		"desc":"Утверждённый фон B: огонь в горне, отражённый свет и редкие искры. Замах 110° и боевые правила неизменны. Статический фон сохранён отдельно. Только QA."})
 	used[forge_living] = true
+	for version in ["a", "b"]:
+		var trial_path := "res://scenes/dev/armory_link_" + str(version) + ".tscn"
+		rows.append({"id":"combat10:armory_" + str(version), "act":"I", "group":"БОЙ",
+			"title":"ОРУЖЕЙНАЯ · " + ("A · ОБЫЧНЫЙ БОЙ" if version == "a" else "B · СВЯЗЬ С ОРУЖЕЙНИКОМ"),
+			"scene":trial_path, "prep":"party", "isolated":true, "search":"combat10 armory",
+			"variant_label":"Расстановка врага", "variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
+			"desc":("Обычный замах доспехов. " if version == "a" else "Раньте Оружейника во время первого замаха, чтобы сорвать удар. ") + "До боя нажмите T для примера приказов или составьте свой план."})
+		used[trial_path] = true
 	for slot in [3,4]:
 		var roman := "III" if slot == 3 else "IV"
 		var trial_id := "diversity49:armory_campaign_"+str(slot)

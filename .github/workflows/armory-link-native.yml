@@ -1,0 +1,76 @@
+name: Armory first swing comparison
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/armory-combat-1]
+    paths:
+      - '.github/workflows/armory-link-native.yml'
+      - 'scripts/dev/armory_link_*.gd'
+      - 'scenes/dev/armory_link_*.tscn'
+      - 'scripts/dev/combat_diversity_armory*.gd'
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Godot and native renderer
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/armory"
+          mkdir -p "$out" "$RUNNER_TEMP/frames"
+          echo "OUT=$out" >> "$GITHUB_ENV"
+          git rev-parse HEAD > "$out/revision.txt"
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg
+          fi
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit >"$out/import.log" 2>&1
+          if grep -E 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$out/import.log"; then exit 1; fi
+      - name: Record the same orders on each route
+        shell: bash
+        run: |
+          set -euo pipefail
+          frames="$RUNNER_TEMP/frames"
+          XDG_DATA_HOME=$(mktemp -d) timeout 360s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
+            "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 \
+            --script res://scripts/dev/armory_link_audit.gd -- 4 0 focus "$frames" 2>&1 | tee "$OUT/trace.log"
+          grep -q 'ARMORY_LINK_RESULT ' "$OUT/trace.log"
+          if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed|Failed to load script|Shader compilation failed' "$OUT/trace.log"; then exit 1; fi
+          for v in a b; do
+            cp "$frames/${v}_"{prep,result,0088,0107,0132}.jpg "$OUT/"
+            ffmpeg -nostdin -loglevel error -framerate 30 -i "$frames/${v}_%04d.jpg" -an -c:v libx264 -threads 2 -preset fast -crf 16 -pix_fmt yuv420p -movflags +faststart "$OUT/$v.mp4"
+          done
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          out = Path(os.environ['OUT'])
+          rows = [json.loads(line.split(' ',1)[1]) for line in (out/'trace.log').read_text().splitlines() if line.startswith('ARMORY_LINK ')]
+          a,b = rows
+          assert a['version']=='a' and b['version']=='b' and a['party']==b['party']==['knight','ranger','mage']
+          assert a['warning_at']==b['warning_at'] and a['break_at']<0 and 0<b['warning_at']<b['break_at']<a['contact_at']
+          for row in rows:
+              video = out/(row['version']+'.mp4')
+              stream = json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_streams','-of','json',str(video)]))['streams'][0]
+              assert (stream['width'],stream['height'],stream['avg_frame_rate'],int(stream['nb_frames']))==(1280,720,'30/1',row['frames'])
+          PY
+          (cd "$OUT" && sha256sum *.mp4 *.jpg trace.log revision.txt > evidence.sha256)
+      - name: Preserve native comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: armory-link-native
+          path: ${{ runner.temp }}/armory/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

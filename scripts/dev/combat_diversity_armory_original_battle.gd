@@ -82,9 +82,12 @@ func _process(delta: float) -> void:
 			var elapsed: float = h.WARNING_SECONDS-h.remaining
 			pose = 0 if elapsed < 0.22 else (1 if elapsed < 0.70 else 2)
 		elif h.phase == h.RECOVER:
-			var elapsed: float = h.RECOVERY_SECONDS-h.remaining
-			pose = 3 if elapsed < 0.12 else (4 if elapsed < 0.22 else (5 if elapsed < 0.33 else -1))
+			pose = _recovery_pose(h)
 	h.source.present_qa_held_attack(pose,h.locked_direction.x < 0.0)
+
+func _recovery_pose(h: Node2D) -> int:
+	var elapsed: float = h.RECOVERY_SECONDS-h.remaining
+	return 3 if elapsed < 0.12 else (4 if elapsed < 0.22 else (5 if elapsed < 0.33 else -1))
 
 func _finish_battle(player_won: bool) -> void:
 	super._finish_battle(player_won)

@@ -13,6 +13,9 @@ var _last_phase := -2
 func _campaign_context() -> bool:
 	return campaign_trial or campaign_armory
 
+func _new_armory_hazard() -> Node2D:
+	return SWEEP.new()
+
 func _ready() -> void:
 	if campaign_armory:
 		if campaign_trial or not sweeping or narrow_sweep or not SceneTransition.cursed_armory_active():
@@ -39,7 +42,7 @@ func _ready() -> void:
 	if not campaign_armory:
 		deal_label.text = "АКТ I · QA-МАКЕТ"
 		HUD.fit_battle_progress(deal_label)
-	armory_hazard = SWEEP.new()
+	armory_hazard = _new_armory_hazard()
 	units_layer.add_child(armory_hazard)
 	armory_hazard.configure(_get_combat_bounds(), units, sweeping)
 	armory_hazard.narrow_sweep = narrow_sweep
