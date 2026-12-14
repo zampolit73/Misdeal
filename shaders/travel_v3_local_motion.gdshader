@@ -4,6 +4,7 @@ render_mode unshaded;
 // Original pilot masks plus location-specific rollout masks. The authored pixels are sampled
 // in-place; no TIME, no changes to heroes, terrain silhouettes or heraldry.
 uniform int scene_kind = 0;
+uniform float chain_load = 0.0;
 uniform float elapsed = 0.0;
 uniform vec4 local_lights[3];
 uniform vec4 local_cloth = vec4(0.0);
@@ -28,6 +29,14 @@ vec2 flame(vec2 p, vec2 center, vec2 radii, float seed) {
 	return vec2(sin(elapsed*11.0+seed+p.y*0.075)*1.65, cos(elapsed*9.0+seed)*0.8)*mask;
 }
 
+// Sag follows the hanging links between fixed posts. Leave the railing and deck untouched.
+float span(vec2 p, vec2 a, vec2 b, float sag) {
+	float u = clamp((p.x-a.x)/(b.x-a.x),0.0,1.0);
+	float arc = 4.0*u*(1.0-u);
+	float y = mix(a.y,b.y,u) + sag*arc;
+	return arc*(1.0-smoothstep(9.0,33.0,abs(p.y-y)));
+}
+
 void fragment() {
 	vec2 pixels = vec2(1280.0, 720.0);
 	vec2 p = UV*pixels;
@@ -44,6 +53,9 @@ void fragment() {
 		shift.x += sin(p.y*0.33+elapsed*2.8)*0.9*water;
 		heat = oval(p,vec2(320.0,343.0),vec2(110.0,100.0))*pulse(elapsed,1.6)*0.07;
 	} else if (scene_kind == 2) { // Bridge: pinned cloth interior and braziers, not the planks/poles.
+		shift.y -= chain_load * (span(p,vec2(139.,372.),vec2(327.,385.),41.) +
+			span(p,vec2(466.,377.),vec2(563.,325.),10.) * 0.55 +
+			span(p,vec2(602.,309.),vec2(709.,300.),19.) * 0.48);
 		float cloth = oval(p,vec2(234.0,205.0),vec2(58.0,138.0));
 		float hang = smoothstep(76.0,175.0,p.y);
 		shift.x += sin(p.y*0.035-elapsed*2.1)*4.2*cloth*hang;
