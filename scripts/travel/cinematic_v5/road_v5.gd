@@ -1,7 +1,7 @@
 extends "res://scripts/travel/cinematic_v5/forge_v5.gd"
 ## Approved road films. Actual post-resolution parties and action keys.
 ## Presentation only: no gameplay writes or new combat art.
-const MIST_SHADER := preload("res://shaders/travel_well_well_cinematic_mist.gdshader")
+const MIST_SHADER := preload("res://shaders/travel_well_experiment_mist.gdshader")
 static var _mist_texture_cache: Texture2D
 var well_cinematic_mist: Sprite2D
 
