@@ -179,7 +179,7 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 		jack = _sprite(jack_frames.get_frame_texture("walk",0),world,30,Vector2.ZERO)
 		jack.texture_filter = VIS.filter_for(jack.texture)
 		jack_shadow = _shadow(shadow_texture,Vector2.ZERO,60.0,20)
-	if scene_id == "whispering_well" and action == "rescue_gold" and well_recovery_preview and roles.size() == 3 and not jack_present:
+	if scene_id == "whispering_well" and well_recovery_preview:
 		well_cinematic_mist = Sprite2D.new()
 		well_cinematic_mist.name = "WellCinematicMist"
 		well_cinematic_mist.texture = _mist_texture()
