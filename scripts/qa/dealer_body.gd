@@ -5,6 +5,9 @@ var elbows: Array[int] = []
 var wrists: Array[int] = []
 var chest: int
 var head: int
+var beard: int
+var eyes: Array[int] = []
+var digits: Array[int] = []
 var portrait: MeshInstance3D
 
 func mount() -> bool:
@@ -19,15 +22,19 @@ func mount() -> bool:
 	rig = model.find_child("Skeleton3D", true, false) as Skeleton3D
 	if rig == null:
 		return false
+	beard = rig.find_bone("Beard")
 	chest = rig.find_bone("Chest")
 	head = rig.find_bone("Head")
 	portrait = model.find_child("Visage", true, false) as MeshInstance3D
 	if head < 0 or portrait == null:
 		return false
 	for suffix: String in ["L", "R"]:
+		eyes.append(rig.find_bone("Blink"+suffix))
+		for finger: int in range(4):
+			digits.append(rig.find_bone("Digit"+suffix+str(finger)))
 		elbows.append(rig.find_bone("Elbow"+suffix))
 		wrists.append(rig.find_bone("Wrist"+suffix))
-	if chest < 0 or elbows.has(-1) or wrists.has(-1):
+	if beard < 0 or eyes.has(-1) or digits.has(-1) or chest < 0 or elbows.has(-1) or wrists.has(-1):
 		return false
 	var meshes := model.find_children("*", "MeshInstance3D", true, false)
 	for mesh: MeshInstance3D in meshes:
@@ -48,8 +55,19 @@ func mount() -> bool:
 						mesh.set_surface_override_material(i, lining)
 	return meshes.size() == 10
 
-func reveal_head(ink: Material) -> void:
-	portrait.material_override = ink
+func reveal_head(_ink: Material) -> void:
+	# Preserve the modeled eyes, skin, lips and hair as distinct lit surfaces.
+	for index: int in range(portrait.mesh.get_surface_count()):
+		var source := portrait.mesh.surface_get_material(index) as StandardMaterial3D
+		if source == null:
+			continue
+		var mat := source.duplicate() as StandardMaterial3D
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mat.emission_enabled = true
+		mat.emission = mat.albedo_color
+		mat.emission_energy_multiplier = 0.26 if source.resource_name != "Catchlight" else 1.1
+		mat.metallic_specular = 0.12
+		portrait.set_surface_override_material(index,mat)
 	for part: String in ["Visage", "Cowl", "Mantlet"]:
 		(rig.find_child(part, true, false) as MeshInstance3D).show()
 
@@ -57,6 +75,14 @@ func aim(yaw: float, pitch: float) -> void:
 	rig.set_bone_pose_rotation(head, Quaternion(Vector3.UP, yaw) * Quaternion(Vector3.RIGHT, pitch))
 
 func pose(time: float, selected: int, beat: float) -> void:
+	var blink := 1.0 - smoothstep(0.015,0.122,absf(fposmod(time,4.8)-2.0))
+	for eye: int in eyes:
+		rig.set_bone_pose_scale(eye,Vector3(1.0,1.0-0.98*blink,1.0))
+	rig.set_bone_pose_rotation(beard,Quaternion(Vector3.RIGHT,0.013*sin(time*1.9)+beat*0.047))
+	for index: int in range(digits.size()):
+		var phase := fposmod(time+float(index%4)*0.12+float(index/4)*2.5,5.0)
+		var lift := 1.0-smoothstep(0.0,0.36,absf(phase-1.42))
+		rig.set_bone_pose_rotation(digits[index],Quaternion(Vector3.RIGHT,-0.21*lift))
 	# Rotate the chest about the vertical to keep both hands supported.
 	rig.set_bone_pose_rotation(chest, Quaternion(Vector3.UP, 0.005*sin(time*1.35)))
 	for i: int in range(2):

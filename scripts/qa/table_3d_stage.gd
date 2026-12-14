@@ -21,9 +21,10 @@ func _ready() -> void:
 	super._ready()
 	set_process_unhandled_input(false)
 	if body_study != null:
-		body_study.rig.set_bone_pose_scale(body_study.head, Vector3(1.17,1.025,1.13))
-	_add_bay_light(Vector3(-1.33,3.19,-0.94),Color("ffb774"),1.06,3.5)
+		body_study.rig.set_bone_pose_scale(body_study.head, Vector3(1.12,1.055,1.13))
+	_add_bay_light(Vector3(-1.33,3.19,-0.94),Color("ffcd99"),1.06,3.5)
 	_add_bay_light(Vector3(1.75,3.85,-3.54),Color("869edf"),1.85,3.1)
+	_add_bay_light(Vector3(0.42,3.83,-0.92),Color("ffe0ba"),0.78,2.45)
 	add_child(reflection)
 	reflection.light_color = Color("ffaf5c")
 	reflection.omni_range = 3.4
