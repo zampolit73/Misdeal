@@ -5,11 +5,16 @@ func _initialize() -> void:
 	run.call_deferred()
 
 func run() -> void:
+	root.content_scale_size = Vector2i(1280,720)
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	root.size = Vector2i(960,540)
+	await process_frame
+	await RenderingServer.frame_post_draw
 	var destination := OS.get_cmdline_user_args()[0]
 	for film: String in ["A","B"]:
 		var stage := ROAD.new()
 		root.add_child(stage)
-		if not stage.configure_scene("rattling_bridge",["knight","ranger","mage"],"careful",true):
+		if not stage.configure_scene("rattling_bridge",["ranger"],"rush_failure",true):
 			quit(1)
 			return
 		stage.set_process(false)
@@ -23,7 +28,7 @@ func run() -> void:
 			await process_frame
 			await RenderingServer.frame_post_draw
 			var image := root.get_texture().get_image()
-			if image.get_size()!=Vector2i(1280,720): quit(1); return
+			if image.get_size()!=Vector2i(960,540): quit(1); return
 			var dest := destination.path_join("%s%03d"%[film,i])
 			if i in [0,31,61,99,126,158]: image.save_png(dest+".png")
 			image.save_jpg(dest+".jpg",0.97)
@@ -45,7 +50,7 @@ func run() -> void:
 		stage.free()
 	var bench := ROAD.new()
 	root.add_child(bench)
-	if not bench.configure_scene("rattling_bridge",["knight","ranger","mage"],"careful",true):
+	if not bench.configure_scene("rattling_bridge",["ranger"],"rush_failure",true):
 		quit(1)
 		return
 	var treatment: Shader = (bench.plate.material as ShaderMaterial).shader
