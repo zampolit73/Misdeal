@@ -1,4 +1,6 @@
 # Misdeal — changelog
+**Travel Experiment 01** — Added an isolated F6 A/B preview of the Whispering Well rescue. B tests a held camera push and restrained low-ground mist while reusing all approved scene art, actors and timing. No production integration; user review pending.
+
 **Typography 2.4** — Printed offer descriptions now check full font height when choosing their adaptive size. Card geometry, copy and art unchanged; regression coverage for four real trial card resources added. CI verification pending.
 
 **Typography 2.3** — Larger bold serif damage/healing numbers (18px; strong 22px), verified on Windows A/B at 1280 and 960. No combat-rule or art change. Integrated CI pending; existing compact-card fit and pressure trial failures tracked.
