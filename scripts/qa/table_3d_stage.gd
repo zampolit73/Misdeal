@@ -21,7 +21,8 @@ func _ready() -> void:
 	super._ready()
 	set_process_unhandled_input(false)
 	if body_study != null:
-		body_study.rig.set_bone_pose_scale(body_study.head, Vector3(1.03,1.045,1.11))
+		wizard.scale.x *= 1.065
+		body_study.rig.set_bone_pose_scale(body_study.head, Vector3(0.96,1.035,1.11))
 	_add_bay_light(Vector3(-1.33,3.19,-0.94),Color("ffcd99"),0.69,3.5)
 	_add_bay_light(Vector3(1.75,3.85,-3.54),Color("869edf"),1.85,3.1)
 	_add_bay_light(Vector3(0.42,3.83,-0.92),Color("ffe0ba"),0.38,2.45)
@@ -59,7 +60,7 @@ func _floor_candelabrum(p: Vector3) -> void:
 	_cylinder(self,0.49,0.49,0.08,base+Vector3.UP*0.90,bronze,8)
 	super._floor_candelabrum(base+Vector3.UP*0.94)
 
-const SEAT := 0.94
+const SEAT := 0.86
 
 func _build_room() -> void:
 	var first := get_child_count()
@@ -133,13 +134,31 @@ func _process(delta: float) -> void:
 	reflection.position = Vector3(lean*1.57,2.05,0.52)
 	reflection.light_energy = absf(lean)*0.84
 
+func _candle(pos: Vector3, height: float, with_light: bool) -> void:
+	if is_equal_approx(pos.y,1.09) and absf(pos.x)>3.0:
+		return
+	super._candle(pos,height,with_light)
+
 func _build_props() -> void:
+	# Tall stands at the back of the table frame the silhouette and clear the wrists.
+	for side: float in [-1.0,1.0]:
+		var foot := Vector3(2.86*side,1.085,-2.51)
+		_cylinder(self,0.12,0.28,0.25,foot+Vector3.UP*0.125,bronze,12)
+		_cylinder(self,0.081,0.093,1.65,foot+Vector3.UP*1.065,bronze,12)
+		for h: float in [0.35,1.52,1.72]:
+			_cylinder(self,0.14,0.124,0.068,foot+Vector3.UP*h,gold,12)
+		for i: int in [-1,0,1]:
+			var end := foot+Vector3(i*0.34,1.88-abs(i)*0.13,0)
+			_beam(self,foot+Vector3.UP*1.52,end,0.088,bronze)
+			_candle(end,0.41 if i == 0 else 0.30,i==0)
+		_add_bay_light(foot+Vector3(-side*0.41,1.92,0.3),Color("ff9955"),1.65,2.8)
+
 	var first := get_child_count()
 	super._build_props()
 	for i: int in range(first,get_child_count()):
 		var prop := get_child(i) as Node3D
 		if prop != null and is_equal_approx(prop.position.z,1.3) and is_equal_approx(absf(prop.position.x),2.63):
-			prop.position = Vector3(signf(prop.position.x)*2.36,1.11,2.32)
+			prop.position = Vector3(signf(prop.position.x)*2.40,1.11,2.20)
 
 func _quad(parent: Node3D, texture: Texture2D, size: Vector2, pos: Vector3) -> void:
 	super._quad(parent,texture,size,pos)
@@ -192,7 +211,14 @@ void fragment(){
 			_box(parent,Vector3(size.x-2*inset,0.009,0.004),Vector3(0,side*(size.y/2-inset),0.004),foil)
 
 func _build_table() -> void:
+	var first := get_child_count()
 	super._build_table()
+	for i: int in range(first,get_child_count()):
+		var item := get_child(i) as Node3D
+		if item != null:
+			var enlarge := Vector3(1.175,1.0,1.175)
+			item.position *= enlarge
+			item.scale *= enlarge
 	var top := get_node_or_null("ApprovedArtTabletop") as MeshInstance3D
 	if top != null:
 		var mat := top.material_override as StandardMaterial3D

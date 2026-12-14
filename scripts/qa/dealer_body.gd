@@ -85,16 +85,16 @@ void fragment(){
 	dye *= mix(vec3(1.0),vec3(1.13,0.90,0.82),cheek);
 	dye *= mix(vec3(1.24,1.27,1.29),vec3(1.0),smoothstep(1.68,1.83,y));
 	// D416 nose, moustache and beard in bind-space. Preserve modeled eyes.
-	vec2 uv=vec2(0.5+x*1.32,0.158+(1.944-y)*0.715);
+	vec2 uv=vec2(0.5+x*1.32,0.158+(1.944-y)*0.746);
 	vec3 brush=texture(paint,clamp(uv,vec2(0.001),vec2(0.999))).rgb;
 	float coverage=(1.0-smoothstep(0.224,0.312,abs(x)))*(1.0-smoothstep(1.95,2.04,y));
 	float hood=1.0-0.89*smoothstep(1.963,2.083,y+abs(x)*0.13);
 	float hair=1.0-smoothstep(1.78,1.94,y);
-	vec3 relief=mix(dye,brush*(0.63+0.64*planes)+dye*0.26,coverage*(0.54+hair*0.34));
+	vec3 relief=mix(dye,brush*(0.70+0.28*planes)+dye*0.26,coverage*(0.58+hair*0.37));
 	ALBEDO = mix(relief,pigment.rgb,shine)*hood;
-	EMISSION = ALBEDO*(0.10+shine*0.15+hair*0.12);
-	SPECULAR = 0.13;
-	ROUGHNESS = 0.8;
+	EMISSION = ALBEDO*(0.11+shine*0.12+hair*0.41);
+	SPECULAR = 0.06*(1.0-hair);
+	ROUGHNESS = 0.93;
 }
 """
 	for index: int in range(portrait.mesh.get_surface_count()):

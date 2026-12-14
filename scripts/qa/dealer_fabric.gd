@@ -4,9 +4,9 @@ extends RefCounted
 const COSTUME_LAYER := 1 << 12
 const TONES := {
 	"Midnight": Color("15121a"),
-	"Aubergine": Color("15141c"),
+	"Aubergine": Color("211d25"),
 	"Oxblood": Color("390810"),
-	"Madder": Color("380914"),
+	"Madder": Color("2d0910"),
 }
 
 static func apply(rig: Skeleton3D, stage: Node3D) -> int:
@@ -37,7 +37,12 @@ void fragment(){
 	float facing=clamp(abs(dot(NORMAL,VIEW)),0.0,1.0);
 	float pile=pow(1.0-facing,3.0);
 	float tone=0.49+0.54*patchiness+0.35*nap+0.46*thread;
-	ALBEDO=dye.rgb*tone*(0.87+0.79*pile);
+	float rib=0.5+0.5*cos(54.0*p.y+1.8*patchiness);
+	float hem=smoothstep(0.55,0.61,p.y)*(1.0-smoothstep(0.72,0.75,p.y));
+	float stitch=pow(abs(cos(76.0*p.x+sin(46.0*p.y)*2.1)),12.0);
+	ALBEDO=dye.rgb*tone*(0.69+0.64*rib+0.79*pile);
+	ALBEDO+=vec3(0.069,0.002,0.003)*stitch*hem;
+	EMISSION=ALBEDO*0.12;
 	ROUGHNESS=clamp(0.93-0.10*nap-0.08*thread,0.74,1.0);
 	SPECULAR=0.19+0.12*pile;
 }
@@ -67,7 +72,7 @@ void fragment(){
 	edge.name = "CostumeEdge"
 	edge.light_cull_mask = COSTUME_LAYER
 	edge.light_color = Color("b2c5fa")
-	edge.light_energy = 1.41
+	edge.light_energy = 1.95
 	edge.omni_range = 5.2
 	edge.position = Vector3(2.75, 4.64, -2.74)
 	stage.add_child(edge)

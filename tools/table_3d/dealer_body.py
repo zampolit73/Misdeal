@@ -23,7 +23,7 @@ def material(name,rgb,metal=0):
 velvet=material('Aubergine',(.009,.008,.011))
 wine=material('Madder',(.035,.003,.007))
 edge=material('OldGold',(.18,.046,.017),.64)
-skin=material('Umber',(.082,.037,.024))
+skin=material('Umber',(.107,.049,.034))
 bpy.ops.object.armature_add(enter_editmode=True)
 rig=bpy.context.object
 rig.name='DealerBody'
@@ -95,7 +95,7 @@ def garment(name,points,count,weights,style):
 
 n=64
 pts=[]
-rows=[(-.12,1.08,.52),(.36,1.0,.54),(.71,.92,.53),(.96,.91,.51),
+rows=[(-.12,1.08,.52),(.36,1.41,.54),(.71,1.22,.53),(.96,1.08,.51),
       (1.23,.98,.49),(1.42,.93,.43),(1.51,.77,.38),(1.63,.48,.30)]
 for i,(y,w,d) in enumerate(rows):
     for j in range(n):
@@ -211,7 +211,7 @@ for side,s in [(-1,'L'),(1,'R')]:
         for j in range(n):
             a=tau*j/n
             fold=(.14*sin(6*a+i*.39)+.054*cos(11*a-i*.52)+.045*cos(3*a+i))
-            r=stations[i][-1]*(1+fold)
+            r=stations[i][-1]*(1+fold)*(1.21 if 3<=i<=13 else 1.08 if i<16 else 1.)
             # Ease the lower cuff over the raised book cover.
             if i >= 12 and sin(a) < 0:
                 r *= 1-min(.25,(i-11)*.06)
@@ -370,26 +370,26 @@ for i in range(17):
     t=i/16
     x=.242*(1-.95*t**1.28)
     z=.562+.206*t
-    row=[(x*sin(a*tau/48),1.751-.757*t,z+(.24-.195*t)*cos(a*tau/48)) for a in range(48)]
+    row=[(x*sin(a*tau/48),1.751-.696*t,z+(.24-.195*t)*cos(a*tau/48)) for a in range(48)]
     if i==0: beard=[]
     beard.append(row)
 loft(beard[::-1],coal,'Beard')
 # Curved cheek locks sweep together toward the chin. Their roots enter
 # the skin and every wisp thins independently before its tip.
-for i in range(-31,32):
-    u=i/31
-    start=1.805+.224*abs(u)**2+.012*cos(i*4)
-    end=1.003+.277*abs(u)**1.55+.052*sin(7*i)
+for i in range(-19,20):
+    u=i/19
+    start=1.782+.224*abs(u)**2+.012*cos(i*4)
+    end=1.084+.237*abs(u)**1.55+.052*sin(7*i)
     path=[]
-    for j in range(20):
-        t=j/19
+    for j in range(15):
+        t=j/14
         curl=.022*sin(t*9+u*4)+.009*sin(14*t+i*.67)
         x=.289*u*(1-.56*t**1.7)+curl*t-.024*sin(pi*t)*u
         z=.836-.165*abs(u)**2+.047*t+.012*cos(7*t+i)-.105*max(0,1-t*6)**2
-        r=.025*(1-t**2.1)*min(1,.10+7*t)+.00035
+        r=.030*(1-t**2.1)*min(1,.10+7*t)+.00035
         path.append((x,start+(end-start)*t,z,r,r*.88))
-    sweep(path,[ash,coal,ash,ash,coal][i%5],6,'Beard')
-    for k in (-1,1):
+    sweep(path,[ash,coal,ash,ash,coal][i%5],8,'Beard')
+    for k in (1,):
         strand=[(x+k*r*.41,y,z+d*.91,r*.084,d*.098) for x,y,z,r,d in path]
         sweep(strand,salt if (i+k)%4==0 else ash,4,'Beard')
 for side in [-1,1]:
@@ -427,7 +427,7 @@ def face_weight(v):
 bind(obj,face_weight)
 n=96
 
-hood=material('Midnight',(.007,.005,.008))
+hood=material('Midnight',(.008,.006,.008))
 lining=material('Shadow',(.001,.0004,.0007))
 binding=material('Oxblood',(.038,.004,.006))
 # z, width, axis, upper radius, lower drop
@@ -475,7 +475,7 @@ for width,depth in [(.28,.46),(.39,.52),(.405,.586),(.27,.575),(.018,.536)]:
         h=1.91+cos(a)*(.39 if cos(a)>0 else .62)
         rim.append(xyz((width*sin(a),h,depth-.14*max(0,-cos(a)))))
         blend.append(min(1,max(0,(h-1.21)/.63)))
-braid=material('Burnished',(.122,.009,.008),.46)
+braid=material('Burnished',(.099,.005,.006),.46)
 surface('Cowl',rim,n,[hood,binding,lining,braid],lambda i,j:3 if i in (7,10) else 2 if i>=12 else 1 if i>=8 or (i==6 and j%8==0) else 0,blend)
 
 # Bias-cut shoulder cape set into the hood, with alternating deep folds.
@@ -485,10 +485,10 @@ for row in range(14):
     for j in range(n):
         a=tau*j/n
         fold=.067*sin(10*a+1.45*t)+.029*cos(16*a-2*t)
-        x=sin(a)*(.415+.99*t)*(1+fold)
+        x=sin(a)*(.398+.72*t)*(1+fold)
         front=max(0,cos(a))
-        h=1.86+.10*t-.49*t*t-.52*t*front**6+fold*t+.094*sin(3.14*t)
-        z=cos(a)*(.372+.26*t)+.187*front**4+fold*.7
+        h=1.85-.09*t-.64*t*t-.62*t*front**6+fold*t+.094*sin(3.14*t)
+        z=cos(a)*(.375+.17*t)+.214*front**4+fold*.7
         points.append(xyz((x,h,z)))
         weights.append(.58*(1-t)**2)
 surface('Mantlet',points,n,[velvet,binding,braid],lambda i,j:2 if i==11 else int(i in (10,12)),weights)
