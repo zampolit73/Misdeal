@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.31 (2026-12-15)** Rebuilt the seated dealer's face and both hands on fitted CC0 anatomical data, adjusted the eyes, knuckles, nails, ring sizes, beard highlights and drape. Included the source license, pinned extraction, offline sleeve simulation, 4K studio thread repeat, contact checks and a reproducible three-shot reel. No campaign or save format changes.
+
 **Table 3D V0.30 (2026-12-15)** Cut new hood, shoulder and cuff panels with fitted embroidery. Added skinned seam cords and paired garnet clasps with 74 modeled links. Refined forearm folds, eyes, hands and nails. Added import checks for all five panels and an optional portable GLB export with material maps and a five-second action. No change to the 2D campaign.
 
 **Table 3D V0.29 (2026-12-15)** Rebuilt the seated wizard’s facial planes, brow, nose, eye rims, moustache and beard, added dedicated complexion and fabric maps and separated eye motion from the slower head turn in the QA table. Added a portable Blender studio setup and strengthened reimport and Windows PCK checks. Added mip filtering for live glTF materials where absent and damped the specular response of subpixel beard strands.

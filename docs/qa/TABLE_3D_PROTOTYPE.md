@@ -1,5 +1,25 @@
 # Table 3D — playable QA run and hall study
 
+**Table 3D V0.31 (2026-12-15)** Runtime 626e0f8 passed Godot 4.7.2 native preview 49406580991 (192 hall path frames, artifact 16817555122) and isolated campaign path 49406580947 (artifact 16816341576, 120 focus frames). Verified the initial offer, event resolution, restore and battle. Linux Compatibility used llvmpipe. D416 fallback was pixel-identical to V0.30 at 960×540 and 1280×720. On the table the fingers fan out further and the beard is cooler. Some decorative stitching disappears at gameplay size. The live check still reports 32 ObjectDB instances on shutdown. The Windows pack initially stopped because its expected SHA was for V0.30. At a78642c the hash is pinned to the reviewed V0.31 export and Windows PCK 49406836835 passed headless (122,496 us for mount and motion check, 2,376 us for 240 poses). These timings do not measure frame rate or GPU costs.
+
+**Anatomy and cloth.** The GLB is an upper body, 162,228 triangles, 10 skinned meshes, 87,890 weighted vertices on Blender reimport and the same 25-bone rig. The age target, head surface, hand patch and helper joint centers are pinned in [the creation record](../../tools/table_3d/PROVENANCE.md). A control cage of 800 points per sleeve settles under gravity with the shoulders, sleeves' upper ridges and cuffs restrained. The six-frame Blender solve is applied to the dense rest surface. There is no cloth solver or new third-party code in Godot. In the studio, 2,831 Blender curve fibers and a new 4096 × 2048 embroidery repeat supplement the source mesh. The runtime GLB uses a 1024 × 512 repeat. Skin and brocade source maps remain at their original resolutions.
+
+**Blender evidence.** In Blender 4.3.2, the exported mesh passed 18 gesture samples and 120 idle samples with a minimum clearance of 0.00572 in scene coordinates. Both palms passed the four independent digit checks, all ten plates stayed seated. The packed studio reopened with three images, three cameras, two head turns and eye lead. The 120-frame check found no non-adjacent palm self-intersections or detached rings on either hand. Clasp backs intersect the costume at rest and on both head turns. The separate portable GLB reimported with the action, nine embedded images across three PBR sets and 25 bones. It rendered at frame 31. The portable maps approximate relief and roughness. The studio fibers and lights are not embedded in this review mesh.
+
+**Rebuild.** Use Blender 4.3.2 from the project root. Use a clean working copy for the first step, which writes the named studio and a candidate export. The live test reads the committed body.glb. The portable review GLB and frame directory require unused destinations.
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P tools/table_3d/dealer_body.py -P tools/table_3d/dealer_studio.py -- candidate31.glb
+blender -b --factory-startup --python-exit-code 1 -P tools/table_3d/check_live_hands.py
+blender -b Wizard31_Animated.blend --python-exit-code 1 -P tools/table_3d/check_dealer_studio.py
+blender -b Wizard31_Animated.blend --python-exit-code 1 -P tools/table_3d/export_dealer_preview.py -- Wizard31_Review.glb
+blender -b Wizard31_Animated.blend --python-exit-code 1 -P tools/table_3d/render_dealer_study.py -- review31
+ffmpeg -framerate 24 -start_number 1 -i review31/%03d.png -vf "hqdn3d=1.6:1.4:2.5:2" -c:v libx264 -crf 15 -pix_fmt yuv420p -movflags +faststart Wizard31_Studio.mp4
+```
+
+Scoped SHA-256 checks passed for the four registered dealer files and the archived upstream license files match the original Git blob IDs. A full inventory check needs a Git checkout with baseline ancestry. This remains a QA study. No full campaign, player distribution or physical GPU approval.
+
+
 **Table 3D V0.30 (2026-12-15)** 2f30f26 passed native preview 49402401029 (192 path frames), isolated event, checkpoint restore and battle 49402401052 (artifact 16814916131, 120 focus frames), and Windows headless PCK 49402401795 (74,871 us mount, 1,777 us for 240 poses, no GPU timing). D416 fallback was pixel-identical to V0.29 at 1280×720 and 960×540. Linux Compatibility captures used Godot 4.7.2 and llvmpipe. Live shutdown continues to report 32 ObjectDB instances. The first pass at 7c0fb76 (artifact 16813207643) had overly bright red panels and faint embroidery. The second pass reduces saturation, gives narrow gold rails antialiased coverage, and broadens chain reflections at gameplay distance.
 
 **Model and checks.** Blender 4.3.2 reimport found 25 bones, ten meshes, 137,468 triangles, 75,196 imported weighted vertices and five garment panels sampling the 1024 × 512 embroidery. Both clasp settings and 74 links follow the chest. The raised piping uses the local weights of the underlying seam. The live hand check covered 18 gestures, 120 idle samples and the fit of ten nail plates. Minimum clearance was 0.00533. The studio was reopened and inspected for its three cameras, three packed textures, eye lead, blink, fingertip clearance and 2,008 additional fibers. Studio curves and leather support are absent from the runtime asset.

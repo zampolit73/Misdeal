@@ -1,9 +1,6 @@
 # Dealer upper body / 13 December 2026
 
-Original project geometry authored in code by Codex for the owner's Misdeal
-3D table brief. Input is dealer_body.py in this commit and coordinates from
-the V0.13a prototype. Blender 4.3.2 factory empty scene, native uncompressed
-glTF exporter. The original V0.14 used no external inputs. See the V0.29 texture record below.
+Misdeal QA character built by Codex from the owner's table brief and V0.13a coordinates. The original V0.14 used no external inputs. The current V0.31 uses CC0 MakeHuman anatomy and original project inputs. See V0.29 for the textures and V0.31 for the source mesh record and licenses. Blender 4.3.2, native uncompressed glTF export.
 The GLB is a QA-only study under .gdignore, loaded from source by the preview
 scene. No release approval or third-party license grant implied. Review
 rights and complete distribution inventory before any runtime promotion.
