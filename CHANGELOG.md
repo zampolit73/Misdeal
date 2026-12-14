@@ -1,5 +1,8 @@
 # Misdeal — changelog
 
+**Travel 2.3–2.5 · 2026-12-15** — [Production changes](https://github.com/zampolit73/Misdeal/commit/148eeaf390a75ea862c03c972c356d68229e41c0) on 3663587. Seven local textured planks, pinned chain spans and stable facing at the slip apex for the bridge. The purse uses a cast shadow and separate coin and bag trajectories. The repaired Act II grinder accelerates with its gear and releases flour after startup. Existing illustrations, outcome keys, timing, save logic and Well 2.2 retained.
+
+
 **Travel 2.2 (2026-12-14):** Main shader preload correction eeadfd6 passed push CI 49303645388. PR #168 candidate 5a64fd2 passed PR smoke 49305454020 and was squash-merged at 7a041d4. Canonical Well rescue across valid party sizes/Jack and canonical loss now use outcome-specific camera and mist; other outcomes unchanged. Integrated CI and dedicated visual review of expanded scope pending. Bridge camera-only pilot 1718dce, PR #169, passed PR smoke 49306085553; keep separate pending native A/B visual review. Physical bridge layers not implemented. No gameplay changes.
 
 **Travel Experiment 01 — owner-approved scoped production integration (2026-12-14):** Adopt B camera and deterministic ground mist for Whispering Well `rescue_gold`, canonical Mage recovery, trio without Jack (exact native A/B scope). Other outcomes and party configurations retain A. Source candidate 5ab43de, native run 49255297391 (16/16 frames), GUT passed in 49255307298. Production wiring is new; integrated CI and local F5 review pending. No gameplay, save, route or art changes. Next verify live rescue and then consider wider rollout only with evidence. Q08 remains paused.

@@ -1,3 +1,6 @@
+## Travel 2.3–2.5 · 2026-12-15
+Runtime derivatives only, all inputs from 3663587. Bridge Polygon2D UVs and link masks use assets/pixel/travel/batch_02/rattling_bridge/layers/base_1280.png. The shadow and wrist pivot reuse pilot_01/lost_purse/animation/{safe_grip,purse_lift_grip}.png under assets/pixel/travel. Indoor drive uses act2_batch2/mill/{gear,plate}.webp and existing flour sprites under the same root. No new imported media or rights claims.
+
 ## Main Menu V4.1 — dedicated menu cards (QA only)
 Four new registered 348×292 lossless WebP textures, actual 174×146 window, separate live title and original bronze physical card. [Master and crop provenance](../assets/source_archive/main_menu_v41/README.md). Exact binary transfer verified; native and owner review pending.
 
