@@ -35,6 +35,8 @@ func _ready() -> void:
 	_add_bay_light(Vector3(-1.33,3.19,-0.94),Color("ffcd99"),0.69,3.5)
 	_add_bay_light(Vector3(1.75,3.85,-3.54),Color("869edf"),1.85,3.1)
 	_add_bay_light(Vector3(0.42,3.83,-0.92),Color("ffe0ba"),0.38,2.45)
+	if body_study != null:
+		_hand_lighting()
 	add_child(reflection)
 	reflection.light_color = Color("ffaf5c")
 	reflection.omni_range = 3.4
@@ -48,6 +50,20 @@ func _ready() -> void:
 		button.focus_exited.connect(_look.bind(-1))
 		button.pressed.connect(_react.bind(button,index))
 		index += 1
+
+func _hand_lighting() -> void:
+	const HAND_LAYER := 1 << 13
+	for part in body_study.rig.get_children():
+		if part is MeshInstance3D and (String(part.name).begins_with("Hand") or String(part.name).begins_with("Signets")):
+			part.layers |= HAND_LAYER
+	for side: float in [-1.0,1.0]:
+		var bounce := OmniLight3D.new()
+		bounce.light_cull_mask = HAND_LAYER
+		bounce.light_color = Color("ffc096")
+		bounce.position = Vector3(side*3.67,1.96,-0.58)
+		bounce.omni_range = 2.14
+		bounce.light_energy = 1.44
+		add_child(bounce)
 
 func _look(index: int) -> void:
 	if selected == -1:
@@ -265,6 +281,6 @@ func _build_table() -> void:
 	var top := get_node_or_null("ApprovedArtTabletop") as MeshInstance3D
 	if top != null:
 		var mat := top.material_override as StandardMaterial3D
-		mat.metallic_specular = 0.045
-		mat.albedo_color = Color("ebad97")
-		mat.emission_energy_multiplier = 0.19
+		mat.metallic_specular = 0.012
+		mat.albedo_color = Color("ca897b")
+		mat.emission_energy_multiplier = 0.13

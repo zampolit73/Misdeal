@@ -47,12 +47,20 @@ void fragment(){
 	// A hand-painted strip of D416 cloth follows the arm's existing UV seams.
 	vec2 weave=vec2(0.5+0.46*cos(6.283185*UV.x),0.5+0.48*cos(9.42*UV.y));
 	vec3 braid=texture(damask,weave).rgb;
-	float edge=smoothstep(0.70,0.77,UV.y);
+	float edge=1.0-smoothstep(0.18,0.28,UV.y);
 	float amount=sleeve*(0.6+0.32*edge);
 	ALBEDO=mix(ALBEDO,ALBEDO*0.55+braid*0.95,amount);
-	EMISSION=ALBEDO*0.13+braid*amount*0.23;
+	// Bias-cut folds with a narrow worn seam at each raised edge.
+	float phase=51.0*UV.y+2.0*sin(UV.x*12.566+UV.y*3.5)+0.68*patchiness;
+	float crease=0.5+0.5*cos(phase);
+	float piping=pow(crease,23.0)*smoothstep(0.23,0.61,nap);
+	float fall=mix(1.0,0.18+1.12*pow(crease,0.68),sleeve);
+	ALBEDO*=fall;
+	vec3 trim=vec3(0.139,0.006,0.004)*sleeve*piping;
+	ALBEDO+=trim;
+	EMISSION=ALBEDO*0.12+braid*amount*0.20+trim*0.23;
+	SPECULAR=0.10+0.16*pile;
 	ROUGHNESS=clamp(0.93-0.10*nap-0.08*thread,0.74,1.0);
-	SPECULAR=0.19+0.12*pile;
 }
 """
 	var weave := Image.new()
@@ -91,8 +99,8 @@ void fragment(){
 	edge.name = "CostumeEdge"
 	edge.light_cull_mask = COSTUME_LAYER
 	edge.light_color = Color("b2c5fa")
-	edge.light_energy = 1.95
+	edge.light_energy = 2.05
 	edge.omni_range = 5.2
-	edge.position = Vector3(2.75, 4.64, -2.74)
+	edge.position = Vector3(2.75, 3.52, -3.32)
 	stage.add_child(edge)
 	return count
