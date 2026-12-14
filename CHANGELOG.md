@@ -1,4 +1,6 @@
 # Misdeal — changelog
+
+**Travel Experiment 01 — owner-approved scoped production integration (2026-12-14):** Adopt B camera and deterministic ground mist for Whispering Well `rescue_gold`, canonical Mage recovery, trio without Jack (exact native A/B scope). Other outcomes and party configurations retain A. Source candidate 5ab43de, native run 49255297391 (16/16 frames), GUT passed in 49255307298. Production wiring is new; integrated CI and local F5 review pending. No gameplay, save, route or art changes. Next verify live rescue and then consider wider rollout only with evidence. Q08 remains paused.
 **Typography 2.4** — Printed offer descriptions now check full font height when choosing their adaptive size. Card geometry, copy and art unchanged; regression coverage for four real trial card resources added. CI verification pending.
 
 **Typography 2.3** — Larger bold serif damage/healing numbers (18px; strong 22px), verified on Windows A/B at 1280 and 960. No combat-rule or art change. Integrated CI pending; existing compact-card fit and pressure trial failures tracked.

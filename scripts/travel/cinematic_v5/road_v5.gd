@@ -1,6 +1,11 @@
 extends "res://scripts/travel/cinematic_v5/forge_v5.gd"
 ## Approved road films. Actual post-resolution parties and action keys.
 ## Presentation only: no gameplay writes or new combat art.
+const MIST_SHADER := preload("res://shaders/travel_well_well_cinematic_mist.gdshader")
+static var _mist_texture_cache: Texture2D
+var well_cinematic_mist: Sprite2D
+
+
 const REAR := preload("res://scripts/travel/campfire_walk.gd")
 const WELL_CATALOG := preload("res://scripts/travel/batch_03_catalog.gd")
 const ROAD_ROOT := "res://assets/pixel/travel/cinematic_v5/road_batch/"
@@ -91,6 +96,7 @@ func _well_pose(t: float) -> int:
 
 func configure_scene(id: String, party: Array, resolved_action: String, has_jack := false, preview_well_mage := false) -> bool:
 	available = false
+	well_cinematic_mist = null
 	if id not in IDS or party.is_empty() or party.size()>3 or resolved_action not in scene_actions(id,party): return false
 	roles.clear()
 	for role in party:
@@ -173,6 +179,19 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 		jack = _sprite(jack_frames.get_frame_texture("walk",0),world,30,Vector2.ZERO)
 		jack.texture_filter = VIS.filter_for(jack.texture)
 		jack_shadow = _shadow(shadow_texture,Vector2.ZERO,60.0,20)
+	if scene_id == "whispering_well" and action == "rescue_gold" and well_recovery_preview and roles.size() == 3 and not jack_present:
+		well_cinematic_mist = Sprite2D.new()
+		well_cinematic_mist.name = "WellCinematicMist"
+		well_cinematic_mist.texture = _mist_texture()
+		well_cinematic_mist.centered = false
+		well_cinematic_mist.position = Vector2.ZERO
+		well_cinematic_mist.scale = Vector2(1280.0, 720.0)
+		well_cinematic_mist.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		well_cinematic_mist.z_index = 22
+		var material := ShaderMaterial.new()
+		material.shader = MIST_SHADER
+		well_cinematic_mist.material = material
+		world.add_child(well_cinematic_mist)
 	available = true
 	seek(0.0)
 	return true
@@ -415,6 +434,32 @@ func _draw_ripples() -> void:
 	# Existing V3 ring geometry and timing, translated to the V5 handoff.
 	V3.well_ripples(ripple,action,elapsed-HANDOFF+V3.action_time("whispering_well",action))
 
+static func _mist_texture() -> Texture2D:
+	if _mist_texture_cache == null:
+		var image := Image.create(1, 1, false, Image.FORMAT_RGBA8)
+		image.fill(Color.WHITE)
+		_mist_texture_cache = ImageTexture.create_from_image(image)
+	return _mist_texture_cache
+
+
+func _well_cinematic_camera(time: float) -> Transform2D:
+	# A longer, more deliberate hold on the well and the Mage's emergence.
+	# The entry and exit still begin/end on the exact current V5 framing.
+	var push := smoothstep(0.72, 2.45, time)
+	var release := smoothstep(4.42, 6.35, time)
+	var envelope := push * (1.0 - release)
+	var handoff_breath := exp(-pow((time - 3.62) / 0.42, 2.0)) * 0.003
+	var zoom := 1.012 + envelope * 0.128 + handoff_breath
+	var focus := Vector2(530.0, 420.0)
+	var camera_focus := Vector2(640.0, 360.0).lerp(focus, 0.82 * envelope)
+	var origin := Vector2(
+		clampf(640.0 - camera_focus.x * zoom, 1280.0 - 1280.0 * zoom, 0.0),
+		clampf(360.0 - camera_focus.y * zoom, 720.0 - 720.0 * zoom, 0.0)
+	)
+	return Transform2D(0.0, Vector2.ONE * zoom, 0.0, origin)
+
+
+
 func seek(time: float) -> void:
 	if not available: return
 	elapsed = clampf(time,0,DURATION)
@@ -422,6 +467,10 @@ func seek(time: float) -> void:
 	shot = "detail" if scene_id=="lost_purse" and t>=INSERT_IN and t<INSERT_OUT else ("departure" if scene_id=="lost_purse" and t>=INSERT_OUT else "wide")
 	prop_changed = t>=HANDOFF and action not in ["careful","abandon","leave","untouched"]
 	world.transform = _road_camera(t)
+	if is_instance_valid(well_cinematic_mist):
+		world.transform = _well_cinematic_camera(t)
+		var mist_material := well_cinematic_mist.material as ShaderMaterial
+		mist_material.set_shader_parameter("elapsed", t)
 	if plate.material is ShaderMaterial: plate.material.set_shader_parameter("elapsed",t)
 	if is_instance_valid(state_layer):
 		state_layer.visible = t>=HANDOFF and action!="leave_lost"
