@@ -241,6 +241,23 @@
       }
     },
     {
+      "id": "firepot-qa-native-comparison",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "2459c19a02fdf13023bc71a81d20d4bed7197c9b",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Internal comparison only. Project references and packers for V2 and V3.3 verified. Distribution review separate.",
+      "evidence": "docs/qa/firepot_ab/README.md",
+      "files": {
+        "docs/qa/firepot_ab/material.webp.b64": "d928cacdf6e98df86c61a5ebf7d9585de0171f991fcf8a16e325384b0d33d085",
+        "docs/qa/firepot_ab/thrower.webp.b64": "833587c429590d226accc6edd4d771a58b73556c85933ca6b2238099b392c3a3"
+      }
+    },
+    {
       "id": "sprite-review-contact-sheet",
       "status": "verified",
       "origin": "original",
