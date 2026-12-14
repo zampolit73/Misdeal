@@ -466,6 +466,53 @@ func test_ds3_table_faces_use_stock_without_replacing_live_art() -> void:
 	assert_eq(frame.mouse_filter, Control.MOUSE_FILTER_IGNORE)
 
 
+func test_printed_trial_descriptions_fit_full_bounds_and_restore_short_copy() -> void:
+	var ds3 := preload("res://scripts/ui/card_ds3_skin.gd")
+	var button := Button.new()
+	add_child_autofree(button)
+	var art := TextureRect.new()
+	art.name = "Art"
+	art.texture = SKIN.CARD_BACK
+	button.add_child(art)
+	for key in ["Title", "Type", "Description", "Hint", "Mark"]:
+		var label := Label.new()
+		label.name = key
+		button.add_child(label)
+	assert_true(ds3.apply_table(button, false, true))
+	var body := button.get_node("Description") as Label
+	var original_position := body.position
+	var original_size := body.size
+	var original_font := body.get_theme_font("font")
+	var card_paths := [
+		"res://resources/cards/cursed_armory.tres",
+		"res://resources/cards/cursed_kennels.tres",
+		"res://resources/cards/qa_combat_diversity/armory_trial.tres",
+		"res://resources/cards/qa_combat_diversity/kennels_trial.tres",
+	]
+	for path: String in card_paths:
+		var card := load(path) as RunCardData
+		assert_not_null(card)
+		var copy := card.card_preview if not card.card_preview.is_empty() else card.card_text
+		body.text = copy
+		ds3.fit_table_copy(body, 16, 13, 3)
+		var point := body.get_theme_font_size("font_size")
+		var bounds := body.get_theme_font("font").get_multiline_string_size(copy, HORIZONTAL_ALIGNMENT_CENTER, body.size.x, point)
+		assert_lte(bounds.y, body.size.y, path + " full description bounds")
+		assert_lte(body.get_line_count(), 3, path)
+		assert_eq(body.get_visible_line_count(), body.get_line_count(), path)
+		assert_eq(body.text, copy, path)
+		assert_eq(body.position, original_position, path)
+		assert_almost_eq(body.size.x * body.scale.x, original_size.x, 0.01, path)
+		assert_eq(body.size.y, original_size.y, path)
+		assert_between(point, 13, 16, path)
+		body.text = "Крипта"
+		ds3.fit_table_copy(body, 16, 13, 3)
+		assert_eq(body.get_theme_font_size("font_size"), 16)
+		assert_eq(body.size, original_size)
+		assert_eq(body.scale.x, 1.0)
+		assert_eq(body.get_theme_font("font"), original_font)
+
+
 func test_printed_previews_do_not_mutate_canonical_cards() -> void:
 	var skin := preload("res://scripts/table/table_offer_skin.gd")
 	var expected := {

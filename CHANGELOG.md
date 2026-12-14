@@ -1,4 +1,6 @@
 # Misdeal — changelog
+**Typography 2.4** — Printed offer descriptions now check full font height when choosing their adaptive size. Card geometry, copy and art unchanged; regression coverage for four real trial card resources added. CI verification pending.
+
 **Typography 2.3** — Larger bold serif damage/healing numbers (18px; strong 22px), verified on Windows A/B at 1280 and 960. No combat-rule or art change. Integrated CI pending; existing compact-card fit and pressure trial failures tracked.
 
 **Typography 2.2** — Larger adaptive printed card titles (up to 22px) and bolder 23px Wizard menu greeting. Windows A/B passed; original illustrations, rules and text preserved. Main regression pending.

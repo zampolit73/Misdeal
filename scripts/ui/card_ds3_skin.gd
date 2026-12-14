@@ -219,6 +219,9 @@ static func fit_table_copy(label: Label, preferred: int, minimum: int, max_lines
         label.add_theme_font_override("font", label.get_meta("offer_regular"))
         label.remove_meta("offer_regular")
     var font := label.get_theme_font("font")
+    # Printed descriptions must also fit the uncompressed font bounds. A
+    # negative line-spacing override is not permission to rely on overflow.
+    var require_full_bounds := not legacy_gallery and label.name == "Description" and label.get_parent() != null and label.get_parent().has_node("PrintedOfferRule")
     for point in range(preferred, minimum - 1, -1):
         label.add_theme_font_size_override("font_size", point)
         var bounds := font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_CENTER, label.size.x, point)
@@ -227,7 +230,7 @@ static func fit_table_copy(label: Label, preferred: int, minimum: int, max_lines
             # measurement. Check the actual shaped lines on the live label.
             var lines := label.get_line_count()
             var used_height := font.get_height(point) * lines + label.get_theme_constant("line_spacing") * maxi(0, lines - 1)
-            if lines <= max_lines and used_height <= label.size.y + 0.5 and label.get_visible_line_count() >= lines:
+            if lines <= max_lines and used_height <= label.size.y + 0.5 and label.get_visible_line_count() >= lines and (not require_full_bounds or bounds.y <= label.size.y):
                 break
         elif bounds.y <= minf(label.size.y, font.get_height(point) * max_lines + 1.0):
             break
