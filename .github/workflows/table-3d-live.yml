@@ -6,6 +6,7 @@ on:
       - 'scripts/qa/table_3d_run.gd'
       - 'scripts/qa/table_3d_session.gd'
       - 'scripts/qa/table_3d_stage.gd'
+      - 'scripts/qa/table_3d_hall.gd'
       - 'scenes/qa/table_3d_run.tscn'
       - '.github/workflows/table-3d-live.yml'
   workflow_dispatch:
