@@ -241,6 +241,38 @@
       }
     },
     {
+      "id": "act2-gart-v21",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "c103b3e48ccca0902875dcb90d24b91df15e9de3",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "V2 from the registered game character and two passing-arm redraws based solely on its original stride source. Verified project lineage for in-game review. Commercial clearance pending.",
+      "evidence": "docs/qa/ENEMY_SPRITE_PAIR.md",
+      "files": {
+        "assets/pixel/units/act2_golden_harvest/gart.webp.b64": "78e4e3651ce7ce722740ab300483e997e48229a7531a193d9c0712477d85c951"
+      }
+    },
+    {
+      "id": "act2-road-firepot-v33",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "1539d740dd60f87bdd3b171feae28a8e51e9a247",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Internal V3 concept and sheet, alternating-leg V3.2 walk and low V3.3 recovery. Original sheet recovered and verified. Verified project lineage for in-game review. Commercial clearance pending.",
+      "evidence": "docs/qa/ENEMY_SPRITE_PAIR.md",
+      "files": {
+        "assets/pixel/units/act2_golden_harvest/road_firepot.webp.b64": "833587c429590d226accc6edd4d771a58b73556c85933ca6b2238099b392c3a3"
+      }
+    },
+    {
       "id": "sprite-review-contact-sheet",
       "status": "verified",
       "origin": "original",
@@ -1769,7 +1801,6 @@
       "rights_review": "Original generated 25-pose actor art using only registered internal Misdeal references. Lossless source rows plus archive import marker; exact source and runtime hashes recorded. Commercial release audit outstanding.",
       "evidence": "docs/qa/act2_gart_animation_pilot/README.md",
       "files": {
-        "assets/pixel/units/act2_golden_harvest/gart.webp.b64": "4d2a170c32b372ba4564c6dd0d3365f22705788f1c2747d8f011039d61d7c453",
         "assets/source_archive/act2_gart_animation/attack.webp": "111630927b27de48cdba2627b2088f12045772fa8809d57626bfdf15a9ea74b5",
         "assets/source_archive/act2_gart_animation/death.webp": "79392d2a4a6e94344e0de7a7e00cc25d2935103feae281002af5732903c970a0",
         "assets/source_archive/act2_gart_animation/hit.webp": "5e7192e8da94c1c23010245f4daadd326b7da0e08cfcb8ed1a0741b67c874786",
@@ -1879,7 +1910,6 @@
       "rights_review": "Original generated 25-pose actor from registered internal references only; exact lossless RGBA archived in five rows. Commercial release audit outstanding.",
       "evidence": "docs/qa/act2_enemy_roles_batch2/README.md",
       "files": {
-        "assets/pixel/units/act2_golden_harvest/road_firepot.webp.b64": "bd27e8ad99e6ef4135ad720e75a6bcda09f6fa32521f0b0b52e51227f0799ebf",
         "assets/source_archive/act2_road_firepot_animation/attack.webp": "4ecac281dfcb2920af6c0073ff87bb8ea6bee67653479e0ff8d4a9c73b5fe538",
         "assets/source_archive/act2_road_firepot_animation/death.webp": "85f0a649a0b4bf784c24d9b63130c898ec329dee2bdac28c46d016bdc67a3a0d",
         "assets/source_archive/act2_road_firepot_animation/hit.webp": "4c0308761c1832238c031897425b1856d14ce7a00899c66a2006a44303ab5b41",
