@@ -22,13 +22,13 @@ func _ready() -> void:
 	set_process_unhandled_input(false)
 	if body_study != null:
 		wizard.scale.x *= 1.065
-		# Wrist height in model space. Lowest bind vertex is y=0.298.
+		# Keep the left hand farther back, as in D416. Preserve the contact plane.
 		for i: int in range(2):
 			var rig := body_study.rig
 			var elbow: int = body_study.elbows[i]
 			var wrist: int = body_study.wrists[i]
-			rig.set_bone_pose_position(elbow,rig.get_bone_rest(elbow).origin-Vector3.UP*0.074)
-			rig.set_bone_pose_position(wrist,rig.get_bone_rest(wrist).origin-Vector3.UP*0.169)
+			rig.set_bone_pose_position(elbow,rig.get_bone_rest(elbow).origin+Vector3(0,-0.074,-0.10 if i == 0 else 0.025))
+			rig.set_bone_pose_position(wrist,rig.get_bone_rest(wrist).origin+Vector3(0,-0.169,-0.14 if i == 0 else 0.035))
 		body_study.rig.force_update_all_bone_transforms()
 		_update_contact()
 		body_study.rig.set_bone_pose_scale(body_study.head, Vector3(0.96,1.035,1.11))
