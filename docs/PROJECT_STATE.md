@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.28 (2026-12-15)** Seated dealer QA now has wider arched palms, fitted nails and a single verified HandRest UV. Moving fingertip contact, aged metal, candle reflections, grazing cloth light and the lid shadows are visible in the isolated scene. Production remains 2D.
+
 **Table 3D V0.27** The isolated dealer has a fuller split beard, refined eyelids and brows, shaped fingers, fitted nail plates, stepped signet settings and stitched hood and collar borders. No production switch.
 
 **Table 3D V0.26 (2026-12-14)** QA dealer has raised elbows, modeled fabric rolls, embroidered facing and longer digits. Optimized GLB is 72,652 triangles with the same 25 bones. Production remains 2D.

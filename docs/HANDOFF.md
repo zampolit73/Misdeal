@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.28 (2026-12-15)** Resume at 6a0ea3b on qa/table-3d-prototype. F6 scenes/qa/table_3d_run.tscn, F4 while idle. Check native artifact 16808046373 frames 32, 48, 79 and 01_offer against 02_fallback at both sizes. Further art work should address sleeve folds at gameplay scale and interaction of light with leather. Windows rendered frame timing, full campaign and shutdown leak investigation remain open.
+
 **Table 3D V0.27** Resume on qa/table-3d-prototype at 0088479. F6 scenes/qa/table_3d_run.tscn and F4 at an idle offer. Check frames 32, 48, 79 of artifact 16802998891 for the face in motion. Compare finger shading, robe contrast and leather response with D416. Retain the 2D default while graphical Windows performance, full run testing and teardown issues are open.
 
 **Table 3D V0.26 (2026-12-14)** Resume at f85b400 on qa/table-3d-prototype. F6 scenes/qa/table_3d_run.tscn, idle F4 for D416. Compare leather response to candlelight, sleeve highlights and finger definition at play scale before promotion. Windows GPU timing, full playthrough and shutdown leak investigation still open.
