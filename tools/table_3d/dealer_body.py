@@ -85,6 +85,21 @@ def garment(name,points,count,weights,style):
         for loop,(x,y) in zip(f.loop_indices,[(0,0),(1,0),(1,1),(0,1)]):
             uv.data[loop].uv=((col+x)/count,(row+y)/(len(points)//count-1))
     bind(obj,lambda v:weights[v.index//count])
+    if name.startswith('Sleeve'):
+        # Sample the cubic B-spline limit at existing rings. The fixed camera
+        # needs the rolled silhouette but not four triangles per input triangle.
+        rows=len(points)//count
+        def smoothed(row,col):
+            def ring(i):
+                start=i*count
+                return (points[start+(col-1)%count]+4*points[start+col]+points[start+(col+1)%count])/6
+            if row==0 or row==rows-1:
+                return ring(row)
+            return (ring(row-1)+4*ring(row)+ring(row+1))/6
+        for vertex in mesh.vertices:
+            vertex.co=smoothed(*divmod(vertex.index,count))
+        mesh.update()
+        return
     # Smooth the drape before export, keeping normalized joint weights.
     smooth=obj.modifiers.new('Cloth','SUBSURF')
     smooth.levels=1
