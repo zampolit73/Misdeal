@@ -1,4 +1,6 @@
 # Misdeal — changelog
+**Travel Experiment 01 visual pass (2026-12-14):** first native A/B capture completed at Godot 4.7.2 (16 frames, 1280×720, A/B synchronized). Review showed the camera hold is visible, but the initial mist treatment was too faint at native size. Replaced the Control overlay with a world-space Sprite2D shader layer and raised the cool ground haze modestly; it remains behind actors and the approved foreground. Updated native capture and CI rerun pending. The first capture artifact is retained on Actions run 49253415539; do not treat the first mist intensity as final.
+
 **Travel Experiment 01 validation correction (2026-12-14):** Godot 4.7.2 project import passed on the first native workflow. First capture attempt caught one GDScript inference error in the contact-sheet loop (Variant from an untyped constant array); changed it to an explicit float conversion. The 16-frame native A/B capture is being rerun; no production code or art changed.
 
 **Travel Experiment 01** — Added an isolated F6 A/B preview of the Whispering Well rescue. B tests a held camera push and restrained low-ground mist while reusing all approved scene art, actors and timing. No production integration; user review pending.
