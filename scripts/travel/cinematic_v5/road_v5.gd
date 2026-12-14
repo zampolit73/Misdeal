@@ -458,7 +458,9 @@ func _load_span(t: float) -> void:
 			offset += clampf(loads[i],-4.0,11.0) * sin(PI*u) * (1.0-smoothstep(4.0,26.0,absf(foot.y-center)))
 		actors[role].position.y += offset
 		shadows[role].position.y += offset
-	plate.material.set_shader_parameter("chain_load", tension*0.48 + impact*18.0)
+		party_feet[role] = foot + Vector2(0.0, offset)
+		current_frame[role].foot = party_feet[role]
+	(plate.material as ShaderMaterial).set_shader_parameter("chain_load", tension*0.48 + impact*18.0)
 
 func _bridge_failure_camera(t: float) -> Transform2D:
 	# Presentation only: emphasize the existing authored slip, without
