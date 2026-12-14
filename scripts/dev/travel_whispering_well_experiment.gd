@@ -43,7 +43,7 @@ func _experiment_camera(time: float) -> Transform2D:
 	var release := smoothstep(4.42, 6.35, time)
 	var envelope := push * (1.0 - release)
 	var handoff_breath := exp(-pow((time - 3.62) / 0.42, 2.0)) * 0.003
-	var zoom := 1.012 + envelope * 0.105 + handoff_breath
+	var zoom := 1.012 + envelope * 0.128 + handoff_breath
 	var focus := Vector2(530.0, 420.0)
 	var camera_focus := Vector2(640.0, 360.0).lerp(focus, 0.82 * envelope)
 	var origin := Vector2(

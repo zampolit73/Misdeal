@@ -18,6 +18,6 @@ void fragment() {
 	float upper_bound = 1.0 - smoothstep(630.0, 680.0, p.y);
 	float slow_variation = 0.86 + 0.14 * sin(p.x * 0.018 + p.y * 0.009 + drift * 0.04);
 	float density = max(first * 0.54, second * 0.38) * lower_bound * upper_bound * slow_variation;
-	float alpha = 0.11 * density;
-	COLOR = vec4(vec3(0.47, 0.56, 0.60), alpha);
+	float alpha = 0.20 * density;
+	COLOR = vec4(vec3(0.55, 0.63, 0.66), alpha);
 }
