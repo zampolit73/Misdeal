@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.22 (2026-12-14)** F6 scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Resume from 9d5cc30. Review reel frames 0, 38, 48 and 79 before adjusting blink, angular beard tips and Fate control clearance. Preserve the F4 layout.
+
 **Table 3D V0.21 (2026-12-14)** Continue from b77a0a8 on qa/table-3d-prototype. F6 scenes/qa/table_3d_run.tscn. Use native frames 0, 38 and 79 of run 49242967621 to check the face. Finger bones and beard clearance behind the Fate control remain open.
 
 **Table 3D V0.20 (2026-12-14)** Continue on qa/table-3d-prototype at 3f50087. F6 scenes/qa/table_3d_run.tscn. Inspect run 49235512370 before changes. Improve the flat dark backs, cloth and lectern surfaces next. Keep the existing control coordinates and compare both raised cards before promotion.

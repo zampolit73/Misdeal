@@ -8,7 +8,7 @@ The GLB is a QA-only study under .gdignore, loaded from source by the preview
 scene. No release approval or third-party license grant implied. Review
 rights and complete distribution inventory before any runtime promotion.
 
-body.glb SHA-256 4d30d20754b4a9824d0b013751fc42439d013dc87a8450a3d7fd445d60b33c2f
+body.glb SHA-256 c156a3344b2c23362a093f9a6887fd3e6ef1775d6473300eec9cef1c1cde16c8
 
 Run the command in dealer_body.py from the project root for a new candidate.
 Recheck geometry, material appearance and digest before replacing this revision.
@@ -21,3 +21,5 @@ external source, textures, imported templates or dependencies.
 V0.15 (14 December 2026) adds original scripted facial topology, cowl and shoulder folds on the same rig. The shader samples the existing C crop of assets/pixel/table/d416_clean_center/table_clean.webp at runtime. No new image or external resource is embedded in the GLB.
 
 V0.21 updates the original procedural cowl, mantle, visage and hand geometry with the same rig and no external inputs.
+
+V0.22 replaces projected portrait shading on the QA rig with original procedural geometry and materials. No external assets. The UVs encode model coordinates for hood shading.

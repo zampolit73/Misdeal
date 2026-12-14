@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.22 (2026-12-14)** The QA hall uses a modeled face with separate eye surfaces, lip and cheek geometry and independent locks. The seated upper body has 19 bones. Production remains unchanged.
+
 **Table 3D V0.21 (2026-12-14)** The QA dealer has a reshaped cowl, lined opening, burnished edging, wider mantle, sculpted hands and revised beard on the original eight-bone rig.
 
 **Table 3D V0.20 (2026-12-14)** Live QA only. Dealer scale and side light, a painted tabletop, gilt pile backs and camera parallax now respond as a scene to offer focus. F4 preserves the original 2D layout.
