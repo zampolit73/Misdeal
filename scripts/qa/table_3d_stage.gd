@@ -14,11 +14,23 @@ func _pick_card(_screen: Vector2) -> int:
 	return -1
 
 func _ready() -> void:
+	preview_art = "both"
 	preview_body = true
 	preview_head = true
 	preview_fabric = true
 	super._ready()
 	set_process_unhandled_input(false)
+	if body_study != null:
+		body_study.rig.set_bone_pose_scale(body_study.head, Vector3(1.22,1.06,1.19))
+	_add_bay_light(Vector3(-1.33,3.19,-0.94),Color("ffb774"),1.55,3.5)
+	_add_bay_light(Vector3(1.75,3.85,-3.54),Color("869edf"),1.85,3.1)
+	add_child(reflection)
+	reflection.light_color = Color("ffaf5c")
+	reflection.omni_range = 3.4
+	reflection.light_energy = 0.0
+	for control: Button in [get_parent().fate_spread_button,get_parent().hold_a_button,get_parent().hold_b_button]:
+		control.position.y += 32.0
+		tree_exiting.connect(_restore_row.bind(control))
 	var table := get_parent()
 	var index := 0
 	for button: Button in table.offer_buttons:
@@ -45,9 +57,9 @@ func _react(button: Button, index: int) -> void:
 func _floor_candelabrum(p: Vector3) -> void:
 	# A raised plinth behind the desk keeps the flames clear of its rim.
 	var base := Vector3(signf(p.x)*6.52,0,-2.04)
-	_cylinder(self,0.45,0.51,1.34,base+Vector3.UP*0.67,stone,8)
-	_cylinder(self,0.49,0.49,0.08,base+Vector3.UP*1.30,bronze,8)
-	super._floor_candelabrum(base+Vector3.UP*1.34)
+	_cylinder(self,0.45,0.51,1.06,base+Vector3.UP*0.53,stone,8)
+	_cylinder(self,0.49,0.49,0.08,base+Vector3.UP*1.02,bronze,8)
+	super._floor_candelabrum(base+Vector3.UP*1.06)
 
 func _build_room() -> void:
 	super._build_room()
@@ -96,3 +108,39 @@ func _bay(side: float) -> void:
 				var point := foot+Vector3(direction*0.395*t*t,2.66+0.96*t,0)
 				_beam(self,last,point,0.078,stone)
 				last = point
+
+var reflection := OmniLight3D.new()
+var lean := 0.0
+
+func _restore_row(control: Button) -> void:
+	if is_instance_valid(control):
+		control.position.y -= 32.0
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	var focus := selected if selected >= 0 else inspected
+	var target := 0.0 if focus < 0 else (-1.0 if focus == 0 else 1.0)
+	lean = lerpf(lean,target,1.0-exp(-5.2*delta))
+	# Pivot at the lecterns so the painted navigation stays seated.
+	camera.position.x += lean*0.24
+	camera.look_at(Vector3(0,2.31,-0.55))
+	reflection.position = Vector3(lean*1.57,2.05,0.52)
+	reflection.light_energy = absf(lean)*1.22
+
+func _quad(parent: Node3D, texture: Texture2D, size: Vector2, pos: Vector3) -> void:
+	super._quad(parent,texture,size,pos)
+	if texture != BACK_ART:
+		return
+	var face := parent.get_child(-1) as MeshInstance3D
+	var finish := face.material_override as StandardMaterial3D
+	finish.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+	finish.roughness = 0.56
+	finish.emission_enabled = true
+	finish.emission_texture = texture
+	finish.emission = Color.WHITE
+	finish.emission_energy_multiplier = 0.39
+	for inset: float in [0.042,0.081]:
+		var foil := gold if inset < 0.05 else bronze
+		for side: float in [-1.0,1.0]:
+			_box(parent,Vector3(0.009,size.y-2*inset,0.004),Vector3(side*(size.x/2-inset),0,0.004),foil)
+			_box(parent,Vector3(size.x-2*inset,0.009,0.004),Vector3(0,side*(size.y/2-inset),0.004),foil)

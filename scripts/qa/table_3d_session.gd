@@ -131,6 +131,16 @@ func _check() -> void:
 		_fail("initial deal")
 		return
 	await _frame("01_offer")
+	var stage := table.get_node("DealerHall")
+	for i: int in [0,1]:
+		var offer := table.offer_buttons[i] as Button
+		offer.focus_entered.emit()
+		await get_tree().create_timer(0.85).timeout
+		if stage.inspected != i or absf(stage.lean) < 0.5:
+			_fail("dealer focus")
+			return
+		await _frame("07_focus_"+str(i))
+		offer.focus_exited.emit()
 	var ids := RunState.current_offer_ids.duplicate()
 	var toggle := InputEventKey.new()
 	toggle.keycode = KEY_F4
