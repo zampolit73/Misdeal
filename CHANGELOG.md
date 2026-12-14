@@ -1,4 +1,14 @@
 # Misdeal — changelog
+**Travel Experiment 01 final validation (2026-12-14):** latest branch revision 5ab43de passed the dedicated Godot 4.7.2 native A/B capture workflow 49255297391: 16/16 frames at 1280×720, A/B synchronized, contact sheet generated. Artifact `misdeal-travel-whispering-well-ab`, ID 16734754107. The PR smoke run 49255307298 passed GUT 9.7.1; broader production smoke continued separately. B is a visual proposal only; no production route or main change. Awaiting owner A/B decision.
+
+**Travel Experiment 01 native visual tuning (2026-12-14):** second Godot 4.7.2 native capture passed (16/16 frames) with the world-space mist Sprite2D. Side-by-side review still found the haze too quiet at 1280×720, so the experimental camera push was increased modestly and the cool mist contrast raised while keeping it behind actors and the foreground. Final native capture rerun pending. The baseline A remains byte-identical to current Road V5; B remains isolated and unapproved.
+
+**Travel Experiment 01 visual pass (2026-12-14):** first native A/B capture completed at Godot 4.7.2 (16 frames, 1280×720, A/B synchronized). Review showed the camera hold is visible, but the initial mist treatment was too faint at native size. Replaced the Control overlay with a world-space Sprite2D shader layer and raised the cool ground haze modestly; it remains behind actors and the approved foreground. Updated native capture and CI rerun pending. The first capture artifact is retained on Actions run 49253415539; do not treat the first mist intensity as final.
+
+**Travel Experiment 01 validation correction (2026-12-14):** Godot 4.7.2 project import passed on the first native workflow. First capture attempt caught one GDScript inference error in the contact-sheet loop (Variant from an untyped constant array); changed it to an explicit float conversion. The 16-frame native A/B capture is being rerun; no production code or art changed.
+
+**Travel Experiment 01** — Added an isolated F6 A/B preview of the Whispering Well rescue. B tests a held camera push and restrained low-ground mist while reusing all approved scene art, actors and timing. No production integration; user review pending.
+
 **Typography 2.4** — Printed offer descriptions now check full font height when choosing their adaptive size. Card geometry, copy and art unchanged; regression coverage for four real trial card resources added. CI verification pending.
 
 **Typography 2.3** — Larger bold serif damage/healing numbers (18px; strong 22px), verified on Windows A/B at 1280 and 960. No combat-rule or art change. Integrated CI pending; existing compact-card fit and pressure trial failures tracked.
