@@ -80,7 +80,16 @@ float mist_noise(vec2 q) {
 // difference excludes warm chains, posts, cloth and fire in front of the gap.
 float ravine(vec2 p, vec3 paint) {
 	float cold = smoothstep(0.025,0.094,paint.b-paint.r);
+	// The far crag and fir line are uninterrupted above these foreground props.
+	// Keep their neutral rock specks inside the vapour rather than punching holes.
+	float crag = smoothstep(367.0,396.0,p.x)*(1.0-smoothstep(747.0,776.0,p.x))
+		*(1.0-smoothstep(258.0,278.0,p.y));
+	cold = max(cold,crag);
 	if (cold==0.0) { return 0.0; }
+	float cap = length((p-vec2(580.,280.))/vec2(21.,22.));
+	float post = smoothstep(289.,296.,p.y)*(1.0-smoothstep(23.,31.,abs(p.x-580.)));
+	float open_air = smoothstep(1.,1.28,cap)*(1.0-post);
+	if (open_air==0.0) { return 0.0; }
 	float left = oval(p,vec2(478.,303.),vec2(119.,102.));
 	float middle = oval(p,vec2(652.,263.),vec2(166.,82.));
 	float right = oval(p,vec2(1280.,432.),vec2(72.,215.));
@@ -94,7 +103,7 @@ float ravine(vec2 p, vec3 paint) {
 	float roll = mist_noise(far_uv);
 	float wisp = mist_noise(near_uv + vec2(0.,roll*1.9));
 	float density = smoothstep(0.31,0.81,roll*0.54+wisp*0.46);
-	return mask*cold*(0.04+0.48*density);
+	return mask*open_air*cold*(0.04+0.48*density);
 }
 
 void fragment() {
