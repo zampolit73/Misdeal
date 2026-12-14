@@ -151,6 +151,7 @@ func _check() -> void:
 			return
 		await _frame("07_focus_"+str(i))
 		offer.focus_exited.emit()
+	await get_tree().create_timer(0.65).timeout
 	var ids := RunState.current_offer_ids.duplicate()
 	var toggle := InputEventKey.new()
 	toggle.keycode = KEY_F4

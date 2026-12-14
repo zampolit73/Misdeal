@@ -125,14 +125,45 @@ func _quad(parent: Node3D, texture: Texture2D, size: Vector2, pos: Vector3) -> v
 	if texture != BACK_ART:
 		return
 	var face := parent.get_child(-1) as MeshInstance3D
-	var finish := face.material_override as StandardMaterial3D
-	finish.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
-	finish.roughness = 0.88
-	finish.metallic_specular = 0.025
-	finish.emission_enabled = true
-	finish.emission_texture = texture
-	finish.emission = Color.WHITE
-	finish.emission_energy_multiplier = 0.24
+	var stamp := Shader.new()
+	stamp.code = """
+shader_type spatial;
+uniform sampler2D print_map : source_color, filter_linear_mipmap;
+float grain(vec2 p) {
+	vec3 q=fract(vec3(p.xyx)*vec3(0.1031,0.1030,0.0973));
+	q+=dot(q,q.yzx+33.33);
+	return fract((q.x+q.y)*q.z);
+}
+float stroke(float d,float width) {
+	float aa=max(fwidth(d)*0.65,0.001);
+	return 1.0-smoothstep(width-aa,width+aa,abs(d));
+}
+void fragment(){
+	vec2 p=(UV-0.5)*vec2(1.03,1.57);
+	vec3 ink=texture(print_map,UV).rgb;
+	float printMask=smoothstep(0.12,0.51,ink.r);
+	float radius=length(p);
+	float angle=atan(p.y,p.x+0.00001);
+	float band=stroke(radius-0.304,0.004)+stroke(radius-0.345,0.005);
+	float rays=stroke(radius-0.324,0.010)*smoothstep(0.25,0.85,cos(angle*32.0));
+	vec2 corner=abs(p)-vec2(0.426,0.694);
+	float clasp=stroke(length(corner)-0.12,0.009)*step(max(corner.x,corner.y),0.0);
+	float gild=clamp(printMask+0.68*band+0.54*rays+clasp,0.0,1.0);
+	float pores=grain(floor(UV*vec2(74.,114.)));
+	float stain=sin(p.x*21.+cos(p.y*15.))*sin(p.y*32.-p.x*13.);
+	vec3 hide=vec3(0.094,0.043,0.028)*(0.64+0.52*pores+0.12*stain);
+	vec3 foil=vec3(0.84,0.47,0.18)*(0.69+0.31*pores);
+	ALBEDO=mix(hide,foil,gild);
+	ROUGHNESS=mix(0.88,0.49,gild);
+	METALLIC=gild*0.42;
+	SPECULAR=0.045;
+	EMISSION=foil*gild*0.22;
+}
+"""
+	var finish := ShaderMaterial.new()
+	finish.shader = stamp
+	finish.set_shader_parameter("print_map",texture)
+	face.material_override = finish
 	for inset: float in [0.042,0.081]:
 		var foil := gold if inset < 0.05 else bronze
 		for side: float in [-1.0,1.0]:
