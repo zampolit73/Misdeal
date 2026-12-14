@@ -140,10 +140,12 @@ shader_type spatial;
 render_mode cull_disabled;
 uniform vec4 pigment : source_color;
 uniform float shine;
-uniform sampler2D paint : source_color, filter_linear, repeat_disable;
+uniform sampler2D sculpt : source_color, filter_linear_mipmap, repeat_disable;
+uniform float painted;
+uniform float locks;
 void fragment(){
-	float x = UV.x-0.5;
-	float y = (1.0-UV.y)*3.0;
+	float x = UV2.x-0.5;
+	float y = (1.0-UV2.y)*3.0;
 	float rim = 1.0-smoothstep(0.14,0.32,abs(x));
 	float shade = 1.0-smoothstep(2.01,2.23,y+abs(x)*0.30);
 	float orbit = length(vec2((abs(x)-0.128)*8.0,(y-2.057)*14.0));
@@ -151,26 +153,21 @@ void fragment(){
 	float planes = max(0.0,dot(normalize(vec3(-0.75,0.57,0.39)),NORMAL));
 	float nose = exp(-pow(abs(x)*26.0,2.0)-pow(abs(y-1.983)*11.0,2.0));
 	float cheek = exp(-pow(abs(abs(x)-0.17)*10.0,2.0)-pow(abs(y-1.95)*15.0,2.0));
-	vec3 dye = pigment.rgb*(ao*(0.39+0.97*planes)+0.23*nose);
-	dye *= mix(vec3(1.0),vec3(1.13,0.90,0.82),cheek);
-	dye *= mix(vec3(1.24,1.27,1.29),vec3(1.0),smoothstep(1.68,1.83,y));
-	// D416 nose, moustache and beard in bind-space. Preserve modeled eyes.
-	vec2 uv=vec2(0.5+x*1.16,0.158+(1.944-y)*0.746);
-	vec3 brush=texture(paint,clamp(uv,vec2(0.001),vec2(0.999))).rgb;
-	float coverage=(1.0-smoothstep(0.224,0.312,abs(x)))*(1.0-smoothstep(1.95,2.04,y));
-	float hood=1.0-0.79*smoothstep(1.994,2.155,y+abs(x)*0.13);
-	float hair=1.0-smoothstep(1.78,1.94,y);
-	vec3 relief=mix(dye,brush*(0.70+0.28*planes)+dye*0.26,coverage*(0.54+hair*0.28));
-	// Keep the modeled hair's silver ridges distinct from its charcoal roots.
-	float fiber = (1.0-smoothstep(1.75,1.89,y))*smoothstep(1.03,1.27,y);
-	float side = 1.0-smoothstep(0.15,0.31,abs(x));
-	relief *= mix(vec3(1.0),vec3(0.92,1.025,1.075)*(0.72+0.31*side),fiber);
-	ALBEDO = mix(relief,pigment.rgb,shine)*max(hood,shine*0.54);
-	float crease_light = max(0.0,dot(NORMAL,normalize(vec3(-0.89,0.19,0.39))));
-	float lantern = crease_light*hood*(0.27+0.73*rim);
-	EMISSION = ALBEDO*(0.14+shine*0.36+hair*0.32)+vec3(0.094,0.040,0.016)*lantern*(1.0-0.71*hair);
-	SPECULAR = 0.12+0.04*fiber;
-	ROUGHNESS = 0.77+0.12*fiber;
+	// UV follows the painted skin and individual locks. UV2 is the rest
+	// position used to cast a stable hood shadow across the animated face.
+	vec3 sample_rgb=texture(sculpt,UV).rgb;
+	float hood=1.0-0.79*smoothstep(2.035,2.164,y+abs(x)*0.13);
+	vec3 skin=sample_rgb*(ao*(0.47+0.55*planes)+0.18*nose);
+	skin*=mix(vec3(1.0),vec3(1.10,0.90,0.83),cheek);
+	float fiber=(0.46+0.50*planes)*(0.69+0.31*rim);
+	vec3 hair=sample_rgb*vec3(0.93,0.99,1.045)*fiber;
+	vec3 relief=mix(pigment.rgb*ao,mix(skin,hair,locks),painted);
+	ALBEDO=mix(relief,pigment.rgb,shine)*max(hood,shine*0.70);
+	float crease_light=max(0.0,dot(NORMAL,normalize(vec3(-0.89,0.19,0.39))));
+	float lantern=crease_light*hood*(0.27+0.73*rim);
+	EMISSION=ALBEDO*(0.11+shine*0.42+locks*0.34)+vec3(0.084,0.035,0.015)*lantern*(1.0-0.71*locks);
+	SPECULAR=0.16+0.14*shine;
+	ROUGHNESS=0.66+0.18*locks-0.31*shine;
 }
 """
 	for index: int in range(portrait.mesh.get_surface_count()):
@@ -179,15 +176,17 @@ void fragment(){
 			continue
 		var mat := ShaderMaterial.new()
 		mat.shader = shader
-		mat.set_shader_parameter("paint",ink.get_shader_parameter("portrait"))
+		mat.set_shader_parameter("sculpt",source.albedo_texture if source.albedo_texture != null else ink.get_shader_parameter("portrait"))
+		mat.set_shader_parameter("painted",1.0 if source.albedo_texture != null else 0.0)
+		mat.set_shader_parameter("locks",1.0 if source.resource_name in ["IronGrey","Charcoal","Silver"] else 0.0)
 		mat.set_shader_parameter("pigment",source.albedo_color)
 		mat.set_shader_parameter("shine",1.0 if source.resource_name in ["Iris","Catchlight"] else (0.37 if source.resource_name == "Sclera" else 0.0))
 		portrait.set_surface_override_material(index,mat)
 	for part: String in ["Visage", "Cowl", "Mantlet"]:
 		(rig.find_child(part, true, false) as MeshInstance3D).show()
 
-func aim(yaw: float, pitch: float) -> void:
-	glance = clampf(yaw * 8.0,-1.0,1.0)
+func aim(yaw: float, pitch: float, focus_yaw: float = INF) -> void:
+	glance = clampf((yaw if is_inf(focus_yaw) else focus_yaw) * 8.0,-1.0,1.0)
 	rig.set_bone_pose_rotation(head, Quaternion(Vector3.UP, yaw) * Quaternion(Vector3.RIGHT, pitch))
 
 func pose(time: float, selected: int, beat: float) -> void:

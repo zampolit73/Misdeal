@@ -3262,17 +3262,19 @@
     {
       "id": "qa-dealer-body-014",
       "status": "verified",
-      "origin": "original",
-      "author": "Misdeal project / Codex",
-      "revision": "V0.15b-890bcef317a1",
-      "obtained_on": "2026-12-13",
+      "origin": "generated",
+      "author": "Misdeal project / Codex, Blender 4.3.2 and OpenAI ImageGen",
+      "revision": "V0.29-46a250eba35d",
+      "obtained_on": "2026-12-15",
       "licenses": [
         "PROJECT-ORIGIN"
       ],
-      "rights_review": "Project-authored source only. No third-party assets or templates. QA only, no distribution approval.",
+      "rights_review": "Project-authored meshes and two first-party generated texture inputs for the owner's Misdeal brief, created here without reference images, imported characters or third-party models. Exact generation origin and SHA-256 checked for QA. See PROVENANCE.md for the creation record and limits. Review applicable output terms and final export separately before release.",
       "evidence": "tools/table_3d/PROVENANCE.md",
       "files": {
-        "tools/table_3d/body.glb": "890bcef317a1f77d44678eec7d366290d8b5fb3beb47dd8f8280d2496481c18a"
+        "tools/table_3d/body.glb": "46a250eba35d74f4b65543cfb8ceb0ff4b83c3725a430188c0faa222c669240b",
+        "tools/table_3d/face.png": "cbbda5af5fbbd03c826bfbf3c38b6c9e2d17065590cd5e62f4639c73435a9dc2",
+        "tools/table_3d/brocade.png": "97c4831869ebf5abc39abf148350bc5211e6700db0ae8eaf694ab49b954fa269"
       }
     },
     {

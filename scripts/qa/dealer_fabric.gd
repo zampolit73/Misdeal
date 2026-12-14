@@ -17,6 +17,8 @@ render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 uniform vec4 dye : source_color;
 uniform float wrap;
 uniform sampler2D damask : source_color, filter_linear_mipmap;
+uniform sampler2D brocade : source_color, filter_linear_mipmap, repeat_enable;
+uniform float embroidered;
 uniform float sleeve;
 uniform float cape;
 uniform float hood;
@@ -45,6 +47,8 @@ void fragment(){
 	float hem=smoothstep(0.55,0.61,p.y)*(1.0-smoothstep(0.72,0.75,p.y));
 	float stitch=pow(abs(cos(76.0*p.x+sin(46.0*p.y)*2.1)),12.0);
 	ALBEDO=dye.rgb*tone*(0.69+0.64*rib+0.79*pile);
+	vec3 threadwork=texture(brocade,UV*vec2(2.0,1.0)).rgb;
+	ALBEDO=mix(ALBEDO,ALBEDO*0.60+threadwork*0.75,embroidered*0.80);
 	ALBEDO+=vec3(0.069,0.002,0.003)*stitch*hem;
 	// A hand-painted strip of D416 cloth follows the arm's existing UV seams.
 	vec2 weave=vec2(0.5+0.46*cos(6.283185*UV.x),0.5+0.48*cos(9.42*UV.y));
@@ -119,7 +123,7 @@ void fragment(){
 		if part == null:
 			continue
 		for i: int in range(part.mesh.get_surface_count()):
-			var base := part.mesh.surface_get_material(i)
+			var base := part.mesh.surface_get_material(i) as StandardMaterial3D
 			if base == null or not TONES.has(base.resource_name):
 				continue
 			var wide := part.name in [&"Mantle", &"Mantlet"]
@@ -129,6 +133,8 @@ void fragment(){
 				var mat := ShaderMaterial.new()
 				mat.shader = fabric
 				mat.set_shader_parameter("damask",cloth_map)
+				mat.set_shader_parameter("brocade",base.albedo_texture if base.albedo_texture != null else cloth_map)
+				mat.set_shader_parameter("embroidered",1.0 if base.albedo_texture != null else 0.0)
 				mat.set_shader_parameter("cape",1.0 if part.name == &"Mantlet" else 0.0)
 				mat.set_shader_parameter("hood",1.0 if part.name == &"Cowl" else 0.0)
 				mat.set_shader_parameter("sleeve",1.0 if arm else 0.0)

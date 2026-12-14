@@ -14,7 +14,7 @@ func _check() -> void:
 	if stage.approved_art.load_webp_from_buffer(FileAccess.get_file_as_bytes("res://assets/pixel/table/d416_clean_center/table_clean.webp")) != OK:
 		quit(2)
 		return
-	if FileAccess.get_sha256(MODEL) != "b10e2a387b2aada7dec0f960284915ea35a63608a3bb09ae437b739ecd0cb2d2":
+	if FileAccess.get_sha256(MODEL) != "46a250eba35d74f4b65543cfb8ceb0ff4b83c3725a430188c0faa222c669240b":
 		quit(3)
 		return
 	var dealer := BODY.new()
@@ -24,6 +24,15 @@ func _check() -> void:
 		quit(4)
 		return
 	var mount_us := Time.get_ticks_usec()-start
+	var painted := 0
+	for i: int in range(dealer.portrait.mesh.get_surface_count()):
+		var finish := dealer.portrait.mesh.surface_get_material(i) as StandardMaterial3D
+		if finish != null and finish.albedo_texture != null:
+			painted += 1
+	if painted != 5:
+		push_error("Missing embedded portrait textures")
+		quit(6)
+		return
 	var ink := ShaderMaterial.new()
 	var shader := Shader.new()
 	shader.code = "shader_type spatial; uniform sampler2D portrait;"

@@ -21,6 +21,14 @@ vertices = 0
 for obj in parts:
     if obj.find_armature() != rig or not obj.data.uv_layers:
         raise RuntimeError(("Missing skin or UVs", obj.name))
+    if obj.name == "Visage":
+        if len(obj.data.uv_layers) != 2:
+            raise RuntimeError("Expected separate complexion and rest-space UVs")
+        textured = {m.name for m in obj.data.materials if any(
+            n.type == 'TEX_IMAGE' and n.image and n.image.size[0] > 0
+            for n in m.node_tree.nodes)}
+        if textured != {"Weathered", "Vermilion", "IronGrey", "Charcoal", "Silver"}:
+            raise RuntimeError(("Missing embedded portrait textures", textured))
     if obj.name.startswith("Hand"):
         if len(obj.data.uv_layers) != 1:
             raise RuntimeError(("Ambiguous hand UV", obj.name))

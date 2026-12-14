@@ -45,6 +45,7 @@ const DEALER_BODY := preload("res://scripts/qa/dealer_body.gd")
 var book_surfaces: Array[Array] = []
 var costume_surfaces := 0
 var gaze_yaw := 0.0
+var eye_yaw := 0.0
 var body_study: DEALER_BODY
 var head_joint: Node3D
 var arm_joints: Array[Node3D] = []
@@ -447,12 +448,13 @@ func _animate_dealer(delta: float) -> void:
 	var blend := 1.0 - exp(-5.5 * delta)
 	var beat := sin(PI * clampf(gesture_age / 1.24, 0.0, 1.0))
 	gaze_yaw = lerpf(gaze_yaw, turn, blend)
+	eye_yaw = lerpf(eye_yaw, turn, 1.0 - exp(-19.0 * delta))
 	var pitch := 0.014 * sin(clock*1.35) + beat*0.085
 	if head_joint != null:
 		head_joint.rotation.y = gaze_yaw
 		head_joint.rotation.x = pitch
 	elif body_study != null:
-		body_study.aim(gaze_yaw, pitch)
+		body_study.aim(gaze_yaw, pitch, eye_yaw)
 	if body_study != null:
 		body_study.pose(clock, selected, beat)
 		if preview_fabric:

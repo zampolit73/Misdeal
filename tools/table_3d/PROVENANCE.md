@@ -3,12 +3,12 @@
 Original project geometry authored in code by Codex for the owner's Misdeal
 3D table brief. Input is dealer_body.py in this commit and coordinates from
 the V0.13a prototype. Blender 4.3.2 factory empty scene, native uncompressed
-glTF exporter. No external models, textures, templates or online generation.
+glTF exporter. The original V0.14 used no external inputs. See the V0.29 texture record below.
 The GLB is a QA-only study under .gdignore, loaded from source by the preview
 scene. No release approval or third-party license grant implied. Review
 rights and complete distribution inventory before any runtime promotion.
 
-body.glb SHA-256 b10e2a387b2aada7dec0f960284915ea35a63608a3bb09ae437b739ecd0cb2d2
+body.glb SHA-256 46a250eba35d74f4b65543cfb8ceb0ff4b83c3725a430188c0faa222c669240b
 
 Run the command in dealer_body.py from the project root for a new candidate.
 Recheck geometry, material appearance and digest before replacing this revision.
@@ -35,3 +35,17 @@ V0.26 uses 25 bones, ten skinned meshes and 72,652 triangles. Original gathered 
 V0.27 uses 25 bones, ten skinned meshes and 89,038 triangles. Original digital sections, fitted plates, stepped bands, garnet claws, brow wisps, split beard strands, collar and hood detail. No new external inputs. Godot still uses the D416 brushwork for the face and costume.
 
 V0.28 uses 25 bones, ten skinned meshes and 89,550 triangles. The procedural hand arch and projected nail plates use only the existing palm geometry. HandRest is the sole UV map on each hand. The stage uses the original D416 tabletop region with a view-dependent candle reflection. No new external assets.
+
+
+## V0.29 — 2026-12-15
+
+The owner requested a more lifelike original Misdeal dealer for the 3D table. The comparison with GTA VI concerns fidelity only. No borrowed models, scans, characters, screenshots, brands or reference photos. The generator in this directory defines the head, lids, brow, mouth, guided whiskers, shared skinned body and costume in Blender 4.3.2. The GLB contains 102,504 triangles, 25 bones and 10 skinned mesh nodes. The two embedded JPEG textures (quality 92) are derived from these unchanged source files.
+
+Two original OpenAI ImageGen outputs generated in this work session for Misdeal from text only. Creation briefs in English, summarized for reproducibility:
+
+- face.png (1024 × 1536) — frontal, evenly illuminated skin of a fictional weathered 68-year-old Mediterranean man, amber eyes, grey hair and beard, for projecting colour onto a character. SHA-256 cbbda5af5fbbd03c826bfbf3c38b6c9e2d17065590cd5e62f4639c73435a9dc2
+- brocade.png (1254 × 1254) — square black charcoal woven brocade with thorn and acanthus ornament, aged garnet thread. SHA-256 97c4831869ebf5abc39abf148350bc5211e6700db0ae8eaf694ab49b954fa269
+
+Project inputs generated directly for this commission. No third-party credits introduced. The clothing shader also retains the existing D416 sample on the sleeves. The face now uses a dedicated UV map and rest-space shading coordinates. Blender's extra fine fibers stay outside the runtime GLB. Compare and approve the actual game separately.
+
+The registry verifies project origin and file integrity for the QA study. Keep authoring inputs under .gdignore. This is not distribution clearance or an assertion of exclusive rights. Retain the generation history, review the applicable OpenAI output terms, reference record and player package before release.
