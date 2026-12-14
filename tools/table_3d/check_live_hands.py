@@ -1,7 +1,7 @@
 """Blender 4.3.2: blender -b --factory-startup --python-exit-code 1 -P tools/table_3d/check_live_hands.py
 Check the exported mesh against the live leather plane, including a separate idle tap cycle.
 """
-from math import pi, sin
+from math import isfinite, pi, sin
 from pathlib import Path
 
 import bpy
@@ -9,7 +9,25 @@ from mathutils import Quaternion
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=str(Path(__file__).with_name("body.glb")), bone_heuristic="BLENDER")
-bones = bpy.data.objects["DealerBody"].pose.bones
+rig = bpy.data.objects["DealerBody"]
+bones = rig.pose.bones
+# The Blender importer adds an Icosphere as the bone display shape.
+# Check only the skinned mesh nodes on the exported dealer.
+parts = [obj for obj in rig.children if obj.type == "MESH"]
+if len(bones) != 25 or len(parts) != 10:
+    raise RuntimeError("Unexpected dealer skeleton or mesh count")
+vertices = 0
+for obj in parts:
+    if obj.find_armature() != rig or not obj.data.uv_layers:
+        raise RuntimeError(("Missing skin or UVs", obj.name))
+    for v in obj.data.vertices:
+        total = sum(g.weight for g in v.groups)
+        if not isfinite(total) or abs(1 - total) > 0.0001 or len(v.groups) > 4:
+            raise RuntimeError(("Invalid weights", obj.name, v.index, total))
+        if not all(isfinite(x) for x in v.co):
+            raise RuntimeError(("Invalid vertex", obj.name, v.index))
+        vertices += 1
+print(f"GLB_WEIGHT_PASS {vertices} vertices")
 for side in ("L", "R"):
     bones["Elbow" + side].location.y = -0.074
     bones["Wrist" + side].location.y = -0.169

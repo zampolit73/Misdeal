@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.27** Rebuilt finger sections and bezels, added creases and wisps to the face, broadened the beard and tailored the collar in Blender. Added UV and skin checks to check_live_hands.py.
+
 **Table 3D V0.26 (2026-12-14)** Sculpted gathered sleeves and remodeled knuckles. Sampled the spline at existing rings to retain folds below the V0.25 triangle count.
 
 **Table 3D V0.25 (2026-12-14)** Refined the Blender dealer hands, hand pigment, signets and sleeve trim. Added a standalone Windows PCK smoke test, staggered the live pose and checked 120 idle samples alongside the gesture tests.

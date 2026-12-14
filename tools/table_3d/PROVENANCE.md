@@ -8,7 +8,7 @@ The GLB is a QA-only study under .gdignore, loaded from source by the preview
 scene. No release approval or third-party license grant implied. Review
 rights and complete distribution inventory before any runtime promotion.
 
-body.glb SHA-256 e8c3bf7b59be9d4b65c25523466dc1af91de725a4528a872db2642aab86a6ce7
+body.glb SHA-256 7eb80bc6618d9ae5cdb8434ecf64c4641d15eaab3e5cde4097684bbb4d11bb98
 
 Run the command in dealer_body.py from the project root for a new candidate.
 Recheck geometry, material appearance and digest before replacing this revision.
@@ -31,3 +31,5 @@ V0.24 uses 25 bones, ten skinned meshes, 75,536 triangles. Original articulated 
 V0.25 uses 25 bones, ten skinned meshes and 77,316 triangles. Original remeshed hands, rest-space skin UVs, faceted garnets and fitted nails. Sleeve embroidery is procedural. No new external inputs. Windows smoke checks the pinned model digest in an isolated PCK.
 
 V0.26 uses 25 bones, ten skinned meshes and 72,652 triangles. Original gathered sleeves sampled at the cubic spline limit, altered finger proportions and knuckles, and procedural cuff embroidery. No new external inputs. The earlier 121,036 triangle study at d05f220 is for comparison only.
+
+V0.27 uses 25 bones, ten skinned meshes and 89,038 triangles. Original digital sections, fitted plates, stepped bands, garnet claws, brow wisps, split beard strands, collar and hood detail. No new external inputs. Godot still uses the D416 brushwork for the face and costume.
