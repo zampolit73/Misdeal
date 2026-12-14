@@ -6,7 +6,7 @@
 
 ## Rules, campaign and saves
 
-- **Act I:** [story bible](ACT1_PROMISED_DAWN_STORY_BIBLE.md) · [stained-glass memory](MEMORY_VIEWER_CHRONICLE.md) · [control run](qa/act1_control_2026_11_29/README.md) · [final five cards](ACT1_FINAL_FIVE_CARDS.md).
+- **Act I:** [story bible](ACT1_PROMISED_DAWN_STORY_BIBLE.md) · [proposed improvements for all 46 cards and XIII (RU)](ACT1_IMPROVEMENT_PLAN.md) · [stained-glass memory](MEMORY_VIEWER_CHRONICLE.md) · [control run](qa/act1_control_2026_11_29/README.md) · [final five cards](ACT1_FINAL_FIVE_CARDS.md).
 - **Act II:** [Southern Road concept and catalog](ACT2_SOUTHERN_ROAD.md) · [deck and test fixtures](qa/act2_southern_road_deck/README.md) · [24 events / choice art](ACT2_EVENT_CHOICE_CARDS_PROGRESS.md) · [production transition and save v4](qa/act2_gateway_handoff/CAMPAIGN_SAVE_V4.md).
 - **Systems:** [Gameplay 2.0](GAMEPLAY_2_0.md) · [combat planner](COMBAT_PLANNING_ROLLOUT.md) · [gameplay audit and priority trace](qa/combat_gameplay_audit_2026-12-02/README.md) · [relic definitions and effects](qa/relic_expansion_v1/README.md) · [save and migration contract](RUN_SAVE_SYSTEM.md).
 
