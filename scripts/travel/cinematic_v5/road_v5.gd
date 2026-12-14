@@ -42,6 +42,7 @@ var insert: Node2D
 var insert_base: Sprite2D
 var insert_result: Sprite2D
 var insert_grip: Sprite2D
+var grip_shadow: Sprite2D
 var ripple: Node2D
 var rear_frames: Dictionary
 var walk_heights: Dictionary = {}
@@ -124,6 +125,7 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	add_child(world)
 	insert = null
 	insert_grip = null
+	grip_shadow = null
 	state_layer = null
 	waiting_layer = null
 	sink_layer = null
@@ -284,7 +286,9 @@ func _load_scene_layers() -> bool:
 				# coin/purse. The clean final then lies behind the live glove.
 				var grip_tex := _load_texture(PURSE+"animation/"+("safe_grip.png" if action=="safe" else "purse_lift_grip.png"))
 				if grip_tex==null: return false
-				insert_grip = _sprite(grip_tex,insert,2,Vector2.ZERO,false)
+				grip_shadow = _sprite(grip_tex,insert,2,Vector2.ZERO,false)
+				grip_shadow.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+				insert_grip = _sprite(grip_tex,insert,3,Vector2.ZERO,false)
 				insert_grip.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 				insert_grip.scale = Vector2(1280.0/1672.0,720.0/941.0)
 	return true
@@ -633,11 +637,26 @@ func seek(time: float) -> void:
 	if is_instance_valid(insert):
 		insert.visible = shot=="detail"
 		world.visible = not insert.visible
-		var zoom := lerpf(1.025,1.075,smoothstep(INSERT_IN,INSERT_OUT,t))
+		# A tighter coin insert, a short recoil for the closing fist, and a still refusal.
+		var peak := 1.16 if action=="safe" else 1.095
+		var zoom := lerpf(1.025,peak,smoothstep(INSERT_IN,HANDOFF+0.14,t))
+		if action=="untouched": zoom = 1.025
+		if action=="greedy": zoom -= 0.06*smoothstep(HANDOFF+0.08,HANDOFF+0.4,t)
 		insert.transform = Transform2D(0,Vector2.ONE*zoom,0,Vector2(-100*(zoom-1),-450*(zoom-1)))
 		insert_result.modulate.a = (1.0 if t>=HANDOFF else 0.0) if is_instance_valid(insert_grip) else smoothstep(HANDOFF,HANDOFF+0.16,t)
 		if is_instance_valid(insert_grip):
-			var u := smoothstep(HANDOFF+0.12,INSERT_OUT-0.06,t)
-			var start := Vector2(330,490) if action=="safe" else Vector2(160,490)
-			insert_grip.position = (start+Vector2(420*u,560*u*u))*insert_grip.scale
+			# Both original cels already contain loot. Only the approaching cast
+			# shadow is visible before the atomic change of the painted outcome.
+			var coins := action=="safe"
+			var reach := smoothstep(HANDOFF-0.40,HANDOFF,t)
+			var lift := smoothstep(HANDOFF,HANDOFF+(0.20 if coins else 0.31),t)
+			var pull := smoothstep(HANDOFF+(0.10 if coins else 0.19),INSERT_OUT-0.06,t)
+			var contact := Vector2(330,490) if coins else Vector2(160,490)
+			var rise := Vector2(28,-38) if coins else Vector2(6,-64)
+			var away := Vector2(480,600) if coins else Vector2(340,620)
+			insert_grip.position = (contact+rise*lift+Vector2(away.x*pull,away.y*pull*pull))*insert_grip.scale
+			grip_shadow.scale = insert_grip.scale
+			grip_shadow.position = insert_grip.position + Vector2(160,250)*(1.0-reach) + Vector2(-12,12)*lift
+			grip_shadow.modulate = Color(0.06,0.025,0.015,0.47*reach*(1.0-lift))
+			grip_shadow.visible = shot=="detail" and reach>0.0 and lift<1.0
 			insert_grip.visible = shot=="detail" and t>=HANDOFF and t<INSERT_OUT-0.06

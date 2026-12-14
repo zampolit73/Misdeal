@@ -21,7 +21,7 @@ jobs:
         run: |
           set -euo pipefail
           godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
-          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/import.log"
+          timeout 420s "$godot" --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/import.log"
           if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/import.log"; then exit 1; fi
       - name: Install native display
         run: |
