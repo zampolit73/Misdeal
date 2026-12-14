@@ -214,37 +214,48 @@ def make_hand(side,s):
     parts=[]
     brass=material('PatinatedBrass'+s,(.34,.166,.048),.78)
     gem=material('Garnet'+s,(.38,.008,.011),.46)
-    nail=material('Horn'+s,(.108,.051,.038))
+    nail=material('Horn'+s,(.144,.078,.059))
     def mount(i,mat):
         piece=bpy.context.object
         piece.data.materials.append(mat)
         piece.vertex_groups.new(name='Digit'+s+str(i)).add([v.index for v in piece.data.vertices],1.,'REPLACE')
         parts.append(piece)
-    # The thumbnail follows the wrist, independently of the index finger.
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,
-        location=xyz((side*1.438,.395,1.879)))
-    thumb=bpy.context.object
-    thumb.scale=(.032,.042,.006)
-    thumb.rotation_euler=(.40,-.38*side,.13*side)
-    thumb.data.materials.append(nail)
-    thumb.vertex_groups.new(name='Wrist'+s).add([v.index for v in thumb.data.vertices],1.,'REPLACE')
-    parts.append(thumb)
-    for i,length in enumerate(lengths):
-        x=side*shaft(i,.939)[0]
-        # Curved nail plate embedded at the sidewalls. Match the distal arc.
+    # Fit the plates directly onto the smoothed remesh. Sink the perimeter
+    # slightly so each free edge meets its pad even during a tap.
+    from mathutils.bvhtree import BVHTree
+    shell=BVHTree.FromPolygons([v.co for v in hand.data.vertices],
+                               [tuple(f.vertices) for f in hand.data.polygons])
+    def nail_plate(x,z,width,length,tilt,digit):
+        normal=Vector((tilt,-.28,1.)).normalized()
+        cross=Vector((1,0,-tilt)).normalized()
+        along=cross.cross(normal)
+        center=xyz((x,.384,z))
         plate=[]
-        for t,h,w in [(.842,.399,.41),(.86,.401,.86),(.89,.400,1.),(.93,.396,1.),
-                      (.968,.386,.99),(.993,.380,.92),(1.004,.373,.75)]:
+        for row,taper in enumerate((.36,.78,.94,1.,1.,.99,.96,.92,.73)):
+            t=(row-4)/4
             for j in range(9):
-                f=j/4-1
-                plate.append(xyz((x+f*w*(.024 if i<3 else .021),h-.010*f*f,1.738+length*t)))
+                f=(j-4)/4
+                origin=center+normal*.16+cross*(f*width*taper)+along*(t*length)
+                point,_,_,_=shell.ray_cast(origin,-normal,.32)
+                if point is None:
+                    raise RuntimeError(('Nail outside pad',digit,row,j))
+                crown=.0054*(1-f*f)*(1-t*t)-.0008
+                plate.append(point+normal*crown)
         m=bpy.data.meshes.new("Nail bed")
-        m.from_pydata(plate,[],[(k,k+9,k+10,k+1) for k in range(54) if k%9!=8])
-        m.flip_normals()
+        m.from_pydata(plate,[],[(k,k+9,k+10,k+1) for k in range(72) if k%9!=8])
         o=bpy.data.objects.new("Nail bed",m)
         scene.collection.objects.link(o)
         bpy.context.view_layer.objects.active=o
-        mount(i,nail)
+        if digit<0:
+            o.data.materials.append(nail)
+            o.vertex_groups.new(name='Wrist'+s).add([v.index for v in m.vertices],1.,'REPLACE')
+            parts.append(o)
+        else:
+            mount(digit,nail)
+    nail_plate(side*1.442,1.877,.030,.038,-.36*side,-1)
+    for i,length in enumerate(lengths):
+        nail_plate(side*shaft(i,.94)[0],1.738+length*.934,
+                   .025 if i<3 else .021,.037 if i<3 else .030,0,i)
         if i==3: continue
         x=side*shaft(i,.219)[0]
         z=shaft(i,.219)[1]

@@ -187,7 +187,7 @@ void fragment(){
 """
 
 func _book(pos: Vector3, _angle: float) -> void:
-	# Live hands rest on the leather_finish itself. Keep the orbit study's book supports separate.
+	# Live hands rest on the leather itself. Keep the orbit study's book supports separate.
 	var shader := Shader.new()
 	shader.code = """
 shader_type spatial;
@@ -225,10 +225,13 @@ func _update_contact() -> void:
 	var rig := body_study.rig
 	for i: int in range(book_surfaces.size()):
 		var wrist := rig.get_bone_global_pose(body_study.wrists[i])
-		var center := rig.to_global(wrist*Vector3(-0.063 if i == 0 else 0.063,-0.105,0.365))
+		# Measure lift on the wrist centerline. A lateral offset must not turn
+		# wrist roll into a false contact at the peak of the sweep.
+		var center := rig.to_global(wrist*Vector3(0,-0.105,0.365))
+		var palm_x := center.x + (-0.102 if i == 0 else 0.102)
 		var amount := 1.0-smoothstep(1.17,1.39,center.y)
 		for material: ShaderMaterial in book_surfaces[i]:
-			material.set_shader_parameter("palm",Vector3(center.x,center.z,amount))
+			material.set_shader_parameter("palm",Vector3(palm_x,center.z,amount))
 			for index: int in range(4):
 				var digit := rig.get_bone_global_pose(body_study.digits[4*i+index])
 				var side := -1.0 if i == 0 else 1.0
