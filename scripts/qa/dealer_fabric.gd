@@ -80,14 +80,22 @@ void fragment(){
 	float knot=1.0-smoothstep(0.004,0.007+aa,abs(lapel+diamond-0.081));
 	float braid_mask=1.0-smoothstep(0.09,0.12,lapel);
 	ALBEDO*=1.0-cape*braid_mask*0.59;
-	trim+=cape*vec3(0.193,0.022,0.017)*(cord+0.84*knot)*(0.46+nap);
+	trim+=cape*vec3(0.15,0.017,0.011)*(cord+0.84*knot)*(0.46+nap);
 	float hood_edge=abs(UV.y-0.596);
 	float piping_line=1.0-smoothstep(0.005,0.009+aa,abs(hood_edge-0.045));
 	float crosses=abs(fract(UV.x*52.0)-0.5)*0.070;
 	float hood_stitch=1.0-smoothstep(0.004,0.006+aa,abs(hood_edge+crosses-0.032));
-	trim+=hood*vec3(0.182,0.026,0.014)*(piping_line+0.79*hood_stitch)*(0.48+nap);
+	trim+=hood*vec3(0.105,0.016,0.009)*(piping_line+0.79*hood_stitch)*(0.48+nap);
 	ALBEDO+=trim+glint*vec3(0.078,0.059,0.068)*nap;
-	EMISSION=ALBEDO*0.12+braid*amount*0.20+trim*0.23;
+	// The fiber sheen follows the turning cloth and the moving camera.
+	vec3 world_n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
+	float wax=pow(max(0.0,dot(world_n,normalize(vec3(-0.89,0.44,-0.11)))),3.0);
+	float moon=pow(max(0.0,dot(world_n,normalize(vec3(0.83,0.54,-0.33)))),3.0);
+	float grazing=pow(1.0-facing,1.55);
+	float tuft=0.36+0.72*nap+0.22*thread;
+	vec3 velvet=vec3(0.32,0.115,0.035)*wax+vec3(0.075,0.141,0.26)*moon;
+	ALBEDO*=1.0-0.18*hood-0.09*sleeve;
+	EMISSION=ALBEDO*0.10+braid*amount*0.19+trim*0.16+velvet*tuft*(0.11+0.89*grazing);
 	SPECULAR=0.10+0.16*pile+0.09*sleeve;
 	ROUGHNESS=clamp(0.93-0.10*nap-0.08*thread,0.74,1.0);
 }
@@ -129,8 +137,8 @@ void fragment(){
 	var edge := OmniLight3D.new()
 	edge.name = "CostumeEdge"
 	edge.light_cull_mask = COSTUME_LAYER
-	edge.light_color = Color("b2c5fa")
-	edge.light_energy = 2.05
+	edge.light_color = Color("85b4ed")
+	edge.light_energy = 2.45
 	edge.omni_range = 5.2
 	edge.position = Vector3(2.75, 3.52, -3.32)
 	stage.add_child(edge)

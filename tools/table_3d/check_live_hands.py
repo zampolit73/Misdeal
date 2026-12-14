@@ -20,6 +20,19 @@ vertices = 0
 for obj in parts:
     if obj.find_armature() != rig or not obj.data.uv_layers:
         raise RuntimeError(("Missing skin or UVs", obj.name))
+    if obj.name.startswith("Hand"):
+        if len(obj.data.uv_layers) != 1:
+            raise RuntimeError(("Ambiguous hand UV", obj.name))
+        for loop in obj.data.loops:
+            uv = obj.data.uv_layers[0].data[loop.index].uv
+            point = obj.data.vertices[loop.vertex_index].co
+            z = 1.30 + 1 - uv.y
+            u = max(0, min(1, (z - 1.46) / .265))
+            x = 1.33 + uv.x
+            x += ((x - 1.724) * .148 + .063) * u * u * (3 - 2 * u)
+            if abs(abs(point.x) - x) > .0001 or abs(-point.y - z - max(0,z-1.46)*.056) > .0001:
+                raise RuntimeError(("Rest UV mismatch", obj.name, loop.index))
+        print("HAND_REST_UV_PASS", obj.name)
     for v in obj.data.vertices:
         total = sum(g.weight for g in v.groups)
         if not isfinite(total) or abs(1 - total) > 0.0001 or len(v.groups) > 4:

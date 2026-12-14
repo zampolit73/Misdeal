@@ -44,12 +44,21 @@ for s in ['L','R']:
     joint('Iris'+s,(0,2.044,.73),'Blink'+s)
     joint('Lid'+s,(0,2.044,.73),'Head')
     joint('Brow'+s,(0,2.044,.73),'Head')
+def hand_form(x,h,z):
+    # Widen the metacarpal arch gradually from the fixed cuff. Brace each
+    # finger on its pad, raising the proximal joint off the playing surface.
+    arch=max(0,min(1,(z-1.46)/.265))
+    arch=arch*arch*(3-2*arch)
+    spread=(abs(x)-1.724)*.148+.063
+    return ((abs(x)+spread*arch)*(1 if x>0 else -1),
+            h+arch*.31*(h-.300),z+max(0,z-1.46)*.056)
+
 for side,s in [(-1,'L'),(1,'R')]:
     joint('Shoulder'+s,(side*.69,1.39,0),'Chest')
     joint('Elbow'+s,(side*1.33,.56,.48),'Shoulder'+s)
     joint('Wrist'+s,(side*1.70,.435,1.45),'Elbow'+s)
     for i in range(4):
-        joint('Digit'+s+str(i),(side*(1.724+(i-1.5)*.091),.412,1.742),'Wrist'+s)
+        joint('Digit'+s+str(i),hand_form(side*(1.724+(i-1.5)*.091),.412,1.742),'Wrist'+s)
 bpy.ops.object.mode_set(mode='OBJECT')
 
 def bind(obj,weights):
@@ -186,6 +195,10 @@ def make_hand(side,s):
     bpy.ops.object.modifier_apply(modifier=dec.name)
     hand.data.materials.append(skin)
     # Bind-space coordinates for warm knuckles and flexion creases.
+    # The remesh may keep a UV map from the original palm sphere. Godot
+    # samples TEXCOORD_0, so export only the authored rest coordinates.
+    while hand.data.uv_layers:
+        hand.data.uv_layers.remove(hand.data.uv_layers[0])
     uv=hand.data.uv_layers.new(name='HandRest')
     for loop in hand.data.loops:
         point=hand.data.vertices[loop.vertex_index].co
@@ -199,14 +212,23 @@ def make_hand(side,s):
     bind(hand,finger_weights)
     # Separate hard surfaces follow each articulated digit.
     parts=[]
-    brass=material('PatinatedBrass'+s,(.30,.135,.045),.76)
-    gem=material('Garnet'+s,(.254,.006,.012),.48)
-    nail=material('Horn'+s,(.153,.082,.059))
+    brass=material('PatinatedBrass'+s,(.34,.166,.048),.78)
+    gem=material('Garnet'+s,(.38,.008,.011),.46)
+    nail=material('Horn'+s,(.108,.051,.038))
     def mount(i,mat):
         piece=bpy.context.object
         piece.data.materials.append(mat)
         piece.vertex_groups.new(name='Digit'+s+str(i)).add([v.index for v in piece.data.vertices],1.,'REPLACE')
         parts.append(piece)
+    # The thumbnail follows the wrist, independently of the index finger.
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,
+        location=xyz((side*1.438,.395,1.879)))
+    thumb=bpy.context.object
+    thumb.scale=(.032,.042,.006)
+    thumb.rotation_euler=(.40,-.38*side,.13*side)
+    thumb.data.materials.append(nail)
+    thumb.vertex_groups.new(name='Wrist'+s).add([v.index for v in thumb.data.vertices],1.,'REPLACE')
+    parts.append(thumb)
     for i,length in enumerate(lengths):
         x=side*shaft(i,.939)[0]
         # Curved nail plate embedded at the sidewalls. Match the distal arc.
@@ -253,6 +275,10 @@ def make_hand(side,s):
     piece=bpy.context.object
     piece.name='Signets'+s
     bind(piece,lambda v:{})
+    for obj in (piece,hand):
+        for v in obj.data.vertices:
+            v.co=xyz(hand_form(v.co.x,v.co.z,-v.co.y))
+        obj.data.update()
 
 for side,s in [(-1,'L'),(1,'R')]:
     stations=[(.38,1.36,-.10,.18),(.54,1.36,-.05,.32),(.72,1.32,.0,.385),

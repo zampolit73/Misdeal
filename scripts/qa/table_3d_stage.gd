@@ -32,9 +32,9 @@ func _ready() -> void:
 		body_study.rig.force_update_all_bone_transforms()
 		_update_contact()
 		body_study.rig.set_bone_pose_scale(body_study.head, Vector3(0.96,1.035,1.11))
-	_add_bay_light(Vector3(-1.33,3.19,-0.94),Color("ffcd99"),0.69,3.5)
+	_add_bay_light(Vector3(-1.42,3.32,-1.19),Color("ffd299"),0.94,3.5)
 	_add_bay_light(Vector3(1.75,3.85,-3.54),Color("869edf"),1.85,3.1)
-	_add_bay_light(Vector3(0.42,3.83,-0.92),Color("ffe0ba"),0.38,2.45)
+	_add_bay_light(Vector3(0.54,3.93,-1.09),Color("9ac6f4"),0.48,2.60)
 	if body_study != null:
 		_hand_lighting()
 	add_child(reflection)
@@ -51,6 +51,8 @@ func _ready() -> void:
 		button.pressed.connect(_react.bind(button,index))
 		index += 1
 
+var dealer_keys: Array[OmniLight3D] = []
+
 func _hand_lighting() -> void:
 	const HAND_LAYER := 1 << 13
 	for part in body_study.rig.get_children():
@@ -59,11 +61,12 @@ func _hand_lighting() -> void:
 	for side: float in [-1.0,1.0]:
 		var bounce := OmniLight3D.new()
 		bounce.light_cull_mask = HAND_LAYER
-		bounce.light_color = Color("ffc096")
-		bounce.position = Vector3(side*3.67,1.96,-0.58)
-		bounce.omni_range = 2.14
-		bounce.light_energy = 1.44
+		bounce.light_color = Color("ffd2a1")
+		bounce.position = Vector3(side*3.74,2.14,-1.41)
+		bounce.omni_range = 2.36
+		bounce.light_energy = 1.72
 		add_child(bounce)
+		dealer_keys.append(bounce)
 
 func _look(index: int) -> void:
 	if selected == -1:
@@ -157,26 +160,55 @@ func _process(delta: float) -> void:
 	camera.position.y -= SEAT
 	camera.look_at(Vector3(0,2.31-SEAT,-0.55))
 	reflection.position = Vector3(lean*1.57,2.05,0.52)
-	reflection.light_energy = absf(lean)*0.84
+	reflection.light_energy = absf(lean)*0.66
+	for i: int in range(dealer_keys.size()):
+		var phase := clock*5.7 + i*2.82
+		dealer_keys[i].light_energy = 1.72+0.105*sin(phase)+0.059*sin(phase*2.43)
+		dealer_keys[i].position.y = 2.14+0.027*sin(phase*1.41)
 
 func _candle(pos: Vector3, height: float, with_light: bool) -> void:
 	if is_equal_approx(pos.y,1.09) and absf(pos.x)>3.0:
 		return
 	super._candle(pos,height,with_light)
+	if wick_shader != null and flames.size() == 1:
+		wick_shader.code = """
+shader_type spatial;
+render_mode unshaded, cull_disabled;
+varying float height;
+void vertex(){
+	height=VERTEX.y+0.5;
+	VERTEX.xz*=1.19-height*0.99;
+	VERTEX.x+=0.098*height*height;
+}
+void fragment(){
+	float core=smoothstep(0.0,0.83,abs(dot(NORMAL,VIEW)))*(1.0-smoothstep(0.24,0.88,height));
+	ALBEDO=mix(vec3(1.0,0.32,0.033),vec3(1.0,0.994,0.78),core);
+}
+"""
 
 func _book(pos: Vector3, _angle: float) -> void:
-	# Live hands rest on the hide itself. Keep the orbit study's book supports separate.
+	# Live hands rest on the leather_finish itself. Keep the orbit study's book supports separate.
 	var shader := Shader.new()
 	shader.code = """
 shader_type spatial;
 render_mode unshaded, blend_mix, depth_draw_never, cull_disabled;
 uniform vec3 palm;
+uniform vec3 tip0;
+uniform vec3 tip1;
+uniform vec3 tip2;
+uniform vec3 tip3;
 varying vec3 world;
 void vertex(){world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;}
+float contact(vec3 tip){
+	vec2 p=(world.xz-tip.xy)/vec2(0.125,0.197);
+	return (1.0-smoothstep(0.06,1.0,dot(p,p)))*tip.z;
+}
 void fragment(){
 	vec2 v=(world.xz-palm.xy)/vec2(0.56,0.61);
 	ALBEDO=vec3(0.004,0.001,0.002);
-	ALPHA=(1.0-smoothstep(0.04,1.0,dot(v,v)))*0.80*palm.z;
+	float fingers=max(max(contact(tip0),contact(tip1)),max(contact(tip2),contact(tip3)));
+	float shadow=(1.0-smoothstep(0.04,1.0,dot(v,v)))*0.71*palm.z;
+	ALPHA=shadow+(1.0-shadow)*fingers*0.91;
 }
 """
 	var shadow := ShaderMaterial.new()
@@ -193,10 +225,17 @@ func _update_contact() -> void:
 	var rig := body_study.rig
 	for i: int in range(book_surfaces.size()):
 		var wrist := rig.get_bone_global_pose(body_study.wrists[i])
-		var center := rig.to_global(wrist*Vector3(0,-0.105,0.365))
+		var center := rig.to_global(wrist*Vector3(-0.063 if i == 0 else 0.063,-0.105,0.365))
 		var amount := 1.0-smoothstep(1.17,1.39,center.y)
 		for material: ShaderMaterial in book_surfaces[i]:
 			material.set_shader_parameter("palm",Vector3(center.x,center.z,amount))
+			for index: int in range(4):
+				var digit := rig.get_bone_global_pose(body_study.digits[4*i+index])
+				var side := -1.0 if i == 0 else 1.0
+				var reach: float = [0.419,0.454,0.409,0.328][index]
+				var tip := rig.to_global(digit*Vector3(side*(index-1.5)*0.0287,-0.141,reach*1.025))
+				var darkness := 1.0-smoothstep(1.105,1.22,tip.y)
+				material.set_shader_parameter("tip"+str(index),Vector3(tip.x,tip.z,darkness))
 
 func _build_props() -> void:
 	# Tall stands at the back of the table frame the silhouette and clear the wrists.
@@ -250,9 +289,9 @@ void fragment(){
 	float gild=clamp(printMask+0.68*band+0.54*rays+clasp,0.0,1.0);
 	float pores=grain(floor(UV*vec2(74.,114.)));
 	float stain=sin(p.x*21.+cos(p.y*15.))*sin(p.y*32.-p.x*13.);
-	vec3 hide=vec3(0.094,0.043,0.028)*(0.64+0.52*pores+0.12*stain);
+	vec3 leather_finish=vec3(0.094,0.043,0.028)*(0.64+0.52*pores+0.12*stain);
 	vec3 foil=vec3(0.84,0.47,0.18)*(0.69+0.31*pores);
-	ALBEDO=mix(hide,foil,gild);
+	ALBEDO=mix(leather_finish,foil,gild);
 	ROUGHNESS=mix(0.88,0.49,gild);
 	METALLIC=gild*0.42;
 	SPECULAR=0.045;
@@ -281,6 +320,51 @@ func _build_table() -> void:
 	var top := get_node_or_null("ApprovedArtTabletop") as MeshInstance3D
 	if top != null:
 		var mat := top.material_override as StandardMaterial3D
-		mat.metallic_specular = 0.012
-		mat.albedo_color = Color("ca897b")
-		mat.emission_energy_multiplier = 0.13
+		var leather_finish := ShaderMaterial.new()
+		leather_finish.shader = Shader.new()
+		leather_finish.shader.code = """
+shader_type spatial;
+render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
+uniform sampler2D artwork : source_color, filter_linear, repeat_disable;
+varying vec3 position_ws;
+void vertex(){position_ws=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;}
+float hash21(vec2 v){
+	vec3 q=fract(v.xyx*vec3(0.1031,0.1030,0.0973));
+	q+=dot(q,q.yzx+33.33);
+	return fract((q.x+q.y)*q.z);
+}
+float grain(vec2 v){
+	vec2 q=floor(v);
+	vec2 f=fract(v);
+	f=f*f*(3.0-2.0*f);
+	return mix(mix(hash21(q),hash21(q+vec2(1,0)),f.x),
+		mix(hash21(q+vec2(0,1)),hash21(q+vec2(1)),f.x),f.y);
+}
+void fragment(){
+	vec2 p=position_ws.xz;
+	float pores=grain(p*vec2(69.0,108.0));
+	float wear=grain(p*vec2(18.0,29.0));
+	float stain=grain(p*3.6);
+	float leather=0.48+0.51*pores+0.24*wear+0.21*stain;
+	vec3 print_color=texture(artwork,UV).rgb;
+	float red=smoothstep(0.038,0.25,print_color.r-print_color.g);
+	float radius=length(p);
+	float lip=smoothstep(3.56,4.21,radius);
+	// Only the polished areas reflect the two banks of candles.
+	vec3 eye=normalize(CAMERA_POSITION_WORLD-position_ws);
+	vec3 halfway=normalize(normalize(vec3(sign(p.x)*2.80,3.39,-2.57)-position_ws)+eye);
+	float gleam=pow(max(0.0,halfway.y),41.0);
+	float pool=exp(-pow(abs(abs(p.x)-2.84)*1.35,2.0)-pow(abs(p.y+1.92)*0.78,2.0));
+	float mineral=smoothstep(0.21,0.93,wear*0.82+pores*0.48);
+	float glint=0.28*gleam+0.19*pool;
+	vec3 iron=vec3(0.13,0.014,0.016)*red;
+	vec3 hot=vec3(1.0,0.49,0.16)*glint*mineral;
+	ALBEDO=(print_color*vec3(0.76,0.49,0.46)+iron*0.44)*leather;
+	ALBEDO+=vec3(0.105,0.012,0.021)*lip*leather;
+	EMISSION=hot+ALBEDO*0.13;
+	ROUGHNESS=0.80-0.23*wear;
+	SPECULAR=0.052+0.085*mineral;
+}
+"""
+		leather_finish.set_shader_parameter("artwork",mat.albedo_texture)
+		top.material_override=leather_finish
