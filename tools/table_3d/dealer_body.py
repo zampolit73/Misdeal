@@ -23,7 +23,7 @@ def material(name,rgb,metal=0):
 velvet=material('Aubergine',(.018,.010,.018))
 wine=material('Madder',(.075,.006,.011))
 edge=material('OldGold',(.48,.23,.074),.72)
-skin=material('Umber',(.18,.082,.043))
+skin=material('Umber',(.125,.056,.033))
 bpy.ops.object.armature_add(enter_editmode=True)
 rig=bpy.context.object
 rig.name='DealerBody'
@@ -113,9 +113,11 @@ def make_hand(side,s):
     pad(1.566,.39,1.675,.074,.07,.134)
     for i,length in enumerate([.297,.326,.30,.233]):
         x=1.724+(i-1.5)*.091
-        outer=x+(i-1.5)*.017
-        r=.047 if i<3 else .041
-        pad(x,.40,1.732,r*1.13,.072,.104)
+        outer=x+(i-1.5)*.025
+        r=.045 if i<3 else .038
+        pad(x,.40,1.732,r*1.19,.078-.004*i,.10)
+        pad(x,.467-i*.004,1.64,r*.42,.036,.128,-.16)
+        pad(outer,.374,1.738+length*.52,r*1.04,.054,.056)
         pad(x,.384,1.738+length*.28,r,.054,length*.38,.20)
         pad(outer,.352,1.738+length*.72,r*.92,.047,length*.32,.32)
     bpy.ops.object.select_all(action='DESELECT')
@@ -233,15 +235,15 @@ for y,w,c,d in profile:
             return exp(-((abs(x)-cx)/rx)**2-((y-cy)/ry)**2)
         height=(.136*relief(0,2.019,.049,.123)+.099*relief(0,1.968,.060,.042)
                 +.056*relief(.062,1.96,.033,.029)-.028*relief(.049,1.929,.023,.018)
-                -.05*relief(.132,2.079,.082,.035)+.061*relief(.122,2.144,.095,.032)
-                +.049*relief(.177,2.004,.059,.059)+.039*relief(.071,1.867,.056,.046)
+                -.061*relief(.132,2.079,.082,.035)+.061*relief(.122,2.144,.095,.032)
+                +.061*relief(.177,2.004,.059,.059)+.039*relief(.071,1.867,.056,.046)
                 -.023*relief(.026,1.811,.12,.012))
         hair=min(1,max(0,(1.82-y)*6))
-        z+=max(0,cos(a))**2*height+hair*w*.088*sin(15*a+5*y+sin(a*4))
-        x+=hair*.015*sin(11*y)
+        z+=max(0,cos(a))**2*height+hair*w*.126*sin(15*a+5*y+sin(a*4))
+        x+=hair*.019*sin(11*y)
         # Vary the hem of the beard without detaching separate strands.
         fall=hair*min(1,w/.085)*min(1,max(0,(1.5-y)/.38))
-        delta=.044*fall*(sin(a*9+.65)+.42*cos(a*19))
+        delta=.061*fall*(sin(a*9+.65)+.42*cos(a*19))
         points.append(xyz((x+fall*.008*sin(a*13),y+delta,z)))
 surface('Visage',points,n,[skin],lambda i,j:0,[1]*len(points),True)
 
@@ -251,8 +253,8 @@ binding=material('Oxblood',(.038,.004,.006))
 # z, width, axis, upper radius, lower drop
 rings=[(-.57,.02,2.1,.03,.03),(-.47,.395,2.11,.54,.65),
        (-.21,.55,2.10,.64,.76),(.08,.594,2.04,.65,.90),
-       (.32,.58,2.02,.604,.92),(.52,.52,1.995,.51,.92),
-       (.69,.451,1.98,.422,.84),(.79,.393,1.97,.332,.79),
+       (.32,.62,2.02,.553,.92),(.52,.55,1.995,.49,.92),
+       (.69,.47,1.98,.40,.84),(.79,.396,1.97,.323,.79),
        (.82,.382,1.97,.303,.78),(.818,.364,1.97,.286,.755),
        (.78,.357,1.97,.275,.73),(.65,.365,1.97,.269,.66),
        (.40,.366,1.97,.279,.54),(.19,.305,1.97,.31,.49),
@@ -264,13 +266,28 @@ for i,(z,w,y,top,low) in enumerate(rings):
         t=cos(a)
         fall=max(0,-t)
         flare=fall**1.35 if 1<i<8 else 0
-        ripple=(.038*sin(9*a+i*.37)+.016*sin(17*a-.48*i))*min(1,w*3)
-        h=y+t*(top if t>=0 else low)+.055*max(0,t)**9
+        ripple=(.066*sin(8*a+i*.28)+.027*sin(15*a-.28*i))*min(1,w*3)*(1 if i<7 else .32)
+        h=y+t*(top if t>=0 else low)+.104*max(0,t)**16-.034*max(0,t)**3
         x=sin(a)*w*(1+ripple+.76*flare)
-        forward=z+.095*max(0,t)**4*min(1,i/7)-.23*fall**3
+        forward=z+.153*max(0,t)**4*min(1,i/7)-.23*fall**3
         points.append(xyz((x,h+abs(t)*ripple*.42,forward)))
         weights.append(min(1,max(0,(h-1.21)/.63)))
-surface('Cowl',points,n,[hood,binding,lining],lambda i,j:1 if i in (7,8) else 2 if i>=9 else 0,weights)
+# Raised piping on both sides of the oxblood facing. Interpolate the
+# original skin weights so the binding follows the jaw during turns.
+rows=[(i,0.) for i in range(7)]+[(6,.57),(6,.68),(7,0.),(7,.70),(8,0.)]+[(i,0.) for i in range(9,len(rings))]
+rim=[]
+blend=[]
+for row,(i,t) in enumerate(rows):
+    for j in range(n):
+        a=i*n+j
+        b=min(i+1,len(rings)-1)*n+j
+        v=points[a].lerp(points[b],t)
+        if row in (7,8,10,11):
+            v.y-=.012
+            v.x*=1.012
+        rim.append(v)
+        blend.append(weights[a]*(1-t)+weights[b]*t)
+surface('Cowl',rim,n,[hood,binding,lining,edge],lambda i,j:3 if i in (7,10) else 2 if i>=12 else 1 if i>=8 or (i==6 and j%8==0) else 0,blend)
 
 # Bias-cut shoulder cape set into the hood, with alternating deep folds.
 points,weights=[],[]
@@ -278,13 +295,13 @@ for row in range(13):
     t=row/12
     for j in range(n):
         a=tau*j/n
-        fold=.047*sin(10*a+1.9*t)+.023*cos(16*a-2*t)
-        x=sin(a)*(.389+.769*t)*(1+fold)
+        fold=.067*sin(10*a+1.45*t)+.029*cos(16*a-2*t)
+        x=sin(a)*(.389+.875*t)*(1+fold)
         front=max(0,cos(a))
-        h=1.80-.20*t-.26*t*t-.51*t*front**6+fold*t
-        z=cos(a)*(.345+.19*t)+.187*front**4+fold*.7
+        h=1.84+.06*t-.49*t*t-.52*t*front**6+fold*t+.094*sin(3.14*t)
+        z=cos(a)*(.372+.26*t)+.187*front**4+fold*.7
         points.append(xyz((x,h,z)))
         weights.append(.58*(1-t)**2)
-surface('Mantlet',points,n,[velvet,binding],lambda i,j:int(i==10),weights)
+surface('Mantlet',points,n,[velvet,binding,edge],lambda i,j:2 if i==11 or (i==9 and j%8==0) else int(i in (9,10)),weights)
 
 bpy.ops.export_scene.gltf(filepath=sys.argv[-1],export_format='GLB',export_skins=True,export_animations=False)
