@@ -37,6 +37,66 @@ float span(vec2 p, vec2 a, vec2 b, float sag) {
 	return arc*(1.0-smoothstep(9.0,33.0,abs(p.y-y)));
 }
 
+// Bridge plate coordinates. Taper each displacement to zero before the trunk,
+// adjacent cliff and rail. The same gust reaches successive crowns later.
+float crown(vec2 p, vec2 tip, float height, float radius) {
+	float down = (p.y - tip.y) / height;
+	float lateral = abs(p.x-tip.x);
+	float w = radius*(0.5+0.65*clamp(down,0.0,1.0));
+	float weight = smoothstep(-0.16,0.0,down)*(1.0-smoothstep(0.08,1.0,down));
+	return weight*(1.0-smoothstep(w*0.42,w,lateral));
+}
+
+float pine_wind(vec2 p) {
+	float tips = 0.0;
+	if (p.x>394.0 && p.x<532.0 && p.y>212.0 && p.y<371.0) {
+		tips = crown(p,vec2(418.,318.),48.,13.) + crown(p,vec2(434.,295.),52.,13.)
+			+ crown(p,vec2(456.,275.),53.,13.) + crown(p,vec2(487.,238.),73.,19.)
+			+ crown(p,vec2(513.,221.),52.,14.);
+	} else if (p.x>1219.0 && p.y>231.0 && p.y<632.0) {
+		tips = crown(p,vec2(1251.,254.),72.,19.)+crown(p,vec2(1266.,494.),98.,21.)
+			+crown(p,vec2(1230.,560.),58.,14.);
+	}
+	if (tips<=0.0) { return 0.0; }
+	float t = elapsed-p.x*0.004;
+	return tips*(2.7*sin(2.45*t)+1.25*sin(4.6*t+0.6)+0.38*sin(8.2*t));
+}
+
+float mist_hash(vec2 p) {
+	vec3 k = fract(p.xyx * vec3(0.1031,0.1030,0.0973));
+	k += dot(k,k.yzx+33.33);
+	return fract((k.x+k.y)*k.z);
+}
+
+float mist_noise(vec2 q) {
+	vec2 i = floor(q);
+	vec2 f = fract(q);
+	f = f*f*(3.0-2.0*f);
+	return mix(mix(mist_hash(i),mist_hash(i+vec2(1.,0.)),f.x),
+		mix(mist_hash(i+vec2(0.,1.)),mist_hash(i+vec2(1.)),f.x),f.y);
+}
+
+// Two depths of wind-driven vapour below the parapet. The blue-channel
+// difference excludes warm chains, posts, cloth and fire in front of the gap.
+float ravine(vec2 p, vec3 paint) {
+	float cold = smoothstep(0.025,0.094,paint.b-paint.r);
+	if (cold==0.0) { return 0.0; }
+	float left = oval(p,vec2(478.,303.),vec2(119.,102.));
+	float middle = oval(p,vec2(652.,263.),vec2(166.,82.));
+	float right = oval(p,vec2(1280.,432.),vec2(72.,215.));
+	float near_gap = oval(p,vec2(220.,335.),vec2(88.,81.));
+	float above_rail = 1.0-smoothstep(472.,490.,p.y+p.x*0.214);
+	float mask = max(max(left,middle)*above_rail,max(right,near_gap));
+	if (mask<=0.0) { return 0.0; }
+	vec2 flow = vec2(p.x,p.y+0.23*p.x);
+	vec2 far_uv = (flow-vec2(29.,1.)*elapsed)/vec2(105.,30.);
+	vec2 near_uv = (flow-vec2(68.,-4.)*elapsed)/vec2(73.,15.);
+	float roll = mist_noise(far_uv);
+	float wisp = mist_noise(near_uv + vec2(0.,roll*1.9));
+	float density = smoothstep(0.31,0.81,roll*0.54+wisp*0.46);
+	return mask*cold*(0.04+0.48*density);
+}
+
 void fragment() {
 	vec2 pixels = vec2(1280.0, 720.0);
 	vec2 p = UV*pixels;
@@ -53,6 +113,7 @@ void fragment() {
 		shift.x += sin(p.y*0.33+elapsed*2.8)*0.9*water;
 		heat = oval(p,vec2(320.0,343.0),vec2(110.0,100.0))*pulse(elapsed,1.6)*0.07;
 	} else if (scene_kind == 2) { // Bridge: pinned cloth interior and braziers, not the planks/poles.
+		shift.x -= pine_wind(p);
 		shift.y -= chain_load * (span(p,vec2(139.,372.),vec2(327.,385.),41.) +
 			span(p,vec2(466.,377.),vec2(563.,325.),10.) * 0.55 +
 			span(p,vec2(602.,309.),vec2(709.,300.),19.) * 0.48);
@@ -83,5 +144,8 @@ void fragment() {
 	}
 	vec4 ink = texture(TEXTURE, clamp(UV+shift/pixels,vec2(0.0),vec2(1.0)));
 	ink.rgb *= vec3(1.0+heat,1.0+heat*0.64,1.0+heat*0.30);
+	if (scene_kind==2 && p.y>180.0 && p.y<650.0 && (p.x<820.0 || p.x>1200.0)) {
+		ink.rgb = mix(ink.rgb,vec3(0.39,0.51,0.635),ravine(p,ink.rgb));
+	}
 	COLOR = ink*canvas_tint;
 }
