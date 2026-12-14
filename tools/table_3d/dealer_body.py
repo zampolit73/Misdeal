@@ -119,15 +119,15 @@ def make_hand(side,s):
     pad(1.613,.393,1.634,.106,.093,.149)
     pad(1.49,.369,1.764,.061,.062,.141,.24)
     pad(1.555,.39,1.675,.078,.07,.134)
-    for i,length in enumerate([.343,.378,.34,.273]):
+    for i,length in enumerate([.419,.454,.409,.328]):
         x=1.724+(i-1.5)*.091
         outer=x+(i-1.5)*.025
         r=.043 if i<3 else .037
-        pad(x,.40,1.732,r*1.19,.078-.004*i,.10)
+        pad(x,.424,1.732,r*1.23,.102-.004*i,.10)
         pad(x,.467-i*.004,1.64,r*.44,.040,.135,-.16)
-        pad(outer,.374,1.738+length*.52,r*1.04,.054,.056)
-        pad(x,.384,1.738+length*.28,r,.054,length*.38,.20)
-        pad(outer,.360,1.738+length*.706,r*.94,.048,length*.26,.28)
+        pad(outer,.394,1.738+length*.52,r*1.04,.054,.056)
+        pad(x,.403,1.738+length*.28,r,.054,length*.38,.20)
+        pad(outer,.368,1.738+length*.706,r*.94,.048,length*.26,.36)
         pad(outer,.345,1.738+length*.916,r*.91,.043,length*.138,.18)
     bpy.ops.object.select_all(action='DESELECT')
     for p in parts:
@@ -168,21 +168,21 @@ def make_hand(side,s):
         piece.data.materials.append(mat)
         piece.vertex_groups.new(name='Digit'+s+str(i)).add([v.index for v in piece.data.vertices],1.,'REPLACE')
         parts.append(piece)
-    for i,length in enumerate([.343,.378,.34,.273]):
+    for i,length in enumerate([.419,.454,.409,.328]):
         x=side*(1.724+(i-1.5)*.116)
         bpy.ops.mesh.primitive_uv_sphere_add(segments=12,ring_count=8,location=xyz((x,.386,1.738+length*.935)))
-        bpy.context.object.scale=(.024,.029,.0045)
+        bpy.context.object.scale=(.025,.032,.0045)
         bpy.context.object.rotation_euler.x=.24
         mount(i,nail)
         if i==3: continue
         x=side*(1.724+(i-1.5)*.091)
-        bpy.ops.mesh.primitive_torus_add(major_segments=20,minor_segments=8,major_radius=.057,
-            minor_radius=.013 if i==1 else .009,location=xyz((x,.392,1.809)))
+        bpy.ops.mesh.primitive_torus_add(major_segments=20,minor_segments=8,major_radius=.061,
+            minor_radius=.013 if i==1 else .009,location=xyz((x,.428,1.832)))
         bpy.context.object.rotation_euler.x=1.36
         mount(i,brass)
         if i==1:
-            for h,r,mat in [(.457,.052,brass),(.477,.034,gem)]:
-                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=r,location=xyz((x,h,1.817)))
+            for h,r,mat in [(.488,.052,brass),(.508,.034,gem)]:
+                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=r,location=xyz((x,h,1.84)))
                 bpy.context.object.scale=(1,1.1,.62)
                 mount(i,mat)
     bpy.ops.object.select_all(action='DESELECT')
@@ -197,8 +197,8 @@ def make_hand(side,s):
 for side,s in [(-1,'L'),(1,'R')]:
     stations=[(.38,1.36,-.10,.18),(.54,1.36,-.05,.32),(.72,1.32,.0,.385),
               (.85,1.26,.055,.40),(.98,1.15,.12,.39),(1.09,1.02,.18,.36),
-              (1.18,.88,.24,.39),(1.26,.731,.33,.32),(1.34,.615,.49,.35),
-              (1.42,.56,.64,.295),(1.49,.55,.75,.332),(1.55,.53,.84,.29),
+              (1.22,.97,.24,.39),(1.31,.84,.33,.32),(1.39,.72,.49,.35),
+              (1.45,.63,.64,.295),(1.51,.60,.75,.332),(1.55,.53,.84,.29),
               (1.595,.52,.94,.31),(1.63,.51,1.05,.26),(1.66,.49,1.12,.29),
               (1.68,.47,1.21,.25),(1.69,.46,1.245,.255),(1.70,.45,1.36,.214),
               (1.71,.44,1.38,.214),(1.71,.44,1.45,.202),(1.71,.44,1.45,.14),
@@ -222,7 +222,26 @@ for side,s in [(-1,'L'),(1,'R')]:
             if i >= 12 and sin(a) < 0:
                 r *= 1-min(.25,(i-11)*.06)
             pts.append(p+r*(cos(a)*u+.86*sin(a)*v))
-    garment('Sleeve'+s,pts,n,weights,lambda i,j:2 if i in (15,17) else 1 if i>=14 or j == 15 else 0)
+    # Model gathered velvet as overlapping diagonal rolls. Preserve the
+    # original 21-station UV range and the cuff's contact envelope.
+    drape=[]
+    skin_rows=[]
+    for row in range(64):
+        i=min(row//3,20)
+        t=row/3-i
+        skin_rows.append({k:w*(1-t)+weights[i+1][k]*t for k,w in weights[i].items()})
+        for j in range(n):
+            a=tau*j/n
+            u=row/3
+            base=pts[i*n+j].lerp(pts[(i+1)*n+j],t)
+            center=centers[i].lerp(centers[i+1],t)
+            axis=(centers[i+1]-centers[i]).normalized()
+            strength=max(0,min(1,(u-1)/6,(18-u)/4))*max(0,min(1,1+sin(a)))
+            phase=tau*(.472*u+.19*sin(2*a+u*.31)+side*.08*cos(3*a-u*.64))
+            crest=(.5+.5*cos(phase))**2
+            expansion=.055+.185*crest-.048*sin(phase)
+            drape.append(base+strength*((base-center)*expansion-axis*.032*crest))
+    garment('Sleeve'+s,drape,n,skin_rows,lambda i,j:2 if i in (46,53) else 1 if 45<=i<=54 else 0)
     make_hand(side,s)
 
 # Crown, facing and shoulder fall. The face opening is offset toward

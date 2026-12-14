@@ -48,25 +48,32 @@ void fragment(){
 	vec2 weave=vec2(0.5+0.46*cos(6.283185*UV.x),0.5+0.48*cos(9.42*UV.y));
 	vec3 braid=texture(damask,weave).rgb;
 	float edge=1.0-smoothstep(0.18,0.28,UV.y);
-	float amount=sleeve*(0.6+0.32*edge);
+	float amount=sleeve*(0.49+0.20*edge);
 	ALBEDO=mix(ALBEDO,ALBEDO*0.55+braid*0.95,amount);
 	// Bias-cut folds with a narrow worn seam at each raised edge.
 	float phase=51.0*UV.y+2.0*sin(UV.x*12.566+UV.y*3.5)+0.68*patchiness;
 	float crease=0.5+0.5*cos(phase);
 	float piping=pow(crease,23.0)*smoothstep(0.23,0.61,nap);
-	float fall=mix(1.0,0.18+1.12*pow(crease,0.68),sleeve);
+	float fall=mix(1.0,0.62+0.53*pow(crease,0.68),sleeve);
 	ALBEDO*=fall;
-	vec3 trim=vec3(0.139,0.006,0.004)*sleeve*piping;
+	vec3 trim=vec3(0.082,0.009,0.006)*sleeve*piping;
 	// Paired embroidered borders and interlocking lozenges at the turned cuff.
 	float band=abs(UV.y-0.197);
 	float aa=clamp(fwidth(UV.y),0.002,0.035);
 	float border=1.0-smoothstep(0.006,0.006+aa,abs(band-0.066));
 	float motif=abs(fract(UV.x*12.0)-0.5)*0.084;
 	float pattern=1.0-smoothstep(0.004,0.004+aa,abs(band+motif-0.042));
-	trim+=sleeve*(border+pattern*0.69)*(0.48+nap)*vec3(0.124,0.023,0.011);
-	ALBEDO+=trim;
+	trim+=sleeve*(border+pattern*0.69)*(0.48+nap)*vec3(0.215,0.025,0.015);
+	// Limit the red velvet to the embroidered facing. Keep the raised folds dark.
+	float facing_band=1.0-smoothstep(0.067,0.082,band);
+	float wave=0.5+0.5*cos(100.530965*UV.x);
+	float vine=1.0-smoothstep(0.005,0.005+aa,abs(band-0.041*wave));
+	float glint=pow(1.0-facing,2.2)*sleeve;
+	ALBEDO*=mix(1.0,0.60+0.31*nap,sleeve);
+	trim+=sleeve*vec3(0.19,0.016,0.012)*vine*facing_band;
+	ALBEDO+=trim+glint*vec3(0.078,0.059,0.068)*nap;
 	EMISSION=ALBEDO*0.12+braid*amount*0.20+trim*0.23;
-	SPECULAR=0.10+0.16*pile;
+	SPECULAR=0.10+0.16*pile+0.09*sleeve;
 	ROUGHNESS=clamp(0.93-0.10*nap-0.08*thread,0.74,1.0);
 }
 """

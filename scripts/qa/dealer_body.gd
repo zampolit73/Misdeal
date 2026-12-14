@@ -53,18 +53,18 @@ uniform vec4 complexion : source_color;
 void fragment() {
 	// Rest-space staining follows the digits as the dealer drums on the table.
 	float y = UV.y;
-	float spacing = mix(0.091,0.116,smoothstep(0.44,0.74,y));
+	float spacing = mix(0.091,0.116,smoothstep(0.44,0.80,y));
 	float ridge = 0.5-0.5*cos(6.283185*(UV.x-0.394)/spacing);
 	float joint = exp(-pow(abs(y-0.432)*20.0,2.0))*ridge;
-	float bend = exp(-pow(abs(y-0.601)*35.0,2.0));
+	float bend = exp(-pow(abs(y-0.643)*35.0,2.0));
 	float tendon = smoothstep(0.19,0.40,y)*(1.0-smoothstep(0.44,0.70,y))*ridge;
 	vec3 base = complexion.rgb*mix(0.64,1.0,smoothstep(0.11,0.34,y));
-	ALBEDO = base*(0.86+0.29*tendon-0.24*bend)+joint*vec3(0.047,0.009,0.004);
+	ALBEDO = base*(0.89+0.34*tendon-0.22*bend)+joint*vec3(0.047,0.009,0.004);
 	ROUGHNESS = 0.78-0.12*joint;
 	SPECULAR = 0.22;
 }
 """
-	skin.set_shader_parameter("complexion", Color("593628"))
+	skin.set_shader_parameter("complexion", Color("623e30"))
 	for mesh: MeshInstance3D in meshes:
 		if String(mesh.name).begins_with("Hand"):
 			mesh.material_override = skin
