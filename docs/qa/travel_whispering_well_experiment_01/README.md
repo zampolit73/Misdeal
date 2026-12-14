@@ -28,3 +28,10 @@ The branch workflow captures A and B at 0.65, 1.15, 2.50, 3.22, 3.55, 4.18, 5.12
 ## Acceptance boundary
 
 This is a visual proposal only. The user decides whether B is better. Until then, keep this branch separate; do not merge, add the experiment to the live allowlist, or alter any production Travel route.
+
+## Latest validation
+
+- Godot 4.7.2 native A/B capture: passed, 16/16 frames at 1280×720, Actions run 49255297391, artifact ID 16734754107.
+- GUT 9.7.1: passed in PR smoke run 49255307298.
+- A/B contact sheet is included in the native artifact as comparison_contact.png.
+- B remains an unapproved visual proposal. Do not merge or wire it into production before owner review.
