@@ -132,18 +132,41 @@ def make_hand(side,s):
     pad(1.715,.434,1.486,.141,.097,.208)
     pad(1.724,.404,1.645,.189,.106,.18)
     pad(1.613,.393,1.634,.106,.093,.149)
-    pad(1.49,.369,1.764,.061,.062,.141,.24)
-    pad(1.555,.39,1.675,.078,.07,.134)
-    for i,length in enumerate([.419,.454,.409,.328]):
+    pad(1.48,.384,1.76,.071,.074,.148,.26)
+    pad(1.456,.353,1.848,.056,.052,.086,.34)
+    pad(1.555,.406,1.675,.077,.081,.151)
+    # Continuous digit sections. Raised proximal joints, flexion valleys,
+    # flattened nail bed and a rounded pad at the leather contact point.
+    lengths=[.419,.454,.409,.328]
+    def shaft(i,t):
+        x=1.724+(i-1.5)*(.091+.025*min(1,max(0,t*1.48)))
+        return x,1.738+lengths[i]*t
+    for i,length in enumerate(lengths):
         x=1.724+(i-1.5)*.091
-        outer=x+(i-1.5)*.025
-        r=.043 if i<3 else .037
-        pad(x,.424,1.732,r*1.23,.102-.004*i,.10)
-        pad(x,.467-i*.004,1.64,r*.44,.040,.135,-.16)
-        pad(outer,.394,1.738+length*.52,r*1.04,.054,.056)
-        pad(x,.403,1.738+length*.28,r,.054,length*.38,.20)
-        pad(outer,.368,1.738+length*.706,r*.94,.048,length*.26,.36)
-        pad(outer,.345,1.738+length*.916,r*.91,.043,length*.138,.18)
+        pad(x,.439,1.717,.058,.103-.004*i,.094)
+        pad(x,.49-i*.004,1.632,.023,.032,.141,-.19)
+        sections=[(-.16,.428,.035,.041),(.0,.447,.052,.074),
+          (.16,.446,.049,.061),(.32,.425,.046,.054),(.402,.42,.045,.051),
+          (.46,.417,.05,.058),(.512,.412,.048,.052),(.55,.404,.043,.046),
+          (.68,.384,.042,.044),(.726,.376,.044,.047),(.77,.37,.043,.045),
+          (.83,.358,.041,.044),(.91,.348,.040,.048),(.976,.341,.038,.041),
+          (1.016,.34,.031,.037),(1.044,.34,.02,.026),(1.057,.34,.005,.009)]
+        contour=[]
+        for t,h,w,d in sections:
+            x,z=shaft(i,t)
+            h+=(.014-.005*i)*max(0,1-abs(t-.46)*2.1)
+            for k in range(16):
+                a=tau*k/16
+                contour.append(xyz((side*(x+w*cos(a)*(.89 if i==3 else 1)),h+d*sin(a),z)))
+        last=len(contour)-16
+        polygons=[(j+k,j+(k+1)%16,j+16+(k+1)%16,j+16+k) for j in range(0,last,16) for k in range(16)]
+        polygons.extend([tuple(reversed(range(16))),tuple(range(last,last+16))])
+        m=bpy.data.meshes.new("Digit form")
+        m.from_pydata(contour,[],polygons)
+        if side<0: m.flip_normals()
+        o=bpy.data.objects.new("Digit form",m)
+        scene.collection.objects.link(o)
+        parts.append(o)
     bpy.ops.object.select_all(action='DESELECT')
     for p in parts:
         p.select_set(True)
@@ -159,7 +182,7 @@ def make_hand(side,s):
     smooth.iterations=4
     bpy.ops.object.modifier_apply(modifier=smooth.name)
     dec=hand.modifiers.new('Reduce','DECIMATE')
-    dec.ratio=.095
+    dec.ratio=.135
     bpy.ops.object.modifier_apply(modifier=dec.name)
     hand.data.materials.append(skin)
     # Bind-space coordinates for warm knuckles and flexion creases.
@@ -169,37 +192,59 @@ def make_hand(side,s):
         uv.data[loop.index].uv=(abs(point.x)-1.33,1.0-(-point.y-1.30))
     def finger_weights(v):
         x,z=abs(v.co.x),-v.co.y
-        i=min(3,max(0,round((x-1.724)/.091+1.5)))
-        t=min(1,max(0,(z-1.721)/.08)) if x>1.524 else 0
+        spacing=.091+.025*min(1,max(0,(z-1.738)*3.54))
+        i=min(3,max(0,round((x-1.724)/spacing+1.5)))
+        t=min(1,max(0,(z-1.721)/.08)) if x>1.508 else 0
         return {'Digit'+s+str(i):t,'Wrist'+s:1-t}
     bind(hand,finger_weights)
     # Separate hard surfaces follow each articulated digit.
     parts=[]
-    brass=material('PatinatedBrass'+s,(.37,.18,.066),.65)
-    gem=material('Garnet'+s,(.44,.009,.012),.26)
-    nail=material('Horn'+s,(.169,.087,.06))
+    brass=material('PatinatedBrass'+s,(.30,.135,.045),.76)
+    gem=material('Garnet'+s,(.254,.006,.012),.48)
+    nail=material('Horn'+s,(.153,.082,.059))
     def mount(i,mat):
         piece=bpy.context.object
         piece.data.materials.append(mat)
         piece.vertex_groups.new(name='Digit'+s+str(i)).add([v.index for v in piece.data.vertices],1.,'REPLACE')
         parts.append(piece)
-    for i,length in enumerate([.419,.454,.409,.328]):
-        x=side*(1.724+(i-1.5)*.116)
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=12,ring_count=8,location=xyz((x,.386,1.738+length*.935)))
-        bpy.context.object.scale=(.025,.032,.0045)
-        bpy.context.object.rotation_euler.x=.24
+    for i,length in enumerate(lengths):
+        x=side*shaft(i,.939)[0]
+        # Curved nail plate embedded at the sidewalls. Match the distal arc.
+        plate=[]
+        for t,h,w in [(.842,.399,.41),(.86,.401,.86),(.89,.400,1.),(.93,.396,1.),
+                      (.968,.386,.99),(.993,.380,.92),(1.004,.373,.75)]:
+            for j in range(9):
+                f=j/4-1
+                plate.append(xyz((x+f*w*(.024 if i<3 else .021),h-.010*f*f,1.738+length*t)))
+        m=bpy.data.meshes.new("Nail bed")
+        m.from_pydata(plate,[],[(k,k+9,k+10,k+1) for k in range(54) if k%9!=8])
+        m.flip_normals()
+        o=bpy.data.objects.new("Nail bed",m)
+        scene.collection.objects.link(o)
+        bpy.context.view_layer.objects.active=o
         mount(i,nail)
         if i==3: continue
-        x=side*(1.724+(i-1.5)*.091)
-        bpy.ops.mesh.primitive_torus_add(major_segments=20,minor_segments=8,major_radius=.061,
-            minor_radius=.013 if i==1 else .009,location=xyz((x,.428,1.832)))
-        bpy.context.object.rotation_euler.x=1.36
-        mount(i,brass)
+        x=side*shaft(i,.219)[0]
+        z=shaft(i,.219)[1]
+        for offset in (-.014,.014,0):
+            bpy.ops.mesh.primitive_torus_add(major_segments=24,minor_segments=6,major_radius=.058,
+                minor_radius=.011 if not offset else .005,location=xyz((x,.451-offset*.29,z+offset)))
+            bpy.context.object.rotation_euler.x=1.29
+            bpy.context.object.scale.x=.89
+            mount(i,brass)
         if i==1:
-            for h,r,mat in [(.488,.052,brass),(.508,.034,gem)]:
-                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=r,location=xyz((x,h,1.84)))
-                bpy.context.object.scale=(1,1.1,.62)
+            # Thin stepped bezel around an oval garnet, with eight claws.
+            for h,r,mat in [(.505,.052,brass),(.523,.036,gem)]:
+                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=r,location=xyz((x,h,z)))
+                bpy.context.object.scale=(.94,1.17,.54)
                 mount(i,mat)
+            bpy.ops.mesh.primitive_torus_add(major_segments=24,minor_segments=6,major_radius=.037,minor_radius=.0045,location=xyz((x,.522,z)))
+            bpy.context.object.scale.y=1.22
+            mount(i,brass)
+            for k in range(8):
+                a=tau*k/8
+                bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.0065,location=xyz((x+.036*cos(a),.527,z+.043*sin(a))))
+                mount(i,brass)
     bpy.ops.object.select_all(action='DESELECT')
     for piece in parts: piece.select_set(True)
     bpy.context.view_layer.objects.active=parts[0]
@@ -378,14 +423,14 @@ for side in (-1,1):
     for i in range(19):
         t=i/18
         x,y,z=eye(t)
-        rows.append([(x,y+(v-.45)*.045*sin(pi*t),z+.012*sin(pi*t)*sin(pi*v)) for v in [0,.25,.5,.75,1]])
+        rows.append([(x,y+(v-.49)*.038*sin(pi*t),z+.012*sin(pi*t)*sin(pi*v)) for v in [0,.25,.5,.75,1]])
     loft(rows[::-1] if side>0 else rows,white,blink,False)
     for upper in [True,False]:
         line=[]
         for i in range(13):
             t=i/12
             x,y,z=eye(t)
-            line.append((x,y+(.031 if upper else -.024)*sin(pi*t),z,.003+(.012 if upper else .009)*sin(pi*t),.015))
+            line.append((x,y+(.023 if upper else -.023)*sin(pi*t),z,.003+(.014 if upper else .009)*sin(pi*t),.015))
         sweep(line,flesh,7,lid if upper else 'Head')
         if upper:
             sweep([(x,y-r*.84,z+.009,r*.36,.005) for x,y,z,r,d in line],crease,7,lid)
@@ -393,7 +438,7 @@ for side in (-1,1):
     oval(x,y,z+.014,.025,.021,.009,dark,iris)
     oval(x,y,z+.017,.020,.019,.009,amber,iris)
     oval(x,y,z+.022,.012,.018,.007,dark,iris)
-    oval(x-.007,y+.009,z+.030,.006,.006,.004,glint,iris)
+    oval(x-.007,y+.008,z+.030,.0044,.0044,.004,glint,iris)
     for j in range(4):
         sweep([(side*(.038+.008*j),2.087+j*.01,.791,.002,.002),
           (side*.088,2.091+j*.013,.796,.018,.022),
@@ -401,6 +446,20 @@ for side in (-1,1):
           (side*.222,2.129+j*.008,.711,.014,.014),
           (side*(.279+j*.007),2.119+j*.01,.624,.001,.001)], [coal,ash,ash,salt][j],7,'Brow'+suffix)
     oval(side*.054,1.91,.876,.024,.009,.011,crease)
+    # Tear trough, crow's feet and the ridge that frames the nose.
+    for j in range(3):
+        sweep([(side*.203,2.045,.707,.001,.002),
+               (side*.238,2.053-.015*j,.691,.003,.004),
+               (side*.277,2.074-.033*j,.617,.0004,.001)],crease,5)
+    sweep([(side*.072,1.94,.823,.002,.003),
+           (side*.109,1.91,.799,.009,.012),
+           (side*.153,1.87,.778,.012,.012),
+           (side*.176,1.814,.756,.002,.003)],flesh)
+    for j in range(6):
+        sweep([(side*.047,2.11+.002*j,.798,.001,.001),
+               (side*.117,2.117+.011*j,.792,.003,.003),
+               (side*.188,2.136+.008*j,.756,.0025,.003),
+               (side*.25,2.144+.012*j,.679,.0003,.0003)],ash if j%3 else salt,4,'Brow'+suffix)
     for j in range(3):
         sweep([(side*.06,2.005-j*.01,.742,.001,.002),
           (side*.133,1.994-j*.009,.742,.005,.006),
@@ -408,9 +467,9 @@ for side in (-1,1):
 # Jaw and beard base and tapered locks.
 for i in range(17):
     t=i/16
-    x=.242*(1-.95*t**1.28)
+    x=.254*(1-.94*t**2.05)
     z=.562+.206*t
-    row=[(x*sin(a*tau/48),1.751-.696*t,z+(.24-.195*t)*cos(a*tau/48)) for a in range(48)]
+    row=[(x*sin(a*tau/48),1.751-.668*t,z+(.24-.195*t)*cos(a*tau/48)) for a in range(48)]
     if i==0: beard=[]
     beard.append(row)
 loft(beard[::-1],coal,'Beard')
@@ -418,29 +477,41 @@ loft(beard[::-1],coal,'Beard')
 # the skin and every wisp thins independently before its tip.
 for i in range(-19,20):
     u=i/19
-    start=1.782+.224*abs(u)**2+.012*cos(i*4)
-    end=1.084+.237*abs(u)**1.55+.052*sin(7*i)
+    start=1.756+.246*abs(u)**2+.012*cos(i*4)
+    end=1.075+.158*abs(u)**2.1+.043*sin(7*i)+.025*cos(1.7*i)
     path=[]
     for j in range(15):
         t=j/14
         curl=.022*sin(t*9+u*4)+.009*sin(14*t+i*.67)
-        x=.289*u*(1-.56*t**1.7)+curl*t-.024*sin(pi*t)*u
-        z=.836-.165*abs(u)**2+.047*t+.012*cos(7*t+i)-.105*max(0,1-t*6)**2
-        r=.030*(1-t**2.1)*min(1,.10+7*t)+.00035
+        x=.293*u*(1-.43*t**2.25)+curl*t+.012*sin(pi*t)*u+.006*sin(11*t+3*u)
+        z=.841-.142*abs(u)**2+.058*t+.017*cos(7*t+i)+.021*sin(pi*t*1.3+u*5)-.105*max(0,1-t*6)**2
+        r=.032*(1-t**1.82)*min(1,.10+7*t)+.00035
         path.append((x,start+(end-start)*t,z,r,r*.88))
     sweep(path,[ash,coal,ash,ash,coal][i%5],8,'Beard')
-    for k in (1,):
-        strand=[(x+k*r*.41,y,z+d*.91,r*.084,d*.098) for x,y,z,r,d in path]
-        sweep(strand,salt if (i+k)%4==0 else ash,4,'Beard')
+    # Split the ends and break up the silver highlights in the outer layer.
+    for k in (-1,1):
+        strand=[]
+        for j,(x,y,z,r,d) in enumerate(path):
+            t=j/14
+            flick=.012*sin(9*t+i*1.48+k)*t**2
+            strand.append((x+k*r*.43+flick,y-.024*t**3*(1+k*.7),z+d*.92,
+                           r*(.082+.034*cos(i*4.3+k)),d*.109))
+        sweep(strand,[ash,coal,salt,ash,ash][(i+k)%5],4,'Beard')
 for side in [-1,1]:
     for j in range(8):
-        sweep([(side*.004,1.889-.005*j,.848,.004,.005),
-          (side*.066,1.868-.007*j,.828,.018,.019),
-          (side*.132,1.859-.009*j,.808,.017,.02),
-          (side*.19,1.81-.010*j,.773,.016,.017),
-          (side*(.185+.009*j),1.742-.013*j,.788,.001,.001)],hair[j%5])
+        sweep([(side*.001,1.894-.005*j,.881,.004,.005),
+          (side*.066,1.874-.007*j,.871,.017,.021),
+          (side*.132,1.864-.009*j,.85,.017,.022),
+          (side*.187,1.813-.010*j,.847,.015,.022),
+          (side*(.182+.009*j),1.735-.013*j,.86,.001,.001)],hair[j%5])
+for j in range(-8,9):
+    u=j/8
+    sweep([(.105*u,1.764-.012*abs(u),.799,.002,.003),
+           (.114*u,1.737,.833,.009,.012),
+           (.129*u,1.691,.863,.012,.014),
+           (.143*u+.009*sin(j),1.60+.026*cos(j),.876,.001,.001)],hair[j%5],5,'Beard')
 for dy,r,mat in [(.017,.018,lips),(-.012,.017,lips),(0,.005,crease)]:
-    sweep([(i*.012,1.787+dy-.024*(i/10)**2,.801-.042*(i/10)**2+(.014 if dy==0 else 0),r*(1-(i/11)**2),r) for i in range(-10,11)],mat)
+    sweep([(i*.012,1.793+dy-.027*(i/10)**2+.005*sin(i*.36),.823-.042*(i/10)**2+(.014 if dy==0 else 0),r*(1-(i/11)**2),r) for i in range(-10,11)],mat)
 mesh=bpy.data.meshes.new('Visage')
 mesh.from_pydata(P,[],F)
 mesh.update()
@@ -474,8 +545,8 @@ binding=material('Oxblood',(.038,.004,.006))
 rings=[(-.57,.02,2.1,.03,.03),(-.47,.395,2.11,.54,.65),
        (-.21,.55,2.10,.64,.76),(.08,.594,2.04,.65,.90),
        (.32,.62,2.02,.553,.92),(.52,.55,1.995,.49,.92),
-       (.69,.47,1.98,.40,.84),(.79,.396,1.97,.323,.79),
-       (.82,.382,1.97,.303,.78),(.818,.364,1.97,.286,.755),
+       (.69,.47,1.98,.40,.84),(.79,.396,1.97,.323,.84),
+       (.82,.382,1.97,.303,.82),(.818,.364,1.97,.286,.79),
        (.78,.357,1.97,.275,.73),(.65,.365,1.97,.269,.66),
        (.40,.366,1.97,.279,.54),(.19,.305,1.97,.31,.49),
        (.125,.015,1.97,.01,.01)]
@@ -488,8 +559,8 @@ for i,(z,w,y,top,low) in enumerate(rings):
         flare=fall**1.35 if 1<i<8 else 0
         ripple=(.066*sin(8*a+i*.28)+.027*sin(15*a-.28*i))*min(1,w*3)*(1 if i<7 else .32)
         h=y+t*(top if t>=0 else low)+.125*max(0,t)**16-.034*max(0,t)**3
-        x=sin(a)*w*(1+ripple+.76*flare)
-        forward=z+.153*max(0,t)**4*min(1,i/7)-.23*fall**3
+        x=sin(a)*w*(1+ripple+.90*flare)
+        forward=z+.153*max(0,t)**4*min(1,i/7)-.19*fall**3
         points.append(xyz((x,h+abs(t)*ripple*.42,forward)))
         weights.append(min(1,max(0,(h-1.21)/.63)))
 # Raised piping on both sides of the oxblood facing. Interpolate the
@@ -503,7 +574,7 @@ for row,(i,t) in enumerate(rows):
         b=min(i+1,len(rings)-1)*n+j
         v=points[a].lerp(points[b],t)
         if row in (7,8,10,11):
-            v.y-=.012
+            v.y-=.018
             v.x*=1.012
         rim.append(v)
         blend.append(weights[a]*(1-t)+weights[b]*t)
@@ -527,8 +598,12 @@ for row in range(14):
         fold=.067*sin(10*a+1.45*t)+.029*cos(16*a-2*t)
         x=sin(a)*(.398+.72*t)*(1+fold)
         front=max(0,cos(a))
-        h=1.85-.09*t-.64*t*t-.62*t*front**6+fold*t+.094*sin(3.14*t)
-        z=cos(a)*(.375+.17*t)+.214*front**4+fold*.7
+        h=1.85-.09*t-.64*t*t-.62*t*front**5+fold*t+.094*sin(3.14*t)
+        # A turned edge and a second narrow welt sit proud of the shoulder.
+        lift=(.041 if row==10 else .012 if row==11 else .038 if row==12 else 0)
+        z=cos(a)*(.375+.17*t)+.225*front**4+fold*.7+lift*front
+        x+=sin(a)*lift
+        h+=lift*.57-.087*front**4*t
         points.append(xyz((x,h,z)))
         weights.append(.58*(1-t)**2)
 surface('Mantlet',points,n,[velvet,binding,braid],lambda i,j:2 if i==11 else int(i in (10,12)),weights)

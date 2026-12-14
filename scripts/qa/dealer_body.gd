@@ -56,15 +56,24 @@ void fragment() {
 	float spacing = mix(0.091,0.116,smoothstep(0.44,0.80,y));
 	float ridge = 0.5-0.5*cos(6.283185*(UV.x-0.394)/spacing);
 	float joint = exp(-pow(abs(y-0.432)*20.0,2.0))*ridge;
-	float bend = exp(-pow(abs(y-0.643)*35.0,2.0));
+	// Sample the crease pairs at the actual proximal and distal joints.
+	float finger = clamp(floor((UV.x-0.394)/spacing)+2.0,0.0,3.0);
+	float span = finger < 0.5 ? 0.419 : (finger < 1.5 ? 0.454 : (finger < 2.5 ? 0.409 : 0.328));
+	float along = (y-0.438)/span;
+	float fold = min(abs(along-0.52),abs(along-0.78));
+	float aa = clamp(fwidth(along),0.012,0.125);
+	float bend = 1.0-smoothstep(0.014,0.020+aa,fold);
+	float crown = exp(-pow(abs(along-0.455)*11.0,2.0));
+	float cuticle = 1.0-smoothstep(0.012,0.022+aa,abs(along-0.846));
 	float tendon = smoothstep(0.19,0.40,y)*(1.0-smoothstep(0.44,0.70,y))*ridge;
 	vec3 base = complexion.rgb*mix(0.64,1.0,smoothstep(0.11,0.34,y));
-	ALBEDO = base*(0.89+0.34*tendon-0.22*bend)+joint*vec3(0.047,0.009,0.004);
-	ROUGHNESS = 0.78-0.12*joint;
+	ALBEDO = base*(0.91+0.34*tendon+0.21*crown-0.33*bend-0.27*cuticle)+joint*vec3(0.047,0.009,0.004);
+	ALBEDO *= 0.74+0.26*clamp(abs(dot(NORMAL,VIEW))*1.6,0.0,1.0);
+	ROUGHNESS = 0.72-0.19*joint-0.09*crown;
 	SPECULAR = 0.22;
 }
 """
-	skin.set_shader_parameter("complexion", Color("623e30"))
+	skin.set_shader_parameter("complexion", Color("633f35"))
 	for mesh: MeshInstance3D in meshes:
 		if String(mesh.name).begins_with("Hand"):
 			mesh.material_override = skin
@@ -108,15 +117,19 @@ void fragment(){
 	dye *= mix(vec3(1.0),vec3(1.13,0.90,0.82),cheek);
 	dye *= mix(vec3(1.24,1.27,1.29),vec3(1.0),smoothstep(1.68,1.83,y));
 	// D416 nose, moustache and beard in bind-space. Preserve modeled eyes.
-	vec2 uv=vec2(0.5+x*1.32,0.158+(1.944-y)*0.746);
+	vec2 uv=vec2(0.5+x*1.16,0.158+(1.944-y)*0.746);
 	vec3 brush=texture(paint,clamp(uv,vec2(0.001),vec2(0.999))).rgb;
 	float coverage=(1.0-smoothstep(0.224,0.312,abs(x)))*(1.0-smoothstep(1.95,2.04,y));
 	float hood=1.0-0.89*smoothstep(1.963,2.083,y+abs(x)*0.13);
 	float hair=1.0-smoothstep(1.78,1.94,y);
-	vec3 relief=mix(dye,brush*(0.70+0.28*planes)+dye*0.26,coverage*(0.58+hair*0.37));
-	ALBEDO = mix(relief,pigment.rgb,shine)*hood;
-	EMISSION = ALBEDO*(0.11+shine*0.12+hair*0.41);
-	SPECULAR = 0.06*(1.0-hair);
+	vec3 relief=mix(dye,brush*(0.70+0.28*planes)+dye*0.26,coverage*(0.54+hair*0.28));
+	// Keep the modeled hair's silver ridges distinct from its charcoal roots.
+	float fiber = (1.0-smoothstep(1.75,1.89,y))*smoothstep(1.03,1.27,y);
+	float side = 1.0-smoothstep(0.15,0.31,abs(x));
+	relief *= mix(vec3(1.0),vec3(0.92,1.025,1.075)*(0.72+0.31*side),fiber);
+	ALBEDO = mix(relief,pigment.rgb,shine)*max(hood,shine*0.37);
+	EMISSION = ALBEDO*(0.11+shine*0.21+hair*0.39);
+	SPECULAR = 0.07+0.10*fiber;
 	ROUGHNESS = 0.93;
 }
 """

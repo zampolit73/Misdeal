@@ -18,6 +18,8 @@ uniform vec4 dye : source_color;
 uniform float wrap;
 uniform sampler2D damask : source_color, filter_linear_mipmap;
 uniform float sleeve;
+uniform float cape;
+uniform float hood;
 float grain(vec2 cell) {
 	vec3 p = fract(cell.xyx * vec3(0.1031,0.1030,0.0973));
 	p += dot(p, p.yzx+33.33);
@@ -71,6 +73,19 @@ void fragment(){
 	float glint=pow(1.0-facing,2.2)*sleeve;
 	ALBEDO*=mix(1.0,0.60+0.31*nap,sleeve);
 	trim+=sleeve*vec3(0.19,0.016,0.012)*vine*facing_band;
+	// Two stitched borders flank a dark inset, following the collar UV loops.
+	float lapel=abs(UV.y-0.151);
+	float diamond=abs(fract(UV.x*40.0)-0.5)*0.20;
+	float cord=1.0-smoothstep(0.007,0.009+aa,abs(lapel-0.103));
+	float knot=1.0-smoothstep(0.004,0.007+aa,abs(lapel+diamond-0.081));
+	float braid_mask=1.0-smoothstep(0.09,0.12,lapel);
+	ALBEDO*=1.0-cape*braid_mask*0.59;
+	trim+=cape*vec3(0.193,0.022,0.017)*(cord+0.84*knot)*(0.46+nap);
+	float hood_edge=abs(UV.y-0.596);
+	float piping_line=1.0-smoothstep(0.005,0.009+aa,abs(hood_edge-0.045));
+	float crosses=abs(fract(UV.x*52.0)-0.5)*0.070;
+	float hood_stitch=1.0-smoothstep(0.004,0.006+aa,abs(hood_edge+crosses-0.032));
+	trim+=hood*vec3(0.182,0.026,0.014)*(piping_line+0.79*hood_stitch)*(0.48+nap);
 	ALBEDO+=trim+glint*vec3(0.078,0.059,0.068)*nap;
 	EMISSION=ALBEDO*0.12+braid*amount*0.20+trim*0.23;
 	SPECULAR=0.10+0.16*pile+0.09*sleeve;
@@ -97,11 +112,13 @@ void fragment(){
 				continue
 			var wide := part.name in [&"Mantle", &"Mantlet"]
 			var arm := String(part.name).begins_with("Sleeve")
-			var key := base.resource_name + ("_arm" if arm else "") + ("_wide" if wide else "")
+			var key := base.resource_name + ("_arm" if arm else String(part.name))
 			if not cache.has(key):
 				var mat := ShaderMaterial.new()
 				mat.shader = fabric
 				mat.set_shader_parameter("damask",cloth_map)
+				mat.set_shader_parameter("cape",1.0 if part.name == &"Mantlet" else 0.0)
+				mat.set_shader_parameter("hood",1.0 if part.name == &"Cowl" else 0.0)
 				mat.set_shader_parameter("sleeve",1.0 if arm else 0.0)
 				mat.set_shader_parameter("dye", TONES[base.resource_name])
 				mat.set_shader_parameter("wrap", 3.0 if wide else 1.35)
