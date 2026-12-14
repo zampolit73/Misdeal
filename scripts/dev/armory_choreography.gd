@@ -156,6 +156,7 @@ func _layout_unit_captions() -> void:
 		super._layout_unit_captions()
 		return
 	var visible_actors: Array[BattleUnit] = []
+	var soles := {}
 	var occupied: Array[Rect2] = []
 	for actor: BattleUnit in units:
 		if not is_instance_valid(actor):
@@ -172,6 +173,7 @@ func _layout_unit_captions() -> void:
 		var ink := sprite.global_transform * rect
 		ink.position += display_point(actor) - actor.position
 		occupied.append(ink)
+		soles[actor] = Vector2(actor.global_position.x + display_point(actor).x - actor.position.x, ink.end.y)
 	visible_actors.sort_custom(func(a: BattleUnit, b: BattleUnit) -> bool: return display_point(a).y < display_point(b).y)
 	for actor in visible_actors:
 		var shift := display_point(actor) - actor.position
@@ -186,8 +188,7 @@ func _layout_unit_captions() -> void:
 		if label.is_visible_in_tree():
 			var shift := display_point(actor) - actor.position
 			var extent := _name_readout_extent(label)
-			var start := actor.global_position + shift + Vector2(-extent.x*0.5,actor.name_label_anchor_y)
-			var chosen := _readout_rect(start,extent,occupied,false)
+			var chosen := _name_by_feet(soles[actor],extent,occupied)
 			label.size = extent
 			label.global_position = chosen.position - shift
 			occupied.append(chosen)
@@ -197,6 +198,29 @@ func _layout_unit_captions() -> void:
 		_jack_occlusion.update(units,units_layer,jack_occlusion_enabled,view)
 	else:
 		_jack_occlusion.clear()
+
+# The oblique view can put boots below the default readout band. In this
+# scene the floor remains clear below them. Search nearby, including the
+# two sides, before considering a lane above the party.
+func _name_by_feet(foot: Vector2, extent: Vector2, occupied: Array[Rect2]) -> Rect2:
+	var area := Rect2(8,145,1264,493)
+	var anchor := (foot + Vector2(-extent.x * 0.5,4.0)).round()
+	var best := Rect2(anchor,extent)
+	var cost := INF
+	for dy in [0, 26, -26, 52, -52, 78, -78, 104, -104, 130]:
+		if dy * dy >= cost:
+			continue
+		for dx in [0, -20, 20, -40, 40, -60, 60, -80, 80, -100, 100, -120, 120, -140, 140]:
+			var distance := float(dx * dx + dy * dy)
+			if distance >= cost:
+				break
+			var candidate := Rect2(anchor + Vector2(dx,dy),extent)
+			if _float_lane_clear(candidate,area,occupied):
+				cost = distance
+				best = candidate
+	if cost == INF:
+		return _readout_rect(anchor,extent,occupied,false)
+	return best
 
 func _layout_projected_floats(occupied: Array[Rect2]) -> void:
 	var area := Rect2(8,145,1264,411)

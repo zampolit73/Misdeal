@@ -12,6 +12,8 @@ var peak := 0.0
 var total_ticks := 0
 var total_events := 0
 var sample_alpha := false
+var coverage_by_role := {}
+var name_distance := {}
 
 func _expects_link(_candidate: String) -> bool:
 	return true
@@ -24,6 +26,8 @@ func _open_trial(candidate: String, formation: int, party: Array) -> Control:
 	ticks = []
 	events = []
 	masks.clear()
+	coverage_by_role.clear()
+	name_distance.clear()
 	samples = 0
 	painted = 0
 	covered = 0
@@ -102,6 +106,21 @@ func _sample_coverage() -> void:
 		painted += pixels.size()
 		covered += hidden
 		peak = maxf(peak, float(hidden)/maxi(1,pixels.size()))
+		var role := u.visual_role
+		var counts: Dictionary = coverage_by_role.get(role,{"pixels":0,"covered":0,"half_hidden":0})
+		counts.pixels += pixels.size()
+		counts.covered += hidden
+		if not pixels.is_empty() and hidden * 2 >= pixels.size():
+			counts.half_hidden += 1
+		coverage_by_role[role] = counts
+		if current == "c" and u.name_label.is_visible_in_tree():
+			# The actor and its caption receive the same draw shift, which
+			# cancels from their distance. Horizontal flip leaves sole Y intact.
+			var ink: Rect2 = active._painted_rect(sprite.texture)
+			ink.position += sprite.get_rect().position
+			var sole := Vector2(u.global_position.x, (sprite.global_transform * ink).end.y)
+			var separation := sole.distance_to(u.name_label.get_global_rect().get_center())
+			name_distance[role] = maxf(name_distance.get(role,0.0),separation)
 	samples += 1
 
 func _measure(candidate: String, formation: int, party: Array, policy: String) -> Dictionary:
@@ -112,6 +131,9 @@ func _measure(candidate: String, formation: int, party: Array, policy: String) -
 		"pixels":painted,"occluded":covered,"fraction":float(covered)/maxi(painted,1),"worst":peak}
 	if sample_alpha:
 		print("STAGE_COVERAGE ", JSON.stringify(observation))
+		print("STAGE_DETAIL ", JSON.stringify({"variant":candidate,"roles":coverage_by_role,"name_distance":name_distance}))
+		if candidate == "c" and not output.is_empty() and formation == 0 and party == PARTIES[4] and policy == "focus":
+			_check(name_distance.has("mage") and name_distance.mage < 65.0, "Mage caption stays by the caster in the recorded crossing")
 	return {"initial":result.start,"ticks":ticks,"events":events,"result":result.row,"observation":observation}
 
 func _run() -> void:
