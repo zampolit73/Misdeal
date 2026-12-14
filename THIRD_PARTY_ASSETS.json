@@ -241,6 +241,24 @@
       }
     },
     {
+      "id": "gart-passing-qa",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "b24dadc8-6641-4a49-a164-a09159b5095f",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Project-only generated V2 and two local in-between redraws using its original stride source. Internal QA, no distribution clearance.",
+      "evidence": "docs/qa/gart_ab/README.md",
+      "files": {
+        "docs/qa/gart_ab/gart_v2.webp.b64": "a18bd53349a3ba8568dba5607600d9965c010eca37cc921699a91c017e5418ed",
+        "docs/qa/gart_ab/gart_v21.webp.b64": "78e4e3651ce7ce722740ab300483e997e48229a7531a193d9c0712477d85c951",
+        "docs/qa/gart_ab/passing.png": "2032a372ddc61788578a5e5cd16a5ba4b3e30ad400401c7525791e5078cac3da"
+      }
+    },
+    {
       "id": "sprite-review-contact-sheet",
       "status": "verified",
       "origin": "original",
