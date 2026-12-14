@@ -49,6 +49,7 @@ func mount() -> bool:
 	skin.shader.code = """
 shader_type spatial;
 render_mode diffuse_burley;
+uniform vec4 complexion : source_color;
 void fragment() {
 	// Rest-space staining follows the digits as the dealer drums on the table.
 	float y = UV.y;
@@ -57,12 +58,13 @@ void fragment() {
 	float joint = exp(-pow(abs(y-0.432)*20.0,2.0))*ridge;
 	float bend = exp(-pow(abs(y-0.601)*35.0,2.0));
 	float tendon = smoothstep(0.19,0.40,y)*(1.0-smoothstep(0.44,0.70,y))*ridge;
-	vec3 base = mix(vec3(0.067,0.029,0.023),vec3(0.121,0.056,0.038),smoothstep(0.11,0.34,y));
-	ALBEDO = base*(0.89+0.25*tendon-0.19*bend)+joint*vec3(0.047,0.009,0.004);
+	vec3 base = complexion.rgb*mix(0.64,1.0,smoothstep(0.11,0.34,y));
+	ALBEDO = base*(0.86+0.29*tendon-0.24*bend)+joint*vec3(0.047,0.009,0.004);
 	ROUGHNESS = 0.78-0.12*joint;
 	SPECULAR = 0.22;
 }
 """
+	skin.set_shader_parameter("complexion", Color("593628"))
 	for mesh: MeshInstance3D in meshes:
 		if String(mesh.name).begins_with("Hand"):
 			mesh.material_override = skin

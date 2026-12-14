@@ -1,5 +1,5 @@
 """Blender 4.3.2: blender -b --factory-startup --python-exit-code 1 -P tools/table_3d/check_live_hands.py
-Check the exported mesh against the live leather plane, excluding independent finger taps.
+Check the exported mesh against the live leather plane, including a separate idle tap cycle.
 """
 from math import pi, sin
 from pathlib import Path
@@ -13,6 +13,8 @@ bones = bpy.data.objects["DealerBody"].pose.bones
 for side in ("L", "R"):
     bones["Elbow" + side].location.y = -0.074
     bones["Wrist" + side].location.y = -0.169
+    bones["Elbow" + side].location.z = -.10 if side == "L" else .025
+    bones["Wrist" + side].location.z = -.14 if side == "L" else .035
 
 
 def clearance(part, graph):
@@ -40,4 +42,23 @@ for chosen in range(2):
                     raise RuntimeError((chosen, frame, side, part, gap))
                 if part == "Hand" and index != chosen and frame == 4 and gap < 0.20:
                     raise RuntimeError("Insufficient lift")
-print(f"LIVE_HAND_PASS 18 poses, minimum gap {lowest:.5f}")
+for side in ("L", "R"):
+    for joint in ("Elbow", "Wrist"):
+        bones[joint + side].rotation_quaternion = Quaternion()
+for frame in range(120):
+    for index, side in enumerate(("L", "R")):
+        for digit in range(4):
+            phase = (frame / 24 + digit * .12 + index * 2.5) % 5
+            t = min(1., abs(phase - 1.42) / .36)
+            lift = 1 - t * t * (3 - 2 * t)
+            bones["Digit" + side + str(digit)].rotation_quaternion = Quaternion((1, 0, 0), -.21 * lift)
+    bpy.context.view_layer.update()
+    graph = bpy.context.evaluated_depsgraph_get()
+    for side in ("L", "R"):
+        for part in ("Hand", "Signets"):
+            gap = clearance(part + side, graph)
+            lowest = min(lowest, gap)
+            if gap < 0:
+                raise RuntimeError(("idle", frame, side, part, gap))
+print(f"LIVE_HAND_PASS 18 gesture samples, 120 idle samples, minimum gap {lowest:.5f}")
+
