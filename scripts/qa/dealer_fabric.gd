@@ -47,7 +47,7 @@ void fragment(){
 	float hem=smoothstep(0.55,0.61,p.y)*(1.0-smoothstep(0.72,0.75,p.y));
 	float stitch=pow(abs(cos(76.0*p.x+sin(46.0*p.y)*2.1)),12.0);
 	ALBEDO=dye.rgb*tone*(0.69+0.64*rib+0.79*pile);
-	vec3 threadwork=texture(brocade,UV*vec2(2.0,1.0)).rgb;
+	vec3 threadwork=texture(brocade,UV*vec2(2.0,1.0),0.38).rgb;
 	ALBEDO=mix(ALBEDO,ALBEDO*0.60+threadwork*0.75,embroidered*0.80);
 	ALBEDO+=vec3(0.069,0.002,0.003)*stitch*hem;
 	// A hand-painted strip of D416 cloth follows the arm's existing UV seams.

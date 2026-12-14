@@ -33,6 +33,13 @@ func _check() -> void:
 		push_error("Missing embedded portrait textures")
 		quit(6)
 		return
+	# A switch in focus must be able to lead the neck during a turn.
+	dealer.aim(-0.04, 0.0, 0.12)
+	dealer.pose(0.0, -1, 0.0)
+	var eye: int = dealer.irises[0]
+	if dealer.rig.get_bone_pose_position(eye).x <= dealer.rig.get_bone_rest(eye).origin.x:
+		quit(7)
+		return
 	var ink := ShaderMaterial.new()
 	var shader := Shader.new()
 	shader.code = "shader_type spatial; uniform sampler2D portrait;"

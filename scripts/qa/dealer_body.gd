@@ -14,6 +14,29 @@ var glance := 0.0
 var digits: Array[int] = []
 var portrait: MeshInstance3D
 
+# Runtime glTF images may arrive without a mip chain. Generate it once per
+# shared source texture so the material on each lock samples the same levels.
+func _filter_maps(meshes: Array[Node]) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var filtered := {}
+	for child: Node in meshes:
+		var part := child as MeshInstance3D
+		for index: int in range(part.mesh.get_surface_count()):
+			var mat := part.mesh.surface_get_material(index) as StandardMaterial3D
+			if mat == null or mat.albedo_texture == null:
+				continue
+			var source := mat.albedo_texture
+			if not filtered.has(source):
+				filtered[source] = source
+				var img := source.get_image()
+				if img != null and not img.is_empty() and not img.has_mipmaps() and not img.is_compressed():
+					if img.generate_mipmaps() == OK:
+						var texture := ImageTexture.create_from_image(img)
+						filtered[source] = texture
+						filtered[texture] = texture
+			mat.albedo_texture = filtered[source]
+
 func mount() -> bool:
 	var doc := GLTFDocument.new()
 	var state := GLTFState.new()
@@ -44,6 +67,7 @@ func mount() -> bool:
 	if lids.has(-1) or irises.has(-1) or brows.has(-1) or beard < 0 or eyes.has(-1) or digits.has(-1) or chest < 0 or elbows.has(-1) or wrists.has(-1):
 		return false
 	var meshes := model.find_children("*", "MeshInstance3D", true, false)
+	_filter_maps(meshes)
 	var skin := ShaderMaterial.new()
 	skin.shader = Shader.new()
 	skin.shader.code = """
@@ -75,7 +99,7 @@ void fragment() {
 	float edge = pow(1.0-clamp(dot(NORMAL,VIEW),0.0,1.0),2.0);
 	float grazing = max(0.0,dot(NORMAL,normalize(vec3(-0.82,0.53,-0.21))));
 	float pad = exp(-pow(abs(along-0.735)*22.0,2.0))*digits_mask;
-	float tone = 0.92+0.18*tendon+0.15*crown+0.18*pad-0.25*bend-0.17*cuticle;
+	float tone = 0.92+0.20*tendon+0.19*crown+0.18*pad-0.31*bend-0.21*cuticle;
 	ALBEDO = base*tone*occlusion*pigment+joint*vec3(0.089,0.035,0.014);
 	ALBEDO *= 1.0-0.50*edge;
 	EMISSION = vec3(0.19,0.089,0.043)*grazing*(0.32+edge)*pigment+ALBEDO*0.049;
@@ -83,7 +107,7 @@ void fragment() {
 	SPECULAR = 0.29;
 }
 """
-	skin.set_shader_parameter("complexion", Color("673e30"))
+	skin.set_shader_parameter("complexion", Color("704635"))
 	var metal := ShaderMaterial.new()
 	metal.shader = Shader.new()
 	metal.shader.code = """
@@ -94,10 +118,10 @@ void fragment(){
 	float hit=pow(max(0.0,dot(r,normalize(vec3(-0.66,0.68,0.34)))),14.0);
 	float rim=pow(max(0.0,dot(r,normalize(vec3(0.87,0.45,0.19)))),20.0);
 	float band=pow(max(0.0,1.0-abs(r.y-0.58)),6.0);
-	ALBEDO=vec3(0.35,0.165,0.058);
+	ALBEDO=vec3(0.41,0.187,0.067);
 	METALLIC=0.66;
 	ROUGHNESS=0.32;
-	EMISSION=vec3(0.93,0.69,0.34)*(hit+0.59*rim+0.30*band);
+	EMISSION=vec3(0.93,0.69,0.34)*(hit+0.61*rim+0.36*band);
 }
 """
 	for mesh: MeshInstance3D in meshes:
@@ -150,24 +174,28 @@ void fragment(){
 	float shade = 1.0-smoothstep(2.01,2.23,y+abs(x)*0.30);
 	float orbit = length(vec2((abs(x)-0.128)*8.0,(y-2.057)*14.0));
 	float ao = (0.19+0.81*rim)*(0.10+0.9*shade)*(0.62+0.38*smoothstep(0.3,1.15,orbit));
+	// At gameplay distance a single pixel covers several whiskers. Blend
+	// their normals towards the larger jaw to avoid sparkling under the key.
+	vec3 mass=normalize(vec3(x*2.70,-0.20,1.0));
+	NORMAL=normalize(mix(NORMAL,mass,0.53*locks));
 	float planes = max(0.0,dot(normalize(vec3(-0.75,0.57,0.39)),NORMAL));
 	float nose = exp(-pow(abs(x)*26.0,2.0)-pow(abs(y-1.983)*11.0,2.0));
 	float cheek = exp(-pow(abs(abs(x)-0.17)*10.0,2.0)-pow(abs(y-1.95)*15.0,2.0));
 	// UV follows the painted skin and individual locks. UV2 is the rest
 	// position used to cast a stable hood shadow across the animated face.
-	vec3 sample_rgb=texture(sculpt,UV).rgb;
+	vec3 sample_rgb=texture(sculpt,UV,0.28+0.41*locks).rgb;
 	float hood=1.0-0.79*smoothstep(2.035,2.164,y+abs(x)*0.13);
 	vec3 skin=sample_rgb*(ao*(0.47+0.55*planes)+0.18*nose);
 	skin*=mix(vec3(1.0),vec3(1.10,0.90,0.83),cheek);
-	float fiber=(0.46+0.50*planes)*(0.69+0.31*rim);
+	float fiber=(0.51+0.42*planes)*(0.50+0.50*rim);
 	vec3 hair=sample_rgb*vec3(0.93,0.99,1.045)*fiber;
 	vec3 relief=mix(pigment.rgb*ao,mix(skin,hair,locks),painted);
 	ALBEDO=mix(relief,pigment.rgb,shine)*max(hood,shine*0.70);
 	float crease_light=max(0.0,dot(NORMAL,normalize(vec3(-0.89,0.19,0.39))));
 	float lantern=crease_light*hood*(0.27+0.73*rim);
 	EMISSION=ALBEDO*(0.11+shine*0.42+locks*0.34)+vec3(0.084,0.035,0.015)*lantern*(1.0-0.71*locks);
-	SPECULAR=0.16+0.14*shine;
-	ROUGHNESS=0.66+0.18*locks-0.31*shine;
+	SPECULAR=0.16+0.14*shine-0.09*locks;
+	ROUGHNESS=0.66+0.24*locks-0.31*shine;
 }
 """
 	for index: int in range(portrait.mesh.get_surface_count()):
