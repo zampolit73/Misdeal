@@ -22,6 +22,15 @@ func _ready() -> void:
 	set_process_unhandled_input(false)
 	if body_study != null:
 		wizard.scale.x *= 1.065
+		# Wrist height in model space. Lowest bind vertex is y=0.298.
+		for i: int in range(2):
+			var rig := body_study.rig
+			var elbow: int = body_study.elbows[i]
+			var wrist: int = body_study.wrists[i]
+			rig.set_bone_pose_position(elbow,rig.get_bone_rest(elbow).origin-Vector3.UP*0.074)
+			rig.set_bone_pose_position(wrist,rig.get_bone_rest(wrist).origin-Vector3.UP*0.169)
+		body_study.rig.force_update_all_bone_transforms()
+		_update_contact()
 		body_study.rig.set_bone_pose_scale(body_study.head, Vector3(0.96,1.035,1.11))
 	_add_bay_light(Vector3(-1.33,3.19,-0.94),Color("ffcd99"),0.69,3.5)
 	_add_bay_light(Vector3(1.75,3.85,-3.54),Color("869edf"),1.85,3.1)
@@ -139,10 +148,44 @@ func _candle(pos: Vector3, height: float, with_light: bool) -> void:
 		return
 	super._candle(pos,height,with_light)
 
+func _book(pos: Vector3, _angle: float) -> void:
+	# Live hands rest on the hide itself. Keep the orbit study's book supports separate.
+	var shader := Shader.new()
+	shader.code = """
+shader_type spatial;
+render_mode unshaded, blend_mix, depth_draw_never, cull_disabled;
+uniform vec3 palm;
+varying vec3 world;
+void vertex(){world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;}
+void fragment(){
+	vec2 v=(world.xz-palm.xy)/vec2(0.56,0.61);
+	ALBEDO=vec3(0.004,0.001,0.002);
+	ALPHA=(1.0-smoothstep(0.04,1.0,dot(v,v)))*0.80*palm.z;
+}
+"""
+	var shadow := ShaderMaterial.new()
+	shadow.shader = shader
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(1.9,1.65)
+	var patch := _mesh(self,plane,Vector3(pos.x,1.103,pos.z),shadow)
+	patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	book_surfaces.append([shadow])
+
+func _update_contact() -> void:
+	if body_study == null:
+		return
+	var rig := body_study.rig
+	for i: int in range(book_surfaces.size()):
+		var wrist := rig.get_bone_global_pose(body_study.wrists[i])
+		var center := rig.to_global(wrist*Vector3(0,-0.105,0.365))
+		var amount := 1.0-smoothstep(1.17,1.39,center.y)
+		for material: ShaderMaterial in book_surfaces[i]:
+			material.set_shader_parameter("palm",Vector3(center.x,center.z,amount))
+
 func _build_props() -> void:
 	# Tall stands at the back of the table frame the silhouette and clear the wrists.
 	for side: float in [-1.0,1.0]:
-		var foot := Vector3(2.86*side,1.085,-2.51)
+		var foot := Vector3(2.80*side,1.085,-2.57)
 		_cylinder(self,0.12,0.28,0.25,foot+Vector3.UP*0.125,bronze,12)
 		_cylinder(self,0.081,0.093,1.65,foot+Vector3.UP*1.065,bronze,12)
 		for h: float in [0.35,1.52,1.72]:
@@ -150,8 +193,8 @@ func _build_props() -> void:
 		for i: int in [-1,0,1]:
 			var end := foot+Vector3(i*0.34,1.88-abs(i)*0.13,0)
 			_beam(self,foot+Vector3.UP*1.52,end,0.088,bronze)
-			_candle(end,0.41 if i == 0 else 0.30,i==0)
-		_add_bay_light(foot+Vector3(-side*0.41,1.92,0.3),Color("ff9955"),1.65,2.8)
+			_candle(end,0.39 if i == 0 else 0.27,false)
+		_add_bay_light(foot+Vector3(-side*0.41,1.92,0.3),Color("ff9955"),0.78,2.8)
 
 	var first := get_child_count()
 	super._build_props()
@@ -223,5 +266,5 @@ func _build_table() -> void:
 	if top != null:
 		var mat := top.material_override as StandardMaterial3D
 		mat.metallic_specular = 0.045
-		mat.albedo_color = Color("c89786")
-		mat.emission_energy_multiplier = 0.13
+		mat.albedo_color = Color("ebad97")
+		mat.emission_energy_multiplier = 0.19

@@ -16,6 +16,8 @@ shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 uniform vec4 dye : source_color;
 uniform float wrap;
+uniform sampler2D damask : source_color, filter_linear_mipmap;
+uniform float sleeve;
 float grain(vec2 cell) {
 	vec3 p = fract(cell.xyx * vec3(0.1031,0.1030,0.0973));
 	p += dot(p, p.yzx+33.33);
@@ -42,11 +44,25 @@ void fragment(){
 	float stitch=pow(abs(cos(76.0*p.x+sin(46.0*p.y)*2.1)),12.0);
 	ALBEDO=dye.rgb*tone*(0.69+0.64*rib+0.79*pile);
 	ALBEDO+=vec3(0.069,0.002,0.003)*stitch*hem;
-	EMISSION=ALBEDO*0.12;
+	// A hand-painted strip of D416 cloth follows the arm's existing UV seams.
+	vec2 weave=vec2(0.5+0.46*cos(6.283185*UV.x),0.5+0.48*cos(9.42*UV.y));
+	vec3 braid=texture(damask,weave).rgb;
+	float edge=smoothstep(0.70,0.77,UV.y);
+	float amount=sleeve*(0.6+0.32*edge);
+	ALBEDO=mix(ALBEDO,ALBEDO*0.55+braid*0.95,amount);
+	EMISSION=ALBEDO*0.13+braid*amount*0.23;
 	ROUGHNESS=clamp(0.93-0.10*nap-0.08*thread,0.74,1.0);
 	SPECULAR=0.19+0.12*pile;
 }
 """
+	var weave := Image.new()
+	if stage.approved_art != null:
+		weave = stage.approved_art.get_region(Rect2i(496,173,57,46))
+	else:
+		weave = Image.create(4,4,false,Image.FORMAT_RGB8)
+		weave.fill(Color("131118"))
+	weave.generate_mipmaps()
+	var cloth_map := ImageTexture.create_from_image(weave)
 	var cache := {}
 	var count := 0
 	for child in rig.get_children():
@@ -58,10 +74,13 @@ void fragment(){
 			if base == null or not TONES.has(base.resource_name):
 				continue
 			var wide := part.name in [&"Mantle", &"Mantlet"]
-			var key := base.resource_name + ("_wide" if wide else "")
+			var arm := String(part.name).begins_with("Sleeve")
+			var key := base.resource_name + ("_arm" if arm else "") + ("_wide" if wide else "")
 			if not cache.has(key):
 				var mat := ShaderMaterial.new()
 				mat.shader = fabric
+				mat.set_shader_parameter("damask",cloth_map)
+				mat.set_shader_parameter("sleeve",1.0 if arm else 0.0)
 				mat.set_shader_parameter("dye", TONES[base.resource_name])
 				mat.set_shader_parameter("wrap", 3.0 if wide else 1.35)
 				cache[key] = mat
