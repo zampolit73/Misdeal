@@ -164,4 +164,5 @@ func _run() -> void:
 				total_events += b.events.size()
 				pairs += 1
 	print("ARMORY_STAGE_RESULT ",JSON.stringify({"checks":checks,"failures":failures,"pairs":pairs,"ticks":total_ticks,"events":total_events,"frames":captures}))
+	await _finish_audio_playback()
 	quit(0 if failures == 0 and pairs>0 else 1)

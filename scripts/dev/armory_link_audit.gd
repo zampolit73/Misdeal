@@ -180,4 +180,14 @@ func _run() -> void:
 	if args.is_empty():
 		_check(pairs == 24 and interrupts > 0 and interrupts < pairs, "both outcomes reached in real battles")
 	print("ARMORY_LINK_RESULT ",JSON.stringify({"pairs":pairs,"interrupts":interrupts,"checks":checks,"failures":failures,"frames":captures}))
+	await _finish_audio_playback()
 	quit(0 if failures == 0 and pairs > 0 else 1)
+
+
+func _finish_audio_playback() -> void:
+	# At fixed FPS the Dummy mixer still runs on wall time. Let it release
+	# queued WAVs after the final return to the hub, outside measured frames.
+	if AudioServer.get_driver_name() == "Dummy":
+		for _step in 16:
+			OS.delay_msec(10)
+			await process_frame
