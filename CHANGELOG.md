@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.21 (2026-12-14)** Updated the Blender dealer source and GLB and added live workflow triggers for model and fabric changes.
+
 **Table 3D V0.20 (2026-12-14)** Added directional focus lighting, camera parallax, stamped pile backs and a five-second native focus recording in the live QA workflow.
 
 **Table 3D V0.19 (2026-12-14)** Added 3D lecterns, elevated side candles and Gothic window tracery to the isolated live table.

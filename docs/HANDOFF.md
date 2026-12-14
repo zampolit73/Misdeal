@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.21 (2026-12-14)** Continue from b77a0a8 on qa/table-3d-prototype. F6 scenes/qa/table_3d_run.tscn. Use native frames 0, 38 and 79 of run 49242967621 to check the face. Finger bones and beard clearance behind the Fate control remain open.
+
 **Table 3D V0.20 (2026-12-14)** Continue on qa/table-3d-prototype at 3f50087. F6 scenes/qa/table_3d_run.tscn. Inspect run 49235512370 before changes. Improve the flat dark backs, cloth and lectern surfaces next. Keep the existing control coordinates and compare both raised cards before promotion.
 
 **Table 3D V0.19 (2026-12-14)** Continue from b850f16 in scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Review the upper right candle behind Memory and improve material contrast before wider rollout. V0.18 gameplay checks remain applicable.

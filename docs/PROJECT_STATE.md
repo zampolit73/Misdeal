@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.21 (2026-12-14)** The QA dealer has a reshaped cowl, lined opening, burnished edging, wider mantle, sculpted hands and revised beard on the original eight-bone rig.
+
 **Table 3D V0.20 (2026-12-14)** Live QA only. Dealer scale and side light, a painted tabletop, gilt pile backs and camera parallax now respond as a scene to offer focus. F4 preserves the original 2D layout.
 
 **Table 3D V0.19 (2026-12-14)** The playable QA hall has braced oak lecterns and raised candles. Navigation books still use the original 2D controls.
