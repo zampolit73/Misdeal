@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.24 (2026-12-14)** Reframed the live dealer, attached signets and nails to finger bones, brought D416 paint into face and sleeve shading, and added exported hand clearance checks.
+
 **Table 3D V0.23 (2026-12-14)** Added gaze, lid and asymmetric eyebrow animation, skin shading and tapered beard geometry to the QA model.
 
 **Table 3D V0.22 (2026-12-14)** Replaced portrait projection on the QA dealer with modeled facial features, tapered locks, hood shading and runtime eye, beard and finger motion.

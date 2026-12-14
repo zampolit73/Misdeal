@@ -8,7 +8,7 @@ The GLB is a QA-only study under .gdignore, loaded from source by the preview
 scene. No release approval or third-party license grant implied. Review
 rights and complete distribution inventory before any runtime promotion.
 
-body.glb SHA-256 2e00cfd6cbfb4e1d9779236049521c4e4eb42d079d5e493757c96eb4a1aefac9
+body.glb SHA-256 415a501ee434f7aa4804158c07f9568a17fd0de95515b252c71d5640c233a733
 
 Run the command in dealer_body.py from the project root for a new candidate.
 Recheck geometry, material appearance and digest before replacing this revision.
@@ -25,3 +25,5 @@ V0.21 updates the original procedural cowl, mantle, visage and hand geometry wit
 V0.22 replaces projected portrait shading on the QA rig with original procedural geometry and materials. No external assets. The UVs encode model coordinates for hood shading.
 
 V0.23 extends the project-authored procedural rig with six facial bones and layered beard strands. No new external inputs.
+
+V0.24 uses 25 bones, ten skinned meshes, 75,536 triangles. Original articulated jewelry and nails. Godot samples D416 table_clean.webp for the beard, moustache and sleeve fabric. No external assets.

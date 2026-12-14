@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.24 (2026-12-14)** Resume at 9f46aaf on qa/table-3d-prototype. Use F6 scenes/qa/table_3d_run.tscn and F4. See docs/qa/TABLE_3D_PROTOTYPE.md for tested poses and media. Before promotion verify export dependencies, Windows frame times, a full playthrough and hand detail at the actual game scale.
+
 **Table 3D V0.23 (2026-12-14)** Continue on qa/table-3d-prototype from b061473. F6 scenes/qa/table_3d_run.tscn. Inspect reel frames 31–34 and 79 in 16755003310. Prioritize facial visibility under the Fate control without covering raised cards.
 
 **Table 3D V0.22 (2026-12-14)** F6 scenes/qa/table_3d_run.tscn on qa/table-3d-prototype. Resume from 9d5cc30. Review reel frames 0, 38, 48 and 79 before adjusting blink, angular beard tips and Fate control clearance. Preserve the F4 layout.
