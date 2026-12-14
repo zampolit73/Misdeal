@@ -348,7 +348,10 @@ void fragment(){
 	float pores=grain(p*vec2(69.0,108.0));
 	float wear=grain(p*vec2(18.0,29.0));
 	float stain=grain(p*3.6);
-	float leather=0.48+0.51*pores+0.24*wear+0.21*stain;
+	float pixel_length=max(fwidth(p.x),fwidth(p.y));
+	float pore_weight=1.0-smoothstep(0.008,0.025,pixel_length);
+	pores=mix(0.5,pores,pore_weight);
+	float leather=0.75+0.18*pores+0.16*wear+0.19*stain;
 	vec3 print_color=texture(artwork,UV).rgb;
 	float red=smoothstep(0.038,0.25,print_color.r-print_color.g);
 	float radius=length(p);
@@ -358,15 +361,16 @@ void fragment(){
 	vec3 halfway=normalize(normalize(vec3(sign(p.x)*2.80,3.39,-2.57)-position_ws)+eye);
 	float gleam=pow(max(0.0,halfway.y),41.0);
 	float pool=exp(-pow(abs(abs(p.x)-2.84)*1.35,2.0)-pow(abs(p.y+1.92)*0.78,2.0));
-	float mineral=smoothstep(0.21,0.93,wear*0.82+pores*0.48);
-	float glint=0.28*gleam+0.19*pool;
-	vec3 iron=vec3(0.13,0.014,0.016)*red;
+	float mineral=0.39+0.27*wear+0.15*pores+0.19*stain;
+	float trail=exp(-pow(abs(abs(p.x)-2.84)*2.9,2.0)-pow(abs(p.y+1.95)*1.8,2.0));
+	float glint=0.057*gleam+0.17*pool+0.115*trail;
+	vec3 iron=vec3(0.086,0.010,0.014)*red;
 	vec3 hot=vec3(1.0,0.49,0.16)*glint*mineral;
-	ALBEDO=(print_color*vec3(0.76,0.49,0.46)+iron*0.44)*leather;
-	ALBEDO+=vec3(0.105,0.012,0.021)*lip*leather;
-	EMISSION=hot+ALBEDO*0.13;
-	ROUGHNESS=0.80-0.23*wear;
-	SPECULAR=0.052+0.085*mineral;
+	ALBEDO=(print_color*vec3(0.68,0.52,0.52)+iron*0.44)*leather;
+	ALBEDO+=vec3(0.044,0.008,0.014)*lip*leather;
+	EMISSION=hot+ALBEDO*0.17+vec3(0.028,0.021,0.024)*(0.6+0.45*stain);
+	ROUGHNESS=0.77-0.095*wear;
+	SPECULAR=0.024+0.021*mineral;
 }
 """
 		leather_finish.set_shader_parameter("artwork",mat.albedo_texture)

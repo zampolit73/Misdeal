@@ -65,21 +65,21 @@ void fragment() {
 	float pigment = 0.93+0.14*pores+0.05*sin(36.0*UV.x+5.0*sin(y*23.0));
 	float fold = min(abs(along-0.52),abs(along-0.78));
 	float aa = clamp(fwidth(along),0.012,0.125);
-	float bend = digits_mask*(1.0-smoothstep(0.021,0.03+aa*0.73,fold));
+	float bend = digits_mask*(1.0-smoothstep(0.009,0.018+aa*0.51,fold));
 	float crown = exp(-pow(abs(along-0.455)*11.0,2.0));
-	float cuticle = digits_mask*(1.0-smoothstep(0.018,0.03+aa,abs(along-0.85)));
+	float cuticle = digits_mask*(1.0-smoothstep(0.008,0.013+aa*0.53,abs(along-0.85)));
 	float tendon = smoothstep(0.19,0.40,y)*(1.0-smoothstep(0.44,0.70,y))*ridge;
 	vec3 base = complexion.rgb*mix(0.64,1.0,smoothstep(0.11,0.34,y));
 	// Dark valleys between the tendons, warm knuckle pads, cool worn tips.
-	float occlusion = 1.0-0.34*(1.0-ridge)*smoothstep(0.27,0.42,y)*digits_mask;
+	float occlusion = 1.0-0.29*(1.0-ridge)*smoothstep(0.27,0.42,y)*digits_mask;
 	float edge = pow(1.0-clamp(dot(NORMAL,VIEW),0.0,1.0),2.0);
 	float grazing = max(0.0,dot(NORMAL,normalize(vec3(-0.82,0.53,-0.21))));
 	float pad = exp(-pow(abs(along-0.735)*22.0,2.0))*digits_mask;
-	float tone = 0.80+0.27*tendon+0.24*crown+0.25*pad-0.44*bend-0.40*cuticle;
+	float tone = 0.92+0.18*tendon+0.15*crown+0.18*pad-0.25*bend-0.17*cuticle;
 	ALBEDO = base*tone*occlusion*pigment+joint*vec3(0.089,0.035,0.014);
 	ALBEDO *= 1.0-0.50*edge;
-	EMISSION = vec3(0.15,0.083,0.04)*grazing*(0.34+edge)*pigment;
-	ROUGHNESS = clamp(0.66-0.16*joint-0.10*crown+0.07*pores,0.43,0.82);
+	EMISSION = vec3(0.19,0.089,0.043)*grazing*(0.32+edge)*pigment+ALBEDO*0.049;
+	ROUGHNESS = clamp(0.62-0.14*joint-0.11*crown+0.09*pores,0.43,0.82);
 	SPECULAR = 0.29;
 }
 """
@@ -110,7 +110,7 @@ void fragment(){
 					mesh.set_surface_override_material(j,metal)
 				elif finish.resource_name.begins_with("Horn"):
 					finish.roughness = 0.48
-					finish.albedo_color = Color("744c40")
+					finish.albedo_color = Color("694639")
 				elif finish.resource_name.begins_with("Garnet"):
 					finish.roughness = 0.21
 		if String(mesh.name).begins_with("Hand"):
@@ -158,7 +158,7 @@ void fragment(){
 	vec2 uv=vec2(0.5+x*1.16,0.158+(1.944-y)*0.746);
 	vec3 brush=texture(paint,clamp(uv,vec2(0.001),vec2(0.999))).rgb;
 	float coverage=(1.0-smoothstep(0.224,0.312,abs(x)))*(1.0-smoothstep(1.95,2.04,y));
-	float hood=1.0-0.83*smoothstep(1.988,2.136,y+abs(x)*0.13);
+	float hood=1.0-0.79*smoothstep(1.994,2.155,y+abs(x)*0.13);
 	float hair=1.0-smoothstep(1.78,1.94,y);
 	vec3 relief=mix(dye,brush*(0.70+0.28*planes)+dye*0.26,coverage*(0.54+hair*0.28));
 	// Keep the modeled hair's silver ridges distinct from its charcoal roots.
@@ -168,7 +168,7 @@ void fragment(){
 	ALBEDO = mix(relief,pigment.rgb,shine)*max(hood,shine*0.54);
 	float crease_light = max(0.0,dot(NORMAL,normalize(vec3(-0.89,0.19,0.39))));
 	float lantern = crease_light*hood*(0.27+0.73*rim);
-	EMISSION = ALBEDO*(0.14+shine*0.30+hair*0.34)+vec3(0.094,0.040,0.016)*lantern*(1.0-0.71*hair);
+	EMISSION = ALBEDO*(0.14+shine*0.36+hair*0.32)+vec3(0.094,0.040,0.016)*lantern*(1.0-0.71*hair);
 	SPECULAR = 0.12+0.04*fiber;
 	ROUGHNESS = 0.77+0.12*fiber;
 }
