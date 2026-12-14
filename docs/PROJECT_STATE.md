@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.20 (2026-12-14)** Live QA only. Dealer scale and side light, a painted tabletop, gilt pile backs and camera parallax now respond as a scene to offer focus. F4 preserves the original 2D layout.
+
 **Table 3D V0.19 (2026-12-14)** The playable QA hall has braced oak lecterns and raised candles. Navigation books still use the original 2D controls.
 
 **Table 3D V0.18 (2026-12-14)** F6 scenes/qa/table_3d_run.tscn starts a fresh isolated Knight run with real offers. F4 on the idle table switches the scenery without changing the deal. The production entry point stays 2D.

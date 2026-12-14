@@ -1,5 +1,7 @@
 # Table 3D — playable QA run and hall study
 
+**Table 3D V0.20 (2026-12-14)** Live stage 3f50087, run 49235512370, artifact 16726719776. The 1280x720 reel_000 through reel_119 sequence uses actual Button focus at fixed 24 fps. This is a motion review, not a performance measurement. Both sizes pass focus, event, gold, restore and battle entry. F4 fallback AE=0 vs V0.19 both sizes after the focus tween settles. Reject ee45fdb because lowering controls caused overlap and duplicate signal errors. Preserve original layout. The 32 ObjectDB exit warning remains. Books and playable cards remain 2D. No player preference study or production switch.
+
 **Table 3D V0.19 (2026-12-14)** Use F6 on scenes/qa/table_3d_run.tscn. The fixed camera aligns the existing 2D Squad and Archive buttons to two oak lecterns with bronze trim. Keep the orbit study separate. Reject 4dec131 because candles intersected the desks. b850f16 moves them behind the desks and adds window tracery. Run 49231602819, artifact 16725113745 passed both resolutions through battle planning. At 960x540 the F4 fallback matches V0.18 exactly. Memory partly occludes a right candle. The 32 ObjectDB exit warning remains.
 
 **Table 3D V0.18 (2026-12-14)** Open scenes/qa/table_3d_run.tscn in Godot 4.7.2 and press F6 for a fresh Knight run. Normal offers are random. Use F4 at an idle table to compare the same hand. The QA profile is separate and starts fresh on launch. The older hall-only scene below retains its own demo controls.

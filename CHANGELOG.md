@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.20 (2026-12-14)** Added directional focus lighting, camera parallax, stamped pile backs and a five-second native focus recording in the live QA workflow.
+
 **Table 3D V0.19 (2026-12-14)** Added 3D lecterns, elevated side candles and Gothic window tracery to the isolated live table.
 
 **Table 3D V0.18 (2026-12-14)** Added an isolated playable 3D hall, dealer reactions, F4 comparison, labeled piles and a two-resolution route check. Normal launches remain unchanged.
