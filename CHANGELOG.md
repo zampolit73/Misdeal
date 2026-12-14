@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel QA · 2026-12-15** — Load the Act II movie after autoload registration in the standalone test. Deck routing passed 434/434 checks across 27 cases.
+
 **Travel 2.3–2.5 · 2026-12-15** — [Production changes](https://github.com/zampolit73/Misdeal/commit/148eeaf390a75ea862c03c972c356d68229e41c0) on 3663587. Seven local textured planks, pinned chain spans and stable facing at the slip apex for the bridge. The purse uses a cast shadow and separate coin and bag trajectories. The repaired Act II grinder accelerates with its gear and releases flour after startup. Existing illustrations, outcome keys, timing, save logic and Well 2.2 retained.
 
 
