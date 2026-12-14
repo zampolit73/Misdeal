@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.26 (2026-12-14)** Resume at f85b400 on qa/table-3d-prototype. F6 scenes/qa/table_3d_run.tscn, idle F4 for D416. Compare leather response to candlelight, sleeve highlights and finger definition at play scale before promotion. Windows GPU timing, full playthrough and shutdown leak investigation still open.
+
 **Table 3D V0.25 (2026-12-14)** Resume on qa/table-3d-prototype at 9fbd2d6. F6 scenes/qa/table_3d_run.tscn, F4 while idle. Compare the D416 sleeve silhouette and eye visibility under the top HUD. Keep the branch isolated pending art review, graphical Windows timing, full export, shutdown leak investigation and playthrough.
 
 **Table 3D V0.24 (2026-12-14)** Resume at 9f46aaf on qa/table-3d-prototype. Use F6 scenes/qa/table_3d_run.tscn and F4. See docs/qa/TABLE_3D_PROTOTYPE.md for tested poses and media. Before promotion verify export dependencies, Windows frame times, a full playthrough and hand detail at the actual game scale.

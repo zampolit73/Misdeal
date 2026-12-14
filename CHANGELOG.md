@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.26 (2026-12-14)** Sculpted gathered sleeves and remodeled knuckles. Sampled the spline at existing rings to retain folds below the V0.25 triangle count.
+
 **Table 3D V0.25 (2026-12-14)** Refined the Blender dealer hands, hand pigment, signets and sleeve trim. Added a standalone Windows PCK smoke test, staggered the live pose and checked 120 idle samples alongside the gesture tests.
 
 **Table 3D V0.24 (2026-12-14)** Reframed the live dealer, attached signets and nails to finger bones, brought D416 paint into face and sleeve shading, and added exported hand clearance checks.
