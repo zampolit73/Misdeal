@@ -404,7 +404,7 @@ func _build_span() -> void:
 			var u := i / 8.0
 			points.append(Vector2(lerpf(b[0], b[2], u), lerpf(b[4], b[5], u)))
 		var gap := Polygon2D.new()
-		gap.color = Color("130e10")
+		gap.color = Color(0.045,0.028,0.032,0.78)
 		gap.polygon = points
 		world.add_child(gap)
 		seams.append(gap)
@@ -496,7 +496,9 @@ func _place_hero(role: String,t: float) -> void:
 	var velocity := _road_foot(minf(DURATION,t+0.06),role)-_road_foot(maxf(0,t-0.06),role)
 	var moving := velocity.length()>0.7
 	var local_pose := well_recovery_preview and role==joining and t<WELL_MAGE_WALK
-	var is_rear := scene_id!="lost_purse" and moving and not (role==joining and scene_id=="whispering_well" and t<(WELL_MAGE_WALK if well_recovery_preview else MAGE_LAND))
+	var slipping := scene_id=="rattling_bridge" and action=="rush_failure" and role==order[0] and t>=ARRIVAL and t<DEPARTURE
+	# A planted foot reverses velocity at the slip apex. Never switch facing there.
+	var is_rear := not slipping and scene_id!="lost_purse" and moving and not (role==joining and scene_id=="whispering_well" and t<(WELL_MAGE_WALK if well_recovery_preview else MAGE_LAND))
 	# The recruited mage faces the actual route when clearing the rim;
 	# the side pose is used only during the initial standing transition.
 	var set: SpriteFrames = rear_frames[role] if is_rear else side_frames[role]
@@ -517,8 +519,11 @@ func _place_hero(role: String,t: float) -> void:
 	actor.scale = Vector2.ONE*factor
 	actor.flip_h = not moving and not is_rear and scene_id=="whispering_well" and role!=joining
 	actor.rotation = 0.0
-	if scene_id=="rattling_bridge" and action=="rush_failure" and role==order[0] and t>HANDOFF-0.16 and t<HANDOFF+0.48:
-		actor.rotation = -sin(PI*smoothstep(HANDOFF-0.16,HANDOFF+0.48,t))*0.05
+	if slipping:
+		var lean := sin(PI*smoothstep(HANDOFF-0.16,HANDOFF+0.48,t))
+		actor.rotation = -lean*0.145
+		# Counter the origin shift so the lean pivots near the boots.
+		actor.position.x += (foot.y-actor.position.y)*sin(actor.rotation)
 	actor.z_index = 30+int(foot.y)
 	actor.modulate = Color(0.88,0.91,1.0) if scene_id=="whispering_well" else (Color(1.0,0.79,0.65) if scene_id=="lost_purse" else Color(0.90,0.91,0.95))
 	actor.visible = present
@@ -655,6 +660,11 @@ func seek(time: float) -> void:
 			var rise := Vector2(28,-38) if coins else Vector2(6,-64)
 			var away := Vector2(480,600) if coins else Vector2(340,620)
 			insert_grip.position = (contact+rise*lift+Vector2(away.x*pull,away.y*pull*pull))*insert_grip.scale
+			# Keep the cropped cuff below frame as the wrist lifts about the knot.
+			var pivot := Vector2(200,130)*insert_grip.scale
+			insert_grip.rotation = 0.0 if coins else 0.21+0.18*lift
+			insert_grip.position += pivot-pivot.rotated(insert_grip.rotation)
+			grip_shadow.rotation = insert_grip.rotation
 			grip_shadow.scale = insert_grip.scale
 			grip_shadow.position = insert_grip.position + Vector2(160,250)*(1.0-reach) + Vector2(-12,12)*lift
 			grip_shadow.modulate = Color(0.06,0.025,0.015,0.47*reach*(1.0-lift))
