@@ -7,6 +7,10 @@ var chest: int
 var head: int
 var beard: int
 var eyes: Array[int] = []
+var lids: Array[int] = []
+var irises: Array[int] = []
+var brows: Array[int] = []
+var glance := 0.0
 var digits: Array[int] = []
 var portrait: MeshInstance3D
 
@@ -29,12 +33,15 @@ func mount() -> bool:
 	if head < 0 or portrait == null:
 		return false
 	for suffix: String in ["L", "R"]:
+		lids.append(rig.find_bone("Lid"+suffix))
+		irises.append(rig.find_bone("Iris"+suffix))
+		brows.append(rig.find_bone("Brow"+suffix))
 		eyes.append(rig.find_bone("Blink"+suffix))
 		for finger: int in range(4):
 			digits.append(rig.find_bone("Digit"+suffix+str(finger)))
 		elbows.append(rig.find_bone("Elbow"+suffix))
 		wrists.append(rig.find_bone("Wrist"+suffix))
-	if beard < 0 or eyes.has(-1) or digits.has(-1) or chest < 0 or elbows.has(-1) or wrists.has(-1):
+	if lids.has(-1) or irises.has(-1) or brows.has(-1) or beard < 0 or eyes.has(-1) or digits.has(-1) or chest < 0 or elbows.has(-1) or wrists.has(-1):
 		return false
 	var meshes := model.find_children("*", "MeshInstance3D", true, false)
 	for mesh: MeshInstance3D in meshes:
@@ -72,7 +79,10 @@ void fragment(){
 	float ao = (0.19+0.81*rim)*(0.10+0.9*shade)*(0.48+0.52*smoothstep(0.3,1.15,orbit));
 	float planes = max(0.0,dot(normalize(vec3(-0.75,0.57,0.39)),NORMAL));
 	float nose = exp(-pow(abs(x)*26.0,2.0)-pow(abs(y-1.983)*11.0,2.0));
-	vec3 dye = pigment.rgb*(ao*(0.24+1.04*planes)+0.38*nose);
+	float cheek = exp(-pow(abs(abs(x)-0.17)*10.0,2.0)-pow(abs(y-1.95)*15.0,2.0));
+	vec3 dye = pigment.rgb*(ao*(0.33+0.93*planes)+0.23*nose);
+	dye *= mix(vec3(1.0),vec3(1.13,0.90,0.82),cheek);
+	dye *= mix(vec3(1.24,1.27,1.29),vec3(1.0),smoothstep(1.68,1.83,y));
 	ALBEDO = mix(dye,pigment.rgb,shine);
 	EMISSION = ALBEDO*(0.085+shine*0.37);
 	SPECULAR = 0.13;
@@ -92,12 +102,22 @@ void fragment(){
 		(rig.find_child(part, true, false) as MeshInstance3D).show()
 
 func aim(yaw: float, pitch: float) -> void:
+	glance = clampf(yaw * 8.0,-1.0,1.0)
 	rig.set_bone_pose_rotation(head, Quaternion(Vector3.UP, yaw) * Quaternion(Vector3.RIGHT, pitch))
 
 func pose(time: float, selected: int, beat: float) -> void:
 	var blink := 1.0 - smoothstep(0.015,0.122,absf(fposmod(time,4.8)-2.0))
-	for eye: int in eyes:
-		rig.set_bone_pose_scale(eye,Vector3(1.0,1.0-0.98*blink,1.0))
+	var glance_down := absf(glance)
+	for i: int in range(2):
+		var side := -1.0 if i == 0 else 1.0
+		var raised := maxf(0.0,side*glance)
+		var squint := 0.005*glance_down + 0.006*beat
+		# Lid and lash move together. The sclera closes toward the lower rim.
+		_offset(lids[i],Vector3(0,-0.044*blink-squint*(1.0-blink),0.007*blink))
+		_offset(eyes[i],Vector3(0,-0.017*blink,0))
+		rig.set_bone_pose_scale(eyes[i],Vector3(1.0,1.0-0.985*blink,1.0))
+		_offset(irises[i],Vector3(0.012*glance,-0.004*glance_down,-0.004*side*glance))
+		_offset(brows[i],Vector3(0,0.034*raised-0.009*glance_down-0.012*beat,0.0))
 	rig.set_bone_pose_rotation(beard,Quaternion(Vector3.RIGHT,0.013*sin(time*1.9)+beat*0.047))
 	for index: int in range(digits.size()):
 		var phase := fposmod(time+float(index%4)*0.12+float(index/4)*2.5,5.0)
@@ -111,11 +131,21 @@ func pose(time: float, selected: int, beat: float) -> void:
 		rig.set_bone_pose_rotation(elbows[i], Quaternion(Vector3.UP, inward*0.14*sweep) * Quaternion(Vector3.RIGHT, -0.19*sweep))
 		rig.set_bone_pose_rotation(wrists[i], Quaternion(Vector3.RIGHT, 0.115*sweep) * Quaternion(Vector3.BACK, inward*0.12*sweep))
 
+func _offset(bone: int, delta: Vector3) -> void:
+	rig.set_bone_pose_position(bone,rig.get_bone_rest(bone).origin+delta)
+
 func check_motion() -> bool:
 	pose(0, -1, 0)
 	rig.force_update_all_bone_transforms()
+	pose(2.0,-1,0.0)
+	if rig.get_bone_pose_position(lids[0]).y >= rig.get_bone_rest(lids[0]).origin.y-0.04:
+		return false
+	pose(0.0,-1,0.0)
 	for yaw: float in [-0.17, 0.17]:
 		aim(yaw, 0.085)
+		pose(0.0,-1,0.0)
+		if (rig.get_bone_pose_position(irises[0]).x-rig.get_bone_rest(irises[0]).origin.x)*signf(yaw)<0.01:
+			return false
 		rig.force_update_all_bone_transforms()
 		var nose := rig.get_bone_global_pose(head) * Vector3(0, 0.39, 0.61)
 		if nose.x * signf(yaw) < 0.09:

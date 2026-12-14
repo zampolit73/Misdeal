@@ -41,6 +41,9 @@ joint('Head',(0,1.58,.21),'Chest')
 joint('Beard',(0,1.76,.72),'Head')
 for s in ['L','R']:
     joint('Blink'+s,(0,2.044,.73),'Head')
+    joint('Iris'+s,(0,2.044,.73),'Blink'+s)
+    joint('Lid'+s,(0,2.044,.73),'Head')
+    joint('Brow'+s,(0,2.044,.73),'Head')
 for side,s in [(-1,'L'),(1,'R')]:
     joint('Shoulder'+s,(side*.69,1.39,0),'Chest')
     joint('Elbow'+s,(side*1.33,.56,.48),'Shoulder'+s)
@@ -232,8 +235,8 @@ dark=material('Pupil',(.003,.001,.001))
 white=material('Sclera',(.375,.30,.227))
 amber=material('Iris',(.146,.061,.021))
 glint=material('Catchlight',(.97,.83,.59))
-ash=material('IronGrey',(.094,.073,.06))
-salt=material('Silver',(.205,.171,.14))
+ash=material('IronGrey',(.121,.096,.08))
+salt=material('Silver',(.274,.24,.201))
 coal=material('Charcoal',(.038,.03,.023))
 hair=[ash,coal,ash,salt,ash]
 P,F,M,W=[],[],[],[]
@@ -296,7 +299,10 @@ for i in range(len(profile)-1):
         rows.append(row)
 loft(rows[::-1],flesh)
 for side in (-1,1):
-    blink='BlinkL' if side<0 else 'BlinkR'
+    suffix='L' if side<0 else 'R'
+    blink='Blink'+suffix
+    iris='Iris'+suffix
+    lid='Lid'+suffix
     # Almond-shaped palpebral opening slopes up toward the temple.
     def eye(t):
         return side*(.052+.166*t),2.032+.025*t,.754-.069*t+.017*sin(pi*t)
@@ -312,20 +318,20 @@ for side in (-1,1):
             t=i/12
             x,y,z=eye(t)
             line.append((x,y+(.031 if upper else -.024)*sin(pi*t),z,.003+(.012 if upper else .009)*sin(pi*t),.015))
-        sweep(line,flesh)
+        sweep(line,flesh,7,lid if upper else 'Head')
         if upper:
-            sweep([(x,y-r*.84,z+.009,r*.36,.005) for x,y,z,r,d in line],crease)
+            sweep([(x,y-r*.84,z+.009,r*.36,.005) for x,y,z,r,d in line],crease,7,lid)
     x,y,z=eye(.46)
-    oval(x,y,z+.014,.025,.021,.009,dark,blink)
-    oval(x,y,z+.017,.020,.019,.009,amber,blink)
-    oval(x,y,z+.022,.012,.018,.007,dark,blink)
-    oval(x-.007,y+.009,z+.030,.006,.006,.004,glint,blink)
+    oval(x,y,z+.014,.025,.021,.009,dark,iris)
+    oval(x,y,z+.017,.020,.019,.009,amber,iris)
+    oval(x,y,z+.022,.012,.018,.007,dark,iris)
+    oval(x-.007,y+.009,z+.030,.006,.006,.004,glint,iris)
     for j in range(4):
         sweep([(side*(.038+.008*j),2.087+j*.01,.791,.002,.002),
           (side*.088,2.091+j*.013,.796,.018,.022),
           (side*.164,2.117+j*.011,.763,.019,.022),
           (side*.222,2.129+j*.008,.711,.014,.014),
-          (side*(.279+j*.007),2.119+j*.01,.624,.001,.001)], [coal,ash,ash,salt][j])
+          (side*(.279+j*.007),2.119+j*.01,.624,.001,.001)], [coal,ash,ash,salt][j],7,'Brow'+suffix)
     oval(side*.054,1.91,.876,.024,.009,.011,crease)
     for j in range(3):
         sweep([(side*.06,2.005-j*.01,.742,.001,.002),
@@ -334,32 +340,37 @@ for side in (-1,1):
 # Jaw and beard base and tapered locks.
 for i in range(17):
     t=i/16
-    x=.294*(1-.90*t**1.55)
-    z=.573+.22*t
-    row=[(x*sin(a*tau/48),1.748-.754*t,z+(.221-.164*t)*cos(a*tau/48)) for a in range(48)]
+    x=.242*(1-.95*t**1.28)
+    z=.562+.206*t
+    row=[(x*sin(a*tau/48),1.751-.757*t,z+(.24-.195*t)*cos(a*tau/48)) for a in range(48)]
     if i==0: beard=[]
     beard.append(row)
 loft(beard[::-1],coal,'Beard')
-for i in range(-20,21):
-    u=i/20
-    start=1.766+.223*abs(u)**2+.018*cos(i*4)
-    end=1.012+.358*abs(u)**1.4+.061*sin(7*i)
+# Curved cheek locks sweep together toward the chin. Their roots enter
+# the skin and every wisp thins independently before its tip.
+for i in range(-31,32):
+    u=i/31
+    start=1.805+.224*abs(u)**2+.012*cos(i*4)
+    end=1.006+.331*abs(u)**1.55+.052*sin(7*i)
     path=[]
-    for j in range(11):
-        t=j/10
-        x=.283*u*(1-.48*t*t)+.019*sin(t*9+u*5)*t+.009*sin(12*t+i)
-        z=.792-.192*abs(u)**2+.08*t+.023*cos(7*t+i)-.109*max(0,1-t*5)**2
-        r=.034*(1-t**3)*(.64+.36*sin(pi*t))*min(1,.12+8*t)+.001
-        path.append((x,start+(end-start)*t,z,r,.034*(1-t*t)))
-    sweep(path,hair[(i*i+7*i+1)%5],8,'Beard')
-    sweep([(x+.008,y,z+d*.88,r*.20,d*.21) for x,y,z,r,d in path],ash if i%3 else salt,5,'Beard')
+    for j in range(20):
+        t=j/19
+        curl=.022*sin(t*9+u*4)+.009*sin(14*t+i*.67)
+        x=.289*u*(1-.56*t**1.7)+curl*t-.024*sin(pi*t)*u
+        z=.836-.165*abs(u)**2+.047*t+.012*cos(7*t+i)-.105*max(0,1-t*6)**2
+        r=.025*(1-t**2.1)*min(1,.10+7*t)+.00035
+        path.append((x,start+(end-start)*t,z,r,r*.88))
+    sweep(path,[ash,coal,ash,ash,coal][i%5],6,'Beard')
+    for k in (-1,1):
+        strand=[(x+k*r*.41,y,z+d*.91,r*.084,d*.098) for x,y,z,r,d in path]
+        sweep(strand,salt if (i+k)%4==0 else ash,4,'Beard')
 for side in [-1,1]:
-    for j in range(6):
+    for j in range(8):
         sweep([(side*.004,1.889-.005*j,.848,.004,.005),
           (side*.066,1.868-.007*j,.828,.018,.019),
           (side*.132,1.859-.009*j,.808,.017,.02),
-          (side*.19,1.81-.014*j,.773,.016,.017),
-          (side*(.199+.009*j),1.725-.018*j,.788,.001,.001)],hair[j%5])
+          (side*.19,1.81-.010*j,.773,.016,.017),
+          (side*(.185+.009*j),1.742-.013*j,.788,.001,.001)],hair[j%5])
 for dy,r,mat in [(.017,.018,lips),(-.012,.017,lips),(0,.005,crease)]:
     sweep([(i*.012,1.787+dy-.024*(i/10)**2,.801-.042*(i/10)**2+(.014 if dy==0 else 0),r*(1-(i/11)**2),r) for i in range(-10,11)],mat)
 mesh=bpy.data.meshes.new('Visage')
@@ -378,7 +389,14 @@ for loop in mesh.loops:
     uv.data[loop.index].uv=(.5+v.x,v.z/3)
 for f,m in zip(mesh.polygons,M):
     f.material_index=materials.index(m)
-bind(obj,lambda v:{W[v.index]:1})
+def face_weight(v):
+    joint=W[v.index]
+    if joint.startswith('Lid') or joint.startswith('Brow'):
+        t=max(0,min(1,(abs(v.co.x)-.052)/.166))
+        w=sin(t*pi) if joint.startswith('Lid') else 1-.65*t
+        return {joint:w,'Head':1-w}
+    return {joint:1}
+bind(obj,face_weight)
 n=96
 
 hood=material('Midnight',(.011,.009,.017))
