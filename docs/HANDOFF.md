@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**[Armory combat 1.1](qa/ARMORY_COMBAT_1_1.md) · QA only · 2026-12-15** — F6 → search `combat11` → «Все герои — trio» → «Центр». Use T before B, F8 for C, then T again. Compare the first interrupt and the crossing at 4.35 s. Keep the FPS-dependent outcomes documented in 1.0 separate from presentation. Do not promote without review.
+
 **[Armory combat 1.0](qa/ARMORY_COMBAT_1.md) · QA only · 2026-12-15** — F6 → search `combat10` → Knight, Ranger, Mage → Center → T before combat in both routes. Switch with F8 or return with F10. Repeat on the lower line with ordinary assault. Review the readability of the first swing before considering F5. Main priorities below remain separate.
 
 **Travel 2.3–2.5 · 2026-12-15** — [Production changes](https://github.com/zampolit73/Misdeal/commit/148eeaf390a75ea862c03c972c356d68229e41c0) on 3663587. Seven local textured planks, pinned chain spans and stable facing at the slip apex for the bridge. The purse uses a cast shadow and separate coin and bag trajectories. The repaired Act II grinder accelerates with its gear and releases flour after startup. Existing illustrations, outcome keys, timing, save logic and Well 2.2 retained.

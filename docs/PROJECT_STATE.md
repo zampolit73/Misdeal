@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**[Armory combat 1.1](qa/ARMORY_COMBAT_1_1.md) · QA only · 2026-12-15** — The F6 Armory pair shares the interrupt and combat rules. Combat 1.1 adds depth and new timing for existing attack poses. 24 matched pairs, 11,286 corresponding steps and 2,164 matching events. No change to the campaign route.
+
 **[Armory combat 1.0](qa/ARMORY_COMBAT_1.md) · QA only · 2026-12-15** — Two isolated F6 routes compare the existing swing with a one-time Armorer interrupt. The 48 simulated fights yielded 15 interruptions in 24 B scenarios and matched controls in the other nine. The original four forge replays match. No live changes or balance approval.
 
 **Travel 2.3–2.5 · 2026-12-15** — [Production changes](https://github.com/zampolit73/Misdeal/commit/148eeaf390a75ea862c03c972c356d68229e41c0) on 3663587. Seven local textured planks, pinned chain spans and stable facing at the slip apex for the bridge. The purse uses a cast shadow and separate coin and bag trajectories. The repaired Act II grinder accelerates with its gear and releases flour after startup. Existing illustrations, outcome keys, timing, save logic and Well 2.2 retained.
