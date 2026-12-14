@@ -1,6 +1,6 @@
 extends SceneTree
 ## Checks the actual F6 card -> committed resolver -> film -> next offer path.
-const PLAYER := preload("res://scripts/dev/act2_travel_batch2_player.gd")
+
 const STORY := preload("res://resources/travel/act2/batch2_storyboard.json")
 const DECK := "res://scenes/dev/act2_southern_road_deck.tscn"
 var checks := 0
@@ -35,6 +35,7 @@ func _snapshot(host: Control) -> Dictionary:
 	}
 
 func _run() -> void:
+	var player_script: GDScript = load("res://scripts/dev/act2_travel_batch2_player.gd")
 	var host: Control = (load(DECK) as PackedScene).instantiate()
 	root.add_child(host)
 	var cases := 0
@@ -58,7 +59,7 @@ func _run() -> void:
 				if not _check(host.choose_event(branch.id) and host.phase == "travel","resolved event starts travel: "+profile.id+"/"+branch.id):
 					continue
 				var movie: Control = host.screen.get_child(0)
-				if not _check(movie.get_script() == PLAYER,"uses layered candidate, not old card art"):
+				if not _check(movie.get_script() == player_script,"uses layered candidate, not old card art"):
 					continue
 				_check(movie.stage.available and movie.stage.event_id == profile.id and movie.stage.action == branch.id and movie.stage.roles == host.state.party_roles,"exact profile, resolved outcome and roster")
 				_check(host.state.get_event_outcome(profile.id) == branch.id and host.route.history.size()==before.history.size()+1 and host.route.active.is_empty(),"one committed result")
@@ -70,12 +71,12 @@ func _run() -> void:
 				var after := _snapshot(host)
 				_check(not host.choose_event(branch.id),"cannot replay choice during film")
 				_check(movie.caption==host.last_message and movie.text.text.contains(profile.title),"real result caption / opening title")
-				movie._process(PLAYER.FILM.IN_END)
+				movie._process(player_script.FILM.IN_END)
 				_check(movie.text.text==host.last_message and _snapshot(host)==after,"film reveals actual summary without mutating state")
 				var emitted := [0]
 				movie.finished.connect(func(): emitted[0]+=1)
 				if count == 2:
-					movie._process(PLAYER.FILM.FILM_END)
+					movie._process(player_script.FILM.FILM_END)
 				else:
 					movie.find_child("Continue",true,false).pressed.emit()
 				movie._finish()
@@ -93,7 +94,7 @@ func _run() -> void:
 	host.state.gold=0
 	gated = _snapshot(host)
 	_check(not host.choose_event("restore") and host.phase=="card" and _snapshot(host)==gated,"unaffordable repair cannot resolve or open travel")
-	var rejected := PLAYER.new()
+	var rejected: Control = player_script.new()
 	_check(not rejected.prepare("act2_silent_millstone",["knight"],"invalid","") and rejected.stage==null,"unsupported film safely refuses")
 	rejected.free()
 	# Commit a genuine event first, then exercise routing without a supported film.
