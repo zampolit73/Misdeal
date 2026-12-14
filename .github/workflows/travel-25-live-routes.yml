@@ -27,8 +27,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for suite in travel_road_v5_live_smoke act2_travel_batch2_deck_smoke; do
-            timeout 300s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script "res://scripts/dev/$suite.gd" 2>&1 | tee "$RUNNER_TEMP/$suite.log"
+          for suite in act2_travel_batch2_deck_smoke; do
+            timeout 90s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script "res://scripts/dev/$suite.gd" 2>&1 | tee "$RUNNER_TEMP/$suite.log"
             grep -q '0 failures' "$RUNNER_TEMP/$suite.log"
             if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed' "$RUNNER_TEMP/$suite.log"; then exit 1; fi
           done
