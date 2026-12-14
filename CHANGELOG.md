@@ -1,4 +1,6 @@
 # Misdeal — changelog
+**Travel Experiment 01 validation correction (2026-12-14):** Godot 4.7.2 project import passed on the first native workflow. First capture attempt caught one GDScript inference error in the contact-sheet loop (Variant from an untyped constant array); changed it to an explicit float conversion. The 16-frame native A/B capture is being rerun; no production code or art changed.
+
 **Travel Experiment 01** — Added an isolated F6 A/B preview of the Whispering Well rescue. B tests a held camera push and restrained low-ground mist while reusing all approved scene art, actors and timing. No production integration; user review pending.
 
 **Typography 2.4** — Printed offer descriptions now check full font height when choosing their adaptive size. Card geometry, copy and art unchanged; regression coverage for four real trial card resources added. CI verification pending.

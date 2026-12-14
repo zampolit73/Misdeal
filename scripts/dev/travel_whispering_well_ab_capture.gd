@@ -61,7 +61,7 @@ func run() -> void:
 func _build_contact_sheet() -> void:
 	var sheet := Image.create(1280, CONTACT_TIMES.size() * 360, false, Image.FORMAT_RGBA8)
 	for row in CONTACT_TIMES.size():
-		var time := CONTACT_TIMES[row]
+		var time: float = float(CONTACT_TIMES[row])
 		for column in 2:
 			var variant := "A" if column == 0 else "B"
 			var name := "%s_%03d.png" % [variant, roundi(time * 100.0)]
