@@ -1,0 +1,418 @@
+{
+  "source_sha256": "fe3791064887c0b5e85c39ee29666e934b5a612bc63458119be7dac47d0b7d7a",
+  "source_size": [
+    1374,
+    1145
+  ],
+  "atlas_rgba_sha256": "f72b17848fd6acac557a91a2fa9777f4eb57aae65a6a07f897fe7ad9ff000046",
+  "atlas_webp_sha256": "8eb425b034fa6a0b583ff367925886b9a051c2e2cea32a11c8ceadaa4f6b9073",
+  "b64_sha256": "7f8ae204f9e05b59ab3100e5bdaee68e76907abf356b1b62bda1d2e117a74e99",
+  "common_scale": 0.32589285714285715,
+  "occupied": 25,
+  "distinct": 25,
+  "unused": 5,
+  "baseline": 93,
+  "records": [
+    {
+      "state": "idle",
+      "cel": 0,
+      "source_bounds": [
+        42,
+        8,
+        192,
+        234
+      ],
+      "bbox": [
+        24,
+        21,
+        71,
+        93
+      ]
+    },
+    {
+      "state": "idle",
+      "cel": 1,
+      "source_bounds": [
+        272,
+        4,
+        419,
+        234
+      ],
+      "bbox": [
+        25,
+        20,
+        71,
+        93
+      ]
+    },
+    {
+      "state": "idle",
+      "cel": 2,
+      "source_bounds": [
+        504,
+        4,
+        647,
+        234
+      ],
+      "bbox": [
+        25,
+        20,
+        70,
+        93
+      ]
+    },
+    {
+      "state": "idle",
+      "cel": 3,
+      "source_bounds": [
+        728,
+        11,
+        877,
+        234
+      ],
+      "bbox": [
+        24,
+        22,
+        71,
+        93
+      ]
+    },
+    {
+      "state": "walk",
+      "cel": 0,
+      "source_bounds": [
+        36,
+        244,
+        192,
+        470
+      ],
+      "bbox": [
+        23,
+        21,
+        72,
+        93
+      ]
+    },
+    {
+      "state": "walk",
+      "cel": 1,
+      "source_bounds": [
+        275,
+        243,
+        422,
+        470
+      ],
+      "bbox": [
+        25,
+        21,
+        71,
+        93
+      ]
+    },
+    {
+      "state": "walk",
+      "cel": 2,
+      "source_bounds": [
+        505,
+        243,
+        649,
+        470
+      ],
+      "bbox": [
+        25,
+        20,
+        70,
+        93
+      ]
+    },
+    {
+      "state": "walk",
+      "cel": 3,
+      "source_bounds": [
+        735,
+        244,
+        878,
+        470
+      ],
+      "bbox": [
+        25,
+        21,
+        70,
+        93
+      ]
+    },
+    {
+      "state": "walk",
+      "cel": 4,
+      "source_bounds": [
+        973,
+        242,
+        1110,
+        470
+      ],
+      "bbox": [
+        26,
+        20,
+        69,
+        93
+      ]
+    },
+    {
+      "state": "walk",
+      "cel": 5,
+      "source_bounds": [
+        1201,
+        243,
+        1335,
+        470
+      ],
+      "bbox": [
+        27,
+        21,
+        69,
+        93
+      ]
+    },
+    {
+      "state": "attack",
+      "cel": 0,
+      "source_bounds": [
+        45,
+        481,
+        192,
+        707
+      ],
+      "bbox": [
+        25,
+        21,
+        71,
+        93
+      ]
+    },
+    {
+      "state": "attack",
+      "cel": 1,
+      "source_bounds": [
+        268,
+        483,
+        442,
+        707
+      ],
+      "bbox": [
+        20,
+        22,
+        75,
+        93
+      ]
+    },
+    {
+      "state": "attack",
+      "cel": 2,
+      "source_bounds": [
+        492,
+        474,
+        665,
+        707
+      ],
+      "bbox": [
+        21,
+        18,
+        75,
+        93
+      ]
+    },
+    {
+      "state": "attack",
+      "cel": 3,
+      "source_bounds": [
+        695,
+        496,
+        909,
+        707
+      ],
+      "bbox": [
+        14,
+        26,
+        82,
+        93
+      ]
+    },
+    {
+      "state": "attack",
+      "cel": 4,
+      "source_bounds": [
+        943,
+        496,
+        1138,
+        707
+      ],
+      "bbox": [
+        17,
+        26,
+        79,
+        93
+      ]
+    },
+    {
+      "state": "attack",
+      "cel": 5,
+      "source_bounds": [
+        1184,
+        488,
+        1341,
+        707
+      ],
+      "bbox": [
+        23,
+        23,
+        73,
+        93
+      ]
+    },
+    {
+      "state": "hit",
+      "cel": 0,
+      "source_bounds": [
+        24,
+        717,
+        206,
+        933
+      ],
+      "bbox": [
+        19,
+        24,
+        77,
+        93
+      ]
+    },
+    {
+      "state": "hit",
+      "cel": 1,
+      "source_bounds": [
+        265,
+        737,
+        424,
+        933
+      ],
+      "bbox": [
+        23,
+        31,
+        73,
+        93
+      ]
+    },
+    {
+      "state": "hit",
+      "cel": 2,
+      "source_bounds": [
+        493,
+        739,
+        649,
+        933
+      ],
+      "bbox": [
+        23,
+        31,
+        73,
+        93
+      ]
+    },
+    {
+      "state": "death",
+      "cel": 0,
+      "source_bounds": [
+        42,
+        944,
+        193,
+        1140
+      ],
+      "bbox": [
+        24,
+        31,
+        71,
+        93
+      ]
+    },
+    {
+      "state": "death",
+      "cel": 1,
+      "source_bounds": [
+        261,
+        964,
+        425,
+        1139
+      ],
+      "bbox": [
+        22,
+        38,
+        74,
+        93
+      ]
+    },
+    {
+      "state": "death",
+      "cel": 2,
+      "source_bounds": [
+        478,
+        998,
+        660,
+        1141
+      ],
+      "bbox": [
+        19,
+        48,
+        77,
+        93
+      ]
+    },
+    {
+      "state": "death",
+      "cel": 3,
+      "source_bounds": [
+        702,
+        1008,
+        907,
+        1140
+      ],
+      "bbox": [
+        15,
+        52,
+        80,
+        93
+      ]
+    },
+    {
+      "state": "death",
+      "cel": 4,
+      "source_bounds": [
+        918,
+        1058,
+        1143,
+        1137
+      ],
+      "bbox": [
+        12,
+        69,
+        83,
+        93
+      ]
+    },
+    {
+      "state": "death",
+      "cel": 5,
+      "source_bounds": [
+        1149,
+        1060,
+        1372,
+        1136
+      ],
+      "bbox": [
+        12,
+        70,
+        83,
+        93
+      ]
+    }
+  ],
+  "limitations": "Source had fake checkerboard; threshold-based alpha reconstruction. Visual gait and contact not validated in Godot."
+}

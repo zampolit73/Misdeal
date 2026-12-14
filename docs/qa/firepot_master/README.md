@@ -1,0 +1,7 @@
+# Recovered Firepot V3 master · internal art archive
+
+This is the 1374×1145 project sheet created 12 Dec 2026, OpenAI ImageGen generation 55cd0831-ef22-4045-ae3c-3fc999fe89d0. See [original generation record and prompt summary](../ENEMY_ART_MOTION_NEXT.md) and [project concept](https://github.com/zampolit73/Misdeal/tree/11bf53fae90a663f527351b287021107518480d7/assets/source_archive/enemy_visual_upgrade). This sheet has a baked checkerboard and is not a runtime texture.
+
+Recovered 15 Dec from the original project delivery firepot_v3_candidate.zip (7 members, ZIP CRC passed, SHA256 eb6ebda2e291acc3e94562d603ca0097b01ac1a20127c5dffeca7a28665a910a). Exact original source and audit included. Source SHA256 fe3791064887c0b5e85c39ee29666e934b5a612bc63458119be7dac47d0b7d7a. Original atlas inside that archive equals [base.webp in the V3.3 development history](https://github.com/zampolit73/Misdeal/tree/2459c19a02fdf13023bc71a81d20d4bed7197c9b/docs/qa/firepot31) byte for byte. See [pinned extraction](https://github.com/zampolit73/Misdeal/blob/e4cd4857e6b90486ba494e74f2bbb7587ec729c8/tools/art/pack_firepot_v3_atlas.py), then pack32.py and pack33.py in that history. The V3.1 full redraw is excluded. [Native comparison inputs](https://github.com/zampolit73/Misdeal/tree/1539d740dd60f87bdd3b171feae28a8e51e9a247/docs/qa/firepot_ab).
+
+Preserve this archive branch separately. Do not add raw sources to a build. Project lineage and byte checks are independent of distribution clearance.

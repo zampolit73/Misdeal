@@ -241,6 +241,22 @@
       }
     },
     {
+      "id": "firepot-original-v3-project-master",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "55cd0831-ef22-4045-ae3c-3fc999fe89d0",
+      "obtained_on": "2026-12-12",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Unmodified original project master. Same hash as historical record f2ab8860, internal reference only. Excluded from runtime. Commercial review separate.",
+      "evidence": "docs/qa/firepot_master/README.md",
+      "files": {
+        "docs/qa/firepot_master/firepot_v3_generated.png": "fe3791064887c0b5e85c39ee29666e934b5a612bc63458119be7dac47d0b7d7a"
+      }
+    },
+    {
       "id": "sprite-review-contact-sheet",
       "status": "verified",
       "origin": "original",
