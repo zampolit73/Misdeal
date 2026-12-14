@@ -166,10 +166,55 @@ func _process(delta: float) -> void:
 		dealer_keys[i].light_energy = 1.72+0.105*sin(phase)+0.059*sin(phase*2.43)
 		dealer_keys[i].position.y = 2.14+0.027*sin(phase*1.41)
 
+var taper_shader: Shader
+var cups: StandardMaterial3D
+
 func _candle(pos: Vector3, height: float, with_light: bool) -> void:
 	if is_equal_approx(pos.y,1.09) and absf(pos.x)>3.0:
 		return
+	var first := get_child_count()
 	super._candle(pos,height,with_light)
+	if taper_shader == null:
+		cups = _mat(Color("39211a"),0.78,0.30)
+		taper_shader = Shader.new()
+		taper_shader.code = """
+shader_type spatial;
+uniform float length_y;
+varying float level;
+varying float ridge;
+void vertex(){
+	bool drip=length(MODEL_MATRIX[0].xyz)<0.5;
+	level=drip ? 0.65+VERTEX.y*0.47 : 0.5+VERTEX.y/length_y;
+	float theta=atan(VERTEX.z,VERTEX.x+0.00001);
+	ridge=sin(7.0*theta+0.7*level)+0.42*cos(12.0*theta-level);
+	if(!drip){
+		VERTEX.xz*=0.93+0.038*ridge;
+		VERTEX.y+=level*0.009*ridge;
+	}
+}
+void fragment(){
+	float fill=smoothstep(0.16,1.03,level);
+	float lip=smoothstep(0.86,1.0,level);
+	float edge=1.0-abs(dot(NORMAL,VIEW));
+	vec3 color=mix(vec3(0.105,0.019,0.011),vec3(0.36,0.081,0.028),fill);
+	ALBEDO=color*(0.82+0.18*ridge);
+	EMISSION=vec3(0.34,0.105,0.021)*fill*fill*(0.49+0.35*edge)+vec3(0.53,0.31,0.095)*lip;
+	ROUGHNESS=0.58;
+	SPECULAR=0.10;
+}
+"""
+	var melt := ShaderMaterial.new()
+	melt.shader=taper_shader
+	melt.set_shader_parameter("length_y",height)
+	for index: int in range(first,get_child_count()):
+		var obj := get_child(index) as MeshInstance3D
+		if obj == null:
+			continue
+		if obj.material_override == wax:
+			obj.material_override=melt
+		elif obj.material_override == gold:
+			obj.material_override=cups
+	_ring(self,0.186,0.019,pos+Vector3.UP*0.086,bronze)
 	if wick_shader != null and flames.size() == 1:
 		wick_shader.code = """
 shader_type spatial;
@@ -177,7 +222,7 @@ render_mode unshaded, cull_disabled;
 varying float height;
 void vertex(){
 	height=VERTEX.y+0.5;
-	VERTEX.xz*=1.19-height*0.99;
+	VERTEX.xz*=1.04-height*0.97;
 	VERTEX.x+=0.098*height*height;
 }
 void fragment(){
@@ -363,12 +408,12 @@ void fragment(){
 	float pool=exp(-pow(abs(abs(p.x)-2.84)*1.35,2.0)-pow(abs(p.y+1.92)*0.78,2.0));
 	float mineral=0.39+0.27*wear+0.15*pores+0.19*stain;
 	float trail=exp(-pow(abs(abs(p.x)-2.84)*2.9,2.0)-pow(abs(p.y+1.95)*1.8,2.0));
-	float glint=0.057*gleam+0.17*pool+0.115*trail;
+	float glint=0.047*gleam+0.196*pool+0.138*trail;
 	vec3 iron=vec3(0.086,0.010,0.014)*red;
 	vec3 hot=vec3(1.0,0.49,0.16)*glint*mineral;
 	ALBEDO=(print_color*vec3(0.68,0.52,0.52)+iron*0.44)*leather;
 	ALBEDO+=vec3(0.044,0.008,0.014)*lip*leather;
-	EMISSION=hot+ALBEDO*0.17+vec3(0.028,0.021,0.024)*(0.6+0.45*stain);
+	EMISSION=hot+ALBEDO*0.17+vec3(0.037,0.026,0.031)*(0.6+0.46*stain);
 	ROUGHNESS=0.77-0.095*wear;
 	SPECULAR=0.024+0.021*mineral;
 }

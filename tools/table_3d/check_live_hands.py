@@ -6,6 +6,7 @@ from pathlib import Path
 
 import bpy
 from mathutils import Quaternion
+from mathutils.bvhtree import BVHTree
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=str(Path(__file__).with_name("body.glb")), bone_heuristic="BLENDER")
@@ -53,6 +54,26 @@ def clearance(part, graph):
     return min(1.02 + 1.32 * (obj.matrix_world @ v.co).z - 1.086 for v in obj.data.vertices)
 
 
+# Check all vertices of the nail plates against the moving skin. The plate
+# edges are deliberately seated just beneath the surface.
+def check_nails(side, graph):
+    skin = bpy.data.objects["Hand" + side].evaluated_get(graph)
+    bands = bpy.data.objects["Signets" + side].evaluated_get(graph)
+    mesh = bands.data
+    horn = next(i for i,m in enumerate(mesh.materials) if m.name.startswith("Horn"))
+    verts = {v for p in mesh.polygons if p.material_index == horn for v in p.vertices}
+    if len(verts) != 405:
+        raise RuntimeError(("Plate vertex count", side, len(verts)))
+    tree = BVHTree.FromObject(skin, graph)
+    transform = skin.matrix_world.inverted() @ bands.matrix_world
+    distances = []
+    for index in verts:
+        pt = transform @ mesh.vertices[index].co
+        nearest, normal, _, _ = tree.find_nearest(pt)
+        distances.append((pt-nearest).dot(normal))
+    if min(distances) < -.004 or max(distances) > .009:
+        raise RuntimeError(("Plate separation",side,min(distances),max(distances)))
+
 lowest = 100.0
 for chosen in range(2):
     for frame in range(9):
@@ -66,6 +87,7 @@ for chosen in range(2):
         bpy.context.view_layer.update()
         graph = bpy.context.evaluated_depsgraph_get()
         for index, side in enumerate(("L", "R")):
+            check_nails(side, graph)
             for part in ("Hand", "Signets", "Sleeve"):
                 gap = clearance(part + side, graph)
                 lowest = min(lowest, gap)
@@ -86,6 +108,7 @@ for frame in range(120):
     bpy.context.view_layer.update()
     graph = bpy.context.evaluated_depsgraph_get()
     for side in ("L", "R"):
+        check_nails(side, graph)
         for part in ("Hand", "Signets"):
             gap = clearance(part + side, graph)
             lowest = min(lowest, gap)

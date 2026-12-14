@@ -93,9 +93,13 @@ void fragment(){
 	float moon=pow(max(0.0,dot(world_n,normalize(vec3(0.83,0.54,-0.33)))),3.0);
 	float grazing=pow(1.0-facing,1.55);
 	float tuft=0.36+0.72*nap+0.22*thread;
-	vec3 velvet=vec3(0.32,0.115,0.035)*wax+vec3(0.075,0.141,0.26)*moon;
+	vec3 velvet=vec3(0.39,0.145,0.049)*wax+vec3(0.105,0.178,0.29)*moon;
+	// Catch the crest of each bias fold, leaving the trough in shadow.
+	float across=abs(dot(NORMAL,normalize(vec3(-0.53,0.79,0.28))));
+	float strand=smoothstep(0.64,0.91,across)*smoothstep(0.25,0.77,nap);
+	trim+=sleeve*vec3(0.084,0.034,0.023)*strand;
 	ALBEDO*=1.0-0.18*hood-0.09*sleeve;
-	EMISSION=ALBEDO*0.10+braid*amount*0.19+trim*0.16+velvet*tuft*(0.11+0.89*grazing);
+	EMISSION=ALBEDO*0.10+braid*amount*0.19+trim*0.16+velvet*tuft*(0.19+0.92*grazing);
 	SPECULAR=0.10+0.16*pile+0.09*sleeve;
 	ROUGHNESS=clamp(0.93-0.10*nap-0.08*thread,0.74,1.0);
 }
