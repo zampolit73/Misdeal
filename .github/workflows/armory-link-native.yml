@@ -7,6 +7,8 @@ on:
     paths:
       - '.github/workflows/armory-link-native.yml'
       - 'scripts/dev/armory_link_*.gd'
+      - 'scripts/dev/armory_choreography*.gd'
+      - 'scenes/dev/armory_choreography.tscn'
       - 'scenes/dev/armory_link_*.tscn'
       - 'scripts/dev/combat_diversity_armory*.gd'
 
@@ -65,6 +67,39 @@ jobs:
               assert (stream['width'],stream['height'],stream['avg_frame_rate'],int(stream['nb_frames']))==(1280,720,'30/1',row['frames'])
           PY
           (cd "$OUT" && sha256sum *.mp4 *.jpg trace.log revision.txt > evidence.sha256)
+      - name: Compare Combat 1.0 and 1.1 at identical simulation ticks
+        shell: bash
+        run: |
+          set -euo pipefail
+          frames="$RUNNER_TEMP/stage"
+          dst="$OUT/stage"
+          mkdir -p "$frames" "$dst"
+          XDG_DATA_HOME=$(mktemp -d) timeout 360s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
+            "$GODOT" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 \
+            --script res://scripts/dev/armory_choreography_audit.gd -- 4 0 focus "$frames" 2>&1 | tee "$dst/trace.log"
+          grep -q 'ARMORY_STAGE_RESULT ' "$dst/trace.log"
+          if grep -E 'SCRIPT ERROR|ERROR:|Assertion failed' "$dst/trace.log"; then exit 1; fi
+          for v in b c; do
+            cp "$frames/${v}_"{prep,result,0088,0107,0132,0166}.jpg "$dst/"
+            ffmpeg -nostdin -loglevel error -framerate 30 -i "$frames/${v}_%04d.jpg" -an -c:v libx264 -threads 2 -preset fast -crf 15 -pix_fmt yuv420p -movflags +faststart "$dst/$v.mp4"
+          done
+          cd "$dst"
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          lines = Path('trace.log').read_text().splitlines()
+          def read(label):
+              return [json.loads(x.split(' ',1)[1]) for x in lines if x.startswith(label+' ')]
+          b,c = read('ARMORY_LINK')
+          old,new = read('STAGE_COVERAGE')
+          assert b['version']=='b' and c['version']=='c' and b['break_at']==c['break_at']>0
+          assert old['ticks']==new['ticks']>100 and old['samples']==new['samples']>50
+          assert 0 < new['fraction'] < old['fraction'] and b['frames']==c['frames']
+          for row in [b,c]:
+              stream = json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_streams','-of','json',row['version']+'.mp4']))['streams'][0]
+              assert (stream['width'],stream['height'],stream['avg_frame_rate'],int(stream['nb_frames']))==(1280,720,'30/1',row['frames'])
+          PY
+          sha256sum *.mp4 *.jpg trace.log > evidence.sha256
       - name: Preserve native comparison
         if: always()
         uses: actions/upload-artifact@v4

@@ -3,6 +3,7 @@ extends "res://scripts/dev/combat_diversity_armory_hazard.gd"
 const STAGGER := 3.0
 const FLOOR := Vector2(0, BattleUnit.FLOOR_CONTACT_Y)
 const SNAP_SECONDS := 0.38
+var floor_view := Transform2D.IDENTITY
 var smith: BattleUnit
 var interrupted := false
 var broken_early := false
@@ -43,21 +44,26 @@ func _draw() -> void:
 	if not running:
 		return
 	if phase != RECOVER or impact_remaining > 0.0:
+		if floor_view != Transform2D.IDENTITY:
+			# Project the authoritative clipped polygon exactly once at sole height.
+			draw_set_transform_matrix(floor_view.translated(FLOOR))
 		super._draw()
+		draw_set_transform_matrix(Transform2D.IDENTITY)
+	var foot := floor_view * locked_origin + FLOOR
 	if phase == WARN and warnings == 1 and is_instance_valid(smith) and smith.alive:
 		var charge := 1.0 - remaining / WARNING_SECONDS
-		_link(locked_origin + FLOOR, smith.position + FLOOR, charge)
+		_link(foot, floor_view * smith.position + FLOOR, charge)
 	elif phase == RECOVER:
 		if interrupted and warnings == 1 and not broken_early:
 			var cut := (STAGGER - remaining) / SNAP_SECONDS
 			if cut < 1.0:
-				_link(locked_origin + FLOOR, severed_at + FLOOR, 1.0, cut)
-				_sparks(locked_origin.lerp(severed_at, 0.5) + FLOOR, cut)
+				_link(foot, floor_view * severed_at + FLOOR, 1.0, cut)
+				_sparks(floor_view * locked_origin.lerp(severed_at, 0.5) + FLOOR, cut)
 		# Two open arcs count down the existing vulnerability on the floor.
 		var duration := STAGGER if interrupted and warnings == 1 else RECOVERY_SECONDS
 		var extent := clampf(remaining / duration, 0.0, 1.0) * 1.45
 		# Match the flat foot rings. Actor positions are 36 px above the ground.
-		draw_set_transform(locked_origin + FLOOR, 0.0, Vector2(1.0, 0.46))
+		draw_set_transform(foot, 0.0, Vector2(1.0, 0.46))
 		for side in [0.0, PI]:
 			draw_arc(Vector2.ZERO, source.body_radius+13.0, side-extent, side+extent, 28, Color("162128"), 6.0, true)
 			draw_arc(Vector2.ZERO, source.body_radius+13.0, side-extent, side+extent, 28, Color("a8f6ee"), 3.0, true)

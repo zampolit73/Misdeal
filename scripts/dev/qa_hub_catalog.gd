@@ -228,7 +228,16 @@ static func entries() -> Array[Dictionary]:
 			"scene":trial_path, "prep":"party", "isolated":true, "search":"combat10 armory",
 			"variant_label":"Расстановка врага", "variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
 			"desc":("Обычный замах доспехов. " if version == "a" else "Раньте Оружейника во время первого замаха, чтобы сорвать удар. ") + "До боя нажмите T для примера приказов или составьте свой план."})
+		if version == "b":
+			rows[-1].search += " combat11"
 		used[trial_path] = true
+	var motion := "res://scenes/dev/armory_choreography.tscn"
+	rows.append({"id":"combat11:armory_c", "act":"I", "group":"БОЙ",
+		"title":"ОРУЖЕЙНАЯ · C · ДВИЖЕНИЕ В БОЮ", "scene":motion, "prep":"party", "isolated":true,
+		"search":"combat11 armory", "variant_label":"Расстановка врага",
+		"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
+		"desc":"Правила B. Больше глубины в строю, новые акценты в движении и при попаданиях. До боя T заменит приказы примером."})
+	used[motion] = true
 	for slot in [3,4]:
 		var roman := "III" if slot == 3 else "IV"
 		var trial_id := "diversity49:armory_campaign_"+str(slot)

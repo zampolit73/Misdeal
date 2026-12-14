@@ -3,6 +3,9 @@ extends "res://scripts/dev/combat_diversity_armory_sector_audit.gd"
 var output := ""
 var captures := 0
 
+func _expects_link(candidate: String) -> bool:
+	return candidate == "b"
+
 func _open_trial(candidate: String, formation: int, party: Array) -> Control:
 	var entry: Dictionary = entries[candidate].duplicate(true)
 	entry.variant = formation
@@ -18,7 +21,7 @@ func _open_trial(candidate: String, formation: int, party: Array) -> Control:
 		_check(false, "trial failed to mount")
 		return null
 	_check(b.enemy_formation_variant == formation and b.units.size() == party.size()+3, "exact roster and formation")
-	_check(b.link_enabled == (candidate == "b") and b.directional_ready and b.living_forge, "correct route and art")
+	_check(b.link_enabled == _expects_link(candidate) and b.directional_ready and b.living_forge, "correct route and art")
 	_check(b.isolated_encounter_review and not state.has_active_card() and save.shared.path.is_empty(), "isolated profile")
 	return b
 
