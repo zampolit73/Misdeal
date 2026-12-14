@@ -1,0 +1,55 @@
+name: Travel Bridge A/B experiment
+
+on:
+  push:
+    branches: [qa/travel-bridge-direction-01-01]
+    paths:
+      - '.github/workflows/travel-bridge-direction-01.yml'
+      - 'scenes/dev/travel_bridge_ab_preview.tscn'
+      - 'scripts/dev/travel_bridge_ab_preview.gd'
+      - 'scripts/dev/travel_bridge_ab_capture.gd'
+      - 'scripts/dev/travel_whispering_well_experiment.gd'
+      - 'shaders/travel_well_experiment_mist.gdshader'
+      - 'tests/unit/test_travel_whispering_well_experiment.gd'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot 4.7.2
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and parse project
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 300s "$godot" --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/import.log"; then exit 1; fi
+      - name: Install native display
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri
+      - name: Capture synchronized A/B frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/travel-bridge-ab"
+          xvfb-run -a -s '-screen 0 1280x720x24'             /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64             --path . --rendering-method gl_compatibility --audio-driver Dummy             --script res://scripts/dev/travel_bridge_ab_capture.gd -- "$RUNNER_TEMP/travel-bridge-ab"             2>&1 | tee "$RUNNER_TEMP/travel-bridge-ab/capture.log"
+          grep -Fq 'TRAVEL_BRIDGE_AB_CAPTURE_PASS' "$RUNNER_TEMP/travel-bridge-ab/capture.log"
+      - name: Upload native A/B evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: misdeal-travel-bridge-ab
+          path: |
+            ${{ runner.temp }}/travel-bridge-ab/
+            ${{ runner.temp }}/import.log
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
