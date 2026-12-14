@@ -60,8 +60,8 @@ jobs:
       - name: Record natural fight with actual framebuffer and mixer
         shell: bash
         env:
-          ROUTE: ${{ matrix.route }}
-          VARIANT: ${{ matrix.variant }}
+          ROUTE: firepot_trio
+          VARIANT: enemy97_enemy103_live
         run: |
           set -euo pipefail
           dest="$RUNNER_TEMP/natural-av"
