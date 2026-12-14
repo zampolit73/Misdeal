@@ -1,3 +1,6 @@
+## Travel 2.6 · Bridge ravine
+Procedural vapour and eight crown masks in shaders/travel_v3_local_motion.gdshader sample the existing 1280×720 rattling_bridge plate from d8c5d19. No external inputs or newly imported textures.
+
 ## Travel 2.3–2.5 · 2026-12-15
 Runtime derivatives only, all inputs from 3663587. Bridge Polygon2D UVs and link masks use assets/pixel/travel/batch_02/rattling_bridge/layers/base_1280.png. The shadow and wrist pivot reuse pilot_01/lost_purse/animation/{safe_grip,purse_lift_grip}.png under assets/pixel/travel. Indoor drive uses act2_batch2/mill/{gear,plate}.webp and existing flour sprites under the same root. No new imported media or rights claims.
 
