@@ -77,7 +77,9 @@ func _reach(actor: BattleUnit, victim: BattleUnit, clip: String) -> Vector2:
 	if actor == knight and victim == armory_hazard.source and absf(gap.x)>121.0 and gap.y>42.0:
 		base = Vector2(signf(gap.x)*(absf(gap.x)-83.0),gap.y-38.0).limit_length(53.0)
 	elif actor == smith and gap.y > 130.0 and absf(gap.x)<66.0:
-		if _outside_suit(actor):
+		if _steep(gap):
+			base = Vector2(gap.x+37.0,minf(gap.y-67.0,114.0))
+		elif _outside_suit(actor):
 			base = Vector2(gap.x+90.0, minf(gap.y-90.0,65.0))
 		else:
 			base.y = minf(gap.y-66.0,79.0)
@@ -102,13 +104,16 @@ func _plant_limit(free: float) -> float:
 		return super._plant_limit(free)
 	return 53.0*smoothstep(0.0,0.57,free)
 
+func _steep(gap: Vector2) -> bool:
+	return gap.y > 164.0 and absf(gap.x)<30.0
+
 func _outside_suit(actor: BattleUnit) -> bool:
 	var suit: BattleUnit = armory_hazard.source
 	return suit.alive and absf(_approach_point(actor).x-_approach_point(suit).x)<35.0
 
 func _select_armorer_pose(attacker: BattleUnit, victim: BattleUnit) -> void:
 	var gap := _approach_point(victim)-_approach_point(attacker)
-	if gap.y > 130.0 and absf(gap.x)<66.0 and _outside_suit(attacker):
+	if gap.y > 130.0 and absf(gap.x)<66.0 and _outside_suit(attacker) and not _steep(gap):
 		attacker.select_qa_attack_variant(DIRECTIONAL.FAR)
 	else:
 		super._select_armorer_pose(attacker,victim)
@@ -121,10 +126,11 @@ func _stride(actor: BattleUnit) -> Vector2:
 			return shift*(1.0-smoothstep(0.075,0.29,age))
 	if actor == smith and (not swings.has(actor) or combat_elapsed-swings[actor].at > 0.36):
 		var lead := _lead(actor)
-		if lead < 0.15:
+		if lead < 0.21:
 			var gap := _approach_point(actor.target)-_approach_point(actor)
 			if gap.y > 130.0 and absf(gap.x)<66.0:
-				return _reach(actor,actor.target,DIRECTIONAL.CLOSE)*(1.0-smoothstep(0.0,0.15,lead))*0.9
+				var load_time := 0.21 if _steep(gap) else 0.15
+				return _reach(actor,actor.target,DIRECTIONAL.CLOSE)*(1.0-smoothstep(0.0,load_time,lead))*0.9
 	return super._stride(actor)
 
 # Depth projection can put the watchman on the old side for the first
@@ -132,7 +138,18 @@ func _stride(actor: BattleUnit) -> Vector2:
 # through the cut, including the first frozen frame and the recovery.
 func _pose(actor: BattleUnit) -> void:
 	super._pose(actor)
-	if actor != flank or not actor.alive:
+	if not actor.alive or not combat_live or battle_finished or not directional_ready:
+		return
+	if actor == armory_hazard.source and enemy_modes.get(actor) == "charge" and is_instance_valid(knight) and knight.alive:
+		# Present the front shoulder before lifting the axe. Fade the brace
+		# into the original load, leaving the locked sweep origin untouched.
+		var span := display_point(knight)-display_point(actor)
+		var t: float = LINK.WARNING_SECONDS-armory_hazard.remaining
+		var brace := smoothstep(108.0,128.0,absf(span.x))*(1.0-smoothstep(0.04,0.22,t))
+		var shift := Vector2(signf(span.x)*13.0,-6.0)*brace
+		actor.art_sprite.offset += shift.round()/actor.art_sprite.scale
+		actor.rim_sprite.offset += shift.round()/actor.rim_sprite.scale
+	if actor != flank:
 		return
 	var sprite := actor.art_sprite
 	var left := sprite.flip_h
@@ -176,6 +193,10 @@ func _pose_actors() -> void:
 			s.texture = swing.pose
 			actor._sync_rim_visual()
 		var shift := (s.offset*s.scale+Vector2(swing.adjust)*weight).round()
+		if swing.get("crowded",false):
+			# Ease back from full extension as the Armorer crosses the shield.
+			var room := roundf(12.0-2.0*smoothstep(0.0,0.024,age))
+			shift.x = clampf(shift.x,-room,room)
 		s.offset = shift/s.scale
 		actor.rim_sprite.offset = shift/actor.rim_sprite.scale
 		if actor == knight and age == 0.0 and releases.has(actor):
@@ -257,7 +278,8 @@ func _fit_contact(actor: BattleUnit, victim: BattleUnit, swing: Dictionary) -> v
 	var current := sprite.offset*sprite.scale
 	var limit := Vector2(28.0,8.0) if actor == knight else Vector2(22.0,7.0)
 	if actor == knight and is_instance_valid(smith) and smith.alive and absf(display_point(actor).x-display_point(smith).x) < 48.0:
-		limit.x = 10.0
+		limit.x = 12.0
+		swing.crowded = true
 	swing.adjust = (current+delta).clamp(-limit,limit)-current
 
 func _cost(delta: Vector2) -> float:
