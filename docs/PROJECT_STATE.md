@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.32 (2026-12-15)** In the optional Godot 4.7.2 table the dealer now uses four baked visibility channels on the V0.31 rig. The shader responds to the animated face, wrists, hair and embroidered folds. The live stage supersamples only the 3D pass at a minimum of 1.5× per axis and restores the previous scale on exit. D416 remains the default. See [QA results](qa/TABLE_3D_PROTOTYPE.md).
+
 **Table 3D V0.31 (2026-12-15)** The seated 3D study now uses a fitted MakeHuman hm08 head and hands. Blender simulates the drape of both sleeves before skinning. The new anatomy is in the optional QA table, with the established 25-bone rig and its existing GDScript controls. D416 remains the default.
 
 **Table 3D V0.30 (2026-12-15)** The seated dealer now has a woven red and gold facing, sewn piping, paired garnet clasps, two linked chains, a heavier mantle and more articulated folds at the elbows. Adjusted the lid opening and finger creases. The game still uses the original 2D table by default. Compare the live QA capture with D416 before considering any change.

@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.32 (2026-12-15)** Reworked the optional dealer’s hood shadow, eye opening, skin tones, beard filtering, ring shadows and embroidered velvet. Added reproducible Blender visibility baking, mask checks in the Windows pack and in-engine inspection shots. The live scene leaves the combat code, UI layout and saves unchanged.
+
 **Table 3D V0.31 (2026-12-15)** Rebuilt the seated dealer's face and both hands on fitted CC0 anatomical data, adjusted the eyes, knuckles, nails, ring sizes, beard highlights and drape. Included the source license, pinned extraction, offline sleeve simulation, 4K studio thread repeat, contact checks and a reproducible three-shot reel. No campaign or save format changes.
 
 **Table 3D V0.30 (2026-12-15)** Cut new hood, shoulder and cuff panels with fitted embroidery. Added skinned seam cords and paired garnet clasps with 74 modeled links. Refined forearm folds, eyes, hands and nails. Added import checks for all five panels and an optional portable GLB export with material maps and a five-second action. No change to the 2D campaign.
