@@ -1,3 +1,7 @@
+## Act I · approved melee sprites · 2026-12-15
+
+[Four D420 melee V3 atlases](qa/MELEE_D420_30_REVIEW.md) adopted from 1e11bd7c. Registry keys act1-skeleton-d420-v3, act1-crypt-guard-d420-v3, act1-bone-thrall-d420-v3 and act1-ossuary-lamb-d420-v3. Masters and packing scripts at a64ccf93. The baseline for all four files is a8fa49d7.
+
 ## Southern Road · approved enemy sprites · 2026-12-15
 
 [Field medic, trapper and cutthroat V2](qa/ROAD_TRIO_20_REVIEW.md) adopted from 63cbf5ec. Registry keys `act2-medic-v2`, `act2-trapper-v2` and `act2-cutthroat-v2`. Original masters at f31edf98. Previous sheets at 6d7f519c.

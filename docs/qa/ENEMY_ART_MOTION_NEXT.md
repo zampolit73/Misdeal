@@ -1,8 +1,8 @@
 # Enemy Art & Motion — next focused pass
 
-## 2026-12-15 · Act I melee comparison ready
+## 2026-12-15 · Act I melee V3 adopted
 
-[Four roles, eight pairs, audio control](MELEE_D420_30_REVIEW.md) · [Capture digests](sprite_review/melee_d420_30_comparison.json) · [playable V3](https://github.com/zampolit73/Misdeal/tree/1e11bd7c12ba9fe5ab8ec37868a77239217c87d7). Contact indices for skeleton, crypt_guard, bone_thrall and ossuary_lamb remain 3, 3, 4 and 3. Compare the round shield in the first lunge, the third Crypt Guard strike, the low reaching hand of the thrall and the open curl in the lamb horn. Keep production on D420 until selected.
+[Four roles, eight pairs, audio control](MELEE_D420_30_REVIEW.md) · [Capture digests](sprite_review/melee_d420_30_comparison.json) · [playable V3](https://github.com/zampolit73/Misdeal/tree/1e11bd7c12ba9fe5ab8ec37868a77239217c87d7). Contact indices for skeleton, crypt_guard, bone_thrall and ossuary_lamb remain 3, 3, 4 and 3. Compare the round shield in the first lunge, the third Crypt Guard strike, the low reaching hand of the thrall and the open curl in the lamb horn. All four V3 sheets are now live. Continue with the Black Lanterns.
 
 ## 2026-12-15 · All eleven Southern Road roles approved and integrated
 

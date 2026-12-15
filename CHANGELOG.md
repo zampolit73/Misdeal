@@ -1,6 +1,6 @@
 # Misdeal — changelog
 
-**Act I QA · 2026-12-15** — Compared [four melee enemies](docs/qa/MELEE_D420_30_REVIEW.md) in the Warden, Crypt Guard, Last Bell and Bone Shepherd battles. Separate review sheets update walking and attacking. Main retains D420 pending art selection.
+**Act I QA · 2026-12-15** — Compared [four melee enemies](docs/qa/MELEE_D420_30_REVIEW.md) in the Warden, Crypt Guard, Last Bell and Bone Shepherd battles. Adopted the four approved V3 sheets from 1e11bd7c. Updated 48 walk and attack poses. All 52 other poses and the original combat timings are unchanged.
 
 **Act II · 2026-12-15** — Adopted the [field medic, trapper and cutthroat V2](docs/qa/ROAD_TRIO_20_REVIEW.md), completing the eleven Southern Road enemy sprites. Combat and audio timing remain unchanged.
 
