@@ -1,5 +1,7 @@
 ## Southern Road · approved enemy sprites · 2026-12-15
 
+[Field medic, trapper and cutthroat V2](qa/ROAD_TRIO_20_REVIEW.md) adopted from 63cbf5ec. Registry keys `act2-medic-v2`, `act2-trapper-v2` and `act2-cutthroat-v2`. Original masters at f31edf98. Previous sheets at 6d7f519c.
+
 [Banner and spearman V2](qa/BANNER_SPEAR_20_REVIEW.md) adopted together from cf4cf858. Registry keys `act2-banner-v2` and `act2-spearman-v2`. Original masters and packing at f183da0a. Previous sheets at 5d8ae34b.
 
 [Scout and crossbowman V2](qa/RANGED_20_REVIEW.md) adopted together from be20e5f3, registered under `act2-scout-v2` and `act2-crossbow-v2`. Previous sheets at cd08194e. Generated source masters and packing at 60ae128b.

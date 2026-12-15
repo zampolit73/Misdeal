@@ -1,8 +1,8 @@
 # Enemy Art & Motion — next focused pass
 
-## 2026-12-15 · Final three Southern Road candidates await owner choice
+## 2026-12-15 · All eleven Southern Road roles approved and integrated
 
-[Medic, trapper and cutthroat](ROAD_TRIO_20_REVIEW.md) · [Seven paired captures](sprite_review/road_trio20_comparison.json) · [Playable comparison](https://github.com/zampolit73/Misdeal/tree/63cbf5ec5ddaec4380a74f6e87241afcd295b2f7). Eight Southern Road roles are already approved. Keep the contact cels at 3, 3 and 4. The medic heals independently of the strike. In False Pass the cutthroat targets the Mage in the full party and the Knight when alone.
+[Medic, trapper and cutthroat](ROAD_TRIO_20_REVIEW.md) · [Seven paired captures](sprite_review/road_trio20_comparison.json) · [Playable comparison](https://github.com/zampolit73/Misdeal/tree/63cbf5ec5ddaec4380a74f6e87241afcd295b2f7). Adopted the final three sheets from 63cbf5ec. Keep the contact cels at 3, 3 and 4. The medic heals independently of the strike. In False Pass the cutthroat targets the Mage in the full party and the Knight when alone.
 
 ## 2026-12-15 · Banner and spearman approved and adopted
 

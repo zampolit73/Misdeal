@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Act II · 2026-12-15** — The owner approved [the field medic, trapper and cutthroat V2](qa/ROAD_TRIO_20_REVIEW.md) as compared in 63cbf5ec. Adopt those exact atlases. Keep the existing contact indices 3, 3 and 4, treatment timing, trap response and targeting.
+
 **Act II · 2026-12-15** — The owner approved [Banner and spearman V2](qa/BANNER_SPEAR_20_REVIEW.md) together. Adopt the exact sheets from cf4cf858. Keep contact at index 3, the existing scale, banner support and combat range.
 
 **Act II · 2026-12-15** — The owner approved [Scout and crossbowman V2](qa/RANGED_20_REVIEW.md) together. Use the two sheets from be20e5f3. Retain contact at index 3 and the D412 Ranger at index 4. Kneeling and the lowered arms are purely visual.

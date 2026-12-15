@@ -1,6 +1,8 @@
 # Misdeal — changelog
 
-**Act II QA · 2026-12-15** — Compared [the field medic, trapper and cutthroat](docs/qa/ROAD_TRIO_20_REVIEW.md) across seven paired encounters. The medic carries visible bandages, the trapper wears a light loop and the cutthroat wears a red scarf. Their current sheets remain in main pending review.
+**Act II · 2026-12-15** — Adopted the [field medic, trapper and cutthroat V2](docs/qa/ROAD_TRIO_20_REVIEW.md), completing the eleven Southern Road enemy sprites. Combat and audio timing remain unchanged.
+
+**Act II QA · 2026-12-15** — Compared [the field medic, trapper and cutthroat](docs/qa/ROAD_TRIO_20_REVIEW.md) across seven paired encounters. The medic carries visible bandages, the trapper wears a light loop and the cutthroat wears a red scarf. The comparison branch preserves the reviewed sheets.
 
 **Act II · 2026-12-15** — Adopted [Banner and spearman V2](docs/qa/BANNER_SPEAR_20_REVIEW.md). The red standard remains visible during the lunge. The spearman now wears a green mantle with a light edge. Both keep their previous timing.
 
