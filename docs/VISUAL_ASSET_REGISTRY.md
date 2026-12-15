@@ -1,3 +1,6 @@
+## Travel 2.10 · 2026-12-15
+[Bridge stride, fourth cel](qa/travel_road_v5/bridge_stride.md) corrected from 7af73d4. Existing registration travel-bridge-ranger-stride-v5 updated.
+
 ## Travel 2.9 · Bridge departure · 2026-12-15
 [Local Ranger stride](qa/travel_road_v5/bridge_stride.md) uses recovery pose 6 from Travel 2.8. See travel-bridge-ranger-stride-v5 in THIRD_PARTY_ASSETS.json.
 

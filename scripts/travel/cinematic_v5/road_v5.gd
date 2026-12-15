@@ -182,6 +182,8 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 		tracks[role] = V3.gait(_road_foot.bind(role),_road_height.bind(role),DURATION)
 		tracks[role].pitch = maxf(0.076,float(tracks[role].total)/(DURATION*8.5))
 	if jack_present:
+		if joining=="ranger":
+			tracks["jack"] = V3.gait(_rescue_dog_foot,_rescue_dog_height,DURATION,RANGER_WALK)
 		jack_frames = VIS.side_frames("jack")
 		if jack_frames==null or not jack_frames.has_animation("walk"): return false
 		jack_body_px = VIS.DOG_REFERENCE_PX
@@ -324,6 +326,14 @@ const BRIDGE_LANES := [
 func _on_crossing() -> bool:
 	return scene_id=="rattling_bridge" and action in ["careful","rush_success","rush_failure"]
 
+func _rescue_dog_foot(t: float) -> Vector2:
+	# The deck narrows at the far end. Stay behind the Ranger's cloak
+	# and inside the right rail while the group passes the broken boards.
+	return _polyline([Vector2(811,565),Vector2(878,489),Vector2(945,407),Vector2(1000,335)],smoothstep(RANGER_WALK,DURATION,t))
+
+func _rescue_dog_height(foot: Vector2) -> float:
+	return _ppm(foot.y)*VIS.DOG_STATURE_M
+
 func _bridge_dog_foot(ranger_foot: Vector2) -> Vector2:
 	# Stay on the open, camera-facing side. The painted near rail cuts
 	# diagonally across the right edge as the bridge recedes.
@@ -342,6 +352,11 @@ func _role_route(role: String) -> Array[Vector2]:
 	if joining=="ranger":
 		if role==joining:
 			return [Vector2(966,500),Vector2(991,422),Vector2(1034,353),Vector2(1070,279)]
+		if jack_present:
+			# Stop one place farther back to leave the near deck for Jack.
+			if rank==0:
+				return [Vector2(380,608),Vector2(465,576),Vector2(544,549),Vector2(627,525),Vector2(744,455),Vector2(837,392),Vector2(921,338)]
+			return [Vector2(172,665),Vector2(261,617),Vector2(344,583),Vector2(430,556),Vector2(588,488),Vector2(729,426),Vector2(836,377)]
 		if rank==0:
 			return [Vector2(552,578),Vector2(636,573),Vector2(727,560),Vector2(809,535),Vector2(895,460),Vector2(960,375),Vector2(995,316)]
 		return [Vector2(357,615),Vector2(440,589),Vector2(537,560),Vector2(617,556),Vector2(762,476),Vector2(866,410),Vector2(914,357)]
@@ -566,8 +581,8 @@ func _place_hero(role: String,t: float) -> void:
 		frame=RISE_TIMES.bsearch(t,false)-1
 		actor.texture=ranger_poses[frame]
 	elif rescued:
-		# Begin on the same contact foot regardless of party rank. Keep the
-		# original phase for Jack and use distance for the Ranger's longer stride.
+		# Begin on the same contact foot regardless of party rank. Use distance
+		# for the Ranger's longer stride.
 		var distance := V3.phase(tracks[role],t)*float(tracks[role].pitch)
 		frame = int(distance/0.14 + 0.5)%6
 		actor.texture = ranger_stride[frame]
@@ -701,10 +716,15 @@ func seek(time: float) -> void:
 		var foot: Vector2 = rf.foot
 		var spacing := _ppm(foot.y)*0.60
 		# Trail along the actual route, NOT to the outside of bridge rail.
-		foot = _bridge_dog_foot(foot) if _on_crossing() else foot+Vector2(-spacing*0.78,spacing*0.36)
+		var dog_phase: float = rf.phase*1.3
+		if joining=="ranger":
+			foot = _rescue_dog_foot(t)
+			dog_phase = V3.phase(tracks["jack"],t)
+		else:
+			foot = _bridge_dog_foot(foot) if _on_crossing() else foot+Vector2(-spacing*0.78,spacing*0.36)
 		var h := _ppm(foot.y)*VIS.DOG_STATURE_M
 		var clip: String = "idle" if rf.clip=="ranger_rise" else rf.clip
-		var frame := int(rf.phase*1.3)%jack_frames.get_frame_count("walk") if clip=="walk" else 0
+		var frame := int(dog_phase)%jack_frames.get_frame_count("walk") if clip=="walk" else 0
 		jack.texture = jack_frames.get_frame_texture(clip,frame)
 		jack.texture_filter = VIS.filter_for(jack.texture)
 		var scale_factor := h/jack_body_px
