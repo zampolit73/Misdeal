@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II QA · 2026-12-15** — Fixed the Convoy pilot preview and test expectation to use the road already shown in battle. Recorded the [Cleaver V2 comparison](docs/qa/CLEAVER_20_REVIEW.md). The production sprite is unchanged.
+
 **Act II enemy sprites · 2026-12-15** — Adopted [Firepot V3.3 and Gart V2.1](docs/qa/ENEMY_SPRITE_PAIR.md). The thrower alternates his steps and reaches down for the next pot. Gart has a clearer mantle and two revised walking poses. Attack timing, stats and encounter logic are unchanged.
 
 **Travel 2.11 · 2026-12-15** — Bridge rescue text counts actual heroes. Leave and loot share the rescue approach to keep the second hero off captions. Careful crossing with Jack uses a lower one-line caption and a fade tied to his clearance. No changes to rewards, saves, card eligibility, battle code or duration.

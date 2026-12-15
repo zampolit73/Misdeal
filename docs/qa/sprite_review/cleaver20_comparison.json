@@ -1,0 +1,226 @@
+{
+  "baseline": "2a25d0928b48e8d0636cdcea9290a97e05e20e91",
+  "playable": "f73a10093aeaf73c1f96aed41c14682a56eb2598",
+  "source": "b32adc30c6b3cb0d514bc74ba68abb48d7be3c9c",
+  "capture_run": 49469619843,
+  "engine": "Godot 4.7.2",
+  "fps": 60,
+  "seed": 713,
+  "visual_approval": "pending",
+  "paired_checks": [
+    "events.jsonl identical bytes",
+    "mixer.wav identical bytes"
+  ],
+  "comparisons": {
+    "convoy_in_ditch-1280x720": {
+      "live": {
+        "art": "live",
+        "size": "1280x720",
+        "route": "convoy_in_ditch",
+        "revision": "1117a550392ebe8346290cb77e2fbfec01097279",
+        "atlas_b64_sha256": "e32f27334f934e4a8386051792bdbddf80f74a69ec0cf69c8ce60e5565d10f29",
+        "zip_sha256": "65522af68e6c5d65155ab8825b41e8628d114a4223dd1e1d366025bd5903050d",
+        "events_sha256": "f2595a326fe2f04fb51fd20675f4777996ffc05df5dd837cb720713c5db14672",
+        "mixer_sha256": "4e8773c23639afac6e29218ae847d6e91d0789254dcb4af7ee54975cfd2d16db",
+        "rows": 2676,
+        "stills": 15,
+        "manifest_files": 21,
+        "attack_frames": [
+          276
+        ],
+        "result": {
+          "engine_frame": 406,
+          "result_label": "ПОБЕДА",
+          "route": "convoy_in_ditch",
+          "sample": 401,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 22,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "attack5"
+        ],
+        "frames": 528,
+        "artifact_id": 16845653132,
+        "artifact_name": "cleaver-live-1280x720-convoy_in_ditch"
+      },
+      "v2": {
+        "art": "v2",
+        "size": "1280x720",
+        "route": "convoy_in_ditch",
+        "revision": "1117a550392ebe8346290cb77e2fbfec01097279",
+        "atlas_b64_sha256": "80befa5ffe5e5b53c1549a1d2aea2f23f209461cf006fbcdf692bcad53dcb02f",
+        "zip_sha256": "3b1c30d49e85e56acb4a289b62bcf191d3918435d55c4ae53bd0169fe26f428a",
+        "events_sha256": "f2595a326fe2f04fb51fd20675f4777996ffc05df5dd837cb720713c5db14672",
+        "mixer_sha256": "4e8773c23639afac6e29218ae847d6e91d0789254dcb4af7ee54975cfd2d16db",
+        "rows": 2676,
+        "stills": 15,
+        "manifest_files": 21,
+        "attack_frames": [
+          276
+        ],
+        "result": {
+          "engine_frame": 406,
+          "result_label": "ПОБЕДА",
+          "route": "convoy_in_ditch",
+          "sample": 401,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 22,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "attack5"
+        ],
+        "frames": 528,
+        "artifact_id": 16847320597,
+        "artifact_name": "cleaver-v2-1280x720-convoy_in_ditch"
+      }
+    },
+    "sack_under_canvas-1280x720": {
+      "live": {
+        "art": "live",
+        "size": "1280x720",
+        "route": "sack_under_canvas",
+        "revision": "1117a550392ebe8346290cb77e2fbfec01097279",
+        "atlas_b64_sha256": "e32f27334f934e4a8386051792bdbddf80f74a69ec0cf69c8ce60e5565d10f29",
+        "zip_sha256": "a417723a925f1bb827cfcecc28a8d60a432adcb1825260a467a6df2fcae7b550",
+        "events_sha256": "e09dbb95d1991f3a8bf69de68bce670b01d03614fdccc5727621db19a669fac2",
+        "mixer_sha256": "4e8773c23639afac6e29218ae847d6e91d0789254dcb4af7ee54975cfd2d16db",
+        "rows": 2676,
+        "stills": 15,
+        "manifest_files": 21,
+        "attack_frames": [
+          276
+        ],
+        "result": {
+          "engine_frame": 406,
+          "result_label": "ПОБЕДА",
+          "route": "sack_under_canvas",
+          "sample": 401,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 22,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "attack5"
+        ],
+        "frames": 528,
+        "artifact_id": 16845983654,
+        "artifact_name": "cleaver-live-1280x720-sack_under_canvas"
+      },
+      "v2": {
+        "art": "v2",
+        "size": "1280x720",
+        "route": "sack_under_canvas",
+        "revision": "1117a550392ebe8346290cb77e2fbfec01097279",
+        "atlas_b64_sha256": "80befa5ffe5e5b53c1549a1d2aea2f23f209461cf006fbcdf692bcad53dcb02f",
+        "zip_sha256": "4dc79855de7891aa0c2e228646ffd5f27c419ed86d7e47ad624d652f629ea73e",
+        "events_sha256": "e09dbb95d1991f3a8bf69de68bce670b01d03614fdccc5727621db19a669fac2",
+        "mixer_sha256": "4e8773c23639afac6e29218ae847d6e91d0789254dcb4af7ee54975cfd2d16db",
+        "rows": 2676,
+        "stills": 15,
+        "manifest_files": 21,
+        "attack_frames": [
+          276
+        ],
+        "result": {
+          "engine_frame": 406,
+          "result_label": "ПОБЕДА",
+          "route": "sack_under_canvas",
+          "sample": 401,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 22,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "attack5"
+        ],
+        "frames": 528,
+        "artifact_id": 16847220819,
+        "artifact_name": "cleaver-v2-1280x720-sack_under_canvas"
+      }
+    },
+    "sack_under_canvas-960x540": {
+      "live": {
+        "art": "live",
+        "size": "960x540",
+        "route": "sack_under_canvas",
+        "revision": "1117a550392ebe8346290cb77e2fbfec01097279",
+        "atlas_b64_sha256": "e32f27334f934e4a8386051792bdbddf80f74a69ec0cf69c8ce60e5565d10f29",
+        "zip_sha256": "b8ae74dd1abd26bce9f9ec56b2047a51e13f87349e11f75ca7ed5b8ecc35cb03",
+        "events_sha256": "45e6d3cfa686c5e269e49c129a7bfead4e33460283f836d7fdd1507b05993e31",
+        "mixer_sha256": "4e8773c23639afac6e29218ae847d6e91d0789254dcb4af7ee54975cfd2d16db",
+        "rows": 2676,
+        "stills": 15,
+        "manifest_files": 22,
+        "attack_frames": [
+          276
+        ],
+        "result": {
+          "engine_frame": 406,
+          "result_label": "ПОБЕДА",
+          "route": "sack_under_canvas",
+          "sample": 401,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 22,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "attack5"
+        ],
+        "frames": 528,
+        "artifact_id": 16845879132,
+        "artifact_name": "cleaver-live-960x540-sack_under_canvas"
+      },
+      "v2": {
+        "art": "v2",
+        "size": "960x540",
+        "route": "sack_under_canvas",
+        "revision": "1117a550392ebe8346290cb77e2fbfec01097279",
+        "atlas_b64_sha256": "80befa5ffe5e5b53c1549a1d2aea2f23f209461cf006fbcdf692bcad53dcb02f",
+        "zip_sha256": "f34f7311fc5ecf75a50de2d633d76cb3afa149dcd96690b12ba710ca71ad15fc",
+        "events_sha256": "45e6d3cfa686c5e269e49c129a7bfead4e33460283f836d7fdd1507b05993e31",
+        "mixer_sha256": "4e8773c23639afac6e29218ae847d6e91d0789254dcb4af7ee54975cfd2d16db",
+        "rows": 2676,
+        "stills": 15,
+        "manifest_files": 22,
+        "attack_frames": [
+          276
+        ],
+        "result": {
+          "engine_frame": 406,
+          "result_label": "ПОБЕДА",
+          "route": "sack_under_canvas",
+          "sample": 401,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 22,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "attack5"
+        ],
+        "frames": 528,
+        "artifact_id": 16846968030,
+        "artifact_name": "cleaver-v2-960x540-sack_under_canvas"
+      }
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act II · 2026-12-15** — [Cleaver V2 review](qa/CLEAVER_20_REVIEW.md) is pending. The runtime keeps the original. Three Godot A/B pairs matched on events and audio. Corrected the Convoy pilot path to the existing deck artwork. All five focused suites passed on both variants.
+
 **Act II enemy sprites · 2026-12-15** — [Firepot V3.3 and Gart V2.1](qa/ENEMY_SPRITE_PAIR.md) are the approved runtime atlases. Exact reviewed payloads from 0547f5bb, integrated on Travel 2.11. The three targeted headless suites passed 4244/4244 checks. Development inventory passed. Distribution remains gated.
 
 **Travel 2.11 · 2026-12-15** — Bridge rescue text counts actual heroes. Leave and loot share the rescue approach to keep the second hero off captions. Careful crossing with Jack uses a lower one-line caption and a fade tied to his clearance. No changes to rewards, saves, card eligibility, battle code or duration. [Five native cases](qa/travel_road_v5/bridge_campaign.md) passed including three starts through the combat plan. Next isolate ObjectDB shutdown warnings (10 table / 32 combat). Q08 paused.

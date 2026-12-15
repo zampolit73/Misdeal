@@ -11,7 +11,7 @@
 
 **Original review checks on d8c5d192.** Enemy roles batch 2 passed 320/320, Gart-only 459/459 and Southern Road deck 3465/3465. Broad arena pilot had six failures in 2511 checks on both baseline and candidate. Its Convoy expectation still points at `convoy_in_ditch.webp` while the game loads `convoy_in_ditch_road_v2.webp`. License inventory had the same three errors on both revisions (mill motion hash, unregistered Travel local motion and well mist shaders). The new runtime atlas entries add no errors. No distribution clearance.
 
-**Next.** Compare `road_cleaver` with the approved Gart at playing scale. Preserve the existing look if the two already read distinctly.
+**Follow-up.** [Cleaver V2 comparison and Convoy pilot fix](CLEAVER_20_REVIEW.md). The two silhouettes already differ. The candidate addresses dark-road contrast and alternating footfalls. Await the owner’s visual choice before changing the runtime atlas.
 
 ## Original direction
 

@@ -13,7 +13,7 @@ const PILOT_PLATES := {
 	"act2_pine_marks": "res://assets/pixel/battle/arenas/act2_southern_road/pine_marks.webp",
 	"act2_white_dust": "res://assets/pixel/battle/arenas/act2_southern_road/white_dust.webp",
 	"act2_three_stone_knocks": "res://assets/pixel/battle/arenas/act2_southern_road/three_stone_knocks.webp",
-	"act2_convoy_in_ditch": "res://assets/pixel/battle/arenas/act2_southern_road/convoy_in_ditch.webp",
+	"act2_convoy_in_ditch": "res://assets/pixel/battle/arenas/act2_southern_road/convoy_in_ditch_road_v2.webp",
 	"act2_sealed_granary": "res://assets/pixel/battle/arenas/act2_southern_road/sealed_granary.webp",
 	"act2_burning_hay": "res://assets/pixel/battle/arenas/act2_southern_road/burning_hay.webp",
 	"act2_guard_change": "res://assets/pixel/battle/arenas/act2_southern_road/guard_change.webp",
