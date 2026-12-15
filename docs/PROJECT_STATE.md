@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**[Armory combat 1.9](qa/ARMORY_COMBAT_1_9.md) · QA only · 2026-12-15** — The F6 Armory K trial on `qa/armory-combat-1` lets the last enemy reach the floor before showing victory. At 60 Hz all six poses played before the panel in 144 of 144 falls, up from 86 in J. The last fall finished in all 48 fights, up from zero. The outcome, combat clock and sound requests still match J. No campaign changes.
+
 **[Armory combat 1.8](qa/ARMORY_COMBAT_1_8.md) · QA only · 2026-12-15** — The F6 Armory J trial on `qa/armory-combat-1` makes a strong strike displace the Watchman, load the Armorer's stance or deflect the Knight's blade against the suit. The 60 Hz I/J run kept all 290 measured gaps identical, including the 9.86 px maximum. All 65 strong primary Knight contacts on surviving enemies used the painted tip. No campaign, combat or audio rules changed.
 
 **[Armory combat 1.7](qa/ARMORY_COMBAT_1_7.md) · QA only · 2026-12-15** — On `qa/armory-combat-1`, F6 variant I adjusts the contact pose of the Knight, Armorer and Watchman. At 60 Hz, 40 of 290 measured melee strikes in H missed the visible target by over 12 px. In I none exceeded 12 px and the maximum fell from 66.66 to 9.86 px. The 48 paired replays also passed at 30 and 120 Hz. Campaign and combat rules are unchanged.

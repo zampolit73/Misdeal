@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**[Armory combat 1.9](qa/ARMORY_COMBAT_1_9.md) · QA only · 2026-12-15** — Open `scenes/dev/qa_hub.tscn` with F6 and search `combat19`. Start J, then switch to K with F8. In both choose one Knight, center, no upgrades and T before starting. Watch the last hit at 10.67 s. With all three heroes and T, compare the two falls after the Mage hits at 5.60 s. Confirm the 0.70 s victory delay feels right at normal speed. Preserve J and keep F5 unchanged pending review.
+
 **[Armory combat 1.8](qa/ARMORY_COMBAT_1_8.md) · QA only · 2026-12-15** — Open `scenes/dev/qa_hub.tscn` with F6 and search `combat18`. Start I, then use F8 for J. For both versions select one Knight, center, no upgrades and press T before starting. Check the delayed Armorer reaction at 4.30 s, the Watchman's immediate recovery at 5.92 s and the deflection during the suit's warning at 8.32 s. Judge the return to stance at normal speed. Preserve I as the reference and keep F5 unchanged pending review.
 
 **[Armory combat 1.7](qa/ARMORY_COMBAT_1_7.md) · QA only · 2026-12-15** — Use F6 in `scenes/dev/qa_hub.tscn`, search `combat17`, start H and press F8 for I. Use the solo Knight in the center and press T before starting each version. Compare the Watchman at 5.05 s, the Knight at 5.92 s and the attack on the suit at 8.32 s. At normal speed, review the approach and recovery in the lower line with the Mage and with Jack. Check the feel of the step and the space between fighters before considering any promotion. Keep the trial out of F5.
