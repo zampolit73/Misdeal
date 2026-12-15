@@ -22,7 +22,12 @@ var bounds := {}
 var last_time := 0.0
 var caster: BattleUnit
 
-func mount(host: Control) -> void:
+var impact_enabled := false
+var responses := {}
+var impact_shifts := {}
+
+func mount(host: Control, with_impacts := false) -> void:
+	impact_enabled = with_impacts
 	battle = host
 	name = "RitualStage"
 	z_index = 2030
@@ -55,6 +60,9 @@ func _contact(actor: BattleUnit, target: BattleUnit, amount: float) -> void:
 	if amount <= 0.0 or not attacks.has(actor):
 		return
 	var direct: bool = attacks[actor].target == target
+	if impact_enabled and actor.team == 0 and target.team == 1:
+		_react(actor, target, amount, direct)
+		if actor != caster: return
 	if actor == caster or (direct and actor.attack_range < 100.0):
 		pulses.append({"kind":"spell" if actor == caster else "melee","at":battle.combat_elapsed,
 			"actor":actor,"victim":target,"primary":direct})
@@ -228,6 +236,7 @@ func layout() -> bool:
 		if last_time > 0 and battle.battle_finished and not done:
 			done = true
 			pulses.clear()
+			responses.clear()
 			queue_redraw()
 		return false
 	var dt: float = battle.combat_elapsed-last_time
@@ -237,7 +246,13 @@ func layout() -> bool:
 			living.append(actor)
 	if dt > 0.0:
 		last_time = battle.combat_elapsed
+		# Keep reaction offsets out of spacing calculations, including an
+		# attacker finishing a step toward a target that has just fallen.
+		for unit: BattleUnit in impact_shifts:
+			offsets[unit] -= impact_shifts[unit]
 		_advance(living,dt)
+		if not responses.is_empty() or not impact_shifts.is_empty():
+			_apply_reactions(living)
 		while not pulses.is_empty() and last_time-pulses[0].at > 0.46:
 			pulses.pop_front()
 		queue_redraw()
@@ -308,7 +323,10 @@ func _follow_effects() -> void:
 				continue
 			if child.z_index in [2040,2050] and child.get_point_count()>0:
 				var origin: Vector2 = child.position+Vector2(0,10) if child.z_index==2040 else child.points[0]+Vector2(0,18)
-				child.set_meta("ritual_shift",_delta_at(_nearest(origin)))
+				var recipient := _nearest(origin)
+				if child.z_index == 2050 and responses.has(recipient):
+					child.hide()
+				child.set_meta("ritual_shift",_delta_at(recipient))
 		elif child is Node2D and child.has_node("FloatLabel") and not child.has_meta("ritual_shift"):
 			child.set_meta("ritual_shift",_delta_at(_nearest(child.position,true)))
 	var fx: Node2D = battle._readability_fx
@@ -325,6 +343,7 @@ func _follow_effects() -> void:
 
 func _draw() -> void:
 	if not battle.combat_live or battle.battle_finished: return
+	if not responses.is_empty(): _draw_reactions()
 	if is_instance_valid(caster) and caster.alive and not caster.visual_moving and is_instance_valid(caster.target) and caster.target.alive:
 		if caster.attack_cooldown > 0.0 and caster.attack_cooldown < FX.WINDUP and caster.position.distance_to(caster.target.position) <= caster.attack_range+caster.target.body_radius:
 			var t := 1.0-caster.attack_cooldown/FX.WINDUP
@@ -386,3 +405,90 @@ func _healing(source: Vector2,foot: Vector2,t: float) -> void:
 	for side in [0.0,PI]:
 		draw_arc(Vector2.ZERO,20.0+t*15,side+t*2.5,side+t*2.5+2.45,18,Color("9de6b1",fade),3.0)
 	draw_set_transform(Vector2.ZERO)
+
+# Only a real loss of HP starts a response. Keep a single impulse per
+# victim so a volley cannot accumulate displacement or a wall of sparks.
+func _react(actor: BattleUnit, victim: BattleUnit, amount: float, direct: bool) -> void:
+	var gap := display_point(victim) - display_point(actor)
+	var side := signf(gap.x)
+	if absf(gap.x) < 4.0:
+		side = signf(victim.position.x - actor.position.x)
+	if side == 0.0:
+		side = 1.0
+	var armor := victim.visual_role == "crypt_guard"
+	var heavy := clampf(amount / maxf(1.0, victim.max_hp * 0.30), 0.0, 1.0)
+	var power := lerpf(0.48, 1.0, heavy) * (1.0 if direct else 0.65)
+	var start := 0.0
+	if responses.has(victim):
+		start = responses[victim].offset
+	var distance := (6.0 if armor else 14.0) * power
+	responses[victim] = {
+		"time":battle.combat_elapsed, "side":side, "armor":armor,
+		"start":start, "offset":start, "power":power, "arcane":actor == caster,
+		"reach":distance * side, "duration":0.22 if armor else 0.32,
+		"origin":display_point(victim), "fatal":not victim.alive
+	}
+
+func _apply_reactions(living: Array[BattleUnit]) -> void:
+	# Freeze the last offset for the authored fall, then release the entry.
+	for actor: BattleUnit in impact_shifts.keys():
+		if not is_instance_valid(actor) or actor.alive or not actor.is_visible_in_tree():
+			impact_shifts.erase(actor)
+		else:
+			offsets[actor] += impact_shifts[actor]
+	for victim: BattleUnit in responses.keys():
+		var hit: Dictionary = responses[victim]
+		var age: float = last_time - hit.time
+		if age >= hit.duration or not is_instance_valid(victim):
+			responses.erase(victim)
+			continue
+		if hit.fatal or not victim.alive:
+			continue
+		# Quick compression, a short planted beat, then a slower recovery.
+		var phase: float = age / hit.duration
+		var shift := lerpf(hit.start, hit.reach, 1.0 - pow(1.0 - clampf(phase / 0.23, 0, 1), 2))
+		shift *= 1.0 - smoothstep(0.31, 1.0, phase)
+		var foot := display_point(victim)
+		for other in living:
+			if other == victim: continue
+			var gap := display_point(other) - foot
+			if gap.x * shift <= 0 or absf(gap.y) >= 86.0: continue
+			var clear := 56.0 * sqrt(maxf(0.0, 1.0 - pow(gap.y / 86.0, 2)))
+			shift = signf(shift) * minf(absf(shift), maxf(0.0, absf(gap.x) - clear))
+		hit.offset = shift
+		impact_shifts[victim] = Vector2(shift, 0)
+		offsets[victim] += impact_shifts[victim]
+
+func _draw_reactions() -> void:
+	for victim: BattleUnit in responses:
+		if not is_instance_valid(victim): continue
+		var hit: Dictionary = responses[victim]
+		var age: float = last_time - hit.time
+		var side: float = hit.side
+		var center: Vector2 = hit.origin if hit.fatal else display_point(victim)
+		var contact := center + Vector2(-side * (24.0 if hit.armor else 16.0), FX.CHEST_Y)
+		var power: float = hit.power
+		# The Mage already paints the impact core and floor crystals.
+		if not hit.arcane and age < 0.19:
+			var t := age / 0.19
+			var fade := 1.0 - smoothstep(0.32, 1.0, t)
+			var light := Color("fff0bb") if hit.armor else Color("f2dfb8")
+			var shade := Color("dd813e") if hit.armor else Color("ac7952")
+			if t < 0.4:
+				_shard(contact.round(), Vector2(side, -0.45).normalized(), 12.0 * power * (1.0-t), Color(light,fade))
+			# Sparks glance off steel. Shorter bone fragments travel with the blow.
+			for i in (5 if hit.armor else 3):
+				var axis := Vector2(-side if hit.armor else side, 0).rotated(side * (0.92 - i * 0.46) * (1.0 if hit.armor else -1.0))
+				var length := (44.0 if hit.armor else 33.0) * power * (1.0 if i%2 == 0 else 0.68)
+				var tip := contact + axis * length * (1.0 - pow(1.0-t, 2)) + Vector2(0, 16*t*t)
+				var tail := tip - axis * (10.0 if hit.armor else 5.0) * (1.0-t)
+				draw_line(tail.round(),tip.round(),Color(shade,fade),3.0)
+				draw_rect(Rect2(tip.round(),Vector2(3,2)),Color(light,fade))
+		if hit.fatal or absf(hit.offset) < 1.5: continue
+		# A pair of scuffs stays on the stone at the original foot height.
+		var t: float = age / hit.duration
+		var foot := center + FLOOR - Vector2(hit.offset, 0)
+		for i in 2:
+			var at := foot + Vector2(-side * (8.0 + t * (17.0 + 11.0*i)), 2.0 - i*4.0)
+			var width := 15.0 * power * (1.0-t)
+			draw_rect(Rect2(at.round(),Vector2(width,2)),Color("d0a878",0.72*(1.0-t)))
