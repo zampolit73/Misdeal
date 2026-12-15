@@ -243,11 +243,12 @@ func _ready() -> void:
 		# Keep the regular QA card as the original control for visual comparisons.
 		var qa_entry: Dictionary = qa_session.get("last_entry") if qa_session != null else {}
 		var pilot: String = qa_entry.get("id", "")
-		var ranged_poses := qa_session == null or pilot == "combat24:bone_ritual"
+		var knight_poses := qa_session == null or pilot == "combat25:bone_ritual"
+		var ranged_poses := knight_poses or pilot == "combat24:bone_ritual"
 		var impacts := ranged_poses or pilot == "combat23:bone_ritual"
 		if impacts or pilot == "combat22:bone_ritual":
 			_ritual_stage = preload("res://scripts/battle/bone_ritual_stage.gd").new()
-			_ritual_stage.mount(self, impacts, ranged_poses)
+			_ritual_stage.mount(self, impacts, ranged_poses, knight_poses)
 	if _is_boss_encounter():
 		if RunState.last_deal_pending:
 			# Continue directly to a saved defeat's choice.

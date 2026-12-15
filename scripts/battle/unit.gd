@@ -217,6 +217,7 @@ var base_sprite_scale := Vector2.ONE
 var idle_phase := 0.0
 var attack_animating := false
 var ritual_ranged_poses := false
+var ritual_knight_poses := false
 var hit_kick_offset := Vector2.ZERO
 var hit_stop_time := 0.0
 var critical_announced := false
@@ -850,6 +851,8 @@ func _process(delta: float) -> void:
 	_face_walk_displacement(position - prior_position, delta)
 	z_index = int(position.y)
 	_readability_windup(pilot_candidate)
+	if ritual_knight_poses and visual_moving:
+		_ritual_closing_pose(position - prior_position)
 	_present_hit_recovery(position - prior_position, delta)
 	_present_walk_settle(position - prior_position, delta)
 	_update_skeletal_footfall(position.distance_to(prior_position), delta)
@@ -957,6 +960,19 @@ func _readability_can_pose() -> bool:
 
 # Ordinary battle contact correction for the exact approved D412 Knight.
 # Keep the existing optional F6 melee A/B renderer and legacy art unchanged.
+# A ready Knight often reaches contact before any stationary cooldown tick.
+# Sample only the actual closing step. Never change facing, target or timers.
+func _ritual_closing_pose(displacement: Vector2) -> void:
+	if attack_cooldown > 0.085 or _facing_pose_locked() or not _is_valid_target(target) or not _live_knight_contact_sync():
+		return
+	var toward := target.position - position
+	var gap := toward.length() - attack_range - target.body_radius
+	if gap > 24.0 or displacement.dot(toward) <= 0.0 or (toward.x < 0.0) != art_sprite.flip_h:
+		return
+	art_sprite.texture = sprite_frames.get_frame_texture("attack", 1 if gap > 13.0 else 2)
+	_sync_rim_visual()
+
+
 func _live_knight_contact_sync() -> bool:
 	if team != 0 or visual_role != "knight" or not ANIMATION_LIBRARY.is_approved_hero_frames(visual_role, sprite_frames):
 		return false
@@ -1144,7 +1160,8 @@ func _readability_windup(candidate: BattleUnit) -> void:
 			and is_instance_valid(candidate) and candidate == target and _is_valid_target(candidate) \
 			and attack_cooldown > 0.0 and attack_cooldown <= READABILITY.WINDUP:
 		_face_contact_target(candidate)
-		art_sprite.texture = sprite_frames.get_frame_texture("attack", 1 if attack_cooldown > 0.11 else 2)
+		var raise_at := 0.145 if ritual_knight_poses else 0.11
+		art_sprite.texture = sprite_frames.get_frame_texture("attack", 1 if attack_cooldown > raise_at else 2)
 		_sync_rim_visual()
 	var qa_active := _readability_active()
 	if not qa_active and not _readability_can_pose():
@@ -1772,11 +1789,11 @@ func _update_frame_animation(delta: float) -> void:
 	if frame_state == "attack" and _live_knight_contact_sync():
 		# Source D412: 3/4 extend the sword; 5 is recovery, not contact.
 		# Keep the existing frame timer, cooldown, facing lock and damage tick.
-		if frame_time <= 0.045:
+		if frame_time <= (0.067 if ritual_knight_poses else 0.045):
 			frame_texture = sprite_frames.get_frame_texture("attack", 3)
-		elif frame_time <= 0.125:
+		elif frame_time <= (0.165 if ritual_knight_poses else 0.125):
 			frame_texture = sprite_frames.get_frame_texture("attack", 4)
-		elif frame_time <= 0.235:
+		elif frame_time <= (0.30 if ritual_knight_poses else 0.235):
 			frame_texture = sprite_frames.get_frame_texture("attack", 5)
 		else:
 			frame_texture = sprite_frames.get_frame_texture("idle", 0)
