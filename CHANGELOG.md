@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**[Armory combat 2.0](docs/qa/ARMORY_COMBAT_2.md) · QA only · 2026-12-15** — Added a replay driver and two pinned Godot jobs to compare the registered Cursed Armory with K. Recorded matched solo and trio fights, tracked silhouette overlap and checked the change in party HP when the first swing is interrupted. No campaign changes.
+
 **[Armory combat 1.9](docs/qa/ARMORY_COMBAT_1_9.md) · QA only · 2026-12-15** — Added an isolated J/K comparison in the Cursed Armory. Three opponents fall at different speeds. The Knight lowers his blade after the last hit. The player can skip straight to the victory panel with Space, a click or a tap. Added checks for all six poses, the frozen combat clock and the result controls. No new assets, changes to balance or changes to campaign saves.
 
 **[Armory combat 1.8](docs/qa/ARMORY_COMBAT_1_8.md) · QA only · 2026-12-15** — Added an isolated I/J comparison of heavy hits in the Cursed Armory. The Knight follows through against light targets and rebounds against plate. The contact flash stays at the painted edge. Added paired pose, timing, guard and overlap checks and 60 fps native recordings. No new assets or changes to damage, targeting, hit stop, saves or sound.

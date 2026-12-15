@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**[Armory combat 2.0](qa/ARMORY_COMBAT_2.md) · QA only · 2026-12-15** — The requested campaign/K comparison is complete on `qa/armory-combat-1`. Review the solo overlap at frame 284 and the trio focus break at frame 249. Preserve the campaign's registered units, 110° footprint, reward checkpoint and QA isolation. Decide separately on presentation and the interrupt. Do not merge the QA route into F5. Reproduction, builds, 52 pairs and warning scope are in the linked report.
+
 **[Armory combat 1.9](qa/ARMORY_COMBAT_1_9.md) · QA only · 2026-12-15** — Open `scenes/dev/qa_hub.tscn` with F6 and search `combat19`. Start J, then switch to K with F8. In both choose one Knight, center, no upgrades and T before starting. Watch the last hit at 10.67 s. With all three heroes and T, compare the two falls after the Mage hits at 5.60 s. Confirm the 0.70 s victory delay feels right at normal speed. Preserve J and keep F5 unchanged pending review.
 
 **[Armory combat 1.8](qa/ARMORY_COMBAT_1_8.md) · QA only · 2026-12-15** — Open `scenes/dev/qa_hub.tscn` with F6 and search `combat18`. Start I, then use F8 for J. For both versions select one Knight, center, no upgrades and press T before starting. Check the delayed Armorer reaction at 4.30 s, the Watchman's immediate recovery at 5.92 s and the deflection during the suit's warning at 8.32 s. Judge the return to stance at normal speed. Preserve I as the reference and keep F5 unchanged pending review.
