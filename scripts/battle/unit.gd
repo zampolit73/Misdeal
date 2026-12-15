@@ -216,6 +216,7 @@ static var shared_male_mage_texture: Texture2D
 var base_sprite_scale := Vector2.ONE
 var idle_phase := 0.0
 var attack_animating := false
+var ritual_ranged_poses := false
 var hit_kick_offset := Vector2.ZERO
 var hit_stop_time := 0.0
 var critical_announced := false
@@ -918,10 +919,29 @@ func _readability_ranged() -> bool:
 	return is_instance_valid(_ranged_fx) and _ranged_fx.enabled
 
 
+# Approved 96 px C3 columns. Pose sampling never advances the attack clock.
+func _ritual_pose(preparing: bool, seconds: float) -> int:
+	if preparing:
+		var first := 0 if visual_role == "mage" else 1
+		return first + (0 if seconds > 0.15 else (1 if seconds > 0.07 else 2))
+	if visual_role == "mage":
+		return 3 if seconds < 0.067 else (4 if seconds < 0.175 else 5)
+	return 4 if seconds < 0.10 else 5
+
+
+func _ritual_focus() -> Vector2:
+	var tip := Vector2(17, -30) if attack_cooldown > 0.07 else Vector2(20, -31)
+	if art_sprite.flip_h:
+		tip.x = -tip.x
+	return art_sprite.to_global(tip)
+
+
 func _readability_release_origin() -> Vector2:
 	if ANIMATION_LIBRARY.is_live_c3_hero_frames(visual_role, sprite_frames):
 		# From the approved 96px release cels: crystal tip / bow grip.
 		var anchor := Vector2(24, -32) if visual_role == "mage" else Vector2(32, 0)
+		if ritual_ranged_poses:
+			anchor = Vector2(18, -35) if visual_role == "mage" else Vector2(25, -4)
 		if art_sprite.flip_h:
 			anchor.x = -anchor.x
 		return art_sprite.to_global(anchor)
@@ -1157,6 +1177,8 @@ func _readability_windup(candidate: BattleUnit) -> void:
 			frame = 0 if attack_cooldown > 0.11 else 1
 		elif visual_role == "ranger":
 			frame = 2 if attack_cooldown > 0.11 else 3
+		if ritual_ranged_poses:
+			frame = _ritual_pose(true, attack_cooldown)
 		art_sprite.texture = sprite_frames.get_frame_texture("attack", frame)
 		_sync_rim_visual()
 
@@ -1738,6 +1760,8 @@ func _update_frame_animation(delta: float) -> void:
 				frame_texture = sprite_frames.get_frame_texture("attack", 5)
 			else:
 				frame_texture = sprite_frames.get_frame_texture("idle", 0)
+		elif ritual_ranged_poses:
+			frame_texture = sprite_frames.get_frame_texture("attack", _ritual_pose(false, frame_time))
 		elif visual_role in ["ranger", "mage"]:
 			var release_pose := 2 if visual_role == "mage" else 4
 			var recovery_pose := 5 if visual_role == "mage" else 0

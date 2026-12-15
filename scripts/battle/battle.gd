@@ -245,7 +245,7 @@ func _ready() -> void:
 		var pilot: String = qa_entry.get("id", "")
 		if qa_session == null or pilot in ["combat22:bone_ritual", "combat23:bone_ritual"]:
 			_ritual_stage = preload("res://scripts/battle/bone_ritual_stage.gd").new()
-			_ritual_stage.mount(self, qa_session == null or pilot == "combat23:bone_ritual")
+			_ritual_stage.mount(self, qa_session == null or pilot == "combat23:bone_ritual", qa_session == null)
 	if _is_boss_encounter():
 		if RunState.last_deal_pending:
 			# Continue directly to a saved defeat's choice.
