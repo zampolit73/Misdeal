@@ -1,5 +1,5 @@
 extends Node2D
-## Shared by Bone Ritual, Bone Swarm, Ossuary Gate and Black Lantern Road. Work in draw space after movement. Never write actor
+## Shared encounter stage. Work in draw space after movement. Never write actor
 ## transforms, clocks, orders, targeting, damage, support or random state.
 const FX := preload("res://scripts/battle/combat_readability_preview.gd")
 const FLOOR := Vector2(0, BattleUnit.FLOOR_CONTACT_Y)
@@ -8,6 +8,8 @@ const FOOTPRINT := Vector2(72, 99)
 const ROUTES := [Vector2(-8,-36),Vector2(-5,38),Vector2(21,-3)]
 # Keep the outer two thralls clear of the inner pair on their final approach.
 const SWARM_ROUTES := [Vector2(-16,-24),Vector2(14,-69),Vector2(14,69),Vector2(-16,24)]
+# Two thralls take opposite shoulders of the guard on Death Wager.
+const WAGER_ROUTES := [Vector2(-10,-54),Vector2(-10,54)]
 const ROAD_ROUTES := {
 	"lantern_bearer": Vector2(-18, -56),
 	"road_sentinel": Vector2(-10, 58),
@@ -38,7 +40,10 @@ func mount(host: Control, with_impacts := false, ranged_poses := false, knight_p
 	battle = host
 	name = "RitualStage"
 	z_index = 2030
-	var approach := SWARM_ROUTES if battle.encounter.encounter_id == "bone_swarm" else ROUTES
+	var approach := ROUTES
+	match battle.encounter.encounter_id:
+		"bone_swarm": approach = SWARM_ROUTES
+		"death_wager": approach = WAGER_ROUTES
 	for actor: BattleUnit in battle.units:
 		if actor.visual_role == "bone_thrall":
 			routes[actor] = approach[routes.size() % approach.size()]
