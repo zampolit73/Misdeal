@@ -96,6 +96,10 @@ func _quit_via(button: Button, mode: String) -> void:
 		print("F5_QUIT_RESULT ", mode, " ", checks, " ", checks, " 0")
 	, CONNECT_ONE_SHOT)
 	await _click(button)
+	# Allow the pending mixer release after a successful save. No fallback quit.
+	var deadline := Time.get_ticks_msec() + 1000
+	while Time.get_ticks_msec() < deadline:
+		await process_frame
 	push_error("Production quit did not terminate SceneTree")
 	quit(1)
 

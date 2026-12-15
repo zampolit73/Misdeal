@@ -1,0 +1,67 @@
+name: Travel 2.12 joined
+
+on:
+  push:
+    branches: [qa/travel-212-joined]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot 4.7.2
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and parse project
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 420s "$godot" --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/import.log"; then exit 1; fi
+      - name: Install native display
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg
+      - name: Native campaign, exit and restart
+        run: |
+          out="$RUNNER_TEMP/lifetime"
+          mkdir -p "$out"
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          cp scripts/ci/f5_quit_lifetime_probe.gd.txt "$RUNNER_TEMP/f5.gd"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-XXXXXXXX)
+          export XDG_CONFIG_HOME="$XDG_DATA_HOME/config"
+          export XDG_CACHE_HOME="$XDG_DATA_HOME/cache"
+          rc=0
+          for mode in leave duo jack trio interrupted main fresh resume; do
+            script=res://scripts/dev/bridge_campaign.gd
+            params=("$out" "$mode")
+            fps=24
+            if [[ "$mode" == interrupted ]]; then script=res://scripts/dev/bridge_quit.gd; fi
+            if [[ "$mode" =~ ^(main|fresh|resume)$ ]]; then
+              script="$RUNNER_TEMP/f5.gd"
+              cycles=0
+              if [[ "$mode" == fresh ]]; then cycles=3; fi
+              params=("$mode" "$cycles")
+              fps=60
+            fi
+            if [[ "$mode" != resume ]]; then export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-XXXXXXXX); fi
+            log="$out/$mode.log"
+            timeout 170 xvfb-run -a -s '-screen 0 1280x720x24' "$godot" --verbose --fixed-fps "$fps" --path . --rendering-method gl_compatibility --audio-driver Dummy --script "$script" -- "${params[@]}" > "$log" 2>&1 || rc=1
+            echo "$mode"
+            grep -E '^(BRIDGE_|WORKER|AT |F5_QUIT_RESULT|ERROR|SCRIPT ERROR|WARNING: .*ObjectDB)' "$log" | tail -15 || true
+            grep -Eq '^(BRIDGE_PASS|WORKER true|F5_QUIT_RESULT)' "$log" || rc=1
+            if grep -Eq 'SCRIPT ERROR|ERROR:|ObjectDB instances? (was|were) leaked|Leaked instance:|Resource still in use:' "$log"; then rc=1; fi
+          done
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lifetime
+          path: ${{ runner.temp }}/lifetime/*.log
+          retention-days: 14
