@@ -218,6 +218,30 @@
   ],
   "new_resources": [
     {
+      "id": "act2-ranged-v2-origin",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "5622fbc11f5352e409fbb07a97a886f0ead9378e / three original masters",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Internal Act II human character references only. Generated originals, packing and audit archived. Commercial review pending.",
+      "evidence": "assets/source_archive/act2_ranged_v2/README.md",
+      "files": {
+        "assets/source_archive/act2_ranged_v2/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/act2_ranged_v2/audit.py": "e62548f5a2fd0230059ccef7a5009f6dcd42d4c72b7cecc7dd2f06471a38366d",
+        "assets/source_archive/act2_ranged_v2/crossbow.png": "8ede5d8d70c4d326b550a255e03605815e3cb809614b35d3927f80f3dfd13e9b",
+        "assets/source_archive/act2_ranged_v2/pack.sh": "0d4329d59ebeeb42b4a9e5686fb05c0a0e7d6a59bc0819470625ee7e67c192cf",
+        "assets/source_archive/act2_ranged_v2/prompts.txt": "8ca56ff37de0bbdf6a199765a891465fab7daea4d1693497a5d96d6ba846226f",
+        "assets/source_archive/act2_ranged_v2/road_deserter_crossbow-audit.json": "180f020b1fd8b35fd9a26f9e64661b632c5a313441b11d123da5bdc35cb5ea4e",
+        "assets/source_archive/act2_ranged_v2/road_scout-audit.json": "bebe4743ea474a628d1451dc23898ceebe98450d55883a44557897558b9a4c0f",
+        "assets/source_archive/act2_ranged_v2/scout.png": "95f005d0d3c499fec3ddb398f230232db4737ef606053d61e868bb2d8844c3ea",
+        "assets/source_archive/act2_ranged_v2/steps.png": "3cf2b0844b1ac9cd046334846635669c7be86b4484dcfe10d4904c38075a8e00"
+      }
+    },
+    {
       "id": "act2-shield-v2",
       "status": "verified",
       "origin": "generated",
