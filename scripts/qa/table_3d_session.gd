@@ -126,6 +126,34 @@ func _wait_scene(path: String) -> bool:
 				return true
 	return false
 
+# QA-only details. Render the actual skinned model in the existing hall,
+# with the same lights and pose. Do not advance the focus reel or change saves.
+func _details(stage: Node) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var layers: Array[CanvasItem] = []
+	for child in table.get_children():
+		if child is CanvasItem and child.visible:
+			layers.append(child)
+			child.hide()
+	var cam: Camera3D = stage.camera
+	var saved := cam.transform
+	var fov := cam.fov
+	stage.set_process(false)
+	cam.position = Vector3(-0.66,3.57,2.70)
+	cam.look_at(Vector3(0.0,3.46,-2.19))
+	cam.fov = 32.5
+	await _frame("08_portrait")
+	cam.position = Vector3(2.03,2.98,1.08)
+	cam.look_at(Vector3(2.86,1.62,-1.35))
+	cam.fov = 24.5
+	await _frame("09_signet")
+	cam.transform = saved
+	cam.fov = fov
+	stage.set_process(true)
+	for layer in layers:
+		layer.show()
+
 func _check() -> void:
 	if not await _wait_scene(TABLE) or not enabled:
 		_fail("initial deal")
@@ -155,12 +183,17 @@ func _check() -> void:
 		await _frame("07_focus_"+str(i))
 		offer.focus_exited.emit()
 	await get_tree().create_timer(0.65).timeout
+	var old_scale: float = stage.previous_scale
+	await _details(stage)
 	var ids := RunState.current_offer_ids.duplicate()
 	var toggle := InputEventKey.new()
 	toggle.keycode = KEY_F4
 	toggle.pressed = true
 	_input(toggle)
 	await get_tree().process_frame
+	if not is_equal_approx(get_viewport().scaling_3d_scale,old_scale):
+		_fail("render scale leaked to 2D")
+		return
 	if enabled or not table.get_node("WizardBackdrop").visible:
 		_fail("fallback")
 		return

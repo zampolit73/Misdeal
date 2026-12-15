@@ -13,7 +13,16 @@ func _unhandled_input(_event: InputEvent) -> void:
 func _pick_card(_screen: Vector2) -> int:
 	return -1
 
+# Supersample the 3D layer only. UI and card hit targets stay in canvas pixels.
+var previous_scale := 1.0
+
+func _exit_tree() -> void:
+	get_viewport().scaling_3d_scale = previous_scale
+
 func _ready() -> void:
+	previous_scale = get_viewport().scaling_3d_scale
+	if DisplayServer.get_name() != "headless":
+		get_viewport().scaling_3d_scale = maxf(previous_scale,1.5)
 	preview_art = "both"
 	preview_body = true
 	preview_head = true
@@ -32,9 +41,9 @@ func _ready() -> void:
 		body_study.rig.force_update_all_bone_transforms()
 		_update_contact()
 		body_study.rig.set_bone_pose_scale(body_study.head, Vector3(0.96,1.035,1.11))
-	_add_bay_light(Vector3(-1.42,3.32,-1.19),Color("ffd299"),0.94,3.5)
+	_add_bay_light(Vector3(-1.42,3.32,-1.19),Color("ffdfb6"),0.94,3.5)
 	_add_bay_light(Vector3(1.75,3.85,-3.54),Color("869edf"),1.85,3.1)
-	_add_bay_light(Vector3(0.54,3.93,-1.09),Color("9ac6f4"),0.48,2.60)
+	_add_bay_light(Vector3(0.54,3.93,-1.09),Color("9ac6f4"),0.55,2.60)
 	if body_study != null:
 		_hand_lighting()
 	add_child(reflection)
@@ -61,7 +70,7 @@ func _hand_lighting() -> void:
 	for side: float in [-1.0,1.0]:
 		var bounce := OmniLight3D.new()
 		bounce.light_cull_mask = HAND_LAYER
-		bounce.light_color = Color("ffd2a1")
+		bounce.light_color = Color("ffd5a7") if side < 0.0 else Color("b7d1fc")
 		bounce.position = Vector3(side*3.74,2.14,-1.41)
 		bounce.omni_range = 2.36
 		bounce.light_energy = 1.72

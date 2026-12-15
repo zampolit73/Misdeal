@@ -37,7 +37,8 @@ void fragment(){
 	// Each trim panel occupies its own full-width strip. Body cloth UVs retain
 	// their repeat counts from the GLB. Restore a 0..1 range for sleeve gathers.
 	vec2 p=UV/repeat_scale;
-	float nap=field(p*vec2(103.0,38.0));
+	float nap=mix(field(p*vec2(103.0,38.0)),0.5,
+		smoothstep(0.32,1.32,length(fwidth(p)*vec2(103.0,38.0))));
 	float mottling=field(p*vec2(18.0,10.0));
 	float facing=clamp(abs(dot(NORMAL,VIEW)),0.0,1.0);
 	float pile=pow(1.0-facing,2.65);
@@ -55,10 +56,14 @@ void fragment(){
 	vec3 world_n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
 	float wax=pow(max(0.0,dot(world_n,normalize(vec3(-0.89,0.44,-0.11)))),3.0);
 	float moon=pow(max(0.0,dot(world_n,normalize(vec3(0.83,0.54,-0.33)))),3.0);
+	// Separate self-occlusion in the gathers from the moving velvet lobe.
+	float hollow=0.49+0.51*COLOR.r;
+	wax*=0.46+0.54*COLOR.g;
+	moon*=0.44+0.56*COLOR.b;
 	float grazing=pow(1.0-facing,1.55);
-	vec3 velvet=vec3(0.39,0.145,0.049)*wax+vec3(0.12,0.204,0.34)*moon;
+	vec3 velvet=vec3(0.45,0.17,0.067)*wax+vec3(0.165,0.295,0.51)*moon;
 	float crest=pow(pleat,10.0)*sleeve;
-	vec3 rim=velvet*tuft*(0.26+0.84*grazing)+vec3(0.058,0.024,0.016)*crest;
+	vec3 rim=velvet*tuft*(0.26+0.84*grazing)+vec3(0.032,0.015,0.012)*crest;
 	// In the distance gold stitches share pixels with the red silk ground.
 	// Retain a dark silhouette and reserve highlights for the raised thread.
 	float gilt=smoothstep(0.063,0.31,weave.g)*border;
@@ -71,12 +76,15 @@ void fragment(){
 	float gleam=(0.47+0.46*wax+0.22*moon)*(0.83+0.29*nap);
 	float curve=1.0-smoothstep(0.41,0.5,abs(UV.y-0.5));
 	vec3 satin=weave*vec3(0.57,0.67,0.59)*(0.84+0.16*curve);
-	ALBEDO=mix(cloth*(1.0-0.13*hood),satin,border)+vec3(0.19,0.080,0.029)*bound;
+	vec3 ground=cloth*vec3(0.78,0.88,1.02)*(1.0-0.13*hood);
+	ALBEDO=(mix(ground,satin*vec3(1.16,0.83,0.82),border)+vec3(0.19,0.080,0.029)*bound)*hollow;
 	SPECULAR=0.11+0.14*pile+0.12*gilt;
 	METALLIC=0.15*gilt;
 	ROUGHNESS=0.94-0.13*nap-0.27*gilt;
-	EMISSION=ALBEDO*(0.105+0.09*border)+rim*(1.0-0.63*border)
-		+(0.68*gilt+0.85*bound)*vec3(0.43,0.23,0.069)*gleam;
+	float lamp=max(0.0,dot(world_n,normalize(vec3(-0.76,0.51,0.81))))*COLOR.g;
+	float silk=(0.68*gilt+0.85*bound)*gleam*(0.66+0.52*lamp+0.22*COLOR.a);
+	EMISSION=ALBEDO*(0.085+0.16*border+0.12*COLOR.a)+rim*(1.0-0.52*border)*hollow
+		+silk*vec3(0.49,0.258,0.105)+vec3(0.056,0.017,0.012)*lamp*tuft;
 }
 """
 	var weave := Image.new()

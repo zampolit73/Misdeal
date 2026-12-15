@@ -3277,7 +3277,7 @@
       }
     },
     {
-      "id": "qa-dealer-hm08-031",
+      "id": "qa-dealer-hm08-032",
       "status": "verified",
       "origin": "third-party",
       "author": "MakeHuman Team / Data Collection AB, Joel Palmius and Jonas Hauquier. Misdeal adaptation by Codex.",
@@ -3295,7 +3295,7 @@
       "notes": "License field covers upstream anatomical data only. Includes original Misdeal work and the two project textures from qa-dealer-body-014 in the QA GLB. No MakeHuman application code. No change to release gate.",
       "files": {
         "tools/table_3d/hm08.json": "34d61de9a245887e96ce47a74bf3f4c000692ebd5a569d018d12035a5dda7702",
-        "tools/table_3d/body.glb": "643c5f437b6a7c1b3cd43c5cb622fd5291accf6bf407f5d062b2d0e98b835d7a"
+        "tools/table_3d/body.glb": "166d9434548fda7357d6a1c4fa2977109edd1f210670b253dda7660a8ff866ad"
       }
     },
     {

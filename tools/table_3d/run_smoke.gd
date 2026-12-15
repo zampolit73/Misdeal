@@ -14,7 +14,7 @@ func _check() -> void:
 	if stage.approved_art.load_webp_from_buffer(FileAccess.get_file_as_bytes("res://assets/pixel/table/d416_clean_center/table_clean.webp")) != OK:
 		quit(2)
 		return
-	if FileAccess.get_sha256(MODEL) != "643c5f437b6a7c1b3cd43c5cb622fd5291accf6bf407f5d062b2d0e98b835d7a":
+	if FileAccess.get_sha256(MODEL) != "166d9434548fda7357d6a1c4fa2977109edd1f210670b253dda7660a8ff866ad":
 		push_error("Packaged dealer differs from the pinned QA export")
 		quit(3)
 		return
@@ -51,16 +51,35 @@ func _check() -> void:
 		quit(5)
 		return
 	var trims := 0
+	var visibility_surfaces := 0
 	for node: Node in dealer.rig.get_children():
 		var garment := node as MeshInstance3D
 		if garment == null:
 			continue
 		for i: int in range(garment.mesh.get_surface_count()):
 			var base := garment.mesh.surface_get_material(i) as StandardMaterial3D
+			if garment.mesh.surface_get_format(i) & Mesh.ARRAY_FORMAT_COLOR:
+				var masks: PackedColorArray = garment.mesh.surface_get_arrays(i)[Mesh.ARRAY_COLOR]
+				var low := Color.WHITE
+				var high := Color(0,0,0,0)
+				for m: Color in masks:
+					for k: int in range(4):
+						low[k] = minf(low[k],m[k])
+						high[k] = maxf(high[k],m[k])
+				for k: int in range(4):
+					if high[k]-low[k] < 0.025:
+						push_error("Empty visibility channel %d on %s" % [k,base.resource_name])
+						quit(9)
+						return
+				visibility_surfaces += 1
 			if base == null or base.resource_name not in ["Oxblood", "Madder"]:
 				continue
 			if base.albedo_texture != null and garment.get_surface_override_material(i) != null:
 				trims += 1
+	if visibility_surfaces != 20:
+		push_error("Missing dealer visibility data")
+		quit(10)
+		return
 	if trims != 5:
 		push_error("Missing embroidery on one or more panels")
 		quit(8)
@@ -70,7 +89,7 @@ func _check() -> void:
 		dealer.aim(0.17*sin(i*0.06),0.03)
 		dealer.pose(i/24.0,0 if i<120 else 1,absf(sin(i*PI/60.0)))
 		dealer.rig.force_update_all_bone_transforms()
-	print("DEALER_PACK_PASS os=",OS.get_name()," mount_us=",mount_us," poses_240_us=",Time.get_ticks_usec()-start)
+	print("DEALER_PACK_PASS masks=",visibility_surfaces," os=",OS.get_name()," mount_us=",mount_us," poses_240_us=",Time.get_ticks_usec()-start)
 	stage.queue_free()
 	await process_frame
 	quit()

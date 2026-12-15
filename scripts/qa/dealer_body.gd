@@ -24,7 +24,12 @@ func _filter_maps(meshes: Array[Node]) -> void:
 		var part := child as MeshInstance3D
 		for index: int in range(part.mesh.get_surface_count()):
 			var mat := part.mesh.surface_get_material(index) as StandardMaterial3D
-			if mat == null or mat.albedo_texture == null:
+			if mat == null:
+				continue
+			# COLOR_0 stores four visibility masks, including when the raw
+			# geometry is viewed without the costume study enabled.
+			mat.vertex_color_use_as_albedo = false
+			if mat.albedo_texture == null:
 				continue
 			var source := mat.albedo_texture
 			if not filtered.has(source):
@@ -97,7 +102,6 @@ void fragment() {
 	// Dark valleys between the tendons, warm knuckle pads, cool worn tips.
 	float occlusion = 1.0-0.29*(1.0-ridge)*smoothstep(0.27,0.42,y)*digits_mask;
 	float edge = pow(1.0-clamp(dot(NORMAL,VIEW),0.0,1.0),2.0);
-	float grazing = max(0.0,dot(NORMAL,normalize(vec3(-0.82,0.53,-0.21))));
 	float pad = exp(-pow(abs(along-0.735)*22.0,2.0))*digits_mask;
 	float tone = 0.94+0.24*tendon+0.19*crown+0.18*pad-0.37*bend-0.22*cuticle;
 	// A shallow cool vein crosses the back of the hand. Rest UVs keep it fixed
@@ -106,11 +110,21 @@ void fragment() {
 	float spread=0.011+0.45*fwidth(UV.x);
 	float vein=exp(-pow(abs(UV.x-axis)/spread,2.0)-pow(abs(y-0.322)/0.137,4.0))*0.011/spread;
 	base*=vec3(1.0-0.19*vein,1.0-0.04*vein,1.0+0.03*vein);
-	ALBEDO = base*tone*occlusion*pigment+joint*vec3(0.089,0.035,0.014);
-	ALBEDO *= 1.0-0.50*edge;
-	EMISSION = vec3(0.19,0.089,0.043)*grazing*(0.32+edge)*pigment+ALBEDO*0.049;
-	ROUGHNESS = clamp(0.62-0.14*joint-0.11*crown+0.09*pores,0.43,0.82);
-	SPECULAR = 0.29;
+	// The inter-finger and ring shadows travel with the hand. Sample
+	// world light with the current skinned normal during a dismissal.
+	vec3 n = normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
+	float contact = 0.36+0.64*COLOR.r;
+	float candle = max(0.0,dot(n,normalize(vec3(-0.76,0.51,0.81))))*COLOR.g;
+	float window = pow(max(0.0,dot(n,normalize(vec3(0.88,0.51,-0.21)))),2.0)*COLOR.b;
+	float warm = (0.45+0.55*COLOR.a)*smoothstep(0.25,0.76,y);
+	vec3 flesh = base*vec3(0.86,0.94,1.04)*tone*occlusion*pigment;
+	flesh += joint*vec3(0.070,0.030,0.016);
+	ALBEDO = flesh*contact*(1.0-0.46*edge);
+	EMISSION = (vec3(0.137,0.075,0.038)*candle*(0.46+edge)
+		+vec3(0.13,0.17,0.24)*window*(0.22+edge)
+		+flesh*vec3(0.18,0.12,0.09)*warm)*contact;
+	ROUGHNESS = clamp(0.70-0.10*joint-0.08*crown+0.08*pores,0.55,0.85);
+	SPECULAR = 0.16;
 }
 """
 	skin.set_shader_parameter("complexion", Color("80523e"))
@@ -120,14 +134,15 @@ void fragment() {
 shader_type spatial;
 void fragment(){
 	// Narrow highlights from the candle banks separated by dark tarnish.
-	vec3 r=reflect(-VIEW,NORMAL);
+	vec3 r=normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL));
 	float hit=pow(max(0.0,dot(r,normalize(vec3(-0.66,0.68,0.34)))),14.0);
 	float rim=pow(max(0.0,dot(r,normalize(vec3(0.87,0.45,0.19)))),20.0);
 	float band=pow(max(0.0,1.0-abs(r.y-0.58)),6.0);
-	ALBEDO=vec3(0.41,0.187,0.067);
+	ALBEDO=vec3(0.46,0.243,0.086)*(0.58+0.42*COLOR.r);
 	METALLIC=0.66;
 	ROUGHNESS=0.32;
-	EMISSION=vec3(0.93,0.69,0.34)*(hit+0.61*rim+0.36*band);
+	EMISSION=vec3(0.93,0.69,0.34)*(hit*(0.51+0.49*COLOR.g)+0.33*band*COLOR.a)
+		+vec3(0.56,0.51,0.40)*rim*(0.55+0.45*COLOR.b);
 }
 """
 	# The tiny interlocked links have a broader response than the signets.
@@ -137,14 +152,15 @@ void fragment(){
 shader_type spatial;
 render_mode cull_disabled;
 void fragment(){
-	vec3 n=normalize(NORMAL);
+	vec3 n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
 	float key=max(0.0,dot(n,normalize(vec3(-0.68,0.53,0.48))));
 	float rim=max(0.0,dot(n,normalize(vec3(0.83,0.34,0.13))));
-	ALBEDO=vec3(0.39,0.21,0.084);
+	ALBEDO=vec3(0.44,0.244,0.097)*(0.53+0.47*COLOR.r);
 	ROUGHNESS=0.52;
 	METALLIC=0.53;
 	SPECULAR=0.20;
-	EMISSION=vec3(0.40,0.23,0.10)*(0.36+0.59*key+0.31*rim);
+	EMISSION=vec3(0.43,0.26,0.11)*(0.21+0.89*key*COLOR.g+0.26*COLOR.a)
+		+vec3(0.25,0.21,0.16)*rim*COLOR.b;
 }
 """
 	for mesh: MeshInstance3D in meshes:
@@ -202,40 +218,48 @@ uniform float locks;
 void fragment(){
 	float x = UV2.x-0.5;
 	float y = (1.0-UV2.y)*3.0;
-	float rim = 1.0-smoothstep(0.14,0.32,abs(x));
-	float shade = 1.0-smoothstep(2.01,2.23,y+abs(x)*0.30);
-	float orbit = length(vec2((abs(x)-0.128)*8.0,(y-2.057)*14.0));
-	float ao = (0.19+0.81*rim)*(0.10+0.9*shade)*(0.62+0.38*smoothstep(0.3,1.15,orbit));
-	// At gameplay distance a single pixel covers several whiskers. Blend
-	// their normals towards the larger jaw to avoid sparkling under the key.
-	vec3 mass=normalize(vec3(x*2.70,-0.20,1.0));
-	NORMAL=normalize(mix(NORMAL,mass,0.46*locks));
-	float planes = max(0.0,dot(normalize(vec3(-0.75,0.57,0.39)),NORMAL));
-	float nose = exp(-pow(abs(x)*26.0,2.0)-pow(abs(y-1.983)*11.0,2.0));
-	float cheek = exp(-pow(abs(abs(x)-0.17)*10.0,2.0)-pow(abs(y-1.95)*15.0,2.0));
-	// UV follows the painted skin and individual locks. UV2 is the rest
-	// position used to cast a stable hood shadow across the animated face.
-	vec3 sample_rgb=texture(sculpt,UV,0.04+0.24*locks).rgb;
-	float hood=1.0-0.79*smoothstep(2.035,2.164,y+abs(x)*0.13);
-	vec3 skin=sample_rgb*(ao*(0.47+0.55*planes)+0.18*nose);
-	skin*=mix(vec3(1.0),vec3(1.10,0.90,0.83),cheek);
-	float silver=1.0-smoothstep(1.54,1.94,y);
-	float fiber=(0.53+0.44*planes)*(0.56+0.44*rim);
-	vec3 ash=mix(sample_rgb,vec3(dot(sample_rgb,vec3(0.23,0.64,0.13))),0.52*silver);
-	vec3 hair=ash*vec3(0.94,1.01,1.11)*fiber;
-	float comb=sin((x+0.012*sin(20.0*y+25.0*x))*186.0);
-	hair*=1.0+0.125*comb*(1.0-smoothstep(1.57,1.81,y));
-	vec3 relief=mix(pigment.rgb*ao,mix(skin,hair,locks),painted);
-	ALBEDO=mix(relief,pigment.rgb,shine)*max(hood,shine*0.70);
-	float crease_light=max(0.0,dot(NORMAL,normalize(vec3(-0.89,0.19,0.39))));
-	float lantern=crease_light*hood*(0.27+0.73*rim);
-	EMISSION=ALBEDO*(0.11+shine*0.42+locks*0.46)+vec3(0.084,0.035,0.015)*lantern*(1.0-0.71*locks);
-	// Cool light on the far jaw is kept off the sockets and scalp.
-	float moon=pow(max(0.0,dot(NORMAL,normalize(vec3(0.83,0.44,0.24)))),3.0);
-	float fringe=smoothstep(0.10,0.27,abs(x));
-	EMISSION+=vec3(0.070,0.107,0.161)*moon*hood*fringe*locks;
-	SPECULAR=0.19+0.14*shine-0.12*locks;
-	ROUGHNESS=0.66+0.24*locks-0.31*shine;
+	// Rest-space coordinates stay on the face through turns. Only the
+	// occlusion is baked. Direct and grazing light follow the animated pose.
+	float center=1.0-smoothstep(0.14,0.32,abs(x));
+	float hood=1.0-0.81*smoothstep(2.036,2.208,y+abs(x)*0.20);
+	float orbit=length(vec2((abs(x)-0.13)*9.2,(y-2.047)*17.0));
+	float socket=1.0-smoothstep(0.19,1.19,orbit);
+	float nose=exp(-pow(abs(x)*24.0,2.0)-pow(abs(y-1.94)*11.0,2.0));
+	float cheek=exp(-pow(abs(abs(x)-0.17)*11.0,2.0)-pow(abs(y-1.95)*17.0,2.0));
+	vec3 n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
+	// At small projected widths, average whisker normals over the beard
+	// volume. Preserve more of the modeled relief on the inspection camera.
+	float far_field=smoothstep(0.003,0.008,fwidth(x));
+	vec3 jaw=normalize(vec3(x*2.65,-0.16,1.0));
+	n=normalize(mix(n,jaw,locks*(0.56+0.22*far_field)));
+	NORMAL=normalize(mat3(VIEW_MATRIX)*n);
+	float key=clamp(0.21+0.79*dot(n,normalize(vec3(-0.76,0.51,0.81))),0.0,1.0);
+	float sky=max(0.0,dot(n,normalize(vec3(0.88,0.51,-0.21))));
+	float table=clamp(0.26+0.74*dot(n,normalize(vec3(-0.31,-0.32,1.0))),0.0,1.0);
+	float ao=0.36+0.64*COLOR.r;
+	float warm=key*(0.14+0.86*COLOR.g);
+	float bounce=table*(0.24+0.76*COLOR.a);
+	float cool=sky*sky*(0.17+0.83*COLOR.b);
+	vec3 texel=texture(sculpt,UV,-0.16+0.48*locks*far_field).rgb;
+	vec3 grey=vec3(dot(texel,vec3(0.23,0.64,0.13)));
+	vec3 skin=mix(texel,grey,0.24)*vec3(0.92,1.01,1.07);
+	skin*=mix(vec3(1.0),vec3(1.09,0.94,0.87),cheek);
+	float veil=hood*(0.18+0.82*center)*(1.0-0.29*socket);
+	vec3 diffuse=skin*(0.50+0.45*warm+0.13*nose)*veil*ao;
+	// Low candle bounce reaches the lower eyelids under the visor.
+	vec3 scatter=skin*(vec3(0.36,0.255,0.17)*warm+vec3(0.23,0.175,0.143)*bounce
+		+vec3(0.08,0.105,0.155)*(0.28+cool))*veil*ao;
+	scatter+=vec3(0.075,0.044,0.026)*nose*warm;
+	vec3 silver=mix(texel,grey,0.64)*vec3(1.01,0.97,0.96);
+	float depth=(0.49+0.51*COLOR.r)*(0.50+0.50*center)*hood;
+	vec3 hair=silver*depth*(0.44+0.37*warm+0.19*bounce);
+	vec3 glint=silver*depth*(vec3(0.35,0.28,0.24)*warm+vec3(0.19,0.18,0.18)
+		+vec3(0.18,0.26,0.39)*cool+vec3(0.10,0.073,0.055)*bounce);
+	vec3 under=mix(pigment.rgb*veil,mix(diffuse,hair,locks),painted);
+	ALBEDO=mix(under,pigment.rgb*0.71,shine);
+	EMISSION=mix(scatter,glint,locks)*painted+pigment.rgb*shine*(0.30+0.21*shine);
+	SPECULAR=mix(0.105*veil*ao,0.015,locks)+0.15*shine;
+	ROUGHNESS=0.73+0.25*locks-0.37*shine;
 }
 """
 	for index: int in range(portrait.mesh.get_surface_count()):

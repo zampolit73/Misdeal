@@ -1,13 +1,13 @@
 # Dealer upper body / 13 December 2026
 
-Misdeal QA character built by Codex from the owner's table brief and V0.13a coordinates. The original V0.14 used no external inputs. The current V0.31 uses CC0 MakeHuman anatomy and original project inputs. See V0.29 for the textures and V0.31 for the source mesh record and licenses. Blender 4.3.2, native uncompressed glTF export.
+Misdeal QA character built by Codex from the owner's table brief and V0.13a coordinates. The original V0.14 used no external inputs. The current V0.32 uses CC0 MakeHuman anatomy and original project inputs. See V0.29 for the textures and V0.31 for the source mesh record and licenses. Blender 4.3.2, native uncompressed glTF export.
 The GLB is a QA-only study under .gdignore, loaded from source by the preview
 scene. No release approval or third-party license grant implied. Review
 rights and complete distribution inventory before any runtime promotion.
 
-body.glb SHA-256 643c5f437b6a7c1b3cd43c5cb622fd5291accf6bf407f5d062b2d0e98b835d7a
+body.glb SHA-256 166d9434548fda7357d6a1c4fa2977109edd1f210670b253dda7660a8ff866ad
 
-Run the command in dealer_body.py from the project root for a new candidate.
+Run dealer_body.py followed by bake_dealer_light.py from the project root for a new candidate.
 Recheck geometry, material appearance and digest before replacing this revision.
 
 V0.13a comparison shader scripts/qa/dealer_velvet.gdshader was authored
@@ -68,3 +68,14 @@ Source paths within makehuman/data and exact SHA-256 digests
 Run `python tools/table_3d/extract.py /path/to/makehuman/data` only to regenerate the supplied CC0 excerpt from these exact sources. The file contains the aged head and one hand with joint centers. The Blender generator reads that excerpt locally. dealer_anatomy.py remaps facial planes, lids and expression and fits the hands through the joint centers and pad constraints. dealer_cloth.py settles the sleeve cages under gravity in Blender with pinned edges before skinning. The runtime export contains the fixed drape, 162,228 triangles, the existing 25-bone rig and three embedded images. No new game dependency. Project-authored costume and characters, V0.29 face and brocade sources, QA scope, generation terms and distribution checks still apply. The CC0 grant on source data is not a grant on the combined project.
 
 The separate studio rebuilds the thread repeat from the authored curves at 4096 × 2048. The runtime uses 1024 × 512 for the same repeat. Studio-only fibers, lighting, camera action and portable review maps are not replacements for gameplay evidence.
+
+V0.32 (15 December 2026) keeps the V0.31 exported geometry, rig and textures.
+Rebuild the intermediate GLB (SHA-256 643c5f437b6a7c1b3cd43c5cb622fd5291accf6bf407f5d062b2d0e98b835d7a) and then bake the four rest-pose visibility channels with Blender 4.3.2.
+
+    blender -b --factory-startup -t 6 --python-exit-code 1 -P tools/table_3d/dealer_body.py -- raw.glb
+    blender -b --factory-startup -t 6 --python-exit-code 1 -P tools/table_3d/bake_dealer_light.py -- raw.glb tools/table_3d/body.glb
+
+The normalized COLOR_0 values on 20 surfaces encode ambient visibility, candle key,
+window rim and table bounce. They are data for the QA shaders, not vertex paint
+or material opacity. Do not use a stock glTF viewer as a lighting reference.
+No external light maps or additional upstream assets were used.
