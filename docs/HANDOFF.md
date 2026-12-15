@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Death Wager visibility · 2026-12-16** [Death Wager](qa/DEATH_WAGER_VISIBILITY.md) verified in 33 matched fixtures. Review pack / assault for the highest remaining overlap. For the campaign presentation use F5. The regular F6 card retains the prior layout. [Pair data](qa/death_wager_visibility.csv)
+
 **Arena scale · 2026-12-16** [Armory V3 and Laboratory V2](qa/arena_scale_pass/production.md) approved and adopted. Keep F6 Armory B as control. Continue the matched scale review in qa/arena-scale-market-theatre-v4 for Closing Market and Threadbare Theatre. Await review of those two.
 
 **Lantern visibility · 2026-12-16** [Black Lantern Road](qa/LANTERN_VISIBILITY.md) presentation verified in 36 matched campaign fixtures. For a focused follow-up inspect Hunt with Ranger leading all three heroes and Jack. Keep the original F6 card as the control. [Per-pair results](qa/lantern_visibility.csv)

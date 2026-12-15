@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Death Wager visibility · 2026-12-16** Enable the existing 2.5 campaign presentation stage for [Death Wager](qa/DEATH_WAGER_VISIBILITY.md). Keep the two approach cues in draw space to preserve targeting, encounter timing, Last Deal and the special reward. Retain the original F6 control.
+
 **Arena scale · 2026-12-16** Owner approved the [two campaign plates](qa/arena_scale_pass/production.md) as reviewed. Adjust the environment to the existing party scale and preserve the original tactical geometry.
 
 **Lantern visibility · 2026-12-16** Extend the 2.5 campaign stage to [Black Lantern Road](qa/LANTERN_VISIBILITY.md) only in addition to the previously enabled arenas. An enemy’s drawn foot must agree with simulation membership in the active light pools, including during impact reactions. Preserve the light controller and ordinary QA cards.

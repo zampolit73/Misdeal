@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Death Wager visibility · 2026-12-16** [Death Wager](qa/DEATH_WAGER_VISIBILITY.md) uses separate approaches for the two Bone Thralls. Severe overlap went from 15.54% to 0.27% across 33 paired battles. Combat outcomes, tick traces and recorded events matched.
+
 **Arena scale · 2026-12-16** Campaign now uses [Armory V3 and Laboratory V2](qa/arena_scale_pass/production.md). The forge animation follows the lower grate. Godot headless scale checks passed 77/77.
 
 **Lantern visibility · 2026-12-16** [Black Lantern Road](qa/LANTERN_VISIBILITY.md) uses the campaign presentation stage with pool-aware offsets. Both enemy formations, nine parties and two plans matched the previous combat and light traces. The five V3 sheets and light controller are unchanged.

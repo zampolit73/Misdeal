@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Death Wager visibility · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_VISIBILITY.md), the two Bone Thralls approach on opposite sides of the Crypt Guard so the party stays visible while pursuing archers.
+
 **Arena scale · 2026-12-16** [Cursed Armory and Defiled Laboratory](docs/qa/arena_scale_pass/production.md) now use smaller props and work surfaces. The animated fire tracks the new grate.
 
 **Lantern visibility · 2026-12-16** [Black Lantern Road](docs/qa/LANTERN_VISIBILITY.md) now separates the front rank and limits visual movement at the edges of active light pools.
