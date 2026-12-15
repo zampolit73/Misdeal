@@ -218,6 +218,30 @@
   ],
   "new_resources": [
     {
+      "id": "act2-banner-spear-v2-origin",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "6ca06479b00b1274fe2adfde9dc6fc03b01812a2 / three original masters",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Internal Act II sprites only. Original generated sheets, pose checks and packing preserved. Commercial review pending.",
+      "evidence": "assets/source_archive/act2_banner_spear_v2/README.md",
+      "files": {
+        "assets/source_archive/act2_banner_spear_v2/audit.py": "e62548f5a2fd0230059ccef7a5009f6dcd42d4c72b7cecc7dd2f06471a38366d",
+        "assets/source_archive/act2_banner_spear_v2/banner.png": "ba1ce8d09f67bb71de78e3761911d3c2f4b390ed2e1fdf50277f00ce7ef134ae",
+        "assets/source_archive/act2_banner_spear_v2/pack.sh": "1dbbc2cbc6426176b4c787873739ef8f0b7953355ebaa01e4d312d0bc1af4faf",
+        "assets/source_archive/act2_banner_spear_v2/prompts.txt": "e114edf07c2cbe05092f36a193f82c48752fd73e3ff43e1fe61cf9801d9ed23a",
+        "assets/source_archive/act2_banner_spear_v2/road_banner-audit.json": "81649924c6ecb820b51032cbcec4dfd4e161fd589170e50dbd835d050e033fa7",
+        "assets/source_archive/act2_banner_spear_v2/road_spearman-audit.json": "de58a13d9e8459a9a087b22cb07cf21033af034e82c8a1feb35cc844e13a8fff",
+        "assets/source_archive/act2_banner_spear_v2/spearman.png": "b9cd18735204e143f3a7c49fcce184bf02871ee46ae79ddc2beca9d93e728e15",
+        "assets/source_archive/act2_banner_spear_v2/steps.png": "98aeaf122963855e3c11330fb7cd29bd86530e2c8eec59d7bca6f53c74269015",
+        "assets/source_archive/act2_banner_spear_v2/walk_metrics.py": "fd46ec99bce08e58472d54fd2927bdf590c574336e57e84a41c4cc5c96b3081b"
+      }
+    },
+    {
       "id": "act2-scout-v2",
       "status": "verified",
       "origin": "generated",
