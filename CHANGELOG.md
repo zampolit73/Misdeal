@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**[Armory combat 1.2](docs/qa/ARMORY_COMBAT_1_2.md) · QA only · 2026-12-15** — Added the isolated D presentation, role-specific hero anticipation and follow-through, heavy contact and enemy falls. Added the C/D motion audit and matched native recordings of both the trio and solo Knight.
+
 **[Armory combat 1.1](docs/qa/ARMORY_COMBAT_1_1.md) · QA only · 2026-12-15** — Added F6 variant C for the Armory, an oblique floor view, release and recovery poses from existing atlases, and reaction accents driven by actual hit events. Added paired simulation, occlusion and native replay checks.
 
 **[Armory combat 1.0](docs/qa/ARMORY_COMBAT_1.md) · QA only · 2026-12-15** — Added a matched F6 Armory pair, editable example orders on T, visible windup link, cancellation, recovery countdown and HP-loss summary. Includes an isolated replay audit and native capture. The campaign keeps the original behavior.

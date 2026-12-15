@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**[Armory combat 1.2](qa/ARMORY_COMBAT_1_2.md) · QA only · 2026-12-15** — F6 QA Hub → search `combat12` → C then D. First use the center trio with T in both. Inspect the Ranger at 3.32 s and the two falls at 5.60 s. Then use solo Knight on ordinary Assault without T for strong hits. Confirm normal-speed readability before considering wider adoption. Keep the lower-line timing issue separate.
+
 **[Armory combat 1.1](qa/ARMORY_COMBAT_1_1.md) · QA only · 2026-12-15** — F6 → search `combat11` → «Все герои — trio» → «Центр». Use T before B, F8 for C, then T again. Compare the first interrupt and the crossing at 4.35 s. Keep the FPS-dependent outcomes documented in 1.0 separate from presentation. Do not promote without review.
 
 **[Armory combat 1.0](qa/ARMORY_COMBAT_1.md) · QA only · 2026-12-15** — F6 → search `combat10` → Knight, Ranger, Mage → Center → T before combat in both routes. Switch with F8 or return with F10. Repeat on the lower line with ordinary assault. Review the readability of the first swing before considering F5. Main priorities below remain separate.

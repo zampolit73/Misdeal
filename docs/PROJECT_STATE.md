@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**[Armory combat 1.2](qa/ARMORY_COMBAT_1_2.md) · QA only · 2026-12-15** — The C/D comparison on the original forge keeps 1.1 positioning and the interrupt. Added anticipations, distinct releases, grounded reactions and enemy slides on real deaths. All 24 matched pairs at 60 fps retained the same combat and audio-request timeline. Campaign unchanged.
+
 **[Armory combat 1.1](qa/ARMORY_COMBAT_1_1.md) · QA only · 2026-12-15** — The F6 Armory pair shares the interrupt and combat rules. Combat 1.1 adds depth and new timing for existing attack poses. 24 matched pairs, 11,286 corresponding steps and 2,164 matching events. No change to the campaign route.
 
 **[Armory combat 1.0](qa/ARMORY_COMBAT_1.md) · QA only · 2026-12-15** — Two isolated F6 routes compare the existing swing with a one-time Armorer interrupt. The 48 simulated fights yielded 15 interruptions in 24 B scenarios and matched controls in the other nine. The original four forge replays match. No live changes or balance approval.
