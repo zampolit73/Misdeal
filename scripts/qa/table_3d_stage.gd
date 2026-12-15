@@ -330,6 +330,13 @@ void fragment(){
 	EMISSION=(vec3(0.034,0.063,0.105)*spill+vec3(0.096,0.040,0.011)*fire
 		+vec3(0.253,0.107,0.044)*pool+vec3(0.034,0.048,0.078)*high+reflected)*patina
 		+wear*lip*(0.32+0.53*chip)*stain;
+	// Backlight the stone cuts without lifting the black level of the opening.
+	float rail=step(3.72,wall.x)*step(wall.x,7.32)*step(-6.51,world.z)*step(world.z,-5.995)
+		*step(0.21,world.y)*step(world.y,1.44);
+	float reveal=1.0-abs(axis.z);
+	float washed=0.65+0.19*stain+0.29*chip;
+	EMISSION+=rail*washed*(vec3(0.064,0.090,0.136)+vec3(0.116,0.173,0.246)*reveal
+		+vec3(0.207,0.075,0.021)*max(0.0,axis.y));
 	SPECULAR=0.12;
 	ROUGHNESS=0.91-0.15*chip;
 }
