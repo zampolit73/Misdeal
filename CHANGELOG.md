@@ -1,6 +1,8 @@
 # Misdeal — changelog
 
-**Act II QA · 2026-12-15** — Compared [the forked banner and green-mantled spearman](docs/qa/BANNER_SPEAR_20_REVIEW.md) in two window sizes. Both variants are isolated on the review branch.
+**Act II · 2026-12-15** — Adopted [Banner and spearman V2](docs/qa/BANNER_SPEAR_20_REVIEW.md). The red standard remains visible during the lunge. The spearman now wears a green mantle with a light edge. Both keep their previous timing.
+
+**Act II QA · 2026-12-15** — Compared [the forked banner and green-mantled spearman](docs/qa/BANNER_SPEAR_20_REVIEW.md) in two window sizes. The review branch preserves the compared versions.
 
 **Act II · 2026-12-15** — Adopted [Scout and crossbowman V2](docs/qa/RANGED_20_REVIEW.md) together. The scout kneels in a rust hood and the blue-cloaked deserter lowers his arms after firing. Both retain their existing timing.
 

@@ -1,8 +1,8 @@
 # Enemy Art & Motion — next focused pass
 
-## 2026-12-15 · Banner and spearman pending visual review
+## 2026-12-15 · Banner and spearman approved and adopted
 
-[Playable comparison, scene notes and sources](BANNER_SPEAR_20_REVIEW.md) · [Five paired logs and audio digests](sprite_review/banner_spear20_comparison.json). Ranged pair approved and in main. The banner remains visible at contact. During crowded encounters the cloth can overlap another torso. The spearman entered the contact pose straight from recoil in both versions of Broken Signpost. Preserve existing combat timing.
+[Playable comparison, scene notes and sources](BANNER_SPEAR_20_REVIEW.md) · [Five paired logs and audio digests](sprite_review/banner_spear20_comparison.json). Banner and spearman adopted from cf4cf858 after the ranged pair. The banner remains visible at contact. During crowded encounters the cloth can overlap another torso. The spearman entered the contact pose straight from recoil in both versions of Broken Signpost. Preserve existing combat timing.
 
 ## 2026-12-15 · Southern Road pair approved and adopted
 

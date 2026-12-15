@@ -218,6 +218,38 @@
   ],
   "new_resources": [
     {
+      "id": "act2-banner-v2",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "f183da0ae0f55e87b8ba96e4783d1774ae01f5ab",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Internal Act II sprites only. Original generated sheets, pose checks and packing preserved. Commercial review pending.",
+      "evidence": "docs/qa/BANNER_SPEAR_20_REVIEW.md",
+      "files": {
+        "assets/pixel/units/act2_golden_harvest/road_banner.webp.b64": "e7c1553905abad7462fddff883ea4ecbd3c810ed53be03b5919cfc21c85e066e"
+      }
+    },
+    {
+      "id": "act2-spearman-v2",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "f183da0ae0f55e87b8ba96e4783d1774ae01f5ab",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Internal Act II sprites only. Original generated sheets, pose checks and packing preserved. Commercial review pending.",
+      "evidence": "docs/qa/BANNER_SPEAR_20_REVIEW.md",
+      "files": {
+        "assets/pixel/units/act2_golden_harvest/road_spearman.webp.b64": "97dc5d55d1b9c2693015f159062b8bc0e41155c47dd3a790bbe6422d77c2d92c"
+      }
+    },
+    {
       "id": "act2-scout-v2",
       "status": "verified",
       "origin": "generated",
@@ -1991,7 +2023,6 @@
       "rights_review": "Original generated 25-pose actor from registered internal references only; exact lossless RGBA archived in five rows. Commercial release audit outstanding.",
       "evidence": "docs/qa/act2_enemy_roles_batch2/README.md",
       "files": {
-        "assets/pixel/units/act2_golden_harvest/road_banner.webp.b64": "1da9005172e911139ab160338792b60d1fcb34f9f79c5b21ed01435e650cf5c5",
         "assets/source_archive/act2_road_banner_animation/attack.webp": "da0496b3b10f131ca2c4e73143f48851103fd78ac219c81467406a8c204bcfb7",
         "assets/source_archive/act2_road_banner_animation/death.webp": "e5a95ca6e95abd5a3ce3ea861b30c0af45ad20e083cba9e6709b381db4bb9b33",
         "assets/source_archive/act2_road_banner_animation/hit.webp": "f12212417fcabb84d9c775da705f24a9abad6d32df13d98e75ca61cb0bb3acf0",
@@ -2013,7 +2044,6 @@
       "rights_review": "Original 25-pose generated actor using only registered internal references; exact RGBA archived in five lossless rows. Commercial release audit outstanding.",
       "evidence": "docs/qa/act2_enemy_diversity/README.md",
       "files": {
-        "assets/pixel/units/act2_golden_harvest/road_spearman.webp.b64": "2348027cd77aa1e692873301b4529f5d74cded0179f3a363cd04912a069d22a5",
         "assets/source_archive/act2_road_spearman_animation/attack.webp": "3b94a31acc8e0fcd0c0a7a99d2c917bfc673c09325836ac6b4c80b60a201868f",
         "assets/source_archive/act2_road_spearman_animation/death.webp": "118cbc5aed25257911d61286d480079023674f9dcef8760cf119207a211f9e72",
         "assets/source_archive/act2_road_spearman_animation/hit.webp": "f77b28374d1689b0e82c7b8899d3ccd419e9569a9baf81d6086cfd00efd06519",
