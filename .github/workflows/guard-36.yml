@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 3
       - name: Install checksum-verified Godot
         run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
       - name: Import and prepare native video tools
@@ -60,8 +60,9 @@ jobs:
             dest="$base/$side"
             mkdir -p "$dest/frames"
             rev=HEAD
-            if [[ "$side" == before ]]; then rev=HEAD^; fi
+            if [[ "$side" == before ]]; then rev=c8f5832ca9242a741e27bdf644aa28af15a3bcb8; fi
             git show "$rev:scripts/battle/unit.gd" > scripts/battle/unit.gd
+            git rev-parse "$rev" > "$dest/source.txt"
             sha256sum scripts/battle/unit.gd assets/pixel/units/enemy_visual_polish/crypt_guard.webp.b64 docs/qa/guard_rhythm_36/guard_probe.gd > "$dest/inputs.sha256"
             export XDG_DATA_HOME="$(mktemp -d /tmp/misdeal-ritual-36.XXXXXX)"
             if [[ "$CARD" == control ]]; then
