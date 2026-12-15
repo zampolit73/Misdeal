@@ -30,6 +30,15 @@ func _run() -> void:
 				_check(stage.well_recovery_preview==new_climb,caption+" new mage only for actual rescue outcomes")
 				var new_loss: bool = id=="whispering_well" and action=="leave_lost"
 				_check(stage.well_loss_preview==new_loss,caption+" canonical loss only for actual loss outcome")
+				if id=="rattling_bridge" and action in ["abandon","loot_recruitment"]:
+					var poses := [0,0,1,2,1,0] if action=="abandon" else [0,1,1,1,1,0]
+					var times := [0.0,3.55,3.98,4.30,5.2,0.0]
+					for i in times.size():
+						stage.seek(times[i])
+						var seated := stage.waiting_layer
+						_check(seated.visible and not stage.actors.has("ranger") and seated.texture==stage.ranger_poses[poses[i]],caption+" stranded pose")
+						var sole := float(VIS.logical_image(seated.texture).get_used_rect().end.y)-48.0
+						_check(absf(seated.position.y+sole*seated.scale.y-500.0)<0.01,caption+" planted on deck")
 				if stage.joining=="ranger":
 					for f in 6:
 						stage.seek(ROAD.RISE_TIMES[f]+0.001)

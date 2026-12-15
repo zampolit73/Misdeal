@@ -246,18 +246,10 @@ func _load_scene_layers() -> bool:
 				waiting_layer = _sprite(ranger_poses[0],world,530,Vector2.ZERO)
 				waiting_layer.texture_filter = VIS.filter_for(waiting_layer.texture)
 			elif action in ["loot_recruitment","abandon"]:
-				var seated := _load_image(BRIDGE+"layers/ranger_seated.png")
-				if seated==null: return false
-				seated = seated.get_region(seated.get_used_rect())
+				if not _load_poses(RANGER_ATLAS,ranger_poses): return false
 				var foot := _p(profile.recruit_foot)
-				var height := _ppm(foot.y)*1.08
-				waiting_layer = _sprite(ImageTexture.create_from_image(seated),world,30,foot)
-				var factor := height/seated.get_height()
-				waiting_layer.scale = Vector2.ONE*factor
-				waiting_layer.position -= Vector2(0,height*0.5)
-				waiting_layer.z_index = 30+int(foot.y)
-				waiting_layer.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-				waiting_layer.modulate = Color(0.85,0.87,0.92)
+				waiting_layer = _sprite(ranger_poses[0],world,30+int(foot.y),Vector2.ZERO)
+				_shadow(shadow_texture,foot+Vector2(-4,-6),_road_height(foot,"ranger")*1.24,20)
 		"whispering_well":
 			if action!="leave" and not well_loss_preview:
 				state_layer = _layer(WELL+"outcomes/"+action+".png",3)
@@ -531,6 +523,28 @@ func _load_span(t: float) -> void:
 		current_frame[role].foot = party_feet[role]
 	(plate.material as ShaderMaterial).set_shader_parameter("chain_load", tension*0.48 + impact*18.0)
 
+func _stranded_pose(t: float) -> int:
+	# Reach for the deck as the strap falls, or try to follow the departing party.
+	if action=="loot_recruitment":
+		return 1 if t>=HANDOFF+0.08 else 0
+	if t<DEPARTURE-0.12: return 0
+	if t<DEPARTURE+0.15: return 1
+	if t<DEPARTURE+0.64: return 2
+	return 1
+
+func _place_stranded_ranger(t: float) -> void:
+	# Keep the boot line fixed. The failed rise never becomes a party actor.
+	var frame := _stranded_pose(t)
+	var foot := _p(profile.recruit_foot)
+	var bounds := VIS.logical_image(ranger_poses[frame]).get_used_rect()
+	var height := _road_height(foot,"ranger")*float([0.62,0.60,0.68][frame])
+	var factor := height/float(bounds.size.y)
+	waiting_layer.texture = ranger_poses[frame]
+	waiting_layer.texture_filter = VIS.filter_for(waiting_layer.texture)
+	waiting_layer.scale = Vector2.ONE*factor
+	waiting_layer.position = foot-Vector2(6.0 if frame==2 else 0.0,(float(bounds.end.y)-48.0)*factor)
+	waiting_layer.modulate = Color(0.90,0.91,0.95)
+
 func _bridge_failure_camera(t: float) -> Transform2D:
 	# Presentation only: emphasize the existing authored slip, without
 	# moving the deck, actors, collision geometry or the resolution clock.
@@ -553,6 +567,12 @@ func _road_camera(t: float) -> Transform2D:
 	if joining=="ranger":
 		focus = Vector2(900,435)
 		zoom += 0.15*smoothstep(1.5,3.15,t)*(1.0-smoothstep(4.1,5.9,t))
+	elif scene_id=="rattling_bridge" and action in ["abandon","loot_recruitment"]:
+		# Hold the post and the Ranger in frame through the failed attempt.
+		var close := smoothstep(1.5,3.15,t)*(1.0-smoothstep(4.72,6.35,t))
+		focus = Vector2(900,435)
+		zoom += 0.16*close
+		e = maxf(e,close)
 	var camera_focus := Vector2(640,360).lerp(focus,0.7*e)
 	return Transform2D(0,Vector2.ONE*zoom,0,Vector2(clampf(640-camera_focus.x*zoom,1280-1280*zoom,0),clampf(360-camera_focus.y*zoom,720-720*zoom,0)))
 
@@ -694,6 +714,7 @@ func seek(time: float) -> void:
 	if is_instance_valid(waiting_layer):
 		waiting_layer.visible = (joining.is_empty() and action!="leave_lost") or t<HANDOFF
 		waiting_layer.modulate.a = 1.0
+		if scene_id=="rattling_bridge" and joining.is_empty(): _place_stranded_ranger(t)
 		if well_loss_preview:
 			# Release the lip and descend inside the original aperture. The
 			# registered stone front occludes the real same-character cel,
