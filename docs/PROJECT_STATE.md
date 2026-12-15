@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**[Armory combat 1.6](qa/ARMORY_COMBAT_1_6.md) · QA only · 2026-12-15** — On `qa/armory-combat-1`, F6 variant H gives the Empty Armor, Armorer and Watchman distinct movement, anticipation and recovery. All 48 G/H pairs matched across 25,049 simulation steps, 4,663 events and final results. No living costume was half hidden in either version. The gap from tip to target remains above 12 px for 40 of 290 melee samples in H. Balance, enemy decisions and the campaign are unchanged.
+
 **[Armory combat 1.5](qa/ARMORY_COMBAT_1_5.md) · QA only · 2026-12-15** — On `qa/armory-combat-1`, G adds a distinct anticipation and recovery for each hero. All 48 paired F/G replays matched on 25,049 simulation steps, 4,663 events and the final outcomes. No living actor was at least half covered by another costume in G, down from eight Jack samples in F. The existing oblique melee gaps remain. The campaign and balance are unchanged.
 
 **[Armory combat 1.4](qa/ARMORY_COMBAT_1_4.md) · QA only · 2026-12-15** — On `qa/armory-combat-1`, F adds a target-aware step, follow-through and a visible response to actual mitigation. The 48 E/F pairs matched on 25,049 combat steps and 4,663 attack, loss and audio events. At 290 sampled contacts the median gap fell from 12.96 to 1.09 px. Crowding and nearly vertical contacts still need player review. F5 is unchanged.
