@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**[Armory combat 1.3](qa/ARMORY_COMBAT_1_3.md) · QA only · 2026-12-15** — On `qa/armory-combat-1`, open F6 QA Hub and search `combat13`. Start with a solo Knight on «Нижняя линия» and default «Натиск», without T. Watch the short enemy at 4.25 s and compare D with E via F8. Next check Knight/Mage on the same line with T and the center trio with T. Review reach, foot contact and name placement before considering rollout. The pre-existing frame-rate dependency and campaign promotion remain open.
+
 **[Armory combat 1.2](qa/ARMORY_COMBAT_1_2.md) · QA only · 2026-12-15** — F6 QA Hub → search `combat12` → C then D. First use the center trio with T in both. Inspect the Ranger at 3.32 s and the two falls at 5.60 s. Then use solo Knight on ordinary Assault without T for strong hits. Confirm normal-speed readability before considering wider adoption. Keep the lower-line timing issue separate.
 
 **[Armory combat 1.1](qa/ARMORY_COMBAT_1_1.md) · QA only · 2026-12-15** — F6 → search `combat11` → «Все герои — trio» → «Центр». Use T before B, F8 for C, then T again. Compare the first interrupt and the crossing at 4.35 s. Keep the FPS-dependent outcomes documented in 1.0 separate from presentation. Do not promote without review.

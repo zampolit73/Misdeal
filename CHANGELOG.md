@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**[Armory combat 1.3](docs/qa/ARMORY_COMBAT_1_3.md) · QA only · 2026-12-15** — Added an isolated D/E movement comparison in the Cursed Armory. The watchman follows a near or far arc, the Armorer leaves space and the Knight passes allies after the sweep. Hit feedback and Jack’s outline account for projected movement. Added continuity and hazard checks plus three native comparisons.
+
 **[Armory combat 1.2](docs/qa/ARMORY_COMBAT_1_2.md) · QA only · 2026-12-15** — Added the isolated D presentation, role-specific hero anticipation and follow-through, heavy contact and enemy falls. Added the C/D motion audit and matched native recordings of both the trio and solo Knight.
 
 **[Armory combat 1.1](docs/qa/ARMORY_COMBAT_1_1.md) · QA only · 2026-12-15** — Added F6 variant C for the Armory, an oblique floor view, release and recovery poses from existing atlases, and reaction accents driven by actual hit events. Added paired simulation, occlusion and native replay checks.
