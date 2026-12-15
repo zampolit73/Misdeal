@@ -30,6 +30,9 @@ const C3_WALK_MAX_PIXELS_PER_SAMPLE := 18.0
 # Live visual-only recovery for twenty-one individually native-reviewed roles.
 const HIT_RECOVERY_ROLES := ["bone_thrall","skeleton","road_cleaver","road_scout","road_firepot","road_cutthroat","royal_deserter_shield","road_deserter_crossbow","ash_scrivener","bone_marionette","bone_shepherd","bone_warden","crypt_guard","lantern_archer","oil_acolyte","ossuary_lamb","pallbearer","plague_alchemist","road_spearman","unstable_homunculus","road_field_medic"]
 const HIT_RECOVERY_START := 0.185
+const MARIONETTE_PREP_TIME := 0.20
+const MARIONETTE_CROUCH_TIME := 0.115
+const MARIONETTE_REACH_TIME := 0.065
 const WARDEN_RAISE_TIME := 0.22
 const WARDEN_SWING_TIME := 0.09
 const WARDEN_LAST_STEP_TIME := 0.06
@@ -783,6 +786,9 @@ func _process(delta: float) -> void:
 		if visual_role == "bone_warden":
 			_present_warden_windup(Vector2.ZERO, delta, false)
 			_sync_rim_visual()
+		elif visual_role == "bone_marionette":
+			_present_marionette_windup(Vector2.ZERO, delta)
+			_sync_rim_visual()
 		# A QA original already stationary when hit-stop begins should not
 		# hold an extended walk cel for the rest of the stop. This can only
 		# replace a WALK image, not actual attack/hit/held poses or clocks.
@@ -862,6 +868,8 @@ func _process(delta: float) -> void:
 	_present_hit_recovery(position - prior_position, delta)
 	if visual_role == "bone_warden":
 		_present_warden_windup(position - prior_position, delta, pilot_candidate != null)
+	elif visual_role == "bone_marionette":
+		_present_marionette_windup(position - prior_position, delta)
 	_present_walk_settle(position - prior_position, delta)
 	_update_skeletal_footfall(position.distance_to(prior_position), delta)
 	# Only an actual idle drawing may be replaced by the kennel command.
@@ -1048,7 +1056,7 @@ const ENEMY_CONTACT_POSES := {
 	"ossuary_lamb": {"prep":[0,1],"contact":3,"recovery":[[0.065,3],[0.145,4],[0.22,5]]},
 	"plague_alchemist": {"prep":[1,2],"contact":4,"recovery":[[0.095,4],[0.22,5]]},
 	"threadbare_puppeteer": {"prep":[2,3],"contact":5,"recovery":[[0.12,5],[0.22,4]]},
-	"bone_marionette": {"prep":[1,2],"contact":5,"recovery":[[0.10,5]]},
+	"bone_marionette": {"prep":[1,2,4],"contact":5,"recovery":[[0.10,5],[0.185,3]]},
 	"road_field_medic": {"prep":[1,2],"contact":3,"recovery":[[0.08,3],[0.16,4],[0.23,5]]},
 	"crypt_guard": {"prep":[1,2],"contact":3,"recovery":[[0.11,3],[0.21,0]]},
 	"pallbearer": {"prep":[1,2],"contact":3,"recovery":[[0.10,3],[0.22,4]]},
@@ -1161,8 +1169,36 @@ func _present_warden_windup(displacement: Vector2, delta: float, ticking: bool) 
 	art_sprite.texture = sprite_frames.get_frame_texture("attack", pose)
 
 
+# The two puppets tend to arrive under fire. A stationary-only windup
+# misses their last step, and an incoming hit can hide every remaining cel.
+func _present_marionette_windup(displacement: Vector2, delta: float) -> void:
+	if not alive or not combat_started or attack_animating or frame_state == "attack" \
+			or attack_cooldown > MARIONETTE_PREP_TIME or not _is_valid_target(target) \
+			or qa_contact_frames != null or not _live_enemy_contact_sync():
+		return
+	var toward := target.global_position - global_position
+	var gap := toward.length() - attack_range - target.body_radius
+	var remaining := maxf(0.0, attack_cooldown)
+	if gap > 0.0:
+		# Cooldown only ticks inside reach. Estimate the approach from
+		# actual forward movement, never from a frozen or retreating pose.
+		var closing := displacement.dot(toward.normalized())
+		if delta <= 0.0 or closing <= 0.0 or remaining > MARIONETTE_REACH_TIME:
+			return
+		remaining += gap * delta / closing
+		if remaining > MARIONETTE_PREP_TIME:
+			return
+	if absf(toward.x) > 0.5 and art_sprite.flip_h != (toward.x < 0.0):
+		return
+	var prep: Array = ENEMY_CONTACT_POSES["bone_marionette"]["prep"]
+	var phase := 0 if remaining > MARIONETTE_CROUCH_TIME else (1 if remaining > MARIONETTE_REACH_TIME else 2)
+	# Do not latch the lunge as the walking recovery on a cancelled attack.
+	_hit_recovery_started = false
+	art_sprite.texture = sprite_frames.get_frame_texture("attack", int(prep[phase]))
+
+
 func _readability_windup(candidate: BattleUnit) -> void:
-	if _live_enemy_contact_sync() and not _facing_pose_locked() and not visual_moving \
+	if (visual_role != "bone_marionette" or qa_contact_frames != null) and _live_enemy_contact_sync() and not _facing_pose_locked() and not visual_moving \
 			and is_instance_valid(candidate) and candidate == target and _is_valid_target(candidate) \
 			and attack_cooldown > 0.0 and attack_cooldown <= READABILITY.WINDUP:
 		_face_contact_target(candidate)

@@ -1,0 +1,106 @@
+name: Marionette · paired Theatre jumps
+on:
+  push:
+    branches: [qa/marionette-32-pair]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        art: [before, after]
+        size: [1280x720, 960x540]
+        route: [threadbare_theatre]
+    env:
+      ART: ${{ matrix.art }}
+      ROUTE: ${{ matrix.route }}
+      SIZE: ${{ matrix.size }}
+      VARIANT: enemy97_live
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Select animation code and capture viewport
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/natural-av"
+          mkdir -p "$dest/frames"
+          if [[ "$ART" = before ]]; then
+            git show HEAD^:scripts/battle/unit.gd > scripts/battle/unit.gd
+          fi
+          path=assets/pixel/units/enemy_visual_polish
+          sha256sum scripts/battle/unit.gd "$path/bone_marionette.webp.b64" "$path/threadbare_puppeteer.webp.b64" assets/pixel/units/hero_c3_d412_polish/*.webp.b64 > "$dest/inputs.sha256"
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import os
+          p=Path("scripts/dev/natural_combat_av_capture.gd")
+          size=os.environ["SIZE"]
+          s=p.read_text().replace("1280,720",size.replace("x",",")).replace("1280x720",size)
+          anchor="\t\t_log(a)\n"
+          assert s.count(anchor)==1
+          extra_pose=['var ptx: Transform2D = u.art_sprite.global_transform','a["art_global"] = [ptx.x.x,ptx.x.y,ptx.y.x,ptx.y.y,ptx.origin.x,ptx.origin.y]','a["flip_x"] = u.art_sprite.flip_h','a["layer"] = [u.z_index,u.get_index()]','a["centered"] = u.art_sprite.centered','a["offset"] = [u.art_sprite.offset.x,u.art_sprite.offset.y]']
+          extra_pose+=['a["cooldown"] = u.attack_cooldown', 'a["stop"] = u.hit_stop_time', 'a["target_role"] = u.target.visual_role if is_instance_valid(u.target) else ""']
+          s=s.replace(anchor,"".join("\t\t"+line+"\n" for line in extra_pose)+anchor)
+          needle="\t\t_sample(b)\n"
+          assert s.count(needle)==1
+          s=s.replace("var attack_count := 0","var attack_count := 0\nvar last_count := 0")
+          assert 'var last_count := 0' in s
+          extra=['if (i >= 253 and i <= 285) or (i >= 381 and i <= 417) or attack_count != last_count or i % 60 == 0:', '    root.get_texture().get_image().save_png(out.path_join("still_%04d.png" % i))']
+          extra+=["last_count = attack_count"]
+          if size=="960x540":
+              extra+=['if i % 2 == 0:', '    root.get_texture().get_image().save_png(out.path_join("frames/%04d.png" % (i >> 1)))']
+          p.write_text(s.replace(needle,needle+"".join("\t\t"+line.replace("    ","\t")+"\n" for line in extra)))
+          PYTHON
+      - name: Import and prepare native video tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/natural-av"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null; then
+            apt_opts=(-o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+            sudo apt-get "${apt_opts[@]}" update -qq
+            sudo apt-get "${apt_opts[@]}" install -y -qq xvfb libgl1-mesa-dri ffmpeg
+          fi
+          timeout 510s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Record natural fight with actual framebuffer and mixer
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/natural-av"
+          export XDG_DATA_HOME="$RUNNER_TEMP/isolated-av-profile"
+          mkdir -p "$XDG_DATA_HOME"
+          timeout 720s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
+            env LIBGL_ALWAYS_SOFTWARE=1 /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
+            --path . --windowed --resolution "$SIZE" --rendering-method gl_compatibility --audio-driver Dummy \
+            --write-movie "$dest/native.avi" --fixed-fps 60 \
+            --script res://scripts/dev/natural_combat_av_capture.gd -- "$dest" "$ROUTE" "$VARIANT" fixed 2>&1 | tee "$dest/capture.log"
+          grep -Fq "NATURAL_AV_PASS $ROUTE" "$dest/capture.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|Shader compilation failed|NATURAL_AV_FAIL' "$dest/capture.log"; then exit 1; fi
+          ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:v:0 -map 0:a:0 \
+            -c:v libx264 -threads 2 -preset fast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$dest/motion.mp4"
+          ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:a:0 -c:a pcm_s16le "$dest/mixer.wav"
+          python3 scripts/ci/verify_natural_combat_av.py "$dest" "$ROUTE" "$VARIANT"
+          if [[ "$SIZE" == 960x540 ]]; then
+            ffmpeg -nostdin -loglevel error -framerate 30 -i "$dest/frames/%04d.png" -c:v libx264 -threads 2 -preset veryfast -crf 13 -pix_fmt yuv420p -movflags +faststart "$dest/viewport.mp4"
+          fi
+          (cd "$dest" && sha256sum *.mp4 mixer.wav events.jsonl report.json revision.txt inputs.sha256 still_*.png > evidence.sha256)
+      - name: Upload native capture
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: marionette-${{ matrix.art }}-${{ matrix.size }}-${{ matrix.route }}
+          path: |
+            ${{ runner.temp }}/natural-av/
+            !${{ runner.temp }}/natural-av/native.avi
+            !${{ runner.temp }}/natural-av/frames/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
