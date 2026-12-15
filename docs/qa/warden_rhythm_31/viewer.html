@@ -1,0 +1,105 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misdeal · Замах Надзирателя</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.42 system-ui,sans-serif;color:#e9dfd1;background:#111116;color-scheme:dark}main{max-width:1050px;padding:22px 20px 34px;margin:auto}
+header,section,.ctrl,.time,figcaption,.labels,.status{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{color:#e5bd81;font:bold 15px Georgia,serif;letter-spacing:3px;border-bottom:1px solid #5b4533;padding-bottom:14px}small{font:12px system-ui;letter-spacing:1px;color:#c4b9ab}
+h1{font:normal 36px Georgia,serif;color:#f3dfc4;margin:0}section{margin:20px 0 14px}
+button,select{background:#262225;color:#eadfcd;font:inherit;border-radius:6px;border:1px solid #5d493b;padding:9px 13px;cursor:pointer;min-height:44px}
+button:hover,select:hover{background:#362c2a;border-color:#b28d60}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #deae74}
+.arena{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{margin:0;min-width:0}figcaption{font:21px Georgia,serif;padding:5px 0 8px}
+#now{color:#ebc17f}em{font:14px system-ui;color:#cdbead}
+canvas{width:100%;height:auto;display:block;border-radius:5px;image-rendering:pixelated;outline:1px solid #48362c}
+.time{margin:18px 0 2px;font-variant-numeric:tabular-nums;color:#c9bba7}#place{color:#e8b979}
+input{display:block;margin:5px 0 10px;width:100%;accent-color:#e1aa69;min-height:26px;cursor:pointer}
+.ctrl{justify-content:flex-start}#speed{margin-left:auto}#run{background:#efc88b;color:#18151a;font-weight:bold;border:0;min-width:122px}
+.status{margin-top:20px;border-top:1px solid #4c3d30;padding:16px 0 0}h2{margin:0;font:23px Georgia,serif;color:#ecd1a4}
+.bar{display:grid;grid-template-columns:repeat(42,1fr);gap:2px;margin:6px 0 13px}
+.bar button{padding:0;border:0;min-height:25px;border-radius:2px;background:#413b40;min-width:0}
+.bar .prep{background:#cd9858}.bar .strike{background:#c64c3b}.bar .back{background:#68918d}
+.bar button[aria-current=true]{outline:2px solid #ffeed3;outline-offset:1px;z-index:1}
+.labels{margin-top:13px;color:#e2d7c6}.labels span+span{color:#e3b873;font-variant-numeric:tabular-nums}
+p{font-size:14px;color:#b8ad9f;margin:8px 0 12px}.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:#cfc2af;margin:12px 0 18px}.legend b::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:var(--c);border-radius:2px}b{font-weight:normal}
+footer{border-top:1px solid #41352d;color:#a99e93;font-size:12px;padding-top:14px}.fail{color:#f7ab8e}
+@media(max-width:710px){main{max-width:530px;padding:14px 12px}header{font-size:13px;padding-bottom:10px}small{font-size:10px}section{align-items:stretch;flex-direction:column;margin:13px 0 6px}h1{font-size:26px}.arena{grid-template-columns:1fr;gap:6px}figcaption{font-size:17px;padding:4px 0 6px}em{font-size:13px}.time{margin-top:10px;font-size:13px}.ctrl{gap:5px}button,select{padding:7px 10px;font-size:14px;min-height:39px}#run{min-width:86px}.status{margin-top:14px;padding-top:12px}h2{font-size:20px}.bar{gap:1px}p{font-size:13px}.labels{font-size:13px}.bar button{min-height:21px}.legend{font-size:12px;gap:5px 10px}}
+@media(max-width:380px){button,select{font-size:13px;padding:7px 8px}h1{font-size:24px}#run{min-width:80px}}
+</style>
+<main>
+<header>MISDEAL <small>АКТ I　/　БОСС</small></header>
+<section><h1>Костяной надзиратель</h1><select id="choice" aria-label="Удар"></select></section>
+<div class="arena">
+<figure><figcaption>До правки <em id="pose0"></em></figcaption><canvas id="c0" width="320" height="180"></canvas></figure>
+<figure><figcaption id="now">Новый замах <em id="pose1"></em></figcaption><canvas id="c1" width="320" height="180"></canvas></figure>
+</div>
+<div class="time"><span id="frame"></span><span id="place"></span></div>
+<input type="range" id="seek" min="0" max="41" value="20" aria-label="Кадр фрагмента">
+<div class="ctrl"><button id="run">Смотреть</button><button id="prev" aria-label="На кадр назад">◀</button><button id="next" aria-label="На кадр вперёд">▶</button><button id="contact">Удар</button>
+<select id="speed" aria-label="Скорость"><option value=".125">⅛×</option><option value=".25" selected>¼×</option><option value=".5">½×</option><option value="1">1×</option></select></div>
+<div class="status"><h2>Подготовка удара</h2><small>60 КАДРОВ/С</small></div>
+<p id="note">Время на шкале показывает, сколько длился непрерывный замах перед попаданием. Нажмите на любую отметку, чтобы открыть кадр.</p>
+<div class="labels"><span>До правки</span><span id="time0"></span></div><div class="bar" id="bar0"></div>
+<div class="labels"><span>Новый замах</span><span id="time1"></span></div><div class="bar" id="bar1"></div>
+<div class="legend"><b style="--c:#cd9858">Замах</b><b style="--c:#c64c3b">Контакт</b><b style="--c:#68918d">Возврат</b><b style="--c:#413b40">Другие позы</b></div>
+<footer>Сравнение двух записей Godot 4.7.2 с одним отрядом и зерном генерации 713. Каждый фрагмент содержит 42 кадра боя без звука. Номер кадра относится к игровому движку.</footer>
+<p id="error" class="fail"></p></main>
+<script>
+const data=ALL_DATA,src=ALL_URLS,$=id=>document.getElementById(id)
+const poses={a0:'Подъём посоха',a1:'Замах',a2:'Взмах',a3:'Удар',a4:'Возврат',a5:'Возврат'}
+const hero={mage:'Маг',knight:'Рыцарь',ranger:'Следопыт'}
+const name=p=>poses[p]||({w:'Шаг',i:'Стойка',h:'Реакция на урон',d:'Падение'})[p[0]]
+let attack=0,idx=20,playing=false,timer=0,images=[],token=0
+function paint(){
+ if(images.length!==2)return
+ for(let v=0;v<2;v++){
+  const t=data[v][attack],ctx=$('c'+v).getContext('2d')
+  ctx.imageSmoothingEnabled=false
+  ctx.drawImage(images[v],320*(idx%6),180*Math.floor(idx/6),320,180,0,0,320,180)
+  $('pose'+v).textContent=(attack===10&&idx>=26?'Последняя сделка':name(t.strip[idx]))
+  Array.from($('bar'+v).children).forEach((e,i)=>e.setAttribute('aria-current',String(i===idx)))
+ }
+ $('seek').value=idx
+ $('frame').textContent='Кадр '+(data[0][attack].frame+idx-26)
+ $('place').textContent=idx===26?'Момент удара':Math.round(1000*Math.abs(idx-26)/60)+(idx<26?' мс до удара':' мс после удара')
+}
+function pause(){clearInterval(timer);playing=false;$('run').textContent='Смотреть'}
+function go(i){pause();idx=Math.max(0,Math.min(41,i));paint()}
+function play(){
+ if(images.length!==2)return
+ pause();if(idx===41)idx=0
+ playing=true;$('run').textContent='Пауза';paint()
+ timer=setInterval(()=>{idx++;paint();if(idx>=41)pause()},1000/(60*Number($('speed').value)))
+}
+async function choose(i){
+ pause();const id=++token
+ $('choice').value=i;images=[]
+ let pair=await Promise.all(src.slice(i*2,i*2+2).map(url=>new Promise((resolve,reject)=>{
+   const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Не удалось открыть кадр'));im.src=url
+ })))
+ if(id!==token)return
+ images=pair;attack=i;idx=20
+ $('note').textContent=i===10?'На последнем ударе окно «Последняя сделка» закрывает бой. С этого кадра показана вся арена.':i===8?'В исходном бою замах прервался и вернулся на два кадра. На шкале указана длина последнего непрерывного отрезка.':'Время на шкале показывает, сколько длился непрерывный замах перед попаданием. Нажмите на любую отметку, чтобы открыть кадр.'
+ for(let v=0;v<2;v++){
+  const t=data[v][attack],bar=$('bar'+v);bar.replaceChildren()
+  $('time'+v).textContent=t.lead?Math.round(t.lead*1000/60)+' мс':(t.windup?'Прерван':'Замаха нет')
+  t.strip.forEach((p,k)=>{
+    const b=document.createElement('button')
+    b.className=i===10&&k>26?'':['a0','a1'].includes(p)?'prep':k===26?'strike':['a4','a5'].includes(p)?'back':''
+    b.onclick=()=>go(k);b.title=(i===10&&k>=26?'Последняя сделка':name(p))+' · '+(t.frame+k-26);b.setAttribute('aria-label',b.title);bar.append(b)
+  })
+ }
+ paint()
+}
+data[0].forEach((t,i)=>$('choice').add(new Option('Фаза '+(t.phase===1?'I':'II')+'   /   '+hero[t.victim]+'   ·   Удар '+(i+1)+' из 11',i)))
+$('choice').onchange=()=>choose(Number($('choice').value)).catch(fail)
+$('run').onclick=()=>{if(playing)pause();else{if(idx===20||idx===26)idx=0;play()}}
+$('speed').onchange=()=>{if(playing)play()}
+$('prev').onclick=()=>go(idx-1);$('next').onclick=()=>go(idx+1);$('contact').onclick=()=>go(26)
+$('seek').oninput=()=>go(Number($('seek').value))
+document.addEventListener('keydown',e=>{
+ if(['INPUT','SELECT'].includes(e.target.tagName))return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(idx+(e.key==='ArrowLeft'?-1:1))}
+})
+function fail(e){$('error').textContent=e.message;document.documentElement.dataset.test='ERROR';console.error(e)}
+choose(0).then(async()=>{ /*TEST*/ }).catch(fail)
+</script></html>

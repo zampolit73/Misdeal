@@ -1,0 +1,48 @@
+name: Bone Warden · inspect eleven attacks at three widths
+on:
+  push:
+    branches: [qa/warden-rhythm-31-viewer]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  viewer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /docs/qa/warden_rhythm_31/
+      - uses: actions/download-artifact@v4
+        with:
+          name: rhythm-before-1280x720-bone_warden
+          run-id: 49554919584
+          github-token: ${{ github.token }}
+          path: docs/qa/warden_rhythm_31/before
+      - uses: actions/download-artifact@v4
+        with:
+          name: rhythm-after-1280x720-bone_warden
+          run-id: 49554919584
+          github-token: ${{ github.token }}
+          path: docs/qa/warden_rhythm_31/after
+      - name: Build offline viewer and inspect all 462 frame pairs at three widths
+        working-directory: docs/qa/warden_rhythm_31
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+          python3 assemble.py
+          (cd out && sha256sum *.html > evidence.sha256)
+          for w in 360 390 1200; do
+            google-chrome --headless --disable-gpu --hide-scrollbars --window-size=1200,1200 --virtual-time-budget=15000 --dump-dom --screenshot="$PWD/out/$w.png" "file://$PWD/check-$w.html" >"$RUNNER_TEMP/result-$w.html"
+            grep -o 'data-test="[^"]*"' "$RUNNER_TEMP/result-$w.html" | head -1
+            grep -q "data-test=\"PASS-$w-462\"" "$RUNNER_TEMP/result-$w.html"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: warden-rhythm-viewer
+          path: docs/qa/warden_rhythm_31/out/
+          retention-days: 14
