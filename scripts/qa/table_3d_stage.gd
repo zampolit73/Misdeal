@@ -15,6 +15,8 @@ func _pick_card(_screen: Vector2) -> int:
 
 # Supersample the 3D layer only. UI and card hit targets stay in canvas pixels.
 var previous_scale := 1.0
+const MemoryGlass := preload("res://scripts/qa/table_3d_memory.gd")
+var memory_glass: MemoryGlass
 
 func _exit_tree() -> void:
 	get_viewport().scaling_3d_scale = previous_scale
@@ -27,7 +29,17 @@ func _ready() -> void:
 	preview_body = true
 	preview_head = true
 	preview_fabric = true
+	var memory := get_parent().get_node_or_null("MemoryTable/MemoryWindow") as Button
+	if memory != null:
+		memory_glass = MemoryGlass.new()
 	super._ready()
+	if memory_glass != null:
+		memory_glass.mount(memory)
+		add_child(memory_glass)
+		# Set the seated eye line before the first input event.
+		camera.position.y -= SEAT
+		camera.look_at(Vector3(0,2.31-SEAT,-0.55))
+		memory_glass.follow(camera,0.0)
 	set_process_unhandled_input(false)
 	if body_study != null:
 		wizard.scale.x *= 1.065
@@ -132,6 +144,8 @@ var fittings_3d := Joinery.new()
 var banner_silk: ShaderMaterial
 
 func _standard(side: float) -> void:
+	if side > 0.0 and memory_glass != null:
+		return
 	# Only the weave and seal come from D416. Cut the points in the mesh.
 	if banner_silk == null:
 		var seal := approved_art.get_region(Rect2i(1109,66,85,94))
@@ -414,6 +428,8 @@ func _process(delta: float) -> void:
 	camera.position.x += lean*0.24
 	camera.position.y -= SEAT
 	camera.look_at(Vector3(0,2.31-SEAT,-0.55))
+	if memory_glass != null:
+		memory_glass.follow(camera,delta)
 	reflection.position = Vector3(lean*1.57,2.05,0.52)
 	reflection.light_energy = absf(lean)*0.66
 	for i: int in range(dealer_keys.size()):

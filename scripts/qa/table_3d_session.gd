@@ -179,6 +179,51 @@ func _details(stage: Node) -> void:
 	for layer in layers:
 		layer.show()
 
+# Exercise the real navigation controller on the restored QA deal.
+func _tap(code: Key) -> void:
+	for down: bool in [true,false]:
+		var key := InputEventKey.new()
+		key.keycode = code
+		key.pressed = down
+		get_viewport().push_input(key,true)
+
+func _check_memory() -> bool:
+	var memory := table.get_node("MemoryTable")
+	var window := memory.get_node("MemoryWindow") as Button
+	var label := window.get_node("Caption") as Label
+	if not table.has_node("DealerHall/MemoryReliquary") or label.text != window.accessibility_name:
+		return false
+	var before := label.text
+	var ids := RunState.current_offer_ids.duplicate()
+	window.grab_focus()
+	await get_tree().create_timer(0.22).timeout
+	await _frame("10_memory_focus")
+	_tap(KEY_M)
+	await get_tree().process_frame
+	if not table.has_table_modal() or not is_instance_valid(memory.viewer):
+		return false
+	await _frame("11_memory_open")
+	_tap(KEY_ESCAPE)
+	for i: int in range(3):
+		await get_tree().process_frame
+	if not table.can_open_table_modal() or not window.has_focus():
+		return false
+	# Click inside the painted figure, away from the label.
+	var pt := window.get_global_rect().get_center()
+	for down: bool in [true,false]:
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.position = pt
+		click.global_position = pt
+		click.pressed = down
+		get_viewport().push_input(click,true)
+	if not table.has_table_modal() or not is_instance_valid(memory.viewer):
+		return false
+	_tap(KEY_ESCAPE)
+	for i: int in range(3):
+		await get_tree().process_frame
+	return table.can_open_table_modal() and window.has_focus() and label.text == before and ids == RunState.current_offer_ids
+
 func _check() -> void:
 	if not await _wait_scene(TABLE) or not enabled:
 		_fail("initial deal")
@@ -222,6 +267,10 @@ func _check() -> void:
 	if enabled or not table.get_node("WizardBackdrop").visible:
 		_fail("fallback")
 		return
+	var window := table.get_node("MemoryTable/MemoryWindow") as Button
+	if window.get_rect() != Rect2(1006,0,253,192) or window.get_child(0).self_modulate.a != 1.0:
+		_fail("memory fallback")
+		return
 	await _frame("02_fallback")
 	_input(toggle)
 	if not enabled or RunState.current_offer_ids != ids:
@@ -261,6 +310,10 @@ func _check() -> void:
 		_fail("restored table")
 		return
 	await _frame("05_restored")
+	if not await _check_memory():
+		_fail("memory keys, pointer or focus return")
+		return
+	print("LIVE_MEMORY_PASS M, Escape, pointer, focus, F4")
 	table.get_node("Cards/GraveyardCard").pressed.emit()
 	if RunState.active_card_id != "bone_patrol" or not await _wait_scene("res://scenes/battle/battle.tscn"):
 		_fail("battle route")
