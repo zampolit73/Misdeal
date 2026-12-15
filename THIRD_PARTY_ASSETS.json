@@ -218,6 +218,32 @@
   ],
   "new_resources": [
     {
+      "id": "act2-road-trio-v2-origin",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "4c5f4d670f36dbcaa0e18cd6c974c82215b23a7e / four original masters",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Internal Act II sprites only. Original generated sheets, pose checks and packing preserved. Commercial review pending.",
+      "evidence": "assets/source_archive/act2_road_trio_v2/README.md",
+      "files": {
+        "assets/source_archive/act2_road_trio_v2/audit.py": "e62548f5a2fd0230059ccef7a5009f6dcd42d4c72b7cecc7dd2f06471a38366d",
+        "assets/source_archive/act2_road_trio_v2/cutthroat.png": "84fed6435ea85907273832e50860e21447bd8f639079bf65c92288493ffaf7b2",
+        "assets/source_archive/act2_road_trio_v2/medic.png": "db83bc0eb50c7bdd3866140a5b6cf6bba07367919d23f7d493d75b04fa01b1e8",
+        "assets/source_archive/act2_road_trio_v2/pack.sh": "d277ac78b6d3f0a8ef019dff8f4241d654aa78511e147545720480aacb85b0d7",
+        "assets/source_archive/act2_road_trio_v2/prompts.txt": "0e9c95481826457718efd303f3c0757e52d01ff042bc883f83b3d043bcf99aeb",
+        "assets/source_archive/act2_road_trio_v2/road_cutthroat-audit.json": "efd120e87384a5d854e542ebe1aad0996e67daf53d1a354b3f803106314820e5",
+        "assets/source_archive/act2_road_trio_v2/road_field_medic-audit.json": "bc3ab817f7e54d1953f7be456bcde23543eeb1536bdf30af60deecabc48a4ac1",
+        "assets/source_archive/act2_road_trio_v2/road_trapper-audit.json": "f416316318838e598ad1572e39d97f464c2661fbb6604d637f393200d37b9096",
+        "assets/source_archive/act2_road_trio_v2/steps.png": "7965fccc2726e32a4ed59e002cbecba03aa12d9f4c0f7defb9aacf327057a59d",
+        "assets/source_archive/act2_road_trio_v2/trapper.png": "1c04ae3a2345d1ef18310a8d702a7ac0c8b7f49de3c65fc39a4e889a58264e1e",
+        "assets/source_archive/act2_road_trio_v2/walk_metrics.py": "cc7feabd837d065cab0e3a7ec7a02f9396cf8f72689c5a4f8bf599635f317cec"
+      }
+    },
+    {
       "id": "act2-banner-v2",
       "status": "verified",
       "origin": "generated",
