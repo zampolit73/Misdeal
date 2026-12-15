@@ -349,7 +349,9 @@ func _bridge_dog_foot(ranger_foot: Vector2) -> Vector2:
 
 func _role_route(role: String) -> Array[Vector2]:
 	var rank := order.find(role)
-	if joining=="ranger":
+	# Use the same approach to the waiting Ranger for every rescue decision.
+	# The generic depth offset puts the second hero below the deck and behind captions.
+	if scene_id=="rattling_bridge" and action in ["recruit","abandon","loot_recruitment"]:
 		if role==joining:
 			return [Vector2(966,500),Vector2(991,422),Vector2(1034,353),Vector2(1070,279)]
 		if jack_present:

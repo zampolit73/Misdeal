@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Travel 2.11 · 2026-12-15** — Bridge rescue text counts actual heroes. Leave and loot share the rescue approach to keep the second hero off captions. Careful crossing with Jack uses a lower one-line caption and a fade tied to his clearance. No changes to rewards, saves, card eligibility, battle code or duration. [Five native cases](qa/travel_road_v5/bridge_campaign.md) passed including three starts through the combat plan. Next isolate ObjectDB shutdown warnings (10 table / 32 combat). Q08 paused.
+
 **Travel 2.10 · 2026-12-15** — Shortened Ranger contact pose in bridge recruitment. With Jack present, companions leave him a near-side lane and his gait follows his own distance. Other five decoded walk cels unchanged. No outcome, camera or duration edits. [Native review](qa/travel_road_v5/bridge_stride.md#verification). Next review campaign HUD and caption clearance during the actual battle transition with Jack. Q08 paused.
 
 **Travel 2.9 · 2026-12-15** — Rescued Ranger keeps the slung bow and detailed cloak during departure. Both party sizes start the same distance-driven stride. Registered two Travel shaders and rechecked the existing mill shader hash. Other routes, timing, resolution and shared sheets unchanged. [Native comparison and inventory](qa/travel_road_v5/bridge_stride.md). Next review Jack clearance and the wide contact step with the live HUD through the battle transition. Q08 paused.
