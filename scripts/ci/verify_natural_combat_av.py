@@ -9,6 +9,28 @@ import subprocess
 import sys
 import wave
 
+
+def verify_bell_lifts(rows):
+    """Both casters can be winding up at once. Match the visible pose by actor."""
+    hits = [r for r in rows if r["type"] == "attack" and r["actor"]["role"] == "grave_bellkeeper"]
+    assert [r["engine_frame"] for r in hits] == [338, 419, 433, 527, 624]
+    assert all(r["victim"]["role"] == "mage" for r in hits)
+    ids = [r["actor"]["id"] for r in hits]
+    first, second = ids[:2]
+    assert first != second and ids == [first, second, first, second, second]
+    poses = {(r["id"], r["engine_frame"]): (r["displayed_anim"], r["displayed_cel"])
+             for r in rows if r["type"] == "pose" and r["role"] == "grave_bellkeeper"}
+    starts = {(actor, frame) for (actor, frame), pose in poses.items()
+              if pose == ("attack", 3) and poses.get((actor, frame - 1)) != pose}
+    assert starts == {(r["actor"]["id"], r["engine_frame"]) for r in hits}, starts
+    for hit, (gather, lift) in zip(hits, [(6, 7), (6, 7), (10, 8), (7, 9), (7, 8)]):
+        actor, end = hit["actor"]["id"], hit["engine_frame"]
+        actual = [poses[actor, f] for f in range(end - gather - lift, end)]
+        assert actual == [("attack", 1)] * gather + [("attack", 2)] * lift, (end, actual)
+    # The first caster dies while raising the bell again, with no further strike.
+    assert poses[first, 533] == ("attack", 2) and poses[first, 534] == ("death", 0)
+
+
 out = pathlib.Path(sys.argv[1])
 rows = [json.loads(line) for line in (out / "events.jsonl").read_text().splitlines()]
 summary = [r for r in rows if r["type"] == "summary"]
@@ -86,6 +108,8 @@ if variant == "boss_sync" or (variant == "enemy_sync" and sys.argv[2] in ("bone_
         crossbow = [r for r in contacts if r["role"] == "road_deserter_crossbow"]
         assert crossbow and all(r["anim"] == "attack" and r["cel"] == 3 for r in crossbow), crossbow
 if variant == "enemy_sync":
+    if sys.argv[2] == "last_bell_jack":
+        verify_bell_lifts(rows)
     expected = {
         "last_bell_jack": {"grave_bellkeeper":(5,3), "bone_thrall":(1,4)},
         "two_uniforms": {"royal_deserter_shield":(1,3)},
