@@ -2,6 +2,7 @@ extends "res://scripts/dev/combat_diversity_armory_sector_audit.gd"
 ## Actual QA Hub launch, ordinary BattleUnit policies. Optionally capture native frames.
 var output := ""
 var captures := 0
+var capture_every_tick := false
 
 func _expects_link(candidate: String) -> bool:
 	return candidate == "b"
@@ -68,7 +69,7 @@ func _fight(candidate: String, formation: int, party: Array, plan: String) -> Di
 		if b.link_enabled and h.interrupted and interrupted_at < 0:
 			interrupted_at = b.combat_elapsed
 			_check(h.resolves == 0 and h.hits == 0 and h.footprint.is_empty(), "no phantom contact")
-		if not output.is_empty() and frame % 2 == 0 and b.combat_live:
+		if not output.is_empty() and (capture_every_tick or frame % 2 == 0) and b.combat_live:
 			await _capture(candidate, "%04d" % count)
 			count += 1
 		if b.battle_finished:

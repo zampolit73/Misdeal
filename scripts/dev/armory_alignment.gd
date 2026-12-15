@@ -1,0 +1,243 @@
+extends "res://scripts/dev/armory_enemies.gd"
+## QA Hub I. Keep targeting and the sweep on their existing simulation clocks.
+## Work in the projected stage only after both attack and reaction are posed.
+const ANGLES := [-55,-39,-24,-12,12,24,38,51]
+const HILT := Vector2(62,45)
+const CENTER := Vector2(48,48)
+var guard_cuts := {}
+var silhouettes := {}
+var masks := {}
+
+func _ready() -> void:
+	super._ready()
+	if not directional_ready:
+		return
+	deal_label.text = "I · ТОЧНОСТЬ УДАРА"
+	HUD.fit_battle_progress(deal_label)
+	if is_instance_valid(knight) and knight in styled:
+		var frame := knight.sprite_frames.get_frame_texture("attack",3).get_image()
+		if frame.get_size() == Vector2i(96,96):
+			_prepare_cuts(frame)
+
+# The D412 blade is rigid from the hand out. Leave the painted arm, body and
+# boots in place. Split it once in memory and pose around the wrist at 1x.
+func _prepare_cuts(frame: Image) -> void:
+	if frame.is_compressed() and frame.decompress() != OK:
+		return
+	var body := frame.duplicate() as Image
+	var steel := Image.create_empty(96,96,false,Image.FORMAT_RGBA8)
+	for x in range(62,90):
+		for y in range(43,57):
+			var p := Vector2i(x,y)
+			if x < 71 and (y < 44+floori((x-62)/4.0) or y > 48+floori((x-62)/3.0)):
+				continue
+			steel.set_pixelv(p,frame.get_pixelv(p))
+			# Expose the existing dark inner shield and its outside rim.
+			if x < 71:
+				body.set_pixelv(p,frame.get_pixel(x,52))
+			else:
+				body.set_pixelv(p,Color.TRANSPARENT)
+	for x in range(63,71):
+		for y in range(48,52):
+			body.set_pixel(x,y,frame.get_pixel(x,52))
+	for degrees: int in ANGLES:
+		var rad := deg_to_rad(degrees)
+		var cut := body.duplicate() as Image
+		var end := HILT+(CENTER+STEEL_TIP-HILT).rotated(rad)
+		for x in range(56,94):
+			for y in range(15,79):
+				var at := Vector2(x+0.5,y+0.5)
+				var texel := Vector2i(HILT+(at-HILT).rotated(-rad))
+				if texel.x >= 90 or texel.y < 43 or texel.y >= 57:
+					continue
+				var ink := steel.get_pixelv(texel)
+				if ink.a > 0.0:
+					cut.set_pixel(x,y,ink)
+		cut.set_pixelv(Vector2i(end),frame.get_pixelv(Vector2i(CENTER+STEEL_TIP)))
+		guard_cuts[degrees] = {"tip":end-CENTER,"pose":ImageTexture.create_from_image(cut)}
+
+# A crossing opponent can be on the other side in the projected view. Give
+# the watchman room to pass in front before closing up on the new side.
+func _watchman_route(suit: BattleUnit, center: Vector2) -> Vector2:
+	var original := super._watchman_route(suit,center)
+	if not is_instance_valid(knight) or not knight.alive or flank.target != knight:
+		return original
+	var floor_point := view*flank.position
+	var hero := view*knight.position
+	var crossing := smoothstep(1.0,18.0,knight.position.x-flank.position.x)*smoothstep(22.0,55.0,floor_point.y-hero.y)
+	var space := smoothstep(24.0,65.0,hero.x-_approach_point(flank).x)
+	var goal := hero+Vector2(-76.0,lerpf(80.0,40.0,space))
+	return original.lerp(goal-floor_point,crossing)
+
+# Let the existing F stride handle acceleration, planting and recovery.
+# A hammer aimed down and a rush from the front row need more depth.
+func _reach(actor: BattleUnit, victim: BattleUnit, clip: String) -> Vector2:
+	var base := super._reach(actor,victim,clip)
+	var gap := _approach_point(victim)-_approach_point(actor)
+	if actor == knight and victim == armory_hazard.source and absf(gap.x)>121.0 and gap.y>42.0:
+		base = Vector2(signf(gap.x)*(absf(gap.x)-83.0),gap.y-38.0).limit_length(53.0)
+	elif actor == smith and gap.y > 130.0 and absf(gap.x)<66.0:
+		if _outside_suit(actor):
+			base = Vector2(gap.x+90.0, minf(gap.y-90.0,65.0))
+		else:
+			base.y = minf(gap.y-66.0,79.0)
+	elif actor == smith and clip == DIRECTIONAL.CLOSE and gap.y > 112.0:
+		base.y = maxf(base.y,minf(gap.y-61.0,83.0))
+	elif actor == flank and gap.y < -82.0 and absf(gap.x) > 40.0:
+		base.y = minf(base.y,maxf(gap.y+52.0,-61.0))
+		if is_instance_valid(companion) and companion.alive:
+			var pet := _approach_point(companion)-_approach_point(flank)
+			if absf(pet.x-base.x)<36.0:
+				if pet.x < base.x:
+					base.x = maxf(base.x,pet.x+30.0)
+				else:
+					base.y = maxf(base.y,minf(0.0,pet.y+2.0))
+	return base
+
+func _plant_speed(actor: BattleUnit) -> float:
+	return 820.0 if actor == smith else super._plant_speed(actor)
+
+func _plant_limit(free: float) -> float:
+	if is_instance_valid(smith) and smith.alive and absf(_approach_point(smith).x-_approach_point(knight).x)<80.0:
+		return super._plant_limit(free)
+	return 53.0*smoothstep(0.0,0.57,free)
+
+func _outside_suit(actor: BattleUnit) -> bool:
+	var suit: BattleUnit = armory_hazard.source
+	return suit.alive and absf(_approach_point(actor).x-_approach_point(suit).x)<35.0
+
+func _select_armorer_pose(attacker: BattleUnit, victim: BattleUnit) -> void:
+	var gap := _approach_point(victim)-_approach_point(attacker)
+	if gap.y > 130.0 and absf(gap.x)<66.0 and _outside_suit(attacker):
+		attacker.select_qa_attack_variant(DIRECTIONAL.FAR)
+	else:
+		super._select_armorer_pose(attacker,victim)
+
+func _stride(actor: BattleUnit) -> Vector2:
+	if actor == smith and swings.has(actor):
+		var age: float = combat_elapsed-swings[actor].at
+		var shift: Vector2 = swings[actor].reach
+		if shift.y > 66.0 and age < 0.36:
+			return shift*(1.0-smoothstep(0.075,0.29,age))
+	if actor == smith and (not swings.has(actor) or combat_elapsed-swings[actor].at > 0.36):
+		var lead := _lead(actor)
+		if lead < 0.15:
+			var gap := _approach_point(actor.target)-_approach_point(actor)
+			if gap.y > 130.0 and absf(gap.x)<66.0:
+				return _reach(actor,actor.target,DIRECTIONAL.CLOSE)*(1.0-smoothstep(0.0,0.15,lead))*0.9
+	return super._stride(actor)
+
+func _pose_actors() -> void:
+	super._pose_actors()
+	if not combat_live or battle_finished or not directional_ready:
+		return
+	for actor: BattleUnit in swings:
+		if not actor.alive or actor.frame_state == "hit":
+			continue
+		var swing: Dictionary = swings[actor]
+		var age: float = combat_elapsed-swing.at
+		if age >= 0.21 or strikes.get(actor) != swing.at:
+			continue
+		var victim: BattleUnit = targets[actor]
+		if age == 0.0 and victim.alive and not swing.has("adjust"):
+			_fit_contact(actor,victim,swing)
+		if not swing.has("adjust"):
+			continue
+		var contact := age < (0.055 if actor == knight else 0.085)
+		var weight := 1.0 if contact else 1.0-smoothstep(0.055,0.15,age)
+		var s := actor.art_sprite
+		if contact and swing.has("pose"):
+			s.texture = swing.pose
+			actor._sync_rim_visual()
+		var shift := (s.offset*s.scale+Vector2(swing.adjust)*weight).round()
+		s.offset = shift/s.scale
+		actor.rim_sprite.offset = shift/actor.rim_sprite.scale
+		if actor == knight and age == 0.0 and releases.has(actor):
+			_place_glint(swing)
+			# The unit's strike tween settles after deferred label layout.
+			create_tween().tween_callback(_place_glint.bind(swing))
+
+func _place_glint(swing: Dictionary) -> void:
+	if not is_instance_valid(knight) or not knight.alive or releases.get(knight,{}).get("at") != swing.at:
+		return
+	var origin := _anchor(knight,swing.get("tip",STEEL_TIP))
+	releases[knight].origin = origin
+	if is_instance_valid(_readability_fx):
+		for mark: Dictionary in _readability_fx.marks:
+			if mark.get("role") == "knight" and mark.has("hero_origin") and mark.age < 0.02:
+				mark.hero_origin = origin
+				mark.release = origin
+
+# Cache painted silhouette samples in texture coordinates. Sprites are
+# immutable within the trial, and the search runs once per confirmed swing.
+func _outline(texture: Texture2D) -> PackedVector2Array:
+	if silhouettes.has(texture):
+		return silhouettes[texture]
+	var image := texture.get_image()
+	if image.is_compressed():
+		image.decompress()
+	var points := PackedVector2Array()
+	var center := texture.get_size()*0.5
+	var rect := image.get_used_rect()
+	for y in range(rect.position.y,rect.end.y):
+		var filled := false
+		for x in range(rect.position.x,rect.end.x):
+			var ink := image.get_pixel(x,y).a >= 0.75
+			if ink != filled:
+				points.append(Vector2(x+(0.5 if ink else -0.5),y+0.5)-center)
+			filled = ink
+		if filled:
+			points.append(Vector2(rect.end.x-0.5,y+0.5)-center)
+	masks[texture] = image
+	silhouettes[texture] = points
+	return points
+
+func _nearest(actor: BattleUnit, point: Vector2) -> Vector2:
+	var sprite := actor.art_sprite
+	var scale := sprite.scale*Vector2(-1 if sprite.flip_h else 1,1)
+	var relative := point-display_point(actor)-sprite.position-sprite.offset*sprite.scale
+	var local := relative/scale+sprite.texture.get_size()*0.5
+	var outline := _outline(sprite.texture)
+	var image: Image = masks[sprite.texture]
+	if Rect2(Vector2.ZERO,sprite.texture.get_size()).has_point(local) and image.get_pixelv(Vector2i(local)).a >= 0.75:
+		return Vector2.ZERO
+	var best := Vector2.INF
+	for p in outline:
+		var diff := p*scale-relative
+		if diff.length_squared() < best.length_squared():
+			best = diff
+	return best
+
+func _fit_contact(actor: BattleUnit, victim: BattleUnit, swing: Dictionary) -> void:
+	var sprite := actor.art_sprite
+	var tip: Vector2 = TIP.get(actor.qa_attack_variant,TIP[actor.visual_role])
+	var delta := _nearest(victim,_anchor(actor,tip))
+	if not delta.is_finite() or delta.length() < 6.0:
+		return
+	var angle := 0
+	if actor == knight:
+		var cost := _cost(delta)
+		for degrees: int in guard_cuts:
+			var shift := _nearest(victim,_anchor(actor,guard_cuts[degrees].tip))
+			var score := _cost(shift)+absf(degrees)*0.08
+			if score < cost:
+				angle = degrees
+				delta = shift
+				cost = score
+	if angle != 0:
+		swing.angle = angle
+		swing.tip = guard_cuts[angle].tip
+		swing.pose = guard_cuts[angle].pose
+	var current := sprite.offset*sprite.scale
+	var limit := Vector2(28.0,8.0) if actor == knight else Vector2(22.0,7.0)
+	if actor == knight and is_instance_valid(smith) and smith.alive and absf(display_point(actor).x-display_point(smith).x) < 48.0:
+		limit.x = 10.0
+	swing.adjust = (current+delta).clamp(-limit,limit)-current
+
+func _cost(delta: Vector2) -> float:
+	return delta.length()+1.1*absf(delta.y)+2.0*maxf(0.0,absf(delta.x)-18.0)
+
+func _knight_edge(actor: BattleUnit, side: float, age: float) -> Vector2:
+	if age < 0.055 and swings.has(actor) and swings[actor].has("tip"):
+		return _anchor(actor,swings[actor].tip)
+	return super._knight_edge(actor,side,age)

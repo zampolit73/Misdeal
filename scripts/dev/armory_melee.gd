@@ -122,6 +122,12 @@ func _stride(actor: BattleUnit) -> Vector2:
 		clip = DIRECTIONAL.choose(_approach_point(actor),_approach_point(actor.target))
 	return _reach(actor,actor.target,clip)*(1.0-smoothstep(0.0,0.145,lead))*0.82
 
+func _plant_speed(_actor: BattleUnit) -> float:
+	return 620.0
+
+func _plant_limit(free: float) -> float:
+	return 38.0*free
+
 func _layout_unit_captions() -> void:
 	if combat_live and not battle_finished and directional_ready:
 		var dt := maxf(0.0,combat_elapsed-_last_step)
@@ -133,13 +139,13 @@ func _layout_unit_captions() -> void:
 				var goal := _stride(actor)
 				goal = (origin+goal).clamp(Vector2(80,202),Vector2(1160,BOTTOM))-origin
 				var previous: Vector2 = steps.get(actor,Vector2.ZERO)
-				var shift := previous.move_toward(goal,dt*620.0)
+				var shift := previous.move_toward(goal,dt*_plant_speed(actor))
 				# Keep the feet on every gameplay landmark, including the hit tick.
 				if actor == knight and h.source.alive:
 					var free := smoothstep(0.04,0.23,h.remaining) if h.phase == LINK.RECOVER else 0.0
 					if h.impact_remaining > 0.0:
 						free = 0.0
-					shift = shift.limit_length(38.0*free)
+					shift = shift.limit_length(_plant_limit(free))
 				elif actor == smith and (h.warnings == 0 or (h.phase == LINK.WARN and h.warnings == 1)):
 					shift = Vector2.ZERO
 				steps[actor] = shift

@@ -184,12 +184,16 @@ func _draw_contact() -> void:
 			continue
 		var s := actor.art_sprite
 		var side := -1.0 if s.flip_h else 1.0
-		var tip := display_point(actor)+s.position+s.offset*s.scale+Vector2(side*40.0,6.0 if age < 0.055 else 2.0)*s.scale
+		var tip := _knight_edge(actor,side,age)
 		var f := age/0.105
 		var tail := tip + Vector2(-side*13,-38)*(1.0-f)
 		var middle := tip + Vector2(-side*2,-20)*(1.0-f)
 		_chip(tail,middle,1.4,Color(0.78,0.72,0.61,0.48*(1.0-f)))
 		_chip(middle,tip,2.3,Color(1.0,0.88,0.68,0.88*(1.0-f)))
+
+func _knight_edge(actor: BattleUnit, side: float, age: float) -> Vector2:
+	var s := actor.art_sprite
+	return display_point(actor)+s.position+s.offset*s.scale+Vector2(side*40.0,6.0 if age < 0.055 else 2.0)*s.scale
 
 func _chip(start: Vector2, end: Vector2, width: float, color: Color) -> void:
 	if width < 0.6 or start.distance_squared_to(end) < 4.0:

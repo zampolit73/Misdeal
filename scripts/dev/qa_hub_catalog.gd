@@ -269,10 +269,17 @@ static func entries() -> Array[Dictionary]:
 	var enemy_styles := "res://scenes/dev/armory_enemies.tscn"
 	rows.append({"id":"combat16:armory_h", "act":"I", "group":"БОЙ",
 		"title":"ОРУЖЕЙНАЯ · H · ХАРАКТЕР ВРАГОВ", "scene":enemy_styles, "prep":"party", "isolated":true,
-		"search":"combat16 armory", "variant_label":"Расстановка врага",
+		"search":"combat16 combat17 armory", "variant_label":"Расстановка врага",
 		"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
 		"desc":"Один Рыцарь, центр, «Натиск». Сравните шаг и замах трёх врагов с G. Для срыва замаха возьмите троих и нажмите T до старта."})
 	used[enemy_styles] = true
+	var alignment := "res://scenes/dev/armory_alignment.tscn"
+	rows.append({"id":"combat17:armory_i", "act":"I", "group":"БОЙ",
+		"title":"ОРУЖЕЙНАЯ · I · ТОЧНОСТЬ УДАРА", "scene":alignment, "prep":"party", "isolated":true,
+		"search":"combat17 armory", "variant_label":"Расстановка врага",
+		"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
+		"desc":"Один Рыцарь, центр, T до старта. Сравните удары Рыцаря и Караульного с H. Затем выберите Рыцаря с Магом, нижнюю линию и «Натиск»."})
+	used[alignment] = true
 	for slot in [3,4]:
 		var roman := "III" if slot == 3 else "IV"
 		var trial_id := "diversity49:armory_campaign_"+str(slot)

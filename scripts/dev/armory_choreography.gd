@@ -151,17 +151,22 @@ func _pose(actor: BattleUnit) -> void:
 		sprite.offset.x = roundf(travel) / sprite.scale.x
 		actor.rim_sprite.offset.x = sprite.offset.x
 
+func _pose_actors() -> void:
+	for actor: BattleUnit in units:
+		if is_instance_valid(actor):
+			_pose(actor)
+
 func _layout_unit_captions() -> void:
 	if view == Transform2D.IDENTITY:
 		super._layout_unit_captions()
 		return
+	_pose_actors()
 	var visible_actors: Array[BattleUnit] = []
 	var soles := {}
 	var occupied: Array[Rect2] = []
 	for actor: BattleUnit in units:
 		if not is_instance_valid(actor):
 			continue
-		_pose(actor)
 		if not actor.alive:
 			continue
 		visible_actors.append(actor)
