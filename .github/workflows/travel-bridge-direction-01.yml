@@ -1,0 +1,14 @@
+name: Travel inventory 2.9
+on:
+  push:
+    branches: [qa/travel-29-inventory]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch --no-tags --filter=blob:none --unshallow origin "$GITHUB_REF"
+      - run: python scripts/dev/check_licenses.py --inventory
