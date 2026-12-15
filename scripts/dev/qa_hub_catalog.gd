@@ -283,10 +283,17 @@ static func entries() -> Array[Dictionary]:
 	var weight := "res://scenes/dev/armory_weight.tscn"
 	rows.append({"id":"combat18:armory_j", "act":"I", "group":"БОЙ",
 		"title":"ОРУЖЕЙНАЯ · J · ВЕС УДАРА", "scene":weight, "prep":"party", "isolated":true,
-		"search":"combat18 armory", "variant_label":"Расстановка врага",
+		"search":"combat18 combat19 armory", "variant_label":"Расстановка врага",
 		"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
 		"desc":"Один Рыцарь, центр, T до старта. Сравните, как принимают удар Оружейник, Караульный и доспехи. F7 вернёт версию I."})
 	used[weight] = true
+	var finish := "res://scenes/dev/armory_falls.tscn"
+	rows.append({"id":"combat19:armory_k", "act":"I", "group":"БОЙ",
+		"title":"ОРУЖЕЙНАЯ · K · ПОСЛЕДНИЙ УДАР", "scene":finish, "prep":"party", "isolated":true,
+		"search":"combat19 armory", "variant_label":"Расстановка врага",
+		"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
+		"desc":"Один Рыцарь, центр, T до старта. Сравните три падения и момент появления победы. Пробел или щелчок пропустит финал."})
+	used[finish] = true
 	for slot in [3,4]:
 		var roman := "III" if slot == 3 else "IV"
 		var trial_id := "diversity49:armory_campaign_"+str(slot)

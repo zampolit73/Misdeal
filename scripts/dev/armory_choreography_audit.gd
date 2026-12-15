@@ -1,7 +1,12 @@
 extends "res://scripts/dev/armory_link_audit.gd"
-## B vs C by default, C vs D with -- impact, D vs E with -- footwork, E vs F with -- melee, F vs G with -- heroes, G vs H with -- enemies, H vs I with -- alignment, I vs J with -- weight. Frame-by-frame combat and audio parity. Alpha overlap in native captures.
+## B vs C by default, C vs D with -- impact, D vs E with -- footwork, E vs F with -- melee, F vs G with -- heroes, G vs H with -- enemies, H vs I with -- alignment, I vs J with -- weight, J vs K with -- falls. Frame-by-frame combat and audio parity. Alpha overlap in native captures.
 var active: Control
+# Each scene inherits its predecessor. Letters are ordered by first support.
 var current := ""
+var include_falls := false
+var recording_falls := false
+var fall_rows := {}
+var tail_frames := 0
 var windup_ticks := {}
 var release_ticks := {}
 var enemy_ticks := {}
@@ -52,6 +57,9 @@ func _open_trial(candidate: String, formation: int, party: Array) -> Control:
 	if not is_instance_valid(active):
 		return null
 	current = candidate
+	fall_rows.clear()
+	tail_frames = 0
+	recording_falls = false
 	enemy_ticks.clear()
 	enemy_errors = 0
 	windup_ticks.clear()
@@ -88,14 +96,15 @@ func _open_trial(candidate: String, formation: int, party: Array) -> Control:
 	painted = 0
 	covered = 0
 	peak = 0.0
-	_check(active.has_method("display_point") == (candidate in ["c","d","e","f","g","h","i","j"]), "correct projection")
-	_check(active.has_method("_draw_contact") == (candidate in ["d","e","f","g","h","i","j"]), "D through J draw impact")
-	_check(active.has_method("_watchman_route") == (candidate in ["e","f","g","h","i","j"]), "E through I re-route the approach")
-	_check(active.has_method("_stride") == (candidate in ["f","g","h","i","j"]), "melee route")
-	_check(active.has_method("_gather") == (candidate in ["g","h","i","j"]),"hero choreography isolated")
-	_check(active.has_method("_plate_pose") == (candidate in ["h","i","j"]),"enemy choreography isolated")
-	_check(active.has_method("_fit_contact") == (candidate in ["i","j"]),"alignment isolated")
-	_check(active.has_method("_catch_weight") == (candidate == "j"),"weight isolated")
+	_check(active.has_method("display_point") == (candidate >= "c"), "correct projection")
+	_check(active.has_method("_draw_contact") == (candidate >= "d"), "D onwards draw impact")
+	_check(active.has_method("_watchman_route") == (candidate >= "e"), "E onwards re-route the approach")
+	_check(active.has_method("_stride") == (candidate >= "f"), "melee route")
+	_check(active.has_method("_gather") == (candidate >= "g"),"hero choreography isolated")
+	_check(active.has_method("_plate_pose") == (candidate >= "h"),"enemy choreography isolated")
+	_check(active.has_method("_fit_contact") == (candidate >= "i"),"alignment isolated")
+	_check(active.has_method("_catch_weight") == (candidate >= "j"),"weight isolated")
+	_check(active.has_method("_glide") == (candidate == "k"),"finishing poses isolated")
 	for u: BattleUnit in active.units:
 		u.diagnostic_attack.connect(_attack)
 		u.diagnostic_audio_requested.connect(_audio)
@@ -110,7 +119,7 @@ func _audio(u: BattleUnit, cue: String) -> void:
 
 func _loss(u: BattleUnit, loss: float) -> void:
 	events.append([active.combat_elapsed, "loss", u.visual_role, loss])
-	if current in ["d","e","f","g","h","i","j"] and loss > 0.0:
+	if current >= "d" and loss > 0.0:
 		expected_hits += 1
 		# Sample the real flash before its first decrement. This is independent
 		# of the surviving-hit calculation used in the presentation.
@@ -121,27 +130,29 @@ func _loss(u: BattleUnit, loss: float) -> void:
 
 func _capture(candidate: String, suffix: String) -> void:
 	await super._capture(candidate,suffix)
-	if candidate not in ["d","e","f","g","h","i","j"] or suffix != "result":
+	if suffix == "prep" and include_falls:
+		recording_falls = true
+	if candidate < "d" or suffix != "result":
 		return
-	if candidate in ["e","f","g","h","i","j"]:
+	if candidate >= "e":
 		_check(lane_errors == 0 and lane_checks > 0, "unbroken screen paths and fixed hazard anchors")
 		print("FOOTWORK_RESULT ",JSON.stringify({"samples":lane_checks,"errors":lane_errors,"max_step":lane_step,"max_offset":lane_peak}))
 	if melee_pair:
-		if current in ["f","g","h","i","j"]:
+		if current >= "f":
 			_check(active.guarded == int(test_guard), "brace only on reduced hit")
 			_check((glint_ticks > 0) == test_guard,"no spurious shield glint")
 			if sample_alpha:
 				_check(observed_braces == active.guarded, "shield pose visible")
 		_check(not active.toggle_trial_guard(), "no loadout edits after battle")
 		print("MELEE_RESULT ",JSON.stringify({"variant":candidate,"braces":observed_braces,"glint_ticks":glint_ticks,"gaps":contact_gaps}))
-	if candidate in ["g","h","i","j"]:
+	if candidate >= "g":
 		_check(style_errors == 0, "valid preparation, single confirmed release and bounded step")
 		print("STYLE_RESULT ",JSON.stringify({"loads":windup_ticks,"releases":release_ticks,
 			"ranger_step":ranger_step,"knight_set":knight_set,"errors":style_errors}))
-	if candidate in ["i","j"]:
+	if candidate >= "i":
 		_check(weight_errors == 0,"confirmed reactions, edge placement and intact sweep")
 		print("WEIGHT_RESULT ",JSON.stringify({"variant":candidate,"hits":weight_samples.values(),"errors":weight_errors}))
-	if candidate in ["h","i","j"]:
+	if candidate >= "h":
 		_check(enemy_errors == 0 and not enemy_ticks.is_empty(),"enemy poses tied to movement, contact and sweep outcome")
 		print("ENEMY_RESULT ",JSON.stringify({"ticks":enemy_ticks,"errors":enemy_errors}))
 	_check(active.positive_count == expected_hits and expected_hits>0, "every HP loss and no extra impact")
@@ -155,31 +166,36 @@ func _capture(candidate: String, suffix: String) -> void:
 
 func _frame() -> void:
 	await super._frame()
+	if recording_falls and is_instance_valid(active):
+		_sample_falls()
+		if active.battle_finished:
+			recording_falls = false
+			await _result_tail()
 	if not is_instance_valid(active) or not active.combat_live or active.battle_finished:
 		return
 	var h: Node2D = active.armory_hazard
-	if current in ["e","f","g","h","i","j"]:
+	if current >= "e":
 		_check_lanes(h)
-	if current in ["f","g","h","i","j"] and active.guard_glint_active():
+	if current >= "f" and active.guard_glint_active():
 		glint_ticks += 1
 	var tick: Array = [active.combat_elapsed,h.phase,h.remaining,h.resolves,h.cancellations,h.damage_dealt,h.locked_origin,h.locked_direction]
 	for u: BattleUnit in active.units:
 		var victim := u.target.visual_role if is_instance_valid(u.target) else ""
 		tick.append([u.position, u.hp, u.alive, u.combat_started, u.attack_cooldown, u.hit_stop_time, victim, u.damage_taken_multiplier])
-		if current in ["d","e","f","g","h","i","j"]:
+		if current >= "d":
 			if active.falls.has(u):
-				var lane: Vector2 = active.lanes.get(u,Vector2.ZERO) if current in ["e","f","g","h","i","j"] else Vector2.ZERO
-				if current in ["f","g","h","i","j"]:
+				var lane: Vector2 = active.lanes.get(u,Vector2.ZERO) if current >= "e" else Vector2.ZERO
+				if current >= "f":
 					lane += Vector2(active.steps.get(u,Vector2.ZERO))
 				var dist: float = (active.display_point(u) - lane - active.view * u.position).length()
 				travel[u.visual_role] = maxf(travel.get(u.visual_role,0.0),dist)
 			elif u.alive:
 				recoil_peak = maxf(recoil_peak,absf(u.art_sprite.offset.x*u.art_sprite.scale.x))
-		if current in ["i","j"] and active.contacts.has(u):
+		if current >= "i" and active.contacts.has(u):
 			_sample_weight(u)
-		if current in ["g","h","i","j"] and u.visual_role in active.HEROES:
+		if current >= "g" and u.visual_role in active.HEROES:
 			_sample_style(u,h)
-		if current in ["h","i","j"] and u.team == 1:
+		if current >= "h" and u.team == 1:
 			_sample_enemy(u,h)
 		if melee_pair and sample_alpha:
 			_sample_contact(u)
@@ -192,11 +208,11 @@ func _frame() -> void:
 func _sample_weight(actor: BattleUnit) -> void:
 	var hit: Dictionary = active.contacts[actor]
 	var age: float = active.combat_elapsed-hit.at
-	var edge := hit.has("edge")
+	var edge: bool = hit.has("edge") and not hit.lethal
 	if age > 0.25:
 		return
 	if age == 0.0:
-		var needs_edge: bool = current == "j" and hit.strong and hit.role == "knight" and active.impacts.has(actor)
+		var needs_edge: bool = current >= "j" and hit.strong and hit.role == "knight" and active.impacts.has(actor)
 		weight_errors += int(edge != needs_edge)
 		if edge:
 			var hero: BattleUnit = active.knight
@@ -219,7 +235,7 @@ func _sample_weight(actor: BattleUnit) -> void:
 	if age >= 0.099 and not sample.has("dx"):
 		sample.dx = roundi(offset.x)
 		sample.dy = roundi(offset.y)
-	weight_errors += int(current == "j" and (absf(offset.x)>29.01 or absf(offset.y)>9.01))
+	weight_errors += int(current >= "j" and (absf(offset.x)>29.01 or absf(offset.y)>9.01))
 	if edge and active.enemy_modes.get(actor) == "charge":
 		weight_errors += int(art.texture != actor._enemy_attack_texture(clampi(actor.qa_held_attack_cel,0,2)))
 
@@ -281,7 +297,7 @@ func _sample_style(u: BattleUnit, h: Node2D) -> void:
 		if not active.impacts.has(u) and u.alive:
 			var cel := 3 if role == "knight" else 4
 			var expected := u.sprite_frames.get_frame_texture("attack",cel)
-			if current in ["i","j"] and u == active.knight and active.swings.has(u) and active.swings[u].at == active.combat_elapsed:
+			if current >= "i" and u == active.knight and active.swings.has(u) and active.swings[u].at == active.combat_elapsed:
 				expected = active.swings[u].get("pose",expected)
 			if not active.releases[u].has("origin") or u.art_sprite.texture != expected:
 				style_errors += 1
@@ -289,7 +305,7 @@ func _sample_style(u: BattleUnit, h: Node2D) -> void:
 # Distance in projected px from the authored striking edge to the nearest
 # opaque sample of the actual victim on the HP-loss tick. Ignore particles.
 func _sample_contact(u: BattleUnit) -> void:
-	if current in ["f","g","h","i","j"] and u == active.knight and active.braced_at > last_brace \
+	if current >= "f" and u == active.knight and active.braced_at > last_brace \
 			and u.art_sprite.texture == u.sprite_frames.get_frame_texture("attack",1):
 		observed_braces += 1
 		last_brace = active.braced_at
@@ -302,7 +318,7 @@ func _sample_contact(u: BattleUnit) -> void:
 	var a := u.art_sprite
 	var contact := u._enemy_attack_texture(3) if u.team == 1 else u.sprite_frames.get_frame_texture("attack",3)
 	var tip: Vector2 = melee_script.TIP.get(u.qa_attack_variant,melee_script.TIP[u.visual_role])
-	if current in ["i","j"] and u == active.knight and active.swings.has(u) and active.swings[u].at == active.combat_elapsed:
+	if current >= "i" and u == active.knight and active.swings.has(u) and active.swings[u].at == active.combat_elapsed:
 		var swing: Dictionary = active.swings[u]
 		if swing.has("pose"):
 			contact = swing.pose
@@ -381,13 +397,13 @@ func _sample_coverage() -> void:
 		if u.alive and u.art_sprite.is_visible_in_tree():
 			ordered.append(u)
 	ordered.sort_custom(func(a: BattleUnit,b: BattleUnit) -> bool:
-		var za := int(active.display_point(a).y) if current in ["c","d","e","f","g","h","i","j"] else a.z_index
-		var zb := int(active.display_point(b).y) if current in ["c","d","e","f","g","h","i","j"] else b.z_index
+		var za := int(active.display_point(a).y) if current >= "c" else a.z_index
+		var zb := int(active.display_point(b).y) if current >= "c" else b.z_index
 		return za > zb if za != zb else a.get_index() > b.get_index())
 	var seen := {}
 	for u in ordered:
 		var sprite := u.art_sprite
-		var foot: Vector2 = active.display_point(u) if current in ["c","d","e","f","g","h","i","j"] else u.position
+		var foot: Vector2 = active.display_point(u) if current >= "c" else u.position
 		var center := foot + sprite.position + sprite.offset*sprite.scale
 		var pixels := _pixels(sprite)
 		var hidden := 0
@@ -406,7 +422,7 @@ func _sample_coverage() -> void:
 		if not pixels.is_empty() and hidden * 2 >= pixels.size():
 			counts.half_hidden += 1
 		coverage_by_role[role] = counts
-		if current in ["c","d","e","f","g","h","i","j"] and u.name_label.is_visible_in_tree():
+		if current >= "c" and u.name_label.is_visible_in_tree():
 			# The actor and its caption receive the same draw shift, which
 			# cancels from their distance. Horizontal flip leaves sole Y intact.
 			var ink: Rect2 = active._painted_rect(sprite.texture)
@@ -422,11 +438,11 @@ func _measure(candidate: String, formation: int, party: Array, policy: String) -
 		return {}
 	var observation := {"variant":candidate,"ticks":ticks.size(),"events":events.size(),"samples":samples,
 		"pixels":painted,"occluded":covered,"fraction":float(covered)/maxi(painted,1),"worst":peak}
-	if candidate in ["h","i","j"] and extended:
+	if candidate >= "h" and extended:
 		observation.contacts = contact_keys.duplicate()
 		observation.outside = contact_gaps.filter(func(g: float) -> bool: return g > 12.0).size()
 	if sample_alpha:
-		if candidate in ["i","j"]:
+		if candidate >= "i":
 			observation.gaps = contact_gaps.duplicate()
 		if extended:
 			var obscured := 0
@@ -435,8 +451,12 @@ func _measure(candidate: String, formation: int, party: Array, policy: String) -
 			observation.half_hidden = obscured
 		print("STAGE_COVERAGE ", JSON.stringify(observation))
 		print("STAGE_DETAIL ", JSON.stringify({"variant":candidate,"roles":coverage_by_role,"name_distance":name_distance}))
-		if candidate in ["c","d","e","f","g","h","i","j"] and not output.is_empty() and formation == 0 and party == PARTIES[4] and policy == "focus":
+		if candidate >= "c" and not output.is_empty() and formation == 0 and party == PARTIES[4] and policy == "focus":
 			_check(name_distance.has("mage") and name_distance.mage < 65.0, "Mage caption stays by the caster in the recorded crossing")
+	if include_falls:
+		observation.deaths = []
+		for row: Dictionary in fall_rows.values():
+			observation.deaths.append([row.role,row.at,row.source])
 	return {"initial":result.start,"ticks":ticks,"events":events,"result":result.row,"observation":observation}
 
 func _run() -> void:
@@ -449,7 +469,7 @@ func _run() -> void:
 		return
 	session = hub.session
 	var args := OS.get_cmdline_user_args()
-	var modes := ["impact","footwork","melee","heroes","enemies","alignment","weight"]
+	var modes := ["impact","footwork","melee","heroes","enemies","alignment","weight","falls"]
 	var index := 0 if args.is_empty() else modes.find(args[0])+1
 	if index > 0:
 		args = args.slice(1)
@@ -457,8 +477,9 @@ func _run() -> void:
 	if melee_pair:
 		melee_script = load("res://scripts/dev/armory_melee.gd")
 	var query := "combat"+str(11+index)
-	var first := "bcdefghi"[index]
-	var second := "cdefghij"[index]
+	var first := "bcdefghij"[index]
+	var second := "cdefghijk"[index]
+	include_falls = second == "k"
 	var ids := {first:"combat%d:armory_%s" % [10+index,first], second:query+":armory_"+second}
 	hub._search.text = query
 	hub._search.text_changed.emit(query)
@@ -491,7 +512,7 @@ func _run() -> void:
 			quit(2)
 			return
 		session.hidden_panel = true
-		capture_every_tick = second in ["i","j"]
+		capture_every_tick = second >= "i"
 	var pairs := 0
 	for party: Array in groups:
 		for f: int in formations:
@@ -510,14 +531,76 @@ func _run() -> void:
 						_check(b.result[k]==c.result[k],"matched "+k)
 				if extended:
 					_check(c.observation.half_hidden <= b.observation.half_hidden,"no additional half-hidden actors")
-					if second in ["i","j"]:
+					if second >= "i":
 						_check(c.observation.contacts == b.observation.contacts,"same measured contact times and pairs")
 						_check(c.observation.outside == 0,"no sampled melee gaps above 12 px in this replay")
-				if second == "j" and sample_alpha:
+				if second >= "j" and sample_alpha:
 					_check(b.observation.gaps == c.observation.gaps,"all measured gaps preserved")
+				if include_falls:
+					_check(b.observation.deaths == c.observation.deaths,"same deaths, sources and times")
 				total_ticks += b.ticks.size()
 				total_events += b.events.size()
 				pairs += 1
 	print("ARMORY_STAGE_RESULT ",JSON.stringify({"checks":checks,"failures":failures,"pairs":pairs,"ticks":total_ticks,"events":total_events,"frames":captures}))
 	await _finish_audio_playback()
 	quit(0 if failures == 0 and pairs>0 else 1)
+
+# The combat trace stops on the original result tick. Record the visible
+# aftermath separately, including frame zero and the return of the buttons.
+func _sample_falls() -> void:
+	var covered: bool = active.get_node("ResultOverlay").visible and active.battle_finished
+	for u: BattleUnit in active.falls:
+		var fall: Dictionary = active.falls[u]
+		if not fall_rows.has(u):
+			fall_rows[u] = {"role":u.visual_role,"source":active.contacts[u].role,"at":fall.at,
+				"cels":[],"seen":[],"times":[],"alpha":1.0,"travel":0.0,"landing":false}
+		var row: Dictionary = fall_rows[u]
+		if u.frame_time > 0.96:
+			continue
+		var origin: Vector2 = active.view*u.position+Vector2(active.lanes.get(u,Vector2.ZERO))+Vector2(active.steps.get(u,Vector2.ZERO))
+		var distance: float = origin.distance_to(active.display_point(u))
+		row.travel = maxf(row.travel,distance)
+		row.landing = fall.has("landing")
+		var sprite := u.art_sprite
+		for cel in 6:
+			if sprite.texture == u.sprite_frames.get_frame_texture("death",cel):
+				if row.cels.is_empty() or row.cels.back() != cel:
+					row.cels.append(cel)
+					row.times.append(snappedf(u.frame_time,0.001))
+					row.alpha = minf(row.alpha,u.modulate.a)
+					_check(sprite.texture == u.rim_sprite.texture and not u.alive,"death rim follows painted pose")
+				if not covered and u.is_visible_in_tree() and u.modulate.a >= 0.90 and not row.seen.has(cel):
+					row.seen.append(cel)
+				break
+
+func _result_tail() -> void:
+	var layer: CanvasLayer = active.get_node("ResultOverlay")
+	var stamp: float = active.combat_elapsed
+	var won: bool = state.last_battle_won
+	var event_count := events.size()
+	var shown := -1
+	# Audits run on fixed process time, including at 30 and 120 Hz.
+	var dt: float = active.get_process_delta_time()
+	var frames := maxi(2,roundi(0.9/dt))
+	for i in frames:
+		if i > 0:
+			await super._frame()
+			_sample_falls()
+		if layer.visible and shown < 0:
+			shown = i
+		if not output.is_empty():
+			await super._capture(current,"%04d" % (ticks.size()+i))
+			tail_frames += 1
+	_check(shown >= 0 and layer.visible,"result becomes visible")
+	_check(active.battle_finished and not active.combat_live and stamp == active.combat_elapsed and won == state.last_battle_won,"outcome and clock frozen")
+	_check(events.size()==event_count and not state.has_active_card() and save.shared.path.is_empty(),"no late attacks, audio or progression")
+	if won:
+		_check(active.continue_button.is_visible_in_tree() and not active.continue_button.disabled,"return button available")
+		_check(active.combat_plan_controller.review_button.is_visible_in_tree(),"order review available")
+		_check(fall_rows.size()==3,"all three enemy falls")
+	_check(absf(shown*dt-(0.70 if current=="k" and won else 0.0)) < dt+0.001,"panel timing")
+	for row: Dictionary in fall_rows.values():
+		_check(row.travel <= 43.75 and row.cels == [0,1,2,3,4,5],"bounded travel, six ordered death poses")
+		if current == "k" and won:
+			_check(row.seen == row.cels and row.alpha >= 0.90 and row.landing,"complete unobstructed fall before result")
+	print("FALL_RESULT ",JSON.stringify({"variant":current,"tail":tail_frames,"panel":shown,"dt":dt,"deaths":fall_rows.values()}))
