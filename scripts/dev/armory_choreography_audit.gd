@@ -1,5 +1,5 @@
 extends "res://scripts/dev/armory_link_audit.gd"
-## B vs C. Frame-by-frame combat and audio parity. Alpha overlap in native captures.
+## B vs C by default, or C vs D with -- impact. Frame-by-frame combat and audio parity. Alpha overlap in native captures.
 var active: Control
 var current := ""
 var ticks: Array = []
@@ -14,6 +14,12 @@ var total_events := 0
 var sample_alpha := false
 var coverage_by_role := {}
 var name_distance := {}
+var impact_pair := false
+var travel := {}
+var recoil_peak := 0.0
+var expected_deaths := 0
+var expected_hits := 0
+var expected_strong := 0
 
 func _expects_link(_candidate: String) -> bool:
 	return true
@@ -28,11 +34,17 @@ func _open_trial(candidate: String, formation: int, party: Array) -> Control:
 	masks.clear()
 	coverage_by_role.clear()
 	name_distance.clear()
+	travel.clear()
+	recoil_peak = 0.0
+	expected_hits = 0
+	expected_strong = 0
+	expected_deaths = 0
 	samples = 0
 	painted = 0
 	covered = 0
 	peak = 0.0
-	_check(active.has_method("display_point") == (candidate == "c"), "correct projection")
+	_check(active.has_method("display_point") == (candidate in ["c","d"]), "correct projection")
+	_check(active.has_method("_draw_contact") == (candidate == "d"), "only D draws impact")
 	for u: BattleUnit in active.units:
 		u.diagnostic_attack.connect(_attack)
 		u.diagnostic_audio_requested.connect(_audio)
@@ -47,6 +59,27 @@ func _audio(u: BattleUnit, cue: String) -> void:
 
 func _loss(u: BattleUnit, loss: float) -> void:
 	events.append([active.combat_elapsed, "loss", u.visual_role, loss])
+	if current == "d" and loss > 0.0:
+		expected_hits += 1
+		# Sample the real flash before its first decrement. This is independent
+		# of the surviving-hit calculation used in the presentation.
+		if u.hp > 0.0 and u.hit_flash_time > 0.13:
+			expected_strong += 1
+		if u.team == 1 and u.hp <= 0.0:
+			expected_deaths += 1
+
+func _capture(candidate: String, suffix: String) -> void:
+	await super._capture(candidate,suffix)
+	if candidate != "d" or suffix != "result":
+		return
+	_check(active.positive_count == expected_hits and expected_hits>0, "every HP loss and no extra impact")
+	_check(active.strong_count == expected_strong, "strong survivor reactions agree with unit feedback")
+	_check(active.falls.size() == expected_deaths, "one slide per enemy death")
+	for actor: BattleUnit in active.falls:
+		var vector: Vector2 = active.falls[actor].travel
+		_check(not actor.alive and actor.team == 1 and vector.length() <= 43.01, "bounded enemy finish")
+	print("IMPACT_RESULT ",JSON.stringify({"hits":expected_hits, "strong":expected_strong, "kills":expected_deaths,
+		"travel":travel, "peak_offset":recoil_peak, "release":active.release_count, "windup":active.windup_seen}))
 
 func _frame() -> void:
 	await super._frame()
@@ -57,6 +90,12 @@ func _frame() -> void:
 	for u: BattleUnit in active.units:
 		var victim := u.target.visual_role if is_instance_valid(u.target) else ""
 		tick.append([u.position, u.hp, u.alive, u.combat_started, u.attack_cooldown, u.hit_stop_time, victim, u.damage_taken_multiplier])
+		if current == "d":
+			if active.falls.has(u):
+				var dist: float = (active.display_point(u) - active.view * u.position).length()
+				travel[u.visual_role] = maxf(travel.get(u.visual_role,0.0),dist)
+			elif u.alive:
+				recoil_peak = maxf(recoil_peak,absf(u.art_sprite.offset.x*u.art_sprite.scale.x))
 	ticks.append(tick)
 	if sample_alpha and ticks.size()%2 == 0:
 		_sample_coverage()
@@ -88,13 +127,13 @@ func _sample_coverage() -> void:
 		if u.alive and u.art_sprite.is_visible_in_tree():
 			ordered.append(u)
 	ordered.sort_custom(func(a: BattleUnit,b: BattleUnit) -> bool:
-		var za := int(active.display_point(a).y) if current=="c" else a.z_index
-		var zb := int(active.display_point(b).y) if current=="c" else b.z_index
+		var za := int(active.display_point(a).y) if current in ["c","d"] else a.z_index
+		var zb := int(active.display_point(b).y) if current in ["c","d"] else b.z_index
 		return za > zb if za != zb else a.get_index() > b.get_index())
 	var seen := {}
 	for u in ordered:
 		var sprite := u.art_sprite
-		var foot: Vector2 = active.display_point(u) if current=="c" else u.position
+		var foot: Vector2 = active.display_point(u) if current in ["c","d"] else u.position
 		var center := foot + sprite.position + sprite.offset*sprite.scale
 		var pixels := _pixels(sprite)
 		var hidden := 0
@@ -113,7 +152,7 @@ func _sample_coverage() -> void:
 		if not pixels.is_empty() and hidden * 2 >= pixels.size():
 			counts.half_hidden += 1
 		coverage_by_role[role] = counts
-		if current == "c" and u.name_label.is_visible_in_tree():
+		if current in ["c","d"] and u.name_label.is_visible_in_tree():
 			# The actor and its caption receive the same draw shift, which
 			# cancels from their distance. Horizontal flip leaves sole Y intact.
 			var ink: Rect2 = active._painted_rect(sprite.texture)
@@ -132,7 +171,7 @@ func _measure(candidate: String, formation: int, party: Array, policy: String) -
 	if sample_alpha:
 		print("STAGE_COVERAGE ", JSON.stringify(observation))
 		print("STAGE_DETAIL ", JSON.stringify({"variant":candidate,"roles":coverage_by_role,"name_distance":name_distance}))
-		if candidate == "c" and not output.is_empty() and formation == 0 and party == PARTIES[4] and policy == "focus":
+		if candidate in ["c","d"] and not output.is_empty() and formation == 0 and party == PARTIES[4] and policy == "focus":
 			_check(name_distance.has("mage") and name_distance.mage < 65.0, "Mage caption stays by the caster in the recorded crossing")
 	return {"initial":result.start,"ticks":ticks,"events":events,"result":result.row,"observation":observation}
 
@@ -145,15 +184,22 @@ func _run() -> void:
 		quit(1)
 		return
 	session = hub.session
-	hub._search.text = "combat11"
-	hub._search.text_changed.emit("combat11")
+	var args := OS.get_cmdline_user_args()
+	impact_pair = not args.is_empty() and args[0]=="impact"
+	if impact_pair:
+		args = args.slice(1)
+	var query := "combat12" if impact_pair else "combat11"
+	var first := "c" if impact_pair else "b"
+	var second := "d" if impact_pair else "c"
+	var ids := {"b":"combat10:armory_b", "c":"combat11:armory_c", "d":"combat12:armory_d"}
+	hub._search.text = query
+	hub._search.text_changed.emit(query)
 	var routes: Array = hub.get_visible_entries()
-	if routes.size() != 2 or routes[0].id != "combat10:armory_b" or routes[1].id != "combat11:armory_c":
-		push_error("Missing combat11 comparison")
+	if routes.size() != 2 or routes[0].id != ids[first] or routes[1].id != ids[second]:
+		push_error("Missing comparison " + query)
 		quit(1)
 		return
-	entries = {"b":routes[0],"c":routes[1]}
-	var args := OS.get_cmdline_user_args()
+	entries = {first:routes[0],second:routes[1]}
 	var groups := PARTIES
 	var formations := [0,1]
 	var policies := ["assault","focus"]
@@ -172,8 +218,8 @@ func _run() -> void:
 	for party: Array in groups:
 		for f: int in formations:
 			for policy: String in policies:
-				var b := await _measure("b",f,party,policy)
-				var c := await _measure("c",f,party,policy)
+				var b := await _measure(first,f,party,policy)
+				var c := await _measure(second,f,party,policy)
 				if b.is_empty() or c.is_empty():
 					quit(1)
 					return
