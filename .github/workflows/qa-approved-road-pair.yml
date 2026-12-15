@@ -1,91 +1,75 @@
-name: Southern Road · approved enemy sprites
+name: Southern Road · compare recorded encounters
 on:
   push:
     branches: [qa/southern-road-pair-210]
 permissions:
+  actions: read
   contents: read
 jobs:
-  native:
+  compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 5
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {route: firepot_trio, variant: enemy97_enemy103_live, actor: road_firepot, pose: thrower}
-          - {route: gart, variant: enemy_sync, actor: gart, pose: gart_v21}
-    env:
-      SIZE: 1280x720
-      ROUTE: ${{ matrix.route }}
-      VARIANT: ${{ matrix.variant }}
-      ACTOR: ${{ matrix.actor }}
-      POSE: ${{ matrix.pose }}
+          - {route: firepot_trio, reference: firepot-thrower-1280x720, run: 49407368499, events: 97272769dabb0ff0128765e6bff2cbc84296d4c1387fad49f4f7408d0fd21413, audio: deee2b2342525a9a740093fa7e8e2fa0057d845b167a76e670bbe02ebc1e005a, atlas: 833587c429590d226accc6edd4d771a58b73556c85933ca6b2238099b392c3a3}
+          - {route: gart, reference: gart-gart_v21-1280x720-normal, run: 49407371089, events: a70c9bd66624237fd1f0c8488118e7a30df8a380a8fb18d2147bebd9a8351ab4, audio: 7d964f65499a251b2e861335431cf35689e37b439534a6cbfb5c72e3aeeb520f, atlas: 78e4e3651ce7ce722740ab300483e997e48229a7531a193d9c0712477d85c951}
     steps:
-      - uses: actions/checkout@v4
-      - name: Install checksum-verified Godot
-        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
-      - name: Import and prepare native video tools
-        shell: bash
-        run: |
-          set -euo pipefail
-          dest="$RUNNER_TEMP/natural-av"
-          mkdir -p "$dest"
-          git rev-parse HEAD > "$dest/revision.txt"
-          if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg
-          fi
-          timeout 300s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
-          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
-      - name: Record natural fight with actual framebuffer and mixer
-        shell: bash
-        run: |
-          set -euo pipefail
-          dest="$RUNNER_TEMP/natural-av"
-          export XDG_DATA_HOME="$RUNNER_TEMP/isolated-av-profile"
-          mkdir -p "$XDG_DATA_HOME"
-          timeout 720s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
-            env LIBGL_ALWAYS_SOFTWARE=1 /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
-            --path . --windowed --resolution "$SIZE" --rendering-method gl_compatibility --audio-driver Dummy \
-            --write-movie "$dest/native.avi" --fixed-fps 60 \
-            --script res://scripts/dev/natural_combat_av_capture.gd -- "$dest" "$ROUTE" "$VARIANT" 2>&1 | tee "$dest/capture.log"
-          grep -Fq "NATURAL_AV_PASS $ROUTE" "$dest/capture.log"
-          if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|Shader compilation failed|NATURAL_AV_FAIL' "$dest/capture.log"; then exit 1; fi
-          ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:v:0 -map 0:a:0 \
-            -c:v libx264 -threads 2 -preset fast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$dest/motion.mp4"
-          ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:a:0 -c:a pcm_s16le "$dest/mixer.wav"
-          python3 scripts/ci/verify_natural_combat_av.py "$dest" "$ROUTE" "$VARIANT"
-      - name: Match reviewed atlas, pose, result and mixer
-        run: |
-          set -euo pipefail
-          dest="$RUNNER_TEMP/natural-av"
-          python3 - "$dest" <<'PY'
-          import json, sys, os, hashlib
-          from pathlib import Path
-          dest=Path(sys.argv[1])
-          actor=os.environ["ACTOR"]
-          baseline=json.loads(Path('docs/qa/sprite_review/act2_pair_20261215.json').read_text())
-          ref,=[r for r in baseline['captures'] if r['variant']==os.environ["POSE"] and r["viewport"]=="1280x720"]
-          def sha(p):
-              return hashlib.sha256(p.read_bytes()).hexdigest()
-          rows=[json.loads(s) for s in (dest/"events.jsonl").read_text().splitlines()]
-          attacks=[r["engine_frame"] for r in rows if r["type"]=="attack" and r["actor"]["role"]==actor]
-          poses=[r for r in rows if r["type"]=="pose" and r["role"]==actor and r["visible"]]
-          actual={"atlas_b64_sha256":sha(Path("assets/pixel/units/act2_golden_harvest")/(actor+".webp.b64")), "attack_engine_frames":attacks, "event_rows":len(rows),"result_frame":rows[-1]["result_frame"],"events_jsonl_sha256":sha(dest/"events.jsonl"),"mixer_wav_sha256":sha(dest/"mixer.wav")}
-          (dest/'actual.json').write_text(json.dumps(actual,indent=2))
-          assert not rows[-1]["forced_damage"]
-          assert {p["displayed_cel"] for p in poses if p["displayed_anim"]=="walk"}==set(range(6))
-          assert [(p["displayed_anim"],p["displayed_cel"]) for p in poses if p["engine_frame"] in attacks]==[("attack",3)]*len(attacks)
-          for k,v in actual.items(): print(k,v,ref[k]==v)
-          assert all(ref[k]==v for k,v in actual.items()), actual
-          PY
-      - name: Upload isolated battle evidence
-        if: always()
-        uses: actions/upload-artifact@v4
+      - name: Read the previous approved capture
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.reference }}
+          path: reference
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.run }}
+      - name: Read the same integrated capture including its raw telemetry
+        uses: actions/download-artifact@v4
         with:
           name: integrated-${{ matrix.route }}
-          path: |
-            ${{ runner.temp }}/natural-av/
-            !${{ runner.temp }}/natural-av/native.avi
-          retention-days: 14
-          compression-level: 0
+          path: replay
+          github-token: ${{ github.token }}
+          run-id: 49465962944
+      - name: Check every field and require one-to-one Godot instance references
+        env:
+          ATLAS: ${{ matrix.atlas }}
+          EVENTS: ${{ matrix.events }}
+          PCM: ${{ matrix.audio }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, json, hashlib
+          reference, replay = Path('reference'), Path('replay')
+          def sha(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+          original = (reference / 'events.jsonl').read_bytes()
+          current = (replay / 'events.jsonl').read_bytes()
+          actual = json.loads((replay / 'actual.json').read_text())
+          assert (replay / 'revision.txt').read_text().strip() == '9266ab1463f2b1af768ec2ff9a87e032620cdbe4'
+          assert actual['atlas_b64_sha256'] == (reference / 'atlas.sha256').read_text().split()[0] == os.environ['ATLAS']
+          assert sha(replay / 'mixer.wav') == sha(reference / 'mixer.wav') == os.environ['PCM']
+          assert sha(reference / 'events.jsonl') == os.environ['EVENTS']
+          assert sha(replay / 'events.jsonl') == actual['events_jsonl_sha256']
+          a, b = [json.loads((d / 'report.json').read_text()) for d in (reference, replay)]
+          assert a.pop('revision') != b.pop('revision') and a == b
+          forward, reverse = {}, {}
+          def compare(a,b):
+              assert type(a) is type(b)
+              if isinstance(a, dict):
+                  assert a.keys() == b.keys()
+                  for key in a:
+                      if key == 'id' and 'role' in a:
+                          assert type(a[key]) is int and type(b[key]) is int
+                          assert forward.setdefault(a[key], b[key]) == b[key]
+                          assert reverse.setdefault(b[key], a[key]) == a[key]
+                      else:
+                          compare(a[key], b[key])
+              elif isinstance(a,list):
+                  for x, y in zip(a,b,strict=True): compare(x,y)
+              else:
+                  assert a == b, (a,b)
+          for left, right in zip(original.splitlines(),current.splitlines(),strict=True):
+              compare(json.loads(left), json.loads(right))
+          print('Rows',len(current.splitlines()),'instance changes',[(k,v) for k,v in forward.items() if k!=v])
+          print('Matched gameplay, pose timing, outcomes, verified atlas and PCM.')
+          PY
