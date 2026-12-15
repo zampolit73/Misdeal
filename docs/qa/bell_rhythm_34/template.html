@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Могильный звонарь · Misdeal</title>
+<style>
+:root{color-scheme:dark;--gold:#edc483;--mute:#c0b4a6;--edge:#4a403b;--text:#efe2ce}
+*{box-sizing:border-box}
+body{background:radial-gradient(ellipse at top,#262024 0%,#131317 64%);margin:0;color:var(--text);font:15px/1.4 system-ui,sans-serif;min-height:100vh}
+main{max-width:1080px;margin:auto;padding:20px 18px 26px}
+header,.line,.keys,.group,.timeline,figcaption,.modes{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:0 0 14px;border-bottom:1px solid var(--edge);font:700 15px Georgia,serif;letter-spacing:3px;color:var(--gold)}
+small{font:12px/1.3 system-ui;letter-spacing:.06em;color:var(--mute)}
+h1{font:normal 35px/1.1 Georgia,serif;letter-spacing:.01em;margin:0}
+.line{margin:20px 0 12px}.modes,.group{gap:5px}.group{display:grid;grid-template-columns:1fr 1fr}
+button,select{border:1px solid #584940;background:#252226;color:var(--text);font:inherit;border-radius:5px;padding:8px 13px;min-height:42px;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:#463326;border-color:#d1a063;color:#ffda9b}
+button:hover,select:hover{border-color:var(--gold)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.modes{margin:0 0 6px}.modes .switch{display:flex;gap:5px}.switch button{font-size:14px;min-height:35px;padding:5px 12px}.modes small{font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{margin:0;min-width:0}figcaption{font:22px Georgia,serif;margin:8px 0}
+figcaption span{font:15px system-ui;color:#d5c8ba}
+figure+figure figcaption{color:var(--gold)}
+canvas{display:block;width:100%;height:auto;outline:1px solid #54463d;border-radius:4px;image-rendering:pixelated;background:#15151a}
+.timeline{font-variant-numeric:tabular-nums;margin-top:16px;color:var(--mute)}#clock{color:var(--gold)}
+input{width:100%;margin:0;height:32px;accent-color:var(--gold);cursor:pointer}
+.keys{justify-content:flex-start}
+#play{font-weight:bold;color:#1c1513;background:var(--gold);border:0;min-width:118px}
+select{margin-left:auto}#shot{margin:0;color:var(--gold);font-size:16px}
+.detail{border-top:1px solid var(--edge);margin:18px 0 8px;padding-top:6px}
+.slots{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:3px;margin:6px 0 12px}
+.slots button{min-width:0;min-height:24px;padding:0;border:0;border-radius:2px;background:#4b454b}
+.slots .return{background:#ae88d1}.slots .prep{background:#d9a15d}.slots .hit{background:#b75d53}.slots .strike{background:#85b6ae}
+.slots [aria-current=true]{outline:2px solid #fff1de;outline-offset:1px;z-index:1}
+.meta{display:flex;gap:6px;justify-content:space-between;font-size:14px;color:#d4c8b9;margin-top:7px}.meta span+span{color:var(--gold)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;color:#d3c8b9;font-size:13px}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;margin-right:5px;background:var(--color);border-radius:2px}
+p{margin:8px 0 12px;color:#d7c8b9;font-size:14px}
+footer{font-size:12px;color:#b0a395;padding-top:11px;border-top:1px solid var(--edge)}
+#error{color:#fc9681}
+@media(max-width:760px){main{max-width:510px;padding:12px}header{font-size:12px;letter-spacing:2px;padding-bottom:9px}
+small{font-size:10px;letter-spacing:.02em}.line{flex-direction:column;align-items:stretch;margin:13px 0 7px;gap:11px}h1{font-size:26px}
+.grid{grid-template-columns:1fr;gap:2px}figcaption{font-size:18px;margin:6px 0}figcaption span,.meta,.timeline{font-size:13px}
+button,select{padding:6px 10px;font-size:14px;min-height:38px}.switch button{font-size:13px;padding:4px 9px;min-height:34px}.modes{margin:0 0 2px}
+#play{min-width:92px}.keys{gap:5px}.timeline{margin-top:9px}input{height:27px}
+.slots{gap:2px;margin-bottom:9px}.slots button{min-height:20px}.legend{font-size:12px;gap:5px 12px}
+.detail{margin-top:14px;padding-top:3px}p{font-size:13px}}
+@media(max-width:375px){main{padding:10px}h1{font-size:24px}header small{font-size:9px}button,select{padding:5px 8px;font-size:13px}#play{min-width:80px}.slots{gap:1px}}
+</style></head>
+<body><main>
+<header>MISDEAL<small>АКТ I　/　ПОСЛЕДНИЙ ЗВОН</small></header>
+<div class="line"><h1>Могильный звонарь</h1><select id="shot" aria-label="Удар звонаря"><option value="0">1 из 5 · На ходу</option><option value="1">2 из 5 · Без прерывания</option><option value="2">3 из 5 · Под обстрелом</option><option value="3">4 из 5 · Два замаха</option><option value="4">5 из 5 · Последний удар</option></select></div>
+<div class="modes"><div class="switch"><button id="battle">В бою</button><button id="sheet">Только спрайт</button></div><small id="stamp">60 КАДРОВ/С</small></div>
+<div class="grid">
+<figure><figcaption>До правки <span id="pos0"></span></figcaption><canvas width="416" height="256" id="c0"></canvas></figure>
+<figure><figcaption>Замах 3.4 <span id="pos1"></span></figcaption><canvas width="416" height="256" id="c1"></canvas></figure>
+</div>
+<div class="timeline"><span id="frame"></span><span id="clock"></span></div>
+<input id="seek" type="range" step="1" min="0" max="31" value="18" aria-label="Кадр">
+<div class="keys"><button id="play">Смотреть</button><button id="prev" aria-label="Назад на кадр">◀</button><button id="next" aria-label="Вперёд на кадр">▶</button><button id="strike">Удар</button>
+<select id="speed" aria-label="Скорость"><option value=".125">⅛×</option><option value=".25" selected>¼×</option><option value=".5">½×</option><option value="1">1×</option></select></div>
+<div class="detail"><div class="meta"><span>До правки</span><span id="ms0"></span></div><div id="bar0" class="slots"></div>
+<div class="meta"><span>Замах 3.4</span><span id="ms1"></span></div><div id="bar1" class="slots"></div></div>
+<div class="legend"><span style="--color:#d9a15d">Подготовка</span><span style="--color:#85b6ae">Удар</span><span style="--color:#b75d53">Реакция на урон</span><span style="--color:#4b454b">Шаг и стойка</span><span style="--color:#ae88d1">Возврат</span></div>
+<p id="caption"></p><footer>Godot 4.7.2 · Зерно 713 · Рыцарь, Следопыт с Джеком и Маг. На арене показаны фрагменты двух записей. В режиме «Только спрайт» видны те же позы из атласа V3 в порядке их появления в бою. Звук сохранён в отдельном видео.</footer>
+<p id="error" role="alert"></p>
+</main><script>
+const shots=SHOTS, urls=TILES, source="ATLAS", $=id=>document.getElementById(id)
+const labels={a1:'Подготовка',a2:'Колокол поднят',a3:'Удар',a4:'Возврат',a5:'Стойка после удара',w:'Шаг',i:'Стойка',h:'Реакция на урон',d:'Падение'}
+const label=k=>labels[k]||labels[k[0]]
+const row={i:0,w:1,a:2,h:3,d:4}
+let images=[],attack=0,isolated=false,index=18,timer=null
+function codes(side){return shots[attack][side?'new':'old']}
+function draw(){
+ if(images.length!==11)return
+ for(let side=0;side<2;side++){
+  const k=codes(side)[index],ctx=$('c'+side).getContext('2d')
+  ctx.imageSmoothingEnabled=false
+  if(isolated){
+   ctx.fillStyle='#202027';ctx.fillRect(0,0,416,256)
+   ctx.fillStyle='#463d38';ctx.fillRect(64,219,288,1)
+   ctx.save();ctx.translate(304,32);ctx.scale(-1,1)
+   ctx.drawImage(images[10],96*Number(k[1]),row[k[0]]*96,96,96,0,0,192,192)
+   ctx.restore()
+  }else{
+   const tile=images[2*attack+side], w=tile.width/4, h=tile.height/8
+   ctx.drawImage(tile,w*(index%4),h*Math.floor(index/4),w,h,0,0,416,256)
+  }
+  $('pos'+side).textContent=label(k)
+  Array.from($('bar'+side).children).forEach((el,i)=>el.setAttribute('aria-current',String(i===index)))
+ }
+ $('frame').textContent='Кадр '+(shots[attack].frame+index-20)
+ $('clock').textContent=index===20?'Момент удара':Math.round(1000*Math.abs(20-index)/60)+(index<20?' мс до удара':' мс после удара')
+ $('seek').value=index
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Смотреть'}
+function go(k){stop();index=Math.max(0,Math.min(31,k));draw()}
+function choose(i){
+ attack=i;stop()
+ $('shot').value=String(i)
+ for(let j=0;j<2;j++){
+  const bar=$('bar'+j);bar.replaceChildren()
+  codes(j).forEach((k,n)=>{
+   const el=document.createElement('button')
+   el.className=k==='a3'?'strike':['a4','a5'].includes(k)?'return':k[0]==='a'?'prep':k[0]==='h'?'hit':''
+   el.title=label(k)+' · '+(shots[i].frame+n-20)
+   el.setAttribute('aria-label',el.title)
+   el.onclick=()=>go(n);bar.append(el)
+  })
+ }
+ for(let side=0;side<2;side++){
+  let n=0
+  while(n<20&&['a1','a2'].includes(codes(side)[19-n]))n++
+  $('ms'+side).textContent=n?'Замах · '+n+' кадр'+(n===1?'':n<5?'а':'ов')+' · '+Math.round(n*1000/60)+' мс':'Без замаха перед ударом'
+ }
+ $('caption').textContent=[
+  'Звонарь слева начинает поднимать колокол на последнем шаге. Раньше перед ударом оставался один кадр.',
+  'Контрольный удар. Звонарь справа поднимает колокол за те же 13 кадров в обеих версиях.',
+  'Следите за левым звонарём. Он вздрагивает от попадания, но удерживает колокол до удара.',
+  'Бьёт правый звонарь. Левый тоже поднимает колокол, но падает, не успев ударить.',
+  'Оставшийся звонарь поднимает колокол сквозь серию попаданий. Удар приходится на кадр 624.'
+ ][i]
+ go(14)
+}
+function mode(v){
+ isolated=v
+ $('battle').setAttribute('aria-pressed',String(!v));$('sheet').setAttribute('aria-pressed',String(v));draw()
+}
+function play(){
+ if(images.length!==11)return
+ stop();$('play').textContent='Пауза';draw()
+ timer=setInterval(()=>{index++;draw();if(index===31)stop()},1000/(60*Number($('speed').value)))
+}
+$('play').onclick=()=>{if(timer!==null){stop();return}if(index>=20||index===14)index=0;play()}
+$('speed').onchange=()=>{if(timer!==null)play()}
+$('prev').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1)
+$('strike').onclick=()=>go(20);$('seek').oninput=()=>go(Number($('seek').value))
+$('shot').onchange=()=>choose(Number($('shot').value))
+$('battle').onclick=()=>mode(false);$('sheet').onclick=()=>mode(true)
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1))}
+})
+Promise.all([...urls,source].map(url=>new Promise((ok,fail)=>{
+ const im=new Image();im.onload=()=>ok(im);im.onerror=()=>fail(Error('Не удалось открыть кадры'));im.src=url
+}))).then(arr=>{images=arr;mode(false);choose(0);/*TEST*/}).catch(e=>{$('error').textContent=e.message;console.error(e)})
+</script></body></html>
