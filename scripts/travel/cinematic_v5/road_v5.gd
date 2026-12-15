@@ -302,8 +302,35 @@ func _road_height(foot: Vector2, role: String) -> float:
 		support = maxf(support,float(profile.recruit_ground_y))
 	return float(STATURE_M[role])*_ppm(support)
 
+# The vanishing point leaves little room for three depth-scaled silhouettes.
+# Anchor each lane to the painted deck. Keep the leader's slip and exit marks.
+const BRIDGE_LANES := [
+	[[424,623],[558,603],[716,592],[823,585],[921,480],[1005,375],[1070,279]],
+	[[235,647],[380,610],[535,571],[631,548],[772,470],[904,377],[1002,312]],
+	[[48,677],[198,640],[332,606],[425,578],[617,502],[784,412],[921,354]]
+]
+
+func _on_crossing() -> bool:
+	return scene_id=="rattling_bridge" and action in ["careful","rush_success","rush_failure"]
+
+func _bridge_dog_foot(ranger_foot: Vector2) -> Vector2:
+	# Stay on the open, camera-facing side. The painted near rail cuts
+	# diagonally across the right edge as the bridge recedes.
+	var rank := order.find("ranger")
+	var scale_at_depth := _ppm(ranger_foot.y)/_ppm(585.0)
+	var forward := -96.0 if rank==0 else 98.0
+	var near_offset := 58.0 if rank==0 else 84.0
+	var lane := ranger_foot + Vector2(forward,near_offset)*scale_at_depth
+	lane.y = minf(lane.y,688.0)
+	lane.x = minf(lane.x,1114.0-0.51*maxf(0.0,lane.y-275.0))
+	return lane
+
 func _role_route(role: String) -> Array[Vector2]:
 	var rank := order.find(role)
+	if _on_crossing():
+		var lane: Array[Vector2] = []
+		for point in BRIDGE_LANES[rank]: lane.append(_p(point))
+		return lane
 	if (well_recovery_preview or well_loss_preview) and role!=joining:
 		# Keep the climbing figure unobstructed. Both companions wait on
 		# the real right-hand path, rather than in front of the rim.
@@ -393,7 +420,7 @@ var seams: Array[Polygon2D] = []
 func _build_span() -> void:
 	planks.clear()
 	seams.clear()
-	if scene_id != "rattling_bridge" or action not in ["rush_failure","rush_success","careful"]:
+	if not _on_crossing():
 		return
 	for b in BOARDS:
 		var points := PackedVector2Array()
@@ -623,7 +650,7 @@ func seek(time: float) -> void:
 		var foot: Vector2 = rf.foot
 		var spacing := _ppm(foot.y)*0.60
 		# Trail along the actual route, NOT to the outside of bridge rail.
-		foot += Vector2(-spacing*0.78,spacing*0.36)
+		foot = _bridge_dog_foot(foot) if _on_crossing() else foot+Vector2(-spacing*0.78,spacing*0.36)
 		var h := _ppm(foot.y)*VIS.DOG_STATURE_M
 		var clip: String = rf.clip
 		var frame := int(rf.phase*1.3)%jack_frames.get_frame_count("walk") if clip=="walk" else 0

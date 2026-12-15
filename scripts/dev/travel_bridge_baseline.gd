@@ -1,0 +1,672 @@
+extends "res://scripts/travel/cinematic_v5/forge_v5.gd"
+## Approved road films. Actual post-resolution parties and action keys.
+## Presentation only: no gameplay writes or new combat art.
+const MIST_SHADER := preload("res://shaders/travel_well_experiment_mist.gdshader")
+static var _mist_texture_cache: Texture2D
+var well_cinematic_mist: Sprite2D
+
+
+const REAR := preload("res://scripts/travel/campfire_walk.gd")
+const WELL_CATALOG := preload("res://scripts/travel/batch_03_catalog.gd")
+const ROAD_ROOT := "res://assets/pixel/travel/cinematic_v5/road_batch/"
+const BRIDGE := "res://assets/pixel/travel/batch_02/rattling_bridge/"
+const WELL := "res://assets/pixel/travel/batch_03/scene_04_whispering_well/"
+const PURSE := "res://assets/pixel/travel/pilot_01/lost_purse/"
+const PROFILE := "res://resources/travel/cinematic_v5/road_batch.json"
+const IDS := ["rattling_bridge","whispering_well","lost_purse"]
+const BRIDGE_ACTIONS := ["rush_success","rush_failure","scavenge","careful","recruit","loot_recruitment","abandon"]
+const WELL_ACTIONS := ["rescue_blood","rescue_gold","gift_upgrade","pay_relic","pay_upgrade","pay_refund","leave_lost","leave"]
+const PURSE_ACTIONS := ["safe","greedy","all_in","untouched"]
+const ARRIVAL := 2.55
+const DEPARTURE := 3.95
+const INSERT_IN := 2.48
+const INSERT_OUT := 4.15
+const MAGE_RIM := 3.48
+const MAGE_EDGE := 3.74
+const MAGE_LAND := 4.16
+# Approved canonical Well Mage: both actual rescue outcomes and loss.
+# Production and F6 opt in explicitly; the original layers remain for rollback.
+const WELL_MAGE_ATLAS := ROAD_ROOT + "well_mage_recovery.webp.b64"
+const WELL_MAGE_TIMES := [0.0, HANDOFF, 3.43, 3.68, 3.91, 4.18]
+const WELL_MAGE_WALK := 4.42
+const WELL_SINK_END := HANDOFF+0.85
+var scene_id := ""
+var profile: Dictionary
+var joining := ""
+var state_layer: Sprite2D
+var waiting_layer: Sprite2D
+var sink_layer: Sprite2D
+var foreground: Sprite2D
+var well_rim: Sprite2D
+var insert: Node2D
+var insert_base: Sprite2D
+var insert_result: Sprite2D
+var insert_grip: Sprite2D
+var grip_shadow: Sprite2D
+var ripple: Node2D
+var rear_frames: Dictionary
+var walk_heights: Dictionary = {}
+var side_frames: Dictionary = {}
+var side_heights: Dictionary = {}
+var stop_point := Vector2.ZERO
+var routes: Dictionary = {}
+var visible_roles: Array[String] = []
+var prop_changed := false
+var shot := "wide"
+var well_recovery_preview := false
+var well_loss_preview := false
+var well_waiting_origin := Vector2.ZERO
+var well_mage_poses: Array[Texture2D] = []
+
+static func scene_actions(id: String, party: Array) -> Array[String]:
+	var valid: Array[String] = []
+	if id == "rattling_bridge":
+		for key in BRIDGE_ACTIONS:
+			if key == "recruit" and (not "ranger" in party or party.size()<2): continue
+			if key in ["loot_recruitment","abandon"] and "ranger" in party: continue
+			valid.append(key)
+	elif id == "whispering_well":
+		for key in WELL_ACTIONS:
+			if not WELL_CATALOG.action_for(id,key,party).is_empty(): valid.append(key)
+	elif id == "lost_purse":
+		valid.assign(PURSE_ACTIONS)
+	return valid
+
+func _p(value: Array) -> Vector2:
+	return Vector2(float(value[0]),float(value[1]))
+
+func _load_well_mage() -> bool:
+	if well_mage_poses.size()==6: return true
+	if not FileAccess.file_exists(WELL_MAGE_ATLAS): return false
+	var image := Image.new()
+	if image.load_webp_from_buffer(Marshalls.base64_to_raw(FileAccess.get_file_as_string(WELL_MAGE_ATLAS).strip_edges()))!=OK or image.get_size()!=Vector2i(864,576): return false
+	var poses: Array[Texture2D] = []
+	for i in 6:
+		var detail := image.get_region(Rect2i((i%3)*288,(i/3)*288,288,288))
+		if detail.get_used_rect().size==Vector2i.ZERO: return false
+		var logical := detail.duplicate() as Image
+		logical.resize(96,96,Image.INTERPOLATE_LANCZOS)
+		poses.append(VIS._texture(detail,ImageTexture.create_from_image(logical)))
+	well_mage_poses=poses
+	return true
+
+func _well_pose(t: float) -> int:
+	for i in range(WELL_MAGE_TIMES.size()-1,0,-1):
+		if t>=float(WELL_MAGE_TIMES[i]): return i
+	return 0
+
+func configure_scene(id: String, party: Array, resolved_action: String, has_jack := false, preview_well_mage := false) -> bool:
+	available = false
+	well_cinematic_mist = null
+	if id not in IDS or party.is_empty() or party.size()>3 or resolved_action not in scene_actions(id,party): return false
+	roles.clear()
+	for role in party:
+		if role not in ROLES or role in roles: return false
+		roles.append(role)
+	if not FileAccess.file_exists(PROFILE): return false
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(PROFILE))
+	if not data is Dictionary or not data.has(id): return false
+	profile = data[id]
+	scene_id = id
+	action = resolved_action
+	joining = "ranger" if id=="rattling_bridge" and action=="recruit" else ("mage" if id=="whispering_well" and action.begins_with("rescue_") else "")
+	well_recovery_preview = preview_well_mage and id=="whispering_well" and joining=="mage"
+	well_loss_preview = preview_well_mage and id=="whispering_well" and action=="leave_lost"
+	if (well_recovery_preview or well_loss_preview) and (not _load_well_mage() or profile.get("recovery_anchors",[]).size()!=6): return false
+	order.assign(roles)
+	if not joining.is_empty():
+		order.erase(joining)
+		order.append(joining)
+	jack_present = has_jack and "ranger" in roles
+	for node in [world,insert]:
+		if is_instance_valid(node): node.free()
+	world = Node2D.new()
+	world.name = "RoadWorld"
+	add_child(world)
+	insert = null
+	insert_grip = null
+	grip_shadow = null
+	state_layer = null
+	waiting_layer = null
+	sink_layer = null
+	foreground = null
+	well_rim = null
+	ripple = null
+	jack = null
+	jack_shadow = null
+	walk_heights.clear()
+	side_frames.clear()
+	side_heights.clear()
+	actors.clear()
+	shadows.clear()
+	tracks.clear()
+	party_feet.clear()
+	current_frame.clear()
+	routes.clear()
+	visible_roles.clear()
+	stop_point = _p(profile.get("recruit_stop",profile.stop) if action=="recruit" else profile.stop)
+	var path := BRIDGE+"layers/base_1280.png" if id=="rattling_bridge" else (WELL+"master/scene.webp" if id=="whispering_well" else ROAD_ROOT+"lost_purse/plate.webp")
+	var base := _load_texture(path)
+	if base==null or base.get_size()!=Vector2(1280,720): return false
+	plate = _sprite(base,world,0,Vector2.ZERO,false)
+	plate.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	if id!="lost_purse":
+		var material := ShaderMaterial.new()
+		material.shader = LIGHT
+		material.set_shader_parameter("scene_kind",2 if id=="rattling_bridge" else 1)
+		plate.material = material
+	_build_span()
+	shadow_texture = _make_shadow()
+	if not _load_scene_layers(): return false
+	var rear := REAR.new()
+	if id!="lost_purse" and not rear.build(): return false
+	rear_frames = REAR.frames
+	for role in order:
+		var side := VIS.side_frames(role)
+		if side==null or side.get_frame_count("walk")!=6 or side.get_frame_count("idle")!=4: return false
+		if role=="ranger": side = _ranger_without_floor_marker(side)
+		side_frames[role] = side
+		side_heights[role] = _walk_height(side)
+		var walk: SpriteFrames = side if id=="lost_purse" else rear_frames[role]
+		walk_heights[role] = _walk_height(walk)
+		actors[role] = _sprite(walk.get_frame_texture("walk",0),world,30,Vector2.ZERO)
+		actors[role].texture_filter = VIS.filter_for(actors[role].texture)
+		shadows[role] = _shadow(shadow_texture,Vector2.ZERO,170.0,20)
+		routes[role] = _role_route(role)
+		tracks[role] = V3.gait(_road_foot.bind(role),_road_height.bind(role),DURATION)
+		tracks[role].pitch = maxf(0.076,float(tracks[role].total)/(DURATION*8.5))
+	if jack_present:
+		jack_frames = VIS.side_frames("jack")
+		if jack_frames==null or not jack_frames.has_animation("walk"): return false
+		jack_body_px = VIS.DOG_REFERENCE_PX
+		jack = _sprite(jack_frames.get_frame_texture("walk",0),world,30,Vector2.ZERO)
+		jack.texture_filter = VIS.filter_for(jack.texture)
+		jack_shadow = _shadow(shadow_texture,Vector2.ZERO,60.0,20)
+	if scene_id == "whispering_well" and (well_recovery_preview or well_loss_preview):
+		well_cinematic_mist = Sprite2D.new()
+		well_cinematic_mist.name = "WellCinematicMist"
+		well_cinematic_mist.texture = _mist_texture()
+		well_cinematic_mist.centered = false
+		well_cinematic_mist.position = Vector2.ZERO
+		well_cinematic_mist.scale = Vector2(1280.0, 720.0)
+		well_cinematic_mist.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		well_cinematic_mist.z_index = 22
+		var material := ShaderMaterial.new()
+		material.shader = MIST_SHADER
+		well_cinematic_mist.material = material
+		world.add_child(well_cinematic_mist)
+	available = true
+	seek(0.0)
+	return true
+
+func _walk_height(set: SpriteFrames) -> float:
+	var h := 1.0
+	for i in set.get_frame_count("walk"):
+		h = maxf(h,float(VIS.logical_image(set.get_frame_texture("walk",i)).get_used_rect().size.y))
+	return h
+
+func _layer(path: String, z: int) -> Sprite2D:
+	var tex := _load_texture(path)
+	if tex==null or tex.get_size()!=Vector2(1280,720): return null
+	var sprite := _sprite(tex,world,z,Vector2.ZERO,false)
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	return sprite
+
+# The same rim-grip cel opens every trapped-Mage branch; register the
+# loss branch at the identical anchor and perspective without a party actor.
+func _place_well_waiting() -> bool:
+	var frames := VIS.side_frames("mage")
+	if frames==null or frames.get_frame_count("walk")!=6: return false
+	var foot := _p(profile.recovery_anchors[0])
+	var factor := float(STATURE_M["mage"])*_ppm(maxf(foot.y,float(profile.recruit_ground_y)))/_walk_height(frames)
+	var bounds := VIS.logical_image(well_mage_poses[0]).get_used_rect()
+	waiting_layer.scale = Vector2.ONE*factor
+	well_waiting_origin = foot-Vector2(0,(float(bounds.end.y)-48)*factor)
+	waiting_layer.position = well_waiting_origin
+	waiting_layer.modulate = Color(0.88,0.91,1.0)
+	return true
+
+func _load_scene_layers() -> bool:
+	match scene_id:
+		"rattling_bridge":
+			if action not in ["careful","abandon"]:
+				state_layer = _layer(BRIDGE+"layers/"+action+"_state.png",2)
+				if state_layer==null: return false
+			if action in ["recruit","loot_recruitment","abandon"]:
+				var seated := _load_image(BRIDGE+"layers/ranger_seated.png")
+				if seated==null: return false
+				seated = seated.get_region(seated.get_used_rect())
+				var foot := _p(profile.recruit_foot)
+				var height := _ppm(foot.y)*1.08
+				waiting_layer = _sprite(ImageTexture.create_from_image(seated),world,30,foot)
+				var factor := height/seated.get_height()
+				waiting_layer.scale = Vector2.ONE*factor
+				waiting_layer.position -= Vector2(0,height*0.5)
+				waiting_layer.z_index = 30+int(foot.y)
+				waiting_layer.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+				waiting_layer.modulate = Color(0.85,0.87,0.92)
+		"whispering_well":
+			if action!="leave" and not well_loss_preview:
+				state_layer = _layer(WELL+"outcomes/"+action+".png",3)
+				if state_layer==null: return false
+			if not joining.is_empty() or action=="leave_lost":
+				if well_recovery_preview or well_loss_preview:
+					waiting_layer = _sprite(well_mage_poses[0],world,4,Vector2.ZERO)
+					waiting_layer.texture_filter = VIS.filter_for(waiting_layer.texture)
+					if not _place_well_waiting(): return false
+				else:
+					waiting_layer = _layer(WELL+"layers/entry.png",4)
+					if waiting_layer==null: return false
+			if action=="leave_lost" and not well_loss_preview:
+				sink_layer = _layer(WELL+"layers/sink.png",4)
+				if sink_layer==null: return false
+			foreground = _layer(WELL+"layers/foreground.png",1500)
+			well_rim = _layer(WELL+"layers/handoff_occlusion.png",1000)
+			if foreground==null or well_rim==null: return false
+			# Ring geometry, existing authored well aperture. The same local
+			# clock as actors and outcome drives the draw callback.
+			ripple = Node2D.new()
+			ripple.z_index = 2
+			world.add_child(ripple)
+			ripple.draw.connect(_draw_ripples)
+		"lost_purse":
+			var before := _load_texture(PURSE+"outcomes/untouched.png")
+			var after := _load_texture(PURSE+"outcomes/"+action+".png")
+			if before==null or after==null or before.get_size()!=Vector2(1280,720) or after.get_size()!=Vector2(1280,720): return false
+			insert = Node2D.new()
+			insert.name = "PurseDetailShot"
+			insert.z_index = 2000
+			add_child(insert)
+			insert_base = _sprite(before,insert,0,Vector2.ZERO,false)
+			insert_result = _sprite(after,insert,1,Vector2.ZERO,false)
+			insert_base.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			insert_result.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			if action in ["safe","all_in"]:
+				# Reuse the accepted V2 grasp art, not a detached or duplicated
+				# coin/purse. The clean final then lies behind the live glove.
+				var grip_tex := _load_texture(PURSE+"animation/"+("safe_grip.png" if action=="safe" else "purse_lift_grip.png"))
+				if grip_tex==null: return false
+				grip_shadow = _sprite(grip_tex,insert,2,Vector2.ZERO,false)
+				grip_shadow.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+				insert_grip = _sprite(grip_tex,insert,3,Vector2.ZERO,false)
+				insert_grip.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+				insert_grip.scale = Vector2(1280.0/1672.0,720.0/941.0)
+	return true
+
+func _ppm(y: float) -> float:
+	return maxf(1.0,(y-float(profile.horizon))*float(profile.ppm_per_y))
+
+func _road_height(foot: Vector2, role: String) -> float:
+	var support := foot.y
+	if scene_id=="whispering_well" and role==joining:
+		support = maxf(support,float(profile.recruit_ground_y))
+	return float(STATURE_M[role])*_ppm(support)
+
+func _role_route(role: String) -> Array[Vector2]:
+	var rank := order.find(role)
+	if (well_recovery_preview or well_loss_preview) and role!=joining:
+		# Keep the climbing figure unobstructed. Both companions wait on
+		# the real right-hand path, rather than in front of the rim.
+		if rank==0:
+			return [Vector2(109,653),Vector2(280,616),Vector2(500,575),Vector2(950,535),Vector2(1035,485),Vector2(1185,356)]
+		return [Vector2(-35,675),Vector2(125,642),Vector2(345,605),Vector2(805,585),Vector2(950,555),Vector2(1130,420)]
+	var points: Array[Vector2] = []
+	for p in profile.entry: points.append(_p(p))
+	points.append(stop_point)
+	for p in profile.exit: points.append(_p(p))
+	# Longitudinal separation in ground space contracts with distance, rather
+	# than spreading a trio sideways over a narrow bridge or into the well.
+	var offsets := [0.0,155.0,300.0]
+	var depth: float = offsets[rank]
+	for i in points.size():
+		var pivot: Vector2 = points[i]
+		var direction_vector := (points[mini(i+1,points.size()-1)]-points[maxi(i-1,0)]).normalized()
+		var distance := depth*_ppm(pivot.y)/_ppm(stop_point.y)
+		points[i] = pivot-direction_vector*distance
+		if scene_id!="rattling_bridge" and rank==1 and role!=joining:
+			points[i].y+=34.0*_ppm(pivot.y)/_ppm(stop_point.y)
+	return points
+
+func _polyline(points: Array, u: float) -> Vector2:
+	var total := 0.0
+	for i in range(1,points.size()): total+=points[i-1].distance_to(points[i])
+	var distance := clampf(u,0.0,1.0)*total
+	for i in range(1,points.size()):
+		var length: float = points[i-1].distance_to(points[i])
+		if distance<=length or i==points.size()-1: return points[i-1].lerp(points[i],clampf(distance/maxf(length,0.001),0.0,1.0))
+		distance-=length
+	return points[-1]
+
+func _road_foot(time: float, role: String) -> Vector2:
+	var points: Array = routes[role]
+	if scene_id=="rattling_bridge" and action=="careful":
+		# Cautious crossing has no transaction/stop. Advance continuously
+		# on the same safe deck with no reward or damage prop change.
+		return _polyline(points,clampf(time/DURATION,0.0,1.0))
+	if role==joining:
+		var start := _p(profile.recruit_foot)
+		if well_recovery_preview:
+			if time<WELL_MAGE_WALK:
+				return _p(profile.recovery_anchors[_well_pose(time)])
+			return _polyline([_p(profile.recovery_anchors[-1]),Vector2(785,565),Vector2(935,545),Vector2(1060,469)],smoothstep(WELL_MAGE_WALK,DURATION,time))
+		if time<=HANDOFF: return start
+		if scene_id=="whispering_well":
+			# Start submerged at the painted waiting torso height. Rise to
+			# the near lip, cross its top, then step down onto the lane.
+			if time<MAGE_RIM:
+				return start.lerp(Vector2(520,375),smoothstep(HANDOFF,MAGE_RIM,time))
+			if time<MAGE_EDGE:
+				return Vector2(520,375).lerp(Vector2(625,390),smoothstep(MAGE_RIM,MAGE_EDGE,time))
+			if time<MAGE_LAND:
+				return Vector2(625,390).lerp(Vector2(650,550),smoothstep(MAGE_EDGE,MAGE_LAND,time))
+			return _polyline([Vector2(650,550),Vector2(790,575),Vector2(995,520),Vector2(1150,402)],smoothstep(MAGE_LAND,DURATION,time))
+		else:
+			if time<DEPARTURE: return start.lerp(points[3],smoothstep(HANDOFF,DEPARTURE,time))
+		return _polyline(points.slice(3),smoothstep(DEPARTURE,DURATION,time))
+	var arrival: float = ARRIVAL
+	if scene_id=="rattling_bridge" and action.begins_with("rush_"): arrival=2.25
+	if time<arrival:
+		return _polyline(points.slice(0,4),smoothstep(0.0,arrival,time))
+	if time<DEPARTURE:
+		if scene_id=="rattling_bridge" and action=="rush_failure" and role==order[0]:
+			# A slip on the intact deck, never a fall over the rail.
+			var slip := sin(PI*smoothstep(HANDOFF-0.16,HANDOFF+0.48,time))
+			return points[3]+Vector2(-13,10)*slip
+		return points[3]
+	if scene_id=="lost_purse":
+		# The detail shot hides the small time ellipsis as the party moves
+		# past the slab. The return shot excludes the obsolete baked purse.
+		return _polyline(points.slice(4),smoothstep(DEPARTURE,DURATION,time))
+	return _polyline(points.slice(3),smoothstep(DEPARTURE,DURATION,time))
+
+# Plank corners traced on the approved 1280x720 plate, near edge last.
+# UVs stay fixed. The two ends bear the weight; the middle bows independently.
+const BOARDS := [
+	[416,466,1000,508,491,536], [360,488,979,536,512,565],
+	[302,508,944,562,535,592], [256,530,913,590,558,620],
+	[210,554,878,617,585,651], [172,582,832,647,615,683],
+	[145,613,787,678,648,716]
+]
+var planks: Array[Polygon2D] = []
+var seams: Array[Polygon2D] = []
+
+func _build_span() -> void:
+	planks.clear()
+	seams.clear()
+	if scene_id != "rattling_bridge" or action not in ["rush_failure","rush_success","careful"]:
+		return
+	for b in BOARDS:
+		var points := PackedVector2Array()
+		for i in range(9):
+			var u := i / 8.0
+			points.append(Vector2(lerpf(b[0], b[2], u), lerpf(b[1], b[3], u)))
+		for i in range(8,-1,-1):
+			var u := i / 8.0
+			points.append(Vector2(lerpf(b[0], b[2], u), lerpf(b[4], b[5], u)))
+		var gap := Polygon2D.new()
+		gap.color = Color(0.045,0.028,0.032,0.78)
+		gap.polygon = points
+		world.add_child(gap)
+		seams.append(gap)
+		var board := Polygon2D.new()
+		board.texture = plate.texture
+		board.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		board.uv = points
+		board.polygon = points
+		board.z_index = 1
+		world.add_child(board)
+		planks.append(board)
+
+func _load_span(t: float) -> void:
+	if planks.is_empty(): return
+	var loads := PackedFloat32Array()
+	loads.resize(planks.size())
+	var slow := action == "careful"
+	var impact := 0.0
+	if action == "rush_failure":
+		var dt := maxf(0.0, t - HANDOFF + 0.015)
+		impact = sin(dt * 12.0) * exp(-dt * 3.8)
+	var tension := 0.0
+	for role in order:
+		var foot: Vector2 = party_feet[role]
+		var velocity := _road_foot(t, role).distance_to(_road_foot(maxf(t-0.08,0.0),role))
+		var phase := float(current_frame[role].phase)
+		var beat := (0.5 + 0.5 * cos(phase * TAU / 3.0)) * smoothstep(0.0,9.0,velocity)
+		var weight := (0.65 + beat * (1.6 if slow else 4.2)) * smoothstep(420.0,570.0,foot.y)
+		tension += weight
+		for i in planks.size():
+			var b: Array = BOARDS[i]
+			var u := clampf(inverse_lerp(b[0],b[2],foot.x),0.0,1.0)
+			var center := lerpf(b[1]+b[4],b[3]+b[5],u)*0.5
+			loads[i] += weight * (1.0 - smoothstep(2.0,34.0,absf(foot.y-center)))
+	loads[3] += impact * 15.0
+	loads[2] += impact * 4.0
+	for i in planks.size():
+		var points := planks[i].uv
+		var drop := clampf(loads[i],-4.0,11.0)
+		for j in 9:
+			var bend := drop * sin(PI*j/8.0)
+			points[j].y += bend
+			points[17-j].y += bend
+		planks[i].polygon = points
+		seams[i].visible = absf(drop)>0.03
+		planks[i].visible = seams[i].visible
+	# Keep feet and their contact shadows together without changing route data.
+	for role in order:
+		var foot: Vector2 = party_feet[role]
+		var offset := 0.0
+		for i in planks.size():
+			var b: Array = BOARDS[i]
+			var u := clampf(inverse_lerp(b[0],b[2],foot.x),0.0,1.0)
+			var center := lerpf(b[1]+b[4],b[3]+b[5],u)*0.5
+			offset += clampf(loads[i],-4.0,11.0) * sin(PI*u) * (1.0-smoothstep(4.0,26.0,absf(foot.y-center)))
+		actors[role].position.y += offset
+		shadows[role].position.y += offset
+		party_feet[role] = foot + Vector2(0.0, offset)
+		current_frame[role].foot = party_feet[role]
+	(plate.material as ShaderMaterial).set_shader_parameter("chain_load", tension*0.48 + impact*18.0)
+
+func _bridge_failure_camera(t: float) -> Transform2D:
+	# Presentation only: emphasize the existing authored slip, without
+	# moving the deck, actors, collision geometry or the resolution clock.
+	var envelope := smoothstep(HANDOFF - 0.75, HANDOFF - 0.12, t) * (1.0 - smoothstep(HANDOFF + 0.65, 5.5, t))
+	var base_envelope := smoothstep(0.7, ARRIVAL, t) * (1.0 - smoothstep(DEPARTURE, 6.4, t))
+	var zoom := 1.012 + base_envelope * 0.09 + envelope * 0.045
+	var focus := Vector2(640.0, 360.0).lerp(_p(profile.focus), clampf(0.7 * base_envelope + 0.15 * envelope, 0.0, 1.0))
+	return Transform2D(0.0, Vector2.ONE * zoom, 0.0, Vector2(clampf(640.0 - focus.x * zoom, 1280.0 - 1280.0 * zoom, 0.0), clampf(360.0 - focus.y * zoom, 720.0 - 720.0 * zoom, 0.0)))
+
+
+func _road_camera(t: float) -> Transform2D:
+	if scene_id == "rattling_bridge" and action == "rush_failure":
+		return _bridge_failure_camera(t)
+	if scene_id=="lost_purse" and t>=INSERT_OUT:
+		var z := lerpf(1.50,1.47,smoothstep(INSERT_OUT,DURATION,t))
+		return Transform2D(0,Vector2.ONE*z,0,Vector2(1280*(1-z),-210*(z-1)))
+	var focus := _p(profile.focus)
+	var e := smoothstep(0.7,ARRIVAL,t)*(1.0-smoothstep(DEPARTURE,6.4,t))
+	var zoom := 1.012+e*(0.09 if scene_id=="rattling_bridge" else 0.075)
+	var camera_focus := Vector2(640,360).lerp(focus,0.7*e)
+	return Transform2D(0,Vector2.ONE*zoom,0,Vector2(clampf(640-camera_focus.x*zoom,1280-1280*zoom,0),clampf(360-camera_focus.y*zoom,720-720*zoom,0)))
+
+func _place_hero(role: String,t: float) -> void:
+	var actor: Sprite2D = actors[role]
+	var shadow: Sprite2D = shadows[role]
+	var foot := _road_foot(t,role)
+	var present := role!=joining or t>=HANDOFF
+	var velocity := _road_foot(minf(DURATION,t+0.06),role)-_road_foot(maxf(0,t-0.06),role)
+	var moving := velocity.length()>0.7
+	var local_pose := well_recovery_preview and role==joining and t<WELL_MAGE_WALK
+	var slipping := scene_id=="rattling_bridge" and action=="rush_failure" and role==order[0] and t>=ARRIVAL and t<DEPARTURE
+	# A planted foot reverses velocity at the slip apex. Never switch facing there.
+	var is_rear := not slipping and scene_id!="lost_purse" and moving and not (role==joining and scene_id=="whispering_well" and t<(WELL_MAGE_WALK if well_recovery_preview else MAGE_LAND))
+	# The recruited mage faces the actual route when clearing the rim;
+	# the side pose is used only during the initial standing transition.
+	var set: SpriteFrames = rear_frames[role] if is_rear else side_frames[role]
+	var phase := V3.phase(tracks[role],t,float(order.find(role))*0.53)
+	var label := "walk" if moving else "idle"
+	var frame := int(phase)%6 if label=="walk" else int(t*2.7)%4
+	if local_pose:
+		label="well_recovery"
+		frame=_well_pose(t)
+		actor.texture=well_mage_poses[frame]
+	else:
+		actor.texture = set.get_frame_texture(label,frame)
+	actor.texture_filter = VIS.filter_for(actor.texture)
+	var bounds := VIS.logical_image(actor.texture).get_used_rect()
+	var height := _road_height(foot,role)
+	var factor := height/float(walk_heights[role] if is_rear else side_heights[role])
+	actor.position = foot-Vector2(0,(float(bounds.end.y)-48)*factor)
+	actor.scale = Vector2.ONE*factor
+	actor.flip_h = not moving and not is_rear and scene_id=="whispering_well" and role!=joining
+	actor.rotation = 0.0
+	if slipping:
+		var lean := sin(PI*smoothstep(HANDOFF-0.16,HANDOFF+0.48,t))
+		actor.rotation = -lean*0.145
+		# Counter the origin shift so the lean pivots near the boots.
+		actor.position.x += (foot.y-actor.position.y)*sin(actor.rotation)
+	actor.z_index = 30+int(foot.y)
+	actor.modulate = Color(0.88,0.91,1.0) if scene_id=="whispering_well" else (Color(1.0,0.79,0.65) if scene_id=="lost_purse" else Color(0.90,0.91,0.95))
+	actor.visible = present
+	shadow.position = foot
+	shadow.scale = Vector2(height*0.55/64,height*0.10/20)
+	shadow.visible = present and not (role==joining and scene_id=="whispering_well" and t<(4.18 if well_recovery_preview else MAGE_LAND))
+	if local_pose and t<HANDOFF:
+		waiting_layer.position=actor.position
+		waiting_layer.scale=actor.scale
+		waiting_layer.modulate=actor.modulate
+	party_feet[role] = foot
+	current_frame[role] = {"clip":label,"frame":frame,"phase":phase,"foot":foot,"height":height}
+	if present: visible_roles.append(role)
+
+func _draw_ripples() -> void:
+	if not is_instance_valid(ripple) or action=="leave": return
+	# Existing V3 ring geometry and timing, translated to the V5 handoff.
+	V3.well_ripples(ripple,action,elapsed-HANDOFF+V3.action_time("whispering_well",action))
+
+static func _mist_texture() -> Texture2D:
+	if _mist_texture_cache == null:
+		var image := Image.create(1, 1, false, Image.FORMAT_RGBA8)
+		image.fill(Color.WHITE)
+		_mist_texture_cache = ImageTexture.create_from_image(image)
+	return _mist_texture_cache
+
+
+func _well_cinematic_camera(time: float) -> Transform2D:
+	# A longer, more deliberate hold on the well and the Mage's emergence.
+	# The entry and exit still begin/end on the exact current V5 framing.
+	var push := smoothstep(0.72, 2.45, time)
+	var release := smoothstep(4.42, 6.35, time)
+	var envelope := push * (1.0 - release)
+	var handoff_breath := exp(-pow((time - 3.62) / 0.42, 2.0)) * 0.003
+	var zoom := 1.012 + envelope * 0.128 + handoff_breath
+	var focus := Vector2(530.0, 420.0)
+	var camera_focus := Vector2(640.0, 360.0).lerp(focus, 0.82 * envelope)
+	var origin := Vector2(
+		clampf(640.0 - camera_focus.x * zoom, 1280.0 - 1280.0 * zoom, 0.0),
+		clampf(360.0 - camera_focus.y * zoom, 720.0 - 720.0 * zoom, 0.0)
+	)
+	return Transform2D(0.0, Vector2.ONE * zoom, 0.0, origin)
+
+
+
+func _well_loss_camera(time: float) -> Transform2D:
+	# Hold on the original aperture through the authored sinking animation.
+	var envelope := smoothstep(HANDOFF - 0.9, HANDOFF, time) * (1.0 - smoothstep(WELL_SINK_END + 0.35, 6.35, time))
+	var zoom := 1.012 + envelope * 0.10
+	var focus := Vector2(640.0, 360.0).lerp(Vector2(530.0, 420.0), envelope * 0.82)
+	var origin := Vector2(
+		clampf(640.0 - focus.x * zoom, 1280.0 - 1280.0 * zoom, 0.0),
+		clampf(360.0 - focus.y * zoom, 720.0 - 720.0 * zoom, 0.0)
+	)
+	return Transform2D(0.0, Vector2.ONE * zoom, 0.0, origin)
+
+
+func seek(time: float) -> void:
+	if not available: return
+	elapsed = clampf(time,0,DURATION)
+	var t := elapsed
+	shot = "detail" if scene_id=="lost_purse" and t>=INSERT_IN and t<INSERT_OUT else ("departure" if scene_id=="lost_purse" and t>=INSERT_OUT else "wide")
+	prop_changed = t>=HANDOFF and action not in ["careful","abandon","leave","untouched"]
+	world.transform = _road_camera(t)
+	if is_instance_valid(well_cinematic_mist):
+		world.transform = _well_loss_camera(t) if well_loss_preview else _well_cinematic_camera(t)
+		var mist_material := well_cinematic_mist.material as ShaderMaterial
+		mist_material.set_shader_parameter("elapsed", t)
+	if plate.material is ShaderMaterial: plate.material.set_shader_parameter("elapsed",t)
+	if is_instance_valid(state_layer):
+		state_layer.visible = t>=HANDOFF and action!="leave_lost"
+		state_layer.modulate.a = smoothstep(HANDOFF,HANDOFF+0.18,t)
+	if is_instance_valid(waiting_layer):
+		waiting_layer.visible = (joining.is_empty() and action!="leave_lost") or t<HANDOFF
+		waiting_layer.modulate.a = 1.0
+		if well_loss_preview:
+			# Release the lip and descend inside the original aperture. The
+			# registered stone front occludes the real same-character cel,
+			# rather than cross-fading to the unrelated painted sink actor.
+			var u := smoothstep(HANDOFF,WELL_SINK_END,t)
+			var height := float(VIS.logical_image(waiting_layer.texture).get_used_rect().size.y)*waiting_layer.scale.y
+			waiting_layer.position = well_waiting_origin+Vector2(0,(height+20.0)*u)
+			waiting_layer.visible = t<WELL_SINK_END
+	if is_instance_valid(sink_layer):
+		sink_layer.visible = t>=HANDOFF and t<HANDOFF+0.85
+		sink_layer.modulate.a = 1.0-smoothstep(HANDOFF+0.22,HANDOFF+0.85,t)
+	if is_instance_valid(well_rim):
+		# The new torso cels terminate exactly at the source lip, with the
+		# hands overlapping the stone. Do not draw a full rim over their fingers.
+		well_rim.visible = (well_loss_preview and t>=HANDOFF and t<WELL_SINK_END) or (not well_recovery_preview and joining=="mage" and t>=HANDOFF and t<MAGE_RIM)
+	if is_instance_valid(ripple): ripple.queue_redraw()
+	visible_roles.clear()
+	for role in order: _place_hero(role,t)
+	_load_span(t)
+	if is_instance_valid(jack):
+		var rf: Dictionary = current_frame.ranger
+		var foot: Vector2 = rf.foot
+		var spacing := _ppm(foot.y)*0.60
+		# Trail along the actual route, NOT to the outside of bridge rail.
+		foot += Vector2(-spacing*0.78,spacing*0.36)
+		var h := _ppm(foot.y)*VIS.DOG_STATURE_M
+		var clip: String = rf.clip
+		var frame := int(rf.phase*1.3)%jack_frames.get_frame_count("walk") if clip=="walk" else 0
+		jack.texture = jack_frames.get_frame_texture(clip,frame)
+		jack.texture_filter = VIS.filter_for(jack.texture)
+		var scale_factor := h/jack_body_px
+		var bounds := VIS.logical_image(jack.texture).get_used_rect()
+		jack.scale = Vector2.ONE*scale_factor
+		jack.position = foot-Vector2(0,(float(bounds.end.y)-48)*scale_factor)
+		jack.z_index = 30+int(foot.y)
+		jack.modulate = Color(0.90,0.89,0.91)
+		jack.visible = "ranger" in visible_roles
+		jack_shadow.visible = jack.visible
+		jack_shadow.position = foot
+		jack_shadow.scale = Vector2(h/64,h*0.20/20)
+	if is_instance_valid(insert):
+		insert.visible = shot=="detail"
+		world.visible = not insert.visible
+		# A tighter coin insert, a short recoil for the closing fist, and a still refusal.
+		var peak := 1.16 if action=="safe" else 1.095
+		var zoom := lerpf(1.025,peak,smoothstep(INSERT_IN,HANDOFF+0.14,t))
+		if action=="untouched": zoom = 1.025
+		if action=="greedy": zoom -= 0.06*smoothstep(HANDOFF+0.08,HANDOFF+0.4,t)
+		insert.transform = Transform2D(0,Vector2.ONE*zoom,0,Vector2(-100*(zoom-1),-450*(zoom-1)))
+		insert_result.modulate.a = (1.0 if t>=HANDOFF else 0.0) if is_instance_valid(insert_grip) else smoothstep(HANDOFF,HANDOFF+0.16,t)
+		if is_instance_valid(insert_grip):
+			# Both original cels already contain loot. Only the approaching cast
+			# shadow is visible before the atomic change of the painted outcome.
+			var coins := action=="safe"
+			var reach := smoothstep(HANDOFF-0.40,HANDOFF,t)
+			var lift := smoothstep(HANDOFF,HANDOFF+(0.20 if coins else 0.31),t)
+			var pull := smoothstep(HANDOFF+(0.10 if coins else 0.19),INSERT_OUT-0.06,t)
+			var contact := Vector2(330,490) if coins else Vector2(160,490)
+			var rise := Vector2(28,-38) if coins else Vector2(6,-64)
+			var away := Vector2(480,600) if coins else Vector2(340,620)
+			insert_grip.position = (contact+rise*lift+Vector2(away.x*pull,away.y*pull*pull))*insert_grip.scale
+			# Keep the cropped cuff below frame as the wrist lifts about the knot.
+			var pivot := Vector2(200,130)*insert_grip.scale
+			insert_grip.rotation = 0.0 if coins else 0.21+0.18*lift
+			insert_grip.position += pivot-pivot.rotated(insert_grip.rotation)
+			grip_shadow.rotation = insert_grip.rotation
+			grip_shadow.scale = insert_grip.scale
+			grip_shadow.position = insert_grip.position + Vector2(160,250)*(1.0-reach) + Vector2(-12,12)*lift
+			grip_shadow.modulate = Color(0.06,0.025,0.015,0.47*reach*(1.0-lift))
+			grip_shadow.visible = shot=="detail" and reach>0.0 and lift<1.0
+			insert_grip.visible = shot=="detail" and t>=HANDOFF and t<INSERT_OUT-0.06

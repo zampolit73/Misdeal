@@ -109,6 +109,20 @@ func _run() -> void:
 		stage.seek(5.1)
 		stage.seek(3.35)
 		_check(loaded==stage.party_feet.knight,"deterministic deck replay")
+	for lineup in [["ranger","knight","mage"],["knight","ranger","mage"],["mage","knight","ranger"]]:
+		for crossing in ["careful","rush_success","rush_failure"]:
+			_check(stage.configure_scene("rattling_bridge",lineup,crossing,true),"crossing with Jack")
+			for i in 67:
+				stage.seek(i*0.1)
+				var one: Vector2 = stage.party_feet[lineup[0]]
+				var two: Vector2 = stage.party_feet[lineup[1]]
+				var three: Vector2 = stage.party_feet[lineup[2]]
+				_check(one.x>two.x and two.x>three.x,"preserve marching order")
+				_check(stage.jack.visible and stage.jack_shadow.position.y>stage.party_feet.ranger.y,"Jack on near side")
+			var finish := stage.jack.position
+			stage.seek(0.0)
+			stage.seek(6.6)
+			_check(stage.jack.position==finish,"replay Jack from the same route")
 	_check(not stage.configure_scene("rattling_bridge",["knight"],"recruit"),"no rescue without actual Ranger")
 	_check(not stage.configure_scene("rattling_bridge",["knight","ranger"],"abandon"),"no lost Ranger in party")
 	_check(not stage.configure_scene("whispering_well",["knight"],"rescue_gold"),"no rescue without actual mage")
