@@ -1,0 +1,427 @@
+{
+  "base": "5622fbc11f5352e409fbb07a97a886f0ead9378e",
+  "source": "60ae128bb3fe5e6a6a55829676070d252d051a11",
+  "capture_run": 49475157590,
+  "engine": "Godot 4.7.2",
+  "fps": 60,
+  "seed": 713,
+  "scope": "Five paired isolated battles with natural damage, Linux GL Compatibility. Engine attack frames use zero-based atlas cel 3 for each ranged enemy and cel 4 for the Ranger. No campaign or performance claim.",
+  "captures": {
+    "scout_solo-1280x720": {
+      "live": {
+        "ranger_shots": [],
+        "art": "live",
+        "size": "1280x720",
+        "route": "scout_solo",
+        "role": "road_scout",
+        "revision": "51b1d007a9613c8f17a7d282ff5619b4d823fbe9",
+        "atlas_b64_sha256": "c4d635333b90d3730b7c3546e761155ade0818504880bcf428332899982f64d0",
+        "zip_sha256": "b335daec85afeec6464a294da89a0d360e3a4da70405b9a9d20bb5c001cdddfe",
+        "events_sha256": "e6997cbf38135ca3ee293b49262566a61b4e1262b7239cfbda855f35f6604396",
+        "mixer_sha256": "315539abfe1abd458d47314b85249d7086eab5af931ddbe523f09e22c2d18c80",
+        "rows": 3493,
+        "stills": 26,
+        "manifest_files": 33,
+        "attack_frames": [
+          217,
+          603
+        ],
+        "result": {
+          "engine_frame": 739,
+          "result_label": "ПОБЕДА",
+          "route": "scout_solo",
+          "sample": 734,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 24,
+        "unseen": [
+          "attack0"
+        ],
+        "frames": 861,
+        "artifact_id": 16849496519,
+        "artifact_name": "ranged-live-1280x720-scout_solo"
+      },
+      "v2": {
+        "ranger_shots": [],
+        "art": "v2",
+        "size": "1280x720",
+        "route": "scout_solo",
+        "role": "road_scout",
+        "revision": "51b1d007a9613c8f17a7d282ff5619b4d823fbe9",
+        "atlas_b64_sha256": "01239734ae07b23977a05190d9ccabcfb837aaca8dc5f5c945d2a50009aa56df",
+        "zip_sha256": "82945efb544bff8dae18d730b83a4887d07a5b24bb27b175afdccc425f2bed3e",
+        "events_sha256": "e6997cbf38135ca3ee293b49262566a61b4e1262b7239cfbda855f35f6604396",
+        "mixer_sha256": "315539abfe1abd458d47314b85249d7086eab5af931ddbe523f09e22c2d18c80",
+        "rows": 3493,
+        "stills": 26,
+        "manifest_files": 33,
+        "attack_frames": [
+          217,
+          603
+        ],
+        "result": {
+          "engine_frame": 739,
+          "result_label": "ПОБЕДА",
+          "route": "scout_solo",
+          "sample": 734,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 24,
+        "unseen": [
+          "attack0"
+        ],
+        "frames": 861,
+        "artifact_id": 16848442838,
+        "artifact_name": "ranged-v2-1280x720-scout_solo"
+      }
+    },
+    "two_uniforms-1280x720": {
+      "live": {
+        "ranger_shots": [
+          277,
+          309,
+          341,
+          370,
+          497,
+          547,
+          698,
+          776
+        ],
+        "art": "live",
+        "size": "1280x720",
+        "route": "two_uniforms",
+        "role": "road_deserter_crossbow",
+        "revision": "51b1d007a9613c8f17a7d282ff5619b4d823fbe9",
+        "atlas_b64_sha256": "cb7f4aa112584c4d65591b4d320d77bd904648d3310945e118204dc443dbca5f",
+        "zip_sha256": "37064d6a61163fd5c07403f67ddd8a4d91945f0ac7185647fc59757a52a77f87",
+        "events_sha256": "82448205ba4a6cdcd69fa0b48c77b654232cc5b1fb7e6831966c0e7c140d75a6",
+        "mixer_sha256": "96d94ebcdd9b45f12fa5dc63426dd2820fd83fe6dd6e82c5b3e5f64dc8fa3f42",
+        "rows": 4661,
+        "stills": 26,
+        "manifest_files": 33,
+        "attack_frames": [
+          265,
+          378,
+          480
+        ],
+        "result": {
+          "engine_frame": 790,
+          "result_label": "ПОБЕДА",
+          "route": "two_uniforms",
+          "sample": 785,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375,
+        "distinct_cels": 24,
+        "unseen": [
+          "attack0"
+        ],
+        "frames": 912,
+        "artifact_id": 16849920710,
+        "artifact_name": "ranged-live-1280x720-two_uniforms"
+      },
+      "v2": {
+        "ranger_shots": [
+          277,
+          309,
+          341,
+          370,
+          497,
+          547,
+          698,
+          776
+        ],
+        "art": "v2",
+        "size": "1280x720",
+        "route": "two_uniforms",
+        "role": "road_deserter_crossbow",
+        "revision": "51b1d007a9613c8f17a7d282ff5619b4d823fbe9",
+        "atlas_b64_sha256": "1c5cedbfc832008123af2e27480f057e386f17ec70479ed5c5b8a10fb523c1af",
+        "zip_sha256": "27d049e37416126109840847dd5ea8b56acfbfb930b837cdc897fbea99f6e4c3",
+        "events_sha256": "82448205ba4a6cdcd69fa0b48c77b654232cc5b1fb7e6831966c0e7c140d75a6",
+        "mixer_sha256": "96d94ebcdd9b45f12fa5dc63426dd2820fd83fe6dd6e82c5b3e5f64dc8fa3f42",
+        "rows": 4661,
+        "stills": 26,
+        "manifest_files": 33,
+        "attack_frames": [
+          265,
+          378,
+          480
+        ],
+        "result": {
+          "engine_frame": 790,
+          "result_label": "ПОБЕДА",
+          "route": "two_uniforms",
+          "sample": 785,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375,
+        "distinct_cels": 24,
+        "unseen": [
+          "attack0"
+        ],
+        "frames": 912,
+        "artifact_id": 16849156914,
+        "artifact_name": "ranged-v2-1280x720-two_uniforms"
+      }
+    },
+    "watchtower-1280x720": {
+      "live": {
+        "ranger_shots": [
+          340,
+          369,
+          398
+        ],
+        "art": "live",
+        "size": "1280x720",
+        "route": "watchtower",
+        "role": "road_scout",
+        "revision": "51b1d007a9613c8f17a7d282ff5619b4d823fbe9",
+        "atlas_b64_sha256": "c4d635333b90d3730b7c3546e761155ade0818504880bcf428332899982f64d0",
+        "zip_sha256": "8b05adb5c8d2d6a13a01fa2ed54dcb211cd0dd8113f4d2d12ad8a8128c0807aa",
+        "events_sha256": "c309ab920a767b18babe4d1217d24f3e8ec866a34fe59c3cafb1f1598255502b",
+        "mixer_sha256": "cc17409b4a0e583792c59a10e5f476429b2dbb224e460fefba37516c1e723d95",
+        "rows": 2650,
+        "stills": 26,
+        "manifest_files": 33,
+        "attack_frames": [
+          162,
+          242
+        ],
+        "result": {
+          "engine_frame": 400,
+          "result_label": "ПОБЕДА",
+          "route": "watchtower",
+          "sample": 395,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 24,
+        "unseen": [
+          "attack0"
+        ],
+        "frames": 522,
+        "artifact_id": 16848218351,
+        "artifact_name": "ranged-live-1280x720-watchtower"
+      },
+      "v2": {
+        "ranger_shots": [
+          340,
+          369,
+          398
+        ],
+        "art": "v2",
+        "size": "1280x720",
+        "route": "watchtower",
+        "role": "road_scout",
+        "revision": "51b1d007a9613c8f17a7d282ff5619b4d823fbe9",
+        "atlas_b64_sha256": "01239734ae07b23977a05190d9ccabcfb837aaca8dc5f5c945d2a50009aa56df",
+        "zip_sha256": "53b61a65068e0bb0136116732b97bfb182564fed24a4a6cac9e706c617123956",
+        "events_sha256": "c309ab920a767b18babe4d1217d24f3e8ec866a34fe59c3cafb1f1598255502b",
+        "mixer_sha256": "cc17409b4a0e583792c59a10e5f476429b2dbb224e460fefba37516c1e723d95",
+        "rows": 2650,
+        "stills": 26,
+        "manifest_files": 33,
+        "attack_frames": [
+          162,
+          242
+        ],
+        "result": {
+          "engine_frame": 400,
+          "result_label": "ПОБЕДА",
+          "route": "watchtower",
+          "sample": 395,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 24,
+        "unseen": [
+          "attack0"
+        ],
+        "frames": 522,
+        "artifact_id": 16848732195,
+        "artifact_name": "ranged-v2-1280x720-watchtower"
+      }
+    },
+    "two_uniforms-960x540": {
+      "live": {
+        "ranger_shots": [
+          277,
+          309,
+          341,
+          370,
+          497,
+          547,
+          698,
+          776
+        ],
+        "art": "live",
+        "size": "960x540",
+        "route": "two_uniforms",
+        "role": "road_deserter_crossbow",
+        "revision": "51b1d007a9613c8f17a7d282ff5619b4d823fbe9",
+        "atlas_b64_sha256": "cb7f4aa112584c4d65591b4d320d77bd904648d3310945e118204dc443dbca5f",
+        "zip_sha256": "fc74ba052173647e93571866902ff820171696d254ca3df2d8f220bed478f9d5",
+        "events_sha256": "4719fc2f0dc6c7c8ad15932a9ccbdeec0b3d8f36cb0545301164742f28684f91",
+        "mixer_sha256": "96d94ebcdd9b45f12fa5dc63426dd2820fd83fe6dd6e82c5b3e5f64dc8fa3f42",
+        "rows": 4661,
+        "stills": 26,
+        "manifest_files": 34,
+        "attack_frames": [
+          265,
+          378,
+          480
+        ],
+        "result": {
+          "engine_frame": 790,
+          "result_label": "ПОБЕДА",
+          "route": "two_uniforms",
+          "sample": 785,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375,
+        "distinct_cels": 24,
+        "unseen": [
+          "attack0"
+        ],
+        "frames": 912,
+        "artifact_id": 16849771877,
+        "artifact_name": "ranged-live-960x540-two_uniforms"
+      },
+      "v2": {
+        "ranger_shots": [
+          277,
+          309,
+          341,
+          370,
+          497,
+          547,
+          698,
+          776
+        ],
+        "art": "v2",
+        "size": "960x540",
+        "route": "two_uniforms",
+        "role": "road_deserter_crossbow",
+        "revision": "51b1d007a9613c8f17a7d282ff5619b4d823fbe9",
+        "atlas_b64_sha256": "1c5cedbfc832008123af2e27480f057e386f17ec70479ed5c5b8a10fb523c1af",
+        "zip_sha256": "68a783510c0720bef2c6283f423a69229736212ae4de84d1622907bfac4ae6cd",
+        "events_sha256": "4719fc2f0dc6c7c8ad15932a9ccbdeec0b3d8f36cb0545301164742f28684f91",
+        "mixer_sha256": "96d94ebcdd9b45f12fa5dc63426dd2820fd83fe6dd6e82c5b3e5f64dc8fa3f42",
+        "rows": 4661,
+        "stills": 26,
+        "manifest_files": 34,
+        "attack_frames": [
+          265,
+          378,
+          480
+        ],
+        "result": {
+          "engine_frame": 790,
+          "result_label": "ПОБЕДА",
+          "route": "two_uniforms",
+          "sample": 785,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375,
+        "distinct_cels": 24,
+        "unseen": [
+          "attack0"
+        ],
+        "frames": 912,
+        "artifact_id": 16850065760,
+        "artifact_name": "ranged-v2-960x540-two_uniforms"
+      }
+    },
+    "watchtower-960x540": {
+      "live": {
+        "ranger_shots": [
+          340,
+          369,
+          398
+        ],
+        "art": "live",
+        "size": "960x540",
+        "route": "watchtower",
+        "role": "road_scout",
+        "revision": "51b1d007a9613c8f17a7d282ff5619b4d823fbe9",
+        "atlas_b64_sha256": "c4d635333b90d3730b7c3546e761155ade0818504880bcf428332899982f64d0",
+        "zip_sha256": "54bcca94d18ac173b7b5e5f015209ae54179f3d278befccccc26a23db2218a43",
+        "events_sha256": "485c32d921ca6d0d07e9e712ddb009cf899e0766fda395edf27af7561a970a6e",
+        "mixer_sha256": "cc17409b4a0e583792c59a10e5f476429b2dbb224e460fefba37516c1e723d95",
+        "rows": 2650,
+        "stills": 26,
+        "manifest_files": 34,
+        "attack_frames": [
+          162,
+          242
+        ],
+        "result": {
+          "engine_frame": 400,
+          "result_label": "ПОБЕДА",
+          "route": "watchtower",
+          "sample": 395,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 24,
+        "unseen": [
+          "attack0"
+        ],
+        "frames": 522,
+        "artifact_id": 16849711743,
+        "artifact_name": "ranged-live-960x540-watchtower"
+      },
+      "v2": {
+        "ranger_shots": [
+          340,
+          369,
+          398
+        ],
+        "art": "v2",
+        "size": "960x540",
+        "route": "watchtower",
+        "role": "road_scout",
+        "revision": "51b1d007a9613c8f17a7d282ff5619b4d823fbe9",
+        "atlas_b64_sha256": "01239734ae07b23977a05190d9ccabcfb837aaca8dc5f5c945d2a50009aa56df",
+        "zip_sha256": "e02fc366ab7bf887ec5457fd6ad6ce23077c200308f2e24b312175727d46f35d",
+        "events_sha256": "485c32d921ca6d0d07e9e712ddb009cf899e0766fda395edf27af7561a970a6e",
+        "mixer_sha256": "cc17409b4a0e583792c59a10e5f476429b2dbb224e460fefba37516c1e723d95",
+        "rows": 2650,
+        "stills": 26,
+        "manifest_files": 34,
+        "attack_frames": [
+          162,
+          242
+        ],
+        "result": {
+          "engine_frame": 400,
+          "result_label": "ПОБЕДА",
+          "route": "watchtower",
+          "sample": 395,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 24,
+        "unseen": [
+          "attack0"
+        ],
+        "frames": 522,
+        "artifact_id": 16849282103,
+        "artifact_name": "ranged-v2-960x540-watchtower"
+      }
+    }
+  }
+}

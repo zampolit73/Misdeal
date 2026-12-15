@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II QA · 2026-12-15** — Compared [two ranged enemies](docs/qa/RANGED_20_REVIEW.md) against the live art in five matched Godot battles. The new poses remain on the review branch.
+
 **Act II · 2026-12-15** — Adopted the approved [Shield V2](docs/qa/SHIELD_20_REVIEW.md). The deserter wears a shorter mantle, alternates his stride and leads with the ochre shield. Combat timing and rules are unchanged.
 
 **Act II QA · 2026-12-15** — Recorded the [shield deserter comparison](docs/qa/SHIELD_20_REVIEW.md) with the Knight and crypt guard. The isolated review branch preserves the compared version.
