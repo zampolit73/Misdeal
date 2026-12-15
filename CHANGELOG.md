@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Bone Thrall 3.5 · 2026-12-16** The [Bone Thrall and Bone Raider](docs/qa/THRALL_RHYTHM_35.md) now raise the claw on approach, keep it raised through brief hit stops and start the lunge before contact. The original V3 sheets, combat and footstep timing are unchanged.
+
 **Grave Bellkeeper 3.4 · 2026-12-16** In [Last Bell](docs/qa/BELL_RHYTHM_34.md), both Bellkeepers start raising the bell on approach and keep it raised through hits. Preserved the last footstep, impact times, healing and existing V3 art.
 
 **Act I battle visibility · 2026-12-16** [Bone Swarm and Ossuary Gate](docs/qa/ACT1_CROWD_MOTION.md) now separate overlapping fighters on screen. The four thralls fan out as they approach. The simulation and encounter data are unchanged.

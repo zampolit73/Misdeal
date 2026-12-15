@@ -7,6 +7,7 @@ const ROUTES := {
 	"captains_yard":"road_battle:act2_two_captains_yard",
 	"night_collectors":"road_battle:act2_night_collectors",
 	"last_bell_jack":"card:last_bell",
+	"last_bell_solo":"card:last_bell",
 	"two_uniforms":"road_battle:act2_two_uniforms",
 	"bone_warden":"card:bone_warden",
 	"gart":"road_battle:act2_gart_xiii",
@@ -263,7 +264,7 @@ func _run() -> void:
 		return
 	seed(713)
 	var options := {"roles":["knight","ranger","mage"],"gold":200,"seed":713,"upgrades":true}
-	if route in ["medic_solo","lab_solo","crossing_solo","lantern_solo","court_solo"] or (route in ROAD102_ROUTES and route.ends_with("_solo")):
+	if route in ["last_bell_solo","medic_solo","lab_solo","crossing_solo","lantern_solo","court_solo"] or (route in ROAD102_ROUTES and route.ends_with("_solo")):
 		options["roles"]=["knight"]
 	if route=="last_bell_jack":
 		if not session.prepare(entry,options):

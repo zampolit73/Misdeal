@@ -1,0 +1,545 @@
+{
+  "godot": "4.7.2-stable",
+  "base": "1fff8515902a617c5bfb26f3808cabffd7116c78",
+  "before": {
+    "commit": "c819c6cefde7a7d3f4f4a5999712a4c7fb446adf",
+    "run": 49644280675
+  },
+  "after": {
+    "commit": "69c735a2525c0f436e511a085e150f2af8e61a80",
+    "run": 49645201014
+  },
+  "atlas_b64_sha256": "e3d13e0a659266b414545c9830c6de803970cb47b1d6624ea0135c0c0233a8ef",
+  "native": {
+    "routes": [
+      "last_bell_solo",
+      "last_bell_jack"
+    ],
+    "variant": "enemy_sync",
+    "seed": 713,
+    "parties": [
+      [
+        "knight"
+      ],
+      [
+        "knight",
+        "ranger",
+        "mage",
+        "jack"
+      ]
+    ],
+    "upgrades": true,
+    "gold": 200,
+    "hz": 60,
+    "sample_offset": -5,
+    "pose_window": [
+      -20,
+      11
+    ],
+    "solo": {
+      "measurements": {
+        "route": "solo",
+        "pcm_sha256": "4443ddd8b215c9ca883166c15c6e1bb19fa4886b344d029a86a9e4d90eec30d3",
+        "normalized_sha256": "dbe4886754b967d1eddebd572a8c3fe165561f85e8448dc9fa05f808ec996d54",
+        "measures": {
+          "contacts": [
+            [
+              280,
+              1,
+              "knight"
+            ],
+            [
+              327,
+              1,
+              "knight"
+            ],
+            [
+              331,
+              2,
+              "knight"
+            ],
+            [
+              381,
+              2,
+              "knight"
+            ]
+          ],
+          "old": [
+            0,
+            8,
+            1,
+            14
+          ],
+          "new": [
+            16,
+            14,
+            18,
+            14
+          ],
+          "sequences": [
+            "a1×7 a2×7 a3×2",
+            "a1×7 a2×4 a3×3",
+            "a1×8 a2×4 a3×6",
+            "a1×7 a2×4 a3×3"
+          ],
+          "changed": 31,
+          "cancelled": [],
+          "records": 8357,
+          "attacks": 21,
+          "damage": 23,
+          "heals": 0,
+          "jack": false,
+          "won": true
+        },
+        "corrupt_and_old_rejected": 21,
+        "poses": {
+          "before": [
+            "w0×4 a1×7 a2×3 h0×4 h1×2 a4×5 a5×6 i0×1",
+            "w0×12 a1×1 a2×7 a4×5 a5×3 d0×4",
+            "w2×1 w3×7 a1×1 w3×1 a2×6 w3×3 a2×1 a4×4 h0×4 h1×4",
+            "i0×1 i1×5 a1×7 a2×7 a4×5 a5×4 d0×3"
+          ],
+          "after": [
+            "w0×4 a1×7 a2×7 a3×2 a4×5 a5×6 i0×1",
+            "w0×6 a1×7 a2×4 a3×3 a4×5 a5×3 d0×4",
+            "w2×1 w3×1 a1×8 a2×4 a3×6 a4×4 h0×4 h1×4",
+            "i0×1 i1×5 a1×7 a2×4 a3×3 a4×5 a5×4 d0×3"
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "size": "1280x720",
+          "files": {
+            "before": {
+              "files_checked": 144,
+              "manifest_sha256": "4574784131b66fd5d59fb1618679fd6ce0be9286ad14021076d9e87a5dafc946",
+              "recording_sha256": "e778cfab02cece974b90d7c9cdb9ac55e82983d0157de91c67d0a9832b288572",
+              "trace_sha256": "a51e13b03ae6d44f8db618a051f145a1fb7b21cffb69a3f7c502419c6a5304db",
+              "unit_sha256": "1175bd91617c49d5ca289692ca3709912f23c9ef511d12cc21f109b468b86fe3"
+            },
+            "after": {
+              "files_checked": 144,
+              "manifest_sha256": "4017b160a8110dbf21f2c3b70615de141c670bc8e28a12ad2bffcb8bf255fcc2",
+              "recording_sha256": "9dbfa67f2c19b1538e67cf29cba393fda969185b55e4571b0b87eb3d4dd58a18",
+              "trace_sha256": "6f78dfdd662593ddefb18ae57a1ac027c01ac2b70b77acb23e5b3296aeed6ac4",
+              "unit_sha256": "f67bd3c5a69d0f9056b83b03202b52574b9f85904928962ef41fe0452674a52f"
+            }
+          },
+          "stills": {
+            "total": 138,
+            "changed": [
+              274,
+              275,
+              276,
+              277,
+              278,
+              279,
+              313,
+              314,
+              315,
+              316,
+              317,
+              318,
+              320,
+              324,
+              325,
+              326,
+              327,
+              328,
+              329,
+              330,
+              378,
+              379,
+              380
+            ],
+            "changed_pixels": 158807,
+            "outside": 0
+          }
+        },
+        {
+          "size": "960x540",
+          "files": {
+            "before": {
+              "files_checked": 144,
+              "manifest_sha256": "47e241272ca0f847669764ea9b75d04d78b9dc985e529690a07c709e2b48c11b",
+              "recording_sha256": "2bcfcbef10204dc29fd936a7bbe099b553ab5b44c788076a3d811e139c8acb32",
+              "trace_sha256": "f3470fa47cf5b614c8936ab967c289542611cb95afe7fdd19c09187d203afd9a",
+              "unit_sha256": "1175bd91617c49d5ca289692ca3709912f23c9ef511d12cc21f109b468b86fe3"
+            },
+            "after": {
+              "files_checked": 144,
+              "manifest_sha256": "5c246fd804be79aba6741962e761aab1b5a091c722e34f94fcc816ad929cb5f3",
+              "recording_sha256": "80e49e88b2d2f3e8eb36196c735730097d040a6cc141d97578733122b5e444cd",
+              "trace_sha256": "89b9388e0c3a2d8ff0f45ea17d796e995984a0bc9245a57250a8546096f340bc",
+              "unit_sha256": "f67bd3c5a69d0f9056b83b03202b52574b9f85904928962ef41fe0452674a52f"
+            }
+          },
+          "stills": {
+            "total": 138,
+            "changed": [
+              274,
+              275,
+              276,
+              277,
+              278,
+              279,
+              313,
+              314,
+              315,
+              316,
+              317,
+              318,
+              320,
+              324,
+              325,
+              326,
+              327,
+              328,
+              329,
+              330,
+              378,
+              379,
+              380
+            ],
+            "changed_pixels": 89191,
+            "outside": 0
+          }
+        }
+      ]
+    },
+    "jack": {
+      "measurements": {
+        "route": "jack",
+        "pcm_sha256": "7c62ca23eeded3fa7a14ab94a543e59a20771808ad2cf7ec275b1b41c5df82e2",
+        "normalized_sha256": "b5c7dd2cf52fd2f4a0fcf7bcc2a1a61bb7af85a1b6a3ea9b8e1e25af1ee77ba2",
+        "measures": {
+          "contacts": [
+            [
+              249,
+              1,
+              "mage"
+            ]
+          ],
+          "old": [
+            4
+          ],
+          "new": [
+            13
+          ],
+          "sequences": [
+            "a1×6 a2×4 a3×3"
+          ],
+          "changed": 13,
+          "cancelled": [
+            [
+              1,
+              273,
+              "d0"
+            ]
+          ],
+          "records": 6317,
+          "attacks": 24,
+          "damage": 28,
+          "heals": 0,
+          "jack": true,
+          "won": true
+        },
+        "corrupt_and_old_rejected": 6,
+        "poses": {
+          "before": [
+            "w4×1 h0×4 h1×5 h2×6 a2×4 a4×5 a5×6 i0×1"
+          ],
+          "after": [
+            "w4×1 h0×4 h1×2 a1×6 a2×4 a3×3 a4×5 a5×6 i0×1"
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "size": "1280x720",
+          "files": {
+            "before": {
+              "files_checked": 77,
+              "manifest_sha256": "87d20798c5b7db605a8f976291c713248af9e5a020b12947a8546f6662077e49",
+              "recording_sha256": "9aa915f4e4c61bbb668adb2c5898fc987bc32500a4b4ff60fa2b8c2df235fd2a",
+              "trace_sha256": "dc3c165432d3ee9633bc1747f5e76b9a04989d77e90f67f3c2f759a9d4f65b7c",
+              "unit_sha256": "1175bd91617c49d5ca289692ca3709912f23c9ef511d12cc21f109b468b86fe3"
+            },
+            "after": {
+              "files_checked": 77,
+              "manifest_sha256": "0fd466b72a1aa75d94de10338638dfed37faf848937950718739e6c70e2e424f",
+              "recording_sha256": "63f668daa1627bf783029213d956ddcd6c5597e932f7bbf4fda4300416b5f93e",
+              "trace_sha256": "0d6e7dd6f812c5db8ff9183c4e5718c438901fcf8a98343bbe190d9a07510e25",
+              "unit_sha256": "f67bd3c5a69d0f9056b83b03202b52574b9f85904928962ef41fe0452674a52f"
+            }
+          },
+          "stills": {
+            "total": 71,
+            "changed": [
+              236,
+              237,
+              238,
+              239,
+              240,
+              241,
+              242,
+              243,
+              244,
+              246,
+              247,
+              248
+            ],
+            "changed_pixels": 70871,
+            "outside": 0
+          }
+        },
+        {
+          "size": "960x540",
+          "files": {
+            "before": {
+              "files_checked": 77,
+              "manifest_sha256": "14205e363df1d92913d717ce19e8314c0cad76371b83e30c2321dc0ad9ea909b",
+              "recording_sha256": "3828ad006c38a0663ff5c3843bef15739e700fd14daf982cf9f987a08b90fed9",
+              "trace_sha256": "6e644e24e39a1878d69c113581955f97382b7e47df8f6fa26eeb29779796ed5f",
+              "unit_sha256": "1175bd91617c49d5ca289692ca3709912f23c9ef511d12cc21f109b468b86fe3"
+            },
+            "after": {
+              "files_checked": 77,
+              "manifest_sha256": "6e33051a1097d2eca18b4d2de67556e25dc760bacf3436efd64f73e4e9c02d34",
+              "recording_sha256": "3d3aad0e1aa16efe960dae30f281e940075ee59a5dace1413650de33d6ab7e25",
+              "trace_sha256": "ad8a75f882fbec4344df0b53046044b289a2289d4850c8d4f7ce63a7352678cd",
+              "unit_sha256": "f67bd3c5a69d0f9056b83b03202b52574b9f85904928962ef41fe0452674a52f"
+            }
+          },
+          "stills": {
+            "total": 71,
+            "changed": [
+              236,
+              237,
+              238,
+              239,
+              240,
+              241,
+              242,
+              243,
+              244,
+              246,
+              247,
+              248
+            ],
+            "changed_pixels": 39514,
+            "outside": 0
+          }
+        }
+      ]
+    }
+  },
+  "headless": {
+    "columns": [
+      "seed-party-fps",
+      "continuous_before",
+      "continuous_after",
+      "poses_after",
+      "rows_compared",
+      "pose_changes",
+      "turns_by_target",
+      "interrupted_by_death"
+    ],
+    "cases": [
+      ["713-knight,ranger,mage-60", [4], [13], ["a1×6 a2×4 a3×3"], 6235, 13, {}, 1],
+      ["713-knight,ranger,mage-30", [2], [6], ["a1×2 a2×2 a3×2"], 3987, 8, {}, 1],
+      ["713-knight,ranger,mage-120", [8], [26], ["a1×12 a2×8 a3×6"], 10738, 25, {}, 1],
+      ["713-knight-60", [0, 8, 1, 14], [16, 14, 18, 14], ["a1×7 a2×7 a3×2", "a1×7 a2×4 a3×3", "a1×8 a2×4 a3×6", "a1×7 a2×4 a3×3"], 8240, 31, {}, 0],
+      ["713-ranger-60", [7, 0, 8, 7, 0], [10, 14, 17, 19, 16], ["a1×3 a2×4 a3×3", "a1×7 a2×5 a3×2", "a1×10 a2×4 a3×3", "a1×12 a2×4 a3×3", "a1×7 a2×4 a3×5"], 5350, 50, {"jack": 3}, 0],
+      ["713-mage-60", [], [], [], 3905, 1, {}, 1],
+      ["713-knight,ranger-60", [0, 0, 3, 5, 0], [8, 14, 19, 14, 19], ["a1×4 a2×2 a3×2", "a1×7 a2×4 a3×3", "a1×8 a2×8 a3×3", "a1×7 a2×4 a3×3", "a1×12 a2×4 a3×3"], 8596, 66, {"jack": 8}, 0],
+      ["713-ranger,mage-60", [9], [13], ["a1×6 a2×4 a3×3"], 5377, 7, {}, 0],
+      ["713-knight,mage-60", [3], [13], ["a1×6 a2×5 a3×2"], 4563, 12, {}, 0],
+      ["713-mage,knight,ranger-60", [4, 4, 0], [14, 12, 16], ["a1×7 a2×4 a3×3", "a1×5 a2×4 a3×3", "a1×9 a2×4 a3×3"], 6717, 34, {"ranger": 2}, 1],
+      ["710-knight,ranger,mage-60", [0], [15], ["a1×8 a2×4 a3×3"], 6167, 15, {}, 0],
+      ["711-knight,ranger,mage-60", [0], [14], ["a1×8 a2×4 a3×2"], 6220, 17, {}, 1],
+      ["712-knight,ranger,mage-60", [0], [13], ["a1×5 a2×6 a3×2"], 6196, 14, {}, 1],
+      ["714-knight,ranger,mage-60", [0, 0], [12, 16], ["a1×4 a2×7 a3×1", "a1×6 a2×4 a3×6"], 6689, 28, {}, 0],
+      ["715-knight,ranger,mage-60", [1], [13], ["a1×6 a2×4 a3×3"], 6245, 20, {}, 1],
+      ["718-knight,ranger,mage-60", [0], [13], ["a1×6 a2×4 a3×3"], 6195, 19, {}, 1],
+      ["731-knight,ranger,mage-60", [0], [15], ["a1×8 a2×4 a3×3"], 6211, 22, {}, 1],
+      ["777-knight,ranger,mage-60", [0, 2], [10, 18], ["a1×4 a2×3 a3×3", "a1×11 a2×5 a3×2"], 6616, 24, {}, 0]
+    ],
+    "before": 17,
+    "after": 32,
+    "won": 18,
+    "records": 114247,
+    "attacks": 430,
+    "damage": 489,
+    "changed": 406
+  },
+  "related": {
+    "seed": 713,
+    "columns": [
+      "encounter-roster-plan",
+      "events",
+      "ticks",
+      "won",
+      "attacks",
+      "before",
+      "after",
+      "paired_trace_sha256"
+    ],
+    "campaign": [
+      ["bone_crush-duo-defense", 140, 534, true, 9, 6, 9, "ce795d026cb3f1ac152e507cdbe77208a6881a621de99014c55bf906addf90c6"],
+      ["bone_crush-knight-assault", 163, 672, true, 16, 11, 16, "f117013424c957c4b5794b4a14cb131462f9b4d282dca802ad683bd80ee4e9fd"],
+      ["bone_crush-pack-hunt", 129, 425, true, 7, 5, 7, "f25b1d38d76835c8e195b5dade5e1f055b856ea7417ca3194cf7fea2dffb003e"],
+      ["bone_crush-trio-assault", 131, 398, true, 7, 3, 7, "28048deaeabb968012cfaae1f5fc2961f35dbf1845c777ae2dd3432341b55e99"],
+      ["bone_ritual-duo-defense", 313, 2878, false, 8, 6, 8, "fa80a4a00f24882e0d19e0f7ccac833df8903613cfa4117852bf2d92b14cafab"],
+      ["bone_ritual-knight-assault", 212, 1280, true, 7, 5, 7, "140dd49c3b30534c5c5c0fc6c2c7047f46b0965283bb3dbb1d034aaedb653c32"],
+      ["bone_ritual-pack-hunt", 248, 813, false, 33, 21, 33, "8ac3ae4b2799af3dd5483e8bf58e1067b525c468da16c45b5fea24a06b74d22a"],
+      ["bone_ritual-trio-assault", 232, 1163, true, 4, 2, 4, "8a4ac61d4720094b47a9ec065468beeec038065c8b5400adc9cc1f29dcc03857"],
+      ["bone_swarm-duo-defense", 121, 424, true, 11, 10, 11, "4afc312685b3480b61d23759478ffc8819179c6009a0e3f1f99f3ff3ebea49c0"],
+      ["bone_swarm-knight-assault", 134, 548, true, 14, 12, 14, "2670e717e2da5ea6d410720820c55cd2efc372a0d77ee542af18b316ad25220d"],
+      ["bone_swarm-pack-hunt", 116, 346, true, 9, 5, 9, "6af7a9910357b14b57524fe274c707d6e3774966f577770608e35046b2e9e0ce"],
+      ["bone_swarm-trio-assault", 103, 318, true, 7, 3, 7, "9e354d7661a43ed36e9e0f7d20c00266760c9669e6005b72e7ec5ee2bb6de669"],
+      ["crypt_guard-duo-defense", 141, 1387, true, 3, 3, 3, "dabcfa96dca24ddbb656b232c05fce260526f2fa277860314d16e80473f6f233"],
+      ["crypt_guard-knight-assault", 113, 775, true, 4, 3, 4, "790104f7ed200fb0610c4f613894e3f5eb6fe85b063fda5f5d505025b6a482c7"],
+      ["crypt_guard-pack-hunt", 146, 707, true, 2, 1, 2, "f64c93f739585ba06c65632d03bcbdc3b3b1807db52ee6b1280e2584a2854bb3"],
+      ["crypt_guard-trio-assault", 130, 625, true, 2, 2, 2, "0abe94431830f472d5bd92b51e916c9a412795208a67f1da8af8f5f83a61e44b"],
+      ["last_bell-duo-defense", 178, 1109, true, 3, 3, 3, "57febad5cab1b1a7bc88f1575943b723606af0e7d2e5313088439e9185cae950"],
+      ["last_bell-knight-assault", 165, 1389, true, 3, 2, 3, "bd1f826b6a5b1b6cbd1583edfcbd88d487150b14ab6a8c5c989e2ddeec54d74d"],
+      ["last_bell-pack-hunt", 308, 1145, false, 35, 31, 35, "35ea32e9b73c9543864e346629308734a9ec951f78cd5bf407c87286f15bd36d"],
+      ["last_bell-trio-assault", 149, 651, true, 2, 0, 2, "0fb5ab3fea3b889e95d089eaeafb26e246d39acb7c6f54ae04c678d2bc867a47"],
+      ["ossuary_gate-duo-defense", 253, 1386, false, 1, 1, 1, "92e39350b3e46c412a8c3eb3df18a7b98028a77068bf9df614db45dbeb4d0261"],
+      ["ossuary_gate-knight-assault", 265, 1691, true, 9, 8, 9, "0802a8f2fd58655576c66331e3b4f8c6764c5ccf3a9b3b503391c399f47a3158"],
+      ["ossuary_gate-pack-hunt", 201, 878, false, 11, 10, 11, "e27a9349d33491a349352318cd32ff34adb5e604c75d3fe4394ae1f95075287f"],
+      ["ossuary_gate-trio-assault", 309, 1265, false, 9, 8, 9, "542917a70c434ac26998c1f6e88dcbfabb90e01a28b5de9afbd0e1037f562396"]
+    ]
+  },
+  "checks": {
+    "readability": 332,
+    "diversity": 148,
+    "scale": 71,
+    "input": 1457,
+    "roles": 24,
+    "poses": 600
+  },
+  "review": {
+    "source": "d1346c05787ef82ef417e36db398dfe4d2d8c63a",
+    "run": 49648709201,
+    "widths": [
+      360,
+      390,
+      430,
+      1200
+    ],
+    "positions_per_width": 320,
+    "lossless_tiles": 320,
+    "frames_mp4": 1328,
+    "delivery": {
+      "Misdeal_Thrall_35.mp4": "449a0957e16933178a67121fba66b0a7dd5725b2e43a4ca6f0e4e5e2b1a19c76",
+      "Misdeal_Thrall_35.html": "cda6a5917659c1be3083ae9bd9205df80244ce37526ac5e2e9f5ed0e4cc0c38e"
+    },
+    "browser_html_sha256": "a5572983991cffdcb4e2340603695b4df6ba7f09a8d12523ff97caf0bd19a235",
+    "same_tile_pixels": true
+  },
+  "archives": [
+    {
+      "name": "thrall35-before-1280x720-last_bell_solo",
+      "id": 16930532424,
+      "digest": "sha256:e0c2eef1c13c798ad582f0822a2f06696b52e767b009ca85c1025b7f20f6a0fc"
+    },
+    {
+      "name": "thrall35-before-1280x720-last_bell_jack",
+      "id": 16929843509,
+      "digest": "sha256:6df27c62bc3c0a5d572f3d682055de40397a9a398e1f0a2884826cbdd3047b92"
+    },
+    {
+      "name": "thrall35-before-960x540-last_bell_jack",
+      "id": 16929802186,
+      "digest": "sha256:67339e3ac1fc6af8a0e059c24b44709f641b4a71a6f2b774aa1c44306776a959"
+    },
+    {
+      "name": "thrall35-before-960x540-last_bell_solo",
+      "id": 16928978569,
+      "digest": "sha256:4b9364d912be0aef40558eb540c6d4c4acdc7e5ce98f9665021e350831e8c30a"
+    },
+    {
+      "name": "thrall35-after-960x540-last_bell_jack",
+      "id": 16931436893,
+      "digest": "sha256:c9703c0fefc559745459dc4d23605129b1eb3298e68574c1b5dc5d8d516e1c8a"
+    },
+    {
+      "name": "thrall35-after-960x540-last_bell_solo",
+      "id": 16931286364,
+      "digest": "sha256:8b7f9ff1ee2d33c7310c458937c22fc1339f19ad6ca033964ac0133eac79afb0"
+    },
+    {
+      "name": "thrall35-after-1280x720-last_bell_jack",
+      "id": 16930520998,
+      "digest": "sha256:f5f2e31ccb62e3f883b8bf0204c1fc809377afe04305d5620723cdd80960e97d"
+    },
+    {
+      "name": "thrall35-after-1280x720-last_bell_solo",
+      "id": 16929752927,
+      "digest": "sha256:f6e8239b89b3c7773432ab41641193d90200cbdcdf8b45a4e1d78e1814b0d5a3"
+    },
+    {
+      "name": "thrall35-viewer",
+      "id": 16931138943,
+      "digest": "sha256:0cc581aa8c31cb203de9556e05d7ef842310580ca1e5a4367674b41c00e06c86"
+    }
+  ],
+  "next_check": {
+    "role": "crypt_guard",
+    "columns": [
+      "encounter-roster-plan",
+      "actor",
+      "tick",
+      "lead",
+      "contact"
+    ],
+    "observed": [
+      ["crypt_guard-duo-defense", "crypt_guard_2", 542, 14, 3],
+      ["crypt_guard-duo-defense", "crypt_guard_2", 623, 13, 3],
+      ["crypt_guard-duo-defense", "crypt_guard_2", 704, 13, 3],
+      ["crypt_guard-duo-defense", "crypt_guard_2", 785, 13, 3],
+      ["crypt_guard-duo-defense", "crypt_guard_2", 866, 13, 3],
+      ["crypt_guard-duo-defense", "crypt_guard_2", 1232, 7, 3],
+      ["crypt_guard-duo-defense", "crypt_guard_2", 1313, 13, 3],
+      ["crypt_guard-knight-assault", "crypt_guard_1", 400, 12, 3],
+      ["crypt_guard-knight-assault", "crypt_guard_1", 484, 0, 3],
+      ["crypt_guard-knight-assault", "crypt_guard_1", 565, 13, 3],
+      ["crypt_guard-knight-assault", "crypt_guard_1", 649, 6, 3],
+      ["crypt_guard-knight-assault", "crypt_guard_1", 733, 0, 3],
+      ["crypt_guard-pack-hunt", "crypt_guard_4", 447, 1, 3],
+      ["crypt_guard-pack-hunt", "crypt_guard_4", 555, 2, 3],
+      ["crypt_guard-pack-hunt", "crypt_guard_4", 663, 0, 3],
+      ["crypt_guard-trio-assault", "crypt_guard_3", 442, 0, 3],
+      ["crypt_guard-trio-assault", "crypt_guard_3", 538, 1, 3],
+      ["ossuary_gate-duo-defense", "crypt_guard_2", 432, 14, 3],
+      ["ossuary_gate-duo-defense", "crypt_guard_2", 520, 0, 3],
+      ["ossuary_gate-duo-defense", "crypt_guard_2", 603, 9, 3],
+      ["ossuary_gate-duo-defense", "crypt_guard_2", 953, 3, 3],
+      ["ossuary_gate-duo-defense", "crypt_guard_2", 1036, 13, 3],
+      ["ossuary_gate-duo-defense", "crypt_guard_2", 1125, 0, 3],
+      ["ossuary_gate-duo-defense", "crypt_guard_2", 1211, 13, 3],
+      ["ossuary_gate-duo-defense", "crypt_guard_2", 1297, 13, 3],
+      ["ossuary_gate-duo-defense", "crypt_guard_2", 1386, 4, 3],
+      ["ossuary_gate-knight-assault", "crypt_guard_1", 290, 1, 3],
+      ["ossuary_gate-knight-assault", "crypt_guard_1", 385, 0, 3],
+      ["ossuary_gate-knight-assault", "crypt_guard_1", 474, 13, 3],
+      ["ossuary_gate-knight-assault", "crypt_guard_1", 568, 3, 3],
+      ["ossuary_gate-knight-assault", "crypt_guard_1", 663, 0, 3],
+      ["ossuary_gate-pack-hunt", "crypt_guard_4", 235, 11, 3],
+      ["ossuary_gate-pack-hunt", "crypt_guard_4", 324, 0, 3],
+      ["ossuary_gate-pack-hunt", "crypt_guard_4", 424, 13, 3],
+      ["ossuary_gate-pack-hunt", "crypt_guard_4", 510, 1, 3],
+      ["ossuary_gate-pack-hunt", "crypt_guard_4", 593, 13, 3],
+      ["ossuary_gate-pack-hunt", "crypt_guard_4", 686, 1, 3],
+      ["ossuary_gate-pack-hunt", "crypt_guard_4", 785, 5, 3],
+      ["ossuary_gate-pack-hunt", "crypt_guard_4", 878, 0, 3],
+      ["ossuary_gate-trio-assault", "crypt_guard_3", 322, 6, 3],
+      ["ossuary_gate-trio-assault", "crypt_guard_3", 423, 2, 3],
+      ["ossuary_gate-trio-assault", "crypt_guard_3", 526, 0, 3],
+      ["ossuary_gate-trio-assault", "crypt_guard_3", 625, 0, 3]
+    ]
+  }
+}

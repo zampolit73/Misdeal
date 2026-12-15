@@ -10,6 +10,29 @@ import sys
 import wave
 
 
+def verify_thrall_lunge(rows, solo):
+    """Both enemies can be raising a hand at once, only one is hitting."""
+    hits = [r for r in rows if r["type"] == "attack" and r["actor"]["role"] == "bone_thrall"]
+    timings = {280: (7, 7, 2), 327: (7, 4, 3), 331: (8, 4, 6), 381: (7, 4, 3)} if solo else {249: (6, 4, 3)}
+    assert [r["engine_frame"] for r in hits] == list(timings)
+    assert all(r["victim"]["role"] == ("knight" if solo else "mage") for r in hits)
+    actors = [r["actor"]["id"] for r in hits]
+    if solo:
+        assert actors[0] == actors[1] != actors[2] == actors[3]
+    poses = {(r["id"], r["engine_frame"]): r for r in rows if r["type"] == "pose" and r["role"] == "bone_thrall"}
+    contacts = {k for k, p in poses.items() if (p["displayed_anim"], p["displayed_cel"]) == ("attack", 4)}
+    starts = {(uid, f) for uid, f in contacts if (uid, f - 1) not in contacts}
+    assert starts == set(zip(actors, timings)), starts
+    for uid, (end, durations) in zip(actors, timings.items()):
+        expected = [cel for cel, count in enumerate(durations, 1) for _ in range(count)]
+        for frame, cel in enumerate(expected, end - len(expected)):
+            p = poses[uid, frame]
+            assert p["alive"] and p["visible"] and p["facing_left"], (end, frame)
+            assert (p["displayed_anim"], p["displayed_cel"]) == ("attack", cel), (end, frame)
+    if solo:
+        assert all(poses[actors[0], f]["anim"] == "hit" for f in range(274, 280))
+
+
 def verify_bell_lifts(rows):
     """Both casters can be winding up at once. Match the visible pose by actor."""
     hits = [r for r in rows if r["type"] == "attack" and r["actor"]["role"] == "grave_bellkeeper"]
@@ -110,7 +133,10 @@ if variant == "boss_sync" or (variant == "enemy_sync" and sys.argv[2] in ("bone_
 if variant == "enemy_sync":
     if sys.argv[2] == "last_bell_jack":
         verify_bell_lifts(rows)
+    if sys.argv[2] in ("last_bell_solo", "last_bell_jack"):
+        verify_thrall_lunge(rows, sys.argv[2] == "last_bell_solo")
     expected = {
+        "last_bell_solo": {"grave_bellkeeper":(6,3), "bone_thrall":(4,4)},
         "last_bell_jack": {"grave_bellkeeper":(5,3), "bone_thrall":(1,4)},
         "two_uniforms": {"royal_deserter_shield":(1,3)},
         "bone_warden": {"skeleton":(2,3), "bone_archer":(1,4)},
@@ -268,7 +294,9 @@ if variant == "enemy97_enemy103_live":
 # Existing four-route regression remains strict. Expanded scenarios may
 # naturally kill an actor before its first attack; retain that as a coverage
 # gap instead of forcing damage or pretending its animation was exercised.
-if not variant.startswith(("enemy96_", "enemy97_")):
+if sys.argv[2] == "last_bell_solo":
+    assert not summary[0]["jack_seen"] and start["fixture"]["roles"] == ["knight"]
+elif not variant.startswith(("enemy96_", "enemy97_")):
     for role, cel in (("mage",2),("ranger",4)):
         relevant = [r for r in contacts if r["role"] == role]
         assert relevant and any(r["cel"] == cel and r["anim"] == "attack" for r in relevant), relevant
