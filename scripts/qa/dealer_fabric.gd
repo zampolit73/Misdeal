@@ -144,10 +144,10 @@ void fragment(){
 	float twist=sin(UV.x*432.0+UV.y*68.0+2.7*sin(37.0*UV.y));
 	float fine=1.0-smoothstep(0.002,0.010,fwidth(UV.x));
 	float braid_light=1.0+0.23*twist*fine*gilt;
-	vec3 satin=weave*vec3(0.74,0.47,0.54)*(0.82+0.18*curve)*lift*braid_light;
-	satin=mix(satin,vec3(0.31,0.018,0.045)*tuft,lining);
+	vec3 satin=weave*vec3(0.48,0.53,0.58)*(0.82+0.18*curve)*lift*braid_light;
+	satin=mix(satin,vec3(0.165,0.027,0.043)*tuft*(0.62+0.48*wax+0.21*moon),lining);
 	vec3 ground=cloth*vec3(0.66,0.79,1.02)*(1.0-0.13*hood);
-	ALBEDO=(mix(ground,satin*vec3(1.06,0.82,0.82),border)+vec3(0.145,0.022,0.020)*bound)*hollow;
+	ALBEDO=(mix(ground,satin*vec3(1.06,0.82,0.82),border)+vec3(0.084,0.026,0.020)*bound)*hollow;
 	SPECULAR=0.11+0.14*pile+0.12*gilt;
 	METALLIC=0.15*gilt;
 	ROUGHNESS=0.94-0.13*nap-0.27*gilt;
@@ -172,13 +172,14 @@ void fragment(){
 	// highlights at a distance where several stitches share a pixel.
 	float shine=pow(max(0.0,dot(r,key_dir)),9.0-4.0*footprint);
 	float sky_shine=pow(max(0.0,dot(r,sky_dir)),8.0-3.0*footprint);
-	vec3 embroidery=amber*vec3(0.71,0.15,0.094)*(0.72+1.52*shine)
-		+blue*vec3(0.41,0.26,0.38)*(0.56+1.70*sky_shine);
+	vec3 embroidery=amber*vec3(0.46,0.17,0.108)*(0.72+1.52*shine)
+		+blue*vec3(0.29,0.22,0.32)*(0.56+1.70*sky_shine);
 	vec3 lighting=mix(velvet_light*folds,embroidery*(0.53+0.39*gilt)*lift*hollow,border);
-	lighting+=vec3(0.33,0.017,0.032)*hollow*(0.58+0.82*lamp+0.57*wax)
-		*(0.48*cord+0.39*bound+0.49*lining+0.18*band);
-	EMISSION=lighting+ALBEDO*(0.085+0.16*border+0.12*COLOR.a)+rim*(1.0-0.52*border)*hollow
-		+silk*vec3(0.49,0.23,0.109)*lift*braid_light+vec3(0.034,0.013,0.010)*lamp*tuft;
+	// Keep the unlit facing dark. Thread catches the candle at an angle.
+	lighting+=vec3(0.176,0.034,0.029)*hollow*(0.19+0.85*lamp+0.66*wax)
+		*(0.48*cord+0.39*bound+0.18*lining+0.086*band);
+	EMISSION=lighting+ALBEDO*(0.085+0.07*border+0.12*COLOR.a)+rim*(1.0-0.52*border)*hollow
+		+silk*vec3(0.39,0.223,0.114)*lift*braid_light+vec3(0.034,0.013,0.010)*lamp*tuft;
 	// A split diamond on the central dart echoes the garnet pins and
 	// D416's red brow embroidery. UV.x is zero on the modelled seam.
 	vec2 crest_uv=vec2(2.72*UV.x,4.5*(UV.y+0.705));
@@ -190,7 +191,7 @@ void fragment(){
 	float dart=1.0-smoothstep(0.003,0.013+0.4*pixel,abs(crest_uv.x));
 	dart*=smoothstep(0.91,1.18,abs(crest_uv.y));
 	float sewn=(crest_thread+0.32*dart)*hood*(1.0-border)*min(1.0,0.095/band_width);
-	EMISSION+=sewn*vec3(0.40,0.033,0.041)*(0.48+0.54*lamp+0.33*moon)*tuft;
+	EMISSION+=sewn*vec3(0.265,0.053,0.043)*(0.48+0.54*lamp+0.33*moon)*tuft;
 }
 """
 	var weave := Image.new()
