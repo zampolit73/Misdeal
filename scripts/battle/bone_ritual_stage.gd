@@ -217,7 +217,10 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 	# Two allies can cross between their desired poses while the feet ease
 	# into place. Keep a small clearance in the actual draw positions.
 	var front: Array[BattleUnit] = []
+	var pet: BattleUnit
 	for actor in living:
+		if actor.visual_role == "jack" and battle.encounter.encounter_id == "death_wager":
+			pet = actor
 		if routes.has(actor) or actor.visual_role == "crypt_guard":
 			goals[actor] = display_point(actor)
 			front.append(actor)
@@ -238,6 +241,10 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 				var diff: Vector2 = (goals[actor] - display_point(hero)) / shape
 				if diff.length_squared() < 1.0:
 					goals[actor] += (diff.normalized() - diff) * shape
+		if pet != null and actor.visual_role == "crypt_guard":
+			var anchor := display_point(pet)
+			var previous_foot: Vector2 = last_front.get(actor, display_point(actor))
+			goals[actor] = _guard_clearance(goals[actor], anchor, previous_foot)
 		if impact_enabled and contacts.has(actor) and contacts[actor].weight > 0.8:
 			var end := display_point(contacts[actor].target)
 			var gap: Vector2 = goals[actor] - end
@@ -251,6 +258,17 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 		if next != foot:
 			offsets[actor] += next - foot
 		last_front[actor] = next
+
+# The guard's shield hides a low companion before their feet meet. Use the
+# previous drawn side through a crossing, then let reach and easing limit the step.
+func _guard_clearance(goal: Vector2, anchor: Vector2, previous: Vector2) -> Vector2:
+	var gap := goal - anchor
+	var room := 61.0 * smoothstep(-30.0, 0.0, gap.y) * (1.0 - smoothstep(46.0, 108.0, gap.y))
+	if absf(gap.x) >= room:
+		return goal
+	var side := 1.0 if previous.x >= anchor.x else -1.0
+	goal.x = anchor.x + side * room
+	return goal
 
 func _space_pair(a: BattleUnit, b: BattleUnit, goals: Dictionary, shape := FOOTPRINT) -> void:
 	var diff: Vector2 = (goals[b]-goals[a])/shape

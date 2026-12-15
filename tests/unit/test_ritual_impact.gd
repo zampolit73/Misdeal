@@ -79,6 +79,20 @@ func test_fatal_hit_leaves_the_authored_fall_in_control() -> void:
 	assert_true(stage.responses.is_empty())
 
 
+func test_wager_guard_keeps_the_last_side_of_jack_during_a_close_pass() -> void:
+	var anchor := Vector2(551, 366)
+	for side in [-1.0, 1.0]:
+		var previous := anchor + Vector2(54.0 * side, 18.0)
+		var goal := anchor + Vector2(-2.0 * side, 23.0)
+		var clear := stage._guard_clearance(goal, anchor, previous)
+		assert_eq(clear.y, goal.y)
+		assert_almost_eq((clear.x - anchor.x) * side, 61.0, 0.01)
+		for distant in [Vector2(0, -35), Vector2(0, 110), Vector2(75, 18)]:
+			assert_eq(stage._guard_clearance(anchor + distant, anchor, previous), anchor + distant)
+		var edge := stage._guard_clearance(anchor + Vector2(0, 90), anchor, previous)
+		assert_between(absf(edge.x - anchor.x), 1.0, 25.0)
+
+
 func test_campaign_mounts_impacts_only_on_selected_encounters() -> void:
 	var save := preload("res://scripts/core/run_save_service.gd").instance()
 	var original_path: String = save.path
