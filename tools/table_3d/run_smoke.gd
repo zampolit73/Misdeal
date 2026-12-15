@@ -89,7 +89,7 @@ func _check() -> void:
 		dealer.aim(0.17*sin(i*0.06),0.03)
 		dealer.pose(i/24.0,0 if i<120 else 1,absf(sin(i*PI/60.0)))
 		dealer.rig.force_update_all_bone_transforms()
-	print("DEALER_PACK_PASS masks=",visibility_surfaces," os=",OS.get_name()," mount_us=",mount_us," poses_240_us=",Time.get_ticks_usec()-start)
+	print("DEALER_PACK_PASS os=",OS.get_name()," masks=",visibility_surfaces," mount_us=",mount_us," poses_240_us=",Time.get_ticks_usec()-start)
 	stage.queue_free()
 	await process_frame
 	quit()
