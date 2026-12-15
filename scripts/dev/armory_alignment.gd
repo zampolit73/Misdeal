@@ -91,7 +91,7 @@ func _reach(actor: BattleUnit, victim: BattleUnit, clip: String) -> Vector2:
 			var pet := _approach_point(companion)-_approach_point(flank)
 			if absf(pet.x-base.x)<36.0:
 				if pet.x < base.x:
-					base.x = maxf(base.x,pet.x+30.0)
+					base.x = maxf(base.x,pet.x+42.0)
 				else:
 					base.y = maxf(base.y,minf(0.0,pet.y+2.0))
 	return base
