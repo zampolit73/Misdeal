@@ -54,6 +54,9 @@ func mount(button: Button) -> void:
 	mesh = _tool.commit()
 	_tool.clear()
 
+func spill_strength() -> float:
+	return 0.52+_focus*0.32+_light.modulate.a*0.38
+
 func _exit_tree() -> void:
 	if not is_instance_valid(_button):
 		return
@@ -159,7 +162,11 @@ void fragment(){
 		col = mix(col,bright.rgb*progress.rgb,amount*bright.a);
 		col *= vec3(0.88,0.95,1.05)+focus*0.12;
 	}else if(UV2.x < 1.5){
-		float wear = 0.94+0.06*sin(632.0*UV.y+sin(220.0*UV.x));
+		// Darken the return toward the city. The outer tapers pick up
+		// the lip on the opposite side and a few facets on the arch.
+		float wear = 0.77+0.10*sin(442.0*UV.y+sin(174.0*UV.x))+0.17*col.r;
+		float glint = pow(max(0.0,cos(27.0*UV.y+3.1*UV.x)),10.0);
+		wear *= 0.80+0.29*UV.x+0.32*glint;
 		float warm = smoothstep(0.17,0.90,UV.y);
 		vec3 metal = mix(vec3(0.53,0.34,0.20),vec3(0.86,0.47,0.18),warm);
 		col = metal*UV2.y*wear*(1.0+focus*0.38)+vec3(0.022,0.017,0.023);

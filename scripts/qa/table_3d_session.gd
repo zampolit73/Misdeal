@@ -202,6 +202,10 @@ func _check_memory() -> bool:
 	await get_tree().process_frame
 	if not table.has_table_modal() or not is_instance_valid(memory.viewer):
 		return false
+	# The viewer fades in over 180 ms. Capture a fully readable page.
+	await get_tree().create_timer(0.25).timeout
+	if not is_instance_valid(memory.viewer) or memory.viewer.modulate.a < 0.99:
+		return false
 	await _frame("11_memory_open")
 	_tap(KEY_ESCAPE)
 	for i: int in range(3):

@@ -266,6 +266,7 @@ func _weathered_blocks() -> ShaderMaterial:
 	mat.shader.code = """
 shader_type spatial;
 render_mode cull_disabled;
+uniform float glass_spill;
 varying vec3 world;
 varying vec3 axis;
 float random_at(vec2 p){
@@ -327,6 +328,14 @@ void fragment(){
 	float washed=0.65+0.19*stain+0.29*chip;
 	EMISSION+=rail*washed*(vec3(0.064,0.090,0.136)+vec3(0.116,0.173,0.246)*reveal
 		+vec3(0.207,0.075,0.021)*max(0.0,axis.y));
+	// Broken pools of amber and wine on the east return behind the glass.
+	if (world.x > 7.2 && world.z < -3.0) {
+		vec2 light_uv=(world.zy-vec2(-5.58,3.78))*vec2(0.81,1.04);
+		float glow=exp(-dot(light_uv,light_uv));
+		float tint=smoothstep(-0.52,0.60,light_uv.y+0.31*stain);
+		vec3 dye=mix(vec3(0.28,0.083,0.018),vec3(0.142,0.034,0.102),tint);
+		EMISSION+=glass_spill*dye*glow*(patina+0.19*lip);
+	}
 	SPECULAR=0.12;
 	ROUGHNESS=0.91-0.15*chip;
 }
@@ -430,6 +439,7 @@ func _process(delta: float) -> void:
 	camera.look_at(Vector3(0,2.31-SEAT,-0.55))
 	if memory_glass != null:
 		memory_glass.follow(camera,delta)
+		(masonry as ShaderMaterial).set_shader_parameter("glass_spill",memory_glass.spill_strength())
 	reflection.position = Vector3(lean*1.57,2.05,0.52)
 	reflection.light_energy = absf(lean)*0.66
 	for i: int in range(dealer_keys.size()):
