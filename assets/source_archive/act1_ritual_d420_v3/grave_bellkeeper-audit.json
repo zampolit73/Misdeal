@@ -1,0 +1,283 @@
+{
+  "role": "grave_bellkeeper",
+  "original": "33b9ec785a78302731d79813bbb8730e97365599dcdaec480eebe53726f3f3cb",
+  "candidate": "a38b80a124de17c5510af4f1f820073f552d23d4e8f76a54a85d55a4b3b0c7af",
+  "decoded_rgba": "1d67e09daf8bcae46d35a5e1ad9ecb9574b3ab03d025c963d54e3e282efc3e9f",
+  "cells": {
+    "0.0": {
+      "bounds": [
+        17,
+        12,
+        79,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "90f14022a7cf005a283d08b92cc1ea0b259e955ff4955a14151d53e957a0d3f9"
+    },
+    "0.1": {
+      "bounds": [
+        17,
+        11,
+        79,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "cf3dd0d12420c86da39585a0cfa5b5a552473a23a7f7f05c5c47c366c69c8964"
+    },
+    "0.2": {
+      "bounds": [
+        16,
+        11,
+        79,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "e1e2f2017fd8d3bcb915c57e6cfb229772a951feebd1a2bfc92fdb7887682575"
+    },
+    "0.3": {
+      "bounds": [
+        19,
+        12,
+        77,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "2adb1a8872dcfde79429551ee44ae2e9a4d6b26cc123fc3d96d2b13740c8de4a"
+    },
+    "1.0": {
+      "bounds": [
+        15,
+        19,
+        80,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "2dc3b4166d5faa0b5f97045225aa515ca35ea56cdba583506c164f4b762350bb"
+    },
+    "1.1": {
+      "bounds": [
+        20,
+        20,
+        75,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "5710a45451148e42fd3dd83222c47fbc953a556a5a9df78d28926769782d9ce2"
+    },
+    "1.2": {
+      "bounds": [
+        20,
+        18,
+        75,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "5905c3fd5bb52684d3ff2cb444625c465666f99fa111ce3d7a43c02eb8240eab"
+    },
+    "1.3": {
+      "bounds": [
+        17,
+        19,
+        78,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "31cca47deb64559f930a415f6954e967e03e4f1260ae71fa76ece2c79d809987"
+    },
+    "1.4": {
+      "bounds": [
+        20,
+        20,
+        76,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "f88f96ba4fb9a731cf570fc9635a54b84f1fccb5a75dc98fc2eb14066523b688"
+    },
+    "1.5": {
+      "bounds": [
+        19,
+        18,
+        76,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "6a65a8f5be1dc78fa1b1ebecff1ec40eb8e2344b79b35527dcbf24a33b381908"
+    },
+    "2.0": {
+      "bounds": [
+        10,
+        34,
+        83,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "e53cc7e05b6617f4348a6e8cf45d40bd10c13189d7dd8c9d05182bd71c9cdfd7"
+    },
+    "2.1": {
+      "bounds": [
+        12,
+        24,
+        83,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "95f21637c40d8eb05b93c42ec24c72dc14cc6f5dcf45b82f40c56c02bb84739b"
+    },
+    "2.2": {
+      "bounds": [
+        10,
+        10,
+        85,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "12d1f1bd8104219bad7259e819931128139c82f7f81e5368b49e74c476f5581e"
+    },
+    "2.3": {
+      "bounds": [
+        5,
+        24,
+        93,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "c2109b7e861644122f08c43fb10a7fa3a9be631b84f183b56c46ab4fb9d821d0"
+    },
+    "2.4": {
+      "bounds": [
+        8,
+        25,
+        89,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "98b463c06ed2a60a55bf42d67e60b2ecb0307e97ce10c001bdf4d02a0317825e"
+    },
+    "2.5": {
+      "bounds": [
+        15,
+        25,
+        81,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "71be066b2beadb8588b52139786b715aa29f4a8967cd1e773da380a8a9eaeb7d"
+    },
+    "3.0": {
+      "bounds": [
+        11,
+        19,
+        85,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "6b45279988edc2a8298b164d5dc6ba568a8841b895ea478a6cb3c2f3fa5357af"
+    },
+    "3.1": {
+      "bounds": [
+        12,
+        22,
+        84,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "f6f2c6f9f75ed600c1b477499ec4b517b83920e285a70136c2115247b1e09d62"
+    },
+    "3.2": {
+      "bounds": [
+        9,
+        15,
+        87,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "eacb1dbfe6c214c8b3d09a47e6751bdf5c79668e015387eb3306e1d2c632123d"
+    },
+    "4.0": {
+      "bounds": [
+        15,
+        24,
+        81,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "04b3370c644dd08052c33eba43d5878730d742f99138fff6f5b3eefb6c13d84c"
+    },
+    "4.1": {
+      "bounds": [
+        10,
+        33,
+        86,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "ee1622d5007060004974c5faec4ab4304e8ae6fdbdbc9db42763513e0441c078"
+    },
+    "4.2": {
+      "bounds": [
+        9,
+        41,
+        86,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "d62c958856580b0b7bc6de3b8ad9966ba961e8d7d23f4fc7ec5d9608de54cd8f"
+    },
+    "4.3": {
+      "bounds": [
+        7,
+        43,
+        88,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "402a030d7a0bf8b7c55a5643c737acf1e14ef3ef63a190e3855e01a5214ab7d7"
+    },
+    "4.4": {
+      "bounds": [
+        6,
+        44,
+        90,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "07a6bf3846b6dda79ae54eae3d5a9295ab8979d5f61d71e24a3d26692ccebddb"
+    },
+    "4.5": {
+      "bounds": [
+        6,
+        54,
+        90,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "cb2a0aeef7668b30e502d99e29499e009f2b93f53d572b908caa92f23d8249fa"
+    }
+  }
+}

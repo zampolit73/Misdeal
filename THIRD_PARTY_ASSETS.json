@@ -3696,6 +3696,34 @@
       "files": {
         "assets/pixel/units/enemy_visual_polish/bone_marionette.webp.b64": "f58a6760a5b79ea6938bdcb249290d83953b8aca11e79adddb3fe9a64a8da98d"
       }
+    },
+    {
+      "id": "act1-ritual-d420-v3-masters",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "97e6f59d305edb1f543999ec3222da38398d5452 / five supplemental pose sheets",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Five original Ritual walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "assets/source_archive/act1_ritual_d420_v3/README.md",
+      "files": {
+        "assets/source_archive/act1_ritual_d420_v3/audit.py": "7b9ac855167c92a9902ea44f8e956aab286de289c0bb5755d93a8457715060c7",
+        "assets/source_archive/act1_ritual_d420_v3/bone_archer-audit.json": "0fb33c3526fc914ae5a2607e4774da7a3607a7f2a63f3631a8ef44e3a8e19191",
+        "assets/source_archive/act1_ritual_d420_v3/bone_shepherd-audit.json": "97caea740faffd61afcc378963b39d2acf3be372437238cc2a179d1897561722",
+        "assets/source_archive/act1_ritual_d420_v3/funeral_priest-audit.json": "b3a1e150e51c35185d7f55db4691d3f634118b93518944f226f63d9925c04490",
+        "assets/source_archive/act1_ritual_d420_v3/grave_bellkeeper-audit.json": "caeb174a07d52ea360219d10ff41d0370b7218380638da3881875e0796f2dd26",
+        "assets/source_archive/act1_ritual_d420_v3/masters/bone_archer.png": "d303a63dcdbe7832339eea0dc6a02762686c076189b183032ce557540b74c4db",
+        "assets/source_archive/act1_ritual_d420_v3/masters/bone_shepherd.png": "295450e234a32ce1bdff92c942dad015219bc9055c2dd6b837152a6f01d48957",
+        "assets/source_archive/act1_ritual_d420_v3/masters/funeral_priest.png": "5f4231bdff6597b116802fc38bf28f7f7019769943675ce7219b82b89c57afb4",
+        "assets/source_archive/act1_ritual_d420_v3/masters/grave_bellkeeper.png": "1f1fd42bac1984487e19e5ac5a565ddd54cef430141c6b600f986f0dcba5636c",
+        "assets/source_archive/act1_ritual_d420_v3/masters/pallbearer.png": "a8294e6ced40395f5954ac0b13beda3e0e492a75f10060f43c71dec45f7a83fe",
+        "assets/source_archive/act1_ritual_d420_v3/pack.sh": "26ff93b49a1483bce17c0566de63378ffc45ff710e4bd655e500bf453a77fcc2",
+        "assets/source_archive/act1_ritual_d420_v3/pallbearer-audit.json": "0c2fa89996cdc315f0858c95f86dd3a150731a0943371e9cbf42776cf819e2ec",
+        "assets/source_archive/act1_ritual_d420_v3/prompts.txt": "ac63cfa015407ed12dce79e01fb93d8d7ff7deeff5ec611b0665dd508a34259c"
+      }
     }
   ],
   "release": {

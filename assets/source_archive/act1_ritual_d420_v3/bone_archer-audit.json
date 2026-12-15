@@ -1,0 +1,283 @@
+{
+  "role": "bone_archer",
+  "original": "c16b92cdf2da64fa5768da23604cb17eee10cb1b27b5ca84ca3f425114642639",
+  "candidate": "902bc6ea28e266773413d7c6f03c715292710c9da1f55ce9615ae4b0d1c6c823",
+  "decoded_rgba": "5cab9614276e58e422a05ff3dfe8d95b6e66c311e9420b4e8a16415e04d0a760",
+  "cells": {
+    "0.0": {
+      "bounds": [
+        17,
+        7,
+        78,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "179cbd1f3befaa4c6f97da326888b9a85d6a6a6dc4a685ade9c6b81dced4bca5"
+    },
+    "0.1": {
+      "bounds": [
+        17,
+        8,
+        78,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "d58fca1c772dcaa4d00f57f99c9c6caa2af072aac45e5be6dffd1c7ed10a9f29"
+    },
+    "0.2": {
+      "bounds": [
+        18,
+        9,
+        77,
+        93
+      ],
+      "changed": false,
+      "components": 3,
+      "sha256": "1505ee1fca6ae290340e7b1ddfb1af76fe90a7d3ed874889a3d6fb8312742099"
+    },
+    "0.3": {
+      "bounds": [
+        18,
+        12,
+        78,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "bd2123b7b69fc87e8c41f3c10c5b6056f3eff382762b7c9eaf9faa659e6d6d17"
+    },
+    "1.0": {
+      "bounds": [
+        16,
+        17,
+        79,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "384aad950a3bd750de65cd5c8d9d743890def8885494b68c244d52d3246801ea"
+    },
+    "1.1": {
+      "bounds": [
+        20,
+        18,
+        76,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "9b2a5d84fd947e03134e3d2e30224b5a8bb0cf1830463b38bbe76ac56e852828"
+    },
+    "1.2": {
+      "bounds": [
+        22,
+        16,
+        74,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "0439706f9059ce5d05d6eacc3985d31a30d210dafac3d9e37c6aa3aec7c05bfc"
+    },
+    "1.3": {
+      "bounds": [
+        16,
+        17,
+        80,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "34a307d8fed15b27a2ed310706d0182660c675aec481d31a01225cd9c26e7cd0"
+    },
+    "1.4": {
+      "bounds": [
+        21,
+        18,
+        75,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "622b5c2f1a67254eb3a16a955b07f3918ef9f13d1ea3b6a24becc5b5cbff5db4"
+    },
+    "1.5": {
+      "bounds": [
+        20,
+        16,
+        75,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "a7125746acbe16ba94d5276304671ded126e79f28c4da4defee084f5ba3a4f43"
+    },
+    "2.0": {
+      "bounds": [
+        17,
+        22,
+        77,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "869d18016da3157ff961e807d9001d1394344bd78f80c9927a2eeee371dfda44"
+    },
+    "2.1": {
+      "bounds": [
+        16,
+        19,
+        78,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "077612e6eb9ace937b95c2efa5c2c08e7cf61bdbfc340aed6f2fe203a3d5a297"
+    },
+    "2.2": {
+      "bounds": [
+        16,
+        12,
+        80,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "8983a07238fc849ebde439a83508c3a5655639f87beb7c9ebe9fe06bf88c1c14"
+    },
+    "2.3": {
+      "bounds": [
+        16,
+        12,
+        81,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "9a453baf11b7465828e29c65037bcdcf0702b42f4c4f2a2b7918c4eafe97ec57"
+    },
+    "2.4": {
+      "bounds": [
+        17,
+        12,
+        81,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "44d04681d058131fc24e595bd4a32640671e656cc65b24ef7a898c878463c418"
+    },
+    "2.5": {
+      "bounds": [
+        18,
+        18,
+        77,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "2ecc6d8f86d43c90208ce200726a9b6ad6d587c5fc200a3d96e5ee5c4c243199"
+    },
+    "3.0": {
+      "bounds": [
+        15,
+        23,
+        81,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "d1c61fe6f0dc6e069ee3bd8eace60b61419eb90b8aef5610f3fd3b172bcb9bb6"
+    },
+    "3.1": {
+      "bounds": [
+        15,
+        33,
+        87,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "9ce99370ab20f09b6336c694406c1f2503e9794fdc510d2b876d3d0a96b20283"
+    },
+    "3.2": {
+      "bounds": [
+        17,
+        45,
+        93,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "53828a420d231dc9951f71b4e8a0734e17a82ef7287d489db2d5615caf51f294"
+    },
+    "4.0": {
+      "bounds": [
+        13,
+        26,
+        82,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "3ba07d9379ced29db3071d82b32deb447f512e45822c2c1e4fd97667155c420f"
+    },
+    "4.1": {
+      "bounds": [
+        16,
+        27,
+        80,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "26b882adbe01a1b0b2681234780fe64dcc6d03c7ff22b13e04ceb778a946bb92"
+    },
+    "4.2": {
+      "bounds": [
+        11,
+        35,
+        85,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "62e9cde46555d668977060dbe8c2105efa51fc4747aae4466c5040409809388c"
+    },
+    "4.3": {
+      "bounds": [
+        9,
+        47,
+        87,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "01e0e182e770af3c4db7141c4a4fc5a3d5e47cf419873ad918a6c3fb4a80d304"
+    },
+    "4.4": {
+      "bounds": [
+        7,
+        59,
+        89,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "4d43c6cf9acd3eeed289d98aba4f9ae4d3f572ee69c140be7808c11a79bf6f26"
+    },
+    "4.5": {
+      "bounds": [
+        4,
+        66,
+        91,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "16bbd64b6e15f332711f8ba4e6babf3dc6d60aae8e915c97233101e0750d914f"
+    }
+  }
+}

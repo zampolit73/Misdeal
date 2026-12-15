@@ -1,0 +1,283 @@
+{
+  "role": "bone_shepherd",
+  "original": "c285009d64a2d7b0b28bd49a2fd4c1abf1bf6b59f4a66f038b19dba2f4d64ea5",
+  "candidate": "e13e1f25c847f779876a0c542c6b53f4a51d6253ccb31ec90185b97a640e318b",
+  "decoded_rgba": "2c335e2b32b4a4f662dfeb0b2d7c2ee995f43a33da1e41a3c1011e43f9be67f7",
+  "cells": {
+    "0.0": {
+      "bounds": [
+        20,
+        17,
+        75,
+        93
+      ],
+      "changed": false,
+      "components": 2,
+      "sha256": "6532360d1f52bc2e80c6902f523b4ce8291a60b6585a171a955c76734734058c"
+    },
+    "0.1": {
+      "bounds": [
+        20,
+        17,
+        76,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "61eb32f1a9925e2e6ddf3cdc7101d7f1268214dc3ed8c2b4f73ad4e29f080c91"
+    },
+    "0.2": {
+      "bounds": [
+        20,
+        18,
+        76,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "baa254a56b1da8dad44e521dc4410007340dcbb505b714925dd5822fb4596d01"
+    },
+    "0.3": {
+      "bounds": [
+        19,
+        19,
+        75,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "7e80d5126a722599ba148f4cca26fd268b57c5b96413cdf9a3f16c28855d3911"
+    },
+    "1.0": {
+      "bounds": [
+        13,
+        17,
+        83,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "f64968ba8e7236350eca2399f70ebbcadb6b859620b415c8c50bf0b1bcb8de51"
+    },
+    "1.1": {
+      "bounds": [
+        16,
+        18,
+        80,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "8ca4caacbc575a9b2c0d94f9daa45921e9aebbbf33ed75fc83e4684b78282c55"
+    },
+    "1.2": {
+      "bounds": [
+        16,
+        16,
+        80,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "670d2cfdd08de5af262270dd7f50059678264a9a7a56dd160935d08414e62c99"
+    },
+    "1.3": {
+      "bounds": [
+        12,
+        17,
+        84,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "43683d9e9121a85695ff8124ab4c0be4cae596e12ec523fa221f28ebb8fd8f90"
+    },
+    "1.4": {
+      "bounds": [
+        16,
+        18,
+        80,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "8ec9d4da1ebb7d49ad9a66849449acf32b808c644fcd16f2144e9acf6e660be8"
+    },
+    "1.5": {
+      "bounds": [
+        16,
+        16,
+        80,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "a2792f53c86afd4b841c268a62358f9d55ea04e8fc0dc94c1c3b262f54cf336f"
+    },
+    "2.0": {
+      "bounds": [
+        11,
+        27,
+        83,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "a28424a21b785445c8eb44de7541329edf71e8d9303952897e86868b25e3c669"
+    },
+    "2.1": {
+      "bounds": [
+        13,
+        15,
+        81,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "800bb8498b7d02c50a0f8779fbb6aeba90ed2f55904bc30b0c32fb3d35612ae0"
+    },
+    "2.2": {
+      "bounds": [
+        13,
+        11,
+        83,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "669110e0a1b7ba31265323050f045dd80432d237cb45aec7602f8494977a9a94"
+    },
+    "2.3": {
+      "bounds": [
+        4,
+        31,
+        94,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "f486482e425e2acf00683f83ae1f4f9a9e7c195acd3409fe3ae3507ff117670b"
+    },
+    "2.4": {
+      "bounds": [
+        9,
+        29,
+        89,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "69a4f6de57315822780a250de8312c05cae3a95023396ddd0762fb5e166c3d8d"
+    },
+    "2.5": {
+      "bounds": [
+        14,
+        18,
+        82,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "48762117e139fed3794e1ea6cfe8129d2845d5249bb42fef21aa229b7454cb56"
+    },
+    "3.0": {
+      "bounds": [
+        15,
+        23,
+        80,
+        93
+      ],
+      "changed": false,
+      "components": 2,
+      "sha256": "3adc625ae20fcea092a544b7ff334ad0492793dd69883114f554510b98e7e83a"
+    },
+    "3.1": {
+      "bounds": [
+        17,
+        29,
+        79,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "ea7c9289e4c9fdf03c15a1d67189e4154db4df658501a2f0f16255b26e2c882d"
+    },
+    "3.2": {
+      "bounds": [
+        20,
+        22,
+        77,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "72090c724df2082351cdd6f922642c450e4f660ceb3e28697e111cd6120eca56"
+    },
+    "4.0": {
+      "bounds": [
+        14,
+        25,
+        81,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "66b066dea5e97b5939365b753e48b342128f420402e2cecb163701fea1890060"
+    },
+    "4.1": {
+      "bounds": [
+        10,
+        30,
+        86,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "38f713bb739cf97608ebaecc5dabbc7fe05efae787c23a74a48666aa219f2b95"
+    },
+    "4.2": {
+      "bounds": [
+        7,
+        45,
+        88,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "ba3b2364a76b83ad1777b9ec24ab84172fcfa9e2ad5348bcd5842858d26eaa10"
+    },
+    "4.3": {
+      "bounds": [
+        5,
+        55,
+        91,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "019cc427bb7d6d74eb4389ea31eb26777eb1d41c6aea607db6e1cf0737917b3c"
+    },
+    "4.4": {
+      "bounds": [
+        7,
+        56,
+        89,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "28174db7b1568d1b185e5bcb7e91bee6715faf1e8ab7b426e5bfbcb1cacc99cf"
+    },
+    "4.5": {
+      "bounds": [
+        5,
+        66,
+        91,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "e35d8cc6696fd8f024f6f10ce23c34e54605c92fd0dda5cdd1d7f956ad4291eb"
+    }
+  }
+}
