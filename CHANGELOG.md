@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.35b (2026-12-15)** Recut the QA wizard’s hood and shoulder cape. Replaced the closed gold border and chains with a wine lining, diamond embroidery and two pins. Dimmed the cuffs and restored the woven pattern in the shadowed velvet. Added checks for the folded lining, both lapels and the five embroidered panels to the dealer pack smoke test.
+
 **Table 3D V0.34 (2026-12-15)** Added an asymmetric expression when the dealer studies a card. Corrected the eyelid texture source, varied skin roughness and pigment on the face and hands, and made the velvet gather under the moving elbow. Added Windows pack checks for independent sleeves, mirrored reactions, synchronized facial layers and the return to neutral.
 
 **Table 3D V0.33 (2026-12-15)** Improved the optional 3D dealer’s eyes, beard, brows, hands, nail beds, jewelry, velvet trim and lighting. Fixed finger skin folding during taps. Added contact tests and a moving Godot close-up of the hand and face. The main campaign still opens on the 2D table.
