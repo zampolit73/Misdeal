@@ -198,14 +198,20 @@ def make_hand(side,s):
         normal=Vector((tilt,-.28,1.)).normalized()
         cross=Vector((1,0,-tilt)).normalized()
         along=cross.cross(normal)
-        if digit<0:along=(along-cross*.58*side).normalized()
-        center=xyz((x,.330,z))
+        if digit<0:
+            # Follow the dorsal axis of the oblique thumb instead of using
+            # the projection plane of the other four fingers.
+            normal=Vector((tilt,-.08,1.)).normalized()
+            tangent=Vector((-.465*side,-1.,-.12))
+            cross=normal.cross(tangent).normalized()
+            along=cross.cross(normal)
+        center=xyz((x,.392 if digit<0 else .330,z))
         plate=[]
-        for row,taper in enumerate((.57,.85,.97,1.,1.,.99,.97,.93,.79)):
+        for row,taper in enumerate((.48,.81,.94,.995,1.,.99,.961,.889,.68)):
             t=(row-4)/4
             for j in range(9):
                 f=(j-4)/4
-                origin=center+normal*.16+cross*(f*width*taper)+along*(t*length)
+                origin=center+normal*.16+cross*(f*width*taper)+along*((t-.10*f*f*(.65+.35*t))*length)
                 point,_,_,_=shell.ray_cast(origin,-normal,.32)
                 if point is None:
                     raise RuntimeError(('Nail outside pad',digit,row,j))
@@ -227,7 +233,7 @@ def make_hand(side,s):
             parts.append(o)
         else:
             mount(digit,nail)
-    nail_plate(side*1.402,1.865,.019,.027,-.47*side,-1)
+    nail_plate(side*1.401,1.859,.022,.031,-.285*side,-1)
     for i,length in enumerate(lengths):
         nail_plate(side*([1.549,1.664,1.781,1.899][i]+anatomy["curl"](i,.902,side)),1.738+length*.902,
                    .018 if i<3 else .014,.027 if i<3 else .021,0,i)

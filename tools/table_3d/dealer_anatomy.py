@@ -145,6 +145,12 @@ def palm(side,xyz):
             x+=pad*((x-axis)*.23-.008+.007*smooth(.348,.390,h))
             h+=pad*smooth(.316,.368,h)*(.007-.006*exp(-((z-1.813)/.015)**2))
             z+=pad*(.010-.016*smooth(.030,.061,abs(x-axis)))
+            # The distal pad is oval when viewed over the wrist. Move
+            # fullness toward the inner pad without moving it through the desk.
+            cap=smooth(1.82,1.906,z)
+            x+=cap*(.007+(x-1.397)*.19)
+            z+=cap*(.004-.011*smooth(.015,.049,abs(x-1.404)))
+            h+=cap*.004*smooth(.316,.355,h)
         h+=.003*side*cos(x*26)*smooth(.40,.46,h)*smooth(1.44,1.69,z)
         pts[k]=xyz((x*side,h,z))
     # Relax small changes in the tangent field over the knuckles and webbing.

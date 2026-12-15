@@ -130,9 +130,14 @@ void fragment() {
 	vein+=0.71*exp(-pow(abs(UV.x-fork)/spread,2.0)-pow(abs(y-0.408)/0.08,4.0))*0.011/spread;
 	base*=vec3(1.0-0.26*vein,1.0-0.045*vein,1.0+0.038*vein);
 	float age=smoothstep(0.71,0.95,skin_grain(grain_uv*vec2(88.0,124.0)));
-	float creases=0.24*bend+0.13*worn*detail+0.17*age;
+	float thumb=1.0-smoothstep(0.14,0.177,UV.x);
+	float axis_thumb=y-0.50-0.48*(UV.x-0.097)+0.004*sin(UV.x*86.0);
+	float thumb_joint=thumb*exp(-pow(abs(axis_thumb)*21.0,2.0));
+	float thumb_fold=thumb_joint*(1.0-smoothstep(0.001,0.004+fwidth(y),min(abs(axis_thumb),abs(axis_thumb-0.013))));
+	float creases=0.24*bend+0.13*worn*detail+0.17*age+0.57*thumb_fold;
+	base*=1.0+0.08*thumb_joint-0.11*thumb_fold;
 	base*=vec3(1.0)-vec3(0.19,0.39,0.42)*creases;
-	float relief=0.39*vein+0.26*pores-0.51*bend-0.21*worn+0.31*tendon;
+	float relief=0.39*vein+0.26*pores-0.51*bend-0.21*worn+0.31*tendon-0.62*thumb_fold;
 	NORMAL=normalize(NORMAL+vec3(-dFdx(relief),dFdy(relief),0.0)*detail*0.85);
 	// The inter-finger and ring shadows travel with the hand. Sample
 	// world light with the current skinned normal during a dismissal.
@@ -166,10 +171,10 @@ void fragment(){
 	float moon=1.0-smoothstep(0.12,0.19,y+x*x*0.19);
 	float tip=smoothstep(0.79,0.93,y-x*x*0.045);
 	float ridge=sin(38.0*x+1.3*sin(7.7*x)+y*0.86)*(1.0-smoothstep(0.04,0.12,fwidth(x)));
-	vec3 plate=mix(vec3(0.235,0.106,0.071),vec3(0.511,0.324,0.248),bed);
-	ALBEDO=plate+vec3(0.105,0.127,0.115)*(moon*0.64+tip*0.81)+ridge*0.018;
+	vec3 plate=mix(vec3(0.235,0.106,0.071),vec3(0.535,0.365,0.296),bed);
+	ALBEDO=plate+vec3(0.105,0.127,0.115)*(moon*0.64+tip*0.84)+ridge*0.008;
 	SPECULAR=0.16+0.07*bed;
-	ROUGHNESS=0.59-0.11*bed+ridge*0.03;
+	ROUGHNESS=0.55-0.11*bed+ridge*0.018;
 }
 """
 	var ruby := ShaderMaterial.new()
@@ -184,8 +189,8 @@ void fragment(){
 	float cold=pow(max(0.0,dot(r,normalize(vec3(0.89,0.31,0.23)))),13.0);
 	float rim=1.0-clamp(abs(dot(VIEW,NORMAL)),0.0,1.0);
 	float heart=pow(max(0.0,dot(n,normalize(vec3(0.49,-0.38,0.78)))),4.0);
-	ALBEDO=vec3(0.237,0.013,0.029)*(0.65+0.65*heart);
-	EMISSION=vec3(0.40,0.018,0.029)*heart+vec3(0.16,0.018,0.022)*rim
+	ALBEDO=vec3(0.285,0.016,0.033)*(0.65+0.65*heart);
+	EMISSION=vec3(0.067,0.001,0.008)+vec3(0.40,0.018,0.029)*heart+vec3(0.16,0.018,0.022)*rim
 		+vec3(0.97,0.74,0.49)*fire+vec3(0.28,0.33,0.42)*cold;
 	SPECULAR=0.31;
 	ROUGHNESS=0.24;
