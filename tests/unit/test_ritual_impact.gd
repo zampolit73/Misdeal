@@ -139,3 +139,49 @@ func test_ritual_ranged_poses_preserve_contact_and_recover_without_redrawing() -
 		scene.free()
 	RunState.reset_run()
 	save.path = original_path
+
+
+func test_knight_closing_pose_only_on_ready_forward_steps_and_releases_on_time() -> void:
+	var save := preload("res://scripts/core/run_save_service.gd").instance()
+	var original_path: String = save.path
+	save.path = ""
+	RunState.reset_run()
+	RunState.choose_protagonist("knight")
+	RunState.active_card_id = "bone_ritual"
+	RunState.select_encounter(RunState.get_card("bone_ritual").target_path)
+	var scene: Control = preload("res://scenes/battle/battle.tscn").instantiate()
+	add_child(scene)
+	var hero: BattleUnit = scene.units.front()
+	var victim: BattleUnit = scene.units.back()
+	assert_true(hero.ritual_knight_poses)
+	hero.start_combat()
+	hero.target = victim
+	var reach := hero.attack_range + victim.body_radius
+	var start := hero.position
+	var idle := hero.sprite_frames.get_frame_texture("idle", 0)
+	for side in [Vector2.RIGHT, Vector2.LEFT]:
+		hero._set_facing_left(side.x < 0)
+		hero.art_sprite.texture = idle
+		victim.position = start + side * (reach + 18.0)
+		hero.attack_cooldown = 0.3
+		hero._ritual_closing_pose(side)
+		assert_eq(hero.art_sprite.texture, idle)
+		hero.attack_cooldown = 0.01
+		hero._ritual_closing_pose(-side)
+		assert_eq(hero.art_sprite.texture, idle)
+		hero._ritual_closing_pose(side)
+		assert_eq(hero.art_sprite.texture, hero.sprite_frames.get_frame_texture("attack", 1))
+		victim.position = start + side * (reach + 8.0)
+		hero._ritual_closing_pose(side)
+		assert_eq(hero.art_sprite.texture, hero.sprite_frames.get_frame_texture("attack", 2))
+		assert_eq(hero.position, start)
+		assert_eq(hero.attack_cooldown, 0.01)
+	hero._play_frame_one_shot("attack")
+	for i in 3:
+		hero._update_frame_animation([0.06, 0.09, 0.11][i])
+		assert_eq(hero.art_sprite.texture, hero.sprite_frames.get_frame_texture("attack", 3+i))
+	hero._update_frame_animation(0.06)
+	assert_eq(hero.art_sprite.texture, idle)
+	scene.free()
+	RunState.reset_run()
+	save.path = original_path

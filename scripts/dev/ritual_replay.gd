@@ -1,6 +1,6 @@
 extends SceneTree
 ## Replay F6 routes or load a prepared battle without the hub session. Never touch a player profile.
-const ROUTES := {"cast":"combat24:bone_ritual", "campaign":"card:bone_ritual", "main":"card:bone_ritual", "live":"combat22:bone_ritual", "impact":"combat23:bone_ritual"}
+const ROUTES := {"swing":"combat25:bone_ritual", "cast":"combat24:bone_ritual", "campaign":"card:bone_ritual", "main":"card:bone_ritual", "live":"combat22:bone_ritual", "impact":"combat23:bone_ritual"}
 const HUB := "res://scenes/dev/qa_hub.tscn"
 const BATTLE := "res://scenes/battle/battle.tscn"
 const PLANS := preload("res://scripts/battle/planning/battle_plan_presets.gd")
@@ -85,7 +85,7 @@ func _run() -> void:
 	if b == null: return
 	stage = b.units_layer.get_node_or_null("RitualStage")
 	projected = stage != null
-	if (args[0]!="main") != projected or (projected and stage.impact_enabled != (args[0] in ["campaign","impact","cast"])) or b.encounter.encounter_id!="bone_ritual" or b.units.size()!=5+roster.size()+pet:
+	if (args[0]!="main") != projected or (projected and stage.impact_enabled != (args[0] in ["campaign","impact","cast","swing"])) or b.encounter.encounter_id!="bone_ritual" or b.units.size()!=5+roster.size()+pet:
 		_fail("scene or roster mismatch")
 		return
 	var plan: Node = b.combat_plan_controller

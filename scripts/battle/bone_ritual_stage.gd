@@ -26,7 +26,7 @@ var impact_enabled := false
 var responses := {}
 var impact_shifts := {}
 
-func mount(host: Control, with_impacts := false, ranged_poses := false) -> void:
+func mount(host: Control, with_impacts := false, ranged_poses := false, knight_poses := false) -> void:
 	impact_enabled = with_impacts
 	battle = host
 	name = "RitualStage"
@@ -36,6 +36,8 @@ func mount(host: Control, with_impacts := false, ranged_poses := false) -> void:
 			routes[actor] = ROUTES[routes.size() % ROUTES.size()]
 		elif actor.visual_role == "mage":
 			caster = actor
+		if knight_poses and actor.team == 0 and actor.visual_role == "knight":
+			actor.ritual_knight_poses = actor.ANIMATION_LIBRARY.is_live_c3_hero_frames(actor.visual_role, actor.sprite_frames)
 		if ranged_poses and actor.team == 0 and actor.visual_role in ["mage", "ranger"]:
 			actor.ritual_ranged_poses = actor.ANIMATION_LIBRARY.is_live_c3_hero_frames(actor.visual_role, actor.sprite_frames)
 		actor.diagnostic_attack.connect(_strike)
@@ -57,6 +59,8 @@ func _delta_at(actor: BattleUnit) -> Vector2:
 
 func _strike(actor: BattleUnit, target: BattleUnit) -> void:
 	attacks[actor] = {"at":battle.combat_elapsed,"target":target}
+	if actor.ritual_knight_poses:
+		pulses.append({"kind":"swing","at":battle.combat_elapsed,"actor":actor,"victim":target})
 
 func _contact(actor: BattleUnit, target: BattleUnit, amount: float) -> void:
 	if amount <= 0.0 or not attacks.has(actor):
@@ -376,6 +380,9 @@ func _draw() -> void:
 		var age: float = last_time-pulse.at
 		var foot := display_point(target)+FLOOR
 		match pulse.kind:
+			"swing":
+				if age >= 0.0 and age < 0.09 and source.alive and source.frame_state == "attack":
+					_knight_sweep(source, age / 0.09)
 			"heal":
 				_healing(display_point(source),foot,age/0.44)
 			"spell":
@@ -387,6 +394,23 @@ func _draw() -> void:
 					var arc := axis.rotated(-0.55)
 					var fade := 1.0-age/0.11
 					draw_line((tip-arc*22).round(),tip.round(),Color("e3af6f",fade),2.0)
+
+# Short steel afterimage over the outer edge of D412 cel 3. Never draw a
+# line to the victim or move the painted feet to simulate extra reach.
+func _knight_sweep(actor: BattleUnit, t: float) -> void:
+	var side := -1.0 if actor.art_sprite.flip_h else 1.0
+	var pivot := Vector2(9.0, -6.0)
+	var previous := Vector2.ZERO
+	for i in 9:
+		var u := float(i) / 8.0
+		var angle := lerpf(lerpf(-1.3, -0.22, t), 0.30, u)
+		var point := pivot + Vector2.from_angle(angle) * (34.0 + 1.5 * sin(PI*u))
+		point.x *= side
+		var tip := to_local(actor.art_sprite.to_global(point)) + _delta_at(actor)
+		if i > 0:
+			draw_line(previous.round(), tip.round(), Color(FX.STEEL, u * (1.0-t) * 0.78), 1.0 if i < 5 else 2.0)
+		previous = tip
+
 
 func _shard(center: Vector2, axis: Vector2, radius: float, tint: Color) -> void:
 	var tip := axis*radius

@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Combat 2.5 / 2026-12-15** [Knight 2.5](qa/BONE_RITUAL_KNIGHT_25.md) is restricted to Bone Ritual. Compare the first approach and second recovery with combat24, using solo Knight and assault. Earlier controls remain available. No wider rollout selected.
+
 **Combat 2.4 / 2026-12-15** Review [Mage and Ranger](qa/BONE_RITUAL_RANGED_24.md) under F6 combat24 against combat23. Watch the first cast and second shot. This rollout covers Bone Ritual only. No other arena or hero has been selected.
 
 **Combat 2.3 / 2026-12-15** Bone Ritual campaign rollout complete. The earlier F5 approval hold below is superseded. For a natural-route visual check, enter Bone Ritual from the table and continue to the reward or defeat screen. No other encounter has been selected for rollout.

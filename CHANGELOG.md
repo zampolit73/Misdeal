@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Combat 2.5 / 2026-12-15** Bone Ritual Knight now prepares while closing the last short gap, holds extension and recovers in the existing C3 poses. A brief local glint follows the attack. Added combat25 to the QA Hub.
+
 **Combat 2.4 / 2026-12-15** Bone Ritual uses the existing C3 Mage follow-through and Ranger draw and recovery frames. Added a matching F6 combat24 entry and kept combat23 for direct comparison.
 
 **Combat 2.3 / 2026-12-15** Enabled Combat 2.3 movement, impact reactions and contact effects in the Bone Ritual campaign battle. Preserved the previous F6 comparison routes.
