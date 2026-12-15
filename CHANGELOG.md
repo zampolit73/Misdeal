@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II enemy sprites · 2026-12-15** — Adopted [Firepot V3.3 and Gart V2.1](docs/qa/ENEMY_SPRITE_PAIR.md). The thrower alternates his steps and reaches down for the next pot. Gart has a clearer mantle and two revised walking poses. Attack timing, stats and encounter logic are unchanged.
+
 **Travel 2.11 · 2026-12-15** — Bridge rescue text counts actual heroes. Leave and loot share the rescue approach to keep the second hero off captions. Careful crossing with Jack uses a lower one-line caption and a fade tied to his clearance. No changes to rewards, saves, card eligibility, battle code or duration.
 
 **Travel 2.10 · 2026-12-15** — Shortened Ranger contact pose in bridge recruitment. With Jack present, companions leave him a near-side lane and his gait follows his own distance. Other five decoded walk cels unchanged. No outcome, camera or duration edits.
@@ -9,8 +11,6 @@
 **Travel 2.8 · 2026-12-15** — Bridge recruit uses six recovery poses, a closer camera and a separate departure lane. Ranger rises in place and leads the party out. Existing 3.22 s handoff, 6.6 s duration and resolved outcomes retained.
 
 **Travel 2.7 · 2026-12-15** — Bridge careful, rush_success and rush_failure use three perspective lanes. Jack follows the near side relative to the Ranger’s rank. Existing encounter staging, leader slip anchor, timing, outcome and other films retained.
-
-**Act II enemy review · 2026-12-15** — Recovered the original Firepot V3 sheet and tested the existing V3.3 gait and recovery alongside Gart V2.1 with two revised walking poses. [Record](docs/qa/ENEMY_ART_MOTION_NEXT.md) and [playable comparison](https://github.com/zampolit73/Misdeal/commit/0547f5bb21cfe6864e21523733038bd17b5daa4f). Both atlases remain outside production pending visual approval.
 
 **Travel 2.6 · 2026-12-15** — Added wind through the ravine and pines on the Act I bridge, with foreground protection and replayable motion.
 

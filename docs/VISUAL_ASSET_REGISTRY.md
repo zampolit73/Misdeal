@@ -1,3 +1,7 @@
+## Southern Road · approved enemy sprites · 2026-12-15
+
+[Firepot V3.3 and Gart V2.1](qa/ENEMY_SPRITE_PAIR.md) replace the previous combat sheets in `assets/pixel/units/act2_golden_harvest/`. Production SHA-256 entries are `act2-road-firepot-v33` and `act2-gart-v21` in `THIRD_PARTY_ASSETS.json`. The original source rows remain archived.
+
 ## Travel 2.10 · 2026-12-15
 [Bridge stride, fourth cel](qa/travel_road_v5/bridge_stride.md) corrected from 7af73d4. Existing registration travel-bridge-ranger-stride-v5 updated.
 

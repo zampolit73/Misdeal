@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Act II enemy sprites · 2026-12-15** — [Firepot and Gart](qa/ENEMY_SPRITE_PAIR.md) adopted. Next compare the silhouette of `road_cleaver` with Gart at game scale. Continue the [existing roster plan](qa/sprite_review/README.md) if a visible difference is needed.
+
 **Travel 2.11 · 2026-12-15** — Bridge rescue text counts actual heroes. Leave and loot share the rescue approach to keep the second hero off captions. Careful crossing with Jack uses a lower one-line caption and a fade tied to his clearance. No changes to rewards, saves, card eligibility, battle code or duration. [Five native cases](qa/travel_road_v5/bridge_campaign.md) passed including three starts through the combat plan. Next isolate ObjectDB shutdown warnings (10 table / 32 combat). Q08 paused.
 
 **Travel 2.10 · 2026-12-15** — Shortened Ranger contact pose in bridge recruitment. With Jack present, companions leave him a near-side lane and his gait follows his own distance. Other five decoded walk cels unchanged. No outcome, camera or duration edits. [Native review](qa/travel_road_v5/bridge_stride.md#verification). Next review campaign HUD and caption clearance during the actual battle transition with Jack. Q08 paused.
@@ -11,8 +13,6 @@
 [Recovery record](qa/travel_road_v5/bridge_ranger.md).  Next check the live campaign HUD and transition to battle with Jack. Keep Q08 paused and capture-only branches out of main.
 
 **Travel 2.7 · 2026-12-15** — Bridge careful, rush_success and rush_failure use three perspective lanes. Jack follows the near side relative to the Ranger’s rank. Existing encounter staging, leader slip anchor, timing, outcome and other films retained. Next review the campaign transition into battle with the live HUD, including Jack and lower caption clearance. Q08 stays paused.
-
-**Enemy art · 2026-12-15** — [Firepot V3.3 and Gart V2.1](qa/ENEMY_ART_MOTION_NEXT.md) are ready for visual review. Preserve the existing runtime until approved. Next compare the short, forward-leaning `road_cleaver` with Gart at normal scale before committing to another redraw. Keep the [39-role plan](qa/sprite_review/README.md).
 
 **Travel 2.6** — Bridge ravine and tree motion delivered. Next review the travel-to-battle transition, party overlap with Jack and the frame budget on target hardware. Keep QC-17 arena wheel and Q08 packaging paused.
 

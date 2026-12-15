@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Act II enemy sprites · 2026-12-15** — Owner approved both [Southern Road candidates](qa/ENEMY_SPRITE_PAIR.md) after the native side-by-side review. Use Firepot V3.3 and Gart V2.1 for their respective roles. Preserve D238, the existing scale, combat timing and balance. This decision covers only these two characters.
+
 **Travel 2.3–2.5 · 2026-12-15** — [Production changes](https://github.com/zampolit73/Misdeal/commit/148eeaf390a75ea862c03c972c356d68229e41c0) on 3663587. Keep the authored painted Travel backgrounds. Local mesh UVs sample original wood, chain anchors stay fixed, and visual displacement is applied after route evaluation. All motion derives from film time for repeatable seeks. No QA capture code in the live route.
 
 
