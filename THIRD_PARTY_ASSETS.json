@@ -3616,6 +3616,86 @@
       "files": {
         "assets/pixel/units/enemy_visual_polish/road_sentinel.webp.b64": "21069364f4b9e4b213a3f8da312a3b3731979194a7d5052abae8ddfc76ebfbb0"
       }
+    },
+    {
+      "id": "act1-ash-scrivener-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "8689c08de6c01fca329c6c17fc654426b57a8079",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Five original Court and Puppets walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "docs/qa/COURT_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/ash_scrivener.webp.b64": "4aadae33e07aeb8739c0249d22f33571c368c243efd7b9efed9f05f2f114c4e1"
+      }
+    },
+    {
+      "id": "act1-bone-bailiff-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "8689c08de6c01fca329c6c17fc654426b57a8079",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Five original Court and Puppets walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "docs/qa/COURT_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/bone_bailiff.webp.b64": "4c128e4b589df39c7a5c292ab9e93d02e0504b74769a16af0e79552217084d78"
+      }
+    },
+    {
+      "id": "act1-mute-magistrate-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "8689c08de6c01fca329c6c17fc654426b57a8079",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Five original Court and Puppets walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "docs/qa/COURT_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/mute_magistrate.webp.b64": "c347433e2817c6c59337fd317bc9da12104cef6c20736ff512abcc304abf8784"
+      }
+    },
+    {
+      "id": "act1-threadbare-puppeteer-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "8689c08de6c01fca329c6c17fc654426b57a8079",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Five original Court and Puppets walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "docs/qa/COURT_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/threadbare_puppeteer.webp.b64": "46e397a935c67d035b647528824a7ef5ce001a1334770fc83c990950705b1c85"
+      }
+    },
+    {
+      "id": "act1-bone-marionette-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "8689c08de6c01fca329c6c17fc654426b57a8079",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Five original Court and Puppets walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "docs/qa/COURT_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/bone_marionette.webp.b64": "f58a6760a5b79ea6938bdcb249290d83953b8aca11e79adddb3fe9a64a8da98d"
+      }
     }
   ],
   "release": {
