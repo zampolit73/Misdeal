@@ -305,9 +305,9 @@ func _road_height(foot: Vector2, role: String) -> float:
 # The vanishing point leaves little room for three depth-scaled silhouettes.
 # Anchor each lane to the painted deck. Keep the leader's slip and exit marks.
 const BRIDGE_LANES := [
-	[[424,623],[558,603],[716,592],[823,585],[921,480],[1005,375],[1070,279]],
-	[[235,647],[380,610],[535,571],[631,548],[772,470],[904,377],[1002,312]],
-	[[48,677],[198,640],[332,606],[425,578],[617,502],[784,412],[921,354]]
+	[[552,578],[636,573],[727,576],[823,585],[921,480],[1005,375],[1070,279]],
+	[[357,615],[440,589],[537,560],[631,548],[772,470],[904,377],[1002,312]],
+	[[171,674],[244,639],[330,605],[425,578],[617,502],[784,412],[921,354]]
 ]
 
 func _on_crossing() -> bool:
@@ -318,10 +318,11 @@ func _bridge_dog_foot(ranger_foot: Vector2) -> Vector2:
 	# diagonally across the right edge as the bridge recedes.
 	var rank := order.find("ranger")
 	var scale_at_depth := _ppm(ranger_foot.y)/_ppm(585.0)
-	var forward := -96.0 if rank==0 else 98.0
-	var near_offset := 58.0 if rank==0 else 84.0
+	var forward := -105.0 if rank==0 else (42.0 if rank==1 else 95.0)
+	var near_offset := 72.0 if rank==0 else (101.0 if rank==1 else 86.0)
 	var lane := ranger_foot + Vector2(forward,near_offset)*scale_at_depth
-	lane.y = minf(lane.y,688.0)
+	if lane.y>646.0:
+		lane.y = 646.0 + 42.0*(1.0-exp(-(lane.y-646.0)/42.0))
 	lane.x = minf(lane.x,1114.0-0.51*maxf(0.0,lane.y-275.0))
 	return lane
 

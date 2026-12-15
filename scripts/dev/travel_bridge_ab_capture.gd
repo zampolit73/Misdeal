@@ -43,6 +43,23 @@ func run() -> void:
 				if still: image.save_jpg(dest+".jpg",0.99)
 				elif variant<2: image.save_jpg(dest+".jpg",0.95)
 		stage.free()
+	root.content_scale_size = Vector2i(1280,720)
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	root.size = Vector2i(960,540)
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var compact := B.new()
+	root.add_child(compact)
+	if not compact.configure_scene("rattling_bridge",["knight","ranger","mage"],"careful",true): quit(1); return
+	compact.set_process(false)
+	for i in [0,28,56,84,112,140,158]:
+		compact.seek(i/24.0)
+		await process_frame
+		await RenderingServer.frame_post_draw
+		var sample := root.get_texture().get_image()
+		if sample.get_size()!=Vector2i(960,540): quit(1); return
+		sample.save_png(path.path_join("compact%03d.png"%i))
+	compact.free()
 	log_file.close()
 	print("TRAVEL_BRIDGE_AB_CAPTURE_PASS")
 	quit()
