@@ -1,8 +1,12 @@
 # Enemy Art & Motion — next focused pass
 
+## 2026-12-15 · Crossing and Laboratory V3 comparison
+
+[Review](CROSSING_LAB_D420_30_REVIEW.md) · [Eight A/B pairs](sprite_review/crossing_lab_d420_30_comparison.json) · [playable branch](https://github.com/zampolit73/Misdeal/tree/aeb73bff83e0d8f7f719f7fcdbcc6112717525d6). Review the two-handed pole movement, separated hands, flask release and Homunculus reach at zero-based cells 3, 3, 4, 3. The viewer replays solo contacts at 498, 390, 529 and 430. The full-party runs include the surge pushing one unit and ten laboratory pulses. Retain the four originals in main pending selection. The Bone Warden is next.
+
 ## 2026-12-15 · Ritual V3 adopted
 
-[Review](RITUAL_D420_30_REVIEW.md) · [Eight A/B pairs](sprite_review/ritual_d420_30_comparison.json) · [playable branch](https://github.com/zampolit73/Misdeal/tree/97dc32420b5902df4d57483dc43b8b39a502412f). Review the Archer’s release, Shepherd’s lantern, Priest’s censer, Bellkeeper’s swing and Pallbearer’s charge at zero-based cells 4, 3, 3, 3, 3. The Priest’s preparation was interrupted by a hit and the Pallbearer attacked after revival. All five reviewed V3 sheets and their provenance are now in main. The crossing and laboratory follow.
+[Review](RITUAL_D420_30_REVIEW.md) · [Eight A/B pairs](sprite_review/ritual_d420_30_comparison.json) · [playable branch](https://github.com/zampolit73/Misdeal/tree/97dc32420b5902df4d57483dc43b8b39a502412f). Review the Archer’s release, Shepherd’s lantern, Priest’s censer, Bellkeeper’s swing and Pallbearer’s charge at zero-based cells 4, 3, 3, 3, 3. The Priest’s preparation was interrupted by a hit and the Pallbearer attacked after revival. All five reviewed V3 sheets and their provenance are now in main. See the next group above.
 
 ## 2026-12-15 · Court and Puppets V3 adopted
 
