@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act I combat QA · 2026-12-15** Recorded [Act I combat timing, order comparisons and visibility trials](docs/qa/ACT1_COMBAT_PACE_25.md). Gameplay is unchanged.
+
 **Travel 2.14 / 2026-12-15** The Ranger now tries to follow when left behind and braces against the bridge when his bag is taken. [Bridge comparison](docs/qa/travel_road_v5/bridge_stranded.md)
 
 **Bone Marionette 3.2 · 2026-12-15** — In the [Threadbare Theatre](docs/qa/MARIONETTE_RHYTHM_32.md), the puppet now ducks and reaches before its lunge even when hit on approach. Full extension still coincides with damage. Arms retract when the next hit leaves time.

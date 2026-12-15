@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Act I combat QA · 2026-12-15** [Act I combat review](qa/ACT1_COMBAT_PACE_25.md) covers pace, orders and visibility. Review the Bone Swarm and Ossuary Gate probes in motion with smaller parties before any rollout. Keep the campaign scope at Bone Ritual.
+
 **Travel 2.14 / 2026-12-15** Bridge non-rescue reactions verified. Replay abandon and loot_recruitment in the road preview or use the linked campaign capture. Keep the approved rescue and the existing route. [Bridge comparison](qa/travel_road_v5/bridge_stranded.md)
 
 **Bone Marionette 3.2 · 2026-12-15** — [Reproduction and limits](qa/MARIONETTE_RHYTHM_32.md) · [Paired traces](qa/sprite_review/marionette_rhythm_32.json). Keep the V3 sheets. Review both lunges at normal speed in the Theatre, especially the second puppet under the Knight’s hit. The heroes still overlap its hands. Next reproduce the [Funeral Priest interruption](qa/RITUAL_D420_30_REVIEW.md) at frames 441–442 and check the censer at 443 before deciding on a separate change.
