@@ -1,6 +1,6 @@
 # Misdeal — active roadmap
 
-**Act II enemy sprites · 2026-12-15** — [Firepot and Gart](qa/ENEMY_SPRITE_PAIR.md) adopted. [Cleaver V2](qa/CLEAVER_20_REVIEW.md) approved and adopted after the no-HUD comparison and three matched battle pairs. [Shield V2](qa/SHIELD_20_REVIEW.md) approved and adopted. [Scout and crossbowman V2](qa/RANGED_20_REVIEW.md) approved and adopted after comparison with the Ranger. Next in the [roster plan](qa/sprite_review/README.md) are road_banner and road_spearman.
+**Act II enemy sprites · 2026-12-15** — [Firepot and Gart](qa/ENEMY_SPRITE_PAIR.md) adopted. [Cleaver V2](qa/CLEAVER_20_REVIEW.md) approved and adopted after the no-HUD comparison and three matched battle pairs. [Shield V2](qa/SHIELD_20_REVIEW.md) approved and adopted. [Scout and crossbowman V2](qa/RANGED_20_REVIEW.md) approved and adopted after comparison with the Ranger. [Banner and spearman V2](qa/BANNER_SPEAR_20_REVIEW.md) compared and awaiting selection. Next in the [roster plan](qa/sprite_review/README.md) are road_field_medic, road_trapper and road_cutthroat.
 
 **Travel 2.11 · 2026-12-15** — Bridge rescue text counts actual heroes. Leave and loot share the rescue approach to keep the second hero off captions. Careful crossing with Jack uses a lower one-line caption and a fade tied to his clearance. No changes to rewards, saves, card eligibility, battle code or duration. [Five native cases](qa/travel_road_v5/bridge_campaign.md) passed including three starts through the combat plan. Next isolate ObjectDB shutdown warnings (10 table / 32 combat). Q08 paused.
 

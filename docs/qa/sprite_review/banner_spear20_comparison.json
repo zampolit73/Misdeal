@@ -1,0 +1,618 @@
+{
+  "base": "6ca06479b00b1274fe2adfde9dc6fc03b01812a2",
+  "source": "f183da0ae0f55e87b8ba96e4783d1774ae01f5ab",
+  "capture_run": 49479069449,
+  "engine": "Godot 4.7.2",
+  "fps": 60,
+  "seed": 713,
+  "scope": "Five isolated battle pairs in Linux GL Compatibility. Enemy contact uses cel 3. Attack frame numbers are engine process frames. No campaign or performance claim.",
+  "captures": {
+    "banner_solo-1280x720": {
+      "live": {
+        "scale": [
+          1.25,
+          1.25
+        ],
+        "ranger_shots": [],
+        "art": "live",
+        "size": "1280x720",
+        "route": "banner_solo",
+        "role": "road_banner",
+        "revision": "65e2750c8d2771c17781010655bab517f9aa24e3",
+        "atlas_b64_sha256": "1da9005172e911139ab160338792b60d1fcb34f9f79c5b21ed01435e650cf5c5",
+        "zip_sha256": "5b28fcba693bcaf68098cdda9125adc9eff68f03dfd00c40d154c1415e1ca604",
+        "events_sha256": "a8dc039a7b17112861e733cbdfa36a4c4865e4cb532d5b4754e0db5f760e1856",
+        "mixer_sha256": "d89f826e91aeb495955e95b5f071c5f0c090602a715992e786a4386abe533925",
+        "rows": 5688,
+        "stills": 30,
+        "manifest_files": 37,
+        "attack_frames": [
+          500
+        ],
+        "result": {
+          "engine_frame": 994,
+          "result_label": "ПОБЕДА",
+          "route": "banner_solo",
+          "sample": 989,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 24,
+        "unseen": [
+          "attack0"
+        ],
+        "frames": 1116,
+        "artifact_id": 16850830895,
+        "artifact_name": "standard-live-1280x720-banner_solo",
+        "banner_peak": 2,
+        "gameplay_sha256": "f18ed0dc7b6c7bdeeafcb8b073cb67882ff683bd3edd77c7a94660cfb0b43f8d"
+      },
+      "v2": {
+        "scale": [
+          1.25,
+          1.25
+        ],
+        "ranger_shots": [],
+        "art": "v2",
+        "size": "1280x720",
+        "route": "banner_solo",
+        "role": "road_banner",
+        "revision": "65e2750c8d2771c17781010655bab517f9aa24e3",
+        "atlas_b64_sha256": "e7c1553905abad7462fddff883ea4ecbd3c810ed53be03b5919cfc21c85e066e",
+        "zip_sha256": "9fabdc360ee3225a0608f3f81c8b4765e49810b3fb1a6f225b0df19240c7f507",
+        "events_sha256": "a8dc039a7b17112861e733cbdfa36a4c4865e4cb532d5b4754e0db5f760e1856",
+        "mixer_sha256": "d89f826e91aeb495955e95b5f071c5f0c090602a715992e786a4386abe533925",
+        "rows": 5688,
+        "stills": 30,
+        "manifest_files": 37,
+        "attack_frames": [
+          500
+        ],
+        "result": {
+          "engine_frame": 994,
+          "result_label": "ПОБЕДА",
+          "route": "banner_solo",
+          "sample": 989,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 24,
+        "unseen": [
+          "attack0"
+        ],
+        "frames": 1116,
+        "artifact_id": 16849069982,
+        "artifact_name": "standard-v2-1280x720-banner_solo",
+        "banner_peak": 2,
+        "gameplay_sha256": "f18ed0dc7b6c7bdeeafcb8b073cb67882ff683bd3edd77c7a94660cfb0b43f8d"
+      }
+    },
+    "broken_signpost-1280x720": {
+      "live": {
+        "scale": [
+          1.45000004768372,
+          1.45000004768372
+        ],
+        "ranger_shots": [
+          323
+        ],
+        "art": "live",
+        "size": "1280x720",
+        "route": "broken_signpost",
+        "role": "road_spearman",
+        "revision": "65e2750c8d2771c17781010655bab517f9aa24e3",
+        "atlas_b64_sha256": "2348027cd77aa1e692873301b4529f5d74cded0179f3a363cd04912a069d22a5",
+        "zip_sha256": "aa2c82a22691346b523cb59e35754060394333fbe7156d34ad06621f58128234",
+        "events_sha256": "b6a1f1f395ef9b49a98703095e5d04cf614598dd377f497679b02ec2f5400577",
+        "mixer_sha256": "334b6d1351833202c2c2e18ae4ae968d7805a7067a090f7ae9aa277a3009bdae",
+        "rows": 2379,
+        "stills": 20,
+        "manifest_files": 27,
+        "attack_frames": [
+          331
+        ],
+        "result": {
+          "engine_frame": 350,
+          "result_label": "ПОБЕДА",
+          "route": "broken_signpost",
+          "sample": 345,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.475006103515625,
+        "distinct_cels": 22,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "attack2"
+        ],
+        "frames": 472,
+        "artifact_id": 16851765294,
+        "artifact_name": "standard-live-1280x720-broken_signpost"
+      },
+      "v2": {
+        "scale": [
+          1.45000004768372,
+          1.45000004768372
+        ],
+        "ranger_shots": [
+          323
+        ],
+        "art": "v2",
+        "size": "1280x720",
+        "route": "broken_signpost",
+        "role": "road_spearman",
+        "revision": "65e2750c8d2771c17781010655bab517f9aa24e3",
+        "atlas_b64_sha256": "97dc5d55d1b9c2693015f159062b8bc0e41155c47dd3a790bbe6422d77c2d92c",
+        "zip_sha256": "f1bb6cbffa48bdf126ed3e9ad7a501aae9ffa9abb8fc0650c172a5cbff518057",
+        "events_sha256": "b6a1f1f395ef9b49a98703095e5d04cf614598dd377f497679b02ec2f5400577",
+        "mixer_sha256": "334b6d1351833202c2c2e18ae4ae968d7805a7067a090f7ae9aa277a3009bdae",
+        "rows": 2379,
+        "stills": 20,
+        "manifest_files": 27,
+        "attack_frames": [
+          331
+        ],
+        "result": {
+          "engine_frame": 350,
+          "result_label": "ПОБЕДА",
+          "route": "broken_signpost",
+          "sample": 345,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.475006103515625,
+        "distinct_cels": 22,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "attack2"
+        ],
+        "frames": 472,
+        "artifact_id": 16851496101,
+        "artifact_name": "standard-v2-1280x720-broken_signpost"
+      }
+    },
+    "guard_change-1280x720": {
+      "live": {
+        "scale": [
+          1.25,
+          1.25
+        ],
+        "ranger_shots": [
+          241,
+          275,
+          307,
+          336,
+          455,
+          484,
+          676,
+          792,
+          824,
+          856,
+          885,
+          914,
+          946
+        ],
+        "art": "live",
+        "size": "1280x720",
+        "route": "guard_change",
+        "role": "road_banner",
+        "revision": "65e2750c8d2771c17781010655bab517f9aa24e3",
+        "atlas_b64_sha256": "1da9005172e911139ab160338792b60d1fcb34f9f79c5b21ed01435e650cf5c5",
+        "zip_sha256": "b13480c11299e1480c2f30793dbc0ab256369f324d2be1b59bed54c0cbb48ee3",
+        "events_sha256": "aaa6cc15afbd33674608d5aa9b570ef397d7731113c366808b3a999402eb81da",
+        "mixer_sha256": "a23fc55f7c66525385d618dd47c8a5f24d7025dc92f9317a0948cb376d44cbf3",
+        "rows": 6568,
+        "stills": 30,
+        "manifest_files": 37,
+        "attack_frames": [
+          502,
+          593,
+          833,
+          930
+        ],
+        "result": {
+          "engine_frame": 946,
+          "result_label": "ПОБЕДА",
+          "route": "guard_change",
+          "sample": 941,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 24,
+        "unseen": [
+          "attack0"
+        ],
+        "frames": 1068,
+        "artifact_id": 16850621904,
+        "artifact_name": "standard-live-1280x720-guard_change"
+      },
+      "v2": {
+        "scale": [
+          1.25,
+          1.25
+        ],
+        "ranger_shots": [
+          241,
+          275,
+          307,
+          336,
+          455,
+          484,
+          676,
+          792,
+          824,
+          856,
+          885,
+          914,
+          946
+        ],
+        "art": "v2",
+        "size": "1280x720",
+        "route": "guard_change",
+        "role": "road_banner",
+        "revision": "65e2750c8d2771c17781010655bab517f9aa24e3",
+        "atlas_b64_sha256": "e7c1553905abad7462fddff883ea4ecbd3c810ed53be03b5919cfc21c85e066e",
+        "zip_sha256": "eafaa3834b796509c8f94d70ba2d6f2357a4c203a6c575a39172e7be421cd98d",
+        "events_sha256": "aaa6cc15afbd33674608d5aa9b570ef397d7731113c366808b3a999402eb81da",
+        "mixer_sha256": "a23fc55f7c66525385d618dd47c8a5f24d7025dc92f9317a0948cb376d44cbf3",
+        "rows": 6568,
+        "stills": 30,
+        "manifest_files": 37,
+        "attack_frames": [
+          502,
+          593,
+          833,
+          930
+        ],
+        "result": {
+          "engine_frame": 946,
+          "result_label": "ПОБЕДА",
+          "route": "guard_change",
+          "sample": 941,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 24,
+        "unseen": [
+          "attack0"
+        ],
+        "frames": 1068,
+        "artifact_id": 16850976024,
+        "artifact_name": "standard-v2-1280x720-guard_change"
+      }
+    },
+    "banner_solo-960x540": {
+      "live": {
+        "scale": [
+          1.25,
+          1.25
+        ],
+        "ranger_shots": [],
+        "art": "live",
+        "size": "960x540",
+        "route": "banner_solo",
+        "role": "road_banner",
+        "revision": "65e2750c8d2771c17781010655bab517f9aa24e3",
+        "atlas_b64_sha256": "1da9005172e911139ab160338792b60d1fcb34f9f79c5b21ed01435e650cf5c5",
+        "zip_sha256": "04770d878fefcf33565b80b1a62064c1a4d0ef82c05b0304d9a14dfa2dd7f1ba",
+        "events_sha256": "bd75a6e19590198e22563d45099ba2659e6cf4aab4e897cb6ec0920cfbb12643",
+        "mixer_sha256": "d89f826e91aeb495955e95b5f071c5f0c090602a715992e786a4386abe533925",
+        "rows": 5688,
+        "stills": 30,
+        "manifest_files": 38,
+        "attack_frames": [
+          500
+        ],
+        "result": {
+          "engine_frame": 994,
+          "result_label": "ПОБЕДА",
+          "route": "banner_solo",
+          "sample": 989,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 24,
+        "unseen": [
+          "attack0"
+        ],
+        "frames": 1116,
+        "artifact_id": 16851671749,
+        "artifact_name": "standard-live-960x540-banner_solo",
+        "banner_peak": 2,
+        "gameplay_sha256": "f18ed0dc7b6c7bdeeafcb8b073cb67882ff683bd3edd77c7a94660cfb0b43f8d"
+      },
+      "v2": {
+        "scale": [
+          1.25,
+          1.25
+        ],
+        "ranger_shots": [],
+        "art": "v2",
+        "size": "960x540",
+        "route": "banner_solo",
+        "role": "road_banner",
+        "revision": "65e2750c8d2771c17781010655bab517f9aa24e3",
+        "atlas_b64_sha256": "e7c1553905abad7462fddff883ea4ecbd3c810ed53be03b5919cfc21c85e066e",
+        "zip_sha256": "75d2c7152dd5204c6cd9ff897d77f27102950658038deff4035f51346b8b927c",
+        "events_sha256": "bd75a6e19590198e22563d45099ba2659e6cf4aab4e897cb6ec0920cfbb12643",
+        "mixer_sha256": "d89f826e91aeb495955e95b5f071c5f0c090602a715992e786a4386abe533925",
+        "rows": 5688,
+        "stills": 30,
+        "manifest_files": 38,
+        "attack_frames": [
+          500
+        ],
+        "result": {
+          "engine_frame": 994,
+          "result_label": "ПОБЕДА",
+          "route": "banner_solo",
+          "sample": 989,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 24,
+        "unseen": [
+          "attack0"
+        ],
+        "frames": 1116,
+        "artifact_id": 16851387053,
+        "artifact_name": "standard-v2-960x540-banner_solo",
+        "banner_peak": 2,
+        "gameplay_sha256": "f18ed0dc7b6c7bdeeafcb8b073cb67882ff683bd3edd77c7a94660cfb0b43f8d"
+      }
+    },
+    "broken_signpost-960x540": {
+      "live": {
+        "scale": [
+          1.45000004768372,
+          1.45000004768372
+        ],
+        "ranger_shots": [
+          323
+        ],
+        "art": "live",
+        "size": "960x540",
+        "route": "broken_signpost",
+        "role": "road_spearman",
+        "revision": "65e2750c8d2771c17781010655bab517f9aa24e3",
+        "atlas_b64_sha256": "2348027cd77aa1e692873301b4529f5d74cded0179f3a363cd04912a069d22a5",
+        "zip_sha256": "ceef733535aafd29f2f3311f839e5de3b430c10704d44e6ffab856bb95fe81c9",
+        "events_sha256": "87b9c8a6120501edfa22b526f984bc1c3177027bf3fafb385586351e4839fdbc",
+        "mixer_sha256": "334b6d1351833202c2c2e18ae4ae968d7805a7067a090f7ae9aa277a3009bdae",
+        "rows": 2379,
+        "stills": 20,
+        "manifest_files": 28,
+        "attack_frames": [
+          331
+        ],
+        "result": {
+          "engine_frame": 350,
+          "result_label": "ПОБЕДА",
+          "route": "broken_signpost",
+          "sample": 345,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.475006103515625,
+        "distinct_cels": 22,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "attack2"
+        ],
+        "frames": 472,
+        "artifact_id": 16850431631,
+        "artifact_name": "standard-live-960x540-broken_signpost"
+      },
+      "v2": {
+        "scale": [
+          1.45000004768372,
+          1.45000004768372
+        ],
+        "ranger_shots": [
+          323
+        ],
+        "art": "v2",
+        "size": "960x540",
+        "route": "broken_signpost",
+        "role": "road_spearman",
+        "revision": "65e2750c8d2771c17781010655bab517f9aa24e3",
+        "atlas_b64_sha256": "97dc5d55d1b9c2693015f159062b8bc0e41155c47dd3a790bbe6422d77c2d92c",
+        "zip_sha256": "3329fec9be3bcfe18cf0e9ca08ea0f7d6c77e16be2f369979f274c61b0f10d63",
+        "events_sha256": "87b9c8a6120501edfa22b526f984bc1c3177027bf3fafb385586351e4839fdbc",
+        "mixer_sha256": "334b6d1351833202c2c2e18ae4ae968d7805a7067a090f7ae9aa277a3009bdae",
+        "rows": 2379,
+        "stills": 20,
+        "manifest_files": 28,
+        "attack_frames": [
+          331
+        ],
+        "result": {
+          "engine_frame": 350,
+          "result_label": "ПОБЕДА",
+          "route": "broken_signpost",
+          "sample": 345,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.475006103515625,
+        "distinct_cels": 22,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "attack2"
+        ],
+        "frames": 472,
+        "artifact_id": 16850946665,
+        "artifact_name": "standard-v2-960x540-broken_signpost"
+      }
+    }
+  },
+  "headless_pose_probe": {
+    "method": "Separate instrumented copy of act2_enemy_diversity_smoke.gd with no edits to fixtures. Samples the attack texture each process frame. The two extracts were byte-identical. Changes are [local tick, cel], -1 for a different animation. Attacks use process frames across the suite.",
+    "excerpt_sha256": "049d3b3cfb94b33c33f387169064f5eb6a314ed8b56964d35d70b326171ecab3",
+    "fixtures": [
+      {
+        "attacks": [
+          292
+        ],
+        "changes": [
+          [
+            0,
+            -1
+          ],
+          [
+            288,
+            3
+          ],
+          [
+            293,
+            4
+          ],
+          [
+            297,
+            5
+          ],
+          [
+            302,
+            -1
+          ]
+        ],
+        "duration": 327,
+        "formation": 0,
+        "party": 3,
+        "route": "act2_broken_signpost",
+        "won": true
+      },
+      {
+        "attacks": [
+          924
+        ],
+        "changes": [
+          [
+            0,
+            -1
+          ],
+          [
+            202,
+            3
+          ],
+          [
+            207,
+            4
+          ],
+          [
+            211,
+            5
+          ],
+          [
+            216,
+            -1
+          ]
+        ],
+        "duration": 730,
+        "formation": 0,
+        "party": 3,
+        "route": "act2_water_gate",
+        "won": true
+      },
+      {
+        "attacks": [],
+        "changes": [
+          [
+            0,
+            -1
+          ]
+        ],
+        "duration": 673,
+        "formation": 0,
+        "party": 3,
+        "route": "act2_guard_change",
+        "won": true
+      },
+      {
+        "attacks": [],
+        "changes": [
+          [
+            0,
+            -1
+          ]
+        ],
+        "duration": 854,
+        "formation": 1,
+        "party": 3,
+        "route": "act2_guard_change",
+        "won": true
+      },
+      {
+        "attacks": [
+          4614,
+          4744
+        ],
+        "changes": [
+          [
+            0,
+            -1
+          ],
+          [
+            262,
+            2
+          ],
+          [
+            268,
+            3
+          ],
+          [
+            273,
+            4
+          ],
+          [
+            277,
+            5
+          ],
+          [
+            282,
+            -1
+          ],
+          [
+            382,
+            1
+          ],
+          [
+            387,
+            -1
+          ],
+          [
+            398,
+            3
+          ],
+          [
+            403,
+            4
+          ],
+          [
+            407,
+            5
+          ],
+          [
+            412,
+            -1
+          ]
+        ],
+        "duration": 437,
+        "formation": 0,
+        "party": 1,
+        "route": "act2_broken_signpost",
+        "won": true
+      }
+    ]
+  }
+}

@@ -1,5 +1,9 @@
 # Enemy Art & Motion — next focused pass
 
+## 2026-12-15 · Banner and spearman pending visual review
+
+[Playable comparison, scene notes and sources](BANNER_SPEAR_20_REVIEW.md) · [Five paired logs and audio digests](sprite_review/banner_spear20_comparison.json). Ranged pair approved and in main. The banner remains visible at contact. During crowded encounters the cloth can overlap another torso. The spearman entered the contact pose straight from recoil in both versions of Broken Signpost. Preserve existing combat timing.
+
 ## 2026-12-15 · Southern Road pair approved and adopted
 
 [Playable branch `qa/enemy-sprites-20261215`](https://github.com/zampolit73/Misdeal/commit/0547f5bb21cfe6864e21523733038bd17b5daa4f) · [F6 instructions, SHA-256 and sources](https://github.com/zampolit73/Misdeal/blob/0547f5bb21cfe6864e21523733038bd17b5daa4f/docs/qa/ENEMY_SPRITE_PAIR.md) · [13 capture records](sprite_review/act2_pair_20261215.json). Original A/B base d8c5d192. The owner approved both candidates. [Production integration and current checks](ENEMY_SPRITE_PAIR.md) supersede the earlier review status and shader inventory results.
