@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**QA branch · 2026-12-16** [Market and Theatre V4](qa/arena_scale_pass/v4/README.md) ready for scale review. Production base 66f38630 includes the approved Armory and Laboratory. Check run 49652174559 on e3e5fd3c for native evidence. Both new plates remain isolated.
+
 **Arena scale · 2026-12-16** [Armory V3 and Laboratory V2](qa/arena_scale_pass/production.md) approved and adopted. Keep F6 Armory B as control. Continue the matched scale review in qa/arena-scale-market-theatre-v4 for Closing Market and Threadbare Theatre. Await review of those two.
 
 **Lantern visibility · 2026-12-16** [Black Lantern Road](qa/LANTERN_VISIBILITY.md) presentation verified in 36 matched campaign fixtures. For a focused follow-up inspect Hunt with Ranger leading all three heroes and Jack. Keep the original F6 card as the control. [Per-pair results](qa/lantern_visibility.csv)
