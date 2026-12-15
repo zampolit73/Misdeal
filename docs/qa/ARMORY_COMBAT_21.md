@@ -35,6 +35,14 @@ Fixture names encode roster, plan and formation (0 center, 1 lower). CSV hashes 
 
 The owner clip `Misdeal_Armory_21.mp4` shows the center trio and solo focus runs. Normal speed uses a separate local master-bus capture of the new presentation with matching simulation and event logs and zero discarded audio frames. Enlarged half-speed replays are silent. The HP counter uses actual damage events. The clip is a review edit. Use the CI traces for tick comparisons.
 
+## Verification on main
+
+[Integration 64e6961c](https://github.com/zampolit73/Misdeal/commit/64e6961cd649566f9cfc721411bc129c11541d5f) preserved all 13 runtime blobs from the candidate. Both workflows below passed on that exact revision. The four artifact revision files matched the integration SHA.
+
+- [Registered campaign](https://github.com/zampolit73/Misdeal/actions/runs/49506022066) ran ten launches per mode. Headless passed 257 checks. Native passed 283 including 26 screenshots. Both modes covered the click, touch and Space skips, immediate reward save, loss, Last Deal and paid retry.
+- [Ordinary route](https://github.com/zampolit73/Misdeal/actions/runs/49506023281) passed 16 headless and 20 native checks including four screenshots. Seed 3 offered Ash Rest and Cursed Armory on deal III. After the reward, the table was at IV with one Armory resolution. The separate 288-run cohort passed 12,398 checks.
+- The comparison video is 28.3 s at 30 fps. The companion file `Misdeal_Armory_21_Frames.html` contains synchronized 60 fps pairs for trio focus, solo focus and trio assault. All three embedded video streams decoded fully and their markers matched the trace lengths. Interactive controls and mobile layout were not verified in a browser.
+
 ## Remaining limits
 
 Both control and candidate emitted ObjectDB warnings during fixed-fps shutdown. The ordinary and registered smoke tests now unload the scene and allow dummy audio to drain. Their final runs had no resource-in-use errors. Some RefCounted shutdown warnings remain. The development inventory reported 901 registered paths, eight legacy review warnings and zero errors. These tests do not cover a manual Windows playthrough, a physical touch device or a release build.
