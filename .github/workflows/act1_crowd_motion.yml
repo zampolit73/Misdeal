@@ -1,0 +1,71 @@
+name: Act I crowd motion
+on:
+  push:
+    branches: [qa/act1-crowd-motion-25]
+permissions:
+  contents: read
+jobs:
+  route:
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0,1,2,3]
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      GROUP: ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import Godot
+        run: |
+          mkdir -p "$RUNNER_TEMP/results"
+          for try in 1 2 3; do
+            if XDG_DATA_HOME=$(mktemp -d) timeout 340 "$GODOT" --headless --editor --import --quit > "$RUNNER_TEMP/results/import.log" 2>&1; then exit 0; fi
+          done
+          exit 1
+      - name: Compare parties, capture motion
+        run: |
+          if ! command -v xvfb-run >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri; fi
+          export LIBGL_ALWAYS_SOFTWARE=1
+          out="$RUNNER_TEMP/results"
+          git rev-parse HEAD > "$out/revision.txt"
+          cards=(bone_swarm ossuary_gate)
+          fail=0
+          card="${cards[$((GROUP % 2))]}"
+          parties=(knight mage ranger duo trio)
+          if (( GROUP >= 2 )); then parties=(scouts line pack pet); fi
+          for VARIANT in spacing base; do
+            if [[ "$VARIANT" == base ]]; then
+              git show HEAD^:scripts/battle/battle.gd > scripts/battle/battle.gd
+              git show HEAD^:scripts/battle/bone_ritual_stage.gd > scripts/battle/bone_ritual_stage.gd
+            fi
+            for PARTY in "${parties[@]}"; do
+              for plan in assault hunt; do
+              export PARTY VARIANT MOVIE=no
+              if [[ "$plan" == assault && ( "$PARTY" == trio || "$PARTY" == pet ) ]]; then export MOVIE=yes; fi
+              export PREFIX="$out/$card-$PARTY-$plan-$VARIANT"
+              log="$PREFIX.log"
+              XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-ritual-XXXXXXXX) timeout 220 xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' "$GODOT" --windowed --resolution 1280x720 --rendering-method gl_compatibility --disable-render-loop --fixed-fps 60 --audio-driver Dummy --script scripts/dev/act1_formation_run.gd -- "$card" "$plan" > "$log" 2>&1 || fail=1
+              if grep -Eq 'SCRIPT ERROR|^ERROR' "$log" || ! grep -q '^PACE ' "$log"; then
+                head -c 900 "$log"
+                fail=1
+                if grep -q 'Parse Error' "$log"; then exit 1; fi
+              fi
+              echo "$card $PARTY $plan $VARIANT"
+              if [[ "$MOVIE" == yes ]] && command -v ffmpeg >/dev/null && [[ -e "$PREFIX-0001.jpg" ]]; then
+                ffmpeg -loglevel error -framerate 20 -start_number 1 -i "$PREFIX-%04d.jpg" -vcodec libx264 -threads 3 -preset veryfast -pix_fmt yuv420p -crf 15 "$PREFIX.mp4" && rm "$PREFIX"-[0-9][0-9][0-9][0-9].jpg
+              fi
+              done
+            done
+          done
+          exit "$fail"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: motion25-${{ matrix.group }}
+          path: ${{ runner.temp }}/results/
+          retention-days: 14
