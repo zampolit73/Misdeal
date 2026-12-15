@@ -33,3 +33,9 @@ Menu exit also guards against late card touch callbacks and retains a weak refer
 | Relaunch and Continue, same checkpoint excluding saved_at | 7/7 |
 
 Artifact lifetime SHA-256 25de5435287a5240ef3921d54e8e3d3f220d8781b29cf53933d906af16c6ec87. Harness and temporary workflow remain on qa/travel-212-joined. These results cover the targeted Linux paths, not physical Windows audio or release certification.
+
+## Travel 2.13 — production shutdown regression check
+
+The F5 lifetime runner now returns failure after writing report.json if Main Exit, fresh Save & Exit or resumed Save & Exit reports retained objects or resources. Check f5_shutdown_failures for scenario names. Functional checks and shutdown evidence remain separate. Raw loader experiments still contribute to open_shutdown and retain their logs. They exercise engine code paths outside the production router.
+
+Replayed [main 89fe8c6 logs](https://github.com/zampolit73/Misdeal/actions/runs/49564422155) through the updated Python runner. Both native and headless reported 27/27 functional passes, 8 open loader controls and zero F5 shutdown failures per display. Replacing only the native main exit log with the [pre-fix capture](https://github.com/zampolit73/Misdeal/actions/runs/49558664297) kept 27 functional passes but returned exit code 1 with f5-main flagged. Seven unit tests passed. No runtime or asset changes.

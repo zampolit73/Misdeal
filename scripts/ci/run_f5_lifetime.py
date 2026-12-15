@@ -75,11 +75,20 @@ def inspect(log, expected, family, display, mode, count):
             raise ValueError("native OpenGL renderer not observed")
     if any(row["orphan_nodes"] != 0 for row in samples):
         raise ValueError("orphan node observed")
-    return {"functional_gate": "PASS", "shutdown_status": "OPEN" if diagnostics else "NO_OBSERVED_DIAGNOSTIC",
+    leaked = [line for line in lines if line.lstrip().startswith("Leaked instance:")]
+    retained = [line for line in lines if line.lstrip().startswith("Resource still in use:")]
+    shutdown_open = bool(diagnostics or leaked or retained)
+    return {"functional_gate": "PASS", "shutdown_status": "OPEN" if shutdown_open else "NO_OBSERVED_DIAGNOSTIC",
             "diagnostics": diagnostics, "samples": samples,
-            "leaked_instances": [line for line in lines if line.startswith("Leaked instance:")],
-            "resources_in_use": [line for line in lines if line.startswith("Resource still in use:")],
+            "leaked_instances": leaked,
+            "resources_in_use": retained,
             "other_warnings": [line for line in lines if line.startswith("WARNING:") and not OBJECT.fullmatch(line)]}
+
+
+def shutdown_failures(reports):
+    # Raw loader controls deliberately exercise Godot's pooled-loader retention.
+    return [row["name"] for row in reports
+            if row["family"] == "f5" and row.get("shutdown_status") == "OPEN"]
 
 
 def main():
@@ -145,8 +154,12 @@ def main():
                 execute(name, mini, probe, [mode,"1","res://"+fixture], "load", f"TRAVEL_LOAD_LIFETIME_RESULT {mode} 1 1 0",base/name,mode,1)
     report = {"revision":revision,"godot":version,"display":args.display,"cases":reports,
               "functional_pass":sum(row["functional_gate"]=="PASS" for row in reports),"total":len(reports),
+              "f5_shutdown_failures": shutdown_failures(reports),
               "open_shutdown":sum(row.get("shutdown_status")=="OPEN" for row in reports)}
     (out/"report.json").write_text(json.dumps(report,indent=2)+"\n")
+    if report["f5_shutdown_failures"]:
+        print("F5 shutdown failed:", ", ".join(report["f5_shutdown_failures"]), flush=True)
+        return 1
     return 0 if report["functional_pass"] == report["total"] else 1
 
 if __name__ == "__main__":

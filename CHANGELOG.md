@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.13 / 2026-12-15** F5 now fails on game shutdown leaks. Inspect f5_shutdown_failures separately from raw loader controls. Windows hardware audio remains unverified. [Regression check](docs/qa/travel_road_v5/bridge_lifetime.md#travel-213--production-shutdown-regression-check)
+
 **Travel 2.12 / 2026-12-15** Fixed shutdown warnings after the bridge and battle transitions. Save & Exit now lets paused Table audio finish releasing after the checkpoint succeeds. [Exit checks](docs/qa/travel_road_v5/bridge_lifetime.md)
 
 **Bone Warden · 2026-12-15** — The Act I boss now lifts his staff and draws it back before striking, even during the last step or when taking a hit. The approved V3 sheet, strike times, damage and phase change are unchanged. [Side-by-side evidence](docs/qa/WARDEN_RHYTHM_31.md).

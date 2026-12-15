@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.13 / 2026-12-15** F5 now fails on game shutdown leaks. Inspect f5_shutdown_failures separately from raw loader controls. Windows hardware audio remains unverified. [Regression check](qa/travel_road_v5/bridge_lifetime.md#travel-213--production-shutdown-regression-check)
+
 **Travel 2.12 / 2026-12-15** Use the joined loader as the baseline. On Windows, check Save & Exit during the deal, Continue, then exit after crossing the bridge into combat. Keep the earlier 2.11 and F5 logs as controls. [Exit checks](qa/travel_road_v5/bridge_lifetime.md)
 
 **Bone Warden 3.1 · 2026-12-15** — [Implementation and checks](qa/WARDEN_RHYTHM_31.md) · [paired measurements](qa/sprite_review/warden_rhythm_31.json). For a player review, watch the first staff lift, the response to the Knight and the last step toward the Ranger. The Last Deal still opens on lethal contact. Changing that transition is outside this pass. Next unresolved enemy motion evidence is the [Bone Marionette interruption](qa/COURT_D420_30_REVIEW.md). Reproduce it separately before considering a change.

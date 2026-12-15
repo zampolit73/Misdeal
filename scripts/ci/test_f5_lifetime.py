@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from run_f5_lifetime import inspect
+from run_f5_lifetime import inspect, shutdown_failures
 
 
 def row(prefix, data):
@@ -39,6 +39,10 @@ class LifetimeTest(unittest.TestCase):
             with self.subTest(lines=lines), self.assertRaises(ValueError):
                 self.load(lines)
 
+    def test_loader_diagnostics_remain_visible_without_failing_game_exit(self):
+        result = self.load(SAMPLES+[MARKER, LEAK, AT])
+        self.assertEqual(shutdown_failures([dict(result, family="load", name="control")]), [])
+
     def test_native_requires_open_gl(self):
         with self.assertRaises(ValueError):
             self.load(SAMPLES+[MARKER], "native")
@@ -52,6 +56,14 @@ class LifetimeTest(unittest.TestCase):
         def run(lines, display):
             return inspect("\n".join(lines), marker,"f5",display,"main",0)
         self.assertEqual(run([env,sample,*checks,marker],"headless")["functional_gate"], "PASS")
+        clean = [env,sample,*checks,marker]
+        for tail in ([], [LEAK, AT], [RES, RES_AT], ["Leaked instance: AudioStreamWAV:123"],
+                     ["  Resource still in use: res://sound.wav"]):
+            with self.subTest(tail=tail):
+                result = run(clean+tail, "headless")
+                self.assertEqual(result["functional_gate"], "PASS")
+                case = dict(result, family="f5", name="f5-main")
+                self.assertEqual(shutdown_failures([case]), ["f5-main"] if tail else [])
         for lines, display in [([env,sample,*checks,marker],"native"),([env,sample,*checks[:2],marker],"headless")]:
             with self.assertRaises(ValueError):
                 run(lines,display)

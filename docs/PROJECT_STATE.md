@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.13 / 2026-12-15** F5 now fails on game shutdown leaks. Inspect f5_shutdown_failures separately from raw loader controls. Windows hardware audio remains unverified. [Regression check](qa/travel_road_v5/bridge_lifetime.md#travel-213--production-shutdown-regression-check)
+
 **Travel 2.12 / 2026-12-15** Bridge exit diagnostics addressed in SceneTransition and audio shutdown. Campaign routes, visuals and save format are unchanged. [Exit checks](qa/travel_road_v5/bridge_lifetime.md)
 
 **Bone Warden 3.1 · 2026-12-15** — [Staff anticipation](qa/WARDEN_RHYTHM_31.md) uses the first two V3 poses. All 11 contacts in the seed 713 recordings have an uninterrupted lead of 8–18 frames at 60 Hz. Gameplay, phase 847 and mixer output match the control in both resolutions. All 140 contacts in 14 paired headless fights retain a lead through the last pre-hit sample. The defeat prompt still covers the final contact.
