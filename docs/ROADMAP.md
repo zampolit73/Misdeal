@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Travel 2.7 · 2026-12-15** — Bridge careful, rush_success and rush_failure use three perspective lanes. Jack follows the near side relative to the Ranger’s rank. Existing encounter staging, leader slip anchor, timing, outcome and other films retained. Next review the campaign transition into battle with the live HUD, including Jack and lower caption clearance. Q08 stays paused.
+
 **Enemy art · 2026-12-15** — [Firepot V3.3 and Gart V2.1](qa/ENEMY_ART_MOTION_NEXT.md) are ready for visual review. Preserve the existing runtime until approved. Next compare the short, forward-leaning `road_cleaver` with Gart at normal scale before committing to another redraw. Keep the [39-role plan](qa/sprite_review/README.md).
 
 **Travel 2.6** — Bridge ravine and tree motion delivered. Next review the travel-to-battle transition, party overlap with Jack and the frame budget on target hardware. Keep QC-17 arena wheel and Q08 packaging paused.
