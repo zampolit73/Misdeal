@@ -72,6 +72,18 @@ func _reach(actor: BattleUnit, victim: BattleUnit, clip: String) -> Vector2:
 					step.x = maxf(step.x,minf(28.0,90.0-space.x))
 				else:
 					step.y = minf(step.y,maxf(0.0,-space.y-12.0))
+		# Let the watchman stay on the near side when both converge.
+		# The small depth change keeps both sets of hands visible.
+		if is_instance_valid(flank) and flank.alive:
+			var span := start-_approach_point(flank)
+			if span.x>0.0 and span.x+step.x<44.0 and absf(span.y+step.y)<24.0:
+				step.y = minf(step.y,-span.y-8.0)
+	if actor == flank and step.y < 0.0:
+		for ally: BattleUnit in units:
+			if ally.visual_role == "jack" and ally.alive and ally != victim:
+				var gap_to_pet := _approach_point(actor)-_approach_point(ally)
+				if gap_to_pet.y>0.0 and absf(gap_to_pet.x+step.x)<38.0:
+					step.y = maxf(step.y,minf(0.0,4.0-gap_to_pet.y))
 	return step.limit_length(limit)
 
 # Predict only the load and first part of the stride. The extended cel,

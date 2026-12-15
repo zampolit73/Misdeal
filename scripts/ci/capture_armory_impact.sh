@@ -63,6 +63,9 @@ if second == "e":
         assert motions[0][k] == motions[1][k]
 if sys.argv[1] == "0":
     assert motion["strong"] > 0 and c["contact_at"] > 0
+elif sys.argv[1] == "5":
+    assert c["plan"] == "defense" and "jack" in c["party"] and c["break_at"] > 0
+    assert max(new["gaps"]) < 3
 elif sys.argv[1] == "4":
     assert c["break_at"] > 0 and c["contact_at"] < 0
     assert all(motion["windup"].get(role) for role in ("knight","mage","ranger"))
@@ -82,3 +85,4 @@ capture_armory_pair center 4 focus footwork 0
 capture_armory_pair step 0 assault melee 0
 capture_armory_pair guard 0 guard melee 1
 capture_armory_pair company 4 focus melee 0
+capture_armory_pair defense 5 defense melee 0

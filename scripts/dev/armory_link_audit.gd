@@ -50,7 +50,7 @@ func _fight(candidate: String, formation: int, party: Array, plan: String) -> Di
 		var shooter := "ranger" if plans.has("ranger") else ("mage" if plans.has("mage") else "knight")
 		_check(plans[shooter].orders.size()==2 and plans[shooter].orders[0].target.get_ref()==b.smith, "editable smith assignment")
 	else:
-		PRESETS.apply(b.combat_plan_controller.plans,"assault")
+		PRESETS.apply(b.combat_plan_controller.plans,plan if plan in ["defense","hunt","staged"] else "assault")
 	await _frame()
 	await _capture(candidate, "prep")
 	b.combat_plan_controller.start_planned_battle()

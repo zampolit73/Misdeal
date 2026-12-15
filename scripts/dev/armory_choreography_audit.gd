@@ -23,6 +23,7 @@ var last_time := 0.0
 var travel := {}
 var recoil_peak := 0.0
 var melee_pair := false
+var extended := false
 var melee_script: GDScript
 var test_guard := false
 var contact_gaps: Array[float] = []
@@ -138,7 +139,7 @@ func _frame() -> void:
 		if melee_pair and sample_alpha:
 			_sample_contact(u)
 	ticks.append(tick)
-	if sample_alpha and ticks.size()%2 == 0:
+	if sample_alpha and (extended or ticks.size()%2 == 0):
 		_sample_coverage()
 
 # Distance in projected px from the authored striking edge to the nearest
@@ -263,6 +264,11 @@ func _measure(candidate: String, formation: int, party: Array, policy: String) -
 	var observation := {"variant":candidate,"ticks":ticks.size(),"events":events.size(),"samples":samples,
 		"pixels":painted,"occluded":covered,"fraction":float(covered)/maxi(painted,1),"worst":peak}
 	if sample_alpha:
+		if extended:
+			var obscured := 0
+			for tally: Dictionary in coverage_by_role.values():
+				obscured += tally.half_hidden
+			observation.half_hidden = obscured
 		print("STAGE_COVERAGE ", JSON.stringify(observation))
 		print("STAGE_DETAIL ", JSON.stringify({"variant":candidate,"roles":coverage_by_role,"name_distance":name_distance}))
 		if candidate in ["c","d","e","f"] and not output.is_empty() and formation == 0 and party == PARTIES[4] and policy == "focus":
@@ -301,7 +307,12 @@ func _run() -> void:
 	var groups := PARTIES
 	var formations := [0,1]
 	var policies := ["assault","focus"]
-	if args.size() == 1 and args[0] == "coverage":
+	# Include the close approaches to a stationary Mage and the pet.
+	# Sample both tick parities so brief obstructions cannot pass unseen.
+	extended = melee_pair and args.size() == 1 and args[0] == "extended"
+	if extended:
+		policies = ["assault","focus","defense","hunt","staged"]
+	if extended or (args.size() == 1 and args[0] == "coverage"):
 		sample_alpha = true
 		args.clear()
 	if args.size() >= 3:
@@ -320,6 +331,8 @@ func _run() -> void:
 	for party: Array in groups:
 		for f: int in formations:
 			for policy: String in policies:
+				if extended and policy in ["defense","hunt","staged"] and party in [PARTIES[1],PARTIES[2]]:
+					continue
 				var b := await _measure(first,f,party,policy)
 				var c := await _measure(second,f,party,policy)
 				if b.is_empty() or c.is_empty():
@@ -330,6 +343,8 @@ func _run() -> void:
 				for k in b.result:
 					if k != "version":
 						_check(b.result[k]==c.result[k],"matched "+k)
+				if extended:
+					_check(c.observation.half_hidden <= b.observation.half_hidden,"no additional half-hidden actors")
 				total_ticks += b.ticks.size()
 				total_events += b.events.size()
 				pairs += 1
