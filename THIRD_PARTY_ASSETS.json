@@ -218,6 +218,28 @@
   ],
   "new_resources": [
     {
+      "id": "act2-cleaver-v2-origin",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "2a25d0928b48e8d0636cdcea9290a97e05e20e91 / v2 and gait master files",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Review-only project artwork from registered source rows. Internal packing and audit tools. Commercial review pending.",
+      "evidence": "assets/source_archive/act2_cleaver_v2/README.md",
+      "files": {
+        "assets/source_archive/act2_cleaver_v2/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/act2_cleaver_v2/audit.json": "5f88866577cef7794c62e9ee4b6728ae5b88b8d663c639550e8991d80c4fd264",
+        "assets/source_archive/act2_cleaver_v2/audit.py": "1833fe36464e71bbca056a45af5edd1b4f70c3794e1677fe2d92f75f78a8a5a7",
+        "assets/source_archive/act2_cleaver_v2/gait.png": "13ba10b762af0c0b51e8ecd060869c3a7ebe3e83fe13bc9bbe31678d80f33061",
+        "assets/source_archive/act2_cleaver_v2/pack.sh": "9eb4b8f46702f54e7239fb4c255270536dd7e7b761fd632898beb7802d4ac4c5",
+        "assets/source_archive/act2_cleaver_v2/prompts.txt": "1e79c0f6ca798db6376de823cd47874c14914c5c4175612e1a79409bef2e90f5",
+        "assets/source_archive/act2_cleaver_v2/v2.png": "94d85e15e036fd92014a4617d91d373c62c8f1ba0ca620cd328f8a0d6ade2348"
+      }
+    },
+    {
       "id": "event-liberation-serif",
       "status": "verified",
       "origin": "third-party",
@@ -279,7 +301,9 @@
       "author": "Misdeal project",
       "revision": "e0bbf4bc45de7dc7fd0834bbb3a63dd93bcbc977",
       "obtained_on": "2026-12-13",
-      "licenses": ["PROJECT-ORIGIN"],
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
       "rights_review": "Internal QA contact sheet from 39 existing project atlases at f2ab886. Original arrangement and role labels, no external art or embedded font files. Documentation only.",
       "evidence": "docs/qa/sprite_review/README.md",
       "files": {
