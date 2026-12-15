@@ -1,6 +1,6 @@
 # Misdeal — next session
 
-**QA only · 2026-12-16** [Broken Signpost and White Dust V6](qa/arena_scale_pass/v6/README.md) built on bd0b83fb. Both headless fixtures reached battle end. Compare sizes, chalk contrast and labels before adoption. Keep Theatre V4 independent.
+**QA only · 2026-12-16** [Broken Signpost and White Dust V6](qa/arena_scale_pass/v6/README.md) built on bd0b83fb. Both native capture runs passed. All 12 replay pairs matched over 7,451 samples. Check chalk damage contrast and the quay post near the Ranger at deployment. V6 awaits art review. Keep Theatre V4 independent.
 
 **Act II arenas · 2026-12-16** [V5 adopted](qa/arena_scale_pass/red_sails_v5.md) for both Red Sails fights. The next comparisons are Broken Signpost and White Dust in qa/act2-style-road-v6. Keep Theatre V4 separate. Travel plates remain unchanged.
 
