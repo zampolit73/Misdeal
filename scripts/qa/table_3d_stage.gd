@@ -125,33 +125,9 @@ func _build_gallery() -> void:
 	if bronze == null:
 		return
 	_dress_gallery()
-	var oak := _surface(Color("512619"), 0.04, 0.62, 2)
-	var recess := _mat(Color("1d1010"))
-	for side: float in [-1.0, 1.0]:
-		var stand := Node3D.new()
-		stand.name = "SquadLectern" if side < 0 else "ArchiveLectern"
-		add_child(stand)
-		stand.position = Vector3(side*4.62, 0, -1.03)
-		stand.rotation.y = -side*0.22
-		_cylinder(stand,0.55,0.69,0.18,Vector3.UP*0.09,oak,8)
-		_cylinder(stand,0.43,0.56,0.31,Vector3.UP*0.33,bronze,8)
-		_cylinder(stand,0.30,0.38,1.52,Vector3.UP*1.21,oak,8)
-		for y: float in [0.49,0.62,1.76,1.9]:
-			_cylinder(stand,0.41,0.41,0.065,Vector3.UP*y,bronze,8)
-		_cylinder(stand,0.73,0.33,0.49,Vector3.UP*2.105,oak,8)
-		for edge: float in [-1.0,1.0]:
-			_beam(stand,Vector3(0,1.43,0.18),Vector3(edge*0.83,2.21,0.49),0.105,oak)
-		var desk := Node3D.new()
-		stand.add_child(desk)
-		desk.position.y = 2.49
-		desk.rotation.x = 0.23
-		_box(desk,Vector3(2.04,0.19,1.62),Vector3(0,-0.095,0),oak)
-		_box(desk,Vector3(2.08,0.045,1.66),Vector3(0,-0.15,0),bronze)
-		_box(desk,Vector3(1.91,0.012,1.51),Vector3.ZERO,recess)
-		_box(desk,Vector3(2.06,0.104,0.085),Vector3(0,0.029,0.79),oak)
-		_box(desk,Vector3(2.07,0.019,0.093),Vector3(0,0.083,0.79),gold)
-		for x: float in [-0.93,-0.77,0.77,0.93]:
-			_sphere(desk,Vector3(x,-0.067,0.815),Vector3.ONE*0.052,gold)
+
+const Joinery := preload("res://scripts/qa/table_3d_joinery.gd")
+var fittings_3d := Joinery.new()
 
 var banner_silk: ShaderMaterial
 
@@ -601,12 +577,18 @@ func _build_props() -> void:
 			_candle(end,0.39 if i == 0 else 0.27,false)
 		_add_bay_light(foot+Vector3(-side*0.41,1.92,0.3),Color("ff9955"),0.78,2.8)
 
-	var first := get_child_count()
-	super._build_props()
-	for i: int in range(first,get_child_count()):
-		var prop := get_child(i) as Node3D
-		if prop != null and is_equal_approx(prop.position.z,1.3) and is_equal_approx(absf(prop.position.x),2.63):
-			prop.position = Vector3(signf(prop.position.x)*2.40,1.11,2.20)
+	# Keep the two dealer contact materials in wrist order. The live scene
+	# owns its piles directly so no discovery by coordinates is required.
+	for side: float in [-1.0,1.0]:
+		_book(Vector3(side*2.65,1.09,-1.15),0.0)
+		fittings_3d.lectern(self,side)
+		var pile := fittings_3d.pile(self,side)
+		var back := Node3D.new()
+		pile.add_child(back)
+		back.position.y = Joinery.BACK_Y
+		back.rotation.x = -PI/2.0
+		back.scale = Vector3.ONE*Joinery.PILE_SCALE
+		_quad(back,BACK_ART,Vector2(1.03,1.57),Vector3.ZERO)
 
 func _quad(parent: Node3D, texture: Texture2D, size: Vector2, pos: Vector3) -> void:
 	super._quad(parent,texture,size,pos)
@@ -616,7 +598,7 @@ func _quad(parent: Node3D, texture: Texture2D, size: Vector2, pos: Vector3) -> v
 	var stamp := Shader.new()
 	stamp.code = """
 shader_type spatial;
-uniform sampler2D print_map : source_color, filter_linear_mipmap;
+uniform sampler2D print_map : source_color, filter_linear_mipmap, repeat_disable;
 float grain(vec2 p) {
 	vec3 q=fract(vec3(p.xyx)*vec3(0.1031,0.1030,0.0973));
 	q+=dot(q,q.yzx+33.33);
@@ -629,7 +611,9 @@ float stroke(float d,float width) {
 void fragment(){
 	vec2 p=(UV-0.5)*vec2(1.03,1.57);
 	vec3 ink=texture(print_map,UV).rgb;
-	float printMask=smoothstep(0.12,0.51,ink.r);
+	vec2 cut=abs(p)-vec2(0.476,0.746);
+	if (length(max(cut,vec2(0.0)))>0.039) discard;
+	float printMask=smoothstep(0.145,0.57,ink.r);
 	float radius=length(p);
 	float angle=atan(p.y,p.x+0.00001);
 	float band=stroke(radius-0.304,0.004)+stroke(radius-0.345,0.005);
@@ -639,13 +623,15 @@ void fragment(){
 	float gild=clamp(printMask+0.68*band+0.54*rays+clasp,0.0,1.0);
 	float pores=grain(floor(UV*vec2(74.,114.)));
 	float stain=sin(p.x*21.+cos(p.y*15.))*sin(p.y*32.-p.x*13.);
-	vec3 leather_finish=vec3(0.094,0.043,0.028)*(0.64+0.52*pores+0.12*stain);
+	float fray=smoothstep(0.43,0.52,max(abs(p.x),abs(p.y)-0.27));
+	vec3 leather_finish=vec3(0.147,0.093,0.068)*(0.67+0.46*pores+0.15*stain);
+	leather_finish+=vec3(0.16,0.084,0.026)*pores*fray;
 	vec3 foil=vec3(0.84,0.47,0.18)*(0.69+0.31*pores);
 	ALBEDO=mix(leather_finish,foil,gild);
 	ROUGHNESS=mix(0.88,0.49,gild);
 	METALLIC=gild*0.42;
 	SPECULAR=0.045;
-	EMISSION=foil*gild*0.22;
+	EMISSION=leather_finish*0.76+foil*gild*(0.23+0.14*pores);
 }
 """
 	var finish := ShaderMaterial.new()
@@ -661,12 +647,18 @@ void fragment(){
 func _build_table() -> void:
 	var first := get_child_count()
 	super._build_table()
+	var brass_trim := fittings_3d.edge_material(true)
+	var dark_oak := fittings_3d.edge_material(false)
 	for i: int in range(first,get_child_count()):
 		var item := get_child(i) as Node3D
 		if item != null:
 			var enlarge := Vector3(1.175,1.0,1.175)
 			item.position *= enlarge
 			item.scale *= enlarge
+			if item is MeshInstance3D and item.material_override == gold:
+				item.material_override = brass_trim
+			elif item is MeshInstance3D and item.material_override == wood:
+				item.material_override = dark_oak
 	var top := get_node_or_null("ApprovedArtTabletop") as MeshInstance3D
 	if top != null:
 		var mat := top.material_override as StandardMaterial3D
@@ -675,7 +667,9 @@ func _build_table() -> void:
 		leather_finish.shader.code = """
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
-uniform sampler2D artwork : source_color, filter_linear, repeat_disable;
+uniform sampler2D artwork : source_color, filter_linear_mipmap, repeat_disable;
+uniform vec4 tray;
+uniform vec2 turn;
 varying vec3 position_ws;
 void vertex(){position_ws=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;}
 float hash21(vec2 v){
@@ -690,35 +684,63 @@ float grain(vec2 v){
 	return mix(mix(hash21(q),hash21(q+vec2(1,0)),f.x),
 		mix(hash21(q+vec2(0,1)),hash21(q+vec2(1)),f.x),f.y);
 }
+float groove(float d,float width,float aa){
+	return 1.0-smoothstep(width-aa,width+aa,abs(d));
+}
+float tray_distance(vec2 p){
+	// Mirror the two actual tray yaw angles in table space.
+	vec2 d=vec2(abs(p.x),p.y)-tray.xy;
+	vec2 local=vec2(dot(d,turn),dot(d,vec2(-turn.y,turn.x)));
+	vec2 q=abs(local)-tray.zw+0.066;
+	return length(max(q,vec2(0.0)))+min(max(q.x,q.y),0.0)-0.066;
+}
 void fragment(){
 	vec2 p=position_ws.xz;
+	float radius=length(p);
+	float aa=max(0.004,fwidth(radius)*0.59);
 	float pores=grain(p*vec2(69.0,108.0));
 	float wear=grain(p*vec2(18.0,29.0));
 	float stain=grain(p*3.6);
 	float pixel_length=max(fwidth(p.x),fwidth(p.y));
-	float pore_weight=1.0-smoothstep(0.008,0.025,pixel_length);
-	pores=mix(0.5,pores,pore_weight);
-	float leather=0.75+0.18*pores+0.16*wear+0.19*stain;
+	pores=mix(pores,0.5,smoothstep(0.008,0.025,pixel_length));
+	float patina=0.68+0.19*pores+0.22*wear+0.24*stain;
+	// Keep the D416 crescents, lettering and scuffs. End the painting
+	// inside the binding to exclude the old deck holders at its edges.
 	vec3 print_color=texture(artwork,UV).rgb;
-	float red=smoothstep(0.038,0.25,print_color.r-print_color.g);
-	float radius=length(p);
-	float lip=smoothstep(3.56,4.21,radius);
-	// Only the polished areas reflect the two banks of candles.
+	float lip=smoothstep(3.91,4.13,radius);
+	vec3 hide=mix(print_color*vec3(0.95,0.98,1.04),vec3(0.153,0.052,0.038),lip);
+	float pressure=smoothstep(0.48,0.92,wear)*smoothstep(0.31,0.72,stain);
+	hide=hide*patina+vec3(0.050,0.038,0.033)+vec3(0.098,0.054,0.024)*pressure;
+	// A saddle stitch between two narrow foil rules. Fade under the
+	// nearest tray corners so the stitch does not cut across the cards.
+	float angle=atan(p.y,p.x+0.00001);
+	float arc=angle*36.0;
+	float step_mark=sin(arc*6.0+0.47);
+	float stitch=groove(radius-4.296+0.011*cos(arc*6.0),0.009,aa)*smoothstep(-0.41,0.3,step_mark);
+	float line=groove(radius-4.221,0.009,aa)+0.66*groove(radius-4.363,0.013,aa);
+	float diamond=groove(abs(radius-4.294)+0.11*abs(sin(arc))-0.042,0.008,aa);
+	float foil=clamp(0.6*stitch+line+0.6*diamond,0.0,1.0)*(0.46+0.38*wear+0.16*pores);
+	vec3 inlay=vec3(0.57,0.324,0.129);
 	vec3 eye=normalize(CAMERA_POSITION_WORLD-position_ws);
 	vec3 halfway=normalize(normalize(vec3(sign(p.x)*2.80,3.39,-2.57)-position_ws)+eye);
 	float gleam=pow(max(0.0,halfway.y),41.0);
-	float pool=exp(-pow(abs(abs(p.x)-2.84)*1.35,2.0)-pow(abs(p.y+1.92)*0.78,2.0));
-	float mineral=0.39+0.27*wear+0.15*pores+0.19*stain;
-	float trail=exp(-pow(abs(abs(p.x)-2.84)*2.9,2.0)-pow(abs(p.y+1.95)*1.8,2.0));
-	float glint=0.047*gleam+0.196*pool+0.138*trail;
-	vec3 iron=vec3(0.086,0.010,0.014)*red;
-	vec3 hot=vec3(1.0,0.49,0.16)*glint*mineral;
-	ALBEDO=(print_color*vec3(0.68,0.52,0.52)+iron*0.44)*leather;
-	ALBEDO+=vec3(0.044,0.008,0.014)*lip*leather;
-	EMISSION=hot+ALBEDO*0.17+vec3(0.037,0.026,0.031)*(0.6+0.46*stain);
-	ROUGHNESS=0.77-0.095*wear;
-	SPECULAR=0.024+0.021*mineral;
+	vec2 light_delta=vec2(abs(p.x)-2.84,p.y+1.92)*vec2(1.35,0.78);
+	float pool=exp(-dot(light_delta,light_delta));
+	float shine=(0.066*gleam+0.23*pool+0.12*pool*pool)*(0.42+0.32*wear+0.26*pores);
+	float seat=tray_distance(p);
+	float occlusion=0.36+0.41*smoothstep(-0.02,0.066,seat)+0.23*smoothstep(0.0,0.24,seat);
+	float height=0.22*wear+0.11*pores+0.12*stain-0.13*line;
+	NORMAL=normalize(NORMAL+vec3(-dFdx(height),dFdy(height),0.0)*0.49);
+	ALBEDO=mix(hide*0.58,inlay*0.61,foil)*occlusion;
+	EMISSION=(mix(hide*0.78,inlay*0.73,foil)+vec3(1.0,0.55,0.23)*shine)*occlusion;
+	ROUGHNESS=mix(0.80-0.18*wear,0.46,foil);
+	METALLIC=foil*0.40;
+	SPECULAR=0.039+0.035*wear;
 }
 """
-		leather_finish.set_shader_parameter("artwork",mat.albedo_texture)
+		var patch := mat.albedo_texture.get_image()
+		patch.generate_mipmaps()
+		leather_finish.set_shader_parameter("artwork",ImageTexture.create_from_image(patch))
+		leather_finish.set_shader_parameter("tray",Vector4(Joinery.PILE_X,Joinery.PILE_Z,Joinery.TRAY.x*0.5,Joinery.TRAY.y*0.5))
+		leather_finish.set_shader_parameter("turn",Vector2.from_angle(Joinery.PILE_YAW))
 		top.material_override=leather_finish
