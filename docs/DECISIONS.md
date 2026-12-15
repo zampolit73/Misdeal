@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Act I · 2026-12-15** — Adopt all five owner-approved [Court and Puppets V3 sheets](qa/COURT_D420_30_REVIEW.md) and their provenance from 48004ce5. Keep zero-based contact cells 4, 3, 4, 5, 5 in review order, including the interruptions seen in combat. No timing or battle changes.
+
 **Combat 2.1 · 2026-12-15** — The approved [Armory transfer](qa/ARMORY_COMBAT_21.md) is visual and encounter-local. Project the existing sector and its visual contact points without changing target selection or collision tests. Save victory on the original tick. Only the victory overlay may wait up to 0.70 s, and a skip consumes that input. Defeat and save recovery must remain immediate. No combat-rule change was approved.
 
 **Act I · 2026-12-15** — Adopt the five owner-approved [Black Lantern Road V3](qa/LANTERN_D420_30_REVIEW.md) sheets and matching provenance from f1d9c543. Preserve the 65 other poses, zero-based contact cells 2, 3, 3, 2, 3 in review order and existing light controller. Court and Puppets follow separately.

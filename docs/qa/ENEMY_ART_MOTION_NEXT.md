@@ -1,8 +1,8 @@
 # Enemy Art & Motion — next focused pass
 
-## 2026-12-15 · Court and Puppets V3 comparison
+## 2026-12-15 · Court and Puppets V3 adopted
 
-[Five roles](COURT_D420_30_REVIEW.md) · [Recorded poses](sprite_review/court_d420_30_comparison.json) · [playable branch](https://github.com/zampolit73/Misdeal/tree/48004ce5c9ce0e19d4f05c4dd6c8c7a83fa8bee8). Review the raised quill, front shield, balance pan, dangling threads and low puppet reach at zero-based cells 4, 3, 4, 5, 5. The knight and floating numbers partly cover the verdict. A hit can cut the marionette attack down to a single displayed pose. Keep the five originals in main pending selection. Ritual follows.
+[Five roles](COURT_D420_30_REVIEW.md) · [Recorded poses](sprite_review/court_d420_30_comparison.json) · [playable branch](https://github.com/zampolit73/Misdeal/tree/48004ce5c9ce0e19d4f05c4dd6c8c7a83fa8bee8). Review the raised quill, front shield, balance pan, dangling threads and low puppet reach at zero-based cells 4, 3, 4, 5, 5. The knight and floating numbers partly cover the verdict. A hit can cut the marionette attack down to a single displayed pose. The five approved sheets and registry entries are now in main. Ritual follows.
 
 ## 2026-12-15 · Black Lantern Road V3 adopted
 

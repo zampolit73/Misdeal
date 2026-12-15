@@ -1,3 +1,7 @@
+## Act I · Court and Puppets · 2026-12-15
+
+[Five approved V3 sheets](qa/COURT_D420_30_REVIEW.md) adopted from 48004ce5. Masters 8689c08d, D420 originals d72e300c. [SHA-256 per role](qa/sprite_review/court_d420_30_comparison.json). Only rows 1 and 2 changed in the 96 px grid.
+
 ## Act I · Black Lantern Road · 2026-12-15
 
 Adopted the five owner-approved [walk and attack sheets](qa/LANTERN_D420_30_REVIEW.md) from f1d9c543. Master archive d7bab791. Previous D420 sheets at 9fb9ac02. See [per-role SHA-256 values](qa/sprite_review/lantern_d420_30_comparison.json) and act1-*-d420-v3 entries for extinguished_guide, lantern_archer, lantern_bearer, oil_acolyte and road_sentinel.
