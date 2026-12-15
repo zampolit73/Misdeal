@@ -30,6 +30,9 @@ const C3_WALK_MAX_PIXELS_PER_SAMPLE := 18.0
 # Live visual-only recovery for twenty-one individually native-reviewed roles.
 const HIT_RECOVERY_ROLES := ["bone_thrall","skeleton","road_cleaver","road_scout","road_firepot","road_cutthroat","royal_deserter_shield","road_deserter_crossbow","ash_scrivener","bone_marionette","bone_shepherd","bone_warden","crypt_guard","lantern_archer","oil_acolyte","ossuary_lamb","pallbearer","plague_alchemist","road_spearman","unstable_homunculus","road_field_medic"]
 const HIT_RECOVERY_START := 0.185
+const WARDEN_RAISE_TIME := 0.22
+const WARDEN_SWING_TIME := 0.09
+const WARDEN_LAST_STEP_TIME := 0.06
 var _hit_recovery_started := false
 # Settle a stopped human enemy out of an extended walking pose.
 const WALK_SETTLE_ROLES := ["road_deserter_crossbow","royal_deserter_shield","road_firepot"]
@@ -777,6 +780,9 @@ func _process(delta: float) -> void:
 
 	if hit_stop_time > 0.0:
 		hit_stop_time = maxf(0.0, hit_stop_time - delta)
+		if visual_role == "bone_warden":
+			_present_warden_windup(Vector2.ZERO, delta, false)
+			_sync_rim_visual()
 		# A QA original already stationary when hit-stop begins should not
 		# hold an extended walk cel for the rest of the stop. This can only
 		# replace a WALK image, not actual attack/hit/held poses or clocks.
@@ -854,6 +860,8 @@ func _process(delta: float) -> void:
 	if ritual_knight_poses and visual_moving:
 		_ritual_closing_pose(position - prior_position)
 	_present_hit_recovery(position - prior_position, delta)
+	if visual_role == "bone_warden":
+		_present_warden_windup(position - prior_position, delta, pilot_candidate != null)
 	_present_walk_settle(position - prior_position, delta)
 	_update_skeletal_footfall(position.distance_to(prior_position), delta)
 	# Only an actual idle drawing may be replaced by the kennel command.
@@ -1124,6 +1132,35 @@ func _live_enemy_contact_sync() -> bool:
 	var live := parent.get_node_or_null(READABILITY.LIVE_NODE) as READABILITY
 	return is_instance_valid(live) and live.enabled
 
+# Pose only. A late recoil or a separation step used to mask the entire
+# lead-in. Keep hit flash, kick, hit-stop and the actual one-shot clocks.
+func _present_warden_windup(displacement: Vector2, delta: float, ticking: bool) -> void:
+	if not alive or not combat_started or attack_animating or frame_state == "attack" \
+			or attack_cooldown <= 0.0 or attack_cooldown > WARDEN_RAISE_TIME \
+			or not _is_valid_target(target) or not _live_boss_contact_sync():
+		return
+	var gap := global_position.distance_to(target.global_position) - attack_range - target.body_radius
+	# The range check precedes separation. Preserve that decision across
+	# subpixel movement instead of flickering at the edge of reach.
+	var in_reach := ticking or gap <= 0.0
+	if not in_reach:
+		# Cooldown pauses outside reach. Only raise the staff during a real
+		# final step towards this target. Never swing until inside reach.
+		var closing := displacement.dot(global_position.direction_to(target.global_position))
+		if delta <= 0.0 or closing <= 0.0 or attack_cooldown > WARDEN_SWING_TIME \
+				or gap > closing * WARDEN_LAST_STEP_TIME / delta:
+			return
+		if frame_state == "hit" and frame_time < 0.067:
+			return
+	_face_contact_target(target)
+	# Both V3 cels are clear of the red arc. Cel 2 already paints it.
+	var pose := 1 if in_reach and attack_cooldown <= WARDEN_SWING_TIME else 0
+	# A walking recoil caches the displayed image. Never cache a windup
+	# as its recovery pose after the target dies or escapes.
+	_hit_recovery_started = false
+	art_sprite.texture = sprite_frames.get_frame_texture("attack", pose)
+
+
 func _readability_windup(candidate: BattleUnit) -> void:
 	if _live_enemy_contact_sync() and not _facing_pose_locked() and not visual_moving \
 			and is_instance_valid(candidate) and candidate == target and _is_valid_target(candidate) \
@@ -1132,16 +1169,12 @@ func _readability_windup(candidate: BattleUnit) -> void:
 		var prep: Array = _enemy_contact_pose()["prep"]
 		art_sprite.texture = sprite_frames.get_frame_texture("attack", int(prep[0 if attack_cooldown > 0.11 else 1]))
 		_sync_rim_visual()
-	# Warden cel 0 raises the staff without a painted strike arc.
 	# Gart cels 1/2 are the overhead axe anticipation.
-	if _live_boss_contact_sync() and not _facing_pose_locked() and not visual_moving \
+	if visual_role == "gart" and _live_boss_contact_sync() and not _facing_pose_locked() and not visual_moving \
 			and is_instance_valid(candidate) and candidate == target and _is_valid_target(candidate) \
 			and attack_cooldown > 0.0 and attack_cooldown <= READABILITY.GART_WINDUP:
 		_face_contact_target(candidate)
-		var prep := 0
-		if visual_role == "gart":
-			prep = 1 if attack_cooldown > 0.16 else 2
-		art_sprite.texture = sprite_frames.get_frame_texture("attack", prep)
+		art_sprite.texture = sprite_frames.get_frame_texture("attack", 1 if attack_cooldown > 0.16 else 2)
 		_sync_rim_visual()
 	# A real cooldown and valid stationary target can show anticipation.
 	# Do not borrow the dog's airborne frames before the actual hit.

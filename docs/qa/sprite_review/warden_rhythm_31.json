@@ -1,0 +1,1163 @@
+{
+  "godot": "4.7.2-stable",
+  "base": "3e84a59ea9a9e927c25572062b675aee526c39cc",
+  "integrated_base": "c4680ff0cc5ea0ba07df601e32a237c0d73cd814",
+  "assets": {
+    "assets/pixel/units/enemy_visual_polish/bone_warden.webp.b64": "ee969fc7714d8bf55c245ff462766f5f3ce1e896db0063113332e05c497364b1",
+    "assets/pixel/units/hero_c3_d412_polish/knight.webp.b64": "c5b6c6f671aefbdca320b51711d3895e5f124fa14d87fbe650aa415ca0ab627e",
+    "assets/pixel/units/hero_c3_d412_polish/mage.webp.b64": "0ae9fc22aac79054da0ed639cfe18cab74b10ae5fb9f858208bfc5864ce3f558",
+    "assets/pixel/units/hero_c3_d412_polish/ranger.webp.b64": "a58a2f7f308485d28739e1805a0ecad528b4d02ceed1e78b5d12fe2d095156ee"
+  },
+  "route": "bone_warden",
+  "variant": "enemy_sync",
+  "seed": 713,
+  "frames_per_second": 60,
+  "phase2_frame": 847,
+  "result": {
+    "engine_frame": 1157,
+    "result_label": "ПОСЛЕДНЯЯ СДЕЛКА",
+    "route": "bone_warden",
+    "sample": 1152,
+    "type": "natural_result",
+    "won": false
+  },
+  "encounter_summary": {
+    "attack_count": 52,
+    "damage_count": 59,
+    "engine_frame": 1277,
+    "forced_damage": false,
+    "jack_seen": false,
+    "last_sample": 1272,
+    "phase_count": 1,
+    "result_frame": 1152,
+    "route": "bone_warden",
+    "sample": 1272,
+    "type": "summary",
+    "variant": "enemy_sync"
+  },
+  "preparation": [
+    {
+      "frame": 499,
+      "target": "mage",
+      "phase": 1,
+      "old_visible_in_32": 0,
+      "old_unbroken_tail": 0,
+      "new_raise": 4,
+      "new_overhead": 4,
+      "new_total": 8
+    },
+    {
+      "frame": 572,
+      "target": "mage",
+      "phase": 1,
+      "old_visible_in_32": 5,
+      "old_unbroken_tail": 0,
+      "new_raise": 11,
+      "new_overhead": 5,
+      "new_total": 16
+    },
+    {
+      "frame": 644,
+      "target": "knight",
+      "phase": 1,
+      "old_visible_in_32": 12,
+      "old_unbroken_tail": 0,
+      "new_raise": 13,
+      "new_overhead": 5,
+      "new_total": 18
+    },
+    {
+      "frame": 714,
+      "target": "knight",
+      "phase": 1,
+      "old_visible_in_32": 10,
+      "old_unbroken_tail": 0,
+      "new_raise": 13,
+      "new_overhead": 5,
+      "new_total": 18
+    },
+    {
+      "frame": 784,
+      "target": "knight",
+      "phase": 1,
+      "old_visible_in_32": 4,
+      "old_unbroken_tail": 0,
+      "new_raise": 11,
+      "new_overhead": 5,
+      "new_total": 16
+    },
+    {
+      "frame": 854,
+      "target": "knight",
+      "phase": 2,
+      "old_visible_in_32": 6,
+      "old_unbroken_tail": 0,
+      "new_raise": 8,
+      "new_overhead": 8,
+      "new_total": 16
+    },
+    {
+      "frame": 902,
+      "target": "knight",
+      "phase": 2,
+      "old_visible_in_32": 11,
+      "old_unbroken_tail": 0,
+      "new_raise": 10,
+      "new_overhead": 5,
+      "new_total": 15
+    },
+    {
+      "frame": 951,
+      "target": "knight",
+      "phase": 2,
+      "old_visible_in_32": 11,
+      "old_unbroken_tail": 11,
+      "new_raise": 8,
+      "new_overhead": 5,
+      "new_total": 13
+    },
+    {
+      "frame": 1061,
+      "target": "ranger",
+      "phase": 2,
+      "old_visible_in_32": 8,
+      "old_unbroken_tail": 2,
+      "new_raise": 8,
+      "new_overhead": 5,
+      "new_total": 13
+    },
+    {
+      "frame": 1111,
+      "target": "ranger",
+      "phase": 2,
+      "old_visible_in_32": 14,
+      "old_unbroken_tail": 0,
+      "new_raise": 8,
+      "new_overhead": 9,
+      "new_total": 17
+    },
+    {
+      "frame": 1157,
+      "target": "ranger",
+      "phase": 2,
+      "old_visible_in_32": 0,
+      "old_unbroken_tail": 0,
+      "new_raise": 8,
+      "new_overhead": 5,
+      "new_total": 13
+    }
+  ],
+  "paired_recordings": [
+    {
+      "size": "1280x720",
+      "records": 8984,
+      "mixer_sha256": "109c6af5cc575edf6646a43f082df3567835ee15435c2d0239ec55c442a91744",
+      "original_log_sha256": "59b9f0ad3bce181c87a2afbd2a553e37c5cd323d8a539fa8b9d4c6a91ec87fa2",
+      "updated_log_sha256": "255bfc74495353aba0738cabc5d4b1c174ca233b8356a754a9f97a9fa53e2adb",
+      "normalized_events_sha256": "fb26f67e4c1f02e775c8ea566e425b1412b96cf66f272bb9ef79d8dbebc32e78",
+      "changed_pose_samples": 163,
+      "images": {
+        "same": 13,
+        "changed": 129,
+        "ring_only": 91986,
+        "pose_only": 491598,
+        "intersection": 88049,
+        "outside": 0
+      },
+      "runs": {
+        "before": {
+          "run": 49554919584,
+          "revision": "3691872747b9b83828642006406fdb87d3d3aa6a",
+          "archive_id": 16888137604,
+          "archive_sha256": "2eec6a8fea768e12b7ccc3baaea0293eccc5bc3bd39f4e8cc4938132bc529940",
+          "evidence_sha256": "7f009ed8538bdd5fa2df2df65dabba8bd2cf7dc397df69fb3a2331c1327ddc6a",
+          "manifest_size": 148,
+          "check": "archive SHA256 and full manifest",
+          "animation_code_sha256": "dbeae7e33ea7eea4358f44d8fefcc315a2004a811fbded0b0b54a5a784b91eed",
+          "motion_sha256": "9f037c6d5d36ff15c82e2bbffdb27921e1fd6cf72b5514ecd07222567501e7b3"
+        },
+        "after": {
+          "run": 49556530094,
+          "revision": "2dd08b72593f3c4d9409e585d5aeaf84be28db9b",
+          "archive_id": 16887823549,
+          "archive_sha256": "12b26674f9f41b29f9e8917f877e31a535f7754e9277a5d259158ba617bbbf2f",
+          "evidence_sha256": "71e03cf027ab7de33b105bd320a06f72495518c72e19fe2983b239972f241408",
+          "manifest_size": 148,
+          "check": "archive SHA256 and full manifest",
+          "animation_code_sha256": "e44aa7144f016c77b5a32cba79c5bb8477524c0275bd839286afebf4932f7775",
+          "motion_sha256": "0e26983b42077fe2f5ef1eace9c6534319fbe3125250c42b3d56121b5422c8fb"
+        }
+      }
+    },
+    {
+      "size": "960x540",
+      "records": 8984,
+      "mixer_sha256": "109c6af5cc575edf6646a43f082df3567835ee15435c2d0239ec55c442a91744",
+      "original_log_sha256": "b80f091d74ad8cdc2d7d534dc27d71d76b4b0d2faeb1c98783d30e7fa108a254",
+      "updated_log_sha256": "2d9dfc0d5361ee3be58bc548dcb5e8f49762af45d5c8b8300e96e1fff290c5ae",
+      "normalized_events_sha256": "fb26f67e4c1f02e775c8ea566e425b1412b96cf66f272bb9ef79d8dbebc32e78",
+      "changed_pose_samples": 163,
+      "images": {
+        "same": 13,
+        "changed": 129,
+        "ring_only": 53665,
+        "pose_only": 276634,
+        "intersection": 50779,
+        "outside": 0
+      },
+      "runs": {
+        "before": {
+          "run": 49554919584,
+          "revision": "3691872747b9b83828642006406fdb87d3d3aa6a",
+          "archive_id": 16886003025,
+          "archive_sha256": "a2e7aae1f05138c2450132ff3dce8ac98ce91e52479f102159540aceaba3e0af",
+          "evidence_sha256": "474ebf45543152767d14341cf8cfc47d33dcb1b768ca25ff32c39a2f1e7d3cc1",
+          "manifest_size": 149,
+          "check": "archive SHA256 and full manifest",
+          "animation_code_sha256": "dbeae7e33ea7eea4358f44d8fefcc315a2004a811fbded0b0b54a5a784b91eed",
+          "motion_sha256": "823b2ba863faf397baec5f3530c05d97c1ba27c766495be7808e7fe5bbed21a2"
+        },
+        "after": {
+          "run": 49554919584,
+          "revision": "3691872747b9b83828642006406fdb87d3d3aa6a",
+          "archive_id": 16887153270,
+          "archive_sha256": "d1b59063d638afbd7c6924f809738b0cb76ca8671889b2035b62d9e9236a2389",
+          "evidence_sha256": null,
+          "manifest_size": 0,
+          "check": "archive SHA256 and local 3.1 validation of captured poses after previous CI pose assertion",
+          "animation_code_sha256": "e44aa7144f016c77b5a32cba79c5bb8477524c0275bd839286afebf4932f7775",
+          "motion_sha256": "80adfb240a1da4c1c7fd56f338adf01c335d380f4de7d1d05f5e82c55bdf42b9"
+        }
+      }
+    }
+  ],
+  "headless": {
+    "inspection_window": "round(fps * 32 / 60) process ticks ending with last pose before contact",
+    "old_full": 35,
+    "old_broken": 90,
+    "old_missing": 15,
+    "updated_full": 140,
+    "paired_cases": [
+      {
+        "seed": 713,
+        "heroes": [
+          "knight",
+          "ranger",
+          "mage"
+        ],
+        "fps": 60,
+        "comparison_rows": 8834,
+        "contacts": [
+          499,
+          572,
+          644,
+          714,
+          784,
+          854,
+          902,
+          951,
+          1061,
+          1111,
+          1157
+        ],
+        "original_preparation": [
+          "missing",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "full",
+          "broken",
+          "broken",
+          "missing"
+        ],
+        "original_tail_frames": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11,
+          2,
+          0,
+          0
+        ],
+        "updated_lead_frames": [
+          8,
+          16,
+          18,
+          18,
+          16,
+          16,
+          15,
+          13,
+          13,
+          17,
+          13
+        ],
+        "matches": true,
+        "won": false,
+        "cancelled_at_end": []
+      },
+      {
+        "seed": 713,
+        "heroes": [
+          "knight",
+          "ranger",
+          "mage"
+        ],
+        "fps": 30,
+        "comparison_rows": 5211,
+        "contacts": [
+          257,
+          296,
+          333,
+          371,
+          408,
+          445,
+          470,
+          496,
+          552,
+          577,
+          602
+        ],
+        "original_preparation": [
+          "missing",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "missing"
+        ],
+        "original_tail_frames": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          3,
+          0
+        ],
+        "updated_lead_frames": [
+          4,
+          9,
+          9,
+          10,
+          10,
+          9,
+          8,
+          7,
+          8,
+          7,
+          8
+        ],
+        "matches": true,
+        "won": false,
+        "cancelled_at_end": []
+      },
+      {
+        "seed": 713,
+        "heroes": [
+          "knight",
+          "ranger",
+          "mage"
+        ],
+        "fps": 120,
+        "comparison_rows": 16409,
+        "contacts": [
+          991,
+          1141,
+          1282,
+          1423,
+          1564,
+          1705,
+          1801,
+          1903,
+          2120,
+          2220,
+          2312
+        ],
+        "original_preparation": [
+          "missing",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken"
+        ],
+        "original_tail_frames": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11,
+          0,
+          13
+        ],
+        "updated_lead_frames": [
+          15,
+          37,
+          37,
+          37,
+          33,
+          33,
+          26,
+          30,
+          26,
+          34,
+          26
+        ],
+        "matches": true,
+        "won": false,
+        "cancelled_at_end": []
+      },
+      {
+        "seed": 713,
+        "heroes": [
+          "knight"
+        ],
+        "fps": 60,
+        "comparison_rows": 6492,
+        "contacts": [
+          530,
+          603,
+          669,
+          738,
+          804,
+          870,
+          936,
+          1002,
+          1071,
+          1118,
+          1162,
+          1211,
+          1258
+        ],
+        "original_preparation": [
+          "full",
+          "full",
+          "full",
+          "broken",
+          "broken",
+          "full",
+          "full",
+          "full",
+          "broken",
+          "broken",
+          "full",
+          "broken",
+          "broken"
+        ],
+        "original_tail_frames": [
+          1,
+          17,
+          21,
+          0,
+          1,
+          12,
+          21,
+          21,
+          0,
+          0,
+          21,
+          18,
+          0
+        ],
+        "updated_lead_frames": [
+          10,
+          13,
+          13,
+          16,
+          13,
+          13,
+          13,
+          13,
+          16,
+          16,
+          13,
+          13,
+          13
+        ],
+        "matches": true,
+        "won": false,
+        "cancelled_at_end": []
+      },
+      {
+        "seed": 713,
+        "heroes": [
+          "ranger"
+        ],
+        "fps": 60,
+        "comparison_rows": 5685,
+        "contacts": [
+          597,
+          666,
+          735,
+          802,
+          871,
+          940,
+          988,
+          1034,
+          1082
+        ],
+        "original_preparation": [
+          "missing",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "full",
+          "broken"
+        ],
+        "original_tail_frames": [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          8,
+          5
+        ],
+        "updated_lead_frames": [
+          8,
+          15,
+          15,
+          13,
+          15,
+          15,
+          15,
+          13,
+          13
+        ],
+        "matches": true,
+        "won": false,
+        "cancelled_at_end": []
+      },
+      {
+        "seed": 713,
+        "heroes": [
+          "mage"
+        ],
+        "fps": 60,
+        "comparison_rows": 4288,
+        "contacts": [
+          573,
+          639,
+          705,
+          771,
+          818
+        ],
+        "original_preparation": [
+          "full",
+          "full",
+          "full",
+          "full",
+          "full"
+        ],
+        "original_tail_frames": [
+          7,
+          21,
+          21,
+          21,
+          16
+        ],
+        "updated_lead_frames": [
+          8,
+          13,
+          13,
+          13,
+          13
+        ],
+        "matches": true,
+        "won": false,
+        "cancelled_at_end": []
+      },
+      {
+        "seed": 714,
+        "heroes": [
+          "knight",
+          "ranger"
+        ],
+        "fps": 60,
+        "comparison_rows": 7874,
+        "contacts": [
+          488,
+          558,
+          628,
+          700,
+          770,
+          840,
+          891,
+          1046,
+          1094,
+          1144,
+          1193
+        ],
+        "original_preparation": [
+          "full",
+          "broken",
+          "full",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "missing",
+          "missing",
+          "full"
+        ],
+        "original_tail_frames": [
+          12,
+          4,
+          10,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          11
+        ],
+        "updated_lead_frames": [
+          15,
+          13,
+          13,
+          15,
+          15,
+          13,
+          15,
+          15,
+          13,
+          15,
+          16
+        ],
+        "matches": true,
+        "won": false,
+        "cancelled_at_end": []
+      },
+      {
+        "seed": 713,
+        "heroes": [
+          "knight",
+          "mage"
+        ],
+        "fps": 60,
+        "comparison_rows": 6668,
+        "contacts": [
+          464,
+          530,
+          599,
+          668,
+          737,
+          784,
+          831,
+          958,
+          1007
+        ],
+        "original_preparation": [
+          "full",
+          "full",
+          "full",
+          "full",
+          "full",
+          "broken",
+          "full",
+          "broken",
+          "missing"
+        ],
+        "original_tail_frames": [
+          4,
+          14,
+          13,
+          12,
+          3,
+          0,
+          10,
+          0,
+          0
+        ],
+        "updated_lead_frames": [
+          11,
+          13,
+          13,
+          13,
+          13,
+          16,
+          13,
+          13,
+          13
+        ],
+        "matches": true,
+        "won": false,
+        "cancelled_at_end": []
+      },
+      {
+        "seed": 713,
+        "heroes": [
+          "ranger",
+          "mage"
+        ],
+        "fps": 60,
+        "comparison_rows": 6623,
+        "contacts": [
+          527,
+          597,
+          667,
+          824,
+          872,
+          920,
+          966,
+          1014
+        ],
+        "original_preparation": [
+          "broken",
+          "broken",
+          "broken",
+          "full",
+          "broken",
+          "broken",
+          "broken",
+          "broken"
+        ],
+        "original_tail_frames": [
+          0,
+          0,
+          4,
+          13,
+          0,
+          0,
+          1,
+          0
+        ],
+        "updated_lead_frames": [
+          13,
+          15,
+          13,
+          13,
+          13,
+          15,
+          13,
+          15
+        ],
+        "matches": true,
+        "won": false,
+        "cancelled_at_end": []
+      },
+      {
+        "seed": 108,
+        "heroes": [
+          "mage",
+          "ranger",
+          "knight"
+        ],
+        "fps": 60,
+        "comparison_rows": 8563,
+        "contacts": [
+          492,
+          572,
+          645,
+          718,
+          893,
+          939,
+          1014,
+          1062,
+          1110
+        ],
+        "original_preparation": [
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "full",
+          "broken",
+          "full",
+          "missing"
+        ],
+        "original_tail_frames": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          9,
+          0
+        ],
+        "updated_lead_frames": [
+          12,
+          15,
+          15,
+          16,
+          18,
+          13,
+          15,
+          13,
+          15
+        ],
+        "matches": true,
+        "won": false,
+        "cancelled_at_end": []
+      },
+      {
+        "seed": 31,
+        "heroes": [
+          "knight",
+          "ranger",
+          "mage"
+        ],
+        "fps": 60,
+        "comparison_rows": 8836,
+        "contacts": [
+          495,
+          568,
+          640,
+          710,
+          780,
+          850,
+          898,
+          947,
+          1058,
+          1108,
+          1154
+        ],
+        "original_preparation": [
+          "full",
+          "full",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "full",
+          "broken",
+          "broken",
+          "missing"
+        ],
+        "original_tail_frames": [
+          2,
+          7,
+          0,
+          0,
+          1,
+          3,
+          0,
+          8,
+          0,
+          0,
+          0
+        ],
+        "updated_lead_frames": [
+          7,
+          13,
+          15,
+          15,
+          13,
+          13,
+          15,
+          13,
+          13,
+          15,
+          13
+        ],
+        "matches": true,
+        "won": false,
+        "cancelled_at_end": []
+      },
+      {
+        "seed": 814,
+        "heroes": [
+          "knight",
+          "ranger",
+          "mage"
+        ],
+        "fps": 60,
+        "comparison_rows": 8916,
+        "contacts": [
+          508,
+          581,
+          651,
+          721,
+          793,
+          863,
+          912,
+          960,
+          1073,
+          1121
+        ],
+        "original_preparation": [
+          "broken",
+          "broken",
+          "full",
+          "full",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken"
+        ],
+        "original_tail_frames": [
+          0,
+          0,
+          4,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "updated_lead_frames": [
+          15,
+          15,
+          13,
+          13,
+          15,
+          15,
+          16,
+          15,
+          15,
+          13
+        ],
+        "matches": true,
+        "won": false,
+        "cancelled_at_end": [
+          1166
+        ]
+      },
+      {
+        "seed": 715,
+        "heroes": [
+          "knight",
+          "ranger",
+          "mage"
+        ],
+        "fps": 60,
+        "comparison_rows": 8962,
+        "contacts": [
+          509,
+          582,
+          652,
+          724,
+          794,
+          864,
+          910,
+          961,
+          1076,
+          1124,
+          1172
+        ],
+        "original_preparation": [
+          "missing",
+          "broken",
+          "full",
+          "broken",
+          "broken",
+          "broken",
+          "full",
+          "broken",
+          "broken",
+          "full",
+          "missing"
+        ],
+        "original_tail_frames": [
+          0,
+          2,
+          4,
+          0,
+          0,
+          0,
+          13,
+          0,
+          0,
+          12,
+          0
+        ],
+        "updated_lead_frames": [
+          14,
+          13,
+          13,
+          15,
+          15,
+          15,
+          13,
+          13,
+          15,
+          13,
+          15
+        ],
+        "matches": true,
+        "won": false,
+        "cancelled_at_end": []
+      },
+      {
+        "seed": 777,
+        "heroes": [
+          "knight",
+          "ranger",
+          "mage"
+        ],
+        "fps": 60,
+        "comparison_rows": 8833,
+        "contacts": [
+          495,
+          568,
+          640,
+          710,
+          780,
+          850,
+          898,
+          947,
+          1060,
+          1110,
+          1156
+        ],
+        "original_preparation": [
+          "missing",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "broken",
+          "full",
+          "broken",
+          "broken",
+          "missing"
+        ],
+        "original_tail_frames": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          11,
+          5,
+          0,
+          0
+        ],
+        "updated_lead_frames": [
+          7,
+          16,
+          18,
+          18,
+          16,
+          16,
+          15,
+          13,
+          13,
+          17,
+          13
+        ],
+        "matches": true,
+        "won": false,
+        "cancelled_at_end": []
+      }
+    ],
+    "paired_checkpoint_audits": [
+      {
+        "fixture": "knight29002",
+        "plan": "assault",
+        "won": true,
+        "phase2_time": 8.3167,
+        "seconds": 18.8,
+        "dead_samples": 220
+      },
+      {
+        "fixture": "knight29002",
+        "plan": "staged",
+        "won": true,
+        "phase2_time": 9.4833,
+        "seconds": 17.2333,
+        "dead_samples": 185
+      },
+      {
+        "fixture": "mage29002",
+        "plan": "assault",
+        "won": false,
+        "phase2_time": 10.0,
+        "seconds": 19.8,
+        "dead_samples": 0
+      },
+      {
+        "fixture": "mage29002",
+        "plan": "staged",
+        "won": true,
+        "phase2_time": 9.1167,
+        "seconds": 18.3,
+        "dead_samples": 265
+      },
+      {
+        "fixture": "ranger29002",
+        "plan": "assault",
+        "won": true,
+        "phase2_time": 7.4167,
+        "seconds": 15.1,
+        "dead_samples": 146
+      },
+      {
+        "fixture": "ranger29002",
+        "plan": "staged",
+        "won": true,
+        "phase2_time": 8.0167,
+        "seconds": 17.4667,
+        "dead_samples": 250
+      },
+      {
+        "fixture": "ranger29003",
+        "plan": "assault",
+        "won": true,
+        "phase2_time": 8.6,
+        "seconds": 17.7667,
+        "dead_samples": 270
+      },
+      {
+        "fixture": "ranger29003",
+        "plan": "staged",
+        "won": true,
+        "phase2_time": 9.1333,
+        "seconds": 20.2833,
+        "dead_samples": 259
+      }
+    ],
+    "smoke": {
+      "combat_readability": 249,
+      "combat_diversity": 148,
+      "arena_scale": 71,
+      "qa_battle_input": 1457,
+      "enemy_visual_audit_poses": 600
+    }
+  }
+}

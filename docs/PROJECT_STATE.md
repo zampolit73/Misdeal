@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Bone Warden 3.1 · 2026-12-15** — [Staff anticipation](qa/WARDEN_RHYTHM_31.md) uses the first two V3 poses. All 11 contacts in the seed 713 recordings have an uninterrupted lead of 8–18 frames at 60 Hz. Gameplay, phase 847 and mixer output match the control in both resolutions. All 140 contacts in 14 paired headless fights retain a lead through the last pre-hit sample. The defeat prompt still covers the final contact.
+
 **Combat 2.5 / 2026-12-15** [Bone Ritual Knight follow-through](qa/BONE_RITUAL_KNIGHT_25.md) is active in campaign and F6 combat25. Combat24 keeps the previous Knight with the same Ranger and Mage.
 
 **Combat 2.4 / 2026-12-15** [Bone Ritual ranged poses](qa/BONE_RITUAL_RANGED_24.md) are live for Mage and Ranger in this encounter and in F6 combat24. Combat23 retains the prior presentation.
@@ -10,7 +12,7 @@
 
 **Combat 2.2.1 · 2026-12-15** — [Bone Ritual contact spacing](qa/BONE_RITUAL_CONTACTS_221.md) is in the F6 pilot only. In 18 matched V3 cases, 434 melee openings were within 88.1 px and no sampled living actor was half covered. Ordinary F6 and F5 retain their presentation.
 
-**Act I enemy sprites · 2026-12-15** — All 24 approved V3 sheets are in main, including the [Bone Warden](qa/WARDEN_D420_30_REVIEW.md) from b4a64a85. The [24 hashes](qa/sprite_review/warden_d420_30_comparison.json), provenance entries, Godot audit sheets and animation inventory match the reviewed set. All 1,909 headless checks passed on the integrated tree. Against the original D420 set, 144 walk and 144 attack poses changed. The other 312 occupied poses and combat timing are unchanged. [Native A/B on ad9d28d9](https://github.com/zampolit73/Misdeal/actions/runs/49544693753) matched events, fixed-clock audio and phase change at frame 847 with the new sprite. The first and last boss hits still lack a visible windup in the recorded fight.
+**Act I enemy sprites · 2026-12-15** — All 24 approved V3 sheets are in main, including the [Bone Warden](qa/WARDEN_D420_30_REVIEW.md) from b4a64a85. The [24 hashes](qa/sprite_review/warden_d420_30_comparison.json), provenance entries, Godot audit sheets and animation inventory match the reviewed set. All 1,909 headless checks passed on the integrated tree. Against the original D420 set, 144 walk and 144 attack poses changed. The other 312 occupied poses and combat timing are unchanged. [Native A/B on ad9d28d9](https://github.com/zampolit73/Misdeal/actions/runs/49544693753) matched events, fixed-clock audio and phase change at frame 847 with the new sprite. The missing first and last windups in that comparison are addressed in [Warden 3.1](qa/WARDEN_RHYTHM_31.md).
 
 **Act I Crossing and Laboratory · 2026-12-15** — [Four V3 alternatives](https://github.com/zampolit73/Misdeal/tree/aeb73bff83e0d8f7f719f7fcdbcc6112717525d6) have been approved and adopted from aeb73bff. All four SHA-256 values match. [Eight paired battles](qa/CROSSING_LAB_D420_30_REVIEW.md) at 1280×720 and 960×540 matched on events, results, hazards and fixed-clock audio. Across 336 still pairs all differences were confined to changed pose regions. This brought the Act I total to 23 before the Bone Warden approval.
 

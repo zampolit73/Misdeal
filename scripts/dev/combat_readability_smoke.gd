@@ -31,10 +31,11 @@ func _fixture(active: bool, live := false) -> void:
 	fx.set_preview(active)
 
 
-func _unit(resource: String, team: int, place: Vector2) -> BattleUnit:
+func _unit(resource: String, team: int, place: Vector2, polished := false) -> BattleUnit:
 	var unit := unit_scene.instantiate() as BattleUnit
 	var data := load("res://resources/units/%s.tres" % resource) as UnitData
 	unit.configure(data, team, place)
+	unit.use_polished_enemy_art = polished
 	stage.add_child(unit)
 	unit.start_combat()
 	unit.set_process(false) # Keep the authentic strike methods, freeze AI in the numerical fixture.
@@ -168,10 +169,85 @@ func _run() -> void:
 		battle.queue_free()
 		await process_frame
 		await process_frame
+	await _warden_anticipation()
 	await _campaign_ranged_roles()
 	await _qa_routes()
 	print("COMBAT_READABILITY: ", checks - failures.size(), "/", checks)
 	quit(0 if failures.is_empty() else 1)
+
+func _warden_anticipation() -> void:
+	# Real movement, recovery, cooldown and contact in a deterministic live fixture.
+	var dt := 1.0 / 60.0
+	_fixture(true, true)
+	var boss := _unit("bone_warden", 1, Vector2(480, 330), true)
+	var hero := _unit("mage", 0, Vector2(300, 330))
+	var reach := boss.attack_range + hero.body_radius
+	var raised := boss.sprite_frames.get_frame_texture("attack", 0)
+	var overhead := boss.sprite_frames.get_frame_texture("attack", 1)
+	var contact := boss.sprite_frames.get_frame_texture("attack", 3)
+	var hp := hero.hp
+	boss.target = hero
+	boss.attack_cooldown = 0.06
+	boss._process(dt)
+	_check(boss.art_sprite.texture not in [raised, overhead], "Warden: no remote threat")
+	hero.position = boss.position - Vector2(reach + 2.5, 0)
+	boss._process(dt)
+	_check(boss.visual_moving and boss.art_sprite.texture == raised, "Warden: raise on final approach")
+	_check(is_equal_approx(boss.attack_cooldown, 0.06) and hero.hp == hp, "Warden: approach never consumes cooldown or damage")
+	hero.position.x -= 100.0
+	boss._process(dt)
+	_check(boss.art_sprite.texture not in [raised, overhead], "Warden: revoke on retreat")
+	hero.position = boss.position - Vector2(reach - 2.0, 0)
+	boss.attack_cooldown = 0.18
+	boss._play_hit_feedback(hero.global_position, "mage", true)
+	boss.apply_hit_stop(0.02)
+	boss._process(dt)
+	_check(boss.frame_state == "hit" and boss.hit_flash_time > 0.0 and boss.art_sprite.texture == raised, "Warden: hit feedback keeps the raised staff")
+	_check(is_equal_approx(boss.attack_cooldown, 0.18) and boss.rim_sprite.texture == raised, "Warden: freeze and outline follow preparation")
+	boss._process(dt)
+	for i in 6:
+		boss._process(dt)
+	_check(boss.art_sprite.texture == overhead and hero.hp == hp, "Warden: second pose before damage")
+	for i in 4:
+		boss._process(dt)
+	_check(boss.art_sprite.texture == overhead and hero.hp == hp, "Warden: no premature arc")
+	boss._process(dt)
+	_check(boss.art_sprite.texture == contact and hero.hp < hp, "Warden: contact coincides with HP loss")
+	_check(is_equal_approx(boss.attack_cooldown, boss.attack_interval), "Warden: real interval restored")
+	await _close_fixture()
+
+	_fixture(true, true)
+	boss = _unit("bone_warden", 1, Vector2(480, 330), true)
+	hero = _unit("knight", 0, Vector2(435, 330))
+	boss.target = hero
+	boss.attack_cooldown = 0.07
+	boss._process(dt)
+	_check(boss.visual_moving and boss.art_sprite.texture == overhead, "Warden: separation cannot mask the impending swing")
+	hero.alive = false
+	boss._process(dt)
+	_check(boss.target == null and boss.art_sprite.texture not in [raised, overhead], "Warden: revoke on lost target")
+	await _close_fixture()
+
+	for polished in [false, true]:
+		_fixture(not polished, true)
+		boss = _unit("bone_warden", 1, Vector2(480, 330), polished)
+		hero = _unit("knight", 0, Vector2(405, 330))
+		boss.target = hero
+		boss.attack_cooldown = 0.15
+		boss._process(dt)
+		_check(boss.art_sprite.texture != boss.sprite_frames.get_frame_texture("attack", 0), "Warden: legacy art and disabled live feedback stay unchanged")
+		await _close_fixture()
+
+	_fixture(true, true)
+	var gart := _unit("gart", 1, Vector2(480, 330), true)
+	hero = _unit("knight", 0, Vector2(410, 330))
+	gart.target = hero
+	for cel in [1, 2]:
+		gart.attack_cooldown = 0.30 if cel == 1 else 0.12
+		gart._readability_windup(hero)
+		_check(gart.art_sprite.texture == gart.sprite_frames.get_frame_texture("attack", cel), "Gart: retained live preparation " + str(cel))
+	await _close_fixture()
+
 
 func _campaign_ranged_roles() -> void:
 	var subjects := {

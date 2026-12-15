@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Bone Warden · 2026-12-15** — The Act I boss now lifts his staff and draws it back before striking, even during the last step or when taking a hit. The approved V3 sheet, strike times, damage and phase change are unchanged. [Side-by-side evidence](docs/qa/WARDEN_RHYTHM_31.md).
+
 **Combat 2.5 / 2026-12-15** Bone Ritual Knight now prepares while closing the last short gap, holds extension and recovers in the existing C3 poses. A brief local glint follows the attack. Added combat25 to the QA Hub.
 
 **Combat 2.4 / 2026-12-15** Bone Ritual uses the existing C3 Mage follow-through and Ranger draw and recovery frames. Added a matching F6 combat24 entry and kept combat23 for direct comparison.
