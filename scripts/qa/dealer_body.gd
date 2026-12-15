@@ -11,6 +11,10 @@ var lids: Array[int] = []
 var irises: Array[int] = []
 var brows: Array[int] = []
 var glance := 0.0
+var head_follow := 0.0
+var face_layers: Array[ShaderMaterial] = []
+var sleeves: Array[ShaderMaterial] = []
+var expression := Vector4.ZERO
 var digits: Array[int] = []
 var portrait: MeshInstance3D
 
@@ -103,14 +107,21 @@ void fragment() {
 	float digits_mask = smoothstep(0.175,0.235,UV.x);
 	// Band-limit the pores before the knuckles recede to a few pixels.
 	vec2 grain_uv = mat2(vec2(0.84,0.54),vec2(-0.54,0.84))*UV;
-	float detail = 1.0-smoothstep(0.5,1.5,length(fwidth(UV))*310.0);
+	float detail = 1.0-smoothstep(0.38,1.25,length(fwidth(UV))*162.0);
 	float pores = mix(0.5,skin_grain(grain_uv*vec2(295.0,354.0)),detail);
 	float patina = skin_grain(grain_uv*vec2(56.0,84.0));
-	float pigment = 0.90+0.12*pores+0.078*patina+0.042*sin(36.0*UV.x+5.0*sin(y*23.0));
+	float pigment = 0.82+0.18*pores+0.16*patina;
+	// Cluster pigment in the exposed back of the hand, away from the nails.
+	float freckled=smoothstep(0.14,0.28,y)*(1.0-smoothstep(0.43,0.64,y));
+	float speck=skin_grain(grain_uv*vec2(128.0,142.0));
+	float stain=freckled*smoothstep(0.66,0.91,speck+0.21*(patina-0.5));
+	pigment*=1.0-0.26*stain*detail;
 	along+=0.004*sin(173.0*UV.x+21.0*y)+0.002*sin(332.0*UV.x-17.0*y);
 	float fold = min(abs(along-0.476),abs(along-0.752));
 	float aa = clamp(fwidth(along),0.012,0.125);
-	float bend = digits_mask*(1.0-smoothstep(0.009,0.018+aa*0.51,fold));
+	float bend = digits_mask*(1.0-smoothstep(0.007,0.015+aa*0.51,fold))*min(1.0,0.038/aa);
+	float split=abs(fold-0.051-0.011*sin(196.0*UV.x+along*17.0));
+	float fine_bend=digits_mask*(1.0-smoothstep(0.002,0.008+aa*0.43,split))*detail;
 	float crown = exp(-pow(abs(along-0.455)*11.0,2.0));
 	float cuticle = digits_mask*(1.0-smoothstep(0.008,0.013+aa*0.53,abs(along-0.85)));
 	float tendon = smoothstep(0.19,0.40,y)*(1.0-smoothstep(0.44,0.70,y))*ridge;
@@ -134,10 +145,10 @@ void fragment() {
 	float axis_thumb=y-0.50-0.48*(UV.x-0.097)+0.004*sin(UV.x*86.0);
 	float thumb_joint=thumb*exp(-pow(abs(axis_thumb)*21.0,2.0));
 	float thumb_fold=thumb_joint*(1.0-smoothstep(0.001,0.004+fwidth(y),min(abs(axis_thumb),abs(axis_thumb-0.013))));
-	float creases=0.24*bend+0.13*worn*detail+0.17*age+0.57*thumb_fold;
+	float creases=0.21*bend+0.15*fine_bend+0.10*worn*detail+0.22*age+0.47*thumb_fold;
 	base*=1.0+0.08*thumb_joint-0.11*thumb_fold;
 	base*=vec3(1.0)-vec3(0.19,0.39,0.42)*creases;
-	float relief=0.39*vein+0.26*pores-0.51*bend-0.21*worn+0.31*tendon-0.62*thumb_fold;
+	float relief=0.31*vein+0.39*pores-0.26*bend-0.12*worn+0.25*tendon-0.33*thumb_fold-0.14*fine_bend;
 	NORMAL=normalize(NORMAL+vec3(-dFdx(relief),dFdy(relief),0.0)*detail*0.85);
 	// The inter-finger and ring shadows travel with the hand. Sample
 	// world light with the current skinned normal during a dismissal.
@@ -147,16 +158,26 @@ void fragment() {
 	float window = pow(max(0.0,dot(n,normalize(vec3(0.88,0.51,-0.21)))),2.0)*COLOR.b;
 	float warm = (0.45+0.55*COLOR.a)*smoothstep(0.25,0.76,y);
 	vec3 flesh = base*vec3(0.98,1.02,1.04)*tone*occlusion*pigment;
-	flesh += joint*vec3(0.070,0.030,0.016);
+	float vascular=clamp(0.62*joint+0.51*pad+0.46*crown+0.23*thumb_joint,0.0,1.0);
+	flesh*=vec3(1.0+0.069*vascular,1.0-0.072*vascular,1.0-0.093*vascular);
+	flesh+=joint*vec3(0.043,0.016,0.012);
 	ALBEDO = flesh*contact*(1.0-0.46*edge);
 	EMISSION = (vec3(0.137,0.075,0.038)*candle*(0.46+edge)
 		+vec3(0.13,0.17,0.24)*window*(0.22+edge)
 		+flesh*vec3(0.23,0.17,0.13)*warm)*contact;
-	ROUGHNESS = clamp(0.70-0.10*joint-0.08*crown+0.08*pores,0.55,0.85);
-	SPECULAR = 0.16;
+	// The raised knuckle catches the high window. Let the much softer
+	// candle bounce reach the turning edge of a finger without filling the gaps.
+	vec3 view_n=normalize(mat3(INV_VIEW_MATRIX)*VIEW);
+	vec3 halfway=normalize(view_n+normalize(vec3(0.53,0.93,-0.52)));
+	float sheen=pow(clamp(dot(n,halfway),0.0,1.0),18.0);
+	float thin=smoothstep(0.48,0.84,y)*(1.0-smoothstep(0.89,0.96,y));
+	EMISSION+=contact*occlusion*(vec3(0.085,0.103,0.139)*sheen*(0.25+0.75*COLOR.b)
+		+vec3(0.10,0.038,0.021)*(thin+0.40*joint)*edge*(0.44+0.56*COLOR.a));
+	ROUGHNESS=clamp(0.63-0.12*joint-0.08*crown+0.12*pores+0.08*bend,0.48,0.84);
+	SPECULAR=0.22;
 }
 """
-	skin.set_shader_parameter("complexion", Color("80523e"))
+	skin.set_shader_parameter("complexion", Color("78503f"))
 	var nail := ShaderMaterial.new()
 	nail.shader = Shader.new()
 	nail.shader.code = """
@@ -228,8 +249,10 @@ void fragment(){
 	ROUGHNESS=0.52;
 	METALLIC=0.53;
 	SPECULAR=0.20;
-	EMISSION=vec3(0.43,0.26,0.11)*(0.21+0.89*key*COLOR.g+0.26*COLOR.a)
-		+vec3(0.25,0.21,0.16)*rim*COLOR.b;
+	vec3 r=normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL));
+	float glint=pow(max(0.0,dot(r,normalize(vec3(-0.81,0.57,0.22)))),8.0);
+	EMISSION=vec3(0.391,0.245,0.12)*(0.118+0.89*key*COLOR.g+0.22*COLOR.a)
+		+vec3(0.30,0.26,0.205)*rim*COLOR.b+vec3(0.72,0.55,0.30)*glint*COLOR.g;
 }
 """
 	for mesh: MeshInstance3D in meshes:
@@ -270,6 +293,31 @@ void fragment(){
 						mesh.set_surface_override_material(i, lining)
 	return meshes.size() == 10
 
+# Bind-space UV2 is shared by the skin, moustache, beard and guard hair.
+# Paired corner lifts, corrugator tension and lower-lid pressure use the same
+# offsets on both layers, including at the join above the lip.
+const FACE_MOTION := """
+uniform vec4 muscle;
+void vertex(){
+	float x=UV2.x-0.5;
+	float y=3.0*(1.0-UV2.y);
+	float ax=abs(x);
+	float side=mix(muscle.x,muscle.y,smoothstep(-0.036,0.036,x));
+	float cheek=exp(-pow(abs((ax-0.162)*10.5),2.0)-pow(abs((y-1.94)*13.0),2.0));
+	float corner=exp(-pow(abs((ax-0.093)*13.3),2.0)-pow(abs((y-1.746)*13.7),2.0));
+	float nose=exp(-pow(abs((ax-0.057)*28.0),2.0)-pow(abs((y-1.847)*25.0),2.0));
+	float lower=exp(-pow(abs((ax-0.137)*15.0),2.0)-pow(abs((y-2.011)*56.0),2.0));
+	float jaw=exp(-pow(abs(x*6.1),2.0)-pow(abs((y-1.675)*16.0),2.0));
+	float front=smoothstep(0.42,0.65,VERTEX.z);
+	float crease=exp(-pow(abs(x*14.0),2.0)-pow(abs((y-2.112)*23.0),2.0))*muscle.z;
+	float lift=side*(0.033*corner+0.014*cheek+0.009*nose);
+	float squeeze=(0.005*side+0.006*muscle.w)*lower;
+	VERTEX.y+=front*(lift+squeeze-0.008*crease-0.009*jaw*muscle.z);
+	VERTEX.x+=front*smoothstep(0.0,0.036,ax)*sign(x)*(side*(0.010*corner+0.006*nose)-0.005*crease);
+	VERTEX.z+=front*(side*(0.013*cheek+0.004*nose)+0.005*crease+0.52*squeeze);
+}
+"""
+
 func reveal_head(ink: Material) -> void:
 	# Preserve the modeled eyes, skin, lips and hair as distinct lit surfaces.
 	var shader := Shader.new()
@@ -281,13 +329,22 @@ uniform float shine;
 uniform sampler2D sculpt : source_color, filter_linear_mipmap, repeat_disable;
 uniform float painted;
 uniform float locks;
+uniform float flesh;
+""" + FACE_MOTION + """
+float feature(vec2 delta){
+	return exp(-dot(delta,delta));
+}
+float wrinkle(float d,float width){
+	float w=width+0.49*min(0.026,fwidth(d));
+	return exp(-d*d/(w*w))*width/w;
+}
 void fragment(){
 	float x = UV2.x-0.5;
 	float y = (1.0-UV2.y)*3.0;
 	// Rest-space coordinates stay on the face through turns. Only the
 	// occlusion is baked. Direct and grazing light follow the animated pose.
 	float center=1.0-smoothstep(0.14,0.32,abs(x));
-	float hood=1.0-0.81*smoothstep(2.036,2.208,y+abs(x)*0.20);
+	float hood=1.0-0.80*smoothstep(2.074,2.249,y+abs(x)*0.21);
 	float orbit=length(vec2((abs(x)-0.13)*9.2,(y-2.047)*17.0));
 	float socket=1.0-smoothstep(0.19,1.19,orbit);
 	float nose=exp(-pow(abs(x)*24.0,2.0)-pow(abs(y-1.94)*11.0,2.0));
@@ -319,14 +376,52 @@ void fragment(){
 	float replace_uv=coarse*max(smoothstep(1.53,1.686,y),smoothstep(0.15,0.231,abs(x)));
 	vec3 texel=texture(sculpt,mix(UV,tile,replace_uv),-0.16+0.86*locks*far_field).rgb;
 	vec3 grey=vec3(dot(texel,vec3(0.23,0.64,0.13)));
-	vec3 skin=mix(texel,grey,0.24)*vec3(0.92,1.01,1.07);
-	skin*=mix(vec3(1.0),vec3(1.09,0.94,0.87),cheek);
-	float veil=hood*(0.18+0.82*center)*(1.0-0.29*socket);
+	// The existing face map supplies pigmentation and fine height. Let
+	// the animated compression change the shape of the wrinkle shadows.
+	float ax=abs(x);
+	float lift=mix(muscle.x,muscle.y,smoothstep(-0.038,0.038,x));
+	float bag=y-2.005-1.96*(ax-0.13)*(ax-0.13);
+	float orbital=feature(vec2((ax-0.142)*13.0,(y-2.00)*24.0));
+	float fan=feature(vec2((ax-0.217)*23.0,(y-2.023)*29.0));
+	float track=0.077+0.52*(1.86-y)+0.009*sin(y*28.0)-0.005*lift;
+	float nasolabial=feature(vec2((ax-track)*31.0,(y-1.831)*14.0));
+	float crease=wrinkle(ax-track,0.0058)*nasolabial*(0.51+0.49*lift);
+	float outer=y-2.033+0.095*(ax-0.194);
+	crease+=(wrinkle(outer+0.34*(ax-0.19),0.0023)+wrinkle(outer-0.37*(ax-0.19),0.0020))
+		*fan*(0.23+0.51*lift+0.26*muscle.w);
+	crease+=orbital*(wrinkle(bag,0.0034)+0.61*wrinkle(bag+0.014,0.0027))*(0.35+0.45*muscle.w);
+	float pinch=ax-0.020-0.16*(y-2.096)-0.003*sin(73.0*y);
+	crease+=wrinkle(pinch,0.0042)*feature(vec2(x*10.0,(y-2.132)*17.0))*(0.36+0.58*muscle.z);
+	vec3 skin=mix(texel,grey,0.33)*vec3(0.93,1.018,1.106);
+	float flush=0.81*cheek+0.86*nose+0.28*nasolabial;
+	skin*=vec3(1.0+0.047*flush,1.0-0.043*flush,1.0-0.042*flush);
+	skin*=vec3(1.0)-vec3(0.12,0.21,0.22)*crease;
+	skin*=mix(vec3(1.0),vec3(0.93,0.93,1.036),orbital);
+	float grain=1.0-smoothstep(0.0021,0.0064,footprint);
+	float relief=grey.r*0.83-0.085*crease;
+	vec2 delta=vec2(-dFdx(relief),dFdy(relief));
+	vec3 softened=normalize(NORMAL+vec3(clamp(delta,vec2(-0.11),vec2(0.11)),0.0)*grain*1.22);
+	NORMAL=normalize(mix(NORMAL,softened,flesh));
+	float veil=hood*(0.17+0.83*center)*(1.0-0.15*socket);
 	vec3 diffuse=skin*(0.50+0.45*warm+0.13*nose)*veil*ao;
 	// Low candle bounce reaches the lower eyelids under the visor.
 	vec3 scatter=skin*(vec3(0.36,0.255,0.17)*warm+vec3(0.23,0.175,0.143)*bounce
 		+vec3(0.08,0.105,0.155)*(0.28+cool))*veil*ao;
-	scatter+=vec3(0.075,0.044,0.026)*nose*warm;
+	scatter+=vec3(0.037,0.023,0.018)*nose*warm;
+	// Broad red falloff across the terminator, with a narrower, cooler
+	// reflection on the bridge, upper lip and zygomatic ridge.
+	vec3 view_n=normalize(mat3(INV_VIEW_MATRIX)*VIEW);
+	vec3 incident=normalize(vec3(-0.73,0.50,0.71));
+	vec3 skin_n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
+	float wrap=clamp((dot(skin_n,incident)+0.46)/1.46,0.0,1.0);
+	float transmission=wrap*(1.0-warm)*(0.42+0.58*COLOR.r);
+	float shine_zone=clamp(nose+cheek*0.66+0.42*orbital,0.0,1.0);
+	float edge_light=pow(max(0.0,dot(skin_n,normalize(vec3(0.94,0.31,0.23)))),3.0);
+	float gloss=pow(clamp(dot(skin_n,normalize(incident+view_n)),0.0,1.0),21.0);
+	vec3 sheen=vec3(0.10,0.082,0.062)*gloss*(0.38+shine_zone)*(0.26+0.74*COLOR.g);
+	scatter+=veil*flesh*(skin*vec3(0.32,0.141,0.096)*transmission+sheen+
+		vec3(0.057,0.102,0.167)*edge_light*(0.20+0.80*COLOR.b)+skin*orbital*0.108);
+	diffuse*=1.0-0.08*nose*flesh;
 	vec3 silver=mix(texel,grey,0.83)*vec3(1.02,1.035,1.10);
 	// A few long grizzled streaks follow the direction of growth. Fade
 	// to the mapped colour once the strands become subpixel.
@@ -345,7 +440,8 @@ void fragment(){
 	ALBEDO=mix(under,pigment.rgb*0.71,shine);
 	EMISSION=mix(scatter,glint,locks)*painted+pigment.rgb*shine*(0.30+0.21*shine);
 	SPECULAR=mix(0.105*veil*ao,0.015,locks)+0.15*shine;
-	ROUGHNESS=0.73+0.25*locks-0.37*shine;
+	ROUGHNESS=0.73+0.25*locks-0.37*shine-0.19*flesh*shine_zone;
+	SPECULAR+=0.106*flesh*shine_zone*veil;
 	// Keep the back of the cheek and mouth seam inside the hood shadow.
 	float corner=smoothstep(0.064,0.097,abs(x))*exp(-pow(abs(y-1.733)*24.0,2.0));
 	float falloff=(1.0-0.88*corner)*(1.0-0.91*smoothstep(0.238,0.315,abs(x)));
@@ -360,11 +456,15 @@ void fragment(){
 		// Blend to the recessed eyelid outside the corneal aperture. A
 		// discard here left a black triangular gap at each outer corner.
 		float opening=1.0-smoothstep(0.76,1.02,oval);
-		vec2 lid_uv=vec2(0.5+x*1.26,(y<2.043?477.0:387.0)/1536.0);
-		vec3 eyelid=texture(sculpt,lid_uv,0.25).rgb*vec3(0.57,0.55,0.55)*veil;
+		// Continue the model's actual eyelid atlas across its recessed
+		// corners, including the slack lower edge on a sideways glance.
+		float atlas_y=429.0+(2.044-y)*1398.0;
+		atlas_y=y<2.043?max(474.0,atlas_y):min(390.0,atlas_y);
+		vec2 lid_uv=vec2(0.5+x*1.26,atlas_y/1536.0);
+		vec3 eyelid=texture(sculpt,lid_uv,0.42).rgb*vec3(0.68,0.66,0.69)*veil;
 		float wet=(1.0-0.59*smoothstep(0.25,1.0,oval))*(1.0-0.48*smoothstep(-0.3,1.0,v));
-		ALBEDO=mix(eyelid,vec3(0.28,0.22,0.175)*wet,opening);
-		EMISSION=mix(eyelid*0.39,vec3(0.132,0.116,0.108)*wet,opening);
+		ALBEDO=mix(eyelid,vec3(0.34,0.28,0.225)*wet,opening);
+		EMISSION=mix(eyelid*0.48,vec3(0.165,0.138,0.116)*wet,opening);
 		SPECULAR=0.085;
 		ROUGHNESS=0.49;
 	}
@@ -376,7 +476,7 @@ void fragment(){
 		iris*=0.93+0.13*sin(18.0*ray+0.6*sin(ray*5.0))*(1.0-smoothstep(0.1,0.4,fwidth(ray)));
 		float amber=1.0-step(0.72,pigment.r);
 		ALBEDO*=mix(1.0,0.48+0.64*iris,amber);
-		EMISSION=mix(EMISSION*1.2,vec3(0.111,0.049,0.014)+vec3(0.43,0.23,0.058)*iris,amber);
+		EMISSION=mix(EMISSION*1.38,vec3(0.090,0.044,0.017)+vec3(0.357,0.176,0.041)*iris,amber);
 	}
 }
 """
@@ -385,6 +485,7 @@ void fragment(){
 	wisps.shader.code = """
 shader_type spatial;
 render_mode cull_disabled, blend_mix, depth_draw_never, shadows_disabled;
+""" + FACE_MOTION + """
 void fragment(){
 	// One material for all 656 tapered strips. Tone is constant per hair.
 	float x=UV2.x-0.5;
@@ -412,6 +513,16 @@ void fragment(){
 	ROUGHNESS=1.0;
 }
 """
+	face_layers.clear()
+	face_layers.append(wisps)
+	# Stock glTF eye pieces carry no albedo. Bind the same full atlas
+	# as the head, never the small D416 painting behind the player UI.
+	var atlas := ink.get_shader_parameter("portrait") as Texture2D
+	for i: int in range(portrait.mesh.get_surface_count()):
+		var surface := portrait.mesh.surface_get_material(i) as StandardMaterial3D
+		if surface != null and surface.resource_name == "Weathered" and surface.albedo_texture != null:
+			atlas = surface.albedo_texture
+			break
 	for index: int in range(portrait.mesh.get_surface_count()):
 		var source := portrait.mesh.surface_get_material(index) as StandardMaterial3D
 		if source == null:
@@ -421,7 +532,9 @@ void fragment(){
 			continue
 		var mat := ShaderMaterial.new()
 		mat.shader = shader
-		mat.set_shader_parameter("sculpt",source.albedo_texture if source.albedo_texture != null else ink.get_shader_parameter("portrait"))
+		mat.set_shader_parameter("sculpt",source.albedo_texture if source.albedo_texture != null else atlas)
+		face_layers.append(mat)
+		mat.set_shader_parameter("flesh",1.0 if source.resource_name == "Weathered" else 0.0)
 		mat.set_shader_parameter("painted",1.0 if source.albedo_texture != null else 0.0)
 		mat.set_shader_parameter("locks",1.0 if source.resource_name in ["IronGrey","Charcoal","Silver"] else 0.0)
 		mat.set_shader_parameter("pigment",source.albedo_color)
@@ -431,6 +544,7 @@ void fragment(){
 		(rig.find_child(part, true, false) as MeshInstance3D).show()
 
 func aim(yaw: float, pitch: float, focus_yaw: float = INF) -> void:
+	head_follow = clampf(yaw / 0.17,-1.0,1.0)
 	glance = clampf((yaw if is_inf(focus_yaw) else focus_yaw) * 8.0,-1.0,1.0)
 	rig.set_bone_pose_rotation(head, Quaternion(Vector3.UP, yaw) * Quaternion(Vector3.RIGHT, pitch))
 
@@ -442,16 +556,28 @@ func pose(time: float, selected: int, beat: float) -> void:
 	var breath := 0.62*sin(time*1.52)+0.38*sin(time*1.17+0.82)
 	var return_gaze := smoothstep(0.30,0.39,fposmod(time,4.8))*(1.0-smoothstep(0.53,0.62,fposmod(time,4.8)))
 	var glance_down := absf(glance)
+	# Eyes lead the turn. The cheek and lip follow the slower neck,
+	# with a brief, one-sided sneer as the host rejects a card.
+	var attended := smoothstep(0.08,0.95,absf(head_follow))
+	var pressure := clampf(0.16+0.09*breath+0.36*attended+0.42*beat,0.0,1.0)
+	var response := 0.54*attended+0.41*beat
+	var bias := 0.5+0.5*head_follow
+	var left := response*(1.0-0.76*bias)
+	var right := response*(0.17+0.74*bias)
+	expression = Vector4(left,right,pressure,clampf(0.36*attended+blink+0.35*beat,0.0,1.0))
+	for layer in face_layers:
+		layer.set_shader_parameter("muscle",expression)
 	for i: int in range(2):
 		var side := -1.0 if i == 0 else 1.0
-		var raised := maxf(0.0,side*glance)
-		var squint := 0.005*glance_down + 0.006*beat
+		var raised := maxf(0.0,side*head_follow)
+		var squint := 0.004*glance_down + 0.004*maxf(0.0,-side*head_follow) + 0.005*beat
 		# Lid and lash move together. The sclera closes toward the lower rim.
 		_offset(lids[i],Vector3(0,-0.044*blink-squint*(1.0-blink),0.007*blink))
 		_offset(eyes[i],Vector3(0,-0.017*blink,0))
 		rig.set_bone_pose_scale(eyes[i],Vector3(1.0,1.0-0.985*blink,1.0))
 		_offset(irises[i],Vector3(0.012*glance*(1.0-0.35*return_gaze),-0.004*glance_down+0.0014*breath,-0.004*side*glance))
-		_offset(brows[i],Vector3(0,0.027*raised-0.009*glance_down-0.012*beat+0.0035*breath*side-0.004*blink,0.0))
+		var arch := 0.040*raised-0.011*attended-0.012*beat+0.005*breath*side-0.004*blink
+		_offset(brows[i],Vector3(-side*0.008*pressure,arch,0.004*raised))
 	rig.set_bone_pose_rotation(beard,Quaternion(Vector3.RIGHT,0.013*sin(time*1.9)+beat*0.047))
 	for index: int in range(digits.size()):
 		var phase := fposmod(time+float(index%4)*0.12+float(index/4)*2.5,5.0)
@@ -461,6 +587,9 @@ func pose(time: float, selected: int, beat: float) -> void:
 	rig.set_bone_pose_rotation(chest, Quaternion(Vector3.UP, 0.005*sin(time*1.35)))
 	for i: int in range(2):
 		var sweep := beat if selected >= 0 and selected != i else 0.0
+		if sleeves.size() == 2:
+			var load_side := left if i == 0 else right
+			sleeves[i].set_shader_parameter("strain",Vector2(sweep,breath+0.66*load_side))
 		var inward := 1.0 if i == 0 else -1.0
 		rig.set_bone_pose_rotation(elbows[i], Quaternion(Vector3.UP, inward*0.14*sweep) * Quaternion(Vector3.RIGHT, -0.19*sweep))
 		rig.set_bone_pose_rotation(wrists[i], Quaternion(Vector3.RIGHT, 0.115*sweep) * Quaternion(Vector3.BACK, inward*0.12*sweep))

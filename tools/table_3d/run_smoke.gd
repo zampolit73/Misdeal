@@ -57,6 +57,35 @@ func _check() -> void:
 	if FABRIC.apply(dealer.rig,stage) != 10:
 		quit(5)
 		return
+	dealer.sleeves = FABRIC.elbow_panels(dealer.rig)
+	if dealer.sleeves.size() != 2 or dealer.sleeves[0] == dealer.sleeves[1]:
+		push_error("Sleeves must gather independently")
+		quit(12)
+		return
+	if dealer.face_layers.size() != dealer.portrait.mesh.get_surface_count():
+		push_error("An expression layer is disconnected")
+		quit(13)
+		return
+	for chosen: int in range(2):
+		dealer.aim(-0.17 if chosen == 0 else 0.17,0.0)
+		dealer.pose(0.50,chosen,1.0)
+		var moving: Vector2 = dealer.sleeves[1-chosen].get_shader_parameter("strain")
+		var pinned: Vector2 = dealer.sleeves[chosen].get_shader_parameter("strain")
+		if moving.x != 1.0 or pinned.x != 0.0 or dealer.expression[chosen] <= dealer.expression[1-chosen]:
+			push_error("Wrong side during dismissal")
+			quit(14)
+			return
+		for layer in dealer.face_layers:
+			if layer.get_shader_parameter("muscle") != dealer.expression:
+				push_error("Expression out of sync")
+				quit(15)
+				return
+	dealer.aim(0.0,0.0)
+	dealer.pose(2.0,-1,0.0)
+	if dealer.expression.w < 0.95 or dealer.expression.x != 0.0 or dealer.expression.y != 0.0:
+		push_error("Blink or return to neutral failed")
+		quit(16)
+		return
 	var trims := 0
 	var visibility_surfaces := 0
 	for node: Node in dealer.rig.get_children():

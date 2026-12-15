@@ -109,7 +109,9 @@ func _ready() -> void:
 	_prepare_review_book()
 	_build_props()
 	if preview_fabric and body_study != null:
-		costume_surfaces = preload("res://scripts/qa/dealer_fabric.gd").apply(body_study.rig, self)
+		var tailoring := preload("res://scripts/qa/dealer_fabric.gd")
+		costume_surfaces = tailoring.apply(body_study.rig, self)
+		body_study.sleeves = tailoring.elbow_panels(body_study.rig)
 		_update_contact()
 		if costume_surfaces == 10 and book_surfaces.size() == 2 and (not capture_mode or _check_book_contact()):
 			print("TABLE_3D_FABRIC_PASS ", costume_surfaces)
