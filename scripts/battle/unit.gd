@@ -31,7 +31,10 @@ const C3_WALK_MAX_PIXELS_PER_SAMPLE := 18.0
 const HIT_RECOVERY_ROLES := ["bone_thrall","skeleton","road_cleaver","road_scout","road_firepot","road_cutthroat","royal_deserter_shield","road_deserter_crossbow","ash_scrivener","bone_marionette","bone_shepherd","bone_warden","crypt_guard","lantern_archer","oil_acolyte","ossuary_lamb","pallbearer","plague_alchemist","road_spearman","unstable_homunculus","road_field_medic"]
 const HIT_RECOVERY_START := 0.185
 var _marionette_closing_speed := 0.0
-const PRIEST_LIFT_TIME := 0.11
+var _bell_lift_target := 0
+var _bell_lift_gap := 0.0
+var _bell_lift_pose := -1
+const RANGED_LIFT_TIME := 0.11
 const MARIONETTE_PREP_TIME := 0.20
 const MARIONETTE_CROUCH_TIME := 0.115
 const MARIONETTE_REACH_TIME := 0.065
@@ -791,8 +794,8 @@ func _process(delta: float) -> void:
 		elif visual_role == "bone_marionette":
 			_present_marionette_windup(Vector2.ZERO, 0.0, false)
 			_sync_rim_visual()
-		elif visual_role == "funeral_priest":
-			_present_priest_windup(Vector2.ZERO, 0.0, false)
+		elif visual_role in ["funeral_priest", "grave_bellkeeper"]:
+			_present_ranged_lift(Vector2.ZERO, 0.0, false)
 			_sync_rim_visual()
 		# A QA original already stationary when hit-stop begins should not
 		# hold an extended walk cel for the rest of the stop. This can only
@@ -876,9 +879,13 @@ func _process(delta: float) -> void:
 	elif visual_role == "bone_marionette":
 		_present_marionette_windup(position - prior_position, delta, pilot_candidate != null)
 	elif visual_role == "funeral_priest":
-		_present_priest_windup(position - prior_position, delta, pilot_candidate != null)
+		_present_ranged_lift(position - prior_position, delta, pilot_candidate != null)
 	_present_walk_settle(position - prior_position, delta)
 	_update_skeletal_footfall(position.distance_to(prior_position), delta)
+	# The bell starts rising during a real stride. Let the existing walking
+	# sample trigger its footstep before swapping the upper-body pose.
+	if visual_role == "grave_bellkeeper":
+		_present_ranged_lift(position - prior_position, delta, pilot_candidate != null)
 	# Only an actual idle drawing may be replaced by the kennel command.
 	# Windup, hit, travel and real attack keep ownership of the image.
 	if qa_command_active and qa_command_texture != null and frame_state == "idle" and not visual_moving and not _facing_pose_locked():
@@ -1208,23 +1215,43 @@ func _present_marionette_windup(displacement: Vector2, motion_delta: float, in_r
 	art_sprite.texture = sprite_frames.get_frame_texture("attack", int(prep[phase]))
 
 
-# Only the drawing changes. In the Procession a Ranger arrow can land
-# while the censer is overhead, two frozen ticks before the spell fires.
-func _present_priest_windup(displacement: Vector2, delta: float, ticking: bool) -> void:
+# The censer and bell both rise on cels 1/2 before contact on 3. A hit
+# may freeze the actor mid-lift. Keep the kick and the actual hit state.
+func _present_ranged_lift(displacement: Vector2, delta: float, ticking: bool) -> void:
 	if not alive or not combat_started or attack_animating or frame_state == "attack" \
 			or attack_cooldown <= 0.0 or attack_cooldown > READABILITY.WINDUP \
 			or not _is_valid_target(target) or qa_contact_frames != null or not _live_enemy_contact_sync():
+		_bell_lift_target = 0
+		_bell_lift_pose = -1
 		return
 	var toward := target.global_position - global_position
+	var distance := toward.length() - target.body_radius
 	var remaining := attack_cooldown
+	var closing := displacement.dot(toward.normalized())
+	var raised := false
+	if visual_role == "grave_bellkeeper":
+		var gap := distance - attack_range
+		var same_target := _bell_lift_target == target.get_instance_id()
+		if delta == 0.0:
+			# Hold only an actual pose through hit-stop, even when the
+			# caster was pinned too close to retreat. A lost target cancels it.
+			if same_target and _bell_lift_pose >= 0 and gap <= maxf(_bell_lift_gap, 0.0) + 0.5:
+				art_sprite.texture = sprite_frames.get_frame_texture("attack", _bell_lift_pose)
+			return
+		if same_target and closing > 0.0:
+			# A hero advancing towards the bell can halve time to contact.
+			closing = maxf(closing, minf(_bell_lift_gap - gap, closing * 2.5))
+		# If the hero stops advancing, do not play the lift backwards.
+		raised = same_target and _bell_lift_pose == 2 and gap <= _bell_lift_gap + 0.5
+		_bell_lift_target = target.get_instance_id()
+		_bell_lift_gap = gap
+		_bell_lift_pose = -1
 	if not ticking:
-		var distance := toward.length() - target.body_radius
-		# The priest has a minimum range. A retreat must never signal a cast.
+		# Both roles have a minimum range. A retreat must never signal a cast.
 		if distance < minimum_range:
 			return
 		if delta > 0.0:
 			# Outside range the cooldown pauses until the last step finishes.
-			var closing := displacement.dot(toward.normalized())
 			if closing <= 0.0:
 				return
 			remaining += maxf(0.0, distance - attack_range) * delta / closing
@@ -1237,12 +1264,15 @@ func _present_priest_windup(displacement: Vector2, delta: float, ticking: bool) 
 		_face_contact_target(target)
 	if absf(toward.x) > 0.5 and art_sprite.flip_h != (toward.x < 0.0):
 		return
-	var prep: Array = ENEMY_CONTACT_POSES["funeral_priest"]["prep"]
-	art_sprite.texture = sprite_frames.get_frame_texture("attack", int(prep[0 if remaining > PRIEST_LIFT_TIME else 1]))
+	var prep: Array = ENEMY_CONTACT_POSES[visual_role]["prep"]
+	var pose := int(prep[1 if raised or remaining <= RANGED_LIFT_TIME else 0])
+	if visual_role == "grave_bellkeeper":
+		_bell_lift_pose = pose
+	art_sprite.texture = sprite_frames.get_frame_texture("attack", pose)
 
 
 func _readability_windup(candidate: BattleUnit) -> void:
-	if (visual_role not in ["bone_marionette", "funeral_priest"] or qa_contact_frames != null) and _live_enemy_contact_sync() and not _facing_pose_locked() and not visual_moving \
+	if (visual_role not in ["bone_marionette", "funeral_priest", "grave_bellkeeper"] or qa_contact_frames != null) and _live_enemy_contact_sync() and not _facing_pose_locked() and not visual_moving \
 			and is_instance_valid(candidate) and candidate == target and _is_valid_target(candidate) \
 			and attack_cooldown > 0.0 and attack_cooldown <= READABILITY.WINDUP:
 		_face_contact_target(candidate)

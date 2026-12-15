@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Grave Bellkeeper 3.4 · 2026-12-16** [Last Bell with Jack](qa/BELL_RHYTHM_34.md) now shows 13, 13, 18, 16 and 15 consecutive windup frames at 60 fps. All 91 strikes in 18 headless runs show preparation up to contact, previously 59. Both viewport pairs match in combat and sound. The two casters still overlap briefly.
+
 **Act I battle visibility · 2026-12-16** [Swarm and Gate](qa/ACT1_CROWD_MOTION.md) now use the existing 2.5 presentation stage in campaign battles. Two enemy deployments, nine parties and two orders per encounter matched the prior simulation and sound requests in 72 paired tests.
 
 **Travel 2.15 · 2026-12-16** Successful bridge rushes keep moving. Failed rushes stagger the stop and recovery. Jack stays on his board. Bridge footsteps now use wood. [Bridge recordings](qa/travel_road_v5/bridge_rush.md)

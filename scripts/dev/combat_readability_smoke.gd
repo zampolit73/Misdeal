@@ -172,10 +172,89 @@ func _run() -> void:
 	await _warden_anticipation()
 	await _marionette_anticipation()
 	await _priest_anticipation()
+	await _bell_anticipation()
 	await _campaign_ranged_roles()
 	await _qa_routes()
 	print("COMBAT_READABILITY: ", checks - failures.size(), "/", checks)
 	quit(0 if failures.is_empty() else 1)
+
+func _bell_anticipation() -> void:
+	var dt := 1.0 / 60.0
+	_fixture(true, true)
+	var bell := _unit("grave_bellkeeper", 1, Vector2(520, 330), true)
+	var mage := _unit("mage", 0, Vector2(210, 330))
+	var reach := bell.attack_range + mage.body_radius
+	var hp := mage.hp
+	var row: Array[Texture2D] = []
+	for i in 6:
+		row.append(bell.sprite_frames.get_frame_texture("attack", i))
+	bell.target = mage
+	bell.attack_cooldown = 0.065
+	bell._process(dt)
+	_check(bell.art_sprite.texture not in row, "Bell: no remote anticipation")
+	mage.position = bell.position - Vector2(reach + 9.0, 0)
+	bell._process(dt)
+	_check(bell.visual_moving and bell.art_sprite.texture == row[1], "Bell: begin the swing on the last step")
+	_check(is_equal_approx(bell.attack_cooldown, 0.065) and mage.hp == hp, "Bell: approach preserves cooldown and health")
+	bell.apply_hit_stop(0.01)
+	bell._process(dt)
+	_check(bell.art_sprite.texture == row[1] and bell.attack_cooldown == 0.065, "Bell: hold the last approaching step during hit-stop")
+	mage.position.x -= 70.0
+	bell._process(dt)
+	_check(bell.art_sprite.texture not in row, "Bell: target escaped")
+	mage.position = bell.position - Vector2(bell.minimum_range + mage.body_radius - 12.0, 0)
+	var start := bell.position.x
+	bell._process(dt)
+	_check(bell.position.x > start and bell.art_sprite.texture not in row, "Bell: retreat is not a cast")
+	var ally := _unit("bone_thrall", 1, bell.position + Vector2(90, 0), true)
+	ally.hp -= 24.0
+	var wounded := ally.hp
+	bell.support_cooldown = 0.01
+	mage.position = bell.position - Vector2(reach - 2.0, 0)
+	bell._process(dt)
+	_check(bell.art_sprite.texture == row[2] and mage.hp == hp, "Bell: lift before damage")
+	_check(ally.hp == wounded + bell.support_heal_amount and bell.support_cooldown == bell.support_heal_interval, "Bell: heal during the lift")
+	bell._play_hit_feedback(mage.global_position, "ranger")
+	bell.apply_hit_stop(0.025)
+	var remaining := bell.attack_cooldown
+	for i in 2:
+		bell._process(dt)
+		_check(bell.frame_state == "hit" and bell.hit_flash_time > 0.0 and bell.art_sprite.texture == row[2], "Bell: preserve lift and hit feedback while frozen")
+		_check(bell.attack_cooldown == remaining and mage.hp == hp, "Bell: hit-stop cannot advance the strike")
+	for i in 2:
+		bell._process(dt)
+		_check(bell.art_sprite.texture == row[2] and mage.hp == hp, "Bell: hold lift until contact")
+	bell._process(dt)
+	_check(bell.art_sprite.texture == row[3] and mage.hp < hp, "Bell: extend on the damage tick")
+	var after := mage.hp
+	for i in 7:
+		bell._process(dt)
+	_check(bell.art_sprite.texture == row[4] and mage.hp == after, "Bell: lower the bell without a second hit")
+	await _close_fixture()
+
+	_fixture(true, true)
+	bell = _unit("grave_bellkeeper", 1, Vector2(520, 330), true)
+	mage = _unit("mage", 0, Vector2(370, 330))
+	bell.target = mage
+	bell.attack_cooldown = 0.14
+	bell._process(dt)
+	_check(bell.art_sprite.texture == row[1], "Bell: stationary gather")
+	mage.alive = false
+	bell._process(dt)
+	_check(bell.target == null and bell.art_sprite.texture not in row, "Bell: clear lift on lost target")
+	await _close_fixture()
+
+	for polished in [false, true]:
+		_fixture(not polished, true)
+		bell = _unit("grave_bellkeeper", 1, Vector2(520, 330), polished)
+		mage = _unit("mage", 0, Vector2(370, 330))
+		bell.target = mage
+		bell.attack_cooldown = 0.06
+		bell._play_hit_feedback(mage.global_position, "ranger")
+		bell._process(dt)
+		_check(bell.art_sprite.texture != bell.sprite_frames.get_frame_texture("attack", 2), "Bell: leave legacy and disabled feedback alone")
+		await _close_fixture()
+
 
 func _priest_anticipation() -> void:
 	var dt := 1.0 / 60.0
