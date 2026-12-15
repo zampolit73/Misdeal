@@ -3,6 +3,9 @@ extends "res://scripts/qa/table_3d_prototype.gd"
 ## table master. Only the distant city is planar, behind walkable-depth bays.
 var bronze: Material
 var wick_shader: Shader
+# The fixed campaign camera looks past the dealer's desk candelabra.
+# Keep the free-orbit hall at its original spacing.
+var bay_offset := 0.0
 
 func _build_room() -> void:
 	if approved_art == null:
@@ -11,17 +14,17 @@ func _build_room() -> void:
 	bronze = _surface(Color("8d5634"), 0.64, 0.49, 1)
 	stone = _surface(Color("39313b"), 0.08, 0.88, 5)
 	_box(self, Vector3(20, 0.24, 22), Vector3(0, -0.12, 0), stone)
-	_box(self, Vector3(4.45, 9, 0.7), Vector3(0, 4.5, -6.4), masonry)
+	_box(self, Vector3(4.45 + 2.0*bay_offset, 9, 0.7), Vector3(0, 4.5, -6.4), masonry)
 	for side: float in [-1.0, 1.0]:
-		_box(self, Vector3(3.6, 9, 0.7), Vector3(7.61*side,4.5,-6.4), masonry)
+		_box(self, Vector3(3.6-bay_offset, 9, 0.7), Vector3((7.61+0.5*bay_offset)*side,4.5,-6.4), masonry)
 		_box(self, Vector3(0.5, 9, 16), Vector3(7.8*side,4.5,-1), masonry)
 		_bay(side)
 		_standard(side)
-		_pier(Vector3(5.92*side,0,-2.45),0.41)
+		_pier(Vector3((5.92+bay_offset)*side,0,-2.45),0.41)
 		_pier(Vector3(6.48*side,0,0.48),0.52)
 		_floor_candelabrum(Vector3(side*4.45, 0, -1.05))
 		_add_bay_light(Vector3(side*4.68,2.66,-1.48),Color("ff792e"),0.77,3.32)
-		_add_bay_light(Vector3(side*4.23,3.5,-6.55),Color("789bdb"),1.5,4.2)
+		_add_bay_light(Vector3(side*(4.23+bay_offset),3.5,-6.55),Color("789bdb"),1.5,4.2)
 		# Candle shelves on the two piers nearest the throne.
 		_box(self,Vector3(1.1,0.14,0.75),Vector3(side*2.02,2.78,-5.54),bronze)
 		_box(self,Vector3(0.74,0.3,0.6),Vector3(side*2.02,2.59,-5.72),stone)
@@ -40,7 +43,7 @@ func _pier(p: Vector3, r: float) -> void:
 		_cylinder(self,r*0.13,r*0.16,3.6,p+Vector3(cos(a)*r,2.12,sin(a)*r),stone,8)
 
 func _bay(side: float) -> void:
-	var x := side*4.0
+	var x := side*(4.0+bay_offset)
 	# The crop ends before the banner and starts beyond the HUD's right edge.
 	var rect := Rect2i(958, 0, 115, 245) if side > 0 else Rect2i(958, 22, 102, 221)
 	var city := approved_art.get_region(rect)
@@ -54,6 +57,11 @@ func _bay(side: float) -> void:
 	var plane := QuadMesh.new()
 	plane.size = Vector2(5.18,5.92)
 	var skyline := _mesh(self,plane,Vector3(side*4.84,3.66,-9.65),paint)
+	if bay_offset > 0.0:
+		# Register the spire behind the opening, leaving room for parallax.
+		skyline.position = Vector3(x*1.19,4.09,-9.65)
+		plane.size = Vector2(4.34,5.16)
+		paint.albedo_color = Color("c6cee0")
 	skyline.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for edge: float in [-1.0,1.0]:
 		_box(self,Vector3(0.45,8.0,3.45),Vector3(x+edge*2.03,4,-7.78),masonry)

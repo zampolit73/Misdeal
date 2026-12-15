@@ -119,10 +119,12 @@ func _build_room() -> void:
 func _build_gallery() -> void:
 	# Continue the block courses across the walls, with rounded mortar
 	# joints and spill from the two bays. Keep their value below the face.
+	bay_offset = 1.52
 	masonry = _weathered_blocks()
 	super._build_room()
 	if bronze == null:
 		return
+	_dress_gallery()
 	var oak := _surface(Color("512619"), 0.04, 0.62, 2)
 	var recess := _mat(Color("1d1010"))
 	for side: float in [-1.0, 1.0]:
@@ -150,6 +152,118 @@ func _build_gallery() -> void:
 		_box(desk,Vector3(2.07,0.019,0.093),Vector3(0,0.083,0.79),gold)
 		for x: float in [-0.93,-0.77,0.77,0.93]:
 			_sphere(desk,Vector3(x,-0.067,0.815),Vector3.ONE*0.052,gold)
+
+var banner_silk: ShaderMaterial
+
+func _standard(side: float) -> void:
+	# Only the weave and seal come from D416. Cut the points in the mesh.
+	if banner_silk == null:
+		var seal := approved_art.get_region(Rect2i(1109,66,85,94))
+		seal.generate_mipmaps()
+		banner_silk = ShaderMaterial.new()
+		banner_silk.shader = Shader.new()
+		banner_silk.shader.code = """
+shader_type spatial;
+render_mode unshaded, cull_disabled;
+uniform sampler2D imprint : source_color, filter_linear_mipmap, repeat_disable;
+uniform float draft;
+void vertex(){
+	float free_end=UV.y*UV.y;
+	float phase=draft+VERTEX.x*0.88-UV.y*3.1;
+	VERTEX.z+=free_end*(0.115*sin(phase)+0.04*sin(phase*1.89+UV.x*9.0));
+	VERTEX.x+=free_end*0.041*sin(phase*0.74);
+}
+void fragment(){
+	float u=UV.x;
+	float v=UV.y;
+	float folds=0.77+0.17*sin(u*30.0+0.54*v)+0.10*cos(u*52.0-0.67*v);
+	vec2 uv=vec2(u,clamp((v-0.319)*2.03,0.014,0.985));
+	vec3 dye=texture(imprint,uv).rgb;
+	float selvedge=1.0-smoothstep(0.005,0.016,abs(min(u,1.0-u)-0.047));
+	float warm=smoothstep(0.42,0.99,v);
+	ALBEDO=(dye*vec3(1.16,0.72,0.61)+vec3(0.065,0.008,0.011)
+		+vec3(0.24,0.077,0.022)*selvedge)*folds*(0.63+0.53*warm);
+}
+"""
+		banner_silk.set_shader_parameter("imprint",ImageTexture.create_from_image(seal))
+	var fabric := SurfaceTool.new()
+	fabric.begin(Mesh.PRIMITIVE_TRIANGLES)
+	const ROWS := 12
+	for i: int in range(65):
+		var u := i/64.0
+		var tip := 1.18*absf(u*2.0-1.0)+0.27*absf(sin(7.0*PI*u))+0.16*absf(sin(63.2*u))
+		for j: int in range(ROWS+1):
+			var v := float(j)/ROWS
+			var fold := 0.082*sin(30.0*u+0.54*v)+0.023*cos(52.0*u-0.67*v)
+			fabric.set_uv(Vector2(u,v))
+			fabric.add_vertex(Vector3(side*(5.23+1.84*u),6.72-4.28*v+tip*v*v,-3.46+fold))
+			if i>0 and j>0:
+				var k := i*(ROWS+1)+j
+				for index: int in [k-ROWS-2,k-ROWS-1,k,k-ROWS-2,k,k-1]:
+					fabric.add_index(index)
+	fabric.generate_normals()
+	var flag := _mesh(self,fabric.commit(),Vector3.ZERO,banner_silk)
+	flag.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	flag.extra_cull_margin=0.21
+	_beam(self,Vector3(side*5.08,6.72,-3.46),Vector3(side*7.31,6.72,-3.46),0.09,bronze)
+
+func _dress_gallery() -> void:
+	# Hammered bronze bands catch candlelight without extra light sources.
+	var fittings := ShaderMaterial.new()
+	fittings.shader=Shader.new()
+	fittings.shader.code="""
+shader_type spatial;
+varying vec3 wall;
+void vertex(){ wall=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; }
+void fragment(){
+	float rim=1.0-abs(dot(VIEW,NORMAL));
+	float high=0.5+0.5*NORMAL.y;
+	float glint=pow(high,6.0);
+	float fall=exp(-0.48*abs(wall.y-2.64));
+	ALBEDO=vec3(0.30,0.152,0.055);
+	METALLIC=0.71;
+	ROUGHNESS=0.43;
+	EMISSION=vec3(0.69,0.32,0.104)*(0.055+0.60*glint+0.32*rim*rim)*fall;
+}
+"""
+	var links := MultiMesh.new()
+	links.transform_format=MultiMesh.TRANSFORM_3D
+	var link := TorusMesh.new()
+	link.inner_radius=0.051
+	link.outer_radius=0.083
+	link.rings=16
+	link.ring_segments=6
+	links.mesh=link
+	links.instance_count=56
+	var chain := MultiMeshInstance3D.new()
+	chain.multimesh=links
+	chain.material_override=fittings
+	chain.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(chain)
+	for side: float in [-1.0,1.0]:
+		# Reveal and impost at the inner edge of each window.
+		var pier := Vector3(side*3.37,0,-5.61)
+		_cylinder(self,0.35,0.40,6.6,pier+Vector3.UP*3.3,masonry,16)
+		for level: float in [2.22,2.39,3.98,4.22]:
+			_cylinder(self,0.435,0.448,0.095,pier+Vector3.UP*level,fittings,16)
+		for i: int in range(28):
+			var angle := 0.22 if i%2 == 0 else 1.31
+			var basis := Basis(Vector3.UP,side*angle)*Basis(Vector3.RIGHT,PI*0.5)
+			var point := Vector3(side*(7.14+0.09*sin(i*0.14)),6.58-i*0.144,-3.04)
+			links.set_instance_transform(i+(28 if side>0 else 0),Transform3D(basis.scaled(Vector3(1,1.57,1)),point))
+		# Broad bands on the outer column remain visible behind the candles.
+		var outside := Vector3(side*(5.92+bay_offset),0,-2.45)
+		for h: float in [2.15,2.27,3.61,3.79,4.26]:
+			_cylinder(self,0.506,0.497,0.081,outside+Vector3.UP*h,fittings,16)
+		var shaft := Vector3(2.80*side,0,-2.57)
+		# These parts are lowered with the room. Align with the later desk props.
+		for h: float in [2.13,2.28,2.50,2.67]:
+			_cylinder(self,0.116,0.132,0.041,shaft+Vector3.UP*(h+SEAT),fittings,12)
+		for i: int in [-1,0,1]:
+			var socket := shaft+Vector3(i*0.34,2.965-abs(i)*0.13+SEAT,0)
+			_cylinder(self,0.166,0.081,0.11,socket-Vector3.UP*0.055,fittings,12)
+			_ring(self,0.249,0.022,socket+Vector3.UP*0.012,fittings)
+
 
 func _weathered_blocks() -> ShaderMaterial:
 	var mat := ShaderMaterial.new()
@@ -191,8 +305,15 @@ void fragment(){
 	float patina=block*(0.39+0.61*bevel)*(0.47+0.49*stain+0.18*chip+0.09*dust);
 	float spill=exp(-0.88*pow(abs(abs(world.x)-1.39),2.0)-0.25*pow(abs(world.y-3.85),2.0));
 	float fire=exp(-1.28*pow(abs(abs(world.x)-2.08),2.0)-1.62*pow(abs(world.y-2.67),2.0));
+	// Pools of reflected light under the two shelves and side sconces.
+	vec2 wall=vec2(abs(world.x),world.y);
+	vec2 key=(wall-vec2(3.36,2.44))*vec2(1.33,1.03);
+	vec2 outer=(wall-vec2(7.37,2.78))*vec2(1.54,0.91);
+	float pool=exp(-dot(key,key))+0.86*exp(-dot(outer,outer));
+	float high=smoothstep(0.8,3.8,world.y);
 	ALBEDO=vec3(0.104,0.106,0.142)*patina;
-	EMISSION=(vec3(0.034,0.063,0.105)*spill+vec3(0.096,0.040,0.011)*fire)*patina;
+	EMISSION=(vec3(0.034,0.063,0.105)*spill+vec3(0.096,0.040,0.011)*fire
+		+vec3(0.21,0.083,0.029)*pool+vec3(0.034,0.048,0.078)*high)*patina;
 	SPECULAR=0.12;
 	ROUGHNESS=0.91-0.15*chip;
 }
@@ -217,7 +338,7 @@ func _build_throne() -> void:
 func _bay(side: float) -> void:
 	super._bay(side)
 	# Narrow lancets leave the distant city visible past the balustrade.
-	var origin := Vector3(side*4.0,0,-6.84)
+	var origin := Vector3(side*(4.0+bay_offset),0,-6.84)
 	for i: int in [-1,0,1]:
 		var foot := origin + Vector3(i*0.79,1.1,0)
 		_cylinder(self,0.048,0.067,2.66,foot+Vector3.UP*1.33,stone,8)
@@ -235,6 +356,8 @@ var lean := 0.0
 
 func _process(delta: float) -> void:
 	super._process(delta)
+	if banner_silk != null:
+		banner_silk.set_shader_parameter("draft",clock*1.27)
 	var focus := selected if selected >= 0 else inspected
 	var target := 0.0 if focus < 0 else (-1.0 if focus == 0 else 1.0)
 	lean = lerpf(lean,target,1.0-exp(-5.2*delta))
@@ -277,11 +400,13 @@ void vertex(){
 }
 void fragment(){
 	float fill=smoothstep(0.16,1.03,level);
-	float lip=smoothstep(0.86,1.0,level);
+	float lip=smoothstep(0.79,1.0,level);
+	float runnel=smoothstep(0.16,1.17,ridge)*(0.28+0.72*fill);
 	float edge=1.0-abs(dot(NORMAL,VIEW));
 	vec3 color=mix(vec3(0.101,0.017,0.013),vec3(0.41,0.110,0.046),fill);
 	ALBEDO=color*(0.82+0.18*ridge);
-	EMISSION=vec3(0.46,0.165,0.03)*fill*fill*fill*(0.50+0.41*edge)+vec3(0.49,0.31,0.091)*lip;
+	EMISSION=vec3(0.28,0.055,0.018)*(0.22+0.78*fill+0.42*runnel)
+		+vec3(0.48,0.21,0.052)*fill*fill*fill*(0.52+0.38*edge)+vec3(0.38,0.26,0.094)*lip;
 	ROUGHNESS=0.58;
 	SPECULAR=0.10;
 }
@@ -299,6 +424,20 @@ void fragment(){
 			obj.material_override=cups
 	_ring(self,0.186,0.019,pos+Vector3.UP*0.086,bronze)
 	if wick_shader != null and flames.size() == 1:
+		halo_shader.code = """
+shader_type spatial;
+render_mode unshaded, blend_add, depth_draw_never, cull_disabled;
+void vertex(){
+	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0],INV_VIEW_MATRIX[1],INV_VIEW_MATRIX[2],MODEL_MATRIX[3]);
+}
+void fragment(){
+	vec2 p=(UV-vec2(0.5))*vec2(2.3,1.94);
+	float d=dot(p,p);
+	float fade=(0.44*exp(-19.0*d)+0.115*exp(-4.6*d))*(1.0-smoothstep(0.54,0.98,d));
+	ALBEDO=vec3(1.0,0.335,0.061)*fade;
+	ALPHA=1.0;
+}
+"""
 		wick_shader.code = """
 shader_type spatial;
 render_mode unshaded, cull_disabled;
