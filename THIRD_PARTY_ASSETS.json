@@ -3873,6 +3873,23 @@
         "assets/pixel/battle/arenas/scale_v3/armory.webp": "61612fce068803ec257a46ccc239fa741a86b3598822a1b6d7737313a29580c4",
         "assets/pixel/battle/arenas/scale_v3/laboratory.webp": "f2f4042af9f8c07748d8179a41dd7f902a3a8564d576d5bdf7f135d1edbf1bc3"
       }
+    },
+    {
+      "id": "arena-scale-v4-plates",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "66f386306356363a96595421b952d35970d8ddc1",
+      "obtained_on": "2026-12-16",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Market and Theatre project-derived edits for isolated visual review only. No distribution clearance.",
+      "evidence": "docs/qa/arena_scale_pass/v4/README.md",
+      "files": {
+        "docs/qa/arena_scale_pass/v4/market.webp": "bea1245556b1861f57a68d8f28078a73260acfeb4e03accc1010d84e71e8ff77",
+        "docs/qa/arena_scale_pass/v4/theatre.webp": "155d93cba00607155d4f839a9f3393c39fcf5c4a201e3c17b32aeeb0caf11fce"
+      }
     }
   ],
   "release": {
