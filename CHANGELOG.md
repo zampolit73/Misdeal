@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.39 (2026-12-16)** Hung the Memory glass on two bronze chains above the Archive book in Table 3D. The setting catches the light as the glass brightens with discoveries and focus. The label and click target follow the camera. Added QA coverage for the pointer, M, Esc, return focus, the active offer and the F4 fallback.
+
 **Table 3D V0.38 (2026-12-16)** Reduced both decorative stacks to 74.5% of the previous card dimensions on the QA table. Replaced the projecting gold plates and freestanding book shelves with low trays and fitted, angled lecterns. Added wear, edge stitching, grain and local contact shadows to the playing surface.
 
 **Table 3D V0.37 (2026-12-15)** Added distinct skylines, moving banks of mist and warm belfry windows to the optional 3D gallery. Refined the stone tracery, ashlar, banner edging and light along the arches.

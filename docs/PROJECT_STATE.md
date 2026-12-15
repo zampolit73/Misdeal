@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.39 (2026-12-16)** In the optional [QA campaign](qa/TABLE_3D_PROTOTYPE.md), a pointed stained-glass panel hangs over the Archive in place of the east standard. The original Memory control still owns progress, focus, accessibility and the viewer. F4 returns to the painted layout. [Godot checks](https://github.com/zampolit73/Misdeal/actions/runs/49648149412) covered both target resolutions at [ec17ffb](https://github.com/zampolit73/Misdeal/commit/ec17ffb0a5aff64e20fbd0fb35747f9225a53acb). The shipped 2D table and free camera are unchanged.
+
 **Table 3D V0.38 (2026-12-16)** The optional [3D table](qa/TABLE_3D_PROTOTYPE.md) uses smaller piles on shallow trays and two velvet-lined lecterns attached to the table rim. The original Squad and Archive buttons still own their art, captions and actions. The D416 desktop now shows its crescent marks, perimeter stitching and aged brass. F5 still opens the regular game with its 2D table.
 
 **Table 3D V0.37 (2026-12-15)** The playable [QA table](qa/TABLE_3D_PROTOTYPE.md) now has a layered city behind the two arches. The nearer roofs and lanterns shift against D416 when the camera leans. The haze uses the stage clock and stays outdoors. The stone rail has open quatrefoils and recessed edges. Campaign defaults, card actions, state and the V0.35b dealer are unchanged.
