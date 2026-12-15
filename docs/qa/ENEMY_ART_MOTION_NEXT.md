@@ -1,8 +1,12 @@
 # Enemy Art & Motion — next focused pass
 
+## 2026-12-15 · Black Lantern Road V3 comparison
+
+[Five roles](LANTERN_D420_30_REVIEW.md) · [Evidence](sprite_review/lantern_d420_30_comparison.json) · [playable version](https://github.com/zampolit73/Misdeal/tree/f1d9c543e64a9c803dd84e6b302a71fb31f18f45). Keep the D420 originals in main until selected. Check the front shield during walking, the archer's bow at release and the three lights on the guide. The acolyte is partly hidden behind the front rank. Only the solo fight exercises all five attacks. Zero-based contact cells in the review order are 2, 3, 3, 2, 3. Court and Puppets follow.
+
 ## 2026-12-15 · Act I melee V3 adopted
 
-[Four roles, eight pairs, audio control](MELEE_D420_30_REVIEW.md) · [Capture digests](sprite_review/melee_d420_30_comparison.json) · [playable V3](https://github.com/zampolit73/Misdeal/tree/1e11bd7c12ba9fe5ab8ec37868a77239217c87d7). Contact indices for skeleton, crypt_guard, bone_thrall and ossuary_lamb remain 3, 3, 4 and 3. Compare the round shield in the first lunge, the third Crypt Guard strike, the low reaching hand of the thrall and the open curl in the lamb horn. All four V3 sheets are now live. Continue with the Black Lanterns.
+[Four roles, eight pairs, audio control](MELEE_D420_30_REVIEW.md) · [Capture digests](sprite_review/melee_d420_30_comparison.json) · [playable V3](https://github.com/zampolit73/Misdeal/tree/1e11bd7c12ba9fe5ab8ec37868a77239217c87d7). Contact indices for skeleton, crypt_guard, bone_thrall and ossuary_lamb remain 3, 3, 4 and 3. Compare the round shield in the first lunge, the third Crypt Guard strike, the low reaching hand of the thrall and the open curl in the lamb horn. All four V3 sheets are now live.
 
 ## 2026-12-15 · All eleven Southern Road roles approved and integrated
 
