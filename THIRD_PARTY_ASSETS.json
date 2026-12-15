@@ -3776,6 +3776,70 @@
       "files": {
         "assets/pixel/units/enemy_visual_polish/pallbearer.webp.b64": "4225976a261a483bc13266c9529ba2503cd8e149eb1f0f777a6062b5a9069cbe"
       }
+    },
+    {
+      "id": "act1-drowned-ferryman-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "d5d44afde3583e2aae5ee056bb5eab4291cc278a",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Four original Crossing and Laboratory walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "docs/qa/CROSSING_LAB_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/drowned_ferryman.webp.b64": "ae380e6c9f02f7f433d06f7077987c3c11012439e9b0c0f64af8179ac23c973e"
+      }
+    },
+    {
+      "id": "act1-drowned-hand-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "d5d44afde3583e2aae5ee056bb5eab4291cc278a",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Four original Crossing and Laboratory walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "docs/qa/CROSSING_LAB_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/drowned_hand.webp.b64": "0109d5cb08d8d7ca14504642619dc6fdd221744d8a72cf7c5492f71fe88d6a04"
+      }
+    },
+    {
+      "id": "act1-plague-alchemist-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "d5d44afde3583e2aae5ee056bb5eab4291cc278a",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Four original Crossing and Laboratory walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "docs/qa/CROSSING_LAB_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/plague_alchemist.webp.b64": "b466bd8402d05246e8ffd029e87db1a493b279f8a6e60d333c633a03e2ec27c0"
+      }
+    },
+    {
+      "id": "act1-unstable-homunculus-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "d5d44afde3583e2aae5ee056bb5eab4291cc278a",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Four original Crossing and Laboratory walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "docs/qa/CROSSING_LAB_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/unstable_homunculus.webp.b64": "3a8a41408fef5c52ba6768afab5c51befd3c1ab18394c7e6d980ed0dbe25b465"
+      }
     }
   ],
   "release": {
