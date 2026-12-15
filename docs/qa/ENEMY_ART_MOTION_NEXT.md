@@ -1,8 +1,8 @@
 # Enemy Art & Motion — next focused pass
 
-## 2026-12-15 · Black Lantern Road V3 comparison
+## 2026-12-15 · Black Lantern Road V3 adopted
 
-[Five roles](LANTERN_D420_30_REVIEW.md) · [Evidence](sprite_review/lantern_d420_30_comparison.json) · [playable version](https://github.com/zampolit73/Misdeal/tree/f1d9c543e64a9c803dd84e6b302a71fb31f18f45). Keep the D420 originals in main until selected. Check the front shield during walking, the archer's bow at release and the three lights on the guide. The acolyte is partly hidden behind the front rank. Only the solo fight exercises all five attacks. Zero-based contact cells in the review order are 2, 3, 3, 2, 3. Court and Puppets follow.
+[Five roles](LANTERN_D420_30_REVIEW.md) · [Evidence](sprite_review/lantern_d420_30_comparison.json) · [playable version](https://github.com/zampolit73/Misdeal/tree/f1d9c543e64a9c803dd84e6b302a71fb31f18f45). All five V3 sheets have been approved and adopted. Check the front shield during walking, the archer's bow at release and the three lights on the guide. The acolyte is partly hidden behind the front rank. Only the solo fight exercises all five attacks. Zero-based contact cells in the review order are 2, 3, 3, 2, 3. Court and Puppets follow.
 
 ## 2026-12-15 · Act I melee V3 adopted
 

@@ -3536,6 +3536,86 @@
         "shaders/travel_v3_local_motion.gdshader": "9a0e51e1f07de23e4978360f8977955ff59db0a14c1509dd85a39026f159069f",
         "shaders/travel_well_experiment_mist.gdshader": "b177140f00c4c91a23c829bf11fc979bfda4359733cb076785609f5f634cdb74"
       }
+    },
+    {
+      "id": "act1-extinguished-guide-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "d7bab7915e4015b0e8a47c3b354fcf64a3e3e815",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Five original Black Lantern Road walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "docs/qa/LANTERN_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/extinguished_guide.webp.b64": "cd7f8bd110aba1f8bd45d6e6d7b2501ac8b70b5b19bf68894eae4a07fc5fb7eb"
+      }
+    },
+    {
+      "id": "act1-lantern-archer-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "d7bab7915e4015b0e8a47c3b354fcf64a3e3e815",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Five original Black Lantern Road walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "docs/qa/LANTERN_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/lantern_archer.webp.b64": "86c10252d96803b3026138442d3fe75191523d617d059b48869ec391f2425c99"
+      }
+    },
+    {
+      "id": "act1-lantern-bearer-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "d7bab7915e4015b0e8a47c3b354fcf64a3e3e815",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Five original Black Lantern Road walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "docs/qa/LANTERN_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/lantern_bearer.webp.b64": "0eb90beb938f758587337327db2ae69d663f2502d17a6134e76066ac108f1887"
+      }
+    },
+    {
+      "id": "act1-oil-acolyte-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "d7bab7915e4015b0e8a47c3b354fcf64a3e3e815",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Five original Black Lantern Road walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "docs/qa/LANTERN_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/oil_acolyte.webp.b64": "f0f5dcfa84b57ef27aa42f990bb933f6b86e3b47a510b873b43439bc9a639dd4"
+      }
+    },
+    {
+      "id": "act1-road-sentinel-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "d7bab7915e4015b0e8a47c3b354fcf64a3e3e815",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Five original Black Lantern Road walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "docs/qa/LANTERN_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/road_sentinel.webp.b64": "21069364f4b9e4b213a3f8da312a3b3731979194a7d5052abae8ddfc76ebfbb0"
+      }
     }
   ],
   "release": {

@@ -2,6 +2,8 @@
 
 **Combat 2.1 · 2026-12-15** — The approved [Armory transfer](qa/ARMORY_COMBAT_21.md) is visual and encounter-local. Project the existing sector and its visual contact points without changing target selection or collision tests. Save victory on the original tick. Only the victory overlay may wait up to 0.70 s, and a skip consumes that input. Defeat and save recovery must remain immediate. No combat-rule change was approved.
 
+**Act I · 2026-12-15** — Adopt the five owner-approved [Black Lantern Road V3](qa/LANTERN_D420_30_REVIEW.md) sheets and matching provenance from f1d9c543. Preserve the 65 other poses, zero-based contact cells 2, 3, 3, 2, 3 in review order and existing light controller. Court and Puppets follow separately.
+
 **Act I · 2026-12-15** — The owner approved [melee V3](qa/MELEE_D420_30_REVIEW.md) for skeleton, crypt_guard, bone_thrall and ossuary_lamb. Use the four exact sheets reviewed at 1e11bd7c. Keep the original idle, hit and death poses, zero-based contact cells 3, 3, 4 and 3, and the existing audio clock. Black Lanterns follow as a separate comparison.
 
 **Act II · 2026-12-15** — The owner approved [the field medic, trapper and cutthroat V2](qa/ROAD_TRIO_20_REVIEW.md) as compared in 63cbf5ec. Adopt those exact atlases. Keep the existing contact indices 3, 3 and 4, treatment timing, trap response and targeting.
