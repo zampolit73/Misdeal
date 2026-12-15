@@ -64,6 +64,9 @@ func _run() -> void:
 	plan.ui.show_overview()
 	plan.ui.preserve_deployment_view()
 	for i in 24: await _frame()
+	if plan.ui.field.is_visible_in_tree():
+		plan.ui.open_plan_button.pressed.emit()
+		await _frame()
 	var initial := []
 	for u: BattleUnit in b.units:
 		initial.append([u.team,u.visual_role,u.hp,u.damage,u.position.x,u.position.y])
@@ -79,6 +82,8 @@ func _run() -> void:
 		await _frame()
 		tick += 1
 		_attach()
+		if b.wave_intermission and not wave and plan.ui.field.is_visible_in_tree():
+			plan.ui.open_plan_button.pressed.emit()
 		if b.wave_intermission and not wave and plan.ui.start_button.is_visible_in_tree() and not plan.ui.start_button.disabled:
 			PLANS.apply(plan.plans,args[1])
 			plan.ui.start_button.pressed.emit()
@@ -103,5 +108,13 @@ func _run() -> void:
 		_fail("unsettled")
 		return
 	print("PACE ",JSON.stringify({"card":args[0],"plan":args[1],"initial":initial,"time":b.combat_elapsed,"won":state.last_battle_won,"first_hit":first_hit,"first_target":first_target,"incoming":incoming,"wave":wave,"party_hits":party_hits,"enemy_hits":enemy_hits,"samples":samples_live,"affected":affected,"consecutive":longest,"peak":worst,"peak_tick":worst_frame,"hidden":half_hidden,"painted":painted,"covered":covered}))
-	for i in 30: await _frame()
+	for i in 60: await _frame()
+	change_scene_to_file(HUB)
+	b = null
+	stage = null
+	plan = null
+	if await _wait_scene(HUB) == null: return
+	for i in 35:
+		OS.delay_msec(10)
+		await _frame()
 	quit(0)
