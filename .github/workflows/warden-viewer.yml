@@ -31,11 +31,11 @@ jobs:
           cd "$RUNNER_TEMP/viewer"
           sha256sum *.html > evidence.sha256
           for w in 360 390 1200; do
-            google-chrome --headless --disable-gpu --hide-scrollbars --window-size=$w,1420 --virtual-time-budget=5500 --dump-dom --screenshot="$PWD/$w.png" "file://$GITHUB_WORKSPACE/check.html" >"$RUNNER_TEMP/result-$w.html"
+            google-chrome --headless --disable-gpu --hide-scrollbars --window-size=1200,1420 --virtual-time-budget=5500 --dump-dom --screenshot="$PWD/$w.png" "file://$GITHUB_WORKSPACE/check-$w.html" >"$RUNNER_TEMP/result-$w.html"
             head -c 120 "$RUNNER_TEMP/result-$w.html"
             grep -o '<p id="error"[^<]*' "$RUNNER_TEMP/result-$w.html" || true
             grep -o 'data-result="[^"]*"' "$RUNNER_TEMP/result-$w.html" | head -1
-            grep -q 'data-result="PASS-.*-600-11-[0-9]*"' "$RUNNER_TEMP/result-$w.html"
+            grep -q "data-result=\"PASS-$w-600-11-602\"" "$RUNNER_TEMP/result-$w.html"
           done
       - uses: actions/upload-artifact@v4
         if: always()

@@ -23,3 +23,7 @@ print('Viewer SHA256',hashlib.sha256(html.encode()).hexdigest())
 test=html.replace('/*CHECK*/',(qa/'qa.js').read_text())
 assert test!=html
 Path('check.html').write_text(test)
+from html import escape
+for width in [360,390,1200]:
+ wrapper=f'<!doctype html><meta charset="utf-8"><body style="margin:0;background:#100f13"><iframe width="{width}" height="1420" style="border:0" srcdoc="{escape(test,quote=True)}"></iframe>'
+ Path(f'check-{width}.html').write_text(wrapper)

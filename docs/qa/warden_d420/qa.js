@@ -30,3 +30,4 @@ function checkViewer(){
  document.documentElement.dataset.result=['PASS',innerWidth,total,tracks.length,frames].join('-')
 }
 checkViewer()
+if(parent!==window)parent.document.documentElement.dataset.result=document.documentElement.dataset.result
