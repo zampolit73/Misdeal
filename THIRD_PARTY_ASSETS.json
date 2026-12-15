@@ -487,7 +487,9 @@
       "author": "Misdeal project",
       "revision": "e0bbf4bc45de7dc7fd0834bbb3a63dd93bcbc977",
       "obtained_on": "2026-12-13",
-      "licenses": ["PROJECT-ORIGIN"],
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
       "rights_review": "Internal QA contact sheet from 39 existing project atlases at f2ab886. Original arrangement and role labels, no external art or embedded font files. Documentation only.",
       "evidence": "docs/qa/sprite_review/README.md",
       "files": {
@@ -3535,6 +3537,34 @@
       "files": {
         "shaders/travel_v3_local_motion.gdshader": "9a0e51e1f07de23e4978360f8977955ff59db0a14c1509dd85a39026f159069f",
         "shaders/travel_well_experiment_mist.gdshader": "b177140f00c4c91a23c829bf11fc979bfda4359733cb076785609f5f634cdb74"
+      }
+    },
+    {
+      "id": "act1-lantern-d420-v3-masters",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "f1cfb7bb3d4fca0d1089c135e5fd201a44aadda0 / five supplemental pose sheets",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Five original Black Lantern Road walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "assets/source_archive/act1_lantern_d420_v3/README.md",
+      "files": {
+        "assets/source_archive/act1_lantern_d420_v3/audit.py": "7b9ac855167c92a9902ea44f8e956aab286de289c0bb5755d93a8457715060c7",
+        "assets/source_archive/act1_lantern_d420_v3/extinguished_guide-audit.json": "b5375d308f9af05c36f4406104e00023de6ea1d202b728d1992922d30f126c90",
+        "assets/source_archive/act1_lantern_d420_v3/lantern_archer-audit.json": "3b60e0cdd46dc543b25af00a2bec4b13daee29fd657c9cfc7f2f73e771c2ae3e",
+        "assets/source_archive/act1_lantern_d420_v3/lantern_bearer-audit.json": "0d0e3cc92332b3d15473f20bafa945b54e449fd893bafb8b1203b3e4ef7945ec",
+        "assets/source_archive/act1_lantern_d420_v3/masters/extinguished_guide.png": "1cd7aec628ab279a29de5d274ff5dc415d4563d5b071208ff6dfbf1cdc8cd0ca",
+        "assets/source_archive/act1_lantern_d420_v3/masters/lantern_archer.png": "48db854685d5a3a41abbc33d1049f0e04054ffc7cb790bd6e57062dddd2cde97",
+        "assets/source_archive/act1_lantern_d420_v3/masters/lantern_bearer.png": "682cb284d09fe49e288ef91d630610ce003c8a54c4283dbb2fc59cb7111a2493",
+        "assets/source_archive/act1_lantern_d420_v3/masters/oil_acolyte.png": "638570b2f4714274f8c5dfde3c3cb365873c1a8e88c58aa8dcc3789b68b6fbb2",
+        "assets/source_archive/act1_lantern_d420_v3/masters/road_sentinel.png": "19c37d31f55b6950aef8b3c1ca640a65166dbf8ee1a0de4f8d6df2f569b21d66",
+        "assets/source_archive/act1_lantern_d420_v3/oil_acolyte-audit.json": "cafcae135457e246ebc9a33a8dfb1791515d4fd33921ec94ba1bfb06fe7ef4a4",
+        "assets/source_archive/act1_lantern_d420_v3/pack.sh": "e26d4e3a573a1a5d74da95ae769654ba4a08fd84fac1ed98f67f360eee8a5d0b",
+        "assets/source_archive/act1_lantern_d420_v3/prompts.txt": "265472ca6c653fe5120899e4043a500b3103a5e13d62f380a16d07069f14d547",
+        "assets/source_archive/act1_lantern_d420_v3/road_sentinel-audit.json": "31869c0f3d2fd52643b7db3d702dc24e959a87d38bfae924b34d28a54c00b31c"
       }
     }
   ],

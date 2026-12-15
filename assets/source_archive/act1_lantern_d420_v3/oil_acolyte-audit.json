@@ -1,0 +1,283 @@
+{
+  "role": "oil_acolyte",
+  "original": "58331e1f4d48cb3e4b991e8e4ffbcf1e25cb4ecc0e3c63311463141debbb49c8",
+  "candidate": "f0f5dcfa84b57ef27aa42f990bb933f6b86e3b47a510b873b43439bc9a639dd4",
+  "decoded_rgba": "c359a1b8b1bfc4c85aff23c3effaf939122fb47d2a0bc576e52719983fb0cb78",
+  "cells": {
+    "0.0": {
+      "bounds": [
+        15,
+        24,
+        80,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "ddb4063ca13e6b18dab32b5aa6a49eb91f31adea06282c0fe8a8c9bfb0a81718"
+    },
+    "0.1": {
+      "bounds": [
+        15,
+        24,
+        80,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "58593063f2ec614adeaddc502164903e668109c3aa7ce5bea647aef9f4163827"
+    },
+    "0.2": {
+      "bounds": [
+        15,
+        24,
+        80,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "3813701026c4a2a10f33a64d477a432fa1704e6cb088b1740977be3431dd4195"
+    },
+    "0.3": {
+      "bounds": [
+        16,
+        24,
+        80,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "4a75a3e62d4fb270730f14f02eeddd49276ed36d5cea9b04bc57b2a544c548d3"
+    },
+    "1.0": {
+      "bounds": [
+        12,
+        23,
+        83,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "79778e489de9bfe132dd680b7f4cb53ed231bf01b5adb88c6451e33fd13bf2f8"
+    },
+    "1.1": {
+      "bounds": [
+        17,
+        24,
+        78,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "503f739fdb1b742594874f1b27258f3cf212525f5293ce2ebed77bcd5d05c011"
+    },
+    "1.2": {
+      "bounds": [
+        20,
+        22,
+        75,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "d4ba9a72cd2098c773b7824af67174ff2b35228e85c9344231f8f50bbe090f1d"
+    },
+    "1.3": {
+      "bounds": [
+        13,
+        23,
+        83,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "4b244c104789fffdc104bc8b28edc32f8522d4a8a8f9054d7bed214d313ef003"
+    },
+    "1.4": {
+      "bounds": [
+        17,
+        24,
+        79,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "6c096f059855d2f43d524c710ac3dd937da889491e7be7274b5f726caef36c45"
+    },
+    "1.5": {
+      "bounds": [
+        19,
+        22,
+        77,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "1399b0021e660b5f993effe72329a56a98aca2536bbc700f0176a27fd3b25beb"
+    },
+    "2.0": {
+      "bounds": [
+        12,
+        30,
+        81,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "2f86127c65b7039be0806422b3e616a2a700b68c47746ca0efe7526058b74dbf"
+    },
+    "2.1": {
+      "bounds": [
+        14,
+        19,
+        79,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "36fd1263a5c2a4af08a9ae93ef35327c7f77dccabf3564965ebff9b9a2ceeada"
+    },
+    "2.2": {
+      "bounds": [
+        3,
+        26,
+        92,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "8be731e5c7fa7ce719863f1c87dfb5d540990c1020b2638baa712cd31f4079a4"
+    },
+    "2.3": {
+      "bounds": [
+        6,
+        28,
+        91,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "81e464b68c3fa84bdd04ab0c69cb7b2d89e3d44af5bf8435c4d00902afe19579"
+    },
+    "2.4": {
+      "bounds": [
+        15,
+        26,
+        80,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "bfa2e070f61ed6a47b258975faf94ec28b31fe58ad1763663269e60200c07b8e"
+    },
+    "2.5": {
+      "bounds": [
+        17,
+        24,
+        79,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "10d88716fc4b1399b9cb8dedc44a8f90fb504201c891690bd5c83bb156a5e5d6"
+    },
+    "3.0": {
+      "bounds": [
+        13,
+        23,
+        82,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "52fe19e2b2d7c067a10b1c8b8d374acaef78d85ed73e7afebf2e069a266c302e"
+    },
+    "3.1": {
+      "bounds": [
+        16,
+        31,
+        80,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "37cabb8f4d59e804da4c6daf5f277d327bd7278c8c29de07b1d9d7dcdeed7143"
+    },
+    "3.2": {
+      "bounds": [
+        16,
+        33,
+        80,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "61f7b09d67578c736358c1df14c6e1159d079bd775df8ee70ef520d59ed7528f"
+    },
+    "4.0": {
+      "bounds": [
+        12,
+        28,
+        84,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "8f9947ee510c38db89ec98738eb1889c85e09679db2ce23896e016842249575b"
+    },
+    "4.1": {
+      "bounds": [
+        14,
+        40,
+        81,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "fb891207c6016a5c53d570ad27aae5d7bcee01d5a3ad5e05c288f8de086cb65e"
+    },
+    "4.2": {
+      "bounds": [
+        11,
+        46,
+        84,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "5dbd22b6e8333901dc5fd36942e5516496f1e73724169b2cb1b8814609be37ff"
+    },
+    "4.3": {
+      "bounds": [
+        9,
+        59,
+        88,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "5e271d20c690e85a4f8209691bc5a0a3086e964a74adc69045d258f36706630c"
+    },
+    "4.4": {
+      "bounds": [
+        7,
+        64,
+        89,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "ddf1a27e5697c076420c30220363592ecdc88e4c782618a9e14a52405171cf94"
+    },
+    "4.5": {
+      "bounds": [
+        6,
+        68,
+        89,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "0e63019c1a7a78156110f3ea522cb10b70488fabf4936e066143fae23fd37d80"
+    }
+  }
+}
