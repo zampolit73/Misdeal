@@ -1,0 +1,98 @@
+name: Court and Puppets · two natural combat routes
+on:
+  push:
+    branches: [qa/court-d420-native]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        art: [live]
+        size: [1280x720, 960x540]
+        route: [court_solo, threadbare_theatre]
+    env:
+      ART: ${{ matrix.art }}
+      ROUTE: ${{ matrix.route }}
+      SIZE: ${{ matrix.size }}
+      VARIANT: ${{ matrix.route == 'court_solo' && 'enemy97_enemy101_live' || 'enemy97_live' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Set reviewed sheet and capture viewport
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/natural-av"
+          mkdir -p "$dest/frames"
+          path=assets/pixel/units/enemy_visual_polish
+          if [[ "$ART" == v3 ]]; then
+            for man in ash_scrivener bone_bailiff mute_magistrate threadbare_puppeteer bone_marionette; do cp "docs/qa/court_d420/$man.webp.b64" "$path/$man.webp.b64"; done
+          fi
+          sha256sum "$path/ash_scrivener.webp.b64" "$path/bone_bailiff.webp.b64" "$path/mute_magistrate.webp.b64" "$path/threadbare_puppeteer.webp.b64" "$path/bone_marionette.webp.b64" > "$dest/inputs.sha256"
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import os
+          p=Path("scripts/dev/natural_combat_av_capture.gd")
+          size=os.environ["SIZE"]
+          s=p.read_text().replace("1280,720",size.replace("x",",")).replace("1280x720",size)
+          needle="\t\t_sample(b)\n"
+          assert s.count(needle)==1
+          s=s.replace("var attack_count := 0","var attack_count := 0\nvar last_count := 0")
+          assert 'var last_count := 0' in s
+          extra=['if i % 26 == 8 or i in [286, 317, 431, 444, 466, 602] or attack_count != last_count:', '    root.get_texture().get_image().save_png(out.path_join("still_%04d.png" % i))']
+          extra+=["last_count = attack_count"]
+          if size=="960x540":
+              extra+=['if i % 2 == 0:', '    root.get_texture().get_image().save_png(out.path_join("frames/%04d.png" % (i >> 1)))']
+          p.write_text(s.replace(needle,needle+"".join("\t\t"+line.replace("    ","\t")+"\n" for line in extra)))
+          PYTHON
+      - name: Import and prepare native video tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/natural-av"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg
+          fi
+          timeout 510s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Record natural fight with actual framebuffer and mixer
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/natural-av"
+          export XDG_DATA_HOME="$RUNNER_TEMP/isolated-av-profile"
+          mkdir -p "$XDG_DATA_HOME"
+          timeout 720s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
+            env LIBGL_ALWAYS_SOFTWARE=1 /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
+            --path . --windowed --resolution "$SIZE" --rendering-method gl_compatibility --audio-driver Dummy \
+            --write-movie "$dest/native.avi" --fixed-fps 60 \
+            --script res://scripts/dev/natural_combat_av_capture.gd -- "$dest" "$ROUTE" "$VARIANT" fixed 2>&1 | tee "$dest/capture.log"
+          grep -Fq "NATURAL_AV_PASS $ROUTE" "$dest/capture.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|Shader compilation failed|NATURAL_AV_FAIL' "$dest/capture.log"; then exit 1; fi
+          ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:v:0 -map 0:a:0 \
+            -c:v libx264 -threads 2 -preset fast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$dest/motion.mp4"
+          ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:a:0 -c:a pcm_s16le "$dest/mixer.wav"
+          python3 scripts/ci/verify_natural_combat_av.py "$dest" "$ROUTE" "$VARIANT"
+          if [[ "$SIZE" == 960x540 ]]; then
+            ffmpeg -nostdin -loglevel error -framerate 30 -i "$dest/frames/%04d.png" -c:v libx264 -threads 2 -preset veryfast -crf 13 -pix_fmt yuv420p -movflags +faststart "$dest/viewport.mp4"
+          fi
+          (cd "$dest" && sha256sum *.mp4 mixer.wav events.jsonl report.json revision.txt inputs.sha256 still_*.png > evidence.sha256)
+      - name: Upload native capture
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: court-${{ matrix.art }}-${{ matrix.size }}-${{ matrix.route }}
+          path: |
+            ${{ runner.temp }}/natural-av/
+            !${{ runner.temp }}/natural-av/native.avi
+            !${{ runner.temp }}/natural-av/frames/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
