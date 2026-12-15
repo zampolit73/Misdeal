@@ -217,7 +217,10 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 	# Two allies can cross between their desired poses while the feet ease
 	# into place. Keep a small clearance in the actual draw positions.
 	var front: Array[BattleUnit] = []
+	var melee: Array[BattleUnit] = []
 	for actor in living:
+		if actor.team == 0 and actor.visual_role in ["jack", "knight"] and battle.encounter.encounter_id == "death_wager":
+			melee.append(actor)
 		if routes.has(actor) or actor.visual_role == "crypt_guard":
 			goals[actor] = display_point(actor)
 			front.append(actor)
@@ -238,6 +241,10 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 				var diff: Vector2 = (goals[actor] - display_point(hero)) / shape
 				if diff.length_squared() < 1.0:
 					goals[actor] += (diff.normalized() - diff) * shape
+		if actor.visual_role == "crypt_guard":
+			var previous_foot: Vector2 = last_front.get(actor, display_point(actor))
+			for ally in melee:
+				goals[actor] = _guard_clearance(goals[actor], display_point(ally), previous_foot, ally.visual_role == "jack")
 		if impact_enabled and contacts.has(actor) and contacts[actor].weight > 0.8:
 			var end := display_point(contacts[actor].target)
 			var gap: Vector2 = goals[actor] - end
@@ -251,6 +258,22 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 		if next != foot:
 			offsets[actor] += next - foot
 		last_front[actor] = next
+
+# The guard's shield hides a low companion before their feet meet. Use the
+# previous drawn side through a crossing, then let reach and easing limit the step.
+func _guard_clearance(goal: Vector2, anchor: Vector2, previous: Vector2, pet: bool) -> Vector2:
+	var gap := goal - anchor
+	var room := 54.0 * (1.0 - smoothstep(27.0, 62.0, absf(gap.y)))
+	if pet:
+		room = 78.0 * smoothstep(-30.0, 0.0, gap.y) * (1.0 - smoothstep(36.0, 90.0, gap.y))
+	if absf(gap.x) >= room:
+		return goal
+	var side := 1.0 if previous.x >= anchor.x else -1.0
+	# Let the guard cross behind a moving pet once its goal clears the center.
+	if pet and absf(gap.x) > 6.0:
+		side = signf(gap.x)
+	goal.x = anchor.x + side * room
+	return goal
 
 func _space_pair(a: BattleUnit, b: BattleUnit, goals: Dictionary, shape := FOOTPRINT) -> void:
 	var diff: Vector2 = (goals[b]-goals[a])/shape
