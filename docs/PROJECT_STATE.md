@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**[Armory combat 1.5](qa/ARMORY_COMBAT_1_5.md) · QA only · 2026-12-15** — On `qa/armory-combat-1`, G adds a distinct anticipation and recovery for each hero. All 48 paired F/G replays matched on 25,049 simulation steps, 4,663 events and the final outcomes. No living actor was at least half covered by another costume in G, down from eight Jack samples in F. The existing oblique melee gaps remain. The campaign and balance are unchanged.
+
 **[Armory combat 1.4](qa/ARMORY_COMBAT_1_4.md) · QA only · 2026-12-15** — On `qa/armory-combat-1`, F adds a target-aware step, follow-through and a visible response to actual mitigation. The 48 E/F pairs matched on 25,049 combat steps and 4,663 attack, loss and audio events. At 290 sampled contacts the median gap fell from 12.96 to 1.09 px. Crowding and nearly vertical contacts still need player review. F5 is unchanged.
 
 **[Armory combat 1.3](qa/ARMORY_COMBAT_1_3.md) · QA only · 2026-12-15** — Variant E routes the watchman around the suit and lets the Knight pass teammates during recovery. The 24 D/E pairs at fixed 60 fps matched every recorded state and event. Across both frame parities the number of living actor samples at least half covered fell from 251 to zero. Campaign routing and combat rules are unchanged.

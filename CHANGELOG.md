@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**[Armory combat 1.5](docs/qa/ARMORY_COMBAT_1_5.md) · QA only · 2026-12-15** — Added the isolated F/G hero comparison in the Cursed Armory. The Knight plants his weight, the Ranger recovers with a short step and the Mage gathers light at the staff. Heroes give Jack room as they pass. Added pose and floor checks and a native recording workflow. Existing attack cels, enemy behavior and audio are unchanged.
+
 **[Armory combat 1.4](docs/qa/ARMORY_COMBAT_1_4.md) · QA only · 2026-12-15** — Added the isolated E/F melee comparison in the Cursed Armory. The Knight, watchman and Armorer take short steps, recover and react to confirmed contact. B toggles the existing Iron Rosary for a matched guard replay. The extended audit checks gaps, occlusion and combat parity. Added native captures of ordinary, guarded, interrupted and crowded fights.
 
 **[Armory combat 1.3](docs/qa/ARMORY_COMBAT_1_3.md) · QA only · 2026-12-15** — Added an isolated D/E movement comparison in the Cursed Armory. The watchman follows a near or far arc, the Armorer leaves space and the Knight passes allies after the sweep. Hit feedback and Jack’s outline account for projected movement. Added continuity and hazard checks plus three native comparisons.
