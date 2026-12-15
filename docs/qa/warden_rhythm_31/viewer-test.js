@@ -13,3 +13,4 @@ for(let i=0;i<11;i++){
 }
 await choose(0)
 document.documentElement.dataset.test='PASS-'+innerWidth+'-'+frames
+if(parent!==window)parent.document.documentElement.dataset.test=document.documentElement.dataset.test
