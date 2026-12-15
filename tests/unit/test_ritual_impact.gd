@@ -83,7 +83,7 @@ func test_campaign_mounts_impacts_only_on_selected_encounters() -> void:
 	var save := preload("res://scripts/core/run_save_service.gd").instance()
 	var original_path: String = save.path
 	save.path = ""
-	for card in ["bone_ritual", "bone_swarm", "ossuary_gate", "bone_patrol", "bone_crush"]:
+	for card in ["bone_ritual", "bone_swarm", "ossuary_gate", "black_lantern_road", "bone_patrol", "bone_crush"]:
 		RunState.reset_run()
 		RunState.choose_protagonist("knight")
 		RunState.active_card_id = card
@@ -91,7 +91,7 @@ func test_campaign_mounts_impacts_only_on_selected_encounters() -> void:
 		var scene: Control = preload("res://scenes/battle/battle.tscn").instantiate()
 		add_child(scene)
 		var mounted: Node = scene.units_layer.get_node_or_null("RitualStage")
-		if card in ["bone_ritual", "bone_swarm", "ossuary_gate"]:
+		if card in ["bone_ritual", "bone_swarm", "ossuary_gate", "black_lantern_road"]:
 			assert_not_null(mounted)
 			if mounted != null:
 				assert_true(mounted.impact_enabled)
@@ -101,6 +101,9 @@ func test_campaign_mounts_impacts_only_on_selected_encounters() -> void:
 						assert_true(route in mounted.routes.values())
 				elif card == "ossuary_gate":
 					assert_eq(mounted.routes.size(), 1)
+				elif card == "black_lantern_road":
+					assert_eq(mounted.routes.size(), 3)
+					assert_not_null(scene.black_lantern_light_controller)
 		else:
 			assert_null(mounted)
 		scene.free()
@@ -112,7 +115,7 @@ func test_ritual_ranged_poses_preserve_contact_and_recover_without_redrawing() -
 	var save := preload("res://scripts/core/run_save_service.gd").instance()
 	var original_path: String = save.path
 	save.path = ""
-	for card in ["bone_ritual", "bone_swarm", "ossuary_gate", "bone_patrol", "bone_crush"]:
+	for card in ["bone_ritual", "bone_swarm", "ossuary_gate", "black_lantern_road", "bone_patrol", "bone_crush"]:
 		RunState.reset_run()
 		RunState.choose_protagonist("mage")
 		RunState.recruit_companion("ranger", "Test")
@@ -122,7 +125,7 @@ func test_ritual_ranged_poses_preserve_contact_and_recover_without_redrawing() -
 		add_child(scene)
 		var tested := 0
 		for actor: BattleUnit in scene.units:
-			var enabled: bool = card in ["bone_ritual", "bone_swarm", "ossuary_gate"] and actor.visual_role in ["mage", "ranger"]
+			var enabled: bool = card in ["bone_ritual", "bone_swarm", "ossuary_gate", "black_lantern_road"] and actor.visual_role in ["mage", "ranger"]
 			assert_eq(actor.ritual_ranged_poses, enabled, card + "/" + actor.visual_role)
 			if not enabled:
 				continue
@@ -141,7 +144,7 @@ func test_ritual_ranged_poses_preserve_contact_and_recover_without_redrawing() -
 				actor._update_frame_animation([0.03, 0.06, 0.11][i])
 				var pose: int = [3, 4, 5][i] if mage else [4, 4, 5][i]
 				assert_eq(actor.art_sprite.texture, frames.get_frame_texture("attack", pose))
-		assert_eq(tested, 2 if card in ["bone_ritual", "bone_swarm", "ossuary_gate"] else 0)
+		assert_eq(tested, 2 if card in ["bone_ritual", "bone_swarm", "ossuary_gate", "black_lantern_road"] else 0)
 		scene.free()
 	RunState.reset_run()
 	save.path = original_path
@@ -191,3 +194,32 @@ func test_knight_closing_pose_only_on_ready_forward_steps_and_releases_on_time()
 	scene.free()
 	RunState.reset_run()
 	save.path = original_path
+
+func test_lantern_foot_stays_on_same_side_of_pool_after_recoil() -> void:
+	var pools: Array[Vector2] = [Vector2(850,380), Vector2(1000,380)]
+	for x in [690,756,757,758,850,925,1000,1092,1093,1094]:
+		enemy.position = Vector2(x, 344)
+		for push in [Vector2(-150,40), Vector2(150,-40), Vector2(0,120)]:
+			stage.offsets[enemy] = push
+			stage._keep_lantern_contacts([enemy], pools)
+			var point := stage.display_point(enemy) + BlackLanternLightController.FOOT_OFFSET
+			var inside := minf(point.distance_to(pools[0]), point.distance_to(pools[1])) <= BlackLanternLightController.POOL_RADIUS
+			assert_eq(inside, x >= 757 and x <= 1093)
+			assert_eq(enemy.position, Vector2(x,344))
+
+func test_lantern_edge_uses_original_position_without_rounding_drift() -> void:
+	var pools: Array[Vector2] = [Vector2(854.12,377.54), Vector2(1048.56005859375,405.700012207031)]
+	stage.view = Transform2D(Vector2(1.04,0),Vector2(0.34,1.44),Vector2(-149,-160))
+	enemy.position = Vector2(1135.211547851562,403.471771240234)
+	stage.offsets[enemy] = Vector2(-143.035095214844,14.290943145752)
+	stage._keep_lantern_contacts([enemy], pools)
+	assert_true(stage.display_point(enemy) == enemy.position)
+
+func test_light_constraint_releases_between_active_phases() -> void:
+	for cycle in [0.0, BlackLanternLightController.CYCLE_SECONDS]:
+		for t in [0.0, 0.75, 5.15, 6.1]:
+			assert_almost_eq(stage._light_constraint(t + cycle), 0.0, 0.00001)
+		for t in [1.4, 2.8, 4.49]:
+			assert_almost_eq(stage._light_constraint(t + cycle), 1.0, 0.00001)
+		for t in [1.19, 4.715]:
+			assert_almost_eq(stage._light_constraint(t + cycle), 0.5, 0.0001)

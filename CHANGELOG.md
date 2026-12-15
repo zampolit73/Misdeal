@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Lantern visibility · 2026-12-16** [Black Lantern Road](docs/qa/LANTERN_VISIBILITY.md) now separates the front rank and limits visual movement at the edges of active light pools.
+
 **Bone Thrall 3.5 · 2026-12-16** The [Bone Thrall and Bone Raider](docs/qa/THRALL_RHYTHM_35.md) now raise the claw on approach, keep it raised through brief hit stops and start the lunge before contact. The original V3 sheets, combat and footstep timing are unchanged.
 
 **Grave Bellkeeper 3.4 · 2026-12-16** In [Last Bell](docs/qa/BELL_RHYTHM_34.md), both Bellkeepers start raising the bell on approach and keep it raised through hits. Preserved the last footstep, impact times, healing and existing V3 art.

@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Lantern visibility · 2026-12-16** [Black Lantern Road](qa/LANTERN_VISIBILITY.md) presentation verified in 36 matched campaign fixtures. For a focused follow-up inspect Hunt with Ranger leading all three heroes and Jack. Keep the original F6 card as the control. [Per-pair results](qa/lantern_visibility.csv)
+
 **Bone Thrall 3.5 · 2026-12-16** [Last Bell comparison](qa/THRALL_RHYTHM_35.md) · [Timings and hashes](qa/sprite_review/thrall_rhythm_35.json). Use last_bell_solo and last_bell_jack for the two F6 controls. The next separate check is Crypt Guard. In eight headless campaign cases 12 of 43 strikes had no visible lead immediately before contact. Reproduce the solo Knight in crypt_guard, assault at tick 484, and Knight + Mage in ossuary_gate, defense at tick 520, seed 713. These are combat ticks, not display frames. Preserve cel 3, shield recovery, both thrall variants and existing encounter staging.
 
 **Grave Bellkeeper 3.4 · 2026-12-16** [Five strikes](qa/BELL_RHYTHM_34.md) · [Paired traces](qa/sprite_review/bell_rhythm_34.json). No changes to approved sheets. The [Bone Thrall follow-up](qa/THRALL_RHYTHM_35.md) kept moving recovery and the five bell contacts.

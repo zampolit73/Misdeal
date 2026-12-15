@@ -1,5 +1,5 @@
 extends Node2D
-## Shared by Bone Ritual, Bone Swarm and Ossuary Gate. Work in draw space after movement. Never write actor
+## Shared by Bone Ritual, Bone Swarm, Ossuary Gate and Black Lantern Road. Work in draw space after movement. Never write actor
 ## transforms, clocks, orders, targeting, damage, support or random state.
 const FX := preload("res://scripts/battle/combat_readability_preview.gd")
 const FLOOR := Vector2(0, BattleUnit.FLOOR_CONTACT_Y)
@@ -8,6 +8,11 @@ const FOOTPRINT := Vector2(72, 99)
 const ROUTES := [Vector2(-8,-36),Vector2(-5,38),Vector2(21,-3)]
 # Keep the outer two thralls clear of the inner pair on their final approach.
 const SWARM_ROUTES := [Vector2(-16,-24),Vector2(14,-69),Vector2(14,69),Vector2(-16,24)]
+const ROAD_ROUTES := {
+	"lantern_bearer": Vector2(-18, -56),
+	"road_sentinel": Vector2(-10, 58),
+	"oil_acolyte": Vector2(24, 4),
+}
 var battle: Control
 var view := Transform2D.IDENTITY
 var lanes := {}
@@ -37,6 +42,8 @@ func mount(host: Control, with_impacts := false, ranged_poses := false, knight_p
 	for actor: BattleUnit in battle.units:
 		if actor.visual_role == "bone_thrall":
 			routes[actor] = approach[routes.size() % approach.size()]
+		elif battle.encounter.encounter_id == "black_lantern_road" and ROAD_ROUTES.has(actor.visual_role):
+			routes[actor] = ROAD_ROUTES[actor.visual_role]
 		elif actor.visual_role == "mage":
 			caster = actor
 		if knight_poses and actor.team == 0 and actor.visual_role == "knight":
@@ -277,6 +284,11 @@ func layout() -> bool:
 		_advance(living,dt)
 		if not responses.is_empty() or not impact_shifts.is_empty():
 			_apply_reactions(living)
+		if battle.black_lantern_light_controller != null:
+			var light: BlackLanternLightController = battle.black_lantern_light_controller
+			var weight := _light_constraint(light.elapsed)
+			if weight > 0.0:
+				_keep_lantern_contacts(living, light.get_pool_centers(), weight)
 		while not pulses.is_empty() and last_time-pulses[0].at > 0.46:
 			pulses.pop_front()
 		queue_redraw()
@@ -285,6 +297,41 @@ func layout() -> bool:
 	if battle.jack_occlusion_enabled or battle.jack_occlusion_probe:
 		battle._jack_occlusion.update(battle.units,get_parent(),battle.jack_occlusion_enabled,view)
 	return true
+
+# Ease off the constraint in darkness. The warning previews the destination
+# of the pools. At ignition the light starts at the previous endpoints.
+func _light_constraint(seconds: float) -> float:
+	var phase := fposmod(seconds, BlackLanternLightController.CYCLE_SECONDS)
+	var start := BlackLanternLightController.WARNING_SECONDS
+	var end := start + BlackLanternLightController.ACTIVE_SECONDS
+	return smoothstep(start - 0.42, start, phase) * (1.0 - smoothstep(end, end + 0.43, phase))
+
+func _keep_lantern_contacts(living: Array[BattleUnit], centers: Array[Vector2], weight := 1.0) -> void:
+	for actor in living:
+		if actor.team != 1: continue
+		var foot := actor.position + BlackLanternLightController.FOOT_OFFSET
+		var nearest := INF
+		for center in centers:
+			nearest = minf(nearest, foot.distance_to(center))
+		var edge := nearest - BlackLanternLightController.POOL_RADIUS
+		var margin := maxf(0.0, absf(edge) - 0.5)
+		var shift := _delta_at(actor)
+		if shift.length_squared() <= margin * margin: continue
+		# Inside, stay within the nearest disc. Outside, allow more lateral
+		# travel as long as neither light's tangent is crossed.
+		var allowed := shift.limit_length(margin)
+		if edge > 0.5:
+			var candidate := shift.limit_length(2.0 * margin)
+			var scale := 1.0
+			for center in centers:
+				var toward := center - foot
+				var approach := candidate.dot(toward.normalized())
+				if approach > 0.0:
+					scale = minf(scale, (toward.length() - BlackLanternLightController.POOL_RADIUS - 0.5) / approach)
+			allowed = candidate * scale
+		# Rebuild from the original point to avoid rounding across the rim.
+		var pinned := actor.position - view * actor.position + allowed
+		offsets[actor] = pinned if weight >= 1.0 else Vector2(offsets[actor]).lerp(pinned, weight)
 
 func _labels(living: Array[BattleUnit]) -> void:
 	var occupied: Array[Rect2] = []
