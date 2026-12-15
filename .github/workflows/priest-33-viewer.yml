@@ -1,0 +1,66 @@
+name: Funeral Priest · small screens
+on:
+  push:
+    branches: [qa/priest-33-mobile]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  viewer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/qa/priest_rhythm_33/
+            /assets/pixel/units/enemy_visual_polish/funeral_priest.webp.b64
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49633580135
+          name: priest33-before-1280x720-funeral_procession
+          path: captures/priest33-before-1280x720-funeral_procession
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49633580135
+          name: priest33-before-960x540-funeral_procession
+          path: captures/priest33-before-960x540-funeral_procession
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49634317263
+          name: priest33-after-1280x720-funeral_procession
+          path: captures/priest33-after-1280x720-funeral_procession
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49634317263
+          name: priest33-after-960x540-funeral_procession
+          path: captures/priest33-after-960x540-funeral_procession
+      - name: Verify both resolutions at four viewport widths
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then
+            apt_opts=(-o Acquire::Retries=2 -o Acquire::http::Timeout=18 -o Acquire::https::Timeout=18 -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+            sudo apt-get "${apt_opts[@]}" update -qq
+            sudo apt-get "${apt_opts[@]}" install --no-install-recommends -y -qq ffmpeg
+          fi
+          python3 docs/qa/priest_rhythm_33/build.py captures review
+          cd review
+          for w in 360 390 430 1200; do
+            google-chrome --headless --hide-scrollbars --disable-gpu --window-size=$w,1150 --virtual-time-budget=5000 --dump-dom --screenshot="$PWD/$w.png" "file://$PWD/check.html" >"$RUNNER_TEMP/check-$w.html"
+            grep -o '<p id="error"[^<]*' "$RUNNER_TEMP/check-$w.html" || true
+            grep -q 'data-result="PASS-128"' "$RUNNER_TEMP/check-$w.html"
+          done
+          sha256sum Misdeal_Priest_33.html *.png > evidence.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: priest33-mobile
+          path: |
+            review/Misdeal_Priest_33.html
+            review/*.png
+            review/evidence.sha256
