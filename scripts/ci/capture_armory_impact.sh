@@ -41,6 +41,7 @@ if second == "f":
     old, new = rows("MELEE_RESULT")
     assert [old["variant"],new["variant"]] == ["e","f"]
     assert old["braces"] == 0 and new["braces"] == int(c["plan"] == "guard")
+    assert old["glint_ticks"] == 0 and new["glint_ticks"] == (10 if c["plan"] == "guard" else 0)
     assert len(old["gaps"]) == len(new["gaps"]) > 0
     assert sum(new["gaps"]) < sum(old["gaps"])
     assert all(x["worst"] < 0.5 for x in rows("STAGE_COVERAGE"))

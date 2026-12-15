@@ -10,6 +10,8 @@ var projected := {}
 var swings := {}
 var guarded := 0
 var braced_at := -10.0
+var _guard_point := Vector2.ZERO
+var _guard_side := 1.0
 var _last_step := 0.0
 
 func _ready() -> void:
@@ -41,6 +43,12 @@ func _on_hit(actor: BattleUnit, victim: BattleUnit, loss: float) -> void:
 		if loss < nominal - 0.001:
 			braced_at = combat_elapsed
 			guarded += 1
+			# The lower-line Knight can counter on the very next tick.
+			# Detach the glint at the shield edge without holding the pose.
+			var shield := knight.art_sprite
+			_guard_side = -1.0 if shield.flip_h else 1.0
+			var offset := Vector2(26.0*_guard_side,-4.0)*shield.scale + Vector2(4.0*_guard_side,0)
+			_guard_point = (display_point(knight)+shield.position+offset).round()
 
 # Aim each authored contact cel at the near edge of the opposing torso.
 # Shorten the step in a crowd. Oblique swings can close some depth too.
@@ -181,18 +189,20 @@ func _pose(actor: BattleUnit) -> void:
 	sprite.offset = lean.round()/sprite.scale
 	actor.rim_sprite.offset = lean.round()/actor.rim_sprite.scale
 
-# Use the existing contact layer. The brief glint follows the raised shield.
+func guard_glint_active() -> bool:
+	return combat_live and not battle_finished and is_instance_valid(knight) and knight.alive \
+			and combat_elapsed-braced_at < 0.16
+
 func _draw_contact() -> void:
 	super._draw_contact()
-	var t := combat_elapsed-braced_at
-	if not combat_live or battle_finished or t >= 0.15 or not is_instance_valid(knight) or not knight.alive:
+	if not guard_glint_active():
 		return
-	var s := knight.art_sprite
-	if s.texture != knight.sprite_frames.get_frame_texture("attack",1):
-		return
-	var sign_x := -1.0 if s.flip_h else 1.0
-	var edge := display_point(knight)+s.position+(s.offset+Vector2(26.0*sign_x,-4.0))*s.scale
-	var fade := 1.0-t/0.15
+	var progress := (combat_elapsed-braced_at)/0.16
+	var fade := 1.0-progress
 	for angle in [-1.2,-0.46,0.64]:
-		var ray := Vector2(sign_x*cos(angle),sin(angle))
-		_chip(edge+ray*3.0,edge+ray*(10.0+15.0*fade),2.4*fade,Color(0.80,0.93,0.96,fade))
+		var ray := Vector2(_guard_side*cos(angle),sin(angle))
+		var tail := _guard_point + ray*(2.0+progress*19.0)
+		var head := _guard_point + ray*(18.0+progress*12.0)
+		_chip(tail,head,2.8*fade,Color(0.80,0.93,0.96,fade))
+	if progress < 0.36:
+		_ink.draw_rect(Rect2(_guard_point-Vector2(2,2),Vector2(5,5)),Color("e0f5ff"))

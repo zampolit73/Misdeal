@@ -28,6 +28,7 @@ var melee_script: GDScript
 var test_guard := false
 var contact_gaps: Array[float] = []
 var observed_braces := 0
+var glint_ticks := 0
 var last_brace := -10.0
 var expected_deaths := 0
 var expected_hits := 0
@@ -43,6 +44,7 @@ func _open_trial(candidate: String, formation: int, party: Array) -> Control:
 	current = candidate
 	contact_gaps.clear()
 	observed_braces = 0
+	glint_ticks = 0
 	last_brace = -10.0
 	if test_guard:
 		_check(active.toggle_trial_guard() and active.trial_guard, "matched Knight loadout")
@@ -103,10 +105,11 @@ func _capture(candidate: String, suffix: String) -> void:
 	if melee_pair:
 		if current == "f":
 			_check(active.guarded == int(test_guard), "brace only on reduced hit")
+			_check((glint_ticks > 0) == test_guard,"no spurious shield glint")
 			if sample_alpha:
 				_check(observed_braces == active.guarded, "shield pose visible")
 		_check(not active.toggle_trial_guard(), "no loadout edits after battle")
-		print("MELEE_RESULT ",JSON.stringify({"variant":candidate,"braces":observed_braces,"gaps":contact_gaps}))
+		print("MELEE_RESULT ",JSON.stringify({"variant":candidate,"braces":observed_braces,"glint_ticks":glint_ticks,"gaps":contact_gaps}))
 	_check(active.positive_count == expected_hits and expected_hits>0, "every HP loss and no extra impact")
 	_check(active.strong_count == expected_strong, "strong survivor reactions agree with unit feedback")
 	_check(active.falls.size() == expected_deaths, "one slide per enemy death")
@@ -123,6 +126,8 @@ func _frame() -> void:
 	var h: Node2D = active.armory_hazard
 	if current in ["e","f"]:
 		_check_lanes(h)
+	if current == "f" and active.guard_glint_active():
+		glint_ticks += 1
 	var tick: Array = [active.combat_elapsed,h.phase,h.remaining,h.resolves,h.cancellations,h.damage_dealt,h.locked_origin,h.locked_direction]
 	for u: BattleUnit in active.units:
 		var victim := u.target.visual_role if is_instance_valid(u.target) else ""
