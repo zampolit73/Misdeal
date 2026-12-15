@@ -42,6 +42,24 @@ func _pier(p: Vector3, r: float) -> void:
 		var a := i*PI/4.0
 		_cylinder(self,r*0.13,r*0.16,3.6,p+Vector3(cos(a)*r,2.12,sin(a)*r),stone,8)
 
+func _skyline(side: float, city: Image) -> void:
+	var paint := _mat(Color.WHITE)
+	paint.albedo_texture = ImageTexture.create_from_image(city)
+	paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	paint.albedo_color = Color("a7b4d3") if side > 0 else Color("8294ae")
+	var plane := QuadMesh.new()
+	plane.size = Vector2(5.18,5.92)
+	var skyline := _mesh(self,plane,Vector3(side*4.84,3.66,-9.65),paint)
+	skyline.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+func _balustrade(x: float) -> void:
+	_box(self,Vector3(3.8,1.1,3.45),Vector3(x,0.55,-7.68),stone)
+	for i: int in range(9):
+		var pt := Vector3(x+(i-4)*0.399,1.61,-6.4)
+		_cylinder(self,0.055,0.09,1.02,pt,bronze,8)
+		_sphere(self,pt+Vector3.UP*0.51,Vector3(0.154,0.154,0.154),bronze)
+	_box(self,Vector3(3.56,0.1,0.14),Vector3(x,2.0,-6.4),bronze)
+
 func _bay(side: float) -> void:
 	var x := side*(4.0+bay_offset)
 	# The crop ends before the banner and starts beyond the HUD's right edge.
@@ -50,19 +68,7 @@ func _bay(side: float) -> void:
 	if side < 0:
 		city.flip_x()
 	city.generate_mipmaps()
-	var paint := _mat(Color.WHITE)
-	paint.albedo_texture = ImageTexture.create_from_image(city)
-	paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	paint.albedo_color = Color("a7b4d3") if side > 0 else Color("8294ae")
-	var plane := QuadMesh.new()
-	plane.size = Vector2(5.18,5.92)
-	var skyline := _mesh(self,plane,Vector3(side*4.84,3.66,-9.65),paint)
-	if bay_offset > 0.0:
-		# Register the spire behind the opening, leaving room for parallax.
-		skyline.position = Vector3(x*1.19,4.09,-9.65)
-		plane.size = Vector2(4.34,5.16)
-		paint.albedo_color = Color("c6cee0")
-	skyline.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_skyline(side, city)
 	for edge: float in [-1.0,1.0]:
 		_box(self,Vector3(0.45,8.0,3.45),Vector3(x+edge*2.03,4,-7.78),masonry)
 		_pier(Vector3(x+edge*1.70,0,-5.93),0.235)
@@ -75,12 +81,7 @@ func _bay(side: float) -> void:
 				var pt := Vector3(x+edge*1.70*(1.0-t*t),3.98+2.28*t,depth)
 				_beam(self,last,pt,0.24,stone)
 				last = pt
-	_box(self,Vector3(3.8,1.1,3.45),Vector3(x,0.55,-7.68),stone)
-	for i: int in range(9):
-		var pt := Vector3(x+(i-4)*0.399,1.61,-6.4)
-		_cylinder(self,0.055,0.09,1.02,pt,bronze,8)
-		_sphere(self,pt+Vector3.UP*0.51,Vector3(0.154,0.154,0.154),bronze)
-	_box(self,Vector3(3.56,0.1,0.14),Vector3(x,2.0,-6.4),bronze)
+	_balustrade(x)
 
 func _standard(side: float) -> void:
 	# Folded cloth, with the emblem above a cut hem. No HUD inside this crop.

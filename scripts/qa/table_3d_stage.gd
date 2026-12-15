@@ -177,12 +177,17 @@ void fragment(){
 	float u=UV.x;
 	float v=UV.y;
 	float folds=0.77+0.17*sin(u*30.0+0.54*v)+0.10*cos(u*52.0-0.67*v);
-	vec2 uv=vec2(u,clamp((v-0.319)*2.03,0.014,0.985));
+	// Keep the seal above the cut points. The lower threads fray into shadow.
+	float center=abs(2.0*u-1.0);
+	vec2 uv=vec2(u,clamp((v-0.324-0.106*v*v*center)*2.38,0.014,0.985));
 	vec3 dye=texture(imprint,uv).rgb;
 	float selvedge=1.0-smoothstep(0.005,0.016,abs(min(u,1.0-u)-0.047));
-	float warm=smoothstep(0.42,0.99,v);
-	ALBEDO=(dye*vec3(1.16,0.72,0.61)+vec3(0.065,0.008,0.011)
-		+vec3(0.24,0.077,0.022)*selvedge)*folds*(0.63+0.53*warm);
+	float warm=smoothstep(0.39,0.81,v)*(1.0-smoothstep(0.77,1.05,v));
+	float stitch=0.65+0.35*cos(339.0*v+8.0*u);
+	float border=selvedge*stitch*(0.45+0.55*warm);
+	float nap=0.91+0.09*cos(413.0*u+sin(74.0*v));
+	ALBEDO=((dye*vec3(1.08,0.86,0.72)+vec3(0.078,0.014,0.018))*nap
+		+vec3(0.49,0.217,0.062)*border)*folds*(0.68+0.45*warm);
 }
 """
 		banner_silk.set_shader_parameter("imprint",ImageTexture.create_from_image(seal))
@@ -196,7 +201,7 @@ void fragment(){
 			var v := float(j)/ROWS
 			var fold := 0.082*sin(30.0*u+0.54*v)+0.023*cos(52.0*u-0.67*v)
 			fabric.set_uv(Vector2(u,v))
-			fabric.add_vertex(Vector3(side*(5.23+1.84*u),6.72-4.28*v+tip*v*v,-3.46+fold))
+			fabric.add_vertex(Vector3(side*(5.23+1.84*u),6.72-4.28*v+tip*v*v*v*v,-3.46+fold))
 			if i>0 and j>0:
 				var k := i*(ROWS+1)+j
 				for index: int in [k-ROWS-2,k-ROWS-1,k,k-ROWS-2,k,k-1]:
@@ -290,19 +295,25 @@ void vertex(){
 }
 void fragment(){
 	vec2 p=vec2(abs(axis.x)>0.5?world.z:world.x,world.y);
+	// Mineral veins run down from worn joints in the ashlar.
+	float run=weather(p*vec2(13.0,1.6));
 	float chip=weather(p*27.0);
 	float stain=weather(p*3.4);
 	float dust=weather(p*73.0);
 	vec2 tile=p/vec2(1.02,0.475)+0.014*vec2(stain,chip);
 	tile.x+=0.48*mod(floor(tile.y),2.0)+0.17*random_at(vec2(floor(tile.y),1));
 	vec2 edge=min(fract(tile),1.0-fract(tile))*vec2(1.02,0.475);
-	float d=min(edge.x,edge.y)+0.012*(chip-0.5);
+	float loss=0.028*smoothstep(0.62,0.91,chip)*smoothstep(0.46,0.77,stain);
+	float d=min(edge.x,edge.y)+0.012*(chip-0.5)-loss;
 	float bevel=smoothstep(0.002,0.034,d);
+	float lip=smoothstep(0.006,0.032,d)*(1.0-smoothstep(0.032,0.058,d));
+	float runoff=smoothstep(0.52,0.86,run)*exp(-3.6*(1.0-fract(tile.y)));
 	float height=0.46*bevel+0.28*stain+0.12*chip+0.048*dust;
 	vec2 slope=vec2(dFdx(height),-dFdy(height));
 	NORMAL=normalize(NORMAL-vec3(slope,0.0)*1.24);
 	float block=0.81+0.29*random_at(floor(tile));
 	float patina=block*(0.39+0.61*bevel)*(0.47+0.49*stain+0.18*chip+0.09*dust);
+	patina*=1.0-0.32*runoff;
 	float spill=exp(-0.88*pow(abs(abs(world.x)-1.39),2.0)-0.25*pow(abs(world.y-3.85),2.0));
 	float fire=exp(-1.28*pow(abs(abs(world.x)-2.08),2.0)-1.62*pow(abs(world.y-2.67),2.0));
 	// Pools of reflected light under the two shelves and side sconces.
@@ -311,9 +322,14 @@ void fragment(){
 	vec2 outer=(wall-vec2(7.37,2.78))*vec2(1.54,0.91);
 	float pool=exp(-dot(key,key))+0.86*exp(-dot(outer,outer));
 	float high=smoothstep(0.8,3.8,world.y);
+	float moon=smoothstep(3.5,4.6,wall.x)*(1.0-smoothstep(6.55,7.44,wall.x));
+	float chisel=0.38+0.62*abs(axis.x);
+	vec3 reflected=vec3(0.074,0.137,0.223)*moon*(0.42+0.46*high)*chisel;
+	vec3 wear=mix(vec3(0.097,0.127,0.167),vec3(0.317,0.142,0.049),min(1.0,pool+fire));
 	ALBEDO=vec3(0.104,0.106,0.142)*patina;
 	EMISSION=(vec3(0.034,0.063,0.105)*spill+vec3(0.096,0.040,0.011)*fire
-		+vec3(0.21,0.083,0.029)*pool+vec3(0.034,0.048,0.078)*high)*patina;
+		+vec3(0.253,0.107,0.044)*pool+vec3(0.034,0.048,0.078)*high+reflected)*patina
+		+wear*lip*(0.32+0.53*chip)*stain;
 	SPECULAR=0.12;
 	ROUGHNESS=0.91-0.15*chip;
 }
@@ -335,20 +351,68 @@ func _build_throne() -> void:
 		_sphere(self,post+Vector3.UP*0.229,Vector3(0.195,0.265,0.195),trim)
 		_cylinder(self,0.006,0.065,0.21,post+Vector3.UP*0.394,trim,12)
 
+const Rooftops := preload("res://scripts/qa/table_3d_rooftops.gd")
+var city_views: Array[Rooftops] = []
+
+func _skyline(side: float, city: Image) -> void:
+	var view := Rooftops.new()
+	view.build(side, city)
+	add_child(view)
+	city_views.append(view)
+
+# Five pierced quatrefoils share a stone slab. The recessed edge and the
+# inner reveal catch different light at the two camera lean extremes.
+var parapet_mesh: ArrayMesh
+
+func _carve_parapet() -> ArrayMesh:
+	var slab := SurfaceTool.new()
+	slab.begin(Mesh.PRIMITIVE_TRIANGLES)
+	const STEPS := 48
+	for cell: int in range(-2,3):
+		var center := Vector3(cell*0.69,0,0)
+		for i: int in range(STEPS+1):
+			var a := TAU*i/STEPS
+			var ray := Vector3(cos(a),sin(a),0)
+			var radius := 0.211+0.052*cos(4.0*a)
+			var outer := 0.345/maxf(absf(ray.x),absf(ray.y))
+			for point: Vector3 in [ray*outer,ray*(radius+0.034),ray*radius+Vector3.FORWARD*0.035,ray*radius+Vector3.FORWARD*0.25]:
+				slab.add_vertex(center+point)
+			if i == 0:
+				continue
+			for band: int in range(3):
+				var k := (cell+2)*(STEPS+1)*4+i*4+band
+				for index: int in [k-4,k-3,k,k,k-3,k+1]:
+					slab.add_index(index)
+	slab.generate_normals()
+	return slab.commit()
+
+func _balustrade(x: float) -> void:
+	if parapet_mesh == null:
+		parapet_mesh = _carve_parapet()
+	_box(self,Vector3(3.8,1.1,3.45),Vector3(x,0.55,-7.68),masonry)
+	_mesh(self,parapet_mesh,Vector3(x,1.55,-6.17),masonry)
+	for h: float in [1.15,1.95]:
+		_box(self,Vector3(3.61,0.122,0.33),Vector3(x,h,-6.27),masonry)
+		_box(self,Vector3(3.65,0.042,0.37),Vector3(x,h+0.063,-6.27),bronze)
+	for i: int in [-1,1]:
+		var post := Vector3(x+i*1.04,2.04,-6.30)
+		_cylinder(self,0.084,0.152,0.139,post+Vector3.UP*0.064,masonry,8)
+		_cylinder(self,0.122,0.085,0.074,post+Vector3.UP*0.173,bronze,8)
+
 func _bay(side: float) -> void:
 	super._bay(side)
 	# Narrow lancets leave the distant city visible past the balustrade.
 	var origin := Vector3(side*(4.0+bay_offset),0,-6.84)
 	for i: int in [-1,0,1]:
 		var foot := origin + Vector3(i*0.79,1.1,0)
-		_cylinder(self,0.048,0.067,2.66,foot+Vector3.UP*1.33,stone,8)
+		_cylinder(self,0.043,0.058,2.66,foot+Vector3.UP*1.33,masonry,8)
 		_cylinder(self,0.096,0.064,0.13,foot+Vector3.UP*2.62,bronze,8)
 		for direction: float in [-1.0,1.0]:
 			var last := foot+Vector3.UP*2.66
 			for j: int in range(1,7):
 				var t := j/6.0
 				var point := foot+Vector3(direction*0.395*t*t,2.66+0.96*t,0)
-				_beam(self,last,point,0.078,stone)
+				_beam(self,last,point,0.069,masonry)
 				last = point
 
 var reflection := OmniLight3D.new()
@@ -356,6 +420,8 @@ var lean := 0.0
 
 func _process(delta: float) -> void:
 	super._process(delta)
+	for view: Rooftops in city_views:
+		view.set_drift(clock)
 	if banner_silk != null:
 		banner_silk.set_shader_parameter("draft",clock*1.27)
 	var focus := selected if selected >= 0 else inspected
