@@ -79,6 +79,26 @@ func test_fatal_hit_leaves_the_authored_fall_in_control() -> void:
 	assert_true(stage.responses.is_empty())
 
 
+func test_wager_guard_keeps_the_last_side_of_jack_and_knight_during_a_close_pass() -> void:
+	var anchor := Vector2(551, 366)
+	for side in [-1.0, 1.0]:
+		var previous := anchor + Vector2(54.0 * side, 18.0)
+		var goal := anchor + Vector2(-2.0 * side, 23.0)
+		var clear := stage._guard_clearance(goal, anchor, previous, true)
+		assert_eq(clear.y, goal.y)
+		var braced := stage._guard_clearance(goal, anchor, previous, false)
+		assert_eq(braced.y, goal.y)
+		assert_almost_eq((braced.x - anchor.x) * side, 57.0, 0.01)
+		assert_almost_eq((clear.x - anchor.x) * side, 78.0, 0.01)
+		for distant in [Vector2(0, -35), Vector2(0, 110), Vector2(85, 18)]:
+			assert_eq(stage._guard_clearance(anchor + distant, anchor, previous, true), anchor + distant)
+		var crossing := anchor + Vector2(-20.0 * side, 30.0)
+		var released := stage._guard_clearance(crossing, anchor, previous, true)
+		assert_lt((released.x - anchor.x) * side, 0.0)
+		var edge := stage._guard_clearance(anchor + Vector2(0, 75), anchor, previous, true)
+		assert_between(absf(edge.x - anchor.x), 1.0, 25.0)
+
+
 func test_campaign_mounts_impacts_only_on_selected_encounters() -> void:
 	var save := preload("res://scripts/core/run_save_service.gd").instance()
 	var original_path: String = save.path
