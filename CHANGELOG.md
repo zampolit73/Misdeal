@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.34 (2026-12-15)** Added an asymmetric expression when the dealer studies a card. Corrected the eyelid texture source, varied skin roughness and pigment on the face and hands, and made the velvet gather under the moving elbow. Added Windows pack checks for independent sleeves, mirrored reactions, synchronized facial layers and the return to neutral.
+
 **Table 3D V0.33 (2026-12-15)** Improved the optional 3D dealer’s eyes, beard, brows, hands, nail beds, jewelry, velvet trim and lighting. Fixed finger skin folding during taps. Added contact tests and a moving Godot close-up of the hand and face. The main campaign still opens on the 2D table.
 
 **Table 3D V0.32 (2026-12-15)** Reworked the optional dealer’s hood shadow, eye opening, skin tones, beard filtering, ring shadows and embroidered velvet. Added reproducible Blender visibility baking, mask checks in the Windows pack and in-engine inspection shots. The live scene leaves the combat code, UI layout and saves unchanged.

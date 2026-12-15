@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.34 (2026-12-15)** On qa/table-3d-prototype the wizard now raises a brow, lifts one cheek and curls the lip on the side of the attended card. The mouth and hair share a deformation field. The shaders soften the nose highlight and light the cloth from the candles and the window. Each sleeve reacts to its own arm. The D416 default, card input, camera paths, saves and battle logic are unchanged. See the [native comparison and limits](qa/TABLE_3D_PROTOTYPE.md).
+
 **Table 3D V0.33 (2026-12-15)** The optional dealer has 656 tapered hair strips, joint and nail corrections, new eye and metal shading and more directional contrast between the candles and the window. The camera now fades subpixel hair into the underlying locks. Inputs, cards, saves, battle code and default D416 are unchanged. The [QA record](qa/TABLE_3D_PROTOTYPE.md) distinguishes live Godot footage from the separate Blender studio.
 
 **Table 3D V0.32 (2026-12-15)** In the optional Godot 4.7.2 table the dealer now uses four baked visibility channels on the V0.31 rig. The shader responds to the animated face, wrists, hair and embroidered folds. The live stage supersamples only the 3D pass at a minimum of 1.5× per axis and restores the previous scale on exit. D416 remains the default. See [QA results](qa/TABLE_3D_PROTOTYPE.md).
