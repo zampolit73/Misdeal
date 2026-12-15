@@ -24,7 +24,7 @@ function checkViewer(){
    for(let j=0;j<t.seq.length;j++){tracked(t,j);check(t.states[j]===row&&frame===t.seq[j]&&frame<count[row]);frames++}
  }
  for(let i=0;i<3;i++){$('bg').selectedIndex=i;paint()}
- $('bg').selectedIndex=0;$('hits').value=0
+ $('bg').selectedIndex=0;$('hits').value=tracks.findIndex(t=>t.impact===951)
  choose(0,false);$('next').click();check(frame===4);$('prev').click();check(frame===3)
  $('play').click();check(playing);stop();choose(0,false);fits()
  document.documentElement.dataset.result=['PASS',innerWidth,total,tracks.length,frames].join('-')
