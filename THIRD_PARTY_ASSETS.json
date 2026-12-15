@@ -218,6 +218,30 @@
   ],
   "new_resources": [
     {
+      "id": "act2-shield-v2-origin",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "e740213132acf3f26042827c55d72729ebef5ea8 / four master sheets",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Project-only art from the approved Act II human deserter. Four original image edits and internal packing audit archived. Commercial review pending.",
+      "evidence": "assets/source_archive/act2_shield_v2/README.md",
+      "files": {
+        "assets/source_archive/act2_shield_v2/.gdignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "assets/source_archive/act2_shield_v2/audit.json": "831102cc9f5b9cb5ab5548f4ad2981e31625dbba858fbefc8b6db69ce80028ec",
+        "assets/source_archive/act2_shield_v2/audit.py": "c29555d0ce094611fc66f3bcb735d4f7e458daaeba7b88c88caec603236c217f",
+        "assets/source_archive/act2_shield_v2/left.png": "dcf9da1f055e0e9b0e863a6b06fae28f295b3d31638d4618b338ae1b245db6eb",
+        "assets/source_archive/act2_shield_v2/motion.png": "a2f5d61561e17abad714a034002697a97275a2722bc0a82d4138bb8663d672b5",
+        "assets/source_archive/act2_shield_v2/pack.sh": "e469552a23ccaf6ad66a249a7f921fbab7ad523d2636783dfb77a9263ac2ff27",
+        "assets/source_archive/act2_shield_v2/prompts.txt": "e0a4aed3566006f2c12970e0818bd34dc1ceb9fa166c9daa2bd76cd193fe170f",
+        "assets/source_archive/act2_shield_v2/right.png": "f49015ebc5f29c581564ddb25600197a3392563e3b86f05757ff2301861ec765",
+        "assets/source_archive/act2_shield_v2/v2.png": "c3a95503014d848b4fe05404dd3463bfbfe5931d18b1d083aa3bd6aa59bad8e6"
+      }
+    },
+    {
       "id": "act2-cleaver-v2",
       "status": "verified",
       "origin": "generated",
