@@ -30,6 +30,17 @@ func _run() -> void:
 				_check(stage.well_recovery_preview==new_climb,caption+" new mage only for actual rescue outcomes")
 				var new_loss: bool = id=="whispering_well" and action=="leave_lost"
 				_check(stage.well_loss_preview==new_loss,caption+" canonical loss only for actual loss outcome")
+				if stage.joining=="ranger":
+					for f in 6:
+						stage.seek(ROAD.RISE_TIMES[f]+0.001)
+						_check(stage.actors.ranger.texture==stage.ranger_poses[f],caption+" recovery pose")
+						_check(stage.party_feet.ranger==Vector2(985,500),caption+" planted rise")
+						_check(stage.actors.ranger.visible==(f>0) and stage.waiting_layer.visible==(f==0),caption+" one Ranger")
+					for tick in range(159):
+						stage.seek(tick/24.0)
+						_check(stage.party_feet.ranger.x>stage.party_feet[stage.order[0]].x+64,caption+" clear rescue lane")
+					stage.seek(0.0)
+					_check(stage.waiting_layer.texture==stage.ranger_poses[0] and stage.waiting_layer.visible,caption+" seated replay")
 				if new_loss:
 					var start: Vector2 = stage.waiting_layer.position
 					_check(stage.waiting_layer.texture==stage.well_mage_poses[0] and not stage.actors.has("mage"),caption+" same approved Mage without new party actor")

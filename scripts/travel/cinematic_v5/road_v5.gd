@@ -56,6 +56,10 @@ var shot := "wide"
 var well_recovery_preview := false
 var well_loss_preview := false
 var well_waiting_origin := Vector2.ZERO
+const RANGER_ATLAS := ROAD_ROOT + "bridge_ranger_recovery.webp.b64"
+const RISE_TIMES := [0.0,HANDOFF,3.40,3.60,3.82,4.07]
+const RANGER_WALK := 4.24
+var ranger_poses: Array[Texture2D] = []
 var well_mage_poses: Array[Texture2D] = []
 
 static func scene_actions(id: String, party: Array) -> Array[String]:
@@ -75,11 +79,11 @@ static func scene_actions(id: String, party: Array) -> Array[String]:
 func _p(value: Array) -> Vector2:
 	return Vector2(float(value[0]),float(value[1]))
 
-func _load_well_mage() -> bool:
-	if well_mage_poses.size()==6: return true
-	if not FileAccess.file_exists(WELL_MAGE_ATLAS): return false
+func _load_poses(path: String, target: Array[Texture2D]) -> bool:
+	if target.size()==6: return true
+	if not FileAccess.file_exists(path): return false
 	var image := Image.new()
-	if image.load_webp_from_buffer(Marshalls.base64_to_raw(FileAccess.get_file_as_string(WELL_MAGE_ATLAS).strip_edges()))!=OK or image.get_size()!=Vector2i(864,576): return false
+	if image.load_webp_from_buffer(Marshalls.base64_to_raw(FileAccess.get_file_as_string(path).strip_edges()))!=OK or image.get_size()!=Vector2i(864,576): return false
 	var poses: Array[Texture2D] = []
 	for i in 6:
 		var detail := image.get_region(Rect2i((i%3)*288,(i/3)*288,288,288))
@@ -87,7 +91,7 @@ func _load_well_mage() -> bool:
 		var logical := detail.duplicate() as Image
 		logical.resize(96,96,Image.INTERPOLATE_LANCZOS)
 		poses.append(VIS._texture(detail,ImageTexture.create_from_image(logical)))
-	well_mage_poses=poses
+	target.assign(poses)
 	return true
 
 func _well_pose(t: float) -> int:
@@ -112,7 +116,7 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	joining = "ranger" if id=="rattling_bridge" and action=="recruit" else ("mage" if id=="whispering_well" and action.begins_with("rescue_") else "")
 	well_recovery_preview = preview_well_mage and id=="whispering_well" and joining=="mage"
 	well_loss_preview = preview_well_mage and id=="whispering_well" and action=="leave_lost"
-	if (well_recovery_preview or well_loss_preview) and (not _load_well_mage() or profile.get("recovery_anchors",[]).size()!=6): return false
+	if (well_recovery_preview or well_loss_preview) and (not _load_poses(WELL_MAGE_ATLAS,well_mage_poses) or profile.get("recovery_anchors",[]).size()!=6): return false
 	order.assign(roles)
 	if not joining.is_empty():
 		order.erase(joining)
@@ -232,7 +236,11 @@ func _load_scene_layers() -> bool:
 			if action not in ["careful","abandon"]:
 				state_layer = _layer(BRIDGE+"layers/"+action+"_state.png",2)
 				if state_layer==null: return false
-			if action in ["recruit","loot_recruitment","abandon"]:
+			if joining=="ranger":
+				if not _load_poses(RANGER_ATLAS,ranger_poses): return false
+				waiting_layer = _sprite(ranger_poses[0],world,530,Vector2.ZERO)
+				waiting_layer.texture_filter = VIS.filter_for(waiting_layer.texture)
+			elif action in ["loot_recruitment","abandon"]:
 				var seated := _load_image(BRIDGE+"layers/ranger_seated.png")
 				if seated==null: return false
 				seated = seated.get_region(seated.get_used_rect())
@@ -328,6 +336,12 @@ func _bridge_dog_foot(ranger_foot: Vector2) -> Vector2:
 
 func _role_route(role: String) -> Array[Vector2]:
 	var rank := order.find(role)
+	if joining=="ranger":
+		if role==joining:
+			return [Vector2(985,500),Vector2(1001,422),Vector2(1034,353),Vector2(1070,279)]
+		if rank==0:
+			return [Vector2(552,578),Vector2(636,573),Vector2(727,560),Vector2(809,535),Vector2(895,460),Vector2(960,375),Vector2(995,316)]
+		return [Vector2(357,615),Vector2(440,589),Vector2(537,560),Vector2(617,556),Vector2(762,476),Vector2(866,410),Vector2(914,357)]
 	if _on_crossing():
 		var lane: Array[Vector2] = []
 		for point in BRIDGE_LANES[rank]: lane.append(_p(point))
@@ -367,6 +381,9 @@ func _polyline(points: Array, u: float) -> Vector2:
 
 func _road_foot(time: float, role: String) -> Vector2:
 	var points: Array = routes[role]
+	if joining=="ranger":
+		if role==joining: return _polyline(points,smoothstep(RANGER_WALK,DURATION,time))
+		if time>=ARRIVAL: return _polyline(points.slice(3),smoothstep(4.46,DURATION,time))
 	if scene_id=="rattling_bridge" and action=="careful":
 		# Cautious crossing has no transaction/stop. Advance continuously
 		# on the same safe deck with no reward or damage prop change.
@@ -513,6 +530,9 @@ func _road_camera(t: float) -> Transform2D:
 	var focus := _p(profile.focus)
 	var e := smoothstep(0.7,ARRIVAL,t)*(1.0-smoothstep(DEPARTURE,6.4,t))
 	var zoom := 1.012+e*(0.09 if scene_id=="rattling_bridge" else 0.075)
+	if joining=="ranger":
+		focus = Vector2(900,435)
+		zoom += 0.15*smoothstep(1.5,3.15,t)*(1.0-smoothstep(4.1,5.9,t))
 	var camera_focus := Vector2(640,360).lerp(focus,0.7*e)
 	return Transform2D(0,Vector2.ONE*zoom,0,Vector2(clampf(640-camera_focus.x*zoom,1280-1280*zoom,0),clampf(360-camera_focus.y*zoom,720-720*zoom,0)))
 
@@ -533,7 +553,12 @@ func _place_hero(role: String,t: float) -> void:
 	var phase := V3.phase(tracks[role],t,float(order.find(role))*0.53)
 	var label := "walk" if moving else "idle"
 	var frame := int(phase)%6 if label=="walk" else int(t*2.7)%4
-	if local_pose:
+	var rising := role=="ranger" and joining==role and t<RANGER_WALK
+	if rising:
+		label="ranger_rise"
+		frame=RISE_TIMES.bsearch(t,false)-1
+		actor.texture=ranger_poses[frame]
+	elif local_pose:
 		label="well_recovery"
 		frame=_well_pose(t)
 		actor.texture=well_mage_poses[frame]
@@ -543,7 +568,10 @@ func _place_hero(role: String,t: float) -> void:
 	var bounds := VIS.logical_image(actor.texture).get_used_rect()
 	var height := _road_height(foot,role)
 	var factor := height/float(walk_heights[role] if is_rear else side_heights[role])
+	if rising:
+		factor = height*float([0.62,0.60,0.68,0.83,1.0,1.0][frame])/float(bounds.size.y)
 	actor.position = foot-Vector2(0,(float(bounds.end.y)-48)*factor)
+	if rising: actor.position.x += float([0,0,-6,-4,-5,-15][frame])
 	actor.scale = Vector2.ONE*factor
 	actor.flip_h = not moving and not is_rear and scene_id=="whispering_well" and role!=joining
 	actor.rotation = 0.0
@@ -558,7 +586,7 @@ func _place_hero(role: String,t: float) -> void:
 	shadow.position = foot
 	shadow.scale = Vector2(height*0.55/64,height*0.10/20)
 	shadow.visible = present and not (role==joining and scene_id=="whispering_well" and t<(4.18 if well_recovery_preview else MAGE_LAND))
-	if local_pose and t<HANDOFF:
+	if (local_pose or rising) and t<HANDOFF:
 		waiting_layer.position=actor.position
 		waiting_layer.scale=actor.scale
 		waiting_layer.modulate=actor.modulate
@@ -653,7 +681,7 @@ func seek(time: float) -> void:
 		# Trail along the actual route, NOT to the outside of bridge rail.
 		foot = _bridge_dog_foot(foot) if _on_crossing() else foot+Vector2(-spacing*0.78,spacing*0.36)
 		var h := _ppm(foot.y)*VIS.DOG_STATURE_M
-		var clip: String = rf.clip
+		var clip: String = "idle" if rf.clip=="ranger_rise" else rf.clip
 		var frame := int(rf.phase*1.3)%jack_frames.get_frame_count("walk") if clip=="walk" else 0
 		jack.texture = jack_frames.get_frame_texture(clip,frame)
 		jack.texture_filter = VIS.filter_for(jack.texture)

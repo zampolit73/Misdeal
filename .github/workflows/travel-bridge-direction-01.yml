@@ -1,0 +1,55 @@
+name: Travel 2.8 Ranger rescue
+
+on:
+  push:
+    branches: [qa/travel-28-ranger]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot 4.7.2
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and parse project
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 420s "$godot" --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/import.log"; then exit 1; fi
+      - name: Install native display
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg
+      - name: Capture synchronized A/B frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/travel-bridge-ab"
+          /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://scripts/dev/travel_road_v5_smoke.gd | tee "$RUNNER_TEMP/travel-bridge-ab/tests.log"
+          /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://scripts/dev/travel_road_v5_live_smoke.gd | tee "$RUNNER_TEMP/travel-bridge-ab/live.log"
+          xvfb-run -a -s '-screen 0 1280x720x24'             /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64             --path . --rendering-method gl_compatibility --audio-driver Dummy             --script res://scripts/dev/travel_bridge_ab_capture.gd -- "$RUNNER_TEMP/travel-bridge-ab"             2>&1 | tee "$RUNNER_TEMP/travel-bridge-ab/capture.log"
+          grep -Fq 'TRAVEL_BRIDGE_AB_CAPTURE_PASS' "$RUNNER_TEMP/travel-bridge-ab/capture.log"
+          cd "$RUNNER_TEMP/travel-bridge-ab"
+          if grep -Eq 'SCRIPT ERROR|SHADER ERROR|Shader compilation failed|ERROR:' capture.log; then exit 1; fi
+          for film in A0_ B0_ A1_ B1_; do
+            ffmpeg -loglevel error -framerate 24 -i "${film}%03d.jpg" -pix_fmt yuv420p -crf 16 -threads 3 "$film.mp4"
+            for f in "${film}"*.jpg; do case "$f" in *000.jpg|*075.jpg|*079.jpg|*083.jpg|*088.jpg|*094.jpg|*099.jpg|*105.jpg|*130.jpg|*150.jpg|*158.jpg) ;; *) rm "$f";; esac; done
+          done
+      - name: Upload native A/B evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: misdeal-travel-bridge-ab
+          path: |
+            ${{ runner.temp }}/travel-bridge-ab/
+            ${{ runner.temp }}/import.log
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
