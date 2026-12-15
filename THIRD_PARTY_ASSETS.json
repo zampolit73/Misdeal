@@ -3616,6 +3616,34 @@
       "files": {
         "assets/pixel/units/enemy_visual_polish/road_sentinel.webp.b64": "21069364f4b9e4b213a3f8da312a3b3731979194a7d5052abae8ddfc76ebfbb0"
       }
+    },
+    {
+      "id": "act1-court-d420-v3-masters",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "d72e300ce3c520a341803dfe3e3015b3491df4cf / five supplemental pose sheets",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Five original Court and Puppets walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "assets/source_archive/act1_court_d420_v3/README.md",
+      "files": {
+        "assets/source_archive/act1_court_d420_v3/ash_scrivener-audit.json": "37b72e2c9c02d88c823e78177ea61f6e612c7ceda0dd9284c071cafac24ca90a",
+        "assets/source_archive/act1_court_d420_v3/audit.py": "7b9ac855167c92a9902ea44f8e956aab286de289c0bb5755d93a8457715060c7",
+        "assets/source_archive/act1_court_d420_v3/bone_bailiff-audit.json": "1910e8eb32a26251a034112ac4c77bb4f0fc0e396244cf2a19c98ddf8529de87",
+        "assets/source_archive/act1_court_d420_v3/bone_marionette-audit.json": "83967499c00c4ef541e5b1a7f75c02aeeb21ba4e64fd15fe726273eef81f1871",
+        "assets/source_archive/act1_court_d420_v3/masters/ash_scrivener.png": "93ab9882acd1731bf916a98b11471decef8757617174519e1616566ad7ae716e",
+        "assets/source_archive/act1_court_d420_v3/masters/bone_bailiff.png": "c33c6ae2e3fb22e1f63d256087af8583a692a79ec04c26540abb8510333e5960",
+        "assets/source_archive/act1_court_d420_v3/masters/bone_marionette.png": "cbb779dc3b3d4a772f8dd53b21115d62a3d3f7d547776a143758db4862464db1",
+        "assets/source_archive/act1_court_d420_v3/masters/mute_magistrate.png": "847662d0cea44a410bf2bcf93e5a6ecf4afd8526fee2463510d3f7c0035833fe",
+        "assets/source_archive/act1_court_d420_v3/masters/threadbare_puppeteer.png": "fd8d3deb49bf0cb3f55b515eef1478e96d568ba9107cfb67ceed72867e3780fe",
+        "assets/source_archive/act1_court_d420_v3/mute_magistrate-audit.json": "23ed694268cb6322094f39feeecc6d3557e400fe4a1cafc0dde262658d301250",
+        "assets/source_archive/act1_court_d420_v3/pack.sh": "149f3cbfcb665619ffef94d84a1eec6f8cc1950a59757cb1116f7a57c7378798",
+        "assets/source_archive/act1_court_d420_v3/prompts.txt": "a9feecd24a53faa028c598d5f1daf4c81d54aff53e852f50c8b087c4d512b1d2",
+        "assets/source_archive/act1_court_d420_v3/threadbare_puppeteer-audit.json": "bec9d9e47bfb8c8f2b030db333b41e73f8b78f50f8b0795608aa7a0711801839"
+      }
     }
   ],
   "release": {
