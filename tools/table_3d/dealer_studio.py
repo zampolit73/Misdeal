@@ -439,4 +439,4 @@ bpy.ops.object.select_all(action='DESELECT')
 bpy.context.view_layer.objects.active=rig
 rig.select_set(True)
 bpy.ops.file.pack_all()
-bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath("Wizard33_Animated.blend"),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath("Wizard35_Animated.blend"),compress=True)

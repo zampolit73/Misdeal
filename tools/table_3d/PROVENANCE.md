@@ -1,11 +1,11 @@
 # Dealer upper body / 13 December 2026
 
-Misdeal QA character built by Codex from the owner's table brief and V0.13a coordinates. The original V0.14 used no external inputs. The current V0.33 uses CC0 MakeHuman anatomy and original project inputs. See V0.29 for the textures and V0.31 for the source mesh record and licenses. Blender 4.3.2, native uncompressed glTF export.
+Misdeal QA character built by Codex from the owner's table brief and V0.13a coordinates. The original V0.14 used no external inputs. The current V0.35 uses CC0 MakeHuman anatomy and original project inputs. See V0.29 for the textures and V0.31 for the source mesh record and licenses. Blender 4.3.2, native uncompressed glTF export.
 The GLB is a QA-only study under .gdignore, loaded from source by the preview
 scene. No release approval or third-party license grant implied. Review
 rights and complete distribution inventory before any runtime promotion.
 
-body.glb SHA-256 26399a09a94e7a737413a3e992db5f8b4b169a3f02ba123eb393236dfb10249b
+body.glb SHA-256 0362d2213991c2006141fcc620e44aeba4d69f837c20786ef07b3c27f6fc58a7
 
 Run dealer_body.py followed by bake_dealer_light.py from the project root for a new candidate.
 Recheck geometry, material appearance and digest before replacing this revision.
@@ -92,3 +92,21 @@ Use the same two commands as V0.32 with these updated scripts.
 The raw GLB SHA-256 is f46421814e14de80e249ce04c88cd65fa285b89ec7862b67aa6dc9b7775b77fe.
 The baked result is the pinned body.glb at the top of this record.
 The V0.32 baked SHA-256 was 166d9434548fda7357d6a1c4fa2977109edd1f210670b253dda7660a8ff866ad.
+
+## V0.35 — 2026-12-15
+
+New project-authored garment geometry in dealer_mantle.py. The open hood is cut
+around the face and follows the head, with a folded wine lining and twin tails.
+Two pairs of fitted shoulder panels carry garnet pins. The new 1024 × 512
+lozenge repeat in dealer_regalia.py uses analytic thread profiles. It replaces
+the floral repeat and double chain in the current export. The studio rebuilds
+the same motif at 4096 × 2048. No new external inputs or runtime dependencies.
+Existing CC0 excerpt, project maps, QA and licensing limits still apply.
+
+Blender 4.3.2, same two commands as V0.32. The rig still has 25 joints and
+10 mesh nodes. The export contains 180,120 triangles and 20 visibility surfaces.
+
+- V0.34 baseline GLB SHA-256 26399a09a94e7a737413a3e992db5f8b4b169a3f02ba123eb393236dfb10249b
+- Raw GLB SHA-256 b7104cd2f668e88b78a86c81ea0fd82ab0f33ca889d594e373823ca50e06bc84
+- Baked GLB SHA-256 0362d2213991c2006141fcc620e44aeba4d69f837c20786ef07b3c27f6fc58a7
+- Embedded Thorn embroidery JPEG SHA-256 00debe290fc9027f667e475c3c6c102de928352c67f2464a6a78c9232bdfc8f4

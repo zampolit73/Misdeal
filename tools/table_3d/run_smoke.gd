@@ -14,7 +14,7 @@ func _check() -> void:
 	if stage.approved_art.load_webp_from_buffer(FileAccess.get_file_as_bytes("res://assets/pixel/table/d416_clean_center/table_clean.webp")) != OK:
 		quit(2)
 		return
-	if FileAccess.get_sha256(MODEL) != "26399a09a94e7a737413a3e992db5f8b4b169a3f02ba123eb393236dfb10249b":
+	if FileAccess.get_sha256(MODEL) != "0362d2213991c2006141fcc620e44aeba4d69f837c20786ef07b3c27f6fc58a7":
 		push_error("Packaged dealer differs from the pinned QA export")
 		quit(3)
 		return
@@ -86,6 +86,8 @@ func _check() -> void:
 		push_error("Blink or return to neutral failed")
 		quit(16)
 		return
+	var has_return := false
+	var has_tails := false
 	var trims := 0
 	var visibility_surfaces := 0
 	for node: Node in dealer.rig.get_children():
@@ -112,6 +114,23 @@ func _check() -> void:
 				continue
 			if base.albedo_texture != null and garment.get_surface_override_material(i) != null:
 				trims += 1
+				# The cowl return has its own UV range for plain red lining.
+				if garment.name == &"Cowl":
+					var arrays := garment.mesh.surface_get_arrays(i)
+					var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+					var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+					var left_tail := false
+					var right_tail := false
+					for k in range(points.size()):
+						has_return = has_return or uvs[k].y > 1.5
+						if points[k].y < 0.0:
+							left_tail = left_tail or points[k].x < -0.04
+							right_tail = right_tail or points[k].x > 0.04
+					has_tails = left_tail and right_tail
+	if not has_return or not has_tails:
+		push_error("Missing folded lining or open-front tails")
+		quit(17)
+		return
 	if visibility_surfaces != 20:
 		push_error("Missing dealer visibility data")
 		quit(10)

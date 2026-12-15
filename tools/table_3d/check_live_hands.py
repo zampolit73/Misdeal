@@ -31,7 +31,7 @@ for obj in parts:
             for name in ("GarnetClasp","PatinatedBrassClasp","BlackSilver"):
                 if name not in mats:
                     raise RuntimeError(("Missing clasp",name))
-            # All rigid fasteners must follow the chest, including both chains.
+            # All rigid fasteners must follow the chest, including the recessed pins.
             group=obj.vertex_groups["Chest"]
             for poly in obj.data.polygons:
                 mat=obj.data.materials[poly.material_index]

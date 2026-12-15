@@ -295,7 +295,11 @@ for side,s in [(-1,'L'),(1,'R')]:
         for j in range(n):
             a=tau*j/n
             fold=(.14*sin(6*a+i*.39)+.054*cos(11*a-i*.52)+.045*cos(3*a+i))
-            r=stations[i][-1]*(1+fold)*(1.21 if 3<=i<=13 else 1.08 if i<16 else 1.)
+            # The double cape occupies the top of the armhole. Reserve
+            # fullness at the elbow and keep the original wrist envelope.
+            fullness=(.87,.88,.86,.87,.90,.93,.98,1.03,1.09,1.15,1.18)
+            ease=fullness[i] if i<len(fullness) else (1.21 if i<=13 else 1.08 if i<16 else 1.)
+            r=stations[i][-1]*(1+fold*(.54 if i<8 else 1.))*ease
             # Ease the lower cuff over the raised book cover.
             if i >= 12 and sin(a) < 0:
                 r *= 1-min(.25,(i-11)*.06)
@@ -325,41 +329,8 @@ for side,s in [(-1,'L'),(1,'R')]:
             expansion+=.054*cos(16*a+u*.46+side*.76)*(.5+.5*drag)
             drape.append(base+strength*((base-center)*expansion-axis*.032*crest))
     drape=runpy.run_path(str(source/'dealer_cloth.py'))['settle'](drape,n,'Drape'+s)
-    garment('Sleeve'+s,drape,n,skin_rows,lambda i,j:2 if i in (15,20,43,55) else 1 if 44<=i<=54 else 0)
+    garment('Sleeve'+s,drape,n,skin_rows,lambda i,j:2 if i in (43,55) else 1 if 44<=i<=54 else 0)
     make_hand(side,s)
-
-# Crown, facing and shoulder fall. The face opening is offset toward
-# the player. The lower skirt stays with the mantle as the head turns.
-
-def surface(name, points, n, mats, stripe, weights, portrait=False):
-    faces=[]
-    for row in range(len(points)//n-1):
-        for j in range(n):
-            p=row*n+j
-            q=row*n+(j+1)%n
-            faces.append((p,q,q+n,p+n))
-    mesh=bpy.data.meshes.new(name)
-    mesh.from_pydata(points,[],faces)
-    mesh.update()
-    obj=bpy.data.objects.new(name,mesh)
-    scene.collection.objects.link(obj)
-    for m in mats:
-        m.use_backface_culling=False
-        mesh.materials.append(m)
-    uv=mesh.uv_layers.new()
-    for f in mesh.polygons:
-        i,j=divmod(f.index,n)
-        f.material_index=stripe(i,j)
-        for k,l in enumerate(f.loop_indices):
-            v=points[mesh.loops[l].vertex_index]
-            if portrait:
-                uv.data[l].uv=(.5+v.x/.755,1-(2.20-v.z)/(1.26+.08*min(1,max(0,(1.65-v.z)/.60))))
-            else:
-                uv.data[l].uv=((j+int(k in (1,2)))/n,(i+int(k>=2))/(len(points)//n-1))
-    def skinning(v):
-        w=weights[v.index]
-        return {'Head':w,'Chest':1-w}
-    bind(obj,skinning)
 
 # Continuous facial planes plus inset eyes, lids and swept locks.
 # Coordinates are local to the seated figure. Independent rest-space shading coordinates.
@@ -649,87 +620,12 @@ def face_weight(v):
         return {joint:w,'Head':1-w}
     return {joint:1}
 bind(obj,face_weight)
-n=96
 
 hood=material('Midnight',(.008,.006,.008))
 lining=material('Shadow',(.001,.0004,.0007))
 binding=material('Oxblood',(.038,.004,.006))
-# z, width, axis, upper radius, lower drop
-rings=[(-.57,.02,2.1,.03,.03),(-.47,.395,2.11,.54,.65),
-       (-.21,.55,2.10,.64,.76),(.08,.594,2.04,.65,.90),
-       (.32,.62,2.02,.553,.92),(.52,.55,1.995,.49,.92),
-       (.69,.47,1.98,.40,.84),(.79,.396,1.97,.323,.84),
-       (.82,.382,1.97,.303,.82),(.818,.364,1.97,.286,.79),
-       (.78,.357,1.97,.275,.73),(.65,.365,1.97,.269,.66),
-       (.40,.366,1.97,.279,.54),(.19,.305,1.97,.31,.49),
-       (.125,.015,1.97,.01,.01)]
-points,weights=[],[]
-for i,(z,w,y,top,low) in enumerate(rings):
-    for j in range(n):
-        a=tau*j/n
-        t=cos(a)
-        fall=max(0,-t)
-        flare=fall**1.35 if 1<i<8 else 0
-        ripple=(.070*sin(8*a+i*.28)+.030*sin(15*a-.28*i)+.015*sin(22*a-.42*i+.4))*min(1,w*3)*(1 if i<7 else .32)
-        h=y+t*(top if t>=0 else low)+.125*max(0,t)**16-.034*max(0,t)**3
-        x=sin(a)*w*(1+ripple+.90*flare)
-        forward=z+.153*max(0,t)**4*min(1,i/7)-.19*fall**3
-        points.append(xyz((x,h+abs(t)*ripple*.42,forward)))
-        weights.append(min(1,max(0,(h-1.21)/.63)))
-# Raised piping on both sides of the oxblood facing. Interpolate the
-# original skin weights so the binding follows the jaw during turns.
-rows=[(i,0.) for i in range(7)]+[(6,.57),(6,.68),(7,0.),(7,.70),(8,0.)]+[(i,0.) for i in range(9,len(rings))]
-rim=[]
-blend=[]
-for row,(i,t) in enumerate(rows):
-    for j in range(n):
-        a=i*n+j
-        b=min(i+1,len(rings)-1)*n+j
-        v=points[a].lerp(points[b],t)
-        if row in (6,7,8,10,11):
-            v.y-=(.016 if row in (6,11) else .006)
-            v.x*=1.022 if row in (6,11) else 1.006
-        if row==9:
-            v.y-=.008
-            v.x*=1.012
-        rim.append(v)
-        blend.append(weights[a]*(1-t)+weights[b]*t)
-# Close the back of the opening with a pleated dark lining behind the cheeks.
-# The last existing row is already a near-point. Return to the jaw at depth.
-for width,depth in [(.28,.46),(.39,.52),(.405,.586),(.27,.575),(.018,.536)]:
-    for j in range(n):
-        a=tau*j/n
-        h=1.91+cos(a)*(.39 if cos(a)>0 else .62)
-        rim.append(xyz((width*sin(a),h,depth-.14*max(0,-cos(a)))))
-        blend.append(min(1,max(0,(h-1.21)/.63)))
 braid=material('Burnished',(.099,.005,.006),.46)
-# The shallow folds soften towards the crown. Keep the front opening pinned.
-for _ in range(2):
-    original=rim[:]
-    for row in range(1,6):
-        for j in range(n):
-            i=row*n+j
-            rim[i]=original[i].lerp((original[i-n]+original[i+n])*.5,.32)
-surface('Cowl',rim,n,[hood,binding,lining,braid],lambda i,j:3 if i in (7,10) else 2 if i>=12 else 1 if i>=8 or (i==6 and j%8==0) else 0,blend)
-
-# Bias-cut shoulder cape set into the hood, with alternating deep folds.
-points,weights=[],[]
-for row in range(14):
-    t=row/12 if row<12 else (.935 if row==12 else 1.)
-    for j in range(n):
-        a=tau*j/n
-        fold=.08*sin(10*a+1.45*t)+.035*cos(16*a-2*t)+.017*sin(23*a+.8*t)
-        x=sin(a)*(.398+.72*t)*(1+fold)
-        front=max(0,cos(a))
-        h=1.85-.09*t-.64*t*t-.62*t*front**5+fold*t+.094*sin(3.14*t)
-        # A turned edge and a second narrow welt sit proud of the shoulder.
-        lift=(.041 if row in (6,10,12) else .021 if row in (7,9) else -.009 if row==11 else 0)
-        z=cos(a)*(.398+.212*t)+.225*front**4+fold*.7+lift*front
-        x+=sin(a)*lift
-        h+=lift*.57-.087*front**4*t
-        points.append(xyz((x,h,z)))
-        weights.append(.58*(1-t)**2)
-surface('Mantlet',points,n,[velvet,binding,braid],lambda i,j:2 if i==11 else int(i in (10,12)),weights)
+runpy.run_path(str(source/'dealer_mantle.py'))['make'](bind,xyz)
 
 # Keep image source paths relative to this script. Both resources ship inside
 # the QA GLB. The player import graph has no dependency on the authoring PNGs.
