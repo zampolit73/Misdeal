@@ -1,7 +1,12 @@
 extends "res://scripts/dev/armory_link_audit.gd"
-## B vs C by default, C vs D with -- impact, D vs E with -- footwork, E vs F with -- melee. Frame-by-frame combat and audio parity. Alpha overlap in native captures.
+## B vs C by default, C vs D with -- impact, D vs E with -- footwork, E vs F with -- melee, F vs G with -- heroes. Frame-by-frame combat and audio parity. Alpha overlap in native captures.
 var active: Control
 var current := ""
+var windup_ticks := {}
+var release_ticks := {}
+var style_errors := 0
+var ranger_step := 0.0
+var knight_set := 0.0
 var ticks: Array = []
 var events: Array = []
 var masks: Dictionary = {}
@@ -42,6 +47,11 @@ func _open_trial(candidate: String, formation: int, party: Array) -> Control:
 	if not is_instance_valid(active):
 		return null
 	current = candidate
+	windup_ticks.clear()
+	release_ticks.clear()
+	style_errors = 0
+	ranger_step = 0.0
+	knight_set = 0.0
 	contact_gaps.clear()
 	observed_braces = 0
 	glint_ticks = 0
@@ -68,10 +78,11 @@ func _open_trial(candidate: String, formation: int, party: Array) -> Control:
 	painted = 0
 	covered = 0
 	peak = 0.0
-	_check(active.has_method("display_point") == (candidate in ["c","d","e","f"]), "correct projection")
-	_check(active.has_method("_draw_contact") == (candidate in ["d","e","f"]), "D through F draw impact")
-	_check(active.has_method("_watchman_route") == (candidate in ["e","f"]), "E and F re-route the approach")
-	_check(active.has_method("_stride") == (candidate == "f"), "melee route")
+	_check(active.has_method("display_point") == (candidate in ["c","d","e","f","g"]), "correct projection")
+	_check(active.has_method("_draw_contact") == (candidate in ["d","e","f","g"]), "D through G draw impact")
+	_check(active.has_method("_watchman_route") == (candidate in ["e","f","g"]), "E through G re-route the approach")
+	_check(active.has_method("_stride") == (candidate in ["f","g"]), "melee route")
+	_check(active.has_method("_gather") == (candidate == "g"),"hero choreography isolated")
 	for u: BattleUnit in active.units:
 		u.diagnostic_attack.connect(_attack)
 		u.diagnostic_audio_requested.connect(_audio)
@@ -86,7 +97,7 @@ func _audio(u: BattleUnit, cue: String) -> void:
 
 func _loss(u: BattleUnit, loss: float) -> void:
 	events.append([active.combat_elapsed, "loss", u.visual_role, loss])
-	if current in ["d","e","f"] and loss > 0.0:
+	if current in ["d","e","f","g"] and loss > 0.0:
 		expected_hits += 1
 		# Sample the real flash before its first decrement. This is independent
 		# of the surviving-hit calculation used in the presentation.
@@ -97,19 +108,23 @@ func _loss(u: BattleUnit, loss: float) -> void:
 
 func _capture(candidate: String, suffix: String) -> void:
 	await super._capture(candidate,suffix)
-	if candidate not in ["d","e","f"] or suffix != "result":
+	if candidate not in ["d","e","f","g"] or suffix != "result":
 		return
-	if candidate in ["e","f"]:
+	if candidate in ["e","f","g"]:
 		_check(lane_errors == 0 and lane_checks > 0, "unbroken screen paths and fixed hazard anchors")
 		print("FOOTWORK_RESULT ",JSON.stringify({"samples":lane_checks,"errors":lane_errors,"max_step":lane_step,"max_offset":lane_peak}))
 	if melee_pair:
-		if current == "f":
+		if current in ["f","g"]:
 			_check(active.guarded == int(test_guard), "brace only on reduced hit")
 			_check((glint_ticks > 0) == test_guard,"no spurious shield glint")
 			if sample_alpha:
 				_check(observed_braces == active.guarded, "shield pose visible")
 		_check(not active.toggle_trial_guard(), "no loadout edits after battle")
 		print("MELEE_RESULT ",JSON.stringify({"variant":candidate,"braces":observed_braces,"glint_ticks":glint_ticks,"gaps":contact_gaps}))
+	if candidate == "g":
+		_check(style_errors == 0, "valid preparation, single confirmed release and bounded step")
+		print("STYLE_RESULT ",JSON.stringify({"loads":windup_ticks,"releases":release_ticks,
+			"ranger_step":ranger_step,"knight_set":knight_set,"errors":style_errors}))
 	_check(active.positive_count == expected_hits and expected_hits>0, "every HP loss and no extra impact")
 	_check(active.strong_count == expected_strong, "strong survivor reactions agree with unit feedback")
 	_check(active.falls.size() == expected_deaths, "one slide per enemy death")
@@ -124,33 +139,62 @@ func _frame() -> void:
 	if not is_instance_valid(active) or not active.combat_live or active.battle_finished:
 		return
 	var h: Node2D = active.armory_hazard
-	if current in ["e","f"]:
+	if current in ["e","f","g"]:
 		_check_lanes(h)
-	if current == "f" and active.guard_glint_active():
+	if current in ["f","g"] and active.guard_glint_active():
 		glint_ticks += 1
 	var tick: Array = [active.combat_elapsed,h.phase,h.remaining,h.resolves,h.cancellations,h.damage_dealt,h.locked_origin,h.locked_direction]
 	for u: BattleUnit in active.units:
 		var victim := u.target.visual_role if is_instance_valid(u.target) else ""
 		tick.append([u.position, u.hp, u.alive, u.combat_started, u.attack_cooldown, u.hit_stop_time, victim, u.damage_taken_multiplier])
-		if current in ["d","e","f"]:
+		if current in ["d","e","f","g"]:
 			if active.falls.has(u):
-				var lane: Vector2 = active.lanes.get(u,Vector2.ZERO) if current in ["e","f"] else Vector2.ZERO
-				if current == "f":
+				var lane: Vector2 = active.lanes.get(u,Vector2.ZERO) if current in ["e","f","g"] else Vector2.ZERO
+				if current in ["f","g"]:
 					lane += Vector2(active.steps.get(u,Vector2.ZERO))
 				var dist: float = (active.display_point(u) - lane - active.view * u.position).length()
 				travel[u.visual_role] = maxf(travel.get(u.visual_role,0.0),dist)
 			elif u.alive:
 				recoil_peak = maxf(recoil_peak,absf(u.art_sprite.offset.x*u.art_sprite.scale.x))
+		if current == "g" and u.visual_role in active.HEROES:
+			_sample_style(u,h)
 		if melee_pair and sample_alpha:
 			_sample_contact(u)
 	ticks.append(tick)
 	if sample_alpha and (extended or ticks.size()%2 == 0):
 		_sample_coverage()
 
+func _sample_style(u: BattleUnit, h: Node2D) -> void:
+	var role := u.visual_role
+	if active.preparing.has(u):
+		windup_ticks[role] = windup_ticks.get(role,0)+1
+		var cel: int = active.preparing[u].cel
+		if not u.alive or not is_instance_valid(u.target) or not u.target.alive or u.frame_state == "hit" \
+				or u.art_sprite.texture != u.sprite_frames.get_frame_texture("attack",cel):
+			style_errors += 1
+		if role == "knight":
+			knight_set = maxf(knight_set,absf(u.art_sprite.offset.x*u.art_sprite.scale.x))
+	if role == "ranger":
+		var offset: Vector2 = active.steps.get(u,Vector2.ZERO)
+		ranger_step = maxf(ranger_step,offset.length())
+		if not offset.is_zero_approx() and (offset.length() > 21.01 or h.phase == h.WARN \
+				or h.impact_remaining > 0.0 or not u.alive or not active.releases.has(u)):
+			style_errors += 1
+	if active.releases.has(u) and active.releases[u].at == active.combat_elapsed:
+		release_ticks[role] = release_ticks.get(role,0)+1
+		var victim: BattleUnit = active.targets[u]
+		if active.strikes[u] != active.combat_elapsed or not active.contacts.has(victim) \
+				or active.contacts[victim].at != active.combat_elapsed:
+			style_errors += 1
+		if not active.impacts.has(u) and u.alive:
+			var cel := 3 if role == "knight" else 4
+			if not active.releases[u].has("origin") or u.art_sprite.texture != u.sprite_frames.get_frame_texture("attack",cel):
+				style_errors += 1
+
 # Distance in projected px from the authored striking edge to the nearest
 # opaque sample of the actual victim on the HP-loss tick. Ignore particles.
 func _sample_contact(u: BattleUnit) -> void:
-	if current == "f" and u == active.knight and active.braced_at > last_brace \
+	if current in ["f","g"] and u == active.knight and active.braced_at > last_brace \
 			and u.art_sprite.texture == u.sprite_frames.get_frame_texture("attack",1):
 		observed_braces += 1
 		last_brace = active.braced_at
@@ -227,13 +271,13 @@ func _sample_coverage() -> void:
 		if u.alive and u.art_sprite.is_visible_in_tree():
 			ordered.append(u)
 	ordered.sort_custom(func(a: BattleUnit,b: BattleUnit) -> bool:
-		var za := int(active.display_point(a).y) if current in ["c","d","e","f"] else a.z_index
-		var zb := int(active.display_point(b).y) if current in ["c","d","e","f"] else b.z_index
+		var za := int(active.display_point(a).y) if current in ["c","d","e","f","g"] else a.z_index
+		var zb := int(active.display_point(b).y) if current in ["c","d","e","f","g"] else b.z_index
 		return za > zb if za != zb else a.get_index() > b.get_index())
 	var seen := {}
 	for u in ordered:
 		var sprite := u.art_sprite
-		var foot: Vector2 = active.display_point(u) if current in ["c","d","e","f"] else u.position
+		var foot: Vector2 = active.display_point(u) if current in ["c","d","e","f","g"] else u.position
 		var center := foot + sprite.position + sprite.offset*sprite.scale
 		var pixels := _pixels(sprite)
 		var hidden := 0
@@ -252,7 +296,7 @@ func _sample_coverage() -> void:
 		if not pixels.is_empty() and hidden * 2 >= pixels.size():
 			counts.half_hidden += 1
 		coverage_by_role[role] = counts
-		if current in ["c","d","e","f"] and u.name_label.is_visible_in_tree():
+		if current in ["c","d","e","f","g"] and u.name_label.is_visible_in_tree():
 			# The actor and its caption receive the same draw shift, which
 			# cancels from their distance. Horizontal flip leaves sole Y intact.
 			var ink: Rect2 = active._painted_rect(sprite.texture)
@@ -276,7 +320,7 @@ func _measure(candidate: String, formation: int, party: Array, policy: String) -
 			observation.half_hidden = obscured
 		print("STAGE_COVERAGE ", JSON.stringify(observation))
 		print("STAGE_DETAIL ", JSON.stringify({"variant":candidate,"roles":coverage_by_role,"name_distance":name_distance}))
-		if candidate in ["c","d","e","f"] and not output.is_empty() and formation == 0 and party == PARTIES[4] and policy == "focus":
+		if candidate in ["c","d","e","f","g"] and not output.is_empty() and formation == 0 and party == PARTIES[4] and policy == "focus":
 			_check(name_distance.has("mage") and name_distance.mage < 65.0, "Mage caption stays by the caster in the recorded crossing")
 	return {"initial":result.start,"ticks":ticks,"events":events,"result":result.row,"observation":observation}
 
@@ -292,15 +336,16 @@ func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var impact_pair := not args.is_empty() and args[0]=="impact"
 	var footwork := not args.is_empty() and args[0] == "footwork"
-	melee_pair = not args.is_empty() and args[0] == "melee"
+	var heroes := not args.is_empty() and args[0] == "heroes"
+	melee_pair = heroes or (not args.is_empty() and args[0] == "melee")
 	if melee_pair:
 		melee_script = load("res://scripts/dev/armory_melee.gd")
 	if impact_pair or footwork or melee_pair:
 		args = args.slice(1)
-	var query := "combat14" if melee_pair else "combat13" if footwork else ("combat12" if impact_pair else "combat11")
-	var first := "e" if melee_pair else "d" if footwork else ("c" if impact_pair else "b")
-	var second := "f" if melee_pair else "e" if footwork else ("d" if impact_pair else "c")
-	var ids := {"b":"combat10:armory_b", "c":"combat11:armory_c", "d":"combat12:armory_d", "e":"combat13:armory_e", "f":"combat14:armory_f"}
+	var query := "combat15" if heroes else "combat14" if melee_pair else "combat13" if footwork else ("combat12" if impact_pair else "combat11")
+	var first := "f" if heroes else "e" if melee_pair else "d" if footwork else ("c" if impact_pair else "b")
+	var second := "g" if heroes else "f" if melee_pair else "e" if footwork else ("d" if impact_pair else "c")
+	var ids := {"b":"combat10:armory_b", "c":"combat11:armory_c", "d":"combat12:armory_d", "e":"combat13:armory_e", "f":"combat14:armory_f", "g":"combat15:armory_g"}
 	hub._search.text = query
 	hub._search.text_changed.emit(query)
 	var routes: Array = hub.get_visible_entries()

@@ -8,6 +8,7 @@ function capture_armory_pair() {
   local first=c second=d
   if [[ $mode == footwork ]]; then first=d; second=e; fi
   if [[ $mode == melee ]]; then first=e; second=f; fi
+  if [[ $mode == heroes ]]; then first=f; second=g; fi
   local dest="$OUT/$name" frames="$RUNNER_TEMP/$name"
   mkdir -p "$dest" "$frames"
   XDG_DATA_HOME=$(mktemp -d) timeout 360s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
@@ -30,13 +31,25 @@ c, d = rows("ARMORY_LINK")
 result, = rows("ARMORY_STAGE_RESULT")
 motions = rows("IMPACT_RESULT")
 first, second, formation = sys.argv[2:]
-assert len(motions) == (2 if second in ('e','f') else 1)
+assert len(motions) == (2 if second in ('e','f','g') else 1)
 motion = motions[-1]
 assert result["failures"] == 0 and result["pairs"] == 1 and result["ticks"] > 100
 assert c.pop("version") == first and d.pop("version") == second and c == d
 assert c["formation"] == int(formation)
 assert motion["kills"] == 3 and motion["hits"] > 0 and motion["peak_offset"] > 5
 assert max(motion["travel"].values()) > 10 and len(motion["travel"]) == 2
+if second == "g":
+    styles, = rows("STYLE_RESULT")
+    assert styles["errors"] == 0
+    assert all(styles["loads"].get(hero, 0) and styles["releases"].get(hero, 0) for hero in c["party"])
+    if "ranger" in c["party"]:
+        assert 18 < styles["ranger_step"] <= 21
+    if "knight" in c["party"]:
+        assert 10 < styles["knight_set"] <= 12.01
+    assert all(x["errors"] == 0 for x in rows("FOOTWORK_RESULT"))
+    assert all(x["worst"] < 0.5 for x in rows("STAGE_COVERAGE"))
+    for key in ("hits","strong","kills","release"):
+        assert motions[0][key] == motions[1][key]
 if second == "f":
     old, new = rows("MELEE_RESULT")
     assert [old["variant"],new["variant"]] == ["e","f"]
@@ -77,6 +90,13 @@ PY
     sha256sum *.mp4 *.jpg trace.log > evidence.sha256
   )
 }
+
+if [[ ${1:-} == heroes ]]; then
+  capture_armory_pair company 4 focus heroes
+  capture_armory_pair knight 0 assault heroes
+  capture_armory_pair ranger 1 assault heroes
+  exit 0
+fi
 
 capture_armory_pair trio 4 focus
 capture_armory_pair knight 0 assault

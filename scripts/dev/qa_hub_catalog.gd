@@ -255,10 +255,17 @@ static func entries() -> Array[Dictionary]:
 	var melee := "res://scenes/dev/armory_melee.tscn"
 	rows.append({"id":"combat14:armory_f", "act":"I", "group":"БОЙ",
 		"title":"ОРУЖЕЙНАЯ · F · БЛИЖНИЙ БОЙ", "scene":melee, "prep":"party", "isolated":true,
-		"search":"combat14 armory", "variant_label":"Расстановка врага",
+		"search":"combat14 combat15 armory", "variant_label":"Расстановка врага",
 		"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
 		"desc":"Один Рыцарь, центр, «Натиск». Сравните выпады и возврат в стойку с E. До старта B даёт Рыцарю Железные чётки. T заменяет приказы примером."})
 	used[melee] = true
+	var heroes := "res://scenes/dev/armory_heroes.tscn"
+	rows.append({"id":"combat15:armory_g", "act":"I", "group":"БОЙ",
+		"title":"ОРУЖЕЙНАЯ · G · СТИЛИ ГЕРОЕВ", "scene":heroes, "prep":"party", "isolated":true,
+		"search":"combat15 armory", "variant_label":"Расстановка врага",
+		"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
+		"desc":"Возьмите троих, выберите центр и нажмите T до старта. Сравните замах Рыцаря, шаг Следопыта и чары Мага с F."})
+	used[heroes] = true
 	for slot in [3,4]:
 		var roman := "III" if slot == 3 else "IV"
 		var trial_id := "diversity49:armory_campaign_"+str(slot)
