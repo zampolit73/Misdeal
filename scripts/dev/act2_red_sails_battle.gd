@@ -1,7 +1,10 @@
 extends "res://scripts/battle/battle.gd"
-## Encounter-specific objectives; only attached by the isolated Red Sails host.
+## Shared by campaign battles and the isolated Red Sails review.
+## Keep the chapter and travel illustrations independent of the arena plates.
 
 const RULES := preload("res://scripts/event/act2_red_sails_rules.gd")
+const MARKET_PLATE := "res://assets/pixel/battle/arenas/act2_southern_road/closing_market_v5.webp"
+const RECEIPT_PLATE := "res://assets/pixel/battle/arenas/act2_southern_road/false_receipt_v5.webp"
 const BOOK_LIMIT := 9.0
 const MARKET_SHADER := preload("res://shaders/closing_market_pilot.gdshader")
 
@@ -28,8 +31,7 @@ func _get_placement_regions() -> Array[Rect2]:
 func _ready() -> void:
 	super._ready()
 	var is_receipt: bool = encounter.encounter_id == RULES.RECEIPT
-	var plate_name := "crossing" if is_receipt else "market"
-	battle_backdrop.texture = load("res://assets/pixel/act2_red_sails/%s.webp" % plate_name)
+	battle_backdrop.texture = load(RECEIPT_PLATE if is_receipt else MARKET_PLATE)
 	_set_enemy_label("ЛЮДИ ПЕРЕПРАВЫ" if is_receipt else "ЛЮДИ РЫНКА")
 	if not is_receipt:
 		_add_market_screen()

@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Act II arenas · 2026-12-16** Owner selected [V5](qa/arena_scale_pass/red_sails_v5.md). Use directional light, selective highlights and worn materials from Act I. Keep human settlements, daylight and local color in Act II. The red-sail quay is the daylight reference.
+
 **Death Wager visibility · 2026-12-16** Enable the existing 2.5 campaign presentation stage for [Death Wager](qa/DEATH_WAGER_VISIBILITY.md). Keep the two approach cues in draw space to preserve targeting, encounter timing, Last Deal and the special reward. Retain the original F6 control.
 
 **Arena scale · 2026-12-16** Owner approved the [two campaign plates](qa/arena_scale_pass/production.md) as reviewed. Adjust the environment to the existing party scale and preserve the original tactical geometry.

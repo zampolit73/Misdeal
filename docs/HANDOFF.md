@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Act II arenas · 2026-12-16** [V5 adopted](qa/arena_scale_pass/red_sails_v5.md) for both Red Sails fights. The next comparisons are Broken Signpost and White Dust in qa/act2-style-road-v6. Keep Theatre V4 separate. Travel plates remain unchanged.
+
 **Death Wager visibility · 2026-12-16** [Death Wager](qa/DEATH_WAGER_VISIBILITY.md) verified in 33 matched fixtures. Review pack / assault for the highest remaining overlap. For the campaign presentation use F5. The regular F6 card retains the prior layout. [Pair data](qa/death_wager_visibility.csv)
 
 **Arena scale · 2026-12-16** [Armory V3 and Laboratory V2](qa/arena_scale_pass/production.md) approved and adopted. Keep F6 Armory B as control. Continue the matched scale review in qa/arena-scale-market-theatre-v4 for Closing Market and Threadbare Theatre. Await review of those two.

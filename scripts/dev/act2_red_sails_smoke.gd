@@ -111,11 +111,15 @@ func _run() -> void:
 		var battle: Control = route.battle
 		_check(battle.battle_backdrop.texture != null, "correct arena texture available")
 		var backdrop: TextureRect = battle.battle_backdrop
+		var plate := "closing_market_v5.webp" if id == rules.MARKET else "false_receipt_v5.webp"
+		_check(backdrop.texture.resource_path == "res://assets/pixel/battle/arenas/act2_southern_road/" + plate, "approved V5 battle plate")
+		_check(backdrop.texture.get_size() == Vector2(1280, 720), "V5 plate dimensions")
 		if id == rules.MARKET:
 			_check(battle.market_motion_preview and backdrop.material is ShaderMaterial, "market QA starts with animated backdrop")
 			var authored_plate := backdrop.texture
 			var bounds: Rect2 = battle._get_combat_bounds()
 			var screen: Sprite2D = battle.market_screen
+			_check(screen.texture == authored_plate and screen.region_rect == Rect2(866, 75, 225, 44), "wave screen samples the approved awning")
 			var screen_pose := screen.transform
 			battle.set_market_motion(false)
 			_check(backdrop.material == null and backdrop.texture == authored_plate, "A/B shows unchanged source market plate")
@@ -163,4 +167,8 @@ func _run() -> void:
 	print("ACT2_RED_SAILS: %d passed, %d failed" % [passed, failed])
 	route.queue_free()
 	await _frames()
+	# Fixed-FPS runs can finish while the last sound is still playing.
+	await root.get_node("SoundDirector").release_for_exit()
+	OS.delay_msec(160)
+	await process_frame
 	quit(1 if failed or passed < 35 else 0)

@@ -1,3 +1,7 @@
+## Act II · Red Sails V5 · 2026-12-16
+
+[Two approved project-origin battle WebPs](qa/arena_scale_pass/red_sails_v5.md) with the same pixels as 71231836. Separate original travel art retained.
+
 ## Act I · Arena scale · 2026-12-16
 
 [Armory V3 and Laboratory V2](qa/arena_scale_pass/production.md) in assets/pixel/battle/arenas/scale_v3. Approved project-generated WebPs from 2aca99e7. Original B and Laboratory 8 retained.

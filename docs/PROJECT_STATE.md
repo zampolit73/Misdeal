@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act II arenas · 2026-12-16** [Closing Market and False Receipt](qa/arena_scale_pass/red_sails_v5.md) now use the approved V5 battle backgrounds. Godot headless passed 74/74 Red Sails and 77/77 arena checks.
+
 **Death Wager visibility · 2026-12-16** [Death Wager](qa/DEATH_WAGER_VISIBILITY.md) uses separate approaches for the two Bone Thralls. Severe overlap went from 15.54% to 0.27% across 33 paired battles. Combat outcomes, tick traces and recorded events matched.
 
 **Arena scale · 2026-12-16** Campaign now uses [Armory V3 and Laboratory V2](qa/arena_scale_pass/production.md). The forge animation follows the lower grate. Godot headless scale checks passed 77/77.

@@ -3873,6 +3873,23 @@
         "assets/pixel/battle/arenas/scale_v3/armory.webp": "61612fce068803ec257a46ccc239fa741a86b3598822a1b6d7737313a29580c4",
         "assets/pixel/battle/arenas/scale_v3/laboratory.webp": "f2f4042af9f8c07748d8179a41dd7f902a3a8564d576d5bdf7f135d1edbf1bc3"
       }
+    },
+    {
+      "id": "act2-red-sails-battle-v5",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "712318366c160bc2b347c719b45361f7a05e2519",
+      "obtained_on": "2026-12-16",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Owner approved these project-derived plates for campaign battles. No external inputs. Existing release and commercial review gates remain.",
+      "evidence": "docs/qa/arena_scale_pass/red_sails_v5.md",
+      "files": {
+        "assets/pixel/battle/arenas/act2_southern_road/closing_market_v5.webp": "c6e5f8d0c4fe13d774b03bf848544307637dff2c33f8345a34cfc7a23bd3935b",
+        "assets/pixel/battle/arenas/act2_southern_road/false_receipt_v5.webp": "966c4a107358dd2f48aa53226db1087f6eb525f84cc6b32d95ecf3af03aaa6f3"
+      }
     }
   ],
   "release": {

@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II arenas · 2026-12-16** [Closing Market and False Receipt](docs/qa/arena_scale_pass/red_sails_v5.md) use new light and materials, smaller stalls and lower mooring posts. Travel and combat rules are unchanged.
+
 **Death Wager visibility · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_VISIBILITY.md), the two Bone Thralls approach on opposite sides of the Crypt Guard so the party stays visible while pursuing archers.
 
 **Arena scale · 2026-12-16** [Cursed Armory and Defiled Laboratory](docs/qa/arena_scale_pass/production.md) now use smaller props and work surfaces. The animated fire tracks the new grate.
