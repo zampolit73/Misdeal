@@ -32,7 +32,7 @@ func run() -> void:
 					var node: Sprite2D = stage.jack if role=="jack" else stage.actors[role]
 					var rect := extent(node)
 					log_file.store_line("%s,%d,%d,%s,%.2f,%.2f,%.2f,%.2f,%d"%[film,variant,i,role,rect.position.x,rect.position.y,rect.size.x,rect.size.y,node.z_index])
-				var still := i in [0,75,79,83,88,94,99,105,130,150,158]
+				var still := i in [0,75,79,83,88,94,99,102,105,130,150,158]
 				if variant>=2 and not still: continue
 				await process_frame
 				await RenderingServer.frame_post_draw
@@ -51,7 +51,7 @@ func run() -> void:
 	root.add_child(compact)
 	if not compact.configure_scene("rattling_bridge",["knight","ranger","mage"],"recruit",false): quit(1); return
 	compact.set_process(false)
-	for i in [0,75,79,83,88,94,99,105,130,158]:
+	for i in [0,75,79,83,88,94,99,102,105,130,158]:
 		compact.seek(i/24.0)
 		await process_frame
 		await RenderingServer.frame_post_draw

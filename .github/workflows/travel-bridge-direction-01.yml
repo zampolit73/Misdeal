@@ -40,7 +40,7 @@ jobs:
           if grep -Eq 'SCRIPT ERROR|SHADER ERROR|Shader compilation failed|ERROR:' capture.log; then exit 1; fi
           for film in A0_ B0_ A1_ B1_; do
             ffmpeg -loglevel error -framerate 24 -i "${film}%03d.jpg" -pix_fmt yuv420p -crf 16 -threads 3 "$film.mp4"
-            for f in "${film}"*.jpg; do case "$f" in *000.jpg|*075.jpg|*079.jpg|*083.jpg|*088.jpg|*094.jpg|*099.jpg|*105.jpg|*130.jpg|*150.jpg|*158.jpg) ;; *) rm "$f";; esac; done
+            for f in "${film}"*.jpg; do case "$f" in *000.jpg|*075.jpg|*079.jpg|*083.jpg|*088.jpg|*094.jpg|*099.jpg|*102.jpg|*105.jpg|*130.jpg|*150.jpg|*158.jpg) ;; *) rm "$f";; esac; done
           done
       - name: Upload native A/B evidence
         if: always()

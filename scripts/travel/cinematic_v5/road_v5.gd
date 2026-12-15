@@ -338,7 +338,7 @@ func _role_route(role: String) -> Array[Vector2]:
 	var rank := order.find(role)
 	if joining=="ranger":
 		if role==joining:
-			return [Vector2(985,500),Vector2(1001,422),Vector2(1034,353),Vector2(1070,279)]
+			return [Vector2(966,500),Vector2(991,422),Vector2(1034,353),Vector2(1070,279)]
 		if rank==0:
 			return [Vector2(552,578),Vector2(636,573),Vector2(727,560),Vector2(809,535),Vector2(895,460),Vector2(960,375),Vector2(995,316)]
 		return [Vector2(357,615),Vector2(440,589),Vector2(537,560),Vector2(617,556),Vector2(762,476),Vector2(866,410),Vector2(914,357)]
@@ -542,7 +542,10 @@ func _place_hero(role: String,t: float) -> void:
 	var foot := _road_foot(t,role)
 	var present := role!=joining or t>=HANDOFF
 	var velocity := _road_foot(minf(DURATION,t+0.06),role)-_road_foot(maxf(0,t-0.06),role)
-	var moving := velocity.length()>0.7
+	# At the eased endpoints velocity can fall below the idle threshold.
+	# Keep the turn committed through the first and last walking samples.
+	var leaving_bridge := joining=="ranger" and t>=(RANGER_WALK if role==joining else 4.46)
+	var moving := velocity.length()>0.7 or leaving_bridge
 	var local_pose := well_recovery_preview and role==joining and t<WELL_MAGE_WALK
 	var slipping := scene_id=="rattling_bridge" and action=="rush_failure" and role==order[0] and t>=ARRIVAL and t<DEPARTURE
 	# A planted foot reverses velocity at the slip apex. Never switch facing there.
@@ -582,6 +585,12 @@ func _place_hero(role: String,t: float) -> void:
 		actor.position.x += (foot.y-actor.position.y)*sin(actor.rotation)
 	actor.z_index = 30+int(foot.y)
 	actor.modulate = Color(0.88,0.91,1.0) if scene_id=="whispering_well" else (Color(1.0,0.79,0.65) if scene_id=="lost_purse" else Color(0.90,0.91,0.95))
+	if role=="ranger" and joining==role:
+		# Match the darker seated cloak to the brighter walking sheet.
+		if rising:
+			actor.modulate = actor.modulate.lerp(Color(1.12,1.27,1.08),smoothstep(3.22,4.15,t))
+		else:
+			actor.modulate = Color(0.60,0.60,0.63).lerp(actor.modulate,smoothstep(RANGER_WALK,4.95,t))
 	actor.visible = present
 	shadow.position = foot
 	shadow.scale = Vector2(height*0.55/64,height*0.10/20)
