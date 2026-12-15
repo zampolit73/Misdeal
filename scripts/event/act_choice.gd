@@ -891,7 +891,7 @@ func _configure_rattling_bridge() -> void:
 		wizard_line.text = "— Давай проверим, насколько дорого теперь стоит твоя память."
 		choice_a.text = "ВЕРНУТЬСЯ ЗА НИМ\n\nШРАМ ДОРОГИ • -8 макс. HP\nСЛЕДОПЫТ ПРИСОЕДИНИТСЯ"
 		choice_b.text = "ЗАБРАТЬ ЕГО СУМКУ\n\n+20 золота\nСЛЕДОПЫТ БУДЕТ ПОТЕРЯН"
-		choice_c.text = "ПЕРЕЙТИ ОДНОМУ\n\nБез риска\nСЛЕДОПЫТ БУДЕТ ПОТЕРЯН"
+		choice_c.text = "УЙТИ БЕЗ НЕГО\n\nБез риска\nСЛЕДОПЫТ БУДЕТ ПОТЕРЯН"
 		leave_button.visible = false
 		choice_a.pressed.connect(_resolve_rattling_bridge.bind("recruit"))
 		choice_b.pressed.connect(_resolve_rattling_bridge.bind("loot_recruitment"))
@@ -1370,14 +1370,15 @@ func _resolve_rattling_bridge(choice: String) -> void:
 			"recruit":
 				RunState.recruit_companion("ranger", "Вы вернулись за ним на гремучем мосту. Падение оставило на протагонисте Шрам дороги.")
 				RunState.add_rescue_scar("ranger")
-				_finish("Мост едва держится, но вы переходите его вдвоём. Следопыт присоединяется. ШРАМ ДОРОГИ: -8 макс. HP.")
+				var crossing := "втроём" if RunState.get_party_size() == 3 else "вдвоём"
+				_finish("Мост едва держится, но вы переходите его %s. Следопыт присоединяется. ШРАМ ДОРОГИ: -8 макс. HP." % crossing)
 			"loot_recruitment":
 				RunState.gold += 20
 				RunState.lose_companion("ranger", "Вы забрали его сумку и перешли мост без него.")
 				_finish("Получено 20 золота. На другой стороне остаётся человек, за которым вы не вернулись.")
 			"abandon":
 				RunState.lose_companion("ranger", "Вы перешли мост и не вернулись за ним.")
-				_finish("Вы переходите один. Волшебник запоминает этот выбор.")
+				_finish("Вы оставляете Следопыта на мосту. Волшебник запоминает этот выбор.")
 		return
 
 	match choice:
