@@ -40,6 +40,17 @@ for obj in parts:
                         raise RuntimeError("Detached collar hardware")
         print("GARMENT_PASS",obj.name)
     if obj.name == "Visage":
+        # Count continuous strips and verify root-to-tip coordinates.
+        groom = next(i for i,m in enumerate(obj.data.materials) if m.name=="Filament")
+        strands = [poly for poly in obj.data.polygons if poly.material_index == groom]
+        root_count = tip_count = 0
+        for poly in strands:
+            ts = [obj.data.uv_layers[0].data[j].uv.y for j in poly.loop_indices]
+            root_count += sum(y>.9999 for y in ts)==2
+            tip_count += sum(y<.0001 for y in ts)==2
+        if root_count!=656 or tip_count!=656:
+            raise RuntimeError(("Truncated hair sections",root_count,tip_count))
+        print("GROOM_PASS",root_count,"strips",len(strands),"triangles")
         if len(obj.data.uv_layers) != 2:
             raise RuntimeError("Expected separate complexion and rest-space UVs")
         textured = {m.name for m in obj.data.materials if any(
@@ -101,8 +112,29 @@ def check_nails(side, graph):
     verts = {v for p in mesh.polygons if p.material_index == horn for v in p.vertices}
     if len(verts) != 405:
         raise RuntimeError(("Plate vertex count", side, len(verts)))
-    tree = BVHTree.FromObject(skin, graph)
+    # Detect folded skin, even if the whole palm clears the table.
+    faces = [tuple(p.vertices) for p in skin.data.polygons]
+    tree = BVHTree.FromPolygons([v.co for v in skin.data.vertices], faces, all_triangles=True)
+    for a, b in tree.overlap(tree):
+        if a < b and set(faces[a]).isdisjoint(faces[b]):
+            raise RuntimeError(("Palm self-intersection", side, a, b))
     transform = skin.matrix_world.inverted() @ bands.matrix_world
+    # Each ring should meet the skin of its own finger during a tap.
+    gold = [transform @ v.co for v in mesh.vertices]
+    bands_by_digit = [[] for _ in range(3)]
+    groups = {bands.vertex_groups["Digit"+side+str(i)].index:i for i in range(3)}
+    for poly in mesh.polygons:
+        if mesh.materials[poly.material_index].name.startswith("PatinatedBrass"):
+            digit = groups[mesh.vertices[poly.vertices[0]].groups[0].group]
+            bands_by_digit[digit].append(tuple(poly.vertices))
+    for digit, tris in enumerate(bands_by_digit):
+        if not tris:
+            raise RuntimeError(("Missing ring", side, digit))
+        overlaps = tree.overlap(BVHTree.FromPolygons(gold, tris, all_triangles=True))
+        target = skin.vertex_groups["Digit"+side+str(digit)].index
+        if not any(any(g.group==target and g.weight>.5 for g in
+                       skin.data.vertices[faces[a][0]].groups) for a,b in overlaps):
+            raise RuntimeError(("Ring off its finger", side, digit))
     distances = []
     for index in verts:
         pt = transform @ mesh.vertices[index].co
@@ -151,5 +183,6 @@ for frame in range(120):
             lowest = min(lowest, gap)
             if gap < 0:
                 raise RuntimeError(("idle", frame, side, part, gap))
+print("RING_AND_PALM_PASS 6 bands, 2 palms, 138 pose samples")
 print(f"LIVE_HAND_PASS 18 gesture samples, 120 idle samples, minimum gap {lowest:.5f}")
 

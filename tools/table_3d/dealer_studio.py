@@ -81,6 +81,10 @@ def key(name,field,v):
     b=rig.pose.bones[name]
     setattr(b,field,v)
     b.keyframe_insert(data_path=field,frame=f)
+def smooth(a,b,t):
+    q=max(0,min(1,(t-a)/(b-a)))
+    return q*q*(3-2*q)
+
 yaw=0
 look=0
 for f in range(1,121):
@@ -88,8 +92,10 @@ for f in range(1,121):
     target=0 if f<=12 or f>96 else (-.17 if f<=55 else .17)
     yaw+=(target-yaw)*(1-exp(-5.5/24))
     look+=(max(-1,min(1,target*8))-look)*(1-exp(-19/24))
-    q=max(0,min(1,(abs(t-2)-.015)/.107))
-    blink=1-q*q*(3-2*q)
+    phase_eye=t%4.8-2.
+    blink=smooth(-.087,-.014,phase_eye)*(1.-smooth(.027,.166,phase_eye))
+    breath=.62*sin(t*1.52)+.38*sin(t*1.17+.82)
+    glance=smooth(.30,.39,t%4.8)*(1.-smooth(.53,.62,t%4.8))
     key('Head','rotation_quaternion',Quaternion((0,1,0),yaw)@Quaternion((1,0,0),.014*sin(t*1.35)))
     key('Beard','rotation_quaternion',Quaternion((1,0,0),.013*sin(t*1.9)))
     for side,suffix in [(-1,'L'),(1,'R')]:
@@ -102,8 +108,8 @@ for f in range(1,121):
         key('Lid'+suffix,'location',(0,-.044*blink-.005*abs(look)*(1-blink),.007*blink))
         key('Blink'+suffix,'location',(0,-.017*blink,0))
         key('Blink'+suffix,'scale',(1,1-.985*blink,1))
-        key('Iris'+suffix,'location',(.012*look,-.004*abs(look),-.004*side*look))
-        key('Brow'+suffix,'location',(0,.024*max(0,side*look)-.009*abs(look),0))
+        key('Iris'+suffix,'location',(.012*look*(1.-.35*glance),-.004*abs(look)+.0014*breath,-.004*side*look))
+        key('Brow'+suffix,'location',(0,.027*max(0,side*look)-.009*abs(look)+.0035*breath*side-.004*blink,0))
 rig.animation_data.action.name="Dealer focus preview"
 s.frame_set(1)
 guides=bpy.app.driver_namespace['misdeal_guides']
@@ -210,6 +216,18 @@ for m in bpy.data.materials:
     shader.inputs['Metallic'].default_value=metal
     shader.inputs['Roughness'].default_value=rough
     shader.inputs['Base Color'].default_value=color
+    if m.name=='Filament':
+        # The same stable pigment per strip as the runtime shader.
+        uv=nd.new('ShaderNodeUVMap')
+        uv.uv_map="Complexion"
+        axis=nd.new('ShaderNodeSeparateXYZ')
+        link(uv.outputs[0],axis.inputs[0])
+        ramp=nd.new('ShaderNodeValToRGB')
+        ramp.color_ramp.elements[0].color=(.029,.021,.017,1)
+        ramp.color_ramp.elements[1].color=(.324,.295,.259,1)
+        link(axis.outputs[0],ramp.inputs[0])
+        link(ramp.outputs[0],shader.inputs["Base Color"])
+        shader.inputs['Roughness'].default_value=.82
     silk=m.name in ('Madder','Midnight','Oxblood','Aubergine','Burnished')
     img=next((n for n in nd if n.type=='TEX_IMAGE'),None)
     if img and m.name in ('Madder','Oxblood'):
@@ -421,4 +439,4 @@ bpy.ops.object.select_all(action='DESELECT')
 bpy.context.view_layer.objects.active=rig
 rig.select_set(True)
 bpy.ops.file.pack_all()
-bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath("Wizard31_Animated.blend"),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath("Wizard33_Animated.blend"),compress=True)

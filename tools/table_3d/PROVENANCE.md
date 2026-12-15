@@ -5,7 +5,7 @@ The GLB is a QA-only study under .gdignore, loaded from source by the preview
 scene. No release approval or third-party license grant implied. Review
 rights and complete distribution inventory before any runtime promotion.
 
-body.glb SHA-256 a90cf5eac4310b32f4547245f90bcc12ed5b892ada56e3559c3f885419655c0d
+body.glb SHA-256 348487c802b61d53d1852e963547f125b1047520f9ff7a83686e013ebd173784
 
 Run dealer_body.py followed by bake_dealer_light.py from the project root for a new candidate.
 Recheck geometry, material appearance and digest before replacing this revision.
@@ -89,6 +89,6 @@ Keratin UV0 on the ten nail plates follows the nail growth direction. The
 palm fit in dealer_anatomy.py rounds the thumbs, adjusts the joints and
 spreads the fingertips past the rings. No new external input or license.
 Use the same two commands as V0.32 with these updated scripts.
-The raw GLB SHA-256 is aef9d6375c8d86282b82c8cb82b1647efaa88d8c5dce5385580f73e9d66de8d6.
+The raw GLB SHA-256 is 56a0271620ea4a103131eb55753d8567f39c0dee09bc25f9dfd1152a8032f78b.
 The baked result is the pinned body.glb at the top of this record.
 The V0.32 baked SHA-256 was 166d9434548fda7357d6a1c4fa2977109edd1f210670b253dda7660a8ff866ad.

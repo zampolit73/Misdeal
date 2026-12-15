@@ -3295,7 +3295,7 @@
       "notes": "License field covers upstream anatomical data only. Includes original Misdeal work and the two project textures from qa-dealer-body-014 in the QA GLB. V0.32 added visibility masks. V0.33 refits the hand patches and adds original skinned hair strips and nail UVs. No MakeHuman application code. No change to release gate.",
       "files": {
         "tools/table_3d/hm08.json": "34d61de9a245887e96ce47a74bf3f4c000692ebd5a569d018d12035a5dda7702",
-        "tools/table_3d/body.glb": "a90cf5eac4310b32f4547245f90bcc12ed5b892ada56e3559c3f885419655c0d"
+        "tools/table_3d/body.glb": "348487c802b61d53d1852e963547f125b1047520f9ff7a83686e013ebd173784"
       }
     },
     {

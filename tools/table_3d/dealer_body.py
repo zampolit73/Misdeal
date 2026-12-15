@@ -174,7 +174,9 @@ def make_hand(side,s):
         x,z=abs(v.co.x),-v.co.y
         spacing=.091+.025*min(1,max(0,(z-1.738)*3.54))
         i=min(3,max(0,round((x-1.724)/spacing+1.5)))
-        t=min(1,max(0,(z-1.721)/.08)) if x>1.508 else 0
+        # Distal to the thumb, the curved index pad crosses the x cut.
+        # Keep all of that pad on its digit, including the medial edge.
+        t=min(1,max(0,(z-1.721)/.08)) if (x>1.508 or z>1.940) else 0
         return {'Digit'+s+str(i):t,'Wrist'+s:1-t}
     bind(hand,finger_weights)
     # Separate hard surfaces follow each articulated digit.

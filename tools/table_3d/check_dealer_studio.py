@@ -1,5 +1,5 @@
 """Reopen a saved dealer studio and inspect the deforming surfaces.
-blender -b Wizard31_Animated.blend --python-exit-code 1 -P tools/table_3d/check_dealer_studio.py
+blender -b Wizard33_Animated.blend --python-exit-code 1 -P tools/table_3d/check_dealer_studio.py
 """
 import bpy
 from mathutils.bvhtree import BVHTree

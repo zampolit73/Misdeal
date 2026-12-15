@@ -14,7 +14,7 @@ func _check() -> void:
 	if stage.approved_art.load_webp_from_buffer(FileAccess.get_file_as_bytes("res://assets/pixel/table/d416_clean_center/table_clean.webp")) != OK:
 		quit(2)
 		return
-	if FileAccess.get_sha256(MODEL) != "a90cf5eac4310b32f4547245f90bcc12ed5b892ada56e3559c3f885419655c0d":
+	if FileAccess.get_sha256(MODEL) != "348487c802b61d53d1852e963547f125b1047520f9ff7a83686e013ebd173784":
 		push_error("Packaged dealer differs from the pinned QA export")
 		quit(3)
 		return
