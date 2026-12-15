@@ -3696,6 +3696,86 @@
       "files": {
         "assets/pixel/units/enemy_visual_polish/bone_marionette.webp.b64": "f58a6760a5b79ea6938bdcb249290d83953b8aca11e79adddb3fe9a64a8da98d"
       }
+    },
+    {
+      "id": "act1-bone-archer-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "54355c88f55cb5dd7e1bb670fb0b86ea89470fe3",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Five original Ritual walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "docs/qa/RITUAL_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/bone_archer.webp.b64": "902bc6ea28e266773413d7c6f03c715292710c9da1f55ce9615ae4b0d1c6c823"
+      }
+    },
+    {
+      "id": "act1-bone-shepherd-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "54355c88f55cb5dd7e1bb670fb0b86ea89470fe3",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Five original Ritual walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "docs/qa/RITUAL_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/bone_shepherd.webp.b64": "e13e1f25c847f779876a0c542c6b53f4a51d6253ccb31ec90185b97a640e318b"
+      }
+    },
+    {
+      "id": "act1-funeral-priest-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "54355c88f55cb5dd7e1bb670fb0b86ea89470fe3",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Five original Ritual walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "docs/qa/RITUAL_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/funeral_priest.webp.b64": "75720b9f984c0b6efb769235d35cd2e68843797d765b60f638e26ac7b350d0cd"
+      }
+    },
+    {
+      "id": "act1-grave-bellkeeper-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "54355c88f55cb5dd7e1bb670fb0b86ea89470fe3",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Five original Ritual walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "docs/qa/RITUAL_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/grave_bellkeeper.webp.b64": "a38b80a124de17c5510af4f1f820073f552d23d4e8f76a54a85d55a4b3b0c7af"
+      }
+    },
+    {
+      "id": "act1-pallbearer-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "54355c88f55cb5dd7e1bb670fb0b86ea89470fe3",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Five original Ritual walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "docs/qa/RITUAL_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/pallbearer.webp.b64": "4225976a261a483bc13266c9529ba2503cd8e149eb1f0f777a6062b5a9069cbe"
+      }
     }
   ],
   "release": {

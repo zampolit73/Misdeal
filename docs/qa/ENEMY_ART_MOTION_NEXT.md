@@ -1,8 +1,8 @@
 # Enemy Art & Motion — next focused pass
 
-## 2026-12-15 · Ritual V3 comparison
+## 2026-12-15 · Ritual V3 adopted
 
-[Review](RITUAL_D420_30_REVIEW.md) · [Eight A/B pairs](sprite_review/ritual_d420_30_comparison.json) · [playable branch](https://github.com/zampolit73/Misdeal/tree/97dc32420b5902df4d57483dc43b8b39a502412f). Review the Archer’s release, Shepherd’s lantern, Priest’s censer, Bellkeeper’s swing and Pallbearer’s charge at zero-based cells 4, 3, 3, 3, 3. The Priest’s preparation was interrupted by a hit and the Pallbearer attacked after revival. Keep the five original sheets in main until selection. The crossing and laboratory follow.
+[Review](RITUAL_D420_30_REVIEW.md) · [Eight A/B pairs](sprite_review/ritual_d420_30_comparison.json) · [playable branch](https://github.com/zampolit73/Misdeal/tree/97dc32420b5902df4d57483dc43b8b39a502412f). Review the Archer’s release, Shepherd’s lantern, Priest’s censer, Bellkeeper’s swing and Pallbearer’s charge at zero-based cells 4, 3, 3, 3, 3. The Priest’s preparation was interrupted by a hit and the Pallbearer attacked after revival. All five reviewed V3 sheets and their provenance are now in main. The crossing and laboratory follow.
 
 ## 2026-12-15 · Court and Puppets V3 adopted
 

@@ -1,3 +1,7 @@
+## Act I · Ritual · 2026-12-15
+
+[Five approved V3 sheets](qa/RITUAL_D420_30_REVIEW.md) adopted from 97dc3242. Masters 54355c88, D420 originals 97e6f59d. [SHA-256 per role](qa/sprite_review/ritual_d420_30_comparison.json). Only walk and attack rows changed.
+
 ## Act I · Court and Puppets · 2026-12-15
 
 [Five approved V3 sheets](qa/COURT_D420_30_REVIEW.md) adopted from 48004ce5. Masters 8689c08d, D420 originals d72e300c. [SHA-256 per role](qa/sprite_review/court_d420_30_comparison.json). Only rows 1 and 2 changed in the 96 px grid.

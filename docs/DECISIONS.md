@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Act I · 2026-12-15** — Adopt all five [Ritual V3 sheets](qa/RITUAL_D420_30_REVIEW.md) exactly as reviewed at 97dc3242. This includes the lighter incense and the lantern on the Shepherd’s hook. Keep zero-based contacts 4, 3, 3, 3, 3 in review order. The separate Bone Ritual combat22 preview remains isolated.
+
 **Act I · 2026-12-15** — Adopt all five owner-approved [Court and Puppets V3 sheets](qa/COURT_D420_30_REVIEW.md) and their provenance from 48004ce5. Keep zero-based contact cells 4, 3, 4, 5, 5 in review order, including the interruptions seen in combat. No timing or battle changes.
 
 **Combat 2.1 · 2026-12-15** — The approved [Armory transfer](qa/ARMORY_COMBAT_21.md) is visual and encounter-local. Project the existing sector and its visual contact points without changing target selection or collision tests. Save victory on the original tick. Only the victory overlay may wait up to 0.70 s, and a skip consumes that input. Defeat and save recovery must remain immediate. No combat-rule change was approved.

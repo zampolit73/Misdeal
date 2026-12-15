@@ -2,7 +2,7 @@
 
 **Combat 2.2 · 2026-12-15** — [Bone Ritual](qa/BONE_RITUAL_COMBAT_22.md) has a separate F6 preview under `combat22`. Three raiders approach on distinct paths. Mage hits and Bellkeeper healing mark the actual recipients. Eight fixed-seed pairs matched on 7,889 ticks and 1,680 events. Estimated silhouette overlap fell from 8.56% to 1.85%. The registered card and F5 are unchanged.
 
-**Act I Ritual · 2026-12-15** — [Five V3 alternatives](https://github.com/zampolit73/Misdeal/tree/97dc32420b5902df4d57483dc43b8b39a502412f) are ready for the owner. Main retains D420 for these five roles. [Eight paired battles](qa/RITUAL_D420_30_REVIEW.md) at 1280×720 and 960×540 matched on events, results and fixed-clock audio. Across 452 still pairs differences were confined to the five roles and the Warden’s real-time floor pulse. The first 14 approved roles remain in main.
+**Act I Ritual · 2026-12-15** — [Five V3 alternatives](https://github.com/zampolit73/Misdeal/tree/97dc32420b5902df4d57483dc43b8b39a502412f) were approved and adopted from 97dc3242. All five hashes match the approved files. [Eight paired battles](qa/RITUAL_D420_30_REVIEW.md) at 1280×720 and 960×540 matched on events, results and fixed-clock audio. Across 452 still pairs differences were confined to the five roles and the Warden’s real-time floor pulse. Nineteen roles now use approved V3 movement in main.
 
 **Combat 2.1 · 2026-12-15** — [Cursed Armory](qa/ARMORY_COMBAT_21.md) uses projected movement, distinct attack poses, hit reactions and a skippable final fall in the campaign. Eight paired fights match across 4,522 simulation steps and 794 events. Covered costume samples fell from 9.34% to 1.30%. The existing 110° sweep still resolves normally. The Armorer interrupt remains an experiment.
 
