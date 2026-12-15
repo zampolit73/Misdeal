@@ -9,6 +9,7 @@ function capture_armory_pair() {
   if [[ $mode == footwork ]]; then first=d; second=e; fi
   if [[ $mode == melee ]]; then first=e; second=f; fi
   if [[ $mode == heroes ]]; then first=f; second=g; fi
+  if [[ $mode == enemies ]]; then first=g; second=h; fi
   local dest="$OUT/$name" frames="$RUNNER_TEMP/$name"
   mkdir -p "$dest" "$frames"
   XDG_DATA_HOME=$(mktemp -d) timeout 360s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
@@ -31,15 +32,27 @@ c, d = rows("ARMORY_LINK")
 result, = rows("ARMORY_STAGE_RESULT")
 motions = rows("IMPACT_RESULT")
 first, second, formation = sys.argv[2:]
-assert len(motions) == (2 if second in ('e','f','g') else 1)
+assert len(motions) == (2 if second in ('e','f','g','h') else 1)
 motion = motions[-1]
 assert result["failures"] == 0 and result["pairs"] == 1 and result["ticks"] > 100
 assert c.pop("version") == first and d.pop("version") == second and c == d
 assert c["formation"] == int(formation)
 assert motion["kills"] == 3 and motion["hits"] > 0 and motion["peak_offset"] > 5
 assert max(motion["travel"].values()) > 10 and len(motion["travel"]) == 2
-if second == "g":
-    styles, = rows("STYLE_RESULT")
+if second == "h":
+    enemies, = rows("ENEMY_RESULT")
+    activity = enemies["ticks"]
+    assert enemies["errors"] == 0
+    for role in ("crypt_guard","bone_bailiff","bone_thrall"):
+        assert activity[role+".walk"] > 0
+    for role in ("bone_bailiff","bone_thrall"):
+        assert activity[role+".contact"] > 0 and activity[role+".load"] > 0
+    assert activity["crypt_guard.charge"] > 0
+    assert (activity.get("crypt_guard.stagger",0) > 0) == (c["break_at"] > 0)
+    assert (activity.get("crypt_guard.sweep",0) > 0) == (c["resolved"] > 0)
+    assert len(rows("STYLE_RESULT")) == 2 and rows("STYLE_RESULT")[0] == rows("STYLE_RESULT")[1]
+if second in ("g","h"):
+    styles = rows("STYLE_RESULT")[-1]
     assert styles["errors"] == 0
     assert all(styles["loads"].get(hero, 0) and styles["releases"].get(hero, 0) for hero in c["party"])
     if "ranger" in c["party"]:
@@ -90,6 +103,13 @@ PY
     sha256sum *.mp4 *.jpg trace.log > evidence.sha256
   )
 }
+
+if [[ ${1:-} == enemies ]]; then
+  capture_armory_pair company 4 focus enemies
+  capture_armory_pair knight 0 assault enemies
+  capture_armory_pair lower 0 assault enemies 1
+  exit 0
+fi
 
 if [[ ${1:-} == heroes ]]; then
   capture_armory_pair company 4 focus heroes
