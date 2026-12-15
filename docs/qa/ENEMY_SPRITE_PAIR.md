@@ -4,7 +4,20 @@ Both characters were approved on 15 December 2026 following the [native comparis
 
 **F6.** Open `scenes/dev/qa_hub.tscn` → II → БОЙ. Use the trio in the second wave of «Подожжённое сено» and «Гарт, хозяин Южной дороги». Check alternating steps and the low return after the throw, then inspect Gart’s stance and movement.
 
-**Verification.** The [13-run comparison](sprite_review/act2_pair_20261215.json) used d8c5d192. [Separate native replay on Travel 2.10](https://github.com/zampolit73/Misdeal/actions/runs/49465962944) uses the approved pair at 1280×720. No test workflow is included in the game change. On Travel 2.11 (416c3a8d) with the approved pair, Godot 4.7.2 headless at 60 fixed fps passed Act II roles batch 2 (320/320), Gart only (459/459) and Southern Road deck (3465/3465). The deck smoke test does not pin global randomness. In an isolated test copy, setting seed(713) at the start of _run produced byte-identical logs with the original and approved assets, including the final Mage HP (34/96). Both headless variants logged the same Godot custom_samplers diagnostic for the hay backdrop. Development inventory covered 897/897 paths. Both release preflights still report ten pre-existing findings. No campaign or release certification.
+## Verification
+
+[Production commit 82ab35e1](https://github.com/zampolit73/Misdeal/commit/82ab35e1c70d5220ef0c44a8e6b52e26d21ecd15) includes the approved pair on 416c3a8d.
+
+The [13-run comparison](sprite_review/act2_pair_20261215.json) used d8c5d192. [Separate native replay on Travel 2.10](https://github.com/zampolit73/Misdeal/actions/runs/49465962944) uses the approved pair at 1280×720. Both native captures passed the game's AV checks. The extra raw-log comparison failed on Firepot because a runtime instance ID changed between processes.
+
+[Two replay comparisons passed](https://github.com/zampolit73/Misdeal/actions/runs/49466901066) using the same captures. The comparison requires a one-to-one mapping of actor IDs and checks every other field, ordered events, attack poses, end result, atlas hash and original PCM. The QA workflow remains on its separate branch.
+
+| Encounter | Reviewed artifact | Replay artifact | Observation |
+| --- | --- | --- | --- |
+| Burning Hay | 16817385562 | 16843889037 | 5278 rows. The sole difference was the Firepot ID in 647 rows. All 800 decoded frames before the victory overlay match. The 122 frames during the overlay differ. Outcome and sound match. |
+| Gart | 16817575620 | 16844208500 | 9321 rows. Raw log, five attack frames, result and mixer match exactly. |
+
+On Travel 2.11 (416c3a8d) with the approved pair, Godot 4.7.2 headless at 60 fixed fps passed Act II roles batch 2 (320/320), Gart only (459/459) and Southern Road deck (3465/3465). The deck smoke test does not pin global randomness. In an isolated test copy, setting seed(713) at the start of `_run` produced byte-identical logs with the original and approved assets, including the final Mage HP (34/96). Both headless variants logged the same Godot `custom_samplers` diagnostic for the hay backdrop. Development inventory covered 897/897 paths. Both release preflights still report ten pre-existing findings. No campaign or release certification.
 
 **Reproduction.** The original V1 tools `pack_act2_living_roles.py road_firepot` and `pack_gart_atlas.py` use the earlier source rows. Use the pinned packers below for the current art. To recover the exact approved files, take only the two atlas paths from 0547f5bb.
 
