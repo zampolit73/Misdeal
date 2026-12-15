@@ -73,6 +73,8 @@ jobs:
           home=$(mktemp -d /tmp/misdeal-armory49-XXXXXX)
           run_phase registered_win 3 1
           home=$(mktemp -d /tmp/misdeal-armory49-XXXXXX)
+          run_phase registered_win_touch 3 0
+          home=$(mktemp -d /tmp/misdeal-armory49-XXXXXX)
           run_phase registered_loss 3 3
           run_phase registered_resume_loss 3 3
           run_phase registered_resume_retry 3 3

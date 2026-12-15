@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Combat 2.1 · 2026-12-15** — In the [Cursed Armory](docs/qa/ARMORY_COMBAT_21.md) fighters now spread out as they approach, follow through on contact and react to the strength of hits. Floor markings follow the fight. Click, tap or press Space to skip the last fall. The first input reveals the victory panel and a separate action opens the reward.
+
 **Act I QA · 2026-12-15** — Compared [four melee enemies](docs/qa/MELEE_D420_30_REVIEW.md) in the Warden, Crypt Guard, Last Bell and Bone Shepherd battles. Adopted the four approved V3 sheets from 1e11bd7c. Updated 48 walk and attack poses. All 52 other poses and the original combat timings are unchanged.
 
 **Act II · 2026-12-15** — Adopted the [field medic, trapper and cutthroat V2](docs/qa/ROAD_TRIO_20_REVIEW.md), completing the eleven Southern Road enemy sprites. Combat and audio timing remain unchanged.

@@ -73,6 +73,15 @@ func _finish() -> void:
 	if not _check_player():
 		return
 	print("ARMORY_MANUAL_PASS ",JSON.stringify({"mode":mode,"slot":slot,"variant":variant,"checks":checks,"failures":failures,"hp":state.hero_current_hp,"last_deal_used":state.last_deal_used,"resolved":state.cards_resolved}))
+	call_deferred("_close_replay")
+
+func _close_replay() -> void:
+	# Release the current scene and let the dummy audio mixer finish before
+	# quitting a fixed-fps test. The next process owns the saved profile.
+	unload_current_scene()
+	for i in 20:
+		OS.delay_msec(10)
+		await process_frame
 	quit(0 if failures==0 else 1)
 
 func _run() -> void:
@@ -194,7 +203,7 @@ func _run() -> void:
 	if registered:
 		if not _check(b.encounter.encounter_id==card_id and b.encounter.enemy_unit_paths==PackedStringArray(["res://resources/units/armory_plate.tres","res://resources/units/armory_armorer.tres","res://resources/units/armory_watchman.tres"]) and not root.get_node("SceneTransition").qa_armory_trial_active(),"production resource identity and three distinct units"):return
 	if mode=="resume_loss":
-		if not _check(b.battle_finished and state.last_deal_pending and b.last_deal_accept_button.visible,"saved defeat restored"): return
+		if not _check(b.battle_finished and state.last_deal_pending and b.last_deal_accept_button.is_visible_in_tree(),"saved defeat restored"): return
 		await _capture("last_deal")
 		var old_id := b.get_instance_id()
 		b.last_deal_accept_button.pressed.emit()
@@ -221,7 +230,7 @@ func _run() -> void:
 	if not _check(b.battle_finished and b.combat_elapsed>0,"natural battle resolved"): return
 	if mode=="loss":
 		var data: Dictionary=save.read_slot(state)
-		if not _check(not state.last_battle_won and state.last_deal_pending and b.last_deal_accept_button.visible and data.scene==BATTLE and data.state.last_deal_pending,"actual defeat and validated Last Deal save"): return
+		if not _check(not state.last_battle_won and state.last_deal_pending and b.last_deal_accept_button.is_visible_in_tree() and data.scene==BATTLE and data.state.last_deal_pending,"actual defeat and validated Last Deal save"): return
 		await _capture("loss")
 		_finish()
 		return
@@ -232,7 +241,11 @@ func _run() -> void:
 		_finish()
 		return
 	if not _check(state.last_battle_won and b.continue_button.visible,"actual victory"): return
-	b.continue_button.pressed.emit()
+	if registered:
+		if not await _skip_fall(b):
+			return
+	else:
+		b.continue_button.pressed.emit()
 	var reward := await _wait_scene(REWARD)
 	if reward==null: return
 	if not _check(save.read_slot(state).scene==REWARD,"validated reward checkpoint"): return
@@ -241,6 +254,46 @@ func _run() -> void:
 		_finish()
 		return
 	await _claim_reward(reward)
+
+# A skip over the reward button must reveal the verdict without claiming it.
+func _skip_fall(b: Node) -> bool:
+	var elapsed: float = b.combat_elapsed
+	if not _check(b.ending and not b.continue_button.is_visible_in_tree() and save.read_slot(state).scene == REWARD, "reward saved before the final pose"):
+		return false
+	for i in 4:
+		await _frame()
+	var point: Vector2 = b.continue_button.get_global_rect().get_center()
+	var gesture := "click" if mode == "win_reward" else ("touch" if mode == "win_touch" else "space")
+	await _send_skip(gesture, point)
+	for i in 3:
+		await _frame()
+	if not _check(is_instance_valid(b) and current_scene == b and not b.ending and b.continue_button.is_visible_in_tree() and not b._result_navigation_started, gesture + " only reveals the verdict"):
+		return false
+	if not _check(b.combat_elapsed == elapsed and b.continue_button.get_global_rect().has_point(point), "frozen clock and real button hit"):
+		return false
+	await _send_skip("click", point)
+	return true
+
+func _send_skip(gesture: String, point: Vector2 = Vector2.ZERO) -> void:
+	for down in [true, false]:
+		var event: InputEvent
+		match gesture:
+			"click":
+				event = InputEventMouseButton.new()
+				event.button_index = MOUSE_BUTTON_LEFT
+				event.button_mask = MOUSE_BUTTON_MASK_LEFT if down else 0
+				event.global_position = point
+				event.position = point
+			"touch":
+				event = InputEventScreenTouch.new()
+				event.index = 0
+				event.position = point
+			_:
+				event = InputEventKey.new()
+				event.keycode = KEY_SPACE
+		event.pressed = down
+		root.push_input(event, true)
+		await _frame()
 
 func _inspect_offer(table: Node, card_button: Button) -> bool:
 	# Exercise the real RMB handler and reader, not a duplicated mock card.

@@ -230,6 +230,12 @@ func _normal() -> void:
 		if battle.battle_finished: break
 	if not _ok(battle.battle_finished and battle.combat_elapsed>0 and state.last_battle_won and battle.continue_button.visible,"natural combat victory"): return
 	if not _ok(archive.enemies.has("armory_plate") and archive.enemies.has("armory_armorer") and archive.enemies.has("armory_watchman"),"three distinct enemies recorded in ordinary archive"): return
+	var elapsed: float = battle.combat_elapsed
+	if not _ok(not battle.continue_button.is_visible_in_tree() and save.read_slot(state).scene == REWARD,"saved reward during final pose"): return
+	for i in 120:
+		await _frame()
+		if battle.continue_button.is_visible_in_tree(): break
+	if not _ok(battle.continue_button.is_visible_in_tree() and battle.combat_elapsed == elapsed,"victory revealed with simulation frozen"): return
 	battle.continue_button.pressed.emit()
 	var reward := await _wait_scene(REWARD)
 	if reward==null: return
@@ -245,7 +251,7 @@ func _normal() -> void:
 			if not _ok(not data.is_empty() and data.scene==TABLE and state.cards_resolved==3 and state.resolved_card_ids.count(CARD)==1 and history.chosen==CARD and history.rejected==alternative and not state.has_active_card() and not root.has_node("QAHubSession"),"normal reward, history and saved IV table"): return
 			await _capture("04_table_after")
 			print("ARMORY_DECK_PASS ",JSON.stringify({"mode":"normal","seed":run_seed,"checks":checks,"card":CARD,"rejected":alternative,"resolved":state.cards_resolved}))
-			quit(0)
+			call_deferred("_close_replay")
 			return
 		if scene!=reward or reward.reward_input_locked or reward.reward_completed: continue
 		var option: Button
@@ -255,3 +261,12 @@ func _normal() -> void:
 			option=reward.reward_buttons[0]
 		if is_instance_valid(option) and option.is_visible_in_tree() and not option.disabled: option.pressed.emit()
 	_ok(false,"ordinary reward continuation timeout")
+
+
+func _close_replay() -> void:
+	# Do not exit with the table and its audio streams still running.
+	unload_current_scene()
+	for i in 20:
+		OS.delay_msec(10)
+		await process_frame
+	quit(0)
