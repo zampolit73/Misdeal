@@ -1,0 +1,78 @@
+name: Bone Ritual combat 2.2.1 contacts
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/bone-ritual-contact-221]
+    paths:
+      - '.github/workflows/ritual-contacts.yml'
+      - 'scripts/battle/bone_ritual_stage.gd'
+      - 'scripts/battle/battle.gd'
+      - 'scripts/dev/ritual_replay.gd'
+      - 'scripts/ci/ritual_contacts.sh'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - build: main
+            revision: ad9d28d94c9b944996a1d69c08623a2f4ab5ec98
+          - build: live
+            revision: ${{ github.sha }}
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: driver
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/dev/ritual_replay.gd
+            /scripts/ci/ritual_contacts.sh
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.revision }}
+          path: game
+      - name: Import the unmodified game revision
+        working-directory: game
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/ritual"
+          mkdir -p "$out"
+          echo "OUT=$out" >> "$GITHUB_ENV"
+          git rev-parse HEAD > "$out/revision.txt"
+          test "$(cat "$out/revision.txt")" = "${{ matrix.revision }}"
+          git -C ../driver rev-parse HEAD > "$out/driver.txt"
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg
+          fi
+          import_project() {
+            XDG_DATA_HOME=$(mktemp -d) timeout 330s "$GODOT" --headless --path . --editor --import --quit >"$1" 2>&1
+          }
+          if ! import_project "$out/import.log"; then
+            mv "$out/import.log" "$out/initial.log"
+            import_project "$out/import.log"
+          fi
+          if grep -E 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$out/import.log"; then exit 1; fi
+      - name: Record three fights and run five more fixtures
+        working-directory: game
+        run: bash ../driver/scripts/ci/ritual_contacts.sh "${{ matrix.build }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contacts221-${{ matrix.build }}
+          path: ${{ runner.temp }}/ritual/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

@@ -103,6 +103,7 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 				_space_pair(living[i],living[j],goals)
 	for actor in living:
 		if actor.visual_role == "jack":
+			offsets[actor] = Vector2.ZERO
 			continue
 		var base := view * actor.position
 		var wanted: Vector2 = goals[actor]
@@ -116,8 +117,9 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 	# Ease into the reach of the painted poses. Work on a snapshot so
 	# simultaneous attacks never depend on which actor was drawn first.
 	var shifts := {}
+	var contacts := {}
 	for actor in living:
-		if actor.attack_range >= 100.0 or actor.visual_role == "jack": continue
+		if actor.attack_range >= 100.0: continue
 		var old: Vector2 = steps.get(actor, Vector2.ZERO)
 		var goal := Vector2.ZERO
 		var victim := actor.target
@@ -130,16 +132,23 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 			var closing := 1.0-smoothstep(reach,reach+38.0,distance)
 			var prepare := closing*(1.0-smoothstep(0.05,0.29,actor.attack_cooldown))
 			var weight := 1.0-smoothstep(0.065,0.24,age) if committed else prepare
+			if weight > 0.0 and victim.alive:
+				contacts[actor] = {"target": victim, "weight": weight}
 			var gap := display_point(victim)-display_point(actor)
 			var length := gap.length()
 			var limit := 63.0 if actor.visual_role == "crypt_guard" else 57.0
 			goal = gap.normalized()*clampf(length-limit,0,86.0)*weight
 			# Approach a crowded vertical contact on the outside shoulder.
 			if routes.has(actor) and absf(gap.y) > 65.0:
-				var side := signf(actor.position.x-victim.position.x)
+				var side := -signf(gap.x) if absf(gap.x) > 6.0 else signf(actor.position.x-victim.position.x)
 				var flank := smoothstep(65,99,absf(gap.y))*(1.0-smoothstep(15,55,absf(gap.x)))
 				goal.x = lerpf(goal.x, gap.x+side*50,flank*weight)
-		var speed := 460.0 if committed else 285.0
+			if actor.visual_role == "jack":
+				# Keep the short bite planted unless the projected gap needs a step.
+				goal = goal.limit_length(26.0) * smoothstep(72.0, 100.0, length)
+		var speed := 350.0 if committed else 230.0
+		if actor.visual_role == "jack":
+			speed = 170.0
 		var step := old.move_toward(goal,dt*speed)
 		steps[actor] = step
 		shifts[actor] = step
@@ -150,17 +159,27 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 	# after the steps so they cannot step through one another.
 	for actor in living:
 		goals[actor] = display_point(actor)
-	for iteration in 3:
+	# Balance reach against spacing. A neighbour pushing two actors apart
+	# must not displace a planted attacker by the entire excess.
+	for iteration in 5:
+		for actor: BattleUnit in contacts:
+			var target: BattleUnit = contacts[actor].target
+			var weight: float = contacts[actor].weight
+			if not goals.has(target): continue
+			var delta: Vector2 = goals[target] - goals[actor]
+			var pull := (delta - delta.limit_length(85.0)) * weight
+			goals[actor] += pull * 0.35
+			goals[target] -= pull * 0.65
 		for i in living.size():
 			for j in range(i+1,living.size()):
-				_space_pair(living[i],living[j],goals,Vector2(58,82))
+				_space_pair(living[i],living[j],goals,Vector2(63,90))
 	for actor in living:
 		if actor.visual_role == "jack": continue
 		var gap: Vector2 = goals[actor] - display_point(actor)
 		var previous: Vector2 = clearance.get(actor,Vector2.ZERO)
 		# Preserve the planted foot when resolving a simultaneous step.
 		var planted := clampf(Vector2(steps.get(actor,Vector2.ZERO)).length()/60.0,0.0,1.0)
-		var correction := previous.move_toward(gap*open*(1.0-0.52*planted),dt*270.0)
+		var correction := previous.move_toward(gap*open*(1.0-0.22*planted),dt*410.0)
 		clearance[actor] = correction
 		offsets[actor] += correction
 

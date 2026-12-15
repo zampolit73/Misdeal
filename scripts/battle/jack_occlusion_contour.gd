@@ -62,9 +62,11 @@ func update(units: Array[BattleUnit], layer: Node, enabled: bool, floor_view := 
 	var rect := art.get_rect()
 	var projected := floor_view != Transform2D.IDENTITY
 	var pet_transform := art.global_transform
+	var pet_point := pet.position
 	if projected:
-		pet_transform.origin += floor_view * pet.position - pet.position
-	var pet_depth := int((floor_view * pet.position).y) if projected else pet.z_index
+		pet_point = floor_view * pet.position + Vector2(projected_offsets.get(pet, Vector2.ZERO))
+		pet_transform.origin += pet_point - pet.position
+	var pet_depth := int(pet_point.y) if projected else pet.z_index
 	var pet_bounds: Rect2 = pet_transform * rect
 	var blockers: Array[Dictionary] = []
 	for actor in units:
