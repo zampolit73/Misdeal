@@ -1,3 +1,6 @@
+## Travel 2.8 · Bridge rescue · 2026-12-15
+[Six local Ranger poses](qa/travel_road_v5/bridge_ranger.md) derived from the existing seated Ranger, used only for rattling_bridge recruit. See travel-bridge-ranger-recovery-v5 in THIRD_PARTY_ASSETS.json for the runtime hash and release review scope.
+
 ## Travel 2.6 · Bridge ravine
 Procedural vapour and eight crown masks in shaders/travel_v3_local_motion.gdshader sample the existing 1280×720 rattling_bridge plate from d8c5d19. No external inputs or newly imported textures.
 

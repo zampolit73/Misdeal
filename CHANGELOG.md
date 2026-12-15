@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.8 · 2026-12-15** — Bridge recruit uses six recovery poses, a closer camera and a separate departure lane. Ranger rises in place and leads the party out. Existing 3.22 s handoff, 6.6 s duration and resolved outcomes retained.
+
 **Travel 2.7 · 2026-12-15** — Bridge careful, rush_success and rush_failure use three perspective lanes. Jack follows the near side relative to the Ranger’s rank. Existing encounter staging, leader slip anchor, timing, outcome and other films retained.
 
 **Act II enemy review · 2026-12-15** — Recovered the original Firepot V3 sheet and tested the existing V3.3 gait and recovery alongside Gart V2.1 with two revised walking poses. [Record](docs/qa/ENEMY_ART_MOTION_NEXT.md) and [playable comparison](https://github.com/zampolit73/Misdeal/commit/0547f5bb21cfe6864e21523733038bd17b5daa4f). Both atlases remain outside production pending visual approval.

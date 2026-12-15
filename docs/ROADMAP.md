@@ -1,5 +1,9 @@
 # Misdeal — active roadmap
 
+**Travel 2.8 · 2026-12-15** — Bridge recruit uses six recovery poses, a closer camera and a separate departure lane. Ranger rises in place and leads the party out. Existing 3.22 s handoff, 6.6 s duration and resolved outcomes retained.
+
+[Recovery record](qa/travel_road_v5/bridge_ranger.md).  Next check the live campaign HUD and transition to battle with Jack. Keep Q08 paused and capture-only branches out of main.
+
 **Travel 2.7 · 2026-12-15** — Bridge careful, rush_success and rush_failure use three perspective lanes. Jack follows the near side relative to the Ranger’s rank. Existing encounter staging, leader slip anchor, timing, outcome and other films retained. Next review the campaign transition into battle with the live HUD, including Jack and lower caption clearance. Q08 stays paused.
 
 **Enemy art · 2026-12-15** — [Firepot V3.3 and Gart V2.1](qa/ENEMY_ART_MOTION_NEXT.md) are ready for visual review. Preserve the existing runtime until approved. Next compare the short, forward-leaning `road_cleaver` with Gart at normal scale before committing to another redraw. Keep the [39-role plan](qa/sprite_review/README.md).
