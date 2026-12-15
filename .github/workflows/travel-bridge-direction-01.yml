@@ -1,0 +1,67 @@
+name: Travel 2.14 Stranded Ranger
+
+on:
+  push:
+    branches: [qa/travel-214-stranded]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Install checksum-verified Godot 4.7.2
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and parse project
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 420s "$godot" --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/import.log" || timeout 420s "$godot" --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/import.log"; then exit 1; fi
+      - name: Install native display
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg
+      - name: Capture synchronized A/B frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/travel-bridge-ab"
+          /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://scripts/dev/travel_road_v5_smoke.gd | tee "$RUNNER_TEMP/travel-bridge-ab/tests.log"
+          /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://scripts/dev/travel_road_v5_live_smoke.gd | tee "$RUNNER_TEMP/travel-bridge-ab/live.log"
+          out="$RUNNER_TEMP/travel-bridge-ab"
+          rc=0
+          for id in leave loot duo old-leave old-loot; do
+            mode="${id#old-}"
+            if [ "$id" = old-leave ]; then git show HEAD^:scripts/travel/cinematic_v5/road_v5.gd >scripts/travel/cinematic_v5/road_v5.gd; fi
+            out="$RUNNER_TEMP/travel-bridge-ab/$id"
+            mkdir -p "$out"
+            export XDG_DATA_HOME="$RUNNER_TEMP/profile-$id"
+            mkdir -p "$XDG_DATA_HOME"
+            timeout 200 xvfb-run -a -s '-screen 0 1280x720x24' /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --verbose --fixed-fps 24 --path . --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/bridge_campaign.gd -- "$out" "$mode" 2>&1 | tee "$out/$mode.log" || rc=1
+            grep -q BRIDGE_PASS "$out/$mode.log" || rc=1
+            if grep -Eq 'SCRIPT ERROR|SHADER ERROR|ERROR:|Leaked instance:|Resource still in use:' "$out/$mode.log"; then rc=1; fi
+            if [ -f "$out/${mode}_0000.jpg" ]; then
+              ffmpeg -loglevel error -framerate 24 -i "$out/${mode}_%04d.jpg" -pix_fmt yuv420p -crf 16 -threads 3 -movflags +faststart "$out/$mode.mp4"
+              rm "$out/${mode}_"*.jpg
+            fi
+          done
+          exit $rc
+      - name: Upload native A/B evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: misdeal-travel-bridge-ab
+          path: |
+            ${{ runner.temp }}/travel-bridge-ab/
+            ${{ runner.temp }}/import.log
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
