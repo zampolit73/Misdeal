@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**[Armory combat 1.8](qa/ARMORY_COMBAT_1_8.md) · QA only · 2026-12-15** — The F6 Armory J trial on `qa/armory-combat-1` makes a strong strike displace the Watchman, load the Armorer's stance or deflect the Knight's blade against the suit. The 60 Hz I/J run kept all 290 measured gaps identical, including the 9.86 px maximum. All 65 strong primary Knight contacts on surviving enemies used the painted tip. No campaign, combat or audio rules changed.
+
 **[Armory combat 1.7](qa/ARMORY_COMBAT_1_7.md) · QA only · 2026-12-15** — On `qa/armory-combat-1`, F6 variant I adjusts the contact pose of the Knight, Armorer and Watchman. At 60 Hz, 40 of 290 measured melee strikes in H missed the visible target by over 12 px. In I none exceeded 12 px and the maximum fell from 66.66 to 9.86 px. The 48 paired replays also passed at 30 and 120 Hz. Campaign and combat rules are unchanged.
 
 **[Armory combat 1.6](qa/ARMORY_COMBAT_1_6.md) · QA only · 2026-12-15** — On `qa/armory-combat-1`, F6 variant H gives the Empty Armor, Armorer and Watchman distinct movement, anticipation and recovery. All 48 G/H pairs matched across 25,049 simulation steps, 4,663 events and final results. No living costume was half hidden in either version. The gap from tip to target remains above 12 px for 40 of 290 melee samples in H. Balance, enemy decisions and the campaign are unchanged.
