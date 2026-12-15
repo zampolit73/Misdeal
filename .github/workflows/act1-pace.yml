@@ -1,0 +1,53 @@
+name: Act I combat pace
+on:
+  push:
+    branches: [qa/act1-combat-pace-25]
+permissions:
+  contents: read
+jobs:
+  route:
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { role: knight, seed: 29004, policy: recruit, boss: staged }
+          - { role: ranger, seed: 29002, policy: baseline, boss: assault }
+          - { role: mage, seed: 29003, policy: recruit, boss: staged }
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      ROLE: ${{ matrix.role }}
+      SEED: ${{ matrix.seed }}
+      POLICY: ${{ matrix.policy }}
+      BOSS: ${{ matrix.boss }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import Godot
+        run: |
+          mkdir -p "$RUNNER_TEMP/results"
+          for try in 1 2 3; do
+            if XDG_DATA_HOME=$(mktemp -d) timeout 340 "$GODOT" --headless --editor --import --quit > "$RUNNER_TEMP/results/import.log" 2>&1; then exit 0; fi
+          done
+          exit 1
+      - name: Play from main menu
+        run: |
+          set -eu
+          cd "$GITHUB_WORKSPACE"
+          out="$RUNNER_TEMP/results"
+          git rev-parse HEAD > "$out/revision.txt"
+          fail=0
+          for mode in control front hunt; do
+            log="$out/$mode.log"
+            XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-XXXXXXXX) timeout 300 "$GODOT" --headless --fixed-fps 60 --audio-driver Dummy --script scripts/dev/act1_pace_run.gd -- "$ROLE" "$SEED" "$POLICY" "$BOSS" "$mode" > "$log" 2>&1 || fail=1
+            grep -E '^SCRIPT ERROR|^ERROR|^CONTROL .*"kind":"summary"' "$log" | cut -c1-220 | head -5 || true
+            grep -q '"status":"ended"' "$log" || fail=1
+          done
+          exit "$fail"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pace-${{ matrix.role }}
+          path: ${{ runner.temp }}/results/
+          retention-days: 14
