@@ -1,0 +1,74 @@
+name: Armory campaign visual parity
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/armory-combat-21]
+    paths:
+      - '.github/workflows/armory-campaign-visuals.yml'
+      - 'scripts/dev/armory_campaign_visual_audit.gd'
+      - 'scripts/ci/compare_armory_campaign.sh'
+      - 'scripts/battle/cursed_armory/**'
+      - 'scenes/battle/cursed_armory/battle.tscn'
+      - 'scripts/dev/combat_diversity_armory_hazard.gd'
+      - 'scripts/battle/jack_occlusion_contour.gd'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - build: main
+            revision: a8fa49d7a4c6394ed36dbc509a2f078a5dc0b523
+          - build: live
+            revision: ${{ github.sha }}
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: driver
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/dev/armory_campaign_visual_audit.gd
+            /scripts/ci/compare_armory_campaign.sh
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.revision }}
+          path: game
+      - name: Import the unmodified game revision
+        working-directory: game
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/armory"
+          mkdir -p "$out"
+          echo "OUT=$out" >> "$GITHUB_ENV"
+          git rev-parse HEAD > "$out/revision.txt"
+          test "$(cat "$out/revision.txt")" = "${{ matrix.revision }}"
+          git -C ../driver rev-parse HEAD > "$out/driver.txt"
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg
+          fi
+          XDG_DATA_HOME=$(mktemp -d) timeout 330s "$GODOT" --headless --path . --editor --import --quit >"$out/import.log" 2>&1
+          if grep -E 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$out/import.log"; then exit 1; fi
+      - name: Record center fights and run both formations
+        working-directory: game
+        run: bash ../driver/scripts/ci/compare_armory_campaign.sh "${{ matrix.build }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: armory21-${{ matrix.build }}
+          path: ${{ runner.temp }}/armory/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

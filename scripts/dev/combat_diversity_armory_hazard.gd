@@ -17,6 +17,8 @@ const IMPACT_SECONDS := 0.18
 const SWEEP_DAMAGE_FACTOR := 2.1
 const RECOVERY_VULNERABILITY := 1.25
 
+# Presentation only. The sector and contains() always use simulation coordinates.
+var floor_view := Transform2D.IDENTITY
 var source: BattleUnit
 var participants: Array[BattleUnit] = []
 var bounds: Rect2
@@ -202,11 +204,25 @@ func _draw() -> void:
 	if not running:
 		return
 	if phase == WARN or impact_remaining > 0.0:
+		if floor_view != Transform2D.IDENTITY:
+			draw_set_transform_matrix(floor_view.translated(Vector2(0, BattleUnit.FLOOR_CONTACT_Y)))
 		var fill := Color(0.89,0.37,0.15,0.24) if phase == WARN else Color(0.84,0.20,0.10,0.4)
 		for polygon in footprint:
 			draw_colored_polygon(polygon, fill)
 			var closed := polygon.duplicate()
 			closed.append(polygon[0])
 			draw_polyline(closed, Color(1.0,0.69,0.35,0.95), 2.0, true)
-	if phase == RECOVER:
+		draw_set_transform_matrix(Transform2D.IDENTITY)
+	if phase == RECOVER and floor_view != Transform2D.IDENTITY:
+		var foot := floor_view * locked_origin + Vector2(0, BattleUnit.FLOOR_CONTACT_Y)
+		# Two open arcs count down the existing vulnerability on the floor.
+		var duration := RECOVERY_SECONDS
+		var extent := clampf(remaining / duration, 0.0, 1.0) * 1.45
+		# Match the flat foot rings. Actor positions are 36 px above the ground.
+		draw_set_transform(foot, 0.0, Vector2(1.0, 0.46))
+		for side in [0.0, PI]:
+			draw_arc(Vector2.ZERO, source.body_radius+13.0, side-extent, side+extent, 28, Color("162128"), 6.0, true)
+			draw_arc(Vector2.ZERO, source.body_radius+13.0, side-extent, side+extent, 28, Color("a8f6ee"), 3.0, true)
+		draw_set_transform(Vector2.ZERO)
+	elif phase == RECOVER:
 		draw_arc(locked_origin, source.body_radius+9.0, 0, TAU, 40, Color(0.67,0.88,1.0,0.9), 3.0, true)
