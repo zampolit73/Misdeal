@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**QA branch only · 2026-12-16** [Armory V3 and Laboratory V2](docs/qa/arena_scale_pass/v3/README.md) compared in Godot at d4de733. Twelve matching frames across two runs, clean repeat. Review the wall and bench proportions before adoption. Campaign textures, shader and gameplay remain unchanged.
+
 **Grave Bellkeeper 3.4 · 2026-12-16** In [Last Bell](docs/qa/BELL_RHYTHM_34.md), both Bellkeepers start raising the bell on approach and keep it raised through hits. Preserved the last footstep, impact times, healing and existing V3 art.
 
 **Act I battle visibility · 2026-12-16** [Bone Swarm and Ossuary Gate](docs/qa/ACT1_CROWD_MOTION.md) now separate overlapping fighters on screen. The four thralls fan out as they approach. The simulation and encounter data are unchanged.

@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**QA branch only · 2026-12-16** [Armory V3 and Laboratory V2](qa/arena_scale_pass/v3/README.md) compared in Godot at d4de733. Twelve matching frames across two runs, clean repeat. Review the wall and bench proportions before adoption. Campaign textures, shader and gameplay remain unchanged.
+
 **Grave Bellkeeper 3.4 · 2026-12-16** [Five strikes](qa/BELL_RHYTHM_34.md) · [Paired traces](qa/sprite_review/bell_rhythm_34.json). No changes to approved sheets. Next check Bone Thrall separately in Last Bell. At seed 713 the full party with Jack sees four frames of lead at 249. A solo Knight loses the lead at 280 in the headless trace. Reproduce the latter with a framebuffer before touching the animation. Retain contact cel 4, movement recovery and the five bell contacts.
 
 **Act I battle visibility · 2026-12-16** [Swarm and Gate](qa/ACT1_CROWD_MOTION.md) adopted for the campaign. The regular F6 cards keep the old layout. Review Ossuary Gate with Ranger, Knight, Mage and Jack on primary formation and Assault for a remaining overlap. Keep other arenas unchanged until tested.
