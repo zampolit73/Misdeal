@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Travel 2.12 / 2026-12-15** Scope scene loads to one joined worker on Godot 4.7.2 to avoid pooled-loader retention without blocking the normal transition. Recheck the minimal pooled-load case before changing this on a future engine upgrade. [Exit checks](qa/travel_road_v5/bridge_lifetime.md)
+
 **Combat 2.3 / 2026-12-15** The owner delegated the choice of combat version. Adopt 2.3 for Bone Ritual only. Keep the original F6 card and both comparison entries. This changes presentation only.
 
 **Act I · 2026-12-15** — Adopt the owner-approved [Bone Warden V3](qa/WARDEN_D420_30_REVIEW.md) from b4a64a85, completing all 24 enemy sheets. Keep the raised staff, shorter red arc on zero-based contact pose 3 and the existing attack clock. The two missing windups in the recorded battle also occur with D420. No timing changes were approved in this art pass.

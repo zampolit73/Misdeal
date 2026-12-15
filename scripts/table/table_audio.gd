@@ -227,3 +227,7 @@ func _seed_for_kind(kind: String) -> int:
 			return 607
 		_:
 			return 1
+
+
+func release_for_exit() -> void:
+	await SoundDirector.release_for_exit(_voices)

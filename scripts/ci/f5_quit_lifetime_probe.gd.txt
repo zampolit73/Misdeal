@@ -96,6 +96,10 @@ func _quit_via(button: Button, mode: String) -> void:
 		print("F5_QUIT_RESULT ", mode, " ", checks, " ", checks, " 0")
 	, CONNECT_ONE_SHOT)
 	await _click(button)
+	# Allow the pending mixer release after a successful save. No fallback quit.
+	var deadline := Time.get_ticks_msec() + 1000
+	while Time.get_ticks_msec() < deadline:
+		await process_frame
 	push_error("Production quit did not terminate SceneTree")
 	quit(1)
 
@@ -129,7 +133,7 @@ func _run() -> void:
 		await _quit_via(current_scene.get_node("ExitButton"), mode)
 		return
 	if mode == "fresh":
-		if not _check(await _click(current_scene.get_node("StartButton")) and await _wait(func(): return _scene(INTRO)), "New Game -> Intro"):
+		if not _check(await _click(current_scene.get_node("StartButton")) and await _wait(func(): return _scene(INTRO) and not current_scene.transitioning), "New Game -> Intro"):
 			return
 		if not _check(await _click(current_scene.get_node("SkipButton")) and await _wait(func(): return _scene(SELECT)), "Skip -> class selection"):
 			return

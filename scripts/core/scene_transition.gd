@@ -11,6 +11,7 @@ const FADE_IN_TIME := 0.16
 
 var _veil: ColorRect
 var _busy := false
+var _scene_worker: Thread
 var _scene_retry_layer: CanvasLayer
 var _presentation_to_dismiss: WeakRef
 var _qa_armory_trial_resolver: Callable
@@ -224,41 +225,27 @@ func _clear_scene_retry() -> void:
 func _load_scene(scene_path: String) -> PackedScene:
 	if not ResourceLoader.exists(scene_path, "PackedScene"):
 		return null
-	# Threaded loading keeps the outgoing scene on screen instead of freezing on
-	# an empty viewport. Cached scenes may report ERR_BUSY; load_threaded_get()
-	# still resolves them through the existing request/cache.
-	var request_error: Error = ResourceLoader.load_threaded_request(
-		scene_path,
-		"PackedScene",
-		true
-	)
-
-	if request_error != OK and request_error != ERR_BUSY:
-		push_warning(
-			"Threaded scene load request failed for '%s': %s. Falling back to cached/direct load."
-			% [scene_path, error_string(request_error)]
-		)
+	# Godot 4.7.2 leaves zero-reference objects on pooled loader threads
+	# after the first GDScript preloads. A joined worker scopes them to one
+	# request. Keep the visible scene and all node operations on the main thread.
+	var worker := Thread.new()
+	var error := worker.start(ResourceLoader.load.bind(scene_path, "PackedScene"))
+	if error != OK:
+		push_warning("Scene worker unavailable (%s), loading %s directly." % [error_string(error), scene_path])
 		return ResourceLoader.load(scene_path, "PackedScene") as PackedScene
+	_scene_worker = worker
+	while worker.is_alive():
+		await get_tree().process_frame
+		if _scene_worker != worker:
+			return null
+	_scene_worker = null
+	return worker.wait_to_finish() as PackedScene
 
-	var progress: Array = []
-	while true:
-		var status: int = ResourceLoader.load_threaded_get_status(scene_path, progress)
-		match status:
-			ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-				await get_tree().process_frame
-			ResourceLoader.THREAD_LOAD_LOADED:
-				return ResourceLoader.load_threaded_get(scene_path) as PackedScene
-			ResourceLoader.THREAD_LOAD_FAILED:
-				push_error("Threaded scene load failed: %s" % scene_path)
-				return null
-			ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-				# A cached resource may not have an active threaded request.
-				return ResourceLoader.load(scene_path, "PackedScene") as PackedScene
-			_:
-				push_error("Unexpected threaded load state for: %s" % scene_path)
-				return null
 
-	return null
+func _exit_tree() -> void:
+	if _scene_worker != null and _scene_worker.is_started():
+		_scene_worker.wait_to_finish()
+	_scene_worker = null
 
 
 func _sync_veil_rect() -> void:

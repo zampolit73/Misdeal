@@ -35,6 +35,8 @@ var _act1_streams: Dictionary = {}
 var _feedback: AudioStreamPlayer
 var _card_touch: AudioStreamPlayer
 var _card_touch_streams: Array[AudioStreamWAV] = []
+var _exit_requested := false
+var _last_touch_playback: WeakRef
 var _last_card_touch_ms := -100000
 
 
@@ -74,7 +76,7 @@ func play_feedback(cue: String, pitch: float = 1.0) -> void:
 # One quiet shared tactile voice, separate from outcome feedback.
 func play_card_touch(landing: bool) -> void:
 	var now := Time.get_ticks_msec()
-	if now - _last_card_touch_ms < 150:
+	if _exit_requested or now - _last_card_touch_ms < 150:
 		return
 	_last_card_touch_ms = now
 	if _card_touch == null:
@@ -86,6 +88,9 @@ func play_card_touch(landing: bool) -> void:
 	_card_touch.stop()
 	_card_touch.stream = _card_touch_streams[1 if landing else 0]
 	_card_touch.play()
+	# The player may detach a short cue before the mixer releases it.
+	if _card_touch.has_stream_playback():
+		_last_touch_playback = weakref(_card_touch.get_stream_playback())
 
 
 func play_event_result(previous_gold: int, previous_hp: float, previous_relics: int) -> void:
@@ -318,3 +323,26 @@ func transition_ambience(stream: AudioStream, fade_seconds: float = 1.6) -> void
 func _stop_ambience_voices() -> void:
 	for player in _ambience_players:
 		player.stop()
+
+
+# A paused oak deal or the last menu card touch can outlive the quit
+# signal. Wait only for active mixer references, with a bounded deadline.
+func release_for_exit(extra: Array[AudioStreamPlayer] = []) -> void:
+	# Button release and focus callbacks may still run during shutdown.
+	_exit_requested = true
+	var voices: Array[AudioStreamPlayer] = [_card_touch, _feedback]
+	voices.append_array(extra)
+	voices.append_array(_ambience_players)
+	var pending: Array[WeakRef] = []
+	if _last_touch_playback != null:
+		pending.append(_last_touch_playback)
+	for voice in voices:
+		if not is_instance_valid(voice):
+			continue
+		if voice.has_stream_playback():
+			pending.append(weakref(voice.get_stream_playback()))
+		voice.stop()
+		voice.stream = null
+	var start := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - start < 180 and pending.any(func(ref: WeakRef) -> bool: return ref.get_ref() != null):
+		await get_tree().process_frame

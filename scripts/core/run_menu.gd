@@ -4,6 +4,7 @@ const PAUSE_VISUAL := preload("res://scripts/ui/pause_menu_visual.gd")
 const SYSTEM_DIALOG := preload("res://scripts/ui/system_dialog.gd")
 const ROUTER := preload("res://scripts/core/scene_router.gd")
 var menu: Control
+var _exiting := false
 var timer := 0.0
 var last_signature := ""
 var status: Label
@@ -57,6 +58,7 @@ func _process(delta: float) -> void:
 	if key!=last_signature and checkpoint(): last_signature=key
 
 func _unhandled_key_input(event: InputEvent) -> void:
+	if _exiting: return
 	if not(event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_ESCAPE): return
 	var transition := get_tree().root.get_node_or_null("SceneTransition")
 	if transition != null and transition.get("_busy"): return
@@ -116,8 +118,16 @@ func save_now() -> void:
 	status.text="Сохранено." if checkpoint() else SAVE.instance().error_message
 
 func save_exit() -> void:
-	if checkpoint(): get_tree().quit()
-	else: status.text=SAVE.instance().error_message
+	if _exiting: return
+	if not checkpoint():
+		status.text=SAVE.instance().error_message
+		return
+	_exiting = true
+	var audio := get_tree().current_scene.get_node_or_null("TableAudio")
+	if audio != null:
+		menu.process_mode = Node.PROCESS_MODE_DISABLED
+		await audio.release_for_exit()
+	get_tree().quit()
 
 func load_now() -> void:
 	var data: Dictionary=SAVE.instance().read_slot(RunState)
