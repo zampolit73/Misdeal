@@ -1,0 +1,760 @@
+{
+  "base": "4c5f4d670f36dbcaa0e18cd6c974c82215b23a7e",
+  "source": "f31edf9858df54a709f04ff51512d1c6ce1dd305",
+  "capture_runs": {
+    "1280x720": 49482752637,
+    "960x540": 49483634557
+  },
+  "engine": "Godot 4.7.2",
+  "fps": 60,
+  "seed": 713,
+  "scope": "Seven isolated battle pairs in Linux GL Compatibility. No full campaign or performance claim.",
+  "pixel_comparison": {
+    "method": "For each paired still, compare decoded pixels channel by channel. Use the recorded actor position p for its sample. Check x / scale - p.x in [-72,72) and y / scale - p.y in [-86,58) for changed pixels, with scale = viewport width / 1280. This includes motion and a margin around the sprite.",
+    "results": {
+      "cutthroat_solo-1280x720": {
+        "pairs": 41,
+        "changed_pairs": 41,
+        "changed_pixels": 151773,
+        "outside_pixels": 0,
+        "exceptions": []
+      },
+      "cutthroat_trio-1280x720": {
+        "pairs": 31,
+        "changed_pairs": 25,
+        "changed_pixels": 101911,
+        "outside_pixels": 0,
+        "exceptions": []
+      },
+      "medic_solo-1280x720": {
+        "pairs": 41,
+        "changed_pairs": 41,
+        "changed_pixels": 175482,
+        "outside_pixels": 0,
+        "exceptions": []
+      },
+      "trapper_solo-1280x720": {
+        "pairs": 37,
+        "changed_pairs": 32,
+        "changed_pixels": 127662,
+        "outside_pixels": 0,
+        "exceptions": []
+      },
+      "cutthroat_trio-960x540": {
+        "pairs": 31,
+        "changed_pairs": 25,
+        "changed_pixels": 57332,
+        "outside_pixels": 0,
+        "exceptions": []
+      },
+      "medic_solo-960x540": {
+        "pairs": 41,
+        "changed_pairs": 41,
+        "changed_pixels": 98677,
+        "outside_pixels": 0,
+        "exceptions": []
+      },
+      "trapper_solo-960x540": {
+        "pairs": 37,
+        "changed_pairs": 32,
+        "changed_pixels": 71753,
+        "outside_pixels": 0,
+        "exceptions": []
+      }
+    }
+  },
+  "captures": {
+    "cutthroat_solo-1280x720": {
+      "live": {
+        "controller": {
+          "gameplay_sha256": "ca2496bb63092fe7ff6ff75c46d9befc3c29b079151e48d08948df6fb1c84aeb",
+          "targets": [
+            "knight"
+          ]
+        },
+        "contact_index": 4,
+        "scale": [
+          1.25,
+          1.25
+        ],
+        "ranger_shots": [],
+        "art": "live",
+        "size": "1280x720",
+        "route": "cutthroat_solo",
+        "role": "road_cutthroat",
+        "revision": "a3a7ee0f823782c704c41dd5315aefeebc22e096",
+        "atlas_b64_sha256": "d237cd0a097e1c6bd92be33e01461a4494d3450ce3ccd5b396208dd59b082143",
+        "zip_sha256": "9c373ca092392d1f200a1b7a18ea6163389765bd3430f4bf0f9a862c82d11e4b",
+        "events_sha256": "928a8437e8077d2081e849a0433e3b37eafd473cfe0c03e6451ed7283f9f7409",
+        "mixer_sha256": "95cb40a654d3cb57af19bfdcd534940f76d15505adcc21688e31fc8346d71c36",
+        "rows": 3817,
+        "stills": 41,
+        "manifest_files": 48,
+        "attack_frames": [
+          308,
+          383,
+          538,
+          616
+        ],
+        "result": {
+          "engine_frame": 657,
+          "result_label": "ПОБЕДА",
+          "route": "cutthroat_solo",
+          "sample": 652,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 23,
+        "unseen": [
+          "attack0",
+          "attack3"
+        ],
+        "frames": 779,
+        "artifact_id": 16851384917,
+        "artifact_name": "trio-live-1280x720-cutthroat_solo"
+      },
+      "v2": {
+        "controller": {
+          "gameplay_sha256": "ca2496bb63092fe7ff6ff75c46d9befc3c29b079151e48d08948df6fb1c84aeb",
+          "targets": [
+            "knight"
+          ]
+        },
+        "contact_index": 4,
+        "scale": [
+          1.25,
+          1.25
+        ],
+        "ranger_shots": [],
+        "art": "v2",
+        "size": "1280x720",
+        "route": "cutthroat_solo",
+        "role": "road_cutthroat",
+        "revision": "a3a7ee0f823782c704c41dd5315aefeebc22e096",
+        "atlas_b64_sha256": "ff43cfeb310afa50a0525700ac5f308cbbf9332bc6eeeab96e3fa35ea70f0f33",
+        "zip_sha256": "cfff9c41b7920d029bdc358b7b3c05dd578af554c74b0c87bc2cd4adb090f8d5",
+        "events_sha256": "928a8437e8077d2081e849a0433e3b37eafd473cfe0c03e6451ed7283f9f7409",
+        "mixer_sha256": "95cb40a654d3cb57af19bfdcd534940f76d15505adcc21688e31fc8346d71c36",
+        "rows": 3817,
+        "stills": 41,
+        "manifest_files": 48,
+        "attack_frames": [
+          308,
+          383,
+          538,
+          616
+        ],
+        "result": {
+          "engine_frame": 657,
+          "result_label": "ПОБЕДА",
+          "route": "cutthroat_solo",
+          "sample": 652,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 23,
+        "unseen": [
+          "attack0",
+          "attack3"
+        ],
+        "frames": 779,
+        "artifact_id": 16852172014,
+        "artifact_name": "trio-v2-1280x720-cutthroat_solo"
+      }
+    },
+    "cutthroat_trio-1280x720": {
+      "live": {
+        "controller": {
+          "gameplay_sha256": "60cec5bf0cd4f2c7f617ea95fbd721a72c9ddbb7905d206cf3b38302f7361eef",
+          "targets": [
+            "mage"
+          ]
+        },
+        "contact_index": 4,
+        "scale": [
+          1.25,
+          1.25
+        ],
+        "ranger_shots": [
+          336,
+          365
+        ],
+        "art": "live",
+        "size": "1280x720",
+        "route": "cutthroat_trio",
+        "role": "road_cutthroat",
+        "revision": "a3a7ee0f823782c704c41dd5315aefeebc22e096",
+        "atlas_b64_sha256": "d237cd0a097e1c6bd92be33e01461a4494d3450ce3ccd5b396208dd59b082143",
+        "zip_sha256": "459bb0400ece2eee70f5daf4c47b1a34b17b59a2e4a1f02e83bcb62375e053cc",
+        "events_sha256": "cd607614cdaae14efe10e759163a019f26ae13bcadc6b9993b81c0665f210fd3",
+        "mixer_sha256": "dd16bd4b3d523dc858f7672293521f70562ff3aca3daeb9616d990e906194926",
+        "rows": 3309,
+        "stills": 31,
+        "manifest_files": 38,
+        "attack_frames": [
+          307
+        ],
+        "result": {
+          "engine_frame": 365,
+          "result_label": "ПОБЕДА",
+          "route": "cutthroat_trio",
+          "sample": 360,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 22,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "attack3"
+        ],
+        "frames": 487,
+        "artifact_id": 16851434868,
+        "artifact_name": "trio-live-1280x720-cutthroat_trio"
+      },
+      "v2": {
+        "controller": {
+          "gameplay_sha256": "60cec5bf0cd4f2c7f617ea95fbd721a72c9ddbb7905d206cf3b38302f7361eef",
+          "targets": [
+            "mage"
+          ]
+        },
+        "contact_index": 4,
+        "scale": [
+          1.25,
+          1.25
+        ],
+        "ranger_shots": [
+          336,
+          365
+        ],
+        "art": "v2",
+        "size": "1280x720",
+        "route": "cutthroat_trio",
+        "role": "road_cutthroat",
+        "revision": "a3a7ee0f823782c704c41dd5315aefeebc22e096",
+        "atlas_b64_sha256": "ff43cfeb310afa50a0525700ac5f308cbbf9332bc6eeeab96e3fa35ea70f0f33",
+        "zip_sha256": "dc6be88012c68eff1f0ae80e6d8ba59b57d0c2975befb68aaf52dfa4d1539ee5",
+        "events_sha256": "cd607614cdaae14efe10e759163a019f26ae13bcadc6b9993b81c0665f210fd3",
+        "mixer_sha256": "dd16bd4b3d523dc858f7672293521f70562ff3aca3daeb9616d990e906194926",
+        "rows": 3309,
+        "stills": 31,
+        "manifest_files": 38,
+        "attack_frames": [
+          307
+        ],
+        "result": {
+          "engine_frame": 365,
+          "result_label": "ПОБЕДА",
+          "route": "cutthroat_trio",
+          "sample": 360,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 22,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "attack3"
+        ],
+        "frames": 487,
+        "artifact_id": 16852615576,
+        "artifact_name": "trio-v2-1280x720-cutthroat_trio"
+      }
+    },
+    "medic_solo-1280x720": {
+      "live": {
+        "controller": {
+          "heal": [
+            428,
+            "royal_deserter_shield",
+            14.76
+          ]
+        },
+        "contact_index": 3,
+        "scale": [
+          1.25,
+          1.25
+        ],
+        "ranger_shots": [],
+        "art": "live",
+        "size": "1280x720",
+        "route": "medic_solo",
+        "role": "road_field_medic",
+        "revision": "a3a7ee0f823782c704c41dd5315aefeebc22e096",
+        "atlas_b64_sha256": "81b08194589c6b19affaf2a857ad23f3ad1fc86960c8fe80410941428980369c",
+        "zip_sha256": "1cfa17833d4f352f24201c638a912beb28d4d108de1f5bde9ebf5bd29746586e",
+        "events_sha256": "64a155b67f96db577867a740451d220974d74b19358dd8d4473d01dc4c4d7aad",
+        "mixer_sha256": "1866840149b628b60151ca4a725737860d761c9557733bf7b1411302942ce6f9",
+        "rows": 4578,
+        "stills": 41,
+        "manifest_files": 48,
+        "attack_frames": [
+          522
+        ],
+        "result": {
+          "engine_frame": 993,
+          "result_label": "ПОБЕДА",
+          "route": "medic_solo",
+          "sample": 988,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375,
+        "distinct_cels": 24,
+        "unseen": [
+          "attack0"
+        ],
+        "frames": 1115,
+        "artifact_id": 16852376595,
+        "artifact_name": "trio-live-1280x720-medic_solo"
+      },
+      "v2": {
+        "controller": {
+          "heal": [
+            428,
+            "royal_deserter_shield",
+            14.76
+          ]
+        },
+        "contact_index": 3,
+        "scale": [
+          1.25,
+          1.25
+        ],
+        "ranger_shots": [],
+        "art": "v2",
+        "size": "1280x720",
+        "route": "medic_solo",
+        "role": "road_field_medic",
+        "revision": "a3a7ee0f823782c704c41dd5315aefeebc22e096",
+        "atlas_b64_sha256": "78e62380fc4b923f06473a4ee70279eb9e2d32af3043985926590493d7140e16",
+        "zip_sha256": "979962983548117926dbd2c97e57bdd60a7e94869b66af1adacb83fbcd8907e7",
+        "events_sha256": "64a155b67f96db577867a740451d220974d74b19358dd8d4473d01dc4c4d7aad",
+        "mixer_sha256": "1866840149b628b60151ca4a725737860d761c9557733bf7b1411302942ce6f9",
+        "rows": 4578,
+        "stills": 41,
+        "manifest_files": 48,
+        "attack_frames": [
+          522
+        ],
+        "result": {
+          "engine_frame": 993,
+          "result_label": "ПОБЕДА",
+          "route": "medic_solo",
+          "sample": 988,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375,
+        "distinct_cels": 24,
+        "unseen": [
+          "attack0"
+        ],
+        "frames": 1115,
+        "artifact_id": 16853010297,
+        "artifact_name": "trio-v2-1280x720-medic_solo"
+      }
+    },
+    "trapper_solo-1280x720": {
+      "live": {
+        "controller": {
+          "gameplay_sha256": "5d33faa5e9aabebbf0b3f37d700278897939260baa28f6266700d79a74f1caa1",
+          "trap_hits": 1,
+          "snared_roles": [
+            "knight"
+          ]
+        },
+        "contact_index": 3,
+        "scale": [
+          1.25,
+          1.25
+        ],
+        "ranger_shots": [],
+        "art": "live",
+        "size": "1280x720",
+        "route": "trapper_solo",
+        "role": "road_trapper",
+        "revision": "a3a7ee0f823782c704c41dd5315aefeebc22e096",
+        "atlas_b64_sha256": "7c4d8d14259600aa45b50ffd01ba5d44a3e51fe9607034920044b6779d55c718",
+        "zip_sha256": "4b9ac61e222ec16e320657b3e10ed3785c326430e6d3e59d320fc751050d85cc",
+        "events_sha256": "f56792f2354bc88695cbbe031675410902a30109395d71628bf0ec896a796884",
+        "mixer_sha256": "0db6c28d9718bdb8b8e37d77b878aedf2dfa1b19895e3e0fbccb148ebe708a0d",
+        "rows": 2503,
+        "stills": 37,
+        "manifest_files": 44,
+        "attack_frames": [
+          280
+        ],
+        "result": {
+          "engine_frame": 495,
+          "result_label": "ПОБЕДА",
+          "route": "trapper_solo",
+          "sample": 490,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375,
+        "distinct_cels": 21,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "hit1",
+          "hit2"
+        ],
+        "frames": 617,
+        "artifact_id": 16851029271,
+        "artifact_name": "trio-live-1280x720-trapper_solo"
+      },
+      "v2": {
+        "controller": {
+          "gameplay_sha256": "5d33faa5e9aabebbf0b3f37d700278897939260baa28f6266700d79a74f1caa1",
+          "trap_hits": 1,
+          "snared_roles": [
+            "knight"
+          ]
+        },
+        "contact_index": 3,
+        "scale": [
+          1.25,
+          1.25
+        ],
+        "ranger_shots": [],
+        "art": "v2",
+        "size": "1280x720",
+        "route": "trapper_solo",
+        "role": "road_trapper",
+        "revision": "a3a7ee0f823782c704c41dd5315aefeebc22e096",
+        "atlas_b64_sha256": "4366ec87ef6e34a6ed7c305ccadad41da794c47b45a3fcea173fd050d6093172",
+        "zip_sha256": "88cea121bc9dae55ce7123f3d4fcb6392a160869ba049e7d2f7522d75e00234c",
+        "events_sha256": "f56792f2354bc88695cbbe031675410902a30109395d71628bf0ec896a796884",
+        "mixer_sha256": "0db6c28d9718bdb8b8e37d77b878aedf2dfa1b19895e3e0fbccb148ebe708a0d",
+        "rows": 2503,
+        "stills": 37,
+        "manifest_files": 44,
+        "attack_frames": [
+          280
+        ],
+        "result": {
+          "engine_frame": 495,
+          "result_label": "ПОБЕДА",
+          "route": "trapper_solo",
+          "sample": 490,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375,
+        "distinct_cels": 21,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "hit1",
+          "hit2"
+        ],
+        "frames": 617,
+        "artifact_id": 16852720748,
+        "artifact_name": "trio-v2-1280x720-trapper_solo"
+      }
+    },
+    "cutthroat_trio-960x540": {
+      "live": {
+        "controller": {
+          "gameplay_sha256": "60cec5bf0cd4f2c7f617ea95fbd721a72c9ddbb7905d206cf3b38302f7361eef",
+          "targets": [
+            "mage"
+          ]
+        },
+        "contact_index": 4,
+        "scale": [
+          1.25,
+          1.25
+        ],
+        "ranger_shots": [
+          336,
+          365
+        ],
+        "art": "live",
+        "size": "960x540",
+        "route": "cutthroat_trio",
+        "role": "road_cutthroat",
+        "revision": "eb1a7f1003fbb72827ba28489b8ad544904dfb5b",
+        "atlas_b64_sha256": "d237cd0a097e1c6bd92be33e01461a4494d3450ce3ccd5b396208dd59b082143",
+        "zip_sha256": "a77f9e607586bf71663ec01beea936207bed76694a16f72709501e53a2f17c03",
+        "events_sha256": "6abe994281ba2f77a60d295dd11e6e4a0467cc12a00ac055f506c66060312e8c",
+        "mixer_sha256": "dd16bd4b3d523dc858f7672293521f70562ff3aca3daeb9616d990e906194926",
+        "rows": 3309,
+        "stills": 31,
+        "manifest_files": 39,
+        "attack_frames": [
+          307
+        ],
+        "result": {
+          "engine_frame": 365,
+          "result_label": "ПОБЕДА",
+          "route": "cutthroat_trio",
+          "sample": 360,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 22,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "attack3"
+        ],
+        "frames": 487,
+        "artifact_id": 16853360999,
+        "artifact_name": "trio-live-960x540-cutthroat_trio"
+      },
+      "v2": {
+        "controller": {
+          "gameplay_sha256": "60cec5bf0cd4f2c7f617ea95fbd721a72c9ddbb7905d206cf3b38302f7361eef",
+          "targets": [
+            "mage"
+          ]
+        },
+        "contact_index": 4,
+        "scale": [
+          1.25,
+          1.25
+        ],
+        "ranger_shots": [
+          336,
+          365
+        ],
+        "art": "v2",
+        "size": "960x540",
+        "route": "cutthroat_trio",
+        "role": "road_cutthroat",
+        "revision": "eb1a7f1003fbb72827ba28489b8ad544904dfb5b",
+        "atlas_b64_sha256": "ff43cfeb310afa50a0525700ac5f308cbbf9332bc6eeeab96e3fa35ea70f0f33",
+        "zip_sha256": "e89f20c600ccd0a3b6465533292c1988b2db7623de19cb62e39e8e79ef809655",
+        "events_sha256": "6abe994281ba2f77a60d295dd11e6e4a0467cc12a00ac055f506c66060312e8c",
+        "mixer_sha256": "dd16bd4b3d523dc858f7672293521f70562ff3aca3daeb9616d990e906194926",
+        "rows": 3309,
+        "stills": 31,
+        "manifest_files": 39,
+        "attack_frames": [
+          307
+        ],
+        "result": {
+          "engine_frame": 365,
+          "result_label": "ПОБЕДА",
+          "route": "cutthroat_trio",
+          "sample": 360,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 22,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "attack3"
+        ],
+        "frames": 487,
+        "artifact_id": 16852406673,
+        "artifact_name": "trio-v2-960x540-cutthroat_trio"
+      }
+    },
+    "medic_solo-960x540": {
+      "live": {
+        "controller": {
+          "heal": [
+            428,
+            "royal_deserter_shield",
+            14.76
+          ]
+        },
+        "contact_index": 3,
+        "scale": [
+          1.25,
+          1.25
+        ],
+        "ranger_shots": [],
+        "art": "live",
+        "size": "960x540",
+        "route": "medic_solo",
+        "role": "road_field_medic",
+        "revision": "eb1a7f1003fbb72827ba28489b8ad544904dfb5b",
+        "atlas_b64_sha256": "81b08194589c6b19affaf2a857ad23f3ad1fc86960c8fe80410941428980369c",
+        "zip_sha256": "bf7d8c137fd1756f2b0f33cc9d338246a248c15320302c1a9640fbfaefd4a06f",
+        "events_sha256": "b54e327f5a0e6aaa05ba950ea88dd74e8de920b5804328dcf83ae068e636efaa",
+        "mixer_sha256": "1866840149b628b60151ca4a725737860d761c9557733bf7b1411302942ce6f9",
+        "rows": 4578,
+        "stills": 41,
+        "manifest_files": 49,
+        "attack_frames": [
+          522
+        ],
+        "result": {
+          "engine_frame": 993,
+          "result_label": "ПОБЕДА",
+          "route": "medic_solo",
+          "sample": 988,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375,
+        "distinct_cels": 24,
+        "unseen": [
+          "attack0"
+        ],
+        "frames": 1115,
+        "artifact_id": 16852623179,
+        "artifact_name": "trio-live-960x540-medic_solo"
+      },
+      "v2": {
+        "controller": {
+          "heal": [
+            428,
+            "royal_deserter_shield",
+            14.76
+          ]
+        },
+        "contact_index": 3,
+        "scale": [
+          1.25,
+          1.25
+        ],
+        "ranger_shots": [],
+        "art": "v2",
+        "size": "960x540",
+        "route": "medic_solo",
+        "role": "road_field_medic",
+        "revision": "eb1a7f1003fbb72827ba28489b8ad544904dfb5b",
+        "atlas_b64_sha256": "78e62380fc4b923f06473a4ee70279eb9e2d32af3043985926590493d7140e16",
+        "zip_sha256": "591e9375cd471c4f7e8f8a7c72c841a2b911664039f33fab6305125cc42ffb51",
+        "events_sha256": "b54e327f5a0e6aaa05ba950ea88dd74e8de920b5804328dcf83ae068e636efaa",
+        "mixer_sha256": "1866840149b628b60151ca4a725737860d761c9557733bf7b1411302942ce6f9",
+        "rows": 4578,
+        "stills": 41,
+        "manifest_files": 49,
+        "attack_frames": [
+          522
+        ],
+        "result": {
+          "engine_frame": 993,
+          "result_label": "ПОБЕДА",
+          "route": "medic_solo",
+          "sample": 988,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375,
+        "distinct_cels": 24,
+        "unseen": [
+          "attack0"
+        ],
+        "frames": 1115,
+        "artifact_id": 16853845197,
+        "artifact_name": "trio-v2-960x540-medic_solo"
+      }
+    },
+    "trapper_solo-960x540": {
+      "live": {
+        "controller": {
+          "gameplay_sha256": "5d33faa5e9aabebbf0b3f37d700278897939260baa28f6266700d79a74f1caa1",
+          "trap_hits": 1,
+          "snared_roles": [
+            "knight"
+          ]
+        },
+        "contact_index": 3,
+        "scale": [
+          1.25,
+          1.25
+        ],
+        "ranger_shots": [],
+        "art": "live",
+        "size": "960x540",
+        "route": "trapper_solo",
+        "role": "road_trapper",
+        "revision": "eb1a7f1003fbb72827ba28489b8ad544904dfb5b",
+        "atlas_b64_sha256": "7c4d8d14259600aa45b50ffd01ba5d44a3e51fe9607034920044b6779d55c718",
+        "zip_sha256": "94845a11e6cd6d2dce1b8564197082163ec0a06705b73b9a798d81898fc8fd62",
+        "events_sha256": "d631c966a85e67aa50f23d02cd222859804d5e21535216ca5141547a1b1fbd17",
+        "mixer_sha256": "dfe5a8ccbca3d35158759a88b01edc810ddd29c2219608aa1e0fc3250c1b30a0",
+        "rows": 2503,
+        "stills": 37,
+        "manifest_files": 45,
+        "attack_frames": [
+          280
+        ],
+        "result": {
+          "engine_frame": 495,
+          "result_label": "ПОБЕДА",
+          "route": "trapper_solo",
+          "sample": 490,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375,
+        "distinct_cels": 21,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "hit1",
+          "hit2"
+        ],
+        "frames": 617,
+        "artifact_id": 16853515868,
+        "artifact_name": "trio-live-960x540-trapper_solo"
+      },
+      "v2": {
+        "controller": {
+          "gameplay_sha256": "5d33faa5e9aabebbf0b3f37d700278897939260baa28f6266700d79a74f1caa1",
+          "trap_hits": 1,
+          "snared_roles": [
+            "knight"
+          ]
+        },
+        "contact_index": 3,
+        "scale": [
+          1.25,
+          1.25
+        ],
+        "ranger_shots": [],
+        "art": "v2",
+        "size": "960x540",
+        "route": "trapper_solo",
+        "role": "road_trapper",
+        "revision": "eb1a7f1003fbb72827ba28489b8ad544904dfb5b",
+        "atlas_b64_sha256": "4366ec87ef6e34a6ed7c305ccadad41da794c47b45a3fcea173fd050d6093172",
+        "zip_sha256": "4be5f89a60e5235610aa0a7c99cf2f287b1c5dbf3c7fe488c0eda13b55b94227",
+        "events_sha256": "d631c966a85e67aa50f23d02cd222859804d5e21535216ca5141547a1b1fbd17",
+        "mixer_sha256": "dfe5a8ccbca3d35158759a88b01edc810ddd29c2219608aa1e0fc3250c1b30a0",
+        "rows": 2503,
+        "stills": 37,
+        "manifest_files": 45,
+        "attack_frames": [
+          280
+        ],
+        "result": {
+          "engine_frame": 495,
+          "result_label": "ПОБЕДА",
+          "route": "trapper_solo",
+          "sample": 490,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375,
+        "distinct_cels": 21,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "hit1",
+          "hit2"
+        ],
+        "frames": 617,
+        "artifact_id": 16853361229,
+        "artifact_name": "trio-v2-960x540-trapper_solo"
+      }
+    }
+  }
+}

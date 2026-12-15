@@ -1,5 +1,9 @@
 # Enemy Art & Motion — next focused pass
 
+## 2026-12-15 · Final three Southern Road candidates await owner choice
+
+[Medic, trapper and cutthroat](ROAD_TRIO_20_REVIEW.md) · [Seven paired captures](sprite_review/road_trio20_comparison.json) · [Playable comparison](https://github.com/zampolit73/Misdeal/tree/63cbf5ec5ddaec4380a74f6e87241afcd295b2f7). Eight Southern Road roles are already approved. Keep the contact cels at 3, 3 and 4. The medic heals independently of the strike. In False Pass the cutthroat targets the Mage in the full party and the Knight when alone.
+
 ## 2026-12-15 · Banner and spearman approved and adopted
 
 [Playable comparison, scene notes and sources](BANNER_SPEAR_20_REVIEW.md) · [Five paired logs and audio digests](sprite_review/banner_spear20_comparison.json). Banner and spearman adopted from cf4cf858 after the ranged pair. The banner remains visible at contact. During crowded encounters the cloth can overlap another torso. The spearman entered the contact pose straight from recoil in both versions of Broken Signpost. Preserve existing combat timing.
