@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        art: [live]
+        art: [v3]
         size: [1280x720, 960x540]
         route: [bone_warden, crypt_guard, last_bell_jack, bone_shepherd]
     env:
@@ -29,6 +29,9 @@ jobs:
           dest="$RUNNER_TEMP/natural-av"
           mkdir -p "$dest/frames"
           path=assets/pixel/units/enemy_visual_polish
+          if [[ "$ART" == v3 ]]; then
+            for man in skeleton crypt_guard bone_thrall ossuary_lamb; do cp "docs/qa/melee_d420/$man.webp.b64" "$path/$man.webp.b64"; done
+          fi
           case "$ROUTE" in
             bone_warden) man=skeleton ;;
             crypt_guard) man=crypt_guard ;;
