@@ -2,7 +2,7 @@
 
 ## 2026-12-15 · Act I V3 complete
 
-[Both phases](WARDEN_D420_30_REVIEW.md) · [Evidence and roster hashes](sprite_review/warden_d420_30_comparison.json) · [approved source](https://github.com/zampolit73/Misdeal/tree/b4a64a85a979a1b396c768221093634566ba2b0c). Compare the full windup at 951 and shorter arc against the Ranger at 1061. Real fights matched in both sizes. All 24 Act I roles are approved and in main. [Warden 3.1](WARDEN_RHYTHM_31.md) closed the two anticipation gaps without changing the sheets. For the next independent readability review, check the Bone Marionette hit interruption in Court and Puppets before changing any more roles.
+[Both phases](WARDEN_D420_30_REVIEW.md) · [Evidence and roster hashes](sprite_review/warden_d420_30_comparison.json) · [approved source](https://github.com/zampolit73/Misdeal/tree/b4a64a85a979a1b396c768221093634566ba2b0c). Compare the full windup at 951 and shorter arc against the Ranger at 1061. Real fights matched in both sizes. All 24 Act I roles are approved and in main. [Warden 3.1](WARDEN_RHYTHM_31.md) closed the two anticipation gaps without changing the sheets. [Marionette 3.2](MARIONETTE_RHYTHM_32.md) restored both Theatre lunges under incoming hits. Next compare the [Funeral Priest](RITUAL_D420_30_REVIEW.md) at 438–443 in the Procession. Check how long the raised censer remains readable through the hit before changing the role.
 
 ## 2026-12-15 · Crossing and Laboratory V3 adopted
 

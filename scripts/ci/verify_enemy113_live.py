@@ -120,12 +120,39 @@ def _verify_warden_leads(rows):
     return expected
 
 
+def _verify_marionette_attacks(rows):
+    # Seed 713 at 60 Hz. Two different actors strike the Mage. Bind the
+    # preparation and contact to the actual attacker, never its sibling.
+    attacks = [r for r in rows if r["type"] == "attack" and r["actor"]["role"] == "bone_marionette"]
+    assert [r["engine_frame"] for r in attacks] == [279, 406], attacks
+    assert len({r["actor"]["id"] for r in attacks}) == 2, attacks
+    expected = {}
+    for attack, holds in zip(attacks, ((5, 3, 7, 4), (3, 3, 4, 7))):
+        assert attack["victim"]["role"] == "mage", attack
+        frame = attack["engine_frame"] - sum(holds[:3])
+        for cel, duration in zip((1, 2, 4, 5), holds):
+            for _ in range(duration):
+                expected[attack["actor"]["id"], frame] = cel
+                frame += 1
+    seen = set()
+    for pose in rows:
+        if pose["type"] != "pose" or pose["role"] != "bone_marionette" or pose["displayed_anim"] != "attack":
+            continue
+        key = pose["id"], pose["engine_frame"]
+        assert pose["alive"] and pose["visible"] and pose["polished"] and pose["combat_started"], pose
+        assert key not in seen and expected.get(key) == pose["displayed_cel"], ("unexpected puppet pose", pose)
+        seen.add(key)
+    assert seen == expected.keys(), ("missing puppet pose", expected.keys() - seen)
+
+
 def verify_enemy113_live(rows, route, native):
     if route not in EXPECTED:
         return {}
     expected = EXPECTED[route]
     assert int(native["frames"]) == expected["frames"], (route, native)
     assert fingerprint(rows) == expected["gameplay_sha256"], (route, "retained gameplay drift")
+    if route == "threadbare_theatre":
+        _verify_marionette_attacks(rows)
     leads = _verify_warden_leads(rows) if route == "bone_warden" else {}
     counts, latch = Counter(), {}
     for p in rows:

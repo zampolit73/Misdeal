@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Bone Marionette 3.2 · 2026-12-15** — In the [Threadbare Theatre](docs/qa/MARIONETTE_RHYTHM_32.md), the puppet now ducks and reaches before its lunge even when hit on approach. Full extension still coincides with damage. Arms retract when the next hit leaves time.
+
 **Travel 2.13 / 2026-12-15** F5 now fails on game shutdown leaks. Inspect f5_shutdown_failures separately from raw loader controls. Windows hardware audio remains unverified. [Regression check](docs/qa/travel_road_v5/bridge_lifetime.md#travel-213--production-shutdown-regression-check)
 
 **Travel 2.12 / 2026-12-15** Fixed shutdown warnings after the bridge and battle transitions. Save & Exit now lets paused Table audio finish releasing after the checkpoint succeeds. [Exit checks](docs/qa/travel_road_v5/bridge_lifetime.md)

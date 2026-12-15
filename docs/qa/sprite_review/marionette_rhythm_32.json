@@ -1,0 +1,248 @@
+{
+  "godot": "4.7.2-stable",
+  "base": "bca7839baee9ca78ff1e9b8148099236de15a86b",
+  "approved_sheet_sha256": "f58a6760a5b79ea6938bdcb249290d83953b8aca11e79adddb3fe9a64a8da98d",
+  "code_sha256": "56a67aac4ecc304c17a1aa2c074edcb109f5c7578abd9865bbc7492678833b61",
+  "paired_headless": {
+    "columns": [
+      "seed-party-fps",
+      "compared_records",
+      "contacts",
+      "continuous_frames_before",
+      "continuous_frames_after",
+      "interrupted_by_death",
+      "won"
+    ],
+    "rows": [
+      ["713-knight,ranger,mage-60", 5087, [279, 406], [0, 0], [15, 10], [], true],
+      ["713-knight,ranger,mage-30", 3288, [173, 238], [0, 1], [8, 5], [], true],
+      ["713-knight,ranger,mage-120", 8720, [496, 744], [0, 0], [33, 20], [], true],
+      ["713-knight-60", 5814, [292, 372, 433, 520], [0, 0, 4, 4], [15, 12, 15, 12], [445], true],
+      ["713-ranger-60", 4065, [367, 484], [7, 1], [12, 12], [], true],
+      ["713-mage-60", 3749, [447], [13], [12], [], true],
+      ["713-knight,ranger-60", 4959, [306, 419, 508], [0, 0, 0], [8, 6, 15], [], true],
+      ["713-knight,mage-60", 4620, [297, 404], [7, 3], [8, 4], [], true],
+      ["713-ranger,mage-60", 4286, [409], [0], [4], [302], true],
+      ["713-mage,knight,ranger-60", 5074, [280, 417], [0, 0], [13, 13], [], true],
+      ["710-knight,ranger,mage-60", 5087, [283, 400], [0, 0], [17, 12], [], true],
+      ["711-knight,ranger,mage-60", 5045, [288, 401], [0, 1], [9, 6], [], true],
+      ["714-knight,ranger,mage-60", 4912, [299, 317], [0, 0], [12, 12], [398], true],
+      ["718-knight,ranger,mage-60", 5052, [285, 402], [0, 2], [6, 9], [], true],
+      ["731-knight,ranger,mage-60", 5052, [286, 403], [0, 1], [10, 8], [], true],
+      ["777-knight,ranger,mage-60", 4891, [307, 319], [2, 2], [12, 15], [], true]
+    ],
+    "contacts": 33,
+    "compared_per_version": 79701,
+    "original_with_lead": 13,
+    "updated_with_lead": 33,
+    "all_three_stages": 26,
+    "two_final_stages": 7,
+    "cancelled_before_death": 3,
+    "retract_samples": 116
+  },
+  "paired_theatre_matrix": {
+    "cases": 54,
+    "wins": 54,
+    "seed": 713,
+    "hz": 30,
+    "compare_sha256": "3216a48318ce4bae5060252929c8d958141720a04e1e2a15fa8d44fa8a8b6b10",
+    "links": 111,
+    "breaks": 80,
+    "master_breaks": 54,
+    "hero_deaths": 4
+  },
+  "headless_checks": {
+    "readability": 270,
+    "diversity": 148,
+    "scale": 71,
+    "input": 1457,
+    "audited_poses": 600,
+    "roles": 24
+  },
+  "native": {
+    "route": "threadbare_theatre",
+    "variant": "enemy97_live",
+    "seed": 713,
+    "clock": 60,
+    "job": 49562501110,
+    "branch_commit": "bd9c47d0e407ef646d10f047006b8c4be5f5cca3",
+    "paired": [
+      {
+        "size": "1280x720",
+        "before": {
+          "code_sha256": "6006450ec354b9dda8b84459143d86f6f0f32385b959e52669787b7986027c58",
+          "recording_sha256": "104c2fcd8676c41643db22f5fd762a22e3d9d0c0a8b8c4d9ebb61ce10480c306",
+          "log_sha256": "f5ec5817c8ecc7c2b107eeeac68ac2f34b2aa02b92b54118ec9147f626fb840e",
+          "manifest": "d46f7b8bba2458dc75da0fc7036b3553a9695e6e175efc6870855888b51f4897",
+          "files": 104
+        },
+        "after": {
+          "code_sha256": "09ea54af0049d6528296b476b9c9526c826b8400fd597dc6acf7d8b0428b043f",
+          "recording_sha256": "7c539e3927e3ac6e34cb0f0296f212b89b356c456e19fb5e7ba58dc2f27988cd",
+          "log_sha256": "2b93d5126978850ccd663bd8e5af338c2db7b3e92be56b7cca072c77a42fb4ba",
+          "manifest": "d100979f9039c3ef7415008a3bf7cfa2ff7c48701009d8de3c5c3d3ca6aa0d79",
+          "files": 104
+        },
+        "pcm_sha256": "4cae52c880fccdbba9faa348b1a6e22199d83b33edb3204501fa8566b9c9a93e",
+        "normalized_sha256": "049015f11c15ccafb08ec5bfa507a2e89519042bdb5e1881ee3302b54df397cb",
+        "stills": {
+          "total": 98,
+          "same": 73,
+          "different": 25,
+          "changed_pixels": 113518,
+          "outside": 0
+        }
+      },
+      {
+        "size": "960x540",
+        "before": {
+          "code_sha256": "6006450ec354b9dda8b84459143d86f6f0f32385b959e52669787b7986027c58",
+          "recording_sha256": "3946a3433e75d82bfd4908cb3182f968b2413ede6988314f4f9260146e8ff5f0",
+          "log_sha256": "c4e4db5b2b384402bf136fdc9d8ce8f9b34d4c196483f3e7ad95a59386d8a72b",
+          "manifest": "a528d2ec712894b039f4e9b297832407f815c56330b9c43c62867a11fcb1fa57",
+          "files": 105
+        },
+        "after": {
+          "code_sha256": "56a67aac4ecc304c17a1aa2c074edcb109f5c7578abd9865bbc7492678833b61",
+          "recording_sha256": "9e9c5fed50e05120e05649bec09f6e88cf77686891bd73a845525c88e54f9466",
+          "log_sha256": "1a36def0c21b07d0c8c9f269d64e690d42421e5388c9f65d2d01bef0a082d32a",
+          "manifest": "20a0252b5737757b77d00d8bbb77bf8371ca2dfb284df5543d0a08bbfd291597",
+          "files": 105,
+          "job": 49568887669,
+          "base": "01f414c7547dd8c03cce8bf46ba4c5982e3cce03",
+          "revision": "a35a6008ec70a766a2f3e5a9564c890d1fde82c3"
+        },
+        "pcm_sha256": "4cae52c880fccdbba9faa348b1a6e22199d83b33edb3204501fa8566b9c9a93e",
+        "normalized_sha256": "049015f11c15ccafb08ec5bfa507a2e89519042bdb5e1881ee3302b54df397cb",
+        "stills": {
+          "total": 98,
+          "same": 73,
+          "different": 25,
+          "changed_pixels": 63994,
+          "outside": 0
+        }
+      }
+    ],
+    "encounter": {
+      "records": 5144,
+      "won": true,
+      "attacks": 22,
+      "links": {
+        "connected": 2,
+        "broken": 2,
+        "master_death_breaks": 0
+      },
+      "contacts": [
+        279,
+        406
+      ],
+      "before": [
+        0,
+        0
+      ],
+      "after": [
+        15,
+        10
+      ],
+      "sequence": [
+        "a1×5 a2×3 a4×7 a5×1",
+        "a1×3 a2×3 a4×4 a5×1"
+      ],
+      "cancel": [],
+      "settle": 0,
+      "changed": 25
+    },
+    "motion": [
+      {
+        "frame": 279,
+        "target": "mage",
+        "first": 259,
+        "last": 290,
+        "before": "w0 w0 w0 w0 w0 w0 w0 w0 w0 w0 w0 w0 w0 w0 w1 w1 a2 h0 h0 h0 a5 a5 a5 a5 h0 h0 h0 h0 h1 h1 h1 h1",
+        "after": "w0 w0 w0 w0 w0 a1 a1 a1 a1 a1 a2 a2 a2 a4 a4 a4 a4 a4 a4 a4 a5 a5 a5 a5 h0 h0 h0 h0 h1 h1 h1 h1"
+      },
+      {
+        "frame": 406,
+        "target": "mage",
+        "first": 386,
+        "last": 417,
+        "before": "h1 h2 h2 w0 w0 w0 w0 h0 h0 h0 h0 h1 h1 h1 h1 h1 h2 h2 h2 h2 a5 a5 a5 a5 a5 a5 a5 h0 h0 h0 h0 h1",
+        "after": "h1 h2 h2 w0 w0 w0 w0 h0 h0 h0 a1 a1 a1 a2 a2 a2 a4 a4 a4 a4 a5 a5 a5 a5 a5 a5 a5 h0 h0 h0 h0 h1"
+      }
+    ]
+  },
+  "integrated_replay": {
+    "code_sha256": "56a67aac4ecc304c17a1aa2c074edcb109f5c7578abd9865bbc7492678833b61",
+    "recording_sha256": "7c539e3927e3ac6e34cb0f0296f212b89b356c456e19fb5e7ba58dc2f27988cd",
+    "log_sha256": "2b93d5126978850ccd663bd8e5af338c2db7b3e92be56b7cca072c77a42fb4ba",
+    "manifest": "d200ba540f9354a9e50dc543a57d15bf66091b452615a5e67e1be9628e3d7691",
+    "files": 104,
+    "job": 49563565394,
+    "revision": "2e494a22935db52022b2dffce0ad4a85a65edb58",
+    "records": 5144,
+    "pcm_sha256": "4cae52c880fccdbba9faa348b1a6e22199d83b33edb3204501fa8566b9c9a93e",
+    "normalized_sha256": "049015f11c15ccafb08ec5bfa507a2e89519042bdb5e1881ee3302b54df397cb",
+    "vs_first_pass": {
+      "total": 98,
+      "same": 98,
+      "different": 0,
+      "changed_pixels": 0,
+      "outside": 0
+    }
+  },
+  "archive_checksums": [
+    {
+      "id": 16892567286,
+      "name": "marionette-before-960x540-threadbare_theatre",
+      "digest": "sha256:4f76b06b37a78bde88fe0122d631aaa4bb65d26243a5b1b9c6e88217288278f8"
+    },
+    {
+      "id": 16892238622,
+      "name": "marionette-before-1280x720-threadbare_theatre",
+      "digest": "sha256:7f75d09da3d5c79234ee7fd3014efb63cdce0243b46216dc18fc1c979a34113c"
+    },
+    {
+      "id": 16890349923,
+      "name": "marionette-after-1280x720-threadbare_theatre",
+      "digest": "sha256:a42ce1a1164e49500d518c9a68928a9309e76f26da136b04a9d6d973094cd532"
+    },
+    {
+      "id": 16892133077,
+      "name": "live-after-1280x720-threadbare_theatre",
+      "digest": "sha256:b0c8777867c074bb3af88c17a654f2bd2bc2c197042b3a28bac697c1704aeee6"
+    },
+    {
+      "id": 16895317553,
+      "name": "live-after-960x540-threadbare_theatre",
+      "digest": "sha256:30f7bd300de2a88b73ad46b4430ea2e2231d6f16ea321b2725c8fd777628c3a6"
+    }
+  ],
+  "smoke_recheck_base": "89fe8c6c5f7f51d46f4aa6490171ab7b3607c541",
+  "review": {
+    "source": "8810468c977d23329e630dbabcd8038e9be8a796",
+    "engine_frames": [
+      279,
+      406
+    ],
+    "sample_offset": -5,
+    "crop_xywh": [
+      402,
+      370,
+      352,
+      192
+    ],
+    "lossless_crops_checked": 128,
+    "delivery_sha256": {
+      "Misdeal_Marionette_32.html": "f0bfaf13aebd16513c86e42f94c1ee425f12335a863479351ecfd34d04dd6a85",
+      "Misdeal_Marionette_32.mp4": "2452a13f0286e35ee59edb00a4e43cdf72217cf34b05ca0aee5ff389191b02a3"
+    },
+    "browser": "Chrome",
+    "widths": [
+      360,
+      390,
+      1200
+    ],
+    "paired_positions_per_width": 128,
+    "job": 49566308985
+  }
+}

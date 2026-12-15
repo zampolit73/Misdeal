@@ -1,10 +1,12 @@
 # Misdeal — next session
 
+**Bone Marionette 3.2 · 2026-12-15** — [Reproduction and limits](qa/MARIONETTE_RHYTHM_32.md) · [Paired traces](qa/sprite_review/marionette_rhythm_32.json). Keep the V3 sheets. Review both lunges at normal speed in the Theatre, especially the second puppet under the Knight’s hit. The heroes still overlap its hands. Next reproduce the [Funeral Priest interruption](qa/RITUAL_D420_30_REVIEW.md) at frames 441–442 and check the censer at 443 before deciding on a separate change.
+
 **Travel 2.13 / 2026-12-15** F5 now fails on game shutdown leaks. Inspect f5_shutdown_failures separately from raw loader controls. Windows hardware audio remains unverified. [Regression check](qa/travel_road_v5/bridge_lifetime.md#travel-213--production-shutdown-regression-check)
 
 **Travel 2.12 / 2026-12-15** Use the joined loader as the baseline. On Windows, check Save & Exit during the deal, Continue, then exit after crossing the bridge into combat. Keep the earlier 2.11 and F5 logs as controls. [Exit checks](qa/travel_road_v5/bridge_lifetime.md)
 
-**Bone Warden 3.1 · 2026-12-15** — [Implementation and checks](qa/WARDEN_RHYTHM_31.md) · [paired measurements](qa/sprite_review/warden_rhythm_31.json). For a player review, watch the first staff lift, the response to the Knight and the last step toward the Ranger. The Last Deal still opens on lethal contact. Changing that transition is outside this pass. Next unresolved enemy motion evidence is the [Bone Marionette interruption](qa/COURT_D420_30_REVIEW.md). Reproduce it separately before considering a change.
+**Bone Warden 3.1 · 2026-12-15** — [Implementation and checks](qa/WARDEN_RHYTHM_31.md) · [paired measurements](qa/sprite_review/warden_rhythm_31.json). For a player review, watch the first staff lift, the response to the Knight and the last step toward the Ranger. The Last Deal still opens on lethal contact. Changing that transition is outside this pass. The [Bone Marionette interruption](qa/MARIONETTE_RHYTHM_32.md) has since been resolved.
 
 **Combat 2.5 / 2026-12-15** [Knight 2.5](qa/BONE_RITUAL_KNIGHT_25.md) is restricted to Bone Ritual. Compare the first approach and second recovery with combat24, using solo Knight and assault. Earlier controls remain available. No wider rollout selected.
 

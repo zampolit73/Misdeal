@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Bone Marionette 3.2 · 2026-12-15** — [Theatre lunges](qa/MARIONETTE_RHYTHM_32.md) now show the last step, crouch and reach even under incoming hits. At seed 713 the two puppets signal their attacks for 15 and 10 frames before hitting the Mage on the original frames 279 and 406. All 33 contacts in 16 paired headless fights have a continuous lead, up from 13. The V3 atlas and thread rules are unchanged.
+
 **Travel 2.13 / 2026-12-15** F5 now fails on game shutdown leaks. Inspect f5_shutdown_failures separately from raw loader controls. Windows hardware audio remains unverified. [Regression check](qa/travel_road_v5/bridge_lifetime.md#travel-213--production-shutdown-regression-check)
 
 **Travel 2.12 / 2026-12-15** Bridge exit diagnostics addressed in SceneTransition and audio shutdown. Campaign routes, visuals and save format are unchanged. [Exit checks](qa/travel_road_v5/bridge_lifetime.md)
