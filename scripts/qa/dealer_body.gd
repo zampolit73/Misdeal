@@ -115,7 +115,7 @@ void fragment() {
 	float freckled=smoothstep(0.14,0.28,y)*(1.0-smoothstep(0.43,0.64,y));
 	float speck=skin_grain(grain_uv*vec2(128.0,142.0));
 	float stain=freckled*smoothstep(0.66,0.91,speck+0.21*(patina-0.5));
-	pigment*=1.0-0.26*stain*detail;
+	pigment*=1.0-0.18*stain*detail;
 	along+=0.004*sin(173.0*UV.x+21.0*y)+0.002*sin(332.0*UV.x-17.0*y);
 	float fold = min(abs(along-0.476),abs(along-0.752));
 	float aa = clamp(fwidth(along),0.012,0.125);
@@ -298,10 +298,13 @@ void fragment(){
 # offsets on both layers, including at the join above the lip.
 const FACE_MOTION := """
 uniform vec4 muscle;
+uniform float eye_shell;
 void vertex(){
 	float x=UV2.x-0.5;
 	float y=3.0*(1.0-UV2.y);
 	float ax=abs(x);
+	// Recess the temporal edge behind the lid, even at full lateral gaze.
+	VERTEX.z-=eye_shell*(0.002+0.026*smoothstep(0.170,0.209,ax));
 	float side=mix(muscle.x,muscle.y,smoothstep(-0.036,0.036,x));
 	float cheek=exp(-pow(abs((ax-0.162)*10.5),2.0)-pow(abs((y-1.94)*13.0),2.0));
 	float corner=exp(-pow(abs((ax-0.093)*13.3),2.0)-pow(abs((y-1.746)*13.7),2.0));
@@ -534,6 +537,7 @@ void fragment(){
 		mat.shader = shader
 		mat.set_shader_parameter("sculpt",source.albedo_texture if source.albedo_texture != null else atlas)
 		face_layers.append(mat)
+		mat.set_shader_parameter("eye_shell",1.0 if source.resource_name == "Sclera" else 0.0)
 		mat.set_shader_parameter("flesh",1.0 if source.resource_name == "Weathered" else 0.0)
 		mat.set_shader_parameter("painted",1.0 if source.albedo_texture != null else 0.0)
 		mat.set_shader_parameter("locks",1.0 if source.resource_name in ["IronGrey","Charcoal","Silver"] else 0.0)
@@ -570,12 +574,12 @@ func pose(time: float, selected: int, beat: float) -> void:
 	for i: int in range(2):
 		var side := -1.0 if i == 0 else 1.0
 		var raised := maxf(0.0,side*head_follow)
-		var squint := 0.004*glance_down + 0.004*maxf(0.0,-side*head_follow) + 0.005*beat
+		var squint := 0.0025*glance_down + 0.0025*maxf(0.0,-side*head_follow) + 0.004*beat
 		# Lid and lash move together. The sclera closes toward the lower rim.
 		_offset(lids[i],Vector3(0,-0.044*blink-squint*(1.0-blink),0.007*blink))
 		_offset(eyes[i],Vector3(0,-0.017*blink,0))
 		rig.set_bone_pose_scale(eyes[i],Vector3(1.0,1.0-0.985*blink,1.0))
-		_offset(irises[i],Vector3(0.012*glance*(1.0-0.35*return_gaze),-0.004*glance_down+0.0014*breath,-0.004*side*glance))
+		_offset(irises[i],Vector3(0.012*glance*(1.0-0.35*return_gaze),0.0008*glance_down+0.0014*breath,0.003-0.0015*side*glance))
 		var arch := 0.040*raised-0.011*attended-0.012*beat+0.005*breath*side-0.004*blink
 		_offset(brows[i],Vector3(-side*0.008*pressure,arch,0.004*raised))
 	rig.set_bone_pose_rotation(beard,Quaternion(Vector3.RIGHT,0.013*sin(time*1.9)+beat*0.047))

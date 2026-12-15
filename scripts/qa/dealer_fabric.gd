@@ -107,14 +107,14 @@ void fragment(){
 	float wax=pow(max(0.0,dot(world_n,normalize(vec3(-0.89,0.44,-0.11)))),3.0);
 	float moon=pow(max(0.0,dot(world_n,normalize(vec3(0.83,0.54,-0.33)))),3.0);
 	// Separate self-occlusion in the gathers from the moving velvet lobe.
-	float hollow=(0.41+0.59*COLOR.r)*(1.0-0.22*shadow);
+	float hollow=(0.47+0.53*COLOR.r)*(1.0-0.22*shadow);
 	wax*=0.46+0.54*COLOR.g;
 	moon*=0.44+0.56*COLOR.b;
 	float grazing=pow(1.0-facing,1.55);
 	vec3 velvet=vec3(0.49,0.205,0.081)*wax+vec3(0.215,0.346,0.55)*moon;
 	float crest=max(0.0,gather);
 	float directional=0.55+0.45*abs(dot(world_n,normalize(vec3(0.55,0.81,0.34))));
-	vec3 rim=velvet*tuft*(0.28+1.02*grazing)*(0.94+0.33*crest);
+	vec3 rim=velvet*tuft*(0.36+1.27*grazing)*(0.94+0.33*crest);
 	rim+=crest*directional*(vec3(0.021,0.018,0.018)+vec3(0.063,0.036,0.018)*wax
 		+vec3(0.030,0.048,0.069)*moon);
 	// In the distance gold stitches share pixels with the red silk ground.
