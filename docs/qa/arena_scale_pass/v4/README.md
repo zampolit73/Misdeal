@@ -27,3 +27,9 @@ Local Godot 4.7.2 headless, fixed 60 FPS. Both planning and 2.3 s captures held 
 - Five diagnostic scripts in this branch cover Laboratory and Theatre. The 37-card assumptions predated the current 46-entry Act I list. Updated assertions and stale labels only in QA. The two playtest scenes enter the expected battles. Hazard and thread probes passed and the Laboratory matrix completed 54/54 without errors. No card pool, encounter or gameplay change.
 
 Await owner review of Market and Theatre. Do not merge this branch wholesale. Promote the two art files individually if approved and preserve the screen reference to the chosen market plate. Keep changes to diagnostics separate from art promotion.
+
+## Captured results · 2026-12-16
+
+[Run 49652174559](https://github.com/zampolit73/Misdeal/actions/runs/49652174559) passed on e3e5fd3cf20c3eca699b5ba0754d163421373266. Godot 4.7.2 OpenGL compatibility on llvmpipe. Artifact 16934981090 SHA-256 0cfcd69824f25d604397cdfe575345e2f0c8e926fab6aa2f45f29512250ac937. All [16 frame digests](frames.sha256) verified. DEV inventory 925/925 with 8 legacy warnings, no errors. Both Armory and Laboratory frames in both phases are byte-identical to their approved preview from run 49647050639. The 8-second forge loop closes. This does not clear publication.
+
+Native Market V4 still shows a flat rectangular piece of the awning over the gate. Review the independent screen before promotion. In Theatre V4 the two left heroes still overlap during their approach. These are separate from the scale correction. No gameplay changes made.

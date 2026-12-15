@@ -27,3 +27,7 @@ The FIRST image is the exact game background to edit. SECOND is a style-only sam
 ## Headless result
 
 The Godot 4.7.2 local test matched the actors and HP across all four comparisons and completed both scripted objectives. The intervening 93ec1e06 change on main concerns Death Wager. The two Act II source backgrounds are unchanged. Use the push workflow of the first commit on qa/act2-style-market-quay-v5 for native captures and full inventory. The prior V4 workflow tests Market scale and Theatre, not this lighting study.
+
+## Next review
+
+[Native run for V5](https://github.com/zampolit73/Misdeal/actions/runs/49655391648) uses 712318366c160bc2b347c719b45361f7a05e2519. Check the ten native frames and four transparent layers against the recorded artifact digest. The pending decision is whether to adopt the selective treatment. Favor the quay as a daylight model and retain existing brighter daytime scenes elsewhere. Check bollards adjacent to the ranger and shield bearers and gate cloth during the market's first wave. The offline V5 review uses the headless sprite layers and does not show the HUD or wave cloth.
