@@ -93,5 +93,9 @@ func _run() -> void:
 		b.queue_free()
 		await process_frame
 		await process_frame
+	# Fixed-FPS capture can finish before the mixer releases the final battle.
+	await root.get_node("SoundDirector").release_for_exit()
+	OS.delay_msec(160)
+	await process_frame
 	print("ARENA_SCALE_V3_OK ",captures)
 	quit()

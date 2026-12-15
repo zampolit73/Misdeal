@@ -9,3 +9,9 @@ Base 1fff8515902a617c5bfb26f3808cabffd7116c78. The two project inputs are the se
 - Laboratory exec-3f59c96f-5f31-4ff9-8f20-6f9b91c7f341. Preserve the arches, braziers and prominent green tank. Halve the table height, book and bottle sizes. Use small botanical prints above the left end. Identical to the previous player-facing review.
 
 Run scripts/dev/arena_scale_v3_capture.gd via Godot --fixed-fps 60 --script with -- followed by a destination directory. At 1280×720, compare the same paused six actors for planning and 2.3 s into combat. Check the candidate forge at four clock values and compare the first and last frames for the 8 s loop. Headless checks only confirm transforms and texture selection. The full workflow records the framebuffer.
+
+## Recorded results
+
+[Native Linux capture 49644844470](https://github.com/zampolit73/Misdeal/actions/runs/49644844470) at 76c75275665c08f705ec3aea510c2cde70c6cf27. Godot 4.7.2 compatibility, llvmpipe, 1280×720. ZIP artifact 16929542088, SHA-256 4fde27b7d8b9f8d301b2f4f5bf171370822b22a506923546ceea944e4669c882. Verified 12 PNG digests. All four before/after pairs keep six actor poses, transforms and health unchanged. In planning, 0.25 s vs 0.65 s changes 2,608 pixels inside x=201–305 and y=230–305. After eight seconds the two frames are pixel-identical. DEV inventory recorded 923/923, eight legacy warnings, zero errors.
+
+After capturing, the first runner reported eight live objects and three resources on exit. Verbose headless reproduction exposed unfinished sound playback. Follow-up changes only post-capture teardown and calls the existing audio release hook before quitting. Three consecutive local fixed-FPS headless checks finished cleanly. Source plates and game remain unchanged.
