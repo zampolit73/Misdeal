@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Combat 2.2.1 · 2026-12-15** — In the [Bone Ritual F6 preview](docs/qa/BONE_RITUAL_CONTACTS_221.md), attackers leave space for allies during close approaches. Jack steps into longer bites with the contour attached. Added two party combinations and two orders to the replay checks. No campaign rule changes.
+
 **Act I QA · 2026-12-15** — Compared [Bone Warden V3](docs/qa/WARDEN_D420_30_REVIEW.md) in both phases and checked all 600 occupied Act I poses against D420. The candidate stays in its review branch. The offline viewer replays all eleven observed boss attacks.
 
 **Act I QA · 2026-12-15** — Compared 48 new walk and attack poses for [four Crossing and Laboratory enemies](docs/qa/CROSSING_LAB_D420_30_REVIEW.md) with a solo Knight and full party. The viewer replays observed poses and offers the recorded contact scale. Adopted all four approved sheets from aeb73bff. The other 52 poses and combat timing are unchanged.

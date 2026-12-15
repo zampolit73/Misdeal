@@ -311,4 +311,9 @@ func _run() -> void:
 	_check(SAVE.shared==save_before and MEMORY.shared==memory_before and ARCHIVE.shared==archive_before,"original services restored")
 	_check(SAVE.new().snapshot(state).state==snapshot,"original RunState restored")
 	print("QA_HUB_ROUTES: %d/%d checks; %d offers, %d cards, %d battle layouts, %d film outcomes, %d direct screens" % [checks-failures,checks,offers,cards,battles,films,screens])
+	# Let the audio thread release the last UI playback before engine teardown.
+	# Fixed-fps frames alone do not advance the real audio mix clock.
+	for i in 20:
+		OS.delay_msec(10)
+		await process_frame
 	quit(1 if failures else 0)

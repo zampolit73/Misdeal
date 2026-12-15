@@ -3,7 +3,11 @@ extends SceneTree
 const HUB := "res://scenes/dev/qa_hub.tscn"
 const BATTLE := "res://scenes/battle/battle.tscn"
 const PLANS := preload("res://scripts/battle/planning/battle_plan_presets.gd")
-const TEAMS := {"knight":["knight"],"mage":["mage"],"ranger":["ranger"],"duo":["knight","mage"],"trio":["knight","ranger","mage"],"pack":["ranger","knight","mage"]}
+const TEAMS := {
+	"knight": ["knight"], "mage": ["mage"], "ranger": ["ranger"],
+	"duo": ["knight", "mage"], "scouts": ["ranger", "mage"], "line": ["knight", "ranger"],
+	"trio": ["knight", "ranger", "mage"], "pack": ["ranger", "knight", "mage"]
+}
 var b: Control
 var stage: Node
 var projected := false
@@ -44,7 +48,7 @@ func _fail(message: String) -> void:
 
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
-	if not OS.get_user_data_dir().begins_with("/tmp/misdeal-ritual-") or args.size() not in [3,4] or args[0] not in ["main","live"] or not TEAMS.has(args[1]) or args[2] not in ["assault","hunt"]:
+	if not OS.get_user_data_dir().begins_with("/tmp/misdeal-ritual-") or args.size() not in [3,4] or args[0] not in ["main","live"] or not TEAMS.has(args[1]) or args[2] not in ["assault","hunt","defense","staged"]:
 		_fail("disposable Linux profile and fixture required")
 		return
 	if args.size() == 4:
@@ -94,7 +98,7 @@ func _run() -> void:
 	seed(713)
 	start.pressed.emit()
 	var intro := 0
-	while not b.battle_finished and tick < 3000:
+	while not b.battle_finished and tick < 7500:
 		await _step()
 		tick += 1
 		var row := [b.combat_elapsed]

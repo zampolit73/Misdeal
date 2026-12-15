@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Combat 2.2.1 · 2026-12-15** — Review [Bone Ritual 2.2.1](qa/BONE_RITUAL_CONTACTS_221.md) in F6 via `combat22`. Watch the overlapping raiders under Hunt, the Mage and Knight contacts and both Jack bites. The earlier four long openings are resolved. Campaign use is still awaiting owner review. The recording branch holds an intermediate build and its comparison workflow. Use main for the final ally crossing correction.
+
 **Combat 2.2 · 2026-12-15** — [Bone Ritual review and reproduction](qa/BONE_RITUAL_COMBAT_22.md) are ready. Compare F6 `combat22` with the regular `bone_ritual` card. Watch the Ranger under Hunt, the first Mage cast and the Sentinel heal. Five half-hidden actor-frames and four long melee openings remain. The comparison branch bypasses the F6 guard for filming. Keep the main implementation isolated until owner review, then verify any approved campaign integration on the current art and rules.
 
 **Combat 2.1 · 2026-12-15** — [Cursed Armory presentation and evidence](qa/ARMORY_COMBAT_21.md) are on the registered route. Open F6 → diversity412 → registered III or play the campaign from deal III. Review the two central swings with a Ranger targeting the Armorer, the final fall and one-click skip. The [comparison branch](https://github.com/zampolit73/Misdeal/tree/qa/armory-combat-21) holds the external replay driver. Keep the link, interrupt, loadout keys and isolated result of the K prototype out of campaign. Any interrupt rule or rollout to other encounters needs a separate decision.

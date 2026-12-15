@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Combat 2.2.1 · 2026-12-15** — [Bone Ritual contact spacing](qa/BONE_RITUAL_CONTACTS_221.md) is in the F6 pilot only. In 18 matched V3 cases, 434 melee openings were within 88.1 px and no sampled living actor was half covered. Ordinary F6 and F5 retain their presentation.
+
 **Act I Bone Warden · 2026-12-15** — [V3 candidate](https://github.com/zampolit73/Misdeal/tree/b4a64a85a979a1b396c768221093634566ba2b0c) ready for [owner review](qa/WARDEN_D420_30_REVIEW.md). Main keeps D420 for the boss and all 23 approved V3 roles. [Both resolutions](https://github.com/zampolit73/Misdeal/actions/runs/49544693753) matched in events, fixed-clock audio and phase switch at frame 847. Knight hit-pose coverage fell from 20.34% to 16.58%. The first and last attacks lack visible anticipation in both builds.
 
 **Act I Crossing and Laboratory · 2026-12-15** — [Four V3 alternatives](https://github.com/zampolit73/Misdeal/tree/aeb73bff83e0d8f7f719f7fcdbcc6112717525d6) have been approved and adopted from aeb73bff. All four SHA-256 values match. [Eight paired battles](qa/CROSSING_LAB_D420_30_REVIEW.md) at 1280×720 and 960×540 matched on events, results, hazards and fixed-clock audio. Across 336 still pairs all differences were confined to changed pose regions. Twenty-three Act I roles now use approved V3 movement.
