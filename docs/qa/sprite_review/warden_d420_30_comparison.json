@@ -153,7 +153,7 @@
       147
     ]
   },
-  "scope": "Review only for bone_warden. Original and V3 have equal fixed-clock event and audio hashes within each size. Atlas indices start at zero. Only walk and attack changed. Each encounter uses the same seed.",
+  "scope": "Recorded comparison of bone_warden before adoption. Original and V3 have equal fixed-clock event and audio hashes within each size. Atlas indices start at zero. Only walk and attack changed. Each encounter uses the same seed.",
   "headless": {
     "checks_per_build": [
       233,
@@ -2399,10 +2399,8 @@
   ],
   "roster": {
     "baseline": "e4c09acfb21100897c088f6dafb1aec3da1a7bfc",
-    "adopted": 23,
-    "pending": [
-      "bone_warden"
-    ],
+    "adopted": 24,
+    "pending": [],
     "changed_walk": 144,
     "changed_attack": 144,
     "unchanged_occupied": 312,
@@ -2720,5 +2718,22 @@
         ]
       }
     }
+  },
+  "adoption": {
+    "base": "b2a6502cf139d0a09f98c3905262e889d2781cdd",
+    "source": "b4a64a85a979a1b396c768221093634566ba2b0c",
+    "approved": [
+      "bone_warden"
+    ],
+    "date": "2026-12-15",
+    "registry_entry": "act1-bone-warden-d420-v3",
+    "roster_sha256_matches": 24,
+    "registry_matches": 24,
+    "headless_godot": "4.7.2",
+    "checks_passed": 1909,
+    "checks_failed": 0,
+    "audit_sheets_identical_to_review": 24,
+    "inventory_sha256": "5c2ea00a9ca1ff318212e7712e194e25bf6bb2fb694ebd6a2ef71d47243cf155",
+    "native_comparison_base": "ad9d28d94c9b944996a1d69c08623a2f4ab5ec98"
   }
 }

@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Act I · 2026-12-15** — Adopt the owner-approved [Bone Warden V3](qa/WARDEN_D420_30_REVIEW.md) from b4a64a85, completing all 24 enemy sheets. Keep the raised staff, shorter red arc on zero-based contact pose 3 and the existing attack clock. The two missing windups in the recorded battle also occur with D420. No timing changes were approved in this art pass.
+
 **Act I · 2026-12-15** — Adopt all four [Crossing and Laboratory V3 sheets](qa/CROSSING_LAB_D420_30_REVIEW.md) from aeb73bff including the thin green Homunculus trail as reviewed. Retain the original idle, hit and death poses and zero-based contact indices 3, 3, 4, 3 in review order.
 
 **Act I · 2026-12-15** — Adopt all five [Ritual V3 sheets](qa/RITUAL_D420_30_REVIEW.md) exactly as reviewed at 97dc3242. This includes the lighter incense and the lantern on the Shepherd’s hook. Keep zero-based contacts 4, 3, 3, 3, 3 in review order. The separate Bone Ritual combat22 preview remains isolated.

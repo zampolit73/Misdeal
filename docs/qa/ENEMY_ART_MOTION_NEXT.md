@@ -1,8 +1,8 @@
 # Enemy Art & Motion — next focused pass
 
-## 2026-12-15 · Bone Warden V3 comparison
+## 2026-12-15 · Act I V3 complete
 
-[Both phases](WARDEN_D420_30_REVIEW.md) · [Evidence and roster hashes](sprite_review/warden_d420_30_comparison.json) · [playable candidate](https://github.com/zampolit73/Misdeal/tree/b4a64a85a979a1b396c768221093634566ba2b0c). Compare the full windup at 951 and shorter arc against the Ranger at 1061. Real fights matched in both sizes. Hold the boss in D420 until owner selection. All 23 other Act I V3 sheets are approved and in main.
+[Both phases](WARDEN_D420_30_REVIEW.md) · [Evidence and roster hashes](sprite_review/warden_d420_30_comparison.json) · [approved source](https://github.com/zampolit73/Misdeal/tree/b4a64a85a979a1b396c768221093634566ba2b0c). Compare the full windup at 951 and shorter arc against the Ranger at 1061. Real fights matched in both sizes. All 24 Act I roles are approved and in main. If revisiting anticipation, isolate the existing frame 499 and 1157 gaps from artwork changes.
 
 ## 2026-12-15 · Crossing and Laboratory V3 adopted
 

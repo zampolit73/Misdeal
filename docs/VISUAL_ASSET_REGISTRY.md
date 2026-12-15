@@ -1,3 +1,7 @@
+## Act I · Bone Warden · 2026-12-15
+
+[Bone Warden V3](qa/WARDEN_D420_30_REVIEW.md) adopted from b4a64a85. [Generated source, prompt, packing and audit](https://github.com/zampolit73/Misdeal/tree/44a94116c3b4e471b7440f5923ec1ea6bca48b20/assets/source_archive/act1_warden_d420_v3). Original D420 at ad9d28d9. All 24 [Act I hashes](qa/sprite_review/warden_d420_30_comparison.json) match the approved gameplay files.
+
 ## Act I · Crossing and Laboratory · 2026-12-15
 
 [Four approved V3 sheets](qa/CROSSING_LAB_D420_30_REVIEW.md) adopted from aeb73bff. Masters d5d44afd, D420 originals b83941a1. [SHA-256 per role](qa/sprite_review/crossing_lab_d420_30_comparison.json). Only walk and attack rows changed.
