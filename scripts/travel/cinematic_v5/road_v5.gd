@@ -56,6 +56,8 @@ var shot := "wide"
 var well_recovery_preview := false
 var well_loss_preview := false
 var well_waiting_origin := Vector2.ZERO
+const RANGER_STRIDE := ROAD_ROOT + "bridge_ranger_walk.webp.b64"
+var ranger_stride: Array[Texture2D] = []
 const RANGER_ATLAS := ROAD_ROOT + "bridge_ranger_recovery.webp.b64"
 const RISE_TIMES := [0.0,HANDOFF,3.40,3.60,3.82,4.07]
 const RANGER_WALK := 4.24
@@ -238,6 +240,7 @@ func _load_scene_layers() -> bool:
 				if state_layer==null: return false
 			if joining=="ranger":
 				if not _load_poses(RANGER_ATLAS,ranger_poses): return false
+				if not _load_poses(RANGER_STRIDE,ranger_stride): return false
 				waiting_layer = _sprite(ranger_poses[0],world,530,Vector2.ZERO)
 				waiting_layer.texture_filter = VIS.filter_for(waiting_layer.texture)
 			elif action in ["loot_recruitment","abandon"]:
@@ -556,11 +559,18 @@ func _place_hero(role: String,t: float) -> void:
 	var phase := V3.phase(tracks[role],t,float(order.find(role))*0.53)
 	var label := "walk" if moving else "idle"
 	var frame := int(phase)%6 if label=="walk" else int(t*2.7)%4
-	var rising := role=="ranger" and joining==role and t<RANGER_WALK
+	var rescued := role=="ranger" and joining==role
+	var rising := rescued and t<RANGER_WALK
 	if rising:
 		label="ranger_rise"
 		frame=RISE_TIMES.bsearch(t,false)-1
 		actor.texture=ranger_poses[frame]
+	elif rescued:
+		# Begin on the same contact foot regardless of party rank. Keep the
+		# original phase for Jack and use distance for the Ranger's longer stride.
+		var distance := V3.phase(tracks[role],t)*float(tracks[role].pitch)
+		frame = int(distance/0.14 + 0.5)%6
+		actor.texture = ranger_stride[frame]
 	elif local_pose:
 		label="well_recovery"
 		frame=_well_pose(t)
@@ -573,8 +583,13 @@ func _place_hero(role: String,t: float) -> void:
 	var factor := height/float(walk_heights[role] if is_rear else side_heights[role])
 	if rising:
 		factor = height*float([0.62,0.60,0.68,0.83,1.0,1.0][frame])/float(bounds.size.y)
+	elif rescued:
+		factor = height*float([1.0,0.99,1.01,0.98,0.99,1.01][frame])/float(bounds.size.y)
 	actor.position = foot-Vector2(0,(float(bounds.end.y)-48)*factor)
 	if rising: actor.position.x += float([0,0,-6,-4,-5,-15][frame])
+	elif rescued:
+		# Register the hood, compensating for the asymmetric trailing hem.
+		actor.position.x += height*float([-0.025,0.0,0.02,-0.025,0.055,0.075][frame])
 	actor.scale = Vector2.ONE*factor
 	actor.flip_h = not moving and not is_rear and scene_id=="whispering_well" and role!=joining
 	actor.rotation = 0.0
@@ -585,12 +600,10 @@ func _place_hero(role: String,t: float) -> void:
 		actor.position.x += (foot.y-actor.position.y)*sin(actor.rotation)
 	actor.z_index = 30+int(foot.y)
 	actor.modulate = Color(0.88,0.91,1.0) if scene_id=="whispering_well" else (Color(1.0,0.79,0.65) if scene_id=="lost_purse" else Color(0.90,0.91,0.95))
-	if role=="ranger" and joining==role:
-		# Match the darker seated cloak to the brighter walking sheet.
-		if rising:
-			actor.modulate = actor.modulate.lerp(Color(1.12,1.27,1.08),smoothstep(3.22,4.15,t))
-		else:
-			actor.modulate = Color(0.60,0.60,0.63).lerp(actor.modulate,smoothstep(RANGER_WALK,4.95,t))
+	if rescued:
+		actor.modulate = actor.modulate.lerp(Color(1.12,1.27,1.08),smoothstep(3.22,4.15,t))
+		if not rising:
+			actor.modulate = Color(0.94,1.08,0.90).lerp(Color(0.91,0.98,0.94),smoothstep(4.3,5.9,t))
 	actor.visible = present
 	shadow.position = foot
 	shadow.scale = Vector2(height*0.55/64,height*0.10/20)

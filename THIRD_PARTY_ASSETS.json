@@ -3274,6 +3274,22 @@
       "files": {
         "assets/pixel/travel/cinematic_v5/road_batch/bridge_ranger_recovery.webp.b64": "bae222fc383619a4075b87aa58d01c1595b3e789aeae3ffa097686c69a1dc749"
       }
+    },
+    {
+      "id": "travel-bridge-ranger-stride-v5",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT ImageGen",
+      "revision": "Bridge departure derived from rescue 2.8 at d81b4a02c80ddee4fa298f34297b1aa64858f26f",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Only the project Ranger recovery cel supplied. Project provenance recorded. Historical rights and generation terms remain open for commercial review.",
+      "evidence": "docs/qa/travel_road_v5/bridge_stride.md",
+      "files": {
+        "assets/pixel/travel/cinematic_v5/road_batch/bridge_ranger_walk.webp.b64": "28a89fcdb3372a162bae6511738429e3f19aa91ffa9bb19d905e5c12f9d85d04"
+      }
     }
   ],
   "release": {

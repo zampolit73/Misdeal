@@ -1,3 +1,6 @@
+## Travel 2.9 · Bridge departure · 2026-12-15
+[Local Ranger stride](qa/travel_road_v5/bridge_stride.md) uses recovery pose 6 from Travel 2.8. See travel-bridge-ranger-stride-v5 in THIRD_PARTY_ASSETS.json.
+
 ## Travel 2.8 · Bridge rescue · 2026-12-15
 [Six local Ranger poses](qa/travel_road_v5/bridge_ranger.md) derived from the existing seated Ranger, used only for rattling_bridge recruit. See travel-bridge-ranger-recovery-v5 in THIRD_PARTY_ASSETS.json for the runtime hash and release review scope.
 
