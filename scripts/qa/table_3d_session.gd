@@ -144,9 +144,9 @@ func _details(stage: Node) -> void:
 	cam.look_at(Vector3(0.0,3.46,-2.19))
 	cam.fov = 32.5
 	await _frame("08_portrait")
-	cam.position = Vector3(2.03,2.98,1.08)
-	cam.look_at(Vector3(2.86,1.62,-1.35))
-	cam.fov = 24.5
+	cam.position = Vector3(1.93,3.29,1.31)
+	cam.look_at(Vector3(2.84,1.57,-1.09))
+	cam.fov = 32.5
 	await _frame("09_signet")
 	cam.transform = saved
 	cam.fov = fov

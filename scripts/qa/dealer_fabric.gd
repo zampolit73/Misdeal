@@ -75,16 +75,24 @@ void fragment(){
 		*min(1.0,0.061/footprint)*border;
 	float gleam=(0.47+0.46*wax+0.22*moon)*(0.83+0.29*nap);
 	float curve=1.0-smoothstep(0.41,0.5,abs(UV.y-0.5));
-	vec3 satin=weave*vec3(0.57,0.67,0.59)*(0.84+0.16*curve);
+	// The facing is a separate strip. Lift the gold relief from the sampled
+	// thread height, attenuating subpixel slopes on the gameplay camera.
+	float height=dot(weave,vec3(0.27,0.63,0.10));
+	float yarn=1.0-smoothstep(0.012,0.085,length(fwidth(UV)));
+	vec2 slope=vec2(dFdx(height),dFdy(height));
+	vec3 raised=normalize(NORMAL+vec3(-slope.x,slope.y,0.0)*2.3*yarn);
+	NORMAL=normalize(mix(NORMAL,raised,border));
+	float lift=clamp(1.0+dot(slope,vec2(-1.6,1.2))*yarn,0.65,1.37);
+	vec3 satin=weave*vec3(0.49,0.61,0.57)*(0.82+0.18*curve)*lift;
 	vec3 ground=cloth*vec3(0.78,0.88,1.02)*(1.0-0.13*hood);
-	ALBEDO=(mix(ground,satin*vec3(1.16,0.83,0.82),border)+vec3(0.19,0.080,0.029)*bound)*hollow;
+	ALBEDO=(mix(ground,satin*vec3(1.06,0.82,0.82),border)+vec3(0.19,0.080,0.029)*bound)*hollow;
 	SPECULAR=0.11+0.14*pile+0.12*gilt;
 	METALLIC=0.15*gilt;
 	ROUGHNESS=0.94-0.13*nap-0.27*gilt;
 	float lamp=max(0.0,dot(world_n,normalize(vec3(-0.76,0.51,0.81))))*COLOR.g;
 	float silk=(0.68*gilt+0.85*bound)*gleam*(0.66+0.52*lamp+0.22*COLOR.a);
 	EMISSION=ALBEDO*(0.085+0.16*border+0.12*COLOR.a)+rim*(1.0-0.52*border)*hollow
-		+silk*vec3(0.49,0.258,0.105)+vec3(0.056,0.017,0.012)*lamp*tuft;
+		+silk*vec3(0.45,0.227,0.091)*lift+vec3(0.056,0.017,0.012)*lamp*tuft;
 }
 """
 	var weave := Image.new()

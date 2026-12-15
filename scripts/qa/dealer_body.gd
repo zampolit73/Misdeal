@@ -79,6 +79,17 @@ func mount() -> bool:
 shader_type spatial;
 render_mode diffuse_burley;
 uniform vec4 complexion : source_color;
+float freckle(vec2 cell) {
+	vec3 p=fract(cell.xyx*vec3(0.1031,0.0934,0.0973));
+	p+=dot(p,p.yzx+33.33);
+	return fract((p.x+p.y)*p.z);
+}
+float skin_grain(vec2 uv) {
+	vec2 coord=floor(uv);
+	vec2 w=smoothstep(vec2(0.0),vec2(1.0),fract(uv));
+	return mix(mix(freckle(coord),freckle(coord+vec2(1,0)),w.x),
+		mix(freckle(coord+vec2(0,1)),freckle(coord+vec2(1)),w.x),w.y);
+}
 void fragment() {
 	// Rest-space staining follows the digits as the dealer drums on the table.
 	float y = UV.y;
@@ -90,8 +101,13 @@ void fragment() {
 	float span = finger < 0.5 ? 0.419 : (finger < 1.5 ? 0.454 : (finger < 2.5 ? 0.409 : 0.328));
 	float along = (y-0.438)/span+0.043*(1.0-ridge);
 	float digits_mask = smoothstep(0.175,0.235,UV.x);
-	float pores = fract(52.982*fract(dot(floor(UV*vec2(88.0,106.0)),vec2(0.06711,0.00584))));
-	float pigment = 0.93+0.14*pores+0.05*sin(36.0*UV.x+5.0*sin(y*23.0));
+	// Band-limit the pores before the knuckles recede to a few pixels.
+	vec2 grain_uv = mat2(vec2(0.84,0.54),vec2(-0.54,0.84))*UV;
+	float detail = 1.0-smoothstep(0.5,1.5,length(fwidth(UV))*310.0);
+	float pores = mix(0.5,skin_grain(grain_uv*vec2(295.0,354.0)),detail);
+	float patina = skin_grain(grain_uv*vec2(56.0,84.0));
+	float pigment = 0.90+0.12*pores+0.078*patina+0.042*sin(36.0*UV.x+5.0*sin(y*23.0));
+	along+=0.004*sin(173.0*UV.x+21.0*y)+0.002*sin(332.0*UV.x-17.0*y);
 	float fold = min(abs(along-0.476),abs(along-0.752));
 	float aa = clamp(fwidth(along),0.012,0.125);
 	float bend = digits_mask*(1.0-smoothstep(0.009,0.018+aa*0.51,fold));
@@ -103,7 +119,8 @@ void fragment() {
 	float occlusion = 1.0-0.29*(1.0-ridge)*smoothstep(0.27,0.42,y)*digits_mask;
 	float edge = pow(1.0-clamp(dot(NORMAL,VIEW),0.0,1.0),2.0);
 	float pad = exp(-pow(abs(along-0.735)*22.0,2.0))*digits_mask;
-	float tone = 0.94+0.24*tendon+0.19*crown+0.18*pad-0.37*bend-0.22*cuticle;
+	float worn = digits_mask*(1.0-smoothstep(0.001,0.006+aa*0.60,abs(fold-0.032)));
+	float tone = 0.96+0.24*tendon+0.16*crown+0.16*pad-0.24*bend-0.15*cuticle-0.088*worn*detail;
 	// A shallow cool vein crosses the back of the hand. Rest UVs keep it fixed
 	// during wrist turns, and the footprint broadens it at gameplay distance.
 	float axis=0.424+0.39*(y-0.28)+0.009*sin(42.0*y+7.208)+0.004*sin(73.0*y);
@@ -117,12 +134,12 @@ void fragment() {
 	float candle = max(0.0,dot(n,normalize(vec3(-0.76,0.51,0.81))))*COLOR.g;
 	float window = pow(max(0.0,dot(n,normalize(vec3(0.88,0.51,-0.21)))),2.0)*COLOR.b;
 	float warm = (0.45+0.55*COLOR.a)*smoothstep(0.25,0.76,y);
-	vec3 flesh = base*vec3(0.86,0.94,1.04)*tone*occlusion*pigment;
+	vec3 flesh = base*vec3(0.94,1.03,1.10)*tone*occlusion*pigment;
 	flesh += joint*vec3(0.070,0.030,0.016);
 	ALBEDO = flesh*contact*(1.0-0.46*edge);
 	EMISSION = (vec3(0.137,0.075,0.038)*candle*(0.46+edge)
 		+vec3(0.13,0.17,0.24)*window*(0.22+edge)
-		+flesh*vec3(0.18,0.12,0.09)*warm)*contact;
+		+flesh*vec3(0.23,0.17,0.13)*warm)*contact;
 	ROUGHNESS = clamp(0.70-0.10*joint-0.08*crown+0.08*pores,0.55,0.85);
 	SPECULAR = 0.16;
 }
@@ -175,16 +192,16 @@ void fragment(){
 					finish.roughness = 0.48
 					finish.albedo_color = Color("815948")
 				elif finish.resource_name.begins_with("Garnet"):
-					finish.roughness = 0.32
+					finish.roughness = 0.39
 					finish.emission_enabled = true
-					finish.emission = Color("45070b")
+					finish.emission = Color("290408")
 		if String(mesh.name).begins_with("Hand"):
 			mesh.material_override = skin
 		if mesh.name in [&"Cowl", &"SleeveL", &"SleeveR", &"Mantlet"]:
 			for i: int in range(mesh.mesh.get_surface_count()):
 				var seam := mesh.mesh.surface_get_material(i) as StandardMaterial3D
 				if seam != null and seam.resource_name in ["OldGold","Burnished"]:
-					seam.albedo_color = Color("401214")
+					seam.albedo_color = Color("2d1211")
 					seam.metallic = 0.36
 					seam.roughness = 0.68
 		if mesh.skin == null:
@@ -240,7 +257,15 @@ void fragment(){
 	float warm=key*(0.14+0.86*COLOR.g);
 	float bounce=table*(0.24+0.76*COLOR.a);
 	float cool=sky*sky*(0.17+0.83*COLOR.b);
-	vec3 texel=texture(sculpt,UV,-0.16+0.48*locks*far_field).rgb;
+	// Use unclamped projections over the moustache and side locks. The
+	// inherited atlas collapses to a single row near their attachment.
+	vec2 growth=vec2(0.5+x*1.03,0.640+(1.68-y)*0.557+0.138*abs(x));
+	vec2 lip_hair=vec2(0.5+x*1.28,0.506+(1.809-y)*0.58-0.29*abs(x));
+	float upper=smoothstep(1.685,1.765,y)*(1.0-smoothstep(0.12,0.206,abs(x)));
+	vec2 tile=mix(growth,lip_hair,upper);
+	float coarse=(1.0-smoothstep(1.955,2.035,y))*locks;
+	float replace_uv=coarse*max(smoothstep(1.53,1.686,y),smoothstep(0.15,0.231,abs(x)));
+	vec3 texel=texture(sculpt,mix(UV,tile,replace_uv),-0.16+0.48*locks*far_field).rgb;
 	vec3 grey=vec3(dot(texel,vec3(0.23,0.64,0.13)));
 	vec3 skin=mix(texel,grey,0.24)*vec3(0.92,1.01,1.07);
 	skin*=mix(vec3(1.0),vec3(1.09,0.94,0.87),cheek);
@@ -250,16 +275,51 @@ void fragment(){
 	vec3 scatter=skin*(vec3(0.36,0.255,0.17)*warm+vec3(0.23,0.175,0.143)*bounce
 		+vec3(0.08,0.105,0.155)*(0.28+cool))*veil*ao;
 	scatter+=vec3(0.075,0.044,0.026)*nose*warm;
-	vec3 silver=mix(texel,grey,0.64)*vec3(1.01,0.97,0.96);
-	float depth=(0.49+0.51*COLOR.r)*(0.50+0.50*center)*hood;
+	vec3 silver=mix(texel,grey,0.76)*vec3(1.01,0.99,1.01);
+	// A few long grizzled streaks follow the direction of growth. Fade
+	// to the mapped colour once the strands become subpixel.
+	float flow_x=x+0.012*sin(y*18.0+x*21.0)+0.007*sin(x*27.0-y*12.0);
+	float flow_y=y+0.064*sin(9.2*abs(x))+0.054*abs(x);
+	float root=mix(flow_x,flow_y,upper);
+	float fiber=sin(root*801.0)+0.64*sin(root*447.0+sin(x*22.0+y*17.0));
+	silver*=1.0+0.15*fiber*coarse*(1.0-smoothstep(0.0012,0.005,fwidth(root)));
+	float depth=(0.49+0.51*COLOR.r)*(0.58+0.42*center)*hood;
+	depth*=1.0-0.92*smoothstep(0.25,0.323,abs(x));
+	depth*=1.0-0.28*upper;
 	vec3 hair=silver*depth*(0.44+0.37*warm+0.19*bounce);
-	vec3 glint=silver*depth*(vec3(0.35,0.28,0.24)*warm+vec3(0.19,0.18,0.18)
+	vec3 glint=silver*depth*(vec3(0.35,0.28,0.24)*warm+vec3(0.215,0.212,0.22)
 		+vec3(0.18,0.26,0.39)*cool+vec3(0.10,0.073,0.055)*bounce);
 	vec3 under=mix(pigment.rgb*veil,mix(diffuse,hair,locks),painted);
 	ALBEDO=mix(under,pigment.rgb*0.71,shine);
 	EMISSION=mix(scatter,glint,locks)*painted+pigment.rgb*shine*(0.30+0.21*shine);
 	SPECULAR=mix(0.105*veil*ao,0.015,locks)+0.15*shine;
 	ROUGHNESS=0.73+0.25*locks-0.37*shine;
+	// Keep the back of the cheek and mouth seam inside the hood shadow.
+	float corner=smoothstep(0.064,0.097,abs(x))*exp(-pow(abs(y-1.733)*24.0,2.0));
+	float falloff=(1.0-0.88*corner)*(1.0-0.91*smoothstep(0.238,0.315,abs(x)));
+	ALBEDO*=mix(falloff,1.0,locks);
+	EMISSION*=mix(falloff,1.0,locks);
+	if(shine>0.1 && shine<0.6){
+		// Limit the sclera to the opening between the two modeled lids.
+		// UV2 belongs to the eye itself so this aperture closes on a blink.
+		float u=(abs(x)-0.137)/0.064;
+		float v=(y-2.043-0.002*u-0.002*sign(x))/0.021;
+		float oval=u*u+v*v;
+		if(oval>1.0){discard;}
+		float wet=(1.0-0.59*smoothstep(0.25,1.0,oval))*(1.0-0.48*smoothstep(-0.3,1.0,v));
+		ALBEDO=vec3(0.26,0.195,0.153)*wet;
+		EMISSION=vec3(0.133,0.111,0.102)*wet;
+		SPECULAR=0.085;
+		ROUGHNESS=0.49;
+	}
+	if(shine>0.8){
+		// Dark limbal ring and a warmer lower crescent below the lash.
+		float r=length(vec2((abs(x)-0.135)/0.019,(y-2.043)/0.018));
+		float iris=(1.0-smoothstep(0.73,1.0,r))*(1.0-smoothstep(2.039,2.056,y));
+		float amber=1.0-step(0.72,pigment.r);
+		ALBEDO*=mix(1.0,0.48+0.64*iris,amber);
+		EMISSION=mix(EMISSION*1.2,vec3(0.111,0.049,0.014)+vec3(0.43,0.23,0.058)*iris,amber);
+	}
 }
 """
 	for index: int in range(portrait.mesh.get_surface_count()):
