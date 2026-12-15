@@ -1,5 +1,7 @@
 ## Southern Road · approved enemy sprites · 2026-12-15
 
+[Shield V2](qa/SHIELD_20_REVIEW.md) adopted from 0fe2dff0. The exact runtime file is registered under `act2-shield-v2`. The previous sheet remains available at 4dcb6f82.
+
 [Cleaver V2](qa/CLEAVER_20_REVIEW.md) adopted from f73a1009. The exact runtime atlas is registered under `act2-cleaver-v2`. Original V1 source rows remain archived separately.
 
 [Firepot V3.3 and Gart V2.1](qa/ENEMY_SPRITE_PAIR.md) replace the previous combat sheets in `assets/pixel/units/act2_golden_harvest/`. Production SHA-256 entries are `act2-road-firepot-v33` and `act2-gart-v21` in `THIRD_PARTY_ASSETS.json`. The original source rows remain archived.

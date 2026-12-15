@@ -218,6 +218,22 @@
   ],
   "new_resources": [
     {
+      "id": "act2-shield-v2",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "a79c54a34b414e353acef5a493336e49f9b43fed",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Project-only art from the approved Act II human deserter. Four original image edits and internal packing audit archived. Commercial review pending.",
+      "evidence": "docs/qa/SHIELD_20_REVIEW.md",
+      "files": {
+        "assets/pixel/units/act2_golden_harvest/royal_deserter_shield.webp.b64": "a4002c4d910d0e66c4ec2634196e549ab6762a93dfcce10869670c6c6c4847b2"
+      }
+    },
+    {
       "id": "act2-cleaver-v2",
       "status": "verified",
       "origin": "generated",
@@ -1188,7 +1204,6 @@
       "evidence": "docs/qa/act2_golden_harvest/README.md",
       "files": {
         "assets/pixel/battle/arenas/act2_golden_harvest/two_uniforms.webp": "8159d4259d1014003656101494e0dff156c432f0c6e5814abbf2ca029073d6ca",
-        "assets/pixel/units/act2_golden_harvest/royal_deserter_shield.webp.b64": "fc1e2318bd62defff0667406ed161eae1f2057c61a5aa1dc5463f69ad811e760",
         "assets/pixel/units/act2_golden_harvest/road_deserter_crossbow.webp.b64": "cb7f4aa112584c4d65591b4d320d77bd904648d3310945e118204dc443dbca5f"
       }
     },

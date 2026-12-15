@@ -1,6 +1,6 @@
 # Misdeal — project state
 
-**Act II shield · 2026-12-15** — [Shield V2](qa/SHIELD_20_REVIEW.md) is isolated on 0fe2dff0 pending owner approval. Seven native captures passed. Three paired event logs and mixer WAVs matched byte for byte. 7127 checks passed per version. Main retains V1. Distribution preflight on [Cleaver integration](https://github.com/zampolit73/Misdeal/actions/runs/49471851226) reproduced the same ten outstanding findings. Development inventory passed 897/897.
+**Act II shield · 2026-12-15** — [Shield V2](qa/SHIELD_20_REVIEW.md) approved and adopted from 0fe2dff0. Seven native captures passed. Three paired event logs and mixer WAVs matched byte for byte. 7127 checks passed per version. All nine suites passed again on the integrated sheet (7127 checks). Distribution preflight on [Cleaver integration](https://github.com/zampolit73/Misdeal/actions/runs/49471851226) reproduced the same ten outstanding findings. Development inventory passed 897/897.
 
 **Act II · 2026-12-15** — [Cleaver V2](qa/CLEAVER_20_REVIEW.md) approved and adopted with the exact f73a1009 sheet. Five focused suites passed again after integration (6625 checks). Three Godot A/B pairs matched on events and audio. Corrected the Convoy pilot path to the existing deck artwork. All five focused suites passed on both variants.
 
