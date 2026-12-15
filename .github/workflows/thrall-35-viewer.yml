@@ -1,0 +1,68 @@
+name: Bone Thrall · browser replay
+on:
+  push:
+    branches: [qa/thrall-35-viewer]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  viewer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/qa/thrall_rhythm_35/
+            /assets/pixel/units/enemy_visual_polish/bone_thrall.webp.b64
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49644280675
+          name: thrall35-before-1280x720-last_bell_solo
+          path: captures/thrall35-before-1280x720-last_bell_solo
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49645201014
+          name: thrall35-after-1280x720-last_bell_solo
+          path: captures/thrall35-after-1280x720-last_bell_solo
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49644280675
+          name: thrall35-before-1280x720-last_bell_jack
+          path: captures/thrall35-before-1280x720-last_bell_jack
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49645201014
+          name: thrall35-after-1280x720-last_bell_jack
+          path: captures/thrall35-after-1280x720-last_bell_jack
+      - name: Verify all five strikes at four viewport widths
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then
+            python3 -m pip install --disable-pip-version-check --retries 2 --timeout 20 --only-binary=:all: --no-deps --target "$RUNNER_TEMP/isolated" imageio-ffmpeg==0.6.0
+            ff=$(find "$RUNNER_TEMP/isolated/imageio_ffmpeg/binaries/" -name "ffmpeg-linux*" -type f | head -1)
+            test -x "$ff"
+            ln -s "$ff" "$RUNNER_TEMP/ffmpeg"
+            export PATH="$RUNNER_TEMP:$PATH"
+          fi
+          python3 docs/qa/thrall_rhythm_35/build.py captures review
+          cd review
+          for w in 360 390 430 1200; do
+            google-chrome --headless --hide-scrollbars --disable-gpu --window-size=$w,1150 --virtual-time-budget=5000 --dump-dom --screenshot="$PWD/$w.png" "file://$PWD/check.html" >"$RUNNER_TEMP/check-$w.html"
+            grep -o '<p id="error"[^<]*' "$RUNNER_TEMP/check-$w.html" || true
+            grep -q 'data-result="PASS-320"' "$RUNNER_TEMP/check-$w.html"
+          done
+          sha256sum Misdeal_Thrall_35.html *.png > evidence.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: thrall35-viewer
+          path: |
+            review/Misdeal_Thrall_35.html
+            review/*.png
+            review/evidence.sha256
