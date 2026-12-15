@@ -85,12 +85,48 @@ EXPECTED = {
 }
 
 
+# Fixed 60 Hz, seed 713, upgraded trio. Durations include real hit-stop.
+# Keep the retained contact frames and all 27 moving recovery checks.
+WARDEN_LEADS = {
+    # contact: (raise frames, overhead frames)
+    499: (4, 4), 572: (11, 5), 644: (13, 5), 714: (13, 5), 784: (11, 5),
+    854: (8, 8), 902: (10, 5), 951: (8, 5), 1061: (8, 5), 1111: (8, 9),
+    1157: (8, 5),
+}
+
+
+def _verify_warden_leads(rows):
+    attacks = [r["engine_frame"] for r in rows
+               if r["type"] == "attack" and r["actor"]["role"] == "bone_warden"]
+    assert attacks == list(WARDEN_LEADS), ("Warden contacts", attacks)
+    expected = {}
+    for frame, (raised, overhead) in WARDEN_LEADS.items():
+        for i in range(frame - raised - overhead, frame):
+            expected[i] = 0 if i < frame - overhead else 1
+    observed = {}
+    contacts = []
+    for p in rows:
+        if p["type"] != "pose" or p["role"] != "bone_warden":
+            continue
+        f = p["engine_frame"]
+        if f in WARDEN_LEADS:
+            assert (p["displayed_anim"], p["displayed_cel"]) == ("attack", 3), p
+            contacts.append(f)
+        if p["displayed_anim"] == "attack" and p["displayed_cel"] < 3:
+            assert p["alive"] and p["visible"] and p["polished"] and p["combat_started"], p
+            assert f in expected and expected[f] == p["displayed_cel"], ("unexpected Warden lead", p)
+            observed[f] = p["displayed_cel"]
+    assert contacts == attacks and observed == expected, ("missing Warden pose", expected.keys() - observed.keys())
+    return expected
+
+
 def verify_enemy113_live(rows, route, native):
     if route not in EXPECTED:
         return {}
     expected = EXPECTED[route]
     assert int(native["frames"]) == expected["frames"], (route, native)
     assert fingerprint(rows) == expected["gameplay_sha256"], (route, "retained gameplay drift")
+    leads = _verify_warden_leads(rows) if route == "bone_warden" else {}
     counts, latch = Counter(), {}
     for p in rows:
         if p["type"] != "pose" or p["team"] != 1 or p["role"] not in ROLES:
@@ -106,12 +142,16 @@ def verify_enemy113_live(rows, route, native):
                    and not p["attacking"] and elapsed >= 0.1849 and abs(p["dx"]) > 0.65
                    and abs(p["dx"]) > abs(p["dy"]) * 0.55
                    and p["facing_left"] == (p["dx"] < 0))
+        # Only a verified Warden preparation may replace recovery. In the
+        # final approach this covers 1150–1154, never a contact or a recoil.
+        lead = leads.get(p["engine_frame"]) if p["role"] == "bone_warden" else None
+        recovery = ("attack", lead) if lead is not None else ("walk", 0)
         if forward:
-            assert (p["displayed_anim"], p["displayed_cel"]) == ("walk", 0), (route, p)
+            assert (p["displayed_anim"], p["displayed_cel"]) == recovery, (route, p)
             counts[p["role"]] += 1
             latch[uid] = elapsed
         if uid in latch:
-            assert (p["displayed_anim"], p["displayed_cel"]) in (("walk", 0), ("idle", 0)), (route, "replayed recoil", p)
+            assert (p["displayed_anim"], p["displayed_cel"]) in (recovery, ("idle", 0)), (route, "replayed recoil", p)
             latch[uid] = elapsed
     assert dict(counts) == expected["forward"], (route, counts)
     return {"moving_recovery_samples": dict(counts), "recoil_replays": 0, "gameplay_sha256": expected["gameplay_sha256"]}
