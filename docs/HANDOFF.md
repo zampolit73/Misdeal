@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Table 3D V0.38 (2026-12-16)** Stay on qa/table-3d-prototype. Open `scenes/qa/table_3d_run.tscn` with F6. Hover each offer, inspect the gap to each pile and the page blocks above the two split stops. Check Tab and A and compare the original painting with F4 when idle. [Camera and measurements](qa/TABLE_3D_PROTOTYPE.md). Keep the live count labels and book actions in Table. Owner review and physical GPU timing remain open.
+
 **Table 3D V0.37 (2026-12-15)** Continue on qa/table-3d-prototype. Open `scenes/qa/table_3d_run.tscn` with F6. Check the tall west steeple and paired east lanterns while moving between both offers, then compare the gallery with D416 via F4 at rest. The orbit study retains its separate framing. See [the test record](qa/TABLE_3D_PROTOTYPE.md) before changing the city or its mist. Pending owner review and GPU timing.
 
 **Table 3D V0.36 (2026-12-15)** Stay on qa/table-3d-prototype. Launch `scenes/qa/table_3d_run.tscn` with F6. Compare the two city openings, banner hems and brasswork against the D416 painting with F4 at rest. Move focus between offers and watch both lecterns. [Camera and evidence](qa/TABLE_3D_PROTOTYPE.md). The campaign fixture and the orbit study use different rooms. Keep V0.35b on the dealer. Art approval and target hardware timings remain open.

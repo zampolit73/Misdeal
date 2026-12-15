@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.38 (2026-12-16)** The optional [3D table](qa/TABLE_3D_PROTOTYPE.md) uses smaller piles on shallow trays and two velvet-lined lecterns attached to the table rim. The original Squad and Archive buttons still own their art, captions and actions. The D416 desktop now shows its crescent marks, perimeter stitching and aged brass. F5 still opens the regular game with its 2D table.
+
 **Table 3D V0.37 (2026-12-15)** The playable [QA table](qa/TABLE_3D_PROTOTYPE.md) now has a layered city behind the two arches. The nearer roofs and lanterns shift against D416 when the camera leans. The haze uses the stage clock and stays outdoors. The stone rail has open quatrefoils and recessed edges. Campaign defaults, card actions, state and the V0.35b dealer are unchanged.
 
 **Table 3D V0.36 (2026-12-15)** The optional [3D gallery](qa/TABLE_3D_PROTOTYPE.md) now positions the skyline outside the desk candle clusters. Both banners use the D416 seal with fixed upper edges and animated hems. The campaign preview retains its V0.35b dealer and existing navigation. The default table is still 2D.
