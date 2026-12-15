@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II QA · 2026-12-15** — Recorded the [shield deserter comparison](docs/qa/SHIELD_20_REVIEW.md) with the Knight and crypt guard. The new sheet is available for visual review on a separate branch.
+
 **Act II · 2026-12-15** — Adopted the approved [Cleaver V2](docs/qa/CLEAVER_20_REVIEW.md). Alternating footfalls, a lower stance and lighter arm wraps make the approach easier to follow on dark ground. Timing and combat data are unchanged.
 
 **Act II QA · 2026-12-15** — Fixed the Convoy pilot preview and test expectation to use the road already shown in battle. Recorded the [Cleaver V2 comparison](docs/qa/CLEAVER_20_REVIEW.md). This pilot correction preceded the art approval.

@@ -1,0 +1,263 @@
+{
+  "base": "e740213132acf3f26042827c55d72729ebef5ea8",
+  "source": "a79c54a34b414e353acef5a493336e49f9b43fed",
+  "capture_run": 49472451753,
+  "engine": "Godot 4.7.2",
+  "fps": 60,
+  "seed": 713,
+  "scope": "Three shield A/B pairs and one independent crypt guard reference. Equality over events.jsonl and mixer.wav within each pair.",
+  "captures": {
+    "crypt_guard-1280x720": {
+      "live": {
+        "art": "live",
+        "size": "1280x720",
+        "route": "crypt_guard",
+        "role": "crypt_guard",
+        "revision": "113e8b057d1ae229681c8daeb4dada7f0501676b",
+        "atlas_b64_sha256": "98b350fe79aff97f03b6b2aa3353495599a9eebf5c4ca151c16978501bc37d6d",
+        "zip_sha256": "8c95840961f4887a4f825d6c9448f2be9c5689300ef1a37460ddc12a2b23d841",
+        "events_sha256": "eb54322f817f0129cda53cd6ff221665efe67b224f1079bd307caa11ddfa4dc1",
+        "mixer_sha256": "a92ad3e7c0984682ca729dd6090303f8925f5bedf6966ff0151ba9be9a9587a0",
+        "rows": 4908,
+        "stills": 26,
+        "manifest_files": 32,
+        "attack_frames": [
+          436,
+          527,
+          614
+        ],
+        "result": {
+          "engine_frame": 662,
+          "result_label": "ПОБЕДА",
+          "route": "crypt_guard",
+          "sample": 657,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.3797607421875,
+        "distinct_cels": 23,
+        "unseen": [
+          "attack4",
+          "attack5"
+        ],
+        "frames": 784,
+        "artifact_id": 16848016912,
+        "artifact_name": "shield-live-1280x720-crypt_guard"
+      }
+    },
+    "sealed_granary-1280x720": {
+      "live": {
+        "art": "live",
+        "size": "1280x720",
+        "route": "sealed_granary",
+        "role": "royal_deserter_shield",
+        "revision": "113e8b057d1ae229681c8daeb4dada7f0501676b",
+        "atlas_b64_sha256": "fc1e2318bd62defff0667406ed161eae1f2057c61a5aa1dc5463f69ad811e760",
+        "zip_sha256": "c98a33dedae62dc5e9c9183f58bf598b6a50af48d65435435c3dbe2070a7d921",
+        "events_sha256": "e8615a09eb3583475a6188513afa1ff9666e71caa3a3d62f1b3c273c3660f4a2",
+        "mixer_sha256": "fcaa8528e4fc02aacee05fac88500cbbe2d531a413bb580b84ab468c38021f41",
+        "rows": 5946,
+        "stills": 26,
+        "manifest_files": 32,
+        "attack_frames": [
+          288
+        ],
+        "result": {
+          "engine_frame": 849,
+          "result_label": "ПОБЕДА",
+          "route": "sealed_granary",
+          "sample": 844,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 21,
+        "unseen": [
+          "attack1",
+          "attack2",
+          "attack4",
+          "attack5"
+        ],
+        "frames": 971,
+        "artifact_id": 16847553750,
+        "artifact_name": "shield-live-1280x720-sealed_granary"
+      },
+      "v2": {
+        "art": "v2",
+        "size": "1280x720",
+        "route": "sealed_granary",
+        "role": "royal_deserter_shield",
+        "revision": "113e8b057d1ae229681c8daeb4dada7f0501676b",
+        "atlas_b64_sha256": "a4002c4d910d0e66c4ec2634196e549ab6762a93dfcce10869670c6c6c4847b2",
+        "zip_sha256": "44b5305f71743507273bbcdc930e3a6fc5984633890d9726ecbea07f50213c5d",
+        "events_sha256": "e8615a09eb3583475a6188513afa1ff9666e71caa3a3d62f1b3c273c3660f4a2",
+        "mixer_sha256": "fcaa8528e4fc02aacee05fac88500cbbe2d531a413bb580b84ab468c38021f41",
+        "rows": 5946,
+        "stills": 26,
+        "manifest_files": 32,
+        "attack_frames": [
+          288
+        ],
+        "result": {
+          "engine_frame": 849,
+          "result_label": "ПОБЕДА",
+          "route": "sealed_granary",
+          "sample": 844,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375030517578125,
+        "distinct_cels": 21,
+        "unseen": [
+          "attack1",
+          "attack2",
+          "attack4",
+          "attack5"
+        ],
+        "frames": 971,
+        "artifact_id": 16847837658,
+        "artifact_name": "shield-v2-1280x720-sealed_granary"
+      }
+    },
+    "two_uniforms-1280x720": {
+      "live": {
+        "art": "live",
+        "size": "1280x720",
+        "route": "two_uniforms",
+        "role": "royal_deserter_shield",
+        "revision": "113e8b057d1ae229681c8daeb4dada7f0501676b",
+        "atlas_b64_sha256": "fc1e2318bd62defff0667406ed161eae1f2057c61a5aa1dc5463f69ad811e760",
+        "zip_sha256": "18ddc05144460fddc78be141707be85fa0f1dedfbd17ebed725ec1cfc9834950",
+        "events_sha256": "82448205ba4a6cdcd69fa0b48c77b654232cc5b1fb7e6831966c0e7c140d75a6",
+        "mixer_sha256": "96d94ebcdd9b45f12fa5dc63426dd2820fd83fe6dd6e82c5b3e5f64dc8fa3f42",
+        "rows": 4661,
+        "stills": 26,
+        "manifest_files": 32,
+        "attack_frames": [
+          320
+        ],
+        "result": {
+          "engine_frame": 790,
+          "result_label": "ПОБЕДА",
+          "route": "two_uniforms",
+          "sample": 785,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375,
+        "distinct_cels": 23,
+        "unseen": [
+          "attack4",
+          "attack5"
+        ],
+        "frames": 912,
+        "artifact_id": 16846229821,
+        "artifact_name": "shield-live-1280x720-two_uniforms"
+      },
+      "v2": {
+        "art": "v2",
+        "size": "1280x720",
+        "route": "two_uniforms",
+        "role": "royal_deserter_shield",
+        "revision": "113e8b057d1ae229681c8daeb4dada7f0501676b",
+        "atlas_b64_sha256": "a4002c4d910d0e66c4ec2634196e549ab6762a93dfcce10869670c6c6c4847b2",
+        "zip_sha256": "3d7a6311b8dc6ca2406ebd6c0762d0474f17b813ba91e48e773bc5990b641672",
+        "events_sha256": "82448205ba4a6cdcd69fa0b48c77b654232cc5b1fb7e6831966c0e7c140d75a6",
+        "mixer_sha256": "96d94ebcdd9b45f12fa5dc63426dd2820fd83fe6dd6e82c5b3e5f64dc8fa3f42",
+        "rows": 4661,
+        "stills": 26,
+        "manifest_files": 32,
+        "attack_frames": [
+          320
+        ],
+        "result": {
+          "engine_frame": 790,
+          "result_label": "ПОБЕДА",
+          "route": "two_uniforms",
+          "sample": 785,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375,
+        "distinct_cels": 23,
+        "unseen": [
+          "attack4",
+          "attack5"
+        ],
+        "frames": 912,
+        "artifact_id": 16847353631,
+        "artifact_name": "shield-v2-1280x720-two_uniforms"
+      }
+    },
+    "two_uniforms-960x540": {
+      "live": {
+        "art": "live",
+        "size": "960x540",
+        "route": "two_uniforms",
+        "role": "royal_deserter_shield",
+        "revision": "113e8b057d1ae229681c8daeb4dada7f0501676b",
+        "atlas_b64_sha256": "fc1e2318bd62defff0667406ed161eae1f2057c61a5aa1dc5463f69ad811e760",
+        "zip_sha256": "b3e2c2f04abd853a9756d3997b8ee516e12a39a1c856c0590d09c3a42ac5cea2",
+        "events_sha256": "4719fc2f0dc6c7c8ad15932a9ccbdeec0b3d8f36cb0545301164742f28684f91",
+        "mixer_sha256": "96d94ebcdd9b45f12fa5dc63426dd2820fd83fe6dd6e82c5b3e5f64dc8fa3f42",
+        "rows": 4661,
+        "stills": 26,
+        "manifest_files": 33,
+        "attack_frames": [
+          320
+        ],
+        "result": {
+          "engine_frame": 790,
+          "result_label": "ПОБЕДА",
+          "route": "two_uniforms",
+          "sample": 785,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375,
+        "distinct_cels": 23,
+        "unseen": [
+          "attack4",
+          "attack5"
+        ],
+        "frames": 912,
+        "artifact_id": 16848525406,
+        "artifact_name": "shield-live-960x540-two_uniforms"
+      },
+      "v2": {
+        "art": "v2",
+        "size": "960x540",
+        "route": "two_uniforms",
+        "role": "royal_deserter_shield",
+        "revision": "113e8b057d1ae229681c8daeb4dada7f0501676b",
+        "atlas_b64_sha256": "a4002c4d910d0e66c4ec2634196e549ab6762a93dfcce10869670c6c6c4847b2",
+        "zip_sha256": "a415fa38022a79df5b876eff0acba62ab530645ddaac2a9b88701457cee5f751",
+        "events_sha256": "4719fc2f0dc6c7c8ad15932a9ccbdeec0b3d8f36cb0545301164742f28684f91",
+        "mixer_sha256": "96d94ebcdd9b45f12fa5dc63426dd2820fd83fe6dd6e82c5b3e5f64dc8fa3f42",
+        "rows": 4661,
+        "stills": 26,
+        "manifest_files": 33,
+        "attack_frames": [
+          320
+        ],
+        "result": {
+          "engine_frame": 790,
+          "result_label": "ПОБЕДА",
+          "route": "two_uniforms",
+          "sample": 785,
+          "type": "natural_result",
+          "won": true
+        },
+        "max_sole_error": 0.375,
+        "distinct_cels": 23,
+        "unseen": [
+          "attack4",
+          "attack5"
+        ],
+        "frames": 912,
+        "artifact_id": 16847404089,
+        "artifact_name": "shield-v2-960x540-two_uniforms"
+      }
+    }
+  }
+}
