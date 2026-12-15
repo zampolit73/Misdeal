@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.10 · 2026-12-15** — Shortened Ranger contact pose in bridge recruitment. With Jack present, companions leave him a near-side lane and his gait follows his own distance. Other five decoded walk cels unchanged. No outcome, camera or duration edits.
+
 **Travel 2.9 · 2026-12-15** — Rescued Ranger keeps the slung bow and detailed cloak during departure. Both party sizes start the same distance-driven stride. Registered two Travel shaders and rechecked the existing mill shader hash. Other routes, timing, resolution and shared sheets unchanged.
 
 **Travel 2.8 · 2026-12-15** — Bridge recruit uses six recovery poses, a closer camera and a separate departure lane. Ranger rises in place and leads the party out. Existing 3.22 s handoff, 6.6 s duration and resolved outcomes retained.

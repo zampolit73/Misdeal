@@ -39,6 +39,10 @@ func _run() -> void:
 					var steps := {}
 					for tick in range(159):
 						stage.seek(tick/24.0)
+						if tick>=78:
+							var dog_foot: Vector2 = stage.jack_shadow.position
+							_check(dog_foot.x>stage.party_feet[stage.order[0]].x+65 and dog_foot.x<stage.party_feet.ranger.x-60,caption+" separate Jack lane")
+							_check(dog_foot.y>stage.party_feet.ranger.y and dog_foot.x<1114.0-0.51*(dog_foot.y-275.0),caption+" Jack inside near rail")
 						if tick>=102:
 							_check(stage.current_frame.ranger.clip=="walk" and stage.actors.ranger.texture==stage.ranger_stride[stage.current_frame.ranger.frame],caption+" local walking sheet after turn")
 							steps[stage.current_frame.ranger.frame]=true
