@@ -1,6 +1,6 @@
 # Misdeal — project state
 
-**Act II · 2026-12-15** — [Cleaver V2 review](qa/CLEAVER_20_REVIEW.md) is pending. The runtime keeps the original. Three Godot A/B pairs matched on events and audio. Corrected the Convoy pilot path to the existing deck artwork. All five focused suites passed on both variants.
+**Act II · 2026-12-15** — [Cleaver V2](qa/CLEAVER_20_REVIEW.md) approved and adopted with the exact f73a1009 sheet. Five focused suites passed again after integration (6625 checks). Three Godot A/B pairs matched on events and audio. Corrected the Convoy pilot path to the existing deck artwork. All five focused suites passed on both variants.
 
 **Act II enemy sprites · 2026-12-15** — [Firepot V3.3 and Gart V2.1](qa/ENEMY_SPRITE_PAIR.md) are the approved runtime atlases. Exact reviewed payloads from 0547f5bb, integrated on Travel 2.11. The three targeted headless suites passed 4244/4244 checks. Development inventory passed. Distribution remains gated.
 

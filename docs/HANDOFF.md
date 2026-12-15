@@ -1,6 +1,6 @@
 # Misdeal — next session
 
-**Act II enemy sprites · 2026-12-15** — The owner approved both sprites. Use the [integrated pair and source records](qa/ENEMY_SPRITE_PAIR.md) in main. No outstanding promotion or source recovery. The separate [Cleaver V2 comparison](qa/CLEAVER_20_REVIEW.md) is complete. Await visual approval. On approval take the exact atlas and its registry entry from f73a1009. The Convoy pilot fix is already in main. Keep Travel and Armory work independent. Q08 paused.
+**Act II enemy sprites · 2026-12-15** — The owner approved both sprites. Use the [integrated pair and source records](qa/ENEMY_SPRITE_PAIR.md) in main. No outstanding promotion or source recovery. [Cleaver V2](qa/CLEAVER_20_REVIEW.md) approved and adopted from f73a1009. Next compare royal_deserter_shield with the Knight and crypt guard. Preserve the live shield sheet pending review. Keep Travel and Armory work independent. Q08 paused.
 
 **Travel 2.11 · 2026-12-15** — Bridge rescue text counts actual heroes. Leave and loot share the rescue approach to keep the second hero off captions. Careful crossing with Jack uses a lower one-line caption and a fade tied to his clearance. No changes to rewards, saves, card eligibility, battle code or duration. [Five native cases](qa/travel_road_v5/bridge_campaign.md) passed including three starts through the combat plan. Next isolate ObjectDB shutdown warnings (10 table / 32 combat). Q08 paused.
 

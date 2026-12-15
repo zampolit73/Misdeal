@@ -1,6 +1,8 @@
 # Misdeal — changelog
 
-**Act II QA · 2026-12-15** — Fixed the Convoy pilot preview and test expectation to use the road already shown in battle. Recorded the [Cleaver V2 comparison](docs/qa/CLEAVER_20_REVIEW.md). The production sprite is unchanged.
+**Act II · 2026-12-15** — Adopted the approved [Cleaver V2](docs/qa/CLEAVER_20_REVIEW.md). Alternating footfalls, a lower stance and lighter arm wraps make the approach easier to follow on dark ground. Timing and combat data are unchanged.
+
+**Act II QA · 2026-12-15** — Fixed the Convoy pilot preview and test expectation to use the road already shown in battle. Recorded the [Cleaver V2 comparison](docs/qa/CLEAVER_20_REVIEW.md). This pilot correction preceded the art approval.
 
 **Act II enemy sprites · 2026-12-15** — Adopted [Firepot V3.3 and Gart V2.1](docs/qa/ENEMY_SPRITE_PAIR.md). The thrower alternates his steps and reaches down for the next pot. Gart has a clearer mantle and two revised walking poses. Attack timing, stats and encounter logic are unchanged.
 
