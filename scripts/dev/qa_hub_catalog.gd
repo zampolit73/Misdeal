@@ -123,6 +123,7 @@ static func entries() -> Array[Dictionary]:
 			]
 			row.search += " art83 context seal"
 			row.desc += " · Выберите память о печати и доступность реликвий."
+	rows.append({"id":"combat23:bone_ritual","group":"БОЙ","title":"КОСТЯНОЙ РИТУАЛ · БОЙ 2.3","scene":"res://scenes/battle/battle.tscn","desc":"Реакции на попадания. Сравните шаг налётчика и удар по броне Часового с версией 2.2. F9 — повтор.","prep":"card","card_id":"bone_ritual","search":"combat23 bone_ritual 2.3"})
 	rows.append({"id":"combat22:bone_ritual","group":"БОЙ","title":"КОСТЯНОЙ РИТУАЛ · БОЙ 2.2","scene":"res://scenes/battle/battle.tscn","desc":"Три налётчика заходят с разных сторон. Сравните заклинание Мага и лечение Часового с обычной картой. F9 — повтор.","prep":"card","card_id":"bone_ritual","search":"combat22 bone_ritual 2.2"})
 	rows.append({"id":"art8:lab_arena","group":"БОЙ","title":"ОСКВЕРНЁННАЯ ЛАБОРАТОРИЯ · A/B (QA)","scene":"res://scenes/battle/battle.tscn","desc":"Утверждённая лаборатория B в настоящем бою. G — сравнить с исходной криптой A; F9 — повтор. Только QA.","prep":"card","card_id":"defiled_laboratory","search":"defiled_laboratory lab arena art correction","post":"lab_arena_art"})
 	# B is the approved production plate; keep the original A and alternative C available for comparison.

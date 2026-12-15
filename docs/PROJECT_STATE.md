@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Combat 2.3 · 2026-12-15** — [Bone Ritual impact preview](qa/BONE_RITUAL_IMPACT_23.md) adds enemy recoil, contact cues and crossing clearance under F6 `combat23`. The 32 fixtures retained all 38,642 simulation ticks and 7,511 events. F5 is unchanged.
+
 **Combat 2.2.1 · 2026-12-15** — [Bone Ritual contact spacing](qa/BONE_RITUAL_CONTACTS_221.md) is in the F6 pilot only. In 18 matched V3 cases, 434 melee openings were within 88.1 px and no sampled living actor was half covered. Ordinary F6 and F5 retain their presentation.
 
 **Act I enemy sprites · 2026-12-15** — All 24 approved V3 sheets are in main, including the [Bone Warden](qa/WARDEN_D420_30_REVIEW.md) from b4a64a85. The [24 hashes](qa/sprite_review/warden_d420_30_comparison.json), provenance entries, Godot audit sheets and animation inventory match the reviewed set. All 1,909 headless checks passed on the integrated tree. Against the original D420 set, 144 walk and 144 attack poses changed. The other 312 occupied poses and combat timing are unchanged. [Native A/B on ad9d28d9](https://github.com/zampolit73/Misdeal/actions/runs/49544693753) matched events, fixed-clock audio and phase change at frame 847 with the new sprite. The first and last boss hits still lack a visible windup in the recorded fight.

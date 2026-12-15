@@ -1,5 +1,6 @@
 extends SceneTree
-## Replay the two F6 routes. Never touch a player profile.
+## Replay the F6 routes. Never touch a player profile.
+const ROUTES := {"main":"card:bone_ritual", "live":"combat22:bone_ritual", "impact":"combat23:bone_ritual"}
 const HUB := "res://scenes/dev/qa_hub.tscn"
 const BATTLE := "res://scenes/battle/battle.tscn"
 const PLANS := preload("res://scripts/battle/planning/battle_plan_presets.gd")
@@ -48,7 +49,7 @@ func _fail(message: String) -> void:
 
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
-	if not OS.get_user_data_dir().begins_with("/tmp/misdeal-ritual-") or args.size() not in [3,4] or args[0] not in ["main","live"] or not TEAMS.has(args[1]) or args[2] not in ["assault","hunt","defense","staged"]:
+	if not OS.get_user_data_dir().begins_with("/tmp/misdeal-ritual-") or args.size() not in [3,4] or not ROUTES.has(args[0]) or not TEAMS.has(args[1]) or args[2] not in ["assault","hunt","defense","staged"]:
 		_fail("disposable Linux profile and fixture required")
 		return
 	if args.size() == 4:
@@ -60,7 +61,7 @@ func _run() -> void:
 	var state := root.get_node("RunState")
 	var entry := {}
 	for row: Dictionary in hub.get_entries():
-		if row.id == ("combat22:bone_ritual" if args[0] == "live" else "card:bone_ritual"):
+		if row.id == ROUTES[args[0]]:
 			entry = row
 			break
 	var roster: Array = TEAMS[args[1]]
@@ -73,7 +74,7 @@ func _run() -> void:
 	if b == null: return
 	stage = b.units_layer.get_node_or_null("RitualStage")
 	projected = stage != null
-	if (args[0]=="live") != projected or b.encounter.encounter_id!="bone_ritual" or b.units.size()!=5+roster.size()+pet:
+	if (args[0]!="main") != projected or (projected and stage.impact_enabled != (args[0]=="impact")) or b.encounter.encounter_id!="bone_ritual" or b.units.size()!=5+roster.size()+pet:
 		_fail("scene or roster mismatch")
 		return
 	var plan: Node = b.combat_plan_controller
