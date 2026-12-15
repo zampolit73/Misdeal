@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Combat 2.4 / 2026-12-15** [Bone Ritual ranged poses](qa/BONE_RITUAL_RANGED_24.md) are live for Mage and Ranger in this encounter and in F6 combat24. Combat23 retains the prior presentation.
+
 **Combat 2.3 / 2026-12-15** [Combat 2.3](qa/BONE_RITUAL_IMPACT_23.md) is live in the campaign for Bone Ritual only. The regular F6 card remains the original control.
 
 **Combat 2.3 · 2026-12-15** — [Bone Ritual impact preview](qa/BONE_RITUAL_IMPACT_23.md) adds enemy recoil, contact cues and crossing clearance under F6 `combat23`. The 32 fixtures retained all 38,642 simulation ticks and 7,511 events. F5 is unchanged.

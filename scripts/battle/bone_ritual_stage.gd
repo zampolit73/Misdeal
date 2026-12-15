@@ -26,7 +26,7 @@ var impact_enabled := false
 var responses := {}
 var impact_shifts := {}
 
-func mount(host: Control, with_impacts := false) -> void:
+func mount(host: Control, with_impacts := false, ranged_poses := false) -> void:
 	impact_enabled = with_impacts
 	battle = host
 	name = "RitualStage"
@@ -36,6 +36,8 @@ func mount(host: Control, with_impacts := false) -> void:
 			routes[actor] = ROUTES[routes.size() % ROUTES.size()]
 		elif actor.visual_role == "mage":
 			caster = actor
+		if ranged_poses and actor.team == 0 and actor.visual_role in ["mage", "ranger"]:
+			actor.ritual_ranged_poses = actor.ANIMATION_LIBRARY.is_live_c3_hero_frames(actor.visual_role, actor.sprite_frames)
 		actor.diagnostic_attack.connect(_strike)
 		actor.diagnostic_damage.connect(_contact)
 		actor.diagnostic_heal.connect(_mend)
@@ -360,9 +362,10 @@ func _draw() -> void:
 	if not battle.combat_live or battle.battle_finished: return
 	if not responses.is_empty(): _draw_reactions()
 	if is_instance_valid(caster) and caster.alive and not caster.visual_moving and is_instance_valid(caster.target) and caster.target.alive:
-		if caster.attack_cooldown > 0.0 and caster.attack_cooldown < FX.WINDUP and caster.position.distance_to(caster.target.position) <= caster.attack_range+caster.target.body_radius:
+		if (not caster.ritual_ranged_poses or not caster._facing_pose_locked()) and caster.attack_cooldown > 0.0 and caster.attack_cooldown < FX.WINDUP and caster.position.distance_to(caster.target.position) <= caster.attack_range+caster.target.body_radius:
 			var t := 1.0-caster.attack_cooldown/FX.WINDUP
-			var center := to_local(caster._readability_release_origin())+_delta_at(caster)
+			var focus := caster._ritual_focus() if caster.ritual_ranged_poses else caster._readability_release_origin()
+			var center := to_local(focus)+_delta_at(caster)
 			for i in 3:
 				var ray := Vector2.from_angle(i*TAU/3.0+t*1.3)
 				_shard(center+ray*(18.0-12.0*t),ray,3.0+t*3.0,Color(FX.SPELL_CORE,t))

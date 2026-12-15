@@ -100,3 +100,42 @@ func test_campaign_only_mounts_impacts_for_bone_ritual() -> void:
 		scene.free()
 	RunState.reset_run()
 	save.path = original_path
+
+
+func test_ritual_ranged_poses_preserve_contact_and_recover_without_redrawing() -> void:
+	var save := preload("res://scripts/core/run_save_service.gd").instance()
+	var original_path: String = save.path
+	save.path = ""
+	for card in ["bone_ritual", "bone_patrol"]:
+		RunState.reset_run()
+		RunState.choose_protagonist("mage")
+		RunState.recruit_companion("ranger", "Test")
+		RunState.active_card_id = card
+		RunState.select_encounter(RunState.get_card(card).target_path)
+		var scene: Control = preload("res://scenes/battle/battle.tscn").instantiate()
+		add_child(scene)
+		var tested := 0
+		for actor: BattleUnit in scene.units:
+			var enabled: bool = card == "bone_ritual" and actor.visual_role in ["mage", "ranger"]
+			assert_eq(actor.ritual_ranged_poses, enabled, card + "/" + actor.visual_role)
+			if not enabled:
+				continue
+			tested += 1
+			var mage := actor.visual_role == "mage"
+			var frames := actor.sprite_frames
+			actor.start_combat()
+			actor.target = scene.units.back()
+			for i in 3:
+				actor.attack_cooldown = [0.20, 0.12, 0.04][i]
+				actor._readability_windup(actor.target)
+				assert_eq(actor.art_sprite.texture, frames.get_frame_texture("attack", i if mage else i + 1))
+			actor._play_frame_one_shot("attack")
+			assert_eq(actor.art_sprite.texture, frames.get_frame_texture("attack", 2 if mage else 4))
+			for i in 3:
+				actor._update_frame_animation([0.03, 0.06, 0.11][i])
+				var pose: int = [3, 4, 5][i] if mage else [4, 4, 5][i]
+				assert_eq(actor.art_sprite.texture, frames.get_frame_texture("attack", pose))
+		assert_eq(tested, 2 if card == "bone_ritual" else 0)
+		scene.free()
+	RunState.reset_run()
+	save.path = original_path

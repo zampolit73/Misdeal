@@ -125,7 +125,7 @@ func _run() -> void:
 		_check(offers==46 and cards==46 and battles==22 and films==63, "all 46 II offers/cards, 22 battles, 63 films")
 	if not navigation_only:
 		# Count canonical authored cards by stable ID, not the number of QA routes that reuse a card.
-		_check(lookup.has("card:bone_ritual") and lookup.has("combat22:bone_ritual") and lookup.has("combat23:bone_ritual"), "all Bone Ritual routes registered")
+		_check(lookup.has("card:bone_ritual") and lookup.has("combat22:bone_ritual") and lookup.has("combat23:bone_ritual") and lookup.has("combat24:bone_ritual"), "all Bone Ritual routes registered")
 		var act1_cards := {}
 		var court_replays := {}
 		var act1_travel := 0
@@ -136,11 +136,14 @@ func _run() -> void:
 			if launch.has("variants"): launch.variant=launch.variants.back().value
 			var scene := await _open(session,launch,trio)
 			if scene==null: continue
-			if entry.id in ["card:bone_ritual", "combat22:bone_ritual", "combat23:bone_ritual"]:
+			if entry.id in ["card:bone_ritual", "combat22:bone_ritual", "combat23:bone_ritual", "combat24:bone_ritual"]:
 				var staged: bool = scene.units_layer.has_node("RitualStage")
 				_check(state.active_card_id == "bone_ritual" and staged == (entry.id != "card:bone_ritual"), "Bone Ritual stage isolation " + entry.id)
 				if staged:
-					_check(scene.units_layer.get_node("RitualStage").impact_enabled == (entry.id == "combat23:bone_ritual"), "Enemy contact feedback isolation " + entry.id)
+					_check(scene.units_layer.get_node("RitualStage").impact_enabled == (entry.id != "combat22:bone_ritual"), "Enemy contact feedback isolation " + entry.id)
+				for unit: BattleUnit in scene.units:
+					var expected: bool = entry.id == "combat24:bone_ritual" and unit.team == 0 and unit.visual_role in ["mage", "ranger"]
+					_check(unit.ritual_ranged_poses == expected, "Ranged poses " + entry.id + "/" + unit.visual_role)
 			if entry.id == "art84:grave_bell_arena":
 				var preview := scene.get_node_or_null("GraveBellArenaArtPreview")
 				_check(state.active_card_id == "grave_bell" and is_instance_valid(preview), "Grave Bell candidates mount in actual encounter")
