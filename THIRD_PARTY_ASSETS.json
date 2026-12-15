@@ -3776,6 +3776,32 @@
       "files": {
         "assets/pixel/units/enemy_visual_polish/pallbearer.webp.b64": "4225976a261a483bc13266c9529ba2503cd8e149eb1f0f777a6062b5a9069cbe"
       }
+    },
+    {
+      "id": "act1-crossing-lab-d420-v3-masters",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "b83941a1e0affe4be73fe371cd19d23f6db23b57 / four supplemental pose sheets",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Four original Crossing and Laboratory walk and attack sheets based on project D420 assets. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "assets/source_archive/act1_crossing_lab_d420_v3/README.md",
+      "files": {
+        "assets/source_archive/act1_crossing_lab_d420_v3/audit.py": "7b9ac855167c92a9902ea44f8e956aab286de289c0bb5755d93a8457715060c7",
+        "assets/source_archive/act1_crossing_lab_d420_v3/drowned_ferryman-audit.json": "8ef51f0acaa588e90546eed43c31342aec6051e9d4e14768ece536a0f468af3f",
+        "assets/source_archive/act1_crossing_lab_d420_v3/drowned_hand-audit.json": "46ebf7b573ab17e8e2279998e40dac3d5df00d2345c1c44c0042a7a2745cfa86",
+        "assets/source_archive/act1_crossing_lab_d420_v3/masters/drowned_ferryman.png": "2421639943a69a14b6a4b175ebee569e9951a18e00d41c86561b096c98de14ba",
+        "assets/source_archive/act1_crossing_lab_d420_v3/masters/drowned_hand.png": "5df9c14ac5d0f7709f71cd61ed415ea73e935c1ba6e0cbd57114a77720d9f4fd",
+        "assets/source_archive/act1_crossing_lab_d420_v3/masters/plague_alchemist.png": "92f4a14c932a13cbe3790a3005c29f68f9b8eb0d172b715cc436b3292d16747b",
+        "assets/source_archive/act1_crossing_lab_d420_v3/masters/unstable_homunculus.png": "32cbf2565120b4115650f48867a7da955f264ad1f7f8b9dc7bf567a1dc92b2d8",
+        "assets/source_archive/act1_crossing_lab_d420_v3/pack.sh": "c3f351fae1b48df8165d1b1f4f448f6234111b78424ed493a7353ec75a6673d4",
+        "assets/source_archive/act1_crossing_lab_d420_v3/plague_alchemist-audit.json": "0f763fdb2dbaf88df09efe7ec6ad1866ea2a1c218dadc37a6b852bff99118b68",
+        "assets/source_archive/act1_crossing_lab_d420_v3/prompts.txt": "21768ec0e28780afd5aea7c534b7c2e695155abd53323652692b6d57b164b0a8",
+        "assets/source_archive/act1_crossing_lab_d420_v3/unstable_homunculus-audit.json": "18ee73ad93e61c153e6e38c2c974b76da55704414c7a5a165f0484871d2cf5a1"
+      }
     }
   ],
   "release": {
