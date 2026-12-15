@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Act II · 2026-12-15** — The owner approved [Scout and crossbowman V2](qa/RANGED_20_REVIEW.md) together. Use the two sheets from be20e5f3. Retain contact at index 3 and the D412 Ranger at index 4. Kneeling and the lowered arms are purely visual.
+
 **Act II · 2026-12-15** — The owner approved [Shield V2](qa/SHIELD_20_REVIEW.md) from 0fe2dff0 for `royal_deserter_shield`. Keep contact at index 3. The movement of the shield has no new gameplay effect. Ranged enemies remain a separate review.
 
 **Act II · 2026-12-15** — The owner approved [Cleaver V2](qa/CLEAVER_20_REVIEW.md) from f73a1009 for `road_cleaver`. Keep its 25 poses, unchanged playback and contact at index 3. The shield deserter is a separate review.

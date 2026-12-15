@@ -1,5 +1,7 @@
 ## Southern Road · approved enemy sprites · 2026-12-15
 
+[Scout and crossbowman V2](qa/RANGED_20_REVIEW.md) adopted together from be20e5f3, registered under `act2-scout-v2` and `act2-crossbow-v2`. Previous sheets at cd08194e. Generated source masters and packing at 60ae128b.
+
 [Shield V2](qa/SHIELD_20_REVIEW.md) adopted from 0fe2dff0. The exact runtime file is registered under `act2-shield-v2`. The previous sheet remains available at 4dcb6f82.
 
 [Cleaver V2](qa/CLEAVER_20_REVIEW.md) adopted from f73a1009. The exact runtime atlas is registered under `act2-cleaver-v2`. Original V1 source rows remain archived separately.
