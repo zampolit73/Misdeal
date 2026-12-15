@@ -9,6 +9,8 @@ on:
       - 'scripts/dev/armory_link_*.gd'
       - 'scripts/dev/armory_choreography*.gd'
       - 'scripts/dev/armory_impact.gd'
+      - 'scripts/dev/armory_footwork.gd'
+      - 'scenes/dev/armory_footwork.tscn'
       - 'scenes/dev/armory_impact.tscn'
       - 'scripts/ci/capture_armory_impact.sh'
       - 'scenes/dev/armory_choreography.tscn'
@@ -103,7 +105,7 @@ jobs:
               assert (stream['width'],stream['height'],stream['avg_frame_rate'],int(stream['nb_frames']))==(1280,720,'30/1',row['frames'])
           PY
           sha256sum *.mp4 *.jpg trace.log > evidence.sha256
-      - name: Compare motion and impacts in the trio and solo Knight fights
+      - name: Compare impacts, the lower-line pass and the center crossing
         run: bash scripts/ci/capture_armory_impact.sh
       - name: Preserve native comparison
         if: always()

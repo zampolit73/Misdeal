@@ -1,6 +1,9 @@
 extends RefCounted
 ## Temporary inner silhouette contour, only for a substantially obscured Jack.
 ## Sample actual alpha masks in depth order; never move or reorder combat art.
+# Optional screen-space movement for projected F6 blockers. Jack stays
+# anchored to the floor. Live battles do not use a projected view.
+var projected_offsets := {}
 var _images: Dictionary = {}
 var _edges: Dictionary = {}
 var _overlay: Sprite2D
@@ -66,13 +69,14 @@ func update(units: Array[BattleUnit], layer: Node, enabled: bool, floor_view := 
 	var blockers: Array[Dictionary] = []
 	for actor in units:
 		if not is_instance_valid(actor) or actor == pet or not actor.alive: continue
-		var depth := int((floor_view * actor.position).y) if projected else actor.z_index
+		var point := floor_view * actor.position + Vector2(projected_offsets.get(actor, Vector2.ZERO)) if projected else actor.position
+		var depth := int(point.y) if projected else actor.z_index
 		if depth < pet_depth or (depth == pet_depth and actor.get_index() <= pet.get_index()): continue
 		var other := actor.art_sprite
 		if not is_instance_valid(other) or other.texture == null or not other.is_visible_in_tree() or actor.modulate.a < 0.8: continue
 		var other_transform := other.global_transform
 		if projected:
-			other_transform.origin += floor_view * actor.position - actor.position
+			other_transform.origin += point - actor.position
 		var bounds: Rect2 = other_transform * other.get_rect()
 		if not bounds.intersects(pet_bounds): continue
 		var mask := _image(other)

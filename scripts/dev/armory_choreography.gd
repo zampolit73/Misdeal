@@ -98,7 +98,7 @@ func _submit_actors() -> void:
 		if child is Line2D and child.has_meta("armory_origin"):
 			var origin: Vector2 = child.get_meta("armory_origin")
 			var transform_2d: Transform2D = child.transform
-			transform_2d.origin += view * origin - origin
+			transform_2d.origin += _effect_point(child, origin) - origin
 			RenderingServer.canvas_item_set_transform(child.get_canvas_item(), transform_2d)
 
 func _pose(actor: BattleUnit) -> void:
@@ -230,13 +230,16 @@ func _layout_projected_floats(occupied: Array[Rect2]) -> void:
 			continue
 		var anchor := label.get_parent() as Node2D
 		var origin: Vector2 = anchor.get_meta("armory_origin",anchor.position)
-		var ideal := anchor.global_position + (view * origin - origin) - Vector2(label.size.x * 0.5,label.size.y)
+		var ideal := anchor.global_position + (_effect_point(anchor, origin) - origin) - Vector2(label.size.x * 0.5,label.size.y)
 		var chosen := Rect2(ideal + label.get_meta("lane_offset",Vector2.ZERO),label.size)
 		if not _float_lane_clear(chosen,area,occupied):
 			chosen = _readout_rect(ideal,label.size,occupied,true)
 		label.global_position = chosen.position
 		label.set_meta("lane_offset",chosen.position - ideal)
 		occupied.append(chosen)
+
+func _effect_point(_node: Node2D, origin: Vector2) -> Vector2:
+	return view * origin
 
 func _project_effects() -> void:
 	# Detached numbers keep their original rises. Shift their labels after

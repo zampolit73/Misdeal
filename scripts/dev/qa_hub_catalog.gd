@@ -241,10 +241,17 @@ static func entries() -> Array[Dictionary]:
 	var impact := "res://scenes/dev/armory_impact.tscn"
 	rows.append({"id":"combat12:armory_d", "act":"I", "group":"БОЙ",
 		"title":"ОРУЖЕЙНАЯ · D · ВЕС УДАРА", "scene":impact, "prep":"party", "isolated":true,
-		"search":"combat12 armory", "variant_label":"Расстановка врага",
+		"search":"combat12 combat13 armory", "variant_label":"Расстановка врага",
 		"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
 		"desc":"Расстановка C. У героев разные замахи и отдача. Сильные удары и добивания видны по реакции цели. T заменит приказы примером."})
 	used[impact] = true
+	var footwork := "res://scenes/dev/armory_footwork.tscn"
+	rows.append({"id":"combat13:armory_e", "act":"I", "group":"БОЙ",
+		"title":"ОРУЖЕЙНАЯ · E · ДВИЖЕНИЕ ОТРЯДА", "scene":footwork, "prep":"party", "isolated":true,
+		"search":"combat13 armory", "variant_label":"Расстановка врага",
+		"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
+		"desc":"На нижней линии Караульный обходит доспехи со стороны зрителя. Сравните с D за одного Рыцаря на «Натиске». T заменит приказы примером."})
+	used[footwork] = true
 	for slot in [3,4]:
 		var roman := "III" if slot == 3 else "IV"
 		var trial_id := "diversity49:armory_campaign_"+str(slot)
