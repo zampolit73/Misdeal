@@ -3856,6 +3856,23 @@
       "files": {
         "assets/pixel/units/enemy_visual_polish/bone_warden.webp.b64": "ee969fc7714d8bf55c245ff462766f5f3ce1e896db0063113332e05c497364b1"
       }
+    },
+    {
+      "id": "act1-arena-scale-armory-lab-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "1fff851 + exec-619c7d56 and exec-3f59c96f",
+      "obtained_on": "2026-12-16",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Original project plates only. Internal art comparison, no outside materials. Source terms and release review remain applicable.",
+      "evidence": "docs/qa/arena_scale_pass/v3/README.md",
+      "files": {
+        "docs/qa/arena_scale_pass/v3/armory.webp": "61612fce068803ec257a46ccc239fa741a86b3598822a1b6d7737313a29580c4",
+        "docs/qa/arena_scale_pass/v3/laboratory.webp": "f2f4042af9f8c07748d8179a41dd7f902a3a8564d576d5bdf7f135d1edbf1bc3"
+      }
     }
   ],
   "release": {
