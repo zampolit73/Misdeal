@@ -127,6 +127,32 @@ func _stride(actor: BattleUnit) -> Vector2:
 				return _reach(actor,actor.target,DIRECTIONAL.CLOSE)*(1.0-smoothstep(0.0,0.15,lead))*0.9
 	return super._stride(actor)
 
+# Depth projection can put the watchman on the old side for the first
+# few frames of a crossing. Face the visible opponent and keep that side
+# through the cut, including the first frozen frame and the recovery.
+func _pose(actor: BattleUnit) -> void:
+	super._pose(actor)
+	if actor != flank or not actor.alive:
+		return
+	var sprite := actor.art_sprite
+	var left := sprite.flip_h
+	var mode: String = enemy_modes.get(actor,"")
+	if mode in ["ready","load"] and is_instance_valid(actor.target):
+		var dx := display_point(actor.target).x-display_point(actor).x
+		if absf(dx)>24.0:
+			left = dx<0.0
+	elif mode in ["contact","recover"] and swings.has(actor):
+		var swing: Dictionary = swings[actor]
+		if swing.at == combat_elapsed:
+			var dx := display_point(targets[actor]).x-display_point(actor).x
+			if absf(dx)>24.0 and (dx<0.0) != left:
+				swing.projected_left = dx<0.0
+		left = swing.get("projected_left",left)
+	if left != sprite.flip_h:
+		actor._set_facing_left(left)
+		sprite.offset.x *= -1.0
+		actor.rim_sprite.offset.x *= -1.0
+
 func _pose_actors() -> void:
 	super._pose_actors()
 	if not combat_live or battle_finished or not directional_ready:
