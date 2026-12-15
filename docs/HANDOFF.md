@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Death Wager guard · 2026-12-16** [Death Wager](qa/DEATH_WAGER_GUARD.md) guard clearance checked at 30, 60 and 120 Hz. Use the Ranger-led pack with Assault in the campaign to see the change. F6 retains the original control. Remaining cover involves Bone Thralls. Review hound_trio / staged. [Comparison data](qa/jack_guard_visibility.csv)
+
 **Act II arenas · 2026-12-16** [V5 adopted](qa/arena_scale_pass/red_sails_v5.md) for both Red Sails fights. The next comparisons are Broken Signpost and White Dust in qa/act2-style-road-v6. Keep Theatre V4 separate. Travel plates remain unchanged.
 
 **Death Wager visibility · 2026-12-16** [Death Wager](qa/DEATH_WAGER_VISIBILITY.md) verified in 33 matched fixtures. Review pack / assault for the highest remaining overlap. For the campaign presentation use F5. The regular F6 card retains the prior layout. [Pair data](qa/death_wager_visibility.csv)

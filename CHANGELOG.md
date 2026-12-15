@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Death Wager guard · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_GUARD.md) the guard gives Jack and the Knight room to stay visible when their attacks meet.
+
 **Act II arenas · 2026-12-16** [Closing Market and False Receipt](docs/qa/arena_scale_pass/red_sails_v5.md) use new light and materials, smaller stalls and lower mooring posts. Travel and combat rules are unchanged.
 
 **Death Wager visibility · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_VISIBILITY.md), the two Bone Thralls approach on opposite sides of the Crypt Guard so the party stays visible while pursuing archers.
