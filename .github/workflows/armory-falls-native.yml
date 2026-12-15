@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/armory-falls-native.yml'
       - 'scripts/dev/armory_falls.gd'
+      - 'scripts/dev/armory_result_smoke.gd'
       - 'scenes/dev/armory_falls.tscn'
       - 'scripts/dev/armory_choreography_audit.gd'
       - 'scripts/ci/capture_armory_falls.sh'
@@ -38,6 +39,14 @@ jobs:
           fi
           XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit >"$out/import.log" 2>&1
           if grep -E 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$out/import.log"; then exit 1; fi
+      - name: Verify skip input, result button, restart and loss
+        shell: bash
+        run: |
+          set -euo pipefail
+          XDG_DATA_HOME=$(mktemp -d) timeout 120s "$GODOT" --headless --path . --fixed-fps 60 \
+            --script res://scripts/dev/armory_result_smoke.gd 2>&1 | tee "$OUT/controls.log"
+          if grep -E 'SCRIPT ERROR|ERROR:|Assertion failed' "$OUT/controls.log"; then exit 1; fi
+          grep -q '^ARMORY_RESULT_SMOKE .*"failures":0' "$OUT/controls.log"
       - name: Record collapses, the last contact and the victory panel at 60 FPS
         run: bash scripts/ci/capture_armory_falls.sh falls
       - name: Preserve native comparison

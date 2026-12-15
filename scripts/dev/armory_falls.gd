@@ -36,7 +36,9 @@ func _show_verdict() -> void:
 	$ResultOverlay.show()
 	_ink.queue_redraw()
 
-func _unhandled_input(event: InputEvent) -> void:
+# The full-screen battle Control consumes pointer events before unhandled
+# input. Capture the skip first so it cannot click through to the result.
+func _input(event: InputEvent) -> void:
 	if ending and (event.is_action_pressed("ui_accept") or
 			(event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or
 			(event is InputEventScreenTouch and event.pressed)):
@@ -81,9 +83,9 @@ func _pose_actors() -> void:
 			cel += 1
 		victim.art_sprite.texture = victim.sprite_frames.get_frame_texture("death",cel)
 		victim._sync_rim_visual()
-		# A body never paints over a surviving fighter. Children and shadow
-		# stay on the original node and still use the normal death fade.
-		if age == 0.0 and not fall.has("blade") and is_instance_valid(knight) and knight.alive and targets.get(knight) == victim and 				strikes.get(knight) == fall.at and contacts[victim].role == "knight" and not impacts.has(knight):
+		if (age == 0.0 and not fall.has("blade") and is_instance_valid(knight) and knight.alive
+				and targets.get(knight) == victim and strikes.get(knight) == fall.at
+				and contacts[victim].role == "knight" and not impacts.has(knight)):
 			_last_cut(victim,fall)
 		if ending and fall.has("blade") and age < 0.37:
 			_lower_blade(fall,age)
@@ -92,6 +94,7 @@ func _pose_actors() -> void:
 			var front := 19.0 if victim == flank else (27.0 if victim == smith else 14.0)
 			fall.landing = (display_point(victim)+Vector2(side*front,BattleUnit.FLOOR_CONTACT_Y)).round()
 
+# Lower late poses behind surviving fighters without moving the nodes.
 func _submit_actors() -> void:
 	super._submit_actors()
 	for victim: BattleUnit in falls:
