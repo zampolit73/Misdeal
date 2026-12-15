@@ -1,7 +1,7 @@
-name: Act I combat pace
+name: Act I route frames
 on:
   push:
-    branches: [qa/act1-combat-pace-25]
+    branches: [qa/act1-combat-pace-frames]
 permissions:
   contents: read
 jobs:
@@ -38,9 +38,14 @@ jobs:
           out="$RUNNER_TEMP/results"
           git rev-parse HEAD > "$out/revision.txt"
           fail=0
-          for mode in control front hunt; do
+          sed -i 's/if DisplayServer.get_name()=="headless": RenderingServer.frame_post_draw.emit()/RenderingServer.frame_post_draw.emit()/' scripts/dev/act1_control_run.gd
+          if ! command -v xvfb-run >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri; fi
+          export LIBGL_ALWAYS_SOFTWARE=1
+          for mode in control front; do
+            export SHOTS="$out/$mode"
+            mkdir -p "$SHOTS"
             log="$out/$mode.log"
-            XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-XXXXXXXX) timeout 300 "$GODOT" --headless --fixed-fps 60 --audio-driver Dummy --script scripts/dev/act1_pace_run.gd -- "$ROLE" "$SEED" "$POLICY" "$BOSS" "$mode" > "$log" 2>&1 || fail=1
+            XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-XXXXXXXX) timeout 360 xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' "$GODOT" --windowed --resolution 1280x720 --rendering-method gl_compatibility --disable-render-loop --fixed-fps 60 --audio-driver Dummy --script scripts/dev/act1_pace_run.gd -- "$ROLE" "$SEED" "$POLICY" "$BOSS" "$mode" > "$log" 2>&1 || fail=1
             grep -E '^SCRIPT ERROR|^ERROR|^CONTROL .*"kind":"summary"' "$log" | cut -c1-220 | head -5 || true
             grep -q '"status":"ended"' "$log" || fail=1
           done
@@ -48,6 +53,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pace-${{ matrix.role }}
+          name: frames-${{ matrix.role }}
           path: ${{ runner.temp }}/results/
           retention-days: 14

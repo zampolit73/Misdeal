@@ -13,6 +13,18 @@ var attacks := 0
 var enemy_attacks := 0
 var end_logged := false
 var observed := {}
+var shot_keys := {}
+
+func _shot(scene: Node, tag: String) -> void:
+	var key := str(scene.get_instance_id()) + tag
+	if shot_keys.has(key): return
+	shot_keys[key] = true
+	RenderingServer.force_draw(false)
+	var image := root.get_texture().get_image()
+	var filename := "%06d-%02d-%s-%s.jpg" % [total_frames, state.cards_resolved+1, state.active_card_id, tag]
+	if image.save_jpg(OS.get_environment("SHOTS").path_join(filename), 0.93) != OK:
+		push_error("Frame save failed")
+	_log("still", {"file":filename,"time":scene.combat_elapsed if scene.scene_file_path.ends_with("battle.tscn") else 0.0})
 
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -53,6 +65,11 @@ func _observe_units(scene: Node) -> Array:
 
 func _control_scene_action(scene: Node, path: String) -> bool:
 	if path != "battle" or scene.warden_intro != null: return false
+	if scene.combat_live and not scene.battle_finished:
+		if first_contact >= 0.0 and scene.combat_elapsed >= first_contact + 0.08: _shot(scene, "hit")
+		if scene.combat_elapsed >= 4.0: _shot(scene, "four")
+		if scene.combat_elapsed >= 9.0: _shot(scene, "nine")
+		if scene.combat_elapsed >= 15.0: _shot(scene, "fifteen")
 	var id: int = scene.get_instance_id()
 	var key := str(id) + ("-2" if scene.wave_intermission else "-1")
 	if scene.battle_finished:
@@ -66,6 +83,7 @@ func _control_scene_action(scene: Node, path: String) -> bool:
 		var driver: Node = scene.combat_plan_controller
 		if driver == null or not driver.ui.start_button.is_visible_in_tree() or driver.ui.start_button.disabled or key == last_wave: return false
 		last_wave = key
+		_shot(scene, "wave" if scene.wave_intermission else "ready")
 		var eid: String = scene.encounter.encounter_id
 		if fight != scene:
 			fight = scene
