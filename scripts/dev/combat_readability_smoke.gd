@@ -170,10 +170,78 @@ func _run() -> void:
 		await process_frame
 		await process_frame
 	await _warden_anticipation()
+	await _marionette_anticipation()
 	await _campaign_ranged_roles()
 	await _qa_routes()
 	print("COMBAT_READABILITY: ", checks - failures.size(), "/", checks)
 	quit(0 if failures.is_empty() else 1)
+
+func _marionette_anticipation() -> void:
+	var dt := 1.0 / 60.0
+	_fixture(true, true)
+	var puppet := _unit("bone_marionette", 1, Vector2(480, 330), true)
+	var mage := _unit("mage", 0, Vector2(300, 330))
+	var reach := puppet.attack_range + mage.body_radius
+	var hp := mage.hp
+	var row: Array[Texture2D] = []
+	for i in 6:
+		row.append(puppet.sprite_frames.get_frame_texture("attack", i))
+	puppet.target = mage
+	puppet.attack_cooldown = 0.03
+	puppet._process(dt)
+	_check(puppet.art_sprite.texture not in row, "Marionette: no distant threat")
+	mage.position = puppet.position - Vector2(reach + 11.0, 0)
+	puppet._process(dt)
+	_check(puppet.visual_moving and puppet.art_sprite.texture == row[1], "Marionette: lift knee on the last step")
+	_check(is_equal_approx(puppet.attack_cooldown, 0.03) and mage.hp == hp, "Marionette: movement does not advance contact")
+	puppet._play_hit_feedback(mage.global_position, "mage", true)
+	puppet.apply_hit_stop(0.02)
+	puppet._process(dt)
+	_check(puppet.hit_flash_time > 0.0 and puppet.frame_state == "hit" and puppet.art_sprite.texture == row[1], "Marionette: retain step through impact freeze")
+	puppet._process(dt)
+	mage.position.x -= 120.0
+	puppet._process(dt)
+	_check(puppet.art_sprite.texture not in row, "Marionette: break approach when target moves away")
+	mage.position = puppet.position - Vector2(reach - 1.0, 0)
+	puppet.attack_cooldown = 0.153
+	puppet._play_hit_feedback(mage.global_position, "ranger")
+	for i in 9:
+		puppet._process(dt)
+		var pose := 1 if i < 2 else (2 if i < 5 else 4)
+		_check(puppet.art_sprite.texture == row[pose] and mage.hp == hp, "Marionette: preparation through recoil, tick %d" % i)
+	puppet._process(dt)
+	_check(puppet.art_sprite.texture == row[5] and mage.hp < hp, "Marionette: full reach coincides with damage")
+	var after := mage.hp
+	for i in 8:
+		puppet._process(dt)
+	_check(puppet.art_sprite.texture == row[3] and mage.hp == after, "Marionette: retract once without another hit")
+	puppet._play_hit_feedback(mage.global_position, "mage")
+	puppet._process(dt)
+	_check(puppet.frame_state == "hit" and puppet.art_sprite.texture not in row, "Marionette: later recoil owns its pose")
+	await _close_fixture()
+
+	_fixture(true, true)
+	puppet = _unit("bone_marionette", 1, Vector2(480, 330), true)
+	mage = _unit("mage", 0, Vector2(415, 330))
+	puppet.target = mage
+	puppet.attack_cooldown = 0.1
+	puppet._process(dt)
+	_check(puppet.art_sprite.texture == row[2], "Marionette: crouch with a valid target")
+	mage.alive = false
+	puppet._process(dt)
+	_check(puppet.target == null and puppet.art_sprite.texture not in row, "Marionette: clear cancelled attack on lost target")
+	await _close_fixture()
+
+	for polished in [false, true]:
+		_fixture(not polished, true)
+		puppet = _unit("bone_marionette", 1, Vector2(480, 330), polished)
+		mage = _unit("mage", 0, Vector2(415, 330))
+		puppet.target = mage
+		puppet.attack_cooldown = 0.06
+		puppet._process(dt)
+		_check(puppet.art_sprite.texture != puppet.sprite_frames.get_frame_texture("attack", 4), "Marionette: preserve legacy and disabled feedback")
+		await _close_fixture()
+
 
 func _warden_anticipation() -> void:
 	# Real movement, recovery, cooldown and contact in a deterministic live fixture.
