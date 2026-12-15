@@ -218,6 +218,70 @@
   ],
   "new_resources": [
     {
+      "id": "act1-skeleton-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "a64ccf93fdfcc33a1022778732d910ef8ce7c97b",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Four original move and attack sheets based on existing project D420 art. Internal review only. Existing asset rights and commercial review still apply.",
+      "evidence": "docs/qa/MELEE_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/skeleton.webp.b64": "da76a7f725f6b26af3254107dea4d524b11ff3014a6071d79d760d76fe9eb4a9"
+      }
+    },
+    {
+      "id": "act1-crypt-guard-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "a64ccf93fdfcc33a1022778732d910ef8ce7c97b",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Four original move and attack sheets based on existing project D420 art. Internal review only. Existing asset rights and commercial review still apply.",
+      "evidence": "docs/qa/MELEE_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/crypt_guard.webp.b64": "58d66299218a2cb1385b21597aa6929a5aa3ca69e88dcb5a6234a8dafd70ce5a"
+      }
+    },
+    {
+      "id": "act1-bone-thrall-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "a64ccf93fdfcc33a1022778732d910ef8ce7c97b",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Four original move and attack sheets based on existing project D420 art. Internal review only. Existing asset rights and commercial review still apply.",
+      "evidence": "docs/qa/MELEE_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/bone_thrall.webp.b64": "e3d13e0a659266b414545c9830c6de803970cb47b1d6624ea0135c0c0233a8ef"
+      }
+    },
+    {
+      "id": "act1-ossuary-lamb-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "a64ccf93fdfcc33a1022778732d910ef8ce7c97b",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Four original move and attack sheets based on existing project D420 art. Internal review only. Existing asset rights and commercial review still apply.",
+      "evidence": "docs/qa/MELEE_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/ossuary_lamb.webp.b64": "4465e7314f2f070726c4d1c9aaecfca24ea83f436b0a4c57a8f9d26c6e3f77d2"
+      }
+    },
+    {
       "id": "act2-medic-v2",
       "status": "verified",
       "origin": "generated",
