@@ -2,10 +2,16 @@ extends "res://scripts/dev/armory_melee.gd"
 ## G, Armory only. Use the existing six painted attack cels and battle clock.
 ## Only the primary HP-loss event can start the follow-through.
 const LOAD := {"knight":0.40, "ranger":0.32, "mage":0.59}
-const CRYSTAL := {1:Vector2(19,-36),2:Vector2(22,-36),3:Vector2(12,-32),4:Vector2(20,-31)}
+# Texture-local offsets from the center of the approved D412 cels.
+# The archive atlas has different hands and crystal positions.
+const CRYSTAL := {1:Vector2(18.5,-29),2:Vector2(20.5,-31),4:Vector2(27.5,-35)}
+const BOW_GRIP := Vector2(24,-5)
+const FULL_DRAW := Vector2(23,-11)
+const STEEL_TIP := Vector2(41.5,7.5)
 var preparing := {}
 var releases := {}
 var companion: BattleUnit
+var styled: Array[BattleUnit] = []
 
 func _ready() -> void:
 	super._ready()
@@ -16,10 +22,12 @@ func _ready() -> void:
 	for actor: BattleUnit in units:
 		if actor.visual_role == "jack":
 			companion = actor
+		elif actor.visual_role in HEROES and MisdealUnitAnimationLibrary.is_approved_hero_frames(actor.visual_role,actor.sprite_frames):
+			styled.append(actor)
 
 func _on_hit(actor: BattleUnit, victim: BattleUnit, loss: float) -> void:
 	super._on_hit(actor,victim,loss)
-	if loss <= 0.0 or not is_instance_valid(actor) or actor.visual_role not in HEROES:
+	if loss <= 0.0 or actor not in styled:
 		return
 	if targets.get(actor) != victim or strikes.get(actor) != combat_elapsed:
 		return
@@ -62,7 +70,7 @@ func _pose(actor: BattleUnit) -> void:
 	super._pose(actor)
 	preparing.erase(actor)
 	var role := actor.visual_role
-	if not combat_live or battle_finished or not actor.alive or role not in HEROES:
+	if not combat_live or battle_finished or not actor.alive or actor not in styled:
 		return
 	if actor.frame_state == "hit" or actor.sprite_frames == null:
 		return
@@ -117,7 +125,7 @@ func _follow_through(actor: BattleUnit, age: float, side: float) -> bool:
 			# then let the shield settle instead of snapping back to idle.
 			if age < 0.055:
 				if not release.has("origin"):
-					release.origin = _anchor(actor,Vector2(40,6))
+					release.origin = _anchor(actor,STEEL_TIP)
 					release.boot = display_point(actor)+Vector2(side*15,BattleUnit.FLOOR_CONTACT_Y)
 			elif age < 0.21:
 				var weight := 1.0-smoothstep(0.10,0.21,age)
@@ -132,7 +140,7 @@ func _follow_through(actor: BattleUnit, age: float, side: float) -> bool:
 			var recoil := 1.0-smoothstep(0.015,0.13,age)
 			_paint(actor,4 if age < 0.08 else (5 if age < 0.19 else 0),Vector2(-side*7.0*recoil,0))
 			if not release.has("origin"):
-				release.origin = _anchor(actor,Vector2(35,-5))
+				release.origin = _anchor(actor,BOW_GRIP)
 		"mage":
 			var reach := 1.0-smoothstep(0.07,0.38,age)
 			_paint(actor,4 if age < 0.15 else (3 if age < 0.28 else 5),Vector2(side*11.0,2.0)*reach)
@@ -168,7 +176,7 @@ func _draw_contact() -> void:
 		if actor.visual_role == "mage":
 			_gather(_anchor(actor,CRYSTAL[p.cel]),p.progress)
 		elif actor.visual_role == "ranger" and p.cel == 3:
-			var nock := _anchor(actor,Vector2(26,-15))
+			var nock := _anchor(actor,FULL_DRAW)
 			var glow := smoothstep(0.54,0.91,p.progress)
 			_ink.draw_rect(Rect2(nock-Vector2(2,2),Vector2(4,4)),Color(1.0,0.88,0.57,glow))
 	for actor: BattleUnit in releases:
@@ -211,9 +219,9 @@ func _gather(center: Vector2, t: float) -> void:
 func _burst(center: Vector2, t: float) -> void:
 	for i in 7:
 		var ray := Vector2.from_angle(0.21+i*TAU/7.0)
-		var size := 25.0 if i%2 else 36.0
+		var size := 18.0 if i%2 else 27.0
 		var tip := center+ray*size
 		var base := center+ray*(3.0+(size-3.0)*t)
-		_chip(base.round(),tip.round(),3.6*(1.0-t),Color(0.81,0.59,1.0,1.0-t))
+		_chip(base.round(),tip.round(),2.9*(1.0-t),Color(0.78,0.52,1.0,1.0-t))
 		if t < 0.40:
-			_chip(base.round(),tip.round(),1.6,Color(1.0,0.93,1.0,1.0-t*2.5))
+			_chip(base.round(),tip.round(),1.2,Color(1.0,0.93,1.0,1.0-t*2.5))
