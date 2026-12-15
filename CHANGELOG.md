@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act I QA · 2026-12-15** — Compared [four melee enemies](docs/qa/MELEE_D420_30_REVIEW.md) in the Warden, Crypt Guard, Last Bell and Bone Shepherd battles. Separate review sheets update walking and attacking. Main retains D420 pending art selection.
+
 **Act II · 2026-12-15** — Adopted the [field medic, trapper and cutthroat V2](docs/qa/ROAD_TRIO_20_REVIEW.md), completing the eleven Southern Road enemy sprites. Combat and audio timing remain unchanged.
 
 **Act II QA · 2026-12-15** — Compared [the field medic, trapper and cutthroat](docs/qa/ROAD_TRIO_20_REVIEW.md) across seven paired encounters. The medic carries visible bandages, the trapper wears a light loop and the cutthroat wears a red scarf. The comparison branch preserves the reviewed sheets.

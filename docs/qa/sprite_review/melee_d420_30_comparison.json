@@ -1,0 +1,1118 @@
+{
+  "base": "e4c09acfb21100897c088f6dafb1aec3da1a7bfc",
+  "origin": "a64ccf93fdfcc33a1022778732d910ef8ce7c97b",
+  "scope": "Godot 4.7.2, GL Compatibility, Linux. Four isolated native F6 routes at two sizes, seed 713. Movie Maker at 60 Hz, half-rate viewport samples for small windows. No full campaign or performance claim.",
+  "pixel_check": "For each sampled PNG, compare all channels. Compute union of visible affected roles at p.x, p.y+36-44.5*y_scale. Half extents = 48*scale+13 in game coordinates, viewport scaled at 0.75 or 1. Separately count remaining differences outside the active Warden floor ring (radii 51 and 17 at p.y + 36, scaled by root; see scripts/battle/unit.gd).",
+  "captures": {
+    "1280x720-bone_warden": {
+      "live": {
+        "art": "live",
+        "role": "skeleton",
+        "route": "bone_warden",
+        "revision": "056c09eabca98171b6f9844ef913b0b3733f88a7",
+        "run": 49489009317,
+        "size": "1280x720",
+        "artifact": "melee-live-1280x720-bone_warden",
+        "artifact_id": 16854044364,
+        "artifact_sha256": "e85c17fb7b18f565a87671e017d0f900f5aea0c7454ed43e3359b9889afe723e",
+        "manifest_files": 56,
+        "stills": 49,
+        "atlas_b64_sha256": "bf296db5845df97fe808ee775534b229f4a26b6afe6cee3b1335dc48db681575",
+        "event_rows": 8983,
+        "events_sha256": "21c9a9ce711915f30d69f4deb708d8cc5b12f8faebead7cdf2b17adcfd747a55",
+        "mixer_sha256": "fee3d7d9c096bef504ec618b4f556efb9a1314ed7168c0989878cee33eb8d959",
+        "frames": 1279,
+        "scale": 1.35125005245209,
+        "contact_index": 3,
+        "attack_frames": [
+          354,
+          418
+        ],
+        "targets": [
+          "mage",
+          "mage"
+        ],
+        "result": {
+          "engine_frame": 1157,
+          "result_label": "ПОСЛЕДНЯЯ СДЕЛКА",
+          "route": "bone_warden",
+          "sample": 1152,
+          "type": "natural_result",
+          "won": false
+        },
+        "distinct_cels": 23,
+        "unseen": [
+          "attack1",
+          "attack2"
+        ],
+        "max_sole_error": 0.130645751953125,
+        "gameplay_sha256": "7f2c128723a33819ca5c4019f11d37bd2a5b8ee819bc9f1a4cf1eb61cbc4e4d0",
+        "non_mixer_rows": 8828,
+        "non_mixer_sha256": "66ccad00a62d902e55f4098d2dea4cfcb9773d51c30bf52af025a710210751de"
+      },
+      "v3": {
+        "art": "v3",
+        "role": "skeleton",
+        "route": "bone_warden",
+        "revision": "d91e55ddc35480754dbfc196697cb3ef32a98785",
+        "run": 49489691418,
+        "size": "1280x720",
+        "artifact": "melee-v3-1280x720-bone_warden",
+        "artifact_id": 16855696758,
+        "artifact_sha256": "055b7f3a258b1b51274a96fc98e15491e29170c94e20622dc0eb0b734eac7553",
+        "manifest_files": 56,
+        "stills": 49,
+        "atlas_b64_sha256": "da76a7f725f6b26af3254107dea4d524b11ff3014a6071d79d760d76fe9eb4a9",
+        "event_rows": 8983,
+        "events_sha256": "21c9a9ce711915f30d69f4deb708d8cc5b12f8faebead7cdf2b17adcfd747a55",
+        "mixer_sha256": "fee3d7d9c096bef504ec618b4f556efb9a1314ed7168c0989878cee33eb8d959",
+        "frames": 1279,
+        "scale": 1.35125005245209,
+        "contact_index": 3,
+        "attack_frames": [
+          354,
+          418
+        ],
+        "targets": [
+          "mage",
+          "mage"
+        ],
+        "result": {
+          "engine_frame": 1157,
+          "result_label": "ПОСЛЕДНЯЯ СДЕЛКА",
+          "route": "bone_warden",
+          "sample": 1152,
+          "type": "natural_result",
+          "won": false
+        },
+        "distinct_cels": 23,
+        "unseen": [
+          "attack1",
+          "attack2"
+        ],
+        "max_sole_error": 0.130645751953125,
+        "gameplay_sha256": "7f2c128723a33819ca5c4019f11d37bd2a5b8ee819bc9f1a4cf1eb61cbc4e4d0",
+        "non_mixer_rows": 8828,
+        "non_mixer_sha256": "66ccad00a62d902e55f4098d2dea4cfcb9773d51c30bf52af025a710210751de"
+      },
+      "exact_log": true,
+      "exact_audio": true,
+      "pixels": {
+        "different_stills": 39,
+        "changed_pixels": 166923,
+        "outside_sprites": 13590,
+        "outside_sprites_and_boss_ring": 0
+      }
+    },
+    "960x540-bone_warden": {
+      "live": {
+        "art": "live",
+        "role": "skeleton",
+        "route": "bone_warden",
+        "revision": "056c09eabca98171b6f9844ef913b0b3733f88a7",
+        "run": 49489009317,
+        "size": "960x540",
+        "artifact": "melee-live-960x540-bone_warden",
+        "artifact_id": 16855302014,
+        "artifact_sha256": "c57443d6b605577b6708c00528103f06f176165444f40161375d1cc1a30658cb",
+        "manifest_files": 57,
+        "stills": 49,
+        "atlas_b64_sha256": "bf296db5845df97fe808ee775534b229f4a26b6afe6cee3b1335dc48db681575",
+        "event_rows": 8983,
+        "events_sha256": "35ec53dae6b6fc1a92c4487cc19ff776e35d4a7527f3fe3bb1c42e293ae6ab81",
+        "mixer_sha256": "aa1b244ddb0ece0aebb296f547cd7b14bda0c03b605c32dc69cc5a0af0821816",
+        "frames": 1279,
+        "scale": 1.35125005245209,
+        "contact_index": 3,
+        "attack_frames": [
+          354,
+          418
+        ],
+        "targets": [
+          "mage",
+          "mage"
+        ],
+        "result": {
+          "engine_frame": 1157,
+          "result_label": "ПОСЛЕДНЯЯ СДЕЛКА",
+          "route": "bone_warden",
+          "sample": 1152,
+          "type": "natural_result",
+          "won": false
+        },
+        "distinct_cels": 23,
+        "unseen": [
+          "attack1",
+          "attack2"
+        ],
+        "max_sole_error": 0.130645751953125,
+        "gameplay_sha256": "7f2c128723a33819ca5c4019f11d37bd2a5b8ee819bc9f1a4cf1eb61cbc4e4d0",
+        "non_mixer_rows": 8828,
+        "non_mixer_sha256": "6b25ae55b3ac8f6ed80f1d07df105b013b43fc16404dced668661f7b6eaef32f"
+      },
+      "v3": {
+        "art": "v3",
+        "role": "skeleton",
+        "route": "bone_warden",
+        "revision": "d91e55ddc35480754dbfc196697cb3ef32a98785",
+        "run": 49489691418,
+        "size": "960x540",
+        "artifact": "melee-v3-960x540-bone_warden",
+        "artifact_id": 16855087859,
+        "artifact_sha256": "c16622da42ea75af76c776d7a96f1c1e2c100152dbd8724376594a4a11f9914c",
+        "manifest_files": 57,
+        "stills": 49,
+        "atlas_b64_sha256": "da76a7f725f6b26af3254107dea4d524b11ff3014a6071d79d760d76fe9eb4a9",
+        "event_rows": 8983,
+        "events_sha256": "35ec53dae6b6fc1a92c4487cc19ff776e35d4a7527f3fe3bb1c42e293ae6ab81",
+        "mixer_sha256": "aa1b244ddb0ece0aebb296f547cd7b14bda0c03b605c32dc69cc5a0af0821816",
+        "frames": 1279,
+        "scale": 1.35125005245209,
+        "contact_index": 3,
+        "attack_frames": [
+          354,
+          418
+        ],
+        "targets": [
+          "mage",
+          "mage"
+        ],
+        "result": {
+          "engine_frame": 1157,
+          "result_label": "ПОСЛЕДНЯЯ СДЕЛКА",
+          "route": "bone_warden",
+          "sample": 1152,
+          "type": "natural_result",
+          "won": false
+        },
+        "distinct_cels": 23,
+        "unseen": [
+          "attack1",
+          "attack2"
+        ],
+        "max_sole_error": 0.130645751953125,
+        "gameplay_sha256": "7f2c128723a33819ca5c4019f11d37bd2a5b8ee819bc9f1a4cf1eb61cbc4e4d0",
+        "non_mixer_rows": 8828,
+        "non_mixer_sha256": "6b25ae55b3ac8f6ed80f1d07df105b013b43fc16404dced668661f7b6eaef32f"
+      },
+      "exact_log": true,
+      "exact_audio": true,
+      "pixels": {
+        "different_stills": 39,
+        "changed_pixels": 94202,
+        "outside_sprites": 6949,
+        "outside_sprites_and_boss_ring": 0
+      }
+    },
+    "1280x720-crypt_guard": {
+      "live": {
+        "art": "live",
+        "role": "crypt_guard",
+        "route": "crypt_guard",
+        "revision": "056c09eabca98171b6f9844ef913b0b3733f88a7",
+        "run": 49489009317,
+        "size": "1280x720",
+        "artifact": "melee-live-1280x720-crypt_guard",
+        "artifact_id": 16855036844,
+        "artifact_sha256": "332faf188541c37e745e2dcafd698ef0f7ec76b4b73e4b94243aea929ef6cae9",
+        "manifest_files": 37,
+        "stills": 30,
+        "atlas_b64_sha256": "98b350fe79aff97f03b6b2aa3353495599a9eebf5c4ca151c16978501bc37d6d",
+        "event_rows": 4908,
+        "events_sha256": "6165b9a85eb27cb04a4cddc404c14506089deb45a7ddd3e43645687133221a6a",
+        "mixer_sha256": "28b6a45bd9dcec674b1596da3298da28768e8208ca35f365cec15c3efc776ce1",
+        "frames": 784,
+        "scale": 1.56449997425079,
+        "contact_index": 3,
+        "attack_frames": [
+          436,
+          527,
+          614
+        ],
+        "targets": [
+          "mage",
+          "mage",
+          "knight"
+        ],
+        "result": {
+          "engine_frame": 662,
+          "result_label": "ПОБЕДА",
+          "route": "crypt_guard",
+          "sample": 657,
+          "type": "natural_result",
+          "won": true
+        },
+        "distinct_cels": 23,
+        "unseen": [
+          "attack4",
+          "attack5"
+        ],
+        "max_sole_error": 0.3797607421875,
+        "gameplay_sha256": "a584fd2d044102a8ab5cc702421e214fff3a5c1ec615bf44872adc7c68794ff8",
+        "non_mixer_rows": 4830,
+        "non_mixer_sha256": "fe327959bdaf3a6f13bcbb0db7fc5e89320f7ac58fe013036cde9fc20b986cab"
+      },
+      "v3": {
+        "art": "v3",
+        "role": "crypt_guard",
+        "route": "crypt_guard",
+        "revision": "d91e55ddc35480754dbfc196697cb3ef32a98785",
+        "run": 49489691418,
+        "size": "1280x720",
+        "artifact": "melee-v3-1280x720-crypt_guard",
+        "artifact_id": 16856275572,
+        "artifact_sha256": "12db4de2dd618245071ddb29516a7f5bf800dde8592a7ce88720c1ff14c7ff24",
+        "manifest_files": 37,
+        "stills": 30,
+        "atlas_b64_sha256": "58d66299218a2cb1385b21597aa6929a5aa3ca69e88dcb5a6234a8dafd70ce5a",
+        "event_rows": 4908,
+        "events_sha256": "d4a248622dbe680882d91a84ec5c32545558477b5b9cc57645e8dc390cd5af9c",
+        "mixer_sha256": "9712b40a249a2e396af5b2d76ca5b58d0a19bfc116cf19d53c21665cfcd96fe2",
+        "frames": 784,
+        "scale": 1.56449997425079,
+        "contact_index": 3,
+        "attack_frames": [
+          436,
+          527,
+          614
+        ],
+        "targets": [
+          "mage",
+          "mage",
+          "knight"
+        ],
+        "result": {
+          "engine_frame": 662,
+          "result_label": "ПОБЕДА",
+          "route": "crypt_guard",
+          "sample": 657,
+          "type": "natural_result",
+          "won": true
+        },
+        "distinct_cels": 23,
+        "unseen": [
+          "attack4",
+          "attack5"
+        ],
+        "max_sole_error": 0.3797607421875,
+        "gameplay_sha256": "a584fd2d044102a8ab5cc702421e214fff3a5c1ec615bf44872adc7c68794ff8",
+        "non_mixer_rows": 4830,
+        "non_mixer_sha256": "fe327959bdaf3a6f13bcbb0db7fc5e89320f7ac58fe013036cde9fc20b986cab"
+      },
+      "exact_log": false,
+      "exact_audio": false,
+      "changed_cues": [
+        [
+          {
+            "displaced_priority": 0,
+            "disposition": "played",
+            "engine_frame": 241,
+            "event": "enemy_step",
+            "family": "enemy_step",
+            "role": "bone_thrall",
+            "route": "crypt_guard",
+            "sample": 236,
+            "type": "cue",
+            "voice": 3
+          },
+          {
+            "displaced_priority": 0,
+            "disposition": "throttled",
+            "engine_frame": 241,
+            "event": "enemy_step",
+            "family": "enemy_step",
+            "role": "bone_thrall",
+            "route": "crypt_guard",
+            "sample": 236,
+            "type": "cue",
+            "voice": -1
+          }
+        ],
+        [
+          {
+            "displaced_priority": 0,
+            "disposition": "throttled",
+            "engine_frame": 243,
+            "event": "enemy_step",
+            "family": "enemy_step",
+            "role": "crypt_guard",
+            "route": "crypt_guard",
+            "sample": 238,
+            "type": "cue",
+            "voice": -1
+          },
+          {
+            "displaced_priority": 0,
+            "disposition": "played",
+            "engine_frame": 243,
+            "event": "enemy_step",
+            "family": "enemy_step",
+            "role": "crypt_guard",
+            "route": "crypt_guard",
+            "sample": 238,
+            "type": "cue",
+            "voice": 3
+          }
+        ]
+      ],
+      "difference": {
+        "stereo_samples": 6382,
+        "rate": 48000,
+        "start_seconds": 4.022708333333333,
+        "end_seconds": 4.162354166666667
+      },
+      "pixels": {
+        "different_stills": 12,
+        "changed_pixels": 161082,
+        "outside_sprites": 0,
+        "outside_sprites_and_boss_ring": 0
+      }
+    },
+    "960x540-crypt_guard": {
+      "live": {
+        "art": "live",
+        "role": "crypt_guard",
+        "route": "crypt_guard",
+        "revision": "056c09eabca98171b6f9844ef913b0b3733f88a7",
+        "run": 49489009317,
+        "size": "960x540",
+        "artifact": "melee-live-960x540-crypt_guard",
+        "artifact_id": 16855132003,
+        "artifact_sha256": "85597deb1514eef01ffe464b6e26d07d4a6bb05c7dca9be52977bc9e4d97cd42",
+        "manifest_files": 38,
+        "stills": 30,
+        "atlas_b64_sha256": "98b350fe79aff97f03b6b2aa3353495599a9eebf5c4ca151c16978501bc37d6d",
+        "event_rows": 4908,
+        "events_sha256": "129e8397031a76aa94ab943936bc62a75cdfe58222c4d58ec75b910b3a93abe1",
+        "mixer_sha256": "7e1299171b4984ece41cb9500d300315e2a9d6fe636bbbff0110efea168ad310",
+        "frames": 784,
+        "scale": 1.56449997425079,
+        "contact_index": 3,
+        "attack_frames": [
+          436,
+          527,
+          614
+        ],
+        "targets": [
+          "mage",
+          "mage",
+          "knight"
+        ],
+        "result": {
+          "engine_frame": 662,
+          "result_label": "ПОБЕДА",
+          "route": "crypt_guard",
+          "sample": 657,
+          "type": "natural_result",
+          "won": true
+        },
+        "distinct_cels": 23,
+        "unseen": [
+          "attack4",
+          "attack5"
+        ],
+        "max_sole_error": 0.3797607421875,
+        "gameplay_sha256": "a584fd2d044102a8ab5cc702421e214fff3a5c1ec615bf44872adc7c68794ff8",
+        "non_mixer_rows": 4830,
+        "non_mixer_sha256": "c96bfc0af760fd9cd3bcf34ded4192442b7b3ebcb42fdb7e7f8e9b5aa3011ad3"
+      },
+      "v3": {
+        "art": "v3",
+        "role": "crypt_guard",
+        "route": "crypt_guard",
+        "revision": "d91e55ddc35480754dbfc196697cb3ef32a98785",
+        "run": 49489691418,
+        "size": "960x540",
+        "artifact": "melee-v3-960x540-crypt_guard",
+        "artifact_id": 16855715836,
+        "artifact_sha256": "83cfdd1dccf0b15679f01a111c9ee3b2aa14993dac0ec4e90d08c807e2f94c68",
+        "manifest_files": 38,
+        "stills": 30,
+        "atlas_b64_sha256": "58d66299218a2cb1385b21597aa6929a5aa3ca69e88dcb5a6234a8dafd70ce5a",
+        "event_rows": 4908,
+        "events_sha256": "129e8397031a76aa94ab943936bc62a75cdfe58222c4d58ec75b910b3a93abe1",
+        "mixer_sha256": "7e1299171b4984ece41cb9500d300315e2a9d6fe636bbbff0110efea168ad310",
+        "frames": 784,
+        "scale": 1.56449997425079,
+        "contact_index": 3,
+        "attack_frames": [
+          436,
+          527,
+          614
+        ],
+        "targets": [
+          "mage",
+          "mage",
+          "knight"
+        ],
+        "result": {
+          "engine_frame": 662,
+          "result_label": "ПОБЕДА",
+          "route": "crypt_guard",
+          "sample": 657,
+          "type": "natural_result",
+          "won": true
+        },
+        "distinct_cels": 23,
+        "unseen": [
+          "attack4",
+          "attack5"
+        ],
+        "max_sole_error": 0.3797607421875,
+        "gameplay_sha256": "a584fd2d044102a8ab5cc702421e214fff3a5c1ec615bf44872adc7c68794ff8",
+        "non_mixer_rows": 4830,
+        "non_mixer_sha256": "c96bfc0af760fd9cd3bcf34ded4192442b7b3ebcb42fdb7e7f8e9b5aa3011ad3"
+      },
+      "exact_log": true,
+      "exact_audio": true,
+      "pixels": {
+        "different_stills": 12,
+        "changed_pixels": 90611,
+        "outside_sprites": 0,
+        "outside_sprites_and_boss_ring": 0
+      }
+    },
+    "1280x720-last_bell_jack": {
+      "live": {
+        "art": "live",
+        "role": "bone_thrall",
+        "route": "last_bell_jack",
+        "revision": "056c09eabca98171b6f9844ef913b0b3733f88a7",
+        "run": 49489009317,
+        "size": "1280x720",
+        "artifact": "melee-live-1280x720-last_bell_jack",
+        "artifact_id": 16855146388,
+        "artifact_sha256": "b71c996c560859d0404d8172bc07ebb61235371d4350136d462c75b63faf20cf",
+        "manifest_files": 36,
+        "stills": 29,
+        "atlas_b64_sha256": "5715e255002433bf05bb54a566823e2f30d5d7e48bba22954df09f433ceb96e0",
+        "event_rows": 6316,
+        "events_sha256": "88399e91f129f7a65a85643ac9845c73eaac18c088f9bc34e460bfdf2899b945",
+        "mixer_sha256": "8cc1f6215448ad9995081403df62c4928d222267d7fe001f7f098b535b16e43d",
+        "frames": 763,
+        "scale": 1.10144996643066,
+        "contact_index": 4,
+        "attack_frames": [
+          249
+        ],
+        "targets": [
+          "mage"
+        ],
+        "result": {
+          "engine_frame": 641,
+          "result_label": "ПОБЕДА",
+          "route": "last_bell_jack",
+          "sample": 636,
+          "type": "natural_result",
+          "won": true
+        },
+        "distinct_cels": 22,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "attack3"
+        ],
+        "max_sole_error": 0.0145263671875,
+        "gameplay_sha256": "2cfd318c14997f5fe457d49454529002eac0a7c510533f3fbc03610dfb9d7056",
+        "non_mixer_rows": 6227,
+        "non_mixer_sha256": "d1acf9e754d8dd79bf016256e079a1ba8ddaad3cfbe3bf618d50d272519f9acf"
+      },
+      "v3": {
+        "art": "v3",
+        "role": "bone_thrall",
+        "route": "last_bell_jack",
+        "revision": "d91e55ddc35480754dbfc196697cb3ef32a98785",
+        "run": 49489691418,
+        "size": "1280x720",
+        "artifact": "melee-v3-1280x720-last_bell_jack",
+        "artifact_id": 16854169630,
+        "artifact_sha256": "234041b9abd8e182bcdf895681b9ace19c2e70220b00ccef8837f8b60c1fb67a",
+        "manifest_files": 36,
+        "stills": 29,
+        "atlas_b64_sha256": "e3d13e0a659266b414545c9830c6de803970cb47b1d6624ea0135c0c0233a8ef",
+        "event_rows": 6316,
+        "events_sha256": "88399e91f129f7a65a85643ac9845c73eaac18c088f9bc34e460bfdf2899b945",
+        "mixer_sha256": "8cc1f6215448ad9995081403df62c4928d222267d7fe001f7f098b535b16e43d",
+        "frames": 763,
+        "scale": 1.10144996643066,
+        "contact_index": 4,
+        "attack_frames": [
+          249
+        ],
+        "targets": [
+          "mage"
+        ],
+        "result": {
+          "engine_frame": 641,
+          "result_label": "ПОБЕДА",
+          "route": "last_bell_jack",
+          "sample": 636,
+          "type": "natural_result",
+          "won": true
+        },
+        "distinct_cels": 22,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "attack3"
+        ],
+        "max_sole_error": 0.0145263671875,
+        "gameplay_sha256": "2cfd318c14997f5fe457d49454529002eac0a7c510533f3fbc03610dfb9d7056",
+        "non_mixer_rows": 6227,
+        "non_mixer_sha256": "d1acf9e754d8dd79bf016256e079a1ba8ddaad3cfbe3bf618d50d272519f9acf"
+      },
+      "exact_log": true,
+      "exact_audio": true,
+      "pixels": {
+        "different_stills": 6,
+        "changed_pixels": 60740,
+        "outside_sprites": 0,
+        "outside_sprites_and_boss_ring": 0
+      }
+    },
+    "960x540-last_bell_jack": {
+      "live": {
+        "art": "live",
+        "role": "bone_thrall",
+        "route": "last_bell_jack",
+        "revision": "056c09eabca98171b6f9844ef913b0b3733f88a7",
+        "run": 49489009317,
+        "size": "960x540",
+        "artifact": "melee-live-960x540-last_bell_jack",
+        "artifact_id": 16855436246,
+        "artifact_sha256": "1a87c66cf8af7d2a7618d742e16149db3443a532a50553d0a95b0085e8f0ef37",
+        "manifest_files": 37,
+        "stills": 29,
+        "atlas_b64_sha256": "5715e255002433bf05bb54a566823e2f30d5d7e48bba22954df09f433ceb96e0",
+        "event_rows": 6316,
+        "events_sha256": "25fd5208aca7ebf4d760ba63d8906fa5e1052ae737671b405caf7d7f5016975e",
+        "mixer_sha256": "215e2f00d07123529cf537988dadbd0b7135f630e52b8075bd839b8e533b2e43",
+        "frames": 763,
+        "scale": 1.10144996643066,
+        "contact_index": 4,
+        "attack_frames": [
+          249
+        ],
+        "targets": [
+          "mage"
+        ],
+        "result": {
+          "engine_frame": 641,
+          "result_label": "ПОБЕДА",
+          "route": "last_bell_jack",
+          "sample": 636,
+          "type": "natural_result",
+          "won": true
+        },
+        "distinct_cels": 22,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "attack3"
+        ],
+        "max_sole_error": 0.0145263671875,
+        "gameplay_sha256": "2cfd318c14997f5fe457d49454529002eac0a7c510533f3fbc03610dfb9d7056",
+        "non_mixer_rows": 6227,
+        "non_mixer_sha256": "6b220179cccfeec04766fd3d358a5ae026f095fb7ac41729f7e9aa6e3d26c16e"
+      },
+      "v3": {
+        "art": "v3",
+        "role": "bone_thrall",
+        "route": "last_bell_jack",
+        "revision": "d91e55ddc35480754dbfc196697cb3ef32a98785",
+        "run": 49489691418,
+        "size": "960x540",
+        "artifact": "melee-v3-960x540-last_bell_jack",
+        "artifact_id": 16855277712,
+        "artifact_sha256": "aca40e30f93c2c716caf9591cb7dfaf839bd9275d9a9aecf43668c25e6bb18a8",
+        "manifest_files": 37,
+        "stills": 29,
+        "atlas_b64_sha256": "e3d13e0a659266b414545c9830c6de803970cb47b1d6624ea0135c0c0233a8ef",
+        "event_rows": 6316,
+        "events_sha256": "25fd5208aca7ebf4d760ba63d8906fa5e1052ae737671b405caf7d7f5016975e",
+        "mixer_sha256": "215e2f00d07123529cf537988dadbd0b7135f630e52b8075bd839b8e533b2e43",
+        "frames": 763,
+        "scale": 1.10144996643066,
+        "contact_index": 4,
+        "attack_frames": [
+          249
+        ],
+        "targets": [
+          "mage"
+        ],
+        "result": {
+          "engine_frame": 641,
+          "result_label": "ПОБЕДА",
+          "route": "last_bell_jack",
+          "sample": 636,
+          "type": "natural_result",
+          "won": true
+        },
+        "distinct_cels": 22,
+        "unseen": [
+          "attack0",
+          "attack1",
+          "attack3"
+        ],
+        "max_sole_error": 0.0145263671875,
+        "gameplay_sha256": "2cfd318c14997f5fe457d49454529002eac0a7c510533f3fbc03610dfb9d7056",
+        "non_mixer_rows": 6227,
+        "non_mixer_sha256": "6b220179cccfeec04766fd3d358a5ae026f095fb7ac41729f7e9aa6e3d26c16e"
+      },
+      "exact_log": true,
+      "exact_audio": true,
+      "pixels": {
+        "different_stills": 6,
+        "changed_pixels": 34170,
+        "outside_sprites": 0,
+        "outside_sprites_and_boss_ring": 0
+      }
+    },
+    "1280x720-bone_shepherd": {
+      "live": {
+        "art": "live",
+        "role": "ossuary_lamb",
+        "route": "bone_shepherd",
+        "revision": "056c09eabca98171b6f9844ef913b0b3733f88a7",
+        "run": 49489009317,
+        "size": "1280x720",
+        "artifact": "melee-live-1280x720-bone_shepherd",
+        "artifact_id": 16855246446,
+        "artifact_sha256": "7e19c0871ca62526105f3f00b8d76bf10fe2465f3a5e9af2ca2c0bdc86f3aaf3",
+        "manifest_files": 29,
+        "stills": 22,
+        "atlas_b64_sha256": "18ef3a9497e00b5613e9e8e73610cc548511561e6794a95e266161bb9eae574d",
+        "event_rows": 4050,
+        "events_sha256": "223da74167d76125942637faa59fe8d99639826289ac215e4a34c9e15011965c",
+        "mixer_sha256": "545933a4568c650ca9d7397e72e4e38f3e9e087bb8814e0aaa9b6f535867df53",
+        "frames": 571,
+        "scale": 1.24197494983673,
+        "contact_index": 3,
+        "attack_frames": [
+          281
+        ],
+        "targets": [
+          "mage"
+        ],
+        "result": {
+          "engine_frame": 449,
+          "result_label": "ПОБЕДА",
+          "route": "bone_shepherd",
+          "sample": 444,
+          "type": "natural_result",
+          "won": true
+        },
+        "distinct_cels": 23,
+        "unseen": [
+          "attack2",
+          "attack5"
+        ],
+        "max_sole_error": 0.267913818359375,
+        "gameplay_sha256": "fa6ced9d91099c92c967874456b5066a679f41cea29ca34ff5e77bdc09c50f10",
+        "non_mixer_rows": 4018,
+        "non_mixer_sha256": "00c5e61d69127f4980eadb6a3dc6d68862910bc89fe83cfbc21b51b8b9f80190"
+      },
+      "v3": {
+        "art": "v3",
+        "role": "ossuary_lamb",
+        "route": "bone_shepherd",
+        "revision": "d91e55ddc35480754dbfc196697cb3ef32a98785",
+        "run": 49489691418,
+        "size": "1280x720",
+        "artifact": "melee-v3-1280x720-bone_shepherd",
+        "artifact_id": 16856090518,
+        "artifact_sha256": "5dde3466b81e6dd59b7a3b95e7683f6c66d900bb7243b88efc55e2037a88f722",
+        "manifest_files": 29,
+        "stills": 22,
+        "atlas_b64_sha256": "4465e7314f2f070726c4d1c9aaecfca24ea83f436b0a4c57a8f9d26c6e3f77d2",
+        "event_rows": 4050,
+        "events_sha256": "223da74167d76125942637faa59fe8d99639826289ac215e4a34c9e15011965c",
+        "mixer_sha256": "545933a4568c650ca9d7397e72e4e38f3e9e087bb8814e0aaa9b6f535867df53",
+        "frames": 571,
+        "scale": 1.24197494983673,
+        "contact_index": 3,
+        "attack_frames": [
+          281
+        ],
+        "targets": [
+          "mage"
+        ],
+        "result": {
+          "engine_frame": 449,
+          "result_label": "ПОБЕДА",
+          "route": "bone_shepherd",
+          "sample": 444,
+          "type": "natural_result",
+          "won": true
+        },
+        "distinct_cels": 23,
+        "unseen": [
+          "attack2",
+          "attack5"
+        ],
+        "max_sole_error": 0.267913818359375,
+        "gameplay_sha256": "fa6ced9d91099c92c967874456b5066a679f41cea29ca34ff5e77bdc09c50f10",
+        "non_mixer_rows": 4018,
+        "non_mixer_sha256": "00c5e61d69127f4980eadb6a3dc6d68862910bc89fe83cfbc21b51b8b9f80190"
+      },
+      "exact_log": true,
+      "exact_audio": true,
+      "pixels": {
+        "different_stills": 6,
+        "changed_pixels": 48668,
+        "outside_sprites": 0,
+        "outside_sprites_and_boss_ring": 0
+      }
+    },
+    "960x540-bone_shepherd": {
+      "live": {
+        "art": "live",
+        "role": "ossuary_lamb",
+        "route": "bone_shepherd",
+        "revision": "056c09eabca98171b6f9844ef913b0b3733f88a7",
+        "run": 49489009317,
+        "size": "960x540",
+        "artifact": "melee-live-960x540-bone_shepherd",
+        "artifact_id": 16855032226,
+        "artifact_sha256": "97f5a24208ca7e518344235cdb5b759b977d97e7feaba236eba06342e7a9d503",
+        "manifest_files": 30,
+        "stills": 22,
+        "atlas_b64_sha256": "18ef3a9497e00b5613e9e8e73610cc548511561e6794a95e266161bb9eae574d",
+        "event_rows": 4050,
+        "events_sha256": "abd72e7aaf2d95196a59d6a148f06102929146d16df99556f9144a344adaa7ff",
+        "mixer_sha256": "545933a4568c650ca9d7397e72e4e38f3e9e087bb8814e0aaa9b6f535867df53",
+        "frames": 571,
+        "scale": 1.24197494983673,
+        "contact_index": 3,
+        "attack_frames": [
+          281
+        ],
+        "targets": [
+          "mage"
+        ],
+        "result": {
+          "engine_frame": 449,
+          "result_label": "ПОБЕДА",
+          "route": "bone_shepherd",
+          "sample": 444,
+          "type": "natural_result",
+          "won": true
+        },
+        "distinct_cels": 23,
+        "unseen": [
+          "attack2",
+          "attack5"
+        ],
+        "max_sole_error": 0.267913818359375,
+        "gameplay_sha256": "fa6ced9d91099c92c967874456b5066a679f41cea29ca34ff5e77bdc09c50f10",
+        "non_mixer_rows": 4018,
+        "non_mixer_sha256": "a3501f22977c5ec43bdf395388ccb1cc44492260d9e99ef1f2f2233263204a30"
+      },
+      "v3": {
+        "art": "v3",
+        "role": "ossuary_lamb",
+        "route": "bone_shepherd",
+        "revision": "d91e55ddc35480754dbfc196697cb3ef32a98785",
+        "run": 49489691418,
+        "size": "960x540",
+        "artifact": "melee-v3-960x540-bone_shepherd",
+        "artifact_id": 16856331188,
+        "artifact_sha256": "cd5a41e4522de0c1ea3cea8f53e7d261df070dd72314417a13d500abc9ccb8f9",
+        "manifest_files": 30,
+        "stills": 22,
+        "atlas_b64_sha256": "4465e7314f2f070726c4d1c9aaecfca24ea83f436b0a4c57a8f9d26c6e3f77d2",
+        "event_rows": 4050,
+        "events_sha256": "abd72e7aaf2d95196a59d6a148f06102929146d16df99556f9144a344adaa7ff",
+        "mixer_sha256": "545933a4568c650ca9d7397e72e4e38f3e9e087bb8814e0aaa9b6f535867df53",
+        "frames": 571,
+        "scale": 1.24197494983673,
+        "contact_index": 3,
+        "attack_frames": [
+          281
+        ],
+        "targets": [
+          "mage"
+        ],
+        "result": {
+          "engine_frame": 449,
+          "result_label": "ПОБЕДА",
+          "route": "bone_shepherd",
+          "sample": 444,
+          "type": "natural_result",
+          "won": true
+        },
+        "distinct_cels": 23,
+        "unseen": [
+          "attack2",
+          "attack5"
+        ],
+        "max_sole_error": 0.267913818359375,
+        "gameplay_sha256": "fa6ced9d91099c92c967874456b5066a679f41cea29ca34ff5e77bdc09c50f10",
+        "non_mixer_rows": 4018,
+        "non_mixer_sha256": "a3501f22977c5ec43bdf395388ccb1cc44492260d9e99ef1f2f2233263204a30"
+      },
+      "exact_log": true,
+      "exact_audio": true,
+      "pixels": {
+        "different_stills": 6,
+        "changed_pixels": 27402,
+        "outside_sprites": 0,
+        "outside_sprites_and_boss_ring": 0
+      }
+    }
+  },
+  "fixed_clock_controls": {
+    "1280x720-bone_warden": {
+      "live": {
+        "art": "live",
+        "role": "skeleton",
+        "route": "bone_warden",
+        "revision": "adf57d21f7c52836553e9ca1b6b6165061907a5d",
+        "run": 49490703769,
+        "size": "1280x720",
+        "artifact": "melee-live-1280x720-bone_warden",
+        "artifact_id": 16856041095,
+        "artifact_sha256": "ed0c3964162052ceae4c4f8b35700c9f8d9ede92855920632a67ff3d62db8123",
+        "manifest_files": 56,
+        "stills": 49,
+        "atlas_b64_sha256": "bf296db5845df97fe808ee775534b229f4a26b6afe6cee3b1335dc48db681575",
+        "event_rows": 8984,
+        "events_sha256": "6f665a5eb711797a6cec73b75852c69f6c1160a08c02fa4cf04a79546dd07a72",
+        "mixer_sha256": "109c6af5cc575edf6646a43f082df3567835ee15435c2d0239ec55c442a91744",
+        "frames": 1279,
+        "scale": 1.35125005245209,
+        "contact_index": 3,
+        "attack_frames": [
+          354,
+          418
+        ],
+        "targets": [
+          "mage",
+          "mage"
+        ],
+        "result": {
+          "engine_frame": 1157,
+          "result_label": "ПОСЛЕДНЯЯ СДЕЛКА",
+          "route": "bone_warden",
+          "sample": 1152,
+          "type": "natural_result",
+          "won": false
+        },
+        "distinct_cels": 23,
+        "unseen": [
+          "attack1",
+          "attack2"
+        ],
+        "max_sole_error": 0.130645751953125,
+        "gameplay_sha256": "7f2c128723a33819ca5c4019f11d37bd2a5b8ee819bc9f1a4cf1eb61cbc4e4d0",
+        "non_mixer_rows": 8829,
+        "non_mixer_sha256": "bea0917f056f8d6ab9e2363f14760d6a15b9b8e9e9062d787e0b3207be19500a"
+      },
+      "v3": {
+        "art": "v3",
+        "role": "skeleton",
+        "route": "bone_warden",
+        "revision": "adf57d21f7c52836553e9ca1b6b6165061907a5d",
+        "run": 49490703769,
+        "size": "1280x720",
+        "artifact": "melee-v3-1280x720-bone_warden",
+        "artifact_id": 16855902616,
+        "artifact_sha256": "77cdfbe38a4ea6a2b8f19c4a3a576a0905b73582e1608a103d6d1b93a940dfbf",
+        "manifest_files": 56,
+        "stills": 49,
+        "atlas_b64_sha256": "da76a7f725f6b26af3254107dea4d524b11ff3014a6071d79d760d76fe9eb4a9",
+        "event_rows": 8984,
+        "events_sha256": "6f665a5eb711797a6cec73b75852c69f6c1160a08c02fa4cf04a79546dd07a72",
+        "mixer_sha256": "109c6af5cc575edf6646a43f082df3567835ee15435c2d0239ec55c442a91744",
+        "frames": 1279,
+        "scale": 1.35125005245209,
+        "contact_index": 3,
+        "attack_frames": [
+          354,
+          418
+        ],
+        "targets": [
+          "mage",
+          "mage"
+        ],
+        "result": {
+          "engine_frame": 1157,
+          "result_label": "ПОСЛЕДНЯЯ СДЕЛКА",
+          "route": "bone_warden",
+          "sample": 1152,
+          "type": "natural_result",
+          "won": false
+        },
+        "distinct_cels": 23,
+        "unseen": [
+          "attack1",
+          "attack2"
+        ],
+        "max_sole_error": 0.130645751953125,
+        "gameplay_sha256": "7f2c128723a33819ca5c4019f11d37bd2a5b8ee819bc9f1a4cf1eb61cbc4e4d0",
+        "non_mixer_rows": 8829,
+        "non_mixer_sha256": "bea0917f056f8d6ab9e2363f14760d6a15b9b8e9e9062d787e0b3207be19500a"
+      },
+      "exact_log": true,
+      "exact_audio": true,
+      "pixels": {
+        "different_stills": 39,
+        "changed_pixels": 164815,
+        "outside_sprites": 12101,
+        "outside_sprites_and_boss_ring": 0
+      }
+    },
+    "1280x720-crypt_guard": {
+      "live": {
+        "art": "live",
+        "role": "crypt_guard",
+        "route": "crypt_guard",
+        "revision": "adf57d21f7c52836553e9ca1b6b6165061907a5d",
+        "run": 49490703769,
+        "size": "1280x720",
+        "artifact": "melee-live-1280x720-crypt_guard",
+        "artifact_id": 16856326653,
+        "artifact_sha256": "2a857dfe400c84dc8da229d5c036a732495631d8a6cb091e6fa2027ea5b5b97b",
+        "manifest_files": 37,
+        "stills": 30,
+        "atlas_b64_sha256": "98b350fe79aff97f03b6b2aa3353495599a9eebf5c4ca151c16978501bc37d6d",
+        "event_rows": 4909,
+        "events_sha256": "40bf7e9dcc6db98eda6b8f9a3ba4839dd7e0e645875a9d070aa5e03b9fb91690",
+        "mixer_sha256": "637f17d90324a12d152a5387a2c03a87cdd2cc2668a3217b899da9b64d6acdfb",
+        "frames": 784,
+        "scale": 1.56449997425079,
+        "contact_index": 3,
+        "attack_frames": [
+          436,
+          527,
+          614
+        ],
+        "targets": [
+          "mage",
+          "mage",
+          "knight"
+        ],
+        "result": {
+          "engine_frame": 662,
+          "result_label": "ПОБЕДА",
+          "route": "crypt_guard",
+          "sample": 657,
+          "type": "natural_result",
+          "won": true
+        },
+        "distinct_cels": 23,
+        "unseen": [
+          "attack4",
+          "attack5"
+        ],
+        "max_sole_error": 0.3797607421875,
+        "gameplay_sha256": "a584fd2d044102a8ab5cc702421e214fff3a5c1ec615bf44872adc7c68794ff8",
+        "non_mixer_rows": 4831,
+        "non_mixer_sha256": "df2c7c1b691a6a55c80974c90bb3a3e3bf81685a86381dda9a98be8ff0218447"
+      },
+      "v3": {
+        "art": "v3",
+        "role": "crypt_guard",
+        "route": "crypt_guard",
+        "revision": "adf57d21f7c52836553e9ca1b6b6165061907a5d",
+        "run": 49490703769,
+        "size": "1280x720",
+        "artifact": "melee-v3-1280x720-crypt_guard",
+        "artifact_id": 16854768231,
+        "artifact_sha256": "62a92f16aecebbaf714288938f60dc40aceb0719648fbeae8f7d847c3f4ec973",
+        "manifest_files": 37,
+        "stills": 30,
+        "atlas_b64_sha256": "58d66299218a2cb1385b21597aa6929a5aa3ca69e88dcb5a6234a8dafd70ce5a",
+        "event_rows": 4909,
+        "events_sha256": "40bf7e9dcc6db98eda6b8f9a3ba4839dd7e0e645875a9d070aa5e03b9fb91690",
+        "mixer_sha256": "637f17d90324a12d152a5387a2c03a87cdd2cc2668a3217b899da9b64d6acdfb",
+        "frames": 784,
+        "scale": 1.56449997425079,
+        "contact_index": 3,
+        "attack_frames": [
+          436,
+          527,
+          614
+        ],
+        "targets": [
+          "mage",
+          "mage",
+          "knight"
+        ],
+        "result": {
+          "engine_frame": 662,
+          "result_label": "ПОБЕДА",
+          "route": "crypt_guard",
+          "sample": 657,
+          "type": "natural_result",
+          "won": true
+        },
+        "distinct_cels": 23,
+        "unseen": [
+          "attack4",
+          "attack5"
+        ],
+        "max_sole_error": 0.3797607421875,
+        "gameplay_sha256": "a584fd2d044102a8ab5cc702421e214fff3a5c1ec615bf44872adc7c68794ff8",
+        "non_mixer_rows": 4831,
+        "non_mixer_sha256": "df2c7c1b691a6a55c80974c90bb3a3e3bf81685a86381dda9a98be8ff0218447"
+      },
+      "exact_log": true,
+      "exact_audio": true,
+      "pixels": {
+        "different_stills": 12,
+        "changed_pixels": 161082,
+        "outside_sprites": 0,
+        "outside_sprites_and_boss_ring": 0
+      }
+    }
+  },
+  "headless": {
+    "live": {
+      "combat_readability_smoke": {
+        "result": "233/233",
+        "sha256": "643e82c9d75380c038d0d15d1164a9735d001c616d53d8d46e84ce3f67196500"
+      },
+      "combat_diversity_smoke": {
+        "result": "\"checks\":148,\"failures\":0",
+        "sha256": "94ee448ef643db1adc68a642c16b80810d3d4b2443f2b99b30d7fb23d587b9a9"
+      },
+      "arena_scale_pass_smoke": {
+        "result": "71/71",
+        "sha256": "df2ac3b320cb11f95682b0f5b6ca85841d2b54949aca56d4e08150e7eba6e4c6"
+      },
+      "qa_battle_input_smoke": {
+        "result": "checks=1457 failures=0 native=false",
+        "sha256": "acb92217ff1f68399c5f72606b3d5a21d6afdeba2a1800e4d9549ba2f6e6e766"
+      },
+      "enemy_visual_audit": {
+        "result": "24 roles and 600 candidate poses",
+        "sha256": "370a1212beaa570cc1e07f14a8b81109b68ddd1cb43462d200c00e2d82e9bb05"
+      },
+      "inventory_sha256": "6ea3784bbe7453f3594d13ec04dbf4bcf91c2a5cc866e79fc4db67370b4d34b6"
+    },
+    "v3": {
+      "combat_readability_smoke": {
+        "result": "233/233",
+        "sha256": "643e82c9d75380c038d0d15d1164a9735d001c616d53d8d46e84ce3f67196500"
+      },
+      "combat_diversity_smoke": {
+        "result": "\"checks\":148,\"failures\":0",
+        "sha256": "94ee448ef643db1adc68a642c16b80810d3d4b2443f2b99b30d7fb23d587b9a9"
+      },
+      "arena_scale_pass_smoke": {
+        "result": "71/71",
+        "sha256": "df2ac3b320cb11f95682b0f5b6ca85841d2b54949aca56d4e08150e7eba6e4c6"
+      },
+      "qa_battle_input_smoke": {
+        "result": "checks=1457 failures=0 native=false",
+        "sha256": "acb92217ff1f68399c5f72606b3d5a21d6afdeba2a1800e4d9549ba2f6e6e766"
+      },
+      "enemy_visual_audit": {
+        "result": "24 roles and 600 candidate poses",
+        "sha256": "370a1212beaa570cc1e07f14a8b81109b68ddd1cb43462d200c00e2d82e9bb05"
+      },
+      "inventory_sha256": "f69d214eae7b266c4fdef4b4b0395e2c939e34563665878aed3dcc82229c6cac"
+    }
+  }
+}
