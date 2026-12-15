@@ -7,6 +7,7 @@ function capture_armory_pair() {
   local name=$1 roster=$2 plan=$3 mode=${4:-impact} formation=${5:-0}
   local first=c second=d
   if [[ $mode == footwork ]]; then first=d; second=e; fi
+  if [[ $mode == melee ]]; then first=e; second=f; fi
   local dest="$OUT/$name" frames="$RUNNER_TEMP/$name"
   mkdir -p "$dest" "$frames"
   XDG_DATA_HOME=$(mktemp -d) timeout 360s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
@@ -29,13 +30,27 @@ c, d = rows("ARMORY_LINK")
 result, = rows("ARMORY_STAGE_RESULT")
 motions = rows("IMPACT_RESULT")
 first, second, formation = sys.argv[2:]
-assert len(motions) == (2 if second == 'e' else 1)
+assert len(motions) == (2 if second in ('e','f') else 1)
 motion = motions[-1]
 assert result["failures"] == 0 and result["pairs"] == 1 and result["ticks"] > 100
 assert c.pop("version") == first and d.pop("version") == second and c == d
 assert c["formation"] == int(formation)
 assert motion["kills"] == 3 and motion["hits"] > 0 and motion["peak_offset"] > 5
 assert max(motion["travel"].values()) > 10 and len(motion["travel"]) == 2
+if second == "f":
+    old, new = rows("MELEE_RESULT")
+    assert [old["variant"],new["variant"]] == ["e","f"]
+    assert old["braces"] == 0 and new["braces"] == int(c["plan"] == "guard")
+    assert len(old["gaps"]) == len(new["gaps"]) > 0
+    assert sum(new["gaps"]) < sum(old["gaps"])
+    assert all(x["worst"] < 0.5 for x in rows("STAGE_COVERAGE"))
+    assert all(x["errors"] == 0 for x in rows("FOOTWORK_RESULT"))
+    for k in ("hits","strong","kills","release"):
+        assert motions[0][k] == motions[1][k]
+    if c["plan"] == "guard" and c["formation"] == 1:
+        assert abs(c["sweep_loss"]-24.192) < 0.001
+    if c["plan"] == "assault" and c["formation"] == 0:
+        assert max(new["gaps"]) < 10 and max(old["gaps"]) > 40
 if second == "e":
     foot, = rows("FOOTWORK_RESULT")
     assert foot["samples"] > 100 and foot["errors"] == 0 and 0 < foot["max_step"] <= 3.01
@@ -64,3 +79,6 @@ capture_armory_pair knight 0 assault
 capture_armory_pair passing 0 assault footwork 1
 capture_armory_pair crossing 3 focus footwork 1
 capture_armory_pair center 4 focus footwork 0
+capture_armory_pair step 0 assault melee 0
+capture_armory_pair guard 0 guard melee 1
+capture_armory_pair company 4 focus melee 0

@@ -248,10 +248,17 @@ static func entries() -> Array[Dictionary]:
 	var footwork := "res://scenes/dev/armory_footwork.tscn"
 	rows.append({"id":"combat13:armory_e", "act":"I", "group":"БОЙ",
 		"title":"ОРУЖЕЙНАЯ · E · ДВИЖЕНИЕ ОТРЯДА", "scene":footwork, "prep":"party", "isolated":true,
-		"search":"combat13 armory", "variant_label":"Расстановка врага",
+		"search":"combat13 combat14 armory", "variant_label":"Расстановка врага",
 		"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
-		"desc":"На нижней линии Караульный обходит доспехи со стороны зрителя. Сравните с D за одного Рыцаря на «Натиске». T заменит приказы примером."})
+		"desc":"На нижней линии Караульный обходит доспехи со стороны зрителя. Сравните с D за одного Рыцаря на «Натиске». T заменит приказы примером. B включает Железные чётки для Рыцаря."})
 	used[footwork] = true
+	var melee := "res://scenes/dev/armory_melee.tscn"
+	rows.append({"id":"combat14:armory_f", "act":"I", "group":"БОЙ",
+		"title":"ОРУЖЕЙНАЯ · F · БЛИЖНИЙ БОЙ", "scene":melee, "prep":"party", "isolated":true,
+		"search":"combat14 armory", "variant_label":"Расстановка врага",
+		"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
+		"desc":"Один Рыцарь, центр, «Натиск». Сравните выпады и возврат в стойку с E. До старта B даёт Рыцарю Железные чётки. T заменяет приказы примером."})
+	used[melee] = true
 	for slot in [3,4]:
 		var roman := "III" if slot == 3 else "IV"
 		var trial_id := "diversity49:armory_campaign_"+str(slot)

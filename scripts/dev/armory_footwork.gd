@@ -7,6 +7,7 @@ var flank: BattleUnit
 var knight: BattleUnit
 var lanes := {}
 var _side := 0
+var trial_guard := false
 
 func _ready() -> void:
 	super._ready()
@@ -21,7 +22,35 @@ func _ready() -> void:
 		if u.visual_role == "knight":
 			knight = u
 
+# Optional local loadout for matched E/F replays. No RunState write.
+func _unhandled_key_input(event: InputEvent) -> void:
+	super._unhandled_key_input(event)
+	if event is InputEventKey and event.pressed and not event.echo and not event.get_modifiers_mask() \
+			and (event.keycode == KEY_B or event.physical_keycode == KEY_B):
+		if toggle_trial_guard():
+			get_viewport().set_input_as_handled()
+
+func toggle_trial_guard() -> bool:
+	var plan := combat_plan_controller
+	if not isolated_encounter_review or not is_instance_valid(knight) or not is_instance_valid(plan) \
+			or not plan.editable() or plan.picking_target or plan.ui.detail.visible:
+		return false
+	if not trial_guard and knight.relic_effects.has("opening_guard"):
+		return false
+	knight.relic_effects = knight.relic_effects.duplicate()
+	trial_guard = not trial_guard
+	if trial_guard:
+		knight.relic_effects["opening_guard"] = preload("res://resources/artifacts/iron_rosary.tres")
+		_set_status("Железные чётки у Рыцаря. Первый удар слабее на 20% при здоровье от 90%. B — снять.")
+	else:
+		knight.relic_effects.erase("opening_guard")
+		_set_status("Железные чётки сняты. B — надеть.")
+	return true
+
 func display_point(actor: BattleUnit) -> Vector2:
+	return _approach_point(actor)
+
+func _approach_point(actor: BattleUnit) -> Vector2:
 	return super.display_point(actor) + Vector2(lanes.get(actor,Vector2.ZERO))
 
 func _process(delta: float) -> void:
@@ -100,10 +129,10 @@ func _space_armorer(suit: BattleUnit, delta: float) -> void:
 	var spread := 0.0
 	for u: BattleUnit in [suit,flank]:
 		if is_instance_valid(u) and u.alive:
-			var gap := point - display_point(u)
+			var gap := point - _approach_point(u)
 			spread = maxf(spread, (82.0-gap.x)*(1.0-smoothstep(16.0,88.0,absf(gap.y)))*smoothstep(2.0,34.0,gap.x))
 	if is_instance_valid(smith.target):
-		var reach := point.distance_to(display_point(smith.target))
+		var reach := point.distance_to(_approach_point(smith.target))
 		spread = minf(spread, maxf(13.0,150.0-reach))
 	if armory_hazard.warnings == 0 or (armory_hazard.phase == LINK.WARN and armory_hazard.warnings == 1):
 		spread = 0.0
@@ -132,8 +161,11 @@ func _offset_at(origin: Vector2) -> Vector2:
 		var dist := u.position.distance_squared_to(origin)
 		if dist < best:
 			best = dist
-			offset = lanes.get(u, Vector2.ZERO)
+			offset = _feedback_offset(u)
 	return offset
+
+func _feedback_offset(actor: BattleUnit) -> Vector2:
+	return lanes.get(actor,Vector2.ZERO)
 
 func _project_effects() -> void:
 	super._project_effects()
