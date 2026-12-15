@@ -249,6 +249,10 @@ func _ready() -> void:
 		if impacts or pilot == "combat22:bone_ritual":
 			_ritual_stage = preload("res://scripts/battle/bone_ritual_stage.gd").new()
 			_ritual_stage.mount(self, impacts, ranged_poses, knight_poses)
+	elif encounter.encounter_id in ["bone_swarm", "ossuary_gate"] and not has_node("/root/QAHubSession"):
+		# Preserve the original F6 cards as controls. The stage changes draw positions only.
+		_ritual_stage = preload("res://scripts/battle/bone_ritual_stage.gd").new()
+		_ritual_stage.mount(self, true, true, true)
 	if _is_boss_encounter():
 		if RunState.last_deal_pending:
 			# Continue directly to a saved defeat's choice.

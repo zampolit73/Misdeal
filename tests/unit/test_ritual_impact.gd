@@ -79,11 +79,11 @@ func test_fatal_hit_leaves_the_authored_fall_in_control() -> void:
 	assert_true(stage.responses.is_empty())
 
 
-func test_campaign_only_mounts_impacts_for_bone_ritual() -> void:
+func test_campaign_mounts_impacts_only_on_selected_encounters() -> void:
 	var save := preload("res://scripts/core/run_save_service.gd").instance()
 	var original_path: String = save.path
 	save.path = ""
-	for card in ["bone_ritual", "bone_patrol"]:
+	for card in ["bone_ritual", "bone_swarm", "ossuary_gate", "bone_patrol", "bone_crush"]:
 		RunState.reset_run()
 		RunState.choose_protagonist("knight")
 		RunState.active_card_id = card
@@ -91,10 +91,16 @@ func test_campaign_only_mounts_impacts_for_bone_ritual() -> void:
 		var scene: Control = preload("res://scenes/battle/battle.tscn").instantiate()
 		add_child(scene)
 		var mounted: Node = scene.units_layer.get_node_or_null("RitualStage")
-		if card == "bone_ritual":
+		if card in ["bone_ritual", "bone_swarm", "ossuary_gate"]:
 			assert_not_null(mounted)
 			if mounted != null:
 				assert_true(mounted.impact_enabled)
+				if card == "bone_swarm":
+					assert_eq(mounted.routes.size(), 4)
+					for route in STAGE.SWARM_ROUTES:
+						assert_true(route in mounted.routes.values())
+				elif card == "ossuary_gate":
+					assert_eq(mounted.routes.size(), 1)
 		else:
 			assert_null(mounted)
 		scene.free()
@@ -106,7 +112,7 @@ func test_ritual_ranged_poses_preserve_contact_and_recover_without_redrawing() -
 	var save := preload("res://scripts/core/run_save_service.gd").instance()
 	var original_path: String = save.path
 	save.path = ""
-	for card in ["bone_ritual", "bone_patrol"]:
+	for card in ["bone_ritual", "bone_swarm", "ossuary_gate", "bone_patrol", "bone_crush"]:
 		RunState.reset_run()
 		RunState.choose_protagonist("mage")
 		RunState.recruit_companion("ranger", "Test")
@@ -116,7 +122,7 @@ func test_ritual_ranged_poses_preserve_contact_and_recover_without_redrawing() -
 		add_child(scene)
 		var tested := 0
 		for actor: BattleUnit in scene.units:
-			var enabled: bool = card == "bone_ritual" and actor.visual_role in ["mage", "ranger"]
+			var enabled: bool = card in ["bone_ritual", "bone_swarm", "ossuary_gate"] and actor.visual_role in ["mage", "ranger"]
 			assert_eq(actor.ritual_ranged_poses, enabled, card + "/" + actor.visual_role)
 			if not enabled:
 				continue
@@ -135,7 +141,7 @@ func test_ritual_ranged_poses_preserve_contact_and_recover_without_redrawing() -
 				actor._update_frame_animation([0.03, 0.06, 0.11][i])
 				var pose: int = [3, 4, 5][i] if mage else [4, 4, 5][i]
 				assert_eq(actor.art_sprite.texture, frames.get_frame_texture("attack", pose))
-		assert_eq(tested, 2 if card == "bone_ritual" else 0)
+		assert_eq(tested, 2 if card in ["bone_ritual", "bone_swarm", "ossuary_gate"] else 0)
 		scene.free()
 	RunState.reset_run()
 	save.path = original_path
