@@ -218,6 +218,22 @@
   ],
   "new_resources": [
     {
+      "id": "act2-cleaver-v2",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "b32adc30c6b3cb0d514bc74ba68abb48d7be3c9c",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Project-only original V1 reference, redesigned V2 master and dedicated six-frame walk. Source and packer archived. Commercial review pending.",
+      "evidence": "docs/qa/CLEAVER_20.md",
+      "files": {
+        "assets/pixel/units/act2_golden_harvest/road_cleaver.webp.b64": "80befa5ffe5e5b53c1549a1d2aea2f23f209461cf006fbcdf692bcad53dcb02f"
+      }
+    },
+    {
       "id": "event-liberation-serif",
       "status": "verified",
       "origin": "third-party",
@@ -1888,7 +1904,6 @@
       "rights_review": "Original generated 25-pose actor from registered internal references only; exact lossless RGBA archived in five rows. Commercial release audit outstanding.",
       "evidence": "docs/qa/act2_enemy_roles_batch2/README.md",
       "files": {
-        "assets/pixel/units/act2_golden_harvest/road_cleaver.webp.b64": "e32f27334f934e4a8386051792bdbddf80f74a69ec0cf69c8ce60e5565d10f29",
         "assets/source_archive/act2_road_cleaver_animation/attack.webp": "7072833c12f625955c2eedf39d53cf16b35db3b22116b42fe845a6c79b9f8fdf",
         "assets/source_archive/act2_road_cleaver_animation/death.webp": "0df378d7ab77f7d7c0b5c13e8fc9f5bd2609fe167a2359505a3ae759d36e69d9",
         "assets/source_archive/act2_road_cleaver_animation/hit.webp": "8a06392fcb282ab7dc5e6f2d3a5a58643c0b9d0377f94fe3edd1a14be3ec4c55",

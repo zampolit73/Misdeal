@@ -1,0 +1,10 @@
+# Road Cleaver · visual candidate 2.0
+
+**15 December 2026.** Isolated review build based on 2a25d092. It changes one actor sheet and aligns the arena pilot thumbnail and assertions with the Convoy background already used in the deck. No change to the combat implementation, other actors, encounter data, battle floor, cards, audio or saves. Owner review pending.
+
+Use F6 on `scenes/dev/qa_hub.tscn`, II → БОЙ, trio. Check «Мешок под брезентом» for the step, contact, recoil and fall. Check «Обоз под откосом» for overlap with the shield carrier on the lighter road. The character has a red headband, pale forearm wraps and a dark blue vest. Keep the earlier atlas if the motion or the visual fit is worse.
+
+- [Exact source sheets, prompts, packer and QA](https://github.com/zampolit73/Misdeal/tree/b32adc30c6b3cb0d514bc74ba68abb48d7be3c9c/assets/source_archive/act2_cleaver_v2). Project-only inputs. Archived original V1 rows are still available independently. The old V1 packer only reproduces that historical design.
+- [Isolated capture code](https://github.com/zampolit73/Misdeal/commit/1117a550392ebe8346290cb77e2fbfec01097279) and [Godot recordings](https://github.com/zampolit73/Misdeal/actions/runs/49469619843) on 2a25d092. That workflow changes the capture fixture to sample the real viewport. No workflow or capture fixture is included here.
+- V2 WebP SHA-256 `212c09bce1aab11dd6b7d2dcacc45951a03cc8d61936ffe0595bd872aa578dd0`. B64 file `80befa5ffe5e5b53c1549a1d2aea2f23f209461cf006fbcdf692bcad53dcb02f`. Previous B64 `e32f27334f934e4a8386051792bdbddf80f74a69ec0cf69c8ce60e5565d10f29`. The 25 poses retain the 4/6/6/3/6 structure, 96×96 cells, exclusive sole y=93 and five empty cells. Contact is still zero-based attack frame 3.
+- Headless 4.7.2 at fixed 60 fps. Enemy roles batch 2 passed 320 checks, diversity 258, arena pilot 2511, arena scale 71 and Southern Road deck 3465. The deck run was independent of the pilot thumbnail correction. These are isolated review scenarios. No release or full-campaign certification.
