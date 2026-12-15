@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        art: [live]
+        art: [v3]
         size: [1280x720, 960x540]
         route: [court_solo, threadbare_theatre]
     env:
