@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Table 3D V0.37 (2026-12-15)** The playable [QA table](qa/TABLE_3D_PROTOTYPE.md) now has a layered city behind the two arches. The nearer roofs and lanterns shift against D416 when the camera leans. The haze uses the stage clock and stays outdoors. The stone rail has open quatrefoils and recessed edges. Campaign defaults, card actions, state and the V0.35b dealer are unchanged.
+
 **Table 3D V0.36 (2026-12-15)** The optional [3D gallery](qa/TABLE_3D_PROTOTYPE.md) now positions the skyline outside the desk candle clusters. Both banners use the D416 seal with fixed upper edges and animated hems. The campaign preview retains its V0.35b dealer and existing navigation. The default table is still 2D.
 
 **Table 3D V0.35b (2026-12-15)** The optional dealer wears an open, folded hood with long lapels, two layers over the shoulders and small garnet clasps. Dark red trim follows the face opening and cuffs. The Godot material picks up warm light on the outer embroidery and cooler light in the right shoulder folds. The campaign still defaults to D416. See the [QA captures and limitations](qa/TABLE_3D_PROTOTYPE.md).

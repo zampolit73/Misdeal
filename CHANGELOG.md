@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.37 (2026-12-15)** Added distinct skylines, moving banks of mist and warm belfry windows to the optional 3D gallery. Refined the stone tracery, ashlar, banner edging and light along the arches.
+
 **Table 3D V0.36 (2026-12-15)** Reframed the city arches around the dealer in the playable 3D test. Added moving fabric standards bearing the existing seal, hanging chains, warm masonry, wax translucency cues and bronze details on the desk candelabra. Left the campaign default and card input unchanged.
 
 **Table 3D V0.35b (2026-12-15)** Recut the QA wizard’s hood and shoulder cape. Replaced the closed gold border and chains with a wine lining, diamond embroidery and two pins. Dimmed the cuffs and restored the woven pattern in the shadowed velvet. Added checks for the folded lining, both lapels and the five embroidered panels to the dealer pack smoke test.
