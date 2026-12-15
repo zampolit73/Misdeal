@@ -126,7 +126,14 @@ void fragment() {
 	float axis=0.424+0.39*(y-0.28)+0.009*sin(42.0*y+7.208)+0.004*sin(73.0*y);
 	float spread=0.011+0.45*fwidth(UV.x);
 	float vein=exp(-pow(abs(UV.x-axis)/spread,2.0)-pow(abs(y-0.322)/0.137,4.0))*0.011/spread;
-	base*=vec3(1.0-0.19*vein,1.0-0.04*vein,1.0+0.03*vein);
+	float fork=0.468-0.45*(y-0.359)+0.014*sin(y*37.0);
+	vein+=0.71*exp(-pow(abs(UV.x-fork)/spread,2.0)-pow(abs(y-0.408)/0.08,4.0))*0.011/spread;
+	base*=vec3(1.0-0.26*vein,1.0-0.045*vein,1.0+0.038*vein);
+	float age=smoothstep(0.71,0.95,skin_grain(grain_uv*vec2(88.0,124.0)));
+	float creases=0.24*bend+0.13*worn*detail+0.17*age;
+	base*=vec3(1.0)-vec3(0.19,0.39,0.42)*creases;
+	float relief=0.39*vein+0.26*pores-0.51*bend-0.21*worn+0.31*tendon;
+	NORMAL=normalize(NORMAL+vec3(-dFdx(relief),dFdy(relief),0.0)*detail*0.85);
 	// The inter-finger and ring shadows travel with the hand. Sample
 	// world light with the current skinned normal during a dismissal.
 	vec3 n = normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
@@ -134,7 +141,7 @@ void fragment() {
 	float candle = max(0.0,dot(n,normalize(vec3(-0.76,0.51,0.81))))*COLOR.g;
 	float window = pow(max(0.0,dot(n,normalize(vec3(0.88,0.51,-0.21)))),2.0)*COLOR.b;
 	float warm = (0.45+0.55*COLOR.a)*smoothstep(0.25,0.76,y);
-	vec3 flesh = base*vec3(0.94,1.03,1.10)*tone*occlusion*pigment;
+	vec3 flesh = base*vec3(0.98,1.02,1.04)*tone*occlusion*pigment;
 	flesh += joint*vec3(0.070,0.030,0.016);
 	ALBEDO = flesh*contact*(1.0-0.46*edge);
 	EMISSION = (vec3(0.137,0.075,0.038)*candle*(0.46+edge)
@@ -145,6 +152,46 @@ void fragment() {
 }
 """
 	skin.set_shader_parameter("complexion", Color("80523e"))
+	var nail := ShaderMaterial.new()
+	nail.shader = Shader.new()
+	nail.shader.code = """
+shader_type spatial;
+render_mode cull_disabled;
+void fragment(){
+	// Growth coordinate runs from the cuticle towards the fingertip.
+	float x=2.0*UV.x-1.0;
+	float y=UV.y;
+	float border=min(min(y,1.0-y),0.5-abs(UV.x-0.5));
+	float bed=smoothstep(0.0,0.12,border);
+	float moon=1.0-smoothstep(0.12,0.19,y+x*x*0.19);
+	float tip=smoothstep(0.79,0.93,y-x*x*0.045);
+	float ridge=sin(38.0*x+1.3*sin(7.7*x)+y*0.86)*(1.0-smoothstep(0.04,0.12,fwidth(x)));
+	vec3 plate=mix(vec3(0.235,0.106,0.071),vec3(0.511,0.324,0.248),bed);
+	ALBEDO=plate+vec3(0.105,0.127,0.115)*(moon*0.64+tip*0.81)+ridge*0.018;
+	SPECULAR=0.16+0.07*bed;
+	ROUGHNESS=0.59-0.11*bed+ridge*0.03;
+}
+"""
+	var ruby := ShaderMaterial.new()
+	ruby.shader = Shader.new()
+	ruby.shader.code = """
+shader_type spatial;
+render_mode cull_disabled;
+void fragment(){
+	vec3 n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
+	vec3 r=normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL));
+	float fire=pow(max(0.0,dot(r,normalize(vec3(-0.57,0.66,0.48)))),9.0);
+	float cold=pow(max(0.0,dot(r,normalize(vec3(0.89,0.31,0.23)))),13.0);
+	float rim=1.0-clamp(abs(dot(VIEW,NORMAL)),0.0,1.0);
+	float heart=pow(max(0.0,dot(n,normalize(vec3(0.49,-0.38,0.78)))),4.0);
+	ALBEDO=vec3(0.237,0.013,0.029)*(0.65+0.65*heart);
+	EMISSION=vec3(0.40,0.018,0.029)*heart+vec3(0.16,0.018,0.022)*rim
+		+vec3(0.97,0.74,0.49)*fire+vec3(0.28,0.33,0.42)*cold;
+	SPECULAR=0.31;
+	ROUGHNESS=0.24;
+	METALLIC=0.09;
+}
+"""
 	var metal := ShaderMaterial.new()
 	metal.shader = Shader.new()
 	metal.shader.code = """
@@ -189,12 +236,9 @@ void fragment(){
 				if finish.resource_name.begins_with("PatinatedBrass"):
 					mesh.set_surface_override_material(j,filigree if mesh.name == &"Mantlet" else metal)
 				elif finish.resource_name.begins_with("Horn"):
-					finish.roughness = 0.48
-					finish.albedo_color = Color("815948")
+					mesh.set_surface_override_material(j,nail)
 				elif finish.resource_name.begins_with("Garnet"):
-					finish.roughness = 0.39
-					finish.emission_enabled = true
-					finish.emission = Color("290408")
+					mesh.set_surface_override_material(j,ruby)
 		if String(mesh.name).begins_with("Hand"):
 			mesh.material_override = skin
 		if mesh.name in [&"Cowl", &"SleeveL", &"SleeveR", &"Mantlet"]:
@@ -305,10 +349,14 @@ void fragment(){
 		float u=(abs(x)-0.137)/0.064;
 		float v=(y-2.043-0.002*u-0.002*sign(x))/0.021;
 		float oval=u*u+v*v;
-		if(oval>1.0){discard;}
+		// Blend to the recessed eyelid outside the corneal aperture. A
+		// discard here left a black triangular gap at each outer corner.
+		float opening=1.0-smoothstep(0.76,1.02,oval);
+		vec2 lid_uv=vec2(0.5+x*1.26,(y<2.043?477.0:387.0)/1536.0);
+		vec3 eyelid=texture(sculpt,lid_uv,0.25).rgb*vec3(0.57,0.55,0.55)*veil;
 		float wet=(1.0-0.59*smoothstep(0.25,1.0,oval))*(1.0-0.48*smoothstep(-0.3,1.0,v));
-		ALBEDO=vec3(0.26,0.195,0.153)*wet;
-		EMISSION=vec3(0.133,0.111,0.102)*wet;
+		ALBEDO=mix(eyelid,vec3(0.28,0.22,0.175)*wet,opening);
+		EMISSION=mix(eyelid*0.39,vec3(0.132,0.116,0.108)*wet,opening);
 		SPECULAR=0.085;
 		ROUGHNESS=0.49;
 	}
@@ -316,15 +364,45 @@ void fragment(){
 		// Dark limbal ring and a warmer lower crescent below the lash.
 		float r=length(vec2((abs(x)-0.135)/0.019,(y-2.043)/0.018));
 		float iris=(1.0-smoothstep(0.73,1.0,r))*(1.0-smoothstep(2.039,2.056,y));
+		float ray=atan(y-2.043,abs(x)-0.135+0.000001);
+		iris*=0.93+0.13*sin(18.0*ray+0.6*sin(ray*5.0))*(1.0-smoothstep(0.1,0.4,fwidth(ray)));
 		float amber=1.0-step(0.72,pigment.r);
 		ALBEDO*=mix(1.0,0.48+0.64*iris,amber);
 		EMISSION=mix(EMISSION*1.2,vec3(0.111,0.049,0.014)+vec3(0.43,0.23,0.058)*iris,amber);
 	}
 }
 """
+	var wisps := ShaderMaterial.new()
+	wisps.shader = Shader.new()
+	wisps.shader.code = """
+shader_type spatial;
+render_mode cull_disabled;
+void fragment(){
+	// One material for all 656 tapered strips. Tone is constant per hair.
+	float x=UV2.x-0.5;
+	float y=(1.0-UV2.y)*3.0;
+	float side=smoothstep(0.16,0.34,abs(x));
+	float brow=smoothstep(1.96,2.044,y);
+	float silver=smoothstep(0.05,0.98,UV.x);
+	float root=smoothstep(0.0,0.33,UV.y);
+	float strand=(0.12+silver*0.43)*(0.63+0.37*root)*(1.0-0.49*brow);
+	float edge=smoothstep(0.06,0.27,x);
+	vec3 tint=mix(vec3(1.0,0.88,0.75),vec3(0.71,0.83,1.0),edge);
+	float distant=smoothstep(0.003,0.009,fwidth(x));
+	strand=mix(strand,0.29*(1.0-0.54*brow),0.49*distant);
+	float rim=0.45+0.55*abs(dot(NORMAL,VIEW));
+	ALBEDO=tint*strand*(0.39+0.14*rim);
+	EMISSION=tint*strand*(0.44+0.12*side*root+0.09*rim);
+	SPECULAR=0.0;
+	ROUGHNESS=1.0;
+}
+"""
 	for index: int in range(portrait.mesh.get_surface_count()):
 		var source := portrait.mesh.surface_get_material(index) as StandardMaterial3D
 		if source == null:
+			continue
+		if source.resource_name == "Filament":
+			portrait.set_surface_override_material(index,wisps)
 			continue
 		var mat := ShaderMaterial.new()
 		mat.shader = shader
@@ -342,7 +420,12 @@ func aim(yaw: float, pitch: float, focus_yaw: float = INF) -> void:
 	rig.set_bone_pose_rotation(head, Quaternion(Vector3.UP, yaw) * Quaternion(Vector3.RIGHT, pitch))
 
 func pose(time: float, selected: int, beat: float) -> void:
-	var blink := 1.0 - smoothstep(0.015,0.122,absf(fposmod(time,4.8)-2.0))
+	# Close sharply, hold, then open more slowly. Eye glints disappear
+	# with the iris instead of crossing the lash on a downward glance.
+	var phase_eye := fposmod(time,4.8)-2.0
+	var blink := smoothstep(-0.087,-0.014,phase_eye)*(1.0-smoothstep(0.027,0.166,phase_eye))
+	var breath := 0.62*sin(time*1.52)+0.38*sin(time*1.17+0.82)
+	var return_gaze := smoothstep(0.30,0.39,fposmod(time,4.8))*(1.0-smoothstep(0.53,0.62,fposmod(time,4.8)))
 	var glance_down := absf(glance)
 	for i: int in range(2):
 		var side := -1.0 if i == 0 else 1.0
@@ -352,8 +435,8 @@ func pose(time: float, selected: int, beat: float) -> void:
 		_offset(lids[i],Vector3(0,-0.044*blink-squint*(1.0-blink),0.007*blink))
 		_offset(eyes[i],Vector3(0,-0.017*blink,0))
 		rig.set_bone_pose_scale(eyes[i],Vector3(1.0,1.0-0.985*blink,1.0))
-		_offset(irises[i],Vector3(0.012*glance,-0.004*glance_down,-0.004*side*glance))
-		_offset(brows[i],Vector3(0,0.034*raised-0.009*glance_down-0.012*beat,0.0))
+		_offset(irises[i],Vector3(0.012*glance*(1.0-0.35*return_gaze),-0.004*glance_down+0.0014*breath,-0.004*side*glance))
+		_offset(brows[i],Vector3(0,0.027*raised-0.009*glance_down-0.012*beat+0.0035*breath*side-0.004*blink,0.0))
 	rig.set_bone_pose_rotation(beard,Quaternion(Vector3.RIGHT,0.013*sin(time*1.9)+beat*0.047))
 	for index: int in range(digits.size()):
 		var phase := fposmod(time+float(index%4)*0.12+float(index/4)*2.5,5.0)

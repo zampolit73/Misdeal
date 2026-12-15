@@ -44,6 +44,11 @@ def refine(points,faces):
     bpy.data.meshes.remove(mesh)
     return pts,polys
 
+def curl(i,t,side):
+    # Splay the outer fingers past the rings. Use the same offset to
+    # position the nail plates on the cage.
+    return ([-.014,-.002,.010,.032][i]+side*[.003,.002,.003,.006][i])*smooth(.35,.91,t)
+
 def palm(side,xyz):
     points,faces=BASE['hand']
     root=np.array(BASE['wrist'])
@@ -126,10 +131,20 @@ def palm(side,xyz):
             h+=.009*exp(-((t-.48)/.088)**2)*smooth(.384,.422,h)
             h+=.006*exp(-((t-.744)/.048)**2)*smooth(.344,.390,h)
             h+=.015*smooth(.354,.413,h)*smooth(1.58,1.728,z)*(1-smooth(.61,.98,t))
+            x+=curl(i,t,side)
+            h+=smooth(.337,.396,h)*exp(-((t-.532)/.173)**2)*[.014,.006,.003,.020][i]
+            h-=smooth(.348,.38,h)*.006*exp(-((t-.662)/.091)**2)
         else:
             x-=.043*smooth(1.52,1.829,z)
             x+=(x-1.421)*.36*smooth(1.72,1.845,z)
             h+=.036*smooth(.321,.365,h)*smooth(1.51,1.74,z)
+            # Round the distal thumb pad about its oblique axis. Preserve
+            # contact with the leather and roll the nail to the outer side.
+            pad=smooth(1.706,1.86,z)
+            axis=1.426-.52*(z-1.837)
+            x+=pad*((x-axis)*.23-.008+.007*smooth(.348,.390,h))
+            h+=pad*smooth(.316,.368,h)*(.007-.006*exp(-((z-1.813)/.015)**2))
+            z+=pad*(.010-.016*smooth(.030,.061,abs(x-axis)))
         h+=.003*side*cos(x*26)*smooth(.40,.46,h)*smooth(1.44,1.69,z)
         pts[k]=xyz((x*side,h,z))
     # Relax small changes in the tangent field over the knuckles and webbing.

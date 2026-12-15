@@ -196,7 +196,7 @@ def make_hand(side,s):
         normal=Vector((tilt,-.28,1.)).normalized()
         cross=Vector((1,0,-tilt)).normalized()
         along=cross.cross(normal)
-        if digit<0:along-=cross*.40*side
+        if digit<0:along=(along-cross*.58*side).normalized()
         center=xyz((x,.330,z))
         plate=[]
         for row,taper in enumerate((.57,.85,.97,1.,1.,.99,.97,.93,.79)):
@@ -211,6 +211,11 @@ def make_hand(side,s):
                 plate.append(point+normal*crown)
         m=bpy.data.meshes.new("Nail bed")
         m.from_pydata(plate,[],[(k,k+9,k+10,k+1) for k in range(72) if k%9!=8])
+        # UV tracks nail growth, including the cuticle and the distal edge.
+        nail_uv=m.uv_layers.new(name="Keratin")
+        for loop in m.loops:
+            row,col=divmod(loop.vertex_index,9)
+            nail_uv.data[loop.index].uv=(col/8.,1.-row/8.)
         o=bpy.data.objects.new("Nail bed",m)
         scene.collection.objects.link(o)
         bpy.context.view_layer.objects.active=o
@@ -220,9 +225,9 @@ def make_hand(side,s):
             parts.append(o)
         else:
             mount(digit,nail)
-    nail_plate(side*1.418,1.857,.016,.023,-.18*side,-1)
+    nail_plate(side*1.402,1.865,.019,.027,-.47*side,-1)
     for i,length in enumerate(lengths):
-        nail_plate(side*[1.549,1.664,1.781,1.899][i],1.738+length*.902,
+        nail_plate(side*([1.549,1.664,1.781,1.899][i]+anatomy["curl"](i,.902,side)),1.738+length*.902,
                    .018 if i<3 else .014,.027 if i<3 else .021,0,i)
         if i==3: continue
         x=side*(shaft(i,.246)[0]+[.006,.006,.006][i])
@@ -499,6 +504,83 @@ for j in range(-7,8):
            (.119*u,1.653,.843,.009,.012),
            (.136*u,1.605,.869,.012,.014),
            (.142*u+.009*sin(j),1.52+.026*cos(j),.876,.001,.001)],hair[j%5],5,'Beard')
+# True tapered hair strips, attached to the existing beard, temple and brow
+# groups. Width is in bind space. UV0 carries strand tone and root-to-tip age.
+from random import Random
+rng=Random(2759)
+fiber=material('Filament',(.31,.28,.238))
+fibres={}
+def wisp(path,group,width,tone):
+    path=[Vector(v) for v in path]
+    rows=[]
+    for i,p in enumerate(path):
+        t=i/(len(path)-1)
+        tangent=path[min(len(path)-1,i+1)]-path[max(0,i-1)]
+        axis=Vector((tangent.y,-tangent.x,0)).normalized()
+        radius=width*(.23+.77*min(1.,t*6.))*(1.-.97*t*t)
+        rows.append([p-axis*radius,p+axis*radius])
+        base=len(P)+2*i
+        fibres[base]=fibres[base+1]=(tone,1.-t)
+    loft(rows,fiber,group,False)
+
+# Follow the curvature of the sculpted guides. Dark roots stay in the
+# mass, bright tips occasionally leave the silhouette.
+for guide,group in guides:
+    for j in range(6 if group=='Beard' else 4):
+        u=rng.uniform(-.90,.90)
+        phase=rng.random()*tau
+        tip=rng.uniform(-.017,.025)
+        fly=rng.uniform(.005,.023) if j==0 else rng.uniform(.002,.008)
+        path=[]
+        for i,(x,y,z,r,d) in enumerate(guide):
+            t=i/(len(guide)-1)
+            arc=sin(phase+9*t+.8*sin(7*t+phase))
+            path.append((x+u*r+fly*(t**1.8)*arc+.002*sin(17*t+phase),
+                         y+tip*t*t+.0025*cos(phase+10*t),
+                         z+d*(1.0-.36*u*u)+.0035*sin(pi*t)+fly*.4*t))
+        wisp(path,group,rng.uniform(.00047,.00136),rng.random())
+
+for side in [-1,1]:
+    # The temples feather into the beard.
+    for j in range(63):
+        u=(j+rng.random())/63.
+        phase=rng.uniform(0,tau)
+        reach=rng.uniform(.19,.42)
+        path=[]
+        for i in range(11):
+            t=i/10
+            x=.185+.095*u+.030*sin(3.2*t+u)-.017*t+.009*sin(9*t+phase)
+            y=1.821+.101*u+.013*cos(phase)-reach*t
+            z=.725-.087*u+.14*sin(1.8*t)+.020*cos(phase+4*t)
+            path.append((side*x,y,z))
+        wisp(path,'Head',rng.uniform(.00062,.00169),rng.uniform(.07,.88))
+    # Short flyaways along the swept brow.
+    for j in range(26):
+        path=[]
+        u=rng.random()
+        root=.042+.123*rng.random()
+        extent=rng.uniform(.041,.088)
+        for i in range(7):
+            t=i/6
+            x=root+extent*t
+            q=(x-.043)/.208
+            y=2.068+.029*u+.032*sin(q*2.65)-.019*q*q+side*.004+.017*sin(2.51*t)-.010
+            z=.789-.135*q*q+.026*sin(pi*q)-.025*q+.005*sin(pi*t)
+            path.append((side*x,y,z))
+        wisp(path,'Brow'+('L' if side<0 else 'R'),rng.uniform(.00058,.0011),.54*rng.random())
+    # Feather the soul patch over the border of the lip.
+    for j in range(36):
+        path=[]
+        u=rng.uniform(0,1)
+        phase=rng.random()*tau
+        for i in range(8):
+            t=i/7
+            path.append((side*(.013+.089*u+.018*t+.005*sin(phase+6*t)),
+                         1.711-.014*(1-u)+.005*sin(phase)-.156*t,
+                         .793+.083*sin(1.6*t)+.012*u+.008*sin(phase+3*t)))
+        wisp(path,'Beard',rng.uniform(.00064,.00142),rng.random())
+print("GROOM_STATIONS",len(fibres)//2)
+
 mesh=bpy.data.meshes.new('Visage')
 mesh.from_pydata(P,[],F)
 mesh.update()
@@ -512,6 +594,7 @@ for m in materials:
 uv=mesh.uv_layers.new(name="Complexion")
 rest=mesh.uv_layers.new(name="Occlusion")
 def map_color(v,index,mat):
+    if index in fibres: return fibres[index]
     x,y=v.x,v.z
     column=512+x*1290
     line=429+(2.044-y)*(1410 if y>2.044 else 1398)

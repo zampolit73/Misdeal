@@ -41,9 +41,9 @@ func _ready() -> void:
 		body_study.rig.force_update_all_bone_transforms()
 		_update_contact()
 		body_study.rig.set_bone_pose_scale(body_study.head, Vector3(0.96,1.035,1.11))
-	_add_bay_light(Vector3(-1.42,3.32,-1.19),Color("ffdfb6"),0.94,3.5)
-	_add_bay_light(Vector3(1.75,3.85,-3.54),Color("869edf"),1.85,3.1)
-	_add_bay_light(Vector3(0.54,3.93,-1.09),Color("9ac6f4"),0.55,2.60)
+	_add_bay_light(Vector3(-1.42,3.32,-1.19),Color("ffdbad"),1.00,3.5)
+	_add_bay_light(Vector3(1.75,3.85,-3.54),Color("7da6ed"),2.28,3.1)
+	_add_bay_light(Vector3(0.54,3.93,-1.09),Color("9ac6f4"),0.43,2.60)
 	if body_study != null:
 		_hand_lighting()
 	add_child(reflection)
@@ -76,6 +76,14 @@ func _hand_lighting() -> void:
 		bounce.light_energy = 1.72
 		add_child(bounce)
 		dealer_keys.append(bounce)
+		# Soft rim along the sleeve behind each wrist, outside card layers.
+		var graze := OmniLight3D.new()
+		graze.light_cull_mask = HAND_LAYER | (1 << 12)
+		graze.position = Vector3(3.13*side,2.77,-2.14)
+		graze.light_color = Color("ffaf61") if side < 0.0 else Color("94beed")
+		graze.light_energy = 1.18
+		graze.omni_range = 2.45
+		add_child(graze)
 
 func _look(index: int) -> void:
 	if selected == -1:
@@ -109,6 +117,9 @@ func _build_room() -> void:
 			item.position.y -= SEAT
 
 func _build_gallery() -> void:
+	# Continue the block courses across the walls, with rounded mortar
+	# joints and spill from the two bays. Keep their value below the face.
+	masonry = _weathered_blocks()
 	super._build_room()
 	if bronze == null:
 		return
@@ -139,6 +150,69 @@ func _build_gallery() -> void:
 		_box(desk,Vector3(2.07,0.019,0.093),Vector3(0,0.083,0.79),gold)
 		for x: float in [-0.93,-0.77,0.77,0.93]:
 			_sphere(desk,Vector3(x,-0.067,0.815),Vector3.ONE*0.052,gold)
+
+func _weathered_blocks() -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = Shader.new()
+	mat.shader.code = """
+shader_type spatial;
+render_mode cull_disabled;
+varying vec3 world;
+varying vec3 axis;
+float random_at(vec2 p){
+	vec3 a=fract(vec3(p.xyx)*vec3(0.1031,0.1023,0.0973));
+	a+=dot(a,a.yzx+33.33);
+	return fract((a.x+a.y)*a.z);
+}
+float weather(vec2 p){
+	vec2 i=floor(p);
+	vec2 f=smoothstep(vec2(0),vec2(1),fract(p));
+	return mix(mix(random_at(i),random_at(i+vec2(1,0)),f.x),
+		mix(random_at(i+vec2(0,1)),random_at(i+vec2(1)),f.x),f.y);
+}
+void vertex(){
+	world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
+	axis=MODEL_NORMAL_MATRIX*NORMAL;
+}
+void fragment(){
+	vec2 p=vec2(abs(axis.x)>0.5?world.z:world.x,world.y);
+	float chip=weather(p*27.0);
+	float stain=weather(p*3.4);
+	float dust=weather(p*73.0);
+	vec2 tile=p/vec2(1.02,0.475)+0.014*vec2(stain,chip);
+	tile.x+=0.48*mod(floor(tile.y),2.0)+0.17*random_at(vec2(floor(tile.y),1));
+	vec2 edge=min(fract(tile),1.0-fract(tile))*vec2(1.02,0.475);
+	float d=min(edge.x,edge.y)+0.012*(chip-0.5);
+	float bevel=smoothstep(0.002,0.034,d);
+	float height=0.46*bevel+0.28*stain+0.12*chip+0.048*dust;
+	vec2 slope=vec2(dFdx(height),-dFdy(height));
+	NORMAL=normalize(NORMAL-vec3(slope,0.0)*1.24);
+	float block=0.81+0.29*random_at(floor(tile));
+	float patina=block*(0.39+0.61*bevel)*(0.47+0.49*stain+0.18*chip+0.09*dust);
+	float spill=exp(-0.88*pow(abs(abs(world.x)-1.39),2.0)-0.25*pow(abs(world.y-3.85),2.0));
+	float fire=exp(-1.28*pow(abs(abs(world.x)-2.08),2.0)-1.62*pow(abs(world.y-2.67),2.0));
+	ALBEDO=vec3(0.104,0.106,0.142)*patina;
+	EMISSION=(vec3(0.034,0.063,0.105)*spill+vec3(0.096,0.040,0.011)*fire)*patina;
+	SPECULAR=0.12;
+	ROUGHNESS=0.91-0.15*chip;
+}
+"""
+	return mat
+
+func _build_throne() -> void:
+	super._build_throne()
+	# Antique turned finials behind the cowl, recessed into the side posts.
+	# The QA throne override supplies its own cap geometry.
+	if not OS.get_environment("MISDEAL_TABLE3D_THRONE").is_empty():
+		return
+	var trim := _surface(Color("825132"),0.56,0.47,1)
+	for side: float in [-1.0,1.0]:
+		var post := Vector3(side*1.27,4.105,-3.73)
+		for y: float in [-0.39,-0.33,-0.075,0.0,0.063]:
+			_cylinder(self,0.151,0.155,0.037,post+Vector3.UP*y,trim,16)
+		_cylinder(self,0.095,0.168,0.15,post+Vector3.UP*0.135,wood,16)
+		_sphere(self,post+Vector3.UP*0.229,Vector3(0.195,0.265,0.195),trim)
+		_cylinder(self,0.006,0.065,0.21,post+Vector3.UP*0.394,trim,12)
 
 func _bay(side: float) -> void:
 	super._bay(side)
@@ -205,9 +279,9 @@ void fragment(){
 	float fill=smoothstep(0.16,1.03,level);
 	float lip=smoothstep(0.86,1.0,level);
 	float edge=1.0-abs(dot(NORMAL,VIEW));
-	vec3 color=mix(vec3(0.105,0.019,0.011),vec3(0.36,0.081,0.028),fill);
+	vec3 color=mix(vec3(0.101,0.017,0.013),vec3(0.41,0.110,0.046),fill);
 	ALBEDO=color*(0.82+0.18*ridge);
-	EMISSION=vec3(0.34,0.105,0.021)*fill*fill*(0.49+0.35*edge)+vec3(0.53,0.31,0.095)*lip;
+	EMISSION=vec3(0.46,0.165,0.03)*fill*fill*fill*(0.50+0.41*edge)+vec3(0.49,0.31,0.091)*lip;
 	ROUGHNESS=0.58;
 	SPECULAR=0.10;
 }
@@ -247,6 +321,7 @@ func _book(pos: Vector3, _angle: float) -> void:
 shader_type spatial;
 render_mode unshaded, blend_mix, depth_draw_never, cull_disabled;
 uniform vec3 palm;
+uniform vec3 thumb;
 uniform vec3 tip0;
 uniform vec3 tip1;
 uniform vec3 tip2;
@@ -260,7 +335,7 @@ float contact(vec3 tip){
 void fragment(){
 	vec2 v=(world.xz-palm.xy)/vec2(0.56,0.61);
 	ALBEDO=vec3(0.004,0.001,0.002);
-	float fingers=max(max(contact(tip0),contact(tip1)),max(contact(tip2),contact(tip3)));
+	float fingers=max(contact(thumb),max(max(contact(tip0),contact(tip1)),max(contact(tip2),contact(tip3))));
 	float shadow=(1.0-smoothstep(0.04,1.0,dot(v,v)))*0.71*palm.z;
 	ALPHA=shadow+(1.0-shadow)*fingers*0.91;
 }
@@ -286,11 +361,17 @@ func _update_contact() -> void:
 		var amount := 1.0-smoothstep(1.17,1.39,center.y)
 		for material: ShaderMaterial in book_surfaces[i]:
 			material.set_shader_parameter("palm",Vector3(palm_x,center.z,amount))
+			var thumb := rig.to_global(wrist*Vector3(-0.29 if i == 1 else 0.29,-0.137,0.454))
+			material.set_shader_parameter("thumb",Vector3(thumb.x,thumb.z,1.0-smoothstep(1.105,1.22,thumb.y)))
 			for index: int in range(4):
 				var digit := rig.get_bone_global_pose(body_study.digits[4*i+index])
 				var side := -1.0 if i == 0 else 1.0
 				var reach: float = [0.419,0.454,0.409,0.328][index]
-				var tip := rig.to_global(digit*Vector3(side*(index-1.5)*0.0287,-0.141,reach*1.025))
+				# Mirror the rest spread and hand_form scale in dealer_anatomy.py.
+				var bend: float = [-0.014,-0.002,0.010,0.032][index]
+				var asymmetry: float = [0.003,0.002,0.003,0.006][index]
+				var lateral := side*((index-1.5)*0.0287+1.148*(bend+side*asymmetry))
+				var tip := rig.to_global(digit*Vector3(lateral,-0.141,reach*1.025))
 				var darkness := 1.0-smoothstep(1.105,1.22,tip.y)
 				material.set_shader_parameter("tip"+str(index),Vector3(tip.x,tip.z,darkness))
 

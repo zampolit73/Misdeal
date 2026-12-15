@@ -14,7 +14,7 @@ func _check() -> void:
 	if stage.approved_art.load_webp_from_buffer(FileAccess.get_file_as_bytes("res://assets/pixel/table/d416_clean_center/table_clean.webp")) != OK:
 		quit(2)
 		return
-	if FileAccess.get_sha256(MODEL) != "166d9434548fda7357d6a1c4fa2977109edd1f210670b253dda7660a8ff866ad":
+	if FileAccess.get_sha256(MODEL) != "a90cf5eac4310b32f4547245f90bcc12ed5b892ada56e3559c3f885419655c0d":
 		push_error("Packaged dealer differs from the pinned QA export")
 		quit(3)
 		return
@@ -26,8 +26,11 @@ func _check() -> void:
 		return
 	var mount_us := Time.get_ticks_usec()-start
 	var painted := 0
+	var groom := -1
 	for i: int in range(dealer.portrait.mesh.get_surface_count()):
 		var finish := dealer.portrait.mesh.surface_get_material(i) as StandardMaterial3D
+		if finish != null and finish.resource_name == "Filament":
+			groom = i
 		if finish != null and finish.albedo_texture != null:
 			painted += 1
 	if painted != 5:
@@ -47,6 +50,10 @@ func _check() -> void:
 	ink.shader = shader
 	ink.set_shader_parameter("portrait", ImageTexture.create_from_image(stage.approved_art.get_region(Rect2i(589,103,103,145))))
 	dealer.reveal_head(ink)
+	if groom < 0 or dealer.portrait.mesh.surface_get_array_len(groom) != 16828 or dealer.portrait.get_surface_override_material(groom) == null:
+		push_error("Missing or incomplete tapered hair strips")
+		quit(11)
+		return
 	if FABRIC.apply(dealer.rig,stage) != 10:
 		quit(5)
 		return

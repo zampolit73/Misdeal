@@ -61,7 +61,7 @@ void fragment(){
 	wax*=0.46+0.54*COLOR.g;
 	moon*=0.44+0.56*COLOR.b;
 	float grazing=pow(1.0-facing,1.55);
-	vec3 velvet=vec3(0.45,0.17,0.067)*wax+vec3(0.165,0.295,0.51)*moon;
+	vec3 velvet=vec3(0.49,0.205,0.081)*wax+vec3(0.215,0.346,0.55)*moon;
 	float crest=pow(pleat,10.0)*sleeve;
 	vec3 rim=velvet*tuft*(0.26+0.84*grazing)+vec3(0.032,0.015,0.012)*crest;
 	// In the distance gold stitches share pixels with the red silk ground.
@@ -83,7 +83,12 @@ void fragment(){
 	vec3 raised=normalize(NORMAL+vec3(-slope.x,slope.y,0.0)*2.3*yarn);
 	NORMAL=normalize(mix(NORMAL,raised,border));
 	float lift=clamp(1.0+dot(slope,vec2(-1.6,1.2))*yarn,0.65,1.37);
-	vec3 satin=weave*vec3(0.49,0.61,0.57)*(0.82+0.18*curve)*lift;
+	// Fine gold coils are visible only where the projected stitches
+	// are broad enough to carry them. Else use the filtered thread colour.
+	float twist=sin(UV.x*432.0+UV.y*68.0+2.7*sin(37.0*UV.y));
+	float fine=1.0-smoothstep(0.002,0.010,fwidth(UV.x));
+	float braid_light=1.0+0.23*twist*fine*gilt;
+	vec3 satin=weave*vec3(0.51,0.64,0.59)*(0.82+0.18*curve)*lift*braid_light;
 	vec3 ground=cloth*vec3(0.78,0.88,1.02)*(1.0-0.13*hood);
 	ALBEDO=(mix(ground,satin*vec3(1.06,0.82,0.82),border)+vec3(0.19,0.080,0.029)*bound)*hollow;
 	SPECULAR=0.11+0.14*pile+0.12*gilt;
@@ -92,7 +97,7 @@ void fragment(){
 	float lamp=max(0.0,dot(world_n,normalize(vec3(-0.76,0.51,0.81))))*COLOR.g;
 	float silk=(0.68*gilt+0.85*bound)*gleam*(0.66+0.52*lamp+0.22*COLOR.a);
 	EMISSION=ALBEDO*(0.085+0.16*border+0.12*COLOR.a)+rim*(1.0-0.52*border)*hollow
-		+silk*vec3(0.45,0.227,0.091)*lift+vec3(0.056,0.017,0.012)*lamp*tuft;
+		+silk*vec3(0.43,0.26,0.117)*lift*braid_light+vec3(0.056,0.017,0.012)*lamp*tuft;
 }
 """
 	var weave := Image.new()

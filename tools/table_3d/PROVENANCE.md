@@ -1,11 +1,11 @@
 # Dealer upper body / 13 December 2026
 
-Misdeal QA character built by Codex from the owner's table brief and V0.13a coordinates. The original V0.14 used no external inputs. The current V0.32 uses CC0 MakeHuman anatomy and original project inputs. See V0.29 for the textures and V0.31 for the source mesh record and licenses. Blender 4.3.2, native uncompressed glTF export.
+Misdeal QA character built by Codex from the owner's table brief and V0.13a coordinates. The original V0.14 used no external inputs. The current V0.33 uses CC0 MakeHuman anatomy and original project inputs. See V0.29 for the textures and V0.31 for the source mesh record and licenses. Blender 4.3.2, native uncompressed glTF export.
 The GLB is a QA-only study under .gdignore, loaded from source by the preview
 scene. No release approval or third-party license grant implied. Review
 rights and complete distribution inventory before any runtime promotion.
 
-body.glb SHA-256 166d9434548fda7357d6a1c4fa2977109edd1f210670b253dda7660a8ff866ad
+body.glb SHA-256 a90cf5eac4310b32f4547245f90bcc12ed5b892ada56e3559c3f885419655c0d
 
 Run dealer_body.py followed by bake_dealer_light.py from the project root for a new candidate.
 Recheck geometry, material appearance and digest before replacing this revision.
@@ -79,3 +79,16 @@ The normalized COLOR_0 values on 20 surfaces encode ambient visibility, candle k
 window rim and table bounce. They are data for the QA shaders, not vertex paint
 or material opacity. Do not use a stock glTF viewer as a lighting reference.
 No external light maps or additional upstream assets were used.
+
+V0.33 (15 December 2026) retains the CC0 anatomical source, 25 joints,
+costume patterns and embedded project maps from V0.32. The original
+Misdeal work in dealer_body.py adds 656 skinned, tapered strips for the beard,
+moustache, cheek hair and eyebrows. The new Filament material reads strand
+pigment and root-to-tip information from UV0, without an extra texture.
+Keratin UV0 on the ten nail plates follows the nail growth direction. The
+palm fit in dealer_anatomy.py rounds the thumbs, adjusts the joints and
+spreads the fingertips past the rings. No new external input or license.
+Use the same two commands as V0.32 with these updated scripts.
+The raw GLB SHA-256 is aef9d6375c8d86282b82c8cb82b1647efaa88d8c5dce5385580f73e9d66de8d6.
+The baked result is the pinned body.glb at the top of this record.
+The V0.32 baked SHA-256 was 166d9434548fda7357d6a1c4fa2977109edd1f210670b253dda7660a8ff866ad.

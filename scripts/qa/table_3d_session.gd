@@ -148,6 +148,31 @@ func _details(stage: Node) -> void:
 	cam.look_at(Vector3(2.84,1.57,-1.09))
 	cam.fov = 32.5
 	await _frame("09_signet")
+	if OS.get_environment("MISDEAL_DEALER_REEL") == "1":
+		# Two in-engine inspection shots, driven at the same fixed tick
+		# as the table. Do not start a choice or alter any RunState fields.
+		var old_time: float = stage.clock
+		var old_focus: int = stage.inspected
+		stage.clock = 3.10
+		for frame: int in range(96):
+			stage.inspected = 0 if frame < 42 else (1 if frame < 74 else -1)
+			stage._process(1.0/24.0)
+			if frame < 32:
+				var slide := smoothstep(0.0,39.0,float(frame)+4.0)
+				cam.position = Vector3(1.58+0.93*slide,3.32-0.20*slide,1.35)
+				cam.look_at(Vector3(2.84,1.55,-1.09))
+				cam.fov = 33.5
+			else:
+				var arc := smoothstep(-8.0,71.0,float(frame-32))
+				var angle := lerpf(-0.27,0.22,arc)
+				var distance := lerpf(5.41,4.59,arc)
+				cam.position = Vector3(sin(angle)*distance,3.63-0.26*arc,cos(angle)*distance-2.19)
+				cam.look_at(Vector3(0,3.43+0.10*arc,-2.19))
+				cam.fov = 33.0
+			await _frame("study_%03d" % frame)
+		stage.inspected = old_focus
+		stage.clock = old_time
+		print("LIVE_DEALER_STUDY_PASS 96")
 	cam.transform = saved
 	cam.fov = fov
 	stage.set_process(true)
