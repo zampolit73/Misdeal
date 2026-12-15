@@ -77,3 +77,26 @@ func test_fatal_hit_leaves_the_authored_fall_in_control() -> void:
 	assert_true(stage.responses[enemy].fatal)
 	assert_eq(_sample(0.4, [enemy]), 0.0)
 	assert_true(stage.responses.is_empty())
+
+
+func test_campaign_only_mounts_impacts_for_bone_ritual() -> void:
+	var save := preload("res://scripts/core/run_save_service.gd").instance()
+	var original_path: String = save.path
+	save.path = ""
+	for card in ["bone_ritual", "bone_patrol"]:
+		RunState.reset_run()
+		RunState.choose_protagonist("knight")
+		RunState.active_card_id = card
+		RunState.select_encounter(RunState.get_card(card).target_path)
+		var scene: Control = preload("res://scenes/battle/battle.tscn").instantiate()
+		add_child(scene)
+		var mounted: Node = scene.units_layer.get_node_or_null("RitualStage")
+		if card == "bone_ritual":
+			assert_not_null(mounted)
+			if mounted != null:
+				assert_true(mounted.impact_enabled)
+		else:
+			assert_null(mounted)
+		scene.free()
+	RunState.reset_run()
+	save.path = original_path

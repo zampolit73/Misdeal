@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Combat 2.3 / 2026-12-15** Bone Ritual campaign rollout complete. The earlier F5 approval hold below is superseded. For a natural-route visual check, enter Bone Ritual from the table and continue to the reward or defeat screen. No other encounter has been selected for rollout.
+
 **Combat 2.3 · 2026-12-15** — Compare [F6 combat23](qa/BONE_RITUAL_IMPACT_23.md) with `combat22` (2.2.1). Check Knight vs raider and sentinel, then Mage splash and trio crossings. Keep campaign rollout pending owner review. The capture branch is evidence only.
 
 **Combat 2.2.1 · 2026-12-15** — Review [Bone Ritual 2.2.1](qa/BONE_RITUAL_CONTACTS_221.md) in F6 via `combat22`. Watch the overlapping raiders under Hunt, the Mage and Knight contacts and both Jack bites. The earlier four long openings are resolved. Campaign use is still awaiting owner review. The recording branch holds an intermediate build and its comparison workflow. Use main for the final ally crossing correction.

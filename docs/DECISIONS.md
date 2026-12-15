@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Combat 2.3 / 2026-12-15** The owner delegated the choice of combat version. Adopt 2.3 for Bone Ritual only. Keep the original F6 card and both comparison entries. This changes presentation only.
+
 **Act I · 2026-12-15** — Adopt the owner-approved [Bone Warden V3](qa/WARDEN_D420_30_REVIEW.md) from b4a64a85, completing all 24 enemy sheets. Keep the raised staff, shorter red arc on zero-based contact pose 3 and the existing attack clock. The two missing windups in the recorded battle also occur with D420. No timing changes were approved in this art pass.
 
 **Act I · 2026-12-15** — Adopt all four [Crossing and Laboratory V3 sheets](qa/CROSSING_LAB_D420_30_REVIEW.md) from aeb73bff including the thin green Homunculus trail as reviewed. Retain the original idle, hit and death poses and zero-based contact indices 3, 3, 4, 3 in review order.

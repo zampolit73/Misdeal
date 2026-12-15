@@ -1,6 +1,6 @@
 extends SceneTree
-## Replay the F6 routes. Never touch a player profile.
-const ROUTES := {"main":"card:bone_ritual", "live":"combat22:bone_ritual", "impact":"combat23:bone_ritual"}
+## Replay F6 routes or load a prepared battle without the hub session. Never touch a player profile.
+const ROUTES := {"campaign":"card:bone_ritual", "main":"card:bone_ritual", "live":"combat22:bone_ritual", "impact":"combat23:bone_ritual"}
 const HUB := "res://scenes/dev/qa_hub.tscn"
 const BATTLE := "res://scenes/battle/battle.tscn"
 const PLANS := preload("res://scripts/battle/planning/battle_plan_presets.gd")
@@ -54,27 +54,38 @@ func _run() -> void:
 		return
 	if args.size() == 4:
 		captures = args[3]
-	change_scene_to_file(HUB)
-	var hub := await _wait_scene(HUB)
-	if hub == null: return
-	var session: Node = hub.session
 	var state := root.get_node("RunState")
-	var entry := {}
-	for row: Dictionary in hub.get_entries():
-		if row.id == ROUTES[args[0]]:
-			entry = row
-			break
 	var roster: Array = TEAMS[args[1]]
-	if entry.is_empty() or not session.launch_entry(entry,{"roles":roster,"seed":713,"recruitment":true,"gold":200,"upgrades":false}):
-		_fail("missing F6 route")
-		return
+	var session: Node
+	if args[0] == "campaign":
+		state.reset_run()
+		state.choose_protagonist(roster[0])
+		for role in roster.slice(1):
+			state.recruit_companion(role, "Ritual replay")
+		state.gold = 200
+		state.active_card_id = "bone_ritual"
+		state.select_encounter(state.get_card("bone_ritual").target_path)
+		change_scene_to_file(BATTLE)
+	else:
+		change_scene_to_file(HUB)
+		var hub := await _wait_scene(HUB)
+		if hub == null: return
+		session = hub.session
+		var entry := {}
+		for row: Dictionary in hub.get_entries():
+			if row.id == ROUTES[args[0]]:
+				entry = row
+				break
+		if entry.is_empty() or not session.launch_entry(entry,{"roles":roster,"seed":713,"recruitment":true,"gold":200,"upgrades":false}):
+			_fail("missing F6 route")
+			return
 	var pet := int(args[1]=="pack")
 	if pet: state.set_event_outcome("jack","recruited")
 	b = await _wait_scene(BATTLE)
 	if b == null: return
 	stage = b.units_layer.get_node_or_null("RitualStage")
 	projected = stage != null
-	if (args[0]!="main") != projected or (projected and stage.impact_enabled != (args[0]=="impact")) or b.encounter.encounter_id!="bone_ritual" or b.units.size()!=5+roster.size()+pet:
+	if (args[0]!="main") != projected or (projected and stage.impact_enabled != (args[0] in ["campaign","impact"])) or b.encounter.encounter_id!="bone_ritual" or b.units.size()!=5+roster.size()+pet:
 		_fail("scene or roster mismatch")
 		return
 	var plan: Node = b.combat_plan_controller
@@ -129,7 +140,10 @@ func _run() -> void:
 	print("RITUAL_VIEW ",JSON.stringify(samples))
 	print("RITUAL_REPORT ",JSON.stringify({"build":args[0],"team":args[1],"plan":args[2],"start":initial,"ticks":tick,"intro":intro,
 		"loss":snappedf(hp,0.001),"won":state.last_battle_won,"events":count,"covered":covered,"total":painted,"half":half_hidden,"peak":worst,"at":worst_frame}))
-	session.return_to_hub()
+	if args[0] == "campaign":
+		change_scene_to_file(HUB)
+	else:
+		session.return_to_hub()
 	if await _wait_scene(HUB)==null: return
 	for i in 20:
 		OS.delay_msec(10)

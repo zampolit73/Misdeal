@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Combat 2.3 / 2026-12-15** Enabled Combat 2.3 movement, impact reactions and contact effects in the Bone Ritual campaign battle. Preserved the previous F6 comparison routes.
+
 **Combat 2.3 · 2026-12-15** — Added the [Bone Ritual impact preview](docs/qa/BONE_RITUAL_IMPACT_23.md) to F6. Damaged enemies recoil according to armor, direction and splash strength. Adjusted crossing clearance in this preview only. Retained the earlier preview and ordinary battle.
 
 **Combat 2.2.1 · 2026-12-15** — In the [Bone Ritual F6 preview](docs/qa/BONE_RITUAL_CONTACTS_221.md), attackers leave space for allies during close approaches. Jack steps into longer bites with the contour attached. Added two party combinations and two orders to the replay checks. No campaign rule changes.

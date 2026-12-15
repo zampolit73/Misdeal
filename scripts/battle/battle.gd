@@ -240,12 +240,12 @@ func _ready() -> void:
 	_spawn_encounter()
 	if encounter.encounter_id == "bone_ritual":
 		var qa_session := get_node_or_null("/root/QAHubSession")
-		if qa_session != null:
-			var qa_entry: Dictionary = qa_session.get("last_entry")
-			var pilot: String = qa_entry.get("id", "")
-			if pilot in ["combat22:bone_ritual", "combat23:bone_ritual"]:
-				_ritual_stage = preload("res://scripts/battle/bone_ritual_stage.gd").new()
-				_ritual_stage.mount(self, pilot == "combat23:bone_ritual")
+		# Keep the regular QA card as the original control for visual comparisons.
+		var qa_entry: Dictionary = qa_session.get("last_entry") if qa_session != null else {}
+		var pilot: String = qa_entry.get("id", "")
+		if qa_session == null or pilot in ["combat22:bone_ritual", "combat23:bone_ritual"]:
+			_ritual_stage = preload("res://scripts/battle/bone_ritual_stage.gd").new()
+			_ritual_stage.mount(self, qa_session == null or pilot == "combat23:bone_ritual")
 	if _is_boss_encounter():
 		if RunState.last_deal_pending:
 			# Continue directly to a saved defeat's choice.

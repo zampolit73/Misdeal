@@ -1,5 +1,13 @@
 # Bone Ritual 2.3 · enemy impact preview
 
+**Combat 2.3 / 2026-12-15** Campaign rollout supersedes the preview restriction below. Godot 4.7.2 headless ran 32 prepared campaign battles without QAHubSession and 32 regular F6 controls. All 38,642 simulation samples, 7,511 events, outcomes and party HP losses matched the controls. Rounded display positions also matched the prior 2.3 traces in every sample. Six impact tests passed, including a negative control for Bone Patrol. This checks battle entry, planning, combat and settled results, not a full table run.
+
+Reproduce from the project root with a fresh disposable profile per invocation. Replace campaign with main for the original F6 presentation, impact for the F6 2.3 comparison, or live for 2.2.1.
+
+```sh
+XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-ritual-XXXXXXXX) godot --headless --fixed-fps 60 --audio-driver Dummy --script scripts/dev/ritual_replay.gd -- campaign trio assault
+```
+
 Open `scenes/dev/qa_hub.tscn` with F6. Search for `combat23` and compare with [combat22 (2.2.1)](BONE_RITUAL_CONTACTS_221.md). F9 repeats, F10 exits. Switch to the ordinary ritual and back to verify isolation. F5 remains unchanged pending review.
 
 ## What to watch
