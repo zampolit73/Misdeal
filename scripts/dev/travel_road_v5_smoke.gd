@@ -36,11 +36,15 @@ func _run() -> void:
 						_check(stage.actors.ranger.texture==stage.ranger_poses[f],caption+" recovery pose")
 						_check(stage.party_feet.ranger==Vector2(966,500),caption+" planted rise")
 						_check(stage.actors.ranger.visible==(f>0) and stage.waiting_layer.visible==(f==0),caption+" one Ranger")
+					var steps := {}
 					for tick in range(159):
 						stage.seek(tick/24.0)
 						if tick>=102:
-							_check(stage.current_frame.ranger.clip=="walk" and stage.actors.ranger.texture==stage.rear_frames.ranger.get_frame_texture("walk",stage.current_frame.ranger.frame),caption+" no side idle after turn")
+							_check(stage.current_frame.ranger.clip=="walk" and stage.actors.ranger.texture==stage.ranger_stride[stage.current_frame.ranger.frame],caption+" local walking sheet after turn")
+							steps[stage.current_frame.ranger.frame]=true
+							if tick==102: _check(stage.current_frame.ranger.frame==0,caption+" continuous contact foot")
 						_check(stage.party_feet.ranger.x>stage.party_feet[stage.order[0]].x+64,caption+" clear rescue lane")
+					_check(steps.size()==6,caption+" complete stride")
 					stage.seek(0.0)
 					_check(stage.waiting_layer.texture==stage.ranger_poses[0] and stage.waiting_layer.visible,caption+" seated replay")
 				if new_loss:

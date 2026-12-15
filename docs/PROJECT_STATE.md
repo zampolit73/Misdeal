@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.9 · 2026-12-15** — Rescued Ranger keeps the slung bow and detailed cloak during departure. Both party sizes start the same distance-driven stride. Registered two Travel shaders and rechecked the existing mill shader hash. Other routes, timing, resolution and shared sheets unchanged. [Native comparison and inventory](qa/travel_road_v5/bridge_stride.md). Next review Jack clearance and the wide contact step with the live HUD through the battle transition. Q08 paused.
+
 **Travel 2.8 · 2026-12-15** — Bridge recruit uses six recovery poses, a closer camera and a separate departure lane. Ranger rises in place and leads the party out. Existing 3.22 s handoff, 6.6 s duration and resolved outcomes retained.
 
 [Recovery record](qa/travel_road_v5/bridge_ranger.md). [Godot 4.7.2 A/B](https://github.com/zampolit73/Misdeal/actions/runs/49444928260) · [artifact 16835238227](https://github.com/zampolit73/Misdeal/actions/runs/49444928260/artifacts/16835238227) · SHA-256 c9db778e4b404a908b930ce7523225ef0ca1232e46f5d830c885057eeec7d490. Road V5 11792 checks across 109 contexts, live routing 2207 across 112, zero failures. Next check the live campaign HUD and transition to battle with Jack. Keep Q08 paused and capture-only branches out of main.

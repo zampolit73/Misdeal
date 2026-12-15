@@ -2003,7 +2003,7 @@
       "status": "verified",
       "origin": "generated",
       "author": "Misdeal project / OpenAI ImageGen",
-      "revision": "Travel II Batch 2 original art based on exact internal references at 9e07eff8c06577922a6aa61bf47440864ef1be0b; local original presentation code",
+      "revision": "Travel II Batch 2 original art based on exact internal references at 9e07eff8c06577922a6aa61bf47440864ef1be0b; local original presentation code. Mill shader reviewed at d81b4a0, see docs/qa/travel_road_v5/bridge_stride.md",
       "obtained_on": "2026-12-01",
       "licenses": [
         "PROJECT-ORIGIN"
@@ -2046,7 +2046,7 @@
         "assets/source_archive/act2_travel_batch2/mill_sheet.webp": "f1e52b4c74fce8814edc73eba60709e269d1d979dbf299b5b101a5532def993d",
         "assets/source_archive/act2_travel_batch2/rower.webp": "3bb6eb09d4c059fff9e772673b628a0e8f4b98b26c69b83bdb226f9be8dbb4a7",
         "docs/qa/act2_travel_batch2/composition_review.jpg": "c58aa2a1b1b3e9c2e5fedef094a0998feadb75d2cdc2b6077c914a2ae254985d",
-        "shaders/act2_batch2_mill_motion.gdshader": "c780bf055f0ad4c1a9e17ed32f7597d3e5c51924e237c0522cfde07c68c95dae"
+        "shaders/act2_batch2_mill_motion.gdshader": "c90b5325255d9bd27357639f903955e6cf621a1f59184ba5e8145c44baf5166a"
       }
     },
     {
@@ -3273,6 +3273,39 @@
       "evidence": "docs/qa/travel_road_v5/bridge_ranger.md",
       "files": {
         "assets/pixel/travel/cinematic_v5/road_batch/bridge_ranger_recovery.webp.b64": "bae222fc383619a4075b87aa58d01c1595b3e789aeae3ffa097686c69a1dc749"
+      }
+    },
+    {
+      "id": "travel-bridge-ranger-stride-v5",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / ChatGPT ImageGen",
+      "revision": "Bridge departure derived from rescue 2.8 at d81b4a02c80ddee4fa298f34297b1aa64858f26f",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Only the project Ranger recovery cel supplied. Project provenance recorded. Historical rights and generation terms remain open for commercial review.",
+      "evidence": "docs/qa/travel_road_v5/bridge_stride.md",
+      "files": {
+        "assets/pixel/travel/cinematic_v5/road_batch/bridge_ranger_walk.webp.b64": "28a89fcdb3372a162bae6511738429e3f19aa91ffa9bb19d905e5c12f9d85d04"
+      }
+    },
+    {
+      "id": "travel-bridge-well-procedural-shaders",
+      "status": "verified",
+      "origin": "original",
+      "author": "Misdeal project / Travel presentation code",
+      "revision": "d81b4a02c80ddee4fa298f34297b1aa64858f26f",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "In-project Godot canvas shaders. Well haze uses procedural bands, local motion uses project textures only. No third-party shader imports identified. Underlying artwork remains subject to release review.",
+      "evidence": "docs/qa/travel_road_v5/bridge_stride.md",
+      "files": {
+        "shaders/travel_v3_local_motion.gdshader": "9a0e51e1f07de23e4978360f8977955ff59db0a14c1509dd85a39026f159069f",
+        "shaders/travel_well_experiment_mist.gdshader": "b177140f00c4c91a23c829bf11fc979bfda4359733cb076785609f5f634cdb74"
       }
     }
   ],

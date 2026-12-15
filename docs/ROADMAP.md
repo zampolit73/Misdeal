@@ -1,5 +1,7 @@
 # Misdeal — active roadmap
 
+**Travel 2.9 · 2026-12-15** — Rescued Ranger keeps the slung bow and detailed cloak during departure. Both party sizes start the same distance-driven stride. Registered two Travel shaders and rechecked the existing mill shader hash. Other routes, timing, resolution and shared sheets unchanged. [Native comparison and inventory](qa/travel_road_v5/bridge_stride.md). Next review Jack clearance and the wide contact step with the live HUD through the battle transition. Q08 paused.
+
 **Travel 2.8 · 2026-12-15** — Bridge recruit uses six recovery poses, a closer camera and a separate departure lane. Ranger rises in place and leads the party out. Existing 3.22 s handoff, 6.6 s duration and resolved outcomes retained.
 
 [Recovery record](qa/travel_road_v5/bridge_ranger.md).  Next check the live campaign HUD and transition to battle with Jack. Keep Q08 paused and capture-only branches out of main.
