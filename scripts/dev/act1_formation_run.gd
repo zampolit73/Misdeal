@@ -61,6 +61,7 @@ func _run() -> void:
 	if OS.get_environment("VARIANT") == "spacing":
 		stage = preload("res://scripts/battle/bone_ritual_stage.gd").new()
 		stage.mount(b,true,true,true)
+		b._ritual_stage = stage
 		if args[0] == "bone_swarm":
 			var lanes := [Vector2(-16,-24),Vector2(14,-69),Vector2(14,69),Vector2(-16,24)]
 			var cursor := 0
@@ -94,7 +95,11 @@ func _run() -> void:
 	while not b.battle_finished and tick < 7200:
 		await _frame()
 		tick += 1
-		if tick == focus: _shoot("match")
+		if tick == focus:
+			if projected and (stage.last_time <= 0.0 or stage.offsets.is_empty()):
+				_fail("spacing stage did not advance")
+				return
+			_shoot("match")
 		for actor: BattleUnit in b.units:
 			trace.update(var_to_bytes([actor.position,actor.hp,actor.attack_cooldown,actor.alive,b.units.find(actor.target)]))
 		_attach()
