@@ -1,0 +1,95 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misdeal · Противники первого акта</title>
+<style>
+*{box-sizing:border-box}html{background:#100f13;color:#efe4d1;color-scheme:dark;font-family:system-ui,sans-serif}body{margin:0}main{max-width:880px;margin:auto;padding:25px 18px 45px}header,.bar,nav,.labels,.line,.tools{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font:600 14px Georgia,serif;letter-spacing:3px;color:#dab87f;padding:0 0 14px;border-bottom:1px solid #584336}small,.eyebrow{font:12px system-ui,sans-serif;letter-spacing:1px;color:#baa992}h1,h2{font:normal 38px Georgia,serif;margin:18px 0 6px;color:#f4dfbe;line-height:1.12}h2{font-size:26px}p{color:#bdb2a4;line-height:1.5;font-size:14px;margin:10px 0 15px}.status{font-size:13px;letter-spacing:.5px;margin-bottom:16px;color:#dfa85d}button,select{border:1px solid #463d36;background:#211e21;color:#e4d9c8;border-radius:5px;padding:9px 12px;min-height:42px;font:inherit;font-size:14px;cursor:pointer;transition:background .15s}button:hover,select:hover{background:#372c29}button:focus-visible,select:focus-visible{outline:2px solid #efbd76;outline-offset:1px}button[aria-pressed=true]{background:#422c22;border-color:#d29959;color:#ffda9c}nav button{flex:auto}.label{padding:10px 0;text-align:center;font:20px Georgia,serif;color:#d4c7b4}.label:last-child{color:#f3c480}.grid,.labels{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}canvas{width:100%;display:block;image-rendering:pixelated}#left,#right{border-radius:5px;border:1px solid #493933;background:#251e21}.tools{margin:12px 0}#play{background:#c99358;border-color:#daa56a;color:#1c1512;font-weight:650;min-width:114px}.line{color:#ccb996;font-size:13px;font-variant-numeric:tabular-nums}.line #hint{color:#e8b477;text-align:right}#cells{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 16px}#cells button{padding:2px;min-width:0;position:relative}#cells span{position:absolute;top:4px;left:6px;font-size:12px}#cells .strike{box-shadow:inset 0 -3px #da7949}#cells button[aria-pressed=true]{outline:1px solid #ffdd91}#fight{border-block:1px solid #423630;padding:12px 0}#hits{width:100%}#replay{flex:none}#roster{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}#roster button{display:flex;flex-direction:column;align-items:center;min-width:0;font:15px/1.2 Georgia,serif;padding:4px 3px 9px;text-align:center}#roster canvas{width:94%;max-width:110px}footer{border-top:1px solid #413832;margin-top:20px;padding-top:12px;color:#aaa092;font-size:12px;line-height:1.5}#top{scroll-margin-top:10px}#error{color:#ffc19b}#hitInfo{font-size:13px;color:#bfb19e;margin:10px 0 0}#paint{font-size:13px}select{max-width:100%}#bg{flex:0 1 auto}
+@media(max-width:640px){main{padding:16px 11px 28px}h1{font-size:28px}nav,.bar,.tools,#cells,#roster{gap:4px}nav button,button,select{font-size:13px;padding:7px 6px}.line{font-size:12px}#play{min-width:92px}.label{font-size:18px}header{font-size:12px;letter-spacing:2px}small{font-size:10px}#roster{grid-template-columns:repeat(3,1fr)}#roster button{font-size:14px}#cells span{font-size:9px;top:1px;left:2px}#cells button{padding:5px 1px 1px}#fight .bar{display:grid;grid-template-columns:1fr auto;gap:5px}#fight select{min-width:0}.tools{justify-content:flex-start}.tools #bg{margin-left:auto}#paint{font-size:12px}}
+@media(max-width:375px){nav button{font-size:12px;padding:7px 3px}.tools select{padding-inline:4px}.tools #play{min-width:84px}}
+</style>
+<main>
+<header>MISDEAL <small>АКТ I　/　24 ПРОТИВНИКА</small></header>
+<div id="top"><h1 id="name">Костяной надзиратель</h1><div id="status" class="status">Загрузка атласов…</div></div>
+<nav id="tabs" aria-label="Анимация"></nav>
+<div class="labels"><div class="label">Исходный D420</div><div class="label" id="new">Вариант V3</div></div>
+<div class="grid"><canvas id="left" width="152" height="108"></canvas><canvas id="right" width="152" height="108"></canvas></div>
+<div class="tools"><button id="play">Смотреть</button><button id="prev" aria-label="Назад">‹</button><button id="next" aria-label="Вперёд">›</button><select id="speed" aria-label="Скорость"><option value=".25">¼×</option><option selected value=".5">½×</option><option value="1">1×</option></select><select id="bg" aria-label="Фон"><option>Арена</option><option>Серый</option><option>Светлый</option></select></div>
+<div class="line"><span id="paint"></span><span id="hint"></span></div>
+<div id="cells"></div>
+<section id="fight"><div class="bar"><select id="hits" aria-label="Атака Надзирателя"></select><button id="replay">Повтор боя</button></div><p id="hitInfo"></p></section>
+<p id="explain"></p><p id="error" role="alert"></p>
+<div id="list"><h2>Все противники</h2><p>Выберите противника, чтобы сравнить анимации. На миниатюрах показан момент удара V3.</p></div>
+<div id="roster"></div>
+<footer>Сравнение атласов в одном масштабе. Для всех противников используется фрагмент тронного зала. В повторе воспроизведены позы и их длительность из записи Godot, без эффектов, перемещения по арене и других участников. Версия на 15 декабря 2026 года.</footer>
+</main>
+<script>
+const roster=DATA_ROSTER,tracks=DATA_TRACKS,urls=DATA_URLS
+const names=['Стойка','Шаг','Атака','Урон','Гибель'],count=[4,6,6,3,6],fps=[2.7,7,16,12,10],hero={knight:'Рыцарь',ranger:'Следопыт',mage:'Маг'},$=id=>document.getElementById(id)
+let role=0,row=2,frame=3,timer,playing=false,replay=null,pos=0,images=[]
+function press(el,v){el.setAttribute('aria-pressed',String(v))}
+function button(text,fn){let b=document.createElement('button');b.textContent=text;b.onclick=fn;return b}
+function thumb(parent,i,st,cel){let cv=document.createElement('canvas');cv.width=cv.height=96;parent.append(cv);cv.getContext('2d').drawImage(images[2*i+1],cel*96,st*96,96,96,0,0,96,96)}
+function stop(){clearTimeout(timer);playing=false;$('play').textContent='Смотреть'}
+function paint(){
+ const strike=row===2&&frame===roster[role].contact
+ for(let j=0;j<2;j++){
+   let c=$(j?'right':'left').getContext('2d');c.imageSmoothingEnabled=false
+   if(!$('bg').selectedIndex)c.drawImage(images.at(-1),366,263,304,216,0,0,152,108)
+   else{c.fillStyle=$('bg').selectedIndex===1?'#534e54':'#c7bdae';c.fillRect(0,0,152,108)}
+   c.drawImage(images[role*2+j],96*frame,96*row,96,96,28,5,96,96)
+ }
+ $('paint').textContent=names[row]+' · '+(frame+1)+' из '+count[row]
+ $('hint').textContent=(replay?'Кадр '+(replay.start+pos)+' · ':'')+(strike?(replay&&replay.start+pos===replay.impact?'Удар':'Контакт'):replay?'Бой':(row===1||row===2?'Новая поза':'Без изменений'))
+ ;[...$('tabs').children].forEach((b,i)=>press(b,row===i))
+ ;[...$('cells').children].forEach((b,i)=>press(b,frame===i))
+}
+function cells(){
+ $('cells').replaceChildren()
+ for(let i=0;i<count[row];i++){
+  const b=button('',()=>select(row,i));b.setAttribute('aria-label',names[row]+' '+(i+1))
+  thumb(b,role,row,i);const s=document.createElement('span');s.textContent=i+1;b.append(s)
+  if(row===2&&i===roster[role].contact)b.className='strike'
+  $('cells').append(b)
+ }
+}
+function select(st,f){stop();replay=null;row=st;frame=f;cells();paint()}
+function step(delta){select(row,(frame+count[row]+delta)%count[row])}
+function tracked(t,p){replay=t;pos=p;frame=t.seq[p];if(row!==t.states[p]){row=t.states[p];cells()}paint()}
+function tick(){
+ clearTimeout(timer);if(!playing)return
+ timer=setTimeout(()=>{
+  if(replay){
+   if(pos+1>=replay.seq.length){stop();tracked(replay,replay.impact-replay.start);return}
+   tracked(replay,pos+1)
+  }else{frame=(frame+1)%count[row];paint()}
+  tick()
+ },1000/((replay?60:fps[row])*Number($('speed').value)))
+}
+function play(){playing=true;$('play').textContent='Пауза';tick()}
+function hit(restart){
+ stop();let t=tracks[Number($('hits').value)]
+ $('hitInfo').textContent='Контакт на кадре '+t.impact+'. В бою видны позы '+t.attack_poses.join(' → ')+'. '+(t.windup.length?'Замах виден '+Math.round(t.windup.length*1000/60)+' мс'+(t.windup.length===t.impact-t.windup[0]?'.':' с перерывами в показе.'):'Перед ударом замаха нет.')
+ tracked(t,restart?0:t.impact-t.start);if(restart)play()
+}
+function choose(i,scroll=true){
+ role=i;let t=roster[i];$('name').textContent=t.name
+ $('status').textContent=(i?'V3 в основной ветке':'V3 на проверке')+'　·　'+(i+1)+' / 24'
+ $('new').textContent=i?'В игре · V3':'Вариант V3'
+ $('fight').hidden=!!i
+ $('explain').textContent=i?'Полоска под миниатюрой отмечает позу контакта. Движение в этом режиме показывает весь ряд атласа.':'В полном ряду шесть поз. Во время боя часть замаха может пропускаться. Выберите удар в любой из двух фаз и посмотрите повтор с игровыми паузами.'
+ ;[...$('roster').children].forEach((b,k)=>press(b,k===i))
+ select(2,t.contact);if(!i)hit(false);if(scroll)$('top').scrollIntoView()
+}
+Promise.all(urls.map(src=>{const im=new Image();im.src=src;return im.decode().then(()=>im)})).then(a=>{
+ images=a
+ names.forEach((n,i)=>$('tabs').append(button(n,()=>select(i,i===2?roster[role].contact:0))))
+ roster.forEach((t,i)=>{const b=button('',()=>choose(i));thumb(b,i,2,t.contact);b.append(t.name);$('roster').append(b)})
+ tracks.forEach((t,i)=>$('hits').add(new Option('Фаза '+(t.phase===1?'I':'II')+' · '+hero[t.victim]+' · '+t.impact,i)))
+ $('hits').onchange=()=>hit(false);$('replay').onclick=()=>hit(true)
+ $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('play').onclick=()=>playing?stop():play()
+ $('bg').onchange=paint;$('speed').onchange=tick
+ document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}})
+ $('hits').value=tracks.findIndex(t=>t.impact===951)
+ choose(0,false)
+ /*CHECK*/
+}).catch(e=>{$('error').textContent='Ошибка просмотра. '+e.message;console.error(e)})
+</script></html>

@@ -1,0 +1,43 @@
+name: Bone Warden and Act I · offline sprite viewer
+on:
+  push:
+    branches: [qa/warden-d420-viewer]
+permissions:
+  contents: read
+jobs:
+  viewer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/qa/warden_d420/
+            /assets/pixel/units/enemy_visual_polish/
+            /assets/pixel/battle/arenas/arena_redraw_v2/warden.webp
+      - uses: actions/checkout@v4
+        with:
+          path: baseline
+          ref: e4c09acfb21100897c088f6dafb1aec3da1a7bfc
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/pixel/units/enemy_visual_polish/
+      - name: Build and exercise the viewer at three viewport widths
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/viewer"
+          python3 docs/qa/warden_d420/build.py . baseline "$RUNNER_TEMP/viewer"
+          cd "$RUNNER_TEMP/viewer"
+          sha256sum *.html > evidence.sha256
+          for w in 360 390 1200; do
+            google-chrome --headless --disable-gpu --hide-scrollbars --window-size=$w,1420 --virtual-time-budget=5500 --dump-dom --screenshot="$PWD/$w.png" "file://$GITHUB_WORKSPACE/check.html" >"$RUNNER_TEMP/result-$w.html"
+            grep -o 'data-result="[^"]*"' "$RUNNER_TEMP/result-$w.html" | head -1
+            grep -q 'data-result="PASS-.*-600-"' "$RUNNER_TEMP/result-$w.html"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: warden-viewer
+          path: ${{ runner.temp }}/viewer/
+          retention-days: 14
