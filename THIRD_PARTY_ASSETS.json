@@ -218,6 +218,38 @@
   ],
   "new_resources": [
     {
+      "id": "act2-scout-v2",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "60ae128bb3fe5e6a6a55829676070d252d051a11",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Internal Act II human character references only. Generated originals, packing and audit archived. Commercial review pending.",
+      "evidence": "docs/qa/RANGED_20_REVIEW.md",
+      "files": {
+        "assets/pixel/units/act2_golden_harvest/road_scout.webp.b64": "01239734ae07b23977a05190d9ccabcfb837aaca8dc5f5c945d2a50009aa56df"
+      }
+    },
+    {
+      "id": "act2-crossbow-v2",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "60ae128bb3fe5e6a6a55829676070d252d051a11",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Internal Act II human character references only. Generated originals, packing and audit archived. Commercial review pending.",
+      "evidence": "docs/qa/RANGED_20_REVIEW.md",
+      "files": {
+        "assets/pixel/units/act2_golden_harvest/road_deserter_crossbow.webp.b64": "1c5cedbfc832008123af2e27480f057e386f17ec70479ed5c5b8a10fb523c1af"
+      }
+    },
+    {
       "id": "act2-shield-v2",
       "status": "verified",
       "origin": "generated",
@@ -1203,8 +1235,7 @@
       "rights_review": "New characters and location; pinned project-owned arena, palette and pose-layout references only, never redrawn or replaced. No third-party art imported. Original source/output terms remain subject to release audit; no legal clearance assertion.",
       "evidence": "docs/qa/act2_golden_harvest/README.md",
       "files": {
-        "assets/pixel/battle/arenas/act2_golden_harvest/two_uniforms.webp": "8159d4259d1014003656101494e0dff156c432f0c6e5814abbf2ca029073d6ca",
-        "assets/pixel/units/act2_golden_harvest/road_deserter_crossbow.webp.b64": "cb7f4aa112584c4d65591b4d320d77bd904648d3310945e118204dc443dbca5f"
+        "assets/pixel/battle/arenas/act2_golden_harvest/two_uniforms.webp": "8159d4259d1014003656101494e0dff156c432f0c6e5814abbf2ca029073d6ca"
       }
     },
     {
@@ -1853,7 +1884,6 @@
       "rights_review": "Original 25-pose generated actor art using registered internal references only. Exact decoded RGBA preserved in five lossless rows; runtime and provenance registered; commercial release audit outstanding.",
       "evidence": "docs/qa/act2_enemy_roles_pilot/README.md",
       "files": {
-        "assets/pixel/units/act2_golden_harvest/road_scout.webp.b64": "c4d635333b90d3730b7c3546e761155ade0818504880bcf428332899982f64d0",
         "assets/source_archive/act2_road_scout_animation/attack.webp": "544ac22e9fa38147e1b44c19da280a4506bbe846176b50f3dbac06fada3160e8",
         "assets/source_archive/act2_road_scout_animation/death.webp": "2cfb3e346a7478dda27b03db29e6e5f3c15ac6acf9b914ba40f77e45a08154c6",
         "assets/source_archive/act2_road_scout_animation/hit.webp": "1f6aac6bc41ad326d7abbdf2ed95660cb21e1461460647f64733215bd4f5f65d",
