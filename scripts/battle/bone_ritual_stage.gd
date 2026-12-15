@@ -1,0 +1,344 @@
+extends Node2D
+## Bone Ritual only. Work in draw space after movement. Never write actor
+## transforms, clocks, orders, targeting, damage, support or random state.
+const FX := preload("res://scripts/battle/combat_readability_preview.gd")
+const FLOOR := Vector2(0, BattleUnit.FLOOR_CONTACT_Y)
+const CENTER := Vector2(640, 363)
+const FOOTPRINT := Vector2(72, 99)
+const ROUTES := [Vector2(-8,-36),Vector2(-5,38),Vector2(21,-3)]
+var battle: Control
+var view := Transform2D.IDENTITY
+var lanes := {}
+var offsets := {}
+var routes := {}
+var attacks := {}
+var steps := {}
+var clearance := {}
+var done := false
+var pulses: Array[Dictionary] = []
+var bounds := {}
+var last_time := 0.0
+var caster: BattleUnit
+
+func mount(host: Control) -> void:
+	battle = host
+	name = "RitualStage"
+	z_index = 2030
+	for actor: BattleUnit in battle.units:
+		if actor.visual_role == "bone_thrall":
+			routes[actor] = ROUTES[routes.size() % ROUTES.size()]
+		elif actor.visual_role == "mage":
+			caster = actor
+		actor.diagnostic_attack.connect(_strike)
+		actor.diagnostic_damage.connect(_contact)
+		actor.diagnostic_heal.connect(_mend)
+	battle._jack_occlusion.projected_offsets = offsets
+	battle.units_layer.add_child(self)
+	RenderingServer.frame_pre_draw.connect(_submit)
+
+func _exit_tree() -> void:
+	if RenderingServer.frame_pre_draw.is_connected(_submit):
+		RenderingServer.frame_pre_draw.disconnect(_submit)
+
+func display_point(actor: BattleUnit) -> Vector2:
+	return view * actor.position + Vector2(offsets.get(actor, Vector2.ZERO))
+
+func _delta_at(actor: BattleUnit) -> Vector2:
+	return display_point(actor) - actor.position
+
+func _strike(actor: BattleUnit, target: BattleUnit) -> void:
+	attacks[actor] = {"at":battle.combat_elapsed,"target":target}
+
+func _contact(actor: BattleUnit, target: BattleUnit, amount: float) -> void:
+	if amount <= 0.0 or not attacks.has(actor):
+		return
+	var direct: bool = attacks[actor].target == target
+	if actor == caster or (direct and actor.attack_range < 100.0):
+		pulses.append({"kind":"spell" if actor == caster else "melee","at":battle.combat_elapsed,
+			"actor":actor,"victim":target,"primary":direct})
+
+func _mend(actor: BattleUnit, recipient: BattleUnit, amount: float) -> void:
+	if amount > 0.0:
+		pulses.append({"kind":"heal","at":battle.combat_elapsed,"actor":actor,"victim":recipient})
+
+func _submit() -> void:
+	if last_time <= 0.0:
+		return
+	for actor: BattleUnit in battle.units:
+		if not is_instance_valid(actor) or not actor.is_inside_tree():
+			continue
+		var pose := actor.transform
+		pose.origin = display_point(actor)
+		RenderingServer.canvas_item_set_transform(actor.get_canvas_item(),pose)
+		var depth := int(pose.origin.y) if actor.alive or actor.modulate.a > 0.74 else 1
+		RenderingServer.canvas_item_set_z_index(actor.get_canvas_item(),depth)
+	for child in get_parent().get_children():
+		if child is Line2D and child.has_meta("ritual_shift"):
+			var draw: Transform2D = child.transform
+			draw.origin += Vector2(child.get_meta("ritual_shift"))
+			RenderingServer.canvas_item_set_transform(child.get_canvas_item(),draw)
+
+func _advance(living: Array[BattleUnit], dt: float) -> void:
+	var open := smoothstep(0.0, 1.45, last_time)
+	view = Transform2D(Vector2(1.0+0.04*open,0), Vector2(0.34*open,1.0+0.44*open), Vector2.ZERO)
+	view.origin = CENTER - view * CENTER
+	var goals := {}
+	for actor in living:
+		var base := view * actor.position
+		var bias := Vector2.ZERO
+		if routes.has(actor):
+			# Keep each approach recognizable even if all three pursue the
+			# same hero. Release part of the curve inside melee range.
+			var gap := actor.position.distance_to(actor.target.position) if is_instance_valid(actor.target) else 160.0
+			bias = Vector2(routes[actor]) * (0.54 + 0.46*smoothstep(65,190,gap))
+		elif actor.visual_role == "crypt_guard":
+			bias = Vector2(9,8)
+		elif actor.visual_role == "grave_bellkeeper":
+			bias = Vector2(14,-18)
+		# Retain a little of the previous side when a pair crosses.
+		goals[actor] = base + bias*open + Vector2(lanes.get(actor,Vector2.ZERO))*0.24
+	for pass_index in 5:
+		for i in living.size():
+			for j in range(i+1,living.size()):
+				_space_pair(living[i],living[j],goals)
+	for actor in living:
+		if actor.visual_role == "jack":
+			continue
+		var base := view * actor.position
+		var wanted: Vector2 = goals[actor]
+		wanted.y = clampf(wanted.y,249,478)
+		wanted.x = clampf(wanted.x,82,1198)
+		var shift: Vector2 = lanes.get(actor,Vector2.ZERO)
+		var destination := (wanted-base).limit_length(98.0)*open
+		shift = shift.move_toward(shift.lerp(destination,1.0-exp(-14.0*dt)),230.0*dt)
+		lanes[actor] = shift
+		offsets[actor] = shift
+	# Ease into the reach of the painted poses. Work on a snapshot so
+	# simultaneous attacks never depend on which actor was drawn first.
+	var shifts := {}
+	for actor in living:
+		if actor.attack_range >= 100.0 or actor.visual_role == "jack": continue
+		var old: Vector2 = steps.get(actor, Vector2.ZERO)
+		var goal := Vector2.ZERO
+		var victim := actor.target
+		var age: float = last_time-attacks[actor].at if attacks.has(actor) else INF
+		var committed := age < 0.24
+		if committed: victim = attacks[actor].target
+		if is_instance_valid(victim):
+			var distance := actor.position.distance_to(victim.position)
+			var reach := actor.attack_range+victim.body_radius
+			var closing := 1.0-smoothstep(reach,reach+38.0,distance)
+			var prepare := closing*(1.0-smoothstep(0.05,0.29,actor.attack_cooldown))
+			var weight := 1.0-smoothstep(0.065,0.24,age) if committed else prepare
+			var gap := display_point(victim)-display_point(actor)
+			var length := gap.length()
+			var limit := 63.0 if actor.visual_role == "crypt_guard" else 57.0
+			goal = gap.normalized()*clampf(length-limit,0,86.0)*weight
+			# Approach a crowded vertical contact on the outside shoulder.
+			if routes.has(actor) and absf(gap.y) > 65.0:
+				var side := signf(actor.position.x-victim.position.x)
+				var flank := smoothstep(65,99,absf(gap.y))*(1.0-smoothstep(15,55,absf(gap.x)))
+				goal.x = lerpf(goal.x, gap.x+side*50,flank*weight)
+		var speed := 460.0 if committed else 285.0
+		var step := old.move_toward(goal,dt*speed)
+		steps[actor] = step
+		shifts[actor] = step
+	for actor: BattleUnit in shifts:
+		offsets[actor] += shifts[actor]
+
+	# Two actors can commit together. Reserve space for both silhouettes
+	# after the steps so they cannot step through one another.
+	for actor in living:
+		goals[actor] = display_point(actor)
+	for iteration in 3:
+		for i in living.size():
+			for j in range(i+1,living.size()):
+				_space_pair(living[i],living[j],goals,Vector2(58,82))
+	for actor in living:
+		if actor.visual_role == "jack": continue
+		var gap: Vector2 = goals[actor] - display_point(actor)
+		var previous: Vector2 = clearance.get(actor,Vector2.ZERO)
+		# Preserve the planted foot when resolving a simultaneous step.
+		var planted := clampf(Vector2(steps.get(actor,Vector2.ZERO)).length()/60.0,0.0,1.0)
+		var correction := previous.move_toward(gap*open*(1.0-0.52*planted),dt*270.0)
+		clearance[actor] = correction
+		offsets[actor] += correction
+
+func _space_pair(a: BattleUnit, b: BattleUnit, goals: Dictionary, shape := FOOTPRINT) -> void:
+	var diff: Vector2 = (goals[b]-goals[a])/shape
+	var size := diff.length()
+	if size >= 1.0:
+		return
+	var axis := diff/size if size > 0.001 else Vector2.RIGHT
+	var push := axis*(1.0-size)*shape
+	# Jack retains the projected ground anchor used by the pet contour.
+	var weight := 0.5
+	if a.visual_role == "jack": weight = 0.0
+	elif b.visual_role == "jack": weight = 1.0
+	elif a.team != b.team: weight = 0.39 if a.team == 0 else 0.61
+	goals[a] -= push*weight
+	goals[b] += push*(1.0-weight)
+
+func layout() -> bool:
+	if not battle.combat_live or battle.battle_finished:
+		if last_time > 0 and battle.battle_finished and not done:
+			done = true
+			pulses.clear()
+			queue_redraw()
+		return false
+	var dt: float = battle.combat_elapsed-last_time
+	var living: Array[BattleUnit] = []
+	for actor: BattleUnit in battle.units:
+		if is_instance_valid(actor) and actor.alive:
+			living.append(actor)
+	if dt > 0.0:
+		last_time = battle.combat_elapsed
+		_advance(living,dt)
+		while not pulses.is_empty() and last_time-pulses[0].at > 0.46:
+			pulses.pop_front()
+		queue_redraw()
+	_follow_effects()
+	_labels(living)
+	if battle.jack_occlusion_enabled or battle.jack_occlusion_probe:
+		battle._jack_occlusion.update(battle.units,get_parent(),battle.jack_occlusion_enabled,view)
+	return true
+
+func _labels(living: Array[BattleUnit]) -> void:
+	var occupied: Array[Rect2] = []
+	var boots := {}
+	living.sort_custom(func(a: BattleUnit,b: BattleUnit) -> bool: return display_point(a).y < display_point(b).y)
+	for actor in living:
+		var sprite := actor.art_sprite
+		var texture := sprite.texture
+		if not bounds.has(texture):
+			var img := texture.get_image()
+			if img.is_compressed(): img.decompress()
+			bounds[texture] = Rect2(img.get_used_rect())
+		var rect: Rect2 = bounds[texture]
+		if sprite.flip_h: rect.position.x = texture.get_width() - rect.end.x
+		rect.position += sprite.get_rect().position
+		rect = sprite.global_transform * rect
+		rect.position += _delta_at(actor)
+		occupied.append(rect)
+		boots[actor] = rect.end.y
+	for actor in living:
+		var hp := actor.health_bar
+		if not hp.is_visible_in_tree(): continue
+		var shift := _delta_at(actor)
+		var pad := Vector2(15,5)
+		var anchor := actor.global_position + shift + actor.health_bar_anchor - pad
+		var bar: Rect2 = battle._readout_rect(anchor,hp.size+Vector2(15,10),occupied,true)
+		actor.place_health_readout(bar.position+pad-shift)
+		occupied.append(bar)
+	for actor in living:
+		var label := actor.name_label
+		if not label.is_visible_in_tree(): continue
+		var extent: Vector2 = battle._name_readout_extent(label)
+		var anchor := Vector2(actor.global_position.x+_delta_at(actor).x-extent.x*0.5,boots[actor]+3)
+		var chosen: Rect2 = battle._readout_rect(anchor,extent,occupied,false)
+		label.size = extent
+		label.global_position = chosen.position-_delta_at(actor)
+		occupied.append(chosen)
+	battle._layout_float_readouts(occupied)
+
+func _nearest(origin: Vector2, use_bar := false) -> BattleUnit:
+	var chosen: BattleUnit
+	var best := INF
+	for actor: BattleUnit in battle.units:
+		if not is_instance_valid(actor): continue
+		var point := actor.position
+		if use_bar: point.y += actor.health_bar_anchor.y-5.0
+		var distance := point.distance_squared_to(origin)
+		if distance < best:
+			best = distance
+			chosen = actor
+	return chosen
+
+func _follow_effects() -> void:
+	for child in get_parent().get_children():
+		if child is Line2D and not child.has_meta("ritual_shift"):
+			if child.z_index == 1900:
+				# Replace the two static heal lines with a tracked pulse.
+				if is_equal_approx(child.width,1.8):
+					child.hide()
+				continue
+			if child.z_index in [2040,2050] and child.get_point_count()>0:
+				var origin: Vector2 = child.position+Vector2(0,10) if child.z_index==2040 else child.points[0]+Vector2(0,18)
+				child.set_meta("ritual_shift",_delta_at(_nearest(origin)))
+		elif child is Node2D and child.has_node("FloatLabel") and not child.has_meta("ritual_shift"):
+			child.set_meta("ritual_shift",_delta_at(_nearest(child.position,true)))
+	var fx: Node2D = battle._readability_fx
+	if not is_instance_valid(fx): return
+	for mark: Dictionary in fx.marks:
+		if not mark.has("release") or mark.has("ritual"): continue
+		mark.ritual = true
+		var actor := _nearest(mark.source)
+		var recipient := _nearest(mark.target)
+		mark.release += _delta_at(actor)
+		mark.source += _delta_at(actor)
+		mark.target += _delta_at(recipient)
+	fx._redraw()
+
+func _draw() -> void:
+	if not battle.combat_live or battle.battle_finished: return
+	if is_instance_valid(caster) and caster.alive and not caster.visual_moving and is_instance_valid(caster.target) and caster.target.alive:
+		if caster.attack_cooldown > 0.0 and caster.attack_cooldown < FX.WINDUP and caster.position.distance_to(caster.target.position) <= caster.attack_range+caster.target.body_radius:
+			var t := 1.0-caster.attack_cooldown/FX.WINDUP
+			var center := to_local(caster._readability_release_origin())+_delta_at(caster)
+			for i in 3:
+				var ray := Vector2.from_angle(i*TAU/3.0+t*1.3)
+				_shard(center+ray*(18.0-12.0*t),ray,3.0+t*3.0,Color(FX.SPELL_CORE,t))
+	for pulse in pulses:
+		var target: BattleUnit = pulse.victim
+		var source: BattleUnit = pulse.actor
+		if not is_instance_valid(target) or not is_instance_valid(source): continue
+		var age: float = last_time-pulse.at
+		var foot := display_point(target)+FLOOR
+		match pulse.kind:
+			"heal":
+				_healing(display_point(source),foot,age/0.44)
+			"spell":
+				_crystal(foot,age/0.31,pulse.primary)
+			"melee":
+				if age < 0.11:
+					var axis := display_point(source).direction_to(display_point(target))
+					var tip := display_point(target)-axis*17.0+Vector2(0,-10)
+					var arc := axis.rotated(-0.55)
+					var fade := 1.0-age/0.11
+					draw_line((tip-arc*22).round(),tip.round(),Color("e3af6f",fade),2.0)
+
+func _shard(center: Vector2, axis: Vector2, radius: float, tint: Color) -> void:
+	var tip := axis*radius
+	var width := tip.orthogonal()*0.42
+	draw_colored_polygon(PackedVector2Array([center+tip,center+width,center-tip,center-width]),tint)
+
+func _crystal(foot: Vector2,t: float,primary: bool) -> void:
+	if t >= 1: return
+	var fade := 1.0-smoothstep(0.34,1.0,t)
+	var scale_factor := 1.0 if primary else 0.63
+	for side in [-1.0,1.0]:
+		var root := foot+Vector2(side*(12.0+15.0*t),-4)*scale_factor
+		var tip := root+Vector2(side*9.0,-(16.0+27.0*smoothstep(0.0,0.42,t)))*scale_factor
+		root = root.lerp(tip,t*t)
+		if root.distance_to(tip)<1.0: continue
+		var edge := root+Vector2(6.0*side*scale_factor,2.0)
+		draw_colored_polygon(PackedVector2Array([root,edge,tip]),Color(FX.SPELL_ASH,fade))
+		draw_line(root.round(),tip.round(),Color(FX.SPELL_SHARD,fade),2.0)
+		_shard(tip,Vector2.UP,3.0,Color(FX.SPELL_CORE,fade))
+
+func _healing(source: Vector2,foot: Vector2,t: float) -> void:
+	if t >= 1: return
+	var fade := 1.0-smoothstep(0.43,1.0,t)
+	var start := source+Vector2(0,-19)
+	var finish := foot-Vector2(0,51)
+	var control := (start+finish)*0.5+Vector2(0,-38)
+	var points := PackedVector2Array()
+	for j in 15:
+		points.append(start.bezier_interpolate(control,control,finish,j/14.0).round())
+	draw_polyline(points,Color("91cc9e",fade*0.56),1.5)
+	var pos := start.bezier_interpolate(control,control,finish,minf(t*1.9,1.0))
+	_shard(pos,Vector2.UP,5.5,Color("ddf5bf",fade))
+	draw_set_transform(foot,0.0,Vector2(1.0,0.36))
+	for side in [0.0,PI]:
+		draw_arc(Vector2.ZERO,20.0+t*15,side+t*2.5,side+t*2.5+2.45,18,Color("9de6b1",fade),3.0)
+	draw_set_transform(Vector2.ZERO)
