@@ -235,6 +235,11 @@ func _build_ui(scene_title: String) -> void:
 	var chrome := preload("res://scripts/travel/travel_chrome.gd").build(composition, scene_title, str(context.get("narration_text", "")), str(context.get("wizard_line", "")), finish)
 	caption = chrome.caption
 	wizard = chrome.wizard
+	# One-line bridge caption below the near lane, above the dealer's line.
+	if _near_bridge_caption():
+		caption.position.y = 662
+		caption.size.y = 28
+		wizard.position.y = 691
 	title = chrome.title
 	skip_button = chrome.skip
 
@@ -475,12 +480,20 @@ func update_frame() -> void:
 	(fog.material as ShaderMaterial).set_shader_parameter("elapsed",time)
 	_update_exit_ui(time)
 
+func _near_bridge_caption() -> bool:
+	return is_instance_valid(road_v5) and road_v5.scene_id=="rattling_bridge" and road_v5.action=="careful" and is_instance_valid(road_v5.jack)
+
 func _update_exit_ui(time: float) -> void:
 	composition.self_modulate.a = smoothstep(0.0,0.36,time)
 	matte.modulate.a = composition.self_modulate.a
 	var leave := smoothstep(duration()-0.60,duration()-0.15,time)
 	exit_shade.modulate.a = leave * 0.36
 	var text_alpha := smoothstep(0.52,0.92,time) * (1.0-smoothstep(duration()-0.65,duration()-0.18,time))
+	if _near_bridge_caption():
+		# The rear two ranks enter lower in frame. Reveal the copy once
+		# Jack has cleared the text band, without moving the camera or dog.
+		var sole: Vector2 = road_v5.jack_shadow.get_global_transform().origin
+		text_alpha *= 1.0-smoothstep(648.0,659.0,sole.y)
 	caption.modulate.a = text_alpha
 	wizard.modulate.a = text_alpha * 0.85
 	title.modulate.a = 1.0 - smoothstep(2.1,3.2,time) * 0.12

@@ -36,10 +36,10 @@ jobs:
           /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://scripts/dev/travel_road_v5_live_smoke.gd | tee "$RUNNER_TEMP/travel-bridge-ab/live.log"
           out="$RUNNER_TEMP/travel-bridge-ab"
           rc=0
-          for mode in duo trio jack leave; do
+          for mode in duo trio jack leave loot; do
             export XDG_DATA_HOME="$RUNNER_TEMP/profile-$mode"
             mkdir -p "$XDG_DATA_HOME"
-            timeout 200 xvfb-run -a -s '-screen 0 1280x720x24' /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --fixed-fps 24 --path . --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/bridge_campaign.gd -- "$out" "$mode" 2>&1 | tee "$out/$mode.log" || rc=1
+            timeout 200 xvfb-run -a -s '-screen 0 1280x720x24' /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --verbose --fixed-fps 24 --path . --rendering-method gl_compatibility --audio-driver Dummy --script res://scripts/dev/bridge_campaign.gd -- "$out" "$mode" 2>&1 | tee "$out/$mode.log" || rc=1
             grep -q BRIDGE_PASS "$out/$mode.log" || rc=1
             if grep -Eq 'SCRIPT ERROR|SHADER ERROR|ERROR:' "$out/$mode.log"; then rc=1; fi
             if [ "$mode" != leave ] && [ -f "$out/${mode}_0000.jpg" ]; then

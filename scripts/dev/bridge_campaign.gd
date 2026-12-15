@@ -37,13 +37,19 @@ func inspect_view(view: Node) -> void:
 		if rect.end.x>view.caption.position.x and rect.position.x<view.caption.get_rect().end.x:
 			gap=minf(gap,view.caption.position.y-rect.end.y)
 
+func cleanup() -> void:
+	unload_current_scene()
+	for tick in 80:
+		await process_frame
+	quit()
+
 func run() -> void:
 	var args := OS.get_cmdline_user_args()
 	directory=args[0]
 	mode=args[1]
 	var pet := mode=="jack"
 	var trio := mode=="trio"
-	var abandon := mode=="leave"
+	var abandon := mode in ["leave","loot"]
 	var compact := mode in ["duo","leave"]
 	var size := Vector2i(960,540) if compact else Vector2i(1280,720)
 	root.size=size
@@ -80,7 +86,7 @@ func run() -> void:
 			print("AT ",frame," ",location," ",state.party_roles," ",state.current_offer_ids)
 		wait_ticks+=1
 		if location=="travel": inspect_view(view)
-		if mode!="leave" or wait_ticks in [12,30,48,85,115,145]:
+		if not abandon or wait_ticks in [12,30,48,85,115,145]:
 			var shot := root.get_texture().get_image()
 			if shot.get_size()!=size: fail("resolution"); return
 			if shot.save_jpg(directory.path_join("%s_%04d.jpg"%[mode,frame]),0.96)!=OK: fail("write"); return
@@ -96,13 +102,14 @@ func run() -> void:
 			"event":
 				if location=="act_choice" and wait_ticks>37:
 					stage_id="result"
-					if pet or abandon: scene.choice_c.pressed.emit()
+					if mode=="loot": scene.choice_b.pressed.emit()
+					elif pet or abandon: scene.choice_c.pressed.emit()
 					else: scene.choice_a.pressed.emit()
 					print("RESULT ",scene.result_label.text)
 					if not scene.resolved or scene._save_pending: fail("choice or save"); return
 					if not pet and not abandon:
 						if not state.has_rescue_scar("ranger") or not scene.result_label.text.contains("втроём" if trio else "вдвоём"): fail("scar or count"); return
-					if abandon and (state.is_role_in_party("ranger") or not scene.result_label.text.contains("оставляете")): fail("abandon"); return
+					if abandon and (state.is_role_in_party("ranger") or (mode=="leave" and not scene.result_label.text.contains("оставляете")) or (mode=="loot" and state.gold!=20)): fail("abandon"); return
 					if state.cards_resolved!=1 or state.has_jack_companion()!=pet: fail("state"); return
 					wait_ticks=0
 			"result":
@@ -113,23 +120,32 @@ func run() -> void:
 				if location=="table" and wait_ticks>46 and scene.can_open_table_modal():
 					if travel_count<155 or travel_count>166 or state.cards_resolved!=1: fail("movie length or extra resolution"); return
 					print("MOVIE ",travel_count," gap=",gap)
-					if abandon: print("BRIDGE_PASS leave"); quit(); return
+					if gap<0: fail("caption clearance"); return
+					if abandon:
+						print("BRIDGE_PASS ",mode)
+						await cleanup()
+						return
 					if state.get_offer_cards()[0].resolution_type!="combat": fail("combat offer"); return
 					stage_id="battle"
 					scene.offer_a_button.pressed.emit()
 			"battle":
-				if location=="battle" and wait_ticks>44 and not scene.fight_button.disabled:
+				if location=="battle" and wait_ticks>44 :
 					var team: Array = []
 					for unit in scene.units:
 						if unit.team==0: team.append(unit.visual_role)
 					print("BATTLE ",team," ",state.active_card_id)
 					if team.count("jack")!=int(pet) or team.count("ranger")!=1 or team.size()!=state.party_roles.size()+int(pet): fail("party"); return
 					stage_id="combat"
-					scene.fight_button.pressed.emit()
+					var ui: CanvasLayer = scene.combat_plan_controller.ui
+					if not ui.start_button.is_visible_in_tree() and ui.open_plan_button.is_visible_in_tree():
+						ui.open_plan_button.pressed.emit()
+					if not ui.start_button.is_visible_in_tree() or ui.start_button.disabled: fail("start button"); return
+					ui.start_button.pressed.emit()
+					if ui.start_button.is_visible_in_tree(): fail("plan still visible"); return
 			"combat":
 				if scene.combat_live: live_ticks+=1
-				if live_ticks>=45:
+				if live_ticks>=64:
 					print("BRIDGE_PASS ",mode," ",captures," ",live_ticks)
-					quit()
+					await cleanup()
 					return
 	fail("timeout")
