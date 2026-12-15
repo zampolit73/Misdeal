@@ -1,0 +1,34 @@
+function check(cond,msg){if(!cond)throw Error(msg)}
+function pixels(c){return c.toDataURL()}
+async function checkViewer(){
+ try{
+   check(art.length===11 && art.every((a,i)=>i===10?a.width===1280&&a.height===720:a.width===576&&a.height===480),"sizes");
+   let visited=0,changed=0;
+   for(let i=0;i<5;i++){
+    who[i].click();
+    for(let j=0;j<5;j++){
+      tabs[j].click();
+      if(j===2)check(frame===contacts[i],"contact");
+      for(let step=0;step<count[j];step++){
+        $('#strip').children[step].click();
+        check(step===frame&&row===j&&actor===i,"selection");
+        let different=pixels($('#a'))!==pixels($('#b'));
+        check(different===(j===1||j===2),"compare "+[i,j,step]);
+        if(different)changed++;
+        visited++;
+      }
+    }
+   }
+   check(visited===125&&changed===60,"counts");
+   for(let i=0;i<3;i++){
+    $('#castPose').selectedIndex=i;$('#castPose').onchange();
+    $('#toggleLive').click();let v=pixels($('#group'));$('#toggleV2').click();check((v===pixels($('#group')))===(i===0),"group");
+   }
+   for(let id of ['mask','flip']){let v=pixels($('#group'));$('#'+id).click();check(pixels($('#group'))!==v,id);$('#'+id).click()}
+   who[2].click();tabs[2].click();
+   $('#play').click();check(playing,"start");$('#play').click();check(!playing,"stop");
+   $('#back').click();$('#next').click();check(frame===3,"step");
+   check(document.documentElement.scrollWidth<=innerWidth,"width "+innerWidth+" vs "+document.documentElement.scrollWidth);
+   document.documentElement.setAttribute("data-result","PASS-"+innerWidth+"-"+visited+"-"+changed)
+ }catch(e){document.documentElement.setAttribute("data-result","FAIL-"+e.message)}
+}

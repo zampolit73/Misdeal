@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misdeal · Дорога чёрных фонарей · Сравнение спрайтов</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e6dcd1;background:#141315;font:16px/1.45 system-ui,sans-serif;--gold:#ebc98d;--edge:#58483a}main{max-width:910px;margin:auto;padding:26px 18px}header,footer,.line,nav,.tools,.bar,.name{display:flex;justify-content:space-between;align-items:center;gap:8px}header{border-bottom:1px solid var(--edge);color:var(--gold);font-size:12px;letter-spacing:2px;padding-bottom:10px}header b{font:700 21px Georgia,serif;letter-spacing:3px}h1{font:500 34px Georgia,serif;margin:16px 0}.line{flex-wrap:wrap}.tools{justify-content:flex-start;gap:5px}button,select{font:inherit;font-size:14px;background:#242124;color:#dfd8cf;border:1px solid #554c43;cursor:pointer;min-height:40px;border-radius:4px;padding:7px 13px}button:focus-visible,select:focus-visible{outline:2px solid #e8c380;outline-offset:2px}button:hover{border-color:#dfbd83;color:#fff}button[aria-pressed=true],button.chosen{background:#463528;color:#ffe2a7;border-color:#bf965e}nav{justify-content:flex-start;gap:6px;margin:9px 0 14px}nav button{flex:1}.panels{display:grid;grid-template-columns:1fr 1fr;gap:10px}.panel{min-width:0;border:1px solid var(--edge);background:#211f20}canvas{display:block;max-width:100%;image-rendering:pixelated}.panel canvas{width:100%}.name{padding:10px 13px;color:#dfd4c9;font:600 20px Georgia,serif}.name small{color:#baac9a;font:13px system-ui}.panel:last-child .name{color:var(--gold)}.panel:last-child{border-color:#96754b}.bar{margin:16px 0 12px}.bar button{min-width:43px;font-size:16px}#play{min-width:99px}.bar output{font-variant-numeric:tabular-nums;color:var(--gold)}label{font-size:14px;color:#ccc0ac}#strip{display:flex;gap:7px;min-height:82px;align-items:center;justify-content:center}#strip button{background:#282528;position:relative;width:16%;padding:1px;color:#c5baa7}#strip button span{position:absolute;top:3px;left:6px;font-size:11px}#strip button[aria-pressed=true]{background:#392f28;border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}#strip canvas{width:100%}#legend{color:#e9d0a6;font-size:14px;min-height:40px;margin:10px 0 5px}footer{font-size:13px;color:#b8aba0;border-top:1px solid var(--edge);padding-top:13px}footer p{margin:0;max-width:650px}.dim{color:#c6baa9}
+@media(max-width:620px){main{padding:12px 9px}h1{font-size:26px;margin:14px 0 8px}.line,.bar{gap:5px}nav{gap:4px}nav button,.tools button,select{padding:7px 6px;font-size:13px}.tools button{flex:1}.tools{flex:1}.line .tools{flex-basis:100%}.name{font-size:16px;padding:8px}.name small{display:none}header{font-size:10px;letter-spacing:1px}header b{font-size:18px}.bar button{padding:6px 7px;min-width:36px}#play{min-width:78px}#strip{gap:4px;min-height:60px}.panels{gap:6px}#strip button span{font-size:9px;top:1px;left:3px}.bar select{font-size:12px;min-width:56px}.bar label{font-size:0}.bar output{font-size:13px;min-width:33px}#legend{font-size:13px}footer{font-size:12px}}
+@media(max-width:430px){.bar{display:grid;grid-template-columns:1fr 62px;gap:8px 8px}.bar .tools{grid-column:1}.bar #play{flex:1}.bar output{text-align:center}.bar label{font-size:13px;display:flex;gap:6px;align-items:center}.bar label select{flex:1}.bar label:last-of-type{grid-column:1;grid-row:2}.bar label:nth-of-type(1){grid-column:2;grid-row:2;font-size:0;gap:0}.bar label:nth-of-type(1) select{width:60px}.bar .tools button{font-size:17px}nav button{min-width:0;font-size:12px;padding:5px 2px}nav button:last-of-type{flex:1.25}}
+
+#cast{margin:26px 0 14px;padding-top:7px;border-top:1px solid var(--edge)}
+#cast h2{font:500 27px Georgia,serif;margin:10px 0;color:#f0d6a7}
+#cast .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+#cast .controls button{font-size:13px;min-height:36px}
+#cast p{font-size:14px;color:#c2b5a2;margin:3px 0 14px}
+#castGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#castGrid figure{margin:0;border:1px solid #484039;background:#272426;color:#ccbfaa}
+#castGrid figure.feature{border:1px solid #b08a54;color:#f2d09b}
+#castGrid canvas{width:100%;height:auto}
+#castGrid figcaption{text-align:center;font-size:13px;padding:5px 0}
+#castGrid .stamp{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#bfa47d;font-size:11px;letter-spacing:1px;background:#201e22}
+#castGrid .stamp b{font:36px Georgia,serif}
+@media(max-width:740px){#castGrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:550px){#castGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#castGrid figcaption{font-size:11px}#cast .controls button{flex:1;padding:4px}#cast h2{font-size:23px}#who button{flex:auto;padding:6px 4px;font-size:12px}}
+@media(max-width:365px){#castGrid figcaption{font-size:10px}#cast .controls button{font-size:11px;white-space:nowrap}}
+@media(max-width:640px){#who{display:grid;grid-template-columns:1fr 1fr;flex-basis:100%}#who button{min-height:34px}#cast .controls{display:grid;grid-template-columns:1fr 1fr 1fr}#cast .controls select{min-width:0;width:100%}}
+
+#group{margin:0 auto 12px;width:100%;border:1px solid var(--edge)}
+#who{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+#who button{padding:7px 8px}
+#castGrid figure{min-width:0}
+#castGrid figcaption{padding:5px 1px}
+#strip button[data-contact="true"]{border-bottom:3px solid #edb668}
+@media(max-width:740px){#who{width:100%}.bar{flex-wrap:wrap}}
+@media(max-width:550px){#who{grid-template-columns:repeat(3,1fr)}#who button{padding:6px 2px}#castGrid{grid-template-columns:repeat(3,minmax(0,1fr))}#castGrid figcaption{font-size:12px}}
+@media(max-width:370px){#who button,#castGrid figcaption{font-size:11px}.bar label{font-size:12px}#cast .controls select{padding:1px}}
+</style>
+<main>
+<header><b>MISDEAL</b><span>АКТ I &nbsp; / &nbsp; ЧЁРНЫЕ ФОНАРИ</span></header>
+<div class="line"><h1>Сравнение спрайтов</h1><div class="tools" id="who"><button>Проводник</button><button>Стрелок</button><button>Носильщик</button><button>Служка</button><button>Страж</button></div></div>
+<nav aria-label="Действие"><button>Стойка</button><button>Шаг</button><button>Атака</button><button>Урон</button><button>Падение</button></nav>
+<div class="panels">
+<div class="panel"><div class="name">В игре<small>f1cfb7bb</small></div><canvas id="a" width="384" height="288" aria-label="Текущий спрайт"></canvas></div>
+<div class="panel"><div class="name">Вариант V3<small id="scene"></small></div><canvas id="b" width="384" height="288" aria-label="Новый спрайт"></canvas></div>
+</div>
+<div class="bar">
+<div class="tools"><button id="back" aria-label="Предыдущий кадр">‹</button><button id="play">Старт</button><button id="next" aria-label="Следующий кадр">›</button></div>
+<output id="counter"></output>
+<label>Темп <select id="speed"><option value="1">1×</option><option value=".5" selected>½×</option><option value=".25">¼×</option></select></label>
+<label>Фон <select id="mode"><option>Арена</option><option>Нейтральный</option><option>Силуэт</option></select></label>
+</div>
+<div id="strip" aria-label="Кадры варианта V3"></div>
+<p id="legend"></p>
+<section id="cast">
+<h2>Проверка силуэтов</h2>
+<p>Сравните сразу всех пятерых в плотном строю. Здесь они собраны для сравнения на фоне арены. В режиме «Силуэт» цвет и детали скрыты.</p>
+<div class="controls"><button id="toggleLive">В игре</button><button id="toggleV2">Вариант V3</button><select id="castPose" aria-label="Поза в обзоре"><option>Стойка</option><option>Шаг</option><option selected>Контакт</option></select><button id="mask" aria-pressed="false">Силуэт</button><button id="flip" aria-pressed="false">Отразить</button></div>
+<canvas id="group" width="512" height="158" aria-label="Пять противников рядом"></canvas>
+<div id="castGrid"></div>
+</section>
+<footer><p>Изменены шаг и атака. Золотая черта отмечает кадр контакта. Масштаб ячеек в обзоре одинаковый. В бою каждый противник имеет свой размер. Стрелки меняют кадр, пробел запускает и останавливает показ. Здесь позы идут в порядке атласа. В бою длительность и порядок зависят от состояния персонажа.</p></footer>
+</main>
+<script>
+const src=INPUT_URLS;
+const $=s=>document.querySelector(s), who=[...document.querySelectorAll('#who button')], tabs=[...document.querySelectorAll('nav button')];
+let actor=0,row=2,frame=2,playing=false,timer,art;
+const count=[4,6,6,3,6],fps=[2.7,7,16,12,10],scenes=['Погасший проводник','Стрелок фонарей','Носильщик фонаря','Масляный служка','Страж дороги'],contacts=[2,3,3,2,3], ink=[];
+const notes=[
+ ['Погасший проводник. Два фонаря на коромысле, третий в руке у колена.','Погасший проводник. На третьей позе коромысло почти горизонтально. Огни разнесены по краям.'],
+ ['Стрелок фонарей. Между дугой и тетивой теперь виден просвет.','Стрелок фонарей. Третья поза показывает натяжение, четвёртая — выпуск. Сравните контур лука.'],
+ ['Носильщик фонаря. Щит остаётся впереди при переходе от стойки к шагу.','Носильщик фонаря. На четвёртой позе плечо опускается за щит. Фонарь остаётся у задней ноги.'],
+ ['Масляный служка. Бак виден выше плеча, кадило движется отдельно от края рясы.','Масляный служка. Третья поза с поднятой рукой. В контрольном бою после неё сразу показана шестая.'],
+ ['Страж дороги. Красный плащ и светлое остриё отделяются от фонаря у пояса.','Страж дороги. На четвёртой позе корпус опускается и вытягивается вперёд. Сравните с вертикалью щита Носильщика.']
+];
+let mirrored=false,mask=false;
+function draw(c,which,n,mini=false){
+ const g=c.getContext('2d'),w=c.width,h=c.height,m=$('#mode').selectedIndex;
+ g.imageSmoothingEnabled=false;
+ g.clearRect(0,0,w,h);
+ if(!mini){
+ if(m===0)g.drawImage(art[10],448,208,384,288,0,0,w,h);
+ else{g.fillStyle=m===1?'#37383e':'#d7c9af';g.fillRect(0,0,w,h)}
+ }
+ const z=mini?96:252,ty=mini?0:Math.round(255-z*93/96);
+ 
+ g.save();if(mirrored){g.translate(w,0);g.scale(-1,1)}
+ g.drawImage((m===2&&!mini?ink:art)[actor*2+which],n*96,row*96,96,96,(w-z)/2,ty,z,z);
+ g.restore();g.filter="none"
+}
+function paint(){
+ draw($('#a'),0,frame);draw($('#b'),1,frame);
+ $('#counter').value=(frame+1)+' / '+count[row];
+ [...$('#strip').children].forEach((el,i)=>el.setAttribute('aria-pressed',i===frame));
+ $('#play').textContent=playing?'Пауза':'Старт'
+}
+function stop(){playing=false;clearTimeout(timer)}
+function setframe(n){stop();frame=(n+count[row])%count[row];paint()}
+function rebuild(){
+ stop();who.forEach((el,i)=>el.setAttribute('aria-pressed',i===actor));tabs.forEach((el,i)=>el.setAttribute('aria-pressed',i===row));
+ $('#scene').textContent=scenes[actor];$('#legend').textContent=(row===1||row===2)?notes[actor][row-1]:'Эти кадры D420 сохранены без изменений. Для сравнения выберите шаг или атаку.';
+ $('#strip').replaceChildren();
+ for(let n=0;n<count[row];n++){
+ let el=document.createElement('button');el.setAttribute('aria-label','Кадр '+(n+1));el.innerHTML='<span>'+(n+1)+'</span><canvas width="96" height="96"></canvas>';if(row===2&&n===contacts[actor])el.dataset.contact='true';el.onclick=()=>setframe(n);
+ $('#strip').append(el);draw(el.lastChild,1,n,true)
+ }
+ paint()
+}
+function tick(){clearTimeout(timer);if(!playing)return;timer=setTimeout(()=>{frame=(frame+1)%count[row];paint();tick()},1000/(fps[row]*Number($('#speed').value)))}
+function toggle(){playing=!playing;paint();tick()}
+let showNew=true;
+const rosterNames=["Проводник", "Стрелок", "Носильщик", "Служка", "Страж"];
+function roster(v2){
+ showNew=v2;$('#toggleLive').setAttribute('aria-pressed',!v2);$('#toggleV2').setAttribute('aria-pressed',v2);
+ const grid=$('#castGrid');grid.replaceChildren();
+ const rr=$('#castPose').selectedIndex;
+ const board=$('#group'),ctx=board.getContext('2d');
+ ctx.imageSmoothingEnabled=false;
+ if(mask){ctx.fillStyle='#d7c9af';ctx.fillRect(0,0,512,158)}
+ else{ctx.drawImage(art[10],400,314,512,158,0,0,512,158)}
+ const gap=86;
+ for(const i of [1,3,0,4,2]){
+  const z=[118,114,124,112,120][i], col=rr===2?contacts[i]:(rr===1?3:0);
+  ctx.save();
+  if(mirrored){ctx.translate(512,0);ctx.scale(-1,1)}
+  ctx.drawImage((mask?ink:art)[i*2+Number(v2)],col*96,rr*96,96,96,256+(i-2)*gap-z/2,147-(i%2)*24-Math.round(z*93/96),z,z);
+  ctx.restore()
+ }
+ rosterNames.forEach((nm,i)=>{
+  const el=document.createElement('figure');if(v2)el.className='feature';
+  const c=document.createElement('canvas');c.width=152;c.height=132;el.append(c);
+  const cap=document.createElement('figcaption');cap.textContent=nm;el.append(cap);grid.append(el);
+  const g=c.getContext('2d');g.imageSmoothingEnabled=false;
+  if(mask){g.fillStyle='#d7c9af';g.fillRect(0,0,152,132)}
+  else {g.drawImage(art[10],565,312,152,132,0,0,152,132);g.fillStyle='#120d1990';g.fillRect(0,0,152,132)}
+  const dim=134, col=rr===0?0:(rr===1?3:contacts[i]);
+  const index=i*2+Number(v2);
+  if(mirrored){g.translate(152,0);g.scale(-1,1)}
+  g.drawImage((mask?ink:art)[index],col*96,rr*96,96,96,Math.round((152-dim)/2),126-Math.round(dim*93/96),dim,dim)
+ });
+}
+Promise.all(src.map(s=>new Promise((ok,fail)=>{let im=new Image;im.onload=()=>ok(im);im.onerror=fail;im.src=s}))).then(images=>{
+ art=images;
+ for(let i=0;i<10;i++){const c=document.createElement('canvas');c.width=576;c.height=480;const g=c.getContext('2d');g.drawImage(art[i],0,0);g.globalCompositeOperation='source-in';g.fillStyle='#17151a';g.fillRect(0,0,576,480);ink.push(c)}
+ roster(true);$('#toggleLive').onclick=()=>roster(false);$('#toggleV2').onclick=()=>roster(true);$('#castPose').onchange=()=>roster(showNew);
+ $('#mask').onclick=()=>{mask=!mask;$('#mask').setAttribute('aria-pressed',mask);roster(showNew)};
+ $('#flip').onclick=()=>{mirrored=!mirrored;$('#flip').setAttribute('aria-pressed',mirrored);roster(showNew);rebuild()};
+ who.forEach((el,i)=>el.onclick=()=>{actor=i;if(row===2)frame=contacts[actor];rebuild()});
+ tabs.forEach((el,i)=>el.onclick=()=>{row=i;frame=i===2?(contacts[actor]):0;rebuild()});
+ $('#speed').onchange=tick;$('#mode').onchange=paint;$('#back').onclick=()=>setframe(frame-1);$('#next').onclick=()=>setframe(frame+1);$('#play').onclick=toggle;
+ document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||(e.target.tagName==='BUTTON'&&e.code==='Space'))return;if(e.key==='ArrowLeft')setframe(frame-1);else if(e.key==='ArrowRight')setframe(frame+1);else if(e.code==='Space')toggle();else return;e.preventDefault()});
+ rebuild()
+}).catch(()=>$('#legend').textContent='Ошибка загрузки атласа')
+</script>
+</html>
