@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act I battle visibility · 2026-12-16** [Swarm and Gate](qa/ACT1_CROWD_MOTION.md) now use the existing 2.5 presentation stage in campaign battles. Two enemy deployments, nine parties and two orders per encounter matched the prior simulation and sound requests in 72 paired tests.
+
 **Travel 2.15 · 2026-12-16** Successful bridge rushes keep moving. Failed rushes stagger the stop and recovery. Jack stays on his board. Bridge footsteps now use wood. [Bridge recordings](qa/travel_road_v5/bridge_rush.md)
 
 **Funeral Priest 3.3 · 2026-12-15** — The [censer lift](qa/PRIEST_RHYTHM_33.md) starts on approach and stays visible as the Ranger hits. All 18 paired headless fights show continuous preparation until the strike, up from 8. Both viewport pairs match in combat and sound. Last Rite still warns at 443 and revives at 503. V3 sheets are unchanged.

@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Act I battle visibility · 2026-12-16** Limit the extension of the campaign stage to [Swarm and Gate](qa/ACT1_CROWD_MOTION.md). Share its existing draw-time logic and select the four approach offsets only for Bone Swarm. Preserve original F6 controls and all other battle layouts. This supersedes the earlier Bone Ritual-only scope for these two encounters.
+
 **Travel 2.12 / 2026-12-15** Scope scene loads to one joined worker on Godot 4.7.2 to avoid pooled-loader retention without blocking the normal transition. Recheck the minimal pooled-load case before changing this on a future engine upgrade. [Exit checks](qa/travel_road_v5/bridge_lifetime.md)
 
 **Combat 2.3 / 2026-12-15** The owner delegated the choice of combat version. Adopt 2.3 for Bone Ritual only. Keep the original F6 card and both comparison entries. This changes presentation only.

@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Act I battle visibility · 2026-12-16** [Swarm and Gate](qa/ACT1_CROWD_MOTION.md) adopted for the campaign. The regular F6 cards keep the old layout. Review Ossuary Gate with Ranger, Knight, Mage and Jack on primary formation and Assault for a remaining overlap. Keep other arenas unchanged until tested.
+
 **Travel 2.15 · 2026-12-16** Bridge rush, slip and careful crossing checked with Jack. Use the linked seeds for replays. Keep the 2.14 non-rescue reactions. The accelerated preview shutdown observation is separate from the clean campaign exits. [Bridge recordings](qa/travel_road_v5/bridge_rush.md)
 
 **Funeral Priest 3.3 · 2026-12-15** — [Censer and incoming arrow](qa/PRIEST_RHYTHM_33.md) · [Paired traces](qa/sprite_review/priest_rhythm_33.json). The Procession at seed 713 now has 14 frames of preparation before the spell at 443. The next separate check is [Last Bell with Jack](qa/RITUAL_D420_30_REVIEW.md). In the archived V3 fight the lead breaks at 433 and 624 and lasts just one frame before 338. Reproduce on current main by attacker ID before changing any pose. Keep the longer lead at 419 as a control.

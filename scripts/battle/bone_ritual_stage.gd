@@ -1,11 +1,13 @@
 extends Node2D
-## Bone Ritual only. Work in draw space after movement. Never write actor
+## Shared by Bone Ritual, Bone Swarm and Ossuary Gate. Work in draw space after movement. Never write actor
 ## transforms, clocks, orders, targeting, damage, support or random state.
 const FX := preload("res://scripts/battle/combat_readability_preview.gd")
 const FLOOR := Vector2(0, BattleUnit.FLOOR_CONTACT_Y)
 const CENTER := Vector2(640, 363)
 const FOOTPRINT := Vector2(72, 99)
 const ROUTES := [Vector2(-8,-36),Vector2(-5,38),Vector2(21,-3)]
+# Keep the outer two thralls clear of the inner pair on their final approach.
+const SWARM_ROUTES := [Vector2(-16,-24),Vector2(14,-69),Vector2(14,69),Vector2(-16,24)]
 var battle: Control
 var view := Transform2D.IDENTITY
 var lanes := {}
@@ -31,9 +33,10 @@ func mount(host: Control, with_impacts := false, ranged_poses := false, knight_p
 	battle = host
 	name = "RitualStage"
 	z_index = 2030
+	var approach := SWARM_ROUTES if battle.encounter.encounter_id == "bone_swarm" else ROUTES
 	for actor: BattleUnit in battle.units:
 		if actor.visual_role == "bone_thrall":
-			routes[actor] = ROUTES[routes.size() % ROUTES.size()]
+			routes[actor] = approach[routes.size() % approach.size()]
 		elif actor.visual_role == "mage":
 			caster = actor
 		if knight_poses and actor.team == 0 and actor.visual_role == "knight":
@@ -103,7 +106,7 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 		var base := view * actor.position
 		var bias := Vector2.ZERO
 		if routes.has(actor):
-			# Keep each approach recognizable even if all three pursue the
+			# Keep each approach recognizable even if all thralls pursue the
 			# same hero. Release part of the curve inside melee range.
 			var gap := actor.position.distance_to(actor.target.position) if is_instance_valid(actor.target) else 160.0
 			bias = Vector2(routes[actor]) * (0.54 + 0.46*smoothstep(65,190,gap))
