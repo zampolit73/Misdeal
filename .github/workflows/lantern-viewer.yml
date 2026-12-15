@@ -32,7 +32,7 @@ jobs:
           html=(qa/'template.html').read_text().replace('INPUT_URLS',json.dumps(urls))
           (root/'Misdeal_Black_Lanterns_Frames.html').write_text(html)
           print('Viewer SHA256',hashlib.sha256(html.encode()).hexdigest())
-          test=html.replace('\\n rebuild()\\n}).catch','\\n rebuild()\\n checkViewer()\\n}).catch')
+          test=html.replace('\n rebuild()\n}).catch','\n rebuild()\n checkViewer()\n}).catch')
           assert test!=html
           Path('check.html').write_text(test.replace('</script>',(qa/'qa.js').read_text()+'</script>'))
           PY
