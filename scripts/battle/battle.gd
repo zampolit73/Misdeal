@@ -151,6 +151,7 @@ var warden_intro: WARDEN_INTRO
 const READABILITY := preload("res://scripts/battle/combat_readability_preview.gd")
 var combat_readability_preview := false
 var _readability_fx: READABILITY
+var _ritual_stage: Node2D
 
 func _ready() -> void:
 	if not RunState.has_chosen_protagonist():
@@ -237,6 +238,9 @@ func _ready() -> void:
 	intro_encounter.visible = false
 	_configure_side_objective()
 	_spawn_encounter()
+	if encounter.encounter_id == "bone_ritual":
+		_ritual_stage = preload("res://scripts/battle/bone_ritual_stage.gd").new()
+		_ritual_stage.mount(self)
 	if _is_boss_encounter():
 		if RunState.last_deal_pending:
 			# Continue directly to a saved defeat's choice.
@@ -1483,6 +1487,8 @@ func _joined_enemy_readout(unit: BattleUnit, occupied: Array[Rect2]) -> Rect2:
 
 
 func _layout_unit_captions() -> void:
+	if is_instance_valid(_ritual_stage) and _ritual_stage.layout():
+		return
 	var visible_units: Array[BattleUnit] = []
 	for unit in units:
 		if is_instance_valid(unit) and unit.alive:
@@ -1545,6 +1551,8 @@ func _layout_float_readouts(occupied: Array[Rect2]) -> void:
 		if anchor.modulate.a <= 0.12:
 			continue
 		var ideal := anchor.global_position + Vector2(-label.size.x * 0.5, -label.size.y)
+		if is_instance_valid(_ritual_stage):
+			ideal += Vector2(anchor.get_meta("ritual_shift",Vector2.ZERO))
 		var chosen := Rect2(ideal + label.get_meta("lane_offset", Vector2.ZERO), label.size)
 		if not _float_lane_clear(chosen, area, occupied):
 			chosen = _readout_rect(ideal, label.size, occupied, true)
