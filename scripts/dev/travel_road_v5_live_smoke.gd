@@ -67,7 +67,12 @@ func _route(router: Script, probe: Node, id: String, party: Array, action: Strin
 	var canonical_rescue := id=="whispering_well" and action.begins_with("rescue_")
 	var canonical_loss := id=="whispering_well" and action=="leave_lost"
 	_check(film.well_recovery_preview==canonical_rescue and film.well_loss_preview==canonical_loss,"canonical Mage only in three accepted Well branches")
-	view._process(3.21)
+	if id=="rattling_bridge":
+		view._process(0.70)
+		_check(_cue_count(view,"wood-step")==1 and _cue_count(view,"stone-step")==0,"wood contact on bridge")
+		view._process(2.51)
+	else:
+		view._process(3.21)
 	if canonical_rescue or canonical_loss:
 		_check(film.waiting_layer.visible and film.waiting_layer.texture==film.well_mage_poses[0],"same approved Mage before committed outcome")
 	_check(film.visible_roles.size()==party.size()-int(not film.joining.is_empty()),"pre-handoff party")

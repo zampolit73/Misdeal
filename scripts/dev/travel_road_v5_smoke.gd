@@ -115,6 +115,22 @@ func _run() -> void:
 							_check(stage.insert_result.modulate.a>0.99,caption+" final actual outcome visible")
 					elif is_instance_valid(stage.state_layer) and action!="leave_lost":
 						_check(stage.state_layer.visible==(t>=ROAD.HANDOFF),caption+" outcome committed at handoff")
+				if id=="rattling_bridge" and action.begins_with("rush_"):
+					stage.seek(2.90)
+					for role in party:
+						_check(stage.current_frame[role].clip=="walk",caption+" approach continues until slip")
+					if action=="rush_success":
+						var prior := float(stage.party_feet[party[0]].x)
+						for sample in range(30,41):
+							stage.seek(sample*0.1)
+							_check(stage.party_feet[party[0]].x>prior and stage.current_frame[party[0]].clip=="walk",caption+" no success pause")
+							prior = stage.party_feet[party[0]].x
+					else:
+						stage.seek(3.38)
+						_check(stage.actors[party[0]].rotation < -0.1,caption+" leader reacts to slip")
+						stage.seek(4.32)
+						for role in party:
+							_check(stage.current_frame[role].clip=="walk",caption+" ranks recover")
 				if id=="rattling_bridge" and action=="careful":
 					stage.seek(2.7)
 					var before: Vector2 = stage.party_feet[party[0]]
@@ -149,6 +165,13 @@ func _run() -> void:
 				var three: Vector2 = stage.party_feet[lineup[2]]
 				_check(one.x>two.x and two.x>three.x,"preserve marching order")
 				_check(stage.jack.visible and stage.jack_shadow.position.y>stage.party_feet.ranger.y,"Jack on near side")
+			if crossing=="rush_failure" and lineup[0]=="ranger":
+				stage.seek(3.10)
+				var planted := stage.jack_shadow.position
+				for instant in [3.23,3.35,3.48,3.73]:
+					stage.seek(instant)
+					_check(stage.jack_shadow.position==planted and stage.jack_shadow.global_position.y<648.0,"Jack holds his own board clear of captions")
+			stage.seek(6.6)
 			var finish := stage.jack.position
 			stage.seek(0.0)
 			stage.seek(6.6)
