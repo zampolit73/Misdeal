@@ -1,0 +1,283 @@
+{
+  "role": "crypt_guard",
+  "original": "98b350fe79aff97f03b6b2aa3353495599a9eebf5c4ca151c16978501bc37d6d",
+  "candidate": "58d66299218a2cb1385b21597aa6929a5aa3ca69e88dcb5a6234a8dafd70ce5a",
+  "decoded_rgba": "df46aba3735e94c84536d06df997c0ae68502f9e563090baa2ca2445a29b2ec2",
+  "cells": {
+    "0.0": {
+      "bounds": [
+        14,
+        15,
+        81,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "4441f0db47b73cea37234e7b380d61ef04eca07b8436b9a199a8f67ad2f6a3c4"
+    },
+    "0.1": {
+      "bounds": [
+        14,
+        15,
+        81,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "6a973b3f5cef2aa09819466e4b27e43b3f9d2f7dd41e84f27e2f9d36523cdc70"
+    },
+    "0.2": {
+      "bounds": [
+        14,
+        15,
+        82,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "8f64a0557607ac4a3a3caf5c5a350f43b5979bedd5ec6ba2681e9356e87c4f60"
+    },
+    "0.3": {
+      "bounds": [
+        13,
+        16,
+        83,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "08dc5c9a7bc83a2916b2897655e14d0c0b2547f9adae626510f9a1f875cf982e"
+    },
+    "1.0": {
+      "bounds": [
+        10,
+        15,
+        85,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "c4ff20e2e64a994686722cb055bd8856930bfd5925d873d62b1abf853a746d0b"
+    },
+    "1.1": {
+      "bounds": [
+        15,
+        16,
+        78,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "7f779cab8eeadfa9a9c50edb8ee2d305ee11a26e122a5a8a75c9cfe281b685ec"
+    },
+    "1.2": {
+      "bounds": [
+        18,
+        14,
+        77,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "5ab7d1403bc7c8869961b2134f00e75a6e379e734c62aa9712e72976ae889062"
+    },
+    "1.3": {
+      "bounds": [
+        12,
+        15,
+        83,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "3dfd440a20e82f8658d5d8a0fd81fade1a700c910ed8b09192e0fa6fcdc413ca"
+    },
+    "1.4": {
+      "bounds": [
+        15,
+        16,
+        79,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "aaeb62bfcca2068515d50b7fbfa6a3864aa13c74860bc10b82e796f930bebfdb"
+    },
+    "1.5": {
+      "bounds": [
+        20,
+        14,
+        75,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "d42039e6771a58c11059048a2c5e0c643e69e4fbbb8c8d1c28b4edac36e7e294"
+    },
+    "2.0": {
+      "bounds": [
+        13,
+        19,
+        83,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "dcd961b11fd4fa8fdf2020b83fb73826116958c69c6721519102f1122c96ce37"
+    },
+    "2.1": {
+      "bounds": [
+        13,
+        12,
+        80,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "3a37945cd71a7aab849da27a908242fbfdb9f3b2ee0d6a42d81a5d3b72b9ea51"
+    },
+    "2.2": {
+      "bounds": [
+        14,
+        11,
+        82,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "c1ebe11d32335c19df5563d952aa1c9082441fad6b7ca90b426929e6660dc6c7"
+    },
+    "2.3": {
+      "bounds": [
+        9,
+        28,
+        91,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "ac6d698c6903e89471cf5b8e938e33c2732b56ea9977f1c4637509557124a008"
+    },
+    "2.4": {
+      "bounds": [
+        14,
+        21,
+        81,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "81df91d4658d4abd85fe8095c2bdafdf494567e6283fcb1eca61f47d84b9a568"
+    },
+    "2.5": {
+      "bounds": [
+        15,
+        16,
+        81,
+        93
+      ],
+      "changed": true,
+      "components": 1,
+      "sha256": "6eaa7c7159e7508d0099c05c9715895d9d2407d77fec462249e7e7639aa2eb47"
+    },
+    "3.0": {
+      "bounds": [
+        10,
+        20,
+        85,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "28adda32e9e6445204b6783cfe5bc204b4d86fa811d71205d5e6d2efe86435af"
+    },
+    "3.1": {
+      "bounds": [
+        9,
+        20,
+        86,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "5cf2d4b90bb2914e5067ab825b5c15e837b9db0d6d6b8df102118f49d36fab1e"
+    },
+    "3.2": {
+      "bounds": [
+        10,
+        22,
+        86,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "da58f660dc8e833aacefdf6e245cd36a4c67f2e766dfc51075ceda70b2d66025"
+    },
+    "4.0": {
+      "bounds": [
+        9,
+        16,
+        86,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "546d19cde59ac21316be8bc1b12d85c5312d96d1d12a0525b812dd4e80ae9a44"
+    },
+    "4.1": {
+      "bounds": [
+        7,
+        30,
+        88,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "160afe8f3c9515a02c00386218540750cb01874cae458786f180890046867ff1"
+    },
+    "4.2": {
+      "bounds": [
+        6,
+        42,
+        90,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "35fc4d531f23188cdd82e1a120b23cfb3e400825dfb917881d5c555c6a3f5a3d"
+    },
+    "4.3": {
+      "bounds": [
+        5,
+        52,
+        91,
+        93
+      ],
+      "changed": false,
+      "components": 2,
+      "sha256": "bb95c00aeeba3b7620245813125fd0950be49dc3ade1f39559c3687fc9f7ca0e"
+    },
+    "4.4": {
+      "bounds": [
+        3,
+        56,
+        93,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "65eea990c98ebb1c18f42f18a58cc09a796025f46d872f39e0c17370b7804156"
+    },
+    "4.5": {
+      "bounds": [
+        4,
+        59,
+        92,
+        93
+      ],
+      "changed": false,
+      "components": 1,
+      "sha256": "4e4ec618580d26c7f60a3938ac8bec2bd3f0a12b420b44884cc124812bba0a67"
+    }
+  }
+}

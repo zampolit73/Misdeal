@@ -218,6 +218,32 @@
   ],
   "new_resources": [
     {
+      "id": "act1-melee-d420-v3-masters",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "e4c09acfb21100897c088f6dafb1aec3da1a7bfc / four supplemental pose sheets",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Four original move and attack sheets based on existing project D420 art. Internal review only. Existing asset rights and commercial review still apply.",
+      "evidence": "assets/source_archive/act1_melee_d420_v3/README.md",
+      "files": {
+        "assets/source_archive/act1_melee_d420_v3/audit.py": "7b9ac855167c92a9902ea44f8e956aab286de289c0bb5755d93a8457715060c7",
+        "assets/source_archive/act1_melee_d420_v3/bone_thrall-audit.json": "7b6f037ee3975e3e4a4336729ec2819ae99f6339ed0c6d6a46e1491423263a0b",
+        "assets/source_archive/act1_melee_d420_v3/crypt_guard-audit.json": "7b88b1fe0e4f087063163f776d3e7e63eac2300f3206d071713f67d773f6fedc",
+        "assets/source_archive/act1_melee_d420_v3/masters/bone_thrall.png": "56eb55f8ffec118e9d8349a43dde7daa419f6f4ada4b4b04888fd308506ec11e",
+        "assets/source_archive/act1_melee_d420_v3/masters/crypt_guard.png": "945c923b8bc53d68d79aedfd686f785feb3fb38e015acdc70c5cbabbd750b1cb",
+        "assets/source_archive/act1_melee_d420_v3/masters/ossuary_lamb.png": "6c930c57f7e0432e3e84ef6c8ba0ac8c7e53069e8b993466e25a2d9a91f29967",
+        "assets/source_archive/act1_melee_d420_v3/masters/skeleton.png": "74d1fe46a1145b0ded3064654e9c5efba5bc555677562c58c144e05480c39a95",
+        "assets/source_archive/act1_melee_d420_v3/ossuary_lamb-audit.json": "59ac9d20c125318d119f0d9d5c67223649420c33afe45b8e0c51a7b33c3ba8be",
+        "assets/source_archive/act1_melee_d420_v3/pack.sh": "fa69126c7926a9f567e88981974810aa60a26711e676a859e6309f15df0f5cfb",
+        "assets/source_archive/act1_melee_d420_v3/prompts.txt": "ac61822282fb73c49b6956bf520a3f6f8b8666f7a4e141700725236e61b51649",
+        "assets/source_archive/act1_melee_d420_v3/skeleton-audit.json": "bc909a5c9e4d11d1950518aae92ee8c15c70503cd766e8b1095fee9233cf99ba"
+      }
+    },
+    {
       "id": "act2-medic-v2",
       "status": "verified",
       "origin": "generated",
