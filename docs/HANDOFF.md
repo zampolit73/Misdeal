@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**[Armory combat 1.4](qa/ARMORY_COMBAT_1_4.md) · QA only · 2026-12-15** — Open the F6 QA Hub on `qa/armory-combat-1`, search `combat14` and compare E and F via F8. Start with the solo Knight in the center using «Натиск» without T. Check the Armorer at 5.63 s. Repeat on the lower line with B in each variant for the reduced sweep and immediate counter. Check the four-member party on defense and the near-vertical solo Knight with T. The default loadout has no rosary. Keep the candidate isolated until reviewed.
+
 **[Armory combat 1.3](qa/ARMORY_COMBAT_1_3.md) · QA only · 2026-12-15** — On `qa/armory-combat-1`, open F6 QA Hub and search `combat13`. Start with a solo Knight on «Нижняя линия» and default «Натиск», without T. Watch the short enemy at 4.25 s and compare D with E via F8. Next check Knight/Mage on the same line with T and the center trio with T. Review reach, foot contact and name placement before considering rollout. The pre-existing frame-rate dependency and campaign promotion remain open.
 
 **[Armory combat 1.2](qa/ARMORY_COMBAT_1_2.md) · QA only · 2026-12-15** — F6 QA Hub → search `combat12` → C then D. First use the center trio with T in both. Inspect the Ranger at 3.32 s and the two falls at 5.60 s. Then use solo Knight on ordinary Assault without T for strong hits. Confirm normal-speed readability before considering wider adoption. Keep the lower-line timing issue separate.

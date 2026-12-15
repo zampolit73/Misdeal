@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**[Armory combat 1.4](qa/ARMORY_COMBAT_1_4.md) · QA only · 2026-12-15** — On `qa/armory-combat-1`, F adds a target-aware step, follow-through and a visible response to actual mitigation. The 48 E/F pairs matched on 25,049 combat steps and 4,663 attack, loss and audio events. At 290 sampled contacts the median gap fell from 12.96 to 1.09 px. Crowding and nearly vertical contacts still need player review. F5 is unchanged.
+
 **[Armory combat 1.3](qa/ARMORY_COMBAT_1_3.md) · QA only · 2026-12-15** — Variant E routes the watchman around the suit and lets the Knight pass teammates during recovery. The 24 D/E pairs at fixed 60 fps matched every recorded state and event. Across both frame parities the number of living actor samples at least half covered fell from 251 to zero. Campaign routing and combat rules are unchanged.
 
 **[Armory combat 1.2](qa/ARMORY_COMBAT_1_2.md) · QA only · 2026-12-15** — The C/D comparison on the original forge keeps 1.1 positioning and the interrupt. Added anticipations, distinct releases, grounded reactions and enemy slides on real deaths. All 24 matched pairs at 60 fps retained the same combat and audio-request timeline. Campaign unchanged.
