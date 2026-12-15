@@ -17,7 +17,7 @@ render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 uniform vec4 dye : source_color;
 uniform vec2 repeat_scale;
 uniform sampler2D damask : source_color, filter_linear_mipmap;
-uniform sampler2D brocade : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D brocade : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float border;
 uniform float sleeve;
 uniform float hood;
@@ -81,12 +81,13 @@ void fragment(){
 	float pile=pow(1.0-facing,2.65);
 	float grain_fade=1.0-smoothstep(0.23,1.0,max(fwidth(p.x),fwidth(p.y))*66.0);
 	float thread=(field(p*vec2(117,73))-0.5)*grain_fade;
-	vec3 weave=texture(brocade,UV,0.12-0.66*border).rgb;
+	vec3 weave=texture(brocade,UV,-0.18-0.36*border).rgb;
+	float mantle=(hood+shoulder)*(1.0-border);
 	// The mantle already carries the two curved shoulder panels. Follow
 	// their warp with quiet compression marks instead of regular waves.
 	float crossgrain=UV.y*26.0+1.45*sin(UV.x*2.85+0.72*UV.y);
 	float bias=0.61*sin(crossgrain)+0.39*cos(crossgrain*1.84+0.65*UV.x);
-	float gather=pleat_height+(0.27*shoulder+0.19*hood)*bias*(1.0-border);
+	float gather=pleat_height+0.12*mantle*bias;
 	float fold_light=clamp(0.97+0.28*gather,0.64,1.26);
 	float shadow=max(0.0,-gather);
 	// Perturb normals in screen space from the projected tension field.
@@ -95,7 +96,7 @@ void fragment(){
 	float relief=gather+0.076*thread+0.047*nap;
 	vec2 fall=clamp(vec2(-dFdx(relief),dFdy(relief)),vec2(-0.25),vec2(0.25));
 	NORMAL=normalize(NORMAL+vec3(fall,0.0)*attenuation*(1.0-border)*1.30);
-	float tuft=0.52+0.56*nap+0.22*thread;
+	float tuft=0.80+(0.56*(nap-0.5)+0.22*thread)*(1.0-0.66*mantle);
 	vec2 fold_uv=vec2(0.5+0.46*cos(6.283185*p.x),0.5+0.48*cos(9.42*p.y));
 	vec3 braid=texture(damask,fold_uv).rgb;
 	vec3 cloth=(dye.rgb*0.76+weave*0.51+braid*0.08*sleeve)*tuft;
@@ -168,12 +169,26 @@ void fragment(){
 	float blue=(0.08+0.92*sky_ndl)*(0.38+0.62*COLOR.b)/(1.0+0.96*dot(sky_delta,sky_delta));
 	float folds=tuft*hollow*(0.83+0.24*crest)*(1.0+0.35*grazing);
 	vec3 velvet_light=amber*vec3(0.42,0.232,0.134)+blue*vec3(0.53,0.86,1.24);
+	// The dark jacquard is woven into the velvet. Follow its existing UVs
+	// and fade the nap to its average where a full repeat shrinks away.
+	float petal=OUTPUT_IS_SRGB ? smoothstep(0.039,0.163,weave.g) : smoothstep(0.003,0.023,weave.g);
+	float detail=1.0-smoothstep(0.018,0.055,length(fwidth(UV)));
+	float damask_lift=mix(0.45,petal,detail);
+	// Wrap the window around the turned shoulder. Baked visibility keeps
+	// the valleys in shadow and the folded lining stays wine-coloured.
+	float window_wrap=smoothstep(-0.85,0.65,dot(world_n,sky_dir))*(0.48+0.52*COLOR.b);
+	float edge_light=window_wrap*(0.44+0.56*grazing)+0.30*moon;
+	vec3 spill=vec3(0.048,0.068,0.105)*edge_light+vec3(0.085,0.055,0.030)*lamp;
+	velvet_light+=mantle*(spill+vec3(0.040,0.035,0.034))*(0.55+1.35*damask_lift);
 	// Thread and silk reflect along the rolled edge, with broader
 	// highlights at a distance where several stitches share a pixel.
 	float shine=pow(max(0.0,dot(r,key_dir)),9.0-4.0*footprint);
 	float sky_shine=pow(max(0.0,dot(r,sky_dir)),8.0-3.0*footprint);
 	vec3 embroidery=amber*vec3(0.46,0.17,0.108)*(0.72+1.52*shine)
 		+blue*vec3(0.29,0.22,0.32)*(0.56+1.70*sky_shine);
+	// Pick up the candle only along the outward roll, never on the cuffs.
+	embroidery+=vec3(0.38,0.24,0.135)*(hood+shoulder)*band*lamp
+		*(0.32+0.68*shine)*(0.46+0.54*curve);
 	vec3 lighting=mix(velvet_light*folds,embroidery*(0.53+0.39*gilt)*lift*hollow,border);
 	// Keep the unlit facing dark. Thread catches the candle at an angle.
 	lighting+=vec3(0.176,0.034,0.029)*hollow*(0.19+0.85*lamp+0.66*wax)
@@ -191,7 +206,7 @@ void fragment(){
 	float dart=1.0-smoothstep(0.003,0.013+0.4*pixel,abs(crest_uv.x));
 	dart*=smoothstep(0.91,1.18,abs(crest_uv.y));
 	float sewn=(crest_thread+0.32*dart)*hood*(1.0-border)*min(1.0,0.095/band_width);
-	EMISSION+=sewn*vec3(0.265,0.053,0.043)*(0.48+0.54*lamp+0.33*moon)*tuft;
+	EMISSION+=sewn*vec3(0.20,0.049,0.035)*(0.26+0.64*lamp+0.33*moon)*tuft*hollow;
 }
 """
 	var weave := Image.new()
