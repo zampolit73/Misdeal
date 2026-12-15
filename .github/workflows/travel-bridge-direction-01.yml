@@ -1,0 +1,49 @@
+name: Travel 2.12 lifetime
+
+on:
+  push:
+    branches: [qa/travel-212-lifetime]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install checksum-verified Godot 4.7.2
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and parse project
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          timeout 420s "$godot" --headless --path . --editor --import --quit 2>&1 | tee "$RUNNER_TEMP/import.log"
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$RUNNER_TEMP/import.log"; then exit 1; fi
+      - name: Install native display
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg
+      - name: Isolated lifetime comparison
+        run: |
+          out="$RUNNER_TEMP/lifetime"
+          mkdir -p "$out"
+          export LP_NUM_THREADS=3
+          for mode in empty table table3 event3 travel3 battle battle3 battlelive3 duo leave; do
+            export XDG_DATA_HOME="$RUNNER_TEMP/profile-$mode"
+            mkdir -p "$XDG_DATA_HOME"
+            script=bridge_lifetime
+            if [[ "$mode" == duo || "$mode" == leave ]]; then script=bridge_campaign; fi
+            timeout 160 xvfb-run -a -s '-screen 0 1280x720x24' /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --verbose --fixed-fps 24 --path . --rendering-method gl_compatibility --audio-driver Dummy --script "res://scripts/dev/$script.gd" -- "$out" "$mode" > "$out/$mode.log" 2>&1 || tail -30 "$out/$mode.log"
+            echo "MODE $mode"
+            grep -E '^(MARK|BRIDGE_|ERROR|SCRIPT ERROR|WARNING: .*ObjectDB)' "$out/$mode.log" | tail -12 || true
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lifetime
+          path: ${{ runner.temp }}/lifetime/*.log
+          retention-days: 7
