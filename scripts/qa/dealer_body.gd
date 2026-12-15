@@ -252,7 +252,7 @@ void fragment(){
 	vec3 r=normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL));
 	float glint=pow(max(0.0,dot(r,normalize(vec3(-0.81,0.57,0.22)))),8.0);
 	EMISSION=vec3(0.391,0.245,0.12)*(0.118+0.89*key*COLOR.g+0.22*COLOR.a)
-		+vec3(0.30,0.26,0.205)*rim*COLOR.b+vec3(0.72,0.55,0.30)*glint*COLOR.g;
+		+vec3(0.30,0.26,0.205)*rim*COLOR.b+vec3(1.10,0.82,0.48)*glint*COLOR.g;
 }
 """
 	for mesh: MeshInstance3D in meshes:
@@ -347,7 +347,7 @@ void fragment(){
 	// Rest-space coordinates stay on the face through turns. Only the
 	// occlusion is baked. Direct and grazing light follow the animated pose.
 	float center=1.0-smoothstep(0.14,0.32,abs(x));
-	float hood=1.0-0.80*smoothstep(2.074,2.249,y+abs(x)*0.21);
+	float hood=1.0-0.69*smoothstep(2.091,2.275,y+abs(x)*0.20);
 	float orbit=length(vec2((abs(x)-0.13)*9.2,(y-2.047)*17.0));
 	float socket=1.0-smoothstep(0.19,1.19,orbit);
 	float nose=exp(-pow(abs(x)*24.0,2.0)-pow(abs(y-1.94)*11.0,2.0));
@@ -406,11 +406,11 @@ void fragment(){
 	vec3 softened=normalize(NORMAL+vec3(clamp(delta,vec2(-0.11),vec2(0.11)),0.0)*grain*1.22);
 	NORMAL=normalize(mix(NORMAL,softened,flesh));
 	float veil=hood*(0.17+0.83*center)*(1.0-0.15*socket);
-	vec3 diffuse=skin*(0.50+0.45*warm+0.13*nose)*veil*ao;
+	vec3 diffuse=skin*(0.49+0.42*warm+0.033*nose)*veil*ao;
 	// Low candle bounce reaches the lower eyelids under the visor.
-	vec3 scatter=skin*(vec3(0.36,0.255,0.17)*warm+vec3(0.23,0.175,0.143)*bounce
+	vec3 scatter=skin*(vec3(0.304,0.211,0.149)*warm+vec3(0.23,0.175,0.143)*bounce
 		+vec3(0.08,0.105,0.155)*(0.28+cool))*veil*ao;
-	scatter+=vec3(0.037,0.023,0.018)*nose*warm;
+	scatter+=vec3(0.012,0.008,0.006)*nose*warm;
 	// Broad red falloff across the terminator, with a narrower, cooler
 	// reflection on the bridge, upper lip and zygomatic ridge.
 	vec3 view_n=normalize(mat3(INV_VIEW_MATRIX)*VIEW);
@@ -421,10 +421,10 @@ void fragment(){
 	float shine_zone=clamp(nose+cheek*0.66+0.42*orbital,0.0,1.0);
 	float edge_light=pow(max(0.0,dot(skin_n,normalize(vec3(0.94,0.31,0.23)))),3.0);
 	float gloss=pow(clamp(dot(skin_n,normalize(incident+view_n)),0.0,1.0),21.0);
-	vec3 sheen=vec3(0.10,0.082,0.062)*gloss*(0.38+shine_zone)*(0.26+0.74*COLOR.g);
+	vec3 sheen=vec3(0.079,0.061,0.044)*gloss*(0.38+shine_zone)*(0.26+0.74*COLOR.g);
 	scatter+=veil*flesh*(skin*vec3(0.32,0.141,0.096)*transmission+sheen+
 		vec3(0.057,0.102,0.167)*edge_light*(0.20+0.80*COLOR.b)+skin*orbital*0.108);
-	diffuse*=1.0-0.08*nose*flesh;
+	diffuse*=1.0-flesh*(0.14*nose+0.064*cheek*warm);
 	vec3 silver=mix(texel,grey,0.83)*vec3(1.02,1.035,1.10);
 	// A few long grizzled streaks follow the direction of growth. Fade
 	// to the mapped colour once the strands become subpixel.

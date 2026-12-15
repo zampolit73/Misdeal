@@ -151,7 +151,27 @@ void fragment(){
 	vec3 r=normalize(mat3(INV_VIEW_MATRIX)*reflect(-VIEW,NORMAL));
 	float gold_flash=pow(max(0.0,dot(r,normalize(vec3(-0.70,0.64,0.29)))),10.0);
 	float silk=(0.76*gilt+0.91*bound)*gleam*(0.55+0.63*lamp+0.24*COLOR.a+0.94*gold_flash);
-	EMISSION=ALBEDO*(0.085+0.16*border+0.12*COLOR.a)+rim*(1.0-0.52*border)*hollow
+	// Two broad sources over the shoulders. Evaluate in world space so
+	// the pool of candlelight stays still as the cloth moves through it.
+	vec3 pos=(INV_VIEW_MATRIX*vec4(VERTEX,1.0)).xyz;
+	vec3 key_delta=vec3(-1.48,3.46,-1.24)-pos;
+	vec3 sky_delta=vec3(1.42,4.08,-3.16)-pos;
+	vec3 key_dir=normalize(key_delta);
+	vec3 sky_dir=normalize(sky_delta);
+	float key_ndl=max(0.0,dot(world_n,key_dir));
+	float sky_ndl=max(0.0,dot(world_n,sky_dir));
+	float amber=(0.18+0.82*key_ndl)*(0.50+0.50*COLOR.g)/(1.0+0.90*dot(key_delta,key_delta));
+	float blue=(0.08+0.92*sky_ndl)*(0.38+0.62*COLOR.b)/(1.0+0.96*dot(sky_delta,sky_delta));
+	float folds=tuft*hollow*(0.83+0.24*crest)*(1.0+0.35*grazing);
+	vec3 velvet_light=amber*vec3(0.68,0.347,0.143)+blue*vec3(0.49,0.77,1.14);
+	// Thread and silk reflect along the rolled edge, with broader
+	// highlights at a distance where several stitches share a pixel.
+	float shine=pow(max(0.0,dot(r,key_dir)),9.0-4.0*footprint);
+	float sky_shine=pow(max(0.0,dot(r,sky_dir)),8.0-3.0*footprint);
+	vec3 embroidery=amber*vec3(1.12,0.48,0.16)*(0.72+1.52*shine)
+		+blue*vec3(0.41,0.64,0.95)*(0.56+1.70*sky_shine);
+	vec3 lighting=mix(velvet_light*folds,embroidery*(0.82+0.29*gilt)*lift,border);
+	EMISSION=lighting+ALBEDO*(0.085+0.16*border+0.12*COLOR.a)+rim*(1.0-0.52*border)*hollow
 		+silk*vec3(0.50,0.305,0.139)*lift*braid_light+vec3(0.056,0.017,0.012)*lamp*tuft;
 }
 """
