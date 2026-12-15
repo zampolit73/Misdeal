@@ -12,11 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         art: [live, v2]
-        size: [1280x720, 960x540]
+        size: [960x540]
         route: [medic_solo, trapper_solo, cutthroat_trio]
-        include:
-          - {art: live, size: 1280x720, route: cutthroat_solo}
-          - {art: v2, size: 1280x720, route: cutthroat_solo}
     env:
       ART: ${{ matrix.art }}
       ROUTE: ${{ matrix.route }}
@@ -54,7 +51,8 @@ jobs:
           assert s.count(needle)==1
           extra=['if i in [20, 72, 106, 123, 147, 166, 184, 207, 225, 242, 257, 263, 270, 275, 279, 286, 293, 298, 303, 308, 313, 319, 325, 332, 355, 378, 384, 404, 423, 444, 466, 488, 510, 533, 557, 580, 602, 625, 645, 673, 700]:','    root.get_texture().get_image().save_png(out.path_join("still_%04d.png" % i))']
           if size=="960x540":
-              extra+=['if i < (800 if os.environ["ROUTE"]=="medic_solo" else 400):', '    root.get_texture().get_image().save_png(out.path_join("frames/%04d.png" % i))']
+              limit=800 if os.environ['ROUTE']=='medic_solo' else 400
+              extra+=[f'if i < {limit}:', '    root.get_texture().get_image().save_png(out.path_join("frames/%04d.png" % i))']
           p.write_text(s.replace(needle,needle+"".join("\t\t"+line.replace("    ","\t")+"\n" for line in extra)))
           PYTHON
       - name: Import and prepare native video tools
