@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Funeral Priest 3.3 · 2026-12-15** — The [Funeral Priest](docs/qa/PRIEST_RHYTHM_33.md) lifts the censer on the last step and keeps it raised when struck just before casting. Damage, hit-stop and Last Rite timing are unchanged.
+
 **Act I combat QA · 2026-12-15** Recorded [Act I combat timing, order comparisons and visibility trials](docs/qa/ACT1_COMBAT_PACE_25.md). Gameplay is unchanged.
 
 **Travel 2.14 / 2026-12-15** The Ranger now tries to follow when left behind and braces against the bridge when his bag is taken. [Bridge comparison](docs/qa/travel_road_v5/bridge_stranded.md)

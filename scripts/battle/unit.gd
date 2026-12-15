@@ -31,6 +31,7 @@ const C3_WALK_MAX_PIXELS_PER_SAMPLE := 18.0
 const HIT_RECOVERY_ROLES := ["bone_thrall","skeleton","road_cleaver","road_scout","road_firepot","road_cutthroat","royal_deserter_shield","road_deserter_crossbow","ash_scrivener","bone_marionette","bone_shepherd","bone_warden","crypt_guard","lantern_archer","oil_acolyte","ossuary_lamb","pallbearer","plague_alchemist","road_spearman","unstable_homunculus","road_field_medic"]
 const HIT_RECOVERY_START := 0.185
 var _marionette_closing_speed := 0.0
+const PRIEST_LIFT_TIME := 0.11
 const MARIONETTE_PREP_TIME := 0.20
 const MARIONETTE_CROUCH_TIME := 0.115
 const MARIONETTE_REACH_TIME := 0.065
@@ -790,6 +791,9 @@ func _process(delta: float) -> void:
 		elif visual_role == "bone_marionette":
 			_present_marionette_windup(Vector2.ZERO, 0.0, false)
 			_sync_rim_visual()
+		elif visual_role == "funeral_priest":
+			_present_priest_windup(Vector2.ZERO, 0.0, false)
+			_sync_rim_visual()
 		# A QA original already stationary when hit-stop begins should not
 		# hold an extended walk cel for the rest of the stop. This can only
 		# replace a WALK image, not actual attack/hit/held poses or clocks.
@@ -871,6 +875,8 @@ func _process(delta: float) -> void:
 		_present_warden_windup(position - prior_position, delta, pilot_candidate != null)
 	elif visual_role == "bone_marionette":
 		_present_marionette_windup(position - prior_position, delta, pilot_candidate != null)
+	elif visual_role == "funeral_priest":
+		_present_priest_windup(position - prior_position, delta, pilot_candidate != null)
 	_present_walk_settle(position - prior_position, delta)
 	_update_skeletal_footfall(position.distance_to(prior_position), delta)
 	# Only an actual idle drawing may be replaced by the kennel command.
@@ -1202,8 +1208,41 @@ func _present_marionette_windup(displacement: Vector2, motion_delta: float, in_r
 	art_sprite.texture = sprite_frames.get_frame_texture("attack", int(prep[phase]))
 
 
+# Only the drawing changes. In the Procession a Ranger arrow can land
+# while the censer is overhead, two frozen ticks before the spell fires.
+func _present_priest_windup(displacement: Vector2, delta: float, ticking: bool) -> void:
+	if not alive or not combat_started or attack_animating or frame_state == "attack" \
+			or attack_cooldown <= 0.0 or attack_cooldown > READABILITY.WINDUP \
+			or not _is_valid_target(target) or qa_contact_frames != null or not _live_enemy_contact_sync():
+		return
+	var toward := target.global_position - global_position
+	var remaining := attack_cooldown
+	if not ticking:
+		var distance := toward.length() - target.body_radius
+		# The priest has a minimum range. A retreat must never signal a cast.
+		if distance < minimum_range:
+			return
+		if delta > 0.0:
+			# Outside range the cooldown pauses until the last step finishes.
+			var closing := displacement.dot(toward.normalized())
+			if closing <= 0.0:
+				return
+			remaining += maxf(0.0, distance - attack_range) * delta / closing
+			if remaining > READABILITY.WINDUP:
+				return
+		elif distance > attack_range:
+			return
+	# A ranged unit may still be facing away after a backwards step.
+	if ticking and not visual_moving and not _facing_pose_locked():
+		_face_contact_target(target)
+	if absf(toward.x) > 0.5 and art_sprite.flip_h != (toward.x < 0.0):
+		return
+	var prep: Array = ENEMY_CONTACT_POSES["funeral_priest"]["prep"]
+	art_sprite.texture = sprite_frames.get_frame_texture("attack", int(prep[0 if remaining > PRIEST_LIFT_TIME else 1]))
+
+
 func _readability_windup(candidate: BattleUnit) -> void:
-	if (visual_role != "bone_marionette" or qa_contact_frames != null) and _live_enemy_contact_sync() and not _facing_pose_locked() and not visual_moving \
+	if (visual_role not in ["bone_marionette", "funeral_priest"] or qa_contact_frames != null) and _live_enemy_contact_sync() and not _facing_pose_locked() and not visual_moving \
 			and is_instance_valid(candidate) and candidate == target and _is_valid_target(candidate) \
 			and attack_cooldown > 0.0 and attack_cooldown <= READABILITY.WINDUP:
 		_face_contact_target(candidate)

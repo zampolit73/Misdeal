@@ -145,6 +145,27 @@ def _verify_marionette_attacks(rows):
     assert seen == expected.keys(), ("missing puppet pose", expected.keys() - seen)
 
 
+def _verify_priest_lift(rows):
+    # Recorded Procession at 60 Hz. The Ranger hits during the lift.
+    casts = [r for r in rows if r["type"] == "attack" and r["actor"]["role"] == "funeral_priest"]
+    assert len(casts) == 1 and casts[0]["engine_frame"] == 443 and casts[0]["victim"]["role"] == "mage"
+    uid = casts[0]["actor"]["id"]
+    assert any(r["type"] == "attack" and r["engine_frame"] == 441 and r["actor"]["role"] == "ranger"
+               and r["victim"]["id"] == uid for r in rows)
+    poses = [p for p in rows if p["type"] == "pose" and p["id"] == uid]
+    expected = {f: cel for start, end, cel in [(429, 435, 1), (435, 443, 2), (443, 449, 3), (449, 454, 4)]
+                for f in range(start, end)}
+    displayed = [p for p in poses if p["displayed_anim"] == "attack"]
+    assert len(displayed) == len(expected)
+    for p in displayed:
+        frame = p["engine_frame"]
+        assert p["visible"] and p["alive"] and p["polished"] and p["combat_started"], p
+        assert expected.pop(frame, None) == p["displayed_cel"], ("unexpected censer pose", p)
+        if frame in (441, 442):
+            assert p["anim"] == "hit", ("lost incoming hit", p)
+    assert not expected, ("missing censer pose", expected)
+
+
 def verify_enemy113_live(rows, route, native):
     if route not in EXPECTED:
         return {}
@@ -153,6 +174,8 @@ def verify_enemy113_live(rows, route, native):
     assert fingerprint(rows) == expected["gameplay_sha256"], (route, "retained gameplay drift")
     if route == "threadbare_theatre":
         _verify_marionette_attacks(rows)
+    elif route == "funeral_procession":
+        _verify_priest_lift(rows)
     leads = _verify_warden_leads(rows) if route == "bone_warden" else {}
     counts, latch = Counter(), {}
     for p in rows:

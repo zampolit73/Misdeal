@@ -1,0 +1,294 @@
+{
+  "godot": "4.7.2-stable",
+  "base": "989d16629b91030c64a9b62b35eee360d72911bd",
+  "before": {
+    "commit": "1e5ec898a1bce8769351d8bd93f7f86515382876",
+    "run": 49633580135
+  },
+  "after": {
+    "commit": "826f03d294acd6fe22790c899c315173fd310d3e",
+    "run": 49634317263
+  },
+  "atlas_b64_sha256": "75720b9f984c0b6efb769235d35cd2e68843797d765b60f638e26ac7b350d0cd",
+  "native": {
+    "route": "funeral_procession",
+    "variant": "enemy96_live",
+    "seed": 713,
+    "roles": [
+      "knight",
+      "ranger",
+      "mage"
+    ],
+    "upgrades": true,
+    "gold": 200,
+    "hz": 60,
+    "frames": 693,
+    "shot_first": 423,
+    "shot_last": 454,
+    "sample_offset": -5,
+    "rite_columns": [
+      "phase",
+      "warnings",
+      "revivals",
+      "furies",
+      "cancellations"
+    ],
+    "measurements": {
+      "pcm_sha256": "3db3f593e4b6fdb0a17d12f006784fd41839d11f717af69dd0762b4decf8a9cd",
+      "normalized_sha256": "3579ed2013cb2f2c6508f07b88c66acc36977a875ce776691313985380e96094",
+      "measures": {
+        "contacts": [
+          443
+        ],
+        "old": [
+          0
+        ],
+        "new": [
+          14
+        ],
+        "sequences": [
+          "a1×6 a2×8"
+        ],
+        "changed": 11,
+        "cancelled": [],
+        "records": 4297,
+        "attacks": 17,
+        "damage": 17,
+        "won": true
+      },
+      "rite": [
+        [
+          5,
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          112,
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          443,
+          [
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          503,
+          [
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          512,
+          [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "poses": {
+        "before": "w3 w3 w3 w3 w3 w3 w3 w3 w3 w3 w3 w3 w4 w4 w4 a2 a2 a2 h0 h0 a3 a3 a3 a3 a3 a3 a4 a4 a4 a4 a4 i0",
+        "after": "w3 w3 w3 w3 w3 w3 a1 a1 a1 a1 a1 a1 a2 a2 a2 a2 a2 a2 a2 a2 a3 a3 a3 a3 a3 a3 a4 a4 a4 a4 a4 i0"
+      }
+    },
+    "pairs": [
+      {
+        "size": "1280x720",
+        "files": {
+          "before": {
+            "files_checked": 87,
+            "manifest_sha256": "9f4b3606e8caac1633cb28a395d3599acff14970be9de5188bc7e73115d34684",
+            "recording_sha256": "7f298b4f103dce6c739e54980b66a3d217017e53edd6a8bed8f8f86e975fd09f",
+            "trace_sha256": "dd141da7948b13820aa037f8cae7bc61e7497d5cbeb60fbdd30185a8733d9bc7",
+            "unit_sha256": "56a67aac4ecc304c17a1aa2c074edcb109f5c7578abd9865bbc7492678833b61"
+          },
+          "after": {
+            "files_checked": 87,
+            "manifest_sha256": "fb373a712dec27f2694a535895d70d95c00e6e7760ea291a9317e3e8e7fddd1c",
+            "recording_sha256": "41d229d4dc7d76b6ef852ccbc690a4626b8602bca59ccd607e50e719670f323e",
+            "trace_sha256": "b602ce2d5db9afa3af23ae08fcd19c5e1053cd8ad1133923f4a6dd0a0ecd60b2",
+            "unit_sha256": "97928081b1320d45dacc140195fedf6f152024563bd4918590a96379cca8444e"
+          }
+        },
+        "stills": {
+          "total": 81,
+          "changed": [
+            429,
+            430,
+            431,
+            432,
+            433,
+            434,
+            435,
+            436,
+            437,
+            441,
+            442
+          ],
+          "changed_pixels": 86648,
+          "outside": 0
+        }
+      },
+      {
+        "size": "960x540",
+        "files": {
+          "before": {
+            "files_checked": 88,
+            "manifest_sha256": "71516bdfe28b6a3b4d905afe2eb0f169766890bb40ecbeed063fc5b2ed935fa5",
+            "recording_sha256": "b5ab645856de6103e191170f4a1ed6317781e474947aaf7965808b6b075e89dc",
+            "trace_sha256": "33e1a34de62a7d85ae3e84332a81e3d0ec3499360298be74c79b2435cf671d10",
+            "unit_sha256": "56a67aac4ecc304c17a1aa2c074edcb109f5c7578abd9865bbc7492678833b61"
+          },
+          "after": {
+            "files_checked": 88,
+            "manifest_sha256": "5c020e10ac5703b22ea7fb035bd6f282b630e61b14c51665c1db3fedd98768d7",
+            "recording_sha256": "5286e0968b013c5f9530f08d3deb2fe7d30fd43149062568547c8d990ea5829d",
+            "trace_sha256": "f3d1637fe64d4fa5cbff32c78b2a6130bc55ac3aabae96b45d7cf714466d7267",
+            "unit_sha256": "97928081b1320d45dacc140195fedf6f152024563bd4918590a96379cca8444e"
+          }
+        },
+        "stills": {
+          "total": 81,
+          "changed": [
+            429,
+            430,
+            431,
+            432,
+            433,
+            434,
+            435,
+            436,
+            437,
+            441,
+            442
+          ],
+          "changed_pixels": 48780,
+          "outside": 0
+        }
+      }
+    ]
+  },
+  "headless": {
+    "columns": [
+      "seed-party-fps",
+      "contact",
+      "continuous_before",
+      "continuous_after",
+      "poses_after",
+      "rows_compared"
+    ],
+    "cases": [
+      ["713-knight,ranger,mage-60", 443, 0, 14, "a1×6 a2×8", 4241],
+      ["713-knight,ranger,mage-30", 254, 1, 6, "a1×3 a2×3", 2742],
+      ["713-knight,ranger,mage-120", 818, 0, 27, "a1×10 a2×17", 7268],
+      ["713-knight-60", 473, 10, 14, "a1×7 a2×7", 3631],
+      ["713-ranger-60", 568, 0, 16, "a1×7 a2×9", 3159],
+      ["713-mage-60", 477, 10, 13, "a1×6 a2×7", 2740],
+      ["713-knight,ranger-60", 558, 2, 24, "a1×14 a2×10", 3825],
+      ["713-ranger,mage-60", 489, 10, 14, "a1×7 a2×7", 3311],
+      ["713-knight,mage-60", 487, 13, 14, "a1×7 a2×7", 3980],
+      ["713-mage,knight,ranger-60", 518, 1, 15, "a1×7 a2×8", 4261],
+      ["710-knight,ranger,mage-60", 444, 0, 15, "a1×8 a2×7", 4229],
+      ["711-knight,ranger,mage-60", 446, 0, 15, "a1×8 a2×7", 4223],
+      ["712-knight,ranger,mage-60", 461, 0, 16, "a1×7 a2×9", 4171],
+      ["714-knight,ranger,mage-60", 438, 0, 15, "a1×6 a2×9", 3744],
+      ["715-knight,ranger,mage-60", 462, 0, 16, "a1×10 a2×6", 4207],
+      ["718-knight,ranger,mage-60", 464, 0, 16, "a1×7 a2×9", 4206],
+      ["731-knight,ranger,mage-60", 446, 0, 15, "a1×9 a2×6", 4253],
+      ["777-knight,ranger,mage-60", 428, 3, 11, "a1×5 a2×6", 3725]
+    ],
+    "before": 8,
+    "after": 18,
+    "won": 18,
+    "records": 71916,
+    "attacks": 275,
+    "damage": 283,
+    "changed": 182
+  },
+  "matrix": {
+    "cases": 54,
+    "wins": 54,
+    "cancellations": 6,
+    "furies": 6,
+    "revives": 43,
+    "warnings": 55,
+    "rows_sha256": "9bdf7e40709df6755a743405ebce0f10879cb7ce836c374e9ed47a6eaae06ae4"
+  },
+  "checks": {
+    "readability": 288,
+    "diversity": 148,
+    "scale": 71,
+    "input": 1457,
+    "roles": 24,
+    "poses": 600,
+    "mutations_rejected": 9
+  },
+  "review": {
+    "source": "9adac65b3bc17e5dcbf4ffe3cae2e78c6021f955",
+    "run": 49637751472,
+    "lossless_tiles": 128,
+    "frames_mp4": 940,
+    "delivery": {
+      "Misdeal_Priest_33.mp4": "70de6605cba0ffce76d2d69eed3b524cef4cab4e5995fee76c75413978dc286c",
+      "Misdeal_Priest_33.html": "8e9f6348953a59d11583e2c2de0351b84bf3175ee248e803738cee64d274d518"
+    },
+    "widths": [
+      360,
+      390,
+      430,
+      1200
+    ],
+    "positions_per_width": 128,
+    "browser_html_sha256": "27a7423fde3c0adfd853dbce04279885286d83c7f4fa7ee827754d88de648011",
+    "same_tile_pixels": true
+  },
+  "archives": [
+    {
+      "name": "priest33-before-1280x720-funeral_procession",
+      "id": 16924602943,
+      "digest": "sha256:52c4efa6f463553a87317093fa04d35bef46ed31a382483ff7d844436afcf476"
+    },
+    {
+      "name": "priest33-before-960x540-funeral_procession",
+      "id": 16924249015,
+      "digest": "sha256:fc67e8c3c181db59a12e8e287c431280fecd19260cb676f188ba00b149f328c1"
+    },
+    {
+      "name": "priest33-after-1280x720-funeral_procession",
+      "id": 16923767890,
+      "digest": "sha256:892d01fd460f33144e261195821b9f27027340b9eae8d211de6e2e3d7b530a03"
+    },
+    {
+      "name": "priest33-after-960x540-funeral_procession",
+      "id": 16922814715,
+      "digest": "sha256:c598d931c18445e435a87074ade0091a11a742ce320be33ae65bf558aab6070a"
+    },
+    {
+      "name": "ritual-v3-1280x720-last_bell_jack",
+      "id": 16871719953,
+      "digest": "sha256:4693afe1f50b6de86ce29ca765f69683a0dd49adc478849b5557a9065213435d"
+    }
+  ]
+}

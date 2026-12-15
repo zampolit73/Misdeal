@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Funeral Priest 3.3 · 2026-12-15** — The [censer lift](qa/PRIEST_RHYTHM_33.md) starts on approach and stays visible as the Ranger hits. All 18 paired headless fights show continuous preparation until the strike, up from 8. Both viewport pairs match in combat and sound. Last Rite still warns at 443 and revives at 503. V3 sheets are unchanged.
+
 **Act I combat QA · 2026-12-15** [Act I combat review](qa/ACT1_COMBAT_PACE_25.md) recorded 24 automated runs, 23 fixed formation pairs and four visibility comparisons. Experiments remain on QA branches.
 
 **Travel 2.14 / 2026-12-15** Both non-rescue choices on Rattling Bridge use the same Ranger as the rescue, with different reactions and a closer camera. [Bridge comparison](qa/travel_road_v5/bridge_stranded.md)

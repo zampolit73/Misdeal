@@ -171,10 +171,81 @@ func _run() -> void:
 		await process_frame
 	await _warden_anticipation()
 	await _marionette_anticipation()
+	await _priest_anticipation()
 	await _campaign_ranged_roles()
 	await _qa_routes()
 	print("COMBAT_READABILITY: ", checks - failures.size(), "/", checks)
 	quit(0 if failures.is_empty() else 1)
+
+func _priest_anticipation() -> void:
+	var dt := 1.0 / 60.0
+	_fixture(true, true)
+	var priest := _unit("funeral_priest", 1, Vector2(520, 330), true)
+	var mage := _unit("mage", 0, Vector2(260, 330))
+	var reach := priest.attack_range + mage.body_radius
+	var hp := mage.hp
+	var row: Array[Texture2D] = []
+	for i in 6:
+		row.append(priest.sprite_frames.get_frame_texture("attack", i))
+	priest.target = mage
+	priest.attack_cooldown = 0.065
+	priest._process(dt)
+	_check(priest.art_sprite.texture not in row, "Priest: no remote anticipation")
+	mage.position = priest.position - Vector2(reach + 7.0, 0)
+	priest._process(dt)
+	_check(priest.visual_moving and priest.art_sprite.texture == row[1], "Priest: gather chain on the last step")
+	_check(is_equal_approx(priest.attack_cooldown, 0.065) and mage.hp == hp, "Priest: approach preserves cooldown and health")
+	mage.position.x -= 70.0
+	priest._process(dt)
+	_check(priest.art_sprite.texture not in row, "Priest: target escaped")
+	mage.position = priest.position - Vector2(priest.minimum_range + mage.body_radius - 12.0, 0)
+	var start := priest.position.x
+	priest._process(dt)
+	_check(priest.position.x > start and priest.art_sprite.texture not in row, "Priest: retreat is not a cast")
+	mage.position = priest.position - Vector2(reach - 2.0, 0)
+	priest._process(dt)
+	_check(priest.art_sprite.texture == row[2] and mage.hp == hp, "Priest: lift before damage")
+	priest._play_hit_feedback(mage.global_position, "ranger")
+	priest.apply_hit_stop(0.025)
+	var remaining := priest.attack_cooldown
+	for i in 2:
+		priest._process(dt)
+		_check(priest.frame_state == "hit" and priest.hit_flash_time > 0.0 and priest.art_sprite.texture == row[2], "Priest: preserve lift and hit feedback while frozen")
+		_check(priest.attack_cooldown == remaining and mage.hp == hp, "Priest: hit-stop cannot advance the strike")
+	for i in 2:
+		priest._process(dt)
+		_check(priest.art_sprite.texture == row[2] and mage.hp == hp, "Priest: hold lift until contact")
+	priest._process(dt)
+	_check(priest.art_sprite.texture == row[3] and mage.hp < hp, "Priest: extend on the damage tick")
+	var after := mage.hp
+	for i in 7:
+		priest._process(dt)
+	_check(priest.art_sprite.texture == row[4] and mage.hp == after, "Priest: lower the censer without a second hit")
+	await _close_fixture()
+
+	_fixture(true, true)
+	priest = _unit("funeral_priest", 1, Vector2(520, 330), true)
+	mage = _unit("mage", 0, Vector2(400, 330))
+	priest.target = mage
+	priest.attack_cooldown = 0.14
+	priest._process(dt)
+	_check(priest.art_sprite.texture == row[1], "Priest: stationary gather")
+	mage.alive = false
+	priest._process(dt)
+	_check(priest.target == null and priest.art_sprite.texture not in row, "Priest: clear lift on lost target")
+	await _close_fixture()
+
+	for polished in [false, true]:
+		_fixture(not polished, true)
+		priest = _unit("funeral_priest", 1, Vector2(520, 330), polished)
+		mage = _unit("mage", 0, Vector2(400, 330))
+		priest.target = mage
+		priest.attack_cooldown = 0.06
+		priest._play_hit_feedback(mage.global_position, "ranger")
+		priest._process(dt)
+		_check(priest.art_sprite.texture != priest.sprite_frames.get_frame_texture("attack", 2), "Priest: leave legacy and disabled feedback alone")
+		await _close_fixture()
+
 
 func _marionette_anticipation() -> void:
 	var dt := 1.0 / 60.0

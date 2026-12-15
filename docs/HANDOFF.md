@@ -1,10 +1,12 @@
 # Misdeal — next session
 
+**Funeral Priest 3.3 · 2026-12-15** — [Censer and incoming arrow](qa/PRIEST_RHYTHM_33.md) · [Paired traces](qa/sprite_review/priest_rhythm_33.json). The Procession at seed 713 now has 14 frames of preparation before the spell at 443. The next separate check is [Last Bell with Jack](qa/RITUAL_D420_30_REVIEW.md). In the archived V3 fight the lead breaks at 433 and 624 and lasts just one frame before 338. Reproduce on current main by attacker ID before changing any pose. Keep the longer lead at 419 as a control.
+
 **Act I combat QA · 2026-12-15** [Act I combat review](qa/ACT1_COMBAT_PACE_25.md) covers pace, orders and visibility. Review the Bone Swarm and Ossuary Gate probes in motion with smaller parties before any rollout. Keep the campaign scope at Bone Ritual.
 
 **Travel 2.14 / 2026-12-15** Bridge non-rescue reactions verified. Replay abandon and loot_recruitment in the road preview or use the linked campaign capture. Keep the approved rescue and the existing route. [Bridge comparison](qa/travel_road_v5/bridge_stranded.md)
 
-**Bone Marionette 3.2 · 2026-12-15** — [Reproduction and limits](qa/MARIONETTE_RHYTHM_32.md) · [Paired traces](qa/sprite_review/marionette_rhythm_32.json). Keep the V3 sheets. Review both lunges at normal speed in the Theatre, especially the second puppet under the Knight’s hit. The heroes still overlap its hands. Next reproduce the [Funeral Priest interruption](qa/RITUAL_D420_30_REVIEW.md) at frames 441–442 and check the censer at 443 before deciding on a separate change.
+**Bone Marionette 3.2 · 2026-12-15** — [Reproduction and limits](qa/MARIONETTE_RHYTHM_32.md) · [Paired traces](qa/sprite_review/marionette_rhythm_32.json). Keep the V3 sheets. Review both lunges at normal speed in the Theatre, especially the second puppet under the Knight’s hit. The heroes still overlap its hands. The Priest follow-up is recorded in [3.3](qa/PRIEST_RHYTHM_33.md).
 
 **Travel 2.13 / 2026-12-15** F5 now fails on game shutdown leaks. Inspect f5_shutdown_failures separately from raw loader controls. Windows hardware audio remains unverified. [Regression check](qa/travel_road_v5/bridge_lifetime.md#travel-213--production-shutdown-regression-check)
 
