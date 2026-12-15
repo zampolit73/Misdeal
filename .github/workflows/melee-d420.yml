@@ -1,4 +1,4 @@
-name: Act I melee · native comparison
+name: Act I melee · fixed audio comparison
 on:
   push:
     branches: [qa/melee-d420-native]
@@ -11,9 +11,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        art: [v3]
-        size: [1280x720, 960x540]
-        route: [bone_warden, crypt_guard, last_bell_jack, bone_shepherd]
+        art: [live, v3]
+        size: [1280x720]
+        route: [crypt_guard, bone_warden]
     env:
       ART: ${{ matrix.art }}
       ROUTE: ${{ matrix.route }}
@@ -79,7 +79,7 @@ jobs:
             env LIBGL_ALWAYS_SOFTWARE=1 /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
             --path . --windowed --resolution "$SIZE" --rendering-method gl_compatibility --audio-driver Dummy \
             --write-movie "$dest/native.avi" --fixed-fps 60 \
-            --script res://scripts/dev/natural_combat_av_capture.gd -- "$dest" "$ROUTE" "$VARIANT" 2>&1 | tee "$dest/capture.log"
+            --script res://scripts/dev/natural_combat_av_capture.gd -- "$dest" "$ROUTE" "$VARIANT" fixed 2>&1 | tee "$dest/capture.log"
           grep -Fq "NATURAL_AV_PASS $ROUTE" "$dest/capture.log"
           if grep -Eq 'SCRIPT ERROR|Parse Error|Assertion failed|Shader compilation failed|NATURAL_AV_FAIL' "$dest/capture.log"; then exit 1; fi
           ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:v:0 -map 0:a:0 \
