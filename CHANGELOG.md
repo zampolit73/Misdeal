@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Arena scale · 2026-12-16** [Cursed Armory and Defiled Laboratory](docs/qa/arena_scale_pass/production.md) now use smaller props and work surfaces. The animated fire tracks the new grate.
+
 **Lantern visibility · 2026-12-16** [Black Lantern Road](docs/qa/LANTERN_VISIBILITY.md) now separates the front rank and limits visual movement at the edges of active light pools.
 
 **Bone Thrall 3.5 · 2026-12-16** The [Bone Thrall and Bone Raider](docs/qa/THRALL_RHYTHM_35.md) now raise the claw on approach, keep it raised through brief hit stops and start the lunge before contact. The original V3 sheets, combat and footstep timing are unchanged.

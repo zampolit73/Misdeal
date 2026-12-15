@@ -1,8 +1,8 @@
 shader_type canvas_item;
 render_mode unshaded;
 
-// QA-only living profile, traced on the approved 1280x720 forge B plate.
-// All motion lives above y=298 and left of x=326: never in tactical ground.
+// B uses the original coordinates. The V3 grate sits 25 px lower.
+uniform float fire_offset_y = 0.0;
 uniform float elapsed = 0.0;
 uniform float reaction_strength = 0.0; // common backdrop lifecycle; no combat pulse
 const vec2 PLATE = vec2(1280.0, 720.0);
@@ -13,7 +13,7 @@ float warm_weight(vec3 value) {
 
 void fragment() {
 	vec4 original = texture(TEXTURE, UV);
-	vec2 p = UV * PLATE;
+	vec2 p = UV * PLATE - vec2(0.0, fire_offset_y);
 	vec3 color = original.rgb;
 	// Explicit early bounds protect all props, the window, and the playing field.
 	if (p.x > 178.0 && p.x < 326.0 && p.y > 187.0 && p.y < 298.0) {

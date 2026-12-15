@@ -39,7 +39,7 @@ const ARENA_COURT_OF_THE_MUTE := "court_of_the_mute"
 # Approved Art Correction 8.0/8.4/8.5 plates. Keep the original arena IDs for
 # mechanics, stage and audio; these are encounter-local static paintings.
 const LABORATORY_ENCOUNTER := "defiled_laboratory"
-const LABORATORY_PLATE_PATH := "res://assets/pixel/battle/arenas/qa_art_correction_8/defiled_laboratory.webp"
+const LABORATORY_PLATE_PATH := "res://assets/pixel/battle/arenas/scale_v3/laboratory.webp"
 const GRAVE_BELL_ENCOUNTER := "grave_bell"
 const GRAVE_BELL_PLATE_PATH := "res://assets/pixel/battle/arenas/qa_art_correction_84/grave_bell_b.webp"
 const FUNERAL_PROCESSION_ENCOUNTER := "funeral_procession"

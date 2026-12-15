@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Arena scale · 2026-12-16** Owner approved the [two campaign plates](qa/arena_scale_pass/production.md) as reviewed. Adjust the environment to the existing party scale and preserve the original tactical geometry.
+
 **Lantern visibility · 2026-12-16** Extend the 2.5 campaign stage to [Black Lantern Road](qa/LANTERN_VISIBILITY.md) only in addition to the previously enabled arenas. An enemy’s drawn foot must agree with simulation membership in the active light pools, including during impact reactions. Preserve the light controller and ordinary QA cards.
 
 **Act I battle visibility · 2026-12-16** Limit the extension of the campaign stage to [Swarm and Gate](qa/ACT1_CROWD_MOTION.md). Share its existing draw-time logic and select the four approach offsets only for Bone Swarm. Preserve original F6 controls and all other battle layouts. This supersedes the earlier Bone Ritual-only scope for these two encounters.

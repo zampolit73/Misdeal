@@ -2,9 +2,10 @@ extends "res://scripts/dev/combat_diversity_armory_contact_battle.gd"
 ## Only the exact scene-local background changes; both formations retain B.
 @export var preview_texture: Texture2D
 @export var preview_label := ""
-# Explicit opt-in: only the separate selected B living QA route uses this.
+# Explicit opt-in for the historical B review scene and the campaign.
 @export var living_forge := false
 const FORGE_PLATE := "res://assets/pixel/battle/arenas/qa_combat_diversity_armory/b.webp"
+const CAMPAIGN_PLATE := "res://assets/pixel/battle/arenas/scale_v3/armory.webp"
 const FORGE_SHADER := preload("res://shaders/armory_forge_living.gdshader")
 
 func _ready() -> void:
@@ -20,13 +21,17 @@ func _ready() -> void:
 	battle_backdrop._configure_living_arena()
 	battle_backdrop.set_living_enabled(false)
 	if living_forge:
-		if preview_texture.resource_path != FORGE_PLATE or preview_label != "B":
-			_fail_art("living forge requires the exact owner-selected B plate")
+		var expected_plate := CAMPAIGN_PLATE if campaign_armory else FORGE_PLATE
+		var expected_label := "V3" if campaign_armory else "B"
+		if preview_texture.resource_path != expected_plate or preview_label != expected_label:
+			_fail_art("living forge requires the matching " + expected_label + " plate")
 			return
 		# Reuse the backdrop's local clock, pause, static toggle and result freeze.
 		# No production profile, shared shader, global RNG or gameplay change.
 		var forge_material := ShaderMaterial.new()
 		forge_material.shader = FORGE_SHADER
+		if campaign_armory:
+			forge_material.set_shader_parameter("fire_offset_y", 25.0)
 		battle_backdrop.living_material = forge_material
 		battle_backdrop.set_living_enabled(true)
 	if campaign_armory:

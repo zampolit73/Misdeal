@@ -45,6 +45,30 @@ func _release(battle: Control) -> void:
 func _run() -> void:
 	state = root.get_node("RunState")
 	scene = load("res://scenes/battle/battle.tscn") as PackedScene
+	var approved := "res://assets/pixel/battle/arenas/scale_v3/"
+	_party("res://resources/encounters/cursed_armory.tres")
+	state.active_card_id = "cursed_armory"
+	var armory := load("res://scenes/battle/cursed_armory/battle.tscn").instantiate() as Control
+	root.add_child(armory)
+	await process_frame
+	var forge: TextureRect = armory.battle_backdrop
+	_check(armory.directional_ready and forge.texture.resource_path == approved + "armory.webp", "Campaign loads Armory V3")
+	var fire := forge.material as ShaderMaterial
+	_check(fire != null and fire.get_shader_parameter("fire_offset_y") == 25.0, "Fire follows the new grate")
+	forge.set_living_enabled(false)
+	_check(forge.material == null and forge.texture.resource_path == approved + "armory.webp", "Static mode keeps V3")
+	forge.set_living_enabled(true)
+	_check(forge.material == fire, "Restore the aligned fire")
+	await _release(armory)
+
+	var laboratory := _battle("defiled_laboratory")
+	await process_frame
+	var actual: Image = laboratory.battle_backdrop.texture.get_image()
+	var expected := Image.new()
+	_check(expected.load_webp_from_buffer(FileAccess.get_file_as_bytes(approved + "laboratory.webp")) == OK, "Laboratory V2 decodes")
+	_check(actual.get_size() == Vector2i(1280, 720) and actual.get_data() == expected.get_data(), "Campaign selects Laboratory V2 pixels")
+	await _release(laboratory)
+
 	for id in ["threadbare_theatre", "firing_square", "court_of_the_mute"]:
 		for formation in [0, 1]:
 			var battle := _battle(id, formation)

@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Arena scale · 2026-12-16** Campaign now uses [Armory V3 and Laboratory V2](qa/arena_scale_pass/production.md). The forge animation follows the lower grate. Godot headless scale checks passed 77/77.
+
 **Lantern visibility · 2026-12-16** [Black Lantern Road](qa/LANTERN_VISIBILITY.md) uses the campaign presentation stage with pool-aware offsets. Both enemy formations, nine parties and two plans matched the previous combat and light traces. The five V3 sheets and light controller are unchanged.
 
 **Bone Thrall 3.5 · 2026-12-16** [Bone Thrall and Bone Raider](qa/THRALL_RHYTHM_35.md) share the same visual role. The prepared strike appears in 32/32 attacks in Last Bell and 216/216 attacks across six isolated campaign encounters. The two series previously showed 17/32 and 161/216. Damage still starts on cel 4.

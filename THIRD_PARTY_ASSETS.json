@@ -3256,10 +3256,10 @@
       "licenses": [
         "PROJECT-ORIGIN"
       ],
-      "rights_review": "New project-authored procedural canvas shader, no external code or new artwork. Reuses registered original B runtime raster; QA only, not distribution clearance.",
+      "rights_review": "New project-authored procedural canvas shader, no external code or new artwork. Reuses the B shader for campaign V3 with a local fire offset. See docs/qa/arena_scale_pass/production.md. No distribution clearance.",
       "evidence": "docs/COMBAT_DIVERSITY_4_7_2.md",
       "files": {
-        "shaders/armory_forge_living.gdshader": "2c85bedc382d50c104aa4d29b828da7d0287b056967a6e124ad978c1e378c4bf"
+        "shaders/armory_forge_living.gdshader": "63ae7fe5dbd4e0f56385e32f6e59b0685fcae617584b5697796914eacfbff5e8"
       }
     },
     {
@@ -3855,6 +3855,23 @@
       "evidence": "docs/qa/WARDEN_D420_30_REVIEW.md",
       "files": {
         "assets/pixel/units/enemy_visual_polish/bone_warden.webp.b64": "ee969fc7714d8bf55c245ff462766f5f3ce1e896db0063113332e05c497364b1"
+      }
+    },
+    {
+      "id": "arena-scale-v3-plates",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "2aca99e75d39e272a652f9ffa9d748986c36ad28",
+      "obtained_on": "2026-12-16",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Owner approved the two project-derived edits for campaign play. Existing commercial and release review gates still apply.",
+      "evidence": "docs/qa/arena_scale_pass/production.md",
+      "files": {
+        "assets/pixel/battle/arenas/scale_v3/armory.webp": "61612fce068803ec257a46ccc239fa741a86b3598822a1b6d7737313a29580c4",
+        "assets/pixel/battle/arenas/scale_v3/laboratory.webp": "f2f4042af9f8c07748d8179a41dd7f902a3a8564d576d5bdf7f135d1edbf1bc3"
       }
     }
   ],
