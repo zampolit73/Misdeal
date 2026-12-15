@@ -1,8 +1,12 @@
 # Enemy Art & Motion — next focused pass
 
+## 2026-12-15 · Bone Warden V3 comparison
+
+[Both phases](WARDEN_D420_30_REVIEW.md) · [Evidence and roster hashes](sprite_review/warden_d420_30_comparison.json) · [playable candidate](https://github.com/zampolit73/Misdeal/tree/b4a64a85a979a1b396c768221093634566ba2b0c). Compare the full windup at 951 and shorter arc against the Ranger at 1061. Real fights matched in both sizes. Hold the boss in D420 until owner selection. All 23 other Act I V3 sheets are approved and in main.
+
 ## 2026-12-15 · Crossing and Laboratory V3 adopted
 
-[Review](CROSSING_LAB_D420_30_REVIEW.md) · [Eight A/B pairs](sprite_review/crossing_lab_d420_30_comparison.json) · [playable branch](https://github.com/zampolit73/Misdeal/tree/aeb73bff83e0d8f7f719f7fcdbcc6112717525d6). Review the two-handed pole movement, separated hands, flask release and Homunculus reach at zero-based cells 3, 3, 4, 3. The viewer replays solo contacts at 498, 390, 529 and 430. The full-party runs include the surge pushing one unit and ten laboratory pulses. All four approved V3 sheets are now in main. The Bone Warden is next.
+[Review](CROSSING_LAB_D420_30_REVIEW.md) · [Eight A/B pairs](sprite_review/crossing_lab_d420_30_comparison.json) · [playable branch](https://github.com/zampolit73/Misdeal/tree/aeb73bff83e0d8f7f719f7fcdbcc6112717525d6). Review the two-handed pole movement, separated hands, flask release and Homunculus reach at zero-based cells 3, 3, 4, 3. The viewer replays solo contacts at 498, 390, 529 and 430. The full-party runs include the surge pushing one unit and ten laboratory pulses. All four approved V3 sheets are now in main. See the Bone Warden review above.
 
 ## 2026-12-15 · Ritual V3 adopted
 

@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act I Bone Warden · 2026-12-15** — [V3 candidate](https://github.com/zampolit73/Misdeal/tree/b4a64a85a979a1b396c768221093634566ba2b0c) ready for [owner review](qa/WARDEN_D420_30_REVIEW.md). Main keeps D420 for the boss and all 23 approved V3 roles. [Both resolutions](https://github.com/zampolit73/Misdeal/actions/runs/49544693753) matched in events, fixed-clock audio and phase switch at frame 847. Knight hit-pose coverage fell from 20.34% to 16.58%. The first and last attacks lack visible anticipation in both builds.
+
 **Act I Crossing and Laboratory · 2026-12-15** — [Four V3 alternatives](https://github.com/zampolit73/Misdeal/tree/aeb73bff83e0d8f7f719f7fcdbcc6112717525d6) have been approved and adopted from aeb73bff. All four SHA-256 values match. [Eight paired battles](qa/CROSSING_LAB_D420_30_REVIEW.md) at 1280×720 and 960×540 matched on events, results, hazards and fixed-clock audio. Across 336 still pairs all differences were confined to changed pose regions. Twenty-three Act I roles now use approved V3 movement.
 
 **Combat 2.2 · 2026-12-15** — [Bone Ritual](qa/BONE_RITUAL_COMBAT_22.md) has a separate F6 preview under `combat22`. Three raiders approach on distinct paths. Mage hits and Bellkeeper healing mark the actual recipients. Eight fixed-seed pairs matched on 7,889 ticks and 1,680 events. Estimated silhouette overlap fell from 8.56% to 1.85%. The registered card and F5 are unchanged.
