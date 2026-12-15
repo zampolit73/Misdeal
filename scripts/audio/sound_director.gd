@@ -318,3 +318,22 @@ func transition_ambience(stream: AudioStream, fade_seconds: float = 1.6) -> void
 func _stop_ambience_voices() -> void:
 	for player in _ambience_players:
 		player.stop()
+
+
+# A paused oak deal or the last menu card touch can outlive the quit
+# signal. Wait only for active mixer references, with a bounded deadline.
+func release_for_exit(extra: Array[AudioStreamPlayer] = []) -> void:
+	var voices: Array[AudioStreamPlayer] = [_card_touch, _feedback]
+	voices.append_array(extra)
+	voices.append_array(_ambience_players)
+	var pending: Array[WeakRef] = []
+	for voice in voices:
+		if not is_instance_valid(voice):
+			continue
+		if voice.has_stream_playback():
+			pending.append(weakref(voice.get_stream_playback()))
+		voice.stop()
+		voice.stream = null
+	var start := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - start < 180 and pending.any(func(ref: WeakRef) -> bool: return ref.get_ref() != null):
+		await get_tree().process_frame

@@ -228,15 +228,6 @@ func _seed_for_kind(kind: String) -> int:
 		_:
 			return 1
 
-# Stop only after a successful Save & Exit. A paused oak deal may still
-# be referenced by the audio mixer until its next update.
+
 func release_for_exit() -> void:
-	var pending: Array[WeakRef] = []
-	for voice in _voices:
-		if voice.has_stream_playback():
-			pending.append(weakref(voice.get_stream_playback()))
-		voice.stop()
-		voice.stream = null
-	var start := Time.get_ticks_msec()
-	while Time.get_ticks_msec() - start < 180 and pending.any(func(ref: WeakRef) -> bool: return ref.get_ref() != null):
-		await get_tree().process_frame
+	await SoundDirector.release_for_exit(_voices)

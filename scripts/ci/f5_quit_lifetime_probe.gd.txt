@@ -133,7 +133,7 @@ func _run() -> void:
 		await _quit_via(current_scene.get_node("ExitButton"), mode)
 		return
 	if mode == "fresh":
-		if not _check(await _click(current_scene.get_node("StartButton")) and await _wait(func(): return _scene(INTRO)), "New Game -> Intro"):
+		if not _check(await _click(current_scene.get_node("StartButton")) and await _wait(func(): return _scene(INTRO) and not current_scene.transitioning), "New Game -> Intro"):
 			return
 		if not _check(await _click(current_scene.get_node("SkipButton")) and await _wait(func(): return _scene(SELECT)), "Skip -> class selection"):
 			return

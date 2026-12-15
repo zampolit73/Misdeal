@@ -103,7 +103,7 @@ func _setup_save_menu() -> void:
 	exit_button.text="ВЫХОД"
 	add_child(exit_button)
 	_style_menu_button(exit_button, 520, SECONDARY)
-	exit_button.pressed.connect(func():get_tree().quit())
+	exit_button.pressed.connect(_exit_game, CONNECT_ONE_SHOT)
 	var enabled := _menu_buttons.filter(func(button: Button) -> bool: return not button.disabled)
 	for index in enabled.size():
 		var button: Button = enabled[index]
@@ -173,3 +173,9 @@ func _style_menu_button(button: Button, y: float, plate: Texture2D) -> void:
 	focus.set_expand_margin_all(-10)
 	button.add_theme_stylebox_override("focus", focus)
 	_menu_buttons.append(button)
+
+
+func _exit_game() -> void:
+	process_mode = Node.PROCESS_MODE_DISABLED
+	await SoundDirector.release_for_exit()
+	get_tree().quit()
