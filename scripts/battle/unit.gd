@@ -31,6 +31,9 @@ const C3_WALK_MAX_PIXELS_PER_SAMPLE := 18.0
 const HIT_RECOVERY_ROLES := ["bone_thrall","skeleton","road_cleaver","road_scout","road_firepot","road_cutthroat","royal_deserter_shield","road_deserter_crossbow","ash_scrivener","bone_marionette","bone_shepherd","bone_warden","crypt_guard","lantern_archer","oil_acolyte","ossuary_lamb","pallbearer","plague_alchemist","road_spearman","unstable_homunculus","road_field_medic"]
 const HIT_RECOVERY_START := 0.185
 var _marionette_closing_speed := 0.0
+var _thrall_target_id := 0
+var _thrall_pose := -1
+var _thrall_gap := 0.0
 var _bell_lift_target := 0
 var _bell_lift_gap := 0.0
 var _bell_lift_pose := -1
@@ -791,6 +794,9 @@ func _process(delta: float) -> void:
 		if visual_role == "bone_warden":
 			_present_warden_windup(Vector2.ZERO, delta, false)
 			_sync_rim_visual()
+		elif visual_role == "bone_thrall":
+			_present_thrall_windup(Vector2.ZERO, 0.0, false)
+			_sync_rim_visual()
 		elif visual_role == "bone_marionette":
 			_present_marionette_windup(Vector2.ZERO, 0.0, false)
 			_sync_rim_visual()
@@ -886,6 +892,8 @@ func _process(delta: float) -> void:
 	# sample trigger its footstep before swapping the upper-body pose.
 	if visual_role == "grave_bellkeeper":
 		_present_ranged_lift(position - prior_position, delta, pilot_candidate != null)
+	elif visual_role == "bone_thrall":
+		_present_thrall_windup(position - prior_position, delta, pilot_candidate != null)
 	# Only an actual idle drawing may be replaced by the kennel command.
 	# Windup, hit, travel and real attack keep ownership of the image.
 	if qa_command_active and qa_command_texture != null and frame_state == "idle" and not visual_moving and not _facing_pose_locked():
@@ -1078,7 +1086,7 @@ const ENEMY_CONTACT_POSES := {
 	"road_cleaver": {"prep":[1,2],"contact":3,"recovery":[[0.09,3],[0.18,4],[0.27,5]]},
 	"road_spearman": {"prep":[1,2],"contact":3,"recovery":[[0.075,3],[0.15,4],[0.23,5]]},
 	"skeleton": {"prep":[0,1],"contact":3,"recovery":[[0.07,3],[0.15,4],[0.25,5]]},
-	"bone_thrall": {"prep":[1,2],"contact":4,"recovery":[[0.08,4],[0.18,5]]},
+	"bone_thrall": {"prep":[1,2,3],"contact":4,"recovery":[[0.08,4],[0.18,5]]},
 	"grave_bellkeeper": {"prep":[1,2],"contact":3,"recovery":[[0.08,3],[0.16,4],[0.25,5]]},
 	"bone_archer": {"prep":[1,2],"contact":4,"recovery":[[0.075,4],[0.18,5]]},
 	"royal_deserter_shield": {"prep":[1,2],"contact":3,"recovery":[[0.11,3],[0.19,0]]},
@@ -1183,6 +1191,45 @@ func _present_warden_windup(displacement: Vector2, delta: float, ticking: bool) 
 	art_sprite.texture = sprite_frames.get_frame_texture("attack", pose)
 
 
+# V3 pulls the claw back, lifts it, then reaches forward. The full
+# extension (cel 4) still belongs exclusively to the real attack.
+func _present_thrall_windup(displacement: Vector2, delta: float, ticking: bool) -> void:
+	var previous := _thrall_pose
+	_thrall_pose = -1
+	if not alive or not combat_started or attack_animating or frame_state == "attack" \
+			or attack_cooldown < 0.0 or attack_cooldown > READABILITY.WINDUP \
+			or not _is_valid_target(target) or qa_contact_frames != null or not _live_enemy_contact_sync():
+		return
+	var toward := target.global_position - global_position
+	var gap := toward.length() - attack_range - target.body_radius
+	var same_target := target.get_instance_id() == _thrall_target_id
+	if delta <= 0.0:
+		# A frozen tick is not a new step. Never start a swing in hit-stop.
+		if not same_target or previous < 0 or gap > maxf(_thrall_gap, 0.0) + 0.5:
+			return
+		_thrall_pose = previous
+	else:
+		var remaining := attack_cooldown
+		# Reach is decided before ally separation, so a nudge must not
+		# turn the raised arm into a backwards walk for a single tick.
+		if not ticking and gap > 0.0:
+			var closing := displacement.dot(toward.normalized())
+			if closing <= 0.0:
+				return
+			var approach := gap * delta / closing
+			remaining += approach
+			if approach > 0.14 or remaining > READABILITY.WINDUP:
+				return
+		var prep: Array = ENEMY_CONTACT_POSES["bone_thrall"]["prep"]
+		var phase := 0 if remaining > 0.11 else (1 if remaining > 0.045 or gap > 0.5 else 2)
+		_thrall_pose = int(prep[phase])
+		_thrall_target_id = target.get_instance_id()
+		_thrall_gap = gap
+	_face_contact_target(target)
+	_hit_recovery_started = false
+	art_sprite.texture = sprite_frames.get_frame_texture("attack", _thrall_pose)
+
+
 # The two puppets tend to arrive under fire. A stationary-only windup
 # misses their last step, and an incoming hit can hide every remaining cel.
 func _present_marionette_windup(displacement: Vector2, motion_delta: float, in_reach: bool) -> void:
@@ -1272,7 +1319,7 @@ func _present_ranged_lift(displacement: Vector2, delta: float, ticking: bool) ->
 
 
 func _readability_windup(candidate: BattleUnit) -> void:
-	if (visual_role not in ["bone_marionette", "funeral_priest", "grave_bellkeeper"] or qa_contact_frames != null) and _live_enemy_contact_sync() and not _facing_pose_locked() and not visual_moving \
+	if (visual_role not in ["bone_marionette", "bone_thrall", "funeral_priest", "grave_bellkeeper"] or qa_contact_frames != null) and _live_enemy_contact_sync() and not _facing_pose_locked() and not visual_moving \
 			and is_instance_valid(candidate) and candidate == target and _is_valid_target(candidate) \
 			and attack_cooldown > 0.0 and attack_cooldown <= READABILITY.WINDUP:
 		_face_contact_target(candidate)

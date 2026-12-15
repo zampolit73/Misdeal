@@ -173,10 +173,82 @@ func _run() -> void:
 	await _marionette_anticipation()
 	await _priest_anticipation()
 	await _bell_anticipation()
+	await _thrall_anticipation()
 	await _campaign_ranged_roles()
 	await _qa_routes()
 	print("COMBAT_READABILITY: ", checks - failures.size(), "/", checks)
 	quit(0 if failures.is_empty() else 1)
+
+func _thrall_anticipation() -> void:
+	var dt := 1.0 / 60.0
+	_fixture(true, true)
+	var thrall := _unit("bone_thrall", 1, Vector2(520, 330), true)
+	var knight := _unit("knight", 0, Vector2(300, 330))
+	var reach := thrall.attack_range + knight.body_radius
+	var hp := knight.hp
+	var row: Array[Texture2D] = []
+	for i in 6:
+		row.append(thrall.sprite_frames.get_frame_texture("attack", i))
+	thrall.target = knight
+	thrall.attack_cooldown = 0.045
+	thrall._process(dt)
+	_check(thrall.art_sprite.texture not in row, "Thrall: no distant swing")
+	knight.position = thrall.position - Vector2(reach + 12.0, 0)
+	thrall._process(dt)
+	_check(thrall.visual_moving and thrall.art_sprite.texture == row[1], "Thrall: draw back on the last step")
+	_check(thrall.attack_cooldown == 0.045 and knight.hp == hp, "Thrall: approach cannot advance damage")
+	thrall._play_hit_feedback(knight.global_position, "knight")
+	thrall.apply_hit_stop(0.02)
+	thrall._process(dt)
+	_check(thrall.art_sprite.texture == row[1] and thrall.hit_flash_time > 0.0, "Thrall: keep the raised arm and flash on a frozen step")
+	knight.position.x -= 90.0
+	thrall._process(dt)
+	_check(thrall.art_sprite.texture not in row, "Thrall: break the hold when the target escapes")
+	knight.position = thrall.position - Vector2(reach - 2.0, 0)
+	thrall.attack_cooldown = 0.163
+	for i in 9:
+		thrall._process(dt)
+		var pose := 1 if i < 3 else (2 if i < 7 else 3)
+		_check(thrall.art_sprite.texture == row[pose] and knight.hp == hp, "Thrall: windup without early damage, tick %d" % i)
+		if i == 5:
+			var remaining := thrall.attack_cooldown
+			thrall._play_hit_feedback(knight.global_position, "knight")
+			thrall.apply_hit_stop(0.028)
+			for frozen in 2:
+				thrall._process(dt)
+				_check(thrall.frame_state == "hit" and thrall.art_sprite.texture == row[2], "Thrall: hold through hit-stop")
+				_check(thrall.attack_cooldown == remaining and knight.hp == hp, "Thrall: no contact during hit-stop")
+	thrall._process(dt)
+	_check(thrall.art_sprite.texture == row[4] and knight.hp < hp, "Thrall: full reach on damage")
+	var after := knight.hp
+	for i in 7:
+		thrall._process(dt)
+	_check(thrall.art_sprite.texture == row[5] and knight.hp == after, "Thrall: recover without a second hit")
+	await _close_fixture()
+
+	_fixture(true, true)
+	thrall = _unit("bone_thrall", 1, Vector2(520, 330), true)
+	knight = _unit("knight", 0, Vector2(460, 330))
+	thrall.target = knight
+	thrall.attack_cooldown = 0.09
+	thrall._process(dt)
+	_check(thrall.art_sprite.texture == row[2], "Thrall: claw above shoulder")
+	knight.alive = false
+	thrall._process(dt)
+	_check(thrall.target == null and thrall.art_sprite.texture not in row, "Thrall: cancel after target death")
+	await _close_fixture()
+
+	for polished in [false, true]:
+		_fixture(not polished, true)
+		thrall = _unit("bone_thrall", 1, Vector2(520, 330), polished)
+		knight = _unit("knight", 0, Vector2(460, 330))
+		thrall.target = knight
+		thrall.attack_cooldown = 0.05
+		thrall._play_hit_feedback(knight.global_position, "knight")
+		thrall._process(dt)
+		_check(thrall.art_sprite.texture == thrall.sprite_frames.get_frame_texture("hit", 0), "Thrall: leave legacy and disabled feedback alone")
+		await _close_fixture()
+
 
 func _bell_anticipation() -> void:
 	var dt := 1.0 / 60.0
