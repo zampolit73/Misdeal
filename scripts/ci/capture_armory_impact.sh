@@ -11,6 +11,7 @@ function capture_armory_pair() {
   if [[ $mode == heroes ]]; then first=f; second=g; fi
   if [[ $mode == enemies ]]; then first=g; second=h; fi
   if [[ $mode == alignment ]]; then first=h; second=i; rate=60; fi
+  if [[ $mode == weight ]]; then first=i; second=j; rate=60; fi
   local dest="$OUT/$name" frames="$RUNNER_TEMP/$name"
   mkdir -p "$dest" "$frames"
   XDG_DATA_HOME=$(mktemp -d) timeout 360s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
@@ -33,14 +34,36 @@ c, d = rows("ARMORY_LINK")
 result, = rows("ARMORY_STAGE_RESULT")
 motions = rows("IMPACT_RESULT")
 first, second, formation = sys.argv[2:]
-assert len(motions) == (2 if second in ('e','f','g','h','i') else 1)
+assert len(motions) == (2 if second in ('e','f','g','h','i','j') else 1)
 motion = motions[-1]
 assert result["failures"] == 0 and result["pairs"] == 1 and result["ticks"] > 100
 assert c.pop("version") == first and d.pop("version") == second and c == d
 assert c["formation"] == int(formation)
 assert motion["kills"] == 3 and motion["hits"] > 0 and motion["peak_offset"] > 5
 assert max(motion["travel"].values()) > 10
-if second == "i":
+if second == "j":
+    old, new = rows("MELEE_RESULT")
+    assert (old["variant"],new["variant"]) == ("i","j")
+    assert old["gaps"] == new["gaps"] and max(new["gaps"]) <= 12
+    assert all(row["errors"] == 0 for tag in ("ENEMY_RESULT","FOOTWORK_RESULT","WEIGHT_RESULT") for row in rows(tag))
+    assert all(row["worst"] < .5 for row in rows("STAGE_COVERAGE"))
+    assert c["frames"] == result["ticks"]
+    assert rows("STYLE_RESULT")[0] == rows("STYLE_RESULT")[1]
+    before, after = [r["hits"] for r in rows("WEIGHT_RESULT")]
+    def identity(items):
+        return [(r["at"],r["target"],r["from"],r["start"]) for r in items]
+    assert identity(before) == identity(after)
+    assert not any(r["edge"] for r in before)
+    if c["plan"] == "focus" and sys.argv[1] == "0":
+        assert {r["target"] for r in after if r["edge"]} == {"bone_thrall","bone_bailiff","crypt_guard"}
+        for role in ("bone_thrall","bone_bailiff"):
+            old_dx,new_dx = [abs(next(r["dx"] for r in hits if r["target"]==role)) for hits in (before,after)]
+            assert new_dx >= old_dx + 3
+    if sys.argv[1] == "4":
+        assert before == after == []
+    for key in ("hits","strong","kills","release"):
+        assert motions[0][key] == motions[1][key]
+elif second == "i":
     old, new = rows("MELEE_RESULT")
     assert (old["variant"],new["variant"]) == ("h","i")
     assert len(old["gaps"]) == len(new["gaps"]) > 0
@@ -117,11 +140,18 @@ elif sys.argv[1] == "4":
     assert all(motion["windup"].get(role) for role in ("knight","mage","ranger"))
 for v in (first,second):
     stream = json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-of","json",v+".mp4"]))["streams"][0]
-    assert (stream["width"],stream["height"],stream["avg_frame_rate"],int(stream["nb_frames"])) == (1280,720,"60/1" if second == "i" else "30/1",c["frames"])
+    assert (stream["width"],stream["height"],stream["avg_frame_rate"],int(stream["nb_frames"])) == (1280,720,"60/1" if second in ("i","j") else "30/1",c["frames"])
 PY
     sha256sum *.mp4 *.jpg trace.log > evidence.sha256
   )
 }
+
+if [[ ${1:-} == weight ]]; then
+  capture_armory_pair knight 0 focus weight
+  capture_armory_pair normal 0 assault weight
+  capture_armory_pair trio 4 focus weight
+  exit 0
+fi
 
 if [[ ${1:-} == alignment ]]; then
   capture_armory_pair knight 0 focus alignment

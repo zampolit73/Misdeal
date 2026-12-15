@@ -276,10 +276,17 @@ static func entries() -> Array[Dictionary]:
 	var alignment := "res://scenes/dev/armory_alignment.tscn"
 	rows.append({"id":"combat17:armory_i", "act":"I", "group":"БОЙ",
 		"title":"ОРУЖЕЙНАЯ · I · ТОЧНОСТЬ УДАРА", "scene":alignment, "prep":"party", "isolated":true,
-		"search":"combat17 armory", "variant_label":"Расстановка врага",
+		"search":"combat17 combat18 armory", "variant_label":"Расстановка врага",
 		"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
 		"desc":"Один Рыцарь, центр, T до старта. Сравните удары Рыцаря и Караульного с H. Затем выберите Рыцаря с Магом, нижнюю линию и «Натиск»."})
 	used[alignment] = true
+	var weight := "res://scenes/dev/armory_weight.tscn"
+	rows.append({"id":"combat18:armory_j", "act":"I", "group":"БОЙ",
+		"title":"ОРУЖЕЙНАЯ · J · ВЕС УДАРА", "scene":weight, "prep":"party", "isolated":true,
+		"search":"combat18 armory", "variant_label":"Расстановка врага",
+		"variants":[{"label":"Центр","value":0},{"label":"Нижняя линия","value":1}],
+		"desc":"Один Рыцарь, центр, T до старта. Сравните, как принимают удар Оружейник, Караульный и доспехи. F7 вернёт версию I."})
+	used[weight] = true
 	for slot in [3,4]:
 		var roman := "III" if slot == 3 else "IV"
 		var trial_id := "diversity49:armory_campaign_"+str(slot)

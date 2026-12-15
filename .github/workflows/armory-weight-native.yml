@@ -1,0 +1,52 @@
+name: Armory impact weight comparison
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/armory-combat-1]
+    paths:
+      - '.github/workflows/armory-weight-native.yml'
+      - 'scripts/dev/armory_weight.gd'
+      - 'scripts/dev/armory_impact.gd'
+      - 'scenes/dev/armory_weight.tscn'
+      - 'scripts/dev/armory_choreography_audit.gd'
+      - 'scripts/ci/capture_armory_impact.sh'
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    env:
+      GODOT: /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Godot and native renderer
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/armory"
+          mkdir -p "$out" "$RUNNER_TEMP/frames"
+          echo "OUT=$out" >> "$GITHUB_ENV"
+          git rev-parse HEAD > "$out/revision.txt"
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          if ! command -v xvfb-run >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg
+          fi
+          XDG_DATA_HOME=$(mktemp -d) timeout 300s "$GODOT" --headless --path . --editor --import --quit >"$out/import.log" 2>&1
+          if grep -E 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$out/import.log"; then exit 1; fi
+      - name: Compare three heavy reactions and the interrupted sweep at 60 FPS
+        run: bash scripts/ci/capture_armory_impact.sh weight
+      - name: Preserve native comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: armory-weight-native
+          path: ${{ runner.temp }}/armory/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

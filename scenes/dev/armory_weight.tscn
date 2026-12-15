@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/dev/armory_alignment.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/dev/armory_weight.gd" id="2"]
+
+[node name="ArmoryWeight" instance=ExtResource("1")]
+script = ExtResource("2")

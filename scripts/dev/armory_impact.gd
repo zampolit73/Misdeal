@@ -150,19 +150,8 @@ func _draw_contact() -> void:
 		if age > 0.48:
 			continue
 		var point := display_point(actor)
-		var bearing: Vector2 = mark.direction
 		if age < 0.15 and (mark.strong or mark.lethal):
-			# A local broken glint complements the existing arrow or spell.
-			var at := (point + Vector2(0,-18) - bearing*13.0).round()
-			var tint := Color("f7bd70") if mark.role != "mage" else Color("cea4ff")
-			var f := age/0.15
-			for i in 4:
-				var ray := Vector2.from_angle(0.35 + i*PI*0.5)
-				var head := at + ray * ((1.0-f) * (16.0 if i%2 == 0 else 10.0) + 8.0)
-				var base := at + ray * (3.0 + f*5.0)
-				_chip(base,head,2.6*(1.0-f),Color(tint,1.0-f))
-			if f < 0.38:
-				_ink.draw_rect(Rect2(at-Vector2(2,2),Vector2(5,5)),Color("fff3cd"))
+			_draw_hit_accent(point,mark,age)
 		if falls.has(actor) and age > 0.23:
 			# A few low stone chips follow the falling knees, below the body.
 			var ground := point + Vector2(0,BattleUnit.FLOOR_CONTACT_Y)
@@ -190,6 +179,20 @@ func _draw_contact() -> void:
 		var middle := tip + Vector2(-side*2,-20)*(1.0-f)
 		_chip(tail,middle,1.4,Color(0.78,0.72,0.61,0.48*(1.0-f)))
 		_chip(middle,tip,2.3,Color(1.0,0.88,0.68,0.88*(1.0-f)))
+
+func _draw_hit_accent(point: Vector2, mark: Dictionary, age: float) -> void:
+	var bearing: Vector2 = mark.direction
+	# A local broken glint complements the existing arrow or spell.
+	var at := (point + Vector2(0,-18) - bearing*13.0).round()
+	var tint := Color("f7bd70") if mark.role != "mage" else Color("cea4ff")
+	var f := age/0.15
+	for i in 4:
+		var ray := Vector2.from_angle(0.35 + i*PI*0.5)
+		var head := at + ray * ((1.0-f) * (16.0 if i%2 == 0 else 10.0) + 8.0)
+		var base := at + ray * (3.0 + f*5.0)
+		_chip(base,head,2.6*(1.0-f),Color(tint,1.0-f))
+	if f < 0.38:
+		_ink.draw_rect(Rect2(at-Vector2(2,2),Vector2(5,5)),Color("fff3cd"))
 
 func _knight_edge(actor: BattleUnit, side: float, age: float) -> Vector2:
 	var s := actor.art_sprite
