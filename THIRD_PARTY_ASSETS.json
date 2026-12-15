@@ -3890,6 +3890,23 @@
         "assets/pixel/battle/arenas/act2_southern_road/closing_market_v5.webp": "c6e5f8d0c4fe13d774b03bf848544307637dff2c33f8345a34cfc7a23bd3935b",
         "assets/pixel/battle/arenas/act2_southern_road/false_receipt_v5.webp": "966c4a107358dd2f48aa53226db1087f6eb525f84cc6b32d95ecf3af03aaa6f3"
       }
+    },
+    {
+      "id": "arena-scale-v6-plates",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "bd0b83fbea51274d6dda5f8ef6666c6d29084256",
+      "obtained_on": "2026-12-16",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Broken Signpost and White Dust project-derived edits for isolated visual review only. No distribution clearance.",
+      "evidence": "docs/qa/arena_scale_pass/v6/README.md",
+      "files": {
+        "docs/qa/arena_scale_pass/v6/broken_signpost.webp": "797984dd5932b052fbc7060bb8f480e011290de7a2b74fc89f2ac2d24afa1642",
+        "docs/qa/arena_scale_pass/v6/white_dust.webp": "6b7483cdcf9fb4531df2391a2c69be8609be44642398f59a28ee56cea4ee0696"
+      }
     }
   ],
   "release": {
