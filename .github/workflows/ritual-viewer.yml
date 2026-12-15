@@ -1,0 +1,55 @@
+name: Ritual · offline sprite viewer
+on:
+  push:
+    branches: [qa/ritual-d420-viewer]
+permissions:
+  contents: read
+jobs:
+  viewer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/qa/ritual_d420/
+            /assets/pixel/units/enemy_visual_polish/
+            /assets/pixel/battle/arenas/arena_redraw_v2/warden.webp
+            /assets/pixel/battle/arenas/arena_redraw_v2/graveyard.webp
+            /assets/pixel/battle/arenas/qa_art_correction_85/funeral_procession_b.webp
+            /assets/pixel/battle/arenas/arena_redraw_v2/last_bell.webp
+      - name: Build and exercise the viewer at three viewport widths
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/viewer"
+          python3 - <<'PY'
+          from pathlib import Path
+          import os,base64,hashlib,json
+          root=Path(os.environ['RUNNER_TEMP'])/'viewer'
+          qa=Path('docs/qa/ritual_d420')
+          roles='bone_archer bone_shepherd funeral_priest grave_bellkeeper pallbearer'.split()
+          def data(p): return 'data:image/webp;base64,'+base64.b64encode(base64.b64decode(p.read_bytes())).decode()
+          urls=[data(path/(n+'.webp.b64')) for n in roles for path in [Path('assets/pixel/units/enemy_visual_polish'),qa]]
+          for filename in ['arena_redraw_v2/warden', 'arena_redraw_v2/graveyard', 'qa_art_correction_85/funeral_procession_b', 'arena_redraw_v2/last_bell']:
+              urls.append('data:image/webp;base64,'+base64.b64encode((Path('assets/pixel/battle/arenas')/(filename+'.webp')).read_bytes()).decode())
+          html=(qa/'template.html').read_text().replace('INPUT_URLS',json.dumps(urls)).replace('TRACKS',(qa/'tracks.json').read_text().strip())
+          (root/'Misdeal_Ritual_V3_Frames.html').write_text(html)
+          print('Viewer SHA256',hashlib.sha256(html.encode()).hexdigest())
+          test=html.replace('\n rebuild()\n}).catch','\n rebuild()\n checkViewer()\n}).catch')
+          assert test!=html
+          Path('check.html').write_text(test.replace('</script>',(qa/'qa.js').read_text()+'</script>'))
+          PY
+          cd "$RUNNER_TEMP/viewer"
+          sha256sum *.html > evidence.sha256
+          for w in 360 390 1200; do
+            google-chrome --headless --disable-gpu --hide-scrollbars --window-size=$w,1420 --virtual-time-budget=5500 --dump-dom --screenshot="$PWD/$w.png" "file://$GITHUB_WORKSPACE/check.html" >"$RUNNER_TEMP/result-$w.html"
+            grep -o 'data-result="[^"]*"' "$RUNNER_TEMP/result-$w.html" | head -1
+            grep -q 'data-result="PASS-.*-125-60"' "$RUNNER_TEMP/result-$w.html"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ritual-viewer
+          path: ${{ runner.temp }}/viewer/
+          retention-days: 14
