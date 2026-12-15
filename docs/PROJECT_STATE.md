@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act I Ritual · 2026-12-15** — [Five V3 alternatives](https://github.com/zampolit73/Misdeal/tree/97dc32420b5902df4d57483dc43b8b39a502412f) are ready for the owner. Main retains D420 for these five roles. [Eight paired battles](qa/RITUAL_D420_30_REVIEW.md) at 1280×720 and 960×540 matched on events, results and fixed-clock audio. Across 452 still pairs differences were confined to the five roles and the Warden’s real-time floor pulse. The first 14 approved roles remain in main.
+
 **Combat 2.1 · 2026-12-15** — [Cursed Armory](qa/ARMORY_COMBAT_21.md) uses projected movement, distinct attack poses, hit reactions and a skippable final fall in the campaign. Eight paired fights match across 4,522 simulation steps and 794 events. Covered costume samples fell from 9.34% to 1.30%. The existing 110° sweep still resolves normally. The Armorer interrupt remains an experiment.
 
 **Act I Court and Puppets · 2026-12-15** — [Five V3 sheets](https://github.com/zampolit73/Misdeal/tree/48004ce5c9ce0e19d4f05c4dd6c8c7a83fa8bee8) were approved and adopted from 48004ce5. All five hashes match the review. The four local suites again passed 1,909 checks and the audit covered 600 poses across 24 roles. [Four native comparisons](qa/COURT_D420_30_REVIEW.md) matched on events, two verdicts, two puppet connections and breaks, and fixed-clock audio. All changes in 208 sampled image pairs were inside the checked actor regions. Both sets passed 1909 local checks. The viewer replays recorded pose timing and interruptions.

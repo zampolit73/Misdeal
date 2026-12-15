@@ -1,0 +1,1086 @@
+{
+  "base": "97e6f59d305edb1f543999ec3222da38398d5452",
+  "masters": "54355c88f55cb5dd7e1bb670fb0b86ea89470fe3",
+  "sources": [
+    "9b03377d5d05ca00240399e614494444fa53b9a7",
+    "c96e2883bddd8e1a43e5cca809eb1408d601fe53"
+  ],
+  "actions": [
+    49530547276,
+    49530781200
+  ],
+  "viewer_sha": "6980aec755147be2dc2e67c139d0406d4e972875",
+  "viewer_run": 49531800347,
+  "viewer_widths": [
+    360,
+    390,
+    1200
+  ],
+  "deliverables_sha256": {
+    "Misdeal_Ritual_V3.png": "6688106c05ad9ad16555bb504906689c0624ee99232d16cc12ebdc769f8d0945",
+    "Misdeal_Ritual_V3_AB.mp4": "f7fb1993ef2a9e93b6fa8f8a4264e5b57cbc1cddc0a6b5c6dd88de2293e6686a",
+    "Misdeal_Ritual_V3_Frames.html": "f017e4c038686a6ef5620e876afc4edff461778d6e7ba143d56f29fd45a966ad"
+  },
+  "scope": "F6, Knight/Ranger/Mage, upgrades, seed 713, gold 200, Jack only on last_bell_jack. 60 Hz fixed movie clock. Compare within each resolution. No forced damage.",
+  "headless": {
+    "per_build": [
+      233,
+      148,
+      71,
+      1457
+    ],
+    "audit_roles": 24,
+    "poses": 600,
+    "legacy_warning": "bone_shepherd idle 3 when requesting unpolished comparison frames only"
+  },
+  "pixel_check": "All 125 occupied cells unique within each role. 60 changed walk and attack cells, 65 preserved idle, hit and death cells. 25 transparent slots. Last row of visible pixels y=92.",
+  "sample_check": "Lossless still_NNNN PNGs. Sample i maps to engine frame i+5. Pixel centers in 1280x720 space. Visible changed poses only, 96px box at art_scale around (x,y+36-44.5*scale_y), plus 13 px for offsets. Count remaining Warden pulse differences separately at (x,y+36), ellipse radii 47.7 and 14.31 times root scale plus 2 px raster margin. Time.get_ticks_msec in unit.gd. Actor and ring pairs overlap.",
+  "actors": {
+    "bone_archer": {
+      "d420": "c16b92cdf2da64fa5768da23604cb17eee10cb1b27b5ca84ca3f425114642639",
+      "v3": "902bc6ea28e266773413d7c6f03c715292710c9da1f55ce9615ae4b0d1c6c823",
+      "contact_index": 4,
+      "viewer": {
+        "start": 1079,
+        "impact": 1103,
+        "n": 21,
+        "seq": [
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "states": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "route": "bone_warden",
+        "id": 345811979414,
+        "attack_start": 1093,
+        "attack_end": 1113,
+        "at": [
+          799.683166503906,
+          446.145812988281
+        ],
+        "target": [
+          550.90625,
+          482.225219726562
+        ],
+        "shown": [
+          2,
+          3,
+          5,
+          6
+        ]
+      }
+    },
+    "bone_shepherd": {
+      "d420": "c285009d64a2d7b0b28bd49a2fd4c1abf1bf6b59f4a66f038b19dba2f4d64ea5",
+      "v3": "e13e1f25c847f779876a0c542c6b53f4a51d6253ccb31ec90185b97a640e318b",
+      "contact_index": 3,
+      "viewer": {
+        "start": 374,
+        "impact": 391,
+        "n": 16,
+        "seq": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "states": [
+          3,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3
+        ],
+        "route": "bone_shepherd",
+        "id": 216056989970,
+        "attack_start": 388,
+        "attack_end": 403,
+        "at": [
+          865.74267578125,
+          471.368377685547
+        ],
+        "target": [
+          712.531372070312,
+          479.001373291016
+        ],
+        "shown": [
+          3,
+          4,
+          6
+        ]
+      }
+    },
+    "funeral_priest": {
+      "d420": "7e2fc774f9e9f21908e2e504547b197cf2fe794a00eb94d23616cc64ca8e0fbe",
+      "v3": "75720b9f984c0b6efb769235d35cd2e68843797d765b60f638e26ac7b350d0cd",
+      "contact_index": 3,
+      "viewer": {
+        "start": 429,
+        "impact": 443,
+        "n": 11,
+        "seq": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          2,
+          2,
+          2,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "states": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "route": "funeral_procession",
+        "id": 215889217809,
+        "attack_start": 443,
+        "attack_end": 453,
+        "at": [
+          813.26953125,
+          476.829132080078
+        ],
+        "target": [
+          678.826232910156,
+          488.272094726562
+        ],
+        "shown": [
+          4,
+          5
+        ]
+      }
+    },
+    "grave_bellkeeper": {
+      "d420": "33b9ec785a78302731d79813bbb8730e97365599dcdaec480eebe53726f3f3cb",
+      "v3": "a38b80a124de17c5510af4f1f820073f552d23d4e8f76a54a85d55a4b3b0c7af",
+      "contact_index": 3,
+      "viewer": {
+        "start": 392,
+        "impact": 419,
+        "n": 29,
+        "seq": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "states": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "route": "last_bell_jack",
+        "id": 219982858642,
+        "attack_start": 406,
+        "attack_end": 434,
+        "at": [
+          868.002807617188,
+          482.947998046875
+        ],
+        "target": [
+          673.791320800781,
+          472.123657226562
+        ],
+        "shown": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "pallbearer": {
+      "d420": "fc22f9189eba6799d9f21007194d96a583b59da980de77a31ad3514d254dfa98",
+      "v3": "4225976a261a483bc13266c9529ba2503cd8e149eb1f0f777a6062b5a9069cbe",
+      "contact_index": 3,
+      "viewer": {
+        "start": 508,
+        "impact": 536,
+        "n": 18,
+        "seq": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "states": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "route": "funeral_procession",
+        "id": 217231395129,
+        "attack_start": 522,
+        "attack_end": 539,
+        "at": [
+          706.372131347656,
+          466.868316650391
+        ],
+        "target": [
+          753.378051757812,
+          453.090148925781
+        ],
+        "shown": [
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  },
+  "captures": [
+    {
+      "route": "bone_warden",
+      "size": "1280x720",
+      "records": 8984,
+      "attacks": 52,
+      "damage": 59,
+      "won": false,
+      "result_frame": 1157,
+      "events_sha256": "50eb468ff3087dd91e12048dd103a31dfad878360864ad75b4505d719f0eb9ef",
+      "mixer_sha256": "109c6af5cc575edf6646a43f082df3567835ee15435c2d0239ec55c442a91744",
+      "attacks_by_role": {
+        "bone_archer": [
+          1103
+        ]
+      },
+      "visible_walk_cells": {
+        "bone_archer": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "observed_poses": {
+        "bone_archer": 431
+      },
+      "still_pairs": 99,
+      "same": 10,
+      "changed": 89,
+      "pixels": 227194,
+      "outside": 0,
+      "boss_ring": 86216,
+      "ring_pairs": 89,
+      "actor_pairs": 26,
+      "exceptions": []
+    },
+    {
+      "route": "bone_warden",
+      "size": "960x540",
+      "records": 8984,
+      "attacks": 52,
+      "damage": 59,
+      "won": false,
+      "result_frame": 1157,
+      "events_sha256": "71eb349809323347f995d980a26f5bfea2eb73327a7ef4f00649cf40ea1eba22",
+      "mixer_sha256": "109c6af5cc575edf6646a43f082df3567835ee15435c2d0239ec55c442a91744",
+      "attacks_by_role": {
+        "bone_archer": [
+          1103
+        ]
+      },
+      "visible_walk_cells": {
+        "bone_archer": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "observed_poses": {
+        "bone_archer": 431
+      },
+      "still_pairs": 99,
+      "same": 10,
+      "changed": 89,
+      "pixels": 127077,
+      "outside": 0,
+      "boss_ring": 47716,
+      "ring_pairs": 89,
+      "actor_pairs": 26,
+      "exceptions": []
+    },
+    {
+      "route": "bone_shepherd",
+      "size": "1280x720",
+      "records": 4051,
+      "attacks": 9,
+      "damage": 10,
+      "won": true,
+      "result_frame": 449,
+      "events_sha256": "7710aa18700cb0aac3e2dbe868e4aedbbd96d30f3003a464f70274b51dae39a3",
+      "mixer_sha256": "545933a4568c650ca9d7397e72e4e38f3e9e087bb8814e0aaa9b6f535867df53",
+      "attacks_by_role": {
+        "bone_shepherd": [
+          391
+        ]
+      },
+      "visible_walk_cells": {
+        "bone_shepherd": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "observed_poses": {
+        "bone_shepherd": 565
+      },
+      "still_pairs": 31,
+      "same": 13,
+      "changed": 18,
+      "pixels": 143599,
+      "outside": 0,
+      "boss_ring": 0,
+      "ring_pairs": 0,
+      "actor_pairs": 18,
+      "exceptions": []
+    },
+    {
+      "route": "bone_shepherd",
+      "size": "960x540",
+      "records": 4051,
+      "attacks": 9,
+      "damage": 10,
+      "won": true,
+      "result_frame": 449,
+      "events_sha256": "816f0ccbf3e4ea1808b8a6b6008724ed243e0926088bf6725147cc92f4953f8a",
+      "mixer_sha256": "545933a4568c650ca9d7397e72e4e38f3e9e087bb8814e0aaa9b6f535867df53",
+      "attacks_by_role": {
+        "bone_shepherd": [
+          391
+        ]
+      },
+      "visible_walk_cells": {
+        "bone_shepherd": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "observed_poses": {
+        "bone_shepherd": 565
+      },
+      "still_pairs": 31,
+      "same": 13,
+      "changed": 18,
+      "pixels": 80661,
+      "outside": 0,
+      "boss_ring": 0,
+      "ring_pairs": 0,
+      "actor_pairs": 18,
+      "exceptions": []
+    },
+    {
+      "route": "funeral_procession",
+      "size": "1280x720",
+      "records": 4297,
+      "attacks": 17,
+      "damage": 17,
+      "won": true,
+      "result_frame": 571,
+      "events_sha256": "a136275f407c62c596db95dd2375fa9975bc12e1e9c29f0deef146fb5b7f9a8e",
+      "mixer_sha256": "3db3f593e4b6fdb0a17d12f006784fd41839d11f717af69dd0762b4decf8a9cd",
+      "attacks_by_role": {
+        "funeral_priest": [
+          443
+        ],
+        "pallbearer": [
+          536
+        ]
+      },
+      "visible_walk_cells": {
+        "funeral_priest": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pallbearer": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "observed_poses": {
+        "funeral_priest": 687,
+        "pallbearer": 1374
+      },
+      "still_pairs": 43,
+      "same": 20,
+      "changed": 23,
+      "pixels": 362416,
+      "outside": 0,
+      "boss_ring": 0,
+      "ring_pairs": 0,
+      "actor_pairs": 23,
+      "exceptions": []
+    },
+    {
+      "route": "funeral_procession",
+      "size": "960x540",
+      "records": 4297,
+      "attacks": 17,
+      "damage": 17,
+      "won": true,
+      "result_frame": 571,
+      "events_sha256": "f41b94225d30b0b7fc708606f18af009b22b256e15759f9b16b9d8fc0670f783",
+      "mixer_sha256": "3db3f593e4b6fdb0a17d12f006784fd41839d11f717af69dd0762b4decf8a9cd",
+      "attacks_by_role": {
+        "funeral_priest": [
+          443
+        ],
+        "pallbearer": [
+          536
+        ]
+      },
+      "visible_walk_cells": {
+        "funeral_priest": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pallbearer": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "observed_poses": {
+        "funeral_priest": 687,
+        "pallbearer": 1374
+      },
+      "still_pairs": 43,
+      "same": 20,
+      "changed": 23,
+      "pixels": 204013,
+      "outside": 0,
+      "boss_ring": 0,
+      "ring_pairs": 0,
+      "actor_pairs": 23,
+      "exceptions": []
+    },
+    {
+      "route": "last_bell_jack",
+      "size": "1280x720",
+      "records": 6317,
+      "attacks": 24,
+      "damage": 28,
+      "won": true,
+      "result_frame": 641,
+      "events_sha256": "2f4ae5ae487b5ea022fca25551e2e880914cd8dd225f5d14570a33e53641a096",
+      "mixer_sha256": "7c62ca23eeded3fa7a14ab94a543e59a20771808ad2cf7ec275b1b41c5df82e2",
+      "attacks_by_role": {
+        "grave_bellkeeper": [
+          338,
+          419,
+          433,
+          527,
+          624
+        ]
+      },
+      "visible_walk_cells": {
+        "grave_bellkeeper": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "observed_poses": {
+        "grave_bellkeeper": 1514
+      },
+      "still_pairs": 53,
+      "same": 27,
+      "changed": 26,
+      "pixels": 343540,
+      "outside": 0,
+      "boss_ring": 0,
+      "ring_pairs": 0,
+      "actor_pairs": 26,
+      "exceptions": []
+    },
+    {
+      "route": "last_bell_jack",
+      "size": "960x540",
+      "records": 6317,
+      "attacks": 24,
+      "damage": 28,
+      "won": true,
+      "result_frame": 641,
+      "events_sha256": "b69c64b0273df2c717fa423aa66ba0bfd462b69492a3adae4b4d812de842f539",
+      "mixer_sha256": "7c62ca23eeded3fa7a14ab94a543e59a20771808ad2cf7ec275b1b41c5df82e2",
+      "attacks_by_role": {
+        "grave_bellkeeper": [
+          338,
+          419,
+          433,
+          527,
+          624
+        ]
+      },
+      "visible_walk_cells": {
+        "grave_bellkeeper": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "observed_poses": {
+        "grave_bellkeeper": 1514
+      },
+      "still_pairs": 53,
+      "same": 27,
+      "changed": 26,
+      "pixels": 193285,
+      "outside": 0,
+      "boss_ring": 0,
+      "ring_pairs": 0,
+      "actor_pairs": 26,
+      "exceptions": []
+    }
+  ],
+  "totals": {
+    "records": 47298,
+    "attacks": 204,
+    "damage": 228,
+    "still_pairs": 452,
+    "changed": 312,
+    "same": 140,
+    "pixels": 1681785,
+    "boss_ring": 133932,
+    "ring_pairs": 178,
+    "actor_pairs": 186,
+    "outside": 0
+  },
+  "artifacts": [
+    {
+      "name": "ritual-live-960x540-bone_shepherd",
+      "id": 16874595084,
+      "digest": "sha256:508979f9c0fd33eb94294d40cd6582c196a6ff179d089a055274c7ab92c5f935"
+    },
+    {
+      "name": "ritual-live-960x540-funeral_procession",
+      "id": 16874281579,
+      "digest": "sha256:1cb17709dea6d0b37b67f58fffcd17bb60d7ba954bace522238c0936a7da96e5"
+    },
+    {
+      "name": "ritual-live-1280x720-bone_shepherd",
+      "id": 16874110791,
+      "digest": "sha256:0b8c7d527dae5320d74b84600fb66b325bbaf34869443ea7d880bf71ed4e879f"
+    },
+    {
+      "name": "ritual-live-1280x720-last_bell_jack",
+      "id": 16873941251,
+      "digest": "sha256:2a41de555d0264776b6f37fc0be9977b7144506cb50659b426b9c96234dcf910"
+    },
+    {
+      "name": "ritual-live-1280x720-bone_warden",
+      "id": 16873512720,
+      "digest": "sha256:b52c7db5fb7c29cca7720f311913114bb5b3b6be0deac9f1ea3c1171d9e0f290"
+    },
+    {
+      "name": "ritual-live-1280x720-funeral_procession",
+      "id": 16873392013,
+      "digest": "sha256:256b5e16ff0370e376aa2b66d9466d9ebe87c2ec992f6e0a242df0d9e8b1bf62"
+    },
+    {
+      "name": "ritual-live-960x540-bone_warden",
+      "id": 16873008608,
+      "digest": "sha256:32e250be6d9c25f3b2c13cd7e154ba1b6ce82914fa4d8157f26cadb6bf100407"
+    },
+    {
+      "name": "ritual-live-960x540-last_bell_jack",
+      "id": 16872194419,
+      "digest": "sha256:62e88292ef3009c7c47bdc9ff4e5f9f656ee4caed1f2e55c9b5888bf21d98970"
+    },
+    {
+      "name": "ritual-v3-1280x720-bone_warden",
+      "id": 16875645145,
+      "digest": "sha256:3905cc0850145c2f48b0df19d7419e83f59fd6d7020d4a082f10420840c2a4da"
+    },
+    {
+      "name": "ritual-v3-1280x720-bone_shepherd",
+      "id": 16874296731,
+      "digest": "sha256:23debdf9a97c4e66321c1e529ef800052283512adef90792be7b559c0e1e6fab"
+    },
+    {
+      "name": "ritual-v3-960x540-bone_warden",
+      "id": 16874257231,
+      "digest": "sha256:93056034ded1a54f6a8b47cb0e693c3a2226c2c906b817deb54d458a7a085056"
+    },
+    {
+      "name": "ritual-v3-960x540-funeral_procession",
+      "id": 16873747586,
+      "digest": "sha256:3e7d0d4d22b511289d0cfe2db57e1a92f9782e4831f700915dfd8f634ce3b088"
+    },
+    {
+      "name": "ritual-v3-1280x720-funeral_procession",
+      "id": 16873189061,
+      "digest": "sha256:04a02fd6f36363769a24d2ed633d7a8eb4c2e276037ca470120e4d56adc36e98"
+    },
+    {
+      "name": "ritual-v3-960x540-last_bell_jack",
+      "id": 16873103553,
+      "digest": "sha256:4eb04bff46e49409ac734a857bfafd0644c887f834994fc7507892223de6832a"
+    },
+    {
+      "name": "ritual-v3-960x540-bone_shepherd",
+      "id": 16872978411,
+      "digest": "sha256:c0d2b1f678dc36735b4435ab9b2341e3b8416972d90f26957405be0a50addec3"
+    },
+    {
+      "name": "ritual-v3-1280x720-last_bell_jack",
+      "id": 16871719953,
+      "digest": "sha256:4693afe1f50b6de86ce29ca765f69683a0dd49adc478849b5557a9065213435d"
+    },
+    {
+      "name": "ritual-viewer",
+      "id": 16874181567,
+      "digest": "sha256:61e504105312c3044173f3607439bd09490d2290e2423f3c9eac68ccd33fa200"
+    }
+  ],
+  "review": "97dc32420b5902df4d57483dc43b8b39a502412f"
+}

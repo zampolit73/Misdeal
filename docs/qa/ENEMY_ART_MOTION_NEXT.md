@@ -1,8 +1,12 @@
 # Enemy Art & Motion — next focused pass
 
+## 2026-12-15 · Ritual V3 comparison
+
+[Review](RITUAL_D420_30_REVIEW.md) · [Eight A/B pairs](sprite_review/ritual_d420_30_comparison.json) · [playable branch](https://github.com/zampolit73/Misdeal/tree/97dc32420b5902df4d57483dc43b8b39a502412f). Review the Archer’s release, Shepherd’s lantern, Priest’s censer, Bellkeeper’s swing and Pallbearer’s charge at zero-based cells 4, 3, 3, 3, 3. The Priest’s preparation was interrupted by a hit and the Pallbearer attacked after revival. Keep the five original sheets in main until selection. The crossing and laboratory follow.
+
 ## 2026-12-15 · Court and Puppets V3 adopted
 
-[Five roles](COURT_D420_30_REVIEW.md) · [Recorded poses](sprite_review/court_d420_30_comparison.json) · [playable branch](https://github.com/zampolit73/Misdeal/tree/48004ce5c9ce0e19d4f05c4dd6c8c7a83fa8bee8). Review the raised quill, front shield, balance pan, dangling threads and low puppet reach at zero-based cells 4, 3, 4, 5, 5. The knight and floating numbers partly cover the verdict. A hit can cut the marionette attack down to a single displayed pose. The five approved sheets and registry entries are now in main. Ritual follows.
+[Five roles](COURT_D420_30_REVIEW.md) · [Recorded poses](sprite_review/court_d420_30_comparison.json) · [playable branch](https://github.com/zampolit73/Misdeal/tree/48004ce5c9ce0e19d4f05c4dd6c8c7a83fa8bee8). Review the raised quill, front shield, balance pan, dangling threads and low puppet reach at zero-based cells 4, 3, 4, 5, 5. The knight and floating numbers partly cover the verdict. A hit can cut the marionette attack down to a single displayed pose. The five approved sheets and registry entries are now in main.
 
 ## 2026-12-15 · Black Lantern Road V3 adopted
 

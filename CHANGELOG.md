@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act I QA · 2026-12-15** — Compared 60 new walk and attack poses for [five Ritual enemies](docs/qa/RITUAL_D420_30_REVIEW.md) in four encounters. The viewer replays the actual pose changes, including the interrupted Priest attack. No changes to Ritual sprites in main pending selection.
+
 **Combat 2.1 · 2026-12-15** — In the [Cursed Armory](docs/qa/ARMORY_COMBAT_21.md) fighters now spread out as they approach, follow through on contact and react to the strength of hits. Floor markings follow the fight. Click, tap or press Space to skip the last fall. The first input reveals the victory panel and a separate action opens the reward.
 
 **Act I QA · 2026-12-15** — Compared [Court and Puppets](docs/qa/COURT_D420_30_REVIEW.md) across two encounters and two window sizes. Adopted 60 approved walk and attack poses from 48004ce5. The offline viewer includes the displayed pose sequences at contact. All 65 idle, hit and death poses are unchanged.
