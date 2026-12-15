@@ -38,7 +38,8 @@ jobs:
           export XDG_CONFIG_HOME="$XDG_DATA_HOME/config"
           export XDG_CACHE_HOME="$XDG_DATA_HOME/cache"
           rc=0
-          for mode in leave duo jack trio interrupted main fresh resume; do
+          for case_id in leave duo jack trio interrupted main main-2 main-3 fresh resume; do
+            mode="${case_id%%-*}"
             script=res://scripts/dev/bridge_campaign.gd
             params=("$out" "$mode")
             fps=24
@@ -51,7 +52,7 @@ jobs:
               fps=60
             fi
             if [[ "$mode" != resume ]]; then export XDG_DATA_HOME=$(mktemp -d /tmp/misdeal-control-XXXXXXXX); fi
-            log="$out/$mode.log"
+            log="$out/$case_id.log"
             timeout 170 xvfb-run -a -s '-screen 0 1280x720x24' "$godot" --verbose --fixed-fps "$fps" --path . --rendering-method gl_compatibility --audio-driver Dummy --script "$script" -- "${params[@]}" > "$log" 2>&1 || rc=1
             echo "$mode"
             grep -E '^(BRIDGE_|WORKER|AT |F5_QUIT_RESULT|ERROR|SCRIPT ERROR|WARNING: .*ObjectDB)' "$log" | tail -15 || true
