@@ -174,10 +174,71 @@ func _run() -> void:
 	await _priest_anticipation()
 	await _bell_anticipation()
 	await _thrall_anticipation()
+	await _guard_anticipation()
 	await _campaign_ranged_roles()
 	await _qa_routes()
 	print("COMBAT_READABILITY: ", checks - failures.size(), "/", checks)
 	quit(0 if failures.is_empty() else 1)
+
+func _guard_anticipation() -> void:
+	var dt := 1.0 / 60.0
+	_fixture(true, true)
+	var guard := _unit("crypt_guard", 1, Vector2(520, 330), true)
+	var knight := _unit("knight", 0, Vector2(300, 330))
+	var reach := guard.attack_range + knight.body_radius
+	var hp := knight.hp
+	var row: Array[Texture2D] = []
+	for i in 6:
+		row.append(guard.sprite_frames.get_frame_texture("attack", i))
+	guard.target = knight
+	guard.attack_cooldown = 0.06
+	guard._process(dt)
+	_check(guard.art_sprite.texture not in row, "Guard: no distant swing")
+	knight.position = guard.position - Vector2(reach + 6.0, 0)
+	guard._process(dt)
+	_check(guard.visual_moving and guard.art_sprite.texture == row[1], "Guard: lift while closing")
+	_check(guard.attack_cooldown == 0.06 and knight.hp == hp, "Guard: no cooldown advance on approach")
+	guard.apply_hit_stop(0.028)
+	guard._process(dt)
+	_check(guard.art_sprite.texture == row[1], "Guard: freeze existing lift")
+	knight.position.x -= 90.0
+	guard._process(dt)
+	_check(guard.art_sprite.texture not in row, "Guard: release after escape")
+	knight.position = guard.position - Vector2(reach - 2.0, 0)
+	guard.attack_cooldown = 0.033
+	guard.apply_hit_stop(0.01)
+	guard._process(dt)
+	_check(guard.art_sprite.texture not in row, "Guard: cannot begin while frozen")
+	guard._process(dt)
+	_check(guard.art_sprite.texture == row[2] and knight.hp == hp, "Guard: hold above shield")
+	var remaining := guard.attack_cooldown
+	guard._play_hit_feedback(knight.global_position, "knight")
+	guard.apply_hit_stop(0.045)
+	for frozen in 3:
+		guard._process(dt)
+		_check(guard.frame_state == "hit" and guard.hit_flash_time > 0 and guard.art_sprite.texture == row[2], "Guard: keep flash and high pose")
+		_check(guard.attack_cooldown == remaining and knight.hp == hp, "Guard: no premature damage")
+	guard._process(dt)
+	_check(guard.art_sprite.texture == row[3] and knight.hp < hp, "Guard: contact on damage")
+	var after := knight.hp
+	for i in 10:
+		guard._process(dt)
+	_check(guard.art_sprite.texture == row[0] and knight.hp == after, "Guard: settle without a repeat hit")
+	await _close_fixture()
+
+	_fixture(true, true)
+	guard = _unit("crypt_guard", 1, Vector2(520, 330), true)
+	knight = _unit("knight", 0, Vector2(440, 330))
+	guard.target = knight
+	guard.attack_cooldown = 0.16
+	guard._process(dt)
+	_check(guard.art_sprite.texture == row[1], "Guard: first pose in range")
+	knight.alive = false
+	guard.apply_hit_stop(0.01)
+	guard._process(dt)
+	_check(guard.art_sprite.texture not in row, "Guard: death cancels preparation even during hit-stop")
+	await _close_fixture()
+
 
 func _thrall_anticipation() -> void:
 	var dt := 1.0 / 60.0

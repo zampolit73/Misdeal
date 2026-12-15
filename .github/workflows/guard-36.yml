@@ -1,0 +1,104 @@
+name: Crypt Guard 3.6 · paired campaign replays
+on:
+  push:
+    branches: [qa/guard-36-capture]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 33
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [1280x720, 960x540]
+        card: [crypt_guard, ossuary_gate]
+        include:
+          - size: 1280x720
+            card: control
+    env:
+      CARD: ${{ matrix.card }}
+      SIZE: ${{ matrix.size }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Install checksum-verified Godot
+        run: bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+      - name: Import and prepare native video tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/natural-av"
+          mkdir -p "$dest"
+          git rev-parse HEAD > "$dest/revision.txt"
+          if ! command -v xvfb-run >/dev/null; then
+            apt_opts=(-o Acquire::Retries=2 -o Acquire::http::Timeout=18 -o Acquire::https::Timeout=18 -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+            sudo apt-get "${apt_opts[@]}" update -qq
+            sudo apt-get "${apt_opts[@]}" install -y -qq xvfb libgl1-mesa-dri
+          fi
+          if ! timeout 510s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"; then
+            mv "$dest/import.log" "$dest/import-first.log"
+            timeout 420s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 --headless --path . --editor --import --quit 2>&1 | tee "$dest/import.log"
+          fi
+          if grep -Eq 'SCRIPT ERROR|Parse Error|Parser Error|Failed to load script' "$dest/import.log"; then exit 1; fi
+      - name: Record, verify and encode Godot movie and mixer
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then
+            python3 -m pip install --disable-pip-version-check --retries 2 --timeout 20 --only-binary=:all: --no-deps --target "$RUNNER_TEMP/isolated" imageio-ffmpeg==0.6.0
+            ff=$(find "$RUNNER_TEMP/isolated/imageio_ffmpeg/binaries/" -name "ffmpeg-linux*" -type f | head -1)
+            test -x "$ff"
+            ln -s "$ff" "$RUNNER_TEMP/ffmpeg"
+            export PATH="$RUNNER_TEMP:$PATH"
+          fi
+          base="$RUNNER_TEMP/natural-av"
+          sides=(before after)
+          if [[ "$CARD" == control ]]; then sides=(after); fi
+          for side in "${sides[@]}"; do
+            dest="$base/$side"
+            mkdir -p "$dest/frames"
+            rev=HEAD
+            if [[ "$side" == before ]]; then rev=HEAD^; fi
+            git show "$rev:scripts/battle/unit.gd" > scripts/battle/unit.gd
+            sha256sum scripts/battle/unit.gd assets/pixel/units/enemy_visual_polish/crypt_guard.webp.b64 docs/qa/guard_rhythm_36/guard_probe.gd > "$dest/inputs.sha256"
+            export XDG_DATA_HOME="$(mktemp -d /tmp/misdeal-ritual-36.XXXXXX)"
+            if [[ "$CARD" == control ]]; then
+              args=(res://scripts/dev/natural_combat_av_capture.gd -- "$dest" crypt_guard enemy96_live fixed)
+            else
+              party=knight
+              plan=assault
+              if [[ "$CARD" == ossuary_gate ]]; then party=duo; plan=defense; fi
+              args=(res://docs/qa/guard_rhythm_36/guard_probe.gd -- campaign "$party" "$plan" "$dest")
+            fi
+            timeout 600s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' \
+              env LIBGL_ALWAYS_SOFTWARE=1 /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 \
+              --path . --windowed --resolution "$SIZE" --rendering-method gl_compatibility --audio-driver Dummy \
+              --write-movie "$dest/native.avi" --fixed-fps 60 --script "${args[@]}" > "$dest/capture.log" 2>&1 || { tail -20 "$dest/capture.log" | cut -c1-300; exit 1; }
+            if grep -E 'SCRIPT ERROR|Parse Error|Assertion failed|Shader compilation failed|RITUAL_FAIL|NATURAL_AV_FAIL' "$dest/capture.log" | cut -c1-300; then exit 1; fi
+            ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:v:0 -map 0:a:0 \
+              -c:v libx264 -threads 2 -preset veryfast -crf 16 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$dest/motion.mp4"
+            ffmpeg -nostdin -loglevel error -i "$dest/native.avi" -map 0:a:0 -c:a pcm_s16le "$dest/mixer.wav"
+            rm "$dest/native.avi"
+            if [[ "$CARD" == control ]]; then
+              python3 scripts/ci/verify_natural_combat_av.py "$dest" crypt_guard enemy96_live
+            else
+              grep '^RITUAL_REPORT ' "$dest/capture.log"
+              test "$(grep -c '^SCREEN ' "$dest/capture.log")" = 80
+            fi
+          done
+          cd "$base"
+          sha256sum revision.txt */*.* > evidence.sha256
+      - name: Upload native capture
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guard36-${{ matrix.size }}-${{ matrix.card }}
+          path: |
+            ${{ runner.temp }}/natural-av/
+            !${{ runner.temp }}/natural-av/*/native.avi
+            !${{ runner.temp }}/natural-av/*/frames/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
