@@ -295,7 +295,10 @@ void fragment(){
 	vec3 n=normalize(mat3(INV_VIEW_MATRIX)*NORMAL);
 	// At small projected widths, average whisker normals over the beard
 	// volume. Preserve more of the modeled relief on the inspection camera.
-	float far_field=smoothstep(0.003,0.008,fwidth(x));
+	// Pixel footprint in world units. A screen derivative across a thin
+	// triangle depends on its angle and can pulse during a head turn.
+	float footprint=2.0*abs(VERTEX.z)/(VIEWPORT_SIZE.y*abs(PROJECTION_MATRIX[1][1]));
+	float far_field=smoothstep(0.0031,0.0077,footprint);
 	vec3 jaw=normalize(vec3(x*2.65,-0.16,1.0));
 	n=normalize(mix(n,jaw,locks*(0.56+0.22*far_field)));
 	NORMAL=normalize(mat3(VIEW_MATRIX)*n);
@@ -314,7 +317,7 @@ void fragment(){
 	vec2 tile=mix(growth,lip_hair,upper);
 	float coarse=(1.0-smoothstep(1.955,2.035,y))*locks;
 	float replace_uv=coarse*max(smoothstep(1.53,1.686,y),smoothstep(0.15,0.231,abs(x)));
-	vec3 texel=texture(sculpt,mix(UV,tile,replace_uv),-0.16+0.48*locks*far_field).rgb;
+	vec3 texel=texture(sculpt,mix(UV,tile,replace_uv),-0.16+0.86*locks*far_field).rgb;
 	vec3 grey=vec3(dot(texel,vec3(0.23,0.64,0.13)));
 	vec3 skin=mix(texel,grey,0.24)*vec3(0.92,1.01,1.07);
 	skin*=mix(vec3(1.0),vec3(1.09,0.94,0.87),cheek);
@@ -324,7 +327,7 @@ void fragment(){
 	vec3 scatter=skin*(vec3(0.36,0.255,0.17)*warm+vec3(0.23,0.175,0.143)*bounce
 		+vec3(0.08,0.105,0.155)*(0.28+cool))*veil*ao;
 	scatter+=vec3(0.075,0.044,0.026)*nose*warm;
-	vec3 silver=mix(texel,grey,0.76)*vec3(1.01,0.99,1.01);
+	vec3 silver=mix(texel,grey,0.83)*vec3(1.02,1.035,1.10);
 	// A few long grizzled streaks follow the direction of growth. Fade
 	// to the mapped colour once the strands become subpixel.
 	float flow_x=x+0.012*sin(y*18.0+x*21.0)+0.007*sin(x*27.0-y*12.0);
@@ -332,7 +335,7 @@ void fragment(){
 	float root=mix(flow_x,flow_y,upper);
 	float fiber=sin(root*801.0)+0.64*sin(root*447.0+sin(x*22.0+y*17.0));
 	silver*=1.0+0.15*fiber*coarse*(1.0-smoothstep(0.0012,0.005,fwidth(root)));
-	float depth=(0.49+0.51*COLOR.r)*(0.58+0.42*center)*hood;
+	float depth=(0.51+0.49*COLOR.r)*(0.58+0.42*center)*hood;
 	depth*=1.0-0.92*smoothstep(0.25,0.323,abs(x));
 	depth*=1.0-0.28*upper;
 	vec3 hair=silver*depth*(0.44+0.37*warm+0.19*bounce);
@@ -381,7 +384,7 @@ void fragment(){
 	wisps.shader = Shader.new()
 	wisps.shader.code = """
 shader_type spatial;
-render_mode cull_disabled;
+render_mode cull_disabled, blend_mix, depth_draw_never, shadows_disabled;
 void fragment(){
 	// One material for all 656 tapered strips. Tone is constant per hair.
 	float x=UV2.x-0.5;
@@ -393,8 +396,15 @@ void fragment(){
 	float strand=(0.12+silver*0.43)*(0.63+0.37*root)*(1.0-0.49*brow);
 	float edge=smoothstep(0.06,0.27,x);
 	vec3 tint=mix(vec3(1.0,0.88,0.75),vec3(0.71,0.83,1.0),edge);
-	float distant=smoothstep(0.003,0.009,fwidth(x));
-	strand=mix(strand,0.29*(1.0-0.54*brow),0.49*distant);
+	// Integrate the projected width of the tapered tips over the opaque
+	// beard. Fade continuously to the mapped locks on the play camera.
+	// Do not depth-write a subpixel strand over a fully covered sample.
+	float footprint=2.0*abs(VERTEX.z)/(VIEWPORT_SIZE.y*abs(PROJECTION_MATRIX[1][1]));
+	float distant=smoothstep(0.0031,0.0077,footprint);
+	float taper=(0.23+0.77*min(1.0,UV.y*6.0))*(1.0-0.97*UV.y*UV.y);
+	float coverage=clamp(0.00285*taper/max(footprint,0.0001),0.0,1.0);
+	ALPHA=coverage*(0.86-0.36*distant);
+	strand=mix(strand,0.33*(1.0-0.54*brow),0.39*distant);
 	float rim=0.45+0.55*abs(dot(NORMAL,VIEW));
 	ALBEDO=tint*strand*(0.39+0.14*rim);
 	EMISSION=tint*strand*(0.44+0.12*side*root+0.09*rim);
