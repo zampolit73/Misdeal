@@ -58,7 +58,9 @@ func _ready() -> void:
 	movie_overlay.add_child(fade)
 	metal = _audio("creak.ogg",-15.0)
 	coins = _audio("coins.ogg",-12.0)
-	step = _audio("stone-step.ogg",-19.0)
+	step = AudioStreamPlayer.new()
+	step.volume_db = -19.0
+	add_child(step)
 	_replay()
 
 func _audio(file: String, volume: float) -> AudioStreamPlayer:
@@ -83,6 +85,7 @@ func _replay() -> void:
 	for p in [metal,coins,step]:
 		p.stop()
 		p.stream_paused = false
+	step.stream = get_node("/root/SoundDirector").act1_sample("wood-step" if FORGE.IDS[scene_index]=="rattling_bridge" else "stone-step")
 	if not stage.configure_scene(FORGE.IDS[scene_index],PARTIES[party_index],action,companion,true):
 		readout.text = "Не удалось загрузить пилот. Проверьте импорт ресурсов."
 		finished = true

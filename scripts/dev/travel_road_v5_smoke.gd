@@ -115,6 +115,22 @@ func _run() -> void:
 							_check(stage.insert_result.modulate.a>0.99,caption+" final actual outcome visible")
 					elif is_instance_valid(stage.state_layer) and action!="leave_lost":
 						_check(stage.state_layer.visible==(t>=ROAD.HANDOFF),caption+" outcome committed at handoff")
+				if id=="rattling_bridge" and action.begins_with("rush_"):
+					stage.seek(2.90)
+					for role in party:
+						_check(stage.current_frame[role].clip=="walk",caption+" approach continues until slip")
+					if action=="rush_success":
+						var prior := float(stage.party_feet[party[0]].x)
+						for sample in range(30,41):
+							stage.seek(sample*0.1)
+							_check(stage.party_feet[party[0]].x>prior and stage.current_frame[party[0]].clip=="walk",caption+" no success pause")
+							prior = stage.party_feet[party[0]].x
+					else:
+						stage.seek(3.38)
+						_check(stage.actors[party[0]].rotation < -0.1,caption+" leader reacts to slip")
+						stage.seek(4.32)
+						for role in party:
+							_check(stage.current_frame[role].clip=="walk",caption+" ranks recover")
 				if id=="rattling_bridge" and action=="careful":
 					stage.seek(2.7)
 					var before: Vector2 = stage.party_feet[party[0]]

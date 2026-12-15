@@ -356,7 +356,8 @@ func _play_travel_cues(previous: float) -> void:
 		var contact := int(float(lead.phase) / 3.0)
 		if lead.clip == "walk" and contact != _cinematic_step and (film != road_v5 or road_v5.shot != "detail"):
 			_cinematic_step = contact
-			SoundDirector.play_scene_cue(self, "stone-step", -19.0)
+			var bridge: bool = film==road_v5 and road_v5.scene_id=="rattling_bridge"
+			SoundDirector.play_scene_cue(self, "wood-step" if bridge else "stone-step", -19.0)
 		return
 	var id := String(context.get("resolved_card_id", ""))
 	if V3.enabled(id):
@@ -481,7 +482,8 @@ func update_frame() -> void:
 	_update_exit_ui(time)
 
 func _near_bridge_caption() -> bool:
-	return is_instance_valid(road_v5) and road_v5.scene_id=="rattling_bridge" and road_v5.action=="careful" and is_instance_valid(road_v5.jack)
+	if not is_instance_valid(road_v5) or road_v5.scene_id!="rattling_bridge": return false
+	return road_v5.action in ["careful","rush_success","rush_failure"] and (is_instance_valid(road_v5.jack) or road_v5.order.size()==3)
 
 func _update_exit_ui(time: float) -> void:
 	composition.self_modulate.a = smoothstep(0.0,0.36,time)
@@ -491,9 +493,11 @@ func _update_exit_ui(time: float) -> void:
 	var text_alpha := smoothstep(0.52,0.92,time) * (1.0-smoothstep(duration()-0.65,duration()-0.18,time))
 	if _near_bridge_caption():
 		# The rear two ranks enter lower in frame. Reveal the copy once
-		# Jack has cleared the text band, without moving the camera or dog.
-		var sole: Vector2 = road_v5.jack_shadow.get_global_transform().origin
-		text_alpha *= 1.0-smoothstep(648.0,659.0,sole.y)
+		# the final traveller has cleared the text band, without moving the camera or dog.
+		var rear_y: float = road_v5.shadows[road_v5.order.back()].global_position.y
+		if is_instance_valid(road_v5.jack):
+			rear_y = maxf(rear_y,road_v5.jack_shadow.global_position.y)
+		text_alpha *= 1.0-smoothstep(648.0,659.0,rear_y)
 	caption.modulate.a = text_alpha
 	wizard.modulate.a = text_alpha * 0.85
 	title.modulate.a = 1.0 - smoothstep(2.1,3.2,time) * 0.12

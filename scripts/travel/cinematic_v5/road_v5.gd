@@ -391,11 +391,35 @@ func _polyline(points: Array, u: float) -> Vector2:
 		distance-=length
 	return points[-1]
 
+func _brake_time(rank: int) -> float:
+	return HANDOFF-0.16+0.12*rank
+
+func _resume_time(rank: int) -> float:
+	return DEPARTURE+0.10*rank
+
 func _road_foot(time: float, role: String) -> Vector2:
 	var points: Array = routes[role]
 	if joining=="ranger":
 		if role==joining: return _polyline(points,smoothstep(RANGER_WALK,DURATION,time))
 		if time>=ARRIVAL: return _polyline(points.slice(3),smoothstep(4.46,DURATION,time))
+	if scene_id=="rattling_bridge" and action=="rush_success":
+		# Carry the party across the loose span at speed. Keep travelling
+		# at both ends so a successful crossing never cuts to a side idle.
+		var u := clampf(time/DURATION,0.0,1.0)
+		return _polyline(points,lerpf(u,smoothstep(0.16,0.82,u),0.48))
+	if scene_id=="rattling_bridge" and action=="rush_failure":
+		# Brake only at the slip. The rear ranks stop and resume in sequence.
+		var rank := order.find(role)
+		var brake := _brake_time(rank)
+		var resume_at := _resume_time(rank)
+		if time<brake:
+			var run := time/brake
+			return _polyline(points.slice(0,4),run*(0.58+0.42*run))
+		if time<resume_at:
+			var slip := sin(PI*smoothstep(HANDOFF-0.16,HANDOFF+0.48,time)) if rank==0 else 0.0
+			return points[3]+Vector2(-13,10)*slip
+		var recovery := smoothstep(resume_at,DURATION,time)
+		return _polyline(points.slice(3),recovery)
 	if scene_id=="rattling_bridge" and action=="careful":
 		# Cautious crossing has no transaction/stop. Advance continuously
 		# on the same safe deck with no reward or damage prop change.
@@ -420,15 +444,9 @@ func _road_foot(time: float, role: String) -> Vector2:
 		else:
 			if time<DEPARTURE: return start.lerp(points[3],smoothstep(HANDOFF,DEPARTURE,time))
 		return _polyline(points.slice(3),smoothstep(DEPARTURE,DURATION,time))
-	var arrival: float = ARRIVAL
-	if scene_id=="rattling_bridge" and action.begins_with("rush_"): arrival=2.25
-	if time<arrival:
-		return _polyline(points.slice(0,4),smoothstep(0.0,arrival,time))
+	if time<ARRIVAL:
+		return _polyline(points.slice(0,4),smoothstep(0.0,ARRIVAL,time))
 	if time<DEPARTURE:
-		if scene_id=="rattling_bridge" and action=="rush_failure" and role==order[0]:
-			# A slip on the intact deck, never a fall over the rail.
-			var slip := sin(PI*smoothstep(HANDOFF-0.16,HANDOFF+0.48,time))
-			return points[3]+Vector2(-13,10)*slip
 		return points[3]
 	if scene_id=="lost_purse":
 		# The detail shot hides the small time ellipsis as the party moves
@@ -586,8 +604,11 @@ func _place_hero(role: String,t: float) -> void:
 	# Keep the turn committed through the first and last walking samples.
 	var leaving_bridge := joining=="ranger" and t>=(RANGER_WALK if role==joining else 4.46)
 	var moving := velocity.length()>0.7 or leaving_bridge
+	if scene_id=="rattling_bridge" and action=="rush_failure":
+		var rank := order.find(role)
+		moving = t<_brake_time(rank) or t>=_resume_time(rank)
 	var local_pose := well_recovery_preview and role==joining and t<WELL_MAGE_WALK
-	var slipping := scene_id=="rattling_bridge" and action=="rush_failure" and role==order[0] and t>=ARRIVAL and t<DEPARTURE
+	var slipping := scene_id=="rattling_bridge" and action=="rush_failure" and role==order[0] and not moving
 	# A planted foot reverses velocity at the slip apex. Never switch facing there.
 	var is_rear := not slipping and scene_id!="lost_purse" and moving and not (role==joining and scene_id=="whispering_well" and t<(WELL_MAGE_WALK if well_recovery_preview else MAGE_LAND))
 	# The recruited mage faces the actual route when clearing the rim;
