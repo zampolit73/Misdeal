@@ -1,6 +1,6 @@
 # Misdeal — changelog
 
-**Act I QA · 2026-12-15** — Compared 48 new walk and attack poses for [four Crossing and Laboratory enemies](docs/qa/CROSSING_LAB_D420_30_REVIEW.md) with a solo Knight and full party. The viewer replays observed poses and offers the recorded contact scale. The four candidate atlases remain on the review branch.
+**Act I QA · 2026-12-15** — Compared 48 new walk and attack poses for [four Crossing and Laboratory enemies](docs/qa/CROSSING_LAB_D420_30_REVIEW.md) with a solo Knight and full party. The viewer replays observed poses and offers the recorded contact scale. Adopted all four approved sheets from aeb73bff. The other 52 poses and combat timing are unchanged.
 
 **Combat 2.2 · 2026-12-15** — Added [Bone Ritual in F6](docs/qa/BONE_RITUAL_COMBAT_22.md). Raiders spread out before striking, Mage crystals distinguish the two damage amounts, and the Bellkeeper's pulse follows the ally who actually healed. Search `combat22` to compare with the standard encounter. Campaign content and balance are unchanged.
 

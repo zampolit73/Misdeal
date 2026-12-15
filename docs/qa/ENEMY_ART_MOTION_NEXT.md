@@ -1,8 +1,8 @@
 # Enemy Art & Motion — next focused pass
 
-## 2026-12-15 · Crossing and Laboratory V3 comparison
+## 2026-12-15 · Crossing and Laboratory V3 adopted
 
-[Review](CROSSING_LAB_D420_30_REVIEW.md) · [Eight A/B pairs](sprite_review/crossing_lab_d420_30_comparison.json) · [playable branch](https://github.com/zampolit73/Misdeal/tree/aeb73bff83e0d8f7f719f7fcdbcc6112717525d6). Review the two-handed pole movement, separated hands, flask release and Homunculus reach at zero-based cells 3, 3, 4, 3. The viewer replays solo contacts at 498, 390, 529 and 430. The full-party runs include the surge pushing one unit and ten laboratory pulses. Retain the four originals in main pending selection. The Bone Warden is next.
+[Review](CROSSING_LAB_D420_30_REVIEW.md) · [Eight A/B pairs](sprite_review/crossing_lab_d420_30_comparison.json) · [playable branch](https://github.com/zampolit73/Misdeal/tree/aeb73bff83e0d8f7f719f7fcdbcc6112717525d6). Review the two-handed pole movement, separated hands, flask release and Homunculus reach at zero-based cells 3, 3, 4, 3. The viewer replays solo contacts at 498, 390, 529 and 430. The full-party runs include the surge pushing one unit and ten laboratory pulses. All four approved V3 sheets are now in main. The Bone Warden is next.
 
 ## 2026-12-15 · Ritual V3 adopted
 

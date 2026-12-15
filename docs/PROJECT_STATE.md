@@ -1,6 +1,6 @@
 # Misdeal — project state
 
-**Act I Crossing and Laboratory · 2026-12-15** — [Four V3 alternatives](https://github.com/zampolit73/Misdeal/tree/aeb73bff83e0d8f7f719f7fcdbcc6112717525d6) are ready for owner review. Main retains D420 for these roles. [Eight paired battles](qa/CROSSING_LAB_D420_30_REVIEW.md) at 1280×720 and 960×540 matched on events, results, hazards and fixed-clock audio. Across 336 still pairs all differences were confined to changed pose regions. The 19 previously approved roles remain in main.
+**Act I Crossing and Laboratory · 2026-12-15** — [Four V3 alternatives](https://github.com/zampolit73/Misdeal/tree/aeb73bff83e0d8f7f719f7fcdbcc6112717525d6) have been approved and adopted from aeb73bff. All four SHA-256 values match. [Eight paired battles](qa/CROSSING_LAB_D420_30_REVIEW.md) at 1280×720 and 960×540 matched on events, results, hazards and fixed-clock audio. Across 336 still pairs all differences were confined to changed pose regions. Twenty-three Act I roles now use approved V3 movement.
 
 **Combat 2.2 · 2026-12-15** — [Bone Ritual](qa/BONE_RITUAL_COMBAT_22.md) has a separate F6 preview under `combat22`. Three raiders approach on distinct paths. Mage hits and Bellkeeper healing mark the actual recipients. Eight fixed-seed pairs matched on 7,889 ticks and 1,680 events. Estimated silhouette overlap fell from 8.56% to 1.85%. The registered card and F5 are unchanged.
 

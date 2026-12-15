@@ -1,3 +1,7 @@
+## Act I · Crossing and Laboratory · 2026-12-15
+
+[Four approved V3 sheets](qa/CROSSING_LAB_D420_30_REVIEW.md) adopted from aeb73bff. Masters d5d44afd, D420 originals b83941a1. [SHA-256 per role](qa/sprite_review/crossing_lab_d420_30_comparison.json). Only walk and attack rows changed.
+
 ## Act I · Ritual · 2026-12-15
 
 [Five approved V3 sheets](qa/RITUAL_D420_30_REVIEW.md) adopted from 97dc3242. Masters 54355c88, D420 originals 97e6f59d. [SHA-256 per role](qa/sprite_review/ritual_d420_30_comparison.json). Only walk and attack rows changed.
