@@ -3840,6 +3840,22 @@
       "files": {
         "assets/pixel/units/enemy_visual_polish/unstable_homunculus.webp.b64": "3a8a41408fef5c52ba6768afab5c51befd3c1ab18394c7e6d980ed0dbe25b465"
       }
+    },
+    {
+      "id": "act1-bone-warden-d420-v3",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "44a94116c3b4e471b7440f5923ec1ea6bca48b20",
+      "obtained_on": "2026-12-15",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "One original Bone Warden walk and attack sheet based on the project D420 atlas. Internal review only. Existing rights and commercial review still apply.",
+      "evidence": "docs/qa/WARDEN_D420_30_REVIEW.md",
+      "files": {
+        "assets/pixel/units/enemy_visual_polish/bone_warden.webp.b64": "ee969fc7714d8bf55c245ff462766f5f3ce1e896db0063113332e05c497364b1"
+      }
     }
   ],
   "release": {
