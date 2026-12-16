@@ -60,6 +60,30 @@ func _run() -> void:
 					_check(steps.size()==6,caption+" complete stride")
 					stage.seek(0.0)
 					_check(stage.waiting_layer.texture==stage.ranger_poses[0] and stage.waiting_layer.visible,caption+" seated replay")
+				if id=="whispering_well":
+					var paid: bool = action.begins_with("pay_") or action=="rescue_gold"
+					_check(is_instance_valid(stage.well_coin)==paid,caption+" paid shots only")
+					if paid:
+						stage.seek(ROAD.WELL_THROW-0.01)
+						_check(not stage.well_coin.visible,caption+" no early coin")
+						stage.seek(ROAD.WELL_THROW)
+						var start_coin := stage.well_coin.position
+						_check(stage.well_coin.visible and not stage.state_layer.visible,caption+" throw precedes reward")
+						stage.seek(ROAD.HANDOFF-0.30)
+						var arc := stage.well_coin.transform
+						_check(arc.origin.y<260.0 and arc.origin.x<start_coin.x,caption+" clears rim")
+						stage.seek(ROAD.HANDOFF)
+						_check(not stage.well_coin.visible and stage.state_layer.visible,caption+" one handoff")
+						_check(stage.well_coin.position.distance_to(stage.ripple.transform*Vector2(489,344))<0.01,caption+" ripple at impact")
+						stage.seek(ROAD.HANDOFF+0.34)
+						if not new_climb:
+							_check((stage.state_layer.transform*Vector2(555,380)).y<340.0,caption+" reward above water")
+							for role in party:
+								_check(stage.party_feet[role].x>760,caption+" keep rim clear")
+						stage.seek(ROAD.HANDOFF+0.72)
+						_check(stage.state_layer.transform.is_equal_approx(Transform2D.IDENTITY) and stage.state_layer.modulate.is_equal_approx(Color.WHITE),caption+" exact painted resting pose")
+						stage.seek(ROAD.HANDOFF-0.30)
+						_check(stage.well_coin.visible and stage.well_coin.transform==arc and not stage.state_layer.visible,caption+" deterministic reverse seek")
 				if new_loss:
 					var start: Vector2 = stage.waiting_layer.position
 					_check(stage.waiting_layer.texture==stage.well_mage_poses[0] and not stage.actors.has("mage"),caption+" same approved Mage without new party actor")

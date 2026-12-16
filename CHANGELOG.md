@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.17 · 2026-12-16** At the Whispering Well the party steps aside, a tossed coin turns in the air, and the reward rises out of the water. Gold rescue lands the coin beside the Mage. [Well comparison](docs/qa/travel_road_v5/well_offering.md)
+
 **Death Wager timing · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_TIMING.md), two Bone Thralls now make room at the shield when they attack the Ranger and Knight in quick succession.
 
 **Death Wager contact · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_CONTACT.md), a Bone Thrall can step past its recovering ally to reach the Knight when the Ranger falls. Damage timing is unchanged.

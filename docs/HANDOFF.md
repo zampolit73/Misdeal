@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.17 · 2026-12-16** Whispering Well offering complete. Replay seed 17127 with 50 gold using the linked fixtures. Protect the clear right-hand lane and 3.22 s ripple cue. Refund is preview-tested only. Next visual review can check the non-payment gift, whose vial still fades onto the stone. [Well comparison](qa/travel_road_v5/well_offering.md)
+
 **Death Wager timing · 2026-12-16** [Seed 43](qa/DEATH_WAGER_TIMING.md) resolved at 60 and 120 Hz. Next inspect the single surviving Thrall in pack / Staged at 30 Hz, seeds 2026 and 1471, ticks 318–331. Keep the paired approaches and the three prior control hits intact.
 
 **Death Wager contact · 2026-12-16** [Death Wager](qa/DEATH_WAGER_CONTACT.md) seed 997 resolved. Next review pack / Staged, seed 43, 60 Hz ticks 612–640, also 120 Hz tick 1251. The 60 Hz upper Thrall kills the Ranger itself. Starting both Thralls early hid 94% of one actor, so keep the accepted 997, 713 and 113 clips as controls.
