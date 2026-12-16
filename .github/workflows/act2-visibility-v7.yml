@@ -1,0 +1,43 @@
+name: Act II quay and chalk visibility review
+on:
+  push:
+    branches: [qa/act2-style-grain-v7]
+    paths:
+      - '.github/workflows/act2-visibility-v7.yml'
+      - 'scripts/dev/act2_visibility_v7.gd'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare quay framing and damage fade on the live battle scene
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/visibility-v7"
+          mkdir -p "$d"
+          git rev-parse HEAD > "$d/revision.txt"
+          git show 11b5059a2b1daafbd185baa7620535e77be016ee:docs/qa/arena_scale_pass/v6/white_dust.webp > "$RUNNER_TEMP/white_dust.webp"
+          echo "6b7483cdcf9fb4531df2391a2c69be8609be44642398f59a28ee56cea4ee0696  $RUNNER_TEMP/white_dust.webp" | sha256sum -c -
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          g=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          export XDG_DATA_HOME=$(mktemp -d)
+          timeout 300s "$g" --headless --path . --import > "$d/import.log" 2>&1
+          timeout 240s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$g" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/act2_visibility_v7.gd -- "$d" "$RUNNER_TEMP/white_dust.webp" 2>&1 | tee "$d/capture.log"
+          grep -q 'VISIBILITY_V7_OK' "$d/capture.log"
+          ! grep -Eq 'SCRIPT ERROR|Assertion failed|Shader Error|Shader compilation failed' "$d/capture.log" || exit 1
+          (cd "$d" && sha256sum *.png > frames.sha256)
+          test "$(find "$d" -name '*.png' | wc -l)" -eq 8
+          python3 scripts/dev/check_licenses.py --inventory 2>&1 | tee "$d/inventory.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: act2-visibility-v7
+          path: ${{ runner.temp }}/visibility-v7/
+          retention-days: 7
