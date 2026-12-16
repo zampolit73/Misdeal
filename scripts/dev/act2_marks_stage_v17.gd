@@ -51,7 +51,7 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 				# Split the two heroes around the shield when it presses a caster.
 				# Keep both contacts inside one step, including a change of target.
 				var weight := 1.0-smoothstep(80,190,guard.position.distance_to(exposed.position))
-				var shoulder := display_point(exposed)+Vector2(52,-62)
+				var shoulder := display_point(exposed)+Vector2(48,-65)
 				guard_goal = (shoulder-guard.position)*weight
 			_guide(guard,guard_goal,154.0*dt)
 		var goal := Vector2.ZERO
@@ -72,7 +72,7 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 			var dx := target.position.x-hero.position.x
 			goal.x = -signf(dx)*clampf(70.0-absf(dx),0.0,40.0)*closed
 			if flank:
-				var shoulder := display_point(guard)+Vector2(-52,-62)-hero.position
+				var shoulder := display_point(guard)+Vector2(-48,-65)-hero.position
 				goal = goal.lerp(shoulder,1.0-smoothstep(80.0,155.0,gap))
 		_guide(hero,goal,192.0*dt)
 
