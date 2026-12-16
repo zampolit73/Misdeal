@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II · V14 QA only · 2026-12-16** Added [isolated before and after captures](docs/qa/arena_scale_pass/v14/README.md) for ground markers and damage text in three previous art studies.
+
 **Travel 2.18 · 2026-12-16** When accepting the Whispering Well gift, the traveler lifts a flask, drinks, then leaves the wet flask on the stone. The original payment and upgrade rules are unchanged. [Well gift](docs/qa/travel_road_v5/well_gift.md)
 
 **Death Wager flanking · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_FLANK.md), two Bone Thralls now make room for each other when flanking the Knight on his way to an archer.

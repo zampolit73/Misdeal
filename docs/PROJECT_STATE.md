@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Southern Road · V14 QA only · 2026-12-16** [Three readability comparisons](qa/arena_scale_pass/v14/README.md) cover the snare on V13, damage digits on White Dust V6 and the scout countdown on Signal Horn V10. The campaign and its plates remain unchanged.
+
 **Travel 2.18 · 2026-12-16** The Whispering Well gift uses a first-person sip and a final drip on the original stone. The coin, rescue and loss branches are separate. Godot 4.7.2 passed both road suites and six native campaign runs. [Well gift](qa/travel_road_v5/well_gift.md)
 
 **Death Wager flanking · 2026-12-16** [Knight pursuit](qa/DEATH_WAGER_FLANK.md) verified across 299 pairs. 137 additional damage frames show silhouette contact and half-hidden ticks fell by 7. Simulation and outcomes agree.
