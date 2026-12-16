@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Death Wager thralls · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_THRALLS.md) the two Bone Thralls have more room to cross beside the guard and remain visible while closing on the same hero.
+
 **Death Wager guard · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_GUARD.md) the guard gives Jack and the Knight room to stay visible when their attacks meet.
 
 **Act II arenas · 2026-12-16** [Closing Market and False Receipt](docs/qa/arena_scale_pass/red_sails_v5.md) use new light and materials, smaller stalls and lower mooring posts. Travel and combat rules are unchanged.

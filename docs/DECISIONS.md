@@ -1,5 +1,7 @@
 # Misdeal — active decision register
 
+**Death Wager thralls · 2026-12-16** Keep the larger closing distances and wider approaches of the two Bone Thralls specific to [Death Wager](qa/DEATH_WAGER_THRALLS.md). Apply them in the shared presentation stage before contact limits. Retain every-tick measurements alongside the earlier sampling grid so brief crossings are visible in reviews.
+
 **Death Wager guard · 2026-12-16** For [Death Wager](qa/DEATH_WAGER_GUARD.md) adjust the displayed guard position before the existing reach and movement limits. Keep Jack on his projected floor point, including when he crosses the guard. Leave contour thresholds and all other encounters unchanged.
 
 **Act II arenas · 2026-12-16** Owner selected [V5](qa/arena_scale_pass/red_sails_v5.md). Use directional light, selective highlights and worn materials from Act I. Keep human settlements, daylight and local color in Act II. The red-sail quay is the daylight reference.

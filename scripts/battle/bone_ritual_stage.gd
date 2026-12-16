@@ -8,8 +8,8 @@ const FOOTPRINT := Vector2(72, 99)
 const ROUTES := [Vector2(-8,-36),Vector2(-5,38),Vector2(21,-3)]
 # Keep the outer two thralls clear of the inner pair on their final approach.
 const SWARM_ROUTES := [Vector2(-16,-24),Vector2(14,-69),Vector2(14,69),Vector2(-16,24)]
-# Two thralls take opposite shoulders of the guard on Death Wager.
-const WAGER_ROUTES := [Vector2(-10,-54),Vector2(-10,54)]
+# The rear thrall approaches a little deeper, clear of the guard's shield.
+const WAGER_ROUTES := [Vector2(-4,-60),Vector2(-4,60)]
 const ROAD_ROUTES := {
 	"lantern_bearer": Vector2(-18, -56),
 	"road_sentinel": Vector2(-10, 58),
@@ -218,8 +218,9 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 	# into place. Keep a small clearance in the actual draw positions.
 	var front: Array[BattleUnit] = []
 	var melee: Array[BattleUnit] = []
+	var wager: bool = battle.encounter.encounter_id == "death_wager"
 	for actor in living:
-		if actor.team == 0 and actor.visual_role in ["jack", "knight"] and battle.encounter.encounter_id == "death_wager":
+		if wager and actor.team == 0 and actor.visual_role in ["jack", "knight"]:
 			melee.append(actor)
 		if routes.has(actor) or actor.visual_role == "crypt_guard":
 			goals[actor] = display_point(actor)
@@ -228,7 +229,10 @@ func _advance(living: Array[BattleUnit], dt: float) -> void:
 		for j in range(i+1,front.size()):
 			var both := routes.has(front[i]) and routes.has(front[j])
 			var shape := Vector2(50, 68) if both else Vector2(46, 69)
-			if impact_enabled:
+			if impact_enabled and wager:
+				# Allow for two crossing lunges and the taller shield silhouette.
+				shape = Vector2(78, 100) if both else Vector2(80, 112)
+			elif impact_enabled:
 				shape = Vector2(60, 76) if both else Vector2(62, 94)
 			_space_pair(front[i], front[j], goals, shape)
 	for actor in front:

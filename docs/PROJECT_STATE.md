@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Death Wager thralls · 2026-12-16** [Death Wager](qa/DEATH_WAGER_THRALLS.md) now gives both Bone Thralls more room around the guard. At 60 Hz every-tick sampling found one severe overlap in 47,950 live ticks, down from 35. All 66 paired checks matched on combat traces.
+
 **Death Wager guard · 2026-12-16** [Death Wager](qa/DEATH_WAGER_GUARD.md) now gives Jack and the Knight room beside the guard. Across 54 paired 60 Hz battles severe overlap fell from 32 to 8 samples, all remaining cases involving Bone Thralls. Combat traces matched.
 
 **Act II arenas · 2026-12-16** [Closing Market and False Receipt](qa/arena_scale_pass/red_sails_v5.md) now use the approved V5 battle backgrounds. Godot headless passed 74/74 Red Sails and 77/77 arena checks.
