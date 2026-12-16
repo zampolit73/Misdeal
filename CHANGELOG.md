@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Table 3D V0.45 (2026-12-16)** Refined the carved arch, turned metal bosses and hand-bound volumes at the 3D table. Rounded the candle lip and wax drops. Added worn gold tooling and a stitched curtain edge. Lifted the squad caption so it clears the archive as the camera moves.
+
 **Table 3D V0.44 · 60bcd05 (2026-12-16)** Refined the west bookcase in the optional 3D campaign. Opened up the crown, narrowed the hanging cloth, tooled the archive cover and separated the stacked books. The candle has a melted rim and throws a broken reflection across the stone floor.
 
 **Table 3D V0.43 (2026-12-16)** Rebuilt the west bookcase at the 3D table. Carved tracery, profiled shelves, panelled doors and stacked volumes now frame the two interactive books. Added a relief shield, three bosses, a star clasp, a stamped wax seal and candle drips. Replaced the hourglass and letters with bound volumes. Aligned focus and click targets with the new bindings.
