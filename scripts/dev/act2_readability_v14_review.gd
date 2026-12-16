@@ -1,0 +1,128 @@
+extends SceneTree
+## Capture the same pose and background with only the UI study switched on and off.
+const ROOT := "res://docs/qa/arena_scale_pass/v14/"
+const VERSIONS := ["before", "after"]
+var streams := {}
+var output: String
+var native := false
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func check_edge(line: Line2D) -> void:
+	var edge := line.get_node("ContrastEdge") as Line2D
+	assert(edge.points == line.points and edge.visible and edge.show_behind_parent)
+	assert(edge.global_transform == line.global_transform and edge.width > line.width)
+
+func capture(b: Control, key: String, n: int, still: bool) -> void:
+	var clock: float = b.combat_elapsed
+	var poses := []
+	var labels := []
+	for u in b.units:
+		if is_instance_valid(u):
+			poses.append([u, u.global_transform, u.art_sprite.texture, u.hp, u.alive])
+	for label in get_nodes_in_group("combat_float_readouts"):
+		if label.get_parent().get_parent() == b.units_layer:
+			labels.append([label, label.text, label.global_position, label.size, label.get_parent().modulate.a])
+	paused = true
+	for version in VERSIONS:
+		var enabled: bool = version == "after"
+		b.set_study_visible(enabled)
+		if native:
+			await process_frame
+			await RenderingServer.frame_post_draw
+			var frame := root.get_texture().get_image()
+			frame.convert(Image.FORMAT_RGB8)
+			assert(frame.get_size() == Vector2i(1280,720))
+			if still:
+				var saved := frame.save_png(output.path_join("%s_%03d_%s.png" % [key,n,version]))
+				assert(saved == OK)
+			streams[version].store_buffer(frame.get_data())
+		assert(b.combat_elapsed == clock)
+		for pose in poses:
+			var u: BattleUnit = pose[0]
+			assert(pose == [u, u.global_transform, u.art_sprite.texture, u.hp, u.alive])
+		for entry in labels:
+			var l: Label = entry[0]
+			assert(entry == [l, l.text, l.global_position, l.size, l.get_parent().modulate.a])
+			if enabled and key == "white_dust" and l.text.begins_with("-"):
+				print("DIGIT ", n, " ", l.text, " ", l.global_position, " ", l.size, " ", entry[4], " -> ", entry[4]*l.self_modulate.a)
+			elif not enabled:
+				assert(l.self_modulate.a == 1.0)
+	if is_instance_valid(b.trap_marker) and b.trap_marker.visible:
+		check_edge(b.trap_marker.get_child(0))
+	if is_instance_valid(b._snare_ring) and b._snare_ring.visible:
+		check_edge(b._snare_ring)
+	if is_instance_valid(b._scout_ring) and b._scout_ring.visible:
+		check_edge(b._scout_ring)
+		if still: print("SCOUT ", n, " ", b._scout_ring.global_position, " ", b._scout_ring.points.size())
+	if still: print("PAIR ", key, " ", n, " ", clock, "s")
+	paused = false
+
+func run() -> void:
+	await process_frame
+	native = DisplayServer.get_name() != "headless"
+	if native: output = OS.get_cmdline_user_args()[0]
+	root.size = Vector2i(1280, 720)
+	var state := root.get_node("RunState")
+	var catalog := preload("res://scripts/core/act2_southern_road_run.gd")
+	for key: String in ["snare_on_trail","white_dust","signal_horn"]:
+		var id := "act2_" + key
+		state.reset_run()
+		seed(283)
+		state.choose_protagonist("knight")
+		state.recruit_companion("ranger","Scale QA")
+		state.recruit_companion("mage","Scale QA")
+		state.active_card_id = id
+		state.select_encounter("")
+		state.combat_formation_by_card[id] = 0
+		var b := load("res://scenes/battle/battle.tscn").instantiate() as Control
+		b.set_script(load("res://scripts/dev/act2_readability_v14.gd"))
+		for card in catalog.CATALOG.data:
+			if card.id == id: b.road_card = card
+		b.road_facts = {}
+		b.isolated_encounter_review = true
+		root.add_child(b)
+		for f in 12: await process_frame
+		assert(b.encounter.encounter_id == id and b.battle_backdrop.texture.resource_path.ends_with(key+".webp"))
+		var img := Image.new()
+		var err := img.load_webp_from_buffer(FileAccess.get_file_as_bytes(ROOT + key + ".webp"))
+		assert(err == OK and img.get_size() == Vector2i(1280,720))
+		b.battle_backdrop.texture = ImageTexture.create_from_image(img)
+		if native:
+			for version in VERSIONS:
+				var path := OS.get_cmdline_user_args()[1].path_join(key + "_" + version + ".rgb")
+				streams[version] = FileAccess.open(path, FileAccess.WRITE)
+				assert(streams[version] != null)
+		b.combat_plan_controller.start_planned_battle()
+		var n := 0
+		for tick in 2400:
+			await process_frame
+			if b.battle_finished: break
+			if b.wave_intermission: b.combat_plan_controller.start_planned_battle()
+			if not b.combat_live: continue
+			if n < 240 and n % 2 == 0:
+				var still := n in [104,138,158,228] if key == "white_dust" else n in [40,78,138,210]
+				await capture(b,key,n,still)
+				if key == "snare_on_trail" and n == 78:
+					assert(b.trap_armed and b.trap_marker.visible and not b.trap_consumed)
+					print("ARMED ", b.trap_marker.global_position)
+			n += 1
+		assert(b.battle_finished and n >= 240)
+		if key == "signal_horn":
+			assert(b.objective_recovered and b.encounter.second_wave_unit_paths.size() == 1)
+			assert(not is_instance_valid(b._scout_ring) or not b._scout_ring.is_visible_in_tree())
+		if key == "snare_on_trail":
+			assert(b.trap_hits == 1 and not b.trap_marker.visible)
+		for v in streams:
+			assert(streams[v].get_position() == 120 * 1280 * 720 * 3)
+			streams[v].close()
+		streams.clear()
+		print("FINISHED ", key, " ", n)
+		b.queue_free()
+		await process_frame
+		await process_frame
+	await root.get_node("SoundDirector").release_for_exit()
+	OS.delay_msec(180)
+	print("ACT2_READABILITY_V14_OK")
+	quit()

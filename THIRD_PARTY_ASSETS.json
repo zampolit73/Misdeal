@@ -3907,6 +3907,24 @@
         "assets/pixel/battle/arenas/act2_southern_road/sack_under_canvas_v7.webp": "2963cad5825f930c861d9ec89d5693147ffd469a6441ed0a6c74c1b9e6d15ed2",
         "assets/pixel/battle/arenas/act2_southern_road/sealed_granary_v7.webp": "c9b13df813f1e3a285e024be254d3094ca1ae2a3e72460f293917867116d4f0a"
       }
+    },
+    {
+      "id": "act2-readability-v14-qa",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "8d51e6cc927af6a5e94ce7361a7e82e4c50cb2cb",
+      "obtained_on": "2026-12-16",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Byte-identical QA copies from the V6, V10 and V13 art branches for isolated legibility comparisons. No new external inputs.",
+      "evidence": "docs/qa/arena_scale_pass/v14/README.md",
+      "files": {
+        "docs/qa/arena_scale_pass/v14/signal_horn.webp": "44404f2667ba639c917df91f5c5d68b4541cd109ed89bd4d8bcc510f1f1c41f8",
+        "docs/qa/arena_scale_pass/v14/snare_on_trail.webp": "4d5ba31ed0002a5d07c1c772610e7aaac800fb757fe57c6e9e370e3f3b0462b0",
+        "docs/qa/arena_scale_pass/v14/white_dust.webp": "6b7483cdcf9fb4531df2391a2c69be8609be44642398f59a28ee56cea4ee0696"
+      }
     }
   ],
   "release": {
