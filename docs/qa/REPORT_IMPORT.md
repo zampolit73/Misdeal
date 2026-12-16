@@ -14,3 +14,5 @@ For each trial copy the 24 CSV files directly under docs/qa into the same direct
 The different failure points are consistent with a nondeterministic crash. This reproduces a trigger without any game scripts or add-ons. It does not establish the cause of every historical Godot failure.
 
 All 24 reports retain their paths and content. Four other tracked reports already sit under .gdignore. The CI test checks tracked reports recursively before import. For new reports use a sibling .csv.import with Keep File or an isolated report directory with .gdignore. Do not hide the whole docs tree since some QA resources are loaded by Godot.
+
+[Full main smoke after the import change](https://github.com/zampolit73/Misdeal/actions/runs/49849862094) passed on cdb7184. The [separate clean QA import](https://github.com/zampolit73/Misdeal/actions/runs/49850983086) also checked that no translation files were generated under docs/qa.

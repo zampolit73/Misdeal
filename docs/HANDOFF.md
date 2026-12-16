@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.23 · 2026-12-16** [Natural Altar return](qa/travel_road_v5/held_altar.md). Seeds 32312 and 31865 reproduced the one-deal-late return line. Use the archived X checkpoint to compare the same swap and reload. Other routes vary. Next check the distinct case of a wager concurrent with the return. A refusal or acceptance can replace pending memories. Preserve the reward, defiance, debt, promised card and existing input priorities. Do not assume that a wager and a swap happen together.
+
 **QA import · 2026-12-16** [CSV import fix](qa/REPORT_IMPORT.md) for the 4.7.2 crash on 1be0878. Keep report tables out of the translation importer. Travel 2.22 remains the gameplay checkpoint.
 
 **Travel 2.22 · 2026-12-16** [Black Altar and Well](qa/travel_road_v5/well_return.md#black-altar-follow-up). The three Altar choices now survive Continue with separate one-shot memories. A subsequent neutral Well leaves the recap alone. Eight forced reverse histories preserved the Well result with no duplicate Mage. [Verification](qa/travel_road_v5/well_return.md#verification-on-a9afbf4). Next check a natural Well-first campaign with a held Altar card and a Wizard intervention. Distinguish a naturally eligible deal from a forced QA offer.

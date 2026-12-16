@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.23 · 2026-12-16** When a held card comes back during a swap, the Wizard names the card he kept for you and admits replacing its neighbour. The reminder no longer plays one deal late or after Continue.
+
 **Godot import · 2026-12-16** Excluded 24 QA spreadsheets from the translation importer. Godot now keeps the source CSVs intact without creating hundreds of spurious locale files.
 
 **Travel 2.22 · 2026-12-16** The Wizard no longer talks about the Well when you save the Mage at the Black Altar. He remembers the blood, the bribe or the offering you took, even after Continue. The Kennels replay check now verifies the saved Well choice for all four affected histories.

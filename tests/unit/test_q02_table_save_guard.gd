@@ -113,3 +113,46 @@ func test_ux09_reward_feedback_survives_card_preview_and_refresh() -> void:
 	assert_string_contains(table.wizard_line.text, "долг")
 	assert_string_contains(table.squad_button.tooltip_text, feedback, "reward remains available without hiding debt")
 	print("UX09_RETURN_FEEDBACK_CHECKED")
+
+func test_hold_return_and_wizard_swap_share_one_deal_after_continue() -> void:
+	# Both actions fall on X. The mandatory IX battle has already postponed the Altar.
+	seed(32312)
+	RunState.wizard_mark_card_id = ""
+	RunState.cards_resolved = 9
+	RunState.mark_fate_milestone_shown(8)
+	RunState.forced_combat_slots[2] = 0
+	RunState.current_offer_ids.clear()
+	RunState.remaining_card_ids.erase("black_altar")
+	RunState.fate_hold_used = true
+	RunState.held_card_id = "black_altar"
+	RunState.held_card_return_at = 9
+	RunState.wizard_meddling_slots.assign([9])
+	var offers := RunState.get_offer_cards()
+	assert_eq(offers.size(), 2)
+	assert_eq(offers[0].card_id, "black_altar")
+	assert_eq(RunState.get_pending_wizard_meddling_index(), 1)
+	var replacement := RunState.wizard_meddling_replacement_id
+	assert_eq(RunState.wizard_memory_pending_event, "held_card_return")
+	var table := TABLE.instantiate()
+	add_child_autofree(table)
+	await get_tree().create_timer(2.2).timeout
+	assert_true(table.can_open_table_modal())
+	assert_eq(RunState.current_offer_ids, ["black_altar", replacement])
+	assert_eq(table.offer_buttons[1].get_meta("card_id"), replacement)
+	assert_string_contains(table.default_wizard_line, "ЧЁРНЫЙ АЛТАРЬ")
+	assert_string_contains(table.default_wizard_line, "подменил")
+	table.call("_preview_card", RunState.get_card(replacement))
+	table.call("_restore_wizard_line")
+	assert_eq(table.wizard_line.text, table.default_wizard_line)
+	assert_eq(RunState.wizard_memory_pending_event, "")
+	assert_eq(RunState.wizard_memory_pending_detail, "")
+	assert_true(service.write_slot(RunState))
+	var slot: Dictionary = service.read_slot(RunState)
+	table.queue_free()
+	await get_tree().process_frame
+	RunState.reset_run()
+	assert_eq(service.continue_scene(RunState, slot), SAVE.TABLE)
+	assert_eq(RunState.get_wizard_memory_count("held_card_return"), 1)
+	assert_eq(RunState.consume_wizard_memory_line(), "")
+	assert_false(RunState.has_pending_wizard_meddling())
+	assert_eq(RunState.current_offer_ids, ["black_altar", replacement])

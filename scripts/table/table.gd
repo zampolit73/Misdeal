@@ -1199,8 +1199,16 @@ func _play_pending_wizard_meddling() -> void:
 
 	hint_label.text = _get_hint_text(new_card)
 	CARD_DS3_SKIN.update_printed_footer(button)
-	var old_title := old_card.title if old_card != null else "та карта"
-	default_wizard_line = "«%s»? Нет. Сегодня ты получишь «%s». Так интереснее." % [old_title, new_card.title]
+	# A protected card can return on the same deal as the adjacent swap.
+	# Resolve both in this line so the return cannot leak into Continue or the next deal.
+	var kept := RunState.get_card(RunState.current_offer_ids[1 - offer_index])
+	if kept != null and RunState.wizard_memory_pending_event == "held_card_return" \
+			and RunState.wizard_memory_pending_detail == kept.card_id:
+		RunState.consume_wizard_memory_line()
+		default_wizard_line = "«%s» я вернул, как обещал. А вторую карту подменил." % kept.title
+	else:
+		var old_title := old_card.title if old_card != null else "та карта"
+		default_wizard_line = "«%s»? Нет. Сегодня ты получишь «%s». Так интереснее." % [old_title, new_card.title]
 	_set_wizard_line(default_wizard_line)
 	selection_locked = false
 	_enable_offer_buttons()

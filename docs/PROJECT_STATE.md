@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Travel 2.23 · 2026-12-16** [Returning a held Altar](qa/travel_road_v5/held_altar.md). In a natural Knight campaign the Well saved the Mage, then the Altar returned after mandatory combat. The Wizard now acknowledges the protected card and the adjacent replacement together. The deck, timing, save schema and battle rules are unchanged.
+
 **QA import · 2026-12-16** [CSV isolation](qa/REPORT_IMPORT.md). Three clean Godot 4.7.2 imports of the 24 exposed reports crashed in isolation. Three runs with Keep File passed and produced zero translations. Smart QA checks the tracked import settings and runs Godot for report changes.
 
 **Travel 2.22 · 2026-12-16** [Black Altar](qa/travel_road_v5/well_return.md#black-altar-follow-up) now saves the chosen action before Travel. The Wizard distinguishes the ritual scar from the Well, remembers 35 coins or the 40-coin offering and does not repeat the memory on a neutral Well visit. Native Travel passed 72 routes. Four historical Kennels replay expectations now also require the saved Well decision.
