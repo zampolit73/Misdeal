@@ -80,6 +80,96 @@ func test_fatal_hit_leaves_the_authored_fall_in_control() -> void:
 	assert_true(stage.responses.is_empty())
 
 
+func _relay_pair(hp: float) -> Array[BattleUnit]:
+	source.visual_role = "ranger"
+	source.position = Vector2(596, 420)
+	source.hp = hp
+	var knight: BattleUnit = autofree(BattleUnit.new())
+	knight.visual_role = "knight"
+	knight.position = Vector2(604, 333)
+	knight.body_radius = 22
+	var other: BattleUnit = autofree(BattleUnit.new())
+	other.visual_role = "bone_thrall"
+	other.team = 1
+	other.position = Vector2(628, 393)
+	other.attack_range = 50
+	other.attack_cooldown = 0.1
+	other.target = source
+	enemy.position = Vector2(629, 356)
+	enemy.target = source
+	stage.routes[enemy] = STAGE.WAGER_ROUTES[0]
+	stage.routes[other] = STAGE.WAGER_ROUTES[1]
+	stage._strike(enemy, source)
+	stage._contact(enemy, source, 8.0)
+	stage.last_time = 0.1
+	return [knight, other]
+
+
+func test_wager_second_thrall_closes_on_the_damage_tick_without_changing_targets() -> void:
+	var pair := _relay_pair(8.0)
+	var knight := pair[0]
+	var other := pair[1]
+	stage.attacks[enemy].at = 2.0
+	var previous := Vector2(651, 466)
+	stage.drawn_front[other] = previous
+	stage.drawn_front[enemy] = Vector2(623, 372)
+	for tick in range(9):
+		stage.last_time = 2.05 + tick / 60.0
+		if tick == 6:
+			source.alive = false
+		if tick == 8:
+			other.target = knight
+			stage.battle.combat_elapsed = stage.last_time
+			stage._strike(other, knight)
+			other.attack_cooldown = 0.9
+		stage.offsets = {source: Vector2(-7, 20), knight: Vector2(-30, -3),
+				enemy: Vector2(-6, 16), other: Vector2(23, 73)}
+		stage._guide_front([knight, enemy, other], 1.0 / 60.0)
+		var foot := stage.display_point(other)
+		assert_lte(foot.distance_to(previous), 14.001)
+		assert_eq(other.target, knight if tick == 8 else source)
+		previous = foot
+	assert_lt(previous.distance_to(stage.display_point(knight)), 68.0)
+	assert_eq(other.position, Vector2(628, 393))
+	assert_eq(knight.position, Vector2(604, 333))
+	assert_almost_eq(other.attack_cooldown, 0.9, 0.0001)
+
+
+func test_wager_relay_needs_a_wounded_ranger_and_a_nearby_knight() -> void:
+	var pair := _relay_pair(9.0)
+	var knight := pair[0]
+	var other := pair[1]
+	var normal := {knight: knight.position, enemy: enemy.position, other: other.position}
+	var goals := normal.duplicate()
+	stage._relay_steps([enemy, other], knight, goals)
+	assert_eq(goals, normal)
+	source.hp = 8
+	stage._strike(enemy, source)
+	stage._contact(enemy, source, 8.0)
+	knight.position.x -= 150
+	stage._relay_steps([enemy, other], knight, goals)
+	assert_eq(goals, normal)
+	knight.position.x += 150
+	stage._relay_steps([other, enemy], knight, goals)
+	assert_ne(goals[other], normal[other])
+	assert_eq(goals[knight], normal[knight])
+
+
+func test_wager_relay_releases_after_recovery_or_a_new_attack() -> void:
+	var pair := _relay_pair(8.0)
+	var knight := pair[0]
+	var other := pair[1]
+	var goals := {knight: knight.position, enemy: enemy.position, other: other.position}
+	var normal := goals.duplicate()
+	stage.last_time = 0.43
+	stage._relay_steps([enemy, other], knight, goals)
+	assert_eq(goals, normal)
+	stage.last_time = 0.1
+	stage._strike(enemy, knight)
+	stage._relay_steps([enemy, other], knight, goals)
+	assert_eq(goals, normal)
+
+
 func test_wager_ranger_yields_before_a_crossing_and_returns_to_the_same_foot() -> void:
 	source.visual_role = "ranger"
 	source.position = Vector2(460, 330)
