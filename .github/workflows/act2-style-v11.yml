@@ -1,0 +1,67 @@
+name: Act II lighting and scale V11 review
+on:
+  push:
+    branches: [qa/act2-style-weather-v11]
+    paths:
+      - '.github/workflows/act2-style-v11.yml'
+      - 'scripts/dev/act2_style_v11_review.gd'
+      - 'scripts/dev/act2_style_v11_trace.gd'
+      - 'scripts/dev/act2_style_v11_plate.gd'
+      - 'docs/qa/arena_scale_pass/v11/*.webp'
+      - 'docs/qa/arena_scale_pass/v11/*.gdshader'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Compare night lighting and watchtower rain on the live battle scene
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/act2-v11"
+          raw="$RUNNER_TEMP/weather"
+          mkdir -p "$d" "$raw"
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          git rev-parse HEAD > "$d/revision.txt"
+          # Avoid importing QA reports as localization resources on this temporary runner.
+          for csv in docs/qa/*.csv; do
+            test -e "$csv.import" || printf '[remap]\n\nimporter="keep"\n' > "$csv.import"
+          done
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          g=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          export XDG_DATA_HOME=$(mktemp -d)
+          timeout 300s "$g" --headless --path . --import > "$d/import.log" 2>&1
+          timeout 420s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$g" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/act2_style_v11_review.gd -- "$d" "$raw" 2>&1 | tee "$d/capture.log"
+          grep -q 'ACT2_STYLE_V11_OK' "$d/capture.log"
+          ! grep -Eq 'SCRIPT ERROR|Assertion failed|Shader Error|Shader compilation failed' "$d/capture.log" || exit 1
+          (cd "$d" && sha256sum *.png > frames.sha256)
+          test "$(find "$d" -name '*.png' | wc -l)" -eq 20
+          for room in night_collectors watchtower_whistle; do
+            for mode in fx battle; do
+              n=90
+              if [[ "$mode" == battle ]]; then n=120; fi
+              track="${room}_${mode}"
+              test "$(stat -c%s "$raw/$track.rgb")" -eq "$((1280 * 720 * 3 * n))"
+              ffmpeg -nostdin -loglevel error -f rawvideo -pixel_format rgb24 -video_size 1280x720 -framerate 30 -i "$raw/$track.rgb" -c:v libx264rgb -crf 0 -preset fast -threads 2 -an "$d/$track.mkv"
+              sha256sum "$raw/$track.rgb" | cut -d' ' -f1 > "$d/$track.sha256"
+            done
+          done
+          timeout 420s "$g" --headless --path . --fixed-fps 60 --script res://scripts/dev/act2_style_v11_trace.gd 2>&1 | tee "$d/trace.log"
+          grep -q "TRACE OK 36 battles 18 pairs" "$d/trace.log"
+          ! grep -Eq "SCRIPT ERROR|Assertion failed" "$d/trace.log" || exit 1
+          python3 scripts/dev/check_licenses.py --inventory 2>&1 | tee "$d/inventory.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: act2-style-v11
+          path: ${{ runner.temp }}/act2-v11/
+          retention-days: 7

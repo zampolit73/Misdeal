@@ -3907,6 +3907,24 @@
         "assets/pixel/battle/arenas/act2_southern_road/sack_under_canvas_v7.webp": "2963cad5825f930c861d9ec89d5693147ffd469a6441ed0a6c74c1b9e6d15ed2",
         "assets/pixel/battle/arenas/act2_southern_road/sealed_granary_v7.webp": "c9b13df813f1e3a285e024be254d3094ca1ae2a3e72460f293917867116d4f0a"
       }
+    },
+    {
+      "id": "arena-scale-v11-plates",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "7baac2b90792b78e8f737198e5688875c9f2fb93",
+      "obtained_on": "2026-12-16",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Weather QA. Original project plates with the V7 granary as style reference and project-derived lamp shader.",
+      "evidence": "docs/qa/arena_scale_pass/v11/README.md",
+      "files": {
+        "docs/qa/arena_scale_pass/v11/night_collectors.webp": "4275e998e75a58a6e062573a3312c7dc49f0cf979986e8ab95df0875aaa83d30",
+        "docs/qa/arena_scale_pass/v11/watchtower_whistle.webp": "393d40b20cd9bf10cae9e57476d59daea89701931b1a585945d2695ee79cba30",
+        "docs/qa/arena_scale_pass/v11/lantern.gdshader": "c54367558707f150c140eadfb248c368623532453cdcfdb02fa5cbaecc124904"
+      }
     }
   ],
   "release": {
