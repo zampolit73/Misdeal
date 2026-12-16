@@ -1,7 +1,9 @@
 extends "res://scripts/qa/table_3d_stonework.gd"
-## The west aumbry is one opaque mesh. Coordinates here are local to the
+## The west aumbry and the two display bindings share coordinates on the
 ## stone return. The parent supplies the existing Table button projections.
-enum { BOARD, POST, BINDING, LEAVES, LIP, GOLD, GILT, BULLION, IRON, WINE, COAL, SEAL, RIBBON, WAX, FIRE, SHADOW }
+enum { BOARD, POST, BINDING, LEAVES, LIP, GOLD, GILT, WAX, FIRE, SHADOW }
+const Folios := preload("res://scripts/qa/table_3d_folios.gd")
+var folios := Folios.new()
 const STRIP_ORDER := [0,1,3,0,3,2]
 const SQUAD := 2.43
 const ARCHIVE := 1.207
@@ -35,23 +37,30 @@ func build(mount: Transform3D) -> void:
 	name = "Aumbry"
 	transform = mount
 	begin()
-	brush.set_color(Color.BLACK)
 	_carcass()
 	_tracery()
 	_library()
+	folios.name = "Folios"
+	add_child(folios)
+	folios.begin()
 	_folio(true)
 	_folio(false)
+	folios.seal(Folios.MATERIAL)
+	folios.finish.set_shader_parameter("candle",wick_position())
+	folios.finish.set_shader_parameter("hinges",Vector3(SQUAD+0.05,ARCHIVE+0.05,TOE_Z-HEEL*cos(LEAN)))
+	folios.finish.set_shader_parameter("rise",RISE)
+	folios.extra_cull_margin = 0.15
 	_candle()
 	seal(BINDINGS)
 	finish.set_shader_parameter("candle",wick_position())
-	finish.set_shader_parameter("hinges",Vector3(SQUAD+0.05,ARCHIVE+0.05,TOE_Z-HEEL*cos(LEAN)))
-	finish.set_shader_parameter("rise",RISE)
 	glow_point = mount*_fit(LAMP+Vector3.BACK*0.055)
 
 func light(seconds: float,night: int,focus: Vector3) -> void:
 	finish.set_shader_parameter("hours",seconds)
 	finish.set_shader_parameter("night",float(night))
-	finish.set_shader_parameter("focus",Vector2(focus.x,focus.y))
+	folios.finish.set_shader_parameter("hours",seconds)
+	folios.finish.set_shader_parameter("night",float(night))
+	folios.finish.set_shader_parameter("focus",Vector2(focus.x,focus.y))
 
 # Profile a front edge with a dark undercut, rounded bead and worn lip.
 # The centre panel, stile and all mouldings use the same timber coordinates.
@@ -151,16 +160,6 @@ func _turned(origin: Vector3, profile: PackedVector2Array, kind: int, tone: floa
 			_strip(last,line,previous,normals,kind,tone,float(i-1)/end,float(i)/end)
 		last = line
 		previous = normals
-
-func _boss(pos: Vector3, gilded: bool) -> void:
-	var saved := frame
-	frame *= Transform3D(Basis(Vector3.RIGHT,PI*0.5),pos)
-	_turned(Vector3.ZERO,PackedVector2Array([Vector2(0.131,-0.004),Vector2(0.132,0.016),
-		Vector2(0.121,0.035),Vector2(0.112,0.033),Vector2(0.105,0.018)]),GOLD,0.88 if gilded else 0.49,26)
-	_turned(Vector3.ZERO,PackedVector2Array([Vector2(0.115,0.019),Vector2(0.108,0.044),
-		Vector2(0.082,0.068),Vector2(0.041,0.084),Vector2(0.001,0.088)]),
-		BULLION if gilded else IRON,1.0 if gilded else 0.73,28)
-	frame = saved
 
 func _tracery() -> void:
 	# Shadowed back, scribed to the inside of the stone hood.
@@ -271,66 +270,9 @@ func _library() -> void:
 		stack += thickness
 		_volume(0.462-0.032*i,0.736+0.144*i,0.105+0.021*i,0.142,0.536,0.68+0.18*i,true)
 
-func _disc(p: Vector3,r: float,h: float,kind: int,tone: float,segments := 14) -> void:
-	var before := frame
-	frame *= Transform3D(Basis(Vector3.RIGHT,PI*0.5),p)
-	shaft(Vector3.ZERO,r,r*0.862,h*0.79,kind,tone,segments)
-	shaft(Vector3.UP*h*0.79,r*0.86,r*0.53,h*0.209,kind,tone*1.16,segments)
-	frame = before
-
-func _star(p: Vector3,r: float,points: int,kind: int,tone: float) -> void:
-	for i: int in range(points*2):
-		var a := Vector3.UP.rotated(Vector3.BACK,i*PI/points)*r*(1.0 if i%2==0 else 0.36)
-		var b := Vector3.UP.rotated(Vector3.BACK,(i+1)*PI/points)*r*(1.0 if i%2==1 else 0.36)
-		face(p+a,p+b,p+Vector3.BACK*0.028,p+Vector3.BACK*0.028,kind,tone*(1.36 if i%2==0 else 0.78))
-
-func _armorial() -> void:
-	var c := Vector3(-0.027,0.630,0.054)
-	var outline := [Vector2(-0.271,0.191),Vector2(-0.235,-0.052),Vector2(-0.158,-0.153),
-		Vector2(0,-0.234),Vector2(0.158,-0.153),Vector2(0.235,-0.052),Vector2(0.271,0.191)]
-	for i: int in range(outline.size()):
-		var a: Vector2 = outline[i]
-		var b: Vector2 = outline[(i+1)%outline.size()]
-		var u := c+Vector3(a.x,a.y,0)
-		var v := c+Vector3(b.x,b.y,0)
-		face(u,v,c,c,WINE,1.36)
-		rod(u,v,0.018,GILT,1.40)
-	rod(c+Vector3(0,-0.173,0.019),c+Vector3(0,0.239,0.019),0.018,GILT,1.53)
-	rod(c+Vector3(-0.213,0.06,0.019),c+Vector3(0.213,0.06,0.019),0.018,GILT,1.56)
-	for i: int in range(3):
-		var boss := Vector3(-0.305+i*0.304,0.219,0.032)
-		_boss(boss,i==0)
-		_disc(boss+Vector3.BACK*0.086,0.027,0.012,GILT if i==0 else IRON,1.03,12)
-	block(Vector3(0.491,0.506,0.039),Vector3(0.193,0.144,0.039),GOLD,0.94)
-	_star(Vector3(0.44,0.506,0.073),0.126,6,GILT,1.49)
-
-func _grimoire() -> void:
-	var c := Vector3(-0.023,0.563,0.045)
-	hoop(c,0.214,0.010,GILT,0.94)
-	_star(c,0.228,8,GILT,1.31)
-	for i: int in range(8):
-		var direction := Vector3.UP.rotated(Vector3.BACK,TAU*i/8.0)
-		var reach := 0.334 if i%2==0 else 0.211
-		rod(c+direction*0.094,c+direction*reach,0.016,GILT,1.36)
-		_disc(c+direction*(reach+0.037),0.019,0.009,GOLD,1.4,6)
-	var p := Vector3(0.33,0.214,0.051)
-	for i: int in [-1,1]:
-		var end := p+Vector3(i*0.097,-0.287,0.070)
-		var a := Vector3(0.052,0.018*i,0)
-		face(p-a,p+a,end+a,end-a,RIBBON,1.11)
-	var saved := frame
-	frame *= Transform3D(Basis(Vector3.RIGHT,PI*0.5),p)
-	_turned(Vector3.ZERO,PackedVector2Array([Vector2(0.149,-0.017),Vector2(0.151,0.017),
-		Vector2(0.140,0.038),Vector2(0.121,0.052),Vector2(0.112,0.035),
-		Vector2(0.098,0.028),Vector2(0.001,0.033)]),SEAL,1.0,32,0.072)
-	frame = saved
-	hoop(p+Vector3.BACK*0.033,0.098,0.007,SEAL,0.78)
-	_star(p+Vector3.BACK*0.032,0.084,6,SEAL,1.07)
-
 func _folio(squad: bool) -> void:
 	var x := 0.043 if squad else 0.309
 	var shelf := SQUAD if squad else ARCHIVE
-	var cover := WINE if squad else COAL
 	var lean := Basis(Vector3.RIGHT,-LEAN)
 	var toe := Vector3(x,shelf+0.050+HEEL*sin(LEAN),TOE_Z)
 	for side: float in [-1,1]:
@@ -338,32 +280,8 @@ func _folio(squad: bool) -> void:
 		block(foot+Vector3.UP*0.032,Vector3(0.079,0.068,0.044),GOLD,0.98)
 		var pad := toe+lean*Vector3(side*0.393,0.707,-0.205)
 		rod(Vector3(foot.x,foot.y,-0.091),pad,0.026,POST,0.77)
-	# Mark only the binding (including its seal, ribbons and bosses).
-	# Vertex colour keeps the cabinet on one opaque surface.
-	brush.set_color(Color.RED if squad else Color.GREEN)
 	frame = Transform3D(lean,toe)
-	var w := 0.571
-	var h := 1.009
-	block(Vector3(0,0.504,-0.089),Vector3(1.096,0.972,0.141),LEAVES,1.06)
-	for z: float in [-0.18,0.0]:
-		block(Vector3(0,h*0.5,z),Vector3(2*w,h,0.035),cover,0.91)
-	shaft(Vector3(-w,0,-0.091),0.107,0.107,h,cover,1.1,16)
-	for y: float in [0.082,0.216,0.765,0.913]:
-		shaft(Vector3(-w,y,-0.091),0.119,0.118,0.025,GOLD,0.85,14)
-	face(Vector3(-w,0,0.019),Vector3(w,0,0.019),Vector3(w,h,0.019),Vector3(-w,h,0.019),cover,1.0)
-	for s: float in [-1,1]:
-		for y: float in [0.018,h-0.018]:
-			var corner := Vector3(s*0.554,y,0.029)
-			var u := Vector3(-0.156*s,0,0)
-			var v := Vector3(0,0.144 if y<0.5 else -0.144,0)
-			face(corner,corner+u,corner+v,corner+v,GOLD,1.12)
-			rod(corner+u,corner+v,0.014,GOLD,1.2)
-			_disc(corner+0.205*(u+v),0.022,0.018,GILT,1.3,7)
-	if squad:
-		_armorial()
-	else:
-		_grimoire()
-	brush.set_color(Color.BLACK)
+	folios.bind_book(squad,frame,_fit)
 	var hull := PackedVector3Array()
 	for u: float in [-0.655,0.591]:
 		for v: float in [0.046,0.954]:
@@ -407,11 +325,6 @@ shader_type spatial;
 render_mode unshaded,cull_disabled;
 uniform float hours;
 uniform float night;
-uniform vec2 focus;
-uniform vec3 hinges;
-uniform float rise;
-varying float interest;
-varying vec3 rest;
 uniform vec3 candle;
 varying vec3 p;
 varying vec3 normal_case;
@@ -434,21 +347,7 @@ float impression(float d,float half_width,float pixel){
 	return 1.0-smoothstep(half_width-pad,half_width+pad,abs(d));
 }
 void vertex(){
-	rest=VERTEX;
-	interest=smoothstep(0.0,1.0,dot(COLOR.rg,focus));
-	if(interest>0.0){
-		// Undo the linear part of _fit at the two shelf heights before
-		// rotating. Reapply it so both ends stay seated on the same rail.
-		float taper=0.946-0.074*VERTEX.x;
-		vec2 pivot=vec2(dot(COLOR.rg,hinges.xy),hinges.z);
-		vec2 relative=vec2((VERTEX.y-0.116)/taper,VERTEX.z)-pivot;
-		float a=rise*interest;
-		mat2 turn=mat2(vec2(cos(a),sin(a)),vec2(-sin(a),cos(a)));
-		vec2 swung=pivot+turn*relative;
-		VERTEX.yz=vec2(0.116+taper*swung.x,swung.y);
-		NORMAL.yz=turn*NORMAL.yz;
-	}
-	float flame=step(13.5,UV2.x)*(1.0-step(14.5,UV2.x));
+	float flame=step(7.5,UV2.x)*(1.0-step(8.5,UV2.x));
 	float high=smoothstep(0.0,0.174,VERTEX.y-candle.y);
 	VERTEX.x+=flame*high*(0.016*sin(hours*6.3)+0.016*cos(hours*9.39)+0.017*sin(hours*3.17+20.0*(VERTEX.y-candle.y)));
 	VERTEX.y+=flame*high*0.022*sin(hours*13.8);
@@ -479,7 +378,7 @@ void fragment(){
 	float diffuse=0.37+0.63*max(0.0,dot(n,l));
 	vec3 gold=vec3(1.0,0.52,0.17);
 	vec3 sky=mix(vec3(0.18,0.21,0.30),vec3(0.35,0.14,0.095),smoothstep(1.5,4.0,night));
-	vec2 st=vec2(rest.x+0.48*rest.z,rest.y+0.38*rest.z);
+	vec2 st=vec2(p.x+0.48*p.z,p.y+0.38*p.z);
 	float cloud=grain(st*5.71);
 	float pixel=max(length(dFdx(UV)),length(dFdy(UV)));
 	float footprint=length(fwidth(st));
@@ -527,44 +426,12 @@ void fragment(){
 		if(mat>2.5&&mat<3.5) base=vec3(0.44,0.286,0.152)*(0.73+0.27*grain(st*vec2(11.0,163.0)));
 		if(mat>3.5) base=mix(base,vec3(0.453,0.245,0.09),0.29+0.51*hide);
 		lustre=0.16+0.37*cloud;
-	}else if(mat<8.5){
+	}else if(mat<6.5){
 		vec3 bronze=mix(vec3(0.411,0.212,0.079),vec3(0.94,0.563,0.202),smoothstep(0.25,0.79,cloud));
 		base=bronze*(0.48+0.27*fine+0.22*hide);
 		if(mat>5.5) base+=vec3(0.118,0.055,0.011);
-		if(mat>7.5) base=vec3(0.254,0.199,0.157)*(0.63+0.56*cloud);
 		lustre=mat<5.5?0.63:1.02;
-	}else if(mat<10.5){
-		vec2 margin=min(UV,1.0-UV);
-		float dist=min(margin.x,margin.y);
-		float border=1.0-step(0.01,abs(tone-1.0));
-		vec2 uv=UV;
-		float gilt=impression(dist-0.06,0.005,pixel)+0.48*impression(dist-0.079,0.003,pixel);
-		float cord=impression(dist-0.025,0.005,pixel);
-		float stitch=0.36+0.64*smoothstep(-0.4,0.1,sin((uv.x+uv.y)*154.0));
-		vec2 point=margin-vec2(0.137,0.158);
-		float leaf=impression(abs(point.x)+0.87*abs(point.y)-0.081,0.006,pixel);
-		float tendril=impression(length(point)-0.045,0.004,pixel);
-		float rules=border*(gilt+0.77*cord*stitch+(0.66*leaf+0.42*tendril)*(1.0-smoothstep(0.21,0.34,margin.x)));
-		// Small blind-stamped diamonds inside the ruled edge.
-		float seam=margin.x<margin.y?UV.y:UV.x;
-		float diamond=abs(fract(seam*14.0)-0.5)+abs(dist-0.112)*13.0;
-		float tooling=roll(diamond-0.265,94.0)*border*smoothstep(0.095,0.145,max(margin.x,margin.y));
-		rules+=tooling*(1.0-smoothstep(0.012,0.042,pixel))*(mat<9.5?0.31:0.89);
-		float scuff=(1.0-smoothstep(0.0,0.08,dist))*smoothstep(0.25,0.83,hide);
-		float center=roll(UV.x-0.46,6.0)*roll(UV.y-0.4,4.0);
-		base=mat<9.5?vec3(0.376,0.064,0.028):vec3(0.147,0.131,0.112);
-		base*=0.49+0.25*cloud+0.14*hide+0.57*center;
-		base+=vec3(0.323,0.159,0.059)*(0.32*scuff*border+rules*(0.60+0.56*hide));
-		float rub=grain(st*vec2(15.0,5.0));
-		float curl=smoothstep(0.145,0.19,uv.x)*(1.0-smoothstep(0.19,0.226,uv.x));
-		float stamping=border*impression(dist-0.048,0.008,pixel);
-		base*=1.0-0.32*stamping-0.25*curl*border;
-		base+=vec3(0.125,0.049,0.017)*scuff*border*smoothstep(0.43,0.84,rub);
-		lustre=0.12+0.19*cloud+0.30*rules;
-	}else if(mat<12.5){
-		base=(mat<11.5?vec3(0.498,0.025,0.012):vec3(0.47,0.015,0.014))*(0.44+0.48*facing+0.29*cloud);
-		lustre=0.45;
-	}else if(mat<13.5){
+	}else if(mat<7.5){
 		base=vec3(0.976,0.696,0.427);
 		lustre=0.26;
 	}
@@ -578,11 +445,7 @@ void fragment(){
 	color+=lustre*(vec3(0.11,0.093,0.075)*(glint+0.38*edge)+gold*(fire*beam*1.41+0.10*edge));
 	color*=alcove*timber_shadow;
 	color+=gold*fire*(0.066+0.089*beam);
-	if(mat>10.5&&mat<12.5){
-		float sheen=pow(max(0.0,dot(n,normalize(vec3(-0.63,0.41,0.53)))),13.0);
-		color=color*vec3(0.88,0.8,0.83)*(0.67+0.47*hide)+vec3(0.51,0.129,0.06)*sheen;
-	}
-	if(mat>12.5&&mat<13.5){
+	if(mat>6.5&&mat<7.5){
 		float depth=max(0.0,candle.y-p.y);
 		float wax=exp(-depth*5.33);
 		float raised=smoothstep(0.95,1.092,tone);
@@ -593,7 +456,7 @@ void fragment(){
 		color+=vec3(0.71,0.58,0.42)*sheen*(0.37+wax);
 		color*=(0.90+0.177*hide)*(0.79+0.21*smoothstep(0.015,0.087,abs(height-1.256)));
 	}
-	if(mat>13.5&&mat<14.5){
+	if(mat>7.5&&mat<8.5){
 		float tip=smoothstep(0.008,0.162,p.y-candle.y);
 		float core=pow(max(0.0,dot(n,eye)),1.7);
 		float foot=1.0-smoothstep(-0.061,-0.026,p.y-candle.y);
@@ -601,7 +464,7 @@ void fragment(){
 		color+=vec3(0.33,0.39,0.23)*(1.0-tip)*pulse;
 		color=mix(color,vec3(0.46,0.192,0.127),foot);
 	}
-	if(mat>14.5) color=vec3(0.028,0.011,0.006);
+	if(mat>8.5) color=vec3(0.028,0.011,0.006);
 	// Contact at the raised fittings, spine, shelf lips and carved oak.
 	float under_rail=roll(max(recess-0.036,0.0),52.0);
 	float shadow=1.0-under_rail*(0.62-0.38*smoothstep(0.071,0.256,p.z));
@@ -609,30 +472,17 @@ void fragment(){
 	float foot=0.43+0.57*smoothstep(0.32,1.26,p.y);
 	if(mat<4.5) color*=foot*shadow*along;
 	if(mat<1.5) color*=0.71+0.23*smoothstep(-0.97,-0.03,n.y);
-	if(mat>4.5&&mat<8.5){
+	if(mat>4.5&&mat<6.5){
 		float key=pow(max(0.0,dot(n,normalize(vec3(-0.27,0.82,0.63)))),7.0);
 		color=color*vec3(0.62,0.59,0.55)*(0.64+0.31*cloud+0.13*fine)+vec3(0.343,0.213,0.112)*key;
 		color+=vec3(0.29,0.19,0.091)*roll(st.y-2.875,105.0)*glint;
 	}
-	if(mat>8.5&&mat<10.5){
-		vec2 cover=UV-vec2(0.520,0.386);
-		float shield=roll(length(cover*vec2(1.0,0.84)),11.0);
-		float contact=roll(length((UV-vec2(0.782,0.792))*vec2(1.00,0.9)),32.0);
-		float heel=roll(UV.y-0.811,100.0)*roll(UV.x-0.51,4.0);
-		if(abs(tone-1.0)<0.02){
-			color*=1.0-(mat<9.5?0.41*shield+0.61*heel:0.58*contact);
-			color*=0.94-0.47*smoothstep(0.687,1.0,UV.x);
-		}
-		color*=0.56+0.44*smoothstep(0.0,0.164,recess);
-	}
-	if(mat<12.5){
+	if(mat<6.5){
 		color*=1.0-0.35*smoothstep(3.62,4.14,p.y);
 		color*=1.0-0.25*roll(p.x-0.78,5.0);
 		color+=vec3(0.113,0.036,0.003)*fire;
 	}
-	// Candle skims the exposed crown of the laid volumes. Upper medal
-	// bosses and worn cover corners catch small, localized glints.
-	float high_spot=pow(max(0.0,dot(n,normalize(vec3(-0.34,0.58,0.78)))),9.0);
+	// Candle skims the exposed crown of the laid volumes.
 	if(mat<4.5){
 		float polish=roll(p.x+0.21,5.9)*roll(height-0.925,21.0);
 		float upright=roll(p.x+0.926,20.0)*roll(height-2.62,1.12);
@@ -650,30 +500,10 @@ void fragment(){
 			color+=vec3(0.092,0.053,0.021)*smoothstep(0.331,0.352,p.z)*roll(height-1.20,4.56);
 		}
 	}
-	if(mat>4.5&&mat<8.5){
+	if(mat>4.5&&mat<6.5){
 		color*=1.0+0.12*smoothstep(3.91,4.23,p.y);
 		float pendant=roll(p.y-4.072,85.0)*roll(p.x,43.0);
 		color+=vec3(0.312,0.133,0.016)*pendant;
-		if(height>2.461&&height<3.534){
-			color*=1.04+0.194*smoothstep(2.86,2.94,height);
-			color+=vec3(0.241,0.173,0.094)*high_spot;
-			if(mat>7.5) color*=vec3(0.69,0.76,0.84);
-		}
-	}
-	if(mat>8.5&&mat<10.5){
-		float mark=abs(UV.y-0.272)-0.11;
-		float shade=roll(mark,350.0)*roll(UV.x-0.154,202.0);
-		color+=vec3(0.062,0.033,0.017)*shade*hide;
-	}
-	// Preserve the lower value of blued metal next to the gilded boss.
-	if(mat>6.5&&mat<8.5){
-		float keyhole=pow(max(0.0,dot(n,normalize(eye+vec3(0.129,0.89,0.80)))),25.0);
-		float polish_line=roll(dot(reflect(-eye,n),normalize(vec3(0.37,0.81,0.45)))-0.66,127.0);
-		color+=vec3(0.065,0.041,0.017)*polish_line*cloud;
-		float rim=pow(1.0-abs(dot(n,eye)),2.3);
-		if(mat>7.5) color=color*vec3(0.40,0.435,0.535)+vec3(0.125,0.126,0.115)*keyhole;
-		else color+=vec3(0.44,0.28,0.091)*keyhole;
-		color+=vec3(0.121,0.067,0.039)*rim;
 	}
 	// Local contact and edge wear use cabinet coordinates so the marks stay
 	// attached as the viewer shifts focus between the two cards.
@@ -692,27 +522,12 @@ void fragment(){
 		color*=1.0-0.53*roll(p.x-0.154,4.6)*roll(height-1.937,2.2);
 		color*=1.0-0.22*roll(height-3.6,15.0);
 	}
-	if(mat>10.5&&mat<11.5){
-		color+=vec3(0.29,0.062,0.028)*roll(dot(n,normalize(vec3(-0.68,0.23,0.65)))-0.94,460.0);
-	}
 	// Broken pools on the rounded spines and oblique shelf edge.
 	float wick_line=roll(p.x-candle.x,12.0);
 	if(mat<4.5){
 		float reflection=roll(height-1.234,290.0)*smoothstep(0.29,0.35,p.z);
 		float bindings=roll(height-1.71,5.8)*pow(max(n.z,0.0),3.0);
 		color+=vec3(0.41,0.176,0.047)*pulse*wick_line*(reflection+bindings*0.86)*ash;
-	}
-	if(interest>0.0){
-		// A single moving reflection across the book fittings.
-		// No timer or repeated flash when the pointer rests on the binding.
-		float strike=roll(rest.x+0.38*rest.y-(height>2.426?1.20:1.03)-1.82*(interest-0.49),34.0);
-		float brass=step(4.5,mat)*(1.0-step(8.5,mat));
-		float seal=step(10.5,mat)*(1.0-step(11.5,mat));
-		float sweep=4.0*interest*(1.0-interest)*strike;
-		color*=1.0+interest*(0.24+0.18*brass);
-		color+=gold*interest*(0.038+0.066*edge);
-		color+=vec3(1.0,0.74,0.36)*sweep*(0.026+0.46*brass+0.14*seal);
-		color+=vec3(0.19,0.097,0.022)*interest*brass*high_spot;
 	}
 	ALBEDO=color*(0.52+0.48*smoothstep(0.014,0.22,p.y));
 }

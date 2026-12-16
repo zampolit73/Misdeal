@@ -196,6 +196,25 @@ func _cabinet_detail(cam: Camera3D) -> void:
 			window.queue_free()
 			_fail("cabinet angle")
 			return
+	# Two close studies of the display bindings, still lit by the room.
+	window.size = Vector2i(1320,1080)
+	var distance := 4.0
+	lens.set_perspective(rad_to_deg(2.0*atan(540.0/(distance*815.0))),cam.near,cam.far)
+	for archive: bool in [false,true]:
+		var y := 1.79 if archive else 2.98
+		var target := Vector3(-7.42,y,-3.545-0.29*y-(0.295 if archive else 0.025))
+		lens.global_position = target+Vector3(distance*sin(1.14),0.1333*distance,distance*cos(1.14))
+		lens.look_at(target)
+		lens.rotate_object_local(Vector3.BACK,-0.208)
+		window.render_target_update_mode = SubViewport.UPDATE_ONCE
+		await RenderingServer.frame_post_draw
+		shot = window.get_texture().get_image()
+		var filename := "folio_archive.png" if archive else "folio_squad.png"
+		if shot==null or shot.get_size()!=window.size or shot.save_png(evidence.path_join(filename))!=OK:
+			window.queue_free()
+			_fail(filename)
+			return
+	print("LIVE_FOLIOS_PASS 1320x1080 Squad and Archive")
 	window.queue_free()
 	print("LIVE_CABINET_DETAIL_PASS 864x1888 seat and two inspection angles")
 
