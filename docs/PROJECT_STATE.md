@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act II · QA branch only · 2026-12-16** [Finale V12B](qa/arena_scale_pass/v12/README.md) tests new courtyard and gate lighting, movement and paving. [Twelve arena samples](qa/arena_scale_pass/v12/series.md) compare silhouette contrast. No campaign or combat changes.
+
 **Death Wager contact · 2026-12-16** [Death Wager](qa/DEATH_WAGER_CONTACT.md) now stages the handoff from the Ranger to the Knight on the open right side. The seed 997 strike shows contact on tick 625. Combat traces matched in 138 paired replays. The simultaneous finish in seed 43 remains open.
 
 **Travel 2.16 · 2026-12-16** The lost_purse close-up now shows a continuous reach, contact and withdrawal for all three pickups using the original grip art. Refusal remains still. Godot 4.7.2 passed 15,264 checks and seven campaign captures. [Purse comparison](qa/travel_road_v5/purse_reach.md)

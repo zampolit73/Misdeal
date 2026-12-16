@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Act II · QA branch only · 2026-12-16** Added isolated [arena comparisons](docs/qa/arena_scale_pass/v12/README.md) for the captains and both Gart encounters. The campaign still uses its original art.
+
 **Death Wager contact · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_CONTACT.md), a Bone Thrall can step past its recovering ally to reach the Knight when the Ranger falls. Damage timing is unchanged.
 
 **Travel 2.16 · 2026-12-16** The glove now reaches for the top coins, recoils from a deeper grab or lifts the whole purse more slowly. The original art, choices and rewards are unchanged. [Purse comparison](docs/qa/travel_road_v5/purse_reach.md)

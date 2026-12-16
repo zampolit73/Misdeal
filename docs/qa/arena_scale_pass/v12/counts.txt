@@ -1,0 +1,4 @@
+two_captains_yard_fx 90
+two_captains_yard_battle 264
+gart_xiii_fx 90
+gart_xiii_battle 357

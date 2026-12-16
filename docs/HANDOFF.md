@@ -1,6 +1,6 @@
 # Misdeal — next session
 
-**QA only · 2026-12-16** [Finale V12](qa/arena_scale_pass/v12/README.md) compares the captains and both Gart variants through wave II and rage. No changes to campaign assets. Preserve earlier reviews.
+**Act II presentation QA · 2026-12-16** [Finale V12B](qa/arena_scale_pass/v12/README.md) compares the captains and both Gart variants. [Twelve paired views](qa/arena_scale_pass/v12/series.md) flag Broken Signpost V6 and Snare on Trail V8 for the next lighting pass. Keep all proposals separate until selected. The V7 grain pair is already live.
 
 **Death Wager contact · 2026-12-16** [Death Wager](qa/DEATH_WAGER_CONTACT.md) seed 997 resolved. Next review pack / Staged, seed 43, 60 Hz ticks 612–640, also 120 Hz tick 1251. The 60 Hz upper Thrall kills the Ranger itself. Starting both Thralls early hid 94% of one actor, so keep the accepted 997, 713 and 113 clips as controls.
 
