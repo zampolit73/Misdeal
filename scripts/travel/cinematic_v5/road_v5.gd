@@ -1,6 +1,8 @@
 extends "res://scripts/travel/cinematic_v5/forge_v5.gd"
 ## Approved road films. Actual post-resolution parties and action keys.
 ## Presentation only: no gameplay writes or new combat art.
+const WELL_GIFT := preload("res://scripts/travel/cinematic_v5/well_gift.gd")
+var well_gift: WELL_GIFT
 const MIST_SHADER := preload("res://shaders/travel_well_experiment_mist.gdshader")
 static var _mist_texture_cache: Texture2D
 var well_cinematic_mist: Sprite2D
@@ -144,6 +146,7 @@ func configure_scene(id: String, party: Array, resolved_action: String, has_jack
 	foreground = null
 	well_rim = null
 	well_coin = null
+	well_gift = null
 	ripple = null
 	jack = null
 	jack_shadow = null
@@ -261,6 +264,14 @@ func _load_scene_layers() -> bool:
 			if action!="leave" and not well_loss_preview:
 				state_layer = _layer(WELL+"outcomes/"+action+".png",3)
 				if state_layer==null: return false
+			if action=="gift_upgrade":
+				var glove := _load_texture(PURSE+"animation/safe_grip.png")
+				if glove==null or glove.get_size()!=Vector2(330,451): return false
+				well_gift = WELL_GIFT.new()
+				well_gift.name = "WellGift"
+				well_gift.z_index = 5
+				world.add_child(well_gift)
+				well_gift.setup(state_layer,glove,shadow_texture)
 			if action.begins_with("pay_") or action=="rescue_gold":
 				if not _build_well_coin(): return false
 			if not joining.is_empty() or action=="leave_lost":
@@ -847,6 +858,12 @@ func seek(time: float) -> void:
 	if is_instance_valid(state_layer):
 		state_layer.visible = t>=HANDOFF and action!="leave_lost"
 		state_layer.modulate.a = smoothstep(HANDOFF,HANDOFF+0.18,t)
+	if is_instance_valid(well_gift):
+		var dt := t-HANDOFF
+		well_gift.seek(dt)
+		if well_gift.close_up(dt):
+			shot = "detail"
+			world.transform = well_gift.camera(dt)
 	if is_instance_valid(well_coin): _seek_well_offering(t)
 	if is_instance_valid(waiting_layer):
 		waiting_layer.visible = (joining.is_empty() and action!="leave_lost") or t<HANDOFF

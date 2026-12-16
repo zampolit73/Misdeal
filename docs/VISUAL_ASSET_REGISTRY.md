@@ -1,3 +1,7 @@
+## Travel 2.18 · Whispering Well gift · 2026-12-16
+
+Runtime masks only. The well plate supplies the stone, the gift outcome supplies steel and water, and the purse grip supplies the gloved hand. Existing Misdeal art, unchanged at e6b7069. [Paths, source hashes and review](qa/travel_road_v5/well_gift.md).
+
 ## Act II · Grain V7 · 2026-12-16
 
 [Sack under Canvas and Sealed Granary](qa/arena_scale_pass/grain_v7.md) use the approved project WebPs from 319bf91d. Original art and travel plates retained.

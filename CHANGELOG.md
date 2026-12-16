@@ -1,5 +1,7 @@
 # Misdeal — changelog
 
+**Travel 2.18 · 2026-12-16** When accepting the Whispering Well gift, the traveler lifts a flask, drinks, then leaves the wet flask on the stone. The original payment and upgrade rules are unchanged. [Well gift](docs/qa/travel_road_v5/well_gift.md)
+
 **Death Wager flanking · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_FLANK.md), two Bone Thralls now make room for each other when flanking the Knight on his way to an archer.
 
 **Death Wager turn · 2026-12-16** In [Death Wager](docs/qa/DEATH_WAGER_TURN.md), a Bone Thrall turns toward the Knight after an archer finishes the Ranger. The hit pose now reaches the Knight on the damage frame in ten recorded 30 Hz cases.

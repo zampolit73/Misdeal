@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Travel 2.18 · 2026-12-16** Gift insert complete. Seed 17127, choose the Well as Mage and accept the gift. Compare with Ranger, Mage, Knight and Jack. Keep the flask registered to the hand and preserve the 2.17 coin arc. For a separate next pass inspect the blood rescue against the gold rescue before considering changes to the approved Mage climb. [Well gift](qa/travel_road_v5/well_gift.md)
+
 **Death Wager flanking · 2026-12-16** [Knight pursuit](qa/DEATH_WAGER_FLANK.md) verified. Review the delayed upper hit in 509 at 30 Hz tick 296 and inspect the later low approach at 60 Hz in line / Staged, seed 17 ticks 776 and 849. Preserve the paired contact frames in 713 and 997 and unchanged pack controls in 2473 and 3779.
 
 **Death Wager turn · 2026-12-16** [Archer handoff](qa/DEATH_WAGER_TURN.md) complete. Next inspect line / Staged at 60 Hz, seed 713 ticks 563 and 631. Preserve the pack / Staged contacts in 43, 997, 713 and 113 and the ten 30 Hz cases.
