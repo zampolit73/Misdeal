@@ -1,0 +1,52 @@
+name: Act II lighting and scale V9 review
+on:
+  push:
+    branches: [qa/act2-style-gates-v9]
+    paths:
+      - '.github/workflows/act2-style-v9.yml'
+      - 'scripts/dev/act2_style_v9_review.gd'
+      - 'scripts/dev/act2_style_v9_trace.gd'
+      - 'docs/qa/arena_scale_pass/v9/*.webp'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare two checkpoints and the revised forest floor on the live battle scene
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/act2-v9"
+          mkdir -p "$d"
+          git rev-parse HEAD > "$d/revision.txt"
+          git show 192f8618377e2071b2218bbee9e185b6cbaa2a33:docs/qa/arena_scale_pass/v8/pine_marks.webp > "$RUNNER_TEMP/pine_v8.webp"
+          echo "025d0789dec6b5fd919bf271affb45b3c013382cd512fdd0979df9815c960e6c  $RUNNER_TEMP/pine_v8.webp" | sha256sum -c -
+          # Avoid importing QA reports as localization resources on this temporary runner.
+          for csv in docs/qa/*.csv; do
+            test -e "$csv.import" || printf '[remap]\n\nimporter="keep"\n' > "$csv.import"
+          done
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          g=/tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64
+          export XDG_DATA_HOME=$(mktemp -d)
+          timeout 300s "$g" --headless --path . --import > "$d/import.log" 2>&1
+          timeout 420s xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX +render -noreset' env LIBGL_ALWAYS_SOFTWARE=1 "$g" --path . --windowed --resolution 1280x720 --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 60 --script res://scripts/dev/act2_style_v9_review.gd -- "$d" "$RUNNER_TEMP/pine_v8.webp" 2>&1 | tee "$d/capture.log"
+          grep -q 'ACT2_STYLE_V9_OK' "$d/capture.log"
+          ! grep -Eq 'SCRIPT ERROR|Assertion failed|Shader Error|Shader compilation failed' "$d/capture.log" || exit 1
+          (cd "$d" && sha256sum *.png > frames.sha256)
+          test "$(find "$d" -name '*.png' | wc -l)" -eq 39
+          timeout 180s "$g" --headless --path . --fixed-fps 60 --script res://scripts/dev/act2_style_v9_trace.gd 2>&1 | tee "$d/trace.log"
+          grep -q "TRACE OK 24 battles 12 pairs" "$d/trace.log"
+          ! grep -Eq "SCRIPT ERROR|Assertion failed" "$d/trace.log" || exit 1
+          python3 scripts/dev/check_licenses.py --inventory 2>&1 | tee "$d/inventory.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: act2-style-v9
+          path: ${{ runner.temp }}/act2-v9/
+          retention-days: 7

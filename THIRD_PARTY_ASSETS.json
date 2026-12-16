@@ -3907,6 +3907,24 @@
         "assets/pixel/battle/arenas/act2_southern_road/sack_under_canvas_v7.webp": "2963cad5825f930c861d9ec89d5693147ffd469a6441ed0a6c74c1b9e6d15ed2",
         "assets/pixel/battle/arenas/act2_southern_road/sealed_granary_v7.webp": "c9b13df813f1e3a285e024be254d3094ca1ae2a3e72460f293917867116d4f0a"
       }
+    },
+    {
+      "id": "arena-scale-v9-plates",
+      "status": "verified",
+      "origin": "generated",
+      "author": "Misdeal project / OpenAI ImageGen",
+      "revision": "078016b2bcf31440413cd42b4a0ce1d3cb6717da",
+      "obtained_on": "2026-12-16",
+      "licenses": [
+        "PROJECT-ORIGIN"
+      ],
+      "rights_review": "Gate scene edits based on project originals and the V5 quay, plus the V8 forest floor revision. QA only.",
+      "evidence": "docs/qa/arena_scale_pass/v9/README.md",
+      "files": {
+        "docs/qa/arena_scale_pass/v9/guard_change.webp": "e1dd83fdc7b1b248d64835d757afd6030faf5361a27500b172f6ba21b2435b34",
+        "docs/qa/arena_scale_pass/v9/false_pass.webp": "9d90aa769e006e7094f0a78d977a9f4baeb5eb7f1e1c3d560334bd2c5bace4dd",
+        "docs/qa/arena_scale_pass/v9/pine_marks.webp": "afff19db6d9b2f1235dec1511a8cd44fb2c3da3aa94584159459091b5a63d2dd"
+      }
     }
   ],
   "release": {
