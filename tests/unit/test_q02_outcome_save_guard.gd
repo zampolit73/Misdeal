@@ -130,3 +130,56 @@ func test_normal_loot_retries_save_before_navigation_without_double_gold() -> vo
 	assert_eq(service.snapshot(RunState).state, resolved_state)
 	reward.queue_free()
 	await get_tree().process_frame
+
+func test_well_refusal_survives_retry_and_continue_without_travel() -> void:
+	RunState.current_offer_ids.assign(["whispering_well", "moon_seal"])
+	assert_true(service.write_slot(RunState))
+	var original := FileAccess.get_file_as_bytes(slot_path)
+	assert_true(RunState.choose_card("whispering_well"))
+	var well := preload("res://scenes/event/whispering_well.tscn").instantiate()
+	add_child_autofree(well)
+	_block_write()
+	well.leave_button.pressed.emit()
+	var retry := _retry(well)
+	assert_not_null(retry)
+	if retry == null: return
+	well.leave_button.pressed.emit()
+	well.continue_button.pressed.emit()
+	assert_true(probe.paths.is_empty())
+	assert_eq(FileAccess.get_file_as_bytes(slot_path), original)
+	_unblock_write()
+	retry.pressed.emit()
+	well.continue_button.pressed.emit()
+	well.continue_button.pressed.emit()
+	assert_eq(probe.paths, [SAVE.TABLE])
+	var slot: Dictionary = service.read_slot(RunState)
+	RunState.reset_run()
+	assert_eq(service.continue_scene(RunState, slot), SAVE.TABLE)
+	assert_eq(RunState.cards_resolved, 1)
+	assert_eq(RunState.get_companion_fate("mage"), RunState.FATE_LOST)
+	assert_eq(RunState.get_event_outcome("whispering_well"), "leave_lost")
+	assert_eq(RunState.get_wizard_memory_count("companion_lost"), 1)
+	assert_true(RunState.consume_wizard_memory_line().contains("держался за край"))
+	assert_eq(RunState.consume_wizard_memory_line(), "")
+
+func test_ordinary_well_visit_does_not_claim_the_mages_fate_elsewhere() -> void:
+	var bridge := preload("res://scripts/core/act2_gateway_handoff.gd")
+	for fate in ["lost", "joined"]:
+		RunState.reset_run()
+		RunState.choose_protagonist("knight")
+		if fate == "lost":
+			RunState.lose_companion("mage", "QA")
+		else:
+			RunState.recruit_companion("mage", "QA")
+		RunState.current_offer_ids.assign(["whispering_well", "moon_seal"])
+		assert_true(RunState.choose_card("whispering_well"))
+		var well := preload("res://scenes/event/whispering_well.tscn").instantiate()
+		add_child_autofree(well)
+		well.leave_button.pressed.emit()
+		var slot: Dictionary = service.read_slot(RunState)
+		assert_eq(slot.state.event_outcomes.get("whispering_well"), "leave")
+		assert_eq(bridge._well(slot.state, RunState), "")
+		slot.state.event_outcomes.erase("whispering_well")
+		assert_eq(bridge._well(slot.state, RunState), "leave_lost" if fate == "lost" else "rescue")
+		well.queue_free()
+		await get_tree().process_frame

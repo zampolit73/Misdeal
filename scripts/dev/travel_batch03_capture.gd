@@ -316,6 +316,8 @@ func run() -> void:
 		button.pressed.emit()
 		assert(_economy() == result, "Repeated button must preserve result")
 		assert(event.travel_context.get("visual_action") == action, id + ":" + action)
+		if id == "whispering_well":
+			assert(event.travel_context.outcome_id == action and _state.get_event_outcome(id) == action, "Well choice committed before Travel")
 		event.continue_button.pressed.emit()
 		event.continue_button.pressed.emit()
 		var view := await _wait_for("", true)
@@ -369,6 +371,8 @@ func run() -> void:
 		assert(save.validate(snapshot, _state))
 		assert(not snapshot.state.has("visual_action") and not snapshot.state.has("batch_03_action"))
 		assert(save.apply_slot(_state, snapshot))
+		if id == "whispering_well":
+			assert(snapshot.state.event_outcomes.get(id) == action and _state.get_event_outcome(id) == action, "Well choice after Travel and reload")
 		change_scene_to_file(TABLE)
 		await process_frame
 		await process_frame

@@ -1,0 +1,52 @@
+name: Well return 2.21
+on:
+  push:
+    branches: [qa/well-return-221]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify engine and import
+        run: |
+          set -eu
+          mkdir -p /tmp/proof
+          bash scripts/ci/install_godot_linux.sh /tmp/godot-bin
+          ln -s /tmp/godot-bin/Godot_v4.7.2-stable_linux.x86_64 /tmp/godot
+          /tmp/godot --headless --editor --import --quit >/tmp/proof/import.log 2>&1 || /tmp/godot --headless --editor --import --quit >/tmp/proof/retry.log 2>&1
+          if ! command -v xvfb-run; then sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri; fi
+      - name: Focused saves and gateway
+        run: |
+          set -euo pipefail
+          /tmp/godot --headless -s res://addons/gut/gut_cmdln.gd -gtest=res://tests/unit/test_q02_outcome_save_guard.gd -gconfig= -gexit -glog=1 |tee /tmp/proof/gut.log
+          /tmp/godot --headless -s res://scripts/dev/act2_gateway_handoff_smoke.gd |tee /tmp/proof/gateway.log
+      - name: Native full watch, double skip and cold resume
+        if: always()
+        run: |
+          set -euo pipefail
+          export LIBGL_ALWAYS_SOFTWARE=1
+          for mode in leave_lost leave rescue_gold rescue_blood; do
+            for route in watch resume_table resume_result esc button; do
+              export XDG_DATA_HOME="/tmp/state-$mode"
+              mkdir -p "$XDG_DATA_HOME"
+              if [ "$route" = "resume_result" ]; then
+                d=$(dirname "$(find "$XDG_DATA_HOME" -name result.json | head -1)")
+                cp "$d/result.json" "$d/well-return-test.json"
+              fi
+              size=1280x720
+              if [ "$route" = "esc" ] || [ "$route" = "resume_result" ]; then size=960x540; fi
+              log="/tmp/proof/$mode-$route.log"
+              timeout 65 xvfb-run -a -s '-screen 0 1280x720x24' /tmp/godot --path . --resolution "$size" --rendering-method gl_compatibility --audio-driver Dummy --fixed-fps 24 --script res://scripts/dev/well_return_check.gd -- /tmp/proof "$mode" "$route" 2>&1 |tee "$log"
+              grep -q WELL_RETURN_PASS "$log"
+              if grep -Eq 'SCRIPT ERROR|ERROR:' "$log"; then exit 1; fi
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          path: /tmp/proof/
+          name: well-return-221
+          retention-days: 14

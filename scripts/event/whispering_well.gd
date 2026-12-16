@@ -182,7 +182,10 @@ func _show_result(action: String) -> void:
 	if _resolved:
 		return
 	_resolved = true
-	travel_context = TRAVEL_CATALOG.context_for("whispering_well", "", RunState.party_roles,
+	# The Mage's final fate alone cannot tell the Well from the Black Altar.
+	RunState.resolve_whispering_well()
+	RunState.set_event_outcome("whispering_well", action)
+	travel_context = TRAVEL_CATALOG.context_for("whispering_well", action, RunState.party_roles,
 		wizard_line.text, false, {"batch_03_action": action, "jack_companion": RunState.has_jack_companion()})
 	RunState.complete_active_card()
 	_save_pending = not RUN_SAVE.instance().write_slot(RunState)
@@ -215,7 +218,6 @@ func _on_accept_gift() -> void:
 		_disable_choices()
 		RunState.recruit_companion("mage", "Вы вытащили его из Шепчущего колодца собственной кровью. Шёпот остался под вашей кожей.")
 		RunState.add_rescue_scar("mage")
-		RunState.resolve_whispering_well()
 		result_label.text = "Вода становится чёрной. Молодой маг выбирается наружу.\nШЁПОТ ПОД КОЖЕЙ: -12 макс. HP протагониста."
 		_show_result("rescue_blood")
 		return
@@ -234,7 +236,6 @@ func _on_accept_gift() -> void:
 
 	_disable_choices()
 	RunState.party_hp_bonus -= 15.0
-	RunState.resolve_whispering_well()
 
 	var upgrade := RunState.get_hero_upgrade(upgrade_id)
 	result_label.text = "Вода обжигает горло.\n%s получает развитие: %s." % [
@@ -251,7 +252,6 @@ func _on_pay_coin() -> void:
 		_disable_choices()
 		RunState.gold -= COIN_PRICE
 		RunState.recruit_companion("mage", "Вы выкупили его у Шепчущего колодца за двадцать пять монет.")
-		RunState.resolve_whispering_well()
 		result_label.text = "Монеты исчезают без всплеска. Колодец отпускает молодого мага.\nТеперь он идёт с вами."
 		_show_result("rescue_gold")
 		return
@@ -278,7 +278,6 @@ func _on_pay_coin() -> void:
 		var artifact := RunState.get_artifact(artifact_id)
 		result_label.text = "Монета исчезает без всплеска. Со дна всплывает реликвия: %s." % artifact.title
 
-	RunState.resolve_whispering_well()
 	_show_result(action)
 
 func _on_leave() -> void:
@@ -288,7 +287,6 @@ func _on_leave() -> void:
 	var lost_mage := RunState.can_recruit_companion("mage")
 	if lost_mage:
 		RunState.lose_companion("mage", "Вы услышали его голос в колодце и всё равно отошли.")
-	RunState.resolve_whispering_well()
 	result_label.text = "Ты отходишь от края. Волшебник тихо смеётся."
 	_show_result("leave_lost" if lost_mage else "leave")
 

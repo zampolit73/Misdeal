@@ -83,9 +83,8 @@ static func _presentation(values: Dictionary, state: Node) -> Dictionary:
 	}
 
 static func _well(values: Dictionary, state: Node) -> String:
-	# The legacy Well scene resolves its card and records Mage's fate but does
-	# not save batch_03_action. These are the actual stable persisted facts;
-	# don't invent payment or infer anything from localized hero_fate_notes.
+	# Older checkpoints only carry the Mage's fate. Keep their fallback,
+	# but never infer a rescue or loss over a recorded ordinary Well visit.
 	if not values.whispering_well_resolved or not values.resolved_card_ids.has(WELL):
 		return ""
 	if values.protagonist_role == "mage":
