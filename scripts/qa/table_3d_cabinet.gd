@@ -80,7 +80,7 @@ func _rail(x: float,y: float,z: float,width: float,scale: float) -> void:
 		face(low-edge,low+edge,high+edge,high-edge,BOARD,b.z)
 
 func _carcass() -> void:
-	block(Vector3(-0.032,2.21,-0.175),Vector3(2.62,4.46,0.087),POST,0.25)
+	block(Vector3(-0.032,2.21,-0.206),Vector3(2.62,4.46,0.087),POST,0.25)
 	block(Vector3(0,0.078,0.061),Vector3(2.56,0.16,0.571),BOARD,0.81)
 	_rail(-0.061,0.101,0.368,2.43,0.89)
 	for x: float in [-1.23,1.12]:
@@ -270,6 +270,27 @@ func _library() -> void:
 		stack += thickness
 		_volume(0.462-0.032*i,0.736+0.144*i,0.105+0.021*i,0.142,0.536,0.68+0.18*i,true)
 
+# A shallow cradle runs from the heel to a raised, pinned lip. Its rake
+# stays below the lower board even at the end of the focus transition.
+func _rest(foot: Vector3) -> void:
+	var left := Vector3.LEFT*0.043
+	var right := -left
+	var section := PackedVector2Array([Vector2(-0.28,-0.002),Vector2(-0.245,0.0),
+		Vector2(-0.03,0.023),Vector2(-0.023,0.059),Vector2(-0.016,0.073),
+		Vector2(0.007,0.073),Vector2(0.018,0.064),Vector2(0.021,0.047),
+		Vector2(0.019,0.011),Vector2(0.026,0.003),Vector2(0.025,-0.007)])
+	for i: int in range(1,section.size()):
+		var a := foot+Vector3(0,section[i-1].y,section[i-1].x)
+		var b := foot+Vector3(0,section[i].y,section[i].x)
+		face(a+left,a+right,b+right,b+left,GILT if i>=4 and i<=6 else GOLD,0.84)
+		for side: Vector3 in [left,right]:
+			var base := foot+side+Vector3.DOWN*0.009
+			face(a+side,b+side,base,base,GOLD,0.58)
+	frame = Transform3D(Basis(Vector3.RIGHT,PI*0.5),foot+Vector3(0,0.036,0.019))
+	_turned(Vector3.ZERO,PackedVector2Array([Vector2(0.023,0),Vector2(0.021,0.006),
+		Vector2(0.015,0.006),Vector2(0.013,0.012),Vector2(0.001,0.016)]),GILT,1.14,12)
+	frame = Transform3D.IDENTITY
+
 func _folio(squad: bool) -> void:
 	var x := 0.043 if squad else 0.309
 	var shelf := SQUAD if squad else ARCHIVE
@@ -277,9 +298,9 @@ func _folio(squad: bool) -> void:
 	var toe := Vector3(x,shelf+0.050+HEEL*sin(LEAN),TOE_Z)
 	for side: float in [-1,1]:
 		var foot := Vector3(x+side*0.246,shelf+0.05,0.341)
-		block(foot+Vector3.UP*0.032,Vector3(0.079,0.068,0.044),GOLD,0.98)
-		var pad := toe+lean*Vector3(side*0.393,0.707,-0.205)
-		rod(Vector3(foot.x,foot.y,-0.091),pad,0.026,POST,0.77)
+		_rest(foot)
+		var pad := toe+lean*Vector3(side*0.393,0.707,-0.225)
+		rod(Vector3(foot.x,foot.y,-0.121),pad,0.026,POST,0.77)
 	frame = Transform3D(lean,toe)
 	folios.bind_book(squad,frame,_fit)
 	var hull := PackedVector3Array()

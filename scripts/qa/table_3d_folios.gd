@@ -35,6 +35,10 @@ func _die(origin: Vector2, outline: PackedVector2Array, profile: PackedVector2Ar
 		for i: int in range(outline.size()):
 			var a := outline[i-1]
 			var b := outline[i]
+			if lo.x==0.0:
+				var center := _raise(origin,lo.y)
+				face(center,_raise(origin+hi.x*a,hi.y),_raise(origin+hi.x*b,hi.y),center,kind,tone)
+				continue
 			face(_raise(origin+lo.x*a,lo.y),_raise(origin+lo.x*b,lo.y),
 				_raise(origin+hi.x*b,hi.y),_raise(origin+hi.x*a,hi.y),kind,tone)
 
@@ -59,11 +63,11 @@ func _binding() -> void:
 		var corner := Vector2.from_angle(angle+PI*0.25).sign()*Vector2(0.545,HEIGHT*0.5-0.026)
 		for i: int in range(5):
 			board.append(corner+Vector2.from_angle(angle+i*PI/8.0)*0.026)
-	_die(middle,board,PackedVector2Array([Vector2(0.972,-0.198),Vector2(1,-0.191),
+	_die(middle,board,PackedVector2Array([Vector2(0.0,-0.198),Vector2(0.972,-0.198),Vector2(1,-0.191),
 		Vector2(1,-0.168),Vector2(0.985,-0.156),Vector2(0,-0.156)]),LEATHER,0.78)
 	_die(middle,board,PackedVector2Array([Vector2(0.953,-0.162),Vector2(0.944,-0.13),
-		Vector2(0.948,-0.086),Vector2(0.941,-0.053),Vector2(0.954,-0.017)]),FORE_EDGE)
-	_die(middle,board,PackedVector2Array([Vector2(0.99,-0.021),Vector2(1,-0.013),
+		Vector2(0.948,-0.086),Vector2(0.941,-0.053),Vector2(0.954,-0.021)]),FORE_EDGE)
+	_die(middle,board,PackedVector2Array([Vector2(0.944,-0.021),Vector2(0.99,-0.021),Vector2(1,-0.013),
 		Vector2(1,0.005),Vector2(0.989,0.015),Vector2(0.968,0.021),Vector2(0,0.021)]),LEATHER)
 	_spine()
 	for sign_x: float in [-1,1]:
@@ -215,16 +219,16 @@ func _astrolabe() -> void:
 
 func _seal() -> void:
 	for s: float in [-1,1]:
-		var line := Vector2(s*0.34,-1.0).normalized()
+		var line := Vector2(-0.81 if s<0 else 0.31,-1.0).normalized()
 		var crosswise := Vector2(-line.y,line.x)
-		var length := 0.189 if s<0 else 0.172
+		var length := 0.227
 		var widths := PackedFloat32Array([-1,-0.76,-0.11,0.67,1])
 		var depths := PackedFloat32Array([0.032,0.04,0.053,0.036,0.043])
 		for i: int in range(1,widths.size()):
-			var a := STAMP+crosswise*widths[i-1]*0.05
-			var b := STAMP+crosswise*widths[i]*0.05
-			var end_a := a+line*(length-0.034*(1.0-absf(widths[i-1])))
-			var end_b := b+line*(length-0.034*(1.0-absf(widths[i])))
+			var a := STAMP+crosswise*(s*0.021+widths[i-1]*0.046)
+			var b := STAMP+crosswise*(s*0.021+widths[i]*0.046)
+			var end_a := a+line*(length-0.025*(1.0-absf(widths[i-1])))
+			var end_b := b+line*(length-0.025*(1.0-absf(widths[i])))
 			face(_raise(a,0.029),_raise(b,0.029),_raise(end_b,depths[i]),
 				_raise(end_a,depths[i-1]),SILK,1.29 if i==1 or i==4 else 0.88)
 	var spill := PackedVector2Array()
