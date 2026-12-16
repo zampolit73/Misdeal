@@ -17,3 +17,38 @@ Create ONE 16:9 full-bleed game background plate for an original medieval dark f
 ### Pine Marks
 
 Edit this Misdeal 16:9 pixel-painted forest battle background. One full-bleed image. Preserve EXACTLY the same upper forest scene including all trees, their placement, the three shallow parallel cuts on left tree, the X cut on the right tree, detail, camera, distant amber sunbeam and forest path, colors, contrast, light. Make ONE specific correction to the foreground: the dark brown ground behind the future dark boots needs to be lighter and cooler. Starting below the trees, from y=45% to y=79% form a large very low-contrast continuous plane of naturally lighter dusty grey-taupe dry packed clay, stretching from the left edge to the right, about two stops lighter than the dark umber stage in reference, so dark boots will contrast against it. The original faint earth texture should remain. It is just a softly lit clearing in reflected sky light. No spotlight, no sunbeams across the stage, no new path, no bright lines, no glowing stripe, no hard boundary, no gravel noise or objects on this ground. Ease back into the original darker brown at extreme bottom with the same corners of bramble. Keep crisp dark fantasy pixel painting, not photo. No characters, boots, figures, markings on ground, text, overlays, panels or UI.
+
+## Paired replay results
+
+Godot 4.7.2 headless at 60 fixed FPS with isolated XDG_DATA_HOME. scripts/dev/act2_style_v9_trace.gd rotates the full party leader and uses seed 283. Compare the production and V9 textures for each formation through the final result. The snapshots include time, wave and battle flags, snare state, team, role, position, HP and survival. Run with the same fixed tick rate for reproducibility.
+
+| Encounter | Knight | Ranger | Mage |
+|---|---:|---:|---:|
+| Guard Change I | 632 | 799 | 595 |
+| Guard Change II | 845 | 802 | 612 |
+| False Pass | 305 | 604 | 345 |
+| Pine Marks | 391 | 620 | 363 |
+
+24 fights, 12 matching pairs, 6,913 paired process samples. This covers the listed party orders only.
+
+## Scale and readability
+
+On Guard Change the small arched service door measures about 90 px from top to threshold in V9. The original measures about 53 px. The barrels beside it stay around 35 px. The main arch and its view across the valley are wider. In False Pass the door stays close to 100 px tall. It sits at a different depth from the heroes. The lantern light and open ledger retain a clear edge above the fighting floor.
+
+For Pine Marks compare the lower silhouettes of both crossbowmen on the same transparent actor layers at 1280 × 720. Sample x=730..1219 and y=474..527, alpha at least 245 with at least one direct four-way neighbor under 245. This excludes the translucent rings. For each pixel compare its linearized sRGB relative luminance to the underlying source background using (lighter + 0.05) / (darker + 0.05). Take the middle sorted ratio (zero-based index floor of half the sample count). This measures local separation on the sampled band only.
+
+| Phase | Samples | Current | V8 | V9 |
+|---|---:|---:|---:|---:|
+| Deployment | 330 | 1.59 | 1.22 | 2.13 |
+| 1.28 s | 352 | 1.57 | 1.22 | 2.03 |
+| 2.32 s | 374 | 1.52 | 1.18 | 1.93 |
+
+V9 preserves the three diagonal cuts on the left pine and the crossed mark on the right. The revised clearing is visibly lighter. Both boots and the red rings stand out more clearly in this fight.
+
+## Native review
+
+[Run 49758784765](https://github.com/zampolit73/Misdeal/actions/runs/49758784765) passed at 17d14608 on Godot 4.7.2. [Artifact 16979862769](https://github.com/zampolit73/Misdeal/actions/runs/49758784765/artifacts/16979862769) has ZIP SHA-256 5e95ffb4ba9cb607de51d20a0561ce89dc5fccfd91e1f9beabf89c847994b787. The [39 PNGs](frames.sha256) comprise 27 full captures and 12 actor layers. All digests verified. The layers and replay log matched local output byte for byte. The DEV inventory covered 930/930 paths with 8 legacy warnings and 0 errors.
+
+Both Guard Change formations keep the arch, small door and barrels clear of the actors. In False Pass at 2.32 s the two enemies cross. Their labels remain on separate lines but the crossbowman's name runs over the other sprite in both the production and V9 frames. Track that independently of background work. No HUD, actor, camera or gameplay changes in this review.
+
+Keep these proposals in QA pending owner review. V8 Snare on Trail and V6 have independent status. If selected, carry only the accepted plates, deck and pilot paths, tests and provenance onto current main.

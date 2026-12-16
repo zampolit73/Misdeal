@@ -1,6 +1,6 @@
 # Misdeal — next session
 
-**QA only · 2026-12-16** [Gates V9](qa/arena_scale_pass/v9/README.md) compares Guard Change in two formations, False Pass and the revised Pine Marks floor. Preserve earlier reviews.
+**QA only · 2026-12-16** [Gates V9](qa/arena_scale_pass/v9/README.md) compares Guard Change in two formations, False Pass and the revised Pine Marks floor. Native run 49758784765 passed with 39 verified PNGs. All 12 paired replays matched. False Pass still has crossing silhouettes at 2.32 s in both versions. Await selection before promotion. Preserve earlier reviews.
 
 **Death Wager Ranger · 2026-12-16** [Death Wager](qa/DEATH_WAGER_RANGER.md) Ranger crossings checked on 120 pairs. Next inspect pack / Staged, seed 997 at 60 Hz, ticks 617–641. The lower Thrall begins an attack on the Knight at 130.92 px in both versions. Check the actual contact frame before adjusting reach. [Fresh cases](qa/wager_ranger_hold.csv)
 
