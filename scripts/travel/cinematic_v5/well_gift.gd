@@ -14,7 +14,7 @@ var contact: Sprite2D
 var hand_shadow: Sprite2D
 var drop: Polygon2D
 
-func _piece(parent: Node2D, tex: Texture2D, vertices: PackedVector2Array, pivot: Vector2) -> Polygon2D:
+static func _piece(parent: Node2D, tex: Texture2D, vertices: PackedVector2Array, pivot: Vector2) -> Polygon2D:
 	var piece := Polygon2D.new()
 	piece.texture = tex
 	piece.uv = vertices
@@ -24,6 +24,22 @@ func _piece(parent: Node2D, tex: Texture2D, vertices: PackedVector2Array, pivot:
 	piece.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	parent.add_child(piece)
 	return piece
+
+# Both Well inserts use the same clean silhouette without the purse coins.
+static func glove_piece(parent: Node2D, glove: Texture2D, front: bool) -> Polygon2D:
+	if front:
+		return _piece(parent,glove,PackedVector2Array([
+			Vector2(112,189),Vector2(114,184),Vector2(118,181),Vector2(124,179),
+			Vector2(130,178),Vector2(136,178.5),Vector2(146,180.7),
+			Vector2(164,186),Vector2(196,199),Vector2(179,233),Vector2(133,218),
+			Vector2(113,199)
+		]),GRIP)
+	return _piece(parent,glove,PackedVector2Array([
+		Vector2(131,0),Vector2(131,144),Vector2(125,147),Vector2(121,150),
+		Vector2(120,153),Vector2(121,157),Vector2(126,162),Vector2(137,173),
+		Vector2(119,180),Vector2(112,188),Vector2(113,199),Vector2(127,212),
+		Vector2(127,451),Vector2(330,451),Vector2(330,0)
+	]),GRIP)
 
 func _shade(tex: Texture2D) -> Sprite2D:
 	var sprite := Sprite2D.new()
@@ -45,12 +61,7 @@ func setup(outcome: Sprite2D, glove: Texture2D, shade: Texture2D) -> void:
 	hand_shadow = _shade(shade)
 	# Split the approved empty grip at the thumb. The vessel is held
 	# between the two surfaces throughout the lift and return.
-	palm = _piece(self,glove,PackedVector2Array([
-		Vector2(131,0),Vector2(131,144),Vector2(125,147),Vector2(121,150),
-		Vector2(120,153),Vector2(121,157),Vector2(126,162),Vector2(137,173),
-		Vector2(119,180),Vector2(112,188),Vector2(113,199),Vector2(127,212),
-		Vector2(127,451),Vector2(330,451),Vector2(330,0)
-	]),GRIP)
+	palm = glove_piece(self,glove,false)
 	flask = _piece(self,outcome.texture,PackedVector2Array([
 		Vector2(589.5,368),Vector2(590.5,365),Vector2(593,363.5),Vector2(597,362),
 		Vector2(599,361.5),Vector2(601,358),Vector2(607,354.8),Vector2(618,351.6),
@@ -59,12 +70,7 @@ func setup(outcome: Sprite2D, glove: Texture2D, shade: Texture2D) -> void:
 		Vector2(638,369),Vector2(626,372),Vector2(615,373.5),Vector2(607,372.3),
 		Vector2(600,373.4),Vector2(596,374),Vector2(592,373),Vector2(590,371)
 	]),Vector2(631,361))
-	thumb = _piece(self,glove,PackedVector2Array([
-		Vector2(112,189),Vector2(114,184),Vector2(118,181),Vector2(124,179),
-		Vector2(130,178),Vector2(136,178.5),Vector2(146,180.7),
-		Vector2(164,186),Vector2(196,199),Vector2(179,233),Vector2(133,218),
-		Vector2(113,199)
-	]),GRIP)
+	thumb = glove_piece(self,glove,true)
 	drop = Polygon2D.new()
 	drop.polygon = PackedVector2Array([
 		Vector2(0,-3),Vector2(1.4,0),Vector2(1,1.4),Vector2(-0.9,1.4),Vector2(-1.4,0)
