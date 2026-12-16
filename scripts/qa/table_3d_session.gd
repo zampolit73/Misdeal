@@ -176,7 +176,7 @@ func _cabinet_detail(cam: Camera3D) -> void:
 	lens.set_frustum(472.0*pixel,Vector2(-532,124)*pixel,cam.near,cam.far)
 	await RenderingServer.frame_post_draw
 	var shot := window.get_texture().get_image()
-	if shot == null or shot.get_size() != Vector2i(864,1888) or shot.save_png(evidence.path_join("cabinet_detail.png")) != OK:
+	if shot == null or shot.get_size() != Vector2i(864,1888) or shot.save_webp(evidence.path_join("cabinet_detail.webp"),false) != OK:
 		window.queue_free()
 		_fail("cabinet detail")
 		return
@@ -192,7 +192,7 @@ func _cabinet_detail(cam: Camera3D) -> void:
 		window.render_target_update_mode = SubViewport.UPDATE_ONCE
 		await RenderingServer.frame_post_draw
 		shot = window.get_texture().get_image()
-		if shot==null or shot.save_png(evidence.path_join("cabinet_angle_%d.png"%index))!=OK:
+		if shot==null or shot.save_webp(evidence.path_join("cabinet_angle_%d.webp"%index),false)!=OK:
 			window.queue_free()
 			_fail("cabinet angle")
 			return
@@ -212,13 +212,13 @@ func _cabinet_detail(cam: Camera3D) -> void:
 			await RenderingServer.frame_post_draw
 			shot = window.get_texture().get_image()
 			var filename := "folio_archive" if archive else "folio_squad"
-			filename += "_oblique.webp" if oblique else ".png"
+			filename += "_oblique.webp" if oblique else ".webp"
 			if shot==null or shot.get_size()!=window.size:
 				window.queue_free()
 				_fail(filename)
 				return
 			var path := evidence.path_join(filename)
-			if (shot.save_webp(path,false) if oblique else shot.save_png(path))!=OK:
+			if shot.save_webp(path,false)!=OK:
 				window.queue_free()
 				_fail(filename)
 				return
