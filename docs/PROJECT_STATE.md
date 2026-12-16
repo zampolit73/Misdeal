@@ -1,5 +1,7 @@
 # Misdeal — project state
 
+**Act II · V15 QA only · 2026-12-16** [Living paths](qa/arena_scale_pass/v15/README.md) adds drifting forest mist and leaves, field gusts and moving fabric on the V13 proposals. At 1.30 s the brighter trap arc measures 5.28 versus 3.51 on the same plate. Godot 4.7.2 run 49850953542 passed at 1280 × 720 and 960 × 540. Campaign selection unchanged.
+
 **Southern Road · V14 QA only · 2026-12-16** [Three readability comparisons](qa/arena_scale_pass/v14/README.md) cover the snare on V13, damage digits on White Dust V6 and the scout countdown on Signal Horn V10. The campaign and its plates remain unchanged.
 
 **Travel 2.18 · 2026-12-16** The Whispering Well gift uses a first-person sip and a final drip on the original stone. The coin, rescue and loss branches are separate. Godot 4.7.2 passed both road suites and six native campaign runs. [Well gift](qa/travel_road_v5/well_gift.md)

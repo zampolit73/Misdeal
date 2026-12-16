@@ -1,0 +1,29 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MATCH broken_signpost ["knight", "ranger", "mage"] 316 ticks wave 1 trap -1 intercepted false next 0
+MATCH broken_signpost ["ranger", "mage", "knight"] 537 ticks wave 1 trap -1 intercepted false next 0
+MATCH broken_signpost ["mage", "knight", "ranger"] 360 ticks wave 1 trap -1 intercepted false next 0
+MATCH broken_signpost ["knight", "ranger"] 369 ticks wave 1 trap -1 intercepted false next 0
+MATCH broken_signpost ["knight", "mage"] 357 ticks wave 1 trap -1 intercepted false next 0
+MATCH broken_signpost ["ranger", "mage"] 359 ticks wave 1 trap -1 intercepted false next 0
+MATCH white_dust ["knight", "ranger", "mage"] 509 ticks wave 1 trap -1 intercepted false next 0
+MATCH white_dust ["ranger", "mage", "knight"] 748 ticks wave 1 trap -1 intercepted false next 0
+MATCH white_dust ["mage", "knight", "ranger"] 509 ticks wave 1 trap -1 intercepted false next 0
+MATCH white_dust ["knight", "ranger"] 508 ticks wave 1 trap -1 intercepted false next 0
+MATCH white_dust ["knight", "mage"] 512 ticks wave 1 trap -1 intercepted false next 0
+MATCH white_dust ["ranger", "mage"] 496 ticks wave 1 trap -1 intercepted false next 0
+MATCH snare_on_trail ["knight", "ranger", "mage"] 375 ticks wave 1 trap 223 intercepted false next 0
+MATCH snare_on_trail ["ranger", "mage", "knight"] 359 ticks wave 1 trap 119 intercepted false next 0
+MATCH snare_on_trail ["mage", "knight", "ranger"] 338 ticks wave 1 trap 226 intercepted false next 0
+MATCH snare_on_trail ["knight", "ranger"] 391 ticks wave 1 trap 313 intercepted false next 0
+MATCH snare_on_trail ["knight", "mage"] 401 ticks wave 1 trap 252 intercepted false next 0
+MATCH snare_on_trail ["ranger", "mage"] 346 ticks wave 1 trap 247 intercepted false next 0
+MATCH signal_horn ["knight", "ranger", "mage"] 809 ticks wave 2 trap -1 intercepted true next 1
+MATCH signal_horn ["ranger", "mage", "knight"] 989 ticks wave 2 trap -1 intercepted false next 2
+MATCH signal_horn ["mage", "knight", "ranger"] 582 ticks wave 2 trap -1 intercepted true next 1
+MATCH signal_horn ["knight", "ranger"] 837 ticks wave 2 trap -1 intercepted true next 1
+MATCH signal_horn ["knight", "mage"] 858 ticks wave 2 trap -1 intercepted true next 1
+MATCH signal_horn ["ranger", "mage"] 564 ticks wave 2 trap -1 intercepted true next 1
+PILOT OK act2_broken_signpost
+PILOT OK act2_snare_on_trail
+TRACE OK 48 battles 24 pairs 12429 ticks

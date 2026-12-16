@@ -1,5 +1,7 @@
 # Misdeal — next session
 
+**Act II · V15 QA only · 2026-12-16** Review [two arenas](qa/arena_scale_pass/v15/README.md) in `res://scenes/dev/act2_living_paths_v15.tscn` with F6. The V14 small-window checks passed. The V13 signpost actors still overlap near 2.30 s. Keep any unit changes separate. Await art selection before moving only selected presentation to current main. Preserve both campaign controls.
+
 **Act II · V14 QA only · 2026-12-16** [Three cues](qa/arena_scale_pass/v14/README.md) tested on Snare V13, White Dust V6 and Signal Horn V10. Run 49790885838 passed, 18 replay pairs and 360 frame pairs. Use the corrected timestamps for the previous V13 video. Campaign unchanged. Review the 960 × 540 presentation and confirm the art selection before promotion.
 
 **Travel 2.18 · 2026-12-16** Gift insert complete. Seed 17127, choose the Well as Mage and accept the gift. Compare with Ranger, Mage, Knight and Jack. Keep the flask registered to the hand and preserve the 2.17 coin arc. For a separate next pass inspect the blood rescue against the gold rescue before considering changes to the approved Mage climb. [Well gift](qa/travel_road_v5/well_gift.md)
