@@ -80,6 +80,57 @@ func test_fatal_hit_leaves_the_authored_fall_in_control() -> void:
 	assert_true(stage.responses.is_empty())
 
 
+func test_wager_ranger_yields_before_a_crossing_and_returns_to_the_same_foot() -> void:
+	source.visual_role = "ranger"
+	source.position = Vector2(460, 330)
+	enemy.position = Vector2(470, 350)
+	for rate in [30, 60, 120]:
+		var dt := 1.0 / float(rate)
+		for frame in range(rate / 5):
+			stage.offsets[source] = Vector2.ZERO
+			stage._yield_to_front(source, [enemy], dt)
+			if frame == 0:
+				assert_almost_eq(stage.display_point(source).x, 460.0 - 270.0 * dt, 0.001)
+		assert_eq(stage.display_point(source), Vector2(432, 330))
+		for frame in range(rate / 2):
+			stage.offsets[source] = Vector2.ZERO
+			stage._yield_to_front(source, [], dt)
+			if frame == 0:
+				assert_almost_eq(stage.display_point(source).x, 432.0 + 120.0 * dt, 0.001)
+		assert_eq(stage.display_point(source), source.position)
+	assert_eq(source.position, Vector2(460, 330))
+	assert_eq(enemy.position, Vector2(470, 350))
+
+
+func test_wager_shield_needs_more_room_than_a_passing_thrall() -> void:
+	source.visual_role = "ranger"
+	source.position = Vector2(460, 330)
+	enemy.position = Vector2(506, 342)
+	stage.offsets[source] = Vector2.ZERO
+	stage._yield_to_front(source, [enemy], 1.0 / 30.0)
+	assert_eq(stage.display_point(source), source.position)
+	enemy.visual_role = "crypt_guard"
+	stage._yield_to_front(source, [enemy], 1.0 / 30.0)
+	assert_eq(stage.display_point(source), Vector2(452, 330))
+
+
+func test_wager_ranger_ignores_a_distant_or_rear_crossing_and_respects_the_edge() -> void:
+	source.visual_role = "ranger"
+	source.position = Vector2(90, 330)
+	stage.offsets[source] = Vector2.ZERO
+	for delta in [Vector2(2, -25), Vector2(10, 105), Vector2(66, 8), Vector2(-58, 16)]:
+		enemy.position = source.position + delta
+		stage._yield_to_front(source, [enemy], 1.0 / 30.0)
+		assert_eq(stage.display_point(source), source.position)
+	enemy.position = source.position + Vector2(1, 12)
+	stage._yield_to_front(source, [enemy], 1.0 / 30.0)
+	assert_eq(stage.display_point(source), Vector2(82, 330))
+	source.position.x = 83.0
+	stage.offsets[source] = Vector2.ZERO
+	stage._yield_to_front(source, [enemy], 1.0 / 120.0)
+	assert_eq(stage.display_point(source), Vector2(82, 330))
+
+
 func test_wager_recoil_and_recovery_share_one_draw_step() -> void:
 	for rate in [30, 60, 120]:
 		stage.drawn_front.clear()
